@@ -19,6 +19,7 @@
 - [39 Recursive directory listing](39-feature-dir-access-recursive-paths)
 - [50 Texture atlas](50-feature-texture-atlas)
 - [53 Loader index for scripts](53-feature-loader-index-scripts)
+- [68 XML and serialize()](68-feature-xml-and-unified-serializer)
 - [77 Process memory](77-feature-os-process-memory)
 
 **Class reference**

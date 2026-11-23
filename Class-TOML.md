@@ -11,22 +11,22 @@ Reads and writes TOML, and any `Resource` as a TOML file. Part of the module `mo
 2\. [Tutorials](#tutorials)<br>
 3\. [Methods](#methods)<br>
 4\. [Method Descriptions](#method-descriptions)<br>
-&emsp;4.1\. [get_data](#get_data)<br>
-&emsp;4.2\. [get_error_column](#get_error_column)<br>
-&emsp;4.3\. [get_error_line](#get_error_line)<br>
-&emsp;4.4\. [get_error_message](#get_error_message)<br>
-&emsp;4.5\. [parse](#parse)<br>
-&emsp;4.6\. [parse_string](#parse_string)<br>
-&emsp;4.7\. [resource_to_toml](#resource_to_toml)<br>
-&emsp;4.8\. [stringify](#stringify)<br>
-&emsp;4.9\. [toml_to_resource](#toml_to_resource)
+&emsp;4.1\. [deserialize](#deserialize)<br>
+&emsp;4.2\. [get_data](#get_data)<br>
+&emsp;4.3\. [get_error_column](#get_error_column)<br>
+&emsp;4.4\. [get_error_line](#get_error_line)<br>
+&emsp;4.5\. [get_error_message](#get_error_message)<br>
+&emsp;4.6\. [parse](#parse)<br>
+&emsp;4.7\. [parse_string](#parse_string)<br>
+&emsp;4.8\. [serialize](#serialize)<br>
+&emsp;4.9\. [stringify](#stringify)
 <!-- /toc -->
 
 ## Description
 
 `TOML` reads and writes [TOML 1.0](https://toml.io/en/v1.0.0) documents. A document is read into a `Dictionary` whose keys keep the order of the file; tables become nested `Dictionary`s, arrays and arrays of tables become `Array`s.
 
-The module also registers a loader and a saver for the extension `.toml`, so any `Resource` can be saved and loaded as TOML with `ResourceSaver.save()` and `ResourceLoader.load()`. It uses the same property mapping as the JSON format of [ResourceTextSerializer](Class-ResourceTextSerializer): the root table has the keys `"$type"` and `"$format_version"`, followed by one key per stored property. Nested resources are sub-tables (`[main]`), arrays of resources are arrays of tables (`[[entries]]`).
+The module also registers a loader and a saver for the extension `.toml`, so any `Resource` can be saved and loaded as TOML with `ResourceSaver.save()` and `ResourceLoader.load()`. It uses the same property mapping as the JSON format of [ResourceTextSerializer](Class-ResourceTextSerializer): the root table has the keys `"$type"` and `"$format_version"`, followed by one key per stored property. Nested resources are sub-tables (`[main]`), arrays of resources are arrays of tables (`[[entries]]`). The module also registers the format `"toml"` with `ResourceTextSerializer`, so `ResourceTextSerializer.serialize(resource, &"toml")` and `deserialize(text, &"toml")` work like the built-in formats.
 
 In C# the class is called `Toml`.
 
@@ -80,17 +80,23 @@ if (toml->parse("[window]\nwidth = 1280\n") == OK) {
 
 | Return | Signature |
 |---|---|
+| `Resource` | [deserialize](#deserialize)(text: `String`, type_hint: `String` = `""`) static |
 | `Dictionary` | [get_data](#get_data)() const |
 | `int` | [get_error_column](#get_error_column)() const |
 | `int` | [get_error_line](#get_error_line)() const |
 | `String` | [get_error_message](#get_error_message)() const |
 | `Error` | [parse](#parse)(text: `String`) |
 | `Dictionary` | [parse_string](#parse_string)(text: `String`) static |
-| `String` | [resource_to_toml](#resource_to_toml)(resource: `Resource`, options: `Dictionary` = `{}`) static |
+| `String` | [serialize](#serialize)(resource: `Resource`, options: `Dictionary` = `{}`) static |
 | `String` | [stringify](#stringify)(data: `Dictionary`) static |
-| `Resource` | [toml_to_resource](#toml_to_resource)(text: `String`, type_hint: `String` = `""`) static |
 
 ## Method Descriptions
+
+### deserialize
+
+`Resource` **deserialize**(text: `String`, type_hint: `String` = `""`) static
+
+Creates a resource from TOML `text`. The class comes from the key `"$type"` of the root table, or from `type_hint`. Missing keys keep the default value of the class; unknown keys are skipped with a warning. Returns `null` and prints an error if the text can't be read.
 
 ### get_data
 
@@ -128,11 +134,11 @@ Reads the TOML document `text`. Returns `OK` on success; the result is then avai
 
 Reads the TOML document `text` and returns it as a `Dictionary`. Returns an empty `Dictionary` and prints an error with line and column if the text is not valid TOML.
 
-### resource_to_toml
+### serialize
 
-`String` **resource_to_toml**(resource: `Resource`, options: `Dictionary` = `{}`) static
+`String` **serialize**(resource: `Resource`, options: `Dictionary` = `{}`) static
 
-Returns `resource` as TOML text, with the same property mapping as `ResourceTextSerializer.resource_to_json()`. The option `"enums_as_names"` (`bool`) writes enum properties as names or as numbers; the default comes from `ProjectSettings.filesystem/resources/text_formats/enums_as_names`. Returns an empty string and prints an error if the resource can't be written, for example if it contains itself.
+Returns `resource` as TOML text, with the same property mapping as the JSON format of [ResourceTextSerializer](Class-ResourceTextSerializer). The option `"enums_as_names"` (`bool`) writes enum properties as names or as numbers; the default comes from `ProjectSettings.filesystem/resources/text_formats/enums_as_names`. Returns an empty string and prints an error if the resource can't be written, for example if it contains itself. The same as `ResourceTextSerializer.serialize(resource, &"toml", options)`.
 
 ### stringify
 
@@ -159,9 +165,3 @@ data["name"] = "Game";
 data["window"] = window;
 String text = TOML::stringify(data);
 ```
-
-### toml_to_resource
-
-`Resource` **toml_to_resource**(text: `String`, type_hint: `String` = `""`) static
-
-Creates a resource from TOML `text`. The class comes from the key `"$type"` of the root table, or from `type_hint`. Missing keys keep the default value of the class; unknown keys are skipped with a warning. Returns `null` and prints an error if the text can't be read.

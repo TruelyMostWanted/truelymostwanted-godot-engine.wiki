@@ -87,21 +87,21 @@ Ref<Resource> loaded = ResourceLoader::get_singleton()->load("user://buses.csv",
 
 **GDScript**
 ```gdscript
-var text := ResourceTextSerializer.resource_to_json(settings)
-var copy := ResourceTextSerializer.json_to_resource(text)
-var ini := ResourceTextSerializer.resource_to_ini(settings)
+var text := ResourceTextSerializer.serialize(settings, &"json")
+var copy := ResourceTextSerializer.deserialize(text, &"json")
+var ini := ResourceTextSerializer.serialize(settings, &"ini")
 ```
 
 **C#**
 ```csharp
-string text = ResourceTextSerializer.ResourceToJson(settings);
-Resource copy = ResourceTextSerializer.JsonToResource(text);
+string text = ResourceTextSerializer.Serialize(settings, "json");
+Resource copy = ResourceTextSerializer.Deserialize(text, "json");
 ```
 
 **C++ (GDExtension)**
 ```cpp
-String text = ResourceTextSerializer::get_singleton()->resource_to_json(settings);
-Ref<Resource> copy = ResourceTextSerializer::get_singleton()->json_to_resource(text);
+String text = ResourceTextSerializer::get_singleton()->serialize(settings, "json");
+Ref<Resource> copy = ResourceTextSerializer::get_singleton()->deserialize(text, "json");
 ```
 
 ## Project settings

@@ -237,26 +237,26 @@ muted = true
 
 ## Converting strings
 
-`TOML.resource_to_toml()` and `TOML.toml_to_resource()` do the same without a file, for example to send a resource over the network. The option `"enums_as_names"` (`bool`) writes enums as numbers when `false`.
+`TOML.serialize()` and `TOML.deserialize()` do the same without a file, for example to send a resource over the network. The option `"enums_as_names"` (`bool`) writes enums as numbers when `false`.
 
 **GDScript**
 ```gdscript
-var text := TOML.resource_to_toml(settings)
-var copy := TOML.toml_to_resource(text) as GameSettings
-var numbers := TOML.resource_to_toml(settings, { "enums_as_names": false })
+var text := TOML.serialize(settings)
+var copy := TOML.deserialize(text) as GameSettings
+var numbers := TOML.serialize(settings, { "enums_as_names": false })
 ```
 
 **C#**
 ```csharp
-string text = Toml.ResourceToToml(settings);
-var copy = (GameSettings)Toml.TomlToResource(text);
-string numbers = Toml.ResourceToToml(settings, new Godot.Collections.Dictionary { { "enums_as_names", false } });
+string text = Toml.Serialize(settings);
+var copy = (GameSettings)Toml.Deserialize(text);
+string numbers = Toml.Serialize(settings, new Godot.Collections.Dictionary { { "enums_as_names", false } });
 ```
 
 **C++ (GDExtension)**
 ```cpp
-String text = TOML::resource_to_toml(settings);
-Ref<GameSettings> copy = TOML::toml_to_resource(text);
+String text = TOML::serialize(settings);
+Ref<GameSettings> copy = TOML::deserialize(text);
 ```
 
 ## Reading any TOML document
@@ -302,7 +302,7 @@ if (toml->parse(FileAccess::get_file_as_string("res://mod/mod.toml")) == OK) {
 
 ## Writing a Dictionary as TOML
 
-`stringify()` writes a `Dictionary` of `bool`, `int`, `float`, `String`, `StringName`, `NodePath`, `Array`, packed arrays and `Dictionary`. Other types (`Vector2`, objects) give an error and an empty string; use `resource_to_toml()` for resources.
+`stringify()` writes a `Dictionary` of `bool`, `int`, `float`, `String`, `StringName`, `NodePath`, `Array`, packed arrays and `Dictionary`. Other types (`Vector2`, objects) give an error and an empty string; use `serialize()` for resources.
 
 **GDScript**
 ```gdscript
