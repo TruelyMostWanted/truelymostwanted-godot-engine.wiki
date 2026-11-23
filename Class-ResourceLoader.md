@@ -23,7 +23,7 @@ A singleton for loading resource files.
 
 ## Description
 
-`ResourceLoader` loads resource files and keeps loaded resources in a cache. This engine adds `get_cached_paths()`, which lists the paths of all cached resources, three filters on the cache (`get_cached_paths_for_type()`, `get_cached_paths_with_extension()`, `get_cached_paths_in_directory()`, see [37-feature-cached-paths-filters](37-feature-cached-paths-filters)), and removes the limit of 64 registered format loaders (see [02-refactoring-resource-format-limits](02-refactoring-resource-format-limits)). It is available as `ResourceLoader` in GDScript, as the static class `ResourceLoader` in C# (instance type `ResourceLoaderInstance`) and through `ResourceLoader::get_singleton()` in GDExtension.
+`ResourceLoader` loads resource files and keeps loaded resources in a cache. This engine adds `get_cached_paths()`, which lists the paths of all cached resources, three filters on the cache (`get_cached_paths_for_type()`, `get_cached_paths_with_extension()`, `get_cached_paths_in_directory()`, see [37-feature-cached-paths-filters](37-feature-cached-paths-filters)), removes the limit of 64 registered format loaders (see [02-refactoring-resource-format-limits](02-refactoring-resource-format-limits)) and finds loaders through an index by extension (see [34-feature-loader-extension-index](34-feature-loader-extension-index)). It is available as `ResourceLoader` in GDScript, as the static class `ResourceLoader` in C# (instance type `ResourceLoaderInstance`) and through `ResourceLoader::get_singleton()` in GDExtension.
 
 **GDScript**
 ```gdscript
@@ -44,6 +44,7 @@ PackedStringArray paths = ResourceLoader::get_singleton()->get_cached_paths();
 
 - [Guide: 01-feature-resource-paths-retrieval](01-feature-resource-paths-retrieval)
 - [Guide: 02-refactoring-resource-format-limits](02-refactoring-resource-format-limits)
+- [Guide: 34-feature-loader-extension-index](34-feature-loader-extension-index)
 - [Guide: 37-feature-cached-paths-filters](37-feature-cached-paths-filters)
 
 ## Methods
