@@ -12,6 +12,7 @@
 - [11 Seeds and random streams](11-feature-seed-server)
 - [12 Text to speech](12-feature-tts-server)
 - [15 Settings servers](15-feature-settings-server)
+- [16 Audio settings](16-feature-audio-settings)
 - [34 Loader index by extension](34-feature-loader-extension-index)
 - [35 Simple resource formats](35-feature-simple-resource-format)
 - [36 TOML module](36-feature-toml-module)
@@ -23,6 +24,11 @@
 - [77 Process memory](77-feature-os-process-memory)
 
 **Class reference**
+- [AudioBusListSettings](Class-AudioBusListSettings)
+- [AudioBusSettings](Class-AudioBusSettings)
+- [AudioBusSettingsServer](Class-AudioBusSettingsServer)
+- [AudioSettings](Class-AudioSettings)
+- [AudioSettingsServer](Class-AudioSettingsServer)
 - [DirAccess](Class-DirAccess)
 - [FilesManifest](Class-FilesManifest)
 - [FilesManifestServer](Class-FilesManifestServer)
