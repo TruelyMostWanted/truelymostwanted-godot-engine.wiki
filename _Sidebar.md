@@ -4,8 +4,10 @@
 - [01 Cached resource paths](01-feature-resource-paths-retrieval)
 - [02 No limit on format loaders](02-refactoring-resource-format-limits)
 - [03 Path prefixes](03-feature-path-prefix-server)
+- [39 Recursive directory listing](39-feature-dir-access-recursive-paths)
 
 **Class reference**
+- [DirAccess](Class-DirAccess)
 - [PathInfo](Class-PathInfo)
 - [PathPrefix](Class-PathPrefix)
 - [PathPrefixServer](Class-PathPrefixServer)
