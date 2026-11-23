@@ -1,4 +1,4 @@
-> Template for a feature guide. Copy it to a page named like the feature branch, e.g. `feature-resource-paths-server`.
+> Template for a feature guide. Copy it to a page named like the feature branch, e.g. `03-feature-path-prefix-server` (issue number first, at least two digits).
 > The structure follows the guides of the Godot docs, e.g.
 > [Custom resource format loaders](https://docs.godotengine.org/en/4.4/contributing/development/core_and_modules/custom_resource_format_loaders.html).
 > Every step shows GDScript, C# and C++ (GDExtension). Remove this note.
@@ -13,7 +13,7 @@ What the feature does and which problem it solves. Two or three short paragraphs
 
 - [Class-ClassName](Class-ClassName)
 - Issue: [#N](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/N)
-- Checks: [`feature-name/`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/feature-name) in godot-custom-build-project
+- Checks: [`nn-feature-name/`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/nn-feature-name) in godot-custom-build-project
 
 ## What is not covered
 
