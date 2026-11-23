@@ -16,6 +16,7 @@
 - [36 TOML module](36-feature-toml-module)
 - [37 Filter cached resource paths](37-feature-cached-paths-filters)
 - [39 Recursive directory listing](39-feature-dir-access-recursive-paths)
+- [50 Texture atlas](50-feature-texture-atlas)
 
 **Class reference**
 - [DirAccess](Class-DirAccess)
@@ -33,6 +34,7 @@
 - [ResourceSaver](Class-ResourceSaver)
 - [ResourceTextSerializer](Class-ResourceTextSerializer)
 - [SeedServer](Class-SeedServer)
+- [TextureAtlas](Class-TextureAtlas)
 - [TOML](Class-TOML)
 - [TtsPersona](Class-TtsPersona)
 - [TtsServer](Class-TtsServer)

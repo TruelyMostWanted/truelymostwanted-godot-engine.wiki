@@ -32,6 +32,7 @@ The pages follow the structure of the official [Godot documentation](https://doc
 | PCK packages: read, edit, build, mount and unmount | [Guide](10-feature-pck-package-server) | [`PckPackageServer`](Class-PckPackageServer), [`PckPackage`](Class-PckPackage) | [#10](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/10) | done (exported-build check open) |
 | Seeds and random streams | [Guide](11-feature-seed-server) | [`SeedServer`](Class-SeedServer) | [#11](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/11) | done |
 | Text to speech with personas | [Guide](12-feature-tts-server) | [`TtsServer`](Class-TtsServer), [`TtsPersona`](Class-TtsPersona) | [#12](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/12) | done (manual speech test open) |
+| TextureAtlas: one sprite sheet with named regions | [Guide](50-feature-texture-atlas) | [`TextureAtlas`](Class-TextureAtlas) | [#50](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/50) | done (inspector in #51) |
 | Settings servers | – | `SettingsServer` and domains | [#14](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/14)–[#30](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/30) | planned |
 
 Decisions of the concept issues: [Design decisions](Design-Decisions). Order and dependencies: [tracker #32](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/32).
