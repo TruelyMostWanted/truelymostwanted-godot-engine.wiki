@@ -280,7 +280,7 @@ Dictionary slots = ResourceLoader::get_singleton()->load_manifest(saves);
 Other limits:
 
 - **Type filter:** only built-in and GDExtension classes filter. A script class name (`class_name`) in `type_hint` does not filter and is not passed to the loaders. The type is read from the file header; for files whose type cannot be read without loading, the file is kept and loading decides.
-- **One request per file:** `load_threaded_request_manifest()` starts one request per path. The worker thread pool queues them; for thousands of files `load_manifest()` on a thread of your own can be faster (see the timing printed by the checks).
+- **One request per file:** `load_threaded_request_manifest()` starts one request per path. The worker thread pool queues them and loads them in parallel; with 1,000 small files this was about 1.5–2× faster than `load_manifest()` (see below).
 - **Depth:** recursion stops at 64 folder levels below a manifest folder (protection against link loops). Hidden folders are skipped.
 - **Order:** paths are sorted per folder, not globally.
 - Measured with 1,000 small `.tres` files in two folders on a desktop PC (editor build): listing 3.3 ms, `load_manifest()` 367 ms, threaded loading (one request per file) 180–240 ms. Listing is cheap; the time is spent loading the files.
