@@ -3,8 +3,12 @@
 **Guides**
 - [01 Cached resource paths](01-feature-resource-paths-retrieval)
 - [02 No limit on format loaders](02-refactoring-resource-format-limits)
+- [03 Path prefixes](03-feature-path-prefix-server)
 
 **Class reference**
+- [PathInfo](Class-PathInfo)
+- [PathPrefix](Class-PathPrefix)
+- [PathPrefixServer](Class-PathPrefixServer)
 - [ResourceLoader](Class-ResourceLoader)
 - [ResourceSaver](Class-ResourceSaver)
 

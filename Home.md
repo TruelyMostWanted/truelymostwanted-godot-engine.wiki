@@ -20,7 +20,7 @@ The pages follow the structure of the official [Godot documentation](https://doc
 |---|---|---|---|---|
 | List the paths of cached resources | [Guide](01-feature-resource-paths-retrieval) | [`ResourceLoader`](Class-ResourceLoader) | [#1](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1) | in review |
 | ResourceLoader/ResourceSaver without the limit of 64 formats | [Guide](02-refactoring-resource-format-limits) | [`ResourceLoader`](Class-ResourceLoader), [`ResourceSaver`](Class-ResourceSaver) | [#2](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2) | in review |
-| Path prefixes (`exec://`, `appdata://`, …) and safe path resolution | – | `PathPrefixServer`, `PathPrefix`, `PathInfo` | [#3](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3) | planned |
+| Path prefixes (`exec://`, `appdata://`, …) and safe path resolution | [Guide](03-feature-path-prefix-server) | [`PathPrefixServer`](Class-PathPrefixServer), [`PathPrefix`](Class-PathPrefix), [`PathInfo`](Class-PathInfo) | [#3](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3) | in review |
 | Text formats for resources (JSON, INI, CSV) | – | – | [#5](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/5) | planned |
 | File manifests | – | `FilesManifest`, `FilesManifestServer` | [#7](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/7), [#8](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/8) | planned |
 | Resource database and preload lists | – | `ResourceDatabase`, `PreloadList` | [#9](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/9) | planned |

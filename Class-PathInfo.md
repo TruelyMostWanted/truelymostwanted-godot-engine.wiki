@@ -1,0 +1,186 @@
+# PathInfo
+
+**Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+
+All forms and facts of one path, as resolved by [PathPrefixServer](Class-PathPrefixServer).
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [available](#available)<br>
+&emsp;5.2\. [base_dir](#base_dir)<br>
+&emsp;5.3\. [error](#error)<br>
+&emsp;5.4\. [error_message](#error_message)<br>
+&emsp;5.5\. [extension](#extension)<br>
+&emsp;5.6\. [file_name](#file_name)<br>
+&emsp;5.7\. [global_path](#global_path)<br>
+&emsp;5.8\. [local_path](#local_path)<br>
+&emsp;5.9\. [locked](#locked)<br>
+&emsp;5.10\. [prefix](#prefix)<br>
+&emsp;5.11\. [read_only](#read_only)<br>
+&emsp;5.12\. [relative_path](#relative_path)<br>
+&emsp;5.13\. [source_path](#source_path)<br>
+&emsp;5.14\. [valid](#valid)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [exists](#exists)<br>
+&emsp;6.2\. [is_dir](#is_dir)
+<!-- /toc -->
+
+## Description
+
+A `PathInfo` is returned by `PathPrefixServer.resolve()` and `PathPrefixServer.resolve_safe()`. It holds the path as given, its canonical prefixed form, its OS path and the facts of its prefix, so that callers do not have to compute them one by one. It is read-only after creation.
+
+**GDScript**
+```gdscript
+var info := PathPrefixServer.resolve("USER://saves\\a.json")
+if info.valid:
+	print(info.local_path)  # user://saves/a.json
+	print(info.global_path) # the OS path inside the user data folder
+else:
+	push_error(info.error_message)
+```
+
+**C#**
+```csharp
+PathInfo info = PathPrefixServer.Resolve("USER://saves\\a.json");
+if (info.Valid)
+{
+    GD.Print(info.LocalPath);
+    GD.Print(info.GlobalPath);
+}
+else
+{
+    GD.PushError(info.ErrorMessage);
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<PathInfo> info = PathPrefixServer::get_singleton()->resolve("USER://saves\\a.json");
+if (info->is_valid()) {
+	UtilityFunctions::print(info->get_local_path());
+} else {
+	UtilityFunctions::push_error(info->get_error_message());
+}
+```
+
+## Tutorials
+
+- [Guide: 03-feature-path-prefix-server](03-feature-path-prefix-server)
+
+## Properties
+
+All properties are read-only.
+
+| Type | Name | Default |
+|---|---|---|
+| `bool` | [available](#available) | `false` |
+| `String` | [base_dir](#base_dir) | `""` |
+| `Error` | [error](#error) | `ERR_UNCONFIGURED` |
+| `String` | [error_message](#error_message) | `""` |
+| `String` | [extension](#extension) | `""` |
+| `String` | [file_name](#file_name) | `""` |
+| `String` | [global_path](#global_path) | `""` |
+| `String` | [local_path](#local_path) | `""` |
+| `bool` | [locked](#locked) | `false` |
+| `String` | [prefix](#prefix) | `""` |
+| `bool` | [read_only](#read_only) | `false` |
+| `String` | [relative_path](#relative_path) | `""` |
+| `String` | [source_path](#source_path) | `""` |
+| `bool` | [valid](#valid) | `false` |
+
+## Methods
+
+| Return | Signature |
+|---|---|
+| `bool` | [exists](#exists)() const |
+| `bool` | [is_dir](#is_dir)() const |
+
+## Property Descriptions
+
+### available
+`bool` **available** · getter `is_available()`
+
+`true` if the prefix of the path works on this platform and in this build.
+
+### base_dir
+`String` **base_dir** · getter `get_base_dir()`
+
+The folder of the path in its local form, for example `user://saves` for `user://saves/a.json`. Directly below a prefix this is the prefix itself.
+
+### error
+`Error` **error** · getter `get_error()`
+
+`OK` if the path is valid, otherwise the reason: `ERR_FILE_BAD_PATH` for unknown prefixes, `..` segments that leave the root, paths without a prefix in `resolve_safe()` and paths outside the allowed roots; `ERR_UNAVAILABLE` for prefixes that do not work on this platform; `ERR_FILE_NO_PERMISSION` for read-only paths requested for writing; `ERR_INVALID_PARAMETER` for an empty path.
+
+### error_message
+`String` **error_message** · getter `get_error_message()`
+
+A readable description of `error`. Empty if the path is valid.
+
+### extension
+`String` **extension** · getter `get_extension()`
+
+The extension of `file_name` without the dot, for example `json`.
+
+### file_name
+`String` **file_name** · getter `get_file_name()`
+
+The last segment of the path, for example `a.json`.
+
+### global_path
+`String` **global_path** · getter `get_global_path()`
+
+The path in the file system of the OS, with `/` as separator. Empty where there is no such path, for example for `res://` files inside a PCK. On the Web, `user://` maps to the in-browser file system (`/userfs/...`).
+
+### local_path
+`String` **local_path** · getter `get_local_path()`
+
+The canonical prefixed form: prefix in lowercase, `/` as separator, `.` and `..` resolved. Use it to compare paths and as a cache key. Empty for an OS path that is not below any prefix.
+
+### locked
+`bool` **locked** · getter `is_locked()`
+
+`true` if the prefix is an engine prefix (`res://`, `user://`, `uid://`, `pipe://`, `exec://`).
+
+### prefix
+`String` **prefix** · getter `get_prefix()`
+
+The canonical prefix, for example `user://`. Empty for an OS path that is not below any prefix.
+
+### read_only
+`bool` **read_only** · getter `is_read_only()`
+
+`true` if the prefix cannot be written to, for example `res://` in an exported project.
+
+### relative_path
+`String` **relative_path** · getter `get_relative_path()`
+
+The part after the prefix, for example `saves/a.json`.
+
+### source_path
+`String` **source_path** · getter `get_source_path()`
+
+The path exactly as it was given.
+
+### valid
+`bool` **valid** · getter `is_valid()`
+
+`true` if the path was resolved. If `false`, see `error` and `error_message`.
+
+## Method Descriptions
+
+### exists
+`bool` **exists**() const
+
+Returns `true` if a file or a folder exists at this path. This touches the file system. Returns `false` if the path is not valid.
+
+### is_dir
+`bool` **is_dir**() const
+
+Returns `true` if a folder exists at this path. This touches the file system. Returns `false` if the path is not valid.
