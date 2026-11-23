@@ -18,6 +18,7 @@
 - [37 Filter cached resource paths](37-feature-cached-paths-filters)
 - [39 Recursive directory listing](39-feature-dir-access-recursive-paths)
 - [50 Texture atlas](50-feature-texture-atlas)
+- [53 Loader index for scripts](53-feature-loader-index-scripts)
 
 **Class reference**
 - [DirAccess](Class-DirAccess)

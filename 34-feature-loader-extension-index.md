@@ -34,7 +34,7 @@ There is nothing to call: `load()`, `exists()`, `load_threaded_request()`, `get_
 - No new script API.
 - No index for savers: savers choose by resource instance (`_recognize()`), not only by path.
 - `get_resource_type()`, `get_resource_script_class()` and `get_resource_uid()` still ask every loader, because loaders may answer them for paths they do not recognize.
-- Loaders in scripts, C# and GDExtension, the binary loader and the importer are not indexed yet (see below and [#53](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/53)).
+- Since [#53](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/53), loaders in scripts, C# and GDExtension that only override `_get_recognized_extensions()` and the binary loader are indexed too; see [53 Loader index for scripts](53-feature-loader-index-scripts).
 
 ## Which loaders are indexed
 
@@ -121,6 +121,6 @@ Inside the engine (C++ module), override `recognizes_path_by_extension()` and re
   | 19 built-in + 100 C++ loaders at the front | unrecognized | 438 ms | 147 ms |
 
   The remaining ~10–16 µs per path are the always-asked binary loader and the importer's file check.
-- 100 extra GDScript loaders are not indexed yet: `exists()` takes about 103 µs per path instead of 47 µs. [#53](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/53) extends the index to them.
+- 100 extra GDScript loaders were not indexed before [#53](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/53); now they are (measurements on the page [53 Loader index for scripts](53-feature-loader-index-scripts)).
 - An extension with dots (`tar.gz`) is indexed under its last part (`gz`); the loader still checks the full suffix.
 - The index is rebuilt whenever a loader is added or removed. Loads that are already running keep the list and index they started with.

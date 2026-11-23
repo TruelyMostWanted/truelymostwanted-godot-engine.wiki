@@ -24,12 +24,14 @@ A singleton for loading resource files.
 &emsp;4.9\. [register_extension](#register_extension)<br>
 &emsp;4.10\. [unregister_extension](#unregister_extension)<br>
 &emsp;4.11\. [add_resource_format_loader](#add_resource_format_loader)<br>
-&emsp;4.12\. [remove_resource_format_loader](#remove_resource_format_loader)
+&emsp;4.12\. [remove_resource_format_loader](#remove_resource_format_loader)<br>
+&emsp;4.13\. [refresh_format_index](#refresh_format_index)<br>
+&emsp;4.14\. [get_resource_type](#get_resource_type)
 <!-- /toc -->
 
 ## Description
 
-`ResourceLoader` loads resource files and keeps loaded resources in a cache. This engine adds `get_cached_paths()`, which lists the paths of all cached resources, three filters on the cache (`get_cached_paths_for_type()`, `get_cached_paths_with_extension()`, `get_cached_paths_in_directory()`, see [37-feature-cached-paths-filters](37-feature-cached-paths-filters)), removes the limit of 64 registered format loaders (see [02-refactoring-resource-format-limits](02-refactoring-resource-format-limits)) finds loaders through an index by extension (see [34-feature-loader-extension-index](34-feature-loader-extension-index)), registers simple formats with one call (`register_extension()`, `unregister_extension()`, `is_extension_registered()`, see [35-feature-simple-resource-format](35-feature-simple-resource-format)) and loads the files of a `FilesManifest` (`get_manifest_paths()`, `load_manifest()`, `load_threaded_request_manifest()`, see [07-feature-files-manifest](07-feature-files-manifest)). It is available as `ResourceLoader` in GDScript, as the static class `ResourceLoader` in C# (instance type `ResourceLoaderInstance`) and through `ResourceLoader::get_singleton()` in GDExtension.
+`ResourceLoader` loads resource files and keeps loaded resources in a cache. This engine adds `get_cached_paths()`, which lists the paths of all cached resources, three filters on the cache (`get_cached_paths_for_type()`, `get_cached_paths_with_extension()`, `get_cached_paths_in_directory()`, see [37-feature-cached-paths-filters](37-feature-cached-paths-filters)), removes the limit of 64 registered format loaders (see [02-refactoring-resource-format-limits](02-refactoring-resource-format-limits)) finds loaders through an index by extension (see [34-feature-loader-extension-index](34-feature-loader-extension-index); script, C#, GDExtension and binary loaders are indexed too and `refresh_format_index()` reads changed lists again, see [53-feature-loader-index-scripts](53-feature-loader-index-scripts)), registers simple formats with one call (`register_extension()`, `unregister_extension()`, `is_extension_registered()`, see [35-feature-simple-resource-format](35-feature-simple-resource-format)) and loads the files of a `FilesManifest` (`get_manifest_paths()`, `load_manifest()`, `load_threaded_request_manifest()`, see [07-feature-files-manifest](07-feature-files-manifest)). It is available as `ResourceLoader` in GDScript, as the static class `ResourceLoader` in C# (instance type `ResourceLoaderInstance`) and through `ResourceLoader::get_singleton()` in GDExtension.
 
 **GDScript**
 ```gdscript
@@ -52,6 +54,7 @@ PackedStringArray paths = ResourceLoader::get_singleton()->get_cached_paths();
 - [Guide: 02-refactoring-resource-format-limits](02-refactoring-resource-format-limits)
 - [Guide: 07-feature-files-manifest](07-feature-files-manifest)
 - [Guide: 34-feature-loader-extension-index](34-feature-loader-extension-index)
+- [Guide: 53-feature-loader-index-scripts](53-feature-loader-index-scripts)
 - [Guide: 37-feature-cached-paths-filters](37-feature-cached-paths-filters)
 - [Guide: 35-feature-simple-resource-format](35-feature-simple-resource-format)
 
@@ -71,6 +74,8 @@ PackedStringArray paths = ResourceLoader::get_singleton()->get_cached_paths();
 | `Error` | [unregister_extension](#unregister_extension)(extension: `String`) |
 | `void` | [add_resource_format_loader](#add_resource_format_loader)(format_loader: `ResourceFormatLoader`, at_front: `bool` = false) *(changed: no limit)* |
 | `void` | [remove_resource_format_loader](#remove_resource_format_loader)(format_loader: `ResourceFormatLoader`) *(changed: thread-safe)* |
+| `void` | [refresh_format_index](#refresh_format_index)() |
+| `String` | [get_resource_type](#get_resource_type)(path: `String`) *(changed: asks only the loaders that may recognize the path)* |
 
 ## Method Descriptions
 
@@ -403,3 +408,58 @@ Registers a new `ResourceFormatLoader`. There is no upper bound on the number of
 Unregisters the given `ResourceFormatLoader`. Prints an error if it was not registered.
 
 **Note:** Thread-safe. A load that is already running finishes with the list of loaders it started with.
+
+### refresh_format_index
+
+`void` **refresh_format_index**()
+
+Reads the recognized extensions of every registered `ResourceFormatLoader` again and rebuilds the index that finds loaders by the extension of a path.
+
+The list of a loader is read when it is added with `add_resource_format_loader()`. Call this method after a loader implemented in a script, in C# or in a GDExtension changes the list returned by `_get_recognized_extensions()`, or after its script changed. Until then, paths with a newly added extension do not reach the loader. Removing and adding the loader again has the same effect.
+
+Loaders implemented in C++ do not need this: their lists are read again automatically when new resource classes register their extensions.
+
+**GDScript**
+```gdscript
+my_loader.extensions = PackedStringArray(["mydata"])
+ResourceLoader.refresh_format_index()
+print(ResourceLoader.exists("res://level.mydata")) # Asks my_loader.
+```
+
+**C#**
+```csharp
+myLoader.Extensions = ["mydata"];
+ResourceLoader.RefreshFormatIndex();
+GD.Print(ResourceLoader.Exists("res://level.mydata")); // Asks myLoader.
+```
+
+**C++ (GDExtension)**
+```cpp
+my_loader->extensions.push_back("mydata");
+ResourceLoader::get_singleton()->refresh_format_index();
+```
+
+**Note:** Thread-safe. The lists are read without holding a lock, so script code in `_get_recognized_extensions()` may call `ResourceLoader`. See [53-feature-loader-index-scripts](53-feature-loader-index-scripts).
+
+### get_resource_type
+
+`String` **get_resource_type**(path: `String`)
+
+Returns the resource type associated with a given resource path.
+
+Only the loaders that may recognize the path are asked: those whose `_get_recognized_extensions()` contain the path's extension, and those that recognize paths in another way (for example by implementing `_recognize_path()`, or by an `.import` file).
+
+**GDScript**
+```gdscript
+print(ResourceLoader.get_resource_type("res://icon.svg")) # CompressedTexture2D
+```
+
+**C#**
+```csharp
+GD.Print(ResourceLoader.GetResourceType("res://icon.svg")); // CompressedTexture2D
+```
+
+**C++ (GDExtension)**
+```cpp
+String type = ResourceLoader::get_singleton()->get_resource_type("res://icon.svg");
+```
