@@ -1,0 +1,201 @@
+# AudioMixerChannel
+
+**Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+
+The definition of one [AudioMixerServer](Class-AudioMixerServer) channel.
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Enumerations](#enumerations)<br>
+&emsp;5.1\. [enum QueueMode](#enum-queuemode)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [bus](#bus)<br>
+&emsp;6.2\. [channel_name](#channel_name)<br>
+&emsp;6.3\. [default_fade_time](#default_fade_time)<br>
+&emsp;6.4\. [loop_entry](#loop_entry)<br>
+&emsp;6.5\. [pause_with_tree](#pause_with_tree)<br>
+&emsp;6.6\. [pitch_scale](#pitch_scale)<br>
+&emsp;6.7\. [polyphony](#polyphony)<br>
+&emsp;6.8\. [preload_next](#preload_next)<br>
+&emsp;6.9\. [queue_mode](#queue_mode)<br>
+&emsp;6.10\. [stop_on_scene_change](#stop_on_scene_change)<br>
+&emsp;6.11\. [volume_db](#volume_db)
+<!-- /toc -->
+
+## Description
+
+An `AudioMixerChannel` defines one named channel of the [AudioMixerServer](Class-AudioMixerServer), for example `music`, `ambience` or `voice`: the audio bus it plays on, its volume and pitch, how many one-shots may overlap, and what happens at the end of its queue.
+
+Channels are usually collected in an [AudioMixerLayout](Class-AudioMixerLayout) that is loaded at startup (project setting `audio/mixer/default_layout`), but they can also be added from code with `AudioMixerServer.add_channel()`.
+
+The channel plays on an existing bus of the [AudioServer](https://docs.godotengine.org/en/stable/classes/class_audioserver.html). The mixer never creates, removes or changes buses; the bus volume (for example a player's music volume) multiplies with the channel volume.
+
+The name of the channel is the property `channel_name`, not `name`, because `Resource` already has `resource_name`.
+
+**Note:** Changing a property of a channel that is already added to the `AudioMixerServer` does not change running voices. Call `AudioMixerServer.add_channel()` again with the changed channel to apply it.
+
+**GDScript**
+```gdscript
+var ambience = AudioMixerChannel.new()
+ambience.channel_name = &"ambience"
+ambience.bus = &"Ambience"
+ambience.volume_db = -6.0
+ambience.queue_mode = AudioMixerChannel.QUEUE_MODE_SHUFFLE
+ambience.default_fade_time = 3.0
+ResourceSaver.save(ambience, "user://ambience.tres")
+
+AudioMixerServer.add_channel(ambience)
+```
+
+**C#**
+```csharp
+var ambience = new AudioMixerChannel
+{
+    ChannelName = "ambience",
+    Bus = "Ambience",
+    VolumeDb = -6.0f,
+    QueueMode = AudioMixerChannel.QueueModeEnum.Shuffle,
+    DefaultFadeTime = 3.0f,
+};
+ResourceSaver.Save(ambience, "user://ambience.tres");
+
+AudioMixerServer.AddChannel(ambience);
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/audio_mixer_channel.hpp>
+#include <godot_cpp/classes/audio_mixer_server.hpp>
+#include <godot_cpp/classes/resource_saver.hpp>
+
+Ref<AudioMixerChannel> ambience;
+ambience.instantiate();
+ambience->set_channel_name("ambience");
+ambience->set_bus("Ambience");
+ambience->set_volume_db(-6.0f);
+ambience->set_queue_mode(AudioMixerChannel::QUEUE_MODE_SHUFFLE);
+ambience->set_default_fade_time(3.0f);
+ResourceSaver::get_singleton()->save(ambience, "user://ambience.tres");
+
+AudioMixerServer::get_singleton()->add_channel(ambience);
+```
+
+## Tutorials
+
+- [Guide: 74-feature-audio-mixer-server](74-feature-audio-mixer-server)
+
+## Properties
+
+| Type | Name | Default |
+|---|---|---|
+| `StringName` | [bus](#bus) | `&"Master"` |
+| `StringName` | [channel_name](#channel_name) | `&""` |
+| `float` | [default_fade_time](#default_fade_time) | `0.0` |
+| `bool` | [loop_entry](#loop_entry) | `false` |
+| `bool` | [pause_with_tree](#pause_with_tree) | `false` |
+| `float` | [pitch_scale](#pitch_scale) | `1.0` |
+| `int` | [polyphony](#polyphony) | `1` |
+| `bool` | [preload_next](#preload_next) | `false` |
+| `QueueMode` | [queue_mode](#queue_mode) | `0` |
+| `bool` | [stop_on_scene_change](#stop_on_scene_change) | `false` |
+| `float` | [volume_db](#volume_db) | `0.0` |
+
+## Methods
+
+None besides the property accessors.
+
+## Enumerations
+
+### enum QueueMode
+
+What happens when an entry of the queue ends. C#: `AudioMixerChannel.QueueModeEnum` (the enum has the suffix `Enum` because the property `QueueMode` has the same name), for example `AudioMixerChannel.QueueModeEnum.LoopQueue`.
+
+| Constant | Value | Description |
+|---|---|---|
+| `QUEUE_MODE_STOP` | 0 | After an entry ends, the next entry plays. After the last entry, the channel stops and `AudioMixerServer.queue_finished` is emitted. |
+| `QUEUE_MODE_LOOP_QUEUE` | 1 | After an entry ends, the next entry plays. After the last entry, the queue starts again at the first entry. |
+| `QUEUE_MODE_SHUFFLE` | 2 | After an entry ends, a random other entry plays. The queue never finishes. |
+
+## Property Descriptions
+
+### bus
+`StringName` **bus** = `&"Master"`
+- `void set_bus(value: StringName)`
+- `StringName get_bus()`
+
+The audio bus the channel plays on. If the bus does not exist when a voice starts, the voice plays on `Master` and a warning is printed once.
+
+### channel_name
+`StringName` **channel_name** = `&""`
+- `void set_channel_name(value: StringName)`
+- `StringName get_channel_name()`
+
+The name of the channel, used as key in all `AudioMixerServer` methods. It must not be empty.
+
+### default_fade_time
+`float` **default_fade_time** = `0.0`
+- `void set_default_fade_time(value: float)`
+- `float get_default_fade_time()`
+
+The cross-fade time in seconds used by `AudioMixerServer.next()`, `AudioMixerServer.previous()` and `AudioMixerServer.change_index()` when their `fade_time` is negative, and by `stop_on_scene_change`. `0.0` switches at once.
+
+### loop_entry
+`bool` **loop_entry** = `false`
+- `void set_loop_entry(value: bool)`
+- `bool is_loop_entry()`
+
+If `true`, the current entry starts again when it ends instead of advancing the queue. The restart happens in the next frame; for a seamless loop, use the loop setting of the stream itself (for example `AudioStreamWAV.loop_mode`).
+
+### pause_with_tree
+`bool` **pause_with_tree** = `false`
+- `void set_pause_with_tree(value: bool)`
+- `bool is_pause_with_tree()`
+
+If `true`, the channel pauses while `SceneTree.paused` is `true` and resumes with the tree. If `false`, the channel keeps playing, for example music in a pause menu. Has no effect when the main loop is not a `SceneTree`.
+
+### pitch_scale
+`float` **pitch_scale** = `1.0`
+- `void set_pitch_scale(value: float)`
+- `float get_pitch_scale()`
+
+The pitch and tempo of the channel, as in `AudioStreamPlayer.pitch_scale`. Must be greater than `0.0`.
+
+### polyphony
+`int` **polyphony** = `1`
+- `void set_polyphony(value: int)`
+- `int get_polyphony()`
+
+The maximum number of one-shots started with `AudioMixerServer.play_one_shot()` that play at the same time on this channel. When another one starts, the oldest one is stopped. Ranges from `1` to `128`.
+
+### preload_next
+`bool` **preload_next** = `false`
+- `void set_preload_next(value: bool)`
+- `bool is_preload_next()`
+
+If `true`, the next queue entry given as a path is loaded in the background (with `ResourceLoader.load_threaded_request()`) while the current entry plays, so switching does not block. Not used in `QUEUE_MODE_SHUFFLE`. In exports without threads (the default Web export), the load still runs on the main thread, only earlier.
+
+### queue_mode
+`QueueMode` **queue_mode** = `0`
+- `void set_queue_mode(value: QueueMode)`
+- `QueueMode get_queue_mode()`
+
+What happens when an entry of the queue ends. See `QueueMode`.
+
+### stop_on_scene_change
+`bool` **stop_on_scene_change** = `false`
+- `void set_stop_on_scene_change(value: bool)`
+- `bool is_stop_on_scene_change()`
+
+If `true`, voices that were started in another scene than the current one are stopped (with a fade of `default_fade_time`) after `SceneTree.change_scene_to_file()` or `SceneTree.change_scene_to_packed()`. If `false`, the channel keeps playing across scene changes. Has no effect when the main loop is not a `SceneTree`.
+
+### volume_db
+`float` **volume_db** = `0.0`
+- `void set_volume_db(value: float)`
+- `float get_volume_db()`
+
+The initial volume of the channel in decibels. Change the volume at runtime with `AudioMixerServer.set_channel_volume_db()`.

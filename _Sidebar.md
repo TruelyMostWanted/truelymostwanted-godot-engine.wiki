@@ -21,12 +21,16 @@
 - [50 Texture atlas](50-feature-texture-atlas)
 - [53 Loader index for scripts](53-feature-loader-index-scripts)
 - [68 XML and serialize()](68-feature-xml-and-unified-serializer)
+- [74 Audio mixer](74-feature-audio-mixer-server)
 - [77 Process memory](77-feature-os-process-memory)
 
 **Class reference**
 - [AudioBusListSettings](Class-AudioBusListSettings)
 - [AudioBusSettings](Class-AudioBusSettings)
 - [AudioBusSettingsServer](Class-AudioBusSettingsServer)
+- [AudioMixerChannel](Class-AudioMixerChannel)
+- [AudioMixerLayout](Class-AudioMixerLayout)
+- [AudioMixerServer](Class-AudioMixerServer)
 - [AudioSettings](Class-AudioSettings)
 - [AudioSettingsServer](Class-AudioSettingsServer)
 - [DirAccess](Class-DirAccess)
