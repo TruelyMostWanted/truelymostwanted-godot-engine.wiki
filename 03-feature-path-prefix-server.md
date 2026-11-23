@@ -12,8 +12,9 @@
 7\. [Registering a prefix per platform](#registering-a-prefix-per-platform)<br>
 8\. [Default prefixes](#default-prefixes)<br>
 9\. [Resolving a path](#resolving-a-path)<br>
-10\. [Checking untrusted paths](#checking-untrusted-paths)<br>
-11\. [Limitations](#limitations)
+10\. [Turning a global path back into a prefixed path](#turning-a-global-path-back-into-a-prefixed-path)<br>
+11\. [Checking untrusted paths](#checking-untrusted-paths)<br>
+12\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## Introduction
@@ -214,6 +215,40 @@ GD.Print(info.GlobalPath);
 Ref<PathInfo> info = PathPrefixServer::get_singleton()->resolve("USER://saves\\a.json");
 UtilityFunctions::print(info->get_local_path());
 ```
+
+## Turning a global path back into a prefixed path
+
+`localize()` is the reverse of `globalize()`: it takes an OS path and returns the prefixed path for it. Every registered prefix that is a folder (`register_prefix_folder()`, the default prefixes, `exec://`, and callables or `PathPrefix` subclasses that implement `_localize()`) is checked. The prefix with the deepest folder wins; on a tie the earlier registration wins. If no prefix contains the path, the result is empty. `resolve()` does the same for an absolute OS path and fills `local_path`, `prefix` and `relative_path` of the returned `PathInfo`.
+
+**GDScript**
+```gdscript
+var global_path := PathPrefixServer.globalize("appdata://saves/slot_1.json")
+var local_path := PathPrefixServer.localize(global_path)  # "appdata://saves/slot_1.json"
+
+var info := PathPrefixServer.resolve(global_path)
+print(info.prefix, " ", info.relative_path)  # "appdata:// saves/slot_1.json"
+```
+
+**C#**
+```csharp
+string globalPath = PathPrefixServer.Globalize("appdata://saves/slot_1.json");
+string localPath = PathPrefixServer.Localize(globalPath); // "appdata://saves/slot_1.json"
+
+PathInfo info = PathPrefixServer.Resolve(globalPath);
+GD.Print(info.Prefix, " ", info.RelativePath); // "appdata:// saves/slot_1.json"
+```
+
+**C++ (GDExtension)**
+```cpp
+PathPrefixServer *server = PathPrefixServer::get_singleton();
+String global_path = server->globalize("appdata://saves/slot_1.json");
+String local_path = server->localize(global_path); // "appdata://saves/slot_1.json"
+
+Ref<PathInfo> info = server->resolve(global_path);
+UtilityFunctions::print(info->get_prefix(), " ", info->get_relative_path());
+```
+
+A prefix registered with callables can be reversed only if it gets a `localize` callable (the fourth argument of `register_prefix_callable()`); a `PathPrefix` subclass implements `_localize()`. Prefixes without it are skipped. Files inside a PCK have no OS path, so there is nothing to reverse for them.
 
 ## Checking untrusted paths
 
