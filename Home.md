@@ -1,1 +1,32 @@
-Welcome to the truelymostwanted-godot-engine wiki!
+# truely-godot-engine
+
+Documentation of the features of **truely-godot-engine**, a fork of [Godot Engine](https://github.com/godotengine/godot)
+that brings systems of [godot-file-system](https://github.com/TruelyMostWanted/godot-file-system) and
+[godot-core-systems](https://github.com/TruelyMostWanted/godot-core-systems) into the engine.
+Every feature can be used from **GDScript**, **C#** and **GDExtension (C++)**, and is designed for all platforms including the **Web** export.
+
+The pages follow the structure of the official [Godot documentation](https://docs.godotengine.org/en/stable/):
+**guides** explain how to use a feature, **class references** list its API.
+
+## Features
+
+| Feature | Guide | Classes | Issue | Status |
+|---|---|---|---|---|
+| ResourceLoader/ResourceSaver without the limit of 64 formats | – | `ResourceLoader`, `ResourceSaver` | [#2](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2) | planned |
+| Path prefixes (`exec://`, `appdata://`, …) | – | `PathPrefixServer` | [#3](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3) | planned |
+| Text formats for resources (JSON, INI, CSV) | – | – | [#5](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/5) | planned |
+| File manifests | – | `FilesManifest`, `FilesManifestServer` | [#7](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/7), [#8](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/8) | planned |
+| Resource database and preload lists | – | `ResourceDatabase`, `PreloadList` | [#9](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/9) | planned |
+| PCK packages | – | `PckPackageServer`, `PckPackage` | [#10](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/10) | planned |
+| Seeds and random streams | – | `SeedServer` | [#11](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/11) | planned |
+| Text to speech | – | `TtsServer`, `TtsPersona` | [#12](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/12) | planned |
+| Settings servers | – | `SettingsServer` and domains | [#14](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/14)–[#30](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/30) | planned |
+
+Order and dependencies: [tracker #32](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/32).
+
+## For contributors
+
+- [Template-Guide](Template-Guide) and [Template-Class-Reference](Template-Class-Reference): copy for a new page.
+- Rules: [`truely/CONVENTIONS.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/CONVENTIONS.md),
+  workflow: [`truely/FEATURE-WORKFLOW.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/FEATURE-WORKFLOW.md).
+- Feature checks in GDScript and C#: [godot-custom-build-project](https://github.com/TruelyMostWanted/godot-custom-build-project).
