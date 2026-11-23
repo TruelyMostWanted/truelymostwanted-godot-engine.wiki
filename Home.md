@@ -26,7 +26,7 @@ The pages follow the structure of the official [Godot documentation](https://doc
 | File manifests | – | `FilesManifest`, `FilesManifestServer` | [#7](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/7), [#8](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/8) | planned |
 | Resource database and preload lists | – | `ResourceDatabase`, `PreloadList` | [#9](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/9) | planned |
 | PCK packages | – | `PckPackageServer`, `PckPackage` | [#10](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/10) | planned |
-| Seeds and random streams | – | `SeedServer` | [#11](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/11) | planned |
+| Seeds and random streams | [Guide](11-feature-seed-server) | [`SeedServer`](Class-SeedServer) | [#11](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/11) | in review |
 | Text to speech | – | `TtsServer`, `TtsPersona` | [#12](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/12) | planned |
 | Settings servers | – | `SettingsServer` and domains | [#14](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/14)–[#30](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/30) | planned |
 
