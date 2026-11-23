@@ -5,6 +5,7 @@
 - [02 No limit on format loaders](02-refactoring-resource-format-limits)
 - [03 Path prefixes](03-feature-path-prefix-server)
 - [11 Seeds and random streams](11-feature-seed-server)
+- [37 Filter cached resource paths](37-feature-cached-paths-filters)
 - [39 Recursive directory listing](39-feature-dir-access-recursive-paths)
 
 **Class reference**
