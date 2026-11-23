@@ -1,0 +1,639 @@
+# SettingsServer
+
+**Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+
+Base class of the settings servers: one domain of player settings (audio, video, language, game options, ...) that is loaded, applied and saved.
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [applied(names: `PackedStringArray`)](#appliednames-packedstringarray)<br>
+&emsp;5.2\. [confirmation_finished(kept: `bool`)](#confirmation_finishedkept-bool)<br>
+&emsp;5.3\. [confirmation_requested(timeout_sec: `float`)](#confirmation_requestedtimeout_sec-float)<br>
+&emsp;5.4\. [loaded()](#loaded)<br>
+&emsp;5.5\. [reset()](#reset)<br>
+&emsp;5.6\. [restart_required(names: `PackedStringArray`)](#restart_requirednames-packedstringarray)<br>
+&emsp;5.7\. [retrieved()](#retrieved)<br>
+&emsp;5.8\. [saved()](#saved)<br>
+&emsp;5.9\. [value_changed(name: `StringName`, value: `Variant`)](#value_changedname-stringname-value-variant)<br>
+6\. [Enumerations](#enumerations)<br>
+&emsp;6.1\. [enum ApplyMode](#enum-applymode)<br>
+&emsp;6.2\. [enum ApplyPhase](#enum-applyphase)<br>
+&emsp;6.3\. [flags SettingFlags](#flags-settingflags)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [_apply](#_apply)<br>
+&emsp;7.2\. [_create_settings](#_create_settings)<br>
+&emsp;7.3\. [_get_apply_phase](#_get_apply_phase)<br>
+&emsp;7.4\. [_get_domain](#_get_domain)<br>
+&emsp;7.5\. [_get_format_version](#_get_format_version)<br>
+&emsp;7.6\. [_is_value_supported](#_is_value_supported)<br>
+&emsp;7.7\. [_migrate](#_migrate)<br>
+&emsp;7.8\. [_retrieve](#_retrieve)<br>
+&emsp;7.9\. [_validate_value](#_validate_value)<br>
+&emsp;7.10\. [apply](#apply)<br>
+&emsp;7.11\. [apply_with_confirmation](#apply_with_confirmation)<br>
+&emsp;7.12\. [bind_setting_callbacks](#bind_setting_callbacks)<br>
+&emsp;7.13\. [bind_setting_property](#bind_setting_property)<br>
+&emsp;7.14\. [bind_setting_singleton_property](#bind_setting_singleton_property)<br>
+&emsp;7.15\. [cancel_pending](#cancel_pending)<br>
+&emsp;7.16\. [clear_session_override](#clear_session_override)<br>
+&emsp;7.17\. [confirm_pending](#confirm_pending)<br>
+&emsp;7.18\. [get_applied_settings](#get_applied_settings)<br>
+&emsp;7.19\. [get_applied_value](#get_applied_value)<br>
+&emsp;7.20\. [get_apply_phase](#get_apply_phase)<br>
+&emsp;7.21\. [get_confirmation_time_left](#get_confirmation_time_left)<br>
+&emsp;7.22\. [get_default_settings](#get_default_settings)<br>
+&emsp;7.23\. [get_default_value](#get_default_value)<br>
+&emsp;7.24\. [get_dirty_values](#get_dirty_values)<br>
+&emsp;7.25\. [get_domain](#get_domain)<br>
+&emsp;7.26\. [get_format_version](#get_format_version)<br>
+&emsp;7.27\. [get_restart_values](#get_restart_values)<br>
+&emsp;7.28\. [get_setting_flags](#get_setting_flags)<br>
+&emsp;7.29\. [get_setting_names](#get_setting_names)<br>
+&emsp;7.30\. [get_settings](#get_settings)<br>
+&emsp;7.31\. [get_storage_folder](#get_storage_folder)<br>
+&emsp;7.32\. [get_storage_format](#get_storage_format)<br>
+&emsp;7.33\. [get_value](#get_value)<br>
+&emsp;7.34\. [has_session_override](#has_session_override)<br>
+&emsp;7.35\. [has_setting](#has_setting)<br>
+&emsp;7.36\. [has_unsaved_changes](#has_unsaved_changes)<br>
+&emsp;7.37\. [is_confirmation_pending](#is_confirmation_pending)<br>
+&emsp;7.38\. [is_dirty](#is_dirty)<br>
+&emsp;7.39\. [is_setting_bound](#is_setting_bound)<br>
+&emsp;7.40\. [is_started](#is_started)<br>
+&emsp;7.41\. [is_value_supported](#is_value_supported)<br>
+&emsp;7.42\. [load](#load)<br>
+&emsp;7.43\. [reset_to_defaults](#reset_to_defaults)<br>
+&emsp;7.44\. [reset_value](#reset_value)<br>
+&emsp;7.45\. [retrieve](#retrieve)<br>
+&emsp;7.46\. [revert](#revert)<br>
+&emsp;7.47\. [save](#save)<br>
+&emsp;7.48\. [set_session_override](#set_session_override)<br>
+&emsp;7.49\. [set_setting_flags](#set_setting_flags)<br>
+&emsp;7.50\. [set_value](#set_value)<br>
+&emsp;7.51\. [unbind_setting](#unbind_setting)<br>
+8\. [Property Descriptions](#property-descriptions)<br>
+&emsp;8.1\. [apply_mode](#apply_mode)<br>
+&emsp;8.2\. [file_path](#file_path)
+<!-- /toc -->
+
+## Description
+
+A [SettingsServer](Class-SettingsServer) manages one **domain** of settings, for example `"audio"` or `"game"`. The values of a domain are the stored properties of a [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) that the domain creates in `_create_settings()`. The server loads them from a file of the player, pushes them to the engine, reads the engine state back and saves the changes. [SettingsServerManager](Class-SettingsServerManager) keeps all settings servers and applies them while the game starts.
+
+**Three copies.** A server holds three copies of its settings resource:
+
+- **defaults** (`get_default_settings()`): the values a player gets without a settings file. They are built in this order: the default values of the class, then the engine state captured at startup (`_retrieve()` and the getters of the bindings), then an optional `res://` resource named in the project setting `settings/defaults/<domain>`, for example `settings/defaults/audio = "res://audio_defaults.tres"`. Only the properties that exist in both resources are taken from that resource.
+- **applied** (`get_applied_settings()`): what the engine uses now.
+- **pending** (`get_settings()`): what `set_value()` changes. `get_dirty_values()` lists the values that differ from the applied copy.
+
+**Apply mode.** In `APPLY_MODE_IMMEDIATE` (the default), every `set_value()` calls `apply()` at once. In `APPLY_MODE_MANUAL` the changes stay pending until you call `apply()`, for an options menu with an "Apply" button; `revert()` drops them. `apply()` pushes the changed values to the engine and emits `applied`.
+
+**Bindings.** A setting is pushed to the engine in one of three ways: a property of an object (`bind_setting_property()`), a property of an engine singleton (`bind_setting_singleton_property()`) or two callables (`bind_setting_callbacks()`). Settings without a binding are passed to `_apply()`. The same bindings are used to read the engine state in `retrieve()` and for the defaults. Use `SettingFlags` to mark values that need a restart or a confirmation.
+
+**Confirmation.** `apply_with_confirmation()` applies the changes and starts a timer. If the player does not call `confirm_pending()` in time, the old values are restored, for example when a new video mode shows a black screen. The timeout is checked every frame of the [SceneTree](https://docs.godotengine.org/en/stable/classes/class_scenetree.html) (`SceneTree.process_frame`); without a [SceneTree](https://docs.godotengine.org/en/stable/classes/class_scenetree.html) call `confirm_pending()` or `cancel_pending()` yourself. In `APPLY_MODE_IMMEDIATE`, values with `SETTING_FLAG_CONFIRM` go through the confirmation automatically. The default timeout is `ProjectSettings.settings/apply/confirmation_timeout`.
+
+**Storage.** Each domain has one file, `user://settings/<domain>.ini` (plain INI that players can edit) or `.json`, chosen with `ProjectSettings.settings/storage/format`. A [ListSettingsServer](Class-ListSettingsServer) can also use `.csv`. With `ProjectSettings.settings/storage/only_changed_values` only the values that differ from the defaults are written, so values added in a game update reach players who never changed them. The file contains the entry `metadata/settings_version` with `get_format_version()`; if it is older than the current version, `_migrate()` converts the data when the file is loaded.
+
+`load()` reads the file into the pending copy (call `apply()` afterwards to use it; [SettingsServerManager](Class-SettingsServerManager) does this at startup). If there is no file, it returns `ERR_FILE_NOT_FOUND` and the defaults stay, without a message: this is the normal first start. If the file is broken, it prints a warning and the defaults are used; the file is not overwritten until the next `save()`. `save()` writes the applied state (the confirmed state while a confirmation is pending).
+
+With `ProjectSettings.settings/storage/autosave`, a save is queued after every `apply()` and runs at the end of the frame, at most once per frame. This is needed on the Web, where `user://` is synchronized to IndexedDB asynchronously and the game gets no notification on exit, and on Android, where the process can be killed after the game is paused. On exit, [SettingsServerManager](Class-SettingsServerManager) runs queued saves.
+
+**Session overrides.** `set_session_override()` pushes a value to the engine without changing the stored value, for example from a command line argument. It is never saved. A later `set_value()` for the same setting removes the override.
+
+**Writing a domain for your game.** Extend [SettingsServer](Class-SettingsServer), implement `_get_domain()` and `_create_settings()`, and list the script in the project setting `ProjectSettings.settings/startup/custom_servers`. [SettingsServerManager](Class-SettingsServerManager) creates and starts it.
+
+**GDScript**
+```gdscript
+# game_settings_resource.gd
+class_name GameSettingsResource
+extends Resource
+
+@export_range(0.0, 1.0, 0.01) var music_volume := 0.8
+@export_enum("Easy", "Normal", "Hard") var difficulty := 1
+@export var show_hints := true
+
+# game_settings.gd, listed in settings/startup/custom_servers.
+extends SettingsServer
+
+func _get_domain() -> StringName:
+	return &"game"
+
+func _create_settings() -> Resource:
+	return GameSettingsResource.new()
+
+func _apply(settings: Resource, names: PackedStringArray) -> void:
+	if "music_volume" in names:
+		var bus = AudioServer.get_bus_index("Music")
+		AudioServer.set_bus_volume_db(bus, linear_to_db(settings.music_volume))
+
+# Anywhere in the game:
+func _on_difficulty_selected(index):
+	var game = SettingsServerManager.get_server(&"game")
+	game.set_value("difficulty", index) # Applied and saved to user://settings/game.ini.
+```
+
+**C#**
+```csharp
+// GameSettingsResource.cs
+[GlobalClass]
+public partial class GameSettingsResource : Resource
+{
+    [Export(PropertyHint.Range, "0,1,0.01")] public float MusicVolume { get; set; } = 0.8f;
+    [Export(PropertyHint.Enum, "Easy,Normal,Hard")] public int Difficulty { get; set; } = 1;
+    [Export] public bool ShowHints { get; set; } = true;
+}
+
+// GameSettings.cs, listed in settings/startup/custom_servers.
+public partial class GameSettings : SettingsServer
+{
+    public override StringName _GetDomain() => "game";
+
+    public override Resource _CreateSettings() => new GameSettingsResource();
+
+    public override void _Apply(Resource settings, string[] names)
+    {
+        if (Array.IndexOf(names, "music_volume") >= 0)
+        {
+            int bus = AudioServer.GetBusIndex("Music");
+            AudioServer.SetBusVolumeDb(bus, Mathf.LinearToDb(((GameSettingsResource)settings).MusicVolume));
+        }
+    }
+}
+
+// Anywhere in the game:
+var game = SettingsServerManager.GetServer("game");
+game.SetValue("difficulty", 2);
+```
+
+**Note:** In C#, the settings server of a C++ domain that is an engine singleton is reached through its `Singleton` property, for example `AudioSettingsServer.Singleton.Apply()`. The generator only puts the methods of the class itself into the static class, so the methods of [SettingsServer](Class-SettingsServer) are not available as `AudioSettingsServer.Apply()`.
+
+**Note:** The API is for the main thread only. Signals are emitted on the main thread.
+
+**Note:** Settings files are stored in `user://`, which is available on all platforms, including the Web export.
+
+The classes `SettingsServer` and `ListSettingsServer` are not singletons: a game derives its own domain class from them. The registry is [SettingsServerManager](Class-SettingsServerManager).
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/resource.hpp>
+#include <godot_cpp/classes/settings_server.hpp>
+#include <godot_cpp/classes/settings_server_manager.hpp>
+
+using namespace godot;
+
+class GameSettings : public SettingsServer {
+	GDCLASS(GameSettings, SettingsServer)
+
+protected:
+	static void _bind_methods() {}
+
+public:
+	StringName _get_domain() const override { return "game"; }
+
+	Ref<Resource> _create_settings() const override {
+		Ref<GameSettingsResource> settings; // A Resource class of your extension.
+		settings.instantiate();
+		return settings;
+	}
+
+	void _apply(const Ref<Resource> &p_settings, const PackedStringArray &p_names) override {
+		UtilityFunctions::print("Applied: ", p_names);
+	}
+};
+
+// In the initialization callback of level MODULE_INITIALIZATION_LEVEL_SCENE:
+GDREGISTER_CLASS(GameSettings);
+GameSettings *game = memnew(GameSettings);
+SettingsServerManager::get_singleton()->register_server(game);
+
+// Anywhere in the game:
+game->set_value("difficulty", 2);
+
+// In the termination callback: free the server (it unregisters itself).
+memdelete(game);
+```
+
+A settings server is not a Node. All methods must be called from the main thread.
+
+## Tutorials
+
+- [Guide: 15-feature-settings-server](15-feature-settings-server)
+
+## Properties
+
+| Type | Name | Default |
+|---|---|---|
+| `ApplyMode` | [apply_mode](#apply_mode) | `0` |
+| `String` | [file_path](#file_path) | `""` |
+
+## Methods
+
+| Return | Signature |
+|---|---|
+| `void` | [_apply](#_apply)(settings: `Resource`, names: `PackedStringArray`) virtual |
+| `Resource` | [_create_settings](#_create_settings)() virtual const |
+| `int` | [_get_apply_phase](#_get_apply_phase)() virtual const |
+| `StringName` | [_get_domain](#_get_domain)() virtual const |
+| `int` | [_get_format_version](#_get_format_version)() virtual const |
+| `bool` | [_is_value_supported](#_is_value_supported)(name: `StringName`) virtual const |
+| `Dictionary` | [_migrate](#_migrate)(from_version: `int`, data: `Dictionary`) virtual |
+| `void` | [_retrieve](#_retrieve)(settings: `Resource`) virtual |
+| `Variant` | [_validate_value](#_validate_value)(name: `StringName`, value: `Variant`) virtual const |
+| `Error` | [apply](#apply)() |
+| `Error` | [apply_with_confirmation](#apply_with_confirmation)(timeout_sec: `float` = `-1.0`) |
+| `void` | [bind_setting_callbacks](#bind_setting_callbacks)(name: `StringName`, setter: `Callable`, getter: `Callable`, flags: `SettingFlags` = `0`) |
+| `void` | [bind_setting_property](#bind_setting_property)(name: `StringName`, target: `Object`, property: `StringName`, flags: `SettingFlags` = `0`) |
+| `void` | [bind_setting_singleton_property](#bind_setting_singleton_property)(name: `StringName`, singleton: `StringName`, property: `StringName`, flags: `SettingFlags` = `0`) |
+| `void` | [cancel_pending](#cancel_pending)() |
+| `void` | [clear_session_override](#clear_session_override)(name: `StringName`) |
+| `void` | [confirm_pending](#confirm_pending)() |
+| `Resource` | [get_applied_settings](#get_applied_settings)() const |
+| `Variant` | [get_applied_value](#get_applied_value)(name: `StringName`) const |
+| `ApplyPhase` | [get_apply_phase](#get_apply_phase)() const |
+| `float` | [get_confirmation_time_left](#get_confirmation_time_left)() const |
+| `Resource` | [get_default_settings](#get_default_settings)() const |
+| `Variant` | [get_default_value](#get_default_value)(name: `StringName`) const |
+| `PackedStringArray` | [get_dirty_values](#get_dirty_values)() const |
+| `StringName` | [get_domain](#get_domain)() const |
+| `int` | [get_format_version](#get_format_version)() const |
+| `PackedStringArray` | [get_restart_values](#get_restart_values)() const |
+| `SettingFlags` | [get_setting_flags](#get_setting_flags)(name: `StringName`) const |
+| `PackedStringArray` | [get_setting_names](#get_setting_names)() const |
+| `Resource` | [get_settings](#get_settings)() const |
+| `String` | [get_storage_folder](#get_storage_folder)() static |
+| `String` | [get_storage_format](#get_storage_format)() static |
+| `Variant` | [get_value](#get_value)(name: `StringName`) const |
+| `bool` | [has_session_override](#has_session_override)(name: `StringName`) const |
+| `bool` | [has_setting](#has_setting)(name: `StringName`) const |
+| `bool` | [has_unsaved_changes](#has_unsaved_changes)() const |
+| `bool` | [is_confirmation_pending](#is_confirmation_pending)() const |
+| `bool` | [is_dirty](#is_dirty)() const |
+| `bool` | [is_setting_bound](#is_setting_bound)(name: `StringName`) const |
+| `bool` | [is_started](#is_started)() const |
+| `bool` | [is_value_supported](#is_value_supported)(name: `StringName`) const |
+| `Error` | [load](#load)() |
+| `void` | [reset_to_defaults](#reset_to_defaults)() |
+| `void` | [reset_value](#reset_value)(name: `StringName`) |
+| `void` | [retrieve](#retrieve)() |
+| `void` | [revert](#revert)() |
+| `Error` | [save](#save)() |
+| `void` | [set_session_override](#set_session_override)(name: `StringName`, value: `Variant`) |
+| `void` | [set_setting_flags](#set_setting_flags)(name: `StringName`, flags: `SettingFlags`) |
+| `void` | [set_value](#set_value)(name: `StringName`, value: `Variant`) |
+| `void` | [unbind_setting](#unbind_setting)(name: `StringName`) |
+
+## Signals
+
+### applied(names: `PackedStringArray`)
+
+Emitted after values were pushed to the engine, with the names of the values. Also emitted when a pending confirmation is canceled and the old values are restored.
+
+### confirmation_finished(kept: `bool`)
+
+Emitted when a confirmation ends. `kept` is `true` after `confirm_pending()` and `false` after `cancel_pending()` or when the time is over.
+
+### confirmation_requested(timeout_sec: `float`)
+
+Emitted when `apply_with_confirmation()` starts waiting. Show a dialog with a countdown (`get_confirmation_time_left()`) and call `confirm_pending()` or `cancel_pending()`.
+
+### loaded()
+
+Emitted when `load()` has finished, also if there was no file or the file was not valid.
+
+### reset()
+
+Emitted by `reset_to_defaults()`, after `value_changed` for the changed values.
+
+### restart_required(names: `PackedStringArray`)
+
+Emitted when values with `SETTING_FLAG_RESTART_REQUIRED` were applied. They take effect after a restart. Not emitted while the server starts.
+
+### retrieved()
+
+Emitted when `retrieve()` has finished.
+
+### saved()
+
+Emitted when `save()` has written the file.
+
+### value_changed(name: `StringName`, value: `Variant`)
+
+Emitted when the pending value of a setting changed, with the new value. In `APPLY_MODE_MANUAL` this is before the value is applied.
+
+## Enumerations
+
+### enum ApplyMode
+
+| Constant | Value | Description |
+|---|---|---|
+| `APPLY_MODE_IMMEDIATE` | 0 | `set_value()` and the other changes are applied at once. |
+| `APPLY_MODE_MANUAL` | 1 | Changes stay pending until `apply()` is called, and can be dropped with `revert()`. |
+
+### enum ApplyPhase
+
+| Constant | Value | Description |
+|---|---|---|
+| `APPLY_PHASE_PRE_DISPLAY` | 0 | Started right after the servers and modules are registered, before the [DisplayServer](https://docs.godotengine.org/en/stable/classes/class_displayserver.html) is created. Use it for values that the window needs at creation, such as the window mode or the rendering driver. |
+| `APPLY_PHASE_SERVERS` | 1 | Started after all servers and the script languages are initialized and the default bus layout is loaded. This is the default phase. |
+| `APPLY_PHASE_SCENE` | 2 | Started after the [SceneTree](https://docs.godotengine.org/en/stable/classes/class_scenetree.html) and the root window exist, before the main scene is loaded and before the `_ready()` of the autoloads. Script domains from `ProjectSettings.settings/startup/custom_servers` are started in this phase. |
+| `APPLY_PHASE_MAX` | 3 | Represents the size of the `ApplyPhase` enum. |
+
+### flags SettingFlags
+
+| Constant | Value | Description |
+|---|---|---|
+| `SETTING_FLAG_NONE` | 0 | No flags. |
+| `SETTING_FLAG_RESTART_REQUIRED` | 1 | The engine reads the value only at startup. After it was applied, the setting is listed in `get_restart_values()` and `restart_required` is emitted. |
+| `SETTING_FLAG_CONFIRM` | 2 | Changes of the value go through `apply_with_confirmation()`, also in `APPLY_MODE_IMMEDIATE`. Use it for values that can make the game unusable, such as the video mode. |
+| `SETTING_FLAG_NO_ENGINE_TARGET` | 4 | The value is only stored for the game and never pushed to the engine, even if a binding exists. |
+
+## Method Descriptions
+
+### _apply
+`void` **_apply**(settings: `Resource`, names: `PackedStringArray`) virtual
+
+Called by `apply()` to push values that have no binding to the engine. `settings` is the settings resource to apply (including session overrides), `names` are the names of the values that changed and have no binding. Values with a binding are pushed by the binding and are not part of `names`.
+
+### _create_settings
+`Resource` **_create_settings**() virtual const
+
+Returns a new [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) whose stored properties (for example `@export` variables) are the settings of this domain, with the default values of the class. Called once, the first time the settings are needed. Required. If it returns `null`, an error is printed and an empty [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) is used.
+
+		After this call, the engine state is read into the resource (`_retrieve()` and the getters of the bindings), and the optional defaults from `settings/defaults/<domain>` are applied. The result becomes `get_default_settings()`.
+
+		Properties named `script` or starting with `resource_`, `metadata/` or `__`, and properties without storage usage, are not settings.
+
+### _get_apply_phase
+`int` **_get_apply_phase**() virtual const
+
+Returns the `ApplyPhase` in which [SettingsServerManager](Class-SettingsServerManager) starts this server while the game starts. The default is `APPLY_PHASE_SERVERS`. Values outside the range of `ApplyPhase` are clamped.
+
+### _get_domain
+`StringName` **_get_domain**() virtual const
+
+Returns the name of the domain, for example `&"game"`. Required. It is used as the file name (`user://settings/<domain>.ini`) and as the key in [SettingsServerManager](Class-SettingsServerManager). It must not change while the server is registered.
+
+### _get_format_version
+`int` **_get_format_version**() virtual const
+
+Returns the version of the settings format of this domain. The default is `1`. It is written to the file as `metadata/settings_version`. Increase it when you rename or convert values, and convert the old data in `_migrate()`.
+
+### _is_value_supported
+`bool` **_is_value_supported**(name: `StringName`) virtual const
+
+Returns `false` if the setting `name` is not supported on the current platform or hardware, so that a menu can hide or disable it. The default is `true`. `is_value_supported()` calls this and returns `false` for names that are not settings of the domain.
+
+### _migrate
+`Dictionary` **_migrate**(from_version: `int`, data: `Dictionary`) virtual
+
+Called by `load()` when the file was written with a version lower than `get_format_version()`. `data` is the content of the file in the layout of the JSON format (keys are the setting names). Return the data converted to the current version. Metadata keys (`$type`, `metadata/*`) are not meant to be changed. Not called for files without `metadata/settings_version` and not for CSV files. If the file has a higher version than the game, a warning is printed and the data is read as it is.
+
+### _retrieve
+`void` **_retrieve**(settings: `Resource`) virtual
+
+Called by `retrieve()` and while the defaults are captured. Write the current engine state of the values that have no binding into `settings`. Values with a binding are read through the binding.
+
+### _validate_value
+`Variant` **_validate_value**(name: `StringName`, value: `Variant`) virtual const
+
+Called by `set_value()`, `set_session_override()` and `load()` for every value, after the built-in checks (range hints are clamped, enum hints are rejected with an error and the old value is kept). Return the value to use, for example a corrected value. The default returns `value` unchanged.
+
+### apply
+`Error` **apply**()
+
+Pushes all values that differ between the pending and the applied copy to the engine, makes the pending copy the applied one, emits `applied` and queues an autosave. Returns `OK` when there is nothing to apply.
+
+		If one of the changed values has `SETTING_FLAG_CONFIRM` (and the server is not starting), `apply_with_confirmation()` is called instead and its result is returned. Values with `SETTING_FLAG_RESTART_REQUIRED` are listed in `get_restart_values()` and reported with `restart_required`.
+
+### apply_with_confirmation
+`Error` **apply_with_confirmation**(timeout_sec: `float` = `-1.0`)
+
+Applies the pending changes like `apply()`, keeps a backup of the previous applied state and waits for `confirm_pending()`. If it is not called within `timeout_sec` seconds, `cancel_pending()` restores the backup. A negative `timeout_sec` uses `ProjectSettings.settings/apply/confirmation_timeout`. Emits `confirmation_requested`.
+
+		The changes are not saved until they are confirmed. Returns `OK` when there is nothing to apply and `ERR_BUSY` if a confirmation is already pending.
+
+### bind_setting_callbacks
+`void` **bind_setting_callbacks**(name: `StringName`, setter: `Callable`, getter: `Callable`, flags: `SettingFlags` = `0`)
+
+Binds the setting `name` to two callables: `setter` is called with the new value to push it to the engine, `getter` is called without arguments and returns the current engine value (used by `retrieve()` and for the defaults). `getter` can be invalid if the engine state can't be read. Replaces an earlier binding of the same setting. Reports an error if `setter` is not valid.
+
+### bind_setting_property
+`void` **bind_setting_property**(name: `StringName`, target: `Object`, property: `StringName`, flags: `SettingFlags` = `0`)
+
+Binds the setting `name` to the property `property` of `target`. The server keeps only the instance ID of `target`; if the object is freed, a warning is printed when the value is pushed.
+
+### bind_setting_singleton_property
+`void` **bind_setting_singleton_property**(name: `StringName`, singleton: `StringName`, property: `StringName`, flags: `SettingFlags` = `0`)
+
+Binds the setting `name` to the property `property` of the engine singleton called `singleton`, for example `&"Engine"` with `&"max_fps"`. The singleton is looked up each time, so it only has to exist when the value is pushed; otherwise a warning is printed.
+
+### cancel_pending
+`void` **cancel_pending**()
+
+Restores the state from before `apply_with_confirmation()`, pushes the old values to the engine and emits `value_changed` and `applied` for them and `confirmation_finished` with `false`. Does nothing if no confirmation is pending. Called automatically when the timeout ends.
+
+### clear_session_override
+`void` **clear_session_override**(name: `StringName`)
+
+Removes the session override of the setting `name` and pushes the applied value to the engine again. Does nothing if there is no override.
+
+### confirm_pending
+`void` **confirm_pending**()
+
+Keeps the changes of `apply_with_confirmation()`, queues an autosave and emits `confirmation_finished` with `true`. Does nothing if no confirmation is pending.
+
+### get_applied_settings
+`Resource` **get_applied_settings**() const
+
+Returns the settings resource with the values the engine uses now. Do not change it; use `set_value()`.
+
+### get_applied_value
+`Variant` **get_applied_value**(name: `StringName`) const
+
+Returns the applied value of the setting `name`. Reports an error and returns `null` if the domain has no such setting.
+
+### get_apply_phase
+`ApplyPhase` **get_apply_phase**() const
+
+Returns the phase in which [SettingsServerManager](Class-SettingsServerManager) starts this server, from `_get_apply_phase()`. The default is `APPLY_PHASE_SERVERS`.
+
+### get_confirmation_time_left
+`float` **get_confirmation_time_left**() const
+
+Returns the seconds left until a pending confirmation is canceled, or `0.0` if no confirmation is pending.
+
+### get_default_settings
+`Resource` **get_default_settings**() const
+
+Returns the settings resource with the default values (see the description of the class). Do not change it.
+
+### get_default_value
+`Variant` **get_default_value**(name: `StringName`) const
+
+Returns the default value of the setting `name`. Reports an error and returns `null` if the domain has no such setting.
+
+### get_dirty_values
+`PackedStringArray` **get_dirty_values**() const
+
+Returns the names of the settings whose pending value differs from the applied value.
+
+### get_domain
+`StringName` **get_domain**() const
+
+Returns the name of the domain, from `_get_domain()`.
+
+### get_format_version
+`int` **get_format_version**() const
+
+Returns the version of the settings format, from `_get_format_version()`. The default is `1`.
+
+### get_restart_values
+`PackedStringArray` **get_restart_values**() const
+
+Returns the names of the settings with `SETTING_FLAG_RESTART_REQUIRED` that were applied since the game started. Their new values take effect after a restart.
+
+### get_setting_flags
+`SettingFlags` **get_setting_flags**(name: `StringName`) const
+
+Returns the `SettingFlags` of the setting `name`. Returns `SETTING_FLAG_NONE` for settings without flags.
+
+### get_setting_names
+`PackedStringArray` **get_setting_names**() const
+
+Returns the names of all settings of the domain: the stored properties of the settings resource.
+
+### get_settings
+`Resource` **get_settings**() const
+
+Returns the pending settings resource, with the values that `set_value()` changed. Do not change it directly; use `set_value()`, so that validation, signals and `apply()` are not skipped.
+
+### get_storage_folder
+`String` **get_storage_folder**() static
+
+Returns the folder of the settings files: `ProjectSettings.settings/storage/folder`, by default `"user://settings"`.
+
+### get_storage_format
+`String` **get_storage_format**() static
+
+Returns the file format of the settings files: `ProjectSettings.settings/storage/format` in lower case (`"ini"`, `"json"` or `"csv"`). Unknown values give `"ini"`.
+
+### get_value
+`Variant` **get_value**(name: `StringName`) const
+
+Returns the pending value of the setting `name`. In `APPLY_MODE_IMMEDIATE` this is also the applied value. Reports an error and returns `null` if the domain has no such setting.
+
+### has_session_override
+`bool` **has_session_override**(name: `StringName`) const
+
+Returns `true` if the setting `name` has a session override.
+
+### has_setting
+`bool` **has_setting**(name: `StringName`) const
+
+Returns `true` if the domain has a setting called `name`.
+
+### has_unsaved_changes
+`bool` **has_unsaved_changes**() const
+
+Returns `true` if values were applied since the last successful `save()` and the file is not up to date. Not set by changes that are only pending, and not by changes that wait for a confirmation.
+
+### is_confirmation_pending
+`bool` **is_confirmation_pending**() const
+
+Returns `true` while `apply_with_confirmation()` waits for `confirm_pending()`.
+
+### is_dirty
+`bool` **is_dirty**() const
+
+Returns `true` if there are pending values that are not applied (`get_dirty_values()` is not empty).
+
+### is_setting_bound
+`bool` **is_setting_bound**(name: `StringName`) const
+
+Returns `true` if the setting `name` has a binding to the engine.
+
+### is_started
+`bool` **is_started**() const
+
+Returns `true` if [SettingsServerManager](Class-SettingsServerManager) has started the server: the defaults are captured, the file is loaded and the values are applied.
+
+### is_value_supported
+`bool` **is_value_supported**(name: `StringName`) const
+
+Returns `true` if the domain has a setting `name` and `_is_value_supported()` does not report it as unsupported on this platform.
+
+### load
+`Error` **load**()
+
+Reads the settings file into the pending copy: the defaults, with the values from the file on top. Values that are missing in the file keep their default. Values from the file are validated (`_validate_value()`) and old files are converted with `_migrate()`. Emits `loaded`. Nothing is pushed to the engine; call `apply()` to use the values.
+
+		Returns `ERR_FILE_NOT_FOUND` if there is no file yet; the defaults are used and no warning is printed. Returns an error code, prints a warning and uses the defaults if the file can't be read or is not valid; the file is not overwritten until the next `save()`.
+
+### reset_to_defaults
+`void` **reset_to_defaults**()
+
+Sets all pending values to the defaults, clears the session overrides of the changed values and emits `value_changed` for each changed value and `reset`. In `APPLY_MODE_IMMEDIATE` the defaults are applied at once.
+
+### reset_value
+`void` **reset_value**(name: `StringName`)
+
+Sets the setting `name` to its default value, like `set_value()`. Reports an error if the domain has no such setting.
+
+### retrieve
+`void` **retrieve**()
+
+Reads the current engine state of the bound values (and `_retrieve()`) into the pending copy and makes it the applied copy. Use it after the engine changed a value by other means, for example the window was resized by the player. Emits `retrieved`. Values without a getter keep their pending value.
+
+### revert
+`void` **revert**()
+
+Drops all pending changes: the pending copy is set to the applied copy. Emits `value_changed` for each changed value.
+
+### save
+`Error` **save**()
+
+Writes the applied state to the settings file and creates the folder if needed. While a confirmation is pending, the state from before the confirmation is written. With `ProjectSettings.settings/storage/only_changed_values`, only values that differ from the defaults are written (INI and JSON). Emits `saved`. Returns an error code and prints an error if the file can't be written.
+
+		**Note:** Pending values that are not applied are not saved. A save that was queued by autosave is cleared.
+
+### set_session_override
+`void` **set_session_override**(name: `StringName`, value: `Variant`)
+
+Pushes `value` for the setting `name` to the engine without changing the stored value. The override is validated, never saved, and does not change `get_value()`. It stays until `clear_session_override()`, `set_value()` for the same setting, or `reset_to_defaults()`.
+
+### set_setting_flags
+`void` **set_setting_flags**(name: `StringName`, flags: `SettingFlags`)
+
+Sets the `SettingFlags` of the setting `name`. The setting does not need a binding.
+
+### set_value
+`void` **set_value**(name: `StringName`, value: `Variant`)
+
+Changes the pending value of the setting `name`. The value is validated first (range hints are clamped, invalid enum values are rejected with an error, then `_validate_value()` is called). A session override of the setting is removed. If the value changed, `value_changed` is emitted and, in `APPLY_MODE_IMMEDIATE`, `apply()` is called. Reports an error if the domain has no such setting.
+
+### unbind_setting
+`void` **unbind_setting**(name: `StringName`)
+
+Removes the binding of the setting `name`. The flags of the setting are removed with it.
+
+## Property Descriptions
+
+### apply_mode
+`ApplyMode` **apply_mode** = `0`
+- `void set_apply_mode(value: ApplyMode)`
+- `ApplyMode get_apply_mode()`
+
+When changed values are applied: at once or when `apply()` is called.
+
+### file_path
+`String` **file_path** = `""`
+- `void set_file_path(value: String)`
+- `String get_file_path()`
+
+The path of the settings file. If empty, the file is `<storage folder>/<domain>.<format>` (see `get_storage_folder()` and `get_storage_format()`); the getter then returns this path. The format is taken from the extension of the path: `.ini`, `.json` or `.csv`. Anything else is written as INI.
