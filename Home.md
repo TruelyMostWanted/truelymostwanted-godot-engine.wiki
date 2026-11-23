@@ -1,8 +1,7 @@
 # truely-godot-engine
 
 Documentation of the features of **truely-godot-engine**, a fork of [Godot Engine](https://github.com/godotengine/godot)
-that brings systems of [godot-file-system](https://github.com/TruelyMostWanted/godot-file-system) and
-[godot-core-systems](https://github.com/TruelyMostWanted/godot-core-systems) into the engine.
+with additional native features for resources, paths, packs, servers and player settings.
 Every feature can be used from **GDScript**, **C#** and **GDExtension (C++)**, and is designed for all platforms including the **Web** export.
 
 The pages follow the structure of the official [Godot documentation](https://docs.godotengine.org/en/stable/):
