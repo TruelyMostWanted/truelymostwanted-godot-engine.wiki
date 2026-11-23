@@ -6,6 +6,17 @@ A singleton for saving resource files.
 
 > This page lists only what this engine changes in `ResourceSaver`. Everything else is described in the official [ResourceSaver](https://docs.godotengine.org/en/stable/classes/class_resourcesaver.html) class reference.
 
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Methods](#methods)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [add_resource_format_saver](#add_resource_format_saver)<br>
+&emsp;4.2\. [remove_resource_format_saver](#remove_resource_format_saver)
+<!-- /toc -->
+
 ## Description
 
 `ResourceSaver` saves resources with the registered `ResourceFormatSaver`s. In this engine there is no limit on the number of registered savers (upstream Godot allows 64). The order stays the same: a saver added with `at_front = true` is asked first, otherwise the first matching saver wins. Savers can be added and removed while other threads save resources. It is available as `ResourceSaver` in GDScript, as the static class `ResourceSaver` in C# (instance type `ResourceSaverInstance`) and through `ResourceSaver::get_singleton()` in GDExtension.

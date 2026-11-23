@@ -1,5 +1,17 @@
 # Listing cached resource paths
 
+<!-- toc -->
+**Contents**
+
+1\. [Introduction](#introduction)<br>
+2\. [References](#references)<br>
+3\. [What is not covered](#what-is-not-covered)<br>
+4\. [Listing all cached paths](#listing-all-cached-paths)<br>
+5\. [Filtering the result](#filtering-the-result)<br>
+6\. [Getting the resource for a path](#getting-the-resource-for-a-path)<br>
+7\. [Limitations](#limitations)
+<!-- /toc -->
+
 ## Introduction
 
 Godot keeps every loaded resource in a cache (`ResourceCache`) as long as something references it. Later calls to `load()` with the same path return the cached instance instead of reading the file again. Until now, scripts could only ask about a single path (`ResourceLoader.has_cached()`, `ResourceLoader.get_cached_ref()`), but not which resources are cached at all.

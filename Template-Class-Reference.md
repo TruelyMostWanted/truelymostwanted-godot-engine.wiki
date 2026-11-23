@@ -8,6 +8,24 @@
 
 One sentence: what the class is for.
 
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [something_done(value: `String`)](#something_donevalue-string)<br>
+6\. [Enumerations](#enumerations)<br>
+&emsp;6.1\. [enum Mode](#enum-mode)<br>
+7\. [Constants](#constants)<br>
+8\. [Property Descriptions](#property-descriptions)<br>
+&emsp;8.1\. [enabled](#enabled)<br>
+9\. [Method Descriptions](#method-descriptions)<br>
+&emsp;9.1\. [do_something](#do_something)
+<!-- /toc -->
+
 ## Description
 
 What the class does, when to use it, how it relates to other classes. If it is a singleton: it is available as `ClassName` in GDScript,

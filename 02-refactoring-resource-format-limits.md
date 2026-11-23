@@ -1,5 +1,16 @@
 # No limit on resource format loaders and savers
 
+<!-- toc -->
+**Contents**
+
+1\. [Introduction](#introduction)<br>
+2\. [References](#references)<br>
+3\. [What is not covered](#what-is-not-covered)<br>
+4\. [Registering many formats](#registering-many-formats)<br>
+5\. [Adding and removing formats while resources load](#adding-and-removing-formats-while-resources-load)<br>
+6\. [Limitations](#limitations)
+<!-- /toc -->
+
 ## Introduction
 
 Upstream Godot keeps the registered `ResourceFormatLoader`s and `ResourceFormatSaver`s in fixed arrays of 64 entries. The engine itself already uses about 23 loaders and 15 savers, and every loader or saver from a script, a C# class or a GDExtension takes one more slot. Once the array is full, `add_resource_format_loader()` and `add_resource_format_saver()` fail with an error in the log, and the format is silently missing.

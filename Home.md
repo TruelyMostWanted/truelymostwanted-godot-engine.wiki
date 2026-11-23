@@ -7,6 +7,13 @@ Every feature can be used from **GDScript**, **C#** and **GDExtension (C++)**, a
 The pages follow the structure of the official [Godot documentation](https://docs.godotengine.org/en/stable/):
 **guides** explain how to use a feature, **class references** list its API.
 
+<!-- toc -->
+**Contents**
+
+1\. [Features](#features)<br>
+2\. [For contributors](#for-contributors)
+<!-- /toc -->
+
 ## Features
 
 | Feature | Guide | Classes | Issue | Status |

@@ -5,6 +5,17 @@
 
 # Feature title
 
+<!-- toc -->
+**Contents**
+
+1\. [Introduction](#introduction)<br>
+2\. [References](#references)<br>
+3\. [What is not covered](#what-is-not-covered)<br>
+4\. [Step title (e.g. "Registering a prefix")](#step-title-eg-registering-a-prefix)<br>
+5\. [Next step title](#next-step-title)<br>
+6\. [Limitations](#limitations)
+<!-- /toc -->
+
 ## Introduction
 
 What the feature does and which problem it solves. Two or three short paragraphs.
