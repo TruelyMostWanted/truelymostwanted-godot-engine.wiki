@@ -17,13 +17,16 @@ A singleton for loading resource files.
 &emsp;4.2\. [get_cached_paths_for_type](#get_cached_paths_for_type)<br>
 &emsp;4.3\. [get_cached_paths_in_directory](#get_cached_paths_in_directory)<br>
 &emsp;4.4\. [get_cached_paths_with_extension](#get_cached_paths_with_extension)<br>
-&emsp;4.5\. [add_resource_format_loader](#add_resource_format_loader)<br>
-&emsp;4.6\. [remove_resource_format_loader](#remove_resource_format_loader)
+&emsp;4.5\. [get_manifest_paths](#get_manifest_paths)<br>
+&emsp;4.6\. [load_manifest](#load_manifest)<br>
+&emsp;4.7\. [load_threaded_request_manifest](#load_threaded_request_manifest)<br>
+&emsp;4.8\. [add_resource_format_loader](#add_resource_format_loader)<br>
+&emsp;4.9\. [remove_resource_format_loader](#remove_resource_format_loader)
 <!-- /toc -->
 
 ## Description
 
-`ResourceLoader` loads resource files and keeps loaded resources in a cache. This engine adds `get_cached_paths()`, which lists the paths of all cached resources, three filters on the cache (`get_cached_paths_for_type()`, `get_cached_paths_with_extension()`, `get_cached_paths_in_directory()`, see [37-feature-cached-paths-filters](37-feature-cached-paths-filters)), removes the limit of 64 registered format loaders (see [02-refactoring-resource-format-limits](02-refactoring-resource-format-limits)) and finds loaders through an index by extension (see [34-feature-loader-extension-index](34-feature-loader-extension-index)). It is available as `ResourceLoader` in GDScript, as the static class `ResourceLoader` in C# (instance type `ResourceLoaderInstance`) and through `ResourceLoader::get_singleton()` in GDExtension.
+`ResourceLoader` loads resource files and keeps loaded resources in a cache. This engine adds `get_cached_paths()`, which lists the paths of all cached resources, three filters on the cache (`get_cached_paths_for_type()`, `get_cached_paths_with_extension()`, `get_cached_paths_in_directory()`, see [37-feature-cached-paths-filters](37-feature-cached-paths-filters)), removes the limit of 64 registered format loaders (see [02-refactoring-resource-format-limits](02-refactoring-resource-format-limits)) finds loaders through an index by extension (see [34-feature-loader-extension-index](34-feature-loader-extension-index)) and loads the files of a `FilesManifest` (`get_manifest_paths()`, `load_manifest()`, `load_threaded_request_manifest()`, see [07-feature-files-manifest](07-feature-files-manifest)). It is available as `ResourceLoader` in GDScript, as the static class `ResourceLoader` in C# (instance type `ResourceLoaderInstance`) and through `ResourceLoader::get_singleton()` in GDExtension.
 
 **GDScript**
 ```gdscript
@@ -44,6 +47,7 @@ PackedStringArray paths = ResourceLoader::get_singleton()->get_cached_paths();
 
 - [Guide: 01-feature-resource-paths-retrieval](01-feature-resource-paths-retrieval)
 - [Guide: 02-refactoring-resource-format-limits](02-refactoring-resource-format-limits)
+- [Guide: 07-feature-files-manifest](07-feature-files-manifest)
 - [Guide: 34-feature-loader-extension-index](34-feature-loader-extension-index)
 - [Guide: 37-feature-cached-paths-filters](37-feature-cached-paths-filters)
 
@@ -55,6 +59,9 @@ PackedStringArray paths = ResourceLoader::get_singleton()->get_cached_paths();
 | `PackedStringArray` | [get_cached_paths_for_type](#get_cached_paths_for_type)(type: `StringName`, exact: `bool` = false) |
 | `PackedStringArray` | [get_cached_paths_in_directory](#get_cached_paths_in_directory)(directory: `String`, recursive: `bool` = true) |
 | `PackedStringArray` | [get_cached_paths_with_extension](#get_cached_paths_with_extension)(extension: `String`) |
+| `PackedStringArray` | [get_manifest_paths](#get_manifest_paths)(manifest: `FilesManifest`) |
+| `Dictionary` | [load_manifest](#load_manifest)(manifest: `FilesManifest`, cache_mode: `CacheMode` = 1) |
+| `Error` | [load_threaded_request_manifest](#load_threaded_request_manifest)(manifest: `FilesManifest`, use_sub_threads: `bool` = false, cache_mode: `CacheMode` = 1) |
 | `void` | [add_resource_format_loader](#add_resource_format_loader)(format_loader: `ResourceFormatLoader`, at_front: `bool` = false) *(changed: no limit)* |
 | `void` | [remove_resource_format_loader](#remove_resource_format_loader)(format_loader: `ResourceFormatLoader`) *(changed: thread-safe)* |
 
@@ -164,6 +171,97 @@ string[] scenes = ResourceLoader.GetCachedPathsWithExtension("tscn");
 ```cpp
 PackedStringArray scenes = ResourceLoader::get_singleton()->get_cached_paths_with_extension("tscn");
 ```
+
+### get_manifest_paths
+
+`PackedStringArray` **get_manifest_paths**(manifest: `FilesManifest`)
+
+Returns all paths described by `manifest`: the files in its `folder_paths` that match `extensions` and `type_hint` (sorted per folder, files of a folder before its subfolders), then its `file_paths`, without duplicates. The paths are in their canonical form (see `PathPrefixServer.resolve()`); use them as keys for `load_threaded_get_status()` and `load_threaded_get()`.
+
+Folders are listed with `list_directory()`, so imported files are returned by their original names and the result is the same in the editor and in exported projects. Missing folders and files print an error and are skipped; missing folders are created if `create_non_existing_folders` is `true` and the folder is writable. A `null` manifest prints an error and returns an empty array.
+
+**GDScript**
+```gdscript
+var paths := ResourceLoader.get_manifest_paths(load("res://data/items.tres"))
+```
+
+**C#**
+```csharp
+string[] paths = ResourceLoader.GetManifestPaths(GD.Load<FilesManifest>("res://data/items.tres"));
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<FilesManifest> manifest = ResourceLoader::get_singleton()->load("res://data/items.tres");
+PackedStringArray paths = ResourceLoader::get_singleton()->get_manifest_paths(manifest);
+```
+
+### load_manifest
+
+`Dictionary` **load_manifest**(manifest: `FilesManifest`, cache_mode: `CacheMode` = 1)
+
+Loads all resources described by `manifest` (see `get_manifest_paths()`) on the calling thread and returns a `Dictionary` that maps each path to its `Resource`. Paths that fail to load print an error and are left out. If `type_hint` is a built-in class, it is passed to the loaders as type hint. `cache_mode` works like in `load()`.
+
+**GDScript**
+```gdscript
+var manifest: FilesManifest = load("res://data/items.tres")
+var items := ResourceLoader.load_manifest(manifest)
+for path in items:
+	print(path, ": ", items[path])
+```
+
+**C#**
+```csharp
+var manifest = GD.Load<FilesManifest>("res://data/items.tres");
+Godot.Collections.Dictionary items = ResourceLoader.LoadManifest(manifest);
+foreach (var (path, resource) in items)
+{
+    GD.Print(path, ": ", resource);
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+Dictionary items = ResourceLoader::get_singleton()->load_manifest(manifest);
+```
+
+### load_threaded_request_manifest
+
+`Error` **load_threaded_request_manifest**(manifest: `FilesManifest`, use_sub_threads: `bool` = false, cache_mode: `CacheMode` = 1)
+
+Starts a threaded load (see `load_threaded_request()`) for every path described by `manifest`. Query the progress of each path with `load_threaded_get_status()` and get the resources with `load_threaded_get()`, using the paths returned by `get_manifest_paths()`. Returns `OK` if all requests were started, otherwise the first error (for example `ERR_FILE_NOT_FOUND` for a missing folder); the other paths are still requested. A `null` manifest returns `ERR_INVALID_PARAMETER`.
+
+**GDScript**
+```gdscript
+var paths := ResourceLoader.get_manifest_paths(manifest)
+ResourceLoader.load_threaded_request_manifest(manifest)
+# Later, for example in _process():
+for path in paths:
+	if ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_LOADED:
+		var resource := ResourceLoader.load_threaded_get(path)
+```
+
+**C#**
+```csharp
+string[] paths = ResourceLoader.GetManifestPaths(manifest);
+ResourceLoader.LoadThreadedRequestManifest(manifest);
+// Later, for example in _Process():
+foreach (string path in paths)
+{
+    if (ResourceLoader.LoadThreadedGetStatus(path) == ResourceLoader.ThreadLoadStatus.Loaded)
+    {
+        Resource resource = ResourceLoader.LoadThreadedGet(path);
+    }
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+PackedStringArray paths = ResourceLoader::get_singleton()->get_manifest_paths(manifest);
+ResourceLoader::get_singleton()->load_threaded_request_manifest(manifest);
+```
+
+**Note:** In builds without threads (the default Web export), the worker thread pool runs each request on the calling thread, so this method blocks until all resources are loaded, like `load_manifest()`.
 
 ### add_resource_format_loader
 

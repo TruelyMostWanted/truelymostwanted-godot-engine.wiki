@@ -4,6 +4,7 @@
 - [01 Cached resource paths](01-feature-resource-paths-retrieval)
 - [02 No limit on format loaders](02-refactoring-resource-format-limits)
 - [03 Path prefixes](03-feature-path-prefix-server)
+- [07 File manifests](07-feature-files-manifest)
 - [11 Seeds and random streams](11-feature-seed-server)
 - [34 Loader index by extension](34-feature-loader-extension-index)
 - [37 Filter cached resource paths](37-feature-cached-paths-filters)
@@ -11,6 +12,7 @@
 
 **Class reference**
 - [DirAccess](Class-DirAccess)
+- [FilesManifest](Class-FilesManifest)
 - [PathInfo](Class-PathInfo)
 - [PathPrefix](Class-PathPrefix)
 - [PathPrefixServer](Class-PathPrefixServer)
