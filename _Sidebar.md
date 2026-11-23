@@ -1,10 +1,12 @@
 **[Home](Home)**
 
 **Guides**
-- *(one page per feature, named like its feature branch)*
+- [01 Cached resource paths](01-feature-resource-paths-retrieval)
+- [02 No limit on format loaders](02-refactoring-resource-format-limits)
 
 **Class reference**
-- *(one page per class: `Class-<Name>`)*
+- [ResourceLoader](Class-ResourceLoader)
+- [ResourceSaver](Class-ResourceSaver)
 
 **Contributing**
 - [Template-Guide](Template-Guide)
