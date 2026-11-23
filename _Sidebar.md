@@ -11,4 +11,5 @@
 **Contributing**
 - [Template-Guide](Template-Guide)
 - [Template-Class-Reference](Template-Class-Reference)
+- [Design decisions](Design-Decisions)
 - [Tracker #32](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/32)

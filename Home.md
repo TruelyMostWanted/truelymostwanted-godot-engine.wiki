@@ -22,7 +22,7 @@ The pages follow the structure of the official [Godot documentation](https://doc
 | Text to speech | – | `TtsServer`, `TtsPersona` | [#12](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/12) | planned |
 | Settings servers | – | `SettingsServer` and domains | [#14](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/14)–[#30](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/30) | planned |
 
-Order and dependencies: [tracker #32](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/32).
+Decisions of the concept issues: [Design decisions](Design-Decisions). Order and dependencies: [tracker #32](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/32).
 
 ## For contributors
 
