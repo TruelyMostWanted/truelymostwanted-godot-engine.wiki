@@ -12,6 +12,7 @@
 - [11 Seeds and random streams](11-feature-seed-server)
 - [12 Text to speech](12-feature-tts-server)
 - [34 Loader index by extension](34-feature-loader-extension-index)
+- [35 Simple resource formats](35-feature-simple-resource-format)
 - [36 TOML module](36-feature-toml-module)
 - [37 Filter cached resource paths](37-feature-cached-paths-filters)
 - [39 Recursive directory listing](39-feature-dir-access-recursive-paths)

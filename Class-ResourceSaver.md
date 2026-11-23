@@ -4,7 +4,7 @@
 
 A singleton for saving resource files.
 
-> This page lists only what this engine changes in `ResourceSaver`. Everything else is described in the official [ResourceSaver](https://docs.godotengine.org/en/stable/classes/class_resourcesaver.html) class reference.
+> This page lists only what this engine adds to or changes in `ResourceSaver`. Everything else is described in the official [ResourceSaver](https://docs.godotengine.org/en/stable/classes/class_resourcesaver.html) class reference.
 
 <!-- toc -->
 **Contents**
@@ -13,13 +13,16 @@ A singleton for saving resource files.
 2\. [Tutorials](#tutorials)<br>
 3\. [Methods](#methods)<br>
 4\. [Method Descriptions](#method-descriptions)<br>
-&emsp;4.1\. [add_resource_format_saver](#add_resource_format_saver)<br>
-&emsp;4.2\. [remove_resource_format_saver](#remove_resource_format_saver)
+&emsp;4.1\. [is_extension_registered](#is_extension_registered)<br>
+&emsp;4.2\. [register_extension](#register_extension)<br>
+&emsp;4.3\. [unregister_extension](#unregister_extension)<br>
+&emsp;4.4\. [add_resource_format_saver](#add_resource_format_saver)<br>
+&emsp;4.5\. [remove_resource_format_saver](#remove_resource_format_saver)
 <!-- /toc -->
 
 ## Description
 
-`ResourceSaver` saves resources with the registered `ResourceFormatSaver`s. In this engine there is no limit on the number of registered savers (upstream Godot allows 64). The order stays the same: a saver added with `at_front = true` is asked first, otherwise the first matching saver wins. Savers can be added and removed while other threads save resources. It is available as `ResourceSaver` in GDScript, as the static class `ResourceSaver` in C# (instance type `ResourceSaverInstance`) and through `ResourceSaver::get_singleton()` in GDExtension.
+`ResourceSaver` saves resources with the registered `ResourceFormatSaver`s. In this engine there is no limit on the number of registered savers (upstream Godot allows 64). The order stays the same: a saver added with `at_front = true` is asked first, otherwise the first matching saver wins. Savers can be added and removed while other threads save resources. Simple formats can be registered with one call (`register_extension()`, `unregister_extension()`, `is_extension_registered()`, see [35-feature-simple-resource-format](35-feature-simple-resource-format)). It is available as `ResourceSaver` in GDScript, as the static class `ResourceSaver` in C# (instance type `ResourceSaverInstance`) and through `ResourceSaver::get_singleton()` in GDExtension.
 
 **GDScript**
 ```gdscript
@@ -41,17 +44,125 @@ ResourceSaver::get_singleton()->add_resource_format_saver(saver);
 ## Tutorials
 
 - [Guide: 02-refactoring-resource-format-limits](02-refactoring-resource-format-limits)
+- [Guide: 35-feature-simple-resource-format](35-feature-simple-resource-format)
 
 ## Methods
 
-Changed behavior, same signatures:
-
 | Return | Signature |
 |---|---|
-| `void` | [add_resource_format_saver](#add_resource_format_saver)(format_saver: `ResourceFormatSaver`, at_front: `bool` = false) |
-| `void` | [remove_resource_format_saver](#remove_resource_format_saver)(format_saver: `ResourceFormatSaver`) |
+| `bool` | [is_extension_registered](#is_extension_registered)(extension: `String`) |
+| `Error` | [register_extension](#register_extension)(extension: `String`, save: `Callable`, type: `StringName` = &"Resource", at_front: `bool` = false) |
+| `Error` | [unregister_extension](#unregister_extension)(extension: `String`) |
+| `void` | [add_resource_format_saver](#add_resource_format_saver)(format_saver: `ResourceFormatSaver`, at_front: `bool` = false) *(changed: no limit)* |
+| `void` | [remove_resource_format_saver](#remove_resource_format_saver)(format_saver: `ResourceFormatSaver`) *(changed: thread-safe)* |
 
 ## Method Descriptions
+
+### is_extension_registered
+
+`bool` **is_extension_registered**(extension: `String`)
+
+Returns `true` if a save `Callable` is registered for `extension` with `register_extension()`. The extension is compared without the leading dot and case-insensitively.
+
+**GDScript**
+```gdscript
+print(ResourceSaver.is_extension_registered("quiz"))
+```
+
+**C#**
+```csharp
+GD.Print(ResourceSaver.IsExtensionRegistered("quiz"));
+```
+
+**C++ (GDExtension)**
+```cpp
+UtilityFunctions::print(ResourceSaver::get_singleton()->is_extension_registered("quiz"));
+```
+
+### register_extension
+
+`Error` **register_extension**(extension: `String`, save: `Callable`, type: `StringName` = &"Resource", at_front: `bool` = false)
+
+Registers a simple resource format with one call: resources saved to a path ending with `extension` are written by calling `save`, without writing a `ResourceFormatSaver`. Use `ResourceLoader.register_extension()` to load files of the same format.
+
+- `extension` is given without the leading dot and is compared case-insensitively; it may contain dots, for example `"quiz.json"`.
+- `save` receives the resource and the path, `func(resource: Resource, path: String)`, and returns an `Error` code; a function without a return value counts as `OK`.
+- `type` is the class of the resources this format saves: a `Resource` class or a global script class (`class_name`) that extends `Resource`. Only resources of that class or of a class that inherits it are saved with this format; for other resources `ResourceSaver.save()` returns `ERR_FILE_UNRECOGNIZED`.
+- With `at_front = true` the format is asked before all other savers.
+
+Registering an extension again replaces the previous `Callable`. Returns `OK`, or `ERR_INVALID_PARAMETER` if the extension, the callable or the type is not valid.
+
+**GDScript**
+```gdscript
+func _ready():
+    ResourceSaver.register_extension("quiz", _save_quiz, &"QuizSet")
+    ResourceSaver.save(my_quiz, "user://questions.quiz")
+
+static func _save_quiz(quiz: QuizSet, path: String) -> Error:
+    var file := FileAccess.open(path, FileAccess.WRITE)
+    if file == null:
+        return FileAccess.get_open_error()
+    file.store_string("\n".join(quiz.questions))
+    return OK
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    ResourceSaver.RegisterExtension("quiz", Callable.From<Resource, string, int>(SaveQuiz), "QuizSet");
+    ResourceSaver.Save(_myQuiz, "user://questions.quiz");
+}
+
+private static int SaveQuiz(Resource resource, string path)
+{
+    using var file = FileAccess.Open(path, FileAccess.ModeFlags.Write);
+    if (file == null)
+    {
+        return (int)FileAccess.GetOpenError();
+    }
+    file.StoreString(string.Join('\n', ((QuizSet)resource).Questions));
+    return (int)Error.Ok;
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+static Error save_quiz(const Ref<Resource> &p_resource, const String &p_path) {
+    Ref<QuizSet> quiz = p_resource;
+    Ref<FileAccess> file = FileAccess::open(p_path, FileAccess::WRITE);
+    if (quiz.is_null() || file.is_null()) {
+        return ERR_CANT_CREATE;
+    }
+    file->store_string(String("\n").join(quiz->get_questions()));
+    return OK;
+}
+
+ResourceSaver::get_singleton()->register_extension("quiz", callable_mp_static(&save_quiz), "QuizSet");
+```
+
+**Note:** `save` is called on the thread that calls `ResourceSaver.save()`, with no engine lock held. If the object that `save` is bound to is freed, saving fails with an error. All registrations are removed when the engine shuts down.
+
+### unregister_extension
+
+`Error` **unregister_extension**(extension: `String`)
+
+Removes the format registered for `extension` with `register_extension()`. Returns `OK`, or `ERR_DOES_NOT_EXIST` if no save `Callable` is registered for `extension`.
+
+**GDScript**
+```gdscript
+ResourceSaver.unregister_extension("quiz")
+```
+
+**C#**
+```csharp
+ResourceSaver.UnregisterExtension("quiz");
+```
+
+**C++ (GDExtension)**
+```cpp
+ResourceSaver::get_singleton()->unregister_extension("quiz");
+```
 
 ### add_resource_format_saver
 
