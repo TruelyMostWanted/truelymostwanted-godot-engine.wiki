@@ -29,7 +29,7 @@ The pages follow the structure of the official [Godot documentation](https://doc
 | Resource database and preload lists | – | `ResourceDatabase`, `PreloadList` | [#9](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/9) | planned |
 | PCK packages | – | `PckPackageServer`, `PckPackage` | [#10](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/10) | planned |
 | Seeds and random streams | [Guide](11-feature-seed-server) | [`SeedServer`](Class-SeedServer) | [#11](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/11) | done |
-| Text to speech | – | `TtsServer`, `TtsPersona` | [#12](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/12) | planned |
+| Text to speech with personas | [Guide](12-feature-tts-server) | [`TtsServer`](Class-TtsServer), [`TtsPersona`](Class-TtsPersona) | [#12](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/12) | in review |
 | Settings servers | – | `SettingsServer` and domains | [#14](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/14)–[#30](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/30) | planned |
 
 Decisions of the concept issues: [Design decisions](Design-Decisions). Order and dependencies: [tracker #32](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/32).
