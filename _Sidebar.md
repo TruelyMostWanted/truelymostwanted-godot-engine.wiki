@@ -6,6 +6,7 @@
 - [03 Path prefixes](03-feature-path-prefix-server)
 - [05 Text formats](05-feature-resource-text-formats)
 - [07 File manifests](07-feature-files-manifest)
+- [08 File manifest server](08-feature-files-manifest-server)
 - [11 Seeds and random streams](11-feature-seed-server)
 - [12 Text to speech](12-feature-tts-server)
 - [34 Loader index by extension](34-feature-loader-extension-index)
@@ -15,6 +16,7 @@
 **Class reference**
 - [DirAccess](Class-DirAccess)
 - [FilesManifest](Class-FilesManifest)
+- [FilesManifestServer](Class-FilesManifestServer)
 - [PathInfo](Class-PathInfo)
 - [PathPrefix](Class-PathPrefix)
 - [PathPrefixServer](Class-PathPrefixServer)
