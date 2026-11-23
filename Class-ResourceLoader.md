@@ -35,6 +35,8 @@ PackedStringArray paths = ResourceLoader::get_singleton()->get_cached_paths();
 | Return | Signature |
 |---|---|
 | `PackedStringArray` | [get_cached_paths](#get_cached_paths)() |
+| `void` | [add_resource_format_loader](#add_resource_format_loader)(format_loader: `ResourceFormatLoader`, at_front: `bool` = false) *(changed: no limit)* |
+| `void` | [remove_resource_format_loader](#remove_resource_format_loader)(format_loader: `ResourceFormatLoader`) *(changed: thread-safe)* |
 
 ## Method Descriptions
 
@@ -67,3 +69,19 @@ for (const String &path : ResourceLoader::get_singleton()->get_cached_paths()) {
 ```
 
 **Note:** The result is a snapshot. It is safe to call this method while other threads load resources, but those threads may add or remove paths right after it returns. Works on all platforms, including the single-threaded Web export.
+
+### add_resource_format_loader
+
+`void` **add_resource_format_loader**(format_loader: `ResourceFormatLoader`, at_front: `bool` = false)
+
+Registers a new `ResourceFormatLoader`. There is no upper bound on the number of loaders (upstream Godot allows 64). With `at_front = true` the loader is asked before all loaders registered earlier; otherwise the first matching loader wins.
+
+**Note:** Thread-safe. A load that is already running keeps using the list of loaders it started with. See [02-refactoring-resource-format-limits](02-refactoring-resource-format-limits).
+
+### remove_resource_format_loader
+
+`void` **remove_resource_format_loader**(format_loader: `ResourceFormatLoader`)
+
+Unregisters the given `ResourceFormatLoader`. Prints an error if it was not registered.
+
+**Note:** Thread-safe. A load that is already running finishes with the list of loaders it started with.
