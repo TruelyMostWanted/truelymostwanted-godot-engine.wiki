@@ -24,6 +24,7 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 |---|---|---|---|
 | Save and load any Resource as JSON, INI, CSV or XML; one `serialize()` call for every format | [Text Serialization](Text-Serialization) | [`ResourceTextSerializer`](Class-ResourceTextSerializer), [`SerializerOptions`](Class-SerializerOptions), [`XML`](Class-XML), [`INI`](Class-INI), [`CSV`](Class-CSV), [`JSON`](Class-JSON), [`XMLWriter`](Class-XMLWriter) | done |
 | TOML files and documents | [TOML](TOML) | [`TOML`](Class-TOML) | done |
+| YAML files and documents | [YAML](YAML) | [`YAML`](Class-YAML) | done |
 
 ## Resource loading and saving
 
@@ -54,8 +55,8 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 
 | Feature | Guide | Classes | Status |
 |---|---|---|---|
-| PCK packages: read, edit, build, extract, mount and unmount; packs as resources and `.tres` descriptions | [PCK Packages](PCK-Packages) | [`PCKPackageServer`](Class-PCKPackageServer), [`PCKPackage`](Class-PCKPackage), [`PCKPackageEntry`](Class-PCKPackageEntry), [`PCKExtractResult`](Class-PCKExtractResult), [`PCKPackageExporter`](Class-PCKPackageExporter) | done (exported-build check open) |
-| Ship streaming assets with an export and read them at runtime with `streaming://` | [Streaming Assets](Streaming-Assets) | [`StreamingAssetsServer`](Class-StreamingAssetsServer), [`StreamingAssetsExportPlugin`](Class-StreamingAssetsExportPlugin) | done |
+| PCK packages: read, edit, build, extract, mount and unmount; packs as resources and `.tres` descriptions | [PCK Packages](PCK-Packages) | [`PCKPackageServer`](Class-PCKPackageServer), [`PCKPackage`](Class-PCKPackage), [`PCKPackageEntry`](Class-PCKPackageEntry), [`PCKBuildPlan`](Class-PCKBuildPlan), [`PCKExtractResult`](Class-PCKExtractResult), [`PCKPackageExporter`](Class-PCKPackageExporter) | done (exported-build check open) |
+| Ship streaming assets with an export and read them at runtime with `streaming://` | [Streaming Assets](Streaming-Assets) | [`StreamingAssetsServer`](Class-StreamingAssetsServer), [`StreamingAssetsExportPlugin`](Class-StreamingAssetsExportPlugin), [`StreamingAssetsPackBuilder`](Class-StreamingAssetsPackBuilder) | done |
 
 ## Settings
 

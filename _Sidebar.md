@@ -3,6 +3,7 @@
 **Text serialization**
 - [Text Serialization](Text-Serialization)
 - [TOML](TOML)
+- [YAML](YAML)
 
 **Resource loading and saving**
 - [Resource Format Limits](Resource-Format-Limits)
@@ -90,6 +91,7 @@
 - [PathInfo](Class-PathInfo)
 - [PathPrefix](Class-PathPrefix)
 - [PathPrefixServer](Class-PathPrefixServer)
+- [PCKBuildPlan](Class-PCKBuildPlan)
 - [PCKExtractResult](Class-PCKExtractResult)
 - [PCKPackage](Class-PCKPackage)
 - [PCKPackageEntry](Class-PCKPackageEntry)
@@ -111,6 +113,7 @@
 - [SettingsServerManager](Class-SettingsServerManager)
 - [SpriteSheet](Class-SpriteSheet)
 - [StreamingAssetsExportPlugin](Class-StreamingAssetsExportPlugin)
+- [StreamingAssetsPackBuilder](Class-StreamingAssetsPackBuilder)
 - [StreamingAssetsServer](Class-StreamingAssetsServer)
 - [TOML](Class-TOML)
 - [TTSPersona](Class-TTSPersona)
@@ -121,6 +124,7 @@
 - [VideoWindowSettingsServer](Class-VideoWindowSettingsServer)
 - [XML](Class-XML)
 - [XMLWriter](Class-XMLWriter)
+- [YAML](Class-YAML)
 
 **Contributing**
 - [Design-Decisions](Design-Decisions)

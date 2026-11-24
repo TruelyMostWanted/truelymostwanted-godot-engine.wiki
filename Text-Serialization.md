@@ -1,6 +1,6 @@
 # Text serialization: JSON, INI, CSV and XML
 
-Any `Resource` can be saved and loaded as **JSON**, **INI**, **CSV** or **XML** (and [TOML](TOML) with the TOML module), based on its stored properties (`PROPERTY_USAGE_STORAGE`). `ResourceSaver` and `ResourceLoader` pick the format from the file extension. `ResourceTextSerializer` does the same with strings, with one `serialize()`/`deserialize()` for every format. The format is a value of the enum `ResourceTextSerializer.Format`; options are a typed [`SerializerOptions`](Class-SerializerOptions) resource. Each format also has its own class ([`JSON`](Class-JSON), [`XML`](Class-XML), [`INI`](Class-INI), [`CSV`](Class-CSV), [`TOML`](Class-TOML)) that reads and writes plain data and has `serialize()`/`deserialize()` for resources.
+Any `Resource` can be saved and loaded as **JSON**, **INI**, **CSV** or **XML** (and [TOML](TOML) and [YAML](YAML) with their modules), based on its stored properties (`PROPERTY_USAGE_STORAGE`). `ResourceSaver` and `ResourceLoader` pick the format from the file extension. `ResourceTextSerializer` does the same with strings, with one `serialize()`/`deserialize()` for every format. The format is a value of the enum `ResourceTextSerializer.Format`; options are a typed [`SerializerOptions`](Class-SerializerOptions) resource. Each format also has its own class ([`JSON`](Class-JSON), [`XML`](Class-XML), [`INI`](Class-INI), [`CSV`](Class-CSV), [`TOML`](Class-TOML), [`YAML`](Class-YAML)) that reads and writes plain data and has `serialize()`/`deserialize()` for resources.
 
 <!-- toc -->
 **Contents**
@@ -67,13 +67,13 @@ In C#, the stored property names are the C# names (`OwnerName`, `MainHand`), so 
 | CSV | `.csv` | `FORMAT_CSV` (`Format.Csv`) | none | One typed array of flat records; load with a type hint. Check with `can_serialize()`. |
 | XML | `.xml` | `FORMAT_XML` (`Format.Xml`) | `<resource type="…">` | Other XML files are left to other loaders. |
 | TOML | `.toml` | `FORMAT_TOML` (`Format.Toml`) | `"$type"` | Needs the TOML module. See [TOML](TOML). |
-| YAML | `.yaml`, `.yml` | `FORMAT_YAML` (`Format.Yaml`) | - | Reserved, no implementation yet. |
+| YAML | `.yaml`, `.yml` | `FORMAT_YAML` (`Format.Yaml`) | `$type` | Needs the YAML module. Other YAML files are left to other loaders. See [YAML](YAML). |
 
 The `Format` enum is always bound, also when a format has no implementation in the build. `is_format_available(format)` checks one format, `get_available_formats()` returns the available ones as a `PackedInt32Array`. A format without implementation prints an error and `serialize()`/`deserialize()` return an empty result. `get_format_extension(format)` gives the extension without a dot, `get_format_from_extension(extension)` the format of an extension (`FORMAT_MAX` if there is none; case and a leading dot are ignored), for example with `path.get_extension()`. `serialize()` returns exactly the text `ResourceSaver` writes into a file with that extension when the options are `null`. `can_serialize(resource, format)` tells whether a resource can be written in a format (the CSV check).
 
 **GDScript**
 ```gdscript
-print(ResourceTextSerializer.get_available_formats()) # [0, 1, 2, 3, 4] with the TOML module
+print(ResourceTextSerializer.get_available_formats()) # [0, 1, 2, 3, 4, 5] with the TOML and YAML modules
 var format := ResourceTextSerializer.get_format_from_extension("user://audio.ini".get_extension())
 if format != ResourceTextSerializer.FORMAT_MAX and ResourceTextSerializer.is_format_available(format):
 	var text := ResourceTextSerializer.serialize(settings, format)
@@ -81,7 +81,7 @@ if format != ResourceTextSerializer.FORMAT_MAX and ResourceTextSerializer.is_for
 
 **C#**
 ```csharp
-GD.Print(string.Join(", ", ResourceTextSerializer.GetAvailableFormats())); // 0, 1, 2, 3, 4 with the TOML module
+GD.Print(string.Join(", ", ResourceTextSerializer.GetAvailableFormats())); // 0, 1, 2, 3, 4, 5 with the TOML and YAML modules
 var format = ResourceTextSerializer.GetFormatFromExtension("user://audio.ini".GetExtension());
 if (format != ResourceTextSerializer.Format.Max && ResourceTextSerializer.IsFormatAvailable(format))
 {
@@ -102,14 +102,14 @@ Method names (the same verbs in every class):
 
 | Level | Converts | Methods | Classes |
 |---|---|---|---|
-| Data | `Variant`/`Dictionary`/`Array` <-> text | `parse(text) -> Error`, `parse_string(text) -> Variant` (static), `stringify(data, ...) -> String` (static); after `parse()`: `get_data()`, `get_error_line()`, `get_error_message()` | `JSON`, `XML`, `INI`, `CSV`, `TOML` |
-| Resource | `Resource` <-> text | `serialize(resource, options = null) -> String`, `deserialize(text, type_hint = "", options = null) -> Resource` (static) | `ResourceTextSerializer` (with a `format` argument), `JSON`, `XML`, `INI`, `CSV`, `TOML` |
+| Data | `Variant`/`Dictionary`/`Array` <-> text | `parse(text) -> Error`, `parse_string(text) -> Variant` (static), `stringify(data, ...) -> String` (static); after `parse()`: `get_data()`, `get_error_line()`, `get_error_message()` | `JSON`, `XML`, `INI`, `CSV`, `TOML`, `YAML` |
+| Resource | `Resource` <-> text | `serialize(resource, options = null) -> String`, `deserialize(text, type_hint = "", options = null) -> Resource` (static) | `ResourceTextSerializer` (with a `format` argument), `JSON`, `XML`, `INI`, `CSV`, `TOML`, `YAML` |
 
 `resource_to_dictionary(resource, options = null)` and `dictionary_to_resource(data, type_hint)` work on the tree, not on text.
 
 ## Format classes
 
-`XML`, `INI` and `CSV` read and write any text of their format as plain data, the way `JSON` and `TOML` do. They are `RefCounted` classes in core (no module needed). `parse()` keeps the result and the error with its line; the static `parse_string()` returns the data directly and prints an error. In C# the classes are called `Xml`, `Ini`, `Csv` and `Json`.
+`XML`, `INI` and `CSV` read and write any text of their format as plain data, the way `JSON`, `TOML` and `YAML` do. They are `RefCounted` classes in core (no module needed). `parse()` keeps the result and the error with its line; the static `parse_string()` returns the data directly and prints an error. In C# the classes are called `Xml`, `Ini`, `Csv` and `Json`.
 
 | Class | Data | Options used by `stringify()` | Errors with line |
 |---|---|---|---|
@@ -289,11 +289,11 @@ Options are a [`SerializerOptions`](Class-SerializerOptions) resource: typed pro
 
 | Property | Default | Formats | Project setting | Meaning |
 |---|---|---|---|---|
-| `indent` | `"  "` | JSON, XML | `indent` | indentation of one level; `""` writes one line |
+| `indent` | `"  "` | JSON, XML, YAML | `indent` | indentation of one level; `""` writes one line |
 | `enums_as_names` | `true` | all | `enums_as_names` | enums as names or numbers |
-| `defaults` | `null` | JSON, INI, XML, TOML | - | root values equal to this resource are not written |
-| `include_type_marker` | `true` | JSON, INI, XML, TOML | - | write the class of the root (`"$type"`, XML `type`); `false` needs a `type_hint` when reading |
-| `sort_keys` | `false` | JSON, INI, XML, TOML | `sort_keys` | keys in alphabetical order (small diffs); CSV columns keep the property order |
+| `defaults` | `null` | JSON, INI, XML, TOML, YAML | - | root values equal to this resource are not written |
+| `include_type_marker` | `true` | JSON, INI, XML, TOML, YAML | - | write the class of the root (`"$type"`, XML `type`); `false` needs a `type_hint` when reading |
+| `sort_keys` | `false` | JSON, INI, XML, TOML, YAML | `sort_keys` | keys in alphabetical order (small diffs); CSV columns keep the property order |
 | `full_precision_floats` | `false` | all | `full_precision_floats` | exact value of 32-bit floats (`0.10000000149011612`) instead of the shortest decimal (`0.1`) |
 | `csv_delimiter` | `","` | CSV | `csv_delimiter` | one character; also used when reading |
 | `csv_headers` | `true` | CSV | `csv_headers` | header row with property names; `false` writes all stored columns in property order and reads by position |
@@ -536,6 +536,18 @@ offset = [0.5, -2.0]
 code = "007"
 ```
 
+**`serialize(sword, FORMAT_YAML)`**
+```yaml
+$type: Item
+$format_version: 1
+name: Sword
+count: 1
+weight: 0.5
+rarity: Epic
+offset: [0.5, -2.0]
+code: "007"
+```
+
 **`serialize(list, FORMAT_CSV)`** with `class_name ItemTable extends Resource` and `@export var entries: Array[Item] = [sword, potion]`:
 ```csv
 name,count,weight,rarity,offset,code
@@ -560,7 +572,7 @@ Ref<Resource> list = ResourceTextSerializer::get_singleton()->deserialize(csv_te
 
 ## Adding a format (C++ modules)
 
-A module registers the implementation of a `ResourceTextSerializer.Format` value with two functions (the TOML module does this for `FORMAT_TOML`). `register_format()` is C++ only (engine modules, not GDExtension). The formats are a fixed enum; custom formats for scripts and GDExtension (`ResourceTextFormat` with `register_custom_format()`) are planned.
+A module registers the implementation of a `ResourceTextSerializer.Format` value with two functions (the TOML and YAML modules do this for `FORMAT_TOML` and `FORMAT_YAML`; the example below is the shape of the YAML module). `register_format()` is C++ only (engine modules, not GDExtension). The formats are a fixed enum; custom formats for scripts and GDExtension (`ResourceTextFormat` with `register_custom_format()`) are planned.
 
 ```cpp
 #include "core/io/resource_text_serializer.h"
@@ -606,8 +618,8 @@ The registry is a fixed table indexed by the `Format` value and is thread-safe. 
 - CSV only for one typed array of flat records, and only with a type hint when loading.
 - Properties without `PROPERTY_USAGE_STORAGE` are not written. External resources are written as paths.
 - Cycles (a resource that contains itself) can't be written in any text format.
-- XML namespaces, DTDs and schemas are ignored; `XML.parse()` keeps prefixed names such as `svg:rect` as they are. `FORMAT_YAML` is reserved, there is no implementation yet.
+- XML namespaces, DTDs and schemas are ignored; `XML.parse()` keeps prefixed names such as `svg:rect` as they are.
 - `CSV` cells are always `String`s; `INI` and `CSV` keep no comments when written again.
 
-Classes: [ResourceTextSerializer](Class-ResourceTextSerializer), [SerializerOptions](Class-SerializerOptions), [JSON](Class-JSON), [XML](Class-XML), [INI](Class-INI), [CSV](Class-CSV), [XMLWriter](Class-XMLWriter), [TOML](Class-TOML).
+Classes: [ResourceTextSerializer](Class-ResourceTextSerializer), [SerializerOptions](Class-SerializerOptions), [JSON](Class-JSON), [XML](Class-XML), [INI](Class-INI), [CSV](Class-CSV), [XMLWriter](Class-XMLWriter), [TOML](Class-TOML), [YAML](Class-YAML).
 Issue: #5 (also #68, #73, #93)

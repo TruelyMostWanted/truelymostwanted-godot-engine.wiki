@@ -96,7 +96,7 @@ A [SettingsServer](Class-SettingsServer) manages one **domain** of settings, for
 
 **Confirmation.** `apply_with_confirmation()` applies the changes and starts a timer. If the player does not call `confirm_changes()` in time, the old values are restored, for example when a new video mode shows a black screen. The timeout is checked every frame of the [SceneTree](https://docs.godotengine.org/en/stable/classes/class_scenetree.html) (`SceneTree.process_frame`); without a [SceneTree](https://docs.godotengine.org/en/stable/classes/class_scenetree.html) call `confirm_changes()` or `cancel_confirmation()` yourself. In `APPLY_MODE_IMMEDIATE`, values with `SETTING_FLAG_CONFIRM` go through the confirmation automatically. The default timeout is `ProjectSettings.settings/apply/confirmation_timeout`.
 
-**Storage.** Each domain has one file, `user://settings/<domain>.ini` (plain INI that players can edit), `.json`, `.xml` or `.toml`, chosen with `ProjectSettings.settings/storage/format` (a `ResourceTextSerializer.Format` value, see `SettingsServerManager.get_storage_format()`). A [ListSettingsServer](Class-ListSettingsServer) can also use `.csv`. A format that is not available (TOML with the module disabled, YAML) falls back to INI with a warning. With `ProjectSettings.settings/storage/only_changed_values` only the values that differ from the defaults are written (INI and JSON; XML and TOML files always hold all values), so values added in a game update reach players who never changed them. The file contains the entry `metadata/settings_version` with `get_format_version()`; if it is older than the current version, `_migrate()` converts the data when the file is loaded.
+**Storage.** Each domain has one file, `user://settings/<domain>.ini` (plain INI that players can edit), `.json`, `.xml`, `.toml` or `.yaml`, chosen with `ProjectSettings.settings/storage/format` (a `ResourceTextSerializer.Format` value, see `SettingsServerManager.get_storage_format()`). A [ListSettingsServer](Class-ListSettingsServer) can also use `.csv`. A format that is not available (TOML or YAML with its module disabled) falls back to INI with a warning. With `ProjectSettings.settings/storage/only_changed_values` only the values that differ from the defaults are written (INI and JSON; XML, TOML and YAML files always hold all values), so values added in a game update reach players who never changed them. The file contains the entry `metadata/settings_version` with `get_format_version()`; if it is older than the current version, `_migrate()` converts the data when the file is loaded.
 
 `load()` reads the file into the pending copy (call `apply()` afterwards to use it; [SettingsServerManager](Class-SettingsServerManager) does this at startup). If there is no file, it returns `ERR_FILE_NOT_FOUND` and the defaults stay, without a message: this is the normal first start. If the file is broken, it prints a warning and the defaults are used; the file is not overwritten until the next `save()`. `save()` writes the applied state (the confirmed state while a confirmation is pending).
 
@@ -308,7 +308,7 @@ Emitted by `reset_to_defaults()`, after `value_changed` for the changed values.
 
 ### restart_required(names: `PackedStringArray`)
 
-Emitted when values with `SETTING_FLAG_RESTART_REQUIRED` were applied. They take effect after a restart. Not emitted while the server starts.
+Emitted when the list of `get_restart_required_names()` changes: a value with `SETTING_FLAG_RESTART_REQUIRED` was applied and differs from the value the engine started with, or was applied back to it. `names` is the whole list after the change; an empty list means that no restart is needed any more. Not emitted while the server starts.
 
 ### read_from_engine_finished()
 
@@ -371,6 +371,8 @@ Returns a new [Resource](https://docs.godotengine.org/en/stable/classes/class_re
 
 Returns the `ApplyPhase` in which [SettingsServerManager](Class-SettingsServerManager) starts this server while the game starts. The default is `APPLY_PHASE_SERVERS`. `APPLY_PHASE_NONE` and values outside the range of `ApplyPhase` are clamped to the first or the last phase.
 
+**Note:** A script domain listed in `ProjectSettings.settings/startup/custom_servers` is created in `APPLY_PHASE_SCENE`, the latest phase, and is started at once, whatever this method returns: scripts can't run before the DisplayServer exists. Only a domain written in C++ (an engine module or a GDExtension registered at the servers level) can start in `APPLY_PHASE_PRE_DISPLAY` or `APPLY_PHASE_SERVERS`. A domain registered after its phase (for example by an autoload) is started when it is registered.
+
 ### _get_domain
 `StringName` **_get_domain**() virtual const
 
@@ -408,12 +410,14 @@ Pushes all values that differ between the pending and the applied copy to the en
 
 		If one of the changed values has `SETTING_FLAG_CONFIRM` (and the server is not starting), `apply_with_confirmation()` is called instead and its result is returned. Values with `SETTING_FLAG_RESTART_REQUIRED` are listed in `get_restart_required_names()` and reported with `restart_required`.
 
+If a confirmation is pending (`is_confirmation_pending()`), it is kept first (`confirm_changes()`: `confirmation_finished` with `true`): the player changed more settings while the confirmation dialog was open, so the pending values work. A later `cancel_confirmation()` only reverts the values of a new confirmation.
+
 ### apply_with_confirmation
 `Error` **apply_with_confirmation**(timeout_sec: `float` = `-1.0`)
 
 Applies the pending changes like `apply()`, keeps a backup of the previous applied state and waits for `confirm_changes()`. If it is not called within `timeout_sec` seconds, `cancel_confirmation()` restores the backup. A negative `timeout_sec` uses `ProjectSettings.settings/apply/confirmation_timeout`. Emits `confirmation_requested`.
 
-		The changes are not saved until they are confirmed. Returns `OK` when there is nothing to apply and `ERR_BUSY` if a confirmation is already pending.
+		The changes are not saved until they are confirmed. Returns `OK` when there is nothing to apply. If a confirmation is already pending, it is kept first (`confirm_changes()`), then the new confirmation starts with its own backup and timeout.
 
 ### bind_setting_callbacks
 `void` **bind_setting_callbacks**(name: `StringName`, setter: `Callable`, getter: `Callable`, flags: `SettingFlags` = `0`)
@@ -493,7 +497,7 @@ Returns the version of the settings format, from `_get_format_version()`. The de
 ### get_restart_required_names
 `PackedStringArray` **get_restart_required_names**() const
 
-Returns the names of the settings with `SETTING_FLAG_RESTART_REQUIRED` that were applied since the game started. Their new values take effect after a restart.
+Returns the names of the settings with `SETTING_FLAG_RESTART_REQUIRED` whose applied value differs from the value the engine started with. Their new values take effect after a restart. A name is removed when its value is applied back to the value of the start (also by `cancel_confirmation()` or `reset_to_defaults()`), and the list is cleared when [SettingsServerManager](Class-SettingsServerManager) starts the server. Before the server is started, the defaults are the values of the start.
 
 ### get_setting_flags
 `SettingFlags` **get_setting_flags**(name: `StringName`) const
@@ -585,7 +589,7 @@ Drops all pending changes: the pending copy is set to the applied copy. Emits `v
 ### save
 `Error` **save**()
 
-Writes the applied state to the settings file and creates the folder if needed. While a confirmation is pending, the state from before the confirmation is written. With `ProjectSettings.settings/storage/only_changed_values`, only values that differ from the defaults are written (INI and JSON). Emits `saved`. Returns an error code and prints an error if the file can't be written.
+Writes the applied state to the settings file and creates the folder if needed. While a confirmation is pending, the state from before the confirmation is written. With `ProjectSettings.settings/storage/only_changed_values`, only values that differ from the defaults are written (INI and JSON). Values are compared by their stored properties, like `is_dirty()`: the list of a [ListSettingsServer](Class-ListSettingsServer) is not written while its entries have the values of the default entries, even though they are other resources. Emits `saved`. Returns an error code and prints an error if the file can't be written.
 
 		**Note:** Pending values that are not applied are not saved. A save that was queued by autosave is cleared.
 

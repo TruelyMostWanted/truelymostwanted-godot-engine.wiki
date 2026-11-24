@@ -282,7 +282,7 @@ Build without the module with `module_toml_enabled=no`: the class `TOML` and the
 
 - The whole file is read into memory and parsed in one pass; very large files need about the same memory again for the tree.
 - Comments of a hand-edited file are skipped and lost when saved again. Dates and times are strings.
-- YAML is not planned.
+- For YAML see the YAML module: [YAML](YAML).
 - In `res://`, a plain `.toml` file without `"$type"` may need `*.toml` in the export filter "Filters to export non-resource files" to end up in the PCK.
 
 Classes: [TOML](Class-TOML), [ResourceTextSerializer](Class-ResourceTextSerializer), [SerializerOptions](Class-SerializerOptions).

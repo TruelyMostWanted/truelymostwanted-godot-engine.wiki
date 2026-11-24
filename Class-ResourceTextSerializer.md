@@ -93,7 +93,7 @@ String compact = serializer->serialize(settings, ResourceTextSerializer::FORMAT_
 
 **XML** (`FORMAT_XML`): the root element `<resource type="AudioBusSettings" format_version="1">` has one child element per property, in property order: `<master_volume>0.8</master_volume>`. Integers, floats, booleans and strings are text; a float always has a `.` (`1.0`). Nested resources and dictionaries are elements with one child element per key; a key that is not a valid XML name is written as `<entry key="my key">`. Arrays have `kind="array"`: arrays of numbers (vectors, packed arrays) as one text (`<offset kind="array">0.5, -2.0</offset>`), other arrays with one `<item>` per element. `kind="string"` marks a string that would otherwise be read as a number or boolean (`<code kind="string">007</code>`), `kind="null"` marks `null`, `kind="dictionary"` an empty dictionary. A nested resource has a `type` attribute only if its class differs from the declared type. Comments and CDATA sections are allowed when editing by hand. A `.xml` file is only loaded as a resource if its root element is `<resource>` with a `type` attribute that names a `Resource` class; other XML files are left to other loaders.
 
-**TOML** (`FORMAT_TOML`): implemented by the TOML module (see [TOML](Class-TOML)). **YAML** (`FORMAT_YAML`): reserved, no implementation yet.
+**TOML** (`FORMAT_TOML`): implemented by the TOML module (see [TOML](Class-TOML)). **YAML** (`FORMAT_YAML`): implemented by the YAML module (see [YAML](Class-YAML)).
 
 **Values:** `Color` is written as `"#rrggbbaa"` when that is exact, otherwise as an array of floats; vectors, rectangles and matrices as arrays of numbers; enums as their names (see `SerializerOptions.enums_as_names`); `StringName` and `NodePath` as strings. A resource that is saved in its own file is written as its path and loaded from that path. When loading, a key that is missing keeps the default value of the class, and an unknown key is skipped with a warning. Values are converted to the type of the property, so a hand-edited `"0.5"` or `"yes"` is accepted for a `float` or `bool` property.
 
@@ -134,7 +134,7 @@ In C# the values are `ResourceTextSerializer.Format.Json`, `Ini`, `Csv`, `Xml`, 
 - `FORMAT_CSV` = `2`: CSV: one row per element of a list resource.
 - `FORMAT_XML` = `3`: XML: one element per resource and per property.
 - `FORMAT_TOML` = `4`: TOML: implemented by the TOML module. Not available if the module is disabled (see [is_format_available](#is_format_available)).
-- `FORMAT_YAML` = `5`: YAML: reserved for a future module; not available yet.
+- `FORMAT_YAML` = `5`: YAML: implemented by the YAML module. Not available if the module is disabled (see `is_format_available()`).
 - `FORMAT_MAX` = `6`: Represents the size of the `Format` enum. Also returned by [get_format_from_extension](#get_format_from_extension) for an unknown extension.
 
 ### Constants
@@ -292,7 +292,7 @@ ResourceTextSerializer::Format format = ResourceTextSerializer::get_singleton()-
 
 `bool` **is_format_available**(format: `Format`) const
 
-Returns `true` if `format` has an implementation in this build. `FORMAT_TOML` needs the TOML module; `FORMAT_YAML` has no implementation yet.
+Returns `true` if `format` has an implementation in this build. `FORMAT_TOML` needs the TOML module, `FORMAT_YAML` the YAML module.
 
 **GDScript**
 ```gdscript

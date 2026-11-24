@@ -9,7 +9,7 @@
 - process memory (`OS.get_process_memory_usage()`, see [Process-Memory](Process-Memory)),
 - GPU time of the root viewport,
 - metrics your game pushes from GDScript, C# or GDExtension,
-- `Performance` custom monitors and native metric sources of engine modules.
+- `Performance` custom monitors and native metric sources of engine modules, such as the .NET runtime metrics (`dotnet`).
 
 It works in release builds, without the editor or debugger, on Windows, Linux, macOS, Android, iOS and Web. The CSV opens in any spreadsheet program, pandas or a plotting tool.
 
@@ -27,9 +27,10 @@ It works in release builds, without the editor or debugger, on Windows, Linux, m
 4\. [Starting from the project settings or the command line](#starting-from-the-project-settings-or-the-command-line)<br>
 5\. [Keeping only the last seconds](#keeping-only-the-last-seconds)<br>
 6\. [Mobile, Web and platforms](#mobile-web-and-platforms)<br>
-7\. [Native metric sources (C++ modules)](#native-metric-sources-c-modules)<br>
-8\. [Cost](#cost)<br>
-9\. [Limitations](#limitations)
+7\. [.NET runtime metrics](#net-runtime-metrics)<br>
+8\. [Native metric sources (C++ modules)](#native-metric-sources-c-modules)<br>
+9\. [Cost](#cost)<br>
+10\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## Quick start
@@ -257,6 +258,97 @@ PackedFloat64Array frame_times = PerformanceRecorder::get_singleton()->get_colum
 | Android, iOS | yes | yes | Vulkan/Metal yes, Compatibility 0 |
 | Web | yes (single-threaded, flush split by budget) | yes (heap size) | 0 |
 
+## .NET runtime metrics
+
+In .NET builds of Godot, the C# module registers the native metric source **`dotnet`** as soon as the .NET runtime is initialized. Add `"dotnet"` to `metric_sources` of the profile to record garbage collector, allocation, thread pool and JIT values next to the frame times. The same values are also `Performance` custom monitors `dotnet/<name>`, so they show up in the editor's **Debugger > Monitors** tab while the game runs.
+
+| Column `dotnet/...` | Unit | .NET API | Meaning |
+|---|---|---|---|
+| `gc_allocated_bytes` | bytes | `GC.GetTotalAllocatedBytes(false)` | total allocated on the managed heap since the process started |
+| `gc_total_memory_bytes` | bytes | `GC.GetTotalMemory(false)` | bytes currently thought to be allocated (live estimate) |
+| `gc_heap_size_bytes` | bytes | `GC.GetGCMemoryInfo().HeapSizeBytes` | heap size after the last collection |
+| `gc_fragmented_bytes` | bytes | `GCMemoryInfo.FragmentedBytes` | free space inside the heap after the last collection |
+| `gc_committed_bytes` | bytes | `GCMemoryInfo.TotalCommittedBytes` | memory committed by the GC after the last collection |
+| `gc_pause_time_percent` | % | `GCMemoryInfo.PauseTimePercentage` | share of time paused by GC, as of the last collection |
+| `gc_pause_total_ms` | ms | `GC.GetTotalPauseDuration()` | total GC pause time since the process started |
+| `gc_collections_gen0/1/2` | count | `GC.CollectionCount(n)` | collections per generation since the process started (gen 0 counts every collection) |
+| `threadpool_threads` | count | `ThreadPool.ThreadCount` | thread pool threads |
+| `threadpool_pending` | count | `ThreadPool.PendingWorkItemCount` | queued work items |
+| `threadpool_completed` | count | `ThreadPool.CompletedWorkItemCount` | completed work items since the process started |
+| `lock_contentions` | count | `Monitor.LockContentionCount` | contended `lock` statements since the process started |
+| `jit_compiled_methods` | count | `JitInfo.GetCompiledMethodCount(false)` | methods compiled by the JIT |
+| `gc_allocated_bytes_delta` | bytes | | allocated since the previous row (recorder only) |
+| `gc_collections_delta` | count | | collections since the previous row (recorder only) |
+| `gc_pause_delta_ms` | ms | | GC pause time since the previous row (recorder only) |
+
+The deltas are empty in the first row of a recording. Totals and deltas let you find the frames that allocate and the frames where a collection caused a spike in `frame_time`.
+
+**GDScript**
+```gdscript
+func _ready() -> void:
+	if not PerformanceRecorder.has_metric_source(&"dotnet"):
+		return # Not a .NET build, or Web.
+	var profile := PerformanceRecordingProfile.new()
+	profile.metric_sources = PackedStringArray(["dotnet"])
+	PerformanceRecorder.start(profile)
+	print(Performance.get_custom_monitor(&"dotnet/gc_allocated_bytes"))
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    var profile = new PerformanceRecordingProfile { MetricSources = ["dotnet"] };
+    PerformanceRecorder.Start(profile);
+    GD.Print(Performance.GetCustomMonitor("dotnet/gc_collections_gen0"));
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/performance.hpp>
+#include <godot_cpp/classes/performance_recorder.hpp>
+#include <godot_cpp/classes/performance_recording_profile.hpp>
+#include <godot_cpp/variant/utility_functions.hpp>
+
+using namespace godot;
+
+void Game::_ready() {
+	PerformanceRecorder *recorder = PerformanceRecorder::get_singleton();
+	if (!recorder->has_metric_source("dotnet")) {
+		return;
+	}
+	Ref<PerformanceRecordingProfile> profile;
+	profile.instantiate();
+	PackedStringArray sources;
+	sources.push_back("dotnet");
+	profile->set_metric_sources(sources);
+	recorder->start(profile);
+	UtilityFunctions::print(Performance::get_singleton()->get_custom_monitor("dotnet/gc_heap_size_bytes"));
+}
+```
+
+A CSV file with the source looks like this:
+
+```
+frame,...,dotnet/gc_allocated_bytes,...,dotnet/gc_collections_gen0,...,dotnet/gc_allocated_bytes_delta,dotnet/gc_collections_delta,dotnet/gc_pause_delta_ms
+1203,...,48211456,...,12,...,,,
+1204,...,48236032,...,12,...,24576,0,0
+```
+
+**Cost.** One row is a single call from C++ into .NET that writes all 15 values into a buffer owned by the engine; the deltas are computed in C++. `GC.GetGCMemoryInfo()` allocates, so it is only called again after a collection (its values only change then); in steady state sampling does **not allocate** and does not disturb the values it measures. The `Performance` monitors share one cached sample per frame, so the Monitors tab costs one call into .NET per update instead of one per monitor. `System.Diagnostics.Process` is not used; process memory comes from `OS.get_process_memory_usage()` (column `process_memory`).
+
+**Platforms.**
+
+| Platform | `dotnet` source | Notes |
+|---|---|---|
+| Windows, Linux, macOS | yes | all values |
+| Android | yes | Mono runtime: the last-collection values and the pause time can be `0` |
+| iOS | yes | NativeAOT: `jit_compiled_methods` is `0` |
+| Web | no | .NET is not supported on Web; the source and the monitors do not exist |
+
+The default profile does not include `dotnet`; the source is also absent in builds without .NET. `PerformanceRecorder.has_metric_source(&"dotnet")` tells whether it is available.
+
 ## Native metric sources (C++ modules)
 
 Engine modules can add their own columns through the C++ interface `PerformanceRecorder::MetricSource`. A profile selects a source by name in `metric_sources`; its columns are named `<source>/<value>`. This is not exposed to scripts or GDExtension: push metrics with `set_metric()` instead.
@@ -295,9 +387,9 @@ PerformanceRecorder::get_singleton()->unregister_metric_source("my_module");
 - `gpu_time` lags a few frames behind and uses the root viewport only. `stop()` turns off GPU time measurement on the root viewport, also if a script had turned it on itself.
 - Crashes: up to `flush_interval_frames` rows are lost; the recorder does not write from crash handlers.
 - An existing file at the output path is overwritten; use `{date}` and `{time}` for unique names.
-- .NET runtime metrics (GC, allocations, thread pool) come with [#79](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/79) as the metric source `dotnet`.
+- .NET runtime metrics: no per-type allocation tracking and no EventPipe tracing; not available on Web.
 - Summary statistics (min, average, percentiles) and budget checks come with [#80](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/80).
 - No editor UI, no binary format, no network streaming. For zone-level analysis use an external profiler build (`profiler=tracy`).
 
 Classes: [PerformanceRecorder](Class-PerformanceRecorder), [PerformanceRecordingProfile](Class-PerformanceRecordingProfile). Process memory: [Process-Memory](Process-Memory).
-Issue: #78
+Issues: #78, #79 (.NET runtime metrics)

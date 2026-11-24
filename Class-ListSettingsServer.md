@@ -14,18 +14,19 @@ A [SettingsServer](Class-SettingsServer) whose settings are a list of entries, s
 5\. [Method Descriptions](#method-descriptions)<br>
 &emsp;5.1\. [_get_entry_key](#_get_entry_key)<br>
 &emsp;5.2\. [_get_list_property](#_get_list_property)<br>
-&emsp;5.3\. [add_entry](#add_entry)<br>
-&emsp;5.4\. [clear_entries](#clear_entries)<br>
-&emsp;5.5\. [find_entry](#find_entry)<br>
-&emsp;5.6\. [get_entries](#get_entries)<br>
-&emsp;5.7\. [get_entry](#get_entry)<br>
-&emsp;5.8\. [get_entry_count](#get_entry_count)<br>
-&emsp;5.9\. [get_entry_key](#get_entry_key)<br>
-&emsp;5.10\. [get_entry_value](#get_entry_value)<br>
-&emsp;5.11\. [get_list_property](#get_list_property)<br>
-&emsp;5.12\. [move_entry](#move_entry)<br>
-&emsp;5.13\. [remove_entry](#remove_entry)<br>
-&emsp;5.14\. [set_entry_value](#set_entry_value)
+&emsp;5.3\. [_validate_entry_value](#_validate_entry_value)<br>
+&emsp;5.4\. [add_entry](#add_entry)<br>
+&emsp;5.5\. [clear_entries](#clear_entries)<br>
+&emsp;5.6\. [find_entry](#find_entry)<br>
+&emsp;5.7\. [get_entries](#get_entries)<br>
+&emsp;5.8\. [get_entry](#get_entry)<br>
+&emsp;5.9\. [get_entry_count](#get_entry_count)<br>
+&emsp;5.10\. [get_entry_key](#get_entry_key)<br>
+&emsp;5.11\. [get_entry_value](#get_entry_value)<br>
+&emsp;5.12\. [get_list_property](#get_list_property)<br>
+&emsp;5.13\. [move_entry](#move_entry)<br>
+&emsp;5.14\. [remove_entry](#remove_entry)<br>
+&emsp;5.15\. [set_entry_value](#set_entry_value)
 <!-- /toc -->
 
 ## Description
@@ -128,6 +129,7 @@ None.
 |---|---|
 | `StringName` | [_get_entry_key](#_get_entry_key)() virtual const |
 | `StringName` | [_get_list_property](#_get_list_property)() virtual const |
+| `Variant` | [_validate_entry_value](#_validate_entry_value)(index: `int`, name: `StringName`, value: `Variant`) virtual const |
 | `void` | [add_entry](#add_entry)(entry: `Resource`, at_index: `int` = `-1`) |
 | `void` | [clear_entries](#clear_entries)() |
 | `int` | [find_entry](#find_entry)(key: `Variant`) const |
@@ -152,6 +154,11 @@ Returns the name of the property of an entry that identifies it in `find_entry()
 `StringName` **_get_list_property**() virtual const
 
 Returns the name of the [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) property of the settings resource that holds the entries. If it returns an empty [StringName](https://docs.godotengine.org/en/stable/classes/class_stringname.html) (the default), the first [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) property of the settings resource is used.
+
+### _validate_entry_value
+`Variant` **_validate_entry_value**(index: `int`, name: `StringName`, value: `Variant`) virtual const
+
+Returns the valid form of `value` for the property `name` of the entry at `index`, like `SettingsServer._validate_value()` does for single values. Called by `set_entry_value()` and for every entry value read by `SettingsServer.load()`, after `value` was checked against the range and enum hints of the entry's property. The default returns `value` unchanged.
 
 ### add_entry
 `void` **add_entry**(entry: `Resource`, at_index: `int` = `-1`)
@@ -211,6 +218,6 @@ Removes the entry at `index`. Reports an error if `index` is out of range.
 ### set_entry_value
 `void` **set_entry_value**(index: `int`, name: `StringName`, value: `Variant`)
 
-Sets the property `name` of the entry at `index`. Does nothing if the value does not change. Reports an error if `index` is out of range or the entry has no such property. Emits `SettingsServer.value_changed` for the list property.
+Sets the property `name` of the entry at `index`. The value is validated like a single value: a number is clamped to the range hint of the entry's property (`PROPERTY_HINT_RANGE`), a value that is not one of its enum values (`PROPERTY_HINT_ENUM`) is rejected with an error and the current value is kept, then `_validate_entry_value()` is called. Does nothing if the valid value does not change. Reports an error if `index` is out of range or the entry has no such property. Emits `SettingsServer.value_changed` for the list property.
 
-		**Note:** The value is not validated by `SettingsServer._validate_value()`.
+Entry values in a hand-edited settings file are validated the same way when it is loaded.

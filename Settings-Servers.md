@@ -28,7 +28,7 @@
 
 ## Quick start
 
-A domain implements `_get_domain()` and `_create_settings()` (the stored properties of the returned `Resource` are the settings; `@export_range` clamps, `@export_enum` rejects values not in the list). Optional: `_apply()` for values without a binding, `_read_from_engine()`, `_validate_value()`, `_migrate()`, `_get_format_version()`, `_get_apply_phase()`, `_is_value_supported()`. List script domains in the project setting `settings/startup/custom_servers`; `SettingsServerManager` creates them in the scene phase and frees them at exit.
+A domain implements `_get_domain()` and `_create_settings()` (the stored properties of the returned `Resource` are the settings; `@export_range` clamps, `@export_enum` rejects values not in the list). Optional: `_apply()` for values without a binding, `_read_from_engine()`, `_validate_value()`, `_migrate()`, `_get_format_version()`, `_get_apply_phase()`, `_is_value_supported()`. List script domains in the project setting `settings/startup/custom_servers`; `SettingsServerManager` creates them in the scene phase, starts them at once (whatever `_get_apply_phase()` returns) and frees them at exit.
 
 **GDScript**
 ```gdscript
@@ -213,7 +213,7 @@ A **binding** connects a setting to a place in the engine: the server pushes the
 
 | Flag (`SettingFlags`, combine with `\|`) | Meaning |
 |---|---|
-| `SETTING_FLAG_RESTART_REQUIRED` | the engine reads the value only at startup; after `apply()` it is in `get_restart_required_names()` and `restart_required` is emitted |
+| `SETTING_FLAG_RESTART_REQUIRED` | the engine reads the value only at startup; after `apply()` it is in `get_restart_required_names()` and `restart_required` is emitted with the whole list; applied back to the start value, it leaves the list again (an empty list: no restart needed) |
 | `SETTING_FLAG_CONFIRM` | changes go through `apply_with_confirmation()`, also in the immediate mode |
 | `SETTING_FLAG_NO_ENGINE_TARGET` | stored for the game only, never pushed to the engine |
 
@@ -313,7 +313,7 @@ SettingsServerManager::get_singleton()->apply_all();
 
 ### Confirmation with a timeout
 
-`apply_with_confirmation(timeout_sec)` applies the changes, keeps a backup and starts a timer; if `confirm_changes()` is not called in time, the backup is restored. A negative timeout uses `settings/apply/confirmation_timeout` (15 s). Values with `SETTING_FLAG_CONFIRM` use this path automatically (also from `apply()`). The timeout runs on `SceneTree.process_frame`; without a `SceneTree` call `confirm_changes()` or `cancel_confirmation()` yourself. Changes are not saved until confirmed. A second call while one is pending returns `ERR_BUSY`. `is_confirmation_pending()` and `get_confirmation_time_left()` drive a countdown label.
+`apply_with_confirmation(timeout_sec)` applies the changes, keeps a backup and starts a timer; if `confirm_changes()` is not called in time, the backup is restored. A negative timeout uses `settings/apply/confirmation_timeout` (15 s). Values with `SETTING_FLAG_CONFIRM` use this path automatically (also from `apply()`). The timeout runs on `SceneTree.process_frame`; without a `SceneTree` call `confirm_changes()` or `cancel_confirmation()` yourself. Changes are not saved until confirmed. An `apply()` or `apply_with_confirmation()` while one is pending keeps the pending one first (`confirmation_finished(true)`), then applies its own values; a later cancel reverts only those. `is_confirmation_pending()` and `get_confirmation_time_left()` drive a countdown label.
 
 **GDScript**
 ```gdscript
@@ -361,13 +361,13 @@ video->confirm_changes();   // or video->cancel_confirmation();
 | `APPLY_PHASE_SERVERS` | after the script languages are initialized and the default bus layout is loaded | audio, input, language |
 | `APPLY_PHASE_SCENE` | in `Main::start`, before the main scene is loaded and before the autoloads are ready | settings that need the `SceneTree`; script domains from `custom_servers` |
 
-Startup runs only in games (not in the editor or project manager) and only if `settings/startup/apply_on_startup` is `true`. A server registered after its phase (a GDExtension) is started at once. Script domains can only be created when the script languages are loaded, so they start in the scene phase; for values the window needs before it exists, use a C++ domain or a GDExtension that registers early. At exit, queued autosaves are written and `custom_servers` instances are freed.
+Startup runs only in games (not in the editor or project manager) and only if `settings/startup/apply_on_startup` is `true`. A server registered after its phase (a GDExtension) is started at once. Script domains can only be created when the script languages are loaded, so they start in the scene phase, the latest one, even if `_get_apply_phase()` returns an earlier phase; for values the window needs before it exists, use a C++ domain or a GDExtension that registers early. At exit, queued autosaves are written and `custom_servers` instances are freed.
 
 ### Storage
 
-One file per domain in `settings/storage/folder` (`user://settings`): `<domain>.<format>`, format from `settings/storage/format`, a `ResourceTextSerializer.Format` (read it with `SettingsServerManager.get_storage_format()`): `FORMAT_INI` (default, players can edit), `FORMAT_JSON` (tools), `FORMAT_XML`, `FORMAT_TOML` (needs the TOML module), `FORMAT_CSV` (only `ListSettingsServer` domains whose list fits CSV). An unavailable format (YAML, TOML module off) or CSV for another domain uses INI with a one-time warning. XML and TOML files always hold all values. `SettingsServer.file_path` overrides the path (the extension picks the format).
+One file per domain in `settings/storage/folder` (`user://settings`): `<domain>.<format>`, format from `settings/storage/format`, a `ResourceTextSerializer.Format` (read it with `SettingsServerManager.get_storage_format()`): `FORMAT_INI` (default, players can edit), `FORMAT_JSON` (tools), `FORMAT_XML`, `FORMAT_TOML` (needs the TOML module), `FORMAT_YAML` (needs the YAML module), `FORMAT_CSV` (only `ListSettingsServer` domains whose list fits CSV). An unavailable format (TOML or YAML module off) or CSV for another domain uses INI with a one-time warning. XML, TOML and YAML files always hold all values. `SettingsServer.file_path` overrides the path (the extension picks the format).
 
-With `settings/storage/only_changed_values` (default `true`), INI and JSON contain only values that differ from the defaults (`SerializerOptions.defaults`, see [Text-Serialization](Text-Serialization)), so a changed default reaches players who never changed it. Example `user://settings/game.ini` (simplified):
+With `settings/storage/only_changed_values` (default `true`), INI and JSON contain only values that differ from the defaults (`SerializerOptions.defaults`, see [Text-Serialization](Text-Serialization)), so a changed default reaches players who never changed it. Values are compared by their stored properties: the list of a `ListSettingsServer` is not written while its entries equal the default entries. Example `user://settings/game.ini` (simplified):
 
 ```ini
 [root]
@@ -444,7 +444,7 @@ game->clear_session_override("difficulty");
 
 ### List domains
 
-A domain whose settings are a list of entries (audio buses, key bindings, voices) derives from `ListSettingsServer`. The settings resource has one typed `Array` property (the first `Array` property, or `_get_list_property()`); entries are found by index or by the property named by `_get_entry_key()`. Change entries through the server, because that emits `value_changed` and applies in the immediate mode; a change made directly to an entry resource is not noticed. With `settings/storage/format = csv`, a list that fits CSV (simple properties only, `ResourceTextSerializer.can_serialize(resource, ResourceTextSerializer.FORMAT_CSV)`) is stored as `<domain>.csv`, one row per entry; the other values keep their defaults.
+A domain whose settings are a list of entries (audio buses, key bindings, voices) derives from `ListSettingsServer`. The settings resource has one typed `Array` property (the first `Array` property, or `_get_list_property()`); entries are found by index or by the property named by `_get_entry_key()`. Change entries through the server, because that emits `value_changed` and applies in the immediate mode; a change made directly to an entry resource is not noticed. `set_entry_value()` validates like `set_value()` (range and enum hints of the entry's property, then `_validate_entry_value(index, name, value)`); hand-edited entries are validated on load. With `settings/storage/format = csv`, a list that fits CSV (simple properties only, `ResourceTextSerializer.can_serialize(resource, ResourceTextSerializer.FORMAT_CSV)`) is stored as `<domain>.csv`, one row per entry; the other values keep their defaults.
 
 **GDScript**
 ```gdscript
@@ -492,6 +492,35 @@ int index = voices->find_entry("guard");
 voices->set_entry_value(index, "pitch", 0.8);
 ```
 
+**Validating entries.** The range and enum hints of the entry resource are checked first (`@export_range(0.5, 2.0) var pitch` clamps `set_entry_value(index, "pitch", 5.0)` to 2.0). For other rules, override `_validate_entry_value()`; it returns the value to store.
+
+**GDScript**
+```gdscript
+func _validate_entry_value(index: int, name: StringName, value: Variant) -> Variant:
+	if name == &"voice_name":
+		return String(value).strip_edges()
+	return value
+```
+
+**C#**
+```csharp
+public override Variant _ValidateEntryValue(int index, StringName name, Variant value)
+{
+    return name == "voice_name" ? value.AsString().StripEdges() : value;
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+// In a class that extends ListSettingsServer:
+Variant _validate_entry_value(int32_t p_index, const StringName &p_name, const Variant &p_value) const override {
+	if (p_name == StringName("voice_name")) {
+		return String(p_value).strip_edges();
+	}
+	return p_value;
+}
+```
+
 ### Project settings
 
 | Setting | Type | Default | Meaning |
@@ -523,8 +552,7 @@ voices->set_entry_value(index, "pitch", 0.8);
 - The exit flush (`finish()`) runs only where `Main::cleanup` runs: a killed process (Android, a closed tab, a crash) skips it. Autosave is the reliable way.
 - Startup happens in games only; in the editor and project manager the servers are not started, but the manager and registered servers can be used.
 - A value is only pushed if its binding target exists; a missing singleton or freed object gives a warning.
-- With only-changed-values, a list in INI or JSON is written completely as soon as one entry differs (lists of resources are compared by identity).
-- `get_restart_required_names()` is not cleared while the game runs.
+- With only-changed-values, a list in INI or JSON is written completely as soon as one entry differs from the default entries.
 
 Classes: [SettingsServer](Class-SettingsServer), [ListSettingsServer](Class-ListSettingsServer), [SettingsServerManager](Class-SettingsServerManager).
-Issue: #15
+Issues: #15, #71

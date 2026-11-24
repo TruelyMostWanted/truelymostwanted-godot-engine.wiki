@@ -53,7 +53,7 @@ func _run():
 	description.add_file("scenes/level_2.tscn", "res://scenes/level_2.tscn")
 	description.add_file("readme.txt", "user://dlc_readme.txt")
 	var plan := PCKPackageExporter.plan_description(description)
-	print(plan["export_sources"], plan["raw_files"], plan["errors"])
+	print(plan.export_sources, plan.raw_files, plan.errors)
 	var err := PCKPackageExporter.export_description(description, "Windows Desktop", "user://dlc.pck")
 	if err != OK:
 		push_error("Build failed: %s" % error_string(err))
@@ -73,7 +73,7 @@ public partial class BuildDlc : EditorScript
 		description.AddFile("scenes/level_2.tscn", "res://scenes/level_2.tscn");
 		description.AddFile("readme.txt", "user://dlc_readme.txt");
 		var plan = PckPackageExporter.PlanDescription(description);
-		GD.Print(plan["export_sources"], plan["raw_files"], plan["errors"]);
+		GD.Print(plan.ExportSources, plan.RawFiles, plan.Errors);
 		Error err = PckPackageExporter.ExportDescription(description, "Windows Desktop", "user://dlc.pck");
 		if (err != Error.Ok)
 		{
@@ -90,8 +90,8 @@ Ref<PCKPackage> description;
 description.instantiate();
 description->add_file("scenes/level_2.tscn", "res://scenes/level_2.tscn");
 description->add_file("readme.txt", "user://dlc_readme.txt");
-Dictionary plan = PCKPackageExporter::plan_description(description);
-UtilityFunctions::print(plan["export_sources"], plan["raw_files"], plan["errors"]);
+Ref<PCKBuildPlan> plan = PCKPackageExporter::plan_description(description);
+UtilityFunctions::print(plan->get_export_sources(), plan->get_raw_files(), plan->get_errors());
 Error err = PCKPackageExporter::export_description(description, "Windows Desktop", "user://dlc.pck");
 if (err != OK) {
 	UtilityFunctions::push_error("Build failed: ", UtilityFunctions::error_string(err));
@@ -116,7 +116,7 @@ if (err != OK) {
 | `bool` | [is_export_target](#is_export_target)(path: `String`) static |
 | `bool` | [is_exporting](#is_exporting)() static |
 | `bool` | [matches_encryption_filters](#matches_encryption_filters)(path: `String`, include_filters: `PackedStringArray`, exclude_filters: `PackedStringArray`) static |
-| `Dictionary` | [plan_description](#plan_description)(description: `PCKPackage`) static |
+| [PCKBuildPlan](Class-PCKBuildPlan) | [plan_description](#plan_description)(description: `PCKPackage`) static |
 | `bool` | [should_encrypt](#should_encrypt)(preset: `EditorExportPreset`, path: `String`) static |
 
 ## Method Descriptions
@@ -198,20 +198,12 @@ PCKPackageExporter.matches_encryption_filters("res://dlc/a.pck", ["*"], ["*.pck"
 
 ### plan_description
 
-`Dictionary` **plan_description**(description: `PCKPackage`) static
+[PCKBuildPlan](Class-PCKBuildPlan) **plan_description**(description: `PCKPackage`) static
 
-Returns how the entries of `description` would be built, without building anything:
-
-- `"export_sources"`: a `PackedStringArray` of the `res://` sources that go through the export pipeline;
-- `"raw_files"`: the pack paths that are copied as they are;
-- `"removals"`: the pack paths written as removal entries;
-- `"skipped"`: `.import`, `.remap` and `.uid` entries that the export writes for their source anyway;
-- `"errors"`: one message per entry that can't be built, such as a renamed `res://` target. Nothing is built while this array is not empty.
+Returns how the entries of `description` would be built, without building anything: the `res://` sources that go through the export pipeline, the files copied as they are, the removals, the skipped `.import`, `.remap` and `.uid` entries, and one error message per entry that can't be built. Nothing is built while `PCKBuildPlan.valid` is `false`. A null `description` gives a plan with one error.
 
 ### should_encrypt
 
 `bool` **should_encrypt**(preset: `EditorExportPreset`, path: `String`) static
 
 Returns `true` if `preset` encrypts the file at `path` in its packs: the preset's "Encrypt Exported PCK" option is on and [matches_encryption_filters](#matches_encryption_filters) matches its include and exclude filters. Returns `false` for a null preset.
-
-Issue: #86

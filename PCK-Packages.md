@@ -250,7 +250,7 @@ Rules:
 - **Never in the pack:** `project.binary`, `.godot/uid_cache.bin`, `.godot/global_script_class_cache.cfg`, `.godot/extension_list.cfg`, autoloads, icons and the files that export plugins add for the whole project. A pack mounted with `replace_files` would otherwise overwrite the game's copies.
 - **Encryption:** the preset's settings ("Encrypt Exported PCK", include and exclude filters, "Encrypt Index") and key apply; entries with their own `encrypt` flag are encrypted too. Without a key in the preset (or in `GODOT_SCRIPT_ENCRYPTION_KEY`), the key compiled into the engine is used.
 - **All or nothing:** if an entry can't be built (renamed target, missing source, a listed file that the export skipped), nothing is written and the method returns an error.
-- `plan_description()` shows how the entries will be built, without building anything.
+- `plan_description()` shows how the entries will be built, without building anything. It returns a [PCKBuildPlan](Class-PCKBuildPlan) with `export_sources`, `raw_files`, `removals`, `skipped` and `errors`.
 
 **GDScript** (an `EditorScript` or a `@tool` script)
 ```gdscript
@@ -264,7 +264,7 @@ func _run():
 	ResourceSaver.save(description, "res://packs/level_2.tres")
 
 	var plan := PCKPackageExporter.plan_description(description)
-	print("exported: ", plan["export_sources"], " copied: ", plan["raw_files"], " errors: ", plan["errors"])
+	print("exported: ", plan.export_sources, " copied: ", plan.raw_files, " errors: ", plan.errors)
 
 	var err := PCKPackageExporter.export_description(description, "Windows Desktop", "user://level_2.pck")
 	print("build: ", error_string(err))
@@ -286,7 +286,7 @@ public partial class BuildLevel2 : EditorScript
 		ResourceSaver.Save(description, "res://packs/level_2.tres");
 
 		var plan = PckPackageExporter.PlanDescription(description);
-		GD.Print("exported: ", plan["export_sources"], " copied: ", plan["raw_files"], " errors: ", plan["errors"]);
+		GD.Print("exported: ", plan.ExportSources, " copied: ", plan.RawFiles, " errors: ", plan.Errors);
 
 		Error err = PckPackageExporter.ExportDescription(description, "Windows Desktop", "user://level_2.pck");
 		GD.Print("build: ", err);
@@ -301,8 +301,8 @@ Ref<PCKPackage> description;
 description.instantiate();
 description->add_file("scenes/level_2.tscn", "res://scenes/level_2.tscn");
 
-Dictionary plan = PCKPackageExporter::plan_description(description);
-UtilityFunctions::print("errors: ", plan["errors"]);
+Ref<PCKBuildPlan> plan = PCKPackageExporter::plan_description(description);
+UtilityFunctions::print("errors: ", plan->get_errors());
 
 Error err = PCKPackageExporter::export_description(description, "Windows Desktop", "user://level_2.pck");
 if (err != OK) {
@@ -489,4 +489,4 @@ Ref<PCKPackage> package = PCKPackageServer::get_singleton()->open("user://secret
 - No pack metadata, versions or dependencies.
 
 Classes: [PCKPackageServer](Class-PCKPackageServer), [PCKPackage](Class-PCKPackage), [PCKExtractResult](Class-PCKExtractResult), [PCKPackageExporter](Class-PCKPackageExporter). Path prefixes: [Path-Prefixes](Path-Prefixes).
-Issues: #10, #83, #84, #85, #86
+Issues: #10, #83, #84, #85, #86 (PCKBuildPlan)
