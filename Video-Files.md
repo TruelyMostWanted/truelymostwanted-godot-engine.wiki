@@ -2,6 +2,8 @@
 
 Play Ogg Theora videos (`.ogv`) from any folder: intro videos in `res://`, cutscenes a mod ships, or videos downloaded to `user://`. `load()` returns a `VideoStreamTheora` for every path.
 
+For WebM videos (VP9 with Opus or Vorbis audio, transparent video) see [WebM Video](WebM-Video).
+
 <!-- toc -->
 **Contents**
 

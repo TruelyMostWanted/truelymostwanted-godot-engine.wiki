@@ -1,0 +1,79 @@
+# WebM video
+
+Play `.webm` videos with VP9 video and Opus or Vorbis audio, including videos with an alpha channel (transparency). Carried from the upstream Godot pull request [#119299](https://github.com/godotengine/godot/pull/119299). **Experimental** (as upstream).
+
+<!-- toc -->
+**Contents**
+
+1\. [How it works](#how-it-works)<br>
+2\. [Play a video](#play-a-video)<br>
+3\. [Transparent video](#transparent-video)<br>
+4\. [Seek](#seek)<br>
+5\. [Platforms](#platforms)<br>
+6\. [Limitations](#limitations)
+<!-- /toc -->
+
+## How it works
+
+The `webm` module adds [VideoStreamWebm](Class-VideoStreamWebm). A loader returns it for every `.webm` path; the stream stores the path and reads the file while the video plays, like `VideoStreamTheora`. Godot does not import `.webm`, so files in `res://`, `user://` and mods behave the same. WebM is smaller than Theora at the same quality, but the CPU decodes it, so it costs more.
+
+## Play a video
+
+**GDScript**
+```gdscript
+$VideoStreamPlayer.stream = load("user://videos/intro.webm")
+$VideoStreamPlayer.play()
+```
+
+**C#**
+```csharp
+var player = GetNode<VideoStreamPlayer>("VideoStreamPlayer");
+player.Stream = GD.Load<VideoStreamWebm>("user://videos/intro.webm");
+player.Play();
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<VideoStream> video = ResourceLoader::get_singleton()->load("user://videos/intro.webm");
+player->set_stream(video);
+player->play();
+```
+
+You can also create the stream yourself: `var s := VideoStreamWebm.new(); s.file = "user://videos/intro.webm"`.
+
+## Transparent video
+
+A VP9 video with an alpha channel plays like any other; the transparent areas show what is behind the `VideoStreamPlayer`. Encode with `ffmpeg -i in.mov -c:v libvpx-vp9 -pix_fmt yuva420p out.webm`.
+
+## Seek
+
+**GDScript**
+```gdscript
+print($VideoStreamPlayer.get_stream_length())
+$VideoStreamPlayer.stream_position = 5.0
+```
+
+**C#**
+```csharp
+GD.Print(player.GetStreamLength());
+player.StreamPosition = 5.0;
+```
+
+**C++ (GDExtension)**
+```cpp
+UtilityFunctions::print(player->get_stream_length());
+player->set_stream_position(5.0);
+```
+
+## Platforms
+
+All platforms, including the Web export (single-threaded decoding on the main thread: use small videos there, files in `user://` or the PCK). Hardware decoding may come later.
+
+## Limitations
+
+- Experimental: the API and behavior can change.
+- Video codec VP9 only. VP8, AV1 and AV2 give a blank video. Audio: Opus and Vorbis.
+- Decoded on the CPU; high resolutions can be slow on low-end devices.
+- Keep the file in place while the video plays.
+
+Issue: #196 (upstream PR #119299)

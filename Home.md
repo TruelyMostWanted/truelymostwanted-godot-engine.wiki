@@ -41,6 +41,8 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 | Load and save image files at runtime; encoder options | [Image Files](Image-Files) | [`ImageSaveOptions`](Class-ImageSaveOptions), [`ResourceLoader`](Class-ResourceLoader), [`ResourceSaver`](Class-ResourceSaver) | done |
 | Load WAV, Ogg Vorbis and MP3 files at runtime; save WAV | [Audio Files](Audio-Files) | [`AudioStreamWAV`](Class-AudioStreamWAV), [`AudioStreamOggVorbis`](Class-AudioStreamOggVorbis), [`AudioStreamMP3`](Class-AudioStreamMP3) | done |
 | Load Ogg Theora videos (`.ogv`) at runtime | [Video Files](Video-Files) | [`ResourceLoader`](Class-ResourceLoader) | done |
+| Opus audio (`.opus`): import and runtime loading (upstream PR #117921) | [Opus Audio](Opus-Audio) | [`AudioStreamOpus`](Class-AudioStreamOpus), [`AudioStreamPlaybackOpus`](Class-AudioStreamPlaybackOpus), [`ResourceImporterOpus`](Class-ResourceImporterOpus) | done |
+| WebM video (VP9, alpha, seeking; experimental, upstream PR #119299) | [WebM Video](WebM-Video) | [`VideoStreamWebm`](Class-VideoStreamWebm) | done |
 | Load glTF, GLB and FBX scenes at runtime; save glTF and GLB | [Scene Formats](Scene-Formats) | [`ResourceLoader`](Class-ResourceLoader), [`ResourceSaver`](Class-ResourceSaver) | done |
 | Load fonts (TTF, OTF, WOFF, WOFF2, Type 1, BMFont) at runtime; save font files; shader files | [Font Files](Font-Files) | [`FontFile`](Class-FontFile) | done |
 

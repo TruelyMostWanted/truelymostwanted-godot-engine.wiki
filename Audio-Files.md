@@ -91,8 +91,9 @@ IMA ADPCM and QOA streams can't be written (`ERR_UNAVAILABLE`); save them as `.t
 | Format | Load | Save | Memory |
 |---|---|---|---|
 | WAV | 8, 16, 24, 32-bit PCM and float, mono or stereo | 8 and 16 bit | fully decoded |
-| Ogg Vorbis | yes (not Opus or FLAC) | no | compressed, decoded while playing |
+| Ogg Vorbis | yes (not FLAC) | no | compressed, decoded while playing |
 | MP3 | yes | no | compressed, decoded while playing |
+| Opus | yes, see [Opus Audio](Opus-Audio) | no | compressed, decoded while playing |
 
 Use Ogg Vorbis for long music, WAV for short sounds.
 
