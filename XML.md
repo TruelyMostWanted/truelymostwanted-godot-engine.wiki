@@ -10,8 +10,9 @@ XML is the format for documents with nested elements, attributes and mixed text:
 3\. [Read an XML document](#read-an-xml-document)<br>
 4\. [Write an XML element](#write-an-xml-element)<br>
 5\. [Write XML on one line](#write-xml-on-one-line)<br>
-6\. [Platforms](#platforms)<br>
-7\. [Limitations](#limitations)
+6\. [Reference](#reference)<br>
+7\. [Platforms](#platforms)<br>
+8\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## How it works
@@ -221,6 +222,18 @@ Output:
 ```xml
 <resource type="Item" format_version="1"><name>Sword</name><count>1</count><weight>0.5</weight><rarity>Epic</rarity><offset kind="array">0.5, -2.0</offset><code kind="string">007</code></resource>
 ```
+
+## Reference
+
+| Call | Does |
+|---|---|
+| `serialize(resource, options)` | Resource to text. |
+| `deserialize(text, type_hint, options)` | Text to resource; `type_hint` names the class if there is no `$type`. |
+| `parse_string(text)` | Static: text to element `Dictionary`. |
+| `stringify(data, options)` | Static: element `Dictionary` to text. |
+| `parse(text)` | Instance: returns `OK` or an error; then `get_data()`, `get_error_line()`, `get_error_message()`. |
+
+`options` is a [SerializerOptions](Class-SerializerOptions); `null` uses the project settings under `filesystem/resources/text_formats/`.
 
 ## Platforms
 

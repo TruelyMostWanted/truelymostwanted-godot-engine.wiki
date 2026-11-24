@@ -10,8 +10,9 @@ List every file below a folder with one call, for example all save games, all im
 3\. [Find the images of a mod](#find-the-images-of-a-mod)<br>
 4\. [Include hidden files](#include-hidden-files)<br>
 5\. [List files in an exported game](#list-files-in-an-exported-game)<br>
-6\. [Platforms](#platforms)<br>
-7\. [Limitations](#limitations)
+6\. [Reference](#reference)<br>
+7\. [Platforms](#platforms)<br>
+8\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## How it works
@@ -93,6 +94,15 @@ PackedStringArray all_files = dir->get_file_paths(true);
 ## List files in an exported game
 
 In an export, `res://` is the PCK, and the listing shows its entries as stored: `icon.svg.import`, `level.tscn.remap`. So `get_file_paths_at("res://textures", true, ["png"])` finds nothing there. To list loadable resources in `res://`, use `ResourceLoader.list_directory()` or a [file manifest](File-Manifests). Files exported as they are (JSON, text) list the same in the editor and in the export.
+
+## Reference
+
+| Call | Does |
+|---|---|
+| `DirAccess.get_file_paths_at(dir, recursive, extensions)` | Static: full file paths. |
+| `DirAccess.get_directory_paths_at(dir, recursive)` | Static: full folder paths. |
+| `DirAccess.get_file_extensions_at(dir, recursive)` | Static: the extensions found. |
+| `get_file_paths(recursive, extensions)` | Same on an open `DirAccess`; honors `include_hidden`. |
 
 ## Platforms
 

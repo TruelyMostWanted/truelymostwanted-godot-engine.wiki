@@ -10,8 +10,9 @@
 3\. [Load a hand-written TOML file](#load-a-hand-written-toml-file)<br>
 4\. [Read a mod description](#read-a-mod-description)<br>
 5\. [Write a Dictionary as TOML](#write-a-dictionary-as-toml)<br>
-6\. [Platforms](#platforms)<br>
-7\. [Limitations](#limitations)
+6\. [Reference](#reference)<br>
+7\. [Platforms](#platforms)<br>
+8\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## How it works
@@ -225,6 +226,18 @@ level = 12
 name = "Bob"
 level = 3
 ```
+
+## Reference
+
+| Call | Does |
+|---|---|
+| `serialize(resource, options)` | Resource to text. |
+| `deserialize(text, type_hint, options)` | Text to resource; `type_hint` names the class if there is no `$type`. |
+| `parse_string(text)` | Static: text to `Dictionary` (empty on error, which is printed). |
+| `stringify(data)` | Static: `Dictionary` to text. |
+| `parse(text)` | Instance: returns `OK` or an error; then `get_data()`, `get_error_line()`, `get_error_column()`, `get_error_message()`. |
+
+`options` is a [SerializerOptions](Class-SerializerOptions); `null` uses the project settings under `filesystem/resources/text_formats/`.
 
 ## Platforms
 

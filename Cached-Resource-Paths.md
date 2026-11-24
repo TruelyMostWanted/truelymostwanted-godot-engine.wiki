@@ -8,8 +8,9 @@ See which resources are loaded right now: for a debug overlay, a check that a le
 1\. [How it works](#how-it-works)<br>
 2\. [Count the loaded resources](#count-the-loaded-resources)<br>
 3\. [List the loaded textures of a level](#list-the-loaded-textures-of-a-level)<br>
-4\. [Platforms](#platforms)<br>
-5\. [Limitations](#limitations)
+4\. [Reference](#reference)<br>
+5\. [Platforms](#platforms)<br>
+6\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## How it works
@@ -76,6 +77,16 @@ for (const String &path : loader->get_cached_paths_in_directory("res://levels/fo
 ```
 
 `get_cached_paths_for_type(&"Texture2D")` lists all textures of every folder. With `exact_type = true` it matches only the most derived class, for example your `class_name Widget` but not its base `Resource`.
+
+## Reference
+
+| Call | Does |
+|---|---|
+| `get_cached_paths()` | All cached paths. |
+| `get_cached_paths_for_type(type, exact_type)` | Paths of a class; `exact_type` skips subclasses. |
+| `get_cached_paths_with_extension(extension)` | Paths with an extension. |
+| `get_cached_paths_in_directory(directory, recursive)` | Paths below a folder. |
+| `get_cached_ref(path)` | The cached resource, or `null`. |
 
 ## Platforms
 

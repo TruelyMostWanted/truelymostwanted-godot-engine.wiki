@@ -9,8 +9,9 @@ Show how much memory the game uses, in release builds too, and with the same num
 2\. [Show the memory of the game](#show-the-memory-of-the-game)<br>
 3\. [Add memory to the debugger monitors](#add-memory-to-the-debugger-monitors)<br>
 4\. [Print the details](#print-the-details)<br>
-5\. [Platforms](#platforms)<br>
-6\. [Limitations](#limitations)
+5\. [Reference](#reference)<br>
+6\. [Platforms](#platforms)<br>
+7\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## How it works
@@ -105,13 +106,20 @@ for (int i = 0; i < keys.size(); i++) {
 
 `get_process_memory_info()` collects heap statistics and is slower; don't call it every frame.
 
+## Reference
+
+| Call | Does |
+|---|---|
+| `OS.get_process_memory_usage()` | One value in bytes, cheap. |
+| `OS.get_process_memory_info()` | `Dictionary` with `resident`, `private`, `heap`, `peak`; `-1` if unknown; slower. |
+
 ## Platforms
 
 | Platform | Not available (`-1`) |
 |---|---|
 | Windows | `heap` |
 | Linux, Android | `heap` with musl instead of glibc |
-| macOS, iOS | – |
+| macOS, iOS | none |
 | Web | `private`; `resident` is the WebAssembly memory, which only grows |
 
 ## Limitations

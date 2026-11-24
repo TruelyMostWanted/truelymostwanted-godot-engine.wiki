@@ -10,8 +10,9 @@ CSV is the format for tables: item lists, level data and balance values that a d
 3\. [Read rows from a spreadsheet](#read-rows-from-a-spreadsheet)<br>
 4\. [Write rows](#write-rows)<br>
 5\. [Use a semicolon as delimiter](#use-a-semicolon-as-delimiter)<br>
-6\. [Platforms](#platforms)<br>
-7\. [Limitations](#limitations)
+6\. [Reference](#reference)<br>
+7\. [Platforms](#platforms)<br>
+8\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## How it works
@@ -167,6 +168,18 @@ name;count;weight;rarity;offset;code
 Sword;1;0.5;Epic;0.5, -2.0;007
 Potion;3;0.5;Common;0.0, 0.0;
 ```
+
+## Reference
+
+| Call | Does |
+|---|---|
+| `serialize(resource, options)` | Resource to text. |
+| `deserialize(text, type_hint, options)` | Text to resource; `type_hint` names the class if there is no `$type`. |
+| `parse_string(text, options)` | Static: text to `Array` of rows. |
+| `stringify(data, options)` | Static: `Array` of rows to text. |
+| `parse(text, options)` | Instance: returns `OK` or an error; then `get_data()`, `get_error_line()`, `get_error_message()`. |
+
+`options` is a [SerializerOptions](Class-SerializerOptions); `null` uses the project settings under `filesystem/resources/text_formats/`.
 
 ## Platforms
 

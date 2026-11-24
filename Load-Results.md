@@ -10,8 +10,9 @@ When a file fails to load, `load()` returns `null` and the reason only appears i
 3\. [Check that a file was saved](#check-that-a-file-was-saved)<br>
 4\. [Get the error of a background load](#get-the-error-of-a-background-load)<br>
 5\. [Give callers a message from your own loader](#give-callers-a-message-from-your-own-loader)<br>
-6\. [Platforms](#platforms)<br>
-7\. [Limitations](#limitations)
+6\. [Reference](#reference)<br>
+7\. [Platforms](#platforms)<br>
+8\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## How it works
@@ -211,6 +212,14 @@ For an empty `user://empty.quiz` (with the format registered as in [Simple Resou
 Can't load 'user://empty.quiz' with the resource extension 'quiz': File corrupt.
 Failed loading resource: user://empty.quiz.
 ```
+
+## Reference
+
+| Call | Does |
+|---|---|
+| `ResourceLoader.load_result(path, type_hint, cache_mode)` | `ResourceLoadResult`: `ok`, `resource`, `error`, `error_message`, `path`. |
+| `ResourceLoader.load_threaded_get_result(path)` | Same for a background load. |
+| `ResourceSaver.save_result(resource, path, flags)` | `ResourceSaveResult` with the same members. |
 
 ## Platforms
 

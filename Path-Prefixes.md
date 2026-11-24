@@ -13,8 +13,9 @@ Use short prefixes such as `mods://`, `exec://` or `appdata://` in every file pa
 6\. [Turn a prefixed path into an OS path and back](#turn-a-prefixed-path-into-an-os-path-and-back)<br>
 7\. [Check paths from mods or players](#check-paths-from-mods-or-players)<br>
 8\. [Point a prefix into res:// or user://](#point-a-prefix-into-res-or-user)<br>
-9\. [Platforms](#platforms)<br>
-10\. [Limitations](#limitations)
+9\. [Reference](#reference)<br>
+10\. [Platforms](#platforms)<br>
+11\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## How it works
@@ -240,6 +241,19 @@ Ref<Resource> level = ResourceLoader::get_singleton()->load("streaming://levels/
 ```
 
 Chains are followed (`levels://` to `streaming://levels` to `res://streaming_assets/levels`). `FileAccess.get_path()` and `Resource.resource_path` then show the `res://` path. A resource loaded through a prefix into `user://` keeps its prefixed path, so references between mod files stay portable.
+
+## Reference
+
+| Call | Does |
+|---|---|
+| `register_prefix_folder(prefix, folder, platforms)` | Prefix to a folder, optionally per platform feature tag. |
+| `register_prefix_callable(prefix, globalize, platforms, localize)` | Prefix computed by a `Callable`. |
+| `register_prefix(prefix, PathPrefix)` | Prefix from a `PathPrefix` subclass or a built-in one (`create_system_dir_prefix()`, `create_folder_prefix()`, `create_os_path_prefix()`). |
+| `resolve(path)` | `PathInfo` with `local_path`, `global_path`, `relative_path`, `prefix`. |
+| `resolve_safe(path, access, allowed)` | Same, but rejects `..` and paths outside `allowed`; check `valid`. |
+| `globalize(path), localize(os_path)` | Prefixed path to OS path and back. |
+| `resolve_engine_path(path)` | The `res://` or `user://` path a prefix leads to. |
+| `is_prefix_available(prefix)` | `false` where the folder doesn't exist, such as `exec://` on the Web. |
 
 ## Platforms
 

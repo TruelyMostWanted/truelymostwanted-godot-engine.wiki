@@ -9,8 +9,9 @@ INI is the format for flat settings that people edit by hand: `[section]` header
 2\. [Save a resource as INI](#save-a-resource-as-ini)<br>
 3\. [Read an INI file](#read-an-ini-file)<br>
 4\. [Write values other programs can read](#write-values-other-programs-can-read)<br>
-5\. [Platforms](#platforms)<br>
-6\. [Limitations](#limitations)
+5\. [Reference](#reference)<br>
+6\. [Platforms](#platforms)<br>
+7\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## How it works
@@ -145,6 +146,18 @@ device=Speakers (USB)
 ```
 
 The same option works for resources: `INI.serialize(sword, options)` writes `name=Sword` and `offset=0.5, -2.0`, but keeps `code="007"` quoted, because without quotes it would be read back as a number.
+
+## Reference
+
+| Call | Does |
+|---|---|
+| `serialize(resource, options)` | Resource to text. |
+| `deserialize(text, type_hint, options)` | Text to resource; `type_hint` names the class if there is no `$type`. |
+| `parse_string(text)` | Static: text to `Dictionary` of sections. |
+| `stringify(data, options)` | Static: sections to text. |
+| `parse(text)` | Instance: returns `OK` or an error; then `get_data()`, `get_error_line()`, `get_error_message()`. |
+
+`options` is a [SerializerOptions](Class-SerializerOptions); `null` uses the project settings under `filesystem/resources/text_formats/`.
 
 ## Platforms
 

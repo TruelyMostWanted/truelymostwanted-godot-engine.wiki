@@ -11,8 +11,9 @@ Procedural worlds, replays, daily challenges and tests need "same seed, same res
 4\. [Seed a noise generator](#seed-a-noise-generator)<br>
 5\. [Store the random state in a save game](#store-the-random-state-in-a-save-game)<br>
 6\. [Seed randi() and randf()](#seed-randi-and-randf)<br>
-7\. [Platforms](#platforms)<br>
-8\. [Limitations](#limitations)
+7\. [Reference](#reference)<br>
+8\. [Platforms](#platforms)<br>
+9\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## How it works
@@ -162,6 +163,20 @@ SeedServer::get_singleton()->set_seed_global_functions(true);
 SeedServer::get_singleton()->set_global_seed(4242);
 UtilityFunctions::print(UtilityFunctions::randi());
 ```
+
+## Reference
+
+| Call | Does |
+|---|---|
+| `global_seed` | The seed all streams derive from; changing it emits `seed_changed`. |
+| `get_rng(name)` | Named `RandomNumberGenerator`, same numbers on every platform. |
+| `get_derived_seed(name)` | The seed of a stream. |
+| `randomize_seed()` | New random global seed, returned. |
+| `set_seed_from_text(text)` | Global seed from a text; `get_seed_from_text()` only returns it. |
+| `get_noise(name)` | `FastNoiseLite` with a derived seed; `register_noise()`, `unregister_noise()`. |
+| `get_state()` | Seed and stream positions; `set_state()` restores them. |
+| `seed_global_functions` | Also seeds `randi()` and `randf()`. |
+| `remove_rng(name)` | Frees a stream; `clear()` frees all. |
 
 ## Platforms
 

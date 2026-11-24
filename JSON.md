@@ -10,8 +10,9 @@ JSON is the format for data that other programs read too: web services, editors,
 3\. [Load a hand-written JSON file](#load-a-hand-written-json-file)<br>
 4\. [Read a web response](#read-a-web-response)<br>
 5\. [Write compact, sorted JSON](#write-compact-sorted-json)<br>
-6\. [Platforms](#platforms)<br>
-7\. [Limitations](#limitations)
+6\. [Reference](#reference)<br>
+7\. [Platforms](#platforms)<br>
+8\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## How it works
@@ -161,6 +162,18 @@ Output:
 ```
 
 For plain data, the same is `JSON.stringify({ "name": "Ann", "level": 3 }, "", true)`, which returns `{"level":3,"name":"Ann"}`.
+
+## Reference
+
+| Call | Does |
+|---|---|
+| `serialize(resource, options)` | Resource to text. |
+| `deserialize(text, type_hint, options)` | Text to resource; `type_hint` names the class if there is no `$type`. |
+| `parse_string(json_string)` | Static: plain JSON to `Variant`. |
+| `stringify(data, indent, sort_keys, full_precision)` | Static: plain data to JSON. |
+| `parse(json_text, keep_text)` | Instance: returns `OK` or an error; then `data`, `get_error_line()`, `get_error_message()`. |
+
+`options` is a [SerializerOptions](Class-SerializerOptions); `null` uses the project settings under `filesystem/resources/text_formats/`.
 
 ## Platforms
 

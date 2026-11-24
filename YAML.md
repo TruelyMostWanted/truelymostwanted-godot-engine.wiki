@@ -10,8 +10,9 @@
 3\. [Load a hand-written YAML file](#load-a-hand-written-yaml-file)<br>
 4\. [Read a YAML document](#read-a-yaml-document)<br>
 5\. [Write data as YAML](#write-data-as-yaml)<br>
-6\. [Platforms](#platforms)<br>
-7\. [Limitations](#limitations)
+6\. [Reference](#reference)<br>
+7\. [Platforms](#platforms)<br>
+8\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## How it works
@@ -223,6 +224,18 @@ With `SerializerOptions.indent = ""`, the same data is written on one line in fl
 ```yaml
 {title: Space Trader, window: {width: 1920, height: 1080, fullscreen: true}, players: [{name: Ann, level: 12}, {name: Bob, level: 3}]}
 ```
+
+## Reference
+
+| Call | Does |
+|---|---|
+| `serialize(resource, options)` | Resource to text. |
+| `deserialize(text, type_hint, options)` | Text to resource; `type_hint` names the class if there is no `$type`. |
+| `parse_string(text)` | Static: text to `Variant`. |
+| `stringify(data, options)` | Static: `Variant` to text. |
+| `parse(text)` | Instance: returns `OK` or an error; then `get_data()`, `get_error_line()`, `get_error_column()`, `get_error_message()`. |
+
+`options` is a [SerializerOptions](Class-SerializerOptions); `null` uses the project settings under `filesystem/resources/text_formats/`.
 
 ## Platforms
 

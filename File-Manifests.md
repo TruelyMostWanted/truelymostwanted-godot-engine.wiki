@@ -11,8 +11,9 @@ Load all item definitions of a folder, all icons of a mod or all save slots with
 4\. [List save slots and create the folder on the first start](#list-save-slots-and-create-the-folder-on-the-first-start)<br>
 5\. [React when a player drops a file into the mods folder](#react-when-a-player-drops-a-file-into-the-mods-folder)<br>
 6\. [Load manifests at startup](#load-manifests-at-startup)<br>
-7\. [Platforms](#platforms)<br>
-8\. [Limitations](#limitations)
+7\. [Reference](#reference)<br>
+8\. [Platforms](#platforms)<br>
+9\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## How it works
@@ -248,9 +249,19 @@ server->set_watching("mods", true);
 
 List manifests in the project setting `filesystem/manifests/autoload` (name to path of a `FilesManifest` resource). They are registered on first use of the server, so `FilesManifestServer.get_file_paths("items")` works without any setup code.
 
+## Reference
+
+| Call | Does |
+|---|---|
+| `ResourceLoader.load_manifest(manifest)` | `Dictionary` of path to resource. |
+| `ResourceLoader.get_manifest_paths(manifest)` | Matching paths only. |
+| `ResourceLoader.load_threaded_request_manifest(manifest)` | Background loading, one request per path. |
+| `FilesManifestServer.register_manifest(name, manifest)` | Keeps a manifest under a name; `get_file_paths(name)`, `validate(name)`, `set_watching(name, on)`. |
+| `file_added, file_removed, manifest_changed` | Signals of the server while watching. |
+
 ## Platforms
 
-All platforms. On Android and iOS, `res://` is read-only, so `create_missing_folders` works only outside it (for example in `user://`). On the Web, files come from the PCK and `user://`, `exec://` doesn't exist, and `load_threaded_request_manifest()` blocks like `load_manifest()`.
+All platforms. On Android and iOS, `res://` is read-only, so `create_missing_folders` works only outside it (for example in `user://`). On the Web, files come from the PCK and `user://`, and `load_threaded_request_manifest()` blocks like `load_manifest()`.
 
 ## Limitations
 
