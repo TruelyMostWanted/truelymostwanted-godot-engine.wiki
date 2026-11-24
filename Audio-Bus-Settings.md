@@ -66,7 +66,7 @@ mute=false
 
 [root/buses/2]
 bus_name=Sfx
-volume_db=-6.020599842071533
+volume_db=-6.0
 mute=true
 ```
 ## Using the API
