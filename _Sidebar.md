@@ -33,6 +33,7 @@
 - [Input Settings](Input-Settings)
 - [Key Bindings](Key-Bindings)
 - [Video Window Settings](Video-Window-Settings)
+- [Engine Settings](Engine-Settings)
 
 **Audio**
 - [Audio Mixer](Audio-Mixer)
@@ -62,7 +63,10 @@
 - [AudioStreamMP3](Class-AudioStreamMP3)
 - [AudioStreamOggVorbis](Class-AudioStreamOggVorbis)
 - [AudioStreamWAV](Class-AudioStreamWAV)
+- [CSV](Class-CSV)
 - [DirAccess](Class-DirAccess)
+- [EngineSettings](Class-EngineSettings)
+- [EngineSettingsServer](Class-EngineSettingsServer)
 - [FilesManifest](Class-FilesManifest)
 - [FilesManifestServer](Class-FilesManifestServer)
 - [FilesManifestValidation](Class-FilesManifestValidation)
@@ -71,8 +75,10 @@
 - [HTTPRequestTarget](Class-HTTPRequestTarget)
 - [HTTPResponse](Class-HTTPResponse)
 - [ImageSaveOptions](Class-ImageSaveOptions)
+- [INI](Class-INI)
 - [InputSettings](Class-InputSettings)
 - [InputSettingsServer](Class-InputSettingsServer)
+- [JSON](Class-JSON)
 - [KeyBinding](Class-KeyBinding)
 - [KeyBindingList](Class-KeyBindingList)
 - [KeyBindingSettingsServer](Class-KeyBindingSettingsServer)
@@ -109,6 +115,7 @@
 - [TTSServer](Class-TTSServer)
 - [VideoWindowSettings](Class-VideoWindowSettings)
 - [VideoWindowSettingsServer](Class-VideoWindowSettingsServer)
+- [XML](Class-XML)
 - [XMLWriter](Class-XMLWriter)
 
 **Contributing**

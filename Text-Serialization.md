@@ -1,19 +1,24 @@
 # Text serialization: JSON, INI, CSV and XML
 
-Any `Resource` can be saved and loaded as **JSON**, **INI**, **CSV** or **XML** (and [TOML](TOML) with the TOML module), based on its stored properties (`PROPERTY_USAGE_STORAGE`). `ResourceSaver` and `ResourceLoader` pick the format from the file extension. `ResourceTextSerializer` does the same with strings, with one `serialize()`/`deserialize()` for every format. The format is a value of the enum `ResourceTextSerializer.Format`; options are a typed [`SerializerOptions`](Class-SerializerOptions) resource.
+Any `Resource` can be saved and loaded as **JSON**, **INI**, **CSV** or **XML** (and [TOML](TOML) with the TOML module), based on its stored properties (`PROPERTY_USAGE_STORAGE`). `ResourceSaver` and `ResourceLoader` pick the format from the file extension. `ResourceTextSerializer` does the same with strings, with one `serialize()`/`deserialize()` for every format. The format is a value of the enum `ResourceTextSerializer.Format`; options are a typed [`SerializerOptions`](Class-SerializerOptions) resource. Each format also has its own class ([`JSON`](Class-JSON), [`XML`](Class-XML), [`INI`](Class-INI), [`CSV`](Class-CSV), [`TOML`](Class-TOML)) that reads and writes plain data and has `serialize()`/`deserialize()` for resources.
 
 <!-- toc -->
 **Contents**
 
 1\. [Quick start](#quick-start)<br>
 2\. [Reference](#reference)<br>
-3\. [Options](#options)<br>
-4\. [Tables as CSV](#tables-as-csv)<br>
-5\. [XML example](#xml-example)<br>
-6\. [One call per format](#one-call-per-format)<br>
-7\. [Adding a format (C++ modules)](#adding-a-format-c-modules)<br>
-8\. [Platforms](#platforms)<br>
-9\. [Limitations](#limitations)
+3\. [Format classes](#format-classes)<br>
+&emsp;3.1\. [XML](#xml)<br>
+&emsp;3.2\. [INI](#ini)<br>
+&emsp;3.3\. [CSV](#csv)<br>
+&emsp;3.4\. [Resources with the format classes](#resources-with-the-format-classes)<br>
+4\. [Options](#options)<br>
+5\. [Tables as CSV](#tables-as-csv)<br>
+6\. [XML example](#xml-example)<br>
+7\. [One call per format](#one-call-per-format)<br>
+8\. [Adding a format (C++ modules)](#adding-a-format-c-modules)<br>
+9\. [Platforms](#platforms)<br>
+10\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## Quick start
@@ -97,10 +102,186 @@ Method names (the same verbs in every class):
 
 | Level | Converts | Methods | Classes |
 |---|---|---|---|
-| Data | `Variant`/`Dictionary`/`Array` <-> text | `parse(text) -> Error`, `parse_string(text) -> Variant` (static), `stringify(data, ...) -> String` (static) | `JSON`, `TOML` |
-| Resource | `Resource` <-> text | `serialize(resource, options = null) -> String`, `deserialize(text, type_hint = "", options = null) -> Resource` | `ResourceTextSerializer` (with a `format` argument), `TOML` |
+| Data | `Variant`/`Dictionary`/`Array` <-> text | `parse(text) -> Error`, `parse_string(text) -> Variant` (static), `stringify(data, ...) -> String` (static); after `parse()`: `get_data()`, `get_error_line()`, `get_error_message()` | `JSON`, `XML`, `INI`, `CSV`, `TOML` |
+| Resource | `Resource` <-> text | `serialize(resource, options = null) -> String`, `deserialize(text, type_hint = "", options = null) -> Resource` (static) | `ResourceTextSerializer` (with a `format` argument), `JSON`, `XML`, `INI`, `CSV`, `TOML` |
 
 `resource_to_dictionary(resource, options = null)` and `dictionary_to_resource(data, type_hint)` work on the tree, not on text.
+
+## Format classes
+
+`XML`, `INI` and `CSV` read and write any text of their format as plain data, the way `JSON` and `TOML` do. They are `RefCounted` classes in core (no module needed). `parse()` keeps the result and the error with its line; the static `parse_string()` returns the data directly and prints an error. In C# the classes are called `Xml`, `Ini`, `Csv` and `Json`.
+
+| Class | Data | Options used by `stringify()` | Errors with line |
+|---|---|---|---|
+| [`XML`](Class-XML) | `Dictionary` of the root element: `name`, `attributes`, `children`, `text` | `indent`, `xml_declaration`, `sort_keys` (attributes) | end tag does not match, element not closed, no or a second root element |
+| [`INI`](Class-INI) | `Dictionary` of sections, each a `Dictionary` of keys; keys before the first header are in section `""` | `ini_plain_values`, `sort_keys` | header without `]`, line without `=` |
+| [`CSV`](Class-CSV) | `Array` of `Dictionary` per row (with headers) or of `PackedStringArray` (without) | `csv_delimiter`, `csv_headers`, `sort_keys` (columns) | quoted cell not closed, row longer than the header |
+| [`JSON`](Class-JSON) | any `Variant` | `indent`, `sort_keys` (arguments of `stringify()`) | Godot's JSON parser |
+
+### XML
+
+Every element is a `Dictionary` with the keys `"name"` (tag), `"attributes"` (`Dictionary` of `String`s), `"children"` (elements and text in document order, so mixed content such as `<p>Hello <b>big</b> world</p>` stays in order) and `"text"` (the direct text joined). Indentation between elements is dropped, CDATA becomes text, comments and the declaration are skipped. `XML.parse_string(XML.stringify(data)) == data` for every result of `parse_string()`.
+
+**GDScript**
+```gdscript
+var xml := XML.new()
+if xml.parse("<window width=\"1280\">\n  <title>Game</title>\n</window>") == OK:
+	var root := xml.get_data()
+	print(root["attributes"]["width"]) # Prints 1280
+	print(root["children"][0]["text"]) # Prints Game
+else:
+	print(xml.get_error_message()) # "Line 2: ..."; get_error_line() returns the line alone.
+
+var options := SerializerOptions.new()
+options.xml_declaration = false
+print(XML.stringify({ "name": "note", "attributes": { "to": "Ann" }, "text": "Hi & bye" }, options))
+# Prints <note to="Ann">Hi &amp; bye</note>
+```
+
+**C#**
+```csharp
+var xml = new Xml();
+if (xml.Parse("<window width=\"1280\">\n  <title>Game</title>\n</window>") == Error.Ok)
+{
+    var root = xml.GetData();
+    GD.Print(root["attributes"].AsGodotDictionary()["width"]); // Prints 1280
+    GD.Print(root["children"].AsGodotArray()[0].AsGodotDictionary()["text"]); // Prints Game
+}
+else
+{
+    GD.Print(xml.GetErrorMessage()); // "Line 2: ..."; GetErrorLine() returns the line alone.
+}
+
+var note = new Godot.Collections.Dictionary
+{
+    { "name", "note" },
+    { "attributes", new Godot.Collections.Dictionary { { "to", "Ann" } } },
+    { "text", "Hi & bye" },
+};
+GD.Print(Xml.Stringify(note, new SerializerOptions { XmlDeclaration = false })); // Prints <note to="Ann">Hi &amp; bye</note>
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<XML> xml;
+xml.instantiate();
+if (xml->parse("<window width=\"1280\">\n  <title>Game</title>\n</window>") == OK) {
+	Dictionary root = xml->get_data();
+	Dictionary attributes = root["attributes"];
+	UtilityFunctions::print(attributes["width"]); // Prints 1280
+} else {
+	UtilityFunctions::print(xml->get_error_message()); // "Line 2: ..."; get_error_line() returns the line alone.
+}
+```
+
+### INI
+
+Values are read and written in Godot's `Variant` syntax, like `ConfigFile` (`name="Ann"`, `pos=Vector2(1, 2)`). With `SerializerOptions.ini_plain_values` they are plain text other tools can read (`device=Speakers (USB)`, `mute=false`). Reading understands both; text that is neither a number, a boolean, `null` nor Godot syntax stays a `String`. A section that appears twice is merged.
+
+**GDScript**
+```gdscript
+var ini := INI.new()
+if ini.parse("version=2\n[video]\nsize=Vector2i(1280, 720)\n") == OK:
+	print(ini.get_data()[""]["version"]) # Prints 2
+	print(ini.get_data()["video"]["size"]) # Prints (1280, 720)
+
+var plain := SerializerOptions.new()
+plain.ini_plain_values = true
+var text := INI.stringify({ "audio": { "volume": 0.5, "device": "Speakers (USB)" } }, plain)
+# [audio]
+# volume=0.5
+# device=Speakers (USB)
+```
+
+**C#**
+```csharp
+var ini = new Ini();
+if (ini.Parse("version=2\n[video]\nsize=Vector2i(1280, 720)\n") == Error.Ok)
+    GD.Print(ini.GetData()["video"].AsGodotDictionary()["size"]); // Prints (1280, 720)
+
+var audio = new Godot.Collections.Dictionary { { "volume", 0.5 }, { "device", "Speakers (USB)" } };
+string text = Ini.Stringify(new Godot.Collections.Dictionary { { "audio", audio } }, new SerializerOptions { IniPlainValues = true });
+```
+
+**C++ (GDExtension)**
+```cpp
+Dictionary audio;
+audio["volume"] = 0.5;
+audio["device"] = "Speakers (USB)";
+Dictionary data;
+data["audio"] = audio;
+Ref<SerializerOptions> plain;
+plain.instantiate();
+plain->set_ini_plain_values(true);
+String text = INI::stringify(data, plain);
+```
+
+### CSV
+
+With `SerializerOptions.csv_headers` (the default), the first row names the columns and every other row becomes a `Dictionary`; without it, every row is a `PackedStringArray`. Cells always stay `String`s (`007` stays `"007"`). Quoted cells may contain the delimiter, `""` and line breaks. `CSV.parse()` and `CSV.parse_string()` take the options as well, because the delimiter and the header mode matter for reading.
+
+**GDScript**
+```gdscript
+var options := SerializerOptions.new()
+options.csv_delimiter = ";"
+var rows := CSV.parse_string("name;level\nAnn;3\nBob;7\n", options)
+print(rows[1]["level"]) # Prints 7
+
+var text := CSV.stringify([{ "name": "Ann", "note": "a, b" }, { "name": "Bob" }])
+# name,note
+# Ann,"a, b"
+# Bob,
+```
+
+**C#**
+```csharp
+var options = new SerializerOptions { CsvDelimiter = ";" };
+var rows = Csv.ParseString("name;level\nAnn;3\nBob;7\n", options);
+GD.Print(rows[1].AsGodotDictionary()["level"]); // Prints 7
+
+var csv = new Csv();
+if (csv.Parse("a,b\n1,\"open\n") != Error.Ok)
+    GD.Print(csv.GetErrorMessage()); // Prints Line 2: the quoted cell is not closed.
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<SerializerOptions> options;
+options.instantiate();
+options->set_csv_delimiter(";");
+Array rows = CSV::parse_string("name;level\nAnn;3\nBob;7\n", options);
+Dictionary bob = rows[1];
+UtilityFunctions::print(bob["level"]); // Prints 7
+```
+
+### Resources with the format classes
+
+`JSON.serialize()`, `XML.serialize()`, `INI.serialize()` and `CSV.serialize()` return exactly the text of `ResourceTextSerializer.serialize(resource, FORMAT_...)`, and `deserialize()` reads it back. They are shortcuts for code that works with one format; use `ResourceTextSerializer` when the format is a variable. `stringify()` writes plain data, `serialize()` writes a resource with its type marker.
+
+**GDScript**
+```gdscript
+var text := XML.serialize(settings)
+assert(text == ResourceTextSerializer.serialize(settings, ResourceTextSerializer.FORMAT_XML))
+var copy := XML.deserialize(text) as AudioSettings
+var json := JSON.serialize(settings)
+var table := CSV.deserialize(csv_text, &"ItemTable") # CSV needs the type hint.
+```
+
+**C#**
+```csharp
+string text = Xml.Serialize(settings);
+var copy = (AudioSettings)Xml.Deserialize(text);
+string json = Json.Serialize(settings, new SerializerOptions { Indent = "" });
+Resource table = Csv.Deserialize(csvText, "ItemTable"); // CSV needs the type hint.
+```
+
+**C++ (GDExtension)**
+```cpp
+String text = XML::serialize(settings);
+Ref<AudioSettings> copy = XML::deserialize(text);
+String json = JSON::serialize(settings);
+Ref<Resource> table = CSV::deserialize(csv_text, "ItemTable"); // CSV needs the type hint.
+```
 
 ## Options
 
@@ -425,7 +606,8 @@ The registry is a fixed table indexed by the `Format` value and is thread-safe. 
 - CSV only for one typed array of flat records, and only with a type hint when loading.
 - Properties without `PROPERTY_USAGE_STORAGE` are not written. External resources are written as paths.
 - Cycles (a resource that contains itself) can't be written in any text format.
-- XML namespaces, DTDs and schemas are ignored. `FORMAT_YAML` is reserved, there is no implementation yet. XML is not read into plain `Dictionary`s.
+- XML namespaces, DTDs and schemas are ignored; `XML.parse()` keeps prefixed names such as `svg:rect` as they are. `FORMAT_YAML` is reserved, there is no implementation yet.
+- `CSV` cells are always `String`s; `INI` and `CSV` keep no comments when written again.
 
-Classes: [ResourceTextSerializer](Class-ResourceTextSerializer), [SerializerOptions](Class-SerializerOptions), [XMLWriter](Class-XMLWriter), [TOML](Class-TOML).
-Issue: #5 (also #68, #93)
+Classes: [ResourceTextSerializer](Class-ResourceTextSerializer), [SerializerOptions](Class-SerializerOptions), [JSON](Class-JSON), [XML](Class-XML), [INI](Class-INI), [CSV](Class-CSV), [XMLWriter](Class-XMLWriter), [TOML](Class-TOML).
+Issue: #5 (also #68, #73, #93)

@@ -22,7 +22,7 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 
 | Feature | Guide | Classes | Status |
 |---|---|---|---|
-| Save and load any Resource as JSON, INI, CSV or XML; one `serialize()` call for every format | [Text Serialization](Text-Serialization) | [`ResourceTextSerializer`](Class-ResourceTextSerializer), [`SerializerOptions`](Class-SerializerOptions), [`XMLWriter`](Class-XMLWriter) | done |
+| Save and load any Resource as JSON, INI, CSV or XML; one `serialize()` call for every format | [Text Serialization](Text-Serialization) | [`ResourceTextSerializer`](Class-ResourceTextSerializer), [`SerializerOptions`](Class-SerializerOptions), [`XML`](Class-XML), [`INI`](Class-INI), [`CSV`](Class-CSV), [`JSON`](Class-JSON), [`XMLWriter`](Class-XMLWriter) | done |
 | TOML files and documents | [TOML](TOML) | [`TOML`](Class-TOML) | done |
 
 ## Resource loading and saving
@@ -67,6 +67,7 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 | Input settings: sensitivity, inversion, deadzone, vibration, toggle or hold | [Input Settings](Input-Settings) | [`InputSettingsServer`](Class-InputSettingsServer), [`InputSettings`](Class-InputSettings) | done |
 | Key bindings: rebind keys, mouse and joypad inputs, conflicts | [Key Bindings](Key-Bindings) | [`KeyBindingSettingsServer`](Class-KeyBindingSettingsServer), [`KeyBindingList`](Class-KeyBindingList), [`KeyBinding`](Class-KeyBinding) | done |
 | Video window settings: mode, size, screen, V-Sync, content scale, HDR | [Video Window Settings](Video-Window-Settings) | [`VideoWindowSettingsServer`](Class-VideoWindowSettingsServer), [`VideoWindowSettings`](Class-VideoWindowSettings) | done |
+| Engine settings: frame rate limit, time scale, physics rate, audio speed, low-processor mode | [Engine Settings](Engine-Settings) | [`EngineSettingsServer`](Class-EngineSettingsServer), [`EngineSettings`](Class-EngineSettings) | done |
 | Further settings domains | – | – | planned |
 
 ## Audio
