@@ -1,0 +1,108 @@
+# ResourceSaveResult
+
+**Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+
+The result of a resource save: the error code and the saver's message.
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [error](#error)<br>
+&emsp;4.2\. [error_message](#error_message)<br>
+&emsp;4.3\. [ok](#ok)<br>
+&emsp;4.4\. [path](#path)<br>
+5\. [C# additions](#c-additions)<br>
+&emsp;5.1\. [ResourceSaver.TrySave](#resourcesavertrysave)
+<!-- /toc -->
+
+## Description
+
+A `ResourceSaveResult` is returned by `ResourceSaver.save_result()`. Unlike `ResourceSaver.save()`, which returns only an `Error` code, it also holds the message the saver printed, so the caller can show or log *why* a save failed. It is read-only after creation.
+
+**GDScript**
+```gdscript
+var result := ResourceSaver.save_result(save_game, "user://save_1.tres")
+if not result.ok:
+    push_error("Saving failed: %s" % result.error_message)
+```
+
+**C#**
+```csharp
+ResourceSaveResult result = ResourceSaver.SaveResult(saveGame, "user://save_1.tres");
+if (!result.Ok)
+{
+    GD.PushError($"Saving failed: {result.ErrorMessage}");
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<ResourceSaveResult> result = ResourceSaver::get_singleton()->save_result(save_game, "user://save_1.tres");
+if (!result->is_ok()) {
+	UtilityFunctions::push_error("Saving failed: ", result->get_error_message());
+}
+```
+
+## Tutorials
+
+- [Guide: Load-Results](Load-Results)
+
+## Properties
+
+All properties are read-only.
+
+| Type | Name | Default |
+|---|---|---|
+| `Error` | [error](#error) | `ERR_UNCONFIGURED` (3) |
+| `String` | [error_message](#error_message) | `""` |
+| `bool` | [ok](#ok) | `false` |
+| `String` | [path](#path) | `""` |
+
+## Property Descriptions
+
+### error
+
+`Error` **error** = `ERR_UNCONFIGURED`
+- `Error get_error()`
+
+`OK` if the save succeeded. Otherwise the code of the saver, for example `ERR_CANT_CREATE` or `ERR_FILE_CANT_WRITE` for a path that cannot be written, `ERR_FILE_UNRECOGNIZED` if no saver handles the resource or the extension, or `ERR_INVALID_PARAMETER` for a `null` resource or an empty path.
+
+### error_message
+
+`String` **error_message** = `""`
+- `String get_error_message()`
+
+Empty if the save succeeded. Otherwise the errors printed while saving, one per line and oldest first (at most 16 lines). If nothing was printed, it is the name of `error` followed by the path.
+
+### ok
+
+`bool` **ok** = `false`
+- `bool is_ok()`
+
+`true` if the save succeeded; the same as `error == OK`.
+
+### path
+
+`String` **path** = `""`
+- `String get_path()`
+
+The path the resource was saved to: the path given to `ResourceSaver.save_result()`, or `Resource.resource_path` if that was empty.
+
+## C# additions
+
+### ResourceSaver.TrySave
+
+`bool` **TrySave**(resource: `Resource`, path: `string`, out error: `Error`)
+
+Hand-written C# method (not generated) on the static class `ResourceSaver`. Saves like `ResourceSaver.Save()` and returns `true` on success; `error` is the code of the saver. Use `SaveResult()` to get the message as well.
+
+```csharp
+if (!ResourceSaver.TrySave(settings, "user://settings.tres", out Error error))
+{
+    GD.PushError($"Settings not saved: {error}");
+}
+```

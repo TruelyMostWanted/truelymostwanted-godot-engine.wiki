@@ -17,12 +17,15 @@ A singleton for saving resource files.
 &emsp;4.2\. [register_extension](#register_extension)<br>
 &emsp;4.3\. [unregister_extension](#unregister_extension)<br>
 &emsp;4.4\. [add_resource_format_saver](#add_resource_format_saver)<br>
-&emsp;4.5\. [remove_resource_format_saver](#remove_resource_format_saver)
+&emsp;4.5\. [remove_resource_format_saver](#remove_resource_format_saver)<br>
+&emsp;4.6\. [save_result](#save_result)<br>
+5\. [C# additions](#c-additions)<br>
+&emsp;5.1\. [TrySave](#trysave)
 <!-- /toc -->
 
 ## Description
 
-`ResourceSaver` saves resources with the registered `ResourceFormatSaver`s. In this engine there is no limit on the number of registered savers (upstream Godot allows 64). The order stays the same: a saver added with `at_front = true` is asked first, otherwise the first matching saver wins. Savers can be added and removed while other threads save resources. Simple formats can be registered with one call (`register_extension()`, `unregister_extension()`, `is_extension_registered()`, see [Simple-Resource-Formats](Simple-Resource-Formats)). It is available as `ResourceSaver` in GDScript, as the static class `ResourceSaver` in C# (instance type `ResourceSaverInstance`) and through `ResourceSaver::get_singleton()` in GDExtension.
+`ResourceSaver` saves resources with the registered `ResourceFormatSaver`s. In this engine there is no limit on the number of registered savers (upstream Godot allows 64). The order stays the same: a saver added with `at_front = true` is asked first, otherwise the first matching saver wins. Savers can be added and removed while other threads save resources. Simple formats can be registered with one call (`register_extension()`, `unregister_extension()`, `is_extension_registered()`, see [Simple-Resource-Formats](Simple-Resource-Formats)). `save_result()` and C# `TrySave()` report why a save failed (see [Load-Results](Load-Results)). It is available as `ResourceSaver` in GDScript, as the static class `ResourceSaver` in C# (instance type `ResourceSaverInstance`) and through `ResourceSaver::get_singleton()` in GDExtension.
 
 **GDScript**
 ```gdscript
@@ -45,6 +48,7 @@ ResourceSaver::get_singleton()->add_resource_format_saver(saver);
 
 - [Guide: Resource-Format-Limits](Resource-Format-Limits)
 - [Guide: Simple-Resource-Formats](Simple-Resource-Formats)
+- [Guide: Load-Results](Load-Results)
 
 ## Methods
 
@@ -55,6 +59,7 @@ ResourceSaver::get_singleton()->add_resource_format_saver(saver);
 | `Error` | [unregister_extension](#unregister_extension)(extension: `String`) |
 | `void` | [add_resource_format_saver](#add_resource_format_saver)(format_saver: `ResourceFormatSaver`, at_front: `bool` = false) *(changed: no limit)* |
 | `void` | [remove_resource_format_saver](#remove_resource_format_saver)(format_saver: `ResourceFormatSaver`) *(changed: thread-safe)* |
+| `ResourceSaveResult` | [save_result](#save_result)(resource: `Resource`, path: `String` = "", flags: `BitField[SaverFlags]` = 0) |
 
 ## Method Descriptions
 
@@ -179,3 +184,48 @@ Registers a new `ResourceFormatSaver`. There is no upper bound on the number of 
 Unregisters the given `ResourceFormatSaver`. Prints an error if it was not registered.
 
 **Note:** Thread-safe. A save that is already running finishes with the list of savers it started with.
+
+### save_result
+
+`ResourceSaveResult` **save_result**(resource: `Resource`, path: `String` = "", flags: `BitField[SaverFlags]` = 0)
+
+Saves a resource like `save()` and reports why it failed: the returned [ResourceSaveResult](Class-ResourceSaveResult) holds the `Error` code and the message the saver printed (or, if nothing was printed, the name of the error code and the path). `path` of the result is `path`, or `resource.resource_path` if `path` is empty. A `null` resource gives `ERR_INVALID_PARAMETER`. The errors are still printed as with `save()`.
+
+**GDScript**
+```gdscript
+var result := ResourceSaver.save_result(settings, "user://settings.tres")
+if not result.ok:
+    push_error(result.error_message)
+```
+
+**C#**
+```csharp
+ResourceSaveResult result = ResourceSaver.SaveResult(settings, "user://settings.tres");
+if (!result.Ok)
+{
+    GD.PushError(result.ErrorMessage);
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<ResourceSaveResult> result = ResourceSaver::get_singleton()->save_result(settings, "user://settings.tres");
+if (!result->is_ok()) {
+	UtilityFunctions::push_error(result->get_error_message());
+}
+```
+
+## C# additions
+
+### TrySave
+
+`bool` **TrySave**(resource: `Resource`, path: `string`, out error: `Error`)
+
+Hand-written C# method (not generated) on the static class `ResourceSaver`. Saves like `Save()` and returns `true` on success; `error` is the code of the saver. If `path` is empty, `resource.ResourcePath` is used.
+
+```csharp
+if (!ResourceSaver.TrySave(settings, "user://settings.tres", out Error error))
+{
+    GD.PushError($"Settings not saved: {error}");
+}
+```

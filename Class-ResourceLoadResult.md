@@ -1,0 +1,143 @@
+# ResourceLoadResult
+
+**Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+
+The result of a resource load: the resource, or the error code and the loader's message.
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [error](#error)<br>
+&emsp;4.2\. [error_message](#error_message)<br>
+&emsp;4.3\. [ok](#ok)<br>
+&emsp;4.4\. [path](#path)<br>
+&emsp;4.5\. [resource](#resource)<br>
+5\. [C# additions](#c-additions)<br>
+&emsp;5.1\. [ResourceLoader.TryLoad&lt;T&gt;](#resourceloadertryloadlttgt)
+<!-- /toc -->
+
+## Description
+
+A `ResourceLoadResult` is returned by `ResourceLoader.load_result()` and `ResourceLoader.load_threaded_get_result()`. Unlike `ResourceLoader.load()`, which returns `null` on failure and only prints the reason, it tells the caller *why* a load failed: `error` is the `Error` code and `error_message` is the message the loader printed. It is read-only after creation.
+
+It is a `RefCounted` and not a struct because the binding layer (GDScript, C#, GDExtension) cannot expose C++ structs; like a value, it is freed automatically when no longer used.
+
+**GDScript**
+```gdscript
+var result := ResourceLoader.load_result("res://levels/level_1.tscn", "PackedScene")
+if result.ok:
+    add_child(result.resource.instantiate())
+elif result.error == ERR_FILE_NOT_FOUND:
+    print("No such level: ", result.path)
+else:
+    push_error(result.error_message)
+```
+
+**C#**
+```csharp
+ResourceLoadResult result = ResourceLoader.LoadResult("res://levels/level_1.tscn", "PackedScene");
+if (result.Ok)
+{
+    AddChild(((PackedScene)result.Resource).Instantiate());
+}
+else if (result.Error == Error.FileNotFound)
+{
+    GD.Print("No such level: ", result.Path);
+}
+else
+{
+    GD.PushError(result.ErrorMessage);
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<ResourceLoadResult> result = ResourceLoader::get_singleton()->load_result("res://levels/level_1.tscn", "PackedScene");
+if (result->is_ok()) {
+	Ref<PackedScene> scene = result->get_resource();
+	add_child(scene->instantiate());
+} else {
+	UtilityFunctions::push_error(result->get_error_message());
+}
+```
+
+## Tutorials
+
+- [Guide: Load-Results](Load-Results)
+
+## Properties
+
+All properties are read-only.
+
+| Type | Name | Default |
+|---|---|---|
+| `Error` | [error](#error) | `ERR_UNCONFIGURED` (3) |
+| `String` | [error_message](#error_message) | `""` |
+| `bool` | [ok](#ok) | `false` |
+| `String` | [path](#path) | `""` |
+| `Resource` | [resource](#resource) | `null` |
+
+The defaults are those of an object created with `ResourceLoadResult.new()`; results returned by `ResourceLoader` are always filled.
+
+## Property Descriptions
+
+### error
+
+`Error` **error** = `ERR_UNCONFIGURED`
+- `Error get_error()`
+
+`OK` if the load succeeded. Otherwise `ERR_FILE_NOT_FOUND` if there is no file at `path`, `ERR_INVALID_DATA` if the loaded resource is not of the requested type hint, `ERR_INVALID_PARAMETER` if `load_threaded_get_result()` was called without a request, or the code returned by the loader, for example `ERR_FILE_CORRUPT` or `ERR_PARSE_ERROR`.
+
+### error_message
+
+`String` **error_message** = `""`
+- `String get_error_message()`
+
+Empty if the load succeeded. Otherwise the errors printed while the resource and its dependencies were loaded, one per line and oldest first (at most 16 lines), including those printed on worker threads of a threaded load. If nothing was printed, for example because a loader only returned an `Error` code, it is the name of `error` followed by the path.
+
+### ok
+
+`bool` **ok** = `false`
+- `bool is_ok()`
+
+`true` if the load succeeded and `resource` holds the resource; the same as `error == OK`.
+
+### path
+
+`String` **path** = `""`
+- `String get_path()`
+
+The path that was loaded, resolved as `ResourceLoader` resolves it: a `uid://` path becomes the path of its file, a relative path is prefixed with `res://`, and a path inside the project is localized.
+
+### resource
+
+`Resource` **resource**
+- `Resource get_resource()`
+
+The loaded resource, the same (cached) instance that `ResourceLoader.load()` returns. `null` if the load failed.
+
+## C# additions
+
+Hand-written C# methods (not generated) on the static class `ResourceLoader` that use this class.
+
+### ResourceLoader.TryLoad&lt;T&gt;
+
+`bool` **TryLoad&lt;T&gt;**(path: `string`, out resource: `T?`) where `T : class`<br>
+`bool` **TryLoad&lt;T&gt;**(path: `string`, out resource: `T?`, out error: `Error`) where `T : class`
+
+Loads like `GD.Load<T>()`, but returns `false` instead of throwing or returning `null` when the file is missing, cannot be loaded, or is not a `T`. `error` is `Error.FileNotFound`, `Error.InvalidData` (not a `T`) or the code of the loader. `resource` is annotated with `[NotNullWhen(true)]`.
+
+```csharp
+if (ResourceLoader.TryLoad<Texture2D>("res://icon.svg", out Texture2D? icon, out Error error))
+{
+    GD.Print(icon.GetSize());
+}
+else
+{
+    GD.PushError($"No icon: {error}");
+}
+```

@@ -16,7 +16,8 @@ Loads a specific resource type from a file.
 &emsp;4.1\. [_get_recognized_extensions](#_get_recognized_extensions)<br>
 &emsp;4.2\. [_get_resource_script_class](#_get_resource_script_class)<br>
 &emsp;4.3\. [_get_resource_type](#_get_resource_type)<br>
-&emsp;4.4\. [_recognize_path](#_recognize_path)
+&emsp;4.4\. [_load](#_load)<br>
+&emsp;4.5\. [_recognize_path](#_recognize_path)
 <!-- /toc -->
 
 ## Description
@@ -27,6 +28,7 @@ Loads a specific resource type from a file.
 
 - [Guide: Loader-Index](Loader-Index)
 - [Guide: Resource-Format-Limits](Resource-Format-Limits)
+- [Guide: Load-Results](Load-Results)
 
 ## Methods
 
@@ -35,6 +37,7 @@ Loads a specific resource type from a file.
 | `PackedStringArray` | [_get_recognized_extensions](#_get_recognized_extensions)() *virtual const (changed: read once, indexed)* |
 | `String` | [_get_resource_script_class](#_get_resource_script_class)(path: `String`) *virtual const (changed: only for recognized extensions)* |
 | `String` | [_get_resource_type](#_get_resource_type)(path: `String`) *virtual const (changed: only for recognized extensions)* |
+| `Variant` | [_load](#_load)(path: `String`, original_path: `String`, use_sub_threads: `bool`, cache_mode: `int`) *virtual required const (changed: note on the return type and messages)* |
 | `bool` | [_recognize_path](#_recognize_path)(path: `String`, type: `StringName`) *virtual const (changed: note on lookups)* |
 
 ## Method Descriptions
@@ -98,6 +101,66 @@ public override string _GetResourceType(string path) => path.GetExtension().ToLo
 ```cpp
 String MyLoader::_get_resource_type(const String &p_path) const {
 	return p_path.get_extension().to_lower() == "mydata" ? "Resource" : "";
+}
+```
+
+### _load
+
+`Variant` **_load**(path: `String`, original_path: `String`, use_sub_threads: `bool`, cache_mode: `int`) *virtual required const*
+
+Loads a resource when the engine finds this loader to be compatible. If the loaded resource is the result of an import, `original_path` targets the source file. Returns a `Resource` on success, or an `Error` constant in case of failure. `cache_mode` defines whether and how the cache should be used or updated when loading the resource.
+
+**Why the return type is `Variant`:** one script function has to return "a resource *or* an error". GDScript has no out parameters and no generics, and the binding layer (GDScript, C#, GDExtension) cannot expose a C++ struct, so a `Variant` holding either a `Resource` or an `Error` code as `int` is the only form that works in every language. Changing it to `Resource` would break every existing loader written in GDScript, C# or GDExtension (and the GDExtension ABI), so it stays as it is. Callers get the code and the message through `ResourceLoader.load_result()` (see [Load-Results](Load-Results)).
+
+Print the reason with `push_error()` before returning the code: `load_result()` passes that message on in `ResourceLoadResult.error_message`; otherwise the caller only gets the name of the code.
+
+**GDScript**
+```gdscript
+func _load(path: String, original_path: String, use_sub_threads: bool, cache_mode: int) -> Variant:
+    var file := FileAccess.open(path, FileAccess.READ)
+    if file == null:
+        return FileAccess.get_open_error()
+    if file.get_length() == 0:
+        push_error("'%s' is empty." % path)
+        return ERR_FILE_CORRUPT
+    var quiz := QuizSet.new()
+    quiz.questions = file.get_as_text().split("\n", false)
+    return quiz
+```
+
+**C#**
+```csharp
+public override Variant _Load(string path, string originalPath, bool useSubThreads, int cacheMode)
+{
+    using FileAccess file = FileAccess.Open(path, FileAccess.ModeFlags.Read);
+    if (file == null)
+    {
+        return (int)FileAccess.GetOpenError();
+    }
+    if (file.GetLength() == 0)
+    {
+        GD.PushError($"'{path}' is empty.");
+        return (int)Error.FileCorrupt;
+    }
+    return new QuizSet { Questions = file.GetAsText().Split('\n', StringSplitOptions.RemoveEmptyEntries) };
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+Variant QuizLoader::_load(const String &p_path, const String &p_original_path, bool p_use_sub_threads, int32_t p_cache_mode) const {
+	Ref<FileAccess> file = FileAccess::open(p_path, FileAccess::READ);
+	if (file.is_null()) {
+		return FileAccess::get_open_error();
+	}
+	if (file->get_length() == 0) {
+		UtilityFunctions::push_error("'", p_path, "' is empty.");
+		return ERR_FILE_CORRUPT;
+	}
+	Ref<QuizSet> quiz;
+	quiz.instantiate();
+	quiz->set_questions(file->get_as_text().split("\n", false));
+	return quiz;
 }
 ```
 

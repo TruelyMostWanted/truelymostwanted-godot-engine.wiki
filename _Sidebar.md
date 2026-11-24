@@ -8,6 +8,7 @@
 - [Resource Format Limits](Resource-Format-Limits)
 - [Loader Index](Loader-Index)
 - [Simple Resource Formats](Simple-Resource-Formats)
+- [Load Results](Load-Results)
 
 **File I/O**
 - [Path Prefixes](Path-Prefixes)
@@ -58,6 +59,8 @@
 - [ResourceDatabase](Class-ResourceDatabase)
 - [ResourceFormatLoader](Class-ResourceFormatLoader)
 - [ResourceLoader](Class-ResourceLoader)
+- [ResourceLoadResult](Class-ResourceLoadResult)
+- [ResourceSaveResult](Class-ResourceSaveResult)
 - [ResourceSaver](Class-ResourceSaver)
 - [ResourceTextSerializer](Class-ResourceTextSerializer)
 - [SeedServer](Class-SeedServer)

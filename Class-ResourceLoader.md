@@ -26,12 +26,16 @@ A singleton for loading resource files.
 &emsp;4.11\. [add_resource_format_loader](#add_resource_format_loader)<br>
 &emsp;4.12\. [remove_resource_format_loader](#remove_resource_format_loader)<br>
 &emsp;4.13\. [refresh_format_index](#refresh_format_index)<br>
-&emsp;4.14\. [get_resource_type](#get_resource_type)
+&emsp;4.14\. [get_resource_type](#get_resource_type)<br>
+&emsp;4.15\. [load_result](#load_result)<br>
+&emsp;4.16\. [load_threaded_get_result](#load_threaded_get_result)<br>
+5\. [C# additions](#c-additions)<br>
+&emsp;5.1\. [TryLoad&lt;T&gt;](#tryloadlttgt)
 <!-- /toc -->
 
 ## Description
 
-`ResourceLoader` loads resource files and keeps loaded resources in a cache. This engine adds `get_cached_paths()`, which lists the paths of all cached resources, three filters on the cache (`get_cached_paths_for_type()`, `get_cached_paths_with_extension()`, `get_cached_paths_in_directory()`, see [Cached-Resource-Paths](Cached-Resource-Paths)), removes the limit of 64 registered format loaders (see [Resource-Format-Limits](Resource-Format-Limits)) finds loaders through an index by extension (see [Loader-Index](Loader-Index); script, C#, GDExtension and binary loaders are indexed too and `refresh_format_index()` reads changed lists again, see [Loader-Index](Loader-Index)), registers simple formats with one call (`register_extension()`, `unregister_extension()`, `is_extension_registered()`, see [Simple-Resource-Formats](Simple-Resource-Formats)) and loads the files of a `FilesManifest` (`get_manifest_paths()`, `load_manifest()`, `load_threaded_request_manifest()`, see [File-Manifests](File-Manifests)). It is available as `ResourceLoader` in GDScript, as the static class `ResourceLoader` in C# (instance type `ResourceLoaderInstance`) and through `ResourceLoader::get_singleton()` in GDExtension.
+`ResourceLoader` loads resource files and keeps loaded resources in a cache. This engine adds `get_cached_paths()`, which lists the paths of all cached resources, three filters on the cache (`get_cached_paths_for_type()`, `get_cached_paths_with_extension()`, `get_cached_paths_in_directory()`, see [Cached-Resource-Paths](Cached-Resource-Paths)), removes the limit of 64 registered format loaders (see [Resource-Format-Limits](Resource-Format-Limits)) finds loaders through an index by extension (see [Loader-Index](Loader-Index); script, C#, GDExtension and binary loaders are indexed too and `refresh_format_index()` reads changed lists again, see [Loader-Index](Loader-Index)), registers simple formats with one call (`register_extension()`, `unregister_extension()`, `is_extension_registered()`, see [Simple-Resource-Formats](Simple-Resource-Formats)), loads the files of a `FilesManifest` (`get_manifest_paths()`, `load_manifest()`, `load_threaded_request_manifest()`, see [File-Manifests](File-Manifests)) and reports why a load failed (`load_result()`, `load_threaded_get_result()`, C# `TryLoad<T>()`, see [Load-Results](Load-Results)). It is available as `ResourceLoader` in GDScript, as the static class `ResourceLoader` in C# (instance type `ResourceLoaderInstance`) and through `ResourceLoader::get_singleton()` in GDExtension.
 
 **GDScript**
 ```gdscript
@@ -55,6 +59,7 @@ PackedStringArray paths = ResourceLoader::get_singleton()->get_cached_paths();
 - [Guide: File-Manifests](File-Manifests)
 - [Guide: Loader-Index](Loader-Index)
 - [Guide: Simple-Resource-Formats](Simple-Resource-Formats)
+- [Guide: Load-Results](Load-Results)
 
 ## Methods
 
@@ -74,6 +79,8 @@ PackedStringArray paths = ResourceLoader::get_singleton()->get_cached_paths();
 | `void` | [remove_resource_format_loader](#remove_resource_format_loader)(format_loader: `ResourceFormatLoader`) *(changed: thread-safe)* |
 | `void` | [refresh_format_index](#refresh_format_index)() |
 | `String` | [get_resource_type](#get_resource_type)(path: `String`) *(changed: asks only the loaders that may recognize the path)* |
+| `ResourceLoadResult` | [load_result](#load_result)(path: `String`, type_hint: `String` = "", cache_mode: `CacheMode` = 1) |
+| `ResourceLoadResult` | [load_threaded_get_result](#load_threaded_get_result)(path: `String`) |
 
 ## Method Descriptions
 
@@ -313,6 +320,8 @@ Registers a simple resource format with one call: files whose name ends with `ex
 
 Registering an extension again replaces the previous `Callable`. Returns `OK`, or `ERR_INVALID_PARAMETER` if the extension, the callable or the type is not valid. The format behaves like any other `ResourceFormatLoader`: loaded resources are cached as with `load()`, and `load_threaded_request()` works as well. No `.uid` files are used for these files.
 
+**Why `load` returns a `Variant`:** for the same reason as `ResourceFormatLoader._load()`: script functions have no out parameters, and the binding layer cannot return a C++ struct, so "a `Resource` or an `Error` code" is a `Variant`. Callers that need the code and the message use `load_result()` (see [Load-Results](Load-Results#why-loaders-return-a-variant)).
+
 **GDScript**
 ```gdscript
 func _ready():
@@ -460,4 +469,98 @@ GD.Print(ResourceLoader.GetResourceType("res://icon.svg")); // CompressedTexture
 **C++ (GDExtension)**
 ```cpp
 String type = ResourceLoader::get_singleton()->get_resource_type("res://icon.svg");
+```
+
+### load_result
+
+`ResourceLoadResult` **load_result**(path: `String`, type_hint: `String` = "", cache_mode: `CacheMode` = 1)
+
+Loads a resource like `load()` and reports why it failed: the returned [ResourceLoadResult](Class-ResourceLoadResult) holds the resource, or the `Error` code and the message the loader printed. The resource is the same (cached) instance that `load()` returns.
+
+`error` is `ERR_FILE_NOT_FOUND` if there is no file at `path` (whatever code the loader returned), `ERR_INVALID_DATA` if the loaded resource is not a `type_hint` (a native class or a global script class), otherwise the code of the loader. `error_message` holds the errors printed while the resource and its dependencies were loaded, also on worker threads; if nothing was printed, the name of the error code and the path. The errors are still printed as with `load()`.
+
+**GDScript**
+```gdscript
+var result := ResourceLoader.load_result("res://data/items.tres")
+if not result.ok:
+    push_error(result.error_message)
+    return
+var items: Resource = result.resource
+```
+
+**C#**
+```csharp
+ResourceLoadResult result = ResourceLoader.LoadResult("res://data/items.tres");
+if (!result.Ok)
+{
+    GD.PushError(result.ErrorMessage);
+    return;
+}
+Resource items = result.Resource;
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<ResourceLoadResult> result = ResourceLoader::get_singleton()->load_result("res://data/items.tres");
+if (!result->is_ok()) {
+	UtilityFunctions::push_error(result->get_error_message());
+	return;
+}
+Ref<Resource> items = result->get_resource();
+```
+
+**Note:** Thread-safe, like `load()`.
+
+### load_threaded_get_result
+
+`ResourceLoadResult` **load_threaded_get_result**(path: `String`)
+
+Returns the result of a load started with `load_threaded_request()`, like `load_threaded_get()`, but as a [ResourceLoadResult](Class-ResourceLoadResult) with the `Error` code and the message the loader printed on its worker thread. Blocks like `load_threaded_get()` if the load is not finished yet. If no threaded load was requested for `path`, or its result was already collected, `error` is `ERR_INVALID_PARAMETER`.
+
+**GDScript**
+```gdscript
+ResourceLoader.load_threaded_request("res://levels/level_2.tscn")
+# Later, when load_threaded_get_status() is no longer THREAD_LOAD_IN_PROGRESS:
+var result := ResourceLoader.load_threaded_get_result("res://levels/level_2.tscn")
+if not result.ok:
+    push_error(result.error_message)
+```
+
+**C#**
+```csharp
+ResourceLoadResult result = ResourceLoader.LoadThreadedGetResult("res://levels/level_2.tscn");
+if (!result.Ok)
+{
+    GD.PushError(result.ErrorMessage);
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<ResourceLoadResult> result = ResourceLoader::get_singleton()->load_threaded_get_result("res://levels/level_2.tscn");
+if (!result->is_ok()) {
+	UtilityFunctions::push_error(result->get_error_message());
+}
+```
+
+## C# additions
+
+Hand-written C# methods (not generated) on the static class `ResourceLoader`, next to `Load<T>()`.
+
+### TryLoad&lt;T&gt;
+
+`bool` **TryLoad&lt;T&gt;**(path: `string`, out resource: `T?`) where `T : class`<br>
+`bool` **TryLoad&lt;T&gt;**(path: `string`, out resource: `T?`, out error: `Error`) where `T : class`
+
+Loads like `Load<T>()`, but returns `false` instead of throwing or returning `null` when the file is missing, cannot be loaded, or is not a `T`. `error` is `Error.FileNotFound`, `Error.InvalidData` (not a `T`) or the code of the loader. `resource` is annotated with `[NotNullWhen(true)]`. No type hint is passed to the loaders; use `LoadResult(path, typeHint)` if a loader needs one.
+
+```csharp
+if (ResourceLoader.TryLoad<Texture2D>("res://icon.svg", out Texture2D? icon, out Error error))
+{
+    GD.Print(icon.GetSize());
+}
+else
+{
+    GD.PushError($"No icon: {error}");
+}
 ```
