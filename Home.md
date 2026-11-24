@@ -80,6 +80,7 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 | Accessibility settings: UI scale, color schemes, font size, focus outline, spoken focus | [Accessibility Settings](Accessibility-Settings) | [`AccessibilitySettingsServer`](Class-AccessibilitySettingsServer), [`AccessibilitySettings`](Class-AccessibilitySettings), [`AccessibilityColorScheme`](Class-AccessibilityColorScheme) | done |
 | Engine settings: frame rate limit, time scale, physics rate, audio speed, low-processor mode | [Engine Settings](Engine-Settings) | [`EngineSettingsServer`](Class-EngineSettingsServer), [`EngineSettings`](Class-EngineSettings) | done |
 | Text-to-speech persona settings: the player's voices, rate, volume and default persona | [TTS Persona Settings](TTS-Persona-Settings) | [`TTSPersonaSettingsServer`](Class-TTSPersonaSettingsServer), [`TTSPersonaListSettings`](Class-TTSPersonaListSettings), [`TTSPersonaSettings`](Class-TTSPersonaSettings) | done |
+| XR settings: foveation, render scale, refresh rate, performance levels, hand tracking | [XR Settings](XR-Settings) | [`XRSettingsServer`](Class-XRSettingsServer), [`XRSettings`](Class-XRSettings) | done |
 | Further settings domains | – | – | planned |
 
 ## Audio
@@ -103,7 +104,7 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 | Resource database and preload lists | [Resource Database](Resource-Database) | [`ResourceDatabase`](Class-ResourceDatabase), [`PreloadList`](Class-PreloadList) | done |
 | Seeds and named random streams | [Seeds](Seeds) | [`SeedServer`](Class-SeedServer) | done |
 | Sprite sheet: one texture with named regions, editor and auto slice | [Sprite Sheet](Sprite-Sheet) | [`SpriteSheet`](Class-SpriteSheet) | done |
-| Per-frame performance metrics to a ring buffer and CSV | [Performance Recorder](Performance-Recorder) | [`PerformanceRecorder`](Class-PerformanceRecorder), [`PerformanceRecordingProfile`](Class-PerformanceRecordingProfile) | done |
+| Per-frame performance metrics to a ring buffer and CSV; summary statistics, hitches and performance budgets | [Performance Recorder](Performance-Recorder) | [`PerformanceRecorder`](Class-PerformanceRecorder), [`PerformanceRecordingProfile`](Class-PerformanceRecordingProfile), [`PerformanceSummary`](Class-PerformanceSummary), [`PerformanceBudget`](Class-PerformanceBudget) | done |
 
 ## For contributors
 

@@ -47,6 +47,7 @@
 - [Accessibility Settings](Accessibility-Settings)
 - [Engine Settings](Engine-Settings)
 - [TTS Persona Settings](TTS-Persona-Settings)
+- [XR Settings](XR-Settings)
 
 **Audio**
 - [Audio Mixer](Audio-Mixer)
@@ -114,8 +115,14 @@
 - [PCKPackageEntry](Class-PCKPackageEntry)
 - [PCKPackageExporter](Class-PCKPackageExporter)
 - [PCKPackageServer](Class-PCKPackageServer)
+- [PerformanceBudget](Class-PerformanceBudget)
+- [PerformanceBudgetFailure](Class-PerformanceBudgetFailure)
+- [PerformanceBudgetResult](Class-PerformanceBudgetResult)
+- [PerformanceBudgetRule](Class-PerformanceBudgetRule)
+- [PerformanceColumnSummary](Class-PerformanceColumnSummary)
 - [PerformanceRecorder](Class-PerformanceRecorder)
 - [PerformanceRecordingProfile](Class-PerformanceRecordingProfile)
+- [PerformanceSummary](Class-PerformanceSummary)
 - [PreloadList](Class-PreloadList)
 - [ResourceDatabase](Class-ResourceDatabase)
 - [ResourceFormatLoader](Class-ResourceFormatLoader)
@@ -155,6 +162,8 @@
 - [VideoWindowSettingsServer](Class-VideoWindowSettingsServer)
 - [XML](Class-XML)
 - [XMLWriter](Class-XMLWriter)
+- [XRSettings](Class-XRSettings)
+- [XRSettingsServer](Class-XRSettingsServer)
 - [YAML](Class-YAML)
 
 **Contributing**

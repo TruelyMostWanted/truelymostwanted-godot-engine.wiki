@@ -18,20 +18,23 @@ Records per-frame performance metrics into a ring buffer and a CSV file.
 &emsp;5.1\. [enum Builtin](#enum-builtin)<br>
 &emsp;5.2\. [enum MetricKind](#enum-metrickind)<br>
 6\. [C++ only: MetricSource](#c-only-metricsource)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [add_metric](#add_metric)<br>
-&emsp;7.2\. [flush](#flush)<br>
-&emsp;7.3\. [get_column](#get_column)<br>
-&emsp;7.4\. [get_column_names](#get_column_names)<br>
-&emsp;7.5\. [get_metric_id](#get_metric_id)<br>
-&emsp;7.6\. [get_output_path](#get_output_path)<br>
-&emsp;7.7\. [get_recorded_frame_count](#get_recorded_frame_count)<br>
-&emsp;7.8\. [has_metric_source](#has_metric_source)<br>
-&emsp;7.9\. [is_recording](#is_recording)<br>
-&emsp;7.10\. [register_metric](#register_metric)<br>
-&emsp;7.11\. [set_metric](#set_metric)<br>
-&emsp;7.12\. [start](#start)<br>
-&emsp;7.13\. [stop](#stop)
+7\. [.NET runtime metrics](#net-runtime-metrics)<br>
+8\. [Method Descriptions](#method-descriptions)<br>
+&emsp;8.1\. [add_metric](#add_metric)<br>
+&emsp;8.2\. [check_budget](#check_budget)<br>
+&emsp;8.3\. [flush](#flush)<br>
+&emsp;8.4\. [get_column](#get_column)<br>
+&emsp;8.5\. [get_column_names](#get_column_names)<br>
+&emsp;8.6\. [get_metric_id](#get_metric_id)<br>
+&emsp;8.7\. [get_output_path](#get_output_path)<br>
+&emsp;8.8\. [get_recorded_frame_count](#get_recorded_frame_count)<br>
+&emsp;8.9\. [get_summary](#get_summary)<br>
+&emsp;8.10\. [has_metric_source](#has_metric_source)<br>
+&emsp;8.11\. [is_recording](#is_recording)<br>
+&emsp;8.12\. [register_metric](#register_metric)<br>
+&emsp;8.13\. [set_metric](#set_metric)<br>
+&emsp;8.14\. [start](#start)<br>
+&emsp;8.15\. [stop](#stop)
 <!-- /toc -->
 
 ## Description
@@ -41,6 +44,8 @@ Records per-frame performance metrics into a ring buffer and a CSV file.
 Unlike `Performance`, whose time monitors are the maximum of the last second, the recorder sees the exact time of every frame. The engine calls it once per frame, after rendering; when not recording, this costs a single check.
 
 Recording starts by calling `start()`, with the project setting `debug/performance_recording/enabled`, or with the command line option `--record-performance <file>` (together with `--record-performance-profile <file>`, `--fixed-fps` and `--quit-after` for benchmark runs).
+
+**Summary and budgets:** while recording, the recorder also keeps the count, minimum, maximum and sum of every column and a histogram, so `get_summary()` returns the statistics of the whole run, also when it is longer than the ring buffer. Frames slower than `PerformanceRecordingProfile.hitch_threshold_usec` are counted as hitches. `check_budget()` compares the summary with a [PerformanceBudget](Class-PerformanceBudget). With the command line option `--performance-budget <file>` (or the project setting `debug/performance_recording/budget`), the budget is checked when the engine quits and the exit code is `1` if it fails. See [Performance Recorder](Performance-Recorder#check-a-performance-budget-in-ci).
 
 The singleton is `PerformanceRecorder` in GDScript, the static class `PerformanceRecorder` in C# (instance type `PerformanceRecorderInstance`) and `PerformanceRecorder::get_singleton()` in GDExtension.
 
@@ -95,12 +100,14 @@ On Android, iOS and Web the application can be closed without a clean shutdown: 
 | Return | Signature |
 |---|---|
 | `void` | [add_metric](#add_metric)(id: `int`, delta: `float`) |
+| `PerformanceBudgetResult` | [check_budget](#check_budget)(budget: `PerformanceBudget`) const |
 | `Error` | [flush](#flush)() |
 | `PackedFloat64Array` | [get_column](#get_column)(name: `StringName`) const |
 | `PackedStringArray` | [get_column_names](#get_column_names)() const |
 | `int` | [get_metric_id](#get_metric_id)(name: `StringName`) const |
 | `String` | [get_output_path](#get_output_path)() const |
 | `int` | [get_recorded_frame_count](#get_recorded_frame_count)() const |
+| `PerformanceSummary` | [get_summary](#get_summary)() const |
 | `bool` | [has_metric_source](#has_metric_source)(name: `StringName`) const |
 | `bool` | [is_recording](#is_recording)() const |
 | `int` | [register_metric](#register_metric)(name: `StringName`, kind: `MetricKind` = `METRIC_GAUGE`) |
@@ -168,7 +175,30 @@ void unregister_metric_source(const StringName &p_name); // A running recording 
 
 A profile selects sources by name in `metric_sources`; the columns are named `<source>/<value>`.
 
-In .NET builds, the C# module registers the source `dotnet` (garbage collector, allocations, thread pool, lock contention, JIT; 15 values plus 3 per-row deltas), also available as `Performance` custom monitors `dotnet/<name>`. Not available on Web. See [Performance-Recorder: .NET runtime metrics](Performance-Recorder#record-net-runtime-metrics).
+In .NET builds, the C# module registers the source `dotnet` (garbage collector, allocations, thread pool, lock contention, JIT; 15 values plus 3 per-row deltas), also available as `Performance` custom monitors `dotnet/<name>`. Not available on Web. See [Performance-Recorder: .NET runtime metrics](Performance-Recorder#record-net-garbage-collection).
+
+## .NET runtime metrics
+
+Columns of the metric source `dotnet` (in .NET builds; not on the Web). Totals count since the process started; heap size, fragmented and committed bytes and the pause percentage describe the last garbage collection. The deltas are recorder-only and empty in the first row.
+
+| Column `dotnet/...` | Unit | .NET API |
+|---|---|---|
+| `gc_allocated_bytes` | bytes | `GC.GetTotalAllocatedBytes(false)` |
+| `gc_total_memory_bytes` | bytes | `GC.GetTotalMemory(false)` |
+| `gc_heap_size_bytes` | bytes | `GC.GetGCMemoryInfo().HeapSizeBytes` |
+| `gc_fragmented_bytes` | bytes | `GCMemoryInfo.FragmentedBytes` |
+| `gc_committed_bytes` | bytes | `GCMemoryInfo.TotalCommittedBytes` |
+| `gc_pause_time_percent` | % | `GCMemoryInfo.PauseTimePercentage` |
+| `gc_pause_total_ms` | ms | `GC.GetTotalPauseDuration()` |
+| `gc_collections_gen0`, `gen1`, `gen2` | count | `GC.CollectionCount(n)` |
+| `threadpool_threads` | count | `ThreadPool.ThreadCount` |
+| `threadpool_pending` | count | `ThreadPool.PendingWorkItemCount` |
+| `threadpool_completed` | count | `ThreadPool.CompletedWorkItemCount` |
+| `lock_contentions` | count | `Monitor.LockContentionCount` |
+| `jit_compiled_methods` | count | `JitInfo.GetCompiledMethodCount(false)` (`0` on iOS) |
+| `gc_allocated_bytes_delta` | bytes | allocated since the previous row |
+| `gc_collections_delta` | count | collections since the previous row |
+| `gc_pause_delta_ms` | ms | GC pause time since the previous row |
 
 ## Method Descriptions
 
@@ -176,6 +206,29 @@ In .NET builds, the C# module registers the source `dotnet` (garbage collector, 
 `void` **add_metric**(id: `int`, delta: `float`)
 
 Adds `delta` to the metric `id`. For a `METRIC_COUNTER` the sum is recorded and reset to `0` after each row. A gauge that was never set starts from `0`. Lock-free and thread-safe.
+
+### check_budget
+[PerformanceBudgetResult](Class-PerformanceBudgetResult) **check_budget**(budget: [PerformanceBudget](Class-PerformanceBudget)) const
+
+Checks the current (or last) recording against `budget`: a shortcut for `budget.check_summary(get_summary())`. Use `PerformanceBudgetResult.get_exit_code()` to end an automated run with a failing exit code.
+
+**GDScript**
+```gdscript
+var result := PerformanceRecorder.check_budget(load("res://perf/budget.tres"))
+if not result.is_passed():
+	printerr(result.to_text())
+get_tree().quit(result.get_exit_code())
+```
+
+**C#**
+```csharp
+var result := PerformanceRecorder.CheckBudget(GD.Load<PerformanceBudget>("res://perf/budget.tres"));
+if (!result.IsPassed())
+{
+    GD.PrintErr(result.ToText());
+}
+GetTree().Quit(result.GetExitCode());
+```
 
 ### flush
 `Error` **flush**()
@@ -206,6 +259,13 @@ Returns the CSV path of the current (or last) recording with the placeholders re
 `int` **get_recorded_frame_count**() const
 
 Returns the number of rows recorded since `start()`, including rows that are no longer in the ring buffer.
+
+### get_summary
+[PerformanceSummary](Class-PerformanceSummary) **get_summary**() const
+
+Returns the statistics of the current (or last) recording: minimum, maximum, mean and percentiles per column, and the hitches. While recording, the summary covers the rows up to now. The data stays available after `stop()` until the next `start()`.
+
+The percentiles are exact while the whole run fits in the ring buffer (`PerformanceRecordingProfile.buffer_frames`); for longer runs they are estimated from a histogram and are at most 9.05% away from the exact value (see `PerformanceSummary.is_percentiles_exact()`). Minimum, maximum and mean are always exact. Empty cells are skipped.
 
 ### has_metric_source
 `bool` **has_metric_source**(name: `StringName`) const

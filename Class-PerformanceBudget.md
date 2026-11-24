@@ -1,0 +1,110 @@
+# PerformanceBudget
+
+**Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
+
+A list of performance limits that a recorded run must stay within.
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [add_rule](#add_rule)<br>
+&emsp;5.2\. [check_summary](#check_summary)<br>
+&emsp;5.3\. [get_rule_count](#get_rule_count)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [rules](#rules)
+<!-- /toc -->
+
+## Description
+
+A [PerformanceBudget](Class-PerformanceBudget) is a list of [PerformanceBudgetRule](Class-PerformanceBudgetRule)s. Create it in the Inspector and save it as a `.tres` file, then check a run with `PerformanceRecorder.check_budget()`, or pass it on the command line with `--performance-budget <file>` (or `ProjectSettings.debug/performance_recording/budget`) to make an automated run exit with code `1` when a rule fails.
+
+**GDScript**
+```gdscript
+var budget = PerformanceBudget.new()
+var rule = PerformanceBudgetRule.new()
+rule.column = "frame_time"
+rule.statistic = PerformanceBudgetRule.STATISTIC_PERCENTILE
+rule.percentile = 99.0
+rule.limit = 33333.0 # 30 FPS
+budget.add_rule(rule)
+
+var result = PerformanceRecorder.check_budget(budget)
+print(result.to_text())
+```
+
+**C#**
+```csharp
+var budget = new PerformanceBudget();
+budget.AddRule(new PerformanceBudgetRule
+{
+	Column = "frame_time",
+	Statistic = PerformanceBudgetRule.StatisticEnum.Percentile,
+	Percentile = 99.0,
+	Limit = 33333.0, // 30 FPS
+});
+
+var result = PerformanceRecorder.CheckBudget(budget);
+GD.Print(result.ToText());
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<PerformanceBudget> budget;
+budget.instantiate();
+Ref<PerformanceBudgetRule> rule;
+rule.instantiate();
+rule->set_column("frame_time");
+rule->set_percentile(99.0);
+rule->set_limit(33333.0);
+budget->add_rule(rule);
+ResourceSaver::get_singleton()->save(budget, "res://perf/budget.tres");
+```
+
+## Tutorials
+
+- [Guide: Performance-Recorder](Performance-Recorder)
+
+## Properties
+
+| Type | Name | Default |
+|---|---|---|
+| `Array[PerformanceBudgetRule]` | [rules](#rules) | `[]` |
+
+## Methods
+
+| Return | Signature |
+|---|---|
+| `void` | [add_rule](#add_rule)(rule: `PerformanceBudgetRule`) |
+| `PerformanceBudgetResult` | [check_summary](#check_summary)(summary: `PerformanceSummary`) const |
+| `int` | [get_rule_count](#get_rule_count)() const |
+
+## Method Descriptions
+
+### add_rule
+`void` **add_rule**(rule: `PerformanceBudgetRule`)
+
+Appends `rule` to `rules`.
+
+### check_summary
+`PerformanceBudgetResult` **check_summary**(summary: `PerformanceSummary`) const
+
+Checks every rule against `summary` and returns the failures. A rule fails if its statistic is greater than `PerformanceBudgetRule.limit`, if its column was not recorded, or if the column has no samples. Empty entries of `rules` are skipped.
+
+### get_rule_count
+`int` **get_rule_count**() const
+
+Returns the number of entries in `rules`, including empty ones.
+
+## Property Descriptions
+
+### rules
+`Array[PerformanceBudgetRule]` **rules** = `[]`
+- `void set_rules(value: Array[PerformanceBudgetRule])`
+- `Array[PerformanceBudgetRule] get_rules()`
+
+The limits of the budget.

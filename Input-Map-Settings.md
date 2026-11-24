@@ -184,6 +184,14 @@ for (const String &action : InputMapSettingsServer::get_singleton()->get_action_
 
 With **Settings > Paths > Input Map Settings Path** set to `user://settings/input_map.csv`, the file has one row per action with the columns `action`, `deadzone` and `bindings`, and can be edited in a spreadsheet. The `bindings` cell holds the events in text form, separated by `; `, for example `PhysicalKey:Space; JoypadButton:A` (all forms: [InputAction](Class-InputAction)).
 
+For a project with the actions `jump` (Space and gamepad button A) and `fire` (left mouse button), `save()` writes:
+
+```csv
+action,deadzone,bindings
+jump,0.20000000298023224,PhysicalKey:Space; JoypadButton:A
+fire,0.20000000298023224,MouseButton:Left
+```
+
 Actions added to the project later keep their project bindings; stored actions the project no longer has are skipped with a warning.
 
 ## Platforms

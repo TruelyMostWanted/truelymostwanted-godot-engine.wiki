@@ -16,13 +16,15 @@ Describes what `PerformanceRecorder` records, how often, and where the CSV file 
 &emsp;4.3\. [delimiter](#delimiter)<br>
 &emsp;4.4\. [flush_budget_usec](#flush_budget_usec)<br>
 &emsp;4.5\. [flush_interval_frames](#flush_interval_frames)<br>
-&emsp;4.6\. [include_custom_monitors](#include_custom_monitors)<br>
-&emsp;4.7\. [metric_sources](#metric_sources)<br>
-&emsp;4.8\. [metrics](#metrics)<br>
-&emsp;4.9\. [monitors](#monitors)<br>
-&emsp;4.10\. [output_path](#output_path)<br>
-&emsp;4.11\. [process_memory_interval_frames](#process_memory_interval_frames)<br>
-&emsp;4.12\. [sample_interval_frames](#sample_interval_frames)
+&emsp;4.6\. [hitch_threshold_usec](#hitch_threshold_usec)<br>
+&emsp;4.7\. [include_custom_monitors](#include_custom_monitors)<br>
+&emsp;4.8\. [metric_sources](#metric_sources)<br>
+&emsp;4.9\. [metrics](#metrics)<br>
+&emsp;4.10\. [monitors](#monitors)<br>
+&emsp;4.11\. [output_path](#output_path)<br>
+&emsp;4.12\. [process_memory_interval_frames](#process_memory_interval_frames)<br>
+&emsp;4.13\. [sample_interval_frames](#sample_interval_frames)<br>
+&emsp;4.14\. [write_summary_json](#write_summary_json)
 <!-- /toc -->
 
 ## Description
@@ -78,6 +80,7 @@ PerformanceRecorder::get_singleton()->start(profile);
 | `String` | [delimiter](#delimiter) | `","` |
 | `int` | [flush_budget_usec](#flush_budget_usec) | `2000` |
 | `int` | [flush_interval_frames](#flush_interval_frames) | `300` |
+| `int` | [hitch_threshold_usec](#hitch_threshold_usec) | `50000` |
 | `bool` | [include_custom_monitors](#include_custom_monitors) | `false` |
 | `PackedStringArray` | [metric_sources](#metric_sources) | `PackedStringArray()` |
 | `PackedStringArray` | [metrics](#metrics) | `PackedStringArray()` |
@@ -85,6 +88,7 @@ PerformanceRecorder::get_singleton()->start(profile);
 | `String` | [output_path](#output_path) | `"user://performance/{date}_{time}.csv"` |
 | `int` | [process_memory_interval_frames](#process_memory_interval_frames) | `30` |
 | `int` | [sample_interval_frames](#sample_interval_frames) | `1` |
+| `bool` | [write_summary_json](#write_summary_json) | `false` |
 
 ## Property Descriptions
 
@@ -113,6 +117,13 @@ Maximum time in microseconds that writing rows may take per frame; the rest is w
 
 Number of recorded rows after which they are appended to the CSV file. Rows not yet written are lost if the application is killed or crashes, so keep this short on mobile and Web. If `0`, nothing is written until `flush()` or `stop()`, and only the last `buffer_frames` rows are kept ("last N seconds" mode, in-game graphs).
 
+### hitch_threshold_usec
+`int` **hitch_threshold_usec** = `50000`
+- `void set_hitch_threshold_usec(value: int)`
+- `int get_hitch_threshold_usec()`
+
+A frame that takes longer than this many microseconds is counted as a hitch in `PerformanceRecorder.get_summary()` (`PerformanceSummary.get_hitch_count()`). Every frame is checked, also the frames between two rows when `sample_interval_frames` is greater than `1`. `0` disables hitch detection. The default of 50 ms is three frames at 60 FPS.
+
 ### include_custom_monitors
 `bool` **include_custom_monitors** = `false`
 
@@ -121,7 +132,7 @@ If `true`, every custom monitor of `Performance` that exists when recording star
 ### metric_sources
 `PackedStringArray` **metric_sources** = `PackedStringArray()`
 
-Names of native metric sources to record, for example `"dotnet"` for the .NET runtime metrics in .NET builds (see [Performance-Recorder: .NET runtime metrics](Performance-Recorder#record-net-runtime-metrics)). Each value of a source gets a column `source/value`. Sources that are not registered are skipped with a warning.
+Names of native metric sources to record, for example `"dotnet"` for the .NET runtime metrics in .NET builds (see [Performance-Recorder: .NET runtime metrics](Performance-Recorder#record-net-garbage-collection)). Each value of a source gets a column `source/value`. Sources that are not registered are skipped with a warning.
 
 ### metrics
 `PackedStringArray` **metrics** = `PackedStringArray()`
@@ -147,3 +158,10 @@ Frames between two reads of the process memory. Reading it is a system call on m
 `int` **sample_interval_frames** = `1`
 
 Records one row every this many frames. `1` records every frame. Counter metrics added in the frames in between are summed into the next row.
+
+### write_summary_json
+`bool` **write_summary_json** = `false`
+- `void set_write_summary_json(value: bool)`
+- `bool is_write_summary_json()`
+
+If `true`, `PerformanceRecorder.stop()` (and the engine at exit) writes the summary (`PerformanceSummary.to_text()`) as JSON next to the CSV file: `output_path` with the extension replaced by `.summary.json`. Nothing is written if `output_path` is empty.

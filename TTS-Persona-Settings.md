@@ -232,7 +232,13 @@ interrupt=false
 default=true
 ```
 
-Stored as CSV (**Settings > Paths > Tts Personas Settings Path** ending in `.csv`), the file has one row per persona; the default persona is the row with `default` set.
+Stored as CSV (**Settings > Paths > Tts Personas Settings Path** ending in `.csv`), the file has one row per persona; the default persona is the row with `default` set. The same calls plus `set_persona_value("guard", "volume", 80)` for a second game persona `guard` (pitch 0.8) give:
+
+```csv
+persona_name,voice,language,volume,pitch,rate,interrupt,default
+narrator,,en,50,1.0,1.5,false,true
+guard,,en,80,0.800000011920929,1.0,false,false
+```
 
 For a hand-edited file, values are clamped to their ranges and, if several rows have `default` set, the first one wins. The defaults of the domain are empty: only personas the player created or changed are stored. Format, path and autosave: [Settings Servers](Settings-Servers#choose-where-and-in-which-format-settings-are-stored).
 

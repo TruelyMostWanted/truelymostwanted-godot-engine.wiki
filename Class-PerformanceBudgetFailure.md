@@ -1,0 +1,95 @@
+# PerformanceBudgetFailure
+
+**Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
+
+One failed rule of a [PerformanceBudget](Class-PerformanceBudget) check.
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Enumerations](#enumerations)<br>
+&emsp;5.1\. [enum Reason](#enum-reason)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [get_actual_value](#get_actual_value)<br>
+&emsp;6.2\. [get_limit](#get_limit)<br>
+&emsp;6.3\. [get_message](#get_message)<br>
+&emsp;6.4\. [get_reason](#get_reason)<br>
+&emsp;6.5\. [get_rule](#get_rule)
+<!-- /toc -->
+
+## Description
+
+A [PerformanceBudgetFailure](Class-PerformanceBudgetFailure) is part of a [PerformanceBudgetResult](Class-PerformanceBudgetResult). It tells which rule failed, why, and the measured value.
+
+**C++ (GDExtension)**
+```cpp
+TypedArray<PerformanceBudgetFailure> failures = result->get_failures();
+for (int i = 0; i < failures.size(); i++) {
+	Ref<PerformanceBudgetFailure> failure = failures[i];
+	if (failure->get_reason() == PerformanceBudgetFailure::REASON_OVER_LIMIT) {
+		UtilityFunctions::print(failure->get_rule()->get_description(), ": ", failure->get_actual_value(), " > ", failure->get_limit());
+	} else {
+		UtilityFunctions::print(failure->get_message());
+	}
+}
+```
+
+## Tutorials
+
+- [Guide: Performance-Recorder](Performance-Recorder)
+
+## Properties
+
+None.
+
+## Methods
+
+| Return | Signature |
+|---|---|
+| `float` | [get_actual_value](#get_actual_value)() const |
+| `float` | [get_limit](#get_limit)() const |
+| `String` | [get_message](#get_message)() const |
+| `Reason` | [get_reason](#get_reason)() const |
+| `PerformanceBudgetRule` | [get_rule](#get_rule)() const |
+
+## Enumerations
+
+### enum Reason
+
+| Constant | Value | Description |
+|---|---|---|
+| `REASON_OVER_LIMIT` | 0 | The statistic is greater than the limit. |
+| `REASON_COLUMN_MISSING` | 1 | The column of the rule was not recorded. Add it to the [PerformanceRecordingProfile](Class-PerformanceRecordingProfile). |
+| `REASON_NO_SAMPLES` | 2 | The column was recorded, but all its cells are empty. |
+| `REASON_MAX` | 3 | Represents the size of the `Reason` enum. |
+
+## Method Descriptions
+
+### get_actual_value
+`float` **get_actual_value**() const
+
+Returns the measured value of the statistic. `0.0` with `REASON_COLUMN_MISSING` and `REASON_NO_SAMPLES`.
+
+### get_limit
+`float` **get_limit**() const
+
+Returns the limit of the rule at the time of the check (`PerformanceBudgetRule.limit`).
+
+### get_message
+`String` **get_message**() const
+
+Returns a readable message, for example `"frame_time p95 = 18200 exceeds the limit 16667."`.
+
+### get_reason
+`Reason` **get_reason**() const
+
+Returns why the rule failed.
+
+### get_rule
+`PerformanceBudgetRule` **get_rule**() const
+
+Returns the rule that failed.

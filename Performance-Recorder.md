@@ -1,48 +1,42 @@
 # Performance recorder
 
-`Performance` gives values for the current moment, and its time monitors are the **maximum of the last second**. The debugger profiler samples once per second and exists only in debug builds. Neither tells you how long *each* frame took in a release export on a phone or in a browser.
-
-`PerformanceRecorder` is an engine singleton that records **one row per frame** (or every N frames) into a ring buffer and appends the rows to a CSV file:
-
-- exact per-frame engine timings: frame time, process time, physics time, physics steps,
-- `Performance` monitors (FPS, objects, draw calls, video memory, ...),
-- process memory (`OS.get_process_memory_usage()`, see [Process-Memory](Process-Memory)),
-- GPU time of the root viewport,
-- metrics your game pushes from GDScript, C# or GDExtension,
-- `Performance` custom monitors and native metric sources of engine modules, such as the .NET runtime metrics (`dotnet`).
-
-It works in release builds, without the editor or debugger, on Windows, Linux, macOS, Android, iOS and Web. The CSV opens in any spreadsheet program, pandas or a plotting tool.
-
-| Class | Role |
-|---|---|
-| [PerformanceRecorder](Class-PerformanceRecorder) | singleton: start, stop, flush, push metrics, read columns |
-| [PerformanceRecordingProfile](Class-PerformanceRecordingProfile) | `Resource`: columns, intervals, buffer size, CSV path |
-
-Full API: [PerformanceRecorder](Class-PerformanceRecorder), [PerformanceRecordingProfile](Class-PerformanceRecordingProfile).
+Find out how long each frame took on the player's phone or in the browser, in a release export, and fail a CI run when the game gets slower. `PerformanceRecorder` records one row per frame into a ring buffer and a CSV file, sums up the run (mean, percentiles, hitches) and checks it against a performance budget.
 
 <!-- toc -->
 **Contents**
 
-1\. [Record frame times to a CSV file](#record-frame-times-to-a-csv-file)<br>
-2\. [Choose the columns with a profile](#choose-the-columns-with-a-profile)<br>
-3\. [Push your own metrics](#push-your-own-metrics)<br>
-4\. [Start from the project settings or the command line](#start-from-the-project-settings-or-the-command-line)<br>
-5\. [Keep only the last seconds](#keep-only-the-last-seconds)<br>
-6\. [Mobile, Web and platforms](#mobile-web-and-platforms)<br>
-7\. [Record .NET runtime metrics](#record-net-runtime-metrics)<br>
-8\. [Add a metric source in a C++ module](#add-a-metric-source-in-a-c-module)<br>
-9\. [Cost](#cost)<br>
-10\. [Limitations](#limitations)
+1\. [How it works](#how-it-works)<br>
+2\. [Record frame times to a CSV file](#record-frame-times-to-a-csv-file)<br>
+3\. [Choose the columns](#choose-the-columns)<br>
+4\. [Record your own values](#record-your-own-values)<br>
+5\. [Record a benchmark from the command line](#record-a-benchmark-from-the-command-line)<br>
+6\. [Keep only the seconds before a hitch](#keep-only-the-seconds-before-a-hitch)<br>
+7\. [Read the statistics of a run](#read-the-statistics-of-a-run)<br>
+8\. [Count hitches](#count-hitches)<br>
+9\. [Write the statistics as JSON](#write-the-statistics-as-json)<br>
+10\. [Create a performance budget](#create-a-performance-budget)<br>
+11\. [Check a performance budget in CI](#check-a-performance-budget-in-ci)<br>
+12\. [Record .NET garbage collection](#record-net-garbage-collection)<br>
+13\. [Keep the rows on mobile and download them on the Web](#keep-the-rows-on-mobile-and-download-them-on-the-web)<br>
+14\. [Add a metric source in a C++ module](#add-a-metric-source-in-a-c-module)<br>
+15\. [Platforms](#platforms)<br>
+16\. [Limitations](#limitations)
 <!-- /toc -->
+
+## How it works
+
+`Performance` monitors show the maximum of the last second, and the debugger profiler exists only in debug builds. The recorder instead writes one row per frame (or every N frames): engine timings, `Performance` monitors, [process memory](Process-Memory), GPU time, values your game pushes, and metric sources of engine modules such as .NET. All memory is allocated in `start()`; a row costs no allocation and no lock. While it records, the recorder also keeps the count, minimum, maximum, sum and a histogram of every column, so `get_summary()` covers the whole run, even when it is longer than the ring buffer. A `PerformanceBudget` resource turns the summary into pass or fail. A `PerformanceRecordingProfile` resource chooses columns, intervals and the output file.
+
+Full API: [PerformanceRecorder](Class-PerformanceRecorder), [PerformanceRecordingProfile](Class-PerformanceRecordingProfile), [PerformanceSummary](Class-PerformanceSummary), [PerformanceColumnSummary](Class-PerformanceColumnSummary), [PerformanceBudget](Class-PerformanceBudget), [PerformanceBudgetRule](Class-PerformanceBudgetRule), [PerformanceBudgetResult](Class-PerformanceBudgetResult), [PerformanceBudgetFailure](Class-PerformanceBudgetFailure).
 
 ## Record frame times to a CSV file
 
-Without a profile, the recorder uses the default columns: `frame`, `time_usec`, `frame_time`, `process_time`, `physics_time`, `physics_steps`, `process_memory`, `recorder_time`, and the monitors `time/fps`, `memory/static`, `object/objects`, `object/nodes`, `raster/total_objects_drawn`, `raster/total_primitives_drawn`, `raster/total_draw_calls`, `video/video_mem`. The file goes to `user://performance/<date>_<time>.csv`.
+Without a profile, the recorder writes the default columns to `user://performance/<date>_<time>.csv`.
 
 **GDScript**
 ```gdscript
 func _ready() -> void:
-	PerformanceRecorder.recording_stopped.connect(func(path): print("CSV written to ", ProjectSettings.globalize_path(path)))
+	PerformanceRecorder.recording_stopped.connect(func(path: String) -> void: print("CSV written to ", path))
 	PerformanceRecorder.start()
 
 func _exit_tree() -> void:
@@ -53,7 +47,7 @@ func _exit_tree() -> void:
 ```csharp
 public override void _Ready()
 {
-    PerformanceRecorder.RecordingStopped += path => GD.Print($"CSV written to {ProjectSettings.GlobalizePath(path)}");
+    PerformanceRecorder.RecordingStopped += path => GD.Print($"CSV written to {path}");
     PerformanceRecorder.Start();
 }
 
@@ -65,10 +59,6 @@ public override void _ExitTree()
 
 **C++ (GDExtension)**
 ```cpp
-#include <godot_cpp/classes/performance_recorder.hpp>
-
-using namespace godot;
-
 void Game::_ready() {
 	PerformanceRecorder::get_singleton()->start();
 }
@@ -78,26 +68,26 @@ void Game::_exit_tree() {
 }
 ```
 
-A CSV file looks like this (times in microseconds, memory in bytes):
+The first rows of a headless run (times in microseconds, memory in bytes):
 
 ```csv
-frame,time_usec,frame_time,process_time,physics_time,physics_steps,process_memory,recorder_time,time/fps,...
-1203,16702,2310,1904,288,1,187654144,3,60,...
-1204,33391,2276,1880,0,0,187654144,2,60,...
+frame,time_usec,frame_time,process_time,physics_time,physics_steps,process_memory,recorder_time,time/fps,memory/static,object/objects,object/nodes,raster/total_objects_drawn,raster/total_primitives_drawn,raster/total_draw_calls,video/video_mem
+0,13654,357,20,333,1,124194816,12,1,48318128,1746,1,0,0,0,0
+1,13670,6,5,0,0,124194816,1,1,48318128,1746,1,0,0,0,0
 ```
 
-Missing values are empty cells, for example a metric that was never set.
+`frame_time` is the engine's work in the frame (physics, process and rendering), without waiting for V-Sync. A value that is missing (for example a metric that was never set) is an empty cell.
 
-## Choose the columns with a profile
+## Choose the columns
 
-A `PerformanceRecordingProfile` selects the columns, intervals and output. Create one in the Inspector (**New Resource > PerformanceRecordingProfile**) and save it as `.tres`, or build it in code.
+Create a `PerformanceRecordingProfile` in the Inspector (**New Resource... > PerformanceRecordingProfile**) and save it as `.tres`, or build it in code. `builtins` are engine values, `monitors` are `Performance` monitors.
 
 **GDScript**
 ```gdscript
 var profile := PerformanceRecordingProfile.new()
 profile.builtins = [PerformanceRecorder.BUILTIN_FRAME_TIME, PerformanceRecorder.BUILTIN_GPU_TIME, PerformanceRecorder.BUILTIN_PROCESS_MEMORY]
 profile.monitors = [Performance.TIME_FPS, Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME]
-profile.sample_interval_frames = 2 # One row every second frame.
+profile.sample_interval_frames = 2 # one row every second frame
 profile.output_path = "user://perf/{platform}_{date}_{time}.csv"
 PerformanceRecorder.start(profile)
 ```
@@ -121,29 +111,18 @@ profile.instantiate();
 PackedInt32Array builtins;
 builtins.push_back(PerformanceRecorder::BUILTIN_FRAME_TIME);
 builtins.push_back(PerformanceRecorder::BUILTIN_GPU_TIME);
+builtins.push_back(PerformanceRecorder::BUILTIN_PROCESS_MEMORY);
 profile->set_builtins(builtins);
+profile->set_sample_interval_frames(2);
 profile->set_output_path("user://perf/{platform}_{date}_{time}.csv");
 PerformanceRecorder::get_singleton()->start(profile);
 ```
 
-| Builtin | Column | Unit |
-|---|---|---|
-| `BUILTIN_FRAME` | `frame` | `Engine.get_process_frames()` |
-| `BUILTIN_TIME_USEC` | `time_usec` | µs since start |
-| `BUILTIN_FRAME_TIME` | `frame_time` | µs of engine work this frame (physics + process + rendering), without waiting |
-| `BUILTIN_PROCESS_TIME` | `process_time` | µs of process + rendering |
-| `BUILTIN_PHYSICS_TIME` | `physics_time` | µs of the longest physics step |
-| `BUILTIN_PHYSICS_STEPS` | `physics_steps` | count |
-| `BUILTIN_PROCESS_MEMORY` | `process_memory` | bytes, read every `process_memory_interval_frames` |
-| `BUILTIN_PROCESS_MEMORY_PEAK` | `process_memory_peak` | bytes, highest value read since start |
-| `BUILTIN_GPU_TIME` | `gpu_time` | ms, root viewport, a few frames late; 0 on Compatibility and Web |
-| `BUILTIN_RECORDER_TIME` | `recorder_time` | µs the recorder itself needed for this row |
+The columns of every builtin are listed in [PerformanceRecorder](Class-PerformanceRecorder#enum-builtin). Set `include_custom_monitors` to record your `Performance` custom monitors too.
 
-Set `include_custom_monitors` to also record every custom monitor of `Performance` (they call a `Callable` per row, so they are opt-in).
+## Record your own values
 
-## Push your own metrics
-
-Register a metric once, keep its id, and set it whenever it changes. A **gauge** keeps its value; a **counter** is summed and reset after each row. `set_metric()` and `add_metric()` are lock-free and can be called from any thread.
+Register a metric once and set it whenever it changes. A gauge keeps its value; a counter is summed and reset after each row. `set_metric()` and `add_metric()` work from any thread.
 
 **GDScript**
 ```gdscript
@@ -172,46 +151,45 @@ private void SpawnEnemy() => PerformanceRecorder.AddMetric(_spawnedId, 1);
 
 **C++ (GDExtension)**
 ```cpp
-int enemies_id = PerformanceRecorder::get_singleton()->register_metric("enemies_alive");
+PerformanceRecorder *recorder = PerformanceRecorder::get_singleton();
+int enemies_id = recorder->register_metric("enemies_alive");
+int spawned_id = recorder->register_metric("enemies_spawned", PerformanceRecorder::METRIC_COUNTER);
 // Each frame:
-PerformanceRecorder::get_singleton()->set_metric(enemies_id, enemies.size());
+recorder->set_metric(enemies_id, get_tree()->get_node_count_in_group("enemies"));
+// For each new enemy:
+recorder->add_metric(spawned_id, 1);
 ```
 
-The columns are fixed when recording starts. With an empty `metrics` list, every metric registered at that moment is recorded. Metrics named in `metrics` that are not registered yet are registered as gauges, so a profile used at startup can list metrics the game registers later.
+The columns are fixed in `start()`: register metrics before, or list their names in the profile's `metrics`.
 
-## Start from the project settings or the command line
+## Record a benchmark from the command line
 
-| Way | How |
-|---|---|
-| API | `PerformanceRecorder.start(profile)` |
-| Project settings | `debug/performance_recording/enabled`, `.../profile` (a `.tres`), `.../output_path` (overrides the profile's path) |
-| Command line | `--record-performance <file>` and `--record-performance-profile <file>` |
-
-The project settings take effect in the running game, not in the editor. Use feature tags to record only in some exports, for example `debug/performance_recording/enabled.web = false`. The command line options also work with release export templates. For a reproducible benchmark run:
+The options also work with release export templates:
 
 ```powershell
 game.exe --record-performance user://bench.csv --record-performance-profile res://perf/bench.tres --fixed-fps 60 --quit-after 3600
 ```
 
-`--fixed-fps` gives every frame the same delta, `--quit-after` stops after 3600 frames; the remaining rows are written when the engine quits.
+`--fixed-fps` gives every frame the same delta, and `--quit-after` stops after 3600 frames; the last rows are written when the engine quits. To record in every run of an export instead, use the project settings under **Debug > Performance Recording** (with **Advanced Settings** on). Feature tags limit it to some exports, for example `debug/performance_recording/enabled.web` = `false`.
 
-## Keep only the last seconds
+![Project Settings, section Debug > Performance Recording](images/Performance-Recorder/ps-debug-performance-recording.png)
 
-With `flush_interval_frames = 0` nothing is written until `flush()` or `stop()`, and the ring buffer keeps only the last `buffer_frames` rows. Use it to capture "the last 10 seconds before a hitch", or for in-game graphs with `get_column()`.
+## Keep only the seconds before a hitch
+
+With `flush_interval_frames = 0`, nothing is written until `flush()`, and the ring buffer keeps the last `buffer_frames` rows.
 
 **GDScript**
 ```gdscript
 func _ready() -> void:
 	var profile := PerformanceRecordingProfile.new()
 	profile.flush_interval_frames = 0
-	profile.buffer_frames = 600 # 10 s at 60 FPS.
+	profile.buffer_frames = 600 # 10 s at 60 FPS
 	profile.output_path = "user://hitches/{date}_{time}.csv"
 	PerformanceRecorder.start(profile)
 
 func _process(delta: float) -> void:
 	if delta > 0.1:
-		PerformanceRecorder.flush() # Writes the last 600 rows.
-	var frame_times := PerformanceRecorder.get_column(&"frame_time") # Oldest first, for an in-game graph.
+		PerformanceRecorder.flush() # writes the last 600 rows
 ```
 
 **C#**
@@ -222,134 +200,360 @@ public override void _Process(double delta)
     {
         PerformanceRecorder.Flush();
     }
-    double[] frameTimes = PerformanceRecorder.GetColumn("frame_time");
 }
 ```
 
 **C++ (GDExtension)**
 ```cpp
-PackedFloat64Array frame_times = PerformanceRecorder::get_singleton()->get_column("frame_time");
+void Game::_process(double p_delta) {
+	if (p_delta > 0.1) {
+		PerformanceRecorder::get_singleton()->flush();
+	}
+}
 ```
 
-## Mobile, Web and platforms
+`get_column(&"frame_time")` returns the rows in the buffer, oldest first, for example for an in-game graph.
 
-- **Android, iOS:** the system can kill the app in the background without a clean shutdown. Rows that are not written yet are lost, so keep `flush_interval_frames` short (default 300) and flush when the app is paused:
+## Read the statistics of a run
 
-  ```gdscript
-  func _notification(what: int) -> void:
-  	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
-  		PerformanceRecorder.flush()
-  ```
-  Get the file with `adb pull` (Android) or from the app container (iOS, Xcode or the Files app).
-- **Web:** everything runs on the main thread. A flush is split over several frames by `flush_budget_usec` (default 2000 µs per frame). Every chunk opens, appends and closes the file, so `user://` (IndexedDB) is synced. Use a smaller `buffer_frames` to save memory, and offer the file as a download:
-
-  ```gdscript
-  var path := PerformanceRecorder.get_output_path()
-  PerformanceRecorder.stop()
-  JavaScriptBridge.download_buffer(FileAccess.get_file_as_bytes(path), path.get_file(), "text/csv")
-  ```
-- **GPU time** is `0` with the Compatibility renderer (GLES3) and on Web (no GPU timestamps in WebGL).
-
-| Platform | Recorder | Process memory | GPU time |
-|---|---|---|---|
-| Windows, Linux, macOS | yes | yes | Forward+/Mobile yes, Compatibility 0 |
-| Android, iOS | yes | yes | Vulkan/Metal yes, Compatibility 0 |
-| Web | yes (single-threaded, flush split by budget) | yes (heap size) | 0 |
-
-## Record .NET runtime metrics
-
-In .NET builds of Godot, the C# module registers the native metric source **`dotnet`** as soon as the .NET runtime is initialized. Add `"dotnet"` to `metric_sources` of the profile to record garbage collector, allocation, thread pool and JIT values next to the frame times. The same values are also `Performance` custom monitors `dotnet/<name>`, so they show up in the editor's **Debugger > Monitors** tab while the game runs.
-
-| Column `dotnet/...` | Unit | .NET API | Meaning |
-|---|---|---|---|
-| `gc_allocated_bytes` | bytes | `GC.GetTotalAllocatedBytes(false)` | total allocated on the managed heap since the process started |
-| `gc_total_memory_bytes` | bytes | `GC.GetTotalMemory(false)` | bytes currently thought to be allocated (live estimate) |
-| `gc_heap_size_bytes` | bytes | `GC.GetGCMemoryInfo().HeapSizeBytes` | heap size after the last collection |
-| `gc_fragmented_bytes` | bytes | `GCMemoryInfo.FragmentedBytes` | free space inside the heap after the last collection |
-| `gc_committed_bytes` | bytes | `GCMemoryInfo.TotalCommittedBytes` | memory committed by the GC after the last collection |
-| `gc_pause_time_percent` | % | `GCMemoryInfo.PauseTimePercentage` | share of time paused by GC, as of the last collection |
-| `gc_pause_total_ms` | ms | `GC.GetTotalPauseDuration()` | total GC pause time since the process started |
-| `gc_collections_gen0/1/2` | count | `GC.CollectionCount(n)` | collections per generation since the process started (gen 0 counts every collection) |
-| `threadpool_threads` | count | `ThreadPool.ThreadCount` | thread pool threads |
-| `threadpool_pending` | count | `ThreadPool.PendingWorkItemCount` | queued work items |
-| `threadpool_completed` | count | `ThreadPool.CompletedWorkItemCount` | completed work items since the process started |
-| `lock_contentions` | count | `Monitor.LockContentionCount` | contended `lock` statements since the process started |
-| `jit_compiled_methods` | count | `JitInfo.GetCompiledMethodCount(false)` | methods compiled by the JIT |
-| `gc_allocated_bytes_delta` | bytes | | allocated since the previous row (recorder only) |
-| `gc_collections_delta` | count | | collections since the previous row (recorder only) |
-| `gc_pause_delta_ms` | ms | | GC pause time since the previous row (recorder only) |
-
-The deltas are empty in the first row of a recording. Totals and deltas let you find the frames that allocate and the frames where a collection caused a spike in `frame_time`.
+Call `get_summary()` while recording or after `stop()`. Times are in microseconds.
 
 **GDScript**
 ```gdscript
-func _ready() -> void:
-	if not PerformanceRecorder.has_metric_source(&"dotnet"):
-		return # Not a .NET build, or Web.
-	var profile := PerformanceRecordingProfile.new()
-	profile.metric_sources = PackedStringArray(["dotnet"])
-	PerformanceRecorder.start(profile)
-	print(Performance.get_custom_monitor(&"dotnet/gc_allocated_bytes"))
+PerformanceRecorder.stop()
+var summary := PerformanceRecorder.get_summary()
+var frame_time := summary.get_column("frame_time")
+print("%d frames, mean %.0f us, max %.0f us" % [summary.get_frame_count(), frame_time.get_mean(), frame_time.get_maximum()])
 ```
 
 **C#**
 ```csharp
-public override void _Ready()
+PerformanceRecorder.Stop();
+PerformanceSummary summary = PerformanceRecorder.GetSummary();
+PerformanceColumnSummary frameTime = summary.GetColumn("frame_time");
+GD.Print($"{summary.GetFrameCount()} frames, mean {frameTime.GetMean():F0} us, max {frameTime.GetMaximum():F0} us");
+```
+
+**C++ (GDExtension)**
+```cpp
+PerformanceRecorder::get_singleton()->stop();
+Ref<PerformanceSummary> summary = PerformanceRecorder::get_singleton()->get_summary();
+Ref<PerformanceColumnSummary> frame_time = summary->get_column("frame_time");
+UtilityFunctions::print(summary->get_frame_count(), " frames, mean ", frame_time->get_mean(), " us");
+```
+
+Output of a short headless run:
+
+```text
+119 frames, mean 360 us, max 40385 us
+```
+
+`get_p50()`, `get_p95()`, `get_p99()` and `get_percentile(99.9)` give percentiles. `get_histogram(PackedFloat64Array([8333.0, 16667.0, 33333.0]))` counts the frames up to 120, 60 and 30 FPS and slower. Percentiles are exact while the whole run fits in the ring buffer; for longer runs they come from the histogram and are within about 9 % of the exact value. Minimum, maximum and mean are always exact.
+
+## Count hitches
+
+A hitch is a frame slower than the profile's `hitch_threshold_usec` (50 ms by default, `0` turns it off). Every frame is checked, also between two sampled rows.
+
+**GDScript**
+```gdscript
+var profile := PerformanceRecordingProfile.new()
+profile.hitch_threshold_usec = 33333 # slower than 30 FPS
+PerformanceRecorder.start(profile)
+# Later:
+var summary := PerformanceRecorder.get_summary()
+print("%d hitches, in frames %s" % [summary.get_hitch_count(), summary.get_hitch_frames()])
+```
+
+**C#**
+```csharp
+var profile = new PerformanceRecordingProfile { HitchThresholdUsec = 33333 };
+PerformanceRecorder.Start(profile);
+// Later:
+PerformanceSummary summary = PerformanceRecorder.GetSummary();
+GD.Print($"{summary.GetHitchCount()} hitches, in frames {string.Join(", ", summary.GetHitchFrames())}");
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<PerformanceRecordingProfile> profile;
+profile.instantiate();
+profile->set_hitch_threshold_usec(33333);
+PerformanceRecorder::get_singleton()->start(profile);
+// Later:
+Ref<PerformanceSummary> summary = PerformanceRecorder::get_singleton()->get_summary();
+UtilityFunctions::print(summary->get_hitch_count(), " hitches");
+```
+
+Output of the run above, where frame 29 was delayed by 40 ms:
+
+```text
+1 hitches, in frames [29]
+```
+
+## Write the statistics as JSON
+
+With `write_summary_json`, `stop()` writes `<csv name>.summary.json` next to the CSV. `get_summary().to_text()` returns the same JSON.
+
+**GDScript**
+```gdscript
+var profile := PerformanceRecordingProfile.new()
+profile.output_path = "user://perf/run.csv"
+profile.write_summary_json = true
+PerformanceRecorder.start(profile)
+```
+
+**C#**
+```csharp
+var profile = new PerformanceRecordingProfile { OutputPath = "user://perf/run.csv", WriteSummaryJson = true };
+PerformanceRecorder.Start(profile);
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<PerformanceRecordingProfile> profile;
+profile.instantiate();
+profile->set_output_path("user://perf/run.csv");
+profile->set_write_summary_json(true);
+PerformanceRecorder::get_singleton()->start(profile);
+```
+
+`user://perf/run.summary.json` of the run above, with only the `frame_time` column (the file has one entry per column):
+
+```json
 {
-    var profile = new PerformanceRecordingProfile { MetricSources = ["dotnet"] };
-    PerformanceRecorder.Start(profile);
-    GD.Print(Performance.GetCustomMonitor("dotnet/gc_collections_gen0"));
+	"frame_count": 119,
+	"recorded_frame_count": 119,
+	"duration_usec": 1970671,
+	"percentiles_exact": true,
+	"hitches": {
+		"threshold_usec": 33333,
+		"count": 1,
+		"frames": [
+			29
+		]
+	},
+	"columns": {
+		"frame_time": {
+			"count": 119,
+			"min": 1.0,
+			"max": 40385.0,
+			"avg": 360.285714285714,
+			"p50": 15.0,
+			"p95": 40.1,
+			"p99": 304.619999999998
+		}
+	},
+	"frame_time_histogram": {
+		"limits_usec": [
+			4167.0,
+			8333.0,
+			16667.0,
+			33333.0,
+			50000.0,
+			100000.0
+		],
+		"counts": [
+			118,
+			0,
+			0,
+			0,
+			1,
+			0,
+			0
+		]
+	}
+}
+```
+
+## Create a performance budget
+
+A budget is a list of rules: a column, a statistic (minimum, maximum, mean, percentile or hitch count) and a limit. In the FileSystem dock, choose **Create New > Resource... > PerformanceBudget**, add elements to **Rules** and pick **New PerformanceBudgetRule** for each.
+
+![Inspector of a PerformanceBudgetRule: frame_time, 99th percentile, limit 33333](images/Performance-Recorder/insp-performance-budget-rule.png)
+
+The same in code:
+
+**GDScript**
+```gdscript
+var budget := PerformanceBudget.new()
+var p95 := PerformanceBudgetRule.new()
+p95.column = "frame_time"
+p95.statistic = PerformanceBudgetRule.STATISTIC_PERCENTILE
+p95.percentile = 95.0
+p95.limit = 16667.0
+budget.add_rule(p95)
+var hitches := PerformanceBudgetRule.new()
+hitches.statistic = PerformanceBudgetRule.STATISTIC_HITCH_COUNT
+hitches.limit = 0
+budget.add_rule(hitches)
+ResourceSaver.save(budget, "res://perf/budget.tres")
+```
+
+**C#**
+```csharp
+var budget = new PerformanceBudget();
+budget.AddRule(new PerformanceBudgetRule { Column = "frame_time", Statistic = PerformanceBudgetRule.StatisticEnum.Percentile, Percentile = 95.0, Limit = 16667.0 });
+budget.AddRule(new PerformanceBudgetRule { Statistic = PerformanceBudgetRule.StatisticEnum.HitchCount, Limit = 0 });
+ResourceSaver.Save(budget, "res://perf/budget.tres");
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<PerformanceBudget> budget;
+budget.instantiate();
+Ref<PerformanceBudgetRule> p95;
+p95.instantiate();
+p95->set_column("frame_time");
+p95->set_statistic(PerformanceBudgetRule::STATISTIC_PERCENTILE);
+p95->set_percentile(95.0);
+p95->set_limit(16667.0);
+budget->add_rule(p95);
+Ref<PerformanceBudgetRule> hitches;
+hitches.instantiate();
+hitches->set_statistic(PerformanceBudgetRule::STATISTIC_HITCH_COUNT);
+hitches->set_limit(0);
+budget->add_rule(hitches);
+ResourceSaver::get_singleton()->save(budget, "res://perf/budget.tres");
+```
+
+`res://perf/budget.tres`; the first rule has only default values (`frame_time`, 95th percentile, 16667 µs), so it stores no properties:
+
+```ini
+[gd_resource type="PerformanceBudget" format=3]
+
+[sub_resource type="PerformanceBudgetRule" id="PerformanceBudgetRule_yo2qr"]
+
+[sub_resource type="PerformanceBudgetRule" id="PerformanceBudgetRule_2bm2s"]
+statistic = 4
+limit = 0.0
+
+[resource]
+rules = Array[PerformanceBudgetRule]([SubResource("PerformanceBudgetRule_yo2qr"), SubResource("PerformanceBudgetRule_2bm2s")])
+```
+
+## Check a performance budget in CI
+
+At the end of a test scene, check the budget and quit with its exit code (`0` passed, `1` failed).
+
+**GDScript**
+```gdscript
+PerformanceRecorder.stop()
+var result := PerformanceRecorder.check_budget(load("res://perf/budget.tres"))
+print(result.to_text())
+get_tree().quit(result.get_exit_code())
+```
+
+**C#**
+```csharp
+PerformanceRecorder.Stop();
+PerformanceBudgetResult result = PerformanceRecorder.CheckBudget(GD.Load<PerformanceBudget>("res://perf/budget.tres"));
+GD.Print(result.ToText());
+GetTree().Quit(result.GetExitCode());
+```
+
+**C++ (GDExtension)**
+```cpp
+PerformanceRecorder *recorder = PerformanceRecorder::get_singleton();
+recorder->stop();
+Ref<PerformanceBudgetResult> result = recorder->check_budget(ResourceLoader::get_singleton()->load("res://perf/budget.tres"));
+UtilityFunctions::print(result->to_text());
+get_tree()->quit(result->get_exit_code());
+```
+
+Output of the run above with this budget:
+
+```text
+Performance budget failed (1 of 2 rules):
+- hitch count = 1.0 exceeds the limit 0.0.
+```
+
+Without code, `--performance-budget` checks the budget when the engine quits and sets the exit code to `1` on failure:
+
+```sh
+godot --headless --path . --fixed-fps 60 --quit-after 600 --record-performance user://perf/run.csv --performance-budget res://perf/budget.tres
+```
+
+A rule on a column that was not recorded fails, so a typo doesn't pass silently.
+
+## Record .NET garbage collection
+
+In .NET builds, the metric source `dotnet` adds garbage collector, allocation, thread pool and JIT values. Add it to the profile's `metric_sources`; the columns are listed in [PerformanceRecorder](Class-PerformanceRecorder#net-runtime-metrics).
+
+**GDScript**
+```gdscript
+if PerformanceRecorder.has_metric_source(&"dotnet"):
+	var profile := PerformanceRecordingProfile.new()
+	profile.metric_sources = PackedStringArray(["dotnet"])
+	PerformanceRecorder.start(profile)
+```
+
+**C#**
+```csharp
+var profile = new PerformanceRecordingProfile { MetricSources = ["dotnet"] };
+PerformanceRecorder.Start(profile);
+```
+
+**C++ (GDExtension)**
+```cpp
+PerformanceRecorder *recorder = PerformanceRecorder::get_singleton();
+if (recorder->has_metric_source("dotnet")) {
+	Ref<PerformanceRecordingProfile> profile;
+	profile.instantiate();
+	profile->set_metric_sources(PackedStringArray({ "dotnet" }));
+	recorder->start(profile);
+}
+```
+
+Compare `dotnet/gc_collections_delta` with `frame_time` to find spikes caused by a collection. The same values appear as custom monitors `dotnet/<name>` in **Debugger > Monitors**. Sampling them doesn't allocate.
+
+## Keep the rows on mobile and download them on the Web
+
+Android and iOS can close a paused app without a clean shutdown, so flush when the app is paused. On the Web, offer the file as a download.
+
+**GDScript**
+```gdscript
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		PerformanceRecorder.flush()
+
+func download_recording() -> void: # Web
+	var path := PerformanceRecorder.get_output_path()
+	PerformanceRecorder.stop()
+	JavaScriptBridge.download_buffer(FileAccess.get_file_as_bytes(path), path.get_file(), "text/csv")
+```
+
+**C#**
+```csharp
+public override void _Notification(int what)
+{
+    if (what == NotificationApplicationPaused || what == NotificationApplicationFocusOut)
+    {
+        PerformanceRecorder.Flush();
+    }
+}
+
+private void DownloadRecording()
+{
+    string path = PerformanceRecorder.GetOutputPath();
+    PerformanceRecorder.Stop();
+    JavaScriptBridge.DownloadBuffer(FileAccess.GetFileAsBytes(path), path.GetFile(), "text/csv");
 }
 ```
 
 **C++ (GDExtension)**
 ```cpp
-#include <godot_cpp/classes/performance.hpp>
-#include <godot_cpp/classes/performance_recorder.hpp>
-#include <godot_cpp/classes/performance_recording_profile.hpp>
-#include <godot_cpp/variant/utility_functions.hpp>
-
-using namespace godot;
-
-void Game::_ready() {
-	PerformanceRecorder *recorder = PerformanceRecorder::get_singleton();
-	if (!recorder->has_metric_source("dotnet")) {
-		return;
+void Game::_notification(int p_what) {
+	if (p_what == NOTIFICATION_APPLICATION_PAUSED || p_what == NOTIFICATION_APPLICATION_FOCUS_OUT) {
+		PerformanceRecorder::get_singleton()->flush();
 	}
-	Ref<PerformanceRecordingProfile> profile;
-	profile.instantiate();
-	PackedStringArray sources;
-	sources.push_back("dotnet");
-	profile->set_metric_sources(sources);
-	recorder->start(profile);
-	UtilityFunctions::print(Performance::get_singleton()->get_custom_monitor("dotnet/gc_heap_size_bytes"));
 }
 ```
 
-A CSV file with the source looks like this:
-
-```csv
-frame,...,dotnet/gc_allocated_bytes,...,dotnet/gc_collections_gen0,...,dotnet/gc_allocated_bytes_delta,dotnet/gc_collections_delta,dotnet/gc_pause_delta_ms
-1203,...,48211456,...,12,...,,,
-1204,...,48236032,...,12,...,24576,0,0
-```
-
-**Cost.** One row is a single call from C++ into .NET that writes all 15 values into a buffer owned by the engine; the deltas are computed in C++. `GC.GetGCMemoryInfo()` allocates, so it is only called again after a collection (its values only change then); in steady state sampling does **not allocate** and does not disturb the values it measures. The `Performance` monitors share one cached sample per frame, so the Monitors tab costs one call into .NET per update instead of one per monitor. `System.Diagnostics.Process` is not used; process memory comes from `OS.get_process_memory_usage()` (column `process_memory`).
-
-**Platforms.**
-
-| Platform | `dotnet` source | Notes |
-|---|---|---|
-| Windows, Linux, macOS | yes | all values |
-| Android | yes | Mono runtime: the last-collection values and the pause time can be `0` |
-| iOS | yes | NativeAOT: `jit_compiled_methods` is `0` |
-| Web | no | .NET is not supported on Web; the source and the monitors do not exist |
-
-The default profile does not include `dotnet`; the source is also absent in builds without .NET. `PerformanceRecorder.has_metric_source(&"dotnet")` tells whether it is available.
+On the Web, a flush is spread over several frames (`flush_budget_usec`, 2 ms per frame by default), and each part is saved to IndexedDB.
 
 ## Add a metric source in a C++ module
 
-Engine modules can add their own columns through the C++ interface `PerformanceRecorder::MetricSource`. A profile selects a source by name in `metric_sources`; its columns are named `<source>/<value>`. This is not exposed to scripts or GDExtension: push metrics with `set_metric()` instead.
+An engine module can add columns named `<source>/<value>` through the C++ interface `PerformanceRecorder::MetricSource`. Scripts and GDExtension push values with `set_metric()` instead.
 
 ```cpp
 struct MyModuleMetrics : public PerformanceRecorder::MetricSource {
@@ -357,7 +561,7 @@ struct MyModuleMetrics : public PerformanceRecorder::MetricSource {
 		r_names.push_back("queue_length");
 		r_names.push_back("cache_hits");
 	}
-	void sample(double *r_values) override { // Main thread, once per row, no allocation.
+	void sample(double *r_values) override { // main thread, once per row, no allocation
 		r_values[0] = queue.size();
 		r_values[1] = cache_hits;
 	}
@@ -369,26 +573,23 @@ PerformanceRecorder::get_singleton()->register_metric_source("my_module", &metri
 PerformanceRecorder::get_singleton()->unregister_metric_source("my_module");
 ```
 
-## Cost
+## Platforms
 
-- **Not recording:** one `bool` check per frame.
-- **Recording:** all memory is allocated in `start()` (`columns × buffer_frames × 8` bytes, about 0.5 MB for 16 columns × 3600 frames). Per row there is no allocation and no lock. Process memory is read every 30 frames by default.
-- **Flush:** rows are formatted into a reused buffer and appended with one write per chunk, every `flush_interval_frames` rows.
-- **Measured** (Windows, headless, 20 columns): average 33.6–35.6 µs per row, maximum 565–643 µs on flush frames. The `recorder_time` column shows the cost per row.
+| Platform | Recorder | GPU time | `dotnet` source |
+|---|---|---|---|
+| Windows, Linux, macOS | yes | Forward+ and Mobile; `0` with Compatibility | yes |
+| Android, iOS | yes | Vulkan and Metal; `0` with Compatibility | yes (some values `0`) |
+| Web | yes, single-threaded | `0` | no |
+
+Exit codes matter on desktop and in CI; on mobile and the Web, read the result through the API.
 
 ## Limitations
 
-- The frame in which `stop()` is called is not recorded.
-- At most 256 pushed metrics.
-- `start()`, `stop()`, `flush()` and `get_column()` must be called on the main thread.
-- The columns are fixed at `start()`; metrics registered later need a new `start()`.
-- `gpu_time` lags a few frames behind and uses the root viewport only. `stop()` turns off GPU time measurement on the root viewport, also if a script had turned it on itself.
-- Crashes: up to `flush_interval_frames` rows are lost; the recorder does not write from crash handlers.
-- An existing file at the output path is overwritten; use `{date}` and `{time}` for unique names.
-- .NET runtime metrics: no per-type allocation tracking and no EventPipe tracing; not available on Web.
-- Summary statistics (min, average, percentiles) and budget checks come with [#80](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/80).
-- No editor UI, no binary format, no network streaming. For zone-level analysis use an external profiler build (`profiler=tracy`).
+- When not recording, the cost is one check per frame. Recording costs about 35 µs per row (20 columns, measured headless on Windows); the `recorder_time` column shows it.
+- `start()`, `stop()`, `flush()` and `get_column()` must be called on the main thread. At most 256 pushed metrics.
+- The frame in which `stop()` is called is not recorded; after a crash, up to `flush_interval_frames` rows are lost.
+- An existing file at the output path is overwritten; use `{date}` and `{time}` in the path.
+- `gpu_time` lags a few frames and measures the root viewport only.
+- About 4 KB of memory per column for the histogram.
 
-See also: [Process-Memory](Process-Memory).
-
-Issues: #78, #79
+Issues: #78, #79, #80
