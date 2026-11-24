@@ -78,7 +78,7 @@ The methods of `SeedServer` are thread-safe. A single `RandomNumberGenerator` is
 
 ## Tutorials
 
-- [Guide: 11-feature-seed-server](11-feature-seed-server)
+- [Guide: Seeds](Seeds)
 
 ## Properties
 

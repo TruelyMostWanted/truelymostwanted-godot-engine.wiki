@@ -54,7 +54,7 @@ PackedStringArray kinds = DirAccess::get_file_extensions_at("user://mods/my_mod"
 
 ## Tutorials
 
-- [Guide: 39-feature-dir-access-recursive-paths](39-feature-dir-access-recursive-paths)
+- [Guide: Recursive-Directory-Listing](Recursive-Directory-Listing)
 
 ## Methods
 

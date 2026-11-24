@@ -108,7 +108,7 @@ int64_t id = tts->speak("Halt! Who goes there?", tts->get_persona("guard"));
 
 ## Tutorials
 
-- [Guide: 12-feature-tts-server](12-feature-tts-server)
+- [Guide: Text-to-Speech](Text-to-Speech)
 
 ## Properties
 

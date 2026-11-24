@@ -56,7 +56,7 @@ AudioBusSettingsServer::get_singleton()->add_entry(voice);
 
 ## Tutorials
 
-- [Guide: 16-feature-audio-settings](16-feature-audio-settings)
+- [Guide: Audio-Settings](Audio-Settings)
 
 ## Properties
 

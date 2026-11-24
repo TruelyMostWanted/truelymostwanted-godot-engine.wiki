@@ -147,7 +147,7 @@ mixer->next("music"); // Cross-fades for 2 seconds.
 
 ## Tutorials
 
-- [Guide: 74-feature-audio-mixer-server](74-feature-audio-mixer-server)
+- [Guide: Audio-Mixer](Audio-Mixer)
 
 ## Properties
 

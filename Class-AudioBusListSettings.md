@@ -53,7 +53,7 @@ for (int i = 0; i < buses.size(); i++) {
 
 ## Tutorials
 
-- [Guide: 16-feature-audio-settings](16-feature-audio-settings)
+- [Guide: Audio-Settings](Audio-Settings)
 
 ## Properties
 

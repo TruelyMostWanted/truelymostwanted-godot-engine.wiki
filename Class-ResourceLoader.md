@@ -31,7 +31,7 @@ A singleton for loading resource files.
 
 ## Description
 
-`ResourceLoader` loads resource files and keeps loaded resources in a cache. This engine adds `get_cached_paths()`, which lists the paths of all cached resources, three filters on the cache (`get_cached_paths_for_type()`, `get_cached_paths_with_extension()`, `get_cached_paths_in_directory()`, see [37-feature-cached-paths-filters](37-feature-cached-paths-filters)), removes the limit of 64 registered format loaders (see [02-refactoring-resource-format-limits](02-refactoring-resource-format-limits)) finds loaders through an index by extension (see [34-feature-loader-extension-index](34-feature-loader-extension-index); script, C#, GDExtension and binary loaders are indexed too and `refresh_format_index()` reads changed lists again, see [53-feature-loader-index-scripts](53-feature-loader-index-scripts)), registers simple formats with one call (`register_extension()`, `unregister_extension()`, `is_extension_registered()`, see [35-feature-simple-resource-format](35-feature-simple-resource-format)) and loads the files of a `FilesManifest` (`get_manifest_paths()`, `load_manifest()`, `load_threaded_request_manifest()`, see [07-feature-files-manifest](07-feature-files-manifest)). It is available as `ResourceLoader` in GDScript, as the static class `ResourceLoader` in C# (instance type `ResourceLoaderInstance`) and through `ResourceLoader::get_singleton()` in GDExtension.
+`ResourceLoader` loads resource files and keeps loaded resources in a cache. This engine adds `get_cached_paths()`, which lists the paths of all cached resources, three filters on the cache (`get_cached_paths_for_type()`, `get_cached_paths_with_extension()`, `get_cached_paths_in_directory()`, see [Cached-Resource-Paths](Cached-Resource-Paths)), removes the limit of 64 registered format loaders (see [Resource-Format-Limits](Resource-Format-Limits)) finds loaders through an index by extension (see [Loader-Index](Loader-Index); script, C#, GDExtension and binary loaders are indexed too and `refresh_format_index()` reads changed lists again, see [Loader-Index](Loader-Index)), registers simple formats with one call (`register_extension()`, `unregister_extension()`, `is_extension_registered()`, see [Simple-Resource-Formats](Simple-Resource-Formats)) and loads the files of a `FilesManifest` (`get_manifest_paths()`, `load_manifest()`, `load_threaded_request_manifest()`, see [File-Manifests](File-Manifests)). It is available as `ResourceLoader` in GDScript, as the static class `ResourceLoader` in C# (instance type `ResourceLoaderInstance`) and through `ResourceLoader::get_singleton()` in GDExtension.
 
 **GDScript**
 ```gdscript
@@ -50,13 +50,11 @@ PackedStringArray paths = ResourceLoader::get_singleton()->get_cached_paths();
 
 ## Tutorials
 
-- [Guide: 01-feature-resource-paths-retrieval](01-feature-resource-paths-retrieval)
-- [Guide: 02-refactoring-resource-format-limits](02-refactoring-resource-format-limits)
-- [Guide: 07-feature-files-manifest](07-feature-files-manifest)
-- [Guide: 34-feature-loader-extension-index](34-feature-loader-extension-index)
-- [Guide: 53-feature-loader-index-scripts](53-feature-loader-index-scripts)
-- [Guide: 37-feature-cached-paths-filters](37-feature-cached-paths-filters)
-- [Guide: 35-feature-simple-resource-format](35-feature-simple-resource-format)
+- [Guide: Cached-Resource-Paths](Cached-Resource-Paths)
+- [Guide: Resource-Format-Limits](Resource-Format-Limits)
+- [Guide: File-Manifests](File-Manifests)
+- [Guide: Loader-Index](Loader-Index)
+- [Guide: Simple-Resource-Formats](Simple-Resource-Formats)
 
 ## Methods
 
@@ -399,7 +397,7 @@ ResourceLoader::get_singleton()->unregister_extension("quiz");
 
 Registers a new `ResourceFormatLoader`. There is no upper bound on the number of loaders (upstream Godot allows 64). With `at_front = true` the loader is asked before all loaders registered earlier; otherwise the first matching loader wins.
 
-**Note:** Thread-safe. A load that is already running keeps using the list of loaders it started with. See [02-refactoring-resource-format-limits](02-refactoring-resource-format-limits).
+**Note:** Thread-safe. A load that is already running keeps using the list of loaders it started with. See [Resource-Format-Limits](Resource-Format-Limits).
 
 ### remove_resource_format_loader
 
@@ -439,7 +437,7 @@ my_loader->extensions.push_back("mydata");
 ResourceLoader::get_singleton()->refresh_format_index();
 ```
 
-**Note:** Thread-safe. The lists are read without holding a lock, so script code in `_get_recognized_extensions()` may call `ResourceLoader`. See [53-feature-loader-index-scripts](53-feature-loader-index-scripts).
+**Note:** Thread-safe. The lists are read without holding a lock, so script code in `_get_recognized_extensions()` may call `ResourceLoader`. See [Loader-Index](Loader-Index).
 
 ### get_resource_type
 

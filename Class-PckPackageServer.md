@@ -76,7 +76,7 @@ server->unmount("user://mods/level_pack.pck");
 
 ## Tutorials
 
-- [Guide: 10-feature-pck-package-server](10-feature-pck-package-server)
+- [Guide: PCK-Packages](PCK-Packages)
 
 ## Methods
 

@@ -90,8 +90,7 @@ Ref<Resource> copy = serializer->deserialize(text, "xml");
 
 ## Tutorials
 
-- [Guide: 05-feature-resource-text-formats](05-feature-resource-text-formats)
-- [Guide: 68-feature-xml-and-unified-serializer](68-feature-xml-and-unified-serializer)
+- [Guide: Text-Serialization](Text-Serialization)
 
 ## Methods
 

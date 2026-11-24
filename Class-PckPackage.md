@@ -69,7 +69,7 @@ if (package.is_valid()) {
 
 ## Tutorials
 
-- [Guide: 10-feature-pck-package-server](10-feature-pck-package-server)
+- [Guide: PCK-Packages](PCK-Packages)
 
 ## Properties
 

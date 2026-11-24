@@ -116,7 +116,7 @@ voices->set_entry_value(voices->find_entry("guard"), "pitch", 0.8);
 
 ## Tutorials
 
-- [Guide: 15-feature-settings-server](15-feature-settings-server)
+- [Guide: Settings-Servers](Settings-Servers)
 
 ## Properties
 

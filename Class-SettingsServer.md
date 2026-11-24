@@ -223,7 +223,7 @@ A settings server is not a Node. All methods must be called from the main thread
 
 ## Tutorials
 
-- [Guide: 15-feature-settings-server](15-feature-settings-server)
+- [Guide: Settings-Servers](Settings-Servers)
 
 ## Properties
 

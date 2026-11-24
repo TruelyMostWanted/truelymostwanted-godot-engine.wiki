@@ -66,7 +66,7 @@ UtilityFunctions::print(textures.size(), " textures loaded");
 
 ## Tutorials
 
-- [Guide: 07-feature-files-manifest](07-feature-files-manifest)
+- [Guide: File-Manifests](File-Manifests)
 
 ## Properties
 

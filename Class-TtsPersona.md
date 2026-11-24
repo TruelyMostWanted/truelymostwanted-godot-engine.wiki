@@ -70,7 +70,7 @@ TtsServer::get_singleton()->speak("Once upon a time...", narrator);
 
 ## Tutorials
 
-- [Guide: 12-feature-tts-server](12-feature-tts-server)
+- [Guide: Text-to-Speech](Text-to-Speech)
 
 ## Properties
 

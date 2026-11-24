@@ -84,7 +84,7 @@ if (!info->is_valid()) {
 
 ## Tutorials
 
-- [Guide: 03-feature-path-prefix-server](03-feature-path-prefix-server)
+- [Guide: Path-Prefixes](Path-Prefixes)
 
 ## Methods
 

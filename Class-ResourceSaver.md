@@ -22,7 +22,7 @@ A singleton for saving resource files.
 
 ## Description
 
-`ResourceSaver` saves resources with the registered `ResourceFormatSaver`s. In this engine there is no limit on the number of registered savers (upstream Godot allows 64). The order stays the same: a saver added with `at_front = true` is asked first, otherwise the first matching saver wins. Savers can be added and removed while other threads save resources. Simple formats can be registered with one call (`register_extension()`, `unregister_extension()`, `is_extension_registered()`, see [35-feature-simple-resource-format](35-feature-simple-resource-format)). It is available as `ResourceSaver` in GDScript, as the static class `ResourceSaver` in C# (instance type `ResourceSaverInstance`) and through `ResourceSaver::get_singleton()` in GDExtension.
+`ResourceSaver` saves resources with the registered `ResourceFormatSaver`s. In this engine there is no limit on the number of registered savers (upstream Godot allows 64). The order stays the same: a saver added with `at_front = true` is asked first, otherwise the first matching saver wins. Savers can be added and removed while other threads save resources. Simple formats can be registered with one call (`register_extension()`, `unregister_extension()`, `is_extension_registered()`, see [Simple-Resource-Formats](Simple-Resource-Formats)). It is available as `ResourceSaver` in GDScript, as the static class `ResourceSaver` in C# (instance type `ResourceSaverInstance`) and through `ResourceSaver::get_singleton()` in GDExtension.
 
 **GDScript**
 ```gdscript
@@ -43,8 +43,8 @@ ResourceSaver::get_singleton()->add_resource_format_saver(saver);
 
 ## Tutorials
 
-- [Guide: 02-refactoring-resource-format-limits](02-refactoring-resource-format-limits)
-- [Guide: 35-feature-simple-resource-format](35-feature-simple-resource-format)
+- [Guide: Resource-Format-Limits](Resource-Format-Limits)
+- [Guide: Simple-Resource-Formats](Simple-Resource-Formats)
 
 ## Methods
 

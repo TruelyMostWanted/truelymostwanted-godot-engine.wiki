@@ -82,7 +82,7 @@ FilesManifestServer.SaveManifest("mods", "user://mods.tres");
 
 ## Tutorials
 
-- [Guide: 08-feature-files-manifest-server](08-feature-files-manifest-server)
+- [Guide: File-Manifests](File-Manifests)
 
 ## Properties
 

@@ -73,7 +73,7 @@ if (toml->parse("[window]\nwidth = 1280\n") == OK) {
 
 ## Tutorials
 
-- [Guide: 36-feature-toml-module](36-feature-toml-module)
+- [Guide: TOML](TOML)
 - [TOML 1.0 specification](https://toml.io/en/v1.0.0)
 
 ## Methods

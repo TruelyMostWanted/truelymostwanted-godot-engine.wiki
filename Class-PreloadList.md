@@ -50,7 +50,7 @@ ResourceSaver::get_singleton()->save(list, "res://preload/items.tres");
 
 ## Tutorials
 
-- [Guide: 09-feature-resource-database](09-feature-resource-database)
+- [Guide: Resource-Database](Resource-Database)
 
 ## Properties
 

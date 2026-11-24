@@ -71,7 +71,7 @@ AudioMixerServer::get_singleton()->load_layout(layout);
 
 ## Tutorials
 
-- [Guide: 74-feature-audio-mixer-server](74-feature-audio-mixer-server)
+- [Guide: Audio-Mixer](Audio-Mixer)
 
 ## Properties
 

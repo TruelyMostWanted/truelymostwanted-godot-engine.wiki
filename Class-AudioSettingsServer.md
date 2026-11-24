@@ -81,8 +81,8 @@ UtilityFunctions::print(audio->get_output_device()); // "Default" if the device 
 
 ## Tutorials
 
-- [Guide: 16-feature-audio-settings](16-feature-audio-settings)
-- [Guide: 15-feature-settings-server](15-feature-settings-server)
+- [Guide: Audio-Settings](Audio-Settings)
+- [Guide: Settings-Servers](Settings-Servers)
 
 ## Properties
 

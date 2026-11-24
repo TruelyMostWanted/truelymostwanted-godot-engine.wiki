@@ -47,7 +47,7 @@ A sprite sheet with named regions of any size.
 
 A `TextureAtlas` references exactly one `Texture2D` (the sprite sheet, see [texture](#texture)) and maps sprite names to rectangles in pixels of that texture (see [regions](#regions)). The regions may have any size. Each region is available by name as an `AtlasTexture` through [get_texture](#get_texture); these textures always reference the atlas texture and are updated when the atlas changes.
 
-Besides `.tres`, an atlas is read from and written to three fixed text layouts (JSON, CSV, INI) and can import TexturePacker JSON files (Hash and Array). The layouts are described in the guide [50-feature-texture-atlas](50-feature-texture-atlas#reading-and-writing-json-csv-and-ini). Loading is all-or-nothing: on an error, the atlas is not changed and the error message names the sprite.
+Besides `.tres`, an atlas is read from and written to three fixed text layouts (JSON, CSV, INI) and can import TexturePacker JSON files (Hash and Array). The layouts are described in the guide [Texture-Atlas](Texture-Atlas#json-csv-and-ini). Loading is all-or-nothing: on an error, the atlas is not changed and the error message names the sprite.
 
 Like other resources, a `TextureAtlas` is not thread-safe. Use it from one thread at a time.
 
@@ -74,7 +74,7 @@ Ref<SpriteFrames> frames = atlas->create_sprite_frames("walk_");
 
 ## Tutorials
 
-- [Guide: 50-feature-texture-atlas](50-feature-texture-atlas)
+- [Guide: Texture-Atlas](Texture-Atlas)
 
 ## Properties
 

@@ -102,7 +102,7 @@ The methods return `OK` on success, or an error (and print it) if a call does no
 
 ## Tutorials
 
-- [Guide: 05-feature-resource-text-formats](05-feature-resource-text-formats)
+- [Guide: Text-Serialization](Text-Serialization)
 
 ## Properties
 

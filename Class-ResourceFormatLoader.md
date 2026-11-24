@@ -21,13 +21,12 @@ Loads a specific resource type from a file.
 
 ## Description
 
-`ResourceLoader` finds loaders through an index by extension (see [34-feature-loader-extension-index](34-feature-loader-extension-index)). A loader is only asked for paths with one of the extensions from `_get_recognized_extensions()`. This includes loaders in GDScript, C# and GDExtension (see [53-feature-loader-index-scripts](53-feature-loader-index-scripts)): their list is read when they are added, and `ResourceLoader.refresh_format_index()` reads it again. A loader that implements `_recognize_path()` is asked for every path, as in upstream Godot. There are no limits on the number of loaders (see [02-refactoring-resource-format-limits](02-refactoring-resource-format-limits)).
+`ResourceLoader` finds loaders through an index by extension (see [Loader-Index](Loader-Index)). A loader is only asked for paths with one of the extensions from `_get_recognized_extensions()`. This includes loaders in GDScript, C# and GDExtension (see [Loader-Index](Loader-Index)): their list is read when they are added, and `ResourceLoader.refresh_format_index()` reads it again. A loader that implements `_recognize_path()` is asked for every path, as in upstream Godot. There are no limits on the number of loaders (see [Resource-Format-Limits](Resource-Format-Limits)).
 
 ## Tutorials
 
-- [Guide: 34-feature-loader-extension-index](34-feature-loader-extension-index)
-- [Guide: 53-feature-loader-index-scripts](53-feature-loader-index-scripts)
-- [Guide: 02-refactoring-resource-format-limits](02-refactoring-resource-format-limits)
+- [Guide: Loader-Index](Loader-Index)
+- [Guide: Resource-Format-Limits](Resource-Format-Limits)
 
 ## Methods
 

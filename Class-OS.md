@@ -58,7 +58,7 @@ UtilityFunctions::print("Peak: ", String::humanize_size(int64_t(info["peak"])));
 
 ## Tutorials
 
-- [Guide: 77-feature-os-process-memory](77-feature-os-process-memory)
+- [Guide: Process-Memory](Process-Memory)
 
 ## Methods
 

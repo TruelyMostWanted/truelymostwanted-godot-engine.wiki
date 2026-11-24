@@ -45,7 +45,7 @@ UtilityFunctions::print("Output: ", applied->get_output_device(), ", input: ", a
 
 ## Tutorials
 
-- [Guide: 16-feature-audio-settings](16-feature-audio-settings)
+- [Guide: Audio-Settings](Audio-Settings)
 
 ## Properties
 

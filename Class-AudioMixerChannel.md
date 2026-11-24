@@ -87,7 +87,7 @@ AudioMixerServer::get_singleton()->add_channel(ambience);
 
 ## Tutorials
 
-- [Guide: 74-feature-audio-mixer-server](74-feature-audio-mixer-server)
+- [Guide: Audio-Mixer](Audio-Mixer)
 
 ## Properties
 

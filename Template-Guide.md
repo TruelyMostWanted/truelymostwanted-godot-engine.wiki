@@ -1,38 +1,22 @@
-> Template for a feature guide. Copy it to a page named like the feature branch, e.g. `03-feature-path-prefix-server` (issue number first, at least two digits).
-> The structure follows the guides of the Godot docs, e.g.
-> [Custom resource format loaders](https://docs.godotengine.org/en/4.4/contributing/development/core_and_modules/custom_resource_format_loaders.html).
-> Every step shows GDScript, C# and C++ (GDExtension). Remove this note.
+> Template for a feature guide. Name the page after the topic, e.g. `Path-Prefixes` (not after the branch), and add it to the topic table in `Home` and to `_Sidebar`.
+> Keep it short and direct: purpose, quick start, reference table, platforms, limitations. Every example shows GDScript, C# and C++ (GDExtension). Remove this note.
 
 # Feature title
+
+Purpose of the feature in 2-3 sentences: what it does and which problem it solves.
 
 <!-- toc -->
 **Contents**
 
-1\. [Introduction](#introduction)<br>
-2\. [References](#references)<br>
-3\. [What is not covered](#what-is-not-covered)<br>
-4\. [Step title (e.g. "Registering a prefix")](#step-title-eg-registering-a-prefix)<br>
-5\. [Next step title](#next-step-title)<br>
-6\. [Limitations](#limitations)
+1\. [Quick start](#quick-start)<br>
+2\. [Reference](#reference)<br>
+3\. [Platforms](#platforms)<br>
+4\. [Limitations](#limitations)
 <!-- /toc -->
 
-## Introduction
+## Quick start
 
-What the feature does and which problem it solves. Two or three short paragraphs.
-
-## References
-
-- [Class-ClassName](Class-ClassName)
-- Issue: [#N](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/N)
-- Checks: [`nn-feature-name/`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/nn-feature-name) in godot-custom-build-project
-
-## What is not covered
-
-What the feature deliberately does not do (from "Out of scope" of the issue).
-
-## Step title (e.g. "Registering a prefix")
-
-What happens in this step and why.
+Minimal working example.
 
 **GDScript**
 ```gdscript
@@ -46,19 +30,23 @@ What happens in this step and why.
 ```cpp
 ```
 
-## Next step title
+## Reference
 
-…
+| Method | Purpose |
+|---|---|
+| `method()` | What it does. |
 
-## Limitations
+## Platforms
 
 | Platform | Works | Notes |
 |---|---|---|
-| Windows | ✔ | |
-| Linux | ✔ | |
-| macOS | ✔ | |
-| Android | ✔ | |
-| iOS | ✔ | |
+| Windows, Linux, macOS | ✔ | |
+| Android, iOS | ✔ | |
 | Web | ✔ / ✘ | single-threaded export, `user://` in IndexedDB, … |
 
-Other limits and known issues.
+## Limitations
+
+- What the feature deliberately does not do, and known limits.
+
+Classes: [ClassName](Class-ClassName).
+Issue: #N
