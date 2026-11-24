@@ -38,7 +38,6 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 | Fast loader lookup through an index by extension | [Loader Index](Loader-Index) | [`ResourceLoader`](Class-ResourceLoader), [`ResourceFormatLoader`](Class-ResourceFormatLoader) | done |
 | Register a file format with one call | [Simple Resource Formats](Simple-Resource-Formats) | [`ResourceLoader`](Class-ResourceLoader), [`ResourceSaver`](Class-ResourceSaver) | done |
 | Load and save results with error code and message; C# `TryLoad<T>` | [Load Results](Load-Results) | [`ResourceLoadResult`](Class-ResourceLoadResult), [`ResourceSaveResult`](Class-ResourceSaveResult), [`ResourceLoader`](Class-ResourceLoader), [`ResourceSaver`](Class-ResourceSaver) | done |
-
 | Load and save image files at runtime; encoder options | [Image Files](Image-Files) | [`ImageSaveOptions`](Class-ImageSaveOptions), [`ResourceLoader`](Class-ResourceLoader), [`ResourceSaver`](Class-ResourceSaver) | done |
 | Load WAV, Ogg Vorbis and MP3 files at runtime; save WAV | [Audio Files](Audio-Files) | [`AudioStreamWAV`](Class-AudioStreamWAV), [`AudioStreamOggVorbis`](Class-AudioStreamOggVorbis), [`AudioStreamMP3`](Class-AudioStreamMP3) | done |
 | Load Ogg Theora videos (`.ogv`) at runtime | [Video Files](Video-Files) | [`ResourceLoader`](Class-ResourceLoader) | done |

@@ -321,7 +321,7 @@ Registers a simple resource format with one call: files whose name ends with `ex
 
 Registering an extension again replaces the previous `Callable`. Returns `OK`, or `ERR_INVALID_PARAMETER` if the extension, the callable or the type is not valid. The format behaves like any other `ResourceFormatLoader`: loaded resources are cached as with `load()`, and `load_threaded_request()` works as well. No `.uid` files are used for these files.
 
-**Why `load` returns a `Variant`:** for the same reason as `ResourceFormatLoader._load()`: script functions have no out parameters, and the binding layer cannot return a C++ struct, so "a `Resource` or an `Error` code" is a `Variant`. Callers that need the code and the message use `load_result()` (see [Load-Results](Load-Results#return-an-error-from-your-own-loader)).
+**Why `load` returns a `Variant`:** for the same reason as `ResourceFormatLoader._load()`: script functions have no out parameters, and the binding layer cannot return a C++ struct, so "a `Resource` or an `Error` code" is a `Variant`. Callers that need the code and the message use `load_result()` (see [Load-Results](Load-Results#give-callers-a-message-from-your-own-loader)).
 
 **GDScript**
 ```gdscript

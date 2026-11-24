@@ -1,56 +1,54 @@
 # Load results
 
-`ResourceLoader.load()` returns `null` when a load fails, and `ResourceSaver.save()` returns an `Error` without the message. This engine adds `ResourceLoader.load_result()`, `ResourceLoader.load_threaded_get_result()` and `ResourceSaver.save_result()`. They return a small result object with `ok`, `error`, `error_message` and `path` (and `resource` for loads). `error_message` is what the loader or saver printed during the call, also on worker threads. C# also gets `TryLoad<T>()` and `TrySave()`. `load()`, `save()` and `ResourceFormatLoader._load()` are unchanged.
-
-Full API: [ResourceLoader](Class-ResourceLoader), [ResourceSaver](Class-ResourceSaver), [ResourceFormatLoader](Class-ResourceFormatLoader), [ResourceLoadResult](Class-ResourceLoadResult), [ResourceSaveResult](Class-ResourceSaveResult).
+When a file fails to load, `load()` returns `null` and the reason only appears in the log. This engine adds calls that return a small result object with the error code and the message, so a game can tell the player why a save game didn't load, or fall back to a new game when the file is simply missing.
 
 <!-- toc -->
 **Contents**
 
-1\. [Show why a file did not load](#show-why-a-file-did-not-load)<br>
-2\. [Read the error code and message](#read-the-error-code-and-message)<br>
-3\. [Return an error from your own loader](#return-an-error-from-your-own-loader)<br>
-4\. [Platforms](#platforms)<br>
-5\. [Limitations](#limitations)
+1\. [How it works](#how-it-works)<br>
+2\. [Tell the player why a save game didn't load](#tell-the-player-why-a-save-game-didnt-load)<br>
+3\. [Check that a file was saved](#check-that-a-file-was-saved)<br>
+4\. [Get the error of a background load](#get-the-error-of-a-background-load)<br>
+5\. [Give callers a message from your own loader](#give-callers-a-message-from-your-own-loader)<br>
+6\. [Platforms](#platforms)<br>
+7\. [Limitations](#limitations)
 <!-- /toc -->
 
-## Show why a file did not load
+## How it works
+
+`ResourceLoader.load_result()` loads like `load()` and returns a `ResourceLoadResult` with `ok`, `resource`, `error`, `error_message` and `path`. `ResourceSaver.save_result()` does the same for saving. `error_message` collects what the loader or saver printed during this call, also on worker threads, at most 16 lines; when nothing was printed, it names the error code and the path. A missing file always gives `ERR_FILE_NOT_FOUND`, and a resource of the wrong type gives `ERR_INVALID_DATA`. `load()` and `save()` don't change. C# also gets `TryLoad<T>()` and `TrySave()`.
+
+Full API: [ResourceLoadResult](Class-ResourceLoadResult), [ResourceSaveResult](Class-ResourceSaveResult), [ResourceLoader](Class-ResourceLoader), [ResourceSaver](Class-ResourceSaver).
+
+## Tell the player why a save game didn't load
 
 **GDScript**
 ```gdscript
 var result := ResourceLoader.load_result("user://saves/slot_1.tres", "SaveGame")
 if result.ok:
-    apply_save(result.resource)
+	apply_save(result.resource)
 elif result.error == ERR_FILE_NOT_FOUND:
-    start_new_game()
+	start_new_game()
 else:
-    push_error("Save game is broken: %s" % result.error_message)
-
-var saved := ResourceSaver.save_result(settings, "user://settings.tres")
-if not saved.ok:
-    push_error(saved.error_message)
+	$ErrorDialog.dialog_text = "The save game is broken:\n" + result.error_message
+	$ErrorDialog.popup_centered()
 ```
 
 **C#**
 ```csharp
-if (ResourceLoader.TryLoad<Texture2D>("res://icon.svg", out Texture2D? icon, out Error error))
+if (ResourceLoader.TryLoad<SaveGame>("user://saves/slot_1.tres", out SaveGame? save, out Error error))
 {
-    GD.Print(icon.GetSize());
+    ApplySave(save);
+}
+else if (error == Error.FileNotFound)
+{
+    StartNewGame();
 }
 else
 {
-    GD.PushError($"No icon: {error}");
-}
-
-ResourceLoadResult result = ResourceLoader.LoadResult("user://saves/slot_1.tres", "SaveGame");
-if (!result.Ok)
-{
-    GD.PushError(result.ErrorMessage);
-}
-
-if (!ResourceSaver.TrySave(settings, "user://settings.tres", out Error saveError))
-{
-    GD.PushError($"Settings not saved: {saveError}");
+    ResourceLoadResult result = ResourceLoader.LoadResult("user://saves/slot_1.tres", "SaveGame");
+    GetNode<AcceptDialog>("ErrorDialog").DialogText = "The save game is broken:\n" + result.ErrorMessage;
+    GetNode<AcceptDialog>("ErrorDialog").PopupCentered();
 }
 ```
 
@@ -59,57 +57,161 @@ if (!ResourceSaver.TrySave(settings, "user://settings.tres", out Error saveError
 Ref<ResourceLoadResult> result = ResourceLoader::get_singleton()->load_result("user://saves/slot_1.tres", "SaveGame");
 if (result->is_ok()) {
 	apply_save(result->get_resource());
+} else if (result->get_error() == ERR_FILE_NOT_FOUND) {
+	start_new_game();
 } else {
-	UtilityFunctions::push_error("Save game is broken: ", result->get_error_message());
+	error_dialog->set_text("The save game is broken:\n" + result->get_error_message());
+	error_dialog->popup_centered();
 }
 ```
 
-Threaded loads: call `load_threaded_request()`, wait until `load_threaded_get_status()` is no longer `THREAD_LOAD_IN_PROGRESS`, then call `load_threaded_get_result(path)` instead of `load_threaded_get(path)`. Without a request (or after the result was collected), `error` is `ERR_INVALID_PARAMETER`.
+`TryLoad<T>()` checks the type after loading; use `LoadResult(path, typeHint)` when a loader needs the hint.
 
-## Read the error code and message
+## Check that a file was saved
 
-`error_message` holds the printed errors one per line, oldest first, at most 16 lines. If nothing was printed, it is the name of the error code and the path.
+**GDScript**
+```gdscript
+var saved := ResourceSaver.save_result(settings, "user://settings.tres")
+if not saved.ok:
+	push_error(saved.error_message)
+```
 
-| `error` of `load_result()` | When |
-|---|---|
-| `ERR_FILE_NOT_FOUND` | There is no file at the path, whatever code the loader returned. |
-| `ERR_INVALID_DATA` | The loaded resource is not a `type_hint` (a native class or a global script class). |
-| any other code | The code of the loader, for example `ERR_FILE_CORRUPT` or `ERR_PARSE_ERROR`. |
+**C#**
+```csharp
+if (!ResourceSaver.TrySave(settings, "user://settings.tres", out Error error))
+{
+    GD.PushError($"Settings not saved: {error}");
+}
+```
 
-## Return an error from your own loader
+**C++ (GDExtension)**
+```cpp
+Ref<ResourceSaveResult> saved = ResourceSaver::get_singleton()->save_result(settings, "user://settings.tres");
+if (!saved->is_ok()) {
+	UtilityFunctions::push_error(saved->get_error_message());
+}
+```
 
-`ResourceFormatLoader._load()` returns a `Variant`: the `Resource` or an `Error` code as `int`. GDScript has no out parameters and no generics, and the binding layer (GDScript, C#, GDExtension) cannot expose a C++ struct, so this is the only form that works in every language. Changing it would break every existing loader and the GDExtension ABI. The result objects solve the problem for callers instead.
+## Get the error of a background load
 
-To give callers a useful message, print the reason with `push_error()` before returning the code:
+Request the load as usual, wait until the status is no longer `THREAD_LOAD_IN_PROGRESS`, then collect the result with `load_threaded_get_result()` instead of `load_threaded_get()`.
+
+**GDScript**
+```gdscript
+const LEVEL := "user://levels/custom.tscn"
+
+func _ready() -> void:
+	ResourceLoader.load_threaded_request(LEVEL)
+
+func _process(_delta: float) -> void:
+	if ResourceLoader.load_threaded_get_status(LEVEL) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		return
+	set_process(false)
+	var result := ResourceLoader.load_threaded_get_result(LEVEL)
+	if result.ok:
+		add_child((result.resource as PackedScene).instantiate())
+	else:
+		$Status.text = result.error_message
+```
+
+**C#**
+```csharp
+private const string Level = "user://levels/custom.tscn";
+
+public override void _Ready() => ResourceLoader.LoadThreadedRequest(Level);
+
+public override void _Process(double delta)
+{
+    if (ResourceLoader.LoadThreadedGetStatus(Level) == ResourceLoader.ThreadLoadStatus.InProgress)
+    {
+        return;
+    }
+    SetProcess(false);
+    ResourceLoadResult result = ResourceLoader.LoadThreadedGetResult(Level);
+    if (result.Ok)
+    {
+        AddChild(((PackedScene)result.Resource).Instantiate());
+    }
+    else
+    {
+        GetNode<Label>("Status").Text = result.ErrorMessage;
+    }
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+void LevelLoader::_process(double p_delta) {
+	ResourceLoader *loader = ResourceLoader::get_singleton();
+	if (loader->load_threaded_get_status(LEVEL) == ResourceLoader::THREAD_LOAD_IN_PROGRESS) {
+		return;
+	}
+	set_process(false);
+	Ref<ResourceLoadResult> result = loader->load_threaded_get_result(LEVEL);
+	if (result->is_ok()) {
+		Ref<PackedScene> scene = result->get_resource();
+		add_child(scene->instantiate());
+	} else {
+		status->set_text(result->get_error_message());
+	}
+}
+```
+
+Without a request, or after the result was collected, `error` is `ERR_INVALID_PARAMETER`.
+
+## Give callers a message from your own loader
+
+`ResourceFormatLoader._load()` still returns the resource or an `Error` code. Print the reason with `push_error()` before returning the code; it ends up in `error_message`.
 
 **GDScript**
 ```gdscript
 func _load(path: String, original_path: String, use_sub_threads: bool, cache_mode: int) -> Variant:
-    var file := FileAccess.open(path, FileAccess.READ)
-    if file == null:
-        return FileAccess.get_open_error()
-    if file.get_length() == 0:
-        push_error("'%s' is empty." % path)
-        return ERR_FILE_CORRUPT
-    var quiz := QuizSet.new()
-    quiz.questions = file.get_as_text().split("\n", false)
-    return quiz
+	var text := FileAccess.get_file_as_string(path)
+	if text.is_empty():
+		push_error("'%s' is empty." % path)
+		return ERR_FILE_CORRUPT
+	var quiz := QuizSet.new()
+	quiz.questions = text.split("\n", false)
+	return quiz
+```
+
+**C#**
+```csharp
+public override Variant _Load(string path, string originalPath, bool useSubThreads, int cacheMode)
+{
+    string text = FileAccess.GetFileAsString(path);
+    if (text.Length == 0)
+    {
+        GD.PushError($"'{path}' is empty.");
+        return (int)Error.FileCorrupt;
+    }
+    return new QuizSet { Questions = text.Split('\n', System.StringSplitOptions.RemoveEmptyEntries) };
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+Variant QuizLoader::_load(const String &p_path, const String &p_original_path, bool p_use_sub_threads, int32_t p_cache_mode) const {
+	String text = FileAccess::get_file_as_string(p_path);
+	if (text.is_empty()) {
+		UtilityFunctions::push_error("'", p_path, "' is empty.");
+		return ERR_FILE_CORRUPT;
+	}
+	Ref<QuizSet> quiz;
+	quiz.instantiate();
+	quiz->set_questions(text.split("\n", false));
+	return quiz;
+}
 ```
 
 ## Platforms
 
-Works on Windows, Linux, macOS, Android, iOS.
-
-- **Web**: No platform-specific code. In the single-threaded export, threaded loads run on the main thread; the message is captured the same way.
+All platforms. In the single-threaded Web export, background loads run on the main thread; the message is collected the same way.
 
 ## Limitations
 
-- Errors are still printed as before; the result only collects them. Warnings are not part of `error_message`.
-- Errors printed on a thread that a loader starts itself are not captured.
-- If two callers load the same path at the same time, both get the message of the one load that ran.
-- `TryLoad<T>()` passes no type hint to loaders; it checks the type afterwards. Use `LoadResult(path, typeHint)` if a loader needs the hint.
-- When nothing fails, the cost is two pointer writes per load and one string copy.
-
-See also: [Simple-Resource-Formats](Simple-Resource-Formats).
+- Errors are still printed; the result only collects them. Warnings are not collected.
+- Errors printed on a thread that a loader starts itself are not collected.
+- When two callers load the same path at the same time, both get the message of the one load that ran.
 
 Issue: #70

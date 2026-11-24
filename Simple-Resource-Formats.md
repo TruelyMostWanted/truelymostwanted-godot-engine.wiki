@@ -1,49 +1,54 @@
 # Simple resource formats
 
-`ResourceLoader.register_extension_loader()` and `ResourceSaver.register_extension_saver()` connect a file extension with a function (a `Callable`) that loads or saves the file, instead of a full `ResourceFormatLoader` and `ResourceFormatSaver`. The engine creates a real loader or saver behind the scenes, so the format works everywhere a built-in one does: `load()`, `load_threaded_request()`, the resource cache, `exists()`, `get_resource_type()` and `ResourceSaver.save()`.
-
-The examples use a resource `QuizSet` with `questions: PackedStringArray`, stored one question per line in `.quiz` files.
-
-Full API: [ResourceLoader](Class-ResourceLoader), [ResourceSaver](Class-ResourceSaver).
+Teach the engine a new file format with two functions instead of a `ResourceFormatLoader` and a `ResourceFormatSaver` class. After one call per function, `load()`, `ResourceSaver.save()`, the resource cache, `exists()` and background loading work for the new extension like for any built-in format.
 
 <!-- toc -->
 **Contents**
 
-1\. [Load and save a file format with two functions](#load-and-save-a-file-format-with-two-functions)<br>
-2\. [Limit a format to one resource type](#limit-a-format-to-one-resource-type)<br>
-3\. [Platforms](#platforms)<br>
-4\. [Limitations](#limitations)
+1\. [How it works](#how-it-works)<br>
+2\. [Load and save a file format with two functions](#load-and-save-a-file-format-with-two-functions)<br>
+3\. [Limit a format to one resource type](#limit-a-format-to-one-resource-type)<br>
+4\. [Report a broken file](#report-a-broken-file)<br>
+5\. [Platforms](#platforms)<br>
+6\. [Limitations](#limitations)
 <!-- /toc -->
+
+## How it works
+
+`ResourceLoader.register_extension_loader()` connects an extension with a `Callable` that takes the path and returns the resource. `ResourceSaver.register_extension_saver()` connects it with a `Callable` that takes the resource and the path and returns an `Error`. The engine wraps them in a real loader and saver, so the format takes part in the [Loader Index](Loader-Index) and in threaded loading. Registering the same extension again replaces the function, which suits hot reload and tool scripts.
+
+Full API: [ResourceLoader](Class-ResourceLoader), [ResourceSaver](Class-ResourceSaver).
 
 ## Load and save a file format with two functions
 
-Register formats early, for example in an autoload. The extension has no leading dot, is case-insensitive and may contain dots (`"quiz.txt"`).
+The example stores a `QuizSet` resource (`questions: PackedStringArray`) as a `.quiz` file with one question per line. Register the format early, for example in an autoload. The extension has no leading dot and may contain dots (`"quiz.txt"`).
 
 **GDScript**
 ```gdscript
 # quiz_formats.gd, an autoload
 extends Node
 
-func _enter_tree():
-    ResourceLoader.register_extension_loader("quiz", _load_quiz, &"QuizSet")
-    ResourceSaver.register_extension_saver("quiz", _save_quiz, &"QuizSet")
+func _enter_tree() -> void:
+	ResourceLoader.register_extension_loader("quiz", _load_quiz, &"QuizSet")
+	ResourceSaver.register_extension_saver("quiz", _save_quiz, &"QuizSet")
 
 static func _load_quiz(path: String) -> Variant:
-    var file := FileAccess.open(path, FileAccess.READ)
-    if file == null:
-        return FileAccess.get_open_error()
-    var quiz := QuizSet.new()
-    quiz.questions = file.get_as_text().split("\n", false)
-    return quiz
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		return FileAccess.get_open_error()
+	var quiz := QuizSet.new()
+	quiz.questions = file.get_as_text().split("\n", false)
+	return quiz
 
 static func _save_quiz(quiz: QuizSet, path: String) -> Error:
-    var file := FileAccess.open(path, FileAccess.WRITE)
-    if file == null:
-        return FileAccess.get_open_error()
-    file.store_string("\n".join(quiz.questions))
-    return OK
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		return FileAccess.get_open_error()
+	file.store_string("\n".join(quiz.questions))
+	return OK
+```
 
-# Anywhere later:
+```gdscript
 var quiz: QuizSet = load("res://data/questions.quiz")
 ResourceSaver.save(quiz, "user://my_questions.quiz")
 ```
@@ -65,9 +70,7 @@ public partial class QuizFormats : Node
         {
             return (int)FileAccess.GetOpenError();
         }
-        var quiz = new QuizSet();
-        quiz.Questions = file.GetAsText().Split('\n', System.StringSplitOptions.RemoveEmptyEntries);
-        return quiz;
+        return new QuizSet { Questions = file.GetAsText().Split('\n', System.StringSplitOptions.RemoveEmptyEntries) };
     }
 
     private static int SaveQuiz(Resource resource, string path)
@@ -81,8 +84,9 @@ public partial class QuizFormats : Node
         return (int)Error.Ok;
     }
 }
+```
 
-// Anywhere later:
+```csharp
 var quiz = GD.Load<QuizSet>("res://data/questions.quiz");
 ResourceSaver.Save(quiz, "user://my_questions.quiz");
 ```
@@ -90,84 +94,119 @@ ResourceSaver.Save(quiz, "user://my_questions.quiz");
 **C++ (GDExtension)**
 ```cpp
 static Variant load_quiz(const String &p_path) {
-    Ref<FileAccess> file = FileAccess::open(p_path, FileAccess::READ);
-    if (file.is_null()) {
-        return FileAccess::get_open_error();
-    }
-    Ref<QuizSet> quiz;
-    quiz.instantiate();
-    quiz->set_questions(file->get_as_text().split("\n", false));
-    return quiz;
+	Ref<FileAccess> file = FileAccess::open(p_path, FileAccess::READ);
+	if (file.is_null()) {
+		return FileAccess::get_open_error();
+	}
+	Ref<QuizSet> quiz;
+	quiz.instantiate();
+	quiz->set_questions(file->get_as_text().split("\n", false));
+	return quiz;
 }
 
 static Error save_quiz(const Ref<Resource> &p_resource, const String &p_path) {
-    Ref<QuizSet> quiz = p_resource;
-    Ref<FileAccess> file = FileAccess::open(p_path, FileAccess::WRITE);
-    if (quiz.is_null() || file.is_null()) {
-        return ERR_CANT_CREATE;
-    }
-    file->store_string(String("\n").join(quiz->get_questions()));
-    return OK;
+	Ref<QuizSet> quiz = p_resource;
+	Ref<FileAccess> file = FileAccess::open(p_path, FileAccess::WRITE);
+	if (quiz.is_null() || file.is_null()) {
+		return ERR_CANT_CREATE;
+	}
+	file->store_string(String("\n").join(quiz->get_questions()));
+	return OK;
 }
 
 void initialize_quiz_module(ModuleInitializationLevel p_level) {
-    if (p_level != MODULE_INITIALIZATION_LEVEL_SCENE) {
-        return;
-    }
-    GDREGISTER_CLASS(QuizSet);
-    ResourceLoader::get_singleton()->register_extension_loader("quiz", callable_mp_static(&load_quiz), "QuizSet");
-    ResourceSaver::get_singleton()->register_extension_saver("quiz", callable_mp_static(&save_quiz), "QuizSet");
+	if (p_level != MODULE_INITIALIZATION_LEVEL_SCENE) {
+		return;
+	}
+	GDREGISTER_CLASS(QuizSet);
+	ResourceLoader::get_singleton()->register_extension_loader("quiz", callable_mp_static(&load_quiz), "QuizSet");
+	ResourceSaver::get_singleton()->register_extension_saver("quiz", callable_mp_static(&save_quiz), "QuizSet");
 }
 
 void uninitialize_quiz_module(ModuleInitializationLevel p_level) {
-    if (p_level != MODULE_INITIALIZATION_LEVEL_SCENE) {
-        return;
-    }
-    ResourceLoader::get_singleton()->unregister_extension_loader("quiz");
-    ResourceSaver::get_singleton()->unregister_extension_saver("quiz");
+	if (p_level != MODULE_INITIALIZATION_LEVEL_SCENE) {
+		return;
+	}
+	ResourceLoader::get_singleton()->unregister_extension_loader("quiz");
+	ResourceSaver::get_singleton()->unregister_extension_saver("quiz");
 }
 ```
 
+The functions run on the thread that loads or saves (a worker thread with `load_threaded_request()`). Prefer static functions and don't touch the scene tree in them.
+
 ## Limit a format to one resource type
 
-`type` is a native `Resource` class or a global script class that extends `Resource`; other classes give `ERR_INVALID_PARAMETER`.
+The third argument (`&"QuizSet"` above) ties the format to a native `Resource` class or a global script class. `load(path, type_hint)` then uses the format only when the type fits the hint, and the saver only accepts resources of that type; others get `ERR_FILE_UNRECOGNIZED`. Pass `at_front = true` to put your function before the built-in loaders, for example to read `.json` files of one type with your own code:
 
-- **Loading:** `load(path, type_hint)` only uses the format if `type` is the hint or inherits it. `get_resource_type()` returns `type` (or its native base class for a script class). `get_recognized_extensions_for_type()` lists the extension for `type` and its bases.
-- **Saving:** only resources of `type` or a subclass; others give `ERR_FILE_UNRECOGNIZED`.
-- `at_front = true` puts the format in front of all others (for example to read `.json` files of one type with an own function). Otherwise built-in formats for the same extension are asked first.
-
+**GDScript**
 ```gdscript
-ResourceLoader.register_extension_loader("cfg.json", _load_settings, &"GameSettings")
-print(ResourceLoader.get_resource_type("res://game.cfg.json")) # Resource (native base of GameSettings)
+ResourceLoader.register_extension_loader("cfg.json", _load_settings, &"GameSettings", true)
 ```
 
-| Situation | Result |
-|---|---|
-| Load function returns an `Error` code | `load()` returns `null` and prints `Can't load '<path>' with the resource extension '<ext>': <error>.` |
-| Load function returns `ERR_FILE_UNRECOGNIZED` | No message; the next matching loader is tried |
-| Load function returns `null`, `OK` or a non-`Resource` | `load()` returns `null` with an error message |
-| Save function returns an `Error` other than `OK` | `ResourceSaver.save()` returns it and prints an error |
-| Wrong number or type of arguments | The call error is printed, loading or saving fails |
-| The object the `Callable` is bound to was freed | `ERR_UNAVAILABLE` and a message naming the extension |
-| Invalid extension, callable or type | `ERR_INVALID_PARAMETER`, nothing is registered |
+**C#**
+```csharp
+ResourceLoader.RegisterExtensionLoader("cfg.json", Callable.From<string, Variant>(LoadSettings), "GameSettings", true);
+```
 
-Registering the same extension again replaces the function, so tool scripts and hot reload can simply register again.
+**C++ (GDExtension)**
+```cpp
+ResourceLoader::get_singleton()->register_extension_loader("cfg.json", callable_mp_static(&load_settings), "GameSettings", true);
+```
 
-Threads: the function runs on the loading or saving thread (a worker thread with `load_threaded_request()`); no engine lock is held. Prefer static functions, do not touch the scene tree from a bound method, and unregister a bound method before its object is freed.
+## Report a broken file
+
+Return an `Error` code from the load function. `load()` then returns `null` and prints an error with the path and the extension. Return `ERR_FILE_UNRECOGNIZED` to pass the file on to the next loader without a message. To give the player the reason, print it with `push_error()` and load with [`load_result()`](Load-Results).
+
+**GDScript**
+```gdscript
+static func _load_quiz(path: String) -> Variant:
+	var text := FileAccess.get_file_as_string(path)
+	if text.is_empty():
+		push_error("'%s' has no questions." % path)
+		return ERR_FILE_CORRUPT
+	var quiz := QuizSet.new()
+	quiz.questions = text.split("\n", false)
+	return quiz
+```
+
+**C#**
+```csharp
+private static Variant LoadQuiz(string path)
+{
+    string text = FileAccess.GetFileAsString(path);
+    if (text.Length == 0)
+    {
+        GD.PushError($"'{path}' has no questions.");
+        return (int)Error.FileCorrupt;
+    }
+    return new QuizSet { Questions = text.Split('\n', System.StringSplitOptions.RemoveEmptyEntries) };
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+static Variant load_quiz(const String &p_path) {
+	String text = FileAccess::get_file_as_string(p_path);
+	if (text.is_empty()) {
+		UtilityFunctions::push_error("'", p_path, "' has no questions.");
+		return ERR_FILE_CORRUPT;
+	}
+	Ref<QuizSet> quiz;
+	quiz.instantiate();
+	quiz->set_questions(text.split("\n", false));
+	return quiz;
+}
+```
 
 ## Platforms
 
-- **Windows, Linux, macOS**: Functions may run on worker threads with `load_threaded_request()`.
-- **Android, iOS**: Files from the APK/PCK and `user://`.
-- **Web**: Default export is single-threaded, the function runs on the main thread; `user://` lives in IndexedDB. C# on the Web depends on Godot's .NET Web support (not verified for 4.8 beta).
+All platforms. On the Web (single-threaded export), the functions run on the main thread; `user://` lives in IndexedDB.
 
 ## Limitations
 
-- No dependencies, UIDs, import or `rename_dependencies()`: formats that need them still subclass `ResourceFormatLoader` / `ResourceFormatSaver`. No `.uid` files are created; refer to files by path.
-- Save flags (`ResourceSaver.FLAG_*`) and the original path of a load are not passed to the functions.
-- One load and one save function per extension; several extensions need one call each.
-- One function call per load or save (with C#, one crossing into managed code).
-
-See also: [Custom resource format loaders](https://docs.godotengine.org/en/stable/contributing/development/core_and_modules/custom_resource_format_loaders.html).
+- No dependencies, UIDs or import: formats that need them still subclass `ResourceFormatLoader` and `ResourceFormatSaver`.
+- Save flags and the original path of a load are not passed to the functions.
+- One load and one save function per extension.
+- Unregister a function bound to an object before the object is freed; otherwise loading fails with `ERR_UNAVAILABLE`.
 
 Issue: #35

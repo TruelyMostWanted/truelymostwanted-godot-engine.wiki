@@ -1,25 +1,27 @@
 # Loader index
 
-To load a file, `ResourceLoader` has to find the `ResourceFormatLoader` that recognizes the path. Upstream asks every loader in turn. This engine keeps an **index by extension**: a lookup only asks the loaders registered for the path's extension, plus the few that must be asked for every path. The result is the same as before: registration order (`at_front = true` wins), each candidate decides with its own `recognize_path()` and the type hint, and a failing loader falls through to the next one.
-
-There is nothing to call: `load()`, `exists()`, `load_threaded_request()`, `get_dependencies()`, `get_resource_type()` and `get_resource_script_class()` use the index automatically. Only `rebuild_extension_index()` is new.
-
-Full API: [ResourceLoader](Class-ResourceLoader), [ResourceFormatLoader](Class-ResourceFormatLoader).
+To load a file, `ResourceLoader` has to find the loader that recognizes the path. Upstream Godot asks every loader in turn; this engine looks the extension up in an index and asks only the loaders registered for it. Loading gets faster as more loaders are registered, and nothing changes for your code.
 
 <!-- toc -->
 **Contents**
 
-1\. [Write a loader that the index finds fast](#write-a-loader-that-the-index-finds-fast)<br>
-2\. [Check whether your loader is indexed](#check-whether-your-loader-is-indexed)<br>
-3\. [Change the extensions at runtime](#change-the-extensions-at-runtime)<br>
-4\. [Platforms](#platforms)<br>
-5\. [Load runtime files next to imported ones](#load-runtime-files-next-to-imported-ones)<br>
+1\. [How it works](#how-it-works)<br>
+2\. [Write a loader that the index finds](#write-a-loader-that-the-index-finds)<br>
+3\. [Change the extensions of a loader at runtime](#change-the-extensions-of-a-loader-at-runtime)<br>
+4\. [Load runtime files next to imported ones](#load-runtime-files-next-to-imported-ones)<br>
+5\. [Platforms](#platforms)<br>
 6\. [Limitations](#limitations)
 <!-- /toc -->
 
-## Write a loader that the index finds fast
+## How it works
 
-Implement `_get_recognized_extensions()` and leave `_recognize_path()` out. The default compares the path with your list (case-insensitively) and checks the type hint with `_handles_type()`.
+When a loader is added, its recognized extensions go into the index. A lookup asks the loaders of the path's extension plus the few loaders that must see every path (a script loader with its own `_recognize_path()`, and the importer, which decides by the `.import` file). The order and the result are the same as before: `at_front = true` still wins, each loader still decides with `recognize_path()` and the type hint, and a failing loader still falls through to the next. `load()`, `exists()`, `load_threaded_request()`, `get_dependencies()` and `get_resource_type()` use the index by themselves.
+
+Full API: [ResourceLoader](Class-ResourceLoader), [ResourceFormatLoader](Class-ResourceFormatLoader).
+
+## Write a loader that the index finds
+
+Implement `_get_recognized_extensions()` and leave `_recognize_path()` out. The built-in `_recognize_path()` compares the extension (case-insensitively) and checks the type hint with `_handles_type()`.
 
 **GDScript**
 ```gdscript
@@ -38,6 +40,7 @@ func _get_resource_type(path: String) -> String:
 func _load(path: String, original_path: String, use_sub_threads: bool, cache_mode: int) -> Variant:
 	return Resource.new()
 ```
+
 ```gdscript
 ResourceLoader.add_resource_format_loader(MyLoader.new())
 ```
@@ -53,13 +56,13 @@ public partial class MyLoader : ResourceFormatLoader
     public override Variant _Load(string path, string originalPath, bool useSubThreads, int cacheMode) => new Resource();
 }
 ```
+
 ```csharp
 ResourceLoader.AddResourceFormatLoader(new MyLoader());
 ```
 
 **C++ (GDExtension)**
 ```cpp
-// godot-cpp
 class MyLoader : public ResourceFormatLoader {
 	GDCLASS(MyLoader, ResourceFormatLoader);
 
@@ -75,39 +78,29 @@ public:
 	}
 };
 ```
+
 ```cpp
 ResourceLoader::get_singleton()->add_resource_format_loader(memnew(MyLoader));
 ```
 
-Implement `_recognize_path()` only if the extension is not enough to decide; such a loader is asked for every path. Inside the engine (C++ module), override `recognizes_path_by_extension()` and return `false` if `recognize_path()` does more than compare extensions.
+Implement `_recognize_path()` only when the extension is not enough to decide; such a loader is asked for every path. Formats registered with [Simple Resource Formats](Simple-Resource-Formats) and all built-in loaders with a fixed extension list are indexed.
 
-## Check whether your loader is indexed
+## Change the extensions of a loader at runtime
 
-| Loader | Indexed | Notes |
-|---|---|---|
-| Built-in C++ loaders with a fixed list (text, shaders, scripts, JSON, images, …) | ✔ | |
-| `ResourceFormatLoaderBinary` (`.res`, `.scn`, …) | ✔ | Re-read automatically when `ClassDB` registers a new resource extension. |
-| Formats from `ResourceLoader.register_extension_loader()` and `ResourceSaver.register_extension_saver()` | ✔ | See [Simple-Resource-Formats](Simple-Resource-Formats). |
-| GDScript, C# or GDExtension loader that implements only `_get_recognized_extensions()` | ✔ | List read when the loader is added and by `rebuild_extension_index()`. |
-| Script loader that implements `_recognize_path()` | ✘ | May accept any path, so it is asked for every path. |
-| `ResourceFormatImporter` | ✘ | Recognizes paths by their `.import` file. |
-
-## Change the extensions at runtime
-
-The list is read when the loader is added. If it changes later, call `rebuild_extension_index()` (it reads `_get_recognized_extensions()` of every loader once and rebuilds the index; thread-safe, no lock while script code runs; do not call it per frame). Until then, new extensions do not reach the loader; removed ones are rejected by the default `_recognize_path()`.
+The list is read when the loader is added. If your loader returns other extensions later, rebuild the index once (not every frame).
 
 **GDScript**
 ```gdscript
 my_loader.extensions = PackedStringArray(["mydata", "mydata2"])
 ResourceLoader.rebuild_extension_index()
-print(ResourceLoader.exists("res://level.mydata2")) # Asks my_loader.
+print(ResourceLoader.exists("res://level.mydata2"))
 ```
 
 **C#**
 ```csharp
 myLoader.Extensions = ["mydata", "mydata2"];
 ResourceLoader.RebuildExtensionIndex();
-GD.Print(ResourceLoader.Exists("res://level.mydata2")); // Asks myLoader.
+GD.Print(ResourceLoader.Exists("res://level.mydata2"));
 ```
 
 **C++ (GDExtension)**
@@ -116,37 +109,25 @@ my_loader->extensions.push_back("mydata2");
 ResourceLoader::get_singleton()->rebuild_extension_index();
 ```
 
-## Platforms
-
-Works on Windows, Linux, macOS, Android, iOS.
-
-- **Web**: Core code only; works in the single-threaded export.
-
 ## Load runtime files next to imported ones
 
-The runtime loaders for image, audio, video and scene files ([Image-Files](Image-Files), [Audio-Files](Audio-Files), [Video-Files](Video-Files), [Scene-Formats](Scene-Formats)) all follow one rule:
+The runtime loaders for [images](Image-Files), [audio](Audio-Files), [video](Video-Files), [scenes](Scene-Formats) and [fonts](Font-Files) follow one rule, so a mod folder and the project's own files never get in each other's way:
 
-- They take files **without import**: `user://`, absolute paths, path prefixes, raw files in a PCK, and `res://` files without a `.import` file. They also take files whose `.import` uses import mode "Keep File" or "Skip File".
-- Files that are **imported** (a `.import` file with an importer) stay with the importer and load as the imported resource.
-- In the editor, `res://` files without a `.import` file are left to the editor's import system and are not loaded raw.
+- Files **without an import** load raw: `user://`, absolute paths, path prefixes, raw files in a PCK, and `res://` files without a `.import` file.
+- Files with the import mode **Keep File (exported as is)** or **Skip File** load raw as well. Keep File is the way to ship a raw file in `res://` with an export.
+- Files that the editor **imports** stay with their importer and load as the imported resource, as before.
+
+In the editor, a `res://` file without a `.import` file is left to the editor's import system.
+
+## Platforms
+
+All platforms; core code only. Works in the single-threaded Web export.
 
 ## Limitations
 
-- No index for savers (they choose by resource instance). `get_resource_uid()` and `get_recognized_extensions_for_type()` still ask every loader.
-- Whether a loader implements `_recognize_path()` is decided when it is added (or by `rebuild_extension_index()`).
-- `get_resource_type()` no longer reports a type for a binary resource file with an unregistered extension (for example `data.res.bak`). `load()` and `exists()` never accepted such files.
+- Savers have no index; they are chosen by the resource, not by the extension.
 - An extension with dots (`tar.gz`) is indexed under its last part (`gz`); the loader still checks the full suffix.
-- Measured with 10,000 paths on a desktop PC (editor build, time to find the first matching loader):
-
-  | Loaders | Paths | Asking every loader | Extension index |
-  |---|---|---|---|
-  | 19 built-in | recognized | 141 ms | 97 ms |
-  | 19 built-in | unrecognized | 215 ms | 162 ms |
-  | 19 built-in + 100 C++ loaders at the front | recognized | 344 ms | 91 ms |
-  | 19 built-in + 100 C++ loaders at the front | unrecognized | 438 ms | 147 ms |
-
-  100 GDScript loaders raised `exists()` from about 47 to 103 µs and `get_resource_type()` from about 120 to 148 µs per path before the script loaders were indexed.
-
-See also: [Resource-Format-Limits](Resource-Format-Limits).
+- A binary resource with an unregistered extension (`data.res.bak`) no longer reports a type in `get_resource_type()`; `load()` never accepted it.
+- Measured on a desktop PC with 10,000 paths and 100 extra C++ loaders at the front: 344 ms without the index, 91 ms with it.
 
 Issues: #34, #53

@@ -1,86 +1,136 @@
 # Image files
 
-Image files that are not imported (screenshots in `user://`, textures of a mod folder, files at an absolute path, raw files in a PCK) load through `ResourceLoader.load()` as an `ImageTexture`, ready for a `Sprite2D` or a material; with the type hint `"Image"` the loader returns the `Image`. `ResourceSaver.save()` writes an `ImageTexture` or an `Image` to PNG, JPEG, WebP, OpenEXR and DDS. Because the files go through `ResourceLoader`, the cache, `exists()`, `load_threaded_request()` and path prefixes work. Encoder settings come from an [ImageSaveOptions](Class-ImageSaveOptions) resource. Which files the runtime loader takes and which stay with the importer: [Loader-Index](Loader-Index#load-runtime-files-next-to-imported-ones).
-
-Full API: [ImageSaveOptions](Class-ImageSaveOptions), [ResourceLoader](Class-ResourceLoader), [ResourceSaver](Class-ResourceSaver).
+Load screenshots, mod textures and downloaded pictures with `load()`, and save images with `ResourceSaver.save()`. Files that the editor doesn't import (in `user://`, a mod folder, an absolute path, raw files in a PCK) load as an `ImageTexture`, ready for a `Sprite2D` or a material.
 
 <!-- toc -->
 **Contents**
 
-1\. [Load and save images at runtime](#load-and-save-images-at-runtime)<br>
-2\. [Supported image formats](#supported-image-formats)<br>
-3\. [Platforms](#platforms)<br>
-4\. [Limitations](#limitations)
+1\. [How it works](#how-it-works)<br>
+2\. [Show a picture from the player's folder](#show-a-picture-from-the-players-folder)<br>
+3\. [Edit the pixels of a loaded image](#edit-the-pixels-of-a-loaded-image)<br>
+4\. [Save a screenshot as JPEG with a quality](#save-a-screenshot-as-jpeg-with-a-quality)<br>
+5\. [Load a large image in the background](#load-a-large-image-in-the-background)<br>
+6\. [Platforms](#platforms)<br>
+7\. [Limitations](#limitations)
 <!-- /toc -->
 
-## Load and save images at runtime
+## How it works
+
+A runtime loader reads PNG, JPEG, WebP, BMP, TGA, SVG, OpenEXR, Radiance HDR, KTX and DDS; a saver writes PNG, JPEG, WebP, OpenEXR and DDS. Because both go through `ResourceLoader` and `ResourceSaver`, the cache, `exists()`, background loading and [path prefixes](Path-Prefixes) work. With the type hint `"Image"` you get the `Image` instead of a texture. Encoder settings such as the JPEG quality come from an `ImageSaveOptions` resource. Imported images in `res://` keep loading through the importer ([which files load raw](Loader-Index#load-runtime-files-next-to-imported-ones)).
+
+Full API: [ImageSaveOptions](Class-ImageSaveOptions), [ResourceLoader](Class-ResourceLoader), [ResourceSaver](Class-ResourceSaver).
+
+## Show a picture from the player's folder
 
 **GDScript**
 ```gdscript
-# Load as ImageTexture, or as Image with the type hint.
-$Sprite2D.texture = ResourceLoader.load("user://screenshots/shot.png") as ImageTexture
-var image := ResourceLoader.load("user://mods/skin.webp", "Image", ResourceLoader.CACHE_MODE_IGNORE) as Image
-
-# Save, with encoder options.
-var options := ImageSaveOptions.new()
-options.jpg_quality = 0.9
-options.attach_to(image)
-ResourceSaver.save(image, "user://textures/orange.jpg")
-ImageSaveOptions.detach_from(image)
-
-# In the background.
-ResourceLoader.load_threaded_request("user://photos/large.jpg")
+$Sprite2D.texture = load("user://screenshots/shot.png")
 ```
 
 **C#**
 ```csharp
-GetNode<Sprite2D>("Sprite2D").Texture = ResourceLoader.Load<ImageTexture>("user://screenshots/shot.png");
-var image = ResourceLoader.Load<Image>("user://mods/skin.webp", "Image", ResourceLoader.CacheMode.Ignore);
-
-var options = new ImageSaveOptions { JpgQuality = 0.9f };
-options.AttachTo(image);
-ResourceSaver.Save(image, "user://textures/orange.jpg");
-ImageSaveOptions.DetachFrom(image);
-
-ResourceLoader.LoadThreadedRequest("user://photos/large.jpg");
+GetNode<Sprite2D>("Sprite2D").Texture = GD.Load<ImageTexture>("user://screenshots/shot.png");
 ```
 
 **C++ (GDExtension)**
 ```cpp
 Ref<ImageTexture> texture = ResourceLoader::get_singleton()->load("user://screenshots/shot.png");
 sprite->set_texture(texture);
-Ref<Image> image = ResourceLoader::get_singleton()->load("user://mods/skin.webp", "Image", ResourceLoader::CACHE_MODE_IGNORE);
+```
 
+## Edit the pixels of a loaded image
+
+Pass `"Image"` as type hint. The cache keeps one resource per path, so load with `CACHE_MODE_IGNORE` when the same file is also used as a texture.
+
+**GDScript**
+```gdscript
+var image := ResourceLoader.load("user://mods/skin.webp", "Image", ResourceLoader.CACHE_MODE_IGNORE) as Image
+image.adjust_bcs(1.0, 1.2, 1.0)
+$Sprite2D.texture = ImageTexture.create_from_image(image)
+```
+
+**C#**
+```csharp
+var image = ResourceLoader.Load<Image>("user://mods/skin.webp", "Image", ResourceLoader.CacheMode.Ignore);
+image.AdjustBcs(1.0f, 1.2f, 1.0f);
+GetNode<Sprite2D>("Sprite2D").Texture = ImageTexture.CreateFromImage(image);
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<Image> image = ResourceLoader::get_singleton()->load("user://mods/skin.webp", "Image", ResourceLoader::CACHE_MODE_IGNORE);
+image->adjust_bcs(1.0, 1.2, 1.0);
+sprite->set_texture(ImageTexture::create_from_image(image));
+```
+
+## Save a screenshot as JPEG with a quality
+
+The extension picks the format. Attach an `ImageSaveOptions` to the image to set the encoder; without it, the defaults apply.
+
+**GDScript**
+```gdscript
+var image := get_viewport().get_texture().get_image()
+var options := ImageSaveOptions.new()
+options.jpg_quality = 0.9
+options.attach_to(image)
+ResourceSaver.save(image, "user://screenshots/shot.jpg")
+ImageSaveOptions.detach_from(image)
+```
+
+**C#**
+```csharp
+Image image = GetViewport().GetTexture().GetImage();
+var options = new ImageSaveOptions { JpgQuality = 0.9f };
+options.AttachTo(image);
+ResourceSaver.Save(image, "user://screenshots/shot.jpg");
+ImageSaveOptions.DetachFrom(image);
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<Image> image = get_viewport()->get_texture()->get_image();
 Ref<ImageSaveOptions> options;
 options.instantiate();
 options->set_jpg_quality(0.9);
 options->attach_to(image);
-ResourceSaver::get_singleton()->save(image, "user://textures/orange.jpg");
+ResourceSaver::get_singleton()->save(image, "user://screenshots/shot.jpg");
 ImageSaveOptions::detach_from(image);
-
-ResourceLoader::get_singleton()->load_threaded_request("user://photos/large.jpg");
 ```
 
-## Supported image formats
+The options are stored as metadata on the image; `detach_from()` removes them so they don't end up in a later `.tres`.
 
-`ResourceSaver.save()` writes `.png`, `.jpg`, `.webp`, `.exr` and `.dds`; `load(path, "Image")` returns the `Image` instead of an `ImageTexture`.
+## Load a large image in the background
 
-Loadable: PNG, JPEG, WebP, BMP, TGA, SVG, OpenEXR, Radiance HDR, KTX (`.ktx`, `.ktx2`) and DDS.
+**GDScript**
+```gdscript
+ResourceLoader.load_threaded_request("user://photos/large.jpg")
+# Later, when load_threaded_get_status() returns THREAD_LOAD_LOADED:
+$TextureRect.texture = ResourceLoader.load_threaded_get("user://photos/large.jpg")
+```
+
+**C#**
+```csharp
+ResourceLoader.LoadThreadedRequest("user://photos/large.jpg");
+// Later, when LoadThreadedGetStatus() returns Loaded:
+GetNode<TextureRect>("TextureRect").Texture = (Texture2D)ResourceLoader.LoadThreadedGet("user://photos/large.jpg");
+```
+
+**C++ (GDExtension)**
+```cpp
+ResourceLoader::get_singleton()->load_threaded_request("user://photos/large.jpg");
+// Later, when load_threaded_get_status() returns THREAD_LOAD_LOADED:
+texture_rect->set_texture(ResourceLoader::get_singleton()->load_threaded_get("user://photos/large.jpg"));
+```
 
 ## Platforms
 
-Works on Windows, Linux, macOS.
-
-- **Android, iOS**: Mind memory for large images.
-- **Web**: Files only in `user://` (IndexedDB) and the PCK. Single-threaded export: `load_threaded_request()` decodes on the main thread.
+All platforms. On the Web, files come from `user://` (IndexedDB) and the PCK, and the single-threaded export decodes background loads on the main thread. On Android and iOS, mind the memory of large images: `width × height × 4` bytes plus the copy on the GPU.
 
 ## Limitations
 
-- No encoder for BMP, TGA, SVG, HDR and KTX, so they cannot be saved.
-- No import settings (mipmaps, compression, SVG scale; SVG is rasterized at 1.0). Layered DDS/KTX load as before; with `"Image"` only the first image is read.
-- The cache keeps one resource per path: to get the same file as `ImageTexture` and as `Image`, load one with `CACHE_MODE_IGNORE`.
-- An image needs `width × height × 4` bytes (RGBA8) plus the GPU copy.
+- BMP, TGA, SVG, HDR and KTX can be loaded but not saved.
+- No import settings at runtime: no mipmaps, no compression, SVG is rasterized at scale 1.0.
+- With `"Image"`, a layered DDS or KTX file gives only its first image.
 - Formats whose module is disabled in a custom build (for example `module_webp_enabled=no`) are not recognized.
-- `ImageSaveOptions` are stored as metadata on the resource, so saving it as `.tres` or `.res` stores them too.
 
 Issue: #101

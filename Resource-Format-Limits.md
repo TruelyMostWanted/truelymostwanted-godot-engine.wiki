@@ -1,16 +1,21 @@
 # Resource format limits
 
-Upstream Godot keeps `ResourceFormatLoader`s and `ResourceFormatSaver`s in fixed arrays of 64 entries; when full, `add_resource_format_loader()` and `add_resource_format_saver()` fail and the format is silently missing. This engine removes the limit. The API and the lookup order do not change: a format added with `at_front = true` wins, otherwise the first matching format wins.
-
-Full API: [ResourceLoader](Class-ResourceLoader), [ResourceSaver](Class-ResourceSaver).
+Upstream Godot holds at most 64 resource format loaders and 64 savers; a plugin that adds one more fails, and its file format is silently missing. This engine has no such limit, so projects with many plugins and custom formats keep working.
 
 <!-- toc -->
 **Contents**
 
-1\. [Register many formats](#register-many-formats)<br>
-2\. [Platforms](#platforms)<br>
-3\. [Limitations](#limitations)
+1\. [How it works](#how-it-works)<br>
+2\. [Register many formats](#register-many-formats)<br>
+3\. [Platforms](#platforms)<br>
+4\. [Limitations](#limitations)
 <!-- /toc -->
+
+## How it works
+
+Loaders and savers are kept in growing lists instead of fixed arrays. Nothing else changes: the same calls, the same order (a format added with `at_front = true` is asked first, otherwise the first matching format wins). Formats can be added and removed at any time, even while other threads load: each load works on a snapshot of the list, and a removed format stays alive until the loads that use it are done.
+
+Full API: [ResourceLoader](Class-ResourceLoader), [ResourceSaver](Class-ResourceSaver).
 
 ## Register many formats
 
@@ -18,14 +23,14 @@ Register loaders and savers as usual, as many as you need.
 
 **GDScript**
 ```gdscript
-for extension in ["foo", "bar", "baz"]:  # any number of formats
+for extension in ["foo", "bar", "baz"]:
 	ResourceLoader.add_resource_format_loader(MyLoader.new(extension))
 	ResourceSaver.add_resource_format_saver(MySaver.new(extension))
 ```
 
 **C#**
 ```csharp
-foreach (string extension in new[] { "foo", "bar", "baz" }) // any number of formats
+foreach (string extension in new[] { "foo", "bar", "baz" })
 {
     ResourceLoader.AddResourceFormatLoader(new MyLoader { Extension = extension });
     ResourceSaver.AddResourceFormatSaver(new MySaver { Extension = extension });
@@ -34,7 +39,7 @@ foreach (string extension in new[] { "foo", "bar", "baz" }) // any number of for
 
 **C++ (GDExtension)**
 ```cpp
-for (const String &extension : { "foo", "bar", "baz" }) { // any number of formats
+for (const String &extension : { "foo", "bar", "baz" }) {
 	Ref<MyLoader> loader;
 	loader.instantiate();
 	loader->set_extension(extension);
@@ -47,18 +52,14 @@ for (const String &extension : { "foo", "bar", "baz" }) { // any number of forma
 }
 ```
 
-Formats may be added or removed at any time, also while other threads load. Each lookup works on a snapshot: a running load keeps the formats it saw, and a removed format stays alive until that load is done.
+For a format that only needs a load and a save function, [Simple Resource Formats](Simple-Resource-Formats) is shorter.
 
 ## Platforms
 
-Works on Windows, Linux, macOS, Android, iOS.
-
-- **Web**: The single-threaded export never contends the lock.
+All platforms. In the single-threaded Web export, the lock around the list is never contended.
 
 ## Limitations
 
-- No new API and no project setting for a soft limit.
-- Every lookup tries the formats in order (one `recognize_path()` per format); hundreds of formats make it slower. See [Loader-Index](Loader-Index) for the fast path.
-- Each lookup takes a short lock to get the snapshot; the formats are called without a lock.
+- Every loader is still asked in order for paths its extension doesn't explain; with hundreds of loaders that gets slower. The [Loader Index](Loader-Index) makes the common case fast.
 
 Issue: #2

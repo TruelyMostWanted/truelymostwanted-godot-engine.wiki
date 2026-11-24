@@ -1,23 +1,52 @@
 # Scene formats
 
-`ResourceLoader` loads `.gltf`, `.glb` and `.fbx` files as a `PackedScene` at runtime, without the editor's import step: from `user://`, from absolute paths, from path prefixes such as `mods://`, and from `res://` files that are not imported ("Keep File"). `ResourceSaver` saves a `PackedScene` as `.gltf` or `.glb`. Use it for mods, user content, downloaded models and level editors in a game. Files that the editor imports keep loading as imported scenes, exactly as before.
-
-Full API: [ResourceLoader](Class-ResourceLoader), [ResourceSaver](Class-ResourceSaver).
+Load 3D models that a player or a mod brings along, and export scenes from an in-game level editor. `load()` reads `.gltf`, `.glb` and `.fbx` files at runtime as a `PackedScene`, and `ResourceSaver.save()` writes a `PackedScene` as `.gltf` or `.glb`.
 
 <!-- toc -->
 **Contents**
 
-1\. [Load and save glTF scenes at runtime](#load-and-save-gltf-scenes-at-runtime)<br>
-2\. [What you get](#what-you-get)<br>
-&emsp;2.1\. [Which files load at runtime](#which-files-load-at-runtime)<br>
-&emsp;2.2\. [Change the runtime import options](#change-the-runtime-import-options)<br>
-3\. [Platforms](#platforms)<br>
-4\. [Limitations](#limitations)
+1\. [How it works](#how-it-works)<br>
+2\. [Spawn a model from the mods folder](#spawn-a-model-from-the-mods-folder)<br>
+3\. [Export a scene as GLB](#export-a-scene-as-glb)<br>
+4\. [Load a large model in the background](#load-a-large-model-in-the-background)<br>
+5\. [Change how models are imported at runtime](#change-how-models-are-imported-at-runtime)<br>
+6\. [Platforms](#platforms)<br>
+7\. [Limitations](#limitations)
 <!-- /toc -->
 
-## Load and save glTF scenes at runtime
+## How it works
 
-Save a scene as `.glb`, load it again (also on a thread) and add it to the tree.
+The runtime loader reads the file with `GLTFDocument` (or `FBXDocument`), builds the scene with `generate_scene()` and packs it into a `PackedScene`. Meshes become `MeshInstance3D` nodes and animations an `AnimationPlayer`. The saver instantiates the scene, writes it with the `GLTFDocument` defaults and frees it again: `.glb` is one binary file, `.gltf` is JSON plus a `<name>0.bin` buffer and image files next to it. Files that the editor imports keep loading as imported scenes ([which files load raw](Loader-Index#load-runtime-files-next-to-imported-ones)). For full control (extensions, buffers instead of files), use `GLTFDocument` and `GLTFState` directly.
+
+Full API: [ResourceLoader](Class-ResourceLoader), [ResourceSaver](Class-ResourceSaver).
+
+## Spawn a model from the mods folder
+
+**GDScript**
+```gdscript
+var scene := load("user://mods/ships/cutter.glb") as PackedScene
+add_child(scene.instantiate())
+```
+
+**C#**
+```csharp
+var scene = GD.Load<PackedScene>("user://mods/ships/cutter.glb");
+AddChild(scene.Instantiate());
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<PackedScene> scene = ResourceLoader::get_singleton()->load("user://mods/ships/cutter.glb");
+if (scene.is_valid()) {
+	add_child(scene->instantiate());
+}
+```
+
+`.gltf` and `.fbx` files load the same way. A model is cached under its path; after the file changed, load it with `ResourceLoader.CACHE_MODE_REPLACE`.
+
+## Export a scene as GLB
+
+Pack the nodes into a `PackedScene` (every node needs the root as `owner`) and save it.
 
 **GDScript**
 ```gdscript
@@ -26,19 +55,11 @@ var hull := MeshInstance3D.new()
 hull.mesh = BoxMesh.new()
 ship.add_child(hull)
 hull.owner = ship
+
 var scene := PackedScene.new()
 scene.pack(ship)
 ship.free()
-
-ResourceSaver.save(scene, "user://models/ship.glb")
-
-var loaded := load("user://models/ship.glb") as PackedScene
-add_child(loaded.instantiate())
-
-# Large files: load on a thread.
-ResourceLoader.load_threaded_request("user://models/ship.glb")
-# ... later:
-var threaded := ResourceLoader.load_threaded_get("user://models/ship.glb") as PackedScene
+ResourceSaver.save(scene, "user://exports/ship.glb")
 ```
 
 **C#**
@@ -47,88 +68,86 @@ var ship = new Node3D();
 var hull = new MeshInstance3D { Mesh = new BoxMesh() };
 ship.AddChild(hull);
 hull.Owner = ship;
+
 var scene = new PackedScene();
 scene.Pack(ship);
 ship.Free();
-
-ResourceSaver.Save(scene, "user://models/ship.glb");
-
-var loaded = ResourceLoader.Load<PackedScene>("user://models/ship.glb");
-AddChild(loaded.Instantiate());
-
-ResourceLoader.LoadThreadedRequest("user://models/ship.glb");
-// ... later:
-var threaded = ResourceLoader.LoadThreadedGet("user://models/ship.glb") as PackedScene;
+ResourceSaver.Save(scene, "user://exports/ship.glb");
 ```
 
 **C++ (GDExtension)**
 ```cpp
-#include <godot_cpp/classes/packed_scene.hpp>
-#include <godot_cpp/classes/resource_loader.hpp>
-#include <godot_cpp/classes/resource_saver.hpp>
+Node3D *ship = memnew(Node3D);
+MeshInstance3D *hull = memnew(MeshInstance3D);
+hull->set_mesh(memnew(BoxMesh));
+ship->add_child(hull);
+hull->set_owner(ship);
 
-using namespace godot;
-
-void ModelSpawner::save_and_spawn(const Ref<PackedScene> &p_scene) {
-	ResourceSaver::get_singleton()->save(p_scene, "user://models/ship.glb");
-	Ref<PackedScene> loaded = ResourceLoader::get_singleton()->load("user://models/ship.glb");
-	if (loaded.is_valid()) {
-		add_child(loaded->instantiate());
-	}
-}
+Ref<PackedScene> scene;
+scene.instantiate();
+scene->pack(ship);
+memdelete(ship);
+ResourceSaver::get_singleton()->save(scene, "user://exports/ship.glb");
 ```
 
-An `.fbx` file loads the same way (`load("user://models/tree.fbx")`); FBX cannot be saved.
+Save as `user://exports/ship.gltf` to get a text file other tools can diff. FBX can't be saved.
 
-For full control (extensions, image formats, root node mode, buffers instead of files) use `GLTFDocument`/`FBXDocument` and `GLTFState` directly; this feature uses them with the settings below.
+## Load a large model in the background
 
-## What you get
+**GDScript**
+```gdscript
+ResourceLoader.load_threaded_request("user://mods/ships/carrier.glb")
+# Later, when load_threaded_get_status() returns THREAD_LOAD_LOADED:
+var scene := ResourceLoader.load_threaded_get("user://mods/ships/carrier.glb") as PackedScene
+add_child(scene.instantiate())
+```
 
-| What | `.gltf` | `.glb` | `.fbx` |
-|---|---|---|---|
-| load, also on a thread | yes | yes | yes |
-| save a `PackedScene` | yes: JSON + external buffer `<name>0.bin` + image files | yes: one binary file | no |
+**C#**
+```csharp
+ResourceLoader.LoadThreadedRequest("user://mods/ships/carrier.glb");
+// Later, when LoadThreadedGetStatus() returns Loaded:
+var scene = (PackedScene)ResourceLoader.LoadThreadedGet("user://mods/ships/carrier.glb");
+AddChild(scene.Instantiate());
+```
 
-- **Result:** a `PackedScene` built with `GLTFDocument.generate_scene()` and `PackedScene.pack()`. Meshes are `MeshInstance3D` nodes, also in `@tool` scripts in the editor. Animations are in an `AnimationPlayer`.
-- **Cache:** the resource is cached under its path like every resource; use `ResourceLoader.CACHE_MODE_IGNORE` or `CACHE_MODE_REPLACE` after the file changed.
-- **Saving:** the scene is instantiated, written with the `GLTFDocument` defaults (PNG images, single root node) and freed again.
+**C++ (GDExtension)**
+```cpp
+ResourceLoader::get_singleton()->load_threaded_request("user://mods/ships/carrier.glb");
+// Later, when load_threaded_get_status() returns THREAD_LOAD_LOADED:
+Ref<PackedScene> scene = ResourceLoader::get_singleton()->load_threaded_get("user://mods/ships/carrier.glb");
+add_child(scene->instantiate());
+```
 
-### Which files load at runtime
+## Change how models are imported at runtime
 
-| File | Loaded by |
-|---|---|
-| `user://…`, absolute path, path prefix (for example `mods://`) | this loader |
-| `res://…` without an `.import` file | this loader |
-| `res://…` with import mode "Keep File" (exported as is) | this loader |
-| `res://…` imported as a scene (normal case) | the imported scene, as before |
+The project settings under **Filesystem > Scene Formats** (with **Advanced Settings** on) apply to every runtime load of glTF and FBX; they are read on each load. For example, to drop all textures of user models and skip animations, set `filesystem/scene_formats/embedded_image_handling` to **Discard All Textures** and `filesystem/scene_formats/import_animations` to `false`. They can also be changed from code:
 
-In the editor's file dialogs the formats appear only once, through the importer; "Save Scene As" keeps offering `.tscn`/`.scn` (use **Scene > Export As > glTF 2.0 Scene** there).
+**GDScript**
+```gdscript
+ProjectSettings.set_setting("filesystem/scene_formats/import_animations", false)
+```
 
-### Change the runtime import options
+**C#**
+```csharp
+ProjectSettings.SetSetting("filesystem/scene_formats/import_animations", false);
+```
 
-Read on every load, no restart. Shared by glTF and FBX.
+**C++ (GDExtension)**
+```cpp
+ProjectSettings::get_singleton()->set_setting("filesystem/scene_formats/import_animations", false);
+```
 
-- `filesystem/scene_formats/embedded_image_handling` (default Embed as Uncompressed): Discard All Textures, Extract Textures (editor only, at runtime like Embed as Uncompressed), Embed as Basis Universal, Embed as Uncompressed.
-- `filesystem/scene_formats/import_animations` (default `true`): Create the `AnimationPlayer` with the animations.
-- `filesystem/scene_formats/animation_fps` (default `30`): Bake frame rate of animations.
-- `filesystem/scene_formats/animation_trimming` (default `false`): Trim unchanged starts and ends of animations.
-- `filesystem/scene_formats/remove_immutable_tracks` (default `true`): Remove tracks whose value never changes.
+The other settings are `animation_fps` (bake rate, 30), `animation_trimming` and `remove_immutable_tracks`.
 
 ## Platforms
 
-| Platform | Load glTF/GLB | Save glTF/GLB | Load FBX |
-|---|---|---|---|
-| Windows, Linux, macOS | yes | yes | yes |
-| Android, iOS | yes | yes (`user://`) | yes |
-| Web | yes (`user://` in IndexedDB, PCK) | yes (`user://`) | yes |
-
-On the Web (single-threaded default export) `load_threaded_request()` runs without worker threads, as for every resource. A large file needs memory for the parsed data plus the generated scene.
+All platforms load and save glTF/GLB and load FBX. On the Web, files come from `user://` (IndexedDB) and the PCK, and background loads run on the main thread. A large model needs memory for the parsed file and the generated scene at the same time.
 
 ## Limitations
 
-- FBX is read only (the ufbx library cannot write).
-- No per-file import options: the project settings apply to every file. For other options use `GLTFDocument`/`GLTFState` directly.
-- `res://` files that the editor imports are not read raw; they load as the imported scene.
-- Saving writes what `GLTFDocument.append_from_scene()` supports (meshes, materials, skeletons, animations, cameras, lights); other nodes are written as empty nodes.
+- FBX is read-only.
+- No per-file import options; the project settings apply to all files.
+- Saving writes what `GLTFDocument.append_from_scene()` supports (meshes, materials, skeletons, animations, cameras, lights); other nodes become empty nodes.
+- In the editor, "Save Scene As" still offers `.tscn` and `.scn`; use **Scene > Export As > glTF 2.0 Scene** there.
 
 Issue: #95
