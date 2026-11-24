@@ -1,31 +1,34 @@
-# Audio settings
+# Audio Settings
 
-Volume sliders, mute switches and the choice of speakers in an options menu, stored per player and applied to `AudioServer` before the first sound plays.
+The audio settings of the player consist of two parts: the **buses** (volume, mute and solo of each bus of your bus layout) and the **devices** (the output and input device). Each part is a [settings server](Settings-Servers) that loads its values from `user://` when the game starts, applies them to `AudioServer` before the first sound plays, and saves them when they change.
 
 <!-- toc -->
 **Contents**
 
-1\. [Overview](#overview)<br>
-2\. [In the editor](#in-the-editor)<br>
-3\. [Project settings](#project-settings)<br>
-4\. [API](#api)<br>
-&emsp;4.1\. [Code example](#code-example)<br>
-5\. [UI: volume slider](#ui-volume-slider)<br>
-6\. [Further](#further)
+1\. [Audio Bus](#audio-bus)<br>
+&emsp;1.1\. [Overview](#overview)<br>
+&emsp;1.2\. [In the editor](#in-the-editor)<br>
+&emsp;1.3\. [Project settings](#project-settings)<br>
+&emsp;1.4\. [API](#api)<br>
+&emsp;1.5\. [UI / Control](#ui--control)<br>
+2\. [Audio Devices](#audio-devices)<br>
+&emsp;2.1\. [Overview](#overview-1)<br>
+&emsp;2.2\. [In the editor](#in-the-editor-1)<br>
+&emsp;2.3\. [Project settings](#project-settings-1)<br>
+&emsp;2.4\. [API](#api-1)<br>
+&emsp;2.5\. [UI / Control](#ui--control-1)<br>
+3\. [Further](#further)
 <!-- /toc -->
 
-## Overview
+## Audio Bus
 
-Every game lets the player set the volume of music, effects and voices, mute them and pick the output device. The engine keeps these values for you: two [settings servers](Settings-Servers) load them from `user://` when the game starts, push them to `AudioServer` before any `AudioStreamPlayer` can play, and save them when they change.
+### Overview
 
-- `AudioBusSettingsServer` stores volume, mute and solo **per bus of your bus layout**, found by the bus name, so a game update that adds or reorders buses keeps the player's values. Its defaults are the values of the layout.
-- `AudioDeviceSettingsServer` stores the output and input device. Device selection works on Windows (WASAPI), Linux and macOS; on Android, iOS and the Web the system or browser picks the device.
+`AudioBusSettingsServer` stores volume, mute and solo **per bus of your bus layout**, found by the bus name, so a game update that adds or reorders buses keeps the player's values. Its defaults are the values of the layout. Volumes are set in dB or linear (`0.0` silent, `1.0` = 0 dB). Bus settings work on every platform, the Web included (the file lives in IndexedDB and is written by autosave).
 
-Bus volumes work on every platform, the Web included (the file lives in IndexedDB and is written by autosave).
+### In the editor
 
-## In the editor
-
-The settings are resources. You edit them in the Inspector only to ship other defaults (see [Project settings](#project-settings)); at runtime the servers hold them for you.
+The settings are resources. You edit them in the Inspector only to ship other defaults (see [Project settings](#project-settings)); at runtime the server holds them for you.
 
 `AudioBusSettings` is one bus: its name in the bus layout, the volume in dB (-80 … 24), mute and solo.
 
@@ -35,15 +38,11 @@ The settings are resources. You edit them in the Inspector only to ship other de
 
 ![Inspector of an AudioBusListSettings resource with three buses](images/Audio-Settings/insp-audio-bus-list-settings.png)
 
-`AudioDeviceSettings` holds the two device names; `Default` follows the system's default device.
-
-![Inspector of an AudioDeviceSettings resource](images/Audio-Settings/insp-audio-device-settings.png)
-
-## Project settings
+### Project settings
 
 All entries are under **Project Settings > Settings** (turn on **Advanced Settings**).
 
-**Paths** sets the file of each domain; the extension picks the format. `user://settings/audio.json` stores the devices as JSON, `user://settings/audio_buses.csv` the buses as a table with one row per bus. Empty means `<folder>/audio.<format>` and `<folder>/audio_buses.<format>`.
+**Paths > Audio Buses Settings Path** sets the file; the extension picks the format, for example `user://settings/audio_buses.csv` stores the buses as a table with one row per bus. Empty means `<folder>/audio_buses.<format>`.
 
 ![Project Settings, Settings > Paths filtered by "audio"](images/Audio-Settings/ps-settings-paths-audio.png)
 
@@ -59,15 +58,9 @@ All entries are under **Project Settings > Settings** (turn on **Advanced Settin
 
 ![Project Settings, Settings > Defaults with an Audio Buses entry](images/Audio-Settings/ps-settings-defaults.png)
 
-## API
+### API
 
-`AudioBusSettingsServer` is an engine singleton that starts by itself. It holds the values (defaults, applied and pending), applies changes to `AudioServer`, loads and saves the file, and emits signals: typed ones per bus (`bus_volume_changed`, `bus_mute_changed`, `bus_solo_changed`, `bus_layout_changed`) and the generic ones of every settings server (`settings_changed`, `applied`, `loaded`, `saved`, …). Volumes are set in dB or linear (`0.0` silent, `1.0` = 0 dB). Changes are applied at once by default; with `apply_mode = APPLY_MODE_MANUAL` they wait for `apply()`. The devices work the same way through `AudioDeviceSettingsServer` (`set_output_device()`, `output_device_changed`, `is_device_selection_supported()`).
-
-Full API: [AudioBusSettingsServer](Class-AudioBusSettingsServer), [AudioDeviceSettingsServer](Class-AudioDeviceSettingsServer), [SettingsServer](Class-SettingsServer).
-
-### Code example
-
-Set and read the volume and mute of two buses, apply and save. To react to changes, see the [volume slider](#ui-volume-slider).
+`AudioBusSettingsServer` is an engine singleton that starts by itself. The example sets and reads the volume and mute of two buses, then applies, saves and loads. Changes are applied at once by default; with `apply_mode = APPLY_MODE_MANUAL` they wait for `apply()`. In C#, the static class has the methods of the server; the methods of `SettingsServer` (`Apply()`, `Save()`, `Load()`) and the signals go through `Singleton`. Full API: [AudioBusSettingsServer](Class-AudioBusSettingsServer).
 
 **GDScript**
 ```gdscript
@@ -89,12 +82,12 @@ func _ready() -> void:
 	buses.apply()
 	# Autosave writes the file at the end of the frame; save() writes it now.
 	buses.save()
+	# load() reads the file into the pending values; apply() pushes them to the AudioServer.
+	buses.load()
+	buses.apply()
 ```
 
 **C#**
-
-The static class has the methods of `AudioBusSettingsServer`; the methods of `SettingsServer` go through `Singleton`.
-
 ```csharp
 using Godot;
 
@@ -116,6 +109,9 @@ public partial class AudioOptions : Node
         AudioBusSettingsServer.Singleton.Apply();
         // Autosave writes the file at the end of the frame; Save() writes it now.
         AudioBusSettingsServer.Singleton.Save();
+        // Load() reads the file into the pending values; Apply() pushes them to the AudioServer.
+        AudioBusSettingsServer.Singleton.Load();
+        AudioBusSettingsServer.Singleton.Apply();
     }
 }
 ```
@@ -155,6 +151,9 @@ public:
 		buses->call("apply");
 		// Autosave writes the file at the end of the frame; save() writes it now.
 		buses->call("save");
+		// load() reads the file into the pending values; apply() pushes them to the AudioServer.
+		buses->call("load");
+		buses->call("apply");
 	}
 };
 ```
@@ -166,7 +165,7 @@ Output of the GDScript version:
 true
 ```
 
-## UI: volume slider
+### UI / Control
 
 A script for an `HSlider` that controls one bus. It reads the current value in `_ready()`, sets the bus volume while the player drags, and follows `bus_volume_changed` so that it stays right when the volume changes elsewhere (a second slider, **Reset**, a loaded profile). It updates itself with `set_value_no_signal()`, which doesn't fire `value_changed` again, so there is no loop. Autosave writes the file anyway; `save()` on release writes it at once (call it when the menu closes if you turned autosave off). Add one `HSlider` per bus to your options menu, attach the script and set **Bus**.
 
@@ -294,6 +293,260 @@ public:
 		// Another slider, a reset or a loaded file changed the volume.
 		if (p_bus_name == bus) {
 			set_value_no_signal(UtilityFunctions::db_to_linear(p_volume_db)); // no value_changed, no loop
+		}
+	}
+};
+```
+
+## Audio Devices
+
+### Overview
+
+`AudioDeviceSettingsServer` stores the output and the input device by name; `Default` follows the system's default device. Device names come from the active audio driver (`AudioServer.get_output_device_list()`), so they only mean something on the same machine. A device that the driver doesn't list (unplugged, another machine) is replaced by `Default`; the file keeps the old name until it is saved again. Device selection works with WASAPI (Windows), PulseAudio and ALSA (Linux) and CoreAudio (macOS); on Android, iOS and the Web the system or browser picks the device and `is_device_selection_supported()` returns `false`. The input device also needs **Audio > Driver > Enable Input**.
+
+### In the editor
+
+`AudioDeviceSettings` is the settings resource of `AudioDeviceSettingsServer`: the output and the input device name.
+
+![Inspector of an AudioDeviceSettings resource](images/Audio-Settings/insp-audio-device-settings.png)
+
+### Project settings
+
+**Project Settings > Settings > Paths > Audio Settings Path** sets the file of the devices; the extension picks the format, for example `user://settings/audio.json`. Empty means `<folder>/audio.<format>` (`user://settings/audio.ini` by default). The **Storage** entries described for the [buses](#project-settings) apply here as well.
+
+![Project Settings, Settings > Paths filtered by "audio"](images/Audio-Settings/ps-settings-paths-audio.png)
+
+### API
+
+`AudioDeviceSettingsServer` is an engine singleton that starts by itself and works like the bus server. The example sets the devices where the driver supports it, reads them, then applies, saves and loads. In C#, the static class has the methods of the server; the methods of `SettingsServer` (`Apply()`, `Save()`, `Load()`) and the signals go through `Singleton`. Full API: [AudioDeviceSettingsServer](Class-AudioDeviceSettingsServer).
+
+**GDScript**
+```gdscript
+extends Node
+
+func _ready() -> void:
+	var devices := AudioDeviceSettingsServer
+
+	# Only some drivers can switch the device; elsewhere it stays "Default".
+	if AudioDeviceSettingsServer.is_device_selection_supported():
+		# Set: a name from AudioServer.get_output_device_list(); "Default" follows the system.
+		devices.set_output_device(AudioServer.get_output_device_list()[0])
+		devices.set_input_device("Default")
+
+	# Get: the pending values.
+	print(devices.get_output_device())  # Default
+	print(devices.get_input_device())  # Default
+
+	# In APPLY_MODE_MANUAL, changes wait for apply().
+	devices.apply()
+	# Autosave writes the file at the end of the frame; save() writes it now.
+	devices.save()
+	# load() reads the file into the pending values; apply() pushes them to the AudioServer.
+	devices.load()
+	devices.apply()
+```
+
+**C#**
+```csharp
+using Godot;
+
+public partial class DeviceOptions : Node
+{
+    public override void _Ready()
+    {
+        // Only some drivers can switch the device; elsewhere it stays "Default".
+        if (AudioDeviceSettingsServer.IsDeviceSelectionSupported())
+        {
+            // Set: a name from AudioServer.GetOutputDeviceList(); "Default" follows the system.
+            AudioDeviceSettingsServer.SetOutputDevice(AudioServer.GetOutputDeviceList()[0]);
+            AudioDeviceSettingsServer.SetInputDevice("Default");
+        }
+
+        // Get: the pending values.
+        GD.Print(AudioDeviceSettingsServer.GetOutputDevice()); // Default
+        GD.Print(AudioDeviceSettingsServer.GetInputDevice()); // Default
+
+        // Methods of the base class SettingsServer go through Singleton.
+        // In APPLY_MODE_MANUAL, changes wait for Apply().
+        AudioDeviceSettingsServer.Singleton.Apply();
+        // Autosave writes the file at the end of the frame; Save() writes it now.
+        AudioDeviceSettingsServer.Singleton.Save();
+        // Load() reads the file into the pending values; Apply() pushes them to the AudioServer.
+        AudioDeviceSettingsServer.Singleton.Load();
+        AudioDeviceSettingsServer.Singleton.Apply();
+    }
+}
+```
+
+**C++ (GDExtension)**
+
+godot-cpp has no generated classes for this engine's own classes unless you regenerate `extension_api.json` with this engine (`--dump-extension-api`); the C++ examples use `Engine::get_singleton()->get_singleton()` and `call()`, which work with any godot-cpp.
+
+```cpp
+#include <godot_cpp/classes/audio_server.hpp>
+#include <godot_cpp/classes/engine.hpp>
+#include <godot_cpp/classes/node.hpp>
+#include <godot_cpp/variant/utility_functions.hpp>
+
+using namespace godot;
+
+class DeviceOptions : public Node {
+	GDCLASS(DeviceOptions, Node)
+
+protected:
+	static void _bind_methods() {}
+
+public:
+	void _ready() override {
+		Object *devices = Engine::get_singleton()->get_singleton("AudioDeviceSettingsServer");
+
+		// Only some drivers can switch the device; elsewhere it stays "Default".
+		if (bool(devices->call("is_device_selection_supported"))) {
+			// Set: a name from AudioServer::get_output_device_list(); "Default" follows the system.
+			devices->call("set_output_device", AudioServer::get_singleton()->get_output_device_list()[0]);
+			devices->call("set_input_device", "Default");
+		}
+
+		// Get: the pending values.
+		String output = devices->call("get_output_device");
+		String input = devices->call("get_input_device");
+		UtilityFunctions::print(output, " ", input); // Default Default
+
+		// In APPLY_MODE_MANUAL, changes wait for apply().
+		devices->call("apply");
+		// Autosave writes the file at the end of the frame; save() writes it now.
+		devices->call("save");
+		// load() reads the file into the pending values; apply() pushes them to the AudioServer.
+		devices->call("load");
+		devices->call("apply");
+	}
+};
+```
+
+Output of the GDScript version on a driver without device selection:
+
+```text
+Default
+Default
+```
+
+### UI / Control
+
+A script for an `OptionButton` that picks the output device. It fills itself with the devices of the driver in `_ready()`, selects the current device, sets the device and saves when the player picks an item, and follows `output_device_changed` when the device changes elsewhere (**Reset**, a loaded file, a cancelled confirmation). `select()` doesn't emit `item_selected`, so there is no loop. Where the driver can't switch the device, the button is disabled and shows only `Default`.
+
+**GDScript**
+```gdscript
+class_name OutputDeviceButton
+extends OptionButton
+
+func _ready() -> void:
+	# Android, iOS and the Web only have "Default": the system or browser picks the device.
+	disabled = not AudioDeviceSettingsServer.is_device_selection_supported()
+	for device in AudioServer.get_output_device_list():
+		add_item(device)
+	_select_device(AudioDeviceSettingsServer.get_output_device())
+	item_selected.connect(_on_item_selected)
+	AudioDeviceSettingsServer.output_device_changed.connect(_select_device)
+
+func _on_item_selected(index: int) -> void:
+	AudioDeviceSettingsServer.set_output_device(get_item_text(index))
+	AudioDeviceSettingsServer.save()
+
+func _select_device(device: String) -> void:
+	# Also called when a reset or a loaded file changed the device.
+	for i in item_count:
+		if get_item_text(i) == device:
+			select(i)  # select() doesn't emit item_selected: no loop
+			return
+```
+
+**C#**
+```csharp
+using Godot;
+
+[GlobalClass]
+public partial class OutputDeviceButton : OptionButton
+{
+    public override void _Ready()
+    {
+        // Android, iOS and the Web only have "Default": the system or browser picks the device.
+        Disabled = !AudioDeviceSettingsServer.IsDeviceSelectionSupported();
+        foreach (string device in AudioServer.GetOutputDeviceList())
+        {
+            AddItem(device);
+        }
+        SelectDevice(AudioDeviceSettingsServer.GetOutputDevice());
+        ItemSelected += OnItemSelected;
+        AudioDeviceSettingsServer.Singleton.OutputDeviceChanged += SelectDevice;
+    }
+
+    private void OnItemSelected(long index)
+    {
+        AudioDeviceSettingsServer.SetOutputDevice(GetItemText((int)index));
+        AudioDeviceSettingsServer.Singleton.Save();
+    }
+
+    private void SelectDevice(string device)
+    {
+        // Also called when a reset or a loaded file changed the device.
+        for (int i = 0; i < ItemCount; i++)
+        {
+            if (GetItemText(i) == device)
+            {
+                Select(i); // Select() doesn't emit ItemSelected: no loop
+                return;
+            }
+        }
+    }
+}
+```
+
+**C++ (GDExtension)**
+
+Register it with `GDREGISTER_RUNTIME_CLASS(OutputDeviceButton);`, so that it runs in the game and not in the editor.
+
+```cpp
+#include <godot_cpp/classes/audio_server.hpp>
+#include <godot_cpp/classes/engine.hpp>
+#include <godot_cpp/classes/option_button.hpp>
+#include <godot_cpp/variant/callable_method_pointer.hpp>
+
+using namespace godot;
+
+class OutputDeviceButton : public OptionButton {
+	GDCLASS(OutputDeviceButton, OptionButton)
+
+	Object *devices = nullptr;
+
+protected:
+	static void _bind_methods() {}
+
+public:
+	void _ready() override {
+		devices = Engine::get_singleton()->get_singleton("AudioDeviceSettingsServer");
+		// Android, iOS and the Web only have "Default": the system or browser picks the device.
+		set_disabled(!bool(devices->call("is_device_selection_supported")));
+		PackedStringArray list = AudioServer::get_singleton()->get_output_device_list();
+		for (const String &device : list) {
+			add_item(device);
+		}
+		select_device(devices->call("get_output_device"));
+		connect("item_selected", callable_mp(this, &OutputDeviceButton::on_item_selected));
+		devices->connect("output_device_changed", callable_mp(this, &OutputDeviceButton::select_device));
+	}
+
+	void on_item_selected(int64_t p_index) {
+		devices->call("set_output_device", get_item_text(p_index));
+		devices->call("save");
+	}
+
+	void select_device(const String &p_device) {
+		// Also called when a reset or a loaded file changed the device.
+		for (int i = 0; i < get_item_count(); i++) {
+			if (get_item_text(i) == p_device) {
+				select(i); // select() doesn't emit item_selected: no loop
+				return;
+			}
 		}
 	}
 };
