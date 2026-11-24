@@ -19,6 +19,14 @@ Runtime loaders turn `.wav` into `AudioStreamWAV`, `.ogg` into `AudioStreamOggVo
 
 Full API: [AudioStreamWAV](Class-AudioStreamWAV), [AudioStreamOggVorbis](Class-AudioStreamOggVorbis), [AudioStreamMP3](Class-AudioStreamMP3), [AudioStreamOpus](Class-AudioStreamOpus).
 
+Audio files in `res://` appear in the FileSystem dock and are imported as before. The runtime loaders add everything outside the project's imported files.
+
+![FileSystem dock with .wav, .mp3, .ogg and .opus files](images/Audio-Files/filesystem-audio.png)
+
+The Import dock options (here those of a WAV) apply to imported files only; a runtime load uses the importer's defaults.
+
+![Import dock of a WAV file](images/Audio-Files/import-wav.png)
+
 ## Play music from the player's folder
 
 **GDScript**

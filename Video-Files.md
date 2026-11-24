@@ -19,6 +19,8 @@ A runtime loader creates a [`VideoStreamTheora`](https://docs.godotengine.org/en
 
 Full API: [ResourceLoader](Class-ResourceLoader).
 
+![FileSystem dock with an .ogv and a .webm file; neither shows an Import tab, since videos are not imported](images/Video-Files/filesystem-video.png)
+
 ## Play a video from any folder
 
 **GDScript**

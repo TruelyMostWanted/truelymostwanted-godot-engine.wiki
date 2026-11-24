@@ -22,6 +22,11 @@ A manifest has `folder_paths` (optionally `recursive`), `file_paths`, `extension
 
 Full API: [FilesManifest](Class-FilesManifest), [FilesManifestServer](Class-FilesManifestServer), [FilesManifestValidation](Class-FilesManifestValidation), [ResourceLoader](Class-ResourceLoader).
 
+
+A manifest is a resource, so it can also be saved as a `.tres` and edited in the Inspector: folders, files, extensions and type hint.
+
+![Inspector of a FilesManifest with type hint, extensions, folder paths and Recursive](images/File-Manifests/insp-files-manifest.png)
+
 ## Load all textures of two folders
 
 **GDScript**

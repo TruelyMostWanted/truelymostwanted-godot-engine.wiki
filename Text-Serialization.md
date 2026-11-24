@@ -107,6 +107,10 @@ Case and a leading dot don't matter: `get_format_from_extension(".YML")` returns
 
 ## Write compact, sorted text
 
+`SerializerOptions` is a resource too: save it as a `.tres` and edit it in the Inspector.
+
+![Inspector of a SerializerOptions resource with Common, CSV, INI and XML options](images/Text-Serialization/insp-serializer-options.png)
+
 Pass a `SerializerOptions` resource. Options a format doesn't use are ignored, so one options resource can serve every format. Without options (`null`), the project settings under `filesystem/resources/text_formats/` apply, the same ones `ResourceSaver` uses.
 
 **GDScript**

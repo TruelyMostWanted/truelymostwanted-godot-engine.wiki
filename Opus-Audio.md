@@ -21,6 +21,10 @@ The `opus` module adds [AudioStreamOpus](Class-AudioStreamOpus) (the resource), 
 
 Drop the `.opus` file into the project. The import dock shows the importer **Opus** with `loop`, `loop_offset`, `bpm`, `beat_count` and `bar_beats`. `load()` returns an `AudioStreamOpus`.
 
+![FileSystem dock with an .opus file next to other audio files](images/Opus-Audio/filesystem-audio.png)
+
+![Import dock of an .opus file: importer Opus with Loop, Loop Offset, BPM, Beat Count and Bar Beats](images/Opus-Audio/import-opus.png)
+
 **GDScript**
 ```gdscript
 var music := load("res://music/theme.opus") as AudioStreamOpus

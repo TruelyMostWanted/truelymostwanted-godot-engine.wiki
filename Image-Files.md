@@ -20,6 +20,10 @@ A runtime loader reads PNG, JPEG, WebP, BMP, TGA, SVG, OpenEXR, Radiance HDR, KT
 
 Full API: [ImageSaveOptions](Class-ImageSaveOptions), [ResourceLoader](Class-ResourceLoader), [ResourceSaver](Class-ResourceSaver).
 
+Compression, mipmaps and the other options of the editor's Import dock apply to imported images only; a runtime load has none of them.
+
+![Import dock of a PNG with Compress, Mipmaps and Roughness options](images/Image-Files/import-image.png)
+
 ## Show a picture from the player's folder
 
 **GDScript**

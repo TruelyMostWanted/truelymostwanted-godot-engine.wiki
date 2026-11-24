@@ -28,6 +28,8 @@ Full API: [InputIconSet](Class-InputIconSet), [InputIconServer](Class-InputIconS
 
 In the FileSystem dock: **New Resource > InputIconSet**. The Inspector shows one slot per value, grouped as **Keyboard**, **Mouse**, **Gamepad Buttons** and **Gamepad Axes**; drag the images of a prompt pack (for example a CC0 pack) onto the slots. Only filled slots are saved.
 
+![Inspector of an InputIconSet: the Fallback group and the first keyboard slots](images/Input-Icons/insp-input-icon-set.png)
+
 From code:
 
 **GDScript**

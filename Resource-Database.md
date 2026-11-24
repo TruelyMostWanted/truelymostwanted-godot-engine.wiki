@@ -22,6 +22,10 @@ Full API: [ResourceDatabase](Class-ResourceDatabase), [PreloadList](Class-Preloa
 
 ## Preload the items of the game
 
+A `PreloadList` can be saved as a `.tres` and edited in the Inspector: resources, paths, manifests and keys.
+
+![Inspector of a PreloadList with two paths](images/Resource-Database/insp-preload-list.png)
+
 `preload_from_list()` loads on its own thread by default and emits `preload_finished` on the main thread.
 
 **GDScript**

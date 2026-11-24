@@ -20,6 +20,8 @@ A runtime loader reads the file into `FontFile.data` (or, for BMFont, builds the
 
 Full API: [FontFile](Class-FontFile), [ResourceLoader](Class-ResourceLoader), [ResourceSaver](Class-ResourceSaver).
 
+![FileSystem dock with .ttf, .woff2 and .otf files](images/Font-Files/filesystem-fonts.png)
+
 ## Use a font the player added
 
 **GDScript**
@@ -73,6 +75,10 @@ A BMFont has no `data`, so it can't be saved as `.fnt`; save it as `.tres` or `.
 ## Ship a raw font file in an export
 
 An imported font exists in the export only in its imported form. To ship the file itself (for example the pages of a BMFont, which must be raw PNG files), select it in the FileSystem dock and set **Import As** to **Keep File (exported as is)** in the Import dock. The file is then exported unchanged and loads with the runtime loader. A file with **Skip File** loads with the runtime loader as well.
+
+![Import dock of a font: Import As, Rendering options and the Reimport button](images/Font-Files/import-font.png)
+
+Scroll to the top of the Import dock and open the **Import As** list to switch to **Keep File (exported as is)** or **Skip File**.
 
 ## Load a shader from user://
 
