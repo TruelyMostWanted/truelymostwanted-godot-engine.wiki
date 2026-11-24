@@ -57,7 +57,7 @@ public partial class BuildStreamingPack : EditorScript
 
 ## Tutorials
 
-- [Guide: Streaming Assets, Pack mode](Streaming-Assets#pack-mode)
+- [Guide: Streaming Assets, Pack mode](Streaming-Assets#ship-the-files-as-a-pack)
 
 ## Methods
 

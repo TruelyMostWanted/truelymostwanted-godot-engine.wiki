@@ -48,7 +48,7 @@ A sprite sheet with named regions of any size.
 
 A `SpriteSheet` references exactly one `Texture2D` (the sprite sheet, see [texture](#texture)) and maps sprite names to rectangles in pixels of that texture (see [regions](#regions)). The regions may have any size. Each region is available by name as an `AtlasTexture` through [get_region_texture](#get_region_texture); these textures always reference the atlas texture and are updated when the atlas changes.
 
-Besides `.tres`, an atlas is read from and written to three fixed text layouts (JSON, CSV, INI) with `load_from_text()` and `to_text()` and can import TexturePacker JSON files (Hash and Array). The layouts are described in the guide [Sprite-Sheet](Sprite-Sheet#json-csv-and-ini). Loading is all-or-nothing: on an error, the atlas is not changed and the error message names the sprite.
+Besides `.tres`, an atlas is read from and written to three fixed text layouts (JSON, CSV, INI) with `load_from_text()` and `to_text()` and can import TexturePacker JSON files (Hash and Array). The layouts are described in the guide [Sprite-Sheet](Sprite-Sheet#load-regions-from-json-csv-or-ini). Loading is all-or-nothing: on an error, the atlas is not changed and the error message names the sprite.
 
 Like other resources, a `SpriteSheet` is not thread-safe. Use it from one thread at a time.
 

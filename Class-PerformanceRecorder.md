@@ -168,7 +168,7 @@ void unregister_metric_source(const StringName &p_name); // A running recording 
 
 A profile selects sources by name in `metric_sources`; the columns are named `<source>/<value>`.
 
-In .NET builds, the C# module registers the source `dotnet` (garbage collector, allocations, thread pool, lock contention, JIT; 15 values plus 3 per-row deltas), also available as `Performance` custom monitors `dotnet/<name>`. Not available on Web. See [Performance-Recorder: .NET runtime metrics](Performance-Recorder#net-runtime-metrics).
+In .NET builds, the C# module registers the source `dotnet` (garbage collector, allocations, thread pool, lock contention, JIT; 15 values plus 3 per-row deltas), also available as `Performance` custom monitors `dotnet/<name>`. Not available on Web. See [Performance-Recorder: .NET runtime metrics](Performance-Recorder#record-net-runtime-metrics).
 
 ## Method Descriptions
 

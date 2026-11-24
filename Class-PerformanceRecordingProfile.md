@@ -121,7 +121,7 @@ If `true`, every custom monitor of `Performance` that exists when recording star
 ### metric_sources
 `PackedStringArray` **metric_sources** = `PackedStringArray()`
 
-Names of native metric sources to record, for example `"dotnet"` for the .NET runtime metrics in .NET builds (see [Performance-Recorder: .NET runtime metrics](Performance-Recorder#net-runtime-metrics)). Each value of a source gets a column `source/value`. Sources that are not registered are skipped with a warning.
+Names of native metric sources to record, for example `"dotnet"` for the .NET runtime metrics in .NET builds (see [Performance-Recorder: .NET runtime metrics](Performance-Recorder#record-net-runtime-metrics)). Each value of a source gets a column `source/value`. Sources that are not registered are skipped with a warning.
 
 ### metrics
 `PackedStringArray` **metrics** = `PackedStringArray()`

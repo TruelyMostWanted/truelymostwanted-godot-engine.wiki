@@ -2,24 +2,26 @@
 
 `HTTPRequestTarget` is a `Resource` that describes one HTTP request: URL, method, query, headers and a typed body (none, text, JSON, URL-encoded form, binary). It can be edited in the Inspector, saved as `.tres` and reused by many nodes. `{name}` placeholders are filled from a dictionary when the request is sent. `HTTPRequest.request_target()` sends it, and the answer arrives as an `HTTPResponse` (result, status code, headers, body, helpers) through the new signal `response_received`, which is emitted for every request, also for `request()` and `request_raw()`.
 
+Full API: [HTTPRequestTarget](Class-HTTPRequestTarget), [HTTPResponse](Class-HTTPResponse), [HTTPRequest](Class-HTTPRequest).
+
 <!-- toc -->
 **Contents**
 
-1\. [Quick start](#quick-start)<br>
-2\. [Reference](#reference)<br>
-&emsp;2.1\. [Placeholders](#placeholders)<br>
-&emsp;2.2\. [Query and body encoding](#query-and-body-encoding)<br>
-&emsp;2.3\. [Per-request options](#per-request-options)<br>
-&emsp;2.4\. [Class names](#class-names)<br>
-3\. [Platforms](#platforms)<br>
-4\. [Limitations](#limitations)
+1\. [Send a request described by a resource](#send-a-request-described-by-a-resource)<br>
+2\. [Edit a request in the Inspector](#edit-a-request-in-the-inspector)<br>
+3\. [Fill placeholders](#fill-placeholders)<br>
+4\. [Encode the query and the body](#encode-the-query-and-the-body)<br>
+5\. [Set options per request](#set-options-per-request)<br>
+6\. [Class names in C#](#class-names-in-c)<br>
+7\. [Platforms](#platforms)<br>
+8\. [Limitations](#limitations)
 <!-- /toc -->
 
-## Quick start
+## Send a request described by a resource
 
 Saved target (`echo_target.tres`), created in the Inspector or in code:
 
-```
+```ini
 [gd_resource type="HTTPRequestTarget" format=3]
 
 [resource]
@@ -120,19 +122,11 @@ void MyNode::_on_response_received(const Ref<HTTPResponse> &p_response) {
 }
 ```
 
-## Reference
-
-| Member | Purpose |
-|---|---|
-| `HTTPRequest.request_target(target, variables = {})` | Build and send the request; same errors as `request()`, `ERR_INVALID_PARAMETER` for `null`. |
-| `HTTPRequest.response_received(response)` | Emitted after `request_completed` for every request; `response.target` is the sent target, `null` for `request()`. |
-| `HTTPRequestTarget.build_url()`, `build_headers()`, `build_body()` | Show the built request without sending it (all take `variables`). |
-| `HTTPRequestTarget.fill_placeholders(text, variables)`, `encode_query(dict)`, `get_content_type_for(body_type)` | Static helpers. |
-| `HTTPResponse` | `result`, `status_code`, `headers`, `raw_headers`, `body`, `target`; `is_success()`, `get_json()`, `get_text()`, `get_header(name)`. |
+## Edit a request in the Inspector
 
 In the Inspector only the body fields of the selected body type are shown (`body_text`, `body_fields` or `body_data`), plus a read-only **Request Preview**.
 
-### Placeholders
+## Fill placeholders
 
 `{name}` in `url`, `headers`, `query`, `body_text` and `body_fields` (also inside nested arrays and dictionaries) is replaced by the matching entry of `variables`, converted to a string. Unknown placeholders stay unchanged; `body_data` is never changed. Placeholders in `url` are not URI-encoded (one can hold a host or several path segments); put user input into `query`, which is encoded. In a JSON body the filled value is escaped.
 
@@ -151,7 +145,7 @@ UtilityFunctions::print(target->build_url(variables));
 UtilityFunctions::print(HTTPRequestTarget::fill_placeholders("Hello {player}", variables));
 ```
 
-### Query and body encoding
+## Encode the query and the body
 
 - **Query:** keys and values are URI-encoded, an `Array` value repeats the key, a `null` value adds only the key (rules of `HTTPClient.query_string_from_dict()`). An existing query string in `url` is extended with `&`; a fragment stays at the end.
 - **None:** no body, no `Content-Type`. **Text:** `body_text`, `text/plain; charset=utf-8`.
@@ -174,7 +168,7 @@ fields["flag"] = Variant();
 UtilityFunctions::print(HTTPRequestTarget::encode_query(fields));
 ```
 
-### Per-request options
+## Set options per request
 
 `timeout`, `accept_gzip` and `max_redirects` of the target replace the node's values for that one request; the node's properties do not change.
 
@@ -197,17 +191,16 @@ target->set_max_redirects(2);
 request->request_target(target, variables);
 ```
 
-### Class names
+## Class names in C#
 
 Godot writes acronyms in capitals (`HTTPRequest`, `HTTPClient`), so the new classes are `HTTPRequestTarget` and `HTTPResponse` in GDScript and C++. The C# glue turns them into `HttpRequestTarget` and `HttpResponse`, next to `HttpRequest` and `HttpClient`.
 
 ## Platforms
 
-| Platform | Works | Notes |
-|---|---|---|
-| Windows, Linux, macOS, iOS | ✔ | |
-| Android | ✔ | Needs the `INTERNET` permission in the export preset, as for `HTTPRequest`. |
-| Web | ✔ | The browser's fetch sends the request, so CORS applies. The browser may override some headers (for example `Accept-Encoding`). `max_redirects` is ignored. `use_threads` is ignored in single-threaded builds. |
+Works on Windows, Linux, macOS, iOS.
+
+- **Android**: Needs the `INTERNET` permission in the export preset, as for `HTTPRequest`.
+- **Web**: The browser's fetch sends the request, so CORS applies. The browser may override some headers (for example `Accept-Encoding`). `max_redirects` is ignored. `use_threads` is ignored in single-threaded builds.
 
 ## Limitations
 
@@ -216,5 +209,4 @@ Godot writes acronyms in capitals (`HTTPRequest`, `HTTPClient`), so the new clas
 - Placeholders without a value stay in the text unchanged. Check your `variables`.
 - Do not start several requests on one `HTTPRequest` node at the same time; use one node per request, as with `request()`.
 
-Classes: [HTTPRequestTarget](Class-HTTPRequestTarget), [HTTPResponse](Class-HTTPResponse), [HTTPRequest](Class-HTTPRequest).
 Issue: #100

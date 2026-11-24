@@ -8,22 +8,24 @@
 - **Pause and scene rules**; **low memory** (path entries load when they start); **signals** on the main thread.
 - **Ducking while speaking**: chosen channels fade down while `TTSServer` speaks, or by hand for dialog.
 
+Full API: [AudioMixerServer](Class-AudioMixerServer), [AudioMixerChannel](Class-AudioMixerChannel), [AudioMixerLayout](Class-AudioMixerLayout).
+
 <!-- toc -->
 **Contents**
 
-1\. [Quick start](#quick-start)<br>
-2\. [Reference](#reference)<br>
-&emsp;2.1\. [Queue modes](#queue-modes)<br>
-&emsp;2.2\. [Fades](#fades)<br>
-&emsp;2.3\. [One-shots](#one-shots)<br>
-&emsp;2.4\. [Pause and scene changes](#pause-and-scene-changes)<br>
-&emsp;2.5\. [Signals](#signals)<br>
-&emsp;2.6\. [Ducking while speaking](#ducking-while-speaking)<br>
-3\. [Platforms](#platforms)<br>
-4\. [Limitations](#limitations)
+1\. [Play music on a channel](#play-music-on-a-channel)<br>
+2\. [Control a channel](#control-a-channel)<br>
+3\. [Choose how the queue plays](#choose-how-the-queue-plays)<br>
+4\. [Fade in and out](#fade-in-and-out)<br>
+5\. [Play a sound effect once](#play-a-sound-effect-once)<br>
+6\. [Pause the game or change the scene](#pause-the-game-or-change-the-scene)<br>
+7\. [React to track changes](#react-to-track-changes)<br>
+8\. [Lower the music while a voice speaks](#lower-the-music-while-a-voice-speaks)<br>
+9\. [Platforms](#platforms)<br>
+10\. [Limitations](#limitations)
 <!-- /toc -->
 
-## Quick start
+## Play music on a channel
 
 The easiest way is an `AudioMixerLayout` resource (one `AudioMixerChannel` per channel, saved as `.tres`) set in the project setting `audio/mixer/default_layout`; it loads on the first call to the mixer (not in the editor). In code, use `add_channel()` or `apply_layout()`. The `bus` of a channel must exist; otherwise the voice plays on `Master` with one warning.
 
@@ -107,18 +109,7 @@ AudioMixerServer::get_singleton()->play("music", "res://music/title.ogg");
 
 The channel name is the property `channel_name` (not `name`: `Resource` has `resource_name`). In GDScript use `StringName` literals (`&"music"`). `add_channel()` replaces a channel with the same name (running voices keep playing, the queue is kept); changing a property of an added channel needs another `add_channel()`. `has_channel()`, `get_channel()`, `get_channel_names()`, `remove_channel()` manage the list; `apply_layout()` stops and removes all channels first.
 
-## Reference
-
-| Method | Purpose |
-|---|---|
-| `play(channel, stream = null, from_position = 0)` | Play the queue entry at the cursor (or the first), or a stream or path directly (queue untouched). Stops the voices already playing there. A path loads when the voice starts. |
-| `stop(channel, fade_time)`, `stop_all()` | Stop with an optional linear fade-out; queue and cursor are kept. |
-| `pause(channel)`, `resume(channel)`, `is_paused()`, `is_playing()` | `is_paused()` is also `true` when the tree pauses the channel. |
-| `seek()`, `get_playback_position()`, `get_channel_playback()` | Position; the playback of the current voice (for example an `AudioStreamGeneratorPlayback`). |
-| `enqueue(channel, stream, at)`, `dequeue()`, `clear_queue()`, `get_queue()`, `get_queue_index()` | Queue; `dequeue()` removes the last entry by default; `clear_queue()` sets the cursor to `-1`; `get_queue()` returns paths (empty for streams without one). |
-| `play_next()`, `play_previous()`, `set_queue_index()` | Move the cursor; if playing, equal-power cross-fade to the new entry. A negative `fade_time` (default) uses `default_fade_time`, `0.0` switches at once. If not playing, only the cursor moves. |
-| `fade_in()`, `fade_out()`, `cross_fade()`, `set_channel_volume_db()`, `is_fading()`, `get_fade_gain()` | Fades. |
-| `play_one_shot(channel, stream, volume_db, pitch_scale)`, `get_voice_count()` | Overlapping sounds. |
+## Control a channel
 
 ```gdscript
 AudioMixerServer.play(&"music", null, 30.0)   # Queue entry, from second 30.
@@ -154,7 +145,7 @@ mixer->set_queue_index("music", 1);
 mixer->clear_queue("music");
 ```
 
-### Queue modes
+## Choose how the queue plays
 
 | Mode | At the end of an entry | `play_next()` at the last entry | `play_previous()` at the first entry |
 |---|---|---|---|
@@ -164,7 +155,7 @@ mixer->clear_queue("music");
 
 The mixer checks once per frame whether a stream ended and starts the next entry; with `loop_current_entry = true` the same entry starts again. Path entries are loaded when they start and released afterwards; `preload_next = true` loads the next path entry in a worker thread (not in shuffle mode). If you `dequeue()` the current entry it keeps playing, and the cursor moves to the entry before it.
 
-### Fades
+## Fade in and out
 
 The voice volume is the product of the voice's **fade gain** (0.0 to 1.0), the **channel volume** (`set_channel_volume_db()`, starts at `volume_db`) and the **bus volume**, which belongs to `AudioServer` and is never changed by the mixer (so a player's `Music` bus volume and the channel volume do not interfere).
 
@@ -212,7 +203,7 @@ mixer->cross_fade("music", "res://music/boss.ogg", 3.0f);
 mixer->set_channel_volume_db("music", -12.0f, 0.5f);
 ```
 
-### One-shots
+## Play a sound effect once
 
 At most `max_polyphony` one-shots play at once per channel; the oldest is stopped when another starts. One-shots emit no signals, and `stop()` and `fade_out()` stop them at once.
 
@@ -227,7 +218,7 @@ AudioMixerServer.PlayOneShot("sfx", "res://sfx/hit.wav", -3.0f, (float)GD.RandRa
 AudioMixerServer::get_singleton()->play_one_shot("sfx", "res://sfx/hit.wav", -3.0f, 1.1f);
 ```
 
-### Pause and scene changes
+## Pause the game or change the scene
 
 A channel with `pause_with_tree = true` pauses while `SceneTree.paused` is `true` and resumes with it (it stays paused until the tree resumes, even after `resume()`); with `false` (default) it keeps playing, which suits music in a pause menu. `stop_on_scene_change = true` stops voices that started in another scene after `change_scene_to_file()` or `change_scene_to_packed()`, fading out with `default_fade_time`; with `false` (default) music survives scene changes. Both do nothing if the main loop is not a `SceneTree`. The mixer updates once per frame, also while the tree is paused, so queues, fades and signals work in a pause menu.
 
@@ -273,14 +264,7 @@ AudioMixerServer::get_singleton()->pause("music");
 AudioMixerServer::get_singleton()->resume("music");
 ```
 
-### Signals
-
-| Signal | Emitted when |
-|---|---|
-| `channel_started(channel, index, stream_path)` | a new current voice starts, by a call or the queue; `index` is `-1` for a direct `play()` |
-| `channel_finished(channel, index)` | the current voice reaches the end of its stream (not for stopped or faded voices) |
-| `queue_finished(channel)` | the last entry ends in `QUEUE_MODE_STOP` |
-| `fade_finished(channel)` | a fade ends, at most once per frame and channel |
+## React to track changes
 
 **GDScript**
 ```gdscript
@@ -313,19 +297,17 @@ void Player::_on_started(const StringName &p_channel, int64_t p_index, const Str
 }
 ```
 
-### Ducking while speaking
+## Lower the music while a voice speaks
 
 Channels can lower their volume while [`TTSServer`](Text-to-Speech) speaks and restore it afterwards, so spoken text (accessibility, narration) stays understandable over music. OS speech does not pass through `AudioServer`, so it cannot be put on a bus; the mixer follows the `TTSServer` signals instead.
 
-| Setting / method | Purpose |
-|---|---|
-| `AudioMixerChannel.duck_on_tts` (default `false`) | The channel ducks while any utterance is active (from the first `utterance_started` until the last `utterance_ended` or `utterance_canceled`). Overlapping utterances keep it ducked until the last one ends. |
-| `AudioMixerChannel.duck_volume_db` (default `-12`) | Offset in dB while ducked, `-80` to `0`. |
-| `AudioMixerChannel.duck_fade_time` (default `0.25` s) | Fade down and back up. |
-| `set_ducking_enabled(enabled)`, `is_ducking_enabled()` | Global switch, for example an accessibility option (default on). Disabling restores the channels; utterances are still counted. |
-| `duck(channel, volume_db, fade_time = -1)`, `unduck(channel, fade_time = -1)` | Manual ducking, for dialog played as normal audio. `-1` uses `duck_fade_time`. A manual and a TTS duck do not add up: the lower volume wins. |
-| `is_ducked(channel)`, `get_duck_volume_db(channel)`, `get_active_utterance_count()` | State; `get_duck_volume_db()` returns the current offset, also during the fade. |
-| signal `ducking_changed(channel, ducked)` | A channel starts or stops ducking. |
+- `AudioMixerChannel.duck_on_tts` (default `false`): The channel ducks while any utterance is active (from the first `utterance_started` until the last `utterance_ended` or `utterance_canceled`). Overlapping utterances keep it ducked until the last one ends.
+- `AudioMixerChannel.duck_volume_db` (default `-12`): Offset in dB while ducked, `-80` to `0`.
+- `AudioMixerChannel.duck_fade_time` (default `0.25` s): Fade down and back up.
+- `set_ducking_enabled(enabled)`, `is_ducking_enabled()`: Global switch, for example an accessibility option (default on). Disabling restores the channels; utterances are still counted.
+- `duck(channel, volume_db, fade_time = -1)`, `unduck(channel, fade_time = -1)`: Manual ducking, for dialog played as normal audio. `-1` uses `duck_fade_time`. A manual and a TTS duck do not add up: the lower volume wins.
+- `is_ducked(channel)`, `get_duck_volume_db(channel)`, `get_active_utterance_count()`: State; `get_duck_volume_db()` returns the current offset, also during the fade.
+- signal `ducking_changed(channel, ducked)`: A channel starts or stops ducking.
 
 The ducking offset is added to the channel volume: a voice plays at `db_to_linear(channel volume + duck offset)` × its fade gain × the bus volume. A `fade_out()` started while ducked still ends at silence and stops the voice; ending the speech afterwards does not bring it back. The ducking settings apply on the next frame, also to channels that are already added. The duck fade also runs while a channel is paused.
 
@@ -417,5 +399,4 @@ AudioMixerServer::get_singleton()->set_ducking_enabled(false); // Accessibility 
 - Headless (`--headless`): the dummy audio driver runs, so playbacks start, report positions and end without sound.
 - **Ducking** follows every utterance whose events reach `TTSServer`, including direct `DisplayServer.tts_speak()` calls. Where text to speech is unavailable (headless, disabled project setting, Linux without speech-dispatcher), it never triggers; `duck()` and `unduck()` work everywhere. No sidechain compression: for bus-level ducking of game audio use `AudioEffectCompressor` with a sidechain.
 
-Classes: [AudioMixerServer](Class-AudioMixerServer), [AudioMixerChannel](Class-AudioMixerChannel), [AudioMixerLayout](Class-AudioMixerLayout).
 Issues: #74, #76

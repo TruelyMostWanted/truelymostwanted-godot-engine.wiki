@@ -18,22 +18,24 @@ It works in release builds, without the editor or debugger, on Windows, Linux, m
 | [PerformanceRecorder](Class-PerformanceRecorder) | singleton: start, stop, flush, push metrics, read columns |
 | [PerformanceRecordingProfile](Class-PerformanceRecordingProfile) | `Resource`: columns, intervals, buffer size, CSV path |
 
+Full API: [PerformanceRecorder](Class-PerformanceRecorder), [PerformanceRecordingProfile](Class-PerformanceRecordingProfile).
+
 <!-- toc -->
 **Contents**
 
-1\. [Quick start](#quick-start)<br>
-2\. [Choosing the columns with a profile](#choosing-the-columns-with-a-profile)<br>
-3\. [Pushing your own metrics](#pushing-your-own-metrics)<br>
-4\. [Starting from the project settings or the command line](#starting-from-the-project-settings-or-the-command-line)<br>
-5\. [Keeping only the last seconds](#keeping-only-the-last-seconds)<br>
+1\. [Record frame times to a CSV file](#record-frame-times-to-a-csv-file)<br>
+2\. [Choose the columns with a profile](#choose-the-columns-with-a-profile)<br>
+3\. [Push your own metrics](#push-your-own-metrics)<br>
+4\. [Start from the project settings or the command line](#start-from-the-project-settings-or-the-command-line)<br>
+5\. [Keep only the last seconds](#keep-only-the-last-seconds)<br>
 6\. [Mobile, Web and platforms](#mobile-web-and-platforms)<br>
-7\. [.NET runtime metrics](#net-runtime-metrics)<br>
-8\. [Native metric sources (C++ modules)](#native-metric-sources-c-modules)<br>
+7\. [Record .NET runtime metrics](#record-net-runtime-metrics)<br>
+8\. [Add a metric source in a C++ module](#add-a-metric-source-in-a-c-module)<br>
 9\. [Cost](#cost)<br>
 10\. [Limitations](#limitations)
 <!-- /toc -->
 
-## Quick start
+## Record frame times to a CSV file
 
 Without a profile, the recorder uses the default columns: `frame`, `time_usec`, `frame_time`, `process_time`, `physics_time`, `physics_steps`, `process_memory`, `recorder_time`, and the monitors `time/fps`, `memory/static`, `object/objects`, `object/nodes`, `raster/total_objects_drawn`, `raster/total_primitives_drawn`, `raster/total_draw_calls`, `video/video_mem`. The file goes to `user://performance/<date>_<time>.csv`.
 
@@ -42,7 +44,6 @@ Without a profile, the recorder uses the default columns: `frame`, `time_usec`, 
 func _ready() -> void:
 	PerformanceRecorder.recording_stopped.connect(func(path): print("CSV written to ", ProjectSettings.globalize_path(path)))
 	PerformanceRecorder.start()
-
 
 func _exit_tree() -> void:
 	PerformanceRecorder.stop()
@@ -79,7 +80,7 @@ void Game::_exit_tree() {
 
 A CSV file looks like this (times in microseconds, memory in bytes):
 
-```
+```csv
 frame,time_usec,frame_time,process_time,physics_time,physics_steps,process_memory,recorder_time,time/fps,...
 1203,16702,2310,1904,288,1,187654144,3,60,...
 1204,33391,2276,1880,0,0,187654144,2,60,...
@@ -87,7 +88,7 @@ frame,time_usec,frame_time,process_time,physics_time,physics_steps,process_memor
 
 Missing values are empty cells, for example a metric that was never set.
 
-## Choosing the columns with a profile
+## Choose the columns with a profile
 
 A `PerformanceRecordingProfile` selects the columns, intervals and output. Create one in the Inspector (**New Resource > PerformanceRecordingProfile**) and save it as `.tres`, or build it in code.
 
@@ -140,7 +141,7 @@ PerformanceRecorder::get_singleton()->start(profile);
 
 Set `include_custom_monitors` to also record every custom monitor of `Performance` (they call a `Callable` per row, so they are opt-in).
 
-## Pushing your own metrics
+## Push your own metrics
 
 Register a metric once, keep its id, and set it whenever it changes. A **gauge** keeps its value; a **counter** is summed and reset after each row. `set_metric()` and `add_metric()` are lock-free and can be called from any thread.
 
@@ -149,10 +150,8 @@ Register a metric once, keep its id, and set it whenever it changes. A **gauge**
 var enemies_id := PerformanceRecorder.register_metric(&"enemies_alive")
 var spawned_id := PerformanceRecorder.register_metric(&"enemies_spawned", PerformanceRecorder.METRIC_COUNTER)
 
-
 func _process(_delta: float) -> void:
 	PerformanceRecorder.set_metric(enemies_id, get_tree().get_node_count_in_group(&"enemies"))
-
 
 func spawn_enemy() -> void:
 	PerformanceRecorder.add_metric(spawned_id, 1)
@@ -180,7 +179,7 @@ PerformanceRecorder::get_singleton()->set_metric(enemies_id, enemies.size());
 
 The columns are fixed when recording starts. With an empty `metrics` list, every metric registered at that moment is recorded. Metrics named in `metrics` that are not registered yet are registered as gauges, so a profile used at startup can list metrics the game registers later.
 
-## Starting from the project settings or the command line
+## Start from the project settings or the command line
 
 | Way | How |
 |---|---|
@@ -190,13 +189,13 @@ The columns are fixed when recording starts. With an empty `metrics` list, every
 
 The project settings take effect in the running game, not in the editor. Use feature tags to record only in some exports, for example `debug/performance_recording/enabled.web = false`. The command line options also work with release export templates. For a reproducible benchmark run:
 
-```
+```powershell
 game.exe --record-performance user://bench.csv --record-performance-profile res://perf/bench.tres --fixed-fps 60 --quit-after 3600
 ```
 
 `--fixed-fps` gives every frame the same delta, `--quit-after` stops after 3600 frames; the remaining rows are written when the engine quits.
 
-## Keeping only the last seconds
+## Keep only the last seconds
 
 With `flush_interval_frames = 0` nothing is written until `flush()` or `stop()`, and the ring buffer keeps only the last `buffer_frames` rows. Use it to capture "the last 10 seconds before a hitch", or for in-game graphs with `get_column()`.
 
@@ -208,7 +207,6 @@ func _ready() -> void:
 	profile.buffer_frames = 600 # 10 s at 60 FPS.
 	profile.output_path = "user://hitches/{date}_{time}.csv"
 	PerformanceRecorder.start(profile)
-
 
 func _process(delta: float) -> void:
 	if delta > 0.1:
@@ -258,7 +256,7 @@ PackedFloat64Array frame_times = PerformanceRecorder::get_singleton()->get_colum
 | Android, iOS | yes | yes | Vulkan/Metal yes, Compatibility 0 |
 | Web | yes (single-threaded, flush split by budget) | yes (heap size) | 0 |
 
-## .NET runtime metrics
+## Record .NET runtime metrics
 
 In .NET builds of Godot, the C# module registers the native metric source **`dotnet`** as soon as the .NET runtime is initialized. Add `"dotnet"` to `metric_sources` of the profile to record garbage collector, allocation, thread pool and JIT values next to the frame times. The same values are also `Performance` custom monitors `dotnet/<name>`, so they show up in the editor's **Debugger > Monitors** tab while the game runs.
 
@@ -330,7 +328,7 @@ void Game::_ready() {
 
 A CSV file with the source looks like this:
 
-```
+```csv
 frame,...,dotnet/gc_allocated_bytes,...,dotnet/gc_collections_gen0,...,dotnet/gc_allocated_bytes_delta,dotnet/gc_collections_delta,dotnet/gc_pause_delta_ms
 1203,...,48211456,...,12,...,,,
 1204,...,48236032,...,12,...,24576,0,0
@@ -349,7 +347,7 @@ frame,...,dotnet/gc_allocated_bytes,...,dotnet/gc_collections_gen0,...,dotnet/gc
 
 The default profile does not include `dotnet`; the source is also absent in builds without .NET. `PerformanceRecorder.has_metric_source(&"dotnet")` tells whether it is available.
 
-## Native metric sources (C++ modules)
+## Add a metric source in a C++ module
 
 Engine modules can add their own columns through the C++ interface `PerformanceRecorder::MetricSource`. A profile selects a source by name in `metric_sources`; its columns are named `<source>/<value>`. This is not exposed to scripts or GDExtension: push metrics with `set_metric()` instead.
 
@@ -391,5 +389,6 @@ PerformanceRecorder::get_singleton()->unregister_metric_source("my_module");
 - Summary statistics (min, average, percentiles) and budget checks come with [#80](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/80).
 - No editor UI, no binary format, no network streaming. For zone-level analysis use an external profiler build (`profiler=tracy`).
 
-Classes: [PerformanceRecorder](Class-PerformanceRecorder), [PerformanceRecordingProfile](Class-PerformanceRecordingProfile). Process memory: [Process-Memory](Process-Memory).
-Issues: #78, #79 (.NET runtime metrics)
+See also: [Process-Memory](Process-Memory).
+
+Issues: #78, #79

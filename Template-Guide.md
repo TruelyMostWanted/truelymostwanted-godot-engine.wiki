@@ -1,22 +1,29 @@
 > Template for a feature guide. Name the page after the topic, e.g. `Path-Prefixes` (not after the branch), and add it to the topic table in `Home` and to `_Sidebar`.
-> Keep it short and direct: purpose, quick start, reference table, platforms, limitations. Every example shows GDScript, C# and C++ (GDExtension). Remove this note.
+> A guide explains and builds understanding: what it is for, how it works (one short paragraph), then tasks. Each task: a heading that says what the reader wants to do, one or two sentences, then code in GDScript, C# and C++ (GDExtension); optionally the resulting file or an editor screenshot (`images/<Page>/<name>.png`). No tables of methods, properties or signals: they belong in the `Class-*` pages. Small tables that help a decision may stay. Every code block has a language tag. Remove this note.
 
 # Feature title
 
-Purpose of the feature in 2-3 sentences: what it does and which problem it solves.
+What the feature is for, in two or three sentences: the problem it solves for a game.
 
 <!-- toc -->
 **Contents**
 
-1\. [Quick start](#quick-start)<br>
-2\. [Reference](#reference)<br>
-3\. [Platforms](#platforms)<br>
-4\. [Limitations](#limitations)
+1\. [How it works](#how-it-works)<br>
+2\. [Do the first task](#do-the-first-task)<br>
+3\. [Do the next task](#do-the-next-task)<br>
+4\. [Platforms](#platforms)<br>
+5\. [Limitations](#limitations)
 <!-- /toc -->
 
-## Quick start
+## How it works
 
-Minimal working example.
+One short paragraph on the idea behind it.
+
+Full API: [ClassName](Class-ClassName).
+
+## Do the first task
+
+One or two sentences.
 
 **GDScript**
 ```gdscript
@@ -30,23 +37,16 @@ Minimal working example.
 ```cpp
 ```
 
-## Reference
+## Do the next task
 
-| Method | Purpose |
-|---|---|
-| `method()` | What it does. |
+One or two sentences, then the code.
 
 ## Platforms
 
-| Platform | Works | Notes |
-|---|---|---|
-| Windows, Linux, macOS | ✔ | |
-| Android, iOS | ✔ | |
-| Web | ✔ / ✘ | single-threaded export, `user://` in IndexedDB, … |
+Works on all platforms. Notes for the Web (single-threaded, files only in `user://` and the PCK), Android and iOS.
 
 ## Limitations
 
 - What the feature deliberately does not do, and known limits.
 
-Classes: [ClassName](Class-ClassName).
 Issue: #N

@@ -8,24 +8,26 @@
 - **Predictable errors:** a command that cannot run prints one message, returns an `Error` and changes nothing.
 - **Low memory:** streams load on first use through the resource cache; `preload_streams()` loads them early.
 
+Full API: [AudioCommand](Class-AudioCommand), [AudioCommandList](Class-AudioCommandList), [AudioMixerServer](Class-AudioMixerServer).
+
 <!-- toc -->
 **Contents**
 
-1\. [Quick start](#quick-start)<br>
-2\. [Reference](#reference)<br>
-&emsp;2.1\. [A soundboard from a CSV file](#a-soundboard-from-a-csv-file)<br>
-&emsp;2.2\. [Groups](#groups)<br>
-&emsp;2.3\. [Which properties each command uses](#which-properties-each-command-uses)<br>
-&emsp;2.4\. [Fade time and loop mode](#fade-time-and-loop-mode)<br>
-&emsp;2.5\. [Errors and return codes](#errors-and-return-codes)<br>
-&emsp;2.6\. [Named commands and collisions](#named-commands-and-collisions)<br>
-&emsp;2.7\. [Streams: loading, cache and preload](#streams-loading-cache-and-preload)<br>
-&emsp;2.8\. [Default commands and the signal](#default-commands-and-the-signal)<br>
-3\. [Platforms](#platforms)<br>
-4\. [Limitations](#limitations)
+1\. [Drive the mixer with command resources](#drive-the-mixer-with-command-resources)<br>
+2\. [Run commands from code](#run-commands-from-code)<br>
+3\. [Build a soundboard from a CSV file](#build-a-soundboard-from-a-csv-file)<br>
+4\. [Group commands](#group-commands)<br>
+5\. [See which properties a command uses](#see-which-properties-a-command-uses)<br>
+6\. [Set the fade time and loop mode](#set-the-fade-time-and-loop-mode)<br>
+7\. [Handle errors](#handle-errors)<br>
+8\. [Name commands](#name-commands)<br>
+9\. [Load and preload streams](#load-and-preload-streams)<br>
+10\. [Use default commands](#use-default-commands)<br>
+11\. [Platforms](#platforms)<br>
+12\. [Limitations](#limitations)
 <!-- /toc -->
 
-## Quick start
+## Drive the mixer with command resources
 
 The channels (`music`, `ambience`, `sfx`, ...) come from the [Audio Mixer](Audio-Mixer) as usual. A command names the channel it acts on in `channel`. The easiest way to run one is to create it, fill its properties and call `AudioMixerServer.execute()`.
 
@@ -143,20 +145,11 @@ mixer->execute_named("rain");
 
 The command name is the property `command_name` (not `name`: `Resource` has `resource_name`). In GDScript use `StringName` literals (`&"rain"`). The commands are kept by reference: a later change to a registered command takes effect, but a changed `command_name` needs a new `register_commands()`. `unregister_commands(list)` removes the commands of a list again.
 
-## Reference
-
-| Method | Purpose |
-|---|---|
-| `execute(command)` | Run one command now. Returns `OK` or an error code. |
-| `execute_list(list)` | Run every command of a list in order, without registering it. Every command runs even if one fails; returns the first error. |
-| `register_commands(list)`, `unregister_commands(list)` | Make the commands of a list run by name and group, or remove them. |
-| `execute_named(command_name)` | Run the registered command with that name. `ERR_DOES_NOT_EXIST` if there is none. |
-| `execute_group(group)` | Run all registered commands of a group in the order they were registered. Every command runs even if one fails; returns the first error, or `ERR_DOES_NOT_EXIST` if the group is empty. |
-| `has_command(command_name)`, `get_command_names()` | Query the registered commands. Unnamed commands are registered (for groups) but not listed. |
+## Run commands from code
 
 All methods must be called on the main thread, like the rest of the [Audio Mixer](Audio-Mixer).
 
-### A soundboard from a CSV file
+## Build a soundboard from a CSV file
 
 A soundboard is a list of `TOGGLE` commands: a press starts the sound, the next press stops it. Each pad is one row of a CSV file. The header names the `AudioCommand` properties; columns that every row leaves at the default can be left out, and missing cells keep the default. In text formats the enums are written as names (`Toggle`, `Fade In`, `Play One Shot`); numbers still load.
 
@@ -222,7 +215,7 @@ void Soundboard::on_pad_pressed(const StringName &p_pad_name) {
 
 `TOGGLE` stops the channel (with `fade_time`) if it is playing, also when paused, and otherwise plays `stream_path`, or the queue entry at the cursor if `stream_path` is empty. The same file can be loaded from `user://`, so players can add their own pads.
 
-### Groups
+## Group commands
 
 Give commands the same `group` and run them together with `execute_group()`, for example all ambience of a level. A command needs no name to be in a group.
 
@@ -266,7 +259,7 @@ mixer->unregister_commands(forest);
 
 The commands of a group run in the order they were registered. Every command runs even if one fails; the result is the first error.
 
-### Which properties each command uses
+## See which properties a command uses
 
 Each command uses only the properties it needs; the others are ignored. `channel` is required by every command except `STOP_ALL`.
 
@@ -292,7 +285,7 @@ Each command uses only the properties it needs; the others are ignored. `channel
 
 `Play` never fades; use `Fade In` or `Cross Fade` for that. Each command calls the method of the same name on `AudioMixerServer`, see [AudioCommand](Class-AudioCommand) for the full list of constants.
 
-### Fade time and loop mode
+## Set the fade time and loop mode
 
 **`fade_time`** defaults to `-1.0`, which means the `default_fade_time` of the channel; for `Stop All` it means no fade. `0.0` acts at once. A command can therefore leave `fade_time` out of the CSV and still fade with the setting of its channel.
 
@@ -376,7 +369,7 @@ mixer->execute(duck);
 mixer->execute(boss);
 ```
 
-### Errors and return codes
+## Handle errors
 
 `execute()` checks what the server would otherwise only print. A command that cannot run **changes nothing**, prints **one** error message that names the command, and returns an `Error`; other channels keep playing. `execute_list()`, `execute_group()` run every command and return the first error. A successful command returns `OK` and emits `command_executed`.
 
@@ -426,7 +419,7 @@ if (mixer->execute_group("forest") == ERR_DOES_NOT_EXIST) {
 }
 ```
 
-### Named commands and collisions
+## Name commands
 
 If a name is already registered by another command, the **last one wins** and one warning names the command. A later list, for example a mod, can therefore override a command of the base game on purpose. `unregister_commands()` removes only the commands of the given list: a name that another list registered later stays registered, and a name that this list had replaced is **not restored**.
 
@@ -463,7 +456,7 @@ bool still_there = mixer->has_command("horn"); // false.
 
 To bring the base command back, register the base list again.
 
-### Streams: loading, cache and preload
+## Load and preload streams
 
 A stream is a path in `stream_path`. It loads on the first use with `ResourceLoader.load(path, "AudioStream")`, which goes through the resource cache: there is one instance per path while something uses it, and it is freed when the last voice ends. Nothing extra stays in memory.
 
@@ -497,7 +490,7 @@ board->clear_preloaded_streams();
 
 On the **Web** (single-threaded) loading blocks the frame, so call `preload_streams()` behind a loading screen.
 
-### Default commands and the signal
+## Use default commands
 
 Set the project setting **`audio/mixer/default_commands`** to the path of an `AudioCommandList` (`.tres`, `.res`, `.json`, `.ini` or `.csv`). The mixer registers it on the first use of its command methods, outside the editor, and loads it with the type hint `AudioCommandList`, so a CSV works. If the setting is empty, no commands are registered at startup.
 
@@ -553,10 +546,9 @@ void Player::_on_command_executed(const StringName &p_command_name, const Ref<Au
 - Call the commands API only on the main thread, like the rest of the [Audio Mixer](Audio-Mixer); to start a sound from a thread use `call_deferred()`.
 - A command acts on one channel (except `Stop All`); there are no scripts, conditions, delays or sequences inside a command. Run several commands with a list or a group.
 - `loop_mode` sets the `loop_current_entry` of the channel and the channel keeps it; there is no per-voice loop and the stream resources are never changed.
-- `unregister_commands()` does not restore a name that the list had replaced (see [Named commands and collisions](#named-commands-and-collisions)).
+- `unregister_commands()` does not restore a name that the list had replaced (see [Named commands and collisions](#name-commands)).
 - A CSV needs the type hint `"AudioCommandList"` when loading; it has no type of its own.
 - `Seek` and `Switch To Clip` need a playing channel; `Switch To Clip` needs the module `interactive_music` and an `AudioStreamInteractive`.
 - Not covered: speech ducking (#76), buses (see [Audio-Settings](Audio-Settings)), positional audio, a node front end or UI.
 
-Classes: [AudioCommand](Class-AudioCommand), [AudioCommandList](Class-AudioCommandList), [AudioMixerServer](Class-AudioMixerServer).
 Issue: #75

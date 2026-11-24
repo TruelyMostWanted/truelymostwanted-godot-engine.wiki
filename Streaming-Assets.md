@@ -4,32 +4,32 @@ Every typed file below `res://` goes into the main pack, and imported files are 
 
 The **streaming assets folder** (default `res://streaming_assets`) is shipped unchanged instead: copied next to the executable on Windows and Linux and placed into the bundle resources on macOS and iOS (`raw` mode), embedded into the main pack on Android, Web and other platforms (`embed` fallback), or left out (`none`). The built-in export plugin `StreamingAssetsExportPlugin` does this when the feature is enabled. At runtime `StreamingAssetsServer` finds the files and serves them through the `streaming://` prefix, on every platform with the same path.
 
+Full API: [StreamingAssetsServer](Class-StreamingAssetsServer), [StreamingAssetsExportPlugin](Class-StreamingAssetsExportPlugin), [StreamingAssetsPackBuilder](Class-StreamingAssetsPackBuilder).
+
 <!-- toc -->
 **Contents**
 
-1\. [Quick start](#quick-start)<br>
-2\. [Reading the files at runtime](#reading-the-files-at-runtime)<br>
+1\. [Ship files next to the game](#ship-files-next-to-the-game)<br>
+2\. [Read the files at runtime](#read-the-files-at-runtime)<br>
 3\. [What the export does per platform](#what-the-export-does-per-platform)<br>
-4\. [Pack mode](#pack-mode)<br>
-5\. [Which files are shipped](#which-files-are-shipped)<br>
-6\. [Checking a project before the export](#checking-a-project-before-the-export)<br>
-7\. [Bundle resources (macOS, iOS)](#bundle-resources-macos-ios)<br>
-8\. [Checking an export](#checking-an-export)<br>
+4\. [Ship the files as a pack](#ship-the-files-as-a-pack)<br>
+5\. [Choose which files are shipped](#choose-which-files-are-shipped)<br>
+6\. [Check a project before the export](#check-a-project-before-the-export)<br>
+7\. [Bundle the files on macOS and iOS](#bundle-the-files-on-macos-and-ios)<br>
+8\. [Check an export](#check-an-export)<br>
 9\. [Platforms and limitations](#platforms-and-limitations)
 <!-- /toc -->
 
-## Quick start
+## Ship files next to the game
 
 The settings live under **Project Settings > Filesystem > Streaming Assets** (registered by `StreamingAssetsServer`). The export plugin reads them per export preset, so feature tag overrides such as `fallback.web` work.
 
-| Setting | Default | Used by the export |
-|---|---|---|
-| `filesystem/streaming_assets/enabled` | `false` | the plugin does nothing while `false` |
-| `filesystem/streaming_assets/source_folder` | `"res://streaming_assets"` | the folder that is skipped and shipped |
-| `filesystem/streaming_assets/mode` | `Raw` (`0`) | `Pack` (`1`) is not available yet in the export and falls back to `Raw` |
-| `filesystem/streaming_assets/target_folder` | `"{exe_name}_Data/StreamingAssets"` | relative to the folder of the executable (or of the `.pck`) |
-| `filesystem/streaming_assets/pack_file` | `"{exe_name}.streaming.pck"` | `Pack` mode: the second pack next to the main pack |
-| `filesystem/streaming_assets/fallback` | `Embed` (`0`) | `Embed` or `None` (`1`) on platforms without an external folder |
+- `filesystem/streaming_assets/enabled` (default `false`): the plugin does nothing while `false`
+- `filesystem/streaming_assets/source_folder` (default `"res://streaming_assets"`): the folder that is skipped and shipped
+- `filesystem/streaming_assets/mode` (default `Raw` (`0`)): `Pack` (`1`) is not available yet in the export and falls back to `Raw`
+- `filesystem/streaming_assets/target_folder` (default `"{exe_name}_Data/StreamingAssets"`): relative to the folder of the executable (or of the `.pck`)
+- `filesystem/streaming_assets/pack_file` (default `"{exe_name}.streaming.pck"`): `Pack` mode: the second pack next to the main pack
+- `filesystem/streaming_assets/fallback` (default `Embed` (`0`)): `Embed` or `None` (`1`) on platforms without an external folder
 
 `mode` and `fallback` are enums in the Inspector; their values match `StreamingAssetsServer.Mode` and `StreamingAssetsServer.Fallback`. All settings need a restart.
 
@@ -79,13 +79,13 @@ void enable_streaming_assets() {
 
 Then export as usual, from the editor or the command line:
 
-```
+```powershell
 godot --headless --path . --export-release "Windows Desktop" build/MyGame.exe
 ```
 
 The export log has a **Streaming Assets** entry with the number of files, their size and the placement.
 
-## Reading the files at runtime
+## Read the files at runtime
 
 `streaming://` is an engine prefix of `PathPrefixServer`: locked, read-only (except for the source folder in the editor) and resolved once at startup by `StreamingAssetsServer`. Read the files with `FileAccess`, `DirAccess` and the runtime loaders (`Image.load_from_file()`, `AudioStreamOggVorbis.load_from_file()` and others).
 
@@ -152,7 +152,7 @@ void read_streaming_assets() {
 
 To test the layout of a desktop export without exporting, start a debug build or the editor binary with `--streaming-assets-path=<folder>`: `streaming://` then points to that folder (`LOCATION_EXTERNAL_FOLDER`). Only the `=` form is accepted. Release templates ignore it.
 
-```
+```powershell
 godot --path . --streaming-assets-path=C:/Games/MyGame/MyGame_Data/StreamingAssets
 ```
 
@@ -166,14 +166,14 @@ In `Pack` mode, `StreamingAssetsServer` mounts `<main pack dir>/MyGame.streaming
 | "Export PCK/ZIP only" to `.pck` (Windows, Linux) | external | the folder next to the `.pck` |
 | Windows/Linux `.zip` export ("Export as ZIP") | fallback | a folder next to a `.zip` would not be part of the archive |
 | macOS, iOS, visionOS (also `.zip`, `.dmg`, `.pkg`) | bundle | `Contents/Resources/MyGame_Data/StreamingAssets/…` on macOS (before signing), the same folder in the app bundle root on iOS and visionOS |
-| `pack` mode: Windows, Linux/BSD | pack | `<exe_name>.streaming.pck` next to the main pack or the executable, see [Pack mode](#pack-mode) |
+| `pack` mode: Windows, Linux/BSD | pack | `<exe_name>.streaming.pck` next to the main pack or the executable, see [Pack mode](#ship-the-files-as-a-pack) |
 | Android, Web, other platforms | fallback | `embed`: raw files in the main pack at `res://streaming_assets/…`; `none`: not shipped |
 
 In every case, the files of the folder, their `.import` remaps and their imported artifacts are **not** exported through the regular pipeline.
 
 The copy runs after the export was written. If the export failed (the executable or `.pck` does not exist), nothing is copied and a warning is logged.
 
-## Pack mode
+## Ship the files as a pack
 
 With `filesystem/streaming_assets/mode` set to `pack`, the streaming assets folder is not copied as it is: at the end of a Windows or Linux/BSD export, the export plugin builds it through the export pipeline of the preset into a second pack, `filesystem/streaming_assets/pack_file` (default `{exe_name}.streaming.pck`), next to the main pack or the executable.
 
@@ -228,7 +228,7 @@ UtilityFunctions::print(plan->get_export_sources(), plan->get_errors());
 
 See [StreamingAssetsPackBuilder](Class-StreamingAssetsPackBuilder), [StreamingAssetsExportPlugin](Class-StreamingAssetsExportPlugin) and [PCKBuildPlan](Class-PCKBuildPlan).
 
-## Which files are shipped
+## Choose which files are shipped
 
 Every file below the source folder, recursively, except:
 
@@ -238,7 +238,7 @@ Every file below the source folder, recursively, except:
 
 Add a `.gdignore` file to the folder if the editor should not import its content at all. It is not shipped.
 
-## Checking a project before the export
+## Check a project before the export
 
 The rules are exposed as static methods, so a tool script or a CI step can show what an export would ship. The class exists in editor builds only.
 
@@ -287,7 +287,7 @@ void print_streaming_assets() {
 }
 ```
 
-## Bundle resources (macOS, iOS)
+## Bundle the files on macOS and iOS
 
 On macOS, iOS and visionOS the streaming assets folder is placed into the bundle resources, with `EditorExportPlugin.add_bundle_resource(path, target = "")`. The method belongs to the upstream `EditorExportPlugin`; your own export plugins can use it for any data:
 
@@ -346,7 +346,7 @@ public:
 
 At runtime the resources are in `Contents/Resources` next to the executable's folder on macOS, the executable's folder on iOS and visionOS. For streaming assets, `StreamingAssetsServer` resolves it and `streaming://` works as on every other platform.
 
-## Checking an export
+## Check an export
 
 The host of the exports in the test project was Windows, so signing and running need a Mac:
 
@@ -357,14 +357,12 @@ The host of the exports in the test project was Windows, so signing and running 
 
 ## Platforms and limitations
 
-| Platform | Works | Notes |
-|---|---|---|
-| Windows | ✔ | external folder next to the executable or `.pck`; `pack` mode: second pack |
-| Linux | ✔ | external folder next to the executable or `.pck`; `pack` mode: second pack |
-| macOS | ✔ | bundle: `Contents/Resources`, sealed by the app signature; `pack` mode falls back |
-| Android | ✔ (fallback) | embedded into the APK's main pack; many small files are fine there |
-| iOS | ✔ | bundle: folder reference in the Xcode project, copied by Xcode; `pack` mode falls back |
-| Web | ✔ (fallback) | embedded into the main `.pck`; the data is downloaded and held in memory like any pack content |
+- **Windows**: external folder next to the executable or `.pck`; `pack` mode: second pack.
+- **Linux**: external folder next to the executable or `.pck`; `pack` mode: second pack.
+- **macOS**: bundle: `Contents/Resources`, sealed by the app signature; `pack` mode falls back.
+- **Android**: embedded into the APK's main pack; many small files are fine there.
+- **iOS**: bundle: folder reference in the Xcode project, copied by Xcode; `pack` mode falls back.
+- **Web**: embedded into the main `.pck`; the data is downloaded and held in memory like any pack content.
 
 - Embedding holds the bytes of the whole folder in memory once during the export. Large folders belong into `raw` on desktop or into `pack`.
 - The UID cache of the export still lists UIDs of files in the folder, even though their imported versions are not shipped. Loading such a `uid://` fails like any missing file.
@@ -373,5 +371,4 @@ The host of the exports in the test project was Windows, so signing and running 
 - `pack` mode needs a Windows or Linux/BSD executable export; everywhere else (macOS, iOS, `.zip`, Android, Web) it uses the `fallback` setting.
 - Integrity checks of the external folder (a later idea with `FilesManifest`).
 
-Classes: [StreamingAssetsServer](Class-StreamingAssetsServer), [StreamingAssetsExportPlugin](Class-StreamingAssetsExportPlugin), [StreamingAssetsPackBuilder](Class-StreamingAssetsPackBuilder).
 Issues: #88, #89, #90, #91

@@ -2,20 +2,22 @@
 
 `SpriteSheet` is a `Resource` that references one `Texture2D` (the sprite sheet) and maps sprite names to pixel rectangles of any size, instead of one `AtlasTexture` per sprite. `get_region_texture(name)` returns an `AtlasTexture` that stays linked to the atlas: a new texture, a moved region or a renamed region reaches every node that uses it. Sprite sheets are stored as `.tres`, read from and written to JSON, CSV and INI, and TexturePacker JSON sheets (Phaser, PixiJS) can be imported.
 
+Full API: [SpriteSheet](Class-SpriteSheet).
+
 <!-- toc -->
 **Contents**
 
-1\. [Quick start](#quick-start)<br>
-2\. [Animations from regions](#animations-from-regions)<br>
-3\. [JSON, CSV and INI](#json-csv-and-ini)<br>
-4\. [TexturePacker JSON](#texturepacker-json)<br>
-5\. [Editor](#editor)<br>
-6\. [Auto slice](#auto-slice)<br>
+1\. [Cut a texture into named regions](#cut-a-texture-into-named-regions)<br>
+2\. [Build animations from regions](#build-animations-from-regions)<br>
+3\. [Load regions from JSON, CSV or INI](#load-regions-from-json-csv-or-ini)<br>
+4\. [Import a TexturePacker sheet](#import-a-texturepacker-sheet)<br>
+5\. [Edit regions in the editor](#edit-regions-in-the-editor)<br>
+6\. [Slice a sheet automatically](#slice-a-sheet-automatically)<br>
 7\. [Platforms](#platforms)<br>
 8\. [Limitations](#limitations)
 <!-- /toc -->
 
-## Quick start
+## Cut a texture into named regions
 
 A region must have a width and height greater than 0 and lie completely inside the texture; otherwise `set_region()` prints an error, returns `ERR_INVALID_PARAMETER` and changes nothing. Names are unique, not empty and contain no `/`, `:`, `"`, control characters or surrounding spaces. Regions keep their insertion order. Any `Texture2D` works as `texture`; no pixels are read.
 
@@ -63,7 +65,7 @@ atlas->set_region("gold", Rect2i(0, 16, 16, 16));
 
 `get_region_texture(name)` creates the `AtlasTexture` on first call and returns it again for the same name; `filter_clip` of the atlas applies to all of them. `set_region_margin()` gives a region a margin (used as `AtlasTexture.margin`: offset inside the original sprite, and how much larger the original is), which keeps trimmed sprites at their original size.
 
-## Animations from regions
+## Build animations from regions
 
 `create_sprite_frames(prefix, fps)` builds a `SpriteFrames` from the regions whose names start with `prefix`. The animation name is the region name without trailing number and separator (`walk_0`, `walk_1`, `walk_10` → `walk`); frames are sorted numerically. With an empty prefix every name group becomes an animation; regions without a number become one-frame animations.
 
@@ -87,7 +89,7 @@ hero->set_sprite_frames(atlas->create_sprite_frames("walk_", 12.0));
 hero->play("walk");
 ```
 
-## JSON, CSV and INI
+## Load regions from JSON, CSV or INI
 
 The layouts are fixed. `load_from_file()` and `save_to_file()` pick the layout by extension; `load_from_text()` and `to_text()` work on strings (with `ResourceTextSerializer.Format`: `FORMAT_JSON`, `FORMAT_CSV`, `FORMAT_INI`; `to_text()` takes optional `SerializerOptions`, of which only `indent` is used for JSON). Loading is all-or-nothing: on a parse error, missing texture, invalid name or region outside the texture the atlas is unchanged and the error names the sprite.
 
@@ -155,7 +157,7 @@ atlas->save_to_file("user://hero.atlas.csv");
 String ini = atlas->to_text(ResourceTextSerializer::FORMAT_INI);
 ```
 
-## TexturePacker JSON
+## Import a TexturePacker sheet
 
 Hash (`"frames": {…}`) and Array (`"frames": […]`) layouts are imported with `import_texture_packer_json(text, base_dir)`, or by `load_from_file()` for `.json` files with a `frames` key. `meta.image` becomes the texture path, relative to the JSON file.
 
@@ -179,13 +181,13 @@ atlas.instantiate();
 Error err = atlas->load_from_file("res://web/sheet.json");
 ```
 
-## Editor
+## Edit regions in the editor
 
 Select a `SpriteSheet` in the FileSystem dock: the inspector lists the sprites (thumbnail, name, rectangle) with add, delete and filter, and a sprite can be dragged onto any `Texture2D` property. **Edit Regions** (or a double-click) opens the bottom dock **SpriteSheet**: the sheet with all regions, drawn, moved and resized with the mouse (8 handles, arrow keys, pixel or grid snap), **Auto Slice**, **Add from Grid...**, **Sort**, **Create SpriteFrames...**, **Assign to Selected Nodes**, and **Import...** / **Export...** of JSON, CSV, INI and TexturePacker JSON. Every change is undoable.
 
 Typical workflow: import the sheet PNG, create a `SpriteSheet` resource, drag the PNG onto **Texture**, press **Edit Regions**, enter a name prefix and press **Auto Slice**, fix single regions and names, then save.
 
-## Auto slice
+## Slice a sheet automatically
 
 The editor buttons use these functions of `SpriteSheet`. They work in exported games as well, for example for sheets of mods. `auto_slice()` reads the texture image (`Texture2D.get_image()`), so call it once, not every frame.
 
@@ -236,10 +238,9 @@ UtilityFunctions::print(atlas->make_unique_region_name("tile_"));
 
 ## Platforms
 
-| Platform | Works | Notes |
-|---|---|---|
-| Windows, Linux, macOS, Android, iOS | ✔ | |
-| Web | ✔ | All data is CPU-side and small; no threads; `auto_slice()` reads the image on the CPU. `save_to_file()` only to `user://` (IndexedDB); `res://` is read-only. |
+Works on Windows, Linux, macOS, Android, iOS.
+
+- **Web**: All data is CPU-side and small; no threads; `auto_slice()` reads the image on the CPU. `save_to_file()` only to `user://` (IndexedDB); `res://` is read-only.
 
 ## Limitations
 
@@ -251,5 +252,4 @@ UtilityFunctions::print(atlas->make_unique_region_name("tile_"));
 - `to_text()` and `save_to_file()` indent JSON with the project setting for text formats (two spaces by default) unless `SerializerOptions.indent` says otherwise; the other serializer options do not apply to the fixed layouts.
 - `.json`, `.csv` and `.ini` files in `res://` must be in the export (`.json` is exported by default; add `*.csv`, `*.ini` to the non-resource filter; `.csv` files are imported as translations unless set to "Keep File").
 
-Classes: [SpriteSheet](Class-SpriteSheet).
 Issues: #50, #51

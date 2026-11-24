@@ -2,26 +2,28 @@
 
 `PCKPackageServer` is the one place for `.pck` files. `PCKPackage` is a `Resource`: a `.pck` also loads with `load()` and builds with `ResourceSaver.save()`, and a pack description can be saved as `.tres`. It opens a pack and lists its files without mounting it, reads and verifies single files, edits the file list in memory (`PCKPackage`), builds a new pack, extracts a pack into a folder, mounts and unmounts packs, and tells which pack provides a `res://` file. Mods, DLC, patches and level editors need exactly this. `ProjectSettings.load_resource_pack()` still works and now calls `PCKPackageServer.mount()`; `build()` uses `PCKPacker`.
 
+Full API: [PCKPackageServer](Class-PCKPackageServer), [PCKPackage](Class-PCKPackage), [PCKExtractResult](Class-PCKExtractResult), [PCKPackageExporter](Class-PCKPackageExporter).
+
 <!-- toc -->
 **Contents**
 
-1\. [Quick start](#quick-start)<br>
-2\. [Editing and building](#editing-and-building)<br>
-3\. [Packs as resources](#packs-as-resources)<br>
-4\. [Editing in the Inspector](#editing-in-the-inspector)<br>
+1\. [Read a pack](#read-a-pack)<br>
+2\. [Edit and build a pack](#edit-and-build-a-pack)<br>
+3\. [Describe a pack as a resource](#describe-a-pack-as-a-resource)<br>
+4\. [Edit a pack in the Inspector](#edit-a-pack-in-the-inspector)<br>
 5\. [Build a pack with the export pipeline](#build-a-pack-with-the-export-pipeline)<br>
 &emsp;5.1\. [In the editor and on the command line](#in-the-editor-and-on-the-command-line)<br>
-&emsp;5.2\. [Packs in normal exports](#packs-in-normal-exports)<br>
+&emsp;5.2\. [Ship packs with a normal export](#ship-packs-with-a-normal-export)<br>
 6\. [Extract a pack](#extract-a-pack)<br>
 &emsp;6.1\. [In the editor](#in-the-editor)<br>
-&emsp;6.2\. [Mounting a pack that contains itself](#mounting-a-pack-that-contains-itself)<br>
-7\. [Mounting](#mounting)<br>
-8\. [Encrypted packs](#encrypted-packs)<br>
+&emsp;6.2\. [Mount a pack that contains itself](#mount-a-pack-that-contains-itself)<br>
+7\. [Mount and unmount packs](#mount-and-unmount-packs)<br>
+8\. [Use encrypted packs](#use-encrypted-packs)<br>
 9\. [Platforms](#platforms)<br>
 10\. [Limitations](#limitations)
 <!-- /toc -->
 
-## Quick start
+## Read a pack
 
 `open()` reads only the header and the file list. `get_entries()` returns one [PCKPackageEntry](Class-PCKPackageEntry) per file with the read-only properties `path`, `size`, `offset`, `md5`, `encrypted`, `removal`, `delta`, `pending`, `source_type` and `source`.
 
@@ -77,7 +79,7 @@ if (server->mount("user://mods/level_pack.pck") == OK) {
 
 `open(path, key, offset)` also reads packs embedded in another file: pass the `offset`, or `0` for a pack appended to a self-contained executable. Format versions 2 to 4 are read, also from newer engines.
 
-## Editing and building
+## Edit and build a pack
 
 Edits stay in memory until `build()` writes a new pack. `PCKPackage.new()` is an empty pack.
 
@@ -114,7 +116,7 @@ PCKPackageServer::get_singleton()->build(package, "user://mods/level_pack_v2.pck
 - `build()` first checks all source files; missing ones give `ERR_FILE_NOT_FOUND` (all listed, nothing written).
 - `build()` writes the current pack format with the `alignment` and `encrypted_directory` of the package. Building onto the pack it was read from works (temporary file, then replace, then re-read). Building onto a mounted pack fails with `ERR_BUSY`; packs with delta patches can't be rebuilt (`ERR_UNAVAILABLE`).
 
-## Packs as resources
+## Describe a pack as a resource
 
 `PCKPackage` is a `Resource`. A `.pck` file has a loader and a saver:
 
@@ -126,7 +128,7 @@ PCKPackageServer::get_singleton()->build(package, "user://mods/level_pack_v2.pck
 
 A description saved as `.tres`:
 
-```
+```ini
 [gd_resource type="PCKPackage" format=3]
 
 [resource]
@@ -213,7 +215,7 @@ Error err = ResourceSaver::get_singleton()->save(desc, "user://dlc.pck");
 - In the editor, `.pck` files get the type `PCKPackage` and a `.uid` file, and are exported as they are (no import).
 - `load()` of a `.pck` never mounts it. Use `PCKPackageServer.mount()` for that.
 
-## Editing in the Inspector
+## Edit a pack in the Inspector
 
 Select a `PCKPackage` in the FileSystem dock (a `.tres`/`.res` description or a `.pck`), or create one with **New Resource... > PCKPackage**. The Inspector shows a file list with the columns **Target Path** (the path inside the pack, without `res://`), **Source** (**MD5** for an opened pack), **Size** and **Encrypt**. Removals have their own group.
 
@@ -322,14 +324,14 @@ var level := load("res://scenes/level_2.tscn") as PackedScene # works: the .rema
 - **Project → Tools → Build Pack from Description…**: choose the description (`.tres`/`.res`), the export preset and the target pack (default `user://<description>.pck`), optionally **Debug** and **Include Dependencies**, then **Build**. A toast shows the result; details are in the Output panel.
 - **Command line** (release mode; a relative pack path is relative to the project folder):
 
-  ```
+  ```powershell
   godot --headless --path <project> --export-pack-description "Windows Desktop" res://packs/level_2.tres builds/level_2.pck
   ```
 
   The editor waits for the first scan and import, builds the pack and quits with exit code `0`, or `1` if the build failed.
 - **From an export plugin** (for example to build a second pack during an export): call `PCKPackageExporter.export_description_with_preset(description, get_export_preset(), path)`. During an export, the other plugins' `_export_begin()`/`_export_end()` are not called again, so they keep the state of the running export.
 
-### Packs in normal exports
+### Ship packs with a normal export
 
 The editor registers an export plugin for packs:
 
@@ -346,15 +348,6 @@ Platforms: the build runs in the editor (Windows, Linux, macOS). The pack is bui
 `PCKPackageServer.extract(package, target_dir, paths = [], policy = EXTRACT_SKIP, skip_engine_files = true)` writes the files of a pack into a folder and keeps their paths: `res://levels/a.tscn` becomes `<target_dir>/levels/a.tscn`. The pack does not need to be mounted. Games use it to unpack a mod into `user://`; the editor's "Extract Pack…" dialog calls it to unpack into the project.
 
 It returns a `PCKExtractResult` (not a Dictionary):
-
-| Property | Content |
-|---|---|
-| `written` | Target paths of the written files, in pack order (`written.size()` is the count). |
-| `skipped` | Pack paths (`res://…`) that were not written. |
-| `renamed` | Pack path → target path for files written under a new name. |
-| `not_editable` | Converted or remapped files, `project.binary`, delta patches. |
-| `dropped_uids` | UIDs that already belonged to other files. |
-| `errors`, `error`, `is_ok()` | Messages, the first error code, `error == OK`. |
 
 **Filter (`paths`):** empty means all files. An entry is a file, a folder (`"res://levels/"`) or a pattern with `*` and `?` (`"*.json"`), with or without `res://`. The `.import` and `.uid` files of a selected file are selected with it.
 
@@ -425,11 +418,11 @@ The dialog lists the files of the pack with checkboxes, their size and a status 
 
 **Extract** shows a progress bar, rescans the FileSystem dock when the target is in `res://`, and lists the result: written, renamed and skipped files, not editable files, dropped UIDs and errors.
 
-### Mounting a pack that contains itself
+### Mount a pack that contains itself
 
 `mount(path, replace_files = true)` returns `ERR_CYCLIC_LINK` (and prints an error) if `path` is a `res://` path that the pack itself contains, for example `res://dlc.pck` inside `dlc.pck`: the pack would replace itself, and every open would read from it again. Mount such a pack with `replace_files = false`, or remove its own path from it.
 
-## Mounting
+## Mount and unmount packs
 
 Signals: `pack_mounted(path)`, `pack_unmounted(path)` (`PCKPackageServer.pack_mounted.connect(...)`; C#: `PCKPackageServer.PackMounted += ...`).
 
@@ -452,7 +445,7 @@ GD.Print(PckPackageServer.GetProvidingPack("res://levels/boss.tscn")); // user:/
 String pack = PCKPackageServer::get_singleton()->get_providing_pack("res://levels/boss.tscn");
 ```
 
-## Encrypted packs
+## Use encrypted packs
 
 A key is 64 hexadecimal characters (256 bits), as for `PCKPacker`; an empty key means the key compiled into the engine. With a wrong key, `open()` returns `null` for an encrypted file list and `read_file()` returns an empty array for an encrypted file; both print "wrong key or corrupt data". `build(package, path, key)` encrypts the encrypted entries again with `key`.
 
@@ -488,5 +481,6 @@ Ref<PCKPackage> package = PCKPackageServer::get_singleton()->open("user://secret
 - `extract()` does not decompile: imported (`.godot/imported/`) and converted (`.remap`) files of exported packs are not turned back into sources.
 - No pack metadata, versions or dependencies.
 
-Classes: [PCKPackageServer](Class-PCKPackageServer), [PCKPackage](Class-PCKPackage), [PCKExtractResult](Class-PCKExtractResult), [PCKPackageExporter](Class-PCKPackageExporter). Path prefixes: [Path-Prefixes](Path-Prefixes).
-Issues: #10, #83, #84, #85, #86 (PCKBuildPlan)
+See also: [Path-Prefixes](Path-Prefixes).
+
+Issues: #10, #83, #84, #85, #86

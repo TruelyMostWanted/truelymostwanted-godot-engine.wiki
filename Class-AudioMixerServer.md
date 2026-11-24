@@ -86,7 +86,7 @@ Streams can be given as an [AudioStream](https://docs.godotengine.org/en/stable/
 
 The volume of a voice is its fade gain (see `get_fade_gain()`) times the channel volume (see `set_channel_volume_db()`) times the volume of its bus. The mixer never changes buses or bus volumes.
 
-Channels can duck (lower their volume) while [TTSServer](Class-TTSServer) speaks, so spoken text stays understandable over music: enable `AudioMixerChannel.duck_on_tts` and set `AudioMixerChannel.duck_volume_db` and `AudioMixerChannel.duck_fade_time`. The channels stay ducked until the last utterance ends or is canceled. `duck()` and `unduck()` do the same by hand, for dialog that plays as normal audio. The ducking offset is added to the channel volume, so a `fade_out()` during ducking still ends at silence. See [Ducking while speaking](Audio-Mixer#ducking-while-speaking).
+Channels can duck (lower their volume) while [TTSServer](Class-TTSServer) speaks, so spoken text stays understandable over music: enable `AudioMixerChannel.duck_on_tts` and set `AudioMixerChannel.duck_volume_db` and `AudioMixerChannel.duck_fade_time`. The channels stay ducked until the last utterance ends or is canceled. `duck()` and `unduck()` do the same by hand, for dialog that plays as normal audio. The ducking offset is added to the channel volume, so a `fade_out()` during ducking still ends at silence. See [Ducking while speaking](Audio-Mixer#lower-the-music-while-a-voice-speaks).
 
 The singleton is `AudioMixerServer` in GDScript, the static class `AudioMixerServer` in C# (instance type `AudioMixerServerInstance`; `AudioMixerServer.Singleton` gives the instance) and `AudioMixerServer::get_singleton()` in GDExtension. Use `StringName` literals (`&"music"`) for channel names in GDScript.
 
