@@ -80,15 +80,15 @@ func _on_utterance_ended(id):
 ```csharp
 public override void _Ready()
 {
-	TtsServer.UtteranceEnded += OnUtteranceEnded;
+	TTSServer.UtteranceEnded += OnUtteranceEnded;
 
-	var guard = new TtsPersona();
+	var guard = new TTSPersona();
 	guard.PersonaName = "guard";
 	guard.Language = "en";
 	guard.Pitch = 0.8f;
-	TtsServer.AddPersona(guard);
+	TTSServer.AddPersona(guard);
 
-	long id = TtsServer.Speak("Halt! Who goes there?", TtsServer.GetPersona("guard"));
+	long id = TTSServer.Speak("Halt! Who goes there?", TTSServer.GetPersona("guard"));
 	if (id == -1)
 	{
 		GD.Print("Text to speech is not available.");

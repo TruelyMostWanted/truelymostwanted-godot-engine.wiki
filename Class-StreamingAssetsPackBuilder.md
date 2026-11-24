@@ -44,9 +44,9 @@ public partial class BuildStreamingPack : EditorScript
 {
     public override void _Run()
     {
-        PckPackage description = StreamingAssetsPackBuilder.MakeDescription("res://streaming_assets");
+        PCKPackage description = StreamingAssetsPackBuilder.MakeDescription("res://streaming_assets");
         GD.Print(description.GetFilePaths());
-        EditorExportPreset preset = PckPackageExporter.FindPreset("Windows Desktop");
+        EditorExportPreset preset = PCKPackageExporter.FindPreset("Windows Desktop");
         Error err = StreamingAssetsPackBuilder.Build(preset, "res://streaming_assets", "C:/Builds/Game.streaming.pck");
         GD.Print(err);
     }

@@ -78,7 +78,8 @@ Base class of the settings servers: one domain of player settings (audio, video,
 &emsp;7.47\. [set_session_override](#set_session_override)<br>
 &emsp;7.48\. [set_setting_flags](#set_setting_flags)<br>
 &emsp;7.49\. [set_value](#set_value)<br>
-&emsp;7.50\. [unbind_setting](#unbind_setting)<br>
+&emsp;7.50\. [snap_float](#snap_float)<br>
+&emsp;7.51\. [unbind_setting](#unbind_setting)<br>
 8\. [Property Descriptions](#property-descriptions)<br>
 &emsp;8.1\. [apply_mode](#apply_mode)<br>
 &emsp;8.2\. [file_path](#file_path)
@@ -285,6 +286,7 @@ memdelete(game);
 | `void` | [set_session_override](#set_session_override)(name: `StringName`, value: `Variant`) |
 | `void` | [set_setting_flags](#set_setting_flags)(name: `StringName`, flags: `SettingFlags`) |
 | `void` | [set_value](#set_value)(name: `StringName`, value: `Variant`) |
+| `float` | [snap_float](#snap_float)(value: `float`, step: `float` = `0.001`, offset: `float` = `0.0`) static |
 | `void` | [unbind_setting](#unbind_setting)(name: `StringName`) |
 
 ## Signals
@@ -628,7 +630,28 @@ Sets the `SettingFlags` of the setting `name`. The setting does not need a bindi
 ### set_value
 `void` **set_value**(name: `StringName`, value: `Variant`)
 
-Changes the pending value of the setting `name`. The value is validated first (range hints are clamped, invalid enum values are rejected with an error, then `_validate_value()` is called). A session override of the setting is removed. If the value changed, `value_changed` and `settings_changed` are emitted and, in `APPLY_MODE_IMMEDIATE`, `apply()` is called. Reports an error if the domain has no such setting.
+Changes the pending value of the setting `name`. The value is validated first (a `float` is snapped to the step of its range hint or to `0.001` with `snap_float()`, range hints are clamped, invalid enum values are rejected with an error, then `_validate_value()` is called and a `float` it returns is snapped again). A session override of the setting is removed. If the value changed, `value_changed` and `settings_changed` are emitted and, in `APPLY_MODE_IMMEDIATE`, `apply()` is called. Reports an error if the domain has no such setting.
+
+### snap_float
+`float` **snap_float**(value: `float`, step: `float` = `0.001`, offset: `float` = `0.0`) static
+
+Returns `value` with at most three decimals, as the settings servers store every `float` setting: snapped to `step` relative to `offset` (a step below `0.001` counts as `0.001`), then to `0.001`. `-0.0` becomes `0.0`; infinite and NaN values are returned unchanged.
+
+The settings servers use the step and the minimum of the property's range hint (`"-80,24,0.1"` snaps to `0.1`); a `float` without a range hint or with a smaller step is snapped to `0.001`. This applies to `set_value()`, session overrides, loaded files, defaults, values read from the engine and the float fields of list entries (`ListSettingsServer`). `get_value()`, `get_applied_value()`, `get_default_value()` and `value_changed` return the snapped value, also for a setting stored as a 32-bit float (`0.2`, not `0.20000000298023224`).
+
+**GDScript**
+```gdscript
+print(SettingsServer.snap_float(0.30000000000000004)) # 0.3
+print(SettingsServer.snap_float(-6.0206, 0.1)) # -6.0
+print(SettingsServer.snap_float(-0.0000014)) # 0.0
+```
+
+**C#**
+```csharp
+GD.Print(SettingsServer.SnapFloat(0.30000000000000004)); // 0.3
+GD.Print(SettingsServer.SnapFloat(-6.0206, 0.1)); // -6
+GD.Print(SettingsServer.SnapFloat(-0.0000014)); // 0
+```
 
 ### unbind_setting
 `void` **unbind_setting**(name: `StringName`)
@@ -652,7 +675,7 @@ When changed values are applied: at once or when `apply()` is called.
 The path of the settings file. The getter returns the path in use, which is the first of:
 
 - the path set with the setter at runtime;
-- `<folder>/<file_name>.<extension of the format>` from the project settings, for example `user://settings/audio.ini` (the default) or `user://settings/profiles/audio.json`. The folder is `ProjectSettings.settings/general/folder` (see `SettingsServerManager.get_storage_folder()`). The file name is `settings/<domain>/file_name` without extension, by default the domain name; it may contain a relative subfolder, which `save()` creates. An absolute path, a path with `..` or an empty folder name is rejected with an error and the domain name is used. The format is `ProjectSettings.settings/general/default_format` (see `SettingsServerManager.get_storage_format()`), or `settings/<domain>/format` if `settings/<domain>/override_format` is `true`. [SettingsServerManager](Class-SettingsServerManager) defines the three settings of the domain group when the domain registers, so the engine domains show them in **Project Settings > Settings** (advanced settings). Script domains from `ProjectSettings.settings/startup/custom_servers` define them when the game runs; add them by hand in the editor with these names.
+- `<folder>/<file_name>.<extension of the format>` from the project settings, for example `user://settings/audio_device.ini` (the default) or `user://settings/profiles/audio_device.json`. The folder is `ProjectSettings.settings/general/folder` (see `SettingsServerManager.get_storage_folder()`). The file name is `settings/<domain>/file_name` without extension, by default the domain name; it may contain a relative subfolder, which `save()` creates. An absolute path, a path with `..` or an empty folder name is rejected with an error and the domain name is used. The format is `ProjectSettings.settings/general/default_format` (see `SettingsServerManager.get_storage_format()`), or `settings/<domain>/format` if `settings/<domain>/override_format` is `true`. [SettingsServerManager](Class-SettingsServerManager) defines the three settings of the domain group when the domain registers, so the engine domains show them in **Project Settings > Settings** (advanced settings). Script domains from `ProjectSettings.settings/startup/custom_servers` define them when the game runs; add them by hand in the editor with these names.
 
 For a path set at runtime, the format is taken from the extension of the path (`ResourceTextSerializer.get_format_from_extension()`): `.json`, `.ini`, `.csv` (only [ListSettingsServer](Class-ListSettingsServer)), `.xml`, `.toml`, `.yaml` or `.yml`. An unknown extension, or a format whose module is not in the build, prints an error once that names the domain and the path; the file is then read and written in the format of `ProjectSettings.settings/general/default_format` (or of its domain group `settings/<domain>/`).
 

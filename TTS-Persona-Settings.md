@@ -92,23 +92,23 @@ public partial class PersonaOptions : Node
     public override void _Ready()
     {
         // Set: the player's value of a game persona, and the player's default persona.
-        TtsPersonaSettingsServer.SetPersonaValue("narrator", "rate", 1.5);
-        TtsPersonaSettingsServer.SetDefaultPersona("narrator");
+        TTSPersonaSettingsServer.SetPersonaValue("narrator", "rate", 1.5);
+        TTSPersonaSettingsServer.SetDefaultPersona("narrator");
 
         // Get: the value the player hears, and the persona TTSServer uses.
-        GD.Print(TtsPersonaSettingsServer.GetPersonaValue("narrator", "rate")); // 1.5
-        GD.Print(TtsServer.GetPersona("narrator").Rate); // 1.5
-        GD.Print(TtsServer.GetBasePersona("narrator").Rate); // 1, the game's value
-        GD.Print(TtsPersonaSettingsServer.GetDefaultPersona()); // narrator
+        GD.Print(TTSPersonaSettingsServer.GetPersonaValue("narrator", "rate")); // 1.5
+        GD.Print(TTSServer.GetPersona("narrator").Rate); // 1.5
+        GD.Print(TTSServer.GetBasePersona("narrator").Rate); // 1, the game's value
+        GD.Print(TTSPersonaSettingsServer.GetDefaultPersona()); // narrator
 
         // Methods of the base class SettingsServer go through Singleton.
         // In APPLY_MODE_MANUAL, changes wait for Apply().
-        TtsPersonaSettingsServer.Singleton.Apply();
+        TTSPersonaSettingsServer.Singleton.Apply();
         // Autosave writes the file at the end of the frame; Save() writes it now.
-        TtsPersonaSettingsServer.Singleton.Save();
+        TTSPersonaSettingsServer.Singleton.Save();
         // Load() reads the file into the pending values; Apply() pushes them to the TTSServer.
-        TtsPersonaSettingsServer.Singleton.Load();
-        TtsPersonaSettingsServer.Singleton.Apply();
+        TTSPersonaSettingsServer.Singleton.Load();
+        TTSPersonaSettingsServer.Singleton.Apply();
     }
 }
 ```
@@ -212,23 +212,23 @@ public partial class PersonaButton : OptionButton
     public override void _Ready()
     {
         // All personas: the game's and the ones only the player has.
-        foreach (string personaName in TtsServer.GetPersonaNames())
+        foreach (string personaName in TTSServer.GetPersonaNames())
         {
             AddItem(personaName);
         }
         SelectDefault();
         ItemSelected += OnItemSelected;
-        TtsPersonaSettingsServer.Singleton.SettingsChanged += OnSettingsChanged;
+        TTSPersonaSettingsServer.Singleton.SettingsChanged += OnSettingsChanged;
     }
 
     private void OnItemSelected(long index)
     {
-        TtsPersonaSettingsServer.SetDefaultPersona(GetItemText((int)index));
-        if (TtsServer.IsAvailable())
+        TTSPersonaSettingsServer.SetDefaultPersona(GetItemText((int)index));
+        if (TTSServer.IsAvailable())
         {
-            TtsServer.Speak(GetItemText((int)index)); // Without a persona: the new default speaks.
+            TTSServer.Speak(GetItemText((int)index)); // Without a persona: the new default speaks.
         }
-        TtsPersonaSettingsServer.Singleton.Save();
+        TTSPersonaSettingsServer.Singleton.Save();
     }
 
     private void OnSettingsChanged(string[] names)
@@ -240,7 +240,7 @@ public partial class PersonaButton : OptionButton
     private void SelectDefault()
     {
         // The player's choice; nothing selected means the game's default persona.
-        string defaultName = TtsPersonaSettingsServer.GetDefaultPersona();
+        string defaultName = TTSPersonaSettingsServer.GetDefaultPersona();
         for (int i = 0; i < ItemCount; i++)
         {
             if (GetItemText(i) == defaultName)

@@ -43,17 +43,17 @@ var intact := PCKPackageServer.verify(package) == OK # checks the MD5 of every f
 
 **C#**
 ```csharp
-PckPackage package = PckPackageServer.Open("user://mods/level_pack.pck");
+PCKPackage package = PCKPackageServer.Open("user://mods/level_pack.pck");
 if (package == null)
 {
     return;
 }
-foreach (PckPackageEntry entry in package.GetEntries())
+foreach (PCKPackageEntry entry in package.GetEntries())
 {
     GD.Print(entry.Path, " ", entry.Size);
 }
-string readme = PckPackageServer.ReadFile(package, "res://levels/readme.txt").GetStringFromUtf8();
-bool intact = PckPackageServer.Verify(package) == Error.Ok;
+string readme = PCKPackageServer.ReadFile(package, "res://levels/readme.txt").GetStringFromUtf8();
+bool intact = PCKPackageServer.Verify(package) == Error.Ok;
 ```
 
 **C++ (GDExtension)**
@@ -68,7 +68,7 @@ String readme = server->read_file(package, "res://levels/readme.txt").get_string
 bool intact = server->verify(package) == OK;
 ```
 
-In C#, the classes are called `PckPackageServer`, `PckPackage` and so on. To read a pack embedded in another file, pass its offset: `open(path, key, offset)`, or `0` for a pack appended to the executable.
+In C#, the classes are called `PCKPackageServer`, `PCKPackage` and so on. To read a pack embedded in another file, pass its offset: `open(path, key, offset)`, or `0` for a pack appended to the executable.
 
 ## Mount a DLC and unmount it again
 
@@ -83,12 +83,12 @@ PCKPackageServer.unmount("user://dlc/forest.pck")
 
 **C#**
 ```csharp
-if (PckPackageServer.Mount("user://dlc/forest.pck") == Error.Ok)
+if (PCKPackageServer.Mount("user://dlc/forest.pck") == Error.Ok)
 {
     GetTree().ChangeSceneToFile("res://dlc/forest/level.tscn");
 }
 
-PckPackageServer.Unmount("user://dlc/forest.pck");
+PCKPackageServer.Unmount("user://dlc/forest.pck");
 ```
 
 **C++ (GDExtension)**
@@ -119,12 +119,12 @@ PCKPackageServer.build(package, "user://mods/level_pack_v2.pck")
 
 **C#**
 ```csharp
-PckPackage package = PckPackageServer.Open("user://mods/level_pack.pck");
+PCKPackage package = PCKPackageServer.Open("user://mods/level_pack.pck");
 package.AddFileFromBuffer("res://levels/extra.txt", "Hello".ToUtf8Buffer());
 package.AddFile("res://levels/icon.png", "user://export/icon.png");
 package.RemoveFile("res://levels/old.tscn");
 package.AddRemoval("res://levels/from_base_game.tscn");
-PckPackageServer.Build(package, "user://mods/level_pack_v2.pck");
+PCKPackageServer.Build(package, "user://mods/level_pack_v2.pck");
 ```
 
 **C++ (GDExtension)**
@@ -157,7 +157,7 @@ ResourceSaver.save(desc, "user://dlc.pck") # builds the pack
 
 **C#**
 ```csharp
-var desc = new PckPackage { BasePack = "res://base.pck" };
+var desc = new PCKPackage { BasePack = "res://base.pck" };
 desc.AddFile("textures/a.png", "res://art/a.png");
 desc.AddFileFromBuffer("config.json", "{}".ToUtf8Buffer());
 desc.AddRemoval("old/c.png");
@@ -233,14 +233,14 @@ public partial class BuildLevel2 : EditorScript
 {
     public override void _Run()
     {
-        var description = new PckPackage();
+        var description = new PCKPackage();
         description.AddFile("scenes/level_2.tscn", "res://scenes/level_2.tscn");
         description.AddFileFromBuffer("dlc/info.json", "{\"name\": \"Level 2\"}".ToUtf8Buffer());
 
-        PckBuildPlan plan = PckPackageExporter.PlanDescription(description);
+        PCKBuildPlan plan = PCKPackageExporter.PlanDescription(description);
         GD.Print("exported: ", plan.ExportSources, " copied: ", plan.RawFiles, " errors: ", plan.Errors);
 
-        Error err = PckPackageExporter.ExportDescription(description, "Windows Desktop", "user://level_2.pck");
+        Error err = PCKPackageExporter.ExportDescription(description, "Windows Desktop", "user://level_2.pck");
         GD.Print(err);
     }
 }
@@ -287,9 +287,9 @@ if not result.is_ok():
 
 **C#**
 ```csharp
-PckPackage package = PckPackageServer.Open("user://downloads/mod.pck");
-PckPackageServer.ExtractProgress += (path, done, total) => GetNode<ProgressBar>("Progress").Value = 100.0 * done / total;
-PckExtractResult result = PckPackageServer.Extract(package, "user://mods/my_mod", ["res://levels/", "*.json"], PckPackageServer.ExtractPolicy.Rename);
+PCKPackage package = PCKPackageServer.Open("user://downloads/mod.pck");
+PCKPackageServer.ExtractProgress += (path, done, total) => GetNode<ProgressBar>("Progress").Value = 100.0 * done / total;
+PCKExtractResult result = PCKPackageServer.Extract(package, "user://mods/my_mod", ["res://levels/", "*.json"], PCKPackageServer.ExtractPolicy.Rename);
 if (!result.IsOk())
 {
     GD.PushError(string.Join("\n", result.Errors));
@@ -325,7 +325,7 @@ if package == null:
 
 **C#**
 ```csharp
-PckPackage package = PckPackageServer.Open("user://secret.pck", myKey);
+PCKPackage package = PCKPackageServer.Open("user://secret.pck", myKey);
 if (package == null)
 {
     GD.PushError("Wrong key or not a pack.");

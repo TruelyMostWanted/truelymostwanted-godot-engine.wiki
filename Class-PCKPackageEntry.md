@@ -37,8 +37,8 @@ for entry in package.get_entries():
 
 **C#**
 ```csharp
-PckPackage package = PckPackageServer.Open("user://mods/level_pack.pck");
-foreach (PckPackageEntry entry in package.GetEntries())
+PCKPackage package = PCKPackageServer.Open("user://mods/level_pack.pck");
+foreach (PCKPackageEntry entry in package.GetEntries())
 {
     if (!entry.Removal)
     {

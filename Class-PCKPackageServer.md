@@ -53,17 +53,17 @@ PCKPackageServer.unmount("user://mods/level_pack.pck")
 **C#**
 ```csharp
 // Inspect a pack without mounting it.
-PckPackage package = PckPackageServer.Open("user://mods/level_pack.pck");
-foreach (PckPackageEntry entry in package.GetEntries())
+PCKPackage package = PCKPackageServer.Open("user://mods/level_pack.pck");
+foreach (PCKPackageEntry entry in package.GetEntries())
 {
     GD.Print(entry.Path, " ", entry.Size);
 }
-GD.Print(PckPackageServer.ReadFile(package, "res://levels/readme.txt").GetStringFromUtf8());
+GD.Print(PCKPackageServer.ReadFile(package, "res://levels/readme.txt").GetStringFromUtf8());
 
 // Mount it, use it, unmount it.
-PckPackageServer.Mount("user://mods/level_pack.pck");
-GD.Print(PckPackageServer.GetProvidingPack("res://levels/readme.txt")); // user://mods/level_pack.pck
-PckPackageServer.Unmount("user://mods/level_pack.pck");
+PCKPackageServer.Mount("user://mods/level_pack.pck");
+GD.Print(PCKPackageServer.GetProvidingPack("res://levels/readme.txt")); // user://mods/level_pack.pck
+PCKPackageServer.Unmount("user://mods/level_pack.pck");
 ```
 
 **C++ (GDExtension)**
@@ -157,8 +157,8 @@ print("%d files written" % result.written.size())
 
 **C#**
 ```csharp
-PckPackage package = PckPackageServer.Open("user://downloads/mod.pck");
-PckExtractResult result = PckPackageServer.Extract(package, "user://mods/my_mod", [], PckPackageServer.ExtractPolicy.Overwrite);
+PCKPackage package = PCKPackageServer.Open("user://downloads/mod.pck");
+PCKExtractResult result = PCKPackageServer.Extract(package, "user://mods/my_mod", [], PCKPackageServer.ExtractPolicy.Overwrite);
 if (!result.IsOk())
 {
     GD.PushError(string.Join("\n", result.Errors));

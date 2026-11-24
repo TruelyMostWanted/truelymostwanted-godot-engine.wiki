@@ -12,14 +12,15 @@ Player settings (volume, language, key bindings, video mode, your game's own opt
 5\. [Add Apply and Cancel buttons](#add-apply-and-cancel-buttons)<br>
 6\. [Ask the player to keep a risky change](#ask-the-player-to-keep-a-risky-change)<br>
 7\. [Push values to the engine with bindings](#push-values-to-the-engine-with-bindings)<br>
-8\. [Choose where and in which format settings are stored](#choose-where-and-in-which-format-settings-are-stored)<br>
-9\. [React when a file can't be loaded or saved](#react-when-a-file-cant-be-loaded-or-saved)<br>
-10\. [Convert an old settings file](#convert-an-old-settings-file)<br>
-11\. [Ship different defaults](#ship-different-defaults)<br>
-12\. [Override a value for one run](#override-a-value-for-one-run)<br>
-13\. [Write a list domain](#write-a-list-domain)<br>
-14\. [Platforms](#platforms)<br>
-15\. [Limitations](#limitations)
+8\. [Float values have three decimals](#float-values-have-three-decimals)<br>
+9\. [Choose where and in which format settings are stored](#choose-where-and-in-which-format-settings-are-stored)<br>
+10\. [React when a file can't be loaded or saved](#react-when-a-file-cant-be-loaded-or-saved)<br>
+11\. [Convert an old settings file](#convert-an-old-settings-file)<br>
+12\. [Ship different defaults](#ship-different-defaults)<br>
+13\. [Override a value for one run](#override-a-value-for-one-run)<br>
+14\. [Write a list domain](#write-a-list-domain)<br>
+15\. [Platforms](#platforms)<br>
+16\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## How it works
@@ -357,6 +358,28 @@ GameSettings() {
 
 The optional last argument sets flags: `SETTING_FLAG_RESTART_REQUIRED` (the engine reads the value only at startup; the server emits `restart_required`), `SETTING_FLAG_CONFIRM` (always confirm, see above) and `SETTING_FLAG_NO_ENGINE_TARGET` (stored only). `is_value_supported(name)` lets a menu hide a setting the platform lacks.
 
+## Float values have three decimals
+
+Every `float` setting is stored with at most three decimals, so files and menus show `0.3` instead of `0.30000000000000004`. A value is snapped to the step of the property's range hint (`"-80,24,0.1"` gives `0.1`), or to `0.001` without a hint or with a smaller step. This applies to `set_value()`, session overrides, loaded files, defaults, values read from the engine and the float fields of list entries. `SettingsServer.snap_float(value, step, offset)` does the same for your own code:
+
+**GDScript**
+```gdscript
+print(SettingsServer.snap_float(0.30000000000000004)) # 0.3
+print(SettingsServer.snap_float(-6.0206, 0.1)) # -6.0
+```
+
+**C#**
+```csharp
+GD.Print(SettingsServer.SnapFloat(0.30000000000000004)); // 0.3
+GD.Print(SettingsServer.SnapFloat(-6.0206, 0.1)); // -6
+```
+
+**C++ (GDExtension)**
+```cpp
+UtilityFunctions::print(SettingsServer::snap_float(0.30000000000000004)); // 0.3
+UtilityFunctions::print(SettingsServer::snap_float(-6.0206, 0.1)); // -6.0
+```
+
 ## Choose where and in which format settings are stored
 
 The storage options are in **Project Settings > Settings > General** (advanced settings): the folder (`user://settings`), the default format of all domains (INI), whether only changed values are written, autosave and the confirmation timeout.
@@ -364,6 +387,8 @@ The storage options are in **Project Settings > Settings > General** (advanced s
 ![Project Settings, section Settings > General](images/Settings-Servers/ps-settings-general.png)
 
 Each domain has its own group `settings/<domain>/` with **File Name** and **Override Format** / **Format**. The file is `<folder>/<file_name>.<extension of the format>`; the file name is the domain name by default, is written without extension and may contain a relative subfolder such as `profiles/audio_device`. To store one domain in another format, turn on its **Override Format** and pick the **Format**, for example `settings/audio_device/format` = JSON for `user://settings/audio_device.json`. The formats are `.json`, `.ini`, `.xml`, `.toml`, `.yaml`, and `.csv` for list domains. Script domains get the same group when they are registered. At runtime, `file_path` overrides both; there its extension picks the format.
+
+For example, `settings/audio_bus/override_format` = `true` and `settings/audio_bus/format` = JSON store the audio buses in `user://settings/audio_bus.json`, while `settings/audio_device/file_name` = `profiles/device` moves the device settings to `user://settings/profiles/device.ini`.
 
 ![Project Settings, section Settings > Audio Device](images/Settings-Servers/ps-settings-audio-device.png)
 

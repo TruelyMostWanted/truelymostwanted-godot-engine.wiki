@@ -287,7 +287,7 @@ func play_dialog_line(path: String) -> void:
 **C#**
 ```csharp
 AudioMixerServer.AddChannel(new AudioMixerChannel { ChannelName = "music", DuckOnTts = true, DuckVolumeDb = -15.0f });
-TtsServer.Speak("Welcome back!");
+TTSServer.Speak("Welcome back!");
 
 private async void PlayDialogLine(string path)
 {

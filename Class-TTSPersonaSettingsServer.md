@@ -59,22 +59,22 @@ func speak_line(text):
 public override void _Ready()
 {
     // The game's persona, shipped with the game.
-    var narrator = new TtsPersona();
+    var narrator = new TTSPersona();
     narrator.PersonaName = "narrator";
     narrator.Language = "en";
-    TtsServer.AddPersona(narrator);
+    TTSServer.AddPersona(narrator);
 }
 
 // Options menu: the player makes the narrator faster and chooses it as default.
 private void OnRateSliderValueChanged(double value)
 {
-    TtsPersonaSettingsServer.SetPersonaValue("narrator", "rate", value);
-    TtsPersonaSettingsServer.SetDefaultPersona("narrator");
+    TTSPersonaSettingsServer.SetPersonaValue("narrator", "rate", value);
+    TTSPersonaSettingsServer.SetDefaultPersona("narrator");
 }
 
 private void SpeakLine(string text)
 {
-    TtsServer.SpeakWithPersona(text, "narrator"); // Uses the player's narrator.
+    TTSServer.SpeakWithPersona(text, "narrator"); // Uses the player's narrator.
 }
 ```
 

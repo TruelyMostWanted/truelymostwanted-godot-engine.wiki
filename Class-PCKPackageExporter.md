@@ -69,12 +69,12 @@ public partial class BuildDlc : EditorScript
 {
 	public override void _Run()
 	{
-		var description = new PckPackage();
+		var description = new PCKPackage();
 		description.AddFile("scenes/level_2.tscn", "res://scenes/level_2.tscn");
 		description.AddFile("readme.txt", "user://dlc_readme.txt");
-		var plan = PckPackageExporter.PlanDescription(description);
+		var plan = PCKPackageExporter.PlanDescription(description);
 		GD.Print(plan.ExportSources, plan.RawFiles, plan.Errors);
-		Error err = PckPackageExporter.ExportDescription(description, "Windows Desktop", "user://dlc.pck");
+		Error err = PCKPackageExporter.ExportDescription(description, "Windows Desktop", "user://dlc.pck");
 		if (err != Error.Ok)
 		{
 			GD.PushError($"Build failed: {err}");

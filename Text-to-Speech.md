@@ -43,12 +43,12 @@ if id == -1:
 
 **C#**
 ```csharp
-if (!TtsServer.IsAvailable())
+if (!TTSServer.IsAvailable())
 {
     GD.PushWarning("Text to speech is off or not supported here.");
 }
 
-var narrator = new TtsPersona
+var narrator = new TTSPersona
 {
     PersonaName = "narrator",
     Language = "en",
@@ -57,7 +57,7 @@ var narrator = new TtsPersona
 };
 ResourceSaver.Save(narrator, "user://narrator.tres");
 
-long id = TtsServer.Speak("Once upon a time...", narrator);
+long id = TTSServer.Speak("Once upon a time...", narrator);
 if (id == -1)
 {
     GD.Print("Not spoken.");
@@ -106,13 +106,13 @@ print(TTSServer.get_persona_names())                      # ["narrator", "guard"
 
 **C#**
 ```csharp
-TtsServer.AddPersona(narrator);
-TtsServer.AddPersona(GD.Load<TtsPersona>("res://voices/guard.tres"));
-TtsServer.SetDefaultPersona("narrator");
+TTSServer.AddPersona(narrator);
+TTSServer.AddPersona(GD.Load<TTSPersona>("res://voices/guard.tres"));
+TTSServer.SetDefaultPersona("narrator");
 
-TtsServer.Speak("Welcome!");                              // narrator
-TtsServer.Speak("Halt!", TtsServer.GetPersona("guard"));  // guard
-GD.Print(string.Join(", ", TtsServer.GetPersonaNames()));
+TTSServer.Speak("Welcome!");                              // narrator
+TTSServer.Speak("Halt!", TTSServer.GetPersona("guard"));  // guard
+GD.Print(string.Join(", ", TTSServer.GetPersonaNames()));
 ```
 
 **C++ (GDExtension)**
@@ -141,13 +141,13 @@ print(TTSServer.resolve_voice_id(guard))
 
 **C#**
 ```csharp
-foreach (Godot.Collections.Dictionary voice in TtsServer.GetVoices("de"))
+foreach (Godot.Collections.Dictionary voice in TTSServer.GetVoices("de"))
 {
     GD.Print(voice["name"], " (", voice["language"], ")");
 }
 
-var guard = new TtsPersona { Voice = "Microsoft Hedda Desktop", Language = "de" };
-GD.Print(TtsServer.ResolveVoiceId(guard));
+var guard = new TTSPersona { Voice = "Microsoft Hedda Desktop", Language = "de" };
+GD.Print(TTSServer.ResolveVoiceId(guard));
 ```
 
 **C++ (GDExtension)**
@@ -177,8 +177,8 @@ func _on_boundary(id: int, char_pos: int) -> void:
 ```csharp
 public override void _Ready()
 {
-    TtsServer.UtteranceBoundary += (id, charPos) => GetNode<Label>("Subtitle").VisibleCharacters = (int)charPos;
-    TtsServer.UtteranceEnded += id => GD.Print("Done: ", id);
+    TTSServer.UtteranceBoundary += (id, charPos) => GetNode<Label>("Subtitle").VisibleCharacters = (int)charPos;
+    TTSServer.UtteranceEnded += id => GD.Print("Done: ", id);
 }
 ```
 
@@ -210,7 +210,7 @@ TTSServer.speak("The bridge is out. Take the north road.")
 var music = AudioMixerServer.GetChannel("music");
 music.DuckOnTts = true;
 music.DuckVolumeDb = -12.0f;
-TtsServer.Speak("The bridge is out. Take the north road.");
+TTSServer.Speak("The bridge is out. Take the north road.");
 ```
 
 **C++ (GDExtension)**
@@ -238,11 +238,11 @@ TTSServer.speak_with_persona("Halt!", &"unknown")             # Warning, default
 
 **C#**
 ```csharp
-TtsServer.AddPersona(narrator);
-TtsPersonaSettingsServer.SetPersonaValue("narrator", "rate", 1.5);
+TTSServer.AddPersona(narrator);
+TTSPersonaSettingsServer.SetPersonaValue("narrator", "rate", 1.5);
 
-TtsServer.SpeakWithPersona("Welcome!", "narrator");
-TtsServer.SpeakWithPersona("Halt!", "unknown");
+TTSServer.SpeakWithPersona("Welcome!", "narrator");
+TTSServer.SpeakWithPersona("Halt!", "unknown");
 ```
 
 **C++ (GDExtension)**

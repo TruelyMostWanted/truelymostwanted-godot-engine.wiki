@@ -40,7 +40,7 @@ if not result.is_ok():
 
 **C#**
 ```csharp
-PckExtractResult result = PckPackageServer.Extract(PckPackageServer.Open("user://mod.pck"), "user://mods/mod");
+PCKExtractResult result = PCKPackageServer.Extract(PCKPackageServer.Open("user://mod.pck"), "user://mods/mod");
 foreach (string path in result.Written)
 {
     GD.Print("written: ", path);

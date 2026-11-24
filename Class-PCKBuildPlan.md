@@ -35,7 +35,7 @@ if not plan.valid:
 
 **C#**
 ```csharp
-PckBuildPlan plan = PckPackageExporter.PlanDescription(description);
+PCKBuildPlan plan = PCKPackageExporter.PlanDescription(description);
 if (!plan.Valid)
 {
     foreach (string message in plan.Errors)

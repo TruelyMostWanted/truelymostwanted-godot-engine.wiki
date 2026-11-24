@@ -73,13 +73,13 @@ ResourceSaver.save(description, "user://textures.pck")
 **C#**
 ```csharp
 // Open a pack, edit it and build a new one.
-var package = GD.Load<PckPackage>("res://dlc/level_pack.pck");
+var package = GD.Load<PCKPackage>("res://dlc/level_pack.pck");
 package.AddFileFromBuffer("res://levels/extra.txt", "Hello".ToUtf8Buffer());
 package.RemoveFile("res://levels/old.tscn");
 ResourceSaver.Save(package, "user://mods/level_pack_v2.pck");
 
 // Describe a pack as text and build it later.
-var description = new PckPackage();
+var description = new PCKPackage();
 description.AddFile("res://textures/a.png", "res://art/a.png");
 ResourceSaver.Save(description, "res://packs/textures.tres");
 ResourceSaver.Save(description, "user://textures.pck");
@@ -142,7 +142,7 @@ ResourceSaver::get_singleton()->save(description, "user://textures.pck");
 | `SOURCE_FILE` | `1` | The data is read from a source file when the pack is built (see `add_file`). |
 | `SOURCE_DATA` | `2` | The data is held in memory (see `add_file_from_buffer`). |
 
-In C#: `PckPackage.SourceType.Pack`, `PckPackage.SourceType.File` and `PckPackage.SourceType.Data`.
+In C#: `PCKPackage.SourceType.Pack`, `PCKPackage.SourceType.File` and `PCKPackage.SourceType.Data`.
 
 ## Property Descriptions
 
