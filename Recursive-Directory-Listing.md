@@ -1,31 +1,31 @@
 # Recursive directory listing
 
-`DirAccess.get_files_at()` and `get_directories_at()` return only the names of one folder. Six `DirAccess` methods do the recursive walk in C++ and return full paths, optionally filtered by extension. Paths keep the prefix you passed.
-
-Full API: [DirAccess](Class-DirAccess).
+List every file below a folder with one call, for example all save games, all images of a mod or all subfolders of a level pack. `DirAccess` walks the tree in C++ and returns full paths, optionally filtered by extension.
 
 <!-- toc -->
 **Contents**
 
-1\. [List all files below a folder](#list-all-files-below-a-folder)<br>
-2\. [Include hidden files](#include-hidden-files)<br>
-3\. [List files in an exported game](#list-files-in-an-exported-game)<br>
-4\. [Platforms](#platforms)<br>
-5\. [Limitations](#limitations)
+1\. [How it works](#how-it-works)<br>
+2\. [List all files below a folder](#list-all-files-below-a-folder)<br>
+3\. [Find the images of a mod](#find-the-images-of-a-mod)<br>
+4\. [Include hidden files](#include-hidden-files)<br>
+5\. [List files in an exported game](#list-files-in-an-exported-game)<br>
+6\. [Platforms](#platforms)<br>
+7\. [Limitations](#limitations)
 <!-- /toc -->
 
-## List all files below a folder
+## How it works
 
-Extensions ignore case and may have a leading dot: `["png", "WEBP", ".jpg"]` matches `a.PNG`, `b.webp`, `c.jpg`.
+`get_file_paths_at()`, `get_directory_paths_at()` and `get_file_extensions_at()` are static and take the folder, `recursive` and an optional extension filter; the same methods without `_at` work on an open `DirAccess`. Paths keep the prefix you passed (`user://`, `res://` or a [path prefix](Path-Prefixes)) and are sorted by full path. Extensions ignore case and may have a leading dot.
+
+Full API: [DirAccess](Class-DirAccess).
+
+## List all files below a folder
 
 **GDScript**
 ```gdscript
 for path in DirAccess.get_file_paths_at("user://saves", true):
-	print(path)  # user://saves/slot1/save.json, user://saves/slot2/save.json, ...
-
-var images := DirAccess.get_file_paths_at("user://mods", true, ["png", "webp"])
-var folders := DirAccess.get_directory_paths_at("user://mods", true)
-var kinds := DirAccess.get_file_extensions_at("user://mods/my_mod", true)  # ["json", "png", "tres"]
+	print(path)
 ```
 
 **C#**
@@ -34,26 +34,40 @@ foreach (string path in DirAccess.GetFilePathsAt("user://saves", true))
 {
     GD.Print(path);
 }
+```
 
-string[] images = DirAccess.GetFilePathsAt("user://mods", true, ["png", "webp"]);
-string[] folders = DirAccess.GetDirectoryPathsAt("user://mods", true);
+**C++ (GDExtension)**
+```cpp
+for (const String &path : DirAccess::get_file_paths_at("user://saves", true)) {
+	UtilityFunctions::print(path);
+}
+```
+
+`get_directory_paths_at("user://saves", true)` lists the folders the same way.
+
+## Find the images of a mod
+
+**GDScript**
+```gdscript
+var images := DirAccess.get_file_paths_at("user://mods/my_mod", true, ["png", "webp"])
+var kinds := DirAccess.get_file_extensions_at("user://mods/my_mod", true) # for example ["json", "png", "tres"]
+```
+
+**C#**
+```csharp
+string[] images = DirAccess.GetFilePathsAt("user://mods/my_mod", true, ["png", "webp"]);
 string[] kinds = DirAccess.GetFileExtensionsAt("user://mods/my_mod", true);
 ```
 
 **C++ (GDExtension)**
 ```cpp
-#include <godot_cpp/classes/dir_access.hpp>
-using namespace godot;
-
-PackedStringArray paths = DirAccess::get_file_paths_at("user://saves", true);
-PackedStringArray images = DirAccess::get_file_paths_at("user://mods", true, PackedStringArray({ "png", "webp" }));
-PackedStringArray folders = DirAccess::get_directory_paths_at("user://mods", true);
+PackedStringArray images = DirAccess::get_file_paths_at("user://mods/my_mod", true, PackedStringArray({ "png", "webp" }));
 PackedStringArray kinds = DirAccess::get_file_extensions_at("user://mods/my_mod", true);
 ```
 
 ## Include hidden files
 
-The static `*_at()` methods skip hidden files and folders. To include them, open the folder and set `include_hidden`; the instance methods list the folder the `DirAccess` is in.
+The static methods skip hidden files and folders. Open the folder and set `include_hidden` to list them too.
 
 **GDScript**
 ```gdscript
@@ -78,20 +92,16 @@ PackedStringArray all_files = dir->get_file_paths(true);
 
 ## List files in an exported game
 
-In an exported game `res://` is the PCK and the methods return the entries as stored, like `get_files()`: imported resources appear as `icon.svg.import`, converted ones as `scene.tscn.remap`. So `get_file_paths_at("res://textures", true, ["png"])` finds nothing in an export. Strip the suffix before `load()`, or use `ResourceLoader.list_directory()`. Data files exported as they are (JSON, text) work the same in editor and export.
+In an export, `res://` is the PCK, and the listing shows its entries as stored: `icon.svg.import`, `level.tscn.remap`. So `get_file_paths_at("res://textures", true, ["png"])` finds nothing there. To list loadable resources in `res://`, use `ResourceLoader.list_directory()` or a [file manifest](File-Manifests). Files exported as they are (JSON, text) list the same in the editor and in the export.
 
 ## Platforms
 
-- **Windows**: Junctions and symbolic links to folders are listed, not followed.
-- **Linux, macOS, iOS**: Hidden means the name starts with a dot.
-- **Android**: `res://` is read from the package, `user://` from the app folder.
-- **Web**: `res://` from the PCK, `user://` from IndexedDB. Single-threaded: a large tree blocks the frame.
+All platforms. Symbolic links and junctions to folders are listed but not entered. On the Web, `res://` comes from the PCK and `user://` from IndexedDB; a large tree blocks the frame in the single-threaded export.
 
 ## Limitations
 
-- No glob patterns, no sorting options (always sorted by full path, like `get_files()`: `a/b.png` before `a/b/c.png`), no file watching.
-- Symbolic links to folders are returned by `get_directory_paths*()` but never entered; files behind a link are not listed.
-- A subfolder that can't be read is skipped with a warning; if the start folder can't be opened the methods print an error and return an empty array.
-- Speed: 10,000 files in 500 folders under `user://` (Windows, NTFS): `get_file_paths_at(path, true)` about 260 ms, a recursive `get_files_at()` loop about 455 ms (GDScript and C#). The OS dominates, so the saving is about 40 %. Extension filtering costs nothing extra. Cache the result or use a worker thread (not on the Web).
+- No glob patterns, no other sort order, no file watching.
+- A subfolder that can't be read is skipped with a warning; when the start folder can't be opened, the result is empty and an error is printed.
+- The OS takes most of the time: 10,000 files in 500 folders took about 260 ms, against about 455 ms for a loop over `get_files_at()`. Cache the result or use a thread (not on the Web).
 
 Issue: #39

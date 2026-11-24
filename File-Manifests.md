@@ -1,26 +1,27 @@
 # File manifests
 
-A `FilesManifest` is a resource that describes a set of files as data: a type hint, extensions, folders (optionally with subfolders) and single files. It can be edited in the Inspector and saved as `.tres` or `.res`. `ResourceLoader` lists and loads everything a manifest describes in one call, and `FilesManifestServer` keeps manifests under names, validates them and reports when files appear or disappear.
-
-Folders are listed with `ResourceLoader.list_directory()`, which hides `.import`, `.remap` and `.uid` files and returns the original names, so the same manifest works in the editor and in an exported project.
-
-Full API: [FilesManifest](Class-FilesManifest), [FilesManifestServer](Class-FilesManifestServer), [ResourceLoader](Class-ResourceLoader).
+Load all item definitions of a folder, all icons of a mod or all save slots with one call. A `FilesManifest` describes a set of files as data (folders, extensions, single files, a type), and `ResourceLoader` lists or loads everything it describes, in the editor and in an exported game alike. `FilesManifestServer` keeps manifests under names and reports when files appear or disappear.
 
 <!-- toc -->
 **Contents**
 
-1\. [Load all files of a folder](#load-all-files-of-a-folder)<br>
-2\. [In which order files are listed](#in-which-order-files-are-listed)<br>
-3\. [Load in the background](#load-in-the-background)<br>
-4\. [Create missing folders](#create-missing-folders)<br>
-5\. [Watch folders for changes](#watch-folders-for-changes)<br>
-6\. [Platforms](#platforms)<br>
-7\. [Limitations](#limitations)
+1\. [How it works](#how-it-works)<br>
+2\. [Load all textures of two folders](#load-all-textures-of-two-folders)<br>
+3\. [Show a loading bar for a manifest](#show-a-loading-bar-for-a-manifest)<br>
+4\. [List save slots and create the folder on the first start](#list-save-slots-and-create-the-folder-on-the-first-start)<br>
+5\. [React when a player drops a file into the mods folder](#react-when-a-player-drops-a-file-into-the-mods-folder)<br>
+6\. [Load manifests at startup](#load-manifests-at-startup)<br>
+7\. [Platforms](#platforms)<br>
+8\. [Limitations](#limitations)
 <!-- /toc -->
 
-## Load all files of a folder
+## How it works
 
-Extensions are normalized: `png`, `*.PNG` and `.png` all become `.png`. Paths may use any prefix of the [PathPrefixServer](Path-Prefixes); relative paths are relative to `res://`.
+A manifest has `folder_paths` (optionally `recursive`), `file_paths`, `extensions` and a `type_hint`. Folders are listed with `ResourceLoader.list_directory()`, which hides `.import` and `.remap` files and returns the original names, so a manifest of `res://` folders finds the same files after export. The result is sorted per folder, folders in the order given, then the single files, without duplicates. A file is taken when a loader recognizes it, its extension matches and, for a built-in `type_hint`, its type inherits the hint. Paths may use any [path prefix](Path-Prefixes). A manifest is a resource: edit it in the Inspector and save it as `.tres`.
+
+Full API: [FilesManifest](Class-FilesManifest), [FilesManifestServer](Class-FilesManifestServer), [FilesManifestValidation](Class-FilesManifestValidation), [ResourceLoader](Class-ResourceLoader).
+
+## Load all textures of two folders
 
 **GDScript**
 ```gdscript
@@ -29,12 +30,10 @@ manifest.type_hint = &"Texture2D"
 manifest.extensions = PackedStringArray(["png", "webp"])
 manifest.folder_paths = PackedStringArray(["res://art/icons", "res://art/portraits"])
 manifest.recursive = true
-ResourceSaver.save(manifest, "res://data/textures.tres")
 
-var textures := ResourceLoader.load_manifest(manifest)
+var textures := ResourceLoader.load_manifest(manifest) # path -> resource
 for path in textures:
-	var texture: Texture2D = textures[path]
-	print(path, " ", texture.get_size())
+	print(path, " ", (textures[path] as Texture2D).get_size())
 ```
 
 **C#**
@@ -46,13 +45,11 @@ var manifest = new FilesManifest
     FolderPaths = ["res://art/icons", "res://art/portraits"],
     Recursive = true,
 };
-ResourceSaver.Save(manifest, "res://data/textures.tres");
 
 Godot.Collections.Dictionary textures = ResourceLoader.LoadManifest(manifest);
 foreach (var (path, value) in textures)
 {
-    var texture = value.As<Texture2D>();
-    GD.Print(path, " ", texture.GetSize());
+    GD.Print(path, " ", value.As<Texture2D>().GetSize());
 }
 ```
 
@@ -64,17 +61,16 @@ manifest->set_type_hint("Texture2D");
 manifest->set_extensions(PackedStringArray({ "png", "webp" }));
 manifest->set_folder_paths(PackedStringArray({ "res://art/icons", "res://art/portraits" }));
 manifest->set_recursive(true);
-ResourceSaver::get_singleton()->save(manifest, "res://data/textures.tres");
 
 Dictionary textures = ResourceLoader::get_singleton()->load_manifest(manifest);
-Array keys = textures.keys();
-for (int i = 0; i < keys.size(); i++) {
-	Ref<Texture2D> texture = textures[keys[i]];
-	UtilityFunctions::print(keys[i], " ", texture->get_size());
+Array paths = textures.keys();
+for (int i = 0; i < paths.size(); i++) {
+	Ref<Texture2D> texture = textures[paths[i]];
+	UtilityFunctions::print(paths[i], " ", texture->get_size());
 }
 ```
 
-A saved manifest is a normal resource:
+Extensions may be written as `png`, `.png` or `*.PNG`; they are stored as `.png`. A manifest saved as `.tres` is a normal resource file, for example one for item definitions and icons:
 
 ```ini
 [gd_resource type="FilesManifest" format=3]
@@ -84,13 +80,9 @@ extensions = PackedStringArray(".tres", ".svg")
 folder_paths = PackedStringArray("res://data/items", "res://data/icons")
 ```
 
-## In which order files are listed
+## Show a loading bar for a manifest
 
-Listing order: files of each folder sorted, folder by folder in the order of `folder_paths`, files of a folder before its subfolders; then `file_paths`; no duplicates. Paths are canonical (lowercase prefix, `/`, `.` and `..` resolved); use them as keys for `load_threaded_get_status()` and `load_threaded_get()`. A file of a folder is taken if a loader recognizes it, its name ends with one of `extensions` (case-insensitive, or `extensions` is empty), and, for a built-in `type_hint`, its type (read from the header) inherits the hint (files whose type cannot be read are kept). Single files in `file_paths` are always included.
-
-## Load in the background
-
-Each path reports its own status, so a loading screen can show the progress of the whole set.
+`load_threaded_request_manifest()` requests every file; each path then reports its own progress.
 
 **GDScript**
 ```gdscript
@@ -110,9 +102,8 @@ func _process(_delta: float) -> void:
 		total += progress[0]
 	$ProgressBar.value = total / paths.size() * 100.0
 	if done == paths.size():
-		for path in paths:
-			var resource := ResourceLoader.load_threaded_get(path)
 		set_process(false)
+		start_level()
 ```
 
 **C#**
@@ -141,31 +132,42 @@ public override void _Process(double delta)
     GetNode<ProgressBar>("ProgressBar").Value = total / _paths.Length * 100.0;
     if (done == _paths.Length)
     {
-        foreach (string path in _paths)
-        {
-            Resource resource = ResourceLoader.LoadThreadedGet(path);
-        }
         SetProcess(false);
+        StartLevel();
     }
 }
 ```
 
 **C++ (GDExtension)**
 ```cpp
-PackedStringArray paths = ResourceLoader::get_singleton()->get_manifest_paths(manifest);
-ResourceLoader::get_singleton()->load_threaded_request_manifest(manifest);
-// Later, for example in _process():
-for (const String &path : paths) {
-	Array progress;
-	if (ResourceLoader::get_singleton()->load_threaded_get_status(path, progress) == ResourceLoader::THREAD_LOAD_LOADED) {
-		Ref<Resource> resource = ResourceLoader::get_singleton()->load_threaded_get(path);
+void LoadingScreen::_ready() {
+	paths = ResourceLoader::get_singleton()->get_manifest_paths(manifest);
+	ResourceLoader::get_singleton()->load_threaded_request_manifest(manifest);
+}
+
+void LoadingScreen::_process(double p_delta) {
+	double total = 0.0;
+	int done = 0;
+	for (const String &path : paths) {
+		Array progress;
+		if (ResourceLoader::get_singleton()->load_threaded_get_status(path, progress) != ResourceLoader::THREAD_LOAD_IN_PROGRESS) {
+			done++;
+		}
+		total += double(progress[0]);
+	}
+	progress_bar->set_value(total / paths.size() * 100.0);
+	if (done == paths.size()) {
+		set_process(false);
+		start_level();
 	}
 }
 ```
 
-## Create missing folders
+Collect each resource with `load_threaded_get(path)`; the paths of `get_manifest_paths()` are the keys.
 
-A folder that does not exist prints an error and is skipped. With `create_missing_folders = true` it is created with its parents instead. Read-only paths (`res://` in an export, read-only custom prefixes) still report an error.
+## List save slots and create the folder on the first start
+
+A missing folder prints an error and is skipped. With `create_missing_folders`, it is created instead.
 
 **GDScript**
 ```gdscript
@@ -173,7 +175,7 @@ var saves := FilesManifest.new()
 saves.folder_paths = PackedStringArray(["user://saves"])
 saves.extensions = PackedStringArray(["tres"])
 saves.create_missing_folders = true
-var slots := ResourceLoader.load_manifest(saves) # Empty on the first start, user://saves now exists.
+var slots := ResourceLoader.get_manifest_paths(saves) # empty on the first start
 ```
 
 **C#**
@@ -184,7 +186,7 @@ var saves = new FilesManifest
     Extensions = ["tres"],
     CreateMissingFolders = true,
 };
-Godot.Collections.Dictionary slots = ResourceLoader.LoadManifest(saves);
+string[] slots = ResourceLoader.GetManifestPaths(saves);
 ```
 
 **C++ (GDExtension)**
@@ -194,85 +196,67 @@ saves.instantiate();
 saves->set_folder_paths(PackedStringArray({ "user://saves" }));
 saves->set_extensions(PackedStringArray({ "tres" }));
 saves->set_create_missing_folders(true);
-Dictionary slots = ResourceLoader::get_singleton()->load_manifest(saves);
+PackedStringArray slots = ResourceLoader::get_singleton()->get_manifest_paths(saves);
 ```
 
-## Watch folders for changes
+## React when a player drops a file into the mods folder
 
-The server keeps manifests under names. Mods, user content and level editors register a manifest once, edit it, check it, save it and get notified when files appear or disappear. Manifests listed in the project setting `filesystem/manifests/autoload` (name -> path of a `FilesManifest`) are registered on first use. Use the server from the main thread.
+Register the manifest under a name on `FilesManifestServer` and turn on watching. The server compares the folders every `watch_interval` seconds (0.5 by default) and emits `file_added` and `file_removed`.
 
 **GDScript**
 ```gdscript
-FilesManifestServer.register_manifest("mods", FilesManifest.new())
-FilesManifestServer.add_folder("mods", "user://mods")
-FilesManifestServer.add_extension("mods", "tres")
-var paths := FilesManifestServer.get_file_paths("mods")
-FilesManifestServer.save_manifest("mods", "user://mods.tres")
+func _ready() -> void:
+	var mods := FilesManifest.new()
+	mods.folder_paths = PackedStringArray(["user://mods"])
+	mods.extensions = PackedStringArray(["tres"])
+	mods.create_missing_folders = true
+	FilesManifestServer.register_manifest("mods", mods)
+	FilesManifestServer.file_added.connect(_on_mod_file_added)
+	FilesManifestServer.set_watching("mods", true)
 
-# validate() returns a FilesManifestValidation: valid, error, missing_folders, missing_files, unknown_extensions.
-var validation := FilesManifestServer.validate("mods")
-if not validation.valid:
-	print(validation.missing_folders, validation.unknown_extensions)
-	FilesManifestServer.create_missing_folders("mods")
-
-# Watching
-FilesManifestServer.file_added.connect(func(name, path): print("added ", path))
-FilesManifestServer.file_removed.connect(func(name, path): print("removed ", path))
-FilesManifestServer.watch_interval = 0.5
-FilesManifestServer.set_watching("mods", true)
+func _on_mod_file_added(manifest_name: String, path: String) -> void:
+	print("New mod file: ", path)
 ```
 
 **C#**
 ```csharp
-FilesManifestServer.RegisterManifest("mods", new FilesManifest());
-FilesManifestServer.AddFolder("mods", "user://mods");
-FilesManifestServer.AddExtension("mods", "tres");
-string[] paths = FilesManifestServer.GetFilePaths("mods");
-FilesManifestServer.SaveManifest("mods", "user://mods.tres");
-
-FilesManifestValidation validation = FilesManifestServer.Validate("mods");
-if (!validation.Valid)
-    FilesManifestServer.CreateMissingFolders("mods");
-
-FilesManifestServer.Singleton.FileAdded += (name, path) => GD.Print("added ", path);
-FilesManifestServer.Singleton.FileRemoved += (name, path) => GD.Print("removed ", path);
-FilesManifestServer.SetWatching("mods", true);
+public override void _Ready()
+{
+    var mods = new FilesManifest
+    {
+        FolderPaths = ["user://mods"],
+        Extensions = ["tres"],
+        CreateMissingFolders = true,
+    };
+    FilesManifestServer.RegisterManifest("mods", mods);
+    FilesManifestServer.Singleton.FileAdded += (manifestName, path) => GD.Print("New mod file: ", path);
+    FilesManifestServer.SetWatching("mods", true);
+}
 ```
 
 **C++ (GDExtension)**
 ```cpp
 FilesManifestServer *server = FilesManifestServer::get_singleton();
-server->register_manifest("mods", memnew(FilesManifest));
-server->add_folder("mods", "user://mods");
-server->add_extension("mods", "tres");
-PackedStringArray paths = server->get_file_paths("mods");
-
-Ref<FilesManifestValidation> validation = server->validate("mods");
-if (!validation->is_valid()) {
-	server->create_missing_folders("mods");
-}
-
-server->connect("file_added", callable_mp(this, &MyNode::_on_file_added));
+server->register_manifest("mods", mods);
+server->connect("file_added", callable_mp(this, &ModBrowser::on_mod_file_added));
 server->set_watching("mods", true);
 ```
 
+`validate("mods")` returns a `FilesManifestValidation` with the missing folders and files and unknown extensions, for example to show a warning in a mod browser.
+
+## Load manifests at startup
+
+List manifests in the project setting `filesystem/manifests/autoload` (name to path of a `FilesManifest` resource). They are registered on first use of the server, so `FilesManifestServer.get_file_paths("items")` works without any setup code.
+
 ## Platforms
 
-Works on Windows.
-
-- **Linux**: Folder and file names are case-sensitive; extensions are compared case-insensitively.
-- **macOS**: `exec://` points into the app bundle.
-- **Android, iOS**: `res://` is read from the APK/PCK and read-only; `create_missing_folders` works outside `res://`, for example `user://`.
-- **Web**: Single-threaded export: `load_threaded_request_manifest()` blocks like `load_manifest()`. Files only in the PCK and `user://` (IndexedDB), no `exec://`. Keep manifests small.
+All platforms. On Android and iOS, `res://` is read-only, so `create_missing_folders` works only outside it (for example in `user://`). On the Web, files come from the PCK and `user://`, `exec://` doesn't exist, and `load_threaded_request_manifest()` blocks like `load_manifest()`.
 
 ## Limitations
 
-- **Type filter:** only built-in and GDExtension classes filter. A script class name (`class_name`) in `type_hint` does not filter and is not passed to the loaders.
-- **Depth:** recursion stops at 64 folder levels (link-loop protection). Hidden folders are skipped. Paths are sorted per folder, not globally.
-- **Watching** polls the folders every `watch_interval` seconds (default 0.5) on the main thread, automatically with a `SceneTree`; with another `MainLoop` call `poll()`. Large folders cost one listing per poll. There are no OS file watchers.
-- Measured with 1,000 small `.tres` files in two folders (editor build): listing 3.3 ms, `load_manifest()` 367 ms, threaded loading 180–240 ms.
-- Not covered: saving all resources of a manifest, an editor dock.
-
-See also: [Resource-Database](Resource-Database).
+- `type_hint` filters only by built-in and GDExtension classes; a `class_name` doesn't filter.
+- Recursion stops after 64 folder levels; hidden folders are skipped.
+- Watching polls on the main thread (by itself with a `SceneTree`, otherwise call `poll()`); large folders cost one listing per poll. There are no OS file watchers.
+- Measured with 1,000 small `.tres` files: listing 3.3 ms, `load_manifest()` 367 ms, threaded loading about 200 ms.
 
 Issues: #7, #8

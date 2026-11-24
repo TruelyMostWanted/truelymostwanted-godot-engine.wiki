@@ -1,31 +1,32 @@
 # Process memory
 
-`OS.get_static_memory_usage()` counts only the engine's own allocations and returns `0` in release exports, and `OS.get_memory_info()` describes the system. Two `OS` methods ask the operating system directly about the running process, in every build and on every platform.
-
-`get_process_memory_usage()` is the value the platform's own tools show: Task Manager on Windows, `top`/RSS on Linux and Android, the Xcode memory gauge on macOS and iOS.
-
-Full API: [OS](Class-OS).
+Show how much memory the game uses, in release builds too, and with the same number the platform's own tools show. `OS.get_static_memory_usage()` counts only the engine's own allocations and is `0` in release exports; the two new `OS` methods ask the operating system about the running process.
 
 <!-- toc -->
 **Contents**
 
-1\. [Show the memory of the game](#show-the-memory-of-the-game)<br>
-2\. [Which value to use](#which-value-to-use)<br>
-3\. [Platforms](#platforms)<br>
-4\. [Limitations](#limitations)
+1\. [How it works](#how-it-works)<br>
+2\. [Show the memory of the game](#show-the-memory-of-the-game)<br>
+3\. [Add memory to the debugger monitors](#add-memory-to-the-debugger-monitors)<br>
+4\. [Print the details](#print-the-details)<br>
+5\. [Platforms](#platforms)<br>
+6\. [Limitations](#limitations)
 <!-- /toc -->
 
+## How it works
+
+`OS.get_process_memory_usage()` returns one number in bytes: what Task Manager shows on Windows, the resident set on Linux and Android, and the physical footprint (the value the system compares with the memory limit) on macOS and iOS. `OS.get_process_memory_info()` returns a `Dictionary` with `resident`, `private`, `heap` and `peak`; a value the platform can't give is `-1`. Use `heap` to hunt leaks (it grows when native allocations are not freed) and `peak` for the highest value of a session.
+
+Full API: [OS](Class-OS).
+
 ## Show the memory of the game
+
+Update a label from a `Timer`; reading takes a few microseconds.
 
 **GDScript**
 ```gdscript
 func _on_timer_timeout() -> void:
 	$MemoryLabel.text = "Memory: " + String.humanize_size(OS.get_process_memory_usage())
-
-var info := OS.get_process_memory_info()
-for key in info:
-	var value: int = info[key]
-	print(key, ": ", "unknown" if value == -1 else String.humanize_size(value))
 ```
 
 **C#**
@@ -35,26 +36,65 @@ private void OnTimerTimeout()
     ulong usage = OS.GetProcessMemoryUsage();
     GetNode<Label>("MemoryLabel").Text = $"Memory: {usage / (1024.0 * 1024.0):F1} MiB";
 }
+```
 
-Godot.Collections.Dictionary info = OS.GetProcessMemoryInfo();
-foreach (var (key, value) in info)
+**C++ (GDExtension)**
+```cpp
+void MemoryDisplay::_on_timer_timeout() {
+	uint64_t usage = OS::get_singleton()->get_process_memory_usage();
+	get_node<Label>("MemoryLabel")->set_text("Memory: " + String::humanize_size(usage));
+}
+```
+
+## Add memory to the debugger monitors
+
+Register a custom monitor; it appears under **Debugger > Monitors**.
+
+**GDScript**
+```gdscript
+func _ready() -> void:
+	Performance.add_custom_monitor("game/process_memory_mib", func() -> float:
+		return OS.get_process_memory_usage() / 1048576.0)
+```
+
+**C#**
+```csharp
+Performance.AddCustomMonitor("game/process_memory_mib", Callable.From(() => OS.GetProcessMemoryUsage() / 1048576.0));
+```
+
+**C++ (GDExtension)**
+```cpp
+double MyGame::get_process_memory_mib() const {
+	return OS::get_singleton()->get_process_memory_usage() / 1048576.0;
+}
+
+void MyGame::_ready() {
+	Performance::get_singleton()->add_custom_monitor("game/process_memory_mib", callable_mp(this, &MyGame::get_process_memory_mib));
+}
+```
+
+To record it to a file with the other metrics, see [Performance Recorder](Performance-Recorder).
+
+## Print the details
+
+**GDScript**
+```gdscript
+var info := OS.get_process_memory_info()
+for key in info:
+	print(key, ": ", "unknown" if info[key] == -1 else String.humanize_size(info[key]))
+```
+
+**C#**
+```csharp
+foreach (var (key, value) in OS.GetProcessMemoryInfo())
 {
-    long bytes = (long)value;
+    long bytes = value.AsInt64();
     GD.Print($"{key}: {(bytes == -1 ? "unknown" : $"{bytes / (1024 * 1024)} MiB")}");
 }
 ```
 
 **C++ (GDExtension)**
 ```cpp
-#include <godot_cpp/classes/label.hpp>
-#include <godot_cpp/classes/os.hpp>
-using namespace godot;
-
-void MemoryDisplay::_on_timer_timeout() {
-	uint64_t usage = OS::get_singleton()->get_process_memory_usage();
-	get_node<Label>("MemoryLabel")->set_text("Memory: " + String::humanize_size(usage));
-}
-
 Dictionary info = OS::get_singleton()->get_process_memory_info();
 Array keys = info.keys();
 for (int i = 0; i < keys.size(); i++) {
@@ -63,41 +103,20 @@ for (int i = 0; i < keys.size(); i++) {
 }
 ```
 
-Reading is cheap (a few microseconds), but not needed every frame. To see it in **Debugger > Monitors**, register a custom monitor:
-
-```gdscript
-func _ready() -> void:
-	Performance.add_custom_monitor("game/process_memory_mib", func() -> float:
-		return OS.get_process_memory_usage() / 1048576.0)
-```
-```csharp
-Performance.AddCustomMonitor("game/process_memory_mib", Callable.From(() => OS.GetProcessMemoryUsage() / 1048576.0));
-```
-```cpp
-Performance::get_singleton()->add_custom_monitor("game/process_memory_mib", callable_mp(this, &MyGame::get_process_memory_mib));
-```
-
-## Which value to use
-
-Which value to use:
-
-- **Memory budget on mobile:** `get_process_memory_usage()` (iOS: the physical footprint the system compares with the memory limit; Android: resident set).
-- **Leak hunting:** `heap` grows when native allocations are not freed; `resident` also contains drivers, shared textures and the .NET runtime.
-- **Windows commit limit:** `private`. **Highest value of a session:** `peak` (never goes down).
+`get_process_memory_info()` collects heap statistics and is slower; don't call it every frame.
 
 ## Platforms
 
-- **Windows**: `GetProcessMemoryInfo()`. `heap` is `-1`.
-- **Linux**: `/proc/self/statm` and `getrusage()`. `heap` needs glibc (`-1` with musl). BSD: only `peak`, unless `/proc` is mounted.
-- **macOS**: `task_info(TASK_VM_INFO)`, `malloc_zone_statistics()`.
-- **Android**: Like Linux; `heap` from bionic's `mallinfo()`.
-- **iOS**: Like macOS, allowed in the app sandbox. visionOS too.
-- **Web**: `resident` and usage are the WebAssembly memory size, `heap` the used `malloc` memory, `private` is `-1`. Works single-threaded. WebAssembly memory only grows: `resident` stays high after a free, `heap` goes down.
+| Platform | Not available (`-1`) |
+|---|---|
+| Windows | `heap` |
+| Linux, Android | `heap` with musl instead of glibc |
+| macOS, iOS | – |
+| Web | `private`; `resident` is the WebAssembly memory, which only grows |
 
 ## Limitations
 
-- No per-allocation tracking (use a debug build with `get_static_memory_usage()` or an external profiler), no GPU memory (`RenderingServer.get_rendering_info()`), no new `Performance` monitors.
-- `get_process_memory_usage()` takes a few microseconds and never allocates; `get_process_memory_info()` is slower (heap statistics), do not call it every frame.
+- No tracking per allocation and no GPU memory (use `RenderingServer.get_rendering_info()`).
 - All values are bytes.
 
 Issue: #77

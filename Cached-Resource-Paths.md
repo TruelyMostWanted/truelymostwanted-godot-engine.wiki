@@ -1,99 +1,90 @@
 # Cached resource paths
 
-Godot keeps every loaded resource in a cache as long as something references it. `ResourceLoader.get_cached_paths()` returns the paths of all cached resources, for tools, debug overlays, preload checks and memory diagnostics. Three filter methods work in C++ and copy only the matching paths, which is cheaper than filtering in a script (especially in C#, where every path is converted to a `string`).
-
-Full API: [ResourceLoader](Class-ResourceLoader).
+See which resources are loaded right now: for a debug overlay, a check that a level's textures were preloaded, or a memory report. `ResourceLoader` lists the paths of all cached resources and filters them by type, extension or folder.
 
 <!-- toc -->
 **Contents**
 
-1\. [List the cached resources](#list-the-cached-resources)<br>
-2\. [Filter the list](#filter-the-list)<br>
-3\. [Platforms](#platforms)<br>
-4\. [Limitations](#limitations)
+1\. [How it works](#how-it-works)<br>
+2\. [Count the loaded resources](#count-the-loaded-resources)<br>
+3\. [List the loaded textures of a level](#list-the-loaded-textures-of-a-level)<br>
+4\. [Platforms](#platforms)<br>
+5\. [Limitations](#limitations)
 <!-- /toc -->
 
-## List the cached resources
+## How it works
+
+Godot keeps a loaded resource in its cache as long as something references it. `get_cached_paths()` returns a snapshot of the cache's paths. The filter methods `get_cached_paths_for_type()`, `get_cached_paths_with_extension()` and `get_cached_paths_in_directory()` run in C++ and copy only the matches, which is much faster than filtering the full list in a script. Built-in sub-resources are listed too (`res://level.tscn::StyleBoxFlat_abc12`).
+
+Full API: [ResourceLoader](Class-ResourceLoader).
+
+## Count the loaded resources
 
 **GDScript**
 ```gdscript
-var paths: PackedStringArray = ResourceLoader.get_cached_paths()
-print("%d resources are cached" % paths.size())
-
-var textures := ResourceLoader.get_cached_paths_for_type(&"Texture2D")
-var scenes := ResourceLoader.get_cached_paths_with_extension("tscn")
-var level := ResourceLoader.get_cached_paths_in_directory("res://levels/")
+var files := ResourceLoader.get_cached_paths().filter(func(p: String) -> bool: return not p.contains("::"))
+$Overlay.text = "%d resources loaded, %d scenes" % [files.size(), ResourceLoader.get_cached_paths_with_extension("tscn").size()]
 ```
 
 **C#**
 ```csharp
-string[] paths = ResourceLoader.GetCachedPaths();
-GD.Print($"{paths.Length} resources are cached");
+using System.Linq;
 
-string[] textures = ResourceLoader.GetCachedPathsForType("Texture2D");
-string[] scenes = ResourceLoader.GetCachedPathsWithExtension("tscn");
-string[] level = ResourceLoader.GetCachedPathsInDirectory("res://levels/");
+int files = ResourceLoader.GetCachedPaths().Count(p => !p.Contains("::"));
+int scenes = ResourceLoader.GetCachedPathsWithExtension("tscn").Length;
+GetNode<Label>("Overlay").Text = $"{files} resources loaded, {scenes} scenes";
 ```
 
 **C++ (GDExtension)**
 ```cpp
-#include <godot_cpp/classes/resource_loader.hpp>
-using namespace godot;
-
 ResourceLoader *loader = ResourceLoader::get_singleton();
-PackedStringArray paths = loader->get_cached_paths();
-PackedStringArray textures = loader->get_cached_paths_for_type("Texture2D");
-PackedStringArray scenes = loader->get_cached_paths_with_extension("tscn");
-PackedStringArray level = loader->get_cached_paths_in_directory("res://levels/");
+int files = 0;
+for (const String &path : loader->get_cached_paths()) {
+	if (!path.contains("::")) {
+		files++;
+	}
+}
+int scenes = loader->get_cached_paths_with_extension("tscn").size();
+overlay->set_text(vformat("%d resources loaded, %d scenes", files, scenes));
 ```
 
-## Filter the list
+## List the loaded textures of a level
 
-- `exact_type = true`: only the most derived named class matches (the first global class name on the script chain, otherwise the native class). `class_name Widget extends Resource` matches `Widget` exactly, but not `Resource`.
-- An unknown class name returns an empty array without an error.
-- Built-in sub-resources (`res://level.tscn::StyleBoxFlat_abc12`) are also returned; they count as the extension and directory of their file. Skip them with `p.contains("::")`.
-- Combine filters in your script: use the most selective one first.
+Start with the most selective filter in C++, then check the rest in your code.
 
+**GDScript**
 ```gdscript
-var files := ResourceLoader.get_cached_paths().filter(func(p): return not p.contains("::"))
-var level_textures := ResourceLoader.get_cached_paths_in_directory("res://levels/forest/").filter(
-		func(p): return ResourceLoader.get_cached_ref(p) is Texture2D)
+var textures := ResourceLoader.get_cached_paths_in_directory("res://levels/forest/").filter(
+		func(p: String) -> bool: return ResourceLoader.get_cached_ref(p) is Texture2D)
 ```
 
+**C#**
 ```csharp
-using System.Linq;
-var levelTextures = ResourceLoader.GetCachedPathsInDirectory("res://levels/forest/")
-    .Where(p => ResourceLoader.GetCachedRef(p) is Texture2D);
+var textures = ResourceLoader.GetCachedPathsInDirectory("res://levels/forest/")
+    .Where(p => ResourceLoader.GetCachedRef(p) is Texture2D)
+    .ToArray();
 ```
 
+**C++ (GDExtension)**
 ```cpp
+PackedStringArray textures;
 for (const String &path : loader->get_cached_paths_in_directory("res://levels/forest/")) {
 	if (Object::cast_to<Texture2D>(loader->get_cached_ref(path).ptr())) {
-		level_textures.push_back(path);
+		textures.push_back(path);
 	}
 }
 ```
 
+`get_cached_paths_for_type(&"Texture2D")` lists all textures of every folder. With `exact_type = true` it matches only the most derived class, for example your `class_name Widget` but not its base `Resource`.
+
 ## Platforms
 
-Works on Windows, Linux, macOS, Android, iOS.
-
-- **Web**: Works in the single-threaded export; no file access is involved.
+All platforms, including the single-threaded Web export. No file access is involved.
 
 ## Limitations
 
-- The result is a snapshot; threads that load or free resources can change the cache right after the call.
-- Paths are copied while the cache is locked. With 10,000 cached resources, `get_cached_paths()` took about 0.5 ms from GDScript and 3 ms from C#. Do not call it every frame. Each filter still walks every entry; only the copy is limited to the matches. Measured with 10,000 cached paths and 100 matches (one call, editor build):
-
-  | Filter | GDScript | `get_cached_paths()` + GDScript filter | C# | `GetCachedPaths()` + C# filter |
-  |---|---|---|---|---|
-  | type | 0.16 ms | 12.3 ms (with `get_cached_ref()`) | 0.31 ms | 24.1 ms (with `GetCachedRef()`) |
-  | extension | 0.39 ms | 3.1 ms | 0.54 ms | 5.8 ms |
-  | directory | 0.08 ms | 1.9 ms | 0.20 ms | 3.6 ms |
-
+- The result is a snapshot; other threads may load or free resources right after the call.
+- Don't call it every frame: with 10,000 cached resources, `get_cached_paths()` took about 0.5 ms from GDScript and 3 ms from C#. A filter with 100 matches took 0.08 to 0.4 ms.
 - Resources without a path and resources loaded with `CACHE_MODE_IGNORE` are not in the cache.
-- No combined filters in one call, no sorting, paths only.
-
-See also: [Path-Prefixes](Path-Prefixes).
 
 Issues: #1, #37

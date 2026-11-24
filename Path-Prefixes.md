@@ -1,118 +1,60 @@
 # Path prefixes
 
-Godot knows four path prefixes: `res://`, `user://`, `uid://` and `pipe://`. `PathPrefixServer` is a singleton with a table of further prefixes (`exec://`, `appdata://`, your own `mods://`, …), each resolved by a folder, a `Callable` or a `PathPrefix` object, so a prefix can mean a different folder per platform. `FileAccess`, `DirAccess`, `ResourceLoader`, `ResourceSaver` and `ProjectSettings.globalize_path()` resolve every registered prefix. `resolve_safe()` checks untrusted paths against path traversal.
-
-- **Engine prefixes** (locked): `res://`, `user://`, `uid://`, `pipe://` and `exec://` (folder of the executable; the project folder in the editor; on macOS the folder that contains `Foo.app`).
-- **Default prefixes** `appdata://`, `config://`, `cache://`, `temp://` map to the OS folders; they can be replaced, removed or turned off.
-- **Your own prefixes** are one line, for all platforms or per platform.
-
-Full API: [PathPrefixServer](Class-PathPrefixServer), [PathPrefix](Class-PathPrefix), [PathInfo](Class-PathInfo).
+Use short prefixes such as `mods://`, `exec://` or `appdata://` in every file path, the way you use `res://` and `user://`. A prefix stands for a folder (or your own logic) and can point somewhere else on each platform, so the game code stays the same everywhere. Paths that come from mods or players can be checked against path traversal before they are opened.
 
 <!-- toc -->
 **Contents**
 
-1\. [Add a prefix for a folder](#add-a-prefix-for-a-folder)<br>
-2\. [Add a prefix with your own logic](#add-a-prefix-with-your-own-logic)<br>
+1\. [How it works](#how-it-works)<br>
+2\. [Open the mods folder next to the executable](#open-the-mods-folder-next-to-the-executable)<br>
 3\. [Use a different folder per platform](#use-a-different-folder-per-platform)<br>
-4\. [Use the built-in prefixes](#use-the-built-in-prefixes)<br>
-5\. [Turn a prefixed path into an OS path and back](#turn-a-prefixed-path-into-an-os-path-and-back)<br>
-6\. [Check paths from mods or players](#check-paths-from-mods-or-players)<br>
-7\. [Point a prefix into res:// or user://](#point-a-prefix-into-res-or-user)<br>
-8\. [Platforms](#platforms)<br>
-9\. [Limitations](#limitations)
+4\. [Compute the folder with your own logic](#compute-the-folder-with-your-own-logic)<br>
+5\. [Add a prefix for a system folder](#add-a-prefix-for-a-system-folder)<br>
+6\. [Turn a prefixed path into an OS path and back](#turn-a-prefixed-path-into-an-os-path-and-back)<br>
+7\. [Check paths from mods or players](#check-paths-from-mods-or-players)<br>
+8\. [Point a prefix into res:// or user://](#point-a-prefix-into-res-or-user)<br>
+9\. [Platforms](#platforms)<br>
+10\. [Limitations](#limitations)
 <!-- /toc -->
 
-## Add a prefix for a folder
+## How it works
+
+`PathPrefixServer` is a singleton with a table of prefixes. `FileAccess`, `DirAccess`, `ResourceLoader`, `ResourceSaver` and `ProjectSettings.globalize_path()` resolve every registered prefix. Three kinds exist:
+
+- **Engine prefixes**, which can't be changed: `res://`, `user://`, `uid://`, `pipe://` and `exec://` (the folder of the executable; the project folder in the editor; on macOS the folder that contains `Foo.app`).
+- **Default prefixes** for the OS folders: `appdata://`, `config://`, `cache://` and `temp://`. Turn them off with the project setting `filesystem/path_prefixes/defaults`.
+- **Your own prefixes**: lowercase letters, digits and `_`, followed by `://`. Network schemes such as `http` and `file` are reserved.
+
+Full API: [PathPrefixServer](Class-PathPrefixServer), [PathPrefix](Class-PathPrefix), [PathInfo](Class-PathInfo).
+
+## Open the mods folder next to the executable
 
 **GDScript**
 ```gdscript
-var log_file := FileAccess.open("exec://logs/session.txt", FileAccess.WRITE)
-if PathPrefixServer.is_prefix_available("exec://"):
-	print(PathPrefixServer.globalize("exec://mods"))
-
 PathPrefixServer.register_prefix_folder("mods://", "exec://mods")
 var mods := DirAccess.open("mods://")
+var manifest := FileAccess.get_file_as_string("mods://my_mod/mod.toml")
 ```
 
 **C#**
 ```csharp
-using var logFile = FileAccess.Open("exec://logs/session.txt", FileAccess.ModeFlags.Write);
-if (PathPrefixServer.IsPrefixAvailable("exec://"))
-{
-    GD.Print(PathPrefixServer.Globalize("exec://mods"));
-}
-
 PathPrefixServer.RegisterPrefixFolder("mods://", "exec://mods");
 using var mods = DirAccess.Open("mods://");
+string manifest = FileAccess.GetFileAsString("mods://my_mod/mod.toml");
 ```
 
 **C++ (GDExtension)**
 ```cpp
-#include <godot_cpp/classes/file_access.hpp>
-#include <godot_cpp/classes/path_prefix_server.hpp>
-
-Ref<FileAccess> log_file = FileAccess::open("exec://logs/session.txt", FileAccess::WRITE);
-if (PathPrefixServer::get_singleton()->is_prefix_available("exec://")) {
-	UtilityFunctions::print(PathPrefixServer::get_singleton()->globalize("exec://mods"));
-}
-
 PathPrefixServer::get_singleton()->register_prefix_folder("mods://", "exec://mods");
 Ref<DirAccess> mods = DirAccess::open("mods://");
+String manifest = FileAccess::get_file_as_string("mods://my_mod/mod.toml");
 ```
 
-Prefix names consist of lowercase letters, digits and `_`, followed by `://`. `http`, `https`, `file`, `ws`, `wss`, `ftp` and `data` are reserved.
-
-## Add a prefix with your own logic
-
-`_globalize()` receives the canonical prefixed path (`mods://a/b.txt`) and returns the real path; it may return a path with another prefix, which is resolved too. `_localize()` is optional and maps a real path back. The logic is called from any thread: it must be thread-safe and must not touch the scene tree. The server holds no lock while it calls it.
-
-**GDScript**
-```gdscript
-PathPrefixServer.register_prefix_callable("mods://",
-		func(path: String) -> String: return "user://mods/" + path.trim_prefix("mods://"))
-
-# Or as a class:
-class_name LevelsPrefix
-extends PathPrefix
-
-func _globalize(path: String) -> String:
-	return "user://levels/" + path.trim_prefix("levels://")
-```
-
-**C#**
-```csharp
-public partial class LevelsPrefix : PathPrefix
-{
-    public override string _Globalize(string path)
-    {
-        return "user://levels/" + path.TrimPrefix("levels://");
-    }
-}
-
-PathPrefixServer.RegisterPrefix("levels://", new LevelsPrefix());
-```
-
-**C++ (GDExtension)**
-```cpp
-class LevelsPrefix : public PathPrefix {
-	GDCLASS(LevelsPrefix, PathPrefix);
-
-protected:
-	static void _bind_methods() {}
-
-public:
-	String _globalize(const String &p_path) const override {
-		return "user://levels/" + p_path.trim_prefix("levels://");
-	}
-};
-
-// After GDREGISTER_CLASS(LevelsPrefix):
-PathPrefixServer::get_singleton()->register_prefix("levels://", memnew(LevelsPrefix));
-```
+`exec://` doesn't exist on Android, iOS and the Web. Check with `PathPrefixServer.is_prefix_available("mods://")` before you use a prefix on those platforms.
 
 ## Use a different folder per platform
 
-`platforms` are feature tags (`OS.has_feature()`); empty means all. A registration for matching named platforms wins over one for all. Without a match the prefix exists but is not available.
+Pass feature tags (as in `OS.has_feature()`) as the third argument. A registration for a named platform wins over one for all platforms.
 
 **GDScript**
 ```gdscript
@@ -133,72 +75,111 @@ server->register_prefix_folder("saves://", "user://saves");
 server->register_prefix_folder("saves://", "exec://saves", PackedStringArray({ "windows", "linux" }));
 ```
 
-## Use the built-in prefixes
+On Windows and Linux, `saves://slot_1.json` is next to the executable; everywhere else it is in `user://saves`.
 
-With the project setting `filesystem/path_prefixes/defaults` (on by default, restart required), `appdata://`, `config://`, `cache://` and `temp://` map to `OS.get_data_dir()`, `get_config_dir()`, `get_cache_dir()` and `get_temp_dir()`. On the Web only `temp://` is registered.
+## Compute the folder with your own logic
+
+A `Callable` or a `PathPrefix` subclass receives the full prefixed path (`levels://a/b.tres`) and returns the real path, which may use another prefix. It is called from any thread: keep it thread-safe and away from the scene tree and from `ResourceLoader`.
+
+**GDScript**
+```gdscript
+PathPrefixServer.register_prefix_callable("levels://",
+		func(path: String) -> String: return "user://levels/" + path.trim_prefix("levels://"))
+```
+
+**C#**
+```csharp
+public partial class LevelsPrefix : PathPrefix
+{
+    public override string _Globalize(string path) => "user://levels/" + path.TrimPrefix("levels://");
+}
+```
+
+```csharp
+PathPrefixServer.RegisterPrefix("levels://", new LevelsPrefix());
+```
+
+**C++ (GDExtension)**
+```cpp
+class LevelsPrefix : public PathPrefix {
+	GDCLASS(LevelsPrefix, PathPrefix);
+
+protected:
+	static void _bind_methods() {}
+
+public:
+	String _globalize(const String &p_path) const override {
+		return "user://levels/" + p_path.trim_prefix("levels://");
+	}
+};
+```
+
+```cpp
+PathPrefixServer::get_singleton()->register_prefix("levels://", memnew(LevelsPrefix));
+```
+
+To map OS paths back with `localize()`, pass a second callable as the fourth argument of `register_prefix_callable()`, or implement `_localize()`.
+
+## Add a prefix for a system folder
 
 **GDScript**
 ```gdscript
 PathPrefixServer.register_prefix("pictures://", PathPrefixServer.create_system_dir_prefix(OS.SYSTEM_DIR_PICTURES))
+get_viewport().get_texture().get_image().save_png("pictures://screenshot.png")
 ```
 
 **C#**
 ```csharp
 PathPrefixServer.RegisterPrefix("pictures://", PathPrefixServer.CreateSystemDirPrefix(OS.SystemDir.Pictures));
+GetViewport().GetTexture().GetImage().SavePng("pictures://screenshot.png");
 ```
 
 **C++ (GDExtension)**
 ```cpp
-PathPrefixServer::get_singleton()->register_prefix("pictures://", PathPrefixServer::get_singleton()->create_system_dir_prefix(OS::SYSTEM_DIR_PICTURES));
+PathPrefixServer *server = PathPrefixServer::get_singleton();
+server->register_prefix("pictures://", server->create_system_dir_prefix(OS::SYSTEM_DIR_PICTURES));
+get_viewport()->get_texture()->get_image()->save_png("pictures://screenshot.png");
 ```
 
 ## Turn a prefixed path into an OS path and back
 
-`resolve()` accepts a prefixed path, an OS path below a known prefix, or a path relative to `res://`. It normalizes separators, the case of the prefix and `.`/`..`. An unknown prefix gives an invalid `PathInfo`.
+`resolve()` returns a `PathInfo` with the parts of a path. It accepts a prefixed path, an OS path below a known folder, or a path relative to `res://`, and it normalizes separators, the case of the prefix and `.` and `..`.
 
 **GDScript**
 ```gdscript
 var info := PathPrefixServer.resolve("USER://saves\\a.json")
-print(info.local_path)    # user://saves/a.json
-print(info.relative_path) # saves/a.json
-print(info.global_path)   # .../app_userdata/<project>/saves/a.json
+print(info.local_path)    # Prints user://saves/a.json
+print(info.relative_path) # Prints saves/a.json
 
-var global_path := PathPrefixServer.globalize("appdata://saves/slot_1.json")
-var local_path := PathPrefixServer.localize(global_path)  # "appdata://saves/slot_1.json"
-var info2 := PathPrefixServer.resolve(global_path)
-print(info2.prefix, " ", info2.relative_path)  # "appdata:// saves/slot_1.json"
+var os_path := PathPrefixServer.globalize("appdata://saves/slot_1.json")
+print(PathPrefixServer.localize(os_path)) # Prints appdata://saves/slot_1.json
 ```
 
 **C#**
 ```csharp
 PathInfo info = PathPrefixServer.Resolve("USER://saves\\a.json");
-GD.Print(info.LocalPath);    // user://saves/a.json
-GD.Print(info.RelativePath); // saves/a.json
-GD.Print(info.GlobalPath);
+GD.Print(info.LocalPath);    // Prints user://saves/a.json
+GD.Print(info.RelativePath); // Prints saves/a.json
 
-string globalPath = PathPrefixServer.Globalize("appdata://saves/slot_1.json");
-string localPath = PathPrefixServer.Localize(globalPath); // "appdata://saves/slot_1.json"
-PathInfo info2 = PathPrefixServer.Resolve(globalPath);
-GD.Print(info2.Prefix, " ", info2.RelativePath); // "appdata:// saves/slot_1.json"
+string osPath = PathPrefixServer.Globalize("appdata://saves/slot_1.json");
+GD.Print(PathPrefixServer.Localize(osPath)); // Prints appdata://saves/slot_1.json
 ```
 
 **C++ (GDExtension)**
 ```cpp
 PathPrefixServer *server = PathPrefixServer::get_singleton();
 Ref<PathInfo> info = server->resolve("USER://saves\\a.json");
-UtilityFunctions::print(info->get_local_path());
+UtilityFunctions::print(info->get_local_path()); // Prints user://saves/a.json
 
-String global_path = server->globalize("appdata://saves/slot_1.json");
-String local_path = server->localize(global_path); // "appdata://saves/slot_1.json"
-Ref<PathInfo> info2 = server->resolve(global_path);
-UtilityFunctions::print(info2->get_prefix(), " ", info2->get_relative_path());
+String os_path = server->globalize("appdata://saves/slot_1.json");
+UtilityFunctions::print(server->localize(os_path)); // Prints appdata://saves/slot_1.json
 ```
 
-`localize()` checks every registered prefix that is a folder (`register_prefix_folder()`, default prefixes, `exec://`, callables and `PathPrefix` subclasses with a localize function). The deepest folder wins; on a tie the earlier registration wins; no match gives an empty result. A callable prefix needs a `localize` callable (fourth argument of `register_prefix_callable()`); a subclass implements `_localize()`.
+`localize()` picks the prefix with the deepest matching folder and returns an empty string when no prefix matches.
 
 ## Check paths from mods or players
 
-`resolve_safe()` rejects `..` segments, paths without a prefix (including absolute OS paths), unknown or unavailable prefixes and paths outside `allowed_roots` with `ERR_FILE_BAD_PATH`, and read-only paths for writing with `ERR_FILE_NO_PERMISSION`.
+`resolve_safe()` rejects `..`, paths without a prefix (also absolute OS paths), unknown prefixes and paths outside the allowed folders. Open the file through the returned `local_path`.
 
 **GDScript**
 ```gdscript
@@ -227,61 +208,57 @@ if (!info->is_valid()) {
 	UtilityFunctions::push_error(info->get_error_message());
 	return;
 }
+Ref<FileAccess> file = FileAccess::open(info->get_local_path(), FileAccess::WRITE);
 ```
+
+`error` is `ERR_FILE_BAD_PATH` for a rejected path and `ERR_FILE_NO_PERMISSION` for writing to a read-only prefix.
 
 ## Point a prefix into res:// or user://
 
-A prefix whose folder is inside `res://` or `user://` is passed on as that engine path, so in an exported project its files are read from the PCK (or the APK on Android), not looked up on the disk. `FileAccess.open()`, `file_exists()`, `DirAccess.open()`, `dir_exists_absolute()`, `make_dir_absolute()`, `make_dir_recursive_absolute()` and `remove_absolute()` do this through `resolve_engine_path()`; `ResourceLoader` does it for prefixes into `res://`. Chains are followed (`levels://` -> `streaming://levels` -> `res://streaming_assets/levels`), also through logic or callables that return a `res://` path.
+A prefix whose folder is inside `res://` or `user://` is passed on as that engine path. In an export, its files are read from the PCK (or the APK on Android), and a resource loaded through it shares the cache entry with its `res://` path.
 
 **GDScript**
 ```gdscript
 PathPrefixServer.register_prefix_folder("streaming://", "res://streaming_assets")
-print(PathPrefixServer.resolve_engine_path("streaming://levels/a.json")) # res://streaming_assets/levels/a.json
-var text := FileAccess.get_file_as_string("streaming://levels/a.json") # from the PCK in an export
-var level := load("streaming://levels/a.tres") # same cache entry as res://streaming_assets/levels/a.tres
+print(PathPrefixServer.resolve_engine_path("streaming://levels/a.json")) # Prints res://streaming_assets/levels/a.json
+var level := load("streaming://levels/a.tres")
 ```
 
 **C#**
 ```csharp
 PathPrefixServer.RegisterPrefixFolder("streaming://", "res://streaming_assets");
-GD.Print(PathPrefixServer.ResolveEnginePath("streaming://levels/a.json")); // res://streaming_assets/levels/a.json
-string text = FileAccess.GetFileAsString("streaming://levels/a.json"); // from the PCK in an export
-Resource level = GD.Load("streaming://levels/a.tres"); // same cache entry as res://streaming_assets/levels/a.tres
+GD.Print(PathPrefixServer.ResolveEnginePath("streaming://levels/a.json")); // Prints res://streaming_assets/levels/a.json
+Resource level = GD.Load("streaming://levels/a.tres");
 ```
 
 **C++ (GDExtension)**
 ```cpp
-PathPrefixServer::get_singleton()->register_prefix_folder("streaming://", "res://streaming_assets");
-String path = PathPrefixServer::get_singleton()->resolve_engine_path("streaming://levels/a.json");
-String text = FileAccess::get_file_as_string("streaming://levels/a.json");
+PathPrefixServer *server = PathPrefixServer::get_singleton();
+server->register_prefix_folder("streaming://", "res://streaming_assets");
+UtilityFunctions::print(server->resolve_engine_path("streaming://levels/a.json")); // Prints res://streaming_assets/levels/a.json
 Ref<Resource> level = ResourceLoader::get_singleton()->load("streaming://levels/a.tres");
 ```
 
-- `FileAccess.get_path()`, `DirAccess.get_current_dir()` and `Resource.resource_path` return the engine path (`res://streaming_assets/...`), not the alias.
-- Resources loaded through a prefix into `user://` keep the prefixed `resource_path`, so saved references between mod files stay portable.
-- Prefixes that end in an OS path (`exec://`, `appdata://`, `temp://`) are globalized as before.
-- Writing through an alias into `res://` works as for `res://`: in the editor it writes into the project, in an export it is read-only.
+Chains are followed (`levels://` to `streaming://levels` to `res://streaming_assets/levels`). `FileAccess.get_path()` and `Resource.resource_path` then show the `res://` path. A resource loaded through a prefix into `user://` keeps its prefixed path, so references between mod files stay portable.
 
 ## Platforms
 
-| Platform | `exec://` | Default prefixes | `pipe://` | Notes |
-|---|---|---|---|---|
-| Windows | folder of the `.exe` | all four | yes | case-insensitive `localize()` |
-| Linux | folder of the executable | all four | yes | case-sensitive |
-| macOS | folder that contains `Foo.app` | all four | yes | case-insensitive `localize()` |
-| Android | not available | all four (app-internal folders) | yes | |
-| iOS | not available | all four (app sandbox) | yes | |
-| Web | not available | `temp://` only | not available | `user://` is the only persistent folder |
+| Platform | `exec://` | Default prefixes |
+|---|---|---|
+| Windows, Linux | folder of the executable | all four |
+| macOS | folder that contains `Foo.app` | all four |
+| Android, iOS | not available | all four, inside the app |
+| Web | not available | `temp://` only; `user://` is the only lasting folder |
+
+`localize()` ignores case on Windows and macOS.
 
 ## Limitations
 
-- What `res://`, `user://`, `uid://` and `pipe://` resolve to does not change. `ProjectSettings.localize_path()` does not map OS paths to the new prefixes; use `PathPrefixServer.localize()` or `resolve()`.
-- No editor UI (FileSystem dock, file dialogs) for custom prefixes. No network schemes.
-- In the editor `exec://` and `res://` are the same folder: `localize()` returns `res://`.
-- `global_path` is empty for `res://` files inside a PCK; there is nothing to reverse for them.
-- `resolve_safe()` does not resolve symbolic links or Windows short names before checking `allowed_roots`.
-- `DirAccess.change_dir("streaming://...")` and the static `FileAccess` helpers `get_modified_time()`, `get_md5()`, `get_sha256()` and `get_unix_permissions()` still globalize an alias to an OS path; for a `res://` alias in an export they do not find packed files.
-- Logic and callables of prefixes must not load resources: `ResourceLoader` may call them while it holds its internal lock.
-- Saved resources (`.tres`, `.tscn`) store paths with their prefix and load only where the same prefix is registered.
+- `res://`, `user://`, `uid://` and `pipe://` keep their meaning. `ProjectSettings.localize_path()` doesn't know the new prefixes; use `PathPrefixServer.localize()`.
+- No editor UI for custom prefixes (FileSystem dock, file dialogs).
+- In the editor, `exec://` and `res://` are the same folder.
+- `resolve_safe()` doesn't resolve symbolic links before it checks the allowed folders.
+- `DirAccess.change_dir()` and the static helpers `FileAccess.get_modified_time()`, `get_md5()` and `get_sha256()` don't find packed files through a prefix into `res://`.
+- Saved `.tres` and `.tscn` files store paths with their prefix; they load only where the same prefix is registered.
 
 Issues: #3, #87
