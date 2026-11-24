@@ -27,37 +27,37 @@ Bus volumes work on every platform, the Web included (the file lives in IndexedD
 
 The settings are resources. You edit them in the Inspector only to ship other defaults (see [Project settings](#project-settings)); at runtime the servers hold them for you.
 
-![Inspector of an AudioBusSettings resource](images/Audio-Settings/insp-audio-bus-settings.png)
-
 `AudioBusSettings` is one bus: its name in the bus layout, the volume in dB (-80 … 24), mute and solo.
 
-![Inspector of an AudioBusListSettings resource with three buses](images/Audio-Settings/insp-audio-bus-list-settings.png)
+![Inspector of an AudioBusSettings resource](images/Audio-Settings/insp-audio-bus-settings.png)
 
 `AudioBusListSettings` is the whole settings resource of `AudioBusSettingsServer`: one `AudioBusSettings` per bus. Click an entry to edit it.
 
-![Inspector of an AudioDeviceSettings resource](images/Audio-Settings/insp-audio-device-settings.png)
+![Inspector of an AudioBusListSettings resource with three buses](images/Audio-Settings/insp-audio-bus-list-settings.png)
 
 `AudioDeviceSettings` holds the two device names; `Default` follows the system's default device.
+
+![Inspector of an AudioDeviceSettings resource](images/Audio-Settings/insp-audio-device-settings.png)
 
 ## Project settings
 
 All entries are under **Project Settings > Settings** (turn on **Advanced Settings**).
 
-![Project Settings, Settings > Paths filtered by "audio"](images/Audio-Settings/ps-settings-paths-audio.png)
-
 **Paths** sets the file of each domain; the extension picks the format. `user://settings/audio.json` stores the devices as JSON, `user://settings/audio_buses.csv` the buses as a table with one row per bus. Empty means `<folder>/audio.<format>` and `<folder>/audio_buses.<format>`.
 
-![Project Settings, Settings > Storage](images/Audio-Settings/ps-settings-storage.png)
+![Project Settings, Settings > Paths filtered by "audio"](images/Audio-Settings/ps-settings-paths-audio.png)
 
 **Storage** sets the folder and the default format (INI) of all settings files, whether only changed values are written, and autosave at the end of the frame.
 
-![Project Settings, Settings > Audio](images/Audio-Settings/ps-settings-audio.png)
+![Project Settings, Settings > Storage](images/Audio-Settings/ps-settings-storage.png)
 
 **Audio > Create Missing Buses** adds a stored bus that your layout doesn't have (for example from an older game version) instead of skipping it with a warning.
 
-![Project Settings, Settings > Defaults with an Audio Buses entry](images/Audio-Settings/ps-settings-defaults.png)
+![Project Settings, Settings > Audio](images/Audio-Settings/ps-settings-audio.png)
 
 **Defaults > Audio Buses** ships other default volumes than the bus layout, for example a quieter music bus: save an `AudioBusListSettings` as `.tres` and add the setting `settings/defaults/audio_buses` with its path (it is not listed until you add it). **Reset** in the options menu returns to these values.
+
+![Project Settings, Settings > Defaults with an Audio Buses entry](images/Audio-Settings/ps-settings-defaults.png)
 
 ## API
 
