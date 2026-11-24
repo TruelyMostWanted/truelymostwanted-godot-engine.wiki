@@ -12,6 +12,7 @@ Full API: [SpriteSheet](Class-SpriteSheet).
 3\. [Load regions from JSON, CSV or INI](#load-regions-from-json-csv-or-ini)<br>
 4\. [Import a TexturePacker sheet](#import-a-texturepacker-sheet)<br>
 5\. [Edit regions in the editor](#edit-regions-in-the-editor)<br>
+&emsp;5.1\. [Edit one region](#edit-one-region)<br>
 6\. [Slice a sheet automatically](#slice-a-sheet-automatically)<br>
 7\. [Platforms](#platforms)<br>
 8\. [Limitations](#limitations)
@@ -186,6 +187,18 @@ Error err = atlas->load_from_file("res://web/sheet.json");
 Select a `SpriteSheet` in the FileSystem dock: the inspector lists the sprites (thumbnail, name, rectangle) with add, delete and filter, and a sprite can be dragged onto any `Texture2D` property. **Edit Regions** (or a double-click) opens the bottom dock **SpriteSheet**: the sheet with all regions, drawn, moved and resized with the mouse (8 handles, arrow keys, pixel or grid snap), **Auto Slice**, **Add from Grid...**, **Sort**, **Create SpriteFrames...**, **Assign to Selected Nodes**, and **Import...** / **Export...** of JSON, CSV, INI and TexturePacker JSON. Every change is undoable.
 
 Typical workflow: import the sheet PNG, create a `SpriteSheet` resource, drag the PNG onto **Texture**, press **Edit Regions**, enter a name prefix and press **Auto Slice**, fix single regions and names, then save.
+
+### Edit one region
+
+Every row of the region list (in the inspector and in the **SpriteSheet** dock) has an **Edit Region** button next to its rectangle. The button, or a double-click on the thumbnail, opens Godot's own region editor, the same dialog as for `AtlasTexture` and `Sprite2D`: the whole sheet with this region selected, zoom and pan, **Pixel Snap**, **Grid Snap** and **Auto Slice**.
+
+![Inspector of a SpriteSheet: region list with an Edit Region button in every row](images/Sprite-Sheet/sprite-sheet-edit-region-button.png)
+
+Drag the rectangle or its handles, then press **OK**: the rectangle is written back in whole pixels, clamped to the texture, as one undo step (**Set Region Rectangle**). **Cancel**, Escape or closing the dialog leave the sheet unchanged. The region's margin is kept.
+
+![Region editor dialog on the region "sword" with Grid Snap](images/Sprite-Sheet/sprite-sheet-edit-region-dialog.png)
+
+Only one dialog exists for all regions, so lists with many regions stay fast. The button is disabled while the sheet has no texture.
 
 ## Slice a sheet automatically
 
