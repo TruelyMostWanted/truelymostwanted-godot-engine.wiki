@@ -14,7 +14,7 @@ Registry of all [SettingsServer](Class-SettingsServer)s and entry point for star
 5\. [Signals](#signals)<br>
 &emsp;5.1\. [server_registered(domain: `StringName`)](#server_registereddomain-stringname)<br>
 &emsp;5.2\. [server_unregistered(domain: `StringName`)](#server_unregistereddomain-stringname)<br>
-&emsp;5.3\. [startup_applied(phase: `int`)](#startup_appliedphase-int)<br>
+&emsp;5.3\. [startup_applied(phase: `SettingsServer.ApplyPhase`)](#startup_appliedphase-settingsserverapplyphase)<br>
 6\. [Method Descriptions](#method-descriptions)<br>
 &emsp;6.1\. [apply_all](#apply_all)<br>
 &emsp;6.2\. [get_domains](#get_domains)<br>
@@ -22,14 +22,15 @@ Registry of all [SettingsServer](Class-SettingsServer)s and entry point for star
 &emsp;6.4\. [get_servers](#get_servers)<br>
 &emsp;6.5\. [get_startup_phase](#get_startup_phase)<br>
 &emsp;6.6\. [get_storage_folder](#get_storage_folder)<br>
-&emsp;6.7\. [has_server](#has_server)<br>
-&emsp;6.8\. [is_any_dirty](#is_any_dirty)<br>
-&emsp;6.9\. [load_all](#load_all)<br>
-&emsp;6.10\. [register_server](#register_server)<br>
-&emsp;6.11\. [reset_all_to_defaults](#reset_all_to_defaults)<br>
-&emsp;6.12\. [revert_all](#revert_all)<br>
-&emsp;6.13\. [save_all](#save_all)<br>
-&emsp;6.14\. [unregister_server](#unregister_server)
+&emsp;6.7\. [get_storage_format](#get_storage_format)<br>
+&emsp;6.8\. [has_dirty_servers](#has_dirty_servers)<br>
+&emsp;6.9\. [has_server](#has_server)<br>
+&emsp;6.10\. [load_all](#load_all)<br>
+&emsp;6.11\. [register_server](#register_server)<br>
+&emsp;6.12\. [reset_all_to_defaults](#reset_all_to_defaults)<br>
+&emsp;6.13\. [revert_all](#revert_all)<br>
+&emsp;6.14\. [save_all](#save_all)<br>
+&emsp;6.15\. [unregister_server](#unregister_server)
 <!-- /toc -->
 
 ## Description
@@ -60,7 +61,7 @@ func _on_reset_all_pressed():
 
 func _on_apply_pressed():
 	SettingsServerManager.apply_all()
-	if SettingsServerManager.is_any_dirty():
+	if SettingsServerManager.has_dirty_servers():
 		print("Some values could not be applied.")
 ```
 
@@ -125,10 +126,11 @@ None.
 | `PackedStringArray` | [get_domains](#get_domains)() const |
 | `SettingsServer` | [get_server](#get_server)(domain: `StringName`) const |
 | `SettingsServer[]` | [get_servers](#get_servers)() const |
-| `int` | [get_startup_phase](#get_startup_phase)() const |
+| `SettingsServer.ApplyPhase` | [get_startup_phase](#get_startup_phase)() const |
 | `String` | [get_storage_folder](#get_storage_folder)() const |
+| `ResourceTextSerializer.Format` | [get_storage_format](#get_storage_format)() const |
+| `bool` | [has_dirty_servers](#has_dirty_servers)() const |
 | `bool` | [has_server](#has_server)(domain: `StringName`) const |
-| `bool` | [is_any_dirty](#is_any_dirty)() const |
 | `Error` | [load_all](#load_all)() |
 | `Error` | [register_server](#register_server)(server: `SettingsServer`) |
 | `void` | [reset_all_to_defaults](#reset_all_to_defaults)() |
@@ -146,7 +148,7 @@ Emitted when a server was registered.
 
 Emitted when a server was removed from the registry, by `unregister_server()` or because it was freed.
 
-### startup_applied(phase: `int`)
+### startup_applied(phase: `SettingsServer.ApplyPhase`)
 
 Emitted after the servers of a startup phase were started. `phase` is a value of `SettingsServer.ApplyPhase`. Not emitted if `ProjectSettings.settings/startup/apply_on_startup` is `false`.
 
@@ -173,24 +175,29 @@ Returns the server of `domain`, or `null` if there is none.
 Returns all registered servers, in the order of registration.
 
 ### get_startup_phase
-`int` **get_startup_phase**() const
+`SettingsServer.ApplyPhase` **get_startup_phase**() const
 
-Returns the last `SettingsServer.ApplyPhase` that startup has reached, or `-1` if startup has not begun (for example in the editor).
+Returns the last `SettingsServer.ApplyPhase` that startup has reached, or `SettingsServer.APPLY_PHASE_NONE` if startup has not begun (for example in the editor).
 
 ### get_storage_folder
 `String` **get_storage_folder**() const
 
-Returns the folder of the settings files, like `SettingsServer.get_storage_folder()`.
+Returns the folder of the settings files: `ProjectSettings.settings/storage/folder`, by default `"user://settings"`.
+
+### get_storage_format
+`ResourceTextSerializer.Format` **get_storage_format**() const
+
+Returns the text format of the settings files: `ProjectSettings.settings/storage/format`. A format name written by hand into `project.godot` (such as `"json"`) is accepted too; unknown values give `ResourceTextSerializer.FORMAT_INI`. A domain uses INI instead if it can't use the format: `FORMAT_CSV` is only for a [ListSettingsServer](Class-ListSettingsServer) whose list fits into CSV, and a format whose module is missing is not available (see `ResourceTextSerializer.is_format_available()`).
+
+### has_dirty_servers
+`bool` **has_dirty_servers**() const
+
+Returns `true` if any server has pending values that are not applied (see `SettingsServer.is_dirty()`).
 
 ### has_server
 `bool` **has_server**(domain: `StringName`) const
 
 Returns `true` if a server is registered for `domain`.
-
-### is_any_dirty
-`bool` **is_any_dirty**() const
-
-Returns `true` if any server has pending values that are not applied (see `SettingsServer.is_dirty()`).
 
 ### load_all
 `Error` **load_all**()
@@ -223,3 +230,4 @@ Calls `SettingsServer.save()` on every server. Returns the last error, or `OK`.
 `void` **unregister_server**(domain: `StringName`)
 
 Removes the server of `domain` from the registry and emits `server_unregistered`. The server is not freed. Reports an error if no server is registered for `domain`.
+

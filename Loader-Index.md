@@ -2,7 +2,7 @@
 
 To load a file, `ResourceLoader` has to find the `ResourceFormatLoader` that recognizes the path. Upstream asks every loader in turn. This engine keeps an **index by extension**: a lookup only asks the loaders registered for the path's extension, plus the few that must be asked for every path. The result is the same as before: registration order (`at_front = true` wins), each candidate decides with its own `recognize_path()` and the type hint, and a failing loader falls through to the next one.
 
-There is nothing to call: `load()`, `exists()`, `load_threaded_request()`, `get_dependencies()`, `get_resource_type()` and `get_resource_script_class()` use the index automatically. Only `refresh_format_index()` is new.
+There is nothing to call: `load()`, `exists()`, `load_threaded_request()`, `get_dependencies()`, `get_resource_type()` and `get_resource_script_class()` use the index automatically. Only `rebuild_extension_index()` is new.
 
 <!-- toc -->
 **Contents**
@@ -86,40 +86,40 @@ Implement `_recognize_path()` only if the extension is not enough to decide; suc
 |---|---|---|
 | Built-in C++ loaders with a fixed list (text, shaders, scripts, JSON, images, …) | ✔ | |
 | `ResourceFormatLoaderBinary` (`.res`, `.scn`, …) | ✔ | Re-read automatically when `ClassDB` registers a new resource extension. |
-| Formats from `ResourceLoader.register_extension()` | ✔ | See [Simple-Resource-Formats](Simple-Resource-Formats). |
-| GDScript, C# or GDExtension loader that implements only `_get_recognized_extensions()` | ✔ | List read when the loader is added and by `refresh_format_index()`. |
+| Formats from `ResourceLoader.register_extension_loader()` and `ResourceSaver.register_extension_saver()` | ✔ | See [Simple-Resource-Formats](Simple-Resource-Formats). |
+| GDScript, C# or GDExtension loader that implements only `_get_recognized_extensions()` | ✔ | List read when the loader is added and by `rebuild_extension_index()`. |
 | Script loader that implements `_recognize_path()` | ✘ | May accept any path, so it is asked for every path. |
 | `ResourceFormatImporter` | ✘ | Recognizes paths by their `.import` file. |
 
 ## Changing the extensions at runtime
 
-The list is read when the loader is added. If it changes later, call `refresh_format_index()` (it reads `_get_recognized_extensions()` of every loader once and rebuilds the index; thread-safe, no lock while script code runs; do not call it per frame). Until then, new extensions do not reach the loader; removed ones are rejected by the default `_recognize_path()`.
+The list is read when the loader is added. If it changes later, call `rebuild_extension_index()` (it reads `_get_recognized_extensions()` of every loader once and rebuilds the index; thread-safe, no lock while script code runs; do not call it per frame). Until then, new extensions do not reach the loader; removed ones are rejected by the default `_recognize_path()`.
 
 **GDScript**
 ```gdscript
 my_loader.extensions = PackedStringArray(["mydata", "mydata2"])
-ResourceLoader.refresh_format_index()
+ResourceLoader.rebuild_extension_index()
 print(ResourceLoader.exists("res://level.mydata2")) # Asks my_loader.
 ```
 
 **C#**
 ```csharp
 myLoader.Extensions = ["mydata", "mydata2"];
-ResourceLoader.RefreshFormatIndex();
+ResourceLoader.RebuildExtensionIndex();
 GD.Print(ResourceLoader.Exists("res://level.mydata2")); // Asks myLoader.
 ```
 
 **C++ (GDExtension)**
 ```cpp
 my_loader->extensions.push_back("mydata2");
-ResourceLoader::get_singleton()->refresh_format_index();
+ResourceLoader::get_singleton()->rebuild_extension_index();
 ```
 
 ## Reference
 
 | Method | Purpose |
 |---|---|
-| `ResourceLoader.refresh_format_index()` | Re-read the extension lists of all loaders and rebuild the index. |
+| `ResourceLoader.rebuild_extension_index()` | Re-read the extension lists of all loaders and rebuild the index. |
 
 ## Platforms
 
@@ -139,7 +139,7 @@ The runtime loaders for image, audio, video and scene files ([Image-Files](Image
 ## Limitations
 
 - No index for savers (they choose by resource instance). `get_resource_uid()` and `get_recognized_extensions_for_type()` still ask every loader.
-- Whether a loader implements `_recognize_path()` is decided when it is added (or by `refresh_format_index()`).
+- Whether a loader implements `_recognize_path()` is decided when it is added (or by `rebuild_extension_index()`).
 - `get_resource_type()` no longer reports a type for a binary resource file with an unregistered extension (for example `data.res.bak`). `load()` and `exists()` never accepted such files.
 - An extension with dots (`tar.gz`) is indexed under its last part (`gz`); the loader still checks the full suffix.
 - Measured with 10,000 paths on a desktop PC (editor build, time to find the first matching loader):

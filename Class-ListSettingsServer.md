@@ -32,9 +32,9 @@ A [SettingsServer](Class-SettingsServer) whose settings are a list of entries, s
 
 A [ListSettingsServer](Class-ListSettingsServer) is a [SettingsServer](Class-SettingsServer) whose settings resource holds a list of entry resources in one typed [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) property, for example the buses of an audio layout or the personas of a game. The entries are found by their index or by the value of a key property (see `_get_entry_key()`).
 
-Every change of the list or of an entry emits `SettingsServer.value_changed` for the list property and, in `SettingsServer.APPLY_MODE_IMMEDIATE`, applies the settings. The list property is the name that `SettingsServer.get_dirty_values()` and `SettingsServer.applied` report.
+Every change of the list or of an entry emits `SettingsServer.value_changed` for the list property and, in `SettingsServer.APPLY_MODE_IMMEDIATE`, applies the settings. The list property is the name that `SettingsServer.get_dirty_setting_names()` and `SettingsServer.applied` report.
 
-A list domain can be stored as CSV (`ProjectSettings.settings/storage/format` `"csv"`) if its settings resource has exactly one typed array of resources with simple properties (see `ResourceTextSerializer.can_serialize(resource, ResourceTextSerializer.FORMAT_CSV)`). The file then has one row per entry. If the domain does not fit, INI is used and a warning is printed once.
+A list domain can be stored as CSV (`ProjectSettings.settings/storage/format` `ResourceTextSerializer.FORMAT_CSV`) if its settings resource has exactly one typed array of resources with simple properties (see `ResourceTextSerializer.can_serialize(resource, ResourceTextSerializer.FORMAT_CSV)`). The file then has one row per entry. If the domain does not fit, INI is used and a warning is printed once.
 
 **GDScript**
 ```gdscript

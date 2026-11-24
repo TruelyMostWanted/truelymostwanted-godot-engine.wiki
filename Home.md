@@ -54,7 +54,7 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 
 | Feature | Guide | Classes | Status |
 |---|---|---|---|
-| PCK packages: read, edit, build, extract, mount and unmount; packs as resources and `.tres` descriptions | [PCK Packages](PCK-Packages) | [`PckPackageServer`](Class-PckPackageServer), [`PckPackage`](Class-PckPackage), [`PckExtractResult`](Class-PckExtractResult) | done (exported-build check open) |
+| PCK packages: read, edit, build, extract, mount and unmount; packs as resources and `.tres` descriptions | [PCK Packages](PCK-Packages) | [`PCKPackageServer`](Class-PCKPackageServer), [`PCKPackage`](Class-PCKPackage), [`PCKPackageEntry`](Class-PCKPackageEntry), [`PCKExtractResult`](Class-PCKExtractResult) | done (exported-build check open) |
 | Ship streaming assets with an export and read them at runtime with `streaming://` | [Streaming Assets](Streaming-Assets) | [`StreamingAssetsServer`](Class-StreamingAssetsServer), [`StreamingAssetsExportPlugin`](Class-StreamingAssetsExportPlugin) | done |
 
 ## Settings
@@ -62,7 +62,7 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 | Feature | Guide | Classes | Status |
 |---|---|---|---|
 | Settings servers: load, save, apply, defaults, startup | [Settings Servers](Settings-Servers) | [`SettingsServer`](Class-SettingsServer), [`ListSettingsServer`](Class-ListSettingsServer), [`SettingsServerManager`](Class-SettingsServerManager) | done |
-| Audio settings: bus volumes and devices | [Audio Settings](Audio-Settings) | [`AudioBusSettingsServer`](Class-AudioBusSettingsServer), [`AudioBusListSettings`](Class-AudioBusListSettings), [`AudioBusSettings`](Class-AudioBusSettings), [`AudioSettingsServer`](Class-AudioSettingsServer), [`AudioSettings`](Class-AudioSettings) | done |
+| Audio settings: bus volumes and devices | [Audio Settings](Audio-Settings) | [`AudioBusSettingsServer`](Class-AudioBusSettingsServer), [`AudioBusListSettings`](Class-AudioBusListSettings), [`AudioBusSettings`](Class-AudioBusSettings), [`AudioDeviceSettingsServer`](Class-AudioDeviceSettingsServer), [`AudioDeviceSettings`](Class-AudioDeviceSettings) | done |
 | Language settings: locale, pseudolocalization, layout direction | [Language Settings](Language-Settings) | [`LanguageSettingsServer`](Class-LanguageSettingsServer), [`LanguageSettings`](Class-LanguageSettings) | done |
 | Input settings: sensitivity, inversion, deadzone, vibration, toggle or hold | [Input Settings](Input-Settings) | [`InputSettingsServer`](Class-InputSettingsServer), [`InputSettings`](Class-InputSettings) | done |
 | Key bindings: rebind keys, mouse and joypad inputs, conflicts | [Key Bindings](Key-Bindings) | [`KeyBindingSettingsServer`](Class-KeyBindingSettingsServer), [`KeyBindingList`](Class-KeyBindingList), [`KeyBinding`](Class-KeyBinding) | done |

@@ -50,12 +50,12 @@ PackedStringArray level = loader->get_cached_paths_in_directory("res://levels/")
 | Method | Returns |
 |---|---|
 | `get_cached_paths()` | All cached paths, in no particular order (a snapshot). |
-| `get_cached_paths_for_type(type, exact = false)` | Resources whose class is `type` or inherits it; a native class (also GDExtension) or a global script class. |
+| `get_cached_paths_for_type(type, exact_type = false)` | Resources whose class is `type` or inherits it; a native class (also GDExtension) or a global script class. |
 | `get_cached_paths_with_extension(extension)` | Case-insensitive; a leading dot is optional. An empty extension returns paths without an extension. |
 | `get_cached_paths_in_directory(directory, recursive = true)` | Resources below `directory` (a trailing slash is added; case-sensitive prefix match; works with any path prefix). |
 | `get_cached_ref(path)` | The resource for a path, or `null` if it was freed. |
 
-- `exact = true`: only the most derived named class matches (the first global class name on the script chain, otherwise the native class). `class_name Widget extends Resource` matches `Widget` exactly, but not `Resource`.
+- `exact_type = true`: only the most derived named class matches (the first global class name on the script chain, otherwise the native class). `class_name Widget extends Resource` matches `Widget` exactly, but not `Resource`.
 - An unknown class name returns an empty array without an error.
 - Built-in sub-resources (`res://level.tscn::StyleBoxFlat_abc12`) are also returned; they count as the extension and directory of their file. Skip them with `p.contains("::")`.
 - Combine filters in your script: use the most selective one first.

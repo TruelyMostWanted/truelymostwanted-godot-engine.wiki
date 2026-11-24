@@ -34,11 +34,11 @@ func _on_apply_pressed():
 
 
 func _on_keep_dialog_confirmed():
-	VideoWindowSettingsServer.confirm_pending() # Saved now.
+	VideoWindowSettingsServer.confirm_changes() # Saved now.
 
 
 func _on_keep_dialog_canceled():
-	VideoWindowSettingsServer.cancel_pending() # Back to the old mode and size.
+	VideoWindowSettingsServer.cancel_confirmation() # Back to the old mode and size.
 ```
 
 **C#**
@@ -50,9 +50,9 @@ private void OnApplyPressed()
     GetNode<ConfirmationDialog>("KeepDialog").PopupCentered();
 }
 
-private void OnKeepDialogConfirmed() => VideoWindowSettingsServer.Singleton.ConfirmPending();
+private void OnKeepDialogConfirmed() => VideoWindowSettingsServer.Singleton.ConfirmChanges();
 
-private void OnKeepDialogCanceled() => VideoWindowSettingsServer.Singleton.CancelPending();
+private void OnKeepDialogCanceled() => VideoWindowSettingsServer.Singleton.CancelConfirmation();
 ```
 
 **C++ (GDExtension)**
@@ -62,7 +62,7 @@ private void OnKeepDialogCanceled() => VideoWindowSettingsServer.Singleton.Cance
 VideoWindowSettingsServer *video_window = VideoWindowSettingsServer::get_singleton();
 video_window->set_window_mode(DisplayServer::WINDOW_MODE_FULLSCREEN);
 video_window->set_window_size(Vector2i(1920, 1080));
-video_window->confirm_pending();
+video_window->confirm_changes();
 ```
 
 V-Sync, flags, content scale and HDR are applied without a confirmation:
@@ -89,7 +89,7 @@ When a window with a stored state enters the scene tree, it gets its mode, size,
 - **Missing screen:** a stored screen that no longer exists falls back to the primary screen; the window is always moved back into the usable area of its screen. The stored value stays.
 - **Startup:** mode, size, V-Sync and flags go into `DisplayServer::create()`; screen and position are set before the window is shown; content scale and HDR when the root window exists (`APPLY_PHASE_SCENE`).
 - **Integer scale:** with `CONTENT_SCALE_STRETCH_INTEGER` the content scale factor is rounded down to a whole number.
-- **Editor:** runs from the editor pass `--position` and `--screen`, so the stored placement is overridden there. A game embedded in the editor keeps the editor's placement. Headless: values are kept by the domain and returned by `retrieve()`.
+- **Editor:** runs from the editor pass `--position` and `--screen`, so the stored placement is overridden there. A game embedded in the editor keeps the editor's placement. Headless: values are kept by the domain and returned by `read_from_engine()`.
 
 ## Platforms
 

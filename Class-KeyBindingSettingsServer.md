@@ -37,7 +37,7 @@ The settings resource is a [KeyBindingList](Class-KeyBindingList) with one [KeyB
 
 When the file is loaded, the saved rows replace the bindings of their action. Actions added to the project since the file was saved keep their project bindings; saved actions that the project no longer has are skipped with a warning. Applying replaces the key, mouse button and joypad events of each action; other event types (touch, MIDI, ...) stay.
 
-The file is `user://settings/key_bindings.ini` by default and stores every event as readable text such as `Key:Ctrl+S` or `JoypadMotion:LeftX+` (see [KeyBinding](Class-KeyBinding)). It can also be stored as JSON or as CSV with one row per event (`ProjectSettings.settings/storage/format`).
+The file is `user://settings/key_bindings.ini` by default and stores every event as readable text such as `Key:Ctrl+S` or `JoypadMotion:LeftX+` (see [KeyBinding](Class-KeyBinding)). It can also be stored as JSON, XML, TOML or as CSV with one row per event (`ProjectSettings.settings/storage/format`).
 
 All methods below change the pending settings: in `SettingsServer.APPLY_MODE_IMMEDIATE` a change reaches [InputMap](https://docs.godotengine.org/en/stable/classes/class_inputmap.html) at once and is saved at the end of the frame; in `SettingsServer.APPLY_MODE_MANUAL` it waits for `SettingsServer.apply()`.
 

@@ -20,12 +20,12 @@ A singleton for loading resource files.
 &emsp;4.5\. [get_manifest_paths](#get_manifest_paths)<br>
 &emsp;4.6\. [load_manifest](#load_manifest)<br>
 &emsp;4.7\. [load_threaded_request_manifest](#load_threaded_request_manifest)<br>
-&emsp;4.8\. [is_extension_registered](#is_extension_registered)<br>
-&emsp;4.9\. [register_extension](#register_extension)<br>
-&emsp;4.10\. [unregister_extension](#unregister_extension)<br>
+&emsp;4.8\. [has_extension_loader](#has_extension_loader)<br>
+&emsp;4.9\. [register_extension_loader](#register_extension_loader)<br>
+&emsp;4.10\. [unregister_extension_loader](#unregister_extension_loader)<br>
 &emsp;4.11\. [add_resource_format_loader](#add_resource_format_loader)<br>
 &emsp;4.12\. [remove_resource_format_loader](#remove_resource_format_loader)<br>
-&emsp;4.13\. [refresh_format_index](#refresh_format_index)<br>
+&emsp;4.13\. [rebuild_extension_index](#rebuild_extension_index)<br>
 &emsp;4.14\. [get_resource_type](#get_resource_type)<br>
 &emsp;4.15\. [load_result](#load_result)<br>
 &emsp;4.16\. [load_threaded_get_result](#load_threaded_get_result)<br>
@@ -35,7 +35,7 @@ A singleton for loading resource files.
 
 ## Description
 
-`ResourceLoader` loads resource files and keeps loaded resources in a cache. This engine adds `get_cached_paths()`, which lists the paths of all cached resources, three filters on the cache (`get_cached_paths_for_type()`, `get_cached_paths_with_extension()`, `get_cached_paths_in_directory()`, see [Cached-Resource-Paths](Cached-Resource-Paths)), removes the limit of 64 registered format loaders (see [Resource-Format-Limits](Resource-Format-Limits)) finds loaders through an index by extension (see [Loader-Index](Loader-Index); script, C#, GDExtension and binary loaders are indexed too and `refresh_format_index()` reads changed lists again, see [Loader-Index](Loader-Index)), registers simple formats with one call (`register_extension()`, `unregister_extension()`, `is_extension_registered()`, see [Simple-Resource-Formats](Simple-Resource-Formats)), loads the files of a `FilesManifest` (`get_manifest_paths()`, `load_manifest()`, `load_threaded_request_manifest()`, see [File-Manifests](File-Manifests)) and reports why a load failed (`load_result()`, `load_threaded_get_result()`, C# `TryLoad<T>()`, see [Load-Results](Load-Results)). It also loads image, audio, video and scene files without import (see [Loader-Index](Loader-Index#runtime-loaders-and-imported-files)). It is available as `ResourceLoader` in GDScript, as the static class `ResourceLoader` in C# (instance type `ResourceLoaderInstance`) and through `ResourceLoader::get_singleton()` in GDExtension.
+`ResourceLoader` loads resource files and keeps loaded resources in a cache. This engine adds `get_cached_paths()`, which lists the paths of all cached resources, three filters on the cache (`get_cached_paths_for_type()`, `get_cached_paths_with_extension()`, `get_cached_paths_in_directory()`, see [Cached-Resource-Paths](Cached-Resource-Paths)), removes the limit of 64 registered format loaders (see [Resource-Format-Limits](Resource-Format-Limits)) finds loaders through an index by extension (see [Loader-Index](Loader-Index); script, C#, GDExtension and binary loaders are indexed too and `rebuild_extension_index()` reads changed lists again, see [Loader-Index](Loader-Index)), registers simple formats with one call (`register_extension_loader()`, `unregister_extension_loader()`, `has_extension_loader()`, see [Simple-Resource-Formats](Simple-Resource-Formats)), loads the files of a `FilesManifest` (`get_manifest_paths()`, `load_manifest()`, `load_threaded_request_manifest()`, see [File-Manifests](File-Manifests)) and reports why a load failed (`load_result()`, `load_threaded_get_result()`, C# `TryLoad<T>()`, see [Load-Results](Load-Results)). It also loads image, audio, video and scene files without import (see [Loader-Index](Loader-Index#runtime-loaders-and-imported-files)). It is available as `ResourceLoader` in GDScript, as the static class `ResourceLoader` in C# (instance type `ResourceLoaderInstance`) and through `ResourceLoader::get_singleton()` in GDExtension.
 
 **GDScript**
 ```gdscript
@@ -67,18 +67,18 @@ PackedStringArray paths = ResourceLoader::get_singleton()->get_cached_paths();
 | Return | Signature |
 |---|---|
 | `PackedStringArray` | [get_cached_paths](#get_cached_paths)() |
-| `PackedStringArray` | [get_cached_paths_for_type](#get_cached_paths_for_type)(type: `StringName`, exact: `bool` = false) |
+| `PackedStringArray` | [get_cached_paths_for_type](#get_cached_paths_for_type)(type: `StringName`, exact_type: `bool` = false) |
 | `PackedStringArray` | [get_cached_paths_in_directory](#get_cached_paths_in_directory)(directory: `String`, recursive: `bool` = true) |
 | `PackedStringArray` | [get_cached_paths_with_extension](#get_cached_paths_with_extension)(extension: `String`) |
 | `PackedStringArray` | [get_manifest_paths](#get_manifest_paths)(manifest: `FilesManifest`) |
 | `Dictionary` | [load_manifest](#load_manifest)(manifest: `FilesManifest`, cache_mode: `CacheMode` = 1) |
 | `Error` | [load_threaded_request_manifest](#load_threaded_request_manifest)(manifest: `FilesManifest`, use_sub_threads: `bool` = false, cache_mode: `CacheMode` = 1) |
-| `bool` | [is_extension_registered](#is_extension_registered)(extension: `String`) |
-| `Error` | [register_extension](#register_extension)(extension: `String`, load: `Callable`, type: `StringName` = &"Resource", at_front: `bool` = false) |
-| `Error` | [unregister_extension](#unregister_extension)(extension: `String`) |
+| `bool` | [has_extension_loader](#has_extension_loader)(extension: `String`) |
+| `Error` | [register_extension_loader](#register_extension_loader)(extension: `String`, load: `Callable`, type: `StringName` = &"Resource", at_front: `bool` = false) |
+| `Error` | [unregister_extension_loader](#unregister_extension_loader)(extension: `String`) |
 | `void` | [add_resource_format_loader](#add_resource_format_loader)(format_loader: `ResourceFormatLoader`, at_front: `bool` = false) *(changed: no limit)* |
 | `void` | [remove_resource_format_loader](#remove_resource_format_loader)(format_loader: `ResourceFormatLoader`) *(changed: thread-safe)* |
-| `void` | [refresh_format_index](#refresh_format_index)() |
+| `void` | [rebuild_extension_index](#rebuild_extension_index)() |
 | `String` | [get_resource_type](#get_resource_type)(path: `String`) *(changed: asks only the loaders that may recognize the path)* |
 | `ResourceLoadResult` | [load_result](#load_result)(path: `String`, type_hint: `String` = "", cache_mode: `CacheMode` = 1) |
 | `ResourceLoadResult` | [load_threaded_get_result](#load_threaded_get_result)(path: `String`) |
@@ -117,11 +117,11 @@ for (const String &path : ResourceLoader::get_singleton()->get_cached_paths()) {
 
 ### get_cached_paths_for_type
 
-`PackedStringArray` **get_cached_paths_for_type**(type: `StringName`, exact: `bool` = false)
+`PackedStringArray` **get_cached_paths_for_type**(type: `StringName`, exact_type: `bool` = false)
 
 Returns the paths of the cached resources whose class is `type` or inherits from it, in no particular order. `type` can be a native class (including GDExtension classes) or a global script class (`class_name` in GDScript, `[GlobalClass]` in C#); a resource matches a script class if its script or one of its base scripts has that name.
 
-If `exact` is `true`, only resources whose most derived named class is `type` match: the first global class name found on the resource's script and its base scripts, otherwise its native class. A resource with a `class_name` script therefore does not match its native base class exactly.
+If `exact_type` is `true`, only resources whose most derived named class is `type` match: the first global class name found on the resource's script and its base scripts, otherwise its native class. A resource with a `class_name` script therefore does not match its native base class exactly.
 
 An unknown class name returns an empty array. The result includes built-in sub-resources and is a snapshot that is safe to take while other threads load resources.
 
@@ -281,38 +281,38 @@ ResourceLoader::get_singleton()->load_threaded_request_manifest(manifest);
 
 **Note:** In builds without threads (the default Web export), the worker thread pool runs each request on the calling thread, so this method blocks until all resources are loaded, like `load_manifest()`.
 
-### is_extension_registered
+### has_extension_loader
 
-`bool` **is_extension_registered**(extension: `String`)
+`bool` **has_extension_loader**(extension: `String`)
 
-Returns `true` if a load `Callable` is registered for `extension` with `register_extension()`. The extension is compared without the leading dot and case-insensitively.
+Returns `true` if a load `Callable` is registered for `extension` with `register_extension_loader()`. The extension is compared without the leading dot and case-insensitively.
 
 **GDScript**
 ```gdscript
-if not ResourceLoader.is_extension_registered("quiz"):
-    ResourceLoader.register_extension("quiz", _load_quiz, &"QuizSet")
+if not ResourceLoader.has_extension_loader("quiz"):
+    ResourceLoader.register_extension_loader("quiz", _load_quiz, &"QuizSet")
 ```
 
 **C#**
 ```csharp
-if (!ResourceLoader.IsExtensionRegistered("quiz"))
+if (!ResourceLoader.HasExtensionLoader("quiz"))
 {
-    ResourceLoader.RegisterExtension("quiz", Callable.From<string, Variant>(LoadQuiz), "QuizSet");
+    ResourceLoader.RegisterExtensionLoader("quiz", Callable.From<string, Variant>(LoadQuiz), "QuizSet");
 }
 ```
 
 **C++ (GDExtension)**
 ```cpp
-if (!ResourceLoader::get_singleton()->is_extension_registered("quiz")) {
-    ResourceLoader::get_singleton()->register_extension("quiz", callable_mp_static(&load_quiz), "QuizSet");
+if (!ResourceLoader::get_singleton()->has_extension_loader("quiz")) {
+    ResourceLoader::get_singleton()->register_extension_loader("quiz", callable_mp_static(&load_quiz), "QuizSet");
 }
 ```
 
-### register_extension
+### register_extension_loader
 
-`Error` **register_extension**(extension: `String`, load: `Callable`, type: `StringName` = &"Resource", at_front: `bool` = false)
+`Error` **register_extension_loader**(extension: `String`, load: `Callable`, type: `StringName` = &"Resource", at_front: `bool` = false)
 
-Registers a simple resource format with one call: files whose name ends with `extension` are loaded by calling `load`, without writing a `ResourceFormatLoader`. Use `ResourceSaver.register_extension()` to save files of the same format.
+Registers a simple resource format with one call: files whose name ends with `extension` are loaded by calling `load`, without writing a `ResourceFormatLoader`. Use `ResourceSaver.register_extension_loader()` to save files of the same format.
 
 - `extension` is given without the leading dot and is compared case-insensitively; it may contain dots, for example `"quiz.json"`.
 - `load` receives the path of the file, `func(path: String)`, and returns the loaded `Resource`, or an `Error` code if loading fails. `ERR_FILE_UNRECOGNIZED` hands the file to the next loader that recognizes it, without an error message.
@@ -326,7 +326,7 @@ Registering an extension again replaces the previous `Callable`. Returns `OK`, o
 **GDScript**
 ```gdscript
 func _ready():
-    ResourceLoader.register_extension("quiz", _load_quiz, &"QuizSet")
+    ResourceLoader.register_extension_loader("quiz", _load_quiz, &"QuizSet")
     var quiz: QuizSet = load("res://questions.quiz")
 
 static func _load_quiz(path: String) -> Variant:
@@ -342,7 +342,7 @@ static func _load_quiz(path: String) -> Variant:
 ```csharp
 public override void _Ready()
 {
-    ResourceLoader.RegisterExtension("quiz", Callable.From<string, Variant>(LoadQuiz), "QuizSet");
+    ResourceLoader.RegisterExtensionLoader("quiz", Callable.From<string, Variant>(LoadQuiz), "QuizSet");
     var quiz = GD.Load<QuizSet>("res://questions.quiz");
 }
 
@@ -373,32 +373,32 @@ static Variant load_quiz(const String &p_path) {
 }
 
 // For example in the initialize function of the extension (MODULE_INITIALIZATION_LEVEL_SCENE):
-ResourceLoader::get_singleton()->register_extension("quiz", callable_mp_static(&load_quiz), "QuizSet");
+ResourceLoader::get_singleton()->register_extension_loader("quiz", callable_mp_static(&load_quiz), "QuizSet");
 ```
 
 **Note:** `load` is called on the thread that loads the file. With `load_threaded_request()` this is a worker thread, so `load` must be safe to call from other threads; a static function that only reads the file is. No engine lock is held while `load` runs. In the single-threaded Web export it always runs on the main thread.
 
-**Note:** If the object that `load` is bound to is freed, loading fails with an error. Call `unregister_extension()` before freeing it. All registrations are removed when the engine shuts down.
+**Note:** If the object that `load` is bound to is freed, loading fails with an error. Call `unregister_extension_loader()` before freeing it. All registrations are removed when the engine shuts down.
 
-### unregister_extension
+### unregister_extension_loader
 
-`Error` **unregister_extension**(extension: `String`)
+`Error` **unregister_extension_loader**(extension: `String`)
 
-Removes the format registered for `extension` with `register_extension()`. Loading such a file afterwards fails with the usual `No loader found for resource` error, unless another loader takes the extension. Returns `OK`, or `ERR_DOES_NOT_EXIST` if no load `Callable` is registered for `extension`.
+Removes the format registered for `extension` with `register_extension_loader()`. Loading such a file afterwards fails with the usual `No loader found for resource` error, unless another loader takes the extension. Returns `OK`, or `ERR_DOES_NOT_EXIST` if no load `Callable` is registered for `extension`.
 
 **GDScript**
 ```gdscript
-ResourceLoader.unregister_extension("quiz")
+ResourceLoader.unregister_extension_loader("quiz")
 ```
 
 **C#**
 ```csharp
-ResourceLoader.UnregisterExtension("quiz");
+ResourceLoader.UnregisterExtensionLoader("quiz");
 ```
 
 **C++ (GDExtension)**
 ```cpp
-ResourceLoader::get_singleton()->unregister_extension("quiz");
+ResourceLoader::get_singleton()->unregister_extension_loader("quiz");
 ```
 
 ### add_resource_format_loader
@@ -417,9 +417,9 @@ Unregisters the given `ResourceFormatLoader`. Prints an error if it was not regi
 
 **Note:** Thread-safe. A load that is already running finishes with the list of loaders it started with.
 
-### refresh_format_index
+### rebuild_extension_index
 
-`void` **refresh_format_index**()
+`void` **rebuild_extension_index**()
 
 Reads the recognized extensions of every registered `ResourceFormatLoader` again and rebuilds the index that finds loaders by the extension of a path.
 
@@ -430,21 +430,21 @@ Loaders implemented in C++ do not need this: their lists are read again automati
 **GDScript**
 ```gdscript
 my_loader.extensions = PackedStringArray(["mydata"])
-ResourceLoader.refresh_format_index()
+ResourceLoader.rebuild_extension_index()
 print(ResourceLoader.exists("res://level.mydata")) # Asks my_loader.
 ```
 
 **C#**
 ```csharp
 myLoader.Extensions = ["mydata"];
-ResourceLoader.RefreshFormatIndex();
+ResourceLoader.RebuildExtensionIndex();
 GD.Print(ResourceLoader.Exists("res://level.mydata")); // Asks myLoader.
 ```
 
 **C++ (GDExtension)**
 ```cpp
 my_loader->extensions.push_back("mydata");
-ResourceLoader::get_singleton()->refresh_format_index();
+ResourceLoader::get_singleton()->rebuild_extension_index();
 ```
 
 **Note:** Thread-safe. The lists are read without holding a lock, so script code in `_get_recognized_extensions()` may call `ResourceLoader`. See [Loader-Index](Loader-Index).

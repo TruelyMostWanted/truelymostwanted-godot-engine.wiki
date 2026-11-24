@@ -1,12 +1,12 @@
 # Audio settings
 
-Two ready-made settings domains on the base of [Settings-Servers](Settings-Servers): `AudioBusSettingsServer` (volume, mute and solo per bus) and `AudioSettingsServer` (output and input device). Both are engine singletons, started automatically; they load `user://settings/audio_buses.ini` and `user://settings/audio.ini` and apply them before any `AudioStreamPlayer` can play. A change is applied at once and saved at the end of the frame (autosave), so a volume slider needs one line of code.
+Two ready-made settings domains on the base of [Settings-Servers](Settings-Servers): `AudioBusSettingsServer` (volume, mute and solo per bus) and `AudioDeviceSettingsServer` (output and input device). Both are engine singletons, started automatically; they load `user://settings/audio_buses.ini` and `user://settings/audio.ini` and apply them before any `AudioStreamPlayer` can play. A change is applied at once and saved at the end of the frame (autosave), so a volume slider needs one line of code.
 
-| | `AudioBusSettingsServer` | `AudioSettingsServer` |
+| | `AudioBusSettingsServer` | `AudioDeviceSettingsServer` |
 |---|---|---|
 | Base class | `ListSettingsServer` | `SettingsServer` |
 | Domain, file | `audio_buses`, `user://settings/audio_buses.ini` | `audio`, `user://settings/audio.ini` |
-| Settings resource | `AudioBusListSettings` with `buses: Array[AudioBusSettings]` | `AudioSettings` |
+| Settings resource | `AudioBusListSettings` with `buses: Array[AudioBusSettings]` | `AudioDeviceSettings` |
 | Values | per bus: `bus_name`, `volume_db`, `mute`, `solo` | `output_device`, `input_device` |
 | Engine target | `AudioServer.set_bus_volume_db()`, `set_bus_mute()`, `set_bus_solo()` | `AudioServer.output_device`, `AudioServer.input_device` |
 | Formats | INI, JSON, CSV | INI, JSON |
@@ -137,12 +137,12 @@ Device names come from the active audio driver. Only some drivers can switch dev
 
 
 func _ready():
-	devices.visible = AudioSettingsServer.is_value_supported(&"output_device")
+	devices.visible = AudioDeviceSettingsServer.is_value_supported(&"output_device")
 	for device in AudioServer.get_output_device_list():
 		devices.add_item(device)
-		if device == AudioSettingsServer.get_output_device():
+		if device == AudioDeviceSettingsServer.get_output_device():
 			devices.select(devices.item_count - 1)
-	devices.item_selected.connect(func(index): AudioSettingsServer.set_output_device(devices.get_item_text(index)))
+	devices.item_selected.connect(func(index): AudioDeviceSettingsServer.set_output_device(devices.get_item_text(index)))
 ```
 
 **C#**
@@ -150,16 +150,16 @@ func _ready():
 public override void _Ready()
 {
     var devices = GetNode<OptionButton>("OutputDevices");
-    devices.Visible = AudioSettingsServer.Singleton.IsValueSupported("output_device");
+    devices.Visible = AudioDeviceSettingsServer.Singleton.IsValueSupported("output_device");
     foreach (string device in AudioServer.GetOutputDeviceList())
     {
         devices.AddItem(device);
-        if (device == AudioSettingsServer.GetOutputDevice())
+        if (device == AudioDeviceSettingsServer.GetOutputDevice())
         {
             devices.Select(devices.ItemCount - 1);
         }
     }
-    devices.ItemSelected += index => AudioSettingsServer.SetOutputDevice(devices.GetItemText((int)index));
+    devices.ItemSelected += index => AudioDeviceSettingsServer.SetOutputDevice(devices.GetItemText((int)index));
 }
 ```
 
@@ -168,7 +168,7 @@ public override void _Ready()
 #include <godot_cpp/classes/audio_server.hpp>
 #include <godot_cpp/classes/audio_settings_server.hpp>
 
-AudioSettingsServer *audio = AudioSettingsServer::get_singleton();
+AudioDeviceSettingsServer *audio = AudioDeviceSettingsServer::get_singleton();
 if (audio->is_value_supported("output_device")) {
 	PackedStringArray list = AudioServer::get_singleton()->get_output_device_list();
 	audio->set_output_device(list[list.size() - 1]);
@@ -211,7 +211,7 @@ mute=true
 solo=false
 ```
 
-With `settings/storage/format` set to `csv` (or a file path ending in `.csv`), the bus list is written with one row per bus:
+With `settings/storage/format` set to `ResourceTextSerializer.FORMAT_CSV` (or a file path ending in `.csv`), the bus list is written with one row per bus:
 
 ```csv
 bus_name,volume_db,mute,solo
@@ -224,7 +224,7 @@ The device domain is one record and stays INI. Only values that differ from the 
 
 ```ini
 [root]
-$type=AudioSettings
+$type=AudioDeviceSettings
 $format_version=1
 metadata/settings_version=1
 ```
@@ -234,9 +234,9 @@ metadata/settings_version=1
 | Setting | Default | Meaning |
 |---|---|---|
 | `settings/audio/create_missing_buses` | `false` | Create stored buses that the layout does not have. |
-| `settings/storage/format` | `ini` | `ini`, `json` or `csv` (CSV for the bus list only). |
+| `settings/storage/format` | `FORMAT_INI` | `ResourceTextSerializer.Format`: INI, JSON, XML, TOML or CSV (CSV for the bus list only). |
 | `settings/storage/autosave` | `true` | Save at the end of the frame after a change. |
-| `settings/defaults/audio_buses`, `settings/defaults/audio` | (none) | A `.tres` with project defaults (`AudioBusListSettings`, `AudioSettings`). |
+| `settings/defaults/audio_buses`, `settings/defaults/audio` | (none) | A `.tres` with project defaults (`AudioBusListSettings`, `AudioDeviceSettings`). |
 
 All settings of the base: [Settings-Servers](Settings-Servers#project-settings).
 
@@ -257,5 +257,5 @@ All settings of the base: [Settings-Servers](Settings-Servers#project-settings).
 - `ListSettingsServer.set_entry_value()` does not validate; the typed methods and `AudioBusSettings` setters clamp the volume.
 - Main thread only, like every settings server.
 
-Classes: [AudioBusSettingsServer](Class-AudioBusSettingsServer), [AudioBusListSettings](Class-AudioBusListSettings), [AudioBusSettings](Class-AudioBusSettings), [AudioSettingsServer](Class-AudioSettingsServer), [AudioSettings](Class-AudioSettings), [SettingsServer](Class-SettingsServer), [ListSettingsServer](Class-ListSettingsServer).
+Classes: [AudioBusSettingsServer](Class-AudioBusSettingsServer), [AudioBusListSettings](Class-AudioBusListSettings), [AudioBusSettings](Class-AudioBusSettings), [AudioDeviceSettingsServer](Class-AudioDeviceSettingsServer), [AudioDeviceSettings](Class-AudioDeviceSettings), [SettingsServer](Class-SettingsServer), [ListSettingsServer](Class-ListSettingsServer).
 Issue: #16

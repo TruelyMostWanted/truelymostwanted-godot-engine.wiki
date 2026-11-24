@@ -154,7 +154,7 @@ metadata/settings_version=1
 | `internationalization/locale/test` | `""` | Test locale; session override, never saved. |
 | `internationalization/locale/translations` | (none) | The translations; the locales of `get_available_locales()`. |
 | `internationalization/rendering/root_node_layout_direction` | `0` | Layout direction while the root window inherits. |
-| `settings/storage/format` | `ini` | `ini` or `json`. |
+| `settings/storage/format` | `FORMAT_INI` | `ResourceTextSerializer.Format` (INI, JSON, XML, TOML). |
 | `settings/storage/autosave` | `true` | Save at the end of the frame after a change. |
 | `settings/defaults/language` | (none) | A `.tres` with project defaults (`LanguageSettings`). |
 

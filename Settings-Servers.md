@@ -28,7 +28,7 @@
 
 ## Quick start
 
-A domain implements `_get_domain()` and `_create_settings()` (the stored properties of the returned `Resource` are the settings; `@export_range` clamps, `@export_enum` rejects values not in the list). Optional: `_apply()` for values without a binding, `_retrieve()`, `_validate_value()`, `_migrate()`, `_get_format_version()`, `_get_apply_phase()`, `_is_value_supported()`. List script domains in the project setting `settings/startup/custom_servers`; `SettingsServerManager` creates them in the scene phase and frees them at exit.
+A domain implements `_get_domain()` and `_create_settings()` (the stored properties of the returned `Resource` are the settings; `@export_range` clamps, `@export_enum` rejects values not in the list). Optional: `_apply()` for values without a binding, `_read_from_engine()`, `_validate_value()`, `_migrate()`, `_get_format_version()`, `_get_apply_phase()`, `_is_value_supported()`. List script domains in the project setting `settings/startup/custom_servers`; `SettingsServerManager` creates them in the scene phase and frees them at exit.
 
 **GDScript**
 ```gdscript
@@ -106,7 +106,7 @@ var game = SettingsServerManager.GetServer("game");
 game.SetValue("difficulty", 2);
 ```
 
-Setting names are the property names as Godot stores them, in `snake_case` (`music_volume`), also in C#. For an engine domain implemented in C++ (for example an audio domain), methods of `SettingsServer` itself are reached through the `Singleton` property of its static class: `AudioSettingsServer.Singleton.Apply()`.
+Setting names are the property names as Godot stores them, in `snake_case` (`music_volume`), also in C#. For an engine domain implemented in C++ (for example an audio domain), methods of `SettingsServer` itself are reached through the `Singleton` property of its static class: `AudioDeviceSettingsServer.Singleton.Apply()`.
 
 **C++ (GDExtension)**
 ```cpp
@@ -157,7 +157,7 @@ memdelete(game);  // It removes itself from the manager.
 |---|---|---|
 | defaults | `get_default_settings()` | what a player gets without a file: class defaults, then the engine state at startup, then an optional `res://` resource |
 | applied | `get_applied_settings()` | what the engine uses now |
-| pending | `get_settings()` | what `set_value()` changes; `get_dirty_values()` lists the differences to applied |
+| pending | `get_settings()` | what `set_value()` changes; `get_dirty_setting_names()` lists the differences to applied |
 
 `set_value()` changes the pending copy and emits `value_changed`. `apply()` pushes changed values to the engine, copies pending to applied, emits `applied` and queues an autosave (in the immediate mode `set_value()` calls `apply()`). `set_value()` validates first: range hints are clamped, non-matching enum values are rejected with an error (old value kept), then `_validate_value(name, value)` can correct it. An unknown name is an error.
 
@@ -203,7 +203,7 @@ game->connect("value_changed", callable_mp(this, &Menu::_on_value_changed));
 
 ### Connecting settings to the engine
 
-A **binding** connects a setting to a place in the engine: the server pushes the value there in `apply()` and reads it in `retrieve()` and when capturing defaults. Bind in the constructor (`_init()` in GDScript). Settings without a binding go to `_apply(settings, names)`.
+A **binding** connects a setting to a place in the engine: the server pushes the value there in `apply()` and reads it in `read_from_engine()` and when capturing defaults. Bind in the constructor (`_init()` in GDScript). Settings without a binding go to `_apply(settings, names)`.
 
 | Method | Target |
 |---|---|
@@ -213,7 +213,7 @@ A **binding** connects a setting to a place in the engine: the server pushes the
 
 | Flag (`SettingFlags`, combine with `\|`) | Meaning |
 |---|---|
-| `SETTING_FLAG_RESTART_REQUIRED` | the engine reads the value only at startup; after `apply()` it is in `get_restart_values()` and `restart_required` is emitted |
+| `SETTING_FLAG_RESTART_REQUIRED` | the engine reads the value only at startup; after `apply()` it is in `get_restart_required_names()` and `restart_required` is emitted |
 | `SETTING_FLAG_CONFIRM` | changes go through `apply_with_confirmation()`, also in the immediate mode |
 | `SETTING_FLAG_NO_ENGINE_TARGET` | stored for the game only, never pushed to the engine |
 
@@ -263,7 +263,7 @@ GameSettings() {
 
 ### Apply modes and the options menu
 
-`apply_mode` is `APPLY_MODE_IMMEDIATE` by default. For a menu with an "Apply" button use `APPLY_MODE_MANUAL`. `is_dirty()` and `get_dirty_values()` tell what is pending, `has_unsaved_changes()` whether the file is older than the applied state, and `retrieve()` reads the engine state back (for example after the player resized the window).
+`apply_mode` is `APPLY_MODE_IMMEDIATE` by default. For a menu with an "Apply" button use `APPLY_MODE_MANUAL`. `is_dirty()` and `get_dirty_setting_names()` tell what is pending, `has_unsaved_changes()` whether the file is older than the applied state, and `read_from_engine()` reads the engine state back (for example after the player resized the window).
 
 **GDScript**
 ```gdscript
@@ -282,8 +282,8 @@ func _on_reset_all_pressed() -> void:
 	SettingsServerManager.apply_all()
 
 func _exit_tree() -> void:
-	if SettingsServerManager.is_any_dirty():
-		print("Unapplied changes: ", game.get_dirty_values())
+	if SettingsServerManager.has_dirty_servers():
+		print("Unapplied changes: ", game.get_dirty_setting_names())
 ```
 
 **C#**
@@ -313,7 +313,7 @@ SettingsServerManager::get_singleton()->apply_all();
 
 ### Confirmation with a timeout
 
-`apply_with_confirmation(timeout_sec)` applies the changes, keeps a backup and starts a timer; if `confirm_pending()` is not called in time, the backup is restored. A negative timeout uses `settings/apply/confirmation_timeout` (15 s). Values with `SETTING_FLAG_CONFIRM` use this path automatically (also from `apply()`). The timeout runs on `SceneTree.process_frame`; without a `SceneTree` call `confirm_pending()` or `cancel_pending()` yourself. Changes are not saved until confirmed. A second call while one is pending returns `ERR_BUSY`. `is_confirmation_pending()` and `get_confirmation_time_left()` drive a countdown label.
+`apply_with_confirmation(timeout_sec)` applies the changes, keeps a backup and starts a timer; if `confirm_changes()` is not called in time, the backup is restored. A negative timeout uses `settings/apply/confirmation_timeout` (15 s). Values with `SETTING_FLAG_CONFIRM` use this path automatically (also from `apply()`). The timeout runs on `SceneTree.process_frame`; without a `SceneTree` call `confirm_changes()` or `cancel_confirmation()` yourself. Changes are not saved until confirmed. A second call while one is pending returns `ERR_BUSY`. `is_confirmation_pending()` and `get_confirmation_time_left()` drive a countdown label.
 
 **GDScript**
 ```gdscript
@@ -326,10 +326,10 @@ func _show_dialog(timeout: float) -> void:
 	$ConfirmDialog.popup_centered()   # shows "Keep these settings? (video.get_confirmation_time_left())"
 
 func _on_keep_pressed() -> void:
-	video.confirm_pending()
+	video.confirm_changes()
 
 func _on_revert_pressed() -> void:
-	video.cancel_pending()
+	video.cancel_confirmation()
 ```
 
 **C#**
@@ -340,20 +340,20 @@ private void OnApplyVideoPressed()
     video.ApplyWithConfirmation(10.0);
 }
 
-private void OnKeepPressed() => video.ConfirmPending();
-private void OnRevertPressed() => video.CancelPending();
+private void OnKeepPressed() => video.ConfirmChanges();
+private void OnRevertPressed() => video.CancelConfirmation();
 ```
 
 **C++ (GDExtension)**
 ```cpp
 video->apply_with_confirmation(10.0);
 // Later, from the dialog:
-video->confirm_pending();   // or video->cancel_pending();
+video->confirm_changes();   // or video->cancel_confirmation();
 ```
 
 ### Startup phases
 
-`SettingsServerManager` starts each server: it captures the defaults (engine state after the project settings), loads the player's file and applies the values. The phase is `_get_apply_phase()` (default `APPLY_PHASE_SERVERS`); after each phase `SettingsServerManager.startup_applied(phase)` is emitted.
+`SettingsServerManager` starts each server: it captures the defaults (engine state after the project settings), loads the player's file and applies the values. The phase is `_get_apply_phase()` (default `APPLY_PHASE_SERVERS`); after each phase `SettingsServerManager.startup_applied(phase: SettingsServer.ApplyPhase)` is emitted.
 
 | Phase | When | Typical values |
 |---|---|---|
@@ -365,7 +365,7 @@ Startup runs only in games (not in the editor or project manager) and only if `s
 
 ### Storage
 
-One file per domain in `settings/storage/folder` (`user://settings`): `<domain>.<format>`, format from `settings/storage/format`: `ini` (default, players can edit), `json` (tools), `csv` (only `ListSettingsServer` domains whose list fits CSV; others use INI with a one-time warning). `SettingsServer.file_path` overrides the path (the extension picks the format).
+One file per domain in `settings/storage/folder` (`user://settings`): `<domain>.<format>`, format from `settings/storage/format`, a `ResourceTextSerializer.Format` (read it with `SettingsServerManager.get_storage_format()`): `FORMAT_INI` (default, players can edit), `FORMAT_JSON` (tools), `FORMAT_XML`, `FORMAT_TOML` (needs the TOML module), `FORMAT_CSV` (only `ListSettingsServer` domains whose list fits CSV). An unavailable format (YAML, TOML module off) or CSV for another domain uses INI with a one-time warning. XML and TOML files always hold all values. `SettingsServer.file_path` overrides the path (the extension picks the format).
 
 With `settings/storage/only_changed_values` (default `true`), INI and JSON contain only values that differ from the defaults (`SerializerOptions.defaults`, see [Text-Serialization](Text-Serialization)), so a changed default reaches players who never changed it. Example `user://settings/game.ini` (simplified):
 
@@ -384,7 +384,7 @@ metadata/settings_version=2
 | file broken | warning, defaults are used, an error code is returned; the file is not overwritten until the next `save()` |
 | file valid | values are put on top of the defaults, validated, and pending; `apply()` pushes them |
 
-`load()` fills the pending copy (startup then calls `apply()`); `save()` writes the applied state (the confirmed one while a confirmation is pending) and creates the folder. **Autosave** (`settings/storage/autosave`, default `true`) saves at the end of the frame after `apply()` or `confirm_pending()`, at most once per frame; it is needed on the Web (IndexedDB syncs asynchronously, no exit notification) and Android (the process can be killed).
+`load()` fills the pending copy (startup then calls `apply()`); `save()` writes the applied state (the confirmed one while a confirmation is pending) and creates the folder. **Autosave** (`settings/storage/autosave`, default `true`) saves at the end of the frame after `apply()` or `confirm_changes()`, at most once per frame; it is needed on the Web (IndexedDB syncs asynchronously, no exit notification) and Android (the process can be killed).
 
 **GDScript**
 ```gdscript
@@ -415,7 +415,7 @@ game->save();
 
 ### Defaults
 
-Built in three steps: the property defaults of `_create_settings()`; the engine state captured at startup (bindings and `_retrieve()`), so defaults match the project settings (for example `application/run/max_fps`); an optional `res://` resource named in the project setting `settings/defaults/<domain>` (add it by hand, for example `settings/defaults/game = "res://game_defaults.tres"`; only properties present in both resources are taken). `reset_to_defaults()` and `reset_value()` use them.
+Built in three steps: the property defaults of `_create_settings()`; the engine state captured at startup (bindings and `_read_from_engine()`), so defaults match the project settings (for example `application/run/max_fps`); an optional `res://` resource named in the project setting `settings/defaults/<domain>` (add it by hand, for example `settings/defaults/game = "res://game_defaults.tres"`; only properties present in both resources are taken). `reset_to_defaults()` and `reset_value()` use them.
 
 ### Session overrides
 
@@ -501,7 +501,7 @@ voices->set_entry_value(index, "pitch", 0.8);
 | `settings/startup/custom_servers` | `PackedStringArray` | `[]` | scripts (`.gd`, `.cs`) of your game's domains |
 | `settings/storage/autosave` | `bool` | `true` | save at the end of the frame after `apply()` |
 | `settings/storage/folder` | `String` | `"user://settings"` | folder of the files |
-| `settings/storage/format` | `String` | `"ini"` | `ini`, `json` or `csv` (csv only for list domains) |
+| `settings/storage/format` | `int` | `FORMAT_INI` | `ResourceTextSerializer.Format`: JSON, INI, CSV (list domains only), XML, TOML; a hand-written name such as `"json"` is still accepted |
 | `settings/storage/only_changed_values` | `bool` | `true` | write only values that differ from the defaults (INI and JSON) |
 | `settings/defaults/<domain>` | `String` | not set | optional `res://` resource with the domain's defaults (added by hand) |
 
@@ -524,7 +524,7 @@ voices->set_entry_value(index, "pitch", 0.8);
 - Startup happens in games only; in the editor and project manager the servers are not started, but the manager and registered servers can be used.
 - A value is only pushed if its binding target exists; a missing singleton or freed object gives a warning.
 - With only-changed-values, a list in INI or JSON is written completely as soon as one entry differs (lists of resources are compared by identity).
-- `get_restart_values()` is not cleared while the game runs.
+- `get_restart_required_names()` is not cleared while the game runs.
 
 Classes: [SettingsServer](Class-SettingsServer), [ListSettingsServer](Class-ListSettingsServer), [SettingsServerManager](Class-SettingsServerManager).
 Issue: #15

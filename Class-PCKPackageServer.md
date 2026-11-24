@@ -1,0 +1,243 @@
+# PCKPackageServer
+
+**Inherits:** `Object`
+
+Reads, edits, builds, extracts, mounts and unmounts `.pck` files.
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+5\. [Enumerations](#enumerations)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [build](#build)<br>
+&emsp;6.2\. [extract](#extract)<br>
+&emsp;6.3\. [get_mounted_packs](#get_mounted_packs)<br>
+&emsp;6.4\. [get_providing_pack](#get_providing_pack)<br>
+&emsp;6.5\. [is_main_pack](#is_main_pack)<br>
+&emsp;6.6\. [is_mounted](#is_mounted)<br>
+&emsp;6.7\. [mount](#mount)<br>
+&emsp;6.8\. [open](#open)<br>
+&emsp;6.9\. [read_file](#read_file)<br>
+&emsp;6.10\. [unmount](#unmount)<br>
+&emsp;6.11\. [verify](#verify)
+<!-- /toc -->
+
+## Description
+
+`PCKPackageServer` is the one place for everything about `.pck` files. It opens a pack and lists its content without mounting it (`open`), reads and verifies single files, builds a new pack from a `PCKPackage` (`build`), writes the files of a pack into a folder (`extract`), mounts and unmounts packs, and tells which pack provides a `res://` file (`get_providing_pack`). Mods, DLC, patches and level editors use it to inspect and change packs at runtime.
+
+Pack paths can use any path prefix registered with `PathPrefixServer`, for example `exec://mods/a.pck`.
+
+**Encryption keys:** a key is a `String` of 64 hexadecimal characters (256 bits), as used by `PCKPacker`. An empty key means the script encryption key compiled into the engine.
+
+**Platforms:** all methods work on every platform. On Android, iOS and the Web, packs can only be written to `user://`. On the Web, packs are read from the main pack or from `user://` (IndexedDB); files written there are persisted asynchronously.
+
+**GDScript**
+```gdscript
+# Inspect a pack without mounting it.
+var package := PCKPackageServer.open("user://mods/level_pack.pck")
+for entry in package.get_entries():
+	print(entry.path, " ", entry.size)
+print(PCKPackageServer.read_file(package, "res://levels/readme.txt").get_string_from_utf8())
+
+# Mount it, use it, unmount it.
+PCKPackageServer.mount("user://mods/level_pack.pck")
+print(PCKPackageServer.get_providing_pack("res://levels/readme.txt")) # user://mods/level_pack.pck
+PCKPackageServer.unmount("user://mods/level_pack.pck")
+```
+
+**C#**
+```csharp
+// Inspect a pack without mounting it.
+PckPackage package = PckPackageServer.Open("user://mods/level_pack.pck");
+foreach (PckPackageEntry entry in package.GetEntries())
+{
+    GD.Print(entry.Path, " ", entry.Size);
+}
+GD.Print(PckPackageServer.ReadFile(package, "res://levels/readme.txt").GetStringFromUtf8());
+
+// Mount it, use it, unmount it.
+PckPackageServer.Mount("user://mods/level_pack.pck");
+GD.Print(PckPackageServer.GetProvidingPack("res://levels/readme.txt")); // user://mods/level_pack.pck
+PckPackageServer.Unmount("user://mods/level_pack.pck");
+```
+
+**C++ (GDExtension)**
+```cpp
+PCKPackageServer *server = PCKPackageServer::get_singleton();
+Ref<PCKPackage> package = server->open("user://mods/level_pack.pck");
+PackedByteArray data = server->read_file(package, "res://levels/readme.txt");
+server->mount("user://mods/level_pack.pck");
+String pack = server->get_providing_pack("res://levels/readme.txt");
+server->unmount("user://mods/level_pack.pck");
+```
+
+## Tutorials
+
+- [Guide: PCK-Packages](PCK-Packages)
+
+## Methods
+
+| Return | Signature |
+|---|---|
+| `int` | [build](#build)(package: `PCKPackage`, target_path: `String`, key: `String` = "") |
+| `PCKExtractResult` | [extract](#extract)(package: `PCKPackage`, target_dir: `String`, paths: `PackedStringArray` = PackedStringArray(), policy: `ExtractPolicy` = 0, skip_engine_files: `bool` = true) |
+| `PackedStringArray` | [get_mounted_packs](#get_mounted_packs)() const |
+| `String` | [get_providing_pack](#get_providing_pack)(res_path: `String`) const |
+| `bool` | [is_main_pack](#is_main_pack)(path: `String`) const |
+| `bool` | [is_mounted](#is_mounted)(path: `String`) const |
+| `int` | [mount](#mount)(path: `String`, replace_files: `bool` = true, offset: `int` = 0) |
+| `PCKPackage` | [open](#open)(path: `String`, key: `String` = "", offset: `int` = 0) |
+| `PackedByteArray` | [read_file](#read_file)(package: `PCKPackage`, path: `String`) |
+| `int` | [unmount](#unmount)(path: `String`) |
+| `int` | [verify](#verify)(package: `PCKPackage`) |
+
+## Signals
+
+**extract_progress**(path: `String`, done: `int`, total: `int`)
+
+Emitted by `extract` after each selected file of the pack, whether it was written or not. `path` is the path of the file in the pack (`res://…`), `done` the number of files handled so far and `total` the number of selected files. Emitted on the main thread: when `extract` runs on another thread, the signal is deferred.
+
+**pack_mounted**(path: `String`)
+
+Emitted on the main thread after the pack `path` was mounted with `mount` or `ProjectSettings.load_resource_pack`.
+
+**pack_unmounted**(path: `String`)
+
+Emitted on the main thread after the pack `path` was unmounted with `unmount`.
+
+## Enumerations
+
+enum **ExtractPolicy**
+
+| Constant | Value | Description |
+|---|---|---|
+| `EXTRACT_SKIP` | 0 | `extract` leaves files that already exist in the target folder unchanged and lists them in `PCKExtractResult.skipped`. |
+| `EXTRACT_OVERWRITE` | 1 | `extract` overwrites files that already exist in the target folder. |
+| `EXTRACT_RENAME` | 2 | `extract` writes files that already exist in the target folder under a free name (`a_2.txt`, `a_3.txt`, …) and lists them in `PCKExtractResult.renamed`. |
+
+## Method Descriptions
+
+### build
+
+`int` **build**(package: `PCKPackage`, target_path: `String`, key: `String` = "")
+
+Writes `package` as a new pack to `target_path`, using `PCKPacker`. The pack uses the current format, `PCKPackage.alignment` and `PCKPackage.encrypted_directory`. Encrypted entries stay encrypted and are encrypted again with `key`; an empty `key` uses the key of the package (see `PCKPackage.set_key`), or the key compiled into the engine. `ResourceSaver.save(package, "user://x.pck")` calls this method with an empty `key`.
+
+Building onto the pack the package was read from, or onto its `PCKPackage.base_pack`, is allowed: the new pack is written to a temporary file first, then replaces the old one. A package that was read from that pack is read again from the new file.
+
+Returns `ERR_BUSY` if `target_path` is mounted (unmount it first), `ERR_FILE_NOT_FOUND` if source files added with `PCKPackage.add_file` are missing (all of them are listed in the error, and nothing is written), and `ERR_UNAVAILABLE` if the package has delta patches, which can't be rebuilt.
+
+### extract
+
+`PCKExtractResult` **extract**(package: `PCKPackage`, target_dir: `String`, paths: `PackedStringArray` = PackedStringArray(), policy: `ExtractPolicy` = 0, skip_engine_files: `bool` = true)
+
+Writes the files of `package` into the folder `target_dir`, keeping their paths: `res://levels/a.tscn` becomes `target_dir/levels/a.tscn`. Missing folders are created. The pack does not need to be mounted. Returns a `PCKExtractResult` that lists the written, skipped, renamed and not editable files, the dropped UIDs and the errors. `extract_progress` is emitted after each file.
+
+`paths` selects the files to extract; an empty array extracts all files. Each entry is a file path, a folder (every file below it, for example `"res://levels/"`) or a pattern with `*` and `?` (see `String.match`), with or without `res://`. The `.import` and `.uid` files of a selected file are selected with it.
+
+`policy` decides what happens to files that already exist in `target_dir`: they are skipped (`EXTRACT_SKIP`), overwritten (`EXTRACT_OVERWRITE`) or the file is written under a free name like `a_2.tscn` (`EXTRACT_RENAME`). `.import` and `.uid` files follow the file they belong to: `icon.png.import` is skipped, overwritten or renamed to `icon_2.png.import` together with `icon.png`.
+
+With `skip_engine_files`, files that can't be used as sources are left out: everything below `.godot/`, `.import` and `.uid` files whose source file is not extracted, removal entries, and `project.binary`, `.remap` files and delta patches, which are listed in `PCKExtractResult.not_editable`. Exported packs contain imported and converted files instead of the sources, so for them extracting is a best-effort copy of the data; packs built from a `PCKPackage` description with source files are extracted completely.
+
+**UIDs:** a UID from a `.uid` file, from the `uid="…"` attribute of a `.tscn` or `.tres` header, from an `.import` file or from a binary `.scn`/`.res` file is kept if no other file uses it, and is registered with `ResourceUID` at once, so `uid://` paths of the extracted files work before the next editor scan. A UID that already belongs to another file is dropped and listed in `PCKExtractResult.dropped_uids`: the `.uid` file is not written, the attribute is removed from text resources and `.import` files (the editor assigns a new UID on the next scan), and binary resources get a new UID.
+
+**GDScript**
+```gdscript
+var package := PCKPackageServer.open("user://downloads/mod.pck")
+var result := PCKPackageServer.extract(package, "user://mods/my_mod", [], PCKPackageServer.EXTRACT_OVERWRITE)
+if not result.is_ok():
+	push_error("\n".join(result.errors))
+print("%d files written" % result.written.size())
+```
+
+**C#**
+```csharp
+PckPackage package = PckPackageServer.Open("user://downloads/mod.pck");
+PckExtractResult result = PckPackageServer.Extract(package, "user://mods/my_mod", [], PckPackageServer.ExtractPolicy.Overwrite);
+if (!result.IsOk())
+{
+    GD.PushError(string.Join("\n", result.Errors));
+}
+GD.Print($"{result.Written.Length} files written");
+```
+
+**C++ (GDExtension)**
+```cpp
+PCKPackageServer *server = PCKPackageServer::get_singleton();
+Ref<PCKPackage> package = server->open("user://downloads/mod.pck");
+Ref<PCKExtractResult> result = server->extract(package, "user://mods/my_mod", PackedStringArray(), PCKPackageServer::EXTRACT_OVERWRITE);
+UtilityFunctions::print(result->get_written().size(), " files written");
+```
+
+**Platforms:** works on every platform. `res://` is writable only in the editor; exported games, Android and iOS extract into `user://`. On the Web, files in `user://` are persisted to IndexedDB asynchronously; one file at a time is held in memory.
+
+### get_mounted_packs
+
+`PackedStringArray` **get_mounted_packs**() const
+
+Returns the paths of all mounted packs in mount order: the main pack of the project (also when it is embedded in the executable, or the sparse pack `res://assets.sparsepck` on Android), packs mounted with `mount` and packs loaded with `ProjectSettings.load_resource_pack`. The project folder used by the editor is not a pack and is not listed.
+
+### get_providing_pack
+
+`String` **get_providing_pack**(res_path: `String`) const
+
+Returns the path of the mounted pack that provides `res_path`, as given to `mount`. If several packs provide the same path, it is the pack whose file is used. Returns an empty `String` if the file does not come from a pack, for example project files in the editor or files inside an Android APK.
+
+### is_main_pack
+
+`bool` **is_main_pack**(path: `String`) const
+
+Returns `true` if `path` is mounted as the main pack of the project. Main packs can't be unmounted.
+
+### is_mounted
+
+`bool` **is_mounted**(path: `String`) const
+
+Returns `true` if the pack `path` is mounted.
+
+### mount
+
+`int` **mount**(path: `String`, replace_files: `bool` = true, offset: `int` = 0)
+
+Mounts the `.pck` or `.zip` file `path` into `res://` and emits `pack_mounted`. If `replace_files` is `true`, files of this pack replace files with the same path from earlier packs. `offset` is the position of the pack inside the file (only for `.pck` files). This is the same as `ProjectSettings.load_resource_pack`, which calls this method.
+
+Returns `ERR_FILE_NOT_FOUND` if the file does not exist and `ERR_FILE_UNRECOGNIZED` if it is not a pack this engine can mount (for example a pack of a newer engine version). These errors are not printed, so that games can probe for optional packs.
+
+Returns `ERR_CYCLIC_LINK` and prints an error if `replace_files` is `true` and `path` is a `res://` path that the pack itself contains: the pack would replace itself, and every later open of the pack would read from it again.
+
+**Note:** Encrypted packs are mounted with the script encryption key compiled into the engine.
+
+### open
+
+`PCKPackage` **open**(path: `String`, key: `String` = "", offset: `int` = 0)
+
+Reads the header and the file list of the pack `path` and returns them as a `PCKPackage`. The pack is not mounted and no file data is read. `key` decrypts an encrypted file list and encrypted files. `offset` is the position of the pack inside the file; with `0`, a pack appended to the end of the file (a self-contained executable) is found as well.
+
+Pack format versions 2 to 4 are read, also from packs written by a newer engine version. Returns `null` and prints an error if the file can't be read, is not a pack, or the key is wrong.
+
+### read_file
+
+`PackedByteArray` **read_file**(package: `PCKPackage`, path: `String`)
+
+Returns the data of the file `path` in `package`, decrypted with the key the package was opened with. For files added in memory, returns their pending data. Returns an empty array and prints an error if the file is missing, is a removal entry, or can't be decrypted (wrong key).
+
+### unmount
+
+`int` **unmount**(path: `String`)
+
+Unmounts the pack `path` and emits `pack_unmounted`. Its files disappear from `res://`; files of earlier packs that it replaced are available again, and files it removed come back. The file list is rebuilt from the remaining packs in their mount order, so unmounting takes as long as reading the file lists of all remaining packs.
+
+Returns `ERR_DOES_NOT_EXIST` if the pack is not mounted and `ERR_UNAVAILABLE` for the main pack of the project or if called from another thread than the main thread.
+
+**Note:** Resources that were already loaded from the pack stay valid in memory and in the resource cache; they are not freed. Files that are open stay readable. Don't unmount a pack while a threaded load (see `ResourceLoader.load_threaded_request`) reads from it.
+
+### verify
+
+`int` **verify**(package: `PCKPackage`)
+
+Reads every file of `package` from its pack and compares it with the MD5 sum stored in the pack. Returns `OK` if all files match, `ERR_FILE_CORRUPT` for the first file that does not match, or the error of a file that can't be read. Removal entries, delta patches and files added in memory are skipped.

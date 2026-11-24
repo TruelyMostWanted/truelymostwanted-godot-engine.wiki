@@ -1,6 +1,6 @@
 # PCK packages
 
-`PckPackageServer` is the one place for `.pck` files. `PckPackage` is a `Resource`: a `.pck` also loads with `load()` and builds with `ResourceSaver.save()`, and a pack description can be saved as `.tres`. It opens a pack and lists its files without mounting it, reads and verifies single files, edits the file list in memory (`PckPackage`), builds a new pack, extracts a pack into a folder, mounts and unmounts packs, and tells which pack provides a `res://` file. Mods, DLC, patches and level editors need exactly this. `ProjectSettings.load_resource_pack()` still works and now calls `PckPackageServer.mount()`; `build()` uses `PCKPacker`.
+`PCKPackageServer` is the one place for `.pck` files. `PCKPackage` is a `Resource`: a `.pck` also loads with `load()` and builds with `ResourceSaver.save()`, and a pack description can be saved as `.tres`. It opens a pack and lists its files without mounting it, reads and verifies single files, edits the file list in memory (`PCKPackage`), builds a new pack, extracts a pack into a folder, mounts and unmounts packs, and tells which pack provides a `res://` file. Mods, DLC, patches and level editors need exactly this. `ProjectSettings.load_resource_pack()` still works and now calls `PCKPackageServer.mount()`; `build()` uses `PCKPacker`.
 
 <!-- toc -->
 **Contents**
@@ -19,21 +19,21 @@
 
 ## Quick start
 
-`open()` reads only the header and the file list. `get_entries()` returns `path`, `size`, `offset`, `md5`, `encrypted`, `removal`, `delta`, `pending`, `source_type` and `source` per file.
+`open()` reads only the header and the file list. `get_entries()` returns one [PCKPackageEntry](Class-PCKPackageEntry) per file with the read-only properties `path`, `size`, `offset`, `md5`, `encrypted`, `removal`, `delta`, `pending`, `source_type` and `source`.
 
 **GDScript**
 ```gdscript
-var package := PckPackageServer.open("user://mods/level_pack.pck")
+var package := PCKPackageServer.open("user://mods/level_pack.pck")
 if package:
 	print(package.format_version, " ", package.engine_version)
 	for entry in package.get_entries():
 		print(entry.path, " ", entry.size, " ", entry.md5)
-	var text := PckPackageServer.read_file(package, "res://levels/readme.txt").get_string_from_utf8()
-	print(PckPackageServer.verify(package) == OK)
+	var text := PCKPackageServer.read_file(package, "res://levels/readme.txt").get_string_from_utf8()
+	print(PCKPackageServer.verify(package) == OK)
 
-if PckPackageServer.mount("user://mods/level_pack.pck") == OK:
-	print(PckPackageServer.get_mounted())
-	PckPackageServer.unmount("user://mods/level_pack.pck")
+if PCKPackageServer.mount("user://mods/level_pack.pck") == OK:
+	print(PCKPackageServer.get_mounted_packs())
+	PCKPackageServer.unmount("user://mods/level_pack.pck")
 ```
 
 **C#**
@@ -42,31 +42,31 @@ PckPackage package = PckPackageServer.Open("user://mods/level_pack.pck");
 if (package != null)
 {
     GD.Print(package.FormatVersion, " ", package.EngineVersion);
-    foreach (Godot.Collections.Dictionary entry in package.GetEntries())
-        GD.Print(entry["path"], " ", entry["size"], " ", entry["md5"]);
+    foreach (PckPackageEntry entry in package.GetEntries())
+        GD.Print(entry.Path, " ", entry.Size, " ", entry.Md5);
     string text = PckPackageServer.ReadFile(package, "res://levels/readme.txt").GetStringFromUtf8();
     GD.Print(PckPackageServer.Verify(package) == Error.Ok);
 }
 
 if (PckPackageServer.Mount("user://mods/level_pack.pck") == Error.Ok)
 {
-    GD.Print(string.Join(", ", PckPackageServer.GetMounted()));
+    GD.Print(string.Join(", ", PckPackageServer.GetMountedPacks()));
     PckPackageServer.Unmount("user://mods/level_pack.pck");
 }
 ```
 
 **C++ (GDExtension)**
 ```cpp
-PckPackageServer *server = PckPackageServer::get_singleton();
-Ref<PckPackage> package = server->open("user://mods/level_pack.pck");
+PCKPackageServer *server = PCKPackageServer::get_singleton();
+Ref<PCKPackage> package = server->open("user://mods/level_pack.pck");
 if (package.is_valid()) {
-	TypedArray<Dictionary> entries = package->get_entries();
+	TypedArray<PCKPackageEntry> entries = package->get_entries();
 	PackedByteArray data = server->read_file(package, "res://levels/readme.txt");
 	Error err = server->verify(package);
 }
 
 if (server->mount("user://mods/level_pack.pck") == OK) {
-	PackedStringArray mounted = server->get_mounted();
+	PackedStringArray mounted = server->get_mounted_packs();
 	server->unmount("user://mods/level_pack.pck");
 }
 ```
@@ -75,17 +75,17 @@ if (server->mount("user://mods/level_pack.pck") == OK) {
 
 ## Editing and building
 
-Edits stay in memory until `build()` writes a new pack. `PckPackage.new()` is an empty pack.
+Edits stay in memory until `build()` writes a new pack. `PCKPackage.new()` is an empty pack.
 
 **GDScript**
 ```gdscript
-var package := PckPackageServer.open("user://mods/level_pack.pck")
+var package := PCKPackageServer.open("user://mods/level_pack.pck")
 package.add_file_from_buffer("res://levels/extra.txt", "Hello".to_utf8_buffer())
 package.add_file("res://levels/icon.png", "user://export/icon.png")
 package.remove_file("res://levels/old.tscn")
 package.rename_file("res://levels/a.tscn", "res://levels/first.tscn")
-package.mark_removal("res://levels/from_base_game.tscn") # Removes the file from earlier packs when mounted.
-PckPackageServer.build(package, "user://mods/level_pack_v2.pck")
+package.add_removal("res://levels/from_base_game.tscn") # Removes the file from earlier packs when mounted.
+PCKPackageServer.build(package, "user://mods/level_pack_v2.pck")
 ```
 
 **C#**
@@ -95,16 +95,16 @@ package.AddFileFromBuffer("res://levels/extra.txt", "Hello".ToUtf8Buffer());
 package.AddFile("res://levels/icon.png", "user://export/icon.png");
 package.RemoveFile("res://levels/old.tscn");
 package.RenameFile("res://levels/a.tscn", "res://levels/first.tscn");
-package.MarkRemoval("res://levels/from_base_game.tscn");
+package.AddRemoval("res://levels/from_base_game.tscn");
 PckPackageServer.Build(package, "user://mods/level_pack_v2.pck");
 ```
 
 **C++ (GDExtension)**
 ```cpp
-Ref<PckPackage> package = PckPackageServer::get_singleton()->open("user://mods/level_pack.pck");
+Ref<PCKPackage> package = PCKPackageServer::get_singleton()->open("user://mods/level_pack.pck");
 package->add_file_from_buffer("res://levels/extra.txt", String("Hello").to_utf8_buffer());
 package->remove_file("res://levels/old.tscn");
-PckPackageServer::get_singleton()->build(package, "user://mods/level_pack_v2.pck");
+PCKPackageServer::get_singleton()->build(package, "user://mods/level_pack_v2.pck");
 ```
 
 - `build()` first checks all source files; missing ones give `ERR_FILE_NOT_FOUND` (all listed, nothing written).
@@ -112,18 +112,18 @@ PckPackageServer::get_singleton()->build(package, "user://mods/level_pack_v2.pck
 
 ## Packs as resources
 
-`PckPackage` is a `Resource`. A `.pck` file has a loader and a saver:
+`PCKPackage` is a `Resource`. A `.pck` file has a loader and a saver:
 
-- `load("res://dlc.pck")` (C#: `GD.Load<PckPackage>()`) opens the pack without mounting it. Only the directory is read. The result is cached by path like every resource, so a second `load()` returns the same object. `ResourceLoader.CACHE_MODE_REPLACE` reads a changed pack into the cached object. `PckPackageServer.open()` always returns a fresh object.
-- `ResourceSaver.save(package, "user://dlc.pck")` builds the pack with `PckPackageServer.build()`, using the key of the package (`set_key()`) or the key compiled into the engine.
-- A **pack description** is a `PckPackage` that was not read from a `.pck` (`is_description()`, `pack_path` is empty). It records sources instead of data: files on disk (`add_file()`), data (`add_file_from_buffer()`) and files of the `base_pack`. Saved as `.tres`, it is plain text that can be versioned and built later. An opened pack saved as `.tres` becomes a description whose files come from the pack (`base_pack` is set to it).
+- `load("res://dlc.pck")` (C#: `GD.Load<PCKPackage>()`) opens the pack without mounting it. Only the directory is read. The result is cached by path like every resource, so a second `load()` returns the same object. `ResourceLoader.CACHE_MODE_REPLACE` reads a changed pack into the cached object. `PCKPackageServer.open()` always returns a fresh object.
+- `ResourceSaver.save(package, "user://dlc.pck")` builds the pack with `PCKPackageServer.build()`, using the key of the package (`set_key()`) or the key compiled into the engine.
+- A **pack description** is a `PCKPackage` that was not read from a `.pck` (`is_description()`, `pack_path` is empty). It records sources instead of data: files on disk (`add_file()`), data (`add_file_from_buffer()`) and files of the `base_pack`. Saved as `.tres`, it is plain text that can be versioned and built later. An opened pack saved as `.tres` becomes a description whose files come from the pack (`base_pack` is set to it).
 - The storage-only properties `files` and `removals` hold the entries. `files` is an `Array` of `Dictionary`: `{path, source}`, `{path, data}` or `{path, from_pack}`, plus `encrypt` if the file is encrypted. `removals` is a `PackedStringArray`. Read and write them with `get("files")` and `set("files", ...)`; GDScript also accepts `package.files`.
 - The key is never stored, not even in the `.tres`.
 
 A description saved as `.tres`:
 
 ```
-[gd_resource type="PckPackage" format=3]
+[gd_resource type="PCKPackage" format=3]
 
 [resource]
 base_pack = "res://base.pck"
@@ -135,24 +135,24 @@ removals = PackedStringArray("old/c.png")
 **GDScript**
 ```gdscript
 # Open a pack without mounting it.
-var pack: PckPackage = load("res://dlc.pck")
+var pack: PCKPackage = load("res://dlc.pck")
 print(pack.pack_path, " ", pack.is_description()) # res://dlc.pck false
 
 # Describe a pack, save the description as text, build the pack.
-var desc := PckPackage.new()
+var desc := PCKPackage.new()
 desc.base_pack = "res://base.pck"
 desc.add_file("textures/a.png", "res://art/a.png")
 desc.add_file_from_buffer("config.json", "{}".to_utf8_buffer())
 var files: Array = desc.files
 files.append({"path": "new/b.txt", "from_pack": "old/b.txt"})
 desc.files = files
-desc.mark_removal("old/c.png")
+desc.add_removal("old/c.png")
 ResourceSaver.save(desc, "res://packs/dlc.tres")
 if ResourceSaver.save(desc, "user://dlc.pck") != OK:
 	push_error("Build failed: a source file is missing?")
 
 # Read the description again and set the key at runtime.
-var again: PckPackage = load("res://packs/dlc.tres")
+var again: PCKPackage = load("res://packs/dlc.tres")
 again.set_key(my_key)
 ```
 
@@ -170,7 +170,7 @@ desc.AddFileFromBuffer("config.json", "{}".ToUtf8Buffer());
 var files = (Godot.Collections.Array)desc.Get("files");
 files.Add(new Godot.Collections.Dictionary { { "path", "new/b.txt" }, { "from_pack", "old/b.txt" } });
 desc.Set("files", files);
-desc.MarkRemoval("old/c.png");
+desc.AddRemoval("old/c.png");
 ResourceSaver.Save(desc, "res://packs/dlc.tres");
 if (ResourceSaver.Save(desc, "user://dlc.pck") != Error.Ok)
     GD.PushError("Build failed: a source file is missing?");
@@ -185,11 +185,11 @@ Do not wrap resources returned by the engine, like `pack` and `again`, in `using
 **C++ (GDExtension)**
 ```cpp
 // Open a pack without mounting it.
-Ref<PckPackage> pack = ResourceLoader::get_singleton()->load("res://dlc.pck");
+Ref<PCKPackage> pack = ResourceLoader::get_singleton()->load("res://dlc.pck");
 String path = pack->get_pack_path(); // "res://dlc.pck"
 
 // Describe a pack, save the description as text, build the pack.
-Ref<PckPackage> desc;
+Ref<PCKPackage> desc;
 desc.instantiate();
 desc->set_base_pack("res://base.pck");
 desc->add_file("textures/a.png", "res://art/a.png");
@@ -200,20 +200,20 @@ from_pack["path"] = "new/b.txt";
 from_pack["from_pack"] = "old/b.txt";
 files.push_back(from_pack);
 desc->set("files", files);
-desc->mark_removal("old/c.png");
+desc->add_removal("old/c.png");
 ResourceSaver::get_singleton()->save(desc, "res://packs/dlc.tres");
 Error err = ResourceSaver::get_singleton()->save(desc, "user://dlc.pck");
 ```
 
 - Saving into `res://` works only in the editor. An exported game writes to `user://`.
-- In the editor, `.pck` files get the type `PckPackage` and a `.uid` file, and are exported as they are (no import).
-- `load()` of a `.pck` never mounts it. Use `PckPackageServer.mount()` for that.
+- In the editor, `.pck` files get the type `PCKPackage` and a `.uid` file, and are exported as they are (no import).
+- `load()` of a `.pck` never mounts it. Use `PCKPackageServer.mount()` for that.
 
 ## Extract a pack
 
-`PckPackageServer.extract(package, target_dir, paths = [], policy = EXTRACT_SKIP, skip_engine_files = true)` writes the files of a pack into a folder and keeps their paths: `res://levels/a.tscn` becomes `<target_dir>/levels/a.tscn`. The pack does not need to be mounted. Games use it to unpack a mod into `user://`; the editor's "Extract Pack…" dialog calls it to unpack into the project.
+`PCKPackageServer.extract(package, target_dir, paths = [], policy = EXTRACT_SKIP, skip_engine_files = true)` writes the files of a pack into a folder and keeps their paths: `res://levels/a.tscn` becomes `<target_dir>/levels/a.tscn`. The pack does not need to be mounted. Games use it to unpack a mod into `user://`; the editor's "Extract Pack…" dialog calls it to unpack into the project.
 
-It returns a `PckExtractResult` (not a Dictionary):
+It returns a `PCKExtractResult` (not a Dictionary):
 
 | Property | Content |
 |---|---|
@@ -236,7 +236,7 @@ It returns a `PckExtractResult` (not a Dictionary):
 
 `.import` and `.uid` files follow the file they belong to: if `icon.png` is renamed to `icon_2.png`, its import file becomes `icon_2.png.import`.
 
-**Engine files (`skip_engine_files`, default `true`):** exported packs contain imported and converted files, not the sources. So `extract()` leaves out everything below `.godot/`, `.import`/`.uid` files whose source is not extracted, and removal entries; `.remap` files (listed under the original path, for example `res://level.tscn`), `project.binary` and delta patches go to `not_editable`. Packs built from a `PckPackage` description with source files extract completely; for exported packs it is a best-effort copy.
+**Engine files (`skip_engine_files`, default `true`):** exported packs contain imported and converted files, not the sources. So `extract()` leaves out everything below `.godot/`, `.import`/`.uid` files whose source is not extracted, and removal entries; `.remap` files (listed under the original path, for example `res://level.tscn`), `project.binary` and delta patches go to `not_editable`. Packs built from a `PCKPackage` description with source files extract completely; for exported packs it is a best-effort copy.
 
 **UIDs:** a UID from a `.uid` file, a `.tscn`/`.tres` header, an `.import` file or a binary `.scn`/`.res` is kept if no other file uses it, and is registered with `ResourceUID` at once, so `uid://` paths of the extracted files work before the next editor scan. A UID that already belongs to another file is dropped and listed in `dropped_uids`: the `.uid` file is not written, the `uid="…"` attribute is removed from text resources and `.import` files (the editor assigns a new UID on the next scan), and binary resources get a new UID.
 
@@ -244,10 +244,10 @@ It returns a `PckExtractResult` (not a Dictionary):
 
 **GDScript**
 ```gdscript
-var package := PckPackageServer.open("user://downloads/mod.pck")
-PckPackageServer.extract_progress.connect(func(path: String, done: int, total: int):
+var package := PCKPackageServer.open("user://downloads/mod.pck")
+PCKPackageServer.extract_progress.connect(func(path: String, done: int, total: int):
 	print("%d/%d %s" % [done, total, path]))
-var result := PckPackageServer.extract(package, "user://mods/my_mod", ["res://levels/", "*.json"], PckPackageServer.EXTRACT_RENAME)
+var result := PCKPackageServer.extract(package, "user://mods/my_mod", ["res://levels/", "*.json"], PCKPackageServer.EXTRACT_RENAME)
 print("%d files written" % result.written.size())
 for path in result.renamed:
 	print(path, " -> ", result.renamed[path])
@@ -273,11 +273,11 @@ if (!result.IsOk())
 
 **C++ (GDExtension)**
 ```cpp
-PckPackageServer *server = PckPackageServer::get_singleton();
-Ref<PckPackage> package = server->open("user://downloads/mod.pck");
+PCKPackageServer *server = PCKPackageServer::get_singleton();
+Ref<PCKPackage> package = server->open("user://downloads/mod.pck");
 PackedStringArray paths;
 paths.push_back("res://levels/");
-Ref<PckExtractResult> result = server->extract(package, "user://mods/my_mod", paths, PckPackageServer::EXTRACT_RENAME);
+Ref<PCKExtractResult> result = server->extract(package, "user://mods/my_mod", paths, PCKPackageServer::EXTRACT_RENAME);
 UtilityFunctions::print(result->get_written().size(), " files written");
 if (!result->is_ok()) {
 	UtilityFunctions::push_error(String("\n").join(result->get_errors()));
@@ -299,25 +299,25 @@ The dialog lists the files of the pack with checkboxes, their size and a status 
 
 ## Mounting
 
-Signals: `pack_mounted(path)`, `pack_unmounted(path)` (`PckPackageServer.pack_mounted.connect(...)`; C#: `PckPackageServer.PackMounted += ...`).
+Signals: `pack_mounted(path)`, `pack_unmounted(path)` (`PCKPackageServer.pack_mounted.connect(...)`; C#: `PCKPackageServer.PackMounted += ...`).
 
 - `mount()` returns `ERR_FILE_NOT_FOUND` or `ERR_FILE_UNRECOGNIZED` without printing, so games can probe for optional packs.
 - `unmount()` removes the pack's files from `res://`; files it replaced or removed come back, because the file list is rebuilt from the remaining packs in mount order.
-- `get_mounted()` lists the main pack (also when embedded, and `res://assets.sparsepck` on Android), packs from `mount()` and from `load_resource_pack()`. The main pack can't be unmounted (`is_main_pack()`).
+- `get_mounted_packs()` lists the main pack (also when embedded, and `res://assets.sparsepck` on Android), packs from `mount()` and from `load_resource_pack()`. The main pack can't be unmounted (`is_main_pack()`).
 - Resources already loaded from the pack stay valid; they are not freed.
 
-`get_pack_of(path)` tells which pack provides a file (the last mounted wins). An empty string means no pack: project files in the editor, or files inside an Android APK.
+`get_providing_pack(path)` tells which pack provides a file (the last mounted wins). An empty string means no pack: project files in the editor, or files inside an Android APK.
 
 ```gdscript
-PckPackageServer.mount("user://dlc_1.pck")
-PckPackageServer.mount("user://dlc_2.pck") # Also has res://levels/boss.tscn.
-print(PckPackageServer.get_pack_of("res://levels/boss.tscn")) # user://dlc_2.pck
+PCKPackageServer.mount("user://dlc_1.pck")
+PCKPackageServer.mount("user://dlc_2.pck") # Also has res://levels/boss.tscn.
+print(PCKPackageServer.get_providing_pack("res://levels/boss.tscn")) # user://dlc_2.pck
 ```
 ```csharp
-GD.Print(PckPackageServer.GetPackOf("res://levels/boss.tscn")); // user://dlc_2.pck
+GD.Print(PckPackageServer.GetProvidingPack("res://levels/boss.tscn")); // user://dlc_2.pck
 ```
 ```cpp
-String pack = PckPackageServer::get_singleton()->get_pack_of("res://levels/boss.tscn");
+String pack = PCKPackageServer::get_singleton()->get_providing_pack("res://levels/boss.tscn");
 ```
 
 ## Encrypted packs
@@ -325,7 +325,7 @@ String pack = PckPackageServer::get_singleton()->get_pack_of("res://levels/boss.
 A key is 64 hexadecimal characters (256 bits), as for `PCKPacker`; an empty key means the key compiled into the engine. With a wrong key, `open()` returns `null` for an encrypted file list and `read_file()` returns an empty array for an encrypted file; both print "wrong key or corrupt data". `build(package, path, key)` encrypts the encrypted entries again with `key`.
 
 ```gdscript
-var package := PckPackageServer.open("user://secret.pck", my_key)
+var package := PCKPackageServer.open("user://secret.pck", my_key)
 if package == null:
 	push_error("Wrong key or not a pack.")
 ```
@@ -333,7 +333,7 @@ if package == null:
 PckPackage package = PckPackageServer.Open("user://secret.pck", myKey);
 ```
 ```cpp
-Ref<PckPackage> package = PckPackageServer::get_singleton()->open("user://secret.pck", my_key);
+Ref<PCKPackage> package = PCKPackageServer::get_singleton()->open("user://secret.pck", my_key);
 ```
 
 ## Platforms
@@ -341,7 +341,7 @@ Ref<PckPackage> package = PckPackageServer::get_singleton()->open("user://secret
 | Platform | Open / read / verify | Build | Extract | Mount / unmount |
 |---|---|---|---|---|
 | Windows, Linux, macOS | ✔ | ✔ any writable path | ✔ any writable folder (`res://` only in the editor) | ✔ |
-| Android, iOS | ✔ | ✔ `user://` only | ✔ `user://` only | ✔; APK files outside packs: `get_pack_of()` = "" |
+| Android, iOS | ✔ | ✔ `user://` only | ✔ `user://` only | ✔; APK files outside packs: `get_providing_pack()` = "" |
 | Web | ✔ packs in the main PCK or `user://` | ✔ `user://` only (IndexedDB, persisted asynchronously) | ✔ `user://` only (persisted asynchronously, one file at a time in memory) | ✔ |
 | Editor | ✔ | ✔ | ✔ "Extract Pack…" dialog | ✔ |
 
@@ -350,11 +350,11 @@ Ref<PckPackage> package = PckPackageServer::get_singleton()->open("user://secret
 - `unmount()` must be called on the main thread, and not while a threaded load reads from the pack. Its cost grows with the files in the remaining packs (only file lists are read).
 - `mount()` uses the compiled-in key for encrypted packs.
 - `read_file()`, `build()` and `extract()` hold one file at a time in memory.
-- Breaking change in #83: `PckPackage.path` is now `pack_path` (`PackPath`), because `Resource` has `get_path()`.
+- Breaking change in #83: `PCKPackage.path` is now `pack_path` (`PackPath`), because `Resource` has `get_path()`.
 - `ResourceSaver.save()` of a `.pck` into `res://` works only in the editor.
 - Sparse bundles (`res://assets.sparsepck`) open and list, but their files can't be read or verified.
 - `extract()` does not decompile: imported (`.godot/imported/`) and converted (`.remap`) files of exported packs are not turned back into sources.
 - No pack metadata, versions or dependencies.
 
-Classes: [PckPackageServer](Class-PckPackageServer), [PckPackage](Class-PckPackage), [PckExtractResult](Class-PckExtractResult). Path prefixes: [Path-Prefixes](Path-Prefixes).
+Classes: [PCKPackageServer](Class-PCKPackageServer), [PCKPackage](Class-PCKPackage), [PCKExtractResult](Class-PCKExtractResult). Path prefixes: [Path-Prefixes](Path-Prefixes).
 Issues: #10, #83, #84

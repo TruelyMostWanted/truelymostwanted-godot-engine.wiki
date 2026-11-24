@@ -22,7 +22,7 @@ Loads a specific resource type from a file.
 
 ## Description
 
-`ResourceLoader` finds loaders through an index by extension (see [Loader-Index](Loader-Index)). A loader is only asked for paths with one of the extensions from `_get_recognized_extensions()`. This includes loaders in GDScript, C# and GDExtension (see [Loader-Index](Loader-Index)): their list is read when they are added, and `ResourceLoader.refresh_format_index()` reads it again. A loader that implements `_recognize_path()` is asked for every path, as in upstream Godot. There are no limits on the number of loaders (see [Resource-Format-Limits](Resource-Format-Limits)).
+`ResourceLoader` finds loaders through an index by extension (see [Loader-Index](Loader-Index)). A loader is only asked for paths with one of the extensions from `_get_recognized_extensions()`. This includes loaders in GDScript, C# and GDExtension (see [Loader-Index](Loader-Index)): their list is read when they are added, and `ResourceLoader.rebuild_extension_index()` reads it again. A loader that implements `_recognize_path()` is asked for every path, as in upstream Godot. There are no limits on the number of loaders (see [Resource-Format-Limits](Resource-Format-Limits)).
 
 ## Tutorials
 
@@ -48,7 +48,7 @@ Loads a specific resource type from a file.
 
 Gets the list of extensions for files this loader is able to read.
 
-**Note:** `ResourceLoader` finds loaders through an index by extension. The list returned by this method is read once, when the loader is added with `ResourceLoader.add_resource_format_loader()`. If the list changes later, call `ResourceLoader.refresh_format_index()` (or remove and add the loader again); until then, paths with a new extension do not reach this loader. Extensions are matched case-insensitively, and an extension with dots like `"tar.gz"` is indexed by its last part.
+**Note:** `ResourceLoader` finds loaders through an index by extension. The list returned by this method is read once, when the loader is added with `ResourceLoader.add_resource_format_loader()`. If the list changes later, call `ResourceLoader.rebuild_extension_index()` (or remove and add the loader again); until then, paths with a new extension do not reach this loader. Extensions are matched case-insensitively, and an extension with dots like `"tar.gz"` is indexed by its last part.
 
 **GDScript**
 ```gdscript

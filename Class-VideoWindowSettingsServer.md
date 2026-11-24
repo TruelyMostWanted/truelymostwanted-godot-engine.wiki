@@ -60,13 +60,13 @@ Settings server for windows and display: mode, size, screen, V-Sync, content sca
 
 The domain is applied in `SettingsServer.APPLY_PHASE_PRE_DISPLAY`, before the display server exists: the main window is created with the stored mode, size, V-Sync mode and window flags, and it is placed on the stored screen before it is shown, so it opens without a visible jump. The content scale and the HDR values are applied as soon as the root window exists (`SettingsServer.APPLY_PHASE_SCENE`).
 
-Changes of `VideoWindowSettings.window_mode`, `VideoWindowSettings.window_size` and `VideoWindowSettings.screen` go through the confirmation of [SettingsServer](Class-SettingsServer): in `SettingsServer.APPLY_MODE_IMMEDIATE` they are applied at once, and they are reverted after `settings/apply/confirmation_timeout` seconds unless the game calls `SettingsServer.confirm_pending()` (for example from a "Keep these settings?" dialog). Connect to `SettingsServer.confirmation_requested` to show the dialog.
+Changes of `VideoWindowSettings.window_mode`, `VideoWindowSettings.window_size` and `VideoWindowSettings.screen` go through the confirmation of [SettingsServer](Class-SettingsServer): in `SettingsServer.APPLY_MODE_IMMEDIATE` they are applied at once, and they are reverted after `settings/apply/confirmation_timeout` seconds unless the game calls `SettingsServer.confirm_changes()` (for example from a "Keep these settings?" dialog). Connect to `SettingsServer.confirmation_requested` to show the dialog.
 
 The command line wins over the stored values: `--fullscreen`, `--maximized`, `--windowed`, `--resolution`, `--screen`, `--position`, `--always-on-top` and `--disable-vsync` are set as session overrides (see `SettingsServer.set_session_override()`): applied but never saved. A game embedded in the editor keeps the placement of the editor.
 
 Further windows (an inventory window, a second screen) are stored by node path in `VideoWindowSettings.window_states`: call [save_window_state()](#save_window_state) when the player moved or resized one, and the window gets its mode, size, position and screen back when it enters the scene tree again. [restore_window_state()](#restore_window_state) restores a window on demand, also before it is added to the tree (pass a key then).
 
-Without free windows (Android, iOS, Web, headless) the size, position, screen and window flags are stored but not applied; see `SettingsServer.is_value_supported()`. On the headless display server all values are kept by the domain and returned by `SettingsServer.retrieve()`.
+Without free windows (Android, iOS, Web, headless) the size, position, screen and window flags are stored but not applied; see `SettingsServer.is_value_supported()`. On the headless display server all values are kept by the domain and returned by `SettingsServer.read_from_engine()`.
 
 **GDScript**
 ```gdscript
@@ -80,7 +80,7 @@ func _on_resolution_selected(size: Vector2i):
 	VideoWindowSettingsServer.set_window_size(size)
 
 func _on_keep_pressed():
-	VideoWindowSettingsServer.confirm_pending() # Saved now.
+	VideoWindowSettingsServer.confirm_changes() # Saved now.
 ```
 
 **C#**
@@ -97,7 +97,7 @@ private void OnResolutionSelected(Vector2I size)
 
 private void OnKeepPressed()
 {
-    VideoWindowSettingsServer.Singleton.ConfirmPending(); // Saved now.
+    VideoWindowSettingsServer.Singleton.ConfirmChanges(); // Saved now.
 }
 ```
 
@@ -108,10 +108,10 @@ private void OnKeepPressed()
 VideoWindowSettingsServer *video_window = VideoWindowSettingsServer::get_singleton();
 video_window->set_window_mode(DisplayServer::WINDOW_MODE_FULLSCREEN);
 video_window->set_window_size(Vector2i(1920, 1080));
-video_window->confirm_pending(); // Keep the new mode and size; saved now.
+video_window->confirm_changes(); // Keep the new mode and size; saved now.
 ```
 
-> **Note:** In C#, the static class `VideoWindowSettingsServer` only has the methods of this class. The methods of `SettingsServer` (`ConfirmPending()`, `Save()`, ...) are called through `VideoWindowSettingsServer.Singleton` (type `VideoWindowSettingsServerInstance`).
+> **Note:** In C#, the static class `VideoWindowSettingsServer` only has the methods of this class. The methods of `SettingsServer` (`ConfirmChanges()`, `Save()`, ...) are called through `VideoWindowSettingsServer.Singleton` (type `VideoWindowSettingsServerInstance`).
 
 > **Note:** Android, iOS and the Web export have no free windows: size, position, screen and window flags are stored but not applied. The Web export has no command line and switches to fullscreen only after a user gesture.
 

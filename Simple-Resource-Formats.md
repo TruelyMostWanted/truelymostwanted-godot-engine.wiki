@@ -1,6 +1,6 @@
 # Simple resource formats
 
-`register_extension()` on `ResourceLoader` and `ResourceSaver` connects a file extension with a function (a `Callable`) that loads or saves the file, instead of a full `ResourceFormatLoader` and `ResourceFormatSaver`. The engine creates a real loader or saver behind the scenes, so the format works everywhere a built-in one does: `load()`, `load_threaded_request()`, the resource cache, `exists()`, `get_resource_type()` and `ResourceSaver.save()`.
+`ResourceLoader.register_extension_loader()` and `ResourceSaver.register_extension_saver()` connect a file extension with a function (a `Callable`) that loads or saves the file, instead of a full `ResourceFormatLoader` and `ResourceFormatSaver`. The engine creates a real loader or saver behind the scenes, so the format works everywhere a built-in one does: `load()`, `load_threaded_request()`, the resource cache, `exists()`, `get_resource_type()` and `ResourceSaver.save()`.
 
 The examples use a resource `QuizSet` with `questions: PackedStringArray`, stored one question per line in `.quiz` files.
 
@@ -23,8 +23,8 @@ Register formats early, for example in an autoload. The extension has no leading
 extends Node
 
 func _enter_tree():
-    ResourceLoader.register_extension("quiz", _load_quiz, &"QuizSet")
-    ResourceSaver.register_extension("quiz", _save_quiz, &"QuizSet")
+    ResourceLoader.register_extension_loader("quiz", _load_quiz, &"QuizSet")
+    ResourceSaver.register_extension_saver("quiz", _save_quiz, &"QuizSet")
 
 static func _load_quiz(path: String) -> Variant:
     var file := FileAccess.open(path, FileAccess.READ)
@@ -52,8 +52,8 @@ public partial class QuizFormats : Node
 {
     public override void _EnterTree()
     {
-        ResourceLoader.RegisterExtension("quiz", Callable.From<string, Variant>(LoadQuiz), "QuizSet");
-        ResourceSaver.RegisterExtension("quiz", Callable.From<Resource, string, int>(SaveQuiz), "QuizSet");
+        ResourceLoader.RegisterExtensionLoader("quiz", Callable.From<string, Variant>(LoadQuiz), "QuizSet");
+        ResourceSaver.RegisterExtensionSaver("quiz", Callable.From<Resource, string, int>(SaveQuiz), "QuizSet");
     }
 
     private static Variant LoadQuiz(string path)
@@ -113,16 +113,16 @@ void initialize_quiz_module(ModuleInitializationLevel p_level) {
         return;
     }
     GDREGISTER_CLASS(QuizSet);
-    ResourceLoader::get_singleton()->register_extension("quiz", callable_mp_static(&load_quiz), "QuizSet");
-    ResourceSaver::get_singleton()->register_extension("quiz", callable_mp_static(&save_quiz), "QuizSet");
+    ResourceLoader::get_singleton()->register_extension_loader("quiz", callable_mp_static(&load_quiz), "QuizSet");
+    ResourceSaver::get_singleton()->register_extension_saver("quiz", callable_mp_static(&save_quiz), "QuizSet");
 }
 
 void uninitialize_quiz_module(ModuleInitializationLevel p_level) {
     if (p_level != MODULE_INITIALIZATION_LEVEL_SCENE) {
         return;
     }
-    ResourceLoader::get_singleton()->unregister_extension("quiz");
-    ResourceSaver::get_singleton()->unregister_extension("quiz");
+    ResourceLoader::get_singleton()->unregister_extension_loader("quiz");
+    ResourceSaver::get_singleton()->unregister_extension_saver("quiz");
 }
 ```
 
@@ -130,10 +130,10 @@ void uninitialize_quiz_module(ModuleInitializationLevel p_level) {
 
 | Method | Purpose |
 |---|---|
-| `ResourceLoader.register_extension(extension, load, type = &"Resource", at_front = false)` | `load(path) -> Resource` (or an `Error` code). |
-| `ResourceSaver.register_extension(extension, save, type = &"Resource", at_front = false)` | `save(resource, path) -> Error`; a GDScript function without a return value counts as `OK`. |
-| `unregister_extension(extension)` | Remove the format. Loading afterwards fails with `No loader found for resource`. All are removed at engine shutdown. |
-| `is_extension_registered(extension)` | Whether one is registered. |
+| `ResourceLoader.register_extension_loader(extension, load, type = &"Resource", at_front = false)` | `load(path) -> Resource` (or an `Error` code). |
+| `ResourceSaver.register_extension_saver(extension, save, type = &"Resource", at_front = false)` | `save(resource, path) -> Error`; a GDScript function without a return value counts as `OK`. |
+| `unregister_extension_loader(extension)` / `unregister_extension_saver(extension)` | Remove the format. Loading afterwards fails with `No loader found for resource`. All are removed at engine shutdown. |
+| `has_extension_loader(extension)` / `has_extension_saver(extension)` | Whether one is registered. |
 
 `type` is a native `Resource` class or a global script class that extends `Resource`; other classes give `ERR_INVALID_PARAMETER`.
 
@@ -142,7 +142,7 @@ void uninitialize_quiz_module(ModuleInitializationLevel p_level) {
 - `at_front = true` puts the format in front of all others (for example to read `.json` files of one type with an own function). Otherwise built-in formats for the same extension are asked first.
 
 ```gdscript
-ResourceLoader.register_extension("cfg.json", _load_settings, &"GameSettings")
+ResourceLoader.register_extension_loader("cfg.json", _load_settings, &"GameSettings")
 print(ResourceLoader.get_resource_type("res://game.cfg.json")) # Resource (native base of GameSettings)
 ```
 

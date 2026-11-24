@@ -120,7 +120,7 @@ Every event is stored as stable English text, so the file can be read and edited
 | joypad button | `JoypadButton:A`, `JoypadButton:LeftShoulder`, `JoypadButton:30` |
 | joypad axis | `JoypadMotion:LeftX+`, `JoypadMotion:TriggerRight+`, `JoypadMotion:7-` |
 
-Modifiers: `Ctrl`, `Alt`, `Shift`, `Meta`, `CmdOrCtrl` (Command on macOS, Ctrl elsewhere). With `settings/storage/format = "csv"` the file has one row per event: `action,device,slot,event,device_id,deadzone`.
+Modifiers: `Ctrl`, `Alt`, `Shift`, `Meta`, `CmdOrCtrl` (Command on macOS, Ctrl elsewhere). With `settings/storage/format = ResourceTextSerializer.FORMAT_CSV` the file has one row per event: `action,device,slot,event,device_id,deadzone`.
 
 ## Key events and device ids
 

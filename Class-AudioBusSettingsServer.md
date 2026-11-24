@@ -32,7 +32,7 @@ Settings server for the volume, mute and solo values of the audio buses.
 
 The settings resource is an [AudioBusListSettings](Class-AudioBusListSettings) with one [AudioBusSettings](Class-AudioBusSettings) entry per bus. Buses are identified by their name, not their index, so a game update that adds or reorders buses keeps the stored values. The defaults are the values of the bus layout when the game starts. Buses of the layout without a stored entry keep their layout values and get an entry after loading. Stored buses that the layout does not have are skipped with a warning, or created if `create_missing_buses` is `true`.
 
-The file is `user://settings/audio_buses.ini` by default. Because the settings resource holds nothing but the list, it can also be stored as CSV with one row per bus (`settings/storage/format = "csv"`). The devices are a separate domain: [AudioSettingsServer](Class-AudioSettingsServer).
+The file is `user://settings/audio_buses.ini` by default. Because the settings resource holds nothing but the list, it can also be stored as CSV with one row per bus (`settings/storage/format = ResourceTextSerializer.FORMAT_CSV`). The devices are a separate domain: [AudioDeviceSettingsServer](Class-AudioDeviceSettingsServer).
 
 All typed methods go through `set_entry_value()` or `add_entry()`: in `APPLY_MODE_IMMEDIATE` a change is applied to `AudioServer` at once and saved at the end of the frame; in `APPLY_MODE_MANUAL` it waits for `apply()`.
 
