@@ -4,7 +4,7 @@
 
 **Experimental.** [VideoStream](https://docs.godotengine.org/en/stable/classes/class_videostream.html) resource for WebM videos.
 
-> Added by this engine (carried from upstream PR #119299). It has no methods or properties of its own; `file` comes from `VideoStream`.
+> Added by this engine (carried from upstream PR [godotengine/godot#119299](https://github.com/godotengine/godot/pull/119299)). It has no methods or properties of its own; `file` comes from `VideoStream`.
 
 <!-- toc -->
 **Contents**

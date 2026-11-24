@@ -4,7 +4,7 @@
 
 Imports an Opus audio file for playback. Editor only.
 
-> Added by this engine (carried from upstream PR #117921). The class exists in the editor, not in exported games.
+> Added by this engine (carried from upstream PR [godotengine/godot#117921](https://github.com/godotengine/godot/pull/117921)). The class exists in the editor, not in exported games.
 
 <!-- toc -->
 **Contents**

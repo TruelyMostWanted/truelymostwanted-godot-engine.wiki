@@ -4,7 +4,7 @@
 
 Playback class used for [AudioStreamOpus](Class-AudioStreamOpus).
 
-> Added by this engine (carried from upstream PR #117921). It has no methods or properties of its own; use the [AudioStreamPlayback](https://docs.godotengine.org/en/stable/classes/class_audiostreamplayback.html) API.
+> Added by this engine (carried from upstream PR [godotengine/godot#117921](https://github.com/godotengine/godot/pull/117921)). It has no methods or properties of its own; use the [AudioStreamPlayback](https://docs.godotengine.org/en/stable/classes/class_audiostreamplayback.html) API.
 
 <!-- toc -->
 **Contents**

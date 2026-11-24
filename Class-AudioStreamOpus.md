@@ -4,7 +4,7 @@
 
 A class representing an Opus audio stream.
 
-> Added by this engine (carried from upstream PR #117921). Importer: [ResourceImporterOpus](Class-ResourceImporterOpus). Playback: [AudioStreamPlaybackOpus](Class-AudioStreamPlaybackOpus).
+> Added by this engine (carried from upstream PR [godotengine/godot#117921](https://github.com/godotengine/godot/pull/117921)). Importer: [ResourceImporterOpus](Class-ResourceImporterOpus). Playback: [AudioStreamPlaybackOpus](Class-AudioStreamPlaybackOpus).
 
 <!-- toc -->
 **Contents**

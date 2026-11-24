@@ -133,4 +133,4 @@ All platforms, including the Web export. Opus decodes in about the same time as 
 - `load_from_buffer()` returns a stream with empty `data` (not `null`) for invalid bytes; `load()` returns `null` instead.
 - Only Opus in an Ogg container (`.opus`) is read here. Opus inside WebM is played by [VideoStreamWebm](Class-VideoStreamWebm).
 
-Issues: #195 (upstream PR #117921), #199
+Issues: #195 (upstream PR [godotengine/godot#117921](https://github.com/godotengine/godot/pull/117921)), #199

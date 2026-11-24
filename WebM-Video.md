@@ -129,4 +129,4 @@ All platforms, including the Web export (single-threaded decoding on the main th
 - Decoded on the CPU; high resolutions can be slow on low-end devices.
 - Keep the file in place while the video plays.
 
-Issues: #196 (upstream PR #119299), #200
+Issues: #196 (upstream PR [godotengine/godot#119299](https://github.com/godotengine/godot/pull/119299)), #200
