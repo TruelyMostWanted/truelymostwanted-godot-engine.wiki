@@ -22,7 +22,11 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 
 | Feature | Guide | Classes | Status |
 |---|---|---|---|
-| Save and load any Resource as JSON, INI, CSV or XML; one `serialize()` call for every format | [Text Serialization](Text-Serialization) | [`ResourceTextSerializer`](Class-ResourceTextSerializer), [`SerializerOptions`](Class-SerializerOptions), [`XML`](Class-XML), [`INI`](Class-INI), [`CSV`](Class-CSV), [`JSON`](Class-JSON), [`XMLWriter`](Class-XMLWriter) | done |
+| Overview and comparison of all six formats; one `serialize()` call for every format | [Text Serialization](Text-Serialization) | [`ResourceTextSerializer`](Class-ResourceTextSerializer), [`SerializerOptions`](Class-SerializerOptions), [`XML`](Class-XML), [`INI`](Class-INI), [`CSV`](Class-CSV), [`JSON`](Class-JSON), [`XMLWriter`](Class-XMLWriter) | done |
+| JSON files and plain data | [JSON](JSON) | [`JSON`](Class-JSON) | done |
+| INI files and plain data | [INI](INI) | [`INI`](Class-INI) | done |
+| CSV tables | [CSV](CSV) | [`CSV`](Class-CSV) | done |
+| XML documents and plain data | [XML](XML) | [`XML`](Class-XML), [`XMLWriter`](Class-XMLWriter) | done |
 | TOML files and documents | [TOML](TOML) | [`TOML`](Class-TOML) | done |
 | YAML files and documents | [YAML](YAML) | [`YAML`](Class-YAML) | done |
 

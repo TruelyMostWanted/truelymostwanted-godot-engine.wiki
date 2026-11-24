@@ -1,25 +1,41 @@
-# Text serialization: JSON, INI, CSV and XML
+# Text serialization: JSON, INI, CSV, XML, TOML and YAML
 
 Any `Resource` can be saved and loaded as **JSON**, **INI**, **CSV** or **XML** (and [TOML](TOML) and [YAML](YAML) with their modules), based on its stored properties (`PROPERTY_USAGE_STORAGE`). `ResourceSaver` and `ResourceLoader` pick the format from the file extension. `ResourceTextSerializer` does the same with strings, with one `serialize()`/`deserialize()` for every format. The format is a value of the enum `ResourceTextSerializer.Format`; options are a typed [`SerializerOptions`](Class-SerializerOptions) resource. Each format also has its own class ([`JSON`](Class-JSON), [`XML`](Class-XML), [`INI`](Class-INI), [`CSV`](Class-CSV), [`TOML`](Class-TOML), [`YAML`](Class-YAML)) that reads and writes plain data and has `serialize()`/`deserialize()` for resources.
 
 <!-- toc -->
 **Contents**
 
-1\. [Quick start](#quick-start)<br>
-2\. [Reference](#reference)<br>
-3\. [Format classes](#format-classes)<br>
-&emsp;3.1\. [XML](#xml)<br>
-&emsp;3.2\. [INI](#ini)<br>
-&emsp;3.3\. [CSV](#csv)<br>
-&emsp;3.4\. [Resources with the format classes](#resources-with-the-format-classes)<br>
-4\. [Options](#options)<br>
-5\. [Tables as CSV](#tables-as-csv)<br>
-6\. [XML example](#xml-example)<br>
-7\. [One call per format](#one-call-per-format)<br>
-8\. [Adding a format (C++ modules)](#adding-a-format-c-modules)<br>
-9\. [Platforms](#platforms)<br>
-10\. [Limitations](#limitations)
+1\. [Which format](#which-format)<br>
+2\. [Quick start](#quick-start)<br>
+3\. [Reference](#reference)<br>
+4\. [Format classes](#format-classes)<br>
+&emsp;4.1\. [XML](#xml)<br>
+&emsp;4.2\. [INI](#ini)<br>
+&emsp;4.3\. [CSV](#csv)<br>
+&emsp;4.4\. [Resources with the format classes](#resources-with-the-format-classes)<br>
+5\. [Options](#options)<br>
+6\. [Tables as CSV](#tables-as-csv)<br>
+7\. [XML example](#xml-example)<br>
+8\. [One call per format](#one-call-per-format)<br>
+9\. [Adding a format (C++ modules)](#adding-a-format-c-modules)<br>
+10\. [Platforms](#platforms)<br>
+11\. [Limitations](#limitations)
 <!-- /toc -->
+
+## Which format
+
+One guide per format: [JSON](JSON), [INI](INI), [CSV](CSV), [XML](XML), [TOML](TOML), [YAML](YAML).
+
+| Format | Data | Resources | Comments | Best for |
+|---|---|---|---|---|
+| [JSON](JSON) | any `Variant` tree | nested objects, `"$type"` | no | data shared with web services and tools |
+| [INI](INI) | sections of flat keys | one section per resource | yes (`;`, `#`), lost on save | simple settings people edit |
+| [CSV](CSV) | rows (`Dictionary` or `PackedStringArray`), cells are `String`s | one typed array of flat records, type hint needed | no | tables edited in a spreadsheet |
+| [XML](XML) | element tree with attributes and mixed text | `<resource type="...">`, keeps `int`/`float`/`String` apart | yes, lost on save | documents and exchange with other systems |
+| [TOML](TOML) | tables and arrays | `"$type"`, nested tables | yes, lost on save | readable configuration files |
+| [YAML](YAML) | maps and lists | `$type`, nested maps | yes, lost on save | hand-written, deeply nested configuration |
+
+The formats are a choice of text, not of code: `ResourceTextSerializer.serialize(res, format)` switches between them, and the options in [Options](#options) apply to all of them.
 
 ## Quick start
 

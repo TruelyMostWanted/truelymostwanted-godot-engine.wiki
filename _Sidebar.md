@@ -2,6 +2,10 @@
 
 **Text serialization**
 - [Text Serialization](Text-Serialization)
+- [JSON](JSON)
+- [INI](INI)
+- [CSV](CSV)
+- [XML](XML)
 - [TOML](TOML)
 - [YAML](YAML)
 
