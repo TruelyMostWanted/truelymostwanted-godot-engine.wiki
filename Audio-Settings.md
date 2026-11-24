@@ -67,7 +67,7 @@ Full API: [AudioBusSettingsServer](Class-AudioBusSettingsServer), [AudioDeviceSe
 
 ### Code example
 
-Set and read the volume and mute of two buses, apply, save, and listen to the changes.
+Set and read the volume and mute of two buses, apply and save. To react to changes, see the [volume slider](#ui-volume-slider).
 
 **GDScript**
 ```gdscript
@@ -75,13 +75,6 @@ extends Node
 
 func _ready() -> void:
 	var buses := AudioBusSettingsServer
-
-	# Typed signals: a value reached the AudioServer.
-	buses.bus_volume_changed.connect(_on_bus_volume_changed)
-	buses.bus_mute_changed.connect(_on_bus_mute_changed)
-	# Generic signals of every settings server.
-	buses.settings_changed.connect(_on_settings_changed)
-	buses.loaded.connect(_on_loaded)
 
 	# Set: applied to the AudioServer at once (APPLY_MODE_IMMEDIATE, the default).
 	buses.set_bus_volume_db(&"Music", -12.0)
@@ -96,23 +89,11 @@ func _ready() -> void:
 	buses.apply()
 	# Autosave writes the file at the end of the frame; save() writes it now.
 	buses.save()
-
-func _on_bus_volume_changed(bus_name: StringName, volume_db: float) -> void:
-	print("%s: %.1f dB" % [bus_name, volume_db])
-
-func _on_bus_mute_changed(bus_name: StringName, muted: bool) -> void:
-	print("%s muted: %s" % [bus_name, muted])
-
-func _on_settings_changed(names: PackedStringArray) -> void:
-	print("Changed: ", names)
-
-func _on_loaded() -> void:
-	print("Audio settings loaded")  # after load(), e.g. when the player switches profiles
 ```
 
 **C#**
 
-The static class has the methods of `AudioBusSettingsServer`; signals and the methods of `SettingsServer` go through `Singleton`.
+The static class has the methods of `AudioBusSettingsServer`; the methods of `SettingsServer` go through `Singleton`.
 
 ```csharp
 using Godot;
@@ -121,13 +102,6 @@ public partial class AudioOptions : Node
 {
     public override void _Ready()
     {
-        // Typed signals: a value reached the AudioServer.
-        AudioBusSettingsServer.Singleton.BusVolumeChanged += OnBusVolumeChanged;
-        AudioBusSettingsServer.Singleton.BusMuteChanged += OnBusMuteChanged;
-        // Generic signals of every settings server.
-        AudioBusSettingsServer.Singleton.SettingsChanged += OnSettingsChanged;
-        AudioBusSettingsServer.Singleton.Loaded += OnLoaded;
-
         // Set: applied to the AudioServer at once (APPLY_MODE_IMMEDIATE, the default).
         AudioBusSettingsServer.SetBusVolumeDb("Music", -12.0f);
         AudioBusSettingsServer.SetBusVolumeLinear("Sfx", 0.5f);
@@ -143,26 +117,6 @@ public partial class AudioOptions : Node
         // Autosave writes the file at the end of the frame; Save() writes it now.
         AudioBusSettingsServer.Singleton.Save();
     }
-
-    private void OnBusVolumeChanged(StringName busName, double volumeDb)
-    {
-        GD.Print($"{busName}: {volumeDb:0.0} dB");
-    }
-
-    private void OnBusMuteChanged(StringName busName, bool muted)
-    {
-        GD.Print($"{busName} muted: {muted}");
-    }
-
-    private void OnSettingsChanged(string[] names)
-    {
-        GD.Print("Changed: ", string.Join(", ", names));
-    }
-
-    private void OnLoaded()
-    {
-        GD.Print("Audio settings loaded"); // after Load(), e.g. when the player switches profiles
-    }
 }
 ```
 
@@ -173,7 +127,6 @@ godot-cpp has no generated classes for this engine's own classes unless you rege
 ```cpp
 #include <godot_cpp/classes/engine.hpp>
 #include <godot_cpp/classes/node.hpp>
-#include <godot_cpp/variant/callable_method_pointer.hpp>
 #include <godot_cpp/variant/utility_functions.hpp>
 
 using namespace godot;
@@ -187,13 +140,6 @@ protected:
 public:
 	void _ready() override {
 		Object *buses = Engine::get_singleton()->get_singleton("AudioBusSettingsServer");
-
-		// Typed signals: a value reached the AudioServer.
-		buses->connect("bus_volume_changed", callable_mp(this, &AudioOptions::on_bus_volume_changed));
-		buses->connect("bus_mute_changed", callable_mp(this, &AudioOptions::on_bus_mute_changed));
-		// Generic signals of every settings server.
-		buses->connect("settings_changed", callable_mp(this, &AudioOptions::on_settings_changed));
-		buses->connect("loaded", callable_mp(this, &AudioOptions::on_loaded));
 
 		// Set: applied to the AudioServer at once (APPLY_MODE_IMMEDIATE, the default).
 		buses->call("set_bus_volume_db", StringName("Music"), -12.0);
@@ -210,34 +156,12 @@ public:
 		// Autosave writes the file at the end of the frame; save() writes it now.
 		buses->call("save");
 	}
-
-	void on_bus_volume_changed(const StringName &p_bus_name, double p_volume_db) {
-		UtilityFunctions::print(p_bus_name, ": ", p_volume_db, " dB");
-	}
-
-	void on_bus_mute_changed(const StringName &p_bus_name, bool p_muted) {
-		UtilityFunctions::print(p_bus_name, " muted: ", p_muted);
-	}
-
-	void on_settings_changed(const PackedStringArray &p_names) {
-		UtilityFunctions::print("Changed: ", p_names);
-	}
-
-	void on_loaded() {
-		UtilityFunctions::print("Audio settings loaded"); // after load(), e.g. when the player switches profiles
-	}
 };
 ```
 
-Output of the GDScript version (the signals come before the getters because each change is applied at once):
+Output of the GDScript version:
 
 ```text
-Changed: ["buses"]
-Music: -12.0 dB
-Changed: ["buses"]
-Sfx: -6.0 dB
-Changed: ["buses"]
-Sfx muted: true
 -12.0
 true
 ```
