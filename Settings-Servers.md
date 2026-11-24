@@ -274,7 +274,7 @@ game->revert(); // Cancel button.
 
 ## Ask the player to keep a risky change
 
-A new window mode can leave the player with a black screen. `apply_with_confirmation(seconds)` applies the change and restores the old values unless `confirm_changes()` is called in time; a negative time uses **Settings > Apply > Confirmation Timeout** (15 s). The change is saved only when it is confirmed. Settings bound with `SETTING_FLAG_CONFIRM` take this path on every `apply()`.
+A new window mode can leave the player with a black screen. `apply_with_confirmation(seconds)` applies the change and restores the old values unless `confirm_changes()` is called in time; a negative time uses **Settings > General > Confirmation Timeout** (15 s). The change is saved only when it is confirmed. Settings bound with `SETTING_FLAG_CONFIRM` take this path on every `apply()`.
 
 **GDScript**
 ```gdscript
@@ -359,13 +359,13 @@ The optional last argument sets flags: `SETTING_FLAG_RESTART_REQUIRED` (the engi
 
 ## Choose where and in which format settings are stored
 
-The storage options are in **Project Settings > Settings > Storage** (advanced settings): the folder (`user://settings`), the format of all domains (INI by default), whether only changed values are written, and autosave.
+The storage options are in **Project Settings > Settings > General** (advanced settings): the folder (`user://settings`), the default format of all domains (INI), whether only changed values are written, autosave and the confirmation timeout.
 
-![Project Settings, section Settings > Storage](images/Settings-Servers/ps-settings-storage.png)
+![Project Settings, section Settings > General](images/Settings-Servers/ps-settings-general.png)
 
-To store one domain somewhere else or in another format, set its path in **Settings > Paths**, for example `settings/paths/audio_settings_path = "user://settings/audio.json"`. The extension picks the format: `.json`, `.ini`, `.xml`, `.toml`, `.yaml`, or `.csv` for list domains. Every engine domain has its entry there; a script domain uses `settings/paths/<domain>_settings_path` (add it by hand in the editor). At runtime, `file_path` overrides both.
+Each domain has its own group `settings/<domain>/` with **File Name** and **Override Format** / **Format**. The file is `<folder>/<file_name>.<extension of the format>`; the file name is the domain name by default, is written without extension and may contain a relative subfolder such as `profiles/audio_device`. To store one domain in another format, turn on its **Override Format** and pick the **Format**, for example `settings/audio_device/format` = JSON for `user://settings/audio_device.json`. The formats are `.json`, `.ini`, `.xml`, `.toml`, `.yaml`, and `.csv` for list domains. Script domains get the same group when they are registered. At runtime, `file_path` overrides both; there its extension picks the format.
 
-![Project Settings, section Settings > Paths](images/Settings-Servers/ps-settings-paths.png)
+![Project Settings, section Settings > Audio Device](images/Settings-Servers/ps-settings-audio-device.png)
 
 | Format | Good for |
 |---|---|
