@@ -38,6 +38,7 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 | Load WAV, Ogg Vorbis and MP3 files at runtime; save WAV | [Audio Files](Audio-Files) | [`AudioStreamWAV`](Class-AudioStreamWAV), [`AudioStreamOggVorbis`](Class-AudioStreamOggVorbis), [`AudioStreamMP3`](Class-AudioStreamMP3) | done |
 | Load Ogg Theora videos (`.ogv`) at runtime | [Video Files](Video-Files) | [`ResourceLoader`](Class-ResourceLoader) | done |
 | Load glTF, GLB and FBX scenes at runtime; save glTF and GLB | [Scene Formats](Scene-Formats) | [`ResourceLoader`](Class-ResourceLoader), [`ResourceSaver`](Class-ResourceSaver) | done |
+| Load fonts (TTF, OTF, WOFF, WOFF2, Type 1, BMFont) at runtime; save font files; shader files | [Font Files](Font-Files) | [`FontFile`](Class-FontFile) | done |
 
 ## File I/O
 
@@ -63,7 +64,8 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 | Settings servers: load, save, apply, defaults, startup | [Settings Servers](Settings-Servers) | [`SettingsServer`](Class-SettingsServer), [`ListSettingsServer`](Class-ListSettingsServer), [`SettingsServerManager`](Class-SettingsServerManager) | done |
 | Audio settings: bus volumes and devices | [Audio Settings](Audio-Settings) | [`AudioBusSettingsServer`](Class-AudioBusSettingsServer), [`AudioBusListSettings`](Class-AudioBusListSettings), [`AudioBusSettings`](Class-AudioBusSettings), [`AudioSettingsServer`](Class-AudioSettingsServer), [`AudioSettings`](Class-AudioSettings) | done |
 | Language settings: locale, pseudolocalization, layout direction | [Language Settings](Language-Settings) | [`LanguageSettingsServer`](Class-LanguageSettingsServer), [`LanguageSettings`](Class-LanguageSettings) | done |
-| Settings domains (video, input, …) | – | – | planned |
+| Input settings: sensitivity, inversion, deadzone, vibration, toggle or hold | [Input Settings](Input-Settings) | [`InputSettingsServer`](Class-InputSettingsServer), [`InputSettings`](Class-InputSettings) | done |
+| Settings domains (video, …) | – | – | planned |
 
 ## Audio
 

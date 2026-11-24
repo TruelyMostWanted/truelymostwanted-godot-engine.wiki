@@ -13,6 +13,7 @@
 - [Audio Files](Audio-Files)
 - [Video Files](Video-Files)
 - [Scene Formats](Scene-Formats)
+- [Font Files](Font-Files)
 
 **File I/O**
 - [Path Prefixes](Path-Prefixes)
@@ -29,6 +30,7 @@
 - [Settings Servers](Settings-Servers)
 - [Audio Settings](Audio-Settings)
 - [Language Settings](Language-Settings)
+- [Input Settings](Input-Settings)
 
 **Audio**
 - [Audio Mixer](Audio-Mixer)
@@ -58,10 +60,13 @@
 - [DirAccess](Class-DirAccess)
 - [FilesManifest](Class-FilesManifest)
 - [FilesManifestServer](Class-FilesManifestServer)
+- [FontFile](Class-FontFile)
 - [HTTPRequest](Class-HTTPRequest)
 - [HTTPRequestTarget](Class-HTTPRequestTarget)
 - [HTTPResponse](Class-HTTPResponse)
 - [ImageSaveOptions](Class-ImageSaveOptions)
+- [InputSettings](Class-InputSettings)
+- [InputSettingsServer](Class-InputSettingsServer)
 - [LanguageSettings](Class-LanguageSettings)
 - [LanguageSettingsServer](Class-LanguageSettingsServer)
 - [ListSettingsServer](Class-ListSettingsServer)
