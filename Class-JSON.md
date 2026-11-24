@@ -41,7 +41,7 @@ Ref<AudioSettings> copy = JSON::deserialize(text);
 
 ## Tutorials
 
-- [Guide: Text serialization](Text-Serialization#save-a-resource-with-a-format-class)
+- [Guide: Text serialization](Text-Serialization)
 
 ## Methods
 

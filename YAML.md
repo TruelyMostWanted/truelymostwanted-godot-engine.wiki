@@ -1,21 +1,24 @@
 # YAML
 
-The module `modules/yaml` adds [YAML 1.2](https://yaml.org/spec/1.2.2/), a configuration and data format that is easy for people to read and edit and common in tools outside Godot. Any `Resource` can be saved and loaded as a `.yaml` or `.yml` file, and the class `YAML` reads and writes any YAML document as `Dictionary`, `Array` and plain values. The property mapping is the same as for JSON and TOML ([Text-Serialization](Text-Serialization)); options are a [`SerializerOptions`](Class-SerializerOptions) resource. The module also implements `ResourceTextSerializer.FORMAT_YAML`.
-
-Full API: [YAML](Class-YAML), [ResourceTextSerializer](Class-ResourceTextSerializer), [SerializerOptions](Class-SerializerOptions)
+[YAML 1.2](https://yaml.org/spec/1.2.2/) is a data format for hand-written, deeply nested configuration, common in tools outside Godot. The module `modules/yaml` saves any `Resource` as a `.yaml` or `.yml` file and reads and writes any YAML document as `Dictionary`, `Array` and plain values.
 
 <!-- toc -->
 **Contents**
 
-1\. [Save a resource as YAML](#save-a-resource-as-yaml)<br>
-2\. [The file that is written](#the-file-that-is-written)<br>
-3\. [Read any YAML document](#read-any-yaml-document)<br>
-4\. [Write data as YAML](#write-data-as-yaml)<br>
-5\. [Change the output](#change-the-output)<br>
-6\. [Which YAML is supported](#which-yaml-is-supported)<br>
-7\. [Platforms](#platforms)<br>
-8\. [Limitations](#limitations)
+1\. [How it works](#how-it-works)<br>
+2\. [Save a resource as YAML](#save-a-resource-as-yaml)<br>
+3\. [Load a hand-written YAML file](#load-a-hand-written-yaml-file)<br>
+4\. [Read a YAML document](#read-a-yaml-document)<br>
+5\. [Write data as YAML](#write-data-as-yaml)<br>
+6\. [Platforms](#platforms)<br>
+7\. [Limitations](#limitations)
 <!-- /toc -->
+
+## How it works
+
+A resource becomes a mapping with the class name under `$type`; nested resources and dictionaries become nested mappings, arrays of resources become sequences. Strings that would read as something else (`"007"`, `"true"`) are quoted. The module has its own reader for the part of YAML 1.2 that maps to Godot data: block and flow style, all scalar styles, comments and the core schema. In C#, the class is called `Yaml`.
+
+Full API: [YAML](Class-YAML), [SerializerOptions](Class-SerializerOptions), [ResourceTextSerializer](Class-ResourceTextSerializer). All formats: [Text Serialization](Text-Serialization).
 
 ## Save a resource as YAML
 
@@ -24,7 +27,7 @@ Full API: [YAML](Class-YAML), [ResourceTextSerializer](Class-ResourceTextSeriali
 var settings := GameSettings.new()
 settings.title = "Space Trader"
 ResourceSaver.save(settings, "user://settings.yaml")
-var loaded := ResourceLoader.load("user://settings.yaml") as GameSettings
+var loaded := load("user://settings.yaml") as GameSettings
 
 var text := YAML.serialize(settings)
 var copy := YAML.deserialize(text) as GameSettings
@@ -34,7 +37,7 @@ var copy := YAML.deserialize(text) as GameSettings
 ```csharp
 var settings = new GameSettings { Title = "Space Trader" };
 ResourceSaver.Save(settings, "user://settings.yaml");
-var loaded = ResourceLoader.Load<GameSettings>("user://settings.yaml");
+var loaded = GD.Load<GameSettings>("user://settings.yaml");
 
 string text = Yaml.Serialize(settings);
 var copy = (GameSettings)Yaml.Deserialize(text);
@@ -44,6 +47,7 @@ var copy = (GameSettings)Yaml.Deserialize(text);
 ```cpp
 Ref<GameSettings> settings;
 settings.instantiate();
+settings->set_title("Space Trader");
 ResourceSaver::get_singleton()->save(settings, "user://settings.yaml");
 Ref<GameSettings> loaded = ResourceLoader::get_singleton()->load("user://settings.yaml");
 
@@ -51,11 +55,7 @@ String text = YAML::serialize(settings);
 Ref<GameSettings> copy = YAML::deserialize(text);
 ```
 
-`.yml` works the same way. In C#, the class is `Yaml` and keys in the file use the C# property names (`Title`, `MusicVolume`).
-
-## The file that is written
-
-For a `GameSettings` resource (`title`, enum `quality`, `resolution`, `fullscreen`, `tint`, a nested `audio` resource, a `key_bindings` dictionary and an `Array[PlayerProfile]` named `profiles`), the content of `user://settings.yaml` with the default options:
+`user://settings.yaml` for a `GameSettings` with an enum `quality`, a `Vector2i` `resolution`, a `Color` `tint`, a nested `audio` resource, a `key_bindings` dictionary and an `Array[PlayerProfile]` named `profiles`:
 
 ```yaml
 $type: GameSettings
@@ -79,19 +79,9 @@ profiles:
     level: 3
 ```
 
-| Property | Godot type | YAML |
-|---|---|---|
-| (class) | `GameSettings` | `$type: GameSettings`, plus `$format_version` |
-| `title` | `String` | plain scalar; quoted if it would read as something else (`"true"`, `"42"`, `"- item"`, `"a: b"`); a string with line breaks is a literal block `\|` |
-| `quality` | enum | the name; a number is also accepted when loading |
-| `resolution` | `Vector2i` | flow sequence of 2 integers |
-| `tint` | `Color` | flow sequence `[r, g, b, a]` of floats |
-| `audio` | sub-resource | nested mapping; no `$type` if its class is the declared type |
-| `key_bindings` | `Dictionary` | nested mapping |
-| `profiles` | `Array[PlayerProfile]` | block sequence of mappings |
-| a `null` object | `null` | `null` |
+## Load a hand-written YAML file
 
-Keys keep the property order. A file with `$type` loads without a type hint. A hand-written file without it loads with `ResourceLoader.load("user://settings.yaml", "GameSettings")`. Missing properties keep their defaults, so a hand-written file may contain only what differs:
+Missing keys keep their defaults, so a file may contain only what differs. Without `$type`, name the class when loading.
 
 ```yaml
 quality: Low
@@ -99,16 +89,32 @@ audio:
   muted: true
 ```
 
-## Read any YAML document
+**GDScript**
+```gdscript
+var settings := ResourceLoader.load("res://config/low.yaml", "GameSettings") as GameSettings
+```
 
-`parse()` reports errors with line and column; `parse_string()` returns `null` and prints the error. The result can be any value: a mapping is a `Dictionary`, a sequence an `Array`.
+**C#**
+```csharp
+var settings = ResourceLoader.Load<GameSettings>("res://config/low.yaml", "GameSettings");
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<GameSettings> settings = ResourceLoader::get_singleton()->load("res://config/low.yaml", "GameSettings");
+```
+
+In an export, add `*.yaml` to **Filters to export non-resource files** if a file without `$type` is missing from the PCK.
+
+## Read a YAML document
+
+`parse()` reports errors with line and column. The result can be any value: a mapping is a `Dictionary`, a sequence an `Array`.
 
 **GDScript**
 ```gdscript
 var yaml := YAML.new()
 if yaml.parse(FileAccess.get_file_as_string("res://mod/mod.yaml")) == OK:
-	var data: Dictionary = yaml.get_data()
-	print(data["mod"]["name"])
+	print(yaml.get_data()["mod"]["name"])
 else:
 	push_error("mod.yaml:%d:%d: %s" % [yaml.get_error_line(), yaml.get_error_column(), yaml.get_error_message()])
 ```
@@ -140,19 +146,11 @@ if (yaml->parse(FileAccess::get_file_as_string("res://mod/mod.yaml")) == OK) {
 }
 ```
 
-Typical errors:
-
-| Text | Line | Message |
-|---|---|---|
-| `root:`<br>`  a: 1`<br>` b: 2` | 3 | Bad indentation: expected 0 spaces (the mapping above) or less, found 1. |
-| `a: 1`<br>`  b: 2` | 2 | Bad indentation: this mapping entry is indented more than the keys before it, ... |
-| `list: [1, 2`<br>`next: 3` | 1 | The flow sequence is not closed: expected ',' or ']' before line 2. |
-| `a: &x 1` | 1 | Anchors ('&') are not supported. |
-| `a: 1`<br>`---`<br>`b: 2` | 2 | More than one document is not supported (found a second '---'). |
+Two typical messages: `a: &x 1` gives `Anchors ('&') are not supported.`, and `list: [1, 2` followed by the line `next: 3` gives `The flow sequence is not closed: expected ',' or ']' before line 2.`
 
 ## Write data as YAML
 
-`stringify()` writes any `Variant`: `Dictionary`, `Array` and packed arrays become mappings and sequences, `bool`, `int`, `float`, strings and `null` become scalars. Godot types without YAML syntax (`Vector2`, `Color`) are written as strings, like `JSON.stringify()`; use `serialize()` for resources. Objects and containers that contain themselves give an error and an empty string.
+`stringify()` writes any `Variant`. Godot types without YAML syntax, such as `Vector2`, are written as strings; use `serialize()` for resources.
 
 **GDScript**
 ```gdscript
@@ -164,7 +162,7 @@ var data := {
 		{ "name": "Bob", "level": 3 },
 	],
 }
-var text := YAML.stringify(data)
+print(YAML.stringify(data))
 ```
 
 **C#**
@@ -180,7 +178,7 @@ var data = new Godot.Collections.Dictionary
         }
     },
 };
-string text = Yaml.Stringify(data);
+GD.Print(Yaml.Stringify(data));
 ```
 
 **C++ (GDExtension)**
@@ -202,10 +200,10 @@ Dictionary data;
 data["title"] = "Space Trader";
 data["window"] = window;
 data["players"] = players;
-String text = YAML::stringify(data);
+UtilityFunctions::print(YAML::stringify(data));
 ```
 
-Result (exact output):
+Output:
 
 ```yaml
 title: Space Trader
@@ -220,85 +218,20 @@ players:
     level: 3
 ```
 
-With `options.indent = ""` the same data is one line in flow style: `{title: Space Trader, window: {width: 1920, height: 1080, fullscreen: true}, players: [{name: Ann, level: 12}, {name: Bob, level: 3}]}`.
+With `SerializerOptions.indent = ""`, the same data is written on one line in flow style:
 
-## Change the output
-
-`YAML.serialize(resource, options)` and `YAML.stringify(data, options)` take a [`SerializerOptions`](Class-SerializerOptions); `null` (the default) uses the project settings `filesystem/resources/text_formats/`. YAML uses `indent` (number of spaces per level; a tab counts as four spaces; `""` writes flow style on one line) and `sort_keys`; `serialize()` also uses `enums_as_names`, `defaults`, `include_type_marker` and `full_precision_floats`. Reading has no options yet; `YAML.deserialize()` accepts them for symmetry with `ResourceTextSerializer.deserialize()`. The same call through the central class: `ResourceTextSerializer.serialize(resource, ResourceTextSerializer.FORMAT_YAML, options)`.
-
-**GDScript**
-```gdscript
-var options := SerializerOptions.new()
-options.indent = "    "
-options.sort_keys = true
-var text := YAML.serialize(settings, options)
-var same := ResourceTextSerializer.serialize(settings, ResourceTextSerializer.FORMAT_YAML, options)
-
-# Without the "$type" key; reading needs the type hint:
-options.include_type_marker = false
-var bare := YAML.serialize(settings, options)
-var copy := YAML.deserialize(bare, &"GameSettings") as GameSettings
+```yaml
+{title: Space Trader, window: {width: 1920, height: 1080, fullscreen: true}, players: [{name: Ann, level: 12}, {name: Bob, level: 3}]}
 ```
-
-**C#**
-```csharp
-var options = new SerializerOptions { Indent = "    ", SortKeys = true };
-string text = Yaml.Serialize(settings, options);
-string same = ResourceTextSerializer.Serialize(settings, ResourceTextSerializer.Format.Yaml, options);
-
-// Without the "$type" key; reading needs the type hint:
-options.IncludeTypeMarker = false;
-string bare = Yaml.Serialize(settings, options);
-var copy = (GameSettings)Yaml.Deserialize(bare, "GameSettings");
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<SerializerOptions> options;
-options.instantiate();
-options->set_indent("    ");
-options->set_sort_keys(true);
-String text = YAML::serialize(settings, options);
-String same = ResourceTextSerializer::get_singleton()->serialize(settings, ResourceTextSerializer::FORMAT_YAML, options);
-
-// Without the "$type" key; reading needs the type hint:
-options->set_include_type_marker(false);
-String bare = YAML::serialize(settings, options);
-Ref<GameSettings> copy = YAML::deserialize(bare, "GameSettings");
-```
-
-## Which YAML is supported
-
-The module has its own reader for the part of YAML 1.2 that maps to `Variant`; no third-party library.
-
-| Feature | Support |
-|---|---|
-| Block mappings and sequences, `- key: value`, sequences at the indentation of their key | ✔ |
-| Flow mappings and sequences `{a: 1}`, `[1, 2]`, also over several lines | ✔ |
-| Plain, `'single'` and `"double"` quoted scalars, all escapes (`\n`, `\t`, `\x41`, `é`, `\U0001F600`, ...), line folding | ✔ |
-| Literal `\|` and folded `>` block scalars, chomping `-` / `+`, indentation indicator `\|2` | ✔ |
-| Comments, `%YAML` directive, one `---` and `...` | ✔ |
-| Core schema: `null` `~` (empty), `true` `false`, `12` `0o17` `0x1F`, `1.5` `1e3` `.inf` `-.inf` `.nan` | ✔ (`yes`, `on` are strings, as in YAML 1.2) |
-| Tags `!!str`, `!!int`, `!!float`, `!!bool`, `!!null` | ✔ |
-| Anchors `&a`, aliases `*a`, merge keys `<<` | ✘ error |
-| Other tags (`!foo`, `!!map`), `%TAG` | ✘ error |
-| Complex keys `?`, collections as keys | ✘ error (keys are always strings) |
-| Several documents in one file | ✘ error at the second `---` |
-| Tabs in indentation, nesting deeper than 256 levels, integers outside 64 bits | ✘ error |
 
 ## Platforms
 
-All platforms; no threads are used. On the Web, files can be written only to `user://` (IndexedDB); `res://` files come from the PCK. Nesting is limited to 256 levels for the small stack.
-
-Build without the module with `module_yaml_enabled=no`: the class `YAML` and the `.yaml`/`.yml` loader and saver are missing, `ResourceTextSerializer.is_format_available(FORMAT_YAML)` is `false`, everything else works.
+All platforms, no threads. On the Web, files can be written only to `user://` (IndexedDB); `res://` files come from the PCK. Nesting is limited to 256 levels. A build with `module_yaml_enabled=no` has no `YAML` class and no `.yaml` loader.
 
 ## Limitations
 
-- The whole file is read into memory and parsed in one pass; the tree needs about the same memory again.
-- Comments of a hand-edited file are skipped and lost when saved again.
-- Not supported (see the table above): anchors, aliases, merge keys, custom tags, several documents.
-- In `res://`, a plain `.yaml` file without `$type` may need `*.yaml` in the export filter "Filters to export non-resource files" to end up in the PCK.
-
-Overview of all formats: [Text Serialization](Text-Serialization).
+- Not supported (error when reading): anchors and aliases, merge keys `<<`, custom tags such as `!foo`, complex keys `?`, several documents in one file, tabs in indentation.
+- `yes` and `on` are strings, as in YAML 1.2.
+- Comments of a hand-edited file are lost when it is saved again.
 
 Issue: #155

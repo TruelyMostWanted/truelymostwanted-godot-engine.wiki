@@ -76,8 +76,8 @@ if (csv->parse("name,level\nAnn,3\n") == OK) {
 
 ## Tutorials
 
-- [Guide: Text serialization, format classes](Text-Serialization#read-plain-data-with-the-format-classes)
-- [Guide: Tables as CSV](Text-Serialization#store-a-table-as-csv)
+- [Guide: CSV](CSV)
+- [Guide: Text serialization](Text-Serialization)
 
 ## Methods
 

@@ -1,20 +1,24 @@
 # TOML
 
-The module `modules/toml` adds [TOML 1.0](https://toml.io/en/v1.0.0), a configuration format that is easy for people to read and edit. Any `Resource` can be saved and loaded as a `.toml` file, and the class `TOML` reads and writes any TOML document as a `Dictionary`. The property mapping is the same as for JSON ([Text-Serialization](Text-Serialization)); options are a [`SerializerOptions`](Class-SerializerOptions) resource. The module also implements `ResourceTextSerializer.FORMAT_TOML`.
-
-Full API: [TOML](Class-TOML), [ResourceTextSerializer](Class-ResourceTextSerializer), [SerializerOptions](Class-SerializerOptions)
+[TOML 1.0](https://toml.io/en/v1.0.0) is a configuration format that is easy to read and edit: mod descriptions, game settings, tool configuration. The module `modules/toml` saves any `Resource` as a `.toml` file and reads and writes any TOML document as a `Dictionary`.
 
 <!-- toc -->
 **Contents**
 
-1\. [Save a resource as TOML](#save-a-resource-as-toml)<br>
-2\. [The file that is written](#the-file-that-is-written)<br>
-3\. [Read any TOML document](#read-any-toml-document)<br>
-4\. [Write a Dictionary as TOML](#write-a-dictionary-as-toml)<br>
-5\. [Change the output](#change-the-output)<br>
+1\. [How it works](#how-it-works)<br>
+2\. [Save a resource as TOML](#save-a-resource-as-toml)<br>
+3\. [Load a hand-written TOML file](#load-a-hand-written-toml-file)<br>
+4\. [Read a mod description](#read-a-mod-description)<br>
+5\. [Write a Dictionary as TOML](#write-a-dictionary-as-toml)<br>
 6\. [Platforms](#platforms)<br>
 7\. [Limitations](#limitations)
 <!-- /toc -->
+
+## How it works
+
+A resource becomes a TOML document with the class name under `"$type"`. Simple properties become keys, a nested resource or `Dictionary` a table (`[audio]`), and an array of resources an array of tables (`[[profiles]]`). Vectors and colors are arrays of numbers. Dates and times in a document are read as `String`s. In C#, the class is called `Toml`.
+
+Full API: [TOML](Class-TOML), [SerializerOptions](Class-SerializerOptions), [ResourceTextSerializer](Class-ResourceTextSerializer). All formats: [Text Serialization](Text-Serialization).
 
 ## Save a resource as TOML
 
@@ -23,7 +27,7 @@ Full API: [TOML](Class-TOML), [ResourceTextSerializer](Class-ResourceTextSeriali
 var settings := GameSettings.new()
 settings.title = "Space Trader"
 ResourceSaver.save(settings, "user://settings.toml")
-var loaded := ResourceLoader.load("user://settings.toml") as GameSettings
+var loaded := load("user://settings.toml") as GameSettings
 
 var text := TOML.serialize(settings)
 var copy := TOML.deserialize(text) as GameSettings
@@ -33,7 +37,7 @@ var copy := TOML.deserialize(text) as GameSettings
 ```csharp
 var settings = new GameSettings { Title = "Space Trader" };
 ResourceSaver.Save(settings, "user://settings.toml");
-var loaded = ResourceLoader.Load<GameSettings>("user://settings.toml");
+var loaded = GD.Load<GameSettings>("user://settings.toml");
 
 string text = Toml.Serialize(settings);
 var copy = (GameSettings)Toml.Deserialize(text);
@@ -43,6 +47,7 @@ var copy = (GameSettings)Toml.Deserialize(text);
 ```cpp
 Ref<GameSettings> settings;
 settings.instantiate();
+settings->set_title("Space Trader");
 ResourceSaver::get_singleton()->save(settings, "user://settings.toml");
 Ref<GameSettings> loaded = ResourceLoader::get_singleton()->load("user://settings.toml");
 
@@ -50,11 +55,7 @@ String text = TOML::serialize(settings);
 Ref<GameSettings> copy = TOML::deserialize(text);
 ```
 
-In C#, keys in the file use the C# property names (`Title`, `MusicVolume`).
-
-## The file that is written
-
-For a `GameSettings` resource (`title`, enum `quality`, `resolution`, `fullscreen`, `tint`, a nested `audio` resource, a `key_bindings` dictionary and an `Array[PlayerProfile]` named `profiles`), the exact content of `user://settings.toml`:
+`user://settings.toml` for a `GameSettings` with an enum `quality`, a `Vector2i` `resolution`, a `Color` `tint`, a nested `audio` resource, a `key_bindings` dictionary and an `Array[PlayerProfile]` named `profiles`:
 
 ```toml
 "$type" = "GameSettings"
@@ -83,18 +84,9 @@ name = "Bob"
 level = 3
 ```
 
-| Property | Godot type | TOML |
-|---|---|---|
-| (class) | `GameSettings` | `"$type" = "GameSettings"`, plus `"$format_version"` |
-| `title` | `String` | string |
-| `quality` | enum | the name as a string; a number is also accepted when loading |
-| `resolution` | `Vector2i` | array of 2 integers |
-| `tint` | `Color` | array `[r, g, b, a]` of floats |
-| `audio` | sub-resource | table `[audio]`; no `"$type"` if its class is the declared type |
-| `key_bindings` | `Dictionary` | table |
-| `profiles` | `Array[PlayerProfile]` | array of tables, one `[[profiles]]` per element |
+## Load a hand-written TOML file
 
-A file with `"$type"` loads without a type hint. A hand-written file without it loads with `ResourceLoader.load("user://settings.toml", "GameSettings")`. Missing properties keep their defaults, so a hand-written file may contain only what differs:
+Missing keys keep their defaults, so a file may contain only what differs. Without `"$type"`, name the class when loading.
 
 ```toml
 quality = "Low"
@@ -103,18 +95,32 @@ quality = "Low"
 muted = true
 ```
 
-Layout rules: keys keep the property order, plain keys before sub-tables; `null` is written as `""` (loading sets an object property to `null` and keeps the default of a number or `bool`); multi-line strings use `"""…"""`; floats use the shortest exact form, `inf`, `-inf` and `nan` as such.
+**GDScript**
+```gdscript
+var settings := ResourceLoader.load("res://config/low.toml", "GameSettings") as GameSettings
+```
 
-## Read any TOML document
+**C#**
+```csharp
+var settings = ResourceLoader.Load<GameSettings>("res://config/low.toml", "GameSettings");
+```
 
-`parse()` reports errors with line and column; `parse_string()` returns an empty `Dictionary` and prints the error. Dates and times are `String`s.
+**C++ (GDExtension)**
+```cpp
+Ref<GameSettings> settings = ResourceLoader::get_singleton()->load("res://config/low.toml", "GameSettings");
+```
+
+In an export, add `*.toml` to **Filters to export non-resource files** if a file without `"$type"` is missing from the PCK.
+
+## Read a mod description
+
+`parse()` reports errors with line and column.
 
 **GDScript**
 ```gdscript
 var toml := TOML.new()
 if toml.parse(FileAccess.get_file_as_string("res://mod/mod.toml")) == OK:
-	var data: Dictionary = toml.get_data()
-	print(data["mod"]["name"])
+	print(toml.get_data()["mod"]["name"])
 else:
 	push_error("mod.toml:%d:%d: %s" % [toml.get_error_line(), toml.get_error_column(), toml.get_error_message()])
 ```
@@ -124,8 +130,7 @@ else:
 var toml = new Toml();
 if (toml.Parse(FileAccess.GetFileAsString("res://mod/mod.toml")) == Error.Ok)
 {
-    var data = toml.GetData();
-    GD.Print(data["mod"].AsGodotDictionary()["name"]);
+    GD.Print(toml.GetData()["mod"].AsGodotDictionary()["name"]);
 }
 else
 {
@@ -138,17 +143,18 @@ else
 Ref<TOML> toml;
 toml.instantiate();
 if (toml->parse(FileAccess::get_file_as_string("res://mod/mod.toml")) == OK) {
-	Dictionary data = toml->get_data();
-	Dictionary mod = data["mod"];
+	Dictionary mod = toml->get_data()["mod"];
 	UtilityFunctions::print(mod["name"]);
 } else {
 	UtilityFunctions::push_error(vformat("mod.toml:%d:%d: %s", toml->get_error_line(), toml->get_error_column(), toml->get_error_message()));
 }
 ```
 
+`TOML.parse_string(text)` returns the `Dictionary` directly and prints the error (an empty `Dictionary` on failure).
+
 ## Write a Dictionary as TOML
 
-`stringify()` writes `bool`, `int`, `float`, `String`, `StringName`, `NodePath`, `Array`, packed arrays and `Dictionary`. Other types (`Vector2`, objects) give an error and an empty string; use `serialize()` for resources.
+`stringify()` writes `bool`, numbers, strings, arrays, packed arrays and dictionaries. Other types such as `Vector2` give an error; use `serialize()` for resources.
 
 **GDScript**
 ```gdscript
@@ -160,7 +166,7 @@ var data := {
 		{ "name": "Bob", "level": 3 },
 	],
 }
-var text := TOML.stringify(data)
+print(TOML.stringify(data))
 ```
 
 **C#**
@@ -176,7 +182,7 @@ var data = new Godot.Collections.Dictionary
         }
     },
 };
-string text = Toml.Stringify(data);
+GD.Print(Toml.Stringify(data));
 ```
 
 **C++ (GDExtension)**
@@ -188,16 +194,20 @@ window["fullscreen"] = true;
 Dictionary ann;
 ann["name"] = "Ann";
 ann["level"] = 12;
+Dictionary bob;
+bob["name"] = "Bob";
+bob["level"] = 3;
 Array players;
 players.push_back(ann);
+players.push_back(bob);
 Dictionary data;
 data["title"] = "Space Trader";
 data["window"] = window;
 data["players"] = players;
-String text = TOML::stringify(data);
+UtilityFunctions::print(TOML::stringify(data));
 ```
 
-Result (exact output):
+Output:
 
 ```toml
 title = "Space Trader"
@@ -216,64 +226,14 @@ name = "Bob"
 level = 3
 ```
 
-## Change the output
-
-`TOML.serialize(resource, options)` takes a [`SerializerOptions`](Class-SerializerOptions); `null` (the default) uses the project settings `filesystem/resources/text_formats/`. TOML uses `enums_as_names`, `defaults`, `include_type_marker`, `sort_keys` and `full_precision_floats`; it ignores `indent` and the CSV, INI and XML options. Reading has no options yet; `TOML.deserialize()` accepts them for symmetry with `ResourceTextSerializer.deserialize()`. The same call through the central class: `ResourceTextSerializer.serialize(resource, ResourceTextSerializer.FORMAT_TOML, options)`.
-
-**GDScript**
-```gdscript
-var options := SerializerOptions.new()
-options.enums_as_names = false
-options.sort_keys = true
-var text := TOML.serialize(settings, options)
-var same := ResourceTextSerializer.serialize(settings, ResourceTextSerializer.FORMAT_TOML, options)
-
-# Without the "$type" key; reading needs the type hint:
-options.include_type_marker = false
-var bare := TOML.serialize(settings, options)
-var copy := TOML.deserialize(bare, &"GameSettings") as GameSettings
-```
-
-**C#**
-```csharp
-var options = new SerializerOptions { EnumsAsNames = false, SortKeys = true };
-string text = Toml.Serialize(settings, options);
-string same = ResourceTextSerializer.Serialize(settings, ResourceTextSerializer.Format.Toml, options);
-
-// Without the "$type" key; reading needs the type hint:
-options.IncludeTypeMarker = false;
-string bare = Toml.Serialize(settings, options);
-var copy = (GameSettings)Toml.Deserialize(bare, "GameSettings");
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<SerializerOptions> options;
-options.instantiate();
-options->set_enums_as_names(false);
-options->set_sort_keys(true);
-String text = TOML::serialize(settings, options);
-String same = ResourceTextSerializer::get_singleton()->serialize(settings, ResourceTextSerializer::FORMAT_TOML, options);
-
-// Without the "$type" key; reading needs the type hint:
-options->set_include_type_marker(false);
-String bare = TOML::serialize(settings, options);
-Ref<GameSettings> copy = TOML::deserialize(bare, "GameSettings");
-```
-
 ## Platforms
 
-All platforms; no threads are used. On the Web, files can be written only to `user://` (IndexedDB); `res://` files come from the PCK.
-
-Build without the module with `module_toml_enabled=no`: the class `TOML` and the `.toml` loader and saver are missing, everything else works.
+All platforms, no threads. On the Web, files can be written only to `user://` (IndexedDB); `res://` files come from the PCK. A build with `module_toml_enabled=no` has no `TOML` class and no `.toml` loader.
 
 ## Limitations
 
-- The whole file is read into memory and parsed in one pass; very large files need about the same memory again for the tree.
-- Comments of a hand-edited file are skipped and lost when saved again. Dates and times are strings.
-- For YAML see the YAML module: [YAML](YAML).
-- In `res://`, a plain `.toml` file without `"$type"` may need `*.toml` in the export filter "Filters to export non-resource files" to end up in the PCK.
-
-Overview of all formats: [Text Serialization](Text-Serialization).
+- Comments of a hand-edited file are lost when it is saved again.
+- Dates and times are read as strings.
+- The whole file is held in memory while it is parsed.
 
 Issues: #36, #93
