@@ -1,183 +1,286 @@
-# Input settings
+# Input Settings
 
-How input feels is a player choice: mouse sensitivity, inverted look, the gamepad deadzone, vibration, and whether "aim" is held or toggled. `InputSettingsServer` is a ready-made [settings server](Settings-Servers) that stores these values and gives your input code helpers that apply them. Which key does what is a separate domain: [Input Map Settings](Input-Map-Settings).
+How input feels for the player: sensitivity and inversion per device, the gamepad deadzone, vibration, and actions that are toggled instead of held. `InputSettingsServer` is the [settings server](Settings-Servers) for them; which key does what is [Input Map Settings](Input-Map-Settings).
 
 <!-- toc -->
 **Contents**
 
-1\. [How it works](#how-it-works)<br>
-2\. [Use the settings in a first-person camera](#use-the-settings-in-a-first-person-camera)<br>
-3\. [Add sensitivity and invert options](#add-sensitivity-and-invert-options)<br>
-4\. [React when the player changes the mouse sensitivity](#react-when-the-player-changes-the-mouse-sensitivity)<br>
-5\. [Hold or toggle an action](#hold-or-toggle-an-action)<br>
-6\. [Vibrate the gamepad](#vibrate-the-gamepad)<br>
-7\. [Capture the mouse](#capture-the-mouse)<br>
-8\. [Ship other defaults](#ship-other-defaults)<br>
-9\. [Platforms](#platforms)<br>
-10\. [Limitations](#limitations)
+1\. [Input and the project settings](#input-and-the-project-settings)<br>
+2\. [Project settings](#project-settings)<br>
+3\. [The settings resource](#the-settings-resource)<br>
+4\. [The file](#the-file)<br>
+5\. [Using the API](#using-the-api)<br>
+6\. [A mouse sensitivity slider](#a-mouse-sensitivity-slider)<br>
+7\. [Further](#further)
 <!-- /toc -->
 
-## How it works
+## Input and the project settings
 
-`InputSettingsServer` (domain `input`) is an engine singleton. Most of its values are not pushed into `Input`, because Godot has no global sensitivity or deadzone; instead your code calls helpers such as `get_look_vector(event)` or `apply_to_stick(axis)`, which apply the current values. Three values are pushed to `Input` directly: `emulate_mouse_from_touch`, `emulate_touch_from_mouse` and `use_accumulated_input`. Sensitivity and inversion are stored per device: `DEVICE_KEYBOARD`, `DEVICE_MOUSE`, `DEVICE_GAMEPAD`.
+Godot has no global sensitivity or deadzone, so your code reads input from `Input` and the events as usual and passes it through the helpers of the server. Three values go to `Input` directly: touch and mouse emulation start with **Project Settings > Input Devices > Pointing**, accumulated input with the engine default.
 
-Full API: [InputSettingsServer](Class-InputSettingsServer), [InputSettings](Class-InputSettings).
+![Project Settings, Input Devices > Pointing with Emulate Touch From Mouse and Emulate Mouse From Touch](images/Input-Settings/ps-input-devices-pointing.png)
 
-## Use the settings in a first-person camera
+## Project settings
 
-`get_look_vector(event)` returns the look input of a mouse motion or the right stick with sensitivity, inversion, smoothing and deadzone applied.
+**Project Settings > Settings > General** sets the folder and the default format of all settings files (see [Settings Servers](Settings-Servers)). Under **Input**, **File Name** and **Override Format** give the input settings their own file name or format.
+
+![Project Settings, Settings > Input](images/Input-Settings/ps-settings-input.png)
+
+## The settings resource
+
+An `InputSettings` holds the player's values, grouped by keyboard, mouse, gamepad, vibration, behavior and the engine values. The server keeps it at runtime and saves it to `user://`; saved as a `.tres` and named in the project setting `settings/defaults/input`, it becomes your defaults.
+
+![Inspector of an InputSettings resource: mouse sensitivity 1.5, mouse Y inverted, vibration strength 0.5](images/Input-Settings/insp-input-settings.png)
+
+## The file
+
+After the [API example](#using-the-api) below, `user://settings/input.ini` holds the values the player changed:
+
+```ini
+[root]
+$type=InputSettings
+$format_version=1
+mouse_sensitivity=1.5
+mouse_y_inverted=true
+vibration_strength=0.5
+toggle_actions=aim
+metadata/settings_version=1
+```
+
+## Using the API
+
+Set and read the values, and use the helpers in your input code: `apply_to_mouse_motion()`, `apply_to_stick()`, `get_look_vector()`, `is_action_active()` for toggled actions and `vibrate()`. Changes are saved at the end of the frame; with `apply_mode = APPLY_MODE_MANUAL`, they wait for `apply()`. In C#, `Apply()`, `Save()` and `Load()` of the base class go through `Singleton`. The C++ examples use `call()`, because godot-cpp only has classes for this engine's own types if you regenerate `extension_api.json` with it; they are not compiled for this page.
 
 **GDScript**
 ```gdscript
-func _unhandled_input(event: InputEvent) -> void:
-	var look := InputSettingsServer.get_look_vector(event)
-	rotate_y(-look.x * 0.002)
-	$Camera3D.rotate_x(-look.y * 0.002)
-```
+extends Node
 
-**C#**
-```csharp
-public override void _UnhandledInput(InputEvent @event)
-{
-    Vector2 look = InputSettingsServer.GetLookVector(@event);
-    RotateY(-look.X * 0.002f);
-    GetNode<Camera3D>("Camera3D").RotateX(-look.Y * 0.002f);
-}
-```
-
-**C++ (GDExtension)**
-```cpp
-#include <godot_cpp/classes/input_settings_server.hpp>
-
-void Player::_unhandled_input(const Ref<InputEvent> &p_event) {
-	Vector2 look = InputSettingsServer::get_singleton()->get_look_vector(p_event);
-	rotate_y(-look.x * 0.002);
-	camera->rotate_x(-look.y * 0.002);
-}
-```
-
-For your own input code, `apply_to_mouse_motion(relative)`, `apply_to_stick(axis)` and `apply_to_vector(device, vector)` do the same steps.
-
-## Add sensitivity and invert options
-
-**GDScript**
-```gdscript
-func _on_mouse_sensitivity_value_changed(value: float) -> void:
-	InputSettingsServer.set_sensitivity(InputSettingsServer.DEVICE_MOUSE, value)
-
-func _on_invert_y_toggled(on: bool) -> void:
-	InputSettingsServer.set_y_inverted(InputSettingsServer.DEVICE_MOUSE, on)
-```
-
-**C#**
-```csharp
-private void OnMouseSensitivityValueChanged(double value) =>
-    InputSettingsServer.SetSensitivity(InputSettingsServer.Device.Mouse, (float)value);
-
-private void OnInvertYToggled(bool on) =>
-    InputSettingsServer.SetYInverted(InputSettingsServer.Device.Mouse, on);
-```
-
-**C++ (GDExtension)**
-```cpp
-InputSettingsServer::get_singleton()->set_sensitivity(InputSettingsServer::DEVICE_MOUSE, value);
-InputSettingsServer::get_singleton()->set_y_inverted(InputSettingsServer::DEVICE_MOUSE, true);
-```
-
-Sensitivity is clamped to 0.01 … 10, the deadzone (`set_gamepad_deadzone()`) to 0 … 0.95.
-
-## React when the player changes the mouse sensitivity
-
-Each value has a typed signal that is emitted when the new value is in use, for example `mouse_sensitivity_changed(sensitivity)`. Use it for a preview or a label.
-
-**GDScript**
-```gdscript
 func _ready() -> void:
-	InputSettingsServer.mouse_sensitivity_changed.connect(
-			func(sensitivity): $SensitivityLabel.text = "%.2f" % sensitivity)
-```
+	var input := InputSettingsServer
 
+	# Set: sensitivity and inversion per device, and actions the player toggles instead of holding.
+	input.set_sensitivity(InputSettingsServer.DEVICE_MOUSE, 1.5)
+	input.set_y_inverted(InputSettingsServer.DEVICE_MOUSE, true)
+	input.set_toggle_actions(["aim"])
+	input.set_vibration_strength(0.5)
+
+	# Get: the pending values.
+	print(input.get_sensitivity(InputSettingsServer.DEVICE_MOUSE))  # 1.5
+	print(input.is_y_inverted(InputSettingsServer.DEVICE_MOUSE))  # true
+
+	# Use: your input code passes its input through the helpers.
+	print(input.apply_to_mouse_motion(Vector2(10, 4)))  # (15.0, -6.0)
+
+	# In APPLY_MODE_MANUAL, changes wait for apply().
+	input.apply()
+	# Autosave writes the file at the end of the frame; save() writes it now.
+	input.save()
+	# load() reads the file into the pending values; apply() makes them the values in use.
+	input.load()
+	input.apply()
+```
 **C#**
 ```csharp
-public override void _Ready()
+using Godot;
+
+public partial class InputOptions : Node
 {
-    InputSettingsServer.Singleton.MouseSensitivityChanged +=
-        sensitivity => GetNode<Label>("SensitivityLabel").Text = $"{sensitivity:0.00}";
+    public override void _Ready()
+    {
+        // Set: sensitivity and inversion per device, and actions the player toggles instead of holding.
+        InputSettingsServer.SetSensitivity(InputSettingsServer.Device.Mouse, 1.5f);
+        InputSettingsServer.SetYInverted(InputSettingsServer.Device.Mouse, true);
+        InputSettingsServer.SetToggleActions(["aim"]);
+        InputSettingsServer.SetVibrationStrength(0.5f);
+
+        // Get: the pending values.
+        GD.Print(InputSettingsServer.GetSensitivity(InputSettingsServer.Device.Mouse)); // 1.5
+        GD.Print(InputSettingsServer.IsYInverted(InputSettingsServer.Device.Mouse)); // True
+
+        // Use: your input code passes its input through the helpers.
+        GD.Print(InputSettingsServer.ApplyToMouseMotion(new Vector2(10, 4))); // (15, -6)
+
+        // Methods of the base class SettingsServer go through Singleton.
+        // In APPLY_MODE_MANUAL, changes wait for Apply().
+        InputSettingsServer.Singleton.Apply();
+        // Autosave writes the file at the end of the frame; Save() writes it now.
+        InputSettingsServer.Singleton.Save();
+        // Load() reads the file into the pending values; Apply() makes them the values in use.
+        InputSettingsServer.Singleton.Load();
+        InputSettingsServer.Singleton.Apply();
+    }
 }
 ```
-
 **C++ (GDExtension)**
 ```cpp
-InputSettingsServer::get_singleton()->connect("mouse_sensitivity_changed",
-		callable_mp(this, &OptionsMenu::on_mouse_sensitivity_changed));
+#include <godot_cpp/classes/engine.hpp>
+#include <godot_cpp/classes/node.hpp>
+#include <godot_cpp/variant/utility_functions.hpp>
+
+using namespace godot;
+
+class InputOptions : public Node {
+	GDCLASS(InputOptions, Node)
+
+protected:
+	static void _bind_methods() {}
+
+public:
+	void _ready() override {
+		Object *input = Engine::get_singleton()->get_singleton("InputSettingsServer");
+		const int MOUSE = 1; // InputSettingsServer::DEVICE_MOUSE
+
+		// Set: sensitivity and inversion per device, and actions the player toggles instead of holding.
+		input->call("set_sensitivity", MOUSE, 1.5);
+		input->call("set_y_inverted", MOUSE, true);
+		input->call("set_toggle_actions", PackedStringArray({ "aim" }));
+		input->call("set_vibration_strength", 0.5);
+
+		// Get: the pending values.
+		double sensitivity = input->call("get_sensitivity", MOUSE);
+		bool y_inverted = input->call("is_y_inverted", MOUSE);
+		UtilityFunctions::print(sensitivity, " ", y_inverted); // 1.5 true
+
+		// Use: your input code passes its input through the helpers.
+		Vector2 look = input->call("apply_to_mouse_motion", Vector2(10, 4));
+		UtilityFunctions::print(look); // (15.0, -6.0)
+
+		// In APPLY_MODE_MANUAL, changes wait for apply().
+		input->call("apply");
+		// Autosave writes the file at the end of the frame; save() writes it now.
+		input->call("save");
+		// load() reads the file into the pending values; apply() makes them the values in use.
+		input->call("load");
+		input->call("apply");
+	}
+};
+```
+Output (C# prints `True` and `(15, -6)`):
+
+```text
+1.5
+true
+(15.0, -6.0)
 ```
 
-## Hold or toggle an action
+## A mouse sensitivity slider
 
-Players who can't hold a button for long switch an action such as `aim` to toggle. Add it to the toggle actions and ask `is_action_active()` instead of `Input.is_action_pressed()`, once per frame.
+The slider sets the sensitivity while the player drags, saves when the drag ends and follows `mouse_sensitivity_changed`, so it stays right after a reset.
+
+1. Add an `HSlider` to your options menu.
+2. Attach the script below.
 
 **GDScript**
 ```gdscript
-InputSettingsServer.set_toggle_actions(["aim", "crouch"])
+class_name SensitivitySlider
+extends HSlider
 
-func _physics_process(_delta: float) -> void:
-	aiming = InputSettingsServer.is_action_active(&"aim")
+func _ready() -> void:
+	min_value = 0.1
+	max_value = 5.0
+	step = 0.1
+	value = InputSettingsServer.get_sensitivity(InputSettingsServer.DEVICE_MOUSE)  # before connecting: no signal
+	value_changed.connect(_on_value_changed)
+	drag_ended.connect(_on_drag_ended)
+	InputSettingsServer.mouse_sensitivity_changed.connect(_on_mouse_sensitivity_changed)
+
+func _on_value_changed(new_value: float) -> void:
+	InputSettingsServer.set_sensitivity(InputSettingsServer.DEVICE_MOUSE, new_value)
+
+func _on_drag_ended(_value_changed: bool) -> void:
+	InputSettingsServer.save()
+
+func _on_mouse_sensitivity_changed(sensitivity: float) -> void:
+	# A reset or a loaded file changed the sensitivity.
+	set_value_no_signal(sensitivity)  # no value_changed, no loop
 ```
-
 **C#**
 ```csharp
-InputSettingsServer.SetToggleActions(new[] { "aim", "crouch" });
+using Godot;
 
-public override void _PhysicsProcess(double delta)
+[GlobalClass]
+public partial class SensitivitySlider : HSlider
 {
-    _aiming = InputSettingsServer.IsActionActive("aim");
+    public override void _Ready()
+    {
+        MinValue = 0.1;
+        MaxValue = 5.0;
+        Step = 0.1;
+        Value = InputSettingsServer.GetSensitivity(InputSettingsServer.Device.Mouse); // before connecting: no signal
+        ValueChanged += OnValueChanged;
+        DragEnded += OnDragEnded;
+        InputSettingsServer.Singleton.MouseSensitivityChanged += OnMouseSensitivityChanged;
+    }
+
+    private void OnValueChanged(double value)
+    {
+        InputSettingsServer.SetSensitivity(InputSettingsServer.Device.Mouse, (float)value);
+    }
+
+    private void OnDragEnded(bool valueChanged)
+    {
+        InputSettingsServer.Singleton.Save();
+    }
+
+    private void OnMouseSensitivityChanged(double sensitivity)
+    {
+        // A reset or a loaded file changed the sensitivity.
+        SetValueNoSignal(sensitivity); // no ValueChanged, no loop
+    }
 }
 ```
-
 **C++ (GDExtension)**
+
+Register it with `GDREGISTER_RUNTIME_CLASS(SensitivitySlider);`, so that it runs in the game and not in the editor.
+
 ```cpp
-InputSettingsServer::get_singleton()->set_toggle_actions(PackedStringArray({ "aim", "crouch" }));
-aiming = InputSettingsServer::get_singleton()->is_action_active("aim");
+#include <godot_cpp/classes/engine.hpp>
+#include <godot_cpp/classes/h_slider.hpp>
+#include <godot_cpp/variant/callable_method_pointer.hpp>
+
+using namespace godot;
+
+class SensitivitySlider : public HSlider {
+	GDCLASS(SensitivitySlider, HSlider)
+
+	static const int MOUSE = 1; // InputSettingsServer::DEVICE_MOUSE
+	Object *input = nullptr;
+
+protected:
+	static void _bind_methods() {}
+
+public:
+	void _ready() override {
+		input = Engine::get_singleton()->get_singleton("InputSettingsServer");
+		set_min(0.1);
+		set_max(5.0);
+		set_step(0.1);
+		set_value(input->call("get_sensitivity", MOUSE)); // before connecting: no signal
+		connect("value_changed", callable_mp(this, &SensitivitySlider::on_value_changed));
+		connect("drag_ended", callable_mp(this, &SensitivitySlider::on_drag_ended));
+		input->connect("mouse_sensitivity_changed", callable_mp(this, &SensitivitySlider::on_mouse_sensitivity_changed));
+	}
+
+	void on_value_changed(double p_value) {
+		input->call("set_sensitivity", MOUSE, p_value);
+	}
+
+	void on_drag_ended(bool p_value_changed) {
+		input->call("save");
+	}
+
+	void on_mouse_sensitivity_changed(double p_sensitivity) {
+		// A reset or a loaded file changed the sensitivity.
+		set_value_no_signal(p_sensitivity); // no value_changed, no loop
+	}
+};
 ```
 
-`reset_action_states()` switches all toggles off, for example when the player dies.
+## Further
 
-## Vibrate the gamepad
-
-`vibrate()` scales the strength by the player's `vibration_strength` and does nothing when vibration is off.
-
-**GDScript**
-```gdscript
-InputSettingsServer.vibrate(0, 0.3, 0.8, 0.2) # Joypad 0, weak, strong, seconds.
-```
-
-**C#**
-```csharp
-InputSettingsServer.Vibrate(0, 0.3f, 0.8f, 0.2f);
-```
-
-**C++ (GDExtension)**
-```cpp
-InputSettingsServer::get_singleton()->vibrate(0, 0.3, 0.8, 0.2);
-```
-
-## Capture the mouse
-
-`set_mouse_captured(true)` captures the mouse for gameplay; `false` shows it again for menus, confined to the window if the player chose `mouse_confined`. The mouse mode itself is not stored.
-
-## Ship other defaults
-
-Create an `InputSettings` resource, set the values in the Inspector, save it as `.tres` and add the project setting `settings/defaults/input` with its path.
-
-![Inspector of an InputSettings resource](images/Input-Settings/insp-input-settings.png)
-
-## Platforms
-
-All platforms. Vibration depends on the OS and the browser; mouse confinement is not available in browsers, and capturing the mouse on the Web needs a click of the player first.
-
-## Limitations
-
-- A game that doesn't call the helpers sees raw input.
-- One set of values for all players; `first_player_device_id` and `is_player_event()` only separate the first player.
+- [Settings Servers](Settings-Servers): [Apply and Cancel buttons](Settings-Servers#add-apply-and-cancel-buttons), [other file formats](Settings-Servers#choose-where-and-in-which-format-settings-are-stored), [failed loads](Settings-Servers#react-when-a-file-cant-be-loaded-or-saved).
+- Class reference: [InputSettingsServer](Class-InputSettingsServer), [InputSettings](Class-InputSettings), [SettingsServer](Class-SettingsServer).
+- [Input Map Settings](Input-Map-Settings): rebinding keys, mouse and gamepad buttons.
+- Platforms: all. Vibration depends on the OS and the browser; browsers don't confine the mouse, and capturing it on the Web needs a click first.
 
 Issues: #19, #173
