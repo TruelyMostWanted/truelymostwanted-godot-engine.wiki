@@ -2,7 +2,7 @@
 
 **Inherits:** `Object`
 
-Reads, edits, builds, mounts and unmounts `.pck` files.
+Reads, edits, builds, extracts, mounts and unmounts `.pck` files.
 
 <!-- toc -->
 **Contents**
@@ -11,22 +11,24 @@ Reads, edits, builds, mounts and unmounts `.pck` files.
 2\. [Tutorials](#tutorials)<br>
 3\. [Methods](#methods)<br>
 4\. [Signals](#signals)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [build](#build)<br>
-&emsp;5.2\. [get_mounted](#get_mounted)<br>
-&emsp;5.3\. [get_pack_of](#get_pack_of)<br>
-&emsp;5.4\. [is_main_pack](#is_main_pack)<br>
-&emsp;5.5\. [is_mounted](#is_mounted)<br>
-&emsp;5.6\. [mount](#mount)<br>
-&emsp;5.7\. [open](#open)<br>
-&emsp;5.8\. [read_file](#read_file)<br>
-&emsp;5.9\. [unmount](#unmount)<br>
-&emsp;5.10\. [verify](#verify)
+5\. [Enumerations](#enumerations)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [build](#build)<br>
+&emsp;6.2\. [extract](#extract)<br>
+&emsp;6.3\. [get_mounted](#get_mounted)<br>
+&emsp;6.4\. [get_pack_of](#get_pack_of)<br>
+&emsp;6.5\. [is_main_pack](#is_main_pack)<br>
+&emsp;6.6\. [is_mounted](#is_mounted)<br>
+&emsp;6.7\. [mount](#mount)<br>
+&emsp;6.8\. [open](#open)<br>
+&emsp;6.9\. [read_file](#read_file)<br>
+&emsp;6.10\. [unmount](#unmount)<br>
+&emsp;6.11\. [verify](#verify)
 <!-- /toc -->
 
 ## Description
 
-`PckPackageServer` is the one place for everything about `.pck` files. It opens a pack and lists its content without mounting it (`open`), reads and verifies single files, builds a new pack from a `PckPackage` (`build`), mounts and unmounts packs, and tells which pack provides a `res://` file (`get_pack_of`). Mods, DLC, patches and level editors use it to inspect and change packs at runtime.
+`PckPackageServer` is the one place for everything about `.pck` files. It opens a pack and lists its content without mounting it (`open`), reads and verifies single files, builds a new pack from a `PckPackage` (`build`), writes the files of a pack into a folder (`extract`), mounts and unmounts packs, and tells which pack provides a `res://` file (`get_pack_of`). Mods, DLC, patches and level editors use it to inspect and change packs at runtime.
 
 Pack paths can use any path prefix registered with `PathPrefixServer`, for example `exec://mods/a.pck`.
 
@@ -83,6 +85,7 @@ server->unmount("user://mods/level_pack.pck");
 | Return | Signature |
 |---|---|
 | `int` | [build](#build)(package: `PckPackage`, target_path: `String`, key: `String` = "") |
+| `PckExtractResult` | [extract](#extract)(package: `PckPackage`, target_dir: `String`, paths: `PackedStringArray` = PackedStringArray(), policy: `ExtractPolicy` = 0, skip_engine_files: `bool` = true) |
 | `PackedStringArray` | [get_mounted](#get_mounted)() const |
 | `String` | [get_pack_of](#get_pack_of)(res_path: `String`) const |
 | `bool` | [is_main_pack](#is_main_pack)(path: `String`) const |
@@ -95,6 +98,10 @@ server->unmount("user://mods/level_pack.pck");
 
 ## Signals
 
+**extract_progress**(path: `String`, done: `int`, total: `int`)
+
+Emitted by `extract` after each selected file of the pack, whether it was written or not. `path` is the path of the file in the pack (`res://…`), `done` the number of files handled so far and `total` the number of selected files. Emitted on the main thread: when `extract` runs on another thread, the signal is deferred.
+
 **pack_mounted**(path: `String`)
 
 Emitted on the main thread after the pack `path` was mounted with `mount` or `ProjectSettings.load_resource_pack`.
@@ -102,6 +109,16 @@ Emitted on the main thread after the pack `path` was mounted with `mount` or `Pr
 **pack_unmounted**(path: `String`)
 
 Emitted on the main thread after the pack `path` was unmounted with `unmount`.
+
+## Enumerations
+
+enum **ExtractPolicy**
+
+| Constant | Value | Description |
+|---|---|---|
+| `EXTRACT_SKIP` | 0 | `extract` leaves files that already exist in the target folder unchanged and lists them in `PckExtractResult.skipped`. |
+| `EXTRACT_OVERWRITE` | 1 | `extract` overwrites files that already exist in the target folder. |
+| `EXTRACT_RENAME` | 2 | `extract` writes files that already exist in the target folder under a free name (`a_2.txt`, `a_3.txt`, …) and lists them in `PckExtractResult.renamed`. |
 
 ## Method Descriptions
 
@@ -114,6 +131,50 @@ Writes `package` as a new pack to `target_path`, using `PCKPacker`. The pack use
 Building onto the pack the package was read from, or onto its `PckPackage.base_pack`, is allowed: the new pack is written to a temporary file first, then replaces the old one. A package that was read from that pack is read again from the new file.
 
 Returns `ERR_BUSY` if `target_path` is mounted (unmount it first), `ERR_FILE_NOT_FOUND` if source files added with `PckPackage.add_file` are missing (all of them are listed in the error, and nothing is written), and `ERR_UNAVAILABLE` if the package has delta patches, which can't be rebuilt.
+
+### extract
+
+`PckExtractResult` **extract**(package: `PckPackage`, target_dir: `String`, paths: `PackedStringArray` = PackedStringArray(), policy: `ExtractPolicy` = 0, skip_engine_files: `bool` = true)
+
+Writes the files of `package` into the folder `target_dir`, keeping their paths: `res://levels/a.tscn` becomes `target_dir/levels/a.tscn`. Missing folders are created. The pack does not need to be mounted. Returns a `PckExtractResult` that lists the written, skipped, renamed and not editable files, the dropped UIDs and the errors. `extract_progress` is emitted after each file.
+
+`paths` selects the files to extract; an empty array extracts all files. Each entry is a file path, a folder (every file below it, for example `"res://levels/"`) or a pattern with `*` and `?` (see `String.match`), with or without `res://`. The `.import` and `.uid` files of a selected file are selected with it.
+
+`policy` decides what happens to files that already exist in `target_dir`: they are skipped (`EXTRACT_SKIP`), overwritten (`EXTRACT_OVERWRITE`) or the file is written under a free name like `a_2.tscn` (`EXTRACT_RENAME`). `.import` and `.uid` files follow the file they belong to: `icon.png.import` is skipped, overwritten or renamed to `icon_2.png.import` together with `icon.png`.
+
+With `skip_engine_files`, files that can't be used as sources are left out: everything below `.godot/`, `.import` and `.uid` files whose source file is not extracted, removal entries, and `project.binary`, `.remap` files and delta patches, which are listed in `PckExtractResult.not_editable`. Exported packs contain imported and converted files instead of the sources, so for them extracting is a best-effort copy of the data; packs built from a `PckPackage` description with source files are extracted completely.
+
+**UIDs:** a UID from a `.uid` file, from the `uid="…"` attribute of a `.tscn` or `.tres` header, from an `.import` file or from a binary `.scn`/`.res` file is kept if no other file uses it, and is registered with `ResourceUID` at once, so `uid://` paths of the extracted files work before the next editor scan. A UID that already belongs to another file is dropped and listed in `PckExtractResult.dropped_uids`: the `.uid` file is not written, the attribute is removed from text resources and `.import` files (the editor assigns a new UID on the next scan), and binary resources get a new UID.
+
+**GDScript**
+```gdscript
+var package := PckPackageServer.open("user://downloads/mod.pck")
+var result := PckPackageServer.extract(package, "user://mods/my_mod", [], PckPackageServer.EXTRACT_OVERWRITE)
+if not result.is_ok():
+	push_error("\n".join(result.errors))
+print("%d files written" % result.written.size())
+```
+
+**C#**
+```csharp
+PckPackage package = PckPackageServer.Open("user://downloads/mod.pck");
+PckExtractResult result = PckPackageServer.Extract(package, "user://mods/my_mod", [], PckPackageServer.ExtractPolicy.Overwrite);
+if (!result.IsOk())
+{
+    GD.PushError(string.Join("\n", result.Errors));
+}
+GD.Print($"{result.Written.Length} files written");
+```
+
+**C++ (GDExtension)**
+```cpp
+PckPackageServer *server = PckPackageServer::get_singleton();
+Ref<PckPackage> package = server->open("user://downloads/mod.pck");
+Ref<PckExtractResult> result = server->extract(package, "user://mods/my_mod", PackedStringArray(), PckPackageServer::EXTRACT_OVERWRITE);
+UtilityFunctions::print(result->get_written().size(), " files written");
+```
+
+**Platforms:** works on every platform. `res://` is writable only in the editor; exported games, Android and iOS extract into `user://`. On the Web, files in `user://` are persisted to IndexedDB asynchronously; one file at a time is held in memory.
 
 ### get_mounted
 
@@ -146,6 +207,8 @@ Returns `true` if the pack `path` is mounted.
 Mounts the `.pck` or `.zip` file `path` into `res://` and emits `pack_mounted`. If `replace_files` is `true`, files of this pack replace files with the same path from earlier packs. `offset` is the position of the pack inside the file (only for `.pck` files). This is the same as `ProjectSettings.load_resource_pack`, which calls this method.
 
 Returns `ERR_FILE_NOT_FOUND` if the file does not exist and `ERR_FILE_UNRECOGNIZED` if it is not a pack this engine can mount (for example a pack of a newer engine version). These errors are not printed, so that games can probe for optional packs.
+
+Returns `ERR_CYCLIC_LINK` and prints an error if `replace_files` is `true` and `path` is a `res://` path that the pack itself contains: the pack would replace itself, and every later open of the pack would read from it again.
 
 **Note:** Encrypted packs are mounted with the script encryption key compiled into the engine.
 

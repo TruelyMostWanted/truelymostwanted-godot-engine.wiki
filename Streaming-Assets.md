@@ -2,16 +2,17 @@
 
 Every typed file below `res://` goes into the main pack, and imported files are shipped in their converted form. Some data should not go that way: videos that a player must seek in, raw audio or textures that are loaded with `Image.load_from_file()`, files that a native library opens by OS path, or data that modders should be able to replace.
 
-The **streaming assets folder** (default `res://streaming_assets`) is shipped unchanged instead: copied next to the executable on Windows and Linux (`raw` mode), embedded into the main pack on Android, Web and other platforms (`embed` fallback), or left out (`none`). The built-in export plugin `StreamingAssetsExportPlugin` does this when the feature is enabled. At runtime the files are read through the `streaming://` prefix (#88).
+The **streaming assets folder** (default `res://streaming_assets`) is shipped unchanged instead: copied next to the executable on Windows and Linux (`raw` mode), embedded into the main pack on Android, Web and other platforms (`embed` fallback), or left out (`none`). The built-in export plugin `StreamingAssetsExportPlugin` does this when the feature is enabled. At runtime `StreamingAssetsServer` finds the files and serves them through the `streaming://` prefix, on every platform with the same path.
 
 <!-- toc -->
 **Contents**
 
 1\. [Quick start](#quick-start)<br>
-2\. [What the export does per platform](#what-the-export-does-per-platform)<br>
-3\. [Which files are shipped](#which-files-are-shipped)<br>
-4\. [Checking a project before the export](#checking-a-project-before-the-export)<br>
-5\. [Platforms and limitations](#platforms-and-limitations)
+2\. [Reading the files at runtime](#reading-the-files-at-runtime)<br>
+3\. [What the export does per platform](#what-the-export-does-per-platform)<br>
+4\. [Which files are shipped](#which-files-are-shipped)<br>
+5\. [Checking a project before the export](#checking-a-project-before-the-export)<br>
+6\. [Platforms and limitations](#platforms-and-limitations)
 <!-- /toc -->
 
 ## Quick start
@@ -22,11 +23,14 @@ The settings live under **Project Settings > Filesystem > Streaming Assets** (re
 |---|---|---|
 | `filesystem/streaming_assets/enabled` | `false` | the plugin does nothing while `false` |
 | `filesystem/streaming_assets/source_folder` | `"res://streaming_assets"` | the folder that is skipped and shipped |
-| `filesystem/streaming_assets/mode` | `raw` | `pack` is not available yet and falls back to `raw` |
+| `filesystem/streaming_assets/mode` | `Raw` (`0`) | `Pack` (`1`) is not available yet in the export and falls back to `Raw` |
 | `filesystem/streaming_assets/target_folder` | `"{exe_name}_Data/StreamingAssets"` | relative to the folder of the executable (or of the `.pck`) |
-| `filesystem/streaming_assets/fallback` | `embed` | `embed` or `none` on platforms without an external folder |
+| `filesystem/streaming_assets/pack_file` | `"{exe_name}.streaming.pck"` | `Pack` mode: the second pack next to the main pack (#91) |
+| `filesystem/streaming_assets/fallback` | `Embed` (`0`) | `Embed` or `None` (`1`) on platforms without an external folder |
 
-`{exe_name}` is the base name of the export file: `MyGame` for `MyGame.exe`, `MyGame.x86_64` or `MyGame.pck`.
+`mode` and `fallback` are enums in the Inspector; their values match `StreamingAssetsServer.Mode` and `StreamingAssetsServer.Fallback`. All settings need a restart.
+
+`{exe_name}` is the base name of the export file: `MyGame` for `MyGame.exe`, `MyGame.x86_64` or `MyGame.pck`. `{app_name}` (`application/config/name`) and `{version}` (`application/config/version`) work too. The export and the runtime expand them with the same method, `StreamingAssetsServer.expand_template()`.
 
 **GDScript** (an editor tool script, for example in a project setup step)
 ```gdscript
@@ -35,7 +39,7 @@ extends EditorScript
 
 func _run() -> void:
 	ProjectSettings.set_setting("filesystem/streaming_assets/enabled", true)
-	ProjectSettings.set_setting("filesystem/streaming_assets/fallback.web", "none")
+	ProjectSettings.set_setting("filesystem/streaming_assets/fallback.web", StreamingAssetsServer.FALLBACK_NONE)
 	ProjectSettings.save()
 ```
 
@@ -48,7 +52,7 @@ public partial class EnableStreamingAssets : EditorScript
     public override void _Run()
     {
         ProjectSettings.SetSetting("filesystem/streaming_assets/enabled", true);
-        ProjectSettings.SetSetting("filesystem/streaming_assets/fallback.web", "none");
+        ProjectSettings.SetSetting("filesystem/streaming_assets/fallback.web", (int)StreamingAssetsServer.Fallback.None);
         ProjectSettings.Save();
     }
 }
@@ -58,13 +62,14 @@ public partial class EnableStreamingAssets : EditorScript
 **C++ (GDExtension)**
 ```cpp
 #include <godot_cpp/classes/project_settings.hpp>
+#include <godot_cpp/classes/streaming_assets_server.hpp>
 
 using namespace godot;
 
 void enable_streaming_assets() {
 	ProjectSettings *settings = ProjectSettings::get_singleton();
 	settings->set_setting("filesystem/streaming_assets/enabled", true);
-	settings->set_setting("filesystem/streaming_assets/fallback.web", "none");
+	settings->set_setting("filesystem/streaming_assets/fallback.web", StreamingAssetsServer::FALLBACK_NONE);
 	settings->save();
 }
 ```
@@ -76,6 +81,79 @@ godot --headless --path . --export-release "Windows Desktop" build/MyGame.exe
 ```
 
 The export log has a **Streaming Assets** entry with the number of files, their size and the placement.
+
+## Reading the files at runtime
+
+`streaming://` is an engine prefix of `PathPrefixServer`: locked, read-only (except for the source folder in the editor) and resolved once at startup by `StreamingAssetsServer`. Read the files with `FileAccess`, `DirAccess` and the runtime loaders (`Image.load_from_file()`, `AudioStreamOggVorbis.load_from_file()` and others).
+
+| Run | `StreamingAssetsServer.get_location()` | `streaming://` points to | `get_os_path()` |
+|---|---|---|---|
+| Editor, game run from the editor | `LOCATION_SOURCE_FOLDER` | `res://streaming_assets` | the project folder |
+| Windows, Linux export (`Raw`) | `LOCATION_EXTERNAL_FOLDER` | `<exe dir>/MyGame_Data/StreamingAssets` | that folder |
+| macOS, iOS export (`Raw`, after #90) | `LOCATION_BUNDLE` | `<bundle resources>/MyGame_Data/StreamingAssets` | that folder |
+| `Pack` mode (after #91) | `LOCATION_PACK` | `res://streaming_assets` in the mounted pack | `""` |
+| Android, Web, missing folder (`Embed`) | `LOCATION_EMBEDDED` | `res://streaming_assets` in the main pack | `""` |
+| Disabled, or `None` without a folder | `LOCATION_NONE` | not available | `""` |
+
+**GDScript**
+```gdscript
+func _ready() -> void:
+	var file := FileAccess.open("streaming://config/levels.json", FileAccess.READ)
+	if file:
+		print(JSON.parse_string(file.get_as_text()))
+
+	# Native libraries need an OS path. It is empty inside a pack (Android, Web).
+	var video := StreamingAssetsServer.get_os_path("streaming://video/intro.ogv")
+	if video.is_empty():
+		print("Read through FileAccess instead")
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    using var file = FileAccess.Open("streaming://config/levels.json", FileAccess.ModeFlags.Read);
+    if (file != null)
+    {
+        GD.Print(Json.ParseString(file.GetAsText()));
+    }
+
+    // Native libraries need an OS path. It is empty inside a pack (Android, Web).
+    string video = StreamingAssetsServer.GetOsPath("streaming://video/intro.ogv");
+    if (string.IsNullOrEmpty(video))
+    {
+        GD.Print("Read through FileAccess instead");
+    }
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/file_access.hpp>
+#include <godot_cpp/classes/streaming_assets_server.hpp>
+#include <godot_cpp/variant/utility_functions.hpp>
+
+using namespace godot;
+
+void read_streaming_assets() {
+	Ref<FileAccess> file = FileAccess::open("streaming://config/levels.json", FileAccess::READ);
+	if (file.is_valid()) {
+		UtilityFunctions::print(file->get_as_text());
+	}
+	String video = StreamingAssetsServer::get_singleton()->get_os_path("streaming://video/intro.ogv");
+	if (video.is_empty()) {
+		UtilityFunctions::print("Read through FileAccess instead");
+	}
+}
+```
+
+To test the layout of a desktop export without exporting, start a debug build or the editor binary with `--streaming-assets-path=<folder>`: `streaming://` then points to that folder (`LOCATION_EXTERNAL_FOLDER`). Only the `=` form is accepted. Release templates ignore it.
+
+```
+godot --path . --streaming-assets-path=C:/Games/MyGame/MyGame_Data/StreamingAssets
+```
+
+In `Pack` mode, `StreamingAssetsServer` mounts `<main pack dir>/MyGame.streaming.pck` at startup, before autoloads and the main scene load. The files keep their `res://` paths and UIDs. A missing pack is an error only with the `None` fallback.
 
 ## What the export does per platform
 
@@ -163,11 +241,10 @@ void print_streaming_assets() {
 
 - Embedding holds the bytes of the whole folder in memory once during the export. Large folders belong into `raw` on desktop or into `pack` (#91).
 - The UID cache of the export still lists UIDs of files in the folder, even though their imported versions are not shipped. Loading such a `uid://` fails like any missing file.
-- Only `{exe_name}` is expanded. Other placeholders make the target folder invalid, and the folder is then exported like any other folder (with an error in the export log).
+- `{exe_name}`, `{app_name}` and `{version}` are expanded. Other placeholders make the target folder invalid, and the folder is then exported like any other folder (with an error in the export log).
 - macOS and iOS app bundles: the folder belongs into the bundle resources, which needs a new export hook (#90). Until then, these platforms use the fallback.
 - The `pack` mode (a second `.pck` built from the folder, #91). Until then, `mode = pack` exports in `raw` mode and shows a warning.
-- Reading the files at runtime (`streaming://`, #88).
 - Integrity checks of the external folder (a later idea with `FilesManifest`).
 
-Class: [StreamingAssetsExportPlugin](Class-StreamingAssetsExportPlugin).
-Issue: #89
+Classes: [StreamingAssetsServer](Class-StreamingAssetsServer), [StreamingAssetsExportPlugin](Class-StreamingAssetsExportPlugin).
+Issues: #88, #89

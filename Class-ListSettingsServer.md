@@ -34,7 +34,7 @@ A [ListSettingsServer](Class-ListSettingsServer) is a [SettingsServer](Class-Set
 
 Every change of the list or of an entry emits `SettingsServer.value_changed` for the list property and, in `SettingsServer.APPLY_MODE_IMMEDIATE`, applies the settings. The list property is the name that `SettingsServer.get_dirty_values()` and `SettingsServer.applied` report.
 
-A list domain can be stored as CSV (`ProjectSettings.settings/storage/format` `"csv"`) if its settings resource has exactly one typed array of resources with simple properties (see `ResourceTextSerializer.can_save_as_csv()`). The file then has one row per entry. If the domain does not fit, INI is used and a warning is printed once.
+A list domain can be stored as CSV (`ProjectSettings.settings/storage/format` `"csv"`) if its settings resource has exactly one typed array of resources with simple properties (see `ResourceTextSerializer.can_serialize(resource, ResourceTextSerializer.FORMAT_CSV)`). The file then has one row per entry. If the domain does not fit, INI is used and a warning is printed once.
 
 **GDScript**
 ```gdscript

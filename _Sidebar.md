@@ -34,6 +34,7 @@
 
 **Audio**
 - [Audio Mixer](Audio-Mixer)
+- [Audio Commands](Audio-Commands)
 - [Text to Speech](Text-to-Speech)
 
 **Networking**
@@ -49,6 +50,8 @@
 - [AudioBusListSettings](Class-AudioBusListSettings)
 - [AudioBusSettings](Class-AudioBusSettings)
 - [AudioBusSettingsServer](Class-AudioBusSettingsServer)
+- [AudioCommand](Class-AudioCommand)
+- [AudioCommandList](Class-AudioCommandList)
 - [AudioMixerChannel](Class-AudioMixerChannel)
 - [AudioMixerLayout](Class-AudioMixerLayout)
 - [AudioMixerServer](Class-AudioMixerServer)
@@ -74,6 +77,7 @@
 - [PathInfo](Class-PathInfo)
 - [PathPrefix](Class-PathPrefix)
 - [PathPrefixServer](Class-PathPrefixServer)
+- [PckExtractResult](Class-PckExtractResult)
 - [PckPackage](Class-PckPackage)
 - [PckPackageServer](Class-PckPackageServer)
 - [PerformanceRecorder](Class-PerformanceRecorder)
@@ -87,9 +91,11 @@
 - [ResourceSaveResult](Class-ResourceSaveResult)
 - [ResourceTextSerializer](Class-ResourceTextSerializer)
 - [SeedServer](Class-SeedServer)
+- [SerializerOptions](Class-SerializerOptions)
 - [SettingsServer](Class-SettingsServer)
 - [SettingsServerManager](Class-SettingsServerManager)
 - [StreamingAssetsExportPlugin](Class-StreamingAssetsExportPlugin)
+- [StreamingAssetsServer](Class-StreamingAssetsServer)
 - [TextureAtlas](Class-TextureAtlas)
 - [TOML](Class-TOML)
 - [TtsPersona](Class-TtsPersona)

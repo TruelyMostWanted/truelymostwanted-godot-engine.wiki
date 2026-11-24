@@ -1,6 +1,6 @@
 # PCK packages
 
-`PckPackageServer` is the one place for `.pck` files. `PckPackage` is a `Resource`: a `.pck` also loads with `load()` and builds with `ResourceSaver.save()`, and a pack description can be saved as `.tres`. It opens a pack and lists its files without mounting it, reads and verifies single files, edits the file list in memory (`PckPackage`), builds a new pack, mounts and unmounts packs, and tells which pack provides a `res://` file. Mods, DLC, patches and level editors need exactly this. `ProjectSettings.load_resource_pack()` still works and now calls `PckPackageServer.mount()`; `build()` uses `PCKPacker`.
+`PckPackageServer` is the one place for `.pck` files. `PckPackage` is a `Resource`: a `.pck` also loads with `load()` and builds with `ResourceSaver.save()`, and a pack description can be saved as `.tres`. It opens a pack and lists its files without mounting it, reads and verifies single files, edits the file list in memory (`PckPackage`), builds a new pack, extracts a pack into a folder, mounts and unmounts packs, and tells which pack provides a `res://` file. Mods, DLC, patches and level editors need exactly this. `ProjectSettings.load_resource_pack()` still works and now calls `PckPackageServer.mount()`; `build()` uses `PCKPacker`.
 
 <!-- toc -->
 **Contents**
@@ -8,10 +8,13 @@
 1\. [Quick start](#quick-start)<br>
 2\. [Editing and building](#editing-and-building)<br>
 3\. [Packs as resources](#packs-as-resources)<br>
-4\. [Mounting](#mounting)<br>
-5\. [Encrypted packs](#encrypted-packs)<br>
-6\. [Platforms](#platforms)<br>
-7\. [Limitations](#limitations)
+4\. [Extract a pack](#extract-a-pack)<br>
+&emsp;4.1\. [In the editor](#in-the-editor)<br>
+&emsp;4.2\. [Mounting a pack that contains itself](#mounting-a-pack-that-contains-itself)<br>
+5\. [Mounting](#mounting)<br>
+6\. [Encrypted packs](#encrypted-packs)<br>
+7\. [Platforms](#platforms)<br>
+8\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## Quick start
@@ -206,6 +209,94 @@ Error err = ResourceSaver::get_singleton()->save(desc, "user://dlc.pck");
 - In the editor, `.pck` files get the type `PckPackage` and a `.uid` file, and are exported as they are (no import).
 - `load()` of a `.pck` never mounts it. Use `PckPackageServer.mount()` for that.
 
+## Extract a pack
+
+`PckPackageServer.extract(package, target_dir, paths = [], policy = EXTRACT_SKIP, skip_engine_files = true)` writes the files of a pack into a folder and keeps their paths: `res://levels/a.tscn` becomes `<target_dir>/levels/a.tscn`. The pack does not need to be mounted. Games use it to unpack a mod into `user://`; the editor's "Extract Pack…" dialog calls it to unpack into the project.
+
+It returns a `PckExtractResult` (not a Dictionary):
+
+| Property | Content |
+|---|---|
+| `written` | Target paths of the written files, in pack order (`written.size()` is the count). |
+| `skipped` | Pack paths (`res://…`) that were not written. |
+| `renamed` | Pack path → target path for files written under a new name. |
+| `not_editable` | Converted or remapped files, `project.binary`, delta patches. |
+| `dropped_uids` | UIDs that already belonged to other files. |
+| `errors`, `error`, `is_ok()` | Messages, the first error code, `error == OK`. |
+
+**Filter (`paths`):** empty means all files. An entry is a file, a folder (`"res://levels/"`) or a pattern with `*` and `?` (`"*.json"`), with or without `res://`. The `.import` and `.uid` files of a selected file are selected with it.
+
+**Conflict policy:**
+
+| `ExtractPolicy` | Existing file in the target folder |
+|---|---|
+| `EXTRACT_SKIP` (default) | stays, the pack file is listed in `skipped` |
+| `EXTRACT_OVERWRITE` | is overwritten |
+| `EXTRACT_RENAME` | stays; the pack file is written as `name_2.ext`, `name_3.ext`, … and listed in `renamed` |
+
+`.import` and `.uid` files follow the file they belong to: if `icon.png` is renamed to `icon_2.png`, its import file becomes `icon_2.png.import`.
+
+**Engine files (`skip_engine_files`, default `true`):** exported packs contain imported and converted files, not the sources. So `extract()` leaves out everything below `.godot/`, `.import`/`.uid` files whose source is not extracted, and removal entries; `.remap` files (listed under the original path, for example `res://level.tscn`), `project.binary` and delta patches go to `not_editable`. Packs built from a `PckPackage` description with source files extract completely; for exported packs it is a best-effort copy.
+
+**UIDs:** a UID from a `.uid` file, a `.tscn`/`.tres` header, an `.import` file or a binary `.scn`/`.res` is kept if no other file uses it, and is registered with `ResourceUID` at once, so `uid://` paths of the extracted files work before the next editor scan. A UID that already belongs to another file is dropped and listed in `dropped_uids`: the `.uid` file is not written, the `uid="…"` attribute is removed from text resources and `.import` files (the editor assigns a new UID on the next scan), and binary resources get a new UID.
+
+**Progress:** `extract_progress(path, done, total)` is emitted after each selected file, on the main thread (deferred when `extract()` runs on another thread).
+
+**GDScript**
+```gdscript
+var package := PckPackageServer.open("user://downloads/mod.pck")
+PckPackageServer.extract_progress.connect(func(path: String, done: int, total: int):
+	print("%d/%d %s" % [done, total, path]))
+var result := PckPackageServer.extract(package, "user://mods/my_mod", ["res://levels/", "*.json"], PckPackageServer.EXTRACT_RENAME)
+print("%d files written" % result.written.size())
+for path in result.renamed:
+	print(path, " -> ", result.renamed[path])
+if not result.is_ok():
+	push_error("\n".join(result.errors))
+```
+
+**C#**
+```csharp
+PckPackage package = PckPackageServer.Open("user://downloads/mod.pck");
+PckPackageServer.ExtractProgress += (path, done, total) => GD.Print($"{done}/{total} {path}");
+PckExtractResult result = PckPackageServer.Extract(package, "user://mods/my_mod", ["res://levels/", "*.json"], PckPackageServer.ExtractPolicy.Rename);
+GD.Print($"{result.Written.Length} files written");
+foreach (var (path, target) in result.Renamed)
+{
+    GD.Print(path, " -> ", target);
+}
+if (!result.IsOk())
+{
+    GD.PushError(string.Join("\n", result.Errors));
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+PckPackageServer *server = PckPackageServer::get_singleton();
+Ref<PckPackage> package = server->open("user://downloads/mod.pck");
+PackedStringArray paths;
+paths.push_back("res://levels/");
+Ref<PckExtractResult> result = server->extract(package, "user://mods/my_mod", paths, PckPackageServer::EXTRACT_RENAME);
+UtilityFunctions::print(result->get_written().size(), " files written");
+if (!result->is_ok()) {
+	UtilityFunctions::push_error(String("\n").join(result->get_errors()));
+}
+```
+
+### In the editor
+
+- **FileSystem dock:** right-click a single `.pck` file → **Extract Pack…**.
+- **Inspector:** a `.pck` opened in the Inspector shows an **Extract…** button.
+
+The dialog lists the files of the pack with checkboxes, their size and a status (New, Exists, Engine file, Not editable). Below are the target folder (default `res://`, the original paths), the policy for existing files (Skip, Overwrite, Rename) and **Skip Engine Files**. A preview line counts the selected files, the conflicts and the not editable files. For an encrypted pack, enter the key and press **Open**, or press **Use Key from Export Preset** (it takes the script encryption key of the first export preset that has one, also from `GODOT_SCRIPT_ENCRYPTION_KEY`). The key is never stored in the project.
+
+**Extract** shows a progress bar, rescans the FileSystem dock when the target is in `res://`, and lists the result: written, renamed and skipped files, not editable files, dropped UIDs and errors.
+
+### Mounting a pack that contains itself
+
+`mount(path, replace_files = true)` returns `ERR_CYCLIC_LINK` (and prints an error) if `path` is a `res://` path that the pack itself contains, for example `res://dlc.pck` inside `dlc.pck`: the pack would replace itself, and every open would read from it again. Mount such a pack with `replace_files = false`, or remove its own path from it.
+
 ## Mounting
 
 Signals: `pack_mounted(path)`, `pack_unmounted(path)` (`PckPackageServer.pack_mounted.connect(...)`; C#: `PckPackageServer.PackMounted += ...`).
@@ -247,21 +338,23 @@ Ref<PckPackage> package = PckPackageServer::get_singleton()->open("user://secret
 
 ## Platforms
 
-| Platform | Open / read / verify | Build | Mount / unmount |
-|---|---|---|---|
-| Windows, Linux, macOS | ✔ | ✔ any writable path | ✔ |
-| Android, iOS | ✔ | ✔ `user://` only | ✔; APK files outside packs: `get_pack_of()` = "" |
-| Web | ✔ packs in the main PCK or `user://` | ✔ `user://` only (IndexedDB, persisted asynchronously) | ✔ |
+| Platform | Open / read / verify | Build | Extract | Mount / unmount |
+|---|---|---|---|---|
+| Windows, Linux, macOS | ✔ | ✔ any writable path | ✔ any writable folder (`res://` only in the editor) | ✔ |
+| Android, iOS | ✔ | ✔ `user://` only | ✔ `user://` only | ✔; APK files outside packs: `get_pack_of()` = "" |
+| Web | ✔ packs in the main PCK or `user://` | ✔ `user://` only (IndexedDB, persisted asynchronously) | ✔ `user://` only (persisted asynchronously, one file at a time in memory) | ✔ |
+| Editor | ✔ | ✔ | ✔ "Extract Pack…" dialog | ✔ |
 
 ## Limitations
 
 - `unmount()` must be called on the main thread, and not while a threaded load reads from the pack. Its cost grows with the files in the remaining packs (only file lists are read).
 - `mount()` uses the compiled-in key for encrypted packs.
-- `read_file()` and `build()` hold one file at a time in memory.
+- `read_file()`, `build()` and `extract()` hold one file at a time in memory.
 - Breaking change in #83: `PckPackage.path` is now `pack_path` (`PackPath`), because `Resource` has `get_path()`.
 - `ResourceSaver.save()` of a `.pck` into `res://` works only in the editor.
 - Sparse bundles (`res://assets.sparsepck`) open and list, but their files can't be read or verified.
-- No pack metadata, versions or dependencies; no editor UI.
+- `extract()` does not decompile: imported (`.godot/imported/`) and converted (`.remap`) files of exported packs are not turned back into sources.
+- No pack metadata, versions or dependencies.
 
-Classes: [PckPackageServer](Class-PckPackageServer), [PckPackage](Class-PckPackage). Path prefixes: [Path-Prefixes](Path-Prefixes).
-Issues: #10, #83
+Classes: [PckPackageServer](Class-PckPackageServer), [PckPackage](Class-PckPackage), [PckExtractResult](Class-PckExtractResult). Path prefixes: [Path-Prefixes](Path-Prefixes).
+Issues: #10, #83, #84

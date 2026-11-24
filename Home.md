@@ -22,7 +22,7 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 
 | Feature | Guide | Classes | Status |
 |---|---|---|---|
-| Save and load any Resource as JSON, INI, CSV or XML; one `serialize()` call for every format | [Text Serialization](Text-Serialization) | [`ResourceTextSerializer`](Class-ResourceTextSerializer), [`XMLWriter`](Class-XMLWriter) | done |
+| Save and load any Resource as JSON, INI, CSV or XML; one `serialize()` call for every format | [Text Serialization](Text-Serialization) | [`ResourceTextSerializer`](Class-ResourceTextSerializer), [`SerializerOptions`](Class-SerializerOptions), [`XMLWriter`](Class-XMLWriter) | done |
 | TOML files and documents | [TOML](TOML) | [`TOML`](Class-TOML) | done |
 
 ## Resource loading and saving
@@ -54,8 +54,8 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 
 | Feature | Guide | Classes | Status |
 |---|---|---|---|
-| PCK packages: read, edit, build, mount and unmount; packs as resources and `.tres` descriptions | [PCK Packages](PCK-Packages) | [`PckPackageServer`](Class-PckPackageServer), [`PckPackage`](Class-PckPackage) | done (exported-build check open) |
-| Ship streaming assets with an export: raw next to the executable, embedded fallback | [Streaming Assets](Streaming-Assets) | [`StreamingAssetsExportPlugin`](Class-StreamingAssetsExportPlugin) | done |
+| PCK packages: read, edit, build, extract, mount and unmount; packs as resources and `.tres` descriptions | [PCK Packages](PCK-Packages) | [`PckPackageServer`](Class-PckPackageServer), [`PckPackage`](Class-PckPackage), [`PckExtractResult`](Class-PckExtractResult) | done (exported-build check open) |
+| Ship streaming assets with an export and read them at runtime with `streaming://` | [Streaming Assets](Streaming-Assets) | [`StreamingAssetsServer`](Class-StreamingAssetsServer), [`StreamingAssetsExportPlugin`](Class-StreamingAssetsExportPlugin) | done |
 
 ## Settings
 
@@ -72,6 +72,7 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 | Feature | Guide | Classes | Status |
 |---|---|---|---|
 | Audio mixer: global channels with queues and fades | [Audio Mixer](Audio-Mixer) | [`AudioMixerServer`](Class-AudioMixerServer), [`AudioMixerChannel`](Class-AudioMixerChannel), [`AudioMixerLayout`](Class-AudioMixerLayout) | done |
+| Audio commands: data-driven control of the audio mixer (soundboards, ambience groups, CSV) | [Audio Commands](Audio-Commands) | [`AudioCommand`](Class-AudioCommand), [`AudioCommandList`](Class-AudioCommandList), [`AudioMixerServer`](Class-AudioMixerServer) | done |
 | Text to speech with personas | [Text to Speech](Text-to-Speech) | [`TtsServer`](Class-TtsServer), [`TtsPersona`](Class-TtsPersona) | done (manual speech test open) |
 
 ## Networking

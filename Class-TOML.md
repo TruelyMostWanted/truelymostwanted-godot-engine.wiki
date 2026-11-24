@@ -26,7 +26,7 @@ Reads and writes TOML, and any `Resource` as a TOML file. Part of the module `mo
 
 `TOML` reads and writes [TOML 1.0](https://toml.io/en/v1.0.0) documents. A document is read into a `Dictionary` whose keys keep the order of the file; tables become nested `Dictionary`s, arrays and arrays of tables become `Array`s.
 
-The module also registers a loader and a saver for the extension `.toml`, so any `Resource` can be saved and loaded as TOML with `ResourceSaver.save()` and `ResourceLoader.load()`. It uses the same property mapping as the JSON format of [ResourceTextSerializer](Class-ResourceTextSerializer): the root table has the keys `"$type"` and `"$format_version"`, followed by one key per stored property. Nested resources are sub-tables (`[main]`), arrays of resources are arrays of tables (`[[entries]]`). The module also registers the format `"toml"` with `ResourceTextSerializer`, so `ResourceTextSerializer.serialize(resource, &"toml")` and `deserialize(text, &"toml")` work like the built-in formats.
+The module also registers a loader and a saver for the extension `.toml`, so any `Resource` can be saved and loaded as TOML with `ResourceSaver.save()` and `ResourceLoader.load()`. It uses the same property mapping as the JSON format of [ResourceTextSerializer](Class-ResourceTextSerializer): the root table has the keys `"$type"` and `"$format_version"`, followed by one key per stored property. Nested resources are sub-tables (`[main]`), arrays of resources are arrays of tables (`[[entries]]`). The module also implements `ResourceTextSerializer.FORMAT_TOML`, so `ResourceTextSerializer.serialize(resource, ResourceTextSerializer.FORMAT_TOML)` and `ResourceTextSerializer.deserialize` work with TOML like with the built-in formats.
 
 In C# the class is called `Toml`.
 
@@ -80,23 +80,38 @@ if (toml->parse("[window]\nwidth = 1280\n") == OK) {
 
 | Return | Signature |
 |---|---|
-| `Resource` | [deserialize](#deserialize)(text: `String`, type_hint: `String` = `""`) static |
+| `Resource` | [deserialize](#deserialize)(text: `String`, type_hint: `StringName` = `&""`, options: `SerializerOptions` = `null`) static |
 | `Dictionary` | [get_data](#get_data)() const |
 | `int` | [get_error_column](#get_error_column)() const |
 | `int` | [get_error_line](#get_error_line)() const |
 | `String` | [get_error_message](#get_error_message)() const |
 | `Error` | [parse](#parse)(text: `String`) |
 | `Dictionary` | [parse_string](#parse_string)(text: `String`) static |
-| `String` | [serialize](#serialize)(resource: `Resource`, options: `Dictionary` = `{}`) static |
+| `String` | [serialize](#serialize)(resource: `Resource`, options: `SerializerOptions` = `null`) static |
 | `String` | [stringify](#stringify)(data: `Dictionary`) static |
 
 ## Method Descriptions
 
 ### deserialize
 
-`Resource` **deserialize**(text: `String`, type_hint: `String` = `""`) static
+`Resource` **deserialize**(text: `String`, type_hint: `StringName` = `&""`, options: `SerializerOptions` = `null`) static
 
-Creates a resource from TOML `text`. The class comes from the key `"$type"` of the root table, or from `type_hint`. Missing keys keep the default value of the class; unknown keys are skipped with a warning. Returns `null` and prints an error if the text can't be read.
+Creates a resource from TOML `text`. The class comes from the key `"$type"` of the root table, or from `type_hint`. Missing keys keep the default value of the class; unknown keys are skipped with a warning. Returns `null` and prints an error if the text can't be read. `options` is accepted for symmetry with `ResourceTextSerializer.deserialize`; reading TOML has no options yet. The same as `ResourceTextSerializer.deserialize(text, ResourceTextSerializer.FORMAT_TOML, type_hint, options)`.
+
+**GDScript**
+```gdscript
+var settings = TOML.deserialize(text, &"AudioBusSettings") as AudioBusSettings
+```
+
+**C#**
+```csharp
+var settings = (AudioBusSettings)Toml.Deserialize(text, "AudioBusSettings");
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<AudioBusSettings> settings = TOML::deserialize(text, "AudioBusSettings");
+```
 
 ### get_data
 
@@ -136,9 +151,32 @@ Reads the TOML document `text` and returns it as a `Dictionary`. Returns an empt
 
 ### serialize
 
-`String` **serialize**(resource: `Resource`, options: `Dictionary` = `{}`) static
+`String` **serialize**(resource: `Resource`, options: `SerializerOptions` = `null`) static
 
-Returns `resource` as TOML text, with the same property mapping as the JSON format of [ResourceTextSerializer](Class-ResourceTextSerializer). The option `"enums_as_names"` (`bool`) writes enum properties as names or as numbers; the default comes from `ProjectSettings.filesystem/resources/text_formats/enums_as_names`. Returns an empty string and prints an error if the resource can't be written, for example if it contains itself. The same as `ResourceTextSerializer.serialize(resource, &"toml", options)`.
+Returns `resource` as TOML text, with the same property mapping as the JSON format of [ResourceTextSerializer](Class-ResourceTextSerializer). Of `options`, `SerializerOptions.enums_as_names`, `SerializerOptions.defaults`, `SerializerOptions.include_type_marker`, `SerializerOptions.sort_keys` and `SerializerOptions.full_precision_floats` apply; TOML ignores `SerializerOptions.indent`. `null` uses the project settings under `filesystem/resources/text_formats/`. Returns an empty string and prints an error if the resource can't be written, for example if it contains itself. The same as `ResourceTextSerializer.serialize(resource, ResourceTextSerializer.FORMAT_TOML, options)`. See [SerializerOptions](Class-SerializerOptions).
+
+**GDScript**
+```gdscript
+var options = SerializerOptions.new()
+options.enums_as_names = false
+options.sort_keys = true
+var text = TOML.serialize(settings, options)
+```
+
+**C#**
+```csharp
+var options = new SerializerOptions { EnumsAsNames = false, SortKeys = true };
+string text = Toml.Serialize(settings, options);
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<SerializerOptions> options;
+options.instantiate();
+options->set_enums_as_names(false);
+options->set_sort_keys(true);
+String text = TOML::serialize(settings, options);
+```
 
 ### stringify
 

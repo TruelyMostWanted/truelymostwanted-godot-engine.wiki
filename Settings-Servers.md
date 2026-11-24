@@ -367,7 +367,7 @@ Startup runs only in games (not in the editor or project manager) and only if `s
 
 One file per domain in `settings/storage/folder` (`user://settings`): `<domain>.<format>`, format from `settings/storage/format`: `ini` (default, players can edit), `json` (tools), `csv` (only `ListSettingsServer` domains whose list fits CSV; others use INI with a one-time warning). `SettingsServer.file_path` overrides the path (the extension picks the format).
 
-With `settings/storage/only_changed_values` (default `true`), INI and JSON contain only values that differ from the defaults (`ResourceTextSerializer` option `defaults`, see [Text-Serialization](Text-Serialization)), so a changed default reaches players who never changed it. Example `user://settings/game.ini` (simplified):
+With `settings/storage/only_changed_values` (default `true`), INI and JSON contain only values that differ from the defaults (`SerializerOptions.defaults`, see [Text-Serialization](Text-Serialization)), so a changed default reaches players who never changed it. Example `user://settings/game.ini` (simplified):
 
 ```ini
 [root]
@@ -444,7 +444,7 @@ game->clear_session_override("difficulty");
 
 ### List domains
 
-A domain whose settings are a list of entries (audio buses, key bindings, voices) derives from `ListSettingsServer`. The settings resource has one typed `Array` property (the first `Array` property, or `_get_list_property()`); entries are found by index or by the property named by `_get_entry_key()`. Change entries through the server, because that emits `value_changed` and applies in the immediate mode; a change made directly to an entry resource is not noticed. With `settings/storage/format = csv`, a list that fits CSV (simple properties only, `ResourceTextSerializer.can_save_as_csv()`) is stored as `<domain>.csv`, one row per entry; the other values keep their defaults.
+A domain whose settings are a list of entries (audio buses, key bindings, voices) derives from `ListSettingsServer`. The settings resource has one typed `Array` property (the first `Array` property, or `_get_list_property()`); entries are found by index or by the property named by `_get_entry_key()`. Change entries through the server, because that emits `value_changed` and applies in the immediate mode; a change made directly to an entry resource is not noticed. With `settings/storage/format = csv`, a list that fits CSV (simple properties only, `ResourceTextSerializer.can_serialize(resource, ResourceTextSerializer.FORMAT_CSV)`) is stored as `<domain>.csv`, one row per entry; the other values keep their defaults.
 
 **GDScript**
 ```gdscript
