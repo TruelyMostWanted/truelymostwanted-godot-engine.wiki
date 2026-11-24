@@ -1,113 +1,276 @@
-# Camera 3D settings
+# Camera 3D Settings
 
-A field of view slider is a must for first-person games, and players who get motion sick want less camera shake and head bob. `Camera3DSettingsServer` is a ready-made [settings server](Settings-Servers) for the player camera: field of view, the axis it is measured on, the clip planes, and the intensity of camera shake, head bob and motion blur.
+The player's field of view, clip planes and the strength of camera shake, head bob and motion blur, stored in `user://` and applied to your player cameras by the `Camera3DSettingsServer` ([settings server](Settings-Servers)).
 
 <!-- toc -->
 **Contents**
 
-1\. [How it works](#how-it-works)<br>
-2\. [Let the player change the field of view](#let-the-player-change-the-field-of-view)<br>
-3\. [Scale camera shake by the player's choice](#scale-camera-shake-by-the-players-choice)<br>
-4\. [React when the field of view changes](#react-when-the-field-of-view-changes)<br>
-5\. [Set the project defaults](#set-the-project-defaults)<br>
-6\. [Platforms](#platforms)<br>
-7\. [Limitations](#limitations)
+1\. [The camera](#the-camera)<br>
+2\. [Project settings](#project-settings)<br>
+3\. [The settings resource](#the-settings-resource)<br>
+4\. [The file](#the-file)<br>
+5\. [Using the API](#using-the-api)<br>
+6\. [A field of view slider](#a-field-of-view-slider)<br>
+7\. [Further](#further)
 <!-- /toc -->
 
-## How it works
+## The camera
 
-`Camera3DSettingsServer` (domain `camera_3d`, file `user://settings/camera_3d.ini`) is an engine singleton. Every `Camera3D` in the group `camera_3d_settings` gets the values when it enters the scene tree, also after a scene change, and every later change at once. Cutscene cameras outside the group are never touched. The first time a camera gets the settings, its own values are remembered and come back when you remove it. Shake, head bob and motion blur are **game-side** values: the server only stores them, and your camera code multiplies its effect with them.
+Set up your player camera as usual: **FOV**, **Keep Aspect**, **Near** and **Far** in the Inspector are what the settings change. A camera keeps these values until it gets the player's.
 
-Full API: [Camera3DSettingsServer](Class-Camera3DSettingsServer), [Camera3DSettings](Class-Camera3DSettings).
+![Inspector of a Camera3D: Keep Aspect, FOV 75, Near 0.05, Far 4000](images/Camera-3D-Settings/cam-node-inspector.png)
 
-## Let the player change the field of view
+Add the camera to the group `camera_3d_settings` (**Node** dock > **Groups**). Every camera in the group gets the values when it enters the tree, also after a scene change; cutscene cameras outside the group are never touched.
 
-1. Add the player camera to the group `camera_3d_settings` (Node dock > Groups), or call `add_camera()`.
-2. Connect a slider to `set_field_of_view()`.
+![Groups of the Camera3D: camera_3d_settings](images/Camera-3D-Settings/cam-node-groups.png)
+
+## Project settings
+
+Open **Project Settings > Settings** with **Advanced Settings** on. Under **General**, set the folder for all settings files (`user://settings`) and the default format (INI).
+
+![Project Settings, Settings > General](images/Audio-Bus-Settings/ps-settings-general.png)
+
+Under **Camera 3D**, set what a new player gets: **Field of View**, **Keep Aspect**, **Near** and **Far**. **File Name** and **Override Format** give the camera its own file name or format.
+
+![Project Settings, Settings > Camera 3D](images/Camera-3D-Settings/ps-settings-camera-3d.png)
+
+## The settings resource
+
+A `Camera3DSettings` holds the player's values. At runtime the server keeps one for you and saves it to `user://`. **Shake Intensity**, **Head Bob Intensity** and **Motion Blur Intensity** (0 to 1) are only stored: your camera code multiplies its effect with them. **Enabled** off gives the cameras their own values back.
+
+![Inspector of a Camera3DSettings: Field of View 90, Shake Intensity 0.5](images/Camera-3D-Settings/insp-camera-3d-settings.png)
+
+## The file
+
+After the [API example](#using-the-api) below, `user://settings/camera_3d.ini` holds the values that differ from the defaults.
+
+```ini
+[root]
+$type=Camera3DSettings
+$format_version=1
+field_of_view=90.0
+shake_intensity=0.5
+metadata/settings_version=1
+```
+
+## Using the API
+
+Each change reaches the cameras at once and is saved at the end of the frame; with `apply_mode = APPLY_MODE_MANUAL`, changes wait for `apply()`. `add_camera()` manages a camera without the group.
+
+In C#, `Apply()`, `Save()` and `Load()` of the base class go through `Singleton`. The C++ examples are not compiled here; they use `call()`, because godot-cpp only has classes for this engine's own types if you regenerate `extension_api.json` with it.
 
 **GDScript**
 ```gdscript
+extends Node
+
 func _ready() -> void:
-	$FOV.value = Camera3DSettingsServer.get_field_of_view()
+	var camera := Camera3DSettingsServer
 
-func _on_fov_value_changed(value: float) -> void:
-	Camera3DSettingsServer.set_field_of_view(value) # Degrees.
+	# Set: every Camera3D in the group camera_3d_settings gets the value at once (APPLY_MODE_IMMEDIATE, the default).
+	camera.set_field_of_view(90.0)
+	# Game-side: only stored; your shake code multiplies its strength with it.
+	camera.set_shake_intensity(0.5)
+
+	# Get: the pending values.
+	print(camera.get_field_of_view())  # 90.0
+	print(camera.get_shake_intensity())  # 0.5
+
+	# In APPLY_MODE_MANUAL, changes wait for apply().
+	camera.apply()
+	# Autosave writes the file at the end of the frame; save() writes it now.
+	camera.save()
+	# load() reads the file into the pending values; apply() pushes them to the cameras.
+	camera.load()
+	camera.apply()
 ```
-
 **C#**
 ```csharp
-public override void _Ready() => GetNode<Slider>("FOV").Value = Camera3DSettingsServer.GetFieldOfView();
+using Godot;
 
-private void OnFovValueChanged(double value) => Camera3DSettingsServer.SetFieldOfView((float)value);
+public partial class CameraOptions : Node
+{
+    public override void _Ready()
+    {
+        // Set: every Camera3D in the group camera_3d_settings gets the value at once (APPLY_MODE_IMMEDIATE, the default).
+        Camera3DSettingsServer.SetFieldOfView(90.0f);
+        // Game-side: only stored; your shake code multiplies its strength with it.
+        Camera3DSettingsServer.SetShakeIntensity(0.5f);
+
+        // Get: the pending values.
+        GD.Print(Camera3DSettingsServer.GetFieldOfView()); // 90
+        GD.Print(Camera3DSettingsServer.GetShakeIntensity()); // 0.5
+
+        // Methods of the base class SettingsServer go through Singleton.
+        // In APPLY_MODE_MANUAL, changes wait for Apply().
+        Camera3DSettingsServer.Singleton.Apply();
+        // Autosave writes the file at the end of the frame; Save() writes it now.
+        Camera3DSettingsServer.Singleton.Save();
+        // Load() reads the file into the pending values; Apply() pushes them to the cameras.
+        Camera3DSettingsServer.Singleton.Load();
+        Camera3DSettingsServer.Singleton.Apply();
+    }
+}
 ```
-
 **C++ (GDExtension)**
 ```cpp
-#include <godot_cpp/classes/camera_3d_settings_server.hpp>
+#include <godot_cpp/classes/engine.hpp>
+#include <godot_cpp/classes/node.hpp>
+#include <godot_cpp/variant/utility_functions.hpp>
 
-Camera3DSettingsServer::get_singleton()->add_camera(player_camera);
-Camera3DSettingsServer::get_singleton()->set_field_of_view(90.0);
+using namespace godot;
+
+class CameraOptions : public Node {
+	GDCLASS(CameraOptions, Node)
+
+protected:
+	static void _bind_methods() {}
+
+public:
+	void _ready() override {
+		Object *camera = Engine::get_singleton()->get_singleton("Camera3DSettingsServer");
+
+		// Set: every Camera3D in the group camera_3d_settings gets the value at once (APPLY_MODE_IMMEDIATE, the default).
+		camera->call("set_field_of_view", 90.0);
+		// Game-side: only stored; your shake code multiplies its strength with it.
+		camera->call("set_shake_intensity", 0.5);
+
+		// Get: the pending values.
+		double fov = camera->call("get_field_of_view");
+		double shake = camera->call("get_shake_intensity");
+		UtilityFunctions::print(fov, " ", shake); // 90.0 0.5
+
+		// In APPLY_MODE_MANUAL, changes wait for apply().
+		camera->call("apply");
+		// Autosave writes the file at the end of the frame; save() writes it now.
+		camera->call("save");
+		// load() reads the file into the pending values; apply() pushes them to the cameras.
+		camera->call("load");
+		camera->call("apply");
+	}
+};
+```
+Output:
+
+```text
+90.0
+0.5
 ```
 
-`Camera3D` measures the angle vertically by default; `set_keep_aspect(Camera3D.KEEP_WIDTH)` measures it horizontally, as many PC games show it.
+## A field of view slider
 
-## Scale camera shake by the player's choice
+The slider sets the field of view while the player drags and follows `field_of_view_changed`, so it stays right after a reset or a loaded file.
+
+1. Add an `HSlider` to your options menu.
+2. Attach the script below.
 
 **GDScript**
 ```gdscript
-func shake(strength: float) -> void:
-	_trauma = strength * Camera3DSettingsServer.get_shake_intensity() # 0 = off.
-```
+class_name FovSlider
+extends HSlider
 
-**C#**
-```csharp
-public void Shake(float strength) => _trauma = strength * Camera3DSettingsServer.GetShakeIntensity();
-```
-
-**C++ (GDExtension)**
-```cpp
-trauma = strength * Camera3DSettingsServer::get_singleton()->get_shake_intensity();
-```
-
-## React when the field of view changes
-
-`field_of_view_changed(fov)` is emitted when the new value reached the cameras. A game that zooms while aiming takes it as the base.
-
-**GDScript**
-```gdscript
 func _ready() -> void:
-	Camera3DSettingsServer.field_of_view_changed.connect(func(fov): _base_fov = fov)
+	min_value = 60.0
+	max_value = 120.0
+	step = 1.0
+	value = Camera3DSettingsServer.get_field_of_view()  # before connecting: no signal
+	value_changed.connect(_on_value_changed)
+	drag_ended.connect(_on_drag_ended)
+	Camera3DSettingsServer.field_of_view_changed.connect(_on_field_of_view_changed)
 
-func _process(_delta: float) -> void:
-	$Camera3D.fov = _base_fov * (0.6 if Input.is_action_pressed(&"aim") else 1.0)
+func _on_value_changed(new_value: float) -> void:
+	Camera3DSettingsServer.set_field_of_view(new_value)
+
+func _on_drag_ended(_value_changed: bool) -> void:
+	Camera3DSettingsServer.save()
+
+func _on_field_of_view_changed(fov: float) -> void:
+	# A reset, a loaded file or another menu changed the field of view.
+	set_value_no_signal(fov)  # no value_changed, no loop
 ```
-
 **C#**
 ```csharp
-public override void _Ready() =>
-    Camera3DSettingsServer.Singleton.FieldOfViewChanged += fov => _baseFov = fov;
-```
+using Godot;
 
+[GlobalClass]
+public partial class FovSlider : HSlider
+{
+    public override void _Ready()
+    {
+        MinValue = 60.0;
+        MaxValue = 120.0;
+        Step = 1.0;
+        Value = Camera3DSettingsServer.GetFieldOfView(); // before connecting: no signal
+        ValueChanged += OnValueChanged;
+        DragEnded += OnDragEnded;
+        Camera3DSettingsServer.Singleton.FieldOfViewChanged += OnFieldOfViewChanged;
+    }
+
+    private void OnValueChanged(double value)
+    {
+        Camera3DSettingsServer.SetFieldOfView((float)value);
+    }
+
+    private void OnDragEnded(bool valueChanged)
+    {
+        Camera3DSettingsServer.Singleton.Save();
+    }
+
+    private void OnFieldOfViewChanged(double fov)
+    {
+        // A reset, a loaded file or another menu changed the field of view.
+        SetValueNoSignal(fov); // no ValueChanged, no loop
+    }
+}
+```
 **C++ (GDExtension)**
+
+Register it with `GDREGISTER_RUNTIME_CLASS(FovSlider);`, so that it runs in the game and not in the editor.
+
 ```cpp
-Camera3DSettingsServer::get_singleton()->connect("field_of_view_changed",
-		callable_mp(this, &PlayerCamera::on_field_of_view_changed));
+#include <godot_cpp/classes/engine.hpp>
+#include <godot_cpp/classes/h_slider.hpp>
+#include <godot_cpp/variant/callable_method_pointer.hpp>
+
+using namespace godot;
+
+class FovSlider : public HSlider {
+	GDCLASS(FovSlider, HSlider)
+
+	Object *camera = nullptr;
+
+protected:
+	static void _bind_methods() {}
+
+public:
+	void _ready() override {
+		camera = Engine::get_singleton()->get_singleton("Camera3DSettingsServer");
+		set_min(60.0);
+		set_max(120.0);
+		set_step(1.0);
+		set_value(camera->call("get_field_of_view")); // before connecting: no signal
+		connect("value_changed", callable_mp(this, &FovSlider::on_value_changed));
+		connect("drag_ended", callable_mp(this, &FovSlider::on_drag_ended));
+		camera->connect("field_of_view_changed", callable_mp(this, &FovSlider::on_field_of_view_changed));
+	}
+
+	void on_value_changed(double p_value) {
+		camera->call("set_field_of_view", p_value);
+	}
+
+	void on_drag_ended(bool p_value_changed) {
+		camera->call("save");
+	}
+
+	void on_field_of_view_changed(double p_fov) {
+		// A reset, a loaded file or another menu changed the field of view.
+		set_value_no_signal(p_fov); // no value_changed, no loop
+	}
+};
 ```
 
-## Set the project defaults
+## Further
 
-The defaults (`settings/camera_3d/*`) are in **Project Settings > Settings > Camera 3D** (advanced settings).
-
-![Project Settings, section Settings > Camera 3D](images/Camera-3D-Settings/ps-settings-camera-3d.png)
-
-## Platforms
-
-All platforms, including the Web. The server costs nothing per frame.
-
-## Limitations
-
-- Only cameras in the group or added with `add_camera()`; no `Camera2D`.
-- No conversion between vertical and horizontal field of view.
-- A game that sets `fov` on a managed camera keeps its value until the next settings change.
+- [Settings Servers](Settings-Servers): [Apply and Cancel buttons](Settings-Servers#add-apply-and-cancel-buttons), [confirming a change](Settings-Servers#ask-the-player-to-keep-a-risky-change), [other file formats](Settings-Servers#choose-where-and-in-which-format-settings-are-stored), [failed loads](Settings-Servers#react-when-a-file-cant-be-loaded-or-saved).
+- Class reference: [Camera3DSettingsServer](Class-Camera3DSettingsServer), [Camera3DSettings](Class-Camera3DSettings), [SettingsServer](Class-SettingsServer).
 
 Issues: #28, #173
