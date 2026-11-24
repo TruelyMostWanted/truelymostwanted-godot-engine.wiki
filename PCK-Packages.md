@@ -8,13 +8,14 @@
 1\. [Quick start](#quick-start)<br>
 2\. [Editing and building](#editing-and-building)<br>
 3\. [Packs as resources](#packs-as-resources)<br>
-4\. [Extract a pack](#extract-a-pack)<br>
-&emsp;4.1\. [In the editor](#in-the-editor)<br>
-&emsp;4.2\. [Mounting a pack that contains itself](#mounting-a-pack-that-contains-itself)<br>
-5\. [Mounting](#mounting)<br>
-6\. [Encrypted packs](#encrypted-packs)<br>
-7\. [Platforms](#platforms)<br>
-8\. [Limitations](#limitations)
+4\. [Editing in the Inspector](#editing-in-the-inspector)<br>
+5\. [Extract a pack](#extract-a-pack)<br>
+&emsp;5.1\. [In the editor](#in-the-editor)<br>
+&emsp;5.2\. [Mounting a pack that contains itself](#mounting-a-pack-that-contains-itself)<br>
+6\. [Mounting](#mounting)<br>
+7\. [Encrypted packs](#encrypted-packs)<br>
+8\. [Platforms](#platforms)<br>
+9\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## Quick start
@@ -209,6 +210,23 @@ Error err = ResourceSaver::get_singleton()->save(desc, "user://dlc.pck");
 - In the editor, `.pck` files get the type `PCKPackage` and a `.uid` file, and are exported as they are (no import).
 - `load()` of a `.pck` never mounts it. Use `PCKPackageServer.mount()` for that.
 
+## Editing in the Inspector
+
+Select a `PCKPackage` in the FileSystem dock (a `.tres`/`.res` description or a `.pck`), or create one with **New Resource... > PCKPackage**. The Inspector shows a file list with the columns **Target Path** (the path inside the pack, without `res://`), **Source** (**MD5** for an opened pack), **Size** and **Encrypt**. Removals have their own group.
+
+**A description** is editable:
+
+1. Drag files and folders from the FileSystem dock onto the list (or use **Add Files...** / **Add Folder...**). The target path is the path relative to `res://`. `.import` and `.uid` sidecars, hidden files and `.godot/` are skipped; an existing target is replaced.
+2. Double-click a target path to rename it. Empty paths, folders, `..` and duplicates are refused.
+3. Tick **Encrypt** for files that the pack should encrypt. **Remove** drops the selected rows. **Add Removal...** adds paths that the pack deletes from earlier packs when it is mounted (a path is a file or a removal, never both).
+4. **Build Pack...** asks for the `.pck` path and a key, then calls `PCKPackageServer.build()`. An empty key uses the key compiled into the engine; **Use Key from Export Preset** takes the preset key. The key is used once and never stored in the project.
+
+Every edit can be undone with **Ctrl+Z**; save the description with **Ctrl+S**. `base_pack`, `alignment` and `encrypted_directory` stay in the Inspector below the list.
+
+**An opened `.pck`** is read-only, so Ctrl+S cannot rebuild it by accident. **Extract...** opens the dialog from [Extract a pack](#in-the-editor). **Create Description...** saves a description with `base_pack` set to the `.pck`, every file as a `from_pack` entry, the removals, `alignment` and `encrypted_directory`, and opens it for editing.
+
+Files that need an import (`.png`, `.glb`, ...) are packed as raw source files. The plugin is editor-only (Windows, Linux, macOS; Android and Web editors untested).
+
 ## Extract a pack
 
 `PCKPackageServer.extract(package, target_dir, paths = [], policy = EXTRACT_SKIP, skip_engine_files = true)` writes the files of a pack into a folder and keeps their paths: `res://levels/a.tscn` becomes `<target_dir>/levels/a.tscn`. The pack does not need to be mounted. Games use it to unpack a mod into `user://`; the editor's "Extract Pack…" dialog calls it to unpack into the project.
@@ -357,4 +375,4 @@ Ref<PCKPackage> package = PCKPackageServer::get_singleton()->open("user://secret
 - No pack metadata, versions or dependencies.
 
 Classes: [PCKPackageServer](Class-PCKPackageServer), [PCKPackage](Class-PCKPackage), [PCKExtractResult](Class-PCKExtractResult). Path prefixes: [Path-Prefixes](Path-Prefixes).
-Issues: #10, #83, #84
+Issues: #10, #83, #84, #85
