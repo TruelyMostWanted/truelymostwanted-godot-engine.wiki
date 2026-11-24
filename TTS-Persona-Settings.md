@@ -1,226 +1,48 @@
-# TTS persona settings
+# TTS Persona Settings
 
-Games that speak (narration, spoken menus) should let the player choose a voice, a speed and a volume they understand. `TTSPersonaSettingsServer` is a ready-made [settings server](Settings-Servers) that stores the player's changes to the [text-to-speech](Text-to-Speech) personas of your game and the player's default persona.
+The player's voice, speed and volume of your game's [text-to-speech](Text-to-Speech) personas, and the player's default persona, stored in `user://` and applied to `TTSServer` before the game speaks. `TTSPersonaSettingsServer` is the [settings server](Settings-Servers) for them.
 
 <!-- toc -->
 **Contents**
 
-1\. [How it works](#how-it-works)<br>
-2\. [Let the player change a persona](#let-the-player-change-a-persona)<br>
-3\. [Add a persona only the player has](#add-a-persona-only-the-player-has)<br>
-4\. [Add Apply and Cancel buttons](#add-apply-and-cancel-buttons)<br>
-5\. [Show a hint for missing voices](#show-a-hint-for-missing-voices)<br>
-6\. [The stored file](#the-stored-file)<br>
-7\. [Make spoken menus use the player's voice](#make-spoken-menus-use-the-players-voice)<br>
-8\. [Platforms](#platforms)<br>
-9\. [Limitations](#limitations)
+1\. [The personas of the game](#the-personas-of-the-game)<br>
+2\. [Project settings](#project-settings)<br>
+3\. [The settings resource](#the-settings-resource)<br>
+4\. [The file](#the-file)<br>
+5\. [Using the API](#using-the-api)<br>
+6\. [A persona button](#a-persona-button)<br>
+7\. [Further](#further)
 <!-- /toc -->
 
-## How it works
+## The personas of the game
 
-Your game adds its personas to `TTSServer` as usual. The player's changes are stored as a second layer on top of them: `TTSServer` uses the player's version of a persona first, so the game's code doesn't change and the order of calls doesn't matter. `TTSPersonaSettingsServer` (domain `tts_personas`) is an engine singleton and a list domain with one entry per changed persona; it loads `user://settings/tts_personas.ini` before the game can speak. Removing the player's entry brings the game's persona back.
+Turn on **Project Settings > Audio > General > Text to Speech** and add your personas to `TTSServer` with `add_persona()` as usual. The player's version of a persona is a second layer on top: `TTSServer` uses it first, so your game code doesn't change.
 
-Full API: [TTSPersonaSettingsServer](Class-TTSPersonaSettingsServer), [TTSPersonaListSettings](Class-TTSPersonaListSettings), [TTSPersonaSettings](Class-TTSPersonaSettings), [TTSServer](Class-TTSServer).
+![Project Settings, Audio > General with Text to Speech on](images/TTS-Persona-Settings/ps-audio-general.png)
 
-## Let the player change a persona
+## Project settings
 
-The game adds its personas to `TTSServer` as before. The player changes a value of one of them with `set_persona_value()` (the property is a property of `TTSPersonaSettings`: `voice`, `language`, `volume`, `pitch`, `rate`, `interrupt`) and chooses the default persona with `set_default_persona()`. The game speaks with `TTSServer.speak_with_persona()`, which uses the player's version of the persona.
+**Project Settings > Settings > General** sets the folder and the default format of all settings files (see [Settings Servers](Settings-Servers)). Under **Tts Personas**, **File Name** and **Override Format** give the personas their own file name or format, for example CSV with one row per persona.
 
-**GDScript**
-```gdscript
-func _ready():
-	var narrator := TTSPersona.new()
-	narrator.persona_name = &"narrator"
-	narrator.language = "en"
-	TTSServer.add_persona(narrator)
+![Project Settings, Settings > Tts Personas](images/TTS-Persona-Settings/ps-settings-tts-personas.png)
 
-# Options menu: the narrator speaks faster, and is the default persona.
-func _on_rate_slider_value_changed(value: float):
-	TTSPersonaSettingsServer.set_persona_value(&"narrator", &"rate", value)
+## The settings resource
 
-func _on_default_toggled(on: bool):
-	TTSPersonaSettingsServer.set_default_persona(&"narrator" if on else &"")
+A `TTSPersonaListSettings` holds one `TTSPersonaSettings` per persona the player changed or created: the values of a `TTSPersona`, and **Default** for the player's default persona. Removing an entry brings the game's persona back. The defaults are empty, so only the player's changes are stored.
 
-func speak_line(text: String):
-	TTSServer.speak_with_persona(text, &"narrator")
-```
+![Inspector of a TTSPersonaSettings entry: narrator, language en, rate 1.5, Default on](images/TTS-Persona-Settings/insp-tts-persona-settings.png)
 
-**C#**
-```csharp
-public override void _Ready()
-{
-    var narrator = new TtsPersona { PersonaName = "narrator", Language = "en" };
-    TtsServer.AddPersona(narrator);
-}
+A stored voice that doesn't exist on the current device is kept; `TTSServer` picks a voice for the persona's language instead, and `get_missing_voice_personas()` names these personas for a hint in the menu.
 
-// Options menu: the narrator speaks faster, and is the default persona.
-private void OnRateSliderValueChanged(double value)
-{
-    TtsPersonaSettingsServer.SetPersonaValue("narrator", "rate", value);
-}
+## The file
 
-private void OnDefaultToggled(bool on)
-{
-    TtsPersonaSettingsServer.SetDefaultPersona(on ? "narrator" : "");
-}
-
-private void SpeakLine(string text)
-{
-    TtsServer.SpeakWithPersona(text, "narrator");
-}
-```
-
-**C++ (GDExtension)**
-```cpp
-#include <godot_cpp/classes/tts_persona_settings_server.hpp>
-#include <godot_cpp/classes/tts_server.hpp>
-using namespace godot;
-
-TTSPersonaSettingsServer *personas = TTSPersonaSettingsServer::get_singleton();
-personas->set_persona_value("narrator", "rate", 1.5);
-personas->set_default_persona("narrator");
-
-TTSServer::get_singleton()->speak_with_persona("Welcome back!", "narrator");
-```
-
-Values are clamped to the range of the property (`volume` 0 to 100, `pitch` 0.0 to 2.0, `rate` 0.1 to 10.0). `get_persona_value(name, property)` returns the value the player would hear: the player's value, otherwise the value of the game's persona. `get_default_persona()` returns the name of the player's default persona, or an empty name if the player has not chosen one.
-
-## Add a persona only the player has
-
-`add_persona()` stores a copy of a `TTSPersona` that only this player has, for example a voice they built in the options menu. `remove_persona()` drops the player's entry; for a persona of the game, the game's version is used again.
-
-**GDScript**
-```gdscript
-# A persona only the player has.
-var scout := TTSPersona.new()
-scout.persona_name = &"scout"
-scout.language = "en"
-scout.rate = 1.4
-TTSPersonaSettingsServer.add_persona(scout)
-
-print(TTSPersonaSettingsServer.get_persona_names())   # Player's personas only.
-print(TTSServer.get_persona_names())                  # Game and player.
-print(TTSServer.get_base_persona(&"narrator").rate)   # The game's value.
-
-TTSPersonaSettingsServer.remove_persona(&"narrator")  # The game's narrator is used again.
-TTSPersonaSettingsServer.reset_to_defaults()          # Back to the game's personas.
-```
-
-**C#**
-```csharp
-var scout = new TtsPersona { PersonaName = "scout", Language = "en", Rate = 1.4f };
-TtsPersonaSettingsServer.AddPersona(scout);
-
-GD.Print(string.Join(", ", TtsPersonaSettingsServer.GetPersonaNames()));  // Player's personas only.
-GD.Print(string.Join(", ", TtsServer.GetPersonaNames()));                 // Game and player.
-GD.Print(TtsServer.GetBasePersona("narrator").Rate);                      // The game's value.
-
-TtsPersonaSettingsServer.RemovePersona("narrator");                       // The game's narrator is used again.
-TtsPersonaSettingsServer.Singleton.ResetToDefaults();                     // Back to the game's personas.
-```
-
-**C++ (GDExtension)**
-```cpp
-#include <godot_cpp/classes/tts_persona.hpp>
-
-TTSPersonaSettingsServer *personas = TTSPersonaSettingsServer::get_singleton();
-
-Ref<TTSPersona> scout;
-scout.instantiate();
-scout->set_persona_name("scout");
-scout->set_language("en");
-scout->set_rate(1.4);
-personas->add_persona(scout);
-
-personas->remove_persona("narrator"); // The game's narrator is used again.
-personas->reset_to_defaults();
-```
-
-## Add Apply and Cancel buttons
-
-In `APPLY_MODE_MANUAL`, changes stay pending until `apply()`; `revert()` throws them away. These are base-class methods: in C#, call them through `Singleton` (the generated static class only has the methods of `TtsPersonaSettingsServer` itself). `SettingsServerManager.apply_all()` and `revert_all()` do the same for every domain.
-
-**GDScript**
-```gdscript
-func _on_options_opened():
-	TTSPersonaSettingsServer.apply_mode = SettingsServer.APPLY_MODE_MANUAL
-
-func _on_apply_pressed():
-	TTSPersonaSettingsServer.apply()
-
-func _on_cancel_pressed():
-	TTSPersonaSettingsServer.revert()
-
-func _on_defaults_pressed():
-	TTSPersonaSettingsServer.reset_to_defaults() # The personas of the game.
-```
-
-**C#**
-```csharp
-private void OnOptionsOpened()
-{
-    TtsPersonaSettingsServer.Singleton.ApplyMode = SettingsServer.ApplyModeEnum.Manual;
-}
-
-private void OnApplyPressed() => TtsPersonaSettingsServer.Singleton.Apply();
-
-private void OnCancelPressed() => TtsPersonaSettingsServer.Singleton.Revert();
-
-private void OnDefaultsPressed() => TtsPersonaSettingsServer.Singleton.ResetToDefaults();
-```
-
-**C++ (GDExtension)**
-```cpp
-TTSPersonaSettingsServer *personas = TTSPersonaSettingsServer::get_singleton();
-personas->set_apply_mode(SettingsServer::APPLY_MODE_MANUAL);
-// ...
-personas->apply(); // or personas->revert();
-```
-
-## Show a hint for missing voices
-
-A stored voice may not exist on the current device (a settings file from another machine, another Android device, a different browser). The stored persona is kept unchanged, because the voice may exist on the player's other device. `TTSServer.resolve_voice_id()` picks another voice: the voice by ID or name, otherwise a voice for the persona's `language`, the system language, or the first voice. When the persona is applied, one warning is printed per persona and voice. `get_missing_voice_personas()` returns the names of these personas, so the options menu can show a hint next to them.
-
-**GDScript**
-```gdscript
-func _on_options_opened():
-	for persona_name in TTSPersonaSettingsServer.get_missing_voice_personas():
-		print(persona_name, ": voice not found, using ", TTSServer.resolve_voice_id(TTSServer.get_persona(persona_name)))
-```
-
-**C#**
-```csharp
-private void OnOptionsOpened()
-{
-    foreach (string personaName in TtsPersonaSettingsServer.GetMissingVoicePersonas())
-    {
-        GD.Print(personaName, ": voice not found, using ",
-            TtsServer.ResolveVoiceId(TtsServer.GetPersona(personaName)));
-    }
-}
-```
-
-**C++ (GDExtension)**
-```cpp
-PackedStringArray missing = TTSPersonaSettingsServer::get_singleton()->get_missing_voice_personas();
-for (int i = 0; i < missing.size(); i++) {
-	TTSServer *tts = TTSServer::get_singleton();
-	UtilityFunctions::print(missing[i], ": voice not found, using ", tts->resolve_voice_id(tts->get_persona(missing[i])));
-}
-```
-
-The array is empty while the device reports no voices at all (text to speech is off or not available, or on the Web the voice list is still loading).
-
-## The stored file
-
-After `set_persona_value("narrator", "rate", 1.5)`, `set_default_persona("narrator")` and `save()`, `user://settings/tts_personas.ini` contains one entry (the values of the game's narrator plus the changed rate):
+After the [API example](#using-the-api) below, `user://settings/tts_personas.ini` holds the player's narrator, a copy of the game's narrator with the changed rate:
 
 ```ini
 [root]
 $type=TTSPersonaListSettings
 $format_version=1
 metadata/settings_version=1
-
 [root/personas/0]
 persona_name=narrator
 voice=
@@ -232,52 +54,271 @@ interrupt=false
 default=true
 ```
 
-Stored as CSV (**Settings > Paths > Tts Personas Settings Path** ending in `.csv`), the file has one row per persona; the default persona is the row with `default` set. The same calls plus `set_persona_value("guard", "volume", 80)` for a second game persona `guard` (pitch 0.8) give:
+## Using the API
 
-```csv
-persona_name,voice,language,volume,pitch,rate,interrupt,default
-narrator,,en,50,1.0,1.5,false,true
-guard,,en,80,0.800000011920929,1.0,false,false
-```
-
-For a hand-edited file, values are clamped to their ranges and, if several rows have `default` set, the first one wins. The defaults of the domain are empty: only personas the player created or changed are stored. Format, path and autosave: [Settings Servers](Settings-Servers#choose-where-and-in-which-format-settings-are-stored).
-
-## Make spoken menus use the player's voice
-
-The accessibility setting `speech_persona` (#27) of [Accessibility Settings](Accessibility-Settings) names a persona that speaks the focused controls (`AccessibilitySettingsServer.set_speak_focused_controls()`). That persona is looked up with `TTSServer.get_persona()`, so it gets the player's override automatically: if the player makes `"ui_voice"` slower here, the spoken focus is slower too, without any change in the accessibility code.
+The examples assume the game added the personas `narrator` and `guard`. Each change reaches `TTSServer` at once and is saved at the end of the frame; with `apply_mode = APPLY_MODE_MANUAL`, changes wait for `apply()`. In C#, `Apply()`, `Save()` and `Load()` of the base class go through `Singleton`. The C++ examples use `call()`, because godot-cpp only has classes for this engine's own types if you regenerate `extension_api.json` with it; they are not compiled for this page.
 
 **GDScript**
 ```gdscript
-AccessibilitySettingsServer.set_speech_persona("ui_voice")
-AccessibilitySettingsServer.set_speak_focused_controls(true)
-TTSPersonaSettingsServer.set_persona_value(&"ui_voice", &"rate", 1.3)
-```
+extends Node
 
+func _ready() -> void:
+	var personas := TTSPersonaSettingsServer
+
+	# Set: the player's value of a game persona, and the player's default persona.
+	personas.set_persona_value(&"narrator", &"rate", 1.5)
+	personas.set_default_persona(&"narrator")
+
+	# Get: the value the player hears, and the persona TTSServer uses.
+	print(personas.get_persona_value(&"narrator", &"rate"))  # 1.5
+	print(TTSServer.get_persona(&"narrator").rate)  # 1.5
+	print(TTSServer.get_base_persona(&"narrator").rate)  # 1.0, the game's value
+	print(personas.get_default_persona())  # narrator
+
+	# In APPLY_MODE_MANUAL, changes wait for apply().
+	personas.apply()
+	# Autosave writes the file at the end of the frame; save() writes it now.
+	personas.save()
+	# load() reads the file into the pending values; apply() pushes them to the TTSServer.
+	personas.load()
+	personas.apply()
+```
 **C#**
 ```csharp
-AccessibilitySettingsServer.SetSpeechPersona("ui_voice");
-AccessibilitySettingsServer.SetSpeakFocusedControls(true);
-TtsPersonaSettingsServer.SetPersonaValue("ui_voice", "rate", 1.3);
-```
+using Godot;
 
+public partial class PersonaOptions : Node
+{
+    public override void _Ready()
+    {
+        // Set: the player's value of a game persona, and the player's default persona.
+        TtsPersonaSettingsServer.SetPersonaValue("narrator", "rate", 1.5);
+        TtsPersonaSettingsServer.SetDefaultPersona("narrator");
+
+        // Get: the value the player hears, and the persona TTSServer uses.
+        GD.Print(TtsPersonaSettingsServer.GetPersonaValue("narrator", "rate")); // 1.5
+        GD.Print(TtsServer.GetPersona("narrator").Rate); // 1.5
+        GD.Print(TtsServer.GetBasePersona("narrator").Rate); // 1, the game's value
+        GD.Print(TtsPersonaSettingsServer.GetDefaultPersona()); // narrator
+
+        // Methods of the base class SettingsServer go through Singleton.
+        // In APPLY_MODE_MANUAL, changes wait for Apply().
+        TtsPersonaSettingsServer.Singleton.Apply();
+        // Autosave writes the file at the end of the frame; Save() writes it now.
+        TtsPersonaSettingsServer.Singleton.Save();
+        // Load() reads the file into the pending values; Apply() pushes them to the TTSServer.
+        TtsPersonaSettingsServer.Singleton.Load();
+        TtsPersonaSettingsServer.Singleton.Apply();
+    }
+}
+```
 **C++ (GDExtension)**
 ```cpp
-AccessibilitySettingsServer *access = AccessibilitySettingsServer::get_singleton();
-access->set_speech_persona("ui_voice");
-access->set_speak_focused_controls(true);
-TTSPersonaSettingsServer::get_singleton()->set_persona_value("ui_voice", "rate", 1.3);
+#include <godot_cpp/classes/engine.hpp>
+#include <godot_cpp/classes/node.hpp>
+#include <godot_cpp/variant/utility_functions.hpp>
+
+using namespace godot;
+
+class PersonaOptions : public Node {
+	GDCLASS(PersonaOptions, Node)
+
+protected:
+	static void _bind_methods() {}
+
+public:
+	void _ready() override {
+		Object *personas = Engine::get_singleton()->get_singleton("TTSPersonaSettingsServer");
+		Object *tts = Engine::get_singleton()->get_singleton("TTSServer");
+
+		// Set: the player's value of a game persona, and the player's default persona.
+		personas->call("set_persona_value", StringName("narrator"), StringName("rate"), 1.5);
+		personas->call("set_default_persona", StringName("narrator"));
+
+		// Get: the value the player hears, and the persona TTSServer uses.
+		double rate = personas->call("get_persona_value", StringName("narrator"), StringName("rate"));
+		Object *persona = tts->call("get_persona", StringName("narrator"));
+		Object *base = tts->call("get_base_persona", StringName("narrator"));
+		UtilityFunctions::print(rate, " ", persona->get("rate"), " ", base->get("rate")); // 1.5 1.5 1.0
+		UtilityFunctions::print(personas->call("get_default_persona")); // narrator
+
+		// In APPLY_MODE_MANUAL, changes wait for apply().
+		personas->call("apply");
+		// Autosave writes the file at the end of the frame; save() writes it now.
+		personas->call("save");
+		// load() reads the file into the pending values; apply() pushes them to the TTSServer.
+		personas->call("load");
+		personas->call("apply");
+	}
+};
+```
+Output (C# prints `1` for the game's value):
+
+```text
+1.5
+1.5
+1.0
+narrator
 ```
 
-## Platforms
+`add_persona()` stores a persona only the player has, `remove_persona()` drops the player's version, and `reset_to_defaults()` brings back all personas of the game.
 
-All platforms. Linux needs Speech Dispatcher; without it nothing is spoken, but the personas are still stored. Voice IDs differ per device (Android, iOS, browsers), so a missing voice falls back as described above. On the Web the browser loads its voice list late: call `get_missing_voice_personas()` when the options menu opens, not at startup.
+## A persona button
 
-## Limitations
+The button lists all personas, makes the player's pick the default persona, lets it speak and saves; it follows `settings_changed`, so it stays right after a reset.
 
-- The domain stores values of personas, not their creation: the game still adds its personas with `TTSServer.add_persona()`. A persona the player created with `add_persona()` stays in the file even when the game does not know it.
-- The name of a persona can't be changed, only its other values.
-- A copy stored as default persona (or after `set_persona_value()`) does not follow later changes of the game's persona until the player resets it.
-- No UI controls, no voice picker: list voices with `TTSServer.get_voices()`.
-- Main thread only, like every settings server.
+1. Add an `OptionButton` to your options menu.
+2. Attach the script below.
+
+**GDScript**
+```gdscript
+class_name PersonaButton
+extends OptionButton
+
+func _ready() -> void:
+	# All personas: the game's and the ones only the player has.
+	for persona_name in TTSServer.get_persona_names():
+		add_item(persona_name)
+	_select_default()
+	item_selected.connect(_on_item_selected)
+	TTSPersonaSettingsServer.settings_changed.connect(_on_settings_changed)
+
+func _on_item_selected(index: int) -> void:
+	TTSPersonaSettingsServer.set_default_persona(get_item_text(index))
+	if TTSServer.is_available():
+		TTSServer.speak(get_item_text(index))  # Without a persona: the new default speaks.
+	TTSPersonaSettingsServer.save()
+
+func _on_settings_changed(_names: PackedStringArray) -> void:
+	# Also called when a reset or a loaded file changed the personas.
+	_select_default()
+
+func _select_default() -> void:
+	# The player's choice; nothing selected means the game's default persona.
+	var default_name := String(TTSPersonaSettingsServer.get_default_persona())
+	for i in item_count:
+		if get_item_text(i) == default_name:
+			select(i)  # select() doesn't emit item_selected: no loop
+			return
+	select(-1)
+```
+**C#**
+```csharp
+using Godot;
+
+[GlobalClass]
+public partial class PersonaButton : OptionButton
+{
+    public override void _Ready()
+    {
+        // All personas: the game's and the ones only the player has.
+        foreach (string personaName in TtsServer.GetPersonaNames())
+        {
+            AddItem(personaName);
+        }
+        SelectDefault();
+        ItemSelected += OnItemSelected;
+        TtsPersonaSettingsServer.Singleton.SettingsChanged += OnSettingsChanged;
+    }
+
+    private void OnItemSelected(long index)
+    {
+        TtsPersonaSettingsServer.SetDefaultPersona(GetItemText((int)index));
+        if (TtsServer.IsAvailable())
+        {
+            TtsServer.Speak(GetItemText((int)index)); // Without a persona: the new default speaks.
+        }
+        TtsPersonaSettingsServer.Singleton.Save();
+    }
+
+    private void OnSettingsChanged(string[] names)
+    {
+        // Also called when a reset or a loaded file changed the personas.
+        SelectDefault();
+    }
+
+    private void SelectDefault()
+    {
+        // The player's choice; nothing selected means the game's default persona.
+        string defaultName = TtsPersonaSettingsServer.GetDefaultPersona();
+        for (int i = 0; i < ItemCount; i++)
+        {
+            if (GetItemText(i) == defaultName)
+            {
+                Select(i); // Select() doesn't emit ItemSelected: no loop
+                return;
+            }
+        }
+        Select(-1);
+    }
+}
+```
+**C++ (GDExtension)**
+
+Register it with `GDREGISTER_RUNTIME_CLASS(PersonaButton);`, so that it runs in the game and not in the editor.
+
+```cpp
+#include <godot_cpp/classes/engine.hpp>
+#include <godot_cpp/classes/option_button.hpp>
+#include <godot_cpp/variant/callable_method_pointer.hpp>
+
+using namespace godot;
+
+class PersonaButton : public OptionButton {
+	GDCLASS(PersonaButton, OptionButton)
+
+	Object *personas = nullptr;
+	Object *tts = nullptr;
+
+protected:
+	static void _bind_methods() {}
+
+public:
+	void _ready() override {
+		personas = Engine::get_singleton()->get_singleton("TTSPersonaSettingsServer");
+		tts = Engine::get_singleton()->get_singleton("TTSServer");
+		// All personas: the game's and the ones only the player has.
+		TypedArray<StringName> names = tts->call("get_persona_names");
+		for (int i = 0; i < names.size(); i++) {
+			add_item(String(names[i]));
+		}
+		select_default();
+		connect("item_selected", callable_mp(this, &PersonaButton::on_item_selected));
+		personas->connect("settings_changed", callable_mp(this, &PersonaButton::on_settings_changed));
+	}
+
+	void on_item_selected(int64_t p_index) {
+		personas->call("set_default_persona", StringName(get_item_text(p_index)));
+		if (bool(tts->call("is_available"))) {
+			tts->call("speak", get_item_text(p_index)); // Without a persona: the new default speaks.
+		}
+		personas->call("save");
+	}
+
+	void on_settings_changed(const PackedStringArray &p_names) {
+		// Also called when a reset or a loaded file changed the personas.
+		select_default();
+	}
+
+	void select_default() {
+		// The player's choice; nothing selected means the game's default persona.
+		String default_name = String(personas->call("get_default_persona"));
+		for (int i = 0; i < get_item_count(); i++) {
+			if (get_item_text(i) == default_name) {
+				select(i); // select() doesn't emit item_selected: no loop
+				return;
+			}
+		}
+		select(-1);
+	}
+};
+```
+
+## Further
+
+- [Settings Servers](Settings-Servers): [Apply and Cancel buttons](Settings-Servers#add-apply-and-cancel-buttons), [other file formats](Settings-Servers#choose-where-and-in-which-format-settings-are-stored), [failed loads](Settings-Servers#react-when-a-file-cant-be-loaded-or-saved).
+- Class reference: [TTSPersonaSettingsServer](Class-TTSPersonaSettingsServer), [TTSPersonaListSettings](Class-TTSPersonaListSettings), [TTSPersonaSettings](Class-TTSPersonaSettings), [TTSPersona](Class-TTSPersona), [TTSServer](Class-TTSServer), [ListSettingsServer](Class-ListSettingsServer).
+- [Text to Speech](Text-to-Speech): personas and speaking; [Accessibility Settings](Accessibility-Settings): spoken focus with a persona.
+- Platforms: all. Linux needs Speech Dispatcher. Voice IDs differ per device; on the Web the browser loads its voices late, so ask `get_missing_voice_personas()` when the options menu opens.
 
 Issue: #29
