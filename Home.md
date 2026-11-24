@@ -54,7 +54,8 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 |---|---|---|---|
 | Settings servers: load, save, apply, defaults, startup | [Settings Servers](Settings-Servers) | [`SettingsServer`](Class-SettingsServer), [`ListSettingsServer`](Class-ListSettingsServer), [`SettingsServerManager`](Class-SettingsServerManager) | done |
 | Audio settings: bus volumes and devices | [Audio Settings](Audio-Settings) | [`AudioBusSettingsServer`](Class-AudioBusSettingsServer), [`AudioBusListSettings`](Class-AudioBusListSettings), [`AudioBusSettings`](Class-AudioBusSettings), [`AudioSettingsServer`](Class-AudioSettingsServer), [`AudioSettings`](Class-AudioSettings) | done |
-| Settings domains (video, language, input, …) | – | – | planned |
+| Language settings: locale, pseudolocalization, layout direction | [Language Settings](Language-Settings) | [`LanguageSettingsServer`](Class-LanguageSettingsServer), [`LanguageSettings`](Class-LanguageSettings) | done |
+| Settings domains (video, input, …) | – | – | planned |
 
 ## Audio
 

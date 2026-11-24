@@ -22,6 +22,7 @@
 **Settings**
 - [Settings Servers](Settings-Servers)
 - [Audio Settings](Audio-Settings)
+- [Language Settings](Language-Settings)
 
 **Audio**
 - [Audio Mixer](Audio-Mixer)
@@ -44,6 +45,8 @@
 - [DirAccess](Class-DirAccess)
 - [FilesManifest](Class-FilesManifest)
 - [FilesManifestServer](Class-FilesManifestServer)
+- [LanguageSettings](Class-LanguageSettings)
+- [LanguageSettingsServer](Class-LanguageSettingsServer)
 - [ListSettingsServer](Class-ListSettingsServer)
 - [OS](Class-OS)
 - [PathInfo](Class-PathInfo)

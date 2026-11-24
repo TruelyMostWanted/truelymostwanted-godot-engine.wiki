@@ -30,13 +30,16 @@ A table of path prefixes such as `user://` or `mods://`, and safe path resolutio
 &emsp;6.12\. [register_prefix_callable](#register_prefix_callable)<br>
 &emsp;6.13\. [register_prefix_folder](#register_prefix_folder)<br>
 &emsp;6.14\. [resolve](#resolve)<br>
-&emsp;6.15\. [resolve_safe](#resolve_safe)<br>
-&emsp;6.16\. [unregister_prefix](#unregister_prefix)
+&emsp;6.15\. [resolve_engine_path](#resolve_engine_path)<br>
+&emsp;6.16\. [resolve_safe](#resolve_safe)<br>
+&emsp;6.17\. [unregister_prefix](#unregister_prefix)
 <!-- /toc -->
 
 ## Description
 
 The `PathPrefixServer` keeps a table of path prefixes. Each prefix is resolved by logic, a [PathPrefix](Class-PathPrefix) or a `Callable`, that turns a prefixed path into a real path on the current platform. `FileAccess`, `DirAccess`, `ResourceLoader`, `ResourceSaver` and `ProjectSettings.globalize_path()` resolve every registered prefix.
+
+A prefix whose folder is inside `res://` or `user://` (for example `register_prefix_folder("streaming://", "res://streaming_assets")`) is passed on as that engine path by `FileAccess.open()`, `FileAccess.file_exists()`, `DirAccess.open()`, `DirAccess.dir_exists_absolute()`, `DirAccess.make_dir_absolute()`, `DirAccess.make_dir_recursive_absolute()` and `DirAccess.remove_absolute()` (see `resolve_engine_path()`). It therefore reads from the PCK in exported projects, also on Android, iOS and the Web. `FileAccess.get_path()` of such a file returns the engine path. `ResourceLoader` does the same for prefixes into `res://`: the loaded resource has the `res://` path and shares the cache with it. Resources loaded through a prefix into `user://` keep the prefixed path, so that saved references stay portable.
 
 The engine prefixes are registered first and are locked: `res://`, `user://`, `uid://`, `pipe://` and `exec://`. `exec://` is the folder of the executable in an exported project (on macOS the folder that contains the `.app` bundle) and the project folder in the editor. It is not available on Android, iOS and the Web.
 
@@ -104,6 +107,7 @@ if (!info->is_valid()) {
 | `Error` | [register_prefix_callable](#register_prefix_callable)(prefix: `String`, globalize: `Callable`, platforms: `PackedStringArray` = [], localize: `Callable` = Callable(), is_available: `Callable` = Callable()) |
 | `Error` | [register_prefix_folder](#register_prefix_folder)(prefix: `String`, folder: `String`, platforms: `PackedStringArray` = []) |
 | `PathInfo` | [resolve](#resolve)(path: `String`) const |
+| `String` | [resolve_engine_path](#resolve_engine_path)(path: `String`) const |
 | `PathInfo` | [resolve_safe](#resolve_safe)(path: `String`, for_write: `bool`, allowed_roots: `PackedStringArray` = []) const |
 | `Error` | [unregister_prefix](#unregister_prefix)(prefix: `String`, platforms: `PackedStringArray` = []) |
 
@@ -201,6 +205,15 @@ Registers a prefix that maps to `folder`, see `create_folder_logic()` and `regis
 `PathInfo` **resolve**(path: `String`) const
 
 Resolves `path` into a `PathInfo`. `path` is a prefixed path, an OS path below a known prefix, or a path relative to `res://`. Separators (`\` to `/`), the case of the prefix and `.`/`..` segments are normalized. An unknown prefix gives an invalid result instead of the unchanged input.
+
+### resolve_engine_path
+`String` **resolve_engine_path**(path: `String`) const
+
+Follows the prefix chain of `path` until it reaches `res://`, `user://` or `uid://`, and returns that path with `.`/`..` segments resolved. For example `streaming://levels/a.json` returns `res://streaming_assets/levels/a.json` after `register_prefix_folder("streaming://", "res://streaming_assets")`. A prefix whose folder uses another prefix is followed through it (at most 8 steps).
+
+Returns `path` unchanged if it has no registered prefix, if a prefix in the chain is unavailable, or if the chain ends in an OS path or loops. Engine paths are returned unchanged.
+
+`FileAccess`, `DirAccess` and `ResourceLoader` call this method, so that a prefix that points into `res://` reads from the PCK in exported projects. `ResourceLoader` uses the result only if it starts with `res://` or `uid://`.
 
 ### resolve_safe
 `PathInfo` **resolve_safe**(path: `String`, for_write: `bool`, allowed_roots: `PackedStringArray` = []) const

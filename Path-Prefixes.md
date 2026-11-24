@@ -16,8 +16,9 @@ Godot knows four path prefixes: `res://`, `user://`, `uid://` and `pipe://`. `Pa
 5\. [Default prefixes](#default-prefixes)<br>
 6\. [Resolving and localizing](#resolving-and-localizing)<br>
 7\. [Untrusted paths](#untrusted-paths)<br>
-8\. [Platforms](#platforms)<br>
-9\. [Limitations](#limitations)
+8\. [Prefixes into res:// and user://](#prefixes-into-res-and-user)<br>
+9\. [Platforms](#platforms)<br>
+10\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## Quick start
@@ -70,6 +71,7 @@ Prefix names consist of lowercase letters, digits and `_`, followed by `://`. `h
 | `unregister_prefix(prefix)`, `is_prefix_available(prefix)` | Remove or check a prefix. |
 | `globalize(path)` / `localize(path)` | Prefixed path <-> OS path. |
 | `resolve(path)` | `PathInfo` with every form of a path (`local_path`, `relative_path`, `global_path`, `prefix`). |
+| `resolve_engine_path(path)` | Follows a prefix chain to `res://`, `user://` or `uid://` (used by `FileAccess`, `DirAccess`, `ResourceLoader`). |
 | `resolve_safe(path, for_writing, allowed_roots)` | `resolve()` for untrusted paths. |
 | `create_os_path_logic()`, `create_system_dir_logic()`, `create_folder_logic()` | Ready-made logic. |
 
@@ -240,6 +242,39 @@ if (!info->is_valid()) {
 }
 ```
 
+## Prefixes into res:// and user://
+
+A prefix whose folder is inside `res://` or `user://` is passed on as that engine path, so in an exported project its files are read from the PCK (or the APK on Android), not looked up on the disk. `FileAccess.open()`, `file_exists()`, `DirAccess.open()`, `dir_exists_absolute()`, `make_dir_absolute()`, `make_dir_recursive_absolute()` and `remove_absolute()` do this through `resolve_engine_path()`; `ResourceLoader` does it for prefixes into `res://`. Chains are followed (`levels://` -> `streaming://levels` -> `res://streaming_assets/levels`), also through logic or callables that return a `res://` path.
+
+**GDScript**
+```gdscript
+PathPrefixServer.register_prefix_folder("streaming://", "res://streaming_assets")
+print(PathPrefixServer.resolve_engine_path("streaming://levels/a.json")) # res://streaming_assets/levels/a.json
+var text := FileAccess.get_file_as_string("streaming://levels/a.json") # from the PCK in an export
+var level := load("streaming://levels/a.tres") # same cache entry as res://streaming_assets/levels/a.tres
+```
+
+**C#**
+```csharp
+PathPrefixServer.RegisterPrefixFolder("streaming://", "res://streaming_assets");
+GD.Print(PathPrefixServer.ResolveEnginePath("streaming://levels/a.json")); // res://streaming_assets/levels/a.json
+string text = FileAccess.GetFileAsString("streaming://levels/a.json"); // from the PCK in an export
+Resource level = GD.Load("streaming://levels/a.tres"); // same cache entry as res://streaming_assets/levels/a.tres
+```
+
+**C++ (GDExtension)**
+```cpp
+PathPrefixServer::get_singleton()->register_prefix_folder("streaming://", "res://streaming_assets");
+String path = PathPrefixServer::get_singleton()->resolve_engine_path("streaming://levels/a.json");
+String text = FileAccess::get_file_as_string("streaming://levels/a.json");
+Ref<Resource> level = ResourceLoader::get_singleton()->load("streaming://levels/a.tres");
+```
+
+- `FileAccess.get_path()`, `DirAccess.get_current_dir()` and `Resource.resource_path` return the engine path (`res://streaming_assets/...`), not the alias.
+- Resources loaded through a prefix into `user://` keep the prefixed `resource_path`, so saved references between mod files stay portable.
+- Prefixes that end in an OS path (`exec://`, `appdata://`, `temp://`) are globalized as before.
+- Writing through an alias into `res://` works as for `res://`: in the editor it writes into the project, in an export it is read-only.
+
 ## Platforms
 
 | Platform | `exec://` | Default prefixes | `pipe://` | Notes |
@@ -258,7 +293,9 @@ if (!info->is_valid()) {
 - In the editor `exec://` and `res://` are the same folder: `localize()` returns `res://`.
 - `global_path` is empty for `res://` files inside a PCK; there is nothing to reverse for them.
 - `resolve_safe()` does not resolve symbolic links or Windows short names before checking `allowed_roots`.
+- `DirAccess.change_dir("streaming://...")` and the static `FileAccess` helpers `get_modified_time()`, `get_md5()`, `get_sha256()` and `get_unix_permissions()` still globalize an alias to an OS path; for a `res://` alias in an export they do not find packed files.
+- Logic and callables of prefixes must not load resources: `ResourceLoader` may call them while it holds its internal lock.
 - Saved resources (`.tres`, `.tscn`) store paths with their prefix and load only where the same prefix is registered.
 
 Classes: [PathPrefixServer](Class-PathPrefixServer), [PathPrefix](Class-PathPrefix), [PathInfo](Class-PathInfo).
-Issue: #3
+Issue: #3, #87
