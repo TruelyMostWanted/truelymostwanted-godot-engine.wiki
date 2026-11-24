@@ -1,126 +1,113 @@
 # Camera settings
 
-`CameraSettingsServer` (domain `camera`) covers the player camera: field of view, the axis it is measured on, near and far clip planes, and three game-side motion intensities (camera shake, head bob, motion blur). It applies to every `Camera3D` in the group `camera_settings` (and cameras added with `add_camera()`) as `fov`, `keep_aspect`, `near` and `far`, in `APPLY_PHASE_SCENE`, before the main scene is loaded; the cameras of a scene get the values when they enter the tree. Not available in builds with `disable_3d=yes`.
+A field of view slider is a must for first-person games, and players who get motion sick want less camera shake and head bob. `CameraSettingsServer` is a ready-made [settings server](Settings-Servers) for the player camera: field of view, the axis it is measured on, the clip planes, and the intensity of camera shake, head bob and motion blur.
 
 <!-- toc -->
 **Contents**
 
-1\. [Quick start](#quick-start)<br>
-2\. [Values](#values)<br>
-3\. [Methods worth knowing](#methods-worth-knowing)<br>
-4\. [Signals](#signals)<br>
-5\. [Storage](#storage)<br>
-6\. [Notes](#notes)<br>
-7\. [UI binding](#ui-binding)
+1\. [How it works](#how-it-works)<br>
+2\. [Let the player change the field of view](#let-the-player-change-the-field-of-view)<br>
+3\. [Scale camera shake by the player's choice](#scale-camera-shake-by-the-players-choice)<br>
+4\. [React when the field of view changes](#react-when-the-field-of-view-changes)<br>
+5\. [Set the project defaults](#set-the-project-defaults)<br>
+6\. [Platforms](#platforms)<br>
+7\. [Limitations](#limitations)
 <!-- /toc -->
 
-## Quick start
+## How it works
 
-Read, change, apply and save through the server. Cameras get the group name from `get_camera_group()`. In C#, the methods of `SettingsServer` go through `Singleton`.
+`CameraSettingsServer` (domain `camera`) is an engine singleton. Every `Camera3D` in the group `camera_settings` gets the values when it enters the scene tree, also after a scene change, and every later change at once. Cutscene cameras outside the group are never touched. The first time a camera gets the settings, its own values are remembered and come back when you remove it. Shake, head bob and motion blur are **game-side** values: the server only stores them, and your camera code multiplies its effect with them.
+
+Full API: [CameraSettingsServer](Class-CameraSettingsServer), [CameraSettings](Class-CameraSettings).
+
+## Let the player change the field of view
+
+1. Add the player camera to the group `camera_settings` (Node dock > Groups), or call `add_camera()`.
+2. Connect a slider to `set_field_of_view()`.
 
 **GDScript**
 ```gdscript
-$Player/Camera3D.add_to_group(CameraSettingsServer.get_camera_group(), true)   # true: saved with the scene
-CameraSettingsServer.apply_mode = SettingsServer.APPLY_MODE_MANUAL      # optional, default applies at once
-print(CameraSettingsServer.get_field_of_view())                         # read
-CameraSettingsServer.set_field_of_view(90.0)                            # change (pending)
-CameraSettingsServer.set_keep_aspect(Camera3D.KEEP_WIDTH)
-CameraSettingsServer.apply()                                            # push to the cameras
-CameraSettingsServer.save()                                             # write now (autosave does it too)
+func _ready() -> void:
+	$FOV.value = CameraSettingsServer.get_field_of_view()
+
+func _on_fov_value_changed(value: float) -> void:
+	CameraSettingsServer.set_field_of_view(value) # Degrees.
 ```
 
 **C#**
 ```csharp
-GetNode<Camera3D>("Player/Camera3D").AddToGroup(CameraSettingsServer.GetCameraGroup(), true);
-CameraSettingsServer.Singleton.ApplyMode = SettingsServer.ApplyModeEnum.Manual;
-GD.Print(CameraSettingsServer.GetFieldOfView());
-CameraSettingsServer.SetFieldOfView(90.0f);
-CameraSettingsServer.SetKeepAspect(Camera3D.KeepAspectEnum.Width);
-CameraSettingsServer.Singleton.Apply();
-CameraSettingsServer.Singleton.Save();
+public override void _Ready() => GetNode<Slider>("FOV").Value = CameraSettingsServer.GetFieldOfView();
+
+private void OnFovValueChanged(double value) => CameraSettingsServer.SetFieldOfView((float)value);
 ```
 
 **C++ (GDExtension)**
 ```cpp
-#include <godot_cpp/classes/camera3d.hpp>
 #include <godot_cpp/classes/camera_settings_server.hpp>
-using namespace godot;
 
-CameraSettingsServer *camera = CameraSettingsServer::get_singleton();
-camera->set_apply_mode(SettingsServer::APPLY_MODE_MANUAL);
-camera->set_field_of_view(90.0);
-camera->set_keep_aspect(Camera3D::KEEP_WIDTH);
-camera->apply();
-camera->save();
+CameraSettingsServer::get_singleton()->add_camera(player_camera);
+CameraSettingsServer::get_singleton()->set_field_of_view(90.0);
 ```
 
-## Values
+`Camera3D` measures the angle vertically by default; `set_keep_aspect(Camera3D.KEEP_WIDTH)` measures it horizontally, as many PC games show it.
 
-One record, `CameraSettings`. Defaults are the project settings `settings/camera/*`. Values out of range are clamped with a warning.
+## Scale camera shake by the player's choice
 
-| Name | Type | Default | Applied to | Restart | Unsupported on |
-|---|---|---|---|---|---|
-| `enabled` | `bool` | `true` | `false` gives the managed cameras their authored values back | no | - |
-| `field_of_view` | `float`, 1 to 179 | `75.0` | `Camera3D.fov` | no | - |
-| `keep_aspect` | `Camera3D.KeepAspect` | `1` (keep height) | `Camera3D.keep_aspect` | no | - |
-| `near` | `float`, 0.001 to 10 | `0.05` | `Camera3D.near` | no | - |
-| `far` | `float`, 0.01 to 1000000 | `4000.0` | `Camera3D.far` (at least `near` + 0.01) | no | - |
-| `shake_intensity`, `head_bob_intensity`, `motion_blur_intensity` | `float`, 0 to 1 | `1.0` | game-side only (`SETTING_FLAG_NO_ENGINE_TARGET`); your game multiplies its effects with them | no | - |
+**GDScript**
+```gdscript
+func shake(strength: float) -> void:
+	_trauma = strength * CameraSettingsServer.get_shake_intensity() # 0 = off.
+```
 
+**C#**
+```csharp
+public void Shake(float strength) => _trauma = strength * CameraSettingsServer.GetShakeIntensity();
+```
 
-## Methods worth knowing
+**C++ (GDExtension)**
+```cpp
+trauma = strength * CameraSettingsServer::get_singleton()->get_shake_intensity();
+```
 
-| Method | Use |
-|---|---|
-| `get/set_field_of_view()`, `get/set_keep_aspect()`, `get/set_near()`, `get/set_far()` | camera values |
-| `get/set_shake_intensity()`, `get/set_head_bob_intensity()`, `get/set_motion_blur_intensity()` | game-side motion values |
-| `is_enabled()`, `set_enabled()` | switch the settings on or off for the managed cameras |
-| `get_camera_group()` | group name `camera_settings` |
-| `add_camera(camera)`, `remove_camera(camera)`, `has_camera()`, `get_managed_cameras()` | cameras created in code or outside the group; `remove_camera()` restores authored values |
-| `apply_to_cameras()` | for cameras that joined the group while already in the tree |
-| `is_value_supported(name)`, `apply()`, `revert()`, `reset_to_defaults()`, `reset_value()`, `save()` | from `SettingsServer`; in C# through `Singleton` |
+## React when the field of view changes
 
+`field_of_view_changed(fov)` is emitted when the new value reached the cameras. A game that zooms while aiming takes it as the base.
 
-## Signals
+**GDScript**
+```gdscript
+func _ready() -> void:
+	CameraSettingsServer.field_of_view_changed.connect(func(fov): _base_fov = fov)
 
-The signals of `SettingsServer`; the domain adds none.
+func _process(_delta: float) -> void:
+	$Camera3D.fov = _base_fov * (0.6 if Input.is_action_pressed(&"aim") else 1.0)
+```
 
-| Signal | When it fires | Typical use |
-|---|---|---|
-| `value_changed(name, value)` | a pending value changed (in manual mode before it is applied) | update the control of that value |
-| `applied(names)` | values were pushed to the engine, also when a canceled confirmation restores the old ones | refresh dependent UI |
-| `reset()` | after `reset_to_defaults()` | reload all controls |
-| `loaded()` | `load()` finished, also without a file | fill the menu at startup |
-| `saved()` | `save()` wrote the file | show a "saved" hint |
-| `read_from_engine_finished()` | `read_from_engine()` finished | resync the menu with the engine |
-| `restart_required(names)` | a restart-flagged value differs from the one the engine started with | show a restart hint |
-| `confirmation_requested(timeout_sec)`, `confirmation_finished(kept)` | `apply_with_confirmation()` started or ended | countdown dialog with keep and revert |
+**C#**
+```csharp
+public override void _Ready() =>
+    CameraSettingsServer.Singleton.FieldOfViewChanged += fov => _baseFov = fov;
+```
 
+**C++ (GDExtension)**
+```cpp
+CameraSettingsServer::get_singleton()->connect("field_of_view_changed",
+		callable_mp(this, &PlayerCamera::on_field_of_view_changed));
+```
 
-## Storage
+## Set the project defaults
 
-| | |
-|---|---|
-| File | `user://settings/camera.ini` |
-| Format | one record: INI (default), JSON, XML or TOML, never CSV |
-| Project defaults | `settings/camera/field_of_view` (75), `settings/camera/keep_aspect`, `settings/camera/near` (0.05), `settings/camera/far` (4000); a resource in `settings/defaults/camera` replaces them |
+The defaults are in **Project Settings > Settings > Camera** (advanced settings).
 
-Order of precedence: player's file > project settings; there are no command-line options.
+![Project Settings, section Settings > Camera](images/Camera-Settings/ps-settings-camera.png)
 
-<!-- storage: per-domain path pending #15 -->
+## Platforms
 
-Other project settings: `settings/storage/format` (INI by default), `settings/storage/autosave` (default `true`, saves at the end of the frame after a change). All settings of the base: [Settings-Servers](Settings-Servers#project-settings).
+All platforms, including the Web. The server costs nothing per frame.
 
-## Notes
+## Limitations
 
-- Cameras outside the group (cutscenes) and cameras of a scene open in the editor are not changed. The first time a camera gets the settings, its own values are remembered (authored values); `reset_to_defaults()` sets the project defaults, not the authored values.
-- A game that sets `fov` on a managed camera itself (zoom while aiming) keeps it until the next change of the settings; zoom relative to `get_field_of_view()`.
-- `Camera3D` measures `fov` vertically by default (`KEEP_HEIGHT`); `KEEP_WIDTH` measures the same angle horizontally. The server does not convert between them.
-- `read_from_engine()` keeps the values last pushed. The domain costs nothing per frame and runs on every platform, including the Web (settings file in IndexedDB).
+- Only cameras in the group or added with `add_camera()`; no `Camera2D`.
+- No conversion between vertical and horizontal field of view.
+- A game that sets `fov` on a managed camera keeps its value until the next settings change.
 
-## UI binding
-
-A field-of-view slider and a "horizontal FOV" check box call `set_field_of_view()` and `set_keep_aspect()`. Menus with Apply and Cancel, confirmation dialogs and option lists: [Settings-Servers](Settings-Servers#apply-modes-and-the-options-menu).
-
-Classes: [CameraSettingsServer](Class-CameraSettingsServer), [CameraSettings](Class-CameraSettings), [SettingsServer](Class-SettingsServer).
-Issue: #28
+Issues: #28, #173

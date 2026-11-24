@@ -11,40 +11,45 @@ Settings server for the shadow atlases (size, bit depth, quadrant subdivisions) 
 2\. [Tutorials](#tutorials)<br>
 3\. [Properties](#properties)<br>
 4\. [Methods](#methods)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [add_viewport](#add_viewport)<br>
-&emsp;5.2\. [get_directional_shadow_atlas_size](#get_directional_shadow_atlas_size)<br>
-&emsp;5.3\. [get_directional_soft_shadow_filter_quality](#get_directional_soft_shadow_filter_quality)<br>
-&emsp;5.4\. [get_positional_shadow_atlas_quadrant_subdiv](#get_positional_shadow_atlas_quadrant_subdiv)<br>
-&emsp;5.5\. [get_positional_shadow_atlas_size](#get_positional_shadow_atlas_size)<br>
-&emsp;5.6\. [get_positional_soft_shadow_filter_quality](#get_positional_soft_shadow_filter_quality)<br>
-&emsp;5.7\. [get_unsupported_setting_names](#get_unsupported_setting_names)<br>
-&emsp;5.8\. [get_viewport_group](#get_viewport_group)<br>
-&emsp;5.9\. [has_viewport](#has_viewport)<br>
-&emsp;5.10\. [is_directional_shadow_16_bits_enabled](#is_directional_shadow_16_bits_enabled)<br>
-&emsp;5.11\. [is_positional_shadow_atlas_16_bits_enabled](#is_positional_shadow_atlas_16_bits_enabled)<br>
-&emsp;5.12\. [is_renderer_supported](#is_renderer_supported)<br>
-&emsp;5.13\. [remove_viewport](#remove_viewport)<br>
-&emsp;5.14\. [set_directional_shadow_16_bits](#set_directional_shadow_16_bits)<br>
-&emsp;5.15\. [set_directional_shadow_atlas_size](#set_directional_shadow_atlas_size)<br>
-&emsp;5.16\. [set_directional_soft_shadow_filter_quality](#set_directional_soft_shadow_filter_quality)<br>
-&emsp;5.17\. [set_positional_shadow_atlas_16_bits](#set_positional_shadow_atlas_16_bits)<br>
-&emsp;5.18\. [set_positional_shadow_atlas_quadrant_subdiv](#set_positional_shadow_atlas_quadrant_subdiv)<br>
-&emsp;5.19\. [set_positional_shadow_atlas_size](#set_positional_shadow_atlas_size)<br>
-&emsp;5.20\. [set_positional_soft_shadow_filter_quality](#set_positional_soft_shadow_filter_quality)
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [directional_shadow_atlas_size_changed(size: `int`)](#directional_shadow_atlas_size_changedsize-int)<br>
+&emsp;5.2\. [directional_soft_shadow_filter_quality_changed(quality: `RenderingServer.ShadowQuality`)](#directional_soft_shadow_filter_quality_changedquality-renderingservershadowquality)<br>
+&emsp;5.3\. [positional_shadow_atlas_size_changed(size: `int`)](#positional_shadow_atlas_size_changedsize-int)<br>
+&emsp;5.4\. [positional_soft_shadow_filter_quality_changed(quality: `RenderingServer.ShadowQuality`)](#positional_soft_shadow_filter_quality_changedquality-renderingservershadowquality)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [add_viewport](#add_viewport)<br>
+&emsp;6.2\. [get_directional_shadow_atlas_size](#get_directional_shadow_atlas_size)<br>
+&emsp;6.3\. [get_directional_soft_shadow_filter_quality](#get_directional_soft_shadow_filter_quality)<br>
+&emsp;6.4\. [get_positional_shadow_atlas_quadrant_subdiv](#get_positional_shadow_atlas_quadrant_subdiv)<br>
+&emsp;6.5\. [get_positional_shadow_atlas_size](#get_positional_shadow_atlas_size)<br>
+&emsp;6.6\. [get_positional_soft_shadow_filter_quality](#get_positional_soft_shadow_filter_quality)<br>
+&emsp;6.7\. [get_unsupported_setting_names](#get_unsupported_setting_names)<br>
+&emsp;6.8\. [get_viewport_group](#get_viewport_group)<br>
+&emsp;6.9\. [has_viewport](#has_viewport)<br>
+&emsp;6.10\. [is_directional_shadow_16_bits_enabled](#is_directional_shadow_16_bits_enabled)<br>
+&emsp;6.11\. [is_positional_shadow_atlas_16_bits_enabled](#is_positional_shadow_atlas_16_bits_enabled)<br>
+&emsp;6.12\. [is_renderer_supported](#is_renderer_supported)<br>
+&emsp;6.13\. [remove_viewport](#remove_viewport)<br>
+&emsp;6.14\. [set_directional_shadow_16_bits](#set_directional_shadow_16_bits)<br>
+&emsp;6.15\. [set_directional_shadow_atlas_size](#set_directional_shadow_atlas_size)<br>
+&emsp;6.16\. [set_directional_soft_shadow_filter_quality](#set_directional_soft_shadow_filter_quality)<br>
+&emsp;6.17\. [set_positional_shadow_atlas_16_bits](#set_positional_shadow_atlas_16_bits)<br>
+&emsp;6.18\. [set_positional_shadow_atlas_quadrant_subdiv](#set_positional_shadow_atlas_quadrant_subdiv)<br>
+&emsp;6.19\. [set_positional_shadow_atlas_size](#set_positional_shadow_atlas_size)<br>
+&emsp;6.20\. [set_positional_soft_shadow_filter_quality](#set_positional_soft_shadow_filter_quality)
 <!-- /toc -->
 
 ## Description
 
-[VideoShadowSettingsServer](Class-VideoShadowSettingsServer) is the settings domain `"video_shadow"`: it stores the directional shadow map (`RenderingServer.directional_shadow_atlas_set_size()`), the positional shadow atlas of omni and spot lights (`Viewport.positional_shadow_atlas_size`, `Viewport.positional_shadow_atlas_16_bits`, `Viewport.positional_shadow_atlas_quad_0` to `Viewport.positional_shadow_atlas_quad_3`) and the soft shadow filter quality (`RenderingServer.directional_soft_shadow_filter_set_quality()`, `RenderingServer.positional_soft_shadow_filter_set_quality()`) for the player. Every value takes effect at once. The settings resource is a [VideoShadowSettings](Class-VideoShadowSettings); the file is `user://settings/video_shadow.ini` by default, in the format of `settings/storage/format`.
+[VideoShadowSettingsServer](Class-VideoShadowSettingsServer) is the settings domain `"video_shadow"`: it stores the directional shadow map (`RenderingServer.directional_shadow_atlas_set_size()`), the positional shadow atlas of omni and spot lights (`Viewport.positional_shadow_atlas_size`, `Viewport.positional_shadow_atlas_16_bits`, `Viewport.positional_shadow_atlas_quad_0` to `Viewport.positional_shadow_atlas_quad_3`) and the soft shadow filter quality (`RenderingServer.directional_soft_shadow_filter_set_quality()`, `RenderingServer.positional_soft_shadow_filter_set_quality()`) for the player. Every value takes effect at once. The settings resource is a [VideoShadowSettings](Class-VideoShadowSettings); the file is `user://settings/video_shadow.ini` by default, in the format of `ProjectSettings.settings/storage/format`.
 
-When the game starts, the stored values are applied in `SettingsServer.APPLY_PHASE_SCENE`, after the root viewport exists and before the main scene is loaded. Values set earlier wait until then. The defaults are the project settings (`rendering/lights_and_shadows/directional_shadow/size`, `rendering/lights_and_shadows/directional_shadow/16_bits`, `rendering/lights_and_shadows/directional_shadow/soft_shadow_filter_quality`, `rendering/lights_and_shadows/positional_shadow/atlas_size`, `rendering/lights_and_shadows/positional_shadow/atlas_16_bits`, `rendering/lights_and_shadows/positional_shadow/atlas_quadrant_0_subdiv` to `rendering/lights_and_shadows/positional_shadow/atlas_quadrant_3_subdiv`, `rendering/lights_and_shadows/positional_shadow/soft_shadow_filter_quality`), with their feature overrides such as `.mobile`.
+When the game starts, the stored values are applied in `SettingsServer.APPLY_PHASE_SCENE`, after the root viewport exists and before the main scene is loaded. Values set earlier wait until then. The defaults are the project settings (`ProjectSettings.rendering/lights_and_shadows/directional_shadow/size`, `ProjectSettings.rendering/lights_and_shadows/directional_shadow/16_bits`, `ProjectSettings.rendering/lights_and_shadows/directional_shadow/soft_shadow_filter_quality`, `ProjectSettings.rendering/lights_and_shadows/positional_shadow/atlas_size`, `ProjectSettings.rendering/lights_and_shadows/positional_shadow/atlas_16_bits`, `ProjectSettings.rendering/lights_and_shadows/positional_shadow/atlas_quadrant_0_subdiv` to `ProjectSettings.rendering/lights_and_shadows/positional_shadow/atlas_quadrant_3_subdiv`, `ProjectSettings.rendering/lights_and_shadows/positional_shadow/soft_shadow_filter_quality`), with their feature overrides such as `.mobile`.
 
-**Further viewports:** the positional atlas values also go to the viewports added with [add_viewport()](#add_viewport) and to every [Viewport](https://docs.godotengine.org/en/stable/classes/class_viewport.html) in the group [get_viewport_group()](#get_viewport_group), for example a [SubViewport](https://docs.godotengine.org/en/stable/classes/class_subviewport.html) that renders the 3D world. The directional shadow map and both filter qualities are global.
+**Further viewports:** the positional atlas values also go to the viewports added with `add_viewport()` and to every [Viewport](https://docs.godotengine.org/en/stable/classes/class_viewport.html) in the group `get_viewport_group()`, for example a [SubViewport](https://docs.godotengine.org/en/stable/classes/class_subviewport.html) that renders the 3D world. The directional shadow map and both filter qualities are global.
 
 **Atlas sizes:** rounded up to a power of two, like the renderers do, so the stored value is the size the atlas gets. Values out of range are clamped to `256` to `16384` with a warning; `positional_shadow_atlas_size` also accepts `0`, which disables positional shadows. An enum value out of range is replaced by the default. Changing a size or a bit depth reallocates the atlas on the next frame that draws shadows (a short hitch); setting the same value again costs nothing.
 
-**Renderers:** Forward+, Mobile and Compatibility (default in the Web export) use every value, so [get_unsupported_setting_names()](#get_unsupported_setting_names) is empty. The Compatibility renderer has three filter levels only (see `VideoShadowSettings.directional_soft_shadow_filter_quality`).
+**Renderers:** Forward+, Mobile and Compatibility (default in the Web export) use every value, so `get_unsupported_setting_names()` is empty. The Compatibility renderer has three filter levels only (see `VideoShadowSettings.directional_soft_shadow_filter_quality`).
 
 **GDScript**
 ```gdscript
@@ -108,10 +113,10 @@ None.
 |---|---|
 | `void` | [add_viewport](#add_viewport)(viewport: `Viewport`) |
 | `int` | [get_directional_shadow_atlas_size](#get_directional_shadow_atlas_size)() const |
-| `int` (`RenderingServer.ShadowQuality`) | [get_directional_soft_shadow_filter_quality](#get_directional_soft_shadow_filter_quality)() const |
-| `int` (`Viewport.PositionalShadowAtlasQuadrantSubdiv`) | [get_positional_shadow_atlas_quadrant_subdiv](#get_positional_shadow_atlas_quadrant_subdiv)(quadrant: `int`) const |
+| `RenderingServer.ShadowQuality` | [get_directional_soft_shadow_filter_quality](#get_directional_soft_shadow_filter_quality)() const |
+| `Viewport.PositionalShadowAtlasQuadrantSubdiv` | [get_positional_shadow_atlas_quadrant_subdiv](#get_positional_shadow_atlas_quadrant_subdiv)(quadrant: `int`) const |
 | `int` | [get_positional_shadow_atlas_size](#get_positional_shadow_atlas_size)() const |
-| `int` (`RenderingServer.ShadowQuality`) | [get_positional_soft_shadow_filter_quality](#get_positional_soft_shadow_filter_quality)() const |
+| `RenderingServer.ShadowQuality` | [get_positional_soft_shadow_filter_quality](#get_positional_soft_shadow_filter_quality)() const |
 | `PackedStringArray` | [get_unsupported_setting_names](#get_unsupported_setting_names)() const |
 | `StringName` | [get_viewport_group](#get_viewport_group)() static |
 | `bool` | [has_viewport](#has_viewport)(viewport: `Viewport`) const |
@@ -127,12 +132,32 @@ None.
 | `void` | [set_positional_shadow_atlas_size](#set_positional_shadow_atlas_size)(size: `int`) |
 | `void` | [set_positional_soft_shadow_filter_quality](#set_positional_soft_shadow_filter_quality)(quality: `RenderingServer.ShadowQuality`) |
 
+## Signals
+
+### directional_shadow_atlas_size_changed(size: `int`)
+
+Emitted once when a changed `VideoShadowSettings.directional_shadow_atlas_size` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+### directional_soft_shadow_filter_quality_changed(quality: `RenderingServer.ShadowQuality`)
+
+Emitted once when a changed `VideoShadowSettings.directional_soft_shadow_filter_quality` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+### positional_shadow_atlas_size_changed(size: `int`)
+
+Emitted once when a changed `VideoShadowSettings.positional_shadow_atlas_size` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+Use it for a [SubViewport](https://docs.godotengine.org/en/stable/classes/class_subviewport.html) with omni or spot light shadows.
+
+### positional_soft_shadow_filter_quality_changed(quality: `RenderingServer.ShadowQuality`)
+
+Emitted once when a changed `VideoShadowSettings.positional_soft_shadow_filter_quality` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
 ## Method Descriptions
 
 ### add_viewport
 `void` **add_viewport**(viewport: `Viewport`)
 
-Adds a further viewport (for example a [SubViewport](https://docs.godotengine.org/en/stable/classes/class_subviewport.html) that renders the 3D world) that gets the positional atlas values at once and every later change, like the root viewport. The directional shadow map and the filter qualities are global, not per viewport. A freed viewport is dropped on its own. See also [get_viewport_group()](#get_viewport_group).
+Adds a further viewport (for example a [SubViewport](https://docs.godotengine.org/en/stable/classes/class_subviewport.html) that renders the 3D world) that gets the positional atlas values at once and every later change, like the root viewport. The directional shadow map and the filter qualities are global, not per viewport. A freed viewport is dropped on its own. See also `get_viewport_group()`.
 
 ### get_directional_shadow_atlas_size
 `int` **get_directional_shadow_atlas_size**() const
@@ -140,12 +165,12 @@ Adds a further viewport (for example a [SubViewport](https://docs.godotengine.or
 Returns the pending size of the directional shadow map. See `VideoShadowSettings.directional_shadow_atlas_size`.
 
 ### get_directional_soft_shadow_filter_quality
-`int` (`RenderingServer.ShadowQuality`) **get_directional_soft_shadow_filter_quality**() const
+`RenderingServer.ShadowQuality` **get_directional_soft_shadow_filter_quality**() const
 
 Returns the pending soft shadow filter quality of directional lights. See `VideoShadowSettings.directional_soft_shadow_filter_quality`.
 
 ### get_positional_shadow_atlas_quadrant_subdiv
-`int` (`Viewport.PositionalShadowAtlasQuadrantSubdiv`) **get_positional_shadow_atlas_quadrant_subdiv**(quadrant: `int`) const
+`Viewport.PositionalShadowAtlasQuadrantSubdiv` **get_positional_shadow_atlas_quadrant_subdiv**(quadrant: `int`) const
 
 Returns the pending subdivision of the quadrant `quadrant` (`0` to `3`) of the positional shadow atlas. See `VideoShadowSettings.positional_shadow_atlas_quad_0`.
 
@@ -155,7 +180,7 @@ Returns the pending subdivision of the quadrant `quadrant` (`0` to `3`) of the p
 Returns the pending size of the positional shadow atlas. See `VideoShadowSettings.positional_shadow_atlas_size`.
 
 ### get_positional_soft_shadow_filter_quality
-`int` (`RenderingServer.ShadowQuality`) **get_positional_soft_shadow_filter_quality**() const
+`RenderingServer.ShadowQuality` **get_positional_soft_shadow_filter_quality**() const
 
 Returns the pending soft shadow filter quality of omni and spot lights. See `VideoShadowSettings.positional_soft_shadow_filter_quality`.
 
@@ -167,12 +192,12 @@ Returns the names of the values the current renderer ignores, for example to gra
 ### get_viewport_group
 `StringName` **get_viewport_group**() static
 
-Returns the group `&"video_shadow_settings"`. Every [Viewport](https://docs.godotengine.org/en/stable/classes/class_viewport.html) in this group gets the positional atlas values when it enters the tree and every later change while it is in the tree, without [add_viewport()](#add_viewport).
+Returns the group `&"video_shadow_settings"`. Every [Viewport](https://docs.godotengine.org/en/stable/classes/class_viewport.html) in this group gets the positional atlas values when it enters the tree and every later change while it is in the tree, without `add_viewport()`.
 
 ### has_viewport
 `bool` **has_viewport**(viewport: `Viewport`) const
 
-Returns `true` if `viewport` was added with [add_viewport()](#add_viewport).
+Returns `true` if `viewport` was added with `add_viewport()`.
 
 ### is_directional_shadow_16_bits_enabled
 `bool` **is_directional_shadow_16_bits_enabled**() const
@@ -192,7 +217,7 @@ Returns `true` if the current renderer uses the value `name`. Forward+, Mobile a
 ### remove_viewport
 `void` **remove_viewport**(viewport: `Viewport`)
 
-Removes a viewport added with [add_viewport()](#add_viewport). It keeps its current values.
+Removes a viewport added with `add_viewport()`. It keeps its current values.
 
 ### set_directional_shadow_16_bits
 `void` **set_directional_shadow_16_bits**(enabled: `bool`)

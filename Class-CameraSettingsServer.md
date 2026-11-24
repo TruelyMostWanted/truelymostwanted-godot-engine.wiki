@@ -11,38 +11,46 @@ Settings server for the player camera: field of view, clip planes and motion val
 2\. [Tutorials](#tutorials)<br>
 3\. [Properties](#properties)<br>
 4\. [Methods](#methods)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [add_camera](#add_camera)<br>
-&emsp;5.2\. [apply_to_cameras](#apply_to_cameras)<br>
-&emsp;5.3\. [get_camera_group](#get_camera_group)<br>
-&emsp;5.4\. [get_far](#get_far)<br>
-&emsp;5.5\. [get_field_of_view](#get_field_of_view)<br>
-&emsp;5.6\. [get_head_bob_intensity](#get_head_bob_intensity)<br>
-&emsp;5.7\. [get_keep_aspect](#get_keep_aspect)<br>
-&emsp;5.8\. [get_managed_cameras](#get_managed_cameras)<br>
-&emsp;5.9\. [get_motion_blur_intensity](#get_motion_blur_intensity)<br>
-&emsp;5.10\. [get_near](#get_near)<br>
-&emsp;5.11\. [get_shake_intensity](#get_shake_intensity)<br>
-&emsp;5.12\. [has_camera](#has_camera)<br>
-&emsp;5.13\. [is_enabled](#is_enabled)<br>
-&emsp;5.14\. [remove_camera](#remove_camera)<br>
-&emsp;5.15\. [set_enabled](#set_enabled)<br>
-&emsp;5.16\. [set_far](#set_far)<br>
-&emsp;5.17\. [set_field_of_view](#set_field_of_view)<br>
-&emsp;5.18\. [set_head_bob_intensity](#set_head_bob_intensity)<br>
-&emsp;5.19\. [set_keep_aspect](#set_keep_aspect)<br>
-&emsp;5.20\. [set_motion_blur_intensity](#set_motion_blur_intensity)<br>
-&emsp;5.21\. [set_near](#set_near)<br>
-&emsp;5.22\. [set_shake_intensity](#set_shake_intensity)
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [far_changed(far: `float`)](#far_changedfar-float)<br>
+&emsp;5.2\. [field_of_view_changed(fov: `float`)](#field_of_view_changedfov-float)<br>
+&emsp;5.3\. [head_bob_intensity_changed(intensity: `float`)](#head_bob_intensity_changedintensity-float)<br>
+&emsp;5.4\. [keep_aspect_changed(keep_aspect: `Camera3D.KeepAspect`)](#keep_aspect_changedkeep_aspect-camera3dkeepaspect)<br>
+&emsp;5.5\. [motion_blur_intensity_changed(intensity: `float`)](#motion_blur_intensity_changedintensity-float)<br>
+&emsp;5.6\. [near_changed(near: `float`)](#near_changednear-float)<br>
+&emsp;5.7\. [shake_intensity_changed(intensity: `float`)](#shake_intensity_changedintensity-float)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [add_camera](#add_camera)<br>
+&emsp;6.2\. [apply_to_cameras](#apply_to_cameras)<br>
+&emsp;6.3\. [get_camera_group](#get_camera_group)<br>
+&emsp;6.4\. [get_far](#get_far)<br>
+&emsp;6.5\. [get_field_of_view](#get_field_of_view)<br>
+&emsp;6.6\. [get_head_bob_intensity](#get_head_bob_intensity)<br>
+&emsp;6.7\. [get_keep_aspect](#get_keep_aspect)<br>
+&emsp;6.8\. [get_managed_cameras](#get_managed_cameras)<br>
+&emsp;6.9\. [get_motion_blur_intensity](#get_motion_blur_intensity)<br>
+&emsp;6.10\. [get_near](#get_near)<br>
+&emsp;6.11\. [get_shake_intensity](#get_shake_intensity)<br>
+&emsp;6.12\. [has_camera](#has_camera)<br>
+&emsp;6.13\. [is_enabled](#is_enabled)<br>
+&emsp;6.14\. [remove_camera](#remove_camera)<br>
+&emsp;6.15\. [set_enabled](#set_enabled)<br>
+&emsp;6.16\. [set_far](#set_far)<br>
+&emsp;6.17\. [set_field_of_view](#set_field_of_view)<br>
+&emsp;6.18\. [set_head_bob_intensity](#set_head_bob_intensity)<br>
+&emsp;6.19\. [set_keep_aspect](#set_keep_aspect)<br>
+&emsp;6.20\. [set_motion_blur_intensity](#set_motion_blur_intensity)<br>
+&emsp;6.21\. [set_near](#set_near)<br>
+&emsp;6.22\. [set_shake_intensity](#set_shake_intensity)
 <!-- /toc -->
 
 ## Description
 
 [CameraSettingsServer](Class-CameraSettingsServer) is the settings domain `"camera"`: it stores the field of view, whether it is vertical or horizontal, the near and far clip plane, and the game-side motion values (camera shake, head bob, motion blur) for the player. The settings resource is a [CameraSettings](Class-CameraSettings); the file is `user://settings/camera.ini` by default, in the format of `ProjectSettings.settings/storage/format`.
 
-**Which cameras:** every [Camera3D](https://docs.godotengine.org/en/stable/classes/class_camera3d.html) in the group `"camera_settings"` ([get_camera_group()](#get_camera_group)) gets the values when it enters the scene tree, also after a scene change, and every later change at once. Cameras can also be passed to [add_camera()](#add_camera). Cameras outside the group, such as cutscene cameras, are never changed, also when they are current. In the editor, the cameras of the edited scene are not changed.
+**Which cameras:** every [Camera3D](https://docs.godotengine.org/en/stable/classes/class_camera3d.html) in the group `"camera_settings"` (`get_camera_group()`) gets the values when it enters the scene tree, also after a scene change, and every later change at once. Cameras can also be passed to `add_camera()`. Cameras outside the group, such as cutscene cameras, are never changed, also when they are current. In the editor, the cameras of the edited scene are not changed.
 
-**Authored values:** the first time a camera gets the settings, its own `Camera3D.fov`, `Camera3D.keep_aspect`, `Camera3D.near` and `Camera3D.far` are remembered. [remove_camera()](#remove_camera) and `CameraSettings.enabled` = `false` give them back.
+**Authored values:** the first time a camera gets the settings, its own `Camera3D.fov`, `Camera3D.keep_aspect`, `Camera3D.near` and `Camera3D.far` are remembered. `remove_camera()` and `CameraSettings.enabled` = `false` give them back.
 
 The defaults are the project settings `ProjectSettings.settings/camera/field_of_view`, `ProjectSettings.settings/camera/keep_aspect`, `ProjectSettings.settings/camera/near` and `ProjectSettings.settings/camera/far`. The domain is applied in `SettingsServer.APPLY_PHASE_SCENE`, before the main scene is loaded. Values out of range are clamped with a warning.
 
@@ -77,8 +85,6 @@ private void OnFieldOfViewValueChanged(double value)
 }
 ```
 
-**Note:** In C#, the static class `CameraSettingsServer` only has the methods of this class. The methods of [SettingsServer](Class-SettingsServer) are called through `CameraSettingsServer.Singleton`.
-
 **Note:** This class does not exist when the engine is built with `disable_3d=yes`.
 
 **C++ (GDExtension)**
@@ -111,7 +117,7 @@ None.
 | `float` | [get_far](#get_far)() const |
 | `float` | [get_field_of_view](#get_field_of_view)() const |
 | `float` | [get_head_bob_intensity](#get_head_bob_intensity)() const |
-| `int` (`Camera3D.KeepAspect`) | [get_keep_aspect](#get_keep_aspect)() const |
+| `Camera3D.KeepAspect` | [get_keep_aspect](#get_keep_aspect)() const |
 | `Array[Camera3D]` | [get_managed_cameras](#get_managed_cameras)() const |
 | `float` | [get_motion_blur_intensity](#get_motion_blur_intensity)() const |
 | `float` | [get_near](#get_near)() const |
@@ -128,6 +134,46 @@ None.
 | `void` | [set_near](#set_near)(near: `float`) |
 | `void` | [set_shake_intensity](#set_shake_intensity)(intensity: `float`) |
 
+## Signals
+
+### far_changed(far: `float`)
+
+Emitted once when a changed `CameraSettings.far` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+Use it to adapt fog or level of detail to the view distance.
+
+### field_of_view_changed(fov: `float`)
+
+Emitted once when a changed `CameraSettings.field_of_view` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+Use it for cameras that the domain does not manage, for example a weapon camera.
+
+### head_bob_intensity_changed(intensity: `float`)
+
+Emitted once when a changed `CameraSettings.head_bob_intensity` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+Scale the head bob of the game by it.
+
+### keep_aspect_changed(keep_aspect: `Camera3D.KeepAspect`)
+
+Emitted once when a changed `CameraSettings.keep_aspect` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+### motion_blur_intensity_changed(intensity: `float`)
+
+Emitted once when a changed `CameraSettings.motion_blur_intensity` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+Scale the motion blur effect of the game by it.
+
+### near_changed(near: `float`)
+
+Emitted once when a changed `CameraSettings.near` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+### shake_intensity_changed(intensity: `float`)
+
+Emitted once when a changed `CameraSettings.shake_intensity` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+Scale the camera shake of the game by it.
+
 ## Method Descriptions
 
 ### add_camera
@@ -138,7 +184,7 @@ Gives the settings to `camera` now and on every later change, for example a came
 ### apply_to_cameras
 `void` **apply_to_cameras**()
 
-Gives the settings to every camera in the group [get_camera_group()](#get_camera_group) that has not got them yet. Use it after adding a camera to the group while it is already in the scene tree; cameras that enter the tree in the group get the values without it.
+Gives the settings to every camera in the group `get_camera_group()` that has not got them yet. Use it after adding a camera to the group while it is already in the scene tree; cameras that enter the tree in the group get the values without it.
 
 ### get_camera_group
 `StringName` **get_camera_group**() static
@@ -161,14 +207,14 @@ Returns the pending field of view in degrees. See `CameraSettings.field_of_view`
 Returns the pending head bob intensity. See `CameraSettings.head_bob_intensity`.
 
 ### get_keep_aspect
-`int` (`Camera3D.KeepAspect`) **get_keep_aspect**() const
+`Camera3D.KeepAspect` **get_keep_aspect**() const
 
 Returns the pending FOV axis. See `CameraSettings.keep_aspect`.
 
 ### get_managed_cameras
 `Array[Camera3D]` **get_managed_cameras**() const
 
-Returns the cameras that have the settings now: the cameras in the group that entered the tree and the cameras passed to [add_camera()](#add_camera), without those freed or passed to [remove_camera()](#remove_camera).
+Returns the cameras that have the settings now: the cameras in the group that entered the tree and the cameras passed to `add_camera()`, without those freed or passed to `remove_camera()`.
 
 ### get_motion_blur_intensity
 `float` **get_motion_blur_intensity**() const
@@ -188,7 +234,7 @@ Returns the pending camera shake intensity. See `CameraSettings.shake_intensity`
 ### has_camera
 `bool` **has_camera**(camera: `Camera3D`) const
 
-Returns `true` if `camera` has the settings (see [get_managed_cameras()](#get_managed_cameras)).
+Returns `true` if `camera` has the settings (see `get_managed_cameras()`).
 
 ### is_enabled
 `bool` **is_enabled**() const

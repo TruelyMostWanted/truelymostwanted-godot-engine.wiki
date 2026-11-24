@@ -11,47 +11,57 @@ Settings server for windows and display: mode, size, screen, V-Sync, content sca
 2\. [Tutorials](#tutorials)<br>
 3\. [Properties](#properties)<br>
 4\. [Methods](#methods)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [clear_window_state](#clear_window_state)<br>
-&emsp;5.2\. [get_command_line_options](#get_command_line_options)<br>
-&emsp;5.3\. [get_content_scale_aspect](#get_content_scale_aspect)<br>
-&emsp;5.4\. [get_content_scale_factor](#get_content_scale_factor)<br>
-&emsp;5.5\. [get_content_scale_mode](#get_content_scale_mode)<br>
-&emsp;5.6\. [get_content_scale_stretch](#get_content_scale_stretch)<br>
-&emsp;5.7\. [get_hdr_max_luminance](#get_hdr_max_luminance)<br>
-&emsp;5.8\. [get_hdr_reference_luminance](#get_hdr_reference_luminance)<br>
-&emsp;5.9\. [get_screen](#get_screen)<br>
-&emsp;5.10\. [get_vsync_mode](#get_vsync_mode)<br>
-&emsp;5.11\. [get_window_mode](#get_window_mode)<br>
-&emsp;5.12\. [get_window_position](#get_window_position)<br>
-&emsp;5.13\. [get_window_size](#get_window_size)<br>
-&emsp;5.14\. [has_window_state](#has_window_state)<br>
-&emsp;5.15\. [is_always_on_top](#is_always_on_top)<br>
-&emsp;5.16\. [is_borderless](#is_borderless)<br>
-&emsp;5.17\. [is_hdr_output_requested](#is_hdr_output_requested)<br>
-&emsp;5.18\. [is_transparent](#is_transparent)<br>
-&emsp;5.19\. [is_unresizable](#is_unresizable)<br>
-&emsp;5.20\. [is_window_centered](#is_window_centered)<br>
-&emsp;5.21\. [place_main_window](#place_main_window)<br>
-&emsp;5.22\. [restore_window_state](#restore_window_state)<br>
-&emsp;5.23\. [save_window_state](#save_window_state)<br>
-&emsp;5.24\. [set_always_on_top](#set_always_on_top)<br>
-&emsp;5.25\. [set_borderless](#set_borderless)<br>
-&emsp;5.26\. [set_content_scale_aspect](#set_content_scale_aspect)<br>
-&emsp;5.27\. [set_content_scale_factor](#set_content_scale_factor)<br>
-&emsp;5.28\. [set_content_scale_mode](#set_content_scale_mode)<br>
-&emsp;5.29\. [set_content_scale_stretch](#set_content_scale_stretch)<br>
-&emsp;5.30\. [set_hdr_max_luminance](#set_hdr_max_luminance)<br>
-&emsp;5.31\. [set_hdr_output_requested](#set_hdr_output_requested)<br>
-&emsp;5.32\. [set_hdr_reference_luminance](#set_hdr_reference_luminance)<br>
-&emsp;5.33\. [set_screen](#set_screen)<br>
-&emsp;5.34\. [set_transparent](#set_transparent)<br>
-&emsp;5.35\. [set_unresizable](#set_unresizable)<br>
-&emsp;5.36\. [set_vsync_mode](#set_vsync_mode)<br>
-&emsp;5.37\. [set_window_centered](#set_window_centered)<br>
-&emsp;5.38\. [set_window_mode](#set_window_mode)<br>
-&emsp;5.39\. [set_window_position](#set_window_position)<br>
-&emsp;5.40\. [set_window_size](#set_window_size)
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [borderless_changed(enabled: `bool`)](#borderless_changedenabled-bool)<br>
+&emsp;5.2\. [content_scale_aspect_changed(aspect: `Window.ContentScaleAspect`)](#content_scale_aspect_changedaspect-windowcontentscaleaspect)<br>
+&emsp;5.3\. [content_scale_factor_changed(factor: `float`)](#content_scale_factor_changedfactor-float)<br>
+&emsp;5.4\. [content_scale_mode_changed(mode: `Window.ContentScaleMode`)](#content_scale_mode_changedmode-windowcontentscalemode)<br>
+&emsp;5.5\. [hdr_output_requested_changed(requested: `bool`)](#hdr_output_requested_changedrequested-bool)<br>
+&emsp;5.6\. [screen_changed(screen: `int`)](#screen_changedscreen-int)<br>
+&emsp;5.7\. [vsync_mode_changed(mode: `DisplayServer.VSyncMode`)](#vsync_mode_changedmode-displayservervsyncmode)<br>
+&emsp;5.8\. [window_mode_changed(mode: `DisplayServer.WindowMode`)](#window_mode_changedmode-displayserverwindowmode)<br>
+&emsp;5.9\. [window_size_changed(size: `Vector2i`)](#window_size_changedsize-vector2i)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [clear_window_state](#clear_window_state)<br>
+&emsp;6.2\. [get_command_line_options](#get_command_line_options)<br>
+&emsp;6.3\. [get_content_scale_aspect](#get_content_scale_aspect)<br>
+&emsp;6.4\. [get_content_scale_factor](#get_content_scale_factor)<br>
+&emsp;6.5\. [get_content_scale_mode](#get_content_scale_mode)<br>
+&emsp;6.6\. [get_content_scale_stretch](#get_content_scale_stretch)<br>
+&emsp;6.7\. [get_hdr_max_luminance](#get_hdr_max_luminance)<br>
+&emsp;6.8\. [get_hdr_reference_luminance](#get_hdr_reference_luminance)<br>
+&emsp;6.9\. [get_screen](#get_screen)<br>
+&emsp;6.10\. [get_vsync_mode](#get_vsync_mode)<br>
+&emsp;6.11\. [get_window_mode](#get_window_mode)<br>
+&emsp;6.12\. [get_window_position](#get_window_position)<br>
+&emsp;6.13\. [get_window_size](#get_window_size)<br>
+&emsp;6.14\. [has_window_state](#has_window_state)<br>
+&emsp;6.15\. [is_always_on_top](#is_always_on_top)<br>
+&emsp;6.16\. [is_borderless](#is_borderless)<br>
+&emsp;6.17\. [is_hdr_output_requested](#is_hdr_output_requested)<br>
+&emsp;6.18\. [is_transparent](#is_transparent)<br>
+&emsp;6.19\. [is_unresizable](#is_unresizable)<br>
+&emsp;6.20\. [is_window_centered](#is_window_centered)<br>
+&emsp;6.21\. [place_main_window](#place_main_window)<br>
+&emsp;6.22\. [restore_window_state](#restore_window_state)<br>
+&emsp;6.23\. [save_window_state](#save_window_state)<br>
+&emsp;6.24\. [set_always_on_top](#set_always_on_top)<br>
+&emsp;6.25\. [set_borderless](#set_borderless)<br>
+&emsp;6.26\. [set_content_scale_aspect](#set_content_scale_aspect)<br>
+&emsp;6.27\. [set_content_scale_factor](#set_content_scale_factor)<br>
+&emsp;6.28\. [set_content_scale_mode](#set_content_scale_mode)<br>
+&emsp;6.29\. [set_content_scale_stretch](#set_content_scale_stretch)<br>
+&emsp;6.30\. [set_hdr_max_luminance](#set_hdr_max_luminance)<br>
+&emsp;6.31\. [set_hdr_output_requested](#set_hdr_output_requested)<br>
+&emsp;6.32\. [set_hdr_reference_luminance](#set_hdr_reference_luminance)<br>
+&emsp;6.33\. [set_screen](#set_screen)<br>
+&emsp;6.34\. [set_transparent](#set_transparent)<br>
+&emsp;6.35\. [set_unresizable](#set_unresizable)<br>
+&emsp;6.36\. [set_vsync_mode](#set_vsync_mode)<br>
+&emsp;6.37\. [set_window_centered](#set_window_centered)<br>
+&emsp;6.38\. [set_window_mode](#set_window_mode)<br>
+&emsp;6.39\. [set_window_position](#set_window_position)<br>
+&emsp;6.40\. [set_window_size](#set_window_size)
 <!-- /toc -->
 
 ## Description
@@ -64,7 +74,7 @@ Changes of `VideoWindowSettings.window_mode`, `VideoWindowSettings.window_size` 
 
 The command line wins over the stored values: `--fullscreen`, `--maximized`, `--windowed`, `--resolution`, `--screen`, `--position`, `--always-on-top` and `--disable-vsync` are set as session overrides (see `SettingsServer.set_session_override()`): applied but never saved. A game embedded in the editor keeps the placement of the editor.
 
-Further windows (an inventory window, a second screen) are stored by node path in `VideoWindowSettings.window_states`: call [save_window_state()](#save_window_state) when the player moved or resized one, and the window gets its mode, size, position and screen back when it enters the scene tree again. [restore_window_state()](#restore_window_state) restores a window on demand, also before it is added to the tree (pass a key then).
+Further windows (an inventory window, a second screen) are stored by node path in `VideoWindowSettings.window_states`: call `save_window_state()` when the player moved or resized one, and the window gets its mode, size, position and screen back when it enters the scene tree again. `restore_window_state()` restores a window on demand, also before it is added to the tree (pass a key then).
 
 Without free windows (Android, iOS, Web, headless) the size, position, screen and window flags are stored but not applied; see `SettingsServer.is_value_supported()`. On the headless display server all values are kept by the domain and returned by `SettingsServer.read_from_engine()`.
 
@@ -111,10 +121,6 @@ video_window->set_window_size(Vector2i(1920, 1080));
 video_window->confirm_changes(); // Keep the new mode and size; saved now.
 ```
 
-> **Note:** In C#, the static class `VideoWindowSettingsServer` only has the methods of this class. The methods of `SettingsServer` (`ConfirmChanges()`, `Save()`, ...) are called through `VideoWindowSettingsServer.Singleton` (type `VideoWindowSettingsServerInstance`).
-
-> **Note:** Android, iOS and the Web export have no free windows: size, position, screen and window flags are stored but not applied. The Web export has no command line and switches to fullscreen only after a user gesture.
-
 ## Tutorials
 
 - [Guide: Video-Window-Settings](Video-Window-Settings)
@@ -130,15 +136,15 @@ None.
 |---|---|
 | `void` | [clear_window_state](#clear_window_state)(key: `String`) |
 | `Dictionary` | [get_command_line_options](#get_command_line_options)() static |
-| `int` (`Window.ContentScaleAspect`) | [get_content_scale_aspect](#get_content_scale_aspect)() const |
+| `Window.ContentScaleAspect` | [get_content_scale_aspect](#get_content_scale_aspect)() const |
 | `float` | [get_content_scale_factor](#get_content_scale_factor)() const |
-| `int` (`Window.ContentScaleMode`) | [get_content_scale_mode](#get_content_scale_mode)() const |
-| `int` (`Window.ContentScaleStretch`) | [get_content_scale_stretch](#get_content_scale_stretch)() const |
+| `Window.ContentScaleMode` | [get_content_scale_mode](#get_content_scale_mode)() const |
+| `Window.ContentScaleStretch` | [get_content_scale_stretch](#get_content_scale_stretch)() const |
 | `float` | [get_hdr_max_luminance](#get_hdr_max_luminance)() const |
 | `float` | [get_hdr_reference_luminance](#get_hdr_reference_luminance)() const |
 | `int` | [get_screen](#get_screen)() const |
-| `int` (`DisplayServer.VSyncMode`) | [get_vsync_mode](#get_vsync_mode)() const |
-| `int` (`DisplayServer.WindowMode`) | [get_window_mode](#get_window_mode)() const |
+| `DisplayServer.VSyncMode` | [get_vsync_mode](#get_vsync_mode)() const |
+| `DisplayServer.WindowMode` | [get_window_mode](#get_window_mode)() const |
 | `Vector2i` | [get_window_position](#get_window_position)() const |
 | `Vector2i` | [get_window_size](#get_window_size)() const |
 | `bool` | [has_window_state](#has_window_state)(key: `String`) const |
@@ -153,28 +159,70 @@ None.
 | `void` | [save_window_state](#save_window_state)(window: `Window`, key: `String` = `""`) |
 | `void` | [set_always_on_top](#set_always_on_top)(always_on_top: `bool`) |
 | `void` | [set_borderless](#set_borderless)(borderless: `bool`) |
-| `void` | [set_content_scale_aspect](#set_content_scale_aspect)(aspect: `int`) |
+| `void` | [set_content_scale_aspect](#set_content_scale_aspect)(aspect: `Window.ContentScaleAspect`) |
 | `void` | [set_content_scale_factor](#set_content_scale_factor)(factor: `float`) |
-| `void` | [set_content_scale_mode](#set_content_scale_mode)(mode: `int`) |
-| `void` | [set_content_scale_stretch](#set_content_scale_stretch)(stretch: `int`) |
+| `void` | [set_content_scale_mode](#set_content_scale_mode)(mode: `Window.ContentScaleMode`) |
+| `void` | [set_content_scale_stretch](#set_content_scale_stretch)(stretch: `Window.ContentScaleStretch`) |
 | `void` | [set_hdr_max_luminance](#set_hdr_max_luminance)(luminance: `float`) |
 | `void` | [set_hdr_output_requested](#set_hdr_output_requested)(requested: `bool`) |
 | `void` | [set_hdr_reference_luminance](#set_hdr_reference_luminance)(luminance: `float`) |
 | `void` | [set_screen](#set_screen)(screen: `int`) |
 | `void` | [set_transparent](#set_transparent)(transparent: `bool`) |
 | `void` | [set_unresizable](#set_unresizable)(unresizable: `bool`) |
-| `void` | [set_vsync_mode](#set_vsync_mode)(mode: `int`) |
+| `void` | [set_vsync_mode](#set_vsync_mode)(mode: `DisplayServer.VSyncMode`) |
 | `void` | [set_window_centered](#set_window_centered)(centered: `bool`) |
-| `void` | [set_window_mode](#set_window_mode)(mode: `int`) |
+| `void` | [set_window_mode](#set_window_mode)(mode: `DisplayServer.WindowMode`) |
 | `void` | [set_window_position](#set_window_position)(position: `Vector2i`) |
 | `void` | [set_window_size](#set_window_size)(size: `Vector2i`) |
+
+## Signals
+
+### borderless_changed(enabled: `bool`)
+
+Emitted once when a changed `VideoWindowSettings.borderless` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+### content_scale_aspect_changed(aspect: `Window.ContentScaleAspect`)
+
+Emitted once when a changed `VideoWindowSettings.content_scale_aspect` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+### content_scale_factor_changed(factor: `float`)
+
+Emitted once when a changed `VideoWindowSettings.content_scale_factor` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+Use it for UI that is not under the root window.
+
+### content_scale_mode_changed(mode: `Window.ContentScaleMode`)
+
+Emitted once when a changed `VideoWindowSettings.content_scale_mode` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+### hdr_output_requested_changed(requested: `bool`)
+
+Emitted once when a changed `VideoWindowSettings.hdr_output_requested` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+### screen_changed(screen: `int`)
+
+Emitted once when a changed `VideoWindowSettings.screen` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+### vsync_mode_changed(mode: `DisplayServer.VSyncMode`)
+
+Emitted once when a changed `VideoWindowSettings.vsync_mode` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+### window_mode_changed(mode: `DisplayServer.WindowMode`)
+
+Emitted once when a changed `VideoWindowSettings.window_mode` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+Use it to update the options menu or the mouse mode. A mode that needs a confirmation fires when it is applied and again with the old mode if the confirmation is canceled.
+
+### window_size_changed(size: `Vector2i`)
+
+Emitted once when a changed `VideoWindowSettings.window_size` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
 
 ## Method Descriptions
 
 ### clear_window_state
 `void` **clear_window_state**(key: `String`)
 
-Removes the stored state of the window with this key (its node path or the key passed to [save_window_state()](#save_window_state)).
+Removes the stored state of the window with this key (its node path or the key passed to `save_window_state()`).
 
 ### get_command_line_options
 `Dictionary` **get_command_line_options**() static
@@ -182,94 +230,94 @@ Removes the stored state of the window with this key (its node path or the key p
 Returns the window options passed on the command line, which the engine consumes before scripts run. Possible keys: `window_mode`, `window_size`, `screen`, `window_position`, `always_on_top`, `vsync_mode` and `embedded` (the game runs embedded in the editor). Only the options that were given are present.
 
 ### get_content_scale_aspect
-`int` (`Window.ContentScaleAspect`) **get_content_scale_aspect**() const
+`Window.ContentScaleAspect` **get_content_scale_aspect**() const
 
-Returns the pending value of `VideoWindowSettings.content_scale_aspect`. See [set_content_scale_aspect()](#set_content_scale_aspect).
+Returns the pending value of `VideoWindowSettings.content_scale_aspect`. See `set_content_scale_aspect()`.
 
 ### get_content_scale_factor
 `float` **get_content_scale_factor**() const
 
-Returns the pending value of `VideoWindowSettings.content_scale_factor`. See [set_content_scale_factor()](#set_content_scale_factor).
+Returns the pending value of `VideoWindowSettings.content_scale_factor`. See `set_content_scale_factor()`.
 
 ### get_content_scale_mode
-`int` (`Window.ContentScaleMode`) **get_content_scale_mode**() const
+`Window.ContentScaleMode` **get_content_scale_mode**() const
 
-Returns the pending value of `VideoWindowSettings.content_scale_mode`. See [set_content_scale_mode()](#set_content_scale_mode).
+Returns the pending value of `VideoWindowSettings.content_scale_mode`. See `set_content_scale_mode()`.
 
 ### get_content_scale_stretch
-`int` (`Window.ContentScaleStretch`) **get_content_scale_stretch**() const
+`Window.ContentScaleStretch` **get_content_scale_stretch**() const
 
-Returns the pending value of `VideoWindowSettings.content_scale_stretch`. See [set_content_scale_stretch()](#set_content_scale_stretch).
+Returns the pending value of `VideoWindowSettings.content_scale_stretch`. See `set_content_scale_stretch()`.
 
 ### get_hdr_max_luminance
 `float` **get_hdr_max_luminance**() const
 
-Returns the pending value of `VideoWindowSettings.hdr_max_luminance`. See [set_hdr_max_luminance()](#set_hdr_max_luminance).
+Returns the pending value of `VideoWindowSettings.hdr_max_luminance`. See `set_hdr_max_luminance()`.
 
 ### get_hdr_reference_luminance
 `float` **get_hdr_reference_luminance**() const
 
-Returns the pending value of `VideoWindowSettings.hdr_reference_luminance`. See [set_hdr_reference_luminance()](#set_hdr_reference_luminance).
+Returns the pending value of `VideoWindowSettings.hdr_reference_luminance`. See `set_hdr_reference_luminance()`.
 
 ### get_screen
 `int` **get_screen**() const
 
-Returns the pending value of `VideoWindowSettings.screen`. See [set_screen()](#set_screen).
+Returns the pending value of `VideoWindowSettings.screen`. See `set_screen()`.
 
 ### get_vsync_mode
-`int` (`DisplayServer.VSyncMode`) **get_vsync_mode**() const
+`DisplayServer.VSyncMode` **get_vsync_mode**() const
 
-Returns the pending value of `VideoWindowSettings.vsync_mode`. See [set_vsync_mode()](#set_vsync_mode).
+Returns the pending value of `VideoWindowSettings.vsync_mode`. See `set_vsync_mode()`.
 
 ### get_window_mode
-`int` (`DisplayServer.WindowMode`) **get_window_mode**() const
+`DisplayServer.WindowMode` **get_window_mode**() const
 
-Returns the pending value of `VideoWindowSettings.window_mode`. See [set_window_mode()](#set_window_mode).
+Returns the pending value of `VideoWindowSettings.window_mode`. See `set_window_mode()`.
 
 ### get_window_position
 `Vector2i` **get_window_position**() const
 
-Returns the pending value of `VideoWindowSettings.window_position`. See [set_window_position()](#set_window_position).
+Returns the pending value of `VideoWindowSettings.window_position`. See `set_window_position()`.
 
 ### get_window_size
 `Vector2i` **get_window_size**() const
 
-Returns the pending value of `VideoWindowSettings.window_size`. See [set_window_size()](#set_window_size).
+Returns the pending value of `VideoWindowSettings.window_size`. See `set_window_size()`.
 
 ### has_window_state
 `bool` **has_window_state**(key: `String`) const
 
-Returns `true` if a state is stored for this key (a node path or the key passed to [save_window_state()](#save_window_state)).
+Returns `true` if a state is stored for this key (a node path or the key passed to `save_window_state()`).
 
 ### is_always_on_top
 `bool` **is_always_on_top**() const
 
-Returns the pending value of `VideoWindowSettings.always_on_top`. See [set_always_on_top()](#set_always_on_top).
+Returns the pending value of `VideoWindowSettings.always_on_top`. See `set_always_on_top()`.
 
 ### is_borderless
 `bool` **is_borderless**() const
 
-Returns the pending value of `VideoWindowSettings.borderless`. See [set_borderless()](#set_borderless).
+Returns the pending value of `VideoWindowSettings.borderless`. See `set_borderless()`.
 
 ### is_hdr_output_requested
 `bool` **is_hdr_output_requested**() const
 
-Returns the pending value of `VideoWindowSettings.hdr_output_requested`. See [set_hdr_output_requested()](#set_hdr_output_requested).
+Returns the pending value of `VideoWindowSettings.hdr_output_requested`. See `set_hdr_output_requested()`.
 
 ### is_transparent
 `bool` **is_transparent**() const
 
-Returns the pending value of `VideoWindowSettings.transparent`. See [set_transparent()](#set_transparent).
+Returns the pending value of `VideoWindowSettings.transparent`. See `set_transparent()`.
 
 ### is_unresizable
 `bool` **is_unresizable**() const
 
-Returns the pending value of `VideoWindowSettings.unresizable`. See [set_unresizable()](#set_unresizable).
+Returns the pending value of `VideoWindowSettings.unresizable`. See `set_unresizable()`.
 
 ### is_window_centered
 `bool` **is_window_centered**() const
 
-Returns the pending value of `VideoWindowSettings.window_centered`. See [set_window_centered()](#set_window_centered).
+Returns the pending value of `VideoWindowSettings.window_centered`. See `set_window_centered()`.
 
 ### place_main_window
 `void` **place_main_window**()
@@ -297,22 +345,22 @@ Sets `VideoWindowSettings.always_on_top`. If `true`, the main window stays above
 Sets `VideoWindowSettings.borderless`. If `true`, the main window has no title bar and no border (`DisplayServer.WINDOW_FLAG_BORDERLESS`). The default is `ProjectSettings.display/window/size/borderless`.
 
 ### set_content_scale_aspect
-`void` **set_content_scale_aspect**(aspect: `int`)
+`void` **set_content_scale_aspect**(aspect: `Window.ContentScaleAspect`)
 
 Sets `VideoWindowSettings.content_scale_aspect`. How the root window keeps the aspect ratio of the game when it is scaled (`Window.content_scale_aspect`). The default is `ProjectSettings.display/window/stretch/aspect`. Applied when the root window exists.
 
 ### set_content_scale_factor
 `void` **set_content_scale_factor**(factor: `float`)
 
-Sets `VideoWindowSettings.content_scale_factor`. Scale factor of the root window (`Window.content_scale_factor`), for example a UI scale option. The default is `ProjectSettings.display/window/stretch/scale`. Values below `0.1` are clamped.
+Sets `VideoWindowSettings.content_scale_factor`. Scale factor of the root window (`Window.content_scale_factor`). The default is `ProjectSettings.display/window/stretch/scale`. Values below `0.1` are clamped. The root window gets this factor times `AccessibilitySettings.ui_scale` of [AccessibilitySettingsServer](Class-AccessibilitySettingsServer), the player's UI scale option.
 
 ### set_content_scale_mode
-`void` **set_content_scale_mode**(mode: `int`)
+`void` **set_content_scale_mode**(mode: `Window.ContentScaleMode`)
 
 Sets `VideoWindowSettings.content_scale_mode`. How the root window scales the game to the window size (`Window.content_scale_mode`). The default is `ProjectSettings.display/window/stretch/mode`.
 
 ### set_content_scale_stretch
-`void` **set_content_scale_stretch**(stretch: `int`)
+`void` **set_content_scale_stretch**(stretch: `Window.ContentScaleStretch`)
 
 Sets `VideoWindowSettings.content_scale_stretch`. Whether the root window scales by fractional or by integer factors (`Window.content_scale_stretch`). The default is `ProjectSettings.display/window/stretch/scale_mode`.
 
@@ -347,7 +395,7 @@ Sets `VideoWindowSettings.transparent`. If `true`, the main window has a transpa
 Sets `VideoWindowSettings.unresizable`. If `true`, the player can't resize the main window (`DisplayServer.WINDOW_FLAG_RESIZE_DISABLED`). The default is the opposite of `ProjectSettings.display/window/size/resizable`.
 
 ### set_vsync_mode
-`void` **set_vsync_mode**(mode: `int`)
+`void` **set_vsync_mode**(mode: `DisplayServer.VSyncMode`)
 
 Sets `VideoWindowSettings.vsync_mode`. The V-Sync mode of the main window (`DisplayServer.window_set_vsync_mode()`). The default is `ProjectSettings.display/window/vsync/vsync_mode`. The command line argument `--disable-vsync` overrides it for the session.
 
@@ -357,7 +405,7 @@ Sets `VideoWindowSettings.vsync_mode`. The V-Sync mode of the main window (`Disp
 Sets `VideoWindowSettings.window_centered`. If `true` (the default), the main window is centered in the usable area of its `VideoWindowSettings.screen` in windowed mode, and `VideoWindowSettings.window_position` is ignored.
 
 ### set_window_mode
-`void` **set_window_mode**(mode: `int`)
+`void` **set_window_mode**(mode: `DisplayServer.WindowMode`)
 
 Sets `VideoWindowSettings.window_mode`. The mode of the main window: windowed, maximized, fullscreen or exclusive fullscreen. The default is `ProjectSettings.display/window/size/mode`. The main window is created in this mode, so there is no visible change when the game starts. Changes go through the confirmation (see `SettingsServer.apply_with_confirmation()`). The command line arguments `--fullscreen`, `--maximized` and `--windowed` override it for the session.
 

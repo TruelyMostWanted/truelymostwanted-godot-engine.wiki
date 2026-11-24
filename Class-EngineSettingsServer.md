@@ -11,28 +11,34 @@ Settings server for the frame rate limit, time scale, physics rate, audio speed 
 2\. [Tutorials](#tutorials)<br>
 3\. [Properties](#properties)<br>
 4\. [Methods](#methods)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [get_audio_playback_speed_scale](#get_audio_playback_speed_scale)<br>
-&emsp;5.2\. [get_low_processor_mode_sleep_usec](#get_low_processor_mode_sleep_usec)<br>
-&emsp;5.3\. [get_max_fps](#get_max_fps)<br>
-&emsp;5.4\. [get_max_physics_steps_per_frame](#get_max_physics_steps_per_frame)<br>
-&emsp;5.5\. [get_physics_jitter_fix](#get_physics_jitter_fix)<br>
-&emsp;5.6\. [get_physics_ticks_per_second](#get_physics_ticks_per_second)<br>
-&emsp;5.7\. [get_simulation_setting_names](#get_simulation_setting_names)<br>
-&emsp;5.8\. [get_time_scale](#get_time_scale)<br>
-&emsp;5.9\. [is_low_processor_mode_enabled](#is_low_processor_mode_enabled)<br>
-&emsp;5.10\. [is_physics_interpolation_enabled](#is_physics_interpolation_enabled)<br>
-&emsp;5.11\. [is_simulation_locked](#is_simulation_locked)<br>
-&emsp;5.12\. [is_simulation_setting](#is_simulation_setting)<br>
-&emsp;5.13\. [set_audio_playback_speed_scale](#set_audio_playback_speed_scale)<br>
-&emsp;5.14\. [set_low_processor_mode_enabled](#set_low_processor_mode_enabled)<br>
-&emsp;5.15\. [set_low_processor_mode_sleep_usec](#set_low_processor_mode_sleep_usec)<br>
-&emsp;5.16\. [set_max_fps](#set_max_fps)<br>
-&emsp;5.17\. [set_max_physics_steps_per_frame](#set_max_physics_steps_per_frame)<br>
-&emsp;5.18\. [set_physics_interpolation_enabled](#set_physics_interpolation_enabled)<br>
-&emsp;5.19\. [set_physics_jitter_fix](#set_physics_jitter_fix)<br>
-&emsp;5.20\. [set_physics_ticks_per_second](#set_physics_ticks_per_second)<br>
-&emsp;5.21\. [set_time_scale](#set_time_scale)
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [low_processor_mode_changed(enabled: `bool`)](#low_processor_mode_changedenabled-bool)<br>
+&emsp;5.2\. [max_fps_changed(fps: `int`)](#max_fps_changedfps-int)<br>
+&emsp;5.3\. [physics_interpolation_changed(enabled: `bool`)](#physics_interpolation_changedenabled-bool)<br>
+&emsp;5.4\. [physics_ticks_per_second_changed(ticks: `int`)](#physics_ticks_per_second_changedticks-int)<br>
+&emsp;5.5\. [time_scale_changed(scale: `float`)](#time_scale_changedscale-float)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [get_audio_playback_speed_scale](#get_audio_playback_speed_scale)<br>
+&emsp;6.2\. [get_low_processor_mode_sleep_usec](#get_low_processor_mode_sleep_usec)<br>
+&emsp;6.3\. [get_max_fps](#get_max_fps)<br>
+&emsp;6.4\. [get_max_physics_steps_per_frame](#get_max_physics_steps_per_frame)<br>
+&emsp;6.5\. [get_physics_jitter_fix](#get_physics_jitter_fix)<br>
+&emsp;6.6\. [get_physics_ticks_per_second](#get_physics_ticks_per_second)<br>
+&emsp;6.7\. [get_simulation_setting_names](#get_simulation_setting_names)<br>
+&emsp;6.8\. [get_time_scale](#get_time_scale)<br>
+&emsp;6.9\. [is_low_processor_mode_enabled](#is_low_processor_mode_enabled)<br>
+&emsp;6.10\. [is_physics_interpolation_enabled](#is_physics_interpolation_enabled)<br>
+&emsp;6.11\. [is_simulation_locked](#is_simulation_locked)<br>
+&emsp;6.12\. [is_simulation_setting](#is_simulation_setting)<br>
+&emsp;6.13\. [set_audio_playback_speed_scale](#set_audio_playback_speed_scale)<br>
+&emsp;6.14\. [set_low_processor_mode_enabled](#set_low_processor_mode_enabled)<br>
+&emsp;6.15\. [set_low_processor_mode_sleep_usec](#set_low_processor_mode_sleep_usec)<br>
+&emsp;6.16\. [set_max_fps](#set_max_fps)<br>
+&emsp;6.17\. [set_max_physics_steps_per_frame](#set_max_physics_steps_per_frame)<br>
+&emsp;6.18\. [set_physics_interpolation_enabled](#set_physics_interpolation_enabled)<br>
+&emsp;6.19\. [set_physics_jitter_fix](#set_physics_jitter_fix)<br>
+&emsp;6.20\. [set_physics_ticks_per_second](#set_physics_ticks_per_second)<br>
+&emsp;6.21\. [set_time_scale](#set_time_scale)
 <!-- /toc -->
 
 ## Description
@@ -41,7 +47,7 @@ Settings server for the frame rate limit, time scale, physics rate, audio speed 
 
 When the game starts, the stored values are applied in `SettingsServer.APPLY_PHASE_SCENE`, after the [SceneTree](https://docs.godotengine.org/en/stable/classes/class_scenetree.html) exists and before the main scene is loaded. The defaults are the project settings (`ProjectSettings.application/run/max_fps`, `ProjectSettings.physics/common/physics_ticks_per_second`, `ProjectSettings.application/run/low_processor_mode` and the others), and `1.0` for the time scale and the audio speed.
 
-**Simulation values:** `time_scale`, `physics_ticks_per_second`, `max_physics_steps_per_frame`, `physics_jitter_fix` and `audio_playback_speed_scale` change how the game behaves, not only how it looks: a different physics rate changes jump heights and collisions of fast bodies and breaks deterministic or networked games, a different speed can be a cheat. They stay at the project values unless `ProjectSettings.settings/engine/allow_simulation_values` is enabled; a game that offers a speed option (accessibility, slow motion for tests) enables it. See [is_simulation_locked()](#is_simulation_locked).
+**Simulation values:** `time_scale`, `physics_ticks_per_second`, `max_physics_steps_per_frame`, `physics_jitter_fix` and `audio_playback_speed_scale` change how the game behaves, not only how it looks: a different physics rate changes jump heights and collisions of fast bodies and breaks deterministic or networked games, a different speed can be a cheat. They stay at the project values unless `ProjectSettings.settings/engine/allow_simulation_values` is enabled; a game that offers a speed option (accessibility, slow motion for tests) enables it. See `is_simulation_locked()`.
 
 Values out of range are clamped with a warning, whether they come from the API, a hand-edited file or the command line: `max_fps` at least `0`, `time_scale` `0.01` to `100`, `physics_ticks_per_second` `1` to `1000`, `max_physics_steps_per_frame` `1` to `100`, `physics_jitter_fix` `0` to `2`, `audio_playback_speed_scale` `0.01` to `4`, `low_processor_mode_sleep_usec` `0` to `1000000`.
 
@@ -76,9 +82,10 @@ private void OnMaxFpsValueChanged(double value)
     EngineSettingsServer.SetMaxFps((int)value);
 }
 ```
+
 **Note:** In C#, the static class `EngineSettingsServer` only has the methods of this class. The methods of [SettingsServer](Class-SettingsServer) are called through `EngineSettingsServer.Singleton`.
 
-**Note:** A game that changes `Engine.time_scale` itself (slow motion, pause effects) overwrites the player's value until it is applied again; multiply with [get_time_scale()](#get_time_scale) instead of setting a fixed value.
+**Note:** A game that changes `Engine.time_scale` itself (slow motion, pause effects) overwrites the player's value until it is applied again; multiply with `get_time_scale()` instead of setting a fixed value.
 
 **Note:** In the Web export, `low_processor_mode_sleep_usec` has no effect (the browser schedules the frames) and `SettingsServer.is_value_supported()` returns `false` for it. The domain is never applied to the editor itself.
 
@@ -128,6 +135,32 @@ None.
 | `void` | [set_physics_jitter_fix](#set_physics_jitter_fix)(threshold: `float`) |
 | `void` | [set_physics_ticks_per_second](#set_physics_ticks_per_second)(ticks_per_second: `int`) |
 | `void` | [set_time_scale](#set_time_scale)(time_scale: `float`) |
+
+## Signals
+
+### low_processor_mode_changed(enabled: `bool`)
+
+Emitted once when a changed `EngineSettings.low_processor_mode` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+### max_fps_changed(fps: `int`)
+
+Emitted once when a changed `EngineSettings.max_fps` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+Use it to show the frame rate limit in the HUD.
+
+### physics_interpolation_changed(enabled: `bool`)
+
+Emitted once when a changed `EngineSettings.physics_interpolation` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+### physics_ticks_per_second_changed(ticks: `int`)
+
+Emitted once when a changed `EngineSettings.physics_ticks_per_second` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+### time_scale_changed(scale: `float`)
+
+Emitted once when a changed `EngineSettings.time_scale` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+Use it for timers that ignore `Engine.time_scale`.
 
 ## Method Descriptions
 
@@ -189,12 +222,12 @@ Returns `true` if the simulation values stay at the project values, that is, if 
 ### is_simulation_setting
 `bool` **is_simulation_setting**(name: `StringName`) static
 
-Returns `true` if `name` is one of the simulation values (see [get_simulation_setting_names()](#get_simulation_setting_names)).
+Returns `true` if `name` is one of the simulation values (see `get_simulation_setting_names()`).
 
 ### set_audio_playback_speed_scale
 `void` **set_audio_playback_speed_scale**(scale: `float`)
 
-Sets the playback speed of all audio, clamped to `0.01`–`4.0`. Ignored with a warning while [is_simulation_locked()](#is_simulation_locked) is `true`.
+Sets the playback speed of all audio, clamped to `0.01`–`4.0`. Ignored with a warning while `is_simulation_locked()` is `true`.
 
 ### set_low_processor_mode_enabled
 `void` **set_low_processor_mode_enabled**(enabled: `bool`)
@@ -214,7 +247,7 @@ Sets the frame rate limit; `0` means unlimited. Negative values become `0`. Repl
 ### set_max_physics_steps_per_frame
 `void` **set_max_physics_steps_per_frame**(max_physics_steps: `int`)
 
-Sets the maximum number of physics steps per rendered frame, clamped to `1`–`100`. Ignored with a warning while [is_simulation_locked()](#is_simulation_locked) is `true`.
+Sets the maximum number of physics steps per rendered frame, clamped to `1`–`100`. Ignored with a warning while `is_simulation_locked()` is `true`.
 
 ### set_physics_interpolation_enabled
 `void` **set_physics_interpolation_enabled**(enabled: `bool`)
@@ -224,14 +257,14 @@ Enables or disables physics interpolation of the [SceneTree](https://docs.godote
 ### set_physics_jitter_fix
 `void` **set_physics_jitter_fix**(threshold: `float`)
 
-Sets the physics jitter fix threshold, clamped to `0.0`–`2.0`. Ignored with a warning while [is_simulation_locked()](#is_simulation_locked) is `true`.
+Sets the physics jitter fix threshold, clamped to `0.0`–`2.0`. Ignored with a warning while `is_simulation_locked()` is `true`.
 
 ### set_physics_ticks_per_second
 `void` **set_physics_ticks_per_second**(ticks_per_second: `int`)
 
-Sets the physics rate, clamped to `1`–`1000`. Ignored with a warning while [is_simulation_locked()](#is_simulation_locked) is `true`. Changing the physics rate changes how the game behaves; consider enabling physics interpolation for rates that are not a multiple of the display refresh rate.
+Sets the physics rate, clamped to `1`–`1000`. Ignored with a warning while `is_simulation_locked()` is `true`. Changing the physics rate changes how the game behaves; consider enabling physics interpolation for rates that are not a multiple of the display refresh rate.
 
 ### set_time_scale
 `void` **set_time_scale**(time_scale: `float`)
 
-Sets the game speed, clamped to `0.01`–`100.0`. Ignored with a warning while [is_simulation_locked()](#is_simulation_locked) is `true`. Replaces a `--time-scale` session override.
+Sets the game speed, clamped to `0.01`–`100.0`. Ignored with a warning while `is_simulation_locked()` is `true`. Replaces a `--time-scale` session override.

@@ -1,138 +1,141 @@
 # Video quality settings
 
-`VideoQualitySettingsServer` (domain `video_quality`) covers the render quality of a viewport: 3D scaling (render scale, FSR, MetalFX), mesh LOD threshold, MSAA, screen-space anti-aliasing, TAA, debanding, variable rate shading and occlusion culling. It applies to the root viewport (and viewports in its group) as `Viewport` properties, plus two global `RenderingServer` occlusion values, in `APPLY_PHASE_SCENE`: after the root viewport has its project values, before the main scene loads.
+Render scale, FSR, anti-aliasing and level of detail decide how a 3D game looks and how fast it runs on the player's hardware. `VideoQualitySettingsServer` is a ready-made [settings server](Settings-Servers) for these values: 3D scaling (render scale, FSR, MetalFX), mesh LOD, MSAA, FXAA/SMAA, TAA, debanding, variable rate shading and occlusion culling. For one-click quality levels, see [Video Presets](Video-Presets).
 
 <!-- toc -->
 **Contents**
 
-1\. [Quick start](#quick-start)<br>
-2\. [Values](#values)<br>
-3\. [Methods worth knowing](#methods-worth-knowing)<br>
-4\. [Signals](#signals)<br>
-5\. [Storage](#storage)<br>
-6\. [Notes](#notes)<br>
-7\. [UI binding](#ui-binding)
+1\. [How it works](#how-it-works)<br>
+2\. [Add a render scale slider with FSR](#add-a-render-scale-slider-with-fsr)<br>
+3\. [Hide options the renderer can't use](#hide-options-the-renderer-cant-use)<br>
+4\. [React when the render scale changes](#react-when-the-render-scale-changes)<br>
+5\. [Apply the settings to a SubViewport](#apply-the-settings-to-a-subviewport)<br>
+6\. [Ship other defaults](#ship-other-defaults)<br>
+7\. [Platforms](#platforms)<br>
+8\. [Limitations](#limitations)
 <!-- /toc -->
 
-## Quick start
+## How it works
 
-Read, change, apply and save through the server. In C#, the methods of `SettingsServer` (`apply()`, `save()`, `apply_mode`) go through `Singleton`.
+`VideoQualitySettingsServer` (domain `video_quality`) is an engine singleton. Most values are properties of a `Viewport`: the server sets them on the root viewport before the main scene loads, and on further viewports you add (a `SubViewport` that renders the 3D world). The defaults are the **Rendering** project settings. Values the current renderer can't use are stored but not applied, so the same settings file works with Forward+, Mobile and Compatibility.
+
+Full API: [VideoQualitySettingsServer](Class-VideoQualitySettingsServer), [VideoQualitySettings](Class-VideoQualitySettings).
+
+## Add a render scale slider with FSR
 
 **GDScript**
 ```gdscript
-VideoQualitySettingsServer.apply_mode = SettingsServer.APPLY_MODE_MANUAL  # optional, default applies at once
-print(VideoQualitySettingsServer.get_scaling_3d_scale())                  # read
-VideoQualitySettingsServer.set_scaling_3d_scale(0.75)                     # change (pending)
-VideoQualitySettingsServer.set_msaa_3d(Viewport.MSAA_4X)
-if VideoQualitySettingsServer.is_scaling_3d_mode_supported(Viewport.SCALING_3D_MODE_FSR2):
+func _ready() -> void:
 	VideoQualitySettingsServer.set_scaling_3d_mode(Viewport.SCALING_3D_MODE_FSR2)
-VideoQualitySettingsServer.apply()                                        # push to the viewports
-VideoQualitySettingsServer.save()                                         # write now (autosave does it too)
+	$RenderScale.value = VideoQualitySettingsServer.get_scaling_3d_scale()
+
+func _on_render_scale_value_changed(value: float) -> void:
+	VideoQualitySettingsServer.set_scaling_3d_scale(value) # 0.25 … 2.0
 ```
 
 **C#**
 ```csharp
-VideoQualitySettingsServer.Singleton.ApplyMode = SettingsServer.ApplyModeEnum.Manual;
-GD.Print(VideoQualitySettingsServer.GetScaling3DScale());
-VideoQualitySettingsServer.SetScaling3DScale(0.75f);
-VideoQualitySettingsServer.SetMsaa3D(Viewport.Msaa.Msaa4X);
-if (VideoQualitySettingsServer.IsScaling3DModeSupported(Viewport.Scaling3DModeEnum.Fsr2))
+public override void _Ready()
 {
     VideoQualitySettingsServer.SetScaling3DMode(Viewport.Scaling3DModeEnum.Fsr2);
+    GetNode<Slider>("RenderScale").Value = VideoQualitySettingsServer.GetScaling3DScale();
 }
-VideoQualitySettingsServer.Singleton.Apply();
-VideoQualitySettingsServer.Singleton.Save();
+
+private void OnRenderScaleValueChanged(double value) =>
+    VideoQualitySettingsServer.SetScaling3DScale((float)value);
 ```
 
 **C++ (GDExtension)**
 ```cpp
 #include <godot_cpp/classes/video_quality_settings_server.hpp>
-using namespace godot;
 
 VideoQualitySettingsServer *quality = VideoQualitySettingsServer::get_singleton();
-quality->set_apply_mode(SettingsServer::APPLY_MODE_MANUAL);
-quality->set_scaling_3d_scale(0.75);
-quality->set_msaa_3d(Viewport::MSAA_4X);
-if (VideoQualitySettingsServer::is_scaling_3d_mode_supported(Viewport::SCALING_3D_MODE_FSR2)) {
-	quality->set_scaling_3d_mode(Viewport::SCALING_3D_MODE_FSR2);
-}
-quality->apply();
-quality->save();
+quality->set_scaling_3d_mode(Viewport::SCALING_3D_MODE_FSR2);
+quality->set_scaling_3d_scale(0.77);
 ```
 
-## Values
+## Hide options the renderer can't use
 
-One record, `VideoQualitySettings`. `get_unsupported_setting_names()` lists the values the running renderer, GPU or build ignores (stored, not applied); `is_renderer_supported(name)` and `is_value_supported(name)` check one value.
+The Compatibility renderer (the default for the Web) scales only with bilinear or nearest filtering and has no FSR, FXAA/SMAA, TAA, debanding or variable rate shading; the Mobile renderer has no FSR and no TAA. Ask before you show an option.
 
-| Name | Type | Default | Applied to | Restart | Unsupported on |
-|---|---|---|---|---|---|
-| `scaling_3d_mode` | `Viewport.Scaling3DMode` | `0` (bilinear) | `Viewport.scaling_3d_mode` | no | FSR 1.0/2.2: not Mobile/Compatibility; MetalFX: Metal only (macOS, iOS), Temporal also Forward+; Web: bilinear, nearest |
-| `scaling_3d_scale` | `float`, 0.1 to 2.0 | `1.0` | `Viewport.scaling_3d_scale` | no | - |
-| `fsr_sharpness` | `float`, 0 (sharpest) to 2 | `0.2` | `Viewport.fsr_sharpness` | no | Mobile, Compatibility, Web |
-| `mesh_lod_threshold` | `float`, 0 to 1024 px | `1.0` | `Viewport.mesh_lod_threshold` | no | - |
-| `msaa_2d`, `msaa_3d` | `Viewport.MSAA` | `0` (disabled) | `Viewport.msaa_2d/3d` | no | - (MetalFX Temporal turns 3D MSAA off) |
-| `screen_space_aa` | `Viewport.ScreenSpaceAA` | `0` (disabled) | `Viewport.screen_space_aa` | no | Compatibility, Web |
-| `use_taa` | `bool` | `false` | `Viewport.use_taa` | no | Mobile, Compatibility, Web |
-| `use_debanding` | `bool` | `false` | `Viewport.use_debanding` | no | Compatibility, Web |
-| `vrs_mode` | `Viewport.VRSMode` | `0` (disabled) | `Viewport.vrs_mode` | no | needs GPU support; Web |
-| `use_occlusion_culling` | `bool` | `false` | `Viewport.use_occlusion_culling`; only effective with baked `OccluderInstance3D` | no | builds without `occlusion_culling` |
-| `occlusion_culling_build_quality` | `RenderingServer.ViewportOcclusionCullingBuildQuality` | `2` | `RenderingServer` (global) | no | builds without `occlusion_culling` |
-| `occlusion_rays_per_thread` | `int`, 1 to 2048 | `512` | `RenderingServer` (global) | no | builds without `occlusion_culling` |
+**GDScript**
+```gdscript
+$TAA.visible = VideoQualitySettingsServer.is_value_supported(&"use_taa")
+$FSR.visible = VideoQualitySettingsServer.is_scaling_3d_mode_supported(Viewport.SCALING_3D_MODE_FSR2)
+```
 
+**C#**
+```csharp
+GetNode<Control>("TAA").Visible = VideoQualitySettingsServer.Singleton.IsValueSupported("use_taa");
+GetNode<Control>("FSR").Visible = VideoQualitySettingsServer.IsScaling3DModeSupported(Viewport.Scaling3DModeEnum.Fsr2);
+```
 
-## Methods worth knowing
+**C++ (GDExtension)**
+```cpp
+taa->set_visible(VideoQualitySettingsServer::get_singleton()->is_value_supported("use_taa"));
+```
 
-| Method | Use |
-|---|---|
-| `get/set_scaling_3d_scale()`, `get/set_scaling_3d_mode()`, `get/set_fsr_sharpness()` | 3D resolution scaling |
-| `is_scaling_3d_mode_supported(mode)` | whether the renderer and GPU can use a scaling mode |
-| `get/set_msaa_2d()`, `get/set_msaa_3d()`, `get/set_screen_space_aa()`, `is/set_use_taa()`, `is/set_use_debanding()` | anti-aliasing |
-| `get/set_mesh_lod_threshold()`, `get/set_vrs_mode()`, `is/set_use_occlusion_culling()` | LOD, VRS, culling |
-| `get_unsupported_setting_names()`, `is_renderer_supported(name)` | gray out what the renderer ignores |
-| `add_viewport(viewport)`, `remove_viewport()`, `has_viewport()` | give extra viewports (a `SubViewport` for the game world) the per-viewport values; the root and every viewport in `get_viewport_group()` get them automatically |
-| `is_value_supported(name)`, `apply()`, `revert()`, `reset_to_defaults()`, `reset_value()`, `save()` | from `SettingsServer`; in C# through `Singleton` |
+## React when the render scale changes
 
+`scaling_3d_scale_changed(scale)` is emitted when a new scale is in use, for example to show the internal resolution.
 
-## Signals
+**GDScript**
+```gdscript
+func _ready() -> void:
+	VideoQualitySettingsServer.scaling_3d_scale_changed.connect(func(scale):
+			var size := Vector2(get_viewport().size) * scale
+			$Resolution.text = "%d × %d" % [size.x, size.y])
+```
 
-The signals of `SettingsServer`; the domain adds none.
+**C#**
+```csharp
+VideoQualitySettingsServer.Singleton.Scaling3DScaleChanged += scale =>
+{
+    Vector2 size = (Vector2)GetViewport().GetVisibleRect().Size * scale;
+    GetNode<Label>("Resolution").Text = $"{size.X:0} × {size.Y:0}";
+};
+```
 
-| Signal | When it fires | Typical use |
-|---|---|---|
-| `value_changed(name, value)` | a pending value changed (in manual mode before it is applied) | update the control of that value |
-| `applied(names)` | values were pushed to the engine, also when a canceled confirmation restores the old ones | refresh dependent UI |
-| `reset()` | after `reset_to_defaults()` | reload all controls |
-| `loaded()` | `load()` finished, also without a file | fill the menu at startup |
-| `saved()` | `save()` wrote the file | show a "saved" hint |
-| `read_from_engine_finished()` | `read_from_engine()` finished | resync the menu with the engine |
-| `restart_required(names)` | a restart-flagged value differs from the one the engine started with | show a restart hint |
-| `confirmation_requested(timeout_sec)`, `confirmation_finished(kept)` | `apply_with_confirmation()` started or ended | countdown dialog with keep and revert |
+**C++ (GDExtension)**
+```cpp
+VideoQualitySettingsServer::get_singleton()->connect("scaling_3d_scale_changed",
+		callable_mp(this, &VideoMenu::on_scaling_3d_scale_changed));
+```
 
+## Apply the settings to a SubViewport
 
-## Storage
+A game that renders its 3D world into a `SubViewport` (for example for a pixel-art look) adds that viewport, or puts it into the group `video_quality_settings`.
 
-| | |
-|---|---|
-| File | `user://settings/video_quality.ini` |
-| Format | one record: INI (default), JSON, XML or TOML, never CSV |
-| Project defaults | `rendering/scaling_3d/*`, `rendering/anti_aliasing/quality/*`, `rendering/mesh_lod/lod_change/threshold_pixels`, `rendering/vrs/mode`, `rendering/occlusion_culling/*` with their feature overrides; a resource in `settings/defaults/video_quality` replaces them |
+**GDScript**
+```gdscript
+func _ready() -> void:
+	VideoQualitySettingsServer.add_viewport($SubViewportContainer/SubViewport)
+```
 
-Order of precedence: player's file > project settings; there are no command-line options.
+**C#**
+```csharp
+public override void _Ready() =>
+    VideoQualitySettingsServer.AddViewport(GetNode<SubViewport>("SubViewportContainer/SubViewport"));
+```
 
-<!-- storage: per-domain path pending #15 -->
+**C++ (GDExtension)**
+```cpp
+VideoQualitySettingsServer::get_singleton()->add_viewport(sub_viewport);
+```
 
-Other project settings: `settings/storage/format` (INI by default), `settings/storage/autosave` (default `true`, saves at the end of the frame after a change). All settings of the base: [Settings-Servers](Settings-Servers#project-settings).
+## Ship other defaults
 
-## Notes
+Save a `VideoQualitySettings` resource as `.tres` and add the project setting `settings/defaults/video_quality` with its path. The same resource type is used in a [video preset](Video-Presets).
 
-- Applied in the next frame, no confirmation, no restart. Out-of-range values are clamped with a warning; invalid enum values fall back to the default.
-- `read_from_engine()` reads the root viewport back; skipped values and the global occlusion values stay as stored.
-- A game that sets these properties on the root viewport itself overwrites the player's values until they are applied again.
-- Default renderer: Forward+ on desktop, Mobile on Android and iOS, Compatibility on the Web. FSR and TAA: Forward+ only (also on Android with Vulkan); MetalFX only on macOS and iOS; FXAA/SMAA and debanding are not available on the Web; occlusion culling works on the Web but is slower (single-threaded).
+![Inspector of a VideoQualitySettings resource](images/Video-Quality-Settings/insp-video-quality-settings.png)
 
-## UI binding
+## Platforms
 
-A render-scale slider and an MSAA option button call the typed setters; gray out options with `is_value_supported()`. Menus with Apply and Cancel, confirmation dialogs and option lists: [Settings-Servers](Settings-Servers#apply-modes-and-the-options-menu).
+All platforms; what is applied depends on the renderer (see above). Variable rate shading needs GPU support, MetalFX needs Metal (macOS, iOS), occlusion culling needs the `raycast` module.
 
-Classes: [VideoQualitySettingsServer](Class-VideoQualitySettingsServer), [VideoQualitySettings](Class-VideoQualitySettings), [SettingsServer](Class-SettingsServer).
-Issue: #21
+## Limitations
+
+- Only the root viewport and viewports you add; other viewports keep their own values.
+- A 3D scaling mode the renderer can't use is stored, and bilinear scaling is used instead.
+
+Issues: #21, #173

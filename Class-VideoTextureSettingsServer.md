@@ -11,46 +11,51 @@ Settings server for texture filtering (anisotropic filtering, mipmap bias, proje
 2\. [Tutorials](#tutorials)<br>
 3\. [Properties](#properties)<br>
 4\. [Methods](#methods)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [add_viewport](#add_viewport)<br>
-&emsp;5.2\. [get_anisotropic_filtering_level](#get_anisotropic_filtering_level)<br>
-&emsp;5.3\. [get_canvas_item_default_texture_filter](#get_canvas_item_default_texture_filter)<br>
-&emsp;5.4\. [get_canvas_item_default_texture_repeat](#get_canvas_item_default_texture_repeat)<br>
-&emsp;5.5\. [get_canvas_shadow_atlas_size](#get_canvas_shadow_atlas_size)<br>
-&emsp;5.6\. [get_decal_filter](#get_decal_filter)<br>
-&emsp;5.7\. [get_light_projector_filter](#get_light_projector_filter)<br>
-&emsp;5.8\. [get_sdf_oversize](#get_sdf_oversize)<br>
-&emsp;5.9\. [get_sdf_scale](#get_sdf_scale)<br>
-&emsp;5.10\. [get_texture_mipmap_bias](#get_texture_mipmap_bias)<br>
-&emsp;5.11\. [get_unsupported_setting_names](#get_unsupported_setting_names)<br>
-&emsp;5.12\. [get_viewport_group](#get_viewport_group)<br>
-&emsp;5.13\. [has_viewport](#has_viewport)<br>
-&emsp;5.14\. [is_renderer_supported](#is_renderer_supported)<br>
-&emsp;5.15\. [is_snap_2d_transforms_to_pixel_enabled](#is_snap_2d_transforms_to_pixel_enabled)<br>
-&emsp;5.16\. [is_snap_2d_vertices_to_pixel_enabled](#is_snap_2d_vertices_to_pixel_enabled)<br>
-&emsp;5.17\. [remove_viewport](#remove_viewport)<br>
-&emsp;5.18\. [set_anisotropic_filtering_level](#set_anisotropic_filtering_level)<br>
-&emsp;5.19\. [set_canvas_item_default_texture_filter](#set_canvas_item_default_texture_filter)<br>
-&emsp;5.20\. [set_canvas_item_default_texture_repeat](#set_canvas_item_default_texture_repeat)<br>
-&emsp;5.21\. [set_canvas_shadow_atlas_size](#set_canvas_shadow_atlas_size)<br>
-&emsp;5.22\. [set_decal_filter](#set_decal_filter)<br>
-&emsp;5.23\. [set_light_projector_filter](#set_light_projector_filter)<br>
-&emsp;5.24\. [set_sdf_oversize](#set_sdf_oversize)<br>
-&emsp;5.25\. [set_sdf_scale](#set_sdf_scale)<br>
-&emsp;5.26\. [set_snap_2d_transforms_to_pixel](#set_snap_2d_transforms_to_pixel)<br>
-&emsp;5.27\. [set_snap_2d_vertices_to_pixel](#set_snap_2d_vertices_to_pixel)<br>
-&emsp;5.28\. [set_texture_mipmap_bias](#set_texture_mipmap_bias)
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [anisotropic_filtering_level_changed(level: `Viewport.AnisotropicFiltering`)](#anisotropic_filtering_level_changedlevel-viewportanisotropicfiltering)<br>
+&emsp;5.2\. [canvas_item_default_texture_filter_changed(filter: `Viewport.DefaultCanvasItemTextureFilter`)](#canvas_item_default_texture_filter_changedfilter-viewportdefaultcanvasitemtexturefilter)<br>
+&emsp;5.3\. [canvas_item_default_texture_repeat_changed(repeat: `Viewport.DefaultCanvasItemTextureRepeat`)](#canvas_item_default_texture_repeat_changedrepeat-viewportdefaultcanvasitemtexturerepeat)<br>
+&emsp;5.4\. [texture_mipmap_bias_changed(bias: `float`)](#texture_mipmap_bias_changedbias-float)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [add_viewport](#add_viewport)<br>
+&emsp;6.2\. [get_anisotropic_filtering_level](#get_anisotropic_filtering_level)<br>
+&emsp;6.3\. [get_canvas_item_default_texture_filter](#get_canvas_item_default_texture_filter)<br>
+&emsp;6.4\. [get_canvas_item_default_texture_repeat](#get_canvas_item_default_texture_repeat)<br>
+&emsp;6.5\. [get_canvas_shadow_atlas_size](#get_canvas_shadow_atlas_size)<br>
+&emsp;6.6\. [get_decal_filter](#get_decal_filter)<br>
+&emsp;6.7\. [get_light_projector_filter](#get_light_projector_filter)<br>
+&emsp;6.8\. [get_sdf_oversize](#get_sdf_oversize)<br>
+&emsp;6.9\. [get_sdf_scale](#get_sdf_scale)<br>
+&emsp;6.10\. [get_texture_mipmap_bias](#get_texture_mipmap_bias)<br>
+&emsp;6.11\. [get_unsupported_setting_names](#get_unsupported_setting_names)<br>
+&emsp;6.12\. [get_viewport_group](#get_viewport_group)<br>
+&emsp;6.13\. [has_viewport](#has_viewport)<br>
+&emsp;6.14\. [is_renderer_supported](#is_renderer_supported)<br>
+&emsp;6.15\. [is_snap_2d_transforms_to_pixel_enabled](#is_snap_2d_transforms_to_pixel_enabled)<br>
+&emsp;6.16\. [is_snap_2d_vertices_to_pixel_enabled](#is_snap_2d_vertices_to_pixel_enabled)<br>
+&emsp;6.17\. [remove_viewport](#remove_viewport)<br>
+&emsp;6.18\. [set_anisotropic_filtering_level](#set_anisotropic_filtering_level)<br>
+&emsp;6.19\. [set_canvas_item_default_texture_filter](#set_canvas_item_default_texture_filter)<br>
+&emsp;6.20\. [set_canvas_item_default_texture_repeat](#set_canvas_item_default_texture_repeat)<br>
+&emsp;6.21\. [set_canvas_shadow_atlas_size](#set_canvas_shadow_atlas_size)<br>
+&emsp;6.22\. [set_decal_filter](#set_decal_filter)<br>
+&emsp;6.23\. [set_light_projector_filter](#set_light_projector_filter)<br>
+&emsp;6.24\. [set_sdf_oversize](#set_sdf_oversize)<br>
+&emsp;6.25\. [set_sdf_scale](#set_sdf_scale)<br>
+&emsp;6.26\. [set_snap_2d_transforms_to_pixel](#set_snap_2d_transforms_to_pixel)<br>
+&emsp;6.27\. [set_snap_2d_vertices_to_pixel](#set_snap_2d_vertices_to_pixel)<br>
+&emsp;6.28\. [set_texture_mipmap_bias](#set_texture_mipmap_bias)
 <!-- /toc -->
 
 ## Description
 
 [VideoTextureSettingsServer](Class-VideoTextureSettingsServer) is the settings domain `"video_texture"`: it stores the texture filtering (`Viewport.anisotropic_filtering_level`, `Viewport.texture_mipmap_bias`, `RenderingServer.light_projectors_set_filter()`, `RenderingServer.decals_set_filter()`) and the Canvas2D options (`Viewport.canvas_item_default_texture_filter`, `Viewport.canvas_item_default_texture_repeat`, `Viewport.snap_2d_transforms_to_pixel`, `Viewport.snap_2d_vertices_to_pixel`, `Viewport.sdf_oversize`, `Viewport.sdf_scale`, `RenderingServer.canvas_set_shadow_texture_size()`) for the player. Every value takes effect at once. The settings resource is a [VideoTextureSettings](Class-VideoTextureSettings); the file is `user://settings/video_texture.ini` by default, in the format of `ProjectSettings.settings/storage/format`.
 
-When the game starts, the stored values are applied in `SettingsServer.APPLY_PHASE_SCENE`, after the root viewport exists and before the main scene is loaded. Values set earlier wait until then. The defaults are the project settings (`rendering/textures/default_filters/anisotropic_filtering_level`, `rendering/textures/default_filters/texture_mipmap_bias`, `rendering/textures/light_projectors/filter`, `rendering/textures/decals/filter`, `rendering/textures/canvas_textures/default_texture_filter`, `rendering/textures/canvas_textures/default_texture_repeat`, `rendering/2d/snap/snap_2d_transforms_to_pixel`, `rendering/2d/snap/snap_2d_vertices_to_pixel`, `rendering/2d/sdf/oversize`, `rendering/2d/sdf/scale`, `rendering/2d/shadow_atlas/size`), with their feature overrides such as `.mobile`.
+When the game starts, the stored values are applied in `SettingsServer.APPLY_PHASE_SCENE`, after the root viewport exists and before the main scene is loaded. Values set earlier wait until then. The defaults are the project settings (`ProjectSettings.rendering/textures/default_filters/anisotropic_filtering_level`, `ProjectSettings.rendering/textures/default_filters/texture_mipmap_bias`, `ProjectSettings.rendering/textures/light_projectors/filter`, `ProjectSettings.rendering/textures/decals/filter`, `ProjectSettings.rendering/textures/canvas_textures/default_texture_filter`, `ProjectSettings.rendering/textures/canvas_textures/default_texture_repeat`, `ProjectSettings.rendering/2d/snap/snap_2d_transforms_to_pixel`, `ProjectSettings.rendering/2d/snap/snap_2d_vertices_to_pixel`, `ProjectSettings.rendering/2d/sdf/oversize`, `ProjectSettings.rendering/2d/sdf/scale`, `ProjectSettings.rendering/2d/shadow_atlas/size`), with their feature overrides such as `.mobile`.
 
-**Further viewports:** the per-viewport values also go to the viewports added with [add_viewport()](#add_viewport) and to every [Viewport](https://docs.godotengine.org/en/stable/classes/class_viewport.html) in the group [get_viewport_group()](#get_viewport_group), for example a [SubViewport](https://docs.godotengine.org/en/stable/classes/class_subviewport.html) that renders a pixel-art game at a low resolution.
+**Further viewports:** the per-viewport values also go to the viewports added with `add_viewport()` and to every [Viewport](https://docs.godotengine.org/en/stable/classes/class_viewport.html) in the group `get_viewport_group()`, for example a [SubViewport](https://docs.godotengine.org/en/stable/classes/class_subviewport.html) that renders a pixel-art game at a low resolution.
 
-**Renderers:** every value works in every renderer, except the light projector filter and the decal filter, which the Compatibility renderer (default in the Web export) ignores. `SettingsServer.is_value_supported()` returns `false` for them there and [get_unsupported_setting_names()](#get_unsupported_setting_names) lists them, so that a settings menu can gray them out. Such values are still stored, but not pushed; a warning names them once.
+**Renderers:** every value works in every renderer, except the light projector filter and the decal filter, which the Compatibility renderer (default in the Web export) ignores. `SettingsServer.is_value_supported()` returns `false` for them there and `get_unsupported_setting_names()` lists them, so that a settings menu can gray them out. Such values are still stored, but not pushed; a warning names them once.
 
 Values out of range are clamped with a warning: `texture_mipmap_bias` `-2.0` to `2.0`, `canvas_shadow_atlas_size` `128` to `16384`. An enum value out of range is replaced by the default.
 
@@ -116,14 +121,14 @@ None.
 | Return | Signature |
 |---|---|
 | `void` | [add_viewport](#add_viewport)(viewport: `Viewport`) |
-| `int` (`Viewport.AnisotropicFiltering`) | [get_anisotropic_filtering_level](#get_anisotropic_filtering_level)() const |
-| `int` (`Viewport.DefaultCanvasItemTextureFilter`) | [get_canvas_item_default_texture_filter](#get_canvas_item_default_texture_filter)() const |
-| `int` (`Viewport.DefaultCanvasItemTextureRepeat`) | [get_canvas_item_default_texture_repeat](#get_canvas_item_default_texture_repeat)() const |
+| `Viewport.AnisotropicFiltering` | [get_anisotropic_filtering_level](#get_anisotropic_filtering_level)() const |
+| `Viewport.DefaultCanvasItemTextureFilter` | [get_canvas_item_default_texture_filter](#get_canvas_item_default_texture_filter)() const |
+| `Viewport.DefaultCanvasItemTextureRepeat` | [get_canvas_item_default_texture_repeat](#get_canvas_item_default_texture_repeat)() const |
 | `int` | [get_canvas_shadow_atlas_size](#get_canvas_shadow_atlas_size)() const |
-| `int` (`RenderingServer.DecalFilter`) | [get_decal_filter](#get_decal_filter)() const |
-| `int` (`RenderingServer.LightProjectorFilter`) | [get_light_projector_filter](#get_light_projector_filter)() const |
-| `int` (`Viewport.SDFOversize`) | [get_sdf_oversize](#get_sdf_oversize)() const |
-| `int` (`Viewport.SDFScale`) | [get_sdf_scale](#get_sdf_scale)() const |
+| `RenderingServer.DecalFilter` | [get_decal_filter](#get_decal_filter)() const |
+| `RenderingServer.LightProjectorFilter` | [get_light_projector_filter](#get_light_projector_filter)() const |
+| `Viewport.SDFOversize` | [get_sdf_oversize](#get_sdf_oversize)() const |
+| `Viewport.SDFScale` | [get_sdf_scale](#get_sdf_scale)() const |
 | `float` | [get_texture_mipmap_bias](#get_texture_mipmap_bias)() const |
 | `PackedStringArray` | [get_unsupported_setting_names](#get_unsupported_setting_names)() const |
 | `StringName` | [get_viewport_group](#get_viewport_group)() static |
@@ -144,25 +149,47 @@ None.
 | `void` | [set_snap_2d_vertices_to_pixel](#set_snap_2d_vertices_to_pixel)(enabled: `bool`) |
 | `void` | [set_texture_mipmap_bias](#set_texture_mipmap_bias)(bias: `float`) |
 
+## Signals
+
+### anisotropic_filtering_level_changed(level: `Viewport.AnisotropicFiltering`)
+
+Emitted once when a changed `VideoTextureSettings.anisotropic_filtering_level` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+Use it for a [SubViewport](https://docs.godotengine.org/en/stable/classes/class_subviewport.html) that renders the game.
+
+### canvas_item_default_texture_filter_changed(filter: `Viewport.DefaultCanvasItemTextureFilter`)
+
+Emitted once when a changed `VideoTextureSettings.canvas_item_default_texture_filter` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+Use it for a [SubViewport](https://docs.godotengine.org/en/stable/classes/class_subviewport.html) with 2D content.
+
+### canvas_item_default_texture_repeat_changed(repeat: `Viewport.DefaultCanvasItemTextureRepeat`)
+
+Emitted once when a changed `VideoTextureSettings.canvas_item_default_texture_repeat` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+### texture_mipmap_bias_changed(bias: `float`)
+
+Emitted once when a changed `VideoTextureSettings.texture_mipmap_bias` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
 ## Method Descriptions
 
 ### add_viewport
 `void` **add_viewport**(viewport: `Viewport`)
 
-Adds a further viewport (for example a [SubViewport](https://docs.godotengine.org/en/stable/classes/class_subviewport.html) that renders the game world) that gets the per-viewport values at once and every later change, like the root viewport. The light projector filter, decal filter and canvas shadow atlas size are global, not per viewport. A freed viewport is dropped on its own. See also [get_viewport_group()](#get_viewport_group).
+Adds a further viewport (for example a [SubViewport](https://docs.godotengine.org/en/stable/classes/class_subviewport.html) that renders the game world) that gets the per-viewport values at once and every later change, like the root viewport. The light projector filter, decal filter and canvas shadow atlas size are global, not per viewport. A freed viewport is dropped on its own. See also `get_viewport_group()`.
 
 ### get_anisotropic_filtering_level
-`int` (`Viewport.AnisotropicFiltering`) **get_anisotropic_filtering_level**() const
+`Viewport.AnisotropicFiltering` **get_anisotropic_filtering_level**() const
 
 Returns the pending anisotropic filtering level. See `VideoTextureSettings.anisotropic_filtering_level`.
 
 ### get_canvas_item_default_texture_filter
-`int` (`Viewport.DefaultCanvasItemTextureFilter`) **get_canvas_item_default_texture_filter**() const
+`Viewport.DefaultCanvasItemTextureFilter` **get_canvas_item_default_texture_filter**() const
 
 Returns the pending default canvas item texture filter. See `VideoTextureSettings.canvas_item_default_texture_filter`.
 
 ### get_canvas_item_default_texture_repeat
-`int` (`Viewport.DefaultCanvasItemTextureRepeat`) **get_canvas_item_default_texture_repeat**() const
+`Viewport.DefaultCanvasItemTextureRepeat` **get_canvas_item_default_texture_repeat**() const
 
 Returns the pending default canvas item texture repeat mode. See `VideoTextureSettings.canvas_item_default_texture_repeat`.
 
@@ -172,22 +199,22 @@ Returns the pending default canvas item texture repeat mode. See `VideoTextureSe
 Returns the pending canvas shadow atlas size. See `VideoTextureSettings.canvas_shadow_atlas_size`.
 
 ### get_decal_filter
-`int` (`RenderingServer.DecalFilter`) **get_decal_filter**() const
+`RenderingServer.DecalFilter` **get_decal_filter**() const
 
 Returns the pending decal filter. See `VideoTextureSettings.decal_filter`.
 
 ### get_light_projector_filter
-`int` (`RenderingServer.LightProjectorFilter`) **get_light_projector_filter**() const
+`RenderingServer.LightProjectorFilter` **get_light_projector_filter**() const
 
 Returns the pending light projector filter. See `VideoTextureSettings.light_projector_filter`.
 
 ### get_sdf_oversize
-`int` (`Viewport.SDFOversize`) **get_sdf_oversize**() const
+`Viewport.SDFOversize` **get_sdf_oversize**() const
 
 Returns the pending SDF oversize. See `VideoTextureSettings.sdf_oversize`.
 
 ### get_sdf_scale
-`int` (`Viewport.SDFScale`) **get_sdf_scale**() const
+`Viewport.SDFScale` **get_sdf_scale**() const
 
 Returns the pending SDF scale. See `VideoTextureSettings.sdf_scale`.
 
@@ -204,12 +231,12 @@ Returns the names of the values the current renderer ignores, for example to gra
 ### get_viewport_group
 `StringName` **get_viewport_group**() static
 
-Returns the group `&"video_texture_settings"`. Every [Viewport](https://docs.godotengine.org/en/stable/classes/class_viewport.html) in this group gets the per-viewport values when it enters the tree and every later change while it is in the tree, without [add_viewport()](#add_viewport).
+Returns the group `&"video_texture_settings"`. Every [Viewport](https://docs.godotengine.org/en/stable/classes/class_viewport.html) in this group gets the per-viewport values when it enters the tree and every later change while it is in the tree, without `add_viewport()`.
 
 ### has_viewport
 `bool` **has_viewport**(viewport: `Viewport`) const
 
-Returns `true` if `viewport` was added with [add_viewport()](#add_viewport).
+Returns `true` if `viewport` was added with `add_viewport()`.
 
 ### is_renderer_supported
 `bool` **is_renderer_supported**(name: `StringName`) static
@@ -229,7 +256,7 @@ Returns the pending snapping of 2D vertices to pixels. See `VideoTextureSettings
 ### remove_viewport
 `void` **remove_viewport**(viewport: `Viewport`)
 
-Removes a viewport added with [add_viewport()](#add_viewport). It keeps its current values.
+Removes a viewport added with `add_viewport()`. It keeps its current values.
 
 ### set_anisotropic_filtering_level
 `void` **set_anisotropic_filtering_level**(level: `Viewport.AnisotropicFiltering`)

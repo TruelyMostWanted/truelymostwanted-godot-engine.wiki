@@ -13,6 +13,15 @@ Settings server for accessibility: UI scale, font size, color scheme, focus outl
 4\. [Methods](#methods)<br>
 5\. [Signals](#signals)<br>
 &emsp;5.1\. [color_scheme_changed(scheme: `AccessibilityColorScheme`)](#color_scheme_changedscheme-accessibilitycolorscheme)<br>
+&emsp;5.2\. [colorblind_mode_changed(mode: `ColorblindMode`)](#colorblind_mode_changedmode-colorblindmode)<br>
+&emsp;5.3\. [focus_outline_width_changed(width: `int`)](#focus_outline_width_changedwidth-int)<br>
+&emsp;5.4\. [font_size_factor_changed(factor: `float`)](#font_size_factor_changedfactor-float)<br>
+&emsp;5.5\. [reduce_motion_changed(enabled: `bool`)](#reduce_motion_changedenabled-bool)<br>
+&emsp;5.6\. [reduce_transparency_changed(enabled: `bool`)](#reduce_transparency_changedenabled-bool)<br>
+&emsp;5.7\. [speak_focused_controls_changed(enabled: `bool`)](#speak_focused_controls_changedenabled-bool)<br>
+&emsp;5.8\. [subtitle_scale_changed(scale: `float`)](#subtitle_scale_changedscale-float)<br>
+&emsp;5.9\. [subtitles_enabled_changed(enabled: `bool`)](#subtitles_enabled_changedenabled-bool)<br>
+&emsp;5.10\. [ui_scale_changed(scale: `float`)](#ui_scale_changedscale-float)<br>
 6\. [Enumerations](#enumerations)<br>
 &emsp;6.1\. [enum ColorScheme](#enum-colorscheme)<br>
 &emsp;6.2\. [enum ColorblindMode](#enum-colorblindmode)<br>
@@ -58,8 +67,9 @@ Settings server for accessibility: UI scale, font size, color scheme, focus outl
 [AccessibilitySettingsServer](Class-AccessibilitySettingsServer) is the settings domain `"accessibility"`: it stores the accessibility options chosen by the player, loads them when the game starts and applies them before the main scene is loaded (`SettingsServer.APPLY_PHASE_SCENE`), so the first menu is already shown with them. The settings resource is an [AccessibilitySettings](Class-AccessibilitySettings). The file is `user://settings/accessibility.ini` by default.
 
 **Engine-applied values** take effect at once:
+
 - `AccessibilitySettings.ui_scale` multiplies `Window.content_scale_factor` of the root window. The factor of the video window domain (`VideoWindowSettingsServer.set_content_scale_factor()`) stays separate: the root window gets both multiplied. In `Window.CONTENT_SCALE_MODE_VIEWPORT` a larger factor also lowers the render resolution; games in that mode should rather use the font size factor.
-- `AccessibilitySettings.font_size_factor`, `AccessibilitySettings.color_scheme` and `AccessibilitySettings.focus_outline_width` go into an *overlay theme* that is set as `Window.theme` of the root window and put first in the default theme context, so Controls under a plain `Node` or `Node2D` get it too: a copy of the root window's previous theme plus the changed items (default font size and the font sizes of the built-in types, text and selection colors, flat style boxes, the `focus` style box). The project theme is not changed and keeps providing all other items. Themes that the game sets on its own nodes win over the overlay. Theme changes reach Controls from the next frame. When all these values are back at their defaults, the root window gets its previous theme again. See `get_overlay_theme()`.
+- `AccessibilitySettings.font_size_factor`, `AccessibilitySettings.color_scheme` and `AccessibilitySettings.focus_outline_width` go into an *overlay theme* that is set as `Window.theme` of the root window: a copy of the root window's previous theme plus the changed items (default font size and the font sizes of the built-in types, text and selection colors, flat style boxes, the `focus` style box). The project theme is not changed and keeps providing all other items. Themes that the game sets on its own nodes win over the overlay. When all these values are back at their defaults, the root window gets its previous theme again. See `get_overlay_theme()`.
 - `AccessibilitySettings.speak_focused_controls` speaks the control that gets the focus in the root window with [TTSServer](Class-TTSServer), using the persona `AccessibilitySettings.speech_persona`. The text comes from `get_control_speech_text()`. Nothing is spoken while a screen reader is active (`is_screen_reader_active()`), which would speak the same control.
 
 **Game-side values** have no engine target (`SettingsServer.SETTING_FLAG_NO_ENGINE_TARGET`): `AccessibilitySettings.reduce_motion`, `AccessibilitySettings.reduce_transparency`, `AccessibilitySettings.colorblind_mode`, `AccessibilitySettings.subtitles_enabled` and `AccessibilitySettings.subtitle_scale`. The game reads them, or uses the helpers `get_animation_duration()`, `get_motion_scale()`, `scale_font_size()` and `scale_subtitle_font_size()`. Connect to `SettingsServer.value_changed` to react to a change, and to `color_scheme_changed` to recolor UI that the game draws itself.
@@ -107,9 +117,7 @@ public void OpenPanel()
 
 **Platforms:** all values work on Windows, Linux, macOS, Android, iOS and Web. Spoken focus needs a voice (`TTSServer.is_available()`).
 
-> **Note:** Call the methods from the main thread only. Only the root window is covered: embedded sub-windows have their own focus and theme.
-
-> **Note:** In C#, the static class `AccessibilitySettingsServer` only has the methods of this class. The methods of `SettingsServer` are called through `AccessibilitySettingsServer.Singleton` (type `AccessibilitySettingsServerInstance`).
+**Note:** Call the methods from the main thread only. Only the root window is covered: embedded sub-windows have their own focus and theme.
 
 ## Tutorials
 
@@ -126,8 +134,8 @@ None.
 |---|---|
 | `AccessibilityColorScheme` | [get_active_color_scheme](#get_active_color_scheme)() const |
 | `float` | [get_animation_duration](#get_animation_duration)(duration: `float`) const |
-| `int` (`AccessibilitySettingsServer.ColorScheme`) | [get_color_scheme](#get_color_scheme)() const |
-| `int` (`AccessibilitySettingsServer.ColorblindMode`) | [get_colorblind_mode](#get_colorblind_mode)() const |
+| `ColorScheme` | [get_color_scheme](#get_color_scheme)() const |
+| `ColorblindMode` | [get_colorblind_mode](#get_colorblind_mode)() const |
 | `String` | [get_control_speech_text](#get_control_speech_text)(control: `Control`) static |
 | `String` | [get_custom_color_scheme_path](#get_custom_color_scheme_path)() const |
 | `int` | [get_focus_outline_width](#get_focus_outline_width)() const |
@@ -145,8 +153,8 @@ None.
 | `bool` | [is_subtitles_enabled](#is_subtitles_enabled)() const |
 | `int` | [scale_font_size](#scale_font_size)(size: `int`) const |
 | `int` | [scale_subtitle_font_size](#scale_subtitle_font_size)(size: `int`) const |
-| `void` | [set_color_scheme](#set_color_scheme)(scheme: `int` (`AccessibilitySettingsServer.ColorScheme`)) |
-| `void` | [set_colorblind_mode](#set_colorblind_mode)(mode: `int` (`AccessibilitySettingsServer.ColorblindMode`)) |
+| `void` | [set_color_scheme](#set_color_scheme)(scheme: `ColorScheme`) |
+| `void` | [set_colorblind_mode](#set_colorblind_mode)(mode: `ColorblindMode`) |
 | `void` | [set_custom_color_scheme_path](#set_custom_color_scheme_path)(path: `String`) |
 | `void` | [set_focus_outline_width](#set_focus_outline_width)(width: `int`) |
 | `void` | [set_font_size_factor](#set_font_size_factor)(factor: `float`) |
@@ -164,6 +172,58 @@ None.
 ### color_scheme_changed(scheme: `AccessibilityColorScheme`)
 
 Emitted when the applied color scheme changes. `scheme` is the new scheme, or `null` for `COLOR_SCHEME_DEFAULT`. See `get_scheme_color()`.
+
+### colorblind_mode_changed(mode: `ColorblindMode`)
+
+Emitted once when a changed `AccessibilitySettings.colorblind_mode` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+Use it to switch the color filter or the palette of the game.
+
+### focus_outline_width_changed(width: `int`)
+
+Emitted once when a changed `AccessibilitySettings.focus_outline_width` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+Use it for custom focus indicators.
+
+### font_size_factor_changed(factor: `float`)
+
+Emitted once when a changed `AccessibilitySettings.font_size_factor` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+Use it for text that does not use the theme, for example [Label3D](https://docs.godotengine.org/en/stable/classes/class_label3d.html) or text drawn in `CanvasItem._draw()`.
+
+### reduce_motion_changed(enabled: `bool`)
+
+Emitted once when a changed `AccessibilitySettings.reduce_motion` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+Use it to switch off screen shake, parallax or flashing effects.
+
+### reduce_transparency_changed(enabled: `bool`)
+
+Emitted once when a changed `AccessibilitySettings.reduce_transparency` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+Use it to make translucent panels opaque.
+
+### speak_focused_controls_changed(enabled: `bool`)
+
+Emitted once when a changed `AccessibilitySettings.speak_focused_controls` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+### subtitle_scale_changed(scale: `float`)
+
+Emitted once when a changed `AccessibilitySettings.subtitle_scale` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+Use it to resize the subtitles.
+
+### subtitles_enabled_changed(enabled: `bool`)
+
+Emitted once when a changed `AccessibilitySettings.subtitles_enabled` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+Use it to show or hide the subtitles.
+
+### ui_scale_changed(scale: `float`)
+
+Emitted once when a changed `AccessibilitySettings.ui_scale` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+Use it to scale UI that is not under the root window, for example a [SubViewport](https://docs.godotengine.org/en/stable/classes/class_subviewport.html) or a separate [Window](https://docs.godotengine.org/en/stable/classes/class_window.html).
 
 ## Enumerations
 
@@ -201,12 +261,12 @@ Returns the color scheme the engine has applied now, or `null` with `COLOR_SCHEM
 Returns `duration`, or `0.0` if `AccessibilitySettings.reduce_motion` is on. Use it for tweens and transitions that move or zoom UI or the camera.
 
 ### get_color_scheme
-`int` (`AccessibilitySettingsServer.ColorScheme`) **get_color_scheme**() const
+`ColorScheme` **get_color_scheme**() const
 
 Returns the pending value of `AccessibilitySettings.color_scheme`.
 
 ### get_colorblind_mode
-`int` (`AccessibilitySettingsServer.ColorblindMode`) **get_colorblind_mode**() const
+`ColorblindMode` **get_colorblind_mode**() const
 
 Returns the pending value of `AccessibilitySettings.colorblind_mode`.
 
@@ -300,12 +360,12 @@ Returns `size` multiplied with `AccessibilitySettings.font_size_factor`, rounded
 Returns `size` multiplied with `AccessibilitySettings.font_size_factor` and `AccessibilitySettings.subtitle_scale`, rounded, at least `1`.
 
 ### set_color_scheme
-`void` **set_color_scheme**(scheme: `int` (`AccessibilitySettingsServer.ColorScheme`))
+`void` **set_color_scheme**(scheme: `ColorScheme`)
 
 Sets `AccessibilitySettings.color_scheme`. With `SettingsServer.APPLY_MODE_IMMEDIATE` the overlay theme of the root window changes at once and `color_scheme_changed` is emitted.
 
 ### set_colorblind_mode
-`void` **set_colorblind_mode**(mode: `int` (`AccessibilitySettingsServer.ColorblindMode`))
+`void` **set_colorblind_mode**(mode: `ColorblindMode`)
 
 Sets `AccessibilitySettings.colorblind_mode`. A game-side value: the engine applies no filter.
 

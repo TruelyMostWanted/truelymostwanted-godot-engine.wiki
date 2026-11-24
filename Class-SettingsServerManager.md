@@ -86,12 +86,14 @@ private void OnResetAllPressed()
 private void OnApplyPressed()
 {
     SettingsServerManager.ApplyAll();
+    if (SettingsServerManager.HasDirtyServers())
+    {
+        GD.Print("Some values could not be applied.");
+    }
 }
 ```
 
 **Note:** The API is for the main thread. The registry itself can be read from other threads.
-
-The singleton is `SettingsServerManager` in GDScript, the static class `SettingsServerManager` in C# (instance type `SettingsServerManagerInstance`, for signals) and `SettingsServerManager::get_singleton()` in GDExtension.
 
 **C++ (GDExtension)**
 ```cpp
@@ -125,7 +127,7 @@ None.
 | `Error` | [apply_all](#apply_all)() |
 | `PackedStringArray` | [get_domains](#get_domains)() const |
 | `SettingsServer` | [get_server](#get_server)(domain: `StringName`) const |
-| `SettingsServer[]` | [get_servers](#get_servers)() const |
+| `Array[SettingsServer]` | [get_servers](#get_servers)() const |
 | `SettingsServer.ApplyPhase` | [get_startup_phase](#get_startup_phase)() const |
 | `String` | [get_storage_folder](#get_storage_folder)() const |
 | `ResourceTextSerializer.Format` | [get_storage_format](#get_storage_format)() const |
@@ -170,7 +172,7 @@ Returns the domain names of all registered servers, in the order of registration
 Returns the server of `domain`, or `null` if there is none.
 
 ### get_servers
-`SettingsServer[]` **get_servers**() const
+`Array[SettingsServer]` **get_servers**() const
 
 Returns all registered servers, in the order of registration.
 
@@ -187,7 +189,7 @@ Returns the folder of the settings files: `ProjectSettings.settings/storage/fold
 ### get_storage_format
 `ResourceTextSerializer.Format` **get_storage_format**() const
 
-Returns the text format of the settings files: `ProjectSettings.settings/storage/format`. A format name written by hand into `project.godot` (such as `"json"`) is accepted too; unknown values give `ResourceTextSerializer.FORMAT_INI`. A domain uses INI instead if it can't use the format: `FORMAT_CSV` is only for a [ListSettingsServer](Class-ListSettingsServer) whose list fits into CSV, and a format whose module is missing is not available (see `ResourceTextSerializer.is_format_available()`).
+Returns the text format of the settings files: `ProjectSettings.settings/storage/format`. A format name written by hand into `project.godot` (such as `"json"`) is accepted too; unknown values give `ResourceTextSerializer.FORMAT_INI`. A domain uses INI instead if it can't use the format: `ResourceTextSerializer.FORMAT_CSV` is only for a [ListSettingsServer](Class-ListSettingsServer) whose list fits into CSV, and a format whose module is missing is not available (see `ResourceTextSerializer.is_format_available()`).
 
 ### has_dirty_servers
 `bool` **has_dirty_servers**() const
@@ -209,7 +211,7 @@ Calls `SettingsServer.load()` on every server. A missing file (`ERR_FILE_NOT_FOU
 
 Registers `server` under its domain. Returns `ERR_INVALID_PARAMETER` if `server` is `null` or has no domain, and `ERR_ALREADY_EXISTS` if the domain is taken by another server. Registering the same server twice does nothing. If the phase of the server has already passed, the server is started at once. Emits `server_registered`.
 
-		**Note:** The manager does not take ownership. Keep the server alive and free it yourself; a freed server is removed automatically.
+**Note:** The manager does not take ownership. Keep the server alive and free it yourself; a freed server is removed automatically.
 
 ### reset_all_to_defaults
 `void` **reset_all_to_defaults**()
@@ -230,4 +232,3 @@ Calls `SettingsServer.save()` on every server. Returns the last error, or `OK`.
 `void` **unregister_server**(domain: `StringName`)
 
 Removes the server of `domain` from the registry and emits `server_unregistered`. The server is not freed. Reports an error if no server is registered for `domain`.
-

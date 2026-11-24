@@ -13,6 +13,7 @@ Enable it in **Audio > General > Text to Speech** (`audio/general/text_to_speech
 &emsp;2.2\. [Voices and fallback](#voices-and-fallback)<br>
 &emsp;2.3\. [Events](#events)<br>
 &emsp;2.4\. [Ducking while speaking](#ducking-while-speaking)<br>
+&emsp;2.5\. [Player personas](#player-personas)<br>
 3\. [Platforms](#platforms)<br>
 4\. [Limitations](#limitations)
 <!-- /toc -->
@@ -89,7 +90,9 @@ The persona name is the property `persona_name` (C#: `PersonaName`, C++: `set_pe
 | `TTSPersona`: `voice`, `language`, `volume` (0–100), `pitch` (0.0–2.0), `rate` (0.1–10.0), `interrupt` | `voice` is an `id` or `name` from `get_voices()`; empty picks by `language`. Out-of-range values are clamped. `interrupt = true` stops the current utterance and clears the queue first. |
 | `speak(text, persona)` | Queues the text; returns the utterance ID (`-1` on failure). Without a persona the default persona is used. |
 | `stop()`, `pause()`, `resume()`, `get_pending_utterances()` | Control the synthesizer; IDs not yet ended or canceled. |
-| `add_persona()`, `get_persona(name)`, `get_persona_names()`, `set_default_persona(name)`, `clear_personas()` | Persona list. Removing the default (or `clear_personas()`) falls back to a built-in persona. |
+| `add_persona()`, `get_persona(name)`, `get_persona_names()`, `set_default_persona(name)`, `clear_personas()` | Persona list of the game. Removing the default (or `clear_personas()`) falls back to a built-in persona. |
+| `speak_with_persona(text, name)` | Speaks with the persona of that name (the player's version if there is one); an unknown name warns and uses the default persona. |
+| `set_persona_override()`, `remove_persona_override()`, `has_persona_override()`, `get_persona_override()`, `get_persona_overrides()`, `clear_persona_overrides()`, `set_default_persona_override()`, `get_default_persona_override()`, `get_base_persona()` | The player's layer on top of the game's personas, set by [TTS Persona Settings](TTS-Persona-Settings); games rarely call them. |
 | `get_voices(language)`, `resolve_voice_id(persona)` | System voices (`name`, `id`, `language`); the voice `speak()` would use. |
 | Signals | `utterance_started(id)`, `utterance_ended(id)`, `utterance_canceled(id)`, `utterance_boundary(id, char_pos)`; always on the main thread, a frame after the OS reported them; also for `DisplayServer.tts_speak()`. |
 
@@ -223,6 +226,37 @@ TTSServer::get_singleton()->speak("The bridge is out. Take the north road.");
 
 `AudioMixerServer.set_ducking_enabled(false)` turns it off globally. Where text to speech is unavailable, ducking never triggers.
 
+### Player personas
+
+The player can change the personas of a game (voice, rate, pitch, volume) in an options menu: [TTS Persona Settings](TTS-Persona-Settings) stores these changes and applies them to `TTSServer` as *overrides* on top of the game's personas. `get_persona()`, `get_default_persona()` and `speak_with_persona()` see the override first, no matter in which order the game and the settings were set up. `get_base_persona(name)` returns the game's original persona.
+
+**GDScript**
+```gdscript
+TTSServer.add_persona(narrator)                               # The game's persona.
+TTSPersonaSettingsServer.set_persona_value(&"narrator", &"rate", 1.5)  # The player's choice.
+
+TTSServer.speak_with_persona("Welcome!", &"narrator")         # Rate 1.5.
+TTSServer.speak_with_persona("Halt!", &"unknown")             # Warning, default persona.
+```
+
+**C#**
+```csharp
+TtsServer.AddPersona(narrator);
+TtsPersonaSettingsServer.SetPersonaValue("narrator", "rate", 1.5);
+
+TtsServer.SpeakWithPersona("Welcome!", "narrator");
+TtsServer.SpeakWithPersona("Halt!", "unknown");
+```
+
+**C++ (GDExtension)**
+```cpp
+TTSServer *tts = TTSServer::get_singleton();
+tts->add_persona(narrator);
+TTSPersonaSettingsServer::get_singleton()->set_persona_value("narrator", "rate", 1.5);
+
+tts->speak_with_persona("Welcome!", "narrator");
+```
+
 ## Platforms
 
 | Platform | Works | Voices | Pause/resume | Notes |
@@ -238,9 +272,9 @@ All platforms emit start, end, cancel and boundary events. The events arrive on 
 
 ## Limitations
 
-- No own speech synthesis, no message queues on top of the OS queue, the persona list is not saved as user settings (save personas as resources).
+- No own speech synthesis, no message queues on top of the OS queue, the persona list of the game is not saved (save personas as resources); the player's changes are saved by [TTS Persona Settings](TTS-Persona-Settings).
 - Utterance IDs are counted by `TTSServer` from `1`; do not mix them with own IDs passed to `DisplayServer.tts_speak()`.
 - The persona list keeps the name a persona had when added; after renaming, add it again.
 
-Classes: [TTSServer](Class-TTSServer), [TTSPersona](Class-TTSPersona).
-Issues: #12, #76 (ducking)
+Classes: [TTSServer](Class-TTSServer), [TTSPersona](Class-TTSPersona), [TTSPersonaSettingsServer](Class-TTSPersonaSettingsServer).
+Issues: #12, #76 (ducking), #29 (player personas)

@@ -11,48 +11,64 @@ Settings server for input: sensitivity and inversion per device, deadzone, vibra
 2\. [Tutorials](#tutorials)<br>
 3\. [Properties](#properties)<br>
 4\. [Methods](#methods)<br>
-5\. [Enumerations](#enumerations)<br>
-&emsp;5.1\. [enum Device](#enum-device)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [apply_to_mouse_motion](#apply_to_mouse_motion)<br>
-&emsp;6.2\. [apply_to_stick](#apply_to_stick)<br>
-&emsp;6.3\. [apply_to_vector](#apply_to_vector)<br>
-&emsp;6.4\. [get_first_player_device_id](#get_first_player_device_id)<br>
-&emsp;6.5\. [get_gamepad_deadzone](#get_gamepad_deadzone)<br>
-&emsp;6.6\. [get_look_vector](#get_look_vector)<br>
-&emsp;6.7\. [get_mouse_smoothing](#get_mouse_smoothing)<br>
-&emsp;6.8\. [get_sensitivity](#get_sensitivity)<br>
-&emsp;6.9\. [get_toggle_actions](#get_toggle_actions)<br>
-&emsp;6.10\. [get_vibration_strength](#get_vibration_strength)<br>
-&emsp;6.11\. [is_action_active](#is_action_active)<br>
-&emsp;6.12\. [is_emulating_mouse_from_touch](#is_emulating_mouse_from_touch)<br>
-&emsp;6.13\. [is_emulating_touch_from_mouse](#is_emulating_touch_from_mouse)<br>
-&emsp;6.14\. [is_keyboard_allowed_for_current_player](#is_keyboard_allowed_for_current_player)<br>
-&emsp;6.15\. [is_mouse_confined](#is_mouse_confined)<br>
-&emsp;6.16\. [is_player_event](#is_player_event)<br>
-&emsp;6.17\. [is_toggle_action](#is_toggle_action)<br>
-&emsp;6.18\. [is_using_accumulated_input](#is_using_accumulated_input)<br>
-&emsp;6.19\. [is_vibration_enabled](#is_vibration_enabled)<br>
-&emsp;6.20\. [is_x_inverted](#is_x_inverted)<br>
-&emsp;6.21\. [is_y_inverted](#is_y_inverted)<br>
-&emsp;6.22\. [reset_action_states](#reset_action_states)<br>
-&emsp;6.23\. [reset_mouse_smoothing](#reset_mouse_smoothing)<br>
-&emsp;6.24\. [set_allow_keyboard_for_current_player](#set_allow_keyboard_for_current_player)<br>
-&emsp;6.25\. [set_emulate_mouse_from_touch](#set_emulate_mouse_from_touch)<br>
-&emsp;6.26\. [set_emulate_touch_from_mouse](#set_emulate_touch_from_mouse)<br>
-&emsp;6.27\. [set_first_player_device_id](#set_first_player_device_id)<br>
-&emsp;6.28\. [set_gamepad_deadzone](#set_gamepad_deadzone)<br>
-&emsp;6.29\. [set_mouse_captured](#set_mouse_captured)<br>
-&emsp;6.30\. [set_mouse_confined](#set_mouse_confined)<br>
-&emsp;6.31\. [set_mouse_smoothing](#set_mouse_smoothing)<br>
-&emsp;6.32\. [set_sensitivity](#set_sensitivity)<br>
-&emsp;6.33\. [set_toggle_actions](#set_toggle_actions)<br>
-&emsp;6.34\. [set_use_accumulated_input](#set_use_accumulated_input)<br>
-&emsp;6.35\. [set_vibration_enabled](#set_vibration_enabled)<br>
-&emsp;6.36\. [set_vibration_strength](#set_vibration_strength)<br>
-&emsp;6.37\. [set_x_inverted](#set_x_inverted)<br>
-&emsp;6.38\. [set_y_inverted](#set_y_inverted)<br>
-&emsp;6.39\. [vibrate](#vibrate)
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [first_player_device_id_changed(device: `int`)](#first_player_device_id_changeddevice-int)<br>
+&emsp;5.2\. [gamepad_deadzone_changed(deadzone: `float`)](#gamepad_deadzone_changeddeadzone-float)<br>
+&emsp;5.3\. [gamepad_sensitivity_changed(sensitivity: `float`)](#gamepad_sensitivity_changedsensitivity-float)<br>
+&emsp;5.4\. [gamepad_x_inverted_changed(inverted: `bool`)](#gamepad_x_inverted_changedinverted-bool)<br>
+&emsp;5.5\. [gamepad_y_inverted_changed(inverted: `bool`)](#gamepad_y_inverted_changedinverted-bool)<br>
+&emsp;5.6\. [keyboard_sensitivity_changed(sensitivity: `float`)](#keyboard_sensitivity_changedsensitivity-float)<br>
+&emsp;5.7\. [keyboard_x_inverted_changed(inverted: `bool`)](#keyboard_x_inverted_changedinverted-bool)<br>
+&emsp;5.8\. [keyboard_y_inverted_changed(inverted: `bool`)](#keyboard_y_inverted_changedinverted-bool)<br>
+&emsp;5.9\. [mouse_sensitivity_changed(sensitivity: `float`)](#mouse_sensitivity_changedsensitivity-float)<br>
+&emsp;5.10\. [mouse_smoothing_changed(smoothing: `float`)](#mouse_smoothing_changedsmoothing-float)<br>
+&emsp;5.11\. [mouse_x_inverted_changed(inverted: `bool`)](#mouse_x_inverted_changedinverted-bool)<br>
+&emsp;5.12\. [mouse_y_inverted_changed(inverted: `bool`)](#mouse_y_inverted_changedinverted-bool)<br>
+&emsp;5.13\. [toggle_actions_changed(actions: `PackedStringArray`)](#toggle_actions_changedactions-packedstringarray)<br>
+&emsp;5.14\. [vibration_enabled_changed(enabled: `bool`)](#vibration_enabled_changedenabled-bool)<br>
+&emsp;5.15\. [vibration_strength_changed(strength: `float`)](#vibration_strength_changedstrength-float)<br>
+6\. [Enumerations](#enumerations)<br>
+&emsp;6.1\. [enum Device](#enum-device)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [apply_to_mouse_motion](#apply_to_mouse_motion)<br>
+&emsp;7.2\. [apply_to_stick](#apply_to_stick)<br>
+&emsp;7.3\. [apply_to_vector](#apply_to_vector)<br>
+&emsp;7.4\. [get_first_player_device_id](#get_first_player_device_id)<br>
+&emsp;7.5\. [get_gamepad_deadzone](#get_gamepad_deadzone)<br>
+&emsp;7.6\. [get_look_vector](#get_look_vector)<br>
+&emsp;7.7\. [get_mouse_smoothing](#get_mouse_smoothing)<br>
+&emsp;7.8\. [get_sensitivity](#get_sensitivity)<br>
+&emsp;7.9\. [get_toggle_actions](#get_toggle_actions)<br>
+&emsp;7.10\. [get_vibration_strength](#get_vibration_strength)<br>
+&emsp;7.11\. [is_action_active](#is_action_active)<br>
+&emsp;7.12\. [is_emulating_mouse_from_touch](#is_emulating_mouse_from_touch)<br>
+&emsp;7.13\. [is_emulating_touch_from_mouse](#is_emulating_touch_from_mouse)<br>
+&emsp;7.14\. [is_keyboard_allowed_for_current_player](#is_keyboard_allowed_for_current_player)<br>
+&emsp;7.15\. [is_mouse_confined](#is_mouse_confined)<br>
+&emsp;7.16\. [is_player_event](#is_player_event)<br>
+&emsp;7.17\. [is_toggle_action](#is_toggle_action)<br>
+&emsp;7.18\. [is_using_accumulated_input](#is_using_accumulated_input)<br>
+&emsp;7.19\. [is_vibration_enabled](#is_vibration_enabled)<br>
+&emsp;7.20\. [is_x_inverted](#is_x_inverted)<br>
+&emsp;7.21\. [is_y_inverted](#is_y_inverted)<br>
+&emsp;7.22\. [reset_action_states](#reset_action_states)<br>
+&emsp;7.23\. [reset_mouse_smoothing](#reset_mouse_smoothing)<br>
+&emsp;7.24\. [set_allow_keyboard_for_current_player](#set_allow_keyboard_for_current_player)<br>
+&emsp;7.25\. [set_emulate_mouse_from_touch](#set_emulate_mouse_from_touch)<br>
+&emsp;7.26\. [set_emulate_touch_from_mouse](#set_emulate_touch_from_mouse)<br>
+&emsp;7.27\. [set_first_player_device_id](#set_first_player_device_id)<br>
+&emsp;7.28\. [set_gamepad_deadzone](#set_gamepad_deadzone)<br>
+&emsp;7.29\. [set_mouse_captured](#set_mouse_captured)<br>
+&emsp;7.30\. [set_mouse_confined](#set_mouse_confined)<br>
+&emsp;7.31\. [set_mouse_smoothing](#set_mouse_smoothing)<br>
+&emsp;7.32\. [set_sensitivity](#set_sensitivity)<br>
+&emsp;7.33\. [set_toggle_actions](#set_toggle_actions)<br>
+&emsp;7.34\. [set_use_accumulated_input](#set_use_accumulated_input)<br>
+&emsp;7.35\. [set_vibration_enabled](#set_vibration_enabled)<br>
+&emsp;7.36\. [set_vibration_strength](#set_vibration_strength)<br>
+&emsp;7.37\. [set_x_inverted](#set_x_inverted)<br>
+&emsp;7.38\. [set_y_inverted](#set_y_inverted)<br>
+&emsp;7.39\. [vibrate](#vibrate)
 <!-- /toc -->
 
 ## Description
@@ -112,6 +128,10 @@ public partial class Player : CharacterBody3D
 }
 ```
 
+**Note:** In C#, the static class `InputSettingsServer` only has the methods of this class. The methods of [SettingsServer](Class-SettingsServer) are called through `InputSettingsServer.Singleton`.
+
+**Note:** The events of the [InputMap](https://docs.godotengine.org/en/stable/classes/class_inputmap.html) actions are not part of this domain, see [InputMapSettingsServer](Class-InputMapSettingsServer).
+
 **C++ (GDExtension)**
 ```cpp
 #include <godot_cpp/classes/input.hpp>
@@ -138,10 +158,6 @@ void Player::_physics_process(double p_delta) {
 }
 ```
 
-> **Note:** In C#, the static class `InputSettingsServer` only has the methods of this class. The methods of [SettingsServer](Class-SettingsServer) are called through `InputSettingsServer.Singleton`.
-
-> **Note:** Key bindings are not part of this domain.
-
 ## Tutorials
 
 - [Guide: Input-Settings](Input-Settings)
@@ -157,12 +173,12 @@ None.
 |---|---|
 | `Vector2` | [apply_to_mouse_motion](#apply_to_mouse_motion)(relative: `Vector2`) |
 | `Vector2` | [apply_to_stick](#apply_to_stick)(axis: `Vector2`) const |
-| `Vector2` | [apply_to_vector](#apply_to_vector)(device: `int` (`InputSettingsServer.Device`), vector: `Vector2`) const |
+| `Vector2` | [apply_to_vector](#apply_to_vector)(device: `Device`, vector: `Vector2`) const |
 | `int` | [get_first_player_device_id](#get_first_player_device_id)() const |
 | `float` | [get_gamepad_deadzone](#get_gamepad_deadzone)() const |
 | `Vector2` | [get_look_vector](#get_look_vector)(event: `InputEvent`) |
 | `float` | [get_mouse_smoothing](#get_mouse_smoothing)() const |
-| `float` | [get_sensitivity](#get_sensitivity)(device: `int` (`InputSettingsServer.Device`)) const |
+| `float` | [get_sensitivity](#get_sensitivity)(device: `Device`) const |
 | `PackedStringArray` | [get_toggle_actions](#get_toggle_actions)() const |
 | `float` | [get_vibration_strength](#get_vibration_strength)() const |
 | `bool` | [is_action_active](#is_action_active)(action: `StringName`) |
@@ -174,8 +190,8 @@ None.
 | `bool` | [is_toggle_action](#is_toggle_action)(action: `StringName`) const |
 | `bool` | [is_using_accumulated_input](#is_using_accumulated_input)() const |
 | `bool` | [is_vibration_enabled](#is_vibration_enabled)() const |
-| `bool` | [is_x_inverted](#is_x_inverted)(device: `int` (`InputSettingsServer.Device`)) const |
-| `bool` | [is_y_inverted](#is_y_inverted)(device: `int` (`InputSettingsServer.Device`)) const |
+| `bool` | [is_x_inverted](#is_x_inverted)(device: `Device`) const |
+| `bool` | [is_y_inverted](#is_y_inverted)(device: `Device`) const |
 | `void` | [reset_action_states](#reset_action_states)() |
 | `void` | [reset_mouse_smoothing](#reset_mouse_smoothing)() |
 | `void` | [set_allow_keyboard_for_current_player](#set_allow_keyboard_for_current_player)(allow: `bool`) |
@@ -186,14 +202,82 @@ None.
 | `void` | [set_mouse_captured](#set_mouse_captured)(captured: `bool`) |
 | `void` | [set_mouse_confined](#set_mouse_confined)(confined: `bool`) |
 | `void` | [set_mouse_smoothing](#set_mouse_smoothing)(smoothing: `float`) |
-| `void` | [set_sensitivity](#set_sensitivity)(device: `int` (`InputSettingsServer.Device`), sensitivity: `float`) |
+| `void` | [set_sensitivity](#set_sensitivity)(device: `Device`, sensitivity: `float`) |
 | `void` | [set_toggle_actions](#set_toggle_actions)(actions: `PackedStringArray`) |
 | `void` | [set_use_accumulated_input](#set_use_accumulated_input)(enable: `bool`) |
 | `void` | [set_vibration_enabled](#set_vibration_enabled)(enabled: `bool`) |
 | `void` | [set_vibration_strength](#set_vibration_strength)(strength: `float`) |
-| `void` | [set_x_inverted](#set_x_inverted)(device: `int` (`InputSettingsServer.Device`), inverted: `bool`) |
-| `void` | [set_y_inverted](#set_y_inverted)(device: `int` (`InputSettingsServer.Device`), inverted: `bool`) |
+| `void` | [set_x_inverted](#set_x_inverted)(device: `Device`, inverted: `bool`) |
+| `void` | [set_y_inverted](#set_y_inverted)(device: `Device`, inverted: `bool`) |
 | `void` | [vibrate](#vibrate)(device: `int`, weak_magnitude: `float`, strong_magnitude: `float`, duration: `float` = `0`) |
+
+## Signals
+
+### first_player_device_id_changed(device: `int`)
+
+Emitted once when a changed `InputSettings.first_player_device_id` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+### gamepad_deadzone_changed(deadzone: `float`)
+
+Emitted once when a changed `InputSettings.gamepad_deadzone` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+### gamepad_sensitivity_changed(sensitivity: `float`)
+
+Emitted once when a changed `InputSettings.gamepad_sensitivity` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+### gamepad_x_inverted_changed(inverted: `bool`)
+
+Emitted once when a changed `InputSettings.gamepad_x_inverted` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+### gamepad_y_inverted_changed(inverted: `bool`)
+
+Emitted once when a changed `InputSettings.gamepad_y_inverted` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+### keyboard_sensitivity_changed(sensitivity: `float`)
+
+Emitted once when a changed `InputSettings.keyboard_sensitivity` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+### keyboard_x_inverted_changed(inverted: `bool`)
+
+Emitted once when a changed `InputSettings.keyboard_x_inverted` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+### keyboard_y_inverted_changed(inverted: `bool`)
+
+Emitted once when a changed `InputSettings.keyboard_y_inverted` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+### mouse_sensitivity_changed(sensitivity: `float`)
+
+Emitted once when a changed `InputSettings.mouse_sensitivity` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+Use it if the game reads the mouse motion itself.
+
+### mouse_smoothing_changed(smoothing: `float`)
+
+Emitted once when a changed `InputSettings.mouse_smoothing` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+### mouse_x_inverted_changed(inverted: `bool`)
+
+Emitted once when a changed `InputSettings.mouse_x_inverted` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+### mouse_y_inverted_changed(inverted: `bool`)
+
+Emitted once when a changed `InputSettings.mouse_y_inverted` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+### toggle_actions_changed(actions: `PackedStringArray`)
+
+Emitted once when a changed `InputSettings.toggle_actions` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+Use it to update the hold or toggle behavior of the actions.
+
+### vibration_enabled_changed(enabled: `bool`)
+
+Emitted once when a changed `InputSettings.vibration_enabled` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+Use it to stop running vibrations.
+
+### vibration_strength_changed(strength: `float`)
+
+Emitted once when a changed `InputSettings.vibration_strength` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
 
 ## Enumerations
 
@@ -228,10 +312,10 @@ var look = InputSettingsServer.apply_to_stick(Input.get_vector("look_left", "loo
 Vector2 look = InputSettingsServer.ApplyToStick(Input.GetVector("look_left", "look_right", "look_up", "look_down", 0.0f));
 ```
 
-> **Note:** Pass the raw stick position (deadzone `0.0`), otherwise the deadzone is applied twice.
+**Note:** Pass the raw stick position (deadzone `0.0`), otherwise the deadzone is applied twice.
 
 ### apply_to_vector
-`Vector2` **apply_to_vector**(device: `int` (`InputSettingsServer.Device`), vector: `Vector2`) const
+`Vector2` **apply_to_vector**(device: `Device`, vector: `Vector2`) const
 
 Returns `vector` multiplied by the sensitivity of `device`, with its inverted axes negated. No deadzone and no smoothing.
 
@@ -268,7 +352,7 @@ public override void _UnhandledInput(InputEvent @event)
 }
 ```
 
-> **Note:** A joypad gives a position, not a motion: for smooth turning, read the stick every frame with `apply_to_stick()` instead.
+**Note:** A joypad gives a position, not a motion: for smooth turning, read the stick every frame with `apply_to_stick()` instead.
 
 ### get_mouse_smoothing
 `float` **get_mouse_smoothing**() const
@@ -276,7 +360,7 @@ public override void _UnhandledInput(InputEvent @event)
 Returns the pending value of `InputSettings.mouse_smoothing`.
 
 ### get_sensitivity
-`float` **get_sensitivity**(device: `int` (`InputSettingsServer.Device`)) const
+`float` **get_sensitivity**(device: `Device`) const
 
 Returns the pending sensitivity of `device`: `InputSettings.keyboard_sensitivity`, `InputSettings.mouse_sensitivity` or `InputSettings.gamepad_sensitivity`.
 
@@ -336,12 +420,12 @@ Returns the pending value of `InputSettings.use_accumulated_input`.
 Returns the pending value of `InputSettings.vibration_enabled`.
 
 ### is_x_inverted
-`bool` **is_x_inverted**(device: `int` (`InputSettingsServer.Device`)) const
+`bool` **is_x_inverted**(device: `Device`) const
 
 Returns whether the horizontal axis of `device` is inverted.
 
 ### is_y_inverted
-`bool` **is_y_inverted**(device: `int` (`InputSettingsServer.Device`)) const
+`bool` **is_y_inverted**(device: `Device`) const
 
 Returns whether the vertical axis of `device` is inverted.
 
@@ -385,7 +469,7 @@ Sets `InputSettings.gamepad_deadzone`. The value is clamped to `0.0` to `0.95`.
 
 Sets `Input.mouse_mode`: `Input.MOUSE_MODE_CAPTURED` if `captured` is `true` (gameplay), otherwise `Input.MOUSE_MODE_CONFINED` if `InputSettings.mouse_confined` is `true` and `Input.MOUSE_MODE_VISIBLE` if not (menus). The mouse mode itself is not stored, because the game switches it all the time.
 
-> **Note:** On the Web, capturing the mouse needs a user gesture such as a click, and browsers do not support `Input.MOUSE_MODE_CONFINED`.
+**Note:** On the Web, capturing the mouse needs a user gesture such as a click, and browsers do not support `Input.MOUSE_MODE_CONFINED`.
 
 ### set_mouse_confined
 `void` **set_mouse_confined**(confined: `bool`)
@@ -398,7 +482,7 @@ Sets `InputSettings.mouse_confined`. It takes effect at the next call of `set_mo
 Sets `InputSettings.mouse_smoothing`. The value is clamped to `0.0` to `0.95`.
 
 ### set_sensitivity
-`void` **set_sensitivity**(device: `int` (`InputSettingsServer.Device`), sensitivity: `float`)
+`void` **set_sensitivity**(device: `Device`, sensitivity: `float`)
 
 Sets the sensitivity of `device`. The value is clamped to `0.01` to `10.0`.
 
@@ -423,12 +507,12 @@ Sets `InputSettings.vibration_enabled`.
 Sets `InputSettings.vibration_strength`. The value is clamped to `0.0` to `1.0`.
 
 ### set_x_inverted
-`void` **set_x_inverted**(device: `int` (`InputSettingsServer.Device`), inverted: `bool`)
+`void` **set_x_inverted**(device: `Device`, inverted: `bool`)
 
 Sets whether the horizontal axis of `device` is inverted.
 
 ### set_y_inverted
-`void` **set_y_inverted**(device: `int` (`InputSettingsServer.Device`), inverted: `bool`)
+`void` **set_y_inverted**(device: `Device`, inverted: `bool`)
 
 Sets whether the vertical axis of `device` is inverted.
 
@@ -437,4 +521,4 @@ Sets whether the vertical axis of `device` is inverted.
 
 Starts a vibration of the joypad `device` with `Input.start_joy_vibration()`, with both magnitudes multiplied by `InputSettings.vibration_strength`. Does nothing if `InputSettings.vibration_enabled` is `false` or the strength is `0.0`.
 
-> **Note:** On the Web, joypad vibration depends on the browser.
+**Note:** On the Web, joypad vibration depends on the browser.

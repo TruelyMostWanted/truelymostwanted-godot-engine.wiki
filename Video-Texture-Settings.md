@@ -1,137 +1,135 @@
 # Video texture settings
 
-Two domains: `VideoTextureSettingsServer` (domain `video_texture`) covers texture filtering (anisotropic filtering, mipmap bias, light projector and decal filter) and Canvas2D (default texture filter and repeat, pixel snapping, 2D SDF, 2D shadow atlas). `VideoTextureStreamingSettingsServer` (domain `video_texture_streaming`) covers texture streaming (on or off, VRAM budget, mip levels). They apply to the root viewport and `RenderingServer` in `APPLY_PHASE_SCENE`.
+Texture options let players trade sharpness for speed, and let pixel-art games stay crisp. Two ready-made [settings servers](Settings-Servers) cover them: `VideoTextureSettingsServer` for filtering (anisotropic filtering, mipmap bias, decal and projector filter) and the 2D options (default texture filter, pixel snapping, SDF), and `VideoTextureStreamingSettingsServer` for texture streaming (on or off, VRAM budget, mip levels).
 
 <!-- toc -->
 **Contents**
 
-1\. [Quick start](#quick-start)<br>
-2\. [Values](#values)<br>
-3\. [Methods worth knowing](#methods-worth-knowing)<br>
-4\. [Signals](#signals)<br>
-5\. [Storage](#storage)<br>
-6\. [Notes](#notes)<br>
-7\. [UI binding](#ui-binding)
+1\. [How it works](#how-it-works)<br>
+2\. [Add an anisotropic filtering option](#add-an-anisotropic-filtering-option)<br>
+3\. [Keep pixel art crisp](#keep-pixel-art-crisp)<br>
+4\. [React when the texture filter changes](#react-when-the-texture-filter-changes)<br>
+5\. [Limit the VRAM of texture streaming](#limit-the-vram-of-texture-streaming)<br>
+6\. [Ship other defaults](#ship-other-defaults)<br>
+7\. [Platforms](#platforms)<br>
+8\. [Limitations](#limitations)
 <!-- /toc -->
 
-## Quick start
+## How it works
 
-Read, change, apply and save through the server. In C#, the methods of `SettingsServer` go through `Singleton`.
+Both servers are engine singletons. `VideoTextureSettingsServer` (domain `video_texture`) sets viewport properties on the root viewport (and viewports you add with `add_viewport()`) plus a few global `RenderingServer` values, before the main scene loads. `VideoTextureStreamingSettingsServer` (domain `video_texture_streaming`) changes the budget and mip levels at once; switching streaming on or off takes effect at the next start and emits `restart_required`.
+
+Full API: [VideoTextureSettingsServer](Class-VideoTextureSettingsServer), [VideoTextureSettings](Class-VideoTextureSettings), [VideoTextureStreamingSettingsServer](Class-VideoTextureStreamingSettingsServer), [VideoTextureStreamingSettings](Class-VideoTextureStreamingSettings).
+
+## Add an anisotropic filtering option
 
 **GDScript**
 ```gdscript
-VideoTextureSettingsServer.apply_mode = SettingsServer.APPLY_MODE_MANUAL  # optional, default applies at once
-print(VideoTextureSettingsServer.get_anisotropic_filtering_level())        # read
-VideoTextureSettingsServer.set_anisotropic_filtering_level(Viewport.ANISOTROPY_8X)  # change (pending)
-VideoTextureSettingsServer.set_snap_2d_transforms_to_pixel(true)
-VideoTextureSettingsServer.apply()
-VideoTextureSettingsServer.save()
-if Engine.has_singleton("VideoTextureStreamingSettingsServer"):             # module may be missing (Web)
-	VideoTextureStreamingSettingsServer.set_memory_budget_mb(1024)
+func _on_anisotropy_item_selected(index: int) -> void:
+	# 0 = off, 1 = 2×, 2 = 4×, 3 = 8×, 4 = 16×
+	VideoTextureSettingsServer.set_anisotropic_filtering_level(index)
 ```
 
 **C#**
 ```csharp
-VideoTextureSettingsServer.Singleton.ApplyMode = SettingsServer.ApplyModeEnum.Manual;
-GD.Print(VideoTextureSettingsServer.GetAnisotropicFilteringLevel());
-VideoTextureSettingsServer.SetAnisotropicFilteringLevel(Viewport.AnisotropicFiltering.Anisotropy8X);
-VideoTextureSettingsServer.SetSnap2DTransformsToPixel(true);
-VideoTextureSettingsServer.Singleton.Apply();
-VideoTextureSettingsServer.Singleton.Save();
-if (Engine.HasSingleton("VideoTextureStreamingSettingsServer"))
-{
-    Engine.GetSingleton("VideoTextureStreamingSettingsServer").Call("set_memory_budget_mb", 1024);
-}
+private void OnAnisotropyItemSelected(long index) =>
+    VideoTextureSettingsServer.SetAnisotropicFilteringLevel((Viewport.AnisotropicFiltering)index);
 ```
 
 **C++ (GDExtension)**
 ```cpp
 #include <godot_cpp/classes/video_texture_settings_server.hpp>
-using namespace godot;
 
-VideoTextureSettingsServer *texture = VideoTextureSettingsServer::get_singleton();
-texture->set_apply_mode(SettingsServer::APPLY_MODE_MANUAL);
-texture->set_anisotropic_filtering_level(Viewport::ANISOTROPY_8X);
-texture->set_snap_2d_transforms_to_pixel(true);
-texture->apply();
-texture->save();
+VideoTextureSettingsServer::get_singleton()->set_anisotropic_filtering_level(Viewport::ANISOTROPY_16X);
 ```
 
-## Values
+## Keep pixel art crisp
 
-`VideoTextureSettings` (first block) and `VideoTextureStreamingSettings` (second block). Defaults are the matching project settings; `get_unsupported_setting_names()` lists what the running renderer ignores.
+Nearest filtering and pixel snapping avoid blurry or jittering sprites.
 
-| Name | Type | Default | Applied to | Restart | Unsupported on |
-|---|---|---|---|---|---|
-| `anisotropic_filtering_level` | `Viewport.AnisotropicFiltering` | `2` (4x) | `Viewport.anisotropic_filtering_level` | no | Web needs `GL_EXT_texture_filter_anisotropic` |
-| `texture_mipmap_bias` | `float`, -2 to 2 | `0.0` | `Viewport.texture_mipmap_bias` | no | - |
-| `canvas_item_default_texture_filter` | `Viewport.DefaultCanvasItemTextureFilter` | `1` (linear) | `Viewport.canvas_item_default_texture_filter` | no | - |
-| `canvas_item_default_texture_repeat` | `Viewport.DefaultCanvasItemTextureRepeat` | `0` (disabled) | `Viewport.canvas_item_default_texture_repeat` | no | - |
-| `snap_2d_transforms_to_pixel`, `snap_2d_vertices_to_pixel` | `bool` | `false` | `Viewport.snap_2d_*_to_pixel` | no | - |
-| `sdf_oversize`, `sdf_scale` | `Viewport` enums | `1`, `1` | `Viewport.sdf_oversize`, `sdf_scale` | no | - |
-| `canvas_shadow_atlas_size` | `int`, 128 to 16384 (rounded to a power of two) | `2048` | `RenderingServer.canvas_set_shadow_texture_size()` | no | - |
-| `decal_filter` | `RenderingServer.DecalFilter` | project setting | `RenderingServer.decals_set_filter()` (global) | no | Compatibility, Web (stored only) |
-| `light_projector_filter` | `RenderingServer.LightProjectorFilter` | project setting | `RenderingServer.light_projectors_set_filter()` (global) | no | Compatibility, Web (stored only) |
-| `enabled` (streaming) | `bool` | `false` | `rendering/textures/streaming/enabled`, read when the renderer starts | **yes** | Compatibility; Web (module missing) |
-| `memory_budget_enabled` (streaming) | `bool` | `false` | `rendering/textures/streaming/memory_budget_enabled`, read at start | **yes** | Compatibility; Web |
-| `memory_budget_mb` (streaming) | `int`, 0 to 65535 | `512` | `TextureStreaming.memory_budget_mb_override` | no | Compatibility; Web |
-| `min_lod`, `max_lod` (streaming) | `int`, 0 to 13 | `0`, `3` | `TextureStreaming.min_lod_override`, `max_lod_override` | no | Compatibility; Web |
+**GDScript**
+```gdscript
+VideoTextureSettingsServer.set_canvas_item_default_texture_filter(Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST)
+VideoTextureSettingsServer.set_snap_2d_transforms_to_pixel(true)
+```
 
+**C#**
+```csharp
+VideoTextureSettingsServer.SetCanvasItemDefaultTextureFilter(Viewport.DefaultCanvasItemTextureFilter.Nearest);
+VideoTextureSettingsServer.SetSnap2DTransformsToPixel(true);
+```
 
-## Methods worth knowing
+**C++ (GDExtension)**
+```cpp
+VideoTextureSettingsServer *texture = VideoTextureSettingsServer::get_singleton();
+texture->set_canvas_item_default_texture_filter(Viewport::DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST);
+texture->set_snap_2d_transforms_to_pixel(true);
+```
 
-| Method | Use |
-|---|---|
-| `get/set_anisotropic_filtering_level()`, `get/set_texture_mipmap_bias()` | 3D texture filtering |
-| `get/set_canvas_item_default_texture_filter()`, `..._repeat()`, `is/set_snap_2d_*_to_pixel()` | Canvas2D |
-| `get/set_sdf_scale()`, `get/set_sdf_oversize()`, `get/set_canvas_shadow_atlas_size()` | 2D SDF and shadow atlas |
-| `get/set_decal_filter()`, `get/set_light_projector_filter()` | global filters |
-| `get_unsupported_setting_names()`, `is_renderer_supported(name)` | gray out what the renderer ignores |
-| Streaming: `is/set_enabled()`, `get/set_memory_budget_mb()`, `get/set_min_lod()`, `get/set_max_lod()`, `get_memory_budget_bytes_used()` | streaming server; `is_renderer_supported()` takes no argument |
-| `add_viewport(viewport)`, `remove_viewport()`, `has_viewport()` | give extra viewports (a `SubViewport` for the game world) the per-viewport values; the root and every viewport in `get_viewport_group()` get them automatically |
-| `is_value_supported(name)`, `apply()`, `revert()`, `reset_to_defaults()`, `reset_value()`, `save()` | from `SettingsServer`; in C# through `Singleton` |
+## React when the texture filter changes
 
+`canvas_item_default_texture_filter_changed(filter)` is emitted when the new filter is in use, for example to update a preview.
 
-## Signals
+**GDScript**
+```gdscript
+func _ready() -> void:
+	VideoTextureSettingsServer.canvas_item_default_texture_filter_changed.connect(func(filter):
+			$Preview.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST if filter == 0 else CanvasItem.TEXTURE_FILTER_LINEAR)
+```
 
-The signals of `SettingsServer`; the domain adds none.
+**C#**
+```csharp
+VideoTextureSettingsServer.Singleton.CanvasItemDefaultTextureFilterChanged += filter =>
+    GetNode<TextureRect>("Preview").TextureFilter = filter == Viewport.DefaultCanvasItemTextureFilter.Nearest
+        ? CanvasItem.TextureFilterEnum.Nearest : CanvasItem.TextureFilterEnum.Linear;
+```
 
-| Signal | When it fires | Typical use |
-|---|---|---|
-| `value_changed(name, value)` | a pending value changed (in manual mode before it is applied) | update the control of that value |
-| `applied(names)` | values were pushed to the engine, also when a canceled confirmation restores the old ones | refresh dependent UI |
-| `reset()` | after `reset_to_defaults()` | reload all controls |
-| `loaded()` | `load()` finished, also without a file | fill the menu at startup |
-| `saved()` | `save()` wrote the file | show a "saved" hint |
-| `read_from_engine_finished()` | `read_from_engine()` finished | resync the menu with the engine |
-| `restart_required(names)` | a restart-flagged value differs from the one the engine started with | show a restart hint |
-| `confirmation_requested(timeout_sec)`, `confirmation_finished(kept)` | `apply_with_confirmation()` started or ended | countdown dialog with keep and revert |
+**C++ (GDExtension)**
+```cpp
+VideoTextureSettingsServer::get_singleton()->connect("canvas_item_default_texture_filter_changed",
+		callable_mp(this, &VideoMenu::on_texture_filter_changed));
+```
 
+## Limit the VRAM of texture streaming
 
-## Storage
+The budget applies at once. Turning streaming itself on or off needs a restart; show a hint on `restart_required`.
 
-| | `video_texture` | `video_texture_streaming` |
-|---|---|---|
-| File | `user://settings/video_texture.ini` | `user://settings/video_texture_streaming.ini` |
-| Format | one record: INI (default), JSON, XML or TOML, never CSV | same |
-| Project defaults | `rendering/textures/default_filters/*`, `rendering/textures/light_projectors/filter`, `rendering/textures/decals/filter`, `rendering/textures/canvas_textures/*`, `rendering/2d/snap/*`, `rendering/2d/sdf/*`, `rendering/2d/shadow_atlas/size`; `settings/defaults/video_texture` replaces them | `rendering/textures/streaming/*`; `settings/defaults/video_texture_streaming` replaces them |
+**GDScript**
+```gdscript
+VideoTextureStreamingSettingsServer.set_memory_budget_enabled(true)
+VideoTextureStreamingSettingsServer.set_memory_budget_mb(1024)
+VideoTextureStreamingSettingsServer.restart_required.connect(func(names): $RestartHint.visible = not names.is_empty())
+```
 
-Order of precedence: player's file > project settings; there are no command-line options.
+**C#**
+```csharp
+VideoTextureStreamingSettingsServer.SetMemoryBudgetEnabled(true);
+VideoTextureStreamingSettingsServer.SetMemoryBudgetMb(1024);
+VideoTextureStreamingSettingsServer.Singleton.RestartRequired += names => GetNode<Label>("RestartHint").Visible = names.Length > 0;
+```
 
-<!-- storage: per-domain path pending #15 -->
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/video_texture_streaming_settings_server.hpp>
 
-Other project settings: `settings/storage/format` (INI by default), `settings/storage/autosave` (default `true`, saves at the end of the frame after a change). All settings of the base: [Settings-Servers](Settings-Servers#project-settings).
+VideoTextureStreamingSettingsServer *streaming = VideoTextureStreamingSettingsServer::get_singleton();
+streaming->set_memory_budget_enabled(true);
+streaming->set_memory_budget_mb(1024);
+```
 
-## Notes
+## Ship other defaults
 
-- Turning streaming or the memory budget on or off is written to the project settings before the renderers start, so it takes effect at the next start: `restart_required` fires and `get_restart_required_names()` lists it. The budget and the mip levels take effect at once.
-- Out-of-range values are clamped with a warning; invalid enum values fall back to the default. A game that sets these properties on the root viewport itself overwrites the player's values until they are applied again.
-- Platforms: all values work on every platform except those in the table above. Streaming needs Forward+ or Mobile (Mobile with Vulkan on Android, Metal on iOS) and is missing from the Web export; the other values work in the single-threaded Web export.
-- Not covered: per-material or per-texture settings.
+Save a `VideoTextureSettings` resource as `.tres` and add the project setting `settings/defaults/video_texture` with its path. The same resource type is used in a [video preset](Video-Presets).
 
-## UI binding
+![Inspector of a VideoTextureSettings resource](images/Video-Texture-Settings/insp-video-texture-settings.png)
 
-Quality option buttons and a pixel-art check box call the typed setters. Menus with Apply and Cancel, confirmation dialogs and option lists: [Settings-Servers](Settings-Servers#apply-modes-and-the-options-menu).
+## Platforms
 
-Classes: [VideoTextureSettingsServer](Class-VideoTextureSettingsServer), [VideoTextureSettings](Class-VideoTextureSettings), [VideoTextureStreamingSettingsServer](Class-VideoTextureStreamingSettingsServer), [VideoTextureStreamingSettings](Class-VideoTextureStreamingSettings), [SettingsServer](Class-SettingsServer). See also [Video-Quality-Settings](Video-Quality-Settings).
-Issue: #22
+The filtering and 2D values work on every platform, including the single-threaded Web export; decal and projector filters need Forward+ or Mobile. Texture streaming needs Forward+ or Mobile (Vulkan on Android, Metal on iOS) and is not available on the Web (`VideoTextureStreamingSettingsServer.is_renderer_supported()`).
+
+## Limitations
+
+- No per-material or per-texture settings.
+- A game that sets these viewport properties itself overrides the player's values until they are applied again.
+
+Issues: #22, #173

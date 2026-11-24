@@ -1,0 +1,226 @@
+# VideoPresetSettingsServer
+
+**Inherits:** [SettingsServer](Class-SettingsServer) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+
+Settings server for graphics presets (Low, Medium, High, Ultra, Custom) over the four video settings domains.
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [preset_changed(name: `String`)](#preset_changedname-string)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [add_preset](#add_preset)<br>
+&emsp;6.2\. [apply_preset](#apply_preset)<br>
+&emsp;6.3\. [create_builtin_preset](#create_builtin_preset)<br>
+&emsp;6.4\. [detect_preset](#detect_preset)<br>
+&emsp;6.5\. [get_builtin_preset_names](#get_builtin_preset_names)<br>
+&emsp;6.6\. [get_current_preset](#get_current_preset)<br>
+&emsp;6.7\. [get_custom_preset_name](#get_custom_preset_name)<br>
+&emsp;6.8\. [get_preset](#get_preset)<br>
+&emsp;6.9\. [get_preset_names](#get_preset_names)<br>
+&emsp;6.10\. [get_presets](#get_presets)<br>
+&emsp;6.11\. [has_preset](#has_preset)<br>
+&emsp;6.12\. [is_custom](#is_custom)<br>
+&emsp;6.13\. [matches_preset](#matches_preset)<br>
+&emsp;6.14\. [reload_presets](#reload_presets)<br>
+&emsp;6.15\. [remove_preset](#remove_preset)<br>
+&emsp;6.16\. [suggest_preset](#suggest_preset)
+<!-- /toc -->
+
+## Description
+
+[VideoPresetSettingsServer](Class-VideoPresetSettingsServer) is the settings domain `"video_preset"`: one call of `apply_preset()` sets the values of a [VideoPreset](Class-VideoPreset) in [VideoQualitySettingsServer](Class-VideoQualitySettingsServer), [VideoTextureSettingsServer](Class-VideoTextureSettingsServer), [VideoShadowSettingsServer](Class-VideoShadowSettingsServer) and [VideoEffectSettingsServer](Class-VideoEffectSettingsServer): all values of each domain the preset has a settings resource for (`VideoPreset.video_quality`, ...); a `null` resource leaves its domain as it is. Changing a single value in one of these domains afterwards makes the current preset `"Custom"` (`get_current_preset()`). The domain stores only the name of the chosen preset ([VideoPresetSettings](Class-VideoPresetSettings), file `user://settings/video_preset.ini` by default, in the format of `ProjectSettings.settings/storage/format`); the values stay in the files of the video domains. Window settings ([VideoWindowSettingsServer](Class-VideoWindowSettingsServer)) are not part of a preset.
+
+**Presets:** the four built-in presets `"Low"`, `"Medium"`, `"High"` and `"Ultra"` (`create_builtin_preset()`) and the `.tres` files of `ProjectSettings.settings/video_preset/presets`. A project preset with the name of a built-in preset replaces it; `ProjectSettings.settings/video_preset/use_builtin_presets` removes the built-in presets. At runtime, `add_preset()` and `remove_preset()` change the list.
+
+**One step per domain:** `apply_preset()` sets all values of a domain first and applies them with one `SettingsServer.apply()` if the domain is in `SettingsServer.APPLY_MODE_IMMEDIATE`: one `SettingsServer.applied` signal, one autosave and, for values with `SettingsServer.SETTING_FLAG_CONFIRM`, one confirmation per domain. In `SettingsServer.APPLY_MODE_MANUAL`, the values stay pending until the game calls `SettingsServer.apply()` of that domain.
+
+**Renderers:** values a domain doesn't support on the current renderer, hardware or build (`SettingsServer.is_value_supported()`) are skipped and keep their value; they don't count when presets are compared either. On the Compatibility renderer (default in the Web export), for example, the presets' screen-space anti-aliasing, TAA, SSAO, SSIL and SDFGI values are skipped.
+
+**Custom:** after a change in a video domain that is not part of `apply_preset()`, the server compares the pending values with the chosen preset. If they no longer match, the first other preset that matches becomes the current one, else `"Custom"`. A `SettingsServer.revert()` or a cancelled confirmation that restores the values gives the preset back. Domains a preset doesn't touch (`null` resource) don't matter. Numbers are compared approximately.
+
+**GDScript**
+```gdscript
+func _ready():
+	for preset_name in VideoPresetSettingsServer.get_preset_names():
+		$Preset.add_item(tr(preset_name))
+	VideoPresetSettingsServer.preset_changed.connect(_on_preset_changed)
+	_on_preset_changed(VideoPresetSettingsServer.get_current_preset())
+
+func _on_preset_item_selected(index):
+	VideoPresetSettingsServer.apply_preset(VideoPresetSettingsServer.get_preset_names()[index])
+
+func _on_preset_changed(preset_name):
+	$CustomLabel.visible = VideoPresetSettingsServer.is_custom()
+	$Preset.selected = VideoPresetSettingsServer.get_preset_names().find(preset_name)
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    var presetButton = GetNode<OptionButton>("Preset");
+    foreach (string presetName in VideoPresetSettingsServer.GetPresetNames())
+    {
+        presetButton.AddItem(Tr(presetName));
+    }
+    VideoPresetSettingsServer.PresetChanged += OnPresetChanged;
+    OnPresetChanged(VideoPresetSettingsServer.GetCurrentPreset());
+}
+
+private void OnPresetItemSelected(long index)
+{
+    VideoPresetSettingsServer.ApplyPreset(VideoPresetSettingsServer.GetPresetNames()[(int)index]);
+}
+
+private void OnPresetChanged(string presetName)
+{
+    GetNode<Label>("CustomLabel").Visible = VideoPresetSettingsServer.IsCustom();
+    GetNode<OptionButton>("Preset").Selected = System.Array.IndexOf(VideoPresetSettingsServer.GetPresetNames(), presetName);
+}
+```
+
+**First start:** until the player picks a preset or changes a value, the stored name is empty and `get_current_preset()` detects the preset from the values. To start with a preset that fits the hardware, apply `suggest_preset()` when the file `SettingsServer.file_path` doesn't exist yet.
+
+**Platforms:** works the same on every platform; no threads, only the domain file in `user://` and the preset files in the PCK.
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/file_access.hpp>
+#include <godot_cpp/classes/video_preset_settings_server.hpp>
+
+VideoPresetSettingsServer *presets = VideoPresetSettingsServer::get_singleton();
+if (!FileAccess::file_exists(presets->get_file_path())) {
+	presets->apply_preset(presets->suggest_preset()); // First start: a preset for this hardware.
+}
+PackedStringArray names = presets->get_preset_names(); // "Low", "Medium", "High", "Ultra" and the project's.
+Error err = presets->apply_preset("High");
+bool custom = presets->is_custom(); // true after a single change in a video domain.
+```
+
+## Tutorials
+
+- [Guide: Video-Presets](Video-Presets)
+- [Guide: Settings-Servers](Settings-Servers)
+
+## Properties
+
+None.
+
+## Methods
+
+| Return | Signature |
+|---|---|
+| `void` | [add_preset](#add_preset)(preset: `VideoPreset`) |
+| `Error` | [apply_preset](#apply_preset)(name: `String`) |
+| `VideoPreset` | [create_builtin_preset](#create_builtin_preset)(name: `String`) static |
+| `String` | [detect_preset](#detect_preset)() const |
+| `PackedStringArray` | [get_builtin_preset_names](#get_builtin_preset_names)() static |
+| `String` | [get_current_preset](#get_current_preset)() const |
+| `String` | [get_custom_preset_name](#get_custom_preset_name)() static |
+| `VideoPreset` | [get_preset](#get_preset)(name: `String`) const |
+| `PackedStringArray` | [get_preset_names](#get_preset_names)() const |
+| `Array[VideoPreset]` | [get_presets](#get_presets)() const |
+| `bool` | [has_preset](#has_preset)(name: `String`) const |
+| `bool` | [is_custom](#is_custom)() const |
+| `bool` | [matches_preset](#matches_preset)(name: `String`) const |
+| `void` | [reload_presets](#reload_presets)() |
+| `void` | [remove_preset](#remove_preset)(name: `String`) |
+| `String` | [suggest_preset](#suggest_preset)() const |
+
+## Signals
+
+### preset_changed(name: `String`)
+
+Emitted when `get_current_preset()` changes: after `apply_preset()`, after a change in a video domain that gives `"Custom"` or another preset, and when the stored name is loaded, reset or changed.
+
+## Method Descriptions
+
+### add_preset
+`void` **add_preset**(preset: `VideoPreset`)
+
+Adds `preset` after the other presets, or replaces the preset with the same `VideoPreset.preset_name`. The name can't be empty or `"Custom"`. The change lasts until `reload_presets()` or the end of the game.
+
+### apply_preset
+`Error` **apply_preset**(name: `String`)
+
+Sets all values of the domain resources of the preset `name` in the video domains (`null` resources are skipped), one step per domain (see the class description), skipping values a domain doesn't support, and stores `name` as the chosen preset. Returns `ERR_DOES_NOT_EXIST` if there is no such preset, `ERR_INVALID_PARAMETER` for `"Custom"`, or the first error of `SettingsServer.apply()`.
+
+Values a domain doesn't have are skipped with a warning.
+
+### create_builtin_preset
+`VideoPreset` **create_builtin_preset**(name: `String`) static
+
+Returns a new [VideoPreset](Class-VideoPreset) with the values of the built-in preset `name` (`"Low"`, `"Medium"`, `"High"` or `"Ultra"`), or `null` for another name. It has a settings resource for all four domains: a copy of the domain's defaults (`SettingsServer.get_default_settings()`, from the project settings) with the quality values of the preset, so values like brightness or the default texture filter keep the project's choice. A starting point for project presets: change it and save it as a `.tres` file.
+
+The built-in presets set: resolution scale, mesh LOD threshold, 3D MSAA, screen-space anti-aliasing, TAA and debanding ([VideoQualitySettings](Class-VideoQualitySettings)); anisotropic filtering, 2D SDF scale and 2D shadow atlas size ([VideoTextureSettings](Class-VideoTextureSettings)); directional and positional shadow atlas size and soft shadow filter quality ([VideoShadowSettings](Class-VideoShadowSettings)); SSAO, SSIL, SDFGI, VoxelGI, volumetric fog, subsurface scattering and depth of field quality, and on Low the switches for SSAO, SSIL, SSR and volumetric fog ([VideoEffectSettings](Class-VideoEffectSettings)). "High" is close to the engine defaults.
+
+### detect_preset
+`String` **detect_preset**() const
+
+Returns the name of the first preset whose values match the pending values of the video domains, or `"Custom"`. Unlike `get_current_preset()`, the stored choice doesn't matter.
+
+### get_builtin_preset_names
+`PackedStringArray` **get_builtin_preset_names**() static
+
+Returns the names of the built-in presets from the lowest to the highest: `["Low", "Medium", "High", "Ultra"]`.
+
+### get_current_preset
+`String` **get_current_preset**() const
+
+Returns the name of the current preset: the one applied last, `"Custom"` after a single change, or (if none was picked yet or the stored preset no longer exists) the result of `detect_preset()`.
+
+### get_custom_preset_name
+`String` **get_custom_preset_name**() static
+
+Returns `"Custom"`, the name of the current preset after a single change. No preset can have this name.
+
+### get_preset
+`VideoPreset` **get_preset**(name: `String`) const
+
+Returns the preset `name`, or `null`. The preset is the one in the list: changes to it take effect on the next `apply_preset()`.
+
+### get_preset_names
+`PackedStringArray` **get_preset_names**() const
+
+Returns the names of all presets in their order: the built-in presets first, then the presets added by the project.
+
+### get_presets
+`Array[VideoPreset]` **get_presets**() const
+
+Returns all presets in the order of `get_preset_names()`.
+
+### has_preset
+`bool` **has_preset**(name: `String`) const
+
+Returns `true` if there is a preset `name`.
+
+### is_custom
+`bool` **is_custom**() const
+
+Returns `true` if `get_current_preset()` is `"Custom"`.
+
+### matches_preset
+`bool` **matches_preset**(name: `String`) const
+
+Returns `true` if the pending values of the video domains have every supported value of the domain resources of the preset `name`.
+
+### reload_presets
+`void` **reload_presets**()
+
+Builds the list of presets again from the built-in presets and `ProjectSettings.settings/video_preset/presets`. Presets added with `add_preset()` are dropped.
+
+### remove_preset
+`void` **remove_preset**(name: `String`)
+
+Removes the preset `name` from the list until `reload_presets()` or the end of the game. If it was the current preset, `get_current_preset()` detects the preset from the values.
+
+### suggest_preset
+`String` **suggest_preset**() const
+
+Returns a preset for the current hardware: `"Low"` for the Compatibility renderer or a CPU adapter, `"Medium"` for the Mobile renderer or an integrated GPU, `"High"` for a discrete GPU (`RenderingServer.get_video_adapter_type()`). `"Ultra"` is never suggested. If the preset doesn't exist, the next lower built-in name that exists; an empty [String](https://docs.godotengine.org/en/stable/classes/class_string.html) if none does.

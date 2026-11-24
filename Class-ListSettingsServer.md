@@ -1,8 +1,8 @@
 # ListSettingsServer
 
-**Inherits:** [SettingsServer](Class-SettingsServer)
+**Inherits:** [SettingsServer](Class-SettingsServer) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
-A [SettingsServer](Class-SettingsServer) whose settings are a list of entries, such as audio buses, key bindings or voices.
+A [SettingsServer](Class-SettingsServer) whose settings are a list of entries, such as audio buses, input map actions or voices.
 
 <!-- toc -->
 **Contents**
@@ -35,7 +35,7 @@ A [ListSettingsServer](Class-ListSettingsServer) is a [SettingsServer](Class-Set
 
 Every change of the list or of an entry emits `SettingsServer.value_changed` for the list property and, in `SettingsServer.APPLY_MODE_IMMEDIATE`, applies the settings. The list property is the name that `SettingsServer.get_dirty_setting_names()` and `SettingsServer.applied` report.
 
-A list domain can be stored as CSV (`ProjectSettings.settings/storage/format` `ResourceTextSerializer.FORMAT_CSV`) if its settings resource has exactly one typed array of resources with simple properties (see `ResourceTextSerializer.can_serialize(resource, ResourceTextSerializer.FORMAT_CSV)`). The file then has one row per entry. If the domain does not fit, INI is used and a warning is printed once.
+A list domain can be stored as CSV (`ProjectSettings.settings/storage/format` set to `ResourceTextSerializer.FORMAT_CSV`) if its settings resource has exactly one typed array of resources with simple properties (see `ResourceTextSerializer.can_serialize()` with `ResourceTextSerializer.FORMAT_CSV`). The file then has one row per entry. If the domain does not fit, INI is used and a warning is printed once.
 
 **GDScript**
 ```gdscript
@@ -133,7 +133,7 @@ None.
 | `void` | [add_entry](#add_entry)(entry: `Resource`, at_index: `int` = `-1`) |
 | `void` | [clear_entries](#clear_entries)() |
 | `int` | [find_entry](#find_entry)(key: `Variant`) const |
-| `Resource[]` | [get_entries](#get_entries)() const |
+| `Array[Resource]` | [get_entries](#get_entries)() const |
 | `Resource` | [get_entry](#get_entry)(index: `int`) const |
 | `int` | [get_entry_count](#get_entry_count)() const |
 | `StringName` | [get_entry_key](#get_entry_key)() const |
@@ -176,7 +176,7 @@ Removes all entries. Does nothing if the list is empty.
 Returns the index of the first entry whose key property (see `get_entry_key()`) is equal to `key`, or `-1` if there is none. Reports an error and returns `-1` if the domain has no entry key.
 
 ### get_entries
-`Resource[]` **get_entries**() const
+`Array[Resource]` **get_entries**() const
 
 Returns a copy of the list of entries. Changing the returned array does not change the settings; the entries in it are the same objects as in the settings.
 

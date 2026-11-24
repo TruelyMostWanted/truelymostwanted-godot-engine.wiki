@@ -31,7 +31,7 @@ Settings server for texture streaming: on or off, VRAM budget and mip levels.
 
 [VideoTextureStreamingSettingsServer](Class-VideoTextureStreamingSettingsServer) is the settings domain `"video_texture_streaming"`: it stores whether textures are streamed and how much VRAM they may use, for the player. The settings resource is a [VideoTextureStreamingSettings](Class-VideoTextureStreamingSettings); the file is `user://settings/video_texture_streaming.ini` by default, in the format of `ProjectSettings.settings/storage/format`.
 
-**When values take effect:** `enabled` needs a restart (`SettingsServer.SETTING_FLAG_RESTART_REQUIRED`, see `SettingsServer.get_restart_required_names()`): the domain is applied in `SettingsServer.APPLY_PHASE_PRE_DISPLAY` and writes `ProjectSettings.rendering/textures/streaming/enabled` before the renderers compile their shaders. `memory_budget_enabled` takes effect on the next frame. `memory_budget_mb`, `min_lod` and `max_lod` go to `TextureStreaming.memory_budget_mb_override`, `TextureStreaming.min_lod_override` and `TextureStreaming.max_lod_override` at once; at startup they wait until the `TextureStreaming` singleton exists. The project settings are changed for the running game only; they are never saved to `project.godot`, and the domain does not change them in the editor.
+**When values take effect:** `enabled` needs a restart (`SettingsServer.SETTING_FLAG_RESTART_REQUIRED`, see `SettingsServer.get_restart_required_names()`): the domain is applied in `SettingsServer.APPLY_PHASE_PRE_DISPLAY` and writes `ProjectSettings.rendering/textures/streaming/enabled` before the renderers compile their shaders. `memory_budget_enabled` takes effect on the next frame. `memory_budget_mb`, `min_lod` and `max_lod` go to `TextureStreaming.memory_budget_mb_override`, `TextureStreaming.min_lod_override` and `TextureStreaming.max_lod_override` at once; at startup they wait until the [TextureStreaming](https://docs.godotengine.org/en/stable/classes/class_texturestreaming.html) singleton exists. The project settings are changed for the running game only; they are never saved to `project.godot`, and the domain does not change them in the editor.
 
 The defaults are the project settings `rendering/textures/streaming/enabled`, `memory_budget_enabled`, `memory_budget_mb`, `min_lod` and `max_lod`.
 
@@ -118,7 +118,7 @@ Returns the pending worst mip level. See `VideoTextureStreamingSettings.max_lod`
 ### get_memory_budget_bytes_used
 `int` **get_memory_budget_bytes_used**() const
 
-Returns the VRAM used by streamed textures now, in bytes (`TextureStreaming.get_memory_budget_bytes_used()`), for example to show it next to [get_memory_budget_mb()](#get_memory_budget_mb) in a settings menu. Returns `0` if texture streaming does not run.
+Returns the VRAM used by streamed textures now, in bytes (`TextureStreaming.get_memory_budget_bytes_used()`), for example to show it next to `get_memory_budget_mb()` in a settings menu. Returns `0` if texture streaming does not run.
 
 ### get_memory_budget_mb
 `int` **get_memory_budget_mb**() const
