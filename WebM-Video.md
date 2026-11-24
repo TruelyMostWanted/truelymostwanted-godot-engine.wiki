@@ -1,6 +1,6 @@
 # WebM video
 
-Play `.webm` videos with VP9 video and Opus or Vorbis audio, including videos with an alpha channel (transparency). Carried from the upstream Godot pull request [#119299](https://github.com/godotengine/godot/pull/119299). **Experimental** (as upstream).
+Play `.webm` videos with VP9 or VP8 video and Opus or Vorbis audio, including videos with an alpha channel (transparency). Carried from the upstream Godot pull request [#119299](https://github.com/godotengine/godot/pull/119299). **Experimental** (as upstream).
 
 <!-- toc -->
 **Contents**
@@ -8,9 +8,10 @@ Play `.webm` videos with VP9 video and Opus or Vorbis audio, including videos wi
 1\. [How it works](#how-it-works)<br>
 2\. [Play a video](#play-a-video)<br>
 3\. [Transparent video](#transparent-video)<br>
-4\. [Seek](#seek)<br>
-5\. [Platforms](#platforms)<br>
-6\. [Limitations](#limitations)
+4\. [VP8](#vp8)<br>
+5\. [Seek](#seek)<br>
+6\. [Platforms](#platforms)<br>
+7\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## How it works
@@ -45,6 +46,16 @@ You can also create the stream yourself: `var s := VideoStreamWebm.new(); s.file
 
 A VP9 video with an alpha channel plays like any other; the transparent areas show what is behind the `VideoStreamPlayer`. Encode with `ffmpeg -i in.mov -c:v libvpx-vp9 -pix_fmt yuva420p out.webm`.
 
+Screenshots from a local test (frames of real game videos from *Stronghold Crusader: Definitive Edition* by Firefly Studios, VP8 with alpha and VP8 with Vorbis; the videos themselves are not part of the repository):
+
+| VP8 with alpha over a green `ColorRect` | VP8 + Vorbis after a seek |
+|---|---|
+| ![Banner with alpha](images/webm-Banner-Crusader-Victory_1s.jpg) | ![Building video after seek](images/webm-st03_woodcutters_hut_seek.jpg) |
+
+## VP8
+
+Upstream decodes only VP9. This engine also decodes **VP8** (#201), because many existing WebM files use it. The SCons option `webm_vp8` (default `yes`) controls it; `webm_vp8=no` gives the upstream behavior and saves about 40 KB.
+
 ## Seek
 
 **GDScript**
@@ -72,7 +83,7 @@ All platforms, including the Web export (single-threaded decoding on the main th
 ## Limitations
 
 - Experimental: the API and behavior can change.
-- Video codec VP9 only. VP8, AV1 and AV2 give a blank video. Audio: Opus and Vorbis.
+- Video codecs VP9 and VP8 (VP8 can be switched off with `webm_vp8=no`). AV1 and AV2 give a blank video. Audio: Opus and Vorbis.
 - Decoded on the CPU; high resolutions can be slow on low-end devices.
 - Keep the file in place while the video plays.
 
