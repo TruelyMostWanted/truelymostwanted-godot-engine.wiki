@@ -32,6 +32,7 @@
 - [Language Settings](Language-Settings)
 - [Input Settings](Input-Settings)
 - [Key Bindings](Key-Bindings)
+- [Video Window Settings](Video-Window-Settings)
 
 **Audio**
 - [Audio Mixer](Audio-Mixer)
@@ -105,6 +106,8 @@
 - [TOML](Class-TOML)
 - [TTSPersona](Class-TTSPersona)
 - [TTSServer](Class-TTSServer)
+- [VideoWindowSettings](Class-VideoWindowSettings)
+- [VideoWindowSettingsServer](Class-VideoWindowSettingsServer)
 - [XMLWriter](Class-XMLWriter)
 
 **Contributing**

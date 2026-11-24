@@ -66,7 +66,8 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 | Language settings: locale, pseudolocalization, layout direction | [Language Settings](Language-Settings) | [`LanguageSettingsServer`](Class-LanguageSettingsServer), [`LanguageSettings`](Class-LanguageSettings) | done |
 | Input settings: sensitivity, inversion, deadzone, vibration, toggle or hold | [Input Settings](Input-Settings) | [`InputSettingsServer`](Class-InputSettingsServer), [`InputSettings`](Class-InputSettings) | done |
 | Key bindings: rebind keys, mouse and joypad inputs, conflicts | [Key Bindings](Key-Bindings) | [`KeyBindingSettingsServer`](Class-KeyBindingSettingsServer), [`KeyBindingList`](Class-KeyBindingList), [`KeyBinding`](Class-KeyBinding) | done |
-| Settings domains (video, …) | – | – | planned |
+| Video window settings: mode, size, screen, V-Sync, content scale, HDR | [Video Window Settings](Video-Window-Settings) | [`VideoWindowSettingsServer`](Class-VideoWindowSettingsServer), [`VideoWindowSettings`](Class-VideoWindowSettings) | done |
+| Further settings domains | – | – | planned |
 
 ## Audio
 
