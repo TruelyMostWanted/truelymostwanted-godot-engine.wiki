@@ -65,6 +65,7 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 | Audio settings: bus volumes and devices | [Audio Settings](Audio-Settings) | [`AudioBusSettingsServer`](Class-AudioBusSettingsServer), [`AudioBusListSettings`](Class-AudioBusListSettings), [`AudioBusSettings`](Class-AudioBusSettings), [`AudioSettingsServer`](Class-AudioSettingsServer), [`AudioSettings`](Class-AudioSettings) | done |
 | Language settings: locale, pseudolocalization, layout direction | [Language Settings](Language-Settings) | [`LanguageSettingsServer`](Class-LanguageSettingsServer), [`LanguageSettings`](Class-LanguageSettings) | done |
 | Input settings: sensitivity, inversion, deadzone, vibration, toggle or hold | [Input Settings](Input-Settings) | [`InputSettingsServer`](Class-InputSettingsServer), [`InputSettings`](Class-InputSettings) | done |
+| Key bindings: rebind keys, mouse and joypad inputs, conflicts | [Key Bindings](Key-Bindings) | [`KeyBindingSettingsServer`](Class-KeyBindingSettingsServer), [`KeyBindingList`](Class-KeyBindingList), [`KeyBinding`](Class-KeyBinding) | done |
 | Settings domains (video, …) | – | – | planned |
 
 ## Audio

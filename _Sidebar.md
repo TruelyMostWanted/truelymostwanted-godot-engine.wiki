@@ -31,6 +31,7 @@
 - [Audio Settings](Audio-Settings)
 - [Language Settings](Language-Settings)
 - [Input Settings](Input-Settings)
+- [Key Bindings](Key-Bindings)
 
 **Audio**
 - [Audio Mixer](Audio-Mixer)
@@ -70,6 +71,9 @@
 - [ImageSaveOptions](Class-ImageSaveOptions)
 - [InputSettings](Class-InputSettings)
 - [InputSettingsServer](Class-InputSettingsServer)
+- [KeyBinding](Class-KeyBinding)
+- [KeyBindingList](Class-KeyBindingList)
+- [KeyBindingSettingsServer](Class-KeyBindingSettingsServer)
 - [LanguageSettings](Class-LanguageSettings)
 - [LanguageSettingsServer](Class-LanguageSettingsServer)
 - [ListSettingsServer](Class-ListSettingsServer)
