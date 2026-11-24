@@ -2,7 +2,7 @@
 
 Every typed file below `res://` goes into the main pack, and imported files are shipped in their converted form. Some data should not go that way: videos that a player must seek in, raw audio or textures that are loaded with `Image.load_from_file()`, files that a native library opens by OS path, or data that modders should be able to replace.
 
-The **streaming assets folder** (default `res://streaming_assets`) is shipped unchanged instead: copied next to the executable on Windows and Linux (`raw` mode), embedded into the main pack on Android, Web and other platforms (`embed` fallback), or left out (`none`). The built-in export plugin `StreamingAssetsExportPlugin` does this when the feature is enabled. At runtime `StreamingAssetsServer` finds the files and serves them through the `streaming://` prefix, on every platform with the same path.
+The **streaming assets folder** (default `res://streaming_assets`) is shipped unchanged instead: copied next to the executable on Windows and Linux and placed into the bundle resources on macOS and iOS (`raw` mode), embedded into the main pack on Android, Web and other platforms (`embed` fallback), or left out (`none`). The built-in export plugin `StreamingAssetsExportPlugin` does this when the feature is enabled. At runtime `StreamingAssetsServer` finds the files and serves them through the `streaming://` prefix, on every platform with the same path.
 
 <!-- toc -->
 **Contents**
@@ -12,7 +12,9 @@ The **streaming assets folder** (default `res://streaming_assets`) is shipped un
 3\. [What the export does per platform](#what-the-export-does-per-platform)<br>
 4\. [Which files are shipped](#which-files-are-shipped)<br>
 5\. [Checking a project before the export](#checking-a-project-before-the-export)<br>
-6\. [Platforms and limitations](#platforms-and-limitations)
+6\. [Bundle resources (macOS, iOS)](#bundle-resources-macos-ios)<br>
+7\. [Checking an export](#checking-an-export)<br>
+8\. [Platforms and limitations](#platforms-and-limitations)
 <!-- /toc -->
 
 ## Quick start
@@ -90,7 +92,7 @@ The export log has a **Streaming Assets** entry with the number of files, their 
 |---|---|---|---|
 | Editor, game run from the editor | `LOCATION_SOURCE_FOLDER` | `res://streaming_assets` | the project folder |
 | Windows, Linux export (`Raw`) | `LOCATION_EXTERNAL_FOLDER` | `<exe dir>/MyGame_Data/StreamingAssets` | that folder |
-| macOS, iOS export (`Raw`, after #90) | `LOCATION_BUNDLE` | `<bundle resources>/MyGame_Data/StreamingAssets` | that folder |
+| macOS, iOS export (`Raw`) | `LOCATION_BUNDLE` | `<bundle resources>/MyGame_Data/StreamingAssets` | that folder |
 | `Pack` mode (after #91) | `LOCATION_PACK` | `res://streaming_assets` in the mounted pack | `""` |
 | Android, Web, missing folder (`Embed`) | `LOCATION_EMBEDDED` | `res://streaming_assets` in the main pack | `""` |
 | Disabled, or `None` without a folder | `LOCATION_NONE` | not available | `""` |
@@ -161,8 +163,8 @@ In `Pack` mode, `StreamingAssetsServer` mounts `<main pack dir>/MyGame.streaming
 |---|---|---|
 | Windows, Linux/BSD (executable, also with `embed_pck`) | external | `build/MyGame_Data/StreamingAssets/…` next to `MyGame.exe`; an old copy is removed first |
 | "Export PCK/ZIP only" to `.pck` (Windows, Linux) | external | the folder next to the `.pck` |
-| Any `.zip` export (also Windows/Linux "Export as ZIP") | fallback | a folder next to a `.zip` would not be part of the archive |
-| macOS, iOS, visionOS | fallback | bundle resources come with #90 |
+| Windows/Linux `.zip` export ("Export as ZIP") | fallback | a folder next to a `.zip` would not be part of the archive |
+| macOS, iOS, visionOS (also `.zip`, `.dmg`, `.pkg`) | bundle | `Contents/Resources/MyGame_Data/StreamingAssets/…` on macOS (before signing), the same folder in the app bundle root on iOS and visionOS |
 | Android, Web, other platforms | fallback | `embed`: raw files in the main pack at `res://streaming_assets/…`; `none`: not shipped |
 
 In every case, the files of the folder, their `.import` remaps and their imported artifacts are **not** exported through the regular pipeline.
@@ -228,23 +230,91 @@ void print_streaming_assets() {
 }
 ```
 
+## Bundle resources (macOS, iOS)
+
+On macOS, iOS and visionOS the streaming assets folder is placed into the bundle resources, with `EditorExportPlugin.add_bundle_resource(path, target = "")`. The method belongs to the upstream `EditorExportPlugin`; your own export plugins can use it for any data:
+
+- `path`: a file or folder (`res://`, `user://` or absolute); a folder is copied recursively and unchanged.
+- `target`: where the copy goes, relative to the bundle resources; empty means the name of `path`. It must be relative and without `.` or `..` segments, otherwise an error is printed and nothing is added.
+- macOS: `Contents/Resources/<target>`, copied before the bundle is signed (`.app`, `.zip`, `.dmg`, `.pkg`). iOS, visionOS: `<App>.app/<target>`, staged in the Xcode project as folder or file references. Other platforms ignore it.
+- Data only: code (shared objects, frameworks) keeps using `add_shared_object()` and `add_macos_plugin_file()`.
+
+**GDScript**
+```gdscript
+@tool
+extends EditorExportPlugin
+
+func _get_name() -> String:
+	return "MyBundleData"
+
+func _export_begin(features: PackedStringArray, is_debug: bool, path: String, flags: int) -> void:
+	add_bundle_resource("res://raw_data", "GameData/Raw")
+```
+
+**C#**
+```csharp
+#if TOOLS
+[Tool]
+public partial class MyBundleData : EditorExportPlugin
+{
+    public override string _GetName() => "MyBundleData";
+
+    public override void _ExportBegin(string[] features, bool isDebug, string path, uint flags)
+    {
+        AddBundleResource("res://raw_data", "GameData/Raw");
+    }
+}
+#endif
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/editor_export_plugin.hpp>
+
+using namespace godot;
+
+class MyBundleData : public EditorExportPlugin {
+	GDCLASS(MyBundleData, EditorExportPlugin)
+
+protected:
+	static void _bind_methods() {}
+
+public:
+	String _get_name() const override { return "MyBundleData"; }
+	void _export_begin(const PackedStringArray &p_features, bool p_is_debug, const String &p_path, uint32_t p_flags) override {
+		add_bundle_resource("res://raw_data", "GameData/Raw");
+	}
+};
+```
+
+At runtime the resources are in `Contents/Resources` next to the executable's folder on macOS, the executable's folder on iOS and visionOS. For streaming assets, `StreamingAssetsServer` resolves it and `streaming://` works as on every other platform.
+
+## Checking an export
+
+The host of the exports in the test project was Windows, so signing and running need a Mac:
+
+1. macOS: export a `.zip` and check that `MyGame.app/Contents/Resources/MyGame_Data/StreamingAssets/` holds the files of the folder.
+2. macOS with signing: `codesign --verify --deep --strict MyGame.app` succeeds (the folder is sealed by the signature).
+3. iOS: open the exported Xcode project; the `bundle_resources` folder holds the files and `project.pbxproj` has a folder reference for the top-level item.
+4. In the running game, `StreamingAssetsServer.get_location()` returns `LOCATION_BUNDLE` and `streaming://` reads the files.
+
 ## Platforms and limitations
 
 | Platform | Works | Notes |
 |---|---|---|
 | Windows | ✔ | external folder next to the executable or `.pck` |
 | Linux | ✔ | external folder next to the executable or `.pck` |
-| macOS | ✔ (fallback) | embedded until #90 adds `Contents/Resources` |
+| macOS | ✔ | bundle: `Contents/Resources`, sealed by the app signature |
 | Android | ✔ (fallback) | embedded into the APK's main pack; many small files are fine there |
-| iOS | ✔ (fallback) | embedded until #90 adds bundle resources |
+| iOS | ✔ | bundle: folder reference in the Xcode project, copied by Xcode |
 | Web | ✔ (fallback) | embedded into the main `.pck`; the data is downloaded and held in memory like any pack content |
 
 - Embedding holds the bytes of the whole folder in memory once during the export. Large folders belong into `raw` on desktop or into `pack` (#91).
 - The UID cache of the export still lists UIDs of files in the folder, even though their imported versions are not shipped. Loading such a `uid://` fails like any missing file.
 - `{exe_name}`, `{app_name}` and `{version}` are expanded. Other placeholders make the target folder invalid, and the folder is then exported like any other folder (with an error in the export log).
-- macOS and iOS app bundles: the folder belongs into the bundle resources, which needs a new export hook (#90). Until then, these platforms use the fallback.
+- macOS and iOS: `fallback` does not apply, the folder always goes into the bundle. Signing, notarization and running need a Mac.
 - The `pack` mode (a second `.pck` built from the folder, #91). Until then, `mode = pack` exports in `raw` mode and shows a warning.
 - Integrity checks of the external folder (a later idea with `FilesManifest`).
 
 Classes: [StreamingAssetsServer](Class-StreamingAssetsServer), [StreamingAssetsExportPlugin](Class-StreamingAssetsExportPlugin).
-Issues: #88, #89
+Issues: #88, #89, #90
