@@ -1,1 +1,1 @@
-Moved to [InputMapSettings](Class-InputMapSettings).
+Moved to [InputActions](Class-InputActions).

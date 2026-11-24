@@ -130,7 +130,7 @@ public partial class Player : CharacterBody3D
 
 **Note:** In C#, the static class `InputSettingsServer` only has the methods of this class. The methods of [SettingsServer](Class-SettingsServer) are called through `InputSettingsServer.Singleton`.
 
-**Note:** The events of the [InputMap](https://docs.godotengine.org/en/stable/classes/class_inputmap.html) actions are not part of this domain, see [InputMapSettingsServer](Class-InputMapSettingsServer).
+**Note:** The events of the [InputMap](Class-InputMap) actions are not part of this domain, see [InputMapSettingsServer](Class-InputMapSettingsServer).
 
 **C++ (GDExtension)**
 ```cpp

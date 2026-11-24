@@ -1,1 +1,1 @@
-Moved to [InputMapAction](Class-InputMapAction).
+Moved to [InputAction](Class-InputAction).
