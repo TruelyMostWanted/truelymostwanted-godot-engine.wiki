@@ -39,7 +39,7 @@ Registers, edits, validates, saves and watches file manifests by name.
 
 ## Description
 
-`FilesManifestServer` keeps `FilesManifest` resources under names. Mods, user content and level editors register a manifest once and then edit it through the server (`add_folder`, `add_extension`, ...), check it with `validate`, save it with `save_manifest` and get its cached file list with `get_paths`. Loading the files is done by `ResourceLoader.load_manifest`.
+`FilesManifestServer` keeps `FilesManifest` resources under names. Mods, user content and level editors register a manifest once and then edit it through the server (`add_folder`, `add_extension`, ...), check it with `validate` (a [FilesManifestValidation](Class-FilesManifestValidation)), save it with `save_manifest` and get its cached file list with `get_file_paths`. Loading the files is done by `ResourceLoader.load_manifest`.
 
 Watching (`set_watching`) polls the folders of a manifest on the main thread every `watch_interval` seconds and emits `file_added` and `file_removed`. It needs no threads and no OS file watchers, so it works the same on all platforms, including the Web export. With a `SceneTree`, polling runs automatically; with another `MainLoop`, call `poll` yourself.
 
