@@ -109,11 +109,11 @@ Emitted on the main thread after the pack `path` was unmounted with `unmount`.
 
 `int` **build**(package: `PckPackage`, target_path: `String`, key: `String` = "")
 
-Writes `package` as a new pack to `target_path`, using `PCKPacker`. The pack uses the current format, `PckPackage.alignment` and `PckPackage.encrypted_directory`. Encrypted entries stay encrypted and are encrypted again with `key`; an empty `key` uses the key the package was opened with.
+Writes `package` as a new pack to `target_path`, using `PCKPacker`. The pack uses the current format, `PckPackage.alignment` and `PckPackage.encrypted_directory`. Encrypted entries stay encrypted and are encrypted again with `key`; an empty `key` uses the key of the package (see `PckPackage.set_key`), or the key compiled into the engine. `ResourceSaver.save(package, "user://x.pck")` calls this method with an empty `key`.
 
-Building onto the pack the package was read from is allowed: the new pack is written to a temporary file first, then replaces the old one, and the package is read again from the new file.
+Building onto the pack the package was read from, or onto its `PckPackage.base_pack`, is allowed: the new pack is written to a temporary file first, then replaces the old one. A package that was read from that pack is read again from the new file.
 
-Returns `ERR_BUSY` if `target_path` is mounted (unmount it first), and `ERR_UNAVAILABLE` if the package has delta patches, which can't be rebuilt.
+Returns `ERR_BUSY` if `target_path` is mounted (unmount it first), `ERR_FILE_NOT_FOUND` if source files added with `PckPackage.add_file` are missing (all of them are listed in the error, and nothing is written), and `ERR_UNAVAILABLE` if the package has delta patches, which can't be rebuilt.
 
 ### get_mounted
 

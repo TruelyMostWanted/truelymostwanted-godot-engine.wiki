@@ -1,21 +1,22 @@
 # PCK packages
 
-`PckPackageServer` is the one place for `.pck` files. It opens a pack and lists its files without mounting it, reads and verifies single files, edits the file list in memory (`PckPackage`), builds a new pack, mounts and unmounts packs, and tells which pack provides a `res://` file. Mods, DLC, patches and level editors need exactly this. `ProjectSettings.load_resource_pack()` still works and now calls `PckPackageServer.mount()`; `build()` uses `PCKPacker`.
+`PckPackageServer` is the one place for `.pck` files. `PckPackage` is a `Resource`: a `.pck` also loads with `load()` and builds with `ResourceSaver.save()`, and a pack description can be saved as `.tres`. It opens a pack and lists its files without mounting it, reads and verifies single files, edits the file list in memory (`PckPackage`), builds a new pack, mounts and unmounts packs, and tells which pack provides a `res://` file. Mods, DLC, patches and level editors need exactly this. `ProjectSettings.load_resource_pack()` still works and now calls `PckPackageServer.mount()`; `build()` uses `PCKPacker`.
 
 <!-- toc -->
 **Contents**
 
 1\. [Quick start](#quick-start)<br>
 2\. [Editing and building](#editing-and-building)<br>
-3\. [Mounting](#mounting)<br>
-4\. [Encrypted packs](#encrypted-packs)<br>
-5\. [Platforms](#platforms)<br>
-6\. [Limitations](#limitations)
+3\. [Packs as resources](#packs-as-resources)<br>
+4\. [Mounting](#mounting)<br>
+5\. [Encrypted packs](#encrypted-packs)<br>
+6\. [Platforms](#platforms)<br>
+7\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## Quick start
 
-`open()` reads only the header and the file list. `get_entries()` returns `path`, `size`, `offset`, `md5`, `encrypted`, `removal`, `delta` and `pending` per file.
+`open()` reads only the header and the file list. `get_entries()` returns `path`, `size`, `offset`, `md5`, `encrypted`, `removal`, `delta`, `pending`, `source_type` and `source` per file.
 
 **GDScript**
 ```gdscript
@@ -103,7 +104,107 @@ package->remove_file("res://levels/old.tscn");
 PckPackageServer::get_singleton()->build(package, "user://mods/level_pack_v2.pck");
 ```
 
+- `build()` first checks all source files; missing ones give `ERR_FILE_NOT_FOUND` (all listed, nothing written).
 - `build()` writes the current pack format with the `alignment` and `encrypted_directory` of the package. Building onto the pack it was read from works (temporary file, then replace, then re-read). Building onto a mounted pack fails with `ERR_BUSY`; packs with delta patches can't be rebuilt (`ERR_UNAVAILABLE`).
+
+## Packs as resources
+
+`PckPackage` is a `Resource`. A `.pck` file has a loader and a saver:
+
+- `load("res://dlc.pck")` (C#: `GD.Load<PckPackage>()`) opens the pack without mounting it. Only the directory is read. The result is cached by path like every resource, so a second `load()` returns the same object. `ResourceLoader.CACHE_MODE_REPLACE` reads a changed pack into the cached object. `PckPackageServer.open()` always returns a fresh object.
+- `ResourceSaver.save(package, "user://dlc.pck")` builds the pack with `PckPackageServer.build()`, using the key of the package (`set_key()`) or the key compiled into the engine.
+- A **pack description** is a `PckPackage` that was not read from a `.pck` (`is_description()`, `pack_path` is empty). It records sources instead of data: files on disk (`add_file()`), data (`add_file_from_buffer()`) and files of the `base_pack`. Saved as `.tres`, it is plain text that can be versioned and built later. An opened pack saved as `.tres` becomes a description whose files come from the pack (`base_pack` is set to it).
+- The storage-only properties `files` and `removals` hold the entries. `files` is an `Array` of `Dictionary`: `{path, source}`, `{path, data}` or `{path, from_pack}`, plus `encrypt` if the file is encrypted. `removals` is a `PackedStringArray`. Read and write them with `get("files")` and `set("files", ...)`; GDScript also accepts `package.files`.
+- The key is never stored, not even in the `.tres`.
+
+A description saved as `.tres`:
+
+```
+[gd_resource type="PckPackage" format=3]
+
+[resource]
+base_pack = "res://base.pck"
+alignment = 32
+files = [{"path": "textures/a.png", "source": "res://art/a.png"}, {"path": "config.json", "data": PackedByteArray(123, 125)}, {"path": "new/b.txt", "from_pack": "old/b.txt"}]
+removals = PackedStringArray("old/c.png")
+```
+
+**GDScript**
+```gdscript
+# Open a pack without mounting it.
+var pack: PckPackage = load("res://dlc.pck")
+print(pack.pack_path, " ", pack.is_description()) # res://dlc.pck false
+
+# Describe a pack, save the description as text, build the pack.
+var desc := PckPackage.new()
+desc.base_pack = "res://base.pck"
+desc.add_file("textures/a.png", "res://art/a.png")
+desc.add_file_from_buffer("config.json", "{}".to_utf8_buffer())
+var files: Array = desc.files
+files.append({"path": "new/b.txt", "from_pack": "old/b.txt"})
+desc.files = files
+desc.mark_removal("old/c.png")
+ResourceSaver.save(desc, "res://packs/dlc.tres")
+if ResourceSaver.save(desc, "user://dlc.pck") != OK:
+	push_error("Build failed: a source file is missing?")
+
+# Read the description again and set the key at runtime.
+var again: PckPackage = load("res://packs/dlc.tres")
+again.set_key(my_key)
+```
+
+**C#**
+```csharp
+// Open a pack without mounting it.
+PckPackage pack = GD.Load<PckPackage>("res://dlc.pck");
+GD.Print(pack.PackPath, " ", pack.IsDescription()); // res://dlc.pck False
+
+// Describe a pack, save the description as text, build the pack.
+var desc = new PckPackage();
+desc.BasePack = "res://base.pck";
+desc.AddFile("textures/a.png", "res://art/a.png");
+desc.AddFileFromBuffer("config.json", "{}".ToUtf8Buffer());
+var files = (Godot.Collections.Array)desc.Get("files");
+files.Add(new Godot.Collections.Dictionary { { "path", "new/b.txt" }, { "from_pack", "old/b.txt" } });
+desc.Set("files", files);
+desc.MarkRemoval("old/c.png");
+ResourceSaver.Save(desc, "res://packs/dlc.tres");
+if (ResourceSaver.Save(desc, "user://dlc.pck") != Error.Ok)
+    GD.PushError("Build failed: a source file is missing?");
+
+// Read the description again and set the key at runtime.
+var again = GD.Load<PckPackage>("res://packs/dlc.tres");
+again.SetKey(myKey);
+```
+
+Do not wrap resources returned by the engine, like `pack` and `again`, in `using`, and do not call `Dispose()` on them: they are shared and cached.
+
+**C++ (GDExtension)**
+```cpp
+// Open a pack without mounting it.
+Ref<PckPackage> pack = ResourceLoader::get_singleton()->load("res://dlc.pck");
+String path = pack->get_pack_path(); // "res://dlc.pck"
+
+// Describe a pack, save the description as text, build the pack.
+Ref<PckPackage> desc;
+desc.instantiate();
+desc->set_base_pack("res://base.pck");
+desc->add_file("textures/a.png", "res://art/a.png");
+desc->add_file_from_buffer("config.json", String("{}").to_utf8_buffer());
+Array files = desc->get("files");
+Dictionary from_pack;
+from_pack["path"] = "new/b.txt";
+from_pack["from_pack"] = "old/b.txt";
+files.push_back(from_pack);
+desc->set("files", files);
+desc->mark_removal("old/c.png");
+ResourceSaver::get_singleton()->save(desc, "res://packs/dlc.tres");
+Error err = ResourceSaver::get_singleton()->save(desc, "user://dlc.pck");
+```
+
+- Saving into `res://` works only in the editor. An exported game writes to `user://`.
+- In the editor, `.pck` files get the type `PckPackage` and a `.uid` file, and are exported as they are (no import).
+- `load()` of a `.pck` never mounts it. Use `PckPackageServer.mount()` for that.
 
 ## Mounting
 
@@ -157,8 +258,10 @@ Ref<PckPackage> package = PckPackageServer::get_singleton()->open("user://secret
 - `unmount()` must be called on the main thread, and not while a threaded load reads from the pack. Its cost grows with the files in the remaining packs (only file lists are read).
 - `mount()` uses the compiled-in key for encrypted packs.
 - `read_file()` and `build()` hold one file at a time in memory.
+- Breaking change in #83: `PckPackage.path` is now `pack_path` (`PackPath`), because `Resource` has `get_path()`.
+- `ResourceSaver.save()` of a `.pck` into `res://` works only in the editor.
 - Sparse bundles (`res://assets.sparsepck`) open and list, but their files can't be read or verified.
 - No pack metadata, versions or dependencies; no editor UI.
 
 Classes: [PckPackageServer](Class-PckPackageServer), [PckPackage](Class-PckPackage). Path prefixes: [Path-Prefixes](Path-Prefixes).
-Issue: #10
+Issues: #10, #83

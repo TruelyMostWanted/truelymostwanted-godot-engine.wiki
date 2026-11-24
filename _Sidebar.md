@@ -19,6 +19,7 @@
 
 **Packs and streaming**
 - [PCK Packages](PCK-Packages)
+- [Streaming Assets](Streaming-Assets)
 
 **Settings**
 - [Settings Servers](Settings-Servers)
@@ -33,6 +34,7 @@
 - [Resource Database](Resource-Database)
 - [Seeds](Seeds)
 - [Texture Atlas](Texture-Atlas)
+- [Performance Recorder](Performance-Recorder)
 
 **Class reference**
 - [AudioBusListSettings](Class-AudioBusListSettings)
@@ -53,6 +55,8 @@
 - [PathInfo](Class-PathInfo)
 - [PathPrefix](Class-PathPrefix)
 - [PathPrefixServer](Class-PathPrefixServer)
+- [PerformanceRecorder](Class-PerformanceRecorder)
+- [PerformanceRecordingProfile](Class-PerformanceRecordingProfile)
 - [PckPackage](Class-PckPackage)
 - [PckPackageServer](Class-PckPackageServer)
 - [PreloadList](Class-PreloadList)
@@ -66,6 +70,7 @@
 - [SeedServer](Class-SeedServer)
 - [SettingsServer](Class-SettingsServer)
 - [SettingsServerManager](Class-SettingsServerManager)
+- [StreamingAssetsExportPlugin](Class-StreamingAssetsExportPlugin)
 - [TextureAtlas](Class-TextureAtlas)
 - [TOML](Class-TOML)
 - [TtsPersona](Class-TtsPersona)

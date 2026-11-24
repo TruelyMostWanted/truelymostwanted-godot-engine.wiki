@@ -47,7 +47,8 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 
 | Feature | Guide | Classes | Status |
 |---|---|---|---|
-| PCK packages: read, edit, build, mount and unmount | [PCK Packages](PCK-Packages) | [`PckPackageServer`](Class-PckPackageServer), [`PckPackage`](Class-PckPackage) | done (exported-build check open) |
+| PCK packages: read, edit, build, mount and unmount; packs as resources and `.tres` descriptions | [PCK Packages](PCK-Packages) | [`PckPackageServer`](Class-PckPackageServer), [`PckPackage`](Class-PckPackage) | done (exported-build check open) |
+| Ship streaming assets with an export: raw next to the executable, embedded fallback | [Streaming Assets](Streaming-Assets) | [`StreamingAssetsExportPlugin`](Class-StreamingAssetsExportPlugin) | done |
 
 ## Settings
 
@@ -71,7 +72,8 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 |---|---|---|---|
 | Resource database and preload lists | [Resource Database](Resource-Database) | [`ResourceDatabase`](Class-ResourceDatabase), [`PreloadList`](Class-PreloadList) | done |
 | Seeds and named random streams | [Seeds](Seeds) | [`SeedServer`](Class-SeedServer) | done |
-| Texture atlas: one sprite sheet with named regions | [Texture Atlas](Texture-Atlas) | [`TextureAtlas`](Class-TextureAtlas) | done |
+| Texture atlas: one sprite sheet with named regions, editor and auto slice | [Texture Atlas](Texture-Atlas) | [`TextureAtlas`](Class-TextureAtlas) | done |
+| Per-frame performance metrics to a ring buffer and CSV | [Performance Recorder](Performance-Recorder) | [`PerformanceRecorder`](Class-PerformanceRecorder), [`PerformanceRecordingProfile`](Class-PerformanceRecordingProfile) | done |
 
 ## For contributors
 

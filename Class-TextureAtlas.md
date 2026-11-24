@@ -18,29 +18,34 @@ A sprite sheet with named regions of any size.
 &emsp;5.4\. [texture](#texture)<br>
 &emsp;5.5\. [texture_path](#texture_path)<br>
 6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [clear_regions](#clear_regions)<br>
-&emsp;6.2\. [create_sprite_frames](#create_sprite_frames)<br>
-&emsp;6.3\. [get_region](#get_region)<br>
-&emsp;6.4\. [get_region_count](#get_region_count)<br>
-&emsp;6.5\. [get_region_margin](#get_region_margin)<br>
-&emsp;6.6\. [get_region_names](#get_region_names)<br>
-&emsp;6.7\. [get_texture](#get_texture)<br>
-&emsp;6.8\. [has_region](#has_region)<br>
-&emsp;6.9\. [import_texture_packer_json](#import_texture_packer_json)<br>
-&emsp;6.10\. [is_valid_region_name](#is_valid_region_name)<br>
-&emsp;6.11\. [load_from_csv](#load_from_csv)<br>
-&emsp;6.12\. [load_from_file](#load_from_file)<br>
-&emsp;6.13\. [load_from_ini](#load_from_ini)<br>
-&emsp;6.14\. [load_from_json](#load_from_json)<br>
-&emsp;6.15\. [remove_region](#remove_region)<br>
-&emsp;6.16\. [rename_region](#rename_region)<br>
-&emsp;6.17\. [save_as_csv](#save_as_csv)<br>
-&emsp;6.18\. [save_as_ini](#save_as_ini)<br>
-&emsp;6.19\. [save_as_json](#save_as_json)<br>
-&emsp;6.20\. [save_to_file](#save_to_file)<br>
-&emsp;6.21\. [set_region](#set_region)<br>
-&emsp;6.22\. [set_region_margin](#set_region_margin)<br>
-&emsp;6.23\. [texture_packer_name_to_region_name](#texture_packer_name_to_region_name)
+&emsp;6.1\. [add_regions](#add_regions)<br>
+&emsp;6.2\. [auto_slice](#auto_slice)<br>
+&emsp;6.3\. [clear_regions](#clear_regions)<br>
+&emsp;6.4\. [create_sprite_frames](#create_sprite_frames)<br>
+&emsp;6.5\. [detect_sprite_rects](#detect_sprite_rects)<br>
+&emsp;6.6\. [get_region](#get_region)<br>
+&emsp;6.7\. [get_region_count](#get_region_count)<br>
+&emsp;6.8\. [get_region_margin](#get_region_margin)<br>
+&emsp;6.9\. [get_region_names](#get_region_names)<br>
+&emsp;6.10\. [get_texture](#get_texture)<br>
+&emsp;6.11\. [has_region](#has_region)<br>
+&emsp;6.12\. [import_texture_packer_json](#import_texture_packer_json)<br>
+&emsp;6.13\. [is_valid_region_name](#is_valid_region_name)<br>
+&emsp;6.14\. [load_from_csv](#load_from_csv)<br>
+&emsp;6.15\. [load_from_file](#load_from_file)<br>
+&emsp;6.16\. [load_from_ini](#load_from_ini)<br>
+&emsp;6.17\. [load_from_json](#load_from_json)<br>
+&emsp;6.18\. [make_grid_rects](#make_grid_rects)<br>
+&emsp;6.19\. [make_unique_region_name](#make_unique_region_name)<br>
+&emsp;6.20\. [remove_region](#remove_region)<br>
+&emsp;6.21\. [rename_region](#rename_region)<br>
+&emsp;6.22\. [save_as_csv](#save_as_csv)<br>
+&emsp;6.23\. [save_as_ini](#save_as_ini)<br>
+&emsp;6.24\. [save_as_json](#save_as_json)<br>
+&emsp;6.25\. [save_to_file](#save_to_file)<br>
+&emsp;6.26\. [set_region](#set_region)<br>
+&emsp;6.27\. [set_region_margin](#set_region_margin)<br>
+&emsp;6.28\. [texture_packer_name_to_region_name](#texture_packer_name_to_region_name)
 <!-- /toc -->
 
 ## Description
@@ -90,8 +95,11 @@ Ref<SpriteFrames> frames = atlas->create_sprite_frames("walk_");
 
 | Return | Signature |
 |---|---|
+| `PackedStringArray` | [add_regions](#add_regions)(rects: `Array[Rect2i]`, prefix: `String` = `"sprite_"`) |
+| `PackedStringArray` | [auto_slice](#auto_slice)(prefix: `String` = `"sprite_"`, alpha_threshold: `float` = `0.1`) |
 | `void` | [clear_regions](#clear_regions)() |
 | `SpriteFrames` | [create_sprite_frames](#create_sprite_frames)(prefix: `String` = `""`, fps: `float` = `5.0`) |
+| `Array[Rect2i]` | [detect_sprite_rects](#detect_sprite_rects)(image: `Image`, alpha_threshold: `float` = `0.1`) static |
 | `Rect2i` | [get_region](#get_region)(name: `StringName`) const |
 | `int` | [get_region_count](#get_region_count)() const |
 | `Rect2i` | [get_region_margin](#get_region_margin)(name: `StringName`) const |
@@ -104,6 +112,8 @@ Ref<SpriteFrames> frames = atlas->create_sprite_frames("walk_");
 | `Error` | [load_from_file](#load_from_file)(path: `String`) |
 | `Error` | [load_from_ini](#load_from_ini)(ini: `String`) |
 | `Error` | [load_from_json](#load_from_json)(json: `String`) |
+| `Array[Rect2i]` | [make_grid_rects](#make_grid_rects)(area_size: `Vector2i`, cell_size: `Vector2i`, separation: `Vector2i` = `Vector2i(0, 0)`, offset: `Vector2i` = `Vector2i(0, 0)`) static |
+| `String` | [make_unique_region_name](#make_unique_region_name)(prefix: `String`) const |
 | `void` | [remove_region](#remove_region)(name: `StringName`) |
 | `Error` | [rename_region](#rename_region)(from: `StringName`, to: `StringName`) |
 | `String` | [save_as_csv](#save_as_csv)() const |
@@ -162,6 +172,61 @@ The texture path read from the last loaded text file, written back unchanged by 
 
 ## Method Descriptions
 
+### add_regions
+
+`PackedStringArray` **add_regions**(rects: `Array[Rect2i]`, prefix: `String` = `"sprite_"`)
+
+Adds one region per rectangle of `rects`, at the end of the region order, and returns the new names. The names are `prefix` followed by a number, counting up from `0` and skipping names that exist already (`sprite_0`, `sprite_1`, ...).
+
+Adding is all-or-nothing: if one rectangle is invalid (see [set_region](#set_region)) or `prefix` cannot start a valid name (see [is_valid_region_name](#is_valid_region_name)), an error is printed, no region is added and an empty array is returned.
+
+**GDScript**
+```gdscript
+var cells := TextureAtlas.make_grid_rects(atlas.texture.get_size(), Vector2i(32, 32))
+var names := atlas.add_regions(cells, "tile_")
+```
+
+**C#**
+```csharp
+var cells = TextureAtlas.MakeGridRects((Vector2I)atlas.Texture.GetSize(), new Vector2I(32, 32));
+string[] names = atlas.AddRegions(cells, "tile_");
+```
+
+**C++ (GDExtension)**
+```cpp
+TypedArray<Rect2i> cells = TextureAtlas::make_grid_rects(Vector2i(atlas->get_sheet_texture()->get_size()), Vector2i(32, 32));
+PackedStringArray names = atlas->add_regions(cells, "tile_");
+```
+
+### auto_slice
+
+`PackedStringArray` **auto_slice**(prefix: `String` = `"sprite_"`, alpha_threshold: `float` = `0.1`)
+
+Finds every sprite in the image of [texture](#texture) with [detect_sprite_rects](#detect_sprite_rects) and adds a region for each one that is not a region yet (no region has exactly that rectangle), named like in [add_regions](#add_regions). Returns the names of the new regions. Running it again after new sprites were painted into the sheet adds only the new ones.
+
+Fails with an error and returns an empty array if [texture](#texture) is `null` or has no image data (see `Texture2D.get_image()`).
+
+**GDScript**
+```gdscript
+var atlas := TextureAtlas.new()
+atlas.texture = load("res://enemies.png")
+var names := atlas.auto_slice("enemy_")   # enemy_0, enemy_1, ...
+```
+
+**C#**
+```csharp
+var atlas = new TextureAtlas { Texture = GD.Load<Texture2D>("res://enemies.png") };
+string[] names = atlas.AutoSlice("enemy_");
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<TextureAtlas> atlas;
+atlas.instantiate();
+atlas->set_texture(ResourceLoader::get_singleton()->load("res://enemies.png"));
+PackedStringArray names = atlas->auto_slice("enemy_");
+```
+
 ### clear_regions
 
 `void` **clear_regions**()
@@ -191,6 +256,14 @@ hero.Play("hero_walk");
 hero->set_sprite_frames(atlas->create_sprite_frames("hero_", 12.0));
 hero->play("hero_walk");
 ```
+
+### detect_sprite_rects
+
+`Array[Rect2i]` **detect_sprite_rects**(image: `Image`, alpha_threshold: `float` = `0.1`) static
+
+Returns the bounding rectangles of all sprites in `image` (the "Auto Slice" of the editor). A pixel is opaque if its alpha is greater than `alpha_threshold` (0 to 1). Opaque pixels that touch, also diagonally, form one sprite; sprite boxes that overlap or touch afterwards are merged into one. Sprites need at least one transparent pixel between their boxes to stay apart.
+
+The rectangles are sorted in rows: top to bottom, and left to right within a row. A row starts with the topmost remaining box and contains every box that starts above its bottom edge. Compressed images are decompressed on a copy; `image` is not changed.
 
 ### get_region
 
@@ -283,6 +356,20 @@ Replaces the texture and all regions with the content of an INI text. The first 
 Replaces the texture and all regions with the content of a JSON text (`TexturePath`, `AtlasImages`), keeping the order of `AtlasImages`. Unknown keys are ignored.
 
 The texture path is stored in [texture_path](#texture_path). If it equals [texture_path](#texture_path) or the resource path of the current [texture](#texture), the current texture is kept; otherwise it is loaded with `ResourceLoader.load()` (any loadable path, including `uid://` and path prefixes such as `mods://`). A missing `TexturePath`, a texture that cannot be loaded, an invalid name or a region outside the texture is an error; the atlas is then not changed.
+
+### make_grid_rects
+
+`Array[Rect2i]` **make_grid_rects**(area_size: `Vector2i`, cell_size: `Vector2i`, separation: `Vector2i` = `Vector2i(0, 0)`, offset: `Vector2i` = `Vector2i(0, 0)`) static
+
+Returns the cells of a uniform grid on an area of `area_size` pixels, row by row: cells of `cell_size`, starting at `offset`, with `separation` pixels between two cells. Only cells that lie completely inside the area are returned. Use it with [add_regions](#add_regions) to cut a sheet into equal sprites.
+
+Returns an empty array and prints an error if `cell_size` is not greater than 0, or if `separation` or `offset` is negative.
+
+### make_unique_region_name
+
+`String` **make_unique_region_name**(prefix: `String`) const
+
+Returns `prefix` followed by the smallest number from `0` up that is not the name of a region yet, for example `"sprite_3"`. Returns an empty string and prints an error if `prefix + "0"` is not a valid name (see [is_valid_region_name](#is_valid_region_name)).
 
 ### remove_region
 

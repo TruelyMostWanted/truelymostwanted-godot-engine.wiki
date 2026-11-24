@@ -9,8 +9,10 @@
 2\. [Animations from regions](#animations-from-regions)<br>
 3\. [JSON, CSV and INI](#json-csv-and-ini)<br>
 4\. [TexturePacker JSON](#texturepacker-json)<br>
-5\. [Platforms](#platforms)<br>
-6\. [Limitations](#limitations)
+5\. [Editor](#editor)<br>
+6\. [Auto slice](#auto-slice)<br>
+7\. [Platforms](#platforms)<br>
+8\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## Quick start
@@ -177,20 +179,76 @@ atlas.instantiate();
 Error err = atlas->load_from_file("res://web/sheet.json");
 ```
 
+## Editor
+
+Select a `TextureAtlas` in the FileSystem dock: the inspector lists the sprites (thumbnail, name, rectangle) with add, delete and filter, and a sprite can be dragged onto any `Texture2D` property. **Edit Regions** (or a double-click) opens the bottom dock **TextureAtlas**: the sheet with all regions, drawn, moved and resized with the mouse (8 handles, arrow keys, pixel or grid snap), **Auto Slice**, **Add from Grid...**, **Sort**, **Create SpriteFrames...**, **Assign to Selected Nodes**, and **Import...** / **Export...** of JSON, CSV, INI and TexturePacker JSON. Every change is undoable.
+
+Typical workflow: import the sheet PNG, create a `TextureAtlas` resource, drag the PNG onto **Texture**, press **Edit Regions**, enter a name prefix and press **Auto Slice**, fix single regions and names, then save.
+
+## Auto slice
+
+The editor buttons use these functions of `TextureAtlas`. They work in exported games as well, for example for sheets of mods. `auto_slice()` reads the texture image (`Texture2D.get_image()`), so call it once, not every frame.
+
+**GDScript**
+```gdscript
+var atlas := TextureAtlas.new()
+atlas.texture = load("res://enemies.png")
+var names := atlas.auto_slice("enemy_")            # one region per sprite
+print(names.size(), " sprites: ", names)
+
+# Rectangles only, without changing an atlas:
+var rects := TextureAtlas.detect_sprite_rects(atlas.texture.get_image(), 0.1)
+
+# A uniform grid: 32x32 cells, 2 px apart, starting at (1, 1).
+var cells := TextureAtlas.make_grid_rects(Vector2i(atlas.texture.get_size()), Vector2i(32, 32), Vector2i(2, 2), Vector2i(1, 1))
+atlas.add_regions(cells, "tile_")
+print(atlas.make_unique_region_name("tile_"))      # the next free name
+```
+
+**C#**
+```csharp
+var atlas = new TextureAtlas { Texture = GD.Load<Texture2D>("res://enemies.png") };
+string[] names = atlas.AutoSlice("enemy_");
+GD.Print(names.Length, " sprites");
+
+Godot.Collections.Array<Rect2I> rects = TextureAtlas.DetectSpriteRects(atlas.Texture.GetImage(), 0.1f);
+
+Godot.Collections.Array<Rect2I> cells = TextureAtlas.MakeGridRects((Vector2I)atlas.Texture.GetSize(), new Vector2I(32, 32), new Vector2I(2, 2), new Vector2I(1, 1));
+atlas.AddRegions(cells, "tile_");
+GD.Print(atlas.MakeUniqueRegionName("tile_"));
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<TextureAtlas> atlas;
+atlas.instantiate();
+atlas->set_texture(ResourceLoader::get_singleton()->load("res://enemies.png"));
+PackedStringArray names = atlas->auto_slice("enemy_");
+
+TypedArray<Rect2i> rects = TextureAtlas::detect_sprite_rects(atlas->get_sheet_texture()->get_image(), 0.1);
+
+TypedArray<Rect2i> cells = TextureAtlas::make_grid_rects(Vector2i(atlas->get_sheet_texture()->get_size()), Vector2i(32, 32), Vector2i(2, 2), Vector2i(1, 1));
+atlas->add_regions(cells, "tile_");
+UtilityFunctions::print(atlas->make_unique_region_name("tile_"));
+```
+
+**How sprites are found:** a pixel is opaque if its alpha is greater than the threshold (0.1 by default). Opaque pixels that touch, also diagonally, form one sprite. Boxes that overlap or touch afterwards are merged (a shadow next to a character becomes part of it). Sprites need at least one transparent pixel between their boxes. The result is sorted in rows: top to bottom, left to right within a row; sprites of different heights whose tops lie above the bottom edge of the first sprite of a row belong to that row.
+
 ## Platforms
 
 | Platform | Works | Notes |
 |---|---|---|
 | Windows, Linux, macOS, Android, iOS | ✔ | |
-| Web | ✔ | All data is CPU-side and small; no threads. `save_to_file()` only to `user://` (IndexedDB); `res://` is read-only. |
+| Web | ✔ | All data is CPU-side and small; no threads; `auto_slice()` reads the image on the CPU. `save_to_file()` only to `user://` (IndexedDB); `res://` is read-only. |
 
 ## Limitations
 
-- No mouse-based region editor and no sprite list in the inspector yet (#51); `regions` is a typed dictionary there. Packing images into one sheet is `ResourceImporterTextureAtlas`.
+- Packing images into one sheet is `ResourceImporterTextureAtlas`.
+- Regions are axis-aligned rectangles; sprites closer than one transparent pixel are found as one sprite by `auto_slice()`.
 - Rotated regions are not supported (`AtlasTexture` draws axis-aligned regions). Animation timing is one `fps` per call.
 - Lookups are O(1); `AtlasTexture`s are created only for names that are used. A removed region drops its `AtlasTexture`; textures handed out before keep their last values.
 - Like other resources, a `TextureAtlas` is not thread-safe.
 - `.json`, `.csv` and `.ini` files in `res://` must be in the export (`.json` is exported by default; add `*.csv`, `*.ini` to the non-resource filter; `.csv` files are imported as translations unless set to "Keep File").
 
 Classes: [TextureAtlas](Class-TextureAtlas).
-Issue: #50
+Issues: #50, #51
