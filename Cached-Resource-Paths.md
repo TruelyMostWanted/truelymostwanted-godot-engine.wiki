@@ -2,16 +2,18 @@
 
 Godot keeps every loaded resource in a cache as long as something references it. `ResourceLoader.get_cached_paths()` returns the paths of all cached resources, for tools, debug overlays, preload checks and memory diagnostics. Three filter methods work in C++ and copy only the matching paths, which is cheaper than filtering in a script (especially in C#, where every path is converted to a `string`).
 
+Full API: [ResourceLoader](Class-ResourceLoader).
+
 <!-- toc -->
 **Contents**
 
-1\. [Quick start](#quick-start)<br>
-2\. [Reference](#reference)<br>
+1\. [List the cached resources](#list-the-cached-resources)<br>
+2\. [Filter the list](#filter-the-list)<br>
 3\. [Platforms](#platforms)<br>
 4\. [Limitations](#limitations)
 <!-- /toc -->
 
-## Quick start
+## List the cached resources
 
 **GDScript**
 ```gdscript
@@ -45,15 +47,7 @@ PackedStringArray scenes = loader->get_cached_paths_with_extension("tscn");
 PackedStringArray level = loader->get_cached_paths_in_directory("res://levels/");
 ```
 
-## Reference
-
-| Method | Returns |
-|---|---|
-| `get_cached_paths()` | All cached paths, in no particular order (a snapshot). |
-| `get_cached_paths_for_type(type, exact_type = false)` | Resources whose class is `type` or inherits it; a native class (also GDExtension) or a global script class. |
-| `get_cached_paths_with_extension(extension)` | Case-insensitive; a leading dot is optional. An empty extension returns paths without an extension. |
-| `get_cached_paths_in_directory(directory, recursive = true)` | Resources below `directory` (a trailing slash is added; case-sensitive prefix match; works with any path prefix). |
-| `get_cached_ref(path)` | The resource for a path, or `null` if it was freed. |
+## Filter the list
 
 - `exact_type = true`: only the most derived named class matches (the first global class name on the script chain, otherwise the native class). `class_name Widget extends Resource` matches `Widget` exactly, but not `Resource`.
 - An unknown class name returns an empty array without an error.
@@ -82,10 +76,9 @@ for (const String &path : loader->get_cached_paths_in_directory("res://levels/fo
 
 ## Platforms
 
-| Platform | Works | Notes |
-|---|---|---|
-| Windows, Linux, macOS, Android, iOS | ✔ | |
-| Web | ✔ | Works in the single-threaded export; no file access is involved. |
+Works on Windows, Linux, macOS, Android, iOS.
+
+- **Web**: Works in the single-threaded export; no file access is involved.
 
 ## Limitations
 
@@ -101,5 +94,6 @@ for (const String &path : loader->get_cached_paths_in_directory("res://levels/fo
 - Resources without a path and resources loaded with `CACHE_MODE_IGNORE` are not in the cache.
 - No combined filters in one call, no sorting, paths only.
 
-Classes: [ResourceLoader](Class-ResourceLoader). Path prefixes: [Path-Prefixes](Path-Prefixes).
-Issue: #1, #37
+See also: [Path-Prefixes](Path-Prefixes).
+
+Issues: #1, #37

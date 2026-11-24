@@ -2,23 +2,20 @@
 
 `OS.get_static_memory_usage()` counts only the engine's own allocations and returns `0` in release exports, and `OS.get_memory_info()` describes the system. Two `OS` methods ask the operating system directly about the running process, in every build and on every platform.
 
-| Method | Returns |
-|---|---|
-| `get_process_memory_usage()` | one number in bytes, the best one per platform; cheap, no allocation; `0` if unknown |
-| `get_process_memory_info()` | `Dictionary` with `resident`, `private`, `peak` and `heap` in bytes (`-1` if unknown) |
-
 `get_process_memory_usage()` is the value the platform's own tools show: Task Manager on Windows, `top`/RSS on Linux and Android, the Xcode memory gauge on macOS and iOS.
+
+Full API: [OS](Class-OS).
 
 <!-- toc -->
 **Contents**
 
-1\. [Quick start](#quick-start)<br>
-2\. [Reference](#reference)<br>
+1\. [Show the memory of the game](#show-the-memory-of-the-game)<br>
+2\. [Which value to use](#which-value-to-use)<br>
 3\. [Platforms](#platforms)<br>
 4\. [Limitations](#limitations)
 <!-- /toc -->
 
-## Quick start
+## Show the memory of the game
 
 **GDScript**
 ```gdscript
@@ -80,14 +77,7 @@ Performance.AddCustomMonitor("game/process_memory_mib", Callable.From(() => OS.G
 Performance::get_singleton()->add_custom_monitor("game/process_memory_mib", callable_mp(this, &MyGame::get_process_memory_mib));
 ```
 
-## Reference
-
-| Key | Windows | Linux, Android | macOS, iOS, visionOS | Web |
-|---|---|---|---|---|
-| `resident` | working set | resident set | resident size | WebAssembly memory |
-| `private` | private commit charge | resident memory that is not shared or file-backed | physical footprint | -1 |
-| `peak` | peak working set | highest resident set | highest resident size | = `resident` |
-| `heap` | -1 | used `malloc` memory (glibc, Android) | used `malloc` memory | used `malloc` memory |
+## Which value to use
 
 Which value to use:
 
@@ -97,14 +87,12 @@ Which value to use:
 
 ## Platforms
 
-| Platform | Works | Notes |
-|---|---|---|
-| Windows | ✔ | `GetProcessMemoryInfo()`. `heap` is `-1`. |
-| Linux | ✔ | `/proc/self/statm` and `getrusage()`. `heap` needs glibc (`-1` with musl). BSD: only `peak`, unless `/proc` is mounted. |
-| macOS | ✔ | `task_info(TASK_VM_INFO)`, `malloc_zone_statistics()`. |
-| Android | ✔ | Like Linux; `heap` from bionic's `mallinfo()`. |
-| iOS | ✔ | Like macOS, allowed in the app sandbox. visionOS too. |
-| Web | ✔ | `resident` and usage are the WebAssembly memory size, `heap` the used `malloc` memory, `private` is `-1`. Works single-threaded. WebAssembly memory only grows: `resident` stays high after a free, `heap` goes down. |
+- **Windows**: `GetProcessMemoryInfo()`. `heap` is `-1`.
+- **Linux**: `/proc/self/statm` and `getrusage()`. `heap` needs glibc (`-1` with musl). BSD: only `peak`, unless `/proc` is mounted.
+- **macOS**: `task_info(TASK_VM_INFO)`, `malloc_zone_statistics()`.
+- **Android**: Like Linux; `heap` from bionic's `mallinfo()`.
+- **iOS**: Like macOS, allowed in the app sandbox. visionOS too.
+- **Web**: `resident` and usage are the WebAssembly memory size, `heap` the used `malloc` memory, `private` is `-1`. Works single-threaded. WebAssembly memory only grows: `resident` stays high after a free, `heap` goes down.
 
 ## Limitations
 
@@ -112,5 +100,4 @@ Which value to use:
 - `get_process_memory_usage()` takes a few microseconds and never allocates; `get_process_memory_info()` is slower (heap statistics), do not call it every frame.
 - All values are bytes.
 
-Classes: [OS](Class-OS).
 Issue: #77

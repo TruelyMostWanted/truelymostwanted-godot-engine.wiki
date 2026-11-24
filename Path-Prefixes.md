@@ -6,22 +6,23 @@ Godot knows four path prefixes: `res://`, `user://`, `uid://` and `pipe://`. `Pa
 - **Default prefixes** `appdata://`, `config://`, `cache://`, `temp://` map to the OS folders; they can be replaced, removed or turned off.
 - **Your own prefixes** are one line, for all platforms or per platform.
 
+Full API: [PathPrefixServer](Class-PathPrefixServer), [PathPrefix](Class-PathPrefix), [PathInfo](Class-PathInfo).
+
 <!-- toc -->
 **Contents**
 
-1\. [Quick start](#quick-start)<br>
-2\. [Reference](#reference)<br>
-3\. [Prefix with logic](#prefix-with-logic)<br>
-4\. [Prefix per platform](#prefix-per-platform)<br>
-5\. [Default prefixes](#default-prefixes)<br>
-6\. [Resolving and localizing](#resolving-and-localizing)<br>
-7\. [Untrusted paths](#untrusted-paths)<br>
-8\. [Prefixes into res:// and user://](#prefixes-into-res-and-user)<br>
-9\. [Platforms](#platforms)<br>
-10\. [Limitations](#limitations)
+1\. [Add a prefix for a folder](#add-a-prefix-for-a-folder)<br>
+2\. [Add a prefix with your own logic](#add-a-prefix-with-your-own-logic)<br>
+3\. [Use a different folder per platform](#use-a-different-folder-per-platform)<br>
+4\. [Use the built-in prefixes](#use-the-built-in-prefixes)<br>
+5\. [Turn a prefixed path into an OS path and back](#turn-a-prefixed-path-into-an-os-path-and-back)<br>
+6\. [Check paths from mods or players](#check-paths-from-mods-or-players)<br>
+7\. [Point a prefix into res:// or user://](#point-a-prefix-into-res-or-user)<br>
+8\. [Platforms](#platforms)<br>
+9\. [Limitations](#limitations)
 <!-- /toc -->
 
-## Quick start
+## Add a prefix for a folder
 
 **GDScript**
 ```gdscript
@@ -61,21 +62,7 @@ Ref<DirAccess> mods = DirAccess::open("mods://");
 
 Prefix names consist of lowercase letters, digits and `_`, followed by `://`. `http`, `https`, `file`, `ws`, `wss`, `ftp` and `data` are reserved.
 
-## Reference
-
-| Method | Purpose |
-|---|---|
-| `register_prefix_folder(prefix, folder, platforms = [])` | Prefix for a folder (may itself use a prefix). |
-| `register_prefix_callable(prefix, globalize, ..., localize)` | Prefix by `Callable`. |
-| `register_prefix(prefix, path_prefix, platforms = [])` | Prefix by a `PathPrefix` object. |
-| `unregister_prefix(prefix)`, `is_prefix_available(prefix)` | Remove or check a prefix. |
-| `globalize(path)` / `localize(path)` | Prefixed path <-> OS path. |
-| `resolve(path)` | `PathInfo` with every form of a path (`local_path`, `relative_path`, `global_path`, `prefix`). |
-| `resolve_engine_path(path)` | Follows a prefix chain to `res://`, `user://` or `uid://` (used by `FileAccess`, `DirAccess`, `ResourceLoader`). |
-| `resolve_safe(path, access, allowed_roots)` | `resolve()` for untrusted paths. |
-| `create_os_path_prefix()`, `create_system_dir_prefix()`, `create_folder_prefix()` | Ready-made logic. |
-
-## Prefix with logic
+## Add a prefix with your own logic
 
 `_globalize()` receives the canonical prefixed path (`mods://a/b.txt`) and returns the real path; it may return a path with another prefix, which is resolved too. `_localize()` is optional and maps a real path back. The logic is called from any thread: it must be thread-safe and must not touch the scene tree. The server holds no lock while it calls it.
 
@@ -123,7 +110,7 @@ public:
 PathPrefixServer::get_singleton()->register_prefix("levels://", memnew(LevelsPrefix));
 ```
 
-## Prefix per platform
+## Use a different folder per platform
 
 `platforms` are feature tags (`OS.has_feature()`); empty means all. A registration for matching named platforms wins over one for all. Without a match the prefix exists but is not available.
 
@@ -146,7 +133,7 @@ server->register_prefix_folder("saves://", "user://saves");
 server->register_prefix_folder("saves://", "exec://saves", PackedStringArray({ "windows", "linux" }));
 ```
 
-## Default prefixes
+## Use the built-in prefixes
 
 With the project setting `filesystem/path_prefixes/defaults` (on by default, restart required), `appdata://`, `config://`, `cache://` and `temp://` map to `OS.get_data_dir()`, `get_config_dir()`, `get_cache_dir()` and `get_temp_dir()`. On the Web only `temp://` is registered.
 
@@ -165,7 +152,7 @@ PathPrefixServer.RegisterPrefix("pictures://", PathPrefixServer.CreateSystemDirP
 PathPrefixServer::get_singleton()->register_prefix("pictures://", PathPrefixServer::get_singleton()->create_system_dir_prefix(OS::SYSTEM_DIR_PICTURES));
 ```
 
-## Resolving and localizing
+## Turn a prefixed path into an OS path and back
 
 `resolve()` accepts a prefixed path, an OS path below a known prefix, or a path relative to `res://`. It normalizes separators, the case of the prefix and `.`/`..`. An unknown prefix gives an invalid `PathInfo`.
 
@@ -209,7 +196,7 @@ UtilityFunctions::print(info2->get_prefix(), " ", info2->get_relative_path());
 
 `localize()` checks every registered prefix that is a folder (`register_prefix_folder()`, default prefixes, `exec://`, callables and `PathPrefix` subclasses with a localize function). The deepest folder wins; on a tie the earlier registration wins; no match gives an empty result. A callable prefix needs a `localize` callable (fourth argument of `register_prefix_callable()`); a subclass implements `_localize()`.
 
-## Untrusted paths
+## Check paths from mods or players
 
 `resolve_safe()` rejects `..` segments, paths without a prefix (including absolute OS paths), unknown or unavailable prefixes and paths outside `allowed_roots` with `ERR_FILE_BAD_PATH`, and read-only paths for writing with `ERR_FILE_NO_PERMISSION`.
 
@@ -242,7 +229,7 @@ if (!info->is_valid()) {
 }
 ```
 
-## Prefixes into res:// and user://
+## Point a prefix into res:// or user://
 
 A prefix whose folder is inside `res://` or `user://` is passed on as that engine path, so in an exported project its files are read from the PCK (or the APK on Android), not looked up on the disk. `FileAccess.open()`, `file_exists()`, `DirAccess.open()`, `dir_exists_absolute()`, `make_dir_absolute()`, `make_dir_recursive_absolute()` and `remove_absolute()` do this through `resolve_engine_path()`; `ResourceLoader` does it for prefixes into `res://`. Chains are followed (`levels://` -> `streaming://levels` -> `res://streaming_assets/levels`), also through logic or callables that return a `res://` path.
 
@@ -297,5 +284,4 @@ Ref<Resource> level = ResourceLoader::get_singleton()->load("streaming://levels/
 - Logic and callables of prefixes must not load resources: `ResourceLoader` may call them while it holds its internal lock.
 - Saved resources (`.tres`, `.tscn`) store paths with their prefix and load only where the same prefix is registered.
 
-Classes: [PathPrefixServer](Class-PathPrefixServer), [PathPrefix](Class-PathPrefix), [PathInfo](Class-PathInfo).
-Issue: #3, #87
+Issues: #3, #87
