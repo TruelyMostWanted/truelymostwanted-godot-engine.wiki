@@ -69,6 +69,7 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 | Key bindings: rebind keys, mouse and joypad inputs, conflicts | [Key Bindings](Key-Bindings) | [`KeyBindingSettingsServer`](Class-KeyBindingSettingsServer), [`KeyBindingList`](Class-KeyBindingList), [`KeyBinding`](Class-KeyBinding) | done |
 | Video window settings: mode, size, screen, V-Sync, content scale, HDR | [Video Window Settings](Video-Window-Settings) | [`VideoWindowSettingsServer`](Class-VideoWindowSettingsServer), [`VideoWindowSettings`](Class-VideoWindowSettings) | done |
 | Video quality settings: 3D scaling, anti-aliasing, LOD, VRS, occlusion culling | [Video Quality Settings](Video-Quality-Settings) | [`VideoQualitySettingsServer`](Class-VideoQualitySettingsServer), [`VideoQualitySettings`](Class-VideoQualitySettings) | done |
+| Video texture settings: anisotropy, mipmap bias, pixel-art filter, texture streaming budget | [Video Texture Settings](Video-Texture-Settings) | [`VideoTextureSettingsServer`](Class-VideoTextureSettingsServer), [`VideoTextureSettings`](Class-VideoTextureSettings), [`VideoTextureStreamingSettingsServer`](Class-VideoTextureStreamingSettingsServer), [`VideoTextureStreamingSettings`](Class-VideoTextureStreamingSettings) | done |
 | Engine settings: frame rate limit, time scale, physics rate, audio speed, low-processor mode | [Engine Settings](Engine-Settings) | [`EngineSettingsServer`](Class-EngineSettingsServer), [`EngineSettings`](Class-EngineSettings) | done |
 | Further settings domains | – | – | planned |
 

@@ -34,6 +34,7 @@
 - [Input Settings](Input-Settings)
 - [Key Bindings](Key-Bindings)
 - [Video Quality Settings](Video-Quality-Settings)
+- [Video Texture Settings](Video-Texture-Settings)
 - [Video Window Settings](Video-Window-Settings)
 - [Engine Settings](Engine-Settings)
 
@@ -120,6 +121,10 @@
 - [TTSServer](Class-TTSServer)
 - [VideoQualitySettings](Class-VideoQualitySettings)
 - [VideoQualitySettingsServer](Class-VideoQualitySettingsServer)
+- [VideoTextureSettings](Class-VideoTextureSettings)
+- [VideoTextureSettingsServer](Class-VideoTextureSettingsServer)
+- [VideoTextureStreamingSettings](Class-VideoTextureStreamingSettings)
+- [VideoTextureStreamingSettingsServer](Class-VideoTextureStreamingSettingsServer)
 - [VideoWindowSettings](Class-VideoWindowSettings)
 - [VideoWindowSettingsServer](Class-VideoWindowSettingsServer)
 - [XML](Class-XML)
