@@ -1,248 +1,269 @@
-# XR settings
+# XR Settings
 
-On a headset, render scale, refresh rate and foveation decide between a sharp image and a smooth one, and players differ in what they prefer. `XRSettingsServer` is a ready-made [settings server](Settings-Servers) for OpenXR: foveation, render scale, refresh rate, variable rate shading, CPU and GPU performance levels, hand motion ranges and a hand tracking switch. It stores the player's choice, pushes it to the `OpenXRInterface` and tells you what the runtime can't do.
+The player's foveation, render scale, refresh rate, performance levels and hand options for a headset, stored in `user://` and pushed to the OpenXR interface by the `XRSettingsServer` ([settings server](Settings-Servers)).
 
 <!-- toc -->
 **Contents**
 
-1\. [How it works](#how-it-works)<br>
-2\. [Build an XR options menu](#build-an-xr-options-menu)<br>
-3\. [Hide what the runtime can't do](#hide-what-the-runtime-cant-do)<br>
-4\. [Offer the refresh rates of the headset](#offer-the-refresh-rates-of-the-headset)<br>
-5\. [Ask for more performance](#ask-for-more-performance)<br>
-6\. [Respect the hand tracking choice](#respect-the-hand-tracking-choice)<br>
-7\. [Ship other defaults](#ship-other-defaults)<br>
-8\. [The stored file](#the-stored-file)<br>
-9\. [Platforms](#platforms)<br>
-10\. [Limitations](#limitations)
+1\. [OpenXR](#openxr)<br>
+2\. [Project settings](#project-settings)<br>
+3\. [The settings resource](#the-settings-resource)<br>
+4\. [The file](#the-file)<br>
+5\. [Using the API](#using-the-api)<br>
+6\. [A foveation option](#a-foveation-option)<br>
+7\. [Further](#further)
 <!-- /toc -->
 
-## How it works
+## OpenXR
 
-`XRSettingsServer` (domain `xr`) is an engine singleton that exists when the engine is built with the OpenXR module. Values go to the OpenXR interface of `XRServer`:
+Set up OpenXR as usual under **Project Settings > XR > OpenXR** (with **Advanced Settings** on). **Foveation Level**, **Foveation Dynamic** and **Foveation with Subsampled Images** are what a new player gets; the other defaults are those of the runtime.
 
-- **No headset yet:** values are stored and saved as usual and wait (`get_deferred_setting_names()`). They are pushed when the OpenXR interface is added and again each time its session begins.
-- **Runtime can't do it:** values such as foveation on SteamVR are stored but not pushed (`get_unsupported_setting_names()`).
-- **During a session:** everything takes effect at once, except `foveation_with_subsampled_images`, which waits for the next session.
-- `hand_tracking_enabled` is a **game-side** value: hide your hand models when it is off.
+![Project Settings, XR > OpenXR: Enabled, Foveation Level Off](images/XR-Settings/ps-xr-openxr.png)
 
-Full API: [XRSettingsServer](Class-XRSettingsServer), [XRSettings](Class-XRSettings).
+The server talks to the OpenXR interface of `XRServer`. Without a headset, values are stored and saved as usual and pushed when the interface is added and each time its session begins. The server exists in builds with the OpenXR module (Windows, Linux, macOS, Android), not on iOS and the Web.
 
-## Build an XR options menu
+## Project settings
 
-Get the server through `Engine` so the same script also runs in builds without OpenXR (Web).
+Under **Settings > General**, set the folder for all settings files (`user://settings`) and the default format (INI).
 
-**GDScript**
-```gdscript
-var xr_settings: Object
+![Project Settings, Settings > General](images/Audio-Bus-Settings/ps-settings-general.png)
 
-func _ready() -> void:
-	if not Engine.has_singleton(&"XRSettingsServer"):
-		hide() # No OpenXR in this build.
-		return
-	xr_settings = Engine.get_singleton(&"XRSettingsServer")
-	$RenderScale.value = xr_settings.get_render_target_size_multiplier()
-	$Foveation.selected = xr_settings.get_foveation_level()
+Under **Settings > XR**, **File Name** and **Override Format** give the XR settings their own file name or format.
 
-func _on_render_scale_value_changed(value: float) -> void:
-	xr_settings.set_render_target_size_multiplier(value) # 0.1 to 3.
+![Project Settings, Settings > XR](images/XR-Settings/ps-settings-xr.png)
 
-func _on_foveation_item_selected(index: int) -> void:
-	xr_settings.set_foveation_level(index) # XRSettings.FOVEATION_LEVEL_OFF ... HIGH.
-```
+## The settings resource
 
-**C#**
-```csharp
-public override void _Ready()
-{
-    if (!Engine.HasSingleton("XRSettingsServer"))
-    {
-        Hide();
-        return;
-    }
-    GetNode<Slider>("RenderScale").Value = XRSettingsServer.GetRenderTargetSizeMultiplier();
-    GetNode<OptionButton>("Foveation").Selected = (int)XRSettingsServer.GetFoveationLevel();
-}
+An `XRSettings` holds the player's values. At runtime the server keeps one for you and saves it to `user://`. Values the runtime can't do, such as foveation on many desktop runtimes, stay stored and are listed by `get_unsupported_setting_names()` once the session runs. **Hand Tracking Enabled** is only stored: show or hide your hand models with it.
 
-private void OnRenderScaleValueChanged(double value) =>
-    XRSettingsServer.SetRenderTargetSizeMultiplier((float)value);
+![Inspector of an XRSettings: Foveation Level Medium, Render Target Size Multiplier 1.2](images/XR-Settings/insp-xr-settings.png)
 
-private void OnFoveationItemSelected(long index) =>
-    XRSettingsServer.SetFoveationLevel((XRSettings.FoveationLevel)index);
-```
+## The file
 
-**C++ (GDExtension)**
-```cpp
-#include <godot_cpp/classes/xr_settings.hpp>
-#include <godot_cpp/classes/xr_settings_server.hpp>
-
-XRSettingsServer *xr_settings = XRSettingsServer::get_singleton();
-xr_settings->set_render_target_size_multiplier(1.2);
-xr_settings->set_foveation_level(XRSettings::FOVEATION_LEVEL_MEDIUM);
-```
-
-## Hide what the runtime can't do
-
-Once the headset is running, ask which values the runtime ignores and hide their controls. Before that the list is empty.
-
-**GDScript**
-```gdscript
-func _on_session_begun() -> void: # OpenXRInterface.session_begun
-	for setting_name in xr_settings.get_unsupported_setting_names():
-		get_node(String(setting_name).to_pascal_case()).hide() # "foveation_level" -> $FoveationLevel
-```
-
-**C#**
-```csharp
-private void OnSessionBegun()
-{
-    foreach (string settingName in XRSettingsServer.GetUnsupportedSettingNames())
-    {
-        GetNode<Control>(settingName.ToPascalCase()).Hide();
-    }
-}
-```
-
-**C++ (GDExtension)**
-```cpp
-PackedStringArray unsupported = XRSettingsServer::get_singleton()->get_unsupported_setting_names();
-for (const String &setting_name : unsupported) {
-	Object::cast_to<Control>(get_node_or_null(NodePath(setting_name.to_pascal_case())))->hide();
-}
-```
-
-## Offer the refresh rates of the headset
-
-`get_available_display_refresh_rates()` lists the rates of the runtime (Quest, Pico). `0` means "runtime default". Another value goes to the nearest rate the headset has; the player's choice stays stored.
-
-**GDScript**
-```gdscript
-func _fill_refresh_rates() -> void:
-	$RefreshRate.clear()
-	$RefreshRate.add_item("Default", 0)
-	for rate in xr_settings.get_available_display_refresh_rates():
-		$RefreshRate.add_item("%d Hz" % rate, int(rate))
-
-func _on_refresh_rate_item_selected(index: int) -> void:
-	xr_settings.set_display_refresh_rate($RefreshRate.get_item_id(index))
-```
-
-**C#**
-```csharp
-private void FillRefreshRates()
-{
-    var list = GetNode<OptionButton>("RefreshRate");
-    list.Clear();
-    list.AddItem("Default", 0);
-    foreach (double rate in XRSettingsServer.GetAvailableDisplayRefreshRates())
-    {
-        list.AddItem($"{rate:0} Hz", (int)rate);
-    }
-}
-
-private void OnRefreshRateItemSelected(long index) =>
-    XRSettingsServer.SetDisplayRefreshRate(GetNode<OptionButton>("RefreshRate").GetItemId((int)index));
-```
-
-**C++ (GDExtension)**
-```cpp
-PackedFloat64Array rates = XRSettingsServer::get_singleton()->get_available_display_refresh_rates();
-XRSettingsServer::get_singleton()->set_display_refresh_rate(rates.is_empty() ? 0.0 : rates[rates.size() - 1]);
-```
-
-## Ask for more performance
-
-The CPU and GPU levels are hints to the runtime (`XR_EXT_performance_settings`). `PERFORMANCE_LEVEL_RUNTIME_DEFAULT` leaves the runtime alone.
-
-**GDScript**
-```gdscript
-xr_settings.set_gpu_level(XRSettings.PERFORMANCE_LEVEL_SUSTAINED_HIGH)
-xr_settings.set_cpu_level(XRSettings.PERFORMANCE_LEVEL_POWER_SAVINGS)
-```
-
-**C#**
-```csharp
-XRSettingsServer.SetGpuLevel(XRSettings.PerformanceLevel.SustainedHigh);
-XRSettingsServer.SetCpuLevel(XRSettings.PerformanceLevel.PowerSavings);
-```
-
-**C++ (GDExtension)**
-```cpp
-XRSettingsServer::get_singleton()->set_gpu_level(XRSettings::PERFORMANCE_LEVEL_SUSTAINED_HIGH);
-```
-
-## Respect the hand tracking choice
-
-The OpenXR hand tracking extension is switched by the project setting `xr/openxr/extensions/hand_tracking` at startup. The player's choice is for your game: show or hide the hands.
-
-**GDScript**
-```gdscript
-func _ready() -> void:
-	var xr_settings := Engine.get_singleton(&"XRSettingsServer")
-	$LeftHand.visible = xr_settings.is_hand_tracking_enabled()
-	xr_settings.hand_tracking_enabled_changed.connect(func(enabled: bool) -> void:
-		$LeftHand.visible = enabled
-		$RightHand.visible = enabled)
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    GetNode<Node3D>("LeftHand").Visible = XRSettingsServer.IsHandTrackingEnabled();
-    XRSettingsServer.Singleton.HandTrackingEnabledChanged += enabled =>
-    {
-        GetNode<Node3D>("LeftHand").Visible = enabled;
-        GetNode<Node3D>("RightHand").Visible = enabled;
-    };
-}
-```
-
-**C++ (GDExtension)**
-```cpp
-XRSettingsServer::get_singleton()->connect("hand_tracking_enabled_changed",
-		callable_mp(this, &Hands::on_hand_tracking_enabled_changed));
-```
-
-Every value has such a signal (`foveation_level_changed`, `render_target_size_multiplier_changed`, ...). It fires when the value was applied, also while it waits for the headset.
-
-## Ship other defaults
-
-The defaults are the values of a new `XRSettings` (render scale 1.0, foveation off, runtime refresh rate). To ship others, for example medium foveation on a standalone headset, create an `XRSettings` resource in the Inspector, save it as `.tres` and add the project setting `settings/defaults/xr` with its path ([Settings Servers](Settings-Servers)).
-
-![Inspector of an XRSettings resource](images/XR-Settings/insp-xr-settings.png)
-
-## The stored file
-
-After `set_render_target_size_multiplier(1.2)`, `set_foveation_level(XRSettings.FOVEATION_LEVEL_MEDIUM)` and `save()`, `user://settings/xr.ini` contains:
+After the [API example](#using-the-api) below, `user://settings/xr.ini` holds the values that differ from the defaults.
 
 ```ini
 [root]
 $type=XRSettings
 $format_version=1
 foveation_level=Medium
-render_target_size_multiplier=1.2000000476837158
+render_target_size_multiplier=1.5
 metadata/settings_version=1
 ```
 
-Without a headset, `get_deferred_setting_names()` then returns `["foveation_level"]`: the value waits for an OpenXR session.
+## Using the API
 
-## Platforms
+Each change reaches the interface at once (or waits for it) and is saved at the end of the frame; with `apply_mode = APPLY_MODE_MANUAL`, changes wait for `apply()`. In C#, the enum is `XRSettings.FoveationLevelEnum`.
 
-| Platform | Works |
-|---|---|
-| Windows, Linux | yes (SteamVR, Meta Quest Link, Monado). Foveation and refresh rate mostly unsupported on desktop runtimes. |
-| Android | yes (Meta Quest, Pico, other OpenXR headsets): all values. |
-| macOS | the server exists, no OpenXR runtime: values are stored and wait. |
-| iOS, Web | no OpenXR module: `Engine.has_singleton("XRSettingsServer")` is `false`. WebXR is not covered. |
+In C#, `Apply()`, `Save()` and `Load()` of the base class go through `Singleton`. The C++ examples are not compiled here; they use `call()`, because godot-cpp only has classes for this engine's own types if you regenerate `extension_api.json` with it.
 
-The server costs nothing per frame; it only works when a value changes or a session begins.
+**GDScript**
+```gdscript
+extends Node
 
-## Limitations
+func _ready() -> void:
+	var xr := XRSettingsServer
 
-- Only the OpenXR interface; WebXR and other interfaces are not driven.
-- Hand tracking can't be switched on or off at runtime (OpenXR extensions are fixed at startup).
-- The runtime does not report whether it supports the CPU and GPU levels; runtimes without the extension ignore them.
-- `display_refresh_rate` reads back the player's choice, not the rate the runtime actually uses (see `OpenXRInterface.display_refresh_rate`).
+	# Set: pushed to the OpenXR interface at once (APPLY_MODE_IMMEDIATE, the default),
+	# or stored until the interface starts if there is no headset yet.
+	xr.set_foveation_level(XRSettings.FOVEATION_LEVEL_MEDIUM)
+	xr.set_render_target_size_multiplier(1.5)
+
+	# Get: the pending values.
+	print(xr.get_foveation_level())  # 2 (FOVEATION_LEVEL_MEDIUM)
+	print(xr.get_render_target_size_multiplier())  # 1.5
+	# Without a headset, these values wait for the OpenXR interface.
+	print(xr.get_deferred_setting_names())
+
+	# In APPLY_MODE_MANUAL, changes wait for apply().
+	xr.apply()
+	# Autosave writes the file at the end of the frame; save() writes it now.
+	xr.save()
+	# load() reads the file into the pending values; apply() pushes them to the interface.
+	xr.load()
+	xr.apply()
+```
+**C#**
+```csharp
+using Godot;
+
+public partial class XROptions : Node
+{
+    public override void _Ready()
+    {
+        // Set: pushed to the OpenXR interface at once (APPLY_MODE_IMMEDIATE, the default),
+        // or stored until the interface starts if there is no headset yet.
+        XRSettingsServer.SetFoveationLevel(XRSettings.FoveationLevelEnum.Medium);
+        XRSettingsServer.SetRenderTargetSizeMultiplier(1.5f);
+
+        // Get: the pending values.
+        GD.Print(XRSettingsServer.GetFoveationLevel()); // Medium
+        GD.Print(XRSettingsServer.GetRenderTargetSizeMultiplier()); // 1.5
+        // Without a headset, these values wait for the OpenXR interface.
+        GD.Print(XRSettingsServer.GetDeferredSettingNames());
+
+        // Methods of the base class SettingsServer go through Singleton.
+        // In APPLY_MODE_MANUAL, changes wait for Apply().
+        XRSettingsServer.Singleton.Apply();
+        // Autosave writes the file at the end of the frame; Save() writes it now.
+        XRSettingsServer.Singleton.Save();
+        // Load() reads the file into the pending values; Apply() pushes them to the interface.
+        XRSettingsServer.Singleton.Load();
+        XRSettingsServer.Singleton.Apply();
+    }
+}
+```
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/engine.hpp>
+#include <godot_cpp/classes/node.hpp>
+#include <godot_cpp/variant/utility_functions.hpp>
+
+using namespace godot;
+
+class XROptions : public Node {
+	GDCLASS(XROptions, Node)
+
+protected:
+	static void _bind_methods() {}
+
+public:
+	void _ready() override {
+		Object *xr = Engine::get_singleton()->get_singleton("XRSettingsServer");
+
+		// Set: pushed to the OpenXR interface at once (APPLY_MODE_IMMEDIATE, the default),
+		// or stored until the interface starts if there is no headset yet.
+		xr->call("set_foveation_level", 2); // XRSettings::FOVEATION_LEVEL_MEDIUM
+		xr->call("set_render_target_size_multiplier", 1.5);
+
+		// Get: the pending values.
+		int level = xr->call("get_foveation_level");
+		double scale = xr->call("get_render_target_size_multiplier");
+		UtilityFunctions::print(level, " ", scale); // 2 1.5
+		// Without a headset, these values wait for the OpenXR interface.
+		UtilityFunctions::print(xr->call("get_deferred_setting_names"));
+
+		// In APPLY_MODE_MANUAL, changes wait for apply().
+		xr->call("apply");
+		// Autosave writes the file at the end of the frame; save() writes it now.
+		xr->call("save");
+		// load() reads the file into the pending values; apply() pushes them to the interface.
+		xr->call("load");
+		xr->call("apply");
+	}
+};
+```
+Output without a headset:
+
+```text
+2
+1.5
+["foveation_level"]
+```
+
+## A foveation option
+
+The button sets the level when the player picks one and follows `foveation_level_changed`, so it stays right after a reset or a loaded file. It works without a headset: the level is stored and applied when the OpenXR interface starts.
+
+1. Add an `OptionButton` to your options menu.
+2. Attach the script below.
+
+**GDScript**
+```gdscript
+class_name FoveationOption
+extends OptionButton
+
+func _ready() -> void:
+	add_item("Off", XRSettings.FOVEATION_LEVEL_OFF)  # the id is the level
+	add_item("Low", XRSettings.FOVEATION_LEVEL_LOW)
+	add_item("Medium", XRSettings.FOVEATION_LEVEL_MEDIUM)
+	add_item("High", XRSettings.FOVEATION_LEVEL_HIGH)
+	select(get_item_index(XRSettingsServer.get_foveation_level()))
+	item_selected.connect(_on_item_selected)
+	XRSettingsServer.foveation_level_changed.connect(_on_foveation_level_changed)
+
+func _on_item_selected(index: int) -> void:
+	XRSettingsServer.set_foveation_level(get_item_id(index) as XRSettings.FoveationLevel)
+
+func _on_foveation_level_changed(level: XRSettings.FoveationLevel) -> void:
+	# A reset, a loaded file or another menu changed the level.
+	select(get_item_index(level))  # select() emits no item_selected
+```
+**C#**
+```csharp
+using Godot;
+
+[GlobalClass]
+public partial class FoveationOption : OptionButton
+{
+    public override void _Ready()
+    {
+        AddItem("Off", (int)XRSettings.FoveationLevelEnum.Off); // the id is the level
+        AddItem("Low", (int)XRSettings.FoveationLevelEnum.Low);
+        AddItem("Medium", (int)XRSettings.FoveationLevelEnum.Medium);
+        AddItem("High", (int)XRSettings.FoveationLevelEnum.High);
+        Select(GetItemIndex((int)XRSettingsServer.GetFoveationLevel()));
+        ItemSelected += OnItemSelected;
+        XRSettingsServer.Singleton.FoveationLevelChanged += OnFoveationLevelChanged;
+    }
+
+    private void OnItemSelected(long index)
+    {
+        XRSettingsServer.SetFoveationLevel((XRSettings.FoveationLevelEnum)GetItemId((int)index));
+    }
+
+    private void OnFoveationLevelChanged(XRSettings.FoveationLevelEnum level)
+    {
+        // A reset, a loaded file or another menu changed the level.
+        Select(GetItemIndex((int)level)); // Select() emits no ItemSelected
+    }
+}
+```
+**C++ (GDExtension)**
+
+Register it with `GDREGISTER_RUNTIME_CLASS(FoveationOption);`, so that it runs in the game and not in the editor.
+
+```cpp
+#include <godot_cpp/classes/engine.hpp>
+#include <godot_cpp/classes/option_button.hpp>
+#include <godot_cpp/variant/callable_method_pointer.hpp>
+
+using namespace godot;
+
+class FoveationOption : public OptionButton {
+	GDCLASS(FoveationOption, OptionButton)
+
+	Object *xr = nullptr;
+
+protected:
+	static void _bind_methods() {}
+
+public:
+	void _ready() override {
+		xr = Engine::get_singleton()->get_singleton("XRSettingsServer");
+		add_item("Off", 0); // the id is the level (XRSettings::FoveationLevel)
+		add_item("Low", 1);
+		add_item("Medium", 2);
+		add_item("High", 3);
+		select(get_item_index(xr->call("get_foveation_level")));
+		connect("item_selected", callable_mp(this, &FoveationOption::on_item_selected));
+		xr->connect("foveation_level_changed", callable_mp(this, &FoveationOption::on_foveation_level_changed));
+	}
+
+	void on_item_selected(int p_index) {
+		xr->call("set_foveation_level", get_item_id(p_index));
+	}
+
+	void on_foveation_level_changed(int p_level) {
+		// A reset, a loaded file or another menu changed the level.
+		select(get_item_index(p_level)); // select() emits no item_selected
+	}
+};
+```
+
+## Further
+
+- [Settings Servers](Settings-Servers): [Apply and Cancel buttons](Settings-Servers#add-apply-and-cancel-buttons), [confirming a change](Settings-Servers#ask-the-player-to-keep-a-risky-change), [other file formats](Settings-Servers#choose-where-and-in-which-format-settings-are-stored), [failed loads](Settings-Servers#react-when-a-file-cant-be-loaded-or-saved).
+- Class reference: [XRSettingsServer](Class-XRSettingsServer), [XRSettings](Class-XRSettings), [SettingsServer](Class-SettingsServer).
 
 Issue: #30
