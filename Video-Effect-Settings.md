@@ -46,7 +46,7 @@ $type=VideoEffectSettings
 $format_version=1
 ssao_quality=High
 allow_volumetric_fog=false
-brightness=1.2000000476837158
+brightness=1.2
 metadata/settings_version=1
 ```
 

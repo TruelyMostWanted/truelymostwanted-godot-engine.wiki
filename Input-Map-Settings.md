@@ -47,15 +47,15 @@ $format_version=1
 metadata/settings_version=2
 [root/actions/0]
 action=jump
-deadzone=0.20000000298023224
+deadzone=0.2
 bindings=PhysicalKey:W; JoypadButton:B
 [root/actions/1]
 action=fire
-deadzone=0.20000000298023224
+deadzone=0.2
 bindings=MouseButton:Left; JoypadMotion:TriggerRight+
 [root/actions/2]
 action=interact
-deadzone=0.20000000298023224
+deadzone=0.2
 bindings=PhysicalKey:E
 ```
 
