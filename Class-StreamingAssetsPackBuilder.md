@@ -57,7 +57,7 @@ public partial class BuildStreamingPack : EditorScript
 
 ## Tutorials
 
-- [Guide: Streaming Assets, Pack mode](Streaming-Assets#ship-the-files-as-a-pack)
+- [Guide: Streaming Assets, Pack mode](Streaming-Assets#ship-the-folder-as-a-second-pack)
 
 ## Methods
 

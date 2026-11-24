@@ -120,7 +120,11 @@ add_child(scene->instantiate());
 
 ## Change how models are imported at runtime
 
-The project settings under **Filesystem > Scene Formats** (with **Advanced Settings** on) apply to every runtime load of glTF and FBX; they are read on each load. For example, to drop all textures of user models and skip animations, set `filesystem/scene_formats/embedded_image_handling` to **Discard All Textures** and `filesystem/scene_formats/import_animations` to `false`. They can also be changed from code:
+The project settings under **Filesystem > Scene Formats** (with **Advanced Settings** on) apply to every runtime load of glTF and FBX; they are read on each load. For example, to drop all textures of user models and skip animations, set `filesystem/scene_formats/embedded_image_handling` to **Discard All Textures** and `filesystem/scene_formats/import_animations` to `false`.
+
+![Project Settings, section Filesystem > Scene Formats](images/Scene-Formats/ps-filesystem-scene-formats.png)
+
+They can also be changed from code:
 
 **GDScript**
 ```gdscript

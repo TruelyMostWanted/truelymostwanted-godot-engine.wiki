@@ -69,7 +69,7 @@ if (!result->is_ok()) {
 
 ## Tutorials
 
-- [Guide: PCK-Packages](PCK-Packages#extract-a-pack)
+- [Guide: PCK-Packages](PCK-Packages#unpack-a-mod-into-user)
 
 ## Properties
 

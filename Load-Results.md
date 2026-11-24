@@ -204,6 +204,14 @@ Variant QuizLoader::_load(const String &p_path, const String &p_original_path, b
 }
 ```
 
+For an empty `user://empty.quiz` (with the format registered as in [Simple Resource Formats](Simple-Resource-Formats)), `load_result()` returns `error` = `ERR_FILE_CORRUPT` and this `error_message`, oldest line first:
+
+```text
+'user://empty.quiz' is empty.
+Can't load 'user://empty.quiz' with the resource extension 'quiz': File corrupt.
+Failed loading resource: user://empty.quiz.
+```
+
 ## Platforms
 
 All platforms. In the single-threaded Web export, background loads run on the main thread; the message is collected the same way.

@@ -57,7 +57,7 @@ if (!plan->is_valid()) {
 
 ## Tutorials
 
-- [Guide: PCK Packages, Build a pack with the export pipeline](PCK-Packages#build-a-pack-with-the-export-pipeline)
+- [Guide: PCK Packages, Build a pack with the export pipeline](PCK-Packages#build-a-dlc-pack-with-imported-resources)
 
 ## Properties
 
