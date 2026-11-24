@@ -25,7 +25,7 @@ A singleton for saving resource files.
 
 ## Description
 
-`ResourceSaver` saves resources with the registered `ResourceFormatSaver`s. In this engine there is no limit on the number of registered savers (upstream Godot allows 64). The order stays the same: a saver added with `at_front = true` is asked first, otherwise the first matching saver wins. Savers can be added and removed while other threads save resources. Simple formats can be registered with one call (`register_extension()`, `unregister_extension()`, `is_extension_registered()`, see [Simple-Resource-Formats](Simple-Resource-Formats)). `save_result()` and C# `TrySave()` report why a save failed (see [Load-Results](Load-Results)). It is available as `ResourceSaver` in GDScript, as the static class `ResourceSaver` in C# (instance type `ResourceSaverInstance`) and through `ResourceSaver::get_singleton()` in GDExtension.
+`ResourceSaver` saves resources with the registered `ResourceFormatSaver`s. In this engine there is no limit on the number of registered savers (upstream Godot allows 64). The order stays the same: a saver added with `at_front = true` is asked first, otherwise the first matching saver wins. Savers can be added and removed while other threads save resources. Simple formats can be registered with one call (`register_extension()`, `unregister_extension()`, `is_extension_registered()`, see [Simple-Resource-Formats](Simple-Resource-Formats)). `save_result()` and C# `TrySave()` report why a save failed (see [Load-Results](Load-Results)). It also saves `ImageTexture`/`Image` (PNG, JPEG, WebP, EXR, DDS), `AudioStreamWAV` (WAV) and `PackedScene` (glTF, GLB). It is available as `ResourceSaver` in GDScript, as the static class `ResourceSaver` in C# (instance type `ResourceSaverInstance`) and through `ResourceSaver::get_singleton()` in GDExtension.
 
 **GDScript**
 ```gdscript
@@ -46,6 +46,7 @@ ResourceSaver::get_singleton()->add_resource_format_saver(saver);
 
 ## Tutorials
 
+- [Guide: Image-Files](Image-Files), [Audio-Files](Audio-Files), [Scene-Formats](Scene-Formats): runtime savers for PNG, JPEG, WebP, EXR, DDS, WAV and glTF/GLB
 - [Guide: Resource-Format-Limits](Resource-Format-Limits)
 - [Guide: Simple-Resource-Formats](Simple-Resource-Formats)
 - [Guide: Load-Results](Load-Results)

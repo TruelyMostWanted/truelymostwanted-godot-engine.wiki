@@ -12,7 +12,8 @@ There is nothing to call: `load()`, `exists()`, `load_threaded_request()`, `get_
 3\. [Changing the extensions at runtime](#changing-the-extensions-at-runtime)<br>
 4\. [Reference](#reference)<br>
 5\. [Platforms](#platforms)<br>
-6\. [Limitations](#limitations)
+6\. [Runtime loaders and imported files](#runtime-loaders-and-imported-files)<br>
+7\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## Quick start
@@ -126,6 +127,14 @@ ResourceLoader::get_singleton()->refresh_format_index();
 |---|---|---|
 | Windows, Linux, macOS, Android, iOS | ✔ | |
 | Web | ✔ | Core code only; works in the single-threaded export. |
+
+## Runtime loaders and imported files
+
+The runtime loaders for image, audio, video and scene files ([Image-Files](Image-Files), [Audio-Files](Audio-Files), [Video-Files](Video-Files), [Scene-Formats](Scene-Formats)) all follow one rule:
+
+- They take files **without import**: `user://`, absolute paths, path prefixes, raw files in a PCK, and `res://` files without a `.import` file. They also take files whose `.import` uses import mode "Keep File" or "Skip File".
+- Files that are **imported** (a `.import` file with an importer) stay with the importer and load as the imported resource.
+- In the editor, `res://` files without a `.import` file are left to the editor's import system and are not loaded raw.
 
 ## Limitations
 

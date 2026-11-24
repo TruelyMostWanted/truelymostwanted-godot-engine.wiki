@@ -13,8 +13,9 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 4\. [Packs and streaming](#packs-and-streaming)<br>
 5\. [Settings](#settings)<br>
 6\. [Audio](#audio)<br>
-7\. [Data and runtime](#data-and-runtime)<br>
-8\. [For contributors](#for-contributors)
+7\. [Networking](#networking)<br>
+8\. [Data and runtime](#data-and-runtime)<br>
+9\. [For contributors](#for-contributors)
 <!-- /toc -->
 
 ## Text serialization
@@ -32,6 +33,11 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 | Fast loader lookup through an index by extension | [Loader Index](Loader-Index) | [`ResourceLoader`](Class-ResourceLoader), [`ResourceFormatLoader`](Class-ResourceFormatLoader) | done |
 | Register a file format with one call | [Simple Resource Formats](Simple-Resource-Formats) | [`ResourceLoader`](Class-ResourceLoader), [`ResourceSaver`](Class-ResourceSaver) | done |
 | Load and save results with error code and message; C# `TryLoad<T>` | [Load Results](Load-Results) | [`ResourceLoadResult`](Class-ResourceLoadResult), [`ResourceSaveResult`](Class-ResourceSaveResult), [`ResourceLoader`](Class-ResourceLoader), [`ResourceSaver`](Class-ResourceSaver) | done |
+
+| Load and save image files at runtime; encoder options | [Image Files](Image-Files) | [`ImageSaveOptions`](Class-ImageSaveOptions), [`ResourceLoader`](Class-ResourceLoader), [`ResourceSaver`](Class-ResourceSaver) | done |
+| Load WAV, Ogg Vorbis and MP3 files at runtime; save WAV | [Audio Files](Audio-Files) | [`AudioStreamWAV`](Class-AudioStreamWAV), [`AudioStreamOggVorbis`](Class-AudioStreamOggVorbis), [`AudioStreamMP3`](Class-AudioStreamMP3) | done |
+| Load Ogg Theora videos (`.ogv`) at runtime | [Video Files](Video-Files) | [`ResourceLoader`](Class-ResourceLoader) | done |
+| Load glTF, GLB and FBX scenes at runtime; save glTF and GLB | [Scene Formats](Scene-Formats) | [`ResourceLoader`](Class-ResourceLoader), [`ResourceSaver`](Class-ResourceSaver) | done |
 
 ## File I/O
 
@@ -65,6 +71,12 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 |---|---|---|---|
 | Audio mixer: global channels with queues and fades | [Audio Mixer](Audio-Mixer) | [`AudioMixerServer`](Class-AudioMixerServer), [`AudioMixerChannel`](Class-AudioMixerChannel), [`AudioMixerLayout`](Class-AudioMixerLayout) | done |
 | Text to speech with personas | [Text to Speech](Text-to-Speech) | [`TtsServer`](Class-TtsServer), [`TtsPersona`](Class-TtsPersona) | done (manual speech test open) |
+
+## Networking
+
+| Feature | Guide | Classes | Status |
+|---|---|---|---|
+| HTTP requests as resources with placeholders and typed responses | [HTTP Requests](HTTP-Requests) | [`HTTPRequestTarget`](Class-HTTPRequestTarget), [`HTTPResponse`](Class-HTTPResponse), [`HTTPRequest`](Class-HTTPRequest) | done |
 
 ## Data and runtime
 

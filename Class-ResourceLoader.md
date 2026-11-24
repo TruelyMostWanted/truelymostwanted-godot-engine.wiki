@@ -35,7 +35,7 @@ A singleton for loading resource files.
 
 ## Description
 
-`ResourceLoader` loads resource files and keeps loaded resources in a cache. This engine adds `get_cached_paths()`, which lists the paths of all cached resources, three filters on the cache (`get_cached_paths_for_type()`, `get_cached_paths_with_extension()`, `get_cached_paths_in_directory()`, see [Cached-Resource-Paths](Cached-Resource-Paths)), removes the limit of 64 registered format loaders (see [Resource-Format-Limits](Resource-Format-Limits)) finds loaders through an index by extension (see [Loader-Index](Loader-Index); script, C#, GDExtension and binary loaders are indexed too and `refresh_format_index()` reads changed lists again, see [Loader-Index](Loader-Index)), registers simple formats with one call (`register_extension()`, `unregister_extension()`, `is_extension_registered()`, see [Simple-Resource-Formats](Simple-Resource-Formats)), loads the files of a `FilesManifest` (`get_manifest_paths()`, `load_manifest()`, `load_threaded_request_manifest()`, see [File-Manifests](File-Manifests)) and reports why a load failed (`load_result()`, `load_threaded_get_result()`, C# `TryLoad<T>()`, see [Load-Results](Load-Results)). It is available as `ResourceLoader` in GDScript, as the static class `ResourceLoader` in C# (instance type `ResourceLoaderInstance`) and through `ResourceLoader::get_singleton()` in GDExtension.
+`ResourceLoader` loads resource files and keeps loaded resources in a cache. This engine adds `get_cached_paths()`, which lists the paths of all cached resources, three filters on the cache (`get_cached_paths_for_type()`, `get_cached_paths_with_extension()`, `get_cached_paths_in_directory()`, see [Cached-Resource-Paths](Cached-Resource-Paths)), removes the limit of 64 registered format loaders (see [Resource-Format-Limits](Resource-Format-Limits)) finds loaders through an index by extension (see [Loader-Index](Loader-Index); script, C#, GDExtension and binary loaders are indexed too and `refresh_format_index()` reads changed lists again, see [Loader-Index](Loader-Index)), registers simple formats with one call (`register_extension()`, `unregister_extension()`, `is_extension_registered()`, see [Simple-Resource-Formats](Simple-Resource-Formats)), loads the files of a `FilesManifest` (`get_manifest_paths()`, `load_manifest()`, `load_threaded_request_manifest()`, see [File-Manifests](File-Manifests)) and reports why a load failed (`load_result()`, `load_threaded_get_result()`, C# `TryLoad<T>()`, see [Load-Results](Load-Results)). It also loads image, audio, video and scene files without import (see [Loader-Index](Loader-Index#runtime-loaders-and-imported-files)). It is available as `ResourceLoader` in GDScript, as the static class `ResourceLoader` in C# (instance type `ResourceLoaderInstance`) and through `ResourceLoader::get_singleton()` in GDExtension.
 
 **GDScript**
 ```gdscript
@@ -54,6 +54,7 @@ PackedStringArray paths = ResourceLoader::get_singleton()->get_cached_paths();
 
 ## Tutorials
 
+- [Guide: Image-Files](Image-Files), [Audio-Files](Audio-Files), [Video-Files](Video-Files), [Scene-Formats](Scene-Formats): runtime loaders for image, audio, video and glTF/GLB/FBX files
 - [Guide: Cached-Resource-Paths](Cached-Resource-Paths)
 - [Guide: Resource-Format-Limits](Resource-Format-Limits)
 - [Guide: File-Manifests](File-Manifests)
