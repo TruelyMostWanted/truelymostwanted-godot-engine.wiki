@@ -1,190 +1,114 @@
 # Audio settings
 
-Two ready-made settings domains on the base of [Settings-Servers](Settings-Servers): `AudioBusSettingsServer` (volume, mute and solo per bus) and `AudioDeviceSettingsServer` (output and input device). Both are engine singletons, started automatically; they load `user://settings/audio_buses.ini` and `user://settings/audio.ini` and apply them before any `AudioStreamPlayer` can play. A change is applied at once and saved at the end of the frame (autosave), so a volume slider needs one line of code.
-
-| | `AudioBusSettingsServer` | `AudioDeviceSettingsServer` |
-|---|---|---|
-| Base class | `ListSettingsServer` | `SettingsServer` |
-| Domain, file | `audio_buses`, `user://settings/audio_buses.ini` | `audio`, `user://settings/audio.ini` |
-| Settings resource | `AudioBusListSettings` with `buses: Array[AudioBusSettings]` | `AudioDeviceSettings` |
-| Values | per bus: `bus_name`, `volume_db`, `mute`, `solo` | `output_device`, `input_device` |
-| Engine target | `AudioServer.set_bus_volume_db()`, `set_bus_mute()`, `set_bus_solo()` | `AudioServer.output_device`, `AudioServer.input_device` |
-| Formats | INI, JSON, CSV | INI, JSON |
-
-The buses are a list and the devices one record, so the bus list can be stored as CSV with one row per bus.
+Two ready-made settings domains on the base of [Settings-Servers](Settings-Servers): `AudioBusSettingsServer` (volume, mute and solo per bus; domain `audio_buses`, a `ListSettingsServer`) and `AudioDeviceSettingsServer` (output and input device; domain `audio`). Both are engine singletons, started automatically. They apply to `AudioServer` (bus volume, mute, solo, `output_device`, `input_device`) in `APPLY_PHASE_SERVERS`, right after the default bus layout is loaded and before any `AudioStreamPlayer` can play.
 
 <!-- toc -->
 **Contents**
 
 1\. [Quick start](#quick-start)<br>
-2\. [Options menu with Apply and Cancel](#options-menu-with-apply-and-cancel)<br>
-3\. [Output device](#output-device)<br>
-4\. [Behavior](#behavior)<br>
-&emsp;4.1\. [Storage](#storage)<br>
-&emsp;4.2\. [Project settings](#project-settings)<br>
-5\. [Platforms](#platforms)<br>
-6\. [Limitations](#limitations)
+2\. [Values](#values)<br>
+3\. [Methods worth knowing](#methods-worth-knowing)<br>
+4\. [Signals](#signals)<br>
+5\. [Storage](#storage)<br>
+6\. [Notes](#notes)<br>
+7\. [UI binding](#ui-binding)
 <!-- /toc -->
 
 ## Quick start
 
-The typed methods take the bus name. `set_bus_volume_linear()` takes `0.0` to `1.0` and stores decibels; `set_bus_volume_db()` takes decibels, clamped to -80 dB … 24 dB. `set_bus_mute()`, `is_bus_mute()`, `set_bus_solo()` and `is_bus_solo()` work the same way.
+Read, change, apply and save through the server. Buses are addressed by name. `set_bus_volume_linear()` takes `0.0` to `1.0` and stores decibels. In C#, the methods of `SettingsServer` (`apply()`, `save()`, `apply_mode`) go through `Singleton`.
 
 **GDScript**
 ```gdscript
-extends HSlider
-
-@export var bus := &"Music"
-
-
-func _ready():
-	min_value = 0.0
-	max_value = 100.0
-	value = AudioBusSettingsServer.get_bus_volume_linear(bus) * 100.0
-	value_changed.connect(_on_value_changed)
-
-
-func _on_value_changed(new_value):
-	# Applied to AudioServer at once, saved at the end of the frame.
-	AudioBusSettingsServer.set_bus_volume_linear(bus, new_value / 100.0)
+AudioBusSettingsServer.apply_mode = SettingsServer.APPLY_MODE_MANUAL  # optional, default applies at once
+print(AudioBusSettingsServer.get_bus_volume_linear(&"Music"))         # read
+AudioBusSettingsServer.set_bus_volume_linear(&"Music", 0.5)           # change (pending)
+AudioBusSettingsServer.set_bus_mute(&"Sfx", true)
+AudioBusSettingsServer.apply()                                        # push to AudioServer
+AudioBusSettingsServer.save()                                         # write now (autosave does it at the end of the frame)
 ```
 
 **C#**
 ```csharp
-using Godot;
-
-public partial class BusVolumeSlider : HSlider
-{
-    [Export] public StringName Bus { get; set; } = "Music";
-
-    public override void _Ready()
-    {
-        MinValue = 0.0;
-        MaxValue = 100.0;
-        Value = AudioBusSettingsServer.GetBusVolumeLinear(Bus) * 100.0;
-        ValueChanged += newValue => AudioBusSettingsServer.SetBusVolumeLinear(Bus, (float)(newValue / 100.0));
-    }
-}
+AudioBusSettingsServer.Singleton.ApplyMode = SettingsServer.ApplyModeEnum.Manual;
+GD.Print(AudioBusSettingsServer.GetBusVolumeLinear("Music"));
+AudioBusSettingsServer.SetBusVolumeLinear("Music", 0.5f);
+AudioBusSettingsServer.SetBusMute("Sfx", true);
+AudioBusSettingsServer.Singleton.Apply();
+AudioBusSettingsServer.Singleton.Save();
 ```
 
 **C++ (GDExtension)**
 ```cpp
 #include <godot_cpp/classes/audio_bus_settings_server.hpp>
+#include <godot_cpp/variant/utility_functions.hpp>
 using namespace godot;
 
-void BusVolumeSlider::_ready() {
-	set_min(0.0);
-	set_max(100.0);
-	set_value(AudioBusSettingsServer::get_singleton()->get_bus_volume_linear(bus) * 100.0);
-}
-
-void BusVolumeSlider::on_value_changed(double p_value) {
-	AudioBusSettingsServer::get_singleton()->set_bus_volume_linear(bus, p_value / 100.0);
-}
-```
-
-## Options menu with Apply and Cancel
-
-In `APPLY_MODE_MANUAL`, changes stay pending until `apply()`; `revert()` throws them away. These are base-class methods: in C#, call them through `Singleton` (the generated static class only has the methods of `AudioBusSettingsServer` itself). `SettingsServerManager.apply_all()` and `revert_all()` do the same for every domain.
-
-**GDScript**
-```gdscript
-func _on_options_opened():
-	AudioBusSettingsServer.apply_mode = SettingsServer.APPLY_MODE_MANUAL
-
-
-func _on_apply_pressed():
-	AudioBusSettingsServer.apply()
-
-
-func _on_cancel_pressed():
-	AudioBusSettingsServer.revert()
-
-
-func _on_defaults_pressed():
-	AudioBusSettingsServer.reset_to_defaults() # Back to the values of the bus layout.
-```
-
-**C#**
-```csharp
-private void OnOptionsOpened()
-{
-    AudioBusSettingsServer.Singleton.ApplyMode = SettingsServer.ApplyModeEnum.Manual;
-}
-
-private void OnApplyPressed() => AudioBusSettingsServer.Singleton.Apply();
-
-private void OnCancelPressed() => AudioBusSettingsServer.Singleton.Revert();
-
-private void OnDefaultsPressed() => AudioBusSettingsServer.Singleton.ResetToDefaults();
-```
-
-**C++ (GDExtension)**
-```cpp
 AudioBusSettingsServer *buses = AudioBusSettingsServer::get_singleton();
 buses->set_apply_mode(SettingsServer::APPLY_MODE_MANUAL);
-// ...
-buses->apply(); // or buses->revert();
+UtilityFunctions::print(buses->get_bus_volume_linear("Music"));
+buses->set_bus_volume_linear("Music", 0.5);
+buses->set_bus_mute("Sfx", true);
+buses->apply();
+buses->save();
 ```
 
-## Output device
+## Values
 
-Device names come from the active audio driver. Only some drivers can switch devices, so show the option only where `is_value_supported()` says so. The input device works the same way (`set_input_device()`) and needs the project setting `audio/driver/enable_input`.
+`AudioBusSettingsServer` stores a list (`AudioBusListSettings.buses`, one `AudioBusSettings` per bus, key `bus_name`). `AudioDeviceSettingsServer` stores one record (`AudioDeviceSettings`).
 
-**GDScript**
-```gdscript
-@onready var devices: OptionButton = $OutputDevices
+| Name | Type | Default | Applied to | Restart | Unsupported on |
+|---|---|---|---|---|---|
+| `bus_name` | `String` | `""` | key of the entry, resolved with `AudioServer.get_bus_index()` | no | - |
+| `volume_db` | `float`, -80 to 24 | `0.0` | `AudioServer.set_bus_volume_db()` | no | - |
+| `mute` | `bool` | `false` | `AudioServer.set_bus_mute()` | no | - |
+| `solo` | `bool` | `false` | `AudioServer.set_bus_solo()` | no | - |
+| `output_device` | `String` | `"Default"` | `AudioServer.output_device` | no | Android, iOS, Web; Windows with XAudio2 |
+| `input_device` | `String` | `"Default"` | `AudioServer.input_device` | no | Android, iOS, Web; needs `audio/driver/enable_input` |
 
+Bus defaults are the values of the project's bus layout at startup, so `reset_to_defaults()` goes back to the layout.
 
-func _ready():
-	devices.visible = AudioDeviceSettingsServer.is_value_supported(&"output_device")
-	for device in AudioServer.get_output_device_list():
-		devices.add_item(device)
-		if device == AudioDeviceSettingsServer.get_output_device():
-			devices.select(devices.item_count - 1)
-	devices.item_selected.connect(func(index): AudioDeviceSettingsServer.set_output_device(devices.get_item_text(index)))
-```
+## Methods worth knowing
 
-**C#**
-```csharp
-public override void _Ready()
-{
-    var devices = GetNode<OptionButton>("OutputDevices");
-    devices.Visible = AudioDeviceSettingsServer.Singleton.IsValueSupported("output_device");
-    foreach (string device in AudioServer.GetOutputDeviceList())
-    {
-        devices.AddItem(device);
-        if (device == AudioDeviceSettingsServer.GetOutputDevice())
-        {
-            devices.Select(devices.ItemCount - 1);
-        }
-    }
-    devices.ItemSelected += index => AudioDeviceSettingsServer.SetOutputDevice(devices.GetItemText((int)index));
-}
-```
+| Method | Use |
+|---|---|
+| `get/set_bus_volume_db(bus)`, `get/set_bus_volume_linear(bus)` | volume by bus name (dB clamped to -80 … 24) |
+| `is_bus_mute()`, `set_bus_mute()`, `is_bus_solo()`, `set_bus_solo()` | mute and solo by bus name |
+| `get_bus_names()`, `has_bus()` | buses with an entry or in the layout |
+| `create_missing_buses` (property) | add stored buses the layout does not have |
+| `get/set_output_device()`, `get/set_input_device()` | device names; unknown names become `"Default"` |
+| `is_device_selection_supported()` | whether the active driver can switch devices (WASAPI, PulseAudio, ALSA, CoreAudio) |
+| `is_value_supported(&"output_device")`, `apply()`, `revert()`, `reset_to_defaults()` | from `SettingsServer` |
+| `find_entry()`, `get_entry()`, `set_entry_value()` | from `ListSettingsServer`; `set_entry_value()` does not validate |
 
-**C++ (GDExtension)**
-```cpp
-#include <godot_cpp/classes/audio_server.hpp>
-#include <godot_cpp/classes/audio_settings_server.hpp>
+## Signals
 
-AudioDeviceSettingsServer *audio = AudioDeviceSettingsServer::get_singleton();
-if (audio->is_value_supported("output_device")) {
-	PackedStringArray list = AudioServer::get_singleton()->get_output_device_list();
-	audio->set_output_device(list[list.size() - 1]);
-}
-```
+Both servers only have the signals of `SettingsServer`.
 
-A device the driver does not list is replaced by `"Default"`, when set and when loaded (no error for an unplugged headset or a file from another machine). The file keeps the stored name until the next save, so a re-plugged headset is used at the next start.
+| Signal | When it fires | Typical use |
+|---|---|---|
+| `value_changed(name, value)` | a pending value changed (before apply in manual mode) | update a slider |
+| `applied(names)` | values were pushed to the engine (also after a canceled confirmation) | refresh dependent UI |
+| `reset()` | after `reset_to_defaults()` | reload all controls |
+| `loaded()` | `load()` finished, also without a file | initial UI fill |
+| `saved()` | the file was written | "saved" hint |
+| `read_from_engine_finished()` | `read_from_engine()` finished | resync the UI |
+| `restart_required(names)` | a restart-flagged value differs from the running engine | show a restart hint (none in this domain) |
+| `confirmation_requested(timeout_sec)`, `confirmation_finished(kept)` | `apply_with_confirmation()` started or ended | countdown dialog (not used here) |
 
-## Behavior
+## Storage
 
-- **When applied:** both domains use `APPLY_PHASE_SERVERS`, at the end of `Main::setup2()`, right after `AudioServer` is initialized and the default bus layout is loaded, before the `SceneTree` exists. No `AudioStreamPlayer` can play before the stored volumes are set. The defaults of the bus domain are the layout's values at that moment, so `reset_to_defaults()` goes back to the project's layout.
-- **Buses are identified by name** (resolved with `AudioServer.get_bus_index()` when applied; indexes change with game updates). A layout bus without a stored entry keeps its layout value and gets an entry after loading. A stored bus missing in the layout is skipped with one warning per bus and session and stays in the file; with `create_missing_buses` it is added to the end of the layout instead.
+| | `audio_buses` | `audio` |
+|---|---|---|
+| File | `user://settings/audio_buses.ini` | `user://settings/audio.ini` |
+| Format | `settings/storage/format`: INI (default), JSON, XML, TOML, CSV | INI, JSON, XML, TOML (never CSV) |
+| Project defaults | `settings/defaults/audio_buses` (`AudioBusListSettings` `.tres`) | `settings/defaults/audio` (`AudioDeviceSettings` `.tres`) |
 
-### Storage
+<!-- storage: per-domain path pending #15 -->
 
-After `set_bus_volume_db(&"Music", -12.0)`, `set_bus_mute(&"Sfx", true)` and `save()`, `user://settings/audio_buses.ini` contains exactly:
+Other project settings: `settings/audio/create_missing_buses` (default `false`), `settings/storage/autosave` (default `true`). All settings of the base: [Settings-Servers](Settings-Servers#project-settings).
+
+After `set_bus_volume_db(&"Music", -12.0)`, `set_bus_mute(&"Sfx", true)` and `save()`, `audio_buses.ini` contains exactly:
 
 ```ini
 [root]
@@ -211,7 +135,7 @@ mute=true
 solo=false
 ```
 
-With `settings/storage/format` set to `ResourceTextSerializer.FORMAT_CSV` (or a file path ending in `.csv`), the bus list is written with one row per bus:
+With `settings/storage/format` set to `ResourceTextSerializer.FORMAT_CSV`, the bus list is written with one row per bus:
 
 ```csv
 bus_name,volume_db,mute,solo
@@ -220,7 +144,7 @@ Music,-12.0,false,false
 Sfx,0.0,true,false
 ```
 
-The device domain is one record and stays INI. Only values that differ from the defaults are written, so with the default devices `user://settings/audio.ini` holds just the header:
+The device domain is one record. Only values that differ from the defaults are written, so with the default devices `audio.ini` holds just the header:
 
 ```ini
 [root]
@@ -229,33 +153,26 @@ $format_version=1
 metadata/settings_version=1
 ```
 
-### Project settings
+## Notes
 
-| Setting | Default | Meaning |
-|---|---|---|
-| `settings/audio/create_missing_buses` | `false` | Create stored buses that the layout does not have. |
-| `settings/storage/format` | `FORMAT_INI` | `ResourceTextSerializer.Format`: INI, JSON, XML, TOML or CSV (CSV for the bus list only). |
-| `settings/storage/autosave` | `true` | Save at the end of the frame after a change. |
-| `settings/defaults/audio_buses`, `settings/defaults/audio` | (none) | A `.tres` with project defaults (`AudioBusListSettings`, `AudioDeviceSettings`). |
+- A stored bus missing in the layout is skipped with one warning per bus and session and stays in the file (or is created with `create_missing_buses`).
+- A device the driver does not list is replaced by `"Default"` when set and when loaded; the file keeps the stored name until the next save.
+- Web: bus values work (single-threaded, saved to IndexedDB by autosave); devices are chosen by the browser.
+- Not covered: bus effects, bus layout editing, layout switching. `AudioServer.set_bus_layout()` replaces all bus values; the stored values are re-applied afterwards.
 
-All settings of the base: [Settings-Servers](Settings-Servers#project-settings).
+## UI binding
 
-## Platforms
+A volume slider needs one line; menus with Apply and Cancel: [Settings-Servers](Settings-Servers#apply-modes-and-the-options-menu).
 
-| Platform | Bus values | Output device | Input device |
-|---|---|---|---|
-| Windows | yes | yes (WASAPI; not with XAudio2) | yes, with `audio/driver/enable_input` |
-| Linux | yes | yes (PulseAudio, ALSA) | yes, with `audio/driver/enable_input` |
-| macOS | yes | yes (CoreAudio) | yes, with `audio/driver/enable_input` |
-| Android, iOS | yes | no, `"Default"` only | no |
-| Web | yes (single-threaded, applied on the main thread at startup; saved to IndexedDB by autosave) | no, the browser picks the device | no |
+```gdscript
+extends HSlider
 
-## Limitations
+@export var bus := &"Music"
 
-- No bus effects or bus layout editing (the project layout is the starting point), no UI controls, no layout switching. `AudioServer.set_bus_layout()` replaces all bus values; the stored values are re-applied afterwards (it now emits `bus_layout_changed`, which the domain listens to).
-- Device names are driver names and only mean something on the same machine and driver. WASAPI, PulseAudio and ALSA switch on their audio thread, so `AudioServer.output_device` may report the old device briefly.
-- `ListSettingsServer.set_entry_value()` does not validate; the typed methods and `AudioBusSettings` setters clamp the volume.
-- Main thread only, like every settings server.
+func _ready():
+	value = AudioBusSettingsServer.get_bus_volume_linear(bus) * 100.0
+	value_changed.connect(func(v): AudioBusSettingsServer.set_bus_volume_linear(bus, v / 100.0))
+```
 
 Classes: [AudioBusSettingsServer](Class-AudioBusSettingsServer), [AudioBusListSettings](Class-AudioBusListSettings), [AudioBusSettings](Class-AudioBusSettings), [AudioDeviceSettingsServer](Class-AudioDeviceSettingsServer), [AudioDeviceSettings](Class-AudioDeviceSettings), [SettingsServer](Class-SettingsServer), [ListSettingsServer](Class-ListSettingsServer).
 Issue: #16, #122

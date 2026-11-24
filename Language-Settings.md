@@ -1,142 +1,110 @@
 # Language settings
 
-`LanguageSettingsServer` (domain `language`) is a ready-made settings domain on the base of [Settings-Servers](Settings-Servers). It is an engine singleton, started automatically. It loads `user://settings/language.ini` and applies it to `TranslationServer` and the root window before the autoloads and the main scene exist, so the first text the player sees is already in the chosen language. A change is applied at once and saved at the end of the frame (autosave).
-
-| Setting | Engine target |
-|---|---|
-| `locale` (`""` = follow the OS) | `TranslationServer.set_locale()` |
-| `pseudolocalization_enabled` | `TranslationServer.pseudolocalization_enabled` |
-| `layout_direction` | `Window.layout_direction` of the root window |
-| `root_auto_translate_mode` | `Node.auto_translate_mode` of the root window |
+`LanguageSettingsServer` (domain `language`) is a ready-made settings domain on the base of [Settings-Servers](Settings-Servers). It covers the language of the game: the locale (or "follow the operating system"), pseudolocalization, the layout direction and the auto-translate mode of the root window. It applies to `TranslationServer` and the root window in `APPLY_PHASE_SERVERS`, after the project translations are loaded and `--language` is read, before the autoloads and the main scene exist.
 
 <!-- toc -->
 **Contents**
 
 1\. [Quick start](#quick-start)<br>
-2\. [Which locale wins](#which-locale-wins)<br>
-3\. [Pseudolocalization, layout direction](#pseudolocalization-layout-direction)<br>
-4\. [Behavior](#behavior)<br>
-&emsp;4.1\. [Storage](#storage)<br>
-&emsp;4.2\. [Project settings](#project-settings)<br>
-5\. [Platforms](#platforms)<br>
-6\. [Limitations](#limitations)
+2\. [Values](#values)<br>
+3\. [Methods worth knowing](#methods-worth-knowing)<br>
+4\. [Signals](#signals)<br>
+5\. [Storage](#storage)<br>
+6\. [Notes](#notes)<br>
+7\. [UI binding](#ui-binding)
 <!-- /toc -->
 
 ## Quick start
 
-`get_available_locales()` lists the locales of the loaded translations, sorted. An empty locale means "follow the system".
+Read, change, apply and save through the server. In C#, the methods of `SettingsServer` (`apply()`, `save()`, `apply_mode`) go through `Singleton`.
 
 **GDScript**
 ```gdscript
-extends OptionButton
-
-
-func _ready():
-	add_item("System language")
-	set_item_metadata(0, "")
-	for locale in LanguageSettingsServer.get_available_locales():
-		add_item(TranslationServer.get_locale_name(locale))
-		set_item_metadata(item_count - 1, locale)
-		if locale == LanguageSettingsServer.get_locale():
-			select(item_count - 1)
-	item_selected.connect(func(index): LanguageSettingsServer.set_locale(get_item_metadata(index)))
+LanguageSettingsServer.apply_mode = SettingsServer.APPLY_MODE_MANUAL  # optional, default applies at once
+print(LanguageSettingsServer.get_available_locales())                 # read
+print(LanguageSettingsServer.get_locale())                            # "" = follow the OS
+LanguageSettingsServer.set_locale("fr")                               # change (pending)
+LanguageSettingsServer.set_pseudolocalization_enabled(false)
+LanguageSettingsServer.apply()                                        # push to TranslationServer
+LanguageSettingsServer.save()                                         # write now (autosave does it too)
 ```
 
 **C#**
 ```csharp
-using Godot;
-
-public partial class LanguageMenu : OptionButton
-{
-    public override void _Ready()
-    {
-        AddItem("System language");
-        SetItemMetadata(0, "");
-        foreach (string locale in LanguageSettingsServer.GetAvailableLocales())
-        {
-            AddItem(TranslationServer.GetLocaleName(locale));
-            SetItemMetadata(ItemCount - 1, locale);
-            if (locale == LanguageSettingsServer.GetLocale())
-            {
-                Select(ItemCount - 1);
-            }
-        }
-        ItemSelected += index => LanguageSettingsServer.SetLocale(GetItemMetadata((int)index).AsString());
-    }
-}
+LanguageSettingsServer.Singleton.ApplyMode = SettingsServer.ApplyModeEnum.Manual;
+GD.Print(string.Join(", ", LanguageSettingsServer.GetAvailableLocales()));
+GD.Print(LanguageSettingsServer.GetLocale());
+LanguageSettingsServer.SetLocale("fr");
+LanguageSettingsServer.SetPseudolocalizationEnabled(false);
+LanguageSettingsServer.Singleton.Apply();
+LanguageSettingsServer.Singleton.Save();
 ```
 
 **C++ (GDExtension)**
 ```cpp
 #include <godot_cpp/classes/language_settings_server.hpp>
-#include <godot_cpp/classes/translation_server.hpp>
-
 using namespace godot;
 
-void LanguageMenu::_ready() {
-	PackedStringArray locales = LanguageSettingsServer::get_available_locales();
-	for (const String &locale : locales) {
-		add_item(TranslationServer::get_singleton()->get_locale_name(locale));
-		set_item_metadata(get_item_count() - 1, locale);
-	}
-}
-
-void LanguageMenu::on_item_selected(int p_index) {
-	LanguageSettingsServer::get_singleton()->set_locale(get_item_metadata(p_index));
-}
-```
-
-The locale is standardized when set (`"pt-BR"` is stored as `"pt_BR"`). Auto-translated nodes update themselves (`NOTIFICATION_TRANSLATION_CHANGED`); texts that a script translated with `tr()` and stored must be translated again.
-
-Project translations must be binary (`.translation`, or `.po`/`.csv` imported to it). Text `.tres` translations cannot load at startup, before the scene types exist.
-
-## Which locale wins
-
-From the strongest to the weakest:
-
-1. Command line `--language <locale>` (or `-l`), for example `godot --language de`.
-2. Project setting `internationalization/locale/test`.
-3. The stored locale of the player.
-4. The locale of the operating system (empty stored locale).
-
-The first two are session overrides (`SettingsServer.set_session_override()`): applied, **never saved**, so a file written during such a run keeps the player's own choice. `set_locale()` at runtime replaces the override. `get_command_line_locale()` returns the argument, `get_project_locale()` the locale used for an empty setting. `--language` is used as it is, also for a locale without translation.
-
-A stored locale without a loaded translation (for example after a game update removed a language) is not an error: the project locale is used instead and only a verbose message is printed. The stored value stays in the file. `get_locale()` returns the stored value, `TranslationServer.get_locale()` the active one. A project without any translations sets the locale as it is.
-
-## Pseudolocalization, layout direction
-
-**GDScript**
-```gdscript
-LanguageSettingsServer.set_pseudolocalization_enabled(true)
-LanguageSettingsServer.set_layout_direction(Window.LAYOUT_DIRECTION_RTL)
-LanguageSettingsServer.set_root_auto_translate_mode(Node.AUTO_TRANSLATE_MODE_DISABLED)
-```
-
-**C#**
-```csharp
-LanguageSettingsServer.SetPseudolocalizationEnabled(true);
-LanguageSettingsServer.SetLayoutDirection(Window.LayoutDirectionEnum.Rtl);
-LanguageSettingsServer.SetRootAutoTranslateMode(Node.AutoTranslateModeEnum.Disabled);
-```
-
-**C++ (GDExtension)**
-```cpp
 LanguageSettingsServer *language = LanguageSettingsServer::get_singleton();
-language->set_pseudolocalization_enabled(true);
-language->set_layout_direction(Window::LAYOUT_DIRECTION_RTL);
-language->set_root_auto_translate_mode(Node::AUTO_TRANSLATE_MODE_DISABLED);
+language->set_apply_mode(SettingsServer::APPLY_MODE_MANUAL);
+PackedStringArray locales = language->get_available_locales();
+language->set_locale("fr");
+language->set_pseudolocalization_enabled(false);
+language->apply();
+language->save();
 ```
 
-The layout direction and auto-translate mode belong to the root window, which does not exist yet at startup: the server keeps them and pushes them before the main scene is loaded (`APPLY_PHASE_SCENE`). `LAYOUT_DIRECTION_INHERITED` (default) follows `internationalization/rendering/root_node_layout_direction`; `LAYOUT_DIRECTION_APPLICATION_LOCALE` follows the active locale.
+## Values
 
-## Behavior
+One record, `LanguageSettings`.
 
-- **When applied:** `APPLY_PHASE_SERVERS`, at the end of `Main::setup2()`, after the project translations are loaded and `--language` is read, before the main loop, autoloads and main scene. No node receives a notification at that point.
-- In `APPLY_MODE_MANUAL` changes stay pending until `apply()`; `revert()` discards them. In C# call them through `LanguageSettingsServer.Singleton`.
+| Name | Type | Default | Applied to | Restart | Unsupported on |
+|---|---|---|---|---|---|
+| `locale` | `String` | `""` (follow the OS) | `TranslationServer.set_locale()` | no | - |
+| `pseudolocalization_enabled` | `bool` | `false` | `TranslationServer.pseudolocalization_enabled` | no | - |
+| `layout_direction` | `Window.LayoutDirection` | `0` (inherited) | `Window.layout_direction` of the root window | no | - |
+| `root_auto_translate_mode` | `Node.AutoTranslateMode` | `1` (always) | `Node.auto_translate_mode` of the root window | no | - |
 
-### Storage
+Strongest first: `--language` / `-l`, `internationalization/locale/test`, the stored locale, the operating system (empty locale). The first two are session overrides: applied, never saved. A stored locale without a loaded translation is not an error: `get_project_locale()` is used and the stored value stays.
 
-Single record, INI or JSON, never CSV. Only values that differ from the defaults are written. After `set_value(&"locale", "fr")`, `set_value(&"layout_direction", 2)` and `save()`, `user://settings/language.ini` contains exactly:
+## Methods worth knowing
+
+| Method | Use |
+|---|---|
+| `get_locale()`, `set_locale()` | the player's locale (`"fr"`, `"pt-BR"`); empty follows the OS |
+| `get_available_locales()` | locales of the loaded translations, sorted |
+| `get_project_locale()`, `get_command_line_locale()` | what an empty locale resolves to, and the `--language` value |
+| `is_pseudolocalization_enabled()`, `set_pseudolocalization_enabled()` | pseudolocalization for testing |
+| `get/set_layout_direction()`, `get/set_root_auto_translate_mode()` | root window layout and translation mode |
+| `is_value_supported(name)`, `apply()`, `revert()`, `reset_to_defaults()`, `reset_value()`, `save()` | from `SettingsServer`; in C# through `Singleton` |
+
+
+## Signals
+
+The signals of `SettingsServer`; the domain adds none.
+
+| Signal | When it fires | Typical use |
+|---|---|---|
+| `value_changed(name, value)` | a pending value changed (in manual mode before it is applied) | update the control of that value |
+| `applied(names)` | values were pushed to the engine, also when a canceled confirmation restores the old ones | refresh dependent UI |
+| `reset()` | after `reset_to_defaults()` | reload all controls |
+| `loaded()` | `load()` finished, also without a file | fill the menu at startup |
+| `saved()` | `save()` wrote the file | show a "saved" hint |
+| `read_from_engine_finished()` | `read_from_engine()` finished | resync the menu with the engine |
+| `restart_required(names)` | a restart-flagged value differs from the one the engine started with | show a restart hint |
+| `confirmation_requested(timeout_sec)`, `confirmation_finished(kept)` | `apply_with_confirmation()` started or ended | countdown dialog with keep and revert |
+
+
+## Storage
+
+| | |
+|---|---|
+| File | `user://settings/language.ini` |
+| Format | one record: INI (default), JSON, XML or TOML, never CSV |
+| Project defaults | `settings/defaults/language` (`LanguageSettings` `.tres`) |
+| Related project settings | `internationalization/locale/test` (session override), `internationalization/locale/translations`, `internationalization/rendering/root_node_layout_direction` |
+
+Only values that differ from the defaults are written. After `set_locale("fr")`, `set_layout_direction(Window.LAYOUT_DIRECTION_LTR)` and `save()`, `language.ini` contains exactly:
 
 ```ini
 [root]
@@ -147,34 +115,18 @@ layout_direction=Left-to-Right
 metadata/settings_version=1
 ```
 
-### Project settings
+<!-- storage: per-domain path pending #15 -->
 
-| Setting | Default | Meaning |
-|---|---|---|
-| `internationalization/locale/test` | `""` | Test locale; session override, never saved. |
-| `internationalization/locale/translations` | (none) | The translations; the locales of `get_available_locales()`. |
-| `internationalization/rendering/root_node_layout_direction` | `0` | Layout direction while the root window inherits. |
-| `settings/storage/format` | `FORMAT_INI` | `ResourceTextSerializer.Format` (INI, JSON, XML, TOML). |
-| `settings/storage/autosave` | `true` | Save at the end of the frame after a change. |
-| `settings/defaults/language` | (none) | A `.tres` with project defaults (`LanguageSettings`). |
+Other project settings: `settings/storage/format` (INI by default), `settings/storage/autosave` (default `true`, saves at the end of the frame after a change). All settings of the base: [Settings-Servers](Settings-Servers#project-settings).
 
-All settings of the base: [Settings-Servers](Settings-Servers#project-settings).
+## Notes
 
-## Platforms
+- Platforms: the empty locale follows the system UI language on Windows, macOS, Android and iOS, `LANG`/`LC_*` on Linux and `navigator.language` on the Web (saved to IndexedDB). `--language` needs a command line: not on the Web, on Android and iOS only if the launcher passes arguments.
+- Not covered: the translations themselves, the number locale (`TranslationServer.format_number()`), UI controls. Texts that scripts stored after `tr()` are not updated by a locale change.
 
-| Platform | Locale of an empty setting | `--language` |
-|---|---|---|
-| Windows | system UI language | yes |
-| Linux | `LANG`/`LC_*` | yes |
-| macOS | system language | yes |
-| Android, iOS | system language | only if the launcher passes arguments |
-| Web | `navigator.language` (stored locale applied on the main thread, saved to IndexedDB) | no command line |
+## UI binding
 
-## Limitations
-
-- No translations themselves (listed in `internationalization/locale/translations`), no number locale (`TranslationServer.format_number()` stays as is), no UI controls.
-- Texts stored by scripts after `tr()` are not updated by a locale change.
-- Main thread only, like every settings server.
+A locale menu is an `OptionButton` filled from `get_available_locales()` that calls `set_locale()`. Menus with Apply and Cancel, confirmation dialogs and option lists: [Settings-Servers](Settings-Servers#apply-modes-and-the-options-menu).
 
 Classes: [LanguageSettingsServer](Class-LanguageSettingsServer), [LanguageSettings](Class-LanguageSettings), [SettingsServer](Class-SettingsServer).
 Issue: #17

@@ -1,183 +1,135 @@
 # Accessibility settings
 
-`AccessibilitySettingsServer` (domain `accessibility`) is a ready-made settings domain on the base of [Settings-Servers](Settings-Servers). It is an engine singleton, started automatically. It stores the player's accessibility options in `user://settings/accessibility.ini` and applies them **before the main scene is loaded**, so the first menu already has the right size, colors and focus outline. A change is applied at once and saved at the end of the frame (autosave).
-
-Some values have an engine target and change the GUI without any code in the game; the others are **game-side values**: the engine stores, validates, saves and signals them, and the game applies them, mostly through small helpers.
-
-| Setting | Engine target |
-|---|---|
-| `ui_scale` (0.5 to 4) | root `Window.content_scale_factor`, times the factor of [Video-Window-Settings](Video-Window-Settings) |
-| `font_size_factor` (0.5 to 3) | overlay theme on the root window: `default_font_size` and the font sizes of the built-in types |
-| `color_scheme` (default, high contrast dark, high contrast light, custom) + `custom_color_scheme_path` | overlay theme: font, selection and focus colors, flat style boxes |
-| `focus_outline_width` (0 = theme's own, 1 to 8 px) | overlay theme: the `focus` style box of every built-in control |
-| `speak_focused_controls`, `speech_persona` | root `gui_focus_changed` → `TTSServer.speak()` with the persona ([Text-to-Speech](Text-to-Speech)) |
-| `reduce_motion`, `reduce_transparency` | none: `get_animation_duration()`, `get_motion_scale()`; defaults from the OS |
-| `colorblind_mode` (none, protanopia, deuteranopia, tritanopia, achromatopsia) | none: the game picks colors or icons |
-| `subtitles_enabled`, `subtitle_scale` (0.5 to 3) | none: `scale_subtitle_font_size()` |
+`AccessibilitySettingsServer` (domain `accessibility`) covers UI scale, font size factor, color scheme (high contrast or a custom `AccessibilityColorScheme`), focus outline width, spoken focus, reduced motion and transparency, colorblind mode and subtitles. UI scale, font size, color scheme and focus outline are applied to the root window as a theme overlay and `content_scale_factor`; spoken focus uses `TTSServer`; the rest are game-side values your game reads. Applied in `APPLY_PHASE_SCENE`, after the root window and the theme database exist, before the main scene is loaded.
 
 <!-- toc -->
 **Contents**
 
 1\. [Quick start](#quick-start)<br>
-2\. [Color schemes](#color-schemes)<br>
-3\. [Spoken focus](#spoken-focus)<br>
-4\. [Behavior](#behavior)<br>
-5\. [Platforms](#platforms)<br>
-6\. [Limitations](#limitations)
+2\. [Values](#values)<br>
+3\. [Methods worth knowing](#methods-worth-knowing)<br>
+4\. [Signals](#signals)<br>
+5\. [Storage](#storage)<br>
+6\. [Notes](#notes)<br>
+7\. [UI binding](#ui-binding)
 <!-- /toc -->
 
 ## Quick start
 
-An options menu with a UI scale slider, a high-contrast switch and spoken focus, and a panel that slides in unless the player asked for reduced motion.
+Read, change, apply and save through the server. In C#, the methods of `SettingsServer` go through `Singleton`.
 
 **GDScript**
 ```gdscript
-extends Control
-
-
-func _ready():
-	$UIScale.value = AccessibilitySettingsServer.get_ui_scale()
-	$UIScale.value_changed.connect(AccessibilitySettingsServer.set_ui_scale)
-	$HighContrast.button_pressed = AccessibilitySettingsServer.get_color_scheme() != AccessibilitySettingsServer.COLOR_SCHEME_DEFAULT
-	$HighContrast.toggled.connect(_on_high_contrast_toggled)
-	$SpeakFocus.toggled.connect(AccessibilitySettingsServer.set_speak_focused_controls)
-	$PlayButton.accessibility_name = "Start the game" # Spoken instead of an icon.
-
-
-func _on_high_contrast_toggled(on):
-	AccessibilitySettingsServer.set_color_scheme(
-			AccessibilitySettingsServer.COLOR_SCHEME_HIGH_CONTRAST_DARK if on
-			else AccessibilitySettingsServer.COLOR_SCHEME_DEFAULT)
-
-
-func open_panel():
-	var tween := create_tween()
-	tween.tween_property($Panel, "position:y", 0.0, AccessibilitySettingsServer.get_animation_duration(0.3))
+AccessibilitySettingsServer.apply_mode = SettingsServer.APPLY_MODE_MANUAL  # optional, default applies at once
+print(AccessibilitySettingsServer.get_ui_scale())                          # read
+AccessibilitySettingsServer.set_ui_scale(1.5)                              # change (pending)
+AccessibilitySettingsServer.set_color_scheme(AccessibilitySettingsServer.COLOR_SCHEME_HIGH_CONTRAST_DARK)
+AccessibilitySettingsServer.set_speak_focused_controls(true)
+AccessibilitySettingsServer.apply()
+AccessibilitySettingsServer.save()
+var duration := AccessibilitySettingsServer.get_animation_duration(0.3)    # 0 or shorter with reduced motion
 ```
 
 **C#**
 ```csharp
-using Godot;
-
-public partial class OptionsMenu : Control
-{
-    public override void _Ready()
-    {
-        var uiScale = GetNode<Slider>("UIScale");
-        uiScale.Value = AccessibilitySettingsServer.GetUiScale();
-        uiScale.ValueChanged += value => AccessibilitySettingsServer.SetUiScale((float)value);
-        GetNode<CheckButton>("HighContrast").Toggled += on => AccessibilitySettingsServer.SetColorScheme(on
-            ? AccessibilitySettingsServer.ColorScheme.HighContrastDark
-            : AccessibilitySettingsServer.ColorScheme.Default);
-        GetNode<CheckButton>("SpeakFocus").Toggled += on => AccessibilitySettingsServer.SetSpeakFocusedControls(on);
-        GetNode<Button>("PlayButton").AccessibilityName = "Start the game";
-    }
-
-    public void OpenPanel()
-    {
-        Tween tween = CreateTween();
-        tween.TweenProperty(GetNode("Panel"), "position:y", 0.0, AccessibilitySettingsServer.GetAnimationDuration(0.3));
-    }
-}
+AccessibilitySettingsServer.Singleton.ApplyMode = SettingsServer.ApplyModeEnum.Manual;
+GD.Print(AccessibilitySettingsServer.GetUiScale());
+AccessibilitySettingsServer.SetUiScale(1.5f);
+AccessibilitySettingsServer.SetColorScheme(AccessibilitySettingsServer.ColorScheme.HighContrastDark);
+AccessibilitySettingsServer.SetSpeakFocusedControls(true);
+AccessibilitySettingsServer.Singleton.Apply();
+AccessibilitySettingsServer.Singleton.Save();
+double duration = AccessibilitySettingsServer.GetAnimationDuration(0.3);
 ```
 
 **C++ (GDExtension)**
 ```cpp
 #include <godot_cpp/classes/accessibility_settings_server.hpp>
-#include <godot_cpp/classes/tween.hpp>
-
 using namespace godot;
 
-void OptionsMenu::_on_high_contrast_toggled(bool p_on) {
-	AccessibilitySettingsServer::get_singleton()->set_color_scheme(p_on
-			? AccessibilitySettingsServer::COLOR_SCHEME_HIGH_CONTRAST_DARK
-			: AccessibilitySettingsServer::COLOR_SCHEME_DEFAULT);
-}
-
-void OptionsMenu::open_panel() {
-	Ref<Tween> tween = create_tween();
-	double duration = AccessibilitySettingsServer::get_singleton()->get_animation_duration(0.3);
-	tween->tween_property(get_node<Control>("Panel"), "position:y", 0.0, duration);
-}
+AccessibilitySettingsServer *access = AccessibilitySettingsServer::get_singleton();
+access->set_apply_mode(SettingsServer::APPLY_MODE_MANUAL);
+access->set_ui_scale(1.5);
+access->set_color_scheme(AccessibilitySettingsServer::COLOR_SCHEME_HIGH_CONTRAST_DARK);
+access->set_speak_focused_controls(true);
+access->apply();
+access->save();
+double duration = access->get_animation_duration(0.3);
 ```
 
-In C#, the static class `AccessibilitySettingsServer` has the methods of this domain; the methods of `SettingsServer` (`Save()`, `ResetToDefaults()`, `ValueChanged`, ...) are on `AccessibilitySettingsServer.Singleton`.
+## Values
 
-## Color schemes
+One record, `AccessibilitySettings`. "Game-side" values are never pushed to the engine: your game reads them. Defaults for reduced motion, reduced transparency and increased contrast (`COLOR_SCHEME_HIGH_CONTRAST_DARK`) come from the operating system when the domain starts; a saved value wins.
 
-`AccessibilityColorScheme` is a resource with the colors text, field text, ok, problem, caution, selection, focus, surface, accent, border, accent border and a border width. Two schemes are built in (`create_high_contrast_dark()`, `create_high_contrast_light()`). An own scheme is a `.tres` file:
+| Name | Type | Default | Applied to | Restart | Unsupported on |
+|---|---|---|---|---|---|
+| `ui_scale` | `float` | `1.0` | root `Window.content_scale_factor`, multiplied with the factor of [Video-Window-Settings](Video-Window-Settings) | no | - |
+| `font_size_factor` | `float` | `1.0` | default font size of the overlay theme | no | - |
+| `color_scheme` | `AccessibilitySettingsServer.ColorScheme` | `0` (default) | overlay theme of the root window | no | - |
+| `custom_color_scheme_path` | `String` | `""` | an `AccessibilityColorScheme` for `COLOR_SCHEME_CUSTOM` | no | - |
+| `focus_outline_width` | `int` (px) | `0` (theme's own) | `focus` style box of the built-in controls | no | - |
+| `speak_focused_controls` | `bool` | `false` | `TTSServer` speaks the focused control | no | Linux needs speech-dispatcher; silent while a screen reader is active |
+| `speech_persona` | `String` | `""` (default persona) | the `TTSPersona` that speaks | no | - |
+| `reduce_motion`, `reduce_transparency` | `bool` | OS value | game-side: see `get_animation_duration()`, `get_motion_scale()` | no | no OS default on Android, iOS, Web |
+| `colorblind_mode` | `ColorblindMode` | `0` (none) | game-side: the engine applies no filter | no | - |
+| `subtitles_enabled`, `subtitle_scale` | `bool`, `float` | `false`, `1.0` | game-side: see `scale_subtitle_font_size()` | no | - |
 
-**GDScript**
-```gdscript
-func use_sepia_scheme():
-	AccessibilitySettingsServer.set_custom_color_scheme_path("res://ui/sepia_scheme.tres")
-	AccessibilitySettingsServer.set_color_scheme(AccessibilitySettingsServer.COLOR_SCHEME_CUSTOM)
 
+## Methods worth knowing
 
-# UI that the game draws itself follows the scheme.
-func _ready():
-	AccessibilitySettingsServer.color_scheme_changed.connect(func(_scheme): queue_redraw())
-
-
-func _draw():
-	draw_rect(Rect2(0, 0, 200 * health, 16), AccessibilitySettingsServer.get_scheme_color(&"problem", Color.RED))
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    AccessibilitySettingsServer.Singleton.Connect("color_scheme_changed", Callable.From<AccessibilityColorScheme>(_ => QueueRedraw()));
-}
-
-public override void _Draw()
-{
-    DrawRect(new Rect2(0, 0, 200 * Health, 16), AccessibilitySettingsServer.GetSchemeColor("problem", Colors.Red));
-}
-```
-
-**C++ (GDExtension)**
-```cpp
-void HealthBar::_draw() {
-	Color color = AccessibilitySettingsServer::get_singleton()->get_scheme_color("problem", Color(1, 0, 0));
-	draw_rect(Rect2(0, 0, 200 * health, 16), color);
-}
-```
-
-**How the overlay works:** the domain builds a theme and sets it as `theme` of the root window: a copy of the root window's previous theme (if the game set one) plus the items the player changed. It is also put first in the default theme context, so Controls under a plain `Node` or `Node2D` (not below a `Window`) get it too. Theme changes reach Controls from the next frame. The theme lookup asks the root window's theme before the project theme and the default theme, so the overlay wins for built-in controls, and every item it does not set still comes from the project theme, which is never modified. The item names come from the type list of the default theme; only flat style boxes are recolored (empty ones such as the `Label` background stay empty). Themes set on the game's own nodes win over the overlay: use `get_scheme_color()` or `get_overlay_theme()` there. When all theme values are back at their defaults, the root window gets its previous theme back.
-
-## Spoken focus
-
-With `speak_focused_controls` on, every control that gets the focus in the root window is spoken with `TTSServer`, using the persona named in `speech_persona` (the default persona if it is empty or unknown). The newly focused control interrupts the previous one. The text is, in this order: `accessibility_name`, the `text` property (`Button`, `Label`, `LineEdit`, ...), `placeholder_text`, `tooltip_text`. Give icon buttons an `accessibility_name`. `speak_control()` speaks any control on demand, for example for a "read aloud" button.
-
-Screen readers (AccessKit) speak the focused control themselves; while `DisplayServer.accessibility_screen_reader_active()` reports one, the domain stays silent. Spoken focus is off by default.
-
-## Behavior
-
-- **When applied:** `APPLY_PHASE_SCENE`, after the root window and the theme database exist, before the main scene is loaded. A saved UI scale of 150 % and a high-contrast scheme are on screen in the first frame.
-- **UI scale and video window:** both domains own a part of the root's `content_scale_factor`; the root gets `video factor × ui_scale`. `VideoWindowSettingsServer.get_content_scale_factor()` keeps returning its own part. With `content_scale_stretch` set to integer, Godot rounds the product down.
-- **Defaults from the OS:** `accessibility_should_reduce_animation()`, `accessibility_should_reduce_transparency()` and `accessibility_should_increase_contrast()` (→ `COLOR_SCHEME_HIGH_CONTRAST_DARK`) are read when the domain starts. A value the player saved wins.
-- **Signals:** `value_changed` and `applied` of `SettingsServer` for every value, `color_scheme_changed` when the applied scheme changes.
-- **Storage:** single record, INI or JSON, never CSV; only values that differ from the defaults are written, for example `ui_scale=1.5`. Project defaults: `settings/defaults/accessibility` (an `AccessibilitySettings` `.tres`).
-
-## Platforms
-
-| Platform | Notes |
+| Method | Use |
 |---|---|
-| Windows, macOS | everything; OS defaults for reduced motion, transparency and contrast and screen reader detection in builds with AccessKit |
-| Linux | everything; OS defaults depend on the desktop; spoken focus needs speech-dispatcher |
-| Android, iOS | everything; no OS defaults (the query returns -1), spoken focus with the system voice |
-| Web | everything; the file lives in IndexedDB through `user://`; no OS defaults; spoken focus with the Web Speech API where the browser has voices |
+| `get/set_ui_scale()`, `get/set_font_size_factor()`, `get/set_color_scheme()`, `get/set_focus_outline_width()` | theme and scale values |
+| `scale_font_size(size)`, `scale_subtitle_font_size(size)` | font sizes of your own UI with the factors applied |
+| `get_animation_duration(duration)`, `get_motion_scale()`, `is_reducing_motion()` | respect reduced motion in tweens and shakes |
+| `get_scheme_color(role, default)`, `get_active_color_scheme()`, `get_overlay_theme()` | colors for UI that your game draws itself, or a theme for sub-windows |
+| `speak_control(control)`, `get_control_speech_text(control)` | speak a control on demand ("read aloud") |
+| `is_screen_reader_active()`, `is_reducing_transparency()`, `is_subtitles_enabled()` | state queries |
+| `is_value_supported(name)`, `apply()`, `revert()`, `reset_to_defaults()`, `reset_value()`, `save()` | from `SettingsServer`; in C# through `Singleton` |
 
-Changing a theme value rebuilds the overlay theme once (a walk over the default theme's types, well below a millisecond); nothing runs per frame, no threads.
 
-## Limitations
+## Signals
 
-- No colorblind filter (post processing); `colorblind_mode` is stored for the game.
-- Only the root window: embedded sub-windows have their own focus and theme. Set `get_overlay_theme()` on them if they should match.
-- Theme types of the game (type variations, custom types) are not recolored automatically.
-- No screen reader support beyond speaking focused controls; AccessKit is unchanged.
-- Main thread only, like every settings server.
+The signals of `SettingsServer`, plus one of the domain.
+
+| Signal | When it fires | Typical use |
+|---|---|---|
+| `value_changed(name, value)` | a pending value changed (in manual mode before it is applied) | update the control of that value |
+| `applied(names)` | values were pushed to the engine, also when a canceled confirmation restores the old ones | refresh dependent UI |
+| `reset()` | after `reset_to_defaults()` | reload all controls |
+| `loaded()` | `load()` finished, also without a file | fill the menu at startup |
+| `saved()` | `save()` wrote the file | show a "saved" hint |
+| `read_from_engine_finished()` | `read_from_engine()` finished | resync the menu with the engine |
+| `restart_required(names)` | a restart-flagged value differs from the one the engine started with | show a restart hint |
+| `confirmation_requested(timeout_sec)`, `confirmation_finished(kept)` | `apply_with_confirmation()` started or ended | countdown dialog with keep and revert |
+| `color_scheme_changed(scheme)` | the applied color scheme changed (`null` for the default scheme) | redraw UI that the game draws itself |
+
+
+## Storage
+
+| | |
+|---|---|
+| File | `user://settings/accessibility.ini` |
+| Format | one record: INI (default), JSON, XML or TOML, never CSV |
+| Project defaults | OS accessibility values at startup; a resource in `settings/defaults/accessibility` replaces them |
+
+Only values that differ from the defaults are written, for example `ui_scale=1.5`.
+
+<!-- storage: per-domain path pending #15 -->
+
+Other project settings: `settings/storage/format` (INI by default), `settings/storage/autosave` (default `true`, saves at the end of the frame after a change). All settings of the base: [Settings-Servers](Settings-Servers#project-settings).
+
+## Notes
+
+- Color schemes: `AccessibilityColorScheme` holds text, field text, ok, problem, caution, selection, focus, surface, accent and border colors and a border width; `create_high_contrast_dark()` and `create_high_contrast_light()` are built in, an own scheme is a `.tres` file named by `custom_color_scheme_path`. Only flat style boxes of the built-in controls are recolored; themes on the game's own nodes win over the overlay, so use `get_scheme_color()` or `get_overlay_theme()` there.
+- Spoken focus speaks `accessibility_name`, then `text`, `placeholder_text`, `tooltip_text`; the newly focused control interrupts the previous one.
+- Only the root window is themed; embedded sub-windows need `get_overlay_theme()` set by hand. No colorblind filter and no screen reader support beyond speaking focus (AccessKit is unchanged).
+- Platforms: Windows and macOS read OS defaults for motion, transparency and contrast; Linux depends on the desktop; Android and iOS have no OS defaults; the Web speaks with the Web Speech API where the browser has voices (file in IndexedDB).
+- Changing a theme value rebuilds the overlay theme once; nothing runs per frame.
+
+## UI binding
+
+A UI scale slider, a high-contrast check box and a spoken-focus check box call the typed setters. Menus with Apply and Cancel, confirmation dialogs and option lists: [Settings-Servers](Settings-Servers#apply-modes-and-the-options-menu).
 
 Classes: [AccessibilitySettingsServer](Class-AccessibilitySettingsServer), [AccessibilitySettings](Class-AccessibilitySettings), [AccessibilityColorScheme](Class-AccessibilityColorScheme), [SettingsServer](Class-SettingsServer).
 Issue: #27

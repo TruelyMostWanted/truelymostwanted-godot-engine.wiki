@@ -1,158 +1,136 @@
 # Input settings
 
-`InputSettingsServer` (domain `input`) is a ready-made settings domain on the base of [Settings-Servers](Settings-Servers). It is an engine singleton, started automatically. It stores the classic input options of a game (sensitivity, invert axes, deadzone, vibration, toggle or hold) in `user://settings/input.ini`, and offers helpers that apply them. A change is applied at once and saved at the end of the frame (autosave).
-
-No engine API reads "mouse sensitivity" or "invert Y", so these values are **game-side values**: the engine stores, validates, saves and signals them, and the game applies them through the helpers. `Input` itself is never changed, so the GUI and games that scale on their own are not affected. Three values do reach `Input` at once.
-
-| Setting | Engine target |
-|---|---|
-| `keyboard_`/`mouse_`/`gamepad_` + `sensitivity` (0.01 to 10), `x_inverted`, `y_inverted` | none: `apply_to_vector()`, `apply_to_mouse_motion()`, `apply_to_stick()` |
-| `mouse_smoothing` (0 to 0.95), `gamepad_deadzone` (0 to 0.95, radial) | none: `apply_to_mouse_motion()`, `apply_to_stick()` |
-| `mouse_confined` | `Input.mouse_mode` through `set_mouse_captured()` |
-| `vibration_enabled`, `vibration_strength` | none: `vibrate()` |
-| `toggle_actions` (actions that toggle instead of hold) | none: `is_action_active()` |
-| `first_player_device_id`, `allow_keyboard_for_current_player` | none: `is_player_event()` |
-| `emulate_mouse_from_touch`, `emulate_touch_from_mouse`, `use_accumulated_input` | `Input`, at once |
+`InputSettingsServer` (domain `input`) covers how input feels: sensitivity and axis inversion per device (keyboard, mouse, gamepad), gamepad deadzone, mouse smoothing, vibration, toggle-or-hold actions, first-player device and the input options of the engine. Three values are pushed to `Input` (`emulate_mouse_from_touch`, `emulate_touch_from_mouse`, `use_accumulated_input`); the rest is read by helpers such as `get_look_vector()`, `apply_to_stick()` and `is_action_active()` that your game calls. Applied in `APPLY_PHASE_SERVERS`.
 
 <!-- toc -->
 **Contents**
 
 1\. [Quick start](#quick-start)<br>
-2\. [Options menu](#options-menu)<br>
-3\. [Behavior](#behavior)<br>
-4\. [Platforms](#platforms)<br>
-5\. [Limitations](#limitations)
+2\. [Values](#values)<br>
+3\. [Methods worth knowing](#methods-worth-knowing)<br>
+4\. [Signals](#signals)<br>
+5\. [Storage](#storage)<br>
+6\. [Notes](#notes)<br>
+7\. [UI binding](#ui-binding)
 <!-- /toc -->
 
 ## Quick start
 
-A first-person camera that respects the player's options: mouse look, stick look and a crouch that toggles or holds.
+Read, change, apply and save through the server, then use the helpers in your input code. In C#, the methods of `SettingsServer` go through `Singleton`.
 
 **GDScript**
 ```gdscript
-extends CharacterBody3D
-
-
-func _ready():
-	InputSettingsServer.set_mouse_captured(true)
-
-
-func _unhandled_input(event):
-	var look := InputSettingsServer.get_look_vector(event) # Mouse motion; zero for other events.
-	rotate_y(-look.x * 0.002)
-	$Camera3D.rotate_x(-look.y * 0.002)
-
-
-func _physics_process(delta):
-	var stick := Input.get_vector("look_left", "look_right", "look_up", "look_down", 0.0)
-	var look := InputSettingsServer.apply_to_stick(stick) # Deadzone, sensitivity, inversion.
-	rotate_y(-look.x * 3.0 * delta)
-	var crouching := InputSettingsServer.is_action_active("crouch") # Toggle or hold, as the player chose.
-	if Input.is_action_just_pressed("jump"):
-		InputSettingsServer.vibrate(0, 0.3, 0.6, 0.1) # Scaled by vibration_strength, nothing if off.
+InputSettingsServer.apply_mode = SettingsServer.APPLY_MODE_MANUAL  # optional, default applies at once
+print(InputSettingsServer.get_sensitivity(InputSettingsServer.DEVICE_MOUSE))  # read
+InputSettingsServer.set_sensitivity(InputSettingsServer.DEVICE_MOUSE, 1.5)    # change (pending)
+InputSettingsServer.set_y_inverted(InputSettingsServer.DEVICE_MOUSE, true)
+InputSettingsServer.apply()
+InputSettingsServer.save()
+# In the game: settings applied to raw input.
+var look := InputSettingsServer.get_look_vector(event)
 ```
 
 **C#**
 ```csharp
-using Godot;
-
-public partial class Player : CharacterBody3D
-{
-    public override void _Ready()
-    {
-        InputSettingsServer.SetMouseCaptured(true);
-    }
-
-    public override void _UnhandledInput(InputEvent @event)
-    {
-        Vector2 look = InputSettingsServer.GetLookVector(@event);
-        RotateY(-look.X * 0.002f);
-        GetNode<Camera3D>("Camera3D").RotateX(-look.Y * 0.002f);
-    }
-
-    public override void _PhysicsProcess(double delta)
-    {
-        Vector2 stick = Input.GetVector("look_left", "look_right", "look_up", "look_down", 0.0f);
-        Vector2 look = InputSettingsServer.ApplyToStick(stick);
-        RotateY(-look.X * 3.0f * (float)delta);
-        bool crouching = InputSettingsServer.IsActionActive("crouch");
-        if (Input.IsActionJustPressed("jump"))
-        {
-            InputSettingsServer.Vibrate(0, 0.3f, 0.6f, 0.1f);
-        }
-    }
-}
+InputSettingsServer.Singleton.ApplyMode = SettingsServer.ApplyModeEnum.Manual;
+GD.Print(InputSettingsServer.GetSensitivity(InputSettingsServer.Device.Mouse));
+InputSettingsServer.SetSensitivity(InputSettingsServer.Device.Mouse, 1.5f);
+InputSettingsServer.SetYInverted(InputSettingsServer.Device.Mouse, true);
+InputSettingsServer.Singleton.Apply();
+InputSettingsServer.Singleton.Save();
+Vector2 look = InputSettingsServer.GetLookVector(@event);
 ```
 
 **C++ (GDExtension)**
 ```cpp
-#include <godot_cpp/classes/input.hpp>
 #include <godot_cpp/classes/input_settings_server.hpp>
-
 using namespace godot;
 
-void Player::_unhandled_input(const Ref<InputEvent> &p_event) {
-	Vector2 look = InputSettingsServer::get_singleton()->get_look_vector(p_event);
-	rotate_y(-look.x * 0.002f);
-}
-
-void Player::_physics_process(double p_delta) {
-	InputSettingsServer *input_settings = InputSettingsServer::get_singleton();
-	Vector2 stick = Input::get_singleton()->get_vector("look_left", "look_right", "look_up", "look_down", 0.0f);
-	rotate_y(-input_settings->apply_to_stick(stick).x * 3.0f * p_delta);
-	bool crouching = input_settings->is_action_active("crouch");
-}
+InputSettingsServer *input = InputSettingsServer::get_singleton();
+input->set_apply_mode(SettingsServer::APPLY_MODE_MANUAL);
+input->set_sensitivity(InputSettingsServer::DEVICE_MOUSE, 1.5);
+input->set_y_inverted(InputSettingsServer::DEVICE_MOUSE, true);
+input->apply();
+input->save();
+Vector2 look = input->get_look_vector(p_event);
 ```
 
-Pass the raw stick (deadzone `0.0` in `get_vector()`), otherwise the deadzone is applied twice. In C#, the static class `InputSettingsServer` has the methods of this domain; the methods of `SettingsServer` (`Save()`, `ResetToDefaults()`, `ValueChanged`, ...) are on `InputSettingsServer.Singleton`.
+## Values
 
-## Options menu
+One record, `InputSettings`. `<device>` is `keyboard`, `mouse` or `gamepad`.
 
-**GDScript**
-```gdscript
-func _ready():
-	$MouseSensitivity.value = InputSettingsServer.get_sensitivity(InputSettingsServer.DEVICE_MOUSE)
-	$MouseSensitivity.value_changed.connect(func(value): InputSettingsServer.set_sensitivity(InputSettingsServer.DEVICE_MOUSE, value))
-	$InvertY.button_pressed = InputSettingsServer.is_y_inverted(InputSettingsServer.DEVICE_MOUSE)
-	$InvertY.toggled.connect(func(on): InputSettingsServer.set_y_inverted(InputSettingsServer.DEVICE_MOUSE, on))
-	$ToggleCrouch.toggled.connect(_on_toggle_crouch)
+| Name | Type | Default | Applied to | Restart | Unsupported on |
+|---|---|---|---|---|---|
+| `<device>_sensitivity` | `float`, 0.01 to 10 | `1.0` | helpers (`apply_to_vector()`, `get_look_vector()`) | no | mouse values unused without a mouse |
+| `<device>_x_inverted`, `<device>_y_inverted` | `bool` | `false` | helpers | no | - |
+| `gamepad_deadzone` | `float`, 0 to 0.95 | `0.2` | `apply_to_stick()` | no | - |
+| `mouse_smoothing` | `float`, 0 to 0.95 | `0.0` | `apply_to_mouse_motion()` | no | - |
+| `vibration_enabled` | `bool` | `true` | `vibrate()` | no | where the OS has no rumble |
+| `vibration_strength` | `float`, 0 to 1 | `1.0` | `vibrate()` | no | browser-dependent on the Web |
+| `toggle_actions` | `PackedStringArray` | `[]` | `is_action_active()` | no | - |
+| `first_player_device_id` | `int` | `-1` (any joypad) | `is_player_event()` | no | - |
+| `allow_keyboard_for_current_player` | `bool` | `true` | `is_player_event()` | no | - |
+| `mouse_confined` | `bool` | `false` | `set_mouse_captured(false)` shows the mouse confined | no | `MOUSE_MODE_CONFINED` not in browsers |
+| `emulate_mouse_from_touch` | `bool` | project setting | `Input.emulate_mouse_from_touch` | no | - |
+| `emulate_touch_from_mouse` | `bool` | project setting | `Input.emulate_touch_from_mouse` | no | - |
+| `use_accumulated_input` | `bool` | `true` | `Input.use_accumulated_input` | no | - |
 
 
-func _on_toggle_crouch(on):
-	var actions := InputSettingsServer.get_toggle_actions()
-	if on and not actions.has("crouch"):
-		actions.append("crouch")
-	elif not on:
-		actions.erase("crouch")
-	InputSettingsServer.set_toggle_actions(actions)
-```
+## Methods worth knowing
 
-The helpers read the pending values, so a slider takes effect while it is dragged. Out-of-range values are clamped; `toggle_actions` drops empty names and duplicates.
-
-## Behavior
-
-- **When applied:** `APPLY_PHASE_SERVERS`, after `Main::setup2()` has set the touch emulation from the project settings. The defaults of the three `Input` options are the values the engine has at that point, so they follow the project settings.
-- **Mouse:** `get_look_vector()` uses `InputEventMouseMotion.screen_relative` (independent of the stretch mode). Smoothing blends each result with the previous one; call `apply_to_mouse_motion()` once per event and `reset_mouse_smoothing()` after a teleport.
-- **Gamepad:** `apply_to_stick()` uses a radial deadzone and rescales the rest to 0..1 before the sensitivity. `get_look_vector()` of a right-stick event reads the whole right stick of that device.
-- **Toggle or hold:** `is_action_active()` returns `Input.is_action_pressed()` for hold actions; a toggle action flips on each press. Call it every frame from `_process()` or `_physics_process()` (not both); several calls in one frame return the same state. `reset_action_states()` switches all toggles off.
-- **Mouse mode:** not stored, because games switch it all the time. `set_mouse_captured(true)` captures the mouse in gameplay; `set_mouse_captured(false)` shows it, confined to the window if `mouse_confined` is on.
-- **Storage:** single record, INI or JSON, never CSV; only values that differ from the defaults are written, for example `mouse_y_inverted=true`. Project defaults: `settings/defaults/input` (an `InputSettings` `.tres`).
-
-## Platforms
-
-| Platform | Notes |
+| Method | Use |
 |---|---|
-| Windows, Linux, macOS | everything |
-| Android, iOS | the touch emulation options matter most here; mouse values are stored but unused without a mouse; gamepad vibration where the OS supports it |
-| Web | everything is stored (IndexedDB through `user://`); capturing the mouse needs a user gesture (pointer lock); browsers do not support `MOUSE_MODE_CONFINED`; gamepad vibration depends on the browser |
+| `get_look_vector(event)` | mouse motion or right stick with all settings applied |
+| `apply_to_mouse_motion(relative)`, `apply_to_stick(axis)`, `apply_to_vector(device, vector)` | the same steps for your own input code |
+| `get/set_sensitivity(device)`, `is/set_x_inverted(device)`, `is/set_y_inverted(device)` | per device (`DEVICE_KEYBOARD`, `DEVICE_MOUSE`, `DEVICE_GAMEPAD`) |
+| `is_action_active(action)`, `is_toggle_action()`, `reset_action_states()` | toggle or hold (call once per frame) |
+| `vibrate(device, weak, strong, duration)` | rumble scaled by `vibration_strength` |
+| `is_player_event(event)` | whether an event belongs to the first player |
+| `set_mouse_captured(captured)` | capture the mouse in gameplay, show it (confined if set) in menus; not stored |
+| `reset_mouse_smoothing()` | after a teleport or when the mouse is captured again |
+| `is_value_supported(name)`, `apply()`, `revert()`, `reset_to_defaults()`, `reset_value()`, `save()` | from `SettingsServer`; in C# through `Singleton` |
 
-The helpers are a few float operations per call, no allocations, no threads.
 
-## Limitations
+## Signals
 
-- No key bindings (see the issue on input remapping), no per-player settings for local multiplayer beyond `first_player_device_id`.
+The signals of `SettingsServer`; the domain adds none.
+
+| Signal | When it fires | Typical use |
+|---|---|---|
+| `value_changed(name, value)` | a pending value changed (in manual mode before it is applied) | update the control of that value |
+| `applied(names)` | values were pushed to the engine, also when a canceled confirmation restores the old ones | refresh dependent UI |
+| `reset()` | after `reset_to_defaults()` | reload all controls |
+| `loaded()` | `load()` finished, also without a file | fill the menu at startup |
+| `saved()` | `save()` wrote the file | show a "saved" hint |
+| `read_from_engine_finished()` | `read_from_engine()` finished | resync the menu with the engine |
+| `restart_required(names)` | a restart-flagged value differs from the one the engine started with | show a restart hint |
+| `confirmation_requested(timeout_sec)`, `confirmation_finished(kept)` | `apply_with_confirmation()` started or ended | countdown dialog with keep and revert |
+
+
+## Storage
+
+| | |
+|---|---|
+| File | `user://settings/input.ini` |
+| Format | one record: INI (default), JSON, XML or TOML, never CSV |
+| Project defaults | `settings/defaults/input` (`InputSettings` `.tres`); the three `Input` options default to the project settings |
+
+Only values that differ from the defaults are written, for example `mouse_y_inverted=true`.
+
+<!-- storage: per-domain path pending #15 -->
+
+Other project settings: `settings/storage/format` (INI by default), `settings/storage/autosave` (default `true`, saves at the end of the frame after a change). All settings of the base: [Settings-Servers](Settings-Servers#project-settings).
+
+## Notes
+
 - The values are not applied inside `Input`: a game that does not call the helpers sees raw input.
-- Main thread only, like every settings server.
+- Mouse mode is not stored, because games switch it all the time. On the Web, capturing the mouse needs a user gesture.
+- Key bindings are a separate domain: [Key-Bindings](Key-Bindings).
+- Not covered: per-player settings for local multiplayer beyond `first_player_device_id`.
+
+## UI binding
+
+Sliders and check boxes call the typed setters. Menus with Apply and Cancel, confirmation dialogs and option lists: [Settings-Servers](Settings-Servers#apply-modes-and-the-options-menu).
 
 Classes: [InputSettingsServer](Class-InputSettingsServer), [InputSettings](Class-InputSettings), [SettingsServer](Class-SettingsServer).
 Issue: #19

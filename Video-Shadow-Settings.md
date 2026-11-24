@@ -1,175 +1,130 @@
 # Video shadow settings
 
-A ready-made settings domain on the base of [Settings-Servers](Settings-Servers) covers the shadow options of a graphics menu: shadow resolution, bit depth, how many omni and spot light shadows fit, and how soft the shadow edges are. It is an engine singleton, started automatically.
-
-- `VideoShadowSettingsServer` (domain `video_shadow`): the directional shadow map, the positional shadow atlas (omni and spot lights) and the soft shadow filter quality. It loads `user://settings/video_shadow.ini` when the root viewport exists, before the main scene is loaded, and pushes every change at once.
-
-| Setting | Engine target | Takes effect |
-|---|---|---|
-| `directional_shadow_atlas_size`, `directional_shadow_16_bits` | `RenderingServer.directional_shadow_atlas_set_size(size, is_16bits)` (global) | at once |
-| `directional_soft_shadow_filter_quality` | `RenderingServer.directional_soft_shadow_filter_set_quality()` (global) | at once |
-| `positional_shadow_atlas_size` | `Viewport.positional_shadow_atlas_size` | at once |
-| `positional_shadow_atlas_16_bits` | `Viewport.positional_shadow_atlas_16_bits` | at once |
-| `positional_shadow_atlas_quad_0` … `_3` | `Viewport.set_positional_shadow_atlas_quadrant_subdiv()` | at once |
-| `positional_soft_shadow_filter_quality` | `RenderingServer.positional_soft_shadow_filter_set_quality()` (global) | at once |
+`VideoShadowSettingsServer` (domain `video_shadow`) covers shadow quality: the size and bit depth of the directional shadow map and the positional (omni and spot) shadow atlas, the subdivision of its four quadrants and the soft shadow filter quality of both light kinds. It applies to the root viewport (atlas values) and `RenderingServer` (directional atlas and filter quality, global) in `APPLY_PHASE_SCENE`.
 
 <!-- toc -->
 **Contents**
 
 1\. [Quick start](#quick-start)<br>
-2\. [Quadrant subdivisions](#quadrant-subdivisions)<br>
-3\. [Further viewports](#further-viewports)<br>
-4\. [Behavior](#behavior)<br>
-5\. [Renderers](#renderers)<br>
-6\. [Platforms](#platforms)<br>
-7\. [Limitations](#limitations)
+2\. [Values](#values)<br>
+3\. [Methods worth knowing](#methods-worth-knowing)<br>
+4\. [Signals](#signals)<br>
+5\. [Storage](#storage)<br>
+6\. [Notes](#notes)<br>
+7\. [UI binding](#ui-binding)
 <!-- /toc -->
 
 ## Quick start
 
+Read, change, apply and save through the server. In C#, the methods of `SettingsServer` go through `Singleton`.
+
 **GDScript**
 ```gdscript
-func _ready():
-	$ShadowSize.value = VideoShadowSettingsServer.get_directional_shadow_atlas_size()
-	$ShadowQuality.selected = VideoShadowSettingsServer.get_directional_soft_shadow_filter_quality()
-	$OmniShadows.button_pressed = VideoShadowSettingsServer.get_positional_shadow_atlas_size() > 0
-
-
-func _on_shadow_size_value_changed(value):
-	# Rounded up to a power of two and clamped to 256..16384. Applied and saved at once.
-	VideoShadowSettingsServer.set_directional_shadow_atlas_size(int(value))
-
-
-func _on_shadow_quality_item_selected(index):
-	VideoShadowSettingsServer.set_directional_soft_shadow_filter_quality(index as RenderingServer.ShadowQuality)
-	VideoShadowSettingsServer.set_positional_soft_shadow_filter_quality(index as RenderingServer.ShadowQuality)
-
-
-func _on_omni_shadows_toggled(enabled):
-	# 0 turns omni and spot light shadows off.
-	VideoShadowSettingsServer.set_positional_shadow_atlas_size(4096 if enabled else 0)
+VideoShadowSettingsServer.apply_mode = SettingsServer.APPLY_MODE_MANUAL  # optional, default applies at once
+print(VideoShadowSettingsServer.get_directional_shadow_atlas_size())      # read
+VideoShadowSettingsServer.set_directional_shadow_atlas_size(2048)         # change (pending)
+VideoShadowSettingsServer.set_directional_soft_shadow_filter_quality(RenderingServer.SHADOW_QUALITY_SOFT_LOW)
+VideoShadowSettingsServer.set_positional_shadow_atlas_size(0)             # 0 turns omni and spot shadows off
+VideoShadowSettingsServer.apply()
+VideoShadowSettingsServer.save()
 ```
 
 **C#**
 ```csharp
-public override void _Ready()
-{
-    GetNode<SpinBox>("ShadowSize").Value = VideoShadowSettingsServer.GetDirectionalShadowAtlasSize();
-    GetNode<OptionButton>("ShadowQuality").Selected = (int)VideoShadowSettingsServer.GetDirectionalSoftShadowFilterQuality();
-    GetNode<CheckBox>("OmniShadows").ButtonPressed = VideoShadowSettingsServer.GetPositionalShadowAtlasSize() > 0;
-}
-
-private void OnShadowSizeValueChanged(double value) => VideoShadowSettingsServer.SetDirectionalShadowAtlasSize((int)value);
-
-private void OnShadowQualityItemSelected(long index)
-{
-    VideoShadowSettingsServer.SetDirectionalSoftShadowFilterQuality((RenderingServer.ShadowQuality)index);
-    VideoShadowSettingsServer.SetPositionalSoftShadowFilterQuality((RenderingServer.ShadowQuality)index);
-}
-
-private void OnOmniShadowsToggled(bool enabled) => VideoShadowSettingsServer.SetPositionalShadowAtlasSize(enabled ? 4096 : 0);
+VideoShadowSettingsServer.Singleton.ApplyMode = SettingsServer.ApplyModeEnum.Manual;
+GD.Print(VideoShadowSettingsServer.GetDirectionalShadowAtlasSize());
+VideoShadowSettingsServer.SetDirectionalShadowAtlasSize(2048);
+VideoShadowSettingsServer.SetDirectionalSoftShadowFilterQuality(RenderingServer.ShadowQuality.SoftLow);
+VideoShadowSettingsServer.SetPositionalShadowAtlasSize(0);
+VideoShadowSettingsServer.Singleton.Apply();
+VideoShadowSettingsServer.Singleton.Save();
 ```
 
 **C++ (GDExtension)**
 ```cpp
 #include <godot_cpp/classes/video_shadow_settings_server.hpp>
+using namespace godot;
 
 VideoShadowSettingsServer *shadow = VideoShadowSettingsServer::get_singleton();
+shadow->set_apply_mode(SettingsServer::APPLY_MODE_MANUAL);
 shadow->set_directional_shadow_atlas_size(2048);
 shadow->set_directional_soft_shadow_filter_quality(RenderingServer::SHADOW_QUALITY_SOFT_LOW);
-shadow->set_positional_soft_shadow_filter_quality(RenderingServer::SHADOW_QUALITY_SOFT_LOW);
+shadow->set_positional_shadow_atlas_size(0);
+shadow->apply();
+shadow->save();
 ```
 
-Startup: `video_shadow` is applied in `APPLY_PHASE_SCENE` (before the main scene). See [Settings-Servers](Settings-Servers).
+## Values
 
-## Quadrant subdivisions
+One record, `VideoShadowSettings`. Sizes are rounded up to a power of two and clamped to 256 to 16384 (the stored value is the size the atlas really gets); `0` is allowed for the positional atlas. All values work in every renderer.
 
-The positional shadow atlas is split into four quadrants; each is split again into 1, 4, 16, 64, 256 or 1024 cells (or disabled). Every omni or spot light that casts a shadow takes one cell; closer lights get a cell in a quadrant with fewer, larger cells. More cells allow more shadowed lights at once, each with a smaller shadow.
+| Name | Type | Default | Applied to | Restart | Unsupported on |
+|---|---|---|---|---|---|
+| `directional_shadow_atlas_size` | `int` | `4096` (`.mobile`: 2048) | `RenderingServer.directional_shadow_atlas_set_size()` (global) | no | - |
+| `directional_shadow_16_bits` | `bool` | `true` | same call | no | - |
+| `directional_soft_shadow_filter_quality` | `RenderingServer.ShadowQuality` | `2` (`.mobile`: hard) | `RenderingServer.directional_soft_shadow_filter_set_quality()` (global) | no | Web: 3 levels only |
+| `positional_shadow_atlas_size` | `int`, `0` = off | `4096` (`.mobile`: 2048) | `Viewport.positional_shadow_atlas_size` | no | - |
+| `positional_shadow_atlas_16_bits` | `bool` | `true` | `Viewport.positional_shadow_atlas_16_bits` | no | - |
+| `positional_shadow_atlas_quad_0` ... `quad_3` | `Viewport.PositionalShadowAtlasQuadrantSubdiv` | `2`, `2`, `3`, `4` | `Viewport.positional_shadow_atlas_quad_*` | no | - |
+| `positional_soft_shadow_filter_quality` | `RenderingServer.ShadowQuality` | `2` (`.mobile`: hard) | `RenderingServer.positional_soft_shadow_filter_set_quality()` (global) | no | Web: 3 levels only |
 
-**GDScript**
-```gdscript
-# Many small lights (for example torches): more, smaller cells.
-for quadrant in 4:
-	VideoShadowSettingsServer.set_positional_shadow_atlas_quadrant_subdiv(quadrant, Viewport.SHADOW_ATLAS_QUADRANT_SUBDIV_64)
-```
+The Compatibility renderer (default on the Web) has three filter levels: hard, PCF 5 samples (`SOFT_LOW`, `SOFT_MEDIUM`) and PCF 13 samples (`SOFT_HIGH`, `SOFT_ULTRA`); `SOFT_VERY_LOW` is hard there.
 
-**C#**
-```csharp
-// The C# names of the numbered constants are awkward; the values are 0 (disabled) to 6 (1024 cells).
-for (int quadrant = 0; quadrant < 4; quadrant++)
-{
-    VideoShadowSettingsServer.SetPositionalShadowAtlasQuadrantSubdiv(quadrant, (Viewport.PositionalShadowAtlasQuadrantSubdiv)4);
-}
-```
 
-**C++ (GDExtension)**
-```cpp
-for (int quadrant = 0; quadrant < 4; quadrant++) {
-	VideoShadowSettingsServer::get_singleton()->set_positional_shadow_atlas_quadrant_subdiv(quadrant, Viewport::SHADOW_ATLAS_QUADRANT_SUBDIV_64);
-}
-```
+## Methods worth knowing
 
-The settings are stored one per quadrant (`positional_shadow_atlas_quad_0` … `_3`), like the `Viewport` properties.
+| Method | Use |
+|---|---|
+| `get/set_directional_shadow_atlas_size()`, `is/set_directional_shadow_16_bits()` | directional shadow map |
+| `get/set_positional_shadow_atlas_size()`, `is/set_positional_shadow_atlas_16_bits()` | positional atlas |
+| `get/set_positional_shadow_atlas_quadrant_subdiv(quadrant, subdiv)` | quadrant `0` to `3` |
+| `get/set_directional_soft_shadow_filter_quality()`, `get/set_positional_soft_shadow_filter_quality()` | soft shadow filter |
+| `get_unsupported_setting_names()`, `is_renderer_supported(name)` | empty in all renderers |
+| `add_viewport(viewport)`, `remove_viewport()`, `has_viewport()` | give extra viewports (a `SubViewport` for the game world) the per-viewport values; the root and every viewport in `get_viewport_group()` get them automatically |
+| `is_value_supported(name)`, `apply()`, `revert()`, `reset_to_defaults()`, `reset_value()`, `save()` | from `SettingsServer`; in C# through `Singleton` |
 
-## Further viewports
 
-The positional atlas values also go to other viewports, for example a `SubViewport` that renders the 3D world:
+## Signals
 
-```gdscript
-# By hand: gets the current values at once and every later change.
-VideoShadowSettingsServer.add_viewport($WorldViewport)
+The signals of `SettingsServer`; the domain adds none.
 
-# Or by group: every Viewport in the group gets the values when it enters the tree.
-$WorldViewport.add_to_group(VideoShadowSettingsServer.get_viewport_group()) # &"video_shadow_settings"
-```
-
-```csharp
-VideoShadowSettingsServer.AddViewport(GetNode<SubViewport>("WorldViewport"));
-GetNode<SubViewport>("WorldViewport").AddToGroup(VideoShadowSettingsServer.GetViewportGroup());
-```
-
-`remove_viewport()` stops the updates; a freed viewport is dropped on its own. The directional shadow map and both filter qualities are global (one per `RenderingServer`), not per viewport.
-
-## Behavior
-
-- **Order:** player's file > project settings. No command-line options.
-- **Defaults** are the project settings `rendering/lights_and_shadows/directional_shadow/{size,16_bits,soft_shadow_filter_quality}` and `rendering/lights_and_shadows/positional_shadow/{atlas_size,atlas_16_bits,atlas_quadrant_0_subdiv … atlas_quadrant_3_subdiv,soft_shadow_filter_quality}` with their feature overrides (`.mobile` gives 2048 px and Hard shadows). A `VideoShadowSettings` resource named in `settings/defaults/video_shadow` replaces them. `reset_to_defaults()` brings the project values back.
-- **Sizes:** rounded up to a power of two, like the renderers do, so the stored value is the size the atlas really gets (3000 becomes 4096). Out of range: clamped to 256 … 16384 with a warning. `positional_shadow_atlas_size = 0` disables omni and spot light shadows (a cheap "off" option).
-- **Invalid enum values** fall back to the default with a warning.
-- **Hitch:** changing a size or a bit depth frees the atlas; the renderer allocates the new one on the next frame that draws shadows and re-renders every shadow in it. Expect one slower frame, which is fine in a settings menu. Setting the same value again costs nothing. Changing the filter quality or a quadrant subdivision costs nothing beyond re-rendering the shadows.
-- **16-bit switch:** Forward+ and Mobile precompile the shadow pipelines only for the bit depths in the project settings. Switching to a depth the project does not use compiles them on first use (one longer hitch, then cached).
-- **Storage:** one record in the format of `settings/storage/format` (INI by default): `user://settings/video_shadow.ini`, plain INI that can be read and edited with any text editor.
-- The global values have no getter in `RenderingServer`: `read_from_engine()` reads the viewport values back from the root viewport and keeps the global ones as pushed.
-- A game that sets these properties on the root viewport itself overwrites the player's values until they are applied again. The domain is never applied to the editor itself.
-
-## Renderers
-
-Forward+, Mobile and Compatibility use every value; `get_unsupported_setting_names()` is empty. The Compatibility renderer has three filter levels only:
-
-| `RenderingServer.ShadowQuality` | Forward+, Mobile | Compatibility |
+| Signal | When it fires | Typical use |
 |---|---|---|
-| `SHADOW_QUALITY_HARD` | hard | hard |
-| `SHADOW_QUALITY_SOFT_VERY_LOW` | soft, few samples | hard |
-| `SHADOW_QUALITY_SOFT_LOW` | soft | PCF 5 samples |
-| `SHADOW_QUALITY_SOFT_MEDIUM` | soft | PCF 5 samples |
-| `SHADOW_QUALITY_SOFT_HIGH` | soft | PCF 13 samples |
-| `SHADOW_QUALITY_SOFT_ULTRA` | soft, most samples | PCF 13 samples |
+| `value_changed(name, value)` | a pending value changed (in manual mode before it is applied) | update the control of that value |
+| `applied(names)` | values were pushed to the engine, also when a canceled confirmation restores the old ones | refresh dependent UI |
+| `reset()` | after `reset_to_defaults()` | reload all controls |
+| `loaded()` | `load()` finished, also without a file | fill the menu at startup |
+| `saved()` | `save()` wrote the file | show a "saved" hint |
+| `read_from_engine_finished()` | `read_from_engine()` finished | resync the menu with the engine |
+| `restart_required(names)` | a restart-flagged value differs from the one the engine started with | show a restart hint |
+| `confirmation_requested(timeout_sec)`, `confirmation_finished(kept)` | `apply_with_confirmation()` started or ended | countdown dialog with keep and revert |
 
-## Platforms
 
-| | Windows | Linux | macOS | Android | iOS | Web |
-|---|---|---|---|---|---|---|
-| Default renderer | Forward+ | Forward+ | Forward+ | Mobile | Mobile | Compatibility |
-| Atlas sizes, 16 bits, subdivisions | yes | yes | yes | yes | yes | yes |
-| Soft shadow quality | 6 levels | 6 levels | 6 levels | 6 levels | 6 levels | 3 levels |
-| Defaults | project | project | project | `.mobile` (2048, Hard) | `.mobile` (2048, Hard) | project |
+## Storage
 
-Large atlases cost VRAM: 4096 × 4096 at 16 bits is 32 MiB, 16384 × 16384 is 512 MiB. On mobile devices and in the browser, offer at most 4096 in the menu; the renderer also clamps to the GPU's maximum texture size. The domain uses no threads and no files outside `user://`: it works the same in the single-threaded Web export.
+| | |
+|---|---|
+| File | `user://settings/video_shadow.ini` |
+| Format | one record: INI (default), JSON, XML or TOML, never CSV |
+| Project defaults | `rendering/lights_and_shadows/directional_shadow/*` and `rendering/lights_and_shadows/positional_shadow/*` with their feature overrides; a resource in `settings/defaults/video_shadow` replaces them |
 
-## Limitations
+Order of precedence: player's file > project settings; there are no command-line options.
 
-- Main thread only, like every settings server.
-- Shadow settings per light (distance, splits, bias) belong to the scene and are not part of the domain. Presets come with [#25](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/25).
+<!-- storage: per-domain path pending #15 -->
+
+Other project settings: `settings/storage/format` (INI by default), `settings/storage/autosave` (default `true`, saves at the end of the frame after a change). All settings of the base: [Settings-Servers](Settings-Servers#project-settings).
+
+## Notes
+
+- Changing a size or bit depth frees the atlas; the renderer allocates the new one on the next frame that draws shadows (one slower frame, fine in a menu). Switching the 16-bit setting to a depth the project does not use compiles shadow pipelines on first use (one longer hitch, then cached).
+- The global values have no getter in `RenderingServer`: `read_from_engine()` reads the viewport values back from the root viewport and keeps the global ones as pushed.
+- VRAM: 4096 x 4096 at 16 bits is 32 MiB, 16384 x 16384 is 512 MiB. On mobile and in the browser, offer at most 4096.
+- Platforms: all values on all platforms; Android and iOS defaults come from `.mobile` (2048, hard shadows); the Web uses the Compatibility filter levels.
+- Not covered: per-light shadow settings (distance, splits, bias) and presets (#25).
+
+## UI binding
+
+A shadow quality option button sets both filter qualities. Menus with Apply and Cancel, confirmation dialogs and option lists: [Settings-Servers](Settings-Servers#apply-modes-and-the-options-menu).
 
 Classes: [VideoShadowSettingsServer](Class-VideoShadowSettingsServer), [VideoShadowSettings](Class-VideoShadowSettings), [SettingsServer](Class-SettingsServer). See also [Video-Quality-Settings](Video-Quality-Settings), [Video-Texture-Settings](Video-Texture-Settings).
 Issue: #23
