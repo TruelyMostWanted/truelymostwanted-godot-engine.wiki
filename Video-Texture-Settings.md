@@ -1,135 +1,270 @@
-# Video texture settings
+# Video Texture Settings
 
-Texture options let players trade sharpness for speed, and let pixel-art games stay crisp. Two ready-made [settings servers](Settings-Servers) cover them: `VideoTextureSettingsServer` for filtering (anisotropic filtering, mipmap bias, decal and projector filter) and the 2D options (default texture filter, pixel snapping, SDF), and `VideoTextureStreamingSettingsServer` for texture streaming (on or off, VRAM budget, mip levels).
+Anisotropic filtering, mipmap bias, decal and projector filters and the 2D texture options: `VideoTextureSettingsServer` stores the player's choice in `user://` and pushes it to the root viewport before the main scene loads. It is one of the [settings servers](Settings-Servers); texture streaming has its own: [Video Texture Streaming Settings](Video-Texture-Streaming-Settings).
 
 <!-- toc -->
 **Contents**
 
-1\. [How it works](#how-it-works)<br>
-2\. [Add an anisotropic filtering option](#add-an-anisotropic-filtering-option)<br>
-3\. [Keep pixel art crisp](#keep-pixel-art-crisp)<br>
-4\. [React when the texture filter changes](#react-when-the-texture-filter-changes)<br>
-5\. [Limit the VRAM of texture streaming](#limit-the-vram-of-texture-streaming)<br>
-6\. [Ship other defaults](#ship-other-defaults)<br>
-7\. [Platforms](#platforms)<br>
-8\. [Limitations](#limitations)
+1\. [The texture project settings](#the-texture-project-settings)<br>
+2\. [Project settings](#project-settings)<br>
+3\. [The settings resource](#the-settings-resource)<br>
+4\. [The file](#the-file)<br>
+5\. [Using the API](#using-the-api)<br>
+6\. [An anisotropic filtering button](#an-anisotropic-filtering-button)<br>
+7\. [Further](#further)
 <!-- /toc -->
 
-## How it works
+## The texture project settings
 
-Both servers are engine singletons. `VideoTextureSettingsServer` (domain `video_texture`) sets viewport properties on the root viewport (and viewports you add with `add_viewport()`) plus a few global `RenderingServer` values, before the main scene loads. `VideoTextureStreamingSettingsServer` (domain `video_texture_streaming`) changes the budget and mip levels at once; switching streaming on or off takes effect at the next start and emits `restart_required`.
+Your game's defaults come from **Project Settings > Rendering > Textures**, as usual: **Canvas Textures** for the 2D filter and repeat, **Default Filters** for anisotropy and mipmap bias, and the decal and light projector filters further down. **Rendering > 2D** has the pixel snapping and the SDF options. The server only stores what the player changes.
 
-Full API: [VideoTextureSettingsServer](Class-VideoTextureSettingsServer), [VideoTextureSettings](Class-VideoTextureSettings), [VideoTextureStreamingSettingsServer](Class-VideoTextureStreamingSettingsServer), [VideoTextureStreamingSettings](Class-VideoTextureStreamingSettings).
+![Project Settings, Rendering > Textures](images/Video-Texture-Settings/ps-textures.png)
 
-## Add an anisotropic filtering option
+## Project settings
+
+**Settings > General** sets the folder and format of all settings files ([details](Settings-Servers#choose-where-and-in-which-format-settings-are-stored)). **Settings > Video Texture** gives this domain its own file name or format.
+
+![Project Settings, Settings > Video Texture](images/Video-Texture-Settings/ps-settings-video-texture.png)
+
+## The settings resource
+
+A `VideoTextureSettings` holds the values in two groups: texture filtering for 3D and Canvas 2D. The server keeps one at runtime and pushes it to the root viewport; a `SubViewport` gets the same values when you add it to the group `video_texture_settings`.
+
+![Inspector of a VideoTextureSettings resource: anisotropic filtering 16x](images/Video-Texture-Settings/insp-video-texture-settings.png)
+
+## The file
+
+After the [API example](#using-the-api) below, `user://settings/video_texture.ini` holds only the values that differ from the defaults:
+
+```ini
+[root]
+$type=VideoTextureSettings
+$format_version=1
+anisotropic_filtering_level=16x
+texture_mipmap_bias=-0.5
+canvas_item_default_texture_filter=Nearest
+metadata/settings_version=1
+```
+
+## Using the API
+
+Each change reaches the viewports at once and is saved at the end of the frame; with `apply_mode = APPLY_MODE_MANUAL`, changes wait for `apply()`. Decal and light projector filters need Forward+ or Mobile; on the Compatibility renderer they are stored but not applied, and `is_value_supported()` tells a menu what to hide.
+
+In C#, `Apply()`, `Save()` and `Load()` of the base class go through `Singleton`. The C++ examples use `call()`, because godot-cpp only has classes for this engine's own types if you regenerate `extension_api.json` with it.
 
 **GDScript**
 ```gdscript
-func _on_anisotropy_item_selected(index: int) -> void:
-	# 0 = off, 1 = 2×, 2 = 4×, 3 = 8×, 4 = 16×
-	VideoTextureSettingsServer.set_anisotropic_filtering_level(index)
-```
+extends Node
 
-**C#**
-```csharp
-private void OnAnisotropyItemSelected(long index) =>
-    VideoTextureSettingsServer.SetAnisotropicFilteringLevel((Viewport.AnisotropicFiltering)index);
-```
-
-**C++ (GDExtension)**
-```cpp
-#include <godot_cpp/classes/video_texture_settings_server.hpp>
-
-VideoTextureSettingsServer::get_singleton()->set_anisotropic_filtering_level(Viewport::ANISOTROPY_16X);
-```
-
-## Keep pixel art crisp
-
-Nearest filtering and pixel snapping avoid blurry or jittering sprites.
-
-**GDScript**
-```gdscript
-VideoTextureSettingsServer.set_canvas_item_default_texture_filter(Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST)
-VideoTextureSettingsServer.set_snap_2d_transforms_to_pixel(true)
-```
-
-**C#**
-```csharp
-VideoTextureSettingsServer.SetCanvasItemDefaultTextureFilter(Viewport.DefaultCanvasItemTextureFilter.Nearest);
-VideoTextureSettingsServer.SetSnap2DTransformsToPixel(true);
-```
-
-**C++ (GDExtension)**
-```cpp
-VideoTextureSettingsServer *texture = VideoTextureSettingsServer::get_singleton();
-texture->set_canvas_item_default_texture_filter(Viewport::DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST);
-texture->set_snap_2d_transforms_to_pixel(true);
-```
-
-## React when the texture filter changes
-
-`canvas_item_default_texture_filter_changed(filter)` is emitted when the new filter is in use, for example to update a preview.
-
-**GDScript**
-```gdscript
 func _ready() -> void:
-	VideoTextureSettingsServer.canvas_item_default_texture_filter_changed.connect(func(filter):
-			$Preview.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST if filter == 0 else CanvasItem.TEXTURE_FILTER_LINEAR)
-```
+	var textures := VideoTextureSettingsServer
 
+	# Set: pushed to the root viewport at once (APPLY_MODE_IMMEDIATE, the default).
+	textures.set_anisotropic_filtering_level(Viewport.ANISOTROPY_16X)
+	textures.set_texture_mipmap_bias(-0.5)
+	# Pixel art: 2D textures without filtering.
+	textures.set_canvas_item_default_texture_filter(Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST)
+
+	# Get: the pending values.
+	print(textures.get_anisotropic_filtering_level())  # 4 (ANISOTROPY_16X)
+	print(textures.get_texture_mipmap_bias())  # -0.5
+
+	# In APPLY_MODE_MANUAL, changes wait for apply().
+	textures.apply()
+	# Autosave writes the file at the end of the frame; save() writes it now.
+	textures.save()
+	# load() reads the file into the pending values; apply() pushes them to the viewports.
+	textures.load()
+	textures.apply()
+```
 **C#**
 ```csharp
-VideoTextureSettingsServer.Singleton.CanvasItemDefaultTextureFilterChanged += filter =>
-    GetNode<TextureRect>("Preview").TextureFilter = filter == Viewport.DefaultCanvasItemTextureFilter.Nearest
-        ? CanvasItem.TextureFilterEnum.Nearest : CanvasItem.TextureFilterEnum.Linear;
-```
+using Godot;
 
+public partial class TextureOptions : Node
+{
+    public override void _Ready()
+    {
+        // Set: pushed to the root viewport at once (APPLY_MODE_IMMEDIATE, the default).
+        VideoTextureSettingsServer.SetAnisotropicFilteringLevel(Viewport.AnisotropicFiltering.Anisotropy16X);
+        VideoTextureSettingsServer.SetTextureMipmapBias(-0.5f);
+        // Pixel art: 2D textures without filtering.
+        VideoTextureSettingsServer.SetCanvasItemDefaultTextureFilter(Viewport.DefaultCanvasItemTextureFilter.Nearest);
+
+        // Get: the pending values.
+        GD.Print(VideoTextureSettingsServer.GetAnisotropicFilteringLevel()); // Anisotropy16X
+        GD.Print(VideoTextureSettingsServer.GetTextureMipmapBias()); // -0.5
+
+        // Methods of the base class SettingsServer go through Singleton.
+        // In APPLY_MODE_MANUAL, changes wait for Apply().
+        VideoTextureSettingsServer.Singleton.Apply();
+        // Autosave writes the file at the end of the frame; Save() writes it now.
+        VideoTextureSettingsServer.Singleton.Save();
+        // Load() reads the file into the pending values; Apply() pushes them to the viewports.
+        VideoTextureSettingsServer.Singleton.Load();
+        VideoTextureSettingsServer.Singleton.Apply();
+    }
+}
+```
 **C++ (GDExtension)**
 ```cpp
-VideoTextureSettingsServer::get_singleton()->connect("canvas_item_default_texture_filter_changed",
-		callable_mp(this, &VideoMenu::on_texture_filter_changed));
+#include <godot_cpp/classes/engine.hpp>
+#include <godot_cpp/classes/node.hpp>
+#include <godot_cpp/classes/viewport.hpp>
+#include <godot_cpp/variant/utility_functions.hpp>
+
+using namespace godot;
+
+class TextureOptions : public Node {
+	GDCLASS(TextureOptions, Node)
+
+protected:
+	static void _bind_methods() {}
+
+public:
+	void _ready() override {
+		Object *textures = Engine::get_singleton()->get_singleton("VideoTextureSettingsServer");
+
+		// Set: pushed to the root viewport at once (APPLY_MODE_IMMEDIATE, the default).
+		textures->call("set_anisotropic_filtering_level", Viewport::ANISOTROPY_16X);
+		textures->call("set_texture_mipmap_bias", -0.5);
+		// Pixel art: 2D textures without filtering.
+		textures->call("set_canvas_item_default_texture_filter", Viewport::DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST);
+
+		// Get: the pending values.
+		int64_t level = textures->call("get_anisotropic_filtering_level");
+		double bias = textures->call("get_texture_mipmap_bias");
+		UtilityFunctions::print(level, " ", bias); // 4 -0.5
+
+		// In APPLY_MODE_MANUAL, changes wait for apply().
+		textures->call("apply");
+		// Autosave writes the file at the end of the frame; save() writes it now.
+		textures->call("save");
+		// load() reads the file into the pending values; apply() pushes them to the viewports.
+		textures->call("load");
+		textures->call("apply");
+	}
+};
+```
+Output:
+
+```text
+4
+-0.5
 ```
 
-## Limit the VRAM of texture streaming
+## An anisotropic filtering button
 
-The budget applies at once. Turning streaming itself on or off needs a restart; show a hint on `restart_required`.
+The button sets the level, saves the player's pick and follows `anisotropic_filtering_level_changed`, so it stays right after a [preset](Video-Presets) or a reset.
+
+1. Add an `OptionButton` to your options menu.
+2. Attach the script below.
 
 **GDScript**
 ```gdscript
-VideoTextureStreamingSettingsServer.set_memory_budget_enabled(true)
-VideoTextureStreamingSettingsServer.set_memory_budget_mb(1024)
-VideoTextureStreamingSettingsServer.restart_required.connect(func(names): $RestartHint.visible = not names.is_empty())
-```
+class_name AnisotropyButton
+extends OptionButton
 
+func _ready() -> void:
+	add_item("Off", Viewport.ANISOTROPY_DISABLED)
+	add_item("2x", Viewport.ANISOTROPY_2X)
+	add_item("4x", Viewport.ANISOTROPY_4X)
+	add_item("8x", Viewport.ANISOTROPY_8X)
+	add_item("16x", Viewport.ANISOTROPY_16X)
+	_on_level_changed(VideoTextureSettingsServer.get_anisotropic_filtering_level())
+	item_selected.connect(_on_item_selected)
+	VideoTextureSettingsServer.anisotropic_filtering_level_changed.connect(_on_level_changed)
+
+func _on_item_selected(index: int) -> void:
+	VideoTextureSettingsServer.set_anisotropic_filtering_level(get_item_id(index))
+	VideoTextureSettingsServer.save()
+
+func _on_level_changed(level: int) -> void:
+	# Also called when a preset, a reset or a loaded file changed the level.
+	select(get_item_index(level))  # select() doesn't emit item_selected: no loop
+```
 **C#**
 ```csharp
-VideoTextureStreamingSettingsServer.SetMemoryBudgetEnabled(true);
-VideoTextureStreamingSettingsServer.SetMemoryBudgetMb(1024);
-VideoTextureStreamingSettingsServer.Singleton.RestartRequired += names => GetNode<Label>("RestartHint").Visible = names.Length > 0;
-```
+using Godot;
 
+[GlobalClass]
+public partial class AnisotropyButton : OptionButton
+{
+    public override void _Ready()
+    {
+        AddItem("Off", (int)Viewport.AnisotropicFiltering.Disabled);
+        AddItem("2x", (int)Viewport.AnisotropicFiltering.Anisotropy2X);
+        AddItem("4x", (int)Viewport.AnisotropicFiltering.Anisotropy4X);
+        AddItem("8x", (int)Viewport.AnisotropicFiltering.Anisotropy8X);
+        AddItem("16x", (int)Viewport.AnisotropicFiltering.Anisotropy16X);
+        OnLevelChanged(VideoTextureSettingsServer.GetAnisotropicFilteringLevel());
+        ItemSelected += OnItemSelected;
+        VideoTextureSettingsServer.Singleton.AnisotropicFilteringLevelChanged += OnLevelChanged;
+    }
+
+    private void OnItemSelected(long index)
+    {
+        VideoTextureSettingsServer.SetAnisotropicFilteringLevel((Viewport.AnisotropicFiltering)GetItemId((int)index));
+        VideoTextureSettingsServer.Singleton.Save();
+    }
+
+    private void OnLevelChanged(Viewport.AnisotropicFiltering level)
+    {
+        // Also called when a preset, a reset or a loaded file changed the level.
+        Select(GetItemIndex((int)level)); // Select() doesn't emit ItemSelected: no loop
+    }
+}
+```
 **C++ (GDExtension)**
-```cpp
-#include <godot_cpp/classes/video_texture_streaming_settings_server.hpp>
 
-VideoTextureStreamingSettingsServer *streaming = VideoTextureStreamingSettingsServer::get_singleton();
-streaming->set_memory_budget_enabled(true);
-streaming->set_memory_budget_mb(1024);
+Register it with `GDREGISTER_RUNTIME_CLASS(AnisotropyButton);`, so that it runs in the game and not in the editor.
+
+```cpp
+#include <godot_cpp/classes/engine.hpp>
+#include <godot_cpp/classes/option_button.hpp>
+#include <godot_cpp/classes/viewport.hpp>
+#include <godot_cpp/variant/callable_method_pointer.hpp>
+
+using namespace godot;
+
+class AnisotropyButton : public OptionButton {
+	GDCLASS(AnisotropyButton, OptionButton)
+
+	Object *textures = nullptr;
+
+protected:
+	static void _bind_methods() {}
+
+public:
+	void _ready() override {
+		textures = Engine::get_singleton()->get_singleton("VideoTextureSettingsServer");
+		add_item("Off", Viewport::ANISOTROPY_DISABLED);
+		add_item("2x", Viewport::ANISOTROPY_2X);
+		add_item("4x", Viewport::ANISOTROPY_4X);
+		add_item("8x", Viewport::ANISOTROPY_8X);
+		add_item("16x", Viewport::ANISOTROPY_16X);
+		on_level_changed(textures->call("get_anisotropic_filtering_level"));
+		connect("item_selected", callable_mp(this, &AnisotropyButton::on_item_selected));
+		textures->connect("anisotropic_filtering_level_changed", callable_mp(this, &AnisotropyButton::on_level_changed));
+	}
+
+	void on_item_selected(int64_t p_index) {
+		textures->call("set_anisotropic_filtering_level", get_item_id(p_index));
+		textures->call("save");
+	}
+
+	void on_level_changed(int64_t p_level) {
+		// Also called when a preset, a reset or a loaded file changed the level.
+		select(get_item_index(p_level)); // select() doesn't emit item_selected: no loop
+	}
+};
 ```
 
-## Ship other defaults
+## Further
 
-Save a `VideoTextureSettings` resource as `.tres` and add the project setting `settings/defaults/video_texture` with its path. The same resource type is used in a [video preset](Video-Presets).
-
-![Inspector of a VideoTextureSettings resource](images/Video-Texture-Settings/insp-video-texture-settings.png)
-
-## Platforms
-
-The filtering and 2D values work on every platform, including the single-threaded Web export; decal and projector filters need Forward+ or Mobile. Texture streaming needs Forward+ or Mobile (Vulkan on Android, Metal on iOS) and is not available on the Web (`VideoTextureStreamingSettingsServer.is_renderer_supported()`).
-
-## Limitations
-
-- No per-material or per-texture settings.
-- A game that sets these viewport properties itself overrides the player's values until they are applied again.
+- [Video Texture Streaming Settings](Video-Texture-Streaming-Settings): texture streaming and its VRAM budget.
+- [Video Presets](Video-Presets): Low, Medium, High and Ultra set these values together with quality, shadows and effects.
+- [Settings Servers](Settings-Servers): [Apply and Cancel buttons](Settings-Servers#add-apply-and-cancel-buttons), [failed loads](Settings-Servers#react-when-a-file-cant-be-loaded-or-saved).
+- Class reference: [VideoTextureSettingsServer](Class-VideoTextureSettingsServer), [VideoTextureSettings](Class-VideoTextureSettings), [SettingsServer](Class-SettingsServer).
 
 Issues: #22, #173

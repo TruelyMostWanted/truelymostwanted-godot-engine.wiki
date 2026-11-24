@@ -41,6 +41,7 @@
 - [Video Window Settings](Video-Window-Settings)
 - [Video Quality Settings](Video-Quality-Settings)
 - [Video Texture Settings](Video-Texture-Settings)
+- [Video Texture Streaming Settings](Video-Texture-Streaming-Settings)
 - [Video Shadow Settings](Video-Shadow-Settings)
 - [Video Effect Settings](Video-Effect-Settings)
 - [Video Presets](Video-Presets)
