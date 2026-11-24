@@ -1,6 +1,6 @@
 # Audio files
 
-Audio files that are not imported (sounds and music in `user://`, a mod folder, an absolute path, raw files in a PCK) load through `ResourceLoader.load()`: `.wav` as `AudioStreamWAV`, `.ogg` as `AudioStreamOggVorbis`, `.mp3` as `AudioStreamMP3`. The resource cache, `exists()`, `get_resource_type()`, `load_threaded_request()` and path prefixes work for them; before, each class needed its own `load_from_file()`. WAV can also be saved. Which files the runtime loader takes and which stay with the importer: [Loader-Index](Loader-Index#runtime-loaders-and-imported-files).
+Audio files that are not imported (sounds and music in `user://`, a mod folder, an absolute path, raw files in a PCK) load through `ResourceLoader.load()`: `.wav` as `AudioStreamWAV`, `.ogg` as `AudioStreamOggVorbis`, `.mp3` as `AudioStreamMP3`. The resource cache, `exists()`, `get_resource_type()`, `load_threaded_request()` and path prefixes work for them; before, each class needed its own `load_from_file()`. WAV can also be saved. Which files the runtime loader takes and which stay with the importer: [Loader-Index](Loader-Index#load-runtime-files-next-to-imported-ones).
 
 Full API: [AudioStreamWAV](Class-AudioStreamWAV), [AudioStreamOggVorbis](Class-AudioStreamOggVorbis), [AudioStreamMP3](Class-AudioStreamMP3).
 
