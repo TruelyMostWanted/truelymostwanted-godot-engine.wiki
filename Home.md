@@ -39,12 +39,12 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 | Register a file format with one call | [Simple Resource Formats](Simple-Resource-Formats) | [`ResourceLoader`](Class-ResourceLoader), [`ResourceSaver`](Class-ResourceSaver) | done |
 | Load and save results with error code and message; C# `TryLoad<T>` | [Load Results](Load-Results) | [`ResourceLoadResult`](Class-ResourceLoadResult), [`ResourceSaveResult`](Class-ResourceSaveResult), [`ResourceLoader`](Class-ResourceLoader), [`ResourceSaver`](Class-ResourceSaver) | done |
 | Load and save image files at runtime; encoder options | [Image Files](Image-Files) | [`ImageSaveOptions`](Class-ImageSaveOptions), [`ResourceLoader`](Class-ResourceLoader), [`ResourceSaver`](Class-ResourceSaver) | done |
-| Load WAV, Ogg Vorbis and MP3 files at runtime; save WAV | [Audio Files](Audio-Files) | [`AudioStreamWAV`](Class-AudioStreamWAV), [`AudioStreamOggVorbis`](Class-AudioStreamOggVorbis), [`AudioStreamMP3`](Class-AudioStreamMP3) | done |
-| Load Ogg Theora videos (`.ogv`) at runtime | [Video Files](Video-Files) | [`ResourceLoader`](Class-ResourceLoader) | done |
-| Opus audio (`.opus`): import and runtime loading with `load()` (upstream PR #117921) | [Opus Audio](Opus-Audio) | [`AudioStreamOpus`](Class-AudioStreamOpus), [`AudioStreamPlaybackOpus`](Class-AudioStreamPlaybackOpus), [`ResourceImporterOpus`](Class-ResourceImporterOpus) | done |
-| WebM video (VP9 and VP8, alpha, seeking, runtime loading; experimental, upstream PR #119299) | [WebM Video](WebM-Video) | [`VideoStreamWebm`](Class-VideoStreamWebm) | done |
+| Load WAV, Ogg Vorbis, MP3 and Opus files at runtime; save WAV | [Audio Files](Audio-Files) | [`ResourceLoader`](Class-ResourceLoader), [`ResourceSaver`](Class-ResourceSaver), [`AudioStreamWAV`](Class-AudioStreamWAV), [`AudioStreamOggVorbis`](Class-AudioStreamOggVorbis), [`AudioStreamMP3`](Class-AudioStreamMP3), [`AudioStreamOpus`](Class-AudioStreamOpus) | done |
+| Load Ogg Theora (`.ogv`) and WebM (`.webm`) videos at runtime | [Video Files](Video-Files) | [`ResourceLoader`](Class-ResourceLoader), [`VideoStreamWebm`](Class-VideoStreamWebm) | done |
+| Opus audio (`.opus`): import, `load()` at runtime ([godotengine/godot#117921](https://github.com/godotengine/godot/pull/117921)) | [Opus Audio](Opus-Audio) | [`ResourceLoader`](Class-ResourceLoader), [`AudioStreamOpus`](Class-AudioStreamOpus), [`AudioStreamPlaybackOpus`](Class-AudioStreamPlaybackOpus), [`ResourceImporterOpus`](Class-ResourceImporterOpus) | done |
+| WebM video (`.webm`): VP9 and VP8, alpha, seeking, `load()` at runtime; experimental ([godotengine/godot#119299](https://github.com/godotengine/godot/pull/119299)) | [WebM Video](WebM-Video) | [`ResourceLoader`](Class-ResourceLoader), [`VideoStreamWebm`](Class-VideoStreamWebm) | done |
 | Load glTF, GLB and FBX scenes at runtime; save glTF and GLB | [Scene Formats](Scene-Formats) | [`ResourceLoader`](Class-ResourceLoader), [`ResourceSaver`](Class-ResourceSaver) | done |
-| Load fonts (TTF, OTF, WOFF, WOFF2, Type 1, BMFont) at runtime; save font files; shader files | [Font Files](Font-Files) | [`FontFile`](Class-FontFile) | done |
+| Load fonts (TTF, OTF, WOFF, WOFF2, Type 1, BMFont) at runtime; save font files; shader files | [Font Files](Font-Files) | [`ResourceLoader`](Class-ResourceLoader), [`ResourceSaver`](Class-ResourceSaver), [`FontFile`](Class-FontFile) | done |
 
 ## File I/O
 
@@ -108,7 +108,7 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 |---|---|---|---|
 | Resource database and preload lists | [Resource Database](Resource-Database) | [`ResourceDatabase`](Class-ResourceDatabase), [`PreloadList`](Class-PreloadList) | done |
 | Seeds and named random streams | [Seeds](Seeds) | [`SeedServer`](Class-SeedServer) | done |
-| Sprite sheet: one texture with named regions, editor and auto slice | [Sprite Sheet](Sprite-Sheet) | [`SpriteSheet`](Class-SpriteSheet) | done |
+| Sprite sheet: one texture with named regions, editor, auto slice, edit one region in the region editor | [Sprite Sheet](Sprite-Sheet) | [`SpriteSheet`](Class-SpriteSheet) | done |
 | Per-frame performance metrics to a ring buffer and CSV; summary statistics, hitches and performance budgets | [Performance Recorder](Performance-Recorder) | [`PerformanceRecorder`](Class-PerformanceRecorder), [`PerformanceRecordingProfile`](Class-PerformanceRecordingProfile), [`PerformanceSummary`](Class-PerformanceSummary), [`PerformanceBudget`](Class-PerformanceBudget) | done |
 
 ## For contributors
