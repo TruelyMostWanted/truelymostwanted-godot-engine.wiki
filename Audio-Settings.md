@@ -252,10 +252,10 @@ All settings of the base: [Settings-Servers](Settings-Servers#project-settings).
 
 ## Limitations
 
-- No bus effects or bus layout editing (the project layout is the starting point), no UI controls, no layout switching: `AudioServer.set_bus_layout()` replaces all bus values and the domain does not re-apply them.
+- No bus effects or bus layout editing (the project layout is the starting point), no UI controls, no layout switching. `AudioServer.set_bus_layout()` replaces all bus values; the stored values are re-applied afterwards (it now emits `bus_layout_changed`, which the domain listens to).
 - Device names are driver names and only mean something on the same machine and driver. WASAPI, PulseAudio and ALSA switch on their audio thread, so `AudioServer.output_device` may report the old device briefly.
 - `ListSettingsServer.set_entry_value()` does not validate; the typed methods and `AudioBusSettings` setters clamp the volume.
 - Main thread only, like every settings server.
 
 Classes: [AudioBusSettingsServer](Class-AudioBusSettingsServer), [AudioBusListSettings](Class-AudioBusListSettings), [AudioBusSettings](Class-AudioBusSettings), [AudioDeviceSettingsServer](Class-AudioDeviceSettingsServer), [AudioDeviceSettings](Class-AudioDeviceSettings), [SettingsServer](Class-SettingsServer), [ListSettingsServer](Class-ListSettingsServer).
-Issue: #16
+Issue: #16, #122

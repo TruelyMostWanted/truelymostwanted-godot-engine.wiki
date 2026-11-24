@@ -92,6 +92,7 @@
 - [PCKExtractResult](Class-PCKExtractResult)
 - [PCKPackage](Class-PCKPackage)
 - [PCKPackageEntry](Class-PCKPackageEntry)
+- [PCKPackageExporter](Class-PCKPackageExporter)
 - [PCKPackageServer](Class-PCKPackageServer)
 - [PerformanceRecorder](Class-PerformanceRecorder)
 - [PerformanceRecordingProfile](Class-PerformanceRecordingProfile)

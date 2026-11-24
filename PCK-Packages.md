@@ -9,13 +9,16 @@
 2\. [Editing and building](#editing-and-building)<br>
 3\. [Packs as resources](#packs-as-resources)<br>
 4\. [Editing in the Inspector](#editing-in-the-inspector)<br>
-5\. [Extract a pack](#extract-a-pack)<br>
-&emsp;5.1\. [In the editor](#in-the-editor)<br>
-&emsp;5.2\. [Mounting a pack that contains itself](#mounting-a-pack-that-contains-itself)<br>
-6\. [Mounting](#mounting)<br>
-7\. [Encrypted packs](#encrypted-packs)<br>
-8\. [Platforms](#platforms)<br>
-9\. [Limitations](#limitations)
+5\. [Build a pack with the export pipeline](#build-a-pack-with-the-export-pipeline)<br>
+&emsp;5.1\. [In the editor and on the command line](#in-the-editor-and-on-the-command-line)<br>
+&emsp;5.2\. [Packs in normal exports](#packs-in-normal-exports)<br>
+6\. [Extract a pack](#extract-a-pack)<br>
+&emsp;6.1\. [In the editor](#in-the-editor)<br>
+&emsp;6.2\. [Mounting a pack that contains itself](#mounting-a-pack-that-contains-itself)<br>
+7\. [Mounting](#mounting)<br>
+8\. [Encrypted packs](#encrypted-packs)<br>
+9\. [Platforms](#platforms)<br>
+10\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## Quick start
@@ -227,6 +230,117 @@ Every edit can be undone with **Ctrl+Z**; save the description with **Ctrl+S**. 
 
 Files that need an import (`.png`, `.glb`, ...) are packed as raw source files. The plugin is editor-only (Windows, Linux, macOS; Android and Web editors untested).
 
+## Build a pack with the export pipeline
+
+`PCKPackageServer.build()` copies the bytes of every source as it is. A description that lists `res://art/a.png` then produces a pack with the PNG source, but without its `.import` file and the imported texture, so `load("res://art/a.png")` fails in an exported game, where only imported files exist.
+
+`PCKPackageExporter` (editor only) builds the same description with the export pipeline of an export preset:
+
+| Entry | How it is packed |
+|---|---|
+| `add_file("x", "res://x")`: a `res://` source | In exported form for the preset's platform: `.import` file and imported artifacts (textures in the platform's formats: S3TC/BPTC on desktop, ETC2/ASTC on mobile and Web), `.remap` files, scenes and resources converted to binary, tokenized scripts. Export plugins, script export mode, exclude filter and options (shader baker) of the preset apply. |
+| the files those resources depend on | Packed too (default), like "Export selected resources". Pass `include_dependencies = false` if the main game already ships them. |
+| `add_file_from_buffer()`, a `user://` or absolute source, a file of `base_pack` | Copied as it is, like `build()`. Wins over an exported file with the same path. |
+| `add_removal()` | A removal entry. |
+| `res://x.import`, `.remap`, `.uid` | Not needed: the export writes them for their source. Listed without the source, they are refused. |
+
+Rules:
+
+- **The target must equal the source path** for `res://` sources, because the export (and the `.import`/`.remap` files) keep `res://` paths. `add_file("textures/a.png", "res://art/a.png")` is refused with an error that names the entry.
+- **Never in the pack:** `project.binary`, `.godot/uid_cache.bin`, `.godot/global_script_class_cache.cfg`, `.godot/extension_list.cfg`, autoloads, icons and the files that export plugins add for the whole project. A pack mounted with `replace_files` would otherwise overwrite the game's copies.
+- **Encryption:** the preset's settings ("Encrypt Exported PCK", include and exclude filters, "Encrypt Index") and key apply; entries with their own `encrypt` flag are encrypted too. Without a key in the preset (or in `GODOT_SCRIPT_ENCRYPTION_KEY`), the key compiled into the engine is used.
+- **All or nothing:** if an entry can't be built (renamed target, missing source, a listed file that the export skipped), nothing is written and the method returns an error.
+- `plan_description()` shows how the entries will be built, without building anything.
+
+**GDScript** (an `EditorScript` or a `@tool` script)
+```gdscript
+@tool
+extends EditorScript
+
+func _run():
+	var description := PCKPackage.new()
+	description.add_file("scenes/level_2.tscn", "res://scenes/level_2.tscn")
+	description.add_file_from_buffer("dlc/info.json", '{"name": "Level 2"}'.to_utf8_buffer())
+	ResourceSaver.save(description, "res://packs/level_2.tres")
+
+	var plan := PCKPackageExporter.plan_description(description)
+	print("exported: ", plan["export_sources"], " copied: ", plan["raw_files"], " errors: ", plan["errors"])
+
+	var err := PCKPackageExporter.export_description(description, "Windows Desktop", "user://level_2.pck")
+	print("build: ", error_string(err))
+```
+
+**C#**
+```csharp
+#if TOOLS
+using Godot;
+
+[Tool]
+public partial class BuildLevel2 : EditorScript
+{
+	public override void _Run()
+	{
+		var description = new PckPackage();
+		description.AddFile("scenes/level_2.tscn", "res://scenes/level_2.tscn");
+		description.AddFileFromBuffer("dlc/info.json", "{\"name\": \"Level 2\"}".ToUtf8Buffer());
+		ResourceSaver.Save(description, "res://packs/level_2.tres");
+
+		var plan = PckPackageExporter.PlanDescription(description);
+		GD.Print("exported: ", plan["export_sources"], " copied: ", plan["raw_files"], " errors: ", plan["errors"]);
+
+		Error err = PckPackageExporter.ExportDescription(description, "Windows Desktop", "user://level_2.pck");
+		GD.Print("build: ", err);
+	}
+}
+#endif
+```
+
+**C++ (GDExtension, editor plugin)**
+```cpp
+Ref<PCKPackage> description;
+description.instantiate();
+description->add_file("scenes/level_2.tscn", "res://scenes/level_2.tscn");
+
+Dictionary plan = PCKPackageExporter::plan_description(description);
+UtilityFunctions::print("errors: ", plan["errors"]);
+
+Error err = PCKPackageExporter::export_description(description, "Windows Desktop", "user://level_2.pck");
+if (err != OK) {
+	UtilityFunctions::push_error("Build failed: ", UtilityFunctions::error_string(err));
+}
+```
+
+In the game, the built pack is mounted like any other pack:
+
+```gdscript
+PCKPackageServer.mount("user://level_2.pck")
+var level := load("res://scenes/level_2.tscn") as PackedScene # works: the .remap/.import files are in the pack
+```
+
+### In the editor and on the command line
+
+- **Project → Tools → Build Pack from Description…**: choose the description (`.tres`/`.res`), the export preset and the target pack (default `user://<description>.pck`), optionally **Debug** and **Include Dependencies**, then **Build**. A toast shows the result; details are in the Output panel.
+- **Command line** (release mode; a relative pack path is relative to the project folder):
+
+  ```
+  godot --headless --path <project> --export-pack-description "Windows Desktop" res://packs/level_2.tres builds/level_2.pck
+  ```
+
+  The editor waits for the first scan and import, builds the pack and quits with exit code `0`, or `1` if the build failed.
+- **From an export plugin** (for example to build a second pack during an export): call `PCKPackageExporter.export_description_with_preset(description, get_export_preset(), path)`. During an export, the other plugins' `_export_begin()`/`_export_end()` are not called again, so they keep the state of the running export.
+
+### Packs in normal exports
+
+The editor registers an export plugin for packs:
+
+- **Export targets are never exported.** A preset that exports into the project folder (for example `res://build/game.pck`, or `res://build/game.exe` with its `game.pck`) would otherwise put the last build into the next one, because `.pck` files are resources.
+- **Encrypted nested packs:** the export warns when the preset encrypts a `.pck` file inside the main pack. Such a pack is decrypted whole every time one of its files is opened. Add `*.pck` to the encryption exclude filter.
+- **Content shipped as a pack:** the preset option **PCK Packages → Excluded Descriptions** (`pck_packages/excluded_descriptions`) lists descriptions whose `res://` sources are left out of the preset's normal exports, so DLC content is not in the main pack too. Their dependencies stay in the main pack. The option is ignored while a description is built.
+
+- **Pack-only resources:** a pack has no `uid_cache.bin`, so a `uid://` path to a resource that exists only in the pack does not load. Load it by its path.
+
+Platforms: the build runs in the editor (Windows, Linux, macOS). The pack is built for the preset's platform, so build one pack per platform family (desktop, Android, iOS, Web) when they use different texture formats. Mounting the pack works everywhere `PCKPackageServer.mount()` works, also on the Web.
+
 ## Extract a pack
 
 `PCKPackageServer.extract(package, target_dir, paths = [], policy = EXTRACT_SKIP, skip_engine_files = true)` writes the files of a pack into a folder and keeps their paths: `res://levels/a.tscn` becomes `<target_dir>/levels/a.tscn`. The pack does not need to be mounted. Games use it to unpack a mod into `user://`; the editor's "Extract Pack…" dialog calls it to unpack into the project.
@@ -374,5 +488,5 @@ Ref<PCKPackage> package = PCKPackageServer::get_singleton()->open("user://secret
 - `extract()` does not decompile: imported (`.godot/imported/`) and converted (`.remap`) files of exported packs are not turned back into sources.
 - No pack metadata, versions or dependencies.
 
-Classes: [PCKPackageServer](Class-PCKPackageServer), [PCKPackage](Class-PCKPackage), [PCKExtractResult](Class-PCKExtractResult). Path prefixes: [Path-Prefixes](Path-Prefixes).
-Issues: #10, #83, #84, #85
+Classes: [PCKPackageServer](Class-PCKPackageServer), [PCKPackage](Class-PCKPackage), [PCKExtractResult](Class-PCKExtractResult), [PCKPackageExporter](Class-PCKPackageExporter). Path prefixes: [Path-Prefixes](Path-Prefixes).
+Issues: #10, #83, #84, #85, #86
