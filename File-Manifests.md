@@ -169,14 +169,14 @@ for (const String &path : paths) {
 
 ### Missing folders
 
-A folder that does not exist prints an error and is skipped. With `create_non_existing_folders = true` it is created with its parents instead. Read-only paths (`res://` in an export, read-only custom prefixes) still report an error.
+A folder that does not exist prints an error and is skipped. With `create_missing_folders = true` it is created with its parents instead. Read-only paths (`res://` in an export, read-only custom prefixes) still report an error.
 
 **GDScript**
 ```gdscript
 var saves := FilesManifest.new()
 saves.folder_paths = PackedStringArray(["user://saves"])
 saves.extensions = PackedStringArray(["tres"])
-saves.create_non_existing_folders = true
+saves.create_missing_folders = true
 var slots := ResourceLoader.load_manifest(saves) # Empty on the first start, user://saves now exists.
 ```
 
@@ -186,7 +186,7 @@ var saves = new FilesManifest
 {
     FolderPaths = ["user://saves"],
     Extensions = ["tres"],
-    CreateNonExistingFolders = true,
+    CreateMissingFolders = true,
 };
 Godot.Collections.Dictionary slots = ResourceLoader.LoadManifest(saves);
 ```
@@ -197,7 +197,7 @@ Ref<FilesManifest> saves;
 saves.instantiate();
 saves->set_folder_paths(PackedStringArray({ "user://saves" }));
 saves->set_extensions(PackedStringArray({ "tres" }));
-saves->set_create_non_existing_folders(true);
+saves->set_create_missing_folders(true);
 Dictionary slots = ResourceLoader::get_singleton()->load_manifest(saves);
 ```
 
@@ -210,13 +210,13 @@ The server keeps manifests under names. Mods, user content and level editors reg
 FilesManifestServer.register_manifest("mods", FilesManifest.new())
 FilesManifestServer.add_folder("mods", "user://mods")
 FilesManifestServer.add_extension("mods", "tres")
-var paths := FilesManifestServer.get_paths("mods")
+var paths := FilesManifestServer.get_file_paths("mods")
 FilesManifestServer.save_manifest("mods", "user://mods.tres")
 
-# validate() returns missing_folders, missing_files, unknown_extensions and valid.
-var result := FilesManifestServer.validate("mods")
-if not result.valid:
-	print(result.missing_folders, result.unknown_extensions)
+# validate() returns a FilesManifestValidation: valid, error, missing_folders, missing_files, unknown_extensions.
+var validation := FilesManifestServer.validate("mods")
+if not validation.valid:
+	print(validation.missing_folders, validation.unknown_extensions)
 	FilesManifestServer.create_missing_folders("mods")
 
 # Watching
@@ -231,11 +231,11 @@ FilesManifestServer.set_watching("mods", true)
 FilesManifestServer.RegisterManifest("mods", new FilesManifest());
 FilesManifestServer.AddFolder("mods", "user://mods");
 FilesManifestServer.AddExtension("mods", "tres");
-string[] paths = FilesManifestServer.GetPaths("mods");
+string[] paths = FilesManifestServer.GetFilePaths("mods");
 FilesManifestServer.SaveManifest("mods", "user://mods.tres");
 
-var result = FilesManifestServer.Validate("mods");
-if (!(bool)result["valid"])
+FilesManifestValidation validation = FilesManifestServer.Validate("mods");
+if (!validation.Valid)
     FilesManifestServer.CreateMissingFolders("mods");
 
 FilesManifestServer.Singleton.FileAdded += (name, path) => GD.Print("added ", path);
@@ -249,10 +249,10 @@ FilesManifestServer *server = FilesManifestServer::get_singleton();
 server->register_manifest("mods", memnew(FilesManifest));
 server->add_folder("mods", "user://mods");
 server->add_extension("mods", "tres");
-PackedStringArray paths = server->get_paths("mods");
+PackedStringArray paths = server->get_file_paths("mods");
 
-Dictionary result = server->validate("mods");
-if (!bool(result["valid"])) {
+Ref<FilesManifestValidation> validation = server->validate("mods");
+if (!validation->is_valid()) {
 	server->create_missing_folders("mods");
 }
 
@@ -267,7 +267,7 @@ server->set_watching("mods", true);
 | Windows | ✔ | |
 | Linux | ✔ | Folder and file names are case-sensitive; extensions are compared case-insensitively. |
 | macOS | ✔ | `exec://` points into the app bundle. |
-| Android, iOS | ✔ | `res://` is read from the APK/PCK and read-only; `create_non_existing_folders` works outside `res://`, for example `user://`. |
+| Android, iOS | ✔ | `res://` is read from the APK/PCK and read-only; `create_missing_folders` works outside `res://`, for example `user://`. |
 | Web | ✔ | Single-threaded export: `load_threaded_request_manifest()` blocks like `load_manifest()`. Files only in the PCK and `user://` (IndexedDB), no `exec://`. Keep manifests small. |
 
 ## Limitations

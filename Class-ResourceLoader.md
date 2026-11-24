@@ -196,7 +196,7 @@ PackedStringArray scenes = ResourceLoader::get_singleton()->get_cached_paths_wit
 
 Returns all paths described by `manifest`: the files in its `folder_paths` that match `extensions` and `type_hint` (sorted per folder, files of a folder before its subfolders), then its `file_paths`, without duplicates. The paths are in their canonical form (see `PathPrefixServer.resolve()`); use them as keys for `load_threaded_get_status()` and `load_threaded_get()`.
 
-Folders are listed with `list_directory()`, so imported files are returned by their original names and the result is the same in the editor and in exported projects. Missing folders and files print an error and are skipped; missing folders are created if `create_non_existing_folders` is `true` and the folder is writable. A `null` manifest prints an error and returns an empty array.
+Folders are listed with `list_directory()`, so imported files are returned by their original names and the result is the same in the editor and in exported projects. Missing folders and files print an error and are skipped; missing folders are created if `create_missing_folders` is `true` and the folder is writable. A `null` manifest prints an error and returns an empty array.
 
 **GDScript**
 ```gdscript

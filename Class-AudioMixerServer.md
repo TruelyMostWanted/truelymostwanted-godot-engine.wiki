@@ -21,7 +21,7 @@ Server for global audio channels with queues, fades and cross-fades.
 &emsp;6.1\. [enum FadeCurve](#enum-fadecurve)<br>
 7\. [Method Descriptions](#method-descriptions)<br>
 &emsp;7.1\. [add_channel](#add_channel)<br>
-&emsp;7.2\. [change_index](#change_index)<br>
+&emsp;7.2\. [apply_layout](#apply_layout)<br>
 &emsp;7.3\. [clear_queue](#clear_queue)<br>
 &emsp;7.4\. [cross_fade](#cross_fade)<br>
 &emsp;7.5\. [dequeue](#dequeue)<br>
@@ -39,30 +39,30 @@ Server for global audio channels with queues, fades and cross-fades.
 &emsp;7.17\. [get_channel_volume_db](#get_channel_volume_db)<br>
 &emsp;7.18\. [get_command_names](#get_command_names)<br>
 &emsp;7.19\. [get_fade_gain](#get_fade_gain)<br>
-&emsp;7.20\. [get_index](#get_index)<br>
-&emsp;7.21\. [get_playback_position](#get_playback_position)<br>
-&emsp;7.22\. [get_queue](#get_queue)<br>
+&emsp;7.20\. [get_playback_position](#get_playback_position)<br>
+&emsp;7.21\. [get_queue](#get_queue)<br>
+&emsp;7.22\. [get_queue_index](#get_queue_index)<br>
 &emsp;7.23\. [get_voice_count](#get_voice_count)<br>
 &emsp;7.24\. [has_channel](#has_channel)<br>
 &emsp;7.25\. [has_command](#has_command)<br>
 &emsp;7.26\. [is_fading](#is_fading)<br>
 &emsp;7.27\. [is_paused](#is_paused)<br>
 &emsp;7.28\. [is_playing](#is_playing)<br>
-&emsp;7.29\. [load_layout](#load_layout)<br>
-&emsp;7.30\. [next](#next)<br>
-&emsp;7.31\. [pause](#pause)<br>
-&emsp;7.32\. [play](#play)<br>
-&emsp;7.33\. [play_one_shot](#play_one_shot)<br>
-&emsp;7.34\. [previous](#previous)<br>
-&emsp;7.35\. [register_commands](#register_commands)<br>
-&emsp;7.36\. [remove_channel](#remove_channel)<br>
-&emsp;7.37\. [resume](#resume)<br>
-&emsp;7.38\. [seek](#seek)<br>
-&emsp;7.39\. [set_channel_pitch_scale](#set_channel_pitch_scale)<br>
-&emsp;7.40\. [set_channel_volume_db](#set_channel_volume_db)<br>
+&emsp;7.29\. [pause](#pause)<br>
+&emsp;7.30\. [play](#play)<br>
+&emsp;7.31\. [play_next](#play_next)<br>
+&emsp;7.32\. [play_one_shot](#play_one_shot)<br>
+&emsp;7.33\. [play_previous](#play_previous)<br>
+&emsp;7.34\. [register_commands](#register_commands)<br>
+&emsp;7.35\. [remove_channel](#remove_channel)<br>
+&emsp;7.36\. [resume](#resume)<br>
+&emsp;7.37\. [seek](#seek)<br>
+&emsp;7.38\. [set_channel_pitch_scale](#set_channel_pitch_scale)<br>
+&emsp;7.39\. [set_channel_volume_db](#set_channel_volume_db)<br>
+&emsp;7.40\. [set_queue_index](#set_queue_index)<br>
 &emsp;7.41\. [stop](#stop)<br>
 &emsp;7.42\. [stop_all](#stop_all)<br>
-&emsp;7.43\. [switch_clip](#switch_clip)<br>
+&emsp;7.43\. [switch_to_clip](#switch_to_clip)<br>
 &emsp;7.44\. [unregister_commands](#unregister_commands)
 <!-- /toc -->
 
@@ -70,7 +70,7 @@ Server for global audio channels with queues, fades and cross-fades.
 
 `AudioMixerServer` plays audio on named channels (for example `music`, `ambience`, `voice` and `sfx`) without nodes, so music keeps playing across `SceneTree.change_scene_to_file()` and the pause menu. Each channel is defined by an [AudioMixerChannel](Class-AudioMixerChannel), plays on an existing audio bus, has a queue of streams with a cursor, and supports fades, cross-fades and overlapping one-shots.
 
-Channels come from the [AudioMixerLayout](Class-AudioMixerLayout) set in the project setting `audio/mixer/default_layout` (loaded on first use), from `load_layout()` or from `add_channel()`.
+Channels come from the [AudioMixerLayout](Class-AudioMixerLayout) set in the project setting `audio/mixer/default_layout` (loaded on first use), from `apply_layout()` or from `add_channel()`.
 
 Audio actions can also be stored as data: an [AudioCommand](Class-AudioCommand) describes one action (play, toggle, fade, cross-fade, ...) as a resource, and an [AudioCommandList](Class-AudioCommandList) saves many of them as `.tres`, JSON, INI or CSV. `execute()` runs one command; `register_commands()` makes them run by name (`execute_named()`) or by group (`execute_group()`), for example for a soundboard or the ambience of a level. See the guide [Audio Commands](Audio-Commands).
 
@@ -96,7 +96,7 @@ func _ready():
 	AudioMixerServer.play(&"music")
 
 func _on_level_started():
-	AudioMixerServer.next(&"music") # Cross-fades for 2 seconds.
+	AudioMixerServer.play_next(&"music") # Cross-fades for 2 seconds.
 
 func _on_channel_started(channel, index, stream_path):
 	print("%s plays entry %d: %s" % [channel, index, stream_path])
@@ -121,7 +121,7 @@ public override void _Ready()
 
 private void OnLevelStarted()
 {
-    AudioMixerServer.Next("music"); // Cross-fades for 2 seconds.
+    AudioMixerServer.PlayNext("music"); // Cross-fades for 2 seconds.
 }
 
 private void OnChannelStarted(StringName channel, long index, string streamPath)
@@ -147,7 +147,7 @@ mixer->add_channel(music);
 mixer->enqueue("music", "res://music/title.ogg");
 mixer->enqueue("music", "res://music/level_1.ogg");
 mixer->play("music");
-mixer->next("music"); // Cross-fades for 2 seconds.
+mixer->play_next("music"); // Cross-fades for 2 seconds.
 ```
 
 **Note:** All methods must be called on the main thread, like the playback API of `AudioServer` that the mixer uses. Signals are emitted on the main thread.
@@ -170,7 +170,7 @@ None.
 | Return | Signature |
 |---|---|
 | `void` | [add_channel](#add_channel)(channel: `AudioMixerChannel`) |
-| `void` | [change_index](#change_index)(channel: `StringName`, index: `int`, fade_time: `float` = `-1.0`) |
+| `void` | [apply_layout](#apply_layout)(layout: `AudioMixerLayout`) |
 | `void` | [clear_queue](#clear_queue)(channel: `StringName`) |
 | `void` | [cross_fade](#cross_fade)(channel: `StringName`, stream: `Variant`, time: `float`, curve: `FadeCurve` = `3`) |
 | `void` | [dequeue](#dequeue)(channel: `StringName`, index: `int` = `-1`) |
@@ -188,30 +188,30 @@ None.
 | `float` | [get_channel_volume_db](#get_channel_volume_db)(channel: `StringName`) const |
 | `PackedStringArray` | [get_command_names](#get_command_names)() const |
 | `float` | [get_fade_gain](#get_fade_gain)(channel: `StringName`) const |
-| `int` | [get_index](#get_index)(channel: `StringName`) const |
 | `float` | [get_playback_position](#get_playback_position)(channel: `StringName`) const |
 | `PackedStringArray` | [get_queue](#get_queue)(channel: `StringName`) const |
+| `int` | [get_queue_index](#get_queue_index)(channel: `StringName`) const |
 | `int` | [get_voice_count](#get_voice_count)(channel: `StringName`) const |
 | `bool` | [has_channel](#has_channel)(channel: `StringName`) const |
 | `bool` | [has_command](#has_command)(command_name: `StringName`) const |
 | `bool` | [is_fading](#is_fading)(channel: `StringName`) const |
 | `bool` | [is_paused](#is_paused)(channel: `StringName`) const |
 | `bool` | [is_playing](#is_playing)(channel: `StringName`) const |
-| `void` | [load_layout](#load_layout)(layout: `AudioMixerLayout`) |
-| `void` | [next](#next)(channel: `StringName`, fade_time: `float` = `-1.0`) |
 | `void` | [pause](#pause)(channel: `StringName`) |
 | `void` | [play](#play)(channel: `StringName`, stream: `Variant` = `null`, from_position: `float` = `0.0`) |
+| `void` | [play_next](#play_next)(channel: `StringName`, fade_time: `float` = `-1.0`) |
 | `void` | [play_one_shot](#play_one_shot)(channel: `StringName`, stream: `Variant`, volume_db: `float` = `0.0`, pitch_scale: `float` = `1.0`) |
-| `void` | [previous](#previous)(channel: `StringName`, fade_time: `float` = `-1.0`) |
+| `void` | [play_previous](#play_previous)(channel: `StringName`, fade_time: `float` = `-1.0`) |
 | `Error` | [register_commands](#register_commands)(list: `AudioCommandList`) |
 | `void` | [remove_channel](#remove_channel)(channel: `StringName`) |
 | `void` | [resume](#resume)(channel: `StringName`) |
 | `void` | [seek](#seek)(channel: `StringName`, position: `float`) |
 | `void` | [set_channel_pitch_scale](#set_channel_pitch_scale)(channel: `StringName`, pitch_scale: `float`) |
 | `void` | [set_channel_volume_db](#set_channel_volume_db)(channel: `StringName`, volume_db: `float`, fade_time: `float` = `0.0`) |
+| `void` | [set_queue_index](#set_queue_index)(channel: `StringName`, index: `int`, fade_time: `float` = `-1.0`) |
 | `void` | [stop](#stop)(channel: `StringName`, fade_time: `float` = `0.0`) |
 | `void` | [stop_all](#stop_all)(fade_time: `float` = `0.0`) |
-| `void` | [switch_clip](#switch_clip)(channel: `StringName`, clip: `StringName`) |
+| `void` | [switch_to_clip](#switch_to_clip)(channel: `StringName`, clip: `StringName`) |
 | `void` | [unregister_commands](#unregister_commands)(list: `AudioCommandList`) |
 
 ## Signals
@@ -256,10 +256,10 @@ C#: `AudioMixerServer.FadeCurve`, for example `AudioMixerServer.FadeCurve.EqualP
 
 Adds `channel` under its `AudioMixerChannel.channel_name`. If a channel with that name exists, its definition is replaced; its voices keep playing with the new volume and pitch, and its queue is kept.
 
-### change_index
-`void` **change_index**(channel: `StringName`, index: `int`, fade_time: `float` = `-1.0`)
+### apply_layout
+`void` **apply_layout**(layout: `AudioMixerLayout`)
 
-Moves the queue cursor of `channel` to `index`. If the channel is playing, it cross-fades (with `FADE_CURVE_EQUAL_POWER`) to that entry over `fade_time` seconds; a negative `fade_time` uses `AudioMixerChannel.default_fade_time`, `0.0` switches at once. If the channel is not playing, only the cursor moves and `play()` starts there.
+Stops and removes all channels, then adds the channels of `layout`.
 
 ### clear_queue
 `void` **clear_queue**(channel: `StringName`)
@@ -274,7 +274,7 @@ Starts `stream` (an `AudioStream` or a path) on `channel` and fades it in over `
 ### dequeue
 `void` **dequeue**(channel: `StringName`, index: `int` = `-1`)
 
-Removes the queue entry at `index` of `channel`, or the last entry if `index` is negative. If the removed entry is the current one, it keeps playing, and the cursor moves to the entry before it, so `next()` plays the entry that followed.
+Removes the queue entry at `index` of `channel`, or the last entry if `index` is negative. If the removed entry is the current one, it keeps playing, and the cursor moves to the entry before it, so `play_next()` plays the entry that followed.
 
 ### enqueue
 `void` **enqueue**(channel: `StringName`, stream: `Variant`, at: `int` = `-1`)
@@ -366,11 +366,6 @@ Returns the names of all registered commands, in the order they were registered.
 
 Returns the fade gain of the current voice of `channel`, from `0.0` (silent) to `1.0` (full volume), or `0.0` if it is not playing.
 
-### get_index
-`int` **get_index**(channel: `StringName`) const
-
-Returns the queue cursor of `channel`: the index of the current or last played entry, or `-1` if no entry has played yet.
-
 ### get_playback_position
 `float` **get_playback_position**(channel: `StringName`) const
 
@@ -380,6 +375,11 @@ Returns the position in seconds of the current voice of `channel`, or `0.0` if i
 `PackedStringArray` **get_queue**(channel: `StringName`) const
 
 Returns the paths of the queue entries of `channel`. Entries added as an `AudioStream` without a path are returned as empty strings.
+
+### get_queue_index
+`int` **get_queue_index**(channel: `StringName`) const
+
+Returns the queue cursor of `channel`: the index of the current or last played entry, or `-1` if no entry has played yet.
 
 ### get_voice_count
 `int` **get_voice_count**(channel: `StringName`) const
@@ -411,16 +411,6 @@ Returns `true` if `channel` is paused by `pause()` or, with `AudioMixerChannel.p
 
 Returns `true` if `channel` has a current voice, also while it is paused. Voices that fade out and one-shots do not count.
 
-### load_layout
-`void` **load_layout**(layout: `AudioMixerLayout`)
-
-Stops and removes all channels, then adds the channels of `layout`.
-
-### next
-`void` **next**(channel: `StringName`, fade_time: `float` = `-1.0`)
-
-Moves to the next queue entry of `channel` like `change_index()`. At the last entry, it starts again at the first one in `QUEUE_MODE_LOOP_QUEUE`, picks a random other entry in `QUEUE_MODE_SHUFFLE`, and does nothing in `QUEUE_MODE_STOP`.
-
 ### pause
 `void` **pause**(channel: `StringName`)
 
@@ -431,15 +421,20 @@ Pauses all voices of `channel`. Fades do not progress while the channel is pause
 
 Plays on `channel` from `from_position` seconds and stops the voices playing there. If `stream` is `null`, plays the queue entry at the cursor (or the first entry); otherwise plays `stream` (an `AudioStream` or a path) directly, without changing the queue. Resumes a paused channel. Emits `channel_started`.
 
+### play_next
+`void` **play_next**(channel: `StringName`, fade_time: `float` = `-1.0`)
+
+Moves to the next queue entry of `channel` like `set_queue_index()`. At the last entry, it starts again at the first one in `QUEUE_MODE_LOOP_QUEUE`, picks a random other entry in `QUEUE_MODE_SHUFFLE`, and does nothing in `QUEUE_MODE_STOP`.
+
 ### play_one_shot
 `void` **play_one_shot**(channel: `StringName`, stream: `Variant`, volume_db: `float` = `0.0`, pitch_scale: `float` = `1.0`)
 
-Plays `stream` (an `AudioStream` or a path) once on `channel`, next to the current voice, with an extra volume and pitch. At most `AudioMixerChannel.polyphony` one-shots play at a time; the oldest one is stopped when another starts. One-shots emit no signals.
+Plays `stream` (an `AudioStream` or a path) once on `channel`, next to the current voice, with an extra volume and pitch. At most `AudioMixerChannel.max_polyphony` one-shots play at a time; the oldest one is stopped when another starts. One-shots emit no signals.
 
-### previous
-`void` **previous**(channel: `StringName`, fade_time: `float` = `-1.0`)
+### play_previous
+`void` **play_previous**(channel: `StringName`, fade_time: `float` = `-1.0`)
 
-Moves to the previous queue entry of `channel` like `change_index()`. At the first entry, it moves to the last one, except in `QUEUE_MODE_STOP`, where it does nothing.
+Moves to the previous queue entry of `channel` like `set_queue_index()`. At the first entry, it moves to the last one, except in `QUEUE_MODE_STOP`, where it does nothing.
 
 ### register_commands
 `Error` **register_commands**(list: `AudioCommandList`)
@@ -485,6 +480,11 @@ Sets the pitch scale of `channel` and all its voices. Must be greater than `0.0`
 
 Sets the volume of `channel` in decibels, at once or, if `fade_time` is greater than `0.0`, linearly in decibels over `fade_time` seconds. Emits `fade_finished` when a fade ends. The volume of the bus is not changed.
 
+### set_queue_index
+`void` **set_queue_index**(channel: `StringName`, index: `int`, fade_time: `float` = `-1.0`)
+
+Moves the queue cursor of `channel` to `index`. If the channel is playing, it cross-fades (with `FADE_CURVE_EQUAL_POWER`) to that entry over `fade_time` seconds; a negative `fade_time` uses `AudioMixerChannel.default_fade_time`, `0.0` switches at once. If the channel is not playing, only the cursor moves and `play()` starts there.
+
 ### stop
 `void` **stop**(channel: `StringName`, fade_time: `float` = `0.0`)
 
@@ -495,8 +495,8 @@ Stops the voices of `channel`, at once or with a linear fade-out of `fade_time` 
 
 Calls `stop()` on all channels.
 
-### switch_clip
-`void` **switch_clip**(channel: `StringName`, clip: `StringName`)
+### switch_to_clip
+`void` **switch_to_clip**(channel: `StringName`, clip: `StringName`)
 
 Switches the current voice of `channel` to the clip named `clip`, if the voice plays an [AudioStreamInteractive](https://docs.godotengine.org/en/stable/classes/class_audiostreaminteractive.html) (module `interactive_music`). Prints an error for other streams.
 

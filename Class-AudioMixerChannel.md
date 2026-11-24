@@ -17,10 +17,10 @@ The definition of one [AudioMixerServer](Class-AudioMixerServer) channel.
 &emsp;6.1\. [bus](#bus)<br>
 &emsp;6.2\. [channel_name](#channel_name)<br>
 &emsp;6.3\. [default_fade_time](#default_fade_time)<br>
-&emsp;6.4\. [loop_entry](#loop_entry)<br>
-&emsp;6.5\. [pause_with_tree](#pause_with_tree)<br>
-&emsp;6.6\. [pitch_scale](#pitch_scale)<br>
-&emsp;6.7\. [polyphony](#polyphony)<br>
+&emsp;6.4\. [loop_current_entry](#loop_current_entry)<br>
+&emsp;6.5\. [max_polyphony](#max_polyphony)<br>
+&emsp;6.6\. [pause_with_tree](#pause_with_tree)<br>
+&emsp;6.7\. [pitch_scale](#pitch_scale)<br>
 &emsp;6.8\. [preload_next](#preload_next)<br>
 &emsp;6.9\. [queue_mode](#queue_mode)<br>
 &emsp;6.10\. [stop_on_scene_change](#stop_on_scene_change)<br>
@@ -96,10 +96,10 @@ AudioMixerServer::get_singleton()->add_channel(ambience);
 | `StringName` | [bus](#bus) | `&"Master"` |
 | `StringName` | [channel_name](#channel_name) | `&""` |
 | `float` | [default_fade_time](#default_fade_time) | `0.0` |
-| `bool` | [loop_entry](#loop_entry) | `false` |
+| `bool` | [loop_current_entry](#loop_current_entry) | `false` |
+| `int` | [max_polyphony](#max_polyphony) | `1` |
 | `bool` | [pause_with_tree](#pause_with_tree) | `false` |
 | `float` | [pitch_scale](#pitch_scale) | `1.0` |
-| `int` | [polyphony](#polyphony) | `1` |
 | `bool` | [preload_next](#preload_next) | `false` |
 | `QueueMode` | [queue_mode](#queue_mode) | `0` |
 | `bool` | [stop_on_scene_change](#stop_on_scene_change) | `false` |
@@ -142,14 +142,21 @@ The name of the channel, used as key in all `AudioMixerServer` methods. It must 
 - `void set_default_fade_time(value: float)`
 - `float get_default_fade_time()`
 
-The cross-fade time in seconds used by `AudioMixerServer.next()`, `AudioMixerServer.previous()` and `AudioMixerServer.change_index()` when their `fade_time` is negative, and by `stop_on_scene_change`. `0.0` switches at once.
+The cross-fade time in seconds used by `AudioMixerServer.play_next()`, `AudioMixerServer.play_previous()` and `AudioMixerServer.set_queue_index()` when their `fade_time` is negative, and by `stop_on_scene_change`. `0.0` switches at once.
 
-### loop_entry
-`bool` **loop_entry** = `false`
-- `void set_loop_entry(value: bool)`
-- `bool is_loop_entry()`
+### loop_current_entry
+`bool` **loop_current_entry** = `false`
+- `void set_loop_current_entry(value: bool)`
+- `bool is_loop_current_entry()`
 
 If `true`, the current entry starts again when it ends instead of advancing the queue. The restart happens in the next frame; for a seamless loop, use the loop setting of the stream itself (for example `AudioStreamWAV.loop_mode`).
+
+### max_polyphony
+`int` **max_polyphony** = `1`
+- `void set_max_polyphony(value: int)`
+- `int get_max_polyphony()`
+
+The maximum number of one-shots started with `AudioMixerServer.play_one_shot()` that play at the same time on this channel. When another one starts, the oldest one is stopped. Ranges from `1` to `128`.
 
 ### pause_with_tree
 `bool` **pause_with_tree** = `false`
@@ -164,13 +171,6 @@ If `true`, the channel pauses while `SceneTree.paused` is `true` and resumes wit
 - `float get_pitch_scale()`
 
 The pitch and tempo of the channel, as in `AudioStreamPlayer.pitch_scale`. Must be greater than `0.0`.
-
-### polyphony
-`int` **polyphony** = `1`
-- `void set_polyphony(value: int)`
-- `int get_polyphony()`
-
-The maximum number of one-shots started with `AudioMixerServer.play_one_shot()` that play at the same time on this channel. When another one starts, the oldest one is stopped. Ranges from `1` to `128`.
 
 ### preload_next
 `bool` **preload_next** = `false`

@@ -22,7 +22,7 @@ A resource that names resources to load once and keep in memory.
 
 ## Description
 
-A `PreloadList` names resources for `ResourceDatabase`: direct references (`resources`), paths (`paths`) and file manifests (`manifests`), plus optional keys (`keys`). Hand it to `ResourceDatabase.preload_list`, or save it as a resource and add its path to `ProjectSettings.filesystem/resources/preload_lists` to preload it at startup.
+A `PreloadList` names resources for `ResourceDatabase`: direct references (`resources`), paths (`paths`) and file manifests (`manifests`), plus optional keys (`keys`). Hand it to `ResourceDatabase.preload_from_list`, or save it as a resource and add its path to `ProjectSettings.filesystem/resources/preload_lists` to preload it at startup.
 
 **GDScript**
 ```gdscript

@@ -67,13 +67,13 @@ Prefix names consist of lowercase letters, digits and `_`, followed by `://`. `h
 |---|---|
 | `register_prefix_folder(prefix, folder, platforms = [])` | Prefix for a folder (may itself use a prefix). |
 | `register_prefix_callable(prefix, globalize, ..., localize)` | Prefix by `Callable`. |
-| `register_prefix(prefix, logic, platforms = [])` | Prefix by a `PathPrefix` object. |
+| `register_prefix(prefix, path_prefix, platforms = [])` | Prefix by a `PathPrefix` object. |
 | `unregister_prefix(prefix)`, `is_prefix_available(prefix)` | Remove or check a prefix. |
 | `globalize(path)` / `localize(path)` | Prefixed path <-> OS path. |
 | `resolve(path)` | `PathInfo` with every form of a path (`local_path`, `relative_path`, `global_path`, `prefix`). |
 | `resolve_engine_path(path)` | Follows a prefix chain to `res://`, `user://` or `uid://` (used by `FileAccess`, `DirAccess`, `ResourceLoader`). |
-| `resolve_safe(path, for_writing, allowed_roots)` | `resolve()` for untrusted paths. |
-| `create_os_path_logic()`, `create_system_dir_logic()`, `create_folder_logic()` | Ready-made logic. |
+| `resolve_safe(path, access, allowed_roots)` | `resolve()` for untrusted paths. |
+| `create_os_path_prefix()`, `create_system_dir_prefix()`, `create_folder_prefix()` | Ready-made logic. |
 
 ## Prefix with logic
 
@@ -152,17 +152,17 @@ With the project setting `filesystem/path_prefixes/defaults` (on by default, res
 
 **GDScript**
 ```gdscript
-PathPrefixServer.register_prefix("pictures://", PathPrefixServer.create_system_dir_logic(OS.SYSTEM_DIR_PICTURES))
+PathPrefixServer.register_prefix("pictures://", PathPrefixServer.create_system_dir_prefix(OS.SYSTEM_DIR_PICTURES))
 ```
 
 **C#**
 ```csharp
-PathPrefixServer.RegisterPrefix("pictures://", PathPrefixServer.CreateSystemDirLogic(OS.SystemDir.Pictures));
+PathPrefixServer.RegisterPrefix("pictures://", PathPrefixServer.CreateSystemDirPrefix(OS.SystemDir.Pictures));
 ```
 
 **C++ (GDExtension)**
 ```cpp
-PathPrefixServer::get_singleton()->register_prefix("pictures://", PathPrefixServer::get_singleton()->create_system_dir_logic(OS::SYSTEM_DIR_PICTURES));
+PathPrefixServer::get_singleton()->register_prefix("pictures://", PathPrefixServer::get_singleton()->create_system_dir_prefix(OS::SYSTEM_DIR_PICTURES));
 ```
 
 ## Resolving and localizing
@@ -215,7 +215,7 @@ UtilityFunctions::print(info2->get_prefix(), " ", info2->get_relative_path());
 
 **GDScript**
 ```gdscript
-var info := PathPrefixServer.resolve_safe(path_from_player, true, ["user://saves/"])
+var info := PathPrefixServer.resolve_safe(path_from_player, PathPrefixServer.ACCESS_WRITE, ["user://saves/"])
 if not info.valid:
 	push_error(info.error_message)
 	return
@@ -224,7 +224,7 @@ var file := FileAccess.open(info.local_path, FileAccess.WRITE)
 
 **C#**
 ```csharp
-PathInfo info = PathPrefixServer.ResolveSafe(pathFromPlayer, true, ["user://saves/"]);
+PathInfo info = PathPrefixServer.ResolveSafe(pathFromPlayer, PathPrefixServer.AccessMode.Write, ["user://saves/"]);
 if (!info.Valid)
 {
     GD.PushError(info.ErrorMessage);
@@ -235,7 +235,7 @@ using var file = FileAccess.Open(info.LocalPath, FileAccess.ModeFlags.Write);
 
 **C++ (GDExtension)**
 ```cpp
-Ref<PathInfo> info = PathPrefixServer::get_singleton()->resolve_safe(path_from_player, true, PackedStringArray({ "user://saves/" }));
+Ref<PathInfo> info = PathPrefixServer::get_singleton()->resolve_safe(path_from_player, PathPrefixServer::ACCESS_WRITE, PackedStringArray({ "user://saves/" }));
 if (!info->is_valid()) {
 	UtilityFunctions::push_error(info->get_error_message());
 	return;

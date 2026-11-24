@@ -19,9 +19,9 @@ Registers, edits, validates, saves and watches file manifests by name.
 &emsp;7.2\. [add_file](#add_file)<br>
 &emsp;7.3\. [add_folder](#add_folder)<br>
 &emsp;7.4\. [create_missing_folders](#create_missing_folders)<br>
-&emsp;7.5\. [get_manifest](#get_manifest)<br>
-&emsp;7.6\. [get_manifest_names](#get_manifest_names)<br>
-&emsp;7.7\. [get_paths](#get_paths)<br>
+&emsp;7.5\. [get_file_paths](#get_file_paths)<br>
+&emsp;7.6\. [get_manifest](#get_manifest)<br>
+&emsp;7.7\. [get_manifest_names](#get_manifest_names)<br>
 &emsp;7.8\. [has_manifest](#has_manifest)<br>
 &emsp;7.9\. [is_watching](#is_watching)<br>
 &emsp;7.10\. [poll](#poll)<br>
@@ -98,9 +98,9 @@ FilesManifestServer.SaveManifest("mods", "user://mods.tres");
 | `int` | [add_file](#add_file)(name: `String`, path: `String`) |
 | `int` | [add_folder](#add_folder)(name: `String`, path: `String`) |
 | `int` | [create_missing_folders](#create_missing_folders)(name: `String`) |
+| `PackedStringArray` | [get_file_paths](#get_file_paths)(name: `String`) |
 | `FilesManifest` | [get_manifest](#get_manifest)(name: `String`) |
 | `PackedStringArray` | [get_manifest_names](#get_manifest_names)() |
-| `PackedStringArray` | [get_paths](#get_paths)(name: `String`) |
 | `bool` | [has_manifest](#has_manifest)(name: `String`) |
 | `bool` | [is_watching](#is_watching)(name: `String`) |
 | `void` | [poll](#poll)() |
@@ -113,7 +113,7 @@ FilesManifestServer.SaveManifest("mods", "user://mods.tres");
 | `int` | [save_manifest](#save_manifest)(name: `String`, path: `String` = "") |
 | `int` | [set_watching](#set_watching)(name: `String`, enabled: `bool`) |
 | `int` | [unregister_manifest](#unregister_manifest)(name: `String`) |
-| `Dictionary` | [validate](#validate)(name: `String`) |
+| `FilesManifestValidation` | [validate](#validate)(name: `String`) |
 
 ## Signals
 
@@ -163,6 +163,12 @@ Adds a folder to the manifest `name`. The path is stored in its canonical form. 
 
 Creates the folders of the manifest `name` that do not exist. Read-only paths (such as `res://` in exported builds) are skipped with an error, and `ERR_FILE_NO_PERMISSION` is returned.
 
+### get_file_paths
+
+`PackedStringArray` **get_file_paths**(name: `String`)
+
+Returns the file list of the manifest `name`. The list is cached and rebuilt after every change of the manifest; call `refresh` to read the folders again.
+
 ### get_manifest
 
 `FilesManifest` **get_manifest**(name: `String`)
@@ -174,12 +180,6 @@ Returns the manifest registered as `name`, or `null` with an error.
 `PackedStringArray` **get_manifest_names**()
 
 Returns the names of all registered manifests, sorted.
-
-### get_paths
-
-`PackedStringArray` **get_paths**(name: `String`)
-
-Returns the file list of the manifest `name`. The list is cached and rebuilt after every change of the manifest; call `refresh` to read the folders again.
 
 ### has_manifest
 
@@ -255,6 +255,6 @@ Removes the manifest registered as `name` from the server. The resource itself i
 
 ### validate
 
-`Dictionary` **validate**(name: `String`)
+`FilesManifestValidation` **validate**(name: `String`)
 
-Checks the manifest `name` and returns a `Dictionary` with `missing_folders`, `missing_files` and `unknown_extensions` (extensions no resource loader recognizes), each a `PackedStringArray`, and `valid` (`true` if all three are empty).
+Checks the manifest `name` and returns a [FilesManifestValidation](Class-FilesManifestValidation) with the folders and files that do not exist and the extensions no resource loader recognizes. If no manifest is registered as `name`, an error is printed and the result has `ERR_DOES_NOT_EXIST` as `error`.

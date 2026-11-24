@@ -12,7 +12,7 @@ A resource that describes a set of files to load together.
 3\. [Properties](#properties)<br>
 4\. [Methods](#methods)<br>
 5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [create_non_existing_folders](#create_non_existing_folders)<br>
+&emsp;5.1\. [create_missing_folders](#create_missing_folders)<br>
 &emsp;5.2\. [extensions](#extensions)<br>
 &emsp;5.3\. [file_paths](#file_paths)<br>
 &emsp;5.4\. [folder_paths](#folder_paths)<br>
@@ -72,7 +72,7 @@ UtilityFunctions::print(textures.size(), " textures loaded");
 
 | Type | Name | Default |
 |---|---|---|
-| `bool` | [create_non_existing_folders](#create_non_existing_folders) | `false` |
+| `bool` | [create_missing_folders](#create_missing_folders) | `false` |
 | `PackedStringArray` | [extensions](#extensions) | `PackedStringArray()` |
 | `PackedStringArray` | [file_paths](#file_paths) | `PackedStringArray()` |
 | `PackedStringArray` | [folder_paths](#folder_paths) | `PackedStringArray()` |
@@ -88,11 +88,11 @@ UtilityFunctions::print(textures.size(), " textures loaded");
 
 ## Property Descriptions
 
-### create_non_existing_folders
+### create_missing_folders
 
-`bool` **create_non_existing_folders** = `false`
-- `void set_create_non_existing_folders(value: bool)`
-- `bool is_create_non_existing_folders()`
+`bool` **create_missing_folders** = `false`
+- `void set_create_missing_folders(value: bool)`
+- `bool is_create_missing_folders()`
 
 If `true`, folders of `folder_paths` that do not exist are created (with their parent folders) instead of reporting an error. Folders on read-only paths, such as `res://` in an exported project, cannot be created and still report an error.
 
@@ -118,7 +118,7 @@ Single files that belong to the manifest. They are always included, regardless o
 - `void set_folder_paths(value: PackedStringArray)`
 - `PackedStringArray get_folder_paths()`
 
-The folders to take files from. Folders that do not exist report an error, unless `create_non_existing_folders` is `true`.
+The folders to take files from. Folders that do not exist report an error, unless `create_missing_folders` is `true`.
 
 ### recursive
 

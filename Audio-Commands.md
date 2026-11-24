@@ -4,7 +4,7 @@
 
 - **One resource per action**, all properties are flat values (the stream is a path), so a list is one CSV row per command.
 - **By name or by group:** `execute_named(&"horn")` for a soundboard pad, `execute_group(&"forest")` for all ambience of a level.
-- **20 commands:** play, stop, pause, resume, toggle, enqueue, dequeue, clear, change index, next, previous, fade in, fade out, cross-fade, set volume, set pitch, seek, one-shot, switch clip, stop all.
+- **20 commands:** play, stop, pause, resume, toggle, enqueue, dequeue, clear, set queue index, play next, play previous, fade in, fade out, cross-fade, set volume, set pitch, seek, one-shot, switch to clip, stop all.
 - **Predictable errors:** a command that cannot run prints one message, returns an `Error` and changes nothing.
 - **Low memory:** streams load on first use through the resource cache; `preload_streams()` loads them early.
 
@@ -278,8 +278,8 @@ Each command uses only the properties it needs; the others are ignored. `channel
 | `Toggle` | like `Stop` if the channel is playing (also when paused), otherwise like `Play` |
 | `Enqueue` | `stream_path` (required), `queue_index` (`-1`: at the end) |
 | `Dequeue` | `queue_index` (`-1`: the last entry) |
-| `Change Index` | `queue_index`, `fade_time`, `loop_mode` |
-| `Next`, `Previous` | `fade_time`, `loop_mode` |
+| `Set Queue Index` | `queue_index`, `fade_time`, `loop_mode` |
+| `Play Next`, `Play Previous` | `fade_time`, `loop_mode` |
 | `Fade In` | `fade_time`, `fade_curve`, `loop_mode`, optionally `stream_path` (cross-fades to that stream; on a silent channel it fades the new stream in) |
 | `Fade Out` | `fade_time`, `fade_curve` |
 | `Cross Fade` | `stream_path` (required), `fade_time`, `fade_curve`, `loop_mode` |
@@ -287,7 +287,7 @@ Each command uses only the properties it needs; the others are ignored. `channel
 | `Set Pitch` | `pitch_scale` (greater than `0`) |
 | `Seek` | `position` |
 | `Play One Shot` | `stream_path` (required), `volume_db`, `pitch_scale` (greater than `0`) |
-| `Switch Clip` | `clip_name` (required) |
+| `Switch To Clip` | `clip_name` (required) |
 | `Stop All` | `fade_time` (no `channel` needed) |
 
 `Play` never fades; use `Fade In` or `Cross Fade` for that. Each command calls the method of the same name on `AudioMixerServer`, see [AudioCommand](Class-AudioCommand) for the full list of constants.
@@ -302,13 +302,13 @@ Each command uses only the properties it needs; the others are ignored. `channel
 | `0.0` | at once |
 | greater than `0.0` | that many seconds |
 
-**`loop_mode`** (`AudioCommand.LoopMode`) sets `AudioMixerChannel.loop_entry` of the channel before a command that starts playback (`Play`, `Toggle`, `Fade In`, `Cross Fade`, `Change Index`, `Next`, `Previous`). The channel keeps that setting afterwards. The stream resources are never changed.
+**`loop_mode`** (`AudioCommand.LoopMode`) sets `AudioMixerChannel.loop_current_entry` of the channel before a command that starts playback (`Play`, `Toggle`, `Fade In`, `Cross Fade`, `Set Queue Index`, `Play Next`, `Play Previous`). The channel keeps that setting afterwards. The stream resources are never changed.
 
 | `loop_mode` | Value | Effect |
 |---|---|---|
-| `LOOP_MODE_CHANNEL` (default) | `-1` | keeps the `loop_entry` setting of the channel |
-| `LOOP_MODE_OFF` | `0` | turns `loop_entry` off |
-| `LOOP_MODE_ON` | `1` | turns `loop_entry` on, so the current entry repeats |
+| `LOOP_MODE_CHANNEL` (default) | `-1` | keeps the `loop_current_entry` setting of the channel |
+| `LOOP_MODE_OFF` | `0` | turns `loop_current_entry` off |
+| `LOOP_MODE_ON` | `1` | turns `loop_current_entry` on, so the current entry repeats |
 
 **GDScript**
 ```gdscript
@@ -387,7 +387,7 @@ mixer->execute(boss);
 | `ERR_FILE_NOT_FOUND` | the stream file does not exist |
 | `ERR_FILE_UNRECOGNIZED` | the file is not an `AudioStream` |
 | `ERR_PARAMETER_RANGE_ERROR` | no queue entry at `queue_index` |
-| `ERR_UNAVAILABLE` | the channel is not playing (`Seek`, `Switch Clip`), or its stream is not an `AudioStreamInteractive` (`Switch Clip`) |
+| `ERR_UNAVAILABLE` | the channel is not playing (`Seek`, `Switch To Clip`), or its stream is not an `AudioStreamInteractive` (`Switch To Clip`) |
 
 **GDScript**
 ```gdscript
@@ -552,10 +552,10 @@ void Player::_on_command_executed(const StringName &p_command_name, const Ref<Au
 
 - Call the commands API only on the main thread, like the rest of the [Audio Mixer](Audio-Mixer); to start a sound from a thread use `call_deferred()`.
 - A command acts on one channel (except `Stop All`); there are no scripts, conditions, delays or sequences inside a command. Run several commands with a list or a group.
-- `loop_mode` sets the `loop_entry` of the channel and the channel keeps it; there is no per-voice loop and the stream resources are never changed.
+- `loop_mode` sets the `loop_current_entry` of the channel and the channel keeps it; there is no per-voice loop and the stream resources are never changed.
 - `unregister_commands()` does not restore a name that the list had replaced (see [Named commands and collisions](#named-commands-and-collisions)).
 - A CSV needs the type hint `"AudioCommandList"` when loading; it has no type of its own.
-- `Seek` and `Switch Clip` need a playing channel; `Switch Clip` needs the module `interactive_music` and an `AudioStreamInteractive`.
+- `Seek` and `Switch To Clip` need a playing channel; `Switch To Clip` needs the module `interactive_music` and an `AudioStreamInteractive`.
 - Not covered: speech ducking (#76), buses (see [Audio-Settings](Audio-Settings)), positional audio, a node front end or UI.
 
 Classes: [AudioCommand](Class-AudioCommand), [AudioCommandList](Class-AudioCommandList), [AudioMixerServer](Class-AudioMixerServer).

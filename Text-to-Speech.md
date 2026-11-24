@@ -1,8 +1,8 @@
 # Text to speech
 
-`TtsServer` is a singleton that bundles text to speech in one place, on top of `DisplayServer` (no new speech backend; `DisplayServer.tts_*()` keeps working). A `TtsPersona` resource describes a voice with its settings (name, voice, language, volume, pitch, rate, interrupt) and is saved as `.tres`. If the voice of a persona is missing on a machine, the server picks a voice for its language.
+`TTSServer` is a singleton that bundles text to speech in one place, on top of `DisplayServer` (no new speech backend; `DisplayServer.tts_*()` keeps working). A `TTSPersona` resource describes a voice with its settings (name, voice, language, volume, pitch, rate, interrupt) and is saved as `.tres`. If the voice of a persona is missing on a machine, the server picks a voice for its language.
 
-Enable it in **Audio > General > Text to Speech** (`audio/general/text_to_speech`, restart required). Without it, and with the headless display server, `TtsServer.is_available()` returns `false`, `speak()` prints an error and returns `-1`, and the other methods do nothing.
+Enable it in **Audio > General > Text to Speech** (`audio/general/text_to_speech`, restart required). Without it, and with the headless display server, `TTSServer.is_available()` returns `false`, `speak()` prints an error and returns `-1`, and the other methods do nothing.
 
 <!-- toc -->
 **Contents**
@@ -20,17 +20,17 @@ Enable it in **Audio > General > Text to Speech** (`audio/general/text_to_speech
 
 **GDScript**
 ```gdscript
-if not TtsServer.is_available():
+if not TTSServer.is_available():
 	push_warning("Text to speech is off or not supported here.")
 
-var narrator := TtsPersona.new()
-narrator.name = "narrator"
+var narrator := TTSPersona.new()
+narrator.persona_name = "narrator"
 narrator.language = "en"
 narrator.volume = 70
 narrator.rate = 0.9
 ResourceSaver.save(narrator, "user://narrator.tres")
 
-var id := TtsServer.speak("Once upon a time...", narrator)
+var id := TTSServer.speak("Once upon a time...", narrator)
 if id == -1:
 	print("Not spoken.")
 ```
@@ -44,7 +44,7 @@ if (!TtsServer.IsAvailable())
 
 var narrator = new TtsPersona
 {
-    Name = "narrator",
+    PersonaName = "narrator",
     Language = "en",
     Volume = 70,
     Rate = 0.9f,
@@ -64,11 +64,11 @@ if (id == -1)
 #include <godot_cpp/classes/tts_persona.hpp>
 #include <godot_cpp/classes/tts_server.hpp>
 
-if (!TtsServer::get_singleton()->is_available()) {
+if (!TTSServer::get_singleton()->is_available()) {
 	UtilityFunctions::push_warning("Text to speech is off or not supported here.");
 }
 
-Ref<TtsPersona> narrator;
+Ref<TTSPersona> narrator;
 narrator.instantiate();
 narrator->set_persona_name("narrator");
 narrator->set_language("en");
@@ -76,33 +76,33 @@ narrator->set_volume(70);
 narrator->set_rate(0.9);
 ResourceSaver::get_singleton()->save(narrator, "user://narrator.tres");
 
-int64_t id = TtsServer::get_singleton()->speak("Once upon a time...", narrator);
+int64_t id = TTSServer::get_singleton()->speak("Once upon a time...", narrator);
 ```
 
-The persona name is the property `name` (C#: `Name`, C++: `set_persona_name()`/`get_persona_name()`), separate from `resource_name`.
+The persona name is the property `persona_name` (C#: `PersonaName`, C++: `set_persona_name()`/`get_persona_name()`), separate from `resource_name`.
 
 ## Reference
 
 | Member | Purpose |
 |---|---|
-| `TtsPersona`: `voice`, `language`, `volume` (0–100), `pitch` (0.0–2.0), `rate` (0.1–10.0), `interrupt` | `voice` is an `id` or `name` from `get_voices()`; empty picks by `language`. Out-of-range values are clamped. `interrupt = true` stops the current utterance and clears the queue first. |
+| `TTSPersona`: `voice`, `language`, `volume` (0–100), `pitch` (0.0–2.0), `rate` (0.1–10.0), `interrupt` | `voice` is an `id` or `name` from `get_voices()`; empty picks by `language`. Out-of-range values are clamped. `interrupt = true` stops the current utterance and clears the queue first. |
 | `speak(text, persona)` | Queues the text; returns the utterance ID (`-1` on failure). Without a persona the default persona is used. |
 | `stop()`, `pause()`, `resume()`, `get_pending_utterances()` | Control the synthesizer; IDs not yet ended or canceled. |
 | `add_persona()`, `get_persona(name)`, `get_persona_names()`, `set_default_persona(name)`, `clear_personas()` | Persona list. Removing the default (or `clear_personas()`) falls back to a built-in persona. |
-| `get_voices(language)`, `resolve_voice(persona)` | System voices (`name`, `id`, `language`); the voice `speak()` would use. |
+| `get_voices(language)`, `resolve_voice_id(persona)` | System voices (`name`, `id`, `language`); the voice `speak()` would use. |
 | Signals | `utterance_started(id)`, `utterance_ended(id)`, `utterance_canceled(id)`, `utterance_boundary(id, char_pos)`; always on the main thread, a frame after the OS reported them; also for `DisplayServer.tts_speak()`. |
 
 ### Personas
 
 **GDScript**
 ```gdscript
-TtsServer.add_persona(narrator)
-TtsServer.add_persona(load("res://voices/guard.tres"))
-TtsServer.set_default_persona("narrator")
+TTSServer.add_persona(narrator)
+TTSServer.add_persona(load("res://voices/guard.tres"))
+TTSServer.set_default_persona("narrator")
 
-TtsServer.speak("Welcome!")                               # narrator
-TtsServer.speak("Halt!", TtsServer.get_persona("guard"))  # guard
-print(TtsServer.get_persona_names())                      # ["narrator", "guard"]
+TTSServer.speak("Welcome!")                               # narrator
+TTSServer.speak("Halt!", TTSServer.get_persona("guard"))  # guard
+print(TTSServer.get_persona_names())                      # ["narrator", "guard"]
 ```
 
 **C#**
@@ -118,7 +118,7 @@ GD.Print(string.Join(", ", TtsServer.GetPersonaNames()));
 
 **C++ (GDExtension)**
 ```cpp
-TtsServer *tts = TtsServer::get_singleton();
+TTSServer *tts = TTSServer::get_singleton();
 tts->add_persona(narrator);
 tts->set_default_persona("narrator");
 tts->speak("Welcome!");
@@ -127,17 +127,17 @@ tts->speak("Halt!", tts->get_persona("guard"));
 
 ### Voices and fallback
 
-`get_voices("en")` matches all English voices, `"en_US"` only American English (`-` and `_` are the same). `resolve_voice(persona)` uses, in order: the persona's `voice` (ID or name), the first voice for its `language` (same region first), the first voice for the system language (`OS.get_locale()`), the first voice of the system. Voice names are more stable across machines than IDs (on Windows an ID is a registry path): store a name in `voice` and always set `language`.
+`get_voices("en")` matches all English voices, `"en_US"` only American English (`-` and `_` are the same). `resolve_voice_id(persona)` uses, in order: the persona's `voice` (ID or name), the first voice for its `language` (same region first), the first voice for the system language (`OS.get_locale()`), the first voice of the system. Voice names are more stable across machines than IDs (on Windows an ID is a registry path): store a name in `voice` and always set `language`.
 
 **GDScript**
 ```gdscript
-for voice in TtsServer.get_voices("de"):
+for voice in TTSServer.get_voices("de"):
 	print(voice["name"], " (", voice["language"], ")")
 
-var guard := TtsPersona.new()
+var guard := TTSPersona.new()
 guard.voice = "Microsoft Hedda Desktop" # Missing on Linux ...
 guard.language = "de"                   # ... so a German voice is used there.
-print(TtsServer.resolve_voice(guard))
+print(TTSServer.resolve_voice_id(guard))
 ```
 
 **C#**
@@ -148,12 +148,12 @@ foreach (Godot.Collections.Dictionary voice in TtsServer.GetVoices("de"))
 }
 
 var guard = new TtsPersona { Voice = "Microsoft Hedda Desktop", Language = "de" };
-GD.Print(TtsServer.ResolveVoice(guard));
+GD.Print(TtsServer.ResolveVoiceId(guard));
 ```
 
 **C++ (GDExtension)**
 ```cpp
-TypedArray<Dictionary> voices = TtsServer::get_singleton()->get_voices("de");
+TypedArray<Dictionary> voices = TTSServer::get_singleton()->get_voices("de");
 for (int i = 0; i < voices.size(); i++) {
 	Dictionary voice = voices[i];
 	UtilityFunctions::print(voice["name"], " (", voice["language"], ")");
@@ -165,8 +165,8 @@ for (int i = 0; i < voices.size(); i++) {
 **GDScript**
 ```gdscript
 func _ready() -> void:
-	TtsServer.utterance_boundary.connect(_on_boundary)
-	TtsServer.utterance_ended.connect(func(id: int): print("Done: ", id))
+	TTSServer.utterance_boundary.connect(_on_boundary)
+	TTSServer.utterance_ended.connect(func(id: int): print("Done: ", id))
 
 func _on_boundary(id: int, char_pos: int) -> void:
 	$Subtitle.visible_characters = char_pos
@@ -184,7 +184,7 @@ public override void _Ready()
 **C++ (GDExtension)**
 ```cpp
 void Dialog::_ready() {
-	TtsServer::get_singleton()->connect("utterance_ended", callable_mp(this, &Dialog::_on_utterance_ended));
+	TTSServer::get_singleton()->connect("utterance_ended", callable_mp(this, &Dialog::_on_utterance_ended));
 }
 
 void Dialog::_on_utterance_ended(int64_t p_id) {
@@ -208,8 +208,8 @@ All platforms emit start, end, cancel and boundary events.
 ## Limitations
 
 - No own speech synthesis, no message queues on top of the OS queue, the persona list is not saved as user settings (save personas as resources).
-- Utterance IDs are counted by `TtsServer` from `1`; do not mix them with own IDs passed to `DisplayServer.tts_speak()`.
+- Utterance IDs are counted by `TTSServer` from `1`; do not mix them with own IDs passed to `DisplayServer.tts_speak()`.
 - The persona list keeps the name a persona had when added; after renaming, add it again.
 
-Classes: [TtsServer](Class-TtsServer), [TtsPersona](Class-TtsPersona).
+Classes: [TTSServer](Class-TTSServer), [TTSPersona](Class-TTSPersona).
 Issue: #12

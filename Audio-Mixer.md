@@ -3,8 +3,8 @@
 `AudioMixerServer` is a singleton for global audio channels without nodes. A channel is defined by an `AudioMixerChannel` resource, plays on an existing audio bus, and is not tied to any scene, so music survives scene changes. It uses the node-free playback API of `AudioServer`.
 
 - **Named channels** (`music`, `ambience`, `voice`, `sfx` or your own), defined in the Inspector or in code.
-- **Queue with cursor** and modes stop, loop and shuffle; `next()`, `previous()`, `change_index()`.
-- **Fades and cross-fades** with four curves; **one-shots** limited by polyphony.
+- **Queue with cursor** and modes stop, loop and shuffle; `play_next()`, `play_previous()`, `set_queue_index()`.
+- **Fades and cross-fades** with four curves; **one-shots** limited by `max_polyphony`.
 - **Pause and scene rules**; **low memory** (path entries load when they start); **signals** on the main thread.
 
 <!-- toc -->
@@ -23,7 +23,7 @@
 
 ## Quick start
 
-The easiest way is an `AudioMixerLayout` resource (one `AudioMixerChannel` per channel, saved as `.tres`) set in the project setting `audio/mixer/default_layout`; it loads on the first call to the mixer (not in the editor). In code, use `add_channel()` or `load_layout()`. The `bus` of a channel must exist; otherwise the voice plays on `Master` with one warning.
+The easiest way is an `AudioMixerLayout` resource (one `AudioMixerChannel` per channel, saved as `.tres`) set in the project setting `audio/mixer/default_layout`; it loads on the first call to the mixer (not in the editor). In code, use `add_channel()` or `apply_layout()`. The `bus` of a channel must exist; otherwise the voice plays on `Master` with one warning.
 
 **GDScript**
 ```gdscript
@@ -38,12 +38,12 @@ music.preload_next = true
 var sfx = AudioMixerChannel.new()
 sfx.channel_name = &"sfx"
 sfx.bus = &"SFX"
-sfx.polyphony = 8
+sfx.max_polyphony = 8
 
 var layout = AudioMixerLayout.new()
 layout.add_channel(music)
 layout.add_channel(sfx)
-AudioMixerServer.load_layout(layout)
+AudioMixerServer.apply_layout(layout)
 
 AudioMixerServer.play(&"music", "res://music/title.ogg")
 AudioMixerServer.play_one_shot(&"sfx", "res://sfx/step.wav")
@@ -61,12 +61,12 @@ var music = new AudioMixerChannel
     QueueMode = AudioMixerChannel.QueueModeEnum.LoopQueue,
     PreloadNext = true,
 };
-var sfx = new AudioMixerChannel { ChannelName = "sfx", Bus = "SFX", Polyphony = 8 };
+var sfx = new AudioMixerChannel { ChannelName = "sfx", Bus = "SFX", MaxPolyphony = 8 };
 
 var layout = new AudioMixerLayout();
 layout.AddChannel(music);
 layout.AddChannel(sfx);
-AudioMixerServer.LoadLayout(layout);
+AudioMixerServer.ApplyLayout(layout);
 
 AudioMixerServer.Play("music", "res://music/title.ogg");
 AudioMixerServer.PlayOneShot("sfx", "res://sfx/step.wav");
@@ -92,18 +92,18 @@ Ref<AudioMixerChannel> sfx;
 sfx.instantiate();
 sfx->set_channel_name("sfx");
 sfx->set_bus("SFX");
-sfx->set_polyphony(8);
+sfx->set_max_polyphony(8);
 
 Ref<AudioMixerLayout> layout;
 layout.instantiate();
 layout->add_channel(music);
 layout->add_channel(sfx);
-AudioMixerServer::get_singleton()->load_layout(layout);
+AudioMixerServer::get_singleton()->apply_layout(layout);
 
 AudioMixerServer::get_singleton()->play("music", "res://music/title.ogg");
 ```
 
-The channel name is the property `channel_name` (not `name`: `Resource` has `resource_name`). In GDScript use `StringName` literals (`&"music"`). `add_channel()` replaces a channel with the same name (running voices keep playing, the queue is kept); changing a property of an added channel needs another `add_channel()`. `has_channel()`, `get_channel()`, `get_channel_names()`, `remove_channel()` manage the list; `load_layout()` stops and removes all channels first.
+The channel name is the property `channel_name` (not `name`: `Resource` has `resource_name`). In GDScript use `StringName` literals (`&"music"`). `add_channel()` replaces a channel with the same name (running voices keep playing, the queue is kept); changing a property of an added channel needs another `add_channel()`. `has_channel()`, `get_channel()`, `get_channel_names()`, `remove_channel()` manage the list; `apply_layout()` stops and removes all channels first.
 
 ## Reference
 
@@ -113,8 +113,8 @@ The channel name is the property `channel_name` (not `name`: `Resource` has `res
 | `stop(channel, fade_time)`, `stop_all()` | Stop with an optional linear fade-out; queue and cursor are kept. |
 | `pause(channel)`, `resume(channel)`, `is_paused()`, `is_playing()` | `is_paused()` is also `true` when the tree pauses the channel. |
 | `seek()`, `get_playback_position()`, `get_channel_playback()` | Position; the playback of the current voice (for example an `AudioStreamGeneratorPlayback`). |
-| `enqueue(channel, stream, at)`, `dequeue()`, `clear_queue()`, `get_queue()`, `get_index()` | Queue; `dequeue()` removes the last entry by default; `clear_queue()` sets the cursor to `-1`; `get_queue()` returns paths (empty for streams without one). |
-| `next()`, `previous()`, `change_index()` | Move the cursor; if playing, equal-power cross-fade to the new entry. A negative `fade_time` (default) uses `default_fade_time`, `0.0` switches at once. If not playing, only the cursor moves. |
+| `enqueue(channel, stream, at)`, `dequeue()`, `clear_queue()`, `get_queue()`, `get_queue_index()` | Queue; `dequeue()` removes the last entry by default; `clear_queue()` sets the cursor to `-1`; `get_queue()` returns paths (empty for streams without one). |
+| `play_next()`, `play_previous()`, `set_queue_index()` | Move the cursor; if playing, equal-power cross-fade to the new entry. A negative `fade_time` (default) uses `default_fade_time`, `0.0` switches at once. If not playing, only the cursor moves. |
 | `fade_in()`, `fade_out()`, `cross_fade()`, `set_channel_volume_db()`, `is_fading()`, `get_fade_gain()` | Fades. |
 | `play_one_shot(channel, stream, volume_db, pitch_scale)`, `get_voice_count()` | Overlapping sounds. |
 
@@ -125,10 +125,10 @@ AudioMixerServer.stop(&"music", 1.0)          # Fades out for one second.
 
 AudioMixerServer.enqueue(&"music", "res://music/title.ogg")
 AudioMixerServer.enqueue(&"music", preload("res://music/boss.ogg"))
-AudioMixerServer.next(&"music", 0.5)         # Cross-fade, 0.5 seconds.
-AudioMixerServer.previous(&"music", 0.0)     # At once.
-AudioMixerServer.change_index(&"music", 1)
-print(AudioMixerServer.get_index(&"music"), AudioMixerServer.get_queue(&"music"))
+AudioMixerServer.play_next(&"music", 0.5)         # Cross-fade, 0.5 seconds.
+AudioMixerServer.play_previous(&"music", 0.0)     # At once.
+AudioMixerServer.set_queue_index(&"music", 1)
+print(AudioMixerServer.get_queue_index(&"music"), AudioMixerServer.get_queue(&"music"))
 ```
 ```csharp
 AudioMixerServer.Play("music", default, 30.0f);   // Queue entry, from second 30.
@@ -137,30 +137,30 @@ AudioMixerServer.Stop("music", 1.0f);             // Fades out for one second.
 
 AudioMixerServer.Enqueue("music", "res://music/title.ogg");
 AudioMixerServer.Enqueue("music", GD.Load<AudioStream>("res://music/boss.ogg"));
-AudioMixerServer.Next("music", 0.5f);
-AudioMixerServer.Previous("music", 0.0f);
-AudioMixerServer.ChangeIndex("music", 1);
-GD.Print(AudioMixerServer.GetIndex("music"), " ", string.Join(", ", AudioMixerServer.GetQueue("music")));
+AudioMixerServer.PlayNext("music", 0.5f);
+AudioMixerServer.PlayPrevious("music", 0.0f);
+AudioMixerServer.SetQueueIndex("music", 1);
+GD.Print(AudioMixerServer.GetQueueIndex("music"), " ", string.Join(", ", AudioMixerServer.GetQueue("music")));
 ```
 ```cpp
 AudioMixerServer *mixer = AudioMixerServer::get_singleton();
 mixer->play("music", Variant(), 30.0f);
 mixer->stop("music", 1.0f);
 mixer->enqueue("music", "res://music/title.ogg");
-mixer->next("music", 0.5f);
-mixer->change_index("music", 1);
+mixer->play_next("music", 0.5f);
+mixer->set_queue_index("music", 1);
 mixer->clear_queue("music");
 ```
 
 ### Queue modes
 
-| Mode | At the end of an entry | `next()` at the last entry | `previous()` at the first entry |
+| Mode | At the end of an entry | `play_next()` at the last entry | `play_previous()` at the first entry |
 |---|---|---|---|
 | `QUEUE_MODE_STOP` | next entry; after the last one the channel stops and `queue_finished` is emitted | does nothing | does nothing |
 | `QUEUE_MODE_LOOP_QUEUE` | next entry; after the last one the queue restarts | first entry | last entry |
 | `QUEUE_MODE_SHUFFLE` | a random other entry; never finishes | random other entry | last entry |
 
-The mixer checks once per frame whether a stream ended and starts the next entry; with `loop_entry = true` the same entry starts again. Path entries are loaded when they start and released afterwards; `preload_next = true` loads the next path entry in a worker thread (not in shuffle mode). If you `dequeue()` the current entry it keeps playing, and the cursor moves to the entry before it.
+The mixer checks once per frame whether a stream ended and starts the next entry; with `loop_current_entry = true` the same entry starts again. Path entries are loaded when they start and released afterwards; `preload_next = true` loads the next path entry in a worker thread (not in shuffle mode). If you `dequeue()` the current entry it keeps playing, and the cursor moves to the entry before it.
 
 ### Fades
 
@@ -212,7 +212,7 @@ mixer->set_channel_volume_db("music", -12.0f, 0.5f);
 
 ### One-shots
 
-At most `polyphony` one-shots play at once per channel; the oldest is stopped when another starts. One-shots emit no signals, and `stop()` and `fade_out()` stop them at once.
+At most `max_polyphony` one-shots play at once per channel; the oldest is stopped when another starts. One-shots emit no signals, and `stop()` and `fade_out()` stop them at once.
 
 ```gdscript
 AudioMixerServer.play_one_shot(&"sfx", "res://sfx/hit.wav", -3.0, randf_range(0.9, 1.1))
@@ -324,8 +324,8 @@ void Player::_on_started(const StringName &p_channel, int64_t p_index, const Str
 - Call the mixer only on the main thread (every method checks and prints an error otherwise); to start a sound from a thread use `call_deferred()`.
 - Not covered: data-driven audio commands (#75), speech ducking (#76), buses (the mixer never creates buses or changes bus volumes; see [Audio-Settings](Audio-Settings)), positional audio (use `AudioStreamPlayer2D`/`3D`), a node front end or UI.
 - **Gap between entries:** the queue advances once per frame, so the next entry starts up to one frame (about 16 ms at 60 fps) plus one mix block later. No click, but not sample-exact; for gapless sequences put an `AudioStreamPlaylist` into one queue entry.
-- **`loop_entry`** restarts with a one-frame gap; for seamless loops use the stream's own loop flag (for example `AudioStreamWAV.loop_mode`).
-- **`switch_clip()`** needs the module `interactive_music` and a voice playing an `AudioStreamInteractive`.
+- **`loop_current_entry`** restarts with a one-frame gap; for seamless loops use the stream's own loop flag (for example `AudioStreamWAV.loop_mode`).
+- **`switch_to_clip()`** needs the module `interactive_music` and a voice playing an `AudioStreamInteractive`.
 - **Web:** fades are a staircase of about 16 ms steps (smooth from 0.1 s); `preload_next` without threads loads on the main thread, only earlier.
 - Headless (`--headless`): the dummy audio driver runs, so playbacks start, report positions and end without sound.
 

@@ -23,16 +23,16 @@ Holds one global seed and derives named random streams and noise generators from
 &emsp;7.4\. [get_noise_names](#get_noise_names)<br>
 &emsp;7.5\. [get_rng](#get_rng)<br>
 &emsp;7.6\. [get_rng_names](#get_rng_names)<br>
-&emsp;7.7\. [get_state](#get_state)<br>
-&emsp;7.8\. [has_noise](#has_noise)<br>
-&emsp;7.9\. [has_rng](#has_rng)<br>
-&emsp;7.10\. [randomize_seed](#randomize_seed)<br>
-&emsp;7.11\. [register_noise](#register_noise)<br>
-&emsp;7.12\. [remove_noise](#remove_noise)<br>
+&emsp;7.7\. [get_seed_from_text](#get_seed_from_text)<br>
+&emsp;7.8\. [get_state](#get_state)<br>
+&emsp;7.9\. [has_noise](#has_noise)<br>
+&emsp;7.10\. [has_rng](#has_rng)<br>
+&emsp;7.11\. [randomize_seed](#randomize_seed)<br>
+&emsp;7.12\. [register_noise](#register_noise)<br>
 &emsp;7.13\. [remove_rng](#remove_rng)<br>
 &emsp;7.14\. [set_seed_from_text](#set_seed_from_text)<br>
 &emsp;7.15\. [set_state](#set_state)<br>
-&emsp;7.16\. [text_to_seed](#text_to_seed)
+&emsp;7.16\. [unregister_noise](#unregister_noise)
 <!-- /toc -->
 
 ## Description
@@ -97,16 +97,16 @@ The methods of `SeedServer` are thread-safe. A single `RandomNumberGenerator` is
 | `PackedStringArray` | [get_noise_names](#get_noise_names)() const |
 | `RandomNumberGenerator` | [get_rng](#get_rng)(name: `String`) |
 | `PackedStringArray` | [get_rng_names](#get_rng_names)() const |
+| `int` | [get_seed_from_text](#get_seed_from_text)(text: `String`) const |
 | `Dictionary` | [get_state](#get_state)() const |
 | `bool` | [has_noise](#has_noise)(name: `String`) const |
 | `bool` | [has_rng](#has_rng)(name: `String`) const |
 | `int` | [randomize_seed](#randomize_seed)() |
 | `void` | [register_noise](#register_noise)(name: `String`, noise: `Resource`) |
-| `void` | [remove_noise](#remove_noise)(name: `String`) |
 | `void` | [remove_rng](#remove_rng)(name: `String`) |
 | `int` | [set_seed_from_text](#set_seed_from_text)(text: `String`) |
 | `void` | [set_state](#set_state)(state: `Dictionary`) |
-| `int` | [text_to_seed](#text_to_seed)(text: `String`) const |
+| `void` | [unregister_noise](#unregister_noise)(name: `String`) |
 
 ## Signals
 
@@ -158,6 +158,11 @@ Returns the random stream called `name`. On first use it is created with the see
 
 Returns the names of all random streams, sorted.
 
+### get_seed_from_text
+`int` **get_seed_from_text**(text: `String`) const
+
+Returns the seed for `text` without setting it. The value is the same on every platform and in every engine version.
+
 ### get_state
 `Dictionary` **get_state**() const
 
@@ -183,10 +188,7 @@ Sets `global_seed` to a random value based on the time and returns it. Store the
 
 Registers `noise` under `name` and sets its seed from `global_seed` and `name`. `noise` can be any `Resource` with an integer property `seed`, for example `FastNoiseLite` or a noise class from a GDExtension. Replaces a noise generator with the same name.
 
-### remove_noise
-`void` **remove_noise**(name: `String`)
-
-Removes the noise generator called `name`.
+**Note:** The parameter is typed `Resource`, not `Noise`: `Noise` belongs to the optional noise module, which the core cannot depend on, and noise classes from a GDExtension do not have to inherit `Noise`.
 
 ### remove_rng
 `void` **remove_rng**(name: `String`)
@@ -196,14 +198,14 @@ Removes the random stream called `name`. A later `get_rng()` with this name crea
 ### set_seed_from_text
 `int` **set_seed_from_text**(text: `String`)
 
-Sets `global_seed` to `text_to_seed(text)` and returns it. For example, `"Daily-2026-11-23"` gives every player the same daily challenge.
+Sets `global_seed` to `get_seed_from_text(text)` and returns it. For example, `"Daily-2026-11-23"` gives every player the same daily challenge.
 
 ### set_state
 `void` **set_state**(state: `Dictionary`)
 
 Restores a state from `get_state()`: sets `global_seed`, reseeds all streams and noise generators, then restores the state of every stream in `state`. Streams that do not exist yet are created. Emits `seed_changed`.
 
-### text_to_seed
-`int` **text_to_seed**(text: `String`) const
+### unregister_noise
+`void` **unregister_noise**(name: `String`)
 
-Returns the seed for `text` without setting it. The value is the same on every platform and in every engine version.
+Removes the noise generator called `name`.

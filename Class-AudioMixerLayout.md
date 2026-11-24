@@ -20,7 +20,7 @@ A list of [AudioMixerChannel](Class-AudioMixerChannel) definitions for the [Audi
 
 ## Description
 
-An `AudioMixerLayout` holds the channel definitions of a project. Edit it in the Inspector, save it as a `.tres` file and set its path in the project setting `audio/mixer/default_layout`; the [AudioMixerServer](Class-AudioMixerServer) loads it on its first use. A layout can also be loaded at any time with `AudioMixerServer.load_layout()`.
+An `AudioMixerLayout` holds the channel definitions of a project. Edit it in the Inspector, save it as a `.tres` file and set its path in the project setting `audio/mixer/default_layout`; the [AudioMixerServer](Class-AudioMixerServer) loads it on its first use. A layout can also be loaded at any time with `AudioMixerServer.apply_layout()`.
 
 **GDScript**
 ```gdscript
@@ -31,7 +31,7 @@ for channel_name in [&"music", &"ambience", &"voice", &"sfx"]:
 	layout.add_channel(channel)
 ResourceSaver.save(layout, "res://audio/mixer_layout.tres")
 
-AudioMixerServer.load_layout(layout)
+AudioMixerServer.apply_layout(layout)
 print(layout.find_channel(&"music").bus)
 ```
 
@@ -44,7 +44,7 @@ foreach (string name in new[] { "music", "ambience", "voice", "sfx" })
 }
 ResourceSaver.Save(layout, "res://audio/mixer_layout.tres");
 
-AudioMixerServer.LoadLayout(layout);
+AudioMixerServer.ApplyLayout(layout);
 GD.Print(layout.FindChannel("music").Bus);
 ```
 
@@ -66,7 +66,7 @@ for (const char *n : names) {
 }
 ResourceSaver::get_singleton()->save(layout, "res://audio/mixer_layout.tres");
 
-AudioMixerServer::get_singleton()->load_layout(layout);
+AudioMixerServer::get_singleton()->apply_layout(layout);
 ```
 
 ## Tutorials

@@ -13,7 +13,7 @@
 
 ## Quick start
 
-`preload_list(list, use_threads = true)` loads everything the list names. With threads, loading runs on its own thread and the call returns at once; `preload_finished(list, error)` is emitted on the main thread either way.
+`preload_from_list(list, use_threads = true)` loads everything the list names. With threads, loading runs on its own thread and the call returns at once; `preload_finished(list, error)` is emitted on the main thread either way.
 
 **GDScript**
 ```gdscript
@@ -27,10 +27,10 @@ list.manifests = [manifest]
 list.keys = { "hero_sword": "res://items/sword.tres" }
 
 ResourceDatabase.preload_finished.connect(func(_list, error): print("Preloaded: ", error_string(error)))
-ResourceDatabase.preload_list(list)
+ResourceDatabase.preload_from_list(list)
 
 var sword: Item = ResourceDatabase.get_resource("hero_sword")
-var swords := ResourceDatabase.select("%sword%", "Item")
+var swords := ResourceDatabase.find_resources("%sword%", "Item")
 ```
 
 **C#**
@@ -46,12 +46,12 @@ var list = new PreloadList
     Manifests = [manifest],
     Keys = new Godot.Collections.Dictionary<string, string> { { "hero_sword", "res://items/sword.tres" } },
 };
-ResourceDatabase.Singleton.PreloadFinished += (preloadList, error) => GD.Print("Preloaded: ", (Error)error);
-ResourceDatabase.PreloadList(list);
+ResourceDatabase.Singleton.PreloadFinished += (preloadList, error) => GD.Print("Preloaded: ", error);
+ResourceDatabase.PreloadFromList(list);
 
 var sword = ResourceDatabase.GetResource("hero_sword");
-var swords = ResourceDatabase.Select("%sword%", "Item");
-string[] keys = ResourceDatabase.SelectKeys("items/%");
+var swords = ResourceDatabase.FindResources("%sword%", "Item");
+string[] keys = ResourceDatabase.FindKeys("items/%");
 ```
 
 **C++ (GDExtension)**
@@ -62,22 +62,22 @@ list->set_paths(PackedStringArray({ "res://items/sword.tres", "res://items/shiel
 TypedDictionary<String, String> keys;
 keys["hero_sword"] = "res://items/sword.tres";
 list->set_keys(keys);
-ResourceDatabase::get_singleton()->preload_list(list);
+ResourceDatabase::get_singleton()->preload_from_list(list);
 
 Ref<Resource> sword = ResourceDatabase::get_singleton()->get_resource("hero_sword");
-TypedArray<Resource> swords = ResourceDatabase::get_singleton()->select("%sword%", "Item");
+TypedArray<Resource> swords = ResourceDatabase::get_singleton()->find_resources("%sword%", "Item");
 ```
 
 ## Reference
 
 | Method | Purpose |
 |---|---|
-| `preload_list(list, use_threads = true)` / `preload_path(path, key = "")` | Load a list or one path now. |
+| `preload_from_list(list, use_threads = true)` / `preload_resource(path, key = "")` | Load a list or one path now. |
 | `get_resource(key_or_path)` / `has_resource(key_or_path)` | Find by path (also `uid://`) or key. Keys that are not paths are case-sensitive. |
-| `select(pattern = "", type = "")` / `select_keys(pattern = "", type = "")` | Resources, or their paths or keys. |
-| `insert(key, resource)` | Store or replace. |
-| `insert_if_absent(key, resource)` | Store only if the key is free; atomic, so several threads can create a resource once. |
-| `remove(pattern)` / `clear()` | Remove entries (`remove()` returns the count). |
+| `find_resources(pattern = "", type = "")` / `find_keys(pattern = "", type = "")` | Resources, or their paths or keys. |
+| `add_resource(key, resource)` | Store or replace. |
+| `add_resource_if_missing(key, resource)` | Store only if the key is free; atomic, so several threads can create a resource once. |
+| `remove_matching(pattern)` / `clear()` | Remove entries (`remove_matching()` returns the count). |
 | `get_memory_usage()` | Estimated bytes of stored properties; video memory is not counted. |
 
 - Patterns are case-insensitive, `%` matches any run of characters: `items/sword` (exact), `items/%` (prefix), `%.tres` (suffix), `%sword%` (contains). A pattern matches the path or any key of an entry.
@@ -85,25 +85,25 @@ TypedArray<Resource> swords = ResourceDatabase::get_singleton()->select("%sword%
 - A key that is not a path (`hero_sword`) is only known to the database: `ResourceDatabase.get_resource()` finds it, `ResourceLoader.load()` does not.
 
 ```gdscript
-if ResourceDatabase.insert_if_absent("player/stats", Stats.new()):
+if ResourceDatabase.add_resource_if_missing("player/stats", Stats.new()):
 	print("stored")
-ResourceDatabase.remove("res://levels/level1/%")
+ResourceDatabase.remove_matching("res://levels/level1/%")
 ```
 ```csharp
-if (ResourceDatabase.InsertIfAbsent("player/stats", new Stats()))
+if (ResourceDatabase.AddResourceIfMissing("player/stats", new Stats()))
     GD.Print("stored");
-ResourceDatabase.Remove("res://levels/level1/%");
+ResourceDatabase.RemoveMatching("res://levels/level1/%");
 ```
 ```cpp
 Ref<Resource> stats;
 stats.instantiate();
-ResourceDatabase::get_singleton()->insert("player/stats", stats);
-ResourceDatabase::get_singleton()->remove("res://levels/level1/%");
+ResourceDatabase::get_singleton()->add_resource("player/stats", stats);
+ResourceDatabase::get_singleton()->remove_matching("res://levels/level1/%");
 ```
 
 **Preload at startup:** save a `PreloadList` and add its path to the project setting `filesystem/resources/preload_lists`. The lists are preloaded synchronously at game start, before the autoloads are created (not in the editor). The database is emptied at shutdown before scripts and servers stop.
 
-**Memory:** everything stored stays until `remove()` or `clear()`, so preload small or frequently used resources. `ResourceLoader.CACHE_MODE_REPLACE` reloads a stored resource in place; `CACHE_MODE_IGNORE` returns a new instance and leaves the database unchanged.
+**Memory:** everything stored stays until `remove_matching()` or `clear()`, so preload small or frequently used resources. `ResourceLoader.CACHE_MODE_REPLACE` reloads a stored resource in place; `CACHE_MODE_IGNORE` returns a new instance and leaves the database unchanged.
 
 ## Platforms
 

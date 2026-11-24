@@ -15,10 +15,11 @@ A table of path prefixes such as `user://` or `mods://`, and safe path resolutio
 &emsp;4.2\. [prefix_unregistered(prefix: `String`)](#prefix_unregisteredprefix-string)<br>
 5\. [Enumerations](#enumerations)<br>
 &emsp;5.1\. [enum OSPath](#enum-ospath)<br>
+&emsp;5.2\. [enum AccessMode](#enum-accessmode)<br>
 6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [create_folder_logic](#create_folder_logic)<br>
-&emsp;6.2\. [create_os_path_logic](#create_os_path_logic)<br>
-&emsp;6.3\. [create_system_dir_logic](#create_system_dir_logic)<br>
+&emsp;6.1\. [create_folder_prefix](#create_folder_prefix)<br>
+&emsp;6.2\. [create_os_path_prefix](#create_os_path_prefix)<br>
+&emsp;6.3\. [create_system_dir_prefix](#create_system_dir_prefix)<br>
 &emsp;6.4\. [get_prefixes](#get_prefixes)<br>
 &emsp;6.5\. [globalize](#globalize)<br>
 &emsp;6.6\. [has_prefix](#has_prefix)<br>
@@ -54,7 +55,7 @@ The singleton is `PathPrefixServer` in GDScript, the static class `PathPrefixSer
 PathPrefixServer.register_prefix_folder("mods://", "exec://mods")
 var file := FileAccess.open("mods://readme.txt", FileAccess.READ)
 
-var info := PathPrefixServer.resolve_safe(player_path, true, ["user://saves/"])
+var info := PathPrefixServer.resolve_safe(player_path, PathPrefixServer.ACCESS_WRITE, ["user://saves/"])
 if not info.valid:
 	push_error(info.error_message)
 ```
@@ -64,7 +65,7 @@ if not info.valid:
 PathPrefixServer.RegisterPrefixFolder("mods://", "exec://mods");
 using var file = FileAccess.Open("mods://readme.txt", FileAccess.ModeFlags.Read);
 
-PathInfo info = PathPrefixServer.ResolveSafe(playerPath, true, ["user://saves/"]);
+PathInfo info = PathPrefixServer.ResolveSafe(playerPath, PathPrefixServer.AccessMode.Write, ["user://saves/"]);
 if (!info.Valid)
 {
     GD.PushError(info.ErrorMessage);
@@ -77,7 +78,7 @@ PathPrefixServer *server = PathPrefixServer::get_singleton();
 server->register_prefix_folder("mods://", "exec://mods");
 Ref<FileAccess> file = FileAccess::open("mods://readme.txt", FileAccess::READ);
 
-Ref<PathInfo> info = server->resolve_safe(player_path, true, PackedStringArray({ "user://saves/" }));
+Ref<PathInfo> info = server->resolve_safe(player_path, PathPrefixServer::ACCESS_WRITE, PackedStringArray({ "user://saves/" }));
 if (!info->is_valid()) {
 	UtilityFunctions::push_error(info->get_error_message());
 }
@@ -93,9 +94,9 @@ if (!info->is_valid()) {
 
 | Return | Signature |
 |---|---|
-| `PathPrefix` | [create_folder_logic](#create_folder_logic)(folder: `String`) const |
-| `PathPrefix` | [create_os_path_logic](#create_os_path_logic)(path: `OSPath`) const |
-| `PathPrefix` | [create_system_dir_logic](#create_system_dir_logic)(dir: `OS.SystemDir`, shared_storage: `bool` = true) const |
+| `PathPrefix` | [create_folder_prefix](#create_folder_prefix)(folder: `String`) const |
+| `PathPrefix` | [create_os_path_prefix](#create_os_path_prefix)(path: `OSPath`) const |
+| `PathPrefix` | [create_system_dir_prefix](#create_system_dir_prefix)(dir: `OS.SystemDir`, shared_storage: `bool` = true) const |
 | `PackedStringArray` | [get_prefixes](#get_prefixes)() const |
 | `String` | [globalize](#globalize)(path: `String`) const |
 | `bool` | [has_prefix](#has_prefix)(prefix: `String`) const |
@@ -103,12 +104,12 @@ if (!info->is_valid()) {
 | `bool` | [is_prefix_locked](#is_prefix_locked)(prefix: `String`) const |
 | `bool` | [is_prefix_read_only](#is_prefix_read_only)(prefix: `String`) const |
 | `String` | [localize](#localize)(global_path: `String`) const |
-| `Error` | [register_prefix](#register_prefix)(prefix: `String`, logic: `PathPrefix`, platforms: `PackedStringArray` = []) |
+| `Error` | [register_prefix](#register_prefix)(prefix: `String`, path_prefix: `PathPrefix`, platforms: `PackedStringArray` = []) |
 | `Error` | [register_prefix_callable](#register_prefix_callable)(prefix: `String`, globalize: `Callable`, platforms: `PackedStringArray` = [], localize: `Callable` = Callable(), is_available: `Callable` = Callable()) |
 | `Error` | [register_prefix_folder](#register_prefix_folder)(prefix: `String`, folder: `String`, platforms: `PackedStringArray` = []) |
 | `PathInfo` | [resolve](#resolve)(path: `String`) const |
 | `String` | [resolve_engine_path](#resolve_engine_path)(path: `String`) const |
-| `PathInfo` | [resolve_safe](#resolve_safe)(path: `String`, for_write: `bool`, allowed_roots: `PackedStringArray` = []) const |
+| `PathInfo` | [resolve_safe](#resolve_safe)(path: `String`, access: `AccessMode`, allowed_roots: `PackedStringArray` = []) const |
 | `Error` | [unregister_prefix](#unregister_prefix)(prefix: `String`, platforms: `PackedStringArray` = []) |
 
 ## Signals
@@ -134,20 +135,29 @@ Emitted on the main thread after a registration of `prefix` was removed.
 
 C#: `PathPrefixServer.OSPath.Data`, `.Config`, `.Cache`, `.Temp`.
 
+### enum AccessMode
+
+| Constant | Value | Description |
+|---|---|---|
+| `ACCESS_READ` | 0 | The path is only read. `resolve_safe()` accepts read-only prefixes. |
+| `ACCESS_WRITE` | 1 | The path is written. `resolve_safe()` rejects read-only prefixes with `ERR_FILE_NO_PERMISSION`. |
+
+C#: `PathPrefixServer.AccessMode.Read`, `.Write`.
+
 ## Method Descriptions
 
-### create_folder_logic
-`PathPrefix` **create_folder_logic**(folder: `String`) const
+### create_folder_prefix
+`PathPrefix` **create_folder_prefix**(folder: `String`) const
 
 Returns a `PathPrefix` that maps a prefix to `folder`. `folder` is an absolute path or a path with another prefix, for example `exec://mods`; it is resolved on every call.
 
-### create_os_path_logic
-`PathPrefix` **create_os_path_logic**(path: `OSPath`) const
+### create_os_path_prefix
+`PathPrefix` **create_os_path_prefix**(path: `OSPath`) const
 
 Returns a `PathPrefix` that maps a prefix to an OS folder, see `OSPath`.
 
-### create_system_dir_logic
-`PathPrefix` **create_system_dir_logic**(dir: `OS.SystemDir`, shared_storage: `bool` = true) const
+### create_system_dir_prefix
+`PathPrefix` **create_system_dir_prefix**(dir: `OS.SystemDir`, shared_storage: `bool` = true) const
 
 Returns a `PathPrefix` that maps a prefix to the system folder `dir`, see `OS.get_system_dir()`.
 
@@ -187,9 +197,9 @@ Returns `true` if paths with `prefix` cannot be written to on this platform.
 Returns the prefixed path for the OS path `global_path`, or an empty string if it is not below any prefix. If several prefixes contain the path, the one with the deepest folder wins; on a tie the earlier registration wins (`res://` before `exec://` in the editor). The comparison ignores case on Windows and macOS.
 
 ### register_prefix
-`Error` **register_prefix**(prefix: `String`, logic: `PathPrefix`, platforms: `PackedStringArray` = [])
+`Error` **register_prefix**(prefix: `String`, path_prefix: `PathPrefix`, platforms: `PackedStringArray` = [])
 
-Registers `logic` for `prefix`. `prefix` consists of lowercase letters, digits and `_`, followed by `://`; `http`, `https`, `file`, `ws`, `wss`, `ftp` and `data` are reserved. `platforms` are feature tags (`OS.has_feature()`); empty means all platforms. A registration for named platforms that match wins over one for all platforms. Registering again with the same platforms replaces the logic. Returns `ERR_LOCKED` for engine prefixes and `ERR_INVALID_PARAMETER` for invalid names.
+Registers `path_prefix` for `prefix`. `prefix` consists of lowercase letters, digits and `_`, followed by `://`; `http`, `https`, `file`, `ws`, `wss`, `ftp` and `data` are reserved. `platforms` are feature tags (`OS.has_feature()`); empty means all platforms. A registration for named platforms that match wins over one for all platforms. Registering again with the same platforms replaces the path prefix. Returns `ERR_LOCKED` for engine prefixes and `ERR_INVALID_PARAMETER` for invalid names.
 
 ### register_prefix_callable
 `Error` **register_prefix_callable**(prefix: `String`, globalize: `Callable`, platforms: `PackedStringArray` = [], localize: `Callable` = Callable(), is_available: `Callable` = Callable())
@@ -199,7 +209,7 @@ Registers a prefix whose logic is given as callables: `globalize` receives the p
 ### register_prefix_folder
 `Error` **register_prefix_folder**(prefix: `String`, folder: `String`, platforms: `PackedStringArray` = [])
 
-Registers a prefix that maps to `folder`, see `create_folder_logic()` and `register_prefix()`.
+Registers a prefix that maps to `folder`, see `create_folder_prefix()` and `register_prefix()`.
 
 ### resolve
 `PathInfo` **resolve**(path: `String`) const
@@ -216,9 +226,9 @@ Returns `path` unchanged if it has no registered prefix, if a prefix in the chai
 `FileAccess`, `DirAccess` and `ResourceLoader` call this method, so that a prefix that points into `res://` reads from the PCK in exported projects. `ResourceLoader` uses the result only if it starts with `res://` or `uid://`.
 
 ### resolve_safe
-`PathInfo` **resolve_safe**(path: `String`, for_write: `bool`, allowed_roots: `PackedStringArray` = []) const
+`PathInfo` **resolve_safe**(path: `String`, access: `AccessMode`, allowed_roots: `PackedStringArray` = []) const
 
-Resolves an untrusted `path` like `resolve()`, but the result is invalid with `ERR_FILE_BAD_PATH` for `..` segments, paths without a prefix (including absolute OS paths), unknown or unavailable prefixes and paths outside `allowed_roots` (for example `["user://saves/", "exec://mods/"]`). If `for_write` is `true` and the prefix is read-only, the result is invalid with `ERR_FILE_NO_PERMISSION`. Symbolic links and Windows short names are not resolved before the check.
+Resolves an untrusted `path` like `resolve()`, but the result is invalid with `ERR_FILE_BAD_PATH` for `..` segments, paths without a prefix (including absolute OS paths), unknown or unavailable prefixes and paths outside `allowed_roots` (for example `["user://saves/", "exec://mods/"]`). If `access` is `ACCESS_WRITE` and the prefix is read-only, the result is invalid with `ERR_FILE_NO_PERMISSION`. Symbolic links and Windows short names are not resolved before the check.
 
 ### unregister_prefix
 `Error` **unregister_prefix**(prefix: `String`, platforms: `PackedStringArray` = [])

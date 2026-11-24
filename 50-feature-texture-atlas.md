@@ -1,1 +1,1 @@
-Moved to [Texture Atlas](Texture-Atlas).
+Moved to [Sprite Sheet](Sprite-Sheet).

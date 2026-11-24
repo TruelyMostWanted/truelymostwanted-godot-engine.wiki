@@ -1,4 +1,4 @@
-> Template for a class reference page. Copy it to a page named `Class-<ClassName>`, e.g. `Class-TtsServer`.
+> Template for a class reference page. Copy it to a page named `Class-<ClassName>`, e.g. `Class-TTSServer`.
 > The structure follows the class reference of the Godot docs, e.g. [ResourceLoader](https://docs.godotengine.org/en/stable/classes/class_resourceloader.html),
 > and matches `doc/classes/<ClassName>.xml`. Remove this note.
 

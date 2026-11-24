@@ -43,8 +43,8 @@ Each command uses only the properties it needs; the others are ignored:
 - `COMMAND_TOGGLE`: stops like `COMMAND_STOP` if the channel is playing (also when paused), otherwise plays like `COMMAND_PLAY`.
 - `COMMAND_ENQUEUE`: `stream_path` (required), `queue_index` (`-1`: at the end).
 - `COMMAND_DEQUEUE`: `queue_index` (`-1`: the last entry).
-- `COMMAND_CHANGE_INDEX`: `queue_index`, `fade_time`, `loop_mode`.
-- `COMMAND_NEXT`, `COMMAND_PREVIOUS`: `fade_time`, `loop_mode`.
+- `COMMAND_SET_QUEUE_INDEX`: `queue_index`, `fade_time`, `loop_mode`.
+- `COMMAND_PLAY_NEXT`, `COMMAND_PLAY_PREVIOUS`: `fade_time`, `loop_mode`.
 - `COMMAND_FADE_IN`: `fade_time`, `fade_curve`, `loop_mode`, and optionally `stream_path` (cross-fades to that stream).
 - `COMMAND_FADE_OUT`: `fade_time`, `fade_curve`.
 - `COMMAND_CROSS_FADE`: `stream_path` (required), `fade_time`, `fade_curve`, `loop_mode`.
@@ -52,7 +52,7 @@ Each command uses only the properties it needs; the others are ignored:
 - `COMMAND_SET_PITCH`: `pitch_scale`.
 - `COMMAND_SEEK`: `position`.
 - `COMMAND_PLAY_ONE_SHOT`: `stream_path` (required), `volume_db`, `pitch_scale`.
-- `COMMAND_SWITCH_CLIP`: `clip_name`.
+- `COMMAND_SWITCH_TO_CLIP`: `clip_name`.
 - `COMMAND_STOP_ALL`: `fade_time`; needs no `channel`.
 
 **GDScript**
@@ -140,17 +140,17 @@ The action to run. C#: `AudioCommand.CommandEnum` (the enum has the suffix `Enum
 | `COMMAND_ENQUEUE` | 5 | Adds `stream_path` to the queue of the channel. See `AudioMixerServer.enqueue()`. |
 | `COMMAND_DEQUEUE` | 6 | Removes a queue entry. See `AudioMixerServer.dequeue()`. |
 | `COMMAND_CLEAR` | 7 | Removes all queue entries. See `AudioMixerServer.clear_queue()`. |
-| `COMMAND_CHANGE_INDEX` | 8 | Moves the queue cursor to `queue_index`. See `AudioMixerServer.change_index()`. |
-| `COMMAND_NEXT` | 9 | Moves to the next queue entry. See `AudioMixerServer.next()`. |
-| `COMMAND_PREVIOUS` | 10 | Moves to the previous queue entry. See `AudioMixerServer.previous()`. |
+| `COMMAND_SET_QUEUE_INDEX` | 8 | Moves the queue cursor to `queue_index`. See `AudioMixerServer.set_queue_index()`. |
+| `COMMAND_PLAY_NEXT` | 9 | Moves to the next queue entry. See `AudioMixerServer.play_next()`. |
+| `COMMAND_PLAY_PREVIOUS` | 10 | Moves to the previous queue entry. See `AudioMixerServer.play_previous()`. |
 | `COMMAND_FADE_IN` | 11 | Fades the channel in. With a `stream_path`, cross-fades to that stream instead (on a silent channel this fades the new stream in). See `AudioMixerServer.fade_in()`. |
 | `COMMAND_FADE_OUT` | 12 | Fades the channel out and stops it. See `AudioMixerServer.fade_out()`. |
 | `COMMAND_CROSS_FADE` | 13 | Cross-fades to `stream_path`. See `AudioMixerServer.cross_fade()`. |
 | `COMMAND_SET_VOLUME` | 14 | Sets the channel volume to `volume_db`, faded over `fade_time`. See `AudioMixerServer.set_channel_volume_db()`. |
 | `COMMAND_SET_PITCH` | 15 | Sets the channel pitch to `pitch_scale`. See `AudioMixerServer.set_channel_pitch_scale()`. |
 | `COMMAND_SEEK` | 16 | Jumps to `position` in the current stream of the channel. See `AudioMixerServer.seek()`. |
-| `COMMAND_PLAY_ONE_SHOT` | 17 | Plays `stream_path` once on top of the channel (fire and forget, limited by `AudioMixerChannel.polyphony`). See `AudioMixerServer.play_one_shot()`. |
-| `COMMAND_SWITCH_CLIP` | 18 | Switches the `AudioStreamInteractive` of the channel to `clip_name`. See `AudioMixerServer.switch_clip()`. |
+| `COMMAND_PLAY_ONE_SHOT` | 17 | Plays `stream_path` once on top of the channel (fire and forget, limited by `AudioMixerChannel.max_polyphony`). See `AudioMixerServer.play_one_shot()`. |
+| `COMMAND_SWITCH_TO_CLIP` | 18 | Switches the `AudioStreamInteractive` of the channel to `clip_name`. See `AudioMixerServer.switch_to_clip()`. |
 | `COMMAND_STOP_ALL` | 19 | Stops all channels. See `AudioMixerServer.stop_all()`. |
 
 ### enum LoopMode
@@ -159,9 +159,9 @@ Whether the channel loops its current entry. C#: `AudioCommand.LoopModeEnum` (th
 
 | Constant | Value | Description |
 |---|---|---|
-| `LOOP_MODE_CHANNEL` | -1 | Keeps the `AudioMixerChannel.loop_entry` setting of the channel. |
-| `LOOP_MODE_OFF` | 0 | Turns `AudioMixerChannel.loop_entry` of the channel off. |
-| `LOOP_MODE_ON` | 1 | Turns `AudioMixerChannel.loop_entry` of the channel on, so the current entry repeats. |
+| `LOOP_MODE_CHANNEL` | -1 | Keeps the `AudioMixerChannel.loop_current_entry` setting of the channel. |
+| `LOOP_MODE_OFF` | 0 | Turns `AudioMixerChannel.loop_current_entry` of the channel off. |
+| `LOOP_MODE_ON` | 1 | Turns `AudioMixerChannel.loop_current_entry` of the channel on, so the current entry repeats. |
 
 ## Property Descriptions
 
@@ -177,7 +177,7 @@ The name of the [AudioMixerServer](Class-AudioMixerServer) channel the command a
 - `void set_clip_name(value: StringName)`
 - `StringName get_clip_name()`
 
-The clip that `COMMAND_SWITCH_CLIP` switches to, in the `AudioStreamInteractive` that the channel plays.
+The clip that `COMMAND_SWITCH_TO_CLIP` switches to, in the `AudioStreamInteractive` that the channel plays.
 
 ### command
 `Command` **command** = `0`
@@ -219,7 +219,7 @@ A group name, so `AudioMixerServer.execute_group()` runs all registered commands
 - `void set_loop_mode(value: LoopMode)`
 - `LoopMode get_loop_mode()`
 
-Whether the channel loops its current entry. With `LOOP_MODE_ON` or `LOOP_MODE_OFF`, a command that starts playback (`COMMAND_PLAY`, `COMMAND_TOGGLE`, `COMMAND_FADE_IN`, `COMMAND_CROSS_FADE`, `COMMAND_CHANGE_INDEX`, `COMMAND_NEXT`, `COMMAND_PREVIOUS`) sets `AudioMixerChannel.loop_entry` of the channel first; the channel keeps that setting.
+Whether the channel loops its current entry. With `LOOP_MODE_ON` or `LOOP_MODE_OFF`, a command that starts playback (`COMMAND_PLAY`, `COMMAND_TOGGLE`, `COMMAND_FADE_IN`, `COMMAND_CROSS_FADE`, `COMMAND_SET_QUEUE_INDEX`, `COMMAND_PLAY_NEXT`, `COMMAND_PLAY_PREVIOUS`) sets `AudioMixerChannel.loop_current_entry` of the channel first; the channel keeps that setting.
 
 ### pitch_scale
 `float` **pitch_scale** = `1.0`
@@ -240,7 +240,7 @@ The position in seconds where `COMMAND_PLAY` and `COMMAND_TOGGLE` start, and whe
 - `void set_queue_index(value: int)`
 - `int get_queue_index()`
 
-The queue entry for `COMMAND_CHANGE_INDEX` and `COMMAND_DEQUEUE`, or the insert position of `COMMAND_ENQUEUE`. `-1` means the end of the queue (enqueue) or the last entry (dequeue).
+The queue entry for `COMMAND_SET_QUEUE_INDEX` and `COMMAND_DEQUEUE`, or the insert position of `COMMAND_ENQUEUE`. `-1` means the end of the queue (enqueue) or the last entry (dequeue).
 
 ### stream_path
 `String` **stream_path** = `""`

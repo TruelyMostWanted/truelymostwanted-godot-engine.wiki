@@ -44,7 +44,7 @@
 **Data and runtime**
 - [Resource Database](Resource-Database)
 - [Seeds](Seeds)
-- [Texture Atlas](Texture-Atlas)
+- [Sprite Sheet](Sprite-Sheet)
 - [Performance Recorder](Performance-Recorder)
 
 **Class reference**
@@ -64,6 +64,7 @@
 - [DirAccess](Class-DirAccess)
 - [FilesManifest](Class-FilesManifest)
 - [FilesManifestServer](Class-FilesManifestServer)
+- [FilesManifestValidation](Class-FilesManifestValidation)
 - [FontFile](Class-FontFile)
 - [HTTPRequest](Class-HTTPRequest)
 - [HTTPRequestTarget](Class-HTTPRequestTarget)
@@ -98,12 +99,12 @@
 - [SerializerOptions](Class-SerializerOptions)
 - [SettingsServer](Class-SettingsServer)
 - [SettingsServerManager](Class-SettingsServerManager)
+- [SpriteSheet](Class-SpriteSheet)
 - [StreamingAssetsExportPlugin](Class-StreamingAssetsExportPlugin)
 - [StreamingAssetsServer](Class-StreamingAssetsServer)
-- [TextureAtlas](Class-TextureAtlas)
 - [TOML](Class-TOML)
-- [TtsPersona](Class-TtsPersona)
-- [TtsServer](Class-TtsServer)
+- [TTSPersona](Class-TTSPersona)
+- [TTSServer](Class-TTSServer)
 - [XMLWriter](Class-XMLWriter)
 
 **Contributing**

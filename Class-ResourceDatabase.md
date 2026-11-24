@@ -12,36 +12,36 @@ Keeps resources in memory and finds them by path, key, type or pattern.
 3\. [Methods](#methods)<br>
 4\. [Signals](#signals)<br>
 5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [clear](#clear)<br>
-&emsp;5.2\. [count](#count)<br>
-&emsp;5.3\. [get_memory_usage](#get_memory_usage)<br>
-&emsp;5.4\. [get_resource](#get_resource)<br>
-&emsp;5.5\. [has_resource](#has_resource)<br>
-&emsp;5.6\. [insert](#insert)<br>
-&emsp;5.7\. [insert_if_absent](#insert_if_absent)<br>
-&emsp;5.8\. [is_preloading](#is_preloading)<br>
-&emsp;5.9\. [preload_list](#preload_list)<br>
-&emsp;5.10\. [preload_path](#preload_path)<br>
-&emsp;5.11\. [remove](#remove)<br>
-&emsp;5.12\. [select](#select)<br>
-&emsp;5.13\. [select_keys](#select_keys)
+&emsp;5.1\. [add_resource](#add_resource)<br>
+&emsp;5.2\. [add_resource_if_missing](#add_resource_if_missing)<br>
+&emsp;5.3\. [clear](#clear)<br>
+&emsp;5.4\. [find_keys](#find_keys)<br>
+&emsp;5.5\. [find_resources](#find_resources)<br>
+&emsp;5.6\. [get_entry_count](#get_entry_count)<br>
+&emsp;5.7\. [get_memory_usage](#get_memory_usage)<br>
+&emsp;5.8\. [get_resource](#get_resource)<br>
+&emsp;5.9\. [has_resource](#has_resource)<br>
+&emsp;5.10\. [is_preloading](#is_preloading)<br>
+&emsp;5.11\. [preload_from_list](#preload_from_list)<br>
+&emsp;5.12\. [preload_resource](#preload_resource)<br>
+&emsp;5.13\. [remove_matching](#remove_matching)
 <!-- /toc -->
 
 ## Description
 
-`ResourceDatabase` loads resources once and holds strong references to them, so they stay in memory until they are removed, even when no scene uses them any more. Hand it a `PreloadList` with `preload_list`, or single paths with `preload_path`, or store resources you created yourself with `insert`.
+`ResourceDatabase` loads resources once and holds strong references to them, so they stay in memory until they are removed, even when no scene uses them any more. Hand it a `PreloadList` with `preload_from_list`, or single paths with `preload_resource`, or store resources you created yourself with `add_resource`.
 
 Loaded resources are stored under their resource path. As long as they are stored, `ResourceLoader.load` of that path returns the stored instance without reading the disk again. A key that is not a path (for example `"hero_sword"`) is only known to the database: `get_resource` finds it, `ResourceLoader.load` does not.
 
-`select` and `select_keys` find entries by pattern and type. Patterns are case-insensitive; `%` matches any run of characters: `"items/sword"` (exact), `"items/%"` (prefix), `"%.tres"` (suffix), `"%sword%"` (contains). A pattern matches an entry if it matches its path or one of its keys. The type is a native class or a script `class_name`; inherited classes match too.
+`find_resources` and `find_keys` find entries by pattern and type. Patterns are case-insensitive; `%` matches any run of characters: `"items/sword"` (exact), `"items/%"` (prefix), `"%.tres"` (suffix), `"%sword%"` (contains). A pattern matches an entry if it matches its path or one of its keys. The type is a native class or a script `class_name`; inherited classes match too.
 
 The lists named in `ProjectSettings.filesystem/resources/preload_lists` are preloaded at startup, before the autoloads (not in the editor).
 
-Every stored resource stays in memory until `remove` or `clear`. Preload small or frequently used resources; `get_memory_usage` gives an estimate. All methods can be called from any thread; `preload_finished` is emitted on the main thread.
+Every stored resource stays in memory until `remove_matching` or `clear`. Preload small or frequently used resources; `get_memory_usage` gives an estimate. All methods can be called from any thread; `preload_finished` is emitted on the main thread.
 
 **Note:** `ResourceLoader.CACHE_MODE_REPLACE` updates a stored resource in place. `ResourceLoader.CACHE_MODE_IGNORE` returns a new instance and leaves the database unchanged.
 
-**Note:** Without thread support (the default Web export) or on a single-core device, `preload_list` always loads synchronously.
+**Note:** Without thread support (the default Web export) or on a single-core device, `preload_from_list` always loads synchronously.
 
 **GDScript**
 ```gdscript
@@ -49,11 +49,11 @@ var list := PreloadList.new()
 list.paths = PackedStringArray(["res://items/sword.tres", "res://items/shield.tres"])
 list.keys = { "hero_sword": "res://items/sword.tres" }
 ResourceDatabase.preload_finished.connect(func(_list, error): print("Preloaded: ", error_string(error)))
-ResourceDatabase.preload_list(list)
+ResourceDatabase.preload_from_list(list)
 
 # Later, anywhere:
 var sword: Item = ResourceDatabase.get_resource("hero_sword")
-var swords := ResourceDatabase.select("%sword%", "Item")
+var swords := ResourceDatabase.find_resources("%sword%", "Item")
 ```
 
 **C#**
@@ -62,19 +62,19 @@ var list = new PreloadList();
 list.Paths = ["res://items/sword.tres", "res://items/shield.tres"];
 list.Keys = new Godot.Collections.Dictionary<string, string> { { "hero_sword", "res://items/sword.tres" } };
 ResourceDatabase.Singleton.PreloadFinished += (preloadList, error) => GD.Print("Preloaded: ", error);
-ResourceDatabase.PreloadList(list);
+ResourceDatabase.PreloadFromList(list);
 
 // Later, anywhere:
 var sword = ResourceDatabase.GetResource("hero_sword");
-var swords = ResourceDatabase.Select("%sword%", "Item");
+var swords = ResourceDatabase.FindResources("%sword%", "Item");
 ```
 
 **C++ (GDExtension)**
 ```cpp
 ResourceDatabase *db = ResourceDatabase::get_singleton();
-db->preload_path("res://items/sword.tres", "hero_sword");
+db->preload_resource("res://items/sword.tres", "hero_sword");
 Ref<Resource> sword = db->get_resource("hero_sword");
-TypedArray<Resource> swords = db->select("%sword%", "Item");
+TypedArray<Resource> swords = db->find_resources("%sword%", "Item");
 ```
 
 ## Tutorials
@@ -85,27 +85,39 @@ TypedArray<Resource> swords = db->select("%sword%", "Item");
 
 | Return | Signature |
 |---|---|
+| `int` | [add_resource](#add_resource)(key: `String`, resource: `Resource`) |
+| `bool` | [add_resource_if_missing](#add_resource_if_missing)(key: `String`, resource: `Resource`) |
 | `void` | [clear](#clear)() |
-| `int` | [count](#count)() const |
+| `PackedStringArray` | [find_keys](#find_keys)(pattern: `String` = "", type: `StringName` = &"") const |
+| `Array[Resource]` | [find_resources](#find_resources)(pattern: `String` = "", type: `StringName` = &"") const |
+| `int` | [get_entry_count](#get_entry_count)() const |
 | `int` | [get_memory_usage](#get_memory_usage)() const |
 | `Resource` | [get_resource](#get_resource)(key_or_path: `String`) const |
 | `bool` | [has_resource](#has_resource)(key_or_path: `String`) const |
-| `int` | [insert](#insert)(key: `String`, resource: `Resource`) |
-| `bool` | [insert_if_absent](#insert_if_absent)(key: `String`, resource: `Resource`) |
 | `bool` | [is_preloading](#is_preloading)() const |
-| `int` | [preload_list](#preload_list)(list: `PreloadList`, use_threads: `bool` = true) |
-| `int` | [preload_path](#preload_path)(path: `String`, key: `String` = "") |
-| `int` | [remove](#remove)(pattern: `String`) |
-| `Array[Resource]` | [select](#select)(pattern: `String` = "", type: `StringName` = &"") const |
-| `PackedStringArray` | [select_keys](#select_keys)(pattern: `String` = "", type: `StringName` = &"") const |
+| `int` | [preload_from_list](#preload_from_list)(list: `PreloadList`, use_threads: `bool` = true) |
+| `int` | [preload_resource](#preload_resource)(path: `String`, key: `String` = "") |
+| `int` | [remove_matching](#remove_matching)(pattern: `String`) |
 
 ## Signals
 
-**preload_finished**(list: `PreloadList`, error: `int`)
+**preload_finished**(list: `PreloadList`, error: `Error`)
 
-Emitted on the main thread when `preload_list` has loaded `list`. `error` is the first `Error` found, or `OK`.
+Emitted on the main thread when `preload_from_list` has loaded `list`. `error` is the first `Error` found, or `OK`.
 
 ## Method Descriptions
+
+### add_resource
+
+`int` **add_resource**(key: `String`, resource: `Resource`)
+
+Stores `resource` under `key`, replacing an entry with the same key. If the resource has a path, it can also be found by that path. Returns `ERR_INVALID_PARAMETER` if `key` is empty or `resource` is `null`.
+
+### add_resource_if_missing
+
+`bool` **add_resource_if_missing**(key: `String`, resource: `Resource`)
+
+Stores `resource` under `key` if nothing is stored under that key yet. Returns `true` if it was stored. The check and the insertion happen atomically, so several threads can use it to store a resource only once.
 
 ### clear
 
@@ -113,11 +125,23 @@ Emitted on the main thread when `preload_list` has loaded `list`. `error` is the
 
 Removes every entry. Resources that nothing else references are freed.
 
-### count
+### find_keys
 
-`int` **count**() const
+`PackedStringArray` **find_keys**(pattern: `String` = "", type: `StringName` = &"") const
 
-Returns the number of stored entries. Keys added by `PreloadList.keys` or `preload_path` are other names for an entry and are not counted.
+Like `find_resources`, but returns the paths or keys under which the matching resources are stored.
+
+### find_resources
+
+`Array[Resource]` **find_resources**(pattern: `String` = "", type: `StringName` = &"") const
+
+Returns the stored resources whose path or key matches `pattern` and whose class is `type` or inherits from it. `type` can be a native class or a script `class_name`. An empty pattern or type matches everything.
+
+### get_entry_count
+
+`int` **get_entry_count**() const
+
+Returns the number of stored entries. Keys added by `PreloadList.keys` or `preload_resource` are other names for an entry and are not counted.
 
 ### get_memory_usage
 
@@ -137,27 +161,15 @@ Returns the resource stored under the path or key `key_or_path`, or `null`. Path
 
 Returns `true` if a resource is stored under the path or key `key_or_path`.
 
-### insert
-
-`int` **insert**(key: `String`, resource: `Resource`)
-
-Stores `resource` under `key`, replacing an entry with the same key. If the resource has a path, it can also be found by that path. Returns `ERR_INVALID_PARAMETER` if `key` is empty or `resource` is `null`.
-
-### insert_if_absent
-
-`bool` **insert_if_absent**(key: `String`, resource: `Resource`)
-
-Stores `resource` under `key` if nothing is stored under that key yet. Returns `true` if it was stored. The check and the insertion happen atomically, so several threads can use it to store a resource only once.
-
 ### is_preloading
 
 `bool` **is_preloading**() const
 
-Returns `true` while a preload started with `preload_list` on a worker thread has not finished (until its `preload_finished` is emitted).
+Returns `true` while a preload started with `preload_from_list` on a worker thread has not finished (until its `preload_finished` is emitted).
 
-### preload_list
+### preload_from_list
 
-`int` **preload_list**(list: `PreloadList`, use_threads: `bool` = true)
+`int` **preload_from_list**(list: `PreloadList`, use_threads: `bool` = true)
 
 Loads everything `list` names and stores it: the resources of `PreloadList.resources` under their path (or their `Resource.resource_name` if they have no path), the files of `PreloadList.paths` and `PreloadList.manifests` under their resource path. Then the keys of `PreloadList.keys` are added. Resources that are already loaded are not loaded again.
 
@@ -165,26 +177,14 @@ If `use_threads` is `true` and threads are available, the files load on a worker
 
 Returns the first error found (`OK` if there was none). Files that fail to load are skipped; the others are still loaded.
 
-### preload_path
+### preload_resource
 
-`int` **preload_path**(path: `String`, key: `String` = "")
+`int` **preload_resource**(path: `String`, key: `String` = "")
 
 Loads the resource at `path` now and stores it under its resource path. If `key` is not empty, the resource can also be found by that key.
 
-### remove
+### remove_matching
 
-`int` **remove**(pattern: `String`)
+`int` **remove_matching**(pattern: `String`)
 
 Removes every entry whose path or key matches `pattern` (see the description) and returns the number of removed entries. An empty pattern matches every entry. Resources that nothing else references are freed.
-
-### select
-
-`Array[Resource]` **select**(pattern: `String` = "", type: `StringName` = &"") const
-
-Returns the stored resources whose path or key matches `pattern` and whose class is `type` or inherits from it. `type` can be a native class or a script `class_name`. An empty pattern or type matches everything.
-
-### select_keys
-
-`PackedStringArray` **select_keys**(pattern: `String` = "", type: `StringName` = &"") const
-
-Like `select`, but returns the paths or keys under which the matching resources are stored.

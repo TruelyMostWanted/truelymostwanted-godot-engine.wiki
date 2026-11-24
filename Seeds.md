@@ -59,14 +59,14 @@ int64_t item = loot->randi_range(0, 99);
 bool rain = weather->randf() < 0.3;
 ```
 
-`text_to_seed(text)` returns the seed of a text without setting it; `"Daily-2026-11-23"` always gives `1486713988171126959`. With `global_seed = 12345` the stream `"loot"` has the seed `get_derived_seed("loot") == -5897437094724455890`, and its first `randi()` is `1463604985` on every platform.
+`get_seed_from_text(text)` returns the seed of a text without setting it; `"Daily-2026-11-23"` always gives `1486713988171126959`. With `global_seed = 12345` the stream `"loot"` has the seed `get_derived_seed("loot") == -5897437094724455890`, and its first `randi()` is `1463604985` on every platform.
 
 ## Reference
 
 | Member | Purpose |
 |---|---|
 | `global_seed`, `seed_changed(seed)` | The one global seed. |
-| `set_seed_from_text(text)`, `text_to_seed(text)`, `randomize_seed()` | Seed from text or random. |
+| `set_seed_from_text(text)`, `get_seed_from_text(text)`, `randomize_seed()` | Seed from text or random. |
 | `get_rng(name)`, `get_rng_names()`, `remove_rng(name)` | Named `RandomNumberGenerator`, created on first use. |
 | `get_noise(name)`, `register_noise(name, noise)` | `FastNoiseLite` (or any resource with an integer `seed`) with a derived seed; 32-bit: the upper 32 bits of `get_derived_seed(name)`. |
 | `get_derived_seed(name)` | Seed of a stream. |
@@ -165,7 +165,7 @@ SeedServer::get_singleton()->set_global_seed(4242);
 - No new random algorithms (streams are PCG32), no network sync of seeds (send `global_seed` or the state yourself), the global seed is not a project setting (it belongs to the save game), only the noise seed is managed, not its settings.
 - `get_noise()` returns `null` without the noise module (`module_noise_enabled=no`).
 - `set_state()` restores streams, not noise objects (a noise has no state besides its seed).
-- Streams and noise are kept alive by the server until `remove_*()` or `clear()`; remove GDExtension noise objects before that extension is unloaded.
+- Streams and noise are kept alive by the server until `remove_rng()`, `unregister_noise()` or `clear()`; remove GDExtension noise objects before that extension is unloaded.
 
 Classes: [SeedServer](Class-SeedServer).
 Issue: #11

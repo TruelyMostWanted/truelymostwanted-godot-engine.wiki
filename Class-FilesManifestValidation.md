@@ -1,0 +1,90 @@
+# FilesManifestValidation
+
+**Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) **<** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+
+The result of `FilesManifestServer.validate()`.
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [error](#error)<br>
+&emsp;4.2\. [missing_files](#missing_files)<br>
+&emsp;4.3\. [missing_folders](#missing_folders)<br>
+&emsp;4.4\. [unknown_extensions](#unknown_extensions)<br>
+&emsp;4.5\. [valid](#valid)
+<!-- /toc -->
+
+## Description
+
+A `FilesManifestValidation` is returned by `FilesManifestServer.validate()`. It lists what is missing or unknown in one [FilesManifest](Class-FilesManifest): folders of `FilesManifest.folder_paths` and files of `FilesManifest.file_paths` that do not exist, and extensions of `FilesManifest.extensions` that no resource loader recognizes. It is read-only after creation.
+
+**GDScript**
+```gdscript
+var validation := FilesManifestServer.validate("mods")
+if validation.error == ERR_FILE_NOT_FOUND:
+	FilesManifestServer.create_missing_folders("mods")
+```
+
+**C#**
+```csharp
+FilesManifestValidation validation = FilesManifestServer.Validate("mods");
+if (validation.Error == Error.FileNotFound)
+{
+    FilesManifestServer.CreateMissingFolders("mods");
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<FilesManifestValidation> validation = FilesManifestServer::get_singleton()->validate("mods");
+if (validation->get_error() == ERR_FILE_NOT_FOUND) {
+	FilesManifestServer::get_singleton()->create_missing_folders("mods");
+}
+```
+
+## Tutorials
+
+- [Guide: File-Manifests](File-Manifests)
+
+## Properties
+
+All properties are read-only.
+
+| Type | Name | Default |
+|---|---|---|
+| `Error` | [error](#error) | `ERR_DOES_NOT_EXIST` |
+| `PackedStringArray` | [missing_files](#missing_files) | `PackedStringArray()` |
+| `PackedStringArray` | [missing_folders](#missing_folders) | `PackedStringArray()` |
+| `PackedStringArray` | [unknown_extensions](#unknown_extensions) | `PackedStringArray()` |
+| `bool` | [valid](#valid) | `false` |
+
+## Property Descriptions
+
+### error
+`Error` **error** · getter `get_error()`
+
+`OK` if nothing is missing or unknown. `ERR_FILE_NOT_FOUND` if `missing_folders` or `missing_files` is not empty, otherwise `ERR_FILE_UNRECOGNIZED` if `unknown_extensions` is not empty. `ERR_DOES_NOT_EXIST` if no manifest is registered under the given name.
+
+### missing_files
+`PackedStringArray` **missing_files** · getter `get_missing_files()`
+
+The entries of `FilesManifest.file_paths` that do not exist, as written in the manifest.
+
+### missing_folders
+`PackedStringArray` **missing_folders** · getter `get_missing_folders()`
+
+The entries of `FilesManifest.folder_paths` that do not exist, as written in the manifest. `FilesManifestServer.create_missing_folders()` creates them.
+
+### unknown_extensions
+`PackedStringArray` **unknown_extensions** · getter `get_unknown_extensions()`
+
+The entries of `FilesManifest.extensions` that no resource loader recognizes. A multi-part extension such as `.tres.json` is known if its last part is.
+
+### valid
+`bool` **valid** · getter `is_valid()`
+
+`true` if `error` is `OK`.

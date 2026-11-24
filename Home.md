@@ -46,7 +46,7 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 |---|---|---|---|
 | Path prefixes (`exec://`, `appdata://`, own prefixes) and safe path resolution | [Path Prefixes](Path-Prefixes) | [`PathPrefixServer`](Class-PathPrefixServer), [`PathPrefix`](Class-PathPrefix), [`PathInfo`](Class-PathInfo) | done |
 | List and filter cached resource paths | [Cached Resource Paths](Cached-Resource-Paths) | [`ResourceLoader`](Class-ResourceLoader) | done |
-| File manifests: load the files of folders and lists, watch folders | [File Manifests](File-Manifests) | [`FilesManifest`](Class-FilesManifest), [`FilesManifestServer`](Class-FilesManifestServer), [`ResourceLoader`](Class-ResourceLoader) | done |
+| File manifests: load the files of folders and lists, watch folders | [File Manifests](File-Manifests) | [`FilesManifest`](Class-FilesManifest), [`FilesManifestServer`](Class-FilesManifestServer), [`FilesManifestValidation`](Class-FilesManifestValidation), [`ResourceLoader`](Class-ResourceLoader) | done |
 | Recursive file and folder listing | [Recursive Directory Listing](Recursive-Directory-Listing) | [`DirAccess`](Class-DirAccess) | done |
 | Process memory usage on all platforms | [Process Memory](Process-Memory) | [`OS`](Class-OS) | done |
 
@@ -74,7 +74,7 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 |---|---|---|---|
 | Audio mixer: global channels with queues and fades | [Audio Mixer](Audio-Mixer) | [`AudioMixerServer`](Class-AudioMixerServer), [`AudioMixerChannel`](Class-AudioMixerChannel), [`AudioMixerLayout`](Class-AudioMixerLayout) | done |
 | Audio commands: data-driven control of the audio mixer (soundboards, ambience groups, CSV) | [Audio Commands](Audio-Commands) | [`AudioCommand`](Class-AudioCommand), [`AudioCommandList`](Class-AudioCommandList), [`AudioMixerServer`](Class-AudioMixerServer) | done |
-| Text to speech with personas | [Text to Speech](Text-to-Speech) | [`TtsServer`](Class-TtsServer), [`TtsPersona`](Class-TtsPersona) | done (manual speech test open) |
+| Text to speech with personas | [Text to Speech](Text-to-Speech) | [`TTSServer`](Class-TTSServer), [`TTSPersona`](Class-TTSPersona) | done (manual speech test open) |
 
 ## Networking
 
@@ -88,7 +88,7 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 |---|---|---|---|
 | Resource database and preload lists | [Resource Database](Resource-Database) | [`ResourceDatabase`](Class-ResourceDatabase), [`PreloadList`](Class-PreloadList) | done |
 | Seeds and named random streams | [Seeds](Seeds) | [`SeedServer`](Class-SeedServer) | done |
-| Texture atlas: one sprite sheet with named regions, editor and auto slice | [Texture Atlas](Texture-Atlas) | [`TextureAtlas`](Class-TextureAtlas) | done |
+| Sprite sheet: one texture with named regions, editor and auto slice | [Sprite Sheet](Sprite-Sheet) | [`SpriteSheet`](Class-SpriteSheet) | done |
 | Per-frame performance metrics to a ring buffer and CSV | [Performance Recorder](Performance-Recorder) | [`PerformanceRecorder`](Class-PerformanceRecorder), [`PerformanceRecordingProfile`](Class-PerformanceRecordingProfile) | done |
 
 ## For contributors
