@@ -33,7 +33,8 @@
 
 **Settings**
 - [Settings Servers](Settings-Servers)
-- [Audio Settings](Audio-Settings)
+- [Audio Bus Settings](Audio-Bus-Settings)
+- [Audio Device Settings](Audio-Device-Settings)
 - [Language Settings](Language-Settings)
 - [Input Settings](Input-Settings)
 - [Input Map Settings](Input-Map-Settings)

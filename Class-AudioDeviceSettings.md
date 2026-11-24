@@ -33,7 +33,7 @@ UtilityFunctions::print("Output: ", applied->get_output_device(), ", input: ", a
 
 ## Tutorials
 
-- [Guide: Audio-Settings](Audio-Settings)
+- [Guide: Audio-Device-Settings](Audio-Device-Settings)
 
 ## Properties
 

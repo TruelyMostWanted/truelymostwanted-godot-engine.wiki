@@ -20,7 +20,7 @@ Play music, ambience and sound effects on named channels that don't depend on an
 
 ## How it works
 
-A channel is an `AudioMixerChannel` resource: its name, the bus, a volume, a default fade time, and rules for its queue, pausing and scene changes. An `AudioMixerLayout` holds all channels and can be set in the project settings, so the channels exist before the first scene. Each channel has a queue with a cursor; it plays the queue in order, in a loop or shuffled, and loads path entries only when they start. Fades multiply the voice by a gain from 0 to 1; the bus volume of the player's [audio settings](Audio-Settings) is never touched. The mixer uses `AudioServer` directly, without nodes, and must be called from the main thread.
+A channel is an `AudioMixerChannel` resource: its name, the bus, a volume, a default fade time, and rules for its queue, pausing and scene changes. An `AudioMixerLayout` holds all channels and can be set in the project settings, so the channels exist before the first scene. Each channel has a queue with a cursor; it plays the queue in order, in a loop or shuffled, and loads path entries only when they start. Fades multiply the voice by a gain from 0 to 1; the bus volume of the player's [audio bus settings](Audio-Bus-Settings) is never touched. The mixer uses `AudioServer` directly, without nodes, and must be called from the main thread.
 
 Full API: [AudioMixerServer](Class-AudioMixerServer), [AudioMixerChannel](Class-AudioMixerChannel), [AudioMixerLayout](Class-AudioMixerLayout). Data-driven control: [Audio Commands](Audio-Commands).
 

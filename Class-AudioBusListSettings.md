@@ -37,7 +37,7 @@ for (int i = 0; i < buses.size(); i++) {
 
 ## Tutorials
 
-- [Guide: Audio-Settings](Audio-Settings)
+- [Guide: Audio-Bus-Settings](Audio-Bus-Settings)
 
 ## Properties
 

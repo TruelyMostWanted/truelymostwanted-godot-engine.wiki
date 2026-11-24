@@ -136,7 +136,7 @@ buses->apply();
 
 ## Tutorials
 
-- [Guide: Audio-Settings](Audio-Settings)
+- [Guide: Audio-Bus-Settings](Audio-Bus-Settings)
 - [Guide: Settings-Servers](Settings-Servers)
 
 ## Properties
