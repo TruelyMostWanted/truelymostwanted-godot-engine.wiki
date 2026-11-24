@@ -48,24 +48,52 @@ player->play();
 
 ## Load at runtime
 
-`AudioStreamOpus.load_from_file()` and `load_from_buffer()` are static and return `null` when the data is not valid Opus.
+`load()` reads `.opus` files that were never imported: from `user://`, a mod folder, an absolute path or a [path prefix](Path-Prefixes). The result is an `AudioStreamOpus` with the importer's defaults (no loop, no BPM); set the properties after loading. The cache, `ResourceLoader.exists()` and `load_threaded_request()` work as for any resource. A file that is not valid Ogg Opus does not load (`ERR_FILE_CORRUPT`).
 
 **GDScript**
 ```gdscript
-var from_file := AudioStreamOpus.load_from_file("user://downloads/voice.opus")
-var from_buffer := AudioStreamOpus.load_from_buffer(FileAccess.get_file_as_bytes("user://downloads/voice.opus"))
+var voice := load("user://downloads/voice.opus") as AudioStreamOpus
+voice.loop = true
+$Player.stream = voice
+$Player.play()
 ```
 
 **C#**
 ```csharp
-AudioStreamOpus fromFile = AudioStreamOpus.LoadFromFile("user://downloads/voice.opus");
-AudioStreamOpus fromBuffer = AudioStreamOpus.LoadFromBuffer(FileAccess.GetFileAsBytes("user://downloads/voice.opus"));
+var voice = GD.Load<AudioStreamOpus>("user://downloads/voice.opus");
+voice.Loop = true;
+var player = GetNode<AudioStreamPlayer>("Player");
+player.Stream = voice;
+player.Play();
 ```
 
 **C++ (GDExtension)**
 ```cpp
-Ref<AudioStreamOpus> from_file = AudioStreamOpus::load_from_file("user://downloads/voice.opus");
-Ref<AudioStreamOpus> from_buffer = AudioStreamOpus::load_from_buffer(FileAccess::get_file_as_bytes("user://downloads/voice.opus"));
+Ref<AudioStreamOpus> voice = ResourceLoader::get_singleton()->load("user://downloads/voice.opus");
+if (voice.is_valid()) {
+	voice->set_loop(true);
+	player->set_stream(voice);
+	player->play();
+}
+```
+
+Files under `res://` with a `.import` file keep loading through [ResourceImporterOpus](Class-ResourceImporterOpus), unless the import mode is "Keep File" or "Skip File" ([which files load raw](Loader-Index#load-runtime-files-next-to-imported-ones)).
+
+For data that is not in a file (a download in memory), use the static `load_from_buffer()`; `load_from_file()` reads a path without the cache.
+
+**GDScript**
+```gdscript
+var from_buffer := AudioStreamOpus.load_from_buffer(downloaded_bytes)
+```
+
+**C#**
+```csharp
+AudioStreamOpus fromBuffer = AudioStreamOpus.LoadFromBuffer(downloadedBytes);
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<AudioStreamOpus> from_buffer = AudioStreamOpus::load_from_buffer(downloaded_bytes);
 ```
 
 ## Play a stream
@@ -97,7 +125,8 @@ All platforms, including the Web export. Opus decodes in about the same time as 
 ## Limitations
 
 - The `tags` of a file are read-only metadata; not every file has every tag.
-- Opus files cannot be saved (no encoder).
+- Opus files cannot be saved (no encoder): `ResourceSaver.save()` to `.opus` fails. Save the stream as `.tres` or `.res` instead.
+- `load_from_buffer()` returns a stream with empty `data` (not `null`) for invalid bytes; `load()` returns `null` instead.
 - Only Opus in an Ogg container (`.opus`) is read here. Opus inside WebM is played by [VideoStreamWebm](Class-VideoStreamWebm).
 
-Issue: #195 (upstream PR #117921)
+Issues: #195 (upstream PR #117921), #199

@@ -7,11 +7,12 @@ Play `.webm` videos with VP9 or VP8 video and Opus or Vorbis audio, including vi
 
 1\. [How it works](#how-it-works)<br>
 2\. [Play a video](#play-a-video)<br>
-3\. [Transparent video](#transparent-video)<br>
-4\. [VP8](#vp8)<br>
-5\. [Seek](#seek)<br>
-6\. [Platforms](#platforms)<br>
-7\. [Limitations](#limitations)
+3\. [Load at runtime](#load-at-runtime)<br>
+4\. [Transparent video](#transparent-video)<br>
+5\. [VP8](#vp8)<br>
+6\. [Seek](#seek)<br>
+7\. [Platforms](#platforms)<br>
+8\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## How it works
@@ -41,6 +42,45 @@ player->play();
 ```
 
 You can also create the stream yourself: `var s := VideoStreamWebm.new(); s.file = "user://videos/intro.webm"`.
+
+## Load at runtime
+
+`load()` returns a `VideoStreamWebm` for any `.webm` path: `res://`, `user://`, a mod folder, an absolute path or a [path prefix](Path-Prefixes). The cache, `ResourceLoader.exists()` and `load_threaded_request()` work as for any resource, and every base class works as type hint (`VideoStream`, `Resource`). Loading checks only the EBML header of the file; a file that is not WebM does not load (`ERR_FILE_UNRECOGNIZED`). The codec headers are read when playback starts.
+
+**GDScript**
+```gdscript
+if ResourceLoader.exists("user://videos/intro.webm", "VideoStream"):
+	ResourceLoader.load_threaded_request("user://videos/intro.webm", "VideoStream")
+	# ... later:
+	$VideoStreamPlayer.stream = ResourceLoader.load_threaded_get("user://videos/intro.webm")
+	$VideoStreamPlayer.play()
+```
+
+**C#**
+```csharp
+if (ResourceLoader.Exists("user://videos/intro.webm", "VideoStream"))
+{
+    ResourceLoader.LoadThreadedRequest("user://videos/intro.webm", "VideoStream");
+    // ... later:
+    var player = GetNode<VideoStreamPlayer>("VideoStreamPlayer");
+    player.Stream = ResourceLoader.LoadThreadedGet("user://videos/intro.webm") as VideoStream;
+    player.Play();
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+ResourceLoader *loader = ResourceLoader::get_singleton();
+if (loader->exists("user://videos/intro.webm", "VideoStream")) {
+	loader->load_threaded_request("user://videos/intro.webm", "VideoStream");
+	// ... later:
+	Ref<VideoStream> video = loader->load_threaded_get("user://videos/intro.webm");
+	player->set_stream(video);
+	player->play();
+}
+```
+
+Godot has no importer for `.webm`. If an editor plugin adds one, files with a `.import` file load through it, unless the import mode is "Keep File" or "Skip File" ([which files load raw](Loader-Index#load-runtime-files-next-to-imported-ones)). Videos can't be saved (no encoder); copy the file with `DirAccess.copy_absolute()`.
 
 ## Transparent video
 
@@ -84,7 +124,9 @@ All platforms, including the Web export (single-threaded decoding on the main th
 
 - Experimental: the API and behavior can change.
 - Video codecs VP9 and VP8 (VP8 can be switched off with `webm_vp8=no`). AV1 and AV2 give a blank video. Audio: Opus and Vorbis.
+- Loading only checks the EBML header. A broken stream loads, and the error shows when playback starts.
+- `ResourceSaver.save()` can't write `.webm` (no encoder).
 - Decoded on the CPU; high resolutions can be slow on low-end devices.
 - Keep the file in place while the video plays.
 
-Issue: #196 (upstream PR #119299)
+Issues: #196 (upstream PR #119299), #200

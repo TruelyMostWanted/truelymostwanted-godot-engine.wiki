@@ -1,0 +1,48 @@
+# InputMapSettingsRow
+
+**Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+
+One action as stored in a version 2 file of [InputMapSettingsServer](Class-InputMapSettingsServer).
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Properties](#properties)<br>
+3\. [Property Descriptions](#property-descriptions)<br>
+&emsp;3.1\. [action](#action)<br>
+&emsp;3.2\. [bindings](#bindings)<br>
+&emsp;3.3\. [deadzone](#deadzone)
+<!-- /toc -->
+
+## Description
+
+The file form of an [InputAction](Class-InputAction) in the settings files of [InputMapSettingsServer](Class-InputMapSettingsServer) before format version 3: the events are one text cell (`bindings`). The server only reads it, to load old files; it writes [InputMapSettingsAction](Class-InputMapSettingsAction) and [InputMapSettingsEventRow](Class-InputMapSettingsEventRow). Games do not need this class.
+
+## Properties
+
+| Type | Name | Default |
+|---|---|---|
+| `StringName` | [action](#action) | `&""` |
+| `String` | [bindings](#bindings) | `""` |
+| `float` | [deadzone](#deadzone) | `0.2` |
+
+## Property Descriptions
+
+### action
+
+`StringName` action
+
+The name of the action.
+
+### bindings
+
+`String` bindings
+
+The events of the action as text, as written by `InputMapSettingsServer.events_to_text`, for example `Key:Ctrl+J; JoypadButton:A`. The names of version 2 are read by `InputMapSettingsServer.text_to_events`.
+
+### deadzone
+
+`float` deadzone
+
+The deadzone of the action.

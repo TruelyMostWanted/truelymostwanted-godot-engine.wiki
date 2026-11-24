@@ -1,0 +1,32 @@
+# InputMapSettingsActions
+
+**Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+
+The content of the settings file of [InputMapSettingsServer](Class-InputMapSettingsServer).
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Properties](#properties)<br>
+3\. [Property Descriptions](#property-descriptions)<br>
+&emsp;3.1\. [actions](#actions)
+<!-- /toc -->
+
+## Description
+
+The file form of [InputActions](Class-InputActions) in the settings file of [InputMapSettingsServer](Class-InputMapSettingsServer) (JSON, INI, YAML, TOML, XML): one [InputMapSettingsAction](Class-InputMapSettingsAction) per action, each with its [InputMapSettingsEvent](Class-InputMapSettingsEvent) records. CSV uses [InputMapSettingsEventRows](Class-InputMapSettingsEventRows). [InputMapSettingsServer](Class-InputMapSettingsServer) converts between [InputActions](Class-InputActions) and this resource when it saves and loads; games do not need this class.
+
+## Properties
+
+| Type | Name | Default |
+|---|---|---|
+| `InputMapSettingsAction[]` | [actions](#actions) | `[]` |
+
+## Property Descriptions
+
+### actions
+
+`InputMapSettingsAction[]` actions
+
+The actions, one record each.

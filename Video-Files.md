@@ -2,7 +2,7 @@
 
 Play Ogg Theora videos (`.ogv`) from any folder: intro videos in `res://`, cutscenes a mod ships, or videos downloaded to `user://`. `load()` returns a `VideoStreamTheora` for every path.
 
-For WebM videos (VP9 with Opus or Vorbis audio, transparent video) see [WebM Video](WebM-Video).
+WebM videos (`.webm`, VP9 with Opus or Vorbis audio, transparent video) load the same way as `VideoStreamWebm`; see [WebM Video](WebM-Video#load-at-runtime).
 
 <!-- toc -->
 **Contents**
@@ -54,4 +54,4 @@ All platforms; Theora is decoded on the CPU. On the Web, files come from `user:/
 - Only the extension `.ogv`: a Theora video named `.ogg` loads as audio ([Audio Files](Audio-Files)). Rename it.
 - Videos can't be saved; copy the file with `DirAccess.copy_absolute()`.
 
-Issue: #105
+Issues: #105, #200

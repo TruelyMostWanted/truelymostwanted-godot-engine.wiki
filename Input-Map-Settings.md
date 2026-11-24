@@ -9,9 +9,13 @@ The player's key, mouse and gamepad bindings, stored in `user://` and applied to
 2\. [Project settings](#project-settings)<br>
 3\. [The settings resource](#the-settings-resource)<br>
 4\. [The file](#the-file)<br>
-5\. [Using the API](#using-the-api)<br>
-6\. [A rebind button](#a-rebind-button)<br>
-7\. [Further](#further)
+5\. [Text form of an event](#text-form-of-an-event)<br>
+6\. [Using the API](#using-the-api)<br>
+7\. [A rebind button](#a-rebind-button)<br>
+&emsp;7.1\. [Ask before taking a key away](#ask-before-taking-a-key-away)<br>
+&emsp;7.2\. [Local co-op](#local-co-op)<br>
+&emsp;7.3\. [Good to know](#good-to-know)<br>
+8\. [Further](#further)
 <!-- /toc -->
 
 ## The input map
@@ -38,28 +42,91 @@ A pressed key is stored by its physical position, so W stays on the same key wit
 
 ## The file
 
-After the [API example](#using-the-api) below, `user://settings/input_map.ini` holds one block per action, with the events as readable text:
+After the [API example](#using-the-api) below, `user://settings/input_map.ini` holds, for example, one block per action and one per event, with named fields (format version 3):
 
 ```ini
 [root]
-$type=InputMapSettingsRows
+$type=InputMapSettingsActions
 $format_version=1
-metadata/settings_version=2
+metadata/settings_version=3
 [root/actions/0]
 action=jump
 deadzone=0.2
-bindings=PhysicalKey:W; JoypadButton:B
+layer=Custom
+[root/actions/0/input_events/0]
+device=Keyboard
+input=W
+modifiers=
+key_mode=Physical
+device_id=Any
+[root/actions/0/input_events/1]
+device=Gamepad
+input=B
+modifiers=
+key_mode=Physical
+device_id=Any
 [root/actions/1]
 action=fire
 deadzone=0.2
-bindings=MouseButton:Left; JoypadMotion:TriggerRight+
-[root/actions/2]
-action=interact
-deadzone=0.2
-bindings=PhysicalKey:E
+layer=Custom
+[root/actions/1/input_events/0]
+device=Mouse
+input=Left
+modifiers=
+key_mode=Physical
+device_id=Any
+[root/actions/1/input_events/1]
+device=Gamepad
+input=RightTrigger
+modifiers=
+key_mode=Physical
+device_id=Any
 ```
 
-Actions you add in a later update keep their project bindings; stored actions the project no longer has are skipped with a warning.
+| Field | Values |
+|---|---|
+| `layer` | `Custom` or `BuiltIn` (the `ui_*` actions, only with **Save Mode** **All**) |
+| `device` | `Keyboard`, `Mouse`, `Gamepad` |
+| `input` | the key, button or axis: `W`, `Colon`, `Plus`, `Left`, `WheelUp`, `A`, `LeftStickPress`, `LeftStickLeft`, `RightTrigger` (a gamepad axis has its direction in the name) |
+| `modifiers` | `Ctrl+Shift`, `CmdOrCtrl`, ... (keyboard and mouse only) |
+| `key_mode` | `Physical` (key position), `Label` (key code of the layout) or `Printed` (printed character); keyboard only |
+| `device_id` | `Any` or the number of one gamepad |
+
+JSON, YAML, TOML and XML nest the events the same way. CSV has one row per event:
+
+```csv
+action,index,device,input,modifiers,key_mode,device_id,deadzone
+jump,0,Keyboard,W,,Physical,Any,0.2
+jump,1,Gamepad,B,,Physical,Any,0.2
+fire,0,Mouse,Left,,Physical,Any,0.2
+fire,1,Keyboard,F,Ctrl+Shift,Physical,Any,0.2
+fire,2,Gamepad,RightTrigger,,Physical,Any,0.2
+```
+
+Actions you add in a later update keep their project bindings; stored actions the project no longer has are skipped with a warning. Files of the older versions (one `bindings` text per action) are still read and written in the new form on the next save.
+
+## Text form of an event
+
+`InputAction.event_to_text()`, `InputAction.text_to_event()` and `InputMapSettingsServer.events_to_text()`/`text_to_events()` use one line per event:
+
+```
+[Device<N>:]<Type>:[<Modifiers>+]<Input>
+```
+
+| Text | Event |
+|---|---|
+| `Keyboard:W` | the key at the W position (physical, the usual choice) |
+| `KeyboardLabel:W` / `KeyboardPrinted:A` | the key with this code on the layout / that prints this character |
+| `Keyboard:Ctrl+Shift+S` | modifiers in the order `CmdOrCtrl`, `Ctrl`, `Alt`, `Shift`, `Meta` (any order is read) |
+| `Keyboard:CmdOrCtrl+Z` | Command on macOS, Ctrl elsewhere |
+| `Keyboard:Colon`, `Keyboard:Shift+Semicolon`, `Keyboard:Ctrl+Plus` | key names, never characters, so `:` and `+` stay separators |
+| `Keyboard:Shift` | a modifier alone is the key itself |
+| `Mouse:Ctrl+Left`, `Mouse:WheelUp` | a mouse button |
+| `Gamepad:A`, `Gamepad:LeftShoulder`, `Gamepad:LeftStickPress` | a gamepad button, every pad (`A` is the bottom button) |
+| `GamepadAxis:LeftStickLeft`, `GamepadAxis:RightTrigger` | a stick direction or a trigger: `Left/Right/Up/Down` for `LeftStick` and `RightStick`, `LeftTrigger`, `RightTrigger` |
+| `Device3:Gamepad:A`, `Device3:GamepadAxis:LeftStickLeft` | only gamepad 3 |
+
+Not valid: `Gamepad:Ctrl+A` (no modifiers on a gamepad), `Device:Gamepad:A`, `DeviceX:Gamepad:A`, `Keyboard:`, `Keyboard:Ctrl+`, `GamepadAxis:LeftStickX-`. The older names (`PhysicalKey:`, `Key:`, `MouseButton:`, `JoypadButton:`, `JoypadMotion:LeftX-`, the `@3` suffix) are still read; only the new names are written.
 
 ## Using the API
 
@@ -76,7 +143,7 @@ func _ready() -> void:
 	var w_key := InputEventKey.new()
 	w_key.physical_keycode = KEY_W
 	input_map.rebind(&"jump", w_key, 0)  # Keyboard slot 0: W instead of Space.
-	input_map.rebind(&"jump", InputAction.text_to_event("JoypadButton:B"), 0)  # The text form of the file.
+	input_map.rebind(&"jump", InputAction.text_to_event("Gamepad:B"), 0)  # The text form of an event.
 	input_map.clear_event(&"interact", InputAction.INPUT_DEVICE_GAMEPAD, 0)
 
 	# Get: the event of one slot, and a label for the UI.
@@ -106,7 +173,7 @@ public partial class InputMapOptions : Node
         // Set: binds an event to a slot of its device, applied to the InputMap at once.
         var wKey = new InputEventKey { PhysicalKeycode = Key.W };
         InputMapSettingsServer.Rebind("jump", wKey, 0); // Keyboard slot 0: W instead of Space.
-        InputMapSettingsServer.Rebind("jump", InputAction.TextToEvent("JoypadButton:B"), 0); // The text form of the file.
+        InputMapSettingsServer.Rebind("jump", InputAction.TextToEvent("Gamepad:B"), 0); // The text form of an event.
         InputMapSettingsServer.ClearEvent("interact", InputAction.InputDevice.Gamepad, 0);
 
         // Get: the event of one slot, and a label for the UI.
@@ -154,7 +221,7 @@ public:
 		w_key.instantiate();
 		w_key->set_physical_keycode(KEY_W);
 		input_map->call("rebind", StringName("jump"), w_key, 0); // Keyboard slot 0: W instead of Space.
-		Array pad_b = input_map->call("text_to_events", "JoypadButton:B"); // The text form of the file.
+		Array pad_b = input_map->call("text_to_events", "Gamepad:B"); // The text form of an event.
 		input_map->call("rebind", StringName("jump"), pad_b[0], 0);
 		input_map->call("clear_event", StringName("interact"), GAMEPAD, 0);
 
@@ -185,129 +252,202 @@ true
 
 ## A rebind button
 
-The button shows one slot of an action. Pressed, it waits for the next key, takes that key away from other actions, binds it and saves; it follows `settings_changed`, so a reset updates it.
+The button shows one binding of an action, for example the "Keyboard 1" column of the jump row. Clicked, it shows "Press a key...", and the next key, mouse button, joypad button or stick move becomes the new binding. An [InputActionRebinder](Class-InputActionRebinder) does the work:
 
-1. Add a `Button` per action and slot to your options menu.
+- It ignores what is not meant as a binding: mouse motion, released keys, key repeat (echo), small stick moves and a modifier key on its own. **Ctrl** followed by **S** gives `Ctrl+S`; **Shift** pressed and released alone gives `Shift`.
+- It stores the input like the settings file does (`Keyboard:Ctrl+S`, `GamepadAxis:LeftStickUp`), so the binding the player sees is the binding that comes back after a restart.
+- If another action already uses the input, `conflict_mode` decides: **swap** the two bindings (below), **ask** the player, **reject** and wait for another key, or **allow** both.
+- It writes through `InputMapSettingsServer`. The server emits `action_events_changed(action)` for every action whose bindings changed, also for the other action of a swap, a reset or a loaded file. Every button listens to that signal, so the whole menu stays up to date.
+
+There is no fixed cancel key, because Escape can be a binding too. The button cancels after five seconds without input.
+
+1. Add a `Button` per action and column to your options menu.
 2. Attach the script below.
-3. Set **Action**, **Device** and **Slot** in the Inspector.
+3. Set **Action**, **Device Filter** and **Event Index** in the Inspector: "Keyboard 1" is `Keyboard Mouse` with index 0, "Keyboard 2" index 1, "Gamepad" is `Gamepad` with index 0.
 
 **GDScript**
 ```gdscript
 class_name RebindButton
 extends Button
 
-## The action this button rebinds, and the slot of the device it shows.
+## The action this button rebinds and the column it shows.
 @export var action: StringName = &"jump"
-@export var device := InputAction.INPUT_DEVICE_KEYBOARD
-@export var slot := 0
+@export var device_filter := InputActionRebinder.DEVICE_KEYBOARD_MOUSE
+@export var event_index := 0
+## Seconds without input until the button gives up.
+@export var timeout := 5.0
+
+var rebinder := InputActionRebinder.new()
+var _timer: SceneTreeTimer
 
 func _ready() -> void:
-	toggle_mode = true  # Pressed: waiting for the next input.
+	rebinder.device_filter = device_filter
+	rebinder.conflict_mode = InputActionRebinder.CONFLICT_SWAP
+	rebinder.started.connect(_on_started)
+	rebinder.canceled.connect(_on_finished.unbind(2))
+	rebinder.completed.connect(_on_finished.unbind(3))
+	pressed.connect(func(): rebinder.begin(action, event_index))
+	# Also fires for the other action of a swap, a reset and a loaded file.
+	InputMapSettingsServer.action_events_changed.connect(_on_action_events_changed)
 	_update_text()
-	toggled.connect(_on_toggled)
-	InputMapSettingsServer.settings_changed.connect(_on_settings_changed)
 
 func _input(event: InputEvent) -> void:
-	if not button_pressed or not event.is_pressed():
-		return
-	if InputAction.get_event_device(event) != device:
-		return  # Mouse motion, touch or another device.
-	get_viewport().set_input_as_handled()
-	# Take the event away from other actions, so that it only does one thing.
-	for other in InputMapSettingsServer.find_conflicts(event, action):
-		InputMapSettingsServer.remove_event(other, event)
-	InputMapSettingsServer.rebind(action, event, slot)
-	InputMapSettingsServer.save()
-	button_pressed = false
+	# While the button waits, the input belongs to it: no other control or action sees it.
+	if rebinder.update(event):
+		get_viewport().set_input_as_handled()
 
-func _on_toggled(on: bool) -> void:
-	if on:
-		text = "Press a key..."
-	else:
+func _on_started(_action: StringName, _index: int) -> void:
+	text = "Press a key..."
+	_timer = get_tree().create_timer(timeout)
+	_timer.timeout.connect(_on_timeout.bind(_timer))
+
+func _on_timeout(timer: SceneTreeTimer) -> void:
+	if timer == _timer:
+		rebinder.cancel()
+
+func _on_finished() -> void:
+	_timer = null
+	_update_text()
+	InputMapSettingsServer.save()
+
+func _on_action_events_changed(changed: StringName) -> void:
+	if changed == action and not rebinder.is_active():
 		_update_text()
 
-func _on_settings_changed(_names: PackedStringArray) -> void:
-	# Also called when a reset or a loaded file changed the bindings.
-	_update_text()
-
 func _update_text() -> void:
-	var event := InputMapSettingsServer.get_event(action, device, slot)
+	var event := _event_in_column()
 	text = InputMapSettingsServer.get_event_label(event) if event else "-"
+
+func _event_in_column() -> InputEvent:
+	# The event_index-th event of the action in this column, counted like the rebinder counts.
+	var index := 0
+	for event in InputMapSettingsServer.get_events(action):
+		var is_pad := InputAction.get_event_device(event) == InputAction.INPUT_DEVICE_GAMEPAD
+		if device_filter == InputActionRebinder.DEVICE_KEYBOARD_MOUSE and is_pad:
+			continue
+		if device_filter == InputActionRebinder.DEVICE_GAMEPAD and not is_pad:
+			continue
+		if index == event_index:
+			return event
+		index += 1
+	return null
 ```
 **C#**
+
+The enums of the rebinder are named like its properties, so C# calls them `DeviceFilterEnum` and `ConflictModeEnum`.
+
 ```csharp
 using Godot;
 
 [GlobalClass]
 public partial class RebindButton : Button
 {
-    /// <summary>The action this button rebinds, and the slot of the device it shows.</summary>
+    /// <summary>The action this button rebinds and the column it shows.</summary>
     [Export] public StringName Action { get; set; } = "jump";
-    [Export] public InputAction.InputDevice Device { get; set; } = InputAction.InputDevice.Keyboard;
-    [Export] public int Slot { get; set; }
+    [Export] public InputActionRebinder.DeviceFilterEnum DeviceFilter { get; set; } = InputActionRebinder.DeviceFilterEnum.KeyboardMouse;
+    [Export] public int EventIndex { get; set; }
+    /// <summary>Seconds without input until the button gives up.</summary>
+    [Export] public double Timeout { get; set; } = 5.0;
+
+    private readonly InputActionRebinder _rebinder = new();
+    private SceneTreeTimer _timer;
 
     public override void _Ready()
     {
-        ToggleMode = true; // Pressed: waiting for the next input.
+        _rebinder.DeviceFilter = DeviceFilter;
+        _rebinder.ConflictMode = InputActionRebinder.ConflictModeEnum.Swap;
+        _rebinder.Started += OnStarted;
+        _rebinder.Canceled += (action, index) => OnFinished();
+        _rebinder.Completed += (action, index, @event) => OnFinished();
+        Pressed += () => _rebinder.Begin(Action, EventIndex);
+        // Also fires for the other action of a swap, a reset and a loaded file.
+        InputMapSettingsServer.ActionEventsChanged += OnActionEventsChanged;
         UpdateText();
-        Toggled += OnToggled;
-        InputMapSettingsServer.Singleton.SettingsChanged += OnSettingsChanged;
+    }
+
+    public override void _ExitTree()
+    {
+        InputMapSettingsServer.ActionEventsChanged -= OnActionEventsChanged;
     }
 
     public override void _Input(InputEvent @event)
     {
-        if (!ButtonPressed || !@event.IsPressed())
+        // While the button waits, the input belongs to it: no other control or action sees it.
+        if (_rebinder.Update(@event))
         {
-            return;
+            GetViewport().SetInputAsHandled();
         }
-        if (InputAction.GetEventDevice(@event) != Device)
-        {
-            return; // Mouse motion, touch or another device.
-        }
-        GetViewport().SetInputAsHandled();
-        // Take the event away from other actions, so that it only does one thing.
-        foreach (string other in InputMapSettingsServer.FindConflicts(@event, Action))
-        {
-            InputMapSettingsServer.RemoveEvent(other, @event);
-        }
-        InputMapSettingsServer.Rebind(Action, @event, Slot);
-        InputMapSettingsServer.Singleton.Save();
-        ButtonPressed = false;
     }
 
-    private void OnToggled(bool on)
+    private void OnStarted(StringName action, long index)
     {
-        if (on)
+        Text = "Press a key...";
+        SceneTreeTimer timer = GetTree().CreateTimer(Timeout);
+        _timer = timer;
+        timer.Timeout += () =>
         {
-            Text = "Press a key...";
-        }
-        else
+            if (_timer == timer)
+            {
+                _rebinder.Cancel();
+            }
+        };
+    }
+
+    private void OnFinished()
+    {
+        _timer = null;
+        UpdateText();
+        InputMapSettingsServer.Singleton.Save();
+    }
+
+    private void OnActionEventsChanged(StringName changed)
+    {
+        if (changed == Action && !_rebinder.IsActive())
         {
             UpdateText();
         }
     }
 
-    private void OnSettingsChanged(string[] names)
-    {
-        // Also called when a reset or a loaded file changed the bindings.
-        UpdateText();
-    }
-
     private void UpdateText()
     {
-        InputEvent ev = InputMapSettingsServer.GetEvent(Action, Device, Slot);
+        InputEvent ev = EventInColumn();
         Text = ev != null ? InputMapSettingsServer.GetEventLabel(ev) : "-";
+    }
+
+    private InputEvent EventInColumn()
+    {
+        // The EventIndex-th event of the action in this column, counted like the rebinder counts.
+        int index = 0;
+        foreach (InputEvent ev in InputMapSettingsServer.GetEvents(Action))
+        {
+            bool isPad = InputAction.GetEventDevice(ev) == InputAction.InputDevice.Gamepad;
+            if (DeviceFilter == InputActionRebinder.DeviceFilterEnum.KeyboardMouse && isPad)
+            {
+                continue;
+            }
+            if (DeviceFilter == InputActionRebinder.DeviceFilterEnum.Gamepad && !isPad)
+            {
+                continue;
+            }
+            if (index == EventIndex)
+            {
+                return ev;
+            }
+            index++;
+        }
+        return null;
     }
 }
 ```
 **C++ (GDExtension)**
 
-Register it with `GDREGISTER_RUNTIME_CLASS(RebindButton);`, so that it runs in the game and not in the editor.
+Register it with `GDREGISTER_RUNTIME_CLASS(RebindButton);`, so that it runs in the game and not in the editor. The engine classes of this fork are reached by name; the timeout is left out for brevity.
 
 ```cpp
 #include <godot_cpp/classes/button.hpp>
 #include <godot_cpp/classes/engine.hpp>
 #include <godot_cpp/classes/input_event.hpp>
+#include <godot_cpp/classes/ref_counted.hpp>
 #include <godot_cpp/classes/viewport.hpp>
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/variant/callable_method_pointer.hpp>
@@ -317,11 +457,12 @@ using namespace godot;
 class RebindButton : public Button {
 	GDCLASS(RebindButton, Button)
 
-	// The action this button rebinds, and the slot of the device it shows.
+	// The action this button rebinds and the column it shows.
 	StringName action = "jump";
-	int device = 0; // InputAction::INPUT_DEVICE_KEYBOARD
-	int slot = 0;
+	int device_filter = 1; // InputActionRebinder::DEVICE_KEYBOARD_MOUSE
+	int event_index = 0;
 	Object *input_map = nullptr;
+	Ref<RefCounted> rebinder;
 
 protected:
 	static void _bind_methods() {
@@ -336,58 +477,131 @@ public:
 
 	void _ready() override {
 		input_map = Engine::get_singleton()->get_singleton("InputMapSettingsServer");
-		set_toggle_mode(true); // Pressed: waiting for the next input.
+		rebinder = ClassDB::instantiate("InputActionRebinder");
+		rebinder->set("device_filter", device_filter);
+		rebinder->set("conflict_mode", 2); // CONFLICT_SWAP
+		rebinder->connect("started", callable_mp(this, &RebindButton::on_started));
+		rebinder->connect("canceled", callable_mp(this, &RebindButton::on_canceled));
+		rebinder->connect("completed", callable_mp(this, &RebindButton::on_completed));
+		connect("pressed", callable_mp(this, &RebindButton::on_pressed));
+		// Also fires for the other action of a swap, a reset and a loaded file.
+		input_map->connect("action_events_changed", callable_mp(this, &RebindButton::on_action_events_changed));
 		update_text();
-		connect("toggled", callable_mp(this, &RebindButton::on_toggled));
-		input_map->connect("settings_changed", callable_mp(this, &RebindButton::on_settings_changed));
 	}
 
 	void _input(const Ref<InputEvent> &p_event) override {
-		if (!is_pressed() || !p_event->is_pressed()) {
-			return;
+		// While the button waits, the input belongs to it: no other control or action sees it.
+		if (bool(rebinder->call("update", p_event))) {
+			get_viewport()->set_input_as_handled();
 		}
-		int event_device = ClassDB::class_call_static("InputAction", "get_event_device", p_event);
-		if (event_device != device) {
-			return; // Mouse motion, touch or another device.
-		}
-		get_viewport()->set_input_as_handled();
-		// Take the event away from other actions, so that it only does one thing.
-		PackedStringArray conflicts = input_map->call("find_conflicts", p_event, action);
-		for (const String &other : conflicts) {
-			input_map->call("remove_event", StringName(other), p_event);
-		}
-		input_map->call("rebind", action, p_event, slot);
-		input_map->call("save");
-		set_pressed(false);
 	}
 
-	void on_toggled(bool p_on) {
-		if (p_on) {
-			set_text("Press a key...");
-		} else {
+	void on_pressed() { rebinder->call("begin", action, event_index); }
+	void on_started(const StringName &p_action, int p_index) { set_text("Press a key..."); }
+	void on_canceled(const StringName &p_action, int p_index) { update_text(); }
+	void on_completed(const StringName &p_action, int p_index, const Ref<InputEvent> &p_event) {
+		update_text();
+		input_map->call("save");
+	}
+
+	void on_action_events_changed(const StringName &p_changed) {
+		if (p_changed == action && !bool(rebinder->call("is_active"))) {
 			update_text();
 		}
 	}
 
-	void on_settings_changed(const PackedStringArray &p_names) {
-		// Also called when a reset or a loaded file changed the bindings.
-		update_text();
-	}
-
 	void update_text() {
-		Ref<InputEvent> event = input_map->call("get_event", action, device, slot);
-		set_text(event.is_valid() ? String(input_map->call("get_event_label", event)) : String("-"));
+		// The event_index-th event of the action in this column, counted like the rebinder counts.
+		TypedArray<InputEvent> events = input_map->call("get_events", action);
+		int index = 0;
+		for (int i = 0; i < events.size(); i++) {
+			Ref<InputEvent> event = events[i];
+			bool is_pad = int(ClassDB::class_call_static("InputAction", "get_event_device", event)) == 2; // INPUT_DEVICE_GAMEPAD
+			if ((device_filter == 1 && is_pad) || (device_filter == 2 && !is_pad)) {
+				continue;
+			}
+			if (index++ == event_index) {
+				set_text(String(input_map->call("get_event_label", event)));
+				return;
+			}
+		}
+		set_text("-");
 	}
 };
 ```
 
-A **Reset** button calls `reset_all()` (or `reset_action()` for one row).
+A **Reset** button calls `reset_all()` (or `reset_action()` for one row); the buttons update through `action_events_changed`.
+
+### Ask before taking a key away
+
+With `CONFLICT_ASK` (the default) the rebinder stops at a conflict and emits `conflict(source_action, source_event_index, dest_action, dest_event_index)`. Show a question, then call `resolve_conflict_swap()`, `resolve_conflict_allow()` or `cancel()`. `get_conflict_event()` gives the input for the text. Until then, `update()` takes no input. In the button above, replace `CONFLICT_SWAP` and connect:
+
+**GDScript**
+```gdscript
+@onready var dialog: ConfirmationDialog = $"../SwapDialog"
+
+func _ready() -> void:
+	# ...as above, with rebinder.conflict_mode = InputActionRebinder.CONFLICT_ASK
+	rebinder.conflict.connect(_on_conflict)
+	dialog.confirmed.connect(func(): rebinder.resolve_conflict_swap())
+	dialog.canceled.connect(func(): rebinder.cancel())
+
+func _on_conflict(_source: StringName, _source_index: int, other: StringName, _other_index: int) -> void:
+	var key := InputMapSettingsServer.get_event_label(rebinder.get_conflict_event())
+	dialog.dialog_text = "%s is already used by %s. Swap the two?" % [key, other]
+	dialog.popup_centered()
+```
+**C#**
+```csharp
+private ConfirmationDialog _dialog;
+
+public override void _Ready()
+{
+    // ...as above, with _rebinder.ConflictMode = InputActionRebinder.ConflictModeEnum.Ask
+    _dialog = GetNode<ConfirmationDialog>("../SwapDialog");
+    _rebinder.Conflict += OnConflict;
+    _dialog.Confirmed += () => _rebinder.ResolveConflictSwap();
+    _dialog.Canceled += () => _rebinder.Cancel();
+}
+
+private void OnConflict(StringName source, long sourceIndex, StringName other, long otherIndex)
+{
+    string key = InputMapSettingsServer.GetEventLabel(_rebinder.GetConflictEvent());
+    _dialog.DialogText = $"{key} is already used by {other}. Swap the two?";
+    _dialog.PopupCentered();
+}
+```
+**C++ (GDExtension)**
+```cpp
+// In _ready(), with rebinder->set("conflict_mode", 0); // CONFLICT_ASK
+dialog = get_node<ConfirmationDialog>("../SwapDialog");
+rebinder->connect("conflict", callable_mp(this, &RebindButton::on_conflict));
+dialog->connect("confirmed", callable_mp(this, &RebindButton::on_swap_confirmed));
+dialog->connect("canceled", callable_mp(this, &RebindButton::on_swap_canceled));
+
+void on_conflict(const StringName &p_source, int p_source_index, const StringName &p_other, int p_other_index) {
+	String key = input_map->call("get_event_label", rebinder->call("get_conflict_event"));
+	dialog->set_text(vformat("%s is already used by %s. Swap the two?", key, p_other));
+	dialog->popup_centered();
+}
+void on_swap_confirmed() { rebinder->call("resolve_conflict_swap"); }
+void on_swap_canceled() { rebinder->call("cancel"); }
+```
+
+### Local co-op
+
+Every rebinder is its own object, so each player's menu can wait at the same time. Give each one `device_filter = DEVICE_GAMEPAD` and the player's pad in `gamepad_device`; the binding itself is stored for every pad, because the id of a pad changes when it is reconnected.
+
+### Good to know
+
+- Built-in `ui_*` actions count as conflicts too (Space and Enter press focused buttons). List the ones you don't mind in `ignored_actions`. They can't be swapped while `save_mode` is `SAVE_MODE_CUSTOM_ONLY`; then a swap is refused like `CONFLICT_REJECT`.
+- Web: keys the browser keeps (for example **Ctrl+W**, **F5**) never reach the game and can't be bound. Mobile: only gamepads and hardware keyboards give bindable input.
 
 ## Further
 
 - [Settings Servers](Settings-Servers): [Apply and Cancel buttons](Settings-Servers#add-apply-and-cancel-buttons), [other file formats](Settings-Servers#choose-where-and-in-which-format-settings-are-stored), [failed loads](Settings-Servers#react-when-a-file-cant-be-loaded-or-saved).
-- Class reference: [InputMapSettingsServer](Class-InputMapSettingsServer), [InputActions](Class-InputActions), [InputAction](Class-InputAction) (all text forms of events), [InputMap](Class-InputMap), [ListSettingsServer](Class-ListSettingsServer).
+- Class reference: [InputMapSettingsServer](Class-InputMapSettingsServer), [InputActionRebinder](Class-InputActionRebinder), [InputActions](Class-InputActions), [InputAction](Class-InputAction) (all text forms of events), [InputMap](Class-InputMap), [ListSettingsServer](Class-ListSettingsServer).
 - [Input Settings](Input-Settings): sensitivity, inversion, deadzone, vibration, hold or toggle.
 - Platforms: all. Key labels follow the keyboard layout on Windows, Linux and macOS; elsewhere they show the US key. Touch and MIDI events stay as the project defines them.
 
-Issues: #18, #172
+Issues: #18, #172, #191, #193

@@ -21,9 +21,13 @@ A class representing an Opus audio stream.
 
 A specialized [AudioStream](https://docs.godotengine.org/en/stable/classes/class_audiostream.html) for the Opus format. It loads and plays Opus files and manages looping and other playback properties.
 
+**Runtime loading:** Opus files without an import (in `user://`, a mod folder, at an absolute path or as raw files in a PCK) load with `ResourceLoader.load()` as `AudioStreamOpus`, with the resource cache, `load_threaded_request()` and `exists()`. They use the importer's defaults (`loop` off, no `bpm`). The data stays compressed and is decoded while playing. Invalid files fail with `ERR_FILE_CORRUPT`. Opus files under `res://` with a `.import` file still load through their importer, unless the import mode is "Keep File" or "Skip File".
+
+**Note:** `ResourceSaver.save()` cannot write `.opus` files (no Opus encoder). Save the stream as `.tres` or `.res` instead.
+
 **GDScript**
 ```gdscript
-var stream := AudioStreamOpus.load_from_file("user://voice.opus")
+var stream := load("user://voice.opus") as AudioStreamOpus
 stream.loop = true
 $Player.stream = stream
 $Player.play()
@@ -31,7 +35,7 @@ $Player.play()
 
 **C#**
 ```csharp
-AudioStreamOpus stream = AudioStreamOpus.LoadFromFile("user://voice.opus");
+var stream = GD.Load<AudioStreamOpus>("user://voice.opus");
 stream.Loop = true;
 var player = GetNode<AudioStreamPlayer>("Player");
 player.Stream = stream;
@@ -41,10 +45,11 @@ player.Play();
 **C++ (GDExtension)**
 ```cpp
 #include <godot_cpp/classes/audio_stream_opus.hpp>
+#include <godot_cpp/classes/resource_loader.hpp>
 
 using namespace godot;
 
-Ref<AudioStreamOpus> stream = AudioStreamOpus::load_from_file("user://voice.opus");
+Ref<AudioStreamOpus> stream = ResourceLoader::get_singleton()->load("user://voice.opus");
 stream->set_loop(true);
 player->set_stream(stream);
 player->play();
@@ -53,6 +58,7 @@ player->play();
 ## Tutorials
 
 - [Guide: 195-feature-opus-audio](Opus-Audio)
+- [Guide: Opus Audio](Opus-Audio#load-at-runtime)
 
 ## Properties
 

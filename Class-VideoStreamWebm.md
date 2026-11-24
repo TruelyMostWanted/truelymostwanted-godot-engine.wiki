@@ -20,6 +20,10 @@ Handles the [WebM](https://www.webmproject.org/) format with the extension `.web
 - VP8, AV1 and AV2 are not supported and give a blank video.
 - Unlike Theora, an alpha channel is supported: WebM videos can have transparent areas.
 
+**Runtime loading:** `.webm` files are not imported. `ResourceLoader.load()` returns a `VideoStreamWebm` for any `.webm` path, also outside the project (`user://`, a mod folder, an absolute path, a PCK), with the resource cache, `load_threaded_request()` and `exists()`. Any base class works as type hint (`VideoStream`, `Resource`). The resource only stores the path in `file`: each playback opens the file and streams it, so the video is never held in memory as a whole, and the file must stay in place while it plays. Loading checks only the EBML header (otherwise `ERR_FILE_UNRECOGNIZED`); the codec headers are read when playback starts. If an editor import plugin imports `.webm` files, those files load through it, unless the import mode is "Keep File" or "Skip File".
+
+**Note:** `ResourceSaver.save()` cannot write `.webm` files (no WebM encoder).
+
 **GDScript**
 ```gdscript
 var stream := VideoStreamWebm.new()
@@ -52,3 +56,4 @@ player->play();
 ## Tutorials
 
 - [Guide: 196-feature-webm-video](WebM-Video)
+- [Guide: WebM Video](WebM-Video#load-at-runtime)

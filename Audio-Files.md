@@ -1,6 +1,6 @@
 # Audio files
 
-Play music and sounds that the editor never imported: a player's own music folder, sounds of a mod, recordings in `user://`. `load()` reads `.wav`, `.ogg` and `.mp3` files at runtime, and `ResourceSaver.save()` writes WAV files.
+Play music and sounds that the editor never imported: a player's own music folder, sounds of a mod, recordings in `user://`. `load()` reads `.wav`, `.ogg`, `.mp3` and `.opus` files at runtime, and `ResourceSaver.save()` writes WAV files.
 
 <!-- toc -->
 **Contents**
@@ -15,9 +15,9 @@ Play music and sounds that the editor never imported: a player's own music folde
 
 ## How it works
 
-Runtime loaders turn `.wav` into `AudioStreamWAV`, `.ogg` into `AudioStreamOggVorbis` and `.mp3` into `AudioStreamMP3`. Before, each class needed its own `load_from_file()`; now the cache, `exists()`, background loading and [path prefixes](Path-Prefixes) work as for any resource. The loaders use the importer's defaults (no loop for Ogg and MP3); set properties such as `loop` after loading. Imported audio in `res://` keeps loading through the importer ([which files load raw](Loader-Index#load-runtime-files-next-to-imported-ones)).
+Runtime loaders turn `.wav` into `AudioStreamWAV`, `.ogg` into `AudioStreamOggVorbis`, `.mp3` into `AudioStreamMP3` and `.opus` into `AudioStreamOpus`. Before, each class needed its own `load_from_file()`; now the cache, `exists()`, background loading and [path prefixes](Path-Prefixes) work as for any resource. The loaders use the importer's defaults (no loop for Ogg, MP3 and Opus); set properties such as `loop` after loading. Imported audio in `res://` keeps loading through the importer ([which files load raw](Loader-Index#load-runtime-files-next-to-imported-ones)).
 
-Full API: [AudioStreamWAV](Class-AudioStreamWAV), [AudioStreamOggVorbis](Class-AudioStreamOggVorbis), [AudioStreamMP3](Class-AudioStreamMP3).
+Full API: [AudioStreamWAV](Class-AudioStreamWAV), [AudioStreamOggVorbis](Class-AudioStreamOggVorbis), [AudioStreamMP3](Class-AudioStreamMP3), [AudioStreamOpus](Class-AudioStreamOpus).
 
 ## Play music from the player's folder
 
@@ -48,7 +48,7 @@ if (music.is_valid()) {
 }
 ```
 
-An `.mp3` loads the same way as `AudioStreamMP3`. For long files, use `ResourceLoader.load_threaded_request()`.
+An `.mp3` loads the same way as `AudioStreamMP3`, an `.opus` as `AudioStreamOpus`. For long files, use `ResourceLoader.load_threaded_request()`.
 
 ## Save a recording as WAV
 
@@ -93,7 +93,7 @@ IMA ADPCM and QOA streams can't be written (`ERR_UNAVAILABLE`); save them as `.t
 | WAV | 8, 16, 24, 32-bit PCM and float, mono or stereo | 8 and 16 bit | fully decoded |
 | Ogg Vorbis | yes (not FLAC) | no | compressed, decoded while playing |
 | MP3 | yes | no | compressed, decoded while playing |
-| Opus | yes, see [Opus Audio](Opus-Audio) | no | compressed, decoded while playing |
+| Opus | yes, see [Opus Audio](Opus-Audio#load-at-runtime) | no | compressed, decoded while playing |
 
 Use Ogg Vorbis for long music, WAV for short sounds.
 
@@ -103,8 +103,8 @@ All platforms. On the Web, files come from `user://` (IndexedDB) and the PCK, an
 
 ## Limitations
 
-- Ogg Vorbis and MP3 can't be saved (no encoder).
+- Ogg Vorbis, MP3 and Opus can't be saved (no encoder).
 - WAV loop points and tags are not written.
 - `.mp1` and `.mp2` load only in a build with `mp3_extra_formats=yes`.
 
-Issues: #102, #103, #104
+Issues: #102, #103, #104, #199
