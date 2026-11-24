@@ -2,24 +2,25 @@
 
 Any `Resource` can be saved and loaded as **JSON**, **INI**, **CSV** or **XML** (and [TOML](TOML) and [YAML](YAML) with their modules), based on its stored properties (`PROPERTY_USAGE_STORAGE`). `ResourceSaver` and `ResourceLoader` pick the format from the file extension. `ResourceTextSerializer` does the same with strings, with one `serialize()`/`deserialize()` for every format. The format is a value of the enum `ResourceTextSerializer.Format`; options are a typed [`SerializerOptions`](Class-SerializerOptions) resource. Each format also has its own class ([`JSON`](Class-JSON), [`XML`](Class-XML), [`INI`](Class-INI), [`CSV`](Class-CSV), [`TOML`](Class-TOML), [`YAML`](Class-YAML)) that reads and writes plain data and has `serialize()`/`deserialize()` for resources.
 
+Full API: [ResourceTextSerializer](Class-ResourceTextSerializer), [SerializerOptions](Class-SerializerOptions), [JSON](Class-JSON), [XML](Class-XML), [XMLWriter](Class-XMLWriter), [INI](Class-INI), [CSV](Class-CSV), [TOML](Class-TOML), [YAML](Class-YAML)
+
 <!-- toc -->
 **Contents**
 
 1\. [Which format](#which-format)<br>
-2\. [Quick start](#quick-start)<br>
-3\. [Reference](#reference)<br>
-4\. [Format classes](#format-classes)<br>
-&emsp;4.1\. [XML](#xml)<br>
-&emsp;4.2\. [INI](#ini)<br>
-&emsp;4.3\. [CSV](#csv)<br>
-&emsp;4.4\. [Resources with the format classes](#resources-with-the-format-classes)<br>
-5\. [Options](#options)<br>
-6\. [Tables as CSV](#tables-as-csv)<br>
-7\. [XML example](#xml-example)<br>
-8\. [One call per format](#one-call-per-format)<br>
-9\. [Adding a format (C++ modules)](#adding-a-format-c-modules)<br>
-10\. [Platforms](#platforms)<br>
-11\. [Limitations](#limitations)
+2\. [Save any resource in any format](#save-any-resource-in-any-format)<br>
+3\. [Pick the format from a file name](#pick-the-format-from-a-file-name)<br>
+4\. [Read plain data with the format classes](#read-plain-data-with-the-format-classes)<br>
+&emsp;4.1\. [Read an XML document](#read-an-xml-document)<br>
+&emsp;4.2\. [Read an INI file](#read-an-ini-file)<br>
+&emsp;4.3\. [Read CSV rows](#read-csv-rows)<br>
+&emsp;4.4\. [Save a resource with a format class](#save-a-resource-with-a-format-class)<br>
+5\. [Set options for every format](#set-options-for-every-format)<br>
+6\. [Store a table as CSV](#store-a-table-as-csv)<br>
+7\. [Compare the output of the formats](#compare-the-output-of-the-formats)<br>
+8\. [Add a format in a C++ module](#add-a-format-in-a-c-module)<br>
+9\. [Platforms](#platforms)<br>
+10\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## Which format
@@ -35,9 +36,9 @@ One guide per format: [JSON](JSON), [INI](INI), [CSV](CSV), [XML](XML), [TOML](T
 | [TOML](TOML) | tables and arrays | `"$type"`, nested tables | yes, lost on save | readable configuration files |
 | [YAML](YAML) | maps and lists | `$type`, nested maps | yes, lost on save | hand-written, deeply nested configuration |
 
-The formats are a choice of text, not of code: `ResourceTextSerializer.serialize(res, format)` switches between them, and the options in [Options](#options) apply to all of them.
+The formats are a choice of text, not of code: `ResourceTextSerializer.serialize(res, format)` switches between them, and the options in [Set options for every format](#set-options-for-every-format) apply to all of them.
 
-## Quick start
+## Save any resource in any format
 
 **GDScript**
 ```gdscript
@@ -74,16 +75,9 @@ Ref<Resource> copy = ResourceTextSerializer::get_singleton()->deserialize(text, 
 
 In C#, the stored property names are the C# names (`OwnerName`, `MainHand`), so files contain `<OwnerName>` and enum values like `Common`. The examples below use the GDScript names.
 
-## Reference
+## Pick the format from a file name
 
-| Format | Extension | `Format` value (C#) | Type marker | Notes |
-|---|---|---|---|---|
-| JSON | `.json` | `FORMAT_JSON` (`Format.Json`) | `"$type"` | A plain `.json` file without the marker still loads as a `JSON` resource. |
-| INI | `.ini` | `FORMAT_INI` (`Format.Ini`) | `$type` | Option `ini_plain_values` writes values other tools can read. |
-| CSV | `.csv` | `FORMAT_CSV` (`Format.Csv`) | none | One typed array of flat records; load with a type hint. Check with `can_serialize()`. |
-| XML | `.xml` | `FORMAT_XML` (`Format.Xml`) | `<resource type="…">` | Other XML files are left to other loaders. |
-| TOML | `.toml` | `FORMAT_TOML` (`Format.Toml`) | `"$type"` | Needs the TOML module. See [TOML](TOML). |
-| YAML | `.yaml`, `.yml` | `FORMAT_YAML` (`Format.Yaml`) | `$type` | Needs the YAML module. Other YAML files are left to other loaders. See [YAML](YAML). |
+The extensions are `.json`, `.ini`, `.csv`, `.xml`, `.toml` and `.yaml`/`.yml`.
 
 The `Format` enum is always bound, also when a format has no implementation in the build. `is_format_available(format)` checks one format, `get_available_formats()` returns the available ones as a `PackedInt32Array`. A format without implementation prints an error and `serialize()`/`deserialize()` return an empty result. `get_format_extension(format)` gives the extension without a dot, `get_format_from_extension(extension)` the format of an extension (`FORMAT_MAX` if there is none; case and a leading dot are ignored), for example with `path.get_extension()`. `serialize()` returns exactly the text `ResourceSaver` writes into a file with that extension when the options are `null`. `can_serialize(resource, format)` tells whether a resource can be written in a format (the CSV check).
 
@@ -114,27 +108,13 @@ if (format != ResourceTextSerializer::FORMAT_MAX && serializer->is_format_availa
 }
 ```
 
-Method names (the same verbs in every class):
-
-| Level | Converts | Methods | Classes |
-|---|---|---|---|
-| Data | `Variant`/`Dictionary`/`Array` <-> text | `parse(text) -> Error`, `parse_string(text) -> Variant` (static), `stringify(data, ...) -> String` (static); after `parse()`: `get_data()`, `get_error_line()`, `get_error_message()` | `JSON`, `XML`, `INI`, `CSV`, `TOML`, `YAML` |
-| Resource | `Resource` <-> text | `serialize(resource, options = null) -> String`, `deserialize(text, type_hint = "", options = null) -> Resource` (static) | `ResourceTextSerializer` (with a `format` argument), `JSON`, `XML`, `INI`, `CSV`, `TOML`, `YAML` |
-
 `resource_to_dictionary(resource, options = null)` and `dictionary_to_resource(data, type_hint)` work on the tree, not on text.
 
-## Format classes
+## Read plain data with the format classes
 
 `XML`, `INI` and `CSV` read and write any text of their format as plain data, the way `JSON`, `TOML` and `YAML` do. They are `RefCounted` classes in core (no module needed). `parse()` keeps the result and the error with its line; the static `parse_string()` returns the data directly and prints an error. In C# the classes are called `Xml`, `Ini`, `Csv` and `Json`.
 
-| Class | Data | Options used by `stringify()` | Errors with line |
-|---|---|---|---|
-| [`XML`](Class-XML) | `Dictionary` of the root element: `name`, `attributes`, `children`, `text` | `indent`, `xml_declaration`, `sort_keys` (attributes) | end tag does not match, element not closed, no or a second root element |
-| [`INI`](Class-INI) | `Dictionary` of sections, each a `Dictionary` of keys; keys before the first header are in section `""` | `ini_plain_values`, `sort_keys` | header without `]`, line without `=` |
-| [`CSV`](Class-CSV) | `Array` of `Dictionary` per row (with headers) or of `PackedStringArray` (without) | `csv_delimiter`, `csv_headers`, `sort_keys` (columns) | quoted cell not closed, row longer than the header |
-| [`JSON`](Class-JSON) | any `Variant` | `indent`, `sort_keys` (arguments of `stringify()`) | Godot's JSON parser |
-
-### XML
+### Read an XML document
 
 Every element is a `Dictionary` with the keys `"name"` (tag), `"attributes"` (`Dictionary` of `String`s), `"children"` (elements and text in document order, so mixed content such as `<p>Hello <b>big</b> world</p>` stays in order) and `"text"` (the direct text joined). Indentation between elements is dropped, CDATA becomes text, comments and the declaration are skipped. `XML.parse_string(XML.stringify(data)) == data` for every result of `parse_string()`.
 
@@ -190,7 +170,7 @@ if (xml->parse("<window width=\"1280\">\n  <title>Game</title>\n</window>") == O
 }
 ```
 
-### INI
+### Read an INI file
 
 Values are read and written in Godot's `Variant` syntax, like `ConfigFile` (`name="Ann"`, `pos=Vector2(1, 2)`). With `SerializerOptions.ini_plain_values` they are plain text other tools can read (`device=Speakers (USB)`, `mute=false`). Reading understands both; text that is neither a number, a boolean, `null` nor Godot syntax stays a `String`. A section that appears twice is merged.
 
@@ -232,7 +212,7 @@ plain->set_ini_plain_values(true);
 String text = INI::stringify(data, plain);
 ```
 
-### CSV
+### Read CSV rows
 
 With `SerializerOptions.csv_headers` (the default), the first row names the columns and every other row becomes a `Dictionary`; without it, every row is a `PackedStringArray`. Cells always stay `String`s (`007` stays `"007"`). Quoted cells may contain the delimiter, `""` and line breaks. `CSV.parse()` and `CSV.parse_string()` take the options as well, because the delimiter and the header mode matter for reading.
 
@@ -270,7 +250,7 @@ Dictionary bob = rows[1];
 UtilityFunctions::print(bob["level"]); // Prints 7
 ```
 
-### Resources with the format classes
+### Save a resource with a format class
 
 `JSON.serialize()`, `XML.serialize()`, `INI.serialize()` and `CSV.serialize()` return exactly the text of `ResourceTextSerializer.serialize(resource, FORMAT_...)`, and `deserialize()` reads it back. They are shortcuts for code that works with one format; use `ResourceTextSerializer` when the format is a variable. `stringify()` writes plain data, `serialize()` writes a resource with its type marker.
 
@@ -299,22 +279,9 @@ String json = JSON::serialize(settings);
 Ref<Resource> table = CSV::deserialize(csv_text, "ItemTable"); // CSV needs the type hint.
 ```
 
-## Options
+## Set options for every format
 
 Options are a [`SerializerOptions`](Class-SerializerOptions) resource: typed properties instead of a `Dictionary`, so a typo is an error, the Inspector shows them, and a set of options can be saved as a preset `.tres` (one preset can configure every format a project writes). `SerializerOptions.new()` has the class defaults. Passing `null` (the default) uses the project settings `filesystem/resources/text_formats/`, which `ResourceSaver` and `ResourceLoader` use as well. Options that a format does not use are ignored.
-
-| Property | Default | Formats | Project setting | Meaning |
-|---|---|---|---|---|
-| `indent` | `"  "` | JSON, XML, YAML | `indent` | indentation of one level; `""` writes one line |
-| `enums_as_names` | `true` | all | `enums_as_names` | enums as names or numbers |
-| `defaults` | `null` | JSON, INI, XML, TOML, YAML | - | root values equal to this resource are not written |
-| `include_type_marker` | `true` | JSON, INI, XML, TOML, YAML | - | write the class of the root (`"$type"`, XML `type`); `false` needs a `type_hint` when reading |
-| `sort_keys` | `false` | JSON, INI, XML, TOML, YAML | `sort_keys` | keys in alphabetical order (small diffs); CSV columns keep the property order |
-| `full_precision_floats` | `false` | all | `full_precision_floats` | exact value of 32-bit floats (`0.10000000149011612`) instead of the shortest decimal (`0.1`) |
-| `csv_delimiter` | `","` | CSV | `csv_delimiter` | one character; also used when reading |
-| `csv_headers` | `true` | CSV | `csv_headers` | header row with property names; `false` writes all stored columns in property order and reads by position |
-| `ini_plain_values` | `false` | INI | `ini_plain_values` | values without type syntax |
-| `xml_declaration` | `true` | XML | `xml_declaration` | start with `<?xml version="1.0" encoding="UTF-8"?>` |
 
 `include_type_marker` and `defaults` have no project setting: a project-wide `include_type_marker = false` would make saved resource files unrecognizable for `ResourceLoader`. With `include_type_marker = false`, nested resources of another class than declared still keep their type; the text needs a `type_hint` to be read back. Use the same `csv_delimiter` and `csv_headers` for writing and reading.
 
@@ -355,7 +322,7 @@ Ref<Resource> list = ResourceTextSerializer::get_singleton()->deserialize(csv_te
 
 A project-wide default is set with the project settings, for example `filesystem/resources/text_formats/indent` (renamed from `json_indent`; it applies to JSON and XML).
 
-## Tables as CSV
+## Store a table as CSV
 
 CSV fits a resource with one typed array of flat records (each record: only simple values). A CSV file has no type marker: load it with a type hint.
 
@@ -382,118 +349,7 @@ if (ResourceTextSerializer::get_singleton()->can_serialize(list, ResourceTextSer
 Ref<Resource> loaded = ResourceLoader::get_singleton()->load("user://buses.csv", "BusList");
 ```
 
-## XML example
-
-Resources used below (GDScript):
-
-```gdscript
-class_name Item
-extends Resource
-enum Rarity { COMMON, RARE, EPIC = 5 }
-@export var name: String = ""
-@export var count: int = 1
-@export var weight: float = 1.0
-@export var rarity: Rarity = Rarity.COMMON
-@export var offset: Vector2 = Vector2.ZERO
-@export var code: String = ""
-```
-```gdscript
-class_name Inventory
-extends Resource
-@export var owner_name: String = ""
-@export var gold: int = 0
-@export var tint: Color = Color.WHITE
-@export var main_hand: Item
-@export var items: Array[Item] = []
-@export var scores: Dictionary[String, int] = {}
-@export var notes: Dictionary = {}
-@export var anything: Variant
-```
-
-```gdscript
-var sword := Item.new()
-sword.name = "Sword"
-sword.weight = 0.5
-sword.rarity = Item.Rarity.EPIC
-sword.offset = Vector2(0.5, -2.0)
-sword.code = "007"
-var potion := Item.new()
-potion.name = "Potion"
-potion.count = 3
-potion.weight = 0.5
-var inv := Inventory.new()
-inv.owner_name = "Ada"
-inv.gold = 250
-inv.tint = Color.RED
-inv.main_hand = sword
-inv.items = [potion]
-inv.scores = { "ann": 10, "my key": 20 }
-inv.notes = { "lives": 3, "ratio": 1.0 }
-inv.anything = [1, "3", null]
-ResourceSaver.save(inv, "user://inventory.xml")
-var loaded := ResourceLoader.load("user://inventory.xml") as Inventory
-print(loaded.main_hand.name) # Prints Sword
-```
-
-The file `user://inventory.xml`:
-
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<resource type="Inventory" format_version="1">
-  <owner_name>Ada</owner_name>
-  <gold>250</gold>
-  <tint>#ff0000ff</tint>
-  <main_hand>
-    <name>Sword</name>
-    <count>1</count>
-    <weight>0.5</weight>
-    <rarity>Epic</rarity>
-    <offset kind="array">0.5, -2.0</offset>
-    <code kind="string">007</code>
-  </main_hand>
-  <items kind="array">
-    <item>
-      <name>Potion</name>
-      <count>3</count>
-      <weight>0.5</weight>
-      <rarity>Common</rarity>
-      <offset kind="array">0.0, 0.0</offset>
-      <code/>
-    </item>
-  </items>
-  <scores>
-    <ann>10</ann>
-    <entry key="my key">20</entry>
-  </scores>
-  <notes>
-    <lives>3</lives>
-    <ratio>1.0</ratio>
-  </notes>
-  <anything kind="array">
-    <item>1</item>
-    <item kind="string">3</item>
-    <item kind="null"/>
-  </anything>
-</resource>
-```
-
-With a type hint, `ResourceLoader.load(path, "Inventory")` reads any root element as that type.
-
-| Value | XML |
-|---|---|
-| `String` | `<name>Sword</name>`; text that reads as a number or boolean gets `kind="string"`; an empty string is `<code/>`; whitespace only is CDATA |
-| `int`, `float`, `bool` | `<gold>250</gold>`, `<ratio>1.0</ratio>` (a float always has a `.`), `<flag>true</flag>` |
-| enum | the name as the Inspector shows it (`SerializerOptions.enums_as_names = false` writes `5`) |
-| `Color` | `<tint>#ff0000ff</tint>` (an array of floats if the hex form is not exact) |
-| vectors, rects, matrices, packed number arrays | `<offset kind="array">0.5, -2.0</offset>` |
-| other arrays | `<items kind="array">` with one `<item>` per element |
-| nested resource, `Dictionary` | one child element per key; a key that is not an XML name: `<entry key="my key">`; empty: `kind="dictionary"` |
-| `null` | `<icon kind="null"/>` |
-| resource in its own file | its path: `<icon>res://icons/sword.tres</icon>` |
-
-A nested resource has a `type` attribute only if its class differs from the declared type of the property. Text is escaped; comments and CDATA may be added by hand. Unlike JSON, XML keeps `int`, `float`, `bool` and `String` apart in `Variant` properties.
-
-## One call per format
+## Compare the output of the formats
 
 The same `Item` (`sword`) with each format (default options):
 
@@ -586,7 +442,7 @@ var list = ResourceTextSerializer.Deserialize(csvText, ResourceTextSerializer.Fo
 Ref<Resource> list = ResourceTextSerializer::get_singleton()->deserialize(csv_text, ResourceTextSerializer::FORMAT_CSV, "ItemTable"); // CSV needs the type hint.
 ```
 
-## Adding a format (C++ modules)
+## Add a format in a C++ module
 
 A module registers the implementation of a `ResourceTextSerializer.Format` value with two functions (the TOML and YAML modules do this for `FORMAT_TOML` and `FORMAT_YAML`; the example below is the shape of the YAML module). `register_format()` is C++ only (engine modules, not GDExtension). The formats are a fixed enum; custom formats for scripts and GDExtension (`ResourceTextFormat` with `register_custom_format()`) are planned.
 
@@ -624,10 +480,7 @@ The registry is a fixed table indexed by the `Format` value and is thread-safe. 
 
 ## Platforms
 
-| Platform | Works | Notes |
-|---|---|---|
-| Windows, Linux, macOS, Android, iOS | ✔ | |
-| Web | ✔ | Files only in `user://` (IndexedDB) and the PCK. |
+All platforms. On the Web, files can be written only to `user://` (IndexedDB); `res://` files come from the PCK.
 
 ## Limitations
 
@@ -637,5 +490,4 @@ The registry is a fixed table indexed by the `Format` value and is thread-safe. 
 - XML namespaces, DTDs and schemas are ignored; `XML.parse()` keeps prefixed names such as `svg:rect` as they are.
 - `CSV` cells are always `String`s; `INI` and `CSV` keep no comments when written again.
 
-Classes: [ResourceTextSerializer](Class-ResourceTextSerializer), [SerializerOptions](Class-SerializerOptions), [JSON](Class-JSON), [XML](Class-XML), [INI](Class-INI), [CSV](Class-CSV), [XMLWriter](Class-XMLWriter), [TOML](Class-TOML), [YAML](Class-YAML).
-Issue: #5 (also #68, #73, #93)
+Issues: #5, #68, #73, #93

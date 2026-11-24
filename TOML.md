@@ -2,20 +2,21 @@
 
 The module `modules/toml` adds [TOML 1.0](https://toml.io/en/v1.0.0), a configuration format that is easy for people to read and edit. Any `Resource` can be saved and loaded as a `.toml` file, and the class `TOML` reads and writes any TOML document as a `Dictionary`. The property mapping is the same as for JSON ([Text-Serialization](Text-Serialization)); options are a [`SerializerOptions`](Class-SerializerOptions) resource. The module also implements `ResourceTextSerializer.FORMAT_TOML`.
 
+Full API: [TOML](Class-TOML), [ResourceTextSerializer](Class-ResourceTextSerializer), [SerializerOptions](Class-SerializerOptions)
+
 <!-- toc -->
 **Contents**
 
-1\. [Quick start](#quick-start)<br>
+1\. [Save a resource as TOML](#save-a-resource-as-toml)<br>
 2\. [The file that is written](#the-file-that-is-written)<br>
-3\. [Reading any TOML document](#reading-any-toml-document)<br>
-4\. [Writing a Dictionary as TOML](#writing-a-dictionary-as-toml)<br>
-5\. [Options](#options)<br>
-6\. [Reference](#reference)<br>
-7\. [Platforms](#platforms)<br>
-8\. [Limitations](#limitations)
+3\. [Read any TOML document](#read-any-toml-document)<br>
+4\. [Write a Dictionary as TOML](#write-a-dictionary-as-toml)<br>
+5\. [Change the output](#change-the-output)<br>
+6\. [Platforms](#platforms)<br>
+7\. [Limitations](#limitations)
 <!-- /toc -->
 
-## Quick start
+## Save a resource as TOML
 
 **GDScript**
 ```gdscript
@@ -104,7 +105,7 @@ muted = true
 
 Layout rules: keys keep the property order, plain keys before sub-tables; `null` is written as `""` (loading sets an object property to `null` and keeps the default of a number or `bool`); multi-line strings use `"""…"""`; floats use the shortest exact form, `inf`, `-inf` and `nan` as such.
 
-## Reading any TOML document
+## Read any TOML document
 
 `parse()` reports errors with line and column; `parse_string()` returns an empty `Dictionary` and prints the error. Dates and times are `String`s.
 
@@ -145,7 +146,7 @@ if (toml->parse(FileAccess::get_file_as_string("res://mod/mod.toml")) == OK) {
 }
 ```
 
-## Writing a Dictionary as TOML
+## Write a Dictionary as TOML
 
 `stringify()` writes `bool`, `int`, `float`, `String`, `StringName`, `NodePath`, `Array`, packed arrays and `Dictionary`. Other types (`Vector2`, objects) give an error and an empty string; use `serialize()` for resources.
 
@@ -215,7 +216,7 @@ name = "Bob"
 level = 3
 ```
 
-## Options
+## Change the output
 
 `TOML.serialize(resource, options)` takes a [`SerializerOptions`](Class-SerializerOptions); `null` (the default) uses the project settings `filesystem/resources/text_formats/`. TOML uses `enums_as_names`, `defaults`, `include_type_marker`, `sort_keys` and `full_precision_floats`; it ignores `indent` and the CSV, INI and XML options. Reading has no options yet; `TOML.deserialize()` accepts them for symmetry with `ResourceTextSerializer.deserialize()`. The same call through the central class: `ResourceTextSerializer.serialize(resource, ResourceTextSerializer.FORMAT_TOML, options)`.
 
@@ -260,23 +261,11 @@ String bare = TOML::serialize(settings, options);
 Ref<GameSettings> copy = TOML::deserialize(bare, "GameSettings");
 ```
 
-## Reference
-
-| Method | Purpose |
-|---|---|
-| `TOML.serialize(resource, options = null)` / `TOML.deserialize(text, type_hint = "", options = null)` | Resource <-> TOML string. `options` is a [`SerializerOptions`](Class-SerializerOptions); `null` uses the project settings. |
-| `parse(text)` / `get_data()` | Read a document; `get_error_line()`, `get_error_column()`, `get_error_message()`. |
-| `TOML.parse_string(text)` / `TOML.stringify(data)` | Static data <-> text. |
-
-Build without the module with `module_toml_enabled=no`: the class `TOML` and the `.toml` loader and saver are missing, everything else works.
-
 ## Platforms
 
-| Platform | Works | Notes |
-|---|---|---|
-| Windows, Linux, macOS | ✔ | |
-| Android, iOS | ✔ | Save to `user://`. |
-| Web | ✔ | No threads used. `user://` is stored in IndexedDB; `res://` files come from the PCK. |
+All platforms; no threads are used. On the Web, files can be written only to `user://` (IndexedDB); `res://` files come from the PCK.
+
+Build without the module with `module_toml_enabled=no`: the class `TOML` and the `.toml` loader and saver are missing, everything else works.
 
 ## Limitations
 
@@ -285,5 +274,6 @@ Build without the module with `module_toml_enabled=no`: the class `TOML` and the
 - For YAML see the YAML module: [YAML](YAML).
 - In `res://`, a plain `.toml` file without `"$type"` may need `*.toml` in the export filter "Filters to export non-resource files" to end up in the PCK.
 
-Classes: [TOML](Class-TOML), [ResourceTextSerializer](Class-ResourceTextSerializer), [SerializerOptions](Class-SerializerOptions).
-Issue: #36 (also #93)
+Overview of all formats: [Text Serialization](Text-Serialization).
+
+Issues: #36, #93

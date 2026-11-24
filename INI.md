@@ -2,19 +2,21 @@
 
 INI is the format for flat settings that people edit: `[section]` headers and `key=value` lines, with `;` or `#` comments. It is what `ConfigFile` reads, but `INI` also works for any `Resource` and can write values in a plain form for other programs. It is built into the engine; the enum value is `ResourceTextSerializer.FORMAT_INI`, options are a [`SerializerOptions`](Class-SerializerOptions) resource.
 
+Full API: [INI](Class-INI), [ResourceTextSerializer](Class-ResourceTextSerializer), [SerializerOptions](Class-SerializerOptions)
+
 <!-- toc -->
 **Contents**
 
-1\. [Quick start](#quick-start)<br>
-2\. [Plain data: parse and stringify](#plain-data-parse-and-stringify)<br>
-3\. [Resources: serialize and deserialize](#resources-serialize-and-deserialize)<br>
+1\. [Save a resource as INI](#save-a-resource-as-ini)<br>
+2\. [Read and write plain data](#read-and-write-plain-data)<br>
+3\. [How a resource is written](#how-a-resource-is-written)<br>
 4\. [The file that is written](#the-file-that-is-written)<br>
-5\. [Options](#options)<br>
+5\. [Change the output](#change-the-output)<br>
 6\. [Platforms](#platforms)<br>
 7\. [Limitations](#limitations)
 <!-- /toc -->
 
-## Quick start
+## Save a resource as INI
 
 **GDScript**
 ```gdscript
@@ -43,7 +45,7 @@ String text = INI::serialize(item);
 Ref<Item> copy = INI::deserialize(text);
 ```
 
-## Plain data: parse and stringify
+## Read and write plain data
 
 The data is a `Dictionary` of sections; each section is a `Dictionary` of keys. Keys before the first header are in the section `""`. Step by step: (1) `parse()` returns `OK` or a parse error with its line, (2) `get_data()` gives the sections, (3) `INI.stringify(data, options)` writes them again.
 
@@ -89,7 +91,7 @@ String text = INI::stringify(data, plain);
 
 Values are read in Godot's `Variant` syntax (`size=Vector2i(1280, 720)`) or as plain text; text that is neither a number, a boolean, `null` nor Godot syntax stays a `String`. A section that appears twice is merged. Errors: a header without `]` and a line without `=`.
 
-## Resources: serialize and deserialize
+## How a resource is written
 
 `INI.serialize(resource, options)` writes one section per resource (`[root]`, `[root/main]`, `[root/entries/0]`); `INI.deserialize(text, type_hint, options)` reads it back. Both give exactly what `ResourceSaver`/`ResourceLoader` use for `.ini` files; `ResourceTextSerializer` with `FORMAT_INI` is the same call.
 
@@ -111,13 +113,11 @@ code="007"
 
 A hand-written file may contain only the keys that differ, under `[root]`. Without `$type`, load with a hint: `ResourceLoader.load(path, "Item")`.
 
-## Options
+## Change the output
 
-| Option | Effect on INI |
-|---|---|
-| `ini_plain_values` | `true` writes values without type syntax so other tools can read them; reading understands both |
-| `sort_keys` | sections and keys in alphabetical order |
-| `enums_as_names`, `include_type_marker`, `defaults`, `full_precision_floats` | as for every format |
+- `ini_plain_values`: `true` writes values without type syntax so other tools can read them; reading understands both
+- `sort_keys`: sections and keys in alphabetical order
+- `enums_as_names`, `include_type_marker`, `defaults`, `full_precision_floats`: as for every format
 
 **GDScript**
 ```gdscript
@@ -141,10 +141,7 @@ String text = INI::serialize(item, options);
 
 ## Platforms
 
-| Platform | Works | Notes |
-|---|---|---|
-| Windows, Linux, macOS, Android, iOS | ✔ | |
-| Web | ✔ | Files only in `user://` (IndexedDB) and the PCK. |
+All platforms. On the Web, files can be written only to `user://` (IndexedDB); `res://` files come from the PCK.
 
 ## Limitations
 
@@ -152,5 +149,6 @@ String text = INI::serialize(item, options);
 - Comments are skipped when reading and lost when written again.
 - With plain values the type of a value is guessed when reading; a text that looks like a number needs quotes to stay a `String`.
 
-Overview of all formats: [Text Serialization](Text-Serialization). Classes: [INI](Class-INI), [ResourceTextSerializer](Class-ResourceTextSerializer), [SerializerOptions](Class-SerializerOptions).
-Issue: #5 (also #73)
+Overview of all formats: [Text Serialization](Text-Serialization).
+
+Issues: #5, #73

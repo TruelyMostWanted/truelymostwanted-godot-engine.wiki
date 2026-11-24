@@ -2,21 +2,22 @@
 
 The module `modules/yaml` adds [YAML 1.2](https://yaml.org/spec/1.2.2/), a configuration and data format that is easy for people to read and edit and common in tools outside Godot. Any `Resource` can be saved and loaded as a `.yaml` or `.yml` file, and the class `YAML` reads and writes any YAML document as `Dictionary`, `Array` and plain values. The property mapping is the same as for JSON and TOML ([Text-Serialization](Text-Serialization)); options are a [`SerializerOptions`](Class-SerializerOptions) resource. The module also implements `ResourceTextSerializer.FORMAT_YAML`.
 
+Full API: [YAML](Class-YAML), [ResourceTextSerializer](Class-ResourceTextSerializer), [SerializerOptions](Class-SerializerOptions)
+
 <!-- toc -->
 **Contents**
 
-1\. [Quick start](#quick-start)<br>
+1\. [Save a resource as YAML](#save-a-resource-as-yaml)<br>
 2\. [The file that is written](#the-file-that-is-written)<br>
-3\. [Reading any YAML document](#reading-any-yaml-document)<br>
-4\. [Writing data as YAML](#writing-data-as-yaml)<br>
-5\. [Options](#options)<br>
-6\. [Supported YAML](#supported-yaml)<br>
-7\. [Reference](#reference)<br>
-8\. [Platforms](#platforms)<br>
-9\. [Limitations](#limitations)
+3\. [Read any YAML document](#read-any-yaml-document)<br>
+4\. [Write data as YAML](#write-data-as-yaml)<br>
+5\. [Change the output](#change-the-output)<br>
+6\. [Which YAML is supported](#which-yaml-is-supported)<br>
+7\. [Platforms](#platforms)<br>
+8\. [Limitations](#limitations)
 <!-- /toc -->
 
-## Quick start
+## Save a resource as YAML
 
 **GDScript**
 ```gdscript
@@ -98,7 +99,7 @@ audio:
   muted: true
 ```
 
-## Reading any YAML document
+## Read any YAML document
 
 `parse()` reports errors with line and column; `parse_string()` returns `null` and prints the error. The result can be any value: a mapping is a `Dictionary`, a sequence an `Array`.
 
@@ -149,7 +150,7 @@ Typical errors:
 | `a: &x 1` | 1 | Anchors ('&') are not supported. |
 | `a: 1`<br>`---`<br>`b: 2` | 2 | More than one document is not supported (found a second '---'). |
 
-## Writing data as YAML
+## Write data as YAML
 
 `stringify()` writes any `Variant`: `Dictionary`, `Array` and packed arrays become mappings and sequences, `bool`, `int`, `float`, strings and `null` become scalars. Godot types without YAML syntax (`Vector2`, `Color`) are written as strings, like `JSON.stringify()`; use `serialize()` for resources. Objects and containers that contain themselves give an error and an empty string.
 
@@ -221,7 +222,7 @@ players:
 
 With `options.indent = ""` the same data is one line in flow style: `{title: Space Trader, window: {width: 1920, height: 1080, fullscreen: true}, players: [{name: Ann, level: 12}, {name: Bob, level: 3}]}`.
 
-## Options
+## Change the output
 
 `YAML.serialize(resource, options)` and `YAML.stringify(data, options)` take a [`SerializerOptions`](Class-SerializerOptions); `null` (the default) uses the project settings `filesystem/resources/text_formats/`. YAML uses `indent` (number of spaces per level; a tab counts as four spaces; `""` writes flow style on one line) and `sort_keys`; `serialize()` also uses `enums_as_names`, `defaults`, `include_type_marker` and `full_precision_floats`. Reading has no options yet; `YAML.deserialize()` accepts them for symmetry with `ResourceTextSerializer.deserialize()`. The same call through the central class: `ResourceTextSerializer.serialize(resource, ResourceTextSerializer.FORMAT_YAML, options)`.
 
@@ -266,7 +267,7 @@ String bare = YAML::serialize(settings, options);
 Ref<GameSettings> copy = YAML::deserialize(bare, "GameSettings");
 ```
 
-## Supported YAML
+## Which YAML is supported
 
 The module has its own reader for the part of YAML 1.2 that maps to `Variant`; no third-party library.
 
@@ -285,25 +286,11 @@ The module has its own reader for the part of YAML 1.2 that maps to `Variant`; n
 | Several documents in one file | ✘ error at the second `---` |
 | Tabs in indentation, nesting deeper than 256 levels, integers outside 64 bits | ✘ error |
 
-## Reference
-
-| Method | Purpose |
-|---|---|
-| `YAML.serialize(resource, options = null)` / `YAML.deserialize(text, type_hint = "", options = null)` | Resource <-> YAML string. The same as `ResourceTextSerializer` with `FORMAT_YAML`. |
-| `parse(text)` / `get_data()` | Read a document; `get_error_line()`, `get_error_column()`, `get_error_message()`. |
-| `YAML.parse_string(text)` / `YAML.stringify(data, options = null)` | Static data <-> text. |
-
-Build without the module with `module_yaml_enabled=no`: the class `YAML` and the `.yaml`/`.yml` loader and saver are missing, `ResourceTextSerializer.is_format_available(FORMAT_YAML)` is `false`, everything else works.
-
-Class: [YAML](Class-YAML). Overview of all formats: [Text-Serialization](Text-Serialization).
-
 ## Platforms
 
-| Platform | Works | Notes |
-|---|---|---|
-| Windows, Linux, macOS | ✔ | |
-| Android, iOS | ✔ | Save to `user://`. |
-| Web | ✔ | No threads used. Nesting is limited to 256 levels for the small stack. `user://` is stored in IndexedDB; `res://` files come from the PCK. |
+All platforms; no threads are used. On the Web, files can be written only to `user://` (IndexedDB); `res://` files come from the PCK. Nesting is limited to 256 levels for the small stack.
+
+Build without the module with `module_yaml_enabled=no`: the class `YAML` and the `.yaml`/`.yml` loader and saver are missing, `ResourceTextSerializer.is_format_available(FORMAT_YAML)` is `false`, everything else works.
 
 ## Limitations
 
@@ -312,5 +299,6 @@ Class: [YAML](Class-YAML). Overview of all formats: [Text-Serialization](Text-Se
 - Not supported (see the table above): anchors, aliases, merge keys, custom tags, several documents.
 - In `res://`, a plain `.yaml` file without `$type` may need `*.yaml` in the export filter "Filters to export non-resource files" to end up in the PCK.
 
-Classes: [YAML](Class-YAML), [ResourceTextSerializer](Class-ResourceTextSerializer), [SerializerOptions](Class-SerializerOptions).
+Overview of all formats: [Text Serialization](Text-Serialization).
+
 Issue: #155

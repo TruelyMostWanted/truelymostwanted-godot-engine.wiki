@@ -2,19 +2,21 @@
 
 CSV is the format for tables: item lists, levels, balance data that a designer edits in a spreadsheet. It fits a resource that has **one typed array of flat records**; one record is one row. It is built into the engine; the enum value is `ResourceTextSerializer.FORMAT_CSV`, options are a [`SerializerOptions`](Class-SerializerOptions) resource.
 
+Full API: [CSV](Class-CSV), [ResourceTextSerializer](Class-ResourceTextSerializer), [SerializerOptions](Class-SerializerOptions)
+
 <!-- toc -->
 **Contents**
 
-1\. [Quick start](#quick-start)<br>
-2\. [Plain data: parse and stringify](#plain-data-parse-and-stringify)<br>
-3\. [Resources: serialize and deserialize](#resources-serialize-and-deserialize)<br>
+1\. [Save a resource as CSV](#save-a-resource-as-csv)<br>
+2\. [Read and write plain data](#read-and-write-plain-data)<br>
+3\. [How a resource is written](#how-a-resource-is-written)<br>
 4\. [The file that is written](#the-file-that-is-written)<br>
-5\. [Options](#options)<br>
+5\. [Change the output](#change-the-output)<br>
 6\. [Platforms](#platforms)<br>
 7\. [Limitations](#limitations)
 <!-- /toc -->
 
-## Quick start
+## Save a resource as CSV
 
 The table resource is `class_name ItemTable extends Resource` with `@export var entries: Array[Item]`. Step by step: (1) check with `can_serialize()`, (2) save, (3) load **with the class name as type hint**, because a CSV file has no type marker.
 
@@ -49,7 +51,7 @@ String text = CSV::serialize(table);
 Ref<ItemTable> copy = CSV::deserialize(text, "ItemTable");
 ```
 
-## Plain data: parse and stringify
+## Read and write plain data
 
 With `csv_headers` (the default) the first row names the columns and every other row becomes a `Dictionary`; without headers every row is a `PackedStringArray`. Cells always stay `String`s (`007` stays `"007"`); convert with `int()` or `float()`. Quoted cells may contain the delimiter, `""` and line breaks. `parse()` and `parse_string()` take the options because delimiter and header mode matter for reading.
 
@@ -86,7 +88,7 @@ Array rows = CSV::parse_string("name;level\nAnn;3\nBob;7\n", options);
 Dictionary bob = rows[1];
 ```
 
-## Resources: serialize and deserialize
+## How a resource is written
 
 `CSV.serialize(table)` writes the one typed array of the resource, one row per element, one column per stored property. `CSV.deserialize(text, type_hint, options)` fills the array again; the hint is always needed. Use the same `csv_delimiter` and `csv_headers` for writing and reading.
 
@@ -102,14 +104,12 @@ Potion,3,0.5,Common,"0.0, 0.0",
 
 Enums are written by name, vectors as text in one quoted cell, an empty `String` as an empty cell.
 
-## Options
+## Change the output
 
-| Option | Effect on CSV |
-|---|---|
-| `csv_delimiter` | one character, `","` by default; also used when reading (`";"` for spreadsheets in many locales) |
-| `csv_headers` | `true` writes a header row with property names; `false` writes all stored columns in property order and reads by position |
-| `sort_keys` | columns of `stringify()` in alphabetical order (resources keep the property order) |
-| `enums_as_names` | `Epic` or `5` |
+- `csv_delimiter`: one character, `","` by default; also used when reading (`";"` for spreadsheets in many locales)
+- `csv_headers`: `true` writes a header row with property names; `false` writes all stored columns in property order and reads by position
+- `sort_keys`: columns of `stringify()` in alphabetical order (resources keep the property order)
+- `enums_as_names`: `Epic` or `5`
 
 **GDScript**
 ```gdscript
@@ -137,15 +137,13 @@ Ref<ItemTable> copy = CSV::deserialize(text, "ItemTable", options);
 
 ## Platforms
 
-| Platform | Works | Notes |
-|---|---|---|
-| Windows, Linux, macOS, Android, iOS | ✔ | |
-| Web | ✔ | Files only in `user://` (IndexedDB) and the PCK. |
+All platforms. On the Web, files can be written only to `user://` (IndexedDB); `res://` files come from the PCK.
 
 ## Limitations
 
 - Only one typed array of flat records (simple values per record); `can_serialize()` tells if a resource fits.
 - No type marker (load with a type hint) and no comments; cells are always `String`s when read as plain data.
 
-Overview of all formats: [Text Serialization](Text-Serialization). Classes: [CSV](Class-CSV), [ResourceTextSerializer](Class-ResourceTextSerializer), [SerializerOptions](Class-SerializerOptions).
-Issue: #5 (also #73)
+Overview of all formats: [Text Serialization](Text-Serialization).
+
+Issues: #5, #73

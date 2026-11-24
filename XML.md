@@ -2,19 +2,21 @@
 
 XML is the format for documents with nested structure, attributes and mixed text: tool configuration, markup, data exchanged with other systems. It keeps `int`, `float`, `bool` and `String` apart and allows comments written by hand. It is built into the engine (class `XML`, writer `XMLWriter`); the enum value is `ResourceTextSerializer.FORMAT_XML`, options are a [`SerializerOptions`](Class-SerializerOptions) resource.
 
+Full API: [XML](Class-XML), [XMLWriter](Class-XMLWriter), [ResourceTextSerializer](Class-ResourceTextSerializer), [SerializerOptions](Class-SerializerOptions)
+
 <!-- toc -->
 **Contents**
 
-1\. [Quick start](#quick-start)<br>
-2\. [Plain data: parse and stringify](#plain-data-parse-and-stringify)<br>
-3\. [Resources: serialize and deserialize](#resources-serialize-and-deserialize)<br>
+1\. [Save a resource as XML](#save-a-resource-as-xml)<br>
+2\. [Read and write plain data](#read-and-write-plain-data)<br>
+3\. [How a resource is written](#how-a-resource-is-written)<br>
 4\. [The file that is written](#the-file-that-is-written)<br>
-5\. [Options](#options)<br>
+5\. [Change the output](#change-the-output)<br>
 6\. [Platforms](#platforms)<br>
 7\. [Limitations](#limitations)
 <!-- /toc -->
 
-## Quick start
+## Save a resource as XML
 
 **GDScript**
 ```gdscript
@@ -43,7 +45,7 @@ String text = XML::serialize(inventory);
 Ref<Inventory> copy = XML::deserialize(text);
 ```
 
-## Plain data: parse and stringify
+## Read and write plain data
 
 Any XML text is read as a tree of `Dictionary`s. Every element has `"name"` (tag), `"attributes"` (`Dictionary` of `String`s), `"children"` (elements and text in document order, so `<p>Hello <b>big</b> world</p>` stays in order) and `"text"` (the direct text joined). Indentation between elements is dropped, CDATA becomes text, comments and the declaration are skipped. `XML.stringify()` writes such a tree again; `XML.parse_string(XML.stringify(data)) == data`.
 
@@ -98,7 +100,7 @@ if (xml->parse("<window width=\"1280\">\n  <title>Game</title>\n</window>") == O
 
 Errors (with line): end tag does not match, element not closed, no or a second root element. For streaming output without building a tree, see [`XMLWriter`](Class-XMLWriter).
 
-## Resources: serialize and deserialize
+## How a resource is written
 
 `XML.serialize(resource, options)` writes `<resource type="Class" format_version="1">` with one child element per stored property; `XML.deserialize(text, type_hint, options)` reads it. Both give exactly what `ResourceSaver`/`ResourceLoader` use for `.xml` files. Other XML files are left to other loaders; with a type hint, any root element is read as that class.
 
@@ -158,14 +160,12 @@ For an `Inventory` with a nested `Item`, an `Array[Item]`, typed and untyped dic
 
 A nested resource has a `type` attribute only if its class differs from the declared type.
 
-## Options
+## Change the output
 
-| Option | Effect on XML |
-|---|---|
-| `indent` | `"  "` by default; `""` writes one line |
-| `xml_declaration` | `false` omits `<?xml version="1.0" encoding="UTF-8"?>` |
-| `sort_keys` | attributes in alphabetical order |
-| `enums_as_names`, `include_type_marker`, `defaults`, `full_precision_floats` | as for every format; without the marker, reading needs a `type_hint` |
+- `indent`: `"  "` by default; `""` writes one line
+- `xml_declaration`: `false` omits `<?xml version="1.0" encoding="UTF-8"?>`
+- `sort_keys`: attributes in alphabetical order
+- `enums_as_names`, `include_type_marker`, `defaults`, `full_precision_floats`: as for every format; without the marker, reading needs a `type_hint`
 
 **GDScript**
 ```gdscript
@@ -191,10 +191,7 @@ String text = XML::serialize(inventory, options);
 
 ## Platforms
 
-| Platform | Works | Notes |
-|---|---|---|
-| Windows, Linux, macOS, Android, iOS | ✔ | |
-| Web | ✔ | Files only in `user://` (IndexedDB) and the PCK. |
+All platforms. On the Web, files can be written only to `user://` (IndexedDB); `res://` files come from the PCK.
 
 ## Limitations
 
@@ -202,5 +199,6 @@ String text = XML::serialize(inventory, options);
 - Comments and the declaration are skipped when reading and lost when written again.
 - The whole document is held in memory as a tree.
 
-Overview of all formats: [Text Serialization](Text-Serialization). Classes: [XML](Class-XML), [XMLWriter](Class-XMLWriter), [ResourceTextSerializer](Class-ResourceTextSerializer), [SerializerOptions](Class-SerializerOptions).
-Issue: #68 (also #73)
+Overview of all formats: [Text Serialization](Text-Serialization).
+
+Issues: #68, #73

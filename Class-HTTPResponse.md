@@ -27,7 +27,7 @@ The typed result of a request sent by [HTTPRequest](Class-HTTPRequest).
 
 ## Description
 
-`HTTPResponse` holds the result of one request sent by an [HTTPRequest](Class-HTTPRequest) node: the [result](#result) of the transfer, the HTTP [status_code](#status_code), the response [headers](#headers) and the [body](#body). It is passed to [HTTPRequest.response_received](Class-HTTPRequest#response_received) after every completed request, including requests started with `HTTPRequest.request()` and `HTTPRequest.request_raw()`. All properties are read-only.
+`HTTPResponse` holds the result of one request sent by an [HTTPRequest](Class-HTTPRequest) node: the [result](#result) of the transfer, the HTTP [status_code](#status_code), the response [headers](#headers) and the [body](#body). It is passed to [HTTPRequest.response_received](Class-HTTPRequest#response_receivedresponse-httpresponse) after every completed request, including requests started with `HTTPRequest.request()` and `HTTPRequest.request_raw()`. All properties are read-only.
 
 In C# the class is `HttpResponse`.
 

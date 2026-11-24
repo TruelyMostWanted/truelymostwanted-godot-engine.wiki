@@ -37,7 +37,7 @@ A reusable description of one HTTP request, sent by [HTTPRequest](Class-HTTPRequ
 
 ## Description
 
-`HTTPRequestTarget` describes one HTTP request: the [url](#url), the HTTP [method](#method), the [query](#query) parameters, the [headers](#headers) and a typed body. It can be edited in the Inspector and saved as a `.tres` file, so one target can be reused by many nodes and calls. Send it with [HTTPRequest.request_target](Class-HTTPRequest#request_target); the answer arrives as an [HTTPResponse](Class-HTTPResponse) through [HTTPRequest.response_received](Class-HTTPRequest#response_received).
+`HTTPRequestTarget` describes one HTTP request: the [url](#url), the HTTP [method](#method), the [query](#query) parameters, the [headers](#headers) and a typed body. It can be edited in the Inspector and saved as a `.tres` file, so one target can be reused by many nodes and calls. Send it with [HTTPRequest.request_target](Class-HTTPRequest#request_target); the answer arrives as an [HTTPResponse](Class-HTTPResponse) through [HTTPRequest.response_received](Class-HTTPRequest#response_receivedresponse-httpresponse).
 
 Placeholders written as `{name}` in [url](#url), [headers](#headers), [query](#query), [body_text](#body_text) and [body_fields](#body_fields) are replaced with the values of the `variables` dictionary passed to `HTTPRequest.request_target()` or to the `build_*` methods. Unknown placeholders stay unchanged.
 

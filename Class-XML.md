@@ -97,7 +97,7 @@ UtilityFunctions::print(XML::stringify(element));
 
 ## Tutorials
 
-- [Guide: Text serialization, format classes](Text-Serialization#format-classes)
+- [Guide: Text serialization, format classes](Text-Serialization#read-plain-data-with-the-format-classes)
 - [XMLWriter](Class-XMLWriter) for writing large documents piece by piece
 
 ## Methods
@@ -176,7 +176,7 @@ Parses the XML document `text` and returns its root element. Returns an empty `D
 
 `String` **serialize**(resource: `Resource`, options: `SerializerOptions` = `null`) static
 
-Returns `resource` as XML text, with its stored properties, sub-resources and the type marker (attribute `type` of the root element `<resource>`). `null` options use the project settings `filesystem/resources/text_formats/*`. Returns an empty `String` and prints an error if the resource can't be written. The same as `ResourceTextSerializer.serialize(resource, ResourceTextSerializer.FORMAT_XML, options)`. The layout is shown in [Text serialization](Text-Serialization#xml-example).
+Returns `resource` as XML text, with its stored properties, sub-resources and the type marker (attribute `type` of the root element `<resource>`). `null` options use the project settings `filesystem/resources/text_formats/*`. Returns an empty `String` and prints an error if the resource can't be written. The same as `ResourceTextSerializer.serialize(resource, ResourceTextSerializer.FORMAT_XML, options)`. The layout is shown in [Text serialization](XML#the-file-that-is-written).
 
 **Note:** [stringify](#stringify) writes element dictionaries; use [serialize](#serialize) for resources.
 

@@ -93,7 +93,7 @@ UtilityFunctions::print(INI::stringify(data));
 
 ## Tutorials
 
-- [Guide: Text serialization, format classes](Text-Serialization#format-classes)
+- [Guide: Text serialization, format classes](Text-Serialization#read-plain-data-with-the-format-classes)
 
 ## Methods
 
