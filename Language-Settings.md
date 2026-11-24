@@ -1,126 +1,44 @@
-# Language settings
+# Language Settings
 
-A language menu needs to know which languages the game has, switch to the player's choice and remember it for the next start, or follow the operating system until the player picks one. `LanguageSettingsServer` is a ready-made [settings server](Settings-Servers) for this: locale, pseudolocalization, layout direction and the auto-translate mode of the root window.
+The player's language, stored in `user://` and applied to `TranslationServer` before the first frame is drawn. `LanguageSettingsServer` is the [settings server](Settings-Servers) for it.
 
 <!-- toc -->
 **Contents**
 
-1\. [How it works](#how-it-works)<br>
-2\. [Build a language menu](#build-a-language-menu)<br>
-3\. [React when the language changes](#react-when-the-language-changes)<br>
-4\. [Test translations](#test-translations)<br>
-5\. [The stored file](#the-stored-file)<br>
-6\. [Platforms](#platforms)<br>
-7\. [Limitations](#limitations)
+1\. [The translations](#the-translations)<br>
+2\. [Project settings](#project-settings)<br>
+3\. [The settings resource](#the-settings-resource)<br>
+4\. [The file](#the-file)<br>
+5\. [Using the API](#using-the-api)<br>
+6\. [A language button](#a-language-button)<br>
+7\. [Further](#further)
 <!-- /toc -->
 
-## How it works
+## The translations
 
-`LanguageSettingsServer` (domain `language`) is an engine singleton. It applies the stored locale to `TranslationServer` after the project translations are loaded and before the autoloads and the main scene exist, so the first frame is already in the player's language. An empty locale (the default) follows the operating system. The order, strongest first: the command line argument `--language`, the project setting `internationalization/locale/test`, the stored locale, the operating system. The first two are used for the session only and never saved.
+Add your translations in **Project Settings > Localization > Translations** as usual. Their locales are the languages the player can choose from.
 
-Full API: [LanguageSettingsServer](Class-LanguageSettingsServer), [LanguageSettings](Class-LanguageSettings).
+![Project Settings, Localization > Translations with a German and a French translation](images/Language-Settings/ps-localization-translations.png)
 
-## Build a language menu
+The locale is taken in this order: `--language` on the command line, **Internationalization > Locale > Test**, the player's choice, the operating system. The first two are used for the session only and never saved.
 
-`get_available_locales()` lists the locales of the loaded translations. Offer "System" for the empty locale.
+## Project settings
 
-**GDScript**
-```gdscript
-@onready var locales := LanguageSettingsServer.get_available_locales()
+**Project Settings > Settings > General** sets the folder and the default format of all settings files (see [Settings Servers](Settings-Servers)). Under **Language**, **File Name** and **Override Format** give the language its own file name or format.
 
-func _ready() -> void:
-	$Language.add_item(tr("System"))
-	for locale in locales:
-		$Language.add_item(TranslationServer.get_locale_name(locale))
-	$Language.selected = locales.find(LanguageSettingsServer.get_locale()) + 1
+![Project Settings, Settings > Language](images/Language-Settings/ps-settings-language.png)
 
-func _on_language_item_selected(index: int) -> void:
-	LanguageSettingsServer.set_locale("" if index == 0 else locales[index - 1])
-```
+## The settings resource
 
-**C#**
-```csharp
-private string[] _locales;
+A `LanguageSettings` holds the locale, pseudolocalization, the layout direction and the auto-translate mode of the root window. An empty locale follows the operating system. The server keeps it at runtime and saves it to `user://`.
 
-public override void _Ready()
-{
-    var language = GetNode<OptionButton>("Language");
-    _locales = LanguageSettingsServer.GetAvailableLocales();
-    language.AddItem(Tr("System"));
-    foreach (string locale in _locales)
-    {
-        language.AddItem(TranslationServer.GetLocaleName(locale));
-    }
-    language.Selected = Array.IndexOf(_locales, LanguageSettingsServer.GetLocale()) + 1;
-    language.ItemSelected += i => LanguageSettingsServer.SetLocale(i == 0 ? "" : _locales[i - 1]);
-}
-```
+![Inspector of a LanguageSettings resource with the locale fr](images/Language-Settings/insp-language-settings.png)
 
-**C++ (GDExtension)**
-```cpp
-#include <godot_cpp/classes/language_settings_server.hpp>
+A locale whose translation is gone after an update falls back to the project locale; the stored value stays.
 
-void LanguageMenu::on_language_item_selected(int64_t p_index) {
-	PackedStringArray locales = LanguageSettingsServer::get_singleton()->get_available_locales();
-	LanguageSettingsServer::get_singleton()->set_locale(p_index == 0 ? String() : locales[p_index - 1]);
-}
-```
+## The file
 
-The change is applied at once and saved at the end of the frame. A stored locale without a translation is not an error: the project locale is used and the stored value stays.
-
-## React when the language changes
-
-`locale_changed(locale)` is emitted when a new locale reached `TranslationServer`, also at startup. Controls translate themselves; texts that your code built with `tr()` need to be built again.
-
-**GDScript**
-```gdscript
-func _ready() -> void:
-	LanguageSettingsServer.locale_changed.connect(func(_locale): _update_texts())
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    LanguageSettingsServer.Singleton.LocaleChanged += _ => UpdateTexts();
-}
-```
-
-**C++ (GDExtension)**
-```cpp
-LanguageSettingsServer::get_singleton()->connect("locale_changed",
-		callable_mp(this, &Hud::on_locale_changed));
-```
-
-An empty `locale` means the game follows the operating system again.
-
-## Test translations
-
-Pseudolocalization makes untranslated and too long texts visible. Switch it on from a debug menu; the layout direction can be forced the same way to test right-to-left languages.
-
-**GDScript**
-```gdscript
-LanguageSettingsServer.set_pseudolocalization_enabled(true)
-LanguageSettingsServer.set_layout_direction(Window.LAYOUT_DIRECTION_RTL)
-```
-
-**C#**
-```csharp
-LanguageSettingsServer.SetPseudolocalizationEnabled(true);
-LanguageSettingsServer.SetLayoutDirection(Window.LayoutDirection.Rtl);
-```
-
-**C++ (GDExtension)**
-```cpp
-LanguageSettingsServer::get_singleton()->set_pseudolocalization_enabled(true);
-LanguageSettingsServer::get_singleton()->set_layout_direction(Window::LAYOUT_DIRECTION_RTL);
-```
-
-To start the game in one language without storing it, pass `--language fr` on the command line.
-
-## The stored file
-
-`user://settings/language.ini` holds only the values the player changed:
+After the [API example](#using-the-api) below, `user://settings/language.ini` holds the player's choice:
 
 ```ini
 [root]
@@ -130,15 +48,245 @@ locale=fr
 metadata/settings_version=1
 ```
 
-Other file names and formats: **Project Settings > Settings > Paths > Language Settings Path** (see [Settings Servers](Settings-Servers#choose-where-and-in-which-format-settings-are-stored)).
+## Using the API
 
-## Platforms
+`set_locale()` reaches `TranslationServer` at once and is saved at the end of the frame; with `apply_mode = APPLY_MODE_MANUAL`, changes wait for `apply()`. In C#, `Apply()`, `Save()` and `Load()` of the base class go through `Singleton`. The C++ examples use `call()`, because godot-cpp only has classes for this engine's own types if you regenerate `extension_api.json` with it; they are not compiled for this page.
 
-All platforms. The empty locale follows the system language on Windows, macOS, Android and iOS, `LANG` on Linux and `navigator.language` on the Web. `--language` needs a command line, so it is not available on the Web.
+**GDScript**
+```gdscript
+extends Node
 
-## Limitations
+func _ready() -> void:
+	var language := LanguageSettingsServer
 
-- Does not load translations and has no number or date formats.
-- Texts that scripts stored after `tr()` are not updated by a locale change.
+	# The locales of the loaded translations, for a language menu.
+	print(language.get_available_locales())  # ["de", "en", "fr"]
+
+	# Set: applied to the TranslationServer at once (APPLY_MODE_IMMEDIATE, the default).
+	language.set_locale("fr")
+
+	# Get: the player's choice, and the locale in use. An empty locale follows the system.
+	print(language.get_locale())  # fr
+	print(TranslationServer.get_locale())  # fr
+
+	# In APPLY_MODE_MANUAL, changes wait for apply().
+	language.apply()
+	# Autosave writes the file at the end of the frame; save() writes it now.
+	language.save()
+	# load() reads the file into the pending values; apply() pushes them to the TranslationServer.
+	language.load()
+	language.apply()
+```
+**C#**
+```csharp
+using Godot;
+
+public partial class LanguageOptions : Node
+{
+    public override void _Ready()
+    {
+        // The locales of the loaded translations, for a language menu.
+        GD.Print(string.Join(", ", LanguageSettingsServer.GetAvailableLocales())); // de, en, fr
+
+        // Set: applied to the TranslationServer at once (APPLY_MODE_IMMEDIATE, the default).
+        LanguageSettingsServer.SetLocale("fr");
+
+        // Get: the player's choice, and the locale in use. An empty locale follows the system.
+        GD.Print(LanguageSettingsServer.GetLocale()); // fr
+        GD.Print(TranslationServer.GetLocale()); // fr
+
+        // Methods of the base class SettingsServer go through Singleton.
+        // In APPLY_MODE_MANUAL, changes wait for Apply().
+        LanguageSettingsServer.Singleton.Apply();
+        // Autosave writes the file at the end of the frame; Save() writes it now.
+        LanguageSettingsServer.Singleton.Save();
+        // Load() reads the file into the pending values; Apply() pushes them to the TranslationServer.
+        LanguageSettingsServer.Singleton.Load();
+        LanguageSettingsServer.Singleton.Apply();
+    }
+}
+```
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/engine.hpp>
+#include <godot_cpp/classes/node.hpp>
+#include <godot_cpp/classes/translation_server.hpp>
+#include <godot_cpp/variant/utility_functions.hpp>
+
+using namespace godot;
+
+class LanguageOptions : public Node {
+	GDCLASS(LanguageOptions, Node)
+
+protected:
+	static void _bind_methods() {}
+
+public:
+	void _ready() override {
+		Object *language = Engine::get_singleton()->get_singleton("LanguageSettingsServer");
+
+		// The locales of the loaded translations, for a language menu.
+		PackedStringArray locales = language->call("get_available_locales");
+		UtilityFunctions::print(locales); // ["de", "en", "fr"]
+
+		// Set: applied to the TranslationServer at once (APPLY_MODE_IMMEDIATE, the default).
+		language->call("set_locale", "fr");
+
+		// Get: the player's choice, and the locale in use. An empty locale follows the system.
+		String locale = language->call("get_locale");
+		UtilityFunctions::print(locale, " ", TranslationServer::get_singleton()->get_locale()); // fr fr
+
+		// In APPLY_MODE_MANUAL, changes wait for apply().
+		language->call("apply");
+		// Autosave writes the file at the end of the frame; save() writes it now.
+		language->call("save");
+		// load() reads the file into the pending values; apply() pushes them to the TranslationServer.
+		language->call("load");
+		language->call("apply");
+	}
+};
+```
+Output (C# prints the locales as `de, en, fr`):
+
+```text
+["de", "en", "fr"]
+fr
+fr
+```
+
+## A language button
+
+The button lists "System" and the languages of the translations, saves the player's pick and follows `locale_changed`, so it stays right after a reset or a second menu.
+
+1. Add an `OptionButton` to your options menu.
+2. Attach the script below.
+
+**GDScript**
+```gdscript
+class_name LanguageButton
+extends OptionButton
+
+func _ready() -> void:
+	add_item("System")  # The empty locale follows the operating system.
+	set_item_metadata(0, "")
+	for locale in LanguageSettingsServer.get_available_locales():
+		add_item(TranslationServer.get_locale_name(locale))
+		set_item_metadata(item_count - 1, locale)
+	_select_locale(LanguageSettingsServer.get_locale())
+	item_selected.connect(_on_item_selected)
+	LanguageSettingsServer.locale_changed.connect(_select_locale)
+
+func _on_item_selected(index: int) -> void:
+	LanguageSettingsServer.set_locale(get_item_metadata(index))
+	LanguageSettingsServer.save()
+
+func _select_locale(locale: String) -> void:
+	# Also called when a reset or a loaded file changed the locale.
+	for i in item_count:
+		if get_item_metadata(i) == locale:
+			select(i)  # select() doesn't emit item_selected: no loop
+			return
+```
+**C#**
+```csharp
+using Godot;
+
+[GlobalClass]
+public partial class LanguageButton : OptionButton
+{
+    public override void _Ready()
+    {
+        AddItem("System"); // The empty locale follows the operating system.
+        SetItemMetadata(0, "");
+        foreach (string locale in LanguageSettingsServer.GetAvailableLocales())
+        {
+            AddItem(TranslationServer.GetLocaleName(locale));
+            SetItemMetadata(ItemCount - 1, locale);
+        }
+        SelectLocale(LanguageSettingsServer.GetLocale());
+        ItemSelected += OnItemSelected;
+        LanguageSettingsServer.Singleton.LocaleChanged += SelectLocale;
+    }
+
+    private void OnItemSelected(long index)
+    {
+        LanguageSettingsServer.SetLocale(GetItemMetadata((int)index).AsString());
+        LanguageSettingsServer.Singleton.Save();
+    }
+
+    private void SelectLocale(string locale)
+    {
+        // Also called when a reset or a loaded file changed the locale.
+        for (int i = 0; i < ItemCount; i++)
+        {
+            if (GetItemMetadata(i).AsString() == locale)
+            {
+                Select(i); // Select() doesn't emit ItemSelected: no loop
+                return;
+            }
+        }
+    }
+}
+```
+**C++ (GDExtension)**
+
+Register it with `GDREGISTER_RUNTIME_CLASS(LanguageButton);`, so that it runs in the game and not in the editor.
+
+```cpp
+#include <godot_cpp/classes/engine.hpp>
+#include <godot_cpp/classes/option_button.hpp>
+#include <godot_cpp/classes/translation_server.hpp>
+#include <godot_cpp/variant/callable_method_pointer.hpp>
+
+using namespace godot;
+
+class LanguageButton : public OptionButton {
+	GDCLASS(LanguageButton, OptionButton)
+
+	Object *language = nullptr;
+
+protected:
+	static void _bind_methods() {}
+
+public:
+	void _ready() override {
+		language = Engine::get_singleton()->get_singleton("LanguageSettingsServer");
+		add_item("System"); // The empty locale follows the operating system.
+		set_item_metadata(0, "");
+		PackedStringArray locales = language->call("get_available_locales");
+		for (const String &locale : locales) {
+			add_item(TranslationServer::get_singleton()->get_locale_name(locale));
+			set_item_metadata(get_item_count() - 1, locale);
+		}
+		select_locale(language->call("get_locale"));
+		connect("item_selected", callable_mp(this, &LanguageButton::on_item_selected));
+		language->connect("locale_changed", callable_mp(this, &LanguageButton::select_locale));
+	}
+
+	void on_item_selected(int64_t p_index) {
+		language->call("set_locale", get_item_metadata(p_index));
+		language->call("save");
+	}
+
+	void select_locale(const String &p_locale) {
+		// Also called when a reset or a loaded file changed the locale.
+		for (int i = 0; i < get_item_count(); i++) {
+			if (String(get_item_metadata(i)) == p_locale) {
+				select(i); // select() doesn't emit item_selected: no loop
+				return;
+			}
+		}
+	}
+};
+```
+
+Controls translate their texts by themselves; texts your code built with `tr()` must be built again on `locale_changed`.
+
+## Further
+
+- [Settings Servers](Settings-Servers): [Apply and Cancel buttons](Settings-Servers#add-apply-and-cancel-buttons), [other file formats](Settings-Servers#choose-where-and-in-which-format-settings-are-stored), [failed loads](Settings-Servers#react-when-a-file-cant-be-loaded-or-saved).
+- Class reference: [LanguageSettingsServer](Class-LanguageSettingsServer), [LanguageSettings](Class-LanguageSettings), [SettingsServer](Class-SettingsServer).
+- Pseudolocalization and right-to-left layouts for testing: `set_pseudolocalization_enabled()`, `set_layout_direction()`.
+- Platforms: all. On the Web the system locale is the browser language, and `--language` has no effect.
 
 Issues: #17, #173
