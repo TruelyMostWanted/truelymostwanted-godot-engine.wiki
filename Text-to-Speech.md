@@ -86,6 +86,10 @@ The persona name is the property `persona_name` (C#: `PersonaName`, C++: `set_pe
 
 ## Give characters their own voice
 
+Create a `TTSPersona` in the FileSystem dock (**New Resource > TTSPersona**), set its name, language, volume, pitch and rate in the Inspector, and add it to `TTSServer`.
+
+![Inspector of a TTSPersona resource](images/Text-to-Speech/insp-tts-persona.png)
+
 **GDScript**
 ```gdscript
 TTSServer.add_persona(narrator)
