@@ -2,16 +2,18 @@
 
 Ogg Theora videos (`.ogv`) load with `ResourceLoader.load()` as [`VideoStreamTheora`](https://docs.godotengine.org/en/latest/classes/class_videostreamtheora.html) from any path: `res://`, `user://`, a mod folder, an absolute path, a PCK or a path prefix (see [Path-Prefixes](Path-Prefixes)). The resource cache, `load_threaded_request()` and `exists()` work like for any other resource. Godot never imports `.ogv` files, so project files and files added at runtime behave the same.
 
+Full API: [ResourceLoader](Class-ResourceLoader).
+
 <!-- toc -->
 **Contents**
 
-1\. [Quick start](#quick-start)<br>
-2\. [Reference](#reference)<br>
+1\. [Play a video file from any folder](#play-a-video-file-from-any-folder)<br>
+2\. [Which loader is used](#which-loader-is-used)<br>
 3\. [Platforms](#platforms)<br>
 4\. [Limitations](#limitations)
 <!-- /toc -->
 
-## Quick start
+## Play a video file from any folder
 
 **GDScript**
 ```gdscript
@@ -48,7 +50,7 @@ if (video.is_valid()) {
 }
 ```
 
-## Reference
+## Which loader is used
 
 | File | Loaded by |
 |---|---|
@@ -56,20 +58,10 @@ if (video.is_valid()) {
 | `.ogv` with a `.import` file of an editor import plugin | that importer |
 | `.ogv` with import mode "Keep File" or "Skip File" | runtime loader |
 
-| Call | Result |
-|---|---|
-| `ResourceLoader.load(path)` / hint `"Resource"` / `"VideoStream"` | `VideoStreamTheora`; `stream.file` is the path |
-| `ResourceLoader.exists(path)` | `true` if the file exists |
-| `ResourceLoader.load_threaded_request(path)` | loads in the background |
-| a file that is not Ogg | `null`, error `ERR_FILE_UNRECOGNIZED` |
-| `ResourceSaver.save(stream, "x.ogv")` | fails: no Theora encoder at runtime |
-
 ## Platforms
 
-| Platform | Works | Notes |
-|---|---|---|
-| Windows, Linux, macOS, Android, iOS | ✔ | Theora is decoded on the CPU while playing. |
-| Web | ✔ | Files only in `user://` (IndexedDB) and the PCK. Single-threaded export: `load_threaded_request()` loads on the main thread. |
+- **Windows, Linux, macOS, Android, iOS**: Theora is decoded on the CPU while playing.
+- **Web**: Files only in `user://` (IndexedDB) and the PCK. Single-threaded export: `load_threaded_request()` loads on the main thread.
 
 ## Limitations
 
@@ -78,5 +70,4 @@ if (video.is_valid()) {
 - **Extension:** only `.ogv`. Rename Theora videos that end in `.ogg` (`.ogg` loads as [`AudioStreamOggVorbis`](Class-AudioStreamOggVorbis)).
 - **Saving:** not possible. Movie Maker mode records `.ogv` in the editor only. Copy the file with `DirAccess.copy_absolute()` instead.
 
-Classes: [ResourceLoader](Class-ResourceLoader).
 Issue: #105

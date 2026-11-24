@@ -2,15 +2,17 @@
 
 Upstream Godot keeps `ResourceFormatLoader`s and `ResourceFormatSaver`s in fixed arrays of 64 entries; when full, `add_resource_format_loader()` and `add_resource_format_saver()` fail and the format is silently missing. This engine removes the limit. The API and the lookup order do not change: a format added with `at_front = true` wins, otherwise the first matching format wins.
 
+Full API: [ResourceLoader](Class-ResourceLoader), [ResourceSaver](Class-ResourceSaver).
+
 <!-- toc -->
 **Contents**
 
-1\. [Quick start](#quick-start)<br>
+1\. [Register many formats](#register-many-formats)<br>
 2\. [Platforms](#platforms)<br>
 3\. [Limitations](#limitations)
 <!-- /toc -->
 
-## Quick start
+## Register many formats
 
 Register loaders and savers as usual, as many as you need.
 
@@ -49,10 +51,9 @@ Formats may be added or removed at any time, also while other threads load. Each
 
 ## Platforms
 
-| Platform | Works | Notes |
-|---|---|---|
-| Windows, Linux, macOS, Android, iOS | ✔ | |
-| Web | ✔ | The single-threaded export never contends the lock. |
+Works on Windows, Linux, macOS, Android, iOS.
+
+- **Web**: The single-threaded export never contends the lock.
 
 ## Limitations
 
@@ -60,5 +61,4 @@ Formats may be added or removed at any time, also while other threads load. Each
 - Every lookup tries the formats in order (one `recognize_path()` per format); hundreds of formats make it slower. See [Loader-Index](Loader-Index) for the fast path.
 - Each lookup takes a short lock to get the snapshot; the formats are called without a lock.
 
-Classes: [ResourceLoader](Class-ResourceLoader), [ResourceSaver](Class-ResourceSaver).
 Issue: #2

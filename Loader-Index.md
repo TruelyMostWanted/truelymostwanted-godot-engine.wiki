@@ -4,19 +4,20 @@ To load a file, `ResourceLoader` has to find the `ResourceFormatLoader` that rec
 
 There is nothing to call: `load()`, `exists()`, `load_threaded_request()`, `get_dependencies()`, `get_resource_type()` and `get_resource_script_class()` use the index automatically. Only `rebuild_extension_index()` is new.
 
+Full API: [ResourceLoader](Class-ResourceLoader), [ResourceFormatLoader](Class-ResourceFormatLoader).
+
 <!-- toc -->
 **Contents**
 
-1\. [Quick start](#quick-start)<br>
-2\. [Which loaders are indexed](#which-loaders-are-indexed)<br>
-3\. [Changing the extensions at runtime](#changing-the-extensions-at-runtime)<br>
-4\. [Reference](#reference)<br>
-5\. [Platforms](#platforms)<br>
-6\. [Runtime loaders and imported files](#runtime-loaders-and-imported-files)<br>
-7\. [Limitations](#limitations)
+1\. [Write a loader that the index finds fast](#write-a-loader-that-the-index-finds-fast)<br>
+2\. [Check whether your loader is indexed](#check-whether-your-loader-is-indexed)<br>
+3\. [Change the extensions at runtime](#change-the-extensions-at-runtime)<br>
+4\. [Platforms](#platforms)<br>
+5\. [Load runtime files next to imported ones](#load-runtime-files-next-to-imported-ones)<br>
+6\. [Limitations](#limitations)
 <!-- /toc -->
 
-## Quick start
+## Write a loader that the index finds fast
 
 Implement `_get_recognized_extensions()` and leave `_recognize_path()` out. The default compares the path with your list (case-insensitively) and checks the type hint with `_handles_type()`.
 
@@ -80,7 +81,7 @@ ResourceLoader::get_singleton()->add_resource_format_loader(memnew(MyLoader));
 
 Implement `_recognize_path()` only if the extension is not enough to decide; such a loader is asked for every path. Inside the engine (C++ module), override `recognizes_path_by_extension()` and return `false` if `recognize_path()` does more than compare extensions.
 
-## Which loaders are indexed
+## Check whether your loader is indexed
 
 | Loader | Indexed | Notes |
 |---|---|---|
@@ -91,7 +92,7 @@ Implement `_recognize_path()` only if the extension is not enough to decide; suc
 | Script loader that implements `_recognize_path()` | ✘ | May accept any path, so it is asked for every path. |
 | `ResourceFormatImporter` | ✘ | Recognizes paths by their `.import` file. |
 
-## Changing the extensions at runtime
+## Change the extensions at runtime
 
 The list is read when the loader is added. If it changes later, call `rebuild_extension_index()` (it reads `_get_recognized_extensions()` of every loader once and rebuilds the index; thread-safe, no lock while script code runs; do not call it per frame). Until then, new extensions do not reach the loader; removed ones are rejected by the default `_recognize_path()`.
 
@@ -115,20 +116,13 @@ my_loader->extensions.push_back("mydata2");
 ResourceLoader::get_singleton()->rebuild_extension_index();
 ```
 
-## Reference
-
-| Method | Purpose |
-|---|---|
-| `ResourceLoader.rebuild_extension_index()` | Re-read the extension lists of all loaders and rebuild the index. |
-
 ## Platforms
 
-| Platform | Works | Notes |
-|---|---|---|
-| Windows, Linux, macOS, Android, iOS | ✔ | |
-| Web | ✔ | Core code only; works in the single-threaded export. |
+Works on Windows, Linux, macOS, Android, iOS.
 
-## Runtime loaders and imported files
+- **Web**: Core code only; works in the single-threaded export.
+
+## Load runtime files next to imported ones
 
 The runtime loaders for image, audio, video and scene files ([Image-Files](Image-Files), [Audio-Files](Audio-Files), [Video-Files](Video-Files), [Scene-Formats](Scene-Formats)) all follow one rule:
 
@@ -153,5 +147,6 @@ The runtime loaders for image, audio, video and scene files ([Image-Files](Image
 
   100 GDScript loaders raised `exists()` from about 47 to 103 µs and `get_resource_type()` from about 120 to 148 µs per path before the script loaders were indexed.
 
-Classes: [ResourceLoader](Class-ResourceLoader), [ResourceFormatLoader](Class-ResourceFormatLoader). See also [Resource-Format-Limits](Resource-Format-Limits).
-Issue: #34, #53
+See also: [Resource-Format-Limits](Resource-Format-Limits).
+
+Issues: #34, #53

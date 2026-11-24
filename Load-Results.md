@@ -2,17 +2,19 @@
 
 `ResourceLoader.load()` returns `null` when a load fails, and `ResourceSaver.save()` returns an `Error` without the message. This engine adds `ResourceLoader.load_result()`, `ResourceLoader.load_threaded_get_result()` and `ResourceSaver.save_result()`. They return a small result object with `ok`, `error`, `error_message` and `path` (and `resource` for loads). `error_message` is what the loader or saver printed during the call, also on worker threads. C# also gets `TryLoad<T>()` and `TrySave()`. `load()`, `save()` and `ResourceFormatLoader._load()` are unchanged.
 
+Full API: [ResourceLoader](Class-ResourceLoader), [ResourceSaver](Class-ResourceSaver), [ResourceFormatLoader](Class-ResourceFormatLoader), [ResourceLoadResult](Class-ResourceLoadResult), [ResourceSaveResult](Class-ResourceSaveResult).
+
 <!-- toc -->
 **Contents**
 
-1\. [Quick start](#quick-start)<br>
-2\. [Reference](#reference)<br>
-3\. [Why loaders return a Variant](#why-loaders-return-a-variant)<br>
+1\. [Show why a file did not load](#show-why-a-file-did-not-load)<br>
+2\. [Read the error code and message](#read-the-error-code-and-message)<br>
+3\. [Return an error from your own loader](#return-an-error-from-your-own-loader)<br>
 4\. [Platforms](#platforms)<br>
 5\. [Limitations](#limitations)
 <!-- /toc -->
 
-## Quick start
+## Show why a file did not load
 
 **GDScript**
 ```gdscript
@@ -64,15 +66,7 @@ if (result->is_ok()) {
 
 Threaded loads: call `load_threaded_request()`, wait until `load_threaded_get_status()` is no longer `THREAD_LOAD_IN_PROGRESS`, then call `load_threaded_get_result(path)` instead of `load_threaded_get(path)`. Without a request (or after the result was collected), `error` is `ERR_INVALID_PARAMETER`.
 
-## Reference
-
-| Member | Purpose |
-|---|---|
-| `ResourceLoader.load_result(path, type_hint = "", cache_mode = CACHE_MODE_REUSE)` | Like `load()`, returns a [ResourceLoadResult](Class-ResourceLoadResult). |
-| `ResourceLoader.load_threaded_get_result(path)` | Like `load_threaded_get()`, returns a [ResourceLoadResult](Class-ResourceLoadResult). |
-| `ResourceSaver.save_result(resource, path = "", flags = 0)` | Like `save()`, returns a [ResourceSaveResult](Class-ResourceSaveResult). `null` gives `ERR_INVALID_PARAMETER`. |
-| C# `ResourceLoader.TryLoad<T>(path, out T resource[, out Error error])` | Hand-written. `false` for a missing file, a broken file or a resource that is not a `T`. |
-| C# `ResourceSaver.TrySave(resource, path, out Error error)` | Hand-written. `false` on failure. |
+## Read the error code and message
 
 `error_message` holds the printed errors one per line, oldest first, at most 16 lines. If nothing was printed, it is the name of the error code and the path.
 
@@ -82,7 +76,7 @@ Threaded loads: call `load_threaded_request()`, wait until `load_threaded_get_st
 | `ERR_INVALID_DATA` | The loaded resource is not a `type_hint` (a native class or a global script class). |
 | any other code | The code of the loader, for example `ERR_FILE_CORRUPT` or `ERR_PARSE_ERROR`. |
 
-## Why loaders return a Variant
+## Return an error from your own loader
 
 `ResourceFormatLoader._load()` returns a `Variant`: the `Resource` or an `Error` code as `int`. GDScript has no out parameters and no generics, and the binding layer (GDScript, C#, GDExtension) cannot expose a C++ struct, so this is the only form that works in every language. Changing it would break every existing loader and the GDExtension ABI. The result objects solve the problem for callers instead.
 
@@ -104,10 +98,9 @@ func _load(path: String, original_path: String, use_sub_threads: bool, cache_mod
 
 ## Platforms
 
-| Platform | Works | Notes |
-|---|---|---|
-| Windows, Linux, macOS, Android, iOS | ✔ | |
-| Web | ✔ | No platform-specific code. In the single-threaded export, threaded loads run on the main thread; the message is captured the same way. |
+Works on Windows, Linux, macOS, Android, iOS.
+
+- **Web**: No platform-specific code. In the single-threaded export, threaded loads run on the main thread; the message is captured the same way.
 
 ## Limitations
 
@@ -117,5 +110,6 @@ func _load(path: String, original_path: String, use_sub_threads: bool, cache_mod
 - `TryLoad<T>()` passes no type hint to loaders; it checks the type afterwards. Use `LoadResult(path, typeHint)` if a loader needs the hint.
 - When nothing fails, the cost is two pointer writes per load and one string copy.
 
-Classes: [ResourceLoader](Class-ResourceLoader), [ResourceSaver](Class-ResourceSaver), [ResourceFormatLoader](Class-ResourceFormatLoader), [ResourceLoadResult](Class-ResourceLoadResult), [ResourceSaveResult](Class-ResourceSaveResult). See also [Simple-Resource-Formats](Simple-Resource-Formats).
+See also: [Simple-Resource-Formats](Simple-Resource-Formats).
+
 Issue: #70

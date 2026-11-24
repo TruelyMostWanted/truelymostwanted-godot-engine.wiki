@@ -2,16 +2,18 @@
 
 Image files that are not imported (screenshots in `user://`, textures of a mod folder, files at an absolute path, raw files in a PCK) load through `ResourceLoader.load()` as an `ImageTexture`, ready for a `Sprite2D` or a material; with the type hint `"Image"` the loader returns the `Image`. `ResourceSaver.save()` writes an `ImageTexture` or an `Image` to PNG, JPEG, WebP, OpenEXR and DDS. Because the files go through `ResourceLoader`, the cache, `exists()`, `load_threaded_request()` and path prefixes work. Encoder settings come from an [ImageSaveOptions](Class-ImageSaveOptions) resource. Which files the runtime loader takes and which stay with the importer: [Loader-Index](Loader-Index#runtime-loaders-and-imported-files).
 
+Full API: [ImageSaveOptions](Class-ImageSaveOptions), [ResourceLoader](Class-ResourceLoader), [ResourceSaver](Class-ResourceSaver).
+
 <!-- toc -->
 **Contents**
 
-1\. [Quick start](#quick-start)<br>
-2\. [Reference](#reference)<br>
+1\. [Load and save images at runtime](#load-and-save-images-at-runtime)<br>
+2\. [Supported image formats](#supported-image-formats)<br>
 3\. [Platforms](#platforms)<br>
 4\. [Limitations](#limitations)
 <!-- /toc -->
 
-## Quick start
+## Load and save images at runtime
 
 **GDScript**
 ```gdscript
@@ -59,24 +61,18 @@ ImageSaveOptions::detach_from(image);
 ResourceLoader::get_singleton()->load_threaded_request("user://photos/large.jpg");
 ```
 
-## Reference
+## Supported image formats
 
-| Call | Result |
-|---|---|
-| `load(path)`, hint `"ImageTexture"`, `"Texture2D"`, `"Texture"` | `ImageTexture` |
-| `load(path, "Image")` | `Image` (first image only for layered DDS/KTX) |
-| `ResourceSaver.save(texture_or_image, path)` | `.png`, `.jpg`, `.jpeg`, `.webp`, `.exr`, `.dds`; other extensions fail with `ERR_FILE_UNRECOGNIZED`. Compressed images are decompressed for the encoders (DDS keeps the compression). |
-| `ImageSaveOptions.attach_to(resource)`, `detach_from(resource)`, `get_attached(resource)` | Attach encoder options (`jpg_quality`, `webp_lossy`, `webp_quality`, `exr_grayscale`) to a resource; every later save uses them. |
+`ResourceSaver.save()` writes `.png`, `.jpg`, `.webp`, `.exr` and `.dds`; `load(path, "Image")` returns the `Image` instead of an `ImageTexture`.
 
 Loadable: PNG, JPEG, WebP, BMP, TGA, SVG, OpenEXR, Radiance HDR, KTX (`.ktx`, `.ktx2`) and DDS.
 
 ## Platforms
 
-| Platform | Works | Notes |
-|---|---|---|
-| Windows, Linux, macOS | ✔ | |
-| Android, iOS | ✔ | Mind memory for large images. |
-| Web | ✔ | Files only in `user://` (IndexedDB) and the PCK. Single-threaded export: `load_threaded_request()` decodes on the main thread. |
+Works on Windows, Linux, macOS.
+
+- **Android, iOS**: Mind memory for large images.
+- **Web**: Files only in `user://` (IndexedDB) and the PCK. Single-threaded export: `load_threaded_request()` decodes on the main thread.
 
 ## Limitations
 
@@ -87,5 +83,4 @@ Loadable: PNG, JPEG, WebP, BMP, TGA, SVG, OpenEXR, Radiance HDR, KTX (`.ktx`, `.
 - Formats whose module is disabled in a custom build (for example `module_webp_enabled=no`) are not recognized.
 - `ImageSaveOptions` are stored as metadata on the resource, so saving it as `.tres` or `.res` stores them too.
 
-Classes: [ImageSaveOptions](Class-ImageSaveOptions), [ResourceLoader](Class-ResourceLoader), [ResourceSaver](Class-ResourceSaver).
 Issue: #101

@@ -4,16 +4,18 @@
 
 The examples use a resource `QuizSet` with `questions: PackedStringArray`, stored one question per line in `.quiz` files.
 
+Full API: [ResourceLoader](Class-ResourceLoader), [ResourceSaver](Class-ResourceSaver).
+
 <!-- toc -->
 **Contents**
 
-1\. [Quick start](#quick-start)<br>
-2\. [Reference](#reference)<br>
+1\. [Load and save a file format with two functions](#load-and-save-a-file-format-with-two-functions)<br>
+2\. [Limit a format to one resource type](#limit-a-format-to-one-resource-type)<br>
 3\. [Platforms](#platforms)<br>
 4\. [Limitations](#limitations)
 <!-- /toc -->
 
-## Quick start
+## Load and save a file format with two functions
 
 Register formats early, for example in an autoload. The extension has no leading dot, is case-insensitive and may contain dots (`"quiz.txt"`).
 
@@ -126,14 +128,7 @@ void uninitialize_quiz_module(ModuleInitializationLevel p_level) {
 }
 ```
 
-## Reference
-
-| Method | Purpose |
-|---|---|
-| `ResourceLoader.register_extension_loader(extension, load, type = &"Resource", at_front = false)` | `load(path) -> Resource` (or an `Error` code). |
-| `ResourceSaver.register_extension_saver(extension, save, type = &"Resource", at_front = false)` | `save(resource, path) -> Error`; a GDScript function without a return value counts as `OK`. |
-| `unregister_extension_loader(extension)` / `unregister_extension_saver(extension)` | Remove the format. Loading afterwards fails with `No loader found for resource`. All are removed at engine shutdown. |
-| `has_extension_loader(extension)` / `has_extension_saver(extension)` | Whether one is registered. |
+## Limit a format to one resource type
 
 `type` is a native `Resource` class or a global script class that extends `Resource`; other classes give `ERR_INVALID_PARAMETER`.
 
@@ -162,11 +157,9 @@ Threads: the function runs on the loading or saving thread (a worker thread with
 
 ## Platforms
 
-| Platform | Works | Notes |
-|---|---|---|
-| Windows, Linux, macOS | ✔ | Functions may run on worker threads with `load_threaded_request()`. |
-| Android, iOS | ✔ | Files from the APK/PCK and `user://`. |
-| Web | ✔ | Default export is single-threaded, the function runs on the main thread; `user://` lives in IndexedDB. C# on the Web depends on Godot's .NET Web support (not verified for 4.8 beta). |
+- **Windows, Linux, macOS**: Functions may run on worker threads with `load_threaded_request()`.
+- **Android, iOS**: Files from the APK/PCK and `user://`.
+- **Web**: Default export is single-threaded, the function runs on the main thread; `user://` lives in IndexedDB. C# on the Web depends on Godot's .NET Web support (not verified for 4.8 beta).
 
 ## Limitations
 
@@ -175,5 +168,6 @@ Threads: the function runs on the loading or saving thread (a worker thread with
 - One load and one save function per extension; several extensions need one call each.
 - One function call per load or save (with C#, one crossing into managed code).
 
-Classes: [ResourceLoader](Class-ResourceLoader), [ResourceSaver](Class-ResourceSaver). Godot docs: [Custom resource format loaders](https://docs.godotengine.org/en/stable/contributing/development/core_and_modules/custom_resource_format_loaders.html).
+See also: [Custom resource format loaders](https://docs.godotengine.org/en/stable/contributing/development/core_and_modules/custom_resource_format_loaders.html).
+
 Issue: #35

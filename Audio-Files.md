@@ -2,16 +2,18 @@
 
 Audio files that are not imported (sounds and music in `user://`, a mod folder, an absolute path, raw files in a PCK) load through `ResourceLoader.load()`: `.wav` as `AudioStreamWAV`, `.ogg` as `AudioStreamOggVorbis`, `.mp3` as `AudioStreamMP3`. The resource cache, `exists()`, `get_resource_type()`, `load_threaded_request()` and path prefixes work for them; before, each class needed its own `load_from_file()`. WAV can also be saved. Which files the runtime loader takes and which stay with the importer: [Loader-Index](Loader-Index#runtime-loaders-and-imported-files).
 
+Full API: [AudioStreamWAV](Class-AudioStreamWAV), [AudioStreamOggVorbis](Class-AudioStreamOggVorbis), [AudioStreamMP3](Class-AudioStreamMP3).
+
 <!-- toc -->
 **Contents**
 
-1\. [Quick start](#quick-start)<br>
-2\. [Reference](#reference)<br>
+1\. [Load sounds and music at runtime](#load-sounds-and-music-at-runtime)<br>
+2\. [Supported audio formats](#supported-audio-formats)<br>
 3\. [Platforms](#platforms)<br>
 4\. [Limitations](#limitations)
 <!-- /toc -->
 
-## Quick start
+## Load sounds and music at runtime
 
 **GDScript**
 ```gdscript
@@ -72,7 +74,7 @@ stream->set_data(recorded_pcm);
 Error err = ResourceSaver::get_singleton()->save(stream, "user://recordings/take1.wav");
 ```
 
-## Reference
+## Supported audio formats
 
 | Format | Class | Load | Save | Notes |
 |---|---|---|---|---|
@@ -85,15 +87,13 @@ Error err = ResourceSaver::get_singleton()->save(stream, "user://recordings/take
 
 ## Platforms
 
-| Platform | Works | Notes |
-|---|---|---|
-| Windows, Linux, macOS, Android, iOS | ✔ | |
-| Web | ✔ | Files only in `user://` (IndexedDB) and the PCK. Single-threaded export: `load_threaded_request()` loads on the main thread. |
+Works on Windows, Linux, macOS, Android, iOS.
+
+- **Web**: Files only in `user://` (IndexedDB) and the PCK. Single-threaded export: `load_threaded_request()` loads on the main thread.
 
 ## Limitations
 
 - WAV is read completely and decoded once; peak memory is about three times the PCM size for 16-bit files. Prefer Ogg Vorbis for long music, especially on the Web.
 - No saver for Ogg Vorbis and MP3.
 
-Classes: [AudioStreamWAV](Class-AudioStreamWAV), [AudioStreamOggVorbis](Class-AudioStreamOggVorbis), [AudioStreamMP3](Class-AudioStreamMP3).
-Issue: #102, #103, #104
+Issues: #102, #103, #104

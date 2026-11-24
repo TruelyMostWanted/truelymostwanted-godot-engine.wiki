@@ -2,19 +2,21 @@
 
 Font files without an import (in `user://`, in a mod folder, or kept as raw files in `res://` or a PCK) load with `ResourceLoader.load()` as `FontFile`: TrueType, OpenType, WOFF, WOFF2, Type 1 and AngelCode BMFont. `ResourceSaver.save()` writes a loaded font back to its file format, byte for byte. Fonts that the editor imports keep loading through their importer. Shaders (`.gdshader`, `.gdshaderinc`) already load and save the same way.
 
+Full API: [FontFile](Class-FontFile), [ResourceLoader](Class-ResourceLoader), [ResourceSaver](Class-ResourceSaver).
+
 <!-- toc -->
 **Contents**
 
-1\. [Quick start](#quick-start)<br>
-2\. [Reference](#reference)<br>
-3\. [BMFont](#bmfont)<br>
-4\. [Imported fonts](#imported-fonts)<br>
-5\. [Shader files](#shader-files)<br>
+1\. [Load a font the player added](#load-a-font-the-player-added)<br>
+2\. [Supported font formats](#supported-font-formats)<br>
+3\. [Load a bitmap font (BMFont)](#load-a-bitmap-font-bmfont)<br>
+4\. [Use imported fonts](#use-imported-fonts)<br>
+5\. [Load shader files at runtime](#load-shader-files-at-runtime)<br>
 6\. [Platforms](#platforms)<br>
 7\. [Limitations](#limitations)
 <!-- /toc -->
 
-## Quick start
+## Load a font the player added
 
 Load a font that a player put into `user://fonts`, show it in a `Label` and save a copy. The font is cached like any other resource (`load()` twice returns the same `FontFile`), and `ResourceLoader.load_threaded_request()` works too.
 
@@ -49,7 +51,7 @@ ResourceSaver::get_singleton()->save(font, "user://fonts/MyFont_copy.ttf");
 
 `ResourceLoader.exists("user://fonts/MyFont.ttf", "Font")` tells whether a font file is there. A missing or empty file fails with `ERR_FILE_CANT_OPEN`, data that is no known font format with `ERR_FILE_UNRECOGNIZED`; both print a message with the path.
 
-## Reference
+## Supported font formats
 
 | Extension | Format | Load | Save |
 |---|---|---|---|
@@ -60,16 +62,9 @@ ResourceSaver::get_singleton()->save(font, "user://fonts/MyFont_copy.ttf");
 | `.pfb`, `.pfm` | PostScript Type 1 | ✔ | ✔ Type 1 data (`.pfm` unchecked) |
 | `.fnt`, `.font` | AngelCode BMFont, text or binary (version 3) | ✔ | ✘ (use `.tres`, `.res`, `.fontdata`) |
 
-| API | Purpose |
-|---|---|
-| `ResourceLoader.load(path)` | Loads a font file without import as `FontFile`. Type hints `FontFile`, `Font` and `Resource` match. |
-| `ResourceSaver.save(font, path)` | Writes `FontFile.data` unchanged to `path`. The data must already be in the format of the extension (no conversion), otherwise `ERR_INVALID_DATA`. |
-| `ResourceSaver.get_recognized_extensions(font)` | Only the extensions that fit the font's data: `ttf ttc otf otc` for sfnt, `woff`, `woff2` or `pfb`; none for a font without data. |
-| `FontFile.data` | The original file bytes (WOFF and WOFF2 stay compressed). Empty for a BMFont or a font built in code. |
-
 A `FontFile` without `data` (a BMFont, or a font built with `set_glyph_*()` in code) cannot be saved to a font file: `ResourceSaver.save()` returns `ERR_INVALID_DATA` and writes nothing.
 
-## BMFont
+## Load a bitmap font (BMFont)
 
 The `.fnt` file names its page textures (`page id=0 file="MyFont_0.png"`). They are read with `ImageLoader` from the folder of the `.fnt` file, so keep the PNG pages next to it. Load the `.fnt` file; the pages are not loaded on their own.
 
@@ -91,7 +86,7 @@ Ref<FontFile> pixel_font = ResourceLoader::get_singleton()->load("user://fonts/P
 UtilityFunctions::print(pixel_font->get_fixed_size());
 ```
 
-## Imported fonts
+## Use imported fonts
 
 A font under `res://` with a `.import` file is loaded by its importer, as before: `load("res://ui/Title.ttf")` returns the imported `FontFile` with the import options. The runtime loader takes only files the editor does not import:
 
@@ -99,7 +94,7 @@ A font under `res://` with a `.import` file is loaded by its importer, as before
 - files with the import mode **Keep File (exported as is)** (`importer="keep"`): they are exported as raw files and load at runtime, also in an exported game,
 - files with the import mode **Skip File** (`importer="skip"`).
 
-## Shader files
+## Load shader files at runtime
 
 `.gdshader` (`Shader`) and `.gdshaderinc` (`ShaderInclude`) load and save from any path, `user://` included, without an import. An `#include` may name a `user://` path.
 
@@ -145,11 +140,9 @@ Save the include before the shader that uses it: the shader resolves its include
 
 ## Platforms
 
-| Platform | Works | Notes |
-|---|---|---|
-| Windows, Linux, macOS | ✔ | |
-| Android, iOS | ✔ | |
-| Web | ✔ | Single-threaded export is fine. Fonts are read from `user://` (IndexedDB) or the PCK into memory. |
+Works on Windows, Linux, macOS, Android, iOS.
+
+- **Web**: Single-threaded export is fine. Fonts are read from `user://` (IndexedDB) or the PCK into memory.
 
 Font data lives in memory (`FontFile.data`) and is read through `FileAccess`, so every path that `FileAccess` opens works. WOFF2 needs Brotli, which is built by default on every platform including Web (`brotli=yes`); an engine built with `brotli=no` cannot render WOFF2 fonts.
 
@@ -161,5 +154,4 @@ Font data lives in memory (`FontFile.data`) and is read through `FileAccess`, so
 - Import options (antialiasing, MSDF, hinting, fallbacks, preloaded glyphs) are not applied at runtime: the `FontFile` has its default settings. Set them on the `FontFile` after loading if needed.
 - Monospace image fonts (`ResourceImporterImageFont`) have no runtime loader.
 
-Classes: [FontFile](Class-FontFile), [ResourceLoader](Class-ResourceLoader), [ResourceSaver](Class-ResourceSaver).
 Issue: #96
