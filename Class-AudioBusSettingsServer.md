@@ -5,6 +5,38 @@
 Settings server for the volume, mute and solo values that the player may change on the audio buses.
 
 <!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [bus_layout_changed()](#bus_layout_changed)<br>
+&emsp;5.2\. [bus_mute_changed(bus_name: `StringName`, muted: `bool`)](#bus_mute_changedbus_name-stringname-muted-bool)<br>
+&emsp;5.3\. [bus_solo_changed(bus_name: `StringName`, solo: `bool`)](#bus_solo_changedbus_name-stringname-solo-bool)<br>
+&emsp;5.4\. [bus_volume_changed(bus_name: `StringName`, volume_db: `float`)](#bus_volume_changedbus_name-stringname-volume_db-float)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [apply_preset](#apply_preset)<br>
+&emsp;6.2\. [get_bus_names](#get_bus_names)<br>
+&emsp;6.3\. [get_bus_volume_db](#get_bus_volume_db)<br>
+&emsp;6.4\. [get_bus_volume_linear](#get_bus_volume_linear)<br>
+&emsp;6.5\. [get_current_preset](#get_current_preset)<br>
+&emsp;6.6\. [has_bus](#has_bus)<br>
+&emsp;6.7\. [is_bus_mute](#is_bus_mute)<br>
+&emsp;6.8\. [is_bus_solo](#is_bus_solo)<br>
+&emsp;6.9\. [is_custom](#is_custom)<br>
+&emsp;6.10\. [is_player_bus](#is_player_bus)<br>
+&emsp;6.11\. [matches_preset](#matches_preset)<br>
+&emsp;6.12\. [set_bus_mute](#set_bus_mute)<br>
+&emsp;6.13\. [set_bus_solo](#set_bus_solo)<br>
+&emsp;6.14\. [set_bus_volume_db](#set_bus_volume_db)<br>
+&emsp;6.15\. [set_bus_volume_linear](#set_bus_volume_linear)<br>
+7\. [Property Descriptions](#property-descriptions)<br>
+&emsp;7.1\. [player_buses](#player_buses)<br>
+&emsp;7.2\. [store_mute](#store_mute)<br>
+&emsp;7.3\. [store_solo](#store_solo)<br>
+&emsp;7.4\. [store_volume](#store_volume)
 <!-- /toc -->
 
 ## Description

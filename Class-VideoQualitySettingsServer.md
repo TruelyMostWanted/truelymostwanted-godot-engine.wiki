@@ -5,6 +5,56 @@
 Settings server for 3D scaling (FSR), mesh LOD, anti-aliasing, variable rate shading and occlusion culling.
 
 <!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [fsr_sharpness_changed(sharpness: `float`)](#fsr_sharpness_changedsharpness-float)<br>
+&emsp;5.2\. [mesh_lod_threshold_changed(threshold: `float`)](#mesh_lod_threshold_changedthreshold-float)<br>
+&emsp;5.3\. [msaa_2d_changed(msaa: `Viewport.MSAA`)](#msaa_2d_changedmsaa-viewportmsaa)<br>
+&emsp;5.4\. [msaa_3d_changed(msaa: `Viewport.MSAA`)](#msaa_3d_changedmsaa-viewportmsaa)<br>
+&emsp;5.5\. [scaling_3d_mode_changed(mode: `Viewport.Scaling3DMode`)](#scaling_3d_mode_changedmode-viewportscaling3dmode)<br>
+&emsp;5.6\. [scaling_3d_scale_changed(scale: `float`)](#scaling_3d_scale_changedscale-float)<br>
+&emsp;5.7\. [screen_space_aa_changed(mode: `Viewport.ScreenSpaceAA`)](#screen_space_aa_changedmode-viewportscreenspaceaa)<br>
+&emsp;5.8\. [use_debanding_changed(enabled: `bool`)](#use_debanding_changedenabled-bool)<br>
+&emsp;5.9\. [use_taa_changed(enabled: `bool`)](#use_taa_changedenabled-bool)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [add_viewport](#add_viewport)<br>
+&emsp;6.2\. [get_fsr_sharpness](#get_fsr_sharpness)<br>
+&emsp;6.3\. [get_mesh_lod_threshold](#get_mesh_lod_threshold)<br>
+&emsp;6.4\. [get_msaa_2d](#get_msaa_2d)<br>
+&emsp;6.5\. [get_msaa_3d](#get_msaa_3d)<br>
+&emsp;6.6\. [get_occlusion_culling_build_quality](#get_occlusion_culling_build_quality)<br>
+&emsp;6.7\. [get_occlusion_rays_per_thread](#get_occlusion_rays_per_thread)<br>
+&emsp;6.8\. [get_scaling_3d_mode](#get_scaling_3d_mode)<br>
+&emsp;6.9\. [get_scaling_3d_scale](#get_scaling_3d_scale)<br>
+&emsp;6.10\. [get_screen_space_aa](#get_screen_space_aa)<br>
+&emsp;6.11\. [get_unsupported_setting_names](#get_unsupported_setting_names)<br>
+&emsp;6.12\. [get_viewport_group](#get_viewport_group)<br>
+&emsp;6.13\. [get_vrs_mode](#get_vrs_mode)<br>
+&emsp;6.14\. [has_viewport](#has_viewport)<br>
+&emsp;6.15\. [is_renderer_supported](#is_renderer_supported)<br>
+&emsp;6.16\. [is_scaling_3d_mode_supported](#is_scaling_3d_mode_supported)<br>
+&emsp;6.17\. [is_using_debanding](#is_using_debanding)<br>
+&emsp;6.18\. [is_using_occlusion_culling](#is_using_occlusion_culling)<br>
+&emsp;6.19\. [is_using_taa](#is_using_taa)<br>
+&emsp;6.20\. [remove_viewport](#remove_viewport)<br>
+&emsp;6.21\. [set_fsr_sharpness](#set_fsr_sharpness)<br>
+&emsp;6.22\. [set_mesh_lod_threshold](#set_mesh_lod_threshold)<br>
+&emsp;6.23\. [set_msaa_2d](#set_msaa_2d)<br>
+&emsp;6.24\. [set_msaa_3d](#set_msaa_3d)<br>
+&emsp;6.25\. [set_occlusion_culling_build_quality](#set_occlusion_culling_build_quality)<br>
+&emsp;6.26\. [set_occlusion_rays_per_thread](#set_occlusion_rays_per_thread)<br>
+&emsp;6.27\. [set_scaling_3d_mode](#set_scaling_3d_mode)<br>
+&emsp;6.28\. [set_scaling_3d_scale](#set_scaling_3d_scale)<br>
+&emsp;6.29\. [set_screen_space_aa](#set_screen_space_aa)<br>
+&emsp;6.30\. [set_use_debanding](#set_use_debanding)<br>
+&emsp;6.31\. [set_use_occlusion_culling](#set_use_occlusion_culling)<br>
+&emsp;6.32\. [set_use_taa](#set_use_taa)<br>
+&emsp;6.33\. [set_vrs_mode](#set_vrs_mode)
 <!-- /toc -->
 
 ## Description

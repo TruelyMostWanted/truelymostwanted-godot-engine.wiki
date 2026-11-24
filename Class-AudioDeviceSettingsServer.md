@@ -5,6 +5,21 @@
 Settings server for the audio output and input device.
 
 <!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [input_device_changed(device: `String`)](#input_device_changeddevice-string)<br>
+&emsp;5.2\. [output_device_changed(device: `String`)](#output_device_changeddevice-string)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [get_input_device](#get_input_device)<br>
+&emsp;6.2\. [get_output_device](#get_output_device)<br>
+&emsp;6.3\. [is_device_selection_supported](#is_device_selection_supported)<br>
+&emsp;6.4\. [set_input_device](#set_input_device)<br>
+&emsp;6.5\. [set_output_device](#set_output_device)
 <!-- /toc -->
 
 ## Description

@@ -5,6 +5,15 @@
 Settings resource of [AudioDeviceSettingsServer](Class-AudioDeviceSettingsServer): the audio output and input device.
 
 <!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [input_device](#input_device)<br>
+&emsp;5.2\. [output_device](#output_device)
 <!-- /toc -->
 
 ## Description

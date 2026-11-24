@@ -5,6 +5,14 @@
 Settings resource of [AudioBusSettingsServer](Class-AudioBusSettingsServer): the values of the player buses. In `res://` also a preset.
 
 <!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [buses](#buses)
 <!-- /toc -->
 
 ## Description

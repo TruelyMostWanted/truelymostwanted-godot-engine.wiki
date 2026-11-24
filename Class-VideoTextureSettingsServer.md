@@ -5,6 +5,46 @@
 Settings server for texture filtering (anisotropic filtering, mipmap bias, projector and decal filter) and Canvas2D (texture filter, pixel snap, SDF, 2D shadow atlas).
 
 <!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [anisotropic_filtering_level_changed(level: `Viewport.AnisotropicFiltering`)](#anisotropic_filtering_level_changedlevel-viewportanisotropicfiltering)<br>
+&emsp;5.2\. [canvas_item_default_texture_filter_changed(filter: `Viewport.DefaultCanvasItemTextureFilter`)](#canvas_item_default_texture_filter_changedfilter-viewportdefaultcanvasitemtexturefilter)<br>
+&emsp;5.3\. [canvas_item_default_texture_repeat_changed(repeat: `Viewport.DefaultCanvasItemTextureRepeat`)](#canvas_item_default_texture_repeat_changedrepeat-viewportdefaultcanvasitemtexturerepeat)<br>
+&emsp;5.4\. [texture_mipmap_bias_changed(bias: `float`)](#texture_mipmap_bias_changedbias-float)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [add_viewport](#add_viewport)<br>
+&emsp;6.2\. [get_anisotropic_filtering_level](#get_anisotropic_filtering_level)<br>
+&emsp;6.3\. [get_canvas_item_default_texture_filter](#get_canvas_item_default_texture_filter)<br>
+&emsp;6.4\. [get_canvas_item_default_texture_repeat](#get_canvas_item_default_texture_repeat)<br>
+&emsp;6.5\. [get_canvas_shadow_atlas_size](#get_canvas_shadow_atlas_size)<br>
+&emsp;6.6\. [get_decal_filter](#get_decal_filter)<br>
+&emsp;6.7\. [get_light_projector_filter](#get_light_projector_filter)<br>
+&emsp;6.8\. [get_sdf_oversize](#get_sdf_oversize)<br>
+&emsp;6.9\. [get_sdf_scale](#get_sdf_scale)<br>
+&emsp;6.10\. [get_texture_mipmap_bias](#get_texture_mipmap_bias)<br>
+&emsp;6.11\. [get_unsupported_setting_names](#get_unsupported_setting_names)<br>
+&emsp;6.12\. [get_viewport_group](#get_viewport_group)<br>
+&emsp;6.13\. [has_viewport](#has_viewport)<br>
+&emsp;6.14\. [is_renderer_supported](#is_renderer_supported)<br>
+&emsp;6.15\. [is_snap_2d_transforms_to_pixel_enabled](#is_snap_2d_transforms_to_pixel_enabled)<br>
+&emsp;6.16\. [is_snap_2d_vertices_to_pixel_enabled](#is_snap_2d_vertices_to_pixel_enabled)<br>
+&emsp;6.17\. [remove_viewport](#remove_viewport)<br>
+&emsp;6.18\. [set_anisotropic_filtering_level](#set_anisotropic_filtering_level)<br>
+&emsp;6.19\. [set_canvas_item_default_texture_filter](#set_canvas_item_default_texture_filter)<br>
+&emsp;6.20\. [set_canvas_item_default_texture_repeat](#set_canvas_item_default_texture_repeat)<br>
+&emsp;6.21\. [set_canvas_shadow_atlas_size](#set_canvas_shadow_atlas_size)<br>
+&emsp;6.22\. [set_decal_filter](#set_decal_filter)<br>
+&emsp;6.23\. [set_light_projector_filter](#set_light_projector_filter)<br>
+&emsp;6.24\. [set_sdf_oversize](#set_sdf_oversize)<br>
+&emsp;6.25\. [set_sdf_scale](#set_sdf_scale)<br>
+&emsp;6.26\. [set_snap_2d_transforms_to_pixel](#set_snap_2d_transforms_to_pixel)<br>
+&emsp;6.27\. [set_snap_2d_vertices_to_pixel](#set_snap_2d_vertices_to_pixel)<br>
+&emsp;6.28\. [set_texture_mipmap_bias](#set_texture_mipmap_bias)
 <!-- /toc -->
 
 ## Description

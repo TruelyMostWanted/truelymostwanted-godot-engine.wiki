@@ -1,42 +1,61 @@
 # Audio Settings
 
-Players expect to turn the music down, mute the effects or switch to their headset, and to find everything the way they left it the next time they start the game. The engine handles this in two parts: the **buses** (volume, mute and, if you want, solo of the buses in your bus layout) and the **devices** (the output and the input device). Each part is a [settings server](Settings-Servers) that loads the player's values from `user://` when the game starts, pushes them to `AudioServer` before the first sound plays, and saves them when they change.
-
-One rule makes the bus part easy to reason about: your project's `AudioBusLayout` builds the buses, and the settings only adjust them. The settings never add a bus, never remove one and never touch an effect.
+The player's volume, mute and output device, stored in `user://` and applied to `AudioServer` before the first sound plays. Two [settings servers](Settings-Servers) do this: `AudioBusSettingsServer` for the buses and `AudioDeviceSettingsServer` for the devices.
 
 <!-- toc -->
 **Contents**
 
 1\. [Audio Bus](#audio-bus)<br>
-&emsp;1.1\. [Overview](#overview)<br>
-&emsp;1.2\. [In the editor](#in-the-editor)<br>
-&emsp;1.3\. [Project settings](#project-settings)<br>
-&emsp;1.4\. [API](#api)<br>
-&emsp;1.5\. [UI / Control](#ui--control)<br>
+&emsp;1.1\. [The bus layout](#the-bus-layout)<br>
+&emsp;1.2\. [Project settings](#project-settings)<br>
+&emsp;1.3\. [The settings resource](#the-settings-resource)<br>
+&emsp;1.4\. [The file](#the-file)<br>
+&emsp;1.5\. [Using the API](#using-the-api)<br>
+&emsp;1.6\. [A volume slider](#a-volume-slider)<br>
 2\. [Audio Devices](#audio-devices)<br>
-&emsp;2.1\. [Overview](#overview-1)<br>
-&emsp;2.2\. [In the editor](#in-the-editor-1)<br>
-&emsp;2.3\. [Project settings](#project-settings-1)<br>
-&emsp;2.4\. [API](#api-1)<br>
-&emsp;2.5\. [UI / Control](#ui--control-1)<br>
+&emsp;2.1\. [Project settings](#project-settings-1)<br>
+&emsp;2.2\. [The settings resource](#the-settings-resource-1)<br>
+&emsp;2.3\. [The file](#the-file-1)<br>
+&emsp;2.4\. [Using the API](#using-the-api-1)<br>
+&emsp;2.5\. [An output device button](#an-output-device-button)<br>
 3\. [Further](#further)
 <!-- /toc -->
 
 ## Audio Bus
 
-### Overview
+### The bus layout
 
-`AudioBusSettingsServer` is the settings domain `audio_bus`. You build the buses as usual in the **Audio** dock: the buses themselves, their effects, where they send to, and their default volumes. That layout (**Audio > Buses > Default Bus Layout**) is the only source of all of this. When the game starts, the server takes the values of the layout as its defaults and puts the player's stored values on top. So the layout is what a new player hears. Keep in mind that the file holds the stored values of all player buses once the player has saved anything, so a default you change in a later update only reaches players who haven't saved bus settings yet.
+Build your buses in the **Audio** dock as usual: buses, effects, sends and default volumes. This layout is the project's single source for the buses, and its values are what a new player hears; the settings only change volume, mute and solo of the buses it has.
 
 ![Audio dock with the buses Master, Music and Sfx; Sfx has a Reverb effect](images/Audio-Settings/audio-dock-layout.png)
 
-Not every bus is meant for the player. A reverb send or a submix for footsteps is part of your mix and doesn't belong in an options menu. **Player buses** are the buses the player controls: you list them in `settings/audio_bus/player_buses`, and an empty list means all buses of the layout. The server keeps one entry per player bus, in the order of the layout, and leaves every other bus alone. This also holds when your game swaps the layout at runtime with `AudioServer.set_bus_layout()`: the player buses get the player's values again right away, the other buses keep the mix of the new layout.
+Buses are matched by name, so an update that adds or reorders buses keeps the player's values. Renaming a bus loses them.
 
-Which values the player may change is up to you, with three checkboxes: **Store Volume** and **Store Mute** are on, **Store Solo** is off, because solo is a mixing tool that few games offer in their options menu. A value that isn't stored stays the value of the layout. It isn't written to the file, a value for it in an old file is ignored, and its setter prints a warning and does nothing. If you turn one on in a later update, players whose file doesn't have it yet simply start with the layout value.
+### Project settings
 
-Buses are found by name, not by index. A game update that adds or reorders buses keeps everything the player set, and a new bus starts with its layout value. Renaming a bus is the one thing to avoid: `AudioServer` has no stable bus ids, so the player's value for the old name is lost. A player bus that the file has but the layout doesn't is skipped with one warning per session and stays in the file.
+Open **Project Settings > Settings** with **Advanced Settings** on. Under **General**, set the folder for all settings files (`user://settings`) and the default format (INI).
 
-The file is `user://settings/audio_bus.ini` by default. It holds one block per bus with only the stored values, here after the [API example](#api) below set Music to -12 dB and Sfx to half volume and muted:
+![Project Settings, Settings > General](images/Audio-Settings/ps-settings-general.png)
+
+Under **Audio Bus**, list the buses the player controls in **Player Buses**, for example `["Music", "Sfx"]`; empty means all buses, and a reverb send left out stays part of your mix. **Store Volume**, **Store Mute** and **Store Solo** pick what the player may change (solo is off by default). **File Name** and **Override Format** give the buses their own file name or format.
+
+![Project Settings, Settings > Audio Bus](images/Audio-Settings/ps-settings-audio-bus.png)
+
+### The settings resource
+
+An `AudioBusListSettings` holds one `AudioBusSettings` per player bus: the player's values on top of the layout. At runtime the server keeps one for you and saves it to `user://`. Saved as a `.tres` in `res://`, it becomes a **preset** that lists only the buses it changes.
+
+Select a preset and the Inspector shows a mixer of the player buses: check a bus to list it, then set its volume and mute. This "night mode" lists only Music, at -18 dB and muted.
+
+![Inspector of an AudioBusListSettings preset with a mixer: Master, Music and Sfx, Music checked at -18 dB and muted](images/Audio-Settings/insp-audio-bus-list-mixer.png)
+
+With **Store Solo** on, a **Solo** column appears.
+
+![The same preset with Store Solo turned on: a Solo column next to Mute](images/Audio-Settings/insp-audio-bus-list-mixer-solo.png)
+
+### The file
+
+After the [API example](#using-the-api) below, `user://settings/audio_bus.ini` holds one block per player bus with the stored values. Once it exists, a default you change in a later update only reaches players who haven't saved yet.
 
 ```ini
 [root]
@@ -59,47 +78,11 @@ bus_name=Sfx
 volume_db=-6.020599842071533
 mute=true
 ```
+### Using the API
 
-Because it's a plain list of buses, the domain can also be stored as CSV, one line per bus and one column per stored value:
+Set and read values in dB or linear (`1.0` is 0 dB). Each change reaches `AudioServer` at once and is saved at the end of the frame; with `apply_mode = APPLY_MODE_MANUAL`, changes wait for `apply()`, as an options menu with **Apply** and **Cancel** needs.
 
-```csv
-bus_name,volume_db,mute
-Master,0.0,false
-Music,-12.0,false
-Sfx,-6.020599842071533,true
-```
-
-Bus settings work on every platform, the Web included: the file lives in IndexedDB there and is written by autosave at the end of the frame.
-
-### In the editor
-
-The settings resource of the server is an `AudioBusListSettings`. At runtime the server holds it for you, so you never edit that one. Save one as a `.tres` file in `res://`, though, and it becomes a **preset**: a set of values the game applies in one go, such as a "Night mode" with quiet music. A preset only lists the buses it cares about; every other bus keeps its value when the preset is applied.
-
-When you select such a file, the Inspector shows a small mixer of your player buses instead of a plain array. Each row is one player bus of the project's layout. Its checkbox says whether the preset lists the bus: checking it adds the bus with its layout values, unchecking removes it again, and unlisted rows show the layout values greyed out. The slider sets the volume in dB, and the **Mute** checkbox sits next to it. Since bus names come from the layout, you can't type a name that doesn't exist. This night mode preset lists only Music, at -18 dB and muted:
-
-![Inspector of an AudioBusListSettings preset with a mixer: Master, Music and Sfx, Music checked at -18 dB and muted](images/Audio-Settings/insp-audio-bus-list-mixer.png)
-
-The mixer only shows what the project stores. With **Store Solo** turned on, a **Solo** column appears; with **Store Volume** off, the sliders disappear:
-
-![The same preset with Store Solo turned on: a Solo column next to Mute](images/Audio-Settings/insp-audio-bus-list-mixer-solo.png)
-
-### Project settings
-
-All entries are under **Project Settings > Settings** (turn on **Advanced Settings**). **General** is shared by all settings servers: the folder of the files (`user://settings`), the default format (INI), whether only changed values are written, autosave, and how long a change waits for confirmation. See [Settings Servers](Settings-Servers#choose-where-and-in-which-format-settings-are-stored) for the details.
-
-![Project Settings, Settings > General](images/Audio-Settings/ps-settings-general.png)
-
-**Audio Bus** holds everything specific to the buses. **Player Buses** lists the buses the player controls, for example `["Music", "Sfx", "Voice"]`; leave it empty for all buses of the layout. **Store Volume**, **Store Mute** and **Store Solo** pick the values the player may change. **File Name** is the name of the file without extension (`audio_bus`); it may contain a subfolder such as `profiles/audio_bus`. **Override Format** with **Format** stores this domain in another format than the general default, for example CSV.
-
-![Project Settings, Settings > Audio Bus](images/Audio-Settings/ps-settings-audio-bus.png)
-
-The server reads these settings once, when it is created. It also has properties of the same names (`player_buses`, `store_volume`, `store_mute`, `store_solo`) that you can change at runtime; a change takes effect on the next load or apply.
-
-### API
-
-`AudioBusSettingsServer` is an engine singleton that starts by itself, so there is nothing to set up. The first example sets and reads the volume and mute of two buses, then applies, saves and loads. Volumes go in dB or linear (`0.0` is silent, `1.0` is 0 dB). By default, every change is applied to `AudioServer` at once and saved at the end of the frame; with `apply_mode = APPLY_MODE_MANUAL` changes wait for `apply()`, which suits a menu with **Apply** and **Cancel** buttons. In C#, the static class has the methods of the server itself; the methods of the base class `SettingsServer` (`Apply()`, `Save()`, `Load()`) go through `Singleton`. Full API: [AudioBusSettingsServer](Class-AudioBusSettingsServer).
-
-The C++ examples on this page aren't compiled; godot-cpp has no generated classes for this engine's own classes unless you regenerate `extension_api.json` with this engine (`--dump-extension-api`), so they use `Engine::get_singleton()->get_singleton()` and `call()`, which work with any godot-cpp.
+In C#, `Apply()`, `Save()` and `Load()` of the base class go through `Singleton`. The C++ examples use `call()`, because godot-cpp only has classes for this engine's own types if you regenerate `extension_api.json` with it.
 
 **GDScript**
 ```gdscript
@@ -125,7 +108,6 @@ func _ready() -> void:
 	buses.load()
 	buses.apply()
 ```
-
 **C#**
 ```csharp
 using Godot;
@@ -154,7 +136,6 @@ public partial class AudioOptions : Node
     }
 }
 ```
-
 **C++ (GDExtension)**
 ```cpp
 #include <godot_cpp/classes/engine.hpp>
@@ -193,15 +174,13 @@ public:
 	}
 };
 ```
-
-Output of the GDScript version:
+Output:
 
 ```text
 -12.0
 true
 ```
-
-Applying a preset is one call. The server remembers the preset as long as the values still match it, so an options menu can show its name, and switch to "Custom" as soon as the player moves a slider. `matches_preset()` tells you whether the current values match any preset, which helps if you offer several. The current preset isn't saved; after a restart, use `matches_preset()` to find it again.
+Apply a preset with one call. The server remembers it until a value changes, so the menu can show the preset's name, or "Custom".
 
 **GDScript**
 ```gdscript
@@ -221,7 +200,6 @@ func _ready() -> void:
 	print(AudioBusSettingsServer.is_custom())  # true
 	print(AudioBusSettingsServer.matches_preset(night_mode))  # false
 ```
-
 **C#**
 ```csharp
 using Godot;
@@ -245,7 +223,6 @@ public partial class AudioPresets : Node
     }
 }
 ```
-
 **C++ (GDExtension)**
 ```cpp
 #include <godot_cpp/classes/engine.hpp>
@@ -282,8 +259,7 @@ public:
 	}
 };
 ```
-
-Output of the GDScript version:
+Output:
 
 ```text
 -18.0
@@ -291,10 +267,13 @@ true
 true
 false
 ```
+### A volume slider
 
-### UI / Control
+The slider sets the volume while the player drags and follows `bus_volume_changed`, so it stays right after a reset, a preset or a second slider.
 
-A volume slider is the one place where you need a signal. The script below is for an `HSlider` that controls one bus. It reads the current value in `_ready()`, sets the bus volume while the player drags, and follows `bus_volume_changed`, so it stays right when the volume changes somewhere else: a second slider, **Reset**, a preset or a loaded profile. It updates itself with `set_value_no_signal()`, which doesn't fire `value_changed` again, so there is no loop. Autosave writes the file anyway; the `save()` on release just writes it at once. Add one `HSlider` per player bus to your options menu, attach the script and set **Bus**. The volume must be stored (**Store Volume**, on by default), otherwise the setter only prints a warning.
+1. Add an `HSlider` to your options menu, one per player bus.
+2. Attach the script below.
+3. Set **Bus** in the Inspector, for example to `Music`.
 
 **GDScript**
 ```gdscript
@@ -324,7 +303,6 @@ func _on_bus_volume_changed(bus_name: StringName, volume_db: float) -> void:
 	if bus_name == bus:
 		set_value_no_signal(db_to_linear(volume_db))  # no value_changed, no loop
 ```
-
 **C#**
 ```csharp
 using Godot;
@@ -366,7 +344,6 @@ public partial class VolumeSlider : HSlider
     }
 }
 ```
-
 **C++ (GDExtension)**
 
 Register it with `GDREGISTER_RUNTIME_CLASS(VolumeSlider);`, so that it runs in the game and not in the editor.
@@ -424,30 +401,37 @@ public:
 	}
 };
 ```
-
 ## Audio Devices
-
-### Overview
-
-`AudioDeviceSettingsServer` is the settings domain `audio_device`. It stores the output and the input device by name, and `Default` follows the system's default device. Device names come from the active audio driver (`AudioServer.get_output_device_list()`), so they only mean something on the same machine. When the stored device isn't there (the headset is unplugged, or the file came from another machine), the server falls back to `Default` without an error, and the file keeps the old name until it's saved again. Plug the headset back in and the next start uses it.
-
-Not every platform lets a game pick the device. Device selection works with WASAPI (Windows), PulseAudio and ALSA (Linux) and CoreAudio (macOS). On Android, iOS and the Web the system or the browser picks the device, and `is_device_selection_supported()` returns `false`, so you can hide the option there. The input device also needs **Audio > Driver > Enable Input**.
-
-### In the editor
-
-The settings resource is an `AudioDeviceSettings` with the output and the input device name. The server holds it at runtime; you rarely need it in the Inspector.
-
-![Inspector of an AudioDeviceSettings resource](images/Audio-Settings/insp-audio-device-settings.png)
 
 ### Project settings
 
-**Project Settings > Settings > Audio Device** has the file name (`audio_device`, so `user://settings/audio_device.ini` by default) and the format override. The **General** entries described for the [buses](#project-settings) apply here as well. Device settings are a single record, so they are never stored as CSV.
+**Project Settings > Settings > Audio Device** has the file name (`audio_device`) and the format override; **General** applies as for the buses. For the input device, also turn on **Audio > Driver > Enable Input**.
 
 ![Project Settings, Settings > Audio Device](images/Audio-Settings/ps-settings-audio-device.png)
 
-### API
+### The settings resource
 
-`AudioDeviceSettingsServer` starts by itself and works like the bus server. The example sets the devices where the driver supports it, reads them, then applies, saves and loads. In C#, the methods of `SettingsServer` (`Apply()`, `Save()`, `Load()`) go through `Singleton` here as well. Full API: [AudioDeviceSettingsServer](Class-AudioDeviceSettingsServer).
+An `AudioDeviceSettings` holds the output and the input device by name; `Default` follows the system's default device. The server keeps it at runtime, so you rarely open it in the Inspector.
+
+![Inspector of an AudioDeviceSettings resource](images/Audio-Settings/insp-audio-device-settings.png)
+
+### The file
+
+Once the player picks a device, `user://settings/audio_device.ini` stores its name; a device left at `Default` isn't written. The name depends on the machine:
+
+```ini
+[root]
+$type=AudioDeviceSettings
+$format_version=1
+output_device=Speakers (USB Audio)
+metadata/settings_version=1
+```
+
+If the device is missing at the next start, for example an unplugged headset, the server uses `Default` and keeps the name in the file.
+
+### Using the API
+
+Device selection works with WASAPI (Windows), PulseAudio and ALSA (Linux) and CoreAudio (macOS). On Android, iOS and the Web the system picks the device, and `is_device_selection_supported()` returns `false`.
 
 **GDScript**
 ```gdscript
@@ -474,7 +458,6 @@ func _ready() -> void:
 	devices.load()
 	devices.apply()
 ```
-
 **C#**
 ```csharp
 using Godot;
@@ -506,7 +489,6 @@ public partial class DeviceOptions : Node
     }
 }
 ```
-
 **C++ (GDExtension)**
 ```cpp
 #include <godot_cpp/classes/audio_server.hpp>
@@ -548,17 +530,18 @@ public:
 	}
 };
 ```
-
-Output of the GDScript version on a driver without device selection:
+Output on a driver without device selection:
 
 ```text
 Default
 Default
 ```
+### An output device button
 
-### UI / Control
+The button lists the driver's devices, selects the current one, saves the player's pick and follows `output_device_changed`. Where selection isn't supported, it is disabled.
 
-An `OptionButton` that picks the output device. It fills itself with the devices of the driver in `_ready()`, selects the current one, and sets the device and saves when the player picks an item. It also follows `output_device_changed`, for when the device changes somewhere else (**Reset**, a loaded file, a cancelled confirmation). `select()` doesn't emit `item_selected`, so there is no loop. Where the driver can't switch the device, the button is disabled and shows only `Default`.
+1. Add an `OptionButton` to your options menu.
+2. Attach the script below.
 
 **GDScript**
 ```gdscript
@@ -585,7 +568,6 @@ func _select_device(device: String) -> void:
 			select(i)  # select() doesn't emit item_selected: no loop
 			return
 ```
-
 **C#**
 ```csharp
 using Godot;
@@ -626,7 +608,6 @@ public partial class OutputDeviceButton : OptionButton
     }
 }
 ```
-
 **C++ (GDExtension)**
 
 Register it with `GDREGISTER_RUNTIME_CLASS(OutputDeviceButton);`, so that it runs in the game and not in the editor.
@@ -677,10 +658,9 @@ public:
 	}
 };
 ```
-
 ## Further
 
-- [Settings Servers](Settings-Servers): what all settings servers share: [Apply and Cancel buttons](Settings-Servers#add-apply-and-cancel-buttons), [confirming a change](Settings-Servers#ask-the-player-to-keep-a-risky-change), [file paths and formats](Settings-Servers#choose-where-and-in-which-format-settings-are-stored), [failed loads](Settings-Servers#react-when-a-file-cant-be-loaded-or-saved).
+- [Settings Servers](Settings-Servers): [Apply and Cancel buttons](Settings-Servers#add-apply-and-cancel-buttons), [confirming a change](Settings-Servers#ask-the-player-to-keep-a-risky-change), [other file formats](Settings-Servers#choose-where-and-in-which-format-settings-are-stored), [failed loads](Settings-Servers#react-when-a-file-cant-be-loaded-or-saved).
 - Class reference: [AudioBusSettingsServer](Class-AudioBusSettingsServer), [AudioBusListSettings](Class-AudioBusListSettings), [AudioBusSettings](Class-AudioBusSettings), [AudioDeviceSettingsServer](Class-AudioDeviceSettingsServer), [AudioDeviceSettings](Class-AudioDeviceSettings), [SettingsServer](Class-SettingsServer), [ListSettingsServer](Class-ListSettingsServer).
 - [Audio Mixer](Audio-Mixer): channels with queues, fades and ducking on top of the buses.
 

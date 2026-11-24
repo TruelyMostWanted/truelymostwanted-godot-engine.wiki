@@ -5,6 +5,43 @@
 Settings server for the player camera: field of view, clip planes and motion values.
 
 <!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [far_changed(far: `float`)](#far_changedfar-float)<br>
+&emsp;5.2\. [field_of_view_changed(fov: `float`)](#field_of_view_changedfov-float)<br>
+&emsp;5.3\. [head_bob_intensity_changed(intensity: `float`)](#head_bob_intensity_changedintensity-float)<br>
+&emsp;5.4\. [keep_aspect_changed(keep_aspect: `Camera3D.KeepAspect`)](#keep_aspect_changedkeep_aspect-camera3dkeepaspect)<br>
+&emsp;5.5\. [motion_blur_intensity_changed(intensity: `float`)](#motion_blur_intensity_changedintensity-float)<br>
+&emsp;5.6\. [near_changed(near: `float`)](#near_changednear-float)<br>
+&emsp;5.7\. [shake_intensity_changed(intensity: `float`)](#shake_intensity_changedintensity-float)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [add_camera](#add_camera)<br>
+&emsp;6.2\. [apply_to_cameras](#apply_to_cameras)<br>
+&emsp;6.3\. [get_camera_group](#get_camera_group)<br>
+&emsp;6.4\. [get_far](#get_far)<br>
+&emsp;6.5\. [get_field_of_view](#get_field_of_view)<br>
+&emsp;6.6\. [get_head_bob_intensity](#get_head_bob_intensity)<br>
+&emsp;6.7\. [get_keep_aspect](#get_keep_aspect)<br>
+&emsp;6.8\. [get_managed_cameras](#get_managed_cameras)<br>
+&emsp;6.9\. [get_motion_blur_intensity](#get_motion_blur_intensity)<br>
+&emsp;6.10\. [get_near](#get_near)<br>
+&emsp;6.11\. [get_shake_intensity](#get_shake_intensity)<br>
+&emsp;6.12\. [has_camera](#has_camera)<br>
+&emsp;6.13\. [is_enabled](#is_enabled)<br>
+&emsp;6.14\. [remove_camera](#remove_camera)<br>
+&emsp;6.15\. [set_enabled](#set_enabled)<br>
+&emsp;6.16\. [set_far](#set_far)<br>
+&emsp;6.17\. [set_field_of_view](#set_field_of_view)<br>
+&emsp;6.18\. [set_head_bob_intensity](#set_head_bob_intensity)<br>
+&emsp;6.19\. [set_keep_aspect](#set_keep_aspect)<br>
+&emsp;6.20\. [set_motion_blur_intensity](#set_motion_blur_intensity)<br>
+&emsp;6.21\. [set_near](#set_near)<br>
+&emsp;6.22\. [set_shake_intensity](#set_shake_intensity)
 <!-- /toc -->
 
 ## Description

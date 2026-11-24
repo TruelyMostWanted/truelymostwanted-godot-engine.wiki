@@ -5,6 +5,26 @@
 Settings server for texture streaming: on or off, VRAM budget and mip levels.
 
 <!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [get_max_lod](#get_max_lod)<br>
+&emsp;5.2\. [get_memory_budget_bytes_used](#get_memory_budget_bytes_used)<br>
+&emsp;5.3\. [get_memory_budget_mb](#get_memory_budget_mb)<br>
+&emsp;5.4\. [get_min_lod](#get_min_lod)<br>
+&emsp;5.5\. [get_unsupported_setting_names](#get_unsupported_setting_names)<br>
+&emsp;5.6\. [is_enabled](#is_enabled)<br>
+&emsp;5.7\. [is_memory_budget_enabled](#is_memory_budget_enabled)<br>
+&emsp;5.8\. [is_renderer_supported](#is_renderer_supported)<br>
+&emsp;5.9\. [set_enabled](#set_enabled)<br>
+&emsp;5.10\. [set_max_lod](#set_max_lod)<br>
+&emsp;5.11\. [set_memory_budget_enabled](#set_memory_budget_enabled)<br>
+&emsp;5.12\. [set_memory_budget_mb](#set_memory_budget_mb)<br>
+&emsp;5.13\. [set_min_lod](#set_min_lod)
 <!-- /toc -->
 
 ## Description

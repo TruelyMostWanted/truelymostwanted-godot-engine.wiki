@@ -5,6 +5,20 @@
 The stored volume, mute and solo values of one audio bus.
 
 <!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [get_volume_linear](#get_volume_linear)<br>
+&emsp;5.2\. [set_volume_linear](#set_volume_linear)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [bus_name](#bus_name)<br>
+&emsp;6.2\. [mute](#mute)<br>
+&emsp;6.3\. [solo](#solo)<br>
+&emsp;6.4\. [volume_db](#volume_db)
 <!-- /toc -->
 
 ## Description

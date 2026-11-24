@@ -5,6 +5,31 @@
 Settings server for graphics presets (Low, Medium, High, Ultra, Custom) over the four video settings domains.
 
 <!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [preset_changed(name: `String`)](#preset_changedname-string)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [add_preset](#add_preset)<br>
+&emsp;6.2\. [apply_preset](#apply_preset)<br>
+&emsp;6.3\. [create_builtin_preset](#create_builtin_preset)<br>
+&emsp;6.4\. [detect_preset](#detect_preset)<br>
+&emsp;6.5\. [get_builtin_preset_names](#get_builtin_preset_names)<br>
+&emsp;6.6\. [get_current_preset](#get_current_preset)<br>
+&emsp;6.7\. [get_custom_preset_name](#get_custom_preset_name)<br>
+&emsp;6.8\. [get_preset](#get_preset)<br>
+&emsp;6.9\. [get_preset_names](#get_preset_names)<br>
+&emsp;6.10\. [get_presets](#get_presets)<br>
+&emsp;6.11\. [has_preset](#has_preset)<br>
+&emsp;6.12\. [is_custom](#is_custom)<br>
+&emsp;6.13\. [matches_preset](#matches_preset)<br>
+&emsp;6.14\. [reload_presets](#reload_presets)<br>
+&emsp;6.15\. [remove_preset](#remove_preset)<br>
+&emsp;6.16\. [suggest_preset](#suggest_preset)
 <!-- /toc -->
 
 ## Description

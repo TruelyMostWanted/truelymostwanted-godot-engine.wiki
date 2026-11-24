@@ -5,6 +5,38 @@
 Settings server for the shadow atlases (size, bit depth, quadrant subdivisions) and the soft shadow filter quality.
 
 <!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [directional_shadow_atlas_size_changed(size: `int`)](#directional_shadow_atlas_size_changedsize-int)<br>
+&emsp;5.2\. [directional_soft_shadow_filter_quality_changed(quality: `RenderingServer.ShadowQuality`)](#directional_soft_shadow_filter_quality_changedquality-renderingservershadowquality)<br>
+&emsp;5.3\. [positional_shadow_atlas_size_changed(size: `int`)](#positional_shadow_atlas_size_changedsize-int)<br>
+&emsp;5.4\. [positional_soft_shadow_filter_quality_changed(quality: `RenderingServer.ShadowQuality`)](#positional_soft_shadow_filter_quality_changedquality-renderingservershadowquality)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [add_viewport](#add_viewport)<br>
+&emsp;6.2\. [get_directional_shadow_atlas_size](#get_directional_shadow_atlas_size)<br>
+&emsp;6.3\. [get_directional_soft_shadow_filter_quality](#get_directional_soft_shadow_filter_quality)<br>
+&emsp;6.4\. [get_positional_shadow_atlas_quadrant_subdiv](#get_positional_shadow_atlas_quadrant_subdiv)<br>
+&emsp;6.5\. [get_positional_shadow_atlas_size](#get_positional_shadow_atlas_size)<br>
+&emsp;6.6\. [get_positional_soft_shadow_filter_quality](#get_positional_soft_shadow_filter_quality)<br>
+&emsp;6.7\. [get_unsupported_setting_names](#get_unsupported_setting_names)<br>
+&emsp;6.8\. [get_viewport_group](#get_viewport_group)<br>
+&emsp;6.9\. [has_viewport](#has_viewport)<br>
+&emsp;6.10\. [is_directional_shadow_16_bits_enabled](#is_directional_shadow_16_bits_enabled)<br>
+&emsp;6.11\. [is_positional_shadow_atlas_16_bits_enabled](#is_positional_shadow_atlas_16_bits_enabled)<br>
+&emsp;6.12\. [is_renderer_supported](#is_renderer_supported)<br>
+&emsp;6.13\. [remove_viewport](#remove_viewport)<br>
+&emsp;6.14\. [set_directional_shadow_16_bits](#set_directional_shadow_16_bits)<br>
+&emsp;6.15\. [set_directional_shadow_atlas_size](#set_directional_shadow_atlas_size)<br>
+&emsp;6.16\. [set_directional_soft_shadow_filter_quality](#set_directional_soft_shadow_filter_quality)<br>
+&emsp;6.17\. [set_positional_shadow_atlas_16_bits](#set_positional_shadow_atlas_16_bits)<br>
+&emsp;6.18\. [set_positional_shadow_atlas_quadrant_subdiv](#set_positional_shadow_atlas_quadrant_subdiv)<br>
+&emsp;6.19\. [set_positional_shadow_atlas_size](#set_positional_shadow_atlas_size)<br>
+&emsp;6.20\. [set_positional_soft_shadow_filter_quality](#set_positional_soft_shadow_filter_quality)
 <!-- /toc -->
 
 ## Description

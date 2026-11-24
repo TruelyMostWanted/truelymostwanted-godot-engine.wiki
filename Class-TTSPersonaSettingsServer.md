@@ -5,6 +5,23 @@
 Settings server for the player's text-to-speech personas and the player's default persona.
 
 <!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [add_persona](#add_persona)<br>
+&emsp;5.2\. [get_default_persona](#get_default_persona)<br>
+&emsp;5.3\. [get_missing_voice_personas](#get_missing_voice_personas)<br>
+&emsp;5.4\. [get_persona](#get_persona)<br>
+&emsp;5.5\. [get_persona_names](#get_persona_names)<br>
+&emsp;5.6\. [get_persona_value](#get_persona_value)<br>
+&emsp;5.7\. [has_persona](#has_persona)<br>
+&emsp;5.8\. [remove_persona](#remove_persona)<br>
+&emsp;5.9\. [set_default_persona](#set_default_persona)<br>
+&emsp;5.10\. [set_persona_value](#set_persona_value)
 <!-- /toc -->
 
 ## Description

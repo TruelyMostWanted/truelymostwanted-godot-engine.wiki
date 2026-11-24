@@ -5,6 +5,17 @@
 One bus in the settings file of [AudioBusSettingsServer](Class-AudioBusSettingsServer).
 
 <!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [bus_name](#bus_name)<br>
+&emsp;5.2\. [mute](#mute)<br>
+&emsp;5.3\. [solo](#solo)<br>
+&emsp;5.4\. [volume_db](#volume_db)
 <!-- /toc -->
 
 ## Description

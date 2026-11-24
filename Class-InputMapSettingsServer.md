@@ -5,6 +5,35 @@
 Settings server for the player's events of the [InputMap](Class-InputMap) actions, mirrored as [InputActions](Class-InputActions).
 
 <!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Enumerations](#enumerations)<br>
+&emsp;5.1\. [enum SaveMode](#enum-savemode)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [add_event](#add_event)<br>
+&emsp;6.2\. [clear_event](#clear_event)<br>
+&emsp;6.3\. [events_to_text](#events_to_text)<br>
+&emsp;6.4\. [find_conflicts](#find_conflicts)<br>
+&emsp;6.5\. [get_action_deadzone](#get_action_deadzone)<br>
+&emsp;6.6\. [get_action_names](#get_action_names)<br>
+&emsp;6.7\. [get_event](#get_event)<br>
+&emsp;6.8\. [get_event_label](#get_event_label)<br>
+&emsp;6.9\. [get_events](#get_events)<br>
+&emsp;6.10\. [get_input_action](#get_input_action)<br>
+&emsp;6.11\. [get_slot_count](#get_slot_count)<br>
+&emsp;6.12\. [has_action](#has_action)<br>
+&emsp;6.13\. [rebind](#rebind)<br>
+&emsp;6.14\. [remove_event](#remove_event)<br>
+&emsp;6.15\. [reset_action](#reset_action)<br>
+&emsp;6.16\. [reset_all](#reset_all)<br>
+&emsp;6.17\. [set_action_deadzone](#set_action_deadzone)<br>
+&emsp;6.18\. [text_to_events](#text_to_events)<br>
+7\. [Property Descriptions](#property-descriptions)<br>
+&emsp;7.1\. [save_mode](#save_mode)
 <!-- /toc -->
 
 ## Description
