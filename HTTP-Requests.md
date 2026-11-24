@@ -1,212 +1,209 @@
 # HTTP requests
 
-`HTTPRequestTarget` is a `Resource` that describes one HTTP request: URL, method, query, headers and a typed body (none, text, JSON, URL-encoded form, binary). It can be edited in the Inspector, saved as `.tres` and reused by many nodes. `{name}` placeholders are filled from a dictionary when the request is sent. `HTTPRequest.request_target()` sends it, and the answer arrives as an `HTTPResponse` (result, status code, headers, body, helpers) through the new signal `response_received`, which is emitted for every request, also for `request()` and `request_raw()`.
-
-Full API: [HTTPRequestTarget](Class-HTTPRequestTarget), [HTTPResponse](Class-HTTPResponse), [HTTPRequest](Class-HTTPRequest).
+Describe a web request once, as a resource, and send it from anywhere with different values: a leaderboard upload, a login, a news feed. An `HTTPRequestTarget` holds the URL, method, query, headers and a typed body with `{name}` placeholders; `HTTPRequest.request_target()` fills them in and sends it, and the answer arrives as an `HTTPResponse`.
 
 <!-- toc -->
 **Contents**
 
-1\. [Send a request described by a resource](#send-a-request-described-by-a-resource)<br>
-2\. [Edit a request in the Inspector](#edit-a-request-in-the-inspector)<br>
-3\. [Fill placeholders](#fill-placeholders)<br>
-4\. [Encode the query and the body](#encode-the-query-and-the-body)<br>
-5\. [Set options per request](#set-options-per-request)<br>
-6\. [Class names in C#](#class-names-in-c)<br>
-7\. [Platforms](#platforms)<br>
-8\. [Limitations](#limitations)
+1\. [How it works](#how-it-works)<br>
+2\. [Post a score as JSON](#post-a-score-as-json)<br>
+3\. [Describe the request in the Inspector](#describe-the-request-in-the-inspector)<br>
+4\. [Check what will be sent](#check-what-will-be-sent)<br>
+5\. [Give one request a shorter timeout](#give-one-request-a-shorter-timeout)<br>
+6\. [Platforms](#platforms)<br>
+7\. [Limitations](#limitations)
 <!-- /toc -->
 
-## Send a request described by a resource
+## How it works
 
-Saved target (`echo_target.tres`), created in the Inspector or in code:
+When a target is sent, every `{name}` in `url`, `headers`, `query` and the body is replaced by the matching entry of a `variables` dictionary; unknown placeholders stay as they are. The query is URI-encoded, placeholders in `url` are not (they may hold a host or several path segments), so put user input into `query`. The body type decides the encoding and the `Content-Type`: text, JSON, URL-encoded form or binary. The node's new signal `response_received` delivers an `HTTPResponse` with result, status code, headers and body, for every request, also for `request()`. In C#, the classes are called `HttpRequestTarget` and `HttpResponse`.
 
-```ini
-[gd_resource type="HTTPRequestTarget" format=3]
+Full API: [HTTPRequestTarget](Class-HTTPRequestTarget), [HTTPResponse](Class-HTTPResponse), [HTTPRequest](Class-HTTPRequest).
 
-[resource]
-url = "http://127.0.0.1:{port}/players/{id}"
-method = 2
-query = { "page": 2, "q": "{term}" }
-headers = { "X-Player": "{player}" }
-body_type = 2
-body_fields = { "name": "{player}", "score": 100 }
-timeout = 5.0
-```
+## Post a score as JSON
 
 **GDScript**
 ```gdscript
-var http := HTTPRequest.new()
-add_child(http)
-http.response_received.connect(_on_response_received)
+func _ready() -> void:
+	var http := HTTPRequest.new()
+	add_child(http)
+	http.response_received.connect(_on_response_received)
 
-var target := HTTPRequestTarget.new()
-target.url = "https://example.com/api/players/{id}"
-target.method = HTTPClient.METHOD_POST
-target.query = { "page": 2, "q": "{term}" }
-target.headers = { "Authorization": "Bearer {token}" }
-target.body_type = HTTPRequestTarget.BODY_TYPE_JSON
-target.body_fields = { "name": "{player}", "score": 100 }
-
-var err := http.request_target(target, { "id": 7, "term": "red apple", "token": "abc", "player": "Ada" })
-if err != OK:
-    push_error("request_target failed: %s" % error_string(err))
+	var target := HTTPRequestTarget.new()
+	target.url = "https://example.com/api/players/{id}"
+	target.method = HTTPClient.METHOD_POST
+	target.headers = { "Authorization": "Bearer {token}" }
+	target.body_type = HTTPRequestTarget.BODY_TYPE_JSON
+	target.body_fields = { "name": "{player}", "score": 100 }
+	http.request_target(target, { "id": 7, "token": "abc", "player": "Ada" })
 
 func _on_response_received(response: HTTPResponse) -> void:
-    if response.is_success():
-        print(response.status_code, " ", response.get_json())
-    else:
-        print("Request failed: ", response.result, " ", response.status_code)
+	if response.is_success():
+		print(response.status_code, " ", response.get_json())
+	else:
+		print("Request failed: ", response.result, " ", response.status_code)
 ```
 
 **C#**
 ```csharp
-var http = new HttpRequest();
-AddChild(http);
-http.ResponseReceived += OnResponseReceived;
-
-var target = new HttpRequestTarget
+public override void _Ready()
 {
-    Url = "https://example.com/api/players/{id}",
-    Method = HttpClient.Method.Post,
-    Query = new Godot.Collections.Dictionary { { "page", 2 }, { "q", "{term}" } },
-    Headers = new Godot.Collections.Dictionary { { "Authorization", "Bearer {token}" } },
-    BodyType = HttpRequestTarget.BodyTypeEnum.Json,
-    BodyFields = new Godot.Collections.Dictionary { { "name", "{player}" }, { "score", 100 } },
-};
-var variables = new Godot.Collections.Dictionary { { "id", 7 }, { "term", "red apple" }, { "token", "abc" }, { "player", "Ada" } };
-Error err = http.RequestTarget(target, variables);
+    var http = new HttpRequest();
+    AddChild(http);
+    http.ResponseReceived += OnResponseReceived;
+
+    var target = new HttpRequestTarget
+    {
+        Url = "https://example.com/api/players/{id}",
+        Method = HttpClient.Method.Post,
+        Headers = new Godot.Collections.Dictionary { { "Authorization", "Bearer {token}" } },
+        BodyType = HttpRequestTarget.BodyTypeEnum.Json,
+        BodyFields = new Godot.Collections.Dictionary { { "name", "{player}" }, { "score", 100 } },
+    };
+    http.RequestTarget(target, new Godot.Collections.Dictionary { { "id", 7 }, { "token", "abc" }, { "player", "Ada" } });
+}
 
 private void OnResponseReceived(HttpResponse response)
 {
     if (response.IsSuccess())
+    {
         GD.Print(response.StatusCode, " ", response.GetJson());
+    }
     else
+    {
         GD.Print("Request failed: ", response.Result, " ", response.StatusCode);
+    }
 }
 ```
 
 **C++ (GDExtension)**
 ```cpp
-#include <godot_cpp/classes/http_client.hpp>
-#include <godot_cpp/classes/http_request.hpp>
-#include <godot_cpp/classes/http_request_target.hpp>
-#include <godot_cpp/classes/http_response.hpp>
-#include <godot_cpp/variant/utility_functions.hpp>
+void Leaderboard::_ready() {
+	HTTPRequest *http = memnew(HTTPRequest);
+	add_child(http);
+	http->connect("response_received", callable_mp(this, &Leaderboard::on_response_received));
 
-using namespace godot;
+	Ref<HTTPRequestTarget> target;
+	target.instantiate();
+	target->set_url("https://example.com/api/players/{id}");
+	target->set_method(HTTPClient::METHOD_POST);
+	target->set_body_type(HTTPRequestTarget::BODY_TYPE_JSON);
+	Dictionary fields;
+	fields["name"] = "{player}";
+	fields["score"] = 100;
+	target->set_body_fields(fields);
 
-void MyNode::_ready() {
-    HTTPRequest *request = memnew(HTTPRequest);
-    add_child(request);
-    request->connect("response_received", callable_mp(this, &MyNode::_on_response_received));
-
-    Ref<HTTPRequestTarget> target;
-    target.instantiate();
-    target->set_url("https://example.com/api/players/{id}");
-    target->set_method(HTTPClient::METHOD_POST);
-    target->set_body_type(HTTPRequestTarget::BODY_TYPE_JSON);
-    Dictionary fields;
-    fields["name"] = "{player}";
-    fields["score"] = 100;
-    target->set_body_fields(fields);
-
-    Dictionary variables;
-    variables["id"] = 7;
-    variables["player"] = "Ada";
-    request->request_target(target, variables);
+	Dictionary variables;
+	variables["id"] = 7;
+	variables["player"] = "Ada";
+	http->request_target(target, variables);
 }
 
-void MyNode::_on_response_received(const Ref<HTTPResponse> &p_response) {
-    UtilityFunctions::print(p_response->get_status_code(), " ", p_response->get_json());
+void Leaderboard::on_response_received(const Ref<HTTPResponse> &p_response) {
+	UtilityFunctions::print(p_response->get_status_code(), " ", p_response->get_json());
 }
 ```
 
-## Edit a request in the Inspector
+Send one request at a time per `HTTPRequest` node; use one node per parallel request.
 
-In the Inspector only the body fields of the selected body type are shown (`body_text`, `body_fields` or `body_data`), plus a read-only **Request Preview**.
+## Describe the request in the Inspector
 
-## Fill placeholders
+Create an `HTTPRequestTarget` (**New Resource... > HTTPRequestTarget**), fill in the URL, method and body, and save it, for example as `res://api/post_score.tres`. The **Body** group shows only the fields the chosen type uses (for JSON: **Fields**, and **Text** for a body without fields). Then send it with `http.request_target(load("res://api/post_score.tres"), variables)`.
 
-`{name}` in `url`, `headers`, `query`, `body_text` and `body_fields` (also inside nested arrays and dictionaries) is replaced by the matching entry of `variables`, converted to a string. Unknown placeholders stay unchanged; `body_data` is never changed. Placeholders in `url` are not URI-encoded (one can hold a host or several path segments); put user input into `query`, which is encoded. In a JSON body the filled value is escaped.
+![Inspector of an HTTPRequestTarget with a JSON body](images/HTTP-Requests/insp-http-request-target.png)
 
+A target with a query, saved as `.tres`:
+
+```ini
+[gd_resource type="HTTPRequestTarget" format=3]
+
+[resource]
+url = "https://example.com/api/players/{id}"
+method = 2
+query = {
+"page": 2,
+"q": "{term}"
+}
+headers = {
+"Authorization": "Bearer {token}"
+}
+body_type = 2
+body_fields = {
+"name": "{player}",
+"score": 100
+}
+```
+
+## Check what will be sent
+
+The `build_*()` methods return what `request_target()` would send, for a test or a log.
+
+**GDScript**
 ```gdscript
-print(target.build_url(variables))      # https://example.com/api/players/7?page=2&q=red%20apple
-print(target.build_headers(variables))  # ["Authorization: Bearer abc", "Content-Type: application/json"]
-print(target.build_body(variables).get_string_from_utf8())  # {"name":"Ada","score":100}
-print(HTTPRequestTarget.fill_placeholders("Hello {player}", variables))  # Hello Ada
+var variables := { "id": 7, "term": "red apple", "token": "abc", "player": "Ada" }
+print(target.build_url(variables))
+print(target.build_headers(variables))
+print(target.build_body(variables).get_string_from_utf8())
 ```
+
+**C#**
 ```csharp
+var variables = new Godot.Collections.Dictionary { { "id", 7 }, { "term", "red apple" }, { "token", "abc" }, { "player", "Ada" } };
 GD.Print(target.BuildUrl(variables));
-GD.Print(HttpRequestTarget.FillPlaceholders("Hello {player}", variables));
+GD.Print(target.BuildHeaders(variables));
+GD.Print(target.BuildBody(variables).GetStringFromUtf8());
 ```
+
+**C++ (GDExtension)**
 ```cpp
 UtilityFunctions::print(target->build_url(variables));
-UtilityFunctions::print(HTTPRequestTarget::fill_placeholders("Hello {player}", variables));
+UtilityFunctions::print(target->build_headers(variables));
+UtilityFunctions::print(target->build_body(variables).get_string_from_utf8());
 ```
 
-## Encode the query and the body
+Output for the target above, with the query `{ "page": 2, "q": "{term}" }`:
 
-- **Query:** keys and values are URI-encoded, an `Array` value repeats the key, a `null` value adds only the key (rules of `HTTPClient.query_string_from_dict()`). An existing query string in `url` is extended with `&`; a fragment stays at the end.
-- **None:** no body, no `Content-Type`. **Text:** `body_text`, `text/plain; charset=utf-8`.
-- **JSON:** `body_fields` through `JSON.stringify()`, `application/json`. **Form:** `body_fields` encoded like the query, `application/x-www-form-urlencoded`. For both, an empty `body_fields` sends `body_text` instead.
-- **Binary:** `body_data` unchanged, `application/octet-stream`.
-- **Content-Type** is added unless `headers` already has one (case-insensitive); your own header wins.
+```text
+https://example.com/api/players/7?page=2&q=red%20apple
+["Authorization: Bearer abc", "Content-Type: application/json"]
+{"name":"Ada","score":100}
+```
 
+`HTTPRequestTarget.encode_query({ "q": "red apple", "tag": ["a", "b"], "flag": null })` returns `q=red%20apple&tag=a&tag=b&flag`: an array repeats the key, `null` adds only the key. A `Content-Type` in your own `headers` wins over the one of the body type.
+
+## Give one request a shorter timeout
+
+`timeout`, `accept_gzip` and `max_redirects` of a target replace the node's values for that request only.
+
+**GDScript**
 ```gdscript
-print(HTTPRequestTarget.encode_query({ "q": "red apple", "tag": ["a", "b"], "flag": null }))
-# q=red%20apple&tag=a&tag=b&flag
-```
-```csharp
-GD.Print(HttpRequestTarget.EncodeQuery(new Godot.Collections.Dictionary { { "q", "red apple" }, { "tag", new Godot.Collections.Array { "a", "b" } }, { "flag", default } }));
-```
-```cpp
-Dictionary fields;
-fields["q"] = "red apple";
-fields["tag"] = Array::make("a", "b");
-fields["flag"] = Variant();
-UtilityFunctions::print(HTTPRequestTarget::encode_query(fields));
-```
-
-## Set options per request
-
-`timeout`, `accept_gzip` and `max_redirects` of the target replace the node's values for that one request; the node's properties do not change.
-
-```gdscript
-target.timeout = 5.0       # 0.0 disables the timeout
-target.accept_gzip = false
-target.max_redirects = 2   # -1 allows any number
+target.timeout = 5.0
+target.max_redirects = 2
 http.request_target(target, variables)
 ```
+
+**C#**
 ```csharp
 target.Timeout = 5.0;
-target.AcceptGzip = false;
 target.MaxRedirects = 2;
 http.RequestTarget(target, variables);
 ```
+
+**C++ (GDExtension)**
 ```cpp
 target->set_timeout(5.0);
-target->set_accept_gzip(false);
 target->set_max_redirects(2);
-request->request_target(target, variables);
+http->request_target(target, variables);
 ```
-
-## Class names in C#
-
-Godot writes acronyms in capitals (`HTTPRequest`, `HTTPClient`), so the new classes are `HTTPRequestTarget` and `HTTPResponse` in GDScript and C++. The C# glue turns them into `HttpRequestTarget` and `HttpResponse`, next to `HttpRequest` and `HttpClient`.
 
 ## Platforms
 
-Works on Windows, Linux, macOS, iOS.
-
-- **Android**: Needs the `INTERNET` permission in the export preset, as for `HTTPRequest`.
-- **Web**: The browser's fetch sends the request, so CORS applies. The browser may override some headers (for example `Accept-Encoding`). `max_redirects` is ignored. `use_threads` is ignored in single-threaded builds.
+All platforms. Android needs the `INTERNET` permission in the export preset. On the Web, the browser sends the request: CORS applies, some headers may be replaced, and `max_redirects` is ignored.
 
 ## Limitations
 
-- Not covered: retries, backoff, caching, request queues, authentication helpers (put tokens into `headers`, for example `Bearer {token}`), multipart bodies (build the body yourself and use `BODY_TYPE_BINARY` with your own `Content-Type`).
-- `CONNECT` cannot be sent through `HTTPRequest` (`HTTPClient` needs `host:port`); this was already true before.
-- Placeholders without a value stay in the text unchanged. Check your `variables`.
-- Do not start several requests on one `HTTPRequest` node at the same time; use one node per request, as with `request()`.
+- No retries, caching, request queues or multipart bodies (build a multipart body yourself and send it as binary with your own `Content-Type`).
+- `CONNECT` can't be sent through `HTTPRequest`.
+- Placeholders without a value stay in the text.
 
 Issue: #100

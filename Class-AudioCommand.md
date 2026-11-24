@@ -14,20 +14,21 @@ One action on an [AudioMixerServer](Class-AudioMixerServer) channel, stored as d
 5\. [Enumerations](#enumerations)<br>
 &emsp;5.1\. [enum Command](#enum-command)<br>
 &emsp;5.2\. [enum LoopMode](#enum-loopmode)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [channel](#channel)<br>
-&emsp;6.2\. [clip_name](#clip_name)<br>
-&emsp;6.3\. [command](#command)<br>
-&emsp;6.4\. [command_name](#command_name)<br>
-&emsp;6.5\. [fade_curve](#fade_curve)<br>
-&emsp;6.6\. [fade_time](#fade_time)<br>
-&emsp;6.7\. [group](#group)<br>
-&emsp;6.8\. [loop_mode](#loop_mode)<br>
-&emsp;6.9\. [pitch_scale](#pitch_scale)<br>
-&emsp;6.10\. [position](#position)<br>
-&emsp;6.11\. [queue_index](#queue_index)<br>
-&emsp;6.12\. [stream_path](#stream_path)<br>
-&emsp;6.13\. [volume_db](#volume_db)
+6\. [Properties per command](#properties-per-command)<br>
+7\. [Property Descriptions](#property-descriptions)<br>
+&emsp;7.1\. [channel](#channel)<br>
+&emsp;7.2\. [clip_name](#clip_name)<br>
+&emsp;7.3\. [command](#command)<br>
+&emsp;7.4\. [command_name](#command_name)<br>
+&emsp;7.5\. [fade_curve](#fade_curve)<br>
+&emsp;7.6\. [fade_time](#fade_time)<br>
+&emsp;7.7\. [group](#group)<br>
+&emsp;7.8\. [loop_mode](#loop_mode)<br>
+&emsp;7.9\. [pitch_scale](#pitch_scale)<br>
+&emsp;7.10\. [position](#position)<br>
+&emsp;7.11\. [queue_index](#queue_index)<br>
+&emsp;7.12\. [stream_path](#stream_path)<br>
+&emsp;7.13\. [volume_db](#volume_db)
 <!-- /toc -->
 
 ## Description
@@ -162,6 +163,30 @@ Whether the channel loops its current entry. C#: `AudioCommand.LoopModeEnum` (th
 | `LOOP_MODE_CHANNEL` | -1 | Keeps the `AudioMixerChannel.loop_current_entry` setting of the channel. |
 | `LOOP_MODE_OFF` | 0 | Turns `AudioMixerChannel.loop_current_entry` of the channel off. |
 | `LOOP_MODE_ON` | 1 | Turns `AudioMixerChannel.loop_current_entry` of the channel on, so the current entry repeats. |
+
+## Properties per command
+
+Each command uses only these properties; the others are ignored. `channel` is required by every command except `Stop All`. A `fade_time` of `-1.0` uses `AudioMixerChannel.default_fade_time` (`Stop All`: no fade).
+
+| Command | Properties used |
+|---|---|
+| `Play` | `stream_path` (empty: the queue entry at the cursor), `position`, `loop_mode` |
+| `Stop` | `fade_time` |
+| `Pause`, `Resume`, `Clear` | none besides `channel` |
+| `Toggle` | like `Stop` if the channel is playing (also when paused), otherwise like `Play` |
+| `Enqueue` | `stream_path` (required), `queue_index` (`-1`: at the end) |
+| `Dequeue` | `queue_index` (`-1`: the last entry) |
+| `Set Queue Index` | `queue_index`, `fade_time`, `loop_mode` |
+| `Play Next`, `Play Previous` | `fade_time`, `loop_mode` |
+| `Fade In` | `fade_time`, `fade_curve`, `loop_mode`, optionally `stream_path` |
+| `Fade Out` | `fade_time`, `fade_curve` |
+| `Cross Fade` | `stream_path` (required), `fade_time`, `fade_curve`, `loop_mode` |
+| `Set Volume` | `volume_db`, `fade_time` |
+| `Set Pitch` | `pitch_scale` (greater than `0`) |
+| `Seek` | `position` |
+| `Play One Shot` | `stream_path` (required), `volume_db`, `pitch_scale` |
+| `Switch To Clip` | `clip_name` (required) |
+| `Stop All` | `fade_time` |
 
 ## Property Descriptions
 

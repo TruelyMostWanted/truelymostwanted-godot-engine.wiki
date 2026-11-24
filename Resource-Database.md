@@ -1,113 +1,146 @@
 # Resource database
 
-`ResourceCache` only keeps raw pointers, and `ResourcePreloader` is a node that disappears with its scene. `ResourceDatabase` is a singleton that loads resources once, holds strong references and finds them again by path, key, type or pattern. A `PreloadList` resource names what to load: direct references, paths and [file manifests](File-Manifests), plus optional keys. While a resource is stored, `ResourceLoader.load()` of its path returns the stored instance.
-
-Full API: [ResourceDatabase](Class-ResourceDatabase), [PreloadList](Class-PreloadList), [FilesManifest](Class-FilesManifest).
+Load items, enemies or level data once and find them later by a short key, a type or a pattern, without keeping them alive in a scene. `ResourceDatabase` is a singleton that holds strong references to the resources it loaded; a `PreloadList` resource names what to load.
 
 <!-- toc -->
 **Contents**
 
-1\. [Find resources by key](#find-resources-by-key)<br>
-2\. [Query with patterns](#query-with-patterns)<br>
-3\. [Platforms](#platforms)<br>
-4\. [Limitations](#limitations)
+1\. [How it works](#how-it-works)<br>
+2\. [Preload the items of the game](#preload-the-items-of-the-game)<br>
+3\. [Preload at startup](#preload-at-startup)<br>
+4\. [Find resources by pattern and type](#find-resources-by-pattern-and-type)<br>
+5\. [Free the resources of a level](#free-the-resources-of-a-level)<br>
+6\. [Platforms](#platforms)<br>
+7\. [Limitations](#limitations)
 <!-- /toc -->
 
-## Find resources by key
+## How it works
 
-`preload_from_list(list, use_threads = true)` loads everything the list names. With threads, loading runs on its own thread and the call returns at once; `preload_finished(list, error)` is emitted on the main thread either way.
+Godot's resource cache forgets a resource as soon as nothing references it, and `ResourcePreloader` is a node that goes away with its scene. The database keeps what it loaded until you remove it. A `PreloadList` lists direct references, paths and [file manifests](File-Manifests), plus keys such as `hero_sword` for paths. While a resource is stored, `load()` of its path returns the stored instance. Patterns are case-insensitive, and `%` stands for any text: `items/%`, `%.tres`, `%sword%`.
+
+Full API: [ResourceDatabase](Class-ResourceDatabase), [PreloadList](Class-PreloadList).
+
+## Preload the items of the game
+
+`preload_from_list()` loads on its own thread by default and emits `preload_finished` on the main thread.
 
 **GDScript**
 ```gdscript
-var manifest := FilesManifest.new()
-manifest.folder_paths = PackedStringArray(["res://items/armor"])
-manifest.extensions = PackedStringArray(["tres"])
+func _ready() -> void:
+	var armor := FilesManifest.new()
+	armor.folder_paths = PackedStringArray(["res://items/armor"])
+	armor.extensions = PackedStringArray(["tres"])
 
-var list := PreloadList.new()
-list.paths = PackedStringArray(["res://items/sword.tres", "res://items/shield.tres"])
-list.manifests = [manifest]
-list.keys = { "hero_sword": "res://items/sword.tres" }
+	var list := PreloadList.new()
+	list.paths = PackedStringArray(["res://items/sword.tres", "res://items/shield.tres"])
+	list.manifests = [armor]
+	list.keys = { "hero_sword": "res://items/sword.tres" }
 
-ResourceDatabase.preload_finished.connect(func(_list, error): print("Preloaded: ", error_string(error)))
-ResourceDatabase.preload_from_list(list)
+	ResourceDatabase.preload_finished.connect(_on_preload_finished)
+	ResourceDatabase.preload_from_list(list)
 
-var sword: Item = ResourceDatabase.get_resource("hero_sword")
-var swords := ResourceDatabase.find_resources("%sword%", "Item")
+func _on_preload_finished(_list: PreloadList, error: Error) -> void:
+	var sword := ResourceDatabase.get_resource("hero_sword") as Item
 ```
 
 **C#**
 ```csharp
-var manifest = new FilesManifest
+public override void _Ready()
 {
-    FolderPaths = ["res://items/armor"],
-    Extensions = ["tres"],
-};
-var list = new PreloadList
-{
-    Paths = ["res://items/sword.tres", "res://items/shield.tres"],
-    Manifests = [manifest],
-    Keys = new Godot.Collections.Dictionary<string, string> { { "hero_sword", "res://items/sword.tres" } },
-};
-ResourceDatabase.Singleton.PreloadFinished += (preloadList, error) => GD.Print("Preloaded: ", error);
-ResourceDatabase.PreloadFromList(list);
-
-var sword = ResourceDatabase.GetResource("hero_sword");
-var swords = ResourceDatabase.FindResources("%sword%", "Item");
-string[] keys = ResourceDatabase.FindKeys("items/%");
+    var armor = new FilesManifest { FolderPaths = ["res://items/armor"], Extensions = ["tres"] };
+    var list = new PreloadList
+    {
+        Paths = ["res://items/sword.tres", "res://items/shield.tres"],
+        Manifests = [armor],
+        Keys = new Godot.Collections.Dictionary<string, string> { { "hero_sword", "res://items/sword.tres" } },
+    };
+    ResourceDatabase.Singleton.PreloadFinished += (preloadList, error) =>
+    {
+        var sword = (Item)ResourceDatabase.GetResource("hero_sword");
+    };
+    ResourceDatabase.PreloadFromList(list);
+}
 ```
 
 **C++ (GDExtension)**
 ```cpp
-Ref<PreloadList> list;
-list.instantiate();
-list->set_paths(PackedStringArray({ "res://items/sword.tres", "res://items/shield.tres" }));
-TypedDictionary<String, String> keys;
-keys["hero_sword"] = "res://items/sword.tres";
-list->set_keys(keys);
-ResourceDatabase::get_singleton()->preload_from_list(list);
+void Game::_ready() {
+	Ref<PreloadList> list;
+	list.instantiate();
+	list->set_paths(PackedStringArray({ "res://items/sword.tres", "res://items/shield.tres" }));
+	TypedDictionary<String, String> keys;
+	keys["hero_sword"] = "res://items/sword.tres";
+	list->set_keys(keys);
 
-Ref<Resource> sword = ResourceDatabase::get_singleton()->get_resource("hero_sword");
-TypedArray<Resource> swords = ResourceDatabase::get_singleton()->find_resources("%sword%", "Item");
+	ResourceDatabase *database = ResourceDatabase::get_singleton();
+	database->connect("preload_finished", callable_mp(this, &Game::on_preload_finished));
+	database->preload_from_list(list);
+}
 ```
 
-## Query with patterns
+A key that is not a path, such as `hero_sword`, is known only to the database: `get_resource()` finds it, `load()` doesn't.
 
-- Patterns are case-insensitive, `%` matches any run of characters: `items/sword` (exact), `items/%` (prefix), `%.tres` (suffix), `%sword%` (contains). A pattern matches the path or any key of an entry.
-- The type is a native class or a script `class_name` (C#: `[GlobalClass]`); inherited classes match.
-- A key that is not a path (`hero_sword`) is only known to the database: `ResourceDatabase.get_resource()` finds it, `ResourceLoader.load()` does not.
+## Preload at startup
 
+Save the `PreloadList` as `.tres` and add its path to the project setting `filesystem/resources/preload_lists`. These lists load before the autoloads are created, so every script can call `get_resource()` right away. The editor doesn't preload them.
+
+## Find resources by pattern and type
+
+The type may be a native class or a `class_name`; subclasses match.
+
+**GDScript**
 ```gdscript
+var swords := ResourceDatabase.find_resources("%sword%", "Item")
+var item_keys := ResourceDatabase.find_keys("items/%")
 if ResourceDatabase.add_resource_if_missing("player/stats", Stats.new()):
 	print("stored")
+```
+
+**C#**
+```csharp
+var swords = ResourceDatabase.FindResources("%sword%", "Item");
+string[] itemKeys = ResourceDatabase.FindKeys("items/%");
+if (ResourceDatabase.AddResourceIfMissing("player/stats", new Stats()))
+{
+    GD.Print("stored");
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+ResourceDatabase *database = ResourceDatabase::get_singleton();
+TypedArray<Resource> swords = database->find_resources("%sword%", "Item");
+PackedStringArray item_keys = database->find_keys("items/%");
+```
+
+## Free the resources of a level
+
+Everything stored stays in memory until you remove it.
+
+**GDScript**
+```gdscript
 ResourceDatabase.remove_matching("res://levels/level1/%")
 ```
+
+**C#**
 ```csharp
-if (ResourceDatabase.AddResourceIfMissing("player/stats", new Stats()))
-    GD.Print("stored");
 ResourceDatabase.RemoveMatching("res://levels/level1/%");
 ```
+
+**C++ (GDExtension)**
 ```cpp
-Ref<Resource> stats;
-stats.instantiate();
-ResourceDatabase::get_singleton()->add_resource("player/stats", stats);
 ResourceDatabase::get_singleton()->remove_matching("res://levels/level1/%");
 ```
 
-**Preload at startup:** save a `PreloadList` and add its path to the project setting `filesystem/resources/preload_lists`. The lists are preloaded synchronously at game start, before the autoloads are created (not in the editor). The database is emptied at shutdown before scripts and servers stop.
-
-**Memory:** everything stored stays until `remove_matching()` or `clear()`, so preload small or frequently used resources. `ResourceLoader.CACHE_MODE_REPLACE` reloads a stored resource in place; `CACHE_MODE_IGNORE` returns a new instance and leaves the database unchanged.
+`clear()` removes everything. `load(path, "", ResourceLoader.CACHE_MODE_REPLACE)` reloads a stored resource in place.
 
 ## Platforms
 
-- **Windows, Linux, macOS**: Threaded preload on its own thread.
-- **Android, iOS**: Everything stored stays resident: keep lists small.
-- **Web (default, single-threaded)**: `use_threads` falls back to synchronous loading (the call blocks). Files only from the PCK and `user://`. Memory is tight.
-- **Web (threaded export)**: Threaded preload like desktop.
+All platforms. In the default single-threaded Web export, `preload_from_list()` loads synchronously and blocks; files come from the PCK and `user://`. On Android, iOS and the Web, keep the lists small: everything stored stays in memory.
 
 ## Limitations
 
-- The database is not saved to disk; resources are saved by their own paths.
-- Patterns use `%` only, no SQL.
-- All methods can be called from any thread; `preload_finished` is emitted on the main thread.
+- The database is not saved; resources are saved by their own paths.
+- Patterns know only `%`.
 
 Issue: #9

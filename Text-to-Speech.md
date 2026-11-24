@@ -1,23 +1,26 @@
 # Text to speech
 
-`TTSServer` is a singleton that bundles text to speech in one place, on top of `DisplayServer` (no new speech backend; `DisplayServer.tts_*()` keeps working). A `TTSPersona` resource describes a voice with its settings (name, voice, language, volume, pitch, rate, interrupt) and is saved as `.tres`. If the voice of a persona is missing on a machine, the server picks a voice for its language.
-
-Enable it in **Audio > General > Text to Speech** (`audio/general/text_to_speech`, restart required). Without it, and with the headless display server, `TTSServer.is_available()` returns `false`, `speak()` prints an error and returns `-1`, and the other methods do nothing.
-
-Full API: [TTSServer](Class-TTSServer), [TTSPersona](Class-TTSPersona), [TTSPersonaSettingsServer](Class-TTSPersonaSettingsServer).
+Read dialog, menus and tutorials aloud, for accessibility or as narration, with a different voice per character. `TTSServer` speaks through the voices of the operating system, and a `TTSPersona` resource stores one character's voice, language, volume, pitch and rate.
 
 <!-- toc -->
 **Contents**
 
-1\. [Speak a line](#speak-a-line)<br>
-2\. [Give characters their own voice](#give-characters-their-own-voice)<br>
-3\. [Choose a voice](#choose-a-voice)<br>
-4\. [Highlight the spoken word](#highlight-the-spoken-word)<br>
-5\. [Lower the music while speaking](#lower-the-music-while-speaking)<br>
-6\. [Let the player change the voices](#let-the-player-change-the-voices)<br>
-7\. [Platforms](#platforms)<br>
-8\. [Limitations](#limitations)
+1\. [How it works](#how-it-works)<br>
+2\. [Speak a line](#speak-a-line)<br>
+3\. [Give characters their own voice](#give-characters-their-own-voice)<br>
+4\. [Choose a voice](#choose-a-voice)<br>
+5\. [Highlight the spoken word](#highlight-the-spoken-word)<br>
+6\. [Lower the music while speaking](#lower-the-music-while-speaking)<br>
+7\. [Let the player change the voices](#let-the-player-change-the-voices)<br>
+8\. [Platforms](#platforms)<br>
+9\. [Limitations](#limitations)
 <!-- /toc -->
+
+## How it works
+
+`TTSServer` sits on top of `DisplayServer.tts_*()`, which keeps working. A persona names a voice by ID or name; when that voice is missing on a machine, the server picks one for the persona's language, so a persona made on Windows also speaks on Android. Events (start, end, cancel, word boundary) arrive on the main thread. Turn on **Audio > General > Text to Speech** in the Project Settings and restart; without it, and in headless runs, `is_available()` returns `false` and `speak()` returns `-1`.
+
+Full API: [TTSServer](Class-TTSServer), [TTSPersona](Class-TTSPersona), [TTSPersonaSettingsServer](Class-TTSPersonaSettingsServer).
 
 ## Speak a line
 
@@ -82,7 +85,7 @@ ResourceSaver::get_singleton()->save(narrator, "user://narrator.tres");
 int64_t id = TTSServer::get_singleton()->speak("Once upon a time...", narrator);
 ```
 
-The persona name is the property `persona_name` (C#: `PersonaName`, C++: `set_persona_name()`/`get_persona_name()`), separate from `resource_name`.
+The name is the property `persona_name`, not `resource_name`.
 
 ## Give characters their own voice
 
@@ -123,7 +126,7 @@ tts->speak("Halt!", tts->get_persona("guard"));
 
 ## Choose a voice
 
-`get_voices("en")` matches all English voices, `"en_US"` only American English (`-` and `_` are the same). `resolve_voice_id(persona)` uses, in order: the persona's `voice` (ID or name), the first voice for its `language` (same region first), the first voice for the system language (`OS.get_locale()`), the first voice of the system. Voice names are more stable across machines than IDs (on Windows an ID is a registry path): store a name in `voice` and always set `language`.
+`get_voices("en")` lists all English voices, `"en_US"` only American English. Store a voice **name** in `voice` (IDs differ between machines) and always set `language`: if the voice is missing, `resolve_voice_id()` takes a voice for the language, then one for the system language, then the first voice.
 
 **GDScript**
 ```gdscript
@@ -158,6 +161,8 @@ for (int i = 0; i < voices.size(); i++) {
 
 ## Highlight the spoken word
 
+`utterance_boundary` reports the position of each word while it is spoken.
+
 **GDScript**
 ```gdscript
 func _ready() -> void:
@@ -190,7 +195,7 @@ void Dialog::_on_utterance_ended(int64_t p_id) {
 
 ## Lower the music while speaking
 
-OS speech does not pass through `AudioServer`, so music cannot be lowered with a bus effect. [`AudioMixerServer`](Audio-Mixer#lower-the-music-while-a-voice-speaks) follows the `TTSServer` events instead: channels with `AudioMixerChannel.duck_on_tts = true` fade down by `duck_volume_db` while any utterance is active and back up after the last one ended or was canceled (`stop()` included).
+Speech doesn't pass through a bus, so the [audio mixer](Audio-Mixer#lower-the-music-while-a-voice-speaks) follows the `TTSServer` events: a channel with `duck_on_tts` fades down while any text is spoken.
 
 **GDScript**
 ```gdscript
@@ -220,7 +225,7 @@ TTSServer::get_singleton()->speak("The bridge is out. Take the north road.");
 
 ## Let the player change the voices
 
-The player can change the personas of a game (voice, rate, pitch, volume) in an options menu: [TTS Persona Settings](TTS-Persona-Settings) stores these changes and applies them to `TTSServer` as *overrides* on top of the game's personas. `get_persona()`, `get_default_persona()` and `speak_with_persona()` see the override first, no matter in which order the game and the settings were set up. `get_base_persona(name)` returns the game's original persona.
+[TTS Persona Settings](TTS-Persona-Settings) stores the player's changes to your personas (voice, rate, pitch, volume) and puts them on top of the game's personas. `get_persona()` and `speak_with_persona()` see the player's version first; `get_base_persona()` returns yours.
 
 **GDScript**
 ```gdscript
@@ -264,8 +269,9 @@ All platforms emit start, end, cancel and boundary events. The events arrive on 
 
 ## Limitations
 
-- No own speech synthesis, no message queues on top of the OS queue, the persona list of the game is not saved (save personas as resources); the player's changes are saved by [TTS Persona Settings](TTS-Persona-Settings).
-- Utterance IDs are counted by `TTSServer` from `1`; do not mix them with own IDs passed to `DisplayServer.tts_speak()`.
-- The persona list keeps the name a persona had when added; after renaming, add it again.
+- No speech synthesis of its own and no queue on top of the OS queue.
+- The game's persona list is not saved; save personas as `.tres` files. The player's changes are saved by [TTS Persona Settings](TTS-Persona-Settings).
+- Utterance IDs count from `1`; don't mix them with IDs passed to `DisplayServer.tts_speak()`.
+- After renaming a persona, add it again.
 
 Issues: #12, #76, #29
