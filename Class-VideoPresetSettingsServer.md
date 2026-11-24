@@ -5,36 +5,11 @@
 Settings server for graphics presets (Low, Medium, High, Ultra, Custom) over the four video settings domains.
 
 <!-- toc -->
-**Contents**
-
-1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [preset_changed(name: `String`)](#preset_changedname-string)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [add_preset](#add_preset)<br>
-&emsp;6.2\. [apply_preset](#apply_preset)<br>
-&emsp;6.3\. [create_builtin_preset](#create_builtin_preset)<br>
-&emsp;6.4\. [detect_preset](#detect_preset)<br>
-&emsp;6.5\. [get_builtin_preset_names](#get_builtin_preset_names)<br>
-&emsp;6.6\. [get_current_preset](#get_current_preset)<br>
-&emsp;6.7\. [get_custom_preset_name](#get_custom_preset_name)<br>
-&emsp;6.8\. [get_preset](#get_preset)<br>
-&emsp;6.9\. [get_preset_names](#get_preset_names)<br>
-&emsp;6.10\. [get_presets](#get_presets)<br>
-&emsp;6.11\. [has_preset](#has_preset)<br>
-&emsp;6.12\. [is_custom](#is_custom)<br>
-&emsp;6.13\. [matches_preset](#matches_preset)<br>
-&emsp;6.14\. [reload_presets](#reload_presets)<br>
-&emsp;6.15\. [remove_preset](#remove_preset)<br>
-&emsp;6.16\. [suggest_preset](#suggest_preset)
 <!-- /toc -->
 
 ## Description
 
-[VideoPresetSettingsServer](Class-VideoPresetSettingsServer) is the settings domain `"video_preset"`: one call of `apply_preset()` sets the values of a [VideoPreset](Class-VideoPreset) in [VideoQualitySettingsServer](Class-VideoQualitySettingsServer), [VideoTextureSettingsServer](Class-VideoTextureSettingsServer), [VideoShadowSettingsServer](Class-VideoShadowSettingsServer) and [VideoEffectSettingsServer](Class-VideoEffectSettingsServer): all values of each domain the preset has a settings resource for (`VideoPreset.video_quality`, ...); a `null` resource leaves its domain as it is. Changing a single value in one of these domains afterwards makes the current preset `"Custom"` (`get_current_preset()`). The domain stores only the name of the chosen preset ([VideoPresetSettings](Class-VideoPresetSettings), file `user://settings/video_preset.ini` by default, in the format of `ProjectSettings.settings/storage/format`); the values stay in the files of the video domains. Window settings ([VideoWindowSettingsServer](Class-VideoWindowSettingsServer)) are not part of a preset.
+[VideoPresetSettingsServer](Class-VideoPresetSettingsServer) is the settings domain `"video_preset"`: one call of `apply_preset()` sets the values of a [VideoPreset](Class-VideoPreset) in [VideoQualitySettingsServer](Class-VideoQualitySettingsServer), [VideoTextureSettingsServer](Class-VideoTextureSettingsServer), [VideoShadowSettingsServer](Class-VideoShadowSettingsServer) and [VideoEffectSettingsServer](Class-VideoEffectSettingsServer): all values of each domain the preset has a settings resource for (`VideoPreset.video_quality`, ...); a `null` resource leaves its domain as it is. Changing a single value in one of these domains afterwards makes the current preset `"Custom"` (`get_current_preset()`). The domain stores only the name of the chosen preset ([VideoPresetSettings](Class-VideoPresetSettings), file `user://settings/video_preset.ini` by default, in the format of `ProjectSettings.settings/general/default_format` (or of its domain group `settings/<domain>/`)); the values stay in the files of the video domains. Window settings ([VideoWindowSettingsServer](Class-VideoWindowSettingsServer)) are not part of a preset.
 
 **Presets:** the four built-in presets `"Low"`, `"Medium"`, `"High"` and `"Ultra"` (`create_builtin_preset()`) and the `.tres` files of `ProjectSettings.settings/video_preset/presets`. A project preset with the name of a built-in preset replaces it; `ProjectSettings.settings/video_preset/use_builtin_presets` removes the built-in presets. At runtime, `add_preset()` and `remove_preset()` change the list.
 

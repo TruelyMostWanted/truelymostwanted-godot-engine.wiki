@@ -5,83 +5,6 @@
 Base class of the settings servers: one domain of player settings (audio, video, language, game options, ...) that is loaded, applied and saved.
 
 <!-- toc -->
-**Contents**
-
-1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [applied(names: `PackedStringArray`)](#appliednames-packedstringarray)<br>
-&emsp;5.2\. [confirmation_finished(kept: `bool`)](#confirmation_finishedkept-bool)<br>
-&emsp;5.3\. [confirmation_requested(timeout_sec: `float`)](#confirmation_requestedtimeout_sec-float)<br>
-&emsp;5.4\. [load_failed(error: `Error`, path: `String`)](#load_failederror-error-path-string)<br>
-&emsp;5.5\. [loaded()](#loaded)<br>
-&emsp;5.6\. [read_from_engine_finished()](#read_from_engine_finished)<br>
-&emsp;5.7\. [reset()](#reset)<br>
-&emsp;5.8\. [restart_required(names: `PackedStringArray`)](#restart_requirednames-packedstringarray)<br>
-&emsp;5.9\. [save_failed(error: `Error`, path: `String`)](#save_failederror-error-path-string)<br>
-&emsp;5.10\. [saved()](#saved)<br>
-&emsp;5.11\. [settings_changed(names: `PackedStringArray`)](#settings_changednames-packedstringarray)<br>
-&emsp;5.12\. [value_changed(name: `StringName`, value: `Variant`)](#value_changedname-stringname-value-variant)<br>
-6\. [Enumerations](#enumerations)<br>
-&emsp;6.1\. [enum ApplyMode](#enum-applymode)<br>
-&emsp;6.2\. [enum ApplyPhase](#enum-applyphase)<br>
-&emsp;6.3\. [flags SettingFlags](#flags-settingflags)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [_apply](#_apply)<br>
-&emsp;7.2\. [_create_settings](#_create_settings)<br>
-&emsp;7.3\. [_get_apply_phase](#_get_apply_phase)<br>
-&emsp;7.4\. [_get_domain](#_get_domain)<br>
-&emsp;7.5\. [_get_format_version](#_get_format_version)<br>
-&emsp;7.6\. [_is_value_supported](#_is_value_supported)<br>
-&emsp;7.7\. [_migrate](#_migrate)<br>
-&emsp;7.8\. [_read_from_engine](#_read_from_engine)<br>
-&emsp;7.9\. [_validate_value](#_validate_value)<br>
-&emsp;7.10\. [_value_applied](#_value_applied)<br>
-&emsp;7.11\. [apply](#apply)<br>
-&emsp;7.12\. [apply_with_confirmation](#apply_with_confirmation)<br>
-&emsp;7.13\. [bind_setting_callbacks](#bind_setting_callbacks)<br>
-&emsp;7.14\. [bind_setting_property](#bind_setting_property)<br>
-&emsp;7.15\. [bind_setting_singleton_property](#bind_setting_singleton_property)<br>
-&emsp;7.16\. [cancel_confirmation](#cancel_confirmation)<br>
-&emsp;7.17\. [clear_session_override](#clear_session_override)<br>
-&emsp;7.18\. [confirm_changes](#confirm_changes)<br>
-&emsp;7.19\. [get_applied_settings](#get_applied_settings)<br>
-&emsp;7.20\. [get_applied_value](#get_applied_value)<br>
-&emsp;7.21\. [get_apply_phase](#get_apply_phase)<br>
-&emsp;7.22\. [get_confirmation_time_left](#get_confirmation_time_left)<br>
-&emsp;7.23\. [get_default_settings](#get_default_settings)<br>
-&emsp;7.24\. [get_default_value](#get_default_value)<br>
-&emsp;7.25\. [get_dirty_setting_names](#get_dirty_setting_names)<br>
-&emsp;7.26\. [get_domain](#get_domain)<br>
-&emsp;7.27\. [get_format_version](#get_format_version)<br>
-&emsp;7.28\. [get_restart_required_names](#get_restart_required_names)<br>
-&emsp;7.29\. [get_setting_flags](#get_setting_flags)<br>
-&emsp;7.30\. [get_setting_names](#get_setting_names)<br>
-&emsp;7.31\. [get_settings](#get_settings)<br>
-&emsp;7.32\. [get_value](#get_value)<br>
-&emsp;7.33\. [has_session_override](#has_session_override)<br>
-&emsp;7.34\. [has_setting](#has_setting)<br>
-&emsp;7.35\. [has_unsaved_changes](#has_unsaved_changes)<br>
-&emsp;7.36\. [is_confirmation_pending](#is_confirmation_pending)<br>
-&emsp;7.37\. [is_dirty](#is_dirty)<br>
-&emsp;7.38\. [is_setting_bound](#is_setting_bound)<br>
-&emsp;7.39\. [is_started](#is_started)<br>
-&emsp;7.40\. [is_value_supported](#is_value_supported)<br>
-&emsp;7.41\. [load](#load)<br>
-&emsp;7.42\. [read_from_engine](#read_from_engine)<br>
-&emsp;7.43\. [reset_to_defaults](#reset_to_defaults)<br>
-&emsp;7.44\. [reset_value](#reset_value)<br>
-&emsp;7.45\. [revert](#revert)<br>
-&emsp;7.46\. [save](#save)<br>
-&emsp;7.47\. [set_session_override](#set_session_override)<br>
-&emsp;7.48\. [set_setting_flags](#set_setting_flags)<br>
-&emsp;7.49\. [set_value](#set_value)<br>
-&emsp;7.50\. [unbind_setting](#unbind_setting)<br>
-8\. [Property Descriptions](#property-descriptions)<br>
-&emsp;8.1\. [apply_mode](#apply_mode)<br>
-&emsp;8.2\. [file_path](#file_path)
 <!-- /toc -->
 
 ## Description
@@ -98,15 +21,15 @@ A [SettingsServer](Class-SettingsServer) manages one **domain** of settings, for
 
 **Bindings.** A setting is pushed to the engine in one of three ways: a property of an object (`bind_setting_property()`), a property of an engine singleton (`bind_setting_singleton_property()`) or two callables (`bind_setting_callbacks()`). Settings without a binding are passed to `_apply()`. The same bindings are used to read the engine state in `read_from_engine()` and for the defaults. Use `SettingFlags` to mark values that need a restart or a confirmation.
 
-**Confirmation.** `apply_with_confirmation()` applies the changes and starts a timer. If the player does not call `confirm_changes()` in time, the old values are restored, for example when a new video mode shows a black screen. The timeout is checked every frame of the [SceneTree](https://docs.godotengine.org/en/stable/classes/class_scenetree.html) (`SceneTree.process_frame`); without a [SceneTree](https://docs.godotengine.org/en/stable/classes/class_scenetree.html) call `confirm_changes()` or `cancel_confirmation()` yourself. In `APPLY_MODE_IMMEDIATE`, values with `SETTING_FLAG_CONFIRM` go through the confirmation automatically. The default timeout is `ProjectSettings.settings/apply/confirmation_timeout`.
+**Confirmation.** `apply_with_confirmation()` applies the changes and starts a timer. If the player does not call `confirm_changes()` in time, the old values are restored, for example when a new video mode shows a black screen. The timeout is checked every frame of the [SceneTree](https://docs.godotengine.org/en/stable/classes/class_scenetree.html) (`SceneTree.process_frame`); without a [SceneTree](https://docs.godotengine.org/en/stable/classes/class_scenetree.html) call `confirm_changes()` or `cancel_confirmation()` yourself. In `APPLY_MODE_IMMEDIATE`, values with `SETTING_FLAG_CONFIRM` go through the confirmation automatically. The default timeout is `ProjectSettings.settings/general/confirmation_timeout`.
 
-**Storage.** Each domain has one file. Its path is, in this order: `file_path` set at runtime, the project setting `settings/paths/<domain>_settings_path` (for example `settings/paths/audio_settings_path = "user://settings/audio.json"`; see `file_path`), or `user://settings/<domain>.ini` (plain INI that players can edit), `.json`, `.xml`, `.toml` or `.yaml`, chosen with `ProjectSettings.settings/storage/format` (a `ResourceTextSerializer.Format` value, see `SettingsServerManager.get_storage_format()`). A [ListSettingsServer](Class-ListSettingsServer) can also use `.csv`. A format that is not available (TOML or YAML with its module disabled) falls back to INI with a warning. With `ProjectSettings.settings/storage/only_changed_values` only the values that differ from the defaults are written (INI and JSON; XML, TOML and YAML files always hold all values), so values added in a game update reach players who never changed them. The file contains the entry `metadata/settings_version` with `get_format_version()`; if it is older than the current version, `_migrate()` converts the data when the file is loaded.
+**Storage.** Each domain has one file. Its path is `file_path` set at runtime, otherwise `<folder>/<file_name>.<extension>` from the project settings: the folder is `ProjectSettings.settings/general/folder` (`user://settings`), the file name is `settings/<domain>/file_name` (the domain name by default; it may contain a relative subfolder such as `profiles/audio`), and the extension follows the format: `ProjectSettings.settings/general/default_format`, or `settings/<domain>/format` if `settings/<domain>/override_format` is `true`. By default this is `user://settings/<domain>.ini` (plain INI that players can edit); `.json`, `.xml`, `.toml` and `.yaml` are the other formats (see `ResourceTextSerializer.Format` and `SettingsServerManager.get_storage_format()`). A [ListSettingsServer](Class-ListSettingsServer) can also use `.csv`. A format that is not available (TOML or YAML with its module disabled) falls back to INI with a warning. With `ProjectSettings.settings/general/only_changed_values` only the values that differ from the defaults are written (INI and JSON; XML, TOML and YAML files always hold all values), so values added in a game update reach players who never changed them. The file contains the entry `metadata/settings_version` with `get_format_version()`; if it is older than the current version, `_migrate()` converts the data when the file is loaded.
 
 `load()` reads the file into the pending copy (call `apply()` afterwards to use it; [SettingsServerManager](Class-SettingsServerManager) does this at startup). If there is no file, it returns `ERR_FILE_NOT_FOUND` and the defaults stay, without a message: this is the normal first start. If the file is broken, it prints a warning, emits `load_failed` and the defaults are used; the file is not overwritten until the next `save()`. `save()` writes the applied state (the confirmed state while a confirmation is pending) and emits `save_failed` if the file can't be written.
 
 **Signals.** A game can follow a server by its signals alone: `settings_changed` after every operation that changes pending values (or `value_changed` per value), `applied` when values reach the engine, `restart_required`, `confirmation_requested` and `confirmation_finished` for the confirmation dialog, `loaded`, `saved`, `load_failed` and `save_failed` for the file, and `reset`.
 
-With `ProjectSettings.settings/storage/autosave`, a save is queued after every `apply()` and runs at the end of the frame, at most once per frame. This is needed on the Web, where `user://` is synchronized to IndexedDB asynchronously and the game gets no notification on exit, and on Android, where the process can be killed after the game is paused. On exit, [SettingsServerManager](Class-SettingsServerManager) runs queued saves.
+With `ProjectSettings.settings/general/autosave`, a save is queued after every `apply()` and runs at the end of the frame, at most once per frame. This is needed on the Web, where `user://` is synchronized to IndexedDB asynchronously and the game gets no notification on exit, and on Android, where the process can be killed after the game is paused. On exit, [SettingsServerManager](Class-SettingsServerManager) runs queued saves.
 
 **Session overrides.** `set_session_override()` pushes a value to the engine without changing the stored value, for example from a command line argument. It is never saved. A later `set_value()` for the same setting removes the override.
 
@@ -437,7 +360,7 @@ If a confirmation is pending (`is_confirmation_pending()`), it is kept first (`c
 ### apply_with_confirmation
 `Error` **apply_with_confirmation**(timeout_sec: `float` = `-1.0`)
 
-Applies the pending changes like `apply()`, keeps a backup of the previous applied state and waits for `confirm_changes()`. If it is not called within `timeout_sec` seconds, `cancel_confirmation()` restores the backup. A negative `timeout_sec` uses `ProjectSettings.settings/apply/confirmation_timeout`. Emits `confirmation_requested`.
+Applies the pending changes like `apply()`, keeps a backup of the previous applied state and waits for `confirm_changes()`. If it is not called within `timeout_sec` seconds, `cancel_confirmation()` restores the backup. A negative `timeout_sec` uses `ProjectSettings.settings/general/confirmation_timeout`. Emits `confirmation_requested`.
 
 The changes are not saved until they are confirmed. Returns `OK` when there is nothing to apply. If a confirmation is already pending, it is kept first (`confirm_changes()`), then the new confirmation starts with its own backup and timeout.
 
@@ -611,7 +534,7 @@ Drops all pending changes: the pending copy is set to the applied copy. Emits `v
 ### save
 `Error` **save**()
 
-Writes the applied state to the settings file and creates the folder if needed. While a confirmation is pending, the state from before the confirmation is written. With `ProjectSettings.settings/storage/only_changed_values`, only values that differ from the defaults are written (INI and JSON). Values are compared by their stored properties, like `is_dirty()`: the list of a [ListSettingsServer](Class-ListSettingsServer) is not written while its entries have the values of the default entries, even though they are other resources. Emits `saved`. Returns an error code, prints an error and emits `save_failed` if the file can't be written (also when the text can't be built, the folder can't be created or the path is read-only, such as `res://` in an exported game).
+Writes the applied state to the settings file and creates the folder if needed. While a confirmation is pending, the state from before the confirmation is written. With `ProjectSettings.settings/general/only_changed_values`, only values that differ from the defaults are written (INI and JSON). Values are compared by their stored properties, like `is_dirty()`: the list of a [ListSettingsServer](Class-ListSettingsServer) is not written while its entries have the values of the default entries, even though they are other resources. Emits `saved`. Returns an error code, prints an error and emits `save_failed` if the file can't be written (also when the text can't be built, the folder can't be created or the path is read-only, such as `res://` in an exported game).
 
 **Note:** Pending values that are not applied are not saved. A save that was queued by autosave is cleared.
 
@@ -652,9 +575,8 @@ When changed values are applied: at once or when `apply()` is called.
 The path of the settings file. The getter returns the path in use, which is the first of:
 
 - the path set with the setter at runtime;
-- the project setting `settings/paths/<domain>_settings_path`, for example `settings/paths/input_map_settings_path = "user://settings/input_map.json"`. [SettingsServerManager](Class-SettingsServerManager) defines it when the domain registers, so the engine domains show it in **Project Settings > Settings > Paths** (advanced settings). Script domains from `ProjectSettings.settings/startup/custom_servers` define it when the game runs; add it by hand in the editor with this name;
-- `<storage folder>/<domain>.<format>` (see `SettingsServerManager.get_storage_folder()` and `SettingsServerManager.get_storage_format()`), for example `user://settings/audio.ini`. This is the default: the project setting is empty.
+- `<folder>/<file_name>.<extension of the format>` from the project settings, for example `user://settings/audio.ini` (the default) or `user://settings/profiles/audio.json`. The folder is `ProjectSettings.settings/general/folder` (see `SettingsServerManager.get_storage_folder()`). The file name is `settings/<domain>/file_name` without extension, by default the domain name; it may contain a relative subfolder, which `save()` creates. An absolute path, a path with `..` or an empty folder name is rejected with an error and the domain name is used. The format is `ProjectSettings.settings/general/default_format` (see `SettingsServerManager.get_storage_format()`), or `settings/<domain>/format` if `settings/<domain>/override_format` is `true`. [SettingsServerManager](Class-SettingsServerManager) defines the three settings of the domain group when the domain registers, so the engine domains show them in **Project Settings > Settings** (advanced settings). Script domains from `ProjectSettings.settings/startup/custom_servers` define them when the game runs; add them by hand in the editor with these names.
 
-The format is taken from the extension of the path (`ResourceTextSerializer.get_format_from_extension()`): `.json`, `.ini`, `.csv` (only [ListSettingsServer](Class-ListSettingsServer)), `.xml`, `.toml`, `.yaml` or `.yml`. An unknown extension, or a format whose module is not in the build, prints an error once that names the domain and the path; the file is then read and written in the format of `ProjectSettings.settings/storage/format`.
+For a path set at runtime, the format is taken from the extension of the path (`ResourceTextSerializer.get_format_from_extension()`): `.json`, `.ini`, `.csv` (only [ListSettingsServer](Class-ListSettingsServer)), `.xml`, `.toml`, `.yaml` or `.yml`. An unknown extension, or a format whose module is not in the build, prints an error once that names the domain and the path; the file is then read and written in the format of `ProjectSettings.settings/general/default_format` (or of its domain group `settings/<domain>/`).
 
 **Note:** Use a `user://` path. `res://` is read-only in exported games, and on the Web only `user://` is writable (kept in IndexedDB); absolute paths work on desktop platforms only.

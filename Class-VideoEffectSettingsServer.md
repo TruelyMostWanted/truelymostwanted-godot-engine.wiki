@@ -5,96 +5,6 @@
 Settings server for the quality of SSAO, SSIL, SDFGI, VoxelGI, volumetric fog, subsurface scattering and depth of field, and for player switches that turn environment effects off.
 
 <!-- toc -->
-**Contents**
-
-1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [allow_fog_changed(allowed: `bool`)](#allow_fog_changedallowed-bool)<br>
-&emsp;5.2\. [allow_glow_changed(allowed: `bool`)](#allow_glow_changedallowed-bool)<br>
-&emsp;5.3\. [allow_ssao_changed(allowed: `bool`)](#allow_ssao_changedallowed-bool)<br>
-&emsp;5.4\. [allow_ssil_changed(allowed: `bool`)](#allow_ssil_changedallowed-bool)<br>
-&emsp;5.5\. [allow_ssr_changed(allowed: `bool`)](#allow_ssr_changedallowed-bool)<br>
-&emsp;5.6\. [allow_volumetric_fog_changed(allowed: `bool`)](#allow_volumetric_fog_changedallowed-bool)<br>
-&emsp;5.7\. [brightness_changed(brightness: `float`)](#brightness_changedbrightness-float)<br>
-&emsp;5.8\. [contrast_changed(contrast: `float`)](#contrast_changedcontrast-float)<br>
-&emsp;5.9\. [saturation_changed(saturation: `float`)](#saturation_changedsaturation-float)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [get_brightness](#get_brightness)<br>
-&emsp;6.2\. [get_contrast](#get_contrast)<br>
-&emsp;6.3\. [get_dof_blur_quality](#get_dof_blur_quality)<br>
-&emsp;6.4\. [get_dof_bokeh_shape](#get_dof_bokeh_shape)<br>
-&emsp;6.5\. [get_ignore_group](#get_ignore_group)<br>
-&emsp;6.6\. [get_saturation](#get_saturation)<br>
-&emsp;6.7\. [get_sdfgi_frames_to_converge](#get_sdfgi_frames_to_converge)<br>
-&emsp;6.8\. [get_sdfgi_frames_to_update_light](#get_sdfgi_frames_to_update_light)<br>
-&emsp;6.9\. [get_sdfgi_ray_count](#get_sdfgi_ray_count)<br>
-&emsp;6.10\. [get_ssao_adaptive_target](#get_ssao_adaptive_target)<br>
-&emsp;6.11\. [get_ssao_blur_passes](#get_ssao_blur_passes)<br>
-&emsp;6.12\. [get_ssao_fadeout_from](#get_ssao_fadeout_from)<br>
-&emsp;6.13\. [get_ssao_fadeout_to](#get_ssao_fadeout_to)<br>
-&emsp;6.14\. [get_ssao_quality](#get_ssao_quality)<br>
-&emsp;6.15\. [get_ssil_adaptive_target](#get_ssil_adaptive_target)<br>
-&emsp;6.16\. [get_ssil_blur_passes](#get_ssil_blur_passes)<br>
-&emsp;6.17\. [get_ssil_fadeout_from](#get_ssil_fadeout_from)<br>
-&emsp;6.18\. [get_ssil_fadeout_to](#get_ssil_fadeout_to)<br>
-&emsp;6.19\. [get_ssil_quality](#get_ssil_quality)<br>
-&emsp;6.20\. [get_sss_depth_scale](#get_sss_depth_scale)<br>
-&emsp;6.21\. [get_sss_quality](#get_sss_quality)<br>
-&emsp;6.22\. [get_sss_scale](#get_sss_scale)<br>
-&emsp;6.23\. [get_unsupported_setting_names](#get_unsupported_setting_names)<br>
-&emsp;6.24\. [get_volumetric_fog_volume_depth](#get_volumetric_fog_volume_depth)<br>
-&emsp;6.25\. [get_volumetric_fog_volume_size](#get_volumetric_fog_volume_size)<br>
-&emsp;6.26\. [get_voxel_gi_quality](#get_voxel_gi_quality)<br>
-&emsp;6.27\. [is_dof_using_jitter](#is_dof_using_jitter)<br>
-&emsp;6.28\. [is_environment_ignored](#is_environment_ignored)<br>
-&emsp;6.29\. [is_fog_allowed](#is_fog_allowed)<br>
-&emsp;6.30\. [is_glow_allowed](#is_glow_allowed)<br>
-&emsp;6.31\. [is_renderer_supported](#is_renderer_supported)<br>
-&emsp;6.32\. [is_ssao_allowed](#is_ssao_allowed)<br>
-&emsp;6.33\. [is_ssao_half_size_enabled](#is_ssao_half_size_enabled)<br>
-&emsp;6.34\. [is_ssil_allowed](#is_ssil_allowed)<br>
-&emsp;6.35\. [is_ssil_half_size_enabled](#is_ssil_half_size_enabled)<br>
-&emsp;6.36\. [is_ssr_allowed](#is_ssr_allowed)<br>
-&emsp;6.37\. [is_volumetric_fog_allowed](#is_volumetric_fog_allowed)<br>
-&emsp;6.38\. [is_volumetric_fog_using_filter](#is_volumetric_fog_using_filter)<br>
-&emsp;6.39\. [set_allow_fog](#set_allow_fog)<br>
-&emsp;6.40\. [set_allow_glow](#set_allow_glow)<br>
-&emsp;6.41\. [set_allow_ssao](#set_allow_ssao)<br>
-&emsp;6.42\. [set_allow_ssil](#set_allow_ssil)<br>
-&emsp;6.43\. [set_allow_ssr](#set_allow_ssr)<br>
-&emsp;6.44\. [set_allow_volumetric_fog](#set_allow_volumetric_fog)<br>
-&emsp;6.45\. [set_brightness](#set_brightness)<br>
-&emsp;6.46\. [set_contrast](#set_contrast)<br>
-&emsp;6.47\. [set_dof_blur_quality](#set_dof_blur_quality)<br>
-&emsp;6.48\. [set_dof_bokeh_shape](#set_dof_bokeh_shape)<br>
-&emsp;6.49\. [set_dof_use_jitter](#set_dof_use_jitter)<br>
-&emsp;6.50\. [set_environment_ignored](#set_environment_ignored)<br>
-&emsp;6.51\. [set_saturation](#set_saturation)<br>
-&emsp;6.52\. [set_sdfgi_frames_to_converge](#set_sdfgi_frames_to_converge)<br>
-&emsp;6.53\. [set_sdfgi_frames_to_update_light](#set_sdfgi_frames_to_update_light)<br>
-&emsp;6.54\. [set_sdfgi_ray_count](#set_sdfgi_ray_count)<br>
-&emsp;6.55\. [set_ssao_adaptive_target](#set_ssao_adaptive_target)<br>
-&emsp;6.56\. [set_ssao_blur_passes](#set_ssao_blur_passes)<br>
-&emsp;6.57\. [set_ssao_fadeout_from](#set_ssao_fadeout_from)<br>
-&emsp;6.58\. [set_ssao_fadeout_to](#set_ssao_fadeout_to)<br>
-&emsp;6.59\. [set_ssao_half_size](#set_ssao_half_size)<br>
-&emsp;6.60\. [set_ssao_quality](#set_ssao_quality)<br>
-&emsp;6.61\. [set_ssil_adaptive_target](#set_ssil_adaptive_target)<br>
-&emsp;6.62\. [set_ssil_blur_passes](#set_ssil_blur_passes)<br>
-&emsp;6.63\. [set_ssil_fadeout_from](#set_ssil_fadeout_from)<br>
-&emsp;6.64\. [set_ssil_fadeout_to](#set_ssil_fadeout_to)<br>
-&emsp;6.65\. [set_ssil_half_size](#set_ssil_half_size)<br>
-&emsp;6.66\. [set_ssil_quality](#set_ssil_quality)<br>
-&emsp;6.67\. [set_sss_depth_scale](#set_sss_depth_scale)<br>
-&emsp;6.68\. [set_sss_quality](#set_sss_quality)<br>
-&emsp;6.69\. [set_sss_scale](#set_sss_scale)<br>
-&emsp;6.70\. [set_volumetric_fog_use_filter](#set_volumetric_fog_use_filter)<br>
-&emsp;6.71\. [set_volumetric_fog_volume_depth](#set_volumetric_fog_volume_depth)<br>
-&emsp;6.72\. [set_volumetric_fog_volume_size](#set_volumetric_fog_volume_size)<br>
-&emsp;6.73\. [set_voxel_gi_quality](#set_voxel_gi_quality)
 <!-- /toc -->
 
 ## Description
@@ -104,7 +14,7 @@ Settings server for the quality of SSAO, SSIL, SDFGI, VoxelGI, volumetric fog, s
 - **Effect quality:** the global quality of SSAO, SSIL, SDFGI, [VoxelGI](https://docs.godotengine.org/en/stable/classes/class_voxelgi.html), volumetric fog, subsurface scattering and depth of field, pushed to [RenderingServer](https://docs.godotengine.org/en/stable/classes/class_renderingserver.html) (`RenderingServer.environment_set_ssao_quality()`, `RenderingServer.environment_set_ssil_quality()`, `RenderingServer.environment_set_sdfgi_ray_count()`, `RenderingServer.voxel_gi_set_quality()`, `RenderingServer.environment_set_volumetric_fog_volume_size()`, `RenderingServer.sub_surface_scattering_set_quality()`, `RenderingServer.camera_attributes_set_dof_blur_quality()` and the others). The defaults are the matching project settings.
 - **Environment overrides:** switches that turn glow, SSAO, SSIL, screen-space reflections, fog or volumetric fog off in every [Environment](https://docs.godotengine.org/en/stable/classes/class_environment.html) (`allow_*`), and brightness, contrast and saturation that multiply the adjustment of every environment. They are applied at render time (`RenderingServer.environment_set_global_effect_disabled()`, `RenderingServer.environment_set_global_adjustment()`): the [Environment](https://docs.godotengine.org/en/stable/classes/class_environment.html) resources keep the values the level author set, environments of scenes loaded later are covered too, and turning a switch on again restores the authored value. An environment whose author did not enable adjustments counts as `1.0`; the adjustment pass runs for it only while a value differs from `1.0`.
 
-The settings resource is a [VideoEffectSettings](Class-VideoEffectSettings); the file is `user://settings/video_effect.ini` by default, in the format of `ProjectSettings.settings/storage/format`. When the game starts, the stored values are applied in `SettingsServer.APPLY_PHASE_SERVERS`, after the renderer has read the project settings.
+The settings resource is a [VideoEffectSettings](Class-VideoEffectSettings); the file is `user://settings/video_effect.ini` by default, in the format of `ProjectSettings.settings/general/default_format` (or of its domain group `settings/<domain>/`). When the game starts, the stored values are applied in `SettingsServer.APPLY_PHASE_SERVERS`, after the renderer has read the project settings.
 
 **Exclusions:** the environment of a [WorldEnvironment](https://docs.godotengine.org/en/stable/classes/class_worldenvironment.html) or [Camera3D](https://docs.godotengine.org/en/stable/classes/class_camera3d.html) in the group `get_ignore_group()` (`ignore_quality_settings`) is not affected by the overrides; `set_environment_ignored()` does the same from code.
 

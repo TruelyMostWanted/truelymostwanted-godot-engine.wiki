@@ -5,31 +5,11 @@
 Settings server for texture streaming: on or off, VRAM budget and mip levels.
 
 <!-- toc -->
-**Contents**
-
-1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [get_max_lod](#get_max_lod)<br>
-&emsp;5.2\. [get_memory_budget_bytes_used](#get_memory_budget_bytes_used)<br>
-&emsp;5.3\. [get_memory_budget_mb](#get_memory_budget_mb)<br>
-&emsp;5.4\. [get_min_lod](#get_min_lod)<br>
-&emsp;5.5\. [get_unsupported_setting_names](#get_unsupported_setting_names)<br>
-&emsp;5.6\. [is_enabled](#is_enabled)<br>
-&emsp;5.7\. [is_memory_budget_enabled](#is_memory_budget_enabled)<br>
-&emsp;5.8\. [is_renderer_supported](#is_renderer_supported)<br>
-&emsp;5.9\. [set_enabled](#set_enabled)<br>
-&emsp;5.10\. [set_max_lod](#set_max_lod)<br>
-&emsp;5.11\. [set_memory_budget_enabled](#set_memory_budget_enabled)<br>
-&emsp;5.12\. [set_memory_budget_mb](#set_memory_budget_mb)<br>
-&emsp;5.13\. [set_min_lod](#set_min_lod)
 <!-- /toc -->
 
 ## Description
 
-[VideoTextureStreamingSettingsServer](Class-VideoTextureStreamingSettingsServer) is the settings domain `"video_texture_streaming"`: it stores whether textures are streamed and how much VRAM they may use, for the player. The settings resource is a [VideoTextureStreamingSettings](Class-VideoTextureStreamingSettings); the file is `user://settings/video_texture_streaming.ini` by default, in the format of `ProjectSettings.settings/storage/format`.
+[VideoTextureStreamingSettingsServer](Class-VideoTextureStreamingSettingsServer) is the settings domain `"video_texture_streaming"`: it stores whether textures are streamed and how much VRAM they may use, for the player. The settings resource is a [VideoTextureStreamingSettings](Class-VideoTextureStreamingSettings); the file is `user://settings/video_texture_streaming.ini` by default, in the format of `ProjectSettings.settings/general/default_format` (or of its domain group `settings/<domain>/`).
 
 **When values take effect:** `enabled` needs a restart (`SettingsServer.SETTING_FLAG_RESTART_REQUIRED`, see `SettingsServer.get_restart_required_names()`): the domain is applied in `SettingsServer.APPLY_PHASE_PRE_DISPLAY` and writes `ProjectSettings.rendering/textures/streaming/enabled` before the renderers compile their shaders. `memory_budget_enabled` takes effect on the next frame. `memory_budget_mb`, `min_lod` and `max_lod` go to `TextureStreaming.memory_budget_mb_override`, `TextureStreaming.min_lod_override` and `TextureStreaming.max_lod_override` at once; at startup they wait until the [TextureStreaming](https://docs.godotengine.org/en/stable/classes/class_texturestreaming.html) singleton exists. The project settings are changed for the running game only; they are never saved to `project.godot`, and the domain does not change them in the editor.
 

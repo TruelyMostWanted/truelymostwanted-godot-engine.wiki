@@ -5,32 +5,6 @@
 Registry of all [SettingsServer](Class-SettingsServer)s and entry point for starting them with the game.
 
 <!-- toc -->
-**Contents**
-
-1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [server_registered(domain: `StringName`)](#server_registereddomain-stringname)<br>
-&emsp;5.2\. [server_unregistered(domain: `StringName`)](#server_unregistereddomain-stringname)<br>
-&emsp;5.3\. [startup_applied(phase: `SettingsServer.ApplyPhase`)](#startup_appliedphase-settingsserverapplyphase)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [apply_all](#apply_all)<br>
-&emsp;6.2\. [get_domains](#get_domains)<br>
-&emsp;6.3\. [get_server](#get_server)<br>
-&emsp;6.4\. [get_servers](#get_servers)<br>
-&emsp;6.5\. [get_startup_phase](#get_startup_phase)<br>
-&emsp;6.6\. [get_storage_folder](#get_storage_folder)<br>
-&emsp;6.7\. [get_storage_format](#get_storage_format)<br>
-&emsp;6.8\. [has_dirty_servers](#has_dirty_servers)<br>
-&emsp;6.9\. [has_server](#has_server)<br>
-&emsp;6.10\. [load_all](#load_all)<br>
-&emsp;6.11\. [register_server](#register_server)<br>
-&emsp;6.12\. [reset_all_to_defaults](#reset_all_to_defaults)<br>
-&emsp;6.13\. [revert_all](#revert_all)<br>
-&emsp;6.14\. [save_all](#save_all)<br>
-&emsp;6.15\. [unregister_server](#unregister_server)
 <!-- /toc -->
 
 ## Description
@@ -184,12 +158,12 @@ Returns the last `SettingsServer.ApplyPhase` that startup has reached, or `Setti
 ### get_storage_folder
 `String` **get_storage_folder**() const
 
-Returns the folder of the settings files: `ProjectSettings.settings/storage/folder`, by default `"user://settings"`.
+Returns the folder of the settings files: `ProjectSettings.settings/general/folder`, by default `"user://settings"`.
 
 ### get_storage_format
 `ResourceTextSerializer.Format` **get_storage_format**() const
 
-Returns the text format of the settings files: `ProjectSettings.settings/storage/format`. A format name written by hand into `project.godot` (such as `"json"`) is accepted too; unknown values give `ResourceTextSerializer.FORMAT_INI`. A domain uses INI instead if it can't use the format: `ResourceTextSerializer.FORMAT_CSV` is only for a [ListSettingsServer](Class-ListSettingsServer) whose list fits into CSV, and a format whose module is missing is not available (see `ResourceTextSerializer.is_format_available()`).
+Returns the default text format of the settings files: `ProjectSettings.settings/general/default_format`. A domain with `settings/<domain>/override_format` uses its own `settings/<domain>/format` instead. A format name written by hand into `project.godot` (such as `"json"`) is accepted too; unknown values give `ResourceTextSerializer.FORMAT_INI`. A domain uses INI instead if it can't use the format: `ResourceTextSerializer.FORMAT_CSV` is only for a [ListSettingsServer](Class-ListSettingsServer) whose list fits into CSV, and a format whose module is missing is not available (see `ResourceTextSerializer.is_format_available()`).
 
 ### has_dirty_servers
 `bool` **has_dirty_servers**() const

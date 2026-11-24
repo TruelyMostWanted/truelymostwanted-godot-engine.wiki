@@ -5,64 +5,11 @@
 Settings server for OpenXR: foveation, render scale, refresh rate, performance levels and hand tracking.
 
 <!-- toc -->
-**Contents**
-
-1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [cpu_level_changed(level: `XRSettings.PerformanceLevel`)](#cpu_level_changedlevel-xrsettingsperformancelevel)<br>
-&emsp;5.2\. [display_refresh_rate_changed(rate: `float`)](#display_refresh_rate_changedrate-float)<br>
-&emsp;5.3\. [foveation_dynamic_changed(enabled: `bool`)](#foveation_dynamic_changedenabled-bool)<br>
-&emsp;5.4\. [foveation_level_changed(level: `XRSettings.FoveationLevel`)](#foveation_level_changedlevel-xrsettingsfoveationlevel)<br>
-&emsp;5.5\. [foveation_with_subsampled_images_changed(enabled: `bool`)](#foveation_with_subsampled_images_changedenabled-bool)<br>
-&emsp;5.6\. [gpu_level_changed(level: `XRSettings.PerformanceLevel`)](#gpu_level_changedlevel-xrsettingsperformancelevel)<br>
-&emsp;5.7\. [hand_tracking_enabled_changed(enabled: `bool`)](#hand_tracking_enabled_changedenabled-bool)<br>
-&emsp;5.8\. [left_hand_motion_range_changed(range: `XRSettings.HandMotionRange`)](#left_hand_motion_range_changedrange-xrsettingshandmotionrange)<br>
-&emsp;5.9\. [render_target_size_multiplier_changed(multiplier: `float`)](#render_target_size_multiplier_changedmultiplier-float)<br>
-&emsp;5.10\. [right_hand_motion_range_changed(range: `XRSettings.HandMotionRange`)](#right_hand_motion_range_changedrange-xrsettingshandmotionrange)<br>
-&emsp;5.11\. [vrs_min_radius_changed(radius: `float`)](#vrs_min_radius_changedradius-float)<br>
-&emsp;5.12\. [vrs_strength_changed(strength: `float`)](#vrs_strength_changedstrength-float)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [clear_interface_override](#clear_interface_override)<br>
-&emsp;6.2\. [get_available_display_refresh_rates](#get_available_display_refresh_rates)<br>
-&emsp;6.3\. [get_cpu_level](#get_cpu_level)<br>
-&emsp;6.4\. [get_deferred_setting_names](#get_deferred_setting_names)<br>
-&emsp;6.5\. [get_display_refresh_rate](#get_display_refresh_rate)<br>
-&emsp;6.6\. [get_foveation_level](#get_foveation_level)<br>
-&emsp;6.7\. [get_gpu_level](#get_gpu_level)<br>
-&emsp;6.8\. [get_interface](#get_interface)<br>
-&emsp;6.9\. [get_interface_name](#get_interface_name)<br>
-&emsp;6.10\. [get_left_hand_motion_range](#get_left_hand_motion_range)<br>
-&emsp;6.11\. [get_render_target_size_multiplier](#get_render_target_size_multiplier)<br>
-&emsp;6.12\. [get_right_hand_motion_range](#get_right_hand_motion_range)<br>
-&emsp;6.13\. [get_unsupported_setting_names](#get_unsupported_setting_names)<br>
-&emsp;6.14\. [get_vrs_min_radius](#get_vrs_min_radius)<br>
-&emsp;6.15\. [get_vrs_strength](#get_vrs_strength)<br>
-&emsp;6.16\. [is_foveation_dynamic](#is_foveation_dynamic)<br>
-&emsp;6.17\. [is_foveation_with_subsampled_images](#is_foveation_with_subsampled_images)<br>
-&emsp;6.18\. [is_hand_tracking_enabled](#is_hand_tracking_enabled)<br>
-&emsp;6.19\. [is_interface_ready](#is_interface_ready)<br>
-&emsp;6.20\. [is_session_running](#is_session_running)<br>
-&emsp;6.21\. [set_cpu_level](#set_cpu_level)<br>
-&emsp;6.22\. [set_display_refresh_rate](#set_display_refresh_rate)<br>
-&emsp;6.23\. [set_foveation_dynamic](#set_foveation_dynamic)<br>
-&emsp;6.24\. [set_foveation_level](#set_foveation_level)<br>
-&emsp;6.25\. [set_foveation_with_subsampled_images](#set_foveation_with_subsampled_images)<br>
-&emsp;6.26\. [set_gpu_level](#set_gpu_level)<br>
-&emsp;6.27\. [set_hand_tracking_enabled](#set_hand_tracking_enabled)<br>
-&emsp;6.28\. [set_interface_override](#set_interface_override)<br>
-&emsp;6.29\. [set_left_hand_motion_range](#set_left_hand_motion_range)<br>
-&emsp;6.30\. [set_render_target_size_multiplier](#set_render_target_size_multiplier)<br>
-&emsp;6.31\. [set_right_hand_motion_range](#set_right_hand_motion_range)<br>
-&emsp;6.32\. [set_vrs_min_radius](#set_vrs_min_radius)<br>
-&emsp;6.33\. [set_vrs_strength](#set_vrs_strength)
 <!-- /toc -->
 
 ## Description
 
-[XRSettingsServer](Class-XRSettingsServer) is the settings domain `"xr"`: it stores the OpenXR options a player or tester changes on a headset (foveation, render scale, refresh rate, variable rate shading, CPU and GPU performance levels, hand motion ranges, hand tracking) and pushes them to the [OpenXRInterface](https://docs.godotengine.org/en/stable/classes/class_openxrinterface.html) of [XRServer](https://docs.godotengine.org/en/stable/classes/class_xrserver.html). The settings resource is an [XRSettings](Class-XRSettings); the file is `user://settings/xr.ini` by default, in the format of `ProjectSettings.settings/storage/format`.
+[XRSettingsServer](Class-XRSettingsServer) is the settings domain `"xr"`: it stores the OpenXR options a player or tester changes on a headset (foveation, render scale, refresh rate, variable rate shading, CPU and GPU performance levels, hand motion ranges, hand tracking) and pushes them to the [OpenXRInterface](https://docs.godotengine.org/en/stable/classes/class_openxrinterface.html) of [XRServer](https://docs.godotengine.org/en/stable/classes/class_xrserver.html). The settings resource is an [XRSettings](Class-XRSettings); the file is `user://settings/xr.ini` by default, in the format of `ProjectSettings.settings/general/default_format` (or of its domain group `settings/<domain>/`).
 
 **Without a headset:** values are stored, loaded and saved as usual. Values the interface can't take yet are listed by `get_deferred_setting_names()` and pushed when [XRServer](https://docs.godotengine.org/en/stable/classes/class_xrserver.html) adds the OpenXR interface and again each time its session begins (foveation and the refresh rate need a running session). `XRSettings.render_target_size_multiplier` goes to the interface as soon as it exists, before it is initialized, so it is used for the first session.
 

@@ -5,45 +5,11 @@
 Settings server for the frame rate limit, time scale, physics rate, audio speed and low-processor mode.
 
 <!-- toc -->
-**Contents**
-
-1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [low_processor_mode_changed(enabled: `bool`)](#low_processor_mode_changedenabled-bool)<br>
-&emsp;5.2\. [max_fps_changed(fps: `int`)](#max_fps_changedfps-int)<br>
-&emsp;5.3\. [physics_interpolation_changed(enabled: `bool`)](#physics_interpolation_changedenabled-bool)<br>
-&emsp;5.4\. [physics_ticks_per_second_changed(ticks: `int`)](#physics_ticks_per_second_changedticks-int)<br>
-&emsp;5.5\. [time_scale_changed(scale: `float`)](#time_scale_changedscale-float)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [get_audio_playback_speed_scale](#get_audio_playback_speed_scale)<br>
-&emsp;6.2\. [get_low_processor_mode_sleep_usec](#get_low_processor_mode_sleep_usec)<br>
-&emsp;6.3\. [get_max_fps](#get_max_fps)<br>
-&emsp;6.4\. [get_max_physics_steps_per_frame](#get_max_physics_steps_per_frame)<br>
-&emsp;6.5\. [get_physics_jitter_fix](#get_physics_jitter_fix)<br>
-&emsp;6.6\. [get_physics_ticks_per_second](#get_physics_ticks_per_second)<br>
-&emsp;6.7\. [get_simulation_setting_names](#get_simulation_setting_names)<br>
-&emsp;6.8\. [get_time_scale](#get_time_scale)<br>
-&emsp;6.9\. [is_low_processor_mode_enabled](#is_low_processor_mode_enabled)<br>
-&emsp;6.10\. [is_physics_interpolation_enabled](#is_physics_interpolation_enabled)<br>
-&emsp;6.11\. [is_simulation_locked](#is_simulation_locked)<br>
-&emsp;6.12\. [is_simulation_setting](#is_simulation_setting)<br>
-&emsp;6.13\. [set_audio_playback_speed_scale](#set_audio_playback_speed_scale)<br>
-&emsp;6.14\. [set_low_processor_mode_enabled](#set_low_processor_mode_enabled)<br>
-&emsp;6.15\. [set_low_processor_mode_sleep_usec](#set_low_processor_mode_sleep_usec)<br>
-&emsp;6.16\. [set_max_fps](#set_max_fps)<br>
-&emsp;6.17\. [set_max_physics_steps_per_frame](#set_max_physics_steps_per_frame)<br>
-&emsp;6.18\. [set_physics_interpolation_enabled](#set_physics_interpolation_enabled)<br>
-&emsp;6.19\. [set_physics_jitter_fix](#set_physics_jitter_fix)<br>
-&emsp;6.20\. [set_physics_ticks_per_second](#set_physics_ticks_per_second)<br>
-&emsp;6.21\. [set_time_scale](#set_time_scale)
 <!-- /toc -->
 
 ## Description
 
-[EngineSettingsServer](Class-EngineSettingsServer) is the settings domain `"engine"`: it stores the frame rate limit (`Engine.max_fps`), the time scale (`Engine.time_scale`), the physics rate and its limits (`Engine.physics_ticks_per_second`, `Engine.max_physics_steps_per_frame`, `Engine.physics_jitter_fix`), physics interpolation (`SceneTree.physics_interpolation`), the audio playback speed (`AudioServer.playback_speed_scale`) and the low-processor mode (`OS.low_processor_usage_mode`, `OS.low_processor_usage_mode_sleep_usec`) for the player. Every value takes effect at once. The settings resource is an [EngineSettings](Class-EngineSettings); the file is `user://settings/engine.ini` by default, in the format of `ProjectSettings.settings/storage/format`; as a single record it is never stored as CSV.
+[EngineSettingsServer](Class-EngineSettingsServer) is the settings domain `"engine"`: it stores the frame rate limit (`Engine.max_fps`), the time scale (`Engine.time_scale`), the physics rate and its limits (`Engine.physics_ticks_per_second`, `Engine.max_physics_steps_per_frame`, `Engine.physics_jitter_fix`), physics interpolation (`SceneTree.physics_interpolation`), the audio playback speed (`AudioServer.playback_speed_scale`) and the low-processor mode (`OS.low_processor_usage_mode`, `OS.low_processor_usage_mode_sleep_usec`) for the player. Every value takes effect at once. The settings resource is an [EngineSettings](Class-EngineSettings); the file is `user://settings/engine.ini` by default, in the format of `ProjectSettings.settings/general/default_format` (or of its domain group `settings/<domain>/`); as a single record it is never stored as CSV.
 
 When the game starts, the stored values are applied in `SettingsServer.APPLY_PHASE_SCENE`, after the [SceneTree](https://docs.godotengine.org/en/stable/classes/class_scenetree.html) exists and before the main scene is loaded. The defaults are the project settings (`ProjectSettings.application/run/max_fps`, `ProjectSettings.physics/common/physics_ticks_per_second`, `ProjectSettings.application/run/low_processor_mode` and the others), and `1.0` for the time scale and the audio speed.
 

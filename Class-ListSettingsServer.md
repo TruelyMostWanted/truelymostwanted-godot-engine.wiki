@@ -5,28 +5,6 @@
 A [SettingsServer](Class-SettingsServer) whose settings are a list of entries, such as audio buses, input map actions or voices.
 
 <!-- toc -->
-**Contents**
-
-1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [_get_entry_key](#_get_entry_key)<br>
-&emsp;5.2\. [_get_list_property](#_get_list_property)<br>
-&emsp;5.3\. [_validate_entry_value](#_validate_entry_value)<br>
-&emsp;5.4\. [add_entry](#add_entry)<br>
-&emsp;5.5\. [clear_entries](#clear_entries)<br>
-&emsp;5.6\. [find_entry](#find_entry)<br>
-&emsp;5.7\. [get_entries](#get_entries)<br>
-&emsp;5.8\. [get_entry](#get_entry)<br>
-&emsp;5.9\. [get_entry_count](#get_entry_count)<br>
-&emsp;5.10\. [get_entry_key](#get_entry_key)<br>
-&emsp;5.11\. [get_entry_value](#get_entry_value)<br>
-&emsp;5.12\. [get_list_property](#get_list_property)<br>
-&emsp;5.13\. [move_entry](#move_entry)<br>
-&emsp;5.14\. [remove_entry](#remove_entry)<br>
-&emsp;5.15\. [set_entry_value](#set_entry_value)
 <!-- /toc -->
 
 ## Description
@@ -35,7 +13,7 @@ A [ListSettingsServer](Class-ListSettingsServer) is a [SettingsServer](Class-Set
 
 Every change of the list or of an entry emits `SettingsServer.value_changed` for the list property and, in `SettingsServer.APPLY_MODE_IMMEDIATE`, applies the settings. The list property is the name that `SettingsServer.get_dirty_setting_names()` and `SettingsServer.applied` report.
 
-A list domain can be stored as CSV (`ProjectSettings.settings/storage/format` set to `ResourceTextSerializer.FORMAT_CSV`) if its settings resource has exactly one typed array of resources with simple properties (see `ResourceTextSerializer.can_serialize()` with `ResourceTextSerializer.FORMAT_CSV`). The file then has one row per entry. If the domain does not fit, INI is used and a warning is printed once.
+A list domain can be stored as CSV (`ProjectSettings.settings/general/default_format`, or the format of the domain group `settings/<domain>/`, set to `ResourceTextSerializer.FORMAT_CSV`) if its settings resource has exactly one typed array of resources with simple properties (see `ResourceTextSerializer.can_serialize()` with `ResourceTextSerializer.FORMAT_CSV`). The file then has one row per entry. If the domain does not fit, INI is used and a warning is printed once.
 
 **GDScript**
 ```gdscript

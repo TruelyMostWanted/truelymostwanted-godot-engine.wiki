@@ -2,40 +2,16 @@
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
-Settings resource of [AudioBusSettingsServer](Class-AudioBusSettingsServer): the stored values of all audio buses.
+Settings resource of [AudioBusSettingsServer](Class-AudioBusSettingsServer): the values of the player buses. In `res://` also a preset.
 
 <!-- toc -->
-**Contents**
-
-1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [buses](#buses)
 <!-- /toc -->
 
 ## Description
 
-The data of the settings domain `"audio_buses"`: one [AudioBusSettings](Class-AudioBusSettings) per bus. It holds nothing but the list, so `AudioBusSettingsServer` can store it as CSV with one row per bus. `AudioBusSettingsServer` keeps three copies of it (defaults, applied and pending values, see `SettingsServer.get_settings()`); use the methods of `AudioBusSettingsServer` and `ListSettingsServer` to change the entries.
+The data of the settings domain `"audio_bus"`: one [AudioBusSettings](Class-AudioBusSettings) per player bus (see `AudioBusSettingsServer.player_buses`). [AudioBusSettingsServer](Class-AudioBusSettingsServer) keeps three copies of it (defaults, applied and pending values, see `SettingsServer.get_settings()`); use the methods of [AudioBusSettingsServer](Class-AudioBusSettingsServer) and [ListSettingsServer](Class-ListSettingsServer) to change the entries. The defaults always come from the project's bus layout.
 
-A saved `AudioBusListSettings` (`.tres`) named in the project setting `settings/defaults/audio_buses` replaces the defaults that come from the bus layout.
-
-**GDScript**
-```gdscript
-var applied: AudioBusListSettings = AudioBusSettingsServer.get_applied_settings()
-for bus in applied.buses:
-	print(bus.bus_name, ": ", bus.volume_db, " dB")
-```
-
-**C#**
-```csharp
-var applied = (AudioBusListSettings)AudioBusSettingsServer.Singleton.GetAppliedSettings();
-foreach (AudioBusSettings bus in applied.Buses)
-{
-    GD.Print(bus.BusName, ": ", bus.VolumeDb, " dB");
-}
-```
+Saved as a `.tres` file in `res://`, it is a preset for `AudioBusSettingsServer.apply_preset()`, for example a "Night mode" with quieter effects. Buses that a preset does not list keep their values. In the Inspector, the resource shows a small mixer instead of the `buses` array: one row per player bus of the project's bus layout (`ProjectSettings.audio/buses/default_bus_layout`, only "Master" if there is none) with a checkbox that lists the bus in the resource, a volume slider in decibels and the Mute and Solo checkboxes. Only the values that the project stores (`settings/audio_bus/store_*`) are shown; bus names can't be typed freely.
 
 **C++ (GDExtension)**
 ```cpp
@@ -63,7 +39,7 @@ for (int i = 0; i < buses.size(); i++) {
 
 ## Methods
 
-None besides the property accessors.
+None.
 
 ## Property Descriptions
 

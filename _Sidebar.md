@@ -69,6 +69,8 @@
 - [AccessibilitySettingsServer](Class-AccessibilitySettingsServer)
 - [AudioBusListSettings](Class-AudioBusListSettings)
 - [AudioBusSettings](Class-AudioBusSettings)
+- [AudioBusSettingsRow](Class-AudioBusSettingsRow)
+- [AudioBusSettingsRows](Class-AudioBusSettingsRows)
 - [AudioBusSettingsServer](Class-AudioBusSettingsServer)
 - [AudioCommand](Class-AudioCommand)
 - [AudioCommandList](Class-AudioCommandList)

@@ -5,33 +5,6 @@
 Settings server for the player's events of the [InputMap](Class-InputMap) actions, mirrored as [InputActions](Class-InputActions).
 
 <!-- toc -->
-**Contents**
-
-1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Enumerations](#enumerations)<br>
-&emsp;5.1\. [enum SaveMode](#enum-savemode)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [add_event](#add_event)<br>
-&emsp;6.2\. [clear_event](#clear_event)<br>
-&emsp;6.3\. [find_conflicts](#find_conflicts)<br>
-&emsp;6.4\. [get_action_deadzone](#get_action_deadzone)<br>
-&emsp;6.5\. [get_action_names](#get_action_names)<br>
-&emsp;6.6\. [get_event](#get_event)<br>
-&emsp;6.7\. [get_event_label](#get_event_label)<br>
-&emsp;6.8\. [get_events](#get_events)<br>
-&emsp;6.9\. [get_input_action](#get_input_action)<br>
-&emsp;6.10\. [get_slot_count](#get_slot_count)<br>
-&emsp;6.11\. [has_action](#has_action)<br>
-&emsp;6.12\. [rebind](#rebind)<br>
-&emsp;6.13\. [remove_event](#remove_event)<br>
-&emsp;6.14\. [reset_action](#reset_action)<br>
-&emsp;6.15\. [reset_all](#reset_all)<br>
-&emsp;6.16\. [set_action_deadzone](#set_action_deadzone)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [save_mode](#save_mode)
 <!-- /toc -->
 
 ## Description
@@ -44,7 +17,7 @@ The settings resource is an [InputActions](Class-InputActions) with one [InputAc
 
 When the file is loaded, the saved actions replace the bindings of their action. Actions added to the project since the file was saved keep their project bindings; saved actions that the project no longer has are skipped with a warning. Applying replaces the key, mouse button and joypad events of each action; other event types (touch, MIDI, ...) stay. An action that the player cleared is saved with its remaining events, so the project binding does not come back.
 
-The file is `user://settings/input_map.ini` by default and stores the events of every action as readable text such as `Key:Ctrl+S; JoypadMotion:LeftX+` (see `InputAction.bindings`). It can also be stored as JSON or as CSV with one row per action and the columns `action`, `deadzone` and `bindings` (`ProjectSettings.settings/storage/format`).
+The file is `user://settings/input_map.ini` by default and stores the events of every action as one readable text such as `Key:Ctrl+S; JoypadMotion:LeftX+` (see `events_to_text()`), not as [InputEvent](https://docs.godotengine.org/en/stable/classes/class_inputevent.html) sub-resources. Every format of `ProjectSettings.settings/general/default_format` keeps this layout; CSV has one row per action with the columns `action`, `deadzone` and `bindings`. The events of the settings are always in this text form (one key code, all devices or one joypad), so an action read back from the file equals the action that was saved. Files of the first layout of this server (version 1, [InputActions](Class-InputActions) with a `bindings` property) are still read in JSON, INI and CSV; in XML, TOML and YAML their actions get the project bindings until the next save.
 
 All methods below change the pending settings: in `SettingsServer.APPLY_MODE_IMMEDIATE` a change reaches [InputMap](Class-InputMap) at once and is saved at the end of the frame; in `SettingsServer.APPLY_MODE_MANUAL` it waits for `SettingsServer.apply()`.
 
@@ -142,6 +115,7 @@ void RebindMenu::_input(const Ref<InputEvent> &p_event) {
 |---|---|
 | `Error` | [add_event](#add_event)(action: `StringName`, event: `InputEvent`) |
 | `void` | [clear_event](#clear_event)(action: `StringName`, device: `InputAction.InputDevice`, slot: `int` = `0`) |
+| `String` | [events_to_text](#events_to_text)(events: `Array[InputEvent]`) static |
 | `PackedStringArray` | [find_conflicts](#find_conflicts)(event: `InputEvent`, ignore_action: `StringName` = `&""`) const |
 | `float` | [get_action_deadzone](#get_action_deadzone)(action: `StringName`) const |
 | `PackedStringArray` | [get_action_names](#get_action_names)() const |
@@ -156,6 +130,7 @@ void RebindMenu::_input(const Ref<InputEvent> &p_event) {
 | `void` | [reset_action](#reset_action)(action: `StringName`) |
 | `void` | [reset_all](#reset_all)() |
 | `void` | [set_action_deadzone](#set_action_deadzone)(action: `StringName`, deadzone: `float`) |
+| `Array[InputEvent]` | [text_to_events](#text_to_events)(text: `String`) static |
 
 ## Enumerations
 
@@ -179,6 +154,11 @@ Returns `ERR_DOES_NOT_EXIST` if this server does not manage `action`, and `ERR_I
 `void` **clear_event**(action: `StringName`, device: `InputAction.InputDevice`, slot: `int` = `0`)
 
 Removes the event in the slot `slot` of `device` of `action`: the action no longer reacts to that input, and the later slots of the device move up. The action stays in the settings with its remaining events, so the project binding does not come back after a restart; use `reset_action()` for that. Does nothing if the slot is empty.
+
+### events_to_text
+`String` **events_to_text**(events: `Array[InputEvent]`) static
+
+Returns the stored text form of `events`: the text of each event (see `InputAction.event_to_text()`), separated by `"; "`, for example `"Key:Ctrl+S; JoypadButton:A"`. A joypad event that is bound to one pad ends with `@` and the device id, for example `JoypadButton:A@1`. Events without a text form (touch, MIDI, ...) are left out. This is the `bindings` value of an action in the settings file.
 
 ### find_conflicts
 `PackedStringArray` **find_conflicts**(event: `InputEvent`, ignore_action: `StringName` = `&""`) const
@@ -253,6 +233,11 @@ Gives all actions back the bindings of the project settings. Same as `SettingsSe
 `void` **set_action_deadzone**(action: `StringName`, deadzone: `float`)
 
 Sets the deadzone of `action`, from `0.0` to `1.0` (see `InputMap.action_set_deadzone()`).
+
+### text_to_events
+`Array[InputEvent]` **text_to_events**(text: `String`) static
+
+Returns new events of the text form `text` written by `events_to_text()`. Items that are not valid are skipped. The events react to all devices (`InputEvent.device` `-1`), joypad events with `@` and a device id only to that pad.
 
 ## Property Descriptions
 

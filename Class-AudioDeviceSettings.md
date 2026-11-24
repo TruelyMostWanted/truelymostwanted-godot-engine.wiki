@@ -5,34 +5,13 @@
 Settings resource of [AudioDeviceSettingsServer](Class-AudioDeviceSettingsServer): the audio output and input device.
 
 <!-- toc -->
-**Contents**
-
-1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [input_device](#input_device)<br>
-&emsp;5.2\. [output_device](#output_device)
 <!-- /toc -->
 
 ## Description
 
-The data of the settings domain `"audio"`. `AudioDeviceSettingsServer` keeps three copies of it (defaults, applied and pending values, see `SettingsServer.get_settings()`) and stores it in `user://settings/audio.ini`. Change the values through `AudioDeviceSettingsServer.set_output_device()` or `SettingsServer.set_value()`, not on the resource, so that they are validated and applied.
+The data of the settings domain `"audio_device"`. [AudioDeviceSettingsServer](Class-AudioDeviceSettingsServer) keeps three copies of it (defaults, applied and pending values, see `SettingsServer.get_settings()`) and stores it in `user://settings/audio_device.ini`. Change the values through `AudioDeviceSettingsServer.set_output_device()` or `SettingsServer.set_value()`, not on the resource, so that they are validated and applied.
 
-It can also be used as the project defaults of the domain: save an `AudioDeviceSettings` as a `.tres` file and name it in the project setting `settings/defaults/audio`.
-
-**GDScript**
-```gdscript
-var applied: AudioDeviceSettings = AudioDeviceSettingsServer.get_applied_settings()
-print("Output: ", applied.output_device, ", input: ", applied.input_device)
-```
-
-**C#**
-```csharp
-var applied = (AudioDeviceSettings)AudioDeviceSettingsServer.Singleton.GetAppliedSettings();
-GD.Print("Output: ", applied.OutputDevice, ", input: ", applied.InputDevice);
-```
+It can also be used as the project defaults of the domain: save an [AudioDeviceSettings](Class-AudioDeviceSettings) as a `.tres` file and name it in the project setting `settings/defaults/audio_device`.
 
 **C++ (GDExtension)**
 ```cpp
@@ -56,7 +35,7 @@ UtilityFunctions::print("Output: ", applied->get_output_device(), ", input: ", a
 
 ## Methods
 
-None besides the property accessors.
+None.
 
 ## Property Descriptions
 
