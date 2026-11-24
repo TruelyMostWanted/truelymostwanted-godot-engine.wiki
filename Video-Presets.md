@@ -1,220 +1,280 @@
-# Video presets
+# Video Presets
 
-Most players don't want to tune twenty graphics values: they pick "Low", "Medium", "High" or "Ultra" and maybe change one value afterwards, which shows "Custom". `VideoPresetSettingsServer` is a ready-made [settings server](Settings-Servers) for this. A preset sets the values of the four video domains ([quality](Video-Quality-Settings), [texture](Video-Texture-Settings), [shadow](Video-Shadow-Settings), [effect](Video-Effect-Settings)) in one call; window settings are not part of a preset.
+Low, Medium, High, Ultra, your own presets and "Custom": `VideoPresetSettingsServer` sets the values of the four video domains in one call and remembers which preset the player picked. It is one of the [settings servers](Settings-Servers).
 
 <!-- toc -->
 **Contents**
 
-1\. [How it works](#how-it-works)<br>
-2\. [Add a preset menu](#add-a-preset-menu)<br>
-3\. [Choose a preset on the first start](#choose-a-preset-on-the-first-start)<br>
-4\. [Ship your own presets](#ship-your-own-presets)<br>
-5\. [Add a preset at runtime](#add-a-preset-at-runtime)<br>
-6\. [Values of the built-in presets](#values-of-the-built-in-presets)<br>
-7\. [Platforms](#platforms)<br>
-8\. [Limitations](#limitations)
+1\. [The video domains](#the-video-domains)<br>
+2\. [Project settings](#project-settings)<br>
+3\. [The preset resource](#the-preset-resource)<br>
+4\. [The file](#the-file)<br>
+5\. [Using the API](#using-the-api)<br>
+6\. [A preset button](#a-preset-button)<br>
+7\. [Further](#further)
 <!-- /toc -->
 
-## How it works
+## The video domains
 
-A `VideoPreset` is a resource with a name and one settings resource per video domain (`video_quality`, `video_texture`, `video_shadow`, `video_effect`). `apply_preset(name)` gives each domain all values of its resource and applies them in one step per domain; a domain without a resource stays as it is. The server (domain `video_preset`) stores only the name of the chosen preset; the values stay in the files of the video domains. When the player later changes a single value, the server compares the values with the presets and reports the matching one, or `"Custom"`. Four presets are built in; your own presets are `.tres` files.
+A preset sets values of [Video Quality](Video-Quality-Settings), [Video Texture](Video-Texture-Settings), [Video Shadow](Video-Shadow-Settings) and [Video Effect Settings](Video-Effect-Settings). Each domain keeps its own file and stays usable on its own; the window and texture streaming are not part of a preset.
 
-Full API: [VideoPresetSettingsServer](Class-VideoPresetSettingsServer), [VideoPreset](Class-VideoPreset), [VideoPresetSettings](Class-VideoPresetSettings).
+## Project settings
 
-## Add a preset menu
+**Settings > General** sets the folder and format of all settings files ([details](Settings-Servers#choose-where-and-in-which-format-settings-are-stored)). Under **Settings > Video Preset**, **Presets** lists your own preset files, after the four built-in ones; turn off **Use Builtin Presets** to offer only yours. **File Name** and **Override Format** work as for every domain.
 
-Fill an `OptionButton` with the preset names plus "Custom", apply the selected preset, and follow `preset_changed` so the menu shows "Custom" after a single change.
+![Project Settings, Settings > Video Preset with one preset file listed](images/Video-Presets/ps-settings-video-preset.png)
 
-**GDScript**
-```gdscript
-func _ready() -> void:
-	for preset_name in VideoPresetSettingsServer.get_preset_names():
-		$Preset.add_item(tr(preset_name))
-	$Preset.add_item(tr("Custom"))
-	VideoPresetSettingsServer.preset_changed.connect(_show_preset)
-	_show_preset(VideoPresetSettingsServer.get_current_preset())
+## The preset resource
 
-func _on_preset_item_selected(index: int) -> void:
-	var names := VideoPresetSettingsServer.get_preset_names()
-	if index < names.size():
-		VideoPresetSettingsServer.apply_preset(names[index])
+A `VideoPreset` has a name and one settings resource per domain; an empty domain stays as it is. Save it as a `.tres` in `res://` and list it in **Presets**. This "Cinematic" preset changes only quality and shadows; a preset named like a built-in one replaces it.
 
-func _show_preset(preset_name: String) -> void:
-	var index := VideoPresetSettingsServer.get_preset_names().find(preset_name)
-	$Preset.selected = index if index >= 0 else $Preset.item_count - 1 # "Custom"
-```
+![Inspector of a VideoPreset "Cinematic" with VideoQualitySettings and VideoShadowSettings, texture and effect empty](images/Video-Presets/insp-video-preset.png)
 
-**C#**
-```csharp
-public override void _Ready()
-{
-    var preset = GetNode<OptionButton>("Preset");
-    foreach (string presetName in VideoPresetSettingsServer.GetPresetNames())
-    {
-        preset.AddItem(Tr(presetName));
-    }
-    preset.AddItem(Tr("Custom"));
-    VideoPresetSettingsServer.Singleton.PresetChanged += ShowPreset;
-    ShowPreset(VideoPresetSettingsServer.GetCurrentPreset());
-}
+## The file
 
-private void OnPresetItemSelected(long index)
-{
-    string[] names = VideoPresetSettingsServer.GetPresetNames();
-    if (index < names.Length)
-    {
-        VideoPresetSettingsServer.ApplyPreset(names[index]);
-    }
-}
-
-private void ShowPreset(string presetName)
-{
-    var preset = GetNode<OptionButton>("Preset");
-    int index = System.Array.IndexOf(VideoPresetSettingsServer.GetPresetNames(), presetName);
-    preset.Selected = index >= 0 ? index : preset.ItemCount - 1; // "Custom"
-}
-```
-
-**C++ (GDExtension)**
-```cpp
-#include <godot_cpp/classes/video_preset_settings_server.hpp>
-
-void VideoMenu::_ready() {
-	VideoPresetSettingsServer *presets = VideoPresetSettingsServer::get_singleton();
-	for (const String &name : presets->get_preset_names()) {
-		preset_button->add_item(tr(name));
-	}
-	preset_button->add_item(tr("Custom"));
-	presets->connect("preset_changed", callable_mp(this, &VideoMenu::show_preset));
-	show_preset(presets->get_current_preset());
-}
-```
-
-## Choose a preset on the first start
-
-`suggest_preset()` picks a preset from the renderer and the GPU: "Low" for the Compatibility renderer or a CPU adapter, "Medium" for the Mobile renderer or an integrated GPU, "High" for a discrete GPU. Apply it only when there is no stored choice yet.
-
-**GDScript**
-```gdscript
-if not FileAccess.file_exists(VideoPresetSettingsServer.get_file_path()):
-	VideoPresetSettingsServer.apply_preset(VideoPresetSettingsServer.suggest_preset())
-```
-
-**C#**
-```csharp
-if (!FileAccess.FileExists(VideoPresetSettingsServer.Singleton.FilePath))
-{
-    VideoPresetSettingsServer.ApplyPreset(VideoPresetSettingsServer.SuggestPreset());
-}
-```
-
-**C++ (GDExtension)**
-```cpp
-VideoPresetSettingsServer *presets = VideoPresetSettingsServer::get_singleton();
-if (!FileAccess::file_exists(presets->get_file_path())) {
-	presets->apply_preset(presets->suggest_preset());
-}
-```
-
-## Ship your own presets
-
-Create a preset in the FileSystem dock (**New Resource > VideoPreset**), set **Preset Name** and create the domain resources you want to change in the Inspector. A domain with a resource gets all values of that resource; leave the others empty.
-
-![Inspector of a VideoPreset resource](images/Video-Presets/insp-video-preset.png)
-
-List the file in **Project Settings > Settings > Video Preset > Presets**. A preset named like a built-in one ("High") replaces it; other names are added after the built-in presets. Switch off **Use Builtin Presets** to offer only your own.
-
-![Project Settings, section Settings > Video Preset](images/Video-Presets/ps-settings-video-preset.png)
-
-The saved file:
+The domain stores only the name of the preset. After the player picks **High** in the [button](#a-preset-button) below, `user://settings/video_preset.ini` holds:
 
 ```ini
-[gd_resource type="VideoPreset" load_steps=3 format=3]
-
-[sub_resource type="VideoQualitySettings" id="VideoQualitySettings_potato"]
-scaling_3d_scale = 0.5
-
-[sub_resource type="VideoTextureSettings" id="VideoTextureSettings_potato"]
-anisotropic_filtering_level = 0
-
-[resource]
-preset_name = "Potato"
-video_quality = SubResource("VideoQualitySettings_potato")
-video_texture = SubResource("VideoTextureSettings_potato")
+[root]
+$type=VideoPresetSettings
+$format_version=1
+preset=High
+metadata/settings_version=1
 ```
 
-Use values the domains accept unchanged (powers of two for atlas sizes); a value a domain clamps never matches the preset again.
+The values themselves are in the files of the four domains, so a player who changed one value after a preset keeps it.
 
-## Add a preset at runtime
+## Using the API
 
-Start from a built-in preset, change it and add it:
+`apply_preset()` sets the values in each domain with one apply and one save. A single change afterwards makes the current preset "Custom"; changing it back gives the preset back. Values a renderer can't use, such as TAA and SSAO on the Compatibility renderer of the Web export, are skipped and not compared. `suggest_preset()` picks one for the hardware for the first start.
+
+In C#, `Save()`, `Load()` and `Apply()` of the base class go through `Singleton`. The C++ examples use `call()`, because godot-cpp only has classes for this engine's own types if you regenerate `extension_api.json` with it.
 
 **GDScript**
 ```gdscript
-var cinematic := VideoPresetSettingsServer.create_builtin_preset("Ultra")
-cinematic.preset_name = "Cinematic"
-cinematic.video_effect.dof_blur_quality = RenderingServer.DOF_BLUR_QUALITY_HIGH
-VideoPresetSettingsServer.add_preset(cinematic)
-```
+extends Node
 
+func _ready() -> void:
+	var presets := VideoPresetSettingsServer
+
+	# The built-in presets, then the ones from settings/video_preset/presets.
+	print(presets.get_preset_names())  # ["Low", "Medium", "High", "Ultra", "Cinematic"]
+
+	# Sets the values of the quality, texture, shadow and effect domains in one call.
+	presets.apply_preset("Cinematic")
+	print(presets.get_current_preset())  # Cinematic
+
+	# One change by hand and the values no longer match: the menu shows "Custom".
+	VideoShadowSettingsServer.set_directional_shadow_atlas_size(4096)
+	print(presets.get_current_preset())  # Custom
+
+	# The domain stores only the name of the preset; save(), load() and apply() as usual.
+	presets.save()
+	presets.load()
+	presets.apply()
+```
 **C#**
 ```csharp
-VideoPreset cinematic = VideoPresetSettingsServer.CreateBuiltinPreset("Ultra");
-cinematic.PresetName = "Cinematic";
-cinematic.VideoEffect.DofBlurQuality = RenderingServer.DofBlurQuality.High;
-VideoPresetSettingsServer.AddPreset(cinematic);
-```
+using Godot;
 
+public partial class PresetOptions : Node
+{
+    public override void _Ready()
+    {
+        // The built-in presets, then the ones from settings/video_preset/presets.
+        GD.Print(string.Join(", ", VideoPresetSettingsServer.GetPresetNames())); // Low, Medium, High, Ultra, Cinematic
+
+        // Sets the values of the quality, texture, shadow and effect domains in one call.
+        VideoPresetSettingsServer.ApplyPreset("Cinematic");
+        GD.Print(VideoPresetSettingsServer.GetCurrentPreset()); // Cinematic
+
+        // One change by hand and the values no longer match: the menu shows "Custom".
+        VideoShadowSettingsServer.SetDirectionalShadowAtlasSize(4096);
+        GD.Print(VideoPresetSettingsServer.GetCurrentPreset()); // Custom
+
+        // The domain stores only the name of the preset; Save(), Load() and Apply() as usual,
+        // through Singleton like all methods of the base class SettingsServer.
+        VideoPresetSettingsServer.Singleton.Save();
+        VideoPresetSettingsServer.Singleton.Load();
+        VideoPresetSettingsServer.Singleton.Apply();
+    }
+}
+```
 **C++ (GDExtension)**
 ```cpp
-Ref<VideoPreset> cinematic = VideoPresetSettingsServer::create_builtin_preset("Ultra");
-cinematic->set_preset_name("Cinematic");
-cinematic->get_video_effect()->set_dof_blur_quality(RenderingServer::DOF_BLUR_QUALITY_HIGH);
-VideoPresetSettingsServer::get_singleton()->add_preset(cinematic);
+#include <godot_cpp/classes/engine.hpp>
+#include <godot_cpp/classes/node.hpp>
+#include <godot_cpp/variant/utility_functions.hpp>
+
+using namespace godot;
+
+class PresetOptions : public Node {
+	GDCLASS(PresetOptions, Node)
+
+protected:
+	static void _bind_methods() {}
+
+public:
+	void _ready() override {
+		Object *presets = Engine::get_singleton()->get_singleton("VideoPresetSettingsServer");
+		Object *shadows = Engine::get_singleton()->get_singleton("VideoShadowSettingsServer");
+
+		// The built-in presets, then the ones from settings/video_preset/presets.
+		PackedStringArray names = presets->call("get_preset_names");
+		UtilityFunctions::print(names); // ["Low", "Medium", "High", "Ultra", "Cinematic"]
+
+		// Sets the values of the quality, texture, shadow and effect domains in one call.
+		presets->call("apply_preset", "Cinematic");
+		UtilityFunctions::print(presets->call("get_current_preset")); // Cinematic
+
+		// One change by hand and the values no longer match: the menu shows "Custom".
+		shadows->call("set_directional_shadow_atlas_size", 4096);
+		UtilityFunctions::print(presets->call("get_current_preset")); // Custom
+
+		// The domain stores only the name of the preset; save(), load() and apply() as usual.
+		presets->call("save");
+		presets->call("load");
+		presets->call("apply");
+	}
+};
+```
+Output:
+
+```text
+["Low", "Medium", "High", "Ultra", "Cinematic"]
+Cinematic
+Custom
 ```
 
-## Values of the built-in presets
+## A preset button
 
-"High" is close to the engine defaults. Values not listed come from the project settings.
+The button lists the presets and a disabled "Custom" entry, applies the player's pick and follows `preset_changed`, so it shows "Custom" as soon as a single value changes.
 
-<details>
-<summary>Show the table</summary>
+1. Add an `OptionButton` to your options menu.
+2. Attach the script below.
 
-| Domain | Setting | Low | Medium | High | Ultra |
-|---|---|---|---|---|---|
-| video_quality | `scaling_3d_scale` | 0.75 | 1.0 | 1.0 | 1.0 |
-| video_quality | `mesh_lod_threshold` | 4.0 | 2.0 | 1.0 | 0.5 |
-| video_quality | `msaa_3d` | Disabled | Disabled | 2x | 4x |
-| video_quality | `screen_space_aa` | FXAA | FXAA | Disabled | Disabled |
-| video_quality | `use_taa` | off | off | off | on |
-| video_quality | `use_debanding` | off | off | on | on |
-| video_texture | `anisotropic_filtering_level` | 2x | 4x | 8x | 16x |
-| video_texture | `sdf_scale` | 25% | 50% | 50% | 100% |
-| video_texture | `canvas_shadow_atlas_size` | 1024 | 2048 | 2048 | 4096 |
-| video_shadow | `directional_shadow_atlas_size` | 2048 | 4096 | 4096 | 8192 |
-| video_shadow | `positional_shadow_atlas_size` | 2048 | 4096 | 4096 | 8192 |
-| video_shadow | `*_soft_shadow_filter_quality` | Soft Very Low | Soft Low | Soft Medium | Soft High |
-| video_effect | `ssao_quality`, `ssil_quality` | Very Low | Low | Medium | High |
-| video_effect | `ssao_half_size`, `ssil_half_size` | on | on | off | off |
-| video_effect | `sdfgi_ray_count` | 4 | 8 | 16 | 32 |
-| video_effect | `voxel_gi_quality` | Low | Low | High | High |
-| video_effect | `volumetric_fog_volume_size`, `_depth` | 48 | 64 | 64 | 128 |
-| video_effect | `volumetric_fog_use_filter` | off | on | on | on |
-| video_effect | `sss_quality` | Low | Low | Medium | High |
-| video_effect | `dof_blur_quality` | Very Low | Low | Medium | High |
-| video_effect | `allow_ssao`, `allow_ssr`, `allow_volumetric_fog` | off | on | on | on |
-| video_effect | `allow_ssil` | off | off | on | on |
+**GDScript**
+```gdscript
+class_name PresetButton
+extends OptionButton
 
-</details>
+func _ready() -> void:
+	for preset_name in VideoPresetSettingsServer.get_preset_names():
+		add_item(preset_name)
+	# "Custom" is shown, never picked.
+	add_item(VideoPresetSettingsServer.get_custom_preset_name())
+	set_item_disabled(item_count - 1, true)
+	_on_preset_changed(VideoPresetSettingsServer.get_current_preset())
+	item_selected.connect(_on_item_selected)
+	VideoPresetSettingsServer.preset_changed.connect(_on_preset_changed)
 
-## Platforms
+func _on_item_selected(index: int) -> void:
+	VideoPresetSettingsServer.apply_preset(get_item_text(index))
+	VideoPresetSettingsServer.save()
 
-All platforms. On the Mobile renderer, the Forward+-only values of a preset (TAA, SSAO, SSIL, SDFGI, …) are skipped; on the Compatibility renderer (Web), all values that need RenderingDevice are skipped. Skipped values don't count when presets are compared, so "High" still shows "High" on the Web.
+func _on_preset_changed(preset_name: String) -> void:
+	# Also called with "Custom" when the player changed a single value.
+	for i in item_count:
+		if get_item_text(i) == preset_name:
+			select(i)  # select() doesn't emit item_selected: no loop
+			return
+```
+**C#**
+```csharp
+using Godot;
 
-## Limitations
+[GlobalClass]
+public partial class PresetButton : OptionButton
+{
+    public override void _Ready()
+    {
+        foreach (string presetName in VideoPresetSettingsServer.GetPresetNames())
+        {
+            AddItem(presetName);
+        }
+        // "Custom" is shown, never picked.
+        AddItem(VideoPresetSettingsServer.GetCustomPresetName());
+        SetItemDisabled(ItemCount - 1, true);
+        OnPresetChanged(VideoPresetSettingsServer.GetCurrentPreset());
+        ItemSelected += OnItemSelected;
+        VideoPresetSettingsServer.Singleton.PresetChanged += OnPresetChanged;
+    }
 
-- Covers the four video domains only, not the window settings and not texture streaming.
-- `suggest_preset()` is a heuristic without a benchmark and never suggests "Ultra".
-- `"Custom"` is a reserved name.
+    private void OnItemSelected(long index)
+    {
+        VideoPresetSettingsServer.ApplyPreset(GetItemText((int)index));
+        VideoPresetSettingsServer.Singleton.Save();
+    }
+
+    private void OnPresetChanged(string presetName)
+    {
+        // Also called with "Custom" when the player changed a single value.
+        for (int i = 0; i < ItemCount; i++)
+        {
+            if (GetItemText(i) == presetName)
+            {
+                Select(i); // Select() doesn't emit ItemSelected: no loop
+                return;
+            }
+        }
+    }
+}
+```
+**C++ (GDExtension)**
+
+Register it with `GDREGISTER_RUNTIME_CLASS(PresetButton);`, so that it runs in the game and not in the editor.
+
+```cpp
+#include <godot_cpp/classes/engine.hpp>
+#include <godot_cpp/classes/option_button.hpp>
+#include <godot_cpp/variant/callable_method_pointer.hpp>
+
+using namespace godot;
+
+class PresetButton : public OptionButton {
+	GDCLASS(PresetButton, OptionButton)
+
+	Object *presets = nullptr;
+
+protected:
+	static void _bind_methods() {}
+
+public:
+	void _ready() override {
+		presets = Engine::get_singleton()->get_singleton("VideoPresetSettingsServer");
+		PackedStringArray names = presets->call("get_preset_names");
+		for (const String &preset_name : names) {
+			add_item(preset_name);
+		}
+		// "Custom" is shown, never picked.
+		add_item(presets->call("get_custom_preset_name"));
+		set_item_disabled(get_item_count() - 1, true);
+		on_preset_changed(presets->call("get_current_preset"));
+		connect("item_selected", callable_mp(this, &PresetButton::on_item_selected));
+		presets->connect("preset_changed", callable_mp(this, &PresetButton::on_preset_changed));
+	}
+
+	void on_item_selected(int64_t p_index) {
+		presets->call("apply_preset", get_item_text(p_index));
+		presets->call("save");
+	}
+
+	void on_preset_changed(const String &p_preset_name) {
+		// Also called with "Custom" when the player changed a single value.
+		for (int i = 0; i < get_item_count(); i++) {
+			if (get_item_text(i) == p_preset_name) {
+				select(i); // select() doesn't emit item_selected: no loop
+				return;
+			}
+		}
+	}
+};
+```
+
+## Further
+
+- The domains: [Video Quality Settings](Video-Quality-Settings), [Video Texture Settings](Video-Texture-Settings), [Video Shadow Settings](Video-Shadow-Settings), [Video Effect Settings](Video-Effect-Settings).
+- [Settings Servers](Settings-Servers): [Apply and Cancel buttons](Settings-Servers#add-apply-and-cancel-buttons), [failed loads](Settings-Servers#react-when-a-file-cant-be-loaded-or-saved).
+- Class reference: [VideoPresetSettingsServer](Class-VideoPresetSettingsServer), [VideoPreset](Class-VideoPreset), [VideoPresetSettings](Class-VideoPresetSettings), [SettingsServer](Class-SettingsServer).
 
 Issue: #25
