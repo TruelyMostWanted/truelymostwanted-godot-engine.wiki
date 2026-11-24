@@ -15,8 +15,9 @@ Server for global audio channels with queues, fades and cross-fades.
 &emsp;5.1\. [channel_finished(channel: `StringName`, index: `int`)](#channel_finishedchannel-stringname-index-int)<br>
 &emsp;5.2\. [channel_started(channel: `StringName`, index: `int`, stream_path: `String`)](#channel_startedchannel-stringname-index-int-stream_path-string)<br>
 &emsp;5.3\. [command_executed(command_name: `StringName`, command: `AudioCommand`)](#command_executedcommand_name-stringname-command-audiocommand)<br>
-&emsp;5.4\. [fade_finished(channel: `StringName`)](#fade_finishedchannel-stringname)<br>
-&emsp;5.5\. [queue_finished(channel: `StringName`)](#queue_finishedchannel-stringname)<br>
+&emsp;5.4\. [ducking_changed(channel: `StringName`, ducked: `bool`)](#ducking_changedchannel-stringname-ducked-bool)<br>
+&emsp;5.5\. [fade_finished(channel: `StringName`)](#fade_finishedchannel-stringname)<br>
+&emsp;5.6\. [queue_finished(channel: `StringName`)](#queue_finishedchannel-stringname)<br>
 6\. [Enumerations](#enumerations)<br>
 &emsp;6.1\. [enum FadeCurve](#enum-fadecurve)<br>
 7\. [Method Descriptions](#method-descriptions)<br>
@@ -25,45 +26,52 @@ Server for global audio channels with queues, fades and cross-fades.
 &emsp;7.3\. [clear_queue](#clear_queue)<br>
 &emsp;7.4\. [cross_fade](#cross_fade)<br>
 &emsp;7.5\. [dequeue](#dequeue)<br>
-&emsp;7.6\. [enqueue](#enqueue)<br>
-&emsp;7.7\. [execute](#execute)<br>
-&emsp;7.8\. [execute_group](#execute_group)<br>
-&emsp;7.9\. [execute_list](#execute_list)<br>
-&emsp;7.10\. [execute_named](#execute_named)<br>
-&emsp;7.11\. [fade_in](#fade_in)<br>
-&emsp;7.12\. [fade_out](#fade_out)<br>
-&emsp;7.13\. [get_channel](#get_channel)<br>
-&emsp;7.14\. [get_channel_names](#get_channel_names)<br>
-&emsp;7.15\. [get_channel_pitch_scale](#get_channel_pitch_scale)<br>
-&emsp;7.16\. [get_channel_playback](#get_channel_playback)<br>
-&emsp;7.17\. [get_channel_volume_db](#get_channel_volume_db)<br>
-&emsp;7.18\. [get_command_names](#get_command_names)<br>
-&emsp;7.19\. [get_fade_gain](#get_fade_gain)<br>
-&emsp;7.20\. [get_playback_position](#get_playback_position)<br>
-&emsp;7.21\. [get_queue](#get_queue)<br>
-&emsp;7.22\. [get_queue_index](#get_queue_index)<br>
-&emsp;7.23\. [get_voice_count](#get_voice_count)<br>
-&emsp;7.24\. [has_channel](#has_channel)<br>
-&emsp;7.25\. [has_command](#has_command)<br>
-&emsp;7.26\. [is_fading](#is_fading)<br>
-&emsp;7.27\. [is_paused](#is_paused)<br>
-&emsp;7.28\. [is_playing](#is_playing)<br>
-&emsp;7.29\. [pause](#pause)<br>
-&emsp;7.30\. [play](#play)<br>
-&emsp;7.31\. [play_next](#play_next)<br>
-&emsp;7.32\. [play_one_shot](#play_one_shot)<br>
-&emsp;7.33\. [play_previous](#play_previous)<br>
-&emsp;7.34\. [register_commands](#register_commands)<br>
-&emsp;7.35\. [remove_channel](#remove_channel)<br>
-&emsp;7.36\. [resume](#resume)<br>
-&emsp;7.37\. [seek](#seek)<br>
-&emsp;7.38\. [set_channel_pitch_scale](#set_channel_pitch_scale)<br>
-&emsp;7.39\. [set_channel_volume_db](#set_channel_volume_db)<br>
-&emsp;7.40\. [set_queue_index](#set_queue_index)<br>
-&emsp;7.41\. [stop](#stop)<br>
-&emsp;7.42\. [stop_all](#stop_all)<br>
-&emsp;7.43\. [switch_to_clip](#switch_to_clip)<br>
-&emsp;7.44\. [unregister_commands](#unregister_commands)
+&emsp;7.6\. [duck](#duck)<br>
+&emsp;7.7\. [enqueue](#enqueue)<br>
+&emsp;7.8\. [execute](#execute)<br>
+&emsp;7.9\. [execute_group](#execute_group)<br>
+&emsp;7.10\. [execute_list](#execute_list)<br>
+&emsp;7.11\. [execute_named](#execute_named)<br>
+&emsp;7.12\. [fade_in](#fade_in)<br>
+&emsp;7.13\. [fade_out](#fade_out)<br>
+&emsp;7.14\. [get_active_utterance_count](#get_active_utterance_count)<br>
+&emsp;7.15\. [get_channel](#get_channel)<br>
+&emsp;7.16\. [get_channel_names](#get_channel_names)<br>
+&emsp;7.17\. [get_channel_pitch_scale](#get_channel_pitch_scale)<br>
+&emsp;7.18\. [get_channel_playback](#get_channel_playback)<br>
+&emsp;7.19\. [get_channel_volume_db](#get_channel_volume_db)<br>
+&emsp;7.20\. [get_command_names](#get_command_names)<br>
+&emsp;7.21\. [get_duck_volume_db](#get_duck_volume_db)<br>
+&emsp;7.22\. [get_fade_gain](#get_fade_gain)<br>
+&emsp;7.23\. [get_playback_position](#get_playback_position)<br>
+&emsp;7.24\. [get_queue](#get_queue)<br>
+&emsp;7.25\. [get_queue_index](#get_queue_index)<br>
+&emsp;7.26\. [get_voice_count](#get_voice_count)<br>
+&emsp;7.27\. [has_channel](#has_channel)<br>
+&emsp;7.28\. [has_command](#has_command)<br>
+&emsp;7.29\. [is_ducked](#is_ducked)<br>
+&emsp;7.30\. [is_ducking_enabled](#is_ducking_enabled)<br>
+&emsp;7.31\. [is_fading](#is_fading)<br>
+&emsp;7.32\. [is_paused](#is_paused)<br>
+&emsp;7.33\. [is_playing](#is_playing)<br>
+&emsp;7.34\. [pause](#pause)<br>
+&emsp;7.35\. [play](#play)<br>
+&emsp;7.36\. [play_next](#play_next)<br>
+&emsp;7.37\. [play_one_shot](#play_one_shot)<br>
+&emsp;7.38\. [play_previous](#play_previous)<br>
+&emsp;7.39\. [register_commands](#register_commands)<br>
+&emsp;7.40\. [remove_channel](#remove_channel)<br>
+&emsp;7.41\. [resume](#resume)<br>
+&emsp;7.42\. [seek](#seek)<br>
+&emsp;7.43\. [set_channel_pitch_scale](#set_channel_pitch_scale)<br>
+&emsp;7.44\. [set_channel_volume_db](#set_channel_volume_db)<br>
+&emsp;7.45\. [set_ducking_enabled](#set_ducking_enabled)<br>
+&emsp;7.46\. [set_queue_index](#set_queue_index)<br>
+&emsp;7.47\. [stop](#stop)<br>
+&emsp;7.48\. [stop_all](#stop_all)<br>
+&emsp;7.49\. [switch_to_clip](#switch_to_clip)<br>
+&emsp;7.50\. [unduck](#unduck)<br>
+&emsp;7.51\. [unregister_commands](#unregister_commands)
 <!-- /toc -->
 
 ## Description
@@ -77,6 +85,8 @@ Audio actions can also be stored as data: an [AudioCommand](Class-AudioCommand) 
 Streams can be given as an [AudioStream](https://docs.godotengine.org/en/stable/classes/class_audiostream.html) or as a path. Queue entries given as a path are loaded when they start and released when they no longer play, so only the current entry (and, with `AudioMixerChannel.preload_next`, the next one) is kept in memory.
 
 The volume of a voice is its fade gain (see `get_fade_gain()`) times the channel volume (see `set_channel_volume_db()`) times the volume of its bus. The mixer never changes buses or bus volumes.
+
+Channels can duck (lower their volume) while [TTSServer](Class-TTSServer) speaks, so spoken text stays understandable over music: enable `AudioMixerChannel.duck_on_tts` and set `AudioMixerChannel.duck_volume_db` and `AudioMixerChannel.duck_fade_time`. The channels stay ducked until the last utterance ends or is canceled. `duck()` and `unduck()` do the same by hand, for dialog that plays as normal audio. The ducking offset is added to the channel volume, so a `fade_out()` during ducking still ends at silence. See [Ducking while speaking](Audio-Mixer#ducking-while-speaking).
 
 The singleton is `AudioMixerServer` in GDScript, the static class `AudioMixerServer` in C# (instance type `AudioMixerServerInstance`; `AudioMixerServer.Singleton` gives the instance) and `AudioMixerServer::get_singleton()` in GDExtension. Use `StringName` literals (`&"music"`) for channel names in GDScript.
 
@@ -174,6 +184,7 @@ None.
 | `void` | [clear_queue](#clear_queue)(channel: `StringName`) |
 | `void` | [cross_fade](#cross_fade)(channel: `StringName`, stream: `Variant`, time: `float`, curve: `FadeCurve` = `3`) |
 | `void` | [dequeue](#dequeue)(channel: `StringName`, index: `int` = `-1`) |
+| `void` | [duck](#duck)(channel: `StringName`, volume_db: `float`, fade_time: `float` = `-1.0`) |
 | `void` | [enqueue](#enqueue)(channel: `StringName`, stream: `Variant`, at: `int` = `-1`) |
 | `Error` | [execute](#execute)(command: `AudioCommand`) |
 | `Error` | [execute_group](#execute_group)(group: `StringName`) |
@@ -181,12 +192,14 @@ None.
 | `Error` | [execute_named](#execute_named)(command_name: `StringName`) |
 | `void` | [fade_in](#fade_in)(channel: `StringName`, time: `float`, curve: `FadeCurve` = `0`) |
 | `void` | [fade_out](#fade_out)(channel: `StringName`, time: `float`, curve: `FadeCurve` = `0`) |
+| `int` | [get_active_utterance_count](#get_active_utterance_count)() const |
 | `AudioMixerChannel` | [get_channel](#get_channel)(channel: `StringName`) const |
 | `PackedStringArray` | [get_channel_names](#get_channel_names)() const |
 | `float` | [get_channel_pitch_scale](#get_channel_pitch_scale)(channel: `StringName`) const |
 | `AudioStreamPlayback` | [get_channel_playback](#get_channel_playback)(channel: `StringName`) const |
 | `float` | [get_channel_volume_db](#get_channel_volume_db)(channel: `StringName`) const |
 | `PackedStringArray` | [get_command_names](#get_command_names)() const |
+| `float` | [get_duck_volume_db](#get_duck_volume_db)(channel: `StringName`) const |
 | `float` | [get_fade_gain](#get_fade_gain)(channel: `StringName`) const |
 | `float` | [get_playback_position](#get_playback_position)(channel: `StringName`) const |
 | `PackedStringArray` | [get_queue](#get_queue)(channel: `StringName`) const |
@@ -194,6 +207,8 @@ None.
 | `int` | [get_voice_count](#get_voice_count)(channel: `StringName`) const |
 | `bool` | [has_channel](#has_channel)(channel: `StringName`) const |
 | `bool` | [has_command](#has_command)(command_name: `StringName`) const |
+| `bool` | [is_ducked](#is_ducked)(channel: `StringName`) const |
+| `bool` | [is_ducking_enabled](#is_ducking_enabled)() const |
 | `bool` | [is_fading](#is_fading)(channel: `StringName`) const |
 | `bool` | [is_paused](#is_paused)(channel: `StringName`) const |
 | `bool` | [is_playing](#is_playing)(channel: `StringName`) const |
@@ -208,10 +223,12 @@ None.
 | `void` | [seek](#seek)(channel: `StringName`, position: `float`) |
 | `void` | [set_channel_pitch_scale](#set_channel_pitch_scale)(channel: `StringName`, pitch_scale: `float`) |
 | `void` | [set_channel_volume_db](#set_channel_volume_db)(channel: `StringName`, volume_db: `float`, fade_time: `float` = `0.0`) |
+| `void` | [set_ducking_enabled](#set_ducking_enabled)(enabled: `bool`) |
 | `void` | [set_queue_index](#set_queue_index)(channel: `StringName`, index: `int`, fade_time: `float` = `-1.0`) |
 | `void` | [stop](#stop)(channel: `StringName`, fade_time: `float` = `0.0`) |
 | `void` | [stop_all](#stop_all)(fade_time: `float` = `0.0`) |
 | `void` | [switch_to_clip](#switch_to_clip)(channel: `StringName`, clip: `StringName`) |
+| `void` | [unduck](#unduck)(channel: `StringName`, fade_time: `float` = `-1.0`) |
 | `void` | [unregister_commands](#unregister_commands)(list: `AudioCommandList`) |
 
 ## Signals
@@ -227,6 +244,10 @@ Emitted when a new current voice starts on `channel`, by a call or by the queue.
 ### command_executed(command_name: `StringName`, command: `AudioCommand`)
 
 Emitted after `command` ran successfully through `execute()`, `execute_list()`, `execute_named()` or `execute_group()`. `command_name` is its `AudioCommand.command_name` (empty for unnamed commands).
+
+### ducking_changed(channel: `StringName`, ducked: `bool`)
+
+Emitted when `channel` becomes ducked (`ducked` is `true`) or is restored (`ducked` is `false`), at the start of the duck fade.
 
 ### fade_finished(channel: `StringName`)
 
@@ -275,6 +296,26 @@ Starts `stream` (an `AudioStream` or a path) on `channel` and fades it in over `
 `void` **dequeue**(channel: `StringName`, index: `int` = `-1`)
 
 Removes the queue entry at `index` of `channel`, or the last entry if `index` is negative. If the removed entry is the current one, it keeps playing, and the cursor moves to the entry before it, so `play_next()` plays the entry that followed.
+
+### duck
+`void` **duck**(channel: `StringName`, volume_db: `float`, fade_time: `float` = `-1.0`)
+
+Lowers `channel` by `volume_db` decibels (clamped to `-80.0` to `0.0`) over `fade_time` seconds until `unduck()` is called, for example while dialog plays as normal audio on another channel. A negative `fade_time` uses `AudioMixerChannel.duck_fade_time`.
+
+A manual duck and the duck while [TTSServer](Class-TTSServer) speaks do not add up: the lower volume wins. Manual ducks do not depend on `set_ducking_enabled()`.
+
+```gdscript
+AudioMixerServer.duck(&"music", -10.0)
+AudioMixerServer.play(&"voice", "res://dialog/intro.ogg")
+await AudioMixerServer.channel_finished
+AudioMixerServer.unduck(&"music")
+```
+```csharp
+AudioMixerServer.Duck("music", -10.0f);
+AudioMixerServer.Play("voice", "res://dialog/intro.ogg");
+await ToSignal(AudioMixerServer.Singleton, AudioMixerServerInstance.SignalName.ChannelFinished);
+AudioMixerServer.Unduck("music");
+```
 
 ### enqueue
 `void` **enqueue**(channel: `StringName`, stream: `Variant`, at: `int` = `-1`)
@@ -331,6 +372,13 @@ Fades the current voice of `channel` to full volume over `time` seconds. If the 
 
 Fades the voices of `channel` out over `time` seconds and stops them at the end. One-shots stop at once. `is_playing()` returns `false` from this call on. Emits `fade_finished` when the fade ends.
 
+### get_active_utterance_count
+`int` **get_active_utterance_count**() const
+
+Returns the number of [TTSServer](Class-TTSServer) utterances that have started and not yet ended or been canceled. While it is greater than `0`, channels with `AudioMixerChannel.duck_on_tts` are ducked.
+
+If the operating system loses the end event of an utterance, the mixer treats all utterances as finished after `TTSServer` has reported no speech for one second.
+
 ### get_channel
 `AudioMixerChannel` **get_channel**(channel: `StringName`) const
 
@@ -360,6 +408,11 @@ Returns the current volume of `channel` in decibels, including the progress of a
 `PackedStringArray` **get_command_names**() const
 
 Returns the names of all registered commands, in the order they were registered. Commands without a name are registered too (for `execute_group()`) but are not listed.
+
+### get_duck_volume_db
+`float` **get_duck_volume_db**(channel: `StringName`) const
+
+Returns the current ducking offset of `channel` in decibels: `0.0` when not ducked, the target offset when ducked, and the value in between while the duck fades.
 
 ### get_fade_gain
 `float` **get_fade_gain**(channel: `StringName`) const
@@ -395,6 +448,16 @@ Returns `true` if a channel named `channel` exists.
 `bool` **has_command**(command_name: `StringName`) const
 
 Returns `true` if a command named `command_name` is registered.
+
+### is_ducked
+`bool` **is_ducked**(channel: `StringName`) const
+
+Returns `true` if `channel` is ducked, either by `duck()` or because [TTSServer](Class-TTSServer) speaks and `AudioMixerChannel.duck_on_tts` is enabled. The volume may still be fading, see `get_duck_volume_db()`.
+
+### is_ducking_enabled
+`bool` **is_ducking_enabled**() const
+
+Returns `true` if channels are ducked while [TTSServer](Class-TTSServer) speaks. See `set_ducking_enabled()`.
 
 ### is_fading
 `bool` **is_fading**(channel: `StringName`) const
@@ -480,6 +543,11 @@ Sets the pitch scale of `channel` and all its voices. Must be greater than `0.0`
 
 Sets the volume of `channel` in decibels, at once or, if `fade_time` is greater than `0.0`, linearly in decibels over `fade_time` seconds. Emits `fade_finished` when a fade ends. The volume of the bus is not changed.
 
+### set_ducking_enabled
+`void` **set_ducking_enabled**(enabled: `bool`)
+
+Enables or disables ducking while [TTSServer](Class-TTSServer) speaks for all channels (enabled by default), for example from an accessibility option. Disabling it restores the ducked channels with their `AudioMixerChannel.duck_fade_time`. Utterances are still counted, so enabling it again during speech ducks at once. Manual ducks from `duck()` are not affected.
+
 ### set_queue_index
 `void` **set_queue_index**(channel: `StringName`, index: `int`, fade_time: `float` = `-1.0`)
 
@@ -499,6 +567,13 @@ Calls `stop()` on all channels.
 `void` **switch_to_clip**(channel: `StringName`, clip: `StringName`)
 
 Switches the current voice of `channel` to the clip named `clip`, if the voice plays an [AudioStreamInteractive](https://docs.godotengine.org/en/stable/classes/class_audiostreaminteractive.html) (module `interactive_music`). Prints an error for other streams.
+
+### unduck
+`void` **unduck**(channel: `StringName`, fade_time: `float` = `-1.0`)
+
+Ends a manual duck of `channel` started with `duck()` and restores its volume over `fade_time` seconds. A negative `fade_time` uses `AudioMixerChannel.duck_fade_time`. If [TTSServer](Class-TTSServer) still speaks and the channel ducks for speech, it stays ducked by `AudioMixerChannel.duck_volume_db`.
+
+A voice that was faded out with `fade_out()` while ducked stays silent: ducking only offsets the volume and never restarts or raises a fade.
 
 ### unregister_commands
 `void` **unregister_commands**(list: `AudioCommandList`)

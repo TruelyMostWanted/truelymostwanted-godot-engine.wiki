@@ -1,0 +1,365 @@
+# AccessibilitySettingsServer
+
+**Inherits:** [SettingsServer](Class-SettingsServer) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+
+Settings server for accessibility: UI scale, font size, color scheme, focus outline, spoken focus, reduced motion, colorblind mode and subtitles.
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [color_scheme_changed(scheme: `AccessibilityColorScheme`)](#color_scheme_changedscheme-accessibilitycolorscheme)<br>
+6\. [Enumerations](#enumerations)<br>
+&emsp;6.1\. [enum ColorScheme](#enum-colorscheme)<br>
+&emsp;6.2\. [enum ColorblindMode](#enum-colorblindmode)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [get_active_color_scheme](#get_active_color_scheme)<br>
+&emsp;7.2\. [get_animation_duration](#get_animation_duration)<br>
+&emsp;7.3\. [get_color_scheme](#get_color_scheme)<br>
+&emsp;7.4\. [get_colorblind_mode](#get_colorblind_mode)<br>
+&emsp;7.5\. [get_control_speech_text](#get_control_speech_text)<br>
+&emsp;7.6\. [get_custom_color_scheme_path](#get_custom_color_scheme_path)<br>
+&emsp;7.7\. [get_focus_outline_width](#get_focus_outline_width)<br>
+&emsp;7.8\. [get_font_size_factor](#get_font_size_factor)<br>
+&emsp;7.9\. [get_motion_scale](#get_motion_scale)<br>
+&emsp;7.10\. [get_overlay_theme](#get_overlay_theme)<br>
+&emsp;7.11\. [get_scheme_color](#get_scheme_color)<br>
+&emsp;7.12\. [get_speech_persona](#get_speech_persona)<br>
+&emsp;7.13\. [get_subtitle_scale](#get_subtitle_scale)<br>
+&emsp;7.14\. [get_ui_scale](#get_ui_scale)<br>
+&emsp;7.15\. [is_reducing_motion](#is_reducing_motion)<br>
+&emsp;7.16\. [is_reducing_transparency](#is_reducing_transparency)<br>
+&emsp;7.17\. [is_screen_reader_active](#is_screen_reader_active)<br>
+&emsp;7.18\. [is_speaking_focused_controls](#is_speaking_focused_controls)<br>
+&emsp;7.19\. [is_subtitles_enabled](#is_subtitles_enabled)<br>
+&emsp;7.20\. [scale_font_size](#scale_font_size)<br>
+&emsp;7.21\. [scale_subtitle_font_size](#scale_subtitle_font_size)<br>
+&emsp;7.22\. [set_color_scheme](#set_color_scheme)<br>
+&emsp;7.23\. [set_colorblind_mode](#set_colorblind_mode)<br>
+&emsp;7.24\. [set_custom_color_scheme_path](#set_custom_color_scheme_path)<br>
+&emsp;7.25\. [set_focus_outline_width](#set_focus_outline_width)<br>
+&emsp;7.26\. [set_font_size_factor](#set_font_size_factor)<br>
+&emsp;7.27\. [set_reduce_motion](#set_reduce_motion)<br>
+&emsp;7.28\. [set_reduce_transparency](#set_reduce_transparency)<br>
+&emsp;7.29\. [set_speak_focused_controls](#set_speak_focused_controls)<br>
+&emsp;7.30\. [set_speech_persona](#set_speech_persona)<br>
+&emsp;7.31\. [set_subtitle_scale](#set_subtitle_scale)<br>
+&emsp;7.32\. [set_subtitles_enabled](#set_subtitles_enabled)<br>
+&emsp;7.33\. [set_ui_scale](#set_ui_scale)<br>
+&emsp;7.34\. [speak_control](#speak_control)
+<!-- /toc -->
+
+## Description
+
+[AccessibilitySettingsServer](Class-AccessibilitySettingsServer) is the settings domain `"accessibility"`: it stores the accessibility options chosen by the player, loads them when the game starts and applies them before the main scene is loaded (`SettingsServer.APPLY_PHASE_SCENE`), so the first menu is already shown with them. The settings resource is an [AccessibilitySettings](Class-AccessibilitySettings). The file is `user://settings/accessibility.ini` by default.
+
+**Engine-applied values** take effect at once:
+- `AccessibilitySettings.ui_scale` multiplies `Window.content_scale_factor` of the root window. The factor of the video window domain (`VideoWindowSettingsServer.set_content_scale_factor()`) stays separate: the root window gets both multiplied. In `Window.CONTENT_SCALE_MODE_VIEWPORT` a larger factor also lowers the render resolution; games in that mode should rather use the font size factor.
+- `AccessibilitySettings.font_size_factor`, `AccessibilitySettings.color_scheme` and `AccessibilitySettings.focus_outline_width` go into an *overlay theme* that is set as `Window.theme` of the root window: a copy of the root window's previous theme plus the changed items (default font size and the font sizes of the built-in types, text and selection colors, flat style boxes, the `focus` style box). The project theme is not changed and keeps providing all other items. Themes that the game sets on its own nodes win over the overlay. When all these values are back at their defaults, the root window gets its previous theme again. See `get_overlay_theme()`.
+- `AccessibilitySettings.speak_focused_controls` speaks the control that gets the focus in the root window with [TTSServer](Class-TTSServer), using the persona `AccessibilitySettings.speech_persona`. The text comes from `get_control_speech_text()`. Nothing is spoken while a screen reader is active (`is_screen_reader_active()`), which would speak the same control.
+
+**Game-side values** have no engine target (`SettingsServer.SETTING_FLAG_NO_ENGINE_TARGET`): `AccessibilitySettings.reduce_motion`, `AccessibilitySettings.reduce_transparency`, `AccessibilitySettings.colorblind_mode`, `AccessibilitySettings.subtitles_enabled` and `AccessibilitySettings.subtitle_scale`. The game reads them, or uses the helpers `get_animation_duration()`, `get_motion_scale()`, `scale_font_size()` and `scale_subtitle_font_size()`. Connect to `SettingsServer.value_changed` to react to a change, and to `color_scheme_changed` to recolor UI that the game draws itself.
+
+**Defaults from the OS:** when the domain starts, `DisplayServer.accessibility_should_reduce_animation()`, `DisplayServer.accessibility_should_reduce_transparency()` and `DisplayServer.accessibility_should_increase_contrast()` set the defaults of reduced motion, reduced transparency and the color scheme (`COLOR_SCHEME_HIGH_CONTRAST_DARK`). Platforms that don't answer (builds without AccessKit, headless, Android, iOS, Web) keep the off defaults. A value the player has saved always wins.
+
+**GDScript**
+```gdscript
+func _ready():
+	# Options menu.
+	$UIScale.value = AccessibilitySettingsServer.get_ui_scale()
+	$UIScale.value_changed.connect(AccessibilitySettingsServer.set_ui_scale)
+	$HighContrast.toggled.connect(func(on):
+		AccessibilitySettingsServer.set_color_scheme(
+				AccessibilitySettingsServer.COLOR_SCHEME_HIGH_CONTRAST_DARK if on
+				else AccessibilitySettingsServer.COLOR_SCHEME_DEFAULT))
+	$Save.pressed.connect(AccessibilitySettingsServer.save)
+
+func open_panel():
+	# Game-side: no animation when the player asked for reduced motion.
+	var tween = create_tween()
+	tween.tween_property($Panel, "position:y", 0.0, AccessibilitySettingsServer.get_animation_duration(0.3))
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+	// Options menu.
+	GetNode<Slider>("UIScale").Value = AccessibilitySettingsServer.GetUiScale();
+	GetNode<Slider>("UIScale").ValueChanged += value => AccessibilitySettingsServer.SetUiScale((float)value);
+	GetNode<CheckButton>("HighContrast").Toggled += on => AccessibilitySettingsServer.SetColorScheme(on
+			? AccessibilitySettingsServer.ColorScheme.HighContrastDark
+			: AccessibilitySettingsServer.ColorScheme.Default);
+	GetNode<Button>("Save").Pressed += () => AccessibilitySettingsServer.Singleton.Save();
+}
+
+public void OpenPanel()
+{
+	// Game-side: no animation when the player asked for reduced motion.
+	Tween tween = CreateTween();
+	tween.TweenProperty(GetNode("Panel"), "position:y", 0.0, AccessibilitySettingsServer.GetAnimationDuration(0.3));
+}
+```
+
+**Platforms:** all values work on Windows, Linux, macOS, Android, iOS and Web. Spoken focus needs a voice (`TTSServer.is_available()`).
+
+> **Note:** Call the methods from the main thread only. Only the root window is covered: embedded sub-windows have their own focus and theme.
+
+> **Note:** In C#, the static class `AccessibilitySettingsServer` only has the methods of this class. The methods of `SettingsServer` are called through `AccessibilitySettingsServer.Singleton` (type `AccessibilitySettingsServerInstance`).
+
+## Tutorials
+
+- [Guide: Accessibility-Settings](Accessibility-Settings)
+- [Guide: Settings-Servers](Settings-Servers)
+
+## Properties
+
+None.
+
+## Methods
+
+| Return | Signature |
+|---|---|
+| `AccessibilityColorScheme` | [get_active_color_scheme](#get_active_color_scheme)() const |
+| `float` | [get_animation_duration](#get_animation_duration)(duration: `float`) const |
+| `int` (`AccessibilitySettingsServer.ColorScheme`) | [get_color_scheme](#get_color_scheme)() const |
+| `int` (`AccessibilitySettingsServer.ColorblindMode`) | [get_colorblind_mode](#get_colorblind_mode)() const |
+| `String` | [get_control_speech_text](#get_control_speech_text)(control: `Control`) static |
+| `String` | [get_custom_color_scheme_path](#get_custom_color_scheme_path)() const |
+| `int` | [get_focus_outline_width](#get_focus_outline_width)() const |
+| `float` | [get_font_size_factor](#get_font_size_factor)() const |
+| `float` | [get_motion_scale](#get_motion_scale)() const |
+| `Theme` | [get_overlay_theme](#get_overlay_theme)() const |
+| `Color` | [get_scheme_color](#get_scheme_color)(role: `StringName`, default: `Color` = `Color(0, 0, 0, 1)`) const |
+| `String` | [get_speech_persona](#get_speech_persona)() const |
+| `float` | [get_subtitle_scale](#get_subtitle_scale)() const |
+| `float` | [get_ui_scale](#get_ui_scale)() const |
+| `bool` | [is_reducing_motion](#is_reducing_motion)() const |
+| `bool` | [is_reducing_transparency](#is_reducing_transparency)() const |
+| `bool` | [is_screen_reader_active](#is_screen_reader_active)() const |
+| `bool` | [is_speaking_focused_controls](#is_speaking_focused_controls)() const |
+| `bool` | [is_subtitles_enabled](#is_subtitles_enabled)() const |
+| `int` | [scale_font_size](#scale_font_size)(size: `int`) const |
+| `int` | [scale_subtitle_font_size](#scale_subtitle_font_size)(size: `int`) const |
+| `void` | [set_color_scheme](#set_color_scheme)(scheme: `int` (`AccessibilitySettingsServer.ColorScheme`)) |
+| `void` | [set_colorblind_mode](#set_colorblind_mode)(mode: `int` (`AccessibilitySettingsServer.ColorblindMode`)) |
+| `void` | [set_custom_color_scheme_path](#set_custom_color_scheme_path)(path: `String`) |
+| `void` | [set_focus_outline_width](#set_focus_outline_width)(width: `int`) |
+| `void` | [set_font_size_factor](#set_font_size_factor)(factor: `float`) |
+| `void` | [set_reduce_motion](#set_reduce_motion)(enabled: `bool`) |
+| `void` | [set_reduce_transparency](#set_reduce_transparency)(enabled: `bool`) |
+| `void` | [set_speak_focused_controls](#set_speak_focused_controls)(enabled: `bool`) |
+| `void` | [set_speech_persona](#set_speech_persona)(persona: `String`) |
+| `void` | [set_subtitle_scale](#set_subtitle_scale)(scale: `float`) |
+| `void` | [set_subtitles_enabled](#set_subtitles_enabled)(enabled: `bool`) |
+| `void` | [set_ui_scale](#set_ui_scale)(scale: `float`) |
+| `int` | [speak_control](#speak_control)(control: `Control`) |
+
+## Signals
+
+### color_scheme_changed(scheme: `AccessibilityColorScheme`)
+
+Emitted when the applied color scheme changes. `scheme` is the new scheme, or `null` for `COLOR_SCHEME_DEFAULT`. See `get_scheme_color()`.
+
+## Enumerations
+
+### enum ColorScheme
+
+| Constant | Value | Description |
+|---|---|---|
+| `COLOR_SCHEME_DEFAULT` | 0 | The colors of the project's themes; no colors are overlaid. |
+| `COLOR_SCHEME_HIGH_CONTRAST_DARK` | 1 | White text on black surfaces with white borders and a yellow focus outline (`AccessibilityColorScheme.create_high_contrast_dark()`). |
+| `COLOR_SCHEME_HIGH_CONTRAST_LIGHT` | 2 | Black text on white surfaces with black borders and a blue focus outline (`AccessibilityColorScheme.create_high_contrast_light()`). |
+| `COLOR_SCHEME_CUSTOM` | 3 | The [AccessibilityColorScheme](Class-AccessibilityColorScheme) at `AccessibilitySettings.custom_color_scheme_path`. |
+| `COLOR_SCHEME_MAX` | 4 | Represents the size of the `ColorScheme` enum. |
+
+### enum ColorblindMode
+
+| Constant | Value | Description |
+|---|---|---|
+| `COLORBLIND_MODE_NONE` | 0 | No color vision deficiency. |
+| `COLORBLIND_MODE_PROTANOPIA` | 1 | Red-blind (protanopia). |
+| `COLORBLIND_MODE_DEUTERANOPIA` | 2 | Green-blind (deuteranopia). |
+| `COLORBLIND_MODE_TRITANOPIA` | 3 | Blue-blind (tritanopia). |
+| `COLORBLIND_MODE_ACHROMATOPSIA` | 4 | No color vision (achromatopsia). |
+| `COLORBLIND_MODE_MAX` | 5 | Represents the size of the `ColorblindMode` enum. |
+
+## Method Descriptions
+
+### get_active_color_scheme
+`AccessibilityColorScheme` **get_active_color_scheme**() const
+
+Returns the color scheme the engine has applied now, or `null` with `COLOR_SCHEME_DEFAULT` (and with `COLOR_SCHEME_CUSTOM` if the custom scheme can't be loaded). For `COLOR_SCHEME_HIGH_CONTRAST_DARK` and `COLOR_SCHEME_HIGH_CONTRAST_LIGHT` it is a new resource built in code each time the scheme changes; changing it has no effect on the theme.
+
+### get_animation_duration
+`float` **get_animation_duration**(duration: `float`) const
+
+Returns `duration`, or `0.0` if `AccessibilitySettings.reduce_motion` is on. Use it for tweens and transitions that move or zoom UI or the camera.
+
+### get_color_scheme
+`int` (`AccessibilitySettingsServer.ColorScheme`) **get_color_scheme**() const
+
+Returns the pending value of `AccessibilitySettings.color_scheme`.
+
+### get_colorblind_mode
+`int` (`AccessibilitySettingsServer.ColorblindMode`) **get_colorblind_mode**() const
+
+Returns the pending value of `AccessibilitySettings.colorblind_mode`.
+
+### get_control_speech_text
+`String` **get_control_speech_text**(control: `Control`) static
+
+Returns the text that is spoken for `control`, in this order: `Control.accessibility_name`, the `text` property (for example of [Button](https://docs.godotengine.org/en/stable/classes/class_button.html), [Label](https://docs.godotengine.org/en/stable/classes/class_label.html) and [LineEdit](https://docs.godotengine.org/en/stable/classes/class_lineedit.html)), the `placeholder_text` property, `Control.tooltip_text`. Returns an empty string if none of them has text. Set `Control.accessibility_name` on controls without text, such as icon buttons.
+
+### get_custom_color_scheme_path
+`String` **get_custom_color_scheme_path**() const
+
+Returns the pending value of `AccessibilitySettings.custom_color_scheme_path`.
+
+### get_focus_outline_width
+`int` **get_focus_outline_width**() const
+
+Returns the pending value of `AccessibilitySettings.focus_outline_width`.
+
+### get_font_size_factor
+`float` **get_font_size_factor**() const
+
+Returns the pending value of `AccessibilitySettings.font_size_factor`.
+
+### get_motion_scale
+`float` **get_motion_scale**() const
+
+Returns `0.0` if `AccessibilitySettings.reduce_motion` is on, otherwise `1.0`. Multiply camera shake, head bob, parallax or screen effects with it.
+
+### get_overlay_theme
+`Theme` **get_overlay_theme**() const
+
+Returns the overlay theme set on the root window, or `null` while no theme value differs from its default. Set it on sub-windows that should look the same. Don't change it: it is rebuilt when a theme value changes.
+
+### get_scheme_color
+`Color` **get_scheme_color**(role: `StringName`, default: `Color` = `Color(0, 0, 0, 1)`) const
+
+Returns the color of `role` in the active color scheme (see `AccessibilityColorScheme.get_role_color()`), or `default` if no scheme is active. Use it for UI the game draws itself:
+
+```gdscript
+health_bar.modulate = AccessibilitySettingsServer.get_scheme_color("problem", Color.RED)
+```
+
+### get_speech_persona
+`String` **get_speech_persona**() const
+
+Returns the pending value of `AccessibilitySettings.speech_persona`.
+
+### get_subtitle_scale
+`float` **get_subtitle_scale**() const
+
+Returns the pending value of `AccessibilitySettings.subtitle_scale`.
+
+### get_ui_scale
+`float` **get_ui_scale**() const
+
+Returns the pending value of `AccessibilitySettings.ui_scale`.
+
+### is_reducing_motion
+`bool` **is_reducing_motion**() const
+
+Returns the pending value of `AccessibilitySettings.reduce_motion`.
+
+### is_reducing_transparency
+`bool` **is_reducing_transparency**() const
+
+Returns the pending value of `AccessibilitySettings.reduce_transparency`.
+
+### is_screen_reader_active
+`bool` **is_screen_reader_active**() const
+
+Returns `true` if `DisplayServer.accessibility_screen_reader_active()` reports an active screen reader. Returns `false` if the platform does not know it (builds without AccessKit, Android, iOS, Web).
+
+### is_speaking_focused_controls
+`bool` **is_speaking_focused_controls**() const
+
+Returns the pending value of `AccessibilitySettings.speak_focused_controls`.
+
+### is_subtitles_enabled
+`bool` **is_subtitles_enabled**() const
+
+Returns the pending value of `AccessibilitySettings.subtitles_enabled`.
+
+### scale_font_size
+`int` **scale_font_size**(size: `int`) const
+
+Returns `size` multiplied with `AccessibilitySettings.font_size_factor`, rounded, at least `1`. Use it for font sizes that the game sets in code or in its own themes; the built-in types of the default theme are scaled by the overlay theme.
+
+### scale_subtitle_font_size
+`int` **scale_subtitle_font_size**(size: `int`) const
+
+Returns `size` multiplied with `AccessibilitySettings.font_size_factor` and `AccessibilitySettings.subtitle_scale`, rounded, at least `1`.
+
+### set_color_scheme
+`void` **set_color_scheme**(scheme: `int` (`AccessibilitySettingsServer.ColorScheme`))
+
+Sets `AccessibilitySettings.color_scheme`. With `SettingsServer.APPLY_MODE_IMMEDIATE` the overlay theme of the root window changes at once and `color_scheme_changed` is emitted.
+
+### set_colorblind_mode
+`void` **set_colorblind_mode**(mode: `int` (`AccessibilitySettingsServer.ColorblindMode`))
+
+Sets `AccessibilitySettings.colorblind_mode`. A game-side value: the engine applies no filter.
+
+### set_custom_color_scheme_path
+`void` **set_custom_color_scheme_path**(path: `String`)
+
+Sets `AccessibilitySettings.custom_color_scheme_path`: the [AccessibilityColorScheme](Class-AccessibilityColorScheme) used with `COLOR_SCHEME_CUSTOM`.
+
+### set_focus_outline_width
+`void` **set_focus_outline_width**(width: `int`)
+
+Sets `AccessibilitySettings.focus_outline_width`.
+
+### set_font_size_factor
+`void` **set_font_size_factor**(factor: `float`)
+
+Sets `AccessibilitySettings.font_size_factor`.
+
+### set_reduce_motion
+`void` **set_reduce_motion**(enabled: `bool`)
+
+Sets `AccessibilitySettings.reduce_motion`. A game-side value: see `get_animation_duration()` and `get_motion_scale()`.
+
+### set_reduce_transparency
+`void` **set_reduce_transparency**(enabled: `bool`)
+
+Sets `AccessibilitySettings.reduce_transparency`. A game-side value.
+
+### set_speak_focused_controls
+`void` **set_speak_focused_controls**(enabled: `bool`)
+
+Sets `AccessibilitySettings.speak_focused_controls`. When it is applied, the domain connects to `Viewport.gui_focus_changed` of the root window (or disconnects).
+
+### set_speech_persona
+`void` **set_speech_persona**(persona: `String`)
+
+Sets `AccessibilitySettings.speech_persona`.
+
+### set_subtitle_scale
+`void` **set_subtitle_scale**(scale: `float`)
+
+Sets `AccessibilitySettings.subtitle_scale`. A game-side value: see `scale_subtitle_font_size()`.
+
+### set_subtitles_enabled
+`void` **set_subtitles_enabled**(enabled: `bool`)
+
+Sets `AccessibilitySettings.subtitles_enabled`. A game-side value.
+
+### set_ui_scale
+`void` **set_ui_scale**(scale: `float`)
+
+Sets `AccessibilitySettings.ui_scale`. With `SettingsServer.APPLY_MODE_IMMEDIATE` the root window is scaled at once.
+
+### speak_control
+`int` **speak_control**(control: `Control`)
+
+Speaks the text of `control` (see `get_control_speech_text()`) with [TTSServer](Class-TTSServer) and the persona `AccessibilitySettings.speech_persona` (the default persona if it is empty or unknown). Stops what is still spoken first. Works whether `AccessibilitySettings.speak_focused_controls` is on or not, for example for a "read aloud" button. Returns the utterance ID, or `-1` if there is no text or no voice.

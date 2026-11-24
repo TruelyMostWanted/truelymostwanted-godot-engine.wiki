@@ -6,6 +6,7 @@
 - **Queue with cursor** and modes stop, loop and shuffle; `play_next()`, `play_previous()`, `set_queue_index()`.
 - **Fades and cross-fades** with four curves; **one-shots** limited by `max_polyphony`.
 - **Pause and scene rules**; **low memory** (path entries load when they start); **signals** on the main thread.
+- **Ducking while speaking**: chosen channels fade down while `TTSServer` speaks, or by hand for dialog.
 
 <!-- toc -->
 **Contents**
@@ -17,6 +18,7 @@
 &emsp;2.3\. [One-shots](#one-shots)<br>
 &emsp;2.4\. [Pause and scene changes](#pause-and-scene-changes)<br>
 &emsp;2.5\. [Signals](#signals)<br>
+&emsp;2.6\. [Ducking while speaking](#ducking-while-speaking)<br>
 3\. [Platforms](#platforms)<br>
 4\. [Limitations](#limitations)
 <!-- /toc -->
@@ -311,23 +313,109 @@ void Player::_on_started(const StringName &p_channel, int64_t p_index, const Str
 }
 ```
 
+### Ducking while speaking
+
+Channels can lower their volume while [`TTSServer`](Text-to-Speech) speaks and restore it afterwards, so spoken text (accessibility, narration) stays understandable over music. OS speech does not pass through `AudioServer`, so it cannot be put on a bus; the mixer follows the `TTSServer` signals instead.
+
+| Setting / method | Purpose |
+|---|---|
+| `AudioMixerChannel.duck_on_tts` (default `false`) | The channel ducks while any utterance is active (from the first `utterance_started` until the last `utterance_ended` or `utterance_canceled`). Overlapping utterances keep it ducked until the last one ends. |
+| `AudioMixerChannel.duck_volume_db` (default `-12`) | Offset in dB while ducked, `-80` to `0`. |
+| `AudioMixerChannel.duck_fade_time` (default `0.25` s) | Fade down and back up. |
+| `set_ducking_enabled(enabled)`, `is_ducking_enabled()` | Global switch, for example an accessibility option (default on). Disabling restores the channels; utterances are still counted. |
+| `duck(channel, volume_db, fade_time = -1)`, `unduck(channel, fade_time = -1)` | Manual ducking, for dialog played as normal audio. `-1` uses `duck_fade_time`. A manual and a TTS duck do not add up: the lower volume wins. |
+| `is_ducked(channel)`, `get_duck_volume_db(channel)`, `get_active_utterance_count()` | State; `get_duck_volume_db()` returns the current offset, also during the fade. |
+| signal `ducking_changed(channel, ducked)` | A channel starts or stops ducking. |
+
+The ducking offset is added to the channel volume: a voice plays at `db_to_linear(channel volume + duck offset)` × its fade gain × the bus volume. A `fade_out()` started while ducked still ends at silence and stops the voice; ending the speech afterwards does not bring it back. The ducking settings apply on the next frame, also to channels that are already added. The duck fade also runs while a channel is paused.
+
+**GDScript**
+```gdscript
+func _ready() -> void:
+	var music := AudioMixerChannel.new()
+	music.channel_name = &"music"
+	music.duck_on_tts = true
+	music.duck_volume_db = -15.0
+	music.duck_fade_time = 0.3
+	AudioMixerServer.add_channel(music)
+	AudioMixerServer.play(&"music", "res://music/title.ogg")
+
+	TTSServer.speak("Welcome back!")   # music fades down while the text is spoken.
+
+func _on_screen_reader_option_toggled(enabled: bool) -> void:
+	AudioMixerServer.set_ducking_enabled(enabled)
+
+func play_dialog_line(path: String) -> void:
+	AudioMixerServer.duck(&"music", -10.0)    # Dialog played as audio, not TTS.
+	AudioMixerServer.play(&"voice", path)
+	await AudioMixerServer.channel_finished
+	AudioMixerServer.unduck(&"music")
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    var music = new AudioMixerChannel
+    {
+        ChannelName = "music",
+        DuckOnTts = true,
+        DuckVolumeDb = -15.0f,
+        DuckFadeTime = 0.3f,
+    };
+    AudioMixerServer.AddChannel(music);
+    AudioMixerServer.Play("music", "res://music/title.ogg");
+
+    TtsServer.Speak("Welcome back!");   // music fades down while the text is spoken.
+    AudioMixerServer.DuckingChanged += (channel, ducked) => GD.Print(channel, ducked ? " ducked" : " restored");
+}
+
+private async void PlayDialogLine(string path)
+{
+    AudioMixerServer.Duck("music", -10.0f);
+    AudioMixerServer.Play("voice", path);
+    await ToSignal(AudioMixerServer.Singleton, AudioMixerServerInstance.SignalName.ChannelFinished);
+    AudioMixerServer.Unduck("music");
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<AudioMixerChannel> music;
+music.instantiate();
+music->set_channel_name("music");
+music->set_duck_on_tts(true);
+music->set_duck_volume_db(-15.0f);
+music->set_duck_fade_time(0.3f);
+AudioMixerServer::get_singleton()->add_channel(music);
+AudioMixerServer::get_singleton()->play("music", "res://music/title.ogg");
+
+TTSServer::get_singleton()->speak("Welcome back!");
+AudioMixerServer::get_singleton()->set_ducking_enabled(false); // Accessibility option off.
+```
+
+**Lost end events.** All drivers send `utterance_ended` or `utterance_canceled` for every started utterance, including `TTSServer.stop()` and interrupting personas. Some setups lose one (Chromium drops the `end` event of long utterances in some versions; a lost speech-dispatcher connection on Linux). While utterances are active, the mixer asks `TTSServer.is_speaking()` four times per second; after one second without speech it treats all utterances as finished and restores the channels.
+
+**Latency.** `utterance_started` arrives at most one frame after the OS starts speaking (the event is deferred to the main thread), and the OS starts 50-300 ms after `speak()` depending on the voice. The default fade of 0.25 s overlaps the first syllable; to have the music down before the first word, call `duck()` before `speak()` and `unduck()` on `utterance_ended`.
+
 ## Platforms
 
 | Platform | Works | Slower / notes | Missing |
 |---|---|---|---|
 | Windows, Linux, macOS | All features. | Loading a long stream on play blocks briefly; `preload_next` loads it in a worker thread. | none |
 | Android, iOS | All features; channel state survives app pause/resume. | Only the current and next entry in memory. | The iOS audio session category is outside the mixer. |
-| Web | All features in sample mode (OGG, WAV, MP3) including fades. | One JS volume call per fading voice per frame; non-sampleable streams (playlist, interactive, generator) mix on the main thread in single-threaded exports; `preload_next` gives no parallelism. | Audio starts after the first user gesture (browser rule). |
+| Web | All features in sample mode (OGG, WAV, MP3) including fades and ducking (Web Speech API events). | One JS volume call per fading voice per frame; non-sampleable streams (playlist, interactive, generator) mix on the main thread in single-threaded exports; `preload_next` gives no parallelism. | Audio starts after the first user gesture (browser rule). |
 
 ## Limitations
 
 - Call the mixer only on the main thread (every method checks and prints an error otherwise); to start a sound from a thread use `call_deferred()`.
-- Not covered: data-driven audio commands (#75), speech ducking (#76), buses (the mixer never creates buses or changes bus volumes; see [Audio-Settings](Audio-Settings)), positional audio (use `AudioStreamPlayer2D`/`3D`), a node front end or UI.
+- Not covered: data-driven audio commands (see [Audio Commands](Audio-Commands)), buses (the mixer never creates buses or changes bus volumes; see [Audio-Settings](Audio-Settings)), positional audio (use `AudioStreamPlayer2D`/`3D`), a node front end or UI.
 - **Gap between entries:** the queue advances once per frame, so the next entry starts up to one frame (about 16 ms at 60 fps) plus one mix block later. No click, but not sample-exact; for gapless sequences put an `AudioStreamPlaylist` into one queue entry.
 - **`loop_current_entry`** restarts with a one-frame gap; for seamless loops use the stream's own loop flag (for example `AudioStreamWAV.loop_mode`).
 - **`switch_to_clip()`** needs the module `interactive_music` and a voice playing an `AudioStreamInteractive`.
 - **Web:** fades are a staircase of about 16 ms steps (smooth from 0.1 s); `preload_next` without threads loads on the main thread, only earlier.
 - Headless (`--headless`): the dummy audio driver runs, so playbacks start, report positions and end without sound.
+- **Ducking** follows every utterance whose events reach `TTSServer`, including direct `DisplayServer.tts_speak()` calls. Where text to speech is unavailable (headless, disabled project setting, Linux without speech-dispatcher), it never triggers; `duck()` and `unduck()` work everywhere. No sidechain compression: for bus-level ducking of game audio use `AudioEffectCompressor` with a sidechain.
 
 Classes: [AudioMixerServer](Class-AudioMixerServer), [AudioMixerChannel](Class-AudioMixerChannel), [AudioMixerLayout](Class-AudioMixerLayout).
-Issue: #74
+Issues: #74, #76

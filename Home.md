@@ -70,6 +70,10 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 | Video window settings: mode, size, screen, V-Sync, content scale, HDR | [Video Window Settings](Video-Window-Settings) | [`VideoWindowSettingsServer`](Class-VideoWindowSettingsServer), [`VideoWindowSettings`](Class-VideoWindowSettings) | done |
 | Video quality settings: 3D scaling, anti-aliasing, LOD, VRS, occlusion culling | [Video Quality Settings](Video-Quality-Settings) | [`VideoQualitySettingsServer`](Class-VideoQualitySettingsServer), [`VideoQualitySettings`](Class-VideoQualitySettings) | done |
 | Video texture settings: anisotropy, mipmap bias, pixel-art filter, texture streaming budget | [Video Texture Settings](Video-Texture-Settings) | [`VideoTextureSettingsServer`](Class-VideoTextureSettingsServer), [`VideoTextureSettings`](Class-VideoTextureSettings), [`VideoTextureStreamingSettingsServer`](Class-VideoTextureStreamingSettingsServer), [`VideoTextureStreamingSettings`](Class-VideoTextureStreamingSettings) | done |
+| Video shadow settings: shadow atlases, quadrant subdivisions, soft shadow quality | [Video Shadow Settings](Video-Shadow-Settings) | [`VideoShadowSettingsServer`](Class-VideoShadowSettingsServer), [`VideoShadowSettings`](Class-VideoShadowSettings) | done |
+| Video effect settings: effect quality, player switches for glow, SSAO, fog; brightness, contrast, saturation | [Video Effect Settings](Video-Effect-Settings) | [`VideoEffectSettingsServer`](Class-VideoEffectSettingsServer), [`VideoEffectSettings`](Class-VideoEffectSettings) | done |
+| Camera settings: field of view, aspect mode, clip planes | [Camera Settings](Camera-Settings) | [`CameraSettingsServer`](Class-CameraSettingsServer), [`CameraSettings`](Class-CameraSettings) | done |
+| Accessibility settings: UI scale, color schemes, font size, focus outline, spoken focus | [Accessibility Settings](Accessibility-Settings) | [`AccessibilitySettingsServer`](Class-AccessibilitySettingsServer), [`AccessibilitySettings`](Class-AccessibilitySettings), [`AccessibilityColorScheme`](Class-AccessibilityColorScheme) | done |
 | Engine settings: frame rate limit, time scale, physics rate, audio speed, low-processor mode | [Engine Settings](Engine-Settings) | [`EngineSettingsServer`](Class-EngineSettingsServer), [`EngineSettings`](Class-EngineSettings) | done |
 | Further settings domains | – | – | planned |
 
@@ -77,9 +81,9 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 
 | Feature | Guide | Classes | Status |
 |---|---|---|---|
-| Audio mixer: global channels with queues and fades | [Audio Mixer](Audio-Mixer) | [`AudioMixerServer`](Class-AudioMixerServer), [`AudioMixerChannel`](Class-AudioMixerChannel), [`AudioMixerLayout`](Class-AudioMixerLayout) | done |
+| Audio mixer: global channels with queues, fades and ducking while speaking | [Audio Mixer](Audio-Mixer) | [`AudioMixerServer`](Class-AudioMixerServer), [`AudioMixerChannel`](Class-AudioMixerChannel), [`AudioMixerLayout`](Class-AudioMixerLayout) | done |
 | Audio commands: data-driven control of the audio mixer (soundboards, ambience groups, CSV) | [Audio Commands](Audio-Commands) | [`AudioCommand`](Class-AudioCommand), [`AudioCommandList`](Class-AudioCommandList), [`AudioMixerServer`](Class-AudioMixerServer) | done |
-| Text to speech with personas | [Text to Speech](Text-to-Speech) | [`TTSServer`](Class-TTSServer), [`TTSPersona`](Class-TTSPersona) | done (manual speech test open) |
+| Text to speech with personas; music ducking | [Text to Speech](Text-to-Speech) | [`TTSServer`](Class-TTSServer), [`TTSPersona`](Class-TTSPersona) | done (manual speech test open) |
 
 ## Networking
 

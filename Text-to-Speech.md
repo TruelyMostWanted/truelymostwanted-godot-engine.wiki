@@ -12,6 +12,7 @@ Enable it in **Audio > General > Text to Speech** (`audio/general/text_to_speech
 &emsp;2.1\. [Personas](#personas)<br>
 &emsp;2.2\. [Voices and fallback](#voices-and-fallback)<br>
 &emsp;2.3\. [Events](#events)<br>
+&emsp;2.4\. [Ducking while speaking](#ducking-while-speaking)<br>
 3\. [Platforms](#platforms)<br>
 4\. [Limitations](#limitations)
 <!-- /toc -->
@@ -192,6 +193,36 @@ void Dialog::_on_utterance_ended(int64_t p_id) {
 }
 ```
 
+### Ducking while speaking
+
+OS speech does not pass through `AudioServer`, so music cannot be lowered with a bus effect. [`AudioMixerServer`](Audio-Mixer#ducking-while-speaking) follows the `TTSServer` events instead: channels with `AudioMixerChannel.duck_on_tts = true` fade down by `duck_volume_db` while any utterance is active and back up after the last one ended or was canceled (`stop()` included).
+
+**GDScript**
+```gdscript
+var music: AudioMixerChannel = AudioMixerServer.get_channel(&"music")
+music.duck_on_tts = true
+music.duck_volume_db = -12.0
+TTSServer.speak("The bridge is out. Take the north road.")
+```
+
+**C#**
+```csharp
+var music = AudioMixerServer.GetChannel("music");
+music.DuckOnTts = true;
+music.DuckVolumeDb = -12.0f;
+TtsServer.Speak("The bridge is out. Take the north road.");
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<AudioMixerChannel> music = AudioMixerServer::get_singleton()->get_channel("music");
+music->set_duck_on_tts(true);
+music->set_duck_volume_db(-12.0f);
+TTSServer::get_singleton()->speak("The bridge is out. Take the north road.");
+```
+
+`AudioMixerServer.set_ducking_enabled(false)` turns it off globally. Where text to speech is unavailable, ducking never triggers.
+
 ## Platforms
 
 | Platform | Works | Voices | Pause/resume | Notes |
@@ -203,7 +234,7 @@ void Dialog::_on_utterance_ended(int64_t p_id) {
 | Web | ✔ | Web Speech API | ✔ | The voice list loads asynchronously (the first `get_voices()` may be empty); some browsers need a user gesture; works single-threaded. |
 | Headless | ✘ | none | – | `is_available()` is `false`, `speak()` returns `-1`. |
 
-All platforms emit start, end, cancel and boundary events.
+All platforms emit start, end, cancel and boundary events. The events arrive on the main thread at most one frame after the OS sends them.
 
 ## Limitations
 
@@ -212,4 +243,4 @@ All platforms emit start, end, cancel and boundary events.
 - The persona list keeps the name a persona had when added; after renaming, add it again.
 
 Classes: [TTSServer](Class-TTSServer), [TTSPersona](Class-TTSPersona).
-Issue: #12
+Issues: #12, #76 (ducking)

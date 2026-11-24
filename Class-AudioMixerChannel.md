@@ -17,14 +17,17 @@ The definition of one [AudioMixerServer](Class-AudioMixerServer) channel.
 &emsp;6.1\. [bus](#bus)<br>
 &emsp;6.2\. [channel_name](#channel_name)<br>
 &emsp;6.3\. [default_fade_time](#default_fade_time)<br>
-&emsp;6.4\. [loop_current_entry](#loop_current_entry)<br>
-&emsp;6.5\. [max_polyphony](#max_polyphony)<br>
-&emsp;6.6\. [pause_with_tree](#pause_with_tree)<br>
-&emsp;6.7\. [pitch_scale](#pitch_scale)<br>
-&emsp;6.8\. [preload_next](#preload_next)<br>
-&emsp;6.9\. [queue_mode](#queue_mode)<br>
-&emsp;6.10\. [stop_on_scene_change](#stop_on_scene_change)<br>
-&emsp;6.11\. [volume_db](#volume_db)
+&emsp;6.4\. [duck_fade_time](#duck_fade_time)<br>
+&emsp;6.5\. [duck_on_tts](#duck_on_tts)<br>
+&emsp;6.6\. [duck_volume_db](#duck_volume_db)<br>
+&emsp;6.7\. [loop_current_entry](#loop_current_entry)<br>
+&emsp;6.8\. [max_polyphony](#max_polyphony)<br>
+&emsp;6.9\. [pause_with_tree](#pause_with_tree)<br>
+&emsp;6.10\. [pitch_scale](#pitch_scale)<br>
+&emsp;6.11\. [preload_next](#preload_next)<br>
+&emsp;6.12\. [queue_mode](#queue_mode)<br>
+&emsp;6.13\. [stop_on_scene_change](#stop_on_scene_change)<br>
+&emsp;6.14\. [volume_db](#volume_db)
 <!-- /toc -->
 
 ## Description
@@ -37,7 +40,7 @@ The channel plays on an existing bus of the [AudioServer](https://docs.godotengi
 
 The name of the channel is the property `channel_name`, not `name`, because `Resource` already has `resource_name`.
 
-**Note:** Changing a property of a channel that is already added to the `AudioMixerServer` does not change running voices. Call `AudioMixerServer.add_channel()` again with the changed channel to apply it.
+**Note:** Changing a property of a channel that is already added to the `AudioMixerServer` does not change running voices. Call `AudioMixerServer.add_channel()` again with the changed channel to apply it. The ducking properties (`duck_on_tts`, `duck_volume_db`, `duck_fade_time`) are the exception: they apply on the next frame.
 
 **GDScript**
 ```gdscript
@@ -96,6 +99,9 @@ AudioMixerServer::get_singleton()->add_channel(ambience);
 | `StringName` | [bus](#bus) | `&"Master"` |
 | `StringName` | [channel_name](#channel_name) | `&""` |
 | `float` | [default_fade_time](#default_fade_time) | `0.0` |
+| `float` | [duck_fade_time](#duck_fade_time) | `0.25` |
+| `bool` | [duck_on_tts](#duck_on_tts) | `false` |
+| `float` | [duck_volume_db](#duck_volume_db) | `-12.0` |
 | `bool` | [loop_current_entry](#loop_current_entry) | `false` |
 | `int` | [max_polyphony](#max_polyphony) | `1` |
 | `bool` | [pause_with_tree](#pause_with_tree) | `false` |
@@ -143,6 +149,29 @@ The name of the channel, used as key in all `AudioMixerServer` methods. It must 
 - `float get_default_fade_time()`
 
 The cross-fade time in seconds used by `AudioMixerServer.play_next()`, `AudioMixerServer.play_previous()` and `AudioMixerServer.set_queue_index()` when their `fade_time` is negative, and by `stop_on_scene_change`. `0.0` switches at once.
+
+### duck_fade_time
+`float` **duck_fade_time** = `0.25`
+- `void set_duck_fade_time(value: float)`
+- `float get_duck_fade_time()`
+
+The time in seconds the channel takes to fade down when ducking starts and back up when it ends. Used for ducking while [TTSServer](Class-TTSServer) speaks, and by `AudioMixerServer.duck()` and `AudioMixerServer.unduck()` when their `fade_time` is negative. `0.0` changes the volume at once.
+
+### duck_on_tts
+`bool` **duck_on_tts** = `false`
+- `void set_duck_on_tts(value: bool)`
+- `bool is_duck_on_tts()`
+
+If `true`, the channel is lowered by `duck_volume_db` while [TTSServer](Class-TTSServer) speaks (from the first `TTSServer.utterance_started` until the last active utterance has ended or was canceled), so spoken text stays understandable over music. See `AudioMixerServer.set_ducking_enabled()`.
+
+Changes take effect on the next frame, also for a channel that is already added to the `AudioMixerServer`.
+
+### duck_volume_db
+`float` **duck_volume_db** = `-12.0`
+- `void set_duck_volume_db(value: float)`
+- `float get_duck_volume_db()`
+
+The volume offset in decibels applied while the channel is ducked for speech, between `-80.0` and `0.0`. It is added to the channel volume, so it multiplies with volume fades and voice fades.
 
 ### loop_current_entry
 `bool` **loop_current_entry** = `false`
