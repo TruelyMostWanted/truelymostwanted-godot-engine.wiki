@@ -32,6 +32,7 @@
 - [Language Settings](Language-Settings)
 - [Input Settings](Input-Settings)
 - [Key Bindings](Key-Bindings)
+- [Video Quality Settings](Video-Quality-Settings)
 - [Video Window Settings](Video-Window-Settings)
 - [Engine Settings](Engine-Settings)
 
@@ -114,6 +115,8 @@
 - [TOML](Class-TOML)
 - [TTSPersona](Class-TTSPersona)
 - [TTSServer](Class-TTSServer)
+- [VideoQualitySettings](Class-VideoQualitySettings)
+- [VideoQualitySettingsServer](Class-VideoQualitySettingsServer)
 - [VideoWindowSettings](Class-VideoWindowSettings)
 - [VideoWindowSettingsServer](Class-VideoWindowSettingsServer)
 - [XML](Class-XML)

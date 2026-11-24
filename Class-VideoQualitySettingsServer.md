@@ -1,0 +1,320 @@
+# VideoQualitySettingsServer
+
+**Inherits:** [SettingsServer](Class-SettingsServer) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+
+Settings server for 3D scaling (FSR), mesh LOD, anti-aliasing, variable rate shading and occlusion culling.
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [add_viewport](#add_viewport)<br>
+&emsp;5.2\. [get_fsr_sharpness](#get_fsr_sharpness)<br>
+&emsp;5.3\. [get_mesh_lod_threshold](#get_mesh_lod_threshold)<br>
+&emsp;5.4\. [get_msaa_2d](#get_msaa_2d)<br>
+&emsp;5.5\. [get_msaa_3d](#get_msaa_3d)<br>
+&emsp;5.6\. [get_occlusion_culling_build_quality](#get_occlusion_culling_build_quality)<br>
+&emsp;5.7\. [get_occlusion_rays_per_thread](#get_occlusion_rays_per_thread)<br>
+&emsp;5.8\. [get_scaling_3d_mode](#get_scaling_3d_mode)<br>
+&emsp;5.9\. [get_scaling_3d_scale](#get_scaling_3d_scale)<br>
+&emsp;5.10\. [get_screen_space_aa](#get_screen_space_aa)<br>
+&emsp;5.11\. [get_unsupported_setting_names](#get_unsupported_setting_names)<br>
+&emsp;5.12\. [get_viewport_group](#get_viewport_group)<br>
+&emsp;5.13\. [get_vrs_mode](#get_vrs_mode)<br>
+&emsp;5.14\. [has_viewport](#has_viewport)<br>
+&emsp;5.15\. [is_renderer_supported](#is_renderer_supported)<br>
+&emsp;5.16\. [is_scaling_3d_mode_supported](#is_scaling_3d_mode_supported)<br>
+&emsp;5.17\. [is_using_debanding](#is_using_debanding)<br>
+&emsp;5.18\. [is_using_occlusion_culling](#is_using_occlusion_culling)<br>
+&emsp;5.19\. [is_using_taa](#is_using_taa)<br>
+&emsp;5.20\. [remove_viewport](#remove_viewport)<br>
+&emsp;5.21\. [set_fsr_sharpness](#set_fsr_sharpness)<br>
+&emsp;5.22\. [set_mesh_lod_threshold](#set_mesh_lod_threshold)<br>
+&emsp;5.23\. [set_msaa_2d](#set_msaa_2d)<br>
+&emsp;5.24\. [set_msaa_3d](#set_msaa_3d)<br>
+&emsp;5.25\. [set_occlusion_culling_build_quality](#set_occlusion_culling_build_quality)<br>
+&emsp;5.26\. [set_occlusion_rays_per_thread](#set_occlusion_rays_per_thread)<br>
+&emsp;5.27\. [set_scaling_3d_mode](#set_scaling_3d_mode)<br>
+&emsp;5.28\. [set_scaling_3d_scale](#set_scaling_3d_scale)<br>
+&emsp;5.29\. [set_screen_space_aa](#set_screen_space_aa)<br>
+&emsp;5.30\. [set_use_debanding](#set_use_debanding)<br>
+&emsp;5.31\. [set_use_occlusion_culling](#set_use_occlusion_culling)<br>
+&emsp;5.32\. [set_use_taa](#set_use_taa)<br>
+&emsp;5.33\. [set_vrs_mode](#set_vrs_mode)
+<!-- /toc -->
+
+## Description
+
+[VideoQualitySettingsServer](Class-VideoQualitySettingsServer) is the settings domain `"video_quality"`: it stores the 3D scaling (`Viewport.scaling_3d_mode`, `Viewport.scaling_3d_scale`, `Viewport.fsr_sharpness`), the mesh LOD threshold (`Viewport.mesh_lod_threshold`), the anti-aliasing (`Viewport.msaa_2d`, `Viewport.msaa_3d`, `Viewport.screen_space_aa`, `Viewport.use_taa`, `Viewport.use_debanding`), variable rate shading (`Viewport.vrs_mode`) and occlusion culling (`Viewport.use_occlusion_culling`, `RenderingServer.viewport_set_occlusion_rays_per_thread()`, `RenderingServer.viewport_set_occlusion_culling_build_quality()`) for the player. Every value takes effect at once on the root viewport. The settings resource is a [VideoQualitySettings](Class-VideoQualitySettings); the file is `user://settings/video_quality.ini` by default, in the format of `ProjectSettings.settings/storage/format`.
+
+When the game starts, the stored values are applied in `SettingsServer.APPLY_PHASE_SCENE`, after the root viewport exists and before the main scene is loaded. Values set earlier wait until then. The defaults are the project settings (`ProjectSettings.rendering/scaling_3d/mode`, `ProjectSettings.rendering/anti_aliasing/quality/msaa_3d`, `ProjectSettings.rendering/mesh_lod/lod_change/threshold_pixels`, `ProjectSettings.rendering/vrs/mode`, `ProjectSettings.rendering/occlusion_culling/use_occlusion_culling` and the others), with their feature overrides such as `.mobile`.
+
+**Further viewports:** the per-viewport values also go to the viewports added with [add_viewport()](#add_viewport) and to every [Viewport](https://docs.godotengine.org/en/stable/classes/class_viewport.html) in the group [get_viewport_group()](#get_viewport_group), for example a [SubViewport](https://docs.godotengine.org/en/stable/classes/class_subviewport.html) that renders the 3D world of a pixel-art game.
+
+**Renderers:** the Compatibility renderer (default in the Web export) only scales with Bilinear or Nearest and has no FSR, FXAA/SMAA, TAA, debanding or variable rate shading. The Mobile renderer has no FSR and no TAA. Variable rate shading needs GPU support, MetalFX needs Metal (macOS, iOS), occlusion culling needs the `raycast` module. `SettingsServer.is_value_supported()` returns `false` for such values and [get_unsupported_setting_names()](#get_unsupported_setting_names) lists them, so that a settings menu can gray them out. Such values are still stored, but not pushed; a warning names them once. A 3D scaling mode the renderer can't use is stored, and bilinear scaling is used.
+
+Values out of range are clamped with a warning: `scaling_3d_scale` `0.1` to `2.0`, `fsr_sharpness` `0` to `2`, `mesh_lod_threshold` `0` to `1024`, `occlusion_rays_per_thread` `1` to `2048`. An enum value out of range is replaced by the default.
+
+**GDScript**
+```gdscript
+func _ready():
+	$RenderScale.value = VideoQualitySettingsServer.get_scaling_3d_scale()
+	$Msaa.selected = VideoQualitySettingsServer.get_msaa_3d()
+	$Taa.disabled = not VideoQualitySettingsServer.is_value_supported(&"use_taa")
+
+func _on_render_scale_value_changed(value):
+	VideoQualitySettingsServer.set_scaling_3d_scale(value)
+
+func _on_msaa_item_selected(index):
+	VideoQualitySettingsServer.set_msaa_3d(index as Viewport.MSAA)
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    GetNode<HSlider>("RenderScale").Value = VideoQualitySettingsServer.GetScaling3DScale();
+    GetNode<OptionButton>("Msaa").Selected = (int)VideoQualitySettingsServer.GetMsaa3D();
+    // Methods of the base class are called through Singleton.
+    GetNode<CheckBox>("Taa").Disabled = !VideoQualitySettingsServer.Singleton.IsValueSupported("use_taa");
+}
+
+private void OnMsaaItemSelected(long index)
+{
+    VideoQualitySettingsServer.SetMsaa3D((Viewport.Msaa)index);
+}
+```
+
+**Note:** In C#, the static class `VideoQualitySettingsServer` only has the methods of this class. The methods of [SettingsServer](Class-SettingsServer) are called through `VideoQualitySettingsServer.Singleton`.
+
+**Note:** A game that sets these properties on the root viewport itself overwrites the player's values until they are applied again. The domain is never applied to the editor itself.
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/video_quality_settings_server.hpp>
+
+VideoQualitySettingsServer *quality = VideoQualitySettingsServer::get_singleton();
+quality->set_scaling_3d_scale(0.75);
+quality->set_msaa_3d(Viewport::MSAA_4X);
+if (VideoQualitySettingsServer::is_scaling_3d_mode_supported(Viewport::SCALING_3D_MODE_FSR2)) {
+	quality->set_scaling_3d_mode(Viewport::SCALING_3D_MODE_FSR2);
+}
+```
+
+## Tutorials
+
+- [Guide: Video-Quality-Settings](Video-Quality-Settings)
+- [Guide: Settings-Servers](Settings-Servers)
+
+## Properties
+
+None.
+
+## Methods
+
+| Return | Signature |
+|---|---|
+| `void` | [add_viewport](#add_viewport)(viewport: `Viewport`) |
+| `float` | [get_fsr_sharpness](#get_fsr_sharpness)() const |
+| `float` | [get_mesh_lod_threshold](#get_mesh_lod_threshold)() const |
+| `int` (`Viewport.MSAA`) | [get_msaa_2d](#get_msaa_2d)() const |
+| `int` (`Viewport.MSAA`) | [get_msaa_3d](#get_msaa_3d)() const |
+| `int` (`RenderingServer.ViewportOcclusionCullingBuildQuality`) | [get_occlusion_culling_build_quality](#get_occlusion_culling_build_quality)() const |
+| `int` | [get_occlusion_rays_per_thread](#get_occlusion_rays_per_thread)() const |
+| `int` (`Viewport.Scaling3DMode`) | [get_scaling_3d_mode](#get_scaling_3d_mode)() const |
+| `float` | [get_scaling_3d_scale](#get_scaling_3d_scale)() const |
+| `int` (`Viewport.ScreenSpaceAA`) | [get_screen_space_aa](#get_screen_space_aa)() const |
+| `PackedStringArray` | [get_unsupported_setting_names](#get_unsupported_setting_names)() const |
+| `StringName` | [get_viewport_group](#get_viewport_group)() static |
+| `int` (`Viewport.VRSMode`) | [get_vrs_mode](#get_vrs_mode)() const |
+| `bool` | [has_viewport](#has_viewport)(viewport: `Viewport`) const |
+| `bool` | [is_renderer_supported](#is_renderer_supported)(name: `StringName`) static |
+| `bool` | [is_scaling_3d_mode_supported](#is_scaling_3d_mode_supported)(mode: `Viewport.Scaling3DMode`) static |
+| `bool` | [is_using_debanding](#is_using_debanding)() const |
+| `bool` | [is_using_occlusion_culling](#is_using_occlusion_culling)() const |
+| `bool` | [is_using_taa](#is_using_taa)() const |
+| `void` | [remove_viewport](#remove_viewport)(viewport: `Viewport`) |
+| `void` | [set_fsr_sharpness](#set_fsr_sharpness)(sharpness: `float`) |
+| `void` | [set_mesh_lod_threshold](#set_mesh_lod_threshold)(pixels: `float`) |
+| `void` | [set_msaa_2d](#set_msaa_2d)(msaa: `Viewport.MSAA`) |
+| `void` | [set_msaa_3d](#set_msaa_3d)(msaa: `Viewport.MSAA`) |
+| `void` | [set_occlusion_culling_build_quality](#set_occlusion_culling_build_quality)(quality: `RenderingServer.ViewportOcclusionCullingBuildQuality`) |
+| `void` | [set_occlusion_rays_per_thread](#set_occlusion_rays_per_thread)(rays_per_thread: `int`) |
+| `void` | [set_scaling_3d_mode](#set_scaling_3d_mode)(mode: `Viewport.Scaling3DMode`) |
+| `void` | [set_scaling_3d_scale](#set_scaling_3d_scale)(scale: `float`) |
+| `void` | [set_screen_space_aa](#set_screen_space_aa)(screen_space_aa: `Viewport.ScreenSpaceAA`) |
+| `void` | [set_use_debanding](#set_use_debanding)(enable: `bool`) |
+| `void` | [set_use_occlusion_culling](#set_use_occlusion_culling)(enable: `bool`) |
+| `void` | [set_use_taa](#set_use_taa)(enable: `bool`) |
+| `void` | [set_vrs_mode](#set_vrs_mode)(mode: `Viewport.VRSMode`) |
+
+## Method Descriptions
+
+### add_viewport
+`void` **add_viewport**(viewport: `Viewport`)
+
+Adds a further viewport (for example a [SubViewport](https://docs.godotengine.org/en/stable/classes/class_subviewport.html) that renders the 3D world) that gets the per-viewport values at once and every later change, like the root viewport. The two global occlusion values are not per viewport. A freed viewport is dropped on its own. See also [get_viewport_group()](#get_viewport_group).
+
+### get_fsr_sharpness
+`float` **get_fsr_sharpness**() const
+
+Returns the pending FSR sharpness. See `VideoQualitySettings.fsr_sharpness`.
+
+### get_mesh_lod_threshold
+`float` **get_mesh_lod_threshold**() const
+
+Returns the pending mesh LOD threshold. See `VideoQualitySettings.mesh_lod_threshold`.
+
+### get_msaa_2d
+`int` (`Viewport.MSAA`) **get_msaa_2d**() const
+
+Returns the pending 2D MSAA mode. See `VideoQualitySettings.msaa_2d`.
+
+### get_msaa_3d
+`int` (`Viewport.MSAA`) **get_msaa_3d**() const
+
+Returns the pending 3D MSAA mode. See `VideoQualitySettings.msaa_3d`.
+
+### get_occlusion_culling_build_quality
+`int` (`RenderingServer.ViewportOcclusionCullingBuildQuality`) **get_occlusion_culling_build_quality**() const
+
+Returns the pending occlusion culling BVH build quality. See `VideoQualitySettings.occlusion_culling_build_quality`.
+
+### get_occlusion_rays_per_thread
+`int` **get_occlusion_rays_per_thread**() const
+
+Returns the pending number of occlusion rays per thread. See `VideoQualitySettings.occlusion_rays_per_thread`.
+
+### get_scaling_3d_mode
+`int` (`Viewport.Scaling3DMode`) **get_scaling_3d_mode**() const
+
+Returns the pending 3D scaling mode. See `VideoQualitySettings.scaling_3d_mode`.
+
+### get_scaling_3d_scale
+`float` **get_scaling_3d_scale**() const
+
+Returns the pending 3D render scale. See `VideoQualitySettings.scaling_3d_scale`.
+
+### get_screen_space_aa
+`int` (`Viewport.ScreenSpaceAA`) **get_screen_space_aa**() const
+
+Returns the pending screen-space anti-aliasing mode. See `VideoQualitySettings.screen_space_aa`.
+
+### get_unsupported_setting_names
+`PackedStringArray` **get_unsupported_setting_names**() const
+
+Returns the names of the values the current renderer, hardware or build ignores, for example to gray out their options in a settings menu. See `SettingsServer.is_value_supported()`.
+
+### get_viewport_group
+`StringName` **get_viewport_group**() static
+
+Returns the group `&"video_quality_settings"`. Every [Viewport](https://docs.godotengine.org/en/stable/classes/class_viewport.html) in this group gets the per-viewport values when it enters the tree and every later change while it is in the tree, without [add_viewport()](#add_viewport).
+
+### get_vrs_mode
+`int` (`Viewport.VRSMode`) **get_vrs_mode**() const
+
+Returns the pending variable rate shading mode. See `VideoQualitySettings.vrs_mode`.
+
+### has_viewport
+`bool` **has_viewport**(viewport: `Viewport`) const
+
+Returns `true` if `viewport` was added with [add_viewport()](#add_viewport).
+
+### is_renderer_supported
+`bool` **is_renderer_supported**(name: `StringName`) static
+
+Returns `true` if the current renderer, hardware and build use the value `name`. Unlike `SettingsServer.is_value_supported()`, it does not check that the domain has the value.
+
+### is_scaling_3d_mode_supported
+`bool` **is_scaling_3d_mode_supported**(mode: `Viewport.Scaling3DMode`) static
+
+Returns `true` if the current renderer and hardware can use the 3D scaling `mode`. Bilinear and Nearest always work; FSR 1.0 and FSR 2.2 need the Forward+ renderer; MetalFX Spatial needs Metal, MetalFX Temporal Metal and the Forward+ renderer. Use it to hide the modes a settings menu can't offer.
+
+### is_using_debanding
+`bool` **is_using_debanding**() const
+
+Returns the pending debanding. See `VideoQualitySettings.use_debanding`.
+
+### is_using_occlusion_culling
+`bool` **is_using_occlusion_culling**() const
+
+Returns the pending occlusion culling. See `VideoQualitySettings.use_occlusion_culling`.
+
+### is_using_taa
+`bool` **is_using_taa**() const
+
+Returns the pending temporal anti-aliasing. See `VideoQualitySettings.use_taa`.
+
+### remove_viewport
+`void` **remove_viewport**(viewport: `Viewport`)
+
+Removes a viewport added with [add_viewport()](#add_viewport). It keeps its current values.
+
+### set_fsr_sharpness
+`void` **set_fsr_sharpness**(sharpness: `float`)
+
+Sets the FSR sharpness. See `VideoQualitySettings.fsr_sharpness`.
+
+### set_mesh_lod_threshold
+`void` **set_mesh_lod_threshold**(pixels: `float`)
+
+Sets the mesh LOD threshold. See `VideoQualitySettings.mesh_lod_threshold`.
+
+### set_msaa_2d
+`void` **set_msaa_2d**(msaa: `Viewport.MSAA`)
+
+Sets the 2D MSAA mode. See `VideoQualitySettings.msaa_2d`.
+
+### set_msaa_3d
+`void` **set_msaa_3d**(msaa: `Viewport.MSAA`)
+
+Sets the 3D MSAA mode. See `VideoQualitySettings.msaa_3d`.
+
+### set_occlusion_culling_build_quality
+`void` **set_occlusion_culling_build_quality**(quality: `RenderingServer.ViewportOcclusionCullingBuildQuality`)
+
+Sets the occlusion culling BVH build quality. See `VideoQualitySettings.occlusion_culling_build_quality`.
+
+### set_occlusion_rays_per_thread
+`void` **set_occlusion_rays_per_thread**(rays_per_thread: `int`)
+
+Sets the number of occlusion rays per thread. See `VideoQualitySettings.occlusion_rays_per_thread`.
+
+### set_scaling_3d_mode
+`void` **set_scaling_3d_mode**(mode: `Viewport.Scaling3DMode`)
+
+Sets the 3D scaling mode. See `VideoQualitySettings.scaling_3d_mode`.
+
+### set_scaling_3d_scale
+`void` **set_scaling_3d_scale**(scale: `float`)
+
+Sets the 3D render scale. See `VideoQualitySettings.scaling_3d_scale`.
+
+### set_screen_space_aa
+`void` **set_screen_space_aa**(screen_space_aa: `Viewport.ScreenSpaceAA`)
+
+Sets the screen-space anti-aliasing mode. See `VideoQualitySettings.screen_space_aa`.
+
+### set_use_debanding
+`void` **set_use_debanding**(enable: `bool`)
+
+Sets the debanding. See `VideoQualitySettings.use_debanding`.
+
+### set_use_occlusion_culling
+`void` **set_use_occlusion_culling**(enable: `bool`)
+
+Sets the occlusion culling. See `VideoQualitySettings.use_occlusion_culling`.
+
+### set_use_taa
+`void` **set_use_taa**(enable: `bool`)
+
+Sets the temporal anti-aliasing. See `VideoQualitySettings.use_taa`.
+
+### set_vrs_mode
+`void` **set_vrs_mode**(mode: `Viewport.VRSMode`)
+
+Sets the variable rate shading mode. See `VideoQualitySettings.vrs_mode`.
