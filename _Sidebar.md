@@ -14,6 +14,9 @@
 - [Loader Index](Loader-Index)
 - [Simple Resource Formats](Simple-Resource-Formats)
 - [Load Results](Load-Results)
+- [Resource Database](Resource-Database)
+
+**ResourceLoader/Saver support**
 - [Image Files](Image-Files)
 - [Audio Files](Audio-Files)
 - [Video Files](Video-Files)
@@ -62,6 +65,7 @@
 
 **2D**
 - [TileSet Coordinate Axes](TileSet-Coordinate-Axes)
+- [Sprite Sheet](Sprite-Sheet)
 
 **Scene**
 - [Children of a Type](Children-of-a-Type)
@@ -72,10 +76,10 @@
 **Networking**
 - [HTTP Requests](HTTP-Requests)
 
-**Data and runtime**
-- [Resource Database](Resource-Database)
+**Random**
 - [Seeds](Seeds)
-- [Sprite Sheet](Sprite-Sheet)
+
+**Performance**
 - [Performance Recorder](Performance-Recorder)
 
 **Class reference**

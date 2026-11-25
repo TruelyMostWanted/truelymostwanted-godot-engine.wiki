@@ -9,16 +9,18 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 
 1\. [Text serialization](#text-serialization)<br>
 2\. [Resource loading and saving](#resource-loading-and-saving)<br>
-3\. [File I/O](#file-io)<br>
-4\. [Packs and streaming](#packs-and-streaming)<br>
-5\. [Settings](#settings)<br>
-6\. [Audio](#audio)<br>
-7\. [2D](#2d)<br>
-8\. [Scene](#scene)<br>
-9\. [Display](#display)<br>
-10\. [Networking](#networking)<br>
-11\. [Data and runtime](#data-and-runtime)<br>
-12\. [For contributors](#for-contributors)
+3\. [ResourceLoader/Saver support](#resourceloadersaver-support)<br>
+4\. [File I/O](#file-io)<br>
+5\. [Packs and streaming](#packs-and-streaming)<br>
+6\. [Settings](#settings)<br>
+7\. [Audio](#audio)<br>
+8\. [2D](#2d)<br>
+9\. [Scene](#scene)<br>
+10\. [Display](#display)<br>
+11\. [Networking](#networking)<br>
+12\. [Random](#random)<br>
+13\. [Performance](#performance)<br>
+14\. [For contributors](#for-contributors)
 <!-- /toc -->
 
 ## Text serialization
@@ -41,6 +43,14 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 | Fast loader lookup through an index by extension | [Loader Index](Loader-Index) | [`ResourceLoader`](Class-ResourceLoader), [`ResourceFormatLoader`](Class-ResourceFormatLoader) | done |
 | Register a file format with one call | [Simple Resource Formats](Simple-Resource-Formats) | [`ResourceLoader`](Class-ResourceLoader), [`ResourceSaver`](Class-ResourceSaver) | done |
 | Load and save results with error code and message; C# `TryLoad<T>` | [Load Results](Load-Results) | [`ResourceLoadResult`](Class-ResourceLoadResult), [`ResourceSaveResult`](Class-ResourceSaveResult), [`ResourceLoader`](Class-ResourceLoader), [`ResourceSaver`](Class-ResourceSaver) | done |
+| Resource database and preload lists | [Resource Database](Resource-Database) | [`ResourceDatabase`](Class-ResourceDatabase), [`PreloadList`](Class-PreloadList) | done |
+
+## ResourceLoader/Saver support
+
+File formats that `ResourceLoader.load()` and `ResourceSaver.save()` handle at runtime, outside the editor's import.
+
+| Feature | Guide | Classes | Status |
+|---|---|---|---|
 | Load and save image files at runtime; encoder options | [Image Files](Image-Files) | [`ImageSaveOptions`](Class-ImageSaveOptions), [`ResourceLoader`](Class-ResourceLoader), [`ResourceSaver`](Class-ResourceSaver) | done |
 | Load WAV, Ogg Vorbis, MP3 and Opus files at runtime; save WAV | [Audio Files](Audio-Files) | [`ResourceLoader`](Class-ResourceLoader), [`ResourceSaver`](Class-ResourceSaver), [`AudioStreamWAV`](Class-AudioStreamWAV), [`AudioStreamOggVorbis`](Class-AudioStreamOggVorbis), [`AudioStreamMP3`](Class-AudioStreamMP3), [`AudioStreamOpus`](Class-AudioStreamOpus) | done |
 | Load Ogg Theora (`.ogv`) and WebM (`.webm`) videos at runtime | [Video Files](Video-Files) | [`ResourceLoader`](Class-ResourceLoader), [`VideoStreamWebm`](Class-VideoStreamWebm) | done |
@@ -105,6 +115,7 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 | Feature | Guide | Classes | Status |
 |---|---|---|---|
 | Tile coordinate axes: choose the direction of X and Y for every tile shape and layout | [TileSet Coordinate Axes](TileSet-Coordinate-Axes) | [`TileSet`](Class-TileSet), [`TileMapLayer`](Class-TileMapLayer) | done |
+| Sprite sheet: one texture with named regions, editor, auto slice, edit one region in the region editor | [Sprite Sheet](Sprite-Sheet) | [`SpriteSheet`](Class-SpriteSheet) | done |
 
 ## Scene
 
@@ -124,13 +135,16 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 |---|---|---|---|
 | HTTP requests as resources with placeholders and typed responses | [HTTP Requests](HTTP-Requests) | [`HTTPRequestTarget`](Class-HTTPRequestTarget), [`HTTPResponse`](Class-HTTPResponse), [`HTTPRequest`](Class-HTTPRequest) | done |
 
-## Data and runtime
+## Random
 
 | Feature | Guide | Classes | Status |
 |---|---|---|---|
-| Resource database and preload lists | [Resource Database](Resource-Database) | [`ResourceDatabase`](Class-ResourceDatabase), [`PreloadList`](Class-PreloadList) | done |
 | Seeds and named random streams | [Seeds](Seeds) | [`SeedServer`](Class-SeedServer) | done |
-| Sprite sheet: one texture with named regions, editor, auto slice, edit one region in the region editor | [Sprite Sheet](Sprite-Sheet) | [`SpriteSheet`](Class-SpriteSheet) | done |
+
+## Performance
+
+| Feature | Guide | Classes | Status |
+|---|---|---|---|
 | Per-frame performance metrics to a ring buffer and CSV; summary statistics, hitches and performance budgets | [Performance Recorder](Performance-Recorder) | [`PerformanceRecorder`](Class-PerformanceRecorder), [`PerformanceRecordingProfile`](Class-PerformanceRecordingProfile), [`PerformanceSummary`](Class-PerformanceSummary), [`PerformanceBudget`](Class-PerformanceBudget) | done |
 
 ## For contributors
