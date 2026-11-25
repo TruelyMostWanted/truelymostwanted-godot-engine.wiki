@@ -12,25 +12,33 @@ A singleton for loading resource files.
 1\. [Description](#description)<br>
 2\. [Tutorials](#tutorials)<br>
 3\. [Methods](#methods)<br>
-4\. [Method Descriptions](#method-descriptions)<br>
-&emsp;4.1\. [get_cached_paths](#get_cached_paths)<br>
-&emsp;4.2\. [get_cached_paths_for_type](#get_cached_paths_for_type)<br>
-&emsp;4.3\. [get_cached_paths_in_directory](#get_cached_paths_in_directory)<br>
-&emsp;4.4\. [get_cached_paths_with_extension](#get_cached_paths_with_extension)<br>
-&emsp;4.5\. [get_manifest_paths](#get_manifest_paths)<br>
-&emsp;4.6\. [load_manifest](#load_manifest)<br>
-&emsp;4.7\. [load_threaded_request_manifest](#load_threaded_request_manifest)<br>
-&emsp;4.8\. [has_extension_loader](#has_extension_loader)<br>
-&emsp;4.9\. [register_extension_loader](#register_extension_loader)<br>
-&emsp;4.10\. [unregister_extension_loader](#unregister_extension_loader)<br>
-&emsp;4.11\. [add_resource_format_loader](#add_resource_format_loader)<br>
-&emsp;4.12\. [remove_resource_format_loader](#remove_resource_format_loader)<br>
-&emsp;4.13\. [rebuild_extension_index](#rebuild_extension_index)<br>
-&emsp;4.14\. [get_resource_type](#get_resource_type)<br>
-&emsp;4.15\. [load_result](#load_result)<br>
-&emsp;4.16\. [load_threaded_get_result](#load_threaded_get_result)<br>
-5\. [C# additions](#c-additions)<br>
-&emsp;5.1\. [TryLoad&lt;T&gt;](#tryloadlttgt)
+4\. [Enumerations](#enumerations)<br>
+&emsp;4.1\. [enum CachedResourceKind](#enum-cachedresourcekind)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [get_cached_paths](#get_cached_paths)<br>
+&emsp;5.2\. [get_cached_paths_for_type](#get_cached_paths_for_type)<br>
+&emsp;5.3\. [get_cached_paths_in_directory](#get_cached_paths_in_directory)<br>
+&emsp;5.4\. [get_cached_paths_with_extension](#get_cached_paths_with_extension)<br>
+&emsp;5.5\. [get_cached_count](#get_cached_count)<br>
+&emsp;5.6\. [get_cached_count_for_type](#get_cached_count_for_type)<br>
+&emsp;5.7\. [get_cached_count_in_directory](#get_cached_count_in_directory)<br>
+&emsp;5.8\. [get_cached_count_with_extension](#get_cached_count_with_extension)<br>
+&emsp;5.9\. [get_cached_resources_for_type](#get_cached_resources_for_type)<br>
+&emsp;5.10\. [get_cached_type_counts](#get_cached_type_counts)<br>
+&emsp;5.11\. [get_manifest_paths](#get_manifest_paths)<br>
+&emsp;5.12\. [load_manifest](#load_manifest)<br>
+&emsp;5.13\. [load_threaded_request_manifest](#load_threaded_request_manifest)<br>
+&emsp;5.14\. [has_extension_loader](#has_extension_loader)<br>
+&emsp;5.15\. [register_extension_loader](#register_extension_loader)<br>
+&emsp;5.16\. [unregister_extension_loader](#unregister_extension_loader)<br>
+&emsp;5.17\. [add_resource_format_loader](#add_resource_format_loader)<br>
+&emsp;5.18\. [remove_resource_format_loader](#remove_resource_format_loader)<br>
+&emsp;5.19\. [rebuild_extension_index](#rebuild_extension_index)<br>
+&emsp;5.20\. [get_resource_type](#get_resource_type)<br>
+&emsp;5.21\. [load_result](#load_result)<br>
+&emsp;5.22\. [load_threaded_get_result](#load_threaded_get_result)<br>
+6\. [C# additions](#c-additions)<br>
+&emsp;6.1\. [TryLoad&lt;T&gt;](#tryloadlttgt)
 <!-- /toc -->
 
 ## Description
@@ -66,10 +74,16 @@ PackedStringArray paths = ResourceLoader::get_singleton()->get_cached_paths();
 
 | Return | Signature |
 |---|---|
-| `PackedStringArray` | [get_cached_paths](#get_cached_paths)() |
-| `PackedStringArray` | [get_cached_paths_for_type](#get_cached_paths_for_type)(type: `StringName`, exact_type: `bool` = false) |
-| `PackedStringArray` | [get_cached_paths_in_directory](#get_cached_paths_in_directory)(directory: `String`, recursive: `bool` = true) |
-| `PackedStringArray` | [get_cached_paths_with_extension](#get_cached_paths_with_extension)(extension: `String`) |
+| `PackedStringArray` | [get_cached_paths](#get_cached_paths)(kinds: `CachedResourceKind` = `7`) |
+| `PackedStringArray` | [get_cached_paths_for_type](#get_cached_paths_for_type)(type: `StringName`, exact_type: `bool` = `false`, kinds: `CachedResourceKind` = `7`) |
+| `PackedStringArray` | [get_cached_paths_in_directory](#get_cached_paths_in_directory)(directory: `String`, recursive: `bool` = `true`, kinds: `CachedResourceKind` = `7`) |
+| `PackedStringArray` | [get_cached_paths_with_extension](#get_cached_paths_with_extension)(extension: `String`, kinds: `CachedResourceKind` = `7`) |
+| `int` | [get_cached_count](#get_cached_count)(kinds: `CachedResourceKind` = `7`) |
+| `int` | [get_cached_count_for_type](#get_cached_count_for_type)(type: `StringName`, exact_type: `bool` = `false`, kinds: `CachedResourceKind` = `7`) |
+| `int` | [get_cached_count_in_directory](#get_cached_count_in_directory)(directory: `String`, recursive: `bool` = `true`, kinds: `CachedResourceKind` = `7`) |
+| `int` | [get_cached_count_with_extension](#get_cached_count_with_extension)(extension: `String`, kinds: `CachedResourceKind` = `7`) |
+| `Resource[]` | [get_cached_resources_for_type](#get_cached_resources_for_type)(type: `StringName`, exact_type: `bool` = `false`, kinds: `CachedResourceKind` = `7`) |
+| `Dictionary` | [get_cached_type_counts](#get_cached_type_counts)(kinds: `CachedResourceKind` = `7`) |
 | `PackedStringArray` | [get_manifest_paths](#get_manifest_paths)(manifest: `FilesManifest`) |
 | `Dictionary` | [load_manifest](#load_manifest)(manifest: `FilesManifest`, cache_mode: `CacheMode` = 1) |
 | `Error` | [load_threaded_request_manifest](#load_threaded_request_manifest)(manifest: `FilesManifest`, use_sub_threads: `bool` = false, cache_mode: `CacheMode` = 1) |
@@ -83,11 +97,22 @@ PackedStringArray paths = ResourceLoader::get_singleton()->get_cached_paths();
 | `ResourceLoadResult` | [load_result](#load_result)(path: `String`, type_hint: `String` = "", cache_mode: `CacheMode` = 1) |
 | `ResourceLoadResult` | [load_threaded_get_result](#load_threaded_get_result)(path: `String`) |
 
+## Enumerations
+
+### enum CachedResourceKind
+
+| Constant | Value | Description |
+|---|---|---|
+| `CACHED_RESOURCE_KIND_FILE` | 1 | Resources saved in their own file and not imported, such as `.tres`, `.tscn` and `.res` files. |
+| `CACHED_RESOURCE_KIND_IMPORTED` | 2 | Resources loaded through an importer, such as textures, sounds and fonts (`Resource.resource_path` is the source file, for example `res://icon.svg`). |
+| `CACHED_RESOURCE_KIND_BUILT_IN` | 4 | Built-in sub-resources that were cached with their owner, such as `res://level.tscn::StyleBoxFlat_abc12`. |
+| `CACHED_RESOURCE_KIND_ALL` | 7 | All of the above. |
+
 ## Method Descriptions
 
 ### get_cached_paths
 
-`PackedStringArray` **get_cached_paths**()
+`PackedStringArray` **get_cached_paths**(kinds: `CachedResourceKind` = `7`)
 
 Returns the paths of all resources that are currently in the resource cache, in no particular order. A resource stays in the cache as long as at least one reference to it exists. Each returned path can be passed to `get_cached_ref()` or `has_cached()`.
 
@@ -115,9 +140,11 @@ for (const String &path : ResourceLoader::get_singleton()->get_cached_paths()) {
 
 **Note:** The result is a snapshot. It is safe to call this method while other threads load resources, but those threads may add or remove paths right after it returns. Works on all platforms, including the single-threaded Web export.
 
+`kinds` limits the result to some kinds of resources, for example `CACHED_RESOURCE_KIND_FILE | CACHED_RESOURCE_KIND_BUILT_IN` to leave out imported textures and sounds (see `CachedResourceKind`).
+
 ### get_cached_paths_for_type
 
-`PackedStringArray` **get_cached_paths_for_type**(type: `StringName`, exact_type: `bool` = false)
+`PackedStringArray` **get_cached_paths_for_type**(type: `StringName`, exact_type: `bool` = `false`, kinds: `CachedResourceKind` = `7`)
 
 Returns the paths of the cached resources whose class is `type` or inherits from it, in no particular order. `type` can be a native class (including GDExtension classes) or a global script class (`class_name` in GDScript, `[GlobalClass]` in C#); a resource matches a script class if its script or one of its base scripts has that name.
 
@@ -143,9 +170,11 @@ PackedStringArray textures = ResourceLoader::get_singleton()->get_cached_paths_f
 PackedStringArray only_curves = ResourceLoader::get_singleton()->get_cached_paths_for_type("Curve", true);
 ```
 
+`kinds` limits the result to some kinds of resources, for example `CACHED_RESOURCE_KIND_FILE | CACHED_RESOURCE_KIND_BUILT_IN` to leave out imported textures and sounds (see `CachedResourceKind`).
+
 ### get_cached_paths_in_directory
 
-`PackedStringArray` **get_cached_paths_in_directory**(directory: `String`, recursive: `bool` = true)
+`PackedStringArray` **get_cached_paths_in_directory**(directory: `String`, recursive: `bool` = `true`, kinds: `CachedResourceKind` = `7`)
 
 Returns the paths of the cached resources inside `directory`, in no particular order. A missing trailing slash is added, so `"res://levels"` matches `res://levels/a.tres` but not `res://levels2/a.tres`. The comparison is a case-sensitive string prefix and works with any path prefix, such as `res://` or `user://`.
 
@@ -169,9 +198,11 @@ PackedStringArray level = ResourceLoader::get_singleton()->get_cached_paths_in_d
 PackedStringArray top_level_only = ResourceLoader::get_singleton()->get_cached_paths_in_directory("res://levels/", false);
 ```
 
+`kinds` limits the result to some kinds of resources, for example `CACHED_RESOURCE_KIND_FILE | CACHED_RESOURCE_KIND_BUILT_IN` to leave out imported textures and sounds (see `CachedResourceKind`).
+
 ### get_cached_paths_with_extension
 
-`PackedStringArray` **get_cached_paths_with_extension**(extension: `String`)
+`PackedStringArray` **get_cached_paths_with_extension**(extension: `String`, kinds: `CachedResourceKind` = `7`)
 
 Returns the paths of the cached resources whose file has the extension `extension`, in no particular order. The extension is compared case-insensitively and may be given with or without a leading dot (`"tscn"` or `".tscn"`). Built-in sub-resources count as the extension of their file. An empty `extension` returns the paths without an extension.
 
@@ -190,6 +221,64 @@ string[] scenes = ResourceLoader.GetCachedPathsWithExtension("tscn");
 PackedStringArray scenes = ResourceLoader::get_singleton()->get_cached_paths_with_extension("tscn");
 ```
 
+`kinds` limits the result to some kinds of resources, for example `CACHED_RESOURCE_KIND_FILE | CACHED_RESOURCE_KIND_BUILT_IN` to leave out imported textures and sounds (see `CachedResourceKind`).
+
+### get_cached_count
+`int` **get_cached_count**(kinds: `CachedResourceKind` = `7`)
+
+Returns the number of resources in the resource cache of the `kinds`, without building an array of paths. Equal to the size of `get_cached_paths()` with the same `kinds`.
+
+**GDScript**
+```gdscript
+print("Imported: ", ResourceLoader.get_cached_count(ResourceLoader.CACHED_RESOURCE_KIND_IMPORTED))
+print("Own files: ", ResourceLoader.get_cached_count(ResourceLoader.CACHED_RESOURCE_KIND_FILE))
+```
+
+**C#**
+```csharp
+GD.Print("Imported: ", ResourceLoader.GetCachedCount(ResourceLoader.CachedResourceKind.Imported));
+GD.Print("Own files: ", ResourceLoader.GetCachedCount(ResourceLoader.CachedResourceKind.File));
+```
+
+### get_cached_count_for_type
+`int` **get_cached_count_for_type**(type: `StringName`, exact_type: `bool` = `false`, kinds: `CachedResourceKind` = `7`)
+
+Returns the number of cached resources of `type`, like the size of `get_cached_paths_for_type()` with the same arguments, without building an array.
+
+### get_cached_count_in_directory
+`int` **get_cached_count_in_directory**(directory: `String`, recursive: `bool` = `true`, kinds: `CachedResourceKind` = `7`)
+
+Returns the number of cached resources inside `directory`, like the size of `get_cached_paths_in_directory()` with the same arguments, without building an array.
+
+### get_cached_count_with_extension
+`int` **get_cached_count_with_extension**(extension: `String`, kinds: `CachedResourceKind` = `7`)
+
+Returns the number of cached resources with the file extension `extension`, like the size of `get_cached_paths_with_extension()` with the same arguments, without building an array.
+
+### get_cached_resources_for_type
+`Resource[]` **get_cached_resources_for_type**(type: `StringName`, exact_type: `bool` = `false`, kinds: `CachedResourceKind` = `7`)
+
+Returns the cached resources of `type` themselves, not their paths, in no particular order. The same filter as `get_cached_paths_for_type()`; `kinds` limits the result to some kinds of resources, for example `CACHED_RESOURCE_KIND_FILE | CACHED_RESOURCE_KIND_BUILT_IN` to leave out imported textures and sounds (see `CachedResourceKind`). Holding the returned array keeps the resources in the cache.
+
+### get_cached_type_counts
+`Dictionary` **get_cached_type_counts**(kinds: `CachedResourceKind` = `7`)
+
+Returns how many cached resources there are per class: a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) with the class name ([StringName](https://docs.godotengine.org/en/stable/classes/class_stringname.html)) as key and the count as value. The class name is the most derived named class of the resource: its global script class (`class_name`) if it has one, otherwise its native class. Useful to see what fills the memory.
+
+**GDScript**
+```gdscript
+var counts = ResourceLoader.get_cached_type_counts()
+for type in counts:
+    print(type, ": ", counts[type])
+```
+
+**C#**
+```csharp
+foreach (var (type, count) in ResourceLoader.GetCachedTypeCounts())
+{
+    GD.Print(type, ": ", count);
+}
+```
 ### get_manifest_paths
 
 `PackedStringArray` **get_manifest_paths**(manifest: `FilesManifest`)

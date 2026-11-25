@@ -8,9 +8,10 @@ See which resources are loaded right now: for a debug overlay, a check that a le
 1\. [How it works](#how-it-works)<br>
 2\. [Count the loaded resources](#count-the-loaded-resources)<br>
 3\. [List the loaded textures of a level](#list-the-loaded-textures-of-a-level)<br>
-4\. [Reference](#reference)<br>
-5\. [Platforms](#platforms)<br>
-6\. [Limitations](#limitations)
+4\. [Count and filter by kind](#count-and-filter-by-kind)<br>
+5\. [Reference](#reference)<br>
+6\. [Platforms](#platforms)<br>
+7\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## How it works
@@ -77,6 +78,59 @@ for (const String &path : loader->get_cached_paths_in_directory("res://levels/fo
 ```
 
 `get_cached_paths_for_type(&"Texture2D")` lists all textures of every folder. With `exact_type = true` it matches only the most derived class, for example your `class_name Widget` but not its base `Resource`.
+
+## Count and filter by kind
+
+Every list has a count that builds no array: `get_cached_count()`, `get_cached_count_for_type()`, `get_cached_count_with_extension()` and `get_cached_count_in_directory()`. All lists and counts take `kinds`, bit flags of `ResourceLoader.CachedResourceKind`:
+
+| Kind | Resources |
+|---|---|
+| `CACHED_RESOURCE_KIND_FILE` | in their own file, not imported (`.tres`, `.tscn`, `.res`, …) |
+| `CACHED_RESOURCE_KIND_IMPORTED` | loaded through an importer (textures, sounds, fonts) |
+| `CACHED_RESOURCE_KIND_BUILT_IN` | built-in sub-resources (`res://level.tscn::StyleBoxFlat_abc12`) |
+| `CACHED_RESOURCE_KIND_ALL` | all of them (the default) |
+
+`get_cached_resources_for_type()` returns the resources themselves instead of their paths, and `get_cached_type_counts()` counts the cached resources per class (the `class_name` of a script, otherwise the native class).
+
+**GDScript**
+```gdscript
+var imported := ResourceLoader.get_cached_count(ResourceLoader.CACHED_RESOURCE_KIND_IMPORTED)
+var own_files := ResourceLoader.get_cached_count(ResourceLoader.CACHED_RESOURCE_KIND_FILE)
+print("Imported: %d, own files: %d" % [imported, own_files])
+
+# Scenes and resources of the level, without the imported textures:
+var level := ResourceLoader.get_cached_paths_in_directory("res://levels/forest/", true,
+		ResourceLoader.CACHED_RESOURCE_KIND_FILE | ResourceLoader.CACHED_RESOURCE_KIND_BUILT_IN)
+
+for type in ResourceLoader.get_cached_type_counts():
+	print(type, ": ", ResourceLoader.get_cached_type_counts()[type])
+```
+
+**C#**
+```csharp
+int imported = ResourceLoader.GetCachedCount(ResourceLoader.CachedResourceKind.Imported);
+int ownFiles = ResourceLoader.GetCachedCount(ResourceLoader.CachedResourceKind.File);
+GD.Print($"Imported: {imported}, own files: {ownFiles}");
+
+string[] level = ResourceLoader.GetCachedPathsInDirectory("res://levels/forest/", true,
+    ResourceLoader.CachedResourceKind.File | ResourceLoader.CachedResourceKind.BuiltIn);
+
+foreach (var (type, count) in ResourceLoader.GetCachedTypeCounts())
+{
+    GD.Print(type, ": ", count);
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+ResourceLoader *loader = ResourceLoader::get_singleton();
+int64_t imported = loader->get_cached_count(ResourceLoader::CACHED_RESOURCE_KIND_IMPORTED);
+PackedStringArray level = loader->get_cached_paths_in_directory("res://levels/forest/", true,
+        BitField<ResourceLoader::CachedResourceKind>(ResourceLoader::CACHED_RESOURCE_KIND_FILE | ResourceLoader::CACHED_RESOURCE_KIND_BUILT_IN));
+Dictionary counts = loader->get_cached_type_counts();
+```
+
+In C#, an array from `GetCachedResourcesForType()` keeps its resources in the cache while it exists; call `Clear()` on it when done. Don't `Dispose()` the resources: the C# wrappers are shared with the rest of your code.
 
 ## Reference
 
