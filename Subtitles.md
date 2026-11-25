@@ -9,14 +9,15 @@ Show subtitles and closed captions for voice lines, cutscenes and videos. A `Sub
 2\. [References](#references)<br>
 3\. [What is not covered](#what-is-not-covered)<br>
 4\. [Loading a SubRip file](#loading-a-subrip-file)<br>
-5\. [Editing in the Inspector](#editing-in-the-inspector)<br>
-6\. [Creating subtitles in code](#creating-subtitles-in-code)<br>
-7\. [Playing subtitles with a voice line](#playing-subtitles-with-a-voice-line)<br>
-8\. [Following the track](#following-the-track)<br>
-9\. [Following the player's settings](#following-the-players-settings)<br>
-10\. [Translating subtitles](#translating-subtitles)<br>
-11\. [Checking a subtitle](#checking-a-subtitle)<br>
-12\. [Limitations](#limitations)
+5\. [Subtitle formats](#subtitle-formats)<br>
+6\. [Editing in the Inspector](#editing-in-the-inspector)<br>
+7\. [Creating subtitles in code](#creating-subtitles-in-code)<br>
+8\. [Playing subtitles with a voice line](#playing-subtitles-with-a-voice-line)<br>
+9\. [Following the track](#following-the-track)<br>
+10\. [Following the player's settings](#following-the-players-settings)<br>
+11\. [Translating subtitles](#translating-subtitles)<br>
+12\. [Checking a subtitle](#checking-a-subtitle)<br>
+13\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## Introduction
@@ -28,15 +29,16 @@ The text of a segment has no decoration: a sound is stored as `Applause` and sho
 ## References
 
 - Classes: [Subtitle](Class-Subtitle), [SubtitleSegment](Class-SubtitleSegment), [SubtitleValidation](Class-SubtitleValidation), [SubtitleServer](Class-SubtitleServer)
-- Issue: [#227](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/227), tracker [#230](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/230)
-- Test project: [`227-feature-subtitles`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/227-feature-subtitles)
+- Issues: [#227](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/227), [#233](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/233) (formats), tracker [#230](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/230)
+- Test project: [`227-feature-subtitles`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/227-feature-subtitles), [`233-feature-subtitle-formats`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/233-feature-subtitle-formats) (a sample file in every format)
 
 ## What is not covered
 
 - Players do not start subtitle tracks by themselves yet; you pass the time source (see the tracker).
 - No ready-made subtitle control: connect `text_changed` to your own `Label` or `RichTextLabel`.
 - No per-language resolution of subtitle files beyond translation remaps and `auto_translate`.
-- SubRip only. WebVTT is planned; ASS/SSA and TTML are not (they are about styling, which a game does itself). JSON, TOML, XML, YAML, INI and CSV work through [Text Serialization](Text-Serialization), because `Subtitle` is a plain resource.
+- No styling: colors, fonts, pixel positions, regions and karaoke timing are dropped when a file is read. A game styles its subtitles itself.
+- No binary broadcast formats (EBU STL, SCC, MCC) and no formats without end times (LRC lyrics). JSON, TOML, XML, YAML, INI and CSV work through [Text Serialization](Text-Serialization), because `Subtitle` is a plain resource.
 
 ## Loading a SubRip file
 
@@ -73,6 +75,43 @@ for (int i = 0; i < segments.size(); i++) {
     Ref<SubtitleSegment> segment = segments[i];
     UtilityFunctions::print(segment->get_start_time(), " ", segment->get_text());
 }
+```
+
+## Subtitle formats
+
+Video editors, web players and subtitle tools exchange subtitles in a handful of text formats. All of them load as `Subtitle` with `load()` and save with `ResourceSaver.save()`; the extension picks the format. There is one `Subtitle` class for all of them, not one class per format: every format describes the same data (times, text, speaker, italics, top placement).
+
+| Format | Extensions | Used by | Speaker | Italics (`off_screen`) | Top (`placement`) |
+|---|---|---|---|---|---|
+| SubRip | `.srt` | almost everything: video editors, players, social media | `NAME:` in capitals | `<i>` | `{\an8}` |
+| WebVTT | `.vtt` | HTML5 video, YouTube, Vimeo, video editors | `<v Name>` | `<i>` | `line:0` |
+| TTML / DFXP | `.ttml`, `.dfxp` | broadcasters, streaming services, video editors | `NAME:` in capitals | `tts:fontStyle="italic"` | — |
+| Advanced SubStation Alpha | `.ass` (`.ssa` is read too) | subtitle editors such as Aegisub | `Name` field | `{\i1}` | `{\an8}` |
+| YouTube SBV | `.sbv` | YouTube Studio | `NAME:` in capitals | — | — |
+
+Sounds in brackets and music between notes are recognized in every format. TTML times can be clock times, frames (`ttp:frameRate`), offsets such as `1.5s`, `1500ms` or `90f`, ticks, or `dur`; `xml:lang` becomes `language`.
+
+![Inspector of a WebVTT file: the speakers Host and Guest come from voice tags, [Applause] from the text](images/Subtitles/insp-webvtt-interview.png)
+
+**GDScript**
+```gdscript
+var subtitle: Subtitle = load("res://dialog/interview.vtt")
+ResourceSaver.save(subtitle, "user://interview.ass") # Same segments as Advanced SubStation Alpha.
+var ttml := subtitle.to_text(Subtitle.FORMAT_TTML)
+```
+
+**C#**
+```csharp
+var subtitle = GD.Load<Subtitle>("res://dialog/interview.vtt");
+ResourceSaver.Save(subtitle, "user://interview.ass");
+string ttml = subtitle.ToText(Subtitle.Format.Ttml);
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<Subtitle> subtitle = ResourceLoader::get_singleton()->load("res://dialog/interview.vtt");
+ResourceSaver::get_singleton()->save(subtitle, "user://interview.ass");
+String ttml = subtitle->to_text(Subtitle::FORMAT_TTML);
 ```
 
 ## Editing in the Inspector
