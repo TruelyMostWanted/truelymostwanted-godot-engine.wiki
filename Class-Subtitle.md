@@ -1,0 +1,220 @@
+# Subtitle
+
+**Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+
+A timed list of texts: subtitles and closed captions.
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Enumerations](#enumerations)<br>
+&emsp;5.1\. [enum Format](#enum-format)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [auto_translate](#auto_translate)<br>
+&emsp;6.2\. [language](#language)<br>
+&emsp;6.3\. [segments](#segments)<br>
+&emsp;6.4\. [time_offset](#time_offset)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [add_segment](#add_segment)<br>
+&emsp;7.2\. [clear_segments](#clear_segments)<br>
+&emsp;7.3\. [find_segment_at](#find_segment_at)<br>
+&emsp;7.4\. [get_end_time](#get_end_time)<br>
+&emsp;7.5\. [get_segment](#get_segment)<br>
+&emsp;7.6\. [get_segment_count](#get_segment_count)<br>
+&emsp;7.7\. [get_segments_at](#get_segments_at)<br>
+&emsp;7.8\. [get_start_time](#get_start_time)<br>
+&emsp;7.9\. [load_from_file](#load_from_file)<br>
+&emsp;7.10\. [load_from_text](#load_from_text)<br>
+&emsp;7.11\. [remove_segment](#remove_segment)<br>
+&emsp;7.12\. [save_to_file](#save_to_file)<br>
+&emsp;7.13\. [shift_times](#shift_times)<br>
+&emsp;7.14\. [sort_segments](#sort_segments)<br>
+&emsp;7.15\. [to_text](#to_text)<br>
+&emsp;7.16\. [validate](#validate)
+<!-- /toc -->
+
+## Description
+
+A [Subtitle](Class-Subtitle) holds [SubtitleSegment](Class-SubtitleSegment)s, each with a time range and a text. It knows nothing about audio or video: [SubtitleServer](Class-SubtitleServer) plays it on a track, driven by any clock, for example the position of an [AudioStreamPlayer](https://docs.godotengine.org/en/stable/classes/class_audiostreamplayer.html), a [VideoStreamPlayer](https://docs.godotengine.org/en/stable/classes/class_videostreamplayer.html) or an [AnimationPlayer](https://docs.godotengine.org/en/stable/classes/class_animationplayer.html), or its own clock.
+
+SubRip files (`.srt`) load as [Subtitle](Class-Subtitle) through [ResourceLoader](Class-ResourceLoader), also from `user://` and packs, and [ResourceSaver](Class-ResourceSaver) writes them. Formatting is removed on loading: `<i>`, `<b>`, `<u>`, `<font>` and `{\an8}`-style tags. Kinds and speakers are recognized: a text fully in brackets (`[Applause]` or `(Applause)`) becomes `SubtitleSegment.KIND_SOUND`, a text between music notes becomes `SubtitleSegment.KIND_MUSIC`, a leading name in capitals (`JOHN: Hello`) becomes `SubtitleSegment.speaker`, and a text fully in `<i>` sets `SubtitleSegment.off_screen`. Saving writes these decorations back, so the file works in any video player. Saved as `.tres`, every property is kept.
+
+**GDScript**
+```gdscript
+var subtitle: Subtitle = load("res://dialog/intro.srt")
+subtitle.time_offset = -3600.0 # The file was exported from a timeline starting at 01:00:00.
+
+SubtitleServer.text_changed.connect(func(_track_id, text): $SubtitleLabel.text = text)
+SubtitleServer.play(subtitle, $Voice.get_playback_position)
+$Voice.play()
+```
+
+**C#**
+```csharp
+var subtitle = GD.Load<Subtitle>("res://dialog/intro.srt");
+subtitle.TimeOffset = -3600.0; // The file was exported from a timeline starting at 01:00:00.
+
+SubtitleServer.Singleton.TextChanged += (trackId, text) => GetNode<Label>("SubtitleLabel").Text = text;
+var voice = GetNode<AudioStreamPlayer>("Voice");
+SubtitleServer.Play(subtitle, new Callable(voice, AudioStreamPlayer.MethodName.GetPlaybackPosition));
+voice.Play();
+```
+
+## Tutorials
+
+- [Guide: Subtitles](Subtitles)
+
+## Properties
+
+| Type | Name | Default |
+|---|---|---|
+| `bool` | [auto_translate](#auto_translate) | `false` |
+| `String` | [language](#language) | `""` |
+| `SubtitleSegment[]` | [segments](#segments) | `[]` |
+| `float` | [time_offset](#time_offset) | `0.0` |
+
+## Methods
+
+| Return | Signature |
+|---|---|
+| `void` | [add_segment](#add_segment)(segment: `SubtitleSegment`) |
+| `void` | [clear_segments](#clear_segments)() |
+| `SubtitleSegment` | [find_segment_at](#find_segment_at)(time: `float`) const |
+| `float` | [get_end_time](#get_end_time)() const |
+| `SubtitleSegment` | [get_segment](#get_segment)(index: `int`) const |
+| `int` | [get_segment_count](#get_segment_count)() const |
+| `SubtitleSegment[]` | [get_segments_at](#get_segments_at)(time: `float`) const |
+| `float` | [get_start_time](#get_start_time)() const |
+| `Error` | [load_from_file](#load_from_file)(path: `String`) |
+| `Error` | [load_from_text](#load_from_text)(text: `String`, format: `Format`) |
+| `void` | [remove_segment](#remove_segment)(index: `int`) |
+| `Error` | [save_to_file](#save_to_file)(path: `String`) const |
+| `void` | [shift_times](#shift_times)(seconds: `float`) |
+| `void` | [sort_segments](#sort_segments)() |
+| `String` | [to_text](#to_text)(format: `Format`) const |
+| `SubtitleValidation` | [validate](#validate)(max_characters_per_second: `float` = `20.0`) const |
+
+## Enumerations
+
+### enum Format
+
+| Constant | Value | Description |
+|---|---|---|
+| `FORMAT_SRT` | 0 | SubRip (`.srt`) without formatting. |
+| `FORMAT_MAX` | 1 | Represents the size of the `Format` enum. |
+
+## Property Descriptions
+
+### auto_translate
+`bool` **auto_translate** = `false`
+- `void set_auto_translate(value: bool)`
+- `bool is_auto_translate()`
+
+If `true`, [SubtitleServer](Class-SubtitleServer) passes each `SubtitleSegment.text` through `TranslationServer.translate()`, with `SubtitleSegment.translation_context` as the context. The texts are then translation keys or source texts.
+
+### language
+`String` **language** = `""`
+- `void set_language(value: String)`
+- `String get_language()`
+
+The locale of the texts, such as `"de"` or `"en_US"`. Informational.
+
+### segments
+`SubtitleSegment[]` **segments** = `[]`
+- `void set_segments(value: SubtitleSegment[])`
+- `SubtitleSegment[] get_segments()`
+
+The segments. Keep them sorted by start time (`sort_segments()`); `validate()` and the Inspector expect it.
+
+### time_offset
+`float` **time_offset** = `0.0`
+- `void set_time_offset(value: float)`
+- `float get_time_offset()`
+
+Added to every segment time when the subtitle is played or queried. Video editors often start their timeline at `01:00:00`; a SubRip file exported from them needs `-3600.0`. The Inspector suggests the value.
+
+## Method Descriptions
+
+### add_segment
+`void` **add_segment**(segment: `SubtitleSegment`)
+
+Inserts `segment` after the last segment that starts at the same time or earlier, so the list stays sorted by start time.
+
+### clear_segments
+`void` **clear_segments**()
+
+Removes all segments.
+
+### find_segment_at
+`SubtitleSegment` **find_segment_at**(time: `float`) const
+
+Returns the first segment shown at the playback time `time` (`time_offset` included), or `null`.
+
+### get_end_time
+`float` **get_end_time**() const
+
+Returns the latest `SubtitleSegment.end_time` plus `time_offset`, or `0.0` without segments.
+
+### get_segment
+`SubtitleSegment` **get_segment**(index: `int`) const
+
+Returns the segment at `index`.
+
+### get_segment_count
+`int` **get_segment_count**() const
+
+Returns the number of segments.
+
+### get_segments_at
+`SubtitleSegment[]` **get_segments_at**(time: `float`) const
+
+Returns all segments shown at the playback time `time` (`time_offset` included), in list order. Overlapping segments are all returned.
+
+### get_start_time
+`float` **get_start_time**() const
+
+Returns the earliest `SubtitleSegment.start_time` plus `time_offset`, or `0.0` without segments.
+
+### load_from_file
+`Error` **load_from_file**(path: `String`)
+
+Replaces the segments with those of the SubRip file at `path` and resets `time_offset` to `0.0`. Unlike `ResourceLoader.load()`, this fills an existing resource and skips the resource cache.
+
+### load_from_text
+`Error` **load_from_text**(text: `String`, format: `Format`)
+
+Replaces the segments with those read from `text` and resets `time_offset` to `0.0`. Cues that can't be read are skipped. Returns `ERR_PARSE_ERROR` if `text` has content but not a single cue could be read; the subtitle is then unchanged.
+
+### remove_segment
+`void` **remove_segment**(index: `int`)
+
+Removes the segment at `index`.
+
+### save_to_file
+`Error` **save_to_file**(path: `String`) const
+
+Writes the subtitle as a SubRip file to `path`, like `to_text()` with `FORMAT_SRT`.
+
+### shift_times
+`void` **shift_times**(seconds: `float`)
+
+Adds `seconds` to the start and end time of every segment. Unlike `time_offset`, this changes the segments themselves.
+
+### sort_segments
+`void` **sort_segments**()
+
+Sorts the segments by start time, then by end time. Segments with the same times keep their order.
+
+### to_text
+`String` **to_text**(format: `Format`) const
+
+Returns the subtitle as text in `format`. For SubRip, the cues are sorted by start time and numbered from 1; `time_offset` is added to the written times, because SubRip has no offset field; decorations are written back (`[Applause]`, music notes, `JOHN: ` in capitals, `<i>` for `SubtitleSegment.off_screen`); lines end with `\n`.
+
+### validate
+`SubtitleValidation` **validate**(max_characters_per_second: `float` = `20.0`) const
+
+Checks the segments for invalid times, empty texts, overlaps and text that is too long to read in time. A reading speed above `max_characters_per_second` counts as too fast; `0.0` skips this check. The Inspector shows the result.

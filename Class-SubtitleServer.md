@@ -1,0 +1,244 @@
+# SubtitleServer
+
+**Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+
+Plays [Subtitle](Class-Subtitle)s on tracks and reports which texts are visible.
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [segment_ended(track_id: `int`, segment: `SubtitleSegment`)](#segment_endedtrack_id-int-segment-subtitlesegment)<br>
+&emsp;5.2\. [segment_started(track_id: `int`, segment: `SubtitleSegment`, text: `String`)](#segment_startedtrack_id-int-segment-subtitlesegment-text-string)<br>
+&emsp;5.3\. [text_changed(track_id: `int`, text: `String`)](#text_changedtrack_id-int-text-string)<br>
+&emsp;5.4\. [track_canceled(track_id: `int`)](#track_canceledtrack_id-int)<br>
+&emsp;5.5\. [track_finished(track_id: `int`)](#track_finishedtrack_id-int)<br>
+&emsp;5.6\. [track_paused(track_id: `int`)](#track_pausedtrack_id-int)<br>
+&emsp;5.7\. [track_resumed(track_id: `int`)](#track_resumedtrack_id-int)<br>
+&emsp;5.8\. [track_seeked(track_id: `int`, time: `float`)](#track_seekedtrack_id-int-time-float)<br>
+&emsp;5.9\. [track_started(track_id: `int`, subtitle: `Subtitle`)](#track_startedtrack_id-int-subtitle-subtitle)<br>
+6\. [Constants](#constants)<br>
+7\. [Property Descriptions](#property-descriptions)<br>
+&emsp;7.1\. [captions_enabled](#captions_enabled)<br>
+&emsp;7.2\. [enabled](#enabled)<br>
+8\. [Method Descriptions](#method-descriptions)<br>
+&emsp;8.1\. [get_active_segments](#get_active_segments)<br>
+&emsp;8.2\. [get_display_text](#get_display_text)<br>
+&emsp;8.3\. [get_track_ids](#get_track_ids)<br>
+&emsp;8.4\. [get_track_subtitle](#get_track_subtitle)<br>
+&emsp;8.5\. [get_track_text](#get_track_text)<br>
+&emsp;8.6\. [get_track_time](#get_track_time)<br>
+&emsp;8.7\. [is_paused](#is_paused)<br>
+&emsp;8.8\. [is_playing](#is_playing)<br>
+&emsp;8.9\. [pause](#pause)<br>
+&emsp;8.10\. [play](#play)<br>
+&emsp;8.11\. [resume](#resume)<br>
+&emsp;8.12\. [seek](#seek)<br>
+&emsp;8.13\. [stop](#stop)<br>
+&emsp;8.14\. [stop_all](#stop_all)
+<!-- /toc -->
+
+## Description
+
+`play()` starts a track for a [Subtitle](Class-Subtitle) and returns its ID. Each frame, the server reads the time of every track and reports which [SubtitleSegment](Class-SubtitleSegment)s start and end. The time comes from a time source, a [Callable](https://docs.godotengine.org/en/stable/classes/class_callable.html) that returns seconds (for example `AudioStreamPlayer.get_playback_position()` or `VideoStreamPlayer.stream_position`), or from the track's own clock, which runs in real time and can be paused and moved.
+
+Signals are emitted on the main thread, from `play()`, `seek()`, `stop()` and once per frame, in this order: `segment_ended`, `segment_started`, `text_changed`, then `track_finished`. To show subtitles, connect `text_changed` to a [Label](https://docs.godotengine.org/en/stable/classes/class_label.html) or [RichTextLabel](https://docs.godotengine.org/en/stable/classes/class_richtextlabel.html): it carries the text of all visible segments of a track.
+
+**GDScript**
+```gdscript
+func _ready():
+    SubtitleServer.text_changed.connect(_on_text_changed)
+    SubtitleServer.track_finished.connect(_on_track_finished)
+    var track_id = SubtitleServer.play(load("res://intro.srt"), $Voice.get_playback_position)
+    $Voice.play()
+
+func _on_text_changed(_track_id, text):
+    $SubtitleLabel.text = text
+
+func _on_track_finished(_track_id):
+    $SubtitleLabel.text = ""
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    SubtitleServer.Singleton.TextChanged += (trackId, text) => GetNode<Label>("SubtitleLabel").Text = text;
+    SubtitleServer.Singleton.TrackFinished += trackId => GetNode<Label>("SubtitleLabel").Text = "";
+    var voice = GetNode<AudioStreamPlayer>("Voice");
+    SubtitleServer.Play(GD.Load<Subtitle>("res://intro.srt"), new Callable(voice, AudioStreamPlayer.MethodName.GetPlaybackPosition));
+    voice.Play();
+}
+```
+
+**Note:** A track with a time source follows it: `seek()` is not allowed, and the track finishes when the time passes `Subtitle.get_end_time()`. If the source stops early (a player that is stopped returns `0.0`), call `stop()`. If the object of the time source is freed, the track is canceled.
+
+**Note:** Segments shorter than one frame can be missed.
+
+## Tutorials
+
+- [Guide: Subtitles](Subtitles)
+
+## Properties
+
+| Type | Name | Default |
+|---|---|---|
+| `bool` | [captions_enabled](#captions_enabled) |  |
+| `bool` | [enabled](#enabled) |  |
+
+## Methods
+
+| Return | Signature |
+|---|---|
+| `SubtitleSegment[]` | [get_active_segments](#get_active_segments)(track_id: `int`) const |
+| `String` | [get_display_text](#get_display_text)(subtitle: `Subtitle`, segment: `SubtitleSegment`, bbcode: `bool` = `false`) const |
+| `PackedInt32Array` | [get_track_ids](#get_track_ids)() const |
+| `Subtitle` | [get_track_subtitle](#get_track_subtitle)(track_id: `int`) const |
+| `String` | [get_track_text](#get_track_text)(track_id: `int`) const |
+| `float` | [get_track_time](#get_track_time)(track_id: `int`) const |
+| `bool` | [is_paused](#is_paused)(track_id: `int`) const |
+| `bool` | [is_playing](#is_playing)(track_id: `int`) const |
+| `void` | [pause](#pause)(track_id: `int`) |
+| `int` | [play](#play)(subtitle: `Subtitle`, time_source: `Callable` = `Callable()`, from_time: `float` = `0.0`) |
+| `void` | [resume](#resume)(track_id: `int`) |
+| `void` | [seek](#seek)(track_id: `int`, time: `float`) |
+| `void` | [stop](#stop)(track_id: `int`) |
+| `void` | [stop_all](#stop_all)() |
+
+## Signals
+
+### segment_ended(track_id: `int`, segment: `SubtitleSegment`)
+
+Emitted when `segment` is no longer visible on track `track_id`: its time is over, the track was moved or stopped, or it is hidden by `enabled` or `captions_enabled`.
+
+### segment_started(track_id: `int`, segment: `SubtitleSegment`, text: `String`)
+
+Emitted when `segment` becomes visible on track `track_id`. `text` is its display text (see `get_display_text()`).
+
+### text_changed(track_id: `int`, text: `String`)
+
+Emitted when the visible text of track `track_id` changed. `text` holds the display texts of all visible segments, one per line, and is empty when nothing is visible. The easiest way to show subtitles.
+
+### track_canceled(track_id: `int`)
+
+Emitted when track `track_id` ended before its end: `stop()`, `stop_all()`, or the object of its time source was freed.
+
+### track_finished(track_id: `int`)
+
+Emitted when the time of track `track_id` passed the end of its subtitle and the track was removed.
+
+### track_paused(track_id: `int`)
+
+Emitted when track `track_id` was paused with `pause()`.
+
+### track_resumed(track_id: `int`)
+
+Emitted when track `track_id` continues after `resume()`.
+
+### track_seeked(track_id: `int`, time: `float`)
+
+Emitted when the time of track `track_id` jumped to `time`: `seek()` was called, or its time source went backwards.
+
+### track_started(track_id: `int`, subtitle: `Subtitle`)
+
+Emitted by `play()` for the new track `track_id`, before its first segments.
+
+## Constants
+
+| Constant | Value | Description |
+|---|---|---|
+| `INVALID_TRACK` | 0 | Returned by `play()` when no track could be started. Track IDs start at `1`. |
+
+## Property Descriptions
+
+### captions_enabled
+`bool` **captions_enabled**
+- `void set_captions_enabled(value: bool)`
+- `bool is_captions_enabled()`
+
+If `false`, closed captions (`SubtitleSegment.is_caption()`: sounds, reactions, music, lyrics) are skipped; speech is still shown. Changing it updates all tracks at once.
+
+### enabled
+`bool` **enabled**
+- `void set_enabled(value: bool)`
+- `bool is_enabled()`
+
+If `false`, no segment is shown: tracks keep running and finish, but emit no `segment_started`. Changing it updates all tracks at once. Connect it to `AccessibilitySettings.subtitles_enabled` to follow the player's setting.
+
+## Method Descriptions
+
+### get_active_segments
+`SubtitleSegment[]` **get_active_segments**(track_id: `int`) const
+
+Returns the segments of track `track_id` that are visible now, in the order of the subtitle.
+
+### get_display_text
+`String` **get_display_text**(subtitle: `Subtitle`, segment: `SubtitleSegment`, bbcode: `bool` = `false`) const
+
+Returns the text to show for `segment`: translated if `Subtitle.auto_translate` of `subtitle` is enabled, then decorated by `SubtitleSegment.kind` (`[Applause]` for sounds and reactions, `♪ … ♪` for music and lyrics, line by line). With `bbcode`, brackets in the text are escaped for [RichTextLabel](https://docs.godotengine.org/en/stable/classes/class_richtextlabel.html), and off-screen and narration segments are put in `[i]`. `subtitle` may be `null`.
+
+### get_track_ids
+`PackedInt32Array` **get_track_ids**() const
+
+Returns the IDs of all tracks, in ascending order.
+
+### get_track_subtitle
+`Subtitle` **get_track_subtitle**(track_id: `int`) const
+
+Returns the subtitle of track `track_id`.
+
+### get_track_text
+`String` **get_track_text**(track_id: `int`) const
+
+Returns the display text of all visible segments of track `track_id`, one per line: the text of the last `text_changed`.
+
+### get_track_time
+`float` **get_track_time**(track_id: `int`) const
+
+Returns the time of track `track_id` at the last update, in seconds.
+
+### is_paused
+`bool` **is_paused**(track_id: `int`) const
+
+Returns `true` if track `track_id` exists and is paused.
+
+### is_playing
+`bool` **is_playing**(track_id: `int`) const
+
+Returns `true` if track `track_id` exists (also when it is paused).
+
+### pause
+`void` **pause**(track_id: `int`)
+
+Stops updating track `track_id`: its own clock stands still, a time source is not read, the visible segments stay. Emits `track_paused`.
+
+### play
+`int` **play**(subtitle: `Subtitle`, time_source: `Callable` = `Callable()`, from_time: `float` = `0.0`)
+
+Starts a track for `subtitle` and returns its ID, or `INVALID_TRACK` if `subtitle` is `null` or `time_source` does not return a number. Emits `track_started`, then the segments visible at the start.
+
+`time_source` is called once per frame without arguments and must return the time in seconds. Without it, the track has its own clock, which starts at `from_time`.
+
+### resume
+`void` **resume**(track_id: `int`)
+
+Continues a paused track. Emits `track_resumed`.
+
+### seek
+`void` **seek**(track_id: `int`, time: `float`)
+
+Moves the own clock of track `track_id` to `time` and updates the visible segments at once. Emits `track_seeked`. Not allowed for a track with a time source: seek the source instead.
+
+### stop
+`void` **stop**(track_id: `int`)
+
+Ends track `track_id`: `segment_ended` for its visible segments, `text_changed` with an empty text if text was visible, then `track_canceled`.
+
+### stop_all
+`void` **stop_all**()
+
+Stops every track, like `stop()`.

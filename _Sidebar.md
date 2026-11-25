@@ -57,6 +57,7 @@
 **Audio**
 - [Audio Mixer](Audio-Mixer)
 - [Audio Commands](Audio-Commands)
+- [Subtitles](Subtitles)
 - [Text to Speech](Text-to-Speech)
 
 **Networking**
@@ -159,6 +160,10 @@
 - [StreamingAssetsExportPlugin](Class-StreamingAssetsExportPlugin)
 - [StreamingAssetsPackBuilder](Class-StreamingAssetsPackBuilder)
 - [StreamingAssetsServer](Class-StreamingAssetsServer)
+- [Subtitle](Class-Subtitle)
+- [SubtitleSegment](Class-SubtitleSegment)
+- [SubtitleServer](Class-SubtitleServer)
+- [SubtitleValidation](Class-SubtitleValidation)
 - [TOML](Class-TOML)
 - [TTSPersona](Class-TTSPersona)
 - [TTSPersonaListSettings](Class-TTSPersonaListSettings)
