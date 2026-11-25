@@ -144,7 +144,7 @@ In C#, an array from `GetCachedResourcesForType()` keeps its resources in the ca
 
 ## Platforms
 
-All platforms, including the single-threaded Web export. No file access is involved.
+All platforms, including the single-threaded Web export. No file access is involved, with one exception: in an exported project, a filter by kind that has to tell imported resources from own files checks whether the resource's `.import` file exists (the editor knows it without a check).
 
 ## Limitations
 
