@@ -63,6 +63,9 @@
 **2D**
 - [TileSet Coordinate Axes](TileSet-Coordinate-Axes)
 
+**Scene**
+- [Children of a Type](Children-of-a-Type)
+
 **Display**
 - [Screenshots](Screenshots)
 
@@ -131,6 +134,7 @@
 - [LanguageSettings](Class-LanguageSettings)
 - [LanguageSettingsServer](Class-LanguageSettingsServer)
 - [ListSettingsServer](Class-ListSettingsServer)
+- [Node](Class-Node)
 - [OS](Class-OS)
 - [PathInfo](Class-PathInfo)
 - [PathPrefix](Class-PathPrefix)

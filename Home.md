@@ -14,10 +14,11 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 5\. [Settings](#settings)<br>
 6\. [Audio](#audio)<br>
 7\. [2D](#2d)<br>
-8\. [Display](#display)<br>
-9\. [Networking](#networking)<br>
-10\. [Data and runtime](#data-and-runtime)<br>
-11\. [For contributors](#for-contributors)
+8\. [Scene](#scene)<br>
+9\. [Display](#display)<br>
+10\. [Networking](#networking)<br>
+11\. [Data and runtime](#data-and-runtime)<br>
+12\. [For contributors](#for-contributors)
 <!-- /toc -->
 
 ## Text serialization
@@ -104,6 +105,12 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 | Feature | Guide | Classes | Status |
 |---|---|---|---|
 | Tile coordinate axes: choose the direction of X and Y for every tile shape and layout | [TileSet Coordinate Axes](TileSet-Coordinate-Axes) | [`TileSet`](Class-TileSet), [`TileMapLayer`](Class-TileMapLayer) | done |
+
+## Scene
+
+| Feature | Guide | Classes | Status |
+|---|---|---|---|
+| Children of a type: `find_children()` in GDScript, typed `GetChildren<T>()`/`FindChildren<T>()` in C# | [Children of a Type](Children-of-a-Type) | [`Node`](Class-Node) | done |
 
 ## Display
 
