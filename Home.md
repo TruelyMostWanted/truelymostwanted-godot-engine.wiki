@@ -13,9 +13,10 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 4\. [Packs and streaming](#packs-and-streaming)<br>
 5\. [Settings](#settings)<br>
 6\. [Audio](#audio)<br>
-7\. [Networking](#networking)<br>
-8\. [Data and runtime](#data-and-runtime)<br>
-9\. [For contributors](#for-contributors)
+7\. [2D](#2d)<br>
+8\. [Networking](#networking)<br>
+9\. [Data and runtime](#data-and-runtime)<br>
+10\. [For contributors](#for-contributors)
 <!-- /toc -->
 
 ## Text serialization
@@ -96,6 +97,12 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 | Audio commands: data-driven control of the audio mixer (soundboards, ambience groups, CSV) | [Audio Commands](Audio-Commands) | [`AudioCommand`](Class-AudioCommand), [`AudioCommandList`](Class-AudioCommandList), [`AudioMixerServer`](Class-AudioMixerServer) | done |
 | Text to speech with personas; music ducking | [Text to Speech](Text-to-Speech) | [`TTSServer`](Class-TTSServer), [`TTSPersona`](Class-TTSPersona) | done (manual speech test open) |
 | Subtitles and closed captions: SubRip files, a Subtitle resource and a server with signals | [Subtitles](Subtitles) | [`Subtitle`](Class-Subtitle), [`SubtitleSegment`](Class-SubtitleSegment), [`SubtitleServer`](Class-SubtitleServer), [`SubtitleValidation`](Class-SubtitleValidation) | done |
+
+## 2D
+
+| Feature | Guide | Classes | Status |
+|---|---|---|---|
+| Tile coordinate axes: choose the direction of X and Y for every tile shape and layout | [TileSet Coordinate Axes](TileSet-Coordinate-Axes) | [`TileSet`](Class-TileSet), [`TileMapLayer`](Class-TileMapLayer) | done |
 
 ## Networking
 

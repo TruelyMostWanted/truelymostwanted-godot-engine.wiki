@@ -60,6 +60,9 @@
 - [Subtitles](Subtitles)
 - [Text to Speech](Text-to-Speech)
 
+**2D**
+- [TileSet Coordinate Axes](TileSet-Coordinate-Axes)
+
 **Networking**
 - [HTTP Requests](HTTP-Requests)
 
@@ -164,6 +167,8 @@
 - [SubtitleSegment](Class-SubtitleSegment)
 - [SubtitleServer](Class-SubtitleServer)
 - [SubtitleValidation](Class-SubtitleValidation)
+- [TileMapLayer](Class-TileMapLayer)
+- [TileSet](Class-TileSet)
 - [TOML](Class-TOML)
 - [TTSPersona](Class-TTSPersona)
 - [TTSPersonaListSettings](Class-TTSPersonaListSettings)
