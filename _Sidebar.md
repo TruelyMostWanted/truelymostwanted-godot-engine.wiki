@@ -63,6 +63,9 @@
 **2D**
 - [TileSet Coordinate Axes](TileSet-Coordinate-Axes)
 
+**Display**
+- [Screenshots](Screenshots)
+
 **Networking**
 - [HTTP Requests](HTTP-Requests)
 
@@ -155,6 +158,7 @@
 - [ResourceSaver](Class-ResourceSaver)
 - [ResourceSaveResult](Class-ResourceSaveResult)
 - [ResourceTextSerializer](Class-ResourceTextSerializer)
+- [ScreenshotServer](Class-ScreenshotServer)
 - [SeedServer](Class-SeedServer)
 - [SerializerOptions](Class-SerializerOptions)
 - [SettingsServer](Class-SettingsServer)

@@ -14,9 +14,10 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 5\. [Settings](#settings)<br>
 6\. [Audio](#audio)<br>
 7\. [2D](#2d)<br>
-8\. [Networking](#networking)<br>
-9\. [Data and runtime](#data-and-runtime)<br>
-10\. [For contributors](#for-contributors)
+8\. [Display](#display)<br>
+9\. [Networking](#networking)<br>
+10\. [Data and runtime](#data-and-runtime)<br>
+11\. [For contributors](#for-contributors)
 <!-- /toc -->
 
 ## Text serialization
@@ -103,6 +104,12 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 | Feature | Guide | Classes | Status |
 |---|---|---|---|
 | Tile coordinate axes: choose the direction of X and Y for every tile shape and layout | [TileSet Coordinate Axes](TileSet-Coordinate-Axes) | [`TileSet`](Class-TileSet), [`TileMapLayer`](Class-TileMapLayer) | done |
+
+## Display
+
+| Feature | Guide | Classes | Status |
+|---|---|---|---|
+| Screenshots of viewports and screens with a project-wide folder and file name pattern | [Screenshots](Screenshots) | [`ScreenshotServer`](Class-ScreenshotServer) | done |
 
 ## Networking
 
