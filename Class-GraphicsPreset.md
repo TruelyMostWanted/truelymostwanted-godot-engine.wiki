@@ -2,7 +2,7 @@
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
-A graphics preset: a name and the settings it sets in the four video settings domains.
+A graphics preset: a name and the settings it sets in the four graphics settings domains.
 
 <!-- toc -->
 **Contents**

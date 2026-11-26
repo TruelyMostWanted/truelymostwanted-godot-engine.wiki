@@ -17,7 +17,7 @@ Settings resource of [GraphicsPresetSettingsServer](Class-GraphicsPresetSettings
 
 ## Description
 
-The data of the settings domain `"graphics_preset"`. [GraphicsPresetSettingsServer](Class-GraphicsPresetSettingsServer) keeps three copies of it (defaults, applied and pending values, see `SettingsServer.get_settings()`) and stores it in `user://settings/graphics_preset.ini`. The values of the preset itself are stored by the video domains ([RenderQualitySettingsServer](Class-RenderQualitySettingsServer), [TextureSettingsServer](Class-TextureSettingsServer), [ShadowSettingsServer](Class-ShadowSettingsServer), [RenderEffectSettingsServer](Class-RenderEffectSettingsServer)), so a `"Custom"` state keeps its values without duplicates.
+The data of the settings domain `"graphics_preset"`. [GraphicsPresetSettingsServer](Class-GraphicsPresetSettingsServer) keeps three copies of it (defaults, applied and pending values, see `SettingsServer.get_settings()`) and stores it in `user://settings/graphics_preset.ini`. The values of the preset itself are stored by the graphics domains ([RenderQualitySettingsServer](Class-RenderQualitySettingsServer), [TextureSettingsServer](Class-TextureSettingsServer), [ShadowSettingsServer](Class-ShadowSettingsServer), [RenderEffectSettingsServer](Class-RenderEffectSettingsServer)), so a `"Custom"` state keeps its values without duplicates.
 
 Change the preset with `GraphicsPresetSettingsServer.apply_preset()`, not on the resource.
 

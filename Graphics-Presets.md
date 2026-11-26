@@ -1,6 +1,6 @@
 # Graphics Presets
 
-Low, Medium, High, Ultra, your own presets and "Custom": `GraphicsPresetSettingsServer` sets the values of the four video domains in one call and remembers which preset the player picked. It is one of the [settings servers](Settings-Servers).
+Low, Medium, High, Ultra, your own presets and "Custom": `GraphicsPresetSettingsServer` sets the values of the four graphics domains in one call and remembers which preset the player picked. It is one of the [settings servers](Settings-Servers).
 
 <!-- toc -->
 **Contents**

@@ -2,7 +2,7 @@
 
 **Inherits:** [SettingsServer](Class-SettingsServer) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
-Settings server for graphics presets (Low, Medium, High, Ultra, Custom) over the four video settings domains.
+Settings server for graphics presets (Low, Medium, High, Ultra, Custom) over the four graphics settings domains.
 
 <!-- toc -->
 **Contents**
@@ -34,7 +34,7 @@ Settings server for graphics presets (Low, Medium, High, Ultra, Custom) over the
 
 ## Description
 
-[GraphicsPresetSettingsServer](Class-GraphicsPresetSettingsServer) is the settings domain `"graphics_preset"`: one call of `apply_preset()` sets the values of a [GraphicsPreset](Class-GraphicsPreset) in [RenderQualitySettingsServer](Class-RenderQualitySettingsServer), [TextureSettingsServer](Class-TextureSettingsServer), [ShadowSettingsServer](Class-ShadowSettingsServer) and [RenderEffectSettingsServer](Class-RenderEffectSettingsServer): all values of each domain the preset has a settings resource for (`GraphicsPreset.render_quality`, ...); a `null` resource leaves its domain as it is. Changing a single value in one of these domains afterwards makes the current preset `"Custom"` (`get_current_preset()`). The domain stores only the name of the chosen preset ([GraphicsPresetSettings](Class-GraphicsPresetSettings), file `user://settings/graphics_preset.ini` by default, in the format of `ProjectSettings.settings/general/default_format` (or of its domain group `settings/<domain>/`)); the values stay in the files of the video domains. Window settings ([WindowSettingsServer](Class-WindowSettingsServer)) are not part of a preset.
+[GraphicsPresetSettingsServer](Class-GraphicsPresetSettingsServer) is the settings domain `"graphics_preset"`: one call of `apply_preset()` sets the values of a [GraphicsPreset](Class-GraphicsPreset) in [RenderQualitySettingsServer](Class-RenderQualitySettingsServer), [TextureSettingsServer](Class-TextureSettingsServer), [ShadowSettingsServer](Class-ShadowSettingsServer) and [RenderEffectSettingsServer](Class-RenderEffectSettingsServer): all values of each domain the preset has a settings resource for (`GraphicsPreset.render_quality`, ...); a `null` resource leaves its domain as it is. Changing a single value in one of these domains afterwards makes the current preset `"Custom"` (`get_current_preset()`). The domain stores only the name of the chosen preset ([GraphicsPresetSettings](Class-GraphicsPresetSettings), file `user://settings/graphics_preset.ini` by default, in the format of `ProjectSettings.settings/general/default_format` (or of its domain group `settings/<domain>/`)); the values stay in the files of the graphics domains. Window settings ([WindowSettingsServer](Class-WindowSettingsServer)) are not part of a preset.
 
 **Presets:** the four built-in presets `"Low"`, `"Medium"`, `"High"` and `"Ultra"` (`create_builtin_preset()`) and the `.tres` files of `ProjectSettings.settings/graphics_preset/presets`. A project preset with the name of a built-in preset replaces it; `ProjectSettings.settings/graphics_preset/use_builtin_presets` removes the built-in presets. At runtime, `add_preset()` and `remove_preset()` change the list.
 
@@ -42,7 +42,7 @@ Settings server for graphics presets (Low, Medium, High, Ultra, Custom) over the
 
 **Renderers:** values a domain doesn't support on the current renderer, hardware or build (`SettingsServer.is_value_supported()`) are skipped and keep their value; they don't count when presets are compared either. On the Compatibility renderer (default in the Web export), for example, the presets' screen-space anti-aliasing, TAA, SSAO, SSIL and SDFGI values are skipped.
 
-**Custom:** after a change in a video domain that is not part of `apply_preset()`, the server compares the pending values with the chosen preset. If they no longer match, the first other preset that matches becomes the current one, else `"Custom"`. A `SettingsServer.revert()` or a cancelled confirmation that restores the values gives the preset back. Domains a preset doesn't touch (`null` resource) don't matter. Numbers are compared approximately.
+**Custom:** after a change in a graphics domain that is not part of `apply_preset()`, the server compares the pending values with the chosen preset. If they no longer match, the first other preset that matches becomes the current one, else `"Custom"`. A `SettingsServer.revert()` or a cancelled confirmation that restores the values gives the preset back. Domains a preset doesn't touch (`null` resource) don't matter. Numbers are compared approximately.
 
 **GDScript**
 ```gdscript
@@ -100,7 +100,7 @@ if (!FileAccess::file_exists(presets->get_file_path())) {
 }
 PackedStringArray names = presets->get_preset_names(); // "Low", "Medium", "High", "Ultra" and the project's.
 Error err = presets->apply_preset("High");
-bool custom = presets->is_custom(); // true after a single change in a video domain.
+bool custom = presets->is_custom(); // true after a single change in a graphics domain.
 ```
 
 ## Tutorials
@@ -137,7 +137,7 @@ None.
 
 ### preset_changed(name: `String`)
 
-Emitted when `get_current_preset()` changes: after `apply_preset()`, after a change in a video domain that gives `"Custom"` or another preset, and when the stored name is loaded, reset or changed.
+Emitted when `get_current_preset()` changes: after `apply_preset()`, after a change in a graphics domain that gives `"Custom"` or another preset, and when the stored name is loaded, reset or changed.
 
 ## Method Descriptions
 
@@ -149,7 +149,7 @@ Adds `preset` after the other presets, or replaces the preset with the same `Gra
 ### apply_preset
 `Error` **apply_preset**(name: `String`)
 
-Sets all values of the domain resources of the preset `name` in the video domains (`null` resources are skipped), one step per domain (see the class description), skipping values a domain doesn't support, and stores `name` as the chosen preset. Returns `ERR_DOES_NOT_EXIST` if there is no such preset, `ERR_INVALID_PARAMETER` for `"Custom"`, or the first error of `SettingsServer.apply()`.
+Sets all values of the domain resources of the preset `name` in the graphics domains (`null` resources are skipped), one step per domain (see the class description), skipping values a domain doesn't support, and stores `name` as the chosen preset. Returns `ERR_DOES_NOT_EXIST` if there is no such preset, `ERR_INVALID_PARAMETER` for `"Custom"`, or the first error of `SettingsServer.apply()`.
 
 Values a domain doesn't have are skipped with a warning.
 
@@ -163,7 +163,7 @@ The built-in presets set: resolution scale, mesh LOD threshold, 3D MSAA, screen-
 ### detect_preset
 `String` **detect_preset**() const
 
-Returns the name of the first preset whose values match the pending values of the video domains, or `"Custom"`. Unlike `get_current_preset()`, the stored choice doesn't matter.
+Returns the name of the first preset whose values match the pending values of the graphics domains, or `"Custom"`. Unlike `get_current_preset()`, the stored choice doesn't matter.
 
 ### get_builtin_preset_names
 `PackedStringArray` **get_builtin_preset_names**() static
@@ -208,7 +208,7 @@ Returns `true` if `get_current_preset()` is `"Custom"`.
 ### matches_preset
 `bool` **matches_preset**(name: `String`) const
 
-Returns `true` if the pending values of the video domains have every supported value of the domain resources of the preset `name`.
+Returns `true` if the pending values of the graphics domains have every supported value of the domain resources of the preset `name`.
 
 ### reload_presets
 `void` **reload_presets**()
