@@ -24,17 +24,15 @@ Your game's window starts from **Project Settings > Display > Window**, as usual
 
 **Settings > General** sets the folder and format of all settings files and the 15 seconds a player has to keep a new window mode ([details](Settings-Servers#choose-where-and-in-which-format-settings-are-stored)). **Settings > Window** gives this domain its own file name or format.
 
-![Project Settings, Settings > Window](images/Window-Settings/ps-settings-video-window.png)
+![Project Settings, Settings > Window](images/Window-Settings/ps-settings-window.png)
 
 ## The settings resource
 
 A `WindowSettings` holds the window values: mode, size, screen, position, flags, V-Sync, content scale and HDR, and the size and position of further windows. The server keeps one at runtime; each property's default is the project setting above.
 
-![Inspector of a WindowSettings resource: Fullscreen at 1920 x 1080](images/Window-Settings/insp-video-window-settings.png)
+![Inspector of a WindowSettings resource: Fullscreen at 1920 x 1080](images/Window-Settings/insp-window-settings.png)
 
 ## The file
-
-Before [#243](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/243) the domain was called `video_window`. If `user://settings/window.ini` does not exist yet, the game reads `user://settings/video_window.ini` once at startup and writes it under the new name; the old file stays.
 
 After the [API example](#using-the-api) below, `user://settings/window.ini` holds only the values that differ from the defaults:
 
@@ -324,7 +322,8 @@ public:
 
 - [Settings Servers](Settings-Servers): [Apply and Cancel buttons](Settings-Servers#add-apply-and-cancel-buttons), [confirming a change](Settings-Servers#ask-the-player-to-keep-a-risky-change), [failed loads](Settings-Servers#react-when-a-file-cant-be-loaded-or-saved).
 - `save_window_state()` and `restore_window_state()` keep the size and position of further windows, such as an inventory window.
-- [Graphics Presets](Graphics-Presets): Low to Ultra for the other video domains; the window is not part of a preset.
+- [Graphics Presets](Graphics-Presets): Low to Ultra for the other graphics domains; the window is not part of a preset.
 - Class reference: [WindowSettingsServer](Class-WindowSettingsServer), [WindowSettings](Class-WindowSettings), [SettingsServer](Class-SettingsServer).
+- Renamed in [#243](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/243): the domain was called `video_window`. If `user://settings/window.ini` does not exist yet, the game reads `user://settings/video_window.ini` once at startup and writes it under the new name; the old file stays.
 
 Issues: #20, #173

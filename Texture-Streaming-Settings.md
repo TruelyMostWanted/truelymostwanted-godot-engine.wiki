@@ -24,17 +24,15 @@ Your game's defaults come from **Project Settings > Rendering > Textures > Strea
 
 **Settings > General** sets the folder and format of all settings files ([details](Settings-Servers#choose-where-and-in-which-format-settings-are-stored)). **Settings > Texture Streaming** gives this domain its own file name or format.
 
-![Project Settings, Settings > Texture Streaming](images/Texture-Streaming-Settings/ps-settings-video-texture-streaming.png)
+![Project Settings, Settings > Texture Streaming](images/Texture-Streaming-Settings/ps-settings-texture-streaming.png)
 
 ## The settings resource
 
 A `TextureStreamingSettings` holds five values: on or off, the budget switch, the budget in MiB and the best and worst mip level. The server keeps one at runtime.
 
-![Inspector of a TextureStreamingSettings resource: enabled, best mip level 1](images/Texture-Streaming-Settings/insp-video-texture-streaming-settings.png)
+![Inspector of a TextureStreamingSettings resource: enabled, best mip level 1](images/Texture-Streaming-Settings/insp-texture-streaming-settings.png)
 
 ## The file
-
-Before [#243](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/243) the domain was called `video_texture_streaming`. If `user://settings/texture_streaming.ini` does not exist yet, the game reads `user://settings/video_texture_streaming.ini` once at startup and writes it under the new name; the old file stays.
 
 After the [API example](#using-the-api) below, `user://settings/texture_streaming.ini` holds only the values that differ from the defaults:
 
@@ -294,5 +292,6 @@ public:
 - [Texture Settings](Texture-Settings): anisotropic filtering, mipmap bias and the 2D texture options.
 - [Settings Servers](Settings-Servers): [Apply and Cancel buttons](Settings-Servers#add-apply-and-cancel-buttons), [failed loads](Settings-Servers#react-when-a-file-cant-be-loaded-or-saved).
 - Class reference: [TextureStreamingSettingsServer](Class-TextureStreamingSettingsServer), [TextureStreamingSettings](Class-TextureStreamingSettings), [SettingsServer](Class-SettingsServer).
+- Renamed in [#243](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/243): the domain was called `video_texture_streaming`. If `user://settings/texture_streaming.ini` does not exist yet, the game reads `user://settings/video_texture_streaming.ini` once at startup and writes it under the new name; the old file stays.
 
 Issues: #22, #173

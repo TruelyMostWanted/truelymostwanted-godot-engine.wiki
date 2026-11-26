@@ -28,17 +28,15 @@ The quality of the effects is global and comes from **Project Settings > Renderi
 
 **Settings > General** sets the folder and format of all settings files ([details](Settings-Servers#choose-where-and-in-which-format-settings-are-stored)). **Settings > Render Effect** gives this domain its own file name or format.
 
-![Project Settings, Settings > Render Effect](images/Render-Effect-Settings/ps-settings-video-effect.png)
+![Project Settings, Settings > Render Effect](images/Render-Effect-Settings/ps-settings-render-effect.png)
 
 ## The settings resource
 
 A `RenderEffectSettings` holds the quality of each effect and, under **Environment**, the player's switches and the brightness, contrast and saturation factors. The server keeps one at runtime. An environment in the group `ignore_quality_settings`, such as a menu background, keeps its own values.
 
-![Inspector of a RenderEffectSettings resource: Allow SSAO off, brightness 1.1](images/Render-Effect-Settings/insp-video-effect-settings.png)
+![Inspector of a RenderEffectSettings resource: Allow SSAO off, brightness 1.1](images/Render-Effect-Settings/insp-render-effect-settings.png)
 
 ## The file
-
-Before [#243](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/243) the domain was called `video_effect`. If `user://settings/render_effect.ini` does not exist yet, the game reads `user://settings/video_effect.ini` once at startup and writes it under the new name; the old file stays.
 
 After the [API example](#using-the-api) below, `user://settings/render_effect.ini` holds only the values that differ from the defaults:
 
@@ -246,5 +244,6 @@ public:
 - [Graphics Presets](Graphics-Presets): Low, Medium, High and Ultra set these values together with quality, textures and shadows.
 - [Settings Servers](Settings-Servers): [Apply and Cancel buttons](Settings-Servers#add-apply-and-cancel-buttons), [failed loads](Settings-Servers#react-when-a-file-cant-be-loaded-or-saved).
 - Class reference: [RenderEffectSettingsServer](Class-RenderEffectSettingsServer), [RenderEffectSettings](Class-RenderEffectSettings), [SettingsServer](Class-SettingsServer).
+- Renamed in [#243](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/243): the domain was called `video_effect`. If `user://settings/render_effect.ini` does not exist yet, the game reads `user://settings/video_effect.ini` once at startup and writes it under the new name; the old file stays.
 
 Issues: #24, #173

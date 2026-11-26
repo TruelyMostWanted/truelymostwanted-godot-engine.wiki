@@ -24,17 +24,15 @@ Your game's defaults come from **Project Settings > Rendering > Textures**, as u
 
 **Settings > General** sets the folder and format of all settings files ([details](Settings-Servers#choose-where-and-in-which-format-settings-are-stored)). **Settings > Texture** gives this domain its own file name or format.
 
-![Project Settings, Settings > Texture](images/Texture-Settings/ps-settings-video-texture.png)
+![Project Settings, Settings > Texture](images/Texture-Settings/ps-settings-texture.png)
 
 ## The settings resource
 
 A `TextureSettings` holds the values in two groups: texture filtering for 3D and Canvas 2D. The server keeps one at runtime and pushes it to the root viewport; a `SubViewport` gets the same values when you add it to the group `texture_settings`.
 
-![Inspector of a TextureSettings resource: anisotropic filtering 16x](images/Texture-Settings/insp-video-texture-settings.png)
+![Inspector of a TextureSettings resource: anisotropic filtering 16x](images/Texture-Settings/insp-texture-settings.png)
 
 ## The file
-
-Before [#243](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/243) the domain was called `video_texture`. If `user://settings/texture.ini` does not exist yet, the game reads `user://settings/video_texture.ini` once at startup and writes it under the new name; the old file stays.
 
 After the [API example](#using-the-api) below, `user://settings/texture.ini` holds only the values that differ from the defaults:
 
@@ -267,6 +265,8 @@ public:
 - [Texture Streaming Settings](Texture-Streaming-Settings): texture streaming and its VRAM budget.
 - [Graphics Presets](Graphics-Presets): Low, Medium, High and Ultra set these values together with quality, shadows and effects.
 - [Settings Servers](Settings-Servers): [Apply and Cancel buttons](Settings-Servers#add-apply-and-cancel-buttons), [failed loads](Settings-Servers#react-when-a-file-cant-be-loaded-or-saved).
+- [Further viewports](Settings-Servers#viewport-target): `viewport_target` also sends the per-viewport values to a `SubViewport` or to every viewport in the [Viewport Registry](Viewport-Registry).
 - Class reference: [TextureSettingsServer](Class-TextureSettingsServer), [TextureSettings](Class-TextureSettings), [SettingsServer](Class-SettingsServer).
+- Renamed in [#243](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/243): the domain was called `video_texture`. If `user://settings/texture.ini` does not exist yet, the game reads `user://settings/video_texture.ini` once at startup and writes it under the new name; the old file stays.
 
 Issues: #22, #173

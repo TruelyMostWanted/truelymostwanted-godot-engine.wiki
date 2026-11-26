@@ -29,17 +29,15 @@ and **Anti Aliasing** for MSAA, FXAA or SMAA, TAA and debanding. **Mesh LOD**, *
 
 **Settings > General** sets the folder and format of all settings files ([details](Settings-Servers#choose-where-and-in-which-format-settings-are-stored)). **Settings > Render Quality** gives this domain its own file name or format.
 
-![Project Settings, Settings > Render Quality](images/Render-Quality-Settings/ps-settings-video-quality.png)
+![Project Settings, Settings > Render Quality](images/Render-Quality-Settings/ps-settings-render-quality.png)
 
 ## The settings resource
 
 A `RenderQualitySettings` holds the values, grouped as in the project settings. The server keeps one at runtime and pushes it to the root viewport; a `SubViewport` gets the same values when you add it to the group `render_quality_settings`.
 
-![Inspector of a RenderQualitySettings resource: render scale 0.77 and MSAA 3D 4x](images/Render-Quality-Settings/insp-video-quality-settings.png)
+![Inspector of a RenderQualitySettings resource: render scale 0.77 and MSAA 3D 4x](images/Render-Quality-Settings/insp-render-quality-settings.png)
 
 ## The file
-
-Before [#243](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/243) the domain was called `video_quality`. If `user://settings/render_quality.ini` does not exist yet, the game reads `user://settings/video_quality.ini` once at startup and writes it under the new name; the old file stays.
 
 After the [API example](#using-the-api) below, `user://settings/render_quality.ini` holds only the values that differ from the defaults:
 
@@ -312,5 +310,6 @@ The target is a choice of the game, not a player setting, and is not saved: set 
 - [Settings Servers](Settings-Servers): [Apply and Cancel buttons](Settings-Servers#add-apply-and-cancel-buttons), [failed loads](Settings-Servers#react-when-a-file-cant-be-loaded-or-saved).
 - [Graphics Presets](Graphics-Presets): Low, Medium, High and Ultra set these values together with textures, shadows and effects.
 - Class reference: [RenderQualitySettingsServer](Class-RenderQualitySettingsServer), [RenderQualitySettings](Class-RenderQualitySettings), [SettingsServer](Class-SettingsServer).
+- Renamed in [#243](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/243): the domain was called `video_quality`. If `user://settings/render_quality.ini` does not exist yet, the game reads `user://settings/video_quality.ini` once at startup and writes it under the new name; the old file stays.
 
 Issues: #21, #173, #251

@@ -24,17 +24,15 @@ Your game's defaults come from **Project Settings > Rendering > Lights and Shado
 
 **Settings > General** sets the folder and format of all settings files ([details](Settings-Servers#choose-where-and-in-which-format-settings-are-stored)). **Settings > Shadow** gives this domain its own file name or format.
 
-![Project Settings, Settings > Shadow](images/Shadow-Settings/ps-settings-video-shadow.png)
+![Project Settings, Settings > Shadow](images/Shadow-Settings/ps-settings-shadow.png)
 
 ## The settings resource
 
 A `ShadowSettings` holds the values of both groups. The server keeps one at runtime; the positional atlas goes to the root viewport, and a `SubViewport` gets it too when you add it to the group `shadow_settings`.
 
-![Inspector of a ShadowSettings resource: directional soft shadow quality Soft High](images/Shadow-Settings/insp-video-shadow-settings.png)
+![Inspector of a ShadowSettings resource: directional soft shadow quality Soft High](images/Shadow-Settings/insp-shadow-settings.png)
 
 ## The file
-
-Before [#243](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/243) the domain was called `video_shadow`. If `user://settings/shadow.ini` does not exist yet, the game reads `user://settings/video_shadow.ini` once at startup and writes it under the new name; the old file stays.
 
 After the [API example](#using-the-api) below, `user://settings/shadow.ini` holds only the values that differ from the defaults:
 
@@ -275,6 +273,8 @@ public:
 
 - [Graphics Presets](Graphics-Presets): Low, Medium, High and Ultra set these values together with quality, textures and effects.
 - [Settings Servers](Settings-Servers): [Apply and Cancel buttons](Settings-Servers#add-apply-and-cancel-buttons), [failed loads](Settings-Servers#react-when-a-file-cant-be-loaded-or-saved).
+- [Further viewports](Settings-Servers#viewport-target): `viewport_target` also sends the per-viewport values to a `SubViewport` or to every viewport in the [Viewport Registry](Viewport-Registry).
 - Class reference: [ShadowSettingsServer](Class-ShadowSettingsServer), [ShadowSettings](Class-ShadowSettings), [SettingsServer](Class-SettingsServer).
+- Renamed in [#243](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/243): the domain was called `video_shadow`. If `user://settings/shadow.ini` does not exist yet, the game reads `user://settings/video_shadow.ini` once at startup and writes it under the new name; the old file stays.
 
 Issues: #23, #173

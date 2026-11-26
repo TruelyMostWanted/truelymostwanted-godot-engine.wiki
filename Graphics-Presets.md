@@ -5,7 +5,7 @@ Low, Medium, High, Ultra, your own presets and "Custom": `GraphicsPresetSettings
 <!-- toc -->
 **Contents**
 
-1\. [The video domains](#the-video-domains)<br>
+1\. [The graphics domains](#the-graphics-domains)<br>
 2\. [Project settings](#project-settings)<br>
 3\. [The preset resource](#the-preset-resource)<br>
 4\. [The file](#the-file)<br>
@@ -14,7 +14,7 @@ Low, Medium, High, Ultra, your own presets and "Custom": `GraphicsPresetSettings
 7\. [Further](#further)
 <!-- /toc -->
 
-## The video domains
+## The graphics domains
 
 A preset sets values of [Render Quality](Render-Quality-Settings), [Texture](Texture-Settings), [Shadow](Shadow-Settings) and [Render Effect Settings](Render-Effect-Settings). Each domain keeps its own file and stays usable on its own; the window and texture streaming are not part of a preset.
 
@@ -22,17 +22,15 @@ A preset sets values of [Render Quality](Render-Quality-Settings), [Texture](Tex
 
 **Settings > General** sets the folder and format of all settings files ([details](Settings-Servers#choose-where-and-in-which-format-settings-are-stored)). Under **Settings > Graphics Preset**, **Presets** lists your own preset files, after the four built-in ones; turn off **Use Builtin Presets** to offer only yours. **File Name** and **Override Format** work as for every domain.
 
-![Project Settings, Settings > Graphics Preset with one preset file listed](images/Graphics-Presets/ps-settings-video-preset.png)
+![Project Settings, Settings > Graphics Preset with one preset file listed](images/Graphics-Presets/ps-settings-graphics-preset.png)
 
 ## The preset resource
 
 A `GraphicsPreset` has a name and one settings resource per domain; an empty domain stays as it is. Save it as a `.tres` in `res://` and list it in **Presets**. This "Cinematic" preset changes only quality and shadows; a preset named like a built-in one replaces it.
 
-![Inspector of a GraphicsPreset "Cinematic" with RenderQualitySettings and ShadowSettings, texture and effect empty](images/Graphics-Presets/insp-video-preset.png)
+![Inspector of a GraphicsPreset "Cinematic" with RenderQualitySettings and ShadowSettings, texture and effect empty](images/Graphics-Presets/insp-graphics-preset.png)
 
 ## The file
-
-Before [#243](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/243) the domain was called `video_preset`. If `user://settings/graphics_preset.ini` does not exist yet, the game reads `user://settings/video_preset.ini` once at startup and writes it under the new name; the old file stays.
 
 The domain stores only the name of the preset. After the player picks **High** in the [button](#a-preset-button) below, `user://settings/graphics_preset.ini` holds:
 
@@ -278,5 +276,6 @@ public:
 - The domains: [Render Quality Settings](Render-Quality-Settings), [Texture Settings](Texture-Settings), [Shadow Settings](Shadow-Settings), [Render Effect Settings](Render-Effect-Settings).
 - [Settings Servers](Settings-Servers): [Apply and Cancel buttons](Settings-Servers#add-apply-and-cancel-buttons), [failed loads](Settings-Servers#react-when-a-file-cant-be-loaded-or-saved).
 - Class reference: [GraphicsPresetSettingsServer](Class-GraphicsPresetSettingsServer), [GraphicsPreset](Class-GraphicsPreset), [GraphicsPresetSettings](Class-GraphicsPresetSettings), [SettingsServer](Class-SettingsServer).
+- Renamed in [#243](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/243): the domain was called `video_preset`. If `user://settings/graphics_preset.ini` does not exist yet, the game reads `user://settings/video_preset.ini` once at startup and writes it under the new name; the old file stays.
 
 Issue: #25
