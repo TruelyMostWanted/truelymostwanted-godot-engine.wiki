@@ -1,0 +1,222 @@
+# WindowSettings
+
+**Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+
+Settings resource for windows and display: mode, size, screen, V-Sync, content scale and HDR.
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [always_on_top](#always_on_top)<br>
+&emsp;5.2\. [borderless](#borderless)<br>
+&emsp;5.3\. [content_scale_aspect](#content_scale_aspect)<br>
+&emsp;5.4\. [content_scale_factor](#content_scale_factor)<br>
+&emsp;5.5\. [content_scale_mode](#content_scale_mode)<br>
+&emsp;5.6\. [content_scale_stretch](#content_scale_stretch)<br>
+&emsp;5.7\. [hdr_max_luminance](#hdr_max_luminance)<br>
+&emsp;5.8\. [hdr_output_requested](#hdr_output_requested)<br>
+&emsp;5.9\. [hdr_reference_luminance](#hdr_reference_luminance)<br>
+&emsp;5.10\. [screen](#screen)<br>
+&emsp;5.11\. [transparent](#transparent)<br>
+&emsp;5.12\. [unresizable](#unresizable)<br>
+&emsp;5.13\. [vsync_mode](#vsync_mode)<br>
+&emsp;5.14\. [window_centered](#window_centered)<br>
+&emsp;5.15\. [window_mode](#window_mode)<br>
+&emsp;5.16\. [window_position](#window_position)<br>
+&emsp;5.17\. [window_size](#window_size)<br>
+&emsp;5.18\. [window_states](#window_states)
+<!-- /toc -->
+
+## Description
+
+The data of the settings domain `"window"`, which [WindowSettingsServer](Class-WindowSettingsServer) stores, loads and applies: mode, size, screen, position, window flags and V-Sync mode of the main window, the content scale of the root window, HDR output and the stored states of further windows.
+
+Each property is one stored value; its default is the project setting it replaces. The enums are those of the engine (`DisplayServer.WindowMode`, `DisplayServer.VSyncMode`, `Window.ContentScaleMode`, `Window.ContentScaleAspect`, `Window.ContentScaleStretch`).
+
+A [WindowSettings](Class-WindowSettings) resource saved in `res://` and named in the project setting `settings/defaults/window` replaces the defaults, so a game can ship its own (for example fullscreen on the first start). Edit it in the Inspector like any resource.
+
+**GDScript**
+```gdscript
+var applied: WindowSettings = WindowSettingsServer.get_applied_settings()
+print("Mode: ", applied.window_mode, ", size: ", applied.window_size)
+```
+
+**C#**
+```csharp
+var applied = (WindowSettings)WindowSettingsServer.Singleton.GetAppliedSettings();
+GD.Print("Mode: ", applied.WindowMode, ", size: ", applied.WindowSize);
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/window_settings.hpp>
+#include <godot_cpp/classes/window_settings_server.hpp>
+
+Ref<WindowSettings> applied = WindowSettingsServer::get_singleton()->get_applied_settings();
+UtilityFunctions::print("Mode: ", applied->get_window_mode(), ", size: ", applied->get_window_size());
+```
+
+## Tutorials
+
+- [Guide: Window-Settings](Window-Settings)
+- [Guide: Settings-Servers](Settings-Servers)
+
+## Properties
+
+| Type | Name | Default |
+|---|---|---|
+| `bool` | [always_on_top](#always_on_top) | `false` |
+| `bool` | [borderless](#borderless) | `false` |
+| `int` (`Window.ContentScaleAspect`) | [content_scale_aspect](#content_scale_aspect) | `0` |
+| `float` | [content_scale_factor](#content_scale_factor) | `1.0` |
+| `int` (`Window.ContentScaleMode`) | [content_scale_mode](#content_scale_mode) | `0` |
+| `int` (`Window.ContentScaleStretch`) | [content_scale_stretch](#content_scale_stretch) | `0` |
+| `float` | [hdr_max_luminance](#hdr_max_luminance) | `-1.0` |
+| `bool` | [hdr_output_requested](#hdr_output_requested) | `false` |
+| `float` | [hdr_reference_luminance](#hdr_reference_luminance) | `-1.0` |
+| `int` | [screen](#screen) | `-2` |
+| `bool` | [transparent](#transparent) | `false` |
+| `bool` | [unresizable](#unresizable) | `false` |
+| `int` (`DisplayServer.VSyncMode`) | [vsync_mode](#vsync_mode) | `1` |
+| `bool` | [window_centered](#window_centered) | `true` |
+| `int` (`DisplayServer.WindowMode`) | [window_mode](#window_mode) | `0` |
+| `Vector2i` | [window_position](#window_position) | `Vector2i(0, 0)` |
+| `Vector2i` | [window_size](#window_size) | `Vector2i(1152, 648)` |
+| `Dictionary` | [window_states](#window_states) | `{}` |
+
+## Methods
+
+None besides the property accessors.
+
+## Property Descriptions
+
+### always_on_top
+`bool` **always_on_top** = `false`
+- `void set_always_on_top(value: bool)`
+- `bool is_always_on_top()`
+
+If `true`, the main window stays above other windows (`DisplayServer.WINDOW_FLAG_ALWAYS_ON_TOP`). The default is `ProjectSettings.display/window/size/always_on_top`.
+
+### borderless
+`bool` **borderless** = `false`
+- `void set_borderless(value: bool)`
+- `bool is_borderless()`
+
+If `true`, the main window has no title bar and no border (`DisplayServer.WINDOW_FLAG_BORDERLESS`). The default is `ProjectSettings.display/window/size/borderless`.
+
+### content_scale_aspect
+`int` **content_scale_aspect** = `0`
+- `void set_content_scale_aspect(value: int)`
+- `int get_content_scale_aspect()`
+
+How the root window keeps the aspect ratio of the game when it is scaled (`Window.content_scale_aspect`). The default is `ProjectSettings.display/window/stretch/aspect`. Applied when the root window exists.
+
+### content_scale_factor
+`float` **content_scale_factor** = `1.0`
+- `void set_content_scale_factor(value: float)`
+- `float get_content_scale_factor()`
+
+Scale factor of the root window (`Window.content_scale_factor`), for example a UI scale option. The default is `ProjectSettings.display/window/stretch/scale`. Values below `0.1` are clamped.
+
+### content_scale_mode
+`int` **content_scale_mode** = `0`
+- `void set_content_scale_mode(value: int)`
+- `int get_content_scale_mode()`
+
+How the root window scales the game to the window size (`Window.content_scale_mode`). The default is `ProjectSettings.display/window/stretch/mode`.
+
+### content_scale_stretch
+`int` **content_scale_stretch** = `0`
+- `void set_content_scale_stretch(value: int)`
+- `int get_content_scale_stretch()`
+
+Whether the root window scales by fractional or by integer factors (`Window.content_scale_stretch`). The default is `ProjectSettings.display/window/stretch/scale_mode`.
+
+### hdr_max_luminance
+`float` **hdr_max_luminance** = `-1.0`
+- `void set_hdr_max_luminance(value: float)`
+- `float get_hdr_max_luminance()`
+
+Maximum luminance in nits for HDR output of the main window (`DisplayServer.window_set_hdr_output_max_luminance()`). `-1.0` (the default) uses the value of the screen; negative values become `-1.0`.
+
+### hdr_output_requested
+`bool` **hdr_output_requested** = `false`
+- `void set_hdr_output_requested(value: bool)`
+- `bool is_hdr_output_requested()`
+
+If `true`, the main window requests HDR output (`Window.hdr_output_requested`). The default is `ProjectSettings.display/window/hdr/request_hdr_output`. Applied in `SettingsServer.APPLY_PHASE_SCENE`, after the project value. Whether HDR is used depends on the platform, the driver and the screen; see `SettingsServer.is_value_supported()`.
+
+### hdr_reference_luminance
+`float` **hdr_reference_luminance** = `-1.0`
+- `void set_hdr_reference_luminance(value: float)`
+- `float get_hdr_reference_luminance()`
+
+Reference (paper white) luminance in nits for HDR output of the main window (`DisplayServer.window_set_hdr_output_reference_luminance()`). `-1.0` (the default) uses the value of the screen; negative values become `-1.0`.
+
+### screen
+`int` **screen** = `-2`
+- `void set_screen(value: int)`
+- `int get_screen()`
+
+The screen of the main window, an index from `0` to `DisplayServer.get_screen_count()` minus one, or `DisplayServer.SCREEN_PRIMARY` (the default). If the screen does not exist when the window is placed (for example a monitor that was unplugged), the primary screen is used and the stored value stays. Values below `-2` are clamped. Changes go through the confirmation (see `SettingsServer.apply_with_confirmation()`).
+
+### transparent
+`bool` **transparent** = `false`
+- `void set_transparent(value: bool)`
+- `bool is_transparent()`
+
+If `true`, the main window has a transparent background (`DisplayServer.WINDOW_FLAG_TRANSPARENT`). Only applied if `ProjectSettings.display/window/per_pixel_transparency/allowed` is enabled; the default is `ProjectSettings.display/window/size/transparent`.
+
+### unresizable
+`bool` **unresizable** = `false`
+- `void set_unresizable(value: bool)`
+- `bool is_unresizable()`
+
+If `true`, the player can't resize the main window (`DisplayServer.WINDOW_FLAG_RESIZE_DISABLED`). The default is the opposite of `ProjectSettings.display/window/size/resizable`.
+
+### vsync_mode
+`int` **vsync_mode** = `1`
+- `void set_vsync_mode(value: int)`
+- `int get_vsync_mode()`
+
+The V-Sync mode of the main window (`DisplayServer.window_set_vsync_mode()`). The default is `ProjectSettings.display/window/vsync/vsync_mode`. The command line argument `--disable-vsync` overrides it for the session.
+
+### window_centered
+`bool` **window_centered** = `true`
+- `void set_window_centered(value: bool)`
+- `bool is_window_centered()`
+
+If `true` (the default), the main window is centered in the usable area of its [screen](#screen) in windowed mode, and [window_position](#window_position) is ignored.
+
+### window_mode
+`int` **window_mode** = `0`
+- `void set_window_mode(value: int)`
+- `int get_window_mode()`
+
+The mode of the main window: windowed, maximized, fullscreen or exclusive fullscreen. The default is `ProjectSettings.display/window/size/mode`. The main window is created in this mode, so there is no visible change when the game starts. Changes go through the confirmation (see `SettingsServer.apply_with_confirmation()`). The command line arguments `--fullscreen`, `--maximized` and `--windowed` override it for the session.
+
+### window_position
+`Vector2i` **window_position** = `Vector2i(0, 0)`
+- `void set_window_position(value: Vector2i)`
+- `Vector2i get_window_position()`
+
+Position of the main window in windowed mode, relative to the top-left corner of its [screen](#screen). Only used if [window_centered](#window_centered) is `false`. The window is always moved back into the usable area of the screen, so it stays visible after a change of the monitors.
+
+### window_size
+`Vector2i` **window_size** = `Vector2i(1152, 648)`
+- `void set_window_size(value: Vector2i)`
+- `Vector2i get_window_size()`
+
+Size of the main window in windowed mode, in pixels. The default is `ProjectSettings.display/window/size/viewport_width` and `ProjectSettings.display/window/size/viewport_height` (or the window size overrides). The size is kept while the window is maximized or fullscreen and used again when it is windowed. It is limited to the usable area of the screen. Changes go through the confirmation (see `SettingsServer.apply_with_confirmation()`). The command line argument `--resolution` overrides it for the session.
+
+### window_states
+`Dictionary` **window_states** = `{}`
+- `void set_window_states(value: Dictionary)`
+- `Dictionary get_window_states()`
+
+The stored states of further windows, keyed by node path (or by a key of the game). Each value is a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) with `mode` (`Window.Mode`), `size` and `position` ([Vector2i](https://docs.godotengine.org/en/stable/classes/class_vector2i.html)) and, for windows that are not embedded, `screen` (the position is then relative to that screen). Use `WindowSettingsServer.save_window_state()` and `WindowSettingsServer.restore_window_state()` instead of changing it directly.

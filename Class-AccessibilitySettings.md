@@ -143,4 +143,4 @@ If `true`, the game shows subtitles. Game-side.
 - `void set_ui_scale(value: float)`
 - `float get_ui_scale()`
 
-The scale of the whole GUI. Multiplies `Window.content_scale_factor` of the root window, together with the factor of [VideoWindowSettingsServer](Class-VideoWindowSettingsServer).
+The scale of the whole GUI. Multiplies `Window.content_scale_factor` of the root window, together with the factor of [WindowSettingsServer](Class-WindowSettingsServer).

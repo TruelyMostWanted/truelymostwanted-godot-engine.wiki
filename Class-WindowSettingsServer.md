@@ -1,0 +1,420 @@
+# WindowSettingsServer
+
+**Inherits:** [SettingsServer](Class-SettingsServer) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+
+Settings server for windows and display: mode, size, screen, V-Sync, content scale and HDR.
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [borderless_changed(enabled: `bool`)](#borderless_changedenabled-bool)<br>
+&emsp;5.2\. [content_scale_aspect_changed(aspect: `Window.ContentScaleAspect`)](#content_scale_aspect_changedaspect-windowcontentscaleaspect)<br>
+&emsp;5.3\. [content_scale_factor_changed(factor: `float`)](#content_scale_factor_changedfactor-float)<br>
+&emsp;5.4\. [content_scale_mode_changed(mode: `Window.ContentScaleMode`)](#content_scale_mode_changedmode-windowcontentscalemode)<br>
+&emsp;5.5\. [hdr_output_requested_changed(requested: `bool`)](#hdr_output_requested_changedrequested-bool)<br>
+&emsp;5.6\. [screen_changed(screen: `int`)](#screen_changedscreen-int)<br>
+&emsp;5.7\. [vsync_mode_changed(mode: `DisplayServer.VSyncMode`)](#vsync_mode_changedmode-displayservervsyncmode)<br>
+&emsp;5.8\. [window_mode_changed(mode: `DisplayServer.WindowMode`)](#window_mode_changedmode-displayserverwindowmode)<br>
+&emsp;5.9\. [window_size_changed(size: `Vector2i`)](#window_size_changedsize-vector2i)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [clear_window_state](#clear_window_state)<br>
+&emsp;6.2\. [get_command_line_options](#get_command_line_options)<br>
+&emsp;6.3\. [get_content_scale_aspect](#get_content_scale_aspect)<br>
+&emsp;6.4\. [get_content_scale_factor](#get_content_scale_factor)<br>
+&emsp;6.5\. [get_content_scale_mode](#get_content_scale_mode)<br>
+&emsp;6.6\. [get_content_scale_stretch](#get_content_scale_stretch)<br>
+&emsp;6.7\. [get_hdr_max_luminance](#get_hdr_max_luminance)<br>
+&emsp;6.8\. [get_hdr_reference_luminance](#get_hdr_reference_luminance)<br>
+&emsp;6.9\. [get_screen](#get_screen)<br>
+&emsp;6.10\. [get_vsync_mode](#get_vsync_mode)<br>
+&emsp;6.11\. [get_window_mode](#get_window_mode)<br>
+&emsp;6.12\. [get_window_position](#get_window_position)<br>
+&emsp;6.13\. [get_window_size](#get_window_size)<br>
+&emsp;6.14\. [has_window_state](#has_window_state)<br>
+&emsp;6.15\. [is_always_on_top](#is_always_on_top)<br>
+&emsp;6.16\. [is_borderless](#is_borderless)<br>
+&emsp;6.17\. [is_hdr_output_requested](#is_hdr_output_requested)<br>
+&emsp;6.18\. [is_transparent](#is_transparent)<br>
+&emsp;6.19\. [is_unresizable](#is_unresizable)<br>
+&emsp;6.20\. [is_window_centered](#is_window_centered)<br>
+&emsp;6.21\. [place_main_window](#place_main_window)<br>
+&emsp;6.22\. [restore_window_state](#restore_window_state)<br>
+&emsp;6.23\. [save_window_state](#save_window_state)<br>
+&emsp;6.24\. [set_always_on_top](#set_always_on_top)<br>
+&emsp;6.25\. [set_borderless](#set_borderless)<br>
+&emsp;6.26\. [set_content_scale_aspect](#set_content_scale_aspect)<br>
+&emsp;6.27\. [set_content_scale_factor](#set_content_scale_factor)<br>
+&emsp;6.28\. [set_content_scale_mode](#set_content_scale_mode)<br>
+&emsp;6.29\. [set_content_scale_stretch](#set_content_scale_stretch)<br>
+&emsp;6.30\. [set_hdr_max_luminance](#set_hdr_max_luminance)<br>
+&emsp;6.31\. [set_hdr_output_requested](#set_hdr_output_requested)<br>
+&emsp;6.32\. [set_hdr_reference_luminance](#set_hdr_reference_luminance)<br>
+&emsp;6.33\. [set_screen](#set_screen)<br>
+&emsp;6.34\. [set_transparent](#set_transparent)<br>
+&emsp;6.35\. [set_unresizable](#set_unresizable)<br>
+&emsp;6.36\. [set_vsync_mode](#set_vsync_mode)<br>
+&emsp;6.37\. [set_window_centered](#set_window_centered)<br>
+&emsp;6.38\. [set_window_mode](#set_window_mode)<br>
+&emsp;6.39\. [set_window_position](#set_window_position)<br>
+&emsp;6.40\. [set_window_size](#set_window_size)
+<!-- /toc -->
+
+## Description
+
+[WindowSettingsServer](Class-WindowSettingsServer) is the settings domain `"window"`: it stores the window and display options chosen by the player, loads them when the game starts and applies them to [DisplayServer](https://docs.godotengine.org/en/stable/classes/class_displayserver.html) and the root window. The settings resource is a [WindowSettings](Class-WindowSettings). The file is `user://settings/window.ini` by default.
+
+The domain is applied in `SettingsServer.APPLY_PHASE_PRE_DISPLAY`, before the display server exists: the main window is created with the stored mode, size, V-Sync mode and window flags, and it is placed on the stored screen before it is shown, so it opens without a visible jump. The content scale and the HDR values are applied as soon as the root window exists (`SettingsServer.APPLY_PHASE_SCENE`).
+
+Changes of `WindowSettings.window_mode`, `WindowSettings.window_size` and `WindowSettings.screen` go through the confirmation of [SettingsServer](Class-SettingsServer): in `SettingsServer.APPLY_MODE_IMMEDIATE` they are applied at once, and they are reverted after `settings/apply/confirmation_timeout` seconds unless the game calls `SettingsServer.confirm_changes()` (for example from a "Keep these settings?" dialog). Connect to `SettingsServer.confirmation_requested` to show the dialog.
+
+The command line wins over the stored values: `--fullscreen`, `--maximized`, `--windowed`, `--resolution`, `--screen`, `--position`, `--always-on-top` and `--disable-vsync` are set as session overrides (see `SettingsServer.set_session_override()`): applied but never saved. A game embedded in the editor keeps the placement of the editor.
+
+Further windows (an inventory window, a second screen) are stored by node path in `WindowSettings.window_states`: call `save_window_state()` when the player moved or resized one, and the window gets its mode, size, position and screen back when it enters the scene tree again. `restore_window_state()` restores a window on demand, also before it is added to the tree (pass a key then).
+
+Without free windows (Android, iOS, Web, headless) the size, position, screen and window flags are stored but not applied; see `SettingsServer.is_value_supported()`. On the headless display server all values are kept by the domain and returned by `SettingsServer.read_from_engine()`.
+
+**GDScript**
+```gdscript
+func _on_fullscreen_toggled(toggled_on):
+	if toggled_on:
+		WindowSettingsServer.set_window_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	else:
+		WindowSettingsServer.set_window_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+
+func _on_resolution_selected(size: Vector2i):
+	WindowSettingsServer.set_window_size(size)
+
+func _on_keep_pressed():
+	WindowSettingsServer.confirm_changes() # Saved now.
+```
+
+**C#**
+```csharp
+private void OnFullscreenToggled(bool toggledOn)
+{
+    WindowSettingsServer.SetWindowMode(toggledOn ? DisplayServer.WindowMode.Fullscreen : DisplayServer.WindowMode.Windowed);
+}
+
+private void OnResolutionSelected(Vector2I size)
+{
+    WindowSettingsServer.SetWindowSize(size);
+}
+
+private void OnKeepPressed()
+{
+    WindowSettingsServer.Singleton.ConfirmChanges(); // Saved now.
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/window_settings_server.hpp>
+
+WindowSettingsServer *window = WindowSettingsServer::get_singleton();
+window->set_window_mode(DisplayServer::WINDOW_MODE_FULLSCREEN);
+window->set_window_size(Vector2i(1920, 1080));
+window->confirm_changes(); // Keep the new mode and size; saved now.
+```
+
+## Tutorials
+
+- [Guide: Window-Settings](Window-Settings)
+- [Guide: Settings-Servers](Settings-Servers)
+
+## Properties
+
+None.
+
+## Methods
+
+| Return | Signature |
+|---|---|
+| `void` | [clear_window_state](#clear_window_state)(key: `String`) |
+| `Dictionary` | [get_command_line_options](#get_command_line_options)() static |
+| `Window.ContentScaleAspect` | [get_content_scale_aspect](#get_content_scale_aspect)() const |
+| `float` | [get_content_scale_factor](#get_content_scale_factor)() const |
+| `Window.ContentScaleMode` | [get_content_scale_mode](#get_content_scale_mode)() const |
+| `Window.ContentScaleStretch` | [get_content_scale_stretch](#get_content_scale_stretch)() const |
+| `float` | [get_hdr_max_luminance](#get_hdr_max_luminance)() const |
+| `float` | [get_hdr_reference_luminance](#get_hdr_reference_luminance)() const |
+| `int` | [get_screen](#get_screen)() const |
+| `DisplayServer.VSyncMode` | [get_vsync_mode](#get_vsync_mode)() const |
+| `DisplayServer.WindowMode` | [get_window_mode](#get_window_mode)() const |
+| `Vector2i` | [get_window_position](#get_window_position)() const |
+| `Vector2i` | [get_window_size](#get_window_size)() const |
+| `bool` | [has_window_state](#has_window_state)(key: `String`) const |
+| `bool` | [is_always_on_top](#is_always_on_top)() const |
+| `bool` | [is_borderless](#is_borderless)() const |
+| `bool` | [is_hdr_output_requested](#is_hdr_output_requested)() const |
+| `bool` | [is_transparent](#is_transparent)() const |
+| `bool` | [is_unresizable](#is_unresizable)() const |
+| `bool` | [is_window_centered](#is_window_centered)() const |
+| `void` | [place_main_window](#place_main_window)() |
+| `bool` | [restore_window_state](#restore_window_state)(window: `Window`, key: `String` = `""`) |
+| `void` | [save_window_state](#save_window_state)(window: `Window`, key: `String` = `""`) |
+| `void` | [set_always_on_top](#set_always_on_top)(always_on_top: `bool`) |
+| `void` | [set_borderless](#set_borderless)(borderless: `bool`) |
+| `void` | [set_content_scale_aspect](#set_content_scale_aspect)(aspect: `Window.ContentScaleAspect`) |
+| `void` | [set_content_scale_factor](#set_content_scale_factor)(factor: `float`) |
+| `void` | [set_content_scale_mode](#set_content_scale_mode)(mode: `Window.ContentScaleMode`) |
+| `void` | [set_content_scale_stretch](#set_content_scale_stretch)(stretch: `Window.ContentScaleStretch`) |
+| `void` | [set_hdr_max_luminance](#set_hdr_max_luminance)(luminance: `float`) |
+| `void` | [set_hdr_output_requested](#set_hdr_output_requested)(requested: `bool`) |
+| `void` | [set_hdr_reference_luminance](#set_hdr_reference_luminance)(luminance: `float`) |
+| `void` | [set_screen](#set_screen)(screen: `int`) |
+| `void` | [set_transparent](#set_transparent)(transparent: `bool`) |
+| `void` | [set_unresizable](#set_unresizable)(unresizable: `bool`) |
+| `void` | [set_vsync_mode](#set_vsync_mode)(mode: `DisplayServer.VSyncMode`) |
+| `void` | [set_window_centered](#set_window_centered)(centered: `bool`) |
+| `void` | [set_window_mode](#set_window_mode)(mode: `DisplayServer.WindowMode`) |
+| `void` | [set_window_position](#set_window_position)(position: `Vector2i`) |
+| `void` | [set_window_size](#set_window_size)(size: `Vector2i`) |
+
+## Signals
+
+### borderless_changed(enabled: `bool`)
+
+Emitted once when a changed `WindowSettings.borderless` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+### content_scale_aspect_changed(aspect: `Window.ContentScaleAspect`)
+
+Emitted once when a changed `WindowSettings.content_scale_aspect` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+### content_scale_factor_changed(factor: `float`)
+
+Emitted once when a changed `WindowSettings.content_scale_factor` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+Use it for UI that is not under the root window.
+
+### content_scale_mode_changed(mode: `Window.ContentScaleMode`)
+
+Emitted once when a changed `WindowSettings.content_scale_mode` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+### hdr_output_requested_changed(requested: `bool`)
+
+Emitted once when a changed `WindowSettings.hdr_output_requested` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+### screen_changed(screen: `int`)
+
+Emitted once when a changed `WindowSettings.screen` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+### vsync_mode_changed(mode: `DisplayServer.VSyncMode`)
+
+Emitted once when a changed `WindowSettings.vsync_mode` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+### window_mode_changed(mode: `DisplayServer.WindowMode`)
+
+Emitted once when a changed `WindowSettings.window_mode` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+Use it to update the options menu or the mouse mode. A mode that needs a confirmation fires when it is applied and again with the old mode if the confirmation is canceled.
+
+### window_size_changed(size: `Vector2i`)
+
+Emitted once when a changed `WindowSettings.window_size` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+
+## Method Descriptions
+
+### clear_window_state
+`void` **clear_window_state**(key: `String`)
+
+Removes the stored state of the window with this key (its node path or the key passed to `save_window_state()`).
+
+### get_command_line_options
+`Dictionary` **get_command_line_options**() static
+
+Returns the window options passed on the command line, which the engine consumes before scripts run. Possible keys: `window_mode`, `window_size`, `screen`, `window_position`, `always_on_top`, `vsync_mode` and `embedded` (the game runs embedded in the editor). Only the options that were given are present.
+
+### get_content_scale_aspect
+`Window.ContentScaleAspect` **get_content_scale_aspect**() const
+
+Returns the pending value of `WindowSettings.content_scale_aspect`. See `set_content_scale_aspect()`.
+
+### get_content_scale_factor
+`float` **get_content_scale_factor**() const
+
+Returns the pending value of `WindowSettings.content_scale_factor`. See `set_content_scale_factor()`.
+
+### get_content_scale_mode
+`Window.ContentScaleMode` **get_content_scale_mode**() const
+
+Returns the pending value of `WindowSettings.content_scale_mode`. See `set_content_scale_mode()`.
+
+### get_content_scale_stretch
+`Window.ContentScaleStretch` **get_content_scale_stretch**() const
+
+Returns the pending value of `WindowSettings.content_scale_stretch`. See `set_content_scale_stretch()`.
+
+### get_hdr_max_luminance
+`float` **get_hdr_max_luminance**() const
+
+Returns the pending value of `WindowSettings.hdr_max_luminance`. See `set_hdr_max_luminance()`.
+
+### get_hdr_reference_luminance
+`float` **get_hdr_reference_luminance**() const
+
+Returns the pending value of `WindowSettings.hdr_reference_luminance`. See `set_hdr_reference_luminance()`.
+
+### get_screen
+`int` **get_screen**() const
+
+Returns the pending value of `WindowSettings.screen`. See `set_screen()`.
+
+### get_vsync_mode
+`DisplayServer.VSyncMode` **get_vsync_mode**() const
+
+Returns the pending value of `WindowSettings.vsync_mode`. See `set_vsync_mode()`.
+
+### get_window_mode
+`DisplayServer.WindowMode` **get_window_mode**() const
+
+Returns the pending value of `WindowSettings.window_mode`. See `set_window_mode()`.
+
+### get_window_position
+`Vector2i` **get_window_position**() const
+
+Returns the pending value of `WindowSettings.window_position`. See `set_window_position()`.
+
+### get_window_size
+`Vector2i` **get_window_size**() const
+
+Returns the pending value of `WindowSettings.window_size`. See `set_window_size()`.
+
+### has_window_state
+`bool` **has_window_state**(key: `String`) const
+
+Returns `true` if a state is stored for this key (a node path or the key passed to `save_window_state()`).
+
+### is_always_on_top
+`bool` **is_always_on_top**() const
+
+Returns the pending value of `WindowSettings.always_on_top`. See `set_always_on_top()`.
+
+### is_borderless
+`bool` **is_borderless**() const
+
+Returns the pending value of `WindowSettings.borderless`. See `set_borderless()`.
+
+### is_hdr_output_requested
+`bool` **is_hdr_output_requested**() const
+
+Returns the pending value of `WindowSettings.hdr_output_requested`. See `set_hdr_output_requested()`.
+
+### is_transparent
+`bool` **is_transparent**() const
+
+Returns the pending value of `WindowSettings.transparent`. See `set_transparent()`.
+
+### is_unresizable
+`bool` **is_unresizable**() const
+
+Returns the pending value of `WindowSettings.unresizable`. See `set_unresizable()`.
+
+### is_window_centered
+`bool` **is_window_centered**() const
+
+Returns the pending value of `WindowSettings.window_centered`. See `set_window_centered()`.
+
+### place_main_window
+`void` **place_main_window**()
+
+Places the main window on `WindowSettings.screen` (or on the primary screen if it does not exist) and, in windowed mode, at `WindowSettings.window_position` or centered, always inside the usable area of the screen. Called when the game starts and when one of these values changes; call it after a change of the monitors to bring the window back. Does nothing without free windows.
+
+### restore_window_state
+`bool` **restore_window_state**(window: `Window`, key: `String` = `""`)
+
+Gives `window` the stored mode, size and position. The key is the node path of the window, or `key` if it is not empty (needed for a window that is not in the scene tree yet). A stored screen that does not exist is replaced by the primary screen, and the window is kept inside the usable area of the screen. Returns `false` if no state is stored for the key.
+
+### save_window_state
+`void` **save_window_state**(window: `Window`, key: `String` = `""`)
+
+Stores the mode, size, position and screen of `window` in `WindowSettings.window_states` under its node path, or under `key` if it is not empty. Windows with a stored state get it back when they enter the scene tree. The state is saved like any other value (autosave or `SettingsServer.save()`).
+
+### set_always_on_top
+`void` **set_always_on_top**(always_on_top: `bool`)
+
+Sets `WindowSettings.always_on_top`. If `true`, the main window stays above other windows (`DisplayServer.WINDOW_FLAG_ALWAYS_ON_TOP`). The default is `ProjectSettings.display/window/size/always_on_top`.
+
+### set_borderless
+`void` **set_borderless**(borderless: `bool`)
+
+Sets `WindowSettings.borderless`. If `true`, the main window has no title bar and no border (`DisplayServer.WINDOW_FLAG_BORDERLESS`). The default is `ProjectSettings.display/window/size/borderless`.
+
+### set_content_scale_aspect
+`void` **set_content_scale_aspect**(aspect: `Window.ContentScaleAspect`)
+
+Sets `WindowSettings.content_scale_aspect`. How the root window keeps the aspect ratio of the game when it is scaled (`Window.content_scale_aspect`). The default is `ProjectSettings.display/window/stretch/aspect`. Applied when the root window exists.
+
+### set_content_scale_factor
+`void` **set_content_scale_factor**(factor: `float`)
+
+Sets `WindowSettings.content_scale_factor`. Scale factor of the root window (`Window.content_scale_factor`). The default is `ProjectSettings.display/window/stretch/scale`. Values below `0.1` are clamped. The root window gets this factor times `AccessibilitySettings.ui_scale` of [AccessibilitySettingsServer](Class-AccessibilitySettingsServer), the player's UI scale option.
+
+### set_content_scale_mode
+`void` **set_content_scale_mode**(mode: `Window.ContentScaleMode`)
+
+Sets `WindowSettings.content_scale_mode`. How the root window scales the game to the window size (`Window.content_scale_mode`). The default is `ProjectSettings.display/window/stretch/mode`.
+
+### set_content_scale_stretch
+`void` **set_content_scale_stretch**(stretch: `Window.ContentScaleStretch`)
+
+Sets `WindowSettings.content_scale_stretch`. Whether the root window scales by fractional or by integer factors (`Window.content_scale_stretch`). The default is `ProjectSettings.display/window/stretch/scale_mode`.
+
+### set_hdr_max_luminance
+`void` **set_hdr_max_luminance**(luminance: `float`)
+
+Sets `WindowSettings.hdr_max_luminance`. Maximum luminance in nits for HDR output of the main window (`DisplayServer.window_set_hdr_output_max_luminance()`). `-1.0` (the default) uses the value of the screen; negative values become `-1.0`.
+
+### set_hdr_output_requested
+`void` **set_hdr_output_requested**(requested: `bool`)
+
+Sets `WindowSettings.hdr_output_requested`. If `true`, the main window requests HDR output (`Window.hdr_output_requested`). The default is `ProjectSettings.display/window/hdr/request_hdr_output`. Applied in `SettingsServer.APPLY_PHASE_SCENE`, after the project value. Whether HDR is used depends on the platform, the driver and the screen; see `SettingsServer.is_value_supported()`.
+
+### set_hdr_reference_luminance
+`void` **set_hdr_reference_luminance**(luminance: `float`)
+
+Sets `WindowSettings.hdr_reference_luminance`. Reference (paper white) luminance in nits for HDR output of the main window (`DisplayServer.window_set_hdr_output_reference_luminance()`). `-1.0` (the default) uses the value of the screen; negative values become `-1.0`.
+
+### set_screen
+`void` **set_screen**(screen: `int`)
+
+Sets `WindowSettings.screen`. The screen of the main window, an index from `0` to `DisplayServer.get_screen_count()` minus one, or `DisplayServer.SCREEN_PRIMARY` (the default). If the screen does not exist when the window is placed (for example a monitor that was unplugged), the primary screen is used and the stored value stays. Values below `-2` are clamped. Changes go through the confirmation (see `SettingsServer.apply_with_confirmation()`).
+
+### set_transparent
+`void` **set_transparent**(transparent: `bool`)
+
+Sets `WindowSettings.transparent`. If `true`, the main window has a transparent background (`DisplayServer.WINDOW_FLAG_TRANSPARENT`). Only applied if `ProjectSettings.display/window/per_pixel_transparency/allowed` is enabled; the default is `ProjectSettings.display/window/size/transparent`.
+
+### set_unresizable
+`void` **set_unresizable**(unresizable: `bool`)
+
+Sets `WindowSettings.unresizable`. If `true`, the player can't resize the main window (`DisplayServer.WINDOW_FLAG_RESIZE_DISABLED`). The default is the opposite of `ProjectSettings.display/window/size/resizable`.
+
+### set_vsync_mode
+`void` **set_vsync_mode**(mode: `DisplayServer.VSyncMode`)
+
+Sets `WindowSettings.vsync_mode`. The V-Sync mode of the main window (`DisplayServer.window_set_vsync_mode()`). The default is `ProjectSettings.display/window/vsync/vsync_mode`. The command line argument `--disable-vsync` overrides it for the session.
+
+### set_window_centered
+`void` **set_window_centered**(centered: `bool`)
+
+Sets `WindowSettings.window_centered`. If `true` (the default), the main window is centered in the usable area of its `WindowSettings.screen` in windowed mode, and `WindowSettings.window_position` is ignored.
+
+### set_window_mode
+`void` **set_window_mode**(mode: `DisplayServer.WindowMode`)
+
+Sets `WindowSettings.window_mode`. The mode of the main window: windowed, maximized, fullscreen or exclusive fullscreen. The default is `ProjectSettings.display/window/size/mode`. The main window is created in this mode, so there is no visible change when the game starts. Changes go through the confirmation (see `SettingsServer.apply_with_confirmation()`). The command line arguments `--fullscreen`, `--maximized` and `--windowed` override it for the session.
+
+### set_window_position
+`void` **set_window_position**(position: `Vector2i`)
+
+Sets `WindowSettings.window_position`. Position of the main window in windowed mode, relative to the top-left corner of its `WindowSettings.screen`. Only used if `WindowSettings.window_centered` is `false`. The window is always moved back into the usable area of the screen, so it stays visible after a change of the monitors.
+
+### set_window_size
+`void` **set_window_size**(size: `Vector2i`)
+
+Sets `WindowSettings.window_size`. Size of the main window in windowed mode, in pixels. The default is `ProjectSettings.display/window/size/viewport_width` and `ProjectSettings.display/window/size/viewport_height` (or the window size overrides). The size is kept while the window is maximized or fullscreen and used again when it is windowed. It is limited to the usable area of the screen. Changes go through the confirmation (see `SettingsServer.apply_with_confirmation()`). The command line argument `--resolution` overrides it for the session.
