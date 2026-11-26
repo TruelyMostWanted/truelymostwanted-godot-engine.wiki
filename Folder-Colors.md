@@ -9,7 +9,7 @@ The FileSystem dock context menu **Set Folder Color...** offers nine named color
 
 1\. [Quick start (editor)](#quick-start-editor)<br>
 2\. [Storage](#storage)<br>
-3\. [Platforms](#platforms)
+3\. [Further](#further)
 <!-- /toc -->
 
 ## Quick start (editor)
@@ -38,7 +38,7 @@ folder_colors={
 
 Renaming or moving a folder keeps its color. Editor only, no effect on exports.
 
-## Platforms
+## Further
 
 Editor feature on Windows, Linux, macOS and the editor in the Web. It has no effect on exports or games.
 

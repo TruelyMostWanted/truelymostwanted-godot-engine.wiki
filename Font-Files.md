@@ -20,6 +20,8 @@ A runtime loader reads the file into `FontFile.data` (or, for BMFont, builds the
 
 Full API: [FontFile](Class-FontFile), [ResourceLoader](Class-ResourceLoader), [ResourceSaver](Class-ResourceSaver).
 
+Look at the FileSystem dock: font files of several formats sit next to each other.
+
 ![FileSystem dock with .ttf, .woff2 and .otf files](images/Font-Files/filesystem-fonts.png)
 
 ## Use a font the player added

@@ -1,5 +1,13 @@
 # Design decisions
 
+<!-- toc -->
+**Contents**
+
+1\. [Decisions](#decisions)
+<!-- /toc -->
+
+## Decisions
+
 Concept issues end with a decision. This page lists them with the follow-up work. The full reasoning is in the last comment of each issue.
 
 | Concept | Decision | Follow-ups |

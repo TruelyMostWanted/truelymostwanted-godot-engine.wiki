@@ -5,13 +5,12 @@ Find all nodes of a type below a node: all enemies of a level, all buttons of a 
 <!-- toc -->
 **Contents**
 
-1\. [Introduction](#introduction)<br>
-2\. [References](#references)<br>
-3\. [Finding all nodes of a type](#finding-all-nodes-of-a-type)<br>
-4\. [Limitations](#limitations)
+1\. [The problem](#the-problem)<br>
+2\. [Example: all enemies of a level](#example-all-enemies-of-a-level)<br>
+3\. [Further](#further)
 <!-- /toc -->
 
-## Introduction
+## The problem
 
 `Node.find_children(pattern, type, recursive, owned)` already matches a class and everything that inherits from it, native classes and global script classes (`class_name`, C# `[GlobalClass]`). Two things trip people up:
 
@@ -25,13 +24,7 @@ This engine adds two generic C# methods to `Node` for that.
 | `GetChildren<T>(includeInternal = false)` | the direct children that are `T` |
 | `FindChildren<T>(recursive = true, owned = false, includeInternal = false)` | all descendants that are `T`, in tree order (each child before its own children) |
 
-## References
-
-- Issue: [#239](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/239)
-- Test project: [`239-feature-csharp-children-of-type`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/239-feature-csharp-children-of-type)
-- Class: [Node](Class-Node) (C# additions)
-
-## Finding all nodes of a type
+## Example: all enemies of a level
 
 **GDScript**
 ```gdscript
@@ -66,7 +59,12 @@ for (int i = 0; i < enemies.size(); i++) {
 }
 ```
 
-## Limitations
+## Further
 
 - `find_children()` in GDScript takes a class name, not an interface. GDScript has no interfaces; use a common base class or a group (`get_tree().get_nodes_in_group()`).
 - The C# methods walk the tree in C#; for very large trees and frequent calls, keep the result instead of searching every frame.
+
+- Issue: [#239](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/239)
+- Test project: [`239-feature-csharp-children-of-type`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/239-feature-csharp-children-of-type)
+- Class: [Node](Class-Node) (C# additions)
+
