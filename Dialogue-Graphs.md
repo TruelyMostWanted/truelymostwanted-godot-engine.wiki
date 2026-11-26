@@ -2,6 +2,8 @@
 
 Write dialogue as a [FlowGraph](Class-FlowGraph): [DialogueLineNode](Class-DialogueLineNode) says a line, [DialogueChoiceNode](Class-DialogueChoiceNode) offers [DialogueOption](Class-DialogueOption)s. [FlowGraphPlayback](Class-FlowGraphPlayback) and [FlowGraphPlayer](Class-FlowGraphPlayer) from [Flow Graph Playback](Flow-Graph-Playback) run them. Conditions, events, variables, save and restore, and translation are covered. The engine has no dialogue UI; your game builds one from signals.
 
+*Flow graph series:* [Flow Graphs](Flow-Graphs) > [Flow Graph Editor](Flow-Graph-Editor) > [Flow Graph Playback](Flow-Graph-Playback) > **Dialogue Graphs** > [Flow Graph Formats](Flow-Graph-Formats) > [Flow Graph Debugger](Flow-Graph-Debugger)
+
 <!-- toc -->
 **Contents**
 
@@ -12,8 +14,9 @@ Write dialogue as a [FlowGraph](Class-FlowGraph): [DialogueLineNode](Class-Dialo
 5\. [Save and restore](#save-and-restore)<br>
 6\. [Localization](#localization)<br>
 7\. [Full example](#full-example)<br>
-8\. [Platforms](#platforms)<br>
-9\. [Not included](#not-included)
+8\. [Further](#further)<br>
+&emsp;8.1\. [Platforms](#platforms)<br>
+&emsp;8.2\. [Not included](#not-included)
 <!-- /toc -->
 
 ## First dialogue in 10 steps
@@ -210,8 +213,8 @@ Ref<FlowGraph> make_shop_graph() {
 	graph.instantiate();
 	Ref<FlowVariable> gold;
 	gold.instantiate();
-	gold->set_name("gold");
-	gold->set_type(Variant::INT);
+	gold->set_variable_name("gold");
+	gold->set_variable_type(Variant::INT);
 	gold->set_default_value(5);
 	TypedArray<FlowVariable> variables;
 	variables.push_back(gold);
@@ -569,14 +572,18 @@ void Shop::_ready() {
 }
 ```
 
-## Platforms
+## Further
+
+### Platforms
 
 Dialogue nodes run on Windows, Linux, macOS, Android, iOS and Web: they are synchronous, use no threads or files, and `voice` and `subtitle` are plain resources. The POT parser is part of the editor and only runs in desktop editors.
 
-## Not included
+### Not included
 
 - No dialogue UI node. Build the box from `node_waiting`, `get_available_exits()`, `advance()` and `choose()`.
 - No `DialogueSpeaker` resource. `speaker` is a plain id; the game maps it to portraits, colors or buses.
 - No separate translation keys per node. The sentence or your own key in `text` is the key.
+
+- Previous: [Flow Graph Playback](Flow-Graph-Playback) · Next: [Flow Graph Formats](Flow-Graph-Formats)
 
 Issue: #259

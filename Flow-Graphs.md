@@ -1,22 +1,24 @@
 # Flow graphs
 
-Describe dialogues, quests, tutorials and scripted sequences as data. A `FlowGraph` is a resource that holds nodes with typed ports and the connections between them. Flow connections carry the execution, data connections carry values. This guide is the data model: building, validating and saving graphs. Running, editing, importing and dialogues are separate guides, see [More guides](#more-guides).
+Describe dialogues, quests, tutorials and scripted sequences as data. A `FlowGraph` is a resource that holds nodes with typed ports and the connections between them. Flow connections carry the execution, data connections carry values. This guide is the data model: building, validating and saving graphs. Editing, running, dialogues, text formats and debugging are separate guides; the links in the series line above lead through them in that order.
+
+*Flow graph series:* **Flow Graphs** > [Flow Graph Editor](Flow-Graph-Editor) > [Flow Graph Playback](Flow-Graph-Playback) > [Dialogue Graphs](Dialogue-Graphs) > [Flow Graph Formats](Flow-Graph-Formats) > [Flow Graph Debugger](Flow-Graph-Debugger)
 
 <!-- toc -->
 **Contents**
 
 1\. [How it works](#how-it-works)<br>
-2\. [Build a graph in code](#build-a-graph-in-code)<br>
-3\. [Ports and connections](#ports-and-connections)<br>
-4\. [Data connections and variables](#data-connections-and-variables)<br>
-5\. [Write your own node type](#write-your-own-node-type)<br>
-6\. [Validate a graph](#validate-a-graph)<br>
-7\. [Save, load and copy](#save-load-and-copy)<br>
-8\. [Inspector](#inspector)<br>
-9\. [Reference](#reference)<br>
-10\. [Platforms](#platforms)<br>
-11\. [More guides](#more-guides)<br>
-12\. [Limitations](#limitations)
+2\. [Inspector](#inspector)<br>
+3\. [Build a graph in code](#build-a-graph-in-code)<br>
+4\. [Ports and connections](#ports-and-connections)<br>
+5\. [Data connections and variables](#data-connections-and-variables)<br>
+6\. [Write your own node type](#write-your-own-node-type)<br>
+7\. [Validate a graph](#validate-a-graph)<br>
+8\. [Save, load and copy](#save-load-and-copy)<br>
+9\. [Further](#further)<br>
+&emsp;9.1\. [Reference](#reference)<br>
+&emsp;9.2\. [Platforms](#platforms)<br>
+&emsp;9.3\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## How it works
@@ -24,6 +26,10 @@ Describe dialogues, quests, tutorials and scripted sequences as data. A `FlowGra
 A [FlowGraph](Class-FlowGraph) owns [FlowNode](Class-FlowNode) resources. Every node has input and output [FlowPort](Class-FlowPort)s, named and either `flow` or `data`. `add_node()` returns the **node id**; ids belong to the graph and are never reused, so a saved id stays valid. A node belongs to one graph at a time. The first [FlowStartNode](Class-FlowStartNode) you add becomes the start of the graph.
 
 `connect_nodes()` joins an output port to an input port and refuses connections that can't work (see [Ports and connections](#ports-and-connections)). Built-in node types: [FlowStartNode](Class-FlowStartNode), [FlowEndNode](Class-FlowEndNode), [FlowBranchNode](Class-FlowBranchNode), [FlowExpressionNode](Class-FlowExpressionNode), [FlowGetVariableNode](Class-FlowGetVariableNode), [FlowSetVariableNode](Class-FlowSetVariableNode), [FlowEmitEventNode](Class-FlowEmitEventNode), [FlowSubgraphNode](Class-FlowSubgraphNode) and [FlowWaitNode](Class-FlowWaitNode). Other classes: [FlowConnection](Class-FlowConnection), [FlowFrame](Class-FlowFrame), [FlowVariable](Class-FlowVariable), [FlowBlackboard](Class-FlowBlackboard), [FlowGraphValidation](Class-FlowGraphValidation).
+
+## Inspector
+
+`variables` and `start_node_id` are shown in the Inspector. The storage of the graph (`node_ids`, `nodes`, `connections`, `frames`, `next_node_id`) is hidden: it is saved, but meant to be edited through the methods below or in the [graph editor](Flow-Graph-Editor). Nodes are resources with their own properties, for example the `seconds` of a `FlowWaitNode`.
 
 ## Build a graph in code
 
@@ -388,11 +394,9 @@ Ref<FlowGraph> copy = graph->duplicate(true);
 
 A shallow `duplicate()` shares the node objects with the original, and a node belongs to one graph only, so the copy does not take them over. Use `duplicate(true)` to copy a graph.
 
-## Inspector
+## Further
 
-`variables` and `start_node_id` are shown in the Inspector. The storage of the graph (`node_ids`, `nodes`, `connections`, `frames`, `next_node_id`) is hidden: it is saved, but meant to be edited through the methods above (and, later, through the graph editor). Nodes are resources with their own properties, for example the `seconds` of a `FlowWaitNode`.
-
-## Reference
+### Reference
 
 | Call | Does |
 |---|---|
@@ -404,23 +408,17 @@ A shallow `duplicate()` shares the node objects with the original, and a node be
 | `get_translatable_strings()` | Translatable texts of all nodes. |
 | `node_added`, `node_removed`, `connections_changed` | Signals of the graph. |
 
-## Platforms
+### Platforms
 
 All platforms: Windows, Linux, macOS, Android, iOS and Web. A graph is plain data, with no threads and no file access of its own, so it works in single-threaded Web exports and in the PCK like any resource. The module can be left out of a build with `module_flow_graph_enabled=no`.
 
-## More guides
-
-- [Flow Graph Playback](Flow-Graph-Playback): run a graph with `FlowGraphPlayback` and `FlowGraphPlayer`.
-- [Flow Graph Editor](Flow-Graph-Editor): edit graphs in the editor.
-- [Flow Graph Debugger](Flow-Graph-Debugger): highlight the active node of a running game.
-- [Flow Graph Formats](Flow-Graph-Formats): Mermaid import and export, text formats.
-- [Dialogue Graphs](Dialogue-Graphs): line and choice nodes.
-
-## Limitations
+### Limitations
 
 - Graph edits belong to one thread; indexes are built lazily and dropped on every change.
 - `connect_nodes()` allows data cycles; only `validate()` reports them.
 - `start_node_id` is not checked when it is set; `validate()` reports an id that is not a node.
 - Deleting or changing a port of a node does not remove the connections that use it; `validate()` reports them as unknown ports.
+
+- Next: [Flow Graph Editor](Flow-Graph-Editor)
 
 Issues: #255

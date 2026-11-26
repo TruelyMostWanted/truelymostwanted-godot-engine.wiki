@@ -2,6 +2,8 @@
 
 Save and load a [FlowGraph](Class-FlowGraph) as readable text: as a Mermaid flowchart (`.mmd`), which renders on GitHub and in many tools, or with the text formats of `ResourceTextSerializer` (JSON, YAML, TOML) for full data. Exported projects get binary `.res` files, so nothing is parsed at load time.
 
+*Flow graph series:* [Flow Graphs](Flow-Graphs) > [Flow Graph Editor](Flow-Graph-Editor) > [Flow Graph Playback](Flow-Graph-Playback) > [Dialogue Graphs](Dialogue-Graphs) > **Flow Graph Formats** > [Flow Graph Debugger](Flow-Graph-Debugger)
+
 <!-- toc -->
 **Contents**
 
@@ -12,9 +14,10 @@ Save and load a [FlowGraph](Class-FlowGraph) as readable text: as a Mermaid flow
 5\. [Errors](#errors)<br>
 6\. [JSON, YAML and TOML](#json-yaml-and-toml)<br>
 7\. [Editor and export](#editor-and-export)<br>
-8\. [Reference](#reference)<br>
-9\. [Platforms](#platforms)<br>
-10\. [Limitations](#limitations)
+8\. [Further](#further)<br>
+&emsp;8.1\. [Reference](#reference)<br>
+&emsp;8.2\. [Platforms](#platforms)<br>
+&emsp;8.3\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## Mermaid files
@@ -192,7 +195,9 @@ Ref<FlowGraph> copy = ResourceTextSerializer::get_singleton()->deserialize(yaml,
 - **Open as Text:** double-click on a `.mmd` file opens the graph. The context menu of the FileSystem dock has **Open as Text**, which opens the file in the script editor with Mermaid highlighting. Saving the graph from the graph editor rewrites the file, so hand formatting is lost.
 - **Export:** `FlowGraph` files in text formats (`.mmd`, JSON/YAML/TOML with type marker) are exported as binary `<file>.res` with a remap; `load("res://intro.mmd")` keeps working in the exported game. Project setting `flow_graph/export/convert_text_to_binary` (default `true`). `.tres` files follow `editor/export/convert_text_resources_to_binary`.
 
-## Reference
+## Further
+
+### Reference
 
 | Class / setting | Description |
 |---|---|
@@ -200,7 +205,7 @@ Ref<FlowGraph> copy = ResourceTextSerializer::get_singleton()->deserialize(yaml,
 | [FlowGraphMermaidOptions](Class-FlowGraphMermaidOptions) | `direction`, `include_data_comments`, `include_editor_data`, `draw_data_connections` |
 | `flow_graph/export/convert_text_to_binary` | export text graphs as binary `.res` (default `true`) |
 
-## Platforms
+### Platforms
 
 | Platform | Status |
 |---|---|
@@ -209,9 +214,11 @@ Ref<FlowGraph> copy = ResourceTextSerializer::get_singleton()->deserialize(yaml,
 | Web | Yes: exported graphs are binary `.res`; `.mmd` from `user://` (mods, downloads) still loads at runtime. No threads needed. |
 | Editor parts | Desktop editors (Open as Text, highlighting, export plugin) |
 
-## Limitations
+### Limitations
 
 - Lost on load: `classDef`, `class`, `style`, `linkStyle`, `click`, `direction` inside subgraphs, `:::class` suffixes, other `%%` comments and hand formatting.
 - Not supported (error with line): other diagram types, `&` groups, edge ids, arrow heads `x`/`o`.
 - A hand-written node with more outgoing edges than flow outputs is an error (a flow output leads to one node); use a rhombus for two ways.
 - The direction is not read back; it only affects the rendering.
+
+- Previous: [Dialogue Graphs](Dialogue-Graphs) · Next: [Flow Graph Debugger](Flow-Graph-Debugger)

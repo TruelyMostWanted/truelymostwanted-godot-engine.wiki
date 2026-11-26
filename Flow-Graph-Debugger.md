@@ -2,6 +2,8 @@
 
 While the game runs from the editor, the **FlowGraph** dock highlights the node each [FlowGraphPlayback](Class-FlowGraphPlayback) is on. Follow a dialogue or quest live, see where it waits, and find out why it took the wrong branch.
 
+*Flow graph series:* [Flow Graphs](Flow-Graphs) > [Flow Graph Editor](Flow-Graph-Editor) > [Flow Graph Playback](Flow-Graph-Playback) > [Dialogue Graphs](Dialogue-Graphs) > [Flow Graph Formats](Flow-Graph-Formats) > **Flow Graph Debugger**
+
 <!-- toc -->
 **Contents**
 
@@ -11,8 +13,9 @@ While the game runs from the editor, the **FlowGraph** dock highlights the node 
 4\. [Which graphs can be shown](#which-graphs-can-be-shown)<br>
 5\. [Cost and release exports](#cost-and-release-exports)<br>
 6\. [The message, for your own debugger tools](#the-message-for-your-own-debugger-tools)<br>
-7\. [Platforms](#platforms)<br>
-8\. [Limitations](#limitations)
+7\. [Further](#further)<br>
+&emsp;7.1\. [Platforms](#platforms)<br>
+&emsp;7.2\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## Watch a running graph
@@ -22,7 +25,6 @@ While the game runs from the editor, the **FlowGraph** dock highlights the node 
 3. As soon as a playback runs this graph, the title bar of its current node takes the editor's accent color. A waiting node stays highlighted until the game calls `advance()`, `choose()` or the wait ends.
 
 Nothing needs to be added to the game: every `FlowGraphPlayback`, also the one inside a `FlowGraphPlayer`, reports itself.
-
 
 ## Several playbacks
 
@@ -143,12 +145,16 @@ public:
 
 Return `false` from `_capture()` so the FlowGraph dock keeps working; Godot hands the message to every plugin that captures `flow_graph`.
 
-## Platforms
+## Further
+
+### Platforms
 
 Works wherever the game runs with the editor's debugger attached: Windows, Linux, macOS, Android and iOS (one-click deploy / remote debug) and Web (run in browser). Single-threaded Web builds are fine: messages are collected and sent once per frame from the main loop. Release exports on all platforms contain none of it.
 
-## Limitations
+### Limitations
 
 - Breakpoints, stepping and editing variables of the running game are not part of this feature.
 - A built-in graph is matched only while its scene is open in the editor.
 - The selector lists playbacks of the edited graph; to watch a playback of another graph, open that graph.
+
+- Previous: [Flow Graph Formats](Flow-Graph-Formats)

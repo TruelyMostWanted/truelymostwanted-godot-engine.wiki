@@ -1,6 +1,8 @@
 # Flow graph playback
 
-Run a [FlowGraph](Class-FlowGraph): [FlowGraphPlayback](Class-FlowGraphPlayback) walks the graph node by node, [FlowGraphPlayer](Class-FlowGraphPlayer) plays it in the scene tree. Dialogues, quests, tutorials and scripted sequences run, wait for input, offer choices, change variables and can be saved and restored. The data model (building and validating graphs) is the previous feature, [Flow Graphs](Flow-Graphs).
+Run a [FlowGraph](Class-FlowGraph): [FlowGraphPlayback](Class-FlowGraphPlayback) walks the graph node by node, [FlowGraphPlayer](Class-FlowGraphPlayer) plays it in the scene tree. Dialogues, quests, tutorials and scripted sequences run, wait for input, offer choices, change variables and can be saved and restored. The data model (building and validating graphs) is in [Flow Graphs](Flow-Graphs), editing in the [Flow Graph Editor](Flow-Graph-Editor).
+
+*Flow graph series:* [Flow Graphs](Flow-Graphs) > [Flow Graph Editor](Flow-Graph-Editor) > **Flow Graph Playback** > [Dialogue Graphs](Dialogue-Graphs) > [Flow Graph Formats](Flow-Graph-Formats) > [Flow Graph Debugger](Flow-Graph-Debugger)
 
 <!-- toc -->
 **Contents**
@@ -18,9 +20,10 @@ Run a [FlowGraph](Class-FlowGraph): [FlowGraphPlayback](Class-FlowGraphPlayback)
 11\. [Save and restore](#save-and-restore)<br>
 12\. [Player processing modes](#player-processing-modes)<br>
 13\. [Guards and limits](#guards-and-limits)<br>
-14\. [Reference](#reference)<br>
-15\. [Platforms](#platforms)<br>
-16\. [Limitations](#limitations)
+14\. [Further](#further)<br>
+&emsp;14.1\. [Reference](#reference)<br>
+&emsp;14.2\. [Platforms](#platforms)<br>
+&emsp;14.3\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## How it works
@@ -572,7 +575,9 @@ The player processes only while the current node waits through `_process_waiting
 
 Exceeding a limit prints an error, stops the playback (`stopped`) and returns `ERR_CYCLIC_LINK` from the call that caused it.
 
-## Reference
+## Further
+
+### Reference
 
 | Call | Does |
 |---|---|
@@ -584,15 +589,17 @@ Exceeding a limit prints an error, stops the playback (`stopped`) and returns `E
 | `get_input_value()`, `get_node_input_value()`, `get_node_memory()`, `set_node_memory()`, `emit_event()` | For node implementations. |
 | `get_state()`, `set_state()` | Savegames. |
 
-## Platforms
+### Platforms
 
 Windows, Linux, macOS, Android, iOS and Web. The playback is synchronous, with no threads and no file access except `set_state()` loading the graph through `ResourceLoader`, so it works in single-threaded Web exports. Flow stepping is iterative (no recursion per node); only data pulls recurse, up to `max_data_depth`. An idle player costs nothing per frame.
 
-## Limitations
+### Limitations
 
 - A playback and its nodes belong to one thread.
 - Waiting nodes' signal connections are not saved (see above).
 - `travel()` works inside the current graph level; it does not enter or leave subgraphs.
 - A custom node that returns an exit port that does not exist (or has no connection) ends the graph like a dead end.
+
+- Previous: [Flow Graph Editor](Flow-Graph-Editor) · Next: [Dialogue Graphs](Dialogue-Graphs)
 
 Issue: #256

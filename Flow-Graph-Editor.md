@@ -2,6 +2,8 @@
 
 Edit a [FlowGraph](Class-FlowGraph) visually in a bottom dock, the way you edit a VisualShader or an AnimationTree: add nodes, drag connections between typed ports, group nodes in frames and type node properties directly in the graph. Every change can be undone.
 
+*Flow graph series:* [Flow Graphs](Flow-Graphs) > **Flow Graph Editor** > [Flow Graph Playback](Flow-Graph-Playback) > [Dialogue Graphs](Dialogue-Graphs) > [Flow Graph Formats](Flow-Graph-Formats) > [Flow Graph Debugger](Flow-Graph-Debugger)
+
 <!-- toc -->
 **Contents**
 
@@ -14,8 +16,9 @@ Edit a [FlowGraph](Class-FlowGraph) visually in a bottom dock, the way you edit 
 7\. [Validation](#validation)<br>
 8\. [Your own node types in the editor](#your-own-node-types-in-the-editor)<br>
 9\. [Undo and redo](#undo-and-redo)<br>
-10\. [Platforms](#platforms)<br>
-11\. [Limitations](#limitations)
+10\. [Further](#further)<br>
+&emsp;10.1\. [Platforms](#platforms)<br>
+&emsp;10.2\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## Open the editor
@@ -32,7 +35,6 @@ Edit a [FlowGraph](Class-FlowGraph) visually in a bottom dock, the way you edit 
 - Right-click the graph → **Add Node...**, or press **Add Node...** in the graph toolbar.
 - The dialog lists all node types by category: the built-in nodes and every script class that extends `FlowNode` (GDScript `class_name`, C# `[GlobalClass]`), also when the script extends another node type. Type to filter, press Enter or double-click to add.
 - The first **Start** node added becomes the start of the graph.
-
 
 ## Connect ports
 
@@ -137,11 +139,15 @@ Adding, removing, moving, connecting, disconnecting, pasting, frames and inline 
 
 Node ids stay the same across undo and redo, so ids you stored elsewhere stay valid.
 
-## Platforms
+## Further
+
+### Platforms
 
 The editor is part of the editor build only (`modules/flow_graph/editor/`, `TOOLS_ENABLED`); export templates for Windows, Linux, macOS, Android, iOS and Web don't contain it. It runs wherever the Godot editor runs, including the Android editor and the Web editor.
 
-## Limitations
+### Limitations
 
 - A node can't be dragged out of a frame; delete the frame and add it again around the nodes you want.
-- The highlight of the active node while a game runs comes in a later feature (#276).
+- The highlight of the active node while a game runs is part of the [Flow Graph Debugger](Flow-Graph-Debugger).
+
+- Previous: [Flow Graphs](Flow-Graphs) · Next: [Flow Graph Playback](Flow-Graph-Playback)
