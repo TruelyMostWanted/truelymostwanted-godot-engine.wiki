@@ -34,6 +34,10 @@ Goal: a merchant says hello, the player can buy a sword (needs 10 gold), ask for
 9. **Add a Control dialogue box** that connects to `node_waiting`. It shows the line and a Continue button that calls `advance()`, or the available options as buttons that call `choose(index)`.
 10. **Test**: run the scene, call `player.play()` (or enable `autostart`). Raise `gold` with `set_variable()` and the Buy option turns on.
 
+Opened in the FlowGraph dock, `shop.tres` reads from left to right: Start, the merchant's line, the choice with one output per option, and the two End nodes; **Any news?** leads back into the choice.
+
+![FlowGraph dock with the shop dialogue: Start, Dialogue Line "Welcome, traveler!", Dialogue Choice with Buy a sword, Any news? and Bye, End nodes bought and bye](images/Dialogue-Graphs/flow-graph-dock-shop.png)
+
 The same graph in code, then the dialogue box:
 
 **GDScript**
