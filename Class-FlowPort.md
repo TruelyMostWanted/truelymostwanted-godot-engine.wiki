@@ -53,7 +53,7 @@ UtilityFunctions::print(port->get_kind() == FlowPort::PORT_KIND_DATA); // true
 
 ## Tutorials
 
-- [Guide: 255-feature-flow-graph](Flow-Graphs)
+- [Guide: Flow Graphs](Flow-Graphs)
 
 ## Properties
 
@@ -128,8 +128,8 @@ The name of the port, used in [`FlowGraph.connect_nodes()`](Class-FlowGraph#conn
 ### type
 
 `Variant.Type` **type** = `0`
-- `void set_type(value: Variant.Type)`
-- `Variant.Type get_type()`
+- `void set_port_type(value: Variant.Type)`
+- `Variant.Type get_port_type()`
 
 The `Variant.Type` of the values of a data port. `TYPE_NIL` means any type. Ignored by flow ports.
 

@@ -133,7 +133,7 @@ Ref<FlowGraph> loaded = ResourceLoader::get_singleton()->load("res://graphs/intr
 
 ## Tutorials
 
-- [Guide: 255-feature-flow-graph](Flow-Graphs)
+- [Guide: Flow Graphs](Flow-Graphs)
 
 ## Properties
 

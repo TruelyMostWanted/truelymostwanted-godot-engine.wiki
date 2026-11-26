@@ -43,7 +43,7 @@ graph.Variables = [variable];
 Ref<FlowVariable> variable;
 variable.instantiate();
 variable->set_variable_name("gold");
-variable->set_type(Variant::INT);
+variable->set_variable_type(Variant::INT);
 variable->set_default_value(50);
 TypedArray<FlowVariable> variables;
 variables.push_back(variable);
@@ -52,7 +52,7 @@ graph->set_variables(variables);
 
 ## Tutorials
 
-- [Guide: 255-feature-flow-graph](Flow-Graphs)
+- [Guide: Flow Graphs](Flow-Graphs)
 
 ## Properties
 
@@ -92,7 +92,7 @@ The name of the variable, used by [`FlowVariableNode.variable_name`](Class-FlowV
 ### type
 
 `Variant.Type` **type** = `0`
-- `void set_type(value: Variant.Type)`
-- `Variant.Type get_type()`
+- `void set_variable_type(value: Variant.Type)`
+- `Variant.Type get_variable_type()`
 
 The `Variant.Type` of the variable. `TYPE_NIL` means any type.

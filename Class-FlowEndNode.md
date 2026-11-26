@@ -43,7 +43,7 @@ graph->add_node(end_node);
 
 ## Tutorials
 
-- [Guide: 255-feature-flow-graph](Flow-Graphs)
+- [Guide: Flow Graphs](Flow-Graphs)
 
 ## Properties
 

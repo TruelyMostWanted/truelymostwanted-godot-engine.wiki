@@ -20,7 +20,7 @@ Base class of the nodes that access a variable of a [FlowGraph](Class-FlowGraph)
 
 ## Tutorials
 
-- [Guide: 255-feature-flow-graph](Flow-Graphs)
+- [Guide: Flow Graphs](Flow-Graphs)
 
 ## Properties
 

@@ -1,6 +1,6 @@
 # Flow graphs
 
-Describe dialogues, quests, tutorials and scripted sequences as data. A `FlowGraph` is a resource that holds nodes with typed ports and the connections between them. Flow connections carry the execution, data connections carry values. This feature is the data model: building, validating and saving graphs. Running a graph (the playback), an editor and importers come in later features.
+Describe dialogues, quests, tutorials and scripted sequences as data. A `FlowGraph` is a resource that holds nodes with typed ports and the connections between them. Flow connections carry the execution, data connections carry values. This guide is the data model: building, validating and saving graphs. Running, editing, importing and dialogues are separate guides, see [More guides](#more-guides).
 
 <!-- toc -->
 **Contents**
@@ -15,7 +15,7 @@ Describe dialogues, quests, tutorials and scripted sequences as data. A `FlowGra
 8\. [Inspector](#inspector)<br>
 9\. [Reference](#reference)<br>
 10\. [Platforms](#platforms)<br>
-11\. [What comes later](#what-comes-later)<br>
+11\. [More guides](#more-guides)<br>
 12\. [Limitations](#limitations)
 <!-- /toc -->
 
@@ -195,7 +195,7 @@ graph.ConnectNodes(checkId, "result", branchId, "condition");
 Ref<FlowVariable> gold;
 gold.instantiate();
 gold->set_variable_name("gold");
-gold->set_type(Variant::INT);
+gold->set_variable_type(Variant::INT);
 gold->set_default_value(50);
 TypedArray<FlowVariable> variables;
 variables.push_back(gold);
@@ -408,12 +408,13 @@ A shallow `duplicate()` shares the node objects with the original, and a node be
 
 All platforms: Windows, Linux, macOS, Android, iOS and Web. A graph is plain data, with no threads and no file access of its own, so it works in single-threaded Web exports and in the PCK like any resource. The module can be left out of a build with `module_flow_graph_enabled=no`.
 
-## What comes later
+## More guides
 
-- Playback of a graph with a blackboard and events: #256. Until then the built-in nodes only have their properties and ports.
-- Graph editor in the Godot editor: #257.
-- Mermaid import and export: #258.
-- Dialogue nodes: #259.
+- [Flow Graph Playback](Flow-Graph-Playback): run a graph with `FlowGraphPlayback` and `FlowGraphPlayer`.
+- [Flow Graph Editor](Flow-Graph-Editor): edit graphs in the editor.
+- [Flow Graph Debugger](Flow-Graph-Debugger): highlight the active node of a running game.
+- [Flow Graph Formats](Flow-Graph-Formats): Mermaid import and export, text formats.
+- [Dialogue Graphs](Dialogue-Graphs): line and choice nodes.
 
 ## Limitations
 

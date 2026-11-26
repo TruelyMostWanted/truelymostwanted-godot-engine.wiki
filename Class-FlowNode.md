@@ -17,23 +17,29 @@ Base class of all node types of a [FlowGraph](Class-FlowGraph).
 &emsp;5.3\. [editor_size](#editor_size)<br>
 &emsp;5.4\. [title_override](#title_override)<br>
 6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [_get_category](#_get_category)<br>
-&emsp;6.2\. [_get_configuration_warnings](#_get_configuration_warnings)<br>
-&emsp;6.3\. [_get_inline_properties](#_get_inline_properties)<br>
-&emsp;6.4\. [_get_input_ports](#_get_input_ports)<br>
-&emsp;6.5\. [_get_output_ports](#_get_output_ports)<br>
-&emsp;6.6\. [_get_title](#_get_title)<br>
-&emsp;6.7\. [_get_translatable_strings](#_get_translatable_strings)<br>
-&emsp;6.8\. [find_input_port](#find_input_port)<br>
-&emsp;6.9\. [find_output_port](#find_output_port)<br>
-&emsp;6.10\. [get_category](#get_category)<br>
-&emsp;6.11\. [get_configuration_warnings](#get_configuration_warnings)<br>
-&emsp;6.12\. [get_inline_properties](#get_inline_properties)<br>
-&emsp;6.13\. [get_input_ports](#get_input_ports)<br>
-&emsp;6.14\. [get_output_ports](#get_output_ports)<br>
-&emsp;6.15\. [get_title](#get_title)<br>
-&emsp;6.16\. [get_translatable_strings](#get_translatable_strings)<br>
-&emsp;6.17\. [notify_ports_changed](#notify_ports_changed)
+&emsp;6.1\. [_choose_exit](#_choose_exit)<br>
+&emsp;6.2\. [_enter](#_enter)<br>
+&emsp;6.3\. [_evaluate_output](#_evaluate_output)<br>
+&emsp;6.4\. [_exit](#_exit)<br>
+&emsp;6.5\. [_get_available_exits](#_get_available_exits)<br>
+&emsp;6.6\. [_get_category](#_get_category)<br>
+&emsp;6.7\. [_get_configuration_warnings](#_get_configuration_warnings)<br>
+&emsp;6.8\. [_get_inline_properties](#_get_inline_properties)<br>
+&emsp;6.9\. [_get_input_ports](#_get_input_ports)<br>
+&emsp;6.10\. [_get_output_ports](#_get_output_ports)<br>
+&emsp;6.11\. [_get_title](#_get_title)<br>
+&emsp;6.12\. [_get_translatable_strings](#_get_translatable_strings)<br>
+&emsp;6.13\. [_process_waiting](#_process_waiting)<br>
+&emsp;6.14\. [find_input_port](#find_input_port)<br>
+&emsp;6.15\. [find_output_port](#find_output_port)<br>
+&emsp;6.16\. [get_category](#get_category)<br>
+&emsp;6.17\. [get_configuration_warnings](#get_configuration_warnings)<br>
+&emsp;6.18\. [get_inline_properties](#get_inline_properties)<br>
+&emsp;6.19\. [get_input_ports](#get_input_ports)<br>
+&emsp;6.20\. [get_output_ports](#get_output_ports)<br>
+&emsp;6.21\. [get_title](#get_title)<br>
+&emsp;6.22\. [get_translatable_strings](#get_translatable_strings)<br>
+&emsp;6.23\. [notify_ports_changed](#notify_ports_changed)
 <!-- /toc -->
 
 ## Description
@@ -46,7 +52,7 @@ A [FlowNode](Class-FlowNode) is one step of a [FlowGraph](Class-FlowGraph). It d
 
 **Ownership.** A node belongs to at most one graph. [`FlowGraph.add_node()`](Class-FlowGraph#add_node) refuses a node that is still in another graph (or already in the same one); remove it with [`FlowGraph.remove_node()`](Class-FlowGraph#remove_node) first, or add a `duplicate()` of it.
 
-**Runtime.** This class only holds data. Its runtime behavior comes with the playback, which is a later feature. The playback's virtual methods will be added to [FlowNode](Class-FlowNode) with that feature.
+**Runtime.** A [FlowGraphPlayback](Class-FlowGraphPlayback) plays the graph by calling the runtime virtual methods of the nodes: `_enter()`, `_choose_exit()`, `_exit()`, `_get_available_exits()`, `_evaluate_output()` and `_process_waiting()`. They are all `const` and take the playback. A node resource is shared data, so keep per-run values in the playback ([`FlowGraphPlayback.set_node_memory()`](Class-FlowGraphPlayback#set_node_memory)), not in properties. A script override takes precedence over the behavior of a built-in node type. See [Guide: Flow Graph Playback](Flow-Graph-Playback).
 
 **GDScript**
 ```gdscript
@@ -123,7 +129,8 @@ public:
 
 ## Tutorials
 
-- [Guide: 255-feature-flow-graph](Flow-Graphs)
+- [Guide: Flow Graphs](Flow-Graphs)
+- [Guide: Flow Graph Playback](Flow-Graph-Playback)
 
 ## Properties
 
@@ -138,6 +145,11 @@ public:
 
 | Return | Signature |
 |---|---|
+| `StringName` | [_choose_exit](#_choose_exit)(playback: `FlowGraphPlayback`) virtual const |
+| `FlowGraphPlayback.EnterResult` | [_enter](#_enter)(playback: `FlowGraphPlayback`) virtual const |
+| `Variant` | [_evaluate_output](#_evaluate_output)(playback: `FlowGraphPlayback`, port: `StringName`) virtual const |
+| `void` | [_exit](#_exit)(playback: `FlowGraphPlayback`) virtual const |
+| `FlowExit[]` | [_get_available_exits](#_get_available_exits)(playback: `FlowGraphPlayback`) virtual const |
 | `String` | [_get_category](#_get_category)() virtual const |
 | `PackedStringArray` | [_get_configuration_warnings](#_get_configuration_warnings)() virtual const |
 | `PackedStringArray` | [_get_inline_properties](#_get_inline_properties)() virtual const |
@@ -145,6 +157,7 @@ public:
 | `FlowPort[]` | [_get_output_ports](#_get_output_ports)() virtual const |
 | `String` | [_get_title](#_get_title)() virtual const |
 | `PackedStringArray[]` | [_get_translatable_strings](#_get_translatable_strings)() virtual const |
+| `bool` | [_process_waiting](#_process_waiting)(playback: `FlowGraphPlayback`, delta: `float`) virtual const |
 | `FlowPort` | [find_input_port](#find_input_port)(name: `StringName`) const |
 | `FlowPort` | [find_output_port](#find_output_port)(name: `StringName`) const |
 | `String` | [get_category](#get_category)() const |
@@ -192,6 +205,36 @@ If not empty, this text is the title of the node instead of the one from `_get_t
 
 ## Method Descriptions
 
+### _choose_exit
+
+`StringName` **_choose_exit**(playback: `FlowGraphPlayback`) virtual const
+
+Override to return the name of the flow output to leave through. The playback calls it after `_enter()` returned `ENTER_RESULT_CONTINUE`, and on [`FlowGraphPlayback.advance()`](Class-FlowGraphPlayback#advance) for a waiting node. Read data inputs with [`FlowGraphPlayback.get_input_value()`](Class-FlowGraphPlayback#get_input_value). If not overridden, the built-in behavior is used: [FlowBranchNode](Class-FlowBranchNode) returns `true` or `false` from `condition`; every other node returns its first flow output. An empty name, an unknown output or an output without a connection ends the graph.
+
+### _enter
+
+`FlowGraphPlayback.EnterResult` **_enter**(playback: `FlowGraphPlayback`) virtual const
+
+Override to do the work of the node when the playback enters it. Return `ENTER_RESULT_CONTINUE` to go on through `_choose_exit()`, `ENTER_RESULT_WAIT` to hold the playback at this node (see [`FlowGraphPlayback.is_waiting()`](Class-FlowGraphPlayback#is_waiting)), or `ENTER_RESULT_END` to end the graph (or return from a subgraph). To wait for a signal, connect it to [`FlowGraphPlayback.advance`](Class-FlowGraphPlayback#advance) with `CONNECT_ONE_SHOT` here and return `ENTER_RESULT_WAIT`. If not overridden, the built-in behavior is used: [FlowSetVariableNode](Class-FlowSetVariableNode) writes its variable, [FlowEmitEventNode](Class-FlowEmitEventNode) emits its event, [FlowWaitNode](Class-FlowWaitNode) waits, [FlowEndNode](Class-FlowEndNode) ends; any other node continues.
+
+### _evaluate_output
+
+`Variant` **_evaluate_output**(playback: `FlowGraphPlayback`, port: `StringName`) virtual const
+
+Override to return the value of the data output `port`. It is called each time another node reads the output, so the value is computed on demand and not cached. Read the inputs of this node with [`FlowGraphPlayback.get_input_value()`](Class-FlowGraphPlayback#get_input_value). If not overridden, the built-in behavior is used ([FlowExpressionNode](Class-FlowExpressionNode) evaluates its expression, [FlowGetVariableNode](Class-FlowGetVariableNode) returns its variable), otherwise the default value of the port.
+
+### _exit
+
+`void` **_exit**(playback: `FlowGraphPlayback`) virtual const
+
+Override to clean up when the playback leaves the node: after `_choose_exit()`, `advance()`, `choose()` or `travel()`, and before [`node_exited`](Class-FlowGraphPlayback#node_exited) is emitted. For example, disconnect a signal that `_enter()` connected.
+
+### _get_available_exits
+
+`FlowExit[]` **_get_available_exits**(playback: `FlowGraphPlayback`) virtual const
+
+Override to return the exits of the node as [FlowExit](Class-FlowExit)s, with labels and enabled flags, for a choice menu ([`FlowGraphPlayback.get_available_exits()`](Class-FlowGraphPlayback#get_available_exits)). The `port` of each exit must be a flow output of the node. If not overridden, there is one enabled exit per flow output, labelled with the port label or name.
+
 ### _get_category
 
 `String` **_get_category**() virtual const
@@ -237,6 +280,12 @@ Override to return the title of the node. `title_override` takes precedence. If 
 `PackedStringArray[]` **_get_translatable_strings**() virtual const
 
 Override to return the texts of the node that should be translated, for example a dialogue line. Each entry is one string, described as a `PackedStringArray` in the order of the translation extractor: message id, context, plural id, comment (trailing items may be left out). [`FlowGraph.get_translatable_strings()`](Class-FlowGraph#get_translatable_strings) collects the entries of all nodes of a graph. Return an empty array if the node has no texts.
+
+### _process_waiting
+
+`bool` **_process_waiting**(playback: `FlowGraphPlayback`, delta: `float`) virtual const
+
+Override to wait for time or a condition. While the node waits, [`FlowGraphPlayback.process()`](Class-FlowGraphPlayback#process) calls this with the frame time; return `true` when the wait is over, and the playback continues through `_choose_exit()`. Keep the progress in [`FlowGraphPlayback.set_node_memory()`](Class-FlowGraphPlayback#set_node_memory) so it is saved with the state. Overriding this makes a [FlowGraphPlayer](Class-FlowGraphPlayer) process while the node waits; a node that waits for a signal does not override it and costs no processing. [FlowWaitNode](Class-FlowWaitNode) works this way.
 
 ### find_input_port
 

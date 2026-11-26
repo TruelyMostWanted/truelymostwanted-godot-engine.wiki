@@ -40,4 +40,4 @@ int get_id = graph->add_node(get_gold);
 
 ## Tutorials
 
-- [Guide: 255-feature-flow-graph](Flow-Graphs)
+- [Guide: Flow Graphs](Flow-Graphs)

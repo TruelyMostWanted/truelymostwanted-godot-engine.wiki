@@ -59,7 +59,7 @@ graph->connect_nodes(expression_id, "result", branch_id, "condition");
 
 ## Tutorials
 
-- [Guide: 255-feature-flow-graph](Flow-Graphs)
+- [Guide: Flow Graphs](Flow-Graphs)
 
 ## Properties
 

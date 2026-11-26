@@ -48,4 +48,4 @@ graph->connect_nodes(branch_id, "false", locked_id, "in");
 
 ## Tutorials
 
-- [Guide: 255-feature-flow-graph](Flow-Graphs)
+- [Guide: Flow Graphs](Flow-Graphs)

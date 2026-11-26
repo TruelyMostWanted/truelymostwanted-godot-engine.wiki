@@ -43,4 +43,4 @@ graph->connect_nodes(expression_id, "result", set_id, "value");
 
 ## Tutorials
 
-- [Guide: 255-feature-flow-graph](Flow-Graphs)
+- [Guide: Flow Graphs](Flow-Graphs)
