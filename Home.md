@@ -7,22 +7,32 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 <!-- toc -->
 **Contents**
 
-1\. [Text serialization](#text-serialization)<br>
-2\. [Resource loading and saving](#resource-loading-and-saving)<br>
-3\. [ResourceLoader/Saver support](#resourceloadersaver-support)<br>
-4\. [File I/O](#file-io)<br>
-5\. [Databases](#databases)<br>
-6\. [Packs and streaming](#packs-and-streaming)<br>
-7\. [Settings](#settings)<br>
-8\. [Audio](#audio)<br>
-9\. [2D](#2d)<br>
-10\. [Scene](#scene)<br>
-11\. [Display](#display)<br>
-12\. [Networking](#networking)<br>
-13\. [Random](#random)<br>
-14\. [Performance](#performance)<br>
-15\. [For contributors](#for-contributors)
+1\. [Getting the engine](#getting-the-engine)<br>
+2\. [Text serialization](#text-serialization)<br>
+3\. [Resource loading and saving](#resource-loading-and-saving)<br>
+4\. [ResourceLoader/Saver support](#resourceloadersaver-support)<br>
+5\. [File I/O](#file-io)<br>
+6\. [Databases](#databases)<br>
+7\. [Packs and streaming](#packs-and-streaming)<br>
+8\. [Settings](#settings)<br>
+9\. [Audio](#audio)<br>
+10\. [2D](#2d)<br>
+11\. [Scene](#scene)<br>
+12\. [Display](#display)<br>
+13\. [Networking](#networking)<br>
+14\. [Random](#random)<br>
+15\. [Performance](#performance)<br>
+16\. [Editor](#editor)<br>
+17\. [For contributors](#for-contributors)
 <!-- /toc -->
+
+## Getting the engine
+
+| Topic | Guide | Status |
+|---|---|---|
+| Build the editor and export templates yourself (Windows, Linux, macOS; standard and .NET; Web and Android templates) | [Building](Building), also as [`BUILDING.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/BUILDING.md) in the repository | done |
+| Download a release; release names and the Truely version number | [Releases](Releases) | done |
+| Terms used in this engine and its docs | [`GLOSSARY.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/GLOSSARY.md) | done |
 
 ## Text serialization
 
@@ -116,6 +126,7 @@ File formats that `ResourceLoader.load()` and `ResourceSaver.save()` handle at r
 | Audio commands: data-driven control of the audio mixer (soundboards, ambience groups, CSV) | [Audio Commands](Audio-Commands) | [`AudioCommand`](Class-AudioCommand), [`AudioCommandList`](Class-AudioCommandList), [`AudioMixerServer`](Class-AudioMixerServer) | done |
 | Text to speech with personas; music ducking | [Text to Speech](Text-to-Speech) | [`TTSServer`](Class-TTSServer), [`TTSPersona`](Class-TTSPersona) | done (manual speech test open) |
 | Subtitles and closed captions: SubRip, WebVTT, TTML, ASS and SBV files, a Subtitle resource and a server with signals | [Subtitles](Subtitles) | [`Subtitle`](Class-Subtitle), [`SubtitleSegment`](Class-SubtitleSegment), [`SubtitleServer`](Class-SubtitleServer), [`SubtitleValidation`](Class-SubtitleValidation) | done |
+| Subtitle player: a node that follows an audio, video or animation player and emits the current subtitle segment | [Subtitle Player](Subtitle-Player) | [`SubtitlePlayer`](Class-SubtitlePlayer), [`SubtitlePlayback`](Class-SubtitlePlayback) | done |
 
 ## 2D
 
@@ -153,6 +164,12 @@ File formats that `ResourceLoader.load()` and `ResourceSaver.save()` handle at r
 | Feature | Guide | Classes | Status |
 |---|---|---|---|
 | Per-frame performance metrics to a ring buffer and CSV; summary statistics, hitches and performance budgets | [Performance Recorder](Performance-Recorder) | [`PerformanceRecorder`](Class-PerformanceRecorder), [`PerformanceRecordingProfile`](Class-PerformanceRecordingProfile), [`PerformanceSummary`](Class-PerformanceSummary), [`PerformanceBudget`](Class-PerformanceBudget) | done |
+
+## Editor
+
+| Feature | Guide | Status |
+|---|---|---|
+| Custom folder colors in the FileSystem dock | [Folder Colors](Folder-Colors) | done |
 
 ## For contributors
 

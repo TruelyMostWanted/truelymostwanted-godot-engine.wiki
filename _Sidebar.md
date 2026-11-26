@@ -1,5 +1,11 @@
 **[Home](Home)**
 
+**Getting the engine**
+- [Building](Building)
+- [Releases](Releases)
+- [BUILDING.md](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/BUILDING.md)
+- [GLOSSARY.md](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/GLOSSARY.md)
+
 **Text serialization**
 - [Text Serialization](Text-Serialization)
 - [JSON](JSON)
@@ -64,6 +70,7 @@
 - [Audio Mixer](Audio-Mixer)
 - [Audio Commands](Audio-Commands)
 - [Subtitles](Subtitles)
+- [Subtitle Player](Subtitle-Player)
 - [Text to Speech](Text-to-Speech)
 
 **2D**
@@ -84,6 +91,9 @@
 
 **Performance**
 - [Performance Recorder](Performance-Recorder)
+
+**Editor**
+- [Folder Colors](Folder-Colors)
 
 **Class reference**
 - [AccessibilityColorScheme](Class-AccessibilityColorScheme)
@@ -110,6 +120,7 @@
 - [Camera3DSettingsServer](Class-Camera3DSettingsServer)
 - [CSV](Class-CSV)
 - [DirAccess](Class-DirAccess)
+- [Engine](Class-Engine)
 - [EngineSettings](Class-EngineSettings)
 - [EngineSettingsServer](Class-EngineSettingsServer)
 - [FilesManifest](Class-FilesManifest)
@@ -190,6 +201,8 @@
 - [StreamingAssetsPackBuilder](Class-StreamingAssetsPackBuilder)
 - [StreamingAssetsServer](Class-StreamingAssetsServer)
 - [Subtitle](Class-Subtitle)
+- [SubtitlePlayback](Class-SubtitlePlayback)
+- [SubtitlePlayer](Class-SubtitlePlayer)
 - [SubtitleSegment](Class-SubtitleSegment)
 - [SubtitleServer](Class-SubtitleServer)
 - [SubtitleValidation](Class-SubtitleValidation)

@@ -10,9 +10,10 @@ CSV is the format for tables: item lists, level data and balance values that a d
 3\. [Read rows from a spreadsheet](#read-rows-from-a-spreadsheet)<br>
 4\. [Write rows](#write-rows)<br>
 5\. [Use a semicolon as delimiter](#use-a-semicolon-as-delimiter)<br>
-6\. [Reference](#reference)<br>
-7\. [Platforms](#platforms)<br>
-8\. [Limitations](#limitations)
+6\. [Data CSVs in the project](#data-csvs-in-the-project)<br>
+7\. [Reference](#reference)<br>
+8\. [Platforms](#platforms)<br>
+9\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## How it works
@@ -169,6 +170,15 @@ Sword;1;0.5;Epic;0.5, -2.0;007
 Potion;3;0.5;Common;0.0, 0.0;
 ```
 
+## Data CSVs in the project
+
+The editor imports every `.csv` in `res://` as a translation by default ("CSV Translation" in the Import dock). The importer checks the header row: a column is a locale when it starts with a known language code (`en`, `de`, `pt_BR`, ...).
+
+- **No column is a locale** (`name,health,speed`): nothing is imported. One warning names the file and its columns. Before #281 every column became a bogus translation such as `units.health.translation`.
+- **Some columns are not locales** in a translation table: an invalid header cell (for example an empty one) is reported in one error per file, a column with an unknown language code (`comment`) in one warning per file. Unknown codes are still imported, so custom locales keep working. Prefix a column with `_` (`_comment`) to ignore it.
+
+For data files, select the CSV in the FileSystem dock, choose **Keep File (exported as is)** as import mode in the Import dock and click **Reimport**. The file then ships unchanged in the PCK, and `CSV.parse_string(FileAccess.get_file_as_string(path))` reads it at runtime.
+
 ## Reference
 
 | Call | Does |
@@ -190,4 +200,4 @@ All platforms. On the Web, files can be written only to `user://` (IndexedDB); `
 - Only one typed array of flat records; nested resources and dictionaries inside a record don't fit.
 - No type marker (always load with a type hint) and no comments.
 
-Issues: #5, #73
+Issues: #5, #73, #281
