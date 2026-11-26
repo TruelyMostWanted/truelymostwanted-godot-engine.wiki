@@ -16,7 +16,8 @@ Texts in a game contain values that change: the player's name, the gold in the i
 &emsp;7.2\. [RichTextLabel](#richtextlabel)<br>
 &emsp;7.3\. [Performance](#performance)<br>
 &emsp;7.4\. [Platforms](#platforms)<br>
-&emsp;7.5\. [Limitations](#limitations)
+&emsp;7.5\. [Limitations](#limitations)<br>
+8\. [Measurements](#measurements)
 <!-- /toc -->
 
 ## Project settings
@@ -346,3 +347,14 @@ All platforms, including the Web export: string code only, no threads or files o
 Class reference: [TextInsertionServer](Class-TextInsertionServer), [TextInsertionValues](Class-TextInsertionValues), [TextInsertionTemplate](Class-TextInsertionTemplate).
 
 Issues: #339 (decision), #342
+
+## Measurements
+
+Editor build (optimized, debug checks on), Ryzen 9 9900X, Windows; text with three placeholders (`"Hello {name}, you have {gold} gold and {items} items."`).
+
+| Call | ns per call |
+|---|---|
+| GDScript `TextInsertionServer.insert_template()` (parsed once) | **335** |
+| GDScript `String.format()` with the same dictionary | 875 |
+| C# `TextInsertionServer.InsertTemplate()` | 616 |
+| `TextLocalizationServer.translate()` with an args dictionary (text without placeholders, argument handling only) | 233–393 |

@@ -17,7 +17,8 @@ A catalog is the table behind your translations: one row per key, one column per
 &emsp;7.3\. [Localized files](#localized-files)<br>
 &emsp;7.4\. [Memory](#memory)<br>
 &emsp;7.5\. [Platforms](#platforms)<br>
-&emsp;7.6\. [Reference](#reference)
+&emsp;7.6\. [Reference](#reference)<br>
+8\. [Measurements](#measurements)
 <!-- /toc -->
 
 ## The source file
@@ -239,3 +240,17 @@ Windows, Linux, macOS, Android, iOS and Web. Only `FileAccess` and `DirAccess` a
 - Next: [Text Localization](Text-Localization) reads the catalogs; [Text Insertion](Text-Insertion) fills `{player_name}`.
 
 Issue: #341
+
+## Measurements
+
+Editor build (optimized, debug checks on), Ryzen 9 9900X, Windows. Data: 20 000 keys × 12 locales, ~57 bytes of text per message. Godot numbers from the baseline in issue #340.
+
+| | Godot `Translation` | `OptimizedTranslation` | `LocalizationCatalog` |
+|---|---|---|---|
+| Bytes per message (all locales loaded) | ~380 | ~72 | **63.9** |
+| Load all 12 locales | 2 484 ms / 80 MB | – | **8 ms / 14.6 MB** |
+| Load only `en` + `de` | 424 ms / 13.9 MB | – | **3 ms / 2.9 MB** |
+| `.lcat` file size | – | – | 14.37 MB (62.8 bytes per message) |
+| Generate + save the catalog | – | – | 304 ms + 5 ms |
+
+Keys only: 149 040 bytes for 20 000 keys. Lookup numbers through the server: see [Text Localization](Text-Localization#measurements).

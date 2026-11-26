@@ -20,7 +20,14 @@
 &emsp;8.5\. [Performance](#performance)<br>
 &emsp;8.6\. [Platforms](#platforms)<br>
 &emsp;8.7\. [Limitations](#limitations)<br>
-&emsp;8.8\. [Reference](#reference)
+&emsp;8.8\. [Reference](#reference)<br>
+9\. [Measurements](#measurements)<br>
+&emsp;9.1\. [Lookup, GDScript (ns per call incl. ~137 ns call overhead)](#lookup-gdscript-ns-per-call-incl-137-ns-call-overhead)<br>
+&emsp;9.2\. [Lookup, C# (ns per call)](#lookup-c-ns-per-call)<br>
+&emsp;9.3\. [Load, memory, references (GDScript)](#load-memory-references-gdscript)<br>
+&emsp;9.4\. [Locale switch and UI (5k keys, 12 locales, 1 file, 1 000 controls each)](#locale-switch-and-ui-5k-keys-12-locales-1-file-1-000-controls-each)<br>
+&emsp;9.5\. [Parity](#parity)<br>
+&emsp;9.6\. [Verdict](#verdict)
 <!-- /toc -->
 
 ## Project settings
@@ -430,3 +437,60 @@ Windows, Linux, macOS, Android, iOS and Web. The server has no threads of its ow
 - [Localization Catalogs](Localization-Catalogs), [Text Insertion](Text-Insertion), [Language Settings](Language-Settings).
 
 Issues: #339 (decision), #341, #342, #343
+
+## Measurements
+
+Editor build (optimized, debug checks on), Ryzen 9 9900X, Windows, headless; median of 5 after warm-up. BEFORE = Godot `TranslationServer` with `Translation` files, AFTER = `.lcat` catalogs in `TextLocalizationServer` (adapter in the main domain). Raw data: `results_gd.csv` and `results_cs.csv` (7 696 rows) in the test project folder `343-feature-text-localization-server/`; baseline in issue #340.
+
+### Lookup, GDScript (ns per call incl. ~137 ns call overhead)
+
+| set | `tr()` hit | `tr()` de_DE→de | `tr()` → fallback locale | `tr()` miss | `translate()` hit | `translate_id()` |
+|---|---|---|---|---|---|---|
+| 1k keys, 2 locales, 1 file | 310 → **215** | 404 → **217** | 390 → **216** | 429 → **292** | 150 | 119 |
+| 5k keys, 12 locales, 1 file | 330 → **224** | 1 405 → **229** | 1 316 → **215** | 3 215 → **293** | 162 | 119 |
+| 20k keys, 12 locales, 8 files | 4 320 → **327** | 13 823 → **252** | 18 716 → **333** | 26 568 → **300** | 250 | 183 |
+| 5k, 12 locales, 8 files, context + plural | `tr(ctx)` 4 406 → **247**, `tr_n` 4 243 → **310** | 9 875 → **234** | 13 010 → **216** | 18 157 → **293** | 223 | 124 |
+
+`translate()` with an args dictionary (TextInsertionServer): 233–393 ns. A mod layer overriding 10 % of the keys: `tr()` 227 ns, `translate()` 185 ns, `translate_id()` 124 ns, 0 wrong values.
+
+### Lookup, C# (ns per call)
+
+| set | `Tr()` hit | `Tr("literal")` | `Translate()` | `TranslateId()` | `Tr()` miss |
+|---|---|---|---|---|---|
+| 1k, 2 locales, 1 file | 567 → **405** | 782 → **598** | 555 | 458 | 727 → **267** |
+| 20k, 12 locales, 8 files | 4 824 → **438** | 4 766 → **638** | 528 | 438 | 18 180 → **266** |
+
+In C# every call to a singleton costs ~400 ns of interop, so `Translate()`/`TranslateId()` are not faster than `Tr()` through the adapter; the gain is the independence from the number of files and locales.
+
+### Load, memory, references (GDScript)
+
+| set | load ms | static MB | bytes per message | Translation objects | StringNames (est.) | locales in memory |
+|---|---|---|---|---|---|---|
+| 1k, 2 locales, 1 file | 22.8 → **2.5** | 0.66 → **0.47** | 365 → **260** | 2 → 1 (adapter) | 2 900 → **1 000** | 2 → 2 |
+| 5k, 12 locales, 1 file | 665 → **4.4** | 19.0 → **2.4** | 365 → **47** | 12 → 1 | 59 500 → **5 000** | 12 → **2** |
+| 20k, 12 locales, 8 files | 2 637 → **28.6** | 76.5 → **10.3** | 368 → **50** | 96 → 1 | 238 000 → **20 000** | 96 → **16** (8 catalogs × de/en) |
+| 5k, 12 locales, 8 files, ctx + plural | 1 581 → **26.4** | 45.0 → **8.3** | 381 → **70** | 96 → 1 | 129 000 → **26 250** | 96 → **16** |
+
+Objects in total: 96 → 15 (8 catalogs + server objects). After a switch to `fr`: memory 60.8 → 6.1 MB (20k/12/8).
+
+### Locale switch and UI (5k keys, 12 locales, 1 file, 1 000 controls each)
+
+| | before | after |
+|---|---|---|
+| all control kinds, initial translation | 891 ms | 872 ms |
+| switch, synchronous (`TranslationServer.set_locale`) | 122 ms | 127 ms |
+| switch, synchronous (`LocalizationServer.set_locale`) | 119 ms | 120 ms |
+| switch incl. 2 frames (shaping) | 266 ms | 264 ms |
+| `set_locale` alone without controls | 0.1–0.2 ms | 1.0–8.0 ms |
+
+Controls cost the same: their time is spent in text shaping and layout, not in the lookup. `set_locale` alone is slower after the change because the new locale's columns are loaded on demand and the resolved column is built (1 ms for 5k keys, 6–8 ms for 8 catalogs × 20k keys); this replaces loading every locale at startup (seconds) and is far below one frame. Optional later: preload the next locales in the background.
+
+### Parity
+
+Every key/locale/context/plural combination of all 36 sets returns the same text on both paths (0 mismatches), except the documented cases: plural lookups of keys that have no plural form in the active locale fall back per chain (36 per ctx_plural set), and the override order is deterministic now (later layer wins).
+
+### Verdict
+- Lookup independent of the number of files and locales: up to **88× faster** (miss, 20k/12/8), 1.4× on the smallest set.
+- Startup load **20–150× faster**, memory **≈7× smaller**, StringNames **≈10× fewer**, 96 → 1 Translation object.
+- UI unchanged (no regression); locale switch costs a few ms more for on-demand loading.
+- Not measured yet: release export template and Web (memory counters are 0 in release builds).
