@@ -13,8 +13,9 @@ Some files should not go into the main pack in imported form: videos a player se
 6\. [Test the desktop layout without exporting](#test-the-desktop-layout-without-exporting)<br>
 7\. [See what an export will ship](#see-what-an-export-will-ship)<br>
 8\. [Add your own data to a macOS or iOS bundle](#add-your-own-data-to-a-macos-or-ios-bundle)<br>
-9\. [Platforms](#platforms)<br>
-10\. [Limitations](#limitations)
+9\. [Further](#further)<br>
+&emsp;9.1\. [Platforms](#platforms)<br>
+&emsp;9.2\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## How it works
@@ -253,7 +254,9 @@ public:
 
 On macOS the copy goes to `Contents/Resources/GameData/Raw` before the bundle is signed; on iOS and visionOS into the app bundle through the Xcode project. The target must be relative and without `..`.
 
-## Platforms
+## Further
+
+### Platforms
 
 | Platform | Raw | Pack |
 |---|---|---|
@@ -263,7 +266,7 @@ On macOS the copy goes to `Contents/Resources/GameData/Raw` before the bundle is
 
 With the Embed fallback, the files are part of the main pack; on the Web they are downloaded and held in memory like any pack content.
 
-## Limitations
+### Limitations
 
 - Embedding holds the whole folder in memory once during the export; put large folders into Raw or Pack on desktop.
 - The UID cache of the export still lists files of the folder; loading such a `uid://` in Raw mode fails like a missing file.

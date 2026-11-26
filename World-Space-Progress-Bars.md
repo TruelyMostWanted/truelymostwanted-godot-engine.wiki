@@ -16,9 +16,10 @@ Health bars over hundreds of RTS units should not need a `Control` per unit. `Pr
 &emsp;2.4\. [Keep bars upright on rotating units](#keep-bars-upright-on-rotating-units)<br>
 &emsp;2.5\. [Update thousands of bars at once](#update-thousands-of-bars-at-once)<br>
 &emsp;2.6\. [Benchmark](#benchmark)<br>
-3\. [Reference](#reference)<br>
-4\. [Platforms](#platforms)<br>
-5\. [Limitations](#limitations)
+3\. [Further](#further)<br>
+&emsp;3.1\. [Reference](#reference)<br>
+&emsp;3.2\. [Platforms](#platforms)<br>
+&emsp;3.3\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## Single bars with the stock ProgressBar
@@ -357,7 +358,9 @@ void Army::_process(double p_delta) {
 
 1000 bars, every value changes every frame (`bars_set_ratios()`): 1.26 ms/frame (GDScript), 1.24 ms/frame (C#), editor debug build, Windows. Web: not measured yet.
 
-## Reference
+## Further
+
+### Reference
 
 | Method | Purpose |
 |---|---|
@@ -371,11 +374,11 @@ void Army::_process(double p_delta) {
 | `bar_set_modulate(bar, color)` | Tint without redraw |
 | `get_bar_count()` | Number of bars |
 
-## Platforms
+### Platforms
 
 All platforms and renderers, including the Web and the Compatibility renderer (WebGL 2): plain canvas items and `StyleBox` drawing, no shaders, no threads, no files. Call the server from the main thread.
 
-## Limitations
+### Limitations
 
 - 2D only; there are no 3D billboard bars.
 - The bar size is in the unit's local space: bars get smaller when the camera zooms out (no screen-constant size).

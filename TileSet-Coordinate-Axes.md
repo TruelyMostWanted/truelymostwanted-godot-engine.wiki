@@ -5,18 +5,19 @@ Choose in which direction the cell coordinates of a tile map count: swap X and Y
 <!-- toc -->
 **Contents**
 
-1\. [Introduction](#introduction)<br>
-2\. [References](#references)<br>
-3\. [What is not covered](#what-is-not-covered)<br>
-4\. [The eight combinations](#the-eight-combinations)<br>
-5\. [Choosing the axes in the Inspector](#choosing-the-axes-in-the-inspector)<br>
-6\. [Setting the axes in code](#setting-the-axes-in-code)<br>
-7\. [Changing the axes of a painted map](#changing-the-axes-of-a-painted-map)<br>
-8\. [Layout coordinates](#layout-coordinates)<br>
-9\. [Limitations](#limitations)
+1\. [How the axes work](#how-the-axes-work)<br>
+2\. [Choosing the axes in the Inspector](#choosing-the-axes-in-the-inspector)<br>
+3\. [The eight combinations](#the-eight-combinations)<br>
+4\. [Setting the axes in code](#setting-the-axes-in-code)<br>
+5\. [Changing the axes of a painted map](#changing-the-axes-of-a-painted-map)<br>
+6\. [Layout coordinates](#layout-coordinates)<br>
+7\. [Further](#further)<br>
+&emsp;7.1\. [References](#references)<br>
+&emsp;7.2\. [Not covered](#not-covered)<br>
+&emsp;7.3\. [Limitations](#limitations)
 <!-- /toc -->
 
-## Introduction
+## How the axes work
 
 **In one sentence:** `tile_layout` decides along which lines the cells are numbered (rows, stairs or diagonals), and the coordinate system of the TileSet (`swap_x_and_y_axis`, `flip_x`, `flip_y`) decides which way X and Y point along those lines.
 
@@ -42,28 +43,6 @@ Swapping and flipping both axes is a half turn; swapping and flipping one axis i
 
 Everything follows: `TileMapLayer.set_cell()`, `get_cell_*()`, `local_to_map()`, `map_to_local()`, `get_neighbor_cell()`, terrains, patterns and the TileMap editor tools. Neighbor names such as `CELL_NEIGHBOR_RIGHT_SIDE` stay relative to the screen.
 
-## References
-
-- Classes: [TileSet](Class-TileSet), [TileMapLayer](Class-TileMapLayer)
-- Issues: [#228](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/228), [#261](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/261) (three bools instead of one enum)
-- Test project: [`228-feature-tile-coordinate-axes`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/228-feature-tile-coordinate-axes) (two TileSets, two painted example scenes, the scene that renders the images below)
-
-## What is not covered
-
-- No grid math helpers yet (distance between cells, cells in a radius, line between cells).
-- No new tile shapes. An octagon grid needs octagons and squares, which `TileSet` cannot describe.
-
-## The eight combinations
-
-A square TileSet with each combination: the Inspector group on the left, the grid on the right. Cell `(0, 0)` is yellow, +X red, +Y green. The pairs on one row differ only in `swap_x_and_y_axis`.
-
-| Swap off | Swap on |
-|:---:|:---:|
-| ![Swap off, flip X off, flip Y off: +X right, +Y down](images/TileSet-Coordinate-Axes/tileset-coordinates-000.png)<br>**Default:** +X right, +Y down | ![Swap on, flip X off, flip Y off: +X down, +Y right](images/TileSet-Coordinate-Axes/tileset-coordinates-100.png)<br>**Swap:** +X down, +Y right |
-| ![Swap off, flip X on, flip Y off: +X left, +Y down](images/TileSet-Coordinate-Axes/tileset-coordinates-010.png)<br>**Flip X:** +X left, +Y down | ![Swap on, flip X on, flip Y off: +X up, +Y right](images/TileSet-Coordinate-Axes/tileset-coordinates-110.png)<br>**Swap, flip X:** +X up, +Y right |
-| ![Swap off, flip X off, flip Y on: +X right, +Y up](images/TileSet-Coordinate-Axes/tileset-coordinates-001.png)<br>**Flip Y:** +X right, +Y up | ![Swap on, flip X off, flip Y on: +X down, +Y left](images/TileSet-Coordinate-Axes/tileset-coordinates-101.png)<br>**Swap, flip Y:** +X down, +Y left |
-| ![Swap off, flip X on, flip Y on: +X left, +Y up](images/TileSet-Coordinate-Axes/tileset-coordinates-011.png)<br>**Flip X and Y:** +X left, +Y up | ![Swap on, flip X on, flip Y on: +X up, +Y left](images/TileSet-Coordinate-Axes/tileset-coordinates-111.png)<br>**Swap, flip X and Y:** +X up, +Y left |
-
 ## Choosing the axes in the Inspector
 
 Select the TileSet and open the group **Coordinate System** below **Tile Shape**, **Tile Layout**, **Tile Offset Axis** and **Tile Size**.
@@ -77,6 +56,17 @@ Isometric, **Diamond Right** with **Swap X and Y Axis**: +X goes down right, +Y 
 Square with **Flip Y**: +Y goes up.
 
 ![TileMap editor with a square grid: the red +X row goes right, the green +Y row goes up](images/TileSet-Coordinate-Axes/editor-square-flip-y.png)
+
+## The eight combinations
+
+A square TileSet with each combination: the Inspector group on the left, the grid on the right. Cell `(0, 0)` is yellow, +X red, +Y green. The pairs on one row differ only in `swap_x_and_y_axis`.
+
+| Swap off | Swap on |
+|:---:|:---:|
+| ![Swap off, flip X off, flip Y off: +X right, +Y down](images/TileSet-Coordinate-Axes/tileset-coordinates-000.png)<br>**Default:** +X right, +Y down | ![Swap on, flip X off, flip Y off: +X down, +Y right](images/TileSet-Coordinate-Axes/tileset-coordinates-100.png)<br>**Swap:** +X down, +Y right |
+| ![Swap off, flip X on, flip Y off: +X left, +Y down](images/TileSet-Coordinate-Axes/tileset-coordinates-010.png)<br>**Flip X:** +X left, +Y down | ![Swap on, flip X on, flip Y off: +X up, +Y right](images/TileSet-Coordinate-Axes/tileset-coordinates-110.png)<br>**Swap, flip X:** +X up, +Y right |
+| ![Swap off, flip X off, flip Y on: +X right, +Y up](images/TileSet-Coordinate-Axes/tileset-coordinates-001.png)<br>**Flip Y:** +X right, +Y up | ![Swap on, flip X off, flip Y on: +X down, +Y left](images/TileSet-Coordinate-Axes/tileset-coordinates-101.png)<br>**Swap, flip Y:** +X down, +Y left |
+| ![Swap off, flip X on, flip Y on: +X left, +Y up](images/TileSet-Coordinate-Axes/tileset-coordinates-011.png)<br>**Flip X and Y:** +X left, +Y up | ![Swap on, flip X on, flip Y on: +X up, +Y left](images/TileSet-Coordinate-Axes/tileset-coordinates-111.png)<br>**Swap, flip X and Y:** +X up, +Y left |
 
 ## Setting the axes in code
 
@@ -181,7 +171,20 @@ tile_set->set_flip_x(true);
 Vector2i map_coords = tile_set->layout_to_map_coords(Vector2i(1, 2)); // (-2, 1)
 ```
 
-## Limitations
+## Further
+
+### References
+
+- Classes: [TileSet](Class-TileSet), [TileMapLayer](Class-TileMapLayer)
+- Issues: [#228](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/228), [#261](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/261) (three bools instead of one enum)
+- Test project: [`228-feature-tile-coordinate-axes`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/228-feature-tile-coordinate-axes) (two TileSets, two painted example scenes, the scene that renders the images above)
+
+### Not covered
+
+- No grid math helpers yet (distance between cells, cells in a radius, line between cells).
+- No new tile shapes. An octagon grid needs octagons and squares, which `TileSet` cannot describe.
+
+### Limitations
 
 - Between **Stacked** and **Stacked Offset**, cell centers lie on different grids. Converting between them keeps the shape of the map but moves it by half a cell.
 - A TileSet is a shared resource: changing its axes changes every map that uses it. The editor dialog converts the layers of the edited scene only; convert other scenes when you open them, or in code.

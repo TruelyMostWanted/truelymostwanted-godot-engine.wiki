@@ -11,9 +11,10 @@ Find paths on a `TileMapLayer` without writing a graph yourself. `TileMapPathGra
 4\. [Diagonal steps and corner cutting](#diagonal-steps-and-corner-cutting)<br>
 5\. [Costs and walls from code](#costs-and-walls-from-code)<br>
 6\. [Large maps](#large-maps)<br>
-7\. [Reference](#reference)<br>
-8\. [Platforms](#platforms)<br>
-9\. [Limitations](#limitations)
+7\. [Further](#further)<br>
+&emsp;7.1\. [Reference](#reference)<br>
+&emsp;7.2\. [Platforms](#platforms)<br>
+&emsp;7.3\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## How it works
@@ -202,18 +203,22 @@ public:
 - The graph covers the used rect, also its empty cells: a few far-away cells make the graph large.
 - Hexagon and other graph-backend maps use several times the memory of square maps. Build time, memory and query time for 400×400 maps are not measured yet.
 
-## Reference
+## Further
+
+See what the graph sees, in the editor and in the game: [Tile Map Path Graph Debug](Tile-Map-Path-Graph-Debug).
+
+### Reference
 
 - Debug overlay in the TileMap editor and at runtime: [Tile Map Path Graph Debug](Tile-Map-Path-Graph-Debug)
 - Classes: [TileMapPathGraph](Class-TileMapPathGraph), [TileMapPathGraphOptions](Class-TileMapPathGraphOptions), [TileMapLayer](Class-TileMapLayer), [TileSet](Class-TileSet)
 - Issues: [#262](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/262) (decision), [#282](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/282), [#283](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/283) (debug overlay)
 - Test project: [`282-feature-tile-map-path-graph`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/282-feature-tile-map-path-graph)
 
-## Platforms
+### Platforms
 
 All platforms, including the Web. Building and queries run on the calling thread and need no threads. Needs the tilemap module (not in builds with `disable_2d`).
 
-## Limitations
+### Limitations
 
 - One layer per graph. Combining a ground and a building layer, unit sizes and clearance are not covered.
 - No automatic update: call `update_cells()` or `update_all()` after changing cells.

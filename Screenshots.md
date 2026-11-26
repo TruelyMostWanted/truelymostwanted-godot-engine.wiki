@@ -5,17 +5,15 @@ Take a screenshot with one call. `ScreenshotServer` captures the main window, an
 <!-- toc -->
 **Contents**
 
-1\. [Introduction](#introduction)<br>
-2\. [References](#references)<br>
-3\. [What is not covered](#what-is-not-covered)<br>
-4\. [Taking a screenshot](#taking-a-screenshot)<br>
-5\. [Capturing without saving](#capturing-without-saving)<br>
-6\. [Limitations](#limitations)
+1\. [Project settings](#project-settings)<br>
+2\. [Taking a screenshot](#taking-a-screenshot)<br>
+3\. [Capturing without saving](#capturing-without-saving)<br>
+4\. [Further](#further)
 <!-- /toc -->
 
-## Introduction
+## Project settings
 
-Without this, every project writes the same lines: `get_viewport().get_texture().get_image()`, a folder, a unique file name, `save_png()`. `ScreenshotServer` does this with the project settings under **Display > Screenshots**:
+Without this, every project writes the same lines: `get_viewport().get_texture().get_image()`, a folder, a unique file name, `save_png()`. `ScreenshotServer` does this with the settings under **Project Settings > Display > Screenshots**:
 
 | Setting | Default | Meaning |
 |---|---|---|
@@ -25,18 +23,6 @@ Without this, every project writes the same lines: `get_viewport().get_texture()
 | `display/screenshots/quality` | `0.9` | quality of `jpg` and `webp` |
 
 Characters that are not allowed in file names (such as `:`) become `-`. If a file exists, ` (2)`, ` (3)`, … is added.
-
-## References
-
-- Class: [ScreenshotServer](Class-ScreenshotServer)
-- Issue: [#237](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/237)
-- Test project: [`237-feature-screenshot-server`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/237-feature-screenshot-server) with the demo scene `packed-scenes/screenshot_demo.tscn` (press F12)
-
-## What is not covered
-
-- No video recording: use Godot's movie writer.
-- No built-in hotkey: one line in your input handler (below).
-- No cropping and no capture of the UI without the 3D world.
 
 ## Taking a screenshot
 
@@ -102,8 +88,13 @@ ScreenshotServer::get_singleton()->save_screenshot(minimap, "user://maps/minimap
 
 A whole screen: `ScreenshotServer.take_screen_screenshot()` (the screen with the mouse) or `capture_screen(screen_index)`.
 
-## Limitations
+## Further
+
+- Class: [ScreenshotServer](Class-ScreenshotServer). Test project: [`237-feature-screenshot-server`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/237-feature-screenshot-server), demo scene `packed-scenes/screenshot_demo.tscn` (press F12).
+- Not covered: video recording (use Godot's movie writer), a built-in hotkey (one line in your input handler, above), cropping, and capturing the UI without the 3D world.
 
 - A viewport screenshot is the last rendered frame. Headless runs render nothing, so there is no viewport screenshot in headless mode.
 - Screen screenshots use `DisplayServer.screen_get_image()`: Windows, macOS and Linux with X11. On the Web, Android, iOS and with Wayland, `capture_screen()` returns `null`.
 - On the Web, `user://` is stored in the browser (IndexedDB). Offer a download if players should keep the file.
+
+Issue: #237

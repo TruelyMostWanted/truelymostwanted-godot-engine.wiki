@@ -11,8 +11,9 @@ Play `.webm` videos with VP9 or VP8 video and Opus or Vorbis audio, including vi
 4\. [Transparent video](#transparent-video)<br>
 5\. [VP8](#vp8)<br>
 6\. [Seek](#seek)<br>
-7\. [Platforms](#platforms)<br>
-8\. [Limitations](#limitations)
+7\. [Further](#further)<br>
+&emsp;7.1\. [Platforms](#platforms)<br>
+&emsp;7.2\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## How it works
@@ -86,11 +87,11 @@ Godot has no importer for `.webm`. If an editor plugin adds one, files with a `.
 
 A VP9 video with an alpha channel plays like any other; the transparent areas show what is behind the `VideoStreamPlayer`. Encode with `ffmpeg -i in.mov -c:v libvpx-vp9 -pix_fmt yuva420p out.webm`.
 
-Screenshots from a local test (frames of real game videos from *Stronghold Crusader: Definitive Edition* by Firefly Studios, VP8 with alpha and VP8 with Vorbis; the videos themselves are not part of the repository):
+Two frames from a local test: a VP8 video with alpha over a green `ColorRect` (left), and a VP8 + Vorbis video after a seek (right).
 
 | VP8 with alpha over a green `ColorRect` | VP8 + Vorbis after a seek |
 |---|---|
-| ![Banner with alpha](images/webm-Banner-Crusader-Victory_1s.jpg) | ![Building video after seek](images/webm-st03_woodcutters_hut_seek.jpg) |
+| ![Banner with alpha](images/WebM-Video/alpha-banner-over-green.jpg) | ![Building video after seek](images/WebM-Video/vp8-vorbis-after-seek.jpg) |
 
 ## VP8
 
@@ -116,11 +117,13 @@ UtilityFunctions::print(player->get_stream_length());
 player->set_stream_position(5.0);
 ```
 
-## Platforms
+## Further
 
-All platforms, including the Web export (single-threaded decoding on the main thread: use small videos there, files in `user://` or the PCK). Hardware decoding may come later.
+### Platforms
 
-## Limitations
+All platforms, including the Web export (single-threaded decoding on the main thread: use small videos there, files in `user://` or the PCK).
+
+### Limitations
 
 - Experimental: the API and behavior can change.
 - Video codecs VP9 and VP8 (VP8 can be switched off with `webm_vp8=no`). AV1 and AV2 give a blank video. Audio: Opus and Vorbis.

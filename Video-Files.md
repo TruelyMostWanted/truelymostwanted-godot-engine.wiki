@@ -56,4 +56,4 @@ All platforms; Theora is decoded on the CPU. On the Web, files come from `user:/
 - Only the extension `.ogv`: a Theora video named `.ogg` loads as audio ([Audio Files](Audio-Files)). Rename it.
 - Videos can't be saved; copy the file with `DirAccess.copy_absolute()`.
 
-Issues: #105, #200
+Issue: #105, #200

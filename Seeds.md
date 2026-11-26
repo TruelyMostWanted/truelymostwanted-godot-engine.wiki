@@ -11,9 +11,10 @@ Procedural worlds, replays, daily challenges and tests need "same seed, same res
 4\. [Seed a noise generator](#seed-a-noise-generator)<br>
 5\. [Store the random state in a save game](#store-the-random-state-in-a-save-game)<br>
 6\. [Seed randi() and randf()](#seed-randi-and-randf)<br>
-7\. [Reference](#reference)<br>
-8\. [Platforms](#platforms)<br>
-9\. [Limitations](#limitations)
+7\. [Further](#further)<br>
+&emsp;7.1\. [Reference](#reference)<br>
+&emsp;7.2\. [Platforms](#platforms)<br>
+&emsp;7.3\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## How it works
@@ -164,7 +165,9 @@ SeedServer::get_singleton()->set_global_seed(4242);
 UtilityFunctions::print(UtilityFunctions::randi());
 ```
 
-## Reference
+## Further
+
+### Reference
 
 | Call | Does |
 |---|---|
@@ -178,11 +181,11 @@ UtilityFunctions::print(UtilityFunctions::randi());
 | `seed_global_functions` | Also seeds `randi()` and `randf()`. |
 | `remove_rng(name)` | Frees a stream; `clear()` frees all. |
 
-## Platforms
+### Platforms
 
 All platforms, with the same numbers everywhere.
 
-## Limitations
+### Limitations
 
 - `SeedServer` is thread-safe, a single `RandomNumberGenerator` is not: use one stream per thread (`"worker_%d" % index`).
 - No sync over the network; send `global_seed` or the state yourself.

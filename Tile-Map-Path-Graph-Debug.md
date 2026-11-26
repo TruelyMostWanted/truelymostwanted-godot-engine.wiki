@@ -9,9 +9,10 @@ See what a [TileMapPathGraph](Class-TileMapPathGraph) sees: blocked cells in red
 2\. [Runtime overlay in 4 steps](#runtime-overlay-in-4-steps)<br>
 3\. [Large maps: draw only the visible cells](#large-maps-draw-only-the-visible-cells)<br>
 4\. [Colors and shading](#colors-and-shading)<br>
-5\. [Reference](#reference)<br>
-6\. [Platforms](#platforms)<br>
-7\. [Limitations](#limitations)
+5\. [Further](#further)<br>
+&emsp;5.1\. [Reference](#reference)<br>
+&emsp;5.2\. [Platforms](#platforms)<br>
+&emsp;5.3\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## In the TileMap editor
@@ -202,7 +203,9 @@ graph.draw_debug(get_canvas_item(), Rect2i(), Color(0.8, 0, 0.8, 0.6), Color(0, 
 
 The shading is relative to the drawn cells, so a mud cell looks the same whether its cost is 5 or 50 when it is the most expensive one on screen. Read exact values with `get_cell_cost()`.
 
-## Reference
+## Further
+
+### Reference
 
 | Member | Description |
 |---|---|
@@ -211,9 +214,9 @@ The shading is relative to the drawn cells, so a mud cell looks the same whether
 | `is_cell_blocked(cell)`, `get_cell_cost(cell)` | The values the overlay draws. |
 | TileMap editor: path graph toggle | Overlay of the selected layer, options picker, Alt+click path preview. |
 
-Full class reference: [TileMapPathGraph](Class-TileMapPathGraph). How to build the graph: [Tile Map Pathfinding](Tile-Map-Pathfinding).
+Class reference: [TileMapPathGraph](Class-TileMapPathGraph). Build the graph first: [Tile Map Pathfinding](Tile-Map-Pathfinding).
 
-## Platforms
+### Platforms
 
 | Platform | Editor overlay | Runtime `draw_debug()` |
 |---|---|---|
@@ -221,7 +224,7 @@ Full class reference: [TileMapPathGraph](Class-TileMapPathGraph). How to build t
 | Android, iOS | Android editor only | yes |
 | Web | no editor | yes (single-threaded, no files, Compatibility renderer) |
 
-## Limitations
+### Limitations
 
 - No editing in the overlay: paint custom data in the TileSet editor.
 - The runtime overlay draws no path: draw `get_point_path()` with a `Line2D` or `draw_polyline()`.
