@@ -11,9 +11,10 @@ Load all item definitions of a folder, all icons of a mod or all save slots with
 4\. [List save slots and create the folder on the first start](#list-save-slots-and-create-the-folder-on-the-first-start)<br>
 5\. [React when a player drops a file into the mods folder](#react-when-a-player-drops-a-file-into-the-mods-folder)<br>
 6\. [Load manifests at startup](#load-manifests-at-startup)<br>
-7\. [Reference](#reference)<br>
-8\. [Platforms](#platforms)<br>
-9\. [Limitations](#limitations)
+7\. [Further](#further)<br>
+&emsp;7.1\. [Reference](#reference)<br>
+&emsp;7.2\. [Platforms](#platforms)<br>
+&emsp;7.3\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## How it works
@@ -254,7 +255,9 @@ server->set_watching("mods", true);
 
 List manifests in the project setting `filesystem/manifests/autoload` (name to path of a `FilesManifest` resource). They are registered on first use of the server, so `FilesManifestServer.get_file_paths("items")` works without any setup code.
 
-## Reference
+## Further
+
+### Reference
 
 | Call | Does |
 |---|---|
@@ -264,11 +267,11 @@ List manifests in the project setting `filesystem/manifests/autoload` (name to p
 | `FilesManifestServer.register_manifest(name, manifest)` | Keeps a manifest under a name; `get_file_paths(name)`, `validate(name)`, `set_watching(name, on)`. |
 | `file_added, file_removed, manifest_changed` | Signals of the server while watching. |
 
-## Platforms
+### Platforms
 
 All platforms. On Android and iOS, `res://` is read-only, so `create_missing_folders` works only outside it (for example in `user://`). On the Web, files come from the PCK and `user://`, and `load_threaded_request_manifest()` blocks like `load_manifest()`.
 
-## Limitations
+### Limitations
 
 - `type_hint` filters only by built-in and GDExtension classes; a `class_name` doesn't filter.
 - Recursion stops after 64 folder levels; hidden folders are skipped.

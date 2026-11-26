@@ -9,9 +9,10 @@ See which resources are loaded right now: for a debug overlay, a check that a le
 2\. [Count the loaded resources](#count-the-loaded-resources)<br>
 3\. [List the loaded textures of a level](#list-the-loaded-textures-of-a-level)<br>
 4\. [Count and filter by kind](#count-and-filter-by-kind)<br>
-5\. [Reference](#reference)<br>
-6\. [Platforms](#platforms)<br>
-7\. [Limitations](#limitations)
+5\. [Further](#further)<br>
+&emsp;5.1\. [Reference](#reference)<br>
+&emsp;5.2\. [Platforms](#platforms)<br>
+&emsp;5.3\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## How it works
@@ -132,7 +133,9 @@ Dictionary counts = loader->get_cached_type_counts();
 
 In C#, an array from `GetCachedResourcesForType()` keeps its resources in the cache while it exists; call `Clear()` on it when done. Don't `Dispose()` the resources: the C# wrappers are shared with the rest of your code.
 
-## Reference
+## Further
+
+### Reference
 
 | Call | Does |
 |---|---|
@@ -142,11 +145,11 @@ In C#, an array from `GetCachedResourcesForType()` keeps its resources in the ca
 | `get_cached_paths_in_directory(directory, recursive)` | Paths below a folder. |
 | `get_cached_ref(path)` | The cached resource, or `null`. |
 
-## Platforms
+### Platforms
 
 All platforms, including the single-threaded Web export. No file access is involved, with one exception: in an exported project, a filter by kind that has to tell imported resources from own files checks whether the resource's `.import` file exists (the editor knows it without a check).
 
-## Limitations
+### Limitations
 
 - The result is a snapshot; other threads may load or free resources right after the call.
 - Don't call it every frame: with 10,000 cached resources, `get_cached_paths()` took about 0.5 ms from GDScript and 3 ms from C#. A filter with 100 matches took 0.08 to 0.4 ms.

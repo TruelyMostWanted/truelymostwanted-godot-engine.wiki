@@ -10,8 +10,9 @@ Load screenshots, mod textures and downloaded pictures with `load()`, and save i
 3\. [Edit the pixels of a loaded image](#edit-the-pixels-of-a-loaded-image)<br>
 4\. [Save a screenshot as JPEG with a quality](#save-a-screenshot-as-jpeg-with-a-quality)<br>
 5\. [Load a large image in the background](#load-a-large-image-in-the-background)<br>
-6\. [Platforms](#platforms)<br>
-7\. [Limitations](#limitations)
+6\. [Further](#further)<br>
+&emsp;6.1\. [Platforms](#platforms)<br>
+&emsp;6.2\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## How it works
@@ -126,11 +127,13 @@ ResourceLoader::get_singleton()->load_threaded_request("user://photos/large.jpg"
 texture_rect->set_texture(ResourceLoader::get_singleton()->load_threaded_get("user://photos/large.jpg"));
 ```
 
-## Platforms
+## Further
+
+### Platforms
 
 All platforms. On the Web, files come from `user://` (IndexedDB) and the PCK, and the single-threaded export decodes background loads on the main thread. On Android and iOS, mind the memory of large images: `width × height × 4` bytes plus the copy on the GPU.
 
-## Limitations
+### Limitations
 
 - BMP, TGA, SVG, HDR and KTX can be loaded but not saved.
 - No import settings at runtime: no mipmaps, no compression, SVG is rasterized at scale 1.0.

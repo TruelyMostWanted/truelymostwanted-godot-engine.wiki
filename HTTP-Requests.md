@@ -10,8 +10,9 @@ Describe a web request once, as a resource, and send it from anywhere with diffe
 3\. [Describe the request in the Inspector](#describe-the-request-in-the-inspector)<br>
 4\. [Check what will be sent](#check-what-will-be-sent)<br>
 5\. [Give one request a shorter timeout](#give-one-request-a-shorter-timeout)<br>
-6\. [Platforms](#platforms)<br>
-7\. [Limitations](#limitations)
+6\. [Further](#further)<br>
+&emsp;6.1\. [Platforms](#platforms)<br>
+&emsp;6.2\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## How it works
@@ -196,11 +197,13 @@ target->set_max_redirects(2);
 http->request_target(target, variables);
 ```
 
-## Platforms
+## Further
+
+### Platforms
 
 All platforms. Android needs the `INTERNET` permission in the export preset. On the Web, the browser sends the request: CORS applies, some headers may be replaced, and `max_redirects` is ignored.
 
-## Limitations
+### Limitations
 
 - No retries, caching, request queues or multipart bodies (build a multipart body yourself and send it as binary with your own `Content-Type`).
 - `CONNECT` can't be sent through `HTTPRequest`.

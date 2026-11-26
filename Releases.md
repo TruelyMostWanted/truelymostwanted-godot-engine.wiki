@@ -10,8 +10,9 @@ Every release of this engine has its own version number, **Truely v&lt;MAJOR.MIN
 3\. [Read the version in a game](#read-the-version-in-a-game)<br>
 4\. [See the version in the editor and on the command line](#see-the-version-in-the-editor-and-on-the-command-line)<br>
 5\. [Raise the version (maintainers)](#raise-the-version-maintainers)<br>
-6\. [Platforms](#platforms)<br>
-7\. [Limitations](#limitations)
+6\. [Further](#further)<br>
+&emsp;6.1\. [Platforms](#platforms)<br>
+&emsp;6.2\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## How it works
@@ -111,11 +112,13 @@ godot --version
 
 Details: [`truely/README.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/README.md#releases), [`truely/FEATURE-WORKFLOW.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/FEATURE-WORKFLOW.md).
 
-## Platforms
+## Further
+
+### Platforms
 
 The version is compiled into the engine: the same keys and values on Windows, Linux, macOS, Android, iOS and the Web, in the editor and in debug and release exports. Nothing is read from disk at runtime.
 
-## Limitations
+### Limitations
 
 - Export templates are matched by the Godot version only. Two Truely releases on the same Godot base share one template folder; install the templates of the release you use.
 - `--version` does not show the Truely number; use `--truely-version`.
