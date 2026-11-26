@@ -67,6 +67,10 @@
 - [TTS Persona Settings](TTS-Persona-Settings)
 - [XR Settings](XR-Settings)
 
+**Localization**
+- [Localization Catalogs](Localization-Catalogs)
+- [Text Insertion](Text-Insertion)
+
 **Audio**
 - [Audio Mixer](Audio-Mixer)
 - [Audio Commands](Audio-Commands)
@@ -198,6 +202,8 @@
 - [LanguageSettings](Class-LanguageSettings)
 - [LanguageSettingsServer](Class-LanguageSettingsServer)
 - [ListSettingsServer](Class-ListSettingsServer)
+- [LocalizationCatalog](Class-LocalizationCatalog)
+- [LocalizationCatalogList](Class-LocalizationCatalogList)
 - [Node](Class-Node)
 - [OS](Class-OS)
 - [PCKBuildPlan](Class-PCKBuildPlan)
@@ -229,6 +235,7 @@
 - [ResourceImporterOpus](Class-ResourceImporterOpus)
 - [ResourceLoadResult](Class-ResourceLoadResult)
 - [ResourceLoader](Class-ResourceLoader)
+- [ResourceLocalizationCatalog](Class-ResourceLocalizationCatalog)
 - [ResourceSaveResult](Class-ResourceSaveResult)
 - [ResourceSaver](Class-ResourceSaver)
 - [ResourceTextSerializer](Class-ResourceTextSerializer)
@@ -259,6 +266,10 @@
 - [TTSPersonaSettingsServer](Class-TTSPersonaSettingsServer)
 - [TTSServer](Class-TTSServer)
 - [TextDataFormat](Class-TextDataFormat)
+- [TextInsertionServer](Class-TextInsertionServer)
+- [TextInsertionTemplate](Class-TextInsertionTemplate)
+- [TextInsertionValues](Class-TextInsertionValues)
+- [TextLocalizationCatalog](Class-TextLocalizationCatalog)
 - [TextureSettings](Class-TextureSettings)
 - [TextureSettingsServer](Class-TextureSettingsServer)
 - [TextureStreamingSettings](Class-TextureStreamingSettings)

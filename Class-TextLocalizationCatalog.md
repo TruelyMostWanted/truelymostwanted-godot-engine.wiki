@@ -1,0 +1,193 @@
+# TextLocalizationCatalog
+
+**Inherits:** [LocalizationCatalog](Class-LocalizationCatalog) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+
+A catalog of localized texts with context, plural forms and plural rules.
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Methods](#methods)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [add_translation](#add_translation)<br>
+&emsp;4.2\. [get_plural_form](#get_plural_form)<br>
+&emsp;4.3\. [get_plural_key](#get_plural_key)<br>
+&emsp;4.4\. [get_plural_rule](#get_plural_rule)<br>
+&emsp;4.5\. [get_plural_text](#get_plural_text)<br>
+&emsp;4.6\. [get_plural_texts](#get_plural_texts)<br>
+&emsp;4.7\. [get_text](#get_text)<br>
+&emsp;4.8\. [set_plural_key](#set_plural_key)<br>
+&emsp;4.9\. [set_plural_rule](#set_plural_rule)<br>
+&emsp;4.10\. [set_plural_texts](#set_plural_texts)<br>
+&emsp;4.11\. [set_text](#set_text)<br>
+&emsp;4.12\. [to_translations](#to_translations)
+<!-- /toc -->
+
+## Description
+
+A `TextLocalizationCatalog` stores the texts of many keys in many locales (see [LocalizationCatalog](Class-LocalizationCatalog) for the layout, the file formats and loading per locale). A key can have a context (`"menu"` for the same key in another place), and each locale can have plural forms with its own plural rule.
+
+It replaces a set of [Translation](https://docs.godotengine.org/en/stable/classes/class_translation.html) resources (one per locale and file) with one resource per table. [`to_translations()`](#to_translations) and [`add_translation()`](#add_translation) convert between both.
+
+**GDScript**
+```gdscript
+var catalog = TextLocalizationCatalog.new()
+catalog.set_text("HELLO", "en", "Hello")
+catalog.set_text("HELLO", "de", "Hallo")
+catalog.set_text("HELLO", "de", "Hallo!", "menu")
+catalog.set_plural_texts("APPLE", "de", ["%d Apfel", "%d Äpfel"])
+print(catalog.get_plural_text("APPLE", "de", 3) % 3) # 3 Äpfel
+print(catalog.to_text(ResourceTextSerializer.FORMAT_JSON))
+```
+
+**C#**
+```csharp
+var catalog = new TextLocalizationCatalog();
+catalog.SetText("HELLO", "en", "Hello");
+catalog.SetText("HELLO", "de", "Hallo");
+catalog.SetText("HELLO", "de", "Hallo!", "menu");
+catalog.SetPluralTexts("APPLE", "de", ["%d Apfel", "%d Äpfel"]);
+GD.Print(catalog.GetPluralText("APPLE", "de", 3)); // %d Äpfel
+GD.Print(catalog.ToText(ResourceTextSerializer.Format.Json));
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/text_localization_catalog.hpp>
+
+Ref<TextLocalizationCatalog> catalog;
+catalog.instantiate();
+catalog->set_text("HELLO", "en", "Hello");
+catalog->set_text("HELLO", "de", "Hallo");
+catalog->set_text("HELLO", "de", "Hallo!", "menu");
+PackedStringArray forms;
+forms.push_back("%d Apfel");
+forms.push_back("%d Äpfel");
+catalog->set_plural_texts("APPLE", "de", forms);
+UtilityFunctions::print(catalog->get_plural_text("APPLE", "de", 3)); // %d Äpfel
+UtilityFunctions::print(catalog->to_text(ResourceTextSerializer::FORMAT_JSON));
+```
+
+## Tutorials
+
+- [Guide: 341-feature-localization-catalog](341-feature-localization-catalog)
+
+## Methods
+
+| Return | Signature |
+|---|---|
+| `void` | [add_translation](#add_translation)(translation: `Translation`) |
+| `int` | [get_plural_form](#get_plural_form)(locale: `String`, n: `int`) const |
+| `String` | [get_plural_key](#get_plural_key)(key: `StringName`, context: `StringName` = `""`) const |
+| `String` | [get_plural_rule](#get_plural_rule)(locale: `String`) const |
+| `String` | [get_plural_text](#get_plural_text)(key: `StringName`, locale: `String`, n: `int`, context: `StringName` = `""`) const |
+| `PackedStringArray` | [get_plural_texts](#get_plural_texts)(key: `StringName`, locale: `String`, context: `StringName` = `""`) const |
+| `String` | [get_text](#get_text)(key: `StringName`, locale: `String`, context: `StringName` = `""`) const |
+| `void` | [set_plural_key](#set_plural_key)(key: `StringName`, plural_key: `String`, context: `StringName` = `""`) |
+| `void` | [set_plural_rule](#set_plural_rule)(locale: `String`, rule: `String`) |
+| `void` | [set_plural_texts](#set_plural_texts)(key: `StringName`, locale: `String`, texts: `PackedStringArray`, context: `StringName` = `""`) |
+| `void` | [set_text](#set_text)(key: `StringName`, locale: `String`, text: `String`, context: `StringName` = `""`) |
+| `Translation[]` | [to_translations](#to_translations)() |
+
+## Method Descriptions
+
+### add_translation
+`void` **add_translation**(translation: `Translation`)
+
+Adds all messages of `translation` to the column of its locale, with their context and plural forms, and takes over its `Translation.plural_rules_override`. Existing texts of the same keys are replaced.
+
+**Note:** `OptimizedTranslation` does not store its keys, so it can't be converted; convert the source `Translation` or CSV instead.
+
+**GDScript**
+```gdscript
+catalog.add_translation(load("res://translations/ui.de.translation"))
+```
+
+**C#**
+```csharp
+catalog.AddTranslation(GD.Load<Translation>("res://translations/ui.de.translation"));
+```
+
+**C++ (GDExtension)**
+```cpp
+catalog->add_translation(ResourceLoader::get_singleton()->load("res://translations/ui.de.translation"));
+```
+
+### get_plural_form
+`int` **get_plural_form**(locale: `String`, n: `int`) const
+
+Returns the index of the plural form to use for the number `n` in `locale`. The rule is the one set with [`set_plural_rule()`](#set_plural_rule), otherwise the default rule of the locale (`TranslationServer.get_plural_rules()`), otherwise the English rule, like in `Translation`.
+
+### get_plural_key
+`String` **get_plural_key**(key: `StringName`, context: `StringName` = `""`) const
+
+Returns the plural key of `key` (the `?plural` column of a CSV file, the untranslated plural text), or an empty `String`.
+
+### get_plural_rule
+`String` **get_plural_rule**(locale: `String`) const
+
+Returns the plural rule set for `locale`, or an empty `String` if the locale uses its default rule.
+
+### get_plural_text
+`String` **get_plural_text**(key: `StringName`, locale: `String`, n: `int`, context: `StringName` = `""`) const
+
+Returns the plural form of `key` in `locale` for the number `n` (see [`get_plural_form()`](#get_plural_form)). Without plural forms, returns the text of the key.
+
+### get_plural_texts
+`PackedStringArray` **get_plural_texts**(key: `StringName`, locale: `String`, context: `StringName` = `""`) const
+
+Returns all plural forms of `key` in `locale`. Without plural forms, returns the text as the only element (or an empty array if there is no text).
+
+### get_text
+`String` **get_text**(key: `StringName`, locale: `String`, context: `StringName` = `""`) const
+
+Returns the text of `key` with `context` in `locale` (the first plural form for plural keys), or an empty `String`. The locale is not resolved: `"de_DE"` does not fall back to `"de"` here (that is the job of the localization server).
+
+### set_plural_key
+`void` **set_plural_key**(key: `StringName`, plural_key: `String`, context: `StringName` = `""`)
+
+Sets the plural key of `key` (see [`get_plural_key()`](#get_plural_key)). Adds the key if needed.
+
+### set_plural_rule
+`void` **set_plural_rule**(locale: `String`, rule: `String`)
+
+Sets the plural rule of `locale` in gettext form, for example `"nplurals=2; plural=(n != 1);"`. An empty `rule` uses the default rule of the locale.
+
+### set_plural_texts
+`void` **set_plural_texts**(key: `StringName`, locale: `String`, texts: `PackedStringArray`, context: `StringName` = `""`)
+
+Sets the plural forms of `key` in `locale`. The first form is also the text returned by [`get_text()`](#get_text). Adds the key and the locale if needed.
+
+### set_text
+`void` **set_text**(key: `StringName`, locale: `String`, text: `String`, context: `StringName` = `""`)
+
+Sets the text of `key` with `context` in `locale`. Adds the key and the locale if needed. An empty `text` marks the key as missing in that locale.
+
+### to_translations
+`Translation[]` **to_translations**()
+
+Returns one `Translation` per locale with all texts, contexts, plural forms and plural rules, for example to add them to the `TranslationServer`. Loads all locales.
+
+**GDScript**
+```gdscript
+for t in catalog.to_translations():
+	TranslationServer.add_translation(t)
+```
+
+**C#**
+```csharp
+foreach (Translation t in catalog.ToTranslations())
+{
+	TranslationServer.AddTranslation(t);
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+TypedArray<Translation> translations = catalog->to_translations();
+for (int i = 0; i < translations.size(); i++) {
+	TranslationServer::get_singleton()->add_translation(translations[i]);
+}
+```

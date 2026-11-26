@@ -185,6 +185,8 @@ void Roster::_ready() {
 
 ## Translation CSVs in the dock
 
+To use a translation CSV as a table at runtime, or to convert it to the compact `.lcat` format, see [Localization Catalogs](Localization-Catalogs).
+
 A CSV imported as a translation opens in the dock too, in translation mode. It marks the empty locale cells of a message row (missing translations), invalid and unknown locale columns, repeated `?context` or `?plural` columns and a key used twice in the same context. The status line counts the missing translations per locale, for example `de: 1, fr: 2`. Columns starting with `_` are ignored, as in the importer. Such a file has no shared resource, so the table refuses edits while the text editor has unsaved text: save the text first.
 
 The same check runs in code with `validate_translation()`, for example in a build step:

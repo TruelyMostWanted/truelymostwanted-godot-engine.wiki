@@ -15,16 +15,17 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 6\. [Databases](#databases)<br>
 7\. [Packs and streaming](#packs-and-streaming)<br>
 8\. [Settings](#settings)<br>
-9\. [Audio](#audio)<br>
-10\. [2D](#2d)<br>
-11\. [Flow graphs](#flow-graphs)<br>
-12\. [Scene](#scene)<br>
-13\. [Display](#display)<br>
-14\. [Networking](#networking)<br>
-15\. [Random](#random)<br>
-16\. [Performance](#performance)<br>
-17\. [Editor](#editor)<br>
-18\. [For contributors](#for-contributors)
+9\. [Localization](#localization)<br>
+10\. [Audio](#audio)<br>
+11\. [2D](#2d)<br>
+12\. [Flow graphs](#flow-graphs)<br>
+13\. [Scene](#scene)<br>
+14\. [Display](#display)<br>
+15\. [Networking](#networking)<br>
+16\. [Random](#random)<br>
+17\. [Performance](#performance)<br>
+18\. [Editor](#editor)<br>
+19\. [For contributors](#for-contributors)
 <!-- /toc -->
 
 ## Getting the engine
@@ -121,6 +122,13 @@ File formats that `ResourceLoader.load()` and `ResourceSaver.save()` handle at r
 | Text-to-speech persona settings: the player's voices, rate, volume and default persona | [TTS Persona Settings](TTS-Persona-Settings) | [`TTSPersonaSettingsServer`](Class-TTSPersonaSettingsServer), [`TTSPersonaListSettings`](Class-TTSPersonaListSettings), [`TTSPersonaSettings`](Class-TTSPersonaSettings) | done |
 | XR settings: foveation, render scale, refresh rate, performance levels, hand tracking | [XR Settings](XR-Settings) | [`XRSettingsServer`](Class-XRSettingsServer), [`XRSettings`](Class-XRSettings) | done |
 | Further settings domains | – | – | planned |
+
+## Localization
+
+| Feature | Guide | Classes | Status |
+|---|---|---|---|
+| Localization catalogs: one table per key and locale for texts and localized files, CSV, JSON, YAML, TOML, INI, XML and a lazy binary `.lcat` | [Localization Catalogs](Localization-Catalogs) | [`LocalizationCatalog`](Class-LocalizationCatalog), [`TextLocalizationCatalog`](Class-TextLocalizationCatalog), [`ResourceLocalizationCatalog`](Class-ResourceLocalizationCatalog), [`LocalizationCatalogList`](Class-LocalizationCatalogList) | done |
+| Text insertion: fill `{name}` placeholders from arguments, providers, values and resources, with modifiers and change signals | [Text Insertion](Text-Insertion) | [`TextInsertionServer`](Class-TextInsertionServer), [`TextInsertionValues`](Class-TextInsertionValues), [`TextInsertionTemplate`](Class-TextInsertionTemplate) | done |
 
 ## Audio
 
