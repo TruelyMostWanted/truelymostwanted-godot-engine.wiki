@@ -331,9 +331,13 @@ The rules apply from top to bottom. In C# the enum is `SQLiteColumn.AffinityEnum
 
 Select a database file in the FileSystem dock: the Inspector shows its tables with the number of columns and rows. Hover a row for the column list (type, `PRIMARY KEY`, `NOT NULL`, `DEFAULT`). The editor opens the file read-only and closes it right after reading, so the file is neither changed nor locked; **Refresh** reads it again. For files over 16 MiB, rows are counted on demand: double-click the row. The **Edit** button next to a table opens the [table editor](#table-editor).
 
+![Inspector of a database file with its table overview](images/SQLite/sqlite-inspector.png)
+
 ## Table editor
 
 Click **Edit** next to a table in the Inspector to open it as a grid. The window shows 200 rows per page (**Previous**, **Next**), so tables with 100 000 rows and more stay fast: only one page is read from the file. Click a column title to sort by it (again: descending). The filter field shows only rows where any column contains the text.
+
+![Table editor window of the items table](images/SQLite/sqlite-table-editor.png)
 
 | Action | How |
 |---|---|

@@ -25,6 +25,8 @@ Edit a [FlowGraph](Class-FlowGraph) visually in a bottom dock, the way you edit 
 - The dock can float in its own window (dock menu → **Make Floating**), useful for big graphs on a second screen.
 
 
+![FlowGraph dock with a graph open](images/Flow-Graph-Editor/flow-graph-dock.png)
+
 ## Add nodes
 
 - Right-click the graph → **Add Node...**, or press **Add Node...** in the graph toolbar.

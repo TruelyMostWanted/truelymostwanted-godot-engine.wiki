@@ -179,6 +179,12 @@ The editor imports every `.csv` in `res://` as a translation by default ("CSV Tr
 
 For data files, select the CSV in the FileSystem dock, choose **Keep File (exported as is)** as import mode in the Import dock and click **Reimport**. The file then ships unchanged in the PCK, and `CSV.parse_string(FileAccess.get_file_as_string(path))` reads it at runtime.
 
+In the editor, a CSV file opens in the text editor and in the **CSV Table** bottom dock at the same time (see [`CSV`](Class-CSV)). A [DataSchema](Class-DataSchema) listed in the project setting `filesystem/data/schema_files` types and checks the cells: invalid rows are marked in both editors while you type.
+
+![CSV Table dock with a cell that fails the schema](images/CSV/csv-table-dock.png)
+
+![A CSV file in the text editor with live schema errors](images/CSV/data-file-schema-errors.png)
+
 ## Reference
 
 | Call | Does |

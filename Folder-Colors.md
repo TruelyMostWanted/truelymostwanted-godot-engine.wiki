@@ -20,6 +20,10 @@ The FileSystem dock context menu **Set Folder Color...** offers nine named color
 
 Light and dark editor themes both work; the icon tint is scaled for light themes like the named colors.
 
+![FileSystem dock with folders in named and custom colors](images/Folder-Colors/folder-colors-dock.png)
+
+![The Set Folder Color submenu with the named colors, recent custom colors and Custom...](images/Folder-Colors/folder-colors-menu.png)
+
 ## Storage
 The project setting `file_customization/folder_colors` maps a folder path to a color name (`red`, `orange`, `yellow`, `green`, `teal`, `blue`, `purple`, `pink`, `gray`) or an HTML color such as `#3a7bd5`. Old projects keep working. Upstream Godot shows no custom color for a hex value.
 

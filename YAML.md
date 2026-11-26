@@ -225,6 +225,10 @@ With `SerializerOptions.indent = ""`, the same data is written on one line in fl
 {title: Space Trader, window: {width: 1920, height: 1080, fullscreen: true}, players: [{name: Ann, level: 12}, {name: Bob, level: 3}]}
 ```
 
+In the editor, `.yaml` files open in the script editor with syntax highlighting.
+
+![A YAML file in the script editor](images/YAML/data-file-yaml.png)
+
 ## Reference
 
 | Call | Does |

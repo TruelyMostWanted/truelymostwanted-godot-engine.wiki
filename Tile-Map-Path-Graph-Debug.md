@@ -23,6 +23,8 @@ See what a [TileMapPathGraph](Class-TileMapPathGraph) sees: blocked cells in red
 
 Only the cells on screen are drawn. The graph is rebuilt after each paint stroke, undo or redo, after a TileSet change and when the options resource changes, not on mouse moves. The path uses the debug path color and width of the project settings (`debug/shapes/paths/geometry_color`, `debug/shapes/paths/geometry_width`).
 
+![TileMap editor with the path graph overlay: blocked cells red, expensive cells shaded, an Alt+click path in green](images/Tile-Map-Path-Graph-Debug/tilemap-path-graph-overlay.png)
+
 ## Runtime overlay in 4 steps
 
 1. Add a `Node2D` as a child of the `TileMapLayer`, so it shares the layer's transform.
