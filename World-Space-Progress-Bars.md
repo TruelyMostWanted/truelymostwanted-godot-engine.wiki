@@ -252,7 +252,11 @@ void Unit::take_damage(float p_amount) {
 
 ### Make a style
 
-In the Inspector: **New ProgressBarStyle**, set `size` and `offset` (the bar's center relative to the unit), assign two `StyleBoxFlat`s to `background` and `fill`, and save it as `health_bar.tres`. In code:
+In the Inspector: **New ProgressBarStyle**, set `size` and `offset` (the bar's center relative to the unit), assign two `StyleBoxFlat`s to `background` and `fill`, and save it as `health_bar.tres`. The saved style in the Inspector:
+
+![Inspector of a ProgressBarStyle: size 40 x 5, offset 0, -32, StyleBoxFlat background and fill, fill mode Begin to End, follow mode Inherit](images/World-Space-Progress-Bars/insp-progress-bar-style.png)
+
+In code:
 
 **GDScript**
 ```gdscript

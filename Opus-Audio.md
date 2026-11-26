@@ -24,6 +24,10 @@ Drop the `.opus` file into the project. The import dock shows the importer **Opu
 
 ![Import dock of an .opus file: importer Opus with Loop, Loop Offset, BPM, Beat Count and Bar Beats](images/Opus-Audio/import-opus.png)
 
+Select the imported file to see the `AudioStreamOpus` in the Inspector; it is read-only, change the values in the import dock.
+
+![Inspector of an imported AudioStreamOpus: read-only BPM, Beat Count, Bar Beats, Loop and Loop Offset](images/Opus-Audio/insp-audio-stream-opus.png)
+
 **GDScript**
 ```gdscript
 var music := load("res://music/theme.opus") as AudioStreamOpus

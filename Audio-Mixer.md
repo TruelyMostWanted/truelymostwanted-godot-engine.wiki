@@ -29,6 +29,10 @@ A channel is an `AudioMixerChannel` resource: its name, the bus, a volume, a def
 
 ![Inspector of an AudioMixerChannel for music](images/Audio-Mixer/insp-audio-mixer-channel.png)
 
+In the Project Settings, **Audio > Mixer** then points to the layout (and to the [command list](Audio-Commands#register-commands-at-startup)):
+
+![Project Settings, Audio > Mixer: Default Layout and Default Commands set to .tres files](images/Audio-Mixer/ps-audio-mixer.png)
+
 The layout is loaded on the first call to the mixer in the running game. Then play anywhere:
 
 **GDScript**

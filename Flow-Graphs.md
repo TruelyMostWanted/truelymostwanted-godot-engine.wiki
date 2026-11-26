@@ -31,6 +31,10 @@ A [FlowGraph](Class-FlowGraph) owns [FlowNode](Class-FlowNode) resources. Every 
 
 `variables` and `start_node_id` are shown in the Inspector. The storage of the graph (`node_ids`, `nodes`, `connections`, `frames`, `next_node_id`) is hidden: it is saved, but meant to be edited through the methods below or in the [graph editor](Flow-Graph-Editor). Nodes are resources with their own properties, for example the `seconds` of a `FlowWaitNode`.
 
+Selecting a graph `.tres` shows the button **Open Graph Editor** above these two properties.
+
+![Inspector of a FlowGraph: Open Graph Editor button, Variables with one FlowVariable and Start Node ID](images/Flow-Graphs/insp-flow-graph.png)
+
 ## Build a graph in code
 
 **GDScript**

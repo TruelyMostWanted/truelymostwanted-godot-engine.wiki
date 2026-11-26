@@ -226,6 +226,10 @@ board->clear_preloaded_streams();
 
 Set the project setting **Audio > Mixer > Default Commands** to an `AudioCommandList` file (`.tres`, `.json`, `.ini` or `.csv`). It is registered on the first use of the mixer in the running game, so `execute_named()` works without setup code. `command_executed` is emitted after each command that ran.
 
+The setting sits next to the mixer layout:
+
+![Project Settings, Audio > Mixer: Default Layout and Default Commands set to .tres files](images/Audio-Commands/ps-audio-mixer.png)
+
 **GDScript**
 ```gdscript
 func _ready() -> void:

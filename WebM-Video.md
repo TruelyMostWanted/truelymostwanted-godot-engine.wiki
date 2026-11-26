@@ -20,6 +20,10 @@ Play `.webm` videos with VP9 or VP8 video and Opus or Vorbis audio, including vi
 
 The `webm` module adds [VideoStreamWebm](Class-VideoStreamWebm). A loader returns it for every `.webm` path; the stream stores the path and reads the file while the video plays, like `VideoStreamTheora`. Godot does not import `.webm`, so files in `res://`, `user://` and mods behave the same. WebM is smaller than Theora at the same quality, but the CPU decodes it, so it costs more.
 
+In the FileSystem dock a `.webm` file shows with the video icon, without an import step:
+
+![FileSystem dock with testsrc.webm and testsrc_alpha.webm in a resources folder](images/WebM-Video/filesystem-webm.png)
+
 ## Play a video
 
 **GDScript**

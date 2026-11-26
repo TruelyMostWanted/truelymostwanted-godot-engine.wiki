@@ -41,6 +41,10 @@ Create a description with **New Resource... > PCKPackage**, or select a `.tres` 
 
 Every step can be undone with Ctrl+Z; save the description with Ctrl+S. An opened `.pck` is read-only in the Inspector: **Extract...** unpacks it, and **Create Description...** turns it into an editable description.
 
+Here a `.pck` with three files is selected in the FileSystem dock: the header line shows format, engine version and size, the buttons sit above and below the file list.
+
+![Read-only Inspector of an opened .pck: Create Description... button, file list with path, MD5, size and encryption, and the Extract... button](images/PCK-Packages/insp-pck-package.png)
+
 ## Extract a pack in the editor
 
 Right-click a `.pck` in the FileSystem dock and choose **Extract Pack...**, or press **Extract...** in its Inspector. The dialog lists the files with checkboxes and a status, the target folder (default `res://`), what to do with existing files, and **Skip Engine Files**. For an encrypted pack, enter the key or press **Use Key from Export Preset**. After **Extract**, the FileSystem dock is rescanned.

@@ -84,6 +84,10 @@ frame,time_usec,frame_time,process_time,physics_time,physics_steps,process_memor
 
 Create a `PerformanceRecordingProfile` in the Inspector (**New Resource... > PerformanceRecordingProfile**) and save it as `.tres`, or build it in code. `builtins` are engine values, `monitors` are `Performance` monitors.
 
+The Inspector groups the profile into columns, sampling, output and summary; this profile records every frame to `user://performance/`.
+
+![Inspector of a PerformanceRecordingProfile: Columns, Sampling, Output with the output path, and Summary](images/Performance-Recorder/insp-performance-recording-profile.png)
+
 **GDScript**
 ```gdscript
 var profile := PerformanceRecordingProfile.new()

@@ -29,6 +29,10 @@ Show the subtitle of a voice line, video or animation without code for the timin
 3. Set `sync_node` to the player that plays the voice line. The Inspector offers only the supported types.
 4. Connect `segment_changed` to a script that sets the text of a `Label`.
 
+The Inspector of the node after steps 2 and 3, here with a `time_offset` of 0.2 seconds:
+
+![Inspector of a SubtitlePlayer: Subtitle village_story.tres, Sync Node Voice, Time Offset 0.2 s, Autoplay off](images/Subtitle-Player/insp-subtitle-player.png)
+
 **GDScript**
 ```gdscript
 func _ready() -> void:

@@ -67,6 +67,10 @@ The `.tres` file stores the icons by name (`joy_button_icons = {"A": ..., "LeftS
 
 **Project Settings > Input Devices > Icons** has one path per family (`input_devices/icons/keyboard_mouse`, `generic_gamepad`, `xbox`, `playstation`, `nintendo`). The sets load on first use, also in the editor. At runtime, `set_icon_set()` replaces a set and `reset_icon_set()` returns to the project setting.
 
+Here only the Xbox family has its own set; the other families use the built-in icons:
+
+![Project Settings, Input Devices > Icons: one path field per family, Xbox set to an InputIconSet .tres](images/Input-Icons/ps-input-devices-icons.png)
+
 **GDScript**
 ```gdscript
 InputIconServer.set_icon_set(InputIconServer.INPUT_ICON_FAMILY_PLAYSTATION, load("res://prompts/ps5.tres"))

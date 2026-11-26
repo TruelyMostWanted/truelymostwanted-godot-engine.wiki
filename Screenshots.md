@@ -24,6 +24,10 @@ Without this, every project writes the same lines: `get_viewport().get_texture()
 
 Characters that are not allowed in file names (such as `:`) become `-`. If a file exists, ` (2)`, ` (3)`, … is added.
 
+The section with its defaults (turn on **Advanced Settings** if it is hidden):
+
+![Project Settings, Display > Screenshots: Folder user://screenshots, File Name, Format png, Quality 0.9](images/Screenshots/ps-display-screenshots.png)
+
 ## Taking a screenshot
 
 The image below was saved by the demo scene with `take_screenshot()`.
