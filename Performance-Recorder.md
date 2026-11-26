@@ -19,8 +19,10 @@ Find out how long each frame took on the player's phone or in the browser, in a 
 12\. [Record .NET garbage collection](#record-net-garbage-collection)<br>
 13\. [Keep the rows on mobile and download them on the Web](#keep-the-rows-on-mobile-and-download-them-on-the-web)<br>
 14\. [Add a metric source in a C++ module](#add-a-metric-source-in-a-c-module)<br>
-15\. [Platforms](#platforms)<br>
-16\. [Limitations](#limitations)
+15\. [Further](#further)<br>
+&emsp;15.1\. [Platforms](#platforms)<br>
+&emsp;15.2\. [Limitations](#limitations)<br>
+&emsp;15.3\. [Related](#related)
 <!-- /toc -->
 
 ## How it works
@@ -573,7 +575,9 @@ PerformanceRecorder::get_singleton()->register_metric_source("my_module", &metri
 PerformanceRecorder::get_singleton()->unregister_metric_source("my_module");
 ```
 
-## Platforms
+## Further
+
+### Platforms
 
 | Platform | Recorder | GPU time | `dotnet` source |
 |---|---|---|---|
@@ -583,7 +587,7 @@ PerformanceRecorder::get_singleton()->unregister_metric_source("my_module");
 
 Exit codes matter on desktop and in CI; on mobile and the Web, read the result through the API.
 
-## Limitations
+### Limitations
 
 - When not recording, the cost is one check per frame. Recording costs about 35 µs per row (20 columns, measured headless on Windows); the `recorder_time` column shows it.
 - `start()`, `stop()`, `flush()` and `get_column()` must be called on the main thread. At most 256 pushed metrics.
@@ -591,5 +595,9 @@ Exit codes matter on desktop and in CI; on mobile and the Web, read the result t
 - An existing file at the output path is overwritten; use `{date}` and `{time}` in the path.
 - `gpu_time` lags a few frames and measures the root viewport only.
 - About 4 KB of memory per column for the histogram.
+
+### Related
+
+- [Process Memory](Process-Memory) for the memory columns, [Seeds](Seeds) for reproducible benchmark runs.
 
 Issues: #78, #79, #80

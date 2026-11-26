@@ -14,8 +14,10 @@ Use short prefixes such as `mods://`, `exec://` or `appdata://` in every file pa
 7\. [Check paths from mods or players](#check-paths-from-mods-or-players)<br>
 8\. [Point a prefix into res:// or user://](#point-a-prefix-into-res-or-user)<br>
 9\. [Reference](#reference)<br>
-10\. [Platforms](#platforms)<br>
-11\. [Limitations](#limitations)
+10\. [Further](#further)<br>
+&emsp;10.1\. [Platforms](#platforms)<br>
+&emsp;10.2\. [Limitations](#limitations)<br>
+&emsp;10.3\. [Related](#related)
 <!-- /toc -->
 
 ## How it works
@@ -255,7 +257,9 @@ Chains are followed (`levels://` to `streaming://levels` to `res://streaming_ass
 | `resolve_engine_path(path)` | The `res://` or `user://` path a prefix leads to. |
 | `is_prefix_available(prefix)` | `false` where the folder doesn't exist, such as `exec://` on the Web. |
 
-## Platforms
+## Further
+
+### Platforms
 
 | Platform | `exec://` | Default prefixes |
 |---|---|---|
@@ -266,7 +270,7 @@ Chains are followed (`levels://` to `streaming://levels` to `res://streaming_ass
 
 `localize()` ignores case on Windows and macOS.
 
-## Limitations
+### Limitations
 
 - `res://`, `user://`, `uid://` and `pipe://` keep their meaning. `ProjectSettings.localize_path()` doesn't know the new prefixes; use `PathPrefixServer.localize()`.
 - No editor UI for custom prefixes (FileSystem dock, file dialogs).
@@ -274,5 +278,9 @@ Chains are followed (`levels://` to `streaming://levels` to `res://streaming_ass
 - `resolve_safe()` doesn't resolve symbolic links before it checks the allowed folders.
 - `DirAccess.change_dir()` and the static helpers `FileAccess.get_modified_time()`, `get_md5()` and `get_sha256()` don't find packed files through a prefix into `res://`.
 - Saved `.tres` and `.tscn` files store paths with their prefix; they load only where the same prefix is registered.
+
+### Related
+
+- [Streaming Assets](Streaming-Assets), [PCK Packages](PCK-Packages), [Recursive Directory Listing](Recursive-Directory-Listing).
 
 Issues: #3, #87

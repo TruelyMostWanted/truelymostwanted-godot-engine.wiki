@@ -11,8 +11,10 @@ List every file below a folder with one call, for example all save games, all im
 4\. [Include hidden files](#include-hidden-files)<br>
 5\. [List files in an exported game](#list-files-in-an-exported-game)<br>
 6\. [Reference](#reference)<br>
-7\. [Platforms](#platforms)<br>
-8\. [Limitations](#limitations)
+7\. [Further](#further)<br>
+&emsp;7.1\. [Platforms](#platforms)<br>
+&emsp;7.2\. [Limitations](#limitations)<br>
+&emsp;7.3\. [Related](#related)
 <!-- /toc -->
 
 ## How it works
@@ -104,14 +106,20 @@ In an export, `res://` is the PCK, and the listing shows its entries as stored: 
 | `DirAccess.get_file_extensions_at(dir, recursive)` | Static: the extensions found. |
 | `get_file_paths(recursive, extensions)` | Same on an open `DirAccess`; honors `include_hidden`. |
 
-## Platforms
+## Further
+
+### Platforms
 
 All platforms. Symbolic links and junctions to folders are listed but not entered. On the Web, `res://` comes from the PCK and `user://` from IndexedDB; a large tree blocks the frame in the single-threaded export.
 
-## Limitations
+### Limitations
 
 - No glob patterns, no other sort order, no file watching.
 - A subfolder that can't be read is skipped with a warning; when the start folder can't be opened, the result is empty and an error is printed.
 - The OS takes most of the time: 10,000 files in 500 folders took about 260 ms, against about 455 ms for a loop over `get_files_at()`. Cache the result or use a thread (not on the Web).
+
+### Related
+
+- [Path Prefixes](Path-Prefixes), [File Manifests](File-Manifests).
 
 Issue: #39

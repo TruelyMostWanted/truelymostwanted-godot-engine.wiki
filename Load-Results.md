@@ -11,8 +11,10 @@ When a file fails to load, `load()` returns `null` and the reason only appears i
 4\. [Get the error of a background load](#get-the-error-of-a-background-load)<br>
 5\. [Give callers a message from your own loader](#give-callers-a-message-from-your-own-loader)<br>
 6\. [Reference](#reference)<br>
-7\. [Platforms](#platforms)<br>
-8\. [Limitations](#limitations)
+7\. [Further](#further)<br>
+&emsp;7.1\. [Platforms](#platforms)<br>
+&emsp;7.2\. [Limitations](#limitations)<br>
+&emsp;7.3\. [Related](#related)
 <!-- /toc -->
 
 ## How it works
@@ -221,14 +223,20 @@ Failed loading resource: user://empty.quiz.
 | `ResourceLoader.load_threaded_get_result(path)` | Same for a background load. |
 | `ResourceSaver.save_result(resource, path, flags)` | `ResourceSaveResult` with the same members. |
 
-## Platforms
+## Further
+
+### Platforms
 
 All platforms. In the single-threaded Web export, background loads run on the main thread; the message is collected the same way.
 
-## Limitations
+### Limitations
 
 - Errors are still printed; the result only collects them. Warnings are not collected.
 - Errors printed on a thread that a loader starts itself are not collected.
 - When two callers load the same path at the same time, both get the message of the one load that ran.
+
+### Related
+
+- [ResourceLoadResult](Class-ResourceLoadResult), [ResourceSaveResult](Class-ResourceSaveResult), [Simple Resource Formats](Simple-Resource-Formats), [Loader Index](Loader-Index).
 
 Issue: #70

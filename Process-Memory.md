@@ -10,8 +10,10 @@ Show how much memory the game uses, in release builds too, and with the same num
 3\. [Add memory to the debugger monitors](#add-memory-to-the-debugger-monitors)<br>
 4\. [Print the details](#print-the-details)<br>
 5\. [Reference](#reference)<br>
-6\. [Platforms](#platforms)<br>
-7\. [Limitations](#limitations)
+6\. [Further](#further)<br>
+&emsp;6.1\. [Platforms](#platforms)<br>
+&emsp;6.2\. [Limitations](#limitations)<br>
+&emsp;6.3\. [Related](#related)
 <!-- /toc -->
 
 ## How it works
@@ -113,7 +115,9 @@ for (int i = 0; i < keys.size(); i++) {
 | `OS.get_process_memory_usage()` | One value in bytes, cheap. |
 | `OS.get_process_memory_info()` | `Dictionary` with `resident`, `private`, `heap`, `peak`; `-1` if unknown; slower. |
 
-## Platforms
+## Further
+
+### Platforms
 
 | Platform | Not available (`-1`) |
 |---|---|
@@ -122,9 +126,13 @@ for (int i = 0; i < keys.size(); i++) {
 | macOS, iOS | none |
 | Web | `private`; `resident` is the WebAssembly memory, which only grows |
 
-## Limitations
+### Limitations
 
 - No tracking per allocation and no GPU memory (use `RenderingServer.get_rendering_info()`).
 - All values are bytes.
+
+### Related
+
+- [Performance Recorder](Performance-Recorder) records the memory every frame.
 
 Issue: #77

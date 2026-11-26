@@ -10,8 +10,10 @@ Load items, enemies or level data once and find them later by a short key, a typ
 3\. [Preload at startup](#preload-at-startup)<br>
 4\. [Find resources by pattern and type](#find-resources-by-pattern-and-type)<br>
 5\. [Free the resources of a level](#free-the-resources-of-a-level)<br>
-6\. [Platforms](#platforms)<br>
-7\. [Limitations](#limitations)
+6\. [Further](#further)<br>
+&emsp;6.1\. [Platforms](#platforms)<br>
+&emsp;6.2\. [Limitations](#limitations)<br>
+&emsp;6.3\. [Related](#related)
 <!-- /toc -->
 
 ## How it works
@@ -138,13 +140,19 @@ ResourceDatabase::get_singleton()->remove_matching("res://levels/level1/%");
 
 `clear()` removes everything. `load(path, "", ResourceLoader.CACHE_MODE_REPLACE)` reloads a stored resource in place.
 
-## Platforms
+## Further
+
+### Platforms
 
 All platforms. In the default single-threaded Web export, `preload_from_list()` loads synchronously and blocks; files come from the PCK and `user://`. On Android, iOS and the Web, keep the lists small: everything stored stays in memory.
 
-## Limitations
+### Limitations
 
 - The database is not saved; resources are saved by their own paths.
 - Patterns know only `%`.
+
+### Related
+
+- [File Manifests](File-Manifests), [Load Results](Load-Results).
 
 Issue: #9

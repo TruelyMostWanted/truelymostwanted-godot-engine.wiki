@@ -6,18 +6,20 @@ Mods, DLC, patches and level editors all work with `.pck` files. `PCKPackageServ
 **Contents**
 
 1\. [How it works](#how-it-works)<br>
-2\. [List the files of a mod pack](#list-the-files-of-a-mod-pack)<br>
-3\. [Mount a DLC and unmount it again](#mount-a-dlc-and-unmount-it-again)<br>
-4\. [Add a file to a pack](#add-a-file-to-a-pack)<br>
-5\. [Describe a pack as a .tres file](#describe-a-pack-as-a-tres-file)<br>
-6\. [Edit a pack description in the Inspector](#edit-a-pack-description-in-the-inspector)<br>
-7\. [Build a DLC pack with imported resources](#build-a-dlc-pack-with-imported-resources)<br>
-8\. [Keep DLC content out of the main export](#keep-dlc-content-out-of-the-main-export)<br>
-9\. [Unpack a mod into user://](#unpack-a-mod-into-user)<br>
-10\. [Extract a pack in the editor](#extract-a-pack-in-the-editor)<br>
+2\. [Edit a pack description in the Inspector](#edit-a-pack-description-in-the-inspector)<br>
+3\. [Extract a pack in the editor](#extract-a-pack-in-the-editor)<br>
+4\. [Describe a pack as a .tres file](#describe-a-pack-as-a-tres-file)<br>
+5\. [List the files of a mod pack](#list-the-files-of-a-mod-pack)<br>
+6\. [Mount a DLC and unmount it again](#mount-a-dlc-and-unmount-it-again)<br>
+7\. [Add a file to a pack](#add-a-file-to-a-pack)<br>
+8\. [Build a DLC pack with imported resources](#build-a-dlc-pack-with-imported-resources)<br>
+9\. [Keep DLC content out of the main export](#keep-dlc-content-out-of-the-main-export)<br>
+10\. [Unpack a mod into user://](#unpack-a-mod-into-user)<br>
 11\. [Open an encrypted pack](#open-an-encrypted-pack)<br>
-12\. [Platforms](#platforms)<br>
-13\. [Limitations](#limitations)
+12\. [Further](#further)<br>
+&emsp;12.1\. [Platforms](#platforms)<br>
+&emsp;12.2\. [Limitations](#limitations)<br>
+&emsp;12.3\. [Related](#related)
 <!-- /toc -->
 
 ## How it works
@@ -25,6 +27,74 @@ Mods, DLC, patches and level editors all work with `.pck` files. `PCKPackageServ
 `PCKPackageServer.open()` reads only the header and the file list of a pack and returns a `PCKPackage`; nothing is mounted. Edits to a `PCKPackage` stay in memory until `build()` writes a new pack. `mount()` adds a pack's files to `res://`, and `unmount()` removes them again, so files that a pack replaced come back. `load("res://dlc.pck")` and `ResourceSaver.save(package, "user://dlc.pck")` work too. A `PCKPackage` that was not read from a file is a **description**: it records where each file comes from (a file on disk, data, or a file of a `base_pack`) and is saved as text. `ProjectSettings.load_resource_pack()` still works and calls `mount()`.
 
 Full API: [PCKPackageServer](Class-PCKPackageServer), [PCKPackage](Class-PCKPackage), [PCKPackageEntry](Class-PCKPackageEntry), [PCKExtractResult](Class-PCKExtractResult), [PCKPackageExporter](Class-PCKPackageExporter), [PCKBuildPlan](Class-PCKBuildPlan).
+
+## Edit a pack description in the Inspector
+
+Create a description with **New Resource... > PCKPackage**, or select a `.tres` or `.pck` in the FileSystem dock. The Inspector shows the files with their target path, source, size and an **Encrypt** switch, and the removals below.
+
+![Inspector of a PCKPackage description with three files and one removal](images/PCK-Packages/insp-pck-package-description.png)
+
+1. Drag files and folders from the FileSystem dock onto the list, or use **Add Files...** and **Add Folder...**. The target path is the path relative to `res://`; `.import` and `.uid` files are skipped.
+2. Double-click a target path to rename it.
+3. Tick **Encrypt** for files the pack should encrypt. **Add Removal...** adds paths the pack hides from earlier packs.
+4. **Build Pack...** asks for the `.pck` path and a key and builds the pack. **Use Key from Export Preset** takes the preset's key; the key is not stored.
+
+Every step can be undone with Ctrl+Z; save the description with Ctrl+S. An opened `.pck` is read-only in the Inspector: **Extract...** unpacks it, and **Create Description...** turns it into an editable description.
+
+## Extract a pack in the editor
+
+Right-click a `.pck` in the FileSystem dock and choose **Extract Pack...**, or press **Extract...** in its Inspector. The dialog lists the files with checkboxes and a status, the target folder (default `res://`), what to do with existing files, and **Skip Engine Files**. For an encrypted pack, enter the key or press **Use Key from Export Preset**. After **Extract**, the FileSystem dock is rescanned.
+
+## Describe a pack as a .tres file
+
+A description lists where each file comes from and can be kept in version control. `ResourceSaver.save()` with the extension `.pck` builds it.
+
+**GDScript**
+```gdscript
+var desc := PCKPackage.new()
+desc.base_pack = "res://base.pck"
+desc.add_file("textures/a.png", "res://art/a.png")
+desc.add_file_from_buffer("config.json", "{}".to_utf8_buffer())
+desc.add_removal("old/c.png")
+ResourceSaver.save(desc, "res://packs/dlc.tres")
+ResourceSaver.save(desc, "user://dlc.pck") # builds the pack
+```
+
+**C#**
+```csharp
+var desc = new PCKPackage { BasePack = "res://base.pck" };
+desc.AddFile("textures/a.png", "res://art/a.png");
+desc.AddFileFromBuffer("config.json", "{}".ToUtf8Buffer());
+desc.AddRemoval("old/c.png");
+ResourceSaver.Save(desc, "res://packs/dlc.tres");
+ResourceSaver.Save(desc, "user://dlc.pck");
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<PCKPackage> desc;
+desc.instantiate();
+desc->set_base_pack("res://base.pck");
+desc->add_file("textures/a.png", "res://art/a.png");
+desc->add_file_from_buffer("config.json", String("{}").to_utf8_buffer());
+desc->add_removal("old/c.png");
+ResourceSaver::get_singleton()->save(desc, "res://packs/dlc.tres");
+ResourceSaver::get_singleton()->save(desc, "user://dlc.pck");
+```
+
+A description in a `.tres` file, here with a file taken from the base pack under a new name (`from_pack`):
+
+```ini
+[gd_resource type="PCKPackage" format=3]
+
+[resource]
+base_pack = "res://base.pck"
+alignment = 32
+files = [{"path": "textures/a.png", "source": "res://art/a.png"}, {"path": "config.json", "data": PackedByteArray(123, 125)}, {"path": "new/b.txt", "from_pack": "old/b.txt"}]
+removals = PackedStringArray("old/c.png")
+```
+
+The encryption key is never stored; set it at runtime with `set_key()`. Saving into `res://` works only in the editor.
 
 ## List the files of a mod pack
 
@@ -140,70 +210,6 @@ server->build(package, "user://mods/level_pack_v2.pck");
 
 `build()` checks all sources first: if one is missing, it returns `ERR_FILE_NOT_FOUND` and writes nothing. Building onto the pack it was read from works; building onto a mounted pack returns `ERR_BUSY`.
 
-## Describe a pack as a .tres file
-
-A description lists where each file comes from and can be kept in version control. `ResourceSaver.save()` with the extension `.pck` builds it.
-
-**GDScript**
-```gdscript
-var desc := PCKPackage.new()
-desc.base_pack = "res://base.pck"
-desc.add_file("textures/a.png", "res://art/a.png")
-desc.add_file_from_buffer("config.json", "{}".to_utf8_buffer())
-desc.add_removal("old/c.png")
-ResourceSaver.save(desc, "res://packs/dlc.tres")
-ResourceSaver.save(desc, "user://dlc.pck") # builds the pack
-```
-
-**C#**
-```csharp
-var desc = new PCKPackage { BasePack = "res://base.pck" };
-desc.AddFile("textures/a.png", "res://art/a.png");
-desc.AddFileFromBuffer("config.json", "{}".ToUtf8Buffer());
-desc.AddRemoval("old/c.png");
-ResourceSaver.Save(desc, "res://packs/dlc.tres");
-ResourceSaver.Save(desc, "user://dlc.pck");
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<PCKPackage> desc;
-desc.instantiate();
-desc->set_base_pack("res://base.pck");
-desc->add_file("textures/a.png", "res://art/a.png");
-desc->add_file_from_buffer("config.json", String("{}").to_utf8_buffer());
-desc->add_removal("old/c.png");
-ResourceSaver::get_singleton()->save(desc, "res://packs/dlc.tres");
-ResourceSaver::get_singleton()->save(desc, "user://dlc.pck");
-```
-
-A description in a `.tres` file, here with a file taken from the base pack under a new name (`from_pack`):
-
-```ini
-[gd_resource type="PCKPackage" format=3]
-
-[resource]
-base_pack = "res://base.pck"
-alignment = 32
-files = [{"path": "textures/a.png", "source": "res://art/a.png"}, {"path": "config.json", "data": PackedByteArray(123, 125)}, {"path": "new/b.txt", "from_pack": "old/b.txt"}]
-removals = PackedStringArray("old/c.png")
-```
-
-The encryption key is never stored; set it at runtime with `set_key()`. Saving into `res://` works only in the editor.
-
-## Edit a pack description in the Inspector
-
-Create a description with **New Resource... > PCKPackage**, or select a `.tres` or `.pck` in the FileSystem dock. The Inspector shows the files with their target path, source, size and an **Encrypt** switch, and the removals below.
-
-![Inspector of a PCKPackage description with three files and one removal](images/PCK-Packages/insp-pck-package-description.png)
-
-1. Drag files and folders from the FileSystem dock onto the list, or use **Add Files...** and **Add Folder...**. The target path is the path relative to `res://`; `.import` and `.uid` files are skipped.
-2. Double-click a target path to rename it.
-3. Tick **Encrypt** for files the pack should encrypt. **Add Removal...** adds paths the pack hides from earlier packs.
-4. **Build Pack...** asks for the `.pck` path and a key and builds the pack. **Use Key from Export Preset** takes the preset's key; the key is not stored.
-
-Every step can be undone with Ctrl+Z; save the description with Ctrl+S. An opened `.pck` is read-only in the Inspector: **Extract...** unpacks it, and **Create Description...** turns it into an editable description.
-
 ## Build a DLC pack with imported resources
 
 `build()` copies files as they are. A pack built from `res://art/a.png` then contains the PNG source, but an exported game needs the imported texture and the `.import` file. `PCKPackageExporter` (editor only) builds a description through the export pipeline of an export preset: imported files, converted scenes, tokenized scripts and the files they depend on. For `res://` sources, the target path must be the source path.
@@ -308,10 +314,6 @@ if (!result->is_ok()) {
 
 The filter takes files, folders and patterns with `*` and `?`; empty means all files. For existing files, `EXTRACT_SKIP` (the default) keeps them, `EXTRACT_OVERWRITE` replaces them and `EXTRACT_RENAME` writes the new file as `name_2.ext`. The result lists what was `written`, `skipped` and `renamed`. Exported packs contain imported files, not sources, so their engine files are left out (`skip_engine_files`); packs built from a description extract completely.
 
-## Extract a pack in the editor
-
-Right-click a `.pck` in the FileSystem dock and choose **Extract Pack...**, or press **Extract...** in its Inspector. The dialog lists the files with checkboxes and a status, the target folder (default `res://`), what to do with existing files, and **Skip Engine Files**. For an encrypted pack, enter the key or press **Use Key from Export Preset**. After **Extract**, the FileSystem dock is rescanned.
-
 ## Open an encrypted pack
 
 A key is 64 hexadecimal characters, as for `PCKPacker`; an empty key means the key compiled into the engine. With a wrong key, `open()` returns `null` and prints "wrong key or corrupt data".
@@ -342,11 +344,13 @@ if (package.is_null()) {
 
 `build(package, path, key)` encrypts the files marked as encrypted with `key`. `mount()` always uses the key compiled into the engine.
 
-## Platforms
+## Further
+
+### Platforms
 
 All platforms open, read, build, extract and mount packs. On Android, iOS and the Web, packs are built and extracted into `user://` only; on the Web, `user://` is IndexedDB and is saved in the background. The Inspector editor and `PCKPackageExporter` run in the desktop editor. On Android, files inside the APK but outside a pack have no providing pack (`get_providing_pack()` returns `""`).
 
-## Limitations
+### Limitations
 
 - Call `unmount()` on the main thread, and not while a background load reads from the pack.
 - `read_file()`, `build()` and `extract()` hold one file at a time in memory.
@@ -354,5 +358,9 @@ All platforms open, read, build, extract and mount packs. On Android, iOS and th
 - `extract()` doesn't decompile: imported and converted files of an exported pack don't turn back into sources.
 - A pack has no UID cache: load a resource that exists only in a pack by its path, not by `uid://`.
 - No metadata, versions or dependencies between packs.
+
+### Related
+
+- [Streaming Assets](Streaming-Assets) for files next to the game, [Path Prefixes](Path-Prefixes) for `mods://`, [File Manifests](File-Manifests) to list pack content.
 
 Issues: #10, #83, #84, #85, #86

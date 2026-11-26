@@ -6,12 +6,14 @@ Load 3D models that a player or a mod brings along, and export scenes from an in
 **Contents**
 
 1\. [How it works](#how-it-works)<br>
-2\. [Spawn a model from the mods folder](#spawn-a-model-from-the-mods-folder)<br>
-3\. [Export a scene as GLB](#export-a-scene-as-glb)<br>
-4\. [Load a large model in the background](#load-a-large-model-in-the-background)<br>
-5\. [Change how models are imported at runtime](#change-how-models-are-imported-at-runtime)<br>
-6\. [Platforms](#platforms)<br>
-7\. [Limitations](#limitations)
+2\. [Change how models are imported at runtime](#change-how-models-are-imported-at-runtime)<br>
+3\. [Spawn a model from the mods folder](#spawn-a-model-from-the-mods-folder)<br>
+4\. [Export a scene as GLB](#export-a-scene-as-glb)<br>
+5\. [Load a large model in the background](#load-a-large-model-in-the-background)<br>
+6\. [Further](#further)<br>
+&emsp;6.1\. [Platforms](#platforms)<br>
+&emsp;6.2\. [Limitations](#limitations)<br>
+&emsp;6.3\. [Related](#related)
 <!-- /toc -->
 
 ## How it works
@@ -19,6 +21,31 @@ Load 3D models that a player or a mod brings along, and export scenes from an in
 The runtime loader reads the file with `GLTFDocument` (or `FBXDocument`), builds the scene with `generate_scene()` and packs it into a `PackedScene`. Meshes become `MeshInstance3D` nodes and animations an `AnimationPlayer`. The saver instantiates the scene, writes it with the `GLTFDocument` defaults and frees it again: `.glb` is one binary file, `.gltf` is JSON plus a `<name>0.bin` buffer and image files next to it. Files that the editor imports keep loading as imported scenes ([which files load raw](Loader-Index#load-runtime-files-next-to-imported-ones)). For full control (extensions, buffers instead of files), use `GLTFDocument` and `GLTFState` directly.
 
 Full API: [ResourceLoader](Class-ResourceLoader), [ResourceSaver](Class-ResourceSaver).
+
+## Change how models are imported at runtime
+
+The project settings under **Filesystem > Scene Formats** (with **Advanced Settings** on) apply to every runtime load of glTF and FBX; they are read on each load. For example, to drop all textures of user models and skip animations, set `filesystem/scene_formats/embedded_image_handling` to **Discard All Textures** and `filesystem/scene_formats/import_animations` to `false`.
+
+![Project Settings, section Filesystem > Scene Formats](images/Scene-Formats/ps-filesystem-scene-formats.png)
+
+They can also be changed from code:
+
+**GDScript**
+```gdscript
+ProjectSettings.set_setting("filesystem/scene_formats/import_animations", false)
+```
+
+**C#**
+```csharp
+ProjectSettings.SetSetting("filesystem/scene_formats/import_animations", false);
+```
+
+**C++ (GDExtension)**
+```cpp
+ProjectSettings::get_singleton()->set_setting("filesystem/scene_formats/import_animations", false);
+```
+
+The other settings are `animation_fps` (bake rate, 30), `animation_trimming` and `remove_immutable_tracks`.
 
 ## Spawn a model from the mods folder
 
@@ -118,40 +145,21 @@ Ref<PackedScene> scene = ResourceLoader::get_singleton()->load_threaded_get("use
 add_child(scene->instantiate());
 ```
 
-## Change how models are imported at runtime
+## Further
 
-The project settings under **Filesystem > Scene Formats** (with **Advanced Settings** on) apply to every runtime load of glTF and FBX; they are read on each load. For example, to drop all textures of user models and skip animations, set `filesystem/scene_formats/embedded_image_handling` to **Discard All Textures** and `filesystem/scene_formats/import_animations` to `false`.
-
-![Project Settings, section Filesystem > Scene Formats](images/Scene-Formats/ps-filesystem-scene-formats.png)
-
-They can also be changed from code:
-
-**GDScript**
-```gdscript
-ProjectSettings.set_setting("filesystem/scene_formats/import_animations", false)
-```
-
-**C#**
-```csharp
-ProjectSettings.SetSetting("filesystem/scene_formats/import_animations", false);
-```
-
-**C++ (GDExtension)**
-```cpp
-ProjectSettings::get_singleton()->set_setting("filesystem/scene_formats/import_animations", false);
-```
-
-The other settings are `animation_fps` (bake rate, 30), `animation_trimming` and `remove_immutable_tracks`.
-
-## Platforms
+### Platforms
 
 All platforms load and save glTF/GLB and load FBX. On the Web, files come from `user://` (IndexedDB) and the PCK, and background loads run on the main thread. A large model needs memory for the parsed file and the generated scene at the same time.
 
-## Limitations
+### Limitations
 
 - FBX is read-only.
 - No per-file import options; the project settings apply to all files.
 - Saving writes what `GLTFDocument.append_from_scene()` supports (meshes, materials, skeletons, animations, cameras, lights); other nodes become empty nodes.
 - In the editor, "Save Scene As" still offers `.tscn` and `.scn`; use **Scene > Export As > glTF 2.0 Scene** there.
+
+### Related
+
+- [Image Files](Image-Files), [Loader Index](Loader-Index), [Load Results](Load-Results).
 
 Issue: #95

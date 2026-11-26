@@ -9,8 +9,10 @@ To load a file, `ResourceLoader` has to find the loader that recognizes the path
 2\. [Write a loader that the index finds](#write-a-loader-that-the-index-finds)<br>
 3\. [Change the extensions of a loader at runtime](#change-the-extensions-of-a-loader-at-runtime)<br>
 4\. [Load runtime files next to imported ones](#load-runtime-files-next-to-imported-ones)<br>
-5\. [Platforms](#platforms)<br>
-6\. [Limitations](#limitations)
+5\. [Further](#further)<br>
+&emsp;5.1\. [Platforms](#platforms)<br>
+&emsp;5.2\. [Limitations](#limitations)<br>
+&emsp;5.3\. [Related](#related)
 <!-- /toc -->
 
 ## How it works
@@ -87,7 +89,7 @@ Implement `_recognize_path()` only when the extension is not enough to decide; s
 
 ## Change the extensions of a loader at runtime
 
-The list is read when the loader is added. If your loader returns other extensions later, rebuild the index once (not every frame).
+The list is read when the loader is added. If your own loader (here with an `extensions` list it keeps itself) returns other extensions later, rebuild the index once (not every frame).
 
 **GDScript**
 ```gdscript
@@ -119,15 +121,21 @@ The runtime loaders for [images](Image-Files), [audio](Audio-Files), [video](Vid
 
 In the editor, a `res://` file without a `.import` file is left to the editor's import system.
 
-## Platforms
+## Further
+
+### Platforms
 
 All platforms; core code only. Works in the single-threaded Web export.
 
-## Limitations
+### Limitations
 
 - Savers have no index; they are chosen by the resource, not by the extension.
 - An extension with dots (`tar.gz`) is indexed under its last part (`gz`); the loader still checks the full suffix.
 - A binary resource with an unregistered extension (`data.res.bak`) no longer reports a type in `get_resource_type()`; `load()` never accepted it.
 - Measured on a desktop PC with 10,000 paths and 100 extra C++ loaders at the front: 344 ms without the index, 91 ms with it.
+
+### Related
+
+- [ResourceLoader](Class-ResourceLoader), [ResourceFormatLoader](Class-ResourceFormatLoader), [Load Results](Load-Results), [Simple Resource Formats](Simple-Resource-Formats).
 
 Issues: #34, #53
