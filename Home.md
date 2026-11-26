@@ -11,16 +11,17 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 2\. [Resource loading and saving](#resource-loading-and-saving)<br>
 3\. [ResourceLoader/Saver support](#resourceloadersaver-support)<br>
 4\. [File I/O](#file-io)<br>
-5\. [Packs and streaming](#packs-and-streaming)<br>
-6\. [Settings](#settings)<br>
-7\. [Audio](#audio)<br>
-8\. [2D](#2d)<br>
-9\. [Scene](#scene)<br>
-10\. [Display](#display)<br>
-11\. [Networking](#networking)<br>
-12\. [Random](#random)<br>
-13\. [Performance](#performance)<br>
-14\. [For contributors](#for-contributors)
+5\. [Databases](#databases)<br>
+6\. [Packs and streaming](#packs-and-streaming)<br>
+7\. [Settings](#settings)<br>
+8\. [Audio](#audio)<br>
+9\. [2D](#2d)<br>
+10\. [Scene](#scene)<br>
+11\. [Display](#display)<br>
+12\. [Networking](#networking)<br>
+13\. [Random](#random)<br>
+14\. [Performance](#performance)<br>
+15\. [For contributors](#for-contributors)
 <!-- /toc -->
 
 ## Text serialization
@@ -68,6 +69,12 @@ File formats that `ResourceLoader.load()` and `ResourceSaver.save()` handle at r
 | File manifests: load the files of folders and lists, watch folders | [File Manifests](File-Manifests) | [`FilesManifest`](Class-FilesManifest), [`FilesManifestServer`](Class-FilesManifestServer), [`FilesManifestValidation`](Class-FilesManifestValidation), [`ResourceLoader`](Class-ResourceLoader) | done |
 | Recursive file and folder listing | [Recursive Directory Listing](Recursive-Directory-Listing) | [`DirAccess`](Class-DirAccess) | done |
 | Process memory usage on all platforms | [Process Memory](Process-Memory) | [`OS`](Class-OS) | done |
+
+## Databases
+
+| Feature | Guide | Classes | Status |
+|---|---|---|---|
+| SQLite databases in `user://`, `res://` and PCKs: queries, prepared statements, transactions | [SQLite](SQLite) | [`SQLiteDatabase`](Class-SQLiteDatabase), [`SQLiteStatement`](Class-SQLiteStatement) | done |
 
 ## Packs and streaming
 

@@ -32,6 +32,9 @@
 - [Recursive Directory Listing](Recursive-Directory-Listing)
 - [Process Memory](Process-Memory)
 
+**Databases**
+- [SQLite](SQLite)
+
 **Packs and streaming**
 - [PCK Packages](PCK-Packages)
 - [Streaming Assets](Streaming-Assets)
@@ -172,6 +175,8 @@
 - [SettingsServer](Class-SettingsServer)
 - [SettingsServerManager](Class-SettingsServerManager)
 - [SpriteSheet](Class-SpriteSheet)
+- [SQLiteDatabase](Class-SQLiteDatabase)
+- [SQLiteStatement](Class-SQLiteStatement)
 - [StreamingAssetsExportPlugin](Class-StreamingAssetsExportPlugin)
 - [StreamingAssetsPackBuilder](Class-StreamingAssetsPackBuilder)
 - [StreamingAssetsServer](Class-StreamingAssetsServer)
