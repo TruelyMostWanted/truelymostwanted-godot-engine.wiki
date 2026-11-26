@@ -1,0 +1,62 @@
+# FlowEndNode
+
+**Inherits:** [FlowNode](Class-FlowNode) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+
+Ends a [FlowGraph](Class-FlowGraph), or returns from a [FlowSubgraphNode](Class-FlowSubgraphNode).
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [end_name](#end_name)
+<!-- /toc -->
+
+## Description
+
+The end node has one flow input port, `in`, and no outputs. When the execution reaches it, the graph is finished. The optional `end_name` tells the caller which end was reached, which is useful when a graph has several ends, for example a dialogue with different outcomes. When a graph runs as a [FlowSubgraphNode](Class-FlowSubgraphNode), its end nodes are where it returns to the calling graph.
+
+Its runtime behavior comes with the playback, which is a later feature; until then the node only has its properties and ports.
+
+**GDScript**
+```gdscript
+var end_node := FlowEndNode.new()
+end_node.end_name = &"won"
+graph.add_node(end_node)
+```
+
+**C#**
+```csharp
+var endNode = new FlowEndNode { EndName = "won" };
+graph.AddNode(endNode);
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<FlowEndNode> end_node;
+end_node.instantiate();
+end_node->set_end_name("won");
+graph->add_node(end_node);
+```
+
+## Tutorials
+
+- [Guide: 255-feature-flow-graph](Flow-Graphs)
+
+## Properties
+
+| Type | Name | Default |
+|---|---|---|
+| `StringName` | [end_name](#end_name) | `&""` |
+
+## Property Descriptions
+
+### end_name
+
+`StringName` **end_name** = `&""`
+- `void set_end_name(value: StringName)`
+- `StringName get_end_name()`
+
+The name of this end. It is shown in the graph node and is available to the playback to tell which end was reached. May be empty.

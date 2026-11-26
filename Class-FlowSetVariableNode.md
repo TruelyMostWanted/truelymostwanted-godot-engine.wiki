@@ -1,0 +1,46 @@
+# FlowSetVariableNode
+
+**Inherits:** [FlowVariableNode](Class-FlowVariableNode) < [FlowNode](Class-FlowNode) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+
+Writes a value into a variable.
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)
+<!-- /toc -->
+
+## Description
+
+The set variable node has the flow input `in`, the data input `value` (any type) and the flow output `out`. When the execution reaches it, the value of `value` is stored in the variable [`FlowVariableNode.variable_name`](Class-FlowVariableNode#variable_name) of the blackboard and the execution continues at `out`.
+
+Its runtime behavior comes with the playback, which is a later feature; until then the node only has its properties and ports.
+
+**GDScript**
+```gdscript
+var set_gold := FlowSetVariableNode.new()
+set_gold.variable_name = &"gold"
+var set_id := graph.add_node(set_gold)
+graph.connect_nodes(expression_id, "result", set_id, "value")
+```
+
+**C#**
+```csharp
+var setGold = new FlowSetVariableNode { VariableName = "gold" };
+int setId = graph.AddNode(setGold);
+graph.ConnectNodes(expressionId, "result", setId, "value");
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<FlowSetVariableNode> set_gold;
+set_gold.instantiate();
+set_gold->set_variable_name("gold");
+int set_id = graph->add_node(set_gold);
+graph->connect_nodes(expression_id, "result", set_id, "value");
+```
+
+## Tutorials
+
+- [Guide: 255-feature-flow-graph](Flow-Graphs)

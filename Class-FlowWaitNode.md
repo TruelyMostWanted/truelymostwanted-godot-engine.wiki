@@ -1,0 +1,62 @@
+# FlowWaitNode
+
+**Inherits:** [FlowNode](Class-FlowNode) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+
+Waits a number of seconds before the execution continues.
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [seconds](#seconds)
+<!-- /toc -->
+
+## Description
+
+The wait node has the flow input `in` and the flow output `out`. When the execution reaches it, the playback pauses the graph for `seconds` and then continues at `out`.
+
+Its runtime behavior comes with the playback, which is a later feature; until then the node only has its properties and ports.
+
+**GDScript**
+```gdscript
+var wait := FlowWaitNode.new()
+wait.seconds = 2.5
+graph.add_node(wait)
+```
+
+**C#**
+```csharp
+var wait = new FlowWaitNode { Seconds = 2.5 };
+graph.AddNode(wait);
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<FlowWaitNode> wait;
+wait.instantiate();
+wait->set_seconds(2.5);
+graph->add_node(wait);
+```
+
+## Tutorials
+
+- [Guide: 255-feature-flow-graph](Flow-Graphs)
+
+## Properties
+
+| Type | Name | Default |
+|---|---|---|
+| `float` | [seconds](#seconds) | `1.0` |
+
+## Property Descriptions
+
+### seconds
+
+`float` **seconds** = `1.0`
+- `void set_seconds(value: float)`
+- `float get_seconds()`
+
+The time to wait, in seconds. Negative values are set to `0.0`.

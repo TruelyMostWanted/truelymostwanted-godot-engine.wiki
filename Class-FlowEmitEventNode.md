@@ -1,0 +1,77 @@
+# FlowEmitEventNode
+
+**Inherits:** [FlowNode](Class-FlowNode) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+
+Emits a named event with arguments to the game.
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [arguments](#arguments)<br>
+&emsp;4.2\. [event_name](#event_name)
+<!-- /toc -->
+
+## Description
+
+The emit event node tells the game that something happened, for example `give_item` with the arguments `sword` and `1`. It has the flow input `in` and the flow output `out`. The event is delivered through the playback (its `event_emitted` signal); the graph itself has no knowledge of the game. An empty `event_name` is a configuration warning.
+
+Its runtime behavior comes with the playback, which is a later feature; until then the node only has its properties and ports.
+
+**GDScript**
+```gdscript
+var event := FlowEmitEventNode.new()
+event.event_name = &"give_item"
+event.arguments = ["sword", 1]
+graph.add_node(event)
+```
+
+**C#**
+```csharp
+var eventNode = new FlowEmitEventNode { EventName = "give_item", Arguments = ["sword", 1] };
+graph.AddNode(eventNode);
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<FlowEmitEventNode> event_node;
+event_node.instantiate();
+event_node->set_event_name("give_item");
+Array arguments;
+arguments.push_back("sword");
+arguments.push_back(1);
+event_node->set_arguments(arguments);
+graph->add_node(event_node);
+```
+
+## Tutorials
+
+- [Guide: 255-feature-flow-graph](Flow-Graphs)
+
+## Properties
+
+| Type | Name | Default |
+|---|---|---|
+| `Array` | [arguments](#arguments) | `[]` |
+| `StringName` | [event_name](#event_name) | `&""` |
+
+## Property Descriptions
+
+### arguments
+
+`Array` **arguments** = `[]`
+- `void set_arguments(value: Array)`
+- `Array get_arguments()`
+
+The arguments that are delivered together with the event. They are stored as written; there is no per-argument port.
+
+### event_name
+
+`StringName` **event_name** = `&""`
+- `void set_event_name(value: StringName)`
+- `StringName get_event_name()`
+
+The name of the event.

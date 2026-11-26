@@ -1,0 +1,96 @@
+# FlowExpressionNode
+
+**Inherits:** [FlowNode](Class-FlowNode) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+
+Evaluates a Godot `Expression` and outputs the result.
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [expression](#expression)<br>
+&emsp;4.2\. [input_names](#input_names)<br>
+&emsp;4.3\. [result_type](#result_type)
+<!-- /toc -->
+
+## Description
+
+The expression node computes a value from its inputs. `expression` is a Godot `Expression`; every name in `input_names` becomes a data input port of that name (type: any), and can be used as a variable in the expression. The single data output port is `result`, with the type `result_type`. The node has no flow ports, so it is evaluated on demand when another node reads its `result`.
+
+The ports follow `input_names` and `result_type` automatically. If you change them while connections exist, connections to ports that no longer exist are reported by [`FlowGraph.validate()`](Class-FlowGraph#validate) as `FlowGraphValidation.ISSUE_KIND_UNKNOWN_PORT`. An empty or unparsable expression is reported as a configuration warning ([`FlowNode.get_configuration_warnings()`](Class-FlowNode#get_configuration_warnings)).
+
+Its runtime behavior comes with the playback, which is a later feature; until then the node only has its properties and ports.
+
+**GDScript**
+```gdscript
+var expression := FlowExpressionNode.new()
+expression.input_names = PackedStringArray(["gold", "price"])
+expression.expression = "gold >= price"
+expression.result_type = TYPE_BOOL
+var expression_id := graph.add_node(expression)
+graph.connect_nodes(expression_id, "result", branch_id, "condition")
+```
+
+**C#**
+```csharp
+var expression = new FlowExpressionNode
+{
+    InputNames = ["gold", "price"],
+    Expression = "gold >= price",
+    ResultType = Variant.Type.Bool,
+};
+int expressionId = graph.AddNode(expression);
+graph.ConnectNodes(expressionId, "result", branchId, "condition");
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<FlowExpressionNode> expression;
+expression.instantiate();
+expression->set_input_names(PackedStringArray({ "gold", "price" }));
+expression->set_expression("gold >= price");
+expression->set_result_type(Variant::BOOL);
+int expression_id = graph->add_node(expression);
+graph->connect_nodes(expression_id, "result", branch_id, "condition");
+```
+
+## Tutorials
+
+- [Guide: 255-feature-flow-graph](Flow-Graphs)
+
+## Properties
+
+| Type | Name | Default |
+|---|---|---|
+| `String` | [expression](#expression) | `""` |
+| `PackedStringArray` | [input_names](#input_names) | `PackedStringArray()` |
+| `Variant.Type` | [result_type](#result_type) | `0` |
+
+## Property Descriptions
+
+### expression
+
+`String` **expression** = `""`
+- `void set_expression(value: String)`
+- `String get_expression()`
+
+The expression text, in the syntax of `Expression`. Shown as a single line in the graph node.
+
+### input_names
+
+`PackedStringArray` **input_names** = `PackedStringArray()`
+- `void set_input_names(value: PackedStringArray)`
+- `PackedStringArray get_input_names()`
+
+The names of the input variables. One data input port is created per name. Changing the array refreshes the ports of the node.
+
+### result_type
+
+`Variant.Type` **result_type** = `0`
+- `void set_result_type(value: Variant.Type)`
+- `Variant.Type get_result_type()`
+
+The `Variant.Type` of the data output `result`. `TYPE_NIL` means any type. Connections to typed inputs are only accepted when the types fit, so set it for expressions that feed a typed input such as the `condition` of a [FlowBranchNode](Class-FlowBranchNode).

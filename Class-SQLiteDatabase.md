@@ -1,6 +1,6 @@
 # SQLiteDatabase
 
-**Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
+**Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 A connection to an SQLite database file.
 
@@ -18,17 +18,23 @@ A connection to an SQLite database file.
 &emsp;5.3\. [commit](#commit)<br>
 &emsp;5.4\. [execute](#execute)<br>
 &emsp;5.5\. [get_changes](#get_changes)<br>
-&emsp;5.6\. [get_last_error](#get_last_error)<br>
-&emsp;5.7\. [get_last_error_message](#get_last_error_message)<br>
-&emsp;5.8\. [get_last_insert_rowid](#get_last_insert_rowid)<br>
-&emsp;5.9\. [get_open_mode](#get_open_mode)<br>
-&emsp;5.10\. [get_path](#get_path)<br>
-&emsp;5.11\. [is_in_transaction](#is_in_transaction)<br>
-&emsp;5.12\. [is_open](#is_open)<br>
-&emsp;5.13\. [open](#open)<br>
-&emsp;5.14\. [prepare](#prepare)<br>
-&emsp;5.15\. [query](#query)<br>
-&emsp;5.16\. [rollback](#rollback)
+&emsp;5.6\. [get_column_count](#get_column_count)<br>
+&emsp;5.7\. [get_column_names](#get_column_names)<br>
+&emsp;5.8\. [get_columns](#get_columns)<br>
+&emsp;5.9\. [get_database_path](#get_database_path)<br>
+&emsp;5.10\. [get_last_error](#get_last_error)<br>
+&emsp;5.11\. [get_last_error_message](#get_last_error_message)<br>
+&emsp;5.12\. [get_last_insert_rowid](#get_last_insert_rowid)<br>
+&emsp;5.13\. [get_open_mode](#get_open_mode)<br>
+&emsp;5.14\. [get_row_count](#get_row_count)<br>
+&emsp;5.15\. [get_table_names](#get_table_names)<br>
+&emsp;5.16\. [has_table](#has_table)<br>
+&emsp;5.17\. [is_in_transaction](#is_in_transaction)<br>
+&emsp;5.18\. [is_open](#is_open)<br>
+&emsp;5.19\. [open](#open)<br>
+&emsp;5.20\. [prepare](#prepare)<br>
+&emsp;5.21\. [query](#query)<br>
+&emsp;5.22\. [rollback](#rollback)
 <!-- /toc -->
 
 ## Description
@@ -88,7 +94,52 @@ Methods return an `Error`; `get_last_error_message()` gives the details of the l
 
 The build includes FTS5 full-text search, the JSON functions and the math functions. Write-ahead logging (WAL) and loadable extensions are not available. Locks are not used: open each database file through one `SQLiteDatabase` at a time, and use one `SQLiteDatabase` from one thread at a time.
 
-**Note:** Databases in `res://` are read-only, also in the editor. To modify a database shipped with the project, copy it to `user://` first, for example with `DirAccess.copy_absolute()`.
+`SQLiteDatabase` is a [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html): files ending in `.db`, `.sqlite`, `.sqlite3` or `.db3` can be loaded with `load()` or assigned to an exported property. Loading only creates the object; [open](#open) without a path then opens the loaded file. In the editor, selecting such a file shows its tables in the Inspector; the **Edit** button next to a table opens a window to edit, insert and delete its rows. The files are exported as they are.
+
+**GDScript**
+```gdscript
+var db: SQLiteDatabase = load("res://data/items.db")
+db.open() # Read-only, like every file in res://.
+for table in db.get_table_names():
+	print(table, ": ", db.get_row_count(table), " rows")
+for column in db.get_columns("items"):
+	print(column.name, " ", column.declared_type, " key: ", column.primary_key_index)
+```
+
+**C#**
+```csharp
+var db = GD.Load<SQLiteDatabase>("res://data/items.db");
+db.Open(); // Read-only, like every file in res://.
+foreach (string table in db.GetTableNames())
+{
+    GD.Print(table, ": ", db.GetRowCount(table), " rows");
+}
+foreach (SQLiteColumn column in db.GetColumns("items"))
+{
+    GD.Print(column.Name, " ", column.DeclaredType, " key: ", column.PrimaryKeyIndex);
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<SQLiteDatabase> db = ResourceLoader::get_singleton()->load("res://data/items.db");
+db->open(); // Read-only, like every file in res://.
+PackedStringArray tables = db->get_table_names();
+for (const String &table : tables) {
+	UtilityFunctions::print(table, ": ", db->get_row_count(table), " rows");
+}
+TypedArray<SQLiteColumn> columns = db->get_columns("items");
+for (int i = 0; i < columns.size(); i++) {
+	Ref<SQLiteColumn> column = columns[i];
+	UtilityFunctions::print(column->get_name(), " ", column->get_declared_type(), " key: ", column->get_primary_key_index());
+}
+```
+
+The schema methods ([get_table_names](#get_table_names), [has_table](#has_table), [get_columns](#get_columns), [get_column_names](#get_column_names), [get_column_count](#get_column_count), [get_row_count](#get_row_count)) take plain table names (no schema prefix) and never paste them into SQL unquoted. For an unknown table they return an empty result or `-1` and set [get_last_error](#get_last_error) to `ERR_DOES_NOT_EXIST`.
+
+**Note:** `load()` returns the same object for the same file while it is in use. For a second, separate connection, create one with `SQLiteDatabase.new()` and open the path explicitly.
+
+**Note:** Databases in `res://` are read-only for scripts, also in the editor (the Inspector's table editor can still change them). To modify a database shipped with the project, copy it to `user://` first, for example with `DirAccess.copy_absolute()`.
 
 **Note:** On the Web, the rollback journal is kept in memory and the database file is written to IndexedDB on every commit.
 
@@ -105,14 +156,20 @@ The build includes FTS5 full-text search, the JSON functions and the math functi
 | `Error` | [commit](#commit)() |
 | `Error` | [execute](#execute)(sql: `String`, params: `Variant` = `null`) |
 | `int` | [get_changes](#get_changes)() const |
+| `int` | [get_column_count](#get_column_count)(table: `String`) |
+| `PackedStringArray` | [get_column_names](#get_column_names)(table: `String`) |
+| `Array[SQLiteColumn]` | [get_columns](#get_columns)(table: `String`) |
+| `String` | [get_database_path](#get_database_path)() const |
 | `Error` | [get_last_error](#get_last_error)() const |
 | `String` | [get_last_error_message](#get_last_error_message)() const |
 | `int` | [get_last_insert_rowid](#get_last_insert_rowid)() const |
 | `SQLiteDatabase.OpenMode` | [get_open_mode](#get_open_mode)() const |
-| `String` | [get_path](#get_path)() const |
+| `int` | [get_row_count](#get_row_count)(table: `String`) |
+| `PackedStringArray` | [get_table_names](#get_table_names)() |
+| `bool` | [has_table](#has_table)(table: `String`) |
 | `bool` | [is_in_transaction](#is_in_transaction)() const |
 | `bool` | [is_open](#is_open)() const |
-| `Error` | [open](#open)(path: `String`, mode: `SQLiteDatabase.OpenMode` = `2`) |
+| `Error` | [open](#open)(path: `String` = `""`, mode: `SQLiteDatabase.OpenMode` = `2`) |
 | `SQLiteStatement` | [prepare](#prepare)(sql: `String`) |
 | `Array[Dictionary]` | [query](#query)(sql: `String`, params: `Variant` = `null`) |
 | `Error` | [rollback](#rollback)() |
@@ -163,6 +220,53 @@ Returns `OK` on success, `ERR_UNCONFIGURED` if the database is not open, `ERR_IN
 
 Returns the number of rows inserted, changed or deleted by the last `INSERT`, `UPDATE` or `DELETE` statement.
 
+### get_column_count
+
+`int` **get_column_count**(table: `String`)
+
+Returns the number of columns of `table`, or `-1` if there is no such table.
+
+### get_column_names
+
+`PackedStringArray` **get_column_names**(table: `String`)
+
+Returns the names of the columns of `table` in table order. Empty if there is no such table.
+
+### get_columns
+
+`Array[SQLiteColumn]` **get_columns**(table: `String`)
+
+Returns the columns of `table` in table order, as [SQLiteColumn](Class-SQLiteColumn) objects with their declared type, affinity, `NOT NULL` constraint, default value and position in the primary key. Empty if there is no such table. C#: `Godot.Collections.Array<SQLiteColumn>`.
+
+**GDScript**
+```gdscript
+for column in db.get_columns("items"):
+	print(column.name, " ", column.declared_type, " key: ", column.primary_key_index)
+```
+
+**C#**
+```csharp
+foreach (SQLiteColumn column in db.GetColumns("items"))
+{
+    GD.Print(column.Name, " ", column.DeclaredType, " key: ", column.PrimaryKeyIndex);
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+TypedArray<SQLiteColumn> columns = db->get_columns("items");
+for (int i = 0; i < columns.size(); i++) {
+	Ref<SQLiteColumn> column = columns[i];
+	UtilityFunctions::print(column->get_name(), " ", column->get_declared_type(), " key: ", column->get_primary_key_index());
+}
+```
+
+### get_database_path
+
+`String` **get_database_path**() const
+
+Returns the path the database was opened with, or an empty string if it is not open. Unlike [Resource.resource_path](https://docs.godotengine.org/en/stable/classes/class_resource.html#class-resource-property-resource-path), which is the file the resource was loaded from, this is also set for a database created with `SQLiteDatabase.new()`.
+
 ### get_last_error
 
 `Error` **get_last_error**() const
@@ -187,11 +291,25 @@ Returns the `rowid` of the last row inserted through this connection, or `0` if 
 
 Returns the mode the database was opened with.
 
-### get_path
+### get_row_count
 
-`String` **get_path**() const
+`int` **get_row_count**(table: `String`)
 
-Returns the path the database was opened with, or an empty string if it is not open.
+Returns the number of rows in `table` (`SELECT COUNT(*)`), or `-1` if there is no such table.
+
+**Note:** SQLite reads the whole table to count its rows, which takes a while for big tables.
+
+### get_table_names
+
+`PackedStringArray` **get_table_names**()
+
+Returns the names of the tables in the database, sorted by name. Virtual tables (such as FTS5 tables) are included; views, SQLite's internal `sqlite_*` tables and the shadow tables of virtual tables are not.
+
+### has_table
+
+`bool` **has_table**(table: `String`)
+
+Returns `true` if the database has a table named `table`, ignoring case like SQLite does. Only tables listed by [get_table_names](#get_table_names) count.
 
 ### is_in_transaction
 
@@ -207,9 +325,11 @@ Returns `true` if the database is open.
 
 ### open
 
-`Error` **open**(path: `String`, mode: `SQLiteDatabase.OpenMode` = `2`)
+`Error` **open**(path: `String` = `""`, mode: `SQLiteDatabase.OpenMode` = `2`)
 
 Opens the database at `path`, closing a database that is already open. `path` can be any path `FileAccess` can open, such as `user://save.db` or `res://data/items.db`.
+
+If `path` is empty, opens the file this resource was loaded from (see [Resource.resource_path](https://docs.godotengine.org/en/stable/classes/class_resource.html#class-resource-property-resource-path)). A loaded file in `res://` then always opens with `OPEN_MODE_READ_ONLY`. Returns `ERR_INVALID_PARAMETER` if the database was not loaded from a file.
 
 Returns `ERR_FILE_NOT_FOUND` if the file does not exist and `mode` is not `OPEN_MODE_CREATE`, `ERR_FILE_NO_PERMISSION` for a writable mode on a `res://` path, `ERR_FILE_CORRUPT` if the file is not an SQLite database, and `ERR_FILE_CANT_OPEN` if the file can't be opened.
 

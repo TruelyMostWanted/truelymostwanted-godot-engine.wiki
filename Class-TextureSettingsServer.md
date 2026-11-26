@@ -44,7 +44,9 @@ Settings server for texture filtering (anisotropic filtering, mipmap bias, proje
 &emsp;6.25\. [set_sdf_scale](#set_sdf_scale)<br>
 &emsp;6.26\. [set_snap_2d_transforms_to_pixel](#set_snap_2d_transforms_to_pixel)<br>
 &emsp;6.27\. [set_snap_2d_vertices_to_pixel](#set_snap_2d_vertices_to_pixel)<br>
-&emsp;6.28\. [set_texture_mipmap_bias](#set_texture_mipmap_bias)
+&emsp;6.28\. [set_texture_mipmap_bias](#set_texture_mipmap_bias)<br>
+7\. [Property Descriptions](#property-descriptions)<br>
+&emsp;7.1\. [viewport_target](#viewport_target)
 <!-- /toc -->
 
 ## Description
@@ -53,7 +55,7 @@ Settings server for texture filtering (anisotropic filtering, mipmap bias, proje
 
 When the game starts, the stored values are applied in `SettingsServer.APPLY_PHASE_SCENE`, after the root viewport exists and before the main scene is loaded. Values set earlier wait until then. The defaults are the project settings (`ProjectSettings.rendering/textures/default_filters/anisotropic_filtering_level`, `ProjectSettings.rendering/textures/default_filters/texture_mipmap_bias`, `ProjectSettings.rendering/textures/light_projectors/filter`, `ProjectSettings.rendering/textures/decals/filter`, `ProjectSettings.rendering/textures/canvas_textures/default_texture_filter`, `ProjectSettings.rendering/textures/canvas_textures/default_texture_repeat`, `ProjectSettings.rendering/2d/snap/snap_2d_transforms_to_pixel`, `ProjectSettings.rendering/2d/snap/snap_2d_vertices_to_pixel`, `ProjectSettings.rendering/2d/sdf/oversize`, `ProjectSettings.rendering/2d/sdf/scale`, `ProjectSettings.rendering/2d/shadow_atlas/size`), with their feature overrides such as `.mobile`.
 
-**Further viewports:** the per-viewport values also go to the viewports added with `add_viewport()` and to every [Viewport](https://docs.godotengine.org/en/stable/classes/class_viewport.html) in the group `get_viewport_group()`, for example a [SubViewport](https://docs.godotengine.org/en/stable/classes/class_subviewport.html) that renders a pixel-art game at a low resolution.
+**Further viewports:** the per-viewport values also go to the viewports added with `add_viewport()` and, by `viewport_target`, to every [Viewport](https://docs.godotengine.org/en/stable/classes/class_viewport.html) in the group `get_viewport_group()` (the default) or to every viewport in [ViewportServer](Class-ViewportServer), for example a [SubViewport](https://docs.godotengine.org/en/stable/classes/class_subviewport.html) that renders a pixel-art game at a low resolution.
 
 **Renderers:** every value works in every renderer, except the light projector filter and the decal filter, which the Compatibility renderer (default in the Web export) ignores. `SettingsServer.is_value_supported()` returns `false` for them there and `get_unsupported_setting_names()` lists them, so that a settings menu can gray them out. Such values are still stored, but not pushed; a warning names them once.
 
@@ -114,7 +116,9 @@ if (TextureSettingsServer::is_renderer_supported("decal_filter")) {
 
 ## Properties
 
-None.
+| Type | Name | Default |
+|---|---|---|
+| `SettingsServer.ViewportTargetMode` | [viewport_target](#viewport_target) |  |
 
 ## Methods
 
@@ -231,7 +235,7 @@ Returns the names of the values the current renderer ignores, for example to gra
 ### get_viewport_group
 `StringName` **get_viewport_group**() static
 
-Returns the group `&"texture_settings"`. Every [Viewport](https://docs.godotengine.org/en/stable/classes/class_viewport.html) in this group gets the per-viewport values when it enters the tree and every later change while it is in the tree, without `add_viewport()`.
+Returns the group `&"texture_settings"`. With `viewport_target` `SettingsServer.VIEWPORT_TARGET_GROUP` (the default), every [Viewport](https://docs.godotengine.org/en/stable/classes/class_viewport.html) in this group gets the per-viewport values when it enters the tree and every later change while it is in the tree, without `add_viewport()`.
 
 ### has_viewport
 `bool` **has_viewport**(viewport: `Viewport`) const
@@ -312,3 +316,14 @@ Sets the snapping of 2D vertices to pixels (setting `"snap_2d_vertices_to_pixel"
 `void` **set_texture_mipmap_bias**(bias: `float`)
 
 Sets the texture mipmap bias (setting `"texture_mipmap_bias"`). See `TextureSettings.texture_mipmap_bias`.
+
+## Property Descriptions
+
+### viewport_target
+`SettingsServer.ViewportTargetMode` **viewport_target**
+- `void set_viewport_target(value: SettingsServer.ViewportTargetMode)`
+- `SettingsServer.ViewportTargetMode get_viewport_target()`
+
+Which viewports get the per-viewport values besides the root viewport and the viewports added with `add_viewport()`: `SettingsServer.VIEWPORT_TARGET_GROUP` (the default) the viewports in the group `get_viewport_group()`, `SettingsServer.VIEWPORT_TARGET_ALL_VIEWPORTS` every viewport in [ViewportServer](Class-ViewportServer), `SettingsServer.VIEWPORT_TARGET_ROOT_ONLY` no others. Viewports that enter the tree later get the values if they are targets.
+
+When the target changes, the viewports that are targets now get the current values at once; viewports that stop being targets keep the values they have. This is a choice of the game, not a player setting: it is not stored in the settings file. Set it in an autoload, for example. In the editor, `SettingsServer.VIEWPORT_TARGET_ALL_VIEWPORTS` also reaches the editor's own viewports.

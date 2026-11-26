@@ -11,7 +11,8 @@ Render scale, anti-aliasing, mesh LOD, variable rate shading and occlusion culli
 4\. [The file](#the-file)<br>
 5\. [Using the API](#using-the-api)<br>
 6\. [A render scale slider](#a-render-scale-slider)<br>
-7\. [Further](#further)
+7\. [Viewport target](#viewport-target)<br>
+8\. [Further](#further)
 <!-- /toc -->
 
 ## The rendering project settings
@@ -279,10 +280,37 @@ public:
 };
 ```
 
+## Viewport target
+
+By default the values reach the root viewport and the viewports in the server's group. Set `viewport_target` to choose other viewports (see [Viewport Registry](Viewport-Registry#graphics-settings-for-every-viewport)):
+
+| `viewport_target` | Also gets the values |
+|---|---|
+| `VIEWPORT_TARGET_ROOT_ONLY` | nothing else |
+| `VIEWPORT_TARGET_GROUP` (default) | every viewport in the server's group |
+| `VIEWPORT_TARGET_ALL_VIEWPORTS` | every viewport in `ViewportServer` |
+
+**GDScript**
+```gdscript
+RenderQualitySettingsServer.viewport_target = SettingsServer.VIEWPORT_TARGET_ALL_VIEWPORTS
+```
+
+**C#**
+```csharp
+RenderQualitySettingsServer.ViewportTarget = SettingsServer.ViewportTargetMode.AllViewports;
+```
+
+**C++ (GDExtension)**
+```cpp
+RenderQualitySettingsServer::get_singleton()->set_viewport_target(SettingsServer::VIEWPORT_TARGET_ALL_VIEWPORTS);
+```
+
+The target is a choice of the game, not a player setting, and is not saved: set it in an autoload. Only [RenderQualitySettingsServer](Class-RenderQualitySettingsServer), [ShadowSettingsServer](Class-ShadowSettingsServer) and [TextureSettingsServer](Class-TextureSettingsServer) have it.
+
 ## Further
 
 - [Settings Servers](Settings-Servers): [Apply and Cancel buttons](Settings-Servers#add-apply-and-cancel-buttons), [failed loads](Settings-Servers#react-when-a-file-cant-be-loaded-or-saved).
 - [Graphics Presets](Graphics-Presets): Low, Medium, High and Ultra set these values together with textures, shadows and effects.
 - Class reference: [RenderQualitySettingsServer](Class-RenderQualitySettingsServer), [RenderQualitySettings](Class-RenderQualitySettings), [SettingsServer](Class-SettingsServer).
 
-Issues: #21, #173
+Issues: #21, #173, #251

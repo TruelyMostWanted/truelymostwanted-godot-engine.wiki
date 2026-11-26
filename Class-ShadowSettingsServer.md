@@ -36,7 +36,9 @@ Settings server for the shadow atlases (size, bit depth, quadrant subdivisions) 
 &emsp;6.17\. [set_positional_shadow_atlas_16_bits](#set_positional_shadow_atlas_16_bits)<br>
 &emsp;6.18\. [set_positional_shadow_atlas_quadrant_subdiv](#set_positional_shadow_atlas_quadrant_subdiv)<br>
 &emsp;6.19\. [set_positional_shadow_atlas_size](#set_positional_shadow_atlas_size)<br>
-&emsp;6.20\. [set_positional_soft_shadow_filter_quality](#set_positional_soft_shadow_filter_quality)
+&emsp;6.20\. [set_positional_soft_shadow_filter_quality](#set_positional_soft_shadow_filter_quality)<br>
+7\. [Property Descriptions](#property-descriptions)<br>
+&emsp;7.1\. [viewport_target](#viewport_target)
 <!-- /toc -->
 
 ## Description
@@ -45,7 +47,7 @@ Settings server for the shadow atlases (size, bit depth, quadrant subdivisions) 
 
 When the game starts, the stored values are applied in `SettingsServer.APPLY_PHASE_SCENE`, after the root viewport exists and before the main scene is loaded. Values set earlier wait until then. The defaults are the project settings (`ProjectSettings.rendering/lights_and_shadows/directional_shadow/size`, `ProjectSettings.rendering/lights_and_shadows/directional_shadow/16_bits`, `ProjectSettings.rendering/lights_and_shadows/directional_shadow/soft_shadow_filter_quality`, `ProjectSettings.rendering/lights_and_shadows/positional_shadow/atlas_size`, `ProjectSettings.rendering/lights_and_shadows/positional_shadow/atlas_16_bits`, `ProjectSettings.rendering/lights_and_shadows/positional_shadow/atlas_quadrant_0_subdiv` to `ProjectSettings.rendering/lights_and_shadows/positional_shadow/atlas_quadrant_3_subdiv`, `ProjectSettings.rendering/lights_and_shadows/positional_shadow/soft_shadow_filter_quality`), with their feature overrides such as `.mobile`.
 
-**Further viewports:** the positional atlas values also go to the viewports added with `add_viewport()` and to every [Viewport](https://docs.godotengine.org/en/stable/classes/class_viewport.html) in the group `get_viewport_group()`, for example a [SubViewport](https://docs.godotengine.org/en/stable/classes/class_subviewport.html) that renders the 3D world. The directional shadow map and both filter qualities are global.
+**Further viewports:** the positional atlas values also go to the viewports added with `add_viewport()` and, by `viewport_target`, to every [Viewport](https://docs.godotengine.org/en/stable/classes/class_viewport.html) in the group `get_viewport_group()` (the default) or to every viewport in [ViewportServer](Class-ViewportServer), for example a [SubViewport](https://docs.godotengine.org/en/stable/classes/class_subviewport.html) that renders the 3D world. The directional shadow map and both filter qualities are global.
 
 **Atlas sizes:** rounded up to a power of two, like the renderers do, so the stored value is the size the atlas gets. Values out of range are clamped to `256` to `16384` with a warning; `positional_shadow_atlas_size` also accepts `0`, which disables positional shadows. An enum value out of range is replaced by the default. Changing a size or a bit depth reallocates the atlas on the next frame that draws shadows (a short hitch); setting the same value again costs nothing.
 
@@ -105,7 +107,9 @@ shadow->set_positional_shadow_atlas_quadrant_subdiv(0, Viewport::SHADOW_ATLAS_QU
 
 ## Properties
 
-None.
+| Type | Name | Default |
+|---|---|---|
+| `SettingsServer.ViewportTargetMode` | [viewport_target](#viewport_target) |  |
 
 ## Methods
 
@@ -192,7 +196,7 @@ Returns the names of the values the current renderer ignores, for example to gra
 ### get_viewport_group
 `StringName` **get_viewport_group**() static
 
-Returns the group `&"shadow_settings"`. Every [Viewport](https://docs.godotengine.org/en/stable/classes/class_viewport.html) in this group gets the positional atlas values when it enters the tree and every later change while it is in the tree, without `add_viewport()`.
+Returns the group `&"shadow_settings"`. With `viewport_target` `SettingsServer.VIEWPORT_TARGET_GROUP` (the default), every [Viewport](https://docs.godotengine.org/en/stable/classes/class_viewport.html) in this group gets the positional atlas values when it enters the tree and every later change while it is in the tree, without `add_viewport()`.
 
 ### has_viewport
 `bool` **has_viewport**(viewport: `Viewport`) const
@@ -253,3 +257,14 @@ Sets the size of the positional shadow atlas (setting `"positional_shadow_atlas_
 `void` **set_positional_soft_shadow_filter_quality**(quality: `RenderingServer.ShadowQuality`)
 
 Sets the soft shadow filter quality of omni and spot lights (setting `"positional_soft_shadow_filter_quality"`). See `ShadowSettings.positional_soft_shadow_filter_quality`.
+
+## Property Descriptions
+
+### viewport_target
+`SettingsServer.ViewportTargetMode` **viewport_target**
+- `void set_viewport_target(value: SettingsServer.ViewportTargetMode)`
+- `SettingsServer.ViewportTargetMode get_viewport_target()`
+
+Which viewports get the positional atlas values besides the root viewport and the viewports added with `add_viewport()`: `SettingsServer.VIEWPORT_TARGET_GROUP` (the default) the viewports in the group `get_viewport_group()`, `SettingsServer.VIEWPORT_TARGET_ALL_VIEWPORTS` every viewport in [ViewportServer](Class-ViewportServer), `SettingsServer.VIEWPORT_TARGET_ROOT_ONLY` no others. Viewports that enter the tree later get the values if they are targets.
+
+When the target changes, the viewports that are targets now get the current values at once; viewports that stop being targets keep the values they have. This is a choice of the game, not a player setting: it is not stored in the settings file. Set it in an autoload, for example. In the editor, `SettingsServer.VIEWPORT_TARGET_ALL_VIEWPORTS` also reaches the editor's own viewports.

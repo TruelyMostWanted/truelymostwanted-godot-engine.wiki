@@ -19,8 +19,9 @@ Player settings (volume, language, key bindings, video mode, your game's own opt
 12\. [Ship different defaults](#ship-different-defaults)<br>
 13\. [Override a value for one run](#override-a-value-for-one-run)<br>
 14\. [Write a list domain](#write-a-list-domain)<br>
-15\. [Platforms](#platforms)<br>
-16\. [Limitations](#limitations)
+15\. [Viewport target](#viewport-target)<br>
+16\. [Platforms](#platforms)<br>
+17\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## How it works
@@ -575,6 +576,18 @@ voices->set_entry_value(index, "pitch", 0.8);
 
 `add_entry()`, `remove_entry()` and `move_entry()` change the list.
 
+## Viewport target
+
+The settings servers for render quality, shadows and textures push per-viewport values (MSAA, 3D scaling, shadow atlas, texture filters) to the root viewport and, by default, to the viewports in their group. The property `viewport_target` (`SettingsServer.ViewportTargetMode`) changes that. It exists only on `RenderQualitySettingsServer`, `ShadowSettingsServer` and `TextureSettingsServer`.
+
+| `viewport_target` | Also gets the values |
+|---|---|
+| `VIEWPORT_TARGET_ROOT_ONLY` | nothing else |
+| `VIEWPORT_TARGET_GROUP` (default) | every viewport in the server's group |
+| `VIEWPORT_TARGET_ALL_VIEWPORTS` | every viewport in `ViewportServer` |
+
+It is a choice of the game, not a player setting, and is not saved. See [Viewport Registry](Viewport-Registry#graphics-settings-for-every-viewport).
+
 ## Platforms
 
 All platforms. Files go to `user://`. On the **Web** (`user://` in IndexedDB, synchronized asynchronously, no exit notification) and on **Android** (the process can be killed in the background), keep **Autosave** on: it saves at the end of the frame after every change. Settings servers run on the main thread and are not Nodes.
@@ -586,4 +599,4 @@ All platforms. Files go to `user://`. On the **Web** (`user://` in IndexedDB, sy
 - Startup runs in games only, not in the editor.
 - With only-changed-values, a list is written completely as soon as one entry differs from the defaults.
 
-Issues: #15, #71
+Issues: #15, #71, #251

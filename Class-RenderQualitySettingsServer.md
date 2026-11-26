@@ -54,7 +54,9 @@ Settings server for 3D scaling (FSR), mesh LOD, anti-aliasing, variable rate sha
 &emsp;6.30\. [set_use_debanding](#set_use_debanding)<br>
 &emsp;6.31\. [set_use_occlusion_culling](#set_use_occlusion_culling)<br>
 &emsp;6.32\. [set_use_taa](#set_use_taa)<br>
-&emsp;6.33\. [set_vrs_mode](#set_vrs_mode)
+&emsp;6.33\. [set_vrs_mode](#set_vrs_mode)<br>
+7\. [Property Descriptions](#property-descriptions)<br>
+&emsp;7.1\. [viewport_target](#viewport_target)
 <!-- /toc -->
 
 ## Description
@@ -63,7 +65,7 @@ Settings server for 3D scaling (FSR), mesh LOD, anti-aliasing, variable rate sha
 
 When the game starts, the stored values are applied in `SettingsServer.APPLY_PHASE_SCENE`, after the root viewport exists and before the main scene is loaded. Values set earlier wait until then. The defaults are the project settings (`ProjectSettings.rendering/scaling_3d/mode`, `ProjectSettings.rendering/anti_aliasing/quality/msaa_3d`, `ProjectSettings.rendering/mesh_lod/lod_change/threshold_pixels`, `ProjectSettings.rendering/vrs/mode`, `ProjectSettings.rendering/occlusion_culling/use_occlusion_culling` and the others), with their feature overrides such as `.mobile`.
 
-**Further viewports:** the per-viewport values also go to the viewports added with `add_viewport()` and to every [Viewport](https://docs.godotengine.org/en/stable/classes/class_viewport.html) in the group `get_viewport_group()`, for example a [SubViewport](https://docs.godotengine.org/en/stable/classes/class_subviewport.html) that renders the 3D world of a pixel-art game.
+**Further viewports:** the per-viewport values also go to the viewports added with `add_viewport()` and, by `viewport_target`, to every [Viewport](https://docs.godotengine.org/en/stable/classes/class_viewport.html) in the group `get_viewport_group()` (the default) or to every viewport in [ViewportServer](Class-ViewportServer), for example a [SubViewport](https://docs.godotengine.org/en/stable/classes/class_subviewport.html) that renders the 3D world of a pixel-art game.
 
 **Renderers:** the Compatibility renderer (default in the Web export) only scales with Bilinear or Nearest and has no FSR, FXAA/SMAA, TAA, debanding or variable rate shading. The Mobile renderer has no FSR and no TAA. Variable rate shading needs GPU support, MetalFX needs Metal (macOS, iOS), occlusion culling needs the `raycast` module. `SettingsServer.is_value_supported()` returns `false` for such values and `get_unsupported_setting_names()` lists them, so that a settings menu can gray them out. Such values are still stored, but not pushed; a warning names them once. A 3D scaling mode the renderer can't use is stored, and bilinear scaling is used.
 
@@ -122,7 +124,9 @@ if (RenderQualitySettingsServer::is_scaling_3d_mode_supported(Viewport::SCALING_
 
 ## Properties
 
-None.
+| Type | Name | Default |
+|---|---|---|
+| `SettingsServer.ViewportTargetMode` | [viewport_target](#viewport_target) |  |
 
 ## Methods
 
@@ -264,7 +268,7 @@ Returns the names of the values the current renderer, hardware or build ignores,
 ### get_viewport_group
 `StringName` **get_viewport_group**() static
 
-Returns the group `&"render_quality_settings"`. Every [Viewport](https://docs.godotengine.org/en/stable/classes/class_viewport.html) in this group gets the per-viewport values when it enters the tree and every later change while it is in the tree, without `add_viewport()`.
+Returns the group `&"render_quality_settings"`. With `viewport_target` `SettingsServer.VIEWPORT_TARGET_GROUP` (the default), every [Viewport](https://docs.godotengine.org/en/stable/classes/class_viewport.html) in this group gets the per-viewport values when it enters the tree and every later change while it is in the tree, without `add_viewport()`.
 
 ### get_vrs_mode
 `Viewport.VRSMode` **get_vrs_mode**() const
@@ -370,3 +374,14 @@ Sets the temporal anti-aliasing. See `RenderQualitySettings.use_taa`.
 `void` **set_vrs_mode**(mode: `Viewport.VRSMode`)
 
 Sets the variable rate shading mode. See `RenderQualitySettings.vrs_mode`.
+
+## Property Descriptions
+
+### viewport_target
+`SettingsServer.ViewportTargetMode` **viewport_target**
+- `void set_viewport_target(value: SettingsServer.ViewportTargetMode)`
+- `SettingsServer.ViewportTargetMode get_viewport_target()`
+
+Which viewports get the per-viewport values besides the root viewport and the viewports added with `add_viewport()`: `SettingsServer.VIEWPORT_TARGET_GROUP` (the default) the viewports in the group `get_viewport_group()`, `SettingsServer.VIEWPORT_TARGET_ALL_VIEWPORTS` every viewport in [ViewportServer](Class-ViewportServer), `SettingsServer.VIEWPORT_TARGET_ROOT_ONLY` no others. Viewports that enter the tree later get the values if they are targets.
+
+When the target changes, the viewports that are targets now get the current values at once; viewports that stop being targets keep the values they have. This is a choice of the game, not a player setting: it is not stored in the settings file. Set it in an autoload, for example. In the editor, `SettingsServer.VIEWPORT_TARGET_ALL_VIEWPORTS` also reaches the editor's own viewports.

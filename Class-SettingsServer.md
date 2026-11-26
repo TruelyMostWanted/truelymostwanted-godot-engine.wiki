@@ -27,7 +27,8 @@ Base class of the settings servers: one domain of player settings (audio, video,
 6\. [Enumerations](#enumerations)<br>
 &emsp;6.1\. [enum ApplyMode](#enum-applymode)<br>
 &emsp;6.2\. [enum ApplyPhase](#enum-applyphase)<br>
-&emsp;6.3\. [flags SettingFlags](#flags-settingflags)<br>
+&emsp;6.3\. [enum ViewportTargetMode](#enum-viewporttargetmode)<br>
+&emsp;6.4\. [flags SettingFlags](#flags-settingflags)<br>
 7\. [Method Descriptions](#method-descriptions)<br>
 &emsp;7.1\. [_apply](#_apply)<br>
 &emsp;7.2\. [_create_settings](#_create_settings)<br>
@@ -357,6 +358,14 @@ Emitted when the pending value of a setting changed, with the new value: by `set
 | `APPLY_PHASE_SERVERS` | 1 | Started after all servers and the script languages are initialized and the default bus layout is loaded. This is the default phase. |
 | `APPLY_PHASE_SCENE` | 2 | Started after the [SceneTree](https://docs.godotengine.org/en/stable/classes/class_scenetree.html) and the root window exist, before the main scene is loaded and before the `_ready()` of the autoloads. Script domains from `ProjectSettings.settings/startup/custom_servers` are started in this phase. |
 | `APPLY_PHASE_MAX` | 3 | Represents the size of the `ApplyPhase` enum. |
+
+### enum ViewportTargetMode
+
+| Constant | Value | Description |
+|---|---|---|
+| `VIEWPORT_TARGET_ROOT_ONLY` | 0 | The per-viewport values of a graphics settings server ([RenderQualitySettingsServer](Class-RenderQualitySettingsServer), [ShadowSettingsServer](Class-ShadowSettingsServer), [TextureSettingsServer](Class-TextureSettingsServer)) go to the root viewport and to the viewports added with the server's `add_viewport()` only. |
+| `VIEWPORT_TARGET_GROUP` | 1 | The per-viewport values also go to every [Viewport](https://docs.godotengine.org/en/stable/classes/class_viewport.html) in the server's group (`get_viewport_group()`), also when it enters the tree later. The default. |
+| `VIEWPORT_TARGET_ALL_VIEWPORTS` | 2 | The per-viewport values also go to every viewport in [ViewportServer](Class-ViewportServer) ([SubViewport](https://docs.godotengine.org/en/stable/classes/class_subviewport.html)s, embedded and native [Window](https://docs.godotengine.org/en/stable/classes/class_window.html)s), also when it enters the tree later. |
 
 ### flags SettingFlags
 

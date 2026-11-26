@@ -17,13 +17,14 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 8\. [Settings](#settings)<br>
 9\. [Audio](#audio)<br>
 10\. [2D](#2d)<br>
-11\. [Scene](#scene)<br>
-12\. [Display](#display)<br>
-13\. [Networking](#networking)<br>
-14\. [Random](#random)<br>
-15\. [Performance](#performance)<br>
-16\. [Editor](#editor)<br>
-17\. [For contributors](#for-contributors)
+11\. [Flow graphs](#flow-graphs)<br>
+12\. [Scene](#scene)<br>
+13\. [Display](#display)<br>
+14\. [Networking](#networking)<br>
+15\. [Random](#random)<br>
+16\. [Performance](#performance)<br>
+17\. [Editor](#editor)<br>
+18\. [For contributors](#for-contributors)
 <!-- /toc -->
 
 ## Getting the engine
@@ -84,7 +85,7 @@ File formats that `ResourceLoader.load()` and `ResourceSaver.save()` handle at r
 
 | Feature | Guide | Classes | Status |
 |---|---|---|---|
-| SQLite databases in `user://`, `res://` and PCKs: queries, prepared statements, transactions | [SQLite](SQLite) | [`SQLiteDatabase`](Class-SQLiteDatabase), [`SQLiteStatement`](Class-SQLiteStatement) | done |
+| SQLite databases in `user://`, `res://` and PCKs: queries, prepared statements, transactions, schema API, table overview and table editor in the Inspector | [SQLite](SQLite) | [`SQLiteDatabase`](Class-SQLiteDatabase), [`SQLiteStatement`](Class-SQLiteStatement), [`SQLiteColumn`](Class-SQLiteColumn) | done |
 
 ## Packs and streaming
 
@@ -133,7 +134,16 @@ File formats that `ResourceLoader.load()` and `ResourceSaver.save()` handle at r
 | Feature | Guide | Classes | Status |
 |---|---|---|---|
 | Tile coordinate axes: choose the direction of X and Y for every tile shape and layout | [TileSet Coordinate Axes](TileSet-Coordinate-Axes) | [`TileSet`](Class-TileSet), [`TileMapLayer`](Class-TileMapLayer) | done |
+| Pathfinding on a `TileMapLayer`: grid and hexagon maps, walls and costs from custom data | [Tile Map Pathfinding](Tile-Map-Pathfinding) | [`TileMapPathGraph`](Class-TileMapPathGraph), [`TileMapPathGraphOptions`](Class-TileMapPathGraphOptions) | done |
+| Debug overlay for the path graph: blocked and expensive cells in the TileMap editor and at runtime, path preview | [Tile Map Path Graph Debug](Tile-Map-Path-Graph-Debug) | [`TileMapPathGraph`](Class-TileMapPathGraph) | done |
+| World-space progress bars: stock `ProgressBar` recipes and a server for hundreds of unit bars | [World-Space Progress Bars](World-Space-Progress-Bars) | [`ProgressBarServer`](Class-ProgressBarServer), [`ProgressBarStyle`](Class-ProgressBarStyle) | done |
 | Sprite sheet: one texture with named regions, editor, auto slice, edit one region in the region editor | [Sprite Sheet](Sprite-Sheet) | [`SpriteSheet`](Class-SpriteSheet) | done |
+
+## Flow graphs
+
+| Feature | Guide | Classes | Status |
+|---|---|---|---|
+| Flow graph resources: nodes with typed ports, flow and data connections, variables, validation, save and load (data model only; playback comes later) | [Flow Graphs](Flow-Graphs) | [`FlowGraph`](Class-FlowGraph), [`FlowNode`](Class-FlowNode), [`FlowPort`](Class-FlowPort), [`FlowConnection`](Class-FlowConnection), [`FlowFrame`](Class-FlowFrame), [`FlowVariable`](Class-FlowVariable), [`FlowBlackboard`](Class-FlowBlackboard), [`FlowGraphValidation`](Class-FlowGraphValidation), [`FlowStartNode`](Class-FlowStartNode), [`FlowEndNode`](Class-FlowEndNode), [`FlowBranchNode`](Class-FlowBranchNode), [`FlowExpressionNode`](Class-FlowExpressionNode), [`FlowGetVariableNode`](Class-FlowGetVariableNode), [`FlowSetVariableNode`](Class-FlowSetVariableNode), [`FlowEmitEventNode`](Class-FlowEmitEventNode), [`FlowSubgraphNode`](Class-FlowSubgraphNode), [`FlowWaitNode`](Class-FlowWaitNode) | done |
 
 ## Scene
 
@@ -146,6 +156,7 @@ File formats that `ResourceLoader.load()` and `ResourceSaver.save()` handle at r
 | Feature | Guide | Classes | Status |
 |---|---|---|---|
 | Screenshots of viewports and screens with a project-wide folder and file name pattern | [Screenshots](Screenshots) | [`ScreenshotServer`](Class-ScreenshotServer) | done |
+| Viewport registry: list every `Viewport` and `Window`, find the node by `RID` or window ID, and apply graphics settings to all viewports | [Viewport Registry](Viewport-Registry) | [`ViewportServer`](Class-ViewportServer), [`RenderQualitySettingsServer`](Class-RenderQualitySettingsServer), [`ShadowSettingsServer`](Class-ShadowSettingsServer), [`TextureSettingsServer`](Class-TextureSettingsServer) | done |
 
 ## Networking
 
