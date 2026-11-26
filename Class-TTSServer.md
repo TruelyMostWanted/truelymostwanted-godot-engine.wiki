@@ -9,51 +9,50 @@ Server for text to speech with voice personas.
 
 1\. [Description](#description)<br>
 2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [utterance_boundary(id: `int`, char_pos: `int`)](#utterance_boundaryid-int-char_pos-int)<br>
-&emsp;5.2\. [utterance_canceled(id: `int`)](#utterance_canceledid-int)<br>
-&emsp;5.3\. [utterance_ended(id: `int`)](#utterance_endedid-int)<br>
-&emsp;5.4\. [utterance_started(id: `int`)](#utterance_startedid-int)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [add_persona](#add_persona)<br>
-&emsp;6.2\. [clear_persona_overrides](#clear_persona_overrides)<br>
-&emsp;6.3\. [clear_personas](#clear_personas)<br>
-&emsp;6.4\. [get_base_persona](#get_base_persona)<br>
-&emsp;6.5\. [get_default_persona](#get_default_persona)<br>
-&emsp;6.6\. [get_default_persona_name](#get_default_persona_name)<br>
-&emsp;6.7\. [get_default_persona_override](#get_default_persona_override)<br>
-&emsp;6.8\. [get_pending_utterances](#get_pending_utterances)<br>
-&emsp;6.9\. [get_persona](#get_persona)<br>
-&emsp;6.10\. [get_persona_names](#get_persona_names)<br>
-&emsp;6.11\. [get_persona_override](#get_persona_override)<br>
-&emsp;6.12\. [get_persona_overrides](#get_persona_overrides)<br>
-&emsp;6.13\. [get_personas](#get_personas)<br>
-&emsp;6.14\. [get_voices](#get_voices)<br>
-&emsp;6.15\. [has_persona](#has_persona)<br>
-&emsp;6.16\. [has_persona_override](#has_persona_override)<br>
-&emsp;6.17\. [is_available](#is_available)<br>
-&emsp;6.18\. [is_paused](#is_paused)<br>
-&emsp;6.19\. [is_speaking](#is_speaking)<br>
-&emsp;6.20\. [pause](#pause)<br>
-&emsp;6.21\. [remove_persona](#remove_persona)<br>
-&emsp;6.22\. [remove_persona_override](#remove_persona_override)<br>
-&emsp;6.23\. [resolve_voice_id](#resolve_voice_id)<br>
-&emsp;6.24\. [resume](#resume)<br>
-&emsp;6.25\. [set_default_persona](#set_default_persona)<br>
-&emsp;6.26\. [set_default_persona_override](#set_default_persona_override)<br>
-&emsp;6.27\. [set_persona_override](#set_persona_override)<br>
-&emsp;6.28\. [speak](#speak)<br>
-&emsp;6.29\. [speak_with_persona](#speak_with_persona)<br>
-&emsp;6.30\. [stop](#stop)
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+&emsp;4.1\. [utterance_boundary(id: `int`, char_pos: `int`)](#utterance_boundaryid-int-char_pos-int)<br>
+&emsp;4.2\. [utterance_canceled(id: `int`)](#utterance_canceledid-int)<br>
+&emsp;4.3\. [utterance_ended(id: `int`)](#utterance_endedid-int)<br>
+&emsp;4.4\. [utterance_started(id: `int`)](#utterance_startedid-int)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [add_persona](#add_persona)<br>
+&emsp;5.2\. [clear_persona_overrides](#clear_persona_overrides)<br>
+&emsp;5.3\. [clear_personas](#clear_personas)<br>
+&emsp;5.4\. [get_base_persona](#get_base_persona)<br>
+&emsp;5.5\. [get_default_persona](#get_default_persona)<br>
+&emsp;5.6\. [get_default_persona_name](#get_default_persona_name)<br>
+&emsp;5.7\. [get_default_persona_override](#get_default_persona_override)<br>
+&emsp;5.8\. [get_pending_utterances](#get_pending_utterances)<br>
+&emsp;5.9\. [get_persona](#get_persona)<br>
+&emsp;5.10\. [get_persona_names](#get_persona_names)<br>
+&emsp;5.11\. [get_persona_override](#get_persona_override)<br>
+&emsp;5.12\. [get_persona_overrides](#get_persona_overrides)<br>
+&emsp;5.13\. [get_personas](#get_personas)<br>
+&emsp;5.14\. [get_voices](#get_voices)<br>
+&emsp;5.15\. [has_persona](#has_persona)<br>
+&emsp;5.16\. [has_persona_override](#has_persona_override)<br>
+&emsp;5.17\. [is_available](#is_available)<br>
+&emsp;5.18\. [is_paused](#is_paused)<br>
+&emsp;5.19\. [is_speaking](#is_speaking)<br>
+&emsp;5.20\. [pause](#pause)<br>
+&emsp;5.21\. [remove_persona](#remove_persona)<br>
+&emsp;5.22\. [remove_persona_override](#remove_persona_override)<br>
+&emsp;5.23\. [resolve_voice_id](#resolve_voice_id)<br>
+&emsp;5.24\. [resume](#resume)<br>
+&emsp;5.25\. [set_default_persona](#set_default_persona)<br>
+&emsp;5.26\. [set_default_persona_override](#set_default_persona_override)<br>
+&emsp;5.27\. [set_persona_override](#set_persona_override)<br>
+&emsp;5.28\. [speak](#speak)<br>
+&emsp;5.29\. [speak_with_persona](#speak_with_persona)<br>
+&emsp;5.30\. [stop](#stop)
 <!-- /toc -->
 
 ## Description
 
-[TTSServer](Class-TTSServer) speaks text with a [TTSPersona](Class-TTSPersona), keeps a list of named personas and emits one signal per utterance event. The speech itself is done by the platform through [DisplayServer](https://docs.godotengine.org/en/stable/classes/class_displayserver.html) (`DisplayServer.tts_speak()` and the other `tts_*` methods), which stay available as before.
+`TTSServer` speaks text with a [TTSPersona](Class-TTSPersona), keeps a list of named personas and emits one signal per utterance event. The speech itself is done by the platform through [DisplayServer](https://docs.godotengine.org/en/stable/classes/class_displayserver.html) (`DisplayServer.tts_speak()` and the other `tts_*` methods), which stay available as before.
 
-If the voice of a persona does not exist on the current machine, [TTSServer](Class-TTSServer) picks a voice for the persona's language instead (see `resolve_voice_id()`), so a saved persona works on every platform.
+If the voice of a persona does not exist on the current machine, `TTSServer` picks a voice for the persona's language instead (see `resolve_voice_id()`), so a saved persona works on every platform.
 
 The personas have two layers: the personas of the game (`add_persona()`, `set_default_persona()`) and the player's overrides (`set_persona_override()`, `set_default_persona_override()`), which [TTSPersonaSettingsServer](Class-TTSPersonaSettingsServer) stores and applies. `get_persona()`, `get_personas()`, `get_default_persona()` and `speak_with_persona()` see the player's override first, so the game can add its personas at any time without hiding the player's choice.
 
@@ -80,15 +79,15 @@ func _on_utterance_ended(id):
 ```csharp
 public override void _Ready()
 {
-	TTSServer.UtteranceEnded += OnUtteranceEnded;
+	TtsServer.UtteranceEnded += OnUtteranceEnded;
 
-	var guard = new TTSPersona();
+	var guard = new TtsPersona();
 	guard.PersonaName = "guard";
 	guard.Language = "en";
 	guard.Pitch = 0.8f;
-	TTSServer.AddPersona(guard);
+	TtsServer.AddPersona(guard);
 
-	long id = TTSServer.Speak("Halt! Who goes there?", TTSServer.GetPersona("guard"));
+	long id = TtsServer.Speak("Halt! Who goes there?", TtsServer.GetPersona("guard"));
 	if (id == -1)
 	{
 		GD.Print("Text to speech is not available.");
@@ -128,10 +127,6 @@ int64_t id = tts->speak("Halt! Who goes there?", tts->get_persona("guard"));
 - [Guide: Text-to-Speech](Text-to-Speech)
 - [Guide: TTS-Persona-Settings](TTS-Persona-Settings)
 
-## Properties
-
-None.
-
 ## Methods
 
 | Return | Signature |
@@ -147,9 +142,9 @@ None.
 | `TTSPersona` | [get_persona](#get_persona)(name: `StringName`) const |
 | `PackedStringArray` | [get_persona_names](#get_persona_names)() const |
 | `TTSPersona` | [get_persona_override](#get_persona_override)(name: `StringName`) const |
-| `Array[TTSPersona]` | [get_persona_overrides](#get_persona_overrides)() const |
-| `Array[TTSPersona]` | [get_personas](#get_personas)() const |
-| `Array[Dictionary]` | [get_voices](#get_voices)(language: `String` = `""`) const |
+| `TTSPersona[]` | [get_persona_overrides](#get_persona_overrides)() const |
+| `TTSPersona[]` | [get_personas](#get_personas)() const |
+| `Dictionary[]` | [get_voices](#get_voices)(language: `String` = `""`) const |
 | `bool` | [has_persona](#has_persona)(name: `StringName`) const |
 | `bool` | [has_persona_override](#has_persona_override)(name: `StringName`) const |
 | `bool` | [is_available](#is_available)() const |
@@ -177,7 +172,7 @@ Emitted when the synthesizer reaches a word boundary in utterance `id`. `char_po
 
 ### utterance_canceled(id: `int`)
 
-Emitted when utterance `id` is canceled, by `stop()`, by a persona with `TTSPersona.interrupt`, or by the system.
+Emitted when utterance `id` is canceled, by `stop()`, by a persona with [`TTSPersona.interrupt`](Class-TTSPersona#interrupt), or by the system.
 
 ### utterance_ended(id: `int`)
 
@@ -192,7 +187,7 @@ Emitted when the synthesizer starts to speak utterance `id`.
 ### add_persona
 `void` **add_persona**(persona: `TTSPersona`)
 
-Adds `persona` to the persona list under its `TTSPersona.persona_name`. A persona with the same name is replaced. Reports an error if `persona` is `null` or has no name.
+Adds `persona` to the persona list under its [`TTSPersona.persona_name`](Class-TTSPersona#persona_name). A persona with the same name is replaced. Reports an error if `persona` is `null` or has no name.
 
 ### clear_persona_overrides
 `void` **clear_persona_overrides**()
@@ -245,17 +240,17 @@ Returns the names of all personas: the personas of the game in the order they we
 Returns the player's override called `name`, or `null` if the player has not changed or created this persona.
 
 ### get_persona_overrides
-`Array[TTSPersona]` **get_persona_overrides**() const
+`TTSPersona[]` **get_persona_overrides**() const
 
 Returns all of the player's persona overrides, in the order they were set.
 
 ### get_personas
-`Array[TTSPersona]` **get_personas**() const
+`TTSPersona[]` **get_personas**() const
 
 Returns all personas as `get_persona()` returns them: the personas of the game in the order they were added (each replaced by the player's override if there is one), then the personas only the player has.
 
 ### get_voices
-`Array[Dictionary]` **get_voices**(language: `String` = `""`) const
+`Dictionary[]` **get_voices**(language: `String` = `""`) const
 
 Returns the voices of the system, like `DisplayServer.tts_get_voices()`. Each [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) has the keys `"name"`, `"id"` and `"language"`. If `language` is not empty, only voices of that language are returned: `"en"` matches every English voice, `"en_US"` only American English. Hyphens and underscores are treated the same.
 
@@ -310,15 +305,15 @@ Removes the player's override called `name`. If the game has a persona with this
 
 Returns the voice ID that `speak()` would use for `persona` (or the default persona if `null`) on this machine:
 
-1. `TTSPersona.voice`, if a voice with this ID or name exists.
+1. [`TTSPersona.voice`](Class-TTSPersona#voice), if a voice with this ID or name exists.
 
-2. Otherwise the first voice for `TTSPersona.language`, first with the same region, then with any region.
+2. Otherwise the first voice for [`TTSPersona.language`](Class-TTSPersona#language), first with the same region, then with any region.
 
-3. Otherwise the first voice for the language of the system (`OS.get_locale()`).
+3. Otherwise the first voice for the language of the system ([`OS.get_locale()`](Class-OS#get_locale)).
 
 4. Otherwise the first voice of the system.
 
-If the system reports no voices at all (text to speech not available, or the Web voice list is still loading), `TTSPersona.voice` is returned unchanged and the platform decides.
+If the system reports no voices at all (text to speech not available, or the Web voice list is still loading), [`TTSPersona.voice`](Class-TTSPersona#voice) is returned unchanged and the platform decides.
 
 ### resume
 `void` **resume**()
@@ -335,19 +330,19 @@ Makes the persona called `name` the default persona of the game for `speak()`. T
 
 Sets the player's default persona. It comes before the default persona of the game as long as a persona with this name exists; the name is not checked, so it may name a persona the game adds later. An empty `name` removes the player's choice.
 
-**Note:** [TTSPersonaSettingsServer](Class-TTSPersonaSettingsServer) calls this method; games usually change `TTSPersonaSettingsServer.set_default_persona()` instead, which is saved.
+**Note:** [TTSPersonaSettingsServer](Class-TTSPersonaSettingsServer) calls this method; games usually change [`TTSPersonaSettingsServer.set_default_persona()`](Class-TTSPersonaSettingsServer#set_default_persona) instead, which is saved.
 
 ### set_persona_override
 `void` **set_persona_override**(persona: `TTSPersona`)
 
-Sets the player's version of the persona called `TTSPersona.persona_name`. It replaces the persona of the game with the same name for `get_persona()`, `speak_with_persona()` and the default persona, without removing it (see `get_base_persona()`). A persona only the player has is added this way too. An override with the same name is replaced. Reports an error if `persona` is `null` or has no name.
+Sets the player's version of the persona called [`TTSPersona.persona_name`](Class-TTSPersona#persona_name). It replaces the persona of the game with the same name for `get_persona()`, `speak_with_persona()` and the default persona, without removing it (see `get_base_persona()`). A persona only the player has is added this way too. An override with the same name is replaced. Reports an error if `persona` is `null` or has no name.
 
 **Note:** [TTSPersonaSettingsServer](Class-TTSPersonaSettingsServer) calls this method; games usually change [TTSPersonaSettingsServer](Class-TTSPersonaSettingsServer) instead, which is saved.
 
 ### speak
 `int` **speak**(text: `String`, persona: `TTSPersona` = `null`)
 
-Adds `text` to the queue of the synthesizer, spoken with `persona`, or with `get_default_persona()` if `null`. The voice is chosen with `resolve_voice_id()`. If `TTSPersona.interrupt` is `true`, the current utterance and the queue are canceled first.
+Adds `text` to the queue of the synthesizer, spoken with `persona`, or with `get_default_persona()` if `null`. The voice is chosen with `resolve_voice_id()`. If [`TTSPersona.interrupt`](Class-TTSPersona#interrupt) is `true`, the current utterance and the queue are canceled first.
 
 Returns the ID of the utterance, a positive number that is used by the `utterance_*` signals. Returns `-1` and reports an error if `text` is empty or text to speech is not available (see `is_available()`).
 

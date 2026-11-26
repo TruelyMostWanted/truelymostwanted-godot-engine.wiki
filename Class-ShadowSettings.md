@@ -29,11 +29,11 @@ Settings resource of [ShadowSettingsServer](Class-ShadowSettingsServer): shadow 
 
 ## Description
 
-The data of the settings domain `"shadow"`. [ShadowSettingsServer](Class-ShadowSettingsServer) keeps three copies of it (defaults, applied and pending values, see `SettingsServer.get_settings()`) and stores it in `user://settings/shadow.ini`. Change the values through the methods of [ShadowSettingsServer](Class-ShadowSettingsServer) or `SettingsServer.set_value()`, not on the resource, so that they are validated and applied.
+The data of the settings domain `"shadow"`. [ShadowSettingsServer](Class-ShadowSettingsServer) keeps three copies of it (defaults, applied and pending values, see [`SettingsServer.get_settings()`](Class-SettingsServer#get_settings)) and stores it in `user://settings/shadow.ini`. Change the values through the methods of [ShadowSettingsServer](Class-ShadowSettingsServer) or [`SettingsServer.set_value()`](Class-SettingsServer#set_value), not on the resource, so that they are validated and applied.
 
 The setters store values as they are; [ShadowSettingsServer](Class-ShadowSettingsServer) rounds atlas sizes up to a power of two, clamps them to `256` to `16384` and replaces invalid enum values with the default, with a warning, when they are set or loaded.
 
-It can also be used as the project defaults of the domain: save a [ShadowSettings](Class-ShadowSettings) as a `.tres` file and name it in the project setting `settings/defaults/shadow`.
+It can also be used as the project defaults of the domain: save a `ShadowSettings` as a `.tres` file and name it in the project setting `settings/defaults/shadow`.
 
 **GDScript**
 ```gdscript
@@ -67,20 +67,20 @@ UtilityFunctions::print("Sun shadow: ", applied->get_directional_shadow_atlas_si
 |---|---|---|
 | `bool` | [directional_shadow_16_bits](#directional_shadow_16_bits) | `true` |
 | `int` | [directional_shadow_atlas_size](#directional_shadow_atlas_size) | `4096` |
-| `int` (`RenderingServer.ShadowQuality`) | [directional_soft_shadow_filter_quality](#directional_soft_shadow_filter_quality) | `2` |
+| `RenderingServer.ShadowQuality` | [directional_soft_shadow_filter_quality](#directional_soft_shadow_filter_quality) | `2` |
 | `bool` | [positional_shadow_atlas_16_bits](#positional_shadow_atlas_16_bits) | `true` |
-| `int` (`Viewport.PositionalShadowAtlasQuadrantSubdiv`) | [positional_shadow_atlas_quad_0](#positional_shadow_atlas_quad_0) | `2` |
-| `int` (`Viewport.PositionalShadowAtlasQuadrantSubdiv`) | [positional_shadow_atlas_quad_1](#positional_shadow_atlas_quad_1) | `2` |
-| `int` (`Viewport.PositionalShadowAtlasQuadrantSubdiv`) | [positional_shadow_atlas_quad_2](#positional_shadow_atlas_quad_2) | `3` |
-| `int` (`Viewport.PositionalShadowAtlasQuadrantSubdiv`) | [positional_shadow_atlas_quad_3](#positional_shadow_atlas_quad_3) | `4` |
+| `Viewport.PositionalShadowAtlasQuadrantSubdiv` | [positional_shadow_atlas_quad_0](#positional_shadow_atlas_quad_0) | `2` |
+| `Viewport.PositionalShadowAtlasQuadrantSubdiv` | [positional_shadow_atlas_quad_1](#positional_shadow_atlas_quad_1) | `2` |
+| `Viewport.PositionalShadowAtlasQuadrantSubdiv` | [positional_shadow_atlas_quad_2](#positional_shadow_atlas_quad_2) | `3` |
+| `Viewport.PositionalShadowAtlasQuadrantSubdiv` | [positional_shadow_atlas_quad_3](#positional_shadow_atlas_quad_3) | `4` |
 | `int` | [positional_shadow_atlas_size](#positional_shadow_atlas_size) | `4096` |
-| `int` (`RenderingServer.ShadowQuality`) | [positional_soft_shadow_filter_quality](#positional_soft_shadow_filter_quality) | `2` |
+| `RenderingServer.ShadowQuality` | [positional_soft_shadow_filter_quality](#positional_soft_shadow_filter_quality) | `2` |
 
 ## Methods
 
 | Return | Signature |
 |---|---|
-| `int` (`Viewport.PositionalShadowAtlasQuadrantSubdiv`) | [get_positional_shadow_atlas_quadrant_subdiv](#get_positional_shadow_atlas_quadrant_subdiv)(quadrant: `int`) const |
+| `Viewport.PositionalShadowAtlasQuadrantSubdiv` | [get_positional_shadow_atlas_quadrant_subdiv](#get_positional_shadow_atlas_quadrant_subdiv)(quadrant: `int`) const |
 | `void` | [set_positional_shadow_atlas_quadrant_subdiv](#set_positional_shadow_atlas_quadrant_subdiv)(quadrant: `int`, subdiv: `Viewport.PositionalShadowAtlasQuadrantSubdiv`) |
 
 ## Property Descriptions
@@ -90,7 +90,7 @@ UtilityFunctions::print("Sun shadow: ", applied->get_directional_shadow_atlas_si
 - `void set_directional_shadow_16_bits(value: bool)`
 - `bool is_directional_shadow_16_bits_enabled()`
 
-If `true`, the shadow map of [DirectionalLight3D](https://docs.godotengine.org/en/stable/classes/class_directionallight3d.html) nodes uses 16-bit depth, pushed to `RenderingServer.directional_shadow_atlas_set_size()`. `false` uses 32-bit depth (24-bit in the Compatibility renderer): fewer shadow acne artifacts at large distances, twice the memory and bandwidth. Global, not per viewport. Works in every renderer.
+If `true`, the shadow map of [DirectionalLight3D](https://docs.godotengine.org/en/stable/classes/class_directionallight3d.html)s uses 16-bit depth, pushed to `RenderingServer.directional_shadow_atlas_set_size()`. `false` uses 32-bit depth (24-bit in the Compatibility renderer): fewer shadow acne artifacts at large distances, twice the memory and bandwidth. Global, not per viewport. Works in every renderer.
 
 **Note:** Forward+ and Mobile precompile the shadow pipelines only for the bit depths in the project settings; switching to another one compiles them on first use (one longer hitch).
 
@@ -99,47 +99,47 @@ If `true`, the shadow map of [DirectionalLight3D](https://docs.godotengine.org/e
 - `void set_directional_shadow_atlas_size(value: int)`
 - `int get_directional_shadow_atlas_size()`
 
-The size in pixels of the shadow map of [DirectionalLight3D](https://docs.godotengine.org/en/stable/classes/class_directionallight3d.html) nodes, pushed to `RenderingServer.directional_shadow_atlas_set_size()`. Larger values give sharper directional shadows and use more VRAM (`4096` at 16 bits: 32 MiB). Global, not per viewport. Rounded up to a power of two; valid range: `256` to `16384`. Changing it reallocates the shadow map on the next frame (a short hitch). Works in every renderer.
+The size in pixels of the shadow map of [DirectionalLight3D](https://docs.godotengine.org/en/stable/classes/class_directionallight3d.html)s, pushed to `RenderingServer.directional_shadow_atlas_set_size()`. Larger values give sharper directional shadows and use more VRAM (`4096` at 16 bits: 32 MiB). Global, not per viewport. Rounded up to a power of two; valid range: `256` to `16384`. Changing it reallocates the shadow map on the next frame (a short hitch). Works in every renderer.
 
 ### directional_soft_shadow_filter_quality
-`int` **directional_soft_shadow_filter_quality** = `2`
+`RenderingServer.ShadowQuality` **directional_soft_shadow_filter_quality** = `2`
 - `void set_directional_soft_shadow_filter_quality(value: RenderingServer.ShadowQuality)`
 - `RenderingServer.ShadowQuality get_directional_soft_shadow_filter_quality()`
 
-The soft shadow filter quality of [DirectionalLight3D](https://docs.godotengine.org/en/stable/classes/class_directionallight3d.html) nodes, pushed to `RenderingServer.directional_soft_shadow_filter_set_quality()`. Higher qualities give smoother shadow edges and cost more GPU time. Global. Works in every renderer; the Compatibility renderer has three levels only: `RenderingServer.SHADOW_QUALITY_HARD` and `RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW` are hard, `RenderingServer.SHADOW_QUALITY_SOFT_LOW` and `RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM` use 5 samples, `RenderingServer.SHADOW_QUALITY_SOFT_HIGH` and `RenderingServer.SHADOW_QUALITY_SOFT_ULTRA` use 13 samples.
+The soft shadow filter quality of [DirectionalLight3D](https://docs.godotengine.org/en/stable/classes/class_directionallight3d.html)s, pushed to `RenderingServer.directional_soft_shadow_filter_set_quality()`. Higher qualities give smoother shadow edges and cost more GPU time. Global. Works in every renderer; the Compatibility renderer has three levels only: `RenderingServer.SHADOW_QUALITY_HARD` and `RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW` are hard, `RenderingServer.SHADOW_QUALITY_SOFT_LOW` and `RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM` use 5 samples, `RenderingServer.SHADOW_QUALITY_SOFT_HIGH` and `RenderingServer.SHADOW_QUALITY_SOFT_ULTRA` use 13 samples.
 
 ### positional_shadow_atlas_16_bits
 `bool` **positional_shadow_atlas_16_bits** = `true`
 - `void set_positional_shadow_atlas_16_bits(value: bool)`
 - `bool is_positional_shadow_atlas_16_bits_enabled()`
 
-If `true`, the shadow atlas of [OmniLight3D](https://docs.godotengine.org/en/stable/classes/class_omnilight3d.html) nodes and [SpotLight3D](https://docs.godotengine.org/en/stable/classes/class_spotlight3d.html) nodes uses 16-bit depth, pushed to `Viewport.positional_shadow_atlas_16_bits`. Works in every renderer. See `directional_shadow_16_bits`.
+If `true`, the shadow atlas of [OmniLight3D](https://docs.godotengine.org/en/stable/classes/class_omnilight3d.html)s and [SpotLight3D](https://docs.godotengine.org/en/stable/classes/class_spotlight3d.html)s uses 16-bit depth, pushed to `Viewport.positional_shadow_atlas_16_bits`. Works in every renderer. See `directional_shadow_16_bits`.
 
 ### positional_shadow_atlas_quad_0
-`int` **positional_shadow_atlas_quad_0** = `2`
-- `void set_positional_shadow_atlas_quadrant_subdiv(quadrant: int, value: Viewport.PositionalShadowAtlasQuadrantSubdiv)`
-- `Viewport.PositionalShadowAtlasQuadrantSubdiv get_positional_shadow_atlas_quadrant_subdiv(quadrant: int)`
+`Viewport.PositionalShadowAtlasQuadrantSubdiv` **positional_shadow_atlas_quad_0** = `2`
+- `void set_positional_shadow_atlas_quadrant_subdiv(value: Viewport.PositionalShadowAtlasQuadrantSubdiv)`
+- `Viewport.PositionalShadowAtlasQuadrantSubdiv get_positional_shadow_atlas_quadrant_subdiv()`
 
 The subdivision of the first quadrant of the positional shadow atlas, pushed to `Viewport.positional_shadow_atlas_quad_0`. More subdivisions allow more shadowed lights at once, each with a smaller shadow. Works in every renderer.
 
 ### positional_shadow_atlas_quad_1
-`int` **positional_shadow_atlas_quad_1** = `2`
-- `void set_positional_shadow_atlas_quadrant_subdiv(quadrant: int, value: Viewport.PositionalShadowAtlasQuadrantSubdiv)`
-- `Viewport.PositionalShadowAtlasQuadrantSubdiv get_positional_shadow_atlas_quadrant_subdiv(quadrant: int)`
+`Viewport.PositionalShadowAtlasQuadrantSubdiv` **positional_shadow_atlas_quad_1** = `2`
+- `void set_positional_shadow_atlas_quadrant_subdiv(value: Viewport.PositionalShadowAtlasQuadrantSubdiv)`
+- `Viewport.PositionalShadowAtlasQuadrantSubdiv get_positional_shadow_atlas_quadrant_subdiv()`
 
 The subdivision of the second quadrant of the positional shadow atlas, pushed to `Viewport.positional_shadow_atlas_quad_1`. Works in every renderer.
 
 ### positional_shadow_atlas_quad_2
-`int` **positional_shadow_atlas_quad_2** = `3`
-- `void set_positional_shadow_atlas_quadrant_subdiv(quadrant: int, value: Viewport.PositionalShadowAtlasQuadrantSubdiv)`
-- `Viewport.PositionalShadowAtlasQuadrantSubdiv get_positional_shadow_atlas_quadrant_subdiv(quadrant: int)`
+`Viewport.PositionalShadowAtlasQuadrantSubdiv` **positional_shadow_atlas_quad_2** = `3`
+- `void set_positional_shadow_atlas_quadrant_subdiv(value: Viewport.PositionalShadowAtlasQuadrantSubdiv)`
+- `Viewport.PositionalShadowAtlasQuadrantSubdiv get_positional_shadow_atlas_quadrant_subdiv()`
 
 The subdivision of the third quadrant of the positional shadow atlas, pushed to `Viewport.positional_shadow_atlas_quad_2`. Works in every renderer.
 
 ### positional_shadow_atlas_quad_3
-`int` **positional_shadow_atlas_quad_3** = `4`
-- `void set_positional_shadow_atlas_quadrant_subdiv(quadrant: int, value: Viewport.PositionalShadowAtlasQuadrantSubdiv)`
-- `Viewport.PositionalShadowAtlasQuadrantSubdiv get_positional_shadow_atlas_quadrant_subdiv(quadrant: int)`
+`Viewport.PositionalShadowAtlasQuadrantSubdiv` **positional_shadow_atlas_quad_3** = `4`
+- `void set_positional_shadow_atlas_quadrant_subdiv(value: Viewport.PositionalShadowAtlasQuadrantSubdiv)`
+- `Viewport.PositionalShadowAtlasQuadrantSubdiv get_positional_shadow_atlas_quadrant_subdiv()`
 
 The subdivision of the fourth quadrant of the positional shadow atlas, pushed to `Viewport.positional_shadow_atlas_quad_3`. Works in every renderer.
 
@@ -148,19 +148,19 @@ The subdivision of the fourth quadrant of the positional shadow atlas, pushed to
 - `void set_positional_shadow_atlas_size(value: int)`
 - `int get_positional_shadow_atlas_size()`
 
-The size in pixels of the shadow atlas of [OmniLight3D](https://docs.godotengine.org/en/stable/classes/class_omnilight3d.html) nodes and [SpotLight3D](https://docs.godotengine.org/en/stable/classes/class_spotlight3d.html) nodes, pushed to `Viewport.positional_shadow_atlas_size`. Larger values give sharper shadows and use more VRAM. `0` disables positional shadows entirely (a cheap "off" option for low-end devices). Rounded up to a power of two; valid range: `0`, or `256` to `16384`. Changing it reallocates the atlas on the next frame (a short hitch). Works in every renderer.
+The size in pixels of the shadow atlas of [OmniLight3D](https://docs.godotengine.org/en/stable/classes/class_omnilight3d.html)s and [SpotLight3D](https://docs.godotengine.org/en/stable/classes/class_spotlight3d.html)s, pushed to `Viewport.positional_shadow_atlas_size`. Larger values give sharper shadows and use more VRAM. `0` disables positional shadows entirely (a cheap "off" option for low-end devices). Rounded up to a power of two; valid range: `0`, or `256` to `16384`. Changing it reallocates the atlas on the next frame (a short hitch). Works in every renderer.
 
 ### positional_soft_shadow_filter_quality
-`int` **positional_soft_shadow_filter_quality** = `2`
+`RenderingServer.ShadowQuality` **positional_soft_shadow_filter_quality** = `2`
 - `void set_positional_soft_shadow_filter_quality(value: RenderingServer.ShadowQuality)`
 - `RenderingServer.ShadowQuality get_positional_soft_shadow_filter_quality()`
 
-The soft shadow filter quality of [OmniLight3D](https://docs.godotengine.org/en/stable/classes/class_omnilight3d.html) nodes and [SpotLight3D](https://docs.godotengine.org/en/stable/classes/class_spotlight3d.html) nodes, pushed to `RenderingServer.positional_soft_shadow_filter_set_quality()`. Global. Works in every renderer; the Compatibility renderer has three levels only (see `directional_soft_shadow_filter_quality`).
+The soft shadow filter quality of [OmniLight3D](https://docs.godotengine.org/en/stable/classes/class_omnilight3d.html)s and [SpotLight3D](https://docs.godotengine.org/en/stable/classes/class_spotlight3d.html)s, pushed to `RenderingServer.positional_soft_shadow_filter_set_quality()`. Global. Works in every renderer; the Compatibility renderer has three levels only (see `directional_soft_shadow_filter_quality`).
 
 ## Method Descriptions
 
 ### get_positional_shadow_atlas_quadrant_subdiv
-`int` (`Viewport.PositionalShadowAtlasQuadrantSubdiv`) **get_positional_shadow_atlas_quadrant_subdiv**(quadrant: `int`) const
+`Viewport.PositionalShadowAtlasQuadrantSubdiv` **get_positional_shadow_atlas_quadrant_subdiv**(quadrant: `int`) const
 
 Returns the subdivision of the quadrant `quadrant` (`0` to `3`) of the positional shadow atlas. See `positional_shadow_atlas_quad_0`.
 

@@ -56,7 +56,7 @@ String text = FlowGraphMermaid::serialize(graph, options);
 
 | Type | Name | Default |
 |---|---|---|
-| `FlowGraphMermaidOptions.Direction` | [direction](#direction) | `0` |
+| `Direction` | [direction](#direction) | `0` |
 | `bool` | [draw_data_connections](#draw_data_connections) | `true` |
 | `bool` | [include_data_comments](#include_data_comments) | `true` |
 | `bool` | [include_editor_data](#include_editor_data) | `true` |
@@ -71,20 +71,18 @@ String text = FlowGraphMermaid::serialize(graph, options);
 | `DIRECTION_LEFT_RIGHT` | 1 | Left to right (`LR`). |
 | `DIRECTION_BOTTOM_UP` | 2 | Bottom to top (`BT`). |
 | `DIRECTION_RIGHT_LEFT` | 3 | Right to left (`RL`). |
-| `DIRECTION_MAX` | 4 | Represents the size of the `Direction` enum. |
+| `DIRECTION_MAX` | 4 | The number of directions. |
 
 ## Property Descriptions
 
 ### direction
-
-`FlowGraphMermaidOptions.Direction` **direction** = `0`
-- `void set_direction(value: FlowGraphMermaidOptions.Direction)`
-- `FlowGraphMermaidOptions.Direction get_direction()`
+`Direction` **direction** = `0`
+- `void set_direction(value: Direction)`
+- `Direction get_direction()`
 
 The direction of the flowchart in the header line (`flowchart TD`, `LR`, `BT` or `RL`). Only the rendering depends on it; it is not read back.
 
 ### draw_data_connections
-
 `bool` **draw_data_connections** = `true`
 - `void set_draw_data_connections(value: bool)`
 - `bool is_drawing_data_connections()`
@@ -92,7 +90,6 @@ The direction of the flowchart in the header line (`flowchart TD`, `LR`, `BT` or
 If `true`, data connections are drawn as dotted edges `-.->|output:input|`. If `false`, the diagram shows only the control flow and data connections are kept in `%% flow:edge` comment lines (only with `include_data_comments`).
 
 ### include_data_comments
-
 `bool` **include_data_comments** = `true`
 - `void set_include_data_comments(value: bool)`
 - `bool is_including_data_comments()`
@@ -100,9 +97,8 @@ If `true`, data connections are drawn as dotted edges `-.->|output:input|`. If `
 If `true`, node types, properties, frames and graph properties are written in `%% flow:` comment lines, so the file loads back unchanged. If `false`, the file is a plain Mermaid diagram; loading it creates generic nodes as for a hand-written flowchart.
 
 ### include_editor_data
-
 `bool` **include_editor_data** = `true`
 - `void set_include_editor_data(value: bool)`
 - `bool is_including_editor_data()`
 
-If `true`, `FlowNode.editor_position`, `editor_size`, `editor_comment`, `FlowFrame.rect` and `FlowFrame.color` are written. If `false`, they are left out and reset on load.
+If `true`, [`FlowNode.editor_position`](Class-FlowNode#editor_position), [`FlowNode.editor_size`](Class-FlowNode#editor_size), [`FlowNode.editor_comment`](Class-FlowNode#editor_comment), [`FlowFrame.rect`](Class-FlowFrame#rect) and [`FlowFrame.color`](Class-FlowFrame#color) are written. If `false`, they are left out and reset on load.

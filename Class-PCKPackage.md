@@ -1,6 +1,6 @@
 # PCKPackage
 
-**Inherits:** `Resource`
+**Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 A `.pck` file as a resource: an opened pack, or a pack description that can be built.
 
@@ -12,6 +12,7 @@ A `.pck` file as a resource: an opened pack, or a pack description that can be b
 3\. [Properties](#properties)<br>
 4\. [Methods](#methods)<br>
 5\. [Enumerations](#enumerations)<br>
+&emsp;5.1\. [enum SourceType](#enum-sourcetype)<br>
 6\. [Property Descriptions](#property-descriptions)<br>
 &emsp;6.1\. [alignment](#alignment)<br>
 &emsp;6.2\. [base_pack](#base_pack)<br>
@@ -37,23 +38,14 @@ A `.pck` file as a resource: an opened pack, or a pack description that can be b
 
 A `PCKPackage` holds the file list of a pack. It has two forms:
 
-- An **opened pack** is read from a `.pck` file by `PCKPackageServer.open` or by `load("res://dlc.pck")`. Only the header and the directory are read, and the pack is never mounted (see `PCKPackageServer.mount`). `pack_path` is the pack file.
-- A **pack description** is created with `PCKPackage.new()` or loaded from a `.tres` or `.res` file. It maps target paths to sources: files on disk (`add_file`), data in memory (`add_file_from_buffer`) or files of the `base_pack`. Saved as `.tres`, it is plain text that can be versioned. `is_description()` returns `true`.
+- An **opened pack** is read from a `.pck` file by [`PCKPackageServer.open()`](Class-PCKPackageServer#open) or by `load("res://dlc.pck")`. Only the header and the directory are read, and the pack is never mounted (see [`PCKPackageServer.mount()`](Class-PCKPackageServer#mount)). `pack_path` is the pack file.
+- A **pack description** is created with `PCKPackage.new()` or loaded from a `.tres` or `.res` file. It maps target paths to sources: files on disk (`add_file()`), data in memory (`add_file_from_buffer()`) or files of the `base_pack`. Saved as `.tres`, it is plain text that can be versioned. `is_description()` returns `true`.
 
-Files can be added, removed and renamed in memory in both forms. `PCKPackageServer.build` writes the result as a new pack, and so does `ResourceSaver.save(package, "user://patch.pck")`. Reading file data and verifying go through `PCKPackageServer`.
+Files can be added, removed and renamed in memory in both forms. [`PCKPackageServer.build()`](Class-PCKPackageServer#build) writes the result as a new pack, and so does `ResourceSaver.save(package, "user://patch.pck")`. Reading file data and verifying go through [PCKPackageServer](Class-PCKPackageServer).
 
-A description stores `base_pack`, `alignment`, `encrypted_directory` and two storage-only properties:
-
-- `files`: an `Array` of `Dictionary` with the key `path` and one of `source` (a file path), `data` (a `PackedByteArray`) or `from_pack` (a path in `base_pack`), plus `encrypt` if the file is encrypted.
-- `removals`: a `PackedStringArray` of removal entries.
-
-They are read and written with `get("files")` and `set("files", ...)` (in GDScript also `package.files`). An opened pack saved as `.tres` becomes a description whose files come from the pack. The key set with `set_key` is never stored.
+A description stores `base_pack`, `alignment`, `encrypted_directory` and two storage-only properties: `files`, an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) with the keys `path` and one of `source` (a file path), `data` (a [PackedByteArray](https://docs.godotengine.org/en/stable/classes/class_packedbytearray.html)) or `from_pack` (a path in `base_pack`), plus `encrypt` if the file is encrypted; and `removals`, a [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html) of removal entries. An opened pack saved as `.tres` becomes a description whose files come from the pack. The key set with `set_key()` is never stored.
 
 Paths inside a package can be given with or without `res://`; they are always listed with `res://`.
-
-**Note:** Loaded packs are cached by path like every resource: a second `load()` returns the same object. Use `PCKPackageServer.open` for a fresh object, or `ResourceLoader.CACHE_MODE_REPLACE` to read a changed pack into the cached object.
-
-**Note:** A `PCKPackage` is not thread-safe. Use one package from one thread at a time.
 
 **GDScript**
 ```gdscript
@@ -73,13 +65,13 @@ ResourceSaver.save(description, "user://textures.pck")
 **C#**
 ```csharp
 // Open a pack, edit it and build a new one.
-var package = GD.Load<PCKPackage>("res://dlc/level_pack.pck");
+var package = GD.Load<PckPackage>("res://dlc/level_pack.pck");
 package.AddFileFromBuffer("res://levels/extra.txt", "Hello".ToUtf8Buffer());
 package.RemoveFile("res://levels/old.tscn");
 ResourceSaver.Save(package, "user://mods/level_pack_v2.pck");
 
 // Describe a pack as text and build it later.
-var description = new PCKPackage();
+var description = new PckPackage();
 description.AddFile("res://textures/a.png", "res://art/a.png");
 ResourceSaver.Save(description, "res://packs/textures.tres");
 ResourceSaver.Save(description, "user://textures.pck");
@@ -101,6 +93,10 @@ ResourceSaver::get_singleton()->save(description, "res://packs/textures.tres");
 ResourceSaver::get_singleton()->save(description, "user://textures.pck");
 ```
 
+**Note:** Loaded packs are cached by path like every resource: a second `load()` returns the same object. Use [`PCKPackageServer.open()`](Class-PCKPackageServer#open) for a fresh object, or `ResourceLoader.CACHE_MODE_REPLACE` to read a changed pack into the cached object.
+
+**Note:** A `PCKPackage` is not thread-safe. Use one package from one thread at a time.
+
 ## Tutorials
 
 - [Guide: PCK-Packages](PCK-Packages)
@@ -120,143 +116,128 @@ ResourceSaver::get_singleton()->save(description, "user://textures.pck");
 
 | Return | Signature |
 |---|---|
-| `int` | [add_file](#add_file)(target_path: `String`, source_path: `String`, encrypt: `bool` = false) |
-| `int` | [add_file_from_buffer](#add_file_from_buffer)(target_path: `String`, data: `PackedByteArray`, encrypt: `bool` = false) |
-| `int` | [add_removal](#add_removal)(path: `String`) |
-| `Array[PCKPackageEntry]` | [get_entries](#get_entries)() const |
+| `Error` | [add_file](#add_file)(target_path: `String`, source_path: `String`, encrypt: `bool` = `false`) |
+| `Error` | [add_file_from_buffer](#add_file_from_buffer)(target_path: `String`, data: `PackedByteArray`, encrypt: `bool` = `false`) |
+| `Error` | [add_removal](#add_removal)(path: `String`) |
+| `PCKPackageEntry[]` | [get_entries](#get_entries)() const |
 | `int` | [get_file_count](#get_file_count)() const |
 | `PackedStringArray` | [get_file_paths](#get_file_paths)() const |
 | `bool` | [has_file](#has_file)(path: `String`) const |
 | `bool` | [is_description](#is_description)() const |
-| `int` | [remove_file](#remove_file)(path: `String`) |
-| `int` | [rename_file](#rename_file)(from: `String`, to: `String`) |
-| `int` | [set_key](#set_key)(key: `String`) |
+| `Error` | [remove_file](#remove_file)(path: `String`) |
+| `Error` | [rename_file](#rename_file)(from: `String`, to: `String`) |
+| `Error` | [set_key](#set_key)(key: `String`) |
 
 ## Enumerations
 
-**SourceType**
+### enum SourceType
 
 | Constant | Value | Description |
 |---|---|---|
-| `SOURCE_PACK` | `0` | The data is a file of a pack: of `pack_path` if the entry was read from it, otherwise of `base_pack`. |
-| `SOURCE_FILE` | `1` | The data is read from a source file when the pack is built (see `add_file`). |
-| `SOURCE_DATA` | `2` | The data is held in memory (see `add_file_from_buffer`). |
-
-In C#: `PCKPackage.SourceType.Pack`, `PCKPackage.SourceType.File` and `PCKPackage.SourceType.Data`.
+| `SOURCE_PACK` | 0 | The data is a file of a pack: of `pack_path` if the entry was read from it, otherwise of `base_pack`. |
+| `SOURCE_FILE` | 1 | The data is read from a source file when the pack is built (see `add_file()`). |
+| `SOURCE_DATA` | 2 | The data is held in memory (see `add_file_from_buffer()`). |
 
 ## Property Descriptions
 
 ### alignment
-
 `int` **alignment** = `32`
+- `void set_alignment(value: int)`
+- `int get_alignment()`
 
-The alignment of file data in bytes, used by `PCKPackageServer.build`. The pack format does not store it: `PCKPackageServer.open` detects it from the file offsets (the largest power of two up to 4096 that divides all of them).
+The alignment of file data in bytes, used by [`PCKPackageServer.build()`](Class-PCKPackageServer#build). The pack format does not store it: [`PCKPackageServer.open()`](Class-PCKPackageServer#open) detects it from the file offsets (the largest power of two up to 4096 that divides all of them).
 
 ### base_pack
-
 `String` **base_pack** = `""`
-
-Setter `set_base_pack`, getter `get_base_pack` (C#: `BasePack`).
+- `void set_base_pack(value: String)`
+- `String get_base_pack()`
 
 The pack that the files with the source type `SOURCE_PACK` are read from. Reading a pack sets it to `pack_path`. When it is changed, all such files are read from the new base pack by their path.
 
 ### encrypted_directory
-
 `bool` **encrypted_directory** = `false`
+- `void set_encrypted_directory(value: bool)`
+- `bool is_encrypted_directory()`
 
-If `true`, the file list of the pack is encrypted. Read from the pack by `PCKPackageServer.open`, and used by `PCKPackageServer.build`.
+If `true`, the file list of the pack is encrypted. Read from the pack by [`PCKPackageServer.open()`](Class-PCKPackageServer#open), and used by [`PCKPackageServer.build()`](Class-PCKPackageServer#build).
 
 ### engine_version
-
-`String` **engine_version** = `""` (read-only)
+`String` **engine_version** = `""`
+- `String get_engine_version()`
 
 The engine version that wrote the pack, for example `"4.8.0"`. Empty for a package that was not read from a pack.
 
 ### format_version
+`int` **format_version** = `0`
+- `int get_format_version()`
 
-`int` **format_version** = `0` (read-only)
-
-The version of the pack format: `2`, `3` or `4`. `0` for a package that was not read from a pack. `PCKPackageServer.build` always writes the current format.
+The version of the pack format: `2`, `3` or `4`. `0` for a package that was not read from a pack. [`PCKPackageServer.build()`](Class-PCKPackageServer#build) always writes the current format.
 
 ### pack_path
-
-`String` **pack_path** = `""` (read-only)
-
-Getter `get_pack_path` (C#: `PackPath`).
+`String` **pack_path** = `""`
+- `String get_pack_path()`
 
 The path of the pack file the package was read from. Empty for a pack description. Not stored when the package is saved.
 
-**Note:** `Resource.resource_path` is the path of the resource file, which is the same for a loaded `.pck`, but differs for a pack opened with `PCKPackageServer.open` (empty) and for a description (the `.tres` file).
+**Note:** `Resource.resource_path` is the path of the resource file, which is the same for a loaded `.pck`, but differs for a pack opened with [`PCKPackageServer.open()`](Class-PCKPackageServer#open) (empty) and for a description (the `.tres` file).
 
 ## Method Descriptions
 
 ### add_file
+`Error` **add_file**(target_path: `String`, source_path: `String`, encrypt: `bool` = `false`)
 
-`int` **add_file**(target_path: `String`, source_path: `String`, encrypt: `bool` = false)
-
-Adds the file `source_path` to the package as `target_path`, or replaces the entry with that path. Only the source path is recorded: the file does not need to exist yet, and its data is read when the pack is built. `PCKPackageServer.build` fails with `ERR_FILE_NOT_FOUND` and lists all sources that are missing then. The size and MD5 sum of the entry stay `0` until the pack is built. If `encrypt` is `true`, the file is encrypted with the key used by `PCKPackageServer.build`.
+Adds the file `source_path` to the package as `target_path`, or replaces the entry with that path. Only the source path is recorded: the file does not need to exist yet, and its data is read when the pack is built. [`PCKPackageServer.build()`](Class-PCKPackageServer#build) fails with `ERR_FILE_NOT_FOUND` and lists all sources that are missing then. The size and MD5 sum of the entry stay `0` until the pack is built. If `encrypt` is `true`, the file is encrypted with the key used by [`PCKPackageServer.build()`](Class-PCKPackageServer#build).
 
 Returns `ERR_INVALID_PARAMETER` if `target_path` is empty or a folder, or if `source_path` is empty.
 
 ### add_file_from_buffer
+`Error` **add_file_from_buffer**(target_path: `String`, data: `PackedByteArray`, encrypt: `bool` = `false`)
 
-`int` **add_file_from_buffer**(target_path: `String`, data: `PackedByteArray`, encrypt: `bool` = false)
-
-Adds `data` to the package as the file `target_path`, or replaces the entry with that path. If `encrypt` is `true`, the file is encrypted with the key used by `PCKPackageServer.build`. A description saved as `.tres` stores the data in the file.
+Adds `data` to the package as the file `target_path`, or replaces the entry with that path. If `encrypt` is `true`, the file is encrypted with the key used by [`PCKPackageServer.build()`](Class-PCKPackageServer#build). A description saved as `.tres` stores the data in the file.
 
 ### add_removal
-
-`int` **add_removal**(path: `String`)
+`Error` **add_removal**(path: `String`)
 
 Adds a removal entry for `path`, or replaces the entry with that path. When the built pack is mounted, `path` disappears from `res://`, even if an earlier pack provides it. Use it for patch packs that delete files.
 
 ### get_entries
+`PCKPackageEntry[]` **get_entries**() const
 
-`Array[PCKPackageEntry]` **get_entries**() const
-
-Returns one [PCKPackageEntry](Class-PCKPackageEntry) per entry, in pack order. The entries are a snapshot: they do not change when the package is edited afterwards.
+Returns one [PCKPackageEntry](Class-PCKPackageEntry) per entry, in pack order, including removal entries (see `add_removal()`). Each entry is a snapshot: it does not change when the package is edited afterwards.
 
 ### get_file_count
-
 `int` **get_file_count**() const
 
 Returns the number of entries, including removal entries.
 
 ### get_file_paths
-
 `PackedStringArray` **get_file_paths**() const
 
 Returns the paths of all files in pack order, with `res://`. Removal entries are not included.
 
 ### has_file
-
 `bool` **has_file**(path: `String`) const
 
 Returns `true` if the package has an entry for `path`, including a removal entry.
 
 ### is_description
-
 `bool` **is_description**() const
 
 Returns `true` if the package is a pack description, that is, if it was not read from a `.pck` file and `pack_path` is empty.
 
 ### remove_file
-
-`int` **remove_file**(path: `String`)
+`Error` **remove_file**(path: `String`)
 
 Removes the entry for `path` from the package. The built pack will not contain the file. Returns `ERR_DOES_NOT_EXIST` if there is no such entry.
 
 ### rename_file
-
-`int` **rename_file**(from: `String`, to: `String`)
+`Error` **rename_file**(from: `String`, to: `String`)
 
 Moves the entry `from` to the path `to`. The renamed entry moves to the end of the pack order. Returns `ERR_DOES_NOT_EXIST` if `from` is not in the package, and `ERR_ALREADY_EXISTS` if `to` is.
 
 ### set_key
+`Error` **set_key**(key: `String`)
 
-`int` **set_key**(key: `String`)
-
-Sets the key used to read encrypted files of the pack and of the `base_pack`, and to build when `PCKPackageServer.build` gets no key: 64 hexadecimal characters, or an empty `String` for the script encryption key compiled into the engine. Returns `ERR_INVALID_PARAMETER` for an invalid key.
+Sets the key used to read encrypted files of the pack and of the `base_pack`, and to build when [`PCKPackageServer.build()`](Class-PCKPackageServer#build) gets no key: 64 hexadecimal characters, or an empty [String](https://docs.godotengine.org/en/stable/classes/class_string.html) for the script encryption key compiled into the engine. Returns `ERR_INVALID_PARAMETER` for an invalid key.
 
 The key is only kept in memory. It is never saved with the resource, and there is no getter.
-

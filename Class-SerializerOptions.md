@@ -1,8 +1,8 @@
 # SerializerOptions
 
-**Inherits:** `Resource`
+**Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
-Typed options of the text formats of `ResourceTextSerializer`.
+Typed options of the text formats of [ResourceTextSerializer](Class-ResourceTextSerializer).
 
 <!-- toc -->
 **Contents**
@@ -10,24 +10,26 @@ Typed options of the text formats of `ResourceTextSerializer`.
 1\. [Description](#description)<br>
 2\. [Tutorials](#tutorials)<br>
 3\. [Properties](#properties)<br>
-4\. [Property Descriptions](#property-descriptions)<br>
-&emsp;4.1\. [csv_delimiter](#csv_delimiter)<br>
-&emsp;4.2\. [csv_headers](#csv_headers)<br>
-&emsp;4.3\. [defaults](#defaults)<br>
-&emsp;4.4\. [enums_as_names](#enums_as_names)<br>
-&emsp;4.5\. [full_precision_floats](#full_precision_floats)<br>
-&emsp;4.6\. [include_type_marker](#include_type_marker)<br>
-&emsp;4.7\. [indent](#indent)<br>
-&emsp;4.8\. [ini_plain_values](#ini_plain_values)<br>
-&emsp;4.9\. [sort_keys](#sort_keys)<br>
-&emsp;4.10\. [xml_declaration](#xml_declaration)
+4\. [Enumerations](#enumerations)<br>
+&emsp;4.1\. [enum IniValueStyle](#enum-inivaluestyle)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [csv_delimiter](#csv_delimiter)<br>
+&emsp;5.2\. [csv_headers](#csv_headers)<br>
+&emsp;5.3\. [defaults](#defaults)<br>
+&emsp;5.4\. [enums_as_names](#enums_as_names)<br>
+&emsp;5.5\. [full_precision_floats](#full_precision_floats)<br>
+&emsp;5.6\. [include_type_marker](#include_type_marker)<br>
+&emsp;5.7\. [indent](#indent)<br>
+&emsp;5.8\. [ini_value_style](#ini_value_style)<br>
+&emsp;5.9\. [sort_keys](#sort_keys)<br>
+&emsp;5.10\. [xml_declaration](#xml_declaration)
 <!-- /toc -->
 
 ## Description
 
-`SerializerOptions` holds the options of `ResourceTextSerializer.serialize`, `ResourceTextSerializer.deserialize`, `ResourceTextSerializer.resource_to_dictionary` and `TOML.serialize`. It is a `Resource`, so a set of options can be edited in the Inspector and saved as a preset (`.tres`) that gives the same output when loaded again.
+`SerializerOptions` holds the options of [`ResourceTextSerializer.serialize()`](Class-ResourceTextSerializer#serialize), [`ResourceTextSerializer.deserialize()`](Class-ResourceTextSerializer#deserialize), [`ResourceTextSerializer.resource_to_dictionary()`](Class-ResourceTextSerializer#resource_to_dictionary) and [`TOML.serialize()`](Class-TOML#serialize). It is a [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html), so a set of options can be edited in the Inspector and saved as a preset (`.tres`) that gives the same output when loaded again.
 
-`SerializerOptions.new()` has the class defaults, which are the same as the defaults of the project settings under `filesystem/resources/text_formats/`. Passing `null` instead uses the current values of these project settings, like `ResourceSaver` and `ResourceLoader` do. Options that a format does not use are ignored.
+`SerializerOptions.new()` has the class defaults, which are the same as the defaults of the project settings under `filesystem/resources/text_formats/`. Passing `null` instead uses the current values of these project settings, like [ResourceSaver](Class-ResourceSaver) and [ResourceLoader](Class-ResourceLoader) do. Options that a format does not use are ignored.
 
 **GDScript**
 ```gdscript
@@ -72,295 +74,97 @@ Formats with options of their own extend this class (for example `class_name MyF
 
 ## Properties
 
-| Type | Property | Default |
+| Type | Name | Default |
 |---|---|---|
 | `String` | [csv_delimiter](#csv_delimiter) | `","` |
 | `bool` | [csv_headers](#csv_headers) | `true` |
-| `Resource` | [defaults](#defaults) | `null` |
+| `Resource` | [defaults](#defaults) |  |
 | `bool` | [enums_as_names](#enums_as_names) | `true` |
 | `bool` | [full_precision_floats](#full_precision_floats) | `false` |
 | `bool` | [include_type_marker](#include_type_marker) | `true` |
 | `String` | [indent](#indent) | `"  "` |
-| `bool` | [ini_plain_values](#ini_plain_values) | `false` |
+| `IniValueStyle` | [ini_value_style](#ini_value_style) | `1` |
 | `bool` | [sort_keys](#sort_keys) | `false` |
 | `bool` | [xml_declaration](#xml_declaration) | `true` |
+
+## Enumerations
+
+### enum IniValueStyle
+
+| Constant | Value | Description |
+|---|---|---|
+| `INI_VALUE_STYLE_PLAIN` | 0 | INI values are plain text without type syntax (`name=Ann`, `size=1, 2`, `color=#ff0000ff`), readable by other tools. |
+| `INI_VALUE_STYLE_GODOT_VARIANT` | 1 | INI values use Godot's Variant syntax like [ConfigFile](https://docs.godotengine.org/en/stable/classes/class_configfile.html): strings are quoted, other types use their constructor (`Vector2(1, 2)`). |
+| `INI_VALUE_STYLE_MAX` | 2 | Represents the size of the `IniValueStyle` enum. |
 
 ## Property Descriptions
 
 ### csv_delimiter
+`String` **csv_delimiter** = `","`
+- `void set_csv_delimiter(value: String)`
+- `String get_csv_delimiter()`
 
-`String` **csv_delimiter** = `","` (set_csv_delimiter, get_csv_delimiter)
-
-CSV: the delimiter between cells, one character, for example `";"` for spreadsheets in many European languages or `"\t"` for tab-separated values. Used for writing and reading. Other values (empty, longer than one character, a quote or a line break) fall back to `","`. Project setting: `filesystem/resources/text_formats/csv_delimiter`.
-
-**GDScript**
-```gdscript
-var options = SerializerOptions.new()
-options.csv_delimiter = ";"
-var text = ResourceTextSerializer.serialize(list, ResourceTextSerializer.FORMAT_CSV, options)
-```
-
-**C#**
-```csharp
-var options = new SerializerOptions { CsvDelimiter = ";" };
-string text = ResourceTextSerializer.Serialize(list, ResourceTextSerializer.Format.Csv, options);
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<SerializerOptions> options;
-options.instantiate();
-options->set_csv_delimiter(";");
-String text = ResourceTextSerializer::get_singleton()->serialize(list, ResourceTextSerializer::FORMAT_CSV, options);
-```
+CSV: the delimiter between cells, one character, for example `";"` for spreadsheets in many European languages or `"\t"` for tab-separated values. Used for writing and reading. Other values (empty, longer than one character, a quote or a line break) fall back to `","`.
 
 ### csv_headers
+`bool` **csv_headers** = `true`
+- `void set_csv_headers(value: bool)`
+- `bool is_csv_headers()`
 
-`bool` **csv_headers** = `true` (set_csv_headers, is_csv_headers)
-
-CSV: if `true`, the first row holds the property names and only the columns that are used are written; reading maps the cells by these names. If `false`, there is no header row: every stored property of the element class is written as a column, in property order, and reading maps the cells by position. Use the same value for writing and reading. Project setting: `filesystem/resources/text_formats/csv_headers`.
-
-**GDScript**
-```gdscript
-var options = SerializerOptions.new()
-options.csv_headers = false
-var text = ResourceTextSerializer.serialize(list, ResourceTextSerializer.FORMAT_CSV, options)
-var copy = ResourceTextSerializer.deserialize(text, ResourceTextSerializer.FORMAT_CSV, &"VoiceList", options)
-```
-
-**C#**
-```csharp
-var options = new SerializerOptions { CsvHeaders = false };
-string text = ResourceTextSerializer.Serialize(list, ResourceTextSerializer.Format.Csv, options);
-var copy = ResourceTextSerializer.Deserialize(text, ResourceTextSerializer.Format.Csv, "VoiceList", options);
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<SerializerOptions> options;
-options.instantiate();
-options->set_csv_headers(false);
-String text = ResourceTextSerializer::get_singleton()->serialize(list, ResourceTextSerializer::FORMAT_CSV, options);
-Ref<Resource> copy = ResourceTextSerializer::get_singleton()->deserialize(text, ResourceTextSerializer::FORMAT_CSV, "VoiceList", options);
-```
+CSV: if `true`, the first row holds the property names and only the columns that are used are written; reading maps the cells by these names. If `false`, there is no header row: every stored property of the element class is written as a column, in property order, and reading maps the cells by position. Use the same value for writing and reading.
 
 ### defaults
+`Resource` **defaults**
+- `void set_defaults(value: Resource)`
+- `Resource get_defaults()`
 
-`Resource` **defaults** (set_defaults, get_defaults)
-
-JSON, INI, XML and TOML: values of the root resource that are equal to the same property of `defaults` are not written (metadata is always written). Nested resources are written completely. Used by the settings servers to write only changed settings. Reading is not affected: missing keys keep the defaults of the class. No project setting.
-
-**GDScript**
-```gdscript
-var options = SerializerOptions.new()
-options.defaults = AudioBusSettings.new()
-var text = ResourceTextSerializer.serialize(settings, ResourceTextSerializer.FORMAT_JSON, options) # Only values that differ.
-```
-
-**C#**
-```csharp
-var options = new SerializerOptions { Defaults = new AudioBusSettings() };
-string text = ResourceTextSerializer.Serialize(settings, ResourceTextSerializer.Format.Json, options); // Only values that differ.
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<AudioBusSettings> defaults;
-defaults.instantiate();
-Ref<SerializerOptions> options;
-options.instantiate();
-options->set_defaults(defaults);
-String text = ResourceTextSerializer::get_singleton()->serialize(settings, ResourceTextSerializer::FORMAT_JSON, options); // Only values that differ.
-```
+JSON, INI, XML and TOML: values of the root resource that are equal to the same property of `defaults` are not written (metadata is always written). Nested resources are written completely. Used by the settings servers to write only changed settings. Reading is not affected: missing keys keep the defaults of the class.
 
 ### enums_as_names
+`bool` **enums_as_names** = `true`
+- `void set_enums_as_names(value: bool)`
+- `bool is_enums_as_names()`
 
-`bool` **enums_as_names** = `true` (set_enums_as_names, is_enums_as_names)
-
-All formats: if `true`, enum properties are written as their names (`"High"`); if `false`, as numbers (`2`). Both are read. Project setting: `filesystem/resources/text_formats/enums_as_names`.
-
-**GDScript**
-```gdscript
-var options = SerializerOptions.new()
-options.enums_as_names = false
-var text = ResourceTextSerializer.serialize(settings, ResourceTextSerializer.FORMAT_JSON, options)
-```
-
-**C#**
-```csharp
-var options = new SerializerOptions { EnumsAsNames = false };
-string text = ResourceTextSerializer.Serialize(settings, ResourceTextSerializer.Format.Json, options);
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<SerializerOptions> options;
-options.instantiate();
-options->set_enums_as_names(false);
-String text = ResourceTextSerializer::get_singleton()->serialize(settings, ResourceTextSerializer::FORMAT_JSON, options);
-```
+All formats: if `true`, enum properties are written as their names (`"High"`); if `false`, as numbers (`2`). Both are read.
 
 ### full_precision_floats
+`bool` **full_precision_floats** = `false`
+- `void set_full_precision_floats(value: bool)`
+- `bool is_full_precision_floats()`
 
-`bool` **full_precision_floats** = `false` (set_full_precision_floats, is_full_precision_floats)
-
-All formats: vectors, rectangles, transforms and colors hold 32-bit floats. If `false`, each is written as the shortest decimal that reads back as the same 32-bit value (`0.1`). If `true`, the exact value is written (`0.10000000149011612`), for tools that compare the text with 64-bit values. `float` properties are 64-bit and always written exactly. Has no effect in builds with `precision=double` for vectors. Project setting: `filesystem/resources/text_formats/full_precision_floats`.
-
-**GDScript**
-```gdscript
-var options = SerializerOptions.new()
-options.full_precision_floats = true
-var text = ResourceTextSerializer.serialize(settings, ResourceTextSerializer.FORMAT_JSON, options)
-```
-
-**C#**
-```csharp
-var options = new SerializerOptions { FullPrecisionFloats = true };
-string text = ResourceTextSerializer.Serialize(settings, ResourceTextSerializer.Format.Json, options);
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<SerializerOptions> options;
-options.instantiate();
-options->set_full_precision_floats(true);
-String text = ResourceTextSerializer::get_singleton()->serialize(settings, ResourceTextSerializer::FORMAT_JSON, options);
-```
+All formats: vectors, rectangles, transforms and colors hold 32-bit floats. If `false`, each is written as the shortest decimal that reads back as the same 32-bit value (`0.1`). If `true`, the exact value is written (`0.10000000149011612`), for tools that compare the text with 64-bit values. The same applies to a `float` value that is exactly a 32-bit float, such as a property stored as a 32-bit float in C++ (`0.2` instead of `0.20000000298023224`); other `float` values are 64-bit and always written exactly (`0.30000000000000004`). Has no effect in builds with `precision=double` for vectors.
 
 ### include_type_marker
+`bool` **include_type_marker** = `true`
+- `void set_include_type_marker(value: bool)`
+- `bool is_include_type_marker()`
 
-`bool` **include_type_marker** = `true` (set_include_type_marker, is_include_type_marker)
-
-JSON, INI, XML and TOML: if `true`, the class of the root resource is written (`"$type"`, the XML attribute `type`). If `false`, it is left out, for example for data sent to a server that knows the type; such text must be read with a type hint (the `type_hint` argument of `ResourceTextSerializer.deserialize`), and `ResourceLoader` does not recognize it as a resource file. Nested resources whose class differs from the declared type always keep their type. No project setting, because a project-wide `false` would make saved resource files unrecognizable.
-
-**GDScript**
-```gdscript
-var options = SerializerOptions.new()
-options.include_type_marker = false
-var text = ResourceTextSerializer.serialize(settings, ResourceTextSerializer.FORMAT_JSON, options)
-var copy = ResourceTextSerializer.deserialize(text, ResourceTextSerializer.FORMAT_JSON, &"AudioBusSettings") as AudioBusSettings
-```
-
-**C#**
-```csharp
-var options = new SerializerOptions { IncludeTypeMarker = false };
-string text = ResourceTextSerializer.Serialize(settings, ResourceTextSerializer.Format.Json, options);
-var copy = (AudioBusSettings)ResourceTextSerializer.Deserialize(text, ResourceTextSerializer.Format.Json, "AudioBusSettings");
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<SerializerOptions> options;
-options.instantiate();
-options->set_include_type_marker(false);
-String text = ResourceTextSerializer::get_singleton()->serialize(settings, ResourceTextSerializer::FORMAT_JSON, options);
-Ref<Resource> copy = ResourceTextSerializer::get_singleton()->deserialize(text, ResourceTextSerializer::FORMAT_JSON, "AudioBusSettings");
-```
+JSON, INI, XML and TOML: if `true`, the class of the root resource is written (`"$type"`, the XML attribute `type`). If `false`, it is left out, for example for data sent to a server that knows the type; such text must be read with a type hint (the `type_hint` argument of [`ResourceTextSerializer.deserialize()`](Class-ResourceTextSerializer#deserialize)), and [ResourceLoader](Class-ResourceLoader) does not recognize it as a resource file. Nested resources whose class differs from the declared type always keep their type.
 
 ### indent
+`String` **indent** = `"  "`
+- `void set_indent(value: String)`
+- `String get_indent()`
 
-`String` **indent** = `"  "` (set_indent, get_indent)
+JSON and XML: the indentation of one level. An empty string writes JSON on one line and XML without line breaks. INI, CSV and TOML ignore it.
 
-JSON and XML: the indentation of one level. An empty string writes JSON on one line and XML without line breaks. INI, CSV and TOML ignore it. Project setting: `filesystem/resources/text_formats/indent` (renamed from `json_indent`).
+### ini_value_style
+`IniValueStyle` **ini_value_style** = `1`
+- `void set_ini_value_style(value: IniValueStyle)`
+- `IniValueStyle get_ini_value_style()`
 
-**GDScript**
-```gdscript
-var options = SerializerOptions.new()
-options.indent = ""
-var one_line = ResourceTextSerializer.serialize(settings, ResourceTextSerializer.FORMAT_JSON, options)
-```
-
-**C#**
-```csharp
-var options = new SerializerOptions { Indent = "" };
-string oneLine = ResourceTextSerializer.Serialize(settings, ResourceTextSerializer.Format.Json, options);
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<SerializerOptions> options;
-options.instantiate();
-options->set_indent("");
-String one_line = ResourceTextSerializer::get_singleton()->serialize(settings, ResourceTextSerializer::FORMAT_JSON, options);
-```
-
-### ini_plain_values
-
-`bool` **ini_plain_values** = `false` (set_ini_plain_values, is_ini_plain_values)
-
-INI: if `true`, values are written without type syntax (`name=Ann`, `size=1, 2`), so players and other tools can edit them. If `false`, values use the Variant syntax of `ConfigFile` (`name="Ann"`, `size=Vector2(1, 2)`). Both are read. Project setting: `filesystem/resources/text_formats/ini_plain_values`.
-
-**GDScript**
-```gdscript
-var options = SerializerOptions.new()
-options.ini_plain_values = true
-var text = ResourceTextSerializer.serialize(settings, ResourceTextSerializer.FORMAT_INI, options)
-```
-
-**C#**
-```csharp
-var options = new SerializerOptions { IniPlainValues = true };
-string text = ResourceTextSerializer.Serialize(settings, ResourceTextSerializer.Format.Ini, options);
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<SerializerOptions> options;
-options.instantiate();
-options->set_ini_plain_values(true);
-String text = ResourceTextSerializer::get_singleton()->serialize(settings, ResourceTextSerializer::FORMAT_INI, options);
-```
+INI: the syntax of written values. `INI_VALUE_STYLE_GODOT_VARIANT` uses the Variant syntax of [ConfigFile](https://docs.godotengine.org/en/stable/classes/class_configfile.html) (`name="Ann"`, `size=Vector2(1, 2)`); `INI_VALUE_STYLE_PLAIN` writes values without type syntax (`name=Ann`, `size=1, 2`), so players and other tools can edit them. Both styles are read.
 
 ### sort_keys
+`bool` **sort_keys** = `false`
+- `void set_sort_keys(value: bool)`
+- `bool is_sort_keys()`
 
-`bool` **sort_keys** = `false` (set_sort_keys, is_sort_keys)
-
-JSON, INI, XML and TOML: if `true`, the keys of every object, section and element are written in alphabetical order (also the keys of `Dictionary` properties), which keeps diffs in version control small. If `false`, properties are written in property order. CSV columns always keep the property order. Project setting: `filesystem/resources/text_formats/sort_keys`.
-
-**GDScript**
-```gdscript
-var options = SerializerOptions.new()
-options.sort_keys = true
-var text = ResourceTextSerializer.serialize(settings, ResourceTextSerializer.FORMAT_TOML, options)
-```
-
-**C#**
-```csharp
-var options = new SerializerOptions { SortKeys = true };
-string text = ResourceTextSerializer.Serialize(settings, ResourceTextSerializer.Format.Toml, options);
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<SerializerOptions> options;
-options.instantiate();
-options->set_sort_keys(true);
-String text = ResourceTextSerializer::get_singleton()->serialize(settings, ResourceTextSerializer::FORMAT_TOML, options);
-```
+JSON, INI, XML and TOML: if `true`, the keys of every object, section and element are written in alphabetical order (also the keys of [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) properties), which keeps diffs in version control small. If `false`, properties are written in property order. CSV columns always keep the property order.
 
 ### xml_declaration
+`bool` **xml_declaration** = `true`
+- `void set_xml_declaration(value: bool)`
+- `bool is_xml_declaration()`
 
-`bool` **xml_declaration** = `true` (set_xml_declaration, is_xml_declaration)
-
-XML: if `true`, the text starts with `<?xml version="1.0" encoding="UTF-8"?>`. Both are read. Project setting: `filesystem/resources/text_formats/xml_declaration`.
-
-**GDScript**
-```gdscript
-var options = SerializerOptions.new()
-options.xml_declaration = false
-var text = ResourceTextSerializer.serialize(settings, ResourceTextSerializer.FORMAT_XML, options)
-```
-
-**C#**
-```csharp
-var options = new SerializerOptions { XmlDeclaration = false };
-string text = ResourceTextSerializer.Serialize(settings, ResourceTextSerializer.Format.Xml, options);
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<SerializerOptions> options;
-options.instantiate();
-options->set_xml_declaration(false);
-String text = ResourceTextSerializer::get_singleton()->serialize(settings, ResourceTextSerializer::FORMAT_XML, options);
-```
+XML: if `true`, the text starts with `<?xml version="1.0" encoding="UTF-8"?>`. Both are read.

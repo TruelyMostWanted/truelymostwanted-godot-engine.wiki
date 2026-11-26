@@ -23,7 +23,7 @@ A list of [AudioCommand](Class-AudioCommand)s, savable as one CSV row per comman
 
 ## Description
 
-An `AudioCommandList` holds the audio commands of a soundboard, a level's ambience or a whole game. Edit it in the Inspector, save it as `.tres`, JSON, INI or CSV, and register it with `AudioMixerServer.register_commands()` or in the project setting `audio/mixer/default_commands`. `AudioMixerServer.execute_list()` runs all commands of a list once.
+An `AudioCommandList` holds the audio commands of a soundboard, a level's ambience or a whole game. Edit it in the Inspector, save it as `.tres`, JSON, INI or CSV, and register it with [`AudioMixerServer.register_commands()`](Class-AudioMixerServer#register_commands) or in the project setting `audio/mixer/default_commands`. [`AudioMixerServer.execute_list()`](Class-AudioMixerServer#execute_list) runs all commands of a list once.
 
 As CSV, the header row names the [AudioCommand](Class-AudioCommand) properties and each further row is one command; columns that all commands leave at the default are omitted, and missing cells keep the default. A CSV has no type of its own, so load it with a type hint:
 
@@ -68,7 +68,7 @@ drums,pad_2,Toggle,res://sounds/drums.ogg
 
 | Type | Name | Default |
 |---|---|---|
-| `Array[AudioCommand]` | [commands](#commands) | `[]` |
+| `AudioCommand[]` | [commands](#commands) | `[]` |
 
 ## Methods
 
@@ -83,11 +83,11 @@ drums,pad_2,Toggle,res://sounds/drums.ogg
 ## Property Descriptions
 
 ### commands
-`Array[AudioCommand]` **commands** = `[]`
-- `void set_commands(value: Array[AudioCommand])`
-- `Array[AudioCommand] get_commands()`
+`AudioCommand[]` **commands** = `[]`
+- `void set_commands(value: AudioCommand[])`
+- `AudioCommand[] get_commands()`
 
-The commands, in the order `AudioMixerServer.execute_list()` runs them and `AudioMixerServer.register_commands()` registers them. C#: `Godot.Collections.Array<AudioCommand>`.
+The commands, in the order [`AudioMixerServer.execute_list()`](Class-AudioMixerServer#execute_list) runs them and [`AudioMixerServer.register_commands()`](Class-AudioMixerServer#register_commands) registers them.
 
 ## Method Descriptions
 
@@ -104,7 +104,7 @@ Releases the streams kept by `preload_streams()`. Streams that still play stay i
 ### find_command
 `AudioCommand` **find_command**(name: `StringName`) const
 
-Returns the first command whose `AudioCommand.command_name` is `name`, or `null` if there is none.
+Returns the first command whose [`AudioCommand.command_name`](Class-AudioCommand#command_name) is `name`, or `null` if there is none.
 
 ### get_preloaded_stream_count
 `int` **get_preloaded_stream_count**() const
@@ -114,6 +114,6 @@ Returns the number of different streams kept by `preload_streams()`.
 ### preload_streams
 `Error` **preload_streams**()
 
-Loads the `AudioCommand.stream_path` of every command now and keeps the streams in memory while this list exists (or until `clear_preloaded_streams()`), so the first `AudioMixerServer.execute()` of a command does not load from disk. Streams already in the resource cache are shared, not loaded twice. Loads all streams it can; returns the first error and prints one message if a file is missing or not an `AudioStream`.
+Loads the [`AudioCommand.stream_path`](Class-AudioCommand#stream_path) of every command now and keeps the streams in memory while this list exists (or until `clear_preloaded_streams()`), so the first [`AudioMixerServer.execute()`](Class-AudioMixerServer#execute) of a command does not load from disk. Streams already in the resource cache are shared, not loaded twice. Loads all streams it can; returns the first error and prints one message if a file is missing or not an [AudioStream](https://docs.godotengine.org/en/stable/classes/class_audiostream.html).
 
 **Note:** On the Web (single-threaded), loading blocks the frame; call this method behind a loading screen.

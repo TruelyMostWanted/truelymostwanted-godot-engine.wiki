@@ -25,13 +25,11 @@ A server for many world-space progress bars, such as health bars over units.
 
 ## Description
 
-Draws progress bars attached to [CanvasItem](https://docs.godotengine.org/en/stable/classes/class_canvasitem.html)s without one node per bar. Each bar is a canvas item that is a child of its parent's canvas item, so it moves with the parent and is hidden with it at no per-frame cost. A bar is redrawn only when its ratio, visibility, offset or [ProgressBarStyle](Class-ProgressBarStyle) changes; bars that share `StyleBox`es are batched by the renderer. Only bars whose style uses `FOLLOW_MODE_POSITION_ONLY` are updated once per frame.
+Draws progress bars attached to [CanvasItem](https://docs.godotengine.org/en/stable/classes/class_canvasitem.html)s without one node per bar. Each bar is a canvas item that is a child of its parent's canvas item, so it moves with the parent and is hidden with it at no per-frame cost. A bar is redrawn only when its ratio, visibility, offset or [ProgressBarStyle](Class-ProgressBarStyle) changes; bars that share [StyleBox](https://docs.godotengine.org/en/stable/classes/class_stylebox.html)es are batched by the renderer. Only bars whose style uses `ProgressBarStyle.FOLLOW_MODE_POSITION_ONLY` are updated once per frame.
 
-When a parent is deleted, the server frees its bars on the next frame. Freeing them yourself with `bar_free()` (for example in `_exit_tree()`) is still the cleanest way.
+When a parent is deleted, the server frees its bars on the next frame. Freeing them yourself with `bar_free()` (for example in [`Node._exit_tree()`](Class-Node#_exit_tree)) is still the cleanest way.
 
-The returned bar `RID` is the `RID` of the bar's canvas item: `RenderingServer` calls such as `canvas_item_set_z_index()` work on it, but never free it with `RenderingServer.free_rid()`. Call the server from the main thread.
-
-The singleton is `ProgressBarServer` in GDScript, the static class `ProgressBarServer` in C# (instance type `ProgressBarServerInstance`) and `ProgressBarServer::get_singleton()` in GDExtension.
+The returned bar [RID](https://docs.godotengine.org/en/stable/classes/class_rid.html) is the [RID](https://docs.godotengine.org/en/stable/classes/class_rid.html) of the bar's canvas item: [RenderingServer](https://docs.godotengine.org/en/stable/classes/class_renderingserver.html) calls such as `RenderingServer.canvas_item_set_z_index()` work on it, but never free it with `RenderingServer.free_rid()`. Call the server from the main thread.
 
 **GDScript**
 ```gdscript
@@ -39,13 +37,13 @@ The singleton is `ProgressBarServer` in GDScript, the static class `ProgressBarS
 var health_bar: RID
 
 func _ready():
-	health_bar = ProgressBarServer.bar_create(self, bar_style)
+    health_bar = ProgressBarServer.bar_create(self, bar_style)
 
 func _exit_tree():
-	ProgressBarServer.bar_free(health_bar)
+    ProgressBarServer.bar_free(health_bar)
 
 func take_damage(health, max_health):
-	ProgressBarServer.bar_set_ratio(health_bar, health / max_health)
+    ProgressBarServer.bar_set_ratio(health_bar, health / max_health)
 ```
 
 **C#**
@@ -101,7 +99,7 @@ void Unit::take_damage(float p_health, float p_max_health) {
 | `void` | [bar_set_ratio](#bar_set_ratio)(bar: `RID`, ratio: `float`) |
 | `void` | [bar_set_style](#bar_set_style)(bar: `RID`, style: `ProgressBarStyle`) |
 | `void` | [bar_set_visible](#bar_set_visible)(bar: `RID`, visible: `bool`) |
-| `void` | [bars_set_ratios](#bars_set_ratios)(bars: `Array[RID]`, ratios: `PackedFloat32Array`) |
+| `void` | [bars_set_ratios](#bars_set_ratios)(bars: `RID[]`, ratios: `PackedFloat32Array`) |
 | `int` | [get_bar_count](#get_bar_count)() const |
 
 ## Method Descriptions
@@ -109,7 +107,7 @@ void Unit::take_damage(float p_health, float p_max_health) {
 ### bar_create
 `RID` **bar_create**(parent: `CanvasItem`, style: `ProgressBarStyle`)
 
-Creates a bar drawn with `style` as a child of `parent`'s canvas item and returns its `RID`. New bars are full (ratio `1.0`). Returns an empty `RID` if `parent` or `style` is `null`.
+Creates a bar drawn with `style` as a child of `parent`'s canvas item and returns its [RID](https://docs.godotengine.org/en/stable/classes/class_rid.html). New bars are full (ratio `1.0`). Returns an empty [RID](https://docs.godotengine.org/en/stable/classes/class_rid.html) if `parent` or `style` is `null`.
 
 ### bar_free
 `void` **bar_free**(bar: `RID`)
@@ -129,7 +127,7 @@ Multiplies the colors of the bar with `color`, for example to tint enemy bars re
 ### bar_set_offset
 `void` **bar_set_offset**(bar: `RID`, offset: `Vector2`)
 
-Moves this bar by `offset` in addition to `ProgressBarStyle.offset`, for example to stack a mana bar below a health bar that share a style.
+Moves this bar by `offset` in addition to [`ProgressBarStyle.offset`](Class-ProgressBarStyle#offset), for example to stack a mana bar below a health bar that share a style.
 
 ### bar_set_ratio
 `void` **bar_set_ratio**(bar: `RID`, ratio: `float`)
@@ -144,10 +142,10 @@ Draws the bar with another style, for example when a unit changes its team.
 ### bar_set_visible
 `void` **bar_set_visible**(bar: `RID`, visible: `bool`)
 
-Shows or hides the bar. A bar is also hidden when its parent is hidden, and by `ProgressBarStyle.hide_when_full` and `ProgressBarStyle.hide_when_empty`.
+Shows or hides the bar. A bar is also hidden when its parent is hidden, and by [`ProgressBarStyle.hide_when_full`](Class-ProgressBarStyle#hide_when_full) and [`ProgressBarStyle.hide_when_empty`](Class-ProgressBarStyle#hide_when_empty).
 
 ### bars_set_ratios
-`void` **bars_set_ratios**(bars: `Array[RID]`, ratios: `PackedFloat32Array`)
+`void` **bars_set_ratios**(bars: `RID[]`, ratios: `PackedFloat32Array`)
 
 Sets the ratios of many bars in one call: `bars[i]` gets `ratios[i]`. Both arrays must have the same size. Useful for data-oriented game code that updates thousands of units per frame.
 

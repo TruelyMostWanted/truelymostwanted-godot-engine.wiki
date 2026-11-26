@@ -1,6 +1,6 @@
 # SubtitlePlayer
 
-**Inherits:** [Node](https://docs.godotengine.org/en/stable/classes/class_node.html)
+**Inherits:** [Node](Class-Node) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Plays a [Subtitle](Class-Subtitle) in sync with an audio, video or animation player and signals when segments change.
 
@@ -56,7 +56,7 @@ public override void _Ready()
 }
 ```
 
-The player updates in the process step, so it follows `Node.process_mode` and stops while the tree is paused. It does not run in the editor. All of its logic is in a [SubtitlePlayback](Class-SubtitlePlayback), which `get_playback()` returns.
+The player updates in the process step, so it follows [`Node.process_mode`](Class-Node#process_mode) and stops while the tree is paused. It does not run in the editor. All of its logic is in a [SubtitlePlayback](Class-SubtitlePlayback), which `get_playback()` returns.
 
 **Note:** When the sync node stops playing, the active segments end. An [AudioStreamPlayer](https://docs.godotengine.org/en/stable/classes/class_audiostreamplayer.html) with `AudioStreamPlayer.stream_paused` also counts as stopped. A paused [VideoStreamPlayer](https://docs.godotengine.org/en/stable/classes/class_videostreamplayer.html) keeps its segments.
 
@@ -89,15 +89,15 @@ The player updates in the process step, so it follows `Node.process_mode` and st
 
 ### segment_changed(segment: `SubtitleSegment`)
 
-Emitted when the current segment changes: the active segment that started last, or `null` if none is active. See `SubtitlePlayback.segment_changed`.
+Emitted when the current segment changes: the active segment that started last, or `null` if none is active. See [`SubtitlePlayback.segment_changed`](Class-SubtitlePlayback#segment_changed).
 
 ### segment_ended(segment: `SubtitleSegment`)
 
-Emitted when `segment` stops being active. See `SubtitlePlayback.segment_ended`.
+Emitted when `segment` stops being active. See [`SubtitlePlayback.segment_ended`](Class-SubtitlePlayback#segment_ended).
 
 ### segment_started(segment: `SubtitleSegment`)
 
-Emitted when `segment` becomes active. See `SubtitlePlayback.segment_started`.
+Emitted when `segment` becomes active. See [`SubtitlePlayback.segment_started`](Class-SubtitlePlayback#segment_started).
 
 ## Property Descriptions
 
@@ -134,7 +134,7 @@ Seconds added to the position before looking up segments. Positive values show s
 ### get_playback
 `SubtitlePlayback` **get_playback**() const
 
-Returns the [SubtitlePlayback](Class-SubtitlePlayback) that this player drives, for example to call `SubtitlePlayback.get_active_segments()`.
+Returns the [SubtitlePlayback](Class-SubtitlePlayback) that this player drives, for example to call [`SubtitlePlayback.get_active_segments()`](Class-SubtitlePlayback#get_active_segments).
 
 ### get_playback_position
 `float` **get_playback_position**() const
@@ -154,7 +154,7 @@ Starts the own clock at `from_position` seconds and emits the segments active at
 ### seek
 `void` **seek**(position: `float`)
 
-Moves the own clock to `position` seconds. While playing, the segments change at once (see `SubtitlePlayback.seek()`). Not allowed with a `sync_node`.
+Moves the own clock to `position` seconds. While playing, the segments change at once (see [`SubtitlePlayback.seek()`](Class-SubtitlePlayback#seek)). Not allowed with a `sync_node`.
 
 ### stop
 `void` **stop**()

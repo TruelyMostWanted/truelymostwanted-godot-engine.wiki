@@ -15,7 +15,7 @@ Outputs the value of a variable.
 
 The get variable node has no flow ports and one data output, `value` (any type). It reads the variable [`FlowVariableNode.variable_name`](Class-FlowVariableNode#variable_name) from the blackboard when another node reads its `value`.
 
-Its runtime behavior comes with the playback, which is a later feature; until then the node only has its properties and ports.
+At runtime the node outputs the current value of the variable [`FlowVariableNode.variable_name`](Class-FlowVariableNode#variable_name) of the blackboard of the [FlowGraphPlayback](Class-FlowGraphPlayback) each time its `value` is read. A variable that does not exist is `null`.
 
 **GDScript**
 ```gdscript

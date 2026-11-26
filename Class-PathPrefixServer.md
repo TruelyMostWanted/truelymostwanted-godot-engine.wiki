@@ -38,17 +38,15 @@ A table of path prefixes such as `user://` or `mods://`, and safe path resolutio
 
 ## Description
 
-The `PathPrefixServer` keeps a table of path prefixes. Each prefix is resolved by logic, a [PathPrefix](Class-PathPrefix) or a `Callable`, that turns a prefixed path into a real path on the current platform. `FileAccess`, `DirAccess`, `ResourceLoader`, `ResourceSaver` and `ProjectSettings.globalize_path()` resolve every registered prefix.
-
-A prefix whose folder is inside `res://` or `user://` (for example `register_prefix_folder("streaming://", "res://streaming_assets")`) is passed on as that engine path by `FileAccess.open()`, `FileAccess.file_exists()`, `DirAccess.open()`, `DirAccess.dir_exists_absolute()`, `DirAccess.make_dir_absolute()`, `DirAccess.make_dir_recursive_absolute()` and `DirAccess.remove_absolute()` (see `resolve_engine_path()`). It therefore reads from the PCK in exported projects, also on Android, iOS and the Web. `FileAccess.get_path()` of such a file returns the engine path. `ResourceLoader` does the same for prefixes into `res://`: the loaded resource has the `res://` path and shares the cache with it. Resources loaded through a prefix into `user://` keep the prefixed path, so that saved references stay portable.
+The `PathPrefixServer` keeps a table of path prefixes. Each prefix is resolved by logic, a [PathPrefix](Class-PathPrefix) or a [Callable](https://docs.godotengine.org/en/stable/classes/class_callable.html), that turns a prefixed path into a real path on the current platform. [FileAccess](https://docs.godotengine.org/en/stable/classes/class_fileaccess.html), [DirAccess](Class-DirAccess), [ResourceLoader](Class-ResourceLoader), [ResourceSaver](Class-ResourceSaver) and `ProjectSettings.globalize_path()` resolve every registered prefix.
 
 The engine prefixes are registered first and are locked: `res://`, `user://`, `uid://`, `pipe://` and `exec://`. `exec://` is the folder of the executable in an exported project (on macOS the folder that contains the `.app` bundle) and the project folder in the editor. It is not available on Android, iOS and the Web.
 
-If `filesystem/path_prefixes/defaults` is enabled, `appdata://`, `config://`, `cache://` and `temp://` are registered at startup for `OS.get_data_dir()`, `OS.get_config_dir()`, `OS.get_cache_dir()` and `OS.get_temp_dir()`. They can be replaced or removed. On the Web only `temp://` is registered.
+If `ProjectSettings.filesystem/path_prefixes/defaults` is enabled, `appdata://`, `config://`, `cache://` and `temp://` are registered at startup for the OS folders of [`OS.get_data_dir()`](Class-OS#get_data_dir), [`OS.get_config_dir()`](Class-OS#get_config_dir), [`OS.get_cache_dir()`](Class-OS#get_cache_dir) and [`OS.get_temp_dir()`](Class-OS#get_temp_dir). They can be replaced or removed. On the Web only `temp://` is registered, because the other folders are not persistent there.
+
+A prefix whose folder is inside `res://` or `user://` (for example `register_prefix_folder("streaming://", "res://streaming_assets")`) is passed on as that engine path by `FileAccess.open()`, `FileAccess.file_exists()`, [`DirAccess.open()`](Class-DirAccess#open), [`DirAccess.dir_exists_absolute()`](Class-DirAccess#dir_exists_absolute), [`DirAccess.make_dir_absolute()`](Class-DirAccess#make_dir_absolute), [`DirAccess.make_dir_recursive_absolute()`](Class-DirAccess#make_dir_recursive_absolute) and [`DirAccess.remove_absolute()`](Class-DirAccess#remove_absolute) (see `resolve_engine_path()`). It therefore reads from the PCK in exported projects, also on Android, iOS and the Web. `FileAccess.get_path()` of such a file returns the engine path. [ResourceLoader](Class-ResourceLoader) does the same for prefixes into `res://`: the loaded resource has the `res://` path and shares the cache with it. Resources loaded through a prefix into `user://` keep the prefixed path, so that saved references stay portable.
 
 `resolve()` returns a [PathInfo](Class-PathInfo) with all forms of a path. `resolve_safe()` does the same for untrusted paths from players, mods or the network.
-
-The singleton is `PathPrefixServer` in GDScript, the static class `PathPrefixServer` in C# (instance type `PathPrefixServerInstance`, for signals) and `PathPrefixServer::get_singleton()` in GDExtension.
 
 **GDScript**
 ```gdscript
@@ -84,7 +82,7 @@ if (!info->is_valid()) {
 }
 ```
 
-`ProjectSettings.localize_path()` does not map OS paths to registered prefixes, so that existing projects keep their behavior. Use `localize()` or `resolve()` for that.
+**Note:** `ProjectSettings.localize_path()` does not map OS paths to registered prefixes, so that existing projects keep their behavior. Use `localize()` or `resolve()` for that.
 
 ## Tutorials
 
@@ -96,7 +94,7 @@ if (!info->is_valid()) {
 |---|---|
 | `PathPrefix` | [create_folder_prefix](#create_folder_prefix)(folder: `String`) const |
 | `PathPrefix` | [create_os_path_prefix](#create_os_path_prefix)(path: `OSPath`) const |
-| `PathPrefix` | [create_system_dir_prefix](#create_system_dir_prefix)(dir: `OS.SystemDir`, shared_storage: `bool` = true) const |
+| `PathPrefix` | [create_system_dir_prefix](#create_system_dir_prefix)(dir: `OS.SystemDir`, shared_storage: `bool` = `true`) const |
 | `PackedStringArray` | [get_prefixes](#get_prefixes)() const |
 | `String` | [globalize](#globalize)(path: `String`) const |
 | `bool` | [has_prefix](#has_prefix)(prefix: `String`) const |
@@ -104,13 +102,13 @@ if (!info->is_valid()) {
 | `bool` | [is_prefix_locked](#is_prefix_locked)(prefix: `String`) const |
 | `bool` | [is_prefix_read_only](#is_prefix_read_only)(prefix: `String`) const |
 | `String` | [localize](#localize)(global_path: `String`) const |
-| `Error` | [register_prefix](#register_prefix)(prefix: `String`, path_prefix: `PathPrefix`, platforms: `PackedStringArray` = []) |
-| `Error` | [register_prefix_callable](#register_prefix_callable)(prefix: `String`, globalize: `Callable`, platforms: `PackedStringArray` = [], localize: `Callable` = Callable(), is_available: `Callable` = Callable()) |
-| `Error` | [register_prefix_folder](#register_prefix_folder)(prefix: `String`, folder: `String`, platforms: `PackedStringArray` = []) |
+| `Error` | [register_prefix](#register_prefix)(prefix: `String`, path_prefix: `PathPrefix`, platforms: `PackedStringArray` = `PackedStringArray()`) |
+| `Error` | [register_prefix_callable](#register_prefix_callable)(prefix: `String`, globalize: `Callable`, platforms: `PackedStringArray` = `PackedStringArray()`, localize: `Callable` = `Callable()`, is_available: `Callable` = `Callable()`) |
+| `Error` | [register_prefix_folder](#register_prefix_folder)(prefix: `String`, folder: `String`, platforms: `PackedStringArray` = `PackedStringArray()`) |
 | `PathInfo` | [resolve](#resolve)(path: `String`) const |
 | `String` | [resolve_engine_path](#resolve_engine_path)(path: `String`) const |
-| `PathInfo` | [resolve_safe](#resolve_safe)(path: `String`, access: `AccessMode`, allowed_roots: `PackedStringArray` = []) const |
-| `Error` | [unregister_prefix](#unregister_prefix)(prefix: `String`, platforms: `PackedStringArray` = []) |
+| `PathInfo` | [resolve_safe](#resolve_safe)(path: `String`, access: `AccessMode`, allowed_roots: `PackedStringArray` = `PackedStringArray()`) const |
+| `Error` | [unregister_prefix](#unregister_prefix)(prefix: `String`, platforms: `PackedStringArray` = `PackedStringArray()`) |
 
 ## Signals
 
@@ -128,10 +126,10 @@ Emitted on the main thread after a registration of `prefix` was removed.
 
 | Constant | Value | Description |
 |---|---|---|
-| `OS_PATH_DATA` | 0 | The folder of `OS.get_data_dir()`. |
-| `OS_PATH_CONFIG` | 1 | The folder of `OS.get_config_dir()`. |
-| `OS_PATH_CACHE` | 2 | The folder of `OS.get_cache_dir()`. |
-| `OS_PATH_TEMP` | 3 | The folder of `OS.get_temp_dir()`. |
+| `OS_PATH_DATA` | 0 | The folder of [`OS.get_data_dir()`](Class-OS#get_data_dir). |
+| `OS_PATH_CONFIG` | 1 | The folder of [`OS.get_config_dir()`](Class-OS#get_config_dir). |
+| `OS_PATH_CACHE` | 2 | The folder of [`OS.get_cache_dir()`](Class-OS#get_cache_dir). |
+| `OS_PATH_TEMP` | 3 | The folder of [`OS.get_temp_dir()`](Class-OS#get_temp_dir). |
 
 C#: `PathPrefixServer.OSPath.Data`, `.Config`, `.Cache`, `.Temp`.
 
@@ -149,17 +147,17 @@ C#: `PathPrefixServer.AccessMode.Read`, `.Write`.
 ### create_folder_prefix
 `PathPrefix` **create_folder_prefix**(folder: `String`) const
 
-Returns a `PathPrefix` that maps a prefix to `folder`. `folder` is an absolute path or a path with another prefix, for example `exec://mods`; it is resolved on every call.
+Returns a [PathPrefix](Class-PathPrefix) that maps a prefix to `folder`. `folder` is an absolute path or a path with another prefix, for example `exec://mods`; it is resolved on every call.
 
 ### create_os_path_prefix
 `PathPrefix` **create_os_path_prefix**(path: `OSPath`) const
 
-Returns a `PathPrefix` that maps a prefix to an OS folder, see `OSPath`.
+Returns a [PathPrefix](Class-PathPrefix) that maps a prefix to an OS folder, see `OSPath`.
 
 ### create_system_dir_prefix
-`PathPrefix` **create_system_dir_prefix**(dir: `OS.SystemDir`, shared_storage: `bool` = true) const
+`PathPrefix` **create_system_dir_prefix**(dir: `OS.SystemDir`, shared_storage: `bool` = `true`) const
 
-Returns a `PathPrefix` that maps a prefix to the system folder `dir`, see `OS.get_system_dir()`.
+Returns a [PathPrefix](Class-PathPrefix) that maps a prefix to the system folder `dir`, see [`OS.get_system_dir()`](Class-OS#get_system_dir).
 
 ### get_prefixes
 `PackedStringArray` **get_prefixes**() const
@@ -194,27 +192,33 @@ Returns `true` if paths with `prefix` cannot be written to on this platform.
 ### localize
 `String` **localize**(global_path: `String`) const
 
-Returns the prefixed path for the OS path `global_path`, or an empty string if it is not below any prefix. If several prefixes contain the path, the one with the deepest folder wins; on a tie the earlier registration wins (`res://` before `exec://` in the editor). The comparison ignores case on Windows and macOS.
+Returns the prefixed path for the OS path `global_path`, or an empty string if it is not below any prefix. If several prefixes contain the path, the one with the deepest folder wins; on a tie the earlier registration wins (for example `res://` before `exec://` in the editor). The comparison ignores case on Windows and macOS.
 
 ### register_prefix
-`Error` **register_prefix**(prefix: `String`, path_prefix: `PathPrefix`, platforms: `PackedStringArray` = [])
+`Error` **register_prefix**(prefix: `String`, path_prefix: `PathPrefix`, platforms: `PackedStringArray` = `PackedStringArray()`)
 
-Registers `path_prefix` for `prefix`. `prefix` consists of lowercase letters, digits and `_`, followed by `://`; `http`, `https`, `file`, `ws`, `wss`, `ftp` and `data` are reserved. `platforms` are feature tags (`OS.has_feature()`); empty means all platforms. A registration for named platforms that match wins over one for all platforms. Registering again with the same platforms replaces the path prefix. Returns `ERR_LOCKED` for engine prefixes and `ERR_INVALID_PARAMETER` for invalid names.
+Registers `path_prefix` for `prefix`. `prefix` consists of lowercase letters, digits and `_`, followed by `://`; URL schemes such as `http://` are not allowed.
+
+`platforms` are feature tags (see [`OS.has_feature()`](Class-OS#has_feature)), for example `["windows", "linux"]`. Empty means all platforms. A registration for named platforms that match wins over one for all platforms. Registering again with the same platforms replaces the logic.
+
+Returns `ERR_LOCKED` for engine prefixes and `ERR_INVALID_PARAMETER` for invalid names.
 
 ### register_prefix_callable
-`Error` **register_prefix_callable**(prefix: `String`, globalize: `Callable`, platforms: `PackedStringArray` = [], localize: `Callable` = Callable(), is_available: `Callable` = Callable())
+`Error` **register_prefix_callable**(prefix: `String`, globalize: `Callable`, platforms: `PackedStringArray` = `PackedStringArray()`, localize: `Callable` = `Callable()`, is_available: `Callable` = `Callable()`)
 
-Registers a prefix whose logic is given as callables: `globalize` receives the prefixed path and returns the real path, `localize` receives a real path and returns the prefixed path or `""`, `is_available` returns a `bool`. The callables can be called from any thread and must be thread-safe.
+Registers a prefix whose logic is given as callables: `globalize` receives the prefixed path and returns the real path, `localize` receives a real path and returns the prefixed path or an empty string, `is_available` returns a `bool`. See `register_prefix()` for `prefix` and `platforms`.
+
+**Note:** The callables can be called from any thread and must be thread-safe. They must not load resources, because [ResourceLoader](Class-ResourceLoader) may call them while it holds its internal lock.
 
 ### register_prefix_folder
-`Error` **register_prefix_folder**(prefix: `String`, folder: `String`, platforms: `PackedStringArray` = [])
+`Error` **register_prefix_folder**(prefix: `String`, folder: `String`, platforms: `PackedStringArray` = `PackedStringArray()`)
 
 Registers a prefix that maps to `folder`, see `create_folder_prefix()` and `register_prefix()`.
 
 ### resolve
 `PathInfo` **resolve**(path: `String`) const
 
-Resolves `path` into a `PathInfo`. `path` is a prefixed path, an OS path below a known prefix, or a path relative to `res://`. Separators (`\` to `/`), the case of the prefix and `.`/`..` segments are normalized. An unknown prefix gives an invalid result instead of the unchanged input.
+Resolves `path` into a [PathInfo](Class-PathInfo). `path` is a prefixed path, an OS path below a known prefix, or a path relative to `res://`. Separators (`\\` to `/`), the case of the prefix and `.`/`..` segments are normalized. An unknown prefix gives an invalid result instead of the unchanged input.
 
 ### resolve_engine_path
 `String` **resolve_engine_path**(path: `String`) const
@@ -223,14 +227,16 @@ Follows the prefix chain of `path` until it reaches `res://`, `user://` or `uid:
 
 Returns `path` unchanged if it has no registered prefix, if a prefix in the chain is unavailable, or if the chain ends in an OS path or loops. Engine paths are returned unchanged.
 
-`FileAccess`, `DirAccess` and `ResourceLoader` call this method, so that a prefix that points into `res://` reads from the PCK in exported projects. `ResourceLoader` uses the result only if it starts with `res://` or `uid://`.
+[FileAccess](https://docs.godotengine.org/en/stable/classes/class_fileaccess.html), [DirAccess](Class-DirAccess) and [ResourceLoader](Class-ResourceLoader) call this method, so that a prefix that points into `res://` reads from the PCK in exported projects. [ResourceLoader](Class-ResourceLoader) uses the result only if it starts with `res://` or `uid://`.
 
 ### resolve_safe
-`PathInfo` **resolve_safe**(path: `String`, access: `AccessMode`, allowed_roots: `PackedStringArray` = []) const
+`PathInfo` **resolve_safe**(path: `String`, access: `AccessMode`, allowed_roots: `PackedStringArray` = `PackedStringArray()`) const
 
-Resolves an untrusted `path` like `resolve()`, but the result is invalid with `ERR_FILE_BAD_PATH` for `..` segments, paths without a prefix (including absolute OS paths), unknown or unavailable prefixes and paths outside `allowed_roots` (for example `["user://saves/", "exec://mods/"]`). If `access` is `ACCESS_WRITE` and the prefix is read-only, the result is invalid with `ERR_FILE_NO_PERMISSION`. Symbolic links and Windows short names are not resolved before the check.
+Resolves an untrusted `path` like `resolve()`, but the result is invalid with `ERR_FILE_BAD_PATH` for `..` segments, paths without a prefix (including absolute OS paths), unknown or unavailable prefixes, and paths outside `allowed_roots` (for example `["user://saves/", "exec://mods/"]`). If `access` is `ACCESS_WRITE` and the prefix is read-only, the result is invalid with `ERR_FILE_NO_PERMISSION`.
+
+**Note:** Symbolic links and Windows short names are not resolved before the check.
 
 ### unregister_prefix
-`Error` **unregister_prefix**(prefix: `String`, platforms: `PackedStringArray` = [])
+`Error` **unregister_prefix**(prefix: `String`, platforms: `PackedStringArray` = `PackedStringArray()`)
 
 Removes the registration of `prefix` for `platforms`, or all its registrations if `platforms` is empty. Returns `ERR_LOCKED` for engine prefixes and `ERR_DOES_NOT_EXIST` if there is no such registration.

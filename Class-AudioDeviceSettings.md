@@ -10,17 +10,16 @@ Settings resource of [AudioDeviceSettingsServer](Class-AudioDeviceSettingsServer
 1\. [Description](#description)<br>
 2\. [Tutorials](#tutorials)<br>
 3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [input_device](#input_device)<br>
-&emsp;5.2\. [output_device](#output_device)
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [input_device](#input_device)<br>
+&emsp;4.2\. [output_device](#output_device)
 <!-- /toc -->
 
 ## Description
 
-The data of the settings domain `"audio_device"`. [AudioDeviceSettingsServer](Class-AudioDeviceSettingsServer) keeps three copies of it (defaults, applied and pending values, see `SettingsServer.get_settings()`) and stores it in `user://settings/audio_device.ini`. Change the values through `AudioDeviceSettingsServer.set_output_device()` or `SettingsServer.set_value()`, not on the resource, so that they are validated and applied.
+The data of the settings domain `"audio_device"`. [AudioDeviceSettingsServer](Class-AudioDeviceSettingsServer) keeps three copies of it (defaults, applied and pending values, see [`SettingsServer.get_settings()`](Class-SettingsServer#get_settings)) and stores it in `user://settings/audio_device.ini`. Change the values through [`AudioDeviceSettingsServer.set_output_device()`](Class-AudioDeviceSettingsServer#set_output_device) or [`SettingsServer.set_value()`](Class-SettingsServer#set_value), not on the resource, so that they are validated and applied.
 
-It can also be used as the project defaults of the domain: save an [AudioDeviceSettings](Class-AudioDeviceSettings) as a `.tres` file and name it in the project setting `settings/defaults/audio_device`.
+It can also be used as the project defaults of the domain: save an `AudioDeviceSettings` as a `.tres` file and name it in the project setting `settings/defaults/audio_device`.
 
 **C++ (GDExtension)**
 ```cpp
@@ -41,10 +40,6 @@ UtilityFunctions::print("Output: ", applied->get_output_device(), ", input: ", a
 |---|---|---|
 | `String` | [input_device](#input_device) | `"Default"` |
 | `String` | [output_device](#output_device) | `"Default"` |
-
-## Methods
-
-None.
 
 ## Property Descriptions
 

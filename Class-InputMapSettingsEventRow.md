@@ -30,59 +30,67 @@ The CSV form of one [InputMapSettingsEvent](Class-InputMapSettingsEvent) with th
 |---|---|---|
 | `StringName` | [action](#action) | `&""` |
 | `float` | [deadzone](#deadzone) | `0.2` |
-| `int` | [device](#device) | `0` |
+| `InputMapSettingsEvent.Device` | [device](#device) | `0` |
 | `String` | [device_id](#device_id) | `"Any"` |
 | `int` | [index](#index) | `0` |
 | `String` | [input](#input) | `""` |
-| `int` | [key_mode](#key_mode) | `0` |
+| `InputMapSettingsEvent.KeyMode` | [key_mode](#key_mode) | `0` |
 | `String` | [modifiers](#modifiers) | `""` |
 
 ## Property Descriptions
 
 ### action
-
-`StringName` action
+`StringName` **action** = `&""`
+- `void set_action(value: StringName)`
+- `StringName get_action()`
 
 The name of the action. Column `action`.
 
 ### deadzone
-
-`float` deadzone
+`float` **deadzone** = `0.2`
+- `void set_deadzone(value: float)`
+- `float get_deadzone()`
 
 The deadzone of the action, the same in every row of the action. Column `deadzone`.
 
 ### device
+`InputMapSettingsEvent.Device` **device** = `0`
+- `void set_device(value: InputMapSettingsEvent.Device)`
+- `InputMapSettingsEvent.Device get_device()`
 
-`int` device
-
-See `InputMapSettingsEvent.device`. Column `device`.
+See [`InputMapSettingsEvent.device`](Class-InputMapSettingsEvent#device). Column `device`.
 
 ### device_id
+`String` **device_id** = `"Any"`
+- `void set_device_id(value: String)`
+- `String get_device_id()`
 
-`String` device_id
-
-See `InputMapSettingsEvent.device_id`. Column `device_id`.
+See [`InputMapSettingsEvent.device_id`](Class-InputMapSettingsEvent#device_id). Column `device_id`.
 
 ### index
-
-`int` index
+`int` **index** = `0`
+- `void set_index(value: int)`
+- `int get_index()`
 
 The position of the event in its action, `-1` for an action without events. Column `index`.
 
 ### input
+`String` **input** = `""`
+- `void set_input(value: String)`
+- `String get_input()`
 
-`String` input
-
-See `InputMapSettingsEvent.input`. Empty in the row of an action without events. Column `input`.
+See [`InputMapSettingsEvent.input`](Class-InputMapSettingsEvent#input). Empty in the row of an action without events. Column `input`.
 
 ### key_mode
+`InputMapSettingsEvent.KeyMode` **key_mode** = `0`
+- `void set_key_mode(value: InputMapSettingsEvent.KeyMode)`
+- `InputMapSettingsEvent.KeyMode get_key_mode()`
 
-`int` key_mode
-
-See `InputMapSettingsEvent.key_mode`. Column `key_mode`.
+See [`InputMapSettingsEvent.key_mode`](Class-InputMapSettingsEvent#key_mode). Column `key_mode`.
 
 ### modifiers
+`String` **modifiers** = `""`
+- `void set_modifiers(value: String)`
+- `String get_modifiers()`
 
-`String` modifiers
-
-See `InputMapSettingsEvent.modifiers`. Column `modifiers`.
+See [`InputMapSettingsEvent.modifiers`](Class-InputMapSettingsEvent#modifiers). Column `modifiers`.

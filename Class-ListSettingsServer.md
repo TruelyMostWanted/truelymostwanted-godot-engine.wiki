@@ -9,33 +9,32 @@ A [SettingsServer](Class-SettingsServer) whose settings are a list of entries, s
 
 1\. [Description](#description)<br>
 2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [_get_entry_key](#_get_entry_key)<br>
-&emsp;5.2\. [_get_list_property](#_get_list_property)<br>
-&emsp;5.3\. [_validate_entry_value](#_validate_entry_value)<br>
-&emsp;5.4\. [add_entry](#add_entry)<br>
-&emsp;5.5\. [clear_entries](#clear_entries)<br>
-&emsp;5.6\. [find_entry](#find_entry)<br>
-&emsp;5.7\. [get_entries](#get_entries)<br>
-&emsp;5.8\. [get_entry](#get_entry)<br>
-&emsp;5.9\. [get_entry_count](#get_entry_count)<br>
-&emsp;5.10\. [get_entry_key](#get_entry_key)<br>
-&emsp;5.11\. [get_entry_value](#get_entry_value)<br>
-&emsp;5.12\. [get_list_property](#get_list_property)<br>
-&emsp;5.13\. [move_entry](#move_entry)<br>
-&emsp;5.14\. [remove_entry](#remove_entry)<br>
-&emsp;5.15\. [set_entry_value](#set_entry_value)
+3\. [Methods](#methods)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [_get_entry_key](#_get_entry_key)<br>
+&emsp;4.2\. [_get_list_property](#_get_list_property)<br>
+&emsp;4.3\. [_validate_entry_value](#_validate_entry_value)<br>
+&emsp;4.4\. [add_entry](#add_entry)<br>
+&emsp;4.5\. [clear_entries](#clear_entries)<br>
+&emsp;4.6\. [find_entry](#find_entry)<br>
+&emsp;4.7\. [get_entries](#get_entries)<br>
+&emsp;4.8\. [get_entry](#get_entry)<br>
+&emsp;4.9\. [get_entry_count](#get_entry_count)<br>
+&emsp;4.10\. [get_entry_key](#get_entry_key)<br>
+&emsp;4.11\. [get_entry_value](#get_entry_value)<br>
+&emsp;4.12\. [get_list_property](#get_list_property)<br>
+&emsp;4.13\. [move_entry](#move_entry)<br>
+&emsp;4.14\. [remove_entry](#remove_entry)<br>
+&emsp;4.15\. [set_entry_value](#set_entry_value)
 <!-- /toc -->
 
 ## Description
 
-A [ListSettingsServer](Class-ListSettingsServer) is a [SettingsServer](Class-SettingsServer) whose settings resource holds a list of entry resources in one typed [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) property, for example the buses of an audio layout or the personas of a game. The entries are found by their index or by the value of a key property (see `_get_entry_key()`).
+A `ListSettingsServer` is a [SettingsServer](Class-SettingsServer) whose settings resource holds a list of entry resources in one typed [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) property, for example the buses of an audio layout or the personas of a game. The entries are found by their index or by the value of a key property (see `_get_entry_key()`).
 
-Every change of the list or of an entry emits `SettingsServer.value_changed` for the list property and, in `SettingsServer.APPLY_MODE_IMMEDIATE`, applies the settings. The list property is the name that `SettingsServer.get_dirty_setting_names()` and `SettingsServer.applied` report.
+Every change of the list or of an entry emits [`SettingsServer.value_changed`](Class-SettingsServer#value_changed) for the list property and, in `SettingsServer.APPLY_MODE_IMMEDIATE`, applies the settings. The list property is the name that [`SettingsServer.get_dirty_setting_names()`](Class-SettingsServer#get_dirty_setting_names) and [`SettingsServer.applied`](Class-SettingsServer#applied) report.
 
-A list domain can be stored as CSV (`ProjectSettings.settings/general/default_format`, or the format of the domain group `settings/<domain>/`, set to `ResourceTextSerializer.FORMAT_CSV`) if its settings resource has exactly one typed array of resources with simple properties (see `ResourceTextSerializer.can_serialize()` with `ResourceTextSerializer.FORMAT_CSV`). The file then has one row per entry. If the domain does not fit, INI is used and a warning is printed once.
+A list domain can be stored as CSV (`ProjectSettings.settings/general/default_format`, or the format of the domain group `settings/<domain>/`, set to `ResourceTextSerializer.FORMAT_CSV`) if its settings resource has exactly one typed array of resources with simple properties (see [`ResourceTextSerializer.can_serialize()`](Class-ResourceTextSerializer#can_serialize) with `ResourceTextSerializer.FORMAT_CSV`). The file then has one row per entry. If the domain does not fit, INI is used and a warning is printed once.
 
 **GDScript**
 ```gdscript
@@ -119,10 +118,6 @@ voices->set_entry_value(voices->find_entry("guard"), "pitch", 0.8);
 
 - [Guide: Settings-Servers](Settings-Servers)
 
-## Properties
-
-None.
-
 ## Methods
 
 | Return | Signature |
@@ -133,7 +128,7 @@ None.
 | `void` | [add_entry](#add_entry)(entry: `Resource`, at_index: `int` = `-1`) |
 | `void` | [clear_entries](#clear_entries)() |
 | `int` | [find_entry](#find_entry)(key: `Variant`) const |
-| `Array[Resource]` | [get_entries](#get_entries)() const |
+| `Resource[]` | [get_entries](#get_entries)() const |
 | `Resource` | [get_entry](#get_entry)(index: `int`) const |
 | `int` | [get_entry_count](#get_entry_count)() const |
 | `StringName` | [get_entry_key](#get_entry_key)() const |
@@ -158,12 +153,12 @@ Returns the name of the [Array](https://docs.godotengine.org/en/stable/classes/c
 ### _validate_entry_value
 `Variant` **_validate_entry_value**(index: `int`, name: `StringName`, value: `Variant`) virtual const
 
-Returns the valid form of `value` for the property `name` of the entry at `index`, like `SettingsServer._validate_value()` does for single values. Called by `set_entry_value()` and for every entry value read by `SettingsServer.load()`, after `value` was checked against the range and enum hints of the entry's property. The default returns `value` unchanged.
+Returns the valid form of `value` for the property `name` of the entry at `index`, like [`SettingsServer._validate_value()`](Class-SettingsServer#_validate_value) does for single values. Called by `set_entry_value()` and for every entry value read by [`SettingsServer.load()`](Class-SettingsServer#load), after `value` was checked against the range and enum hints of the entry's property. The default returns `value` unchanged.
 
 ### add_entry
 `void` **add_entry**(entry: `Resource`, at_index: `int` = `-1`)
 
-Inserts `entry` at `at_index`. If `at_index` is negative or not smaller than the size of the list, the entry is added to the end. Reports an error if `entry` is `null`. Emits `SettingsServer.value_changed`.
+Inserts `entry` at `at_index`. If `at_index` is negative or not smaller than the size of the list, the entry is added to the end. Reports an error if `entry` is `null`. The `float` values of `entry` are snapped to three decimals first (see [`SettingsServer.snap_float()`](Class-SettingsServer#snap_float)). Emits [`SettingsServer.value_changed`](Class-SettingsServer#value_changed).
 
 ### clear_entries
 `void` **clear_entries**()
@@ -176,7 +171,7 @@ Removes all entries. Does nothing if the list is empty.
 Returns the index of the first entry whose key property (see `get_entry_key()`) is equal to `key`, or `-1` if there is none. Reports an error and returns `-1` if the domain has no entry key.
 
 ### get_entries
-`Array[Resource]` **get_entries**() const
+`Resource[]` **get_entries**() const
 
 Returns a copy of the list of entries. Changing the returned array does not change the settings; the entries in it are the same objects as in the settings.
 
@@ -198,7 +193,7 @@ Returns the name of the property that identifies an entry, from `_get_entry_key(
 ### get_entry_value
 `Variant` **get_entry_value**(index: `int`, name: `StringName`) const
 
-Returns the value of the property `name` of the entry at `index`. Reports an error and returns `null` if `index` is out of range.
+Returns the value of the property `name` of the entry at `index`. A `float` is returned snapped to the step of its range hint (`0.2`, not `0.20000000298023224` for a 32-bit member). Reports an error and returns `null` if `index` is out of range.
 
 ### get_list_property
 `StringName` **get_list_property**() const
@@ -218,6 +213,6 @@ Removes the entry at `index`. Reports an error if `index` is out of range.
 ### set_entry_value
 `void` **set_entry_value**(index: `int`, name: `StringName`, value: `Variant`)
 
-Sets the property `name` of the entry at `index`. The value is validated like a single value: a number is clamped to the range hint of the entry's property (`PROPERTY_HINT_RANGE`), a value that is not one of its enum values (`PROPERTY_HINT_ENUM`) is rejected with an error and the current value is kept, then `_validate_entry_value()` is called. Does nothing if the valid value does not change. Reports an error if `index` is out of range or the entry has no such property. Emits `SettingsServer.value_changed` for the list property.
+Sets the property `name` of the entry at `index`. The value is validated like a single value: a `float` is snapped to the step of its range hint or to `0.001` (see [`SettingsServer.snap_float()`](Class-SettingsServer#snap_float)), a number is clamped to the range hint of the entry's property (`PROPERTY_HINT_RANGE`), a value that is not one of its enum values (`PROPERTY_HINT_ENUM`) is rejected with an error and the current value is kept, then `_validate_entry_value()` is called and a `float` it returns is snapped again. Does nothing if the valid value does not change. Reports an error if `index` is out of range or the entry has no such property. Emits [`SettingsServer.value_changed`](Class-SettingsServer#value_changed) for the list property.
 
 Entry values in a hand-edited settings file are validated the same way when it is loaded.

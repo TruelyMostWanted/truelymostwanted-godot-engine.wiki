@@ -4,6 +4,8 @@
 
 Godot's `JSON` class, extended in this engine with [serialize](#serialize) and [deserialize](#deserialize) for resources. This page describes the additions only; everything else is in the [Godot class reference](https://docs.godotengine.org/en/latest/classes/class_json.html).
 
+> This page lists only what this engine adds to `JSON`. Everything else is described in the official [JSON](https://docs.godotengine.org/en/stable/classes/class_json.html) class reference.
+
 <!-- toc -->
 **Contents**
 

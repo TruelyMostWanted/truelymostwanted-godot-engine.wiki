@@ -2,7 +2,7 @@
 
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
-The result of `Subtitle.validate()`: the segments with problems.
+The result of [`Subtitle.validate()`](Class-Subtitle#validate): the segments with problems.
 
 <!-- toc -->
 **Contents**
@@ -23,7 +23,7 @@ The result of `Subtitle.validate()`: the segments with problems.
 
 ## Description
 
-Each list holds indices into `Subtitle.segments`. A segment can be in more than one list.
+Each list holds indices into [`Subtitle.segments`](Class-Subtitle#segments). A segment can be in more than one list.
 
 ## Tutorials
 
@@ -57,13 +57,13 @@ Segments without text (only spaces count as empty).
 `PackedInt32Array` **fast_reading_segments** = `PackedInt32Array()`
 - `PackedInt32Array get_fast_reading_segments()`
 
-Segments with more characters per second than the limit passed to `Subtitle.validate()`: too much text to read in the time they are shown.
+Segments with more characters per second than the limit passed to [`Subtitle.validate()`](Class-Subtitle#validate): too much text to read in the time they are shown.
 
 ### invalid_time_segments
 `PackedInt32Array` **invalid_time_segments** = `PackedInt32Array()`
 - `PackedInt32Array get_invalid_time_segments()`
 
-Segments whose `SubtitleSegment.end_time` is not after their `SubtitleSegment.start_time`, segments with a negative start time, and empty slots in the array.
+Segments whose [`SubtitleSegment.end_time`](Class-SubtitleSegment#end_time) is not after their [`SubtitleSegment.start_time`](Class-SubtitleSegment#start_time), segments with a negative start time, and empty slots in the array.
 
 ### overlapping_segments
 `PackedInt32Array` **overlapping_segments** = `PackedInt32Array()`

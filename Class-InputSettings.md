@@ -10,37 +10,36 @@ Settings resource of [InputSettingsServer](Class-InputSettingsServer): sensitivi
 1\. [Description](#description)<br>
 2\. [Tutorials](#tutorials)<br>
 3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [allow_keyboard_for_current_player](#allow_keyboard_for_current_player)<br>
-&emsp;5.2\. [emulate_mouse_from_touch](#emulate_mouse_from_touch)<br>
-&emsp;5.3\. [emulate_touch_from_mouse](#emulate_touch_from_mouse)<br>
-&emsp;5.4\. [first_player_device_id](#first_player_device_id)<br>
-&emsp;5.5\. [gamepad_deadzone](#gamepad_deadzone)<br>
-&emsp;5.6\. [gamepad_sensitivity](#gamepad_sensitivity)<br>
-&emsp;5.7\. [gamepad_x_inverted](#gamepad_x_inverted)<br>
-&emsp;5.8\. [gamepad_y_inverted](#gamepad_y_inverted)<br>
-&emsp;5.9\. [keyboard_sensitivity](#keyboard_sensitivity)<br>
-&emsp;5.10\. [keyboard_x_inverted](#keyboard_x_inverted)<br>
-&emsp;5.11\. [keyboard_y_inverted](#keyboard_y_inverted)<br>
-&emsp;5.12\. [mouse_confined](#mouse_confined)<br>
-&emsp;5.13\. [mouse_sensitivity](#mouse_sensitivity)<br>
-&emsp;5.14\. [mouse_smoothing](#mouse_smoothing)<br>
-&emsp;5.15\. [mouse_x_inverted](#mouse_x_inverted)<br>
-&emsp;5.16\. [mouse_y_inverted](#mouse_y_inverted)<br>
-&emsp;5.17\. [toggle_actions](#toggle_actions)<br>
-&emsp;5.18\. [use_accumulated_input](#use_accumulated_input)<br>
-&emsp;5.19\. [vibration_enabled](#vibration_enabled)<br>
-&emsp;5.20\. [vibration_strength](#vibration_strength)
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [allow_keyboard_for_current_player](#allow_keyboard_for_current_player)<br>
+&emsp;4.2\. [emulate_mouse_from_touch](#emulate_mouse_from_touch)<br>
+&emsp;4.3\. [emulate_touch_from_mouse](#emulate_touch_from_mouse)<br>
+&emsp;4.4\. [first_player_device_id](#first_player_device_id)<br>
+&emsp;4.5\. [gamepad_deadzone](#gamepad_deadzone)<br>
+&emsp;4.6\. [gamepad_sensitivity](#gamepad_sensitivity)<br>
+&emsp;4.7\. [gamepad_x_inverted](#gamepad_x_inverted)<br>
+&emsp;4.8\. [gamepad_y_inverted](#gamepad_y_inverted)<br>
+&emsp;4.9\. [keyboard_sensitivity](#keyboard_sensitivity)<br>
+&emsp;4.10\. [keyboard_x_inverted](#keyboard_x_inverted)<br>
+&emsp;4.11\. [keyboard_y_inverted](#keyboard_y_inverted)<br>
+&emsp;4.12\. [mouse_confined](#mouse_confined)<br>
+&emsp;4.13\. [mouse_sensitivity](#mouse_sensitivity)<br>
+&emsp;4.14\. [mouse_smoothing](#mouse_smoothing)<br>
+&emsp;4.15\. [mouse_x_inverted](#mouse_x_inverted)<br>
+&emsp;4.16\. [mouse_y_inverted](#mouse_y_inverted)<br>
+&emsp;4.17\. [toggle_actions](#toggle_actions)<br>
+&emsp;4.18\. [use_accumulated_input](#use_accumulated_input)<br>
+&emsp;4.19\. [vibration_enabled](#vibration_enabled)<br>
+&emsp;4.20\. [vibration_strength](#vibration_strength)
 <!-- /toc -->
 
 ## Description
 
-The data of the settings domain `"input"`. [InputSettingsServer](Class-InputSettingsServer) keeps three copies of it (defaults, applied and pending values, see `SettingsServer.get_settings()`) and stores it in `user://settings/input.ini`. Change the values through [InputSettingsServer](Class-InputSettingsServer) or `SettingsServer.set_value()`, not on the resource, so that they are validated and applied.
+The data of the settings domain `"input"`. [InputSettingsServer](Class-InputSettingsServer) keeps three copies of it (defaults, applied and pending values, see [`SettingsServer.get_settings()`](Class-SettingsServer#get_settings)) and stores it in `user://settings/input.ini`. Change the values through [InputSettingsServer](Class-InputSettingsServer) or [`SettingsServer.set_value()`](Class-SettingsServer#set_value), not on the resource, so that they are validated and applied.
 
-Only `emulate_mouse_from_touch`, `emulate_touch_from_mouse` and `use_accumulated_input` reach the engine ([Input](https://docs.godotengine.org/en/stable/classes/class_input.html)). All other values are game-side values: the engine stores them, and the game applies them through the helpers of [InputSettingsServer](Class-InputSettingsServer), for example `InputSettingsServer.apply_to_mouse_motion()`.
+Only `emulate_mouse_from_touch`, `emulate_touch_from_mouse` and `use_accumulated_input` reach the engine ([Input](https://docs.godotengine.org/en/stable/classes/class_input.html)). All other values are game-side values: the engine stores them, and the game applies them through the helpers of [InputSettingsServer](Class-InputSettingsServer), for example [`InputSettingsServer.apply_to_mouse_motion()`](Class-InputSettingsServer#apply_to_mouse_motion).
 
-It can also be used as the project defaults of the domain: save an [InputSettings](Class-InputSettings) as a `.tres` file and name it in the project setting `settings/defaults/input`.
+It can also be used as the project defaults of the domain: save an `InputSettings` as a `.tres` file and name it in the project setting `settings/defaults/input`.
 
 **GDScript**
 ```gdscript
@@ -93,10 +92,6 @@ UtilityFunctions::print("Mouse sensitivity: ", applied->get_mouse_sensitivity(),
 | `bool` | [vibration_enabled](#vibration_enabled) | `true` |
 | `float` | [vibration_strength](#vibration_strength) | `1.0` |
 
-## Methods
-
-None besides the property accessors.
-
 ## Property Descriptions
 
 ### allow_keyboard_for_current_player
@@ -104,7 +99,7 @@ None besides the property accessors.
 - `void set_allow_keyboard_for_current_player(value: bool)`
 - `bool is_keyboard_allowed_for_current_player()`
 
-If `true`, keyboard, mouse and touch events belong to the first player (see `InputSettingsServer.is_player_event()`). Turn it off when the first player uses a gamepad and another player uses the keyboard.
+If `true`, keyboard, mouse and touch events belong to the first player (see [`InputSettingsServer.is_player_event()`](Class-InputSettingsServer#is_player_event)). Turn it off when the first player uses a gamepad and another player uses the keyboard.
 
 ### emulate_mouse_from_touch
 `bool` **emulate_mouse_from_touch** = `true`
@@ -125,14 +120,14 @@ If `true`, mouse events also send touch events (see `Input.emulate_touch_from_mo
 - `void set_first_player_device_id(value: int)`
 - `int get_first_player_device_id()`
 
-The joypad device of the first player (see `InputEvent.device`), or `-1` for any joypad. Used by `InputSettingsServer.is_player_event()`.
+The joypad device of the first player (see `InputEvent.device`), or `-1` for any joypad. Used by [`InputSettingsServer.is_player_event()`](Class-InputSettingsServer#is_player_event).
 
 ### gamepad_deadzone
 `float` **gamepad_deadzone** = `0.2`
 - `void set_gamepad_deadzone(value: float)`
 - `float get_gamepad_deadzone()`
 
-The radial deadzone of the look stick, from `0.0` to `0.95`. Used by `InputSettingsServer.apply_to_stick()`.
+The radial deadzone of the look stick, from `0.0` to `0.95`. Used by [`InputSettingsServer.apply_to_stick()`](Class-InputSettingsServer#apply_to_stick).
 
 ### gamepad_sensitivity
 `float` **gamepad_sensitivity** = `1.0`
@@ -181,7 +176,7 @@ If `true`, the vertical look axis of the keyboard is inverted.
 - `void set_mouse_confined(value: bool)`
 - `bool is_mouse_confined()`
 
-If `true`, the cursor stays inside the window while it is visible (see `InputSettingsServer.set_mouse_captured()`).
+If `true`, the cursor stays inside the window while it is visible (see [`InputSettingsServer.set_mouse_captured()`](Class-InputSettingsServer#set_mouse_captured)).
 
 ### mouse_sensitivity
 `float` **mouse_sensitivity** = `1.0`
@@ -195,7 +190,7 @@ The factor for mouse motion, from `0.01` to `10.0`.
 - `void set_mouse_smoothing(value: float)`
 - `float get_mouse_smoothing()`
 
-How much `InputSettingsServer.apply_to_mouse_motion()` blends a motion with the previous one, from `0.0` (off) to `0.95`.
+How much [`InputSettingsServer.apply_to_mouse_motion()`](Class-InputSettingsServer#apply_to_mouse_motion) blends a motion with the previous one, from `0.0` (off) to `0.95`.
 
 ### mouse_x_inverted
 `bool` **mouse_x_inverted** = `false`
@@ -216,7 +211,7 @@ If `true`, the vertical mouse axis is inverted.
 - `void set_toggle_actions(value: PackedStringArray)`
 - `PackedStringArray get_toggle_actions()`
 
-The input actions that toggle instead of being held, for example `"crouch"`, `"sprint"` or `"aim"`. Empty names and duplicates are removed. Used by `InputSettingsServer.is_action_active()`.
+The input actions that toggle instead of being held, for example `"crouch"`, `"sprint"` or `"aim"`. Empty names and duplicates are removed. Used by [`InputSettingsServer.is_action_active()`](Class-InputSettingsServer#is_action_active).
 
 ### use_accumulated_input
 `bool` **use_accumulated_input** = `true`
@@ -230,11 +225,11 @@ If `true`, similar input events in one frame are merged (see `Input.use_accumula
 - `void set_vibration_enabled(value: bool)`
 - `bool is_vibration_enabled()`
 
-If `false`, `InputSettingsServer.vibrate()` does nothing.
+If `false`, [`InputSettingsServer.vibrate()`](Class-InputSettingsServer#vibrate) does nothing.
 
 ### vibration_strength
 `float` **vibration_strength** = `1.0`
 - `void set_vibration_strength(value: float)`
 - `float get_vibration_strength()`
 
-The factor for the magnitudes passed to `InputSettingsServer.vibrate()`, from `0.0` to `1.0`.
+The factor for the magnitudes passed to [`InputSettingsServer.vibrate()`](Class-InputSettingsServer#vibrate), from `0.0` to `1.0`.

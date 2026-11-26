@@ -37,13 +37,9 @@ A reusable description of one HTTP request, sent by [HTTPRequest](Class-HTTPRequ
 
 ## Description
 
-`HTTPRequestTarget` describes one HTTP request: the [url](#url), the HTTP [method](#method), the [query](#query) parameters, the [headers](#headers) and a typed body. It can be edited in the Inspector and saved as a `.tres` file, so one target can be reused by many nodes and calls. Send it with [HTTPRequest.request_target](Class-HTTPRequest#request_target); the answer arrives as an [HTTPResponse](Class-HTTPResponse) through [HTTPRequest.response_received](Class-HTTPRequest#response_receivedresponse-httpresponse).
+`HTTPRequestTarget` describes one HTTP request: the `url`, the HTTP `method`, the `query` parameters, the `headers` and a typed body. It can be edited in the Inspector and saved as a `.tres` file, so one target can be reused by many nodes and calls. Send it with [`HTTPRequest.request_target()`](Class-HTTPRequest#request_target); the answer arrives as an [HTTPResponse](Class-HTTPResponse) through [`HTTPRequest.response_received`](Class-HTTPRequest#response_received).
 
-Placeholders written as `{name}` in [url](#url), [headers](#headers), [query](#query), [body_text](#body_text) and [body_fields](#body_fields) are replaced with the values of the `variables` dictionary passed to `HTTPRequest.request_target()` or to the `build_*` methods. Unknown placeholders stay unchanged.
-
-Placeholders in [url](#url) are inserted without URI encoding, so a placeholder can hold a host or several path segments. Put values entered by users into [query](#query), which is encoded.
-
-In C# the class is `HttpRequestTarget` (the C# glue turns acronyms into PascalCase).
+Placeholders written as `{name}` in `url`, `headers`, `query`, `body_text` and `body_fields` are replaced with the values of the `variables` dictionary passed to [`HTTPRequest.request_target()`](Class-HTTPRequest#request_target) or to the `build_*` methods. Unknown placeholders stay unchanged.
 
 **GDScript**
 ```gdscript
@@ -95,6 +91,8 @@ request->connect("response_received", callable_mp(this, &MyNode::_on_response_re
 request->request_target(target, variables);
 ```
 
+**Note:** Placeholders in `url` are inserted without URI encoding, so a placeholder can hold a host or several path segments. Put values entered by users into `query`, which is encoded.
+
 ## Tutorials
 
 - [Guide: HTTP-Requests](HTTP-Requests)
@@ -119,40 +117,36 @@ request->request_target(target, variables);
 
 | Return | Signature |
 |---|---|
-| `PackedByteArray` | [build_body](#build_body)(variables: `Dictionary` = `{}`) *const* |
-| `PackedStringArray` | [build_headers](#build_headers)(variables: `Dictionary` = `{}`) *const* |
-| `String` | [build_url](#build_url)(variables: `Dictionary` = `{}`) *const* |
-| `String` | [encode_query](#encode_query)(fields: `Dictionary`) *static* |
-| `String` | [fill_placeholders](#fill_placeholders)(text: `String`, variables: `Dictionary`) *static* |
-| `String` | [get_content_type](#get_content_type)() *const* |
-| `String` | [get_content_type_for](#get_content_type_for)(body_type: `BodyType`) *static* |
+| `PackedByteArray` | [build_body](#build_body)(variables: `Dictionary` = `{}`) const |
+| `PackedStringArray` | [build_headers](#build_headers)(variables: `Dictionary` = `{}`) const |
+| `String` | [build_url](#build_url)(variables: `Dictionary` = `{}`) const |
+| `String` | [encode_query](#encode_query)(fields: `Dictionary`) static |
+| `String` | [fill_placeholders](#fill_placeholders)(text: `String`, variables: `Dictionary`) static |
+| `String` | [get_content_type](#get_content_type)() const |
+| `String` | [get_content_type_for](#get_content_type_for)(body_type: `BodyType`) static |
 
 ## Enumerations
 
 ### enum BodyType
 
-The kind of body that is sent. C#: `HttpRequestTarget.BodyTypeEnum` (the enum has the suffix `Enum` because the property `BodyType` has the same name), for example `HttpRequestTarget.BodyTypeEnum.Json`.
-
 | Constant | Value | Description |
 |---|---|---|
 | `BODY_TYPE_NONE` | 0 | The request has no body. |
-| `BODY_TYPE_TEXT` | 1 | The body is [body_text](#body_text), sent as `text/plain; charset=utf-8`. |
-| `BODY_TYPE_JSON` | 2 | The body is JSON built from [body_fields](#body_fields) (or [body_text](#body_text)), sent as `application/json`. |
-| `BODY_TYPE_FORM_URLENCODED` | 3 | The body is a URL-encoded form built from [body_fields](#body_fields) (or [body_text](#body_text)), sent as `application/x-www-form-urlencoded`. |
-| `BODY_TYPE_BINARY` | 4 | The body is [body_data](#body_data), sent as `application/octet-stream`. |
+| `BODY_TYPE_TEXT` | 1 | The body is `body_text`, sent as `text/plain; charset=utf-8`. |
+| `BODY_TYPE_JSON` | 2 | The body is JSON built from `body_fields` (or `body_text`), sent as `application/json`. |
+| `BODY_TYPE_FORM_URLENCODED` | 3 | The body is a URL-encoded form built from `body_fields` (or `body_text`), sent as `application/x-www-form-urlencoded`. |
+| `BODY_TYPE_BINARY` | 4 | The body is `body_data`, sent as `application/octet-stream`. |
 
 ## Property Descriptions
 
 ### accept_gzip
-
 `bool` **accept_gzip** = `true`
 - `void set_accept_gzip(value: bool)`
 - `bool is_accepting_gzip()`
 
-If `true`, the request accepts compressed response bodies and decompresses them. Replaces `HTTPRequest.accept_gzip` for this request.
+If `true`, the request accepts compressed response bodies and decompresses them. Replaces [`HTTPRequest.accept_gzip`](Class-HTTPRequest#accept_gzip) for this request.
 
 ### body_data
-
 `PackedByteArray` **body_data** = `PackedByteArray()`
 - `void set_body_data(value: PackedByteArray)`
 - `PackedByteArray get_body_data()`
@@ -160,31 +154,27 @@ If `true`, the request accepts compressed response bodies and decompresses them.
 The raw body sent with `BODY_TYPE_BINARY`. Placeholders are not replaced.
 
 ### body_fields
-
 `Dictionary` **body_fields** = `{}`
 - `void set_body_fields(value: Dictionary)`
 - `Dictionary get_body_fields()`
 
-The fields of a `BODY_TYPE_JSON` or `BODY_TYPE_FORM_URLENCODED` body. Placeholders are replaced in keys and in `String` values, also inside nested arrays and dictionaries. If empty, [body_text](#body_text) is sent instead.
+The fields of a `BODY_TYPE_JSON` or `BODY_TYPE_FORM_URLENCODED` body. Placeholders are replaced in keys and in [String](https://docs.godotengine.org/en/stable/classes/class_string.html) values, also inside nested arrays and dictionaries. If empty, `body_text` is sent instead.
 
 ### body_text
-
 `String` **body_text** = `""`
 - `void set_body_text(value: String)`
 - `String get_body_text()`
 
-The body text sent with `BODY_TYPE_TEXT`, and with `BODY_TYPE_JSON` or `BODY_TYPE_FORM_URLENCODED` when [body_fields](#body_fields) is empty. Placeholders are replaced as plain text.
+The body text sent with `BODY_TYPE_TEXT`, and with `BODY_TYPE_JSON` or `BODY_TYPE_FORM_URLENCODED` when `body_fields` is empty. Placeholders are replaced as plain text.
 
 ### body_type
-
 `BodyType` **body_type** = `0`
 - `void set_body_type(value: BodyType)`
 - `BodyType get_body_type()`
 
-The kind of body that is sent. It selects the body property that is used and the `Content-Type` header (see [get_content_type](#get_content_type)). The Inspector shows only the body properties of the selected type.
+The kind of body that is sent. It selects the body property that is used and the `Content-Type` header (see `get_content_type()`). The Inspector shows only the body properties of the selected type.
 
 ### headers
-
 `Dictionary` **headers** = `{}`
 - `void set_headers(value: Dictionary)`
 - `Dictionary get_headers()`
@@ -192,80 +182,69 @@ The kind of body that is sent. It selects the body property that is used and the
 The request headers as header names mapped to values, for example `{ "Authorization": "Bearer {token}" }`. Placeholders are replaced in names and values.
 
 ### max_redirects
-
 `int` **max_redirects** = `8`
 - `void set_max_redirects(value: int)`
 - `int get_max_redirects()`
 
-The maximum number of redirects that are followed. `-1` allows any number. Replaces `HTTPRequest.max_redirects` for this request.
+The maximum number of redirects that are followed. `-1` allows any number. Replaces [`HTTPRequest.max_redirects`](Class-HTTPRequest#max_redirects) for this request.
 
 **Note:** On the Web platform, the browser follows redirects and this value is ignored.
 
 ### method
-
 `HTTPClient.Method` **method** = `0`
 - `void set_method(value: HTTPClient.Method)`
 - `HTTPClient.Method get_method()`
 
-The HTTP method (verb) of the request. C#: `HttpClient.Method`, for example `HttpClient.Method.Post`.
-
-**Note:** `HTTPClient.METHOD_CONNECT` can be selected, but `HTTPRequest` sends a path and `CONNECT` needs `host:port`, so `HTTPClient` refuses it when sent through `HTTPRequest`.
+The HTTP method (verb) of the request.
 
 ### query
-
 `Dictionary` **query** = `{}`
 - `void set_query(value: Dictionary)`
 - `Dictionary get_query()`
 
-The query parameters appended to [url](#url), encoded with [encode_query](#encode_query). Placeholders are replaced in keys and `String` values before encoding.
+The query parameters appended to `url`, encoded with `encode_query()`. Placeholders are replaced in keys and [String](https://docs.godotengine.org/en/stable/classes/class_string.html) values before encoding.
 
 ### timeout
-
 `float` **timeout** = `0.0`
 - `void set_timeout(value: float)`
 - `float get_timeout()`
 
-The time in seconds before the request times out. `0.0` disables the timeout. Replaces `HTTPRequest.timeout` for this request.
+The time in seconds before the request times out. `0.0` disables the timeout. Replaces [`HTTPRequest.timeout`](Class-HTTPRequest#timeout) for this request.
 
 ### url
-
 `String` **url** = `""`
 - `void set_url(value: String)`
 - `String get_url()`
 
-The URL of the request, without the [query](#query) parameters, for example `https://example.com/api/players/{id}`.
+The URL of the request, without the `query` parameters, for example `https://example.com/api/players/{id}`.
 
 ## Method Descriptions
 
 ### build_body
+`PackedByteArray` **build_body**(variables: `Dictionary` = `{}`) const
 
-`PackedByteArray` **build_body**(variables: `Dictionary` = `{}`) *const*
-
-Returns the request body for [body_type](#body_type) with the placeholders replaced from `variables`:
+Returns the request body for `body_type` with the placeholders replaced from `variables`:
 
 - `BODY_TYPE_NONE`: an empty array.
-- `BODY_TYPE_TEXT`: [body_text](#body_text) as UTF-8.
-- `BODY_TYPE_JSON`: [body_fields](#body_fields) written with `JSON.stringify()` (keys keep their order), or [body_text](#body_text) if [body_fields](#body_fields) is empty.
-- `BODY_TYPE_FORM_URLENCODED`: [body_fields](#body_fields) encoded like [encode_query](#encode_query), or [body_text](#body_text) if [body_fields](#body_fields) is empty.
-- `BODY_TYPE_BINARY`: [body_data](#body_data), unchanged.
+- `BODY_TYPE_TEXT`: `body_text` as UTF-8.
+- `BODY_TYPE_JSON`: `body_fields` written with [`JSON.stringify()`](Class-JSON#stringify) (keys keep their order), or `body_text` if `body_fields` is empty.
+- `BODY_TYPE_FORM_URLENCODED`: `body_fields` encoded like `encode_query()`, or `body_text` if `body_fields` is empty.
+- `BODY_TYPE_BINARY`: `body_data`, unchanged.
 
 ### build_headers
+`PackedStringArray` **build_headers**(variables: `Dictionary` = `{}`) const
 
-`PackedStringArray` **build_headers**(variables: `Dictionary` = `{}`) *const*
-
-Returns the request headers as `"Name: value"` lines, with the placeholders replaced from `variables`. A `Content-Type` header from [get_content_type](#get_content_type) is added unless [headers](#headers) already has one (the name is compared without case).
+Returns the request headers as `"Name: value"` lines, with the placeholders replaced from `variables`. A `Content-Type` header from `get_content_type()` is added unless `headers` already has one (the name is compared without case).
 
 ### build_url
+`String` **build_url**(variables: `Dictionary` = `{}`) const
 
-`String` **build_url**(variables: `Dictionary` = `{}`) *const*
-
-Returns the full URL: [url](#url) with the placeholders replaced from `variables`, followed by the encoded [query](#query). If [url](#url) already contains a query string, the parameters are appended with `&`; a fragment (`#...`) stays at the end.
+Returns the full URL: `url` with the placeholders replaced from `variables`, followed by the encoded `query`. If `url` already contains a query string, the parameters are appended with `&`; a fragment (`#...`) stays at the end.
 
 ### encode_query
+`String` **encode_query**(fields: `Dictionary`) static
 
-`String` **encode_query**(fields: `Dictionary`) *static*
-
-Encodes `fields` as a URL query string, with the same rules as `HTTPClient.query_string_from_dict()`: keys and values are URI-encoded, an `Array` value repeats the key for each element, and a `null` value adds only the key.
+Encodes `fields` as a URL query string, with the same rules as `HTTPClient.query_string_from_dict()`: keys and values are URI-encoded, an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) value repeats the key for each element, and a `null` value adds only the key.
 
 **GDScript**
 ```gdscript
@@ -273,37 +252,17 @@ print(HTTPRequestTarget.encode_query({ "q": "red apple", "tag": ["a", "b"], "fla
 # Prints "q=red%20apple&tag=a&tag=b&flag"
 ```
 
-**C#**
-```csharp
-GD.Print(HttpRequestTarget.EncodeQuery(new Godot.Collections.Dictionary
-{
-    { "q", "red apple" }, { "tag", new Godot.Collections.Array { "a", "b" } }, { "flag", default },
-}));
-```
-
-**C++ (GDExtension)**
-```cpp
-Dictionary fields;
-fields["q"] = "red apple";
-fields["tag"] = Array::make("a", "b");
-fields["flag"] = Variant();
-UtilityFunctions::print(HTTPRequestTarget::encode_query(fields));
-```
-
 ### fill_placeholders
+`String` **fill_placeholders**(text: `String`, variables: `Dictionary`) static
 
-`String` **fill_placeholders**(text: `String`, variables: `Dictionary`) *static*
-
-Returns `text` with every `{key}` replaced by the matching value of `variables`, converted to `String`. Placeholders without a value stay unchanged.
+Returns `text` with every `{key}` replaced by the matching value of `variables`, converted to [String](https://docs.godotengine.org/en/stable/classes/class_string.html). Placeholders without a value stay unchanged.
 
 ### get_content_type
+`String` **get_content_type**() const
 
-`String` **get_content_type**() *const*
-
-Returns the `Content-Type` for the current [body_type](#body_type). See [get_content_type_for](#get_content_type_for).
+Returns the `Content-Type` for the current `body_type`. See `get_content_type_for()`.
 
 ### get_content_type_for
-
-`String` **get_content_type_for**(body_type: `BodyType`) *static*
+`String` **get_content_type_for**(body_type: `BodyType`) static
 
 Returns the `Content-Type` that is sent for `body_type`: `text/plain; charset=utf-8`, `application/json`, `application/x-www-form-urlencoded` or `application/octet-stream`. Returns an empty string for `BODY_TYPE_NONE`.

@@ -1,6 +1,6 @@
 # PreloadList
 
-**Inherits:** `Resource` < `RefCounted` < `Object`
+**Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 A resource that names resources to load once and keep in memory.
 
@@ -22,7 +22,7 @@ A resource that names resources to load once and keep in memory.
 
 ## Description
 
-A `PreloadList` names resources for `ResourceDatabase`: direct references (`resources`), paths (`paths`) and file manifests (`manifests`), plus optional keys (`keys`). Hand it to `ResourceDatabase.preload_from_list`, or save it as a resource and add its path to `ProjectSettings.filesystem/resources/preload_lists` to preload it at startup.
+A `PreloadList` names resources for [ResourceDatabase](Class-ResourceDatabase): direct references (`resources`), paths (`paths`) and file manifests (`manifests`), plus optional keys (`keys`). Hand it to [`ResourceDatabase.preload_from_list()`](Class-ResourceDatabase#preload_from_list), or save it as a resource and add its path to `ProjectSettings.filesystem/resources/preload_lists` to preload it at startup.
 
 **GDScript**
 ```gdscript
@@ -57,9 +57,9 @@ ResourceSaver::get_singleton()->save(list, "res://preload/items.tres");
 | Type | Name | Default |
 |---|---|---|
 | `Dictionary[String, String]` | [keys](#keys) | `{}` |
-| `Array[FilesManifest]` | [manifests](#manifests) | `[]` |
+| `FilesManifest[]` | [manifests](#manifests) | `[]` |
 | `PackedStringArray` | [paths](#paths) | `PackedStringArray()` |
-| `Array[Resource]` | [resources](#resources) | `[]` |
+| `Resource[]` | [resources](#resources) | `[]` |
 
 ## Methods
 
@@ -70,33 +70,36 @@ ResourceSaver::get_singleton()->save(list, "res://preload/items.tres");
 ## Property Descriptions
 
 ### keys
-
 `Dictionary[String, String]` **keys** = `{}`
+- `void set_keys(value: Dictionary[String, String])`
+- `Dictionary[String, String] get_keys()`
 
-Extra names for the preloaded resources: keys as keys, paths as values. A key can be used instead of the path in `ResourceDatabase.get_resource` and matches patterns in `ResourceDatabase.select`. Keys that are not paths are only known to `ResourceDatabase`, not to `ResourceLoader.load`.
+Extra names for the preloaded resources: keys as keys, paths as values. A key can be used instead of the path in [`ResourceDatabase.get_resource()`](Class-ResourceDatabase#get_resource) and matches patterns in [`ResourceDatabase.find_resources()`](Class-ResourceDatabase#find_resources). Keys that are not paths are only known to [ResourceDatabase](Class-ResourceDatabase), not to [`ResourceLoader.load()`](Class-ResourceLoader#load).
 
 ### manifests
+`FilesManifest[]` **manifests** = `[]`
+- `void set_manifests(value: FilesManifest[])`
+- `FilesManifest[] get_manifests()`
 
-`Array[FilesManifest]` **manifests** = `[]`
-
-File manifests whose files are preloaded. Their `FilesManifest.type_hint` is used as the type hint when it is a native class.
+File manifests whose files are preloaded. Their [`FilesManifest.type_hint`](Class-FilesManifest#type_hint) is used as the type hint when it is a native class.
 
 ### paths
-
 `PackedStringArray` **paths** = `PackedStringArray()`
+- `void set_paths(value: PackedStringArray)`
+- `PackedStringArray get_paths()`
 
-Paths of resources to preload. `uid://` paths and the prefixes of `PathPrefixServer` can be used.
+Paths of resources to preload. `uid://` paths and the prefixes of [PathPrefixServer](Class-PathPrefixServer) can be used.
 
 ### resources
-
-`Array[Resource]` **resources** = `[]`
+`Resource[]` **resources** = `[]`
+- `void set_resources(value: Resource[])`
+- `Resource[] get_resources()`
 
 Resources to store directly, under their resource path, or under their `Resource.resource_name` if they have no path.
 
 ## Method Descriptions
 
 ### is_empty
-
 `bool` **is_empty**() const
 
 Returns `true` if the list names no resource, path or manifest.

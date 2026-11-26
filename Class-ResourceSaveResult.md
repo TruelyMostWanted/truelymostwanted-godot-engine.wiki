@@ -21,13 +21,13 @@ The result of a resource save: the error code and the saver's message.
 
 ## Description
 
-A `ResourceSaveResult` is returned by `ResourceSaver.save_result()`. Unlike `ResourceSaver.save()`, which returns only an `Error` code, it also holds the message the saver printed, so the caller can show or log *why* a save failed. It is read-only after creation.
+A `ResourceSaveResult` is returned by [`ResourceSaver.save_result()`](Class-ResourceSaver#save_result). Unlike [`ResourceSaver.save()`](Class-ResourceSaver#save), which returns only an `Error` code, it also holds the message the saver printed, so the caller can show or log *why* a save failed. It is read-only after creation.
 
 **GDScript**
 ```gdscript
 var result := ResourceSaver.save_result(save_game, "user://save_1.tres")
 if not result.ok:
-    push_error("Saving failed: %s" % result.error_message)
+	push_error("Saving failed: %s" % result.error_message)
 ```
 
 **C#**
@@ -47,17 +47,17 @@ if (!result->is_ok()) {
 }
 ```
 
+In C#, `ResourceSaver.TrySave(resource, path, out Error error)` offers the usual `Try` pattern.
+
 ## Tutorials
 
 - [Guide: Load-Results](Load-Results)
 
 ## Properties
 
-All properties are read-only.
-
 | Type | Name | Default |
 |---|---|---|
-| `Error` | [error](#error) | `ERR_UNCONFIGURED` (3) |
+| `Error` | [error](#error) | `3` |
 | `String` | [error_message](#error_message) | `""` |
 | `bool` | [ok](#ok) | `false` |
 | `String` | [path](#path) | `""` |
@@ -65,32 +65,28 @@ All properties are read-only.
 ## Property Descriptions
 
 ### error
-
-`Error` **error** = `ERR_UNCONFIGURED`
+`Error` **error** = `3`
 - `Error get_error()`
 
 `OK` if the save succeeded. Otherwise the code of the saver, for example `ERR_CANT_CREATE` or `ERR_FILE_CANT_WRITE` for a path that cannot be written, `ERR_FILE_UNRECOGNIZED` if no saver handles the resource or the extension, or `ERR_INVALID_PARAMETER` for a `null` resource or an empty path.
 
 ### error_message
-
 `String` **error_message** = `""`
 - `String get_error_message()`
 
 Empty if the save succeeded. Otherwise the errors printed while saving, one per line and oldest first (at most 16 lines). If nothing was printed, it is the name of `error` followed by the path.
 
 ### ok
-
 `bool` **ok** = `false`
 - `bool is_ok()`
 
 `true` if the save succeeded; the same as `error == OK`.
 
 ### path
-
 `String` **path** = `""`
 - `String get_path()`
 
-The path the resource was saved to: the path given to `ResourceSaver.save_result()`, or `Resource.resource_path` if that was empty.
+The path the resource was saved to: the path given to [`ResourceSaver.save_result()`](Class-ResourceSaver#save_result), or `Resource.resource_path` if that was empty.
 
 ## C# additions
 

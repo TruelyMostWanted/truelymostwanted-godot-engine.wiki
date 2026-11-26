@@ -2,7 +2,7 @@
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
-A graphics preset: a name and the settings it sets in the four graphics settings domains.
+A graphics preset: a name and the settings it sets in the four video settings domains.
 
 <!-- toc -->
 **Contents**
@@ -11,24 +11,24 @@ A graphics preset: a name and the settings it sets in the four graphics settings
 2\. [Tutorials](#tutorials)<br>
 3\. [Properties](#properties)<br>
 4\. [Methods](#methods)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [get_domain_settings](#get_domain_settings)<br>
-&emsp;5.2\. [get_domains](#get_domains)<br>
-&emsp;5.3\. [has_domain_settings](#has_domain_settings)<br>
-&emsp;5.4\. [set_domain_settings](#set_domain_settings)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [preset_name](#preset_name)<br>
-&emsp;6.2\. [render_effect](#render_effect)<br>
-&emsp;6.3\. [render_quality](#render_quality)<br>
-&emsp;6.4\. [shadow](#shadow)<br>
-&emsp;6.5\. [texture](#texture)
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [preset_name](#preset_name)<br>
+&emsp;5.2\. [render_effect](#render_effect)<br>
+&emsp;5.3\. [render_quality](#render_quality)<br>
+&emsp;5.4\. [shadow](#shadow)<br>
+&emsp;5.5\. [texture](#texture)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [get_domain_settings](#get_domain_settings)<br>
+&emsp;6.2\. [get_domains](#get_domains)<br>
+&emsp;6.3\. [has_domain_settings](#has_domain_settings)<br>
+&emsp;6.4\. [set_domain_settings](#set_domain_settings)
 <!-- /toc -->
 
 ## Description
 
-A [GraphicsPreset](Class-GraphicsPreset) bundles the settings that `GraphicsPresetSettingsServer.apply_preset()` sets in the settings domains `"render_quality"` ([RenderQualitySettingsServer](Class-RenderQualitySettingsServer)), `"texture"` ([TextureSettingsServer](Class-TextureSettingsServer)), `"shadow"` ([ShadowSettingsServer](Class-ShadowSettingsServer)) and `"render_effect"` ([RenderEffectSettingsServer](Class-RenderEffectSettingsServer)). Each domain has a typed resource of the class the domain stores ([RenderQualitySettings](Class-RenderQualitySettings), [TextureSettings](Class-TextureSettings), [ShadowSettings](Class-ShadowSettings), [RenderEffectSettings](Class-RenderEffectSettings)), so the Inspector shows its enums and ranges. A domain resource sets *all* values of its domain; a `null` resource leaves the domain as it is, so a preset can cover only some domains.
+A `GraphicsPreset` bundles the settings that [`GraphicsPresetSettingsServer.apply_preset()`](Class-GraphicsPresetSettingsServer#apply_preset) sets in the settings domains `"render_quality"` ([RenderQualitySettingsServer](Class-RenderQualitySettingsServer)), `"texture"` ([TextureSettingsServer](Class-TextureSettingsServer)), `"shadow"` ([ShadowSettingsServer](Class-ShadowSettingsServer)) and `"render_effect"` ([RenderEffectSettingsServer](Class-RenderEffectSettingsServer)). Each domain has a typed resource of the class the domain stores ([RenderQualitySettings](Class-RenderQualitySettings), [TextureSettings](Class-TextureSettings), [ShadowSettings](Class-ShadowSettings), [RenderEffectSettings](Class-RenderEffectSettings)), so the Inspector shows its enums and ranges. A domain resource sets *all* values of its domain; a `null` resource leaves the domain as it is, so a preset can cover only some domains.
 
-The four built-in presets are created with `GraphicsPresetSettingsServer.create_builtin_preset()`. To replace or add presets, save a [GraphicsPreset](Class-GraphicsPreset) as a `.tres` file and add it to `ProjectSettings.settings/graphics_preset/presets`, or call `GraphicsPresetSettingsServer.add_preset()` at runtime. The window settings ([WindowSettingsServer](Class-WindowSettingsServer)) are not part of a preset.
+The four built-in presets are created with [`GraphicsPresetSettingsServer.create_builtin_preset()`](Class-GraphicsPresetSettingsServer#create_builtin_preset). To replace or add presets, save a `GraphicsPreset` as a `.tres` file and add it to `ProjectSettings.settings/graphics_preset/presets`, or call [`GraphicsPresetSettingsServer.add_preset()`](Class-GraphicsPresetSettingsServer#add_preset) at runtime. The window settings ([WindowSettingsServer](Class-WindowSettingsServer)) are not part of a preset.
 
 **GDScript**
 ```gdscript
@@ -87,28 +87,6 @@ GraphicsPresetSettingsServer::get_singleton()->add_preset(preset);
 | `bool` | [has_domain_settings](#has_domain_settings)(domain: `StringName`) const |
 | `void` | [set_domain_settings](#set_domain_settings)(domain: `StringName`, settings: `Resource`) |
 
-## Method Descriptions
-
-### get_domain_settings
-`Resource` **get_domain_settings**(domain: `StringName`) const
-
-Returns the settings resource of the domain `domain` (one of `get_domains()`), for example `render_quality` for `"render_quality"`, or `null` if the preset doesn't touch the domain. Prints an error and returns `null` for another domain.
-
-### get_domains
-`PackedStringArray` **get_domains**() static
-
-Returns the settings domains a preset covers, in the order `GraphicsPresetSettingsServer.apply_preset()` applies them: `["render_quality", "texture", "shadow", "render_effect"]`.
-
-### has_domain_settings
-`bool` **has_domain_settings**(domain: `StringName`) const
-
-Returns `true` if the preset has a settings resource for the domain `domain`, that is, if applying the preset sets the values of that domain.
-
-### set_domain_settings
-`void` **set_domain_settings**(domain: `StringName`, settings: `Resource`)
-
-Sets the settings resource of the domain `domain` (one of `get_domains()`). `settings` must be the class of the domain (for example [ShadowSettings](Class-ShadowSettings) for `"shadow"`) or `null`; otherwise an error is printed and the preset doesn't change.
-
 ## Property Descriptions
 
 ### preset_name
@@ -116,7 +94,7 @@ Sets the settings resource of the domain `domain` (one of `get_domains()`). `set
 - `void set_preset_name(value: String)`
 - `String get_preset_name()`
 
-The name of the preset, for example `"High"`. [GraphicsPresetSettingsServer](Class-GraphicsPresetSettingsServer) finds presets by this name and stores it as the player's choice. It can't be empty or `"Custom"` (see `GraphicsPresetSettingsServer.get_custom_preset_name()`). Translate it in the user interface with `Object.tr()`.
+The name of the preset, for example `"High"`. [GraphicsPresetSettingsServer](Class-GraphicsPresetSettingsServer) finds presets by this name and stores it as the player's choice. It can't be empty or `"Custom"` (see [`GraphicsPresetSettingsServer.get_custom_preset_name()`](Class-GraphicsPresetSettingsServer#get_custom_preset_name)). Translate it in the user interface with `Object.tr()`.
 
 ### render_effect
 `RenderEffectSettings` **render_effect**
@@ -145,3 +123,25 @@ The settings of the domain `"shadow"` ([ShadowSettingsServer](Class-ShadowSettin
 - `TextureSettings get_texture()`
 
 The settings of the domain `"texture"` ([TextureSettingsServer](Class-TextureSettingsServer)): all its values are set when the preset is applied. If `null`, the preset leaves the domain as it is.
+
+## Method Descriptions
+
+### get_domain_settings
+`Resource` **get_domain_settings**(domain: `StringName`) const
+
+Returns the settings resource of the domain `domain` (one of `get_domains()`), for example `render_quality` for `"render_quality"`, or `null` if the preset doesn't touch the domain. Prints an error and returns `null` for another domain.
+
+### get_domains
+`PackedStringArray` **get_domains**() static
+
+Returns the settings domains a preset covers, in the order [`GraphicsPresetSettingsServer.apply_preset()`](Class-GraphicsPresetSettingsServer#apply_preset) applies them: `["render_quality", "texture", "shadow", "render_effect"]`.
+
+### has_domain_settings
+`bool` **has_domain_settings**(domain: `StringName`) const
+
+Returns `true` if the preset has a settings resource for the domain `domain`, that is, if applying the preset sets the values of that domain.
+
+### set_domain_settings
+`void` **set_domain_settings**(domain: `StringName`, settings: `Resource`)
+
+Sets the settings resource of the domain `domain` (one of `get_domains()`). `settings` must be the class of the domain (for example [ShadowSettings](Class-ShadowSettings) for `"shadow"`) or `null`; otherwise an error is printed and the preset doesn't change.

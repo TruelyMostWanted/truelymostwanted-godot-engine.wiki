@@ -9,33 +9,32 @@ Settings server for texture streaming: on or off, VRAM budget and mip levels.
 
 1\. [Description](#description)<br>
 2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [get_max_lod](#get_max_lod)<br>
-&emsp;5.2\. [get_memory_budget_bytes_used](#get_memory_budget_bytes_used)<br>
-&emsp;5.3\. [get_memory_budget_mb](#get_memory_budget_mb)<br>
-&emsp;5.4\. [get_min_lod](#get_min_lod)<br>
-&emsp;5.5\. [get_unsupported_setting_names](#get_unsupported_setting_names)<br>
-&emsp;5.6\. [is_enabled](#is_enabled)<br>
-&emsp;5.7\. [is_memory_budget_enabled](#is_memory_budget_enabled)<br>
-&emsp;5.8\. [is_renderer_supported](#is_renderer_supported)<br>
-&emsp;5.9\. [set_enabled](#set_enabled)<br>
-&emsp;5.10\. [set_max_lod](#set_max_lod)<br>
-&emsp;5.11\. [set_memory_budget_enabled](#set_memory_budget_enabled)<br>
-&emsp;5.12\. [set_memory_budget_mb](#set_memory_budget_mb)<br>
-&emsp;5.13\. [set_min_lod](#set_min_lod)
+3\. [Methods](#methods)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [get_max_lod](#get_max_lod)<br>
+&emsp;4.2\. [get_memory_budget_bytes_used](#get_memory_budget_bytes_used)<br>
+&emsp;4.3\. [get_memory_budget_mb](#get_memory_budget_mb)<br>
+&emsp;4.4\. [get_min_lod](#get_min_lod)<br>
+&emsp;4.5\. [get_unsupported_setting_names](#get_unsupported_setting_names)<br>
+&emsp;4.6\. [is_enabled](#is_enabled)<br>
+&emsp;4.7\. [is_memory_budget_enabled](#is_memory_budget_enabled)<br>
+&emsp;4.8\. [is_renderer_supported](#is_renderer_supported)<br>
+&emsp;4.9\. [set_enabled](#set_enabled)<br>
+&emsp;4.10\. [set_max_lod](#set_max_lod)<br>
+&emsp;4.11\. [set_memory_budget_enabled](#set_memory_budget_enabled)<br>
+&emsp;4.12\. [set_memory_budget_mb](#set_memory_budget_mb)<br>
+&emsp;4.13\. [set_min_lod](#set_min_lod)
 <!-- /toc -->
 
 ## Description
 
-[TextureStreamingSettingsServer](Class-TextureStreamingSettingsServer) is the settings domain `"texture_streaming"`: it stores whether textures are streamed and how much VRAM they may use, for the player. The settings resource is a [TextureStreamingSettings](Class-TextureStreamingSettings); the file is `user://settings/texture_streaming.ini` by default, in the format of `ProjectSettings.settings/general/default_format` (or of its domain group `settings/<domain>/`).
+`TextureStreamingSettingsServer` is the settings domain `"texture_streaming"`: it stores whether textures are streamed and how much VRAM they may use, for the player. The settings resource is a [TextureStreamingSettings](Class-TextureStreamingSettings); the file is `user://settings/texture_streaming.ini` by default, in the format of `ProjectSettings.settings/general/default_format` (or of its domain group `settings/<domain>/`). If it does not exist yet, the file of the former domain name (`user://settings/video_texture_streaming.ini`) is read once at startup and written under the new name; the old file is kept.
 
-**When values take effect:** `enabled` needs a restart (`SettingsServer.SETTING_FLAG_RESTART_REQUIRED`, see `SettingsServer.get_restart_required_names()`): the domain is applied in `SettingsServer.APPLY_PHASE_PRE_DISPLAY` and writes `ProjectSettings.rendering/textures/streaming/enabled` before the renderers compile their shaders. `memory_budget_enabled` takes effect on the next frame. `memory_budget_mb`, `min_lod` and `max_lod` go to `TextureStreaming.memory_budget_mb_override`, `TextureStreaming.min_lod_override` and `TextureStreaming.max_lod_override` at once; at startup they wait until the [TextureStreaming](https://docs.godotengine.org/en/stable/classes/class_texturestreaming.html) singleton exists. The project settings are changed for the running game only; they are never saved to `project.godot`, and the domain does not change them in the editor.
+**When values take effect:** `enabled` needs a restart (`SettingsServer.SETTING_FLAG_RESTART_REQUIRED`, see [`SettingsServer.get_restart_required_names()`](Class-SettingsServer#get_restart_required_names)): the domain is applied in `SettingsServer.APPLY_PHASE_PRE_DISPLAY` and writes `ProjectSettings.rendering/textures/streaming/enabled` before the renderers compile their shaders. `memory_budget_enabled` takes effect on the next frame. `memory_budget_mb`, `min_lod` and `max_lod` go to `TextureStreaming.memory_budget_mb_override`, `TextureStreaming.min_lod_override` and `TextureStreaming.max_lod_override` at once; at startup they wait until the [TextureStreaming](https://docs.godotengine.org/en/stable/classes/class_texturestreaming.html) singleton exists. The project settings are changed for the running game only; they are never saved to `project.godot`, and the domain does not change them in the editor.
 
 The defaults are the project settings `rendering/textures/streaming/enabled`, `memory_budget_enabled`, `memory_budget_mb`, `min_lod` and `max_lod`.
 
-**Renderers and platforms:** texture streaming works with the Forward+ and Mobile renderers (Windows, Linux, macOS, Android, iOS). The Compatibility renderer has no texture streaming: `SettingsServer.is_value_supported()` returns `false` for every value and they are stored, but not pushed. The domain exists only when the engine is built with the `texture_streaming` module, which needs a [RenderingDevice](https://docs.godotengine.org/en/stable/classes/class_renderingdevice.html): in the Web export, `Engine.has_singleton("TextureStreamingSettingsServer")` returns `false`.
+**Renderers and platforms:** texture streaming works with the Forward+ and Mobile renderers (Windows, Linux, macOS, Android, iOS). The Compatibility renderer has no texture streaming: [`SettingsServer.is_value_supported()`](Class-SettingsServer#is_value_supported) returns `false` for every value and they are stored, but not pushed. The domain exists only when the engine is built with the `texture_streaming` module, which needs a [RenderingDevice](https://docs.godotengine.org/en/stable/classes/class_renderingdevice.html): in the Web export, `Engine.has_singleton("TextureStreamingSettingsServer")` returns `false`.
 
 Values out of range are clamped with a warning: `memory_budget_mb` `0` to `65535`, `min_lod` and `max_lod` `0` to `13`.
 
@@ -67,7 +66,7 @@ public override void _Ready()
 }
 ```
 
-**Note:** Because the class is missing in some builds, code that must run in every build reaches it through `Engine.get_singleton()` and `Object.call()`, as above. In builds with the module, C# also has the static class `TextureStreamingSettingsServer`.
+**Note:** Because the class is missing in some builds, code that must run in every build reaches it through [`Engine.get_singleton()`](Class-Engine#get_singleton) and `Object.call()`, as above. In builds with the module, C# also has the static class `TextureStreamingSettingsServer`.
 
 **C++ (GDExtension)**
 ```cpp
@@ -85,10 +84,6 @@ if (engine->has_singleton("TextureStreamingSettingsServer")) {
 
 - [Guide: Texture-Settings](Texture-Settings)
 - [Guide: Settings-Servers](Settings-Servers)
-
-## Properties
-
-None.
 
 ## Methods
 
@@ -113,7 +108,7 @@ None.
 ### get_max_lod
 `int` **get_max_lod**() const
 
-Returns the pending worst mip level. See `TextureStreamingSettings.max_lod`.
+Returns the pending worst mip level. See [`TextureStreamingSettings.max_lod`](Class-TextureStreamingSettings#max_lod).
 
 ### get_memory_budget_bytes_used
 `int` **get_memory_budget_bytes_used**() const
@@ -123,27 +118,27 @@ Returns the VRAM used by streamed textures now, in bytes (`TextureStreaming.get_
 ### get_memory_budget_mb
 `int` **get_memory_budget_mb**() const
 
-Returns the pending memory budget in MiB. See `TextureStreamingSettings.memory_budget_mb`.
+Returns the pending memory budget in MiB. See [`TextureStreamingSettings.memory_budget_mb`](Class-TextureStreamingSettings#memory_budget_mb).
 
 ### get_min_lod
 `int` **get_min_lod**() const
 
-Returns the pending best mip level. See `TextureStreamingSettings.min_lod`.
+Returns the pending best mip level. See [`TextureStreamingSettings.min_lod`](Class-TextureStreamingSettings#min_lod).
 
 ### get_unsupported_setting_names
 `PackedStringArray` **get_unsupported_setting_names**() const
 
-Returns the names of the values the current renderer ignores: all of them in the Compatibility renderer, none in Forward+ and Mobile. See `SettingsServer.is_value_supported()`.
+Returns the names of the values the current renderer ignores: all of them in the Compatibility renderer, none in Forward+ and Mobile. See [`SettingsServer.is_value_supported()`](Class-SettingsServer#is_value_supported).
 
 ### is_enabled
 `bool` **is_enabled**() const
 
-Returns the pending texture streaming (at the next start). See `TextureStreamingSettings.enabled`.
+Returns the pending texture streaming (at the next start). See [`TextureStreamingSettings.enabled`](Class-TextureStreamingSettings#enabled).
 
 ### is_memory_budget_enabled
 `bool` **is_memory_budget_enabled**() const
 
-Returns the pending memory budget. See `TextureStreamingSettings.memory_budget_enabled`.
+Returns the pending memory budget. See [`TextureStreamingSettings.memory_budget_enabled`](Class-TextureStreamingSettings#memory_budget_enabled).
 
 ### is_renderer_supported
 `bool` **is_renderer_supported**() static
@@ -153,24 +148,24 @@ Returns `true` if the current renderer can stream textures (Forward+ and Mobile,
 ### set_enabled
 `void` **set_enabled**(enabled: `bool`)
 
-Sets the texture streaming (at the next start) (setting `"enabled"`). See `TextureStreamingSettings.enabled`.
+Sets the texture streaming (at the next start) (setting `"enabled"`). See [`TextureStreamingSettings.enabled`](Class-TextureStreamingSettings#enabled).
 
 ### set_max_lod
 `void` **set_max_lod**(lod: `int`)
 
-Sets the worst mip level (setting `"max_lod"`). See `TextureStreamingSettings.max_lod`.
+Sets the worst mip level (setting `"max_lod"`). See [`TextureStreamingSettings.max_lod`](Class-TextureStreamingSettings#max_lod).
 
 ### set_memory_budget_enabled
 `void` **set_memory_budget_enabled**(enabled: `bool`)
 
-Sets the memory budget (setting `"memory_budget_enabled"`). See `TextureStreamingSettings.memory_budget_enabled`.
+Sets the memory budget (setting `"memory_budget_enabled"`). See [`TextureStreamingSettings.memory_budget_enabled`](Class-TextureStreamingSettings#memory_budget_enabled).
 
 ### set_memory_budget_mb
 `void` **set_memory_budget_mb**(mb: `int`)
 
-Sets the memory budget in MiB (setting `"memory_budget_mb"`). See `TextureStreamingSettings.memory_budget_mb`.
+Sets the memory budget in MiB (setting `"memory_budget_mb"`). See [`TextureStreamingSettings.memory_budget_mb`](Class-TextureStreamingSettings#memory_budget_mb).
 
 ### set_min_lod
 `void` **set_min_lod**(lod: `int`)
 
-Sets the best mip level (setting `"min_lod"`). See `TextureStreamingSettings.min_lod`.
+Sets the best mip level (setting `"min_lod"`). See [`TextureStreamingSettings.min_lod`](Class-TextureStreamingSettings#min_lod).

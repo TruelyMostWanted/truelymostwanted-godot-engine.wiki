@@ -4,8 +4,6 @@
 
 Playback class used for [AudioStreamOpus](Class-AudioStreamOpus).
 
-> Added by this engine (carried from upstream PR [godotengine/godot#117921](https://github.com/godotengine/godot/pull/117921)). It has no methods or properties of its own; use the [AudioStreamPlayback](https://docs.godotengine.org/en/stable/classes/class_audiostreamplayback.html) API.
-
 <!-- toc -->
 **Contents**
 
@@ -15,7 +13,7 @@ Playback class used for [AudioStreamOpus](Class-AudioStreamOpus).
 
 ## Description
 
-Playback component of `AudioStreamOpus`. You get one from `AudioStreamOpus.instantiate_playback()`; an `AudioStreamPlayer` does this for you.
+Playback component of [AudioStreamOpus](Class-AudioStreamOpus).
 
 **GDScript**
 ```gdscript

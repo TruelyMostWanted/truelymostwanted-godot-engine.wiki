@@ -1,6 +1,6 @@
 # FilesManifest
 
-**Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) **<** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) **<** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+**Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 A resource that describes a set of files to load together.
 
@@ -27,9 +27,7 @@ A resource that describes a set of files to load together.
 
 A `FilesManifest` describes a set of files as data instead of code: folders (optionally with their subfolders), the extensions and the type of the files to take from them, and single files. Create it in the Inspector or in code, save it as a resource, and load everything it describes with [`ResourceLoader.load_manifest()`](Class-ResourceLoader#load_manifest) or [`ResourceLoader.load_threaded_request_manifest()`](Class-ResourceLoader#load_threaded_request_manifest). [`ResourceLoader.get_manifest_paths()`](Class-ResourceLoader#get_manifest_paths) returns the paths without loading them.
 
-Paths may use any prefix of the [PathPrefixServer](Class-PathPrefixServer), for example `res://`, `user://`, `exec://` or `appdata://`. Relative paths are relative to `res://`. Folders are listed with `ResourceLoader.list_directory()`, so imported files are found by their original names in the editor and in exported projects (files inside the PCK).
-
-All properties are stored (`PROPERTY_USAGE_STORAGE`); their names are the keys in every resource format.
+Paths may use any prefix of [PathPrefixServer](Class-PathPrefixServer), for example `res://`, `user://`, `exec://` or `appdata://`. Relative paths are relative to `res://`.
 
 **GDScript**
 ```gdscript
@@ -64,6 +62,8 @@ Dictionary textures = ResourceLoader::get_singleton()->load_manifest(manifest);
 UtilityFunctions::print(textures.size(), " textures loaded");
 ```
 
+**Note:** Folders are listed with [`ResourceLoader.list_directory()`](Class-ResourceLoader#list_directory), so imported files are found by their original names in the editor and in exported projects (files inside the PCK).
+
 ## Tutorials
 
 - [Guide: File-Manifests](File-Manifests)
@@ -89,7 +89,6 @@ UtilityFunctions::print(textures.size(), " textures loaded");
 ## Property Descriptions
 
 ### create_missing_folders
-
 `bool` **create_missing_folders** = `false`
 - `void set_create_missing_folders(value: bool)`
 - `bool is_create_missing_folders()`
@@ -97,7 +96,6 @@ UtilityFunctions::print(textures.size(), " textures loaded");
 If `true`, folders of `folder_paths` that do not exist are created (with their parent folders) instead of reporting an error. Folders on read-only paths, such as `res://` in an exported project, cannot be created and still report an error.
 
 ### extensions
-
 `PackedStringArray` **extensions** = `PackedStringArray()`
 - `void set_extensions(value: PackedStringArray)`
 - `PackedStringArray get_extensions()`
@@ -105,7 +103,6 @@ If `true`, folders of `folder_paths` that do not exist are created (with their p
 The extensions of the files to take from `folder_paths`. They are normalized with `normalize_extension()` and duplicates are removed. Multi-part extensions such as `.tres.json` are supported. If empty, all files that a resource loader recognizes are taken.
 
 ### file_paths
-
 `PackedStringArray` **file_paths** = `PackedStringArray()`
 - `void set_file_paths(value: PackedStringArray)`
 - `PackedStringArray get_file_paths()`
@@ -113,7 +110,6 @@ The extensions of the files to take from `folder_paths`. They are normalized wit
 Single files that belong to the manifest. They are always included, regardless of `extensions` and `type_hint`. Files that do not exist report an error and are skipped.
 
 ### folder_paths
-
 `PackedStringArray` **folder_paths** = `PackedStringArray()`
 - `void set_folder_paths(value: PackedStringArray)`
 - `PackedStringArray get_folder_paths()`
@@ -121,64 +117,27 @@ Single files that belong to the manifest. They are always included, regardless o
 The folders to take files from. Folders that do not exist report an error, unless `create_missing_folders` is `true`.
 
 ### recursive
-
 `bool` **recursive** = `true`
 - `void set_recursive(value: bool)`
 - `bool is_recursive()`
 
-If `true`, the subfolders of `folder_paths` are searched too (up to 64 levels). Hidden folders are skipped.
+If `true`, the subfolders of `folder_paths` are searched too. Hidden folders are skipped.
 
 ### type_hint
-
 `StringName` **type_hint** = `&""`
 - `void set_type_hint(value: StringName)`
 - `StringName get_type_hint()`
 
-The class of the resources, for example `Texture2D`. If it is a built-in or GDExtension class, files in `folder_paths` whose resource type is known and does not inherit from it are skipped, and the hint is passed to the loaders. Class names of scripts do not filter and are not passed to the loaders. If empty, files of all types are taken.
+The class of the resources, for example [Texture2D](https://docs.godotengine.org/en/stable/classes/class_texture2d.html). If it is a built-in class, files in `folder_paths` whose resource type is known and does not inherit from it are skipped, and the hint is passed to the loaders. Class names of scripts do not filter and are not passed to the loaders. If empty, files of all types are taken.
 
 ## Method Descriptions
 
 ### matches_extension
-
 `bool` **matches_extension**(path: `String`) const
 
 Returns `true` if the file name of `path` ends with one of the `extensions` (case-insensitive), or if `extensions` is empty.
 
-**GDScript**
-```gdscript
-manifest.extensions = PackedStringArray(["png"])
-print(manifest.matches_extension("res://a/B.PNG")) # true
-```
-
-**C#**
-```csharp
-manifest.Extensions = ["png"];
-GD.Print(manifest.MatchesExtension("res://a/B.PNG")); // True
-```
-
-**C++ (GDExtension)**
-```cpp
-manifest->set_extensions(PackedStringArray({ "png" }));
-bool matches = manifest->matches_extension("res://a/B.PNG"); // true
-```
-
 ### normalize_extension
-
 `String` **normalize_extension**(extension: `String`) static
 
 Returns `extension` in the form used by `extensions`: lowercase with a leading dot. `"png"`, `"*.PNG"` and `".png"` all become `".png"`. Returns an empty string for an empty extension.
-
-**GDScript**
-```gdscript
-print(FilesManifest.normalize_extension("*.PNG")) # .png
-```
-
-**C#**
-```csharp
-GD.Print(FilesManifest.NormalizeExtension("*.PNG")); // .png
-```
-
-**C++ (GDExtension)**
-```cpp
-String ext = FilesManifest::normalize_extension("*.PNG"); // ".png"
-```

@@ -1,8 +1,8 @@
 # PCKExtractResult
 
-**Inherits:** `RefCounted`
+**Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
-The result of `PCKPackageServer.extract`.
+The result of [`PCKPackageServer.extract()`](Class-PCKPackageServer#extract).
 
 <!-- toc -->
 **Contents**
@@ -25,22 +25,22 @@ The result of `PCKPackageServer.extract`.
 
 ## Description
 
-Lists what `PCKPackageServer.extract` did with each selected file of a pack: written (in `written`, under a new name also in `renamed`), skipped (`skipped`) or left out because it can't be edited as a source (`not_editable`). `dropped_uids` lists UIDs that were already used by other files, and `errors` the files that could not be read or written. The result is read-only.
+Lists what [`PCKPackageServer.extract()`](Class-PCKPackageServer#extract) did with each selected file of a pack: written (in `written`, under a new name also in `renamed`), skipped (`skipped`) or left out because it can't be edited as a source (`not_editable`). `dropped_uids` lists UIDs that were already used by other files, and `errors` the files that could not be read or written. The result is read-only.
 
 **GDScript**
 ```gdscript
 var result := PCKPackageServer.extract(PCKPackageServer.open("user://mod.pck"), "user://mods/mod")
 for path in result.written:
-	print("written: ", path)
+    print("written: ", path)
 for path in result.renamed:
-	print(path, " was written as ", result.renamed[path])
+    print(path, " was written as ", result.renamed[path])
 if not result.is_ok():
-	push_error(error_string(result.error))
+    push_error(error_string(result.error))
 ```
 
 **C#**
 ```csharp
-PCKExtractResult result = PCKPackageServer.Extract(PCKPackageServer.Open("user://mod.pck"), "user://mods/mod");
+PckExtractResult result = PckPackageServer.Extract(PckPackageServer.Open("user://mod.pck"), "user://mods/mod");
 foreach (string path in result.Written)
 {
     GD.Print("written: ", path);
@@ -83,8 +83,6 @@ if (!result->is_ok()) {
 | `PackedStringArray` | [skipped](#skipped) | `PackedStringArray()` |
 | `PackedStringArray` | [written](#written) | `PackedStringArray()` |
 
-All properties are read-only.
-
 ## Methods
 
 | Return | Signature |
@@ -94,51 +92,50 @@ All properties are read-only.
 ## Property Descriptions
 
 ### dropped_uids
-
-`PackedStringArray` **dropped_uids** = `PackedStringArray()` — getter: `get_dropped_uids()`
+`PackedStringArray` **dropped_uids** = `PackedStringArray()`
+- `PackedStringArray get_dropped_uids()`
 
 The UIDs (`uid://…`) of extracted files that already belonged to other files. They were dropped: the `.uid` file was not written, or the UID was removed from the file. The editor assigns new UIDs on the next scan.
 
 ### error
-
-`Error` **error** = `0` — getter: `get_error()`
+`Error` **error** = `0`
+- `Error get_error()`
 
 The first error that occurred, or `OK`. All errors are listed in `errors`.
 
 ### errors
-
-`PackedStringArray` **errors** = `PackedStringArray()` — getter: `get_errors()`
+`PackedStringArray` **errors** = `PackedStringArray()`
+- `PackedStringArray get_errors()`
 
 One message per file that could not be read from the pack or written to the target folder.
 
 ### not_editable
-
-`PackedStringArray` **not_editable** = `PackedStringArray()` — getter: `get_not_editable()`
+`PackedStringArray` **not_editable** = `PackedStringArray()`
+- `PackedStringArray get_not_editable()`
 
 Paths (`res://…`) of files that were left out because they can't be edited as sources: resources converted on export (listed by their original path, for example `res://level.tscn` for `res://level.tscn.remap`), `res://project.binary` and delta patches.
 
 ### renamed
-
-`Dictionary` **renamed** = `{}` — getter: `get_renamed()`
+`Dictionary` **renamed** = `{}`
+- `Dictionary get_renamed()`
 
 For each file that was written under a new name: its path in the pack (`res://…`) as key, the written path as value. These files are also listed in `written`.
 
 ### skipped
-
-`PackedStringArray` **skipped** = `PackedStringArray()` — getter: `get_skipped()`
+`PackedStringArray` **skipped** = `PackedStringArray()`
+- `PackedStringArray get_skipped()`
 
 Paths (`res://…`) of selected files that were not written: files that already exist (with `PCKPackageServer.EXTRACT_SKIP`), engine files below `.godot/`, `.import` and `.uid` files without their source, removal entries, and `.uid` files whose UID was dropped.
 
 ### written
-
-`PackedStringArray` **written** = `PackedStringArray()` — getter: `get_written()`
+`PackedStringArray` **written** = `PackedStringArray()`
+- `PackedStringArray get_written()`
 
 The paths of the written files in the target folder, in pack order. Its size is the number of extracted files.
 
 ## Method Descriptions
 
 ### is_ok
-
 `bool` **is_ok**() const
 
 Returns `true` if no error occurred, the same as `error == OK`. Skipped, not editable files and dropped UIDs are not errors.

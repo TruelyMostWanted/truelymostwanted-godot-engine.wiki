@@ -1,44 +1,65 @@
 # CSV
 
-**Inherits:** `RefCounted`
+**Inherits:** [TextDataFormat](Class-TextDataFormat) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
-Reads and writes CSV tables as arrays, and list resources as CSV.
+Reads and writes CSV text as arrays, and list resources as CSV.
 
 <!-- toc -->
 **Contents**
 
 1\. [Description](#description)<br>
 2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Method Descriptions](#method-descriptions)<br>
-&emsp;4.1\. [deserialize](#deserialize)<br>
-&emsp;4.2\. [get_data](#get_data)<br>
-&emsp;4.3\. [get_error_line](#get_error_line)<br>
-&emsp;4.4\. [get_error_message](#get_error_message)<br>
-&emsp;4.5\. [parse](#parse)<br>
-&emsp;4.6\. [parse_string](#parse_string)<br>
-&emsp;4.7\. [serialize](#serialize)<br>
-&emsp;4.8\. [stringify](#stringify)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [data](#data)<br>
+&emsp;5.2\. [header](#header)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [append_row](#append_row)<br>
+&emsp;6.2\. [append_typed_row](#append_typed_row)<br>
+&emsp;6.3\. [deserialize](#deserialize)<br>
+&emsp;6.4\. [find_column](#find_column)<br>
+&emsp;6.5\. [find_rows](#find_rows)<br>
+&emsp;6.6\. [get_cell](#get_cell)<br>
+&emsp;6.7\. [get_cells](#get_cells)<br>
+&emsp;6.8\. [get_column](#get_column)<br>
+&emsp;6.9\. [get_column_count](#get_column_count)<br>
+&emsp;6.10\. [get_row](#get_row)<br>
+&emsp;6.11\. [get_row_as_dictionary](#get_row_as_dictionary)<br>
+&emsp;6.12\. [get_row_count](#get_row_count)<br>
+&emsp;6.13\. [get_typed_column](#get_typed_column)<br>
+&emsp;6.14\. [get_typed_row](#get_typed_row)<br>
+&emsp;6.15\. [insert_row](#insert_row)<br>
+&emsp;6.16\. [parse_string](#parse_string)<br>
+&emsp;6.17\. [remove_row](#remove_row)<br>
+&emsp;6.18\. [serialize](#serialize)<br>
+&emsp;6.19\. [set_cell](#set_cell)<br>
+&emsp;6.20\. [set_cells](#set_cells)<br>
+&emsp;6.21\. [set_row](#set_row)<br>
+&emsp;6.22\. [stringify](#stringify)<br>
+&emsp;6.23\. [validate_translation](#validate_translation)
 <!-- /toc -->
 
 ## Description
 
-`CSV` converts CSV text (RFC 4180) to an `Array` of rows and back, with the same API as `JSON` and [TOML](Class-TOML): [parse](#parse) (with error details), [parse_string](#parse_string) and [stringify](#stringify) for data, [serialize](#serialize) and [deserialize](#deserialize) for list resources. It is part of core; no module is needed. Unlike the other format classes, [parse](#parse) and [parse_string](#parse_string) take `options` as well, because the delimiter and the header mode matter for reading.
+`CSV` converts comma-separated values ([RFC 4180](https://www.rfc-editor.org/rfc/rfc4180)) to an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of rows and back, with row, cell and column methods. Parsing, errors, [`TextDataFormat.load()`](Class-TextDataFormat#load) and [`TextDataFormat.save()`](Class-TextDataFormat#save) come from [TextDataFormat](Class-TextDataFormat); `parse_string()` and `stringify()` work on data without an instance, `serialize()` and `deserialize()` on resources.
 
-Cells that contain the delimiter, a double quote, a line break or leading or trailing spaces are written in double quotes, and a double quote inside is doubled (`""`). The delimiter comes from `SerializerOptions.csv_delimiter` (one character, for example `;` or a tab).
+Cells that contain the delimiter, a double quote, a line break or leading or trailing spaces are written in double quotes, and a double quote inside is doubled (`""`). The delimiter comes from [`SerializerOptions.csv_delimiter`](Class-SerializerOptions#csv_delimiter) (one character, for example `;` or a tab).
 
-With `SerializerOptions.csv_headers` (the default), the first row names the columns and [parse](#parse) returns an `Array` of `Dictionary`, one per row, keyed by column name. Without it, every row is a `PackedStringArray`. Cells are always `String`s, there is no type guessing (`007` stays `"007"`).
+The [`TextDataFormat.data`](Class-TextDataFormat#data) of an instance is an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of rows, each row a [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html). With [`SerializerOptions.csv_headers`](Class-SerializerOptions#csv_headers) (the default), the first line names the columns: it is stored in `header` and is not part of the data, and `get_row_as_dictionary()` keys a row by column name. Without it, `header` is empty and every line is a data row. Columns are `int` indices; `find_column()` resolves a name. Cells are always [String](https://docs.godotengine.org/en/stable/classes/class_string.html)s, there is no type guessing (`007` stays `"007"`).
 
-In C# the class is called `Csv`.
+The static `parse_string()` returns an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) keyed by column name when headers are on, and an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html) otherwise.
+
+In the editor, a CSV file opens in the text editor and in the **CSV Table** bottom dock at the same time: cells are typed and checked by a [DataSchema](Class-DataSchema) (found by [`DataSchema.file_patterns`](Class-DataSchema#file_patterns)), translation tables are checked with `validate_translation()`, and both editors always show the same data.
 
 **GDScript**
 ```gdscript
-var csv := CSV.new()
-if csv.parse("name,level\nAnn,3\n\"Bob, Jr.\",7\n") == OK:
-	for row in csv.get_data():
-		print(row["name"], ": ", row["level"]) # Prints Ann: 3, then Bob, Jr.: 7
+var csv = CSV.new()
+if csv.parse("name,level\nAnn,3\n\"Bob, the 2nd\",7\n") == OK:
+	for i in csv.get_row_count():
+		print(csv.get_cell(i, csv.find_column("name")), " ", int(csv.get_cell(i, 1)))
 else:
-	print(csv.get_error_message())
+	print(csv.get_error_message()) # For example "Line 2: ..."; the line alone is csv.get_error_line().
 
 print(CSV.stringify([{ "name": "Ann", "level": 3 }]))
 # name,level
@@ -48,17 +69,20 @@ print(CSV.stringify([{ "name": "Ann", "level": 3 }]))
 **C#**
 ```csharp
 var csv = new Csv();
-if (csv.Parse("name,level\nAnn,3\n\"Bob, Jr.\",7\n") == Error.Ok)
+if (csv.Parse("name,level\nAnn,3\n\"Bob, the 2nd\",7\n") == Error.Ok)
 {
-    foreach (var row in csv.GetData())
-        GD.Print(row.AsGodotDictionary()["name"], ": ", row.AsGodotDictionary()["level"]);
+	for (int i = 0; i < csv.GetRowCount(); i++)
+	{
+		GD.Print(csv.GetCell(i, csv.FindColumn("name")), " ", csv.GetCell(i, 1).ToInt());
+	}
 }
 else
 {
-    GD.Print(csv.GetErrorMessage());
+	GD.Print(csv.GetErrorMessage()); // For example "Line 2: ..."; the line alone is csv.GetErrorLine().
 }
 
-GD.Print(Csv.Stringify(new Godot.Collections.Array { new Godot.Collections.Dictionary { { "name", "Ann" }, { "level", 3 } } }));
+var rows = new Godot.Collections.Array { new Godot.Collections.Dictionary { { "name", "Ann" }, { "level", 3 } } };
+GD.Print(Csv.Stringify(rows));
 ```
 
 **C++ (GDExtension)**
@@ -72,6 +96,12 @@ if (csv->parse("name,level\nAnn,3\n") == OK) {
 }
 ```
 
+**Resource and files:** `CSV` is a [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) (see [TextDataFormat](Class-TextDataFormat)). `load("res://x.csv")` of a plain file returns an instance, while files with a `$type` marker load as the serialized resource. Plain files load with the project default options. The instance methods [`TextDataFormat.load()`](Class-TextDataFormat#load) and [`TextDataFormat.save()`](Class-TextDataFormat#save) work like `ConfigFile.load()` and `ConfigFile.save()`: they do not use the resource cache and do not set `Resource.resource_path`. In exported games `res://` is read-only, so save to `user://`.
+
+**Changes:** changing the data ([`TextDataFormat.data`](Class-TextDataFormat#data) in the inspector, [`TextDataFormat.data`](Class-TextDataFormat#data), `set_cell()`, `append_row()` ...) drops the kept parsed text, so comments and formatting of the file are lost on the next save. [`TextDataFormat.options`](Class-TextDataFormat#options) set to `null` uses the project settings.
+
+**Import:** CSV files that are imported as translations still load as [Translation](https://docs.godotengine.org/en/stable/classes/class_translation.html). Only files imported with **Keep File** load as `CSV`.
+
 **Note:** The static methods can be called from any thread. A `CSV` instance should be used by one thread at a time.
 
 ## Tutorials
@@ -79,146 +109,213 @@ if (csv->parse("name,level\nAnn,3\n") == OK) {
 - [Guide: CSV](CSV)
 - [Guide: Text serialization](Text-Serialization)
 
+## Properties
+
+| Type | Name | Default |
+|---|---|---|
+| `Variant` | [data](#data) | `[]` |
+| `PackedStringArray` | [header](#header) | `PackedStringArray()` |
+
 ## Methods
 
 | Return | Signature |
 |---|---|
+| `void` | [append_row](#append_row)(values: `PackedStringArray`) |
+| `Error` | [append_typed_row](#append_typed_row)(values: `Dictionary`, schema: `DataSchema`) |
 | `Resource` | [deserialize](#deserialize)(text: `String`, type_hint: `StringName` = `&""`, options: `SerializerOptions` = `null`) static |
-| `Array` | [get_data](#get_data)() const |
-| `int` | [get_error_line](#get_error_line)() const |
-| `String` | [get_error_message](#get_error_message)() const |
-| `Error` | [parse](#parse)(text: `String`, options: `SerializerOptions` = `null`) |
+| `int` | [find_column](#find_column)(name: `String`) const |
+| `PackedInt32Array` | [find_rows](#find_rows)(column: `int`, value: `String`) const |
+| `String` | [get_cell](#get_cell)(row: `int`, column: `int`) const |
+| `Array` | [get_cells](#get_cells)(row: `int`, column: `int`, row_count: `int`, column_count: `int`) const |
+| `PackedStringArray` | [get_column](#get_column)(column: `int`) const |
+| `int` | [get_column_count](#get_column_count)() const |
+| `PackedStringArray` | [get_row](#get_row)(row: `int`) const |
+| `Dictionary` | [get_row_as_dictionary](#get_row_as_dictionary)(row: `int`) const |
+| `int` | [get_row_count](#get_row_count)() const |
+| `Variant` | [get_typed_column](#get_typed_column)(column: `int`, schema: `DataSchema`) const |
+| `Dictionary` | [get_typed_row](#get_typed_row)(row: `int`, schema: `DataSchema`) const |
+| `void` | [insert_row](#insert_row)(row: `int`, values: `PackedStringArray`) |
 | `Array` | [parse_string](#parse_string)(text: `String`, options: `SerializerOptions` = `null`) static |
+| `void` | [remove_row](#remove_row)(row: `int`) |
 | `String` | [serialize](#serialize)(resource: `Resource`, options: `SerializerOptions` = `null`) static |
+| `void` | [set_cell](#set_cell)(row: `int`, column: `int`, value: `String`) |
+| `void` | [set_cells](#set_cells)(row: `int`, column: `int`, cells: `Array`) |
+| `void` | [set_row](#set_row)(row: `int`, values: `PackedStringArray`) |
 | `String` | [stringify](#stringify)(data: `Array`, options: `SerializerOptions` = `null`) static |
+| `DataValidation` | [validate_translation](#validate_translation)(options: `DataValidationOptions` = `null`) const |
+
+## Property Descriptions
+
+### data
+`Variant` **data** = `[]`
+- `void set_data(value: Variant)`
+- `Variant get_data()`
+
+### header
+`PackedStringArray` **header** = `PackedStringArray()`
+- `void set_header(value: PackedStringArray)`
+- `PackedStringArray get_header()`
+
+The names of the columns. Filled by [`TextDataFormat.parse()`](Class-TextDataFormat#parse) only if [`SerializerOptions.csv_headers`](Class-SerializerOptions#csv_headers) is on; empty otherwise. `find_column()` and `get_row_as_dictionary()` use it, and it is written as the first line. Changing it drops the kept parsed text.
 
 ## Method Descriptions
 
-### deserialize
+### append_row
+`void` **append_row**(values: `PackedStringArray`)
 
+Adds `values` as a new row at the end. Drops the kept parsed text.
+
+### append_typed_row
+`Error` **append_typed_row**(values: `Dictionary`, schema: `DataSchema`)
+
+Adds a row from typed `values`, keyed by the column names of `header` (by the field names of `schema` in order if there is no header). Numbers, booleans and strings are written plainly, other types with `var_to_str()`. A missing key writes the field's [`DataField.default_value`](Class-DataField#default_value). Returns `ERR_INVALID_DATA` and adds nothing if a value does not convert to the type of its field.
+
+### deserialize
 `Resource` **deserialize**(text: `String`, type_hint: `StringName` = `&""`, options: `SerializerOptions` = `null`) static
 
-Creates a list `Resource` of the class `type_hint` from CSV `text`: every row becomes one element of its typed array of resources. CSV has no type marker, so `type_hint` is needed. Returns `null` and prints an error if the text can't be read. The same as `ResourceTextSerializer.deserialize(text, ResourceTextSerializer.FORMAT_CSV, type_hint, options)`.
+Creates a list [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) of the class `type_hint` from CSV `text`: every row becomes one element of its typed array of resources. CSV has no type marker, so `type_hint` is needed. Returns `null` and prints an error if the text can't be read. The same as `ResourceTextSerializer.deserialize(text, ResourceTextSerializer.FORMAT_CSV, type_hint, options)`.
 
-**GDScript**
-```gdscript
-var table := CSV.deserialize(text, &"ItemTable") as ItemTable
-```
+### find_column
+`int` **find_column**(name: `String`) const
 
-**C#**
-```csharp
-var table = (ItemTable)Csv.Deserialize(text, "ItemTable");
-```
+Returns the index of the column named `name` in `header`, or `-1` if there is no such column.
 
-**C++ (GDExtension)**
-```cpp
-Ref<Resource> table = CSV::deserialize(text, "ItemTable");
-```
+### find_rows
+`PackedInt32Array` **find_rows**(column: `int`, value: `String`) const
 
-### get_data
+Returns the indices of all rows whose cell in `column` equals `value`.
 
-`Array` **get_data**() const
+### get_cell
+`String` **get_cell**(row: `int`, column: `int`) const
 
-Returns the rows read by the last successful call to [parse](#parse), or an empty `Array`.
+Returns the cell at `row` and `column`, or an empty [String](https://docs.godotengine.org/en/stable/classes/class_string.html) if the row is shorter than `column`. Prints an error if `row` is out of range.
 
-### get_error_line
+### get_cells
+`Array` **get_cells**(row: `int`, column: `int`, row_count: `int`, column_count: `int`) const
 
-`int` **get_error_line**() const
+Returns a block of `row_count` rows and `column_count` columns starting at `row` and `column`, as an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html). Rows past the last row are left out; cells missing in a row are empty strings. With `stringify()` and a tab delimiter, the block becomes text that spreadsheets paste.
 
-Returns the line (starting at 1) of the error of the last call to [parse](#parse), or `0` if it succeeded. For a row with more cells than the header has columns, this is the row number, which differs from the line if a quoted cell above contains a line break.
+### get_column
+`PackedStringArray` **get_column**(column: `int`) const
 
-### get_error_message
+Returns the cells of `column` in all rows. Rows that are shorter give an empty [String](https://docs.godotengine.org/en/stable/classes/class_string.html).
 
-`String` **get_error_message**() const
+### get_column_count
+`int` **get_column_count**() const
 
-Returns the error message of the last call to [parse](#parse), or an empty `String` if it succeeded. The message starts with the position, for example `Line 3: the quoted cell is not closed.` or `Row 2: 3 cells, but the header has 2 columns.`
+Returns the number of columns: the larger of the size of `header` and the length of the longest row.
 
-### parse
+### get_row
+`PackedStringArray` **get_row**(row: `int`) const
 
-`Error` **parse**(text: `String`, options: `SerializerOptions` = `null`)
+Returns the cells of the row at index `row`. Prints an error and returns an empty array if `row` is out of range.
 
-Parses the CSV `text` with the delimiter and header mode of `options` (`null` uses the project settings). Returns `OK` and stores the rows for [get_data](#get_data), or `ERR_PARSE_ERROR` and stores the error for [get_error_line](#get_error_line) and [get_error_message](#get_error_message). Errors are a quoted cell that is not closed and, with headers, a row with more cells than the header has columns. Missing cells at the end of a row are empty strings. Empty lines are skipped.
+### get_row_as_dictionary
+`Dictionary` **get_row_as_dictionary**(row: `int`) const
+
+Returns the row at index `row` as a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) keyed by the column names of `header`. Prints an error if `header` is empty or `row` is out of range.
+
+### get_row_count
+`int` **get_row_count**() const
+
+Returns the number of data rows, not counting the header.
+
+### get_typed_column
+`Variant` **get_typed_column**(column: `int`, schema: `DataSchema`) const
+
+Returns the cells of `column` converted to the type of its field in `schema`: a [PackedInt64Array](https://docs.godotengine.org/en/stable/classes/class_packedint64array.html) for `int`, [PackedFloat64Array](https://docs.godotengine.org/en/stable/classes/class_packedfloat64array.html) for `float`, [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html) for strings, [PackedVector2Array](https://docs.godotengine.org/en/stable/classes/class_packedvector2array.html), [PackedVector3Array](https://docs.godotengine.org/en/stable/classes/class_packedvector3array.html), [PackedVector4Array](https://docs.godotengine.org/en/stable/classes/class_packedvector4array.html) or [PackedColorArray](https://docs.godotengine.org/en/stable/classes/class_packedcolorarray.html) for those types, an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) for other types. Empty and unconvertible cells give the field's [`DataField.default_value`](Class-DataField#default_value) (0 in packed number arrays).
+
+### get_typed_row
+`Dictionary` **get_typed_row**(row: `int`, schema: `DataSchema`) const
+
+Returns the row at index `row` as a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) of typed values, keyed by the column names of `header` (by field name, or column index, if there is no header). Each cell is converted to the type of its field in `schema` (by header name, or by position without a header); empty and unconvertible cells give the field's [`DataField.default_value`](Class-DataField#default_value), cells without a field stay strings.
+
+### insert_row
+`void` **insert_row**(row: `int`, values: `PackedStringArray`)
+
+Inserts `values` as a new row at index `row`; the following rows move down. Drops the kept parsed text.
 
 ### parse_string
-
 `Array` **parse_string**(text: `String`, options: `SerializerOptions` = `null`) static
 
-Parses the CSV `text` and returns its rows, like [parse](#parse). Returns an empty `Array` and prints the error if the text can't be read.
+Parses the CSV `text` and returns its rows, like [`TextDataFormat.parse()`](Class-TextDataFormat#parse). Returns an empty [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) and prints the error if the text can't be read.
 
-**GDScript**
-```gdscript
-var options := SerializerOptions.new()
-options.csv_headers = false
-options.csv_delimiter = ";"
-var rows := CSV.parse_string("007;x\n1;2\n", options)
-print(rows[0][0]) # Prints 007 (a String)
-```
+### remove_row
+`void` **remove_row**(row: `int`)
 
-**C#**
-```csharp
-var rows = Csv.ParseString("007;x\n1;2\n", new SerializerOptions { CsvHeaders = false, CsvDelimiter = ";" });
-GD.Print(((string[])rows[0])[0]); // Prints 007
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<SerializerOptions> options;
-options.instantiate();
-options->set_csv_headers(false);
-options->set_csv_delimiter(";");
-Array rows = CSV::parse_string("007;x\n1;2\n", options);
-PackedStringArray first = rows[0];
-```
+Removes the row at index `row`. Drops the kept parsed text.
 
 ### serialize
-
 `String` **serialize**(resource: `Resource`, options: `SerializerOptions` = `null`) static
 
-Returns a list `resource` as CSV text: the resource needs exactly one typed array of resources with simple properties, and every element becomes one row. Use `ResourceTextSerializer.can_serialize()` to check a resource first. Returns an empty `String` and prints an error if the resource can't be written. The same as `ResourceTextSerializer.serialize(resource, ResourceTextSerializer.FORMAT_CSV, options)`.
+Returns a list `resource` as CSV text: the resource needs exactly one typed array of resources with simple properties, and every element becomes one row. Use [`ResourceTextSerializer.can_serialize()`](Class-ResourceTextSerializer#can_serialize) to check a resource first. Returns an empty [String](https://docs.godotengine.org/en/stable/classes/class_string.html) and prints an error if the resource can't be written. The same as `ResourceTextSerializer.serialize(resource, ResourceTextSerializer.FORMAT_CSV, options)`.
+
+### set_cell
+`void` **set_cell**(row: `int`, column: `int`, value: `String`)
+
+Sets the cell at `row` and `column` to `value`. A row that is shorter is padded with empty cells. Drops the kept parsed text.
+
+### set_cells
+`void` **set_cells**(row: `int`, column: `int`, cells: `Array`)
+
+Writes a block of cells (an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html), one per row) with its first cell at `row` and `column`. Rows past the last row are appended, short rows are extended. `row` may be `get_row_count()` to append the block. Emits `Resource.changed` once for the whole block.
+
+Paste tab-separated text copied from a spreadsheet:
 
 **GDScript**
 ```gdscript
-if ResourceTextSerializer.can_serialize(table, ResourceTextSerializer.FORMAT_CSV):
-	var text := CSV.serialize(table)
+var options = SerializerOptions.new()
+options.csv_delimiter = "\t"
+options.csv_headers = false
+csv.set_cells(0, 1, CSV.parse_string(DisplayServer.clipboard_get(), options))
 ```
 
 **C#**
 ```csharp
-if (ResourceTextSerializer.CanSerialize(table, ResourceTextSerializer.Format.Csv))
-{
-    string text = Csv.Serialize(table);
-}
+var options = new SerializerOptions { CsvDelimiter = "\t", CsvHeaders = false };
+csv.SetCells(0, 1, Csv.ParseString(DisplayServer.ClipboardGet(), options));
 ```
 
-**C++ (GDExtension)**
-```cpp
-String text = CSV::serialize(table);
-```
+### set_row
+`void` **set_row**(row: `int`, values: `PackedStringArray`)
+
+Replaces the row at index `row` with `values`. Drops the kept parsed text.
 
 ### stringify
-
 `String` **stringify**(data: `Array`, options: `SerializerOptions` = `null`) static
 
-Writes the rows in `data` as CSV text. Rows are either all `Dictionary`s or all arrays (`Array` or `PackedStringArray`). For dictionaries, the columns are the keys in order of first appearance (sorted with `SerializerOptions.sort_keys`), a header row is written unless `SerializerOptions.csv_headers` is off, and a missing key is an empty cell. Values are converted with `str()`, `null` is an empty cell. Returns an empty `String` and prints an error if a row has another type.
+Writes the rows in `data` as CSV text. Rows are either all [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html)s or all arrays ([Array](https://docs.godotengine.org/en/stable/classes/class_array.html) or [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html)). For dictionaries, the columns are the keys in order of first appearance (sorted with [`SerializerOptions.sort_keys`](Class-SerializerOptions#sort_keys)), a header row is written unless [`SerializerOptions.csv_headers`](Class-SerializerOptions#csv_headers) is off, and a missing key is an empty cell. Values are converted with `str()`, `null` is an empty cell. Returns an empty [String](https://docs.godotengine.org/en/stable/classes/class_string.html) and prints an error if a row has another type.
+
+### validate_translation
+`DataValidation` **validate_translation**(options: `DataValidationOptions` = `null`) const
+
+Validates the CSV as a translation table, with the rules of the CSV translation importer: column 0 holds the keys, columns named `?context` and `?plural` hold the message context and plural form, columns starting with `_` are ignored, all other columns are locales. Rows whose key is `?pluralrule` and rows without a key (further plural forms) are not checked. The importer uses the same header checks.
+
+The result contains:
+
+- `DataValidation.ISSUE_KIND_INVALID_LOCALE` for a header cell that is no locale (the importer ignores the column), for a locale whose language code is unknown (the importer imports it anyway), and once without a position when no column starts with a known language code (the file is no translation table; rows are not checked then).
+- `DataValidation.ISSUE_KIND_DUPLICATE_KEY` for a second `?context` or `?plural` column, and for a key used twice in the same context (the later row replaces the earlier one on import).
+- `DataValidation.ISSUE_KIND_EMPTY_REQUIRED` for each missing translation: an empty locale cell in a row with a key. The field of the issue is the name of the locale column.
+- `DataValidation.ISSUE_KIND_MISSING_FIELD` if the CSV has no `header`.
+
+Rows and columns are 0-based (`row` counts data rows, without the header); header issues have no row. With [`DataValidationOptions.keep_positions`](Class-DataValidationOptions#keep_positions) and text kept by [`TextDataFormat.parse()`](Class-TextDataFormat#parse), issues also get their line.
 
 **GDScript**
 ```gdscript
-var text := CSV.stringify([{ "name": "Ann", "note": "a, \"b\"" }, { "name": "Bob", "level": 3 }])
-# name,note,level
-# Ann,"a, ""b""",
-# Bob,,3
+var csv = CSV.new()
+csv.parse(FileAccess.get_file_as_string("res://translations/ui.csv"))
+var result = csv.validate_translation()
+for i in result.get_issue_count():
+    print(result.get_issue_message(i))
 ```
 
 **C#**
 ```csharp
-var tabs = new SerializerOptions { CsvHeaders = false, CsvDelimiter = "\t" };
-string text = Csv.Stringify(new Godot.Collections.Array { new string[] { "a", "b c" }, new string[] { "1", "2" } }, tabs);
-```
-
-**C++ (GDExtension)**
-```cpp
-Array rows;
-rows.push_back(PackedStringArray({ "a", "b c" }));
-rows.push_back(PackedStringArray({ "1", "2" }));
-String text = CSV::stringify(rows);
+var csv = new Csv();
+csv.Parse(FileAccess.GetFileAsString("res://translations/ui.csv"));
+DataValidation result = csv.ValidateTranslation();
+for (int i = 0; i < result.GetIssueCount(); i++)
+{
+    GD.Print(result.GetIssueMessage(i));
+}
 ```

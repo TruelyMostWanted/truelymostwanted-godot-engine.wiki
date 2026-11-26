@@ -9,26 +9,25 @@ Settings server for the audio output and input device.
 
 1\. [Description](#description)<br>
 2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [input_device_changed(device: `String`)](#input_device_changeddevice-string)<br>
-&emsp;5.2\. [output_device_changed(device: `String`)](#output_device_changeddevice-string)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [get_input_device](#get_input_device)<br>
-&emsp;6.2\. [get_output_device](#get_output_device)<br>
-&emsp;6.3\. [is_device_selection_supported](#is_device_selection_supported)<br>
-&emsp;6.4\. [set_input_device](#set_input_device)<br>
-&emsp;6.5\. [set_output_device](#set_output_device)
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+&emsp;4.1\. [input_device_changed(device: `String`)](#input_device_changeddevice-string)<br>
+&emsp;4.2\. [output_device_changed(device: `String`)](#output_device_changeddevice-string)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [get_input_device](#get_input_device)<br>
+&emsp;5.2\. [get_output_device](#get_output_device)<br>
+&emsp;5.3\. [is_device_selection_supported](#is_device_selection_supported)<br>
+&emsp;5.4\. [set_input_device](#set_input_device)<br>
+&emsp;5.5\. [set_output_device](#set_output_device)
 <!-- /toc -->
 
 ## Description
 
-[AudioDeviceSettingsServer](Class-AudioDeviceSettingsServer) is the settings domain `"audio_device"`: it stores the output and the input device of [AudioServer](https://docs.godotengine.org/en/stable/classes/class_audioserver.html) (`AudioServer.output_device`, `AudioServer.input_device`) for the player, loads them when the game starts and applies them in `SettingsServer.APPLY_PHASE_SERVERS`, before the first sound plays. The settings resource is an [AudioDeviceSettings](Class-AudioDeviceSettings). The file is `user://settings/audio_device.ini` by default; as a single record it is never stored as CSV. The bus volumes are a separate domain, see [AudioBusSettingsServer](Class-AudioBusSettingsServer).
+`AudioDeviceSettingsServer` is the settings domain `"audio_device"`: it stores the output and the input device of [AudioServer](https://docs.godotengine.org/en/stable/classes/class_audioserver.html) (`AudioServer.output_device`, `AudioServer.input_device`) for the player, loads them when the game starts and applies them in `SettingsServer.APPLY_PHASE_SERVERS`, before the first sound plays. The settings resource is an [AudioDeviceSettings](Class-AudioDeviceSettings). The file is `user://settings/audio_device.ini` by default; as a single record it is never stored as CSV. The bus volumes are a separate domain, see [AudioBusSettingsServer](Class-AudioBusSettingsServer).
 
 Device names are the names of the active audio driver (see `AudioServer.get_output_device_list()`), so they only mean something on the same machine and with the same driver. A device that the driver does not list (unplugged, another machine or driver) is replaced by `"Default"` when the value is set or loaded, with a verbose message only and no error. The file keeps the old name until it is saved again, so a headset that is plugged in again is used at the next start.
 
-Device selection is supported by the WASAPI driver (Windows), PulseAudio and ALSA (Linux and *BSD) and CoreAudio on macOS. The XAudio2 driver, Android, iOS and the Web only have `"Default"`; use `SettingsServer.is_value_supported()` or `is_device_selection_supported()` to hide the option there. The input device also needs `ProjectSettings.audio/driver/enable_input`.
+Device selection is supported by the WASAPI driver (Windows), PulseAudio and ALSA (Linux and *BSD) and CoreAudio on macOS. The XAudio2 driver, Android, iOS and the Web only have `"Default"`; use [`SettingsServer.is_value_supported()`](Class-SettingsServer#is_value_supported) or `is_device_selection_supported()` to hide the option there. The input device also needs `ProjectSettings.audio/driver/enable_input`.
 
 **GDScript**
 ```gdscript
@@ -87,10 +86,6 @@ UtilityFunctions::print(audio->get_output_device()); // "Default" if the device 
 - [Guide: Audio-Device-Settings](Audio-Device-Settings)
 - [Guide: Settings-Servers](Settings-Servers)
 
-## Properties
-
-None.
-
 ## Methods
 
 | Return | Signature |
@@ -105,13 +100,13 @@ None.
 
 ### input_device_changed(device: `String`)
 
-Emitted once when a changed `AudioDeviceSettings.input_device` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+Emitted once when a changed [`AudioDeviceSettings.input_device`](Class-AudioDeviceSettings#input_device) reached the engine: by [`SettingsServer.apply()`](Class-SettingsServer#apply) (also at startup after the settings file is loaded, and after [`SettingsServer.reset_to_defaults()`](Class-SettingsServer#reset_to_defaults) in `SettingsServer.APPLY_MODE_IMMEDIATE`), [`SettingsServer.apply_with_confirmation()`](Class-SettingsServer#apply_with_confirmation), [`SettingsServer.cancel_confirmation()`](Class-SettingsServer#cancel_confirmation) (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; [`SettingsServer.value_changed`](Class-SettingsServer#value_changed) reports those.
 
 Use it to restart voice chat or recording with the new device.
 
 ### output_device_changed(device: `String`)
 
-Emitted once when a changed `AudioDeviceSettings.output_device` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+Emitted once when a changed [`AudioDeviceSettings.output_device`](Class-AudioDeviceSettings#output_device) reached the engine: by [`SettingsServer.apply()`](Class-SettingsServer#apply) (also at startup after the settings file is loaded, and after [`SettingsServer.reset_to_defaults()`](Class-SettingsServer#reset_to_defaults) in `SettingsServer.APPLY_MODE_IMMEDIATE`), [`SettingsServer.apply_with_confirmation()`](Class-SettingsServer#apply_with_confirmation), [`SettingsServer.cancel_confirmation()`](Class-SettingsServer#cancel_confirmation) (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; [`SettingsServer.value_changed`](Class-SettingsServer#value_changed) reports those.
 
 Use it to show the device in use, for example after the player picked another one in the options menu.
 

@@ -10,30 +10,29 @@ Settings resource of [RenderQualitySettingsServer](Class-RenderQualitySettingsSe
 1\. [Description](#description)<br>
 2\. [Tutorials](#tutorials)<br>
 3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [fsr_sharpness](#fsr_sharpness)<br>
-&emsp;5.2\. [mesh_lod_threshold](#mesh_lod_threshold)<br>
-&emsp;5.3\. [msaa_2d](#msaa_2d)<br>
-&emsp;5.4\. [msaa_3d](#msaa_3d)<br>
-&emsp;5.5\. [occlusion_culling_build_quality](#occlusion_culling_build_quality)<br>
-&emsp;5.6\. [occlusion_rays_per_thread](#occlusion_rays_per_thread)<br>
-&emsp;5.7\. [scaling_3d_mode](#scaling_3d_mode)<br>
-&emsp;5.8\. [scaling_3d_scale](#scaling_3d_scale)<br>
-&emsp;5.9\. [screen_space_aa](#screen_space_aa)<br>
-&emsp;5.10\. [use_debanding](#use_debanding)<br>
-&emsp;5.11\. [use_occlusion_culling](#use_occlusion_culling)<br>
-&emsp;5.12\. [use_taa](#use_taa)<br>
-&emsp;5.13\. [vrs_mode](#vrs_mode)
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [fsr_sharpness](#fsr_sharpness)<br>
+&emsp;4.2\. [mesh_lod_threshold](#mesh_lod_threshold)<br>
+&emsp;4.3\. [msaa_2d](#msaa_2d)<br>
+&emsp;4.4\. [msaa_3d](#msaa_3d)<br>
+&emsp;4.5\. [occlusion_culling_build_quality](#occlusion_culling_build_quality)<br>
+&emsp;4.6\. [occlusion_rays_per_thread](#occlusion_rays_per_thread)<br>
+&emsp;4.7\. [scaling_3d_mode](#scaling_3d_mode)<br>
+&emsp;4.8\. [scaling_3d_scale](#scaling_3d_scale)<br>
+&emsp;4.9\. [screen_space_aa](#screen_space_aa)<br>
+&emsp;4.10\. [use_debanding](#use_debanding)<br>
+&emsp;4.11\. [use_occlusion_culling](#use_occlusion_culling)<br>
+&emsp;4.12\. [use_taa](#use_taa)<br>
+&emsp;4.13\. [vrs_mode](#vrs_mode)
 <!-- /toc -->
 
 ## Description
 
-The data of the settings domain `"render_quality"`. [RenderQualitySettingsServer](Class-RenderQualitySettingsServer) keeps three copies of it (defaults, applied and pending values, see `SettingsServer.get_settings()`) and stores it in `user://settings/render_quality.ini`. Change the values through the methods of [RenderQualitySettingsServer](Class-RenderQualitySettingsServer) or `SettingsServer.set_value()`, not on the resource, so that they are validated and applied.
+The data of the settings domain `"render_quality"`. [RenderQualitySettingsServer](Class-RenderQualitySettingsServer) keeps three copies of it (defaults, applied and pending values, see [`SettingsServer.get_settings()`](Class-SettingsServer#get_settings)) and stores it in `user://settings/render_quality.ini`. Change the values through the methods of [RenderQualitySettingsServer](Class-RenderQualitySettingsServer) or [`SettingsServer.set_value()`](Class-SettingsServer#set_value), not on the resource, so that they are validated and applied.
 
 The setters store values as they are; [RenderQualitySettingsServer](Class-RenderQualitySettingsServer) clamps values out of range and replaces invalid enum values with the default, with a warning, when they are set or loaded. Values the current renderer ignores are stored too, so that the same file works with every renderer.
 
-It can also be used as the project defaults of the domain: save a [RenderQualitySettings](Class-RenderQualitySettings) as a `.tres` file and name it in the project setting `settings/defaults/render_quality`.
+It can also be used as the project defaults of the domain: save a `RenderQualitySettings` as a `.tres` file and name it in the project setting `settings/defaults/render_quality`.
 
 **GDScript**
 ```gdscript
@@ -67,21 +66,17 @@ UtilityFunctions::print("Render scale: ", applied->get_scaling_3d_scale(), ", MS
 |---|---|---|
 | `float` | [fsr_sharpness](#fsr_sharpness) | `0.2` |
 | `float` | [mesh_lod_threshold](#mesh_lod_threshold) | `1.0` |
-| `int` (`Viewport.MSAA`) | [msaa_2d](#msaa_2d) | `0` |
-| `int` (`Viewport.MSAA`) | [msaa_3d](#msaa_3d) | `0` |
-| `int` (`RenderingServer.ViewportOcclusionCullingBuildQuality`) | [occlusion_culling_build_quality](#occlusion_culling_build_quality) | `2` |
+| `Viewport.MSAA` | [msaa_2d](#msaa_2d) | `0` |
+| `Viewport.MSAA` | [msaa_3d](#msaa_3d) | `0` |
+| `RenderingServer.ViewportOcclusionCullingBuildQuality` | [occlusion_culling_build_quality](#occlusion_culling_build_quality) | `2` |
 | `int` | [occlusion_rays_per_thread](#occlusion_rays_per_thread) | `512` |
-| `int` (`Viewport.Scaling3DMode`) | [scaling_3d_mode](#scaling_3d_mode) | `0` |
+| `Viewport.Scaling3DMode` | [scaling_3d_mode](#scaling_3d_mode) | `0` |
 | `float` | [scaling_3d_scale](#scaling_3d_scale) | `1.0` |
-| `int` (`Viewport.ScreenSpaceAA`) | [screen_space_aa](#screen_space_aa) | `0` |
+| `Viewport.ScreenSpaceAA` | [screen_space_aa](#screen_space_aa) | `0` |
 | `bool` | [use_debanding](#use_debanding) | `false` |
 | `bool` | [use_occlusion_culling](#use_occlusion_culling) | `false` |
 | `bool` | [use_taa](#use_taa) | `false` |
-| `int` (`Viewport.VRSMode`) | [vrs_mode](#vrs_mode) | `0` |
-
-## Methods
-
-None besides the property accessors.
+| `Viewport.VRSMode` | [vrs_mode](#vrs_mode) | `0` |
 
 ## Property Descriptions
 
@@ -100,21 +95,21 @@ The sharpening of FSR 1.0 and FSR 2.2, pushed to `Viewport.fsr_sharpness`. `0.0`
 The automatic mesh LOD threshold in pixels, pushed to `Viewport.mesh_lod_threshold`. Higher values use simpler meshes sooner (faster, more visible pop-in). Valid range: `0.0` to `1024.0`. Works in every renderer.
 
 ### msaa_2d
-`int` **msaa_2d** = `0`
+`Viewport.MSAA` **msaa_2d** = `0`
 - `void set_msaa_2d(value: Viewport.MSAA)`
 - `Viewport.MSAA get_msaa_2d()`
 
 The multisample anti-aliasing of 2D (canvas items), pushed to `Viewport.msaa_2d`. Works in every renderer, including the Compatibility renderer and the Web export.
 
 ### msaa_3d
-`int` **msaa_3d** = `0`
+`Viewport.MSAA` **msaa_3d** = `0`
 - `void set_msaa_3d(value: Viewport.MSAA)`
 - `Viewport.MSAA get_msaa_3d()`
 
 The multisample anti-aliasing of 3D, pushed to `Viewport.msaa_3d`. Works in every renderer, including the Compatibility renderer and the Web export (WebGL 2). MetalFX Temporal scaling turns it off internally.
 
 ### occlusion_culling_build_quality
-`int` **occlusion_culling_build_quality** = `2`
+`RenderingServer.ViewportOcclusionCullingBuildQuality` **occlusion_culling_build_quality** = `2`
 - `void set_occlusion_culling_build_quality(value: RenderingServer.ViewportOcclusionCullingBuildQuality)`
 - `RenderingServer.ViewportOcclusionCullingBuildQuality get_occlusion_culling_build_quality()`
 
@@ -128,11 +123,11 @@ The quality of the occlusion culling BVH, pushed to `RenderingServer.viewport_se
 The number of occlusion rays per thread, pushed to `RenderingServer.viewport_set_occlusion_rays_per_thread()` (global, for all viewports). Fewer rays are faster on the CPU, but may cull objects that should be visible. Valid range: `1` to `2048`. Not supported without the `raycast` module.
 
 ### scaling_3d_mode
-`int` **scaling_3d_mode** = `0`
+`Viewport.Scaling3DMode` **scaling_3d_mode** = `0`
 - `void set_scaling_3d_mode(value: Viewport.Scaling3DMode)`
 - `Viewport.Scaling3DMode get_scaling_3d_mode()`
 
-The 3D scaling mode, pushed to `Viewport.scaling_3d_mode`. Bilinear and Nearest work in every renderer; FSR 1.0 and FSR 2.2 need the Forward+ renderer; MetalFX needs Metal (macOS, iOS), MetalFX Temporal also the Forward+ renderer. A mode the current renderer can't use is stored, but bilinear scaling is used (see `RenderQualitySettingsServer.is_scaling_3d_mode_supported()`).
+The 3D scaling mode, pushed to `Viewport.scaling_3d_mode`. Bilinear and Nearest work in every renderer; FSR 1.0 and FSR 2.2 need the Forward+ renderer; MetalFX needs Metal (macOS, iOS), MetalFX Temporal also the Forward+ renderer. A mode the current renderer can't use is stored, but bilinear scaling is used (see [`RenderQualitySettingsServer.is_scaling_3d_mode_supported()`](Class-RenderQualitySettingsServer#is_scaling_3d_mode_supported)).
 
 ### scaling_3d_scale
 `float` **scaling_3d_scale** = `1.0`
@@ -142,7 +137,7 @@ The 3D scaling mode, pushed to `Viewport.scaling_3d_mode`. Bilinear and Nearest 
 The 3D render scale, pushed to `Viewport.scaling_3d_scale`. Below `1.0` renders 3D at a lower resolution (faster), above `1.0` supersamples. Valid range: `0.1` to `2.0`. Works in every renderer.
 
 ### screen_space_aa
-`int` **screen_space_aa** = `0`
+`Viewport.ScreenSpaceAA` **screen_space_aa** = `0`
 - `void set_screen_space_aa(value: Viewport.ScreenSpaceAA)`
 - `Viewport.ScreenSpaceAA get_screen_space_aa()`
 
@@ -170,7 +165,7 @@ If `true`, occlusion culling is used, pushed to `Viewport.use_occlusion_culling`
 If `true`, temporal anti-aliasing is used, pushed to `Viewport.use_taa`. Forward+ only: not supported in the Mobile and Compatibility renderers.
 
 ### vrs_mode
-`int` **vrs_mode** = `0`
+`Viewport.VRSMode` **vrs_mode** = `0`
 - `void set_vrs_mode(value: Viewport.VRSMode)`
 - `Viewport.VRSMode get_vrs_mode()`
 

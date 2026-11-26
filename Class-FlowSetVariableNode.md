@@ -15,7 +15,7 @@ Writes a value into a variable.
 
 The set variable node has the flow input `in`, the data input `value` (any type) and the flow output `out`. When the execution reaches it, the value of `value` is stored in the variable [`FlowVariableNode.variable_name`](Class-FlowVariableNode#variable_name) of the blackboard and the execution continues at `out`.
 
-Its runtime behavior comes with the playback, which is a later feature; until then the node only has its properties and ports.
+At runtime the node reads `value` when it is entered, writes it to the variable [`FlowVariableNode.variable_name`](Class-FlowVariableNode#variable_name) of the blackboard of the [FlowGraphPlayback](Class-FlowGraphPlayback) (which emits [`FlowGraphPlayback.variable_changed`](Class-FlowGraphPlayback#variable_changed)) and continues at `out`.
 
 **GDScript**
 ```gdscript

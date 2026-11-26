@@ -10,16 +10,15 @@ Settings resource of [GraphicsPresetSettingsServer](Class-GraphicsPresetSettings
 1\. [Description](#description)<br>
 2\. [Tutorials](#tutorials)<br>
 3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [preset](#preset)
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [preset](#preset)
 <!-- /toc -->
 
 ## Description
 
-The data of the settings domain `"graphics_preset"`. [GraphicsPresetSettingsServer](Class-GraphicsPresetSettingsServer) keeps three copies of it (defaults, applied and pending values, see `SettingsServer.get_settings()`) and stores it in `user://settings/graphics_preset.ini`. The values of the preset itself are stored by the graphics domains ([RenderQualitySettingsServer](Class-RenderQualitySettingsServer), [TextureSettingsServer](Class-TextureSettingsServer), [ShadowSettingsServer](Class-ShadowSettingsServer), [RenderEffectSettingsServer](Class-RenderEffectSettingsServer)), so a `"Custom"` state keeps its values without duplicates.
+The data of the settings domain `"graphics_preset"`. [GraphicsPresetSettingsServer](Class-GraphicsPresetSettingsServer) keeps three copies of it (defaults, applied and pending values, see [`SettingsServer.get_settings()`](Class-SettingsServer#get_settings)) and stores it in `user://settings/graphics_preset.ini`. The values of the preset itself are stored by the video domains ([RenderQualitySettingsServer](Class-RenderQualitySettingsServer), [TextureSettingsServer](Class-TextureSettingsServer), [ShadowSettingsServer](Class-ShadowSettingsServer), [RenderEffectSettingsServer](Class-RenderEffectSettingsServer)), so a `"Custom"` state keeps its values without duplicates.
 
-Change the preset with `GraphicsPresetSettingsServer.apply_preset()`, not on the resource.
+Change the preset with [`GraphicsPresetSettingsServer.apply_preset()`](Class-GraphicsPresetSettingsServer#apply_preset), not on the resource.
 
 **C++ (GDExtension)**
 ```cpp
@@ -41,10 +40,6 @@ String chosen = stored->get_preset(); // "" until the player picks a preset or c
 |---|---|---|
 | `String` | [preset](#preset) | `""` |
 
-## Methods
-
-None.
-
 ## Property Descriptions
 
 ### preset
@@ -52,4 +47,4 @@ None.
 - `void set_preset(value: String)`
 - `String get_preset()`
 
-The name of the preset the player picked, `"Custom"` after a change of a single value, or empty if no preset was picked yet (then `GraphicsPresetSettingsServer.get_current_preset()` detects it from the values).
+The name of the preset the player picked, `"Custom"` after a change of a single value, or empty if no preset was picked yet (then [`GraphicsPresetSettingsServer.get_current_preset()`](Class-GraphicsPresetSettingsServer#get_current_preset) detects it from the values).

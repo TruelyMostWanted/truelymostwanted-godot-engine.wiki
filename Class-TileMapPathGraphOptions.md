@@ -1,6 +1,6 @@
 # TileMapPathGraphOptions
 
-**Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
+**Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Settings of a [TileMapPathGraph](Class-TileMapPathGraph): neighbors, corner cutting, costs and blocked cells.
 
@@ -11,7 +11,7 @@ Settings of a [TileMapPathGraph](Class-TileMapPathGraph): neighbors, corner cutt
 2\. [Tutorials](#tutorials)<br>
 3\. [Properties](#properties)<br>
 4\. [Enumerations](#enumerations)<br>
-&emsp;4.1\. [NeighborMode](#neighbormode)<br>
+&emsp;4.1\. [enum NeighborMode](#enum-neighbormode)<br>
 5\. [Property Descriptions](#property-descriptions)<br>
 &emsp;5.1\. [blocked_data_layer](#blocked_data_layer)<br>
 &emsp;5.2\. [cost_data_layer](#cost_data_layer)<br>
@@ -23,28 +23,26 @@ Settings of a [TileMapPathGraph](Class-TileMapPathGraph): neighbors, corner cutt
 
 ## Description
 
-Describes how a `TileMapPathGraph` turns the cells of a `TileMapLayer` into a pathfinding graph. As a Resource it can be saved as `.tres` and edited in the Inspector.
+Describes how a [TileMapPathGraph](Class-TileMapPathGraph) turns the cells of a [TileMapLayer](Class-TileMapLayer) into a pathfinding graph. As a [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) it can be saved and edited in the inspector.
 
-Costs and blocked cells come from custom data layers of the `TileSet`, given by name. Add a custom data layer of type `bool` (for example `"blocked"`) and one of type `float` (for example `"cost"`) to the TileSet, then paint the values per tile in the TileSet editor. Changes take effect at the next `TileMapPathGraph.update_all()`.
+Costs and blocked cells come from custom data layers of the [TileSet](Class-TileSet), given by name. Paint them in the TileSet editor: add a custom data layer of type `bool` (for example `"blocked"`) and one of type `float` (for example `"cost"`), then set the values per tile.
 
 **GDScript**
 ```gdscript
-var options := TileMapPathGraphOptions.new()
+var options = TileMapPathGraphOptions.new()
 options.neighbor_mode = TileMapPathGraphOptions.NEIGHBOR_MODE_SIDES_AND_CORNERS
 options.blocked_data_layer = "blocked"
 options.cost_data_layer = "cost"
-var graph := TileMapPathGraph.create($Ground, options)
+var graph = TileMapPathGraph.create($Ground, options)
 ```
 
 **C#**
 ```csharp
-var options = new TileMapPathGraphOptions
-{
-    NeighborMode = TileMapPathGraphOptions.NeighborModeEnum.SidesAndCorners,
-    BlockedDataLayer = "blocked",
-    CostDataLayer = "cost",
-};
-TileMapPathGraph graph = TileMapPathGraph.Create(GetNode<TileMapLayer>("Ground"), options);
+var options = new TileMapPathGraphOptions();
+options.NeighborMode = TileMapPathGraphOptions.NeighborModeEnum.SidesAndCorners;
+options.BlockedDataLayer = "blocked";
+options.CostDataLayer = "cost";
+var graph = TileMapPathGraph.Create(GetNode<TileMapLayer>("Ground"), options);
 ```
 
 **C++ (GDExtension)**
@@ -57,6 +55,8 @@ options->set_cost_data_layer("cost");
 Ref<TileMapPathGraph> graph = TileMapPathGraph::create(ground, options);
 ```
 
+Changes take effect at the next [`TileMapPathGraph.update_all()`](Class-TileMapPathGraph#update_all).
+
 ## Tutorials
 
 - [Guide: Tile Map Pathfinding](Tile-Map-Pathfinding)
@@ -68,52 +68,62 @@ Ref<TileMapPathGraph> graph = TileMapPathGraph::create(ground, options);
 | `String` | [blocked_data_layer](#blocked_data_layer) | `""` |
 | `String` | [cost_data_layer](#cost_data_layer) | `""` |
 | `float` | [default_cost](#default_cost) | `1.0` |
-| `AStarGrid2D.DiagonalMode` | [diagonal_mode](#diagonal_mode) | `3` (`DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES`) |
+| `AStarGrid2D.DiagonalMode` | [diagonal_mode](#diagonal_mode) | `3` |
 | `bool` | [empty_cells_blocked](#empty_cells_blocked) | `true` |
-| `NeighborMode` | [neighbor_mode](#neighbor_mode) | `0` (`NEIGHBOR_MODE_SIDES`) |
+| `NeighborMode` | [neighbor_mode](#neighbor_mode) | `0` |
 
 ## Enumerations
 
-### NeighborMode
-
-C#: `TileMapPathGraphOptions.NeighborModeEnum` (`Sides`, `SidesAndCorners`).
+### enum NeighborMode
 
 | Constant | Value | Description |
 |---|---|---|
-| `NEIGHBOR_MODE_SIDES` | `0` | Steps only across the sides of a cell: 4 neighbors on square and isometric maps, 6 on half-offset and hexagon maps. |
-| `NEIGHBOR_MODE_SIDES_AND_CORNERS` | `1` | Steps across sides and corners: 8 neighbors on square and isometric maps, controlled by `diagonal_mode`. Half-offset and hexagon maps have no corner neighbors and keep 6. |
-| `NEIGHBOR_MODE_MAX` | `2` | Size of the enum. |
+| `NEIGHBOR_MODE_SIDES` | 0 | Steps only across the sides of a cell: 4 neighbors on square and isometric maps, 6 on half-offset and hexagon maps. |
+| `NEIGHBOR_MODE_SIDES_AND_CORNERS` | 1 | Steps across sides and corners: 8 neighbors on square and isometric maps, controlled by `diagonal_mode`. Half-offset and hexagon maps have no corner neighbors and keep 6. |
+| `NEIGHBOR_MODE_MAX` | 2 | Represents the size of the `NeighborMode` enum. |
 
 ## Property Descriptions
 
 ### blocked_data_layer
 `String` **blocked_data_layer** = `""`
+- `void set_blocked_data_layer(value: String)`
+- `String get_blocked_data_layer()`
 
-Name of the TileSet custom data layer that marks blocked tiles. Its value is read as `bool`: `true` blocks the cell. Empty means no tile is blocked by data. An unknown name prints a warning at `update_all()`.
+Name of the [TileSet](Class-TileSet) custom data layer that marks blocked tiles. Its value is read as `bool`: `true` blocks the cell. Empty means no tile is blocked by data. An unknown name prints a warning at [`TileMapPathGraph.update_all()`](Class-TileMapPathGraph#update_all).
 
 ### cost_data_layer
 `String` **cost_data_layer** = `""`
+- `void set_cost_data_layer(value: String)`
+- `String get_cost_data_layer()`
 
-Name of the TileSet custom data layer with the cost of entering a cell, read as `float`. A value of `0` or less means "not set" (unpainted custom data is `0`) and uses `default_cost`. Empty means every cell costs `default_cost`. An unknown name prints a warning at `update_all()`.
+Name of the [TileSet](Class-TileSet) custom data layer with the cost of entering a cell, read as `float`. A value of `0` or less means "not set" (unpainted custom data is `0`) and uses `default_cost`. Empty means every cell costs `default_cost`. An unknown name prints a warning at [`TileMapPathGraph.update_all()`](Class-TileMapPathGraph#update_all).
 
 ### default_cost
 `float` **default_cost** = `1.0`
+- `void set_default_cost(value: float)`
+- `float get_default_cost()`
 
 Cost of entering a cell without a cost value, including walkable empty cells. Can't be negative.
 
 ### diagonal_mode
 `AStarGrid2D.DiagonalMode` **diagonal_mode** = `3`
+- `void set_diagonal_mode(value: AStarGrid2D.DiagonalMode)`
+- `AStarGrid2D.DiagonalMode get_diagonal_mode()`
 
-When corner steps are allowed, with `neighbor_mode` set to `NEIGHBOR_MODE_SIDES_AND_CORNERS`. The default `DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES` never cuts the corner of a blocked cell.
+When corner steps are allowed, with `neighbor_mode` set to `NEIGHBOR_MODE_SIDES_AND_CORNERS`. The default `AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES` never cuts the corner of a blocked cell.
 
 **Note:** Applies to the grid backend (square and diamond isometric maps). On the graph backend only stacked and stairs isometric layouts have corners; they are always connected.
 
 ### empty_cells_blocked
 `bool` **empty_cells_blocked** = `true`
+- `void set_empty_cells_blocked(value: bool)`
+- `bool is_empty_cells_blocked()`
 
 If `true`, cells without a tile inside the used rect of the layer are blocked. If `false`, they are walkable at `default_cost`.
 
 ### neighbor_mode
 `NeighborMode` **neighbor_mode** = `0`
+- `void set_neighbor_mode(value: NeighborMode)`
+- `NeighborMode get_neighbor_mode()`
 
-Which neighbors a cell is connected to. See [NeighborMode](#neighbormode).
+Which neighbors a cell is connected to. See `NeighborMode`.

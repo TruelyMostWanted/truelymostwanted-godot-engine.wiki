@@ -26,7 +26,8 @@ The file form of [InputActions](Class-InputActions) in the settings file of [Inp
 ## Property Descriptions
 
 ### actions
-
-`InputMapSettingsAction[]` actions
+`InputMapSettingsAction[]` **actions** = `[]`
+- `void set_actions(value: InputMapSettingsAction[])`
+- `InputMapSettingsAction[] get_actions()`
 
 The actions, one record each.

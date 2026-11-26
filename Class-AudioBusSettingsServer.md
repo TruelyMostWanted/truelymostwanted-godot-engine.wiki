@@ -16,45 +16,45 @@ Settings server for the volume, mute and solo values that the player may change 
 &emsp;5.2\. [bus_mute_changed(bus_name: `StringName`, muted: `bool`)](#bus_mute_changedbus_name-stringname-muted-bool)<br>
 &emsp;5.3\. [bus_solo_changed(bus_name: `StringName`, solo: `bool`)](#bus_solo_changedbus_name-stringname-solo-bool)<br>
 &emsp;5.4\. [bus_volume_changed(bus_name: `StringName`, volume_db: `float`)](#bus_volume_changedbus_name-stringname-volume_db-float)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [apply_preset](#apply_preset)<br>
-&emsp;6.2\. [get_bus_names](#get_bus_names)<br>
-&emsp;6.3\. [get_bus_volume_db](#get_bus_volume_db)<br>
-&emsp;6.4\. [get_bus_volume_linear](#get_bus_volume_linear)<br>
-&emsp;6.5\. [get_current_preset](#get_current_preset)<br>
-&emsp;6.6\. [has_bus](#has_bus)<br>
-&emsp;6.7\. [is_bus_mute](#is_bus_mute)<br>
-&emsp;6.8\. [is_bus_solo](#is_bus_solo)<br>
-&emsp;6.9\. [is_custom](#is_custom)<br>
-&emsp;6.10\. [is_player_bus](#is_player_bus)<br>
-&emsp;6.11\. [matches_preset](#matches_preset)<br>
-&emsp;6.12\. [set_bus_mute](#set_bus_mute)<br>
-&emsp;6.13\. [set_bus_solo](#set_bus_solo)<br>
-&emsp;6.14\. [set_bus_volume_db](#set_bus_volume_db)<br>
-&emsp;6.15\. [set_bus_volume_linear](#set_bus_volume_linear)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [player_buses](#player_buses)<br>
-&emsp;7.2\. [store_mute](#store_mute)<br>
-&emsp;7.3\. [store_solo](#store_solo)<br>
-&emsp;7.4\. [store_volume](#store_volume)
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [player_buses](#player_buses)<br>
+&emsp;6.2\. [store_mute](#store_mute)<br>
+&emsp;6.3\. [store_solo](#store_solo)<br>
+&emsp;6.4\. [store_volume](#store_volume)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [apply_preset](#apply_preset)<br>
+&emsp;7.2\. [get_bus_names](#get_bus_names)<br>
+&emsp;7.3\. [get_bus_volume_db](#get_bus_volume_db)<br>
+&emsp;7.4\. [get_bus_volume_linear](#get_bus_volume_linear)<br>
+&emsp;7.5\. [get_current_preset](#get_current_preset)<br>
+&emsp;7.6\. [has_bus](#has_bus)<br>
+&emsp;7.7\. [is_bus_mute](#is_bus_mute)<br>
+&emsp;7.8\. [is_bus_solo](#is_bus_solo)<br>
+&emsp;7.9\. [is_custom](#is_custom)<br>
+&emsp;7.10\. [is_player_bus](#is_player_bus)<br>
+&emsp;7.11\. [matches_preset](#matches_preset)<br>
+&emsp;7.12\. [set_bus_mute](#set_bus_mute)<br>
+&emsp;7.13\. [set_bus_solo](#set_bus_solo)<br>
+&emsp;7.14\. [set_bus_volume_db](#set_bus_volume_db)<br>
+&emsp;7.15\. [set_bus_volume_linear](#set_bus_volume_linear)
 <!-- /toc -->
 
 ## Description
 
-[AudioBusSettingsServer](Class-AudioBusSettingsServer) is the settings domain `"audio_bus"`: it stores the values that the player may change on the buses of [AudioServer](https://docs.godotengine.org/en/stable/classes/class_audioserver.html), loads them when the game starts and applies them before the first sound plays (in `SettingsServer.APPLY_PHASE_SERVERS`, right after the default bus layout is loaded and before the [SceneTree](https://docs.godotengine.org/en/stable/classes/class_scenetree.html) exists, so no [AudioStreamPlayer](https://docs.godotengine.org/en/stable/classes/class_audiostreamplayer.html) can start earlier).
+`AudioBusSettingsServer` is the settings domain `"audio_bus"`: it stores the values that the player may change on the buses of [AudioServer](https://docs.godotengine.org/en/stable/classes/class_audioserver.html), loads them when the game starts and applies them before the first sound plays (in `SettingsServer.APPLY_PHASE_SERVERS`, right after the default bus layout is loaded and before the [SceneTree](https://docs.godotengine.org/en/stable/classes/class_scenetree.html) exists, so no [AudioStreamPlayer](https://docs.godotengine.org/en/stable/classes/class_audiostreamplayer.html) can start earlier).
 
 The project's [AudioBusLayout](https://docs.godotengine.org/en/stable/classes/class_audiobuslayout.html) (`ProjectSettings.audio/buses/default_bus_layout`) is the only source of the buses, their effects, their routing and their default values. The settings only change values on top of it:
 
 - **Player buses:** `player_buses` (project setting `ProjectSettings.settings/audio_bus/player_buses`) names the buses the player controls; if it is empty, all buses of the layout are player buses. Other buses (mix buses, sends) are never touched.
 - **Stored values:** `store_volume`, `store_mute` and `store_solo` (project settings `settings/audio_bus/store_*`; volume and mute on, solo off) decide which values are saved, loaded, applied, emitted as signals and settable. A value that is not stored is not written to the file, a value of the file that is not stored (any more) is ignored, and the setter prints a warning. A stored value that a file does not have (for example after the project turned on `store_solo`) comes from the layout.
 
-The settings resource is an [AudioBusListSettings](Class-AudioBusListSettings) with one [AudioBusSettings](Class-AudioBusSettings) entry per player bus, in the order of the layout. The defaults are the values of the layout when the game starts; the project setting `settings/defaults/audio_bus` is not used for this domain. Buses are identified by their name (`AudioBusSettings.bus_name`), not by their index, so a game update that adds or reorders buses keeps the stored values; buses added by an update start with their layout values. A stored player bus that the layout does not have is skipped with one warning per bus and session, and its value stays in the settings file. [AudioServer](https://docs.godotengine.org/en/stable/classes/class_audioserver.html) has no stable ids for buses: a bus that a game update renames loses the player's value.
+The settings resource is an [AudioBusListSettings](Class-AudioBusListSettings) with one [AudioBusSettings](Class-AudioBusSettings) entry per player bus, in the order of the layout. The defaults are the values of the layout when the game starts; the project setting `settings/defaults/audio_bus` is not used for this domain. Buses are identified by their name ([`AudioBusSettings.bus_name`](Class-AudioBusSettings#bus_name)), not by their index, so a game update that adds or reorders buses keeps the stored values; buses added by an update start with their layout values. A stored player bus that the layout does not have is skipped with one warning per bus and session, and its value stays in the settings file. [AudioServer](https://docs.godotengine.org/en/stable/classes/class_audioserver.html) has no stable ids for buses: a bus that a game update renames loses the player's value.
 
 The file is `user://settings/audio_bus.ini` by default. It holds [AudioBusSettingsRows](Class-AudioBusSettingsRows) with one [AudioBusSettingsRow](Class-AudioBusSettingsRow) per bus, so it can also be stored as CSV with one line per bus and one column per stored value (`ProjectSettings.settings/general/default_format`, or `ProjectSettings.settings/audio_bus/format` with `ProjectSettings.settings/audio_bus/override_format`, set to `ResourceTextSerializer.FORMAT_CSV`). The output and input device are a separate domain, see [AudioDeviceSettingsServer](Class-AudioDeviceSettingsServer).
 
-All typed setters go through `ListSettingsServer.set_entry_value()` or `ListSettingsServer.add_entry()`: in `SettingsServer.APPLY_MODE_IMMEDIATE` a change is applied to [AudioServer](https://docs.godotengine.org/en/stable/classes/class_audioserver.html) at once and saved at the end of the frame; in `SettingsServer.APPLY_MODE_MANUAL` it waits for `SettingsServer.apply()`.
+All typed setters go through [`ListSettingsServer.set_entry_value()`](Class-ListSettingsServer#set_entry_value) or [`ListSettingsServer.add_entry()`](Class-ListSettingsServer#add_entry): in `SettingsServer.APPLY_MODE_IMMEDIATE` a change is applied to [AudioServer](https://docs.godotengine.org/en/stable/classes/class_audioserver.html) at once and saved at the end of the frame; in `SettingsServer.APPLY_MODE_MANUAL` it waits for [`SettingsServer.apply()`](Class-SettingsServer#apply).
 
-A new bus layout at runtime (`AudioServer.set_bus_layout()`, `AudioServer.add_bus()`, `AudioServer.remove_bus()`, `AudioServer.move_bus()`, all of which emit `AudioServer.bus_layout_changed`) resets the values of the buses. Once [SettingsServerManager](Class-SettingsServerManager) has started the domain, the server listens to that signal and applies the applied values (`SettingsServer.get_applied_settings()`) of the player buses again; the other buses keep the mix of the new layout. Pending changes in `SettingsServer.APPLY_MODE_MANUAL` still wait for `SettingsServer.apply()`. A layout set before startup becomes the base of the defaults instead.
+A new bus layout at runtime (`AudioServer.set_bus_layout()`, `AudioServer.add_bus()`, `AudioServer.remove_bus()`, `AudioServer.move_bus()`, all of which emit `AudioServer.bus_layout_changed`) resets the values of the buses. Once [SettingsServerManager](Class-SettingsServerManager) has started the domain, the server listens to that signal and applies the applied values ([`SettingsServer.get_applied_settings()`](Class-SettingsServer#get_applied_settings)) of the player buses again; the other buses keep the mix of the new layout. Pending changes in `SettingsServer.APPLY_MODE_MANUAL` still wait for [`SettingsServer.apply()`](Class-SettingsServer#apply). A layout set before startup becomes the base of the defaults instead.
 
 **Presets:** an [AudioBusListSettings](Class-AudioBusListSettings) saved in `res://` is a preset, edited in the Inspector with a small mixer of the player buses. `apply_preset()` sets the stored values of the buses it lists; buses it does not list keep their values. `get_current_preset()` returns the preset while the values still match it; after a single change it returns `null` and `is_custom()` returns `true` ("Custom").
 
@@ -176,17 +176,47 @@ Emitted when the list of buses changed: after [AudioServer](https://docs.godoten
 
 ### bus_mute_changed(bus_name: `StringName`, muted: `bool`)
 
-Emitted when the mute state of the player bus `bus_name` reached [AudioServer](https://docs.godotengine.org/en/stable/classes/class_audioserver.html). It fires once per change that reached [AudioServer](https://docs.godotengine.org/en/stable/classes/class_audioserver.html): by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()` and `SettingsServer.cancel_confirmation()` (with the restored value). Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`, for buses that the bus layout does not have, or if `store_mute` is `false`.
+Emitted when the mute state of the player bus `bus_name` reached [AudioServer](https://docs.godotengine.org/en/stable/classes/class_audioserver.html). It fires once per change that reached [AudioServer](https://docs.godotengine.org/en/stable/classes/class_audioserver.html): by [`SettingsServer.apply()`](Class-SettingsServer#apply) (also at startup after the settings file is loaded, and after [`SettingsServer.reset_to_defaults()`](Class-SettingsServer#reset_to_defaults) in `SettingsServer.APPLY_MODE_IMMEDIATE`), [`SettingsServer.apply_with_confirmation()`](Class-SettingsServer#apply_with_confirmation) and [`SettingsServer.cancel_confirmation()`](Class-SettingsServer#cancel_confirmation) (with the restored value). Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`, for buses that the bus layout does not have, or if `store_mute` is `false`.
 
 ### bus_solo_changed(bus_name: `StringName`, solo: `bool`)
 
-Emitted when the solo state of the player bus `bus_name` reached [AudioServer](https://docs.godotengine.org/en/stable/classes/class_audioserver.html). It fires once per change that reached [AudioServer](https://docs.godotengine.org/en/stable/classes/class_audioserver.html): by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()` and `SettingsServer.cancel_confirmation()` (with the restored value). Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`, for buses that the bus layout does not have, or if `store_solo` is `false` (the default).
+Emitted when the solo state of the player bus `bus_name` reached [AudioServer](https://docs.godotengine.org/en/stable/classes/class_audioserver.html). It fires once per change that reached [AudioServer](https://docs.godotengine.org/en/stable/classes/class_audioserver.html): by [`SettingsServer.apply()`](Class-SettingsServer#apply) (also at startup after the settings file is loaded, and after [`SettingsServer.reset_to_defaults()`](Class-SettingsServer#reset_to_defaults) in `SettingsServer.APPLY_MODE_IMMEDIATE`), [`SettingsServer.apply_with_confirmation()`](Class-SettingsServer#apply_with_confirmation) and [`SettingsServer.cancel_confirmation()`](Class-SettingsServer#cancel_confirmation) (with the restored value). Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`, for buses that the bus layout does not have, or if `store_solo` is `false` (the default).
 
 ### bus_volume_changed(bus_name: `StringName`, volume_db: `float`)
 
-Emitted when the volume of the player bus `bus_name` reached [AudioServer](https://docs.godotengine.org/en/stable/classes/class_audioserver.html), in decibels. It fires once per change that reached [AudioServer](https://docs.godotengine.org/en/stable/classes/class_audioserver.html): by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()` and `SettingsServer.cancel_confirmation()` (with the restored value). Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`, for buses that the bus layout does not have, or if `store_volume` is `false`.
+Emitted when the volume of the player bus `bus_name` reached [AudioServer](https://docs.godotengine.org/en/stable/classes/class_audioserver.html), in decibels. It fires once per change that reached [AudioServer](https://docs.godotengine.org/en/stable/classes/class_audioserver.html): by [`SettingsServer.apply()`](Class-SettingsServer#apply) (also at startup after the settings file is loaded, and after [`SettingsServer.reset_to_defaults()`](Class-SettingsServer#reset_to_defaults) in `SettingsServer.APPLY_MODE_IMMEDIATE`), [`SettingsServer.apply_with_confirmation()`](Class-SettingsServer#apply_with_confirmation) and [`SettingsServer.cancel_confirmation()`](Class-SettingsServer#cancel_confirmation) (with the restored value). Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`, for buses that the bus layout does not have, or if `store_volume` is `false`.
 
 Use it to update a volume label or to play a short sound at the new volume, for example on the `"Master"` bus.
+
+## Property Descriptions
+
+### player_buses
+`PackedStringArray` **player_buses**
+- `void set_player_buses(value: PackedStringArray)`
+- `PackedStringArray get_player_buses()`
+
+The buses the player controls. If empty, all buses of the layout. Only these buses have entries and get the stored values; other buses keep the values of the layout. Initialized from `ProjectSettings.settings/audio_bus/player_buses` when the server is created, so the startup uses the project setting. A change takes effect on the next load or apply.
+
+### store_mute
+`bool` **store_mute**
+- `void set_store_mute(value: bool)`
+- `bool is_storing_mute()`
+
+If `true`, the mute state of the player buses is saved, loaded, applied, emitted with `bus_mute_changed` and settable with `set_bus_mute()`. Initialized from `ProjectSettings.settings/audio_bus/store_mute` when the server is created. A change takes effect on the next load, save or apply.
+
+### store_solo
+`bool` **store_solo**
+- `void set_store_solo(value: bool)`
+- `bool is_storing_solo()`
+
+If `true`, the solo state of the player buses is saved, loaded, applied, emitted with `bus_solo_changed` and settable with `set_bus_solo()`. Initialized from `ProjectSettings.settings/audio_bus/store_solo` (off by default) when the server is created. A change takes effect on the next load, save or apply.
+
+### store_volume
+`bool` **store_volume**
+- `void set_store_volume(value: bool)`
+- `bool is_storing_volume()`
+
+If `true`, the volume of the player buses is saved, loaded, applied, emitted with `bus_volume_changed` and settable with `set_bus_volume_db()`. Initialized from `ProjectSettings.settings/audio_bus/store_volume` when the server is created. A change takes effect on the next load, save or apply.
 
 ## Method Descriptions
 
@@ -264,33 +294,3 @@ Sets the volume of the bus `bus` in decibels, clamped to -80 dB … 24 dB (the r
 `void` **set_bus_volume_linear**(bus: `StringName`, volume_linear: `float`)
 
 Sets the volume of the bus `bus` as a linear value (`1.0` is 0 dB, `0.5` is about -6 dB, `0.0` or less is -80 dB). The value is stored in decibels, see `set_bus_volume_db()`.
-
-## Property Descriptions
-
-### player_buses
-`PackedStringArray` **player_buses**
-- `void set_player_buses(value: PackedStringArray)`
-- `PackedStringArray get_player_buses()`
-
-The buses the player controls. If empty, all buses of the layout. Only these buses have entries and get the stored values; other buses keep the values of the layout. Initialized from `ProjectSettings.settings/audio_bus/player_buses` when the server is created, so the startup uses the project setting. A change takes effect on the next load or apply.
-
-### store_mute
-`bool` **store_mute**
-- `void set_store_mute(value: bool)`
-- `bool is_storing_mute()`
-
-If `true`, the mute state of the player buses is saved, loaded, applied, emitted with `bus_mute_changed` and settable with `set_bus_mute()`. Initialized from `ProjectSettings.settings/audio_bus/store_mute` when the server is created. A change takes effect on the next load, save or apply.
-
-### store_solo
-`bool` **store_solo**
-- `void set_store_solo(value: bool)`
-- `bool is_storing_solo()`
-
-If `true`, the solo state of the player buses is saved, loaded, applied, emitted with `bus_solo_changed` and settable with `set_bus_solo()`. Initialized from `ProjectSettings.settings/audio_bus/store_solo` (off by default) when the server is created. A change takes effect on the next load, save or apply.
-
-### store_volume
-`bool` **store_volume**
-- `void set_store_volume(value: bool)`
-- `bool is_storing_volume()`
-
-If `true`, the volume of the player buses is saved, loaded, applied, emitted with `bus_volume_changed` and settable with `set_bus_volume_db()`. Initialized from `ProjectSettings.settings/audio_bus/store_volume` when the server is created. A change takes effect on the next load, save or apply.

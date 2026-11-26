@@ -13,7 +13,8 @@ A node with the ability to send HTTP requests.
 2\. [Tutorials](#tutorials)<br>
 3\. [Methods](#methods)<br>
 4\. [Signals](#signals)<br>
-&emsp;4.1\. [response_received(response: `HTTPResponse`)](#response_receivedresponse-httpresponse)<br>
+&emsp;4.1\. [request_completed(result: `int`, response_code: `int`, headers: `PackedStringArray`, body: `PackedByteArray`)](#request_completedresult-int-response_code-int-headers-packedstringarray-body-packedbytearray)<br>
+&emsp;4.2\. [response_received(response: `HTTPResponse`)](#response_receivedresponse-httpresponse)<br>
 5\. [Method Descriptions](#method-descriptions)<br>
 &emsp;5.1\. [request_target](#request_target)
 <!-- /toc -->
@@ -59,6 +60,10 @@ request->request_target(target, variables);
 | `Error` | [request_target](#request_target)(target: `HTTPRequestTarget`, variables: `Dictionary` = `{}`) |
 
 ## Signals
+
+### request_completed(result: `int`, response_code: `int`, headers: `PackedStringArray`, body: `PackedByteArray`)
+
+Emitted when a request is completed.
 
 ### response_received(response: `HTTPResponse`)
 

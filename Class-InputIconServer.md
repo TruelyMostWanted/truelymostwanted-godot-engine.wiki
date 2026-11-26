@@ -12,7 +12,7 @@ Returns the icon of an input event from one [InputIconSet](Class-InputIconSet) p
 3\. [Properties](#properties)<br>
 4\. [Methods](#methods)<br>
 5\. [Signals](#signals)<br>
-&emsp;5.1\. [icon_set_changed(family: `InputIconServer.InputIconFamily`)](#icon_set_changedfamily-inputiconserverinputiconfamily)<br>
+&emsp;5.1\. [icon_set_changed(family: `InputIconFamily`)](#icon_set_changedfamily-inputiconfamily)<br>
 6\. [Enumerations](#enumerations)<br>
 &emsp;6.1\. [enum InputIconFamily](#enum-inputiconfamily)<br>
 7\. [Property Descriptions](#property-descriptions)<br>
@@ -36,8 +36,6 @@ Returns the icon of an input event from one [InputIconSet](Class-InputIconSet) p
 `get_icon()` picks the family from the event: keys and mouse buttons use `INPUT_ICON_FAMILY_KEYBOARD_MOUSE`; gamepad events use `gamepad_family` if it is set, else the family of the event's device (joypad name and vendor id), else, for events of all devices, the family of the first connected gamepad, else `INPUT_ICON_FAMILY_GENERIC_GAMEPAD`.
 
 The editor's Input Map uses the same icons when they are set and the theme icons otherwise.
-
-The singleton is `InputIconServer` in GDScript, the static class `InputIconServer` in C# (instance type `InputIconServerInstance`) and `InputIconServer::get_singleton()` in GDExtension. The C# enum is `InputIconServer.InputIconFamily` with values like `InputIconFamily.Xbox`.
 
 **GDScript**
 ```gdscript
@@ -96,25 +94,25 @@ if (!events.is_empty()) {
 
 | Type | Name | Default |
 |---|---|---|
-| `InputIconServer.InputIconFamily` | [gamepad_family](#gamepad_family) | `-1` |
+| `InputIconFamily` | [gamepad_family](#gamepad_family) | `-1` |
 
 ## Methods
 
 | Return | Signature |
 |---|---|
-| `InputIconServer.InputIconFamily` | [get_device_family](#get_device_family)(device: `int`) const |
-| `InputIconServer.InputIconFamily` | [get_event_family](#get_event_family)(event: `InputEvent`) const |
-| `InputIconServer.InputIconFamily` | [get_family_for_joy_name](#get_family_for_joy_name)(joy_name: `String`, vendor_id: `int` = `-1`) static |
-| `Texture2D` | [get_icon](#get_icon)(event: `InputEvent`, family: `InputIconServer.InputIconFamily` = `-1`) |
-| `Texture2D` | [get_icon_for_text](#get_icon_for_text)(text: `String`, family: `InputIconServer.InputIconFamily` = `-1`) |
-| `InputIconSet` | [get_icon_set](#get_icon_set)(family: `InputIconServer.InputIconFamily`) |
-| `bool` | [has_icon_set_override](#has_icon_set_override)(family: `InputIconServer.InputIconFamily`) const |
-| `void` | [reset_icon_set](#reset_icon_set)(family: `InputIconServer.InputIconFamily`) |
-| `void` | [set_icon_set](#set_icon_set)(family: `InputIconServer.InputIconFamily`, set: `InputIconSet`) |
+| `InputIconFamily` | [get_device_family](#get_device_family)(device: `int`) const |
+| `InputIconFamily` | [get_event_family](#get_event_family)(event: `InputEvent`) const |
+| `InputIconFamily` | [get_family_for_joy_name](#get_family_for_joy_name)(joy_name: `String`, vendor_id: `int` = `-1`) static |
+| `Texture2D` | [get_icon](#get_icon)(event: `InputEvent`, family: `InputIconFamily` = `-1`) |
+| `Texture2D` | [get_icon_for_text](#get_icon_for_text)(text: `String`, family: `InputIconFamily` = `-1`) |
+| `InputIconSet` | [get_icon_set](#get_icon_set)(family: `InputIconFamily`) |
+| `bool` | [has_icon_set_override](#has_icon_set_override)(family: `InputIconFamily`) const |
+| `void` | [reset_icon_set](#reset_icon_set)(family: `InputIconFamily`) |
+| `void` | [set_icon_set](#set_icon_set)(family: `InputIconFamily`, set: `InputIconSet`) |
 
 ## Signals
 
-### icon_set_changed(family: `InputIconServer.InputIconFamily`)
+### icon_set_changed(family: `InputIconFamily`)
 
 Emitted when the set of `family` was replaced or reset, when its project setting changed, or when the set itself changed (for example when it is edited in the Inspector). Prompts should look up their icons again. When `gamepad_family` changes, it is emitted with `INPUT_ICON_FAMILY_GENERIC_GAMEPAD`.
 
@@ -135,65 +133,55 @@ Emitted when the set of `family` was replaced or reset, when its project setting
 ## Property Descriptions
 
 ### gamepad_family
-
-`InputIconServer.InputIconFamily` gamepad_family = `-1`
+`InputIconFamily` **gamepad_family** = `-1`
+- `void set_gamepad_family(value: InputIconFamily)`
+- `InputIconFamily get_gamepad_family()`
 
 If not `INPUT_ICON_FAMILY_AUTO`, all gamepad events use this family, for example when the player chooses "PlayStation prompts" in the options.
 
 ## Method Descriptions
 
 ### get_device_family
-
-`InputIconServer.InputIconFamily` get_device_family(device: `int`) const
+`InputIconFamily` **get_device_family**(device: `int`) const
 
 Returns the family of a connected joypad from its name and vendor id (`Input.get_joy_name()`, `Input.get_joy_info()`). Returns `INPUT_ICON_FAMILY_GENERIC_GAMEPAD` if the joypad is unknown or not connected.
 
 ### get_event_family
-
-`InputIconServer.InputIconFamily` get_event_family(event: `InputEvent`) const
+`InputIconFamily` **get_event_family**(event: `InputEvent`) const
 
 Returns the family `get_icon()` uses for `event` with `INPUT_ICON_FAMILY_AUTO`.
 
 ### get_family_for_joy_name
-
-`InputIconServer.InputIconFamily` get_family_for_joy_name(joy_name: `String`, vendor_id: `int` = `-1`) static
+`InputIconFamily` **get_family_for_joy_name**(joy_name: `String`, vendor_id: `int` = `-1`) static
 
 Returns the family of a joypad name and USB vendor id. The vendor ids of Microsoft (`0x045E`), Sony (`0x054C`) and Nintendo (`0x057E`) decide first, also as hex text in the name (the `Gamepad.id` of browsers, for example `"054c-0ce6-Wireless Controller"`); then names such as `Xbox`, `XInput`, `PS5`, `DualSense`, `Nintendo` or `Joy-Con`. Returns `INPUT_ICON_FAMILY_GENERIC_GAMEPAD` for other names.
 
 ### get_icon
-
-`Texture2D` get_icon(event: `InputEvent`, family: `InputIconServer.InputIconFamily` = `-1`)
+`Texture2D` **get_icon**(event: `InputEvent`, family: `InputIconFamily` = `-1`)
 
 Returns the icon of `event`. With `INPUT_ICON_FAMILY_AUTO`, the family is chosen as described in the class description. The lookup order is: the icon of the event in the family's set, the icon in the `INPUT_ICON_FAMILY_GENERIC_GAMEPAD` set (for the Xbox, PlayStation and Nintendo families), the fallback icon of the event type in the same order. Returns `null` if no set has an icon.
 
 ### get_icon_for_text
+`Texture2D` **get_icon_for_text**(text: `String`, family: `InputIconFamily` = `-1`)
 
-`Texture2D` get_icon_for_text(text: `String`, family: `InputIconServer.InputIconFamily` = `-1`)
-
-Like `get_icon()` for the event of a text form of `InputAction.text_to_event()`, for example `"Gamepad:A"` or `"Keyboard:Space"`.
+Like `get_icon()` for the event of a text form of [`InputAction.text_to_event()`](Class-InputAction#text_to_event), for example `"Gamepad:A"` or `"Keyboard:Space"`.
 
 ### get_icon_set
-
-`InputIconSet` get_icon_set(family: `InputIconServer.InputIconFamily`)
+`InputIconSet` **get_icon_set**(family: `InputIconFamily`)
 
 Returns the set of a family: the set of `set_icon_set()`, else the set of the project setting `input_devices/icons/<family>`, else `null`.
 
 ### has_icon_set_override
-
-`bool` has_icon_set_override(family: `InputIconServer.InputIconFamily`) const
+`bool` **has_icon_set_override**(family: `InputIconFamily`) const
 
 Returns `true` if the family's set was set with `set_icon_set()` and the project setting is ignored.
 
 ### reset_icon_set
-
-`void` reset_icon_set(family: `InputIconServer.InputIconFamily`)
+`void` **reset_icon_set**(family: `InputIconFamily`)
 
 Drops the set of `set_icon_set()`; the project setting applies again. Emits `icon_set_changed`.
 
 ### set_icon_set
-
-`void` set_icon_set(family: `InputIconServer.InputIconFamily`, set: `InputIconSet`)
+`void` **set_icon_set**(family: `InputIconFamily`, set: `InputIconSet`)
 
 Sets the set of a family at runtime, in place of the project setting. `null` means no set for this family; use `reset_icon_set()` to return to the project setting. Emits `icon_set_changed`.
-
-Issue: #198

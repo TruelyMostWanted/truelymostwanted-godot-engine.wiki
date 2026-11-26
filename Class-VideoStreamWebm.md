@@ -2,9 +2,7 @@
 
 **Inherits:** [VideoStream](https://docs.godotengine.org/en/stable/classes/class_videostream.html) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
-**Experimental.** [VideoStream](https://docs.godotengine.org/en/stable/classes/class_videostream.html) resource for WebM videos.
-
-> Added by this engine (carried from upstream PR [godotengine/godot#119299](https://github.com/godotengine/godot/pull/119299)). It has no methods or properties of its own; `file` comes from `VideoStream`.
+[VideoStream](https://docs.godotengine.org/en/stable/classes/class_videostream.html) resource for WebM videos.
 
 <!-- toc -->
 **Contents**
@@ -15,29 +13,32 @@
 
 ## Description
 
-Handles the [WebM](https://www.webmproject.org/) format with the extension `.webm`. It is decoded on the CPU. Supported video codec: VP9. Supported audio codecs: Opus and Vorbis. WebM is more efficient than `VideoStreamTheora` but needs more CPU to decode.
+[VideoStream](https://docs.godotengine.org/en/stable/classes/class_videostream.html) resource handling the [WebM](https://www.webmproject.org/) video format with `.webm` extension. WebM is currently decoded on the CPU, but decoding its video may be hardware-accelerated in the future.
 
-- VP8, AV1 and AV2 are not supported and give a blank video.
-- Unlike Theora, an alpha channel is supported: WebM videos can have transparent areas.
+The supported video codec is VP9, and the supported audio codecs are Opus and Vorbis.
 
-**Runtime loading:** `.webm` files are not imported. `ResourceLoader.load()` returns a `VideoStreamWebm` for any `.webm` path, also outside the project (`user://`, a mod folder, an absolute path, a PCK), with the resource cache, `load_threaded_request()` and `exists()`. Any base class works as type hint (`VideoStream`, `Resource`). The resource only stores the path in `file`: each playback opens the file and streams it, so the video is never held in memory as a whole, and the file must stay in place while it plays. Loading checks only the EBML header (otherwise `ERR_FILE_UNRECOGNIZED`); the codec headers are read when playback starts. If an editor import plugin imports `.webm` files, those files load through it, unless the import mode is "Keep File" or "Skip File".
+WebM is more efficient than [VideoStreamTheora](https://docs.godotengine.org/en/stable/classes/class_videostreamtheora.html), but is more intensive to decode on the CPU.
 
-**Note:** `ResourceSaver.save()` cannot write `.webm` files (no WebM encoder).
+**Note:** The VP8, AV1 and AV2 video codecs are not supported, and will result in a blank video.
+
+**Note:** Unlike [VideoStreamTheora](https://docs.godotengine.org/en/stable/classes/class_videostreamtheora.html), an alpha channel (also known as transparency) is supported. This means WebM videos may contain transparent areas.
+
+**Runtime loading:** `.webm` files are not imported. [`ResourceLoader.load()`](Class-ResourceLoader#load) returns a `VideoStreamWebm` for any `.webm` path, also outside the project (for example in `user://`, in a mod folder, at an absolute path or in a PCK), with the resource cache, [`ResourceLoader.load_threaded_request()`](Class-ResourceLoader#load_threaded_request) and [`ResourceLoader.exists()`](Class-ResourceLoader#exists). Any base class works as type hint ([VideoStream](https://docs.godotengine.org/en/stable/classes/class_videostream.html), [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)). The resource only stores the path in `VideoStream.file`: each playback opens the file and streams it, so the video is never held in memory as a whole, and the file must stay in place while it plays. Loading checks only that the file starts with an EBML header (otherwise it fails with `ERR_FILE_UNRECOGNIZED`); the codec headers are read when playback starts. If an editor import plugin imports `.webm` files (a `.import` file next to the video), those files are loaded through their importer, unless the import mode is "Keep File" or "Skip File".
+
+**Note:** [`ResourceSaver.save()`](Class-ResourceSaver#save) cannot write `.webm` files, because the engine has no WebM encoder.
 
 **GDScript**
 ```gdscript
-var stream := VideoStreamWebm.new()
-stream.file = "user://videos/intro.webm"
-$VideoStreamPlayer.stream = stream
+var video = ResourceLoader.load("user://videos/intro.webm") as VideoStreamWebm
+$VideoStreamPlayer.stream = video
 $VideoStreamPlayer.play()
 ```
 
 **C#**
 ```csharp
-var stream = new VideoStreamWebm { File = "user://videos/intro.webm" };
-var player = GetNode<VideoStreamPlayer>("VideoStreamPlayer");
-player.Stream = stream;
-player.Play();
+var video = ResourceLoader.Load<VideoStreamWebm>("user://videos/intro.webm");
+GetNode<VideoStreamPlayer>("VideoStreamPlayer").Stream = video;
+GetNode<VideoStreamPlayer>("VideoStreamPlayer").Play();
 ```
 
 **C++ (GDExtension)**

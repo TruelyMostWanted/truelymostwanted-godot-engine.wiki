@@ -23,7 +23,7 @@ Takes screenshots of viewports and screens and saves them with the project's fol
 
 ## Description
 
-One call takes a screenshot of the main window and saves it to [member ProjectSettings.display/screenshots/folder] with the file name pattern [member ProjectSettings.display/screenshots/file_name] in [member ProjectSettings.display/screenshots/format]. No screenshot is overwritten. `capture_viewport()` and `capture_screen()` return the [Image](https://docs.godotengine.org/en/stable/classes/class_image.html) without saving it, for example to show a preview first.
+One call takes a screenshot of the main window and saves it to `ProjectSettings.display/screenshots/folder` with the file name pattern `ProjectSettings.display/screenshots/file_name` in `ProjectSettings.display/screenshots/format`. No screenshot is overwritten. `capture_viewport()` and `capture_screen()` return the [Image](https://docs.godotengine.org/en/stable/classes/class_image.html) without saving it, for example to show a preview first.
 
 **GDScript**
 ```gdscript

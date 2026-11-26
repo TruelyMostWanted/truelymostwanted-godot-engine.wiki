@@ -10,29 +10,28 @@ Settings resource of [AccessibilitySettingsServer](Class-AccessibilitySettingsSe
 1\. [Description](#description)<br>
 2\. [Tutorials](#tutorials)<br>
 3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [color_scheme](#color_scheme)<br>
-&emsp;5.2\. [colorblind_mode](#colorblind_mode)<br>
-&emsp;5.3\. [custom_color_scheme_path](#custom_color_scheme_path)<br>
-&emsp;5.4\. [focus_outline_width](#focus_outline_width)<br>
-&emsp;5.5\. [font_size_factor](#font_size_factor)<br>
-&emsp;5.6\. [reduce_motion](#reduce_motion)<br>
-&emsp;5.7\. [reduce_transparency](#reduce_transparency)<br>
-&emsp;5.8\. [speak_focused_controls](#speak_focused_controls)<br>
-&emsp;5.9\. [speech_persona](#speech_persona)<br>
-&emsp;5.10\. [subtitle_scale](#subtitle_scale)<br>
-&emsp;5.11\. [subtitles_enabled](#subtitles_enabled)<br>
-&emsp;5.12\. [ui_scale](#ui_scale)
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [color_scheme](#color_scheme)<br>
+&emsp;4.2\. [colorblind_mode](#colorblind_mode)<br>
+&emsp;4.3\. [custom_color_scheme_path](#custom_color_scheme_path)<br>
+&emsp;4.4\. [focus_outline_width](#focus_outline_width)<br>
+&emsp;4.5\. [font_size_factor](#font_size_factor)<br>
+&emsp;4.6\. [reduce_motion](#reduce_motion)<br>
+&emsp;4.7\. [reduce_transparency](#reduce_transparency)<br>
+&emsp;4.8\. [speak_focused_controls](#speak_focused_controls)<br>
+&emsp;4.9\. [speech_persona](#speech_persona)<br>
+&emsp;4.10\. [subtitle_scale](#subtitle_scale)<br>
+&emsp;4.11\. [subtitles_enabled](#subtitles_enabled)<br>
+&emsp;4.12\. [ui_scale](#ui_scale)
 <!-- /toc -->
 
 ## Description
 
-The data of the settings domain `"accessibility"`. [AccessibilitySettingsServer](Class-AccessibilitySettingsServer) keeps three copies of it (defaults, applied and pending values, see `SettingsServer.get_settings()`) and stores it in `user://settings/accessibility.ini`. Change the values through [AccessibilitySettingsServer](Class-AccessibilitySettingsServer) or `SettingsServer.set_value()`, not on the resource, so that they are validated and applied.
+The data of the settings domain `"accessibility"`. [AccessibilitySettingsServer](Class-AccessibilitySettingsServer) keeps three copies of it (defaults, applied and pending values, see [`SettingsServer.get_settings()`](Class-SettingsServer#get_settings)) and stores it in `user://settings/accessibility.ini`. Change the values through [AccessibilitySettingsServer](Class-AccessibilitySettingsServer) or [`SettingsServer.set_value()`](Class-SettingsServer#set_value), not on the resource, so that they are validated and applied.
 
 `ui_scale`, `font_size_factor`, `color_scheme`, `custom_color_scheme_path`, `focus_outline_width`, `speak_focused_controls` and `speech_persona` reach the engine (root window, its theme, [TTSServer](Class-TTSServer)). `reduce_motion`, `reduce_transparency`, `colorblind_mode`, `subtitles_enabled` and `subtitle_scale` are game-side values: the engine stores them, and the game applies them.
 
-It can also be used as the project defaults of the domain: save an [AccessibilitySettings](Class-AccessibilitySettings) as a `.tres` file and name it in the project setting `settings/defaults/accessibility`.
+It can also be used as the project defaults of the domain: save an `AccessibilitySettings` as a `.tres` file and name it in the project setting `settings/defaults/accessibility`.
 
 ## Tutorials
 
@@ -54,10 +53,6 @@ It can also be used as the project defaults of the domain: save an [Accessibilit
 | `float` | [subtitle_scale](#subtitle_scale) | `1.0` |
 | `bool` | [subtitles_enabled](#subtitles_enabled) | `false` |
 | `float` | [ui_scale](#ui_scale) | `1.0` |
-
-## Methods
-
-None.
 
 ## Property Descriptions
 
@@ -94,14 +89,14 @@ The width of the focus outline of the built-in controls, in pixels. `0` keeps th
 - `void set_font_size_factor(value: float)`
 - `float get_font_size_factor()`
 
-The factor of the GUI font size. The overlay theme gets the base font size (of the root window's theme, the project theme or `ThemeDB.fallback_font_size`) times this factor as its default font size, and the explicit font sizes of the built-in types times this factor. Use `AccessibilitySettingsServer.scale_font_size()` for sizes the game sets itself.
+The factor of the GUI font size. The overlay theme gets the base font size (of the root window's theme, the project theme or `ThemeDB.fallback_font_size`) times this factor as its default font size, and the explicit font sizes of the built-in types times this factor. Use [`AccessibilitySettingsServer.scale_font_size()`](Class-AccessibilitySettingsServer#scale_font_size) for sizes the game sets itself.
 
 ### reduce_motion
 `bool` **reduce_motion** = `false`
 - `void set_reduce_motion(value: bool)`
 - `bool is_reducing_motion()`
 
-If `true`, the player wants less motion: no or shorter animations, no camera shake, no parallax. Game-side; see `AccessibilitySettingsServer.get_animation_duration()` and `AccessibilitySettingsServer.get_motion_scale()`. The default follows `DisplayServer.accessibility_should_reduce_animation()`.
+If `true`, the player wants less motion: no or shorter animations, no camera shake, no parallax. Game-side; see [`AccessibilitySettingsServer.get_animation_duration()`](Class-AccessibilitySettingsServer#get_animation_duration) and [`AccessibilitySettingsServer.get_motion_scale()`](Class-AccessibilitySettingsServer#get_motion_scale). The default follows `DisplayServer.accessibility_should_reduce_animation()`.
 
 ### reduce_transparency
 `bool` **reduce_transparency** = `false`
@@ -115,7 +110,7 @@ If `true`, the player wants opaque panels instead of transparent or blurred ones
 - `void set_speak_focused_controls(value: bool)`
 - `bool is_speaking_focused_controls()`
 
-If `true`, the control that gets the focus in the root window is spoken with [TTSServer](Class-TTSServer) (see `AccessibilitySettingsServer.get_control_speech_text()`). Skipped while a screen reader is active.
+If `true`, the control that gets the focus in the root window is spoken with [TTSServer](Class-TTSServer) (see [`AccessibilitySettingsServer.get_control_speech_text()`](Class-AccessibilitySettingsServer#get_control_speech_text)). Skipped while a screen reader is active.
 
 ### speech_persona
 `String` **speech_persona** = `""`
@@ -129,7 +124,7 @@ The name of the [TTSPersona](Class-TTSPersona) registered in [TTSServer](Class-T
 - `void set_subtitle_scale(value: float)`
 - `float get_subtitle_scale()`
 
-The size factor of subtitles. Game-side; see `AccessibilitySettingsServer.scale_subtitle_font_size()`.
+The size factor of subtitles. Game-side; see [`AccessibilitySettingsServer.scale_subtitle_font_size()`](Class-AccessibilitySettingsServer#scale_subtitle_font_size).
 
 ### subtitles_enabled
 `bool` **subtitles_enabled** = `false`

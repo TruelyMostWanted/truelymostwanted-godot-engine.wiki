@@ -10,9 +10,8 @@ The settings file of [AudioBusSettingsServer](Class-AudioBusSettingsServer): one
 1\. [Description](#description)<br>
 2\. [Tutorials](#tutorials)<br>
 3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [buses](#buses)
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [buses](#buses)
 <!-- /toc -->
 
 ## Description
@@ -29,17 +28,13 @@ None.
 
 | Type | Name | Default |
 |---|---|---|
-| `Array[AudioBusSettingsRow]` | [buses](#buses) | `[]` |
-
-## Methods
-
-None.
+| `AudioBusSettingsRow[]` | [buses](#buses) | `[]` |
 
 ## Property Descriptions
 
 ### buses
-`Array[AudioBusSettingsRow]` **buses** = `[]`
-- `void set_buses(value: Array[AudioBusSettingsRow])`
-- `Array[AudioBusSettingsRow] get_buses()`
+`AudioBusSettingsRow[]` **buses** = `[]`
+- `void set_buses(value: AudioBusSettingsRow[])`
+- `AudioBusSettingsRow[] get_buses()`
 
-The rows, one per bus, identified by `AudioBusSettingsRow.bus_name`.
+The rows, one per bus, identified by [`AudioBusSettingsRow.bus_name`](Class-AudioBusSettingsRow#bus_name).

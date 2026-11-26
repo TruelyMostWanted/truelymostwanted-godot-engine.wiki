@@ -39,9 +39,9 @@ A timed list of texts: subtitles and closed captions.
 
 ## Description
 
-A [Subtitle](Class-Subtitle) holds [SubtitleSegment](Class-SubtitleSegment)s, each with a time range and a text. It knows nothing about audio or video: [SubtitleServer](Class-SubtitleServer) plays it on a track, driven by any clock, for example the position of an [AudioStreamPlayer](https://docs.godotengine.org/en/stable/classes/class_audiostreamplayer.html), a [VideoStreamPlayer](https://docs.godotengine.org/en/stable/classes/class_videostreamplayer.html) or an [AnimationPlayer](https://docs.godotengine.org/en/stable/classes/class_animationplayer.html), or its own clock.
+A `Subtitle` holds [SubtitleSegment](Class-SubtitleSegment)s, each with a time range and a text. It knows nothing about audio or video: [SubtitleServer](Class-SubtitleServer) plays it on a track, driven by any clock, for example the position of an [AudioStreamPlayer](https://docs.godotengine.org/en/stable/classes/class_audiostreamplayer.html), a [VideoStreamPlayer](https://docs.godotengine.org/en/stable/classes/class_videostreamplayer.html) or an [AnimationPlayer](https://docs.godotengine.org/en/stable/classes/class_animationplayer.html), or its own clock.
 
-Subtitle files load as [Subtitle](Class-Subtitle) through [ResourceLoader](Class-ResourceLoader), also from `user://` and packs, and [ResourceSaver](Class-ResourceSaver) writes them, in every format of `Format`: SubRip (`.srt`), WebVTT (`.vtt`), TTML/DFXP (`.ttml`, `.dfxp`), SubStation Alpha (`.ass`, `.ssa`) and YouTube SBV (`.sbv`). The extension picks the format. The rules below are those of SubRip; the other formats map their own speaker, italics and top placement (see `Format`). Styling is not read. Formatting is removed on loading: `<i>`, `<b>`, `<u>`, `<font>` and `{\an8}`-style tags. Kinds and speakers are recognized: a text fully in brackets (`[Applause]` or `(Applause)`) becomes `SubtitleSegment.KIND_SOUND`, a text between music notes becomes `SubtitleSegment.KIND_MUSIC`, a leading name in capitals (`JOHN: Hello`) becomes `SubtitleSegment.speaker`, and a text fully in `<i>` sets `SubtitleSegment.off_screen`. Saving writes these decorations back, so the file works in any video player. Saved as `.tres`, every property is kept.
+Subtitle files load as `Subtitle` through [ResourceLoader](Class-ResourceLoader), also from `user://` and packs, and [ResourceSaver](Class-ResourceSaver) writes them, in every format of `Format`: SubRip (`.srt`), WebVTT (`.vtt`), TTML/DFXP (`.ttml`, `.dfxp`), SubStation Alpha (`.ass`, `.ssa`) and YouTube SBV (`.sbv`). The extension picks the format. The rules below are those of SubRip; the other formats map their own speaker, italics and top placement (see `Format`). Styling is not read. Formatting is removed on loading: `<i>`, `<b>`, `<u>`, `<font>` and `{\an8}`-style tags. Kinds and speakers are recognized: a text fully in brackets (`[Applause]` or `(Applause)`) becomes `SubtitleSegment.KIND_SOUND`, a text between music notes becomes `SubtitleSegment.KIND_MUSIC`, a leading name in capitals (`JOHN: Hello`) becomes [`SubtitleSegment.speaker`](Class-SubtitleSegment#speaker), and a text fully in `<i>` sets [`SubtitleSegment.off_screen`](Class-SubtitleSegment#off_screen). Saving writes these decorations back, so the file works in any video player. Saved as `.tres`, every property is kept.
 
 **GDScript**
 ```gdscript
@@ -118,7 +118,7 @@ voice.Play();
 - `void set_auto_translate(value: bool)`
 - `bool is_auto_translate()`
 
-If `true`, [SubtitleServer](Class-SubtitleServer) passes each `SubtitleSegment.text` through `TranslationServer.translate()`, with `SubtitleSegment.translation_context` as the context. The texts are then translation keys or source texts.
+If `true`, [SubtitleServer](Class-SubtitleServer) passes each [`SubtitleSegment.text`](Class-SubtitleSegment#text) through `TranslationServer.translate()`, with [`SubtitleSegment.translation_context`](Class-SubtitleSegment#translation_context) as the context. The texts are then translation keys or source texts.
 
 ### language
 `String` **language** = `""`
@@ -161,7 +161,7 @@ Returns the first segment shown at the playback time `time` (`time_offset` inclu
 ### get_end_time
 `float` **get_end_time**() const
 
-Returns the latest `SubtitleSegment.end_time` plus `time_offset`, or `0.0` without segments.
+Returns the latest [`SubtitleSegment.end_time`](Class-SubtitleSegment#end_time) plus `time_offset`, or `0.0` without segments.
 
 ### get_segment
 `SubtitleSegment` **get_segment**(index: `int`) const
@@ -181,12 +181,12 @@ Returns all segments shown at the playback time `time` (`time_offset` included),
 ### get_start_time
 `float` **get_start_time**() const
 
-Returns the earliest `SubtitleSegment.start_time` plus `time_offset`, or `0.0` without segments.
+Returns the earliest [`SubtitleSegment.start_time`](Class-SubtitleSegment#start_time) plus `time_offset`, or `0.0` without segments.
 
 ### load_from_file
 `Error` **load_from_file**(path: `String`)
 
-Replaces the segments with those of the subtitle file at `path` and resets `time_offset` to `0.0`. The extension picks the format (see `Format`); an unknown extension returns `ERR_FILE_UNRECOGNIZED`. Unlike `ResourceLoader.load()`, this fills an existing resource and skips the resource cache.
+Replaces the segments with those of the subtitle file at `path` and resets `time_offset` to `0.0`. The extension picks the format (see `Format`); an unknown extension returns `ERR_FILE_UNRECOGNIZED`. Unlike [`ResourceLoader.load()`](Class-ResourceLoader#load), this fills an existing resource and skips the resource cache.
 
 ### load_from_text
 `Error` **load_from_text**(text: `String`, format: `Format`)
@@ -216,7 +216,7 @@ Sorts the segments by start time, then by end time. Segments with the same times
 ### to_text
 `String` **to_text**(format: `Format`) const
 
-Returns the subtitle as text in `format`. Every format adds `time_offset` to the written times and writes the cues sorted by start time. For SubRip, the cues are sorted by start time and numbered from 1; `time_offset` is added to the written times, because SubRip has no offset field; decorations are written back (`[Applause]`, music notes, `JOHN: ` in capitals, `<i>` for `SubtitleSegment.off_screen`); lines end with `\n`.
+Returns the subtitle as text in `format`. Every format adds `time_offset` to the written times and writes the cues sorted by start time. For SubRip, the cues are sorted by start time and numbered from 1; `time_offset` is added to the written times, because SubRip has no offset field; decorations are written back (`[Applause]`, music notes, `JOHN: ` in capitals, `<i>` for [`SubtitleSegment.off_screen`](Class-SubtitleSegment#off_screen)); lines end with `\n`.
 
 ### validate
 `SubtitleValidation` **validate**(max_characters_per_second: `float` = `20.0`) const

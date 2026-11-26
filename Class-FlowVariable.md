@@ -19,7 +19,7 @@ The declaration of a variable of a [FlowGraph](Class-FlowGraph): name, type and 
 
 ## Description
 
-A [FlowVariable](Class-FlowVariable) declares a variable that the nodes of a [FlowGraph](Class-FlowGraph) may read and write, for example with [FlowGetVariableNode](Class-FlowGetVariableNode) and [FlowSetVariableNode](Class-FlowSetVariableNode). It only holds the declaration. The values of a running graph live in a [FlowBlackboard](Class-FlowBlackboard), which starts from the default values of these declarations when the playback creates it.
+A `FlowVariable` declares a variable that the nodes of a [FlowGraph](Class-FlowGraph) may read and write, for example with [FlowGetVariableNode](Class-FlowGetVariableNode) and [FlowSetVariableNode](Class-FlowSetVariableNode). It only holds the declaration. The values of a running graph live in a [FlowBlackboard](Class-FlowBlackboard), which starts from the default values of these declarations when the playback creates it.
 
 Declare variables in [`FlowGraph.variables`](Class-FlowGraph#variables). [`FlowGraph.validate()`](Class-FlowGraph#validate) reports a variable node whose [`FlowVariableNode.variable_name`](Class-FlowVariableNode#variable_name) is not declared (`FlowGraphValidation.ISSUE_KIND_UNDECLARED_VARIABLE`).
 
@@ -66,7 +66,6 @@ graph->set_variables(variables);
 ## Property Descriptions
 
 ### default_value
-
 `Variant` **default_value** = `null`
 - `void set_default_value(value: Variant)`
 - `Variant get_default_value()`
@@ -74,7 +73,6 @@ graph->set_variables(variables);
 The initial value of the variable.
 
 ### description
-
 `String` **description** = `""`
 - `void set_description(value: String)`
 - `String get_description()`
@@ -82,7 +80,6 @@ The initial value of the variable.
 A free text that tells designers what the variable is for.
 
 ### name
-
 `StringName` **name** = `&""`
 - `void set_variable_name(value: StringName)`
 - `StringName get_variable_name()`
@@ -90,7 +87,6 @@ A free text that tells designers what the variable is for.
 The name of the variable, used by [`FlowVariableNode.variable_name`](Class-FlowVariableNode#variable_name) and as the key in [`FlowBlackboard.variables`](Class-FlowBlackboard#variables).
 
 ### type
-
 `Variant.Type` **type** = `0`
 - `void set_variable_type(value: Variant.Type)`
 - `Variant.Type get_variable_type()`

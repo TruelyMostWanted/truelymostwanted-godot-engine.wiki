@@ -75,7 +75,7 @@ public override void _Ready()
 }
 ```
 
-**Note:** A track with a time source follows it: `seek()` is not allowed, and the track finishes when the time passes `Subtitle.get_end_time()`. If the source stops early (a player that is stopped returns `0.0`), call `stop()`. If the object of the time source is freed, the track is canceled.
+**Note:** A track with a time source follows it: `seek()` is not allowed, and the track finishes when the time passes [`Subtitle.get_end_time()`](Class-Subtitle#get_end_time). If the source stops early (a player that is stopped returns `0.0`), call `stop()`. If the object of the time source is freed, the track is canceled.
 
 **Note:** Segments shorter than one frame can be missed.
 
@@ -160,14 +160,14 @@ Emitted by `play()` for the new track `track_id`, before its first segments.
 - `void set_captions_enabled(value: bool)`
 - `bool is_captions_enabled()`
 
-If `false`, closed captions (`SubtitleSegment.is_caption()`: sounds, reactions, music, lyrics) are skipped; speech is still shown. Changing it updates all tracks at once.
+If `false`, closed captions ([`SubtitleSegment.is_caption()`](Class-SubtitleSegment#is_caption): sounds, reactions, music, lyrics) are skipped; speech is still shown. Changing it updates all tracks at once.
 
 ### enabled
 `bool` **enabled**
 - `void set_enabled(value: bool)`
 - `bool is_enabled()`
 
-If `false`, no segment is shown: tracks keep running and finish, but emit no `segment_started`. Changing it updates all tracks at once. Connect it to `AccessibilitySettings.subtitles_enabled` to follow the player's setting.
+If `false`, no segment is shown: tracks keep running and finish, but emit no `segment_started`. Changing it updates all tracks at once. Connect it to [`AccessibilitySettings.subtitles_enabled`](Class-AccessibilitySettings#subtitles_enabled) to follow the player's setting.
 
 ## Method Descriptions
 
@@ -179,7 +179,7 @@ Returns the segments of track `track_id` that are visible now, in the order of t
 ### get_display_text
 `String` **get_display_text**(subtitle: `Subtitle`, segment: `SubtitleSegment`, bbcode: `bool` = `false`) const
 
-Returns the text to show for `segment`: translated if `Subtitle.auto_translate` of `subtitle` is enabled, then decorated by `SubtitleSegment.kind` (`[Applause]` for sounds and reactions, `♪ … ♪` for music and lyrics, line by line). With `bbcode`, brackets in the text are escaped for [RichTextLabel](https://docs.godotengine.org/en/stable/classes/class_richtextlabel.html), and off-screen and narration segments are put in `[i]`. `subtitle` may be `null`.
+Returns the text to show for `segment`: translated if [`Subtitle.auto_translate`](Class-Subtitle#auto_translate) of `subtitle` is enabled, then decorated by [`SubtitleSegment.kind`](Class-SubtitleSegment#kind) (`[Applause]` for sounds and reactions, `♪ … ♪` for music and lyrics, line by line). With `bbcode`, brackets in the text are escaped for [RichTextLabel](https://docs.godotengine.org/en/stable/classes/class_richtextlabel.html), and off-screen and narration segments are put in `[i]`. `subtitle` may be `null`.
 
 ### get_track_ids
 `PackedInt32Array` **get_track_ids**() const

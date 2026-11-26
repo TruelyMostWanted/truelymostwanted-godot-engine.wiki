@@ -26,7 +26,8 @@ The CSV form of [InputActions](Class-InputActions): one [InputMapSettingsEventRo
 ## Property Descriptions
 
 ### actions
-
-`InputMapSettingsEventRow[]` actions
+`InputMapSettingsEventRow[]` **actions** = `[]`
+- `void set_actions(value: InputMapSettingsEventRow[])`
+- `InputMapSettingsEventRow[] get_actions()`
 
 The rows, one per event. The list is called `actions` like the list of the settings.

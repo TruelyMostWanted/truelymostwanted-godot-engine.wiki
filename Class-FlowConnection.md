@@ -20,7 +20,7 @@ A read-only view of one connection of a [FlowGraph](Class-FlowGraph).
 
 ## Description
 
-A [FlowConnection](Class-FlowConnection) names the two ends of a connection: the output port of one node and the input port of another node. The graph creates these objects on demand in [`FlowGraph.get_connections()`](Class-FlowGraph#get_connections), [`FlowGraph.get_output_connections()`](Class-FlowGraph#get_output_connections) and [`FlowGraph.get_input_connections()`](Class-FlowGraph#get_input_connections). They are snapshots: changing one is not possible, and a later change of the graph is not reflected in an object you already hold.
+A `FlowConnection` names the two ends of a connection: the output port of one node and the input port of another node. The graph creates these objects on demand in [`FlowGraph.get_connections()`](Class-FlowGraph#get_connections), [`FlowGraph.get_output_connections()`](Class-FlowGraph#get_output_connections) and [`FlowGraph.get_input_connections()`](Class-FlowGraph#get_input_connections). They are snapshots: changing one is not possible, and a later change of the graph is not reflected in an object you already hold.
 
 Create connections with [`FlowGraph.connect_nodes()`](Class-FlowGraph#connect_nodes) and remove them with [`FlowGraph.disconnect_nodes()`](Class-FlowGraph#disconnect_nodes).
 
@@ -64,35 +64,30 @@ for (int i = 0; i < connections.size(); i++) {
 ## Property Descriptions
 
 ### from_node_id
-
 `int` **from_node_id** = `-1`
 - `int get_from_node_id()`
 
 The id of the node whose output port is the source of the connection.
 
 ### from_port
-
 `StringName` **from_port** = `&""`
 - `StringName get_from_port()`
 
 The name of the output port on the source node.
 
 ### kind
-
 `FlowPort.PortKind` **kind** = `0`
 - `FlowPort.PortKind get_kind()`
 
 Whether the connection carries the execution (`FlowPort.PORT_KIND_FLOW`) or a value (`FlowPort.PORT_KIND_DATA`). It is the kind of the source port.
 
 ### to_node_id
-
 `int` **to_node_id** = `-1`
 - `int get_to_node_id()`
 
 The id of the node whose input port is the target of the connection.
 
 ### to_port
-
 `StringName` **to_port** = `&""`
 - `StringName get_to_port()`
 

@@ -10,14 +10,13 @@ Settings resource of [TTSPersonaSettingsServer](Class-TTSPersonaSettingsServer):
 1\. [Description](#description)<br>
 2\. [Tutorials](#tutorials)<br>
 3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [personas](#personas)
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [personas](#personas)
 <!-- /toc -->
 
 ## Description
 
-The data of the settings domain `"tts_personas"`: one [TTSPersonaSettings](Class-TTSPersonaSettings) per persona the player created or changed. The player's default persona is the entry with `TTSPersonaSettings.default` set, so the resource holds nothing but the list and [TTSPersonaSettingsServer](Class-TTSPersonaSettingsServer) can store it as CSV with one row per persona. [TTSPersonaSettingsServer](Class-TTSPersonaSettingsServer) keeps three copies of it (defaults, applied and pending values, see `SettingsServer.get_settings()`); use the methods of [TTSPersonaSettingsServer](Class-TTSPersonaSettingsServer) and [ListSettingsServer](Class-ListSettingsServer) to change the entries.
+The data of the settings domain `"tts_personas"`: one [TTSPersonaSettings](Class-TTSPersonaSettings) per persona the player created or changed. The player's default persona is the entry with [`TTSPersonaSettings.default`](Class-TTSPersonaSettings#default) set, so the resource holds nothing but the list and [TTSPersonaSettingsServer](Class-TTSPersonaSettingsServer) can store it as CSV with one row per persona. [TTSPersonaSettingsServer](Class-TTSPersonaSettingsServer) keeps three copies of it (defaults, applied and pending values, see [`SettingsServer.get_settings()`](Class-SettingsServer#get_settings)); use the methods of [TTSPersonaSettingsServer](Class-TTSPersonaSettingsServer) and [ListSettingsServer](Class-ListSettingsServer) to change the entries.
 
 **C++ (GDExtension)**
 ```cpp
@@ -41,17 +40,13 @@ for (int i = 0; i < personas.size(); i++) {
 
 | Type | Name | Default |
 |---|---|---|
-| `Array[TTSPersonaSettings]` | [personas](#personas) | `[]` |
-
-## Methods
-
-None.
+| `TTSPersonaSettings[]` | [personas](#personas) | `[]` |
 
 ## Property Descriptions
 
 ### personas
-`Array[TTSPersonaSettings]` **personas** = `[]`
-- `void set_personas(value: Array[TTSPersonaSettings])`
-- `Array[TTSPersonaSettings] get_personas()`
+`TTSPersonaSettings[]` **personas** = `[]`
+- `void set_personas(value: TTSPersonaSettings[])`
+- `TTSPersonaSettings[] get_personas()`
 
-The entries, one per persona, identified by `TTSPersonaSettings.persona_name`.
+The entries, one per persona, identified by [`TTSPersonaSettings.persona_name`](Class-TTSPersonaSettings#persona_name).

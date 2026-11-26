@@ -1,6 +1,6 @@
 # PerformanceBudgetFailure
 
-**Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
+**Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 One failed rule of a [PerformanceBudget](Class-PerformanceBudget) check.
 
@@ -9,21 +9,20 @@ One failed rule of a [PerformanceBudget](Class-PerformanceBudget) check.
 
 1\. [Description](#description)<br>
 2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Enumerations](#enumerations)<br>
-&emsp;5.1\. [enum Reason](#enum-reason)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [get_actual_value](#get_actual_value)<br>
-&emsp;6.2\. [get_limit](#get_limit)<br>
-&emsp;6.3\. [get_message](#get_message)<br>
-&emsp;6.4\. [get_reason](#get_reason)<br>
-&emsp;6.5\. [get_rule](#get_rule)
+3\. [Methods](#methods)<br>
+4\. [Enumerations](#enumerations)<br>
+&emsp;4.1\. [enum Reason](#enum-reason)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [get_actual_value](#get_actual_value)<br>
+&emsp;5.2\. [get_limit](#get_limit)<br>
+&emsp;5.3\. [get_message](#get_message)<br>
+&emsp;5.4\. [get_reason](#get_reason)<br>
+&emsp;5.5\. [get_rule](#get_rule)
 <!-- /toc -->
 
 ## Description
 
-A [PerformanceBudgetFailure](Class-PerformanceBudgetFailure) is part of a [PerformanceBudgetResult](Class-PerformanceBudgetResult). It tells which rule failed, why, and the measured value.
+A `PerformanceBudgetFailure` is part of a [PerformanceBudgetResult](Class-PerformanceBudgetResult). It tells which rule failed, why, and the measured value.
 
 **C++ (GDExtension)**
 ```cpp
@@ -41,10 +40,6 @@ for (int i = 0; i < failures.size(); i++) {
 ## Tutorials
 
 - [Guide: Performance-Recorder](Performance-Recorder)
-
-## Properties
-
-None.
 
 ## Methods
 
@@ -77,7 +72,7 @@ Returns the measured value of the statistic. `0.0` with `REASON_COLUMN_MISSING` 
 ### get_limit
 `float` **get_limit**() const
 
-Returns the limit of the rule at the time of the check (`PerformanceBudgetRule.limit`).
+Returns the limit of the rule at the time of the check ([`PerformanceBudgetRule.limit`](Class-PerformanceBudgetRule#limit)).
 
 ### get_message
 `String` **get_message**() const

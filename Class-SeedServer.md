@@ -37,30 +37,34 @@ Holds one global seed and derives named random streams and noise generators from
 
 ## Description
 
-`SeedServer` holds one `global_seed`. Named random streams ([RandomNumberGenerator](https://docs.godotengine.org/en/stable/classes/class_randomnumbergenerator.html)) and noise generators (such as [FastNoiseLite](https://docs.godotengine.org/en/stable/classes/class_fastnoiselite.html)) derive their own seeds from it, so each system of a game draws from its own stream and does not change the numbers of another system. The same global seed gives the same numbers on every platform, in GDScript, C# and GDExtension.
+`SeedServer` holds one `global_seed`. Named random streams ([RandomNumberGenerator](https://docs.godotengine.org/en/stable/classes/class_randomnumbergenerator.html)) and noise generators (such as [FastNoiseLite](https://docs.godotengine.org/en/stable/classes/class_fastnoiselite.html)) derive their own seeds from it, so that each system of a game draws from its own stream and does not change the numbers of another system. The same global seed gives the same numbers on every platform, in GDScript, C# and GDExtension. This is useful for procedural worlds, replays, daily challenges and tests.
 
-The seed of a stream is derived from `global_seed` and the stream's name with fixed hashes: FNV-1a 64 over the UTF-8 bytes of the name, mixed with SplitMix64. Unlike `String.hash()`, these values do not change between engine versions.
-
-The singleton is `SeedServer` in GDScript, the static class `SeedServer` in C# (instance type `SeedServerInstance`) and `SeedServer::get_singleton()` in GDExtension.
+The seed of a stream is derived from `global_seed` and the stream's name with fixed hashes (FNV-1a 64 over the UTF-8 bytes of the name, mixed with SplitMix64). Unlike `String.hash()`, these values do not change between engine versions.
 
 **GDScript**
 ```gdscript
 SeedServer.set_seed_from_text("Daily-2026-11-23")
-var loot := SeedServer.get_rng("loot")
+var loot = SeedServer.get_rng("loot")
+var weather = SeedServer.get_rng("weather")
 print(loot.randi_range(1, 6)) # Always the same number for this text.
 
-var state := SeedServer.get_state() # Store with the save game.
-SeedServer.set_state(state)         # Continue exactly where the run was.
+# Save the state with the save game ...
+var state = SeedServer.get_state()
+# ... and restore it later: the streams continue exactly where they were.
+SeedServer.set_state(state)
 ```
 
 **C#**
 ```csharp
 SeedServer.SetSeedFromText("Daily-2026-11-23");
 RandomNumberGenerator loot = SeedServer.GetRng("loot");
+RandomNumberGenerator weather = SeedServer.GetRng("weather");
 GD.Print(loot.RandiRange(1, 6)); // Always the same number for this text.
 
-Godot.Collections.Dictionary state = SeedServer.GetState(); // Store with the save game.
-SeedServer.SetState(state);                                 // Continue exactly where the run was.
+// Save the state with the save game ...
+Godot.Collections.Dictionary state = SeedServer.GetState();
+// ... and restore it later: the streams continue exactly where they were.
+SeedServer.SetState(state);
 ```
 
 **C++ (GDExtension)**
@@ -74,7 +78,9 @@ Dictionary state = seeds->get_state();
 seeds->set_state(state);
 ```
 
-The methods of `SeedServer` are thread-safe. A single `RandomNumberGenerator` is not: use each stream from one thread only, or give each thread its own stream.
+**Note:** The methods of `SeedServer` are thread-safe. A single [RandomNumberGenerator](https://docs.godotengine.org/en/stable/classes/class_randomnumbergenerator.html) is not: use each stream from one thread only, or give each thread its own stream (for example `"worker_%d" % index`).
+
+**Note:** The numbers of a stream depend on the algorithm of [RandomNumberGenerator](https://docs.godotengine.org/en/stable/classes/class_randomnumbergenerator.html) (PCG32). If a future engine version changes that algorithm, the derived seeds stay the same, but the drawn numbers may differ.
 
 ## Tutorials
 
@@ -84,8 +90,8 @@ The methods of `SeedServer` are thread-safe. A single `RandomNumberGenerator` is
 
 | Type | Name | Default |
 |---|---|---|
-| `int` | [global_seed](#global_seed) | `0` |
-| `bool` | [seed_global_functions](#seed_global_functions) | `false` |
+| `int` | [global_seed](#global_seed) |  |
+| `bool` | [seed_global_functions](#seed_global_functions) |  |
 
 ## Methods
 
@@ -117,14 +123,18 @@ Emitted when `global_seed` is set, also by `set_seed_from_text()`, `randomize_se
 ## Property Descriptions
 
 ### global_seed
-`int` **global_seed** = `0`
+`int` **global_seed**
+- `void set_global_seed(value: int)`
+- `int get_global_seed()`
 
 The seed all streams and noise generators derive from. Setting it reseeds every stream and noise generator, so they start from the beginning, and emits `seed_changed`. It starts at `0`; call `randomize_seed()` for a random run.
 
 ### seed_global_functions
-`bool` **seed_global_functions** = `false`
+`bool` **seed_global_functions**
+- `void set_seed_global_functions(value: bool)`
+- `bool is_seed_global_functions()`
 
-If `true`, the global random functions (`randi()`, `randf()` and others; C#: `GD.Randi()`, `GD.Randf()`) are seeded with `global_seed` whenever it changes.
+If `true`, the global random functions (`randi()`, `randf()` and others) are seeded with `global_seed` whenever it changes.
 
 ## Method Descriptions
 
@@ -141,7 +151,9 @@ Returns the seed that a stream called `name` gets from the current `global_seed`
 ### get_noise
 `Resource` **get_noise**(name: `String`)
 
-Returns the noise generator called `name`. On first use a new `FastNoiseLite` is created and gets the seed derived from `global_seed` and `name`. Returns `null` if the engine was built without the noise module. Only the seed is managed; type, frequency and fractal settings are set by the caller. In C# cast the result: `SeedServer.GetNoise("terrain") as FastNoiseLite`.
+Returns the noise generator called `name`. On first use a new [FastNoiseLite](https://docs.godotengine.org/en/stable/classes/class_fastnoiselite.html) is created and gets the seed derived from `global_seed` and `name`. Returns `null` if the engine was built without the noise module. The return type is [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) because [Noise](https://docs.godotengine.org/en/stable/classes/class_noise.html) belongs to the optional noise module; cast it to [Noise](https://docs.godotengine.org/en/stable/classes/class_noise.html) or [FastNoiseLite](https://docs.godotengine.org/en/stable/classes/class_fastnoiselite.html).
+
+**Note:** Only the seed is managed. Other settings of the noise (type, frequency, fractal) are set by the caller.
 
 ### get_noise_names
 `PackedStringArray` **get_noise_names**() const
@@ -166,7 +178,7 @@ Returns the seed for `text` without setting it. The value is the same on every p
 ### get_state
 `Dictionary` **get_state**() const
 
-Returns the global seed and the state of every random stream as a `Dictionary` with the keys `"global_seed"` (`int`) and `"streams"` (a `Dictionary` of stream name to `RandomNumberGenerator.state`). Store it in a save game and pass it to `set_state()` to continue a run.
+Returns the global seed and the state of every random stream as a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) with the keys `"global_seed"` (`int`) and `"streams"` (a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) of stream name to `RandomNumberGenerator.state`). Store it in a save game and pass it to `set_state()` to continue a run.
 
 ### has_noise
 `bool` **has_noise**(name: `String`) const
@@ -181,14 +193,14 @@ Returns `true` if a random stream called `name` exists.
 ### randomize_seed
 `int` **randomize_seed**()
 
-Sets `global_seed` to a random value based on the time and returns it. Store the returned value to reproduce the run.
+Sets `global_seed` to a random value based on the time and returns it. Use it for a new, unpredictable run; store the returned value to reproduce it.
 
 ### register_noise
 `void` **register_noise**(name: `String`, noise: `Resource`)
 
-Registers `noise` under `name` and sets its seed from `global_seed` and `name`. `noise` can be any `Resource` with an integer property `seed`, for example `FastNoiseLite` or a noise class from a GDExtension. Replaces a noise generator with the same name.
+Registers `noise` under `name` and sets its seed from `global_seed` and `name`. `noise` can be any [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) with an integer property `seed`, for example [FastNoiseLite](https://docs.godotengine.org/en/stable/classes/class_fastnoiselite.html) or a noise class from a GDExtension. Replaces a noise generator with the same name.
 
-**Note:** The parameter is typed `Resource`, not `Noise`: `Noise` belongs to the optional noise module, which the core cannot depend on, and noise classes from a GDExtension do not have to inherit `Noise`.
+**Note:** The parameter is typed [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html), not [Noise](https://docs.godotengine.org/en/stable/classes/class_noise.html): [Noise](https://docs.godotengine.org/en/stable/classes/class_noise.html) belongs to the optional noise module, which the core cannot depend on, and noise classes from a GDExtension do not have to inherit [Noise](https://docs.godotengine.org/en/stable/classes/class_noise.html).
 
 ### remove_rng
 `void` **remove_rng**(name: `String`)
@@ -198,7 +210,7 @@ Removes the random stream called `name`. A later `get_rng()` with this name crea
 ### set_seed_from_text
 `int` **set_seed_from_text**(text: `String`)
 
-Sets `global_seed` to `get_seed_from_text(text)` and returns it. For example, `"Daily-2026-11-23"` gives every player the same daily challenge.
+Sets `global_seed` to `get_seed_from_text()` of `text` and returns it. For example, `"Daily-2026-11-23"` gives every player the same daily challenge.
 
 ### set_state
 `void` **set_state**(state: `Dictionary`)
@@ -208,4 +220,4 @@ Restores a state from `get_state()`: sets `global_seed`, reseeds all streams and
 ### unregister_noise
 `void` **unregister_noise**(name: `String`)
 
-Removes the noise generator called `name`.
+Removes the noise generator called `name`. A later `get_noise()` with this name creates a new [FastNoiseLite](https://docs.godotengine.org/en/stable/classes/class_fastnoiselite.html).

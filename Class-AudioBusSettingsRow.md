@@ -10,12 +10,11 @@ One bus in the settings file of [AudioBusSettingsServer](Class-AudioBusSettingsS
 1\. [Description](#description)<br>
 2\. [Tutorials](#tutorials)<br>
 3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [bus_name](#bus_name)<br>
-&emsp;5.2\. [mute](#mute)<br>
-&emsp;5.3\. [solo](#solo)<br>
-&emsp;5.4\. [volume_db](#volume_db)
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [bus_name](#bus_name)<br>
+&emsp;4.2\. [mute](#mute)<br>
+&emsp;4.3\. [solo](#solo)<br>
+&emsp;4.4\. [volume_db](#volume_db)
 <!-- /toc -->
 
 ## Description
@@ -36,10 +35,6 @@ None.
 | `bool` | [mute](#mute) | `false` |
 | `bool` | [solo](#solo) | `false` |
 | `float` | [volume_db](#volume_db) | `0.0` |
-
-## Methods
-
-None.
 
 ## Property Descriptions
 

@@ -23,7 +23,7 @@ The result of [`FlowGraph.validate()`](Class-FlowGraph#validate): a list of issu
 
 ## Description
 
-A [FlowGraphValidation](Class-FlowGraphValidation) lists the problems that [`FlowGraph.validate()`](Class-FlowGraph#validate) found. Each issue has a kind (`IssueKind`), the id of the node it is about and a message. Issues that are not about one node, such as a missing start node, use `FlowGraph.NODE_ID_NONE` as node id. The object is a snapshot and does not change when the graph changes.
+A `FlowGraphValidation` lists the problems that [`FlowGraph.validate()`](Class-FlowGraph#validate) found. Each issue has a kind (`IssueKind`), the id of the node it is about and a message. Issues that are not about one node, such as a missing start node, use `FlowGraph.NODE_ID_NONE` as node id. The object is a snapshot and does not change when the graph changes.
 
 `is_valid()` is `true` if there are no issues at all. Warnings of nodes (`ISSUE_KIND_NODE_WARNING`) count as issues too.
 
@@ -66,7 +66,7 @@ if (!validation->is_valid()) {
 | Return | Signature |
 |---|---|
 | `int` | [get_issue_count](#get_issue_count)() const |
-| `FlowGraphValidation.IssueKind` | [get_issue_kind](#get_issue_kind)(index: `int`) const |
+| `IssueKind` | [get_issue_kind](#get_issue_kind)(index: `int`) const |
 | `String` | [get_issue_message](#get_issue_message)(index: `int`) const |
 | `int` | [get_issue_node_id](#get_issue_node_id)(index: `int`) const |
 | `PackedInt32Array` | [get_issues_for_node](#get_issues_for_node)(node_id: `int`) const |
@@ -91,37 +91,31 @@ if (!validation->is_valid()) {
 ## Method Descriptions
 
 ### get_issue_count
-
 `int` **get_issue_count**() const
 
 Returns the number of issues.
 
 ### get_issue_kind
-
-`FlowGraphValidation.IssueKind` **get_issue_kind**(index: `int`) const
+`IssueKind` **get_issue_kind**(index: `int`) const
 
 Returns the kind of the issue at `index`. Returns `ISSUE_KIND_MAX` and prints an error if `index` is out of range.
 
 ### get_issue_message
-
 `String` **get_issue_message**(index: `int`) const
 
 Returns the human-readable, translatable message of the issue at `index`. Returns an empty string and prints an error if `index` is out of range.
 
 ### get_issue_node_id
-
 `int` **get_issue_node_id**(index: `int`) const
 
 Returns the id of the node the issue at `index` is about, or `FlowGraph.NODE_ID_NONE` if it is about the graph. Prints an error and returns `FlowGraph.NODE_ID_NONE` if `index` is out of range.
 
 ### get_issues_for_node
-
 `PackedInt32Array` **get_issues_for_node**(node_id: `int`) const
 
 Returns the indices of all issues about the node `node_id`, to use with `get_issue_kind()` and `get_issue_message()`. Use it to mark a node in an editor.
 
 ### is_valid
-
 `bool` **is_valid**() const
 
 Returns `true` if there are no issues.

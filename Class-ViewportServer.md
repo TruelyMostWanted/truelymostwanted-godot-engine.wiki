@@ -26,7 +26,7 @@ A registry of every [Viewport](https://docs.godotengine.org/en/stable/classes/cl
 
 Knows every [Viewport](https://docs.godotengine.org/en/stable/classes/class_viewport.html) (including [SubViewport](https://docs.godotengine.org/en/stable/classes/class_subviewport.html)s and [Window](https://docs.godotengine.org/en/stable/classes/class_window.html)s) that is inside the [SceneTree](https://docs.godotengine.org/en/stable/classes/class_scenetree.html), so settings and tools don't have to search the tree for them. It also finds the node behind a viewport [RID](https://docs.godotengine.org/en/stable/classes/class_rid.html) or a window ID.
 
-The graphics settings servers use it for `SettingsServer.VIEWPORT_TARGET_ALL_VIEWPORTS`, for example [RenderQualitySettingsServer.viewport_target](Class-RenderQualitySettingsServer#viewport_target).
+The graphics settings servers use it for `SettingsServer.VIEWPORT_TARGET_ALL_VIEWPORTS`, for example [`RenderQualitySettingsServer.viewport_target`](Class-RenderQualitySettingsServer#viewport_target).
 
 **GDScript**
 ```gdscript
@@ -72,9 +72,9 @@ The registry follows `SceneTree.node_added` and `SceneTree.node_removed`. It sta
 |---|---|
 | `Viewport` | [get_viewport_by_rid](#get_viewport_by_rid)(rid: `RID`) |
 | `int` | [get_viewport_count](#get_viewport_count)() |
-| `Array[Viewport]` | [get_viewports](#get_viewports)() |
+| `Viewport[]` | [get_viewports](#get_viewports)() |
 | `Window` | [get_window_by_id](#get_window_by_id)(window_id: `int`) |
-| `Array[Window]` | [get_windows](#get_windows)() |
+| `Window[]` | [get_windows](#get_windows)() |
 | `bool` | [has_viewport](#has_viewport)(viewport: `Viewport`) |
 
 ## Signals
@@ -100,7 +100,7 @@ Returns the registered viewport whose `Viewport.get_viewport_rid()` is `rid`, or
 Returns the number of viewports in the tree, windows included.
 
 ### get_viewports
-`Array[Viewport]` **get_viewports**()
+`Viewport[]` **get_viewports**()
 
 Returns every viewport in the tree, windows included, in the order they entered the tree. The root window comes first.
 
@@ -110,7 +110,7 @@ Returns every viewport in the tree, windows included, in the order they entered 
 Returns the window whose `Window.get_window_id()` is `window_id`, or `null` if no window in the tree has this ID. `0` (`DisplayServer.MAIN_WINDOW_ID`) is the root window. Embedded windows have no window ID of their own and are never returned.
 
 ### get_windows
-`Array[Window]` **get_windows**()
+`Window[]` **get_windows**()
 
 Returns every [Window](https://docs.godotengine.org/en/stable/classes/class_window.html) in the tree, in the order they entered the tree. The root window comes first.
 

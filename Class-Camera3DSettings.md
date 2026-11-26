@@ -10,27 +10,26 @@ Settings resource of [Camera3DSettingsServer](Class-Camera3DSettingsServer): fie
 1\. [Description](#description)<br>
 2\. [Tutorials](#tutorials)<br>
 3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [enabled](#enabled)<br>
-&emsp;5.2\. [far](#far)<br>
-&emsp;5.3\. [field_of_view](#field_of_view)<br>
-&emsp;5.4\. [head_bob_intensity](#head_bob_intensity)<br>
-&emsp;5.5\. [keep_aspect](#keep_aspect)<br>
-&emsp;5.6\. [motion_blur_intensity](#motion_blur_intensity)<br>
-&emsp;5.7\. [near](#near)<br>
-&emsp;5.8\. [shake_intensity](#shake_intensity)
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [enabled](#enabled)<br>
+&emsp;4.2\. [far](#far)<br>
+&emsp;4.3\. [field_of_view](#field_of_view)<br>
+&emsp;4.4\. [head_bob_intensity](#head_bob_intensity)<br>
+&emsp;4.5\. [keep_aspect](#keep_aspect)<br>
+&emsp;4.6\. [motion_blur_intensity](#motion_blur_intensity)<br>
+&emsp;4.7\. [near](#near)<br>
+&emsp;4.8\. [shake_intensity](#shake_intensity)
 <!-- /toc -->
 
 ## Description
 
-The data of the settings domain `"camera_3d"`. [Camera3DSettingsServer](Class-Camera3DSettingsServer) keeps three copies of it (defaults, applied and pending values, see `SettingsServer.get_settings()`) and stores it in `user://settings/camera.ini`. Change the values through the methods of [Camera3DSettingsServer](Class-Camera3DSettingsServer) or `SettingsServer.set_value()`, not on the resource, so that they are validated and applied.
+The data of the settings domain `"camera_3d"`. [Camera3DSettingsServer](Class-Camera3DSettingsServer) keeps three copies of it (defaults, applied and pending values, see [`SettingsServer.get_settings()`](Class-SettingsServer#get_settings)) and stores it in `user://settings/camera.ini`. Change the values through the methods of [Camera3DSettingsServer](Class-Camera3DSettingsServer) or [`SettingsServer.set_value()`](Class-SettingsServer#set_value), not on the resource, so that they are validated and applied.
 
 `enabled`, `field_of_view`, `keep_aspect`, `near` and `far` go to the [Camera3D](https://docs.godotengine.org/en/stable/classes/class_camera3d.html) nodes that [Camera3DSettingsServer](Class-Camera3DSettingsServer) manages. `shake_intensity`, `head_bob_intensity` and `motion_blur_intensity` are game-side values (`SettingsServer.SETTING_FLAG_NO_ENGINE_TARGET`): the engine has no camera shake, head bob or motion blur, so the game reads them.
 
 The setters store values as they are; [Camera3DSettingsServer](Class-Camera3DSettingsServer) clamps values out of range with a warning when they are set or loaded.
 
-It can also be used as the project defaults of the domain: save a [Camera3DSettings](Class-Camera3DSettings) as a `.tres` file and name it in the project setting `settings/defaults/camera`.
+It can also be used as the project defaults of the domain: save a `Camera3DSettings` as a `.tres` file and name it in the project setting `settings/defaults/camera_3d`.
 
 **Note:** This class does not exist when the engine is built with `disable_3d=yes`.
 
@@ -61,10 +60,6 @@ UtilityFunctions::print("FOV: ", applied->get_field_of_view(), ", far: ", applie
 | `float` | [motion_blur_intensity](#motion_blur_intensity) | `1.0` |
 | `float` | [near](#near) | `0.05` |
 | `float` | [shake_intensity](#shake_intensity) | `1.0` |
-
-## Methods
-
-None.
 
 ## Property Descriptions
 

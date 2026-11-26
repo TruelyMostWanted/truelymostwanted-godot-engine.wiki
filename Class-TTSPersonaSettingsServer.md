@@ -9,32 +9,31 @@ Settings server for the player's text-to-speech personas and the player's defaul
 
 1\. [Description](#description)<br>
 2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [add_persona](#add_persona)<br>
-&emsp;5.2\. [get_default_persona](#get_default_persona)<br>
-&emsp;5.3\. [get_missing_voice_personas](#get_missing_voice_personas)<br>
-&emsp;5.4\. [get_persona](#get_persona)<br>
-&emsp;5.5\. [get_persona_names](#get_persona_names)<br>
-&emsp;5.6\. [get_persona_value](#get_persona_value)<br>
-&emsp;5.7\. [has_persona](#has_persona)<br>
-&emsp;5.8\. [remove_persona](#remove_persona)<br>
-&emsp;5.9\. [set_default_persona](#set_default_persona)<br>
-&emsp;5.10\. [set_persona_value](#set_persona_value)
+3\. [Methods](#methods)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [add_persona](#add_persona)<br>
+&emsp;4.2\. [get_default_persona](#get_default_persona)<br>
+&emsp;4.3\. [get_missing_voice_personas](#get_missing_voice_personas)<br>
+&emsp;4.4\. [get_persona](#get_persona)<br>
+&emsp;4.5\. [get_persona_names](#get_persona_names)<br>
+&emsp;4.6\. [get_persona_value](#get_persona_value)<br>
+&emsp;4.7\. [has_persona](#has_persona)<br>
+&emsp;4.8\. [remove_persona](#remove_persona)<br>
+&emsp;4.9\. [set_default_persona](#set_default_persona)<br>
+&emsp;4.10\. [set_persona_value](#set_persona_value)
 <!-- /toc -->
 
 ## Description
 
-[TTSPersonaSettingsServer](Class-TTSPersonaSettingsServer) is the settings domain `"tts_personas"`: it stores the [TTSPersona](Class-TTSPersona)s the player created or changed (voice, language, volume, pitch, rate, interrupt) and the player's default persona, loads them when the game starts and applies them to [TTSServer](Class-TTSServer) (in `SettingsServer.APPLY_PHASE_SERVERS`).
+`TTSPersonaSettingsServer` is the settings domain `"tts_personas"`: it stores the [TTSPersona](Class-TTSPersona)s the player created or changed (voice, language, volume, pitch, rate, interrupt) and the player's default persona, loads them when the game starts and applies them to [TTSServer](Class-TTSServer) (in `SettingsServer.APPLY_PHASE_SERVERS`).
 
-The personas of the game stay unchanged. The player's personas are applied as *persona overrides* (`TTSServer.set_persona_override()`, `TTSServer.set_default_persona_override()`): `TTSServer.get_persona()`, `TTSServer.speak_with_persona()` and the default persona see the player's version first, even if the game adds its personas later (for example in `Node._ready()`). Removing the player's version (`remove_persona()`, `SettingsServer.reset_to_defaults()`) brings the game's persona back. The defaults of this domain are empty: only what the player created or changed is stored.
+The personas of the game stay unchanged. The player's personas are applied as *persona overrides* ([`TTSServer.set_persona_override()`](Class-TTSServer#set_persona_override), [`TTSServer.set_default_persona_override()`](Class-TTSServer#set_default_persona_override)): [`TTSServer.get_persona()`](Class-TTSServer#get_persona), [`TTSServer.speak_with_persona()`](Class-TTSServer#speak_with_persona) and the default persona see the player's version first, even if the game adds its personas later (for example in [`Node._ready()`](Class-Node#_ready)). Removing the player's version (`remove_persona()`, [`SettingsServer.reset_to_defaults()`](Class-SettingsServer#reset_to_defaults)) brings the game's persona back. The defaults of this domain are empty: only what the player created or changed is stored.
 
-The settings resource is a [TTSPersonaListSettings](Class-TTSPersonaListSettings) with one [TTSPersonaSettings](Class-TTSPersonaSettings) entry per persona, identified by `TTSPersonaSettings.persona_name`. The default persona is the entry with `TTSPersonaSettings.default` set, so the resource holds nothing but the list: with `ProjectSettings.settings/general/default_format`, or the format of the domain group `settings/<domain>/`, set to `ResourceTextSerializer.FORMAT_CSV`, the file `user://settings/tts_personas.csv` has one row per persona. The default file is `user://settings/tts_personas.ini`.
+The settings resource is a [TTSPersonaListSettings](Class-TTSPersonaListSettings) with one [TTSPersonaSettings](Class-TTSPersonaSettings) entry per persona, identified by [`TTSPersonaSettings.persona_name`](Class-TTSPersonaSettings#persona_name). The default persona is the entry with [`TTSPersonaSettings.default`](Class-TTSPersonaSettings#default) set, so the resource holds nothing but the list: with `ProjectSettings.settings/general/default_format`, or the format of the domain group `settings/<domain>/`, set to `ResourceTextSerializer.FORMAT_CSV`, the file `user://settings/tts_personas.csv` has one row per persona. The default file is `user://settings/tts_personas.ini`.
 
-A stored voice that does not exist on the current device is kept (it may exist on the player's other device). [TTSServer](Class-TTSServer) picks another voice then (see `TTSServer.resolve_voice_id()`), a warning is printed once per persona and voice, and `get_missing_voice_personas()` returns the persona, so an options menu can show it.
+A stored voice that does not exist on the current device is kept (it may exist on the player's other device). [TTSServer](Class-TTSServer) picks another voice then (see [`TTSServer.resolve_voice_id()`](Class-TTSServer#resolve_voice_id)), a warning is printed once per persona and voice, and `get_missing_voice_personas()` returns the persona, so an options menu can show it.
 
-The typed methods below go through `ListSettingsServer.set_entry_value()` or `ListSettingsServer.add_entry()`: in `SettingsServer.APPLY_MODE_IMMEDIATE` a change reaches [TTSServer](Class-TTSServer) at once and is saved at the end of the frame; in `SettingsServer.APPLY_MODE_MANUAL` it waits for `SettingsServer.apply()`.
+The typed methods below go through [`ListSettingsServer.set_entry_value()`](Class-ListSettingsServer#set_entry_value) or [`ListSettingsServer.add_entry()`](Class-ListSettingsServer#add_entry): in `SettingsServer.APPLY_MODE_IMMEDIATE` a change reaches [TTSServer](Class-TTSServer) at once and is saved at the end of the frame; in `SettingsServer.APPLY_MODE_MANUAL` it waits for [`SettingsServer.apply()`](Class-SettingsServer#apply).
 
 **GDScript**
 ```gdscript
@@ -59,22 +58,22 @@ func speak_line(text):
 public override void _Ready()
 {
     // The game's persona, shipped with the game.
-    var narrator = new TTSPersona();
+    var narrator = new TtsPersona();
     narrator.PersonaName = "narrator";
     narrator.Language = "en";
-    TTSServer.AddPersona(narrator);
+    TtsServer.AddPersona(narrator);
 }
 
 // Options menu: the player makes the narrator faster and chooses it as default.
 private void OnRateSliderValueChanged(double value)
 {
-    TTSPersonaSettingsServer.SetPersonaValue("narrator", "rate", value);
-    TTSPersonaSettingsServer.SetDefaultPersona("narrator");
+    TtsPersonaSettingsServer.SetPersonaValue("narrator", "rate", value);
+    TtsPersonaSettingsServer.SetDefaultPersona("narrator");
 }
 
 private void SpeakLine(string text)
 {
-    TTSServer.SpeakWithPersona(text, "narrator"); // Uses the player's narrator.
+    TtsServer.SpeakWithPersona(text, "narrator"); // Uses the player's narrator.
 }
 ```
 
@@ -97,10 +96,6 @@ TTSServer::get_singleton()->speak_with_persona("Welcome!", "narrator");
 - [Guide: Text-to-Speech](Text-to-Speech)
 - [Guide: Settings-Servers](Settings-Servers)
 
-## Properties
-
-None.
-
 ## Methods
 
 | Return | Signature |
@@ -121,31 +116,31 @@ None.
 ### add_persona
 `void` **add_persona**(persona: `TTSPersona`)
 
-Stores a copy of `persona` as the player's persona under its `TTSPersona.persona_name`. An entry with the same name is replaced (its position and its `TTSPersonaSettings.default` flag stay). If the game has a persona with this name, the player's version replaces it in [TTSServer](Class-TTSServer). Reports an error if `persona` is `null` or has no name.
+Stores a copy of `persona` as the player's persona under its [`TTSPersona.persona_name`](Class-TTSPersona#persona_name). An entry with the same name is replaced (its position and its [`TTSPersonaSettings.default`](Class-TTSPersonaSettings#default) flag stay). If the game has a persona with this name, the player's version replaces it in [TTSServer](Class-TTSServer). Reports an error if `persona` is `null` or has no name.
 
 Changing `persona` later does not change the stored entry; call `add_persona()` again or use `set_persona_value()`.
 
 ### get_default_persona
 `StringName` **get_default_persona**() const
 
-Returns the name of the player's default persona, or an empty [StringName](https://docs.godotengine.org/en/stable/classes/class_stringname.html) if the player has not chosen one (then the default persona of the game is used, see `TTSServer.set_default_persona()`).
+Returns the name of the player's default persona, or an empty [StringName](https://docs.godotengine.org/en/stable/classes/class_stringname.html) if the player has not chosen one (then the default persona of the game is used, see [`TTSServer.set_default_persona()`](Class-TTSServer#set_default_persona)).
 
 ### get_missing_voice_personas
 `PackedStringArray` **get_missing_voice_personas**() const
 
-Returns the names of the stored personas whose `TTSPersonaSettings.voice` is set but does not exist on the current device (by voice ID or voice name). [TTSServer](Class-TTSServer) uses another voice for them (see `TTSServer.resolve_voice_id()`).
+Returns the names of the stored personas whose [`TTSPersonaSettings.voice`](Class-TTSPersonaSettings#voice) is set but does not exist on the current device (by voice ID or voice name). [TTSServer](Class-TTSServer) uses another voice for them (see [`TTSServer.resolve_voice_id()`](Class-TTSServer#resolve_voice_id)).
 
 Returns an empty array while the device reports no voices at all: text to speech is not available, or on the Web the voice list is still loading.
 
 ### get_persona
 `TTSPersona` **get_persona**(name: `StringName`) const
 
-Returns a new [TTSPersona](Class-TTSPersona) with the stored values of the player's persona called `name` (pending values, see `SettingsServer.get_settings()`), or `null` if the player has no such persona. Changing the returned persona does not change the settings.
+Returns a new [TTSPersona](Class-TTSPersona) with the stored values of the player's persona called `name` (pending values, see [`SettingsServer.get_settings()`](Class-SettingsServer#get_settings)), or `null` if the player has no such persona. Changing the returned persona does not change the settings.
 
 ### get_persona_names
 `PackedStringArray` **get_persona_names**() const
 
-Returns the names of the player's personas, in the order of the list. The personas of the game that the player has not changed are not included; see `TTSServer.get_persona_names()` for all personas.
+Returns the names of the player's personas, in the order of the list. The personas of the game that the player has not changed are not included; see [`TTSServer.get_persona_names()`](Class-TTSServer#get_persona_names) for all personas.
 
 ### get_persona_value
 `Variant` **get_persona_value**(name: `StringName`, property: `StringName`) const
@@ -165,7 +160,7 @@ Removes the player's persona called `name`. If the game has a persona with this 
 ### set_default_persona
 `void` **set_default_persona**(name: `StringName`)
 
-Makes the persona called `name` the player's default persona: `TTSServer.speak()` without a persona uses it. If the player has no persona with this name yet, the entry is created from the game's persona in [TTSServer](Class-TTSServer) (a copy of its current values). Reports an error if there is no such persona. An empty `name` removes the player's choice, so the default persona of the game is used again.
+Makes the persona called `name` the player's default persona: [`TTSServer.speak()`](Class-TTSServer#speak) without a persona uses it. If the player has no persona with this name yet, the entry is created from the game's persona in [TTSServer](Class-TTSServer) (a copy of its current values). Reports an error if there is no such persona. An empty `name` removes the player's choice, so the default persona of the game is used again.
 
 ### set_persona_value
 `void` **set_persona_value**(name: `StringName`, property: `StringName`, value: `Variant`)

@@ -32,9 +32,9 @@ The colors of an accessibility color scheme for the GUI.
 
 ## Description
 
-A color scheme that [AccessibilitySettingsServer](Class-AccessibilitySettingsServer) turns into an overlay theme for the root window: `text_color` and `field_text_color` for the font colors, `selection_color` for selections, `surface_color` and `border_color` for panels and normal buttons, `accent_color` and `accent_border_color` for hovered, pressed and selected states, `focus_color` for the focus outline, `border_width` for all borders. `ok_color`, `problem_color` and `caution_color` are for the game: read them with `AccessibilitySettingsServer.get_scheme_color()`.
+A color scheme that [AccessibilitySettingsServer](Class-AccessibilitySettingsServer) turns into an overlay theme for the root window: `text_color` and `field_text_color` for the font colors, `selection_color` for selections, `surface_color` and `border_color` for panels and normal buttons, `accent_color` and `accent_border_color` for hovered, pressed and selected states, `focus_color` for the focus outline, `border_width` for all borders. `ok_color`, `problem_color` and `caution_color` are for the game: read them with [`AccessibilitySettingsServer.get_scheme_color()`](Class-AccessibilitySettingsServer#get_scheme_color).
 
-Two schemes are built in (`create_high_contrast_dark()`, `create_high_contrast_light()`). For an own scheme, save an [AccessibilityColorScheme](Class-AccessibilityColorScheme) as a `.tres` file and set its path with `AccessibilitySettingsServer.set_custom_color_scheme_path()` and `AccessibilitySettingsServer.COLOR_SCHEME_CUSTOM`.
+Two schemes are built in (`create_high_contrast_dark()`, `create_high_contrast_light()`). For an own scheme, save an `AccessibilityColorScheme` as a `.tres` file and set its path with [`AccessibilitySettingsServer.set_custom_color_scheme_path()`](Class-AccessibilitySettingsServer#set_custom_color_scheme_path) and `AccessibilitySettingsServer.COLOR_SCHEME_CUSTOM`.
 
 The default values are the dark high-contrast scheme.
 

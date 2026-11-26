@@ -2,7 +2,7 @@
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
-Encoder options for saving an `ImageTexture` or an `Image` to an image file with `ResourceSaver.save()`.
+Encoder options for saving an [ImageTexture](https://docs.godotengine.org/en/stable/classes/class_imagetexture.html) or an [Image](https://docs.godotengine.org/en/stable/classes/class_image.html) to an image file with [`ResourceSaver.save()`](Class-ResourceSaver#save).
 
 <!-- toc -->
 **Contents**
@@ -24,25 +24,24 @@ Encoder options for saving an `ImageTexture` or an `Image` to an image file with
 
 ## Description
 
-`ResourceSaver.save()` writes an `ImageTexture` or an `Image` to `.png`, `.jpg`, `.jpeg`, `.webp`, `.exr` and `.dds` files. Its flags cannot carry encoder settings, so they are set in an `ImageSaveOptions` that is attached to the saved resource with [attach_to](#attach_to). Without attached options, the defaults of `Image.save_jpg()`, `Image.save_webp()` and `Image.save_exr()` are used. PNG and DDS have no options.
+[`ResourceSaver.save()`](Class-ResourceSaver#save) writes an [ImageTexture](https://docs.godotengine.org/en/stable/classes/class_imagetexture.html) or an [Image](https://docs.godotengine.org/en/stable/classes/class_image.html) to .png, .jpg, .jpeg, .webp, .exr and .dds files. Its flags cannot carry encoder settings, so they are set in an `ImageSaveOptions` that is attached to the saved resource with `attach_to()`. Without attached options, the defaults of `Image.save_jpg()`, `Image.save_webp()` and `Image.save_exr()` are used. PNG and DDS have no options.
 
 The options are stored as metadata on the resource (key `image_save_options`). They are not shared between resources and not global, so saving from several threads at once is safe. If the resource itself is saved as `.tres` or `.res`, the attached options are saved with it.
 
-Encoders that are disabled in a custom build (for example `module_webp_enabled=no`) are not available; saving to their extension then fails with `ERR_FILE_UNRECOGNIZED`.
-
 **GDScript**
 ```gdscript
-var image := Image.create_empty(64, 64, false, Image.FORMAT_RGBA8)
+var image = Image.create_empty(64, 64, false, Image.FORMAT_RGBA8)
 image.fill(Color.CORNFLOWER_BLUE)
-var texture := ImageTexture.create_from_image(image)
+var texture = ImageTexture.create_from_image(image)
 
-var options := ImageSaveOptions.new()
+var options = ImageSaveOptions.new()
 options.webp_lossy = true
 options.webp_quality = 0.8
 options.attach_to(texture)
 ResourceSaver.save(texture, "user://textures/blue.webp")
 
-ImageSaveOptions.detach_from(texture)  # Back to the defaults.
+# Back to the defaults.
+ImageSaveOptions.detach_from(texture)
 ```
 
 **C#**
@@ -57,7 +56,8 @@ options.WebpQuality = 0.8f;
 options.AttachTo(texture);
 ResourceSaver.Save(texture, "user://textures/blue.webp");
 
-ImageSaveOptions.DetachFrom(texture); // Back to the defaults.
+// Back to the defaults.
+ImageSaveOptions.DetachFrom(texture);
 ```
 
 **C++ (GDExtension)**
@@ -75,6 +75,8 @@ ResourceSaver::get_singleton()->save(texture, "user://textures/blue.webp");
 
 ImageSaveOptions::detach_from(texture); // Back to the defaults.
 ```
+
+**Note:** Encoders that are disabled in a custom build (for example `module_webp_enabled=no`) are not available; saving to their extension then fails with `ERR_FILE_UNRECOGNIZED`.
 
 ## Tutorials
 
@@ -100,53 +102,46 @@ ImageSaveOptions::detach_from(texture); // Back to the defaults.
 ## Property Descriptions
 
 ### exr_grayscale
-
 `bool` **exr_grayscale** = `false`
 - `void set_exr_grayscale(value: bool)`
 - `bool is_exr_grayscale()`
 
-If `true`, single-channel images (`FORMAT_R8`, `FORMAT_RH`, `FORMAT_RF`) are written to OpenEXR files as a grayscale channel instead of a red channel. Ignored for images with more than one channel. See `Image.save_exr()`.
+If `true`, single-channel images (`Image.FORMAT_R8`, `Image.FORMAT_RH`, `Image.FORMAT_RF`) are written to OpenEXR files as a grayscale channel instead of a red channel. Ignored for images with more than one channel. See `Image.save_exr()`.
 
 ### jpg_quality
-
 `float` **jpg_quality** = `0.75`
 - `void set_jpg_quality(value: float)`
 - `float get_jpg_quality()`
 
-Quality of JPEG files, between `0.0` (smallest file) and `1.0` (best quality). Values outside the range are rejected with an error. See `Image.save_jpg()`.
+Quality of JPEG files, between `0.0` (smallest file) and `1.0` (best quality). See `Image.save_jpg()`.
 
 ### webp_lossy
-
 `bool` **webp_lossy** = `false`
 - `void set_webp_lossy(value: bool)`
 - `bool is_webp_lossy()`
 
-If `true`, WebP files are compressed lossy with [webp_quality](#webp_quality). If `false`, they are lossless.
+If `true`, WebP files are compressed lossy with `webp_quality`. If `false`, they are lossless.
 
 ### webp_quality
-
 `float` **webp_quality** = `0.75`
 - `void set_webp_quality(value: float)`
 - `float get_webp_quality()`
 
-Quality of lossy WebP files, between `0.0` (smallest file) and `1.0` (best quality). Ignored for lossless WebP. Values outside the range are rejected with an error. See `Image.save_webp()`.
+Quality of lossy WebP files, between `0.0` (smallest file) and `1.0` (best quality). Ignored for lossless WebP. See `Image.save_webp()`.
 
 ## Method Descriptions
 
 ### attach_to
-
 `void` **attach_to**(resource: `Resource`)
 
-Attaches these options to `resource` (an `ImageTexture` or an `Image`). `ResourceSaver.save()` uses them whenever it writes `resource` to an image file. Later changes to these options apply to the next save. Replaces options attached before.
+Attaches these options to `resource` (an [ImageTexture](https://docs.godotengine.org/en/stable/classes/class_imagetexture.html) or an [Image](https://docs.godotengine.org/en/stable/classes/class_image.html)). [`ResourceSaver.save()`](Class-ResourceSaver#save) uses them whenever it writes `resource` to an image file. Later changes to these options apply to the next save. Replaces options attached before.
 
 ### detach_from
-
 `void` **detach_from**(resource: `Resource`) static
 
 Removes the options attached to `resource`, if any. Its next save uses the default options.
 
 ### get_attached
-
 `ImageSaveOptions` **get_attached**(resource: `Resource`) static
 
-Returns the options attached to `resource` with [attach_to](#attach_to), or `null` if there are none.
+Returns the options attached to `resource` with `attach_to()`, or `null` if there are none.

@@ -1,6 +1,6 @@
 # SubtitlePlayback
 
-**Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
+**Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Plays a [Subtitle](Class-Subtitle) against a time you provide and signals when segments start and end.
 
@@ -67,11 +67,11 @@ public override void _Process(double delta)
 }
 ```
 
-Times are playback times: the times of the segments plus `Subtitle.time_offset`, as in `Subtitle.get_segments_at()`. Finding the active segments costs a binary search over the segments sorted by start time. The segments need not be sorted in the [Subtitle](Class-Subtitle).
+Times are playback times: the times of the segments plus [`Subtitle.time_offset`](Class-Subtitle#time_offset), as in [`Subtitle.get_segments_at()`](Class-Subtitle#get_segments_at). Finding the active segments costs a binary search over the segments sorted by start time. The segments need not be sorted in the [Subtitle](Class-Subtitle).
 
-**Note:** The playback reports all segments. It does not check `SubtitleServer.enabled` or `SubtitleServer.captions_enabled`. To get the text to show for a segment, use `SubtitleServer.get_display_text()`.
+**Note:** The playback reports all segments. It does not check [`SubtitleServer.enabled`](Class-SubtitleServer#enabled) or [`SubtitleServer.captions_enabled`](Class-SubtitleServer#captions_enabled). To get the text to show for a segment, use [`SubtitleServer.get_display_text()`](Class-SubtitleServer#get_display_text).
 
-**Note:** The playback reads the segment times again whenever the [Subtitle](Class-Subtitle) emits `Resource.changed`. Changing the times of a single [SubtitleSegment](Class-SubtitleSegment) does not emit this signal on the [Subtitle](Class-Subtitle). Call `Subtitle.sort_segments()` or assign `subtitle` again after such a change.
+**Note:** The playback reads the segment times again whenever the [Subtitle](Class-Subtitle) emits `Resource.changed`. Changing the times of a single [SubtitleSegment](Class-SubtitleSegment) does not emit this signal on the [Subtitle](Class-Subtitle). Call [`Subtitle.sort_segments()`](Class-Subtitle#sort_segments) or assign `subtitle` again after such a change.
 
 ## Tutorials
 

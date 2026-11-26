@@ -19,9 +19,9 @@ The logic of one path prefix for [PathPrefixServer](Class-PathPrefixServer).
 
 ## Description
 
-Extend this class to define how a path prefix such as `mods://` is turned into a real path on the current platform, and back. Register an instance with `PathPrefixServer.register_prefix()`.
+Extend this class to define how a path prefix such as `mods://` is turned into a real path on the current platform, and back. Register an instance with [`PathPrefixServer.register_prefix()`](Class-PathPrefixServer#register_prefix).
 
-The methods can be called from any thread, for example from `ResourceLoader` threads. They must be thread-safe and must not touch the scene tree. `_globalize()` may return a path with another prefix (`user://...`); the server resolves it as well.
+The methods can be called from any thread, for example from [ResourceLoader](Class-ResourceLoader) threads. They must be thread-safe and must not touch the scene tree.
 
 **GDScript**
 ```gdscript
@@ -29,26 +29,18 @@ class_name ModsPrefix
 extends PathPrefix
 
 func _globalize(path: String) -> String:
-	return "user://mods/" + path.trim_prefix("mods://")
-
-func _localize(global_path: String) -> String:
-	var root := ProjectSettings.globalize_path("user://mods")
-	return "mods://" + global_path.substr(root.length() + 1) if global_path.begins_with(root + "/") else ""
+	return OS.get_executable_path().get_base_dir().path_join("mods").path_join(path.trim_prefix("mods://"))
 ```
 
 **C#**
 ```csharp
+using Godot;
+
 public partial class ModsPrefix : PathPrefix
 {
     public override string _Globalize(string path)
     {
-        return "user://mods/" + path.TrimPrefix("mods://");
-    }
-
-    public override string _Localize(string globalPath)
-    {
-        string root = ProjectSettings.GlobalizePath("user://mods");
-        return globalPath.StartsWith(root + "/") ? "mods://" + globalPath.Substring(root.Length + 1) : "";
+        return OS.GetExecutablePath().GetBaseDir().PathJoin("mods").PathJoin(path.TrimPrefix("mods://"));
     }
 }
 ```
@@ -101,4 +93,4 @@ Returns `true` if paths with this prefix cannot be written to. Optional, `false`
 ### _localize
 `String` **_localize**(global_path: `String`) virtual const
 
-Returns the canonical prefixed path for the real path `global_path`, or an empty string if it does not belong to this prefix. Optional; without it `PathPrefixServer.localize()` does not map paths to this prefix.
+Returns the canonical prefixed path for the real path `global_path`, or an empty string if it does not belong to this prefix. Optional; without it [`PathPrefixServer.localize()`](Class-PathPrefixServer#localize) does not map paths to this prefix.

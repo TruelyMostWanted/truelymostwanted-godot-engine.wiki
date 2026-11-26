@@ -9,35 +9,34 @@ Registry of all [SettingsServer](Class-SettingsServer)s and entry point for star
 
 1\. [Description](#description)<br>
 2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [server_registered(domain: `StringName`)](#server_registereddomain-stringname)<br>
-&emsp;5.2\. [server_unregistered(domain: `StringName`)](#server_unregistereddomain-stringname)<br>
-&emsp;5.3\. [startup_applied(phase: `SettingsServer.ApplyPhase`)](#startup_appliedphase-settingsserverapplyphase)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [apply_all](#apply_all)<br>
-&emsp;6.2\. [get_domains](#get_domains)<br>
-&emsp;6.3\. [get_server](#get_server)<br>
-&emsp;6.4\. [get_servers](#get_servers)<br>
-&emsp;6.5\. [get_startup_phase](#get_startup_phase)<br>
-&emsp;6.6\. [get_storage_folder](#get_storage_folder)<br>
-&emsp;6.7\. [get_storage_format](#get_storage_format)<br>
-&emsp;6.8\. [has_dirty_servers](#has_dirty_servers)<br>
-&emsp;6.9\. [has_server](#has_server)<br>
-&emsp;6.10\. [load_all](#load_all)<br>
-&emsp;6.11\. [register_server](#register_server)<br>
-&emsp;6.12\. [reset_all_to_defaults](#reset_all_to_defaults)<br>
-&emsp;6.13\. [revert_all](#revert_all)<br>
-&emsp;6.14\. [save_all](#save_all)<br>
-&emsp;6.15\. [unregister_server](#unregister_server)
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+&emsp;4.1\. [server_registered(domain: `StringName`)](#server_registereddomain-stringname)<br>
+&emsp;4.2\. [server_unregistered(domain: `StringName`)](#server_unregistereddomain-stringname)<br>
+&emsp;4.3\. [startup_applied(phase: `SettingsServer.ApplyPhase`)](#startup_appliedphase-settingsserverapplyphase)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [apply_all](#apply_all)<br>
+&emsp;5.2\. [get_domains](#get_domains)<br>
+&emsp;5.3\. [get_server](#get_server)<br>
+&emsp;5.4\. [get_servers](#get_servers)<br>
+&emsp;5.5\. [get_startup_phase](#get_startup_phase)<br>
+&emsp;5.6\. [get_storage_folder](#get_storage_folder)<br>
+&emsp;5.7\. [get_storage_format](#get_storage_format)<br>
+&emsp;5.8\. [has_dirty_servers](#has_dirty_servers)<br>
+&emsp;5.9\. [has_server](#has_server)<br>
+&emsp;5.10\. [load_all](#load_all)<br>
+&emsp;5.11\. [register_server](#register_server)<br>
+&emsp;5.12\. [reset_all_to_defaults](#reset_all_to_defaults)<br>
+&emsp;5.13\. [revert_all](#revert_all)<br>
+&emsp;5.14\. [save_all](#save_all)<br>
+&emsp;5.15\. [unregister_server](#unregister_server)
 <!-- /toc -->
 
 ## Description
 
-[SettingsServerManager](Class-SettingsServerManager) keeps one [SettingsServer](Class-SettingsServer) per domain, finds them by name and has "all" methods (`load_all()`, `save_all()`, `apply_all()`, `revert_all()`, `reset_all_to_defaults()`) for menus such as "Reset all settings". It also starts the servers while the game starts: for each server it captures the defaults, loads the settings file and applies the values, so that the settings of the player are active before the first scene.
+`SettingsServerManager` keeps one [SettingsServer](Class-SettingsServer) per domain, finds them by name and has "all" methods (`load_all()`, `save_all()`, `apply_all()`, `revert_all()`, `reset_all_to_defaults()`) for menus such as "Reset all settings". It also starts the servers while the game starts: for each server it captures the defaults, loads the settings file and applies the values, so that the settings of the player are active before the first scene.
 
-**Startup phases.** A server is started in the phase returned by `SettingsServer.get_apply_phase()`:
+**Startup phases.** A server is started in the phase returned by [`SettingsServer.get_apply_phase()`](Class-SettingsServer#get_apply_phase):
 
 - `SettingsServer.APPLY_PHASE_PRE_DISPLAY`: right after the servers and modules are registered, before [DisplayServer](https://docs.godotengine.org/en/stable/classes/class_displayserver.html) is created. Values that the window needs at creation belong here.
 - `SettingsServer.APPLY_PHASE_SERVERS`: after the script languages are initialized and the default bus layout is loaded. This is the default.
@@ -116,10 +115,6 @@ manager->apply_all();
 
 - [Guide: Settings-Servers](Settings-Servers)
 
-## Properties
-
-None.
-
 ## Methods
 
 | Return | Signature |
@@ -127,7 +122,7 @@ None.
 | `Error` | [apply_all](#apply_all)() |
 | `PackedStringArray` | [get_domains](#get_domains)() const |
 | `SettingsServer` | [get_server](#get_server)(domain: `StringName`) const |
-| `Array[SettingsServer]` | [get_servers](#get_servers)() const |
+| `SettingsServer[]` | [get_servers](#get_servers)() const |
 | `SettingsServer.ApplyPhase` | [get_startup_phase](#get_startup_phase)() const |
 | `String` | [get_storage_folder](#get_storage_folder)() const |
 | `ResourceTextSerializer.Format` | [get_storage_format](#get_storage_format)() const |
@@ -159,7 +154,7 @@ Emitted after the servers of a startup phase were started. `phase` is a value of
 ### apply_all
 `Error` **apply_all**()
 
-Calls `SettingsServer.apply()` on every server. Returns the last error of a server, or `OK`.
+Calls [`SettingsServer.apply()`](Class-SettingsServer#apply) on every server. Returns the last error of a server, or `OK`.
 
 ### get_domains
 `PackedStringArray` **get_domains**() const
@@ -172,7 +167,7 @@ Returns the domain names of all registered servers, in the order of registration
 Returns the server of `domain`, or `null` if there is none.
 
 ### get_servers
-`Array[SettingsServer]` **get_servers**() const
+`SettingsServer[]` **get_servers**() const
 
 Returns all registered servers, in the order of registration.
 
@@ -189,12 +184,12 @@ Returns the folder of the settings files: `ProjectSettings.settings/general/fold
 ### get_storage_format
 `ResourceTextSerializer.Format` **get_storage_format**() const
 
-Returns the default text format of the settings files: `ProjectSettings.settings/general/default_format`. A domain with `settings/<domain>/override_format` uses its own `settings/<domain>/format` instead. A format name written by hand into `project.godot` (such as `"json"`) is accepted too; unknown values give `ResourceTextSerializer.FORMAT_INI`. A domain uses INI instead if it can't use the format: `ResourceTextSerializer.FORMAT_CSV` is only for a [ListSettingsServer](Class-ListSettingsServer) whose list fits into CSV, and a format whose module is missing is not available (see `ResourceTextSerializer.is_format_available()`).
+Returns the default text format of the settings files: `ProjectSettings.settings/general/default_format`. A domain with `settings/<domain>/override_format` uses its own `settings/<domain>/format` instead. A format name written by hand into `project.godot` (such as `"json"`) is accepted too; unknown values give `ResourceTextSerializer.FORMAT_INI`. A domain uses INI instead if it can't use the format: `ResourceTextSerializer.FORMAT_CSV` is only for a [ListSettingsServer](Class-ListSettingsServer) whose list fits into CSV, and a format whose module is missing is not available (see [`ResourceTextSerializer.is_format_available()`](Class-ResourceTextSerializer#is_format_available)).
 
 ### has_dirty_servers
 `bool` **has_dirty_servers**() const
 
-Returns `true` if any server has pending values that are not applied (see `SettingsServer.is_dirty()`).
+Returns `true` if any server has pending values that are not applied (see [`SettingsServer.is_dirty()`](Class-SettingsServer#is_dirty)).
 
 ### has_server
 `bool` **has_server**(domain: `StringName`) const
@@ -204,7 +199,7 @@ Returns `true` if a server is registered for `domain`.
 ### load_all
 `Error` **load_all**()
 
-Calls `SettingsServer.load()` on every server. A missing file (`ERR_FILE_NOT_FOUND`) is not an error here. Returns the last other error, or `OK`. The values are not applied; call `apply_all()`.
+Calls [`SettingsServer.load()`](Class-SettingsServer#load) on every server. A missing file (`ERR_FILE_NOT_FOUND`) is not an error here. Returns the last other error, or `OK`. The values are not applied; call `apply_all()`.
 
 ### register_server
 `Error` **register_server**(server: `SettingsServer`)
@@ -216,17 +211,17 @@ Registers `server` under its domain. Returns `ERR_INVALID_PARAMETER` if `server`
 ### reset_all_to_defaults
 `void` **reset_all_to_defaults**()
 
-Calls `SettingsServer.reset_to_defaults()` on every server.
+Calls [`SettingsServer.reset_to_defaults()`](Class-SettingsServer#reset_to_defaults) on every server.
 
 ### revert_all
 `void` **revert_all**()
 
-Calls `SettingsServer.revert()` on every server.
+Calls [`SettingsServer.revert()`](Class-SettingsServer#revert) on every server.
 
 ### save_all
 `Error` **save_all**()
 
-Calls `SettingsServer.save()` on every server. Returns the last error, or `OK`.
+Calls [`SettingsServer.save()`](Class-SettingsServer#save) on every server. Returns the last error, or `OK`.
 
 ### unregister_server
 `void` **unregister_server**(domain: `StringName`)

@@ -1,8 +1,8 @@
 # PCKBuildPlan
 
-**Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) **<** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+**Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
-The result of `PCKPackageExporter.plan_description()`.
+The result of [`PCKPackageExporter.plan_description()`](Class-PCKPackageExporter#plan_description).
 
 <!-- toc -->
 **Contents**
@@ -21,9 +21,7 @@ The result of `PCKPackageExporter.plan_description()`.
 
 ## Description
 
-A `PCKBuildPlan` is returned by [PCKPackageExporter](Class-PCKPackageExporter)`.plan_description()`. It tells how `PCKPackageExporter` builds the entries of one [PCKPackage](Class-PCKPackage) description, without building anything: which `res://` sources go through the export pipeline, which files are copied as they are, which paths are written as removals, which `.import`, `.remap` and `.uid` entries are skipped, and which entries can't be built. It is read-only after creation.
-
-**Note:** This class is only available in editor builds.
+A `PCKBuildPlan` is returned by [`PCKPackageExporter.plan_description()`](Class-PCKPackageExporter#plan_description). It tells how [PCKPackageExporter](Class-PCKPackageExporter) builds the entries of one [PCKPackage](Class-PCKPackage) description, without building anything: which `res://` sources go through the export pipeline, which files are copied as they are, which paths are written as removals, which `.import`, `.remap` and `.uid` entries are skipped, and which entries can't be built. It is read-only after creation.
 
 **GDScript**
 ```gdscript
@@ -35,13 +33,13 @@ if not plan.valid:
 
 **C#**
 ```csharp
-PCKBuildPlan plan = PCKPackageExporter.PlanDescription(description);
+PckBuildPlan plan = PckPackageExporter.PlanDescription(description);
 if (!plan.Valid)
 {
-    foreach (string message in plan.Errors)
-    {
-        GD.PushError(message);
-    }
+	foreach (string message in plan.Errors)
+	{
+		GD.PushError(message);
+	}
 }
 ```
 
@@ -55,13 +53,13 @@ if (!plan->is_valid()) {
 }
 ```
 
+**Note:** This class is only available in editor builds.
+
 ## Tutorials
 
 - [Guide: PCK Packages, Build a pack with the export pipeline](PCK-Packages#build-a-dlc-pack-with-imported-resources)
 
 ## Properties
-
-All properties are read-only.
 
 | Type | Name | Default |
 |---|---|---|
@@ -75,31 +73,37 @@ All properties are read-only.
 ## Property Descriptions
 
 ### errors
-`PackedStringArray` **errors** · getter `get_errors()`
+`PackedStringArray` **errors** = `PackedStringArray()`
+- `PackedStringArray get_errors()`
 
 One message per entry that can't be built: a delta patch, a `res://` source whose target is not its source path, or a `.import`, `.remap` or `.uid` entry listed without its source. For a null description, one message that says so. Nothing is built while this array is not empty.
 
 ### export_sources
-`PackedStringArray` **export_sources** · getter `get_export_sources()`
+`PackedStringArray` **export_sources** = `PackedStringArray()`
+- `PackedStringArray get_export_sources()`
 
 The `res://` sources that go through the export pipeline of the preset, in exported form for its platform. The target path of each is its source path without `res://`.
 
 ### raw_files
-`PackedStringArray` **raw_files** · getter `get_raw_files()`
+`PackedStringArray` **raw_files** = `PackedStringArray()`
+- `PackedStringArray get_raw_files()`
 
-The pack paths of the entries copied as they are: entries with data in memory, with a source outside `res://`, and entries read from `PCKPackage.base_pack`.
+The pack paths of the entries copied as they are: entries with data in memory, with a source outside `res://`, and entries read from [`PCKPackage.base_pack`](Class-PCKPackage#base_pack).
 
 ### removals
-`PackedStringArray` **removals** · getter `get_removals()`
+`PackedStringArray` **removals** = `PackedStringArray()`
+- `PackedStringArray get_removals()`
 
 The pack paths written as removal entries.
 
 ### skipped
-`PackedStringArray` **skipped** · getter `get_skipped()`
+`PackedStringArray` **skipped** = `PackedStringArray()`
+- `PackedStringArray get_skipped()`
 
 The pack paths of `.import`, `.remap` and `.uid` entries that are not written from the description, because the export writes them for their source in `export_sources`.
 
 ### valid
-`bool` **valid** · getter `is_valid()`
+`bool` **valid** = `true`
+- `bool is_valid()`
 
 `true` if `errors` is empty, so the description can be built.

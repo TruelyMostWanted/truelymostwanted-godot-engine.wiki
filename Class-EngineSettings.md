@@ -2,7 +2,7 @@
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
-Settings resource of [EngineSettingsServer]: frame rate limit, time scale, physics rate, audio speed and low-processor mode.
+Settings resource of [EngineSettingsServer](Class-EngineSettingsServer): frame rate limit, time scale, physics rate, audio speed and low-processor mode.
 
 <!-- toc -->
 **Contents**
@@ -10,26 +10,25 @@ Settings resource of [EngineSettingsServer]: frame rate limit, time scale, physi
 1\. [Description](#description)<br>
 2\. [Tutorials](#tutorials)<br>
 3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [audio_playback_speed_scale](#audio_playback_speed_scale)<br>
-&emsp;5.2\. [low_processor_mode](#low_processor_mode)<br>
-&emsp;5.3\. [low_processor_mode_sleep_usec](#low_processor_mode_sleep_usec)<br>
-&emsp;5.4\. [max_fps](#max_fps)<br>
-&emsp;5.5\. [max_physics_steps_per_frame](#max_physics_steps_per_frame)<br>
-&emsp;5.6\. [physics_interpolation](#physics_interpolation)<br>
-&emsp;5.7\. [physics_jitter_fix](#physics_jitter_fix)<br>
-&emsp;5.8\. [physics_ticks_per_second](#physics_ticks_per_second)<br>
-&emsp;5.9\. [time_scale](#time_scale)
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [audio_playback_speed_scale](#audio_playback_speed_scale)<br>
+&emsp;4.2\. [low_processor_mode](#low_processor_mode)<br>
+&emsp;4.3\. [low_processor_mode_sleep_usec](#low_processor_mode_sleep_usec)<br>
+&emsp;4.4\. [max_fps](#max_fps)<br>
+&emsp;4.5\. [max_physics_steps_per_frame](#max_physics_steps_per_frame)<br>
+&emsp;4.6\. [physics_interpolation](#physics_interpolation)<br>
+&emsp;4.7\. [physics_jitter_fix](#physics_jitter_fix)<br>
+&emsp;4.8\. [physics_ticks_per_second](#physics_ticks_per_second)<br>
+&emsp;4.9\. [time_scale](#time_scale)
 <!-- /toc -->
 
 ## Description
 
-The data of the settings domain `"engine"`. [EngineSettingsServer](Class-EngineSettingsServer) keeps three copies of it (defaults, applied and pending values, see `SettingsServer.get_settings()`) and stores it in `user://settings/engine.ini`. Change the values through the methods of [EngineSettingsServer](Class-EngineSettingsServer) or `SettingsServer.set_value()`, not on the resource, so that they are clamped and applied.
+The data of the settings domain `"engine"`. [EngineSettingsServer](Class-EngineSettingsServer) keeps three copies of it (defaults, applied and pending values, see [`SettingsServer.get_settings()`](Class-SettingsServer#get_settings)) and stores it in `user://settings/engine.ini`. Change the values through the methods of [EngineSettingsServer](Class-EngineSettingsServer) or [`SettingsServer.set_value()`](Class-SettingsServer#set_value), not on the resource, so that they are clamped and applied.
 
 The setters store values as they are; [EngineSettingsServer](Class-EngineSettingsServer) clamps values out of range with a warning when they are set or loaded. The Inspector shows the usual range of each value.
 
-It can also be used as the project defaults of the domain: save an [EngineSettings](Class-EngineSettings) as a `.tres` file and name it in the project setting `settings/defaults/engine`.
+It can also be used as the project defaults of the domain: save an `EngineSettings` as a `.tres` file and name it in the project setting `settings/defaults/engine`.
 
 **GDScript**
 ```gdscript
@@ -71,10 +70,6 @@ UtilityFunctions::print("Max FPS: ", applied->get_max_fps(), ", battery saver: "
 | `int` | [physics_ticks_per_second](#physics_ticks_per_second) | `60` |
 | `float` | [time_scale](#time_scale) | `1.0` |
 
-## Methods
-
-None besides the property accessors.
-
 ## Property Descriptions
 
 ### audio_playback_speed_scale
@@ -89,28 +84,28 @@ The playback speed of all audio, pushed to `AudioServer.playback_speed_scale`. V
 - `void set_low_processor_mode_enabled(value: bool)`
 - `bool is_low_processor_mode_enabled()`
 
-If `true`, the engine only redraws when something changes and sleeps between frames, pushed to `OS.low_processor_usage_mode`. Saves power in menus and calm scenes, but a game that animates every frame gains little.
+If `true`, the engine only redraws when something changes and sleeps between frames, pushed to [`OS.low_processor_usage_mode`](Class-OS#low_processor_usage_mode). Saves power in menus and calm scenes, but a game that animates every frame gains little.
 
 ### low_processor_mode_sleep_usec
 `int` **low_processor_mode_sleep_usec** = `6900`
 - `void set_low_processor_mode_sleep_usec(value: int)`
 - `int get_low_processor_mode_sleep_usec()`
 
-The time the engine sleeps between frames in low-processor mode, in microseconds, pushed to `OS.low_processor_usage_mode_sleep_usec`. Valid range: `0` to `1000000`. Has no effect in the Web export.
+The time the engine sleeps between frames in low-processor mode, in microseconds, pushed to [`OS.low_processor_usage_mode_sleep_usec`](Class-OS#low_processor_usage_mode_sleep_usec). Valid range: `0` to `1000000`. Has no effect in the Web export.
 
 ### max_fps
 `int` **max_fps** = `0`
 - `void set_max_fps(value: int)`
 - `int get_max_fps()`
 
-The frame rate limit, pushed to `Engine.max_fps`. `0` means unlimited. Negative values are clamped to `0`.
+The frame rate limit, pushed to [`Engine.max_fps`](Class-Engine#max_fps). `0` means unlimited. Negative values are clamped to `0`.
 
 ### max_physics_steps_per_frame
 `int` **max_physics_steps_per_frame** = `8`
 - `void set_max_physics_steps_per_frame(value: int)`
 - `int get_max_physics_steps_per_frame()`
 
-The maximum number of physics steps per rendered frame, pushed to `Engine.max_physics_steps_per_frame`. Valid range: `1` to `100`. A simulation value.
+The maximum number of physics steps per rendered frame, pushed to [`Engine.max_physics_steps_per_frame`](Class-Engine#max_physics_steps_per_frame). Valid range: `1` to `100`. A simulation value.
 
 ### physics_interpolation
 `bool` **physics_interpolation** = `false`
@@ -124,18 +119,18 @@ If `true`, physics objects are drawn between two physics ticks, pushed to `Scene
 - `void set_physics_jitter_fix(value: float)`
 - `float get_physics_jitter_fix()`
 
-The physics jitter fix threshold, pushed to `Engine.physics_jitter_fix`. Valid range: `0.0` to `2.0`. A simulation value.
+The physics jitter fix threshold, pushed to [`Engine.physics_jitter_fix`](Class-Engine#physics_jitter_fix). Valid range: `0.0` to `2.0`. A simulation value.
 
 ### physics_ticks_per_second
 `int` **physics_ticks_per_second** = `60`
 - `void set_physics_ticks_per_second(value: int)`
 - `int get_physics_ticks_per_second()`
 
-The physics rate, pushed to `Engine.physics_ticks_per_second`. Valid range: `1` to `1000`. A simulation value: changing it changes how the game behaves.
+The physics rate, pushed to [`Engine.physics_ticks_per_second`](Class-Engine#physics_ticks_per_second). Valid range: `1` to `1000`. A simulation value: changing it changes how the game behaves.
 
 ### time_scale
 `float` **time_scale** = `1.0`
 - `void set_time_scale(value: float)`
 - `float get_time_scale()`
 
-The game speed, pushed to `Engine.time_scale`. Valid range: `0.01` to `100.0`; `0` is not allowed as a stored value. A simulation value.
+The game speed, pushed to [`Engine.time_scale`](Class-Engine#time_scale). Valid range: `0.01` to `100.0`; `0` is not allowed as a stored value. A simulation value.

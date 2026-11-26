@@ -25,18 +25,18 @@ A line of dialogue in a [FlowGraph](Class-FlowGraph): who speaks and what.
 
 ## Description
 
-A [DialogueLineNode](Class-DialogueLineNode) holds one line of a dialogue: the [`speaker`](#speaker), the [`text`](#text) and optionally a [`voice`](#voice) recording and a [`subtitle`](#subtitle). It has the flow input `in` and the flow output `out`.
+A dialogue line node holds one line of a dialogue: the `speaker`, the `text` and optionally a `voice` recording and a `subtitle`. It has the flow input `in` and the flow output `out`.
 
-At runtime the node waits (`ENTER_RESULT_WAIT`). The game's dialogue UI shows the line when [`FlowGraphPlayback.node_waiting`](Class-FlowGraphPlayback#signals) reports it and calls [`FlowGraphPlayback.advance()`](Class-FlowGraphPlayback#advance) when the player continues. The engine has no dialogue UI node; the game builds its own. Because the waiting state lives in the playback, [`FlowGraphPlayback.set_state()`](Class-FlowGraphPlayback#set_state) shows the same line again after loading a savegame.
+At runtime the node waits (`FlowGraphPlayback.ENTER_RESULT_WAIT`). The game's dialogue UI shows the line when [`FlowGraphPlayback.node_waiting`](Class-FlowGraphPlayback#node_waiting) reports it and calls [`FlowGraphPlayback.advance()`](Class-FlowGraphPlayback#advance) when the player continues. The engine has no dialogue UI node; the game builds its own. Because the waiting state lives in the playback, [`FlowGraphPlayback.set_state()`](Class-FlowGraphPlayback#set_state) shows the same line again after loading a savegame.
 
-**Translation.** [`text`](#text) is either the sentence itself or a translation key such as `SHOP_HELLO` for a CSV translation. [`get_translated_text()`](#get_translated_text) translates it with [`Object.tr()`](https://docs.godotengine.org/en/stable/classes/class_object.html#class-object-method-tr) and [`translation_context`](#translation_context). The texts of a graph saved as `.tres`, `.res` or `.mmd` are collected by the POT generation of the project settings (Localization > POT Generation). Text with variables is formatted by the UI, for example with [`String.format()`](https://docs.godotengine.org/en/stable/classes/class_string.html#class-string-method-format) and the blackboard variables.
+**Translation.** `text` is either the sentence itself or a translation key such as `SHOP_HELLO` for a CSV translation. `get_translated_text()` translates it with `Object.tr()` and `translation_context`. The texts of a graph saved as `.tres`, `.res` or `.mmd` are collected by the POT generation of the project settings (Localization > POT Generation). Text with variables is formatted by the UI, for example with `String.format()` and the blackboard variables.
 
 **GDScript**
 ```gdscript
 func _on_node_waiting(node_id: int, node: FlowNode) -> void:
 	if node is DialogueLineNode:
 		name_label.text = node.get_translated_speaker_name()
-		text_label.text = node.get_translated_text().format(playback.get_blackboard().get_variables())
+		text_label.text = node.get_translated_text().format(playback.get_blackboard().variables)
 		if node.voice:
 			voice_player.stream = node.voice
 			voice_player.play()
@@ -49,16 +49,16 @@ func _on_continue_pressed() -> void:
 ```csharp
 private void OnNodeWaiting(long nodeId, FlowNode node)
 {
-    if (node is DialogueLineNode line)
-    {
-        _nameLabel.Text = line.GetTranslatedSpeakerName();
-        _textLabel.Text = line.GetTranslatedText();
-    }
+	if (node is DialogueLineNode line)
+	{
+		_nameLabel.Text = line.GetTranslatedSpeakerName();
+		_textLabel.Text = line.GetTranslatedText();
+	}
 }
 
 private void OnContinuePressed()
 {
-    _playback.Advance();
+	_playback.Advance();
 }
 ```
 
@@ -87,10 +87,10 @@ void Dialogue::_on_continue_pressed() {
 |---|---|---|
 | `StringName` | [speaker](#speaker) | `&""` |
 | `String` | [speaker_name](#speaker_name) | `""` |
-| `Subtitle` | [subtitle](#subtitle) | `null` |
+| `Subtitle` | [subtitle](#subtitle) |  |
 | `String` | [text](#text) | `""` |
 | `StringName` | [translation_context](#translation_context) | `&""` |
-| [AudioStream](https://docs.godotengine.org/en/stable/classes/class_audiostream.html) | [voice](#voice) | `null` |
+| `AudioStream` | [voice](#voice) |  |
 
 ## Methods
 
@@ -102,31 +102,27 @@ void Dialogue::_on_continue_pressed() {
 ## Property Descriptions
 
 ### speaker
-
 `StringName` **speaker** = `&""`
 - `void set_speaker(value: StringName)`
 - `StringName get_speaker()`
 
-The id of the speaker for the game, for example to pick a portrait, a color or a voice bus. Not shown to the player; see [`speaker_name`](#speaker_name).
+The id of the speaker for the game, for example to pick a portrait, a color or a voice bus. Not shown to the player; see `speaker_name`.
 
 ### speaker_name
-
 `String` **speaker_name** = `""`
 - `void set_speaker_name(value: String)`
 - `String get_speaker_name()`
 
-The name of the speaker as shown to the player. Translatable, see [`get_translated_speaker_name()`](#get_translated_speaker_name).
+The name of the speaker as shown to the player. Translatable, see `get_translated_speaker_name()`.
 
 ### subtitle
-
-`Subtitle` **subtitle** = `null`
+`Subtitle` **subtitle**
 - `void set_subtitle(value: Subtitle)`
 - `Subtitle get_subtitle()`
 
-Optional subtitles for [`voice`](#voice), for example to show the line in sync with the recording.
+Optional subtitles for `voice`, for example to show the line in sync with the recording.
 
 ### text
-
 `String` **text** = `""`
 - `void set_text(value: String)`
 - `String get_text()`
@@ -134,16 +130,14 @@ Optional subtitles for [`voice`](#voice), for example to show the line in sync w
 The text of the line, or a translation key. An empty text is a configuration warning.
 
 ### translation_context
-
 `StringName` **translation_context** = `&""`
 - `void set_translation_context(value: StringName)`
 - `StringName get_translation_context()`
 
-The translation context of [`text`](#text) and [`speaker_name`](#speaker_name), for texts that are the same in the source language but need different translations.
+The translation context of `text` and `speaker_name`, for texts that are the same in the source language but need different translations.
 
 ### voice
-
-[AudioStream](https://docs.godotengine.org/en/stable/classes/class_audiostream.html) **voice** = `null`
+`AudioStream` **voice**
 - `void set_voice(value: AudioStream)`
 - `AudioStream get_voice()`
 
@@ -152,13 +146,11 @@ Optional voice recording of the line. The node does not play it; the dialogue UI
 ## Method Descriptions
 
 ### get_translated_speaker_name
-
 `String` **get_translated_speaker_name**() const
 
-Returns [`speaker_name`](#speaker_name) translated with [`translation_context`](#translation_context), or [`speaker`](#speaker) if [`speaker_name`](#speaker_name) is empty.
+Returns `speaker_name` translated with `translation_context`, or `speaker` if `speaker_name` is empty.
 
 ### get_translated_text
-
 `String` **get_translated_text**() const
 
-Returns [`text`](#text) translated with [`translation_context`](#translation_context) through [`Object.tr()`](https://docs.godotengine.org/en/stable/classes/class_object.html#class-object-method-tr). Returns [`text`](#text) unchanged if there is no translation for the current locale.
+Returns `text` translated with `translation_context` through `Object.tr()`. Returns `text` unchanged if there is no translation for the current locale.

@@ -26,7 +26,8 @@ The file form of [InputActions](Class-InputActions) in the settings files of [In
 ## Property Descriptions
 
 ### actions
-
-`InputMapSettingsRow[]` actions
+`InputMapSettingsRow[]` **actions** = `[]`
+- `void set_actions(value: InputMapSettingsRow[])`
+- `InputMapSettingsRow[] get_actions()`
 
 The actions, one row each.

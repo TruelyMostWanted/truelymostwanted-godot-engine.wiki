@@ -1,6 +1,6 @@
 # PerformanceBudgetRule
 
-**Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
+**Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 One limit of a [PerformanceBudget](Class-PerformanceBudget).
 
@@ -13,18 +13,18 @@ One limit of a [PerformanceBudget](Class-PerformanceBudget).
 4\. [Methods](#methods)<br>
 5\. [Enumerations](#enumerations)<br>
 &emsp;5.1\. [enum Statistic](#enum-statistic)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [get_description](#get_description)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [column](#column)<br>
-&emsp;7.2\. [limit](#limit)<br>
-&emsp;7.3\. [percentile](#percentile)<br>
-&emsp;7.4\. [statistic](#statistic)
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [column](#column)<br>
+&emsp;6.2\. [limit](#limit)<br>
+&emsp;6.3\. [percentile](#percentile)<br>
+&emsp;6.4\. [statistic](#statistic)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [get_description](#get_description)
 <!-- /toc -->
 
 ## Description
 
-A [PerformanceBudgetRule](Class-PerformanceBudgetRule) says that a statistic of a recorded column must not be greater than `limit`, for example "the 95th percentile of `frame_time` is at most 16667 microseconds". A rule with `STATISTIC_HITCH_COUNT` limits the number of hitches instead and ignores `column`.
+A `PerformanceBudgetRule` says that a statistic of a recorded column must not be greater than `limit`, for example "the 95th percentile of `frame_time` is at most 16667 microseconds". A rule with `STATISTIC_HITCH_COUNT` limits the number of hitches instead and ignores `column`.
 
 To limit a value from below (for example a minimum FPS), record its inverse or a negated custom metric: every rule is an upper limit.
 
@@ -63,19 +63,12 @@ rule->set_limit(16667.0);
 
 | Constant | Value | Description |
 |---|---|---|
-| `STATISTIC_MINIMUM` | 0 | The smallest value of the column (`PerformanceColumnSummary.get_minimum()`). |
-| `STATISTIC_MAXIMUM` | 1 | The largest value of the column (`PerformanceColumnSummary.get_maximum()`). |
-| `STATISTIC_MEAN` | 2 | The average value of the column (`PerformanceColumnSummary.get_mean()`). |
-| `STATISTIC_PERCENTILE` | 3 | The percentile `percentile` of the column (`PerformanceColumnSummary.get_percentile()`). |
-| `STATISTIC_HITCH_COUNT` | 4 | The number of hitches of the run (`PerformanceSummary.get_hitch_count()`). `column` is ignored. |
+| `STATISTIC_MINIMUM` | 0 | The smallest value of the column ([`PerformanceColumnSummary.get_minimum()`](Class-PerformanceColumnSummary#get_minimum)). |
+| `STATISTIC_MAXIMUM` | 1 | The largest value of the column ([`PerformanceColumnSummary.get_maximum()`](Class-PerformanceColumnSummary#get_maximum)). |
+| `STATISTIC_MEAN` | 2 | The average value of the column ([`PerformanceColumnSummary.get_mean()`](Class-PerformanceColumnSummary#get_mean)). |
+| `STATISTIC_PERCENTILE` | 3 | The percentile `percentile` of the column ([`PerformanceColumnSummary.get_percentile()`](Class-PerformanceColumnSummary#get_percentile)). |
+| `STATISTIC_HITCH_COUNT` | 4 | The number of hitches of the run ([`PerformanceSummary.get_hitch_count()`](Class-PerformanceSummary#get_hitch_count)). `column` is ignored. |
 | `STATISTIC_MAX` | 5 | Represents the size of the `Statistic` enum. |
-
-## Method Descriptions
-
-### get_description
-`String` **get_description**() const
-
-Returns a short text of the rule, such as `"frame_time p95"`, `"process_memory max"` or `"hitch count"`. Used in `PerformanceBudgetFailure.get_message()`.
 
 ## Property Descriptions
 
@@ -84,7 +77,7 @@ Returns a short text of the rule, such as `"frame_time p95"`, `"process_memory m
 - `void set_column(value: String)`
 - `String get_column()`
 
-Name of the recorded column, as in `PerformanceRecorder.get_column_names()`. Ignored with `STATISTIC_HITCH_COUNT`.
+Name of the recorded column, as in [`PerformanceRecorder.get_column_names()`](Class-PerformanceRecorder#get_column_names). Ignored with `STATISTIC_HITCH_COUNT`.
 
 ### limit
 `float` **limit** = `16667.0`
@@ -106,3 +99,10 @@ Percentile between `0.0` and `100.0` used with `STATISTIC_PERCENTILE`.
 - `Statistic get_statistic()`
 
 Which statistic of the column is compared with `limit`.
+
+## Method Descriptions
+
+### get_description
+`String` **get_description**() const
+
+Returns a short text of the rule, such as `"frame_time p95"`, `"process_memory max"` or `"hitch count"`. Used in [`PerformanceBudgetFailure.get_message()`](Class-PerformanceBudgetFailure#get_message).

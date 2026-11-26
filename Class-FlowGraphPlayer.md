@@ -1,6 +1,6 @@
 # FlowGraphPlayer
 
-**Inherits:** [Node](https://docs.godotengine.org/en/stable/classes/class_node.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+**Inherits:** [Node](Class-Node) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Plays a [FlowGraph](Class-FlowGraph) in the scene tree.
 
@@ -17,8 +17,8 @@ Plays a [FlowGraph](Class-FlowGraph) in the scene tree.
 &emsp;5.3\. [node_entered(node_id: `int`, node: `FlowNode`)](#node_enterednode_id-int-node-flownode)<br>
 &emsp;5.4\. [node_exited(node_id: `int`, node: `FlowNode`)](#node_exitednode_id-int-node-flownode)<br>
 &emsp;5.5\. [node_waiting(node_id: `int`, node: `FlowNode`)](#node_waitingnode_id-int-node-flownode)<br>
-&emsp;5.6\. [started](#started)<br>
-&emsp;5.7\. [stopped](#stopped)<br>
+&emsp;5.6\. [started()](#started)<br>
+&emsp;5.7\. [stopped()](#stopped)<br>
 &emsp;5.8\. [variable_changed(name: `StringName`, value: `Variant`)](#variable_changedname-stringname-value-variant)<br>
 6\. [Enumerations](#enumerations)<br>
 &emsp;6.1\. [enum CallbackModeProcess](#enum-callbackmodeprocess)<br>
@@ -36,45 +36,30 @@ Plays a [FlowGraph](Class-FlowGraph) in the scene tree.
 
 ## Description
 
-A [FlowGraphPlayer](Class-FlowGraphPlayer) is a thin front end for a [FlowGraphPlayback](Class-FlowGraphPlayback), like an `AnimationPlayer` is for an animation. Set [`graph`](#graph), call [`play()`](#play) (or enable [`autostart`](#autostart)) and connect the signals. The node forwards all signals of the playback, so you can connect them here instead of on the playback. [`get_playback()`](#get_playback) returns the playback for everything else: waiting, choices, travel, variables, save and restore.
+A `FlowGraphPlayer` is a thin node around a [FlowGraphPlayback](Class-FlowGraphPlayback) (like [AnimationPlayer](https://docs.godotengine.org/en/stable/classes/class_animationplayer.html) around its animations): it plays `graph`, optionally when it is ready (`autostart`), drives waiting nodes from the scene tree and repeats all signals of the playback. Use `get_playback()` for everything else (choices, travel, variables, save and restore).
 
-**Processing.** The player processes only while the current node waits through `_process_waiting()` (for example a [FlowWaitNode](Class-FlowWaitNode)). A stopped, finished or signal-waiting player costs nothing per frame. [`callback_mode_process`](#callback_mode_process) selects idle or physics frames, or none: in manual mode you call `get_playback().process(delta)` yourself. Pausing follows `process_mode` of the node like any node. Processing is off in the editor.
+**Processing.** The player processes only while the current node waits through [`FlowNode._process_waiting()`](Class-FlowNode#_process_waiting) (for example a [FlowWaitNode](Class-FlowWaitNode)); an idle player, or one that waits for the game (a dialog line, a signal), costs nothing per frame. `callback_mode_process` chooses the physics or the idle frame; in `CALLBACK_MODE_PROCESS_MANUAL`, call [`FlowGraphPlayback.process()`](Class-FlowGraphPlayback#process) yourself. Pausing follows [`Node.process_mode`](Class-Node#process_mode).
 
 **GDScript**
 ```gdscript
-extends Control
-
-@onready var label: Label = $Label
 @onready var player: FlowGraphPlayer = $FlowGraphPlayer
+@onready var label: Label = $Label
 
-func _ready() -> void:
-	player.event_emitted.connect(_on_event)
-	player.finished.connect(func(_end_id): label.text = "The end")
-	player.play()
-
-func _on_event(name: StringName, arguments: Array) -> void:
-	if name == &"say":
-		label.text = arguments[0]
+func _ready():
+    player.node_entered.connect(func(id, node): label.text = node.get_title())
+    player.finished.connect(func(end_id): label.text = "Done")
+    player.play()
 ```
 
 **C#**
 ```csharp
-public partial class Dialogue : Control
+public override void _Ready()
 {
-    public override void _Ready()
-    {
-        var label = GetNode<Label>("Label");
-        var player = GetNode<FlowGraphPlayer>("FlowGraphPlayer");
-        player.EventEmitted += (name, arguments) =>
-        {
-            if (name == "say")
-            {
-                label.Text = (string)arguments[0];
-            }
-        };
-        player.Finished += endId => label.Text = "The end";
-        player.Play();
-    }
+    var player = GetNode<FlowGraphPlayer>("FlowGraphPlayer");
+    var label = GetNode<Label>("Label");
+    player.NodeEntered += (id, node) => label.Text = node.GetTitle();
+    player.Finished += endId => label.Text = "Done";
+    player.Play();
 }
 ```
 
@@ -102,9 +87,9 @@ void Dialogue::_on_event(const StringName &p_name, const Array &p_arguments) {
 | Type | Name | Default |
 |---|---|---|
 | `bool` | [autostart](#autostart) | `false` |
-| `FlowBlackboard` | [blackboard](#blackboard) | `null` |
-| `FlowGraphPlayer.CallbackModeProcess` | [callback_mode_process](#callback_mode_process) | `1` (`CALLBACK_MODE_PROCESS_IDLE`) |
-| `FlowGraph` | [graph](#graph) | `null` |
+| `FlowBlackboard` | [blackboard](#blackboard) |  |
+| `CallbackModeProcess` | [callback_mode_process](#callback_mode_process) | `1` |
+| `FlowGraph` | [graph](#graph) |  |
 
 ## Methods
 
@@ -117,23 +102,37 @@ void Dialogue::_on_event(const StringName &p_name, const Array &p_arguments) {
 
 ## Signals
 
-The signals are forwarded from the playback; see [FlowGraphPlayback](Class-FlowGraphPlayback#signals) for when they are emitted.
-
 ### event_emitted(name: `StringName`, arguments: `Array`)
+
+Repeats [`FlowGraphPlayback.event_emitted`](Class-FlowGraphPlayback#event_emitted).
 
 ### finished(end_node_id: `int`)
 
+Repeats [`FlowGraphPlayback.finished`](Class-FlowGraphPlayback#finished).
+
 ### node_entered(node_id: `int`, node: `FlowNode`)
+
+Repeats [`FlowGraphPlayback.node_entered`](Class-FlowGraphPlayback#node_entered).
 
 ### node_exited(node_id: `int`, node: `FlowNode`)
 
+Repeats [`FlowGraphPlayback.node_exited`](Class-FlowGraphPlayback#node_exited).
+
 ### node_waiting(node_id: `int`, node: `FlowNode`)
 
-### started
+Repeats [`FlowGraphPlayback.node_waiting`](Class-FlowGraphPlayback#node_waiting).
 
-### stopped
+### started()
+
+Repeats [`FlowGraphPlayback.started`](Class-FlowGraphPlayback#started).
+
+### stopped()
+
+Repeats [`FlowGraphPlayback.stopped`](Class-FlowGraphPlayback#stopped).
 
 ### variable_changed(name: `StringName`, value: `Variant`)
+
+Repeats [`FlowGraphPlayback.variable_changed`](Class-FlowGraphPlayback#variable_changed).
 
 ## Enumerations
 
@@ -141,67 +140,59 @@ The signals are forwarded from the playback; see [FlowGraphPlayback](Class-FlowG
 
 | Constant | Value | Description |
 |---|---|---|
-| `CALLBACK_MODE_PROCESS_PHYSICS` | 0 | The playback is processed in the physics frame (`NOTIFICATION_INTERNAL_PHYSICS_PROCESS`). |
-| `CALLBACK_MODE_PROCESS_IDLE` | 1 | The playback is processed in the idle frame (`NOTIFICATION_INTERNAL_PROCESS`). |
-| `CALLBACK_MODE_PROCESS_MANUAL` | 2 | The player does not process. Call `get_playback().process(delta)` yourself. |
+| `CALLBACK_MODE_PROCESS_PHYSICS` | 0 | Process waiting nodes during physics frames (`Node.NOTIFICATION_INTERNAL_PHYSICS_PROCESS`). |
+| `CALLBACK_MODE_PROCESS_IDLE` | 1 | Process waiting nodes during process frames (`Node.NOTIFICATION_INTERNAL_PROCESS`). |
+| `CALLBACK_MODE_PROCESS_MANUAL` | 2 | Do not process; call [`FlowGraphPlayback.process()`](Class-FlowGraphPlayback#process) yourself. |
 | `CALLBACK_MODE_PROCESS_MAX` | 3 | Represents the size of the `CallbackModeProcess` enum. |
 
 ## Property Descriptions
 
 ### autostart
-
 `bool` **autostart** = `false`
 - `void set_autostart(value: bool)`
 - `bool is_autostart()`
 
-If `true`, the player calls [`play()`](#play) when the node is ready, if a graph is set. Not in the editor.
+If `true`, the player plays `graph` when it is ready (not in the editor).
 
 ### blackboard
-
-`FlowBlackboard` **blackboard** = `null`
+`FlowBlackboard` **blackboard**
 - `void set_blackboard(value: FlowBlackboard)`
 - `FlowBlackboard get_blackboard()`
 
-An optional blackboard to share with other players or the game. It is given to the playback; with `null` the playback uses its own. See [`FlowGraphPlayback.blackboard`](Class-FlowGraphPlayback#blackboard).
+An optional blackboard for the variables, for example one shared by several players. If `null`, the playback uses its own blackboard.
 
 ### callback_mode_process
+`CallbackModeProcess` **callback_mode_process** = `1`
+- `void set_callback_mode_process(value: CallbackModeProcess)`
+- `CallbackModeProcess get_callback_mode_process()`
 
-`FlowGraphPlayer.CallbackModeProcess` **callback_mode_process** = `1`
-- `void set_callback_mode_process(value: FlowGraphPlayer.CallbackModeProcess)`
-- `FlowGraphPlayer.CallbackModeProcess get_callback_mode_process()`
-
-When the playback is processed, see [`CallbackModeProcess`](#enum-callbackmodeprocess).
+When waiting nodes are processed.
 
 ### graph
-
-`FlowGraph` **graph** = `null`
+`FlowGraph` **graph**
 - `void set_graph(value: FlowGraph)`
 - `FlowGraph get_graph()`
 
-The graph that [`play()`](#play) plays. Changing it does not restart a running playback.
+The graph to play.
 
 ## Method Descriptions
 
 ### get_playback
-
 `FlowGraphPlayback` **get_playback**() const
 
-Returns the playback of this player. It exists as long as the player; use it for [`advance()`](Class-FlowGraphPlayback#advance), [`choose()`](Class-FlowGraphPlayback#choose), [`travel()`](Class-FlowGraphPlayback#travel), variables, [`get_state()`](Class-FlowGraphPlayback#get_state) and [`set_state()`](Class-FlowGraphPlayback#set_state).
+Returns the playback of this player.
 
 ### is_playing
-
 `bool` **is_playing**() const
 
-Returns `true` while a graph plays, also while a node waits. Same as [`FlowGraphPlayback.is_playing()`](Class-FlowGraphPlayback#is_playing).
+Returns `true` while the graph plays. See [`FlowGraphPlayback.is_playing()`](Class-FlowGraphPlayback#is_playing).
 
 ### play
-
 `Error` **play**(from_id: `int` = `-1`)
 
-Plays [`graph`](#graph) from the node `from_id`, or from its start node. Same as [`FlowGraphPlayback.start()`](Class-FlowGraphPlayback#start). Returns `ERR_UNCONFIGURED` if no graph is set.
+Starts `graph` at `from_id`, or at its start node for `-1`. See [`FlowGraphPlayback.start()`](Class-FlowGraphPlayback#start). Returns `ERR_UNCONFIGURED` without a graph.
 
 ### stop
-
 `void` **stop**()
 
-Stops the playback. Same as [`FlowGraphPlayback.stop()`](Class-FlowGraphPlayback#stop).
+Stops the playback.

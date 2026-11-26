@@ -38,9 +38,9 @@ Custom icons per key, mouse button, gamepad button and gamepad axis direction.
 
 ## Description
 
-An [InputIconSet](Class-InputIconSet) assigns a [Texture2D](https://docs.godotengine.org/en/stable/classes/class_texture2d.html) to each [Key](https://docs.godotengine.org/en/stable/classes/class_@globalscope.html#enum-globalscope-key), [MouseButton](https://docs.godotengine.org/en/stable/classes/class_@globalscope.html#enum-globalscope-mousebutton), [JoyButton](https://docs.godotengine.org/en/stable/classes/class_@globalscope.html#enum-globalscope-joybutton) and gamepad axis direction, plus one fallback icon per event type. Use it for in-game button prompts, and register it in [InputIconServer](Class-InputIconServer) (or in the project settings `input_devices/icons/*`) so the editor's Input Map shows the icons too.
+An `InputIconSet` assigns a [Texture2D](https://docs.godotengine.org/en/stable/classes/class_texture2d.html) to each `Key`, `MouseButton`, `JoyButton` and gamepad axis direction, plus one fallback icon per event type. Use it for in-game button prompts, and register it in [InputIconServer](Class-InputIconServer) (or in the project settings `input_devices/icons/*`) so the editor's Input Map shows the icons too.
 
-**Inspector:** every value has its own property, grouped as **Keyboard**, **Mouse**, **Gamepad Buttons** and **Gamepad Axes**. These dynamic properties are named `keyboard/<Name>`, `mouse/<Name>`, `gamepad_buttons/<Name>` and `gamepad_axes/<Name>`. The icons are saved in `key_icons`, `mouse_button_icons`, `joy_button_icons` and `joy_axis_icons`, keyed by the text names of [InputAction.event_to_text()](Class-InputAction) (`"Space"`, `"Left"`, `"LeftStickPress"`, `"LeftStickLeft"`).
+In the Inspector, every value has its own property, grouped as **Keyboard**, **Mouse**, **Gamepad Buttons** and **Gamepad Axes**. The icons are saved in `key_icons`, `mouse_button_icons`, `joy_button_icons` and `joy_axis_icons`, keyed by the text names of [`InputAction.event_to_text()`](Class-InputAction#event_to_text) (`"Space"`, `"Left"`, `"LeftStickPress"`, `"LeftStickLeft"`).
 
 **GDScript**
 ```gdscript
@@ -79,10 +79,10 @@ Ref<Texture2D> icon = icons->get_icon_for_text("Gamepad:A");
 
 | Type | Name | Default |
 |---|---|---|
-| `Texture2D` | [fallback_joy_axis_icon](#fallback_joy_axis_icon) | |
-| `Texture2D` | [fallback_joy_button_icon](#fallback_joy_button_icon) | |
-| `Texture2D` | [fallback_key_icon](#fallback_key_icon) | |
-| `Texture2D` | [fallback_mouse_button_icon](#fallback_mouse_button_icon) | |
+| `Texture2D` | [fallback_joy_axis_icon](#fallback_joy_axis_icon) |  |
+| `Texture2D` | [fallback_joy_button_icon](#fallback_joy_button_icon) |  |
+| `Texture2D` | [fallback_key_icon](#fallback_key_icon) |  |
+| `Texture2D` | [fallback_mouse_button_icon](#fallback_mouse_button_icon) |  |
 | `Dictionary` | [joy_axis_icons](#joy_axis_icons) | `{}` |
 | `Dictionary` | [joy_button_icons](#joy_button_icons) | `{}` |
 | `Dictionary` | [key_icons](#key_icons) | `{}` |
@@ -109,133 +109,126 @@ Ref<Texture2D> icon = icons->get_icon_for_text("Gamepad:A");
 ## Property Descriptions
 
 ### fallback_joy_axis_icon
-
-`Texture2D` fallback_joy_axis_icon
+`Texture2D` **fallback_joy_axis_icon**
+- `void set_fallback_joy_axis_icon(value: Texture2D)`
+- `Texture2D get_fallback_joy_axis_icon()`
 
 Icon for gamepad axis directions without an own icon.
 
 ### fallback_joy_button_icon
-
-`Texture2D` fallback_joy_button_icon
+`Texture2D` **fallback_joy_button_icon**
+- `void set_fallback_joy_button_icon(value: Texture2D)`
+- `Texture2D get_fallback_joy_button_icon()`
 
 Icon for gamepad buttons without an own icon.
 
 ### fallback_key_icon
-
-`Texture2D` fallback_key_icon
+`Texture2D` **fallback_key_icon**
+- `void set_fallback_key_icon(value: Texture2D)`
+- `Texture2D get_fallback_key_icon()`
 
 Icon for keys without an own icon.
 
 ### fallback_mouse_button_icon
-
-`Texture2D` fallback_mouse_button_icon
+`Texture2D` **fallback_mouse_button_icon**
+- `void set_fallback_mouse_button_icon(value: Texture2D)`
+- `Texture2D get_fallback_mouse_button_icon()`
 
 Icon for mouse buttons without an own icon.
 
 ### joy_axis_icons
+`Dictionary` **joy_axis_icons** = `{}`
+- `void set_joy_axis_icons(value: Dictionary)`
+- `Dictionary get_joy_axis_icons()`
 
-`Dictionary` joy_axis_icons = `{}`
-
-The icons of the gamepad axis directions, keyed by the direction names of `InputAction.event_to_text()` (`"LeftStickLeft"`, `"LeftStickRight"`, `"LeftStickUp"`, `"LeftStickDown"`, the same for `RightStick`, `"LeftTrigger"`, `"RightTrigger"`). Setting it replaces all axis icons; unknown names are reported and skipped.
+The icons of the gamepad axis directions, keyed by the direction names of [`InputAction.event_to_text()`](Class-InputAction#event_to_text) (`"LeftStickLeft"`, `"LeftStickRight"`, `"LeftStickUp"`, `"LeftStickDown"`, the same for `RightStick`, `"LeftTrigger"`, `"RightTrigger"`). Setting it replaces all axis icons; unknown names are reported and skipped.
 
 ### joy_button_icons
+`Dictionary` **joy_button_icons** = `{}`
+- `void set_joy_button_icons(value: Dictionary)`
+- `Dictionary get_joy_button_icons()`
 
-`Dictionary` joy_button_icons = `{}`
-
-The icons of the gamepad buttons, keyed by the button names of `InputAction.event_to_text()` (`"A"`, `"LeftStickPress"`, `"DPadUp"`, ...). `JoyButton` values are accepted as keys when it is set.
+The icons of the gamepad buttons, keyed by the button names of [`InputAction.event_to_text()`](Class-InputAction#event_to_text) (`"A"`, `"LeftStickPress"`, `"DPadUp"`, ...). `JoyButton` values are accepted as keys when it is set.
 
 ### key_icons
+`Dictionary` **key_icons** = `{}`
+- `void set_key_icons(value: Dictionary)`
+- `Dictionary get_key_icons()`
 
-`Dictionary` key_icons = `{}`
-
-The icons of the keys, keyed by the key names of `InputAction.event_to_text()` (`"Space"`, `"A"`, `"Escape"`, ...). `Key` values are accepted as keys when it is set.
+The icons of the keys, keyed by the key names of [`InputAction.event_to_text()`](Class-InputAction#event_to_text) (`"Space"`, `"A"`, `"Escape"`, ...). `Key` values are accepted as keys when it is set.
 
 ### mouse_button_icons
+`Dictionary` **mouse_button_icons** = `{}`
+- `void set_mouse_button_icons(value: Dictionary)`
+- `Dictionary get_mouse_button_icons()`
 
-`Dictionary` mouse_button_icons = `{}`
-
-The icons of the mouse buttons, keyed by the button names of `InputAction.event_to_text()` (`"Left"`, `"Right"`, `"WheelUp"`, ...). `MouseButton` values are accepted as keys when it is set.
+The icons of the mouse buttons, keyed by the button names of [`InputAction.event_to_text()`](Class-InputAction#event_to_text) (`"Left"`, `"Right"`, `"WheelUp"`, ...). `MouseButton` values are accepted as keys when it is set.
 
 ## Method Descriptions
 
 ### clear
-
-`void` clear()
+`void` **clear**()
 
 Removes all icons, including the fallback icons.
 
 ### get_fallback_icon
-
-`Texture2D` get_fallback_icon(event: `InputEvent`) const
+`Texture2D` **get_fallback_icon**(event: `InputEvent`) const
 
 Returns the fallback icon of the event's type (`fallback_key_icon`, `fallback_mouse_button_icon`, `fallback_joy_button_icon` or `fallback_joy_axis_icon`), or `null` for other event types.
 
 ### get_icon
-
-`Texture2D` get_icon(event: `InputEvent`, use_fallback: `bool` = `true`) const
+`Texture2D` **get_icon**(event: `InputEvent`, use_fallback: `bool` = `true`) const
 
 Returns the icon of the event's key, mouse button, gamepad button or axis direction. If there is none and `use_fallback` is `true`, returns the fallback icon of the event's type. Returns `null` if there is no icon.
 
 Modifiers and the device of the event are ignored. For keys, the physical keycode is used, else the keycode, else the key label.
 
 ### get_icon_for_text
+`Texture2D` **get_icon_for_text**(text: `String`, use_fallback: `bool` = `true`) const
 
-`Texture2D` get_icon_for_text(text: `String`, use_fallback: `bool` = `true`) const
-
-Like `get_icon()` for the event of a text form of `InputAction.text_to_event()`, for example `"Keyboard:Space"`, `"Gamepad:A"` or `"GamepadAxis:LeftStickLeft"`. Returns `null` if the text is not valid.
+Like `get_icon()` for the event of a text form of [`InputAction.text_to_event()`](Class-InputAction#text_to_event), for example `"Keyboard:Space"`, `"Gamepad:A"` or `"GamepadAxis:LeftStickLeft"`. Returns `null` if the text is not valid.
 
 ### get_joy_axis_icon
-
-`Texture2D` get_joy_axis_icon(axis: `JoyAxis`, direction: `float`) const
+`Texture2D` **get_joy_axis_icon**(axis: `JoyAxis`, direction: `float`) const
 
 Returns the icon of a gamepad axis direction, or `null`. Only the sign of `direction` counts: below `0.0` is the negative direction (left or up on a stick).
 
 ### get_joy_button_icon
-
-`Texture2D` get_joy_button_icon(button: `JoyButton`) const
+`Texture2D` **get_joy_button_icon**(button: `JoyButton`) const
 
 Returns the icon of a gamepad button, or `null`.
 
 ### get_key_icon
-
-`Texture2D` get_key_icon(key: `Key`) const
+`Texture2D` **get_key_icon**(key: `Key`) const
 
 Returns the icon of a key, or `null`. Modifier masks in `key` are ignored.
 
 ### get_mouse_button_icon
-
-`Texture2D` get_mouse_button_icon(button: `MouseButton`) const
+`Texture2D` **get_mouse_button_icon**(button: `MouseButton`) const
 
 Returns the icon of a mouse button, or `null`.
 
 ### has_icon
-
-`bool` has_icon(event: `InputEvent`) const
+`bool` **has_icon**(event: `InputEvent`) const
 
 Returns `true` if the set has an icon for the event's key, button or axis direction (fallback icons do not count).
 
 ### set_joy_axis_icon
-
-`void` set_joy_axis_icon(axis: `JoyAxis`, direction: `float`, icon: `Texture2D`)
+`void` **set_joy_axis_icon**(axis: `JoyAxis`, direction: `float`, icon: `Texture2D`)
 
 Sets the icon of a gamepad axis direction; `null` removes it. Only the sign of `direction` counts. Triggers only use the positive direction.
 
 ### set_joy_button_icon
-
-`void` set_joy_button_icon(button: `JoyButton`, icon: `Texture2D`)
+`void` **set_joy_button_icon**(button: `JoyButton`, icon: `Texture2D`)
 
 Sets the icon of a gamepad button; `null` removes it.
 
 ### set_key_icon
-
-`void` set_key_icon(key: `Key`, icon: `Texture2D`)
+`void` **set_key_icon**(key: `Key`, icon: `Texture2D`)
 
 Sets the icon of a key; `null` removes it. Modifier masks in `key` are ignored.
 
 ### set_mouse_button_icon
-
-`void` set_mouse_button_icon(button: `MouseButton`, icon: `Texture2D`)
+`void` **set_mouse_button_icon**(button: `MouseButton`, icon: `Texture2D`)
 
 Sets the icon of a mouse button; `null` removes it.
-
-Issue: #198

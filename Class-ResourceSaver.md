@@ -13,12 +13,14 @@ A singleton for saving resource files.
 2\. [Tutorials](#tutorials)<br>
 3\. [Methods](#methods)<br>
 4\. [Method Descriptions](#method-descriptions)<br>
-&emsp;4.1\. [has_extension_saver](#has_extension_saver)<br>
-&emsp;4.2\. [register_extension_saver](#register_extension_saver)<br>
-&emsp;4.3\. [unregister_extension_saver](#unregister_extension_saver)<br>
-&emsp;4.4\. [add_resource_format_saver](#add_resource_format_saver)<br>
-&emsp;4.5\. [remove_resource_format_saver](#remove_resource_format_saver)<br>
+&emsp;4.1\. [add_resource_format_saver](#add_resource_format_saver)<br>
+&emsp;4.2\. [has_extension_saver](#has_extension_saver)<br>
+&emsp;4.3\. [register_extension_saver](#register_extension_saver)<br>
+&emsp;4.4\. [remove_resource_format_saver](#remove_resource_format_saver)<br>
+&emsp;4.5\. [save](#save)<br>
 &emsp;4.6\. [save_result](#save_result)<br>
+&emsp;4.7\. [set_uid](#set_uid)<br>
+&emsp;4.8\. [unregister_extension_saver](#unregister_extension_saver)<br>
 5\. [C# additions](#c-additions)<br>
 &emsp;5.1\. [TrySave](#trysave)
 <!-- /toc -->
@@ -55,14 +57,24 @@ ResourceSaver::get_singleton()->add_resource_format_saver(saver);
 
 | Return | Signature |
 |---|---|
+| `void` | [add_resource_format_saver](#add_resource_format_saver)(format_saver: `ResourceFormatSaver`, at_front: `bool` = false) *(changed: no limit)* |
 | `bool` | [has_extension_saver](#has_extension_saver)(extension: `String`) |
 | `Error` | [register_extension_saver](#register_extension_saver)(extension: `String`, save: `Callable`, type: `StringName` = &"Resource", at_front: `bool` = false) |
-| `Error` | [unregister_extension_saver](#unregister_extension_saver)(extension: `String`) |
-| `void` | [add_resource_format_saver](#add_resource_format_saver)(format_saver: `ResourceFormatSaver`, at_front: `bool` = false) *(changed: no limit)* |
 | `void` | [remove_resource_format_saver](#remove_resource_format_saver)(format_saver: `ResourceFormatSaver`) *(changed: thread-safe)* |
+| `Error` | [save](#save)(resource: `Resource`, path: `String` = `""`, flags: `SaverFlags` = `0`) |
 | `ResourceSaveResult` | [save_result](#save_result)(resource: `Resource`, path: `String` = "", flags: `BitField[SaverFlags]` = 0) |
+| `Error` | [set_uid](#set_uid)(resource: `String`, uid: `int`) |
+| `Error` | [unregister_extension_saver](#unregister_extension_saver)(extension: `String`) |
 
 ## Method Descriptions
+
+### add_resource_format_saver
+
+`void` **add_resource_format_saver**(format_saver: `ResourceFormatSaver`, at_front: `bool` = false)
+
+Registers a new `ResourceFormatSaver`. There is no upper bound on the number of savers. With `at_front = true` the saver is asked before all savers registered earlier.
+
+**Note:** Thread-safe. A save that is already running keeps using the list of savers it started with.
 
 ### has_extension_saver
 
@@ -149,35 +161,6 @@ ResourceSaver::get_singleton()->register_extension_saver("quiz", callable_mp_sta
 
 **Note:** `save` is called on the thread that calls `ResourceSaver.save()`, with no engine lock held. If the object that `save` is bound to is freed, saving fails with an error. All registrations are removed when the engine shuts down.
 
-### unregister_extension_saver
-
-`Error` **unregister_extension_saver**(extension: `String`)
-
-Removes the format registered for `extension` with `register_extension_saver()`. Returns `OK`, or `ERR_DOES_NOT_EXIST` if no save `Callable` is registered for `extension`.
-
-**GDScript**
-```gdscript
-ResourceSaver.unregister_extension_saver("quiz")
-```
-
-**C#**
-```csharp
-ResourceSaver.UnregisterExtensionSaver("quiz");
-```
-
-**C++ (GDExtension)**
-```cpp
-ResourceSaver::get_singleton()->unregister_extension_saver("quiz");
-```
-
-### add_resource_format_saver
-
-`void` **add_resource_format_saver**(format_saver: `ResourceFormatSaver`, at_front: `bool` = false)
-
-Registers a new `ResourceFormatSaver`. There is no upper bound on the number of savers. With `at_front = true` the saver is asked before all savers registered earlier.
-
-**Note:** Thread-safe. A save that is already running keeps using the list of savers it started with.
-
 ### remove_resource_format_saver
 
 `void` **remove_resource_format_saver**(format_saver: `ResourceFormatSaver`)
@@ -185,6 +168,17 @@ Registers a new `ResourceFormatSaver`. There is no upper bound on the number of 
 Unregisters the given `ResourceFormatSaver`. Prints an error if it was not registered.
 
 **Note:** Thread-safe. A save that is already running finishes with the list of savers it started with.
+
+### save
+`Error` **save**(resource: `Resource`, path: `String` = `""`, flags: `SaverFlags` = `0`)
+
+Saves a resource to disk to the given path, using a [ResourceFormatSaver](https://docs.godotengine.org/en/stable/classes/class_resourceformatsaver.html) that recognizes the resource object. If `path` is empty, `ResourceSaver` will try to use `Resource.resource_path`.
+
+The `flags` bitmask can be specified to customize the save behavior.
+
+Returns `OK` on success. Use `save_result()` to get the saver's message as well.
+
+**Note:** When the project is running, any generated UID associated with the resource will not be saved as the required code is only executed in editor mode.
 
 ### save_result
 
@@ -214,6 +208,34 @@ Ref<ResourceSaveResult> result = ResourceSaver::get_singleton()->save_result(set
 if (!result->is_ok()) {
 	UtilityFunctions::push_error(result->get_error_message());
 }
+```
+
+### set_uid
+`Error` **set_uid**(resource: `String`, uid: `int`)
+
+Sets the UID of the given `resource` path to `uid`. You can generate a new UID using `ResourceUID.create_id()`.
+
+Since resources will normally get a UID automatically, this method is only useful in very specific cases.
+
+### unregister_extension_saver
+
+`Error` **unregister_extension_saver**(extension: `String`)
+
+Removes the format registered for `extension` with `register_extension_saver()`. Returns `OK`, or `ERR_DOES_NOT_EXIST` if no save `Callable` is registered for `extension`.
+
+**GDScript**
+```gdscript
+ResourceSaver.unregister_extension_saver("quiz")
+```
+
+**C#**
+```csharp
+ResourceSaver.UnregisterExtensionSaver("quiz");
+```
+
+**C++ (GDExtension)**
+```cpp
+ResourceSaver::get_singleton()->unregister_extension_saver("quiz");
 ```
 
 ## C# additions

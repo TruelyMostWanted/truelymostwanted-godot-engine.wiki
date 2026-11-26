@@ -13,30 +13,32 @@ A singleton for loading resource files.
 2\. [Tutorials](#tutorials)<br>
 3\. [Methods](#methods)<br>
 4\. [Enumerations](#enumerations)<br>
-&emsp;4.1\. [enum CachedResourceKind](#enum-cachedresourcekind)<br>
+&emsp;4.1\. [enum CachedResourceKind (bitfield)](#enum-cachedresourcekind-bitfield)<br>
 5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [get_cached_paths](#get_cached_paths)<br>
-&emsp;5.2\. [get_cached_paths_for_type](#get_cached_paths_for_type)<br>
-&emsp;5.3\. [get_cached_paths_in_directory](#get_cached_paths_in_directory)<br>
-&emsp;5.4\. [get_cached_paths_with_extension](#get_cached_paths_with_extension)<br>
-&emsp;5.5\. [get_cached_count](#get_cached_count)<br>
-&emsp;5.6\. [get_cached_count_for_type](#get_cached_count_for_type)<br>
-&emsp;5.7\. [get_cached_count_in_directory](#get_cached_count_in_directory)<br>
-&emsp;5.8\. [get_cached_count_with_extension](#get_cached_count_with_extension)<br>
-&emsp;5.9\. [get_cached_resources_for_type](#get_cached_resources_for_type)<br>
-&emsp;5.10\. [get_cached_type_counts](#get_cached_type_counts)<br>
-&emsp;5.11\. [get_manifest_paths](#get_manifest_paths)<br>
-&emsp;5.12\. [load_manifest](#load_manifest)<br>
-&emsp;5.13\. [load_threaded_request_manifest](#load_threaded_request_manifest)<br>
+&emsp;5.1\. [add_resource_format_loader](#add_resource_format_loader)<br>
+&emsp;5.2\. [get_cached_count](#get_cached_count)<br>
+&emsp;5.3\. [get_cached_count_for_type](#get_cached_count_for_type)<br>
+&emsp;5.4\. [get_cached_count_in_directory](#get_cached_count_in_directory)<br>
+&emsp;5.5\. [get_cached_count_with_extension](#get_cached_count_with_extension)<br>
+&emsp;5.6\. [get_cached_paths](#get_cached_paths)<br>
+&emsp;5.7\. [get_cached_paths_for_type](#get_cached_paths_for_type)<br>
+&emsp;5.8\. [get_cached_paths_in_directory](#get_cached_paths_in_directory)<br>
+&emsp;5.9\. [get_cached_paths_with_extension](#get_cached_paths_with_extension)<br>
+&emsp;5.10\. [get_cached_resources_for_type](#get_cached_resources_for_type)<br>
+&emsp;5.11\. [get_cached_type_counts](#get_cached_type_counts)<br>
+&emsp;5.12\. [get_manifest_paths](#get_manifest_paths)<br>
+&emsp;5.13\. [get_resource_type](#get_resource_type)<br>
 &emsp;5.14\. [has_extension_loader](#has_extension_loader)<br>
-&emsp;5.15\. [register_extension_loader](#register_extension_loader)<br>
-&emsp;5.16\. [unregister_extension_loader](#unregister_extension_loader)<br>
-&emsp;5.17\. [add_resource_format_loader](#add_resource_format_loader)<br>
-&emsp;5.18\. [remove_resource_format_loader](#remove_resource_format_loader)<br>
-&emsp;5.19\. [rebuild_extension_index](#rebuild_extension_index)<br>
-&emsp;5.20\. [get_resource_type](#get_resource_type)<br>
-&emsp;5.21\. [load_result](#load_result)<br>
-&emsp;5.22\. [load_threaded_get_result](#load_threaded_get_result)<br>
+&emsp;5.15\. [load](#load)<br>
+&emsp;5.16\. [load_manifest](#load_manifest)<br>
+&emsp;5.17\. [load_result](#load_result)<br>
+&emsp;5.18\. [load_threaded_get_result](#load_threaded_get_result)<br>
+&emsp;5.19\. [load_threaded_request_manifest](#load_threaded_request_manifest)<br>
+&emsp;5.20\. [rebuild_extension_index](#rebuild_extension_index)<br>
+&emsp;5.21\. [register_extension_loader](#register_extension_loader)<br>
+&emsp;5.22\. [remove_resource_format_loader](#remove_resource_format_loader)<br>
+&emsp;5.23\. [set_abort_on_missing_resources](#set_abort_on_missing_resources)<br>
+&emsp;5.24\. [unregister_extension_loader](#unregister_extension_loader)<br>
 6\. [C# additions](#c-additions)<br>
 &emsp;6.1\. [TryLoad&lt;T&gt;](#tryloadlttgt)
 <!-- /toc -->
@@ -74,32 +76,34 @@ PackedStringArray paths = ResourceLoader::get_singleton()->get_cached_paths();
 
 | Return | Signature |
 |---|---|
-| `PackedStringArray` | [get_cached_paths](#get_cached_paths)(kinds: `CachedResourceKind` = `7`) |
-| `PackedStringArray` | [get_cached_paths_for_type](#get_cached_paths_for_type)(type: `StringName`, exact_type: `bool` = `false`, kinds: `CachedResourceKind` = `7`) |
-| `PackedStringArray` | [get_cached_paths_in_directory](#get_cached_paths_in_directory)(directory: `String`, recursive: `bool` = `true`, kinds: `CachedResourceKind` = `7`) |
-| `PackedStringArray` | [get_cached_paths_with_extension](#get_cached_paths_with_extension)(extension: `String`, kinds: `CachedResourceKind` = `7`) |
+| `void` | [add_resource_format_loader](#add_resource_format_loader)(format_loader: `ResourceFormatLoader`, at_front: `bool` = false) *(changed: no limit)* |
 | `int` | [get_cached_count](#get_cached_count)(kinds: `CachedResourceKind` = `7`) |
 | `int` | [get_cached_count_for_type](#get_cached_count_for_type)(type: `StringName`, exact_type: `bool` = `false`, kinds: `CachedResourceKind` = `7`) |
 | `int` | [get_cached_count_in_directory](#get_cached_count_in_directory)(directory: `String`, recursive: `bool` = `true`, kinds: `CachedResourceKind` = `7`) |
 | `int` | [get_cached_count_with_extension](#get_cached_count_with_extension)(extension: `String`, kinds: `CachedResourceKind` = `7`) |
+| `PackedStringArray` | [get_cached_paths](#get_cached_paths)(kinds: `CachedResourceKind` = `7`) |
+| `PackedStringArray` | [get_cached_paths_for_type](#get_cached_paths_for_type)(type: `StringName`, exact_type: `bool` = `false`, kinds: `CachedResourceKind` = `7`) |
+| `PackedStringArray` | [get_cached_paths_in_directory](#get_cached_paths_in_directory)(directory: `String`, recursive: `bool` = `true`, kinds: `CachedResourceKind` = `7`) |
+| `PackedStringArray` | [get_cached_paths_with_extension](#get_cached_paths_with_extension)(extension: `String`, kinds: `CachedResourceKind` = `7`) |
 | `Resource[]` | [get_cached_resources_for_type](#get_cached_resources_for_type)(type: `StringName`, exact_type: `bool` = `false`, kinds: `CachedResourceKind` = `7`) |
 | `Dictionary` | [get_cached_type_counts](#get_cached_type_counts)(kinds: `CachedResourceKind` = `7`) |
 | `PackedStringArray` | [get_manifest_paths](#get_manifest_paths)(manifest: `FilesManifest`) |
-| `Dictionary` | [load_manifest](#load_manifest)(manifest: `FilesManifest`, cache_mode: `CacheMode` = 1) |
-| `Error` | [load_threaded_request_manifest](#load_threaded_request_manifest)(manifest: `FilesManifest`, use_sub_threads: `bool` = false, cache_mode: `CacheMode` = 1) |
-| `bool` | [has_extension_loader](#has_extension_loader)(extension: `String`) |
-| `Error` | [register_extension_loader](#register_extension_loader)(extension: `String`, load: `Callable`, type: `StringName` = &"Resource", at_front: `bool` = false) |
-| `Error` | [unregister_extension_loader](#unregister_extension_loader)(extension: `String`) |
-| `void` | [add_resource_format_loader](#add_resource_format_loader)(format_loader: `ResourceFormatLoader`, at_front: `bool` = false) *(changed: no limit)* |
-| `void` | [remove_resource_format_loader](#remove_resource_format_loader)(format_loader: `ResourceFormatLoader`) *(changed: thread-safe)* |
-| `void` | [rebuild_extension_index](#rebuild_extension_index)() |
 | `String` | [get_resource_type](#get_resource_type)(path: `String`) *(changed: asks only the loaders that may recognize the path)* |
+| `bool` | [has_extension_loader](#has_extension_loader)(extension: `String`) |
+| `Resource` | [load](#load)(path: `String`, type_hint: `String` = `""`, cache_mode: `CacheMode` = `1`) |
+| `Dictionary` | [load_manifest](#load_manifest)(manifest: `FilesManifest`, cache_mode: `CacheMode` = 1) |
 | `ResourceLoadResult` | [load_result](#load_result)(path: `String`, type_hint: `String` = "", cache_mode: `CacheMode` = 1) |
 | `ResourceLoadResult` | [load_threaded_get_result](#load_threaded_get_result)(path: `String`) |
+| `Error` | [load_threaded_request_manifest](#load_threaded_request_manifest)(manifest: `FilesManifest`, use_sub_threads: `bool` = false, cache_mode: `CacheMode` = 1) |
+| `void` | [rebuild_extension_index](#rebuild_extension_index)() |
+| `Error` | [register_extension_loader](#register_extension_loader)(extension: `String`, load: `Callable`, type: `StringName` = &"Resource", at_front: `bool` = false) |
+| `void` | [remove_resource_format_loader](#remove_resource_format_loader)(format_loader: `ResourceFormatLoader`) *(changed: thread-safe)* |
+| `void` | [set_abort_on_missing_resources](#set_abort_on_missing_resources)(abort: `bool`) |
+| `Error` | [unregister_extension_loader](#unregister_extension_loader)(extension: `String`) |
 
 ## Enumerations
 
-### enum CachedResourceKind
+### enum CachedResourceKind (bitfield)
 
 | Constant | Value | Description |
 |---|---|---|
@@ -109,6 +113,46 @@ PackedStringArray paths = ResourceLoader::get_singleton()->get_cached_paths();
 | `CACHED_RESOURCE_KIND_ALL` | 7 | All of the above. |
 
 ## Method Descriptions
+
+### add_resource_format_loader
+
+`void` **add_resource_format_loader**(format_loader: `ResourceFormatLoader`, at_front: `bool` = false)
+
+Registers a new `ResourceFormatLoader`. There is no upper bound on the number of loaders (upstream Godot allows 64). With `at_front = true` the loader is asked before all loaders registered earlier; otherwise the first matching loader wins.
+
+**Note:** Thread-safe. A load that is already running keeps using the list of loaders it started with. See [Resource-Format-Limits](Resource-Format-Limits).
+
+### get_cached_count
+`int` **get_cached_count**(kinds: `CachedResourceKind` = `7`)
+
+Returns the number of resources in the resource cache of the `kinds`, without building an array of paths. Equal to the size of `get_cached_paths()` with the same `kinds`.
+
+**GDScript**
+```gdscript
+print("Imported: ", ResourceLoader.get_cached_count(ResourceLoader.CACHED_RESOURCE_KIND_IMPORTED))
+print("Own files: ", ResourceLoader.get_cached_count(ResourceLoader.CACHED_RESOURCE_KIND_FILE))
+```
+
+**C#**
+```csharp
+GD.Print("Imported: ", ResourceLoader.GetCachedCount(ResourceLoader.CachedResourceKind.Imported));
+GD.Print("Own files: ", ResourceLoader.GetCachedCount(ResourceLoader.CachedResourceKind.File));
+```
+
+### get_cached_count_for_type
+`int` **get_cached_count_for_type**(type: `StringName`, exact_type: `bool` = `false`, kinds: `CachedResourceKind` = `7`)
+
+Returns the number of cached resources of `type`, like the size of `get_cached_paths_for_type()` with the same arguments, without building an array.
+
+### get_cached_count_in_directory
+`int` **get_cached_count_in_directory**(directory: `String`, recursive: `bool` = `true`, kinds: `CachedResourceKind` = `7`)
+
+Returns the number of cached resources inside `directory`, like the size of `get_cached_paths_in_directory()` with the same arguments, without building an array.
+
+### get_cached_count_with_extension
+`int` **get_cached_count_with_extension**(extension: `String`, kinds: `CachedResourceKind` = `7`)
+
+Returns the number of cached resources with the file extension `extension`, like the size of `get_cached_paths_with_extension()` with the same arguments, without building an array.
 
 ### get_cached_paths
 
@@ -223,38 +267,6 @@ PackedStringArray scenes = ResourceLoader::get_singleton()->get_cached_paths_wit
 
 `kinds` limits the result to some kinds of resources, for example `CACHED_RESOURCE_KIND_FILE | CACHED_RESOURCE_KIND_BUILT_IN` to leave out imported textures and sounds (see `CachedResourceKind`).
 
-### get_cached_count
-`int` **get_cached_count**(kinds: `CachedResourceKind` = `7`)
-
-Returns the number of resources in the resource cache of the `kinds`, without building an array of paths. Equal to the size of `get_cached_paths()` with the same `kinds`.
-
-**GDScript**
-```gdscript
-print("Imported: ", ResourceLoader.get_cached_count(ResourceLoader.CACHED_RESOURCE_KIND_IMPORTED))
-print("Own files: ", ResourceLoader.get_cached_count(ResourceLoader.CACHED_RESOURCE_KIND_FILE))
-```
-
-**C#**
-```csharp
-GD.Print("Imported: ", ResourceLoader.GetCachedCount(ResourceLoader.CachedResourceKind.Imported));
-GD.Print("Own files: ", ResourceLoader.GetCachedCount(ResourceLoader.CachedResourceKind.File));
-```
-
-### get_cached_count_for_type
-`int` **get_cached_count_for_type**(type: `StringName`, exact_type: `bool` = `false`, kinds: `CachedResourceKind` = `7`)
-
-Returns the number of cached resources of `type`, like the size of `get_cached_paths_for_type()` with the same arguments, without building an array.
-
-### get_cached_count_in_directory
-`int` **get_cached_count_in_directory**(directory: `String`, recursive: `bool` = `true`, kinds: `CachedResourceKind` = `7`)
-
-Returns the number of cached resources inside `directory`, like the size of `get_cached_paths_in_directory()` with the same arguments, without building an array.
-
-### get_cached_count_with_extension
-`int` **get_cached_count_with_extension**(extension: `String`, kinds: `CachedResourceKind` = `7`)
-
-Returns the number of cached resources with the file extension `extension`, like the size of `get_cached_paths_with_extension()` with the same arguments, without building an array.
-
 ### get_cached_resources_for_type
 `Resource[]` **get_cached_resources_for_type**(type: `StringName`, exact_type: `bool` = `false`, kinds: `CachedResourceKind` = `7`)
 
@@ -279,6 +291,7 @@ foreach (var (type, count) in ResourceLoader.GetCachedTypeCounts())
     GD.Print(type, ": ", count);
 }
 ```
+
 ### get_manifest_paths
 
 `PackedStringArray` **get_manifest_paths**(manifest: `FilesManifest`)
@@ -302,6 +315,75 @@ string[] paths = ResourceLoader.GetManifestPaths(GD.Load<FilesManifest>("res://d
 Ref<FilesManifest> manifest = ResourceLoader::get_singleton()->load("res://data/items.tres");
 PackedStringArray paths = ResourceLoader::get_singleton()->get_manifest_paths(manifest);
 ```
+
+### get_resource_type
+
+`String` **get_resource_type**(path: `String`)
+
+Returns the resource type associated with a given resource path.
+
+Only the loaders that may recognize the path are asked: those whose `_get_recognized_extensions()` contain the path's extension, and those that recognize paths in another way (for example by implementing `_recognize_path()`, or by an `.import` file).
+
+**GDScript**
+```gdscript
+print(ResourceLoader.get_resource_type("res://icon.svg")) # CompressedTexture2D
+```
+
+**C#**
+```csharp
+GD.Print(ResourceLoader.GetResourceType("res://icon.svg")); // CompressedTexture2D
+```
+
+**C++ (GDExtension)**
+```cpp
+String type = ResourceLoader::get_singleton()->get_resource_type("res://icon.svg");
+```
+
+### has_extension_loader
+
+`bool` **has_extension_loader**(extension: `String`)
+
+Returns `true` if a load `Callable` is registered for `extension` with `register_extension_loader()`. The extension is compared without the leading dot and case-insensitively.
+
+**GDScript**
+```gdscript
+if not ResourceLoader.has_extension_loader("quiz"):
+    ResourceLoader.register_extension_loader("quiz", _load_quiz, &"QuizSet")
+```
+
+**C#**
+```csharp
+if (!ResourceLoader.HasExtensionLoader("quiz"))
+{
+    ResourceLoader.RegisterExtensionLoader("quiz", Callable.From<string, Variant>(LoadQuiz), "QuizSet");
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+if (!ResourceLoader::get_singleton()->has_extension_loader("quiz")) {
+    ResourceLoader::get_singleton()->register_extension_loader("quiz", callable_mp_static(&load_quiz), "QuizSet");
+}
+```
+
+### load
+`Resource` **load**(path: `String`, type_hint: `String` = `""`, cache_mode: `CacheMode` = `1`)
+
+Loads a resource at the given `path`, caching the result for further access.
+
+The registered [ResourceFormatLoader](Class-ResourceFormatLoader)s are queried sequentially to find the first one which can handle the file's extension, and then attempt loading. If loading fails, the remaining ResourceFormatLoaders are also attempted.
+
+An optional `type_hint` can be used to further specify the [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) type that should be handled by the [ResourceFormatLoader](Class-ResourceFormatLoader). Anything that inherits from [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) can be used as a type hint, for example [Image](https://docs.godotengine.org/en/stable/classes/class_image.html).
+
+The `cache_mode` property defines whether and how the cache should be used or updated when loading the resource.
+
+Returns an empty resource if no [ResourceFormatLoader](Class-ResourceFormatLoader) could handle the file, and prints an error if no file is found at the specified path. Use `load_result()` to get the `Error` code and the loader's message as well.
+
+GDScript has a simplified `load()` built-in method which can be used in most situations, leaving the use of `ResourceLoader` for more advanced scenarios.
+
+**Note:** If `ProjectSettings.editor/export/convert_text_resources_to_binary` is `true`, `load()` will not be able to read converted files in an exported project. If you rely on run-time loading of files present within the PCK, set `ProjectSettings.editor/export/convert_text_resources_to_binary` to `false`.
+
+**Note:** Relative paths will be prefixed with `"res://"` before loading, to avoid unexpected results make sure your paths are absolute.
 
 ### load_manifest
 
@@ -330,6 +412,78 @@ foreach (var (path, resource) in items)
 **C++ (GDExtension)**
 ```cpp
 Dictionary items = ResourceLoader::get_singleton()->load_manifest(manifest);
+```
+
+### load_result
+
+`ResourceLoadResult` **load_result**(path: `String`, type_hint: `String` = "", cache_mode: `CacheMode` = 1)
+
+Loads a resource like `load()` and reports why it failed: the returned [ResourceLoadResult](Class-ResourceLoadResult) holds the resource, or the `Error` code and the message the loader printed. The resource is the same (cached) instance that `load()` returns.
+
+`error` is `ERR_FILE_NOT_FOUND` if there is no file at `path` (whatever code the loader returned), `ERR_INVALID_DATA` if the loaded resource is not a `type_hint` (a native class or a global script class), otherwise the code of the loader. `error_message` holds the errors printed while the resource and its dependencies were loaded, also on worker threads; if nothing was printed, the name of the error code and the path. The errors are still printed as with `load()`.
+
+**GDScript**
+```gdscript
+var result := ResourceLoader.load_result("res://data/items.tres")
+if not result.ok:
+    push_error(result.error_message)
+    return
+var items: Resource = result.resource
+```
+
+**C#**
+```csharp
+ResourceLoadResult result = ResourceLoader.LoadResult("res://data/items.tres");
+if (!result.Ok)
+{
+    GD.PushError(result.ErrorMessage);
+    return;
+}
+Resource items = result.Resource;
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<ResourceLoadResult> result = ResourceLoader::get_singleton()->load_result("res://data/items.tres");
+if (!result->is_ok()) {
+	UtilityFunctions::push_error(result->get_error_message());
+	return;
+}
+Ref<Resource> items = result->get_resource();
+```
+
+**Note:** Thread-safe, like `load()`.
+
+### load_threaded_get_result
+
+`ResourceLoadResult` **load_threaded_get_result**(path: `String`)
+
+Returns the result of a load started with `load_threaded_request()`, like `load_threaded_get()`, but as a [ResourceLoadResult](Class-ResourceLoadResult) with the `Error` code and the message the loader printed on its worker thread. Blocks like `load_threaded_get()` if the load is not finished yet. If no threaded load was requested for `path`, or its result was already collected, `error` is `ERR_INVALID_PARAMETER`.
+
+**GDScript**
+```gdscript
+ResourceLoader.load_threaded_request("res://levels/level_2.tscn")
+# Later, when load_threaded_get_status() is no longer THREAD_LOAD_IN_PROGRESS:
+var result := ResourceLoader.load_threaded_get_result("res://levels/level_2.tscn")
+if not result.ok:
+    push_error(result.error_message)
+```
+
+**C#**
+```csharp
+ResourceLoadResult result = ResourceLoader.LoadThreadedGetResult("res://levels/level_2.tscn");
+if (!result.Ok)
+{
+    GD.PushError(result.ErrorMessage);
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<ResourceLoadResult> result = ResourceLoader::get_singleton()->load_threaded_get_result("res://levels/level_2.tscn");
+if (!result->is_ok()) {
+	UtilityFunctions::push_error(result->get_error_message());
+}
 ```
 
 ### load_threaded_request_manifest
@@ -370,32 +524,37 @@ ResourceLoader::get_singleton()->load_threaded_request_manifest(manifest);
 
 **Note:** In builds without threads (the default Web export), the worker thread pool runs each request on the calling thread, so this method blocks until all resources are loaded, like `load_manifest()`.
 
-### has_extension_loader
+### rebuild_extension_index
 
-`bool` **has_extension_loader**(extension: `String`)
+`void` **rebuild_extension_index**()
 
-Returns `true` if a load `Callable` is registered for `extension` with `register_extension_loader()`. The extension is compared without the leading dot and case-insensitively.
+Reads the recognized extensions of every registered `ResourceFormatLoader` again and rebuilds the index that finds loaders by the extension of a path.
+
+The list of a loader is read when it is added with `add_resource_format_loader()`. Call this method after a loader implemented in a script, in C# or in a GDExtension changes the list returned by `_get_recognized_extensions()`, or after its script changed. Until then, paths with a newly added extension do not reach the loader. Removing and adding the loader again has the same effect.
+
+Loaders implemented in C++ do not need this: their lists are read again automatically when new resource classes register their extensions.
 
 **GDScript**
 ```gdscript
-if not ResourceLoader.has_extension_loader("quiz"):
-    ResourceLoader.register_extension_loader("quiz", _load_quiz, &"QuizSet")
+my_loader.extensions = PackedStringArray(["mydata"])
+ResourceLoader.rebuild_extension_index()
+print(ResourceLoader.exists("res://level.mydata")) # Asks my_loader.
 ```
 
 **C#**
 ```csharp
-if (!ResourceLoader.HasExtensionLoader("quiz"))
-{
-    ResourceLoader.RegisterExtensionLoader("quiz", Callable.From<string, Variant>(LoadQuiz), "QuizSet");
-}
+myLoader.Extensions = ["mydata"];
+ResourceLoader.RebuildExtensionIndex();
+GD.Print(ResourceLoader.Exists("res://level.mydata")); // Asks myLoader.
 ```
 
 **C++ (GDExtension)**
 ```cpp
-if (!ResourceLoader::get_singleton()->has_extension_loader("quiz")) {
-    ResourceLoader::get_singleton()->register_extension_loader("quiz", callable_mp_static(&load_quiz), "QuizSet");
-}
+my_loader->extensions.push_back("mydata");
+ResourceLoader::get_singleton()->rebuild_extension_index();
 ```
+
+**Note:** Thread-safe. The lists are read without holding a lock, so script code in `_get_recognized_extensions()` may call `ResourceLoader`. See [Loader-Index](Loader-Index).
 
 ### register_extension_loader
 
@@ -469,6 +628,19 @@ ResourceLoader::get_singleton()->register_extension_loader("quiz", callable_mp_s
 
 **Note:** If the object that `load` is bound to is freed, loading fails with an error. Call `unregister_extension_loader()` before freeing it. All registrations are removed when the engine shuts down.
 
+### remove_resource_format_loader
+
+`void` **remove_resource_format_loader**(format_loader: `ResourceFormatLoader`)
+
+Unregisters the given `ResourceFormatLoader`. Prints an error if it was not registered.
+
+**Note:** Thread-safe. A load that is already running finishes with the list of loaders it started with.
+
+### set_abort_on_missing_resources
+`void` **set_abort_on_missing_resources**(abort: `bool`)
+
+Changes the behavior on missing sub-resources. The default behavior is to abort loading.
+
 ### unregister_extension_loader
 
 `Error` **unregister_extension_loader**(extension: `String`)
@@ -488,149 +660,6 @@ ResourceLoader.UnregisterExtensionLoader("quiz");
 **C++ (GDExtension)**
 ```cpp
 ResourceLoader::get_singleton()->unregister_extension_loader("quiz");
-```
-
-### add_resource_format_loader
-
-`void` **add_resource_format_loader**(format_loader: `ResourceFormatLoader`, at_front: `bool` = false)
-
-Registers a new `ResourceFormatLoader`. There is no upper bound on the number of loaders (upstream Godot allows 64). With `at_front = true` the loader is asked before all loaders registered earlier; otherwise the first matching loader wins.
-
-**Note:** Thread-safe. A load that is already running keeps using the list of loaders it started with. See [Resource-Format-Limits](Resource-Format-Limits).
-
-### remove_resource_format_loader
-
-`void` **remove_resource_format_loader**(format_loader: `ResourceFormatLoader`)
-
-Unregisters the given `ResourceFormatLoader`. Prints an error if it was not registered.
-
-**Note:** Thread-safe. A load that is already running finishes with the list of loaders it started with.
-
-### rebuild_extension_index
-
-`void` **rebuild_extension_index**()
-
-Reads the recognized extensions of every registered `ResourceFormatLoader` again and rebuilds the index that finds loaders by the extension of a path.
-
-The list of a loader is read when it is added with `add_resource_format_loader()`. Call this method after a loader implemented in a script, in C# or in a GDExtension changes the list returned by `_get_recognized_extensions()`, or after its script changed. Until then, paths with a newly added extension do not reach the loader. Removing and adding the loader again has the same effect.
-
-Loaders implemented in C++ do not need this: their lists are read again automatically when new resource classes register their extensions.
-
-**GDScript**
-```gdscript
-my_loader.extensions = PackedStringArray(["mydata"])
-ResourceLoader.rebuild_extension_index()
-print(ResourceLoader.exists("res://level.mydata")) # Asks my_loader.
-```
-
-**C#**
-```csharp
-myLoader.Extensions = ["mydata"];
-ResourceLoader.RebuildExtensionIndex();
-GD.Print(ResourceLoader.Exists("res://level.mydata")); // Asks myLoader.
-```
-
-**C++ (GDExtension)**
-```cpp
-my_loader->extensions.push_back("mydata");
-ResourceLoader::get_singleton()->rebuild_extension_index();
-```
-
-**Note:** Thread-safe. The lists are read without holding a lock, so script code in `_get_recognized_extensions()` may call `ResourceLoader`. See [Loader-Index](Loader-Index).
-
-### get_resource_type
-
-`String` **get_resource_type**(path: `String`)
-
-Returns the resource type associated with a given resource path.
-
-Only the loaders that may recognize the path are asked: those whose `_get_recognized_extensions()` contain the path's extension, and those that recognize paths in another way (for example by implementing `_recognize_path()`, or by an `.import` file).
-
-**GDScript**
-```gdscript
-print(ResourceLoader.get_resource_type("res://icon.svg")) # CompressedTexture2D
-```
-
-**C#**
-```csharp
-GD.Print(ResourceLoader.GetResourceType("res://icon.svg")); // CompressedTexture2D
-```
-
-**C++ (GDExtension)**
-```cpp
-String type = ResourceLoader::get_singleton()->get_resource_type("res://icon.svg");
-```
-
-### load_result
-
-`ResourceLoadResult` **load_result**(path: `String`, type_hint: `String` = "", cache_mode: `CacheMode` = 1)
-
-Loads a resource like `load()` and reports why it failed: the returned [ResourceLoadResult](Class-ResourceLoadResult) holds the resource, or the `Error` code and the message the loader printed. The resource is the same (cached) instance that `load()` returns.
-
-`error` is `ERR_FILE_NOT_FOUND` if there is no file at `path` (whatever code the loader returned), `ERR_INVALID_DATA` if the loaded resource is not a `type_hint` (a native class or a global script class), otherwise the code of the loader. `error_message` holds the errors printed while the resource and its dependencies were loaded, also on worker threads; if nothing was printed, the name of the error code and the path. The errors are still printed as with `load()`.
-
-**GDScript**
-```gdscript
-var result := ResourceLoader.load_result("res://data/items.tres")
-if not result.ok:
-    push_error(result.error_message)
-    return
-var items: Resource = result.resource
-```
-
-**C#**
-```csharp
-ResourceLoadResult result = ResourceLoader.LoadResult("res://data/items.tres");
-if (!result.Ok)
-{
-    GD.PushError(result.ErrorMessage);
-    return;
-}
-Resource items = result.Resource;
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<ResourceLoadResult> result = ResourceLoader::get_singleton()->load_result("res://data/items.tres");
-if (!result->is_ok()) {
-	UtilityFunctions::push_error(result->get_error_message());
-	return;
-}
-Ref<Resource> items = result->get_resource();
-```
-
-**Note:** Thread-safe, like `load()`.
-
-### load_threaded_get_result
-
-`ResourceLoadResult` **load_threaded_get_result**(path: `String`)
-
-Returns the result of a load started with `load_threaded_request()`, like `load_threaded_get()`, but as a [ResourceLoadResult](Class-ResourceLoadResult) with the `Error` code and the message the loader printed on its worker thread. Blocks like `load_threaded_get()` if the load is not finished yet. If no threaded load was requested for `path`, or its result was already collected, `error` is `ERR_INVALID_PARAMETER`.
-
-**GDScript**
-```gdscript
-ResourceLoader.load_threaded_request("res://levels/level_2.tscn")
-# Later, when load_threaded_get_status() is no longer THREAD_LOAD_IN_PROGRESS:
-var result := ResourceLoader.load_threaded_get_result("res://levels/level_2.tscn")
-if not result.ok:
-    push_error(result.error_message)
-```
-
-**C#**
-```csharp
-ResourceLoadResult result = ResourceLoader.LoadThreadedGetResult("res://levels/level_2.tscn");
-if (!result.Ok)
-{
-    GD.PushError(result.ErrorMessage);
-}
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<ResourceLoadResult> result = ResourceLoader::get_singleton()->load_threaded_get_result("res://levels/level_2.tscn");
-if (!result->is_ok()) {
-	UtilityFunctions::push_error(result->get_error_message());
-}
 ```
 
 ## C# additions

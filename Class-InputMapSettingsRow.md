@@ -30,19 +30,22 @@ The file form of an [InputAction](Class-InputAction) in the settings files of [I
 ## Property Descriptions
 
 ### action
-
-`StringName` action
+`StringName` **action** = `&""`
+- `void set_action(value: StringName)`
+- `StringName get_action()`
 
 The name of the action.
 
 ### bindings
+`String` **bindings** = `""`
+- `void set_bindings(value: String)`
+- `String get_bindings()`
 
-`String` bindings
-
-The events of the action as text, as written by `InputMapSettingsServer.events_to_text`, for example `Key:Ctrl+J; JoypadButton:A`. The names of version 2 are read by `InputMapSettingsServer.text_to_events`.
+The events of the action as text, as written by [`InputMapSettingsServer.events_to_text()`](Class-InputMapSettingsServer#events_to_text), for example `Key:Ctrl+J; JoypadButton:A`. The names of version 2 are read by [`InputMapSettingsServer.text_to_events()`](Class-InputMapSettingsServer#text_to_events).
 
 ### deadzone
-
-`float` deadzone
+`float` **deadzone** = `0.2`
+- `void set_deadzone(value: float)`
+- `float get_deadzone()`
 
 The deadzone of the action.

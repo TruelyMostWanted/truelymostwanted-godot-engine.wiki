@@ -1,6 +1,6 @@
 # SpriteSheet
 
-**Inherits:** `Resource` < `RefCounted` < `Object`
+**Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 A sprite sheet with named regions of any size.
 
@@ -14,9 +14,10 @@ A sprite sheet with named regions of any size.
 5\. [Property Descriptions](#property-descriptions)<br>
 &emsp;5.1\. [filter_clip](#filter_clip)<br>
 &emsp;5.2\. [margins](#margins)<br>
-&emsp;5.3\. [regions](#regions)<br>
-&emsp;5.4\. [texture](#texture)<br>
-&emsp;5.5\. [texture_path](#texture_path)<br>
+&emsp;5.3\. [region_order](#region_order)<br>
+&emsp;5.4\. [regions](#regions)<br>
+&emsp;5.5\. [texture](#texture)<br>
+&emsp;5.6\. [texture_path](#texture_path)<br>
 6\. [Method Descriptions](#method-descriptions)<br>
 &emsp;6.1\. [add_regions](#add_regions)<br>
 &emsp;6.2\. [auto_slice](#auto_slice)<br>
@@ -46,11 +47,7 @@ A sprite sheet with named regions of any size.
 
 ## Description
 
-A `SpriteSheet` references exactly one `Texture2D` (the sprite sheet, see [texture](#texture)) and maps sprite names to rectangles in pixels of that texture (see [regions](#regions)). The regions may have any size. Each region is available by name as an `AtlasTexture` through [get_region_texture](#get_region_texture); these textures always reference the atlas texture and are updated when the atlas changes.
-
-Besides `.tres`, an atlas is read from and written to three fixed text layouts (JSON, CSV, INI) with `load_from_text()` and `to_text()` and can import TexturePacker JSON files (Hash and Array). The layouts are described in the guide [Sprite-Sheet](Sprite-Sheet#load-regions-from-json-csv-or-ini). Loading is all-or-nothing: on an error, the atlas is not changed and the error message names the sprite.
-
-Like other resources, a `SpriteSheet` is not thread-safe. Use it from one thread at a time.
+A `SpriteSheet` references exactly one [Texture2D](https://docs.godotengine.org/en/stable/classes/class_texture2d.html) (the sprite sheet, see `texture`) and maps sprite names to rectangles in pixels of that texture (see `regions`). The regions may have any size. Each region is available by name as an [AtlasTexture](https://docs.godotengine.org/en/stable/classes/class_atlastexture.html) through `get_region_texture()`; these textures always reference the atlas texture and are updated when the atlas changes.
 
 **GDScript**
 ```gdscript
@@ -73,6 +70,30 @@ Ref<AtlasTexture> coin = atlas->get_region_texture("coin");
 Ref<SpriteFrames> frames = atlas->create_sprite_frames("walk_");
 ```
 
+Besides `.tres`, a sheet is read from and written to three fixed text layouts with `load_from_text()` and `to_text()` (or `load_from_file()` and `save_to_file()`) and can import TexturePacker JSON files (Hash and Array), the sprite sheet format used by Phaser and PixiJS:
+
+**JSON** (`ResourceTextSerializer.FORMAT_JSON`): an object with the keys `TexturePath` and `AtlasImages`; `AtlasImages` maps each sprite name to an object with `X`, `Y`, `Width` and `Height`, in region order. Unknown keys are ignored.
+
+```text
+{
+	"TexturePath": "res://ui/icons.png",
+	"AtlasImages": {
+		"My_Sprite": { "X": 0, "Y": 0, "Width": 100, "Height": 100 },
+		"Coin": { "X": 100, "Y": 0, "Width": 32, "Height": 32 }
+	}
+}
+```
+
+**CSV** (`ResourceTextSerializer.FORMAT_CSV`): the first row is `TexturePath,<path>`, the second row the column names `Name,X,Y,Width,Height`, then one row per sprite.
+
+**INI** (`ResourceTextSerializer.FORMAT_INI`): a section `[Atlas]` with the key `TexturePath`, then one section per sprite with the keys `X`, `Y`, `Width` and `Height`.
+
+All three layouts have the optional keys (or columns) `MarginX`, `MarginY`, `SourceWidth` and `SourceHeight` for regions with a margin (see `set_region_margin()`); they are written only for regions that have one. CSV rows and INI sections are read and written with the same rules as the text formats of [ResourceTextSerializer](Class-ResourceTextSerializer) (quoting, comments, byte order mark).
+
+Loading is all-or-nothing: the text is parsed and every region is validated first. On an error, the atlas is not changed and the error message names the sprite.
+
+**Note:** Like other resources, a `SpriteSheet` is not thread-safe. Use it from one thread at a time.
+
 ## Tutorials
 
 - [Guide: Sprite-Sheet](Sprite-Sheet)
@@ -83,19 +104,20 @@ Ref<SpriteFrames> frames = atlas->create_sprite_frames("walk_");
 |---|---|---|
 | `bool` | [filter_clip](#filter_clip) | `false` |
 | `Dictionary[StringName, Rect2i]` | [margins](#margins) | `{}` |
+| `PackedStringArray` | [region_order](#region_order) | `PackedStringArray()` |
 | `Dictionary[StringName, Rect2i]` | [regions](#regions) | `{}` |
-| `Texture2D` | [texture](#texture) | |
+| `Texture2D` | [texture](#texture) |  |
 | `String` | [texture_path](#texture_path) | `""` |
 
 ## Methods
 
 | Return | Signature |
 |---|---|
-| `PackedStringArray` | [add_regions](#add_regions)(rects: `Array[Rect2i]`, prefix: `String` = `"sprite_"`) |
+| `PackedStringArray` | [add_regions](#add_regions)(rects: `Rect2i[]`, prefix: `String` = `"sprite_"`) |
 | `PackedStringArray` | [auto_slice](#auto_slice)(prefix: `String` = `"sprite_"`, alpha_threshold: `float` = `0.1`) |
 | `void` | [clear_regions](#clear_regions)() |
 | `SpriteFrames` | [create_sprite_frames](#create_sprite_frames)(prefix: `String` = `""`, fps: `float` = `5.0`) |
-| `Array[Rect2i]` | [detect_sprite_rects](#detect_sprite_rects)(image: `Image`, alpha_threshold: `float` = `0.1`) static |
+| `Rect2i[]` | [detect_sprite_rects](#detect_sprite_rects)(image: `Image`, alpha_threshold: `float` = `0.1`) static |
 | `Rect2i` | [get_region](#get_region)(name: `StringName`) const |
 | `int` | [get_region_count](#get_region_count)() const |
 | `Rect2i` | [get_region_margin](#get_region_margin)(name: `StringName`) const |
@@ -106,7 +128,7 @@ Ref<SpriteFrames> frames = atlas->create_sprite_frames("walk_");
 | `bool` | [is_valid_region_name](#is_valid_region_name)(name: `String`) static |
 | `Error` | [load_from_file](#load_from_file)(path: `String`) |
 | `Error` | [load_from_text](#load_from_text)(text: `String`, format: `ResourceTextSerializer.Format`) |
-| `Array[Rect2i]` | [make_grid_rects](#make_grid_rects)(area_size: `Vector2i`, cell_size: `Vector2i`, separation: `Vector2i` = `Vector2i(0, 0)`, offset: `Vector2i` = `Vector2i(0, 0)`) static |
+| `Rect2i[]` | [make_grid_rects](#make_grid_rects)(area_size: `Vector2i`, cell_size: `Vector2i`, separation: `Vector2i` = `Vector2i(0, 0)`, offset: `Vector2i` = `Vector2i(0, 0)`) static |
 | `String` | [make_unique_region_name](#make_unique_region_name)(prefix: `String`) const |
 | `void` | [remove_region](#remove_region)(name: `StringName`) |
 | `Error` | [rename_region](#rename_region)(from: `StringName`, to: `StringName`) |
@@ -119,63 +141,62 @@ Ref<SpriteFrames> frames = atlas->create_sprite_frames("walk_");
 ## Property Descriptions
 
 ### filter_clip
-
 `bool` **filter_clip** = `false`
 - `void set_filter_clip(value: bool)`
 - `bool is_filter_clip()`
 
-Value of `AtlasTexture.filter_clip` for every texture of [get_region_texture](#get_region_texture). If `true`, the area outside a region is clipped to avoid bleeding of the surrounding pixels.
+Value of `AtlasTexture.filter_clip` for every texture of `get_region_texture()`. If `true`, the area outside a region is clipped to avoid bleeding of the surrounding pixels.
 
 ### margins
-
 `Dictionary[StringName, Rect2i]` **margins** = `{}`
 - `void set_margins(value: Dictionary[StringName, Rect2i])`
 - `Dictionary[StringName, Rect2i] get_margins()`
 
-The margins of the regions that have one (see [set_region_margin](#set_region_margin)). Setting this property resets all other margins to zero; names of unknown regions are ignored with an error. In C#: `Godot.Collections.Dictionary<StringName, Rect2I>`.
+The margins of the regions that have one (see `set_region_margin()`). Setting this property resets all other margins to zero; names of unknown regions are ignored with an error.
+
+### region_order
+`PackedStringArray` **region_order** = `PackedStringArray()`
+
+The names of the regions in their order. Only used when saving and loading, because the text resource format sorts the keys of `regions`; use `get_region_names()` instead.
 
 ### regions
-
 `Dictionary[StringName, Rect2i]` **regions** = `{}`
 - `void set_regions(value: Dictionary[StringName, Rect2i])`
 - `Dictionary[StringName, Rect2i] get_regions()`
 
-The regions: sprite name to rectangle `(x, y, width, height)` in pixels of [texture](#texture), in insertion order. Setting this property replaces all regions; invalid entries are skipped with an error. Regions that keep their name keep their margin and their `AtlasTexture`. The returned dictionary is a copy; use [set_region](#set_region) and [remove_region](#remove_region) to change single regions. In C#: `Godot.Collections.Dictionary<StringName, Rect2I>`.
+The regions: sprite name to rectangle `(x, y, width, height)` in pixels of `texture`, in insertion order. Setting this property replaces all regions; invalid entries are skipped with an error. Regions that keep their name keep their margin and their [AtlasTexture](https://docs.godotengine.org/en/stable/classes/class_atlastexture.html).
+
+**Note:** The returned dictionary is a copy. Use `set_region()` and `remove_region()` to change single regions.
 
 ### texture
-
 `Texture2D` **texture**
 - `void set_texture(value: Texture2D)`
 - `Texture2D get_sheet_texture()`
 
-The sprite sheet of this atlas. Any `Texture2D` works (`CompressedTexture2D` of an imported image, `ImageTexture`, `GradientTexture2D`, `NoiseTexture2D`, another `AtlasTexture`, …). Changing it updates every texture of [get_region_texture](#get_region_texture) and clears [texture_path](#texture_path). Regions outside a new, smaller texture are kept and reported in one error.
+The sprite sheet of this atlas. Any [Texture2D](https://docs.godotengine.org/en/stable/classes/class_texture2d.html) works ([CompressedTexture2D](https://docs.godotengine.org/en/stable/classes/class_compressedtexture2d.html) of an imported image, [ImageTexture](https://docs.godotengine.org/en/stable/classes/class_imagetexture.html), [GradientTexture2D](https://docs.godotengine.org/en/stable/classes/class_gradienttexture2d.html), [NoiseTexture2D](https://docs.godotengine.org/en/stable/classes/class_noisetexture2d.html), another [AtlasTexture](https://docs.godotengine.org/en/stable/classes/class_atlastexture.html), ...). Changing it updates every texture of `get_region_texture()` and clears `texture_path`. Regions outside a new, smaller texture are kept and reported in one error.
 
-The getter is named `get_sheet_texture()` because `get_region_texture(name)` returns the texture of one region. In GDScript and C#, use the property (`atlas.texture`, `atlas.Texture`).
-
-Drawing never reads pixels. Only editor features such as thumbnails need `Texture2D.get_image()` to return an image.
+**Note:** Drawing never reads pixels. Only editor features such as thumbnails need `Texture2D.get_image()` to return an image.
 
 ### texture_path
-
 `String` **texture_path** = `""`
 - `void set_texture_path(value: String)`
 - `String get_texture_path()`
 
-The texture path read from the last loaded text file, written back unchanged by [to_text](#to_text), so paths with a prefix such as `mods://` or `uid://` round-trip as text. Empty if [texture](#texture) was set from code.
+The texture path read from the last loaded text file, written back unchanged by `to_text()`, so paths with a prefix such as `mods://` or `uid://` round-trip as text. Empty if `texture` was set from code.
 
 ## Method Descriptions
 
 ### add_regions
-
-`PackedStringArray` **add_regions**(rects: `Array[Rect2i]`, prefix: `String` = `"sprite_"`)
+`PackedStringArray` **add_regions**(rects: `Rect2i[]`, prefix: `String` = `"sprite_"`)
 
 Adds one region per rectangle of `rects`, at the end of the region order, and returns the new names. The names are `prefix` followed by a number, counting up from `0` and skipping names that exist already (`sprite_0`, `sprite_1`, ...).
 
-Adding is all-or-nothing: if one rectangle is invalid (see [set_region](#set_region)) or `prefix` cannot start a valid name (see [is_valid_region_name](#is_valid_region_name)), an error is printed, no region is added and an empty array is returned.
+Adding is all-or-nothing: if one rectangle is invalid (see `set_region()`) or `prefix` cannot start a valid name (see `is_valid_region_name()`), an error is printed, no region is added and an empty array is returned.
 
 **GDScript**
 ```gdscript
-var cells := SpriteSheet.make_grid_rects(atlas.texture.get_size(), Vector2i(32, 32))
-var names := atlas.add_regions(cells, "tile_")
+var cells = SpriteSheet.make_grid_rects(atlas.texture.get_size(), Vector2i(32, 32))
+var names = atlas.add_regions(cells, "tile_")
 ```
 
 **C#**
@@ -184,158 +205,103 @@ var cells = SpriteSheet.MakeGridRects((Vector2I)atlas.Texture.GetSize(), new Vec
 string[] names = atlas.AddRegions(cells, "tile_");
 ```
 
-**C++ (GDExtension)**
-```cpp
-TypedArray<Rect2i> cells = SpriteSheet::make_grid_rects(Vector2i(atlas->get_sheet_texture()->get_size()), Vector2i(32, 32));
-PackedStringArray names = atlas->add_regions(cells, "tile_");
-```
-
 ### auto_slice
-
 `PackedStringArray` **auto_slice**(prefix: `String` = `"sprite_"`, alpha_threshold: `float` = `0.1`)
 
-Finds every sprite in the image of [texture](#texture) with [detect_sprite_rects](#detect_sprite_rects) and adds a region for each one that is not a region yet (no region has exactly that rectangle), named like in [add_regions](#add_regions). Returns the names of the new regions. Running it again after new sprites were painted into the sheet adds only the new ones.
+Finds every sprite in the image of `texture` with `detect_sprite_rects()` and adds a region for each one that is not a region yet (no region has exactly that rectangle), named like in `add_regions()`. Returns the names of the new regions. Running it again after new sprites were painted into the sheet adds only the new ones.
 
-Fails with an error and returns an empty array if [texture](#texture) is `null` or has no image data (see `Texture2D.get_image()`).
-
-**GDScript**
-```gdscript
-var atlas := SpriteSheet.new()
-atlas.texture = load("res://enemies.png")
-var names := atlas.auto_slice("enemy_")   # enemy_0, enemy_1, ...
-```
-
-**C#**
-```csharp
-var atlas = new SpriteSheet { Texture = GD.Load<Texture2D>("res://enemies.png") };
-string[] names = atlas.AutoSlice("enemy_");
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<SpriteSheet> atlas;
-atlas.instantiate();
-atlas->set_texture(ResourceLoader::get_singleton()->load("res://enemies.png"));
-PackedStringArray names = atlas->auto_slice("enemy_");
-```
+Fails with an error and returns an empty array if `texture` is `null` or has no image data (see `Texture2D.get_image()`).
 
 ### clear_regions
-
 `void` **clear_regions**()
 
-Removes all regions. `AtlasTexture`s handed out before keep their last values.
+Removes all regions. [AtlasTexture](https://docs.godotengine.org/en/stable/classes/class_atlastexture.html)s handed out before keep their last values.
 
 ### create_sprite_frames
-
 `SpriteFrames` **create_sprite_frames**(prefix: `String` = `""`, fps: `float` = `5.0`)
 
-Builds a `SpriteFrames` resource from the regions whose names start with `prefix`. The animation name is the region name without its trailing number and without a trailing `_`, `-`, `.` or space: `walk_0`, `walk_1` and `walk_10` become the animation `walk`. If nothing is left (for example with the prefix `walk_`), the prefix without its separator is used. Frames are sorted numerically; regions without a number become one-frame animations. Every animation plays at `fps` frames per second and loops. The frames are the textures of [get_region_texture](#get_region_texture), so they stay linked to the atlas. The animation `"default"` is removed unless a region produces it.
+Builds a [SpriteFrames](https://docs.godotengine.org/en/stable/classes/class_spriteframes.html) resource from the regions whose names start with `prefix`. The animation name is the region name without its trailing number and without a trailing `_`, `-`, `.` or space: `walk_0`, `walk_1` and `walk_10` become the animation `walk`. If nothing is left (for example with the prefix `walk_`), the prefix without its separator is used. Frames are sorted by their number in numeric order (`walk_2` before `walk_10`); regions without a number become one-frame animations. Every animation plays at `fps` frames per second and loops.
+
+The frames are the [AtlasTexture](https://docs.godotengine.org/en/stable/classes/class_atlastexture.html)s of `get_region_texture()`, so they stay linked to the atlas. The animation `"default"` is removed unless a region produces it.
 
 **GDScript**
 ```gdscript
-$Hero.sprite_frames = atlas.create_sprite_frames("hero_", 12.0)
+var frames = atlas.create_sprite_frames("hero_", 12.0)
+$Hero.sprite_frames = frames
 $Hero.play("hero_walk")
 ```
 
 **C#**
 ```csharp
-hero.SpriteFrames = atlas.CreateSpriteFrames("hero_", 12.0);
+SpriteFrames frames = atlas.CreateSpriteFrames("hero_", 12.0);
+hero.SpriteFrames = frames;
 hero.Play("hero_walk");
 ```
 
-**C++ (GDExtension)**
-```cpp
-hero->set_sprite_frames(atlas->create_sprite_frames("hero_", 12.0));
-hero->play("hero_walk");
-```
-
 ### detect_sprite_rects
-
-`Array[Rect2i]` **detect_sprite_rects**(image: `Image`, alpha_threshold: `float` = `0.1`) static
+`Rect2i[]` **detect_sprite_rects**(image: `Image`, alpha_threshold: `float` = `0.1`) static
 
 Returns the bounding rectangles of all sprites in `image` (the "Auto Slice" of the editor). A pixel is opaque if its alpha is greater than `alpha_threshold` (0 to 1). Opaque pixels that touch, also diagonally, form one sprite; sprite boxes that overlap or touch afterwards are merged into one. Sprites need at least one transparent pixel between their boxes to stay apart.
 
 The rectangles are sorted in rows: top to bottom, and left to right within a row. A row starts with the topmost remaining box and contains every box that starts above its bottom edge. Compressed images are decompressed on a copy; `image` is not changed.
 
 ### get_region
-
 `Rect2i` **get_region**(name: `StringName`) const
 
-Returns the rectangle of the region `name` in pixels of [texture](#texture). Prints an error and returns an empty `Rect2i` if the region does not exist.
+Returns the rectangle of the region `name` in pixels of `texture`. Prints an error and returns an empty [Rect2i](https://docs.godotengine.org/en/stable/classes/class_rect2i.html) if the region does not exist.
 
 ### get_region_count
-
 `int` **get_region_count**() const
 
 Returns the number of regions.
 
 ### get_region_margin
-
 `Rect2i` **get_region_margin**(name: `StringName`) const
 
-Returns the margin of the region `name` (see [set_region_margin](#set_region_margin)). Prints an error and returns an empty `Rect2i` if the region does not exist.
+Returns the margin of the region `name` (see `set_region_margin()`). Prints an error and returns an empty [Rect2i](https://docs.godotengine.org/en/stable/classes/class_rect2i.html) if the region does not exist.
 
 ### get_region_names
-
 `PackedStringArray` **get_region_names**() const
 
 Returns the names of all regions, in insertion order.
 
 ### get_region_texture
-
 `AtlasTexture` **get_region_texture**(name: `StringName`)
 
-Returns the `AtlasTexture` of the region `name`: `atlas` is [texture](#texture), `region` the rectangle, `margin` the margin of the region and `filter_clip` the value of [filter_clip](#filter_clip). The texture is created on the first call and returned again for the same name. It is updated whenever [texture](#texture), [filter_clip](#filter_clip), the region or its margin changes, and it follows [rename_region](#rename_region). If the region is removed, the texture keeps its last values. Prints an error and returns `null` if the region does not exist.
+Returns the [AtlasTexture](https://docs.godotengine.org/en/stable/classes/class_atlastexture.html) of the region `name`: its `AtlasTexture.atlas` is `texture`, its `AtlasTexture.region` the rectangle of the region, its `AtlasTexture.margin` the margin of the region and its `AtlasTexture.filter_clip` the value of `filter_clip`.
+
+The texture is created on the first call and then returned again for the same name, so it can be compared and shared. It is updated whenever `texture`, `filter_clip`, the region or its margin changes, and it follows `rename_region()`. If the region is removed, the texture keeps its last values. Prints an error and returns `null` if the region does not exist.
 
 ### has_region
-
 `bool` **has_region**(name: `StringName`) const
 
 Returns `true` if a region named `name` exists.
 
 ### import_texture_packer_json
-
 `Error` **import_texture_packer_json**(json: `String`, base_dir: `String` = `""`)
 
-Replaces all regions with the frames of a TexturePacker JSON file in the Hash or Array layout. `meta.image` becomes the texture path; a relative path is resolved against `base_dir`. Frame file names become region names (see [texture_packer_name_to_region_name](#texture_packer_name_to_region_name)). Trimmed frames keep their original size through the region margin. Rotated frames make the import fail with `ERR_INVALID_DATA` and an error that names the frame. Multi-texture files (`"textures"`) are not supported.
+Replaces all regions with the frames of a TexturePacker JSON file, in the Hash (`"frames": {...}`) or Array (`"frames": [...]`) layout. `meta.image` becomes the texture path; a relative path is resolved against `base_dir` (usually the folder of the JSON file).
 
-**GDScript**
-```gdscript
-var text := FileAccess.get_file_as_string("res://web/sheet.json")
-atlas.import_texture_packer_json(text, "res://web")
-```
+Frame file names become region names: an image extension is removed and slashes, backslashes, `:` and `"` become `_` (see `texture_packer_name_to_region_name()`).
 
-**C#**
-```csharp
-string text = FileAccess.GetFileAsString("res://web/sheet.json");
-atlas.ImportTexturePackerJson(text, "res://web");
-```
-
-**C++ (GDExtension)**
-```cpp
-String text = FileAccess::get_file_as_string("res://web/sheet.json");
-atlas->import_texture_packer_json(text, "res://web");
-```
+Trimmed frames keep their original size: the offset and the size difference become the margin of the region (`set_region_margin()`). Rotated frames are not supported and make the import fail with an error that names the frame. Multi-texture files (`"textures"`) are not supported.
 
 ### is_valid_region_name
-
 `bool` **is_valid_region_name**(name: `String`) static
 
 Returns `true` if `name` can be used as a region name: not empty, no `/`, `:` or `"`, no control characters and no leading or trailing spaces.
 
 ### load_from_file
-
 `Error` **load_from_file**(path: `String`)
 
-Reads the file at `path` and loads it by its extension: `.json` with [load_from_text](#load_from_text), or with [import_texture_packer_json](#import_texture_packer_json) if the JSON object has a `frames` key (relative image paths are resolved against the folder of the file), `.csv` and `.ini` with the matching format. Returns `ERR_FILE_UNRECOGNIZED` for other extensions.
+Reads the file at `path` and loads it with `load_from_text()` in the format of its extension (see [`ResourceTextSerializer.get_format_from_extension()`](Class-ResourceTextSerializer#get_format_from_extension)): `.json`, `.csv` or `.ini`. A `.json` file whose object has a `frames` key is imported with `import_texture_packer_json()` instead (relative image paths are resolved against the folder of the file). Returns `ERR_FILE_UNRECOGNIZED` for other extensions.
 
 ### load_from_text
-
 `Error` **load_from_text**(text: `String`, format: `ResourceTextSerializer.Format`)
 
-Replaces the texture and all regions with the content of `text` in the layout of `format`: `FORMAT_JSON` (`TexturePath`, `AtlasImages`, keeping the order of `AtlasImages`; unknown keys are ignored), `FORMAT_CSV` (first row `TexturePath,<path>`, second row the column names `Name,X,Y,Width,Height`, optional `MarginX,MarginY,SourceWidth,SourceHeight`, any order and case, then one row per sprite) or `FORMAT_INI` (the first section `[Atlas]` holds `TexturePath`; every other section is a sprite with the keys `X`, `Y`, `Width`, `Height`, optional margin keys). Other formats print an error and return `ERR_UNAVAILABLE`.
+Replaces the texture and all regions with the content of `text` in the layout of `format` described in the class description: `ResourceTextSerializer.FORMAT_JSON` (keeping the order of `AtlasImages`), `ResourceTextSerializer.FORMAT_CSV` (column names in any order and case) or `ResourceTextSerializer.FORMAT_INI` (the first section `[Atlas]` holds the texture path, every other section is a sprite). Other formats print an error and return `ERR_UNAVAILABLE`.
 
-The texture path is stored in [texture_path](#texture_path). If it equals [texture_path](#texture_path) or the resource path of the current [texture](#texture), the current texture is kept; otherwise it is loaded with `ResourceLoader.load()` (any loadable path, including `uid://` and path prefixes such as `mods://`). A missing `TexturePath`, a texture that cannot be loaded, an invalid name or a region outside the texture is an error; the sheet is then not changed.
+The texture path is stored in `texture_path`. If it equals `texture_path` or the resource path of the current `texture`, the current texture is kept; otherwise it is loaded with [`ResourceLoader.load()`](Class-ResourceLoader#load) (any path the engine can load, including `uid://` and path prefixes such as `mods://`). A missing texture path, a texture that cannot be loaded, an invalid name or a region outside the texture is an error; the sheet is then not changed.
 
 **GDScript**
 ```gdscript
@@ -350,89 +316,83 @@ Error error = sheet.LoadFromText(FileAccess.GetFileAsString("res://ui/icons.csv"
 ```
 
 ### make_grid_rects
+`Rect2i[]` **make_grid_rects**(area_size: `Vector2i`, cell_size: `Vector2i`, separation: `Vector2i` = `Vector2i(0, 0)`, offset: `Vector2i` = `Vector2i(0, 0)`) static
 
-`Array[Rect2i]` **make_grid_rects**(area_size: `Vector2i`, cell_size: `Vector2i`, separation: `Vector2i` = `Vector2i(0, 0)`, offset: `Vector2i` = `Vector2i(0, 0)`) static
-
-Returns the cells of a uniform grid on an area of `area_size` pixels, row by row: cells of `cell_size`, starting at `offset`, with `separation` pixels between two cells. Only cells that lie completely inside the area are returned. Use it with [add_regions](#add_regions) to cut a sheet into equal sprites.
+Returns the cells of a uniform grid on an area of `area_size` pixels, row by row: cells of `cell_size`, starting at `offset`, with `separation` pixels between two cells. Only cells that lie completely inside the area are returned. Use it with `add_regions()` to cut a sheet into equal sprites.
 
 Returns an empty array and prints an error if `cell_size` is not greater than 0, or if `separation` or `offset` is negative.
 
 ### make_unique_region_name
-
 `String` **make_unique_region_name**(prefix: `String`) const
 
-Returns `prefix` followed by the smallest number from `0` up that is not the name of a region yet, for example `"sprite_3"`. Returns an empty string and prints an error if `prefix + "0"` is not a valid name (see [is_valid_region_name](#is_valid_region_name)).
+Returns `prefix` followed by the smallest number from `0` up that is not the name of a region yet, for example `"sprite_3"`. Returns an empty string and prints an error if `prefix + "0"` is not a valid name (see `is_valid_region_name()`).
 
 ### remove_region
-
 `void` **remove_region**(name: `StringName`)
 
-Removes the region `name`. The `AtlasTexture` handed out before keeps its last values.
+Removes the region `name`. The [AtlasTexture](https://docs.godotengine.org/en/stable/classes/class_atlastexture.html) handed out before for it keeps its last values.
 
 ### rename_region
-
 `Error` **rename_region**(from: `StringName`, to: `StringName`)
 
-Renames the region `from` to `to`. The region keeps its position and its `AtlasTexture`. Returns `ERR_DOES_NOT_EXIST` if `from` does not exist, `ERR_ALREADY_EXISTS` if `to` exists and `ERR_INVALID_PARAMETER` if `to` is not a valid name.
+Renames the region `from` to `to`. The region keeps its position in the order and its [AtlasTexture](https://docs.godotengine.org/en/stable/classes/class_atlastexture.html). Returns `ERR_DOES_NOT_EXIST` if `from` does not exist, `ERR_ALREADY_EXISTS` if `to` exists, and `ERR_INVALID_PARAMETER` if `to` is not a valid name.
 
 ### save_to_file
-
 `Error` **save_to_file**(path: `String`) const
 
-Writes [to_text](#to_text) (with the text-format project settings) to `path` in the layout of its extension: `.json`, `.csv` or `.ini`. Returns `ERR_FILE_UNRECOGNIZED` for other extensions. On the Web, write to `user://`; `res://` is read-only in exported projects.
+Writes `to_text()` (with the text-format project settings) to `path` in the layout of its extension: `.json`, `.csv` or `.ini`. Returns `ERR_FILE_UNRECOGNIZED` for other extensions.
 
 ### set_region
-
 `Error` **set_region**(name: `StringName`, rect: `Rect2i`)
 
-Adds the region `name` or changes its rectangle. A new region is appended to the order. Width and height must be greater than 0, and if [texture](#texture) is set, the rectangle must lie completely inside it (the size comes from `Texture2D.get_size()`, no pixels are read). Otherwise an error is printed, `ERR_INVALID_PARAMETER` is returned and nothing changes.
+Adds the region `name` or changes its rectangle. A new region is appended to the order. The width and height must be greater than `0`, and if `texture` is set, the rectangle must lie completely inside it (the size is taken from `Texture2D.get_size()`, no pixels are read). Otherwise an error is printed, `ERR_INVALID_PARAMETER` is returned and nothing changes. See `is_valid_region_name()` for valid names.
 
 **GDScript**
 ```gdscript
+var atlas = SpriteSheet.new()
+atlas.texture = load("res://ui/icons.png")
 atlas.set_region("coin", Rect2i(0, 0, 16, 16))
+atlas.set_region("sword", Rect2i(16, 0, 24, 48))
+$Coin.texture = atlas.get_region_texture("coin")
 ```
 
 **C#**
 ```csharp
+var atlas = new SpriteSheet();
+atlas.Texture = GD.Load<Texture2D>("res://ui/icons.png");
 atlas.SetRegion("coin", new Rect2I(0, 0, 16, 16));
-```
-
-**C++ (GDExtension)**
-```cpp
-atlas->set_region("coin", Rect2i(0, 0, 16, 16));
+atlas.SetRegion("sword", new Rect2I(16, 0, 24, 48));
+GetNode<Sprite2D>("Coin").Texture = atlas.GetRegionTexture("coin");
 ```
 
 ### set_region_margin
-
 `Error` **set_region_margin**(name: `StringName`, margin: `Rect2i`)
 
-Sets the margin of the region `name`, used as `AtlasTexture.margin`: the position is the offset of the region inside the original sprite, the size is how much larger the original sprite is. This restores the original size of trimmed sprites. All values must be 0 or greater.
+Sets the margin of the region `name`, used as `AtlasTexture.margin` of its texture: `Rect2i.position` is the offset of the region inside the original sprite, `Rect2i.size` the size the original sprite is larger than the region. This restores the original size of trimmed sprites. All values must be `0` or greater.
 
 ### texture_packer_name_to_region_name
-
 `String` **texture_packer_name_to_region_name**(file_name: `String`) static
 
-Returns the region name used for a TexturePacker frame file name: `"hero/walk_01.png"` becomes `"hero_walk_01"`. Image extensions (`png`, `jpg`, `jpeg`, `webp`, `bmp`, `tga`, `gif`, `svg`, `ktx`, `dds`) are removed; `/`, `\`, `:` and `"` become `_`.
+Returns the region name used for a TexturePacker frame file name: `"hero/walk_01.png"` becomes `"hero_walk_01"`. Image extensions (`png`, `jpg`, `jpeg`, `webp`, `bmp`, `tga`, `gif`, `svg`, `ktx`, `dds`) are removed; slashes, backslashes, `:` and `"` become `_`.
 
 ### to_text
-
 `String` **to_text**(format: `ResourceTextSerializer.Format`, options: `SerializerOptions` = `null`) const
 
-Returns the sheet as text in the layout of `format`, with the regions in their order: `FORMAT_JSON`, `FORMAT_CSV` (the margin columns are written only if at least one region has a margin) or `FORMAT_INI`. Other formats print an error and return an empty string.
+Returns the sheet as text in the layout of `format` described in the class description, with the regions in their order: `ResourceTextSerializer.FORMAT_JSON`, `ResourceTextSerializer.FORMAT_CSV` (the margin columns are written only if at least one region has a margin) or `ResourceTextSerializer.FORMAT_INI`. Other formats print an error and return an empty string.
 
-Of `options`, only `SerializerOptions.indent` is used (JSON indentation per level; an empty string writes one line). The layouts are fixed, so the other options do not apply. If `options` is `null`, the project settings `filesystem/resources/text_formats/*` are used.
+Of `options`, only [`SerializerOptions.indent`](Class-SerializerOptions#indent) is used (JSON indentation per level; an empty string writes one line). The layouts are fixed, so the other options do not apply. If `options` is `null`, the project settings `filesystem/resources/text_formats/*` are used.
 
-`TexturePath` is [texture_path](#texture_path) if it is set; otherwise the `uid://` path of [texture](#texture) if it has a UID, otherwise its resource path.
+`TexturePath` is `texture_path` if it is set; otherwise the `uid://` path of `texture` if the texture has a UID, otherwise its resource path.
 
 **GDScript**
 ```gdscript
 var options = SerializerOptions.new()
-options.indent = "	"
+options.indent = "\t"
 var json = sheet.to_text(ResourceTextSerializer.FORMAT_JSON, options)
 ```
 
 **C#**
 ```csharp
-var options = new SerializerOptions { Indent = "	" };
+var options = new SerializerOptions { Indent = "\t" };
 string json = sheet.ToText(ResourceTextSerializer.Format.Json, options);
 ```

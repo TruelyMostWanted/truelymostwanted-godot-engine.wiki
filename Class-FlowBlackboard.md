@@ -25,9 +25,9 @@ The variable values of a running graph.
 
 ## Description
 
-A [FlowBlackboard](Class-FlowBlackboard) stores the current values of the variables of a [FlowGraph](Class-FlowGraph) under their names. A playback of a graph owns one blackboard, or several playbacks share one to exchange state, for example quest or dialogue state. The declarations (name, type, default) are [FlowVariable](Class-FlowVariable)s in [`FlowGraph.variables`](Class-FlowGraph#variables); the blackboard does not check names or types against them.
+A `FlowBlackboard` stores the current values of the variables of a [FlowGraph](Class-FlowGraph) under their names. A playback of a graph owns one blackboard, or several playbacks share one to exchange state, for example quest or dialogue state. The declarations (name, type, default) are [FlowVariable](Class-FlowVariable)s in [`FlowGraph.variables`](Class-FlowGraph#variables); the blackboard does not check names or types against them.
 
-`variable_changed` is emitted for every change, which lets a user interface follow the state. The blackboard is a `Resource`, so it can be saved and loaded like one.
+`variable_changed` is emitted for every change, which lets a user interface follow the state. The blackboard is a [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html), so it can be saved and loaded like one.
 
 **GDScript**
 ```gdscript
@@ -64,7 +64,7 @@ UtilityFunctions::print(blackboard->get_variable("silver", 0)); // 0
 
 | Type | Name | Default |
 |---|---|---|
-| `Dictionary[StringName, Variant]` | [variables](#variables) | `{}` |
+| `Dictionary` | [variables](#variables) | `{}` |
 
 ## Methods
 
@@ -85,41 +85,35 @@ Emitted when `set_variable()` sets a value, and when `remove_variable()` removes
 ## Property Descriptions
 
 ### variables
-
-`Dictionary[StringName, Variant]` **variables** = `{}`
-- `void set_variables(value: Dictionary[StringName, Variant])`
-- `Dictionary[StringName, Variant] get_variables()`
+`Dictionary` **variables** = `{}`
+- `void set_variables(value: Dictionary)`
+- `Dictionary get_variables()`
 
 All values, keyed by variable name. Assigning a dictionary replaces all values and does not emit `variable_changed`. Prefer `set_variable()` to change single values.
 
 ## Method Descriptions
 
 ### get_variable
-
 `Variant` **get_variable**(name: `StringName`, default: `Variant` = `null`) const
 
 Returns the value of the variable `name`, or `default` if there is no such variable.
 
 ### get_variable_names
-
 `StringName[]` **get_variable_names**() const
 
 Returns the names of all variables that currently have a value.
 
 ### has_variable
-
 `bool` **has_variable**(name: `StringName`) const
 
 Returns `true` if the variable `name` has a value.
 
 ### remove_variable
-
 `void` **remove_variable**(name: `StringName`)
 
 Removes the variable `name`. Does nothing if it has no value. Emits `variable_changed` with a `null` value if the variable existed.
 
 ### set_variable
-
 `void` **set_variable**(name: `StringName`, value: `Variant`)
 
 Sets the value of the variable `name` and emits `variable_changed`. An empty `name` is an error and changes nothing.

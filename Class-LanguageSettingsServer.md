@@ -9,34 +9,33 @@ Settings server for the language: locale, pseudolocalization, layout direction a
 
 1\. [Description](#description)<br>
 2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [layout_direction_changed(direction: `Window.LayoutDirection`)](#layout_direction_changeddirection-windowlayoutdirection)<br>
-&emsp;5.2\. [locale_changed(locale: `String`)](#locale_changedlocale-string)<br>
-&emsp;5.3\. [pseudolocalization_enabled_changed(enabled: `bool`)](#pseudolocalization_enabled_changedenabled-bool)<br>
-&emsp;5.4\. [root_auto_translate_mode_changed(mode: `Node.AutoTranslateMode`)](#root_auto_translate_mode_changedmode-nodeautotranslatemode)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [get_available_locales](#get_available_locales)<br>
-&emsp;6.2\. [get_command_line_locale](#get_command_line_locale)<br>
-&emsp;6.3\. [get_layout_direction](#get_layout_direction)<br>
-&emsp;6.4\. [get_locale](#get_locale)<br>
-&emsp;6.5\. [get_project_locale](#get_project_locale)<br>
-&emsp;6.6\. [get_root_auto_translate_mode](#get_root_auto_translate_mode)<br>
-&emsp;6.7\. [is_pseudolocalization_enabled](#is_pseudolocalization_enabled)<br>
-&emsp;6.8\. [set_layout_direction](#set_layout_direction)<br>
-&emsp;6.9\. [set_locale](#set_locale)<br>
-&emsp;6.10\. [set_pseudolocalization_enabled](#set_pseudolocalization_enabled)<br>
-&emsp;6.11\. [set_root_auto_translate_mode](#set_root_auto_translate_mode)
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+&emsp;4.1\. [layout_direction_changed(direction: `Window.LayoutDirection`)](#layout_direction_changeddirection-windowlayoutdirection)<br>
+&emsp;4.2\. [locale_changed(locale: `String`)](#locale_changedlocale-string)<br>
+&emsp;4.3\. [pseudolocalization_enabled_changed(enabled: `bool`)](#pseudolocalization_enabled_changedenabled-bool)<br>
+&emsp;4.4\. [root_auto_translate_mode_changed(mode: `Node.AutoTranslateMode`)](#root_auto_translate_mode_changedmode-nodeautotranslatemode)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [get_available_locales](#get_available_locales)<br>
+&emsp;5.2\. [get_command_line_locale](#get_command_line_locale)<br>
+&emsp;5.3\. [get_layout_direction](#get_layout_direction)<br>
+&emsp;5.4\. [get_locale](#get_locale)<br>
+&emsp;5.5\. [get_project_locale](#get_project_locale)<br>
+&emsp;5.6\. [get_root_auto_translate_mode](#get_root_auto_translate_mode)<br>
+&emsp;5.7\. [is_pseudolocalization_enabled](#is_pseudolocalization_enabled)<br>
+&emsp;5.8\. [set_layout_direction](#set_layout_direction)<br>
+&emsp;5.9\. [set_locale](#set_locale)<br>
+&emsp;5.10\. [set_pseudolocalization_enabled](#set_pseudolocalization_enabled)<br>
+&emsp;5.11\. [set_root_auto_translate_mode](#set_root_auto_translate_mode)
 <!-- /toc -->
 
 ## Description
 
-[LanguageSettingsServer](Class-LanguageSettingsServer) is the settings domain `"language"`: it stores the locale chosen by the player and related options, loads them when the game starts and applies them to [TranslationServer](https://docs.godotengine.org/en/stable/classes/class_translationserver.html) and the root window. The settings resource is a [LanguageSettings](Class-LanguageSettings). The file is `user://settings/language.ini` by default; as a single record it is never stored as CSV.
+`LanguageSettingsServer` is the settings domain `"language"`: it stores the locale chosen by the player and related options, loads them when the game starts and applies them to [TranslationServer](https://docs.godotengine.org/en/stable/classes/class_translationserver.html) and the root window. The settings resource is a [LanguageSettings](Class-LanguageSettings). The file is `user://settings/language.ini` by default; as a single record it is never stored as CSV.
 
 The domain is applied in `SettingsServer.APPLY_PHASE_SERVERS`, after the project translations are loaded and before the main loop, the autoloads and the main scene exist, so the first text the player sees is already in the stored language. The layout direction and the auto-translate mode of the root window are pushed as soon as the root window exists, at the latest in `SettingsServer.APPLY_PHASE_SCENE`, before the main scene is loaded.
 
-The locale is chosen in this order: the command line argument `--language` (or `-l`), then `ProjectSettings.internationalization/locale/test`, then the stored locale, then the locale of the operating system. The first two are set as a session override (see `SettingsServer.set_session_override()`) when the game starts: they are applied but never saved, and a call to `set_locale()` replaces them.
+The locale is chosen in this order: the command line argument `--language` (or `-l`), then `ProjectSettings.internationalization/locale/test`, then the stored locale, then the locale of the operating system. The first two are set as a session override (see [`SettingsServer.set_session_override()`](Class-SettingsServer#set_session_override)) when the game starts: they are applied but never saved, and a call to `set_locale()` replaces them.
 
 An empty locale follows the operating system. A stored locale for which no translation is loaded (for example a language removed in a game update) is replaced by `get_project_locale()` when it is applied, with a verbose message only and no error; the stored value stays, so it is used again once the translation exists. If the project has no translations at all, the locale is set as it is.
 
@@ -103,10 +102,6 @@ if (locales.has("fr")) {
 - [Guide: Language-Settings](Language-Settings)
 - [Guide: Settings-Servers](Settings-Servers)
 
-## Properties
-
-None.
-
 ## Methods
 
 | Return | Signature |
@@ -127,23 +122,23 @@ None.
 
 ### layout_direction_changed(direction: `Window.LayoutDirection`)
 
-Emitted once when a changed `LanguageSettings.layout_direction` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+Emitted once when a changed [`LanguageSettings.layout_direction`](Class-LanguageSettings#layout_direction) reached the engine: by [`SettingsServer.apply()`](Class-SettingsServer#apply) (also at startup after the settings file is loaded, and after [`SettingsServer.reset_to_defaults()`](Class-SettingsServer#reset_to_defaults) in `SettingsServer.APPLY_MODE_IMMEDIATE`), [`SettingsServer.apply_with_confirmation()`](Class-SettingsServer#apply_with_confirmation), [`SettingsServer.cancel_confirmation()`](Class-SettingsServer#cancel_confirmation) (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; [`SettingsServer.value_changed`](Class-SettingsServer#value_changed) reports those.
 
 Use it for layouts that are not under the root window.
 
 ### locale_changed(locale: `String`)
 
-Emitted once when a changed `LanguageSettings.locale` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+Emitted once when a changed [`LanguageSettings.locale`](Class-LanguageSettings#locale) reached the engine: by [`SettingsServer.apply()`](Class-SettingsServer#apply) (also at startup after the settings file is loaded, and after [`SettingsServer.reset_to_defaults()`](Class-SettingsServer#reset_to_defaults) in `SettingsServer.APPLY_MODE_IMMEDIATE`), [`SettingsServer.apply_with_confirmation()`](Class-SettingsServer#apply_with_confirmation), [`SettingsServer.cancel_confirmation()`](Class-SettingsServer#cancel_confirmation) (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; [`SettingsServer.value_changed`](Class-SettingsServer#value_changed) reports those.
 
 An empty `locale` means the locale of the system. Use it for text that is not translated automatically, for example cached strings or a font for the language. `TranslationServer.get_locale()` returns the locale in use.
 
 ### pseudolocalization_enabled_changed(enabled: `bool`)
 
-Emitted once when a changed `LanguageSettings.pseudolocalization_enabled` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+Emitted once when a changed [`LanguageSettings.pseudolocalization_enabled`](Class-LanguageSettings#pseudolocalization_enabled) reached the engine: by [`SettingsServer.apply()`](Class-SettingsServer#apply) (also at startup after the settings file is loaded, and after [`SettingsServer.reset_to_defaults()`](Class-SettingsServer#reset_to_defaults) in `SettingsServer.APPLY_MODE_IMMEDIATE`), [`SettingsServer.apply_with_confirmation()`](Class-SettingsServer#apply_with_confirmation), [`SettingsServer.cancel_confirmation()`](Class-SettingsServer#cancel_confirmation) (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; [`SettingsServer.value_changed`](Class-SettingsServer#value_changed) reports those.
 
 ### root_auto_translate_mode_changed(mode: `Node.AutoTranslateMode`)
 
-Emitted once when a changed `LanguageSettings.root_auto_translate_mode` reached the engine: by `SettingsServer.apply()` (also at startup after the settings file is loaded, and after `SettingsServer.reset_to_defaults()` in `SettingsServer.APPLY_MODE_IMMEDIATE`), `SettingsServer.apply_with_confirmation()`, `SettingsServer.cancel_confirmation()` (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
+Emitted once when a changed [`LanguageSettings.root_auto_translate_mode`](Class-LanguageSettings#root_auto_translate_mode) reached the engine: by [`SettingsServer.apply()`](Class-SettingsServer#apply) (also at startup after the settings file is loaded, and after [`SettingsServer.reset_to_defaults()`](Class-SettingsServer#reset_to_defaults) in `SettingsServer.APPLY_MODE_IMMEDIATE`), [`SettingsServer.apply_with_confirmation()`](Class-SettingsServer#apply_with_confirmation), [`SettingsServer.cancel_confirmation()`](Class-SettingsServer#cancel_confirmation) (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; [`SettingsServer.value_changed`](Class-SettingsServer#value_changed) reports those.
 
 ## Method Descriptions
 
@@ -170,7 +165,7 @@ Returns the pending locale chosen by the player, or an empty string if the game 
 ### get_project_locale
 `String` **get_project_locale**() static
 
-Returns the locale used for an empty `LanguageSettings.locale`: `ProjectSettings.internationalization/locale/test` if it is set, otherwise the locale of the operating system (`OS.get_locale()`).
+Returns the locale used for an empty [`LanguageSettings.locale`](Class-LanguageSettings#locale): `ProjectSettings.internationalization/locale/test` if it is set, otherwise the locale of the operating system ([`OS.get_locale()`](Class-OS#get_locale)).
 
 ### get_root_auto_translate_mode
 `Node.AutoTranslateMode` **get_root_auto_translate_mode**() const
@@ -200,4 +195,4 @@ Enables or disables pseudolocalization (`TranslationServer.pseudolocalization_en
 ### set_root_auto_translate_mode
 `void` **set_root_auto_translate_mode**(mode: `Node.AutoTranslateMode`)
 
-Sets the auto-translate mode of the root window (`Node.auto_translate_mode`). With `Node.AUTO_TRANSLATE_MODE_DISABLED`, nodes that inherit the mode show their texts untranslated.
+Sets the auto-translate mode of the root window ([`Node.auto_translate_mode`](Class-Node#auto_translate_mode)). With `Node.AUTO_TRANSLATE_MODE_DISABLED`, nodes that inherit the mode show their texts untranslated.

@@ -31,9 +31,9 @@ One timed text of a [Subtitle](Class-Subtitle): a time range, the text and what 
 
 ## Description
 
-A [SubtitleSegment](Class-SubtitleSegment) is shown from `start_time` until `end_time`. `text` holds the text without decoration: a sound is stored as `Applause`, and [SubtitleServer](Class-SubtitleServer) shows it as `[Applause]` (see `SubtitleServer.get_display_text()`). This keeps translations clean and lets players turn closed captions off separately from speech (`SubtitleServer.captions_enabled`).
+A `SubtitleSegment` is shown from `start_time` until `end_time`. `text` holds the text without decoration: a sound is stored as `Applause`, and [SubtitleServer](Class-SubtitleServer) shows it as `[Applause]` (see [`SubtitleServer.get_display_text()`](Class-SubtitleServer#get_display_text)). This keeps translations clean and lets players turn closed captions off separately from speech ([`SubtitleServer.captions_enabled`](Class-SubtitleServer#captions_enabled)).
 
-Times are segment times in seconds (`1.5` is 1500 ms). When a [Subtitle](Class-Subtitle) is played, its `Subtitle.time_offset` is added.
+Times are segment times in seconds (`1.5` is 1500 ms). When a [Subtitle](Class-Subtitle) is played, its [`Subtitle.time_offset`](Class-Subtitle#time_offset) is added.
 
 ## Tutorials
 
@@ -64,8 +64,6 @@ Times are segment times in seconds (`1.5` is 1500 ms). When a [Subtitle](Class-S
 
 ### enum Kind
 
-C#: `SubtitleSegment.KindEnum` (the enum has the suffix `Enum` because the property `Kind` has the same name).
-
 | Constant | Value | Description |
 |---|---|---|
 | `KIND_DIALOG` | 0 | Spoken text of a character. |
@@ -77,9 +75,9 @@ C#: `SubtitleSegment.KindEnum` (the enum has the suffix `Enum` because the prope
 | `KIND_ON_SCREEN_TEXT` | 6 | Text that appears in the picture, for example a sign or a letter. |
 | `KIND_MAX` | 7 | Represents the size of the `Kind` enum. |
 
-### enum Placement
+C#: `SubtitleSegment.KindEnum` (the enum has the suffix `Enum` because the property `Kind` has the same name).
 
-C#: `SubtitleSegment.PlacementEnum` (the enum has the suffix `Enum` because the property `Placement` has the same name).
+### enum Placement
 
 | Constant | Value | Description |
 |---|---|---|
@@ -87,6 +85,8 @@ C#: `SubtitleSegment.PlacementEnum` (the enum has the suffix `Enum` because the 
 | `PLACEMENT_BOTTOM` | 1 | At the bottom of the screen. |
 | `PLACEMENT_TOP` | 2 | At the top of the screen. |
 | `PLACEMENT_MAX` | 3 | Represents the size of the `Placement` enum. |
+
+C#: `SubtitleSegment.PlacementEnum` (the enum has the suffix `Enum` because the property `Placement` has the same name).
 
 ## Property Descriptions
 
@@ -102,7 +102,7 @@ The time in seconds at which the segment disappears.
 - `void set_kind(value: Kind)`
 - `Kind get_kind()`
 
-What kind of text the segment holds. It decides the decoration in `SubtitleServer.get_display_text()` and whether the segment is a closed caption (`is_caption()`).
+What kind of text the segment holds. It decides the decoration in [`SubtitleServer.get_display_text()`](Class-SubtitleServer#get_display_text) and whether the segment is a closed caption (`is_caption()`).
 
 ### off_screen
 `bool` **off_screen** = `false`
@@ -137,21 +137,21 @@ The time in seconds at which the segment appears.
 - `void set_text(value: String)`
 - `String get_text()`
 
-The text, without decoration. It can have several lines. If `Subtitle.auto_translate` is enabled, it is a translation key or a source text for [TranslationServer](https://docs.godotengine.org/en/stable/classes/class_translationserver.html).
+The text, without decoration. It can have several lines. If [`Subtitle.auto_translate`](Class-Subtitle#auto_translate) is enabled, it is a translation key or a source text for [TranslationServer](https://docs.godotengine.org/en/stable/classes/class_translationserver.html).
 
 ### translation_context
 `StringName` **translation_context** = `&""`
 - `void set_translation_context(value: StringName)`
 - `StringName get_translation_context()`
 
-The context passed to `TranslationServer.translate()` when `Subtitle.auto_translate` is enabled. Use it when the same text needs different translations.
+The context passed to `TranslationServer.translate()` when [`Subtitle.auto_translate`](Class-Subtitle#auto_translate) is enabled. Use it when the same text needs different translations.
 
 ## Method Descriptions
 
 ### contains_time
 `bool` **contains_time**(time: `float`) const
 
-Returns `true` if `time` is in the range `start_time` (included) to `end_time` (excluded). `time` is a segment time, without `Subtitle.time_offset`.
+Returns `true` if `time` is in the range `start_time` (included) to `end_time` (excluded). `time` is a segment time, without [`Subtitle.time_offset`](Class-Subtitle#time_offset).
 
 ### get_duration
 `float` **get_duration**() const

@@ -4,39 +4,38 @@
 
 A singleton that manages all [InputEventAction](https://docs.godotengine.org/en/stable/classes/class_inputeventaction.html)s.
 
+> This page lists only what this engine adds to `InputMap`. Everything else is described in the official [InputMap](https://docs.godotengine.org/en/stable/classes/class_inputmap.html) class reference.
+
 <!-- toc -->
 **Contents**
 
 1\. [Description](#description)<br>
 2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [project_settings_loaded()](#project_settings_loaded)<br>
-6\. [Enumerations](#enumerations)<br>
-&emsp;6.1\. [enum InputActionLayer](#enum-inputactionlayer)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [action_add_event](#action_add_event)<br>
-&emsp;7.2\. [action_erase_event](#action_erase_event)<br>
-&emsp;7.3\. [action_erase_events](#action_erase_events)<br>
-&emsp;7.4\. [action_get_deadzone](#action_get_deadzone)<br>
-&emsp;7.5\. [action_get_events](#action_get_events)<br>
-&emsp;7.6\. [action_has_event](#action_has_event)<br>
-&emsp;7.7\. [action_set_deadzone](#action_set_deadzone)<br>
-&emsp;7.8\. [add_action](#add_action)<br>
-&emsp;7.9\. [erase_action](#erase_action)<br>
-&emsp;7.10\. [event_is_action](#event_is_action)<br>
-&emsp;7.11\. [get_action_description](#get_action_description)<br>
-&emsp;7.12\. [get_actions](#get_actions)<br>
-&emsp;7.13\. [get_input_action](#get_input_action)<br>
-&emsp;7.14\. [get_input_action_layer](#get_input_action_layer)<br>
-&emsp;7.15\. [get_input_actions](#get_input_actions)<br>
-&emsp;7.16\. [has_action](#has_action)<br>
-&emsp;7.17\. [is_builtin_input_action](#is_builtin_input_action)<br>
-&emsp;7.18\. [is_custom_input_action](#is_custom_input_action)<br>
-&emsp;7.19\. [load_from_project_settings](#load_from_project_settings)<br>
-&emsp;7.20\. [set_input_action](#set_input_action)<br>
-&emsp;7.21\. [set_input_actions](#set_input_actions)
+3\. [Methods](#methods)<br>
+4\. [Enumerations](#enumerations)<br>
+&emsp;4.1\. [enum InputActionLayer](#enum-inputactionlayer)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [action_add_event](#action_add_event)<br>
+&emsp;5.2\. [action_erase_event](#action_erase_event)<br>
+&emsp;5.3\. [action_erase_events](#action_erase_events)<br>
+&emsp;5.4\. [action_get_deadzone](#action_get_deadzone)<br>
+&emsp;5.5\. [action_get_events](#action_get_events)<br>
+&emsp;5.6\. [action_has_event](#action_has_event)<br>
+&emsp;5.7\. [action_set_deadzone](#action_set_deadzone)<br>
+&emsp;5.8\. [add_action](#add_action)<br>
+&emsp;5.9\. [erase_action](#erase_action)<br>
+&emsp;5.10\. [event_is_action](#event_is_action)<br>
+&emsp;5.11\. [get_action_description](#get_action_description)<br>
+&emsp;5.12\. [get_actions](#get_actions)<br>
+&emsp;5.13\. [get_input_action](#get_input_action)<br>
+&emsp;5.14\. [get_input_action_layer](#get_input_action_layer)<br>
+&emsp;5.15\. [get_input_actions](#get_input_actions)<br>
+&emsp;5.16\. [has_action](#has_action)<br>
+&emsp;5.17\. [is_builtin_input_action](#is_builtin_input_action)<br>
+&emsp;5.18\. [is_custom_input_action](#is_custom_input_action)<br>
+&emsp;5.19\. [load_from_project_settings](#load_from_project_settings)<br>
+&emsp;5.20\. [set_input_action](#set_input_action)<br>
+&emsp;5.21\. [set_input_actions](#set_input_actions)
 <!-- /toc -->
 
 ## Description
@@ -48,10 +47,6 @@ The actions are in two layers: the `INPUT_ACTION_LAYER_BUILTIN` layer holds Godo
 ## Tutorials
 
 - [Guide: Input-Map-Settings](Input-Map-Settings)
-
-## Properties
-
-None.
 
 ## Methods
 
@@ -78,12 +73,6 @@ None.
 | `void` | [load_from_project_settings](#load_from_project_settings)() |
 | `void` | [set_input_action](#set_input_action)(action: `InputAction`) |
 | `void` | [set_input_actions](#set_input_actions)(actions: `InputActions`) |
-
-## Signals
-
-### project_settings_loaded()
-
-Emitted when the [ProjectSettings](https://docs.godotengine.org/en/stable/classes/class_projectsettings.html) [InputMap](Class-InputMap) has been loaded.
 
 ## Enumerations
 

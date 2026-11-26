@@ -19,7 +19,7 @@ Emits a named event with arguments to the game.
 
 The emit event node tells the game that something happened, for example `give_item` with the arguments `sword` and `1`. It has the flow input `in` and the flow output `out`. The event is delivered through the playback (its `event_emitted` signal); the graph itself has no knowledge of the game. An empty `event_name` is a configuration warning.
 
-Its runtime behavior comes with the playback, which is a later feature; until then the node only has its properties and ports.
+At runtime the node emits [`FlowGraphPlayback.event_emitted`](Class-FlowGraphPlayback#event_emitted) with `event_name` and `arguments` when it is entered, then continues at `out` without waiting. [FlowGraphPlayer](Class-FlowGraphPlayer) forwards the signal.
 
 **GDScript**
 ```gdscript
@@ -61,7 +61,6 @@ graph->add_node(event_node);
 ## Property Descriptions
 
 ### arguments
-
 `Array` **arguments** = `[]`
 - `void set_arguments(value: Array)`
 - `Array get_arguments()`
@@ -69,7 +68,6 @@ graph->add_node(event_node);
 The arguments that are delivered together with the event. They are stored as written; there is no per-argument port.
 
 ### event_name
-
 `StringName` **event_name** = `&""`
 - `void set_event_name(value: StringName)`
 - `StringName get_event_name()`

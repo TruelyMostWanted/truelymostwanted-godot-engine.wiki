@@ -1,6 +1,6 @@
 # PCKPackageEntry
 
-**Inherits:** `RefCounted`
+**Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 One file entry of a [PCKPackage](Class-PCKPackage).
 
@@ -25,7 +25,7 @@ One file entry of a [PCKPackage](Class-PCKPackage).
 
 ## Description
 
-Describes one entry of a [PCKPackage](Class-PCKPackage), as returned by `PCKPackage.get_entries()`: a file of the pack, a file that is added to it in memory or by a description, or a removal entry. All properties are read-only. An entry is a snapshot of the package at the time `get_entries()` was called.
+Describes one entry of a [PCKPackage](Class-PCKPackage), as returned by [`PCKPackage.get_entries()`](Class-PCKPackage#get_entries): a file of the pack, a file that is added to it in memory or by a description, or a removal entry. All properties are read-only. An entry is a snapshot of the package at the time [`PCKPackage.get_entries()`](Class-PCKPackage#get_entries) was called.
 
 **GDScript**
 ```gdscript
@@ -37,8 +37,8 @@ for entry in package.get_entries():
 
 **C#**
 ```csharp
-PCKPackage package = PCKPackageServer.Open("user://mods/level_pack.pck");
-foreach (PCKPackageEntry entry in package.GetEntries())
+PckPackage package = PckPackageServer.Open("user://mods/level_pack.pck");
+foreach (PckPackageEntry entry in package.GetEntries())
 {
     if (!entry.Removal)
     {
@@ -78,66 +78,64 @@ for (int i = 0; i < entries.size(); i++) {
 | `String` | [source](#source) | `""` |
 | `PCKPackage.SourceType` | [source_type](#source_type) | `0` |
 
-All properties are read-only.
-
 ## Property Descriptions
 
 ### delta
-
-`bool` **delta** = `false` — getter: `is_delta()`
+`bool` **delta** = `false`
+- `bool is_delta()`
 
 If `true`, the entry is a delta patch of a file in an earlier pack.
 
 ### encrypted
-
-`bool` **encrypted** = `false` — getter: `is_encrypted()`
+`bool` **encrypted** = `false`
+- `bool is_encrypted()`
 
 If `true`, the file data is encrypted.
 
 ### md5
+`String` **md5** = `""`
+- `String get_md5()`
 
-`String` **md5** = `""` — getter: `get_md5()`
-
-The MD5 sum of the file data as a hexadecimal `String`.
+The MD5 sum of the file data as a hexadecimal [String](https://docs.godotengine.org/en/stable/classes/class_string.html).
 
 ### offset
+`int` **offset** = `0`
+- `int get_offset()`
 
-`int` **offset** = `0` — getter: `get_offset()`
-
-The position of the data in the pack file at `PCKPackage.pack_path`, or `0` for pending entries.
+The position of the data in the pack file at [`PCKPackage.pack_path`](Class-PCKPackage#pack_path), or `0` for pending entries.
 
 ### path
-
-`String` **path** = `""` — getter: `get_path()`
+`String` **path** = `""`
+- `String get_path()`
 
 The path of the file, with `res://`.
 
 ### pending
+`bool` **pending** = `false`
+- `bool is_pending()`
 
-`bool` **pending** = `false` — getter: `is_pending()`
-
-If `true`, the entry is not in the pack file at `PCKPackage.pack_path`: it was added in memory, or it is part of a pack description.
+If `true`, the entry is not in the pack file at [`PCKPackage.pack_path`](Class-PCKPackage#pack_path): it was added in memory, or it is part of a pack description.
 
 ### removal
+`bool` **removal** = `false`
+- `bool is_removal()`
 
-`bool` **removal** = `false` — getter: `is_removal()`
-
-If `true`, the entry is a removal entry (see `PCKPackage.add_removal`): when the pack is mounted, `path` disappears from `res://`.
+If `true`, the entry is a removal entry (see [`PCKPackage.add_removal()`](Class-PCKPackage#add_removal)): when the pack is mounted, `path` disappears from `res://`.
 
 ### size
-
-`int` **size** = `0` — getter: `get_size()`
+`int` **size** = `0`
+- `int get_size()`
 
 The size of the file data in bytes (before encryption), or `0` while it is not known.
 
 ### source
+`String` **source** = `""`
+- `String get_source()`
 
-`String` **source** = `""` — getter: `get_source()`
-
-Where the data comes from: the source file for `PCKPackage.SOURCE_FILE`, the path in the pack with `res://` for `PCKPackage.SOURCE_PACK`, or an empty `String` for data in memory and removal entries.
+Where the data comes from: the source file for `PCKPackage.SOURCE_FILE`, the path in the pack with `res://` for `PCKPackage.SOURCE_PACK`, or an empty [String](https://docs.godotengine.org/en/stable/classes/class_string.html) for data in memory and removal entries.
 
 ### source_type
-
-`PCKPackage.SourceType` **source_type** = `0` — getter: `get_source_type()`
+`PCKPackage.SourceType` **source_type** = `0`
+- `PCKPackage.SourceType get_source_type()`
 
 Where the data comes from, one of the `PCKPackage.SourceType` constants.

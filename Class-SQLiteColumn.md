@@ -10,21 +10,20 @@ A column of a table in an [SQLiteDatabase](Class-SQLiteDatabase).
 1\. [Description](#description)<br>
 2\. [Tutorials](#tutorials)<br>
 3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Enumerations](#enumerations)<br>
-&emsp;5.1\. [enum Affinity](#enum-affinity)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [affinity](#affinity)<br>
-&emsp;6.2\. [declared_type](#declared_type)<br>
-&emsp;6.3\. [default_value](#default_value)<br>
-&emsp;6.4\. [name](#name)<br>
-&emsp;6.5\. [not_null](#not_null)<br>
-&emsp;6.6\. [primary_key_index](#primary_key_index)
+4\. [Enumerations](#enumerations)<br>
+&emsp;4.1\. [enum Affinity](#enum-affinity)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [affinity](#affinity)<br>
+&emsp;5.2\. [declared_type](#declared_type)<br>
+&emsp;5.3\. [default_value](#default_value)<br>
+&emsp;5.4\. [name](#name)<br>
+&emsp;5.5\. [not_null](#not_null)<br>
+&emsp;5.6\. [primary_key_index](#primary_key_index)
 <!-- /toc -->
 
 ## Description
 
-[SQLiteDatabase.get_columns](Class-SQLiteDatabase#get_columns) returns one `SQLiteColumn` per column of a table, in table order. All properties are read-only: an `SQLiteColumn` describes the table as it was when [SQLiteDatabase.get_columns](Class-SQLiteDatabase#get_columns) was called and does not change with it.
+[`SQLiteDatabase.get_columns()`](Class-SQLiteDatabase#get_columns) returns one `SQLiteColumn` per column of a table, in table order. All properties are read-only: an `SQLiteColumn` describes the table as it was when [`SQLiteDatabase.get_columns()`](Class-SQLiteDatabase#get_columns) was called and does not change with it.
 
 **GDScript**
 ```gdscript
@@ -85,38 +84,34 @@ for (int i = 0; i < columns.size(); i++) {
 
 | Type | Name | Default |
 |---|---|---|
-| `SQLiteColumn.Affinity` | [affinity](#affinity) | `3` |
+| `Affinity` | [affinity](#affinity) | `3` |
 | `String` | [declared_type](#declared_type) | `""` |
 | `String` | [default_value](#default_value) | `""` |
 | `String` | [name](#name) | `""` |
 | `bool` | [not_null](#not_null) | `false` |
 | `int` | [primary_key_index](#primary_key_index) | `0` |
 
-## Methods
-
-None.
-
 ## Enumerations
 
 ### enum Affinity
 
-C#: `SQLiteColumn.AffinityEnum` (the enum has a different name there because the property `Affinity` has the same name), for example `SQLiteColumn.AffinityEnum.Integer`. The values are `Integer`, `Real`, `Text`, `Blob` and `Numeric`.
-
 | Constant | Value | Description |
 |---|---|---|
-| `AFFINITY_INTEGER` | 0 | The column prefers integers (`INTEGER`, `INT`, `BIGINT`, ...). |
-| `AFFINITY_REAL` | 1 | The column prefers floating-point numbers (`REAL`, `FLOAT`, `DOUBLE`, ...). |
-| `AFFINITY_TEXT` | 2 | The column prefers text (`TEXT`, `VARCHAR`, `CLOB`, ...). |
+| `AFFINITY_INTEGER` | 0 | The column prefers integers (`INTEGER`, `INT`, `BIGINT`, …). |
+| `AFFINITY_REAL` | 1 | The column prefers floating-point numbers (`REAL`, `FLOAT`, `DOUBLE`, …). |
+| `AFFINITY_TEXT` | 2 | The column prefers text (`TEXT`, `VARCHAR`, `CLOB`, …). |
 | `AFFINITY_BLOB` | 3 | The column stores values as they are (`BLOB`, or no declared type). |
-| `AFFINITY_NUMERIC` | 4 | The column prefers numbers but keeps text that is not a number (`NUMERIC`, `DECIMAL`, `BOOLEAN`, `DATE`, `DATETIME`, ...). |
+| `AFFINITY_NUMERIC` | 4 | The column prefers numbers but keeps text that is not a number (`NUMERIC`, `DECIMAL`, `BOOLEAN`, `DATE`, `DATETIME`, …). |
+
+C#: `SQLiteColumn.AffinityEnum` (the enum has a different name there because the property `Affinity` has the same name), for example `SQLiteColumn.AffinityEnum.Integer`. The values are `Integer`, `Real`, `Text`, `Blob` and `Numeric`.
 
 ## Property Descriptions
 
 ### affinity
-`SQLiteColumn.Affinity` **affinity** = `3`
-- `SQLiteColumn.Affinity get_affinity()`
+`Affinity` **affinity** = `3`
+- `Affinity get_affinity()`
 
-The type SQLite prefers for values in this column, derived from [declared_type](#declared_type) by SQLite's rules: a type that contains `INT` is `AFFINITY_INTEGER`; else one with `CHAR`, `CLOB` or `TEXT` is `AFFINITY_TEXT`; else one with `BLOB`, or no type, is `AFFINITY_BLOB`; else one with `REAL`, `FLOAT` or `DOUBLE` (the first four letters are enough) is `AFFINITY_REAL`; everything else is `AFFINITY_NUMERIC`.
+The type SQLite prefers for values in this column, derived from `declared_type` by SQLite's rules: a type that contains `INT` is `AFFINITY_INTEGER`; else one with `CHAR`, `CLOB` or `TEXT` is `AFFINITY_TEXT`; else one with `BLOB`, or no type, is `AFFINITY_BLOB`; else one with `REAL`, `FLOAT` or `DOUBLE` (the first four letters are enough) is `AFFINITY_REAL`; everything else is `AFFINITY_NUMERIC`.
 
 **Note:** Except in `STRICT` tables, a column can still hold values of any type.
 

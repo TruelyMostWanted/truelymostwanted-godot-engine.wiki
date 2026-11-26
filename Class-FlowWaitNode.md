@@ -18,7 +18,7 @@ Waits a number of seconds before the execution continues.
 
 The wait node has the flow input `in` and the flow output `out`. When the execution reaches it, the playback pauses the graph for `seconds` and then continues at `out`.
 
-Its runtime behavior comes with the playback, which is a later feature; until then the node only has its properties and ports.
+At runtime the node holds the [FlowGraphPlayback](Class-FlowGraphPlayback) ([`FlowGraphPlayback.is_waiting()`](Class-FlowGraphPlayback#is_waiting)) and counts the time in [`FlowNode._process_waiting()`](Class-FlowNode#_process_waiting), which [`FlowGraphPlayback.process()`](Class-FlowGraphPlayback#process) drives (a [FlowGraphPlayer](Class-FlowGraphPlayer) does this by itself). The elapsed time is kept in the node memory of the playback, so it is saved in [FlowGraphState](Class-FlowGraphState) and a restored wait continues where it stopped. When `seconds` have passed the playback continues at `out`. [`FlowGraphPlayback.advance()`](Class-FlowGraphPlayback#advance) ends the wait early.
 
 **GDScript**
 ```gdscript
@@ -54,7 +54,6 @@ graph->add_node(wait);
 ## Property Descriptions
 
 ### seconds
-
 `float` **seconds** = `1.0`
 - `void set_seconds(value: float)`
 - `float get_seconds()`

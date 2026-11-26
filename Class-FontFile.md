@@ -53,7 +53,7 @@ ResourceSaver::get_singleton()->save(user_font, "user://fonts/MyFont_copy.ttf");
 
 | Type | Name | Default |
 |---|---|---|
-| `PackedByteArray` | [data](#data) *(changed: description)* | `PackedByteArray()` |
+| `PackedByteArray` | [data](#data) | `PackedByteArray()` |
 
 ## Property Descriptions
 

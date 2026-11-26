@@ -17,7 +17,7 @@ Runs another [FlowGraph](Class-FlowGraph) from its start node and continues when
 
 ## Description
 
-The subgraph node reuses a graph inside another graph. It has the flow input `in`, the flow output `out` and one flow output per name in `exit_names`. When the execution reaches it, the [FlowGraphPlayback](Class-FlowGraphPlayback) pushes the graph in `graph` and runs it from its start node, with the same blackboard (variables the inner graph declares are added). When the inner graph ends at a [FlowEndNode](Class-FlowEndNode), the playback returns to this node and continues at `out`. Add names to `exit_names` to get more flow outputs: if the [`end_name`](Class-FlowEndNode#end_name) of the inner end node is one of them, the execution continues at the output of that name instead. A missing graph is a configuration warning; at runtime a missing graph (or one without a start node) fails the run with `ERR_INVALID_DATA`.
+The subgraph node reuses a graph inside another graph. It has the flow input `in`, the flow output `out` and one flow output per name in `exit_names`. When a [FlowGraphPlayback](Class-FlowGraphPlayback) enters it, the graph in `graph` runs from its start node on a new graph level with the same blackboard. When that graph ends, the playback continues through the output named like the [`FlowEndNode.end_name`](Class-FlowEndNode#end_name) of the inner end node if that name is in `exit_names`, else through `out`. A missing graph is a configuration warning; at runtime it stops the playback with an error, as does nesting deeper than [`FlowGraphPlayback.max_subgraph_depth`](Class-FlowGraphPlayback#max_subgraph_depth).
 
 **GDScript**
 ```gdscript
@@ -29,11 +29,7 @@ graph.add_node(subgraph)
 
 **C#**
 ```csharp
-var subgraph = new FlowSubgraphNode
-{
-    Graph = GD.Load<FlowGraph>("res://graphs/shop.tres"),
-    ExitNames = ["bought", "left"],
-};
+var subgraph = new FlowSubgraphNode { Graph = GD.Load<FlowGraph>("res://graphs/shop.tres"), ExitNames = ["bought", "left"] };
 graph.AddNode(subgraph);
 ```
 
@@ -55,22 +51,20 @@ graph->add_node(subgraph);
 
 | Type | Name | Default |
 |---|---|---|
-| `PackedStringArray` | [exit_names](#exit_names) | `[]` |
-| `FlowGraph` | [graph](#graph) | `null` |
+| `PackedStringArray` | [exit_names](#exit_names) | `PackedStringArray()` |
+| `FlowGraph` | [graph](#graph) |  |
 
 ## Property Descriptions
 
 ### exit_names
-
-`PackedStringArray` **exit_names** = `[]`
+`PackedStringArray` **exit_names** = `PackedStringArray()`
 - `void set_exit_names(value: PackedStringArray)`
 - `PackedStringArray get_exit_names()`
 
-Names of extra flow outputs, one per name, next to `out`. When the inner graph ends at a [FlowEndNode](Class-FlowEndNode) whose `end_name` equals one of the names, the execution continues through that output; any other end continues through `out`. Changing the names changes the ports of the node; connections to removed outputs are reported by [`FlowGraph.validate()`](Class-FlowGraph#validate).
+Extra flow outputs, one per name. When the inner graph ends at a [FlowEndNode](Class-FlowEndNode) whose [`FlowEndNode.end_name`](Class-FlowEndNode#end_name) is in this list, the node continues through the output of that name; any other end continues through `out`.
 
 ### graph
-
-`FlowGraph` **graph** = `null`
+`FlowGraph` **graph**
 - `void set_graph(value: FlowGraph)`
 - `FlowGraph get_graph()`
 

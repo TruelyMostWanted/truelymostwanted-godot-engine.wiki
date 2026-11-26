@@ -10,18 +10,17 @@ Settings resource of [TextureStreamingSettingsServer](Class-TextureStreamingSett
 1\. [Description](#description)<br>
 2\. [Tutorials](#tutorials)<br>
 3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [enabled](#enabled)<br>
-&emsp;5.2\. [max_lod](#max_lod)<br>
-&emsp;5.3\. [memory_budget_enabled](#memory_budget_enabled)<br>
-&emsp;5.4\. [memory_budget_mb](#memory_budget_mb)<br>
-&emsp;5.5\. [min_lod](#min_lod)
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [enabled](#enabled)<br>
+&emsp;4.2\. [max_lod](#max_lod)<br>
+&emsp;4.3\. [memory_budget_enabled](#memory_budget_enabled)<br>
+&emsp;4.4\. [memory_budget_mb](#memory_budget_mb)<br>
+&emsp;4.5\. [min_lod](#min_lod)
 <!-- /toc -->
 
 ## Description
 
-The data of the settings domain `"texture_streaming"`. [TextureStreamingSettingsServer](Class-TextureStreamingSettingsServer) keeps three copies of it (defaults, applied and pending values, see `SettingsServer.get_settings()`) and stores it in `user://settings/texture_streaming.ini`. Change the values through the methods of [TextureStreamingSettingsServer](Class-TextureStreamingSettingsServer) or `SettingsServer.set_value()`, not on the resource, so that they are validated and applied.
+The data of the settings domain `"texture_streaming"`. [TextureStreamingSettingsServer](Class-TextureStreamingSettingsServer) keeps three copies of it (defaults, applied and pending values, see [`SettingsServer.get_settings()`](Class-SettingsServer#get_settings)) and stores it in `user://settings/texture_streaming.ini`. Change the values through the methods of [TextureStreamingSettingsServer](Class-TextureStreamingSettingsServer) or [`SettingsServer.set_value()`](Class-SettingsServer#set_value), not on the resource, so that they are validated and applied.
 
 The setters store values as they are; [TextureStreamingSettingsServer](Class-TextureStreamingSettingsServer) clamps values out of range with a warning when they are set or loaded.
 
@@ -69,10 +68,6 @@ if (streaming) {
 | `int` | [memory_budget_mb](#memory_budget_mb) | `512` |
 | `int` | [min_lod](#min_lod) | `0` |
 
-## Methods
-
-None besides the property accessors.
-
 ## Property Descriptions
 
 ### enabled
@@ -80,7 +75,7 @@ None besides the property accessors.
 - `void set_enabled(value: bool)`
 - `bool is_enabled()`
 
-If `true`, textures imported with streaming are streamed: only the mip levels the camera needs are kept in VRAM. Written to `ProjectSettings.rendering/textures/streaming/enabled` before the renderers start, so a change takes effect at the **next start** of the game (`SettingsServer.SETTING_FLAG_RESTART_REQUIRED`): the renderers compile the streaming shader path and `TextureStreaming` starts its threads only at startup. Forward+ and Mobile only.
+If `true`, textures imported with streaming are streamed: only the mip levels the camera needs are kept in VRAM. Written to `ProjectSettings.rendering/textures/streaming/enabled` before the renderers start, so a change takes effect at the **next start** of the game (`SettingsServer.SETTING_FLAG_RESTART_REQUIRED`): the renderers compile the streaming shader path and [TextureStreaming](https://docs.godotengine.org/en/stable/classes/class_texturestreaming.html) starts its threads only at startup. Forward+ and Mobile only.
 
 ### max_lod
 `int` **max_lod** = `3`
@@ -94,14 +89,14 @@ The worst mip level streamed textures may drop to, pushed to `TextureStreaming.m
 - `void set_memory_budget_enabled(value: bool)`
 - `bool is_memory_budget_enabled()`
 
-If `true`, texture streaming keeps the streamed textures within [memory_budget_mb](#memory_budget_mb) by lowering their mip levels. Written to `ProjectSettings.rendering/textures/streaming/memory_budget_enabled`, which `TextureStreaming` reads again when the project settings change: takes effect on the next frame.
+If `true`, texture streaming keeps the streamed textures within `memory_budget_mb` by lowering their mip levels. Written to `ProjectSettings.rendering/textures/streaming/memory_budget_enabled`, which [TextureStreaming](https://docs.godotengine.org/en/stable/classes/class_texturestreaming.html) reads again when the project settings change: takes effect on the next frame.
 
 ### memory_budget_mb
 `int` **memory_budget_mb** = `512`
 - `void set_memory_budget_mb(value: int)`
 - `int get_memory_budget_mb()`
 
-The VRAM budget of streamed textures in MiB, pushed to `TextureStreaming.memory_budget_mb_override`. Used while [memory_budget_enabled](#memory_budget_enabled) is on. Lower values use less VRAM and show blurrier textures. Valid range: `0` to `65535`. Takes effect at once.
+The VRAM budget of streamed textures in MiB, pushed to `TextureStreaming.memory_budget_mb_override`. Used while `memory_budget_enabled` is on. Lower values use less VRAM and show blurrier textures. Valid range: `0` to `65535`. Takes effect at once.
 
 ### min_lod
 `int` **min_lod** = `0`

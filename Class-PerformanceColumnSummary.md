@@ -1,6 +1,6 @@
 # PerformanceColumnSummary
 
-**Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
+**Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Statistics of one column of a [PerformanceRecorder](Class-PerformanceRecorder) run.
 
@@ -9,25 +9,24 @@ Statistics of one column of a [PerformanceRecorder](Class-PerformanceRecorder) r
 
 1\. [Description](#description)<br>
 2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [get_histogram](#get_histogram)<br>
-&emsp;5.2\. [get_maximum](#get_maximum)<br>
-&emsp;5.3\. [get_mean](#get_mean)<br>
-&emsp;5.4\. [get_minimum](#get_minimum)<br>
-&emsp;5.5\. [get_name](#get_name)<br>
-&emsp;5.6\. [get_p50](#get_p50)<br>
-&emsp;5.7\. [get_p95](#get_p95)<br>
-&emsp;5.8\. [get_p99](#get_p99)<br>
-&emsp;5.9\. [get_percentile](#get_percentile)<br>
-&emsp;5.10\. [get_sample_count](#get_sample_count)<br>
-&emsp;5.11\. [is_exact](#is_exact)
+3\. [Methods](#methods)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [get_histogram](#get_histogram)<br>
+&emsp;4.2\. [get_maximum](#get_maximum)<br>
+&emsp;4.3\. [get_mean](#get_mean)<br>
+&emsp;4.4\. [get_minimum](#get_minimum)<br>
+&emsp;4.5\. [get_name](#get_name)<br>
+&emsp;4.6\. [get_p50](#get_p50)<br>
+&emsp;4.7\. [get_p95](#get_p95)<br>
+&emsp;4.8\. [get_p99](#get_p99)<br>
+&emsp;4.9\. [get_percentile](#get_percentile)<br>
+&emsp;4.10\. [get_sample_count](#get_sample_count)<br>
+&emsp;4.11\. [is_exact](#is_exact)
 <!-- /toc -->
 
 ## Description
 
-A [PerformanceColumnSummary](Class-PerformanceColumnSummary) holds the number of samples, the minimum, maximum and mean, and the 50th, 95th and 99th percentiles of one recorded column over the whole run. Get it from `PerformanceSummary.get_column()`. Values are in the unit of the column: microseconds for the time builtins, bytes for memory.
+A `PerformanceColumnSummary` holds the number of samples, the minimum, maximum and mean, and the 50th, 95th and 99th percentiles of one recorded column over the whole run. Get it from [`PerformanceSummary.get_column()`](Class-PerformanceSummary#get_column). Values are in the unit of the column: microseconds for the time builtins, bytes for memory.
 
 Minimum, maximum and mean are always exact. The percentiles are exact while the whole run fits in the ring buffer of the recorder (`is_exact()`); for longer runs they are estimated from a log-scaled histogram with 8 buckets per power of two and are at most 9.05% away from the exact value (typically 2-4%).
 
@@ -52,10 +51,6 @@ UtilityFunctions::print("mean ", frame_time->get_mean(), " p95 ", frame_time->ge
 ## Tutorials
 
 - [Guide: Performance-Recorder](Performance-Recorder)
-
-## Properties
-
-None.
 
 ## Methods
 
@@ -100,7 +95,7 @@ Returns the smallest value of the column. `0.0` if there are no samples.
 ### get_name
 `String` **get_name**() const
 
-Returns the name of the column, as in the CSV header and `PerformanceRecorder.get_column_names()`.
+Returns the name of the column, as in the CSV header and [`PerformanceRecorder.get_column_names()`](Class-PerformanceRecorder#get_column_names).
 
 ### get_p50
 `float` **get_p50**() const

@@ -1,6 +1,6 @@
 # ProgressBarStyle
 
-**Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
+**Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 The shared look of world-space bars drawn by [ProgressBarServer](Class-ProgressBarServer).
 
@@ -25,7 +25,7 @@ The shared look of world-space bars drawn by [ProgressBarServer](Class-ProgressB
 
 ## Description
 
-Describes size, position, `StyleBox`es, fill direction and follow behavior of bars created with `ProgressBarServer.bar_create()`. Many bars share one style; changing the style (or one of its `StyleBox`es) emits `changed` and redraws every bar that uses it.
+Describes size, position, [StyleBox](https://docs.godotengine.org/en/stable/classes/class_stylebox.html)es, fill direction and follow behavior of bars created with [`ProgressBarServer.bar_create()`](Class-ProgressBarServer#bar_create). Many bars share one style; changing the style (or one of its [StyleBox](https://docs.godotengine.org/en/stable/classes/class_stylebox.html)es) emits `Resource.changed` and redraws every bar that uses it.
 
 Save a style as a `.tres` file to edit it in the Inspector and share it between unit types.
 
@@ -72,8 +72,8 @@ style->set_follow_mode(ProgressBarStyle::FOLLOW_MODE_POSITION_ONLY);
 
 | Type | Name | Default |
 |---|---|---|
-| `StyleBox` | [background](#background) | `null` |
-| `StyleBox` | [fill](#fill) | `null` |
+| `StyleBox` | [background](#background) |  |
+| `StyleBox` | [fill](#fill) |  |
 | `ProgressBar.FillMode` | [fill_mode](#fill_mode) | `0` |
 | `FollowMode` | [follow_mode](#follow_mode) | `0` |
 | `bool` | [hide_when_empty](#hide_when_empty) | `false` |
@@ -85,48 +85,66 @@ style->set_follow_mode(ProgressBarStyle::FOLLOW_MODE_POSITION_ONLY);
 
 ### enum FollowMode
 
-- `FOLLOW_MODE_INHERIT` = `0`: the bar inherits the full transform of its parent: it moves, rotates and scales with the unit. This costs nothing per frame.
-- `FOLLOW_MODE_POSITION_ONLY` = `1`: the bar follows only the position of its parent and stays upright and unscaled when the unit rotates or scales. The server updates these bars once per frame.
-- `FOLLOW_MODE_MAX` = `2`: represents the size of the `FollowMode` enum.
+| Constant | Value | Description |
+|---|---|---|
+| `FOLLOW_MODE_INHERIT` | 0 | The bar inherits the full transform of its parent: it moves, rotates and scales with the unit. This costs nothing per frame. |
+| `FOLLOW_MODE_POSITION_ONLY` | 1 | The bar follows only the position of its parent and stays upright and unscaled when the unit rotates or scales. The server updates these bars once per frame. |
+| `FOLLOW_MODE_MAX` | 2 | Represents the size of the `FollowMode` enum. |
 
 ## Property Descriptions
 
 ### background
 `StyleBox` **background**
+- `void set_background(value: StyleBox)`
+- `StyleBox get_background()`
 
-The `StyleBox` drawn behind the fill, over the whole bar. If `null`, the `background` theme item of `ProgressBar` is used (project theme first, then the default theme).
+The [StyleBox](https://docs.godotengine.org/en/stable/classes/class_stylebox.html) drawn behind the fill, over the whole bar. If `null`, the `background` theme item of [ProgressBar](https://docs.godotengine.org/en/stable/classes/class_progressbar.html) is used (project theme first, then the default theme).
 
 ### fill
 `StyleBox` **fill**
+- `void set_fill(value: StyleBox)`
+- `StyleBox get_fill()`
 
-The `StyleBox` drawn for the filled part. Like `ProgressBar`, the fill keeps the minimum size of this `StyleBox` and is not drawn at ratio `0.0`. If `null`, the `fill` theme item of `ProgressBar` is used.
+The [StyleBox](https://docs.godotengine.org/en/stable/classes/class_stylebox.html) drawn for the filled part. Like [ProgressBar](https://docs.godotengine.org/en/stable/classes/class_progressbar.html), the fill keeps the minimum size of this [StyleBox](https://docs.godotengine.org/en/stable/classes/class_stylebox.html) and is not drawn at ratio `0.0`. If `null`, the `fill` theme item of [ProgressBar](https://docs.godotengine.org/en/stable/classes/class_progressbar.html) is used.
 
 ### fill_mode
 `ProgressBar.FillMode` **fill_mode** = `0`
+- `void set_fill_mode(value: ProgressBar.FillMode)`
+- `ProgressBar.FillMode get_fill_mode()`
 
 The direction in which the bar fills, see `ProgressBar.FillMode`. There is no right-to-left mirroring in world space.
 
 ### follow_mode
 `FollowMode` **follow_mode** = `0`
+- `void set_follow_mode(value: FollowMode)`
+- `FollowMode get_follow_mode()`
 
 How the bar follows its parent's transform.
 
 ### hide_when_empty
 `bool` **hide_when_empty** = `false`
+- `void set_hide_when_empty(value: bool)`
+- `bool is_hide_when_empty()`
 
 If `true`, bars with ratio `0.0` are hidden.
 
 ### hide_when_full
 `bool` **hide_when_full** = `false`
+- `void set_hide_when_full(value: bool)`
+- `bool is_hide_when_full()`
 
 If `true`, bars with ratio `1.0` are hidden, for example health bars of unhurt units.
 
 ### offset
 `Vector2` **offset** = `Vector2(0, -20)`
+- `void set_offset(value: Vector2)`
+- `Vector2 get_offset()`
 
-The center of the bar in the parent's local space (for example above the unit). It is added to the offset set with `ProgressBarServer.bar_set_offset()`.
+The center of the bar in the parent's local space (for example above the unit). It is added to the offset set with [`ProgressBarServer.bar_set_offset()`](Class-ProgressBarServer#bar_set_offset).
 
 ### size
 `Vector2` **size** = `Vector2(32, 4)`
+- `void set_size(value: Vector2)`
+- `Vector2 get_size()`
 
 The size of the bar in pixels, in the parent's local space.

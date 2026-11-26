@@ -10,31 +10,30 @@ Settings resource of [XRSettingsServer](Class-XRSettingsServer): OpenXR foveatio
 1\. [Description](#description)<br>
 2\. [Tutorials](#tutorials)<br>
 3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Enumerations](#enumerations)<br>
-&emsp;5.1\. [enum FoveationLevel](#enum-foveationlevel)<br>
-&emsp;5.2\. [enum PerformanceLevel](#enum-performancelevel)<br>
-&emsp;5.3\. [enum HandMotionRange](#enum-handmotionrange)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [cpu_level](#cpu_level)<br>
-&emsp;6.2\. [display_refresh_rate](#display_refresh_rate)<br>
-&emsp;6.3\. [foveation_dynamic](#foveation_dynamic)<br>
-&emsp;6.4\. [foveation_level](#foveation_level)<br>
-&emsp;6.5\. [foveation_with_subsampled_images](#foveation_with_subsampled_images)<br>
-&emsp;6.6\. [gpu_level](#gpu_level)<br>
-&emsp;6.7\. [hand_tracking_enabled](#hand_tracking_enabled)<br>
-&emsp;6.8\. [left_hand_motion_range](#left_hand_motion_range)<br>
-&emsp;6.9\. [render_target_size_multiplier](#render_target_size_multiplier)<br>
-&emsp;6.10\. [right_hand_motion_range](#right_hand_motion_range)<br>
-&emsp;6.11\. [vrs_min_radius](#vrs_min_radius)<br>
-&emsp;6.12\. [vrs_strength](#vrs_strength)
+4\. [Enumerations](#enumerations)<br>
+&emsp;4.1\. [enum FoveationLevel](#enum-foveationlevel)<br>
+&emsp;4.2\. [enum PerformanceLevel](#enum-performancelevel)<br>
+&emsp;4.3\. [enum HandMotionRange](#enum-handmotionrange)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [cpu_level](#cpu_level)<br>
+&emsp;5.2\. [display_refresh_rate](#display_refresh_rate)<br>
+&emsp;5.3\. [foveation_dynamic](#foveation_dynamic)<br>
+&emsp;5.4\. [foveation_level](#foveation_level)<br>
+&emsp;5.5\. [foveation_with_subsampled_images](#foveation_with_subsampled_images)<br>
+&emsp;5.6\. [gpu_level](#gpu_level)<br>
+&emsp;5.7\. [hand_tracking_enabled](#hand_tracking_enabled)<br>
+&emsp;5.8\. [left_hand_motion_range](#left_hand_motion_range)<br>
+&emsp;5.9\. [render_target_size_multiplier](#render_target_size_multiplier)<br>
+&emsp;5.10\. [right_hand_motion_range](#right_hand_motion_range)<br>
+&emsp;5.11\. [vrs_min_radius](#vrs_min_radius)<br>
+&emsp;5.12\. [vrs_strength](#vrs_strength)
 <!-- /toc -->
 
 ## Description
 
-The data of the settings domain `"xr"`. [XRSettingsServer](Class-XRSettingsServer) keeps three copies of it (defaults, applied and pending values, see `SettingsServer.get_settings()`) and stores it in `user://settings/xr.ini`. Change the values through the methods of [XRSettingsServer](Class-XRSettingsServer) or `SettingsServer.set_value()`, not on the resource, so that they are validated and applied.
+The data of the settings domain `"xr"`. [XRSettingsServer](Class-XRSettingsServer) keeps three copies of it (defaults, applied and pending values, see [`SettingsServer.get_settings()`](Class-SettingsServer#get_settings)) and stores it in `user://settings/xr.ini`. Change the values through the methods of [XRSettingsServer](Class-XRSettingsServer) or [`SettingsServer.set_value()`](Class-SettingsServer#set_value), not on the resource, so that they are validated and applied.
 
-Every value except `hand_tracking_enabled` goes to the [OpenXRInterface](https://docs.godotengine.org/en/stable/classes/class_openxrinterface.html). Values the OpenXR runtime does not support are stored but not pushed (see `XRSettingsServer.get_unsupported_setting_names()`); values pushed before the interface is initialized wait for it (see `XRSettingsServer.get_deferred_setting_names()`).
+Every value except `hand_tracking_enabled` goes to the [OpenXRInterface](https://docs.godotengine.org/en/stable/classes/class_openxrinterface.html). Values the OpenXR runtime does not support are stored but not pushed (see [`XRSettingsServer.get_unsupported_setting_names()`](Class-XRSettingsServer#get_unsupported_setting_names)); values pushed before the interface is initialized wait for it (see [`XRSettingsServer.get_deferred_setting_names()`](Class-XRSettingsServer#get_deferred_setting_names)).
 
 The setters store values as they are; [XRSettingsServer](Class-XRSettingsServer) clamps values out of range with a warning when they are set or loaded.
 
@@ -72,10 +71,6 @@ XRSettings::FoveationLevel foveation = applied->get_foveation_level();
 | `HandMotionRange` | [right_hand_motion_range](#right_hand_motion_range) | `0` |
 | `float` | [vrs_min_radius](#vrs_min_radius) | `20.0` |
 | `float` | [vrs_strength](#vrs_strength) | `1.0` |
-
-## Methods
-
-None.
 
 ## Enumerations
 
@@ -119,7 +114,7 @@ The CPU performance level the runtime is asked for, pushed with `OpenXRInterface
 - `void set_display_refresh_rate(value: float)`
 - `float get_display_refresh_rate()`
 
-The display refresh rate of the headset in Hz, pushed to `OpenXRInterface.display_refresh_rate`. `0` (default) keeps the rate of the runtime. Another value is matched to the nearest rate of `XRSettingsServer.get_available_display_refresh_rates()`; the stored value stays the player's choice. Needs `XR_FB_display_refresh_rate` (Meta Quest, Pico). Valid range: `0` to `500`. Takes effect at once during a session.
+The display refresh rate of the headset in Hz, pushed to `OpenXRInterface.display_refresh_rate`. `0` (default) keeps the rate of the runtime. Another value is matched to the nearest rate of [`XRSettingsServer.get_available_display_refresh_rates()`](Class-XRSettingsServer#get_available_display_refresh_rates); the stored value stays the player's choice. Needs `XR_FB_display_refresh_rate` (Meta Quest, Pico). Valid range: `0` to `500`. Takes effect at once during a session.
 
 ### foveation_dynamic
 `bool` **foveation_dynamic** = `false`

@@ -20,7 +20,7 @@ A list of [AudioMixerChannel](Class-AudioMixerChannel) definitions for the [Audi
 
 ## Description
 
-An `AudioMixerLayout` holds the channel definitions of a project. Edit it in the Inspector, save it as a `.tres` file and set its path in the project setting `audio/mixer/default_layout`; the [AudioMixerServer](Class-AudioMixerServer) loads it on its first use. A layout can also be loaded at any time with `AudioMixerServer.apply_layout()`.
+An `AudioMixerLayout` holds the channel definitions of a project. Edit it in the Inspector, save it as a `.tres` file and set its path in the project setting `audio/mixer/default_layout`; the [AudioMixerServer](Class-AudioMixerServer) loads it on its first use. A layout can also be loaded at any time with [`AudioMixerServer.apply_layout()`](Class-AudioMixerServer#apply_layout).
 
 **GDScript**
 ```gdscript
@@ -77,7 +77,7 @@ AudioMixerServer::get_singleton()->apply_layout(layout);
 
 | Type | Name | Default |
 |---|---|---|
-| `Array[AudioMixerChannel]` | [channels](#channels) | `[]` |
+| `AudioMixerChannel[]` | [channels](#channels) | `[]` |
 
 ## Methods
 
@@ -89,11 +89,11 @@ AudioMixerServer::get_singleton()->apply_layout(layout);
 ## Property Descriptions
 
 ### channels
-`Array[AudioMixerChannel]` **channels** = `[]`
-- `void set_channels(value: Array[AudioMixerChannel])`
-- `Array[AudioMixerChannel] get_channels()`
+`AudioMixerChannel[]` **channels** = `[]`
+- `void set_channels(value: AudioMixerChannel[])`
+- `AudioMixerChannel[] get_channels()`
 
-The channel definitions. If two channels have the same name, the later one replaces the earlier one when the layout is loaded. C#: `Godot.Collections.Array<AudioMixerChannel>`.
+The channel definitions. If two channels have the same name, the later one replaces the earlier one when the layout is loaded.
 
 ## Method Descriptions
 
@@ -105,4 +105,4 @@ Appends `channel` to `channels`.
 ### find_channel
 `AudioMixerChannel` **find_channel**(name: `StringName`) const
 
-Returns the first channel whose `AudioMixerChannel.channel_name` is `name`, or `null` if there is none.
+Returns the first channel whose [`AudioMixerChannel.channel_name`](Class-AudioMixerChannel#channel_name) is `name`, or `null` if there is none.
