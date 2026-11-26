@@ -8,18 +8,19 @@ Choose in which direction the cell coordinates of a tile map count: swap X and Y
 1\. [Introduction](#introduction)<br>
 2\. [References](#references)<br>
 3\. [What is not covered](#what-is-not-covered)<br>
-4\. [Choosing the axes in the Inspector](#choosing-the-axes-in-the-inspector)<br>
-5\. [Setting the axes in code](#setting-the-axes-in-code)<br>
-6\. [Changing the axes of a painted map](#changing-the-axes-of-a-painted-map)<br>
-7\. [Layout coordinates](#layout-coordinates)<br>
-8\. [Limitations](#limitations)
+4\. [The eight combinations](#the-eight-combinations)<br>
+5\. [Choosing the axes in the Inspector](#choosing-the-axes-in-the-inspector)<br>
+6\. [Setting the axes in code](#setting-the-axes-in-code)<br>
+7\. [Changing the axes of a painted map](#changing-the-axes-of-a-painted-map)<br>
+8\. [Layout coordinates](#layout-coordinates)<br>
+9\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## Introduction
 
-**In one sentence:** `tile_layout` decides along which lines the cells are numbered (rows, stairs or diagonals), and `coordinate_axes` decides which way X and Y point along those lines.
+**In one sentence:** `tile_layout` decides along which lines the cells are numbered (rows, stairs or diagonals), and the coordinate system of the TileSet (`swap_x_and_y_axis`, `flip_x`, `flip_y`) decides which way X and Y point along those lines.
 
-Without this setting, the direction of X and Y is fixed by `tile_shape`, `tile_offset_axis` and `tile_layout`. For an isometric TileSet with a horizontal offset axis:
+Without it, the direction of X and Y is fixed by `tile_shape`, `tile_offset_axis` and `tile_layout`. For an isometric TileSet with a horizontal offset axis:
 
 | `tile_layout` | +X | +Y |
 |---|---|---|
@@ -29,41 +30,47 @@ Without this setting, the direction of X and Y is fixed by `tile_shape`, `tile_o
 | Diamond Right | up right | down right |
 | Diamond Down | down right | down left |
 
-`coordinate_axes` turns these directions around:
+Three properties in the Inspector group **Coordinate System** turn these directions around:
 
-| `coordinate_axes` | X counts … | Y counts … |
-|---|---|---|
-| Default | as above | as above |
-| Flip X | the other way | as above |
-| Flip Y | as above | the other way |
-| Flip X and Y | the other way | the other way |
-| Swap | where Y counted | where X counted |
-| Swap and Flip X | where Y counted, the other way | where X counted |
-| Swap and Flip Y | where Y counted | where X counted, the other way |
-| Swap and Flip X and Y | where Y counted, the other way | where X counted, the other way |
+| Property | Effect |
+|---|---|
+| `swap_x_and_y_axis` | X counts where Y counted, and Y where X counted. Applied first. |
+| `flip_x` | X counts the other way. |
+| `flip_y` | Y counts the other way. |
+
+Swapping and flipping both axes is a half turn; swapping and flipping one axis is a quarter turn.
 
 Everything follows: `TileMapLayer.set_cell()`, `get_cell_*()`, `local_to_map()`, `map_to_local()`, `get_neighbor_cell()`, terrains, patterns and the TileMap editor tools. Neighbor names such as `CELL_NEIGHBOR_RIGHT_SIDE` stay relative to the screen.
 
 ## References
 
 - Classes: [TileSet](Class-TileSet), [TileMapLayer](Class-TileMapLayer)
-- Issue: [#228](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/228)
-- Test project: [`228-feature-tile-coordinate-axes`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/228-feature-tile-coordinate-axes) (two TileSets and two painted example scenes)
+- Issues: [#228](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/228), [#261](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/261) (three bools instead of one enum)
+- Test project: [`228-feature-tile-coordinate-axes`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/228-feature-tile-coordinate-axes) (two TileSets, two painted example scenes, the scene that renders the images below)
 
 ## What is not covered
 
 - No grid math helpers yet (distance between cells, cells in a radius, line between cells).
 - No new tile shapes. An octagon grid needs octagons and squares, which `TileSet` cannot describe.
 
+## The eight combinations
+
+A square TileSet with each combination: the Inspector group on the left, the grid on the right. Cell `(0, 0)` is yellow, +X red, +Y green. The pairs on one row differ only in `swap_x_and_y_axis`.
+
+| Swap off | Swap on |
+|:---:|:---:|
+| ![Swap off, flip X off, flip Y off: +X right, +Y down](images/TileSet-Coordinate-Axes/tileset-coordinates-000.png)<br>**Default:** +X right, +Y down | ![Swap on, flip X off, flip Y off: +X down, +Y right](images/TileSet-Coordinate-Axes/tileset-coordinates-100.png)<br>**Swap:** +X down, +Y right |
+| ![Swap off, flip X on, flip Y off: +X left, +Y down](images/TileSet-Coordinate-Axes/tileset-coordinates-010.png)<br>**Flip X:** +X left, +Y down | ![Swap on, flip X on, flip Y off: +X up, +Y right](images/TileSet-Coordinate-Axes/tileset-coordinates-110.png)<br>**Swap, flip X:** +X up, +Y right |
+| ![Swap off, flip X off, flip Y on: +X right, +Y up](images/TileSet-Coordinate-Axes/tileset-coordinates-001.png)<br>**Flip Y:** +X right, +Y up | ![Swap on, flip X off, flip Y on: +X down, +Y left](images/TileSet-Coordinate-Axes/tileset-coordinates-101.png)<br>**Swap, flip Y:** +X down, +Y left |
+| ![Swap off, flip X on, flip Y on: +X left, +Y up](images/TileSet-Coordinate-Axes/tileset-coordinates-011.png)<br>**Flip X and Y:** +X left, +Y up | ![Swap on, flip X on, flip Y on: +X up, +Y left](images/TileSet-Coordinate-Axes/tileset-coordinates-111.png)<br>**Swap, flip X and Y:** +X up, +Y left |
+
 ## Choosing the axes in the Inspector
 
-Select the TileSet and set **Coordinate Axes** next to **Tile Shape**, **Tile Layout** and **Tile Offset Axis**.
-
-![Inspector of a TileSet: Tile Shape Isometric, Tile Layout Diamond Right, Coordinate Axes Swap](images/TileSet-Coordinate-Axes/insp-tileset-coordinate-axes.png)
+Select the TileSet and open the group **Coordinate System** below **Tile Shape**, **Tile Layout**, **Tile Offset Axis** and **Tile Size**.
 
 With the grid shown, the TileMap editor draws two arrows at cell `(0, 0)`: red for +X, green for +Y. In the example scenes, the origin is yellow, the +X row red and the +Y row green.
 
-Isometric, **Diamond Right** with **Swap**: +X goes down right, +Y goes up right.
+Isometric, **Diamond Right** with **Swap X and Y Axis**: +X goes down right, +Y goes up right.
 
 ![TileMap editor with an isometric grid: the red +X row goes down right, the green +Y row up right](images/TileSet-Coordinate-Axes/editor-isometric-swap-axes.png)
 
@@ -78,7 +85,7 @@ Square with **Flip Y**: +Y goes up.
 var tile_set := TileSet.new()
 tile_set.tile_shape = TileSet.TILE_SHAPE_ISOMETRIC
 tile_set.tile_layout = TileSet.TILE_LAYOUT_DIAMOND_RIGHT
-tile_set.coordinate_axes = TileSet.COORDINATE_AXES_SWAP
+tile_set.swap_x_and_y_axis = true
 $TileMapLayer.tile_set = tile_set
 
 var cell := $TileMapLayer.local_to_map($TileMapLayer.get_local_mouse_position())
@@ -91,7 +98,7 @@ var tileSet = new TileSet
 {
     TileShape = TileSet.TileShapeEnum.Isometric,
     TileLayout = TileSet.TileLayoutEnum.DiamondRight,
-    CoordinateAxes = TileSet.CoordinateAxesEnum.Swap,
+    SwapXAndYAxis = true,
 };
 var layer = GetNode<TileMapLayer>("TileMapLayer");
 layer.TileSet = tileSet;
@@ -106,7 +113,7 @@ Ref<TileSet> tile_set;
 tile_set.instantiate();
 tile_set->set_tile_shape(TileSet::TILE_SHAPE_ISOMETRIC);
 tile_set->set_tile_layout(TileSet::TILE_LAYOUT_DIAMOND_RIGHT);
-tile_set->set_coordinate_axes(TileSet::COORDINATE_AXES_SWAP);
+tile_set->set_swap_x_and_y_axis(true);
 TileMapLayer *layer = get_node<TileMapLayer>("TileMapLayer");
 layer->set_tile_set(tile_set);
 Vector2i cell = layer->local_to_map(layer->get_local_mouse_position());
@@ -114,54 +121,63 @@ Vector2i cell = layer->local_to_map(layer->get_local_mouse_position());
 
 ## Changing the axes of a painted map
 
-Painted cells keep their coordinates. After a change of `tile_layout` or `coordinate_axes`, the same coordinates mean other places, so the map looks different. In the editor, a dialog offers to convert the cells of all layers in the edited scene that use the TileSet; the conversion can be undone. In code, call `convert_cell_coordinates()` with the old values:
+Painted cells keep their coordinates. After a change of `tile_layout`, `swap_x_and_y_axis`, `flip_x` or `flip_y`, the same coordinates mean other places, so the map looks different. In the editor, a dialog offers to convert the cells of all layers in the edited scene that use the TileSet; the conversion can be undone. In code, call `convert_cell_coordinates()` with the old values (the three bools default to `false`):
 
 **GDScript**
 ```gdscript
 var old_layout := tile_set.tile_layout
-var old_axes := tile_set.coordinate_axes
-tile_set.coordinate_axes = TileSet.COORDINATE_AXES_FLIP_Y
-$TileMapLayer.convert_cell_coordinates(old_layout, old_axes)
+var old_swap := tile_set.swap_x_and_y_axis
+var old_flip_x := tile_set.flip_x
+var old_flip_y := tile_set.flip_y
+tile_set.flip_y = true
+$TileMapLayer.convert_cell_coordinates(old_layout, old_swap, old_flip_x, old_flip_y)
 ```
 
 **C#**
 ```csharp
 var oldLayout = tileSet.TileLayout;
-var oldAxes = tileSet.CoordinateAxes;
-tileSet.CoordinateAxes = TileSet.CoordinateAxesEnum.FlipY;
-GetNode<TileMapLayer>("TileMapLayer").ConvertCellCoordinates(oldLayout, oldAxes);
+bool oldSwap = tileSet.SwapXAndYAxis;
+bool oldFlipX = tileSet.FlipX;
+bool oldFlipY = tileSet.FlipY;
+tileSet.FlipY = true;
+GetNode<TileMapLayer>("TileMapLayer").ConvertCellCoordinates(oldLayout, oldSwap, oldFlipX, oldFlipY);
 ```
 
 **C++ (GDExtension)**
 ```cpp
 TileSet::TileLayout old_layout = tile_set->get_tile_layout();
-TileSet::CoordinateAxes old_axes = tile_set->get_coordinate_axes();
-tile_set->set_coordinate_axes(TileSet::COORDINATE_AXES_FLIP_Y);
-layer->convert_cell_coordinates(old_layout, old_axes);
+bool old_swap = tile_set->is_swap_x_and_y_axis();
+bool old_flip_x = tile_set->is_flip_x();
+bool old_flip_y = tile_set->is_flip_y();
+tile_set->set_flip_y(true);
+layer->convert_cell_coordinates(old_layout, old_swap, old_flip_x, old_flip_y);
 ```
 
 `TileSet.convert_map_coords()` converts a single cell, for example coordinates stored in a save game.
 
 ## Layout coordinates
 
-The coordinates of `tile_layout` alone, before `coordinate_axes`, are called layout coordinates. `map_to_layout_coords()` and `layout_to_map_coords()` convert between both. `TileMapPattern` stores layout coordinates, so a copied pattern keeps its shape whatever the axes are.
+The coordinates of `tile_layout` alone, before the coordinate system, are called layout coordinates. `map_to_layout_coords()` and `layout_to_map_coords()` convert between both. `TileMapPattern` stores layout coordinates, so a copied pattern keeps its shape whatever the axes are.
 
 **GDScript**
 ```gdscript
-tile_set.coordinate_axes = TileSet.COORDINATE_AXES_SWAP_FLIP_X
+tile_set.swap_x_and_y_axis = true
+tile_set.flip_x = true
 print(tile_set.layout_to_map_coords(Vector2i(1, 2))) # (-2, 1)
 print(tile_set.map_to_layout_coords(Vector2i(-2, 1))) # (1, 2)
 ```
 
 **C#**
 ```csharp
-tileSet.CoordinateAxes = TileSet.CoordinateAxesEnum.SwapFlipX;
+tileSet.SwapXAndYAxis = true;
+tileSet.FlipX = true;
 GD.Print(tileSet.LayoutToMapCoords(new Vector2I(1, 2))); // (-2, 1)
 ```
 
 **C++ (GDExtension)**
 ```cpp
-tile_set->set_coordinate_axes(TileSet::COORDINATE_AXES_SWAP_FLIP_X);
+tile_set->set_swap_x_and_y_axis(true);
+tile_set->set_flip_x(true);
 Vector2i map_coords = tile_set->layout_to_map_coords(Vector2i(1, 2)); // (-2, 1)
 ```
 
@@ -169,4 +185,5 @@ Vector2i map_coords = tile_set->layout_to_map_coords(Vector2i(1, 2)); // (-2, 1)
 
 - Between **Stacked** and **Stacked Offset**, cell centers lie on different grids. Converting between them keeps the shape of the map but moves it by half a cell.
 - A TileSet is a shared resource: changing its axes changes every map that uses it. The editor dialog converts the layers of the edited scene only; convert other scenes when you open them, or in code.
+- TileSets saved with the earlier `coordinate_axes` property (one value of eight) load correctly: the value is read once and saved as the three bools.
 - Platforms: all, including the Web. The cost is one integer swap or negation per call.
