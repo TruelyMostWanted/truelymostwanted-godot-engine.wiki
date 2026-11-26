@@ -12,15 +12,12 @@ Let a sound designer, a level or a mod decide what plays when, by editing a `.tr
 5\. [Let a mod replace a sound](#let-a-mod-replace-a-sound)<br>
 6\. [Avoid a hitch on the first press](#avoid-a-hitch-on-the-first-press)<br>
 7\. [Register commands at startup](#register-commands-at-startup)<br>
-8\. [Platforms](#platforms)<br>
-9\. [Limitations](#limitations)
+8\. [Further](#further)
 <!-- /toc -->
 
 ## How it works
 
 Every property of a command is a flat value (the stream is a path), so a list of commands is one CSV row per command. A command uses only the properties it needs: `channel` and, depending on the command, `stream_path`, `fade_time`, `fade_curve`, `volume_db` and so on. `fade_time` of `-1` means the channel's default fade time. `loop_mode` turns looping of the current entry on or off for the channel. A command that can't run changes nothing, prints one error and returns an `Error`; other channels keep playing. Streams load on first use through the resource cache.
-
-Full API: [AudioCommand](Class-AudioCommand) (with the properties each command uses), [AudioCommandList](Class-AudioCommandList), [AudioMixerServer](Class-AudioMixerServer).
 
 ## Run a command
 
@@ -255,15 +252,17 @@ void Player::_ready() {
 }
 ```
 
-## Platforms
+## Further
 
-All platforms. On the Web, loading a stream on first use blocks the frame; call `preload_streams()` behind a loading screen. Audio starts after the first user gesture there.
+**Platforms.** All platforms. On the Web, loading a stream on first use blocks the frame; call `preload_streams()` behind a loading screen. Audio starts after the first user gesture there.
 
-## Limitations
+**Limits**
 
 - Main thread only, like the rest of the mixer.
 - A command acts on one channel (except `Stop All`); no conditions, delays or sequences inside a command. Combine commands with a list or a group.
 - `loop_mode` changes the channel's `loop_current_entry`, and the channel keeps it.
 - `Seek` and `Switch To Clip` need a playing channel.
+
+Class reference: [AudioCommand](Class-AudioCommand) (with the properties each command uses), [AudioCommandList](Class-AudioCommandList), [AudioMixerServer](Class-AudioMixerServer).
 
 Issue: #75

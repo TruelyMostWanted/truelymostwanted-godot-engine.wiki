@@ -9,8 +9,7 @@ Play `.opus` files: music and sounds with better quality than MP3 or Ogg Vorbis 
 2\. [Import an Opus file](#import-an-opus-file)<br>
 3\. [Load at runtime](#load-at-runtime)<br>
 4\. [Play a stream](#play-a-stream)<br>
-5\. [Platforms](#platforms)<br>
-6\. [Limitations](#limitations)
+5\. [Further](#further)
 <!-- /toc -->
 
 ## How it works
@@ -122,11 +121,11 @@ Ref<AudioStreamPlayback> playback = stream->instantiate_playback();
 playback->start(0.0);
 ```
 
-## Platforms
+## Further
 
-All platforms, including the Web export. Opus decodes in about the same time as Ogg Vorbis but needs more CPU than WAV; use WAV for many short simultaneous sounds.
+**Platforms.** All platforms, including the Web export. Opus decodes in about the same time as Ogg Vorbis but needs more CPU than WAV; use WAV for many short simultaneous sounds.
 
-## Limitations
+**Limits**
 
 - The `tags` of a file are read-only metadata; not every file has every tag.
 - Opus files cannot be saved (no encoder): `ResourceSaver.save()` to `.opus` fails. Save the stream as `.tres` or `.res` instead.

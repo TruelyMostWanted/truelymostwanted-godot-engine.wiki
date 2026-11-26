@@ -8,12 +8,11 @@ Button prompts ("Press A to jump") need one icon per key, mouse button, gamepad 
 1\. [How it works](#how-it-works)<br>
 2\. [Create an icon set](#create-an-icon-set)<br>
 3\. [Register the sets in the project settings](#register-the-sets-in-the-project-settings)<br>
-4\. [Show the prompt of an action](#show-the-prompt-of-an-action)<br>
-5\. [Let the player choose the gamepad icons](#let-the-player-choose-the-gamepad-icons)<br>
-6\. [Fallback icons](#fallback-icons)<br>
-7\. [Editor](#editor)<br>
-8\. [Platforms](#platforms)<br>
-9\. [Limitations](#limitations)
+4\. [Editor](#editor)<br>
+5\. [Show the prompt of an action](#show-the-prompt-of-an-action)<br>
+6\. [Let the player choose the gamepad icons](#let-the-player-choose-the-gamepad-icons)<br>
+7\. [Fallback icons](#fallback-icons)<br>
+8\. [Further](#further)
 <!-- /toc -->
 
 ## How it works
@@ -21,8 +20,6 @@ Button prompts ("Press A to jump") need one icon per key, mouse button, gamepad 
 An `InputIconSet` is a resource with one `Texture2D` per value: keys, the 9 mouse buttons, the gamepad buttons and the 10 axis directions (`LeftStickLeft` … `RightTrigger`), plus one fallback icon per event type. The names are the text names of [InputAction](Class-InputAction) (`Keyboard:Space`, `Gamepad:A`, `GamepadAxis:LeftStickLeft`).
 
 `InputIconServer` holds one set per family: `KEYBOARD_MOUSE`, `GENERIC_GAMEPAD`, `XBOX`, `PLAYSTATION`, `NINTENDO`. `get_icon(event)` uses `KEYBOARD_MOUSE` for keys and mouse buttons and the family of the gamepad for gamepad events (from its name and vendor id). It looks for the icon in the family's set, then in the `GENERIC_GAMEPAD` set, then for the fallback icons in the same order, and returns `null` if nothing matches.
-
-Full API: [InputIconSet](Class-InputIconSet), [InputIconServer](Class-InputIconServer).
 
 ## Create an icon set
 
@@ -89,6 +86,10 @@ icons->set_icon_set(InputIconServer::INPUT_ICON_FAMILY_PLAYSTATION, ResourceLoad
 icons->reset_icon_set(InputIconServer::INPUT_ICON_FAMILY_PLAYSTATION);
 ```
 
+## Editor
+
+**Project Settings > Input Map** and the event dialog show the icon of `InputIconServer.get_icon()` when there is one and the editor's own icons otherwise. Custom icons are scaled to the editor icon size. Editing a set in the Inspector updates the Input Map.
+
 ## Show the prompt of an action
 
 Look up the icon of the action's first event, and again when `icon_set_changed` fires (set replaced, set edited, gamepad family changed). With the rebinding of [InputActionRebinder](Class-InputActionRebinder), look up the icon again after a rebind.
@@ -154,20 +155,18 @@ InputIconServer::get_singleton()->set_gamepad_family(InputIconServer::INPUT_ICON
 
 `fallback_key_icon`, `fallback_mouse_button_icon`, `fallback_joy_button_icon` and `fallback_joy_axis_icon` are used for values without an own icon, for example one generic key cap for all keys. The server tries all specific icons (family, then generic gamepad) before any fallback icon.
 
-## Editor
+## Further
 
-**Project Settings > Input Map** and the event dialog show the icon of `InputIconServer.get_icon()` when there is one and the editor's own icons otherwise. Custom icons are scaled to the editor icon size. Editing a set in the Inspector updates the Input Map.
+**Platforms.** All platforms, including the Web: the lookup is a hash map access, the sets and images load from the PCK. The gamepad family comes from the name the platform reports; on the Web it is the browser's `Gamepad.id`, which contains the vendor id. Unknown gamepads use `GENERIC_GAMEPAD`.
 
-## Platforms
-
-All platforms, including the Web: the lookup is a hash map access, the sets and images load from the PCK. The gamepad family comes from the name the platform reports; on the Web it is the browser's `Gamepad.id`, which contains the vendor id. Unknown gamepads use `GENERIC_GAMEPAD`.
-
-## Limitations
+**Limits**
 
 - No icon images are shipped; bring your own prompt pack.
 - Modifiers are not part of the lookup: `Ctrl+S` shows the icon of `S`.
 - Keys use their physical keycode (as in the text form), not the label of the current keyboard layout.
 - No animated prompts and no `RichTextLabel` tag.
 - Gamepad events for all devices (device `-1`, the default in the Input Map) use the family of the first connected gamepad.
+
+Class reference: [InputIconSet](Class-InputIconSet), [InputIconServer](Class-InputIconServer), [InputActionRebinder](Class-InputActionRebinder). Rebinding keys: [Input Map Settings](Input-Map-Settings).
 
 Issue: #198

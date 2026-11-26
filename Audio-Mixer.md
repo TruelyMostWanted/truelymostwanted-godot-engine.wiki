@@ -14,15 +14,12 @@ Play music, ambience and sound effects on named channels that don't depend on an
 7\. [Keep the music in the pause menu](#keep-the-music-in-the-pause-menu)<br>
 8\. [Show the title of the current track](#show-the-title-of-the-current-track)<br>
 9\. [Lower the music while a voice speaks](#lower-the-music-while-a-voice-speaks)<br>
-10\. [Platforms](#platforms)<br>
-11\. [Limitations](#limitations)
+10\. [Further](#further)
 <!-- /toc -->
 
 ## How it works
 
 A channel is an `AudioMixerChannel` resource: its name, the bus, a volume, a default fade time, and rules for its queue, pausing and scene changes. An `AudioMixerLayout` holds all channels and can be set in the project settings, so the channels exist before the first scene. Each channel has a queue with a cursor; it plays the queue in order, in a loop or shuffled, and loads path entries only when they start. Fades multiply the voice by a gain from 0 to 1; the bus volume of the player's [audio bus settings](Audio-Bus-Settings) is never touched. The mixer uses `AudioServer` directly, without nodes, and must be called from the main thread.
-
-Full API: [AudioMixerServer](Class-AudioMixerServer), [AudioMixerChannel](Class-AudioMixerChannel), [AudioMixerLayout](Class-AudioMixerLayout). Data-driven control: [Audio Commands](Audio-Commands).
 
 ## Set up the channels in the Inspector
 
@@ -311,16 +308,18 @@ TTSServer::get_singleton()->speak("Welcome back!");
 
 `set_ducking_enabled(false)` turns ducking off for everyone, for example as an accessibility option. Speech starts 50 to 300 ms after `speak()`; to have the music down before the first word, call `duck()` before `speak()`.
 
-## Platforms
+## Further
 
-All features work on all platforms. On Android and iOS, the channels survive pausing the app. On the Web, audio starts after the first user gesture (a browser rule), fades move in steps of one frame, and `preload_next` loads on the main thread. With `--headless`, streams play silently and still report positions and endings.
+**Platforms.** All features work on all platforms. On Android and iOS, the channels survive pausing the app. On the Web, audio starts after the first user gesture (a browser rule), fades move in steps of one frame, and `preload_next` loads on the main thread. With `--headless`, streams play silently and still report positions and endings.
 
-## Limitations
+**Limits**
 
 - Main thread only; from a thread, use `call_deferred()`.
 - The next queue entry starts up to one frame after the last one ended. For gapless sequences, put an `AudioStreamPlaylist` into one entry; for seamless loops, use the stream's own loop flag instead of `loop_current_entry`.
 - No positional audio and no bus effects; the mixer never creates buses.
 - `switch_to_clip()` needs the `interactive_music` module and an `AudioStreamInteractive`.
 - Ducking needs text to speech to be available; `duck()` and `unduck()` work everywhere.
+
+Class reference: [AudioMixerServer](Class-AudioMixerServer), [AudioMixerChannel](Class-AudioMixerChannel), [AudioMixerLayout](Class-AudioMixerLayout). Data-driven control: [Audio Commands](Audio-Commands).
 
 Issues: #74, #76

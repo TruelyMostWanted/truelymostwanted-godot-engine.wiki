@@ -20,15 +20,12 @@ Player settings (volume, language, key bindings, video mode, your game's own opt
 13\. [Override a value for one run](#override-a-value-for-one-run)<br>
 14\. [Write a list domain](#write-a-list-domain)<br>
 15\. [Viewport target](#viewport-target)<br>
-16\. [Platforms](#platforms)<br>
-17\. [Limitations](#limitations)
+16\. [Further](#further)
 <!-- /toc -->
 
 ## How it works
 
 A domain is a `SettingsServer` with a `Resource` whose exported properties are the settings. The server keeps three copies of that resource: the **defaults** (class defaults, then the engine state at startup), the **applied** values (what the engine uses) and the **pending** values (what the menu edits). `set_value()` changes the pending copy; `apply()` pushes the changes to the engine and saves them at the end of the frame. `SettingsServerManager` starts every server while the game starts, in one of three phases (`APPLY_PHASE_PRE_DISPLAY` before the window exists, `APPLY_PHASE_SERVERS` before the autoloads, `APPLY_PHASE_SCENE` before the main scene), so the player's values are in place before the first frame. Each domain has one text file, by default `user://settings/<domain>.ini`, holding only the values that differ from the defaults.
-
-Full API: [SettingsServer](Class-SettingsServer), [ListSettingsServer](Class-ListSettingsServer), [SettingsServerManager](Class-SettingsServerManager).
 
 ## Write a settings domain for your game
 
@@ -588,15 +585,17 @@ The settings servers for render quality, shadows and textures push per-viewport 
 
 It is a choice of the game, not a player setting, and is not saved. See [Viewport Registry](Viewport-Registry#graphics-settings-for-every-viewport).
 
-## Platforms
+## Further
 
-All platforms. Files go to `user://`. On the **Web** (`user://` in IndexedDB, synchronized asynchronously, no exit notification) and on **Android** (the process can be killed in the background), keep **Autosave** on: it saves at the end of the frame after every change. Settings servers run on the main thread and are not Nodes.
+**Platforms.** All platforms. Files go to `user://`. On the **Web** (`user://` in IndexedDB, synchronized asynchronously, no exit notification) and on **Android** (the process can be killed in the background), keep **Autosave** on: it saves at the end of the frame after every change. Settings servers run on the main thread and are not Nodes.
 
-## Limitations
+**Limits**
 
 - No options menu scene, no cloud sync, no player profiles (switch `file_path` per profile).
 - The exit flush runs only on a normal exit; autosave is the reliable way.
 - Startup runs in games only, not in the editor.
 - With only-changed-values, a list is written completely as soon as one entry differs from the defaults.
+
+Class reference: [SettingsServer](Class-SettingsServer), [ListSettingsServer](Class-ListSettingsServer), [SettingsServerManager](Class-SettingsServerManager).
 
 Issues: #15, #71, #251

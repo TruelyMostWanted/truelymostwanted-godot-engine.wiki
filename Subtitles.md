@@ -5,41 +5,24 @@ Show subtitles and closed captions for voice lines, cutscenes and videos. A `Sub
 <!-- toc -->
 **Contents**
 
-1\. [Introduction](#introduction)<br>
-2\. [References](#references)<br>
-3\. [What is not covered](#what-is-not-covered)<br>
-4\. [Loading a SubRip file](#loading-a-subrip-file)<br>
-5\. [Subtitle formats](#subtitle-formats)<br>
-6\. [Editing in the Inspector](#editing-in-the-inspector)<br>
-7\. [Creating subtitles in code](#creating-subtitles-in-code)<br>
-8\. [Playing subtitles with a voice line](#playing-subtitles-with-a-voice-line)<br>
-9\. [Following the track](#following-the-track)<br>
-10\. [Following the player's settings](#following-the-players-settings)<br>
-11\. [Translating subtitles](#translating-subtitles)<br>
-12\. [Checking a subtitle](#checking-a-subtitle)<br>
-13\. [Limitations](#limitations)
+1\. [How it works](#how-it-works)<br>
+2\. [Loading a SubRip file](#loading-a-subrip-file)<br>
+3\. [Subtitle formats](#subtitle-formats)<br>
+4\. [Editing in the Inspector](#editing-in-the-inspector)<br>
+5\. [Creating subtitles in code](#creating-subtitles-in-code)<br>
+6\. [Playing subtitles with a voice line](#playing-subtitles-with-a-voice-line)<br>
+7\. [Following the track](#following-the-track)<br>
+8\. [Following the player's settings](#following-the-players-settings)<br>
+9\. [Translating subtitles](#translating-subtitles)<br>
+10\. [Checking a subtitle](#checking-a-subtitle)<br>
+11\. [Further](#further)
 <!-- /toc -->
 
-## Introduction
+## How it works
 
 A subtitle knows nothing about audio or video. It is a list of `SubtitleSegment`s, each with a start time, an end time, a text and a kind (dialog, narration, sound, reaction, music, lyrics, on-screen text). Anything that has a time can drive it: the playback position of an `AudioStreamPlayer` or a `VideoStreamPlayer`, an `AnimationPlayer`, a script, or the track's own clock.
 
 The text of a segment has no decoration: a sound is stored as `Applause` and shown as `[Applause]`. This keeps translations clean, and players can turn closed captions (sounds, reactions, music) off while keeping speech.
-
-## References
-
-- Play a subtitle in a scene without timing code: [Subtitle Player](Subtitle-Player)
-- Classes: [Subtitle](Class-Subtitle), [SubtitleSegment](Class-SubtitleSegment), [SubtitleValidation](Class-SubtitleValidation), [SubtitleServer](Class-SubtitleServer)
-- Issues: [#227](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/227), [#233](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/233) (formats), tracker [#230](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/230)
-- Test project: [`227-feature-subtitles`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/227-feature-subtitles), [`233-feature-subtitle-formats`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/233-feature-subtitle-formats) (a sample file in every format)
-
-## What is not covered
-
-- Players do not start subtitle tracks by themselves yet; you pass the time source (see the tracker).
-- No ready-made subtitle control: connect `text_changed` to your own `Label` or `RichTextLabel`.
-- No per-language resolution of subtitle files beyond translation remaps and `auto_translate`.
-- No styling: colors, fonts, pixel positions, regions and karaoke timing are dropped when a file is read. A game styles its subtitles itself.
-- No binary broadcast formats (EBU STL, SCC, MCC) and no formats without end times (LRC lyrics). JSON, TOML, XML, YAML, INI and CSV work through [Text Serialization](Text-Serialization), because `Subtitle` is a plain resource.
 
 ## Loading a SubRip file
 
@@ -177,7 +160,6 @@ func _ready() -> void:
 	SubtitleServer.play(subtitle, $Voice.get_playback_position)
 	$Voice.play()
 
-
 func _on_subtitle_text_changed(_track_id: int, text: String) -> void:
 	$SubtitleLabel.text = text
 ```
@@ -309,9 +291,27 @@ if (!check->is_valid()) {
 }
 ```
 
-## Limitations
+## Further
+
+**Limits**
 
 - A track with a time source finishes when the time passes the end of the subtitle. A stopped `AudioStreamPlayer` returns `0.0`, so call `stop()` when you stop the player early.
 - Segments shorter than one frame can be missed.
 - SubRip speaker names are written in capitals; on reading, only a leading name in capitals counts as a speaker, so normal text such as `Note: ...` stays text.
 - Platforms: all, including the Web. A track costs one pass over its segments per frame.
+
+**Not covered**
+
+- Players do not start subtitle tracks by themselves yet; you pass the time source (see the tracker).
+- No ready-made subtitle control: connect `text_changed` to your own `Label` or `RichTextLabel`.
+- No per-language resolution of subtitle files beyond translation remaps and `auto_translate`.
+- No styling: colors, fonts, pixel positions, regions and karaoke timing are dropped when a file is read. A game styles its subtitles itself.
+- No binary broadcast formats (EBU STL, SCC, MCC) and no formats without end times (LRC lyrics). JSON, TOML, XML, YAML, INI and CSV work through [Text Serialization](Text-Serialization), because `Subtitle` is a plain resource.
+
+**References**
+
+- Play a subtitle in a scene without timing code: [Subtitle Player](Subtitle-Player)
+- Classes: [Subtitle](Class-Subtitle), [SubtitleSegment](Class-SubtitleSegment), [SubtitleValidation](Class-SubtitleValidation), [SubtitleServer](Class-SubtitleServer)
+- Issues: [#227](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/227), [#233](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/233) (formats), tracker [#230](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/230)
+- Test project: [`227-feature-subtitles`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/227-feature-subtitles), [`233-feature-subtitle-formats`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/233-feature-subtitle-formats) (a sample file in every format)
+

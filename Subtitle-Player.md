@@ -5,30 +5,22 @@ Show the subtitle of a voice line, video or animation without code for the timin
 <!-- toc -->
 **Contents**
 
-1\. [Introduction](#introduction)<br>
-2\. [References](#references)<br>
-3\. [Setting up in the Inspector](#setting-up-in-the-inspector)<br>
-4\. [Sync sources](#sync-sources)<br>
-5\. [Fixing a delay with time_offset](#fixing-a-delay-with-time_offset)<br>
-6\. [Pause and process mode](#pause-and-process-mode)<br>
-7\. [Signals and their order](#signals-and-their-order)<br>
-8\. [Using SubtitlePlayback without a node](#using-subtitleplayback-without-a-node)<br>
-9\. [Overlapping segments](#overlapping-segments)<br>
-10\. [Formatting the text](#formatting-the-text)<br>
-11\. [Performance and platforms](#performance-and-platforms)<br>
-12\. [Limitations](#limitations)
+1\. [How it works](#how-it-works)<br>
+2\. [Setting up in the Inspector](#setting-up-in-the-inspector)<br>
+3\. [Sync sources](#sync-sources)<br>
+4\. [Fixing a delay with time_offset](#fixing-a-delay-with-time_offset)<br>
+5\. [Pause and process mode](#pause-and-process-mode)<br>
+6\. [Signals and their order](#signals-and-their-order)<br>
+7\. [Using SubtitlePlayback without a node](#using-subtitleplayback-without-a-node)<br>
+8\. [Overlapping segments](#overlapping-segments)<br>
+9\. [Formatting the text](#formatting-the-text)<br>
+10\. [Performance and platforms](#performance-and-platforms)<br>
+11\. [Further](#further)
 <!-- /toc -->
 
-## Introduction
+## How it works
 
 `SubtitlePlayer` is a node, and `SubtitlePlayback` is the `RefCounted` class that does the work. A playback takes a time, finds the active `SubtitleSegment`s of a `Subtitle` and emits signals when they start and end. The node adds what a scene needs: it reads the time of a sync node every frame and can be set up in the Inspector. Nodes are an exception here (the engine's other subtitle classes are servers and resources), because a node can be configured in the editor, follows `process_mode` and tree pause, and is freed with its scene.
-
-## References
-
-- Classes: [SubtitlePlayer](Class-SubtitlePlayer), [SubtitlePlayback](Class-SubtitlePlayback), [Subtitle](Class-Subtitle), [SubtitleSegment](Class-SubtitleSegment), [SubtitleServer](Class-SubtitleServer)
-- Guide: [Subtitles](Subtitles)
-- Issue: [#260](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/260), tracker [#230](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/230)
-- Test project: [`260-feature-subtitle-player`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/260-feature-subtitle-player)
 
 ## Setting up in the Inspector
 
@@ -42,7 +34,6 @@ Show the subtitle of a voice line, video or animation without code for the timin
 func _ready() -> void:
 	$SubtitlePlayer.segment_changed.connect(_on_segment_changed)
 	$Voice.play()
-
 
 func _on_segment_changed(segment: SubtitleSegment) -> void:
 	$SubtitleLabel.text = SubtitleServer.get_display_text($SubtitlePlayer.subtitle, segment) if segment else ""
@@ -167,7 +158,6 @@ func _ready() -> void:
 	playback.subtitle = load("res://dialog/intro.srt")
 	playback.segment_changed.connect(func(segment): $SubtitleLabel.text = segment.text if segment else "")
 
-
 func _process(delta: float) -> void:
 	time += delta
 	playback.update(time)
@@ -217,7 +207,6 @@ func _ready() -> void:
 	var playback: SubtitlePlayback = $SubtitlePlayer.get_playback()
 	playback.segment_started.connect(func(_s): _show(playback))
 	playback.segment_ended.connect(func(_s): _show(playback))
-
 
 func _show(playback: SubtitlePlayback) -> void:
 	var lines := PackedStringArray()
@@ -276,8 +265,18 @@ The playback reports every segment. It does not check `SubtitleServer.enabled` o
 - While nothing changes, a frame emits nothing and allocates no memory.
 - Platforms: all, including the Web. Everything runs on the main thread, without threads or files. Audio sync works with the Web sample playback too.
 
-## Limitations
+## Further
+
+**Limits**
 
 - The playback reads the segment times again when the `Subtitle` emits `changed`. Changing the times of a single `SubtitleSegment` does not emit it on the `Subtitle`: call `Subtitle.sort_segments()` or assign `subtitle` again afterward.
 - There is no display control yet: connect the signals to your own `Label` or `RichTextLabel` (see the tracker).
 - A subtitle player does not start subtitles on streams by itself: set the `sync_node`.
+
+**References**
+
+- Classes: [SubtitlePlayer](Class-SubtitlePlayer), [SubtitlePlayback](Class-SubtitlePlayback), [Subtitle](Class-Subtitle), [SubtitleSegment](Class-SubtitleSegment), [SubtitleServer](Class-SubtitleServer)
+- Guide: [Subtitles](Subtitles)
+- Issue: [#260](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/260), tracker [#230](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/230)
+- Test project: [`260-feature-subtitle-player`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/260-feature-subtitle-player)
+

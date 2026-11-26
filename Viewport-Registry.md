@@ -5,17 +5,15 @@ Find every `Viewport` and `Window` of the running game without searching the sce
 <!-- toc -->
 **Contents**
 
-1\. [Introduction](#introduction)<br>
-2\. [References](#references)<br>
-3\. [What is not covered](#what-is-not-covered)<br>
-4\. [Listing viewports and windows](#listing-viewports-and-windows)<br>
-5\. [From an RID or a window ID back to the node](#from-an-rid-or-a-window-id-back-to-the-node)<br>
-6\. [Reacting to new viewports](#reacting-to-new-viewports)<br>
-7\. [Graphics settings for every viewport](#graphics-settings-for-every-viewport)<br>
-8\. [Limitations](#limitations)
+1\. [How it works](#how-it-works)<br>
+2\. [Listing viewports and windows](#listing-viewports-and-windows)<br>
+3\. [From an RID or a window ID back to the node](#from-an-rid-or-a-window-id-back-to-the-node)<br>
+4\. [Reacting to new viewports](#reacting-to-new-viewports)<br>
+5\. [Graphics settings for every viewport](#graphics-settings-for-every-viewport)<br>
+6\. [Further](#further)
 <!-- /toc -->
 
-## Introduction
+## How it works
 
 Godot gives you `DisplayServer.get_window_list()` (window IDs only) and `Viewport.get_viewport_rid()` (an `RID` per viewport), but no list of viewports and no way back from an ID or `RID` to the node. Settings that apply to "every viewport" (MSAA, scaling, debug draw) have to walk the tree or rely on a hand-maintained group.
 
@@ -29,19 +27,6 @@ Godot gives you `DisplayServer.get_window_list()` (window IDs only) and `Viewpor
 | `has_viewport(viewport)` | whether `viewport` is in the tree |
 | `get_viewport_by_rid(rid)` | the viewport with this `RID`, or `null` |
 | `get_window_by_id(window_id)` | the window with this window ID, or `null` |
-
-## References
-
-- Class: [ViewportServer](Class-ViewportServer)
-- Graphics settings servers: [RenderQualitySettingsServer](Class-RenderQualitySettingsServer), [ShadowSettingsServer](Class-ShadowSettingsServer), [TextureSettingsServer](Class-TextureSettingsServer), enum `ViewportTargetMode` in [SettingsServer](Class-SettingsServer)
-- Issue: [#251](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/251) (concept: [#242](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/242))
-- Test project: [`251-feature-viewport-server`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/251-feature-viewport-server)
-
-## What is not covered
-
-- Viewports that are not inside the tree are not listed.
-- No new `RenderingServer` getters: the registry returns the nodes, and their properties are the API.
-- Excluding single viewports from "all viewports": use the group target for "only these viewports".
 
 ## Listing viewports and windows
 
@@ -220,7 +205,9 @@ void MyGame::_ready() {
 }
 ```
 
-## Limitations
+## Further
+
+**Limits**
 
 - Main thread only, like the scene tree.
 - In the editor the registry also lists the editor's own viewports.
@@ -228,3 +215,17 @@ void MyGame::_ready() {
 - With the headless display server every native window reports window ID `0`; `get_window_by_id(0)` returns the root window.
 
 Issue: #251
+
+**Not covered**
+
+- Viewports that are not inside the tree are not listed.
+- No new `RenderingServer` getters: the registry returns the nodes, and their properties are the API.
+- Excluding single viewports from "all viewports": use the group target for "only these viewports".
+
+**References**
+
+- Class: [ViewportServer](Class-ViewportServer)
+- Graphics settings servers: [RenderQualitySettingsServer](Class-RenderQualitySettingsServer), [ShadowSettingsServer](Class-ShadowSettingsServer), [TextureSettingsServer](Class-TextureSettingsServer), enum `ViewportTargetMode` in [SettingsServer](Class-SettingsServer)
+- Issue: [#251](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/251) (concept: [#242](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/242))
+- Test project: [`251-feature-viewport-server`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/251-feature-viewport-server)
+

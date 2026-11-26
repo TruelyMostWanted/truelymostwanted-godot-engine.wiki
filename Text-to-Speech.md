@@ -6,23 +6,59 @@ Read dialog, menus and tutorials aloud, for accessibility or as narration, with 
 **Contents**
 
 1\. [How it works](#how-it-works)<br>
-2\. [Speak a line](#speak-a-line)<br>
-3\. [Give characters their own voice](#give-characters-their-own-voice)<br>
+2\. [Give characters their own voice](#give-characters-their-own-voice)<br>
+3\. [Speak a line](#speak-a-line)<br>
 4\. [Choose a voice](#choose-a-voice)<br>
 5\. [Highlight the spoken word](#highlight-the-spoken-word)<br>
 6\. [Lower the music while speaking](#lower-the-music-while-speaking)<br>
 7\. [Let the player change the voices](#let-the-player-change-the-voices)<br>
-8\. [Platforms](#platforms)<br>
-9\. [Limitations](#limitations)
+8\. [Further](#further)
 <!-- /toc -->
 
 ## How it works
 
 `TTSServer` sits on top of `DisplayServer.tts_*()`, which keeps working. A persona names a voice by ID or name; when that voice is missing on a machine, the server picks one for the persona's language, so a persona made on Windows also speaks on Android. Events (start, end, cancel, word boundary) arrive on the main thread. Turn on **Audio > General > Text to Speech** in the Project Settings and restart; without it, and in headless runs, `is_available()` returns `false` and `speak()` returns `-1`.
 
-Full API: [TTSServer](Class-TTSServer), [TTSPersona](Class-TTSPersona), [TTSPersonaSettingsServer](Class-TTSPersonaSettingsServer).
+## Give characters their own voice
+
+Create a `TTSPersona` in the FileSystem dock (**New Resource > TTSPersona**), set its name, language, volume, pitch and rate in the Inspector, and add it to `TTSServer`. This page follows one narrator and one guard.
+
+![Inspector of a TTSPersona resource](images/Text-to-Speech/insp-tts-persona.png)
+
+**GDScript**
+```gdscript
+TTSServer.add_persona(load("res://voices/narrator.tres"))
+TTSServer.add_persona(load("res://voices/guard.tres"))
+TTSServer.set_default_persona("narrator")
+
+TTSServer.speak("Welcome!")                               # narrator
+TTSServer.speak("Halt!", TTSServer.get_persona("guard"))  # guard
+print(TTSServer.get_persona_names())                      # ["narrator", "guard"]
+```
+
+**C#**
+```csharp
+TTSServer.AddPersona(GD.Load<TTSPersona>("res://voices/narrator.tres"));
+TTSServer.AddPersona(GD.Load<TTSPersona>("res://voices/guard.tres"));
+TTSServer.SetDefaultPersona("narrator");
+
+TTSServer.Speak("Welcome!");                              // narrator
+TTSServer.Speak("Halt!", TTSServer.GetPersona("guard"));  // guard
+GD.Print(string.Join(", ", TTSServer.GetPersonaNames()));
+```
+
+**C++ (GDExtension)**
+```cpp
+TTSServer *tts = TTSServer::get_singleton();
+tts->add_persona(narrator);
+tts->set_default_persona("narrator");
+tts->speak("Welcome!");
+tts->speak("Halt!", tts->get_persona("guard"));
+```
 
 ## Speak a line
+
+The same narrator, built in code. `speak()` returns an utterance ID, or `-1` when nothing was spoken.
 
 **GDScript**
 ```gdscript
@@ -86,43 +122,6 @@ int64_t id = TTSServer::get_singleton()->speak("Once upon a time...", narrator);
 ```
 
 The name is the property `persona_name`, not `resource_name`.
-
-## Give characters their own voice
-
-Create a `TTSPersona` in the FileSystem dock (**New Resource > TTSPersona**), set its name, language, volume, pitch and rate in the Inspector, and add it to `TTSServer`.
-
-![Inspector of a TTSPersona resource](images/Text-to-Speech/insp-tts-persona.png)
-
-**GDScript**
-```gdscript
-TTSServer.add_persona(narrator)
-TTSServer.add_persona(load("res://voices/guard.tres"))
-TTSServer.set_default_persona("narrator")
-
-TTSServer.speak("Welcome!")                               # narrator
-TTSServer.speak("Halt!", TTSServer.get_persona("guard"))  # guard
-print(TTSServer.get_persona_names())                      # ["narrator", "guard"]
-```
-
-**C#**
-```csharp
-TTSServer.AddPersona(narrator);
-TTSServer.AddPersona(GD.Load<TTSPersona>("res://voices/guard.tres"));
-TTSServer.SetDefaultPersona("narrator");
-
-TTSServer.Speak("Welcome!");                              // narrator
-TTSServer.Speak("Halt!", TTSServer.GetPersona("guard"));  // guard
-GD.Print(string.Join(", ", TTSServer.GetPersonaNames()));
-```
-
-**C++ (GDExtension)**
-```cpp
-TTSServer *tts = TTSServer::get_singleton();
-tts->add_persona(narrator);
-tts->set_default_persona("narrator");
-tts->speak("Welcome!");
-tts->speak("Halt!", tts->get_persona("guard"));
-```
 
 ## Choose a voice
 
@@ -254,7 +253,9 @@ TTSPersonaSettingsServer::get_singleton()->set_persona_value("narrator", "rate",
 tts->speak_with_persona("Welcome!", "narrator");
 ```
 
-## Platforms
+## Further
+
+**Platforms**
 
 | Platform | Works | Voices | Pause/resume | Notes |
 |---|---|---|---|---|
@@ -267,11 +268,13 @@ tts->speak_with_persona("Welcome!", "narrator");
 
 All platforms emit start, end, cancel and boundary events. The events arrive on the main thread at most one frame after the OS sends them.
 
-## Limitations
+**Limits**
 
 - No speech synthesis of its own and no queue on top of the OS queue.
 - The game's persona list is not saved; save personas as `.tres` files. The player's changes are saved by [TTS Persona Settings](TTS-Persona-Settings).
 - Utterance IDs count from `1`; don't mix them with IDs passed to `DisplayServer.tts_speak()`.
 - After renaming a persona, add it again.
+
+Class reference: [TTSServer](Class-TTSServer), [TTSPersona](Class-TTSPersona), [TTSPersonaSettingsServer](Class-TTSPersonaSettingsServer).
 
 Issues: #12, #76, #29

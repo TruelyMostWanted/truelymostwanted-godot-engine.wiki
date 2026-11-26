@@ -9,15 +9,12 @@ Play music and sounds that the editor never imported: a player's own music folde
 2\. [Play music from the player's folder](#play-music-from-the-players-folder)<br>
 3\. [Save a recording as WAV](#save-a-recording-as-wav)<br>
 4\. [Choose a format](#choose-a-format)<br>
-5\. [Platforms](#platforms)<br>
-6\. [Limitations](#limitations)
+5\. [Further](#further)
 <!-- /toc -->
 
 ## How it works
 
 Runtime loaders turn `.wav` into `AudioStreamWAV`, `.ogg` into `AudioStreamOggVorbis`, `.mp3` into `AudioStreamMP3` and `.opus` into `AudioStreamOpus`. Before, each class needed its own `load_from_file()`; now the cache, `exists()`, background loading and [path prefixes](Path-Prefixes) work as for any resource. The loaders use the importer's defaults (no loop for Ogg, MP3 and Opus); set properties such as `loop` after loading. Imported audio in `res://` keeps loading through the importer ([which files load raw](Loader-Index#load-runtime-files-next-to-imported-ones)).
-
-Full API: [AudioStreamWAV](Class-AudioStreamWAV), [AudioStreamOggVorbis](Class-AudioStreamOggVorbis), [AudioStreamMP3](Class-AudioStreamMP3), [AudioStreamOpus](Class-AudioStreamOpus).
 
 Audio files in `res://` appear in the FileSystem dock and are imported as before. The runtime loaders add everything outside the project's imported files.
 
@@ -105,14 +102,16 @@ IMA ADPCM and QOA streams can't be written (`ERR_UNAVAILABLE`); save them as `.t
 
 Use Ogg Vorbis for long music, WAV for short sounds.
 
-## Platforms
+## Further
 
-All platforms. On the Web, files come from `user://` (IndexedDB) and the PCK, and the single-threaded export loads background requests on the main thread. Prefer Ogg Vorbis there: WAV needs about three times its PCM size while it loads.
+**Platforms.** All platforms. On the Web, files come from `user://` (IndexedDB) and the PCK, and the single-threaded export loads background requests on the main thread. Prefer Ogg Vorbis there: WAV needs about three times its PCM size while it loads.
 
-## Limitations
+**Limits**
 
 - Ogg Vorbis, MP3 and Opus can't be saved (no encoder).
 - WAV loop points and tags are not written.
 - `.mp1` and `.mp2` load only in a build with `mp3_extra_formats=yes`.
+
+Class reference: [AudioStreamWAV](Class-AudioStreamWAV), [AudioStreamOggVorbis](Class-AudioStreamOggVorbis), [AudioStreamMP3](Class-AudioStreamMP3), [AudioStreamOpus](Class-AudioStreamOpus). See also [Opus Audio](Opus-Audio) and [Audio Mixer](Audio-Mixer).
 
 Issues: #102, #103, #104, #199
