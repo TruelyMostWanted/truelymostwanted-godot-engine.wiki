@@ -54,7 +54,7 @@ UtilityFunctions::print(catalog->to_translation_remaps());
 
 ## Tutorials
 
-- [Guide: 341-feature-localization-catalog](341-feature-localization-catalog)
+- [Guide: Localization catalogs](Localization-Catalogs)
 
 ## Methods
 

@@ -1,0 +1,432 @@
+# Text Localization
+
+`TextLocalizationServer` answers one question for your game: what is this text in the player's language? It reads the [catalogs](Localization-Catalogs) of the game, a DLC or a mod, follows the locale (`de_AT` falls back to `de`, then to the fallback locale) and returns texts with context, plural forms and `{placeholders}`. It replaces `TranslationServer` for game code, while `tr()`, auto-translated controls, POT generation and pseudolocalization keep working. How the pieces fit: [Localization](Localization).
+
+<!-- toc -->
+**Contents**
+
+1\. [Project settings](#project-settings)<br>
+2\. [The catalogs](#the-catalogs)<br>
+3\. [How a text is chosen](#how-a-text-is-chosen)<br>
+4\. [Using the API](#using-the-api)<br>
+5\. [The greeting in the player's language](#the-greeting-in-the-players-language)<br>
+6\. [A French mod](#a-french-mod)<br>
+7\. [Migrate from TranslationServer](#migrate-from-translationserver)<br>
+8\. [Further](#further)<br>
+&emsp;8.1\. [Signals](#signals)<br>
+&emsp;8.2\. [Missing texts and reverse lookup](#missing-texts-and-reverse-lookup)<br>
+&emsp;8.3\. [Memory and on-demand locales](#memory-and-on-demand-locales)<br>
+&emsp;8.4\. [Threads](#threads)<br>
+&emsp;8.5\. [Performance](#performance)<br>
+&emsp;8.6\. [Platforms](#platforms)<br>
+&emsp;8.7\. [Limitations](#limitations)<br>
+&emsp;8.8\. [Reference](#reference)
+<!-- /toc -->
+
+## Project settings
+
+Open **Project Settings > Internationalization > Localization** with **Advanced Settings** on. **Catalogs** lists the catalog files of the game, here `res://localization/ui.csv`; they get priority 0. **External Catalogs** lists the catalogs of mods and DLCs, here every `.csv` in `user://mods/*/translations/`, with **External Catalogs Priority** (100), so a mod wins over the game. Wildcards `*` and `?` work in folder and file names, and a missing folder gives no files. Both lists are loaded at startup.
+
+![Project Settings, Internationalization > Localization: Catalogs with res://localization/ui.csv, External Catalogs with user://mods/*/translations/*.csv, External Catalogs Priority 100](images/Text-Localization/ps-localization.png)
+
+You no longer list translations under **Localization > Translations**; that list belongs to the deprecated `TranslationServer` path.
+
+## The catalogs
+
+The game's texts are in `ui.csv`, built on [Localization Catalogs](Localization-Catalogs#the-source-file): `menu.play`, `menu.quit`, `npc.greeting` with the placeholder `{player_name}` and the plural `enemy.count`, in English and German.
+
+![CSV Table dock with ui.csv: keys menu.play, menu.quit, npc.greeting, enemy.count; columns en and de](images/Localization-Catalogs/csv-table-dock-ui.png)
+
+Any catalog format works: `.lcat`, `.tres`, CSV, JSON, YAML, TOML, INI and XML. The server only takes `TextLocalizationCatalog`s; resource catalogs in the same list are skipped.
+
+## How a text is chosen
+
+The server holds the catalogs as layers with a priority. For a key, two rules decide which text wins:
+
+1. **The locale chain first.** `get_locale_chain("de_AT")` is `de_AT`, `de`, then the fallback locale (`en`). A `de_AT` text beats a `de` text, whatever the layer.
+2. **Then the priority.** The higher layer wins; with equal priority, the catalog added later wins.
+
+On a locale change the server resolves one column of texts for the whole chain, so `translate()` is one hash lookup and one array read. A key without a text returns the key itself.
+
+The locale itself lives in `TranslationServer`, so `TranslationServer.set_locale()`, `--language` and the editor reach the server too. While the server has catalogs, an adapter `Translation` in `TranslationServer` answers `tr()`, `atr()` and auto-translated controls from the same data: a `Button` with the text `menu.play` shows `Spielen` in German. Without catalogs the adapter is removed and costs nothing.
+
+## Using the API
+
+Switch the locale, translate a key, pick a plural and fill placeholders. With `args`, the placeholders are filled by the [Text Insertion](Text-Insertion) server, including its providers and values; without `args` the text comes back as it is, which keeps the plain lookup fast. For hot code, look the key up once and translate by id.
+
+In C#, the text methods are static on `TextLocalizationServer`; the catalog methods and the signals `LocaleChanged`, `LocaleLoaded` and `CatalogsChanged` come from the base class and go through `TextLocalizationServer.Singleton`. The locale methods are static on `LocalizationServer`.
+
+**GDScript**
+```gdscript
+extends Node
+
+func _ready() -> void:
+	LocalizationServer.set_locale("de")
+	print(LocalizationServer.get_locale_chain("de_AT"))  # ["de_AT", "de", "en"]
+
+	print(TextLocalizationServer.translate(&"menu.play"))  # Spielen
+	print(tr("menu.quit"))  # Beenden, through the adapter
+	print(TextLocalizationServer.translate(&"unknown.key"))  # unknown.key
+
+	# A plural form, with {count} filled from args.
+	print(TextLocalizationServer.translate(&"enemy.count", &"", 3, { "count": 3 }))  # 3 Gegner
+
+	# Global values such as {player_name} come from TextInsertionServer.
+	print(TextInsertionServer.insert(TextLocalizationServer.translate(&"npc.greeting")))  # Sei gegrüßt, Traveler!
+
+	# Another locale without switching.
+	print(TextLocalizationServer.translate_for_locale("en", &"menu.play"))  # Play
+
+	# Hot code: one array read, no hashing.
+	var quit_id := TextLocalizationServer.get_key_id(&"menu.quit")
+	print(TextLocalizationServer.translate_id(quit_id))  # Beenden
+```
+**C#**
+```csharp
+using Godot;
+using Godot.Collections;
+
+public partial class LocalizationDemo : Node
+{
+    public override void _Ready()
+    {
+        LocalizationServer.SetLocale("de");
+        GD.Print(string.Join(", ", LocalizationServer.GetLocaleChain("de_AT"))); // de_AT, de, en
+
+        GD.Print(TextLocalizationServer.Translate("menu.play")); // Spielen
+        GD.Print(Tr("menu.quit")); // Beenden, through the adapter
+        GD.Print(TextLocalizationServer.Translate("unknown.key")); // unknown.key
+
+        // A plural form, with {count} filled from args.
+        GD.Print(TextLocalizationServer.Translate("enemy.count", "", 3, new Dictionary { { "count", 3 } })); // 3 Gegner
+
+        // Global values such as {player_name} come from TextInsertionServer.
+        GD.Print(TextInsertionServer.Insert(TextLocalizationServer.Translate("npc.greeting"))); // Sei gegrüßt, Traveler!
+
+        // Another locale without switching.
+        GD.Print(TextLocalizationServer.TranslateForLocale("en", "menu.play")); // Play
+
+        // Hot code: one array read, no hashing.
+        int quitId = TextLocalizationServer.GetKeyId("menu.quit");
+        GD.Print(TextLocalizationServer.TranslateId(quitId)); // Beenden
+    }
+}
+```
+**C++ (GDExtension)**
+
+godot-cpp only has classes for this engine's own types if you regenerate `extension_api.json` with it, so the C++ examples use `call()`. The static locale methods are reached through the singleton as well.
+
+```cpp
+#include <godot_cpp/classes/engine.hpp>
+#include <godot_cpp/classes/node.hpp>
+#include <godot_cpp/variant/utility_functions.hpp>
+
+using namespace godot;
+
+class LocalizationDemo : public Node {
+	GDCLASS(LocalizationDemo, Node)
+
+protected:
+	static void _bind_methods() {}
+
+public:
+	void _ready() override {
+		Object *texts = Engine::get_singleton()->get_singleton("TextLocalizationServer");
+		Object *insertion = Engine::get_singleton()->get_singleton("TextInsertionServer");
+
+		texts->call("set_locale", "de");
+		UtilityFunctions::print(texts->call("get_locale_chain", "de_AT")); // ["de_AT", "de", "en"]
+
+		UtilityFunctions::print(texts->call("translate", StringName("menu.play"))); // Spielen
+		UtilityFunctions::print(tr("menu.quit")); // Beenden, through the adapter
+
+		// A plural form, with {count} filled from args.
+		Dictionary args;
+		args["count"] = 3;
+		UtilityFunctions::print(texts->call("translate", StringName("enemy.count"), StringName(), 3, args)); // 3 Gegner
+
+		// Global values such as {player_name} come from TextInsertionServer.
+		String greeting = texts->call("translate", StringName("npc.greeting"));
+		UtilityFunctions::print(insertion->call("insert", greeting)); // Sei gegrüßt, Traveler!
+
+		// Hot code: one array read, no hashing.
+		int quit_id = texts->call("get_key_id", StringName("menu.quit"));
+		UtilityFunctions::print(texts->call("translate_id", quit_id)); // Beenden
+	}
+};
+```
+
+`Traveler` comes from the values resource of [Text Insertion](Text-Insertion#the-values-resource) until the game registers a provider for `player_name`.
+
+## The greeting in the player's language
+
+An NPC greets the player by name, and a language menu switches between the locales of all catalogs. The label builds its text itself, so it turns auto-translation off and refreshes when the locale or a value changes.
+
+1. Add a `Label` with the `GreetingLabel` script; **Key** is `npc.greeting`.
+2. Add an `OptionButton` with the `LanguageMenu` script.
+3. Register the `player_name` provider as in [Text Insertion](Text-Insertion#a-greeting-with-the-players-name).
+
+**GDScript**
+```gdscript
+# greeting_label.gd
+class_name GreetingLabel
+extends Label
+
+## Key of the text in the catalogs.
+@export var key: StringName = &"npc.greeting"
+
+func _ready() -> void:
+	auto_translate_mode = AUTO_TRANSLATE_MODE_DISABLED  # the text is built here
+	TextLocalizationServer.locale_changed.connect(_on_locale_changed)
+	TextInsertionServer.value_changed.connect(_on_value_changed)
+	_refresh()
+
+func _on_locale_changed(_locale: String, _previous_locale: String) -> void:
+	_refresh()
+
+func _on_value_changed(_value_name: StringName) -> void:
+	_refresh()
+
+func _refresh() -> void:
+	# "Greetings, {player_name}!" in the current locale, then the player's name.
+	text = TextInsertionServer.insert(TextLocalizationServer.translate(key))
+```
+```gdscript
+# language_menu.gd
+extends OptionButton
+
+func _ready() -> void:
+	for locale in TextLocalizationServer.get_available_locales():  # ["en", "de", "fr"] with the French mod
+		add_item(TranslationServer.get_locale_name(locale))
+		set_item_metadata(item_count - 1, locale)
+	item_selected.connect(_on_item_selected)
+
+func _on_item_selected(index: int) -> void:
+	LocalizationServer.set_locale(get_item_metadata(index))
+```
+**C#**
+```csharp
+using Godot;
+
+// GreetingLabel.cs
+[GlobalClass]
+public partial class GreetingLabel : Label
+{
+    /// <summary>Key of the text in the catalogs.</summary>
+    [Export] public StringName Key { get; set; } = "npc.greeting";
+
+    public override void _Ready()
+    {
+        AutoTranslateMode = AutoTranslateModeEnum.Disabled; // the text is built here
+        TextLocalizationServer.Singleton.LocaleChanged += OnLocaleChanged;
+        TextInsertionServer.ValueChanged += OnValueChanged;
+        Refresh();
+    }
+
+    public override void _ExitTree()
+    {
+        TextLocalizationServer.Singleton.LocaleChanged -= OnLocaleChanged;
+        TextInsertionServer.ValueChanged -= OnValueChanged;
+    }
+
+    private void OnLocaleChanged(string locale, string previousLocale) => Refresh();
+
+    private void OnValueChanged(StringName valueName) => Refresh();
+
+    // "Greetings, {player_name}!" in the current locale, then the player's name.
+    private void Refresh() => Text = TextInsertionServer.Insert(TextLocalizationServer.Translate(Key));
+}
+```
+```csharp
+using Godot;
+
+// LanguageMenu.cs
+public partial class LanguageMenu : OptionButton
+{
+    public override void _Ready()
+    {
+        foreach (string locale in TextLocalizationServer.Singleton.GetAvailableLocales()) // en, de, fr with the French mod
+        {
+            AddItem(TranslationServer.GetLocaleName(locale));
+            SetItemMetadata(ItemCount - 1, locale);
+        }
+        ItemSelected += index => LocalizationServer.SetLocale(GetItemMetadata((int)index).AsString());
+    }
+}
+```
+**C++ (GDExtension)**
+
+Register it with `GDREGISTER_RUNTIME_CLASS(GreetingLabel);`.
+
+```cpp
+#include <godot_cpp/classes/engine.hpp>
+#include <godot_cpp/classes/label.hpp>
+#include <godot_cpp/core/class_db.hpp>
+#include <godot_cpp/variant/callable_method_pointer.hpp>
+
+using namespace godot;
+
+class GreetingLabel : public Label {
+	GDCLASS(GreetingLabel, Label)
+
+	StringName key = "npc.greeting"; // Key of the text in the catalogs.
+	Object *texts = nullptr;
+	Object *insertion = nullptr;
+
+protected:
+	static void _bind_methods() {
+		ClassDB::bind_method(D_METHOD("set_key", "key"), &GreetingLabel::set_key);
+		ClassDB::bind_method(D_METHOD("get_key"), &GreetingLabel::get_key);
+		ADD_PROPERTY(PropertyInfo(Variant::STRING_NAME, "key"), "set_key", "get_key");
+	}
+
+public:
+	void set_key(const StringName &p_key) { key = p_key; }
+	StringName get_key() const { return key; }
+
+	void _ready() override {
+		texts = Engine::get_singleton()->get_singleton("TextLocalizationServer");
+		insertion = Engine::get_singleton()->get_singleton("TextInsertionServer");
+		set_auto_translate_mode(AUTO_TRANSLATE_MODE_DISABLED); // the text is built here
+		texts->connect("locale_changed", callable_mp(this, &GreetingLabel::on_locale_changed));
+		insertion->connect("value_changed", callable_mp(this, &GreetingLabel::on_value_changed));
+		refresh();
+	}
+
+	void on_locale_changed(const String &p_locale, const String &p_previous_locale) { refresh(); }
+	void on_value_changed(const StringName &p_name) { refresh(); }
+
+	void refresh() {
+		// "Greetings, {player_name}!" in the current locale, then the player's name.
+		String text = texts->call("translate", key);
+		set_text(insertion->call("insert", text));
+	}
+};
+```
+
+The label shows `Greetings, Mara!` in English, `Sei gegrüßt, Mara!` in German and, with the mod below, `Salutations, Mara !` in French.
+
+## A French mod
+
+A mod adds French by dropping a catalog into its folder, for example `user://mods/french/translations/ui.csv`. It only needs the keys it translates; missing keys fall back to the fallback locale.
+
+```text
+keys,?plural,fr
+menu.play,,Jouer
+menu.quit,,Quitter
+npc.greeting,,"Salutations, {player_name} !"
+enemy.count,enemy.count.plural,{count} ennemi
+,,{count} ennemis
+```
+
+**External Catalogs** loads it at startup with priority 100. To turn a mod on or off while the game runs, add or remove its catalog from code:
+
+**GDScript**
+```gdscript
+var french := TextLocalizationCatalog.new()
+french.load_from_file("user://mods/french/translations/ui.csv")
+TextLocalizationServer.add_catalog(french, 100)
+LocalizationServer.set_locale("fr")
+print(TextLocalizationServer.translate(&"enemy.count", &"", 3, { "count": 3 }))  # 3 ennemis
+# The mod is turned off:
+TextLocalizationServer.remove_catalog(french)
+```
+**C#**
+```csharp
+var french = new TextLocalizationCatalog();
+french.LoadFromFile("user://mods/french/translations/ui.csv");
+TextLocalizationServer.Singleton.AddCatalog(french, 100);
+LocalizationServer.SetLocale("fr");
+GD.Print(TextLocalizationServer.Translate("enemy.count", "", 3, new Godot.Collections.Dictionary { { "count", 3 } })); // 3 ennemis
+// The mod is turned off:
+TextLocalizationServer.Singleton.RemoveCatalog(french);
+```
+**C++ (GDExtension)**
+```cpp
+Object *texts = Engine::get_singleton()->get_singleton("TextLocalizationServer");
+Ref<RefCounted> french = ClassDBSingleton::get_singleton()->instantiate("TextLocalizationCatalog");
+french->call("load_from_file", "user://mods/french/translations/ui.csv");
+texts->call("add_catalog", french, 100);
+texts->call("set_locale", "fr");
+// The mod is turned off:
+texts->call("remove_catalog", french);
+```
+
+A `LocalizationCatalogList` with several entries goes in at once with `add_catalog_list()`; `load_project_catalogs()` adds both project settings lists again.
+
+## Migrate from TranslationServer
+
+`TranslationServer` stays functional (editor, `tr()`, remaps), but game code moves to the localization servers:
+
+| Before | After |
+|---|---|
+| `TranslationServer.translate(k)`, `translate(k, ctx)` | `TextLocalizationServer.translate(k, ctx)` |
+| `TranslationServer.translate_plural(k, p, n, ctx)`, `tr_n()` | `TextLocalizationServer.translate(k, ctx, n)` |
+| `TranslationServer.set_locale(l)`, `get_locale()` | `LocalizationServer.set_locale(l)`, `get_locale()` |
+| `TranslationServer.get_fallback_locale()` | `LocalizationServer.get_fallback_locale()` |
+| `TranslationServer.add_translation(t)` | `TextLocalizationCatalog.add_translation(t)`, then `TextLocalizationServer.add_catalog(catalog)` |
+| `TranslationServer.remove_translation(t)` | `TextLocalizationServer.remove_catalog(catalog)` |
+| `TranslationServer.get_loaded_locales()` | `TextLocalizationServer.get_available_locales()` |
+| `tr("KEY")`, `atr()`, `Label.text = "KEY"` | unchanged (adapter) |
+
+Moving the files themselves: [Localization](Localization#migrate-from-csv-and-translation-files).
+
+## Further
+
+### Signals
+
+| Signal | When |
+|---|---|
+| `locale_changed(locale, previous_locale)` | The locale changed, from any source; the texts are already resolved and controls re-translate after it. |
+| `locale_loaded(locale)` | The texts of a locale became available (an `.lcat` column was read). |
+| `catalogs_changed()` | A catalog was added, removed or changed. |
+| `key_missing(key, locale)` | `translate()` found no text; debug builds, once per key and locale. |
+
+### Missing texts and reverse lookup
+
+`get_missing_keys(locale)` lists the keys without a text in a locale or its parents (they show the fallback text or the key), `has_translation(key)` checks one key. `get_translation_key("Spielen")` returns `menu.play`: the reverse lookup for the active locale is built on first use; `get_translation_key_for_locale()` and `get_translation_keys()` cover other locales and texts used by several keys.
+
+### Memory and on-demand locales
+
+`.lcat` catalogs read the column of a locale only when it is needed. The server reads the columns of the active chain and unloads the others on a locale change; `translate_for_locale()` reads a column on demand until the next change. Catalogs in other formats are fully in memory.
+
+### Threads
+
+`translate()`, `translate_id()`, the reverse lookup and `has_translation()` are lock-free and safe on any thread: they read an immutable snapshot. Catalog and locale changes run on the main thread (calls from other threads are deferred), and signals are emitted on the main thread. `add_catalog_list()` and `load_project_catalogs()` must be called on the main thread.
+
+### Performance
+
+Before = `TranslationServer` with `Translation` files, after = the same data as `.lcat` catalogs in `TextLocalizationServer` (the #340 data sets; editor build, Windows, headless, median of 5). Times per call in GDScript, including about 137 ns of call overhead:
+
+| Measurement | Before | After |
+|---|---|---|
+| `tr()`, 1 000 keys, 2 locales, 1 file | 310 ns | 215 ns |
+| `tr()`, 20 000 keys, 12 locales, 8 files | 4 320 ns | 327 ns |
+| `tr()` falling back `de_DE` → `de` (20 000 keys, 8 files) | 13 823 ns | 252 ns |
+| `tr()` of a missing key (20 000 keys, 8 files) | 26 568 ns | 300 ns |
+| `translate()` / `translate_id()` (20 000 keys, 8 files) | – | 250 / 183 ns |
+| Loading at startup (20 000 keys, 12 locales, 8 files) | 2 637 ms | 28.6 ms |
+| Memory (same set) | 76.5 MB | 10.3 MB |
+| Bytes per message (same set) | 368 | 50 |
+| `Translation` objects (same set) | 96 | 1 (the adapter) |
+
+The lookup no longer grows with the number of files and locales. In C#, `Tr()` drops from 4 824 to 438 ns on the large set; every call into a singleton costs about 400 ns of interop there, so `Translate()` is not faster than `Tr()`. Switching the locale with 1 000 controls costs the same as before (about 120 ms, spent in text shaping); `set_locale()` alone takes 1 to 8 ms instead of 0.2 ms, because the new locale is read on demand instead of loading every locale at startup. Every key, locale, context and plural returns the same text on both paths. Not measured yet: release export templates and the Web.
+
+### Platforms
+
+Windows, Linux, macOS, Android, iOS and Web. The server has no threads of its own and reads files only when it loads catalogs. On the Web, external catalogs are read from `user://` or the PCK.
+
+### Limitations
+
+- `LanguageSettingsServer` checks a locale against the translations loaded in `TranslationServer`. With catalogs only, it sees just the active locale and keeps it, so a language menu calls `LocalizationServer.set_locale()` for now.
+- Placeholders are filled only when `args` is given; values that are the same everywhere go through `TextInsertionServer.insert()`.
+- A removed catalog leaves its key ids empty; ids are never reused.
+- The server for localized files follows with #344, a `LocalizedText` node with #345, editing catalogs in the editor with #346.
+
+### Reference
+
+- Class reference: [TextLocalizationServer](Class-TextLocalizationServer), [LocalizationServer](Class-LocalizationServer), [TextLocalizationCatalog](Class-TextLocalizationCatalog), [LocalizationCatalogList](Class-LocalizationCatalogList).
+- Project settings under `internationalization/localization/`: `catalogs`, `external_catalogs`, `external_catalogs_priority` (100).
+- [Localization Catalogs](Localization-Catalogs), [Text Insertion](Text-Insertion), [Language Settings](Language-Settings).
+
+Issues: #339 (decision), #341, #342, #343

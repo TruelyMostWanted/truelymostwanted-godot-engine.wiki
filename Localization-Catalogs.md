@@ -1,360 +1,241 @@
-# Localization catalogs
+# Localization Catalogs
 
-A game with 12 languages and thousands of texts needs one table, not 12 resources with one `StringName` per message. A `TextLocalizationCatalog` is that table: one row per key (and context), one column per locale. A `ResourceLocalizationCatalog` does the same for localized files (voice, textures). Catalogs read CSV, JSON, YAML, TOML, INI and XML, and a compact binary `.lcat` format that loads one locale at a time.
+A catalog is the table behind your translations: one row per key, one column per locale. A `TextLocalizationCatalog` holds texts (with plural forms and contexts), a `ResourceLocalizationCatalog` holds localized file paths. You write a catalog as CSV, JSON, YAML, TOML, INI or XML, and the [Text Localization](Text-Localization) server reads it; a binary `.lcat` loads one locale at a time. How the pieces fit: [Localization](Localization).
 
 <!-- toc -->
 **Contents**
 
-1\. [How it works](#how-it-works)<br>
-2\. [Store and read texts](#store-and-read-texts)<br>
-3\. [Plurals and contexts](#plurals-and-contexts)<br>
-4\. [Localized resources](#localized-resources)<br>
-5\. [Text formats](#text-formats)<br>
-6\. [Binary format and lazy loading](#binary-format-and-lazy-loading)<br>
-7\. [Convert from and to Translation and translation_remaps](#convert-from-and-to-translation-and-translation_remaps)<br>
-8\. [Lists with priorities and wildcards](#lists-with-priorities-and-wildcards)<br>
-9\. [Inspector](#inspector)<br>
-10\. [Memory](#memory)<br>
-11\. [Further](#further)<br>
-&emsp;11.1\. [Reference](#reference)<br>
-&emsp;11.2\. [Platforms](#platforms)<br>
-&emsp;11.3\. [Next](#next)
+1\. [The source file](#the-source-file)<br>
+2\. [The catalog resource](#the-catalog-resource)<br>
+3\. [Catalog lists](#catalog-lists)<br>
+4\. [The file formats](#the-file-formats)<br>
+5\. [Using the API](#using-the-api)<br>
+6\. [A translation report](#a-translation-report)<br>
+7\. [Further](#further)<br>
+&emsp;7.1\. [Binary format and lazy loading](#binary-format-and-lazy-loading)<br>
+&emsp;7.2\. [From Translation and translation_remaps](#from-translation-and-translation_remaps)<br>
+&emsp;7.3\. [Localized files](#localized-files)<br>
+&emsp;7.4\. [Memory](#memory)<br>
+&emsp;7.5\. [Platforms](#platforms)<br>
+&emsp;7.6\. [Reference](#reference)
 <!-- /toc -->
 
-## How it works
+## The source file
 
-A catalog is a table. Rows are keys (a key plus an optional context), columns are locales. Every locale is one column of UTF-8 text with one 4-byte offset per row; the keys are a column of the same layout (`context` + `\x04` + `key`, like `Translation.get_message_list()`). So a message costs its text plus 4 bytes, not an interned `StringName`. Lookup inside a catalog uses an open-addressing table of row numbers.
+This page follows one small game UI: a main menu with **Play** and **Quit**, an NPC who greets the player by name and an enemy counter with a plural. All of it lives in `res://localization/ui.csv`. Open it in the script editor: keys in column 0, one column per locale, `?plural` for the plural key and `_notes` for comments that are not loaded.
 
-`TextLocalizationCatalog` stores texts with plural forms and a plural rule per locale. `ResourceLocalizationCatalog` stores localized paths and the expected resource type per key. Both inherit `LocalizationCatalog` (rows, locales, files, loading). The locale is not resolved: `"de_DE"` does not fall back to `"de"` in a catalog (that is the job of the localization server, see Next).
+![Script editor with ui.csv: the header keys,?plural,_notes,en,de and the rows menu.play, menu.quit, npc.greeting and enemy.count with its second plural form](images/Localization-Catalogs/text-ui-csv.png)
 
-Full API: [LocalizationCatalog](Class-LocalizationCatalog), [TextLocalizationCatalog](Class-TextLocalizationCatalog), [ResourceLocalizationCatalog](Class-ResourceLocalizationCatalog), [LocalizationCatalogList](Class-LocalizationCatalogList).
+The same file in the **CSV Table** dock ([CSV](CSV)) is easier to fill for translators. Row 5 has no key: it is the second plural form of `enemy.count`.
 
-## Store and read texts
+![CSV Table dock with ui.csv: columns keys, ?plural, _notes, en and de; row 5 holds "{count} enemies" and "{count} Gegner"](images/Localization-Catalogs/csv-table-dock-ui.png)
 
-**GDScript**
-```gdscript
-var catalog := TextLocalizationCatalog.new()
-catalog.set_text("HELLO", "en", "Hello")
-catalog.set_text("HELLO", "de", "Hallo")
-print(catalog.get_text("HELLO", "de"))   # Hallo
-print(catalog.key_count, catalog.locales) # 1["en", "de"]
-catalog.save_to_file("user://ui.lcat")
-```
+Godot imports every `.csv` as a translation by default. Select `ui.csv` in the FileSystem dock and set **Import As** to **Keep File (exported as is)** in the Import dock, so the catalog reads the file itself, also in the exported game.
 
-**C#**
-```csharp
-var catalog = new TextLocalizationCatalog();
-catalog.SetText("HELLO", "en", "Hello");
-catalog.SetText("HELLO", "de", "Hallo");
-GD.Print(catalog.GetText("HELLO", "de")); // Hallo
-GD.Print(catalog.KeyCount, catalog.Locales);
-catalog.SaveToFile("user://ui.lcat");
-```
+![Import dock for ui.csv with Import As set to Keep File (exported as is)](images/Localization-Catalogs/import-ui-csv.png)
 
-**C++ (GDExtension)**
-```cpp
-Ref<TextLocalizationCatalog> c;
-c.instantiate();
-c->set_text("HELLO", "en", "Hello");
-c->set_text("HELLO", "de", "Hallo");
-UtilityFunctions::print(c->get_text("HELLO", "de")); // Hallo
-c->save_to_file("user://ui.lcat");
-```
+`{player_name}` and `{count}` are placeholders; the [Text Insertion](Text-Insertion) server fills them.
 
-An empty text marks a key as missing in that locale. `get_translated_count(locale)` and `get_missing_rows(locale)` find the gaps.
+## The catalog resource
 
-## Plurals and contexts
+Loaded, the CSV becomes a `TextLocalizationCatalog`. Saved as `ui.lcat` (see [the report below](#a-translation-report)) and selected in the FileSystem dock, the Inspector shows its size and how complete each locale is. The numbers come from the file's locale table, so no locale is loaded for them.
 
-The same key can exist once per context. Plural forms are set per locale; `get_plural_text()` picks the form with the plural rule of the locale (the one from `set_plural_rule()`, else `TranslationServer.get_plural_rules()`, else English).
+![Inspector of ui.lcat: Key Count 4, Locales en and de, Summary "4 of 4 translated, 0 missing" for En and De](images/Localization-Catalogs/insp-ui-lcat.png)
 
-**GDScript**
-```gdscript
-catalog.set_text("HELLO", "de", "Hallo!", "menu")
-catalog.set_plural_texts("APPLE", "de", ["%d Apfel", "%d Äpfel"])
-print(catalog.get_plural_text("APPLE", "de", 3) % 3) # 3 Äpfel
-catalog.set_plural_rule("de", "nplurals=2; plural=(n != 1);")
-```
+Editing rows in the Inspector follows with #346; until then you edit the source file.
 
-**C#**
-```csharp
-catalog.SetText("HELLO", "de", "Hallo!", "menu");
-catalog.SetPluralTexts("APPLE", "de", ["%d Apfel", "%d Äpfel"]);
-GD.Print(catalog.GetPluralText("APPLE", "de", 3)); // %d Äpfel
-catalog.SetPluralRule("de", "nplurals=2; plural=(n != 1);");
-```
+## Catalog lists
 
-**C++ (GDExtension)**
-```cpp
-c->set_text("HELLO", "de", "Hallo!", "menu");
-PackedStringArray forms;
-forms.push_back("%d Apfel");
-forms.push_back("%d Äpfel");
-c->set_plural_texts("APPLE", "de", forms);
-UtilityFunctions::print(c->get_plural_text("APPLE", "de", 3)); // %d Äpfel
-c->set_plural_rule("de", "nplurals=2; plural=(n != 1);");
-```
+A `LocalizationCatalogList` names catalog files, each with a priority. Paths may contain `*` and `?` in folder and file names. Here the game's `ui.csv` has priority 0, and the catalogs of every mod in `user://mods/*/translations/` have priority 100, so a mod wins for the same key.
 
-## Localized resources
+![Inspector of a LocalizationCatalogList: entry res://localization/ui.csv with priority 0 and user://mods/*/translations/*.csv with priority 100](images/Localization-Catalogs/insp-catalog-list.png)
 
-The key is the original path, the value is the path in each locale.
+Most games don't need a list resource: the same entries go into **Project Settings > Internationalization > Localization** ([Text Localization](Text-Localization#project-settings)). A list is useful for a DLC that brings its own catalogs.
 
-**GDScript**
-```gdscript
-var res_catalog := ResourceLocalizationCatalog.new()
-res_catalog.set_localized_path("res://voice/intro.ogg", "de", "res://voice/de/intro.ogg")
-res_catalog.set_expected_type("res://voice/intro.ogg", &"AudioStream")
-print(res_catalog.get_localized_path("res://voice/intro.ogg", "de"))
-```
+## The file formats
 
-**C#**
-```csharp
-var resCatalog = new ResourceLocalizationCatalog();
-resCatalog.SetLocalizedPath("res://voice/intro.ogg", "de", "res://voice/de/intro.ogg");
-resCatalog.SetExpectedType("res://voice/intro.ogg", "AudioStream");
-GD.Print(resCatalog.GetLocalizedPath("res://voice/intro.ogg", "de"));
-```
+`load_from_file()` and `save_to_file()` pick the format by extension: `csv`, `json`, `yaml`/`yml`, `toml`, `ini`, `xml` and the binary `lcat`. Saving keeps the row order, so text files round-trip.
 
-**C++ (GDExtension)**
-```cpp
-Ref<ResourceLocalizationCatalog> r;
-r.instantiate();
-r->set_localized_path("res://voice/intro.ogg", "de", "res://voice/de/intro.ogg");
-r->set_expected_type("res://voice/intro.ogg", "AudioStream");
-UtilityFunctions::print(r->get_localized_path("res://voice/intro.ogg", "de"));
-```
+**CSV** follows Godot's CSV translation importer: `?context` and `?plural` columns, a `?pluralrule` row with the plural rule per locale, `_` columns are ignored, translations are unescaped (`\n` is a line break).
 
-## Text formats
-
-`load_from_file()` and `save_to_file()` choose the format by the file extension (`lcat`, `csv`, `json`, `yaml`/`yml`, `toml`, `ini`, `xml`). `load_from_text()` and `to_text()` take a `ResourceTextSerializer.Format`. Saving keeps the row order, so text formats round-trip. YAML and TOML return `ERR_UNAVAILABLE` if their module is disabled.
-
-**CSV** follows Godot's CSV translation importer:
-
-- Column 0 holds the keys; every other column is a locale.
-- `?context` holds the context, `?plural` the plural key and starts a plural row; the following rows with an empty key are the next plural forms.
-- `?type` holds the expected type (resource catalogs).
-- Columns starting with `_` are ignored (notes).
-- A row starting with `?pluralrule` holds the plural rule per locale.
-- Translations are unescaped (`\n` is a line break), keys are not. Empty cells and rows without a key are skipped.
-
-```
-keys,?context,?plural,_notes,en,de
-HELLO,,,greeting,Hello,Hallo
-HELLO,menu,,,Hello (menu),Hallo (Menü)
-?pluralrule,,,,,nplurals=2; plural=(n != 1);
-APPLE,,APPLES,,%d apple,%d Apfel
-,,,,%d apples,%d Äpfel
-```
-
-**JSON, YAML, TOML, INI** use one entry per key, `key: {locale: text}`; a plural is an array of forms. Fields starting with `_` are not locales:
-
-- `_context`: the context.
-- `_key`: the real key, when the entry name differs from it (for example `"BACK@menu"` for a second context).
-- `_plural`: the plural key (text catalogs). `_type`: the expected type (resource catalogs).
-- The entry `?catalog` holds `locales` (their order) and `plural_rules`. In INI every key is a `[section]`.
+**JSON, YAML, TOML, INI** use one entry per key with one field per locale; a plural is an array of forms. Fields starting with `_` are not locales: `_context`, `_plural`, `_key` (when the entry name differs from the key, for a second context) and `_type` (resource catalogs). The entry `?catalog` holds the locale order and the plural rules. `ui.csv` as JSON:
 
 ```json
 {
-	"?catalog": { "locales": ["en", "de"], "plural_rules": { "de": "nplurals=2; plural=(n != 1);" } },
-	"HELLO": { "en": "Hello", "de": "Hallo" },
-	"BACK@menu": { "_key": "BACK", "_context": "menu", "en": "Back", "de": "Zurück" },
-	"APPLE": { "_plural": "APPLES", "en": ["%d apple", "%d apples"], "de": ["%d Apfel", "%d Äpfel"] }
+	"?catalog": { "locales": ["en", "de"] },
+	"menu.play": { "en": "Play", "de": "Spielen" },
+	"menu.quit": { "en": "Quit", "de": "Beenden" },
+	"npc.greeting": { "en": "Greetings, {player_name}!", "de": "Sei gegrüßt, {player_name}!" },
+	"enemy.count": { "_plural": "enemy.count.plural", "en": ["{count} enemy", "{count} enemies"], "de": ["{count} Gegner", "{count} Gegner"] }
 }
 ```
 
-**XML** has one `<message>` per key, one `<text>` per locale (repeated per plural form) and `<plural_rule>` elements:
+**XML** has one `<message>` per key (`key`, `context` and `plural` attributes) and one `<text locale="…">` per locale and plural form.
 
-```xml
-<catalog locales="en,de">
-	<message key="HELLO" context="menu">
-		<text locale="en">Hello</text>
-		<text locale="de">Hallo</text>
-	</message>
-	<plural_rule locale="de">nplurals=2; plural=(n != 1);</plural_rule>
-</catalog>
-```
+YAML and TOML return `ERR_UNAVAILABLE` if their module is disabled.
+
+## Using the API
+
+Load the CSV, read a text, add a key and save the binary file.
 
 **GDScript**
 ```gdscript
 var catalog := TextLocalizationCatalog.new()
-catalog.load_from_file("res://translations/ui.json")
-var json := catalog.to_text(ResourceTextSerializer.FORMAT_JSON)
-catalog.load_from_text(json, ResourceTextSerializer.FORMAT_JSON)
-```
+catalog.load_from_file("res://localization/ui.csv")
+print(catalog.key_count, " ", catalog.locales)  # 4 ["en", "de"]
+print(catalog.get_text(&"menu.play", "de"))  # Spielen
+print(catalog.get_plural_text(&"enemy.count", "en", 3))  # {count} enemies
 
+# A new key, so far only in English: German is now 4 of 5.
+catalog.set_text(&"menu.options", "en", "Options")
+print(catalog.get_translated_count("de"))  # 4
+catalog.save_to_file("res://localization/ui.lcat")
+```
 **C#**
 ```csharp
 var catalog = new TextLocalizationCatalog();
-catalog.LoadFromFile("res://translations/ui.json");
-string json = catalog.ToText(ResourceTextSerializer.Format.Json);
-catalog.LoadFromText(json, ResourceTextSerializer.Format.Json);
-```
+catalog.LoadFromFile("res://localization/ui.csv");
+GD.Print(catalog.KeyCount, " ", string.Join(", ", catalog.Locales)); // 4 en, de
+GD.Print(catalog.GetText("menu.play", "de")); // Spielen
+GD.Print(catalog.GetPluralText("enemy.count", "en", 3)); // {count} enemies
 
+// A new key, so far only in English: German is now 4 of 5.
+catalog.SetText("menu.options", "en", "Options");
+GD.Print(catalog.GetTranslatedCount("de")); // 4
+catalog.SaveToFile("res://localization/ui.lcat");
+```
 **C++ (GDExtension)**
+
+godot-cpp only has classes for this engine's own types if you regenerate `extension_api.json` with it, so the C++ examples use `call()`.
+
 ```cpp
-Ref<TextLocalizationCatalog> c;
-c.instantiate();
-c->load_from_file("res://translations/ui.json");
-String json = c->to_text(ResourceTextSerializer::FORMAT_JSON);
-c->load_from_text(json, ResourceTextSerializer::FORMAT_JSON);
-```
+#include <godot_cpp/classes/class_db_singleton.hpp>
+#include <godot_cpp/classes/ref_counted.hpp>
+#include <godot_cpp/variant/utility_functions.hpp>
 
-**Note:** `.csv` files in a project are imported by Godot's CSV translation importer. To read them at runtime with `load_from_file()`, set their import mode to "Keep File (exported as is)", or convert them to `.lcat` (recommended).
+using namespace godot;
 
-## Binary format and lazy loading
+void catalog_example() {
+	Ref<RefCounted> catalog = ClassDBSingleton::get_singleton()->instantiate("TextLocalizationCatalog");
+	catalog->call("load_from_file", "res://localization/ui.csv");
+	UtilityFunctions::print(catalog->get("key_count"), " ", catalog->get("locales")); // 4 ["en", "de"]
+	UtilityFunctions::print(catalog->call("get_text", StringName("menu.play"), "de")); // Spielen
+	UtilityFunctions::print(catalog->call("get_plural_text", StringName("enemy.count"), "en", 3)); // {count} enemies
 
-`save_to_file("….lcat")` writes one format for text and resource catalogs: header, key block, locale table (locale, plural rule, translated count, offset) and one block per locale. `load()`, `ResourceSaver.save()` and `load_from_file()` read it. A loaded catalog holds only the keys and the table; the texts of a locale are read with one `seek()` when it is first used, or with `load_locale()`. Only `FileAccess` is used and no file stays open, so it works from the PCK and `user://` everywhere. A `.tres` or `.res` catalog stores all locales in one block.
-
-`get_translated_count()` (and so the inspector) needs no locale load. `unload_locale()` frees a locale again; it fails if the locale was changed or the catalog does not come from an `.lcat` file. `locale_loaded(locale)` is emitted on the main thread after a locale was read.
-
-**GDScript**
-```gdscript
-var lazy := load("user://ui.lcat") as TextLocalizationCatalog
-lazy.locale_loaded.connect(func(locale): print("loaded ", locale))
-print(lazy.is_locale_loaded("de")) # false
-print(lazy.get_text("HELLO", "de")) # loads "de" only
-lazy.unload_locale("de")
-```
-
-**C#**
-```csharp
-var lazy = GD.Load<TextLocalizationCatalog>("user://ui.lcat");
-lazy.LocaleLoaded += locale => GD.Print("loaded ", locale);
-GD.Print(lazy.IsLocaleLoaded("de")); // false
-GD.Print(lazy.GetText("HELLO", "de")); // loads "de" only
-lazy.UnloadLocale("de");
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<TextLocalizationCatalog> lazy = ResourceLoader::get_singleton()->load("user://ui.lcat");
-lazy->connect("locale_loaded", callable_method(this, &MyNode::_on_locale_loaded));
-UtilityFunctions::print(lazy->is_locale_loaded("de")); // false
-UtilityFunctions::print(lazy->get_text("HELLO", "de")); // loads "de" only
-lazy->unload_locale("de");
-```
-
-Reading one catalog from several threads is safe (a locale load is guarded by a lock); changing it while others read is not.
-
-## Convert from and to Translation and translation_remaps
-
-`add_translation()` takes all messages of a `Translation` (context, plural forms and `plural_rules_override` included) into the column of its locale; `to_translations()` returns one `Translation` per locale. An `OptimizedTranslation` does not store its keys and can't be converted. `ResourceLocalizationCatalog` converts from and to the Dictionary of the project setting `internationalization/locale/translation_remaps`.
-
-**GDScript**
-```gdscript
-var catalog := TextLocalizationCatalog.new()
-catalog.add_translation(load("res://translations/ui.de.translation"))
-for t in catalog.to_translations():
-	TranslationServer.add_translation(t)
-
-var remaps = ProjectSettings.get_setting("internationalization/locale/translation_remaps")
-var res_catalog := ResourceLocalizationCatalog.new()
-res_catalog.add_translation_remaps(remaps)
-var back: Dictionary = res_catalog.to_translation_remaps()
-```
-
-**C#**
-```csharp
-var catalog = new TextLocalizationCatalog();
-catalog.AddTranslation(GD.Load<Translation>("res://translations/ui.de.translation"));
-foreach (Translation t in catalog.ToTranslations())
-{
-	TranslationServer.AddTranslation(t);
+	// A new key, so far only in English: German is now 4 of 5.
+	catalog->call("set_text", StringName("menu.options"), "en", "Options");
+	UtilityFunctions::print(catalog->call("get_translated_count", "de")); // 4
+	catalog->call("save_to_file", "res://localization/ui.lcat");
 }
-
-var remaps = (Godot.Collections.Dictionary)ProjectSettings.GetSetting("internationalization/locale/translation_remaps");
-var resCatalog = new ResourceLocalizationCatalog();
-resCatalog.AddTranslationRemaps(remaps);
-Godot.Collections.Dictionary back = resCatalog.ToTranslationRemaps();
 ```
 
-**C++ (GDExtension)**
-```cpp
-Ref<TextLocalizationCatalog> c;
-c.instantiate();
-c->add_translation(ResourceLoader::get_singleton()->load("res://translations/ui.de.translation"));
-TypedArray<Translation> translations = c->to_translations();
-for (int i = 0; i < translations.size(); i++) {
-	TranslationServer::get_singleton()->add_translation(translations[i]);
-}
+A catalog does not resolve locales: `"de_DE"` does not fall back to `"de"` here. That is the server's job.
 
-Dictionary remaps = ProjectSettings::get_singleton()->get_setting("internationalization/locale/translation_remaps");
-Ref<ResourceLocalizationCatalog> r;
-r.instantiate();
-r->add_translation_remaps(remaps);
-Dictionary back = r->to_translation_remaps();
-```
+## A translation report
 
-## Lists with priorities and wildcards
-
-A `LocalizationCatalogList` names the catalog files of a project, a DLC or a mod. `get_catalog_paths()` expands `*` and `?` in the file name (for example `exec://mods/*.lcat`; only catalog extensions, alphabetical, a missing folder gives no files) and sorts all paths by priority. Entries with the same priority keep their order. The later (higher priority) catalog wins for the same key.
+Before a release you want to know which texts are missing. This editor script prints every locale of `ui.csv` with its missing keys and writes `ui.lcat` next to it. Run it with **File > Run** in the script editor.
 
 **GDScript**
 ```gdscript
-var list := LocalizationCatalogList.new()
-list.add_entry("res://translations/game.lcat")
-list.add_entry("exec://mods/*.lcat", 10)
-for path in list.get_catalog_paths():
+@tool
+extends EditorScript
+
+func _run() -> void:
 	var catalog := TextLocalizationCatalog.new()
-	catalog.load_from_file(path)
+	catalog.load_from_file("res://localization/ui.csv")
+	for locale in catalog.locales:
+		var missing := PackedStringArray()
+		for row in catalog.get_missing_rows(locale):
+			missing.append(catalog.get_key(row))
+		print("%s: %d of %d translated, missing %s" % [locale, catalog.get_translated_count(locale), catalog.key_count, missing])
+	catalog.save_to_file("res://localization/ui.lcat")
 ```
-
 **C#**
 ```csharp
-var list = new LocalizationCatalogList();
-list.AddEntry("res://translations/game.lcat");
-list.AddEntry("exec://mods/*.lcat", 10);
-foreach (string path in list.GetCatalogPaths())
+using System.Collections.Generic;
+using Godot;
+
+[Tool]
+public partial class TranslationReport : EditorScript
 {
-	var catalog = new TextLocalizationCatalog();
-	catalog.LoadFromFile(path);
+    public override void _Run()
+    {
+        var catalog = new TextLocalizationCatalog();
+        catalog.LoadFromFile("res://localization/ui.csv");
+        foreach (string locale in catalog.Locales)
+        {
+            var missing = new List<string>();
+            foreach (int row in catalog.GetMissingRows(locale))
+            {
+                missing.Add(catalog.GetKey(row));
+            }
+            GD.Print($"{locale}: {catalog.GetTranslatedCount(locale)} of {catalog.KeyCount} translated, missing [{string.Join(", ", missing)}]");
+        }
+        catalog.SaveToFile("res://localization/ui.lcat");
+    }
 }
 ```
-
 **C++ (GDExtension)**
+
+Call it from your own editor plugin or tool.
+
 ```cpp
-Ref<LocalizationCatalogList> list;
-list.instantiate();
-list->add_entry("res://translations/game.lcat");
-list->add_entry("exec://mods/*.lcat", 10);
-PackedStringArray paths = list->get_catalog_paths();
-for (int i = 0; i < paths.size(); i++) {
-	Ref<TextLocalizationCatalog> c;
-	c.instantiate();
-	c->load_from_file(paths[i]);
+#include <godot_cpp/classes/class_db_singleton.hpp>
+#include <godot_cpp/classes/ref_counted.hpp>
+#include <godot_cpp/variant/utility_functions.hpp>
+
+using namespace godot;
+
+void translation_report() {
+	Ref<RefCounted> catalog = ClassDBSingleton::get_singleton()->instantiate("TextLocalizationCatalog");
+	catalog->call("load_from_file", "res://localization/ui.csv");
+	PackedStringArray locales = catalog->get("locales");
+	for (int i = 0; i < locales.size(); i++) {
+		PackedInt32Array rows = catalog->call("get_missing_rows", locales[i]);
+		PackedStringArray missing;
+		for (int j = 0; j < rows.size(); j++) {
+			missing.push_back(String(catalog->call("get_key", rows[j])));
+		}
+		UtilityFunctions::print(locales[i], ": ", catalog->call("get_translated_count", locales[i]), " of ", catalog->get("key_count"), " translated, missing ", missing);
+	}
+	catalog->call("save_to_file", "res://localization/ui.lcat");
 }
 ```
+Output, after `menu.options` was added in English only:
 
-## Inspector
+```text
+en: 5 of 5 translated, missing []
+de: 4 of 5 translated, missing ["menu.options"]
+```
 
-A catalog saved as a resource shows a read-only summary: `key_count`, `locales` and, per locale, "N of M translated". The numbers come from the locale table, so no locale is loaded. A `LocalizationCatalogList` shows its entries as an array of path and priority. Editing the rows in the editor follows with #346.
-
-## Memory
-
-Per message a catalog costs its UTF-8 bytes, 4 bytes for the offset and its share of the key (the key's bytes plus 12 bytes, divided by the number of locales). Baseline of #340 (5000 keys, 12 locales, about 57 bytes of text per message):
-
-| Type | Bytes per message |
-|---|---|
-| `Translation` | about 380 |
-| `OptimizedTranslation` | about 72, plus about 300 ns per hit (decompression) |
-| Catalog | text + 4, expected 63 to 75 |
-
-The catalog numbers are measured in the unit test (`[LocalizationCatalog] Memory per message`).
+When you switch to `ui.lcat`, list it instead of `ui.csv` in the project settings, so the game loads only one of them.
 
 ## Further
 
-### Reference
+### Binary format and lazy loading
 
-- [LocalizationCatalog](Class-LocalizationCatalog), [TextLocalizationCatalog](Class-TextLocalizationCatalog), [ResourceLocalizationCatalog](Class-ResourceLocalizationCatalog), [LocalizationCatalogList](Class-LocalizationCatalogList)
-- [CSV](CSV), [JSON](JSON), [INI](INI), [TOML](TOML)
+An `.lcat` file holds a header, the keys, a locale table (locale, plural rule, translated count, offset) and one block per locale. `load()` and `load_from_file()` read only the keys and the table; the texts of a locale are read with one `seek()` when it is first used, or with `load_locale()`. No file stays open. `unload_locale()` frees a locale again, and `locale_loaded(locale)` is emitted on the main thread. A `.tres` or `.res` catalog keeps all locales in memory. Reading one catalog from several threads is safe; changing it while others read is not.
+
+### From Translation and translation_remaps
+
+`TextLocalizationCatalog.add_translation()` takes all messages of a `Translation` (contexts, plural forms, plural rule) into the column of its locale; `to_translations()` returns one `Translation` per locale. An `OptimizedTranslation` does not store its keys and can't be converted. Migration steps: [Localization](Localization#migrate-from-csv-and-translation-files).
+
+### Localized files
+
+A `ResourceLocalizationCatalog` stores, per key (the original path), the path in each locale and the expected type, for example `res://voice/intro.ogg` → `res://voice/de/intro.ogg` for `de`. `add_translation_remaps()` and `to_translation_remaps()` convert from and to the project setting `internationalization/locale/translation_remaps`. In CSV the type goes into a `?type` column. The server for localized files follows with #344.
+
+### Memory
+
+A message costs its UTF-8 bytes, 4 bytes for its offset and its share of the key. With 5000 keys in 12 locales (about 57 bytes of text per message), a `Translation` needs about 380 bytes per message, a catalog 63 to 75. Measured in a game setup: [Text Localization](Text-Localization#performance).
 
 ### Platforms
 
-Windows, Linux, macOS, Android, iOS and Web. Only `FileAccess` and `DirAccess` are used; `.lcat` locales are read with `seek()` from the PCK or `user://`, wildcards list folders through `DirAccess`. Loading a locale works single-threaded (Web). In an exported game, `.csv` files are imported by the CSV translation importer: use the import mode "Keep File" or convert them to `.lcat`.
+Windows, Linux, macOS, Android, iOS and Web. Only `FileAccess` and `DirAccess` are used: `.lcat` locales are read with `seek()` from the PCK or `user://`, wildcards list folders with `DirAccess`. Loading works single-threaded (Web). In an exported game a `.csv` needs the import mode **Keep File**, or convert it to `.lcat`.
 
-### Next
+### Reference
 
-- The localization server (#343): a global key index, locale fallback, `tr()` adapter and a project setting with the catalog list.
-- `ResourceLocalizationServer` (#344): replaces `translation_remaps` for game code.
-- Editor (#346): editing catalogs in a table, an importer for `.csv`/`.json`/... to `.lcat` and an export option to convert text catalogs to binary.
+- Class reference: [LocalizationCatalog](Class-LocalizationCatalog), [TextLocalizationCatalog](Class-TextLocalizationCatalog), [ResourceLocalizationCatalog](Class-ResourceLocalizationCatalog), [LocalizationCatalogList](Class-LocalizationCatalogList).
+- Formats: [CSV](CSV), [JSON](JSON), [YAML](YAML), [TOML](TOML), [INI](INI), [XML](XML).
+- Next: [Text Localization](Text-Localization) reads the catalogs; [Text Insertion](Text-Insertion) fills `{player_name}`.
 
 Issue: #341

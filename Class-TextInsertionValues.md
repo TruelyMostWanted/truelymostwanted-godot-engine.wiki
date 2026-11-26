@@ -63,7 +63,7 @@ TextInsertionServer::get_singleton()->add_values(values);
 
 ## Tutorials
 
-- [Guide: Text Insertion](342-feature-text-insertion-server)
+- [Guide: Text Insertion](Text-Insertion)
 
 ## Properties
 

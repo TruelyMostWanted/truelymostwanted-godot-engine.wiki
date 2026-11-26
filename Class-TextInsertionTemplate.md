@@ -72,7 +72,7 @@ if (tmpl->has_name("gold")) {
 
 ## Tutorials
 
-- [Guide: Text Insertion](342-feature-text-insertion-server)
+- [Guide: Text Insertion](Text-Insertion)
 
 ## Methods
 

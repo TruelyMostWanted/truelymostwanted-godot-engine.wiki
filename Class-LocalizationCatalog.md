@@ -99,7 +99,7 @@ UtilityFunctions::print(lazy->get_text("HELLO", "de")); // Loads "de" only.
 
 ## Tutorials
 
-- [Guide: 341-feature-localization-catalog](341-feature-localization-catalog)
+- [Guide: Localization catalogs](Localization-Catalogs)
 
 ## Properties
 

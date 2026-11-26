@@ -127,7 +127,9 @@ File formats that `ResourceLoader.load()` and `ResourceSaver.save()` handle at r
 
 | Feature | Guide | Classes | Status |
 |---|---|---|---|
+| Overview: catalogs, text localization and text insertion, how they fit, migration from `TranslationServer`, CSV and `.translation` files | [Localization](Localization) | – | done |
 | Localization catalogs: one table per key and locale for texts and localized files, CSV, JSON, YAML, TOML, INI, XML and a lazy binary `.lcat` | [Localization Catalogs](Localization-Catalogs) | [`LocalizationCatalog`](Class-LocalizationCatalog), [`TextLocalizationCatalog`](Class-TextLocalizationCatalog), [`ResourceLocalizationCatalog`](Class-ResourceLocalizationCatalog), [`LocalizationCatalogList`](Class-LocalizationCatalogList) | done |
+| Text localization: texts of the current locale with fallback, contexts, plurals and placeholders; mod and DLC catalogs by priority; `tr()` keeps working | [Text Localization](Text-Localization) | [`TextLocalizationServer`](Class-TextLocalizationServer), [`LocalizationServer`](Class-LocalizationServer) | done |
 | Text insertion: fill `{name}` placeholders from arguments, providers, values and resources, with modifiers and change signals | [Text Insertion](Text-Insertion) | [`TextInsertionServer`](Class-TextInsertionServer), [`TextInsertionValues`](Class-TextInsertionValues), [`TextInsertionTemplate`](Class-TextInsertionTemplate) | done |
 
 ## Audio

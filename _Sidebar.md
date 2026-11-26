@@ -68,7 +68,9 @@
 - [XR Settings](XR-Settings)
 
 **Localization**
+- [Localization](Localization)
 - [Localization Catalogs](Localization-Catalogs)
+- [Text Localization](Text-Localization)
 - [Text Insertion](Text-Insertion)
 
 **Audio**
@@ -204,6 +206,7 @@
 - [ListSettingsServer](Class-ListSettingsServer)
 - [LocalizationCatalog](Class-LocalizationCatalog)
 - [LocalizationCatalogList](Class-LocalizationCatalogList)
+- [LocalizationServer](Class-LocalizationServer)
 - [Node](Class-Node)
 - [OS](Class-OS)
 - [PCKBuildPlan](Class-PCKBuildPlan)
@@ -270,6 +273,7 @@
 - [TextInsertionTemplate](Class-TextInsertionTemplate)
 - [TextInsertionValues](Class-TextInsertionValues)
 - [TextLocalizationCatalog](Class-TextLocalizationCatalog)
+- [TextLocalizationServer](Class-TextLocalizationServer)
 - [TextureSettings](Class-TextureSettings)
 - [TextureSettingsServer](Class-TextureSettingsServer)
 - [TextureStreamingSettings](Class-TextureStreamingSettings)

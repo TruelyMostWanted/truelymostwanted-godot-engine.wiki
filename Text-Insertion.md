@@ -1,280 +1,330 @@
 # Text Insertion
 
-Texts in a game contain values that change: the player's name, the gold in the inventory, a translated item name. `TextInsertionServer` fills placeholders like `{player}` or `{gold:number}` in any text, from call arguments, providers, values and inspector-edited resources, and tells bound texts when a value changed.
+Texts in a game contain values that change: the player's name, the gold in the inventory, a translated item name. `TextInsertionServer` fills placeholders like `{player_name}` or `{gold:number}` in any text, from call arguments, providers, values and resources you edit in the Inspector, and tells your labels when a value changed. It works with or without [Text Localization](Text-Localization); how the pieces fit: [Localization](Localization).
 
 <!-- toc -->
 **Contents**
 
-1\. [How it works](#how-it-works)<br>
-2\. [Greet the player from an NPC](#greet-the-player-from-an-npc)<br>
-3\. [Show the gold of the inventory with a provider](#show-the-gold-of-the-inventory-with-a-provider)<br>
-4\. [Translate an item name](#translate-an-item-name)<br>
-5\. [Keep values in a resource](#keep-values-in-a-resource)<br>
-6\. [Refresh a label only when its values change](#refresh-a-label-only-when-its-values-change)<br>
-7\. [Add a modifier](#add-a-modifier)<br>
-8\. [Escape values for RichTextLabel](#escape-values-for-richtextlabel)<br>
-9\. [Further](#further)<br>
-&emsp;9.1\. [Reference](#reference)<br>
-&emsp;9.2\. [Performance](#performance)<br>
-&emsp;9.3\. [Platforms](#platforms)<br>
-&emsp;9.4\. [Limitations](#limitations)
+1\. [Project settings](#project-settings)<br>
+2\. [The values resource](#the-values-resource)<br>
+3\. [The file](#the-file)<br>
+4\. [Placeholders](#placeholders)<br>
+5\. [Using the API](#using-the-api)<br>
+6\. [A greeting with the player's name](#a-greeting-with-the-players-name)<br>
+7\. [Further](#further)<br>
+&emsp;7.1\. [Modifiers of your own](#modifiers-of-your-own)<br>
+&emsp;7.2\. [RichTextLabel](#richtextlabel)<br>
+&emsp;7.3\. [Performance](#performance)<br>
+&emsp;7.4\. [Platforms](#platforms)<br>
+&emsp;7.5\. [Limitations](#limitations)
 <!-- /toc -->
 
-## How it works
+## Project settings
 
-`TextInsertionServer.insert(text, args)` replaces each `{name}` with the first value it finds, in this order:
+Open **Project Settings > Internationalization > Text Insertion** with **Advanced Settings** on. **Default Values** lists `TextInsertionValues` resources that the server adds on its first use; here the game's `res://localization/text_values.tres`. **Warn Missing Values** prints a warning once per placeholder without a value (debug builds). **Escape BBCode** makes escaping for `RichTextLabel` the default.
+
+![Project Settings, Internationalization > Text Insertion: Default Values with res://localization/text_values.tres, Warn Missing Values on, Escape BBCode off](images/Text-Insertion/ps-text-insertion.png)
+
+## The values resource
+
+A `TextInsertionValues` resource holds values by name. Create one with **New Resource** in the FileSystem dock and edit **Values** as a table. This one names the game, the level cap, and `player_name` = `Traveler` for as long as the player has not typed a name yet.
+
+![Inspector of text_values.tres: Values game_name = Ashfall, max_level = 50, player_name = Traveler; Priority 0](images/Text-Insertion/insp-text-values.png)
+
+**Priority** decides between several resources with the same name: a DLC or mod adds its own resource with a higher priority to override names. With equal priority, the resource added later wins.
+
+## The file
+
+`text_values.tres` is a normal text resource:
+
+```ini
+[gd_resource type="TextInsertionValues" format=3]
+
+[resource]
+values = Dictionary[StringName, Variant]({
+&"game_name": "Ashfall",
+&"max_level": 50,
+&"player_name": "Traveler"
+})
+```
+
+## Placeholders
+
+`TextInsertionServer.insert(text, args)` replaces each `{name}` with the first value it finds:
 
 1. `args`, the dictionary of the call.
-2. A provider: a `Callable` registered with `register_provider(name, callable)`, called on every insertion (main thread only).
-3. A value set with `set_value(name, value)`.
-4. `TextInsertionValues` resources added with `add_values()`, higher `priority` first; with equal priority, the resource added later wins.
-
-A text is parsed once into a `TextInsertionTemplate` (literal parts and placeholders). `insert()` keeps up to 256 parsed texts in a cache; `parse()` returns a template to keep, and `insert_template()` then only looks up values and joins the parts. A text without braces is returned as it is.
-
-Syntax:
+2. A provider: a `Callable` registered with `register_provider()`, called on every insertion (main thread only).
+3. A value set with `set_value()`.
+4. The `TextInsertionValues` resources, higher priority first.
 
 | Text | Result |
 |---|---|
-| `{name}` | the value |
-| `{name:upper}` | the value through a modifier |
+| `{player_name}` | the value |
+| `{player_name:upper}` | the value through a modifier |
 | `{item:t:upper}` | modifiers chained from left to right |
 | `{{` and `}}` | a literal `{` and `}` |
 | `{nobody}` without a value | stays as written, warning once per name (debug builds) |
 
-Built-in modifiers: `t` (translate the value as a key), `upper`, `lower`, `capitalize`, `number` (thousands separators of the current locale), `f` (insert placeholders inside the value, at most 4 levels). Values are never expanded without `f`.
+Built-in modifiers: `t` (translate the value as a key, with the [Text Localization](Text-Localization) catalogs if they have it), `upper`, `lower`, `capitalize`, `number` (thousands separators of the current locale) and `f` (insert placeholders inside the value, at most 4 levels). Values are never expanded without `f`.
 
-Full API: [TextInsertionServer](Class-TextInsertionServer), [TextInsertionValues](Class-TextInsertionValues), [TextInsertionTemplate](Class-TextInsertionTemplate).
+## Using the API
 
-## Greet the player from an NPC
-
-Pass the values of one call as `args`. Keys can be `String` or `StringName`.
+Insert with the values above, then register a provider for `player_name`: from then on the provider wins over the resource. A text is parsed once into a `TextInsertionTemplate`; `insert()` caches up to 256 parsed texts, and `parse()` gives you a template to keep.
 
 **GDScript**
 ```gdscript
-var line := TextInsertionServer.insert("Welcome to {town}, {player}!", { "town": "Ashford", "player": player_name })
-```
+extends Node
 
-**C#**
-```csharp
-string line = TextInsertionServer.Insert("Welcome to {town}, {player}!",
-    new Godot.Collections.Dictionary { { "town", "Ashford" }, { "player", playerName } });
-```
-
-**C++ (GDExtension)**
-```cpp
-Dictionary args;
-args["town"] = "Ashford";
-args["player"] = player_name;
-String line = TextInsertionServer::get_singleton()->insert("Welcome to {town}, {player}!", args);
-```
-
-For a value that is the same in every text, set it once: `TextInsertionServer.set_value(&"player", "Mara")`.
-
-## Show the gold of the inventory with a provider
-
-A provider returns the current value on every insertion, so the text never shows an old number. Call `notify_changed()` when the value changes, so bound texts refresh.
-
-**GDScript**
-```gdscript
 func _ready() -> void:
-	TextInsertionServer.register_provider(&"gold", func(): return inventory.gold)
-	inventory.gold_changed.connect(func(): TextInsertionServer.notify_changed(&"gold"))
+	# The values come from text_values.tres (Project Settings > Default Values).
+	print(TextInsertionServer.insert("Welcome to {game_name}, {player_name}!"))  # Welcome to Ashfall, Traveler!
 
-func get_status() -> String:
-	return TextInsertionServer.insert("You have {gold:number} gold.") # "You have 1,250 gold."
+	# Values of one call.
+	print(TextInsertionServer.insert("{count} enemies left", { "count": 3 }))  # 3 enemies left
+
+	# A provider is asked on every insertion and wins over the resource.
+	TextInsertionServer.register_provider(&"player_name", func(): return "Mara")
+	print(TextInsertionServer.insert("Greetings, {player_name:upper}!"))  # Greetings, MARA!
+
+	# Parse once, insert often.
+	var template := TextInsertionServer.parse("Level cap: {max_level:number}")
+	print(TextInsertionServer.insert_template(template))  # Level cap: 50
+	print(template.has_name(&"max_level"))  # true
 ```
-
 **C#**
 ```csharp
-public override void _Ready()
+using Godot;
+using Godot.Collections;
+
+public partial class InsertionDemo : Node
 {
-    TextInsertionServer.RegisterProvider("gold", Callable.From(() => _inventory.Gold));
-    _inventory.GoldChanged += () => TextInsertionServer.NotifyChanged("gold");
+    public override void _Ready()
+    {
+        // The values come from text_values.tres (Project Settings > Default Values).
+        GD.Print(TextInsertionServer.Insert("Welcome to {game_name}, {player_name}!")); // Welcome to Ashfall, Traveler!
+
+        // Values of one call.
+        GD.Print(TextInsertionServer.Insert("{count} enemies left", new Dictionary { { "count", 3 } })); // 3 enemies left
+
+        // A provider is asked on every insertion and wins over the resource.
+        TextInsertionServer.RegisterProvider("player_name", Callable.From(() => "Mara"));
+        GD.Print(TextInsertionServer.Insert("Greetings, {player_name:upper}!")); // Greetings, MARA!
+
+        // Parse once, insert often.
+        TextInsertionTemplate template = TextInsertionServer.Parse("Level cap: {max_level:number}");
+        GD.Print(TextInsertionServer.InsertTemplate(template)); // Level cap: 50
+        GD.Print(template.HasName("max_level")); // True
+    }
 }
-
-public string GetStatus() => TextInsertionServer.Insert("You have {gold:number} gold.");
 ```
-
 **C++ (GDExtension)**
+
+godot-cpp only has classes for this engine's own types if you regenerate `extension_api.json` with it, so the C++ examples use `call()`.
+
 ```cpp
-TextInsertionServer *texts = TextInsertionServer::get_singleton();
-texts->register_provider("gold", callable_mp(inventory, &Inventory::get_gold));
-String status = texts->insert("You have {gold:number} gold.");
+#include <godot_cpp/classes/engine.hpp>
+#include <godot_cpp/classes/node.hpp>
+#include <godot_cpp/classes/ref_counted.hpp>
+#include <godot_cpp/variant/callable_method_pointer.hpp>
+#include <godot_cpp/variant/utility_functions.hpp>
+
+using namespace godot;
+
+class InsertionDemo : public Node {
+	GDCLASS(InsertionDemo, Node)
+
+protected:
+	static void _bind_methods() {}
+
+public:
+	String get_player_name() const { return "Mara"; }
+
+	void _ready() override {
+		Object *texts = Engine::get_singleton()->get_singleton("TextInsertionServer");
+		// The values come from text_values.tres (Project Settings > Default Values).
+		UtilityFunctions::print(texts->call("insert", "Welcome to {game_name}, {player_name}!")); // Welcome to Ashfall, Traveler!
+
+		// Values of one call.
+		Dictionary args;
+		args["count"] = 3;
+		UtilityFunctions::print(texts->call("insert", "{count} enemies left", args)); // 3 enemies left
+
+		// A provider is asked on every insertion and wins over the resource.
+		texts->call("register_provider", StringName("player_name"), callable_mp(this, &InsertionDemo::get_player_name));
+		UtilityFunctions::print(texts->call("insert", "Greetings, {player_name:upper}!")); // Greetings, MARA!
+
+		// Parse once, insert often.
+		Ref<RefCounted> tmpl = texts->call("parse", "Level cap: {max_level:number}");
+		UtilityFunctions::print(texts->call("insert_template", tmpl)); // Level cap: 50
+	}
+};
 ```
 
-Remove a provider with `unregister_provider()` when its object goes away.
+`set_value(name, value)` and `add_values(resource)` add values from code; `remove_value()`, `remove_values()` and `unregister_provider()` take them away again.
 
-## Translate an item name
+## A greeting with the player's name
 
-`{item:t}` translates the value as a key with the translations of the project. The template itself can be a translated text.
+The player types a name in a `LineEdit`, and a label greets them at once. The name lives in an autoload that registers itself as the provider for `player_name`; before that, `text_values.tres` gives `Traveler`.
+
+1. Add the `PlayerProfile` script below as an autoload named `PlayerProfile`.
+2. Add a `Label` with the `NameGreeting` script.
+3. Connect the `text_submitted` signal of your `LineEdit` to a method that sets `PlayerProfile.player_name = new_text`.
 
 **GDScript**
 ```gdscript
-var text := TextInsertionServer.insert(tr("FOUND_ITEM"), { "item": "ITEM_SWORD" })
-# FOUND_ITEM = "You found a {item:t}!" -> "You found a Sword!"
+# player_profile.gd, autoload "PlayerProfile"
+extends Node
+
+var player_name := "":
+	set(value):
+		player_name = value
+		if not TextInsertionServer.has_provider(&"player_name"):
+			# From now on {player_name} comes from here.
+			TextInsertionServer.register_provider(&"player_name", func(): return player_name)
+		TextInsertionServer.notify_changed(&"player_name")
 ```
-
-**C#**
-```csharp
-string text = TextInsertionServer.Insert(Tr("FOUND_ITEM"), new Godot.Collections.Dictionary { { "item", "ITEM_SWORD" } });
-```
-
-**C++ (GDExtension)**
-```cpp
-Dictionary args;
-args["item"] = "ITEM_SWORD";
-String text = TextInsertionServer::get_singleton()->insert(TranslationServer::get_singleton()->translate("FOUND_ITEM"), args);
-```
-
-## Keep values in a resource
-
-Create a `TextInsertionValues` resource in the FileSystem dock (New Resource), edit `values` in the inspector as a table of names and values, set `priority` and save it as `.tres`. List it in **Project Settings > Internationalization > Text Insertion > Default Values** to add it on the first use of the server, or add it in code. A DLC or mod adds its own resource with a higher priority to override names.
-
-**GDScript**
 ```gdscript
-var dlc_values := load("res://dlc/text_values.tres") as TextInsertionValues
-TextInsertionServer.add_values(dlc_values)
-
-# Values from a JSON file.
-var from_json := TextInsertionValues.new()
-from_json.values = JSON.parse_string(FileAccess.get_file_as_string("res://data/names.json"))
-TextInsertionServer.add_values(from_json)
-```
-
-**C#**
-```csharp
-var dlcValues = GD.Load<TextInsertionValues>("res://dlc/text_values.tres");
-TextInsertionServer.AddValues(dlcValues);
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<TextInsertionValues> dlc_values = ResourceLoader::get_singleton()->load("res://dlc/text_values.tres");
-TextInsertionServer::get_singleton()->add_values(dlc_values);
-```
-
-Changes to an added resource (values or priority) apply at once and emit `values_changed`.
-
-## Refresh a label only when its values change
-
-A template knows its names. Insert again only when one of them changed.
-
-**GDScript**
-```gdscript
+# name_greeting.gd
+class_name NameGreeting
 extends Label
 
-var _template := TextInsertionServer.parse("{player}: {gold:number} gold")
+var _template := TextInsertionServer.parse("Greetings, {player_name}!")
 
 func _ready() -> void:
 	TextInsertionServer.value_changed.connect(_on_value_changed)
 	TextInsertionServer.values_changed.connect(_refresh)
-	_refresh()
+	_refresh()  # "Greetings, Traveler!"
 
 func _on_value_changed(value_name: StringName) -> void:
+	# Only names this text uses.
 	if _template.has_name(value_name):
 		_refresh()
 
 func _refresh() -> void:
-	text = TextInsertionServer.insert_template(_template)
+	text = TextInsertionServer.insert_template(_template)  # "Greetings, Mara!" after the name was entered
 ```
-
 **C#**
 ```csharp
-public partial class GoldLabel : Label
+using Godot;
+
+// PlayerProfile.cs, autoload "PlayerProfile"
+public partial class PlayerProfile : Node
 {
-    private readonly TextInsertionTemplate _template = TextInsertionServer.Parse("{player}: {gold:number} gold");
+    private string _playerName = "";
+
+    public string PlayerName
+    {
+        get => _playerName;
+        set
+        {
+            _playerName = value;
+            if (!TextInsertionServer.HasProvider("player_name"))
+            {
+                // From now on {player_name} comes from here.
+                TextInsertionServer.RegisterProvider("player_name", Callable.From(() => _playerName));
+            }
+            TextInsertionServer.NotifyChanged("player_name");
+        }
+    }
+}
+```
+```csharp
+using Godot;
+
+// NameGreeting.cs
+[GlobalClass]
+public partial class NameGreeting : Label
+{
+    private readonly TextInsertionTemplate _template = TextInsertionServer.Parse("Greetings, {player_name}!");
 
     public override void _Ready()
     {
-        TextInsertionServer.ValueChanged += valueName =>
-        {
-            if (_template.HasName(valueName))
-            {
-                Refresh();
-            }
-        };
+        TextInsertionServer.ValueChanged += OnValueChanged;
         TextInsertionServer.ValuesChanged += Refresh;
-        Refresh();
+        Refresh(); // "Greetings, Traveler!"
+    }
+
+    public override void _ExitTree()
+    {
+        TextInsertionServer.ValueChanged -= OnValueChanged;
+        TextInsertionServer.ValuesChanged -= Refresh;
+    }
+
+    private void OnValueChanged(StringName valueName)
+    {
+        // Only names this text uses.
+        if (_template.HasName(valueName))
+        {
+            Refresh();
+        }
     }
 
     private void Refresh() => Text = TextInsertionServer.InsertTemplate(_template);
 }
 ```
-
 **C++ (GDExtension)**
+
+Register it with `GDREGISTER_RUNTIME_CLASS(NameGreeting);`. The provider works the same way with `callable_mp()` to a getter of your profile class.
+
 ```cpp
-Ref<TextInsertionTemplate> tmpl = TextInsertionServer::get_singleton()->parse("{player}: {gold:number} gold");
-label->set_text(TextInsertionServer::get_singleton()->insert_template(tmpl));
+#include <godot_cpp/classes/engine.hpp>
+#include <godot_cpp/classes/label.hpp>
+#include <godot_cpp/classes/ref_counted.hpp>
+#include <godot_cpp/variant/callable_method_pointer.hpp>
+
+using namespace godot;
+
+class NameGreeting : public Label {
+	GDCLASS(NameGreeting, Label)
+
+	Object *texts = nullptr;
+	Ref<RefCounted> tmpl;
+
+protected:
+	static void _bind_methods() {}
+
+public:
+	void _ready() override {
+		texts = Engine::get_singleton()->get_singleton("TextInsertionServer");
+		tmpl = texts->call("parse", "Greetings, {player_name}!");
+		texts->connect("value_changed", callable_mp(this, &NameGreeting::on_value_changed));
+		texts->connect("values_changed", callable_mp(this, &NameGreeting::refresh));
+		refresh(); // "Greetings, Traveler!"
+	}
+
+	void on_value_changed(const StringName &p_name) {
+		// Only names this text uses.
+		if (bool(tmpl->call("has_name", p_name))) {
+			refresh();
+		}
+	}
+
+	void refresh() {
+		set_text(texts->call("insert_template", tmpl));
+	}
+};
 ```
 
-## Add a modifier
-
-A modifier gets the value and returns the new value. The built-in names cannot be replaced.
-
-**GDScript**
-```gdscript
-TextInsertionServer.register_modifier(&"roman", func(value): return to_roman(int(value)))
-TextInsertionServer.insert("Chapter {chapter:roman}", { "chapter": 4 }) # "Chapter IV"
-```
-
-**C#**
-```csharp
-TextInsertionServer.RegisterModifier("roman", Callable.From((Variant value) => ToRoman(value.AsInt32())));
-```
-
-**C++ (GDExtension)**
-```cpp
-TextInsertionServer::get_singleton()->register_modifier("roman", callable_mp_static(&to_roman));
-```
-
-## Escape values for RichTextLabel
-
-A player name like `[b]Mara` would become bold text in a `RichTextLabel`. With `ESCAPE_BBCODE`, the brackets of inserted values are escaped; the tags of the template stay.
-
-**GDScript**
-```gdscript
-rich_label.text = TextInsertionServer.insert("[b]{player}[/b] joined", { "player": name }, TextInsertionServer.ESCAPE_BBCODE)
-```
-
-**C#**
-```csharp
-richLabel.Text = TextInsertionServer.Insert("[b]{player}[/b] joined",
-    new Godot.Collections.Dictionary { { "player", name } }, TextInsertionServer.Escape.Bbcode);
-```
-
-**C++ (GDExtension)**
-```cpp
-rich_label->set_text(TextInsertionServer::get_singleton()->insert("[b]{player}[/b] joined", args, TextInsertionServer::ESCAPE_BBCODE));
-```
-
-**Project Settings > Internationalization > Text Insertion > Escape BBCode** makes it the default (`ESCAPE_DEFAULT`).
+In a translated game the text `Greetings, {player_name}!` comes from a catalog instead: [Text Localization](Text-Localization#the-greeting-in-the-players-language).
 
 ## Further
 
-### Reference
+### Modifiers of your own
 
-| Call | Does |
-|---|---|
-| `insert(text, args, escape)` | Text with placeholders replaced; parsed texts are cached (256). |
-| `parse(text)` | `TextInsertionTemplate` to insert many times with `insert_template()`. |
-| `register_provider(name, callable)` | Value from a `Callable` on every insertion (main thread). |
-| `set_value(name, value)` | Value for all texts; `get_value()`, `has_value()`, `remove_value()`. |
-| `add_values(resource)` | `TextInsertionValues` by priority; `remove_values()`. |
-| `register_modifier(name, callable)` | Own modifier; built-in `t`, `upper`, `lower`, `capitalize`, `number`, `f`. |
-| `notify_changed(name)` | Emits `value_changed(name)`. |
-| `value_changed(name)`, `values_changed()` | Signals for bound texts, always on the main thread. |
+`register_modifier(name, callable)` adds a modifier: it gets the value and returns the new one. The built-in names can't be replaced.
 
-Project settings under `internationalization/text_insertion/`:
+```gdscript
+TextInsertionServer.register_modifier(&"roman", func(value): return to_roman(int(value)))
+print(TextInsertionServer.insert("Chapter {chapter:roman}", { "chapter": 4 }))  # Chapter IV
+```
 
-| Setting | Default | Does |
-|---|---|---|
-| `default_values` | `[]` | `TextInsertionValues` paths added on first use. |
-| `warn_missing_values` | `true` | Warning once per missing name or unknown modifier (debug builds). |
-| `escape_bbcode` | `false` | Default of `ESCAPE_DEFAULT`. |
+### RichTextLabel
+
+A player name like `[b]Mara` would turn bold in a `RichTextLabel`. Pass `TextInsertionServer.ESCAPE_BBCODE` as the third argument of `insert()` to escape the brackets of inserted values; the tags of the text itself stay. **Escape BBCode** in the project settings makes it the default (`ESCAPE_DEFAULT`).
 
 ### Performance
 
-`insert_template()` looks up each name in hash maps (args, providers, values, resources) and appends the parts to one result string sized up front. `insert()` adds one hash lookup of the text in the cache. Measured per call in an editor build:
+`insert_template()` looks each name up in hash maps (args, providers, values, resources) and joins the parts into one string sized up front; `insert()` adds one cache lookup of the text. Per call in an editor build:
 
 | Call | Time |
 |---|---|
@@ -284,14 +334,15 @@ Project settings under `internationalization/text_insertion/`:
 
 ### Platforms
 
-All platforms, including the Web export: string code only, no threads or files of its own. Resources load from `res://`, the PCK or `user://`.
+All platforms, including the Web export: string code only, no threads or files of its own. Values resources load from `res://`, the PCK or `user://`.
 
 ### Limitations
 
 - Providers are only called on the main thread; an insertion on another thread uses the other sources.
-- `number` groups by thousands with a small table of separators per language (`,`/`.`, `.`/`,`, no-break space/`,`); other grouping styles (for example Indian 2-2-3) are not supported. Native digits come from `TranslationServer.format_number()`.
-- `t` uses `TranslationServer.translate()`; plural and context selection come with the text localization server (#343).
+- `number` groups by thousands with a small table of separators per language; other grouping styles (for example Indian 2-2-3) are not supported.
 - The project settings are read on the first use of the server.
-- No preview of a sample text in the inspector yet (#346).
+- No preview of a sample text in the Inspector yet (#346).
+
+Class reference: [TextInsertionServer](Class-TextInsertionServer), [TextInsertionValues](Class-TextInsertionValues), [TextInsertionTemplate](Class-TextInsertionTemplate).
 
 Issues: #339 (decision), #342

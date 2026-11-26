@@ -71,7 +71,7 @@ for (int i = 0; i < paths.size(); i++) {
 
 ## Tutorials
 
-- [Guide: 341-feature-localization-catalog](341-feature-localization-catalog)
+- [Guide: Localization catalogs](Localization-Catalogs)
 
 ## Properties
 

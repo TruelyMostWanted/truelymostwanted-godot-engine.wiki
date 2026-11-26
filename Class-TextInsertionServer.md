@@ -102,7 +102,7 @@ Ref<TextInsertionTemplate> greeting = texts->parse("Hello {player}, the {npc} gr
 
 ## Tutorials
 
-- [Guide: Text Insertion](342-feature-text-insertion-server)
+- [Guide: Text Insertion](Text-Insertion)
 
 ## Methods
 
