@@ -62,7 +62,7 @@ The player updates in the process step, so it follows `Node.process_mode` and st
 
 ## Tutorials
 
-- [Guide: Subtitle player](260-feature-subtitle-player)
+- [Guide: Subtitle player](Subtitle-Player)
 - [Guide: Subtitles](Subtitles)
 
 ## Properties

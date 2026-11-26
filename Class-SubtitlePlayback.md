@@ -75,7 +75,7 @@ Times are playback times: the times of the segments plus `Subtitle.time_offset`,
 
 ## Tutorials
 
-- [Guide: Subtitle player](260-feature-subtitle-player)
+- [Guide: Subtitle player](Subtitle-Player)
 - [Guide: Subtitles](Subtitles)
 
 ## Properties
