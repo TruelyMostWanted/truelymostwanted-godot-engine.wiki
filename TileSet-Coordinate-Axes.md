@@ -8,6 +8,10 @@ Choose in which direction the cell coordinates of a tile map count: swap X and Y
 1\. [How the axes work](#how-the-axes-work)<br>
 2\. [Choosing the axes in the Inspector](#choosing-the-axes-in-the-inspector)<br>
 3\. [The eight combinations](#the-eight-combinations)<br>
+&emsp;3.1\. [Square](#square)<br>
+&emsp;3.2\. [Isometric](#isometric)<br>
+&emsp;3.3\. [Half-offset square](#half-offset-square)<br>
+&emsp;3.4\. [Hexagonal](#hexagonal)<br>
 4\. [Setting the axes in code](#setting-the-axes-in-code)<br>
 5\. [Changing the axes of a painted map](#changing-the-axes-of-a-painted-map)<br>
 6\. [Layout coordinates](#layout-coordinates)<br>
@@ -59,7 +63,9 @@ Square with **Flip Y**: +Y goes up.
 
 ## The eight combinations
 
-A square TileSet with each combination: the Inspector group on the left, the grid on the right. Cell `(0, 0)` is yellow, +X red, +Y green. The pairs on one row differ only in `swap_x_and_y_axis`.
+Each picture shows one combination: the Inspector on the left, the grid on the right. Cell `(0, 0)` is yellow, +X red, +Y green. The pairs on one row differ only in `swap_x_and_y_axis`.
+
+### Square
 
 | Swap off | Swap on |
 |:---:|:---:|
@@ -67,6 +73,39 @@ A square TileSet with each combination: the Inspector group on the left, the gri
 | ![Swap off, flip X on, flip Y off: +X left, +Y down](images/TileSet-Coordinate-Axes/tileset-coordinates-010.png)<br>**Flip X:** +X left, +Y down | ![Swap on, flip X on, flip Y off: +X up, +Y right](images/TileSet-Coordinate-Axes/tileset-coordinates-110.png)<br>**Swap, flip X:** +X up, +Y right |
 | ![Swap off, flip X off, flip Y on: +X right, +Y up](images/TileSet-Coordinate-Axes/tileset-coordinates-001.png)<br>**Flip Y:** +X right, +Y up | ![Swap on, flip X off, flip Y on: +X down, +Y left](images/TileSet-Coordinate-Axes/tileset-coordinates-101.png)<br>**Swap, flip Y:** +X down, +Y left |
 | ![Swap off, flip X on, flip Y on: +X left, +Y up](images/TileSet-Coordinate-Axes/tileset-coordinates-011.png)<br>**Flip X and Y:** +X left, +Y up | ![Swap on, flip X on, flip Y on: +X up, +Y left](images/TileSet-Coordinate-Axes/tileset-coordinates-111.png)<br>**Swap, flip X and Y:** +X up, +Y left |
+
+### Isometric
+
+An isometric TileSet with **Diamond Right** and a horizontal offset axis, the layout of the code example below. The axes run along the diagonals of the diamonds.
+
+| Swap off | Swap on |
+|:---:|:---:|
+| ![Isometric, swap off, flip X off, flip Y off: +X up right, +Y down right](images/TileSet-Coordinate-Axes/tileset-coordinates-iso-000.png)<br>**Default:** +X up right, +Y down right | ![Isometric, swap on, flip X off, flip Y off: +X down right, +Y up right](images/TileSet-Coordinate-Axes/tileset-coordinates-iso-100.png)<br>**Swap:** +X down right, +Y up right |
+| ![Isometric, swap off, flip X on, flip Y off: +X down left, +Y down right](images/TileSet-Coordinate-Axes/tileset-coordinates-iso-010.png)<br>**Flip X:** +X down left, +Y down right | ![Isometric, swap on, flip X on, flip Y off: +X up left, +Y up right](images/TileSet-Coordinate-Axes/tileset-coordinates-iso-110.png)<br>**Swap, flip X:** +X up left, +Y up right |
+| ![Isometric, swap off, flip X off, flip Y on: +X up right, +Y up left](images/TileSet-Coordinate-Axes/tileset-coordinates-iso-001.png)<br>**Flip Y:** +X up right, +Y up left | ![Isometric, swap on, flip X off, flip Y on: +X down right, +Y down left](images/TileSet-Coordinate-Axes/tileset-coordinates-iso-101.png)<br>**Swap, flip Y:** +X down right, +Y down left |
+| ![Isometric, swap off, flip X on, flip Y on: +X down left, +Y up left](images/TileSet-Coordinate-Axes/tileset-coordinates-iso-011.png)<br>**Flip X and Y:** +X down left, +Y up left | ![Isometric, swap on, flip X on, flip Y on: +X up left, +Y down left](images/TileSet-Coordinate-Axes/tileset-coordinates-iso-111.png)<br>**Swap, flip X and Y:** +X up left, +Y down left |
+
+### Half-offset square
+
+A **Half-Offset Square** TileSet with the default **Stacked** layout and a horizontal offset axis: every other row is shifted by half a cell. The vertical axis zigzags (by default one step down right, the next down left), so its arrow spans two rows.
+
+| Swap off | Swap on |
+|:---:|:---:|
+| ![Half-offset square, swap off, flip X off, flip Y off: +X right, +Y down](images/TileSet-Coordinate-Axes/tileset-coordinates-half-000.png)<br>**Default:** +X right, +Y down | ![Half-offset square, swap on, flip X off, flip Y off: +X down, +Y right](images/TileSet-Coordinate-Axes/tileset-coordinates-half-100.png)<br>**Swap:** +X down, +Y right |
+| ![Half-offset square, swap off, flip X on, flip Y off: +X left, +Y down](images/TileSet-Coordinate-Axes/tileset-coordinates-half-010.png)<br>**Flip X:** +X left, +Y down | ![Half-offset square, swap on, flip X on, flip Y off: +X up, +Y right](images/TileSet-Coordinate-Axes/tileset-coordinates-half-110.png)<br>**Swap, flip X:** +X up, +Y right |
+| ![Half-offset square, swap off, flip X off, flip Y on: +X right, +Y up](images/TileSet-Coordinate-Axes/tileset-coordinates-half-001.png)<br>**Flip Y:** +X right, +Y up | ![Half-offset square, swap on, flip X off, flip Y on: +X down, +Y left](images/TileSet-Coordinate-Axes/tileset-coordinates-half-101.png)<br>**Swap, flip Y:** +X down, +Y left |
+| ![Half-offset square, swap off, flip X on, flip Y on: +X left, +Y up](images/TileSet-Coordinate-Axes/tileset-coordinates-half-011.png)<br>**Flip X and Y:** +X left, +Y up | ![Half-offset square, swap on, flip X on, flip Y on: +X up, +Y left](images/TileSet-Coordinate-Axes/tileset-coordinates-half-111.png)<br>**Swap, flip X and Y:** +X up, +Y left |
+
+### Hexagonal
+
+A **Hexagon** TileSet with the defaults **Stacked** and **Horizontal Offset**: pointy-top hexagons, every other row shifted by half a cell. As with the half-offset square, the vertical axis zigzags and its arrow spans two rows.
+
+| Swap off | Swap on |
+|:---:|:---:|
+| ![Hexagon, swap off, flip X off, flip Y off: +X right, +Y down](images/TileSet-Coordinate-Axes/tileset-coordinates-hex-000.png)<br>**Default:** +X right, +Y down | ![Hexagon, swap on, flip X off, flip Y off: +X down, +Y right](images/TileSet-Coordinate-Axes/tileset-coordinates-hex-100.png)<br>**Swap:** +X down, +Y right |
+| ![Hexagon, swap off, flip X on, flip Y off: +X left, +Y down](images/TileSet-Coordinate-Axes/tileset-coordinates-hex-010.png)<br>**Flip X:** +X left, +Y down | ![Hexagon, swap on, flip X on, flip Y off: +X up, +Y right](images/TileSet-Coordinate-Axes/tileset-coordinates-hex-110.png)<br>**Swap, flip X:** +X up, +Y right |
+| ![Hexagon, swap off, flip X off, flip Y on: +X right, +Y up](images/TileSet-Coordinate-Axes/tileset-coordinates-hex-001.png)<br>**Flip Y:** +X right, +Y up | ![Hexagon, swap on, flip X off, flip Y on: +X down, +Y left](images/TileSet-Coordinate-Axes/tileset-coordinates-hex-101.png)<br>**Swap, flip Y:** +X down, +Y left |
+| ![Hexagon, swap off, flip X on, flip Y on: +X left, +Y up](images/TileSet-Coordinate-Axes/tileset-coordinates-hex-011.png)<br>**Flip X and Y:** +X left, +Y up | ![Hexagon, swap on, flip X on, flip Y on: +X up, +Y left](images/TileSet-Coordinate-Axes/tileset-coordinates-hex-111.png)<br>**Swap, flip X and Y:** +X up, +Y left |
 
 ## Setting the axes in code
 
