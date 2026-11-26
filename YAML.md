@@ -24,9 +24,9 @@ Select the file once instead, and the Inspector shows the parsed `data`. Values 
 
 ![Inspector of enemies.yaml: Data with an enemies Array of two Dictionaries and boss set to null](images/YAML/insp-yaml.png)
 
-Parse errors are checked while you type. YAML does not allow tabs in indentation, and the script editor indents with tabs by default: with **Convert Indent on Save** (`text_editor/behavior/files/convert_indent_on_save`, on by default) it even turns the spaces of a YAML file into tabs when it saves. For YAML files, set **Indent Type** (`text_editor/behavior/indent/type`) to **Spaces** in the Editor Settings, or turn the conversion off.
+Parse errors are checked while you type. YAML does not allow tabs in indentation, so the editor always indents `.yaml`/`.yml` files with spaces (size from **Text Editor > Behavior > Indent > Size**), whatever **Indent Type** says; **Convert Indent on Save** keeps them as spaces too.
 
-![A YAML file indented with tabs: line 7 is marked as an error](images/YAML/data-file-yaml.png)
+![A YAML file with a tab on line 7, marked as an error](images/YAML/data-file-yaml.png)
 
 ## The data
 
