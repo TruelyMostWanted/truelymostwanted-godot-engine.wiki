@@ -7,8 +7,7 @@ Upstream Godot holds at most 64 resource format loaders and 64 savers; a plugin 
 
 1\. [How it works](#how-it-works)<br>
 2\. [Register many formats](#register-many-formats)<br>
-3\. [Platforms](#platforms)<br>
-4\. [Limitations](#limitations)
+3\. [Further](#further)
 <!-- /toc -->
 
 ## How it works
@@ -54,12 +53,11 @@ for (const String &extension : { "foo", "bar", "baz" }) {
 
 For a format that only needs a load and a save function, [Simple Resource Formats](Simple-Resource-Formats) is shorter.
 
-## Platforms
+## Further
 
-All platforms. In the single-threaded Web export, the lock around the list is never contended.
-
-## Limitations
-
-- Every loader is still asked in order for paths its extension doesn't explain; with hundreds of loaders that gets slower. The [Loader Index](Loader-Index) makes the common case fast.
+- **Limits:** Every loader is still asked in order for paths its extension doesn't explain; with hundreds of loaders that gets slower. The [Loader Index](Loader-Index) makes the common case fast.
+- **Platforms:** All platforms. In the single-threaded Web export, the lock around the list is never contended.
+- **Related:** the engine registers many formats itself: [image](Image-Files), [audio](Audio-Files), [video](Video-Files), [scene](Scene-Formats) and [font](Font-Files) files, and two loaders per text format ([Text Serialization](Text-Serialization): plain data files and serialized resources). [Simple Resource Formats](Simple-Resource-Formats) adds one with two functions.
+- Class reference: [ResourceLoader](Class-ResourceLoader), [ResourceSaver](Class-ResourceSaver), [ResourceFormatLoader](Class-ResourceFormatLoader).
 
 Issue: #2

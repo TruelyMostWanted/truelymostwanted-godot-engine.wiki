@@ -9,8 +9,7 @@ Teach the engine a new file format with two functions instead of a `ResourceForm
 2\. [Load and save a file format with two functions](#load-and-save-a-file-format-with-two-functions)<br>
 3\. [Limit a format to one resource type](#limit-a-format-to-one-resource-type)<br>
 4\. [Report a broken file](#report-a-broken-file)<br>
-5\. [Platforms](#platforms)<br>
-6\. [Limitations](#limitations)
+5\. [Further](#further)
 <!-- /toc -->
 
 ## How it works
@@ -198,15 +197,11 @@ static Variant load_quiz(const String &p_path) {
 }
 ```
 
-## Platforms
+## Further
 
-All platforms. On the Web (single-threaded export), the functions run on the main thread; `user://` lives in IndexedDB.
-
-## Limitations
-
-- No dependencies, UIDs or import: formats that need them still subclass `ResourceFormatLoader` and `ResourceFormatSaver`.
-- Save flags and the original path of a load are not passed to the functions.
-- One load and one save function per extension.
-- Unregister a function bound to an object before the object is freed; otherwise loading fails with `ERR_UNAVAILABLE`.
+- **Limits:** No dependencies, UIDs or import: formats that need them still subclass `ResourceFormatLoader` and `ResourceFormatSaver`. Save flags and the original path of a load are not passed to the functions. One load and one save function per extension. Unregister a function bound to an object before the object is freed; otherwise loading fails with `ERR_UNAVAILABLE`.
+- **Platforms:** All platforms. On the Web (single-threaded export), the functions run on the main thread; `user://` lives in IndexedDB.
+- **Related:** [Resource Format Limits](Resource-Format-Limits), [Loader Index](Loader-Index), [Load Results](Load-Results). For INI, CSV, XML, TOML, YAML and JSON you need no format of your own: plain files already load as resources ([Text Serialization](Text-Serialization)).
+- Class reference: [ResourceLoader](Class-ResourceLoader), [ResourceSaver](Class-ResourceSaver).
 
 Issue: #35

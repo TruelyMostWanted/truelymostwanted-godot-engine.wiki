@@ -1,30 +1,234 @@
 # CSV
 
-CSV is the format for tables: item lists, level data and balance values that a designer edits in a spreadsheet. The class `CSV` reads and writes rows as plain data, and saves a table resource (one typed array of records) as a `.csv` file with one row per record.
+CSV is the format for tables: unit lists, item stats, level data and balance values that a designer edits in a spreadsheet. A `.csv` file imported with **Keep File** loads as a `CSV` resource, opens in the script editor and in the **CSV Table** dock, and can be checked cell by cell with a [data schema](Data-Schemas). For the other text formats, see [Text Serialization](Text-Serialization).
 
 <!-- toc -->
 **Contents**
 
-1\. [How it works](#how-it-works)<br>
-2\. [Save a table resource as CSV](#save-a-table-resource-as-csv)<br>
-3\. [Read rows from a spreadsheet](#read-rows-from-a-spreadsheet)<br>
-4\. [Write rows](#write-rows)<br>
-5\. [Use a semicolon as delimiter](#use-a-semicolon-as-delimiter)<br>
-6\. [Data CSVs in the project](#data-csvs-in-the-project)<br>
-7\. [Reference](#reference)<br>
-8\. [Platforms](#platforms)<br>
-9\. [Limitations](#limitations)
+1\. [Data CSV or translation CSV](#data-csv-or-translation-csv)<br>
+2\. [In the editor](#in-the-editor)<br>
+3\. [The data](#the-data)<br>
+4\. [The file](#the-file)<br>
+5\. [Using the API](#using-the-api)<br>
+6\. [A unit roster with checked data](#a-unit-roster-with-checked-data)<br>
+7\. [Translation CSVs in the dock](#translation-csvs-in-the-dock)<br>
+8\. [Save your own resource as CSV](#save-your-own-resource-as-csv)<br>
+9\. [Further](#further)
 <!-- /toc -->
 
-## How it works
+## Data CSV or translation CSV
 
-A resource fits CSV when it has exactly one typed array of flat records, for example `@export var entries: Array[Item]`. Every record becomes a row, every stored property a column. A CSV file has no room for a type marker, so you always load it with the class name as type hint. As plain data, the first row names the columns and every other row is a `Dictionary` of `String`s. In C#, the class is called `Csv`.
+The editor imports every `.csv` in `res://` as a translation by default (**CSV Translation** in the Import dock). For a data table, select the file in the FileSystem dock, choose **Keep File (exported as is)** as import mode in the Import dock and click **Reimport**. The file then ships unchanged in the PCK and loads as `CSV`.
 
-Full API: [CSV](Class-CSV), [SerializerOptions](Class-SerializerOptions), [ResourceTextSerializer](Class-ResourceTextSerializer). All formats: [Text Serialization](Text-Serialization).
+If you forget, a table whose header has no locale column (`name,class,hp,ranged`) is not imported as a translation: you get one warning that names the file and its columns, instead of a bogus translation per column. In a real translation table, an invalid header cell is one error per file and an unknown language code one warning per file; prefix a column with `_` (`_notes`) to have it ignored.
 
-## Save a table resource as CSV
+## In the editor
 
-`can_serialize()` tells you whether a resource fits.
+Double-click `units.csv`: it opens in the script editor, and the **CSV Table** dock shows the same file at the bottom. In the text, columns cycle through six colors and delimiters have the symbol color. `units_schema.tres` is listed for this file, so the editor also checks the cells: the `ghost` row has an unknown class, too much `hp` and `maybe` for a `bool`, and the status line shows the first of the three issues.
+
+![units.csv in the script editor: four units, the ghost row marked, status line "3 issues. Line 5: class: unknown is not one of: warrior,ranger,caster."](images/CSV/text-csv-units.png)
+
+The **CSV Table** dock shows the same data as a table. With the schema, `class` is an option list, `ranged` a check box, and cells the schema rejects are red with the message as tooltip.
+
+![CSV Table dock of units.csv: columns name, class, hp, ranged; the ghost row has red cells for class and hp](images/CSV/csv-table-dock.png)
+
+Both editors stay in sync, and every table edit is one undo step:
+
+| In the dock | Does |
+|---|---|
+| Double-click a cell | Edits it; Enter or a click elsewhere commits. |
+| **Add Row**, **Insert Row**, **Remove Rows** | Change the rows (insert goes before the selected row). |
+| **Ctrl+C**, **Ctrl+V** | Copy and paste tab-separated blocks, the format of spreadsheets; a paste past the last row appends rows. |
+| **Schema** | Picks another schema for this session (not saved). |
+| **Previous**, **Next** | Pages of 500 rows, so files with 100 000 rows stay fast. |
+| **Save** | Saves the file. |
+
+Text that does not parse makes the table read-only until it parses again. Select the file once instead of double-clicking, and the Inspector shows its `header` and `data`. An imported file is read-only there; edit it in the text editor or the dock.
+
+![Inspector of units.csv: read-only, Header with name, class, hp, ranged and Data as an Array of rows of strings](images/CSV/insp-csv.png)
+
+## The data
+
+`CSV` is a [TextDataFormat](Class-TextDataFormat) resource. `data` is an `Array` of rows, each a `PackedStringArray`; the first line is the `header` and not part of `data`. Cells are always `String`s, there is no type guessing (`007` stays `"007"`). Columns are `int` indices; `find_column(name)` resolves a header name. In C#, the class is called `Csv`.
+
+To read typed values, give a [DataSchema](Data-Schemas): `get_typed_row()` returns a `Dictionary` with an `int` for `hp` and a `bool` for `ranged`, `get_typed_column()` a packed array, `append_typed_row()` writes typed values back.
+
+## The file
+
+The `units.csv` of this page:
+
+```csv
+name,class,hp,ranged
+knight,warrior,100,false
+archer,ranger,60,true
+mage,caster,45,true
+ghost,unknown,500,maybe
+```
+
+Cells that contain the delimiter, a double quote, a line break or leading or trailing spaces are written in double quotes, and a quote inside is doubled (`""`). The delimiter is [SerializerOptions](Class-SerializerOptions) `csv_delimiter` (one character: `,`, `;` or a tab), set per file with `options` or for the project in `filesystem/resources/text_formats/csv_delimiter`. Spreadsheets in many locales save with `;`.
+
+## Using the API
+
+**GDScript**
+```gdscript
+var units := load("res://data/units.csv") as CSV
+var hp := units.find_column("hp")
+for row in units.get_row_count():
+	print(units.get_cell(row, 0), ": ", units.get_cell(row, hp).to_int(), " hp")
+print(units.get_row_as_dictionary(1)) # Prints { "name": "archer", "class": "ranger", "hp": "60", "ranged": "true" }
+
+var schema := load("res://data/units_schema.tres") as DataSchema
+var archer := units.get_typed_row(1, schema)
+print(archer["hp"] + 10) # Prints 70: hp is an int now
+```
+
+**C#**
+```csharp
+var units = GD.Load<Csv>("res://data/units.csv");
+int hp = units.FindColumn("hp");
+for (int row = 0; row < units.GetRowCount(); row++)
+    GD.Print(units.GetCell(row, 0), ": ", units.GetCell(row, hp).ToInt(), " hp");
+
+var schema = GD.Load<DataSchema>("res://data/units_schema.tres");
+Godot.Collections.Dictionary archer = units.GetTypedRow(1, schema);
+GD.Print((int)archer["hp"] + 10); // Prints 70
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/csv.hpp>
+#include <godot_cpp/classes/data_schema.hpp>
+
+Ref<CSV> units = ResourceLoader::get_singleton()->load("res://data/units.csv");
+int hp = units->find_column("hp");
+for (int row = 0; row < units->get_row_count(); row++) {
+	UtilityFunctions::print(units->get_cell(row, 0), ": ", units->get_cell(row, hp).to_int(), " hp");
+}
+
+Ref<DataSchema> schema = ResourceLoader::get_singleton()->load("res://data/units_schema.tres");
+Dictionary archer = units->get_typed_row(1, schema);
+UtilityFunctions::print(int(archer["hp"]) + 10); // Prints 70
+```
+
+To change a table, use `set_cell()`, `set_row()`, `append_row()`, `insert_row()` and `remove_row()` on an instance you loaded from `user://` with `load(path)`, then `save(path)`. `get_cells()` and `set_cells()` read and write blocks of cells; with a tab delimiter and no header, `CSV.stringify()` and `CSV.parse_string()` turn a block into spreadsheet text and back, as the dock's copy and paste does.
+
+For text you already have, `CSV.parse_string(text)` returns an `Array` of `Dictionary` keyed by column name (an `Array` of `PackedStringArray` with `csv_headers = false`), and `CSV.stringify(rows)` writes rows back. `parse()` on an instance returns an error code; for `a,b\n1,"open` the message is `Line 2: the quoted cell is not closed.`
+
+## A unit roster with checked data
+
+The game builds its unit list from the table at start and refuses rows that fail the schema, so a typo in the spreadsheet never reaches a battle.
+
+**GDScript**
+```gdscript
+extends Node
+
+var units: Array[Dictionary] = []
+
+func _ready() -> void:
+	var table := load("res://data/units.csv") as CSV
+	var schema := load("res://data/units_schema.tres") as DataSchema
+	var check := table.validate(schema)
+	var bad_rows := check.get_invalid_rows()
+	for i in check.get_issue_count():
+		push_warning("units.csv row %d: %s" % [check.get_issue_row(i) + 1, check.get_issue_message(i)])
+	for row in table.get_row_count():
+		if not bad_rows.has(row):
+			units.append(table.get_typed_row(row, schema))
+	print(units.size(), " units") # Prints 3 units: the ghost row is left out
+```
+
+**C#**
+```csharp
+using Godot;
+using System.Collections.Generic;
+using System.Linq;
+
+public partial class Roster : Node
+{
+    public List<Godot.Collections.Dictionary> Units { get; } = new();
+
+    public override void _Ready()
+    {
+        var table = GD.Load<Csv>("res://data/units.csv");
+        var schema = GD.Load<DataSchema>("res://data/units_schema.tres");
+        DataValidation check = table.Validate(schema);
+        var badRows = check.GetInvalidRows();
+        for (int i = 0; i < check.GetIssueCount(); i++)
+            GD.PushWarning($"units.csv row {check.GetIssueRow(i) + 1}: {check.GetIssueMessage(i)}");
+        for (int row = 0; row < table.GetRowCount(); row++)
+        {
+            if (!badRows.Contains(row))
+                Units.Add(table.GetTypedRow(row, schema));
+        }
+        GD.Print(Units.Count, " units"); // Prints 3 units
+    }
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+void Roster::_ready() {
+	Ref<CSV> table = ResourceLoader::get_singleton()->load("res://data/units.csv");
+	Ref<DataSchema> schema = ResourceLoader::get_singleton()->load("res://data/units_schema.tres");
+	Ref<DataValidation> check = table->validate(schema);
+	PackedInt32Array bad_rows = check->get_invalid_rows();
+	for (int i = 0; i < check->get_issue_count(); i++) {
+		UtilityFunctions::push_warning("units.csv row ", check->get_issue_row(i) + 1, ": ", check->get_issue_message(i));
+	}
+	for (int row = 0; row < table->get_row_count(); row++) {
+		if (!bad_rows.has(row)) {
+			units.push_back(table->get_typed_row(row, schema));
+		}
+	}
+}
+```
+
+## Translation CSVs in the dock
+
+A CSV imported as a translation opens in the dock too, in translation mode. It marks the empty locale cells of a message row (missing translations), invalid and unknown locale columns, repeated `?context` or `?plural` columns and a key used twice in the same context. The status line counts the missing translations per locale, for example `de: 1, fr: 2`. Columns starting with `_` are ignored, as in the importer. Such a file has no shared resource, so the table refuses edits while the text editor has unsaved text: save the text first.
+
+The same check runs in code with `validate_translation()`, for example in a build step:
+
+**GDScript**
+```gdscript
+var ui := CSV.new()
+ui.load("res://translations/ui.csv")
+var check := ui.validate_translation()
+for i in check.get_issue_count():
+	if check.get_issue_kind(i) == DataValidation.ISSUE_KIND_EMPTY_REQUIRED:
+		print("Missing ", check.get_issue_field(i), " in row ", check.get_issue_row(i))
+```
+
+**C#**
+```csharp
+var ui = new Csv();
+ui.Load("res://translations/ui.csv");
+DataValidation check = ui.ValidateTranslation();
+for (int i = 0; i < check.GetIssueCount(); i++)
+{
+    if (check.GetIssueKind(i) == DataValidation.IssueKind.EmptyRequired)
+        GD.Print("Missing ", check.GetIssueField(i), " in row ", check.GetIssueRow(i));
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<CSV> ui;
+ui.instantiate();
+ui->load("res://translations/ui.csv");
+Ref<DataValidation> check = ui->validate_translation();
+for (int i = 0; i < check->get_issue_count(); i++) {
+	if (check->get_issue_kind(i) == DataValidation::ISSUE_KIND_EMPTY_REQUIRED) {
+		UtilityFunctions::print("Missing ", check->get_issue_field(i), " in row ", check->get_issue_row(i));
+	}
+}
+```
+
+For a missing translation, `get_issue_field()` is the locale column. A file without any known language code (a data table) gives one `ISSUE_KIND_INVALID_LOCALE` and no row checks.
+
+## Save your own resource as CSV
+
+A resource fits CSV when it has exactly one typed array of flat records, for example `@export var entries: Array[Item]`: every record becomes a row, every stored property a column. A CSV file has no room for a type marker, so load it with the class name as type hint. `ResourceTextSerializer.can_serialize()` tells you whether a resource fits.
 
 **GDScript**
 ```gdscript
@@ -38,9 +242,7 @@ var loaded := ResourceLoader.load("user://items.csv", "ItemTable") as ItemTable
 **C#**
 ```csharp
 if (ResourceTextSerializer.CanSerialize(table, ResourceTextSerializer.Format.Csv))
-{
     ResourceSaver.Save(table, "user://items.csv");
-}
 var loaded = ResourceLoader.Load<ItemTable>("user://items.csv", "ItemTable");
 ```
 
@@ -52,7 +254,7 @@ if (ResourceTextSerializer::get_singleton()->can_serialize(table, ResourceTextSe
 Ref<ItemTable> loaded = ResourceLoader::get_singleton()->load("user://items.csv", "ItemTable");
 ```
 
-`user://items.csv` with a sword and a potion (the `Item` class is shown in [Text Serialization](Text-Serialization#compare-the-output-of-the-formats)):
+`user://items.csv` with a sword and a potion (the `Item` class is in [Text Serialization](Text-Serialization#compare-the-formats)):
 
 ```csv
 name,count,weight,rarity,offset,code
@@ -60,150 +262,13 @@ Sword,1,0.5,Epic,"0.5, -2.0",007
 Potion,3,0.5,Common,"0.0, 0.0",
 ```
 
-Enums are written by name, vectors as one quoted cell. `CSV.serialize(table)` and `CSV.deserialize(text, "ItemTable")` do the same with strings.
+Enums are written by name, vectors as one quoted cell. Without the type hint, the file loads as `CSV`.
 
-## Read rows from a spreadsheet
+## Further
 
-`parse_string()` returns an `Array` of rows. Cells stay `String`s (`007` stays `"007"`); convert them with `int()` or `float()`. Quoted cells may contain the delimiter, `""` and line breaks.
+- **Limits:** cells are text; types come from a schema. A table resource fits only one typed array of flat records. The dock pages instead of scrolling, has no find, no frozen key column and no row moving, and edits cells that are not `bool` or enum as text.
+- **Platforms:** the `CSV` class, `validate()`, `validate_translation()`, `get_cells()` and `set_cells()` work everywhere, including the Web export. The CSV Table dock is editor only. `res://` is read-only in exported games; save to `user://` (IndexedDB on the Web).
+- **Related:** [Data Schemas](Data-Schemas), [SQLite](SQLite) (for tables the game writes a lot), [Text Serialization](Text-Serialization).
+- Class reference: [CSV](Class-CSV), [TextDataFormat](Class-TextDataFormat), [SerializerOptions](Class-SerializerOptions), [DataSchema](Class-DataSchema), [DataValidation](Class-DataValidation).
 
-**GDScript**
-```gdscript
-var rows := CSV.parse_string("name,level\nAnn,3\nBob,7\n")
-for row in rows:
-	print(row["name"], " ", int(row["level"]))
-```
-
-**C#**
-```csharp
-var rows = Csv.ParseString("name,level\nAnn,3\nBob,7\n");
-foreach (var row in rows)
-{
-    var cells = row.AsGodotDictionary();
-    GD.Print(cells["name"], " ", cells["level"].AsString().ToInt());
-}
-```
-
-**C++ (GDExtension)**
-```cpp
-Array rows = CSV::parse_string("name,level\nAnn,3\nBob,7\n");
-for (int i = 0; i < rows.size(); i++) {
-	Dictionary row = rows[i];
-	UtilityFunctions::print(row["name"], " ", String(row["level"]).to_int());
-}
-```
-
-Use a `CSV` instance to get the error: for `a,b\n1,"open`, `get_error_message()` returns `Line 2: the quoted cell is not closed.` With `csv_headers = false`, every row is a `PackedStringArray` and the first row is data.
-
-## Write rows
-
-`stringify()` takes the rows as dictionaries. The columns are the keys of all rows; a missing key is an empty cell.
-
-**GDScript**
-```gdscript
-print(CSV.stringify([{ "name": "Ann", "note": "a, b" }, { "name": "Bob" }]))
-```
-
-**C#**
-```csharp
-var rows = new Godot.Collections.Array
-{
-    new Godot.Collections.Dictionary { { "name", "Ann" }, { "note", "a, b" } },
-    new Godot.Collections.Dictionary { { "name", "Bob" } },
-};
-GD.Print(Csv.Stringify(rows));
-```
-
-**C++ (GDExtension)**
-```cpp
-Dictionary ann;
-ann["name"] = "Ann";
-ann["note"] = "a, b";
-Dictionary bob;
-bob["name"] = "Bob";
-Array rows;
-rows.push_back(ann);
-rows.push_back(bob);
-UtilityFunctions::print(CSV::stringify(rows));
-```
-
-Output:
-
-```csv
-name,note
-Ann,"a, b"
-Bob,
-```
-
-## Use a semicolon as delimiter
-
-Spreadsheets in many locales save CSV with `;`. Pass the same options for writing and reading.
-
-**GDScript**
-```gdscript
-var options := SerializerOptions.new()
-options.csv_delimiter = ";"
-var text := CSV.serialize(table, options)
-var copy := CSV.deserialize(text, &"ItemTable", options) as ItemTable
-```
-
-**C#**
-```csharp
-var options = new SerializerOptions { CsvDelimiter = ";" };
-string text = Csv.Serialize(table, options);
-var copy = (ItemTable)Csv.Deserialize(text, "ItemTable", options);
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<SerializerOptions> options;
-options.instantiate();
-options->set_csv_delimiter(";");
-String text = CSV::serialize(table, options);
-Ref<ItemTable> copy = CSV::deserialize(text, "ItemTable", options);
-```
-
-Output:
-
-```csv
-name;count;weight;rarity;offset;code
-Sword;1;0.5;Epic;0.5, -2.0;007
-Potion;3;0.5;Common;0.0, 0.0;
-```
-
-## Data CSVs in the project
-
-The editor imports every `.csv` in `res://` as a translation by default ("CSV Translation" in the Import dock). The importer checks the header row: a column is a locale when it starts with a known language code (`en`, `de`, `pt_BR`, ...).
-
-- **No column is a locale** (`name,health,speed`): nothing is imported. One warning names the file and its columns. Before #281 every column became a bogus translation such as `units.health.translation`.
-- **Some columns are not locales** in a translation table: an invalid header cell (for example an empty one) is reported in one error per file, a column with an unknown language code (`comment`) in one warning per file. Unknown codes are still imported, so custom locales keep working. Prefix a column with `_` (`_comment`) to ignore it.
-
-For data files, select the CSV in the FileSystem dock, choose **Keep File (exported as is)** as import mode in the Import dock and click **Reimport**. The file then ships unchanged in the PCK, and `CSV.parse_string(FileAccess.get_file_as_string(path))` reads it at runtime.
-
-In the editor, a CSV file opens in the text editor and in the **CSV Table** bottom dock at the same time (see [`CSV`](Class-CSV)). A [DataSchema](Class-DataSchema) listed in the project setting `filesystem/data/schema_files` types and checks the cells: invalid rows are marked in both editors while you type.
-
-![CSV Table dock with a cell that fails the schema](images/CSV/csv-table-dock.png)
-
-![A CSV file in the text editor with live schema errors](images/CSV/data-file-schema-errors.png)
-
-## Reference
-
-| Call | Does |
-|---|---|
-| `serialize(resource, options)` | Resource to text. |
-| `deserialize(text, type_hint, options)` | Text to resource; `type_hint` names the class if there is no `$type`. |
-| `parse_string(text, options)` | Static: text to `Array` of rows. |
-| `stringify(data, options)` | Static: `Array` of rows to text. |
-| `parse(text, options)` | Instance: returns `OK` or an error; then `get_data()`, `get_error_line()`, `get_error_message()`. |
-
-`options` is a [SerializerOptions](Class-SerializerOptions); `null` uses the project settings under `filesystem/resources/text_formats/`.
-
-## Platforms
-
-All platforms. On the Web, files can be written only to `user://` (IndexedDB); `res://` files come from the PCK.
-
-## Limitations
-
-- Only one typed array of flat records; nested resources and dictionaries inside a record don't fit.
-- No type marker (always load with a type hint) and no comments.
-
-Issues: #5, #73, #281
+Issues: #5, #73, #268, #277, #278, #279, #280, #281

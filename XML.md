@@ -1,56 +1,233 @@
 # XML
 
-XML is the format for documents with nested elements, attributes and mixed text: tool configuration, markup, data exchanged with other systems. The class `XML` reads any XML document into plain data and writes it again, and saves any `Resource` as an `.xml` file. Unlike JSON, XML keeps `int`, `float`, `bool` and `String` apart.
+XML is the format for documents with attributes and for data exchanged with other systems: level files from a level editor, dialogue from a writing tool, feeds. A `.xml` file in your project loads as an `XML` resource, and `XMLElement` reads and changes its element tree. For writing very large files piece by piece, use [XMLWriter](Class-XMLWriter). For the other text formats, see [Text Serialization](Text-Serialization).
 
 <!-- toc -->
 **Contents**
 
-1\. [How it works](#how-it-works)<br>
-2\. [Save a resource as XML](#save-a-resource-as-xml)<br>
-3\. [Read an XML document](#read-an-xml-document)<br>
-4\. [Write an XML element](#write-an-xml-element)<br>
-5\. [Write XML on one line](#write-xml-on-one-line)<br>
-6\. [Reference](#reference)<br>
-7\. [Platforms](#platforms)<br>
-8\. [Limitations](#limitations)
+1\. [In the editor](#in-the-editor)<br>
+2\. [The data](#the-data)<br>
+3\. [The file](#the-file)<br>
+4\. [Using the API](#using-the-api)<br>
+5\. [Spawn the enemies of a level](#spawn-the-enemies-of-a-level)<br>
+6\. [Save your own resource as XML](#save-your-own-resource-as-xml)<br>
+7\. [Further](#further)
 <!-- /toc -->
 
-## How it works
+## In the editor
 
-A document becomes a tree of `Dictionary`s. Every element has `"name"` (the tag), `"attributes"` (a `Dictionary` of `String`s), `"children"` (elements and text in document order, so `<p>Hello <b>big</b> world</p>` keeps its order) and `"text"` (its direct text). A resource is written as `<resource type="Item">` with one child element per stored property. Values that would read as another type get a `kind` attribute (`<code kind="string">007</code>`). For writing large documents piece by piece, use [`XMLWriter`](Class-XMLWriter). In C#, the class is called `Xml`.
+Double-click `level.xml` in the FileSystem dock: it opens in the script editor with XML highlighting for tags, attributes, values, comments, CDATA and the `<?xml ...?>` declaration.
 
-Full API: [XML](Class-XML), [XMLWriter](Class-XMLWriter), [SerializerOptions](Class-SerializerOptions), [ResourceTextSerializer](Class-ResourceTextSerializer). All formats: [Text Serialization](Text-Serialization).
+![level.xml in the script editor: declaration, comment, a level element with two spawn elements and a music element](images/XML/text-xml.png)
 
-## Save a resource as XML
+The file is checked while you type. Here the `/` of the second `<spawn>` is missing: the line where the parser notices it is marked, and the status line says which tag is not closed.
+
+![level_bad.xml with line 7 marked and the status line "Line 7: </level> does not close <spawn> (line 5)."](images/XML/text-xml-error.png)
+
+Select the file once instead, and the Inspector shows the parsed `data`: the root element as a `Dictionary` with `name`, `attributes`, `children` and `text`.
+
+![Inspector of level.xml: Data with name level, attributes name Forest and time 120, and three children](images/XML/insp-xml.png)
+
+## The data
+
+`XML` is a [TextDataFormat](Class-TextDataFormat) resource. `data` is the `Dictionary` of the root element; every element has these keys:
+
+| Key | Value |
+|---|---|
+| `name` | The tag name. |
+| `attributes` | A `Dictionary` of attribute name to value; values are always `String`s. |
+| `children` | Child elements (`Dictionary`) and text (`String`) in document order, so `<p>Hello <b>big</b> world</p>` keeps its order. |
+| `text` | The direct text of the element, joined. |
+
+You rarely touch these dictionaries. `get_root()` returns an [XMLElement](Class-XMLElement), a light view of an element: reads show the tree, writes (`name`, `text`, `set_attribute()`, `add_child()`, `remove_child()`) change it. `find_first(path)` and `find_all(path)` take element names separated by `/`, relative to the root (`"spawn"`, `"items/item"`). In C#, the classes are `Xml` and `XmlElement`.
+
+## The file
+
+The `level.xml` of this page:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Level 1 of the forest world -->
+<level name="Forest" time="120">
+	<spawn enemy="goblin" x="4" y="2"/>
+	<spawn enemy="orc" x="9" y="5"/>
+	<music>forest.ogg</music>
+</level>
+```
+
+Indentation between elements is not text. Comments, the declaration and processing instructions are not part of `data`; they survive a save only while the file is unchanged.
+
+## Using the API
 
 **GDScript**
 ```gdscript
-ResourceSaver.save(sword, "user://sword.xml")
-var loaded := load("user://sword.xml") as Item
+var level := load("res://data/level.xml") as XML
+var root := level.get_root()
+print(root.get_attribute("name")) # Prints Forest
+print(level.find_first("music").text) # Prints forest.ogg
+for spawn in level.find_all("spawn"):
+	print(spawn.get_attribute("enemy"), " at ", spawn.get_attribute("x"), ",", spawn.get_attribute("y"))
+```
 
+**C#**
+```csharp
+var level = GD.Load<Xml>("res://data/level.xml");
+Godot.XmlElement root = level.GetRoot();
+GD.Print(root.GetAttribute("name")); // Prints Forest
+GD.Print(level.FindFirst("music").Text); // Prints forest.ogg
+foreach (Godot.XmlElement spawn in level.FindAll("spawn"))
+    GD.Print(spawn.GetAttribute("enemy"), " at ", spawn.GetAttribute("x"), ",", spawn.GetAttribute("y"));
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/xml.hpp>
+#include <godot_cpp/classes/xml_element.hpp>
+
+Ref<XML> level = ResourceLoader::get_singleton()->load("res://data/level.xml");
+Ref<XMLElement> root = level->get_root();
+UtilityFunctions::print(root->get_attribute("name")); // Prints Forest
+UtilityFunctions::print(level->find_first("music")->get_text()); // Prints forest.ogg
+TypedArray<XMLElement> spawns = level->find_all("spawn");
+for (int i = 0; i < spawns.size(); i++) {
+	Ref<XMLElement> spawn = spawns[i];
+	UtilityFunctions::print(spawn->get_attribute("enemy"), " at ", spawn->get_attribute("x"), ",", spawn->get_attribute("y"));
+}
+```
+
+`XMLElement` clashes with `System.Xml.XmlElement` in C# when both namespaces are imported: write `Godot.XmlElement`, or add `using GodotXmlElement = Godot.XmlElement;`.
+
+Build a document in code with `create_root()`, then save it. Writes drop the kept text, so comments are lost on the next save.
+
+**GDScript**
+```gdscript
+var save := XML.new()
+var root := save.create_root("level")
+root.set_attribute("name", "Custom")
+var spawn := XMLElement.new()
+spawn.name = "spawn"
+spawn.set_attribute("enemy", "slime")
+root.add_child(spawn)
+save.save("user://custom_level.xml")
+```
+
+**C#**
+```csharp
+var save = new Xml();
+Godot.XmlElement root = save.CreateRoot("level");
+root.SetAttribute("name", "Custom");
+var spawn = new Godot.XmlElement { Name = "spawn" };
+spawn.SetAttribute("enemy", "slime");
+root.AddChild(spawn);
+save.Save("user://custom_level.xml");
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<XML> save;
+save.instantiate();
+Ref<XMLElement> root = save->create_root("level");
+root->set_attribute("name", "Custom");
+Ref<XMLElement> spawn;
+spawn.instantiate();
+spawn->set_name("spawn");
+spawn->set_attribute("enemy", "slime");
+root->add_child(spawn);
+save->save("user://custom_level.xml");
+```
+
+`user://custom_level.xml`:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<level name="Custom">
+  <spawn enemy="slime"/>
+</level>
+```
+
+`xml_declaration = false` in [SerializerOptions](Class-SerializerOptions) leaves out the first line. `XML.parse_string(text)` and `XML.stringify(data)` convert text and element dictionaries without an instance.
+
+## Spawn the enemies of a level
+
+Attributes are `String`s; convert them where you use them.
+
+**GDScript**
+```gdscript
+extends Node2D
+
+@export var level: XML # Drag level.xml from the FileSystem dock.
+@export var enemy_scenes: Dictionary[String, PackedScene] # "goblin" -> goblin.tscn
+
+func _ready() -> void:
+	for spawn in level.find_all("spawn"):
+		var enemy := enemy_scenes[spawn.get_attribute("enemy")].instantiate() as Node2D
+		enemy.position = Vector2(spawn.get_attribute("x").to_int(), spawn.get_attribute("y").to_int()) * 16
+		add_child(enemy)
+```
+
+**C#**
+```csharp
+using Godot;
+
+public partial class Level : Node2D
+{
+    [Export] public Xml LevelFile { get; set; }
+    [Export] public Godot.Collections.Dictionary<string, PackedScene> EnemyScenes { get; set; }
+
+    public override void _Ready()
+    {
+        foreach (Godot.XmlElement spawn in LevelFile.FindAll("spawn"))
+        {
+            var enemy = EnemyScenes[spawn.GetAttribute("enemy")].Instantiate<Node2D>();
+            enemy.Position = new Vector2(spawn.GetAttribute("x").ToInt(), spawn.GetAttribute("y").ToInt()) * 16;
+            AddChild(enemy);
+        }
+    }
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+void Level::_ready() {
+	TypedArray<XMLElement> spawns = level->find_all("spawn");
+	for (int i = 0; i < spawns.size(); i++) {
+		Ref<XMLElement> spawn = spawns[i];
+		Ref<PackedScene> scene = enemy_scenes[spawn->get_attribute("enemy")];
+		Node2D *enemy = Object::cast_to<Node2D>(scene->instantiate());
+		enemy->set_position(Vector2(spawn->get_attribute("x").to_int(), spawn->get_attribute("y").to_int()) * 16);
+		add_child(enemy);
+	}
+}
+```
+
+To catch a typo such as `x="four"` before the level runs, check the file with a [data schema](Data-Schemas#validate-xml).
+
+## Save your own resource as XML
+
+Any `Resource` can be saved as XML: `<resource type="Item">` with one child element per stored property. Values that would read back as another type get a `kind` attribute (`<code kind="string">007</code>`). Such a file loads back as your class, not as `XML`.
+
+**GDScript**
+```gdscript
+ResourceSaver.save(sword, "user://sword.xml") # sword is an Item (class_name Item extends Resource)
+var loaded := load("user://sword.xml") as Item
 var text := XML.serialize(sword)
-var copy := XML.deserialize(text) as Item
 ```
 
 **C#**
 ```csharp
 ResourceSaver.Save(sword, "user://sword.xml");
 var loaded = GD.Load<Item>("user://sword.xml");
-
 string text = Xml.Serialize(sword);
-var copy = (Item)Xml.Deserialize(text);
 ```
 
 **C++ (GDExtension)**
 ```cpp
 ResourceSaver::get_singleton()->save(sword, "user://sword.xml");
 Ref<Item> loaded = ResourceLoader::get_singleton()->load("user://sword.xml");
-
 String text = XML::serialize(sword);
-Ref<Item> copy = XML::deserialize(text);
 ```
 
-`user://sword.xml` (the `Item` class is shown in [Text Serialization](Text-Serialization#compare-the-output-of-the-formats)):
+`user://sword.xml` (the `Item` class is in [Text Serialization](Text-Serialization#compare-the-formats)):
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -64,185 +241,13 @@ Ref<Item> copy = XML::deserialize(text);
 </resource>
 ```
 
-A larger resource with a nested `Item`, an `Array[Item]` and dictionaries:
+A nested resource is a child element with its properties, and gets a `type` attribute only when its class differs from the declared type. Arrays are `<items kind="array">` with one `<item>` per element; a dictionary key that is not a valid tag becomes `<entry key="...">`.
 
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<resource type="Inventory" format_version="1">
-  <owner_name>Ada</owner_name>
-  <gold>250</gold>
-  <tint>#ff0000ff</tint>
-  <main_hand>
-    <name>Sword</name>
-    <count>1</count>
-    <weight>0.5</weight>
-    <rarity>Epic</rarity>
-    <offset kind="array">0.5, -2.0</offset>
-    <code kind="string">007</code>
-  </main_hand>
-  <items kind="array">
-    <item>
-      <name>Potion</name>
-      <count>3</count>
-      <weight>0.5</weight>
-      <rarity>Common</rarity>
-      <offset kind="array">0.0, 0.0</offset>
-      <code/>
-    </item>
-  </items>
-  <scores>
-    <ann>10</ann>
-    <entry key="my key">20</entry>
-  </scores>
-  <notes>
-    <lives>3</lives>
-    <ratio>1.0</ratio>
-  </notes>
-  <anything kind="array">
-    <item>1</item>
-    <item kind="string">3</item>
-    <item kind="null"/>
-  </anything>
-</resource>
-```
+## Further
 
-A nested resource gets a `type` attribute only when its class differs from the declared type. A dictionary key that is not a valid tag becomes `<entry key="...">`.
+- **Limits:** the whole document is kept in memory as dictionaries; for huge files use [XMLParser](https://docs.godotengine.org/en/stable/classes/class_xmlparser.html) to read and [XMLWriter](Class-XMLWriter) to write. Comments, the declaration and processing instructions are not part of `data`.
+- **Platforms:** all, including the Web export: pure parsing code, no threads. `res://` is read-only in exported games; save to `user://` (IndexedDB on the Web).
+- **Related:** [Data Schemas](Data-Schemas), [Text Serialization](Text-Serialization).
+- Class reference: [XML](Class-XML), [XMLElement](Class-XMLElement), [XMLWriter](Class-XMLWriter), [TextDataFormat](Class-TextDataFormat), [SerializerOptions](Class-SerializerOptions).
 
-## Read an XML document
-
-`parse()` returns `OK` or an error with its line. Indentation between elements is dropped, CDATA becomes text, and comments are skipped.
-
-**GDScript**
-```gdscript
-var xml := XML.new()
-if xml.parse("<window width=\"1280\">\n  <title>Game</title>\n</window>") == OK:
-	var root := xml.get_data()
-	print(root["attributes"]["width"]) # Prints 1280
-	print(root["children"][0]["text"]) # Prints Game
-else:
-	print(xml.get_error_message())
-```
-
-**C#**
-```csharp
-var xml = new Xml();
-if (xml.Parse("<window width=\"1280\">\n  <title>Game</title>\n</window>") == Error.Ok)
-{
-    var root = xml.GetData();
-    GD.Print(root["attributes"].AsGodotDictionary()["width"]); // Prints 1280
-    GD.Print(root["children"].AsGodotArray()[0].AsGodotDictionary()["text"]); // Prints Game
-}
-else
-{
-    GD.Print(xml.GetErrorMessage());
-}
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<XML> xml;
-xml.instantiate();
-if (xml->parse("<window width=\"1280\">\n  <title>Game</title>\n</window>") == OK) {
-	Dictionary root = xml->get_data();
-	Dictionary attributes = root["attributes"];
-	UtilityFunctions::print(attributes["width"]); // Prints 1280
-} else {
-	UtilityFunctions::print(xml->get_error_message());
-}
-```
-
-For `<a>\n<b></a>`, `get_error_message()` returns `Line 2: </a> does not close <b> (line 2).`
-
-## Write an XML element
-
-`stringify()` writes such a tree; special characters are escaped. `xml_declaration = false` leaves out the `<?xml ...?>` line.
-
-**GDScript**
-```gdscript
-var options := SerializerOptions.new()
-options.xml_declaration = false
-print(XML.stringify({ "name": "note", "attributes": { "to": "Ann" }, "text": "Hi & bye" }, options))
-# Prints <note to="Ann">Hi &amp; bye</note>
-```
-
-**C#**
-```csharp
-var note = new Godot.Collections.Dictionary
-{
-    { "name", "note" },
-    { "attributes", new Godot.Collections.Dictionary { { "to", "Ann" } } },
-    { "text", "Hi & bye" },
-};
-GD.Print(Xml.Stringify(note, new SerializerOptions { XmlDeclaration = false }));
-// Prints <note to="Ann">Hi &amp; bye</note>
-```
-
-**C++ (GDExtension)**
-```cpp
-Dictionary attributes;
-attributes["to"] = "Ann";
-Dictionary note;
-note["name"] = "note";
-note["attributes"] = attributes;
-note["text"] = "Hi & bye";
-Ref<SerializerOptions> options;
-options.instantiate();
-options->set_xml_declaration(false);
-UtilityFunctions::print(XML::stringify(note, options)); // Prints <note to="Ann">Hi &amp; bye</note>
-```
-
-`XML.parse_string(XML.stringify(data))` returns `data` again.
-
-## Write XML on one line
-
-**GDScript**
-```gdscript
-var options := SerializerOptions.new()
-options.indent = ""
-options.xml_declaration = false
-print(XML.serialize(sword, options))
-```
-
-**C#**
-```csharp
-GD.Print(Xml.Serialize(sword, new SerializerOptions { Indent = "", XmlDeclaration = false }));
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<SerializerOptions> options;
-options.instantiate();
-options->set_indent("");
-options->set_xml_declaration(false);
-UtilityFunctions::print(XML::serialize(sword, options));
-```
-
-Output:
-
-```xml
-<resource type="Item" format_version="1"><name>Sword</name><count>1</count><weight>0.5</weight><rarity>Epic</rarity><offset kind="array">0.5, -2.0</offset><code kind="string">007</code></resource>
-```
-
-## Reference
-
-| Call | Does |
-|---|---|
-| `serialize(resource, options)` | Resource to text. |
-| `deserialize(text, type_hint, options)` | Text to resource; `type_hint` names the class if there is no `$type`. |
-| `parse_string(text)` | Static: text to element `Dictionary`. |
-| `stringify(data, options)` | Static: element `Dictionary` to text. |
-| `parse(text)` | Instance: returns `OK` or an error; then `get_data()`, `get_error_line()`, `get_error_message()`. |
-
-`options` is a [SerializerOptions](Class-SerializerOptions); `null` uses the project settings under `filesystem/resources/text_formats/`.
-
-## Platforms
-
-All platforms. On the Web, files can be written only to `user://` (IndexedDB); `res://` files come from the PCK.
-
-## Limitations
-
-- Namespaces, DTDs and schemas are ignored; prefixed names such as `svg:rect` are kept as they are.
-- Comments are lost when a file is written again.
-- The whole document is held in memory as a tree.
-
-Issues: #68, #73
+Issues: #5, #73, #268, #278

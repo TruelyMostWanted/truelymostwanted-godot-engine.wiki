@@ -14,6 +14,7 @@
 - [XML](XML)
 - [TOML](TOML)
 - [YAML](YAML)
+- [Data Schemas](Data-Schemas)
 
 **Resource loading and saving**
 - [Resource Format Limits](Resource-Format-Limits)

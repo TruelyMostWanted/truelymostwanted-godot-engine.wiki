@@ -37,15 +37,18 @@ Start with a **guide** for a topic, and look up exact signatures in the **class 
 
 ## Text serialization
 
+Plain `.ini`, `.csv`, `.xml`, `.toml`, `.yaml` and `.json` files load as resources, open in the script editor with highlighting and live errors, and show their data in the Inspector; your own resources save in any of these formats.
+
 | Feature | Guide | Classes | Status |
 |---|---|---|---|
-| Overview and comparison of all six formats; one `serialize()` call for every format | [Text Serialization](Text-Serialization) | [`ResourceTextSerializer`](Class-ResourceTextSerializer), [`SerializerOptions`](Class-SerializerOptions), [`XML`](Class-XML), [`INI`](Class-INI), [`CSV`](Class-CSV), [`JSON`](Class-JSON), [`XMLWriter`](Class-XMLWriter) | done |
-| JSON files and plain data | [JSON](JSON) | [`JSON`](Class-JSON) | done |
-| INI files and plain data | [INI](INI) | [`INI`](Class-INI) | done |
-| CSV tables | [CSV](CSV) | [`CSV`](Class-CSV) | done |
-| XML documents and plain data | [XML](XML) | [`XML`](Class-XML), [`XMLWriter`](Class-XMLWriter) | done |
-| TOML files and documents | [TOML](TOML) | [`TOML`](Class-TOML) | done |
-| YAML files and documents | [YAML](YAML) | [`YAML`](Class-YAML) | done |
+| Overview: data files as resources, comparison of the formats, one `serialize()` call for every format, options | [Text Serialization](Text-Serialization) | [`TextDataFormat`](Class-TextDataFormat), [`ResourceTextSerializer`](Class-ResourceTextSerializer), [`SerializerOptions`](Class-SerializerOptions) | done |
+| JSON files and plain data; live errors in the editor | [JSON](JSON) | [`JSON`](Class-JSON) | done |
+| INI files with the `ConfigFile` API; plain or Godot value style | [INI](INI) | [`INI`](Class-INI) | done |
+| CSV tables: CSV Table dock, typed rows, data and translation CSVs | [CSV](CSV) | [`CSV`](Class-CSV) | done |
+| XML documents and element trees | [XML](XML) | [`XML`](Class-XML), [`XMLElement`](Class-XMLElement), [`XMLWriter`](Class-XMLWriter) | done |
+| TOML files and tables | [TOML](TOML) | [`TOML`](Class-TOML) | done |
+| YAML files, paths and several documents | [YAML](YAML) | [`YAML`](Class-YAML) | done |
+| Schemas for data files: fields, ranges, enums, patterns; live schema errors in the editor and the CSV Table dock | [Data Schemas](Data-Schemas) | [`DataSchema`](Class-DataSchema), [`DataField`](Class-DataField), [`DataValidation`](Class-DataValidation), [`DataValidationOptions`](Class-DataValidationOptions) | done |
 
 ## Resource loading and saving
 
@@ -186,6 +189,8 @@ File formats that `ResourceLoader.load()` and `ResourceSaver.save()` handle at r
 | Feature | Guide | Status |
 |---|---|---|
 | Custom folder colors in the FileSystem dock | [Folder Colors](Folder-Colors) | done |
+| Data files in the script editor: highlighting for CSV, XML, TOML and YAML, live parse and schema errors | [Data Schemas](Data-Schemas#live-errors-and-the-csv-table-dock), [Text Serialization](Text-Serialization#in-the-editor) | done |
+| CSV Table dock: edit a CSV as a table, typed by a schema, with translation checks | [CSV](CSV#in-the-editor) | done |
 
 ## For contributors
 
