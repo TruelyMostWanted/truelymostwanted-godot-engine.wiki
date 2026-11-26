@@ -7,19 +7,20 @@ Load all item definitions of a folder, all icons of a mod or all save slots with
 
 1\. [How it works](#how-it-works)<br>
 2\. [Load all textures of two folders](#load-all-textures-of-two-folders)<br>
-3\. [Show a loading bar for a manifest](#show-a-loading-bar-for-a-manifest)<br>
-4\. [List save slots and create the folder on the first start](#list-save-slots-and-create-the-folder-on-the-first-start)<br>
-5\. [React when a player drops a file into the mods folder](#react-when-a-player-drops-a-file-into-the-mods-folder)<br>
-6\. [Load manifests at startup](#load-manifests-at-startup)<br>
-7\. [Further](#further)<br>
-&emsp;7.1\. [Reference](#reference)<br>
-&emsp;7.2\. [Platforms](#platforms)<br>
-&emsp;7.3\. [Limitations](#limitations)
+3\. [Order](#order)<br>
+4\. [Show a loading bar for a manifest](#show-a-loading-bar-for-a-manifest)<br>
+5\. [List save slots and create the folder on the first start](#list-save-slots-and-create-the-folder-on-the-first-start)<br>
+6\. [React when a player drops a file into the mods folder](#react-when-a-player-drops-a-file-into-the-mods-folder)<br>
+7\. [Load manifests at startup](#load-manifests-at-startup)<br>
+8\. [Further](#further)<br>
+&emsp;8.1\. [Reference](#reference)<br>
+&emsp;8.2\. [Platforms](#platforms)<br>
+&emsp;8.3\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## How it works
 
-A manifest has `folder_paths` (optionally `recursive`), `file_paths`, `extensions` and a `type_hint`. Folders are listed with `ResourceLoader.list_directory()`, which hides `.import` and `.remap` files and returns the original names, so a manifest of `res://` folders finds the same files after export. The result is sorted per folder, folders in the order given, then the single files, without duplicates. A file is taken when a loader recognizes it, its extension matches and, for a built-in `type_hint`, its type inherits the hint. Paths may use any [path prefix](Path-Prefixes). A manifest is a resource: edit it in the Inspector and save it as `.tres`.
+A manifest has `folder_paths` (optionally `recursive`), `file_paths`, `extensions` and a `type_hint`. Folders are listed with `ResourceLoader.list_directory()`, which hides `.import` and `.remap` files and returns the original names, so a manifest of `res://` folders finds the same files after export. The result has a defined [order](#order): folders first, then single files, without duplicates. A file is taken when a loader recognizes it, its extension matches and, for a built-in `type_hint`, its type inherits the hint. Paths may use any [path prefix](Path-Prefixes). A manifest is a resource: edit it in the Inspector and save it as `.tres`.
 
 Full API: [FilesManifest](Class-FilesManifest), [FilesManifestServer](Class-FilesManifestServer), [FilesManifestValidation](Class-FilesManifestValidation), [ResourceLoader](Class-ResourceLoader).
 
@@ -86,6 +87,67 @@ Extensions may be written as `png`, `.png` or `*.PNG`; they are stored as `.png`
 extensions = PackedStringArray(".tres", ".svg")
 folder_paths = PackedStringArray("res://data/items", "res://data/icons")
 ```
+
+## Order
+
+The order of the paths is the load order, so data that is layered (later files override earlier ones, like translation catalogs or mod overrides) can rely on it:
+
+1. First the folders, in the order of `folder_paths`. The files of one folder (with its subfolders if `recursive`) are sorted by path.
+2. Then the single files, in the order of `file_paths`.
+3. A path that appears again keeps its first position.
+
+`get_manifest_paths()`, `load_manifest()` (its `Dictionary` keeps the order) and `FilesManifestServer.get_file_paths()` all return this order.
+
+A `*` in a folder path matches one folder level: `user://mods/*/translations` takes the `translations` folder of every mod, in the order of the mod folder names. Patterns inside a segment (`mod_*`) and `?` work too. Mods without a `translations` folder are skipped, and an empty `mods` folder is not an error; only a missing `user://mods` is (or it is created with `create_missing_folders`). Wildcards work with every [path prefix](Path-Prefixes).
+
+**GDScript**
+```gdscript
+var translations := FilesManifest.new()
+# Base game first, then every mod in name order: mods override the base game.
+translations.folder_paths = PackedStringArray(["res://translations", "user://mods/*/translations"])
+# A patch file last: it overrides everything.
+translations.file_paths = PackedStringArray(["user://patch/fixes.tres"])
+for path in ResourceLoader.get_manifest_paths(translations):
+	print(path) # in load order
+```
+
+**C#**
+```csharp
+var translations = new FilesManifest
+{
+    // Base game first, then every mod in name order: mods override the base game.
+    FolderPaths = ["res://translations", "user://mods/*/translations"],
+    // A patch file last: it overrides everything.
+    FilePaths = ["user://patch/fixes.tres"],
+};
+foreach (string path in ResourceLoader.GetManifestPaths(translations))
+{
+    GD.Print(path); // in load order
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<FilesManifest> translations;
+translations.instantiate();
+// Base game first, then every mod in name order: mods override the base game.
+translations->set_folder_paths(PackedStringArray({ "res://translations", "user://mods/*/translations" }));
+// A patch file last: it overrides everything.
+translations->set_file_paths(PackedStringArray({ "user://patch/fixes.tres" }));
+for (const String &path : ResourceLoader::get_singleton()->get_manifest_paths(translations)) {
+	UtilityFunctions::print(path); // in load order
+}
+```
+
+In the Inspector, `folder_paths` and `file_paths` have one row per path: a path field, a browse button, ▲/▼ to move the entry within its list, ✕ to remove it, and `+ Folder…`/`+ File…` below the list. Every change can be undone. The collapsible **Preview** at the bottom lists the resolved files in load order (extension and type filter applied) with their count, and the entries that resolve to nothing.
+
+The path rows: a wildcard folder entry, ▲/▼ to reorder and ✕ to remove, with an entry that points to a missing folder and a missing file.
+
+![Folder Paths and File Paths of a FilesManifest with a wildcard folder and the move up, move down and remove buttons](images/File-Manifests/insp-files-manifest-order.png)
+
+The open Preview: the entries that resolve to nothing, then the files in load order.
+
+![Preview of a FilesManifest: two entries resolve to nothing, five files listed in load order](images/File-Manifests/insp-files-manifest-preview.png)
 
 ## Show a loading bar for a manifest
 
@@ -269,7 +331,7 @@ List manifests in the project setting `filesystem/manifests/autoload` (name to p
 
 ### Platforms
 
-All platforms. On Android and iOS, `res://` is read-only, so `create_missing_folders` works only outside it (for example in `user://`). On the Web, files come from the PCK and `user://`, and `load_threaded_request_manifest()` blocks like `load_manifest()`.
+All platforms. Wildcard folders work wherever folders can be listed: the file system on desktop and mobile, `user://` on the Web, and `res://` inside an exported PCK or APK. On Android and iOS, `res://` is read-only, so `create_missing_folders` works only outside it (for example in `user://`). On the Web, files come from the PCK and `user://`, and `load_threaded_request_manifest()` blocks like `load_manifest()`.
 
 ### Limitations
 
@@ -278,4 +340,4 @@ All platforms. On Android and iOS, `res://` is read-only, so `create_missing_fol
 - Watching polls on the main thread (by itself with a `SceneTree`, otherwise call `poll()`); large folders cost one listing per poll. There are no OS file watchers.
 - Measured with 1,000 small `.tres` files: listing 3.3 ms, `load_manifest()` 367 ms, threaded loading about 200 ms.
 
-Issues: #7, #8
+Issues: #7, #8, #354

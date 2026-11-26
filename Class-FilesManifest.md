@@ -29,6 +29,13 @@ A `FilesManifest` describes a set of files as data instead of code: folders (opt
 
 Paths may use any prefix of [PathPrefixServer](Class-PathPrefixServer), for example `res://`, `user://`, `exec://` or `appdata://`. Relative paths are relative to `res://`.
 
+**Load order:** the paths are returned and loaded in a defined order, so that consumers that layer data (later files override earlier ones) can rely on it:
+- First the folders, in the order of `folder_paths`. The files of one folder (with its subfolders if `recursive` is `true`) are sorted by path. A wildcard folder adds its matches in the order of their names.
+- Then the single files, in the order of `file_paths`.
+- A path that appears again keeps its first position.
+
+In the Inspector, both lists can be reordered with the up and down buttons, and the "Preview" section lists the resolved files in this order.
+
 **GDScript**
 ```gdscript
 var manifest := FilesManifest.new()
@@ -107,14 +114,16 @@ The extensions of the files to take from `folder_paths`. They are normalized wit
 - `void set_file_paths(value: PackedStringArray)`
 - `PackedStringArray get_file_paths()`
 
-Single files that belong to the manifest. They are always included, regardless of `extensions` and `type_hint`. Files that do not exist report an error and are skipped.
+Single files that belong to the manifest, in load order after the files of `folder_paths`. They are always included, regardless of `extensions` and `type_hint`. Files that do not exist report an error and are skipped.
 
 ### folder_paths
 `PackedStringArray` **folder_paths** = `PackedStringArray()`
 - `void set_folder_paths(value: PackedStringArray)`
 - `PackedStringArray get_folder_paths()`
 
-The folders to take files from. Folders that do not exist report an error, unless `create_missing_folders` is `true`.
+The folders to take files from, in load order. Folders that do not exist report an error, unless `create_missing_folders` is `true`.
+
+A path segment with `*` or `?` matches one folder level, for example `user://mods/*/translations` takes the `translations` folder of every mod, in the order of the mod folder names. Patterns inside a segment, such as `mod_*`, work too. The part before the first wildcard must exist (or is created with `create_missing_folders`); matches without the rest of the path are skipped, and no match at all is not an error. Wildcards work wherever folders can be listed: on desktop and mobile file systems, in `user://` on the Web, and in `res://` inside an exported PCK.
 
 ### recursive
 `bool` **recursive** = `true`

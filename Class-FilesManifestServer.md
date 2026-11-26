@@ -148,12 +148,12 @@ Adds a folder to the manifest `name`. The path is stored in its canonical form. 
 ### create_missing_folders
 `Error` **create_missing_folders**(name: `String`)
 
-Creates the folders of the manifest `name` that do not exist. Read-only paths (such as `res://` in exported builds) are skipped with an error, and `ERR_FILE_NO_PERMISSION` is returned.
+Creates the folders of the manifest `name` that do not exist. For a wildcard folder ([FilesManifest.folder_paths](Class-FilesManifest#folder_paths)), the part before the first wildcard is created. Read-only paths (such as `res://` in exported builds) are skipped with an error, and `ERR_FILE_NO_PERMISSION` is returned.
 
 ### get_file_paths
 `PackedStringArray` **get_file_paths**(name: `String`)
 
-Returns the file list of the manifest `name`. The list is cached and rebuilt after every change of the manifest; call `refresh()` to read the folders again.
+Returns the file list of the manifest `name`, in the load order described in [FilesManifest](Class-FilesManifest). The list is cached and rebuilt after every change of the manifest; call `refresh()` to read the folders again.
 
 ### get_manifest
 `FilesManifest` **get_manifest**(name: `String`)
@@ -228,7 +228,7 @@ Removes the manifest registered as `name` from the server. The resource itself i
 ### validate
 `FilesManifestValidation` **validate**(name: `String`)
 
-Checks the manifest `name` and returns a [FilesManifestValidation](Class-FilesManifestValidation) with the folders and files that do not exist and the extensions no resource loader recognizes. If no manifest is registered under `name`, an error is printed and the result has `ERR_DOES_NOT_EXIST` as [`FilesManifestValidation.error`](Class-FilesManifestValidation#error).
+Checks the manifest `name` and returns a [FilesManifestValidation](Class-FilesManifestValidation) with the folders and files that do not exist and the extensions no resource loader recognizes. A wildcard folder counts as missing only if the part before its first wildcard does not exist. If no manifest is registered under `name`, an error is printed and the result has `ERR_DOES_NOT_EXIST` as [`FilesManifestValidation.error`](Class-FilesManifestValidation#error).
 
 **GDScript**
 ```gdscript
