@@ -300,7 +300,7 @@ Details for MP3: `TRCK` and `TPOS` can be `n/total`. For `COMM`, the frame witho
 
 ## Runtime and import
 
-**At runtime**, `load_from_buffer()`, `load_from_file()` and `load("C:/x.mp3")` read the tags from the same bytes. There is no second file access. Turn it off with the project setting `audio/info/read_file_tags` (default on).
+**At runtime**, `load_from_buffer()`, `load_from_file()` and `load("/path/to/x.mp3")` read the tags from the same bytes. There is no second file access. Turn it off with the project setting `audio/info/read_file_tags` (default on).
 
 **At import**, the importers for MP3, WAV, Ogg Vorbis and Opus read the tags once and save them in the imported resource. The Import dock has a group `info/`:
 
