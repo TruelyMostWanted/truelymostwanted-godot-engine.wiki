@@ -84,7 +84,7 @@ frame,time_usec,frame_time,process_time,physics_time,physics_steps,process_memor
 
 ## Choose the columns
 
-Create a `PerformanceRecordingProfile` in the Inspector (**New Resource... > PerformanceRecordingProfile**) and save it as `.tres`, or build it in code. `builtins` are engine values, `monitors` are `Performance` monitors.
+Create a `PerformanceRecordingProfile` in the Inspector (**New Resource... > PerformanceRecordingProfile**) and save it as `.tres`, or build it in code. `builtins` are engine values, `monitors` are `Performance` monitors: the Inspector lists both by name, so you check the ones you want instead of typing monitor numbers. **Output Path** has a file picker for `.csv` files.
 
 The Inspector groups the profile into columns, sampling, output and summary; this profile records the chosen columns every second frame to `user://perf/`.
 
@@ -375,7 +375,7 @@ PerformanceRecorder::get_singleton()->start(profile);
 
 ## Create a performance budget
 
-A budget is a list of rules: a column, a statistic (minimum, maximum, mean, percentile or hitch count) and a limit. In the FileSystem dock, choose **Create New > Resource... > PerformanceBudget**, add elements to **Rules** and pick **New PerformanceBudgetRule** for each.
+A budget is a list of rules: a column, a statistic (minimum, maximum, mean, percentile or hitch count) and a limit. In the FileSystem dock, choose **Create New > Resource... > PerformanceBudget**, add elements to **Rules** and pick **New PerformanceBudgetRule** for each. The **Column** field suggests the builtin and monitor columns; you can also type the name of a custom metric.
 
 ![Inspector of a PerformanceBudgetRule: frame_time, 99th percentile, limit 33333](images/Performance-Recorder/insp-performance-budget-rule.png)
 

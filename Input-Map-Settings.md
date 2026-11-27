@@ -40,7 +40,7 @@ The server keeps the player's bindings as an `InputActions` with one `InputActio
 
 ![Inspector of an InputAction jump with two events: a key and a joypad button](images/Input-Map-Settings/insp-input-action-jump.png)
 
-To build such a resource by hand, for example `jump_action.tres` in the test project folder `input-map-settings/resources/`, create a new `InputAction`, type `jump` into **Action** and press **Read from InputMap** below the **InputAction** header of the inspector. It copies the deadzone and the events of that action from **Project Settings > Input Map** into the resource, as one undo step. Without an action name, or with a name the Input Map doesn't have, the editor shows a warning and changes nothing. **Events** is an ordinary typed array: add, remove and reorder events like in any other array.
+To build such a resource by hand, for example `jump_action.tres` in the test project folder `input-map-settings/resources/`, create a new `InputAction`, pick `jump` in **Action** (it suggests the actions of the project's Input Map) and press **Read from InputMap** below the **InputAction** header of the inspector. It copies the deadzone and the events of that action from **Project Settings > Input Map** into the resource, as one undo step. Without an action name, or with a name the Input Map doesn't have, the editor shows a warning and changes nothing. **Events** is an ordinary typed array: add, remove and reorder events like in any other array.
 
 A pressed key is stored by its physical position, so W stays on the same key with an AZERTY layout.
 

@@ -35,6 +35,8 @@ The `SubtitlePlayer` takes the first source that exists:
 2. `subtitle_path` of the current stream (`AudioStream`, `VideoStream`),
 3. a sidecar file with the same base name next to the stream file: `voice.wav` finds `voice.srt` or `voice.vtt`.
 
+A `subtitle_path` changed while the player plays takes effect at the next `play()` or stream change.
+
 Pick whichever fits. The subtitle file is a normal text file (`.srt .vtt .ttml .dfxp .ass .ssa .sbv`, or a saved `Subtitle` resource), here `night_drive.srt` next to `night_drive.wav`:
 
 ```text
@@ -94,7 +96,7 @@ voice->play();
 ## Add a SubtitlePlayer
 
 1. Select the `AudioStreamPlayer` (or `AudioStreamPlayer2D`, `AudioStreamPlayer3D`, `VideoStreamPlayer`) in the Scene dock.
-2. Click **Add SubtitlePlayer** at the top of its Inspector (the button in the screenshot above). It adds a child `SubtitlePlayer` with `sync_node` set to `..`; undo and redo work.
+2. Click **Add SubtitlePlayer** at the top of its Inspector (the button in the screenshot above). It adds a child `SubtitlePlayer` with `sync_node` set to `..`; undo and redo work. Once the player has one, the button reads **Select SubtitlePlayer** and selects it instead of adding a second one.
 
    ![Scene dock: Cutscene with the child Voice, its child SubtitlePlayer, and a SubtitleLabel](images/Subtitle-Player/scene-tree-subtitle-player.png)
 

@@ -152,7 +152,7 @@ Vector2i cell = layer->local_to_map(layer->get_local_mouse_position());
 
 ## Changing the axes of a painted map
 
-Painted cells keep their coordinates. After a change of `tile_layout`, `swap_x_and_y_axis`, `flip_x` or `flip_y`, the same coordinates mean other places, so the map looks different. In the editor, a dialog offers to convert the cells of all layers in the edited scene that use the TileSet; the conversion can be undone. In code, call `convert_cell_coordinates()` with the old values (the three bools default to `false`):
+Painted cells keep their coordinates. After a change of `tile_layout`, `swap_x_and_y_axis`, `flip_x` or `flip_y`, the same coordinates mean other places, so the map looks different. In the editor, a dialog offers to convert the cells of all layers in the edited scene that use the TileSet. The conversion and the changed TileSet setting are one step in the scene's history: one undo restores both, and the dialog doesn't ask again after undo or redo. In code, call `convert_cell_coordinates()` with the old values (the three bools default to `false`):
 
 **GDScript**
 ```gdscript

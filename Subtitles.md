@@ -102,7 +102,7 @@ String ttml = subtitle->to_text(Subtitle::FORMAT_TTML);
 
 ## Editing in the Inspector
 
-A `Subtitle` shows its segments as a table under the class header: start time and the text as the player sees it. Hover a row for end time, duration and kind; double-click it to edit the segment. Rows with problems are highlighted (invalid times, empty text, overlaps, more than 20 characters per second). **Add Segment** adds a two-second segment after the last one, **Sort by Time** sorts the list; both can be undone. Save as `.tres` to keep every property (speaker, kind, placement, translation context), or as `.srt` to share the file with video tools.
+A `Subtitle` shows its segments as a table under the class header: start time and the text as the player sees it. Hover a row for end time, duration and kind; double-click it to edit the segment. Rows with problems are highlighted (invalid times, empty text, overlaps, more than 20 characters per second). **Add Segment** adds a two-second segment after the last one, **Sort by Time** sorts the list; both can be undone. Save as `.tres` to keep every property (speaker, kind, placement, translation context), or as `.srt` to share the file with video tools. Saving to a subtitle file writes the times with `time_offset` applied (the Inspector notes this), and SubRip leaves out segments without text.
 
 ![Inspector of a Subtitle with eight segments of every kind: narration, dialog with speaker, sound in brackets, reaction, music and lyrics between notes, on-screen text](images/Subtitles/insp-subtitle-table.png)
 
