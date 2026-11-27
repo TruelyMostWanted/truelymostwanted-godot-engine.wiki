@@ -116,7 +116,7 @@ ResourceLoader::get_singleton()->rebuild_extension_index();
 The runtime loaders for [images](Image-Files), [audio](Audio-Files), [video](Video-Files), [scenes](Scene-Formats) and [fonts](Font-Files) follow one rule, so a mod folder and the project's own files never get in each other's way:
 
 - Files **without an import** load raw: `user://`, absolute paths, path prefixes, raw files in a PCK, and `res://` files without a `.import` file.
-- Files with the import mode **Keep File (exported as is)** or **Skip File** load raw as well. Keep File is the way to ship a raw file in `res://` with an export.
+- Files with the import mode **Keep File (exported as is)**, **CSV Dataset** (the default for data `.csv` files) or **Skip File** load raw as well. Keep File is the way to ship a raw file in `res://` with an export.
 - Files that the editor **imports** stay with their importer and load as the imported resource, as before.
 
 In the editor, a `res://` file without a `.import` file is left to the editor's import system.
@@ -137,5 +137,6 @@ All platforms; core code only. Works in the single-threaded Web export.
 ### Related
 
 - [ResourceLoader](Class-ResourceLoader), [ResourceFormatLoader](Class-ResourceFormatLoader), [Load Results](Load-Results), [Simple Resource Formats](Simple-Resource-Formats).
+- Test project: [`loader-index`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/loader-index)
 
 Issues: #34, #53

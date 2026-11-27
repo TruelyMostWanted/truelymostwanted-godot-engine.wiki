@@ -1,6 +1,8 @@
 # Data File Inspector
 
-Click a data file (`.csv`, `.json`, `.yaml`, `.toml`, `.ini`, `.xml`) in the FileSystem dock and the Inspector shows a compact, read-only view of it: a summary, the parse status, the issues of its [data schema](Data-Schemas) and a preview of the data, instead of nested Array and Dictionary editors. The same view appears for a format resource saved in a `.tres` or embedded in a scene. Editing stays in the text editor and in the CSV Table dock ([CSV](CSV)).
+Click a data file (`.csv`, `.tsv`, `.json`, `.yaml`, `.yml`, `.toml`, `.ini`, `.cfg`, `.xml`) in the FileSystem dock and the Inspector shows a compact, read-only view of it: a summary, the parse status, the issues of its [data schema](Data-Schemas) and a preview of the data, instead of nested Array and Dictionary editors. The same view appears for a format resource saved in a `.tres` or embedded in a scene. Editing stays in the text editor and in the CSV Table dock ([CSV](CSV)).
+
+The examples use `json/resources/enemies.json` and `csv/resources/units.csv` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project), and `broken.json` from its folder [`data-file-inspector`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/data-file-inspector).
 
 <!-- toc -->
 **Contents**
@@ -20,7 +22,7 @@ Click a data file (`.csv`, `.json`, `.yaml`, `.toml`, `.ini`, `.xml`) in the Fil
 
 1. Open the **FileSystem** dock and click a data file once, here `enemies.json`.
 
-   ![FileSystem dock with the folder data and enemies.json selected](images/Data-File-Inspector/filesystem-data.png)
+   ![FileSystem dock with the folder json/resources opened and enemies.json selected](images/Data-File-Inspector/filesystem-data.png)
 
 2. Look at the **Inspector**. The summary says what the file is, the status says whether it parsed, and the tree shows the data.
 
@@ -98,22 +100,22 @@ The view only hides the editors. `data` and `header` are still stored and work f
 **GDScript**
 ```gdscript
 var units := CSV.new()
-units.load("res://data/units.csv")
+units.load("res://csv/resources/units.csv")
 print("%d rows, %d columns" % [units.get_row_count(), units.get_column_count()])
 print(units.header)
 
-var enemies := load("res://data/enemies.json") as JSON
+var enemies := load("res://json/resources/enemies.json") as JSON
 print(enemies.data["enemies"].size())
 ```
 
 **C#**
 ```csharp
 var units = new Csv();
-units.Load("res://data/units.csv");
+units.Load("res://csv/resources/units.csv");
 GD.Print($"{units.GetRowCount()} rows, {units.GetColumnCount()} columns");
 GD.Print(string.Join(", ", units.Header));
 
-var enemies = GD.Load<Json>("res://data/enemies.json");
+var enemies = GD.Load<Json>("res://json/resources/enemies.json");
 GD.Print(enemies.Data.AsGodotDictionary()["enemies"].AsGodotArray().Count);
 ```
 
@@ -129,10 +131,10 @@ using namespace godot;
 void print_data() {
 	Ref<CSV> units;
 	units.instantiate();
-	units->load("res://data/units.csv");
+	units->load("res://csv/resources/units.csv");
 	UtilityFunctions::print(units->get_row_count(), " rows, ", units->get_column_count(), " columns");
 
-	Ref<JSON> enemies = ResourceLoader::get_singleton()->load("res://data/enemies.json");
+	Ref<JSON> enemies = ResourceLoader::get_singleton()->load("res://json/resources/enemies.json");
 	Dictionary data = enemies->get_data();
 	UtilityFunctions::print(Array(data["enemies"]).size());
 }
@@ -147,14 +149,14 @@ The Inspector marks the issues in the editor; a game calls `validate()` itself. 
 extends Node
 
 func _ready() -> void:
-	var units := load("res://data/units.csv") as CSV
-	var schema := load("res://data/units_schema.tres") as DataSchema
+	var units := load("res://csv/resources/units.csv") as CSV
+	var schema := load("res://csv/resources/units_schema.tres") as DataSchema
 	var result := units.validate(schema)
 	print("%d issues" % result.get_issue_count())
 	for i in result.get_issue_count():
 		print("row %d, column %d: %s" % [result.get_issue_row(i), result.get_issue_column(i), result.get_issue_message(i)])
 
-	var enemies := load("res://data/enemies.json") as JSON
+	var enemies := load("res://json/resources/enemies.json") as JSON
 	for enemy in enemies.data["enemies"]:
 		print(enemy["name"], " ", enemy["hp"])
 ```
@@ -167,8 +169,8 @@ public partial class DataCheck : Node
 {
     public override void _Ready()
     {
-        var units = GD.Load<Csv>("res://data/units.csv");
-        var schema = GD.Load<DataSchema>("res://data/units_schema.tres");
+        var units = GD.Load<Csv>("res://csv/resources/units.csv");
+        var schema = GD.Load<DataSchema>("res://csv/resources/units_schema.tres");
         DataValidation result = units.Validate(schema);
         GD.Print($"{result.GetIssueCount()} issues");
         for (int i = 0; i < result.GetIssueCount(); i++)
@@ -176,7 +178,7 @@ public partial class DataCheck : Node
             GD.Print($"row {result.GetIssueRow(i)}, column {result.GetIssueColumn(i)}: {result.GetIssueMessage(i)}");
         }
 
-        var enemies = GD.Load<Json>("res://data/enemies.json");
+        var enemies = GD.Load<Json>("res://json/resources/enemies.json");
         foreach (Variant enemy in enemies.Data.AsGodotDictionary()["enemies"].AsGodotArray())
         {
             var e = enemy.AsGodotDictionary();
@@ -199,15 +201,15 @@ using namespace godot;
 
 void check_data() {
 	ResourceLoader *loader = ResourceLoader::get_singleton();
-	Ref<CSV> units = loader->load("res://data/units.csv");
-	Ref<DataSchema> schema = loader->load("res://data/units_schema.tres");
+	Ref<CSV> units = loader->load("res://csv/resources/units.csv");
+	Ref<DataSchema> schema = loader->load("res://csv/resources/units_schema.tres");
 	Ref<DataValidation> result = units->validate(schema);
 	UtilityFunctions::print(result->get_issue_count(), " issues");
 	for (int i = 0; i < result->get_issue_count(); i++) {
 		UtilityFunctions::print("row ", result->get_issue_row(i), ", column ", result->get_issue_column(i), ": ", result->get_issue_message(i));
 	}
 
-	Ref<JSON> enemies = loader->load("res://data/enemies.json");
+	Ref<JSON> enemies = loader->load("res://json/resources/enemies.json");
 	Array list = Dictionary(enemies->get_data())["enemies"];
 	for (int i = 0; i < list.size(); i++) {
 		Dictionary enemy = list[i];
@@ -235,6 +237,7 @@ Editor only (Windows, Linux, macOS, and the Android editor). Nothing changes at 
 
 - The view is a viewer: edit data files as text ([CSV](CSV), [JSON](JSON), [YAML](YAML), [TOML](TOML), [INI](INI), [XML](XML)) or in the CSV Table dock.
 - No class reference: the view has no API of its own. The formats: [TextDataFormat](Class-TextDataFormat), [CSV](Class-CSV), [JSON](Class-JSON), [YAML](Class-YAML), [TOML](Class-TOML), [INI](Class-INI), [XML](Class-XML); the check: [DataSchema](Class-DataSchema), [DataValidation](Class-DataValidation).
+- Test project: [`data-file-inspector`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/data-file-inspector)
 
 Issues: #361; builds on #268, #277, #278, #279
 

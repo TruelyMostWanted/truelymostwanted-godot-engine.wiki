@@ -2,6 +2,8 @@
 
 TOML is a configuration format with typed values, tables and comments: server settings, mod descriptions, build configuration. A `.toml` file in your project loads as a `TOML` resource. The format comes from the `toml` module, which is part of every build unless it is turned off. For the other text formats, see [Text Serialization](Text-Serialization).
 
+To follow along, open the folder [`toml`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/toml) of the test project: `resources/server.toml` is the file of this page, and `scenes/example_gd.tscn` runs the snippets below.
+
 <!-- toc -->
 **Contents**
 
@@ -61,7 +63,7 @@ When `TOML` writes data, the plain keys of a table come first, then its sub-tabl
 
 **GDScript**
 ```gdscript
-var config := load("res://data/server.toml") as TOML
+var config := load("res://toml/resources/server.toml") as TOML
 print(config.get_value("server", "port")) # Prints 8080
 print(config.get_value("server.limits", "players")) # Prints 16
 for map in config.data["maps"]:
@@ -75,7 +77,7 @@ mine.save("user://server.toml")
 
 **C#**
 ```csharp
-var config = GD.Load<Toml>("res://data/server.toml");
+var config = GD.Load<Toml>("res://toml/resources/server.toml");
 GD.Print(config.GetValue("server", "port")); // Prints 8080
 GD.Print(config.GetValue("server.limits", "players")); // Prints 16
 foreach (var map in config.Data.AsGodotDictionary()["maps"].AsGodotArray())
@@ -91,7 +93,7 @@ mine.Save("user://server.toml");
 ```cpp
 #include <godot_cpp/classes/toml.hpp>
 
-Ref<TOML> config = ResourceLoader::get_singleton()->load("res://data/server.toml");
+Ref<TOML> config = ResourceLoader::get_singleton()->load("res://toml/resources/server.toml");
 UtilityFunctions::print(config->get_value("server", "port")); // Prints 8080
 UtilityFunctions::print(config->get_value("server.limits", "players")); // Prints 16
 
@@ -115,7 +117,7 @@ extends Node
 func _ready() -> void:
 	var config := TOML.new()
 	if config.load(OS.get_executable_path().get_base_dir().path_join("server.toml")) != OK:
-		config.parse(FileAccess.get_file_as_string("res://data/server.toml"))
+		config.parse(FileAccess.get_file_as_string("res://toml/resources/server.toml"))
 
 	var peer := ENetMultiplayerPeer.new()
 	var port: int = config.get_value("server", "port", 8080)
@@ -135,7 +137,7 @@ public partial class Server : Node
     {
         var config = new Toml();
         if (config.Load(OS.GetExecutablePath().GetBaseDir().PathJoin("server.toml")) != Error.Ok)
-            config.Parse(FileAccess.GetFileAsString("res://data/server.toml"));
+            config.Parse(FileAccess.GetFileAsString("res://toml/resources/server.toml"));
 
         var peer = new ENetMultiplayerPeer();
         peer.CreateServer((int)config.GetValue("server", "port", 8080), (int)config.GetValue("server.limits", "players", 16));
@@ -151,7 +153,7 @@ void Server::_ready() {
 	Ref<TOML> config;
 	config.instantiate();
 	if (config->load(OS::get_singleton()->get_executable_path().get_base_dir().path_join("server.toml")) != OK) {
-		config->parse(FileAccess::get_file_as_string("res://data/server.toml"));
+		config->parse(FileAccess::get_file_as_string("res://toml/resources/server.toml"));
 	}
 
 	Ref<ENetMultiplayerPeer> peer;
@@ -215,5 +217,6 @@ A hand-written file needs only what differs from the defaults. Without `"$type"`
 - **Platforms:** all, including the Web export: pure parsing code, no threads. `res://` is read-only in exported games; save to `user://` (IndexedDB on the Web). A build with `module_toml_enabled=no` has no `TOML` class, no `.toml` loader and no TOML highlighter; check `ClassDB.class_exists("TOML")` in code that must run without it.
 - **Related:** [YAML](YAML) (nested data without table headers), [INI](INI), [Data Schemas](Data-Schemas), [Text Serialization](Text-Serialization).
 - Class reference: [TOML](Class-TOML), [TextDataFormat](Class-TextDataFormat), [SerializerOptions](Class-SerializerOptions).
+- Test project: [`toml`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/toml)
 
 Issues: #36, #93, #268, #278

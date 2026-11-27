@@ -42,7 +42,7 @@ Reads and writes CSV text as arrays, and list resources as CSV.
 
 ## Description
 
-`CSV` converts comma-separated values ([RFC 4180](https://www.rfc-editor.org/rfc/rfc4180)) to an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of rows and back, with row, cell and column methods. Parsing, errors, [`TextDataFormat.load()`](Class-TextDataFormat#load) and [`TextDataFormat.save()`](Class-TextDataFormat#save) come from [TextDataFormat](Class-TextDataFormat); `parse_string()` and `stringify()` work on data without an instance, `serialize()` and `deserialize()` on resources.
+`CSV` converts comma-separated values ([RFC 4180](https://www.rfc-editor.org/rfc/rfc4180)) to an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of rows and back, with row, cell and column methods. Files with the extension `.csv` or `.tsv` load as `CSV`; for `.tsv` without [`TextDataFormat.options`](Class-TextDataFormat#options), the separator is a tab. Parsing, errors, [`TextDataFormat.load()`](Class-TextDataFormat#load) and [`TextDataFormat.save()`](Class-TextDataFormat#save) come from [TextDataFormat](Class-TextDataFormat); `parse_string()` and `stringify()` work on data without an instance, `serialize()` and `deserialize()` on resources.
 
 Cells that contain the delimiter, a double quote, a line break or leading or trailing spaces are written in double quotes, and a double quote inside is doubled (`""`). The delimiter comes from [`SerializerOptions.csv_delimiter`](Class-SerializerOptions#csv_delimiter) (one character, for example `;` or a tab).
 
@@ -100,7 +100,7 @@ if (csv->parse("name,level\nAnn,3\n") == OK) {
 
 **Changes:** changing the data ([`TextDataFormat.data`](Class-TextDataFormat#data) in the inspector, [`TextDataFormat.data`](Class-TextDataFormat#data), `set_cell()`, `append_row()` ...) drops the kept parsed text, so comments and formatting of the file are lost on the next save. [`TextDataFormat.options`](Class-TextDataFormat#options) set to `null` uses the project settings.
 
-**Import:** CSV files that are imported as translations still load as [Translation](https://docs.godotengine.org/en/stable/classes/class_translation.html). Only files imported with **Keep File** load as `CSV`.
+**Import:** In the editor, a `.csv` file whose header has locale columns is imported as a translation (importer "CSV Translation") and loads as [Translation](https://docs.godotengine.org/en/stable/classes/class_translation.html). Other CSV files use the "CSV Dataset" importer and load as `CSV`; so do files imported with **Keep File**.
 
 **Note:** The static methods can be called from any thread. A `CSV` instance should be used by one thread at a time.
 
@@ -156,7 +156,7 @@ if (csv->parse("name,level\nAnn,3\n") == OK) {
 - `void set_header(value: PackedStringArray)`
 - `PackedStringArray get_header()`
 
-The names of the columns. Filled by [`TextDataFormat.parse()`](Class-TextDataFormat#parse) only if [`SerializerOptions.csv_headers`](Class-SerializerOptions#csv_headers) is on; empty otherwise. `find_column()` and `get_row_as_dictionary()` use it, and it is written as the first line. Changing it drops the kept parsed text.
+The names of the columns. Filled by [`TextDataFormat.parse()`](Class-TextDataFormat#parse) only if [`SerializerOptions.csv_headers`](Class-SerializerOptions#csv_headers) is on; empty otherwise. `find_column()` and `get_row_as_dictionary()` use it, and it is written as the first line, with unnamed columns added for rows that are wider, so the text parses again. Changing it drops the kept parsed text.
 
 ## Method Descriptions
 

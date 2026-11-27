@@ -2,12 +2,15 @@
 
 Some files should not go into the main pack in imported form: videos a player seeks in, raw data that a native library opens by OS path, files that modders replace. Put them into one folder, `res://streaming_assets`, and the export ships it unchanged next to the game. At runtime, `streaming://` reads the files with the same path on every platform.
 
+To follow along, open the folder [`streaming-assets`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/streaming-assets) of the test project. Its `project.godot` sets **Source Folder** to `res://streaming-assets/resources/streaming_assets`, which holds the `config/levels.json` of this page, and `scenes/example_gd.tscn` runs the snippets below.
+
 <!-- toc -->
 **Contents**
 
 1\. [How it works](#how-it-works)<br>
 2\. [Ship a folder next to the game](#ship-a-folder-next-to-the-game)<br>
 3\. [Read a streaming file at runtime](#read-a-streaming-file-at-runtime)<br>
+&emsp;3.1\. [Streaming files are read-only](#streaming-files-are-read-only)<br>
 4\. [Give a native library the OS path](#give-a-native-library-the-os-path)<br>
 5\. [Ship the folder as a second pack](#ship-the-folder-as-a-second-pack)<br>
 6\. [Test the desktop layout without exporting](#test-the-desktop-layout-without-exporting)<br>
@@ -15,7 +18,8 @@ Some files should not go into the main pack in imported form: videos a player se
 8\. [Add your own data to a macOS or iOS bundle](#add-your-own-data-to-a-macos-or-ios-bundle)<br>
 9\. [Further](#further)<br>
 &emsp;9.1\. [Platforms](#platforms)<br>
-&emsp;9.2\. [Limitations](#limitations)
+&emsp;9.2\. [Limitations](#limitations)<br>
+&emsp;9.3\. [Related](#related)
 <!-- /toc -->
 
 ## How it works
@@ -26,7 +30,7 @@ When **Filesystem > Streaming Assets > Enabled** is on, the export plugin `Strea
 - **Pack**: Windows and Linux get a second pack, `MyGame.streaming.pck`, built with the export pipeline, so imported resources work in it.
 - Where neither is possible (Android, Web, `.zip` exports), the **Fallback** applies: **Embed** puts the raw files into the main pack, **None** leaves them out.
 
-At startup, `StreamingAssetsServer` finds the files and registers the read-only prefix `streaming://`. In the editor, it points to the source folder. Files whose names start with `.`, and `.import` and `.uid` files are not shipped.
+At startup, `StreamingAssetsServer` finds the files and registers the prefix `streaming://`. In the editor, and in a game started from the editor, it points to the source folder. Files whose names start with `.`, and `.import` and `.uid` files are not shipped.
 
 Full API: [StreamingAssetsServer](Class-StreamingAssetsServer), [StreamingAssetsExportPlugin](Class-StreamingAssetsExportPlugin), [StreamingAssetsPackBuilder](Class-StreamingAssetsPackBuilder).
 
@@ -102,6 +106,47 @@ if (file.is_valid()) {
 ```
 
 `DirAccess`, `load()` and the runtime loaders for [images](Image-Files), [audio](Audio-Files) and [video](Video-Files) work with `streaming://` too. `StreamingAssetsServer.get_location()` tells where the files are: `LOCATION_SOURCE_FOLDER` in the editor, `LOCATION_EXTERNAL_FOLDER` next to the executable, `LOCATION_BUNDLE` in a macOS or iOS bundle, `LOCATION_PACK` in the second pack, `LOCATION_EMBEDDED` in the main pack, `LOCATION_NONE` when there are none.
+
+### Streaming files are read-only
+
+An exported game never writes to `streaming://`. `FileAccess.open()` in a write mode returns `null` with `ERR_FILE_NO_PERMISSION`, and the static `DirAccess` methods that change files (`make_dir_absolute()`, `make_dir_recursive_absolute()`, `remove_absolute()`, `rename_absolute()`, and `copy_absolute()` to a `streaming://` target) return `ERR_FILE_NO_PERMISSION`. Each refusal prints one error: `Cannot write to 'streaming://...': the prefix 'streaming://' is read-only.` Save files the game creates to `user://`.
+
+**GDScript**
+```gdscript
+var file := FileAccess.open("streaming://config/levels.json", FileAccess.WRITE)
+if file == null:
+	print(FileAccess.get_open_error() == ERR_FILE_NO_PERMISSION) # Prints true in an exported game
+```
+
+In the editor and in games started from it, `streaming://` is the source folder, so writes work there; tools can update the folder. A listing with `DirAccess` then also returns the `.import` and `.uid` files of the folder, which an export leaves out. Skip them when you list files:
+
+**GDScript**
+```gdscript
+for name in DirAccess.get_files_at("streaming://config"):
+	if name.ends_with(".import") or name.ends_with(".uid"):
+		continue
+	print(name)
+```
+
+**C#**
+```csharp
+foreach (string name in DirAccess.GetFilesAt("streaming://config"))
+{
+    if (name.EndsWith(".import") || name.EndsWith(".uid"))
+        continue;
+    GD.Print(name);
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+for (const String &name : DirAccess::get_files_at("streaming://config")) {
+	if (name.ends_with(".import") || name.ends_with(".uid")) {
+		continue;
+	}
+	UtilityFunctions::print(name);
+}
+```
 
 ## Give a native library the OS path
 
@@ -272,5 +317,11 @@ With the Embed fallback, the files are part of the main pack; on the Web they ar
 - The UID cache of the export still lists files of the folder; loading such a `uid://` in Raw mode fails like a missing file.
 - Signing, notarization and running a macOS or iOS export need a Mac.
 - No integrity check of the external folder.
+- `streaming://` is read-only in exports; see [Streaming files are read-only](#streaming-files-are-read-only).
+
+### Related
+
+- [Path Prefixes](Path-Prefixes), [PCK Packages](PCK-Packages).
+- Test project: [`streaming-assets`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/streaming-assets)
 
 Issues: #88, #89, #90, #91

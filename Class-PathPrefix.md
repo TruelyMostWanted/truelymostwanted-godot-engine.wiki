@@ -88,7 +88,7 @@ Returns `false` if the prefix does not work on this platform or in this build. O
 ### _is_read_only
 `bool` **_is_read_only**() virtual const
 
-Returns `true` if paths with this prefix cannot be written to. Optional, `false` by default.
+Returns `true` if paths with this prefix cannot be written to. Optional, `false` by default. `FileAccess.open()` in a write mode and the [DirAccess](Class-DirAccess) `*_absolute` methods that change files refuse such paths with `ERR_FILE_NO_PERMISSION`.
 
 ### _localize
 `String` **_localize**(global_path: `String`) virtual const
