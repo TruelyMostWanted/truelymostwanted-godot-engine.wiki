@@ -22,12 +22,12 @@ Save and load a [FlowGraph](Class-FlowGraph) as readable text: as a Mermaid flow
 
 ## Mermaid files
 
-A `.mmd` file loads and saves as a `FlowGraph`, like a `.tres`. The path `res://dialogs/intro.mmd` below stands for your own file. [FlowGraphMermaid](Class-FlowGraphMermaid) does the same with strings.
+A `.mmd` file loads and saves as a `FlowGraph`, like a `.tres`. [FlowGraphMermaid](Class-FlowGraphMermaid) does the same with strings. The examples use `door.mmd` from the folder `flow-graph-formats/resources/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project), the hand-written flowchart shown [below](#hand-written-flowcharts).
 
 **GDScript**
 ```gdscript
-var graph := load("res://dialogs/intro.mmd") as FlowGraph
-ResourceSaver.save(graph, "user://intro_copy.mmd")
+var graph := load("res://flow-graph-formats/resources/door.mmd") as FlowGraph
+ResourceSaver.save(graph, "user://door_copy.mmd")
 
 var text := FlowGraphMermaid.serialize(graph)
 var copy := FlowGraphMermaid.deserialize(text)
@@ -35,8 +35,8 @@ var copy := FlowGraphMermaid.deserialize(text)
 
 **C#**
 ```csharp
-var graph = GD.Load<FlowGraph>("res://dialogs/intro.mmd");
-ResourceSaver.Save(graph, "user://intro_copy.mmd");
+var graph = GD.Load<FlowGraph>("res://flow-graph-formats/resources/door.mmd");
+ResourceSaver.Save(graph, "user://door_copy.mmd");
 
 string text = FlowGraphMermaid.Serialize(graph);
 FlowGraph copy = FlowGraphMermaid.Deserialize(text);
@@ -44,8 +44,8 @@ FlowGraph copy = FlowGraphMermaid.Deserialize(text);
 
 **C++ (GDExtension)**
 ```cpp
-Ref<FlowGraph> graph = ResourceLoader::get_singleton()->load("res://dialogs/intro.mmd");
-ResourceSaver::get_singleton()->save(graph, "user://intro_copy.mmd");
+Ref<FlowGraph> graph = ResourceLoader::get_singleton()->load("res://flow-graph-formats/resources/door.mmd");
+ResourceSaver::get_singleton()->save(graph, "user://door_copy.mmd");
 
 String text = FlowGraphMermaid::serialize(graph);
 Ref<FlowGraph> copy = FlowGraphMermaid::deserialize(text);
@@ -104,7 +104,14 @@ flowchart TD
 	door -->|yes| walk[Walk in]
 	door -- no --> stop((Stop))
 	walk --> stop
+	subgraph room [The room]
+		walk
+	end
 ```
+
+A hand-written chart has no positions, so loading it places the nodes in layers along the edges, in the chart's direction. Double-click `door.mmd` and the FlowGraph dock shows Start, the branch *Door open?*, *Walk in* inside the frame *The room*, and the End node *Stop*:
+
+![FlowGraph dock with door.mmd: Start, the Branch "Door open?", the event node "Walk in" in the frame "The room", and the End node "Stop", laid out from top to bottom](images/Flow-Graph-Formats/door-mmd-dock.png)
 
 Supported: header `flowchart`/`graph` (any direction), ids of letters, digits and `_`, node shapes with quoted or plain labels, edges `-->`, `---`, `==>`, `-.->`, `-.-` with `|label|` or `-- label -->`, chains `a --> b --> c`, `subgraph`/`end`, trailing `;`.
 
@@ -193,26 +200,19 @@ Ref<FlowGraph> copy = ResourceTextSerializer::get_singleton()->deserialize(yaml,
 ## Editor and export
 
 - **Open as Text:** double-click on a `.mmd` file opens the graph. The context menu of the FileSystem dock has **Open as Text**, which opens the file in the script editor with Mermaid highlighting. Saving the graph from the graph editor rewrites the file, so hand formatting is lost.
-- **Export:** `FlowGraph` files in text formats (`.mmd`, JSON/YAML/TOML with type marker) are exported as binary `<file>.res` with a remap; `load("res://intro.mmd")` keeps working in the exported game. Project setting `flow_graph/export/convert_text_to_binary` (default `true`). `.tres` files follow `editor/export/convert_text_resources_to_binary`.
+- **Export:** `FlowGraph` files in text formats (`.mmd`, JSON/YAML/TOML with type marker) are exported as binary `<file>.res` with a remap; `load("res://door.mmd")` keeps working in the exported game. Project setting `flow_graph/export/convert_text_to_binary` (default `true`). `.tres` files follow `editor/export/convert_text_resources_to_binary`.
 
 ## Further
 
 ### Reference
 
-| Class / setting | Description |
-|---|---|
-| [FlowGraphMermaid](Class-FlowGraphMermaid) | `parse()`, `get_graph()`, `get_error_line()`, `get_error_message()`, static `serialize()`, `deserialize()` |
-| [FlowGraphMermaidOptions](Class-FlowGraphMermaidOptions) | `direction`, `include_data_comments`, `include_editor_data`, `draw_data_connections` |
-| `flow_graph/export/convert_text_to_binary` | export text graphs as binary `.res` (default `true`) |
+- [FlowGraphMermaid](Class-FlowGraphMermaid): parse a string with line errors, or `serialize()` and `deserialize()` in one call.
+- [FlowGraphMermaidOptions](Class-FlowGraphMermaidOptions): direction and what the output includes.
+- Project setting `flow_graph/export/convert_text_to_binary`: export text graphs as binary `.res` (default `true`).
 
 ### Platforms
 
-| Platform | Status |
-|---|---|
-| Windows, Linux, macOS | Yes |
-| Android, iOS | Yes |
-| Web | Yes: exported graphs are binary `.res`; `.mmd` from `user://` (mods, downloads) still loads at runtime. No threads needed. |
-| Editor parts | Desktop editors (Open as Text, highlighting, export plugin) |
+Loading and saving work on Windows, Linux, macOS, Android, iOS and Web. On the Web, exported graphs are binary `.res`, and `.mmd` files from `user://` (mods, downloads) still load at runtime; no threads are needed. The editor parts (Open as Text, highlighting, the export plugin) are in the desktop editors.
 
 ### Limitations
 
@@ -220,5 +220,7 @@ Ref<FlowGraph> copy = ResourceTextSerializer::get_singleton()->deserialize(yaml,
 - Not supported (error with line): other diagram types, `&` groups, edge ids, arrow heads `x`/`o`.
 - A hand-written node with more outgoing edges than flow outputs is an error (a flow output leads to one node); use a rhombus for two ways.
 - The direction is not read back; it only affects the rendering.
+
+- Test project: `flow-graph-formats/` (`door.mmd`, Example and Test scenes in GDScript and C#).
 
 - Previous: [Dialogue Graphs](Dialogue-Graphs) · Next: [Flow Graph Debugger](Flow-Graph-Debugger)

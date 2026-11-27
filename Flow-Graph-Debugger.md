@@ -4,6 +4,8 @@ While the game runs from the editor, the **FlowGraph** dock highlights the node 
 
 *Flow graph series:* [Flow Graphs](Flow-Graphs) > [Flow Graph Editor](Flow-Graph-Editor) > [Flow Graph Playback](Flow-Graph-Playback) > [Dialogue Graphs](Dialogue-Graphs) > [Flow Graph Formats](Flow-Graph-Formats) > **Flow Graph Debugger**
 
+To follow along, open the folder `flow-graph-debugger/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project). Its graph `resources/debug_dialogue.tres` waits 1.5 seconds ("greet"), enters a subgraph that waits another 1.5 seconds, waits once more ("bye") and ends. The scene `scenes/example_gd.tscn` plays this graph with two `FlowGraphPlayer` nodes, the second one 0.7 seconds after the first.
+
 <!-- toc -->
 **Contents**
 
@@ -15,58 +17,53 @@ While the game runs from the editor, the **FlowGraph** dock highlights the node 
 6\. [The message, for your own debugger tools](#the-message-for-your-own-debugger-tools)<br>
 7\. [Further](#further)<br>
 &emsp;7.1\. [Platforms](#platforms)<br>
-&emsp;7.2\. [Limitations](#limitations)
+&emsp;7.2\. [Limitations](#limitations)<br>
+&emsp;7.3\. [Related](#related)
 <!-- /toc -->
 
 ## Watch a running graph
 
-1. Open the graph in the FlowGraph dock (see [Flow graph editor](Flow-Graph-Editor)).
-2. Run the project or the scene from the editor (<kbd>F5</kbd> / <kbd>F6</kbd>).
-3. As soon as a playback runs this graph, the title bar of its current node takes the editor's accent color. A waiting node stays highlighted until the game calls `advance()`, `choose()` or the wait ends.
+Double-click `debug_dialogue.tres` to open it in the FlowGraph dock (see [Flow Graph Editor](Flow-Graph-Editor)), then open `scenes/example_gd.tscn` and run it with **Run Current Scene** (<kbd>F6</kbd>). As soon as a playback runs this graph, the title bar of its current node takes the editor's accent color. A waiting node stays highlighted until the game calls `advance()` or `choose()`, or the wait ends.
 
-Nothing needs to be added to the game: every `FlowGraphPlayback`, also the one inside a `FlowGraphPlayer`, reports itself.
+Nothing needs to be added to the game: every [FlowGraphPlayback](Class-FlowGraphPlayback), also the one inside a `FlowGraphPlayer`, reports itself while the game runs from the editor.
+
+A second after the start, both players wait in the first Wait node. The toolbar shows the playback selector and the **Follow** button:
+
+![FlowGraph dock while example_gd.tscn runs: the first Wait node is highlighted, the toolbar shows "Playback 1: debug_dialogue.tres (waiting)" and Follow](images/Flow-Graph-Debugger/running.png)
 
 ## Several playbacks
 
-When playbacks run in the edited graph, the graph toolbar shows a selector: **Playback &lt;id&gt;**, with **(waiting)** while the playback waits. The id is the instance id of the playback, the same number the remote inspector shows. The first one is picked automatically; pick another to watch it. The selector disappears when no playback runs in the graph.
+When playbacks run in the open graph, the selector lists them in the order they started: **Playback 1: debug_dialogue.tres**, **Playback 2: debug_dialogue.tres**, with **(waiting)** while a playback waits. Hover an entry to see the instance id of the playback, the same number the remote inspector shows. The first one is picked for you; pick another to watch it. The selector and **Follow** disappear when no playback runs in the graph any more.
 
 ## Follow into subgraphs
 
-Press **Follow** in the graph toolbar. The dock then:
+While the selected playback is inside a [FlowSubgraphNode](Class-FlowSubgraphNode), the outer graph highlights that Subgraph node, so you still see where it is:
 
-- opens the graph the selected playback is in: a [FlowSubgraphNode](Class-FlowSubgraphNode)'s graph when the playback enters it, and the outer graph again when it returns;
-- centers the view on the active node at every step.
+![The outer graph while the first playback is inside the subgraph: the Subgraph node is highlighted](images/Flow-Graph-Debugger/subgraph.png)
 
-Release **Follow** to look around or edit while the game keeps running; the highlight stays.
+Press **Follow** to go along. The dock then opens the graph the selected playback is in: the subgraph's graph when the playback enters it, and the outer graph again when it returns. At every step the view moves to the active node. Here the dock shows the subgraph with its own Start, Wait and End nodes:
+
+![The dock following the playback into the subgraph: Start, the highlighted Wait node and End of the inner graph](images/Flow-Graph-Debugger/follow.png)
+
+Release **Follow** to look around or edit while the game keeps running; the highlight stays. When the game stops, **Follow** is released by itself, so the next run starts without it.
 
 ## Which graphs can be shown
 
-The game and the editor match graphs by **resource path**:
+The game and the editor match graphs by their resource path:
 
-| Graph | Path | Shown |
-|---|---|---|
-| Saved as its own file | `res://dialogue/intro.tres` | yes |
-| Built into a scene (e.g. the `graph` of a `FlowGraphPlayer`) | `res://level.tscn::FlowGraph_k2x8p` | yes, while that scene is open in the editor |
-| Created in code, `duplicate()`d, or *Local to Scene* | empty | no (listed, but nothing to highlight) |
+- A graph saved as its own file, like `res://flow-graph-debugger/resources/debug_dialogue.tres`, is always shown.
+- A graph built into a file, like the subgraph inside `debug_dialogue.tres` or the `graph` of a `FlowGraphPlayer` in a scene (`res://level.tscn::FlowGraph_k2x8p`), is shown while that file is open in the editor.
+- A graph created in code, made with `duplicate()` or marked *Local to Scene* has no path: its playback is listed, but there is nothing to highlight.
 
 ## Cost and release exports
 
 - **Release exports:** the reporting code is not compiled in (`DEBUG_ENABLED` only). No messages, no cost.
-- **Debug builds without a debugger** (exported debug build started on its own, unit tests): the hook is not installed; one pointer compare per entered node.
+- **Debug builds without a debugger** (an exported debug build started on its own, unit tests): the hook is not installed; one pointer compare per entered node.
 - **With the debugger attached:** each playback sends at most one small message per frame, with its latest state. A playback that walks through hundreds of nodes in one frame sends one message, so the debugger queue can't overflow.
 
 ## The message, for your own debugger tools
 
-The game sends `flow_graph:playback` through `EngineDebugger`. Any `EditorDebuggerPlugin` that captures `flow_graph` receives it, next to the built-in dock. Data:
-
-| Index | Type | Meaning |
-|---|---|---|
-| 0 | `int` | instance id of the playback |
-| 1 | `String` | path of the graph that was started |
-| 2 | `String` | path of the graph the current node is in (differs inside subgraphs) |
-| 3 | `int` | current node id, `-1` when none |
-| 4 | `bool` | playing; `false` once the playback finished, stopped or was freed (last message for this id) |
-| 5 | `bool` | waiting |
+The game sends `flow_graph:playback` through `EngineDebugger`. Any `EditorDebuggerPlugin` that captures `flow_graph` receives it, next to the built-in dock. The data array holds, in this order: the instance id of the playback (`int`), the path of the graph that was started, the path of the graph the current node is in (it differs inside subgraphs), the current node id (`-1` when none), whether it is playing (`false` once it finished, stopped or was freed; the last message for this id) and whether it is waiting.
 
 Example: an editor plugin that prints every step.
 
@@ -149,12 +146,17 @@ Return `false` from `_capture()` so the FlowGraph dock keeps working; Godot hand
 
 ### Platforms
 
-Works wherever the game runs with the editor's debugger attached: Windows, Linux, macOS, Android and iOS (one-click deploy / remote debug) and Web (run in browser). Single-threaded Web builds are fine: messages are collected and sent once per frame from the main loop. Release exports on all platforms contain none of it.
+The debugger works wherever the game runs with the editor's debugger attached: Windows, Linux, macOS, Android and iOS (one-click deploy / remote debug) and Web (run in browser). Single-threaded Web builds are fine: messages are collected and sent once per frame from the main loop. Release exports on all platforms contain none of it.
 
 ### Limitations
 
 - Breakpoints, stepping and editing variables of the running game are not part of this feature.
 - A built-in graph is matched only while its scene is open in the editor.
 - The selector lists playbacks of the edited graph; to watch a playback of another graph, open that graph.
+
+### Related
+
+- Test project: `flow-graph-debugger/` (graph, Example and Test scenes in GDScript and C#).
+- Issue: #276
 
 - Previous: [Flow Graph Formats](Flow-Graph-Formats)
