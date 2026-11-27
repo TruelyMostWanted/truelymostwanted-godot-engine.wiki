@@ -240,7 +240,7 @@ Issues: #361; builds on #268, #277, #278, #279
 
 ## Measurements
 
-Windows 11, editor build, 2026-11-27. `inspect_object()` builds the Inspector synchronously; best of 5 runs. Data sets: `units_20000.csv` (20,000 rows, 4 columns) and `deep.json` (20,000 objects, each nested 10 levels deep). Script: `godot-custom-build-project/godot-project/361-feature-data-file-inspector/scripts/gd/measure_inspector.gd`.
+Windows 11, editor build, 2026-11-27. `inspect_object()` builds the Inspector synchronously; best of 5 runs. Data sets: `units_20000.csv` (20,000 rows, 4 columns) and `deep.json` (20,000 objects, each nested 10 levels deep). Script: `godot-custom-build-project/godot-project/data-file-inspector/scripts/gd/measure_inspector.gd`.
 
 | File | Inspector built (ms) | Until the next frame (ms) | Before #361 (ms) |
 |---|---|---|---|

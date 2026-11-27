@@ -94,7 +94,7 @@ A whole screen: `ScreenshotServer.take_screen_screenshot()` (the screen with the
 
 ## Further
 
-- Class: [ScreenshotServer](Class-ScreenshotServer). Test project: [`237-feature-screenshot-server`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/237-feature-screenshot-server), demo scene `packed-scenes/screenshot_demo.tscn` (press F12).
+- Class: [ScreenshotServer](Class-ScreenshotServer). Test project: [`screenshots`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/screenshots), demo scene `packed-scenes/screenshot_demo.tscn` (press F12).
 - Not covered: video recording (use Godot's movie writer), a built-in hotkey (one line in your input handler, above), cropping, and capturing the UI without the 3D world.
 
 - A viewport screenshot is the last rendered frame. Headless runs render nothing, so there is no viewport screenshot in headless mode.

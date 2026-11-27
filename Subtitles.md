@@ -241,14 +241,14 @@ SubtitleServer::get_singleton()->stop(track_id);
 **GDScript**
 ```gdscript
 SubtitleServer.enabled = AccessibilitySettingsServer.is_subtitles_enabled()
-AccessibilitySettingsServer.subtitles_enabled_changed.connect(func():
-	SubtitleServer.enabled = AccessibilitySettingsServer.is_subtitles_enabled())
+AccessibilitySettingsServer.subtitles_enabled_changed.connect(func(enabled: bool):
+	SubtitleServer.enabled = enabled)
 ```
 
 **C#**
 ```csharp
 SubtitleServer.Enabled = AccessibilitySettingsServer.IsSubtitlesEnabled();
-AccessibilitySettingsServer.SubtitlesEnabledChanged += () => SubtitleServer.Enabled = AccessibilitySettingsServer.IsSubtitlesEnabled();
+AccessibilitySettingsServer.SubtitlesEnabledChanged += enabled => SubtitleServer.Enabled = enabled;
 ```
 
 **C++ (GDExtension)**
@@ -313,5 +313,5 @@ if (!check->is_valid()) {
 - Play a subtitle in a scene without timing code: [Subtitle Player](Subtitle-Player)
 - Classes: [Subtitle](Class-Subtitle), [SubtitleSegment](Class-SubtitleSegment), [SubtitleValidation](Class-SubtitleValidation), [SubtitleServer](Class-SubtitleServer)
 - Issues: [#227](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/227), [#233](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/233) (formats), tracker [#230](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/230)
-- Test project: [`227-feature-subtitles`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/227-feature-subtitles), [`233-feature-subtitle-formats`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/233-feature-subtitle-formats) (a sample file in every format)
+- Test project: [`subtitles`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/subtitles) (a sample file in every format)
 

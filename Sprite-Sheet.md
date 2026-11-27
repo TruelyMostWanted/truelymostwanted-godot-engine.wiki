@@ -87,7 +87,7 @@ atlas->set_region("gold", Rect2i(0, 16, 16, 16));
 
 ## Build animations from regions
 
-`create_sprite_frames(prefix, fps)` builds a `SpriteFrames` from the regions whose names start with `prefix`. The animation name is the region name without trailing number and separator (`walk_0`, `walk_1`, `walk_10` → `walk`); frames are sorted numerically. With an empty prefix every name group becomes an animation; regions without a number become one-frame animations.
+`create_sprite_frames(prefix, fps)` builds a `SpriteFrames` from the regions whose names start with `prefix`. The animation name is the region name without trailing number and separator (`walk_0`, `walk_1`, `walk_10` → `walk`); frames are sorted numerically. The sheet needs regions named `walk_0`, `walk_1`, ... for the snippet to play something; with no matching region, `create_sprite_frames()` gives no animation and `play("walk")` does nothing. With an empty prefix every name group becomes an animation; regions without a number become one-frame animations.
 
 **GDScript**
 ```gdscript

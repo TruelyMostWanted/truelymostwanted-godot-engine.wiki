@@ -321,7 +321,7 @@ Ref<DataValidation> result = schema->validate(Dictionary(JSON::parse_string(text
 result->resolve_lines(text);
 ```
 
-The `enemies.json` of the [JSON](JSON) guide fails here: `drops` is required by the short form, and the Bat has none, plus a `flying` key the schema does not know. Set `required` to `false` on optional fields, or use **Allow** for extra keys.
+The `enemies.json` of the [JSON](JSON) guide fails here: `drops` is required by the short form, and the Bat has none, plus a `flying` key the schema does not know. Set `required` to `false` on optional fields, or use **Allow** for extra keys. An unknown key is reported once per row that has it. Issues for a missing field have no text position, so they keep line -1 after `resolve_lines()`.
 
 ### Validate YAML and TOML
 

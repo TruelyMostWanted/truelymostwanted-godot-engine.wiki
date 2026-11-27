@@ -62,9 +62,10 @@ for (int i = 0; i < enemies.size(); i++) {
 ## Further
 
 - `find_children()` in GDScript takes a class name, not an interface. GDScript has no interfaces; use a common base class or a group (`get_tree().get_nodes_in_group()`).
+- `find_children()` also returns internal children; `FindChildren<T>()` skips them unless `includeInternal` is `true`.
 - The C# methods walk the tree in C#; for very large trees and frequent calls, keep the result instead of searching every frame.
 
 - Issue: [#239](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/239)
-- Test project: [`239-feature-csharp-children-of-type`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/239-feature-csharp-children-of-type)
+- Test project: [`children-of-a-type`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/children-of-a-type)
 - Class: [Node](Class-Node) (C# additions)
 

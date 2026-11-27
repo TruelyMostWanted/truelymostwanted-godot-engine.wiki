@@ -25,7 +25,7 @@ Full API: [ResourceLoader](Class-ResourceLoader).
 
 **GDScript**
 ```gdscript
-var files := ResourceLoader.get_cached_paths().filter(func(p: String) -> bool: return not p.contains("::"))
+var files := Array(ResourceLoader.get_cached_paths()).filter(func(p: String) -> bool: return not p.contains("::"))
 $Overlay.text = "%d resources loaded, %d scenes" % [files.size(), ResourceLoader.get_cached_paths_with_extension("tscn").size()]
 ```
 
@@ -57,7 +57,7 @@ Start with the most selective filter in C++, then check the rest in your code.
 
 **GDScript**
 ```gdscript
-var textures := ResourceLoader.get_cached_paths_in_directory("res://levels/forest/").filter(
+var textures := Array(ResourceLoader.get_cached_paths_in_directory("res://levels/forest/")).filter(
 		func(p: String) -> bool: return ResourceLoader.get_cached_ref(p) is Texture2D)
 ```
 

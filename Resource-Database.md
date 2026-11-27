@@ -97,7 +97,7 @@ The type may be a native class or a `class_name`; subclasses match.
 **GDScript**
 ```gdscript
 var swords := ResourceDatabase.find_resources("%sword%", "Item")
-var item_keys := ResourceDatabase.find_keys("items/%")
+var item_keys := ResourceDatabase.find_keys("%items/%")
 if ResourceDatabase.add_resource_if_missing("player/stats", Stats.new()):
 	print("stored")
 ```
@@ -105,7 +105,7 @@ if ResourceDatabase.add_resource_if_missing("player/stats", Stats.new()):
 **C#**
 ```csharp
 var swords = ResourceDatabase.FindResources("%sword%", "Item");
-string[] itemKeys = ResourceDatabase.FindKeys("items/%");
+string[] itemKeys = ResourceDatabase.FindKeys("%items/%");
 if (ResourceDatabase.AddResourceIfMissing("player/stats", new Stats()))
 {
     GD.Print("stored");
@@ -116,7 +116,7 @@ if (ResourceDatabase.AddResourceIfMissing("player/stats", new Stats()))
 ```cpp
 ResourceDatabase *database = ResourceDatabase::get_singleton();
 TypedArray<Resource> swords = database->find_resources("%sword%", "Item");
-PackedStringArray item_keys = database->find_keys("items/%");
+PackedStringArray item_keys = database->find_keys("%items/%");
 ```
 
 ## Free the resources of a level

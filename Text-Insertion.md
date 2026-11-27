@@ -315,6 +315,10 @@ In a translated game the text `Greetings, {player_name}!` comes from a catalog i
 `register_modifier(name, callable)` adds a modifier: it gets the value and returns the new one. The built-in names can't be replaced.
 
 ```gdscript
+func to_roman(number: int) -> String:
+	var numerals: Array[String] = ["", "I", "II", "III", "IV", "V"]
+	return numerals[number]
+
 TextInsertionServer.register_modifier(&"roman", func(value): return to_roman(int(value)))
 print(TextInsertionServer.insert("Chapter {chapter:roman}", { "chapter": 4 }))  # Chapter IV
 ```

@@ -118,7 +118,7 @@ graph->update_cells(cells);
 
 ## Diagonal steps and corner cutting
 
-`neighbor_mode` chooses between steps across sides only (default) and steps across sides and corners. On square and diamond-isometric maps, `diagonal_mode` (the `AStarGrid2D` enum) decides when a corner step is allowed; the default `DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES` never cuts the corner of a wall. Half-offset and hexagon maps have no corner neighbors.
+`neighbor_mode` chooses between steps across sides only (default) and steps across sides and corners. On square and diamond-isometric maps, `diagonal_mode` (the `AStarGrid2D` enum) decides when a corner step is allowed; the default `DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES` never cuts the corner of a wall. Half-offset and hexagon maps have no corner neighbors. The snippets change the `options` resource you passed to `create()`, then call `update_all()`.
 
 **GDScript**
 ```gdscript
@@ -156,9 +156,9 @@ func _get_cell_cost(cell: Vector2i, tile_data: TileData) -> float:
 	return 2.0 if tile_data and tile_data.terrain == 1 else 1.0 # Shallow water is slow.
 
 # Usage:
-var graph := RiverGraph.new()
-graph.set_layer(ground)
-graph.update_all()
+var river_graph := RiverGraph.new()
+river_graph.set_layer(ground)
+river_graph.update_all()
 ```
 
 **C#**
@@ -212,7 +212,7 @@ See what the graph sees, in the editor and in the game: [Tile Map Path Graph Deb
 - Debug overlay in the TileMap editor and at runtime: [Tile Map Path Graph Debug](Tile-Map-Path-Graph-Debug)
 - Classes: [TileMapPathGraph](Class-TileMapPathGraph), [TileMapPathGraphOptions](Class-TileMapPathGraphOptions), [TileMapLayer](Class-TileMapLayer), [TileSet](Class-TileSet)
 - Issues: [#262](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/262) (decision), [#282](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/282), [#283](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/283) (debug overlay)
-- Test project: [`282-feature-tile-map-path-graph`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/282-feature-tile-map-path-graph)
+- Test project: [`tile-map-pathfinding`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/tile-map-pathfinding)
 
 ### Platforms
 

@@ -138,7 +138,7 @@ var catalog := TextLocalizationCatalog.new()
 catalog.load_from_file("res://localization/ui.csv")
 
 var before := catalog.get_entry(&"menu.play")
-print(before)  # { "en": "Play", "de": "Spielen", "_notes": "Main menu button" }
+print(before)  # { "_notes": "Main menu button", "en": "Play", "de": "Spielen" }
 catalog.set_entry(&"menu.play", { "en": "Start", "de": "Starten" })
 catalog.set_entry(&"menu.play", before)  # Undo: the old entry restores the key.
 
@@ -174,14 +174,14 @@ FileAccess.open("res://localization/ui.pot", FileAccess.WRITE).store_string(cata
 var catalog = new TextLocalizationCatalog();
 catalog.LoadFromFile("res://localization/ui.csv");
 
-var before = catalog.GetEntry("menu.play", "");
+var before = catalog.GetEntry("menu.play");
 GD.Print(before);
-catalog.SetEntry("menu.play", new Godot.Collections.Dictionary { { "en", "Start" }, { "de", "Starten" } }, "");
-catalog.SetEntry("menu.play", before, ""); // Undo.
+catalog.SetEntry("menu.play", new Godot.Collections.Dictionary { { "en", "Start" }, { "de", "Starten" } });
+catalog.SetEntry("menu.play", before); // Undo.
 
-var entry = catalog.GetEntry("menu.quit", "");
-catalog.RemoveKey("menu.quit", "");
-catalog.SetEntry("menu.exit", entry, "");
+var entry = catalog.GetEntry("menu.quit");
+catalog.RemoveKey("menu.quit");
+catalog.SetEntry("menu.exit", entry);
 
 catalog.SetNote("menu.play", "Main menu button", "", "notes");
 catalog.SetNote("menu.play", "12", "", "max_length"); // Column _max_length.
@@ -197,7 +197,7 @@ for (int i = 0; i < result.GetIssueCount(); i++)
 var csvOptions = new SerializerOptions { CsvDelimiter = ";" };
 GD.Print(catalog.ToText(ResourceTextSerializer.Format.Csv, csvOptions));
 using var file = FileAccess.Open("res://localization/ui.pot", FileAccess.ModeFlags.Write);
-file.StoreString(catalog.ToPo(""));
+file.StoreString(catalog.ToPo());
 ```
 
 **C++ (GDExtension)**
@@ -283,7 +283,7 @@ public partial class FillMissing : Node
         GD.Print($"fr after: {catalog.GetTranslatedCount("fr")} of {catalog.KeyCount} translated");
         catalog.SaveToFile("user://ui_filled.csv");
         using var file = FileAccess.Open("user://ui.pot", FileAccess.ModeFlags.Write);
-        file.StoreString(catalog.ToPo(""));
+        file.StoreString(catalog.ToPo());
     }
 }
 ```
@@ -334,7 +334,7 @@ Issue: #346
 
 ## Measurements
 
-Benchmark: `godot-custom-build-project/godot-project/346-feature-localization-editor` (check scripts, BENCH lines).
+Benchmark: `godot-custom-build-project/godot-project/localization-editor` (check scripts, BENCH lines).
 
 | Metric | GDScript | C# |
 |---|---|---|

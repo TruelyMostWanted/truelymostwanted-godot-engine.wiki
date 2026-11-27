@@ -29,7 +29,7 @@ Goal: a merchant says hello, the player can buy a sword (needs 10 gold), ask for
 4. **Add a DialogueLineNode**: `speaker = merchant`, `speaker_name = "Merchant"`, `text = "Welcome, traveler!"`. Connect `Start.out` to `in`.
 5. **Add a DialogueChoiceNode** and three options: `buy` ("Buy a sword", condition `gold >= 10`), `chat` ("Any news?", `once` on), and one without a name ("Bye", no condition: the fallback). Connect `line.out` to `in`.
 6. **Add two End nodes** ([FlowEndNode](Class-FlowEndNode)) named `bought` and `bye`.
-7. **Connect the outputs**: `buy` to `bought`, `option_2` (the unnamed option) to `bye`. Connect `chat` back to the choice `in` (or to a news line first).
+7. **Connect the outputs**: `buy` to `bought`, `option_2` (the unnamed option) to `bye`. A node can't connect to itself, so connect `chat` to a news line, and the news line back to the choice `in`.
 8. **Add a FlowGraphPlayer** to a scene and set its `graph` to `shop.tres`.
 9. **Add a Control dialogue box** that connects to `node_waiting`. It shows the line and a Continue button that calls `advance()`, or the available options as buttons that call `choose(index)`.
 10. **Test**: run the scene, call `player.play()` (or enable `autostart`). Raise `gold` with `set_variable()` and the Buy option turns on.
@@ -78,11 +78,16 @@ func make_shop_graph() -> FlowGraph:
 	var left := FlowEndNode.new()
 	left.end_name = &"bye"
 	var left_id := graph.add_node(left)
+	var news := DialogueLineNode.new()
+	news.speaker = &"merchant"
+	news.text = "The king is coming."
+	var news_id := graph.add_node(news)
 
 	graph.connect_nodes(start, &"out", hello_id, &"in")
 	graph.connect_nodes(hello_id, &"out", choice_id, &"in")
 	graph.connect_nodes(choice_id, &"buy", bought_id, &"in")
-	graph.connect_nodes(choice_id, &"chat", choice_id, &"in")
+	graph.connect_nodes(choice_id, &"chat", news_id, &"in") # A node can't connect to itself: back through a line.
+	graph.connect_nodes(news_id, &"out", choice_id, &"in")
 	graph.connect_nodes(choice_id, choice.get_option_port(2), left_id, &"in")
 	return graph
 ```
@@ -149,11 +154,13 @@ public static FlowGraph MakeShopGraph()
     int choiceId = graph.AddNode(choice);
     int bought = graph.AddNode(new FlowEndNode { EndName = "bought" });
     int left = graph.AddNode(new FlowEndNode { EndName = "bye" });
+    int news = graph.AddNode(new DialogueLineNode { Speaker = "merchant", Text = "The king is coming." });
 
     graph.ConnectNodes(start, "out", hello, "in");
     graph.ConnectNodes(hello, "out", choiceId, "in");
     graph.ConnectNodes(choiceId, "buy", bought, "in");
-    graph.ConnectNodes(choiceId, "chat", choiceId, "in");
+    graph.ConnectNodes(choiceId, "chat", news, "in"); // A node can't connect to itself: back through a line.
+    graph.ConnectNodes(news, "out", choiceId, "in");
     graph.ConnectNodes(choiceId, choice.GetOptionPort(2), left, "in");
     return graph;
 }
@@ -189,7 +196,7 @@ public partial class DialogueBox : VBoxContainer
         if (node is DialogueLineNode line)
         {
             _speakerLabel.Text = line.GetTranslatedSpeakerName();
-            _textLabel.Text = line.GetTranslatedText().Format(_player.GetPlayback().GetBlackboard().Variables);
+            _textLabel.Text = TextInsertionServer.Insert(line.GetTranslatedText(), _player.GetPlayback().GetBlackboard().Variables);
         }
         else if (node is DialogueChoiceNode)
         {
@@ -265,11 +272,17 @@ Ref<FlowGraph> make_shop_graph() {
 	left.instantiate();
 	left->set_end_name("bye");
 	int left_id = graph->add_node(left);
+	Ref<DialogueLineNode> news;
+	news.instantiate();
+	news->set_speaker("merchant");
+	news->set_text("The king is coming.");
+	int news_id = graph->add_node(news);
 
 	graph->connect_nodes(start_id, "out", hello_id, "in");
 	graph->connect_nodes(hello_id, "out", choice_id, "in");
 	graph->connect_nodes(choice_id, "buy", bought_id, "in");
-	graph->connect_nodes(choice_id, "chat", choice_id, "in");
+	graph->connect_nodes(choice_id, "chat", news_id, "in"); // A node can't connect to itself: back through a line.
+	graph->connect_nodes(news_id, "out", choice_id, "in");
 	graph->connect_nodes(choice_id, choice->get_option_port(2), left_id, "in");
 	return graph;
 }
@@ -439,7 +452,7 @@ player->get_playback()->set_state(ResourceLoader::get_singleton()->load("user://
 - **Text.** `text` and option texts are either a sentence in the source language or a translation key (`SHOP_HELLO`) for CSV translations. There are no separate keys per node.
 - **Context.** `translation_context` on a line and on a choice node separates texts that are equal in the source language but differ in translation.
 - **Read translated.** `line.get_translated_text()` and `line.get_translated_speaker_name()` use `Object.tr()` with the context. Option labels in `get_available_exits()` are already translated.
-- **Variables in text.** Write `"You have {gold} gold."`. The engine does not format it; the UI calls `String.format()` with the blackboard variables, as in the dialogue box above.
+- **Variables in text.** Write `"You have {gold} gold."`. The engine does not format it; the UI calls `String.format()` with the blackboard variables, as in the dialogue box above. In C#, which has no `String.format()`, use `TextInsertionServer.Insert(text, variables)`.
 - **POT generation.** Add the graph files (`.tres`, `.res` or `.mmd`) to Project Settings > Localization > POT Generation. The editor collects `text`, `speaker_name` and option texts, with the context and a comment ("Speaker: merchant"). `.mmd` files need the Mermaid loader of [Flow Graph Formats](Flow-Graph-Formats) to load.
 - **Script node types.** A script that extends `DialogueLineNode` (or any `FlowNode`) adds strings with `_get_translatable_strings()`. They are added to the built-in strings; they do not replace them.
 - **Any resource.** The POT parser (`ResourceTranslationParserPlugin`, editor only, not exposed to scripts) works for any resource with a `get_translatable_strings()` method, native or script. Each entry is `[msgid, msgctxt, plural, comment]`.
@@ -521,7 +534,7 @@ label.text = line.get_translated_text().format(playback.get_blackboard().get_var
 **C#**
 ```csharp
 TranslationServer.SetLocale("de");
-label.Text = line.GetTranslatedText().Format(playback.GetBlackboard().Variables);
+label.Text = TextInsertionServer.Insert(line.GetTranslatedText(), playback.GetBlackboard().Variables);
 ```
 
 **C++ (GDExtension)**

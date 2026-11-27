@@ -222,27 +222,27 @@ A prefix whose folder is inside `res://` or `user://` is passed on as that engin
 
 **GDScript**
 ```gdscript
-PathPrefixServer.register_prefix_folder("streaming://", "res://streaming_assets")
-print(PathPrefixServer.resolve_engine_path("streaming://levels/a.json")) # Prints res://streaming_assets/levels/a.json
-var level := load("streaming://levels/a.tres")
+PathPrefixServer.register_prefix_folder("levels://", "res://levels")
+print(PathPrefixServer.resolve_engine_path("levels://a.json")) # Prints res://levels/a.json
+var level := load("levels://a.tres")
 ```
 
 **C#**
 ```csharp
-PathPrefixServer.RegisterPrefixFolder("streaming://", "res://streaming_assets");
-GD.Print(PathPrefixServer.ResolveEnginePath("streaming://levels/a.json")); // Prints res://streaming_assets/levels/a.json
-Resource level = GD.Load("streaming://levels/a.tres");
+PathPrefixServer.RegisterPrefixFolder("levels://", "res://levels");
+GD.Print(PathPrefixServer.ResolveEnginePath("levels://a.json")); // Prints res://levels/a.json
+Resource level = GD.Load("levels://a.tres");
 ```
 
 **C++ (GDExtension)**
 ```cpp
 PathPrefixServer *server = PathPrefixServer::get_singleton();
-server->register_prefix_folder("streaming://", "res://streaming_assets");
-UtilityFunctions::print(server->resolve_engine_path("streaming://levels/a.json")); // Prints res://streaming_assets/levels/a.json
-Ref<Resource> level = ResourceLoader::get_singleton()->load("streaming://levels/a.tres");
+server->register_prefix_folder("levels://", "res://levels");
+UtilityFunctions::print(server->resolve_engine_path("levels://a.json")); // Prints res://levels/a.json
+Ref<Resource> level = ResourceLoader::get_singleton()->load("levels://a.tres");
 ```
 
-Chains are followed (`levels://` to `streaming://levels` to `res://streaming_assets/levels`). `FileAccess.get_path()` and `Resource.resource_path` then show the `res://` path. A resource loaded through a prefix into `user://` keeps its prefixed path, so references between mod files stay portable.
+Chains are followed (`levels://` to `streaming://levels` to `res://streaming_assets/levels` (`streaming://` is the prefix of [Streaming Assets](Streaming-Assets) when that feature is on)). `FileAccess.get_path()` and `Resource.resource_path` then show the `res://` path. A resource loaded through a prefix into `user://` keeps its prefixed path, so references between mod files stay portable.
 
 ## Reference
 

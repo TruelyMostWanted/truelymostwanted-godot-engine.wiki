@@ -87,7 +87,7 @@ TranslationServer.clear_locale_for(&"audio")  # Voices English again.
 ```
 **C#**
 ```csharp
-TranslationServer.Singleton.LocaleChanged += (channel, locale, previous) =>
+TranslationServer.LocaleChanged += (channel, locale, previous) =>
     GD.Print($"[{channel}] {previous} -> {locale}");
 
 TranslationServer.SetLocale("en");
@@ -119,14 +119,14 @@ A control follows the channel named by its translation domain. The main domain i
 
 **GDScript**
 ```gdscript
-$SubtitleLabel.translation_domain = &"subtitles"  # Follows the subtitles locale.
-$TutorialLabel.translation_domain = &"tutorial"  # A custom channel: the domain "tutorial".
+$SubtitleLabel.set_translation_domain(&"subtitles")  # Follows the subtitles locale.
+$TutorialLabel.set_translation_domain(&"tutorial")  # A custom channel: the domain "tutorial".
 TranslationServer.set_locale_for(&"tutorial", "fr")
 ```
 **C#**
 ```csharp
-GetNode<Label>("SubtitleLabel").TranslationDomain = "subtitles"; // Follows the subtitles locale.
-GetNode<Label>("TutorialLabel").TranslationDomain = "tutorial"; // A custom channel: the domain "tutorial".
+GetNode<Label>("SubtitleLabel").SetTranslationDomain("subtitles"); // Follows the subtitles locale.
+GetNode<Label>("TutorialLabel").SetTranslationDomain("tutorial"); // A custom channel: the domain "tutorial".
 TranslationServer.SetLocaleFor("tutorial", "fr");
 ```
 **C++ (GDExtension)**
@@ -149,7 +149,7 @@ LanguageSettingsServer.set_locale_for(&"interface", "de")
 LanguageSettingsServer.set_locale_for(&"audio", "ja")
 LanguageSettingsServer.set_locale_for(&"subtitles", "fr")
 print(LanguageSettingsServer.get_locale_for(&"audio"))  # ja: the stored value.
-print(TranslationServer.get_locale_for(&"audio"))  # ja: the active locale.
+print(TranslationServer.get_locale_for(&"audio"))  # ja only if a voice catalog for ja exists, else the language.
 LanguageSettingsServer.set_locale_for(&"audio", "")  # Same as language.
 LanguageSettingsServer.save()
 ```
@@ -160,7 +160,7 @@ LanguageSettingsServer.SetLocaleFor("interface", "de");
 LanguageSettingsServer.SetLocaleFor("audio", "ja");
 LanguageSettingsServer.SetLocaleFor("subtitles", "fr");
 GD.Print(LanguageSettingsServer.GetLocaleFor("audio")); // ja: the stored value.
-GD.Print(TranslationServer.GetLocaleFor("audio")); // ja: the active locale.
+GD.Print(TranslationServer.GetLocaleFor("audio")); // ja only if a voice catalog for ja exists, else the language.
 LanguageSettingsServer.SetLocaleFor("audio", ""); // Same as language.
 LanguageSettingsServer.Singleton.Save();
 ```

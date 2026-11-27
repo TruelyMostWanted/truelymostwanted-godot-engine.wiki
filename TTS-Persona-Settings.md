@@ -56,7 +56,7 @@ default=true
 
 ## Using the API
 
-The examples assume the game added the personas `narrator` and `guard`. Each change reaches `TTSServer` at once and is saved at the end of the frame; with `apply_mode = APPLY_MODE_MANUAL`, changes wait for `apply()`. In C#, `Apply()`, `Save()` and `Load()` of the base class go through `Singleton`. The C++ examples use `call()`, because godot-cpp only has classes for this engine's own types if you regenerate `extension_api.json` with it; they are not compiled for this page.
+The examples assume the game added the personas `narrator` and `guard` with `TTSServer.add_persona()`, see [The personas of the game](#the-personas-of-the-game). Each change reaches `TTSServer` at once and is saved at the end of the frame; with `apply_mode = APPLY_MODE_MANUAL`, changes wait for `apply()`. In C#, `Apply()`, `Save()` and `Load()` of the base class go through `Singleton`. The C++ examples use `call()`, because godot-cpp only has classes for this engine's own types if you regenerate `extension_api.json` with it; they are not compiled for this page.
 
 **GDScript**
 ```gdscript

@@ -33,7 +33,7 @@ Only the cells on screen are drawn. The graph is rebuilt after each paint stroke
 3. In `_draw()`, call `graph.draw_debug(get_canvas_item())`.
 4. Connect `updated` to `queue_redraw` so the overlay follows `update_cells()` and `update_all()`.
 
-`draw_debug()` works in every build. Guard it yourself, for example with `OS.is_debug_build()` or a debug menu toggle.
+`path_graph_options.tres` is a `TileMapPathGraphOptions` resource you save in your project (or build the options in code, see [Tile Map Pathfinding](Tile-Map-Pathfinding)). `draw_debug()` works in every build. Guard it yourself, for example with `OS.is_debug_build()` or a debug menu toggle.
 
 **GDScript**
 ```gdscript

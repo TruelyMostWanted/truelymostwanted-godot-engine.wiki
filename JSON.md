@@ -60,7 +60,7 @@ for enemy in file.data["enemies"]:
 
 var json := JSON.new()
 if json.parse('{"name": ') != OK:
-	print(json.get_error_line(), ": ", json.get_error_message()) # The message is "Expected value, got 'EOF'".
+	print(json.get_error_line(), ": ", json.get_error_message()) # 0: Expected value, got 'EOF'
 ```
 
 **C#**

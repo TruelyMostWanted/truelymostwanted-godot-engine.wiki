@@ -242,7 +242,7 @@ func _on_channel_started(channel: StringName, index: int, stream_path: String) -
 ```csharp
 public override void _Ready()
 {
-    AudioMixerServer.ChannelStarted += (channel, index, streamPath) =>
+    AudioMixerServer.Singleton.ChannelStarted += (channel, index, streamPath) =>
     {
         if (channel == "music")
         {
@@ -288,7 +288,7 @@ func play_dialog_line(path: String) -> void:
 **C#**
 ```csharp
 AudioMixerServer.AddChannel(new AudioMixerChannel { ChannelName = "music", DuckOnTts = true, DuckVolumeDb = -15.0f });
-TTSServer.Speak("Welcome back!");
+TtsServer.Speak("Welcome back!");
 
 private async void PlayDialogLine(string path)
 {

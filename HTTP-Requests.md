@@ -17,7 +17,7 @@ Describe a web request once, as a resource, and send it from anywhere with diffe
 
 ## How it works
 
-When a target is sent, every `{name}` in `url`, `headers`, `query` and the body is replaced by the matching entry of a `variables` dictionary; unknown placeholders stay as they are. The query is URI-encoded, placeholders in `url` are not (they may hold a host or several path segments), so put user input into `query`. The body type decides the encoding and the `Content-Type`: text, JSON, URL-encoded form or binary. The node's new signal `response_received` delivers an `HTTPResponse` with result, status code, headers and body, for every request, also for `request()`. In C#, the classes are called `HttpRequestTarget` and `HttpResponse`.
+When a target is sent, every `{name}` in `url`, `headers`, `query` and the body is replaced by the matching entry of a `variables` dictionary; unknown placeholders stay as they are. The query is URI-encoded, placeholders in `url` are not (they may hold a host or several path segments), so put user input into `query`. The body type decides the encoding and the `Content-Type`: text, JSON, URL-encoded form or binary. The node's new signal `response_received` delivers an `HTTPResponse` with result, status code, headers and body, for every request, also for `request()`. The keys of `HTTPResponse.headers` are lowercase (`response.get_header("X-Echo")` ignores the case), and `get_json()` returns numbers as floats. In C#, the classes are called `HttpRequestTarget` and `HttpResponse`.
 
 Full API: [HTTPRequestTarget](Class-HTTPRequestTarget), [HTTPResponse](Class-HTTPResponse), [HTTPRequest](Class-HTTPRequest).
 
@@ -174,7 +174,7 @@ https://example.com/api/players/7?page=2&q=red%20apple
 
 ## Give one request a shorter timeout
 
-`timeout`, `accept_gzip` and `max_redirects` of a target replace the node's values for that request only.
+`timeout`, `accept_gzip` (C#: `AcceptGZip`) and `max_redirects` of a target replace the node's values for that request only.
 
 **GDScript**
 ```gdscript

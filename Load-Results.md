@@ -79,6 +79,8 @@ if not saved.ok:
 	push_error(saved.error_message)
 ```
 
+A path in a folder that doesn't exist, or a path without a resource extension, gives `ERR_CANT_OPEN`.
+
 **C#**
 ```csharp
 if (!ResourceSaver.TrySave(settings, "user://settings.tres", out Error error))

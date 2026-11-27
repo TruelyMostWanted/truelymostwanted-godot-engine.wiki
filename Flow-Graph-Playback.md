@@ -263,7 +263,7 @@ playback.travel(7, FlowGraphPlayback.TRAVEL_MODE_TELEPORT)
 
 **C#**
 ```csharp
-GD.Print(playback.GetTravelPath(7));
+GD.Print(string.Join(", ", playback.GetTravelPath(7)));
 playback.Travel(7);
 playback.Travel(7, FlowGraphPlayback.TravelMode.Teleport);
 ```
@@ -277,7 +277,7 @@ playback->travel(7, FlowGraphPlayback::TRAVEL_MODE_TELEPORT);
 
 ## Variables and the blackboard
 
-Values live in a [FlowBlackboard](Class-FlowBlackboard). A playback always has one (`playback.blackboard`); `start()` and subgraph entry add the variables the graph declares (`FlowGraph.variables`) with their default value, existing values are kept. Share one blackboard between players (`FlowGraphPlayer.blackboard`) to exchange state such as quest flags. [FlowSetVariableNode](Class-FlowSetVariableNode) writes, [FlowGetVariableNode](Class-FlowGetVariableNode) reads; the game uses `set_variable()` / `get_variable()`.
+Values live in a [FlowBlackboard](Class-FlowBlackboard). A playback always has one (`playback.blackboard`); `start()` and subgraph entry add the variables the graph declares (`FlowGraph.variables`) with their default value, existing values are kept. Share one blackboard between players (`FlowGraphPlayer.blackboard`) to exchange state such as quest flags. [FlowSetVariableNode](Class-FlowSetVariableNode) writes (it warns if the variable is not declared in `FlowGraph.variables`), [FlowGetVariableNode](Class-FlowGetVariableNode) reads; the game uses `set_variable()` / `get_variable()`.
 
 **GDScript**
 ```gdscript
@@ -390,7 +390,7 @@ On top of the editor-facing virtuals from [Flow Graphs](Flow-Graphs), a node typ
 | `_evaluate_output(playback, port) -> Variant` | default value of the port | The value of a data output, computed on each read. |
 | `_process_waiting(playback, delta) -> bool` | not used | Return `true` when the wait is over. Defining it makes the player process. |
 
-The enum is `FlowGraphPlayback.EnterResult` (`ENTER_RESULT_CONTINUE`, `ENTER_RESULT_WAIT`, `ENTER_RESULT_END`). A script override replaces the built-in behavior of the node type.
+The enum is `FlowGraphPlayback.EnterResult` (`ENTER_RESULT_CONTINUE`, `ENTER_RESULT_WAIT`, `ENTER_RESULT_END`). A script override replaces the built-in behavior of the node type. `get_node_memory()` and `set_node_memory()` work only inside these virtuals. Unconnected data inputs give `null`, so a node like `AddNode` below needs both inputs connected.
 
 **GDScript** (a data node, and a node that branches on a variable)
 ```gdscript
@@ -407,7 +407,7 @@ func _evaluate_output(playback: FlowGraphPlayback, port: StringName) -> Variant:
 	return playback.get_input_value("a") + playback.get_input_value("b")
 ```
 ```gdscript
-class_name HasItemNode
+class_name ItemCheckNode
 extends FlowNode
 
 @export var item: StringName
@@ -441,7 +441,7 @@ public partial class AddNode : FlowNode
 }
 
 [GlobalClass]
-public partial class HasItemNode : FlowNode
+public partial class ItemCheckNode : FlowNode
 {
     [Export] public StringName Item { get; set; }
 

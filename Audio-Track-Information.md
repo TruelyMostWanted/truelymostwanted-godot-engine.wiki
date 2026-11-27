@@ -501,7 +501,7 @@ Issues: #363
 
 ## Measurements
 
-Windows 11, editor build, 2026-11-27. 100 generated MP3 files (ID3v2.3 tag with a 500×500 JPEG cover, 40 audio frames each), 2 runs. Script: `godot-custom-build-project/godot-project/363-feature-audio-stream-track-info/measure_track_info.gd`.
+Windows 11, editor build, 2026-11-27. 100 generated MP3 files (ID3v2.3 tag with a 500×500 JPEG cover, 40 audio frames each), 2 runs. Script: `godot-custom-build-project/godot-project/audio-track-information/scripts/gd/measure_track_info.gd`.
 
 | Measurement | Run 1 (ms per file) | Run 2 (ms per file) |
 |---|---|---|

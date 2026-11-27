@@ -26,7 +26,7 @@ A preset sets values of [Render Quality](Render-Quality-Settings), [Texture](Tex
 
 ## The preset resource
 
-A `GraphicsPreset` has a name and one settings resource per domain; an empty domain stays as it is. Save it as a `.tres` in `res://` and list it in **Presets**. This "Cinematic" preset changes only quality and shadows; a preset named like a built-in one replaces it.
+A `GraphicsPreset` has a name and one settings resource per domain; an empty domain stays as it is. Save it as a `.tres` in `res://` and list it in **Presets**. The built-in presets are Low, Medium, High and Ultra; "Cinematic" below is an example you add yourself. It changes only quality and shadows; a preset named like a built-in one replaces it.
 
 ![Inspector of a GraphicsPreset "Cinematic" with RenderQualitySettings and ShadowSettings, texture and effect empty](images/Graphics-Presets/insp-graphics-preset.png)
 

@@ -227,5 +227,5 @@ Issue: #251
 - Class: [ViewportServer](Class-ViewportServer)
 - Graphics settings servers: [RenderQualitySettingsServer](Class-RenderQualitySettingsServer), [ShadowSettingsServer](Class-ShadowSettingsServer), [TextureSettingsServer](Class-TextureSettingsServer), enum `ViewportTargetMode` in [SettingsServer](Class-SettingsServer)
 - Issue: [#251](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/251) (concept: [#242](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/242))
-- Test project: [`251-feature-viewport-server`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/251-feature-viewport-server)
+- Test project: [`viewport-registry`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/viewport-registry)
 

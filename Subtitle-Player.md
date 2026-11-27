@@ -128,7 +128,7 @@ player->connect("segment_changed", callable_mp(this, &MyScene::_on_segment_chang
 
 ## Show the text and play
 
-Add a `Label` named `SubtitleLabel` and connect `segment_changed` to a script that sets its text. Then play, pause and stop the voice as usual; the subtitle player follows.
+Add a `Label` named `SubtitleLabel` and connect `segment_changed` to a script that sets its text. The path `Voice/SubtitlePlayer` below exists when the node was added with the **Add SubtitlePlayer** button; a player created in code has no such name, so keep the reference or set its `name`. Then play, pause and stop the voice as usual; the subtitle player follows.
 
 **GDScript**
 ```gdscript
@@ -534,11 +534,11 @@ The playback reports every segment. It does not check `SubtitleServer.enabled` o
 - Classes: [SubtitlePlayer](Class-SubtitlePlayer), [SubtitlePlayback](Class-SubtitlePlayback), [Subtitle](Class-Subtitle), [SubtitleSegment](Class-SubtitleSegment), [SubtitleServer](Class-SubtitleServer), [AudioStream](Class-AudioStream), [AudioStreamPlayer](Class-AudioStreamPlayer), [AudioStreamPlayer2D](Class-AudioStreamPlayer2D), [AudioStreamPlayer3D](Class-AudioStreamPlayer3D), [VideoStream](Class-VideoStream), [VideoStreamPlayer](Class-VideoStreamPlayer)
 - Guide: [Subtitles](Subtitles), [Audio Player and Playlist](Audio-Player-Fades-And-Playlists)
 - Issues: [#322](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/322), [#260](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/260), tracker [#230](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/230)
-- Test project: [`260-feature-subtitle-player`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/260-feature-subtitle-player)
+- Test project: [`subtitle-player`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/subtitle-player)
 
 ## Measurements
 
-Windows 11, editor build, 2026-11-27, headless, 2 runs. 100 `AudioStreamPlayer`s, each with a synced `SubtitlePlayer`. Script: `godot-custom-build-project/godot-project/322-feature-subtitle-paths/measure_subtitle_paths.gd`.
+Windows 11, editor build, 2026-11-27, headless, 2 runs. 100 `AudioStreamPlayer`s, each with a synced `SubtitlePlayer`. Script: `godot-custom-build-project/godot-project/subtitle-player/scripts/gd/measure_subtitle_paths.gd`.
 
 | Case | Run 1 | Run 2 |
 |---|---|---|

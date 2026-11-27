@@ -117,7 +117,7 @@ tile_set.tile_layout = TileSet.TILE_LAYOUT_DIAMOND_RIGHT
 tile_set.swap_x_and_y_axis = true
 $TileMapLayer.tile_set = tile_set
 
-var cell := $TileMapLayer.local_to_map($TileMapLayer.get_local_mouse_position())
+var cell: Vector2i = $TileMapLayer.local_to_map($TileMapLayer.get_local_mouse_position())
 print("Clicked cell: ", cell) # +X towards the bottom right, +Y towards the top right.
 ```
 
@@ -186,10 +186,11 @@ layer->convert_cell_coordinates(old_layout, old_swap, old_flip_x, old_flip_y);
 
 ## Layout coordinates
 
-The coordinates of `tile_layout` alone, before the coordinate system, are called layout coordinates. `map_to_layout_coords()` and `layout_to_map_coords()` convert between both. `TileMapPattern` stores layout coordinates, so a copied pattern keeps its shape whatever the axes are.
+The coordinates of `tile_layout` alone, before the coordinate system, are called layout coordinates. `map_to_layout_coords()` and `layout_to_map_coords()` convert between both. `TileMapPattern` stores layout coordinates, so a copied pattern keeps its shape whatever the axes are. The values below assume `flip_y` is off.
 
 **GDScript**
 ```gdscript
+tile_set.flip_y = false
 tile_set.swap_x_and_y_axis = true
 tile_set.flip_x = true
 print(tile_set.layout_to_map_coords(Vector2i(1, 2))) # (-2, 1)
@@ -198,6 +199,7 @@ print(tile_set.map_to_layout_coords(Vector2i(-2, 1))) # (1, 2)
 
 **C#**
 ```csharp
+tileSet.FlipY = false;
 tileSet.SwapXAndYAxis = true;
 tileSet.FlipX = true;
 GD.Print(tileSet.LayoutToMapCoords(new Vector2I(1, 2))); // (-2, 1)
@@ -205,6 +207,7 @@ GD.Print(tileSet.LayoutToMapCoords(new Vector2I(1, 2))); // (-2, 1)
 
 **C++ (GDExtension)**
 ```cpp
+tile_set->set_flip_y(false);
 tile_set->set_swap_x_and_y_axis(true);
 tile_set->set_flip_x(true);
 Vector2i map_coords = tile_set->layout_to_map_coords(Vector2i(1, 2)); // (-2, 1)
@@ -216,7 +219,7 @@ Vector2i map_coords = tile_set->layout_to_map_coords(Vector2i(1, 2)); // (-2, 1)
 
 - Classes: [TileSet](Class-TileSet), [TileMapLayer](Class-TileMapLayer)
 - Issues: [#228](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/228), [#261](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/261) (three bools instead of one enum)
-- Test project: [`228-feature-tile-coordinate-axes`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/228-feature-tile-coordinate-axes) (two TileSets, two painted example scenes, the scene that renders the images above)
+- Test project: [`tileset-coordinate-axes`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/tileset-coordinate-axes) (two TileSets, two painted example scenes, the scene that renders the images above)
 
 ### Not covered
 

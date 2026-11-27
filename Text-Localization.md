@@ -61,15 +61,15 @@ The locale itself lives in `TranslationServer`, so `TranslationServer.set_locale
 
 Switch the locale, translate a key, pick a plural and fill placeholders. With `args`, the placeholders are filled by the [Text Insertion](Text-Insertion) server, including its providers and values; without `args` the text comes back as it is, which keeps the plain lookup fast. For hot code, look the key up once and translate by id.
 
-In C#, the text methods are static on `TextLocalizationServer`; the catalog methods and the signals `LocaleChanged`, `LocaleLoaded` and `CatalogsChanged` come from the base class and go through `TextLocalizationServer.Singleton`. The locale methods are static on `LocalizationServer`.
+In C#, the text methods are static on `TextLocalizationServer`; the catalog methods and the signals `LocaleLoaded` and `CatalogsChanged` come from the base class and go through `TextLocalizationServer.Singleton`. The locale lives in `TranslationServer`: `TranslationServer.SetLocale()` and the signal `TranslationServer.Singleton.LocaleChanged`.
 
 **GDScript**
 ```gdscript
 extends Node
 
 func _ready() -> void:
-	LocalizationServer.set_locale("de")
-	print(LocalizationServer.get_locale_chain("de_AT"))  # ["de_AT", "de", "en"]
+	TranslationServer.set_locale("de")
+	print(TextLocalizationServer.get_locale_chain("de_AT"))  # ["de_AT", "de", "en"]
 
 	print(TextLocalizationServer.translate(&"menu.play"))  # Spielen
 	print(tr("menu.quit"))  # Beenden, through the adapter
@@ -97,8 +97,8 @@ public partial class LocalizationDemo : Node
 {
     public override void _Ready()
     {
-        LocalizationServer.SetLocale("de");
-        GD.Print(string.Join(", ", LocalizationServer.GetLocaleChain("de_AT"))); // de_AT, de, en
+        TranslationServer.SetLocale("de");
+        GD.Print(string.Join(", ", TextLocalizationServer.Singleton.GetLocaleChain("de_AT"))); // de_AT, de, en
 
         GD.Print(TextLocalizationServer.Translate("menu.play")); // Spielen
         GD.Print(Tr("menu.quit")); // Beenden, through the adapter
@@ -139,9 +139,10 @@ protected:
 public:
 	void _ready() override {
 		Object *texts = Engine::get_singleton()->get_singleton("TextLocalizationServer");
+		Object *translation = Engine::get_singleton()->get_singleton("TranslationServer");
 		Object *insertion = Engine::get_singleton()->get_singleton("TextInsertionServer");
 
-		texts->call("set_locale", "de");
+		translation->call("set_locale", "de");
 		UtilityFunctions::print(texts->call("get_locale_chain", "de_AT")); // ["de_AT", "de", "en"]
 
 		UtilityFunctions::print(texts->call("translate", StringName("menu.play"))); // Spielen
@@ -184,11 +185,11 @@ extends Label
 
 func _ready() -> void:
 	auto_translate_mode = AUTO_TRANSLATE_MODE_DISABLED  # the text is built here
-	TextLocalizationServer.locale_changed.connect(_on_locale_changed)
+	TranslationServer.locale_changed.connect(_on_locale_changed)
 	TextInsertionServer.value_changed.connect(_on_value_changed)
 	_refresh()
 
-func _on_locale_changed(_locale: String, _previous_locale: String) -> void:
+func _on_locale_changed(_channel: StringName, _locale: String, _previous_locale: String) -> void:
 	_refresh()
 
 func _on_value_changed(_value_name: StringName) -> void:
@@ -209,7 +210,7 @@ func _ready() -> void:
 	item_selected.connect(_on_item_selected)
 
 func _on_item_selected(index: int) -> void:
-	LocalizationServer.set_locale(get_item_metadata(index))
+	TranslationServer.set_locale(get_item_metadata(index))
 ```
 **C#**
 ```csharp
@@ -225,18 +226,18 @@ public partial class GreetingLabel : Label
     public override void _Ready()
     {
         AutoTranslateMode = AutoTranslateModeEnum.Disabled; // the text is built here
-        TextLocalizationServer.Singleton.LocaleChanged += OnLocaleChanged;
+        TranslationServer.Singleton.LocaleChanged += OnLocaleChanged;
         TextInsertionServer.ValueChanged += OnValueChanged;
         Refresh();
     }
 
     public override void _ExitTree()
     {
-        TextLocalizationServer.Singleton.LocaleChanged -= OnLocaleChanged;
+        TranslationServer.Singleton.LocaleChanged -= OnLocaleChanged;
         TextInsertionServer.ValueChanged -= OnValueChanged;
     }
 
-    private void OnLocaleChanged(string locale, string previousLocale) => Refresh();
+    private void OnLocaleChanged(StringName channel, string locale, string previousLocale) => Refresh();
 
     private void OnValueChanged(StringName valueName) => Refresh();
 
@@ -257,7 +258,7 @@ public partial class LanguageMenu : OptionButton
             AddItem(TranslationServer.GetLocaleName(locale));
             SetItemMetadata(ItemCount - 1, locale);
         }
-        ItemSelected += index => LocalizationServer.SetLocale(GetItemMetadata((int)index).AsString());
+        ItemSelected += index => TranslationServer.SetLocale(GetItemMetadata((int)index).AsString());
     }
 }
 ```
@@ -278,6 +279,7 @@ class GreetingLabel : public Label {
 
 	StringName key = "npc.greeting"; // Key of the text in the catalogs.
 	Object *texts = nullptr;
+	Object *translation = nullptr;
 	Object *insertion = nullptr;
 
 protected:
@@ -293,14 +295,15 @@ public:
 
 	void _ready() override {
 		texts = Engine::get_singleton()->get_singleton("TextLocalizationServer");
+		translation = Engine::get_singleton()->get_singleton("TranslationServer");
 		insertion = Engine::get_singleton()->get_singleton("TextInsertionServer");
 		set_auto_translate_mode(AUTO_TRANSLATE_MODE_DISABLED); // the text is built here
-		texts->connect("locale_changed", callable_mp(this, &GreetingLabel::on_locale_changed));
+		translation->connect("locale_changed", callable_mp(this, &GreetingLabel::on_locale_changed));
 		insertion->connect("value_changed", callable_mp(this, &GreetingLabel::on_value_changed));
 		refresh();
 	}
 
-	void on_locale_changed(const String &p_locale, const String &p_previous_locale) { refresh(); }
+	void on_locale_changed(const StringName &p_channel, const String &p_locale, const String &p_previous_locale) { refresh(); }
 	void on_value_changed(const StringName &p_name) { refresh(); }
 
 	void refresh() {
@@ -333,7 +336,7 @@ A manifest with the folder `user://mods/*/translations`, listed after the game's
 var french := TextLocalizationCatalog.new()
 french.load_from_file("user://mods/french/translations/ui.csv")
 TextLocalizationServer.add_catalog(french, 100)
-LocalizationServer.set_locale("fr")
+TranslationServer.set_locale("fr")
 print(TextLocalizationServer.translate(&"enemy.count", &"", 3, { "count": 3 }))  # 3 ennemis
 # The mod is turned off:
 TextLocalizationServer.remove_catalog(french)
@@ -343,7 +346,7 @@ TextLocalizationServer.remove_catalog(french)
 var french = new TextLocalizationCatalog();
 french.LoadFromFile("user://mods/french/translations/ui.csv");
 TextLocalizationServer.Singleton.AddCatalog(french, 100);
-LocalizationServer.SetLocale("fr");
+TranslationServer.SetLocale("fr");
 GD.Print(TextLocalizationServer.Translate("enemy.count", "", 3, new Godot.Collections.Dictionary { { "count", 3 } })); // 3 ennemis
 // The mod is turned off:
 TextLocalizationServer.Singleton.RemoveCatalog(french);
@@ -351,10 +354,11 @@ TextLocalizationServer.Singleton.RemoveCatalog(french);
 **C++ (GDExtension)**
 ```cpp
 Object *texts = Engine::get_singleton()->get_singleton("TextLocalizationServer");
+Object *translation = Engine::get_singleton()->get_singleton("TranslationServer");
 Ref<RefCounted> french = ClassDBSingleton::get_singleton()->instantiate("TextLocalizationCatalog");
 french->call("load_from_file", "user://mods/french/translations/ui.csv");
 texts->call("add_catalog", french, 100);
-texts->call("set_locale", "fr");
+translation->call("set_locale", "fr");
 // The mod is turned off:
 texts->call("remove_catalog", french);
 ```
@@ -369,8 +373,7 @@ A whole `FilesManifest` goes in at once with `add_catalog_manifest(manifest, pri
 |---|---|
 | `TranslationServer.translate(k)`, `translate(k, ctx)` | `TextLocalizationServer.translate(k, ctx)` |
 | `TranslationServer.translate_plural(k, p, n, ctx)`, `tr_n()` | `TextLocalizationServer.translate(k, ctx, n)` |
-| `TranslationServer.set_locale(l)`, `get_locale()` | `LocalizationServer.set_locale(l)`, `get_locale()` |
-| `TranslationServer.get_fallback_locale()` | `LocalizationServer.get_fallback_locale()` |
+| `TranslationServer.set_locale(l)`, `get_locale()`, `get_fallback_locale()` | unchanged: the locale lives in `TranslationServer` |
 | `TranslationServer.add_translation(t)` | `TextLocalizationCatalog.add_translation(t)`, then `TextLocalizationServer.add_catalog(catalog)` |
 | `TranslationServer.remove_translation(t)` | `TextLocalizationServer.remove_catalog(catalog)` |
 | `TranslationServer.get_loaded_locales()` | `TextLocalizationServer.get_available_locales()` |
@@ -384,14 +387,14 @@ Moving the files themselves: [Localization](Localization#migrate-from-csv-and-tr
 
 | Signal | When |
 |---|---|
-| `locale_changed(locale, previous_locale)` | The locale changed, from any source; the texts are already resolved and controls re-translate after it. |
+| `TranslationServer.locale_changed(channel, locale, previous_locale)` | The locale changed, from any source; the texts are already resolved and controls re-translate after it. |
 | `locale_loaded(locale)` | The texts of a locale became available (an `.lcat` column was read). |
 | `catalogs_changed()` | A catalog was added, removed or changed. |
 | `key_missing(key, locale)` | `translate()` found no text; debug builds, once per key and locale. |
 
 ### Missing texts and reverse lookup
 
-`get_missing_keys(locale)` lists the keys without a text in a locale or its parents (they show the fallback text or the key), `has_translation(key)` checks one key. `get_translation_key("Spielen")` returns `menu.play`: the reverse lookup for the active locale is built on first use; `get_translation_key_for_locale()` and `get_translation_keys()` cover other locales and texts used by several keys.
+`get_missing_keys(locale)` lists the keys without a text in a locale or its parents (they show the fallback text or the key), `has_translation(key)` checks one key. `get_translation_keys("Spielen")` returns the keys whose text in the active locale chain is `Spielen`, here `["menu.play"]`.
 
 ### Memory and on-demand locales
 
@@ -425,7 +428,7 @@ Windows, Linux, macOS, Android, iOS and Web. The server has no threads of its ow
 
 ### Limitations
 
-- `LanguageSettingsServer` checks a locale against the translations loaded in `TranslationServer`. With catalogs only, it sees just the active locale and keeps it, so a language menu calls `LocalizationServer.set_locale()` for now.
+- `LanguageSettingsServer` checks a locale against the translations loaded in `TranslationServer`. With catalogs only, it sees just the active locale and keeps it, so a language menu calls `TranslationServer.set_locale()` for now.
 - Placeholders are filled only when `args` is given; values that are the same everywhere go through `TextInsertionServer.insert()`.
 - A removed catalog leaves its key ids empty; ids are never reused.
 - Catalogs are edited as a table in the editor: [Localization Editor](Localization-Editor).
@@ -440,7 +443,7 @@ Issues: #339 (decision), #341, #342, #343
 
 ## Measurements
 
-Editor build (optimized, debug checks on), Ryzen 9 9900X, Windows, headless; median of 5 after warm-up. BEFORE = Godot `TranslationServer` with `Translation` files, AFTER = `.lcat` catalogs in `TextLocalizationServer` (adapter in the main domain). Raw data: `results_gd.csv` and `results_cs.csv` (7 696 rows) in the test project folder `343-feature-text-localization-server/`; baseline in issue #340.
+Editor build (optimized, debug checks on), Ryzen 9 9900X, Windows, headless; median of 5 after warm-up. BEFORE = Godot `TranslationServer` with `Translation` files, AFTER = `.lcat` catalogs in `TextLocalizationServer` (adapter in the main domain). Raw data: `results_gd.csv` and `results_cs.csv` (7 696 rows) in the test project folder `text-localization/`; baseline in issue #340.
 
 ### Lookup, GDScript (ns per call incl. ~137 ns call overhead)
 
@@ -479,7 +482,6 @@ Objects in total: 96 → 15 (8 catalogs + server objects). After a switch to `fr
 |---|---|---|
 | all control kinds, initial translation | 891 ms | 872 ms |
 | switch, synchronous (`TranslationServer.set_locale`) | 122 ms | 127 ms |
-| switch, synchronous (`LocalizationServer.set_locale`) | 119 ms | 120 ms |
 | switch incl. 2 frames (shaping) | 266 ms | 264 ms |
 | `set_locale` alone without controls | 0.1–0.2 ms | 1.0–8.0 ms |
 

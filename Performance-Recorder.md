@@ -84,7 +84,7 @@ frame,time_usec,frame_time,process_time,physics_time,physics_steps,process_memor
 
 Create a `PerformanceRecordingProfile` in the Inspector (**New Resource... > PerformanceRecordingProfile**) and save it as `.tres`, or build it in code. `builtins` are engine values, `monitors` are `Performance` monitors.
 
-The Inspector groups the profile into columns, sampling, output and summary; this profile records every frame to `user://performance/`.
+The Inspector groups the profile into columns, sampling, output and summary; this profile records the chosen columns every second frame to `user://perf/`.
 
 ![Inspector of a PerformanceRecordingProfile: Columns, Sampling, Output with the output path, and Summary](images/Performance-Recorder/insp-performance-recording-profile.png)
 
@@ -124,7 +124,7 @@ profile->set_output_path("user://perf/{platform}_{date}_{time}.csv");
 PerformanceRecorder::get_singleton()->start(profile);
 ```
 
-The columns of every builtin are listed in [PerformanceRecorder](Class-PerformanceRecorder#enum-builtin). Set `include_custom_monitors` to record your `Performance` custom monitors too.
+The columns of every builtin are listed in [PerformanceRecorder](Class-PerformanceRecorder#enum-builtin). Set `include_custom_monitors` to record your `Performance` custom monitors too. With a .NET build this also records the `dotnet/...` monitors.
 
 ## Record your own values
 

@@ -156,7 +156,7 @@ fr
 
 ## A language button
 
-The button lists "System" and the languages of the translations, saves the player's pick and follows `locale_changed`, so it stays right after a reset or a second menu.
+The button lists "System" and the languages of the translations, saves the player's pick and follows `TranslationServer.locale_changed`, so it stays right after a reset or a second menu.
 
 1. Add an `OptionButton` to your options menu.
 2. Attach the script below.
@@ -174,11 +174,15 @@ func _ready() -> void:
 		set_item_metadata(item_count - 1, locale)
 	_select_locale(LanguageSettingsServer.get_locale())
 	item_selected.connect(_on_item_selected)
-	LanguageSettingsServer.locale_changed.connect(_select_locale)
+	TranslationServer.locale_changed.connect(_on_locale_changed)
 
 func _on_item_selected(index: int) -> void:
 	LanguageSettingsServer.set_locale(get_item_metadata(index))
 	LanguageSettingsServer.save()
+
+func _on_locale_changed(channel: StringName, _locale: String, _previous_locale: String) -> void:
+	if channel == &"":  # The general locale, not a channel.
+		_select_locale(LanguageSettingsServer.get_locale())
 
 func _select_locale(locale: String) -> void:
 	# Also called when a reset or a loaded file changed the locale.
@@ -205,13 +209,21 @@ public partial class LanguageButton : OptionButton
         }
         SelectLocale(LanguageSettingsServer.GetLocale());
         ItemSelected += OnItemSelected;
-        LanguageSettingsServer.Singleton.LocaleChanged += SelectLocale;
+        TranslationServer.LocaleChanged += OnLocaleChanged;
     }
 
     private void OnItemSelected(long index)
     {
         LanguageSettingsServer.SetLocale(GetItemMetadata((int)index).AsString());
         LanguageSettingsServer.Singleton.Save();
+    }
+
+    private void OnLocaleChanged(StringName channel, string locale, string previousLocale)
+    {
+        if (channel == "") // The general locale, not a channel.
+        {
+            SelectLocale(LanguageSettingsServer.GetLocale());
+        }
     }
 
     private void SelectLocale(string locale)
@@ -260,12 +272,18 @@ public:
 		}
 		select_locale(language->call("get_locale"));
 		connect("item_selected", callable_mp(this, &LanguageButton::on_item_selected));
-		language->connect("locale_changed", callable_mp(this, &LanguageButton::select_locale));
+		TranslationServer::get_singleton()->connect("locale_changed", callable_mp(this, &LanguageButton::on_locale_changed));
 	}
 
 	void on_item_selected(int64_t p_index) {
 		language->call("set_locale", get_item_metadata(p_index));
 		language->call("save");
+	}
+
+	void on_locale_changed(const StringName &p_channel, const String &p_locale, const String &p_previous_locale) {
+		if (p_channel == StringName()) { // The general locale, not a channel.
+			select_locale(language->call("get_locale"));
+		}
 	}
 
 	void select_locale(const String &p_locale) {
@@ -280,7 +298,7 @@ public:
 };
 ```
 
-Controls translate their texts by themselves; texts your code built with `tr()` must be built again on `locale_changed`.
+Controls translate their texts by themselves; texts your code built with `tr()` must be built again on `TranslationServer.locale_changed`.
 
 ## Further
 

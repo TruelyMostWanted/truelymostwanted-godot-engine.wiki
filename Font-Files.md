@@ -372,7 +372,7 @@ Issues: #96, #365
 
 ## Measurements
 
-Windows 11, editor build, 2026-11-27, font "Arial" (DirectWrite). Measured by the checks in `godot-custom-build-project/godot-project/365-feature-system-font-find` (PERF lines).
+Windows 11, editor build, 2026-11-27, font "Arial" (DirectWrite). Measured by the checks in `godot-custom-build-project/godot-project/font-files` (PERF lines).
 
 | Operation | GDScript | C# |
 |---|---|---|

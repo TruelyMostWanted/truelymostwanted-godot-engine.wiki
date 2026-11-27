@@ -85,7 +85,7 @@ public partial class GameSettings : SettingsServer
 
     public override void _Apply(Resource settings, string[] names)
     {
-        if (Array.IndexOf(names, "music_volume") >= 0)
+        if (Array.IndexOf(names, "MusicVolume") >= 0)
         {
             int bus = AudioServer.GetBusIndex("Music");
             AudioServer.SetBusVolumeDb(bus, Mathf.LinearToDb(((GameSettingsResource)settings).MusicVolume));
@@ -131,7 +131,7 @@ SettingsServerManager::get_singleton()->register_server(game); // Started at onc
 memdelete(game); // Removes itself from the manager.
 ```
 
-Setting names are the property names as Godot stores them, in `snake_case` (`music_volume`), also in C#. Script domains start in the scene phase; a domain that must apply before the window exists is written in C++.
+Setting names are the property names: `snake_case` in GDScript (`music_volume`), PascalCase in C# (`MusicVolume`), because C# properties keep their name. Script domains start in the scene phase; a domain that must apply before the window exists is written in C++.
 
 ## Change a value from the options menu
 
@@ -164,12 +164,12 @@ public override void _Ready()
     Refresh(_game.GetSettingNames());
 }
 
-private void OnDifficultyItemSelected(long index) => _game.SetValue("difficulty", index);
+private void OnDifficultyItemSelected(long index) => _game.SetValue("Difficulty", index);
 
 private void Refresh(string[] names)
 {
-    GetNode<OptionButton>("Difficulty").Selected = _game.GetValue("difficulty").AsInt32();
-    GetNode<CheckBox>("Hints").ButtonPressed = _game.GetValue("show_hints").AsBool();
+    GetNode<OptionButton>("Difficulty").Selected = _game.GetValue("Difficulty").AsInt32();
+    GetNode<CheckBox>("Hints").ButtonPressed = _game.GetValue("ShowHints").AsBool();
 }
 ```
 
@@ -217,7 +217,7 @@ public partial class GameSettings : SettingsServer
 
     public override void _ValueApplied(StringName name, Variant value)
     {
-        if (name == "difficulty")
+        if (name == "Difficulty")
         {
             EmitSignal(SignalName.DifficultyChanged, value);
         }
@@ -338,8 +338,8 @@ func _get_music_volume() -> float:
 ```csharp
 public GameSettings()
 {
-    BindSettingSingletonProperty("max_fps", "Engine", "max_fps");
-    BindSettingCallbacks("music_volume",
+    BindSettingSingletonProperty("MaxFps", "Engine", "max_fps");
+    BindSettingCallbacks("MusicVolume",
         Callable.From<float>(SetMusicVolume), Callable.From(GetMusicVolume));
 }
 ```
@@ -475,13 +475,13 @@ func _migrate(from_version: int, data: Dictionary) -> Dictionary:
 
 **C#**
 ```csharp
-public override long _GetFormatVersion() => 2;
+public override int _GetFormatVersion() => 2;
 
-public override Godot.Collections.Dictionary _Migrate(long fromVersion, Godot.Collections.Dictionary data)
+public override Godot.Collections.Dictionary _Migrate(int fromVersion, Godot.Collections.Dictionary data)
 {
     if (fromVersion < 2 && data.ContainsKey("volume"))
     {
-        data["music_volume"] = data["volume"];
+        data["MusicVolume"] = data["volume"];
         data.Remove("volume");
     }
     return data;
@@ -520,7 +520,7 @@ if "--hard" in OS.get_cmdline_user_args():
 ```csharp
 if (OS.GetCmdlineUserArgs().Contains("--hard"))
 {
-    _game.SetSessionOverride("difficulty", 2);
+    _game.SetSessionOverride("Difficulty", 2);
 }
 ```
 

@@ -174,6 +174,8 @@ WARNING: Engine settings: "time_scale" is a simulation value and stays 1.0; enab
 1.0
 ```
 
+While the simulation values are locked, `set_time_scale(0.75)` is ignored and prints this warning; `get_time_scale()` stays `1.0`.
+
 ## A frame rate limit option
 
 The button sets the limit when the player picks one and follows `max_fps_changed`, so it stays right after a reset or a loaded file. Autosave writes the file at the end of the frame.

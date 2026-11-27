@@ -228,7 +228,7 @@ for (int i = 0; i < check->get_issue_count(); i++) {
 }
 ```
 
-For a missing translation, `get_issue_field()` is the locale column. A file without any known language code (a data table) gives one `ISSUE_KIND_INVALID_LOCALE` and no row checks.
+For a missing translation, `get_issue_field()` is the locale column. A file without any known language code (a data table) gives one `ISSUE_KIND_INVALID_LOCALE` per unknown column and one for the table itself (three issues for `name,health,speed`), and no row checks.
 
 ## Save your own resource as CSV
 

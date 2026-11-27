@@ -396,7 +396,7 @@ Ref<FlowGraph> from_json = ResourceTextSerializer::get_singleton()->deserialize(
 Ref<FlowGraph> copy = graph->duplicate(true);
 ```
 
-A shallow `duplicate()` shares the node objects with the original, and a node belongs to one graph only, so the copy does not take them over. Use `duplicate(true)` to copy a graph.
+A shallow `duplicate()` shares the node objects with the original, so a change to a node shows in both graphs. Use `duplicate(true)` to copy a graph with its own nodes.
 
 ## Further
 

@@ -41,7 +41,7 @@ You set this up in two places in the editor: the catalog manifests under **Proje
 
 ## Godot's TranslationServer
 
-`TranslationServer` is deprecated for game code: use `TextLocalizationServer` for texts and `LocalizationServer.set_locale()` for the locale. It stays functional, because the editor, `tr()`, auto-translated controls and resource remaps use it, and it still stores the locale, so both sides always agree on it. While `TextLocalizationServer` has catalogs, it adds one adapter `Translation` to `TranslationServer`, and every `tr()` reads the same data as the server. You don't need to change your scenes: a `Button` with the text `menu.play` keeps working.
+`TranslationServer` is deprecated for game code as a source of texts: use `TextLocalizationServer` for texts. The locale stays in `TranslationServer` (`set_locale()`, `get_locale()`, `locale_changed`). It stays functional, because the editor, `tr()`, auto-translated controls and resource remaps use it, and it stores the locale, so both sides always agree on it. While `TextLocalizationServer` has catalogs, it adds one adapter `Translation` to `TranslationServer`, and every `tr()` reads the same data as the server. You don't need to change your scenes: a `Button` with the text `menu.play` keeps working.
 
 ## Migrate from CSV and translation files
 

@@ -25,14 +25,18 @@ A label that says "Hello Ada!" in English and "Hallo Ada!" in German, or "3 enem
 
 ## The texts
 
-The page uses two texts from one catalog, `res://localization/hud.csv`: a greeting with a `casual` context and the enemies left with a plural form. The catalog is listed in a `FilesManifest` under **Project Settings > Internationalization > Localization > Catalog Manifests** (see [Localization Catalogs](Localization-Catalogs)).
+The page uses four texts from one catalog, `res://localization/hud.csv`: a greeting with a `casual` context and the enemies left with a plural form. The catalog is listed in a `FilesManifest` under **Project Settings > Internationalization > Localization > Catalog Manifests** (see [Localization Catalogs](Localization-Catalogs)).
 
 ```text
-keys,?context,?plural,en,de
-NPC_GREETING,casual,,Hey {player_name}!,Hallo {player_name}!
-ENEMIES_LEFT,,ENEMIES_LEFT.plural,{enemy.count} enemy left,{enemy.count} Gegner übrig
-,,,{enemy.count} enemies left,{enemy.count} Gegner übrig
+keys,?context,?plural,en,de,ja
+NPC_GREETING,casual,,Hey {player_name}!,Hallo {player_name}!,
+ENEMIES_LEFT,,ENEMIES_LEFT.plural,{enemy.count} enemy left,{enemy.count} Gegner übrig,
+,,,{enemy.count} enemies left,{enemy.count} Gegner übrig,
+NPC_GREETING_TIP,,,Say hello,Grüß ihn,
+CUTSCENE_01,,,The gate opens.,Das Tor öffnet sich.,門が開く。
 ```
+
+`NPC_GREETING_TIP` and `CUTSCENE_01` are used in the section on other properties and channels.
 
 ![Project Settings, Internationalization > Localization with the setting Catalog Manifests](images/Localized-Text/ps-localization.png)
 
@@ -196,7 +200,7 @@ enemies.refresh_mode = LocalizedText.REFRESH_EVERY_FRAME
 **C#**
 ```csharp
 TextInsertionServer.RegisterProvider("enemy.count", Callable.From(() => _enemiesAlive.Count));
-enemies.RefreshMode = LocalizedText.RefreshModeEnum.RefreshEveryFrame;
+enemies.RefreshMode = LocalizedText.RefreshModeEnum.EveryFrame;
 ```
 **C++ (GDExtension)**
 ```cpp

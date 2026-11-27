@@ -20,7 +20,7 @@ The player's key, mouse and gamepad bindings, stored in `user://` and applied to
 
 ## The input map
 
-Define your actions in **Project Settings > Input Map** as usual. These bindings are the defaults: a reset gives them back to the player.
+Define your actions in **Project Settings > Input Map** as usual. The actions `jump`, `fire` and `interact` used on this page must exist there; the examples read them from the Input Map. These bindings are the defaults: a reset gives them back to the player.
 
 ![Project Settings, Input Map with the actions jump, fire and interact](images/Input-Map-Settings/ps-input-map.png)
 

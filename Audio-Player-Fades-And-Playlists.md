@@ -214,7 +214,7 @@ $Music.seek(playlist.get_stream_start_time(2)) # Jump to the third track.
 
 **C#**
 ```csharp
-GetNode<AudioStreamPlayer>("Music").Seek(playlist.GetStreamStartTime(2));
+GetNode<AudioStreamPlayer>("Music").Seek((float)playlist.GetStreamStartTime(2));
 ```
 
 **C++ (GDExtension)**
@@ -389,7 +389,7 @@ Issue: #362
 
 ## Measurements
 
-Cost of the player logic per player and frame: 200 `AudioStreamPlayer` nodes, a 30 s silent WAV, headless with the dummy audio driver, average process time over 300 frames minus an empty scene, 3 runs each. Benchmark: `godot-custom-build-project/godot-project/362-feature-audio-player-fades-playlist/bench_player_cost.gd`.
+Cost of the player logic per player and frame: 200 `AudioStreamPlayer` nodes, a 30 s silent WAV, headless with the dummy audio driver, average process time over 300 frames minus an empty scene, 3 runs each. Benchmark: `godot-custom-build-project/godot-project/audio-player-fades-and-playlists/scripts/gd/bench_player_cost.gd`.
 
 Windows 11, editor build (`target=editor`), 2026-11-27.
 

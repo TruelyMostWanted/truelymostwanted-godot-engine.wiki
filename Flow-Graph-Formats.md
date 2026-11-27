@@ -22,7 +22,7 @@ Save and load a [FlowGraph](Class-FlowGraph) as readable text: as a Mermaid flow
 
 ## Mermaid files
 
-A `.mmd` file loads and saves as a `FlowGraph`, like a `.tres`. [FlowGraphMermaid](Class-FlowGraphMermaid) does the same with strings.
+A `.mmd` file loads and saves as a `FlowGraph`, like a `.tres`. The path `res://dialogs/intro.mmd` below stands for your own file. [FlowGraphMermaid](Class-FlowGraphMermaid) does the same with strings.
 
 **GDScript**
 ```gdscript
