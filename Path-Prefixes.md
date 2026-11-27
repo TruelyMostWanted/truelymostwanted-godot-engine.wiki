@@ -216,6 +216,8 @@ Ref<FileAccess> file = FileAccess::open(info->get_local_path(), FileAccess::WRIT
 
 `error` is `ERR_FILE_BAD_PATH` for a rejected path and `ERR_FILE_NO_PERMISSION` for writing to a read-only prefix.
 
+A read-only prefix (a `PathPrefix` whose `_is_read_only()` returns `true`, or `streaming://` in an exported game) is also enforced without `resolve_safe()`: `FileAccess.open()` in a write mode and the static `DirAccess` methods that change files (`make_dir_absolute()`, `make_dir_recursive_absolute()`, `remove_absolute()`, `rename_absolute()`, `copy_absolute()`) fail with `ERR_FILE_NO_PERMISSION` and print one error.
+
 ## Point a prefix into res:// or user://
 
 A prefix whose folder is inside `res://` or `user://` is passed on as that engine path. In an export, its files are read from the PCK (or the APK on Android), and a resource loaded through it shares the cache entry with its `res://` path.
@@ -282,5 +284,6 @@ Chains are followed (`levels://` to `streaming://levels` to `res://streaming_ass
 ### Related
 
 - [Streaming Assets](Streaming-Assets), [PCK Packages](PCK-Packages), [Recursive Directory Listing](Recursive-Directory-Listing).
+- Test project: [`path-prefixes`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/path-prefixes)
 
 Issues: #3, #87
