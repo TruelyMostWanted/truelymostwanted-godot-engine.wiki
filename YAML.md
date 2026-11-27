@@ -2,6 +2,8 @@
 
 YAML is the format for nested data that people write by hand: enemy lists, dialogue, configuration with lists inside lists. A `.yaml` or `.yml` file in your project loads as a `YAML` resource. The format comes from the `yaml` module, which is part of every build unless it is turned off. For the other text formats, see [Text Serialization](Text-Serialization).
 
+To follow along, open the folder [`yaml`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/yaml) of the test project: `resources/enemies.yaml` is the file of this page, and `scenes/example_gd.tscn` runs the snippets below.
+
 <!-- toc -->
 **Contents**
 
@@ -58,7 +60,7 @@ When `YAML` writes data, mappings and sequences are block style, indented by [Se
 
 **GDScript**
 ```gdscript
-var enemies := load("res://data/enemies.yaml") as YAML
+var enemies := load("res://yaml/resources/enemies.yaml") as YAML
 print(enemies.get_value("enemies/0/name")) # Prints Slime
 print(enemies.get_value("enemies/1/flying", false)) # Prints true
 
@@ -70,7 +72,7 @@ mine.save("user://enemies.yaml")
 
 **C#**
 ```csharp
-var enemies = GD.Load<Yaml>("res://data/enemies.yaml");
+var enemies = GD.Load<Yaml>("res://yaml/resources/enemies.yaml");
 GD.Print(enemies.GetValue("enemies/0/name")); // Prints Slime
 GD.Print(enemies.GetValue("enemies/1/flying", false)); // Prints True
 
@@ -84,7 +86,7 @@ mine.Save("user://enemies.yaml");
 ```cpp
 #include <godot_cpp/classes/yaml.hpp>
 
-Ref<YAML> enemies = ResourceLoader::get_singleton()->load("res://data/enemies.yaml");
+Ref<YAML> enemies = ResourceLoader::get_singleton()->load("res://yaml/resources/enemies.yaml");
 UtilityFunctions::print(enemies->get_value("enemies/0/name")); // Prints Slime
 
 Ref<YAML> mine;
@@ -107,7 +109,7 @@ Each enemy scene asks the file for its stats by name, so a designer balances the
 ```gdscript
 class_name Enemy extends CharacterBody2D
 
-const STATS: YAML = preload("res://data/enemies.yaml")
+const STATS: YAML = preload("res://yaml/resources/enemies.yaml")
 @export var enemy_name := "Slime"
 var hp := 0
 var speed := 0.0
@@ -127,7 +129,7 @@ using Godot;
 
 public partial class Enemy : CharacterBody2D
 {
-    private static readonly Yaml Stats = GD.Load<Yaml>("res://data/enemies.yaml");
+    private static readonly Yaml Stats = GD.Load<Yaml>("res://yaml/resources/enemies.yaml");
     [Export] public string EnemyName { get; set; } = "Slime";
     public int Hp { get; private set; }
     public float Speed { get; private set; }
@@ -152,7 +154,7 @@ public partial class Enemy : CharacterBody2D
 **C++ (GDExtension)**
 ```cpp
 void Enemy::_ready() {
-	Ref<YAML> stats_file = ResourceLoader::get_singleton()->load("res://data/enemies.yaml");
+	Ref<YAML> stats_file = ResourceLoader::get_singleton()->load("res://yaml/resources/enemies.yaml");
 	Array list = Dictionary(stats_file->get_data())["enemies"];
 	for (int i = 0; i < list.size(); i++) {
 		Dictionary stats = list[i];
@@ -219,5 +221,6 @@ A hand-written file needs only what differs from the defaults. Without `$type`, 
 - **Platforms:** all, including the Web export: pure parsing code, no threads. `res://` is read-only in exported games; save to `user://` (IndexedDB on the Web). A build with `module_yaml_enabled=no` has no `YAML` class, no `.yaml` loader and no YAML highlighter; check `ClassDB.class_exists("YAML")` in code that must run without it.
 - **Related:** [JSON](JSON) (the same tree, for web services), [TOML](TOML), [Data Schemas](Data-Schemas), [Text Serialization](Text-Serialization).
 - Class reference: [YAML](Class-YAML), [TextDataFormat](Class-TextDataFormat), [SerializerOptions](Class-SerializerOptions).
+- Test project: [`yaml`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/yaml)
 
 Issues: #155, #268, #278

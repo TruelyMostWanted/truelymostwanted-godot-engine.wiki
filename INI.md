@@ -2,6 +2,8 @@
 
 INI is the format for flat settings that people edit by hand: `[section]` headers, `key=value` lines and `;` or `#` comments. A `.ini` file in your project loads as an `INI` resource, with the `ConfigFile` API on top. For the other text formats, see [Text Serialization](Text-Serialization); to check a file against a list of fields, see [Data Schemas](Data-Schemas).
 
+To follow along, open the folder [`ini`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/ini) of the test project: `resources/settings.ini` is the file of this page, and `scenes/example_gd.tscn` runs the snippets below.
+
 <!-- toc -->
 **Contents**
 
@@ -30,7 +32,7 @@ The Inspector only shows the data; edit the file as text, which keeps its commen
 
 `INI` is a [TextDataFormat](Class-TextDataFormat) resource. `data` is a `Dictionary` of sections, each a `Dictionary` of keys; keys before the first header are in the section `""`. A section that appears twice is merged. On top of `data`, `INI` has the `ConfigFile` methods (`get_value()`, `set_value()`, `get_sections()`, `has_section_key()`, `erase_section()`, `load_encrypted()`, `save_encrypted()`, ...), so code written for `ConfigFile` works with few changes. In C#, the class is called `Ini`.
 
-`.cfg` files are not claimed by `INI`: they stay `ConfigFile` files (`project.godot`, `.import`, export presets). Convert between the two classes with `to_config_file()` and `from_config_file()`.
+`.cfg` files load as `INI` too, and a new `INI` resource can be saved as `.ini` or `.cfg`. Godot's own `export_presets.cfg` and `override.cfg` are not listed as `INI` resources in the editor; `project.godot` and `.import` files are not `.cfg` files and stay with `ConfigFile`. Convert between the two classes with `to_config_file()` and `from_config_file()`.
 
 ## The file
 
@@ -59,7 +61,7 @@ Read values with a default, change them and save. The instance methods `load(pat
 
 **GDScript**
 ```gdscript
-var settings := load("res://data/settings.ini") as INI
+var settings := load("res://ini/resources/settings.ini") as INI
 print(settings.get_value("video", "width", 1280)) # Prints 1280
 print(settings.get_sections()) # Prints ["video", "audio"]
 
@@ -71,7 +73,7 @@ mine.save("user://settings.ini")
 
 **C#**
 ```csharp
-var settings = GD.Load<Ini>("res://data/settings.ini");
+var settings = GD.Load<Ini>("res://ini/resources/settings.ini");
 GD.Print(settings.GetValue("video", "width", 1280)); // Prints 1280
 GD.Print(settings.GetSections()); // Prints ["video", "audio"]
 
@@ -86,7 +88,7 @@ mine.Save("user://settings.ini");
 #include <godot_cpp/classes/ini.hpp>
 #include <godot_cpp/classes/resource_loader.hpp>
 
-Ref<INI> settings = ResourceLoader::get_singleton()->load("res://data/settings.ini");
+Ref<INI> settings = ResourceLoader::get_singleton()->load("res://ini/resources/settings.ini");
 UtilityFunctions::print(settings->get_value("video", "width", 1280)); // Prints 1280
 UtilityFunctions::print(settings->get_sections()); // Prints ["video", "audio"]
 
@@ -110,7 +112,7 @@ extends Node
 func _ready() -> void:
 	var settings := INI.new()
 	if settings.load("user://settings.ini") != OK:
-		settings.parse(FileAccess.get_file_as_string("res://data/settings.ini"))
+		settings.parse(FileAccess.get_file_as_string("res://ini/resources/settings.ini"))
 
 	get_window().size = Vector2i(settings.get_value("video", "width", 1280), settings.get_value("video", "height", 720))
 	var vsync: bool = settings.get_value("video", "vsync", true)
@@ -132,7 +134,7 @@ public partial class SettingsLoader : Node
     {
         var settings = new Ini();
         if (settings.Load("user://settings.ini") != Error.Ok)
-            settings.Parse(FileAccess.GetFileAsString("res://data/settings.ini"));
+            settings.Parse(FileAccess.GetFileAsString("res://ini/resources/settings.ini"));
 
         GetWindow().Size = new Vector2I((int)settings.GetValue("video", "width", 1280), (int)settings.GetValue("video", "height", 720));
         bool vsync = (bool)settings.GetValue("video", "vsync", true);
@@ -150,7 +152,7 @@ void SettingsLoader::_ready() {
 	Ref<INI> settings;
 	settings.instantiate();
 	if (settings->load("user://settings.ini") != OK) {
-		settings->parse(FileAccess::get_file_as_string("res://data/settings.ini"));
+		settings->parse(FileAccess::get_file_as_string("res://ini/resources/settings.ini"));
 	}
 
 	get_window()->set_size(Vector2i(settings->get_value("video", "width", 1280), settings->get_value("video", "height", 720)));
@@ -220,5 +222,6 @@ A hand-written file needs only the keys that differ, under `[root]`. Without `$t
 - **Platforms:** all, including the Web export: pure parsing code, no threads. `res://` is read-only in exported games; save to `user://` (IndexedDB on the Web).
 - **Related:** [ConfigFile](https://docs.godotengine.org/en/stable/classes/class_configfile.html), [Settings Servers](Settings-Servers), [Data Schemas](Data-Schemas) (check every section of a file), [Text Serialization](Text-Serialization).
 - Class reference: [INI](Class-INI), [TextDataFormat](Class-TextDataFormat), [SerializerOptions](Class-SerializerOptions), [ResourceTextSerializer](Class-ResourceTextSerializer).
+- Test project: [`ini`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/ini)
 
 Issues: #5, #73, #268

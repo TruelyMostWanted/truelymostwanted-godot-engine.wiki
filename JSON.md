@@ -2,6 +2,8 @@
 
 JSON is the format for data that other programs read too: web services, editors, build tools. A `.json` file loads as Godot's `JSON` resource, as in upstream Godot. This engine adds live errors in the script editor and saves and loads any `Resource` of yours as JSON. For the other text formats, see [Text Serialization](Text-Serialization); to check a file against a list of fields, see [Data Schemas](Data-Schemas).
 
+To follow along, open the folder [`json`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/json) of the test project: `resources/enemies.json` and `enemies_schema.tres` are the file and schema of this page, and `scenes/example_gd.tscn` runs the snippets below.
+
 <!-- toc -->
 **Contents**
 
@@ -54,7 +56,7 @@ The `enemies.json` of this page:
 
 **GDScript**
 ```gdscript
-var file := load("res://data/enemies.json") as JSON
+var file := load("res://json/resources/enemies.json") as JSON
 for enemy in file.data["enemies"]:
 	print(enemy["name"], " ", int(enemy["hp"])) # Slime 12, Bat 6
 
@@ -65,7 +67,7 @@ if json.parse('{"name": ') != OK:
 
 **C#**
 ```csharp
-var file = GD.Load<Json>("res://data/enemies.json");
+var file = GD.Load<Json>("res://json/resources/enemies.json");
 foreach (var enemy in file.Data.AsGodotDictionary()["enemies"].AsGodotArray())
 {
     var e = enemy.AsGodotDictionary();
@@ -79,7 +81,7 @@ if (json.Parse("{\"name\": ") != Error.Ok)
 
 **C++ (GDExtension)**
 ```cpp
-Ref<JSON> file = ResourceLoader::get_singleton()->load("res://data/enemies.json");
+Ref<JSON> file = ResourceLoader::get_singleton()->load("res://json/resources/enemies.json");
 Dictionary data = file->get_data();
 Array enemies = data["enemies"];
 for (int i = 0; i < enemies.size(); i++) {
@@ -98,7 +100,7 @@ func _on_request_completed(_result: int, code: int, _headers: PackedStringArray,
 	var data = JSON.parse_string(body.get_string_from_utf8())
 	if code != 200 or data == null:
 		return
-	var schema := load("res://data/enemies_schema.tres") as DataSchema
+	var schema := load("res://json/resources/enemies_schema.tres") as DataSchema
 	var check := schema.validate(data)
 	if not check.is_valid():
 		push_warning(check.get_issue_message(0))
@@ -113,7 +115,7 @@ private void OnRequestCompleted(long result, long code, string[] headers, byte[]
     Variant data = Json.ParseString(body.GetStringFromUtf8());
     if (code != 200 || data.VariantType == Variant.Type.Nil)
         return;
-    var schema = GD.Load<DataSchema>("res://data/enemies_schema.tres");
+    var schema = GD.Load<DataSchema>("res://json/resources/enemies_schema.tres");
     DataValidation check = schema.Validate(data);
     if (!check.IsValid())
     {
@@ -131,7 +133,7 @@ void EnemyLoader::_on_request_completed(int p_result, int p_code, const PackedSt
 	if (p_code != 200 || data.get_type() == Variant::NIL) {
 		return;
 	}
-	Ref<DataSchema> schema = ResourceLoader::get_singleton()->load("res://data/enemies_schema.tres");
+	Ref<DataSchema> schema = ResourceLoader::get_singleton()->load("res://json/resources/enemies_schema.tres");
 	Ref<DataValidation> check = schema->validate(data);
 	if (!check->is_valid()) {
 		UtilityFunctions::push_warning(check->get_issue_message(0));
@@ -200,5 +202,6 @@ A hand-written file needs only the values that differ from the defaults. Without
 - **Platforms:** all, including the Web export. `res://` is read-only in exported games; save to `user://` (IndexedDB on the Web).
 - **Related:** [HTTP Requests](HTTP-Requests), [Data Schemas](Data-Schemas), [YAML](YAML) (the same tree, easier to write by hand), [Text Serialization](Text-Serialization).
 - Class reference: [JSON](Class-JSON), [SerializerOptions](Class-SerializerOptions), [ResourceTextSerializer](Class-ResourceTextSerializer), [DataSchema](Class-DataSchema).
+- Test project: [`json`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/json)
 
 Issues: #5, #68, #73, #278

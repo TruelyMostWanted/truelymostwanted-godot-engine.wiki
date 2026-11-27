@@ -25,14 +25,14 @@ A file with a syntax error still opens, with a warning in the Output panel, so a
 
 ![Inspector of a TOML file: Data with title, a server Dictionary containing limits, and a maps Array](images/Text-Serialization/insp-data.png)
 
-An edit in the Inspector changes `data`, so comments and formatting of the file are lost on the next save; to keep them, edit the text. A `.csv` file is imported as a translation by default: set its import mode to **Keep File** to use it as data ([CSV](CSV#data-csv-or-translation-csv)); it then also opens in the **CSV Table** dock.
+An edit in the Inspector changes `data`, so comments and formatting of the file are lost on the next save; to keep them, edit the text. A `.csv` file whose header has no language code is imported with **CSV Dataset** and loads as `CSV`; one with a language column is imported as a translation ([CSV](CSV#data-csv-or-translation-csv)). Both open in the **CSV Table** dock.
 
 ## Choose a format
 
 | | ConfigFile | JSON | INI | CSV | XML | TOML | YAML |
 |---|---|---|---|---|---|---|---|
 | Shape | sections and keys | any tree | sections and keys | rows and columns | element tree | tables | any tree |
-| `load()` of a plain file returns | (not a resource) | `JSON` | `INI` | `CSV` (import mode **Keep File**) | `XML` | `TOML` | `YAML` |
+| `load()` of a plain file returns | (not a resource) | `JSON` | `INI` | `CSV` (import mode **CSV Dataset**) | `XML` | `TOML` | `YAML` |
 | Comments | lost on save | none | kept until `data` changes | none | kept until `data` changes | kept until `data` changes | kept until `data` changes |
 | Godot types (`Vector2`, ...) | yes | no | yes (Godot Variant style) | no, text only | no, text only | no | no |
 | Other tools can read it | no | yes | yes (Plain style) | yes | yes | yes | yes |
@@ -107,7 +107,7 @@ Dictionary sections = INI::parse_string("[a]\nb=1\n");
 
 ## Save your own resource in any format
 
-Give the file the extension of the format. A resource is written with its stored properties (everything with `@export`) and a type marker with its class name, so it loads back as your class, not as a data file. Nested resources, arrays and dictionaries become nested structures; enums are written by name. `ResourceTextSerializer.serialize()` returns the same text as a string.
+Give the file the extension of the format. The editor's **New Resource** and **Save As** dialogs offer a class only its own extensions (`.json` for `JSON`, `.ini` and `.cfg` for `INI`, `.csv` and `.tsv` for `CSV`, `.yaml` and `.yml` for `YAML`) plus `.tres` and `.res`; writing your own resource as JSON, INI, CSV, XML, TOML or YAML is done from code, as below. A resource is written with its stored properties (everything with `@export`) and a type marker with its class name, so it loads back as your class, not as a data file. Nested resources, arrays and dictionaries become nested structures; enums are written by name. `ResourceTextSerializer.serialize()` returns the same text as a string.
 
 **GDScript**
 ```gdscript
@@ -342,6 +342,7 @@ void uninitialize_my_module(ModuleInitializationLevel p_level) {
 - **Limits:** only stored properties are written; external resources are written as their paths, and a resource that contains itself can't be written. Comments survive only while `data` is unchanged and the text was kept. Plain files can't store `SerializerOptions`; set `options` in code. Custom formats from scripts or GDExtension are not possible; the formats are a fixed enum.
 - **Platforms:** all, including the Web export: parsing is pure code without threads or native libraries. The type check of a plain file reads only its first 4 KB, and a file is parsed once. `res://` is read-only in exported games; save to `user://` (IndexedDB on the Web). Without the `toml` or `yaml` module (`module_toml_enabled=no`, `module_yaml_enabled=no`), the class, its loader and its highlighter are gone.
 - **Related:** [Data Schemas](Data-Schemas), [Simple Resource Formats](Simple-Resource-Formats) (a format of your own with two functions), [Settings Servers](Settings-Servers) (player settings in these formats).
+- Test project: [`text-serialization`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/text-serialization) (the `Item`, `ItemTable`, `GameSettings` and other example classes of this page)
 - Class reference: [ResourceTextSerializer](Class-ResourceTextSerializer), [SerializerOptions](Class-SerializerOptions), [TextDataFormat](Class-TextDataFormat), [JSON](Class-JSON), [INI](Class-INI), [CSV](Class-CSV), [XML](Class-XML), [XMLElement](Class-XMLElement), [XMLWriter](Class-XMLWriter), [TOML](Class-TOML), [YAML](Class-YAML).
 
-Issues: #5, #68, #73, #93, #268, #278
+Issues: #5, #68, #73, #93, #268, #278, #392, #393

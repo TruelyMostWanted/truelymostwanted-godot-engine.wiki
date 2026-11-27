@@ -2,6 +2,8 @@
 
 XML is the format for documents with attributes and for data exchanged with other systems: level files from a level editor, dialogue from a writing tool, feeds. A `.xml` file in your project loads as an `XML` resource, and `XMLElement` reads and changes its element tree. For writing very large files piece by piece, use [XMLWriter](Class-XMLWriter). For the other text formats, see [Text Serialization](Text-Serialization).
 
+To follow along, open the folder [`xml`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/xml) of the test project: `resources/level.xml` is the file of this page, and `scenes/example_gd.tscn` runs the snippets below.
+
 <!-- toc -->
 **Contents**
 
@@ -61,7 +63,7 @@ Indentation between elements is not text. Comments, the declaration and processi
 
 **GDScript**
 ```gdscript
-var level := load("res://data/level.xml") as XML
+var level := load("res://xml/resources/level.xml") as XML
 var root := level.get_root()
 print(root.get_attribute("name")) # Prints Forest
 print(level.find_first("music").text) # Prints forest.ogg
@@ -71,7 +73,7 @@ for spawn in level.find_all("spawn"):
 
 **C#**
 ```csharp
-var level = GD.Load<Xml>("res://data/level.xml");
+var level = GD.Load<Xml>("res://xml/resources/level.xml");
 Godot.XmlElement root = level.GetRoot();
 GD.Print(root.GetAttribute("name")); // Prints Forest
 GD.Print(level.FindFirst("music").Text); // Prints forest.ogg
@@ -84,7 +86,7 @@ foreach (Godot.XmlElement spawn in level.FindAll("spawn"))
 #include <godot_cpp/classes/xml.hpp>
 #include <godot_cpp/classes/xml_element.hpp>
 
-Ref<XML> level = ResourceLoader::get_singleton()->load("res://data/level.xml");
+Ref<XML> level = ResourceLoader::get_singleton()->load("res://xml/resources/level.xml");
 Ref<XMLElement> root = level->get_root();
 UtilityFunctions::print(root->get_attribute("name")); // Prints Forest
 UtilityFunctions::print(level->find_first("music")->get_text()); // Prints forest.ogg
@@ -249,5 +251,6 @@ A nested resource is a child element with its properties, and gets a `type` attr
 - **Platforms:** all, including the Web export: pure parsing code, no threads. `res://` is read-only in exported games; save to `user://` (IndexedDB on the Web).
 - **Related:** [Data Schemas](Data-Schemas), [Text Serialization](Text-Serialization).
 - Class reference: [XML](Class-XML), [XMLElement](Class-XMLElement), [XMLWriter](Class-XMLWriter), [TextDataFormat](Class-TextDataFormat), [SerializerOptions](Class-SerializerOptions).
+- Test project: [`xml`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/xml)
 
 Issues: #5, #73, #268, #278
