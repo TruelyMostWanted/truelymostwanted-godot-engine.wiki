@@ -22,7 +22,7 @@ The examples use `json/resources/enemies.json` and `csv/resources/units.csv` of 
 
 1. Open the **FileSystem** dock and click a data file once, here `enemies.json`.
 
-   ![FileSystem dock with the folder data and enemies.json selected](images/Data-File-Inspector/filesystem-data.png)
+   ![FileSystem dock with the folder json/resources opened and enemies.json selected](images/Data-File-Inspector/filesystem-data.png)
 
 2. Look at the **Inspector**. The summary says what the file is, the status says whether it parsed, and the tree shows the data.
 

@@ -57,7 +57,7 @@ Now the script editor checks `units.csv` on its idle timer (`text_editor/complet
 
 The **CSV Table** dock uses the same schema: `bool` fields are check boxes, enum fields option lists, and rejected cells are red with the message as tooltip. A value that fits neither (`unknown`, `maybe`) stays text, so you see what is wrong.
 
-![CSV Table dock of units.csv with the class and hp cells of the ghost row in red](images/Data-Schemas/csv-table-dock.png)
+![CSV Table dock of units.csv: the ghost row shows unknown, 500 and maybe in red text cells](images/Data-Schemas/csv-table-dock.png)
 
 Two editor settings keep big files fast: above `text_editor/data_files/schema_validation_max_size_mb` (2) only parse errors are checked, above `text_editor/data_files/live_parse_max_size_mb` (10) nothing is checked while typing.
 
