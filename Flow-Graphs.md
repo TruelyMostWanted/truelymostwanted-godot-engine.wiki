@@ -4,6 +4,8 @@ Describe dialogues, quests, tutorials and scripted sequences as data. A `FlowGra
 
 *Flow graph series:* **Flow Graphs** > [Flow Graph Editor](Flow-Graph-Editor) > [Flow Graph Playback](Flow-Graph-Playback) > [Dialogue Graphs](Dialogue-Graphs) > [Flow Graph Formats](Flow-Graph-Formats) > [Flow Graph Debugger](Flow-Graph-Debugger)
 
+To follow along, open the folder `flow-graphs/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project): its scene `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/flow_graph.tres` is a saved graph with the custom node type of [Write your own node type](#write-your-own-node-type).
+
 <!-- toc -->
 **Contents**
 
@@ -238,6 +240,7 @@ Extend `FlowNode` and override the virtual methods you need: `_get_input_ports()
 
 **GDScript**
 ```gdscript
+@tool
 class_name HasItemNode
 extends FlowNode
 
@@ -261,7 +264,7 @@ func _get_configuration_warnings() -> PackedStringArray:
 
 **C#**
 ```csharp
-[GlobalClass]
+[Tool, GlobalClass]
 public partial class HasItemNode : FlowNode
 {
     [Export] public StringName Item { get; set; }
@@ -324,7 +327,7 @@ public:
 };
 ```
 
-Register the C++ class with `GDREGISTER_CLASS(HasItemNode)`. A script that overrides `_get_input_ports()` replaces the ports of a built-in node type. Ports are cached per node, so return the same names every time unless you call `notify_ports_changed()`. Port names must be unique among the inputs and among the outputs of one node.
+Register the C++ class with `GDREGISTER_CLASS(HasItemNode)`. `@tool` and `[Tool]` let the [Flow Graph Editor](Flow-Graph-Editor#your-own-node-types-in-the-editor) show the ports of your node. A script that overrides `_get_input_ports()` replaces the ports of a built-in node type. Ports are cached per node, so return the same names every time unless you call `notify_ports_changed()`. Port names must be unique among the inputs and among the outputs of one node.
 
 ## Validate a graph
 
