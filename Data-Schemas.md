@@ -55,7 +55,7 @@ Now the script editor checks `units.csv` on its idle timer (`text_editor/complet
 
 ![units.csv in the script editor with the ghost row marked and the status line "3 issues. Line 5: class: unknown is not one of: warrior,ranger,caster."](images/Data-Schemas/text-csv-units.png)
 
-The **CSV Table** dock uses the same schema: `bool` fields are check boxes, enum fields option lists, and rejected cells are red with the message as tooltip.
+The **CSV Table** dock uses the same schema: `bool` fields are check boxes, enum fields option lists, and rejected cells are red with the message as tooltip. A value that fits neither (`unknown`, `maybe`) stays text, so you see what is wrong.
 
 ![CSV Table dock of units.csv with the class and hp cells of the ghost row in red](images/Data-Schemas/csv-table-dock.png)
 

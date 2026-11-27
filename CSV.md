@@ -30,7 +30,7 @@ Double-click `resources/units.csv`: it opens in the script editor, and the **CSV
 
 ![units.csv in the script editor: four units, the ghost row marked, status line "3 issues. Line 5: class: unknown is not one of: warrior,ranger,caster."](images/CSV/text-csv-units.png)
 
-The **CSV Table** dock shows the same data as a table. With the schema, `class` is an option list, `ranged` a check box, and cells the schema rejects are red with the message as tooltip.
+The **CSV Table** dock shows the same data as a table. With the schema, `class` is an option list, `ranged` a check box, and cells the schema rejects are red with the message as tooltip. A value that is no option or no `bool`, such as `unknown` and `maybe` in the `ghost` row, stays a text cell, so one click doesn't overwrite it.
 
 ![CSV Table dock of units.csv: columns name, class, hp, ranged; the ghost row has red cells for class and hp](images/CSV/csv-table-dock.png)
 
