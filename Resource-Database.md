@@ -34,13 +34,13 @@ A `PreloadList` can be saved as a `.tres` and edited in the Inspector: resources
 ```gdscript
 func _ready() -> void:
 	var armor := FilesManifest.new()
-	armor.folder_paths = PackedStringArray(["res://items/armor"])
+	armor.folder_paths = PackedStringArray(["res://resource-database/resources/armor"])
 	armor.extensions = PackedStringArray(["tres"])
 
 	var list := PreloadList.new()
-	list.paths = PackedStringArray(["res://items/sword.tres", "res://items/shield.tres"])
+	list.paths = PackedStringArray(["res://resource-database/resources/items/sword.tres", "res://resource-database/resources/items/shield.tres"])
 	list.manifests = [armor]
-	list.keys = { "hero_sword": "res://items/sword.tres" }
+	list.keys = { "hero_sword": "res://resource-database/resources/items/sword.tres" }
 
 	ResourceDatabase.preload_finished.connect(_on_preload_finished)
 	ResourceDatabase.preload_from_list(list)
@@ -53,12 +53,12 @@ func _on_preload_finished(_list: PreloadList, error: Error) -> void:
 ```csharp
 public override void _Ready()
 {
-    var armor = new FilesManifest { FolderPaths = ["res://items/armor"], Extensions = ["tres"] };
+    var armor = new FilesManifest { FolderPaths = ["res://resource-database/resources/armor"], Extensions = ["tres"] };
     var list = new PreloadList
     {
-        Paths = ["res://items/sword.tres", "res://items/shield.tres"],
+        Paths = ["res://resource-database/resources/items/sword.tres", "res://resource-database/resources/items/shield.tres"],
         Manifests = [armor],
-        Keys = new Godot.Collections.Dictionary<string, string> { { "hero_sword", "res://items/sword.tres" } },
+        Keys = new Godot.Collections.Dictionary<string, string> { { "hero_sword", "res://resource-database/resources/items/sword.tres" } },
     };
     ResourceDatabase.Singleton.PreloadFinished += (preloadList, error) =>
     {
@@ -73,9 +73,9 @@ public override void _Ready()
 void Game::_ready() {
 	Ref<PreloadList> list;
 	list.instantiate();
-	list->set_paths(PackedStringArray({ "res://items/sword.tres", "res://items/shield.tres" }));
+	list->set_paths(PackedStringArray({ "res://resource-database/resources/items/sword.tres", "res://resource-database/resources/items/shield.tres" }));
 	TypedDictionary<String, String> keys;
-	keys["hero_sword"] = "res://items/sword.tres";
+	keys["hero_sword"] = "res://resource-database/resources/items/sword.tres";
 	list->set_keys(keys);
 
 	ResourceDatabase *database = ResourceDatabase::get_singleton();
@@ -154,5 +154,6 @@ All platforms. In the default single-threaded Web export, `preload_from_list()` 
 ### Related
 
 - [File Manifests](File-Manifests), [Load Results](Load-Results).
+- Test project: [`resource-database`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/resource-database)
 
 Issue: #9

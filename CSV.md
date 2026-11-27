@@ -276,7 +276,6 @@ Enums are written by name, vectors as one quoted cell. Without the type hint, th
 - **Platforms:** the `CSV` class, `validate()`, `validate_translation()`, `get_cells()` and `set_cells()` work everywhere, including the Web export. The CSV Table dock is editor only. `res://` is read-only in exported games; save to `user://` (IndexedDB on the Web).
 - **Related:** [Data Schemas](Data-Schemas), [SQLite](SQLite) (for tables the game writes a lot), [Text Serialization](Text-Serialization).
 - Class reference: [CSV](Class-CSV), [TextDataFormat](Class-TextDataFormat), [SerializerOptions](Class-SerializerOptions), [DataSchema](Class-DataSchema), [DataValidation](Class-DataValidation).
-
 - Test project: [`csv`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/csv)
 
 Issues: #5, #73, #268, #277, #278, #279, #280, #281, #392, #393

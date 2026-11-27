@@ -18,7 +18,8 @@ To follow along, open the folder [`streaming-assets`](https://github.com/TruelyM
 8\. [Add your own data to a macOS or iOS bundle](#add-your-own-data-to-a-macos-or-ios-bundle)<br>
 9\. [Further](#further)<br>
 &emsp;9.1\. [Platforms](#platforms)<br>
-&emsp;9.2\. [Limitations](#limitations)
+&emsp;9.2\. [Limitations](#limitations)<br>
+&emsp;9.3\. [Related](#related)
 <!-- /toc -->
 
 ## How it works
@@ -318,6 +319,9 @@ With the Embed fallback, the files are part of the main pack; on the Web they ar
 - No integrity check of the external folder.
 - `streaming://` is read-only in exports; see [Streaming files are read-only](#streaming-files-are-read-only).
 
+### Related
+
+- [Path Prefixes](Path-Prefixes), [PCK Packages](PCK-Packages).
 - Test project: [`streaming-assets`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/streaming-assets)
 
 Issues: #88, #89, #90, #91

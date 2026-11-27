@@ -53,21 +53,21 @@ The saved data is ordinary SQLite data, so a game reads it as usual:
 
 **GDScript**
 ```gdscript
-var db: SQLiteDatabase = load("res://data/items.db")
+var db: SQLiteDatabase = load("res://sqlite/resources/items.db")
 db.open()
 print(db.query("SELECT name, price FROM items ORDER BY id;"))
 ```
 
 **C#**
 ```csharp
-var db = GD.Load<SQLiteDatabase>("res://data/items.db");
+var db = GD.Load<SQLiteDatabase>("res://sqlite/resources/items.db");
 db.Open();
 GD.Print(db.Query("SELECT name, price FROM items ORDER BY id;"));
 ```
 
 **C++ (GDExtension)**
 ```cpp
-Ref<SQLiteDatabase> db = ResourceLoader::get_singleton()->load("res://data/items.db");
+Ref<SQLiteDatabase> db = ResourceLoader::get_singleton()->load("res://sqlite/resources/items.db");
 db->open();
 UtilityFunctions::print(db->query("SELECT name, price FROM items ORDER BY id;"));
 ```
@@ -81,7 +81,7 @@ Files ending in `.db`, `.sqlite`, `.sqlite3` or `.db3` load as an `SQLiteDatabas
 @export var items_db: SQLiteDatabase # Drag a .db file from the FileSystem dock.
 
 func _ready() -> void:
-	var db: SQLiteDatabase = load("res://data/items.db")
+	var db: SQLiteDatabase = load("res://sqlite/resources/items.db")
 	if db.open() != OK: # Read-only: res:// can't be written.
 		push_error(db.get_last_error_message())
 ```
@@ -92,7 +92,7 @@ func _ready() -> void:
 
 public override void _Ready()
 {
-    var db = GD.Load<SQLiteDatabase>("res://data/items.db");
+    var db = GD.Load<SQLiteDatabase>("res://sqlite/resources/items.db");
     if (db.Open() != Error.Ok) // Read-only: res:// can't be written.
         GD.PushError(db.GetLastErrorMessage());
 }
@@ -100,7 +100,7 @@ public override void _Ready()
 
 **C++ (GDExtension)**
 ```cpp
-Ref<SQLiteDatabase> db = ResourceLoader::get_singleton()->load("res://data/items.db");
+Ref<SQLiteDatabase> db = ResourceLoader::get_singleton()->load("res://sqlite/resources/items.db");
 if (db->open() != OK) { // Read-only: res:// can't be written.
 	UtilityFunctions::push_error(db->get_last_error_message());
 }
@@ -312,21 +312,21 @@ A database in `res://` or in an exported PCK is read-only for scripts, also in t
 
 **GDScript**
 ```gdscript
-DirAccess.copy_absolute("res://data/items.db", "user://items.db")
+DirAccess.copy_absolute("res://sqlite/resources/items.db", "user://items.db")
 var db := SQLiteDatabase.new()
 db.open("user://items.db")
 ```
 
 **C#**
 ```csharp
-DirAccess.CopyAbsolute("res://data/items.db", "user://items.db");
+DirAccess.CopyAbsolute("res://sqlite/resources/items.db", "user://items.db");
 var db = new SQLiteDatabase();
 db.Open("user://items.db");
 ```
 
 **C++ (GDExtension)**
 ```cpp
-DirAccess::copy_absolute("res://data/items.db", "user://items.db");
+DirAccess::copy_absolute("res://sqlite/resources/items.db", "user://items.db");
 Ref<SQLiteDatabase> db;
 db.instantiate();
 db->open("user://items.db");
@@ -400,5 +400,6 @@ The rules apply from top to bottom. In C# the enum is `SQLiteColumn.AffinityEnum
 - **Platforms:** All platforms, including the schema API and loading `.db` files as resources. The table overview and the table editor are editor only; on the Web editor, the table editor can't write project files. On the Web the rollback journal is kept in memory and the file in `user://` is written to IndexedDB on every commit, so group writes in transactions. The default Web template is single-threaded. To build without the module: `module_sqlite_enabled=no`.
 - **Related:** [CSV](CSV) (tables edited in a spreadsheet, with the CSV Table dock), [Data Schemas](Data-Schemas), [Path Prefixes](Path-Prefixes), [PCK Packages](PCK-Packages).
 - Class reference: [SQLiteDatabase](Class-SQLiteDatabase), [SQLiteStatement](Class-SQLiteStatement), [SQLiteColumn](Class-SQLiteColumn).
+- Test project: [`sqlite`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/sqlite)
 
 Issues: #252, #292, #293

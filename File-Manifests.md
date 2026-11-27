@@ -339,5 +339,6 @@ All platforms. Wildcard folders work wherever folders can be listed: the file sy
 - Recursion stops after 64 folder levels; hidden folders are skipped.
 - Watching polls on the main thread (by itself with a `SceneTree`, otherwise call `poll()`); large folders cost one listing per poll. There are no OS file watchers.
 - Measured with 1,000 small `.tres` files: listing 3.3 ms, `load_manifest()` 367 ms, threaded loading about 200 ms.
+- Test project: [`file-manifests`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/file-manifests)
 
 Issues: #7, #8, #354

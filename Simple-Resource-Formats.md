@@ -48,7 +48,7 @@ static func _save_quiz(quiz: QuizSet, path: String) -> Error:
 ```
 
 ```gdscript
-var quiz: QuizSet = load("res://data/questions.quiz")
+var quiz: QuizSet = load("res://simple-resource-formats/resources/questions.quiz")
 ResourceSaver.save(quiz, "user://my_questions.quiz")
 ```
 
@@ -86,7 +86,7 @@ public partial class QuizFormats : Node
 ```
 
 ```csharp
-var quiz = GD.Load<QuizSet>("res://data/questions.quiz");
+var quiz = GD.Load<QuizSet>("res://simple-resource-formats/resources/questions.quiz");
 ResourceSaver.Save(quiz, "user://my_questions.quiz");
 ```
 
@@ -203,5 +203,6 @@ static Variant load_quiz(const String &p_path) {
 - **Platforms:** All platforms. On the Web (single-threaded export), the functions run on the main thread; `user://` lives in IndexedDB.
 - **Related:** [Resource Format Limits](Resource-Format-Limits), [Loader Index](Loader-Index), [Load Results](Load-Results). For INI, CSV, XML, TOML, YAML and JSON you need no format of your own: plain files already load as resources ([Text Serialization](Text-Serialization)).
 - Class reference: [ResourceLoader](Class-ResourceLoader), [ResourceSaver](Class-ResourceSaver).
+- Test project: [`simple-resource-formats`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/simple-resource-formats)
 
 Issue: #35
