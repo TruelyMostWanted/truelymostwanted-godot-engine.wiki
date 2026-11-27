@@ -38,9 +38,11 @@ The `InputMap` keeps its actions in two layers: **BuiltIn** for Godot's `ui_*` a
 
 The server keeps the player's bindings as an `InputActions` with one `InputAction` per action: its name, deadzone and events. A binding is addressed by action, device (keyboard, mouse or gamepad) and slot, the n-th event of that device, so a menu column "Keyboard 2" is slot 1.
 
-![Inspector of an InputAction jump with two events: a key and a joypad button](images/Input-Map-Settings/insp-input-action-jump.png)
+To build such a resource by hand, for example `jump_action.tres` in the test project folder `input-map-settings/resources/`, create a new `InputAction`, pick `jump` in **Action** (it suggests the actions of the project's Input Map) and press **Read from InputMap** below the **InputAction** header of the inspector. It copies the deadzone and the events of that action from **Project Settings > Input Map** into the resource, as one undo step. After **Read from InputMap**, `jump_action.tres` has the deadzone 0.2 and the two events of the project's `jump` action:
 
-To build such a resource by hand, for example `jump_action.tres` in the test project folder `input-map-settings/resources/`, create a new `InputAction`, pick `jump` in **Action** (it suggests the actions of the project's Input Map) and press **Read from InputMap** below the **InputAction** header of the inspector. It copies the deadzone and the events of that action from **Project Settings > Input Map** into the resource, as one undo step. Without an action name, or with a name the Input Map doesn't have, the editor shows a warning and changes nothing. **Events** is an ordinary typed array: add, remove and reorder events like in any other array.
+![Inspector of jump_action.tres: the Read from InputMap button, Action jump, Deadzone 0.2 and Events with two entries](images/Input-Map-Settings/insp-input-action-jump.png)
+
+Without an action name, or with a name the Input Map doesn't have, the editor shows a warning and changes nothing. **Events** is an ordinary typed array: add, remove and reorder events like in any other array.
 
 A pressed key is stored by its physical position, so W stays on the same key with an AZERTY layout.
 

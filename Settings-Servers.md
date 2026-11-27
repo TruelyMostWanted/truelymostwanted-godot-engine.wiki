@@ -508,6 +508,10 @@ Dictionary _migrate(int64_t p_from_version, const Dictionary &p_data) override {
 
 Save a settings resource as `.tres` or `.res` (for example `res://audio_device_defaults.tres`) and pick it in **Project Settings > Settings > Defaults** (advanced settings): every built-in domain has an entry there with a file picker. The setting is `settings/defaults/<domain>`. Its values replace the class defaults; `reset_to_defaults()` returns to them.
 
+Here the input domain uses the preset `inverted_mouse_settings.tres` of the [Input Settings](Input-Settings) guide:
+
+![Project Settings, Settings > Defaults: one file picker per built-in domain, Input set to res://input-settings/resources/inverted_mouse_settings.tres](images/Settings-Servers/ps-settings-defaults.png)
+
 A script domain from **Custom Servers** has no entry in the editor (see above). Add the key to `project.godot` by hand:
 
 ```ini
