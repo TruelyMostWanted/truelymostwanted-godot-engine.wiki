@@ -424,11 +424,19 @@ Issues: #363
 
 ## Measurements
 
-The values come from `res://363-feature-audio-stream-track-info/measure_track_info.gd` in godot-custom-build-project.
+Windows 11, editor build, 2026-11-27. 100 generated MP3 files (ID3v2.3 tag with a 500×500 JPEG cover, 40 audio frames each), 2 runs. Script: `godot-custom-build-project/godot-project/363-feature-audio-stream-track-info/measure_track_info.gd`.
 
-| Measurement | Machine | Build | Data set | Before | After |
-|---|---|---|---|---|---|
-| `load()` of 100 MP3s, tags read vs `audio/info/read_file_tags` off | TBD | TBD | 100 MP3s with ID3v2 tags | TBD | TBD |
-| `load_info()` per file vs `load()` per file | TBD | TBD | MP3, WAV, Ogg Vorbis, Opus | TBD | TBD |
-| Cover decode (first `get_cover()`) | TBD | TBD | 500x500 JPEG and PNG | TBD | TBD |
-| Bytes per `AudioStream` | TBD | TBD | Stream without tags, stream with tags | `sizeof(AudioStream)` without the field | +8 bytes pointer, +~150 bytes only for streams with tags |
+| Measurement | Run 1 (ms per file) | Run 2 (ms per file) |
+|---|---|---|
+| `AudioStreamMP3.load_from_file()`, `read_file_tags` on | 0.443 | 0.425 |
+| `AudioStreamMP3.load_from_file()`, `read_file_tags` off | 0.319 | 0.314 |
+| `AudioStream.load_info()` (no audio data) | 0.344 | 0.358 |
+| First `cover` access (JPEG decode, 500×500) | 1.956 | 1.963 |
+
+| Memory | Value |
+|---|---|
+| `sizeof(AudioStream)` | 600 bytes, of which 8 bytes are the new pointer to the track information |
+| Stream without tags (sound effects) | +8 bytes; the track information is only allocated when a field is set |
+
+- **Reading tags costs about 0.1 ms per file**, mostly copying the embedded cover bytes. The cover is only decoded when you access it, so a list of 100 tracks loads in about 40 ms without decoding a single picture.
+- **`load_info()`** skips the audio data. With these short test files it is about as fast as a full load; with real songs (several MB of audio) the difference grows with the file size.

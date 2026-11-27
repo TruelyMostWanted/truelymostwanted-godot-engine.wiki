@@ -100,15 +100,16 @@ Issues: #361; builds on #268, #277, #278, #279
 
 ## Measurements
 
-<!-- Filled after the build: run res://361-feature-data-file-inspector/scripts/gd/measure_inspector.gd in the editor (twice: the first run writes the files), on the build before and after #361. -->
+Windows 11, editor build, 2026-11-27. `inspect_object()` builds the Inspector synchronously; best of 5 runs. Data sets: `units_20000.csv` (20,000 rows, 4 columns) and `deep.json` (20,000 objects, each nested 10 levels deep). Script: `godot-custom-build-project/godot-project/361-feature-data-file-inspector/scripts/gd/measure_inspector.gd`.
 
-Editor build (`target=editor`, dev_build=no), MACHINE, Windows. `inspect_object()` builds the Inspector synchronously; best of 5 runs. Data sets: `units_20000.csv` (20 000 rows, 4 columns, 600 KB) and `deep.json` (20 000 objects, each nested 10 levels deep, about 220 000 values).
-
-| File | Before (generic editors), ms | After (data file view), ms | Until next frame, after, ms |
+| File | Inspector built (ms) | Until the next frame (ms) | Before #361 (ms) |
 |---|---|---|---|
-| units_20000.csv | TBD | TBD | TBD |
-| deep.json | TBD | TBD | TBD |
-| units.csv (4 rows) | TBD | TBD | TBD |
-| enemies.json | TBD | TBD | TBD |
+| `units_20000.csv` | 24.9 | 38.1 | – (CSV was no resource yet) |
+| `deep.json` | 5.3 | 9.2 | 5.2 (collapsed Dictionary editor) |
+| `units.csv` (4 rows) | 6.3 | 11.6 | – |
+| `enemies.json` | 5.7 | 9.8 | 5.7 |
+| `level.xml` | 6.2 | 10.8 | – |
 
-Unit test `[DataFileTreeAdapter] Big data` (pure logic, no UI): column widths of 20 000 rows TBD µs, first tree page of 20 000 deep objects TBD µs.
+- **Big files stay fast:** the table preview shows only the first rows and the tree builds one page at a time, so 20,000 rows open in 25 ms.
+- **The same speed as before for JSON**, but with a readable tree instead of nested Array and Dictionary editors.
+- Pure logic (unit test `[DataFileTreeAdapter] Big data`): column widths of 20,000 rows 12–27 µs, first tree page of 20,000 deep objects 144–234 µs.
