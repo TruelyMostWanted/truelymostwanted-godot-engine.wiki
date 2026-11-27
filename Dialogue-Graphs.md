@@ -4,6 +4,8 @@ Write dialogue as a [FlowGraph](Class-FlowGraph): [DialogueLineNode](Class-Dialo
 
 *Flow graph series:* [Flow Graphs](Flow-Graphs) > [Flow Graph Editor](Flow-Graph-Editor) > [Flow Graph Playback](Flow-Graph-Playback) > **Dialogue Graphs** > [Flow Graph Formats](Flow-Graph-Formats) > [Flow Graph Debugger](Flow-Graph-Debugger)
 
+To follow along, open the folder `dialogue-graphs/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project): `resources/shop.tres` is the shop dialogue of this page, and `scenes/example_gd.tscn` (or `example_cs.tscn`) plays the same dialogue, built in code, with the dialogue box from step 9.
+
 <!-- toc -->
 **Contents**
 
@@ -27,16 +29,16 @@ Goal: a merchant says hello, the player can buy a sword (needs 10 gold), ask for
 2. **Declare a variable** `gold` (`int`, default `5`) in `FlowGraph.variables`. Conditions read it by name.
 3. **Add a Start node** ([FlowStartNode](Class-FlowStartNode)).
 4. **Add a DialogueLineNode**: `speaker = merchant`, `speaker_name = "Merchant"`, `text = "Welcome, traveler!"`. Connect `Start.out` to `in`.
-5. **Add a DialogueChoiceNode** and three options: `buy` ("Buy a sword", condition `gold >= 10`), `chat` ("Any news?", `once` on), and one without a name ("Bye", no condition: the fallback). Connect `line.out` to `in`.
+5. **Add a DialogueChoiceNode** and three options (the **Add Option** button on the node adds one with its own output; set the details in the inspector): `buy` ("Buy a sword", condition `gold >= 10`), `chat` ("Any news?", `once` on), and one without a name ("Bye", no condition: the fallback). Connect `line.out` to `in`.
 6. **Add two End nodes** ([FlowEndNode](Class-FlowEndNode)) named `bought` and `bye`.
 7. **Connect the outputs**: `buy` to `bought`, `option_2` (the unnamed option) to `bye`. A node can't connect to itself, so connect `chat` to a news line, and the news line back to the choice `in`.
 8. **Add a FlowGraphPlayer** to a scene and set its `graph` to `shop.tres`.
 9. **Add a Control dialogue box** that connects to `node_waiting`. It shows the line and a Continue button that calls `advance()`, or the available options as buttons that call `choose(index)`.
 10. **Test**: run the scene, call `player.play()` (or enable `autostart`). Raise `gold` with `set_variable()` and the Buy option turns on.
 
-Opened in the FlowGraph dock, `shop.tres` reads from left to right: Start, the merchant's line, the choice with one output per option, and the two End nodes; **Any news?** leads back into the choice.
+Opened in the FlowGraph dock, `shop.tres` reads from left to right: Start, the merchant's line, the choice with one output per option and its **Add Option** button, and the two End nodes; **Any news?** leads to the news line below, which leads back into the choice.
 
-![FlowGraph dock with the shop dialogue: Start, Dialogue Line "Welcome, traveler!", Dialogue Choice with Buy a sword, Any news? and Bye, End nodes bought and bye](images/Dialogue-Graphs/flow-graph-dock-shop.png)
+![FlowGraph dock with the shop dialogue: Start, Dialogue Line "Welcome, traveler!", Dialogue Choice with Buy a sword, Any news? and Bye and an Add Option button, the news line "The king is coming.", End nodes bought and bye](images/Dialogue-Graphs/flow-graph-dock-shop.png)
 
 The same graph in code, then the dialogue box:
 
@@ -329,13 +331,7 @@ void DialogueBox::_on_finished(int p_end_node_id) {
 
 A [DialogueLineNode](Class-DialogueLineNode) has the ports `in` and `out` and waits until the UI calls `advance()`.
 
-| Property | Use |
-|---|---|
-| `speaker` | Id for the game (portrait, color, voice bus). Not shown. |
-| `speaker_name` | Name shown to the player. Translatable. `get_translated_speaker_name()` falls back to `speaker` if empty. |
-| `text` | The sentence, or a translation key. |
-| `voice` | An `AudioStream`. The node does not play it; the UI does. |
-| `subtitle` | `Subtitle` for the voice recording, to show the text in sync. |
+`speaker` is an id for your game (portrait, color, voice bus) and is not shown; `speaker_name` is the name the player sees, translatable, and `get_translated_speaker_name()` falls back to `speaker` when it is empty. `text` holds the sentence or a translation key. `voice` (an `AudioStream`) and `subtitle` (a `Subtitle` for that recording) are for your UI to play and show; the node itself doesn't play them.
 
 **GDScript**
 ```gdscript
