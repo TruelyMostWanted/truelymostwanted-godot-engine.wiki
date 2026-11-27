@@ -434,7 +434,7 @@ Windows, Linux, macOS, Android, iOS and Web. The server has no threads of its ow
 
 - Class reference: [TextLocalizationServer](Class-TextLocalizationServer), [LocalizationServer](Class-LocalizationServer), [TextLocalizationCatalog](Class-TextLocalizationCatalog), [FilesManifest](Class-FilesManifest).
 - Project settings under `internationalization/localization/`: `catalog_manifests`.
-- [Localization Catalogs](Localization-Catalogs), [Text Insertion](Text-Insertion), [Language Settings](Language-Settings).
+- [Localization Catalogs](Localization-Catalogs), [Text Insertion](Text-Insertion), [Language Settings](Language-Settings), [Locale Channels](Locale-Channels) (one locale per interface, audio and subtitles), [Localized Text](Localized-Text) (labels that follow locale and values).
 
 Issues: #339 (decision), #341, #342, #343
 

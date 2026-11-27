@@ -286,6 +286,7 @@ Controls translate their texts by themselves; texts your code built with `tr()` 
 
 - [Settings Servers](Settings-Servers): [Apply and Cancel buttons](Settings-Servers#add-apply-and-cancel-buttons), [other file formats](Settings-Servers#choose-where-and-in-which-format-settings-are-stored), [failed loads](Settings-Servers#react-when-a-file-cant-be-loaded-or-saved).
 - Class reference: [LanguageSettingsServer](Class-LanguageSettingsServer), [LanguageSettings](Class-LanguageSettings), [SettingsServer](Class-SettingsServer).
+- [Locale Channels](Locale-Channels): separate locales for the interface, audio and subtitles next to the language.
 - Pseudolocalization and right-to-left layouts for testing: `set_pseudolocalization_enabled()`, `set_layout_direction()`.
 - Platforms: all. On the Web the system locale is the browser language, and `--language` has no effect.
 

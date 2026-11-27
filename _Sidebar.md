@@ -73,6 +73,8 @@
 - [Localization](Localization)
 - [Localization Catalogs](Localization-Catalogs)
 - [Localization Editor](Localization-Editor)
+- [Locale Channels](Locale-Channels)
+- [Localized Text](Localized-Text)
 - [Text Localization](Text-Localization)
 - [Text Insertion](Text-Insertion)
 

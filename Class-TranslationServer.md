@@ -4,8 +4,6 @@
 
 The server responsible for language translations.
 
-> This page lists only what this engine adds to `TranslationServer`. Everything else is described in the official [TranslationServer](https://docs.godotengine.org/en/stable/classes/class_translationserver.html) class reference.
-
 <!-- toc -->
 **Contents**
 
@@ -63,9 +61,9 @@ The server responsible for language translations.
 
 The translation server is the API backend that manages all language translations.
 
-**Note:** In this engine, the locale API of `TranslationServer` is the official one: `set_locale()` sets the general locale and `set_locale_for()` the locale of a *channel*. The text content methods (`add_translation()`, `translate()`, ...) are deprecated in favor of [TextLocalizationServer](Class-TextLocalizationServer) and [TextLocalizationCatalog](Class-TextLocalizationCatalog)s; they stay functional because the editor uses them, and `Object.tr()` keeps working through one adapter translation of [TextLocalizationServer](Class-TextLocalizationServer) per channel domain.
+**Note:** In this engine, the locale API of `TranslationServer` is the official one: `set_locale()` sets the general locale and `set_locale_for()` the locale of a *channel*. The text content methods (`add_translation()`, `translate()`, ...) are deprecated in favor of [TextLocalizationServer](https://docs.godotengine.org/en/stable/classes/class_textlocalizationserver.html) and [TextLocalizationCatalog](https://docs.godotengine.org/en/stable/classes/class_textlocalizationcatalog.html)s; they stay functional because the editor uses them, and `Object.tr()` keeps working through one adapter translation of [TextLocalizationServer](https://docs.godotengine.org/en/stable/classes/class_textlocalizationserver.html) per channel domain.
 
-**Locale channels:** a channel is a part of the game with its own language, for example English menus with Japanese voices and German subtitles. A channel without its own locale follows the general locale. A channel is a [TranslationDomain](https://docs.godotengine.org/en/stable/classes/class_translationdomain.html): `interface` is the main domain (menus, `Object.tr()`, auto translation, the shaping language of controls), `subtitles` is the domain `"subtitles"`, and custom channels are the domains of their name. Nodes choose a channel with `Object.set_translation_domain()`. `audio` has no domain: it chooses the localized voice files of [ResourceLocalizationServer](https://docs.godotengine.org/en/stable/classes/class_resourcelocalizationserver.html). Every [LocalizationCatalog](Class-LocalizationCatalog) has a [`LocalizationCatalog.channel`](Class-LocalizationCatalog#channel).
+**Locale channels:** a channel is a part of the game with its own language, for example English menus with Japanese voices and German subtitles. A channel without its own locale follows the general locale. A channel is a [TranslationDomain](https://docs.godotengine.org/en/stable/classes/class_translationdomain.html): `interface` is the main domain (menus, `Object.tr()`, auto translation, the shaping language of controls), `subtitles` is the domain `"subtitles"`, and custom channels are the domains of their name. Nodes choose a channel with `Object.set_translation_domain()`. `audio` has no domain: it chooses the localized voice files of [ResourceLocalizationServer](https://docs.godotengine.org/en/stable/classes/class_resourcelocalizationserver.html). Every [LocalizationCatalog](https://docs.godotengine.org/en/stable/classes/class_localizationcatalog.html) has a `LocalizationCatalog.channel`.
 
 **GDScript**
 ```gdscript
@@ -238,7 +236,7 @@ Returns an array of all loaded locales of the project.
 
 Returns the current locale of the project.
 
-See also [`OS.get_locale()`](Class-OS#get_locale) and [`OS.get_locale_language()`](Class-OS#get_locale_language) to query the locale of the user system.
+See also `OS.get_locale()` and `OS.get_locale_language()` to query the locale of the user system.
 
 ### get_locale_channels
 `PackedStringArray` **get_locale_channels**() const

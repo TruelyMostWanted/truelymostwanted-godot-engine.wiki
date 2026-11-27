@@ -1,8 +1,8 @@
 # LanguageSettings
 
-**Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+**Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-Settings resource of [LanguageSettingsServer](Class-LanguageSettingsServer): locale, pseudolocalization, layout direction and auto-translate mode.
+Settings resource of [LanguageSettingsServer](https://docs.godotengine.org/en/stable/classes/class_languagesettingsserver.html): locale, locale channels, pseudolocalization, layout direction and auto-translate mode.
 
 <!-- toc -->
 **Contents**
@@ -11,15 +11,18 @@ Settings resource of [LanguageSettingsServer](Class-LanguageSettingsServer): loc
 2\. [Tutorials](#tutorials)<br>
 3\. [Properties](#properties)<br>
 4\. [Property Descriptions](#property-descriptions)<br>
-&emsp;4.1\. [layout_direction](#layout_direction)<br>
-&emsp;4.2\. [locale](#locale)<br>
-&emsp;4.3\. [pseudolocalization_enabled](#pseudolocalization_enabled)<br>
-&emsp;4.4\. [root_auto_translate_mode](#root_auto_translate_mode)
+&emsp;4.1\. [audio_locale](#audio_locale)<br>
+&emsp;4.2\. [interface_locale](#interface_locale)<br>
+&emsp;4.3\. [layout_direction](#layout_direction)<br>
+&emsp;4.4\. [locale](#locale)<br>
+&emsp;4.5\. [pseudolocalization_enabled](#pseudolocalization_enabled)<br>
+&emsp;4.6\. [root_auto_translate_mode](#root_auto_translate_mode)<br>
+&emsp;4.7\. [subtitles_locale](#subtitles_locale)
 <!-- /toc -->
 
 ## Description
 
-The data of the settings domain `"language"`. [LanguageSettingsServer](Class-LanguageSettingsServer) keeps three copies of it (defaults, applied and pending values, see [`SettingsServer.get_settings()`](Class-SettingsServer#get_settings)) and stores it in `user://settings/language.ini`. Change the values through [`LanguageSettingsServer.set_locale()`](Class-LanguageSettingsServer#set_locale) or [`SettingsServer.set_value()`](Class-SettingsServer#set_value), not on the resource, so that they are validated and applied.
+The data of the settings domain `"language"`. [LanguageSettingsServer](https://docs.godotengine.org/en/stable/classes/class_languagesettingsserver.html) keeps three copies of it (defaults, applied and pending values, see `SettingsServer.get_settings()`) and stores it in `user://settings/language.ini`. Change the values through `LanguageSettingsServer.set_locale()` or `SettingsServer.set_value()`, not on the resource, so that they are validated and applied.
 
 It can also be used as the project defaults of the domain: save a `LanguageSettings` as a `.tres` file and name it in the project setting `settings/defaults/language`.
 
@@ -52,12 +55,29 @@ UtilityFunctions::print("Locale: '", applied->get_locale(), "', pseudolocalizati
 
 | Type | Name | Default |
 |---|---|---|
+| `String` | [audio_locale](#audio_locale) | `""` |
+| `String` | [interface_locale](#interface_locale) | `""` |
 | `int` | [layout_direction](#layout_direction) | `0` |
 | `String` | [locale](#locale) | `""` |
 | `bool` | [pseudolocalization_enabled](#pseudolocalization_enabled) | `false` |
 | `int` | [root_auto_translate_mode](#root_auto_translate_mode) | `1` |
+| `String` | [subtitles_locale](#subtitles_locale) | `""` |
 
 ## Property Descriptions
+
+### audio_locale
+`String` **audio_locale** = `""`
+- `void set_audio_locale(value: String)`
+- `String get_audio_locale()`
+
+The locale of the `"audio"` channel (voice resources, see [ResourceLocalizationServer](https://docs.godotengine.org/en/stable/classes/class_resourcelocalizationserver.html)). An empty string is the same as `locale`. Leading and trailing spaces are removed.
+
+### interface_locale
+`String` **interface_locale** = `""`
+- `void set_interface_locale(value: String)`
+- `String get_interface_locale()`
+
+The locale of the `"interface"` channel (menus, `Object.tr()`, auto-translated controls). An empty string is the same as `locale`. Leading and trailing spaces are removed.
 
 ### layout_direction
 `int` **layout_direction** = `0`
@@ -71,7 +91,7 @@ The layout direction of the root window, one of the values of `Window.LayoutDire
 - `void set_locale(value: String)`
 - `String get_locale()`
 
-The locale chosen by the player, for example `"fr"` or `"pt_BR"`. An empty string follows the locale of the operating system (see [`OS.get_locale()`](Class-OS#get_locale)), or `ProjectSettings.internationalization/locale/test` if it is set. Leading and trailing spaces are removed.
+The locale chosen by the player, for example `"fr"` or `"pt_BR"`. An empty string follows the locale of the operating system (see `OS.get_locale()`), or `ProjectSettings.internationalization/locale/test` if it is set. Leading and trailing spaces are removed.
 
 ### pseudolocalization_enabled
 `bool` **pseudolocalization_enabled** = `false`
@@ -86,3 +106,10 @@ If `true`, [TranslationServer](https://docs.godotengine.org/en/stable/classes/cl
 - `int get_root_auto_translate_mode()`
 
 The auto-translate mode of the root window, one of the values of `Node.AutoTranslateMode`. Its default comes from `ProjectSettings.internationalization/rendering/root_node_auto_translate`.
+
+### subtitles_locale
+`String` **subtitles_locale** = `""`
+- `void set_subtitles_locale(value: String)`
+- `String get_subtitles_locale()`
+
+The locale of the `"subtitles"` channel (subtitle texts and subtitle files). An empty string is the same as `locale`. Leading and trailing spaces are removed.

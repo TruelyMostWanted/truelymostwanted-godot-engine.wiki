@@ -113,7 +113,7 @@ void convert_translations() {
 
 ## Further
 
-- Guides: [Localization Catalogs](Localization-Catalogs), [Localization Editor](Localization-Editor), [Text Localization](Text-Localization), [Text Insertion](Text-Insertion), [Language Settings](Language-Settings).
+- Guides: [Locale Channels](Locale-Channels), [Localized Text](Localized-Text), [Localization Catalogs](Localization-Catalogs), [Localization Editor](Localization-Editor), [Text Localization](Text-Localization), [Text Insertion](Text-Insertion), [Language Settings](Language-Settings).
 - Class reference: [LocalizationServer](Class-LocalizationServer), [TextLocalizationServer](Class-TextLocalizationServer), [LocalizationCatalog](Class-LocalizationCatalog), [TextLocalizationCatalog](Class-TextLocalizationCatalog), [ResourceLocalizationCatalog](Class-ResourceLocalizationCatalog), [TextInsertionServer](Class-TextInsertionServer), [TextInsertionValues](Class-TextInsertionValues), [TextInsertionTemplate](Class-TextInsertionTemplate).
 - Platforms: all pieces work on Windows, Linux, macOS, Android, iOS and the Web; catalogs are read through `FileAccess` from the PCK or `user://`.
 
