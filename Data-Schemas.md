@@ -2,6 +2,8 @@
 
 Check a data file before the game uses it: a CSV of units, a JSON of enemies, an INI of settings, a YAML or XML of levels. A `DataSchema` lists the fields a file must have (type, range, enum, pattern, required, unique). The editor uses it to mark wrong values while you type and to type the cells of the [CSV Table](CSV#in-the-editor) dock; your code gets every problem with its field, row, column and line. One schema works for [CSV](CSV), [INI](INI), [JSON](JSON), [TOML](TOML), [YAML](YAML) and [XML](XML).
 
+The examples use the files of the format guides: `units.csv` and `units_schema.tres` from the test-project folder [`csv`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/csv), `enemies.json` from [`json`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/json), and `monsters.ini` from [`data-schemas`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/data-schemas), whose `scenes/example_gd.tscn` runs the snippets below.
+
 <!-- toc -->
 **Contents**
 
@@ -41,12 +43,12 @@ A schema is a resource. Create a `DataSchema` in the FileSystem dock (**Create N
 
 ## Live errors and the CSV Table dock
 
-List the schema in **Project Settings > Filesystem > Data > Schema Files** (`filesystem/data/schema_files`) and give it **File Patterns** that match the file (globs such as `res://data/units*.csv`). The first listed schema whose patterns match an open file is used, so the order of the list decides between overlapping patterns.
+List the schema in **Project Settings > Filesystem > Data > Schema Files** (`filesystem/data/schema_files`) and give it **File Patterns** that match the file (globs such as `res://csv/resources/units*.csv`). The first listed schema whose patterns match an open file is used, so the order of the list decides between overlapping patterns.
 
 ```ini
 [filesystem]
 
-data/schema_files=PackedStringArray("res://data/units_schema.tres")
+data/schema_files=PackedStringArray("res://csv/resources/units_schema.tres")
 ```
 
 Now the script editor checks `units.csv` on its idle timer (`text_editor/completion/idle_parse_delay`): every line with an issue is marked, the status line shows `N issues. Line L: message`, and a click on the status line jumps to the next issue. JSON, INI, TOML, YAML and XML files get the same check; without a schema, only parse errors are shown.
@@ -90,7 +92,7 @@ type = 1
 
 [resource]
 fields = Array[DataField]([SubResource("DataField_name"), SubResource("DataField_class"), SubResource("DataField_hp"), SubResource("DataField_ranged")])
-file_patterns = PackedStringArray("res://data/units.csv")
+file_patterns = PackedStringArray("res://csv/resources/units.csv")
 ```
 
 ## Using the API
@@ -99,8 +101,8 @@ The editor check is editor only. In a game, call `validate()` yourself: nothing 
 
 **GDScript**
 ```gdscript
-var units := load("res://data/units.csv") as CSV
-var schema := load("res://data/units_schema.tres") as DataSchema
+var units := load("res://csv/resources/units.csv") as CSV
+var schema := load("res://csv/resources/units_schema.tres") as DataSchema
 var result := units.validate(schema)
 for i in result.get_issue_count():
 	print("Row %d, column %d: %s" % [result.get_issue_row(i), result.get_issue_column(i), result.get_issue_message(i)])
@@ -108,8 +110,8 @@ for i in result.get_issue_count():
 
 **C#**
 ```csharp
-var units = GD.Load<Csv>("res://data/units.csv");
-var schema = GD.Load<DataSchema>("res://data/units_schema.tres");
+var units = GD.Load<Csv>("res://csv/resources/units.csv");
+var schema = GD.Load<DataSchema>("res://csv/resources/units_schema.tres");
 DataValidation result = units.Validate(schema);
 for (int i = 0; i < result.GetIssueCount(); i++)
     GD.Print($"Row {result.GetIssueRow(i)}, column {result.GetIssueColumn(i)}: {result.GetIssueMessage(i)}");
@@ -121,8 +123,8 @@ for (int i = 0; i < result.GetIssueCount(); i++)
 #include <godot_cpp/classes/data_schema.hpp>
 #include <godot_cpp/classes/data_validation.hpp>
 
-Ref<CSV> units = ResourceLoader::get_singleton()->load("res://data/units.csv");
-Ref<DataSchema> schema = ResourceLoader::get_singleton()->load("res://data/units_schema.tres");
+Ref<CSV> units = ResourceLoader::get_singleton()->load("res://csv/resources/units.csv");
+Ref<DataSchema> schema = ResourceLoader::get_singleton()->load("res://csv/resources/units_schema.tres");
 Ref<DataValidation> result = units->validate(schema);
 for (int i = 0; i < result->get_issue_count(); i++) {
 	UtilityFunctions::print("Row ", result->get_issue_row(i), ", column ", result->get_issue_column(i), ": ", result->get_issue_message(i));
@@ -204,7 +206,7 @@ A `DataValidationOptions` resource, passed as the last argument, changes how far
 var options := DataValidationOptions.new()
 options.keep_positions = true
 var units := CSV.new()
-units.parse(FileAccess.get_file_as_string("res://data/units.csv"), true) # keep_text
+units.parse(FileAccess.get_file_as_string("res://csv/resources/units.csv"), true) # keep_text
 var result := units.validate(schema, options)
 print(result.get_issue_line(0)) # Prints 5
 ```
@@ -213,7 +215,7 @@ print(result.get_issue_line(0)) # Prints 5
 ```csharp
 var options = new DataValidationOptions { KeepPositions = true };
 var units = new Csv();
-units.Parse(FileAccess.GetFileAsString("res://data/units.csv"), true); // keepText
+units.Parse(FileAccess.GetFileAsString("res://csv/resources/units.csv"), true); // keepText
 DataValidation result = units.Validate(schema, options);
 GD.Print(result.GetIssueLine(0)); // Prints 5
 ```
@@ -225,7 +227,7 @@ options.instantiate();
 options->set_keep_positions(true);
 Ref<CSV> units;
 units.instantiate();
-units->parse(FileAccess::get_file_as_string("res://data/units.csv"), true); // keep_text
+units->parse(FileAccess::get_file_as_string("res://csv/resources/units.csv"), true); // keep_text
 Ref<DataValidation> result = units->validate(schema, options);
 UtilityFunctions::print(result->get_issue_line(0)); // Prints 5
 ```
@@ -247,7 +249,7 @@ section.schema = DataSchema.create_from_dictionary({ "hp": TYPE_INT, "name": TYP
 var schema := DataSchema.new()
 schema.extra_fields = DataSchema.EXTRA_FIELDS_MATCH_TEMPLATE
 schema.extra_field_template = section
-var result := (load("res://data/monsters.ini") as INI).validate(schema)
+var result := (load("res://data-schemas/resources/monsters.ini") as INI).validate(schema)
 ```
 
 **C#**
@@ -259,7 +261,7 @@ var section = new DataField
     Schema = DataSchema.CreateFromDictionary(new Godot.Collections.Dictionary { { "hp", (int)Variant.Type.Int }, { "name", (int)Variant.Type.String } }),
 };
 var schema = new DataSchema { ExtraFields = DataSchema.ExtraFieldsEnum.MatchTemplate, ExtraFieldTemplate = section };
-DataValidation result = GD.Load<Ini>("res://data/monsters.ini").Validate(schema);
+DataValidation result = GD.Load<Ini>("res://data-schemas/resources/monsters.ini").Validate(schema);
 ```
 
 **C++ (GDExtension)**
@@ -276,7 +278,7 @@ Ref<DataSchema> schema;
 schema.instantiate();
 schema->set_extra_fields(DataSchema::EXTRA_FIELDS_MATCH_TEMPLATE);
 schema->set_extra_field_template(section);
-Ref<INI> monsters = ResourceLoader::get_singleton()->load("res://data/monsters.ini");
+Ref<INI> monsters = ResourceLoader::get_singleton()->load("res://data-schemas/resources/monsters.ini");
 Ref<DataValidation> result = monsters->validate(schema);
 ```
 
@@ -289,7 +291,7 @@ JSON data is a plain `Variant`, so call `schema.validate(data)`. A JSON array of
 **GDScript**
 ```gdscript
 var schema := DataSchema.create_from_dictionary({ "name": TYPE_STRING, "hp": TYPE_INT, "drops": [TYPE_STRING] })
-var text := FileAccess.get_file_as_string("res://data/enemies.json")
+var text := FileAccess.get_file_as_string("res://json/resources/enemies.json")
 var result := schema.validate(JSON.parse_string(text)["enemies"])
 result.resolve_lines(text)
 ```
@@ -302,7 +304,7 @@ var schema = DataSchema.CreateFromDictionary(new Godot.Collections.Dictionary
     { "hp", (int)Variant.Type.Int },
     { "drops", new Godot.Collections.Array { (int)Variant.Type.String } },
 });
-string text = FileAccess.GetFileAsString("res://data/enemies.json");
+string text = FileAccess.GetFileAsString("res://json/resources/enemies.json");
 DataValidation result = schema.Validate(Json.ParseString(text).AsGodotDictionary()["enemies"]);
 result.ResolveLines(text);
 ```
@@ -316,7 +318,7 @@ shape["name"] = Variant::STRING;
 shape["hp"] = Variant::INT;
 shape["drops"] = drops;
 Ref<DataSchema> schema = DataSchema::create_from_dictionary(shape);
-String text = FileAccess::get_file_as_string("res://data/enemies.json");
+String text = FileAccess::get_file_as_string("res://json/resources/enemies.json");
 Ref<DataValidation> result = schema->validate(Dictionary(JSON::parse_string(text))["enemies"]);
 result->resolve_lines(text);
 ```
@@ -325,7 +327,7 @@ The `enemies.json` of the [JSON](JSON) guide fails here: `drops` is required by 
 
 ### Validate YAML and TOML
 
-YAML and TOML parse to `Dictionary` trees, so their schemas look like JSON schemas, and `validate()` of the resource works as for CSV and INI: `(load("res://data/enemies.yaml") as YAML).validate(schema, options)`.
+YAML and TOML parse to `Dictionary` trees, so their schemas look like JSON schemas, and `validate()` of the resource works as for CSV and INI: `(load("res://yaml/resources/enemies.yaml") as YAML).validate(schema, options)`.
 
 ### Validate XML
 
@@ -340,7 +342,7 @@ spawns.type = TYPE_ARRAY
 spawns.element_schema = spawn
 var level := DataSchema.create_from_dictionary({ "name": TYPE_STRING, "time": TYPE_INT, "music": TYPE_STRING })
 level.add_field(spawns)
-var result := (load("res://data/level.xml") as XML).validate(level)
+var result := (load("res://xml/resources/level.xml") as XML).validate(level)
 ```
 
 **C#**
@@ -354,7 +356,7 @@ var level = DataSchema.CreateFromDictionary(new Godot.Collections.Dictionary
     { "name", (int)Variant.Type.String }, { "time", (int)Variant.Type.Int }, { "music", (int)Variant.Type.String },
 });
 level.AddField(new DataField { Name = "spawn", Type = Variant.Type.Array, ElementSchema = spawn });
-DataValidation result = GD.Load<Xml>("res://data/level.xml").Validate(level);
+DataValidation result = GD.Load<Xml>("res://xml/resources/level.xml").Validate(level);
 ```
 
 **C++ (GDExtension)**
@@ -374,7 +376,7 @@ level_shape["time"] = Variant::INT;
 level_shape["music"] = Variant::STRING;
 Ref<DataSchema> level = DataSchema::create_from_dictionary(level_shape);
 level->add_field(spawns);
-Ref<XML> file = ResourceLoader::get_singleton()->load("res://data/level.xml");
+Ref<XML> file = ResourceLoader::get_singleton()->load("res://xml/resources/level.xml");
 Ref<DataValidation> result = file->validate(level);
 ```
 
@@ -467,6 +469,7 @@ Rules a schema cannot say, such as "every drop must exist in the item table", go
 - **Limits:** line numbers of INI, JSON, TOML, YAML and XML issues are best effort; CSV lines are exact. `Object`, `RID`, `Callable` and `Signal` can't be field types. `unique` compares values within one list of records, not across files. Messages are in English. The editor uses only the first matching schema per file, and the size caps above.
 - **Platforms:** `DataSchema`, `DataField`, `DataValidation` and `validate()` work everywhere, including the Web export: pure data code, no threads, no file access. The live check, the highlighters and the CSV Table dock are editor only. A compiled `pattern` is created on first use, so validate from one thread at a time per schema.
 - **Related:** [CSV](CSV) (CSV Table dock, typed rows, translation checks), [JSON](JSON), [INI](INI), [XML](XML), [TOML](TOML), [YAML](YAML), [Text Serialization](Text-Serialization).
+- Test project: [`data-schemas`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/data-schemas)
 - Class reference: [DataSchema](Class-DataSchema), [DataField](Class-DataField), [DataValidation](Class-DataValidation), [DataValidationOptions](Class-DataValidationOptions), [TextDataFormat](Class-TextDataFormat).
 
 Issues: #277, #278, #279, #280
