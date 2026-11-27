@@ -20,9 +20,13 @@ Double-click `enemies.json` in the FileSystem dock: it opens in the script edito
 
 ![enemies.json in the script editor: an enemies array with two objects and a boss key set to null](images/JSON/text-json.png)
 
-Select the file once instead, and the Inspector shows the parsed `data`. Every JSON number is a `float`: `hp` shows as `12.0`.
+Select the file once instead, and the Inspector shows the summary `JSON: Dictionary, 2 keys`, the parse status and a tree with the columns Key, Type and Value. Arrays and dictionaries show their size and open on click, and the search field above the tree keeps only the keys and values that contain its text. Every JSON number is a `float`: `hp` shows as `12.0`. More in [Data File Inspector](Data-File-Inspector).
 
-![Inspector of enemies.json: Data is a Dictionary with an enemies Array of two Dictionaries and boss set to null](images/JSON/insp-json.png)
+![Inspector of enemies.json: summary JSON: Dictionary, 2 keys, and a tree with enemies (Array, 2 items) opened to Slime and Bat, and boss null](images/JSON/insp-json.png)
+
+A file that does not parse shows the error with its line in red; double-click it to open the line in the script editor.
+
+![Inspector of broken.json: Parse error at line 4 in red](images/JSON/insp-json-error.png)
 
 ## The data
 

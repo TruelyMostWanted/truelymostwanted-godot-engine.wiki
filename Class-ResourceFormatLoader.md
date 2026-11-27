@@ -12,12 +12,14 @@ Loads a specific resource type from a file.
 1\. [Description](#description)<br>
 2\. [Tutorials](#tutorials)<br>
 3\. [Methods](#methods)<br>
-4\. [Method Descriptions](#method-descriptions)<br>
-&emsp;4.1\. [_get_recognized_extensions](#_get_recognized_extensions)<br>
-&emsp;4.2\. [_get_resource_script_class](#_get_resource_script_class)<br>
-&emsp;4.3\. [_get_resource_type](#_get_resource_type)<br>
-&emsp;4.4\. [_load](#_load)<br>
-&emsp;4.5\. [_recognize_path](#_recognize_path)
+4\. [Enumerations](#enumerations)<br>
+&emsp;4.1\. [enum CacheMode](#enum-cachemode)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [_get_recognized_extensions](#_get_recognized_extensions)<br>
+&emsp;5.2\. [_get_resource_script_class](#_get_resource_script_class)<br>
+&emsp;5.3\. [_get_resource_type](#_get_resource_type)<br>
+&emsp;5.4\. [_load](#_load)<br>
+&emsp;5.5\. [_recognize_path](#_recognize_path)
 <!-- /toc -->
 
 ## Description
@@ -39,6 +41,16 @@ Loads a specific resource type from a file.
 | `String` | [_get_resource_type](#_get_resource_type)(path: `String`) *virtual const (changed: only for recognized extensions)* |
 | `Variant` | [_load](#_load)(path: `String`, original_path: `String`, use_sub_threads: `bool`, cache_mode: `int`) *virtual required const (changed: note on the return type and messages)* |
 | `bool` | [_recognize_path](#_recognize_path)(path: `String`, type: `StringName`) *virtual const (changed: note on lookups)* |
+
+## Enumerations
+
+### enum CacheMode
+
+| Constant | Value | Description |
+|---|---|---|
+| `CACHE_MODE_IGNORE` | 0 | Neither the main resource (the one requested to be loaded) nor any of its subresources are retrieved from cache nor stored into it. Dependencies (external resources) are loaded with `CACHE_MODE_REUSE`. The returned resource reports the loaded path in `Resource.resource_path` (set with `Resource.set_path_cache()`), but it is not stored in the cache: a resource already cached for the same path stays cached, and the next load with `CACHE_MODE_REUSE` returns that one. |
+| `CACHE_MODE_REUSE` | 1 | The main resource (the one requested to be loaded), its subresources, and its dependencies (external resources) are retrieved from cache if present, instead of loaded. Those not cached are loaded and then stored into the cache. The same rules are propagated recursively down the tree of dependencies (external resources). A newly loaded main resource gets `Resource.resource_path` set to the loaded path and is stored in the cache. |
+| `CACHE_MODE_REPLACE` | 2 | Like `CACHE_MODE_REUSE`, but the cache is checked for the main resource (the one requested to be loaded) as well as for each of its subresources. Those already in the cache, as long as the loaded and cached types match, have their data refreshed from storage into the already existing instances. Otherwise, they are recreated as completely new objects. If the main resource is already cached, the cached instance is updated in place (its stored properties are copied from the loaded file) and returned: it keeps its `Resource.resource_path`, and every reference to it sees the new data. If it is not cached yet, the new resource gets the path and is cached like with `CACHE_MODE_REUSE`. |
 
 ## Method Descriptions
 

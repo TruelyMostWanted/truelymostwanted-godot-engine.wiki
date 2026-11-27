@@ -9,21 +9,24 @@ A catalog of localized resource paths.
 
 1\. [Description](#description)<br>
 2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Method Descriptions](#method-descriptions)<br>
-&emsp;4.1\. [add_translation_remaps](#add_translation_remaps)<br>
-&emsp;4.2\. [get_expected_type](#get_expected_type)<br>
-&emsp;4.3\. [get_localized_path](#get_localized_path)<br>
-&emsp;4.4\. [set_expected_type](#set_expected_type)<br>
-&emsp;4.5\. [set_localized_path](#set_localized_path)<br>
-&emsp;4.6\. [to_translation_remaps](#to_translation_remaps)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [channel](#channel)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [add_translation_remaps](#add_translation_remaps)<br>
+&emsp;6.2\. [get_expected_type](#get_expected_type)<br>
+&emsp;6.3\. [get_localized_path](#get_localized_path)<br>
+&emsp;6.4\. [set_expected_type](#set_expected_type)<br>
+&emsp;6.5\. [set_localized_path](#set_localized_path)<br>
+&emsp;6.6\. [to_translation_remaps](#to_translation_remaps)
 <!-- /toc -->
 
 ## Description
 
 A `ResourceLocalizationCatalog` maps the path of a resource (the key) to its localized path per locale, for example `res://voice/intro.ogg` to `res://voice/de/intro.ogg` in `"de"`. Each key can name the resource type it expects. See [LocalizationCatalog](Class-LocalizationCatalog) for the file formats; in CSV the expected type is the `?type` column, in the other formats the `_type` field.
 
-It holds the same data as the project setting `internationalization/locale/translation_remaps`; [`add_translation_remaps()`](#add_translation_remaps) and [`to_translation_remaps()`](#to_translation_remaps) convert between both.
+It holds the same data as the project setting `internationalization/locale/translation_remaps`; `add_translation_remaps()` and `to_translation_remaps()` convert between both.
 
 **GDScript**
 ```gdscript
@@ -56,6 +59,12 @@ UtilityFunctions::print(catalog->to_translation_remaps());
 
 - [Guide: Localization catalogs](Localization-Catalogs)
 
+## Properties
+
+| Type | Name | Default |
+|---|---|---|
+| `StringName` | [channel](#channel) | `&""` |
+
 ## Methods
 
 | Return | Signature |
@@ -67,37 +76,29 @@ UtilityFunctions::print(catalog->to_translation_remaps());
 | `void` | [set_localized_path](#set_localized_path)(key: `StringName`, locale: `String`, path: `String`) |
 | `Dictionary` | [to_translation_remaps](#to_translation_remaps)() |
 
+## Property Descriptions
+
+### channel
+`StringName` **channel** = `&""`
+- `void set_channel(value: StringName)`
+- `StringName get_channel()`
+
 ## Method Descriptions
 
 ### add_translation_remaps
 `void` **add_translation_remaps**(remaps: `Dictionary`)
 
-Adds the entries of `remaps`, a `Dictionary` in the form of the project setting `internationalization/locale/translation_remaps`: each key is a resource path, each value a `PackedStringArray` of `"localized_path:locale"`. The expected type of each key is the resource type of its file, when the file exists.
-
-**GDScript**
-```gdscript
-catalog.add_translation_remaps(ProjectSettings.get_setting("internationalization/locale/translation_remaps"))
-```
-
-**C#**
-```csharp
-catalog.AddTranslationRemaps((Godot.Collections.Dictionary)ProjectSettings.GetSetting("internationalization/locale/translation_remaps"));
-```
-
-**C++ (GDExtension)**
-```cpp
-catalog->add_translation_remaps(ProjectSettings::get_singleton()->get_setting("internationalization/locale/translation_remaps"));
-```
+Adds the entries of `remaps`, a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) in the form of the project setting `internationalization/locale/translation_remaps`: each key is a resource path, each value a [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html) of `"localized_path:locale"`. No file is opened: the expected type of each key comes from its file when it is requested (see `get_expected_type()`).
 
 ### get_expected_type
 `StringName` **get_expected_type**(key: `StringName`) const
 
-Returns the resource type expected for `key`, or an empty `StringName`.
+Returns the resource type expected for `key`: the type set with `set_expected_type()`, else the resource type of the file `key` (resolved on each call, not stored). Returns an empty [StringName](https://docs.godotengine.org/en/stable/classes/class_stringname.html) if the key is unknown or neither is available.
 
 ### get_localized_path
 `String` **get_localized_path**(key: `StringName`, locale: `String`) const
 
-Returns the path of `key` in `locale`, or an empty `String` if the resource is not localized for that locale.
+Returns the path of `key` in `locale`, or an empty [String](https://docs.godotengine.org/en/stable/classes/class_string.html) if the resource is not localized for that locale.
 
 ### set_expected_type
 `void` **set_expected_type**(key: `StringName`, type: `StringName`)
@@ -112,4 +113,4 @@ Sets the path of `key` in `locale`. Adds the key and the locale if needed. An em
 ### to_translation_remaps
 `Dictionary` **to_translation_remaps**()
 
-Returns the catalog as a `Dictionary` in the form of the project setting `internationalization/locale/translation_remaps`. Keys without a localized path are left out. Loads all locales.
+Returns the catalog as a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) in the form of the project setting `internationalization/locale/translation_remaps`. Keys without a localized path are left out. Loads all locales.

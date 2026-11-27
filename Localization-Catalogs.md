@@ -7,7 +7,7 @@ A catalog is the table behind your translations: one row per key, one column per
 
 1\. [The source file](#the-source-file)<br>
 2\. [The catalog resource](#the-catalog-resource)<br>
-3\. [Catalog lists](#catalog-lists)<br>
+3\. [Catalog manifests](#catalog-manifests)<br>
 4\. [The file formats](#the-file-formats)<br>
 5\. [Using the API](#using-the-api)<br>
 6\. [A translation report](#a-translation-report)<br>
@@ -43,15 +43,13 @@ Loaded, the CSV becomes a `TextLocalizationCatalog`. Saved as `ui.lcat` (see [th
 
 ![Inspector of ui.lcat: Key Count 4, Locales en and de, Summary "4 of 4 translated, 0 missing" for En and De](images/Localization-Catalogs/insp-ui-lcat.png)
 
-Editing rows in the Inspector follows with #346; until then you edit the source file.
+The Inspector only summarises the catalog. You edit its rows in the CSV Table dock, see [Localization Editor](Localization-Editor).
 
-## Catalog lists
+## Catalog manifests
 
-A `LocalizationCatalogList` names catalog files, each with a priority. Paths may contain `*` and `?` in folder and file names. Here the game's `ui.csv` has priority 0, and the catalogs of every mod in `user://mods/*/translations/` have priority 100, so a mod wins for the same key.
+Catalog files are listed in a [FilesManifest](File-Manifests): files and folders (wildcards `*` and `?` work in folder names), with the `type_hint` `TextLocalizationCatalog` or `ResourceLocalizationCatalog`. The manifests go into **Project Settings > Internationalization > Localization > Catalog Manifests**; the list order is the priority, so a later manifest, such as the one for mods, wins for the same key ([Text Localization](Text-Localization#project-settings)). A manifest is also useful for a DLC that brings its own catalogs.
 
-![Inspector of a LocalizationCatalogList: entry res://localization/ui.csv with priority 0 and user://mods/*/translations/*.csv with priority 100](images/Localization-Catalogs/insp-catalog-list.png)
-
-Most games don't need a list resource: the same entries go into **Project Settings > Internationalization > Localization** ([Text Localization](Text-Localization#project-settings)). A list is useful for a DLC that brings its own catalogs.
+![Inspector of a FilesManifest: type hint TextLocalizationCatalog, extensions .csv and .lcat, folder user://mods/*/translations](images/Text-Localization/insp-catalog-manifest.png)
 
 ## The file formats
 
@@ -235,7 +233,7 @@ Windows, Linux, macOS, Android, iOS and Web. Only `FileAccess` and `DirAccess` a
 
 ### Reference
 
-- Class reference: [LocalizationCatalog](Class-LocalizationCatalog), [TextLocalizationCatalog](Class-TextLocalizationCatalog), [ResourceLocalizationCatalog](Class-ResourceLocalizationCatalog), [LocalizationCatalogList](Class-LocalizationCatalogList).
+- Class reference: [LocalizationCatalog](Class-LocalizationCatalog), [TextLocalizationCatalog](Class-TextLocalizationCatalog), [ResourceLocalizationCatalog](Class-ResourceLocalizationCatalog), [FilesManifest](Class-FilesManifest).
 - Formats: [CSV](CSV), [JSON](JSON), [YAML](YAML), [TOML](TOML), [INI](INI), [XML](XML).
 - Next: [Text Localization](Text-Localization) reads the catalogs; [Text Insertion](Text-Insertion) fills `{player_name}`.
 

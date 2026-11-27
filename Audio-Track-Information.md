@@ -1,0 +1,434 @@
+# Audio Stream Track Info
+
+Every `AudioStream` now carries the track information of its file: title, artist, album, track number, year, genre, a cover image and more, plus the format (sample rate, channels, bitrate, codec). The values come from the tags inside MP3, WAV, Ogg Vorbis and Opus files. With `AudioStream.load_info(path)` you read them without loading the audio, which is what a music library list needs.
+
+<!-- toc -->
+**Contents**
+
+1\. [Music library list](#music-library-list)<br>
+2\. [Now playing with cover](#now-playing-with-cover)<br>
+3\. [Fields and groups](#fields-and-groups)<br>
+4\. [Format getters](#format-getters)<br>
+5\. [Where the tags come from](#where-the-tags-come-from)<br>
+6\. [Runtime and import](#runtime-and-import)<br>
+7\. [Playlists and wrapper streams](#playlists-and-wrapper-streams)<br>
+8\. [Localized titles](#localized-titles)<br>
+9\. [Platforms](#platforms)<br>
+10\. [Limitations](#limitations)<br>
+11\. [Measurements](#measurements)
+<!-- /toc -->
+
+## Music library list
+
+Scan a folder, call `AudioStream.load_info()` for every file, sort by album, disc and track, and show "artist - title (m:ss)" in an `ItemList`. `load_info()` reads only the tags and headers, so a folder with hundreds of files lists quickly. Call `load()` for the one track the player picks.
+
+**GDScript**
+```gdscript
+extends Control
+
+@onready var list: ItemList = $ItemList
+@onready var player: AudioStreamPlayer = $AudioStreamPlayer
+
+var tracks: Array[Dictionary] = [] # { "path": String, "info": AudioStream }
+
+func scan(dir: String) -> void:
+	for file in DirAccess.get_files_at(dir):
+		if not file.get_extension().to_lower() in ["mp3", "ogg", "opus", "wav"]:
+			continue
+		var path := dir.path_join(file)
+		var info := AudioStream.load_info(path)
+		if info != null:
+			tracks.append({"path": path, "info": info})
+	tracks.sort_custom(func(a, b):
+		var x: AudioStream = a["info"]
+		var y: AudioStream = b["info"]
+		if x.album != y.album:
+			return x.album < y.album
+		if x.disc_number != y.disc_number:
+			return x.disc_number < y.disc_number
+		return x.track_number < y.track_number)
+	list.clear()
+	for t in tracks:
+		var s: AudioStream = t["info"]
+		var length := int(s.get_length())
+		list.add_item("%s - %s (%d:%02d)" % [s.artist, s.title, length / 60, length % 60])
+
+func _on_item_list_item_activated(index: int) -> void:
+	player.stream = load(tracks[index]["path"]) # the real stream, with audio
+	player.play()
+```
+
+**C#**
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Godot;
+
+public partial class Library : Control
+{
+	private ItemList _list;
+	private AudioStreamPlayer _player;
+	private List<(string Path, AudioStream Info)> _tracks = new();
+
+	public override void _Ready()
+	{
+		_list = GetNode<ItemList>("ItemList");
+		_player = GetNode<AudioStreamPlayer>("AudioStreamPlayer");
+		_list.ItemActivated += OnItemActivated;
+	}
+
+	public void Scan(string dir)
+	{
+		foreach (string file in DirAccess.GetFilesAt(dir))
+		{
+			string ext = file.GetExtension().ToLower();
+			if (ext != "mp3" && ext != "ogg" && ext != "opus" && ext != "wav")
+				continue;
+			string path = dir.PathJoin(file);
+			AudioStream info = AudioStream.LoadInfo(path);
+			if (info != null)
+				_tracks.Add((path, info));
+		}
+		_tracks = _tracks
+			.OrderBy(t => t.Info.Album)
+			.ThenBy(t => t.Info.DiscNumber)
+			.ThenBy(t => t.Info.TrackNumber)
+			.ToList();
+		_list.Clear();
+		foreach (var (_, s) in _tracks)
+		{
+			int length = (int)s.GetLength();
+			_list.AddItem($"{s.Artist} - {s.Title} ({length / 60}:{length % 60:00})");
+		}
+	}
+
+	private void OnItemActivated(long index)
+	{
+		_player.Stream = GD.Load<AudioStream>(_tracks[(int)index].Path);
+		_player.Play();
+	}
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/audio_stream.hpp>
+#include <godot_cpp/classes/audio_stream_player.hpp>
+#include <godot_cpp/classes/dir_access.hpp>
+#include <godot_cpp/classes/item_list.hpp>
+#include <godot_cpp/classes/resource_loader.hpp>
+#include <godot_cpp/variant/utility_functions.hpp>
+
+#include <algorithm>
+#include <vector>
+
+using namespace godot;
+
+struct Track {
+	String path;
+	Ref<AudioStream> info;
+};
+
+std::vector<Track> tracks;
+
+void scan(const String &p_dir, ItemList *p_list) {
+	PackedStringArray exts = String("mp3,ogg,opus,wav").split(",");
+	PackedStringArray files = DirAccess::get_files_at(p_dir);
+	for (int i = 0; i < files.size(); i++) {
+		if (!exts.has(files[i].get_extension().to_lower())) {
+			continue;
+		}
+		String path = p_dir.path_join(files[i]);
+		Ref<AudioStream> info = AudioStream::load_info(path);
+		if (info.is_valid()) {
+			tracks.push_back({ path, info });
+		}
+	}
+	std::sort(tracks.begin(), tracks.end(), [](const Track &a, const Track &b) {
+		if (a.info->get_album() != b.info->get_album()) {
+			return a.info->get_album() < b.info->get_album();
+		}
+		if (a.info->get_disc_number() != b.info->get_disc_number()) {
+			return a.info->get_disc_number() < b.info->get_disc_number();
+		}
+		return a.info->get_track_number() < b.info->get_track_number();
+	});
+	p_list->clear();
+	for (const Track &t : tracks) {
+		int length = (int)t.info->get_length();
+		String secs = String::num_int64(length % 60).lpad(2, "0");
+		p_list->add_item(t.info->get_artist() + " - " + t.info->get_title() + " (" + String::num_int64(length / 60) + ":" + secs + ")");
+	}
+}
+
+void play(int p_index, AudioStreamPlayer *p_player) {
+	p_player->set_stream(ResourceLoader::get_singleton()->load(tracks[p_index].path));
+	p_player->play();
+}
+```
+
+## Now playing with cover
+
+Show the cover and the text of the stream that plays. `cover` is `null` when the file has no picture, so keep a fallback image. The cover is decoded on the first read and then cached.
+
+**GDScript**
+```gdscript
+extends Control
+
+@export var fallback_cover: Texture2D
+
+@onready var player: AudioStreamPlayer = $AudioStreamPlayer
+@onready var cover_rect: TextureRect = $Cover
+@onready var label: Label = $Label
+
+func show_track(path: String) -> void:
+	var stream: AudioStream = load(path)
+	player.stream = stream
+	player.play()
+	cover_rect.texture = stream.cover if stream.cover != null else fallback_cover
+	label.text = "%s\n%s - %s" % [stream.title, stream.artist, stream.album]
+```
+
+**C#**
+```csharp
+using Godot;
+
+public partial class NowPlaying : Control
+{
+	[Export] public Texture2D FallbackCover;
+
+	public void ShowTrack(string path)
+	{
+		var player = GetNode<AudioStreamPlayer>("AudioStreamPlayer");
+		var coverRect = GetNode<TextureRect>("Cover");
+		var label = GetNode<Label>("Label");
+
+		AudioStream stream = GD.Load<AudioStream>(path);
+		player.Stream = stream;
+		player.Play();
+		coverRect.Texture = stream.Cover ?? FallbackCover;
+		label.Text = $"{stream.Title}\n{stream.Artist} - {stream.Album}";
+	}
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/audio_stream.hpp>
+#include <godot_cpp/classes/audio_stream_player.hpp>
+#include <godot_cpp/classes/label.hpp>
+#include <godot_cpp/classes/resource_loader.hpp>
+#include <godot_cpp/classes/texture2d.hpp>
+#include <godot_cpp/classes/texture_rect.hpp>
+
+using namespace godot;
+
+void show_track(const String &p_path, AudioStreamPlayer *p_player, TextureRect *p_cover_rect, Label *p_label, const Ref<Texture2D> &p_fallback) {
+	Ref<AudioStream> stream = ResourceLoader::get_singleton()->load(p_path);
+	p_player->set_stream(stream);
+	p_player->play();
+	Ref<Texture2D> cover = stream->get_cover();
+	p_cover_rect->set_texture(cover.is_valid() ? cover : p_fallback);
+	p_label->set_text(stream->get_title() + "\n" + stream->get_artist() + " - " + stream->get_album());
+}
+```
+
+## Fields and groups
+
+All fields are plain properties on `AudioStream`. Empty strings and `0` mean unknown. Select an imported file and the Inspector lists them in the groups Track, Release, Artwork and Notes, with the cover as a texture.
+
+![Inspector of night_drive.wav: the groups Track (title, artist, album, track and disc numbers), Release (year, genre, composer, copyright), Artwork with the cover and Notes with the comment](images/Audio-Track-Information/insp-track-info.png)
+
+| Group | Property | Type | Notes |
+|---|---|---|---|
+| Track | `title`, `artist`, `album`, `album_artist` | `String` | |
+| Track | `track_number`, `track_count` | `int` | |
+| Track | `disc_number`, `disc_count` | `int` | |
+| Release | `year` | `int` | |
+| Release | `genre` | `String` | ID3 codes like `(17)` or `17` become `Rock`. |
+| Release | `composer`, `copyright` | `String` | |
+| Artwork | `cover` | `Texture2D` | Decoded on first read, then cached. A texture set by hand is saved itself. |
+| Artwork | `cover_data` | `PackedByteArray` | Encoded PNG, JPEG or WebP bytes from the file. Not shown in the Inspector. |
+| Notes | `comment` | `String` | Multiline. |
+
+A stream without tags pays 8 bytes, one pointer. The values live in one struct that is allocated on first use.
+
+## Format getters
+
+Read-only values of the audio format. Streams without a codec (generators, playlists, microphone) return `0` and `""`.
+
+| Method | Returns |
+|---|---|
+| `get_sample_rate()` | Hz |
+| `get_channel_count()` | Channels |
+| `get_bitrate()` | Bits per second, the average. For MP3 the tag bytes are not counted. |
+| `get_codec()` | `"PCM"`, `"IMA ADPCM"`, `"QOA"` (WAV), `"MP3"`, `"Vorbis"`, `"Opus"` |
+| `get_length()` | Seconds (existing method) |
+
+**GDScript**
+```gdscript
+var s := AudioStream.load_info("user://music/song.ogg")
+print("%s, %d Hz, %d ch, %d kbit/s" % [s.get_codec(), s.get_sample_rate(), s.get_channel_count(), s.get_bitrate() / 1000])
+```
+
+**C#**
+```csharp
+AudioStream s = AudioStream.LoadInfo("user://music/song.ogg");
+GD.Print($"{s.GetCodec()}, {s.GetSampleRate()} Hz, {s.GetChannelCount()} ch, {s.GetBitrate() / 1000} kbit/s");
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/audio_stream.hpp>
+#include <godot_cpp/variant/utility_functions.hpp>
+
+using namespace godot;
+
+Ref<AudioStream> s = AudioStream::load_info("user://music/song.ogg");
+UtilityFunctions::print(s->get_codec(), ", ", s->get_sample_rate(), " Hz, ", s->get_channel_count(), " ch, ", s->get_bitrate() / 1000, " kbit/s");
+```
+
+## Where the tags come from
+
+| Format | Source |
+|---|---|
+| MP3 | ID3v2.3 and 2.4 (`TIT2`, `TPE1`, `TALB`, `TPE2`, `TRCK`, `TPOS`, `TYER`/`TDRC`, `TCON`, `TCOM`, `TCOP`, `COMM`, `APIC`). ID3v1 and v1.1 as fallback, ID3v2 wins. |
+| WAV | RIFF `LIST`/`INFO` (`INAM`, `IART`, `IPRD`, `ITRK`/`IPRT`, `ICRD`, `IGNR`, `ICMT`, `ICOP`, `IMUS`) and an `id3 ` chunk (read like MP3). |
+| Ogg Vorbis, Opus | Vorbis comments (`TITLE`, `ARTIST`, `ALBUM`, `ALBUMARTIST`, `TRACKNUMBER`, `TRACKTOTAL`, `DISCNUMBER`, `DISCTOTAL`, `DATE`, `GENRE`, `COMPOSER`, `COPYRIGHT`, `COMMENT`) and `METADATA_BLOCK_PICTURE` for the cover. The `tags` dictionary stays as the raw view. |
+
+Details for MP3: `TRCK` and `TPOS` can be `n/total`. For `COMM`, the frame without a description wins. For `APIC`, the front cover is preferred. Several values in one frame (ID3v2.4) are joined with `, `. The text encodings ISO-8859-1, UTF-8, UTF-16 with BOM and UTF-16BE work.
+
+## Runtime and import
+
+**At runtime**, `load_from_buffer()`, `load_from_file()` and `load("C:/x.mp3")` read the tags from the same bytes. There is no second file access. Turn it off with the project setting `audio/info/read_file_tags` (default on).
+
+**At import**, the importers for MP3, WAV, Ogg Vorbis and Opus read the tags once and save them in the imported resource. The Import dock has a group `info/`:
+
+| Option | Meaning |
+|---|---|
+| `info/read_file_tags` | `false` stores no track info at all. |
+| `info/title`, `artist`, `album`, `album_artist`, `genre`, `composer`, `copyright`, `comment` | Override text. Empty keeps the value from the file. |
+| `info/track_number`, `track_count`, `disc_number`, `disc_count`, `year` | Override number. `0` keeps the value from the file. |
+
+Overrides live in the `.import` file, so they survive re-imports. There is no option for the cover.
+
+**GDScript**
+```gdscript
+var s := AudioStream.load_info("res://music/theme.mp3")
+print(s.title, " by ", s.artist)
+```
+
+**C#**
+```csharp
+AudioStream s = AudioStream.LoadInfo("res://music/theme.mp3");
+GD.Print($"{s.Title} by {s.Artist}");
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<AudioStream> s = AudioStream::load_info("res://music/theme.mp3");
+UtilityFunctions::print(s->get_title(), " by ", s->get_artist());
+```
+
+## Playlists and wrapper streams
+
+`AudioStreamPlaylist`, `AudioStreamRandomizer`, `AudioStreamInteractive` and `AudioStreamSynchronized` have the same fields. Set them by hand, for example a playlist as an album with a title and a cover. Nothing is copied from the streams inside.
+
+**GDScript**
+```gdscript
+var album := AudioStreamPlaylist.new()
+album.title = "Night Drive"
+album.artist = "Example Band"
+album.year = 2026
+album.cover = preload("res://art/night_drive.png")
+```
+
+**C#**
+```csharp
+var album = new AudioStreamPlaylist
+{
+	Title = "Night Drive",
+	Artist = "Example Band",
+	Year = 2026,
+	Cover = GD.Load<Texture2D>("res://art/night_drive.png"),
+};
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/audio_stream_playlist.hpp>
+#include <godot_cpp/classes/resource_loader.hpp>
+#include <godot_cpp/classes/texture2d.hpp>
+
+using namespace godot;
+
+Ref<AudioStreamPlaylist> album;
+album.instantiate();
+album->set_title("Night Drive");
+album->set_artist("Example Band");
+album->set_year(2026);
+album->set_cover(ResourceLoader::get_singleton()->load("res://art/night_drive.png"));
+```
+
+## Localized titles
+
+The title is a normal string, so use it as a translation key. A title without a translation is shown as it is.
+
+**GDScript**
+```gdscript
+label.text = tr(stream.title) # or TextLocalizationServer.translate(stream.title)
+```
+
+**C#**
+```csharp
+label.Text = TextLocalizationServer.Translate(stream.Title);
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/engine.hpp>
+
+using namespace godot;
+
+Object *loc = Engine::get_singleton()->get_singleton("TextLocalizationServer");
+p_label->set_text(loc->call("translate", stream->get_title()));
+```
+
+## Platforms
+
+Parsing is plain C++ on bytes, with no threads and no OS API.
+
+| Platform | Support | Notes |
+|---|---|---|
+| Windows | Yes | |
+| Linux | Yes | |
+| macOS | Yes | |
+| Android | Yes | Arbitrary paths depend on storage access. |
+| iOS | Yes | Arbitrary paths depend on the sandbox. |
+| Web | Yes | Files only in `user://` and the PCK. |
+
+Exported games get the tags from the import, so the source files do not need to ship.
+
+## Limitations
+
+- ID3v2.2 (3-character frame IDs, old iTunes files) is not read. ID3v1 is still used as fallback.
+- Only one picture per file is read.
+- No import option for a cover. Set `cover` in code if you need one.
+- `load_info()` needs a readable file. In an exported project the source files are usually not in the PCK, so it falls back to `load()` of the imported resource and loads the audio.
+- A stream from `load_info()` has no audio data and cannot be played. Use `load()`.
+- The cover is decoded on the first read of `cover`. Read it where you need the texture. The main thread is fine.
+
+Class reference: [AudioStream](Class-AudioStream), [AudioStreamMP3](Class-AudioStreamMP3), [AudioStreamWAV](Class-AudioStreamWAV), [AudioStreamOggVorbis](Class-AudioStreamOggVorbis), [AudioStreamOpus](Class-AudioStreamOpus).
+
+Issues: #363
+
+## Measurements
+
+The values come from `res://363-feature-audio-stream-track-info/measure_track_info.gd` in godot-custom-build-project.
+
+| Measurement | Machine | Build | Data set | Before | After |
+|---|---|---|---|---|---|
+| `load()` of 100 MP3s, tags read vs `audio/info/read_file_tags` off | TBD | TBD | 100 MP3s with ID3v2 tags | TBD | TBD |
+| `load_info()` per file vs `load()` per file | TBD | TBD | MP3, WAV, Ogg Vorbis, Opus | TBD | TBD |
+| Cover decode (first `get_cover()`) | TBD | TBD | 500x500 JPEG and PNG | TBD | TBD |
+| Bytes per `AudioStream` | TBD | TBD | Stream without tags, stream with tags | `sizeof(AudioStream)` without the field | +8 bytes pointer, +~150 bytes only for streams with tags |

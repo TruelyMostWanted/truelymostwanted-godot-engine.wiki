@@ -32,9 +32,9 @@
 
 ## Project settings
 
-Open **Project Settings > Internationalization > Localization** with **Advanced Settings** on. **Catalogs** lists the catalog files of the game, here `res://localization/ui.csv`; they get priority 0. **External Catalogs** lists the catalogs of mods and DLCs, here every `.csv` in `user://mods/*/translations/`, with **External Catalogs Priority** (100), so a mod wins over the game. Wildcards `*` and `?` work in folder and file names, and a missing folder gives no files. Both lists are loaded at startup.
+Open **Project Settings > Internationalization > Localization** with **Advanced Settings** on. **Catalog Manifests** lists the [FilesManifest](File-Manifests)s with the catalogs of the game, DLCs and mods; the list order is the priority, so a later manifest wins over the game's. A manifest names files and folders (wildcards `*` and `?` work in folder names, a missing folder gives no files), and its `type_hint` says whether it lists text or resource catalogs. The manifests are loaded at startup and again when a watched file appears or goes away.
 
-![Project Settings, Internationalization > Localization: Catalogs with res://localization/ui.csv, External Catalogs with user://mods/*/translations/*.csv, External Catalogs Priority 100](images/Text-Localization/ps-localization.png)
+![Inspector of a FilesManifest for the mods: type hint TextLocalizationCatalog, folder user://mods/*/translations](images/Text-Localization/insp-catalog-manifest.png)
 
 You no longer list translations under **Localization > Translations**; that list belongs to the deprecated `TranslationServer` path.
 
@@ -326,7 +326,7 @@ enemy.count,enemy.count.plural,{count} ennemi
 ,,{count} ennemis
 ```
 
-**External Catalogs** loads it at startup with priority 100. To turn a mod on or off while the game runs, add or remove its catalog from code:
+A manifest with the folder `user://mods/*/translations`, listed after the game's, loads it at startup with a higher priority. To turn a mod on or off while the game runs, add or remove its catalog from code:
 
 **GDScript**
 ```gdscript
@@ -359,7 +359,7 @@ texts->call("set_locale", "fr");
 texts->call("remove_catalog", french);
 ```
 
-A `LocalizationCatalogList` with several entries goes in at once with `add_catalog_list()`; `load_project_catalogs()` adds both project settings lists again.
+A whole `FilesManifest` goes in at once with `add_catalog_manifest(manifest, priority)`; `load_project_catalogs()` adds the project's catalog manifests again.
 
 ## Migrate from TranslationServer
 
@@ -428,12 +428,12 @@ Windows, Linux, macOS, Android, iOS and Web. The server has no threads of its ow
 - `LanguageSettingsServer` checks a locale against the translations loaded in `TranslationServer`. With catalogs only, it sees just the active locale and keeps it, so a language menu calls `LocalizationServer.set_locale()` for now.
 - Placeholders are filled only when `args` is given; values that are the same everywhere go through `TextInsertionServer.insert()`.
 - A removed catalog leaves its key ids empty; ids are never reused.
-- The server for localized files follows with #344, a `LocalizedText` node with #345, editing catalogs in the editor with #346.
+- Catalogs are edited as a table in the editor: [Localization Editor](Localization-Editor).
 
 ### Reference
 
-- Class reference: [TextLocalizationServer](Class-TextLocalizationServer), [LocalizationServer](Class-LocalizationServer), [TextLocalizationCatalog](Class-TextLocalizationCatalog), [LocalizationCatalogList](Class-LocalizationCatalogList).
-- Project settings under `internationalization/localization/`: `catalogs`, `external_catalogs`, `external_catalogs_priority` (100).
+- Class reference: [TextLocalizationServer](Class-TextLocalizationServer), [LocalizationServer](Class-LocalizationServer), [TextLocalizationCatalog](Class-TextLocalizationCatalog), [FilesManifest](Class-FilesManifest).
+- Project settings under `internationalization/localization/`: `catalog_manifests`.
 - [Localization Catalogs](Localization-Catalogs), [Text Insertion](Text-Insertion), [Language Settings](Language-Settings).
 
 Issues: #339 (decision), #341, #342, #343

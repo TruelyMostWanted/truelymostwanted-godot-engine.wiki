@@ -20,11 +20,11 @@ Double-click `settings.ini` in the FileSystem dock: it opens in the script edito
 
 ![settings.ini in the script editor: a comment, the sections video and audio with highlighted keys and values](images/INI/text-ini.png)
 
-Select the file once instead, and the Inspector shows the parsed `data`: one `Dictionary` per section. `width` is an `int`, `vsync` a `bool`, `music` a `float` and `device` a `String`.
+Select the file once instead, and the Inspector shows the summary `INI: 2 sections, 6 keys`, the parse status and a tree with one `Dictionary` per section. The Type column shows that `width` is an `int`, `vsync` a `bool`, `music` a `float` and `device` a `String`. More in [Data File Inspector](Data-File-Inspector).
 
-![Inspector of settings.ini: Data is a Dictionary with the sections video and audio, each a Dictionary of typed values](images/INI/insp-ini.png)
+![Inspector of settings.ini: summary INI: 2 sections, 6 keys, and a tree with the sections video and audio opened to their typed values](images/INI/insp-ini.png)
 
-An edit in the Inspector changes `data` and drops the comment on the next save. To keep comments, edit the file as text.
+The Inspector only shows the data; edit the file as text, which keeps its comments. **Raw Properties** shows the default `data` editor again, and an edit there drops the comment on the next save.
 
 ## The data
 

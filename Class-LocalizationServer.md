@@ -2,169 +2,164 @@
 
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
-**Inherited By:** [TextLocalizationServer](Class-TextLocalizationServer)
-
-Abstract base of the localization servers: catalog layers, the locale and its fallback chain.
+Base class of the localization servers: catalog layers, locale chains per channel and catalog manifests.
 
 <!-- toc -->
 **Contents**
 
 1\. [Description](#description)<br>
 2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [catalogs_changed()](#catalogs_changed)<br>
-&emsp;5.2\. [locale_changed(locale: `String`, previous_locale: `String`)](#locale_changedlocale-string-previous_locale-string)<br>
-&emsp;5.3\. [locale_loaded(locale: `String`)](#locale_loadedlocale-string)<br>
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+&emsp;4.1\. [catalogs_changed()](#catalogs_changed)<br>
+&emsp;4.2\. [locale_loaded(locale: `String`)](#locale_loadedlocale-string)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [add_catalog](#add_catalog)<br>
+&emsp;5.2\. [add_catalog_manifest](#add_catalog_manifest)<br>
+&emsp;5.3\. [clear_catalogs](#clear_catalogs)<br>
+&emsp;5.4\. [get_available_locales](#get_available_locales)<br>
+&emsp;5.5\. [get_available_locales_for](#get_available_locales_for)<br>
+&emsp;5.6\. [get_catalogs](#get_catalogs)<br>
+&emsp;5.7\. [get_key_count](#get_key_count)<br>
+&emsp;5.8\. [get_locale_chain](#get_locale_chain)<br>
+&emsp;5.9\. [has_catalog](#has_catalog)<br>
+&emsp;5.10\. [load_project_catalogs](#load_project_catalogs)<br>
+&emsp;5.11\. [remove_catalog](#remove_catalog)<br>
 6\. [Project Settings](#project-settings)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [add_catalog](#add_catalog)<br>
-&emsp;7.2\. [add_catalog_list](#add_catalog_list)<br>
-&emsp;7.3\. [clear_catalogs](#clear_catalogs)<br>
-&emsp;7.4\. [get_available_locales](#get_available_locales)<br>
-&emsp;7.5\. [get_catalogs](#get_catalogs)<br>
-&emsp;7.6\. [get_fallback_locale](#get_fallback_locale)<br>
-&emsp;7.7\. [get_key_count](#get_key_count)<br>
-&emsp;7.8\. [get_locale](#get_locale)<br>
-&emsp;7.9\. [get_locale_chain](#get_locale_chain)<br>
-&emsp;7.10\. [has_catalog](#has_catalog)<br>
-&emsp;7.11\. [load_project_catalogs](#load_project_catalogs)<br>
-&emsp;7.12\. [remove_catalog](#remove_catalog)<br>
-&emsp;7.13\. [set_locale](#set_locale)<br>
-8\. [Examples](#examples)
+7\. [Examples](#examples)
 <!-- /toc -->
 
 ## Description
 
-`LocalizationServer` is the abstract base of the localization servers. It cannot be instantiated; use a subclass such as [TextLocalizationServer](Class-TextLocalizationServer). A `ResourceLocalizationServer` for localized files is planned (#344).
+`LocalizationServer` is the abstract base of [TextLocalizationServer](Class-TextLocalizationServer) (texts) and [ResourceLocalizationServer](https://docs.godotengine.org/en/stable/classes/class_resourcelocalizationserver.html) (localized resource paths). It holds [LocalizationCatalog](Class-LocalizationCatalog)s as layers with a priority, one key index over all layers and the data of the active locale chains.
 
-A server holds [LocalizationCatalog](Class-LocalizationCatalog) layers, each with a priority, and one key index over all layers. Each server only takes catalogs of its own class. Which text or resource is used for a key is decided by two rules:
+**Locale:** the locale is stored in [TranslationServer](Class-TranslationServer), per channel: [`TranslationServer.set_locale()`](Class-TranslationServer#set_locale) sets the general locale, [`TranslationServer.set_locale_for()`](Class-TranslationServer#set_locale_for) the locale of a channel (`interface`, `audio`, `subtitles` or a custom one). Every key follows the [`LocalizationCatalog.channel`](Class-LocalizationCatalog#channel) of the highest-priority catalog that has it. The servers listen to [`TranslationServer.locale_changed`](Class-TranslationServer#locale_changed): a change of one channel rebuilds only the keys of that channel, before the nodes re-translate.
 
-1. The locale chain first: `get_locale_chain("de_DE")` is `de_DE`, `de` and then the fallback locale. A text of the exact locale beats a text of the language.
-2. Then the layer priority: higher wins; with equal priority, the catalog added later wins.
+**Locale chain:** a key is looked up for the locale, its parent locales, the closest other locale of the catalogs and then the fallback locale, for example `de_DE` → `de` → `de_AT` → `en` (see `get_locale_chain()`). Texts, resources and [LanguageSettingsServer](Class-LanguageSettingsServer) use the same rule.
 
-The locale lives in `TranslationServer` (the single source), so the static methods `set_locale()` and `get_locale()` forward to it, and a call of `TranslationServer.set_locale()` (or the editor, or `--language`) reaches the servers as well. `locale_changed` is emitted once per change.
+**Priority:** the chain comes first (a text for `de_DE` beats a text for `de`), then the layers: the catalog with the higher priority wins; with equal priority, the catalog added later wins (the same rule as [`TextInsertionValues.priority`](Class-TextInsertionValues#priority)).
 
-`.lcat` catalogs are read on demand: the server only keeps the columns of the active locale chain loaded and unloads the columns of other locales on a locale change.
+**On-demand locales:** catalogs loaded from `.lcat` files read a locale only when it is needed. The server reads the locales of the active chains and unloads the other locales of file-backed catalogs on a locale change.
 
-**Note:** Readers of a server are lock-free (they read an immutable snapshot). Catalog and locale changes run on the main thread; calls from other threads are deferred. Signals are emitted on the main thread.
+**Project catalogs:** `ProjectSettings.internationalization/localization/catalog_manifests` lists [FilesManifest](Class-FilesManifest)s; the list order is the priority, the [`FilesManifest.type_hint`](Class-FilesManifest#type_hint) names the catalog kind. They are loaded at startup (see `load_project_catalogs()`) and again when a watched manifest reports a new or removed file or a pack is mounted or unmounted.
+
+**Threads:** reading is lock-free. Changes of catalogs and locales are applied on the main thread; calls from other threads are deferred. Signals are emitted on the main thread.
+
+**GDScript**
+```gdscript
+TranslationServer.set_locale("de_DE")
+print(TextLocalizationServer.get_locale_chain("de_DE")) # ["de_DE", "de", "en"]
+
+var mods = FilesManifest.new()
+mods.folder_paths = ["user://mods/*/translations"]
+TextLocalizationServer.add_catalog_manifest(mods, 100)
+```
+
+**C#**
+```csharp
+TranslationServer.SetLocale("de_DE");
+// Methods of this base class are reached through the singleton instance in C#.
+GD.Print(TextLocalizationServer.Singleton.GetLocaleChain("de_DE")); // ["de_DE", "de", "en"]
+
+var mods = new FilesManifest();
+mods.FolderPaths = ["user://mods/*/translations"];
+TextLocalizationServer.Singleton.AddCatalogManifest(mods, 100);
+```
 
 ## Tutorials
 
 - [Guide: Text localization](Text-Localization)
 - [Guide: Localization catalogs](Localization-Catalogs)
 
-## Properties
-
-This class has no properties.
-
 ## Methods
 
 | Return | Signature |
 |---|---|
-| `void` | [add_catalog](#add_catalog)(catalog: `LocalizationCatalog`, priority: `int` = 0) |
-| `int` | [add_catalog_list](#add_catalog_list)(list: `LocalizationCatalogList`) |
+| `void` | [add_catalog](#add_catalog)(catalog: `LocalizationCatalog`, priority: `int` = `0`) |
+| `int` | [add_catalog_manifest](#add_catalog_manifest)(manifest: `FilesManifest`, priority: `int` = `0`) |
 | `void` | [clear_catalogs](#clear_catalogs)() |
 | `PackedStringArray` | [get_available_locales](#get_available_locales)() const |
-| `Array[LocalizationCatalog]` | [get_catalogs](#get_catalogs)() const |
-| `String` | [get_fallback_locale](#get_fallback_locale)() static |
+| `PackedStringArray` | [get_available_locales_for](#get_available_locales_for)(channel: `StringName`) const |
+| `LocalizationCatalog[]` | [get_catalogs](#get_catalogs)() const |
 | `int` | [get_key_count](#get_key_count)() const |
-| `String` | [get_locale](#get_locale)() static |
-| `PackedStringArray` | [get_locale_chain](#get_locale_chain)(locale: `String`) static |
+| `PackedStringArray` | [get_locale_chain](#get_locale_chain)(locale: `String`) const |
 | `bool` | [has_catalog](#has_catalog)(catalog: `LocalizationCatalog`) const |
 | `int` | [load_project_catalogs](#load_project_catalogs)() |
 | `void` | [remove_catalog](#remove_catalog)(catalog: `LocalizationCatalog`) |
-| `void` | [set_locale](#set_locale)(locale: `String`) static |
 
 ## Signals
 
 ### catalogs_changed()
 
-Emitted after a catalog was added or removed, or the content of a catalog changed. The texts are already resolved.
-
-### locale_changed(locale: `String`, previous_locale: `String`)
-
-Emitted when the locale changed, from any source. The server has already resolved the data of the new locale when this is emitted. It is not emitted if the locale stays the same.
+Emitted after catalogs were added or removed, or after the content of a catalog changed, once the server's data was rebuilt.
 
 ### locale_loaded(locale: `String`)
 
-Emitted on the main thread when a locale of the active chain was read from a catalog file (`.lcat`), after a catalog was added or the locale changed.
+Emitted when the texts of `locale` became available: when it joins the active locale chain and a catalog has it.
+
+## Method Descriptions
+
+### add_catalog
+`void` **add_catalog**(catalog: `LocalizationCatalog`, priority: `int` = `0`)
+
+Adds `catalog` as a layer with `priority`. A catalog that was already added moves to the new priority. The catalog must be of the class this server takes ([TextLocalizationCatalog](Class-TextLocalizationCatalog) for [TextLocalizationServer](Class-TextLocalizationServer)). Changes of the catalog's content are picked up on the next idle frame. Emits `catalogs_changed`.
+
+### add_catalog_manifest
+`int` **add_catalog_manifest**(manifest: `FilesManifest`, priority: `int` = `0`)
+
+Loads the catalog files of `manifest` in its load order and adds them with `priority`; returns the number of catalogs added. The [`FilesManifest.type_hint`](Class-FilesManifest#type_hint) names the catalog kind (`TextLocalizationCatalog` when empty, or `ResourceLocalizationCatalog`) and must be this server's; it is not used as a file filter. Without [`FilesManifest.extensions`](Class-FilesManifest#extensions), the catalog formats are listed ([`LocalizationCatalog.get_file_extensions()`](Class-LocalizationCatalog#get_file_extensions), `.tres`, `.res`). Folders may hold wildcards, for example `user://mods/*/translations`. Files are loaded with [ResourceLoader](Class-ResourceLoader) (cached under their path). Main thread only.
+
+### clear_catalogs
+`void` **clear_catalogs**()
+
+Removes all catalogs. Key ids returned by [`TextLocalizationServer.get_key_id()`](Class-TextLocalizationServer#get_key_id) stay valid. Emits `catalogs_changed`.
+
+### get_available_locales
+`PackedStringArray` **get_available_locales**() const
+
+Returns the locales of all catalogs, each once, for example to fill a language menu.
+
+### get_available_locales_for
+`PackedStringArray` **get_available_locales_for**(channel: `StringName`) const
+
+Returns the locales of the catalogs that give keys of the locale `channel` (see [`LocalizationCatalog.channel`](Class-LocalizationCatalog#channel) and [`TranslationServer.set_locale_for()`](Class-TranslationServer#set_locale_for)), each once, in the order of the catalogs. A key counts for the channel of the highest-priority catalog that has it, and every catalog with that key serves the channel. Returns an empty array if no catalog has keys of `channel`, for example `"audio"` in [TextLocalizationServer](Class-TextLocalizationServer). [`LanguageSettingsServer.get_available_locales_for()`](Class-LanguageSettingsServer#get_available_locales_for) combines the locales of all localization servers.
+
+### get_catalogs
+`LocalizationCatalog[]` **get_catalogs**() const
+
+Returns the catalogs, the lowest priority first.
+
+### get_key_count
+`int` **get_key_count**() const
+
+Returns the number of keys (rows) the server knows. Rows are never removed while the server runs, so this also counts keys of removed catalogs.
+
+### get_locale_chain
+`PackedStringArray` **get_locale_chain**(locale: `String`) const
+
+Returns the locales a key is looked up in, in order: the standardized `locale`, its parent locales, the closest other locale of this server's catalogs by [`TranslationServer.compare_locales()`](Class-TranslationServer#compare_locales), then the fallback locale and its parents, each once. For example `"de_DE"` gives `["de_DE", "de", "de_AT", "en"]` with catalogs for `de_AT` and the fallback locale `en`.
+
+### has_catalog
+`bool` **has_catalog**(catalog: `LocalizationCatalog`) const
+
+Returns `true` if `catalog` was added.
+
+### load_project_catalogs
+`int` **load_project_catalogs**()
+
+Loads the catalogs of the manifests in `ProjectSettings.internationalization/localization/catalog_manifests` whose kind is this server's, with priority 0 in list order (a later manifest wins), and returns the number of catalogs. The catalogs of the previous call are replaced, so calling it again does not add layers twice. [ResourceLocalizationServer](https://docs.godotengine.org/en/stable/classes/class_resourcelocalizationserver.html) adds the project's `internationalization/locale/translation_remaps` as the first layer. Each manifest is registered in [FilesManifestServer](Class-FilesManifestServer) as `localization_catalogs_<index>`: when it is watched ([`FilesManifestServer.set_watching()`](Class-FilesManifestServer#set_watching)), new or removed files reload the catalogs, as do packs mounted or unmounted by [PCKPackageServer](Class-PCKPackageServer). The engine calls it at startup.
+
+### remove_catalog
+`void` **remove_catalog**(catalog: `LocalizationCatalog`)
+
+Removes `catalog`. Its keys keep their ids but have no text from it anymore. Emits `catalogs_changed`.
 
 ## Project Settings
 
 | Setting | Default | Description |
 |---|---|---|
-| `internationalization/localization/catalogs` | `[]` | Catalog files loaded at startup, priority 0. The file name may contain the wildcards `*` and `?`. |
-| `internationalization/localization/external_catalogs` | `[]` | Catalog files of mods and DLC, for example `user://mods/*/translations/*.lcat`. Wildcards work in folder names too. A missing folder gives no files. |
-| `internationalization/localization/external_catalogs_priority` | `100` | Priority of the external catalogs, so mods override the game. |
-
-## Method Descriptions
-
-### add_catalog
-`void` **add_catalog**(catalog: `LocalizationCatalog`, priority: `int` = 0)
-
-Adds a catalog as a layer with `priority`. The catalog must be of the class this server takes (`TextLocalizationCatalog` for `TextLocalizationServer`), otherwise an error is printed. If the catalog is already added, it moves to the new priority. Emits `catalogs_changed`. Changes to the catalog later are applied on the next idle frame.
-
-### add_catalog_list
-`int` **add_catalog_list**(list: `LocalizationCatalogList`)
-
-Loads all catalog files of `list` (wildcards expanded, entry priorities used) and adds the catalogs of this server's class. Files of other catalog classes are skipped. Returns the number of added catalogs. Main thread only.
-
-### clear_catalogs
-`void` **clear_catalogs**()
-
-Removes all catalogs and emits `catalogs_changed`.
-
-### get_available_locales
-`PackedStringArray` **get_available_locales**() const
-
-Returns the locales found in all added catalogs, without duplicates.
-
-### get_catalogs
-`Array[LocalizationCatalog]` **get_catalogs**() const
-
-Returns the added catalogs, lowest priority first.
-
-### get_fallback_locale
-`String` **get_fallback_locale**() static
-
-Returns the fallback locale of `TranslationServer`.
-
-### get_key_count
-`int` **get_key_count**() const
-
-Returns the number of keys (key and context) over all catalogs. Keys of removed catalogs stay counted, so key ids stay valid.
-
-### get_locale
-`String` **get_locale**() static
-
-Returns the current locale of `TranslationServer`.
-
-### get_locale_chain
-`PackedStringArray` **get_locale_chain**(locale: `String`) static
-
-Returns the locales used for `locale`, most specific first: `locale`, its parent locales and the fallback locale with its parents. Locales are standardized. `get_locale_chain("de_DE")` returns `["de_DE", "de", "en"]` with the fallback locale `en`.
-
-### has_catalog
-`bool` **has_catalog**(catalog: `LocalizationCatalog`) const
-
-Returns `true` if `catalog` is added to this server.
-
-### load_project_catalogs
-`int` **load_project_catalogs**()
-
-Loads the catalogs of the project settings `catalogs` (priority 0) and `external_catalogs` (priority `external_catalogs_priority`). This is done once at startup; call it again to reload. Returns the number of added catalogs.
-
-### remove_catalog
-`void` **remove_catalog**(catalog: `LocalizationCatalog`)
-
-Removes a catalog and emits `catalogs_changed`. Its keys stay in the key index without a text.
-
-### set_locale
-`void` **set_locale**(locale: `String`) static
-
-Sets the locale of `TranslationServer`. The localization servers are updated before the scene tree is notified, so controls re-translate with the new texts. Emits `locale_changed`.
+| `internationalization/localization/catalog_manifests` | `[]` | `FilesManifest`s with the catalog files of the game, DLCs and mods, loaded at startup; the list order is the priority. |
+| `internationalization/localization/export/convert_text_to_binary` | `true` | Exports the text catalogs of the manifests as binary `.lcat` files. |
 
 ## Examples
 

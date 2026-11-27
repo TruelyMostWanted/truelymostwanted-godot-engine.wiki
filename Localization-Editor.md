@@ -1,0 +1,249 @@
+# Editing Catalogs
+
+A localization catalog is a table, and you edit it like one. Open a `TextLocalizationCatalog` or `ResourceLocalizationCatalog` and the **CSV Table** dock shows one row per key and one column per locale; the Inspector tells you what is still missing. The same data is available from scripts: `get_entry()`, `set_entry()`, `get_note()`, `set_note()`, `validate()` and `to_po()`. The catalogs themselves: [Localization Catalogs](Localization-Catalogs); the files they come from are listed in a [FilesManifest](File-Manifests) in the project settings.
+
+<!-- toc -->
+**Contents**
+
+1\. [Open a catalog](#open-a-catalog)<br>
+2\. [Edit in the table](#edit-in-the-table)<br>
+3\. [Validation](#validation)<br>
+4\. [The Inspector summary](#the-inspector-summary)<br>
+5\. [Use a data file as a catalog](#use-a-data-file-as-a-catalog)<br>
+6\. [Convert project translations](#convert-project-translations)<br>
+7\. [Export as .lcat](#export-as-lcat)<br>
+8\. [POT and PO files](#pot-and-po-files)<br>
+9\. [Using the API](#using-the-api)<br>
+10\. [Further](#further)<br>
+&emsp;10.1\. [Platforms](#platforms)<br>
+&emsp;10.2\. [Reference](#reference)<br>
+11\. [Measurements](#measurements)
+<!-- /toc -->
+
+## Open a catalog
+
+Double-click a catalog file in the FileSystem dock (`.lcat`, `.tres`, or a data file you marked as a catalog, see [below](#use-a-data-file-as-a-catalog)). The Inspector shows the catalog, the **CSV Table** dock shows its table in *catalog mode*. The columns are (here `ui_missing.csv`, the UI table with a `fr` column that is not finished yet):
+
+![CSV Table dock in catalog mode: columns key, context, plural key, en, de, fr and a notes column; the row enemy.count has a child row for the second plural form, two fr cells are red](images/Localization-Editor/csv-table-catalog.png)
+
+| Column | Content |
+|---|---|
+| key | the key |
+| context | the context (empty for most keys) |
+| plural key / type | the plural key of a text catalog, the expected resource type of a resource catalog |
+| one per locale | the text (or the resource path) |
+| one per note column | translator notes such as `_notes` or `_max_length` |
+
+A key with plural forms has child rows: the row of the key holds the first form, the child rows `form 2`, `form 3`, ... the others. Which forms a locale needs follows its plural rule.
+
+## Edit in the table
+
+- **Edit a cell:** double-click it, type, press Enter. One edit is one undo step.
+- **Add a key:** *Add Key* adds an empty row at the end; type the key (and a context if you need one).
+- **Remove keys:** select rows, press Delete or use *Remove Keys*.
+- **Add a locale or a note column:** *Add Locale* asks for a locale code (`fr`, `pt_BR`); *Add Note Column* asks for a name, which is stored as `_<name>` (for example `_max_length`).
+- **Paste:** copy cells from a spreadsheet and paste them into the table; tab-separated cells fill a block starting at the selected cell. The paste is one undo step.
+- **Undo / redo:** `Ctrl+Z` / `Ctrl+Y`. Every change is one or more `set_entry()` calls recorded in the editor's undo history.
+- **Save:** `Ctrl+S` writes the catalog in the format of its file (`csv`, `json`, `yaml`, `toml`, `ini`, `xml`, `lcat`, `tres`).
+
+Renaming a key, and undoing the removal of a key, put the key at the end of the catalog: `set_entry()` does not store the row order. If the order matters, sort in the source file.
+
+## Validation
+
+The table validates the catalog a moment after you stop typing (the same check as `validate()`):
+
+- a **missing translation** colors the cell; the tooltip names the key and the locale,
+- a **duplicate key** (a key defined twice in the file you loaded) colors the key cell; the definitions were merged,
+- an **invalid locale** colors the header of a column whose code is not a known language.
+
+The red cells above are the missing `fr` texts. The status line at the bottom lists the missing translations per locale, for example `Missing translations: de: 3, fr: 12`. Issues carry the line of their key in the source file when the catalog was loaded from a text file, so you can jump to it in the script editor.
+
+## The Inspector summary
+
+The Inspector of a catalog shows `key_count`, `locales` and `note_columns`, and one read-only property per locale, `summary/<locale>`:
+
+```
+summary/de   18 of 20 translated (90%), 2 missing
+```
+
+The numbers come from the file's locale table, so no locale is loaded for them.
+
+![Inspector of ui_missing.csv: 2 issues, fr: 2 missing, Save POT button, Key Count 4, Summary per locale](images/Localization-Editor/insp-catalog.png)
+
+The list above the properties shows:
+
+- the **missing keys per locale** (the first 100, with the number of the rest),
+- **Open in Table** (opens the CSV Table dock),
+- **Save POT...** for text catalogs, see [POT and PO files](#pot-and-po-files).
+
+## Use a data file as a catalog
+
+A CSV, JSON, YAML, TOML, INI or XML file in your project is not a catalog until you say so. Right-click it in the FileSystem dock:
+
+- **Use as Text Localization Catalog**
+- **Use as Resource Localization Catalog**
+
+What happens:
+
+1. A `.csv` is reimported as **Keep File (exported as is)**, so Godot no longer turns it into a `Translation`. Other formats are not imported anyway.
+2. The file is added to a `FilesManifest` listed in **Project Settings > Internationalization > Localization > Catalog Manifests**. There is one manifest per kind (text, resource); it is created on first use.
+3. The catalog opens in the Inspector and the table.
+
+No importer is involved: your file stays the source you edit, and the export converts it ([next but one section](#export-as-lcat)).
+
+## Convert project translations
+
+**Project > Tools > Convert Project Translations to Catalogs...** moves what the **Localization** tab of the Project Settings holds into catalogs:
+
+- *Translations* (`internationalization/locale/translations`): the CSV that an imported `.translation` came from is used directly (switched to **Keep File**, contexts, plural forms and notes kept). Other translations (`.po`, `.mo`, `.translation`) are merged into `res://localization/translations.csv` with `add_translation()`.
+- *Translation Remaps* (`translation_remaps`): merged into `res://localization/resource_remaps.csv` with `add_translation_remaps()`.
+- Both CSV files are added to the catalog manifests; the converted entries are removed from the two project settings, and the project settings are saved.
+
+You see one confirmation dialog with the list of files first. The conversion writes files and changes the project settings, and it has **no undo**: commit your project before you run it.
+
+## Export as .lcat
+
+With **Project Settings > Internationalization > Localization > Export > Convert Text To Binary** (`internationalization/localization/export/convert_text_to_binary`, on by default), the text catalogs of the manifests are exported as binary `.lcat` files: the text is parsed once in the editor, and the game reads only the keys and one locale at a time. The original path keeps working through a remap, so manifests and `load()` need no change. Catalogs that are already `.lcat`, `.tres` or `.res` are exported unchanged. Switch the setting off to export the text files as they are.
+
+## POT and PO files
+
+`TextLocalizationCatalog.to_po(locale = "")` writes the gettext format:
+
+- an empty `locale` gives a **template** (POT): every `msgid` with an empty `msgstr` (and `msgstr[N]` per plural form),
+- a locale gives a **PO** file with its texts, its plural rule as `Plural-Forms` and a `Language` header.
+
+Contexts become `msgctxt`, plural keys `msgid_plural`, notes `#.` comments. Godot loads the PO file as a `Translation`, so you can hand the template to a translation tool and use its result. The Inspector button **Save POT...** writes the template.
+
+## Using the API
+
+Read a key, change it, undo the change, check the catalog, write the template.
+
+**GDScript**
+```gdscript
+var catalog := TextLocalizationCatalog.new()
+catalog.load_from_file("res://localization/ui.csv")
+
+var before := catalog.get_entry(&"menu.play")
+print(before)  # { "en": "Play", "de": "Spielen", "_notes": "Main menu button" }
+catalog.set_entry(&"menu.play", { "en": "Start", "de": "Starten" })
+catalog.set_entry(&"menu.play", before)  # Undo: the old entry restores the key.
+
+# A plural key: the forms are an Array.
+catalog.set_entry(&"enemy.count", { "_plural": "enemy.count.plural", "en": ["{count} enemy", "{count} enemies"] })
+
+# Rename: remove + set (the key moves to the end).
+var entry := catalog.get_entry(&"menu.quit")
+catalog.remove_key(&"menu.quit")
+catalog.set_entry(&"menu.exit", entry)
+
+# Translator notes: the default column is `_notes`, another one is named by the last argument.
+catalog.set_note(&"menu.play", "Main menu button")
+catalog.set_note(&"menu.play", "12", &"", &"max_length")  # column _max_length
+print(catalog.get_note(&"menu.play"))  # Main menu button
+
+# Validate. Options limit the issues.
+var options := DataValidationOptions.new()
+options.max_issues = -1  # All issues (the default is 1000).
+var result := catalog.validate(options)
+for i in result.get_issue_count():
+	print(result.get_issue_path(i), " ", result.get_issue_field(i), " line ", result.get_issue_line(i))
+
+# CSV with ; as delimiter, and the POT.
+var csv_options := SerializerOptions.new()
+csv_options.csv_delimiter = ";"
+print(catalog.to_text(ResourceTextSerializer.FORMAT_CSV, csv_options))
+FileAccess.open("res://localization/ui.pot", FileAccess.WRITE).store_string(catalog.to_po())
+```
+
+**C#**
+```csharp
+var catalog = new TextLocalizationCatalog();
+catalog.LoadFromFile("res://localization/ui.csv");
+
+var before = catalog.GetEntry("menu.play", "");
+GD.Print(before);
+catalog.SetEntry("menu.play", new Godot.Collections.Dictionary { { "en", "Start" }, { "de", "Starten" } }, "");
+catalog.SetEntry("menu.play", before, ""); // Undo.
+
+var entry = catalog.GetEntry("menu.quit", "");
+catalog.RemoveKey("menu.quit", "");
+catalog.SetEntry("menu.exit", entry, "");
+
+catalog.SetNote("menu.play", "Main menu button", "", "notes");
+catalog.SetNote("menu.play", "12", "", "max_length"); // Column _max_length.
+GD.Print(catalog.GetNote("menu.play", "", "notes"));
+
+var options = new DataValidationOptions { MaxIssues = -1 };
+DataValidation result = catalog.Validate(options);
+for (int i = 0; i < result.GetIssueCount(); i++)
+{
+	GD.Print($"{result.GetIssuePath(i)} {result.GetIssueField(i)} line {result.GetIssueLine(i)}");
+}
+
+var csvOptions = new SerializerOptions { CsvDelimiter = ";" };
+GD.Print(catalog.ToText(ResourceTextSerializer.Format.Csv, csvOptions));
+using var file = FileAccess.Open("res://localization/ui.pot", FileAccess.ModeFlags.Write);
+file.StoreString(catalog.ToPo(""));
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/data_validation.hpp>
+#include <godot_cpp/classes/data_validation_options.hpp>
+#include <godot_cpp/classes/file_access.hpp>
+#include <godot_cpp/classes/text_localization_catalog.hpp>
+
+Ref<TextLocalizationCatalog> catalog;
+catalog.instantiate();
+catalog->load_from_file("res://localization/ui.csv");
+
+Dictionary before = catalog->get_entry("menu.play");
+Dictionary changed;
+changed["en"] = "Start";
+changed["de"] = "Starten";
+catalog->set_entry("menu.play", changed);
+catalog->set_entry("menu.play", before); // Undo.
+
+catalog->set_note("menu.play", "Main menu button");
+catalog->set_note("menu.play", "12", "", "max_length"); // Column _max_length.
+
+Ref<DataValidationOptions> options;
+options.instantiate();
+options->set_max_issues(-1);
+Ref<DataValidation> result = catalog->validate(options);
+for (int i = 0; i < result->get_issue_count(); i++) {
+	UtilityFunctions::print(result->get_issue_path(i), " line ", result->get_issue_line(i));
+}
+
+Ref<FileAccess> file = FileAccess::open("res://localization/ui.pot", FileAccess::WRITE);
+file->store_string(catalog->to_po());
+```
+
+A note is a text for translators in a column such as `_notes` or `_max_length`; it is never used to look up a text, and an empty note removes it. `set_note()` adds the key and the column when needed; the names `key`, `context`, `plural` and `type` are reserved. `get_entry()` returns an empty `Dictionary` for a missing key; `_key` and `_context` appear only for keys with a context, and empty texts and notes are left out. `set_entry()` clears every field the entry does not have. Lines in `validate()` need a catalog that was loaded from a text file through `ResourceLoader` (`load()`); a catalog from `load_from_text()` has no file and gives no lines.
+
+## Further
+
+### Platforms
+
+The runtime parts (`get_entry()`, `set_entry()`, `validate()`, `to_po()`, CSV delimiters, `.lcat` from the export) are core code without threads or file watching: Windows, Linux, macOS, Android, iOS and Web. The table dock, the Inspector summary, the FileSystem menu, the conversion and the export plugin belong to the editor and run where the editor runs: desktop, and the Web editor (no threads used).
+
+### Reference
+
+- Class reference: [LocalizationCatalog](Class-LocalizationCatalog), [TextLocalizationCatalog](Class-TextLocalizationCatalog), [ResourceLocalizationCatalog](Class-ResourceLocalizationCatalog), [DataValidation](Class-DataValidation), [DataValidationOptions](Class-DataValidationOptions).
+- Guides: [Localization Catalogs](Localization-Catalogs), [CSV](CSV) (the table dock), [Text Localization](Text-Localization).
+
+Issue: #346
+
+## Measurements
+
+Benchmark: `godot-custom-build-project/godot-project/346-feature-localization-editor` (check scripts, BENCH lines).
+
+| Metric | GDScript | C# |
+|---|---|---|
+| `validate()` default options (stops at 1,000 issues) | 0.9 ms | 1.1 ms |
+| `validate()` without limit (22,000 issues) | 18.2 ms | 24.8 ms |
+| One table page: 500 × `get_entry()` | 2.8 ms | 3.6 ms |
+| Inspector missing list: `get_missing_rows()` × 12 locales | 0.4 ms | 1.0 ms |
+| `to_po("de")` (1.18 MB) | 29.7 ms | 39.0 ms |
+
+Windows 11, editor build, 2026-11-27. Data set: 20,000 keys × 12 locales, 90 % filled. The inspector and the table dock only touch one page and the missing counts, so opening them stays in the low milliseconds even for this catalog.

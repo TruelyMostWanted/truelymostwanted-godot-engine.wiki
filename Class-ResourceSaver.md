@@ -12,17 +12,19 @@ A singleton for saving resource files.
 1\. [Description](#description)<br>
 2\. [Tutorials](#tutorials)<br>
 3\. [Methods](#methods)<br>
-4\. [Method Descriptions](#method-descriptions)<br>
-&emsp;4.1\. [add_resource_format_saver](#add_resource_format_saver)<br>
-&emsp;4.2\. [has_extension_saver](#has_extension_saver)<br>
-&emsp;4.3\. [register_extension_saver](#register_extension_saver)<br>
-&emsp;4.4\. [remove_resource_format_saver](#remove_resource_format_saver)<br>
-&emsp;4.5\. [save](#save)<br>
-&emsp;4.6\. [save_result](#save_result)<br>
-&emsp;4.7\. [set_uid](#set_uid)<br>
-&emsp;4.8\. [unregister_extension_saver](#unregister_extension_saver)<br>
-5\. [C# additions](#c-additions)<br>
-&emsp;5.1\. [TrySave](#trysave)
+4\. [Enumerations](#enumerations)<br>
+&emsp;4.1\. [enum SaverFlags (bitfield)](#enum-saverflags-bitfield)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [add_resource_format_saver](#add_resource_format_saver)<br>
+&emsp;5.2\. [has_extension_saver](#has_extension_saver)<br>
+&emsp;5.3\. [register_extension_saver](#register_extension_saver)<br>
+&emsp;5.4\. [remove_resource_format_saver](#remove_resource_format_saver)<br>
+&emsp;5.5\. [save](#save)<br>
+&emsp;5.6\. [save_result](#save_result)<br>
+&emsp;5.7\. [set_uid](#set_uid)<br>
+&emsp;5.8\. [unregister_extension_saver](#unregister_extension_saver)<br>
+6\. [C# additions](#c-additions)<br>
+&emsp;6.1\. [TrySave](#trysave)
 <!-- /toc -->
 
 ## Description
@@ -65,6 +67,14 @@ ResourceSaver::get_singleton()->add_resource_format_saver(saver);
 | `ResourceSaveResult` | [save_result](#save_result)(resource: `Resource`, path: `String` = "", flags: `BitField[SaverFlags]` = 0) |
 | `Error` | [set_uid](#set_uid)(resource: `String`, uid: `int`) |
 | `Error` | [unregister_extension_saver](#unregister_extension_saver)(extension: `String`) |
+
+## Enumerations
+
+### enum SaverFlags (bitfield)
+
+| Constant | Value | Description |
+|---|---|---|
+| `FLAG_CHANGE_PATH` | 4 | Sets `Resource.resource_path` of the saved resource to its new location while the [ResourceFormatSaver](Class-ResourceFormatSaver) writes it, so that references to the resource itself are stored relative to that location. After a successful save, the previous path is restored. If another loaded resource holds the new path, the path is not taken over: an error is printed, the resource is saved without a path, and its previous path is restored afterwards. |
 
 ## Method Descriptions
 

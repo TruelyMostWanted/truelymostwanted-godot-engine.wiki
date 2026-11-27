@@ -2,8 +2,6 @@
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
-**Inherited By:** [TextLocalizationCatalog](Class-TextLocalizationCatalog), [ResourceLocalizationCatalog](Class-ResourceLocalizationCatalog)
-
 Base class of catalogs that store localized strings per key and locale.
 
 <!-- toc -->
@@ -16,43 +14,53 @@ Base class of catalogs that store localized strings per key and locale.
 5\. [Signals](#signals)<br>
 &emsp;5.1\. [locale_loaded(locale: `String`)](#locale_loadedlocale-string)<br>
 6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [key_count](#key_count)<br>
-&emsp;6.2\. [locales](#locales)<br>
+&emsp;6.1\. [channel](#channel)<br>
+&emsp;6.2\. [key_count](#key_count)<br>
+&emsp;6.3\. [locales](#locales)<br>
+&emsp;6.4\. [note_columns](#note_columns)<br>
 7\. [Method Descriptions](#method-descriptions)<br>
 &emsp;7.1\. [add_key](#add_key)<br>
 &emsp;7.2\. [add_locale](#add_locale)<br>
 &emsp;7.3\. [clear](#clear)<br>
 &emsp;7.4\. [find_key](#find_key)<br>
-&emsp;7.5\. [get_key](#get_key)<br>
-&emsp;7.6\. [get_key_context](#get_key_context)<br>
-&emsp;7.7\. [get_missing_rows](#get_missing_rows)<br>
-&emsp;7.8\. [get_translated_count](#get_translated_count)<br>
-&emsp;7.9\. [has_key](#has_key)<br>
-&emsp;7.10\. [has_locale](#has_locale)<br>
-&emsp;7.11\. [is_locale_loaded](#is_locale_loaded)<br>
-&emsp;7.12\. [load_from_file](#load_from_file)<br>
-&emsp;7.13\. [load_from_text](#load_from_text)<br>
-&emsp;7.14\. [load_locale](#load_locale)<br>
-&emsp;7.15\. [remove_key](#remove_key)<br>
-&emsp;7.16\. [remove_locale](#remove_locale)<br>
-&emsp;7.17\. [save_to_file](#save_to_file)<br>
-&emsp;7.18\. [to_text](#to_text)<br>
-&emsp;7.19\. [unload_locale](#unload_locale)
+&emsp;7.5\. [get_entry](#get_entry)<br>
+&emsp;7.6\. [get_file_extensions](#get_file_extensions)<br>
+&emsp;7.7\. [get_key](#get_key)<br>
+&emsp;7.8\. [get_key_context](#get_key_context)<br>
+&emsp;7.9\. [get_missing_rows](#get_missing_rows)<br>
+&emsp;7.10\. [get_note](#get_note)<br>
+&emsp;7.11\. [get_translated_count](#get_translated_count)<br>
+&emsp;7.12\. [has_key](#has_key)<br>
+&emsp;7.13\. [has_locale](#has_locale)<br>
+&emsp;7.14\. [is_locale_loaded](#is_locale_loaded)<br>
+&emsp;7.15\. [load_from_file](#load_from_file)<br>
+&emsp;7.16\. [load_from_text](#load_from_text)<br>
+&emsp;7.17\. [load_locale](#load_locale)<br>
+&emsp;7.18\. [remove_key](#remove_key)<br>
+&emsp;7.19\. [remove_locale](#remove_locale)<br>
+&emsp;7.20\. [save_to_file](#save_to_file)<br>
+&emsp;7.21\. [set_entry](#set_entry)<br>
+&emsp;7.22\. [set_note](#set_note)<br>
+&emsp;7.23\. [to_text](#to_text)<br>
+&emsp;7.24\. [unload_locale](#unload_locale)<br>
+&emsp;7.25\. [validate](#validate)
 <!-- /toc -->
 
 ## Description
 
-A `LocalizationCatalog` is a table: one row per key (a key and an optional context) and one column per locale. [TextLocalizationCatalog](Class-TextLocalizationCatalog) stores texts, [ResourceLocalizationCatalog](Class-ResourceLocalizationCatalog) stores localized resource paths. Rows are addressed by key and context, or by their row number (see [`find_key()`](#find_key)).
+A `LocalizationCatalog` is a table: one row per key (a key and an optional context) and one column per locale. [TextLocalizationCatalog](Class-TextLocalizationCatalog) stores texts, [ResourceLocalizationCatalog](Class-ResourceLocalizationCatalog) stores localized resource paths. Rows are addressed by key and context, or by their row number (see `find_key()`).
 
 The data is stored compactly: every locale is one column of UTF-8 text with one 4-byte offset per row, so a message costs its text plus 4 bytes (instead of an interned [StringName](https://docs.godotengine.org/en/stable/classes/class_stringname.html) per message like in [Translation](https://docs.godotengine.org/en/stable/classes/class_translation.html)).
 
-**Files.** `load_from_file()` and `save_to_file()` choose the format by the file extension. The binary `.lcat` format stores one block per locale: a catalog loaded from it (also with `load()`) reads only the keys and the locale table; the text of a locale is read when it is first used, or with `load_locale()`. This keeps unused locales out of memory and works from the PCK and `user://` on every platform, including the Web.
+**Files:** `load_from_file()` and `save_to_file()` choose the format by the file extension. The binary `.lcat` format stores one block per locale: a catalog loaded from it (also with `load()`) reads only the keys and the locale table; the text of a locale is read when it is first used, or with `load_locale()`. This keeps unused locales out of memory and works from the PCK and `user://` on every platform, including the Web.
 
-**Text formats** (`load_from_text()`, `to_text()`, [ResourceTextSerializer.Format](Class-ResourceTextSerializer)):
+**Text formats** (`load_from_text()`, `to_text()`, `ResourceTextSerializer.Format`):
 
-- CSV: the layout of Godot's CSV translation importer. Column 0 holds the keys, every other column a locale. A `?context` column holds the context, a `?plural` column the plural key (text catalogs) and starts plural rows, a `?type` column holds the expected type (resource catalogs). Columns starting with `_` are ignored, a row starting with `?pluralrule` holds the plural rule per locale. Translations are unescaped with `String.c_unescape()`, keys are not.
-- JSON, YAML, TOML, INI: one entry per key, `key: {locale: text}`; plural forms are an array. Fields starting with `_` are not locales: `_context`, `_key` (the key, when the entry name differs from it, as for `"BACK@menu"`), `_plural` (text catalogs) or `_type` (resource catalogs). The entry `?catalog` holds `locales` (their order) and `plural_rules`. In INI, every key is a `[section]`.
-- XML: `<catalog locales="en,de"><message key="HELLO" context="menu"><text locale="de">Hallo</text></message></catalog>`, one `<text>` per plural form, `<plural_rule locale="de">` elements for the plural rules.
+- CSV: the layout of Godot's CSV translation importer. Column 0 holds the keys, every other column a locale. A `?context` column holds the context, a `?plural` column the plural key (text catalogs) and starts plural rows, a `?type` column holds the expected type (resource catalogs). Columns starting with `_` are translator notes (the importer ignores them), a row starting with `?pluralrule` holds the plural rule per locale. Translations are unescaped with `String.c_unescape()`, keys are not. Without [SerializerOptions](Class-SerializerOptions), the delimiter (`,`, `;` or tab) is the one found most often in the header row.
+- JSON, YAML, TOML, INI: one entry per key, `key: {locale: text}`; plural forms are an array. Fields starting with `_` are not locales: `_context`, `_key` (the key, when the entry name differs from it, as for `"BACK@menu"`), `_plural` (text catalogs) or `_type` (resource catalogs); other fields starting with `_` are translator notes. The entry `?catalog` holds `locales` (their order), `plural_rules` and `channel`. In INI, every key is a `[section]`.
+- XML: `<catalog locales="en,de"><message key="HELLO" context="menu"><text locale="de">Hallo</text></message></catalog>`, one `<text>` per plural form, `<plural_rule locale="de">` elements for the plural rules, `<note name="notes">` elements in a message for translator notes.
+
+**Translator notes:** columns or fields such as `_notes` or `_max_length` hold notes per key for translators and tools (see `get_note()`). They are kept by every text format and in `.tres`, but never written to `.lcat`, and a catalog loaded through [ResourceLoader](Class-ResourceLoader) outside the editor (as the localization servers do) skips them, so they cost no memory in a game. `load_from_file()` and `load_from_text()` always keep them.
 
 Saved as `.tres` or `.res`, a catalog stores all locales in one block (no loading per locale).
 
@@ -93,6 +101,8 @@ UtilityFunctions::print(lazy->is_locale_loaded("de")); // false
 UtilityFunctions::print(lazy->get_text("HELLO", "de")); // Loads "de" only.
 ```
 
+**Editor:** a catalog opened in the inspector is edited in the CSV Table dock (one row per key, one column per locale and note column, plural forms as child rows, undo/redo); the inspector lists the missing keys per locale. In the FileSystem dock, "Use as Text Localization Catalog" / "Use as Resource Localization Catalog" adds data files to `ProjectSettings.internationalization/localization/catalog_manifests` and opens them; Project > Tools > "Convert Project Translations to Catalogs..." moves the translations and translation remaps of the Localization tab to catalogs. On export, text catalogs of the manifests are converted to `.lcat` (see `ProjectSettings.internationalization/localization/export/convert_text_to_binary`).
+
 **Note:** `.csv` files in a project are imported by the CSV translation importer. To read them at runtime with `load_from_file()`, set their import mode to "Keep File (exported as is)", or convert them to `.lcat`.
 
 **Note:** Reading the same catalog from several threads is safe (loading a locale is guarded by a lock); changing it while other threads read it is not.
@@ -105,32 +115,40 @@ UtilityFunctions::print(lazy->get_text("HELLO", "de")); // Loads "de" only.
 
 | Type | Name | Default |
 |---|---|---|
-| `int` | [key_count](#key_count) |  |
-| `PackedStringArray` | [locales](#locales) |  |
+| `StringName` | [channel](#channel) | `&"interface"` |
+| `int` | [key_count](#key_count) | `0` |
+| `PackedStringArray` | [locales](#locales) | `PackedStringArray()` |
+| `PackedStringArray` | [note_columns](#note_columns) | `PackedStringArray()` |
 
 ## Methods
 
 | Return | Signature |
 |---|---|
-| `int` | [add_key](#add_key)(key: `StringName`, context: `StringName` = `""`) |
+| `int` | [add_key](#add_key)(key: `StringName`, context: `StringName` = `&""`) |
 | `void` | [add_locale](#add_locale)(locale: `String`) |
 | `void` | [clear](#clear)() |
-| `int` | [find_key](#find_key)(key: `StringName`, context: `StringName` = `""`) const |
+| `int` | [find_key](#find_key)(key: `StringName`, context: `StringName` = `&""`) const |
+| `Dictionary` | [get_entry](#get_entry)(key: `StringName`, context: `StringName` = `&""`) const |
+| `PackedStringArray` | [get_file_extensions](#get_file_extensions)() static |
 | `StringName` | [get_key](#get_key)(row: `int`) const |
 | `StringName` | [get_key_context](#get_key_context)(row: `int`) const |
 | `PackedInt32Array` | [get_missing_rows](#get_missing_rows)(locale: `String`) const |
+| `String` | [get_note](#get_note)(key: `StringName`, context: `StringName` = `&""`, column: `StringName` = `&"notes"`) const |
 | `int` | [get_translated_count](#get_translated_count)(locale: `String`) const |
-| `bool` | [has_key](#has_key)(key: `StringName`, context: `StringName` = `""`) const |
+| `bool` | [has_key](#has_key)(key: `StringName`, context: `StringName` = `&""`) const |
 | `bool` | [has_locale](#has_locale)(locale: `String`) const |
 | `bool` | [is_locale_loaded](#is_locale_loaded)(locale: `String`) const |
 | `Error` | [load_from_file](#load_from_file)(path: `String`) |
-| `Error` | [load_from_text](#load_from_text)(text: `String`, format: `ResourceTextSerializer.Format`) |
+| `Error` | [load_from_text](#load_from_text)(text: `String`, format: `ResourceTextSerializer.Format`, options: `SerializerOptions` = `null`) |
 | `Error` | [load_locale](#load_locale)(locale: `String`) |
-| `void` | [remove_key](#remove_key)(key: `StringName`, context: `StringName` = `""`) |
+| `void` | [remove_key](#remove_key)(key: `StringName`, context: `StringName` = `&""`) |
 | `void` | [remove_locale](#remove_locale)(locale: `String`) |
 | `Error` | [save_to_file](#save_to_file)(path: `String`) |
-| `String` | [to_text](#to_text)(format: `ResourceTextSerializer.Format`) const |
+| `void` | [set_entry](#set_entry)(key: `StringName`, entry: `Dictionary`, context: `StringName` = `&""`) |
+| `void` | [set_note](#set_note)(key: `StringName`, note: `String`, context: `StringName` = `&""`, column: `StringName` = `&"notes"`) |
+| `String` | [to_text](#to_text)(format: `ResourceTextSerializer.Format`, options: `SerializerOptions` = `null`) const |
 | `void` | [unload_locale](#unload_locale)(locale: `String`) |
+| `DataValidation` | [validate](#validate)(options: `DataValidationOptions` = `null`) const |
 
 ## Signals
 
@@ -140,22 +158,35 @@ Emitted on the main thread after the texts of `locale` were read from the `.lcat
 
 ## Property Descriptions
 
+### channel
+`StringName` **channel** = `&"interface"`
+- `void set_channel(value: StringName)`
+- `StringName get_channel()`
+
+The locale channel the keys of this catalog follow (see [`TranslationServer.set_locale_for()`](Class-TranslationServer#set_locale_for)): `&"interface"`, `&"audio"`, `&"subtitles"` or a custom one. [TextLocalizationCatalog](Class-TextLocalizationCatalog)s use `&"interface"` by default; for [ResourceLocalizationCatalog](Class-ResourceLocalizationCatalog)s an empty channel means the channel of each key's type. Stored in `.tres`, `.lcat`, JSON, YAML, TOML and INI (not in CSV and XML).
+
 ### key_count
-`int` **key_count**
+`int` **key_count** = `0`
 - `int get_key_count()`
 
-The number of rows (keys with their context). Read-only.
+The number of rows (keys with their context).
 
 ### locales
-`PackedStringArray` **locales**
+`PackedStringArray` **locales** = `PackedStringArray()`
 - `PackedStringArray get_locales()`
 
-The locales of the catalog, in column order, loaded or not. Read-only.
+The locales of the catalog, in column order, loaded or not.
+
+### note_columns
+`PackedStringArray` **note_columns** = `PackedStringArray()`
+- `PackedStringArray get_note_columns()`
+
+The names of the translator note columns, without the leading `_`, in the order they were read or added, for example `["notes", "max_length"]`.
 
 ## Method Descriptions
 
 ### add_key
-`int` **add_key**(key: `StringName`, context: `StringName` = `""`)
+`int` **add_key**(key: `StringName`, context: `StringName` = `&""`)
 
 Adds a row for `key` and `context` and returns its row number. If the row exists, returns its row number without a change.
 
@@ -170,9 +201,29 @@ Adds an empty column for `locale` (after the existing ones). Nothing happens if 
 Removes all keys and locales.
 
 ### find_key
-`int` **find_key**(key: `StringName`, context: `StringName` = `""`) const
+`int` **find_key**(key: `StringName`, context: `StringName` = `&""`) const
 
 Returns the row number of `key` with `context`, or `-1` if the catalog has no such row.
+
+### get_entry
+`Dictionary` **get_entry**(key: `StringName`, context: `StringName` = `&""`) const
+
+Returns the row of `key` with `context` as a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) in the shape of one entry of the JSON format: `_key` and `_context` (only for a key with a context), `_plural` or `_type`, one `_<name>` field per translator note, and per locale the text, or an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of plural forms. Empty texts and notes are left out. Returns an empty [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) if the key is missing. Loads all locales.
+
+**GDScript**
+```gdscript
+print(catalog.get_entry("APPLE")) # { "_plural": "APPLES", "en": ["%d apple", "%d apples"], "_notes": "Inventory" }
+```
+
+**C#**
+```csharp
+GD.Print(catalog.GetEntry("APPLE")); // { "_plural": "APPLES", "en": ["%d apple", "%d apples"], "_notes": "Inventory" }
+```
+
+### get_file_extensions
+`PackedStringArray` **get_file_extensions**() static
+
+Returns the file extensions of catalogs: `lcat` and the text formats (`csv`, `json`, `yaml`, `yml`, `toml`, `ini`, `xml`). Text formats are loaded by [ResourceLoader](Class-ResourceLoader) only with a catalog type hint, for example `ResourceLoader.load("res://texts.json", "TextLocalizationCatalog")`, because they do not name their kind and other loaders own these extensions otherwise. A `.csv` file that Godot imports as [Translation](https://docs.godotengine.org/en/stable/classes/class_translation.html) is not a catalog: set its import to "Keep File".
 
 ### get_key
 `StringName` **get_key**(row: `int`) const
@@ -189,13 +240,18 @@ Returns the context of the row `row`, or an empty [StringName](https://docs.godo
 
 Returns the row numbers that have no text in `locale` (all rows if the catalog has no such locale). Loads the locale.
 
+### get_note
+`String` **get_note**(key: `StringName`, context: `StringName` = `&""`, column: `StringName` = `&"notes"`) const
+
+Returns the translator note of `key` in the note `column` (the name without the leading `_`: `"notes"` for a `_notes` column), or an empty string. Notes are never used to look up texts.
+
 ### get_translated_count
 `int` **get_translated_count**(locale: `String`) const
 
 Returns the number of rows that have a text in `locale`. Known without loading the locale (it is stored in the locale table of a `.lcat` file).
 
 ### has_key
-`bool` **has_key**(key: `StringName`, context: `StringName` = `""`) const
+`bool` **has_key**(key: `StringName`, context: `StringName` = `&""`) const
 
 Returns `true` if the catalog has a row for `key` with `context`.
 
@@ -215,9 +271,9 @@ Returns `true` if the texts of `locale` are in memory. Only a catalog loaded fro
 Replaces the content of this catalog with the file at `path`. The extension selects the format: `lcat` (binary, locales are loaded on first use), `csv`, `json`, `yaml`/`yml`, `toml`, `ini` or `xml`. Returns `ERR_UNAVAILABLE` if the format's module is disabled, `ERR_INVALID_DATA` if a `.lcat` file holds another kind of catalog.
 
 ### load_from_text
-`Error` **load_from_text**(text: `String`, format: `ResourceTextSerializer.Format`)
+`Error` **load_from_text**(text: `String`, format: `ResourceTextSerializer.Format`, options: `SerializerOptions` = `null`)
 
-Replaces the content of this catalog with `text` in the text format `format`. See the class description for the layout of each format.
+Replaces the content of this catalog with `text` in the text format `format`. See the class description for the layout of each format. `options` sets the CSV delimiter ([`SerializerOptions.csv_delimiter`](Class-SerializerOptions#csv_delimiter)); without options, CSV text uses the delimiter found in its header row. Its header setting is ignored: a catalog CSV always has a header row.
 
 ### load_locale
 `Error` **load_locale**(locale: `String`)
@@ -225,7 +281,7 @@ Replaces the content of this catalog with `text` in the text format `format`. Se
 Reads the texts of `locale` from the `.lcat` file the catalog was loaded from, if they are not in memory yet, and emits `locale_loaded`. Getters such as [`TextLocalizationCatalog.get_text()`](Class-TextLocalizationCatalog#get_text) do this automatically.
 
 ### remove_key
-`void` **remove_key**(key: `StringName`, context: `StringName` = `""`)
+`void` **remove_key**(key: `StringName`, context: `StringName` = `&""`)
 
 Removes the row of `key` with `context` from all locales. The rows after it move up by one.
 
@@ -237,14 +293,79 @@ Removes the column of `locale`.
 ### save_to_file
 `Error` **save_to_file**(path: `String`)
 
-Writes the catalog to `path` in the format of its extension (see [`load_from_file()`](#load_from_file)). Loads all locales first.
+Writes the catalog to `path` in the format of its extension (see `load_from_file()`). Loads all locales first.
+
+### set_entry
+`void` **set_entry**(key: `StringName`, entry: `Dictionary`, context: `StringName` = `&""`)
+
+Replaces the plural key or expected type, the translator notes and the texts of `key` with `context` by those of `entry` (the shape of `get_entry()`). The key is added if missing, locales and note columns of `entry` are added too; fields the entry does not have are cleared. `_key` and `_context` of `entry` are ignored. The editor uses it for undo and redo: the entry from `get_entry()` before a change restores the key.
+
+**GDScript**
+```gdscript
+var before = catalog.get_entry("HELLO")
+catalog.set_entry("HELLO", { "en": "Hi", "de": "Hallo", "_notes": "Greeting" })
+catalog.set_entry("HELLO", before) # Back to the old texts.
+```
+
+**C#**
+```csharp
+var before = catalog.GetEntry("HELLO");
+catalog.SetEntry("HELLO", new Godot.Collections.Dictionary { { "en", "Hi" }, { "de", "Hallo" }, { "_notes", "Greeting" } });
+catalog.SetEntry("HELLO", before); // Back to the old texts.
+```
+
+### set_note
+`void` **set_note**(key: `StringName`, note: `String`, context: `StringName` = `&""`, column: `StringName` = `&"notes"`)
+
+Sets the translator note of `key` in the note `column`, adding the key and the column if needed. An empty `note` removes it. `"key"`, `"context"` and the column of the kind (`"plural"` or `"type"`) are reserved.
+
+**GDScript**
+```gdscript
+catalog.set_note("MENU_START", "Button on the title screen")
+catalog.set_note("MENU_START", "12", &"", &"max_length")
+catalog.save_to_file("res://translations/menu.csv") # keys,en,_notes,_max_length
+```
+
+**C#**
+```csharp
+catalog.SetNote("MENU_START", "Button on the title screen");
+catalog.SetNote("MENU_START", "12", "", "max_length");
+catalog.SaveToFile("res://translations/menu.csv"); // keys,en,_notes,_max_length
+```
 
 ### to_text
-`String` **to_text**(format: `ResourceTextSerializer.Format`) const
+`String` **to_text**(format: `ResourceTextSerializer.Format`, options: `SerializerOptions` = `null`) const
 
-Returns the catalog as text in `format`, or an empty [String](https://docs.godotengine.org/en/stable/classes/class_string.html) on error (for example a disabled module). Loads all locales.
+Returns the catalog as text in `format`, or an empty [String](https://docs.godotengine.org/en/stable/classes/class_string.html) on error (for example a disabled module). Loads all locales. `options` sets for example the CSV delimiter or the indentation of JSON and XML (JSON without options is indented with tabs).
 
 ### unload_locale
 `void` **unload_locale**(locale: `String`)
 
 Frees the texts of `locale`; they are read again from the `.lcat` file when needed. Fails if the locale was changed since loading, or the catalog was not loaded from a `.lcat` file.
+
+### validate
+`DataValidation` **validate**(options: `DataValidationOptions` = `null`) const
+
+Checks the catalog and returns the issues:
+
+- `DataValidation.ISSUE_KIND_EMPTY_REQUIRED`: a key without text in a locale. Row = the key's row, column = the locale's index in `locales`, field = the locale.
+- `DataValidation.ISSUE_KIND_DUPLICATE_KEY`: a key defined more than once in the text it was last loaded from (CSV rows, or entries whose `_key` and `_context` repeat another entry). The definitions were merged.
+- `DataValidation.ISSUE_KIND_INVALID_LOCALE`: a locale column that is not a standard locale code of a known language. Column = its index, field = the locale.
+
+The path of an issue is the entry name (`key` or `key@context`). For a catalog loaded from a text file through [ResourceLoader](Class-ResourceLoader) (its `Resource.resource_path` has a text extension), the issues get the line of their key in that file. `options` limits the number of issues ([`DataValidationOptions.max_issues`](Class-DataValidationOptions#max_issues), [`DataValidationOptions.stop_on_first`](Class-DataValidationOptions#stop_on_first)); `get_translated_count()` counts the missing texts without a limit.
+
+**GDScript**
+```gdscript
+var result = catalog.validate()
+for i in result.get_issue_count():
+	print("%d: %s" % [result.get_issue_line(i), result.get_issue_message(i)])
+```
+
+**C#**
+```csharp
+DataValidation result = catalog.Validate();
+for (int i = 0; i < result.GetIssueCount(); i++)
+{
+	GD.Print($"{result.GetIssueLine(i)}: {result.GetIssueMessage(i)}");
+}
+```

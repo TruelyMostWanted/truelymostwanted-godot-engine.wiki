@@ -49,6 +49,7 @@ Plain `.ini`, `.csv`, `.xml`, `.toml`, `.yaml` and `.json` files load as resourc
 | XML documents and element trees | [XML](XML) | [`XML`](Class-XML), [`XMLElement`](Class-XMLElement), [`XMLWriter`](Class-XMLWriter) | done |
 | TOML files and tables | [TOML](TOML) | [`TOML`](Class-TOML) | done |
 | YAML files, paths and several documents | [YAML](YAML) | [`YAML`](Class-YAML) | done |
+| Data File Inspector: select a data file and see a compact view of its data, schema issues and a preview, even for big files | [Data File Inspector](Data-File-Inspector) | – | done |
 | Schemas for data files: fields, ranges, enums, patterns; live schema errors in the editor and the CSV Table dock | [Data Schemas](Data-Schemas) | [`DataSchema`](Class-DataSchema), [`DataField`](Class-DataField), [`DataValidation`](Class-DataValidation), [`DataValidationOptions`](Class-DataValidationOptions) | done |
 
 ## Resource loading and saving
@@ -59,6 +60,7 @@ Plain `.ini`, `.csv`, `.xml`, `.toml`, `.yaml` and `.json` files load as resourc
 | Fast loader lookup through an index by extension | [Loader Index](Loader-Index) | [`ResourceLoader`](Class-ResourceLoader), [`ResourceFormatLoader`](Class-ResourceFormatLoader) | done |
 | Register a file format with one call | [Simple Resource Formats](Simple-Resource-Formats) | [`ResourceLoader`](Class-ResourceLoader), [`ResourceSaver`](Class-ResourceSaver) | done |
 | Load and save results with error code and message; C# `TryLoad<T>` | [Load Results](Load-Results) | [`ResourceLoadResult`](Class-ResourceLoadResult), [`ResourceSaveResult`](Class-ResourceSaveResult), [`ResourceLoader`](Class-ResourceLoader), [`ResourceSaver`](Class-ResourceSaver) | done |
+| Resource paths and cache modes: which instance `load()` returns, `take_over_path()`, saver flags; loader and saver virtuals | [Resource Paths](Resource-Paths) | [`ResourceLoader`](Class-ResourceLoader), [`ResourceSaver`](Class-ResourceSaver), [`ResourceFormatLoader`](Class-ResourceFormatLoader), [`ResourceFormatSaver`](Class-ResourceFormatSaver) | done |
 | Resource database and preload lists | [Resource Database](Resource-Database) | [`ResourceDatabase`](Class-ResourceDatabase), [`PreloadList`](Class-PreloadList) | done |
 
 ## ResourceLoader/Saver support
@@ -73,7 +75,7 @@ File formats that `ResourceLoader.load()` and `ResourceSaver.save()` handle at r
 | Opus audio (`.opus`): import, `load()` at runtime ([godotengine/godot#117921](https://github.com/godotengine/godot/pull/117921)) | [Opus Audio](Opus-Audio) | [`ResourceLoader`](Class-ResourceLoader), [`AudioStreamOpus`](Class-AudioStreamOpus), [`AudioStreamPlaybackOpus`](Class-AudioStreamPlaybackOpus), [`ResourceImporterOpus`](Class-ResourceImporterOpus) | done |
 | WebM video (`.webm`): VP9 and VP8, alpha, seeking, `load()` at runtime; experimental ([godotengine/godot#119299](https://github.com/godotengine/godot/pull/119299)) | [WebM Video](WebM-Video) | [`ResourceLoader`](Class-ResourceLoader), [`VideoStreamWebm`](Class-VideoStreamWebm) | done |
 | Load glTF, GLB and FBX scenes at runtime; save glTF and GLB | [Scene Formats](Scene-Formats) | [`ResourceLoader`](Class-ResourceLoader), [`ResourceSaver`](Class-ResourceSaver) | done |
-| Load fonts (TTF, OTF, WOFF, WOFF2, Type 1, BMFont) at runtime; save font files; shader files | [Font Files](Font-Files) | [`ResourceLoader`](Class-ResourceLoader), [`ResourceSaver`](Class-ResourceSaver), [`FontFile`](Class-FontFile) | done |
+| Load fonts (TTF, OTF, WOFF, WOFF2, Type 1, BMFont) at runtime; save font files; system fonts by name or `sysfont://` path; shader files | [Font Files](Font-Files) | [`ResourceLoader`](Class-ResourceLoader), [`ResourceSaver`](Class-ResourceSaver), [`FontFile`](Class-FontFile), [`SystemFont`](Class-SystemFont) | done |
 
 ## File I/O
 
@@ -128,7 +130,8 @@ File formats that `ResourceLoader.load()` and `ResourceSaver.save()` handle at r
 | Feature | Guide | Classes | Status |
 |---|---|---|---|
 | Overview: catalogs, text localization and text insertion, how they fit, migration from `TranslationServer`, CSV and `.translation` files | [Localization](Localization) | – | done |
-| Localization catalogs: one table per key and locale for texts and localized files, CSV, JSON, YAML, TOML, INI, XML and a lazy binary `.lcat` | [Localization Catalogs](Localization-Catalogs) | [`LocalizationCatalog`](Class-LocalizationCatalog), [`TextLocalizationCatalog`](Class-TextLocalizationCatalog), [`ResourceLocalizationCatalog`](Class-ResourceLocalizationCatalog), [`LocalizationCatalogList`](Class-LocalizationCatalogList) | done |
+| Localization catalogs: one table per key and locale for texts and localized files, CSV, JSON, YAML, TOML, INI, XML and a lazy binary `.lcat` | [Localization Catalogs](Localization-Catalogs) | [`LocalizationCatalog`](Class-LocalizationCatalog), [`TextLocalizationCatalog`](Class-TextLocalizationCatalog), [`ResourceLocalizationCatalog`](Class-ResourceLocalizationCatalog) | done |
+| Localization editor: edit catalogs as a table in the CSV Table dock, missing keys in the Inspector, validation, translator notes, POT/PO export | [Localization Editor](Localization-Editor) | [`LocalizationCatalog`](Class-LocalizationCatalog), [`TextLocalizationCatalog`](Class-TextLocalizationCatalog) | done |
 | Text localization: texts of the current locale with fallback, contexts, plurals and placeholders; mod and DLC catalogs by priority; `tr()` keeps working | [Text Localization](Text-Localization) | [`TextLocalizationServer`](Class-TextLocalizationServer), [`LocalizationServer`](Class-LocalizationServer) | done |
 | Text insertion: fill `{name}` placeholders from arguments, providers, values and resources, with modifiers and change signals | [Text Insertion](Text-Insertion) | [`TextInsertionServer`](Class-TextInsertionServer), [`TextInsertionValues`](Class-TextInsertionValues), [`TextInsertionTemplate`](Class-TextInsertionTemplate) | done |
 
@@ -138,6 +141,8 @@ File formats that `ResourceLoader.load()` and `ResourceSaver.save()` handle at r
 |---|---|---|---|
 | Audio mixer: global channels with queues, fades and ducking while speaking | [Audio Mixer](Audio-Mixer) | [`AudioMixerServer`](Class-AudioMixerServer), [`AudioMixerChannel`](Class-AudioMixerChannel), [`AudioMixerLayout`](Class-AudioMixerLayout) | done |
 | Audio commands: data-driven control of the audio mixer (soundboards, ambience groups, CSV) | [Audio Commands](Audio-Commands) | [`AudioCommand`](Class-AudioCommand), [`AudioCommandList`](Class-AudioCommandList), [`AudioMixerServer`](Class-AudioMixerServer) | done |
+| Audio player fades and playlists: fade in and out, crossfade, track signals, a typed playlist list with time helpers | [Audio Player Fades And Playlists](Audio-Player-Fades-And-Playlists) | [`AudioStreamPlayer`](Class-AudioStreamPlayer), [`AudioStreamPlayer2D`](Class-AudioStreamPlayer2D), [`AudioStreamPlayer3D`](Class-AudioStreamPlayer3D), [`AudioStreamPlaylist`](Class-AudioStreamPlaylist), [`AudioStreamPlaybackPlaylist`](Class-AudioStreamPlaybackPlaylist) | done |
+| Audio track information: title, artist, album, cover and format of every audio stream, from MP3, WAV, Ogg and Opus tags | [Audio Track Information](Audio-Track-Information) | [`AudioStream`](Class-AudioStream) | done |
 | Text to speech with personas; music ducking | [Text to Speech](Text-to-Speech) | [`TTSServer`](Class-TTSServer), [`TTSPersona`](Class-TTSPersona) | done (manual speech test open) |
 | Subtitles and closed captions: SubRip, WebVTT, TTML, ASS and SBV files, a Subtitle resource and a server with signals | [Subtitles](Subtitles) | [`Subtitle`](Class-Subtitle), [`SubtitleSegment`](Class-SubtitleSegment), [`SubtitleServer`](Class-SubtitleServer), [`SubtitleValidation`](Class-SubtitleValidation) | done |
 | Subtitle player: a node that follows an audio, video or animation player and emits the current subtitle segment | [Subtitle Player](Subtitle-Player) | [`SubtitlePlayer`](Class-SubtitlePlayer), [`SubtitlePlayback`](Class-SubtitlePlayback) | done |

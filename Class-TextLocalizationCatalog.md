@@ -22,14 +22,15 @@ A catalog of localized texts with context, plural forms and plural rules.
 &emsp;4.9\. [set_plural_rule](#set_plural_rule)<br>
 &emsp;4.10\. [set_plural_texts](#set_plural_texts)<br>
 &emsp;4.11\. [set_text](#set_text)<br>
-&emsp;4.12\. [to_translations](#to_translations)
+&emsp;4.12\. [to_po](#to_po)<br>
+&emsp;4.13\. [to_translations](#to_translations)
 <!-- /toc -->
 
 ## Description
 
 A `TextLocalizationCatalog` stores the texts of many keys in many locales (see [LocalizationCatalog](Class-LocalizationCatalog) for the layout, the file formats and loading per locale). A key can have a context (`"menu"` for the same key in another place), and each locale can have plural forms with its own plural rule.
 
-It replaces a set of [Translation](https://docs.godotengine.org/en/stable/classes/class_translation.html) resources (one per locale and file) with one resource per table. [`to_translations()`](#to_translations) and [`add_translation()`](#add_translation) convert between both.
+It replaces a set of [Translation](https://docs.godotengine.org/en/stable/classes/class_translation.html) resources (one per locale and file) with one resource per table. `to_translations()` and `add_translation()` convert between both.
 
 **GDScript**
 ```gdscript
@@ -80,15 +81,16 @@ UtilityFunctions::print(catalog->to_text(ResourceTextSerializer::FORMAT_JSON));
 |---|---|
 | `void` | [add_translation](#add_translation)(translation: `Translation`) |
 | `int` | [get_plural_form](#get_plural_form)(locale: `String`, n: `int`) const |
-| `String` | [get_plural_key](#get_plural_key)(key: `StringName`, context: `StringName` = `""`) const |
+| `String` | [get_plural_key](#get_plural_key)(key: `StringName`, context: `StringName` = `&""`) const |
 | `String` | [get_plural_rule](#get_plural_rule)(locale: `String`) const |
-| `String` | [get_plural_text](#get_plural_text)(key: `StringName`, locale: `String`, n: `int`, context: `StringName` = `""`) const |
-| `PackedStringArray` | [get_plural_texts](#get_plural_texts)(key: `StringName`, locale: `String`, context: `StringName` = `""`) const |
-| `String` | [get_text](#get_text)(key: `StringName`, locale: `String`, context: `StringName` = `""`) const |
-| `void` | [set_plural_key](#set_plural_key)(key: `StringName`, plural_key: `String`, context: `StringName` = `""`) |
+| `String` | [get_plural_text](#get_plural_text)(key: `StringName`, locale: `String`, n: `int`, context: `StringName` = `&""`) const |
+| `PackedStringArray` | [get_plural_texts](#get_plural_texts)(key: `StringName`, locale: `String`, context: `StringName` = `&""`) const |
+| `String` | [get_text](#get_text)(key: `StringName`, locale: `String`, context: `StringName` = `&""`) const |
+| `void` | [set_plural_key](#set_plural_key)(key: `StringName`, plural_key: `String`, context: `StringName` = `&""`) |
 | `void` | [set_plural_rule](#set_plural_rule)(locale: `String`, rule: `String`) |
-| `void` | [set_plural_texts](#set_plural_texts)(key: `StringName`, locale: `String`, texts: `PackedStringArray`, context: `StringName` = `""`) |
-| `void` | [set_text](#set_text)(key: `StringName`, locale: `String`, text: `String`, context: `StringName` = `""`) |
+| `void` | [set_plural_texts](#set_plural_texts)(key: `StringName`, locale: `String`, texts: `PackedStringArray`, context: `StringName` = `&""`) |
+| `void` | [set_text](#set_text)(key: `StringName`, locale: `String`, text: `String`, context: `StringName` = `&""`) |
+| `String` | [to_po](#to_po)(locale: `String` = `""`) const |
 | `Translation[]` | [to_translations](#to_translations)() |
 
 ## Method Descriptions
@@ -98,57 +100,42 @@ UtilityFunctions::print(catalog->to_text(ResourceTextSerializer::FORMAT_JSON));
 
 Adds all messages of `translation` to the column of its locale, with their context and plural forms, and takes over its `Translation.plural_rules_override`. Existing texts of the same keys are replaced.
 
-**Note:** `OptimizedTranslation` does not store its keys, so it can't be converted; convert the source `Translation` or CSV instead.
-
-**GDScript**
-```gdscript
-catalog.add_translation(load("res://translations/ui.de.translation"))
-```
-
-**C#**
-```csharp
-catalog.AddTranslation(GD.Load<Translation>("res://translations/ui.de.translation"));
-```
-
-**C++ (GDExtension)**
-```cpp
-catalog->add_translation(ResourceLoader::get_singleton()->load("res://translations/ui.de.translation"));
-```
+**Note:** [OptimizedTranslation](https://docs.godotengine.org/en/stable/classes/class_optimizedtranslation.html) does not store its keys, so it can't be converted; convert the source [Translation](https://docs.godotengine.org/en/stable/classes/class_translation.html) or CSV instead.
 
 ### get_plural_form
 `int` **get_plural_form**(locale: `String`, n: `int`) const
 
-Returns the index of the plural form to use for the number `n` in `locale`. The rule is the one set with [`set_plural_rule()`](#set_plural_rule), otherwise the default rule of the locale (`TranslationServer.get_plural_rules()`), otherwise the English rule, like in `Translation`.
+Returns the index of the plural form to use for the number `n` in `locale`. The rule is the one set with `set_plural_rule()`, otherwise the default rule of the locale ([`TranslationServer.get_plural_rules()`](Class-TranslationServer#get_plural_rules)), otherwise the English rule, like in [Translation](https://docs.godotengine.org/en/stable/classes/class_translation.html).
 
 ### get_plural_key
-`String` **get_plural_key**(key: `StringName`, context: `StringName` = `""`) const
+`String` **get_plural_key**(key: `StringName`, context: `StringName` = `&""`) const
 
-Returns the plural key of `key` (the `?plural` column of a CSV file, the untranslated plural text), or an empty `String`.
+Returns the plural key of `key` (the `?plural` column of a CSV file, the untranslated plural text), or an empty [String](https://docs.godotengine.org/en/stable/classes/class_string.html).
 
 ### get_plural_rule
 `String` **get_plural_rule**(locale: `String`) const
 
-Returns the plural rule set for `locale`, or an empty `String` if the locale uses its default rule.
+Returns the plural rule set for `locale`, or an empty [String](https://docs.godotengine.org/en/stable/classes/class_string.html) if the locale uses its default rule.
 
 ### get_plural_text
-`String` **get_plural_text**(key: `StringName`, locale: `String`, n: `int`, context: `StringName` = `""`) const
+`String` **get_plural_text**(key: `StringName`, locale: `String`, n: `int`, context: `StringName` = `&""`) const
 
-Returns the plural form of `key` in `locale` for the number `n` (see [`get_plural_form()`](#get_plural_form)). Without plural forms, returns the text of the key.
+Returns the plural form of `key` in `locale` for the number `n` (see `get_plural_form()`). Without plural forms, returns the text of the key.
 
 ### get_plural_texts
-`PackedStringArray` **get_plural_texts**(key: `StringName`, locale: `String`, context: `StringName` = `""`) const
+`PackedStringArray` **get_plural_texts**(key: `StringName`, locale: `String`, context: `StringName` = `&""`) const
 
 Returns all plural forms of `key` in `locale`. Without plural forms, returns the text as the only element (or an empty array if there is no text).
 
 ### get_text
-`String` **get_text**(key: `StringName`, locale: `String`, context: `StringName` = `""`) const
+`String` **get_text**(key: `StringName`, locale: `String`, context: `StringName` = `&""`) const
 
-Returns the text of `key` with `context` in `locale` (the first plural form for plural keys), or an empty `String`. The locale is not resolved: `"de_DE"` does not fall back to `"de"` here (that is the job of the localization server).
+Returns the text of `key` with `context` in `locale` (the first plural form for plural keys), or an empty [String](https://docs.godotengine.org/en/stable/classes/class_string.html). The locale is not resolved: `"de_DE"` does not fall back to `"de"` here (that is the job of the localization server).
 
 ### set_plural_key
-`void` **set_plural_key**(key: `StringName`, plural_key: `String`, context: `StringName` = `""`)
+`void` **set_plural_key**(key: `StringName`, plural_key: `String`, context: `StringName` = `&""`)
 
-Sets the plural key of `key` (see [`get_plural_key()`](#get_plural_key)). Adds the key if needed.
+Sets the plural key of `key` (see `get_plural_key()`). Adds the key if needed.
 
 ### set_plural_rule
 `void` **set_plural_rule**(locale: `String`, rule: `String`)
@@ -156,38 +143,33 @@ Sets the plural key of `key` (see [`get_plural_key()`](#get_plural_key)). Adds t
 Sets the plural rule of `locale` in gettext form, for example `"nplurals=2; plural=(n != 1);"`. An empty `rule` uses the default rule of the locale.
 
 ### set_plural_texts
-`void` **set_plural_texts**(key: `StringName`, locale: `String`, texts: `PackedStringArray`, context: `StringName` = `""`)
+`void` **set_plural_texts**(key: `StringName`, locale: `String`, texts: `PackedStringArray`, context: `StringName` = `&""`)
 
-Sets the plural forms of `key` in `locale`. The first form is also the text returned by [`get_text()`](#get_text). Adds the key and the locale if needed.
+Sets the plural forms of `key` in `locale`. The first form is also the text returned by `get_text()`. Adds the key and the locale if needed.
 
 ### set_text
-`void` **set_text**(key: `StringName`, locale: `String`, text: `String`, context: `StringName` = `""`)
+`void` **set_text**(key: `StringName`, locale: `String`, text: `String`, context: `StringName` = `&""`)
 
 Sets the text of `key` with `context` in `locale`. Adds the key and the locale if needed. An empty `text` marks the key as missing in that locale.
 
-### to_translations
-`Translation[]` **to_translations**()
+### to_po
+`String` **to_po**(locale: `String` = `""`) const
 
-Returns one `Translation` per locale with all texts, contexts, plural forms and plural rules, for example to add them to the `TranslationServer`. Loads all locales.
+Returns the catalog in the gettext format: a template (POT) with empty translations if `locale` is empty, otherwise a PO file of `locale` with its texts, its plural rule as `Plural-Forms` header and `Language` header. Contexts become `msgctxt`, plural keys `msgid_plural` with `msgstr[N]` per form, translator notes `#.` comments (`#. max_length: 12` for other note columns than `notes`). Godot's PO loader reads the PO files as [Translation](https://docs.godotengine.org/en/stable/classes/class_translation.html). The inspector of a text catalog has a "Save POT..." button.
 
 **GDScript**
 ```gdscript
-for t in catalog.to_translations():
-	TranslationServer.add_translation(t)
+var file = FileAccess.open("res://localization/ui.pot", FileAccess.WRITE)
+file.store_string(catalog.to_po())
 ```
 
 **C#**
 ```csharp
-foreach (Translation t in catalog.ToTranslations())
-{
-	TranslationServer.AddTranslation(t);
-}
+using var file = FileAccess.Open("res://localization/ui.pot", FileAccess.ModeFlags.Write);
+file.StoreString(catalog.ToPo());
 ```
 
-**C++ (GDExtension)**
-```cpp
-TypedArray<Translation> translations = catalog->to_translations();
-for (int i = 0; i < translations.size(); i++) {
-	TranslationServer::get_singleton()->add_translation(translations[i]);
-}
-```
+### to_translations
+`Translation[]` **to_translations**()
+
+Returns one [Translation](https://docs.godotengine.org/en/stable/classes/class_translation.html) per locale with all texts, contexts, plural forms and plural rules, for example to add them to the [TranslationServer](Class-TranslationServer). Loads all locales.

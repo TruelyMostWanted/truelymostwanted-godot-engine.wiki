@@ -16,7 +16,7 @@ Localization in this engine is split into data and servers: catalogs hold the te
 
 | Piece | What it does | Guide |
 |---|---|---|
-| `TextLocalizationCatalog`, `ResourceLocalizationCatalog`, `LocalizationCatalogList` | The data: one table per key and locale, written as CSV, JSON, YAML, TOML, INI or XML, or as a binary `.lcat` that loads one locale at a time. | [Localization Catalogs](Localization-Catalogs) |
+| `TextLocalizationCatalog`, `ResourceLocalizationCatalog` (listed in a `FilesManifest`) | The data: one table per key and locale, written as CSV, JSON, YAML, TOML, INI or XML, or as a binary `.lcat` that loads one locale at a time. | [Localization Catalogs](Localization-Catalogs) |
 | `TextLocalizationServer` (base class `LocalizationServer`) | Texts for the current locale with fallback (`de_AT` → `de` → `en`), contexts and plurals; catalogs of the game, DLCs and mods as layers with priorities; keeps `tr()` working. | [Text Localization](Text-Localization) |
 | `ResourceLocalizationServer` | Localized files such as voice lines and textures, replacing `translation_remaps`. | coming with #344 |
 | `TextInsertionServer`, `TextInsertionValues` | Fills `{placeholders}` from call arguments, providers, values and resources, with modifiers such as `{gold:number}`. | [Text Insertion](Text-Insertion) |
@@ -35,9 +35,9 @@ flowchart LR
     server -- "tr() adapter" --> controls["Button with the text menu.play"]
 ```
 
-You set this up in two places in the editor: the catalog files under **Project Settings > Internationalization > Localization** and the default values under **Internationalization > Text Insertion**.
+You set this up in two places in the editor: the catalog manifests under **Project Settings > Internationalization > Localization** and the default values under **Internationalization > Text Insertion**. Catalogs open as a table: [Localization Editor](Localization-Editor).
 
-![Project Settings, Internationalization > Localization: Catalogs with res://localization/ui.csv and External Catalogs with user://mods/*/translations/*.csv](images/Text-Localization/ps-localization.png)
+![Inspector of a FilesManifest with the folder user://mods/*/translations, listed in Catalog Manifests](images/Text-Localization/insp-catalog-manifest.png)
 
 ## Godot's TranslationServer
 
@@ -113,9 +113,8 @@ void convert_translations() {
 
 ## Further
 
-- Guides: [Localization Catalogs](Localization-Catalogs), [Text Localization](Text-Localization), [Text Insertion](Text-Insertion), [Language Settings](Language-Settings).
-- Class reference: [LocalizationServer](Class-LocalizationServer), [TextLocalizationServer](Class-TextLocalizationServer), [LocalizationCatalog](Class-LocalizationCatalog), [TextLocalizationCatalog](Class-TextLocalizationCatalog), [ResourceLocalizationCatalog](Class-ResourceLocalizationCatalog), [LocalizationCatalogList](Class-LocalizationCatalogList), [TextInsertionServer](Class-TextInsertionServer), [TextInsertionValues](Class-TextInsertionValues), [TextInsertionTemplate](Class-TextInsertionTemplate).
+- Guides: [Localization Catalogs](Localization-Catalogs), [Localization Editor](Localization-Editor), [Text Localization](Text-Localization), [Text Insertion](Text-Insertion), [Language Settings](Language-Settings).
+- Class reference: [LocalizationServer](Class-LocalizationServer), [TextLocalizationServer](Class-TextLocalizationServer), [LocalizationCatalog](Class-LocalizationCatalog), [TextLocalizationCatalog](Class-TextLocalizationCatalog), [ResourceLocalizationCatalog](Class-ResourceLocalizationCatalog), [TextInsertionServer](Class-TextInsertionServer), [TextInsertionValues](Class-TextInsertionValues), [TextInsertionTemplate](Class-TextInsertionTemplate).
 - Platforms: all pieces work on Windows, Linux, macOS, Android, iOS and the Web; catalogs are read through `FileAccess` from the PCK or `user://`.
-- Planned: localized files (#344), a `LocalizedText` node (#345), editing catalogs in the editor (#346).
 
 Issues: #339 (decision), #341, #342, #343

@@ -43,9 +43,11 @@ Both editors stay in sync, and every table edit is one undo step:
 | **Previous**, **Next** | Pages of 500 rows, so files with 100 000 rows stay fast. |
 | **Save** | Saves the file. |
 
-Text that does not parse makes the table read-only until it parses again. Select the file once instead of double-clicking, and the Inspector shows its `header` and `data`. An imported file is read-only there; edit it in the text editor or the dock.
+Text that does not parse makes the table read-only until it parses again.
 
-![Inspector of units.csv: read-only, Header with name, class, hp, ranged and Data as an Array of rows of strings](images/CSV/insp-csv.png)
+Select the file once instead of double-clicking, and the Inspector shows a compact view of it: the summary `CSV: 4 rows, 4 columns`, the schema result `Parsed. Schema units_schema.tres: 3 issues.` with the three issues below (double-click one to open its line), and the first 100 rows as a read-only table with row numbers and the header as column titles. A bigger file ends with a line such as `19900 more rows`. **Open as Text** opens the script editor, **Open in Table** the CSV Table dock, **Validate** checks the schema again. The stored `header` and `data` are hidden in this view; **Raw Properties** shows their editors. More in [Data File Inspector](Data-File-Inspector).
+
+![Inspector of units.csv: summary CSV: 4 rows, 4 columns, three schema issues, the buttons Open as Text, Open in Table and Validate, and a table with the rows knight, archer, mage and ghost](images/CSV/insp-csv.png)
 
 ## The data
 

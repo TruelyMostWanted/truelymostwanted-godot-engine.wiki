@@ -20,9 +20,9 @@ Double-click `enemies.yaml` in the FileSystem dock: it opens in the script edito
 
 ![enemies.yaml in the script editor: a comment, an enemies list with Slime and Bat, and boss set to null](images/YAML/text-yaml.png)
 
-Select the file once instead, and the Inspector shows the parsed `data`. Values are typed by the YAML 1.2 core schema: `hp: 12` is an `int`, `speed: 1.5` a `float`, `flying: true` a `bool`.
+Select the file once instead, and the Inspector shows the summary `YAML: Dictionary, 2 keys`, the parse status and a tree with the columns Key, Type and Value. Values are typed by the YAML 1.2 core schema, as the Type column shows: `hp: 12` is an `int`, `speed: 1.5` a `float`, `flying: true` a `bool`. More in [Data File Inspector](Data-File-Inspector).
 
-![Inspector of enemies.yaml: Data with an enemies Array of two Dictionaries and boss set to null](images/YAML/insp-yaml.png)
+![Inspector of enemies.yaml: summary YAML: Dictionary, 2 keys, and a tree with enemies opened to Slime with hp int 12, speed float 1.5 and drops Array, and boss null](images/YAML/insp-yaml.png)
 
 Parse errors are checked while you type. YAML does not allow tabs in indentation, so the editor always indents `.yaml`/`.yml` files with spaces (size from **Text Editor > Behavior > Indent > Size**), whatever **Indent Type** says; **Convert Indent on Save** keeps them as spaces too.
 
