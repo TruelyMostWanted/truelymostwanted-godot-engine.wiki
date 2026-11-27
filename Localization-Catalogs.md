@@ -31,7 +31,7 @@ The same file in the **CSV Table** dock ([CSV](CSV)) is easier to fill for trans
 
 ![CSV Table dock with ui.csv: columns keys, ?plural, _notes, en and de; row 5 holds "{count} enemies" and "{count} Gegner"](images/Localization-Catalogs/csv-table-dock-ui.png)
 
-Godot imports every `.csv` as a translation by default. Select `ui.csv` in the FileSystem dock and set **Import As** to **Keep File (exported as is)** in the Import dock, so the catalog reads the file itself, also in the exported game.
+Godot imports every `.csv` as a translation by default. Select `ui.csv` in the FileSystem dock and set **Import As** to **Keep File (exported as is)** in the Import dock, so the catalog reads the file itself, also in the exported game. The FileSystem context menu entry **Use as Text Localization Catalog** does this for you and adds the file to a catalog manifest ([Localization Editor](Localization-Editor#use-a-data-file-as-a-catalog)).
 
 ![Import dock for ui.csv with Import As set to Keep File (exported as is)](images/Localization-Catalogs/import-ui-csv.png)
 
@@ -233,6 +233,7 @@ Windows, Linux, macOS, Android, iOS and Web. Only `FileAccess` and `DirAccess` a
 
 ### Reference
 
+- Test project: [`localization-catalogs`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/localization-catalogs), with the example data of this page and runnable Example scenes in GDScript and C#.
 - Class reference: [LocalizationCatalog](Class-LocalizationCatalog), [TextLocalizationCatalog](Class-TextLocalizationCatalog), [ResourceLocalizationCatalog](Class-ResourceLocalizationCatalog), [FilesManifest](Class-FilesManifest).
 - Formats: [CSV](CSV), [JSON](JSON), [YAML](YAML), [TOML](TOML), [INI](INI), [XML](XML).
 - Next: [Text Localization](Text-Localization) reads the catalogs; [Text Insertion](Text-Insertion) fills `{player_name}`.

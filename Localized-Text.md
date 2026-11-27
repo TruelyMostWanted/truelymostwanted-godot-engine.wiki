@@ -393,7 +393,7 @@ Refreshes are collected and run once at the end of the frame. A property is only
 
 ### Limits
 
-- Bindings are applied at run time only, never in the editor.
+- Bindings stored as node metadata are applied at run time only: in the editor the translated text would be saved into the scene. A `bind()` call of your own works everywhere, also from `@tool` code in the editor; unbind before the scene is saved, or the bound text is saved with it.
 - `bind()`, refreshes and `text_changed` run on the main thread; `get_text()` can be called on any thread (without caching and without `text_changed`).
 - Keys that no `TextLocalizationCatalog` has are looked up in the `TranslationDomain` of the channel, so existing `Translation` resources keep working. A key without any translation is shown as it is, with its placeholders filled.
 
@@ -403,6 +403,7 @@ Windows, Linux, macOS, Android, iOS and Web. Pure engine code: no threads, no fi
 
 ### Reference
 
+- Test project: [`localized-text`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/localized-text), with the example data of this page and runnable Example scenes in GDScript and C#.
 - Class reference: [LocalizedText](Class-LocalizedText), [TextInsertionServer](Class-TextInsertionServer), [TextLocalizationServer](Class-TextLocalizationServer), [TranslationServer](Class-TranslationServer).
 - Guides: [Locale Channels](Locale-Channels), [Text Localization](Text-Localization), [Text Insertion](Text-Insertion), [Localization Catalogs](Localization-Catalogs), [Localization Editor](Localization-Editor).
 

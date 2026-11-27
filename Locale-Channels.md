@@ -304,6 +304,7 @@ Windows, Linux, macOS, Android, iOS and Web. Channels are plain engine state: no
 
 ### Reference
 
+- Test project: [`locale-channels`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/locale-channels), with the example data of this page and runnable Example scenes in GDScript and C#.
 - Class reference: [TranslationServer](Class-TranslationServer), [LanguageSettingsServer](Class-LanguageSettingsServer), [LanguageSettings](Class-LanguageSettings), [LocalizationCatalog](Class-LocalizationCatalog), [ResourceLocalizationServer](Class-ResourceLocalizationServer), [LocalizedText](Class-LocalizedText).
 - Guides: [Language Settings](Language-Settings), [Localized Text](Localized-Text), [Text Localization](Text-Localization), [Localization](Localization).
 

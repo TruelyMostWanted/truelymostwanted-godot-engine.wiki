@@ -109,12 +109,13 @@ void convert_translations() {
 
 **`translation_remaps`** (localized files) keep working through `TranslationServer` until the resource server arrives with #344. `ResourceLocalizationCatalog.add_translation_remaps()` already converts the project setting into a catalog.
 
-**Code** that calls `TranslationServer` directly: see the table in [Text Localization](Text-Localization#migrate-from-translationserver).
+**Code** that calls `TranslationServer` directly: see the list in [Text Localization](Text-Localization#migrate-from-translationserver).
 
 ## Further
 
 - Guides: [Locale Channels](Locale-Channels), [Localized Text](Localized-Text), [Localization Catalogs](Localization-Catalogs), [Localization Editor](Localization-Editor), [Text Localization](Text-Localization), [Text Insertion](Text-Insertion), [Language Settings](Language-Settings).
 - Class reference: [LocalizationServer](Class-LocalizationServer), [TextLocalizationServer](Class-TextLocalizationServer), [LocalizationCatalog](Class-LocalizationCatalog), [TextLocalizationCatalog](Class-TextLocalizationCatalog), [ResourceLocalizationCatalog](Class-ResourceLocalizationCatalog), [TextInsertionServer](Class-TextInsertionServer), [TextInsertionValues](Class-TextInsertionValues), [TextInsertionTemplate](Class-TextInsertionTemplate).
 - Platforms: all pieces work on Windows, Linux, macOS, Android, iOS and the Web; catalogs are read through `FileAccess` from the PCK or `user://`.
+- Test project: [`localization`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/localization), with the example data of this page and runnable Example scenes in GDScript and C#.
 
 Issues: #339 (decision), #341, #342, #343

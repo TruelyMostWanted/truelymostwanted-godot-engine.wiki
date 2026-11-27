@@ -369,15 +369,10 @@ A whole `FilesManifest` goes in at once with `add_catalog_manifest(manifest, pri
 
 `TranslationServer` stays functional (editor, `tr()`, remaps), but game code moves to the localization servers:
 
-| Before | After |
-|---|---|
-| `TranslationServer.translate(k)`, `translate(k, ctx)` | `TextLocalizationServer.translate(k, ctx)` |
-| `TranslationServer.translate_plural(k, p, n, ctx)`, `tr_n()` | `TextLocalizationServer.translate(k, ctx, n)` |
-| `TranslationServer.set_locale(l)`, `get_locale()`, `get_fallback_locale()` | unchanged: the locale lives in `TranslationServer` |
-| `TranslationServer.add_translation(t)` | `TextLocalizationCatalog.add_translation(t)`, then `TextLocalizationServer.add_catalog(catalog)` |
-| `TranslationServer.remove_translation(t)` | `TextLocalizationServer.remove_catalog(catalog)` |
-| `TranslationServer.get_loaded_locales()` | `TextLocalizationServer.get_available_locales()` |
-| `tr("KEY")`, `atr()`, `Label.text = "KEY"` | unchanged (adapter) |
+- Texts: `TranslationServer.translate(k, ctx)` becomes `TextLocalizationServer.translate(k, ctx)`; for plurals, `translate_plural()` and `tr_n()` become the same call with the count as third argument, `translate(k, ctx, n)`.
+- The locale stays in `TranslationServer`: `set_locale()`, `get_locale()` and `get_fallback_locale()` are unchanged.
+- Loading: instead of `TranslationServer.add_translation(t)`, wrap it with `TextLocalizationCatalog.add_translation(t)` and add the catalog with `TextLocalizationServer.add_catalog(catalog)`; `remove_catalog()` takes it out again. `get_loaded_locales()` becomes `TextLocalizationServer.get_available_locales()`.
+- `tr("KEY")`, `atr()` and controls that show a key (`Label.text = "KEY"`) keep working through the adapter.
 
 Moving the files themselves: [Localization](Localization#migrate-from-csv-and-translation-files).
 
@@ -385,12 +380,7 @@ Moving the files themselves: [Localization](Localization#migrate-from-csv-and-tr
 
 ### Signals
 
-| Signal | When |
-|---|---|
-| `TranslationServer.locale_changed(channel, locale, previous_locale)` | The locale changed, from any source; the texts are already resolved and controls re-translate after it. |
-| `locale_loaded(locale)` | The texts of a locale became available (an `.lcat` column was read). |
-| `catalogs_changed()` | A catalog was added, removed or changed. |
-| `key_missing(key, locale)` | `translate()` found no text; debug builds, once per key and locale. |
+To refresh your own UI, connect to `TranslationServer.locale_changed`: it fires after any locale change, when the texts are already resolved. The server itself tells you when a locale's texts were read (`locale_loaded`), when catalogs were added, removed or changed (`catalogs_changed`) and, in debug builds, once per key and locale that `translate()` found no text for (`key_missing`). Details: [TextLocalizationServer](Class-TextLocalizationServer).
 
 ### Missing texts and reverse lookup
 
@@ -435,6 +425,7 @@ Windows, Linux, macOS, Android, iOS and Web. The server has no threads of its ow
 
 ### Reference
 
+- Test project: [`text-localization`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/text-localization), with the example data of this page and runnable Example scenes in GDScript and C#.
 - Class reference: [TextLocalizationServer](Class-TextLocalizationServer), [LocalizationServer](Class-LocalizationServer), [TextLocalizationCatalog](Class-TextLocalizationCatalog), [FilesManifest](Class-FilesManifest).
 - Project settings under `internationalization/localization/`: `catalog_manifests`.
 - [Localization Catalogs](Localization-Catalogs), [Text Insertion](Text-Insertion), [Language Settings](Language-Settings), [Locale Channels](Locale-Channels) (one locale per interface, audio and subtitles), [Localized Text](Localized-Text) (labels that follow locale and values).

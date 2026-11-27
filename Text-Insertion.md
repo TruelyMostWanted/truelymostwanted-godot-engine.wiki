@@ -58,13 +58,7 @@ values = Dictionary[StringName, Variant]({
 3. A value set with `set_value()`.
 4. The `TextInsertionValues` resources, higher priority first.
 
-| Text | Result |
-|---|---|
-| `{player_name}` | the value |
-| `{player_name:upper}` | the value through a modifier |
-| `{item:t:upper}` | modifiers chained from left to right |
-| `{{` and `}}` | a literal `{` and `}` |
-| `{nobody}` without a value | stays as written, warning once per name (debug builds) |
+`{player_name}` inserts the value, `{player_name:upper}` passes it through a modifier, and `{item:t:upper}` chains modifiers from left to right. Write `{{` and `}}` for a literal brace. A placeholder without a value, such as `{nobody}`, stays as written; debug builds warn once per name.
 
 Built-in modifiers: `t` (translate the value as a key, with the [Text Localization](Text-Localization) catalogs if they have it), `upper`, `lower`, `capitalize`, `number` (thousands separators of the current locale) and `f` (insert placeholders inside the value, at most 4 levels). Values are never expanded without `f`.
 
@@ -349,6 +343,8 @@ All platforms, including the Web export: string code only, no threads or files o
 - No preview of a sample text in the Inspector yet (#346).
 
 Class reference: [TextInsertionServer](Class-TextInsertionServer), [TextInsertionValues](Class-TextInsertionValues), [TextInsertionTemplate](Class-TextInsertionTemplate).
+
+Test project: [`text-insertion`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/text-insertion), with the example data of this page and runnable Example scenes in GDScript and C#.
 
 Issues: #339 (decision), #342
 

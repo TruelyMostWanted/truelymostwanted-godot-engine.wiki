@@ -23,7 +23,7 @@ A localization catalog is a table, and you edit it like one. Open a `TextLocaliz
 
 ## Open a catalog
 
-Take this UI table, `ui_missing.csv`: one row per key, one column per locale, the French column not finished yet.
+Take this UI table, `ui_missing.csv`: one row per key, one column per locale, the French column not finished yet. The test project has it in its `localization-editor/resources/` folder, so you can follow along click by click.
 
 ```text
 keys,?plural,_notes,en,de,fr
@@ -34,32 +34,26 @@ enemy.count,enemy.count.plural,plural,{count} enemy,{count} Gegner,{count} ennem
 ,,,{count} enemies,{count} Gegner,{count} ennemis
 ```
 
-1. Double-click the catalog file in the FileSystem dock (`.lcat`, `.tres`, or a data file you marked as a catalog, see [below](#use-a-data-file-as-a-catalog)).
-2. The **CSV Table** dock opens the table in *catalog mode*, and the Inspector shows the catalog. The red cells are the missing `fr` texts; `enemy.count` has a second row for its plural form.
+1. Right-click `ui_missing.csv` in the FileSystem dock and choose **Use as Text Localization Catalog** (see [below](#use-a-data-file-as-a-catalog) for what this does). An `.lcat` or `.tres` catalog needs no such step.
+2. Double-click the file. The **CSV Table** dock opens the table in *catalog mode*, and the Inspector shows the catalog. The red cells are the missing `fr` texts; `enemy.count` has a second row for its plural form.
+
+The table has a column for the key, the context and the plural key (in a resource catalog: the expected resource type), one column per locale and one per translator note column such as `_notes`. A key with plural forms has child rows: the row of the key holds the first form, the child rows `form 1`, `form 2`, ... the others. Which forms a locale needs follows its plural rule.
 
 ![CSV Table dock in catalog mode: columns key, context, plural key, en, de, fr and a notes column; the row enemy.count has a child row for the second plural form, two fr cells are red](images/Localization-Editor/csv-table-catalog.png)
-
-The columns:
-
-| Column | Content |
-|---|---|
-| key | the key |
-| context | the context (empty for most keys) |
-| plural key / type | the plural key of a text catalog, the expected resource type of a resource catalog |
-| one per locale | the text (or the resource path) |
-| one per note column | translator notes such as `_notes` or `_max_length` |
-
-A key with plural forms has child rows: the row of the key holds the first form, the child rows `form 2`, `form 3`, ... the others. Which forms a locale needs follows its plural rule.
 
 ## Edit in the table
 
 - **Edit a cell:** double-click it, type, press Enter. One edit is one undo step.
-- **Add a key:** *Add Key* adds an empty row at the end; type the key (and a context if you need one).
-- **Remove keys:** select rows, press Delete or use *Remove Keys*.
-- **Add a locale or a note column:** *Add Locale* asks for a locale code (`fr`, `pt_BR`); *Add Note Column* asks for a name, which is stored as `_<name>` (for example `_max_length`).
+- **Add a key:** **Add Key** adds an empty row at the end; type the key (and a context if you need one).
+- **Remove keys:** select cells of the keys, press Delete or click **Remove Keys**.
+- **Add a locale:** **Add Locale...** opens a dialog where you pick a language and, if you need them, a script and a country (`fr`, `pt_BR`); the locale becomes a column. **Remove Locale Column** (or the context menu of a locale header) removes the locale of the selected column.
+- **Add a note column:** type a name into the **Note column** field, for example `max_length`, and click **Add Note Column**; it is stored as `_max_length`.
+- **Resource paths:** in a resource catalog, drag a file from the FileSystem dock onto a locale cell to fill in its path.
 - **Paste:** copy cells from a spreadsheet and paste them into the table; tab-separated cells fill a block starting at the selected cell. The paste is one undo step.
-- **Undo / redo:** `Ctrl+Z` / `Ctrl+Y`. Every change is one or more `set_entry()` calls recorded in the editor's undo history.
-- **Save:** `Ctrl+S` writes the catalog in the format of its file (`csv`, `json`, `yaml`, `toml`, `ini`, `xml`, `lcat`, `tres`).
+- **Undo / redo:** `Ctrl+Z` / `Ctrl+Y`. Every change is one or more `set_entry()` calls in the undo history of the catalog: the global history for a catalog saved as its own file, the scene's history for a new catalog that is not saved yet.
+- **Save:** **Save** or `Ctrl+S` writes the catalog in the format of its file (`csv`, `json`, `yaml`, `toml`, `ini`, `xml`, `lcat`, `tres`). A CSV you marked as a catalog is saved in place, as CSV.
+
+The table stays open while you click other files in the FileSystem dock, so you can look something up and come back; it is replaced only when you open another table, and closed when its file is deleted or moved. The status line at the bottom shows the result of your last action; the next change clears it.
 
 Renaming a key, and undoing the removal of a key, put the key at the end of the catalog: `set_entry()` does not store the row order. If the order matters, sort in the source file.
 
@@ -85,7 +79,7 @@ The numbers come from the file's locale table, so no locale is loaded for them.
 
 ![Inspector of ui_missing.csv: 2 issues, fr: 2 missing, Save POT button, Key Count 4, Summary per locale](images/Localization-Editor/insp-catalog.png)
 
-Click the catalog file once in the FileSystem dock to see this. The list above the properties shows:
+Click the catalog file once in the FileSystem dock to see this. The list above the properties follows your edits in the table a moment after you stop typing, and shows:
 
 - the **missing keys per locale** (the first 100, with the number of the rest),
 - **Open in Table** (opens the CSV Table dock),
@@ -97,7 +91,7 @@ A CSV, JSON, YAML, TOML, INI or XML file in your project is not a catalog until 
 
 1. Right-click the file in the FileSystem dock and choose **Use as Text Localization Catalog** (texts) or **Use as Resource Localization Catalog** (resource paths per locale).
 2. A `.csv` is reimported as **Keep File (exported as is)**, so Godot no longer turns it into a `Translation`. Other formats are not imported anyway.
-3. The file is added to a `FilesManifest` listed in **Project Settings > Internationalization > Localization > Catalog Manifests**. There is one manifest per kind (text, resource); it is created on first use.
+3. The file is added to a `FilesManifest` listed in **Project Settings > Internationalization > Localization > Catalog Manifests**. There is one manifest per kind (text, resource); it is created on first use. A file can be in only one of them: a file already used as a text catalog can't also be used as a resource catalog.
 
    ![Project Settings, Internationalization > Localization: Catalog Manifests, an empty array of FilesManifest, and Export > Convert Text to Binary on](images/Localization-Editor/ps-localization-catalogs.png)
 
@@ -110,7 +104,7 @@ No importer is involved: your file stays the source you edit, and the export con
 Open **Project > Tools > Convert Project Translations to Catalogs...** to move what the **Localization** tab of the Project Settings holds into catalogs:
 
 - *Translations* (`internationalization/locale/translations`): the CSV that an imported `.translation` came from is used directly (switched to **Keep File**, contexts, plural forms and notes kept). Other translations (`.po`, `.mo`, `.translation`) are merged into `res://localization/translations.csv` with `add_translation()`.
-- *Translation Remaps* (`translation_remaps`): merged into `res://localization/resource_remaps.csv` with `add_translation_remaps()`.
+- *Translation Remaps* (`translation_remaps`): merged into `res://localization/resource_remaps.csv` with `add_translation_remaps()`. Running the conversion again adds to this file instead of replacing it.
 - Both CSV files are added to the catalog manifests; the converted entries are removed from the two project settings, and the project settings are saved.
 
 You see one confirmation dialog with the list of files first. The conversion writes files and changes the project settings, and it has **no undo**: commit your project before you run it.
@@ -327,6 +321,7 @@ The runtime parts (`get_entry()`, `set_entry()`, `validate()`, `to_po()`, CSV de
 
 ### Reference
 
+- Test project: [`localization-editor`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/localization-editor), with the example data of this page and runnable Example scenes in GDScript and C#.
 - Class reference: [LocalizationCatalog](Class-LocalizationCatalog), [TextLocalizationCatalog](Class-TextLocalizationCatalog), [ResourceLocalizationCatalog](Class-ResourceLocalizationCatalog), [DataValidation](Class-DataValidation), [DataValidationOptions](Class-DataValidationOptions).
 - Guides: [Localization Catalogs](Localization-Catalogs), [CSV](CSV) (the table dock), [Text Localization](Text-Localization).
 
