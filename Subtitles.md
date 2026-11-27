@@ -199,15 +199,13 @@ With a `RichTextLabel`, use `segment_started` and `SubtitleServer.get_display_te
 
 The signals come on the main thread, in this order within a frame: `segment_ended`, `segment_started`, `text_changed`, then `track_finished`.
 
-| Signal | When |
-|---|---|
-| `track_started` | `play()` started a track, before its first segments |
-| `segment_started` / `segment_ended` | a segment becomes visible / disappears |
-| `text_changed` | the visible text of a track changed (empty when nothing is visible) |
-| `track_paused` / `track_resumed` | `pause()` / `resume()` |
-| `track_seeked` | `seek()`, or the time source jumped backwards |
-| `track_finished` | the time passed the end of the subtitle |
-| `track_canceled` | `stop()`, `stop_all()`, or the object of the time source was freed |
+- `track_started`: `play()` started a track, before its first segments.
+- `segment_started` / `segment_ended`: a segment becomes visible / disappears.
+- `text_changed`: the visible text of a track changed (empty when nothing is visible).
+- `track_paused` / `track_resumed`: `pause()` / `resume()`.
+- `track_seeked`: `seek()`, or the time source jumped backwards.
+- `track_finished`: the time passed the end of the subtitle.
+- `track_canceled`: `stop()`, `stop_all()`, or the object of the time source was freed.
 
 Without a time source, a track has its own clock that runs in real time and can be paused and moved:
 

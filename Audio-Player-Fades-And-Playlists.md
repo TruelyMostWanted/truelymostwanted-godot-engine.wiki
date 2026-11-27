@@ -116,12 +116,10 @@ music->crossfade_to(next_track, 3.0f);
 
 ## Track info and signals
 
-| Signal | When |
-|---|---|
-| `track_changed(index, stream)` | An `AudioStreamPlaylist` starts a track, also when the same track repeats (loop, shuffle) |
-| `stream_changed(stream)` | `stream` is set to a different stream, also by `crossfade_to()` |
-| `fade_finished` | A fade started by `fade_in()`, `fade_out()` or `crossfade_to()` reached its target |
-| `position_changed(position)` | Every `position_signal_interval` seconds while playing |
+- `track_changed(index, stream)`: An `AudioStreamPlaylist` starts a track, also when the same track repeats (loop, shuffle).
+- `stream_changed(stream)`: `stream` is set to a different stream, also by `crossfade_to()`.
+- `fade_finished`: A fade started by `fade_in()`, `fade_out()` or `crossfade_to()` reached its target.
+- `position_changed(position)`: Every `position_signal_interval` seconds while playing.
 
 `position_signal_interval` is `0.0` by default, which turns `position_changed` off and costs nothing per frame. All signals are emitted on the main thread, at most once per frame.
 

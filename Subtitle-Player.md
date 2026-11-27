@@ -337,12 +337,10 @@ Playing, pausing, seeking and stopping the sync node is all the control you need
 
 ## Sync sources
 
-| `sync_node` | Time read from |
-|---|---|
-| `AudioStreamPlayer`, `AudioStreamPlayer2D`, `AudioStreamPlayer3D` | `get_playback_position()` |
-| `VideoStreamPlayer` | `stream_position` |
-| `AnimationPlayer` | `current_animation_position` |
-| empty | the player's own clock: `play()`, `seek()`, `stop()`, `autoplay` |
+- `AudioStreamPlayer`, `AudioStreamPlayer2D`, `AudioStreamPlayer3D`: `get_playback_position()`.
+- `VideoStreamPlayer`: `stream_position`.
+- `AnimationPlayer`: `current_animation_position`.
+- empty: the player's own clock: `play()`, `seek()`, `stop()`, `autoplay`.
 
 The player follows a sync node only while it is playing. Any other node type is an error. With a sync node, `play()`, `seek()` and `stop()` of the subtitle player are not allowed (an error says so): control the sync node instead.
 
@@ -392,11 +390,9 @@ The player updates in the process step, so it follows `process_mode` and stops w
 
 `segment_started`, `segment_ended` and `segment_changed` are the same on the node and on its playback. Within one update the order is always `segment_ended`, `segment_started`, then `segment_changed`.
 
-| Signal | When |
-|---|---|
-| `segment_ended` | a segment stops being active: its end passed, the time jumped away, or the playback was reset |
-| `segment_started` | a segment becomes active |
-| `segment_changed` | the current segment changed: the active segment that started last, or `null` when none is active |
+- `segment_ended`: a segment stops being active: its end passed, the time jumped away, or the playback was reset.
+- `segment_started`: a segment becomes active.
+- `segment_changed`: the current segment changed: the active segment that started last, or `null` when none is active.
 
 The playback moves in two ways:
 

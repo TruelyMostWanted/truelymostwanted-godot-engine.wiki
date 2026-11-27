@@ -87,14 +87,12 @@ key_mode=Physical
 device_id=Any
 ```
 
-| Field | Values |
-|---|---|
-| `layer` | `Custom` or `BuiltIn` (the `ui_*` actions, only with **Save Mode** **All**) |
-| `device` | `Keyboard`, `Mouse`, `Gamepad` |
-| `input` | the key, button or axis: `W`, `Colon`, `Plus`, `Left`, `WheelUp`, `A`, `LeftStickPress`, `LeftStickLeft`, `RightTrigger` (a gamepad axis has its direction in the name) |
-| `modifiers` | `Ctrl+Shift`, `CmdOrCtrl`, ... (keyboard and mouse only) |
-| `key_mode` | `Physical` (key position), `Label` (key code of the layout) or `Printed` (printed character); keyboard only |
-| `device_id` | `Any` or the number of one gamepad |
+- `layer`: `Custom` or `BuiltIn` (the `ui_*` actions, only with **Save Mode** **All**).
+- `device`: `Keyboard`, `Mouse`, `Gamepad`.
+- `input`: the key, button or axis: `W`, `Colon`, `Plus`, `Left`, `WheelUp`, `A`, `LeftStickPress`, `LeftStickLeft`, `RightTrigger` (a gamepad axis has its direction in the name).
+- `modifiers`: `Ctrl+Shift`, `CmdOrCtrl`, ... (keyboard and mouse only).
+- `key_mode`: `Physical` (key position), `Label` (key code of the layout) or `Printed` (printed character); keyboard only.
+- `device_id`: `Any` or the number of one gamepad.
 
 JSON, YAML, TOML and XML nest the events the same way. CSV has one row per event:
 
@@ -117,18 +115,16 @@ Actions you add in a later update keep their project bindings; stored actions th
 [Device<N>:]<Type>:[<Modifiers>+]<Input>
 ```
 
-| Text | Event |
-|---|---|
-| `Keyboard:W` | the key at the W position (physical, the usual choice) |
-| `KeyboardLabel:W` / `KeyboardPrinted:A` | the key with this code on the layout / that prints this character |
-| `Keyboard:Ctrl+Shift+S` | modifiers in the order `CmdOrCtrl`, `Ctrl`, `Alt`, `Shift`, `Meta` (any order is read) |
-| `Keyboard:CmdOrCtrl+Z` | Command on macOS, Ctrl elsewhere |
-| `Keyboard:Colon`, `Keyboard:Shift+Semicolon`, `Keyboard:Ctrl+Plus` | key names, never characters, so `:` and `+` stay separators |
-| `Keyboard:Shift` | a modifier alone is the key itself |
-| `Mouse:Ctrl+Left`, `Mouse:WheelUp` | a mouse button |
-| `Gamepad:A`, `Gamepad:LeftShoulder`, `Gamepad:LeftStickPress` | a gamepad button, every pad (`A` is the bottom button) |
-| `GamepadAxis:LeftStickLeft`, `GamepadAxis:RightTrigger` | a stick direction or a trigger: `Left/Right/Up/Down` for `LeftStick` and `RightStick`, `LeftTrigger`, `RightTrigger` |
-| `Device3:Gamepad:A`, `Device3:GamepadAxis:LeftStickLeft` | only gamepad 3 |
+- `Keyboard:W`: the key at the W position (physical, the usual choice).
+- `KeyboardLabel:W` / `KeyboardPrinted:A`: the key with this code on the layout / that prints this character.
+- `Keyboard:Ctrl+Shift+S`: modifiers in the order `CmdOrCtrl`, `Ctrl`, `Alt`, `Shift`, `Meta` (any order is read).
+- `Keyboard:CmdOrCtrl+Z`: Command on macOS, Ctrl elsewhere.
+- `Keyboard:Colon`, `Keyboard:Shift+Semicolon`, `Keyboard:Ctrl+Plus`: key names, never characters, so `:` and `+` stay separators.
+- `Keyboard:Shift`: a modifier alone is the key itself.
+- `Mouse:Ctrl+Left`, `Mouse:WheelUp`: a mouse button.
+- `Gamepad:A`, `Gamepad:LeftShoulder`, `Gamepad:LeftStickPress`: a gamepad button, every pad (`A` is the bottom button).
+- `GamepadAxis:LeftStickLeft`, `GamepadAxis:RightTrigger`: a stick direction or a trigger: `Left/Right/Up/Down` for `LeftStick` and `RightStick`, `LeftTrigger`, `RightTrigger`.
+- `Device3:Gamepad:A`, `Device3:GamepadAxis:LeftStickLeft`: only gamepad 3.
 
 Not valid: `Gamepad:Ctrl+A` (no modifiers on a gamepad), `Device:Gamepad:A`, `DeviceX:Gamepad:A`, `Keyboard:`, `Keyboard:Ctrl+`, `GamepadAxis:LeftStickX-`. The older names (`PhysicalKey:`, `Key:`, `MouseButton:`, `JoypadButton:`, `JoypadMotion:LeftX-`, the `@3` suffix) are still read; only the new names are written.
 

@@ -21,14 +21,12 @@ Godot gives you `DisplayServer.get_window_list()` (window IDs only) and `Viewpor
 
 `ViewportServer` follows `SceneTree.node_added` and `SceneTree.node_removed` and keeps the list for you. Nothing has to be added to a group, and `Viewport` and `Window` are unchanged.
 
-| Method | Returns |
-|---|---|
-| `get_viewports()` | every viewport in the tree (`SubViewport`s and `Window`s), the root window first |
-| `get_windows()` | every `Window` in the tree, the root window first |
-| `get_viewport_count()` | the number of viewports in the tree |
-| `has_viewport(viewport)` | whether `viewport` is in the tree |
-| `get_viewport_by_rid(rid)` | the viewport with this `RID`, or `null` |
-| `get_window_by_id(window_id)` | the window with this window ID, or `null` |
+- `get_viewports()`: every viewport in the tree (`SubViewport`s and `Window`s), the root window first.
+- `get_windows()`: every `Window` in the tree, the root window first.
+- `get_viewport_count()`: the number of viewports in the tree.
+- `has_viewport(viewport)`: whether `viewport` is in the tree.
+- `get_viewport_by_rid(rid)`: the viewport with this `RID`, or `null`.
+- `get_window_by_id(window_id)`: the window with this window ID, or `null`.
 
 ## Listing viewports and windows
 
@@ -168,11 +166,9 @@ The registry starts following the tree at the first frame, or earlier at the fir
 
 `RenderQualitySettingsServer`, `ShadowSettingsServer` and `TextureSettingsServer` push their per-viewport values (MSAA, 3D scaling, shadow atlas, texture filters, ...) to the root viewport and to the viewports passed to `add_viewport()`. The property `viewport_target` decides which other viewports get them:
 
-| `viewport_target` | Also gets the values |
-|---|---|
-| `VIEWPORT_TARGET_ROOT_ONLY` | nothing else |
-| `VIEWPORT_TARGET_GROUP` (default) | every viewport in the server's group (`get_viewport_group()`) |
-| `VIEWPORT_TARGET_ALL_VIEWPORTS` | every viewport in `ViewportServer` |
+- `VIEWPORT_TARGET_ROOT_ONLY`: nothing else.
+- `VIEWPORT_TARGET_GROUP` (default): every viewport in the server's group (`get_viewport_group()`).
+- `VIEWPORT_TARGET_ALL_VIEWPORTS`: every viewport in `ViewportServer`.
 
 Viewports that enter the tree later get the values when they are targets. When you change the target, the viewports that are targets now get the current values at once; viewports that stop being targets keep what they have. The target is a choice of the game, not a player setting, and is not saved: set it in an autoload.
 

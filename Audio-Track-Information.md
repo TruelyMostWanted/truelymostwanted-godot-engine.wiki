@@ -318,17 +318,10 @@ void show_track(const String &p_path, AudioStreamPlayer *p_player, TextureRect *
 
 All fields are plain properties on `AudioStream`. Empty strings and `0` mean unknown. The Inspector lists them in the groups Track, Release, Artwork and Notes, as [shown above](#see-the-tags-of-a-file).
 
-| Group | Property | Type | Notes |
-|---|---|---|---|
-| Track | `title`, `artist`, `album`, `album_artist` | `String` | |
-| Track | `track_number`, `track_count` | `int` | |
-| Track | `disc_number`, `disc_count` | `int` | |
-| Release | `year` | `int` | |
-| Release | `genre` | `String` | ID3 codes like `(17)` or `17` become `Rock`. |
-| Release | `composer`, `copyright` | `String` | |
-| Artwork | `cover` | `Texture2D` | Decoded on first read, then cached. A texture set by hand is saved itself. |
-| Artwork | `cover_data` | `PackedByteArray` | Encoded PNG, JPEG or WebP bytes from the file. Not shown in the Inspector. |
-| Notes | `comment` | `String` | Multiline. |
+- **Track:** `title`, `artist`, `album` and `album_artist` (text), `track_number`, `track_count`, `disc_number` and `disc_count` (numbers).
+- **Release:** `year` (number), `genre` and `composer`, `copyright` (text). ID3 genre codes like `(17)` or `17` become `Rock`.
+- **Artwork:** `cover`, a `Texture2D` decoded on first read and then cached; a texture you set by hand is saved itself. `cover_data` holds the encoded PNG, JPEG or WebP bytes from the file and is not shown in the Inspector.
+- **Notes:** `comment`, multiline text.
 
 A stream without tags pays 8 bytes, one pointer. The values live in one struct that is allocated on first use.
 
@@ -336,13 +329,11 @@ A stream without tags pays 8 bytes, one pointer. The values live in one struct t
 
 Read-only values of the audio format. Streams without a codec (generators, playlists, microphone) return `0` and `""`.
 
-| Method | Returns |
-|---|---|
-| `get_sample_rate()` | Hz |
-| `get_channel_count()` | Channels |
-| `get_bitrate()` | Bits per second, the average. For MP3 the tag bytes are not counted. |
-| `get_codec()` | `"PCM"`, `"IMA ADPCM"`, `"QOA"` (WAV), `"MP3"`, `"Vorbis"`, `"Opus"` |
-| `get_length()` | Seconds (existing method) |
+- `get_sample_rate()`: Hz
+- `get_channel_count()`: Channels
+- `get_bitrate()`: Bits per second, the average. For MP3 the tag bytes are not counted.
+- `get_codec()`: `"PCM"`, `"IMA ADPCM"`, `"QOA"` (WAV), `"MP3"`, `"Vorbis"`, `"Opus"`
+- `get_length()`: Seconds (existing method)
 
 **GDScript**
 ```gdscript
@@ -383,11 +374,9 @@ Details for MP3: `TRCK` and `TPOS` can be `n/total`. For `COMM`, the frame witho
 
 **At import**, the importers for MP3, WAV, Ogg Vorbis and Opus read the tags once and save them in the imported resource. The Import dock has a group `info/` (see the [screenshot](#override-a-tag-in-the-import-dock)):
 
-| Option | Meaning |
-|---|---|
-| `info/read_file_tags` | `false` stores no track info at all. |
-| `info/title`, `artist`, `album`, `album_artist`, `genre`, `composer`, `copyright`, `comment` | Override text. Empty keeps the value from the file. |
-| `info/track_number`, `track_count`, `disc_number`, `disc_count`, `year` | Override number. `0` keeps the value from the file. |
+- `info/read_file_tags`: `false` stores no track info at all.
+- `info/title`, `artist`, `album`, `album_artist`, `genre`, `composer`, `copyright`, `comment`: Override text. Empty keeps the value from the file.
+- `info/track_number`, `track_count`, `disc_number`, `disc_count`, `year`: Override number. `0` keeps the value from the file.
 
 Overrides live in the `.import` file, so they survive re-imports. There is no option for the cover.
 

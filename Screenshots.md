@@ -17,12 +17,10 @@ To follow along, open the folder `screenshots/` of the [test project](https://gi
 
 Without this, every project writes the same lines: `get_viewport().get_texture().get_image()`, a folder, a unique file name, `save_png()`. `ScreenshotServer` does this with the settings under **Project Settings > Display > Screenshots**:
 
-| Setting | Default | Meaning |
-|---|---|---|
-| `display/screenshots/folder` | `user://screenshots` | where screenshots are saved (created when needed) |
-| `display/screenshots/file_name` | `Screenshot {year}-{month}-{day} {hour}-{minute}-{second}` | file name without extension; also `{millisecond}`, `{unix}`, `{project}` |
-| `display/screenshots/format` | `png` | `png`, `jpg` or `webp` |
-| `display/screenshots/quality` | `0.9` | quality of `jpg` and `webp` |
+- `display/screenshots/folder` (default `user://screenshots`): where screenshots are saved (created when needed).
+- `display/screenshots/file_name` (default `Screenshot {year}-{month}-{day} {hour}-{minute}-{second}`): file name without extension; also `{millisecond}`, `{unix}`, `{project}`.
+- `display/screenshots/format` (default `png`): `png`, `jpg` or `webp`.
+- `display/screenshots/quality` (default `0.9`): quality of `jpg` and `webp`.
 
 Characters that are not allowed in file names (such as `:`) become `-`. If a file exists, ` (2)`, ` (3)`, … is added.
 

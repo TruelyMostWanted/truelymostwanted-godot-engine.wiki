@@ -209,12 +209,10 @@ The shading is relative to the drawn cells, so a mud cell looks the same whether
 
 ### Reference
 
-| Member | Description |
-|---|---|
-| `draw_debug(canvas_item, cells = Rect2i(), blocked_color = …, cost_color = …)` | Draws blocked cells and cost shading of `cells` (empty = whole region) into a canvas item, in local coordinates of the layer. Does not clear the canvas item. |
-| `updated` (signal) | Emitted after `update_all()` and `update_cells()`: redraw the overlay. |
-| `is_cell_blocked(cell)`, `get_cell_cost(cell)` | The values the overlay draws. |
-| TileMap editor: path graph toggle | Overlay of the selected layer, options picker, Alt+click path preview. |
+- `draw_debug(canvas_item, cells = Rect2i(), blocked_color = …, cost_color = …)`: Draws blocked cells and cost shading of `cells` (empty = whole region) into a canvas item, in local coordinates of the layer. Does not clear the canvas item.
+- `updated` (signal): Emitted after `update_all()` and `update_cells()`: redraw the overlay.
+- `is_cell_blocked(cell)`, `get_cell_cost(cell)`: The values the overlay draws.
+- TileMap editor: path graph toggle: Overlay of the selected layer, options picker, Alt+click path preview.
 
 Class reference: [TileMapPathGraph](Class-TileMapPathGraph). Build the graph first: [Tile Map Pathfinding](Tile-Map-Pathfinding).
 

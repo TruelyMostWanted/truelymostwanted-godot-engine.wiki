@@ -284,11 +284,9 @@ public:
 
 By default the values reach the root viewport and the viewports in the server's group. Set `viewport_target` to choose other viewports (see [Viewport Registry](Viewport-Registry#graphics-settings-for-every-viewport)):
 
-| `viewport_target` | Also gets the values |
-|---|---|
-| `VIEWPORT_TARGET_ROOT_ONLY` | nothing else |
-| `VIEWPORT_TARGET_GROUP` (default) | every viewport in the server's group |
-| `VIEWPORT_TARGET_ALL_VIEWPORTS` | every viewport in `ViewportServer` |
+- `VIEWPORT_TARGET_ROOT_ONLY`: nothing else.
+- `VIEWPORT_TARGET_GROUP` (default): every viewport in the server's group.
+- `VIEWPORT_TARGET_ALL_VIEWPORTS`: every viewport in `ViewportServer`.
 
 **GDScript**
 ```gdscript

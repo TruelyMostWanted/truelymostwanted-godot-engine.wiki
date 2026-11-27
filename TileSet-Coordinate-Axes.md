@@ -29,21 +29,17 @@ To follow along, open the folder `tileset-coordinate-axes/` of the [test project
 
 Without it, the direction of X and Y is fixed by `tile_shape`, `tile_offset_axis` and `tile_layout`. For an isometric TileSet with a horizontal offset axis:
 
-| `tile_layout` | +X | +Y |
-|---|---|---|
-| Stacked | right | half a row down, alternating right and left |
-| Stairs Right | right | down right |
-| Stairs Down | down right | down |
-| Diamond Right | up right | down right |
-| Diamond Down | down right | down left |
+- Stacked: +X points right, +Y points half a row down, alternating right and left.
+- Stairs Right: +X points right, +Y points down right.
+- Stairs Down: +X points down right, +Y points down.
+- Diamond Right: +X points up right, +Y points down right.
+- Diamond Down: +X points down right, +Y points down left.
 
 Three properties in the Inspector group **Coordinate System** turn these directions around:
 
-| Property | Effect |
-|---|---|
-| `swap_x_and_y_axis` | X counts where Y counted, and Y where X counted. Applied first. |
-| `flip_x` | X counts the other way. |
-| `flip_y` | Y counts the other way. |
+- `swap_x_and_y_axis`: X counts where Y counted, and Y where X counted. Applied first.
+- `flip_x`: X counts the other way.
+- `flip_y`: Y counts the other way.
 
 Swapping and flipping both axes is a half turn; swapping and flipping one axis is a quarter turn.
 

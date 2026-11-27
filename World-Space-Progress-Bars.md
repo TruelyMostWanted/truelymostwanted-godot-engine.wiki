@@ -32,12 +32,10 @@ The stock `ProgressBar` already covers bars in four directions, separate horizon
 
 `fill_mode` sets the direction in which the bar fills (`scene/gui/progress_bar.h`):
 
-| Value | Fills | Typical use |
-|---|---|---|
-| `FILL_BEGIN_TO_END` | left to right (right to left in RTL layouts) | health, loading |
-| `FILL_END_TO_BEGIN` | right to left (left to right in RTL layouts) | enemy health on the right side |
-| `FILL_TOP_TO_BOTTOM` | top to bottom | draining tanks |
-| `FILL_BOTTOM_TO_TOP` | bottom to top | stamina, heat, charge |
+- `FILL_BEGIN_TO_END`: fills left to right (right to left in RTL layouts), for example for health, loading.
+- `FILL_END_TO_BEGIN`: fills right to left (left to right in RTL layouts), for example for enemy health on the right side.
+- `FILL_TOP_TO_BOTTOM`: fills top to bottom, for example for draining tanks.
+- `FILL_BOTTOM_TO_TOP`: fills bottom to top, for example for stamina, heat, charge.
 
 **GDScript**
 ```gdscript
@@ -368,17 +366,15 @@ void Army::_process(double p_delta) {
 
 ### Reference
 
-| Method | Purpose |
-|---|---|
-| `bar_create(parent, style)` | New bar on a `CanvasItem`, full (ratio `1.0`) |
-| `bar_free(bar)` | Free the bar |
-| `bar_set_ratio(bar, ratio)` / `bar_get_ratio(bar)` | Fill ratio, clamped to `0..1` |
-| `bars_set_ratios(bars, ratios)` | Many ratios in one call |
-| `bar_set_style(bar, style)` | Another look, for example on team change |
-| `bar_set_visible(bar, visible)` | Show or hide one bar |
-| `bar_set_offset(bar, offset)` | Extra offset added to the style's `offset` |
-| `bar_set_modulate(bar, color)` | Tint without redraw |
-| `get_bar_count()` | Number of bars |
+- `bar_create(parent, style)`: New bar on a `CanvasItem`, full (ratio `1.0`).
+- `bar_free(bar)`: Free the bar.
+- `bar_set_ratio(bar, ratio)` / `bar_get_ratio(bar)`: Fill ratio, clamped to `0..1`.
+- `bars_set_ratios(bars, ratios)`: Many ratios in one call.
+- `bar_set_style(bar, style)`: Another look, for example on team change.
+- `bar_set_visible(bar, visible)`: Show or hide one bar.
+- `bar_set_offset(bar, offset)`: Extra offset added to the style's `offset`.
+- `bar_set_modulate(bar, color)`: Tint without redraw.
+- `get_bar_count()`: Number of bars.
 
 ### Platforms
 

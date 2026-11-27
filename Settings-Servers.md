@@ -587,11 +587,9 @@ voices->set_entry_value(index, "pitch", 0.8);
 
 The settings servers for render quality, shadows and textures push per-viewport values (MSAA, 3D scaling, shadow atlas, texture filters) to the root viewport and, by default, to the viewports in their group. The property `viewport_target` (`SettingsServer.ViewportTargetMode`) changes that. It exists only on `RenderQualitySettingsServer`, `ShadowSettingsServer` and `TextureSettingsServer`.
 
-| `viewport_target` | Also gets the values |
-|---|---|
-| `VIEWPORT_TARGET_ROOT_ONLY` | nothing else |
-| `VIEWPORT_TARGET_GROUP` (default) | every viewport in the server's group |
-| `VIEWPORT_TARGET_ALL_VIEWPORTS` | every viewport in `ViewportServer` |
+- `VIEWPORT_TARGET_ROOT_ONLY`: nothing else.
+- `VIEWPORT_TARGET_GROUP` (default): every viewport in the server's group.
+- `VIEWPORT_TARGET_ALL_VIEWPORTS`: every viewport in `ViewportServer`.
 
 It is a choice of the game, not a player setting, and is not saved. See [Viewport Registry](Viewport-Registry#graphics-settings-for-every-viewport).
 
