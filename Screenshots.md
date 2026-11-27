@@ -2,6 +2,8 @@
 
 Take a screenshot with one call. `ScreenshotServer` captures the main window, any `Window` or `SubViewport`, or a whole screen, and saves the image to a project-wide folder with a file name pattern. No screenshot is overwritten.
 
+To follow along, open the folder `screenshots/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/screenshots): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order. The scene `scenes/screenshot_demo.tscn` belongs to the examples too.
+
 <!-- toc -->
 **Contents**
 
@@ -15,12 +17,10 @@ Take a screenshot with one call. `ScreenshotServer` captures the main window, an
 
 Without this, every project writes the same lines: `get_viewport().get_texture().get_image()`, a folder, a unique file name, `save_png()`. `ScreenshotServer` does this with the settings under **Project Settings > Display > Screenshots**:
 
-| Setting | Default | Meaning |
-|---|---|---|
-| `display/screenshots/folder` | `user://screenshots` | where screenshots are saved (created when needed) |
-| `display/screenshots/file_name` | `Screenshot {year}-{month}-{day} {hour}-{minute}-{second}` | file name without extension; also `{millisecond}`, `{unix}`, `{project}` |
-| `display/screenshots/format` | `png` | `png`, `jpg` or `webp` |
-| `display/screenshots/quality` | `0.9` | quality of `jpg` and `webp` |
+- `display/screenshots/folder` (default `user://screenshots`): where screenshots are saved (created when needed).
+- `display/screenshots/file_name` (default `Screenshot {year}-{month}-{day} {hour}-{minute}-{second}`): file name without extension; also `{millisecond}`, `{unix}`, `{project}`.
+- `display/screenshots/format` (default `png`): `png`, `jpg` or `webp`.
+- `display/screenshots/quality` (default `0.9`): quality of `jpg` and `webp`.
 
 Characters that are not allowed in file names (such as `:`) become `-`. If a file exists, ` (2)`, ` (3)`, … is added.
 
@@ -94,7 +94,7 @@ A whole screen: `ScreenshotServer.take_screen_screenshot()` (the screen with the
 
 ## Further
 
-- Class: [ScreenshotServer](Class-ScreenshotServer). Test project: [`screenshots`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/screenshots), demo scene `packed-scenes/screenshot_demo.tscn` (press F12).
+- Class: [ScreenshotServer](Class-ScreenshotServer). Test project: [`screenshots`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/screenshots), demo scene `scenes/screenshot_demo.tscn` (press F12).
 - Not covered: video recording (use Godot's movie writer), a built-in hotkey (one line in your input handler, above), cropping, and capturing the UI without the 3D world.
 
 - A viewport screenshot is the last rendered frame. Headless runs render nothing, so there is no viewport screenshot in headless mode.

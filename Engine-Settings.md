@@ -2,6 +2,8 @@
 
 The player's frame rate limit, battery saver and physics interpolation, stored in `user://` and applied to `Engine` and `OS` by the `EngineSettingsServer` ([settings server](Settings-Servers)). If your game allows it, also the game speed and the physics rate.
 
+To follow along, open the folder `engine-settings/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/engine-settings): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`capped_60_fps.tres`).
+
 <!-- toc -->
 **Contents**
 

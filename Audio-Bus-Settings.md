@@ -2,6 +2,8 @@
 
 The player's volume, mute and solo per audio bus, stored in `user://` and applied to `AudioServer` before the first sound plays by the `AudioBusSettingsServer` ([settings server](Settings-Servers)). For the output and input device, see [Audio Device Settings](Audio-Device-Settings).
 
+To follow along, open the folder `audio-bus-settings/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/audio-bus-settings): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`bus_layout.tres`, `bus_rows.tres`, `night_mode_preset.tres`, `sfx_bus.tres`, `sfx_row.tres`).
+
 <!-- toc -->
 **Contents**
 
@@ -36,7 +38,7 @@ Under **Audio Bus**, list the buses the player controls in **Player Buses**, for
 
 An `AudioBusListSettings` holds one `AudioBusSettings` per player bus: the player's values on top of the layout. At runtime the server keeps one for you and saves it to `user://`. Saved as a `.tres` in `res://`, it becomes a **preset** that lists only the buses it changes.
 
-Select a preset and the Inspector shows a mixer of the player buses: check a bus to list it, then set its volume and mute. This "night mode" lists only Music, at -18 dB and muted.
+Select a preset and the Inspector shows a mixer of the player buses: check a bus to list it, then set its volume and mute. This "night mode" lists only Music, at -18 dB and muted. A listed bus that is not a player bus (for example after you changed **Player Buses**) appears under "Also listed, but not a player bus" with a **Remove** button. If **Player Buses** matches no bus of the layout, the mixer says so instead of staying empty. The mixer follows changes of the project settings and the bus layout while it is open.
 
 ![Inspector of an AudioBusListSettings preset with a mixer: Master, Music and Sfx, Music checked at -18 dB and muted](images/Audio-Bus-Settings/insp-audio-bus-list-mixer.png)
 

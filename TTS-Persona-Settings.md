@@ -2,6 +2,8 @@
 
 The player's voice, speed and volume of your game's [text-to-speech](Text-to-Speech) personas, and the player's default persona, stored in `user://` and applied to `TTSServer` before the game speaks. `TTSPersonaSettingsServer` is the [settings server](Settings-Servers) for them.
 
+To follow along, open the folder `tts-persona-settings/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/tts-persona-settings): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`guard_persona.tres`, `persona_list.tres`).
+
 <!-- toc -->
 **Contents**
 
@@ -22,9 +24,9 @@ Turn on **Project Settings > Audio > General > Text to Speech** and add your per
 
 ## Project settings
 
-**Project Settings > Settings > General** sets the folder and the default format of all settings files (see [Settings Servers](Settings-Servers)). Under **Tts Personas**, **File Name** and **Override Format** give the personas their own file name or format, for example CSV with one row per persona.
+**Project Settings > Settings > General** sets the folder and the default format of all settings files (see [Settings Servers](Settings-Servers)). Under **TTS Personas**, **File Name** and **Override Format** give the personas their own file name or format, for example CSV with one row per persona.
 
-![Project Settings, Settings > Tts Personas](images/TTS-Persona-Settings/ps-settings-tts-personas.png)
+![Project Settings, Settings > TTS Personas](images/TTS-Persona-Settings/ps-settings-tts-personas.png)
 
 ## The settings resource
 

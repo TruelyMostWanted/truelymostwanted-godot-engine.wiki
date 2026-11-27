@@ -2,6 +2,8 @@
 
 Fade music in and out, crossfade between two tracks and show what a playlist plays, all on the player node in your scene. `AudioStreamPlayer`, `AudioStreamPlayer2D` and `AudioStreamPlayer3D` get fade methods, track information and signals; `AudioStreamPlaylist` gets a typed list, track names and time helpers.
 
+To follow along, open the folder `audio-player-fades-and-playlists/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/audio-player-fades-and-playlists): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`forest.tres`, `music.tres`, `river.tres`, `title.tres`).
+
 <!-- toc -->
 **Contents**
 
@@ -114,12 +116,10 @@ music->crossfade_to(next_track, 3.0f);
 
 ## Track info and signals
 
-| Signal | When |
-|---|---|
-| `track_changed(index, stream)` | An `AudioStreamPlaylist` starts a track, also when the same track repeats (loop, shuffle) |
-| `stream_changed(stream)` | `stream` is set to a different stream, also by `crossfade_to()` |
-| `fade_finished` | A fade started by `fade_in()`, `fade_out()` or `crossfade_to()` reached its target |
-| `position_changed(position)` | Every `position_signal_interval` seconds while playing |
+- `track_changed(index, stream)`: An `AudioStreamPlaylist` starts a track, also when the same track repeats (loop, shuffle).
+- `stream_changed(stream)`: `stream` is set to a different stream, also by `crossfade_to()`.
+- `fade_finished`: A fade started by `fade_in()`, `fade_out()` or `crossfade_to()` reached its target.
+- `position_changed(position)`: Every `position_signal_interval` seconds while playing.
 
 `position_signal_interval` is `0.0` by default, which turns `position_changed` off and costs nothing per frame. All signals are emitted on the main thread, at most once per frame.
 

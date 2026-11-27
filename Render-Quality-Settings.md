@@ -2,6 +2,8 @@
 
 Render scale, anti-aliasing, mesh LOD, variable rate shading and occlusion culling: `RenderQualitySettingsServer` stores the player's choice in `user://` and pushes it to the root viewport before the main scene loads. It is one of the [settings servers](Settings-Servers).
 
+To follow along, open the folder `render-quality-settings/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/render-quality-settings): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`performance_quality.tres`).
+
 <!-- toc -->
 **Contents**
 
@@ -282,11 +284,9 @@ public:
 
 By default the values reach the root viewport and the viewports in the server's group. Set `viewport_target` to choose other viewports (see [Viewport Registry](Viewport-Registry#graphics-settings-for-every-viewport)):
 
-| `viewport_target` | Also gets the values |
-|---|---|
-| `VIEWPORT_TARGET_ROOT_ONLY` | nothing else |
-| `VIEWPORT_TARGET_GROUP` (default) | every viewport in the server's group |
-| `VIEWPORT_TARGET_ALL_VIEWPORTS` | every viewport in `ViewportServer` |
+- `VIEWPORT_TARGET_ROOT_ONLY`: nothing else.
+- `VIEWPORT_TARGET_GROUP` (default): every viewport in the server's group.
+- `VIEWPORT_TARGET_ALL_VIEWPORTS`: every viewport in `ViewportServer`.
 
 **GDScript**
 ```gdscript

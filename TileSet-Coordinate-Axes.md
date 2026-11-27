@@ -2,6 +2,8 @@
 
 Choose in which direction the cell coordinates of a tile map count: swap X and Y, or reverse X or Y. The tiles stay where they are; only the numbering changes. An isometric map can count X towards the bottom right and Y towards the top right, a square map can count Y upwards. It works for every tile shape and layout.
 
+To follow along, open the folder `tileset-coordinate-axes/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/tileset-coordinate-axes): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`axis_tiles_isometric.png`, `axis_tiles_square.png`, `isometric_diagonal_axes.tres`, `legacy_coordinate_axes.tres`, `square_y_up.tres`). The scenes `scenes/isometric_axes_demo.tscn` and `scenes/square_y_up_demo.tscn` belong to the examples too.
+
 <!-- toc -->
 **Contents**
 
@@ -27,21 +29,17 @@ Choose in which direction the cell coordinates of a tile map count: swap X and Y
 
 Without it, the direction of X and Y is fixed by `tile_shape`, `tile_offset_axis` and `tile_layout`. For an isometric TileSet with a horizontal offset axis:
 
-| `tile_layout` | +X | +Y |
-|---|---|---|
-| Stacked | right | half a row down, alternating right and left |
-| Stairs Right | right | down right |
-| Stairs Down | down right | down |
-| Diamond Right | up right | down right |
-| Diamond Down | down right | down left |
+- Stacked: +X points right, +Y points half a row down, alternating right and left.
+- Stairs Right: +X points right, +Y points down right.
+- Stairs Down: +X points down right, +Y points down.
+- Diamond Right: +X points up right, +Y points down right.
+- Diamond Down: +X points down right, +Y points down left.
 
 Three properties in the Inspector group **Coordinate System** turn these directions around:
 
-| Property | Effect |
-|---|---|
-| `swap_x_and_y_axis` | X counts where Y counted, and Y where X counted. Applied first. |
-| `flip_x` | X counts the other way. |
-| `flip_y` | Y counts the other way. |
+- `swap_x_and_y_axis`: X counts where Y counted, and Y where X counted. Applied first.
+- `flip_x`: X counts the other way.
+- `flip_y`: Y counts the other way.
 
 Swapping and flipping both axes is a half turn; swapping and flipping one axis is a quarter turn.
 
@@ -150,7 +148,7 @@ Vector2i cell = layer->local_to_map(layer->get_local_mouse_position());
 
 ## Changing the axes of a painted map
 
-Painted cells keep their coordinates. After a change of `tile_layout`, `swap_x_and_y_axis`, `flip_x` or `flip_y`, the same coordinates mean other places, so the map looks different. In the editor, a dialog offers to convert the cells of all layers in the edited scene that use the TileSet; the conversion can be undone. In code, call `convert_cell_coordinates()` with the old values (the three bools default to `false`):
+Painted cells keep their coordinates. After a change of `tile_layout`, `swap_x_and_y_axis`, `flip_x` or `flip_y`, the same coordinates mean other places, so the map looks different. In the editor, a dialog offers to convert the cells of all layers in the edited scene that use the TileSet. The conversion and the changed TileSet setting are one step in the scene's history: one undo restores both, and the dialog doesn't ask again after undo or redo. In code, call `convert_cell_coordinates()` with the old values (the three bools default to `false`):
 
 **GDScript**
 ```gdscript

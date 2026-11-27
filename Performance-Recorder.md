@@ -2,6 +2,8 @@
 
 Find out how long each frame took on the player's phone or in the browser, in a release export, and fail a CI run when the game gets slower. `PerformanceRecorder` records one row per frame into a ring buffer and a CSV file, sums up the run (mean, percentiles, hitches) and checks it against a performance budget.
 
+To follow along, open the folder `performance-recorder/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/performance-recorder): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`60_fps_budget.tres`, `dotnet_profile.tres`, `frame_timing_profile.tres`).
+
 <!-- toc -->
 **Contents**
 
@@ -82,7 +84,7 @@ frame,time_usec,frame_time,process_time,physics_time,physics_steps,process_memor
 
 ## Choose the columns
 
-Create a `PerformanceRecordingProfile` in the Inspector (**New Resource... > PerformanceRecordingProfile**) and save it as `.tres`, or build it in code. `builtins` are engine values, `monitors` are `Performance` monitors.
+Create a `PerformanceRecordingProfile` in the Inspector (**New Resource... > PerformanceRecordingProfile**) and save it as `.tres`, or build it in code. `builtins` are engine values, `monitors` are `Performance` monitors: the Inspector lists both by name, so you check the ones you want instead of typing monitor numbers. **Output Path** has a file picker for `.csv` files.
 
 The Inspector groups the profile into columns, sampling, output and summary; this profile records the chosen columns every second frame to `user://perf/`.
 
@@ -373,7 +375,7 @@ PerformanceRecorder::get_singleton()->start(profile);
 
 ## Create a performance budget
 
-A budget is a list of rules: a column, a statistic (minimum, maximum, mean, percentile or hitch count) and a limit. In the FileSystem dock, choose **Create New > Resource... > PerformanceBudget**, add elements to **Rules** and pick **New PerformanceBudgetRule** for each.
+A budget is a list of rules: a column, a statistic (minimum, maximum, mean, percentile or hitch count) and a limit. In the FileSystem dock, choose **Create New > Resource... > PerformanceBudget**, add elements to **Rules** and pick **New PerformanceBudgetRule** for each. The **Column** field suggests the builtin and monitor columns; you can also type the name of a custom metric.
 
 ![Inspector of a PerformanceBudgetRule: frame_time, 99th percentile, limit 33333](images/Performance-Recorder/insp-performance-budget-rule.png)
 

@@ -2,6 +2,8 @@
 
 Play `.webm` videos with VP9 or VP8 video and Opus or Vorbis audio, including videos with an alpha channel (transparency). Carried from the upstream Godot pull request [#119299](https://github.com/godotengine/godot/pull/119299). **Experimental** (as upstream).
 
+To follow along, open the folder `webm-video/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/webm-video): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`testsrc.webm`, `testsrc_alpha.webm`, `vp8_alpha.webm`, `vp8_vorbis.webm`).
+
 <!-- toc -->
 **Contents**
 

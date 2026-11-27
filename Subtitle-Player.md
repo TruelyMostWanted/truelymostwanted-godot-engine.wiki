@@ -2,6 +2,8 @@
 
 Show the subtitle of a voice line, a video or an animation without code for the timing. Give a stream or a player a subtitle file, click **Add SubtitlePlayer** on the player, and a `SubtitlePlayer` node follows it: it emits a signal when the text changes, and you connect that to a label. Playing, pausing and stopping are followed automatically.
 
+To follow along, open the folder `subtitle-player/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/subtitle-player): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`line_a.srt`, `line_a.tres`, `line_b.srt`, `line_b.tres`, `night_drive.srt`, `night_drive_alt.srt`, `test/`, `voice.tres`).
+
 <!-- toc -->
 **Contents**
 
@@ -33,6 +35,8 @@ The `SubtitlePlayer` takes the first source that exists:
 2. `subtitle_path` of the current stream (`AudioStream`, `VideoStream`),
 3. a sidecar file with the same base name next to the stream file: `voice.wav` finds `voice.srt` or `voice.vtt`.
 
+A `subtitle_path` changed while the player plays takes effect at the next `play()` or stream change.
+
 Pick whichever fits. The subtitle file is a normal text file (`.srt .vtt .ttml .dfxp .ass .ssa .sbv`, or a saved `Subtitle` resource), here `night_drive.srt` next to `night_drive.wav`:
 
 ```text
@@ -55,7 +59,7 @@ Only the radio keeps me company.
 
 **On the player.** The player's own **Subtitle Path** (next to **Stream**) wins over the stream's. Use it for one-off lines with a shared stream.
 
-![Inspector of the AudioStreamPlayer Voice: the Add SubtitlePlayer button, Stream night_drive.wav and Subtitle Path res://editor_shots/audio2/night_drive.srt](images/Subtitle-Player/insp-audio-player-subtitle.png)
+![Inspector of the AudioStreamPlayer Voice after Add SubtitlePlayer: the Select SubtitlePlayer button, Stream night_drive.wav and Subtitle Path res://subtitle-player/resources/night_drive.srt](images/Subtitle-Player/insp-audio-player-subtitle.png)
 
 **Sidecar.** No setup: put `voice.srt` next to `voice.wav`. With the export mode "Export selected resources", add `*.srt, *.vtt` (and the other subtitle extensions you use) to the filter for non-resource files, otherwise the files are missing in the PCK; sidecar files need this too.
 
@@ -92,7 +96,7 @@ voice->play();
 ## Add a SubtitlePlayer
 
 1. Select the `AudioStreamPlayer` (or `AudioStreamPlayer2D`, `AudioStreamPlayer3D`, `VideoStreamPlayer`) in the Scene dock.
-2. Click **Add SubtitlePlayer** at the top of its Inspector (the button in the screenshot above). It adds a child `SubtitlePlayer` with `sync_node` set to `..`; undo and redo work.
+2. Click **Add SubtitlePlayer** at the top of its Inspector (in the screenshot above it already reads **Select SubtitlePlayer**). It adds a child `SubtitlePlayer` with `sync_node` set to `..`; undo and redo work. Once the player has one, the button reads **Select SubtitlePlayer** and selects it instead of adding a second one.
 
    ![Scene dock: Cutscene with the child Voice, its child SubtitlePlayer, and a SubtitleLabel](images/Subtitle-Player/scene-tree-subtitle-player.png)
 
@@ -333,12 +337,10 @@ Playing, pausing, seeking and stopping the sync node is all the control you need
 
 ## Sync sources
 
-| `sync_node` | Time read from |
-|---|---|
-| `AudioStreamPlayer`, `AudioStreamPlayer2D`, `AudioStreamPlayer3D` | `get_playback_position()` |
-| `VideoStreamPlayer` | `stream_position` |
-| `AnimationPlayer` | `current_animation_position` |
-| empty | the player's own clock: `play()`, `seek()`, `stop()`, `autoplay` |
+- `AudioStreamPlayer`, `AudioStreamPlayer2D`, `AudioStreamPlayer3D`: `get_playback_position()`.
+- `VideoStreamPlayer`: `stream_position`.
+- `AnimationPlayer`: `current_animation_position`.
+- empty: the player's own clock: `play()`, `seek()`, `stop()`, `autoplay`.
 
 The player follows a sync node only while it is playing. Any other node type is an error. With a sync node, `play()`, `seek()` and `stop()` of the subtitle player are not allowed (an error says so): control the sync node instead.
 
@@ -388,11 +390,9 @@ The player updates in the process step, so it follows `process_mode` and stops w
 
 `segment_started`, `segment_ended` and `segment_changed` are the same on the node and on its playback. Within one update the order is always `segment_ended`, `segment_started`, then `segment_changed`.
 
-| Signal | When |
-|---|---|
-| `segment_ended` | a segment stops being active: its end passed, the time jumped away, or the playback was reset |
-| `segment_started` | a segment becomes active |
-| `segment_changed` | the current segment changed: the active segment that started last, or `null` when none is active |
+- `segment_ended`: a segment stops being active: its end passed, the time jumped away, or the playback was reset.
+- `segment_started`: a segment becomes active.
+- `segment_changed`: the current segment changed: the active segment that started last, or `null` when none is active.
 
 The playback moves in two ways:
 

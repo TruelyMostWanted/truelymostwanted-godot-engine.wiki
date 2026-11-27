@@ -2,6 +2,8 @@
 
 Play `.opus` files: music and sounds with better quality than MP3 or Ogg Vorbis at the same bitrate. Import them in the editor, or load them at runtime from `user://`, a download or a byte buffer. Carried from the upstream Godot pull request [#117921](https://github.com/godotengine/godot/pull/117921).
 
+To follow along, open the folder `opus-audio/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/opus-audio): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`sine_440.opus`).
+
 <!-- toc -->
 **Contents**
 
@@ -24,9 +26,9 @@ Drop the `.opus` file into the project. The import dock shows the importer **Opu
 
 ![Import dock of an .opus file: importer Opus with Loop, Loop Offset, BPM, Beat Count and Bar Beats](images/Opus-Audio/import-opus.png)
 
-Select the imported file to see the `AudioStreamOpus` in the Inspector; it is read-only, change the values in the import dock.
+Select the imported file, here `sine_440.opus`, to see the `AudioStreamOpus` in the Inspector: a waveform with a play button, the format line (codec, sample rate, channels, bitrate) and the read-only values; change them in the import dock.
 
-![Inspector of an imported AudioStreamOpus: read-only BPM, Beat Count, Bar Beats, Loop and Loop Offset](images/Opus-Audio/insp-audio-stream-opus.png)
+![Inspector of the imported sine_440.opus: waveform and play button, the line Opus 48000 Hz Mono 31 kbit/s, and read-only BPM, Beat Count, Bar Beats, Loop and Loop Offset](images/Opus-Audio/insp-audio-stream-opus.png)
 
 **GDScript**
 ```gdscript

@@ -2,6 +2,8 @@
 
 Show subtitles and closed captions for voice lines, cutscenes and videos. A `Subtitle` resource is a timed list of texts, loaded from SubRip (`.srt`) files or edited in the Inspector, and `SubtitleServer` plays it on a track and tells you which text is visible, frame by frame.
 
+To follow along, open the folder `subtitles/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/subtitles): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`broadcast.ttml`, `fansub.ass`, `interview.vtt`, `video_editor_export.srt`, `village_story.tres`, `voice.tres`, `youtube.sbv`).
+
 <!-- toc -->
 **Contents**
 
@@ -100,7 +102,7 @@ String ttml = subtitle->to_text(Subtitle::FORMAT_TTML);
 
 ## Editing in the Inspector
 
-A `Subtitle` shows its segments as a table under the class header: start time and the text as the player sees it. Hover a row for end time, duration and kind; double-click it to edit the segment. Rows with problems are highlighted (invalid times, empty text, overlaps, more than 20 characters per second). **Add Segment** adds a two-second segment after the last one, **Sort by Time** sorts the list; both can be undone. Save as `.tres` to keep every property (speaker, kind, placement, translation context), or as `.srt` to share the file with video tools.
+A `Subtitle` shows its segments as a table under the class header: start time and the text as the player sees it. Hover a row for end time, duration and kind; double-click it to edit the segment. Rows with problems are highlighted (invalid times, empty text, overlaps, more than 20 characters per second). **Add Segment** adds a two-second segment after the last one, **Sort by Time** sorts the list; both can be undone. Save as `.tres` to keep every property (speaker, kind, placement, translation context), or as `.srt` to share the file with video tools. Saving to a subtitle file writes the times with `time_offset` applied (the Inspector notes this), and SubRip leaves out segments without text.
 
 ![Inspector of a Subtitle with eight segments of every kind: narration, dialog with speaker, sound in brackets, reaction, music and lyrics between notes, on-screen text](images/Subtitles/insp-subtitle-table.png)
 
@@ -197,15 +199,13 @@ With a `RichTextLabel`, use `segment_started` and `SubtitleServer.get_display_te
 
 The signals come on the main thread, in this order within a frame: `segment_ended`, `segment_started`, `text_changed`, then `track_finished`.
 
-| Signal | When |
-|---|---|
-| `track_started` | `play()` started a track, before its first segments |
-| `segment_started` / `segment_ended` | a segment becomes visible / disappears |
-| `text_changed` | the visible text of a track changed (empty when nothing is visible) |
-| `track_paused` / `track_resumed` | `pause()` / `resume()` |
-| `track_seeked` | `seek()`, or the time source jumped backwards |
-| `track_finished` | the time passed the end of the subtitle |
-| `track_canceled` | `stop()`, `stop_all()`, or the object of the time source was freed |
+- `track_started`: `play()` started a track, before its first segments.
+- `segment_started` / `segment_ended`: a segment becomes visible / disappears.
+- `text_changed`: the visible text of a track changed (empty when nothing is visible).
+- `track_paused` / `track_resumed`: `pause()` / `resume()`.
+- `track_seeked`: `seek()`, or the time source jumped backwards.
+- `track_finished`: the time passed the end of the subtitle.
+- `track_canceled`: `stop()`, `stop_all()`, or the object of the time source was freed.
 
 Without a time source, a track has its own clock that runs in real time and can be paused and moved:
 

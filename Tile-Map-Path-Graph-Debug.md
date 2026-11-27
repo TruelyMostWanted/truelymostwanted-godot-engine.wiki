@@ -2,6 +2,8 @@
 
 See what a [TileMapPathGraph](Class-TileMapPathGraph) sees: blocked cells in red and expensive cells shaded in yellow, in the TileMap editor while you paint and in the running game. Both overlays read the built graph itself, so they show exactly what the pathfinder uses: custom data, `empty_cells_blocked` and your `_is_cell_blocked()` / `_get_cell_cost()` overrides. The editor also previews the path between two cells with the same query the game uses. Setting up the graph itself is covered in [Tile Map Pathfinding](Tile-Map-Pathfinding).
 
+To follow along, open the folder `tile-map-path-graph-debug/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/tile-map-path-graph-debug): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order.
+
 <!-- toc -->
 **Contents**
 
@@ -207,12 +209,10 @@ The shading is relative to the drawn cells, so a mud cell looks the same whether
 
 ### Reference
 
-| Member | Description |
-|---|---|
-| `draw_debug(canvas_item, cells = Rect2i(), blocked_color = …, cost_color = …)` | Draws blocked cells and cost shading of `cells` (empty = whole region) into a canvas item, in local coordinates of the layer. Does not clear the canvas item. |
-| `updated` (signal) | Emitted after `update_all()` and `update_cells()`: redraw the overlay. |
-| `is_cell_blocked(cell)`, `get_cell_cost(cell)` | The values the overlay draws. |
-| TileMap editor: path graph toggle | Overlay of the selected layer, options picker, Alt+click path preview. |
+- `draw_debug(canvas_item, cells = Rect2i(), blocked_color = …, cost_color = …)`: Draws blocked cells and cost shading of `cells` (empty = whole region) into a canvas item, in local coordinates of the layer. Does not clear the canvas item.
+- `updated` (signal): Emitted after `update_all()` and `update_cells()`: redraw the overlay.
+- `is_cell_blocked(cell)`, `get_cell_cost(cell)`: The values the overlay draws.
+- TileMap editor: path graph toggle: Overlay of the selected layer, options picker, Alt+click path preview.
 
 Class reference: [TileMapPathGraph](Class-TileMapPathGraph). Build the graph first: [Tile Map Pathfinding](Tile-Map-Pathfinding).
 

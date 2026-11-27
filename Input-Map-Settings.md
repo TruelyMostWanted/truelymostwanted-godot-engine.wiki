@@ -2,6 +2,8 @@
 
 The player's key, mouse and gamepad bindings, stored in `user://` and applied to the `InputMap` before the first scene runs. `InputMapSettingsServer` is the [settings server](Settings-Servers) for them; sensitivity, inversion and vibration are [Input Settings](Input-Settings).
 
+To follow along, open the folder `input-map-settings/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/input-map-settings): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`default_bindings.tres`, `gamepad_axis_event.tres`, `interact_action.tres`, `jump_action.tres`, `player_actions.tres`, `settings_action.tres`, `settings_event_row.tres`, `settings_row.tres`).
+
 <!-- toc -->
 **Contents**
 
@@ -36,7 +38,11 @@ The `InputMap` keeps its actions in two layers: **BuiltIn** for Godot's `ui_*` a
 
 The server keeps the player's bindings as an `InputActions` with one `InputAction` per action: its name, deadzone and events. A binding is addressed by action, device (keyboard, mouse or gamepad) and slot, the n-th event of that device, so a menu column "Keyboard 2" is slot 1.
 
-![Inspector of an InputAction jump with two events: a key and a joypad button](images/Input-Map-Settings/insp-input-action-jump.png)
+To build such a resource by hand, for example `jump_action.tres` in the test project folder `input-map-settings/resources/`, create a new `InputAction`, pick `jump` in **Action** (it suggests the actions of the project's Input Map) and press **Read from InputMap** below the **InputAction** header of the inspector. It copies the deadzone and the events of that action from **Project Settings > Input Map** into the resource, as one undo step. After **Read from InputMap**, `jump_action.tres` has the deadzone 0.2 and the two events of the project's `jump` action:
+
+![Inspector of jump_action.tres: the Read from InputMap button, Action jump, Deadzone 0.2 and Events with two entries](images/Input-Map-Settings/insp-input-action-jump.png)
+
+Without an action name, or with a name the Input Map doesn't have, the editor shows a warning and changes nothing. **Events** is an ordinary typed array: add, remove and reorder events like in any other array.
 
 A pressed key is stored by its physical position, so W stays on the same key with an AZERTY layout.
 
@@ -83,14 +89,12 @@ key_mode=Physical
 device_id=Any
 ```
 
-| Field | Values |
-|---|---|
-| `layer` | `Custom` or `BuiltIn` (the `ui_*` actions, only with **Save Mode** **All**) |
-| `device` | `Keyboard`, `Mouse`, `Gamepad` |
-| `input` | the key, button or axis: `W`, `Colon`, `Plus`, `Left`, `WheelUp`, `A`, `LeftStickPress`, `LeftStickLeft`, `RightTrigger` (a gamepad axis has its direction in the name) |
-| `modifiers` | `Ctrl+Shift`, `CmdOrCtrl`, ... (keyboard and mouse only) |
-| `key_mode` | `Physical` (key position), `Label` (key code of the layout) or `Printed` (printed character); keyboard only |
-| `device_id` | `Any` or the number of one gamepad |
+- `layer`: `Custom` or `BuiltIn` (the `ui_*` actions, only with **Save Mode** **All**).
+- `device`: `Keyboard`, `Mouse`, `Gamepad`.
+- `input`: the key, button or axis: `W`, `Colon`, `Plus`, `Left`, `WheelUp`, `A`, `LeftStickPress`, `LeftStickLeft`, `RightTrigger` (a gamepad axis has its direction in the name).
+- `modifiers`: `Ctrl+Shift`, `CmdOrCtrl`, ... (keyboard and mouse only).
+- `key_mode`: `Physical` (key position), `Label` (key code of the layout) or `Printed` (printed character); keyboard only.
+- `device_id`: `Any` or the number of one gamepad.
 
 JSON, YAML, TOML and XML nest the events the same way. CSV has one row per event:
 
@@ -113,18 +117,16 @@ Actions you add in a later update keep their project bindings; stored actions th
 [Device<N>:]<Type>:[<Modifiers>+]<Input>
 ```
 
-| Text | Event |
-|---|---|
-| `Keyboard:W` | the key at the W position (physical, the usual choice) |
-| `KeyboardLabel:W` / `KeyboardPrinted:A` | the key with this code on the layout / that prints this character |
-| `Keyboard:Ctrl+Shift+S` | modifiers in the order `CmdOrCtrl`, `Ctrl`, `Alt`, `Shift`, `Meta` (any order is read) |
-| `Keyboard:CmdOrCtrl+Z` | Command on macOS, Ctrl elsewhere |
-| `Keyboard:Colon`, `Keyboard:Shift+Semicolon`, `Keyboard:Ctrl+Plus` | key names, never characters, so `:` and `+` stay separators |
-| `Keyboard:Shift` | a modifier alone is the key itself |
-| `Mouse:Ctrl+Left`, `Mouse:WheelUp` | a mouse button |
-| `Gamepad:A`, `Gamepad:LeftShoulder`, `Gamepad:LeftStickPress` | a gamepad button, every pad (`A` is the bottom button) |
-| `GamepadAxis:LeftStickLeft`, `GamepadAxis:RightTrigger` | a stick direction or a trigger: `Left/Right/Up/Down` for `LeftStick` and `RightStick`, `LeftTrigger`, `RightTrigger` |
-| `Device3:Gamepad:A`, `Device3:GamepadAxis:LeftStickLeft` | only gamepad 3 |
+- `Keyboard:W`: the key at the W position (physical, the usual choice).
+- `KeyboardLabel:W` / `KeyboardPrinted:A`: the key with this code on the layout / that prints this character.
+- `Keyboard:Ctrl+Shift+S`: modifiers in the order `CmdOrCtrl`, `Ctrl`, `Alt`, `Shift`, `Meta` (any order is read).
+- `Keyboard:CmdOrCtrl+Z`: Command on macOS, Ctrl elsewhere.
+- `Keyboard:Colon`, `Keyboard:Shift+Semicolon`, `Keyboard:Ctrl+Plus`: key names, never characters, so `:` and `+` stay separators.
+- `Keyboard:Shift`: a modifier alone is the key itself.
+- `Mouse:Ctrl+Left`, `Mouse:WheelUp`: a mouse button.
+- `Gamepad:A`, `Gamepad:LeftShoulder`, `Gamepad:LeftStickPress`: a gamepad button, every pad (`A` is the bottom button).
+- `GamepadAxis:LeftStickLeft`, `GamepadAxis:RightTrigger`: a stick direction or a trigger: `Left/Right/Up/Down` for `LeftStick` and `RightStick`, `LeftTrigger`, `RightTrigger`.
+- `Device3:Gamepad:A`, `Device3:GamepadAxis:LeftStickLeft`: only gamepad 3.
 
 Not valid: `Gamepad:Ctrl+A` (no modifiers on a gamepad), `Device:Gamepad:A`, `DeviceX:Gamepad:A`, `Keyboard:`, `Keyboard:Ctrl+`, `GamepadAxis:LeftStickX-`. The older names (`PhysicalKey:`, `Key:`, `MouseButton:`, `JoypadButton:`, `JoypadMotion:LeftX-`, the `@3` suffix) are still read; only the new names are written.
 

@@ -2,6 +2,8 @@
 
 Let players and mods bring their own fonts. `load()` reads TrueType, OpenType, WOFF, WOFF2, Type 1 and BMFont files at runtime as a `FontFile`, and `ResourceSaver.save()` writes a loaded font back to its file. Fonts installed on the player's system load by name, from code or from a `sysfont://` path. Shader files load and save from any folder the same way.
 
+To follow along, open the folder `font-files/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/font-files): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`bmfont/`, `fonts/`, `imported/`).
+
 <!-- toc -->
 **Contents**
 
@@ -189,12 +191,10 @@ A system font can stand anywhere a resource path can: in a `Theme`, a setting, a
 sysfont://<family>[,<family>...][?weight=700&italic=true&stretch=100]
 ```
 
-| Part | Meaning |
-|---|---|
-| `<family>` | Family name, percent-encoded: `%20` or `+` for a space (`Segoe%20UI`). Several comma-separated names work like `find_first()`. |
-| `weight` | 100 to 999, default 400 |
-| `italic` | `true`/`false` (or `1`/`0`), default `false` |
-| `stretch` | 50 to 200, default 100 |
+- `<family>`: Family name, percent-encoded: `%20` or `+` for a space (`Segoe%20UI`). Several comma-separated names work like `find_first()`..
+- `weight`: 100 to 999, default 400.
+- `italic`: `true`/`false` (or `1`/`0`), default `false`.
+- `stretch`: 50 to 200, default 100.
 
 An unknown option or a value out of range fails with `ERR_INVALID_PARAMETER`, so a typo never gives the regular style silently. A font that is not installed fails with `ERR_FILE_NOT_FOUND`. `ResourceLoader.exists()` tells without an error message whether the font is installed.
 
