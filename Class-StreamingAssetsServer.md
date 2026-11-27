@@ -82,6 +82,8 @@ The settings need a restart: the location is resolved once. Debug builds and the
 
 **Note:** `streaming://` is read-only except for the source folder in the editor. It can't be replaced or removed with [`PathPrefixServer.register_prefix()`](Class-PathPrefixServer#register_prefix) or [`PathPrefixServer.unregister_prefix()`](Class-PathPrefixServer#unregister_prefix).
 
+**Note:** With `LOCATION_SOURCE_FOLDER` (the editor and games run from it), [DirAccess](Class-DirAccess) lists the source folder as it is, including the `.import` and `.uid` files that exports leave out. Skip them when you list files.
+
 ## Tutorials
 
 - [Guide: Streaming assets](Streaming-Assets)

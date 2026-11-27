@@ -32,6 +32,8 @@ Converts any [Resource](https://docs.godotengine.org/en/stable/classes/class_res
 
 `ResourceTextSerializer` maps the properties of a [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) that have `PROPERTY_USAGE_STORAGE` to text that players and other tools can read and edit. The same mapping is used by [ResourceSaver](Class-ResourceSaver) and [ResourceLoader](Class-ResourceLoader) for the file extensions `.json`, `.ini`, `.csv` and `.xml` (and `.toml` with the TOML module), so in most cases a call to [`ResourceSaver.save()`](Class-ResourceSaver#save) and [`ResourceLoader.load()`](Class-ResourceLoader#load) is all that is needed. `serialize()` and `deserialize()` do the same with strings, for example to send a resource over the network or to store it in a database. The format is a value of `Format`; `get_available_formats()` lists the formats of the current build.
 
+**Save dialogs:** the editor's save dialogs (New Resource, Save As) offer a class only its native formats: the extensions of its own savers (for example `.json` for [JSON](Class-JSON), `.csv` and `.tsv` for [CSV](Class-CSV), `.srt` for subtitles, `.mmd` for flow graphs), plus `.tres` and `.res`. The text formats of `ResourceTextSerializer` are not listed there for any class; they stay available from code: `ResourceSaver.save(resource, "res://item.json")` writes the property mapping, and [`ResourceLoader.load()`](Class-ResourceLoader#load) reads it back.
+
 **GDScript**
 ```gdscript
 var settings = AudioBusSettings.new() # A Resource with class_name AudioBusSettings.
@@ -102,7 +104,7 @@ String compact = serializer->serialize(settings, ResourceTextSerializer::FORMAT_
 
 **Note:** JSON has only one number type. Integers above 2^53 lose precision, and properties of type [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html) get `float` values back where `int` values were saved. In plain INI and in CSV, properties of type [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html) come back as [String](https://docs.godotengine.org/en/stable/classes/class_string.html). XML and TOML keep `int`, `float`, `bool` and [String](https://docs.godotengine.org/en/stable/classes/class_string.html) apart.
 
-**Note:** `.csv` files in `res://` are imported as translations by the editor. Keep CSV resources in `user://`, or set their importer to "Keep File" in the Import dock.
+**Note:** the editor imports a `.csv` file in `res://` with **CSV Dataset** (loads like a file in `user://`) unless its header has a language column; then it is imported as a translation. Change the importer in the Import dock if the guess is wrong.
 
 **Note:** The methods of this class can be called from any thread.
 

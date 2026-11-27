@@ -9,26 +9,29 @@ Reads and writes INI text as dictionaries, and any [Resource](https://docs.godot
 
 1\. [Description](#description)<br>
 2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Method Descriptions](#method-descriptions)<br>
-&emsp;4.1\. [deserialize](#deserialize)<br>
-&emsp;4.2\. [erase_section](#erase_section)<br>
-&emsp;4.3\. [erase_section_key](#erase_section_key)<br>
-&emsp;4.4\. [from_config_file](#from_config_file)<br>
-&emsp;4.5\. [get_section_keys](#get_section_keys)<br>
-&emsp;4.6\. [get_sections](#get_sections)<br>
-&emsp;4.7\. [get_value](#get_value)<br>
-&emsp;4.8\. [has_section](#has_section)<br>
-&emsp;4.9\. [has_section_key](#has_section_key)<br>
-&emsp;4.10\. [load_encrypted](#load_encrypted)<br>
-&emsp;4.11\. [load_encrypted_pass](#load_encrypted_pass)<br>
-&emsp;4.12\. [parse_string](#parse_string)<br>
-&emsp;4.13\. [save_encrypted](#save_encrypted)<br>
-&emsp;4.14\. [save_encrypted_pass](#save_encrypted_pass)<br>
-&emsp;4.15\. [serialize](#serialize)<br>
-&emsp;4.16\. [set_value](#set_value)<br>
-&emsp;4.17\. [stringify](#stringify)<br>
-&emsp;4.18\. [to_config_file](#to_config_file)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [data](#data)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [deserialize](#deserialize)<br>
+&emsp;6.2\. [erase_section](#erase_section)<br>
+&emsp;6.3\. [erase_section_key](#erase_section_key)<br>
+&emsp;6.4\. [from_config_file](#from_config_file)<br>
+&emsp;6.5\. [get_section_keys](#get_section_keys)<br>
+&emsp;6.6\. [get_sections](#get_sections)<br>
+&emsp;6.7\. [get_value](#get_value)<br>
+&emsp;6.8\. [has_section](#has_section)<br>
+&emsp;6.9\. [has_section_key](#has_section_key)<br>
+&emsp;6.10\. [load_encrypted](#load_encrypted)<br>
+&emsp;6.11\. [load_encrypted_pass](#load_encrypted_pass)<br>
+&emsp;6.12\. [parse_string](#parse_string)<br>
+&emsp;6.13\. [save_encrypted](#save_encrypted)<br>
+&emsp;6.14\. [save_encrypted_pass](#save_encrypted_pass)<br>
+&emsp;6.15\. [serialize](#serialize)<br>
+&emsp;6.16\. [set_value](#set_value)<br>
+&emsp;6.17\. [stringify](#stringify)<br>
+&emsp;6.18\. [to_config_file](#to_config_file)
 <!-- /toc -->
 
 ## Description
@@ -93,7 +96,7 @@ UtilityFunctions::print(INI::stringify(data));
 
 **Changes:** changing the data ([`TextDataFormat.data`](Class-TextDataFormat#data) in the inspector, [`TextDataFormat.data`](Class-TextDataFormat#data), `set_value()`, `erase_section()` ...) drops the kept parsed text, so comments and formatting of the file are lost on the next save. [`TextDataFormat.options`](Class-TextDataFormat#options) set to `null` uses the project settings.
 
-**ConfigFile and INI:** the file extension `.cfg` is not claimed by `INI`; it stays with [ConfigFile](https://docs.godotengine.org/en/stable/classes/class_configfile.html). `set_value()` with a `null` value erases the key, and an emptied section is erased with it, like [ConfigFile](https://docs.godotengine.org/en/stable/classes/class_configfile.html). Use `to_config_file()` and `from_config_file()` to convert between the two classes.
+**ConfigFile and INI:** files with the extension `.ini` or `.cfg` load as `INI`. Godot's own `export_presets.cfg` and `override.cfg` are not listed as `INI` resources in the editor, but `load()` still reads them; [ConfigFile](https://docs.godotengine.org/en/stable/classes/class_configfile.html) reads any `.cfg` file. `set_value()` with a `null` value erases the key, and an emptied section is erased with it, like [ConfigFile](https://docs.godotengine.org/en/stable/classes/class_configfile.html). Use `to_config_file()` and `from_config_file()` to convert between the two classes.
 
 **GDScript**
 ```gdscript
@@ -127,6 +130,12 @@ if (loaded.Load("user://settings.ini") == Error.Ok)
 
 - [Guide: INI](INI)
 
+## Properties
+
+| Type | Name | Default |
+|---|---|---|
+| `Variant` | [data](#data) | `{}` |
+
 ## Methods
 
 | Return | Signature |
@@ -149,6 +158,13 @@ if (loaded.Load("user://settings.ini") == Error.Ok)
 | `void` | [set_value](#set_value)(section: `String`, key: `String`, value: `Variant`) |
 | `String` | [stringify](#stringify)(data: `Dictionary`, options: `SerializerOptions` = `null`) static |
 | `ConfigFile` | [to_config_file](#to_config_file)() const |
+
+## Property Descriptions
+
+### data
+`Variant` **data** = `{}`
+- `void set_data(value: Variant)`
+- `Variant get_data()`
 
 ## Method Descriptions
 
