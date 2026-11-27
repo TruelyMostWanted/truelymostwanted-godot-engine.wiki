@@ -73,14 +73,7 @@ playback->stop();
 
 ## Signals
 
-| Signal | When |
-|---|---|
-| `started`, `stopped` | `start()` was called / `stop()` was called or a guard stopped the playback. |
-| `finished(end_node_id)` | The graph ended at a [FlowEndNode](Class-FlowEndNode), or at a flow output without connection (a dead end ends the graph, no error). |
-| `node_entered(node_id, node)`, `node_exited(node_id, node)` | Around every node, also inside subgraphs. |
-| `node_waiting(node_id, node)` | A node waits. Show your dialogue line or menu here. |
-| `event_emitted(name, arguments)` | A [FlowEmitEventNode](Class-FlowEmitEventNode) (or `emit_event()`) tells the game something. |
-| `variable_changed(name, value)` | A blackboard variable changed. |
+Your game listens to the playback (or the player, which forwards the same signals). The one you need most is `node_waiting(node_id, node)`: a node waits, so show your dialogue line or menu now. `event_emitted(name, arguments)` comes from a [FlowEmitEventNode](Class-FlowEmitEventNode) or `emit_event()` and tells the game something, and `variable_changed(name, value)` reports a blackboard change. `finished(end_node_id)` comes when the graph ends at a [FlowEndNode](Class-FlowEndNode) or at a flow output without a connection (a dead end ends the graph, no error). `started` and `stopped`, and `node_entered` and `node_exited` around every node (also inside subgraphs), complete the set.
 
 Handlers may call `stop()`, `advance()`, `travel()` or `start()` again; the interrupted run notices this and ends quietly.
 
@@ -383,14 +376,12 @@ graph->connect_nodes(shop_id, "left", farewell_id, "in");
 
 On top of the editor-facing virtuals from [Flow Graphs](Flow-Graphs), a node type overrides runtime virtuals. All take the playback and are `const`: a node resource is shared data, so per-run values go to `playback.set_node_memory()` / `get_node_memory()` (stored per graph level and saved in the [FlowGraphState](Class-FlowGraphState)).
 
-| Virtual | Default | Purpose |
-|---|---|---|
-| `_enter(playback) -> EnterResult` | `ENTER_RESULT_CONTINUE` | Do the node's work. Return `CONTINUE`, `WAIT` or `END`. |
-| `_choose_exit(playback) -> StringName` | first flow output | The flow output to leave through (after `CONTINUE` or `advance()`). |
-| `_exit(playback)` | nothing | Clean up when the node is left. |
-| `_get_available_exits(playback) -> Array[FlowExit]` | one per flow output | Labelled and enabled exits for `get_available_exits()` / `choose()`. |
-| `_evaluate_output(playback, port) -> Variant` | default value of the port | The value of a data output, computed on each read. |
-| `_process_waiting(playback, delta) -> bool` | not used | Return `true` when the wait is over. Defining it makes the player process. |
+- `_enter(playback)` does the node's work and returns `ENTER_RESULT_CONTINUE` (the default), `ENTER_RESULT_WAIT` or `ENTER_RESULT_END`.
+- `_choose_exit(playback)` returns the flow output to leave through, after `CONTINUE` or `advance()`; by default the first flow output.
+- `_exit(playback)` cleans up when the node is left.
+- `_get_available_exits(playback)` returns the labelled and enabled exits for `get_available_exits()` and `choose()`; by default one per flow output.
+- `_evaluate_output(playback, port)` computes the value of a data output on each read; by default the port's default value.
+- `_process_waiting(playback, delta)` returns `true` when a wait is over. Defining it makes the player process.
 
 The enum is `FlowGraphPlayback.EnterResult` (`ENTER_RESULT_CONTINUE`, `ENTER_RESULT_WAIT`, `ENTER_RESULT_END`). A script override replaces the built-in behavior of the node type. `get_node_memory()` and `set_node_memory()` work only inside these virtuals. Unconnected data inputs give `null`, so a node like `AddNode` below needs both inputs connected.
 
@@ -559,21 +550,13 @@ playback->set_state(ResourceLoader::get_singleton()->load("user://flow_state.tre
 
 ## Player processing modes
 
-| `callback_mode_process` | Effect |
-|---|---|
-| `CALLBACK_MODE_PROCESS_IDLE` (default) | Time-based waits advance in the idle frame. |
-| `CALLBACK_MODE_PROCESS_PHYSICS` | Time-based waits advance in the physics frame. |
-| `CALLBACK_MODE_PROCESS_MANUAL` | Nothing runs by itself; call `get_playback().process(delta)`. Useful for cutscenes with their own clock or for tests. |
+`callback_mode_process` of the player decides when time-based waits advance: in the idle frame (`CALLBACK_MODE_PROCESS_IDLE`, the default) or in the physics frame (`CALLBACK_MODE_PROCESS_PHYSICS`). With `CALLBACK_MODE_PROCESS_MANUAL` nothing runs by itself and you call `get_playback().process(delta)`, which suits cutscenes with their own clock and tests.
 
 The player processes only while the current node waits through `_process_waiting()`; an idle, finished or signal-waiting player does no work per frame. Pausing follows `process_mode`. The player does not process in the editor.
 
 ## Guards and limits
 
-| Property | Default | Stops |
-|---|---|---|
-| `max_steps_per_advance` | 1024 | A flow loop without a waiting node (nodes entered per call). |
-| `max_data_depth` | 256 | Data pulls that nest too deep or loop (protects the stack on Web). |
-| `max_subgraph_depth` | 64 | Subgraphs that contain themselves. |
+Three properties of the playback stop runaway graphs: `max_steps_per_advance` (1024 nodes entered per call) catches a flow loop without a waiting node, `max_data_depth` (256) catches data pulls that nest too deep or loop, which protects the stack on the Web, and `max_subgraph_depth` (64) catches subgraphs that contain themselves.
 
 Exceeding a limit prints an error, stops the playback (`stopped`) and returns `ERR_CYCLIC_LINK` from the call that caused it.
 
@@ -581,15 +564,7 @@ Exceeding a limit prints an error, stops the playback (`stopped`) and returns `E
 
 ### Reference
 
-| Call | Does |
-|---|---|
-| `start(graph, from_id)`, `stop()`, `process(delta)` | Run control. |
-| `advance()`, `advance_to_exit(port)`, `get_available_exits()`, `choose(index)` | Leave a waiting node. |
-| `travel(id, mode)`, `get_travel_path(id)` | Jump to a node. |
-| `is_playing()`, `is_waiting()`, `get_current_node_id()`, `get_current_node()`, `get_current_graph()`, `get_graph_stack_depth()`, `get_history()` | Where the playback is. |
-| `get_variable()`, `set_variable()`, `has_variable()`, `blackboard` | Variables. |
-| `get_input_value()`, `get_node_input_value()`, `get_node_memory()`, `set_node_memory()`, `emit_event()` | For node implementations. |
-| `get_state()`, `set_state()` | Savegames. |
+[FlowGraphPlayback](Class-FlowGraphPlayback) and [FlowGraphPlayer](Class-FlowGraphPlayer) list all methods, properties and signals; [FlowGraphState](Class-FlowGraphState), [FlowBlackboard](Class-FlowBlackboard) and [FlowExit](Class-FlowExit) have their own pages.
 
 ### Platforms
 

@@ -97,28 +97,9 @@ The position argument of `add_node()` is stored in `FlowNode.editor_position` an
 
 ## Ports and connections
 
-The built-in nodes use these ports:
+Each node type has its own ports. A Start node has one flow output `out`, an End node one flow input `in`; most other nodes have `in` and `out`. A Branch node also reads a data input `condition` (bool) and leaves through `true` or `false`, a variable getter offers a data output `value`, and an Expression node has one data input per name in `input_names` and a data output `result`. The class reference of each node type lists its ports.
 
-| Node | Inputs | Outputs |
-|---|---|---|
-| `FlowStartNode` | | flow `out` |
-| `FlowEndNode` | flow `in` | |
-| `FlowBranchNode` | flow `in`, data `condition` (bool) | flow `true`, flow `false` |
-| `FlowExpressionNode` | one data input per name in `input_names` | data `result` |
-| `FlowGetVariableNode` | | data `value` |
-| `FlowSetVariableNode` | flow `in`, data `value` | flow `out` |
-| `FlowEmitEventNode` | flow `in` | flow `out` |
-| `FlowSubgraphNode` | flow `in` | flow `out` |
-| `FlowWaitNode` | flow `in` | flow `out` |
-
-`connect_nodes(from_id, from_port, to_id, to_port)` returns an `Error`:
-
-| Result | When |
-|---|---|
-| `OK` | The connection was made. |
-| `ERR_DOES_NOT_EXIST` | A node id or a port name is unknown. |
-| `ERR_INVALID_PARAMETER` | Both ends are the same node, a flow port meets a data port, or the data types don't fit (equal types, `Variant`-typed "any" ports, and `int` into `float` fit). |
-| `ERR_ALREADY_IN_USE` | The flow output or the data input already has a connection (this includes connecting the same ports twice). |
+`connect_nodes(from_id, from_port, to_id, to_port)` returns `OK`, or an `Error` that says why not: `ERR_DOES_NOT_EXIST` for an unknown node or port, `ERR_INVALID_PARAMETER` when both ends are the same node, a flow port meets a data port or the data types don't fit (equal types, "any" ports and `int` into `float` fit), and `ERR_ALREADY_IN_USE` when the flow output or the data input already has a connection.
 
 `can_connect_nodes()` answers the same question without an error message. `get_connections()`, `get_output_connections(id)` and `get_input_connections(id)` return `FlowConnection` snapshots; `find_flow_path(from_id, to_id)` returns the ids along the shortest flow path.
 
@@ -405,15 +386,7 @@ A shallow `duplicate()` shares the node objects with the original, so a change t
 
 ### Reference
 
-| Call | Does |
-|---|---|
-| `add_node(node, position)` / `remove_node(id)` | Adds a node and returns its id (`NODE_ID_NONE` on failure) / removes it with its connections. |
-| `get_node(id)`, `has_node(id)`, `find_node_id(node)`, `node_ids` | Look up nodes and ids. |
-| `connect_nodes()`, `disconnect_nodes()`, `can_connect_nodes()`, `is_nodes_connected()` | Edit and test connections. |
-| `get_connections()`, `get_output_connections(id)`, `get_input_connections(id)`, `find_flow_path()` | Read connections. |
-| `validate()` | `FlowGraphValidation` with all issues. |
-| `get_translatable_strings()` | Translatable texts of all nodes. |
-| `node_added`, `node_removed`, `connections_changed` | Signals of the graph. |
+[FlowGraph](Class-FlowGraph) lists all methods and signals of the graph; the node types, [FlowPort](Class-FlowPort), [FlowConnection](Class-FlowConnection), [FlowVariable](Class-FlowVariable), [FlowFrame](Class-FlowFrame) and [FlowGraphValidation](Class-FlowGraphValidation) have their own pages.
 
 ### Platforms
 
