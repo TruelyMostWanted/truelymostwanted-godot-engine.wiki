@@ -2,6 +2,8 @@
 
 Play music and sounds that the editor never imported: a player's own music folder, sounds of a mod, recordings in `user://`. `load()` reads `.wav`, `.ogg`, `.mp3` and `.opus` files at runtime, and `ResourceSaver.save()` writes WAV files.
 
+To follow along, open the folder `audio-files/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/audio-files): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`imported_tone.mp3`, `imported_tone.ogg`, `imported_tone.wav`, `kept_tone.mp3`, `kept_tone.ogg`, `kept_tone.opus`, `kept_tone.wav`).
+
 <!-- toc -->
 **Contents**
 

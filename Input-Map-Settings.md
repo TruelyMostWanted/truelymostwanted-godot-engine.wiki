@@ -2,6 +2,8 @@
 
 The player's key, mouse and gamepad bindings, stored in `user://` and applied to the `InputMap` before the first scene runs. `InputMapSettingsServer` is the [settings server](Settings-Servers) for them; sensitivity, inversion and vibration are [Input Settings](Input-Settings).
 
+To follow along, open the folder `input-map-settings/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/input-map-settings): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`default_bindings.tres`, `gamepad_axis_event.tres`, `interact_action.tres`, `jump_action.tres`, `player_actions.tres`, `settings_action.tres`, `settings_event_row.tres`, `settings_row.tres`).
+
 <!-- toc -->
 **Contents**
 
@@ -37,6 +39,8 @@ The `InputMap` keeps its actions in two layers: **BuiltIn** for Godot's `ui_*` a
 The server keeps the player's bindings as an `InputActions` with one `InputAction` per action: its name, deadzone and events. A binding is addressed by action, device (keyboard, mouse or gamepad) and slot, the n-th event of that device, so a menu column "Keyboard 2" is slot 1.
 
 ![Inspector of an InputAction jump with two events: a key and a joypad button](images/Input-Map-Settings/insp-input-action-jump.png)
+
+To build such a resource by hand, for example `jump_action.tres` in the test project folder `input-map-settings/resources/`, create a new `InputAction`, type `jump` into **Action** and press **Read from InputMap** below the **InputAction** header of the inspector. It copies the deadzone and the events of that action from **Project Settings > Input Map** into the resource, as one undo step. Without an action name, or with a name the Input Map doesn't have, the editor shows a warning and changes nothing. **Events** is an ordinary typed array: add, remove and reorder events like in any other array.
 
 A pressed key is stored by its physical position, so W stays on the same key with an AZERTY layout.
 

@@ -2,6 +2,8 @@
 
 Fade music in and out, crossfade between two tracks and show what a playlist plays, all on the player node in your scene. `AudioStreamPlayer`, `AudioStreamPlayer2D` and `AudioStreamPlayer3D` get fade methods, track information and signals; `AudioStreamPlaylist` gets a typed list, track names and time helpers.
 
+To follow along, open the folder `audio-player-fades-and-playlists/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/audio-player-fades-and-playlists): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`forest.tres`, `music.tres`, `river.tres`, `title.tres`).
+
 <!-- toc -->
 **Contents**
 

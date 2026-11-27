@@ -2,6 +2,8 @@
 
 The player's volume, mute and solo per audio bus, stored in `user://` and applied to `AudioServer` before the first sound plays by the `AudioBusSettingsServer` ([settings server](Settings-Servers)). For the output and input device, see [Audio Device Settings](Audio-Device-Settings).
 
+To follow along, open the folder `audio-bus-settings/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/audio-bus-settings): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`bus_layout.tres`, `bus_rows.tres`, `night_mode_preset.tres`, `sfx_bus.tres`, `sfx_row.tres`).
+
 <!-- toc -->
 **Contents**
 

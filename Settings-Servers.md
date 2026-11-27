@@ -2,6 +2,8 @@
 
 Player settings (volume, language, key bindings, video mode, your game's own options) are loaded when the game starts, pushed to the engine, changed in an options menu and saved to `user://`. A **settings server** does all of this for one **domain** of settings, so a game writes no load, save or apply code of its own. The engine ships ready-made domains ([Audio Bus Settings](Audio-Bus-Settings), [Audio Device Settings](Audio-Device-Settings), [Language Settings](Language-Settings), the video domains, …); this page shows the common base and how to write a domain for your game.
 
+To follow along, open the folder `settings-servers/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/settings-servers): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order.
+
 <!-- toc -->
 **Contents**
 
@@ -380,11 +382,11 @@ UtilityFunctions::print(SettingsServer::snap_float(-6.0206, 0.1)); // -6.0
 
 ## Choose where and in which format settings are stored
 
-The storage options are in **Project Settings > Settings > General** (advanced settings): the folder (`user://settings`), the default format of all domains (INI), whether only changed values are written, autosave and the confirmation timeout.
+The storage options are in **Project Settings > Settings > General** (advanced settings): the folder (a text field, `user://settings` by default; type a `user://` path, there is no folder picker), the default format of all domains (INI), whether only changed values are written, autosave and the confirmation timeout.
 
 ![Project Settings, section Settings > General](images/Settings-Servers/ps-settings-general.png)
 
-Each domain has its own group `settings/<domain>/` with **File Name** and **Override Format** / **Format**. The file is `<folder>/<file_name>.<extension of the format>`; the file name is the domain name by default, is written without extension and may contain a relative subfolder such as `profiles/audio_device`. To store one domain in another format, turn on its **Override Format** and pick the **Format**, for example `settings/audio_device/format` = JSON for `user://settings/audio_device.json`. The formats are `.json`, `.ini`, `.xml`, `.toml`, `.yaml`, and `.csv` for list domains. Script domains get the same group when they are registered. At runtime, `file_path` overrides both; there its extension picks the format.
+Each domain has its own group `settings/<domain>/` with **File Name** and **Override Format** / **Format**. The file is `<folder>/<file_name>.<extension of the format>`; the file name is the domain name by default, is written without extension and may contain a relative subfolder such as `profiles/audio_device`. To store one domain in another format, turn on its **Override Format** and pick the **Format**, for example `settings/audio_device/format` = JSON for `user://settings/audio_device.json`. The formats are `.json`, `.ini`, `.xml`, `.toml`, `.yaml`, and `.csv` for list domains; the **Format** list offers CSV only for list domains. The built-in domains show their group in the editor. A script domain from **Custom Servers** is registered only when the game runs, so the editor shows no group for it: add its keys (`settings/game/file_name`, `settings/game/override_format`, `settings/game/format`) to `project.godot` by hand. At runtime, `file_path` overrides both; there its extension picks the format.
 
 For example, `settings/audio_bus/override_format` = `true` and `settings/audio_bus/format` = JSON store the audio buses in `user://settings/audio_bus.json`, while `settings/audio_device/file_name` = `profiles/device` moves the device settings to `user://settings/profiles/device.ini`.
 
@@ -504,7 +506,15 @@ Dictionary _migrate(int64_t p_from_version, const Dictionary &p_data) override {
 
 ## Ship different defaults
 
-Save a settings resource as `.tres` (for example `res://game_defaults.tres`) and add the project setting `settings/defaults/<domain>` with its path by hand. Its values replace the class defaults; `reset_to_defaults()` returns to them.
+Save a settings resource as `.tres` or `.res` (for example `res://audio_device_defaults.tres`) and pick it in **Project Settings > Settings > Defaults** (advanced settings): every built-in domain has an entry there with a file picker. The setting is `settings/defaults/<domain>`. Its values replace the class defaults; `reset_to_defaults()` returns to them.
+
+A script domain from **Custom Servers** has no entry in the editor (see above). Add the key to `project.godot` by hand:
+
+```ini
+[settings]
+
+defaults/game="res://game_defaults.tres"
+```
 
 ## Override a value for one run
 

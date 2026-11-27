@@ -4,6 +4,8 @@
 
 Full API: [SpriteSheet](Class-SpriteSheet).
 
+To follow along, open the folder `sprite-sheet/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/sprite-sheet): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`icons.atlas.json`, `icons_sheet.tres`, `sheet.png`, `texturepacker_array.json`, `texturepacker_hash.json`).
+
 <!-- toc -->
 **Contents**
 
@@ -21,7 +23,7 @@ Full API: [SpriteSheet](Class-SpriteSheet).
 
 ## Edit regions in the editor
 
-Select a `SpriteSheet` in the FileSystem dock: the inspector lists the sprites (thumbnail, name, rectangle) with add, delete and filter, and a sprite can be dragged onto any `Texture2D` property. **Edit Regions** (or a double-click) opens the bottom dock **SpriteSheet**: the sheet with all regions, drawn, moved and resized with the mouse (8 handles, arrow keys, pixel or grid snap), **Auto Slice**, **Add from Grid...**, **Sort**, **Create SpriteFrames...**, **Assign to Selected Nodes**, and **Import...** / **Export...** of JSON, CSV, INI and TexturePacker JSON. Every change is undoable.
+Select a `SpriteSheet` in the FileSystem dock: the inspector lists the sprites (thumbnail, name, rectangle) with add, delete and filter, and a sprite can be dragged onto any `Texture2D` property. **Edit Regions** (or a double-click) opens the bottom dock **SpriteSheet**: the sheet with all regions, drawn, moved and resized with the mouse (8 handles, arrow keys, pixel or grid snap), **Auto Slice**, **Add from Grid...**, **Sort**, **Create SpriteFrames...**, **Assign to Selected Nodes**, and **Import...** / **Export...** of JSON, CSV, INI and TexturePacker JSON. Every change is undoable. The dock fits the whole sheet into view when it opens. **Auto Slice** and **Add from Grid...** need a texture: without one they show a warning instead of a dialog.
 
 Typical workflow: import the sheet PNG, create a `SpriteSheet` resource, drag the PNG onto **Texture**, press **Edit Regions**, enter a name prefix and press **Auto Slice**, fix single regions and names, then save.
 

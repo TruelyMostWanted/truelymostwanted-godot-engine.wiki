@@ -2,6 +2,8 @@
 
 Show the subtitle of a voice line, a video or an animation without code for the timing. Give a stream or a player a subtitle file, click **Add SubtitlePlayer** on the player, and a `SubtitlePlayer` node follows it: it emits a signal when the text changes, and you connect that to a label. Playing, pausing and stopping are followed automatically.
 
+To follow along, open the folder `subtitle-player/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/subtitle-player): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`line_a.srt`, `line_a.tres`, `line_b.srt`, `line_b.tres`, `night_drive.srt`, `night_drive_alt.srt`, `test/`, `voice.tres`).
+
 <!-- toc -->
 **Contents**
 

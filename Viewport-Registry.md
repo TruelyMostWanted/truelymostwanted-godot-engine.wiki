@@ -2,6 +2,8 @@
 
 Find every `Viewport` and `Window` of the running game without searching the scene tree. `ViewportServer` keeps a list of all viewports in the tree, finds the node behind a viewport `RID` or a window ID, and reports viewports that come and go.
 
+To follow along, open the folder `viewport-registry/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/viewport-registry): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order.
+
 <!-- toc -->
 **Contents**
 

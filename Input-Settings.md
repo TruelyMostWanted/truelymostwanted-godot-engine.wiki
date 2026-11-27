@@ -2,6 +2,8 @@
 
 How input feels for the player: sensitivity and inversion per device, the gamepad deadzone, vibration, and actions that are toggled instead of held. `InputSettingsServer` is the [settings server](Settings-Servers) for them; which key does what is [Input Map Settings](Input-Map-Settings).
 
+To follow along, open the folder `input-settings/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/input-settings): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`inverted_mouse_settings.tres`).
+
 <!-- toc -->
 **Contents**
 
