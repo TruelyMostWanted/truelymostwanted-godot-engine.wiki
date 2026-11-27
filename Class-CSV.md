@@ -100,7 +100,7 @@ if (csv->parse("name,level\nAnn,3\n") == OK) {
 
 **Changes:** changing the data ([`TextDataFormat.data`](Class-TextDataFormat#data) in the inspector, [`TextDataFormat.data`](Class-TextDataFormat#data), `set_cell()`, `append_row()` ...) drops the kept parsed text, so comments and formatting of the file are lost on the next save. [`TextDataFormat.options`](Class-TextDataFormat#options) set to `null` uses the project settings.
 
-**Import:** in `res://`, a `.csv` file whose header has no known language code is imported with **CSV Dataset** and loads as `CSV`; a file with a language column is imported with **CSV Translation** and loads as [Translation](https://docs.godotengine.org/en/stable/classes/class_translation.html). Change the importer in the Import dock (**CSV Dataset** or **Keep File (exported as is)** for data).
+**Import:** In the editor, a `.csv` file whose header has locale columns is imported as a translation (importer "CSV Translation") and loads as [Translation](https://docs.godotengine.org/en/stable/classes/class_translation.html). Other CSV files use the "CSV Dataset" importer and load as `CSV`; so do files imported with **Keep File**.
 
 **Note:** The static methods can be called from any thread. A `CSV` instance should be used by one thread at a time.
 

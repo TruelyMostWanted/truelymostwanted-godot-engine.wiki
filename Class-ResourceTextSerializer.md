@@ -104,7 +104,7 @@ String compact = serializer->serialize(settings, ResourceTextSerializer::FORMAT_
 
 **Note:** JSON has only one number type. Integers above 2^53 lose precision, and properties of type [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html) get `float` values back where `int` values were saved. In plain INI and in CSV, properties of type [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html) come back as [String](https://docs.godotengine.org/en/stable/classes/class_string.html). XML and TOML keep `int`, `float`, `bool` and [String](https://docs.godotengine.org/en/stable/classes/class_string.html) apart.
 
-**Note:** the editor imports a `.csv` file in `res://` with **CSV Dataset** (loads like a file in `user://`) unless its header has a language column; then it is imported as a translation. Change the importer in the Import dock if the guess is wrong.
+**Note:** In `res://`, the editor imports a `.csv` file with locale columns as a translation ("CSV Translation" importer). Resources saved as CSV have no locale columns and use the "CSV Dataset" importer, which loads the file as is.
 
 **Note:** The methods of this class can be called from any thread.
 
