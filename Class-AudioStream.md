@@ -25,10 +25,11 @@ Base class for audio streams.
 &emsp;5.9\. [disc_count](#disc_count)<br>
 &emsp;5.10\. [disc_number](#disc_number)<br>
 &emsp;5.11\. [genre](#genre)<br>
-&emsp;5.12\. [title](#title)<br>
-&emsp;5.13\. [track_count](#track_count)<br>
-&emsp;5.14\. [track_number](#track_number)<br>
-&emsp;5.15\. [year](#year)<br>
+&emsp;5.12\. [subtitle_path](#subtitle_path)<br>
+&emsp;5.13\. [title](#title)<br>
+&emsp;5.14\. [track_count](#track_count)<br>
+&emsp;5.15\. [track_number](#track_number)<br>
+&emsp;5.16\. [year](#year)<br>
 6\. [Method Descriptions](#method-descriptions)<br>
 &emsp;6.1\. [_get_bar_beats](#_get_bar_beats)<br>
 &emsp;6.2\. [_get_beat_count](#_get_beat_count)<br>
@@ -103,6 +104,7 @@ UtilityFunctions::print(s->get_artist(), " - ", s->get_title(), ", track ", s->g
 | `int` | [disc_count](#disc_count) | `0` |
 | `int` | [disc_number](#disc_number) | `0` |
 | `String` | [genre](#genre) | `""` |
+| `String` | [subtitle_path](#subtitle_path) | `""` |
 | `String` | [title](#title) | `""` |
 | `int` | [track_count](#track_count) | `0` |
 | `int` | [track_number](#track_number) | `0` |
@@ -212,6 +214,15 @@ The number of the disc this track is on. `0` if unknown. Read from ID3 `TPOS` or
 - `String get_genre()`
 
 The genre of this track. Read from ID3 `TCON`, RIFF `IGNR` or the Vorbis comment `GENRE`. ID3 genre codes such as `"(17)"` or `"17"` are converted to their name (here `"Rock"`). Empty if unknown.
+
+### subtitle_path
+`String` **subtitle_path** = `""`
+- `void set_subtitle_path(value: String)`
+- `String get_subtitle_path()`
+
+Path of the subtitle file for this stream: a `.srt`, `.vtt`, `.ttml`, `.dfxp`, `.ass`, `.ssa` or `.sbv` file, or a saved [Subtitle](Class-Subtitle) resource. The Inspector stores it as a `uid://` path if the file has a UID. This is only a path: a [SubtitlePlayer](Class-SubtitlePlayer) loads it when the stream plays.
+
+The path is kept in the track information of the stream, which is allocated on first use, so streams without a subtitle path need no memory. `clear_track_info()` clears it too. Imported audio sets it with the import option `subtitle_path`.
 
 ### title
 `String` **title** = `""`

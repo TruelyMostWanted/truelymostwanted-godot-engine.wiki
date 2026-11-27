@@ -16,9 +16,10 @@ Plays positional sound in 2D space.
 5\. [Signals](#signals)<br>
 &emsp;5.1\. [fade_finished()](#fade_finished)<br>
 &emsp;5.2\. [finished()](#finished)<br>
-&emsp;5.3\. [position_changed(position: `float`)](#position_changedposition-float)<br>
-&emsp;5.4\. [stream_changed(stream: `AudioStream`)](#stream_changedstream-audiostream)<br>
-&emsp;5.5\. [track_changed(index: `int`, stream: `AudioStream`)](#track_changedindex-int-stream-audiostream)<br>
+&emsp;5.3\. [playing_changed(playing: `bool`)](#playing_changedplaying-bool)<br>
+&emsp;5.4\. [position_changed(position: `float`)](#position_changedposition-float)<br>
+&emsp;5.5\. [stream_changed(stream: `AudioStream`)](#stream_changedstream-audiostream)<br>
+&emsp;5.6\. [track_changed(index: `int`, stream: `AudioStream`)](#track_changedindex-int-stream-audiostream)<br>
 6\. [Property Descriptions](#property-descriptions)<br>
 &emsp;6.1\. [area_mask](#area_mask)<br>
 &emsp;6.2\. [attenuation](#attenuation)<br>
@@ -33,8 +34,9 @@ Plays positional sound in 2D space.
 &emsp;6.11\. [position_signal_interval](#position_signal_interval)<br>
 &emsp;6.12\. [stream](#stream)<br>
 &emsp;6.13\. [stream_paused](#stream_paused)<br>
-&emsp;6.14\. [volume_db](#volume_db)<br>
-&emsp;6.15\. [volume_linear](#volume_linear)<br>
+&emsp;6.14\. [subtitle_path](#subtitle_path)<br>
+&emsp;6.15\. [volume_db](#volume_db)<br>
+&emsp;6.16\. [volume_linear](#volume_linear)<br>
 7\. [Method Descriptions](#method-descriptions)<br>
 &emsp;7.1\. [crossfade_to](#crossfade_to)<br>
 &emsp;7.2\. [fade_in](#fade_in)<br>
@@ -115,6 +117,7 @@ music->fade_in(2.0f);
 | `float` | [position_signal_interval](#position_signal_interval) | `0.0` |
 | `AudioStream` | [stream](#stream) |  |
 | `bool` | [stream_paused](#stream_paused) | `false` |
+| `String` | [subtitle_path](#subtitle_path) | `""` |
 | `float` | [volume_db](#volume_db) | `0.0` |
 | `float` | [volume_linear](#volume_linear) |  |
 
@@ -147,6 +150,10 @@ Emitted when a fade started by `fade_in()`, `fade_out()` or `crossfade_to()` has
 ### finished()
 
 Emitted when the audio stops playing.
+
+### playing_changed(playing: `bool`)
+
+Emitted when the player starts playing (`play()`, also when `crossfade_to()` or `fade_in()` start it), stops (`stop()`, `fade_out()` with stop at the end, or setting a new stream), finishes (before `finished`), or is paused or resumed (`stream_paused`, also when the scene tree pauses it). `playing` is the new state. It is not emitted for the internal restart of `seek()` or of a monophonic stream. It is emitted after playback started, so `playing` is already `true` in a handler.
 
 ### position_changed(position: `float`)
 
@@ -270,6 +277,13 @@ The [AudioStream](Class-AudioStream) object to be played.
 - `bool get_stream_paused()`
 
 If `true`, the playback is paused. You can resume it by setting `stream_paused` to `false`.
+
+### subtitle_path
+`String` **subtitle_path** = `""`
+- `void set_subtitle_path(value: String)`
+- `String get_subtitle_path()`
+
+Overrides [`AudioStream.subtitle_path`](Class-AudioStream#subtitle_path) of the `stream` for a [SubtitlePlayer](Class-SubtitlePlayer) that syncs with this player. If empty, the [SubtitlePlayer](Class-SubtitlePlayer) uses the subtitle of the stream. This is only a path: nothing is loaded until a [SubtitlePlayer](Class-SubtitlePlayer) uses it.
 
 ### volume_db
 `float` **volume_db** = `0.0`

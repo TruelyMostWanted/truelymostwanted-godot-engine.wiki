@@ -10,9 +10,10 @@ Let players and mods bring their own fonts. `load()` reads TrueType, OpenType, W
 3\. [Load a bitmap font](#load-a-bitmap-font)<br>
 4\. [Ship a raw font file in an export](#ship-a-raw-font-file-in-an-export)<br>
 5\. [System fonts](#system-fonts)<br>
-&emsp;5.1\. [Find an installed font](#find-an-installed-font)<br>
-&emsp;5.2\. [sysfont:// paths](#sysfont-paths)<br>
-&emsp;5.3\. [Settings menu: use the system font](#settings-menu-use-the-system-font)<br>
+&emsp;5.1\. [Use a system font in the editor](#use-a-system-font-in-the-editor)<br>
+&emsp;5.2\. [Find an installed font](#find-an-installed-font)<br>
+&emsp;5.3\. [sysfont:// paths](#sysfont-paths)<br>
+&emsp;5.4\. [Settings menu: use the system font](#settings-menu-use-the-system-font)<br>
 6\. [Load a shader from user://](#load-a-shader-from-user)<br>
 7\. [Platforms](#platforms)<br>
 8\. [Limitations](#limitations)<br>
@@ -95,6 +96,29 @@ Some platforms answer a missing name with a similar font (Android scores its fon
 
 Full API: [SystemFont](Class-SystemFont).
 
+### Use a system font in the editor
+
+1. Add a `Label` to a scene (or select a `Theme` resource).
+2. In the Inspector, open **Theme Overrides > Fonts** and check **Font**. Open the drop-down of the slot and choose **New SystemFont**.
+3. Click the new `SystemFont` and set **Font Names** (`Segoe UI`, `Noto Sans`: the first installed one wins), **Font Weight** and the rendering options. A name that is not installed falls back to the default theme font, so check names in code with `SystemFont.find()` below.
+4. A saved scene or theme refers to a font by path. The Inspector has no field for typing a `sysfont://` path, but it shows such a font like any other resource. This label was written with the path in its scene file, as in a mod or a generated theme:
+
+```ini
+[gd_scene format=3]
+
+[ext_resource type="SystemFont" path="sysfont://Segoe%20UI,Noto%20Sans?weight=600" id="1"]
+
+[node name="Menu" type="Control"]
+
+[node name="Title" type="Label" parent="."]
+text = "Settings"
+theme_override_fonts/font = ExtResource("1")
+```
+
+![Inspector of the Label Title filtered by font: Theme Overrides, Fonts, the Font slot checked and holding a SystemFont](images/Font-Files/insp-sysfont-label.png)
+
+The rest of this section is the same from code.
+
 ### Find an installed font
 
 `find(name, weight := 400, italic := false, stretch := 100)` looks up one family; `find_first(names, ...)` takes the first installed family of a list, for fonts that differ per platform. Weight, italic and stretch pick the closest face of the family.
@@ -135,6 +159,22 @@ if (font.is_valid()) {
 
 Ref<SystemFont> code_font = SystemFont::find("Consolas");
 UtilityFunctions::print(code_font.is_valid());
+```
+
+Try it on any scene script. The output is from Windows 11; on other systems `Segoe UI` is not installed, so use a name you have.
+
+**GDScript**
+```gdscript
+print("Segoe UI installed: ", SystemFont.find("Segoe UI") != null)
+print("NoSuchFont installed: ", SystemFont.find("NoSuchFont") != null)
+var first := SystemFont.find_first(["NoSuchFont", "Segoe UI"], 600)
+print("find_first picks: ", first.font_names, " weight ", first.font_weight)
+```
+
+```text
+Segoe UI installed: true
+NoSuchFont installed: false
+find_first picks: ["Segoe UI"] weight 600
 ```
 
 `OS.get_system_fonts()` lists the installed families, for example to fill a font picker.

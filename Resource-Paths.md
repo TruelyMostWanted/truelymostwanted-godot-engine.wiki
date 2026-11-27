@@ -5,17 +5,118 @@ Every loaded resource knows the file it came from in `resource_path`, and the re
 <!-- toc -->
 **Contents**
 
-1\. [How it works](#how-it-works)<br>
-2\. [Reload a resource that is already in use](#reload-a-resource-that-is-already-in-use)<br>
-3\. [Load a private copy](#load-a-private-copy)<br>
-4\. [Save to a new path and keep using it](#save-to-a-new-path-and-keep-using-it)<br>
-5\. [Write a loader and a saver](#write-a-loader-and-a-saver)<br>
-6\. [Reference](#reference)<br>
-7\. [Further](#further)<br>
-&emsp;7.1\. [Platforms](#platforms)<br>
-&emsp;7.2\. [Limitations](#limitations)<br>
-&emsp;7.3\. [Related](#related)
+1\. [Where you see the path](#where-you-see-the-path)<br>
+2\. [Try it](#try-it)<br>
+3\. [How it works](#how-it-works)<br>
+4\. [Reload a resource that is already in use](#reload-a-resource-that-is-already-in-use)<br>
+5\. [Load a private copy](#load-a-private-copy)<br>
+6\. [Save to a new path and keep using it](#save-to-a-new-path-and-keep-using-it)<br>
+7\. [Write a loader and a saver](#write-a-loader-and-a-saver)<br>
+8\. [Reference](#reference)<br>
+9\. [Further](#further)<br>
+&emsp;9.1\. [Platforms](#platforms)<br>
+&emsp;9.2\. [Limitations](#limitations)<br>
+&emsp;9.3\. [Related](#related)
 <!-- /toc -->
+
+## Where you see the path
+
+Every resource knows its file. Click a resource file in the FileSystem dock and open **Resource** at the bottom of the Inspector: **Path** is its `resource_path`. A resource that was never saved, or only lives inside a scene, has an empty path.
+
+![Inspector filtered by path: music.tres, Resource group, Path res://editor_shots/audio2/music.tres](images/Resource-Paths/insp-resource-path.png)
+
+## Try it
+
+Create a scene with a single `Node`, attach the script below and run the scene (`F6`). It saves a resource, loads it in the three cache modes and prints what the path and the instance do.
+
+1. **Scene > New Scene**, **Other Node > Node**, save it as `resource_paths_demo.tscn`.
+2. Attach a new script `resource_paths_demo.gd` to the node and paste:
+
+**GDScript**
+```gdscript
+extends Node
+
+func _ready() -> void:
+	# A resource file to play with.
+	var stats := Resource.new()
+	stats.resource_name = "stats"
+	ResourceSaver.save(stats, "user://stats.tres")
+
+	var a: Resource = load("user://stats.tres")
+	var b: Resource = load("user://stats.tres")
+	print("load twice:   same instance = ", a == b, ", path = ", a.resource_path)
+
+	var copy: Resource = ResourceLoader.load("user://stats.tres", "", ResourceLoader.CACHE_MODE_IGNORE)
+	print("IGNORE:       same instance = ", copy == a, ", path = ", copy.resource_path)
+	print("              load() still returns the first: ", load("user://stats.tres") == a)
+
+	var again: Resource = ResourceLoader.load("user://stats.tres", "", ResourceLoader.CACHE_MODE_REPLACE)
+	print("REPLACE:      same instance = ", again == a)
+
+	var profile := Resource.new()
+	ResourceSaver.save(profile, "user://profile.tres")
+	print("save:         path = '", profile.resource_path, "'")
+	ResourceSaver.save(profile, "user://profile.tres", ResourceSaver.FLAG_CHANGE_PATH)
+	print("CHANGE_PATH:  path = '", profile.resource_path, "'")
+	profile.take_over_path("user://profile.tres")
+	print("take over:    path = '", profile.resource_path, "', load() returns it: ", load("user://profile.tres") == profile)
+
+	var other := Resource.new()
+	other.take_over_path("user://profile.tres")
+	print("another takes it: first path = '", profile.resource_path, "', other path = '", other.resource_path, "'")
+```
+
+**C#**
+```csharp
+using Godot;
+
+public partial class ResourcePathsDemo : Node
+{
+    public override void _Ready()
+    {
+        var stats = new Resource { ResourceName = "stats" };
+        ResourceSaver.Save(stats, "user://stats.tres");
+
+        Resource a = GD.Load("user://stats.tres");
+        Resource b = GD.Load("user://stats.tres");
+        GD.Print("load twice:   same instance = ", a == b, ", path = ", a.ResourcePath);
+
+        Resource copy = ResourceLoader.Load("user://stats.tres", "", ResourceLoader.CacheMode.Ignore);
+        GD.Print("IGNORE:       same instance = ", copy == a, ", path = ", copy.ResourcePath);
+        GD.Print("              load() still returns the first: ", GD.Load("user://stats.tres") == a);
+
+        Resource again = ResourceLoader.Load("user://stats.tres", "", ResourceLoader.CacheMode.Replace);
+        GD.Print("REPLACE:      same instance = ", again == a);
+
+        var profile = new Resource();
+        ResourceSaver.Save(profile, "user://profile.tres");
+        GD.Print("save:         path = '", profile.ResourcePath, "'");
+        ResourceSaver.Save(profile, "user://profile.tres", ResourceSaver.SaverFlags.ChangePath);
+        GD.Print("CHANGE_PATH:  path = '", profile.ResourcePath, "'");
+        profile.TakeOverPath("user://profile.tres");
+        GD.Print("take over:    path = '", profile.ResourcePath, "', load() returns it: ", GD.Load("user://profile.tres") == profile);
+
+        var other = new Resource();
+        other.TakeOverPath("user://profile.tres");
+        GD.Print("another takes it: first path = '", profile.ResourcePath, "', other path = '", other.ResourcePath, "'");
+    }
+}
+```
+
+Expected output (GDScript; C# prints `True` and `False` with a capital letter):
+
+```text
+load twice:   same instance = true, path = user://stats.tres
+IGNORE:       same instance = false, path = user://stats.tres
+              load() still returns the first: true
+REPLACE:      same instance = true
+save:         path = ''
+CHANGE_PATH:  path = ''
+take over:    path = 'user://profile.tres', load() returns it: true
+another takes it: first path = '', other path = 'user://profile.tres'
+```
+
+Read the output against the [table below](#how-it-works): a plain `save()` leaves the path empty, `FLAG_CHANGE_PATH` only uses it while writing, and `take_over_path()` is what binds the resource to the file, taking it away from the previous holder.
 
 ## How it works
 

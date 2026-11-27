@@ -5,22 +5,79 @@ Fade music in and out, crossfade between two tracks and show what a playlist pla
 <!-- toc -->
 **Contents**
 
-1\. [What it adds](#what-it-adds)<br>
-2\. [Fades](#fades)<br>
-3\. [Track info and signals](#track-info-and-signals)<br>
-4\. [Playlist list and time helpers](#playlist-list-and-time-helpers)<br>
-5\. [Player or mixer](#player-or-mixer)<br>
-6\. [Build a music menu with a crossfade](#build-a-music-menu-with-a-crossfade)<br>
-7\. [Show the playing track and a progress bar](#show-the-playing-track-and-a-progress-bar)<br>
-8\. [Further](#further)<br>
-9\. [Measurements](#measurements)
+1\. [Build a playlist in the Inspector](#build-a-playlist-in-the-inspector)<br>
+2\. [Assign it to a player](#assign-it-to-a-player)<br>
+3\. [Fades](#fades)<br>
+4\. [Track info and signals](#track-info-and-signals)<br>
+5\. [Playlist list and time helpers](#playlist-list-and-time-helpers)<br>
+6\. [Player or mixer](#player-or-mixer)<br>
+7\. [Build a music menu with a crossfade](#build-a-music-menu-with-a-crossfade)<br>
+8\. [Show the playing track and a progress bar](#show-the-playing-track-and-a-progress-bar)<br>
+9\. [Further](#further)<br>
+10\. [Measurements](#measurements)
 <!-- /toc -->
 
-## What it adds
+## Build a playlist in the Inspector
 
-- **Fades** on all three players: `fade_in()`, `fade_out()`, `crossfade_to()`, with the curves of `AudioMixerServer.FadeCurve`.
+1. In the **FileSystem** dock, right-click a folder, choose **Create New > Resource...**, pick `AudioStreamPlaylist` and save it as `music.tres`.
+2. Click `music.tres`. The Inspector shows **Shuffle**, **Loop**, **Fade Time** and the **Streams** list. Press **Add Stream**, then pick a stream for the new row (drag an `.ogg` or `.wav` from the FileSystem dock onto the row, or use its drop-down).
+3. Repeat for every track. Each row shows the track title or, without one, the file name. The arrows move a row up or down, the trash can removes it. Every change is one undo step.
+
+   ![Inspector of an AudioStreamPlaylist with Shuffle off, Loop on, Fade Time 0.3 s and three rows title.wav, forest.wav and river.wav, each with move up, move down and remove buttons, and an Add Stream button](images/Audio-Player-Fades-And-Playlists/insp-playlist.png)
+
+4. Set **Loop** to repeat the list and **Shuffle** to play it in random order. **Fade Time** is the crossfade between two tracks.
+
+The playlist is a normal resource file:
+
+```ini
+[gd_resource type="AudioStreamPlaylist" load_steps=4 format=3]
+
+[ext_resource type="AudioStream" path="res://music/title.wav" id="1"]
+[ext_resource type="AudioStream" path="res://music/forest.wav" id="2"]
+[ext_resource type="AudioStream" path="res://music/river.wav" id="3"]
+
+[resource]
+streams = [ExtResource("1"), ExtResource("2"), ExtResource("3")]
+```
+
+Playlists saved with the old `stream_count` and `stream_N` properties still load into `streams`; new files store `streams`.
+
+## Assign it to a player
+
+1. Add an `AudioStreamPlayer` node named `Music` to your scene.
+2. Drag `music.tres` onto **Stream** in the Inspector (or use **Stream > Quick Load**).
+
+   ![Inspector of the AudioStreamPlayer Music: Stream is music.tres, Volume dB 0, Playing, Autoplay, Bus Master, Position Signal Interval 0 s](images/Audio-Player-Fades-And-Playlists/insp-music-player.png)
+
+3. Check **Autoplay** to start the list with the scene, or call `play()` / `fade_in()` from code. **Position Signal Interval** turns on `position_changed` (0 = off).
+
+The same in code:
+
+**GDScript**
+```gdscript
+$Music.stream = load("res://music/music.tres")
+$Music.fade_in(2.0)
+```
+
+**C#**
+```csharp
+var music = GetNode<AudioStreamPlayer>("Music");
+music.Stream = GD.Load<AudioStream>("res://music/music.tres");
+music.FadeIn(2.0f);
+```
+
+**C++ (GDExtension)**
+```cpp
+AudioStreamPlayer *music = get_node<AudioStreamPlayer>("Music");
+music->set_stream(ResourceLoader::get_singleton()->load("res://music/music.tres"));
+music->fade_in(2.0f);
+```
+
+What the three players (`AudioStreamPlayer`, `AudioStreamPlayer2D`, `AudioStreamPlayer3D`) add:
+
+- **Fades:** `fade_in()`, `fade_out()`, `crossfade_to()`, with the curves of `AudioMixerServer.FadeCurve`.
 - **Track info and signals:** `track_changed`, `stream_changed`, `fade_finished` and `position_changed`, plus `get_current_track_index()`, `get_current_track_stream()` and `get_track_position()`.
-- **Playlist API:** a typed `streams` array, `add_stream()`, `insert_stream()`, `remove_stream()`, `move_stream()`, `find_stream()`, `get_stream_name()` and time helpers, with an Inspector list that has move up, move down, remove and add.
+- **Playlist API:** a typed `streams` array, `add_stream()`, `insert_stream()`, `remove_stream()`, `move_stream()`, `find_stream()`, `get_stream_name()` and time helpers.
 
 ## Fades
 
@@ -70,11 +127,7 @@ music->crossfade_to(next_track, 3.0f);
 
 ## Playlist list and time helpers
 
-Select a playlist resource and the Inspector shows the list with one row per stream: pick the stream, then move it up or down, remove it, or use **Add Stream**. Every change is one undo step.
-
-![Inspector of an AudioStreamPlaylist with Shuffle, Loop, Fade Time and three stream rows with move up, move down and remove buttons, and an Add Stream button](images/Audio-Player-Fades-And-Playlists/insp-playlist.png)
-
-The same in code:
+What the Inspector rows do, in code:
 
 **GDScript**
 ```gdscript
@@ -114,6 +167,44 @@ playlist->remove_stream(0);
 
 **Time helpers.** `get_stream_length(index)`, `get_stream_start_time(index)` and `get_stream_index_at(time)` map between tracks and seconds of the playlist; `player.get_position_in_playlist()` gives the current time since the start of the playlist (in the shuffled order with `shuffle`). Tracks follow each other without overlap; `fade_time` does not shorten the timeline.
 
+For the three 2-second tracks of `music.tres`:
+
+**GDScript**
+```gdscript
+var playlist := load("res://music/music.tres") as AudioStreamPlaylist
+for i in playlist.streams.size():
+	print("%d %s  length %.1f s  starts at %.1f s" % [i, playlist.get_stream_name(i), playlist.get_stream_length(i), playlist.get_stream_start_time(i)])
+print("track at 3.5 s: ", playlist.get_stream_index_at(3.5))
+```
+
+**C#**
+```csharp
+var playlist = GD.Load<AudioStreamPlaylist>("res://music/music.tres");
+for (int i = 0; i < playlist.StreamCount; i++)
+{
+    GD.Print($"{i} {playlist.GetStreamName(i)}  length {playlist.GetStreamLength(i):0.0} s  starts at {playlist.GetStreamStartTime(i):0.0} s");
+}
+GD.Print("track at 3.5 s: ", playlist.GetStreamIndexAt(3.5));
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<AudioStreamPlaylist> playlist = ResourceLoader::get_singleton()->load("res://music/music.tres");
+for (int i = 0; i < playlist->get_stream_count(); i++) {
+	UtilityFunctions::print(i, " ", playlist->get_stream_name(i), "  length ", playlist->get_stream_length(i), " s  starts at ", playlist->get_stream_start_time(i), " s");
+}
+UtilityFunctions::print("track at 3.5 s: ", playlist->get_stream_index_at(3.5));
+```
+
+Output (GDScript):
+
+```text
+0 title  length 2.0 s  starts at 0.0 s
+1 forest  length 2.0 s  starts at 2.0 s
+2 river  length 2.0 s  starts at 4.0 s
+track at 3.5 s: 1
+```
+
 **Seeking** is `player.seek(time)` across the whole playlist: the playlist finds the track at that time and starts it at the offset. With `shuffle`, a seek reshuffles. To jump to a track, seek to its start time:
 
 **GDScript**
@@ -130,8 +221,6 @@ GetNode<AudioStreamPlayer>("Music").Seek(playlist.GetStreamStartTime(2));
 ```cpp
 music->seek(playlist->get_stream_start_time(2));
 ```
-
-**Old files.** Playlists saved with `stream_count` and `stream_N` still load into `streams`. New files store `streams`.
 
 ## Player or mixer
 
@@ -207,7 +296,7 @@ void Menu::_on_switch_pressed() {
 
 ## Show the playing track and a progress bar
 
-A label shows the name of the current track and a progress bar its position. `position_signal_interval = 0.1` emits `position_changed` ten times per second.
+The now-playing display: add a `Label` named `NowPlaying` and a `ProgressBar` named `Progress` next to the `Music` player from the steps above. The label shows the name of the current track and a progress bar its position. `position_signal_interval = 0.1` emits `position_changed` ten times per second.
 
 **GDScript**
 ```gdscript

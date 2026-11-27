@@ -145,7 +145,7 @@ File formats that `ResourceLoader.load()` and `ResourceSaver.save()` handle at r
 | Audio track information: title, artist, album, cover and format of every audio stream, from MP3, WAV, Ogg and Opus tags | [Audio Track Information](Audio-Track-Information) | [`AudioStream`](Class-AudioStream) | done |
 | Text to speech with personas; music ducking | [Text to Speech](Text-to-Speech) | [`TTSServer`](Class-TTSServer), [`TTSPersona`](Class-TTSPersona) | done (manual speech test open) |
 | Subtitles and closed captions: SubRip, WebVTT, TTML, ASS and SBV files, a Subtitle resource and a server with signals | [Subtitles](Subtitles) | [`Subtitle`](Class-Subtitle), [`SubtitleSegment`](Class-SubtitleSegment), [`SubtitleServer`](Class-SubtitleServer), [`SubtitleValidation`](Class-SubtitleValidation) | done |
-| Subtitle player: a node that follows an audio, video or animation player and emits the current subtitle segment | [Subtitle Player](Subtitle-Player) | [`SubtitlePlayer`](Class-SubtitlePlayer), [`SubtitlePlayback`](Class-SubtitlePlayback) | done |
+| Subtitle player: subtitle paths on streams and players, an Add SubtitlePlayer button, and a node that follows an audio, video or animation player and emits the current subtitle segment | [Subtitle Player](Subtitle-Player) | [`SubtitlePlayer`](Class-SubtitlePlayer), [`SubtitlePlayback`](Class-SubtitlePlayback), [`AudioStreamPlayer`](Class-AudioStreamPlayer), [`VideoStreamPlayer`](Class-VideoStreamPlayer) | done |
 
 ## 2D
 

@@ -31,7 +31,9 @@ Plays a [Subtitle](Class-Subtitle) in sync with an audio, video or animation pla
 
 ## Description
 
-Assign a `subtitle` and a `sync_node` in the Inspector, then connect `segment_changed` to a [Label](https://docs.godotengine.org/en/stable/classes/class_label.html) or any other node that shows text. The player then follows the time of the sync node every frame. The sync node can be an [AudioStreamPlayer](https://docs.godotengine.org/en/stable/classes/class_audiostreamplayer.html), [AudioStreamPlayer2D](https://docs.godotengine.org/en/stable/classes/class_audiostreamplayer2d.html), [AudioStreamPlayer3D](https://docs.godotengine.org/en/stable/classes/class_audiostreamplayer3d.html), [VideoStreamPlayer](https://docs.godotengine.org/en/stable/classes/class_videostreamplayer.html) or [AnimationPlayer](https://docs.godotengine.org/en/stable/classes/class_animationplayer.html). Playing, pausing, seeking and stopping the sync node is all the control you need.
+Assign a `subtitle` and a `sync_node` in the Inspector, then connect `segment_changed` to a [Label](https://docs.godotengine.org/en/stable/classes/class_label.html) or any other node that shows text. The player then follows the time of the sync node while it plays. The sync node can be an [AudioStreamPlayer](Class-AudioStreamPlayer), [AudioStreamPlayer2D](Class-AudioStreamPlayer2D), [AudioStreamPlayer3D](Class-AudioStreamPlayer3D), [VideoStreamPlayer](Class-VideoStreamPlayer) or [AnimationPlayer](https://docs.godotengine.org/en/stable/classes/class_animationplayer.html). Playing, pausing, seeking and stopping the sync node is all the control you need.
+
+If `subtitle` is empty and the sync node is an audio or video player, the player picks the subtitle itself, in this order: the `subtitle_path` of the player (for example [`AudioStreamPlayer.subtitle_path`](Class-AudioStreamPlayer#subtitle_path)), the `subtitle_path` of the current stream (for an [AudioStreamPlaylist](Class-AudioStreamPlaylist), the stream of the current track; it switches on [`AudioStreamPlayer.track_changed`](Class-AudioStreamPlayer#track_changed), and a crossfade switches with [`AudioStreamPlayer.stream_changed`](Class-AudioStreamPlayer#stream_changed)), and a sidecar file next to the stream file with the same base name and the extension `.srt` or `.vtt` (for example `res://voice/intro.ogg` uses `res://voice/intro.srt`). The file is loaded with [ResourceLoader](Class-ResourceLoader), so translation remaps apply, and it is loaded again only when the path changes. [`SubtitlePlayback.subtitle`](Class-SubtitlePlayback#subtitle) of `get_playback()` returns the subtitle in use. In the editor, the Inspector of the audio and video players has an **Add SubtitlePlayer** button that adds a child `SubtitlePlayer` with `sync_node` set to `..`.
 
 Without a sync node, the player has a clock of its own: control it with `play()`, `seek()` and `stop()`, or start it with `autoplay`.
 
@@ -56,9 +58,9 @@ public override void _Ready()
 }
 ```
 
-The player updates in the process step, so it follows [`Node.process_mode`](Class-Node#process_mode) and stops while the tree is paused. It does not run in the editor. All of its logic is in a [SubtitlePlayback](Class-SubtitlePlayback), which `get_playback()` returns.
+The player connects to [`AudioStreamPlayer.playing_changed`](Class-AudioStreamPlayer#playing_changed), [`AudioStreamPlayer.stream_changed`](Class-AudioStreamPlayer#stream_changed) and [`AudioStreamPlayer.track_changed`](Class-AudioStreamPlayer#track_changed) of the sync node and reads its position every frame only while it plays (audio players: [`AudioStreamPlayer.get_track_position()`](Class-AudioStreamPlayer#get_track_position), so the time of the current playlist track). An [AnimationPlayer](https://docs.godotengine.org/en/stable/classes/class_animationplayer.html) is still polled every frame. The player updates in the process step, so it follows [`Node.process_mode`](Class-Node#process_mode) and stops while the tree is paused. It does not run in the editor. All of its logic is in a [SubtitlePlayback](Class-SubtitlePlayback), which `get_playback()` returns.
 
-**Note:** When the sync node stops playing, the active segments end. An [AudioStreamPlayer](https://docs.godotengine.org/en/stable/classes/class_audiostreamplayer.html) with `AudioStreamPlayer.stream_paused` also counts as stopped. A paused [VideoStreamPlayer](https://docs.godotengine.org/en/stable/classes/class_videostreamplayer.html) keeps its segments.
+**Note:** When the sync node stops or finishes, the shown text is hidden. When it is paused ([`AudioStreamPlayer.stream_paused`](Class-AudioStreamPlayer#stream_paused), [`VideoStreamPlayer.paused`](Class-VideoStreamPlayer#paused), or a paused scene tree), the text stays visible and the player stops advancing until it resumes; a stop while paused hides the text in the next frame.
 
 ## Tutorials
 
@@ -113,14 +115,14 @@ If `true`, the own clock starts when the node is ready. Has no effect with a `sy
 - `void set_subtitle(value: Subtitle)`
 - `Subtitle get_subtitle()`
 
-The subtitle to play. Assigning another subtitle ends the active segments of the previous one.
+The subtitle to play. An explicitly set subtitle always wins, and `get_subtitle()` returns only this one. If empty, the player takes the subtitle from the `sync_node`, see the description. Assigning another subtitle ends the active segments of the previous one.
 
 ### sync_node
 `NodePath` **sync_node** = `NodePath("")`
 - `void set_sync_node(value: NodePath)`
 - `NodePath get_sync_node()`
 
-The node whose time the player follows: an [AudioStreamPlayer](https://docs.godotengine.org/en/stable/classes/class_audiostreamplayer.html), [AudioStreamPlayer2D](https://docs.godotengine.org/en/stable/classes/class_audiostreamplayer2d.html) or [AudioStreamPlayer3D](https://docs.godotengine.org/en/stable/classes/class_audiostreamplayer3d.html) (`AudioStreamPlayer.get_playback_position()`), a [VideoStreamPlayer](https://docs.godotengine.org/en/stable/classes/class_videostreamplayer.html) (`VideoStreamPlayer.stream_position`) or an [AnimationPlayer](https://docs.godotengine.org/en/stable/classes/class_animationplayer.html) (`AnimationPlayer.current_animation_position`). The player follows it only while it is playing. If empty, the player uses its own clock.
+The node whose time the player follows: an [AudioStreamPlayer](Class-AudioStreamPlayer), [AudioStreamPlayer2D](Class-AudioStreamPlayer2D) or [AudioStreamPlayer3D](Class-AudioStreamPlayer3D) ([`AudioStreamPlayer.get_playback_position()`](Class-AudioStreamPlayer#get_playback_position)), a [VideoStreamPlayer](Class-VideoStreamPlayer) ([`VideoStreamPlayer.stream_position`](Class-VideoStreamPlayer#stream_position)) or an [AnimationPlayer](https://docs.godotengine.org/en/stable/classes/class_animationplayer.html) (`AnimationPlayer.current_animation_position`). The player follows it only while it is playing. If empty, the player uses its own clock.
 
 ### time_offset
 `float` **time_offset** = `0.0`

@@ -14,17 +14,32 @@ A localization catalog is a table, and you edit it like one. Open a `TextLocaliz
 7\. [Export as .lcat](#export-as-lcat)<br>
 8\. [POT and PO files](#pot-and-po-files)<br>
 9\. [Using the API](#using-the-api)<br>
-10\. [Further](#further)<br>
-&emsp;10.1\. [Platforms](#platforms)<br>
-&emsp;10.2\. [Reference](#reference)<br>
-11\. [Measurements](#measurements)
+10\. [A complete example: fill the missing French texts](#a-complete-example-fill-the-missing-french-texts)<br>
+11\. [Further](#further)<br>
+&emsp;11.1\. [Platforms](#platforms)<br>
+&emsp;11.2\. [Reference](#reference)<br>
+12\. [Measurements](#measurements)
 <!-- /toc -->
 
 ## Open a catalog
 
-Double-click a catalog file in the FileSystem dock (`.lcat`, `.tres`, or a data file you marked as a catalog, see [below](#use-a-data-file-as-a-catalog)). The Inspector shows the catalog, the **CSV Table** dock shows its table in *catalog mode*. The columns are (here `ui_missing.csv`, the UI table with a `fr` column that is not finished yet):
+Take this UI table, `ui_missing.csv`: one row per key, one column per locale, the French column not finished yet.
+
+```text
+keys,?plural,_notes,en,de,fr
+menu.play,,button,Play,Spielen,Jouer
+menu.quit,,button,Quit,Beenden,
+npc.greeting,,provider,"Greetings, {player_name}!","Sei gegrüßt, {player_name}!",
+enemy.count,enemy.count.plural,plural,{count} enemy,{count} Gegner,{count} ennemi
+,,,{count} enemies,{count} Gegner,{count} ennemis
+```
+
+1. Double-click the catalog file in the FileSystem dock (`.lcat`, `.tres`, or a data file you marked as a catalog, see [below](#use-a-data-file-as-a-catalog)).
+2. The **CSV Table** dock opens the table in *catalog mode*, and the Inspector shows the catalog. The red cells are the missing `fr` texts; `enemy.count` has a second row for its plural form.
 
 ![CSV Table dock in catalog mode: columns key, context, plural key, en, de, fr and a notes column; the row enemy.count has a child row for the second plural form, two fr cells are red](images/Localization-Editor/csv-table-catalog.png)
+
+The columns:
 
 | Column | Content |
 |---|---|
@@ -70,7 +85,7 @@ The numbers come from the file's locale table, so no locale is loaded for them.
 
 ![Inspector of ui_missing.csv: 2 issues, fr: 2 missing, Save POT button, Key Count 4, Summary per locale](images/Localization-Editor/insp-catalog.png)
 
-The list above the properties shows:
+Click the catalog file once in the FileSystem dock to see this. The list above the properties shows:
 
 - the **missing keys per locale** (the first 100, with the number of the rest),
 - **Open in Table** (opens the CSV Table dock),
@@ -78,22 +93,21 @@ The list above the properties shows:
 
 ## Use a data file as a catalog
 
-A CSV, JSON, YAML, TOML, INI or XML file in your project is not a catalog until you say so. Right-click it in the FileSystem dock:
+A CSV, JSON, YAML, TOML, INI or XML file in your project is not a catalog until you say so.
 
-- **Use as Text Localization Catalog**
-- **Use as Resource Localization Catalog**
+1. Right-click the file in the FileSystem dock and choose **Use as Text Localization Catalog** (texts) or **Use as Resource Localization Catalog** (resource paths per locale).
+2. A `.csv` is reimported as **Keep File (exported as is)**, so Godot no longer turns it into a `Translation`. Other formats are not imported anyway.
+3. The file is added to a `FilesManifest` listed in **Project Settings > Internationalization > Localization > Catalog Manifests**. There is one manifest per kind (text, resource); it is created on first use.
 
-What happens:
+   ![Project Settings, Internationalization > Localization: Catalog Manifests, an empty array of FilesManifest, and Export > Convert Text to Binary on](images/Localization-Editor/ps-localization-catalogs.png)
 
-1. A `.csv` is reimported as **Keep File (exported as is)**, so Godot no longer turns it into a `Translation`. Other formats are not imported anyway.
-2. The file is added to a `FilesManifest` listed in **Project Settings > Internationalization > Localization > Catalog Manifests**. There is one manifest per kind (text, resource); it is created on first use.
-3. The catalog opens in the Inspector and the table.
+4. The catalog opens in the Inspector and the table.
 
 No importer is involved: your file stays the source you edit, and the export converts it ([next but one section](#export-as-lcat)).
 
 ## Convert project translations
 
-**Project > Tools > Convert Project Translations to Catalogs...** moves what the **Localization** tab of the Project Settings holds into catalogs:
+Open **Project > Tools > Convert Project Translations to Catalogs...** to move what the **Localization** tab of the Project Settings holds into catalogs:
 
 - *Translations* (`internationalization/locale/translations`): the CSV that an imported `.translation` came from is used directly (switched to **Keep File**, contexts, plural forms and notes kept). Other translations (`.po`, `.mo`, `.translation`) are merged into `res://localization/translations.csv` with `add_translation()`.
 - *Translation Remaps* (`translation_remaps`): merged into `res://localization/resource_remaps.csv` with `add_translation_remaps()`.
@@ -220,6 +234,90 @@ file->store_string(catalog->to_po());
 ```
 
 A note is a text for translators in a column such as `_notes` or `_max_length`; it is never used to look up a text, and an empty note removes it. `set_note()` adds the key and the column when needed; the names `key`, `context`, `plural` and `type` are reserved. `get_entry()` returns an empty `Dictionary` for a missing key; `_key` and `_context` appear only for keys with a context, and empty texts and notes are left out. `set_entry()` clears every field the entry does not have. Lines in `validate()` need a catalog that was loaded from a text file through `ResourceLoader` (`load()`); a catalog from `load_from_text()` has no file and gives no lines.
+
+## A complete example: fill the missing French texts
+
+Load `ui_missing.csv`, fill every missing French text with a marked copy of the English one, save the catalog and the POT template. The same keys and the same file as in the table above.
+
+**GDScript**
+```gdscript
+extends Node
+
+func _ready() -> void:
+	var catalog := TextLocalizationCatalog.new()
+	catalog.load_from_file("res://localization/ui_missing.csv")
+	print("fr before: %d of %d translated" % [catalog.get_translated_count("fr"), catalog.key_count])
+
+	# Fill every missing French text with a marked copy of the English one.
+	for row in catalog.get_missing_rows("fr"):
+		var key := catalog.get_key(row)
+		var english := catalog.get_text(key, "en")
+		catalog.set_text(key, "fr", "[TODO] " + english)
+		print("filled ", key)
+
+	print("fr after: %d of %d translated" % [catalog.get_translated_count("fr"), catalog.key_count])
+	catalog.save_to_file("user://ui_filled.csv")
+	FileAccess.open("user://ui.pot", FileAccess.WRITE).store_string(catalog.to_po())
+```
+
+**C#**
+```csharp
+using Godot;
+
+public partial class FillMissing : Node
+{
+    public override void _Ready()
+    {
+        var catalog = new TextLocalizationCatalog();
+        catalog.LoadFromFile("res://localization/ui_missing.csv");
+        GD.Print($"fr before: {catalog.GetTranslatedCount("fr")} of {catalog.KeyCount} translated");
+
+        foreach (int row in catalog.GetMissingRows("fr"))
+        {
+            StringName key = catalog.GetKey(row);
+            string english = catalog.GetText(key, "en", "");
+            catalog.SetText(key, "fr", "[TODO] " + english, "");
+            GD.Print("filled ", key);
+        }
+
+        GD.Print($"fr after: {catalog.GetTranslatedCount("fr")} of {catalog.KeyCount} translated");
+        catalog.SaveToFile("user://ui_filled.csv");
+        using var file = FileAccess.Open("user://ui.pot", FileAccess.ModeFlags.Write);
+        file.StoreString(catalog.ToPo(""));
+    }
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<TextLocalizationCatalog> catalog;
+catalog.instantiate();
+catalog->load_from_file("res://localization/ui_missing.csv");
+UtilityFunctions::print("fr before: ", catalog->get_translated_count("fr"), " of ", catalog->get_key_count());
+
+PackedInt32Array missing = catalog->get_missing_rows("fr");
+for (int i = 0; i < missing.size(); i++) {
+	StringName key = catalog->get_key(missing[i]);
+	catalog->set_text(key, "fr", "[TODO] " + String(catalog->get_text(key, "en")));
+	UtilityFunctions::print("filled ", key);
+}
+
+UtilityFunctions::print("fr after: ", catalog->get_translated_count("fr"), " of ", catalog->get_key_count());
+catalog->save_to_file("user://ui_filled.csv");
+Ref<FileAccess> file = FileAccess::open("user://ui.pot", FileAccess::WRITE);
+file->store_string(catalog->to_po());
+```
+
+Output:
+
+```text
+fr before: 2 of 4 translated
+filled menu.quit
+filled npc.greeting
+fr after: 4 of 4 translated
+```
+
+`user://ui_filled.csv` now has `[TODO] Quit` and `[TODO] Greetings, {player_name}!` in the `fr` column; open it in the table to translate them for real.
 
 ## Further
 

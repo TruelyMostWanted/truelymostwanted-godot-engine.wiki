@@ -1,31 +1,283 @@
 # Subtitle Player
 
-Show the subtitle of a voice line, video or animation without code for the timing. `SubtitlePlayer` follows an audio, video or animation player and emits a signal when the text changes; you connect it to a label.
+Show the subtitle of a voice line, a video or an animation without code for the timing. Give a stream or a player a subtitle file, click **Add SubtitlePlayer** on the player, and a `SubtitlePlayer` node follows it: it emits a signal when the text changes, and you connect that to a label. Playing, pausing and stopping are followed automatically.
 
 <!-- toc -->
 **Contents**
 
-1\. [How it works](#how-it-works)<br>
-2\. [Setting up in the Inspector](#setting-up-in-the-inspector)<br>
-3\. [Sync sources](#sync-sources)<br>
-4\. [Fixing a delay with time_offset](#fixing-a-delay-with-time_offset)<br>
-5\. [Pause and process mode](#pause-and-process-mode)<br>
-6\. [Signals and their order](#signals-and-their-order)<br>
-7\. [Using SubtitlePlayback without a node](#using-subtitleplayback-without-a-node)<br>
-8\. [Overlapping segments](#overlapping-segments)<br>
-9\. [Formatting the text](#formatting-the-text)<br>
-10\. [Performance and platforms](#performance-and-platforms)<br>
-11\. [Further](#further)
+1\. [Give a stream a subtitle file](#give-a-stream-a-subtitle-file)<br>
+2\. [Add a SubtitlePlayer](#add-a-subtitleplayer)<br>
+3\. [Show the text and play](#show-the-text-and-play)<br>
+4\. [Play, pause, stop](#play-pause-stop)<br>
+5\. [A playlist with a subtitle per track](#a-playlist-with-a-subtitle-per-track)<br>
+6\. [Explicit subtitle wins](#explicit-subtitle-wins)<br>
+7\. [How the node works](#how-the-node-works)<br>
+8\. [Setting up by hand](#setting-up-by-hand)<br>
+9\. [Sync sources](#sync-sources)<br>
+10\. [Fixing a delay with time_offset](#fixing-a-delay-with-time_offset)<br>
+11\. [Pause and process mode](#pause-and-process-mode)<br>
+12\. [Signals and their order](#signals-and-their-order)<br>
+13\. [Using SubtitlePlayback without a node](#using-subtitleplayback-without-a-node)<br>
+14\. [Overlapping segments](#overlapping-segments)<br>
+15\. [Formatting the text](#formatting-the-text)<br>
+16\. [Performance and platforms](#performance-and-platforms)<br>
+17\. [Further](#further)<br>
+18\. [Measurements](#measurements)
 <!-- /toc -->
 
-## How it works
+## Give a stream a subtitle file
+
+The `SubtitlePlayer` takes the first source that exists:
+
+1. `subtitle_path` of the player (`AudioStreamPlayer`, `AudioStreamPlayer2D`, `AudioStreamPlayer3D`, `VideoStreamPlayer`),
+2. `subtitle_path` of the current stream (`AudioStream`, `VideoStream`),
+3. a sidecar file with the same base name next to the stream file: `voice.wav` finds `voice.srt` or `voice.vtt`.
+
+Pick whichever fits. The subtitle file is a normal text file (`.srt .vtt .ttml .dfxp .ass .ssa .sbv`, or a saved `Subtitle` resource), here `night_drive.srt` next to `night_drive.wav`:
+
+```text
+1
+00:00:00,200 --> 00:00:01,000
+The road is empty tonight.
+
+2
+00:00:01,200 --> 00:00:01,900
+Only the radio keeps me company.
+```
+
+**On the audio file (import option).** Select `night_drive.wav` in the FileSystem dock, open the **Import** dock, scroll to the end and click the folder button of **Subtitle Path**. WAV, MP3, Ogg Vorbis and Opus files have this option. Press **Reimport**.
+
+![Import dock of night_drive.wav, scrolled to the end: the Info group and, below it, Subtitle Path](images/Subtitle-Player/import-dock-subtitle-path.png)
+
+**On a stream resource.** A resource such as an `AudioStreamPlaylist` shows **Subtitle Path** in the **AudioStream** category of the Inspector, with a file picker. It stores a `uid://` path when the file has a UID, so moving the file does not break it.
+
+![Inspector of dialog.tres, an AudioStreamPlaylist: the AudioStream category with the groups Track, Release, Artwork, Notes and Subtitle Path res://editor_shots/audio2/night_drive.srt](images/Subtitle-Player/insp-stream-subtitle-path.png)
+
+**On the player.** The player's own **Subtitle Path** (next to **Stream**) wins over the stream's. Use it for one-off lines with a shared stream.
+
+![Inspector of the AudioStreamPlayer Voice: the Add SubtitlePlayer button, Stream night_drive.wav and Subtitle Path res://editor_shots/audio2/night_drive.srt](images/Subtitle-Player/insp-audio-player-subtitle.png)
+
+**Sidecar.** No setup: put `voice.srt` next to `voice.wav`. With the export mode "Export selected resources", add `*.srt, *.vtt` (and the other subtitle extensions you use) to the filter for non-resource files, otherwise the files are missing in the PCK; sidecar files need this too.
+
+The same in code:
+
+**GDScript**
+```gdscript
+$Voice.stream.subtitle_path = "res://dialog/night_drive.srt"  # on the stream
+$Voice.subtitle_path = "res://dialog/night_drive_alt.srt"     # override on the player
+$Voice.play()
+```
+
+**C#**
+```csharp
+var voice = GetNode<AudioStreamPlayer>("Voice");
+voice.Stream.SubtitlePath = "res://dialog/night_drive.srt";
+voice.SubtitlePath = "res://dialog/night_drive_alt.srt";
+voice.Play();
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/audio_stream.hpp>
+#include <godot_cpp/classes/audio_stream_player.hpp>
+
+using namespace godot;
+
+AudioStreamPlayer *voice = get_node<AudioStreamPlayer>("Voice");
+voice->get_stream()->set_subtitle_path("res://dialog/night_drive.srt");
+voice->set_subtitle_path("res://dialog/night_drive_alt.srt");
+voice->play();
+```
+
+## Add a SubtitlePlayer
+
+1. Select the `AudioStreamPlayer` (or `AudioStreamPlayer2D`, `AudioStreamPlayer3D`, `VideoStreamPlayer`) in the Scene dock.
+2. Click **Add SubtitlePlayer** at the top of its Inspector (the button in the screenshot above). It adds a child `SubtitlePlayer` with `sync_node` set to `..`; undo and redo work.
+
+   ![Scene dock: Cutscene with the child Voice, its child SubtitlePlayer, and a SubtitleLabel](images/Subtitle-Player/scene-tree-subtitle-player.png)
+
+3. Select the new node. **Sync Node** points to the player; leave **Subtitle** empty, so it uses the path of the stream or the player.
+
+   ![Inspector of the SubtitlePlayer: Subtitle empty, Sync Node Voice, Time Offset 0 s, Autoplay off](images/Subtitle-Player/insp-subtitle-player-synced.png)
+
+In code, the same setup:
+
+**GDScript**
+```gdscript
+var player := SubtitlePlayer.new()
+$Voice.add_child(player)
+player.sync_node = ".."
+player.segment_changed.connect(func(segment): $SubtitleLabel.text = segment.text if segment else "")
+```
+
+**C#**
+```csharp
+var player = new SubtitlePlayer();
+GetNode("Voice").AddChild(player);
+player.SyncNode = "..";
+player.SegmentChanged += segment => GetNode<Label>("SubtitleLabel").Text = segment?.Text ?? "";
+```
+
+**C++ (GDExtension)**
+```cpp
+SubtitlePlayer *player = memnew(SubtitlePlayer);
+get_node<AudioStreamPlayer>("Voice")->add_child(player);
+player->set_sync_node(NodePath(".."));
+player->connect("segment_changed", callable_mp(this, &MyScene::_on_segment_changed));
+```
+
+## Show the text and play
+
+Add a `Label` named `SubtitleLabel` and connect `segment_changed` to a script that sets its text. Then play, pause and stop the voice as usual; the subtitle player follows.
+
+**GDScript**
+```gdscript
+extends Node
+
+func _ready() -> void:
+	$Voice/SubtitlePlayer.segment_changed.connect(func(segment): $SubtitleLabel.text = segment.text if segment else "")
+	$Voice.playing_changed.connect(func(playing: bool): print("playing_changed ", playing))
+	$Voice.play()
+```
+
+**C#**
+```csharp
+using Godot;
+
+public partial class Cutscene : Node
+{
+    public override void _Ready()
+    {
+        var label = GetNode<Label>("SubtitleLabel");
+        GetNode<SubtitlePlayer>("Voice/SubtitlePlayer").SegmentChanged += segment => label.Text = segment?.Text ?? "";
+        var voice = GetNode<AudioStreamPlayer>("Voice");
+        voice.PlayingChanged += playing => GD.Print("playing_changed ", playing);
+        voice.Play();
+    }
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+void Cutscene::_ready() {
+	get_node<SubtitlePlayer>("Voice/SubtitlePlayer")->connect("segment_changed", callable_mp(this, &Cutscene::_on_segment_changed));
+	AudioStreamPlayer *voice = get_node<AudioStreamPlayer>("Voice");
+	voice->connect("playing_changed", callable_mp(this, &Cutscene::_on_playing_changed));
+	voice->play();
+}
+
+void Cutscene::_on_segment_changed(const Ref<SubtitleSegment> &p_segment) {
+	get_node<Label>("SubtitleLabel")->set_text(p_segment.is_valid() ? p_segment->get_text() : String());
+}
+```
+
+While the voice plays, the label shows the two lines of `night_drive.srt` one after the other and is empty in between. With a print of the segment text (or `(none)`) in the handler, the output is:
+
+```text
+playing_changed true
+The road is empty tonight.
+(none)
+Only the radio keeps me company.
+(none)
+playing_changed false
+```
+
+## Play, pause, stop
+
+The subtitle player reads the position only while the sync node plays. On `stop()` or when the stream finishes, it hides the text. On pause (`stream_paused`, `VideoStreamPlayer.paused`, a paused tree) the text stays visible and stops advancing until play resumes. The players tell you through the signal `playing_changed(playing: bool)`, which you can use for your own UI too; a `seek()` does not emit it. `VideoStreamPlayer` also has the signal `stream_changed(stream)`.
+
+**GDScript**
+```gdscript
+$Voice.playing_changed.connect(func(playing: bool): $SubtitleLabel.visible = playing)
+```
+
+**C#**
+```csharp
+GetNode<AudioStreamPlayer>("Voice").PlayingChanged += playing => GetNode<Label>("SubtitleLabel").Visible = playing;
+```
+
+**C++ (GDExtension)**
+```cpp
+get_node<AudioStreamPlayer>("Voice")->connect("playing_changed", callable_mp(this, &MyScene::_on_playing_changed));
+```
+
+## A playlist with a subtitle per track
+
+Give each track stream its own `subtitle_path`. When the playlist moves on (`track_changed`), the `SubtitlePlayer` loads the subtitle of the new track. Nothing to connect. For imported files, set the import option as above; build the playlist in the Inspector as in [Audio Player and Playlist](Audio-Player-Fades-And-Playlists).
+
+**GDScript**
+```gdscript
+var a := load("res://music/line_a.wav")
+a.subtitle_path = "res://dialog/line_a.srt"
+var b := load("res://music/line_b.wav")
+b.subtitle_path = "res://dialog/line_b.srt"
+# Add a and b to the player's playlist as usual; each track shows its own subtitle.
+```
+
+**C#**
+```csharp
+var a = GD.Load<AudioStream>("res://music/line_a.wav");
+a.SubtitlePath = "res://dialog/line_a.srt";
+var b = GD.Load<AudioStream>("res://music/line_b.wav");
+b.SubtitlePath = "res://dialog/line_b.srt";
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<AudioStream> a = ResourceLoader::get_singleton()->load("res://music/line_a.wav");
+a->set_subtitle_path("res://dialog/line_a.srt");
+```
+
+`crossfade_to(stream, duration)` changes the stream, so the player emits `stream_changed` and the `SubtitlePlayer` switches to the `subtitle_path` of the new stream. Setting `stream` directly works the same.
+
+**GDScript**
+```gdscript
+$Voice.crossfade_to(next_stream, 1.0)  # next_stream.subtitle_path is shown afterwards
+```
+
+**C#**
+```csharp
+GetNode<AudioStreamPlayer>("Voice").CrossfadeTo(nextStream, 1.0f);
+```
+
+**C++ (GDExtension)**
+```cpp
+get_node<AudioStreamPlayer>("Voice")->crossfade_to(next_stream, 1.0f);
+```
+
+## Explicit subtitle wins
+
+If you set `subtitle` on the `SubtitlePlayer`, paths and sidecar files are ignored. `SubtitlePlayer.subtitle` returns only the explicit one. The subtitle that is actually in use is always `get_playback().get_subtitle()`.
+
+**GDScript**
+```gdscript
+print($SubtitlePlayer.subtitle)                           # null unless set explicitly
+print($SubtitlePlayer.get_playback().get_subtitle())      # the subtitle in use
+```
+
+**C#**
+```csharp
+var player = GetNode<SubtitlePlayer>("SubtitlePlayer");
+GD.Print(player.Subtitle);
+GD.Print(player.GetPlayback().GetSubtitle());
+```
+
+**C++ (GDExtension)**
+```cpp
+SubtitlePlayer *player = get_node<SubtitlePlayer>("SubtitlePlayer");
+Ref<Subtitle> in_use = player->get_playback()->get_subtitle();
+```
+
+**Localization.** The path is loaded with `ResourceLoader`, so resource remaps apply: remap `res://dialog/night_drive.srt` to `res://dialog/night_drive_de.srt` for German in the project settings (Localization > Remaps), and the same stream shows the right language. The subtitle is loaded again only when the resolved path changes.
+
+## How the node works
 
 `SubtitlePlayer` is a node, and `SubtitlePlayback` is the `RefCounted` class that does the work. A playback takes a time, finds the active `SubtitleSegment`s of a `Subtitle` and emits signals when they start and end. The node adds what a scene needs: it reads the time of a sync node every frame and can be set up in the Inspector. Nodes are an exception here (the engine's other subtitle classes are servers and resources), because a node can be configured in the editor, follows `process_mode` and tree pause, and is freed with its scene.
 
-## Setting up in the Inspector
+## Setting up by hand
 
 1. Add a `SubtitlePlayer` node to the scene.
-2. Set `subtitle` to a `Subtitle` resource (for example an `.srt` file).
+2. Set `subtitle` to a `Subtitle` resource (for example an `.srt` file), or leave it empty to use the subtitle paths above.
 3. Set `sync_node` to the player that plays the voice line. The Inspector offers only the supported types.
 4. Connect `segment_changed` to a script that sets the text of a `Label`.
 
@@ -128,9 +380,9 @@ Set `autoplay` to start the own clock when the node is ready. It has no effect w
 
 The player updates in the process step, so it follows `process_mode` and stops while the tree is paused. It does not run in the editor.
 
-- When the sync node stops playing, the active segments end (`segment_ended`, then `segment_changed` with `null`).
-- An `AudioStreamPlayer` with `stream_paused` counts as stopped: its segments end, and they start again when the audio resumes.
-- A paused `VideoStreamPlayer` keeps its segments.
+- When the sync node stops or finishes, the active segments end (`segment_ended`, then `segment_changed` with `null`).
+- A paused sync node (`stream_paused`, `VideoStreamPlayer.paused`, a paused tree) keeps its segments: the text stays and the player stops advancing until it resumes. A stop while paused ends the segments in the next frame.
+- Audio and video players are followed by their signals and read only while they play; an `AnimationPlayer` is still polled every frame.
 
 ## Signals and their order
 
@@ -266,7 +518,7 @@ The playback reports every segment. It does not check `SubtitleServer.enabled` o
 ## Performance and platforms
 
 - Finding the active segments is a binary search over the start times plus a short scan over overlapping segments. The segments need not be sorted in the `Subtitle`.
-- While nothing changes, a frame emits nothing and allocates no memory.
+- While nothing changes, a frame emits nothing and allocates no memory; a stopped sync node costs nothing.
 - Platforms: all, including the Web. Everything runs on the main thread, without threads or files. Audio sync works with the Web sample playback too.
 
 ## Further
@@ -275,12 +527,25 @@ The playback reports every segment. It does not check `SubtitleServer.enabled` o
 
 - The playback reads the segment times again when the `Subtitle` emits `changed`. Changing the times of a single `SubtitleSegment` does not emit it on the `Subtitle`: call `Subtitle.sort_segments()` or assign `subtitle` again afterward.
 - There is no display control yet: connect the signals to your own `Label` or `RichTextLabel` (see the tracker).
-- A subtitle player does not start subtitles on streams by itself: set the `sync_node`.
+- Nothing follows a stream without a `SubtitlePlayer` that has a `sync_node`: use **Add SubtitlePlayer**.
 
 **References**
 
-- Classes: [SubtitlePlayer](Class-SubtitlePlayer), [SubtitlePlayback](Class-SubtitlePlayback), [Subtitle](Class-Subtitle), [SubtitleSegment](Class-SubtitleSegment), [SubtitleServer](Class-SubtitleServer)
-- Guide: [Subtitles](Subtitles)
-- Issue: [#260](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/260), tracker [#230](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/230)
+- Classes: [SubtitlePlayer](Class-SubtitlePlayer), [SubtitlePlayback](Class-SubtitlePlayback), [Subtitle](Class-Subtitle), [SubtitleSegment](Class-SubtitleSegment), [SubtitleServer](Class-SubtitleServer), [AudioStream](Class-AudioStream), [AudioStreamPlayer](Class-AudioStreamPlayer), [AudioStreamPlayer2D](Class-AudioStreamPlayer2D), [AudioStreamPlayer3D](Class-AudioStreamPlayer3D), [VideoStream](Class-VideoStream), [VideoStreamPlayer](Class-VideoStreamPlayer)
+- Guide: [Subtitles](Subtitles), [Audio Player and Playlist](Audio-Player-Fades-And-Playlists)
+- Issues: [#322](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/322), [#260](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/260), tracker [#230](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/230)
 - Test project: [`260-feature-subtitle-player`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/260-feature-subtitle-player)
 
+## Measurements
+
+Windows 11, editor build, 2026-11-27, headless, 2 runs. 100 `AudioStreamPlayer`s, each with a synced `SubtitlePlayer`. Script: `godot-custom-build-project/godot-project/322-feature-subtitle-paths/measure_subtitle_paths.gd`.
+
+| Case | Run 1 | Run 2 |
+|---|---|---|
+| Average frame time, all stopped | 7.80 ms | 7.87 ms |
+| Average frame time, all playing | 7.87 ms | 7.80 ms |
+| Stream switch to another `subtitle_path`, until the subtitle is reloaded (per player) | 25 µs | 151 µs |
+
+- **Following the player costs nothing measurable:** stopped and playing are within the noise. Most of the frame time is the 100 audio players themselves.
+- **A stopped player costs nothing:** the SubtitlePlayer only processes while its player plays or is paused, and reacts to the player's signals otherwise.
+- **Switching subtitles** (new stream, playlist track or crossfade) loads the new file in 25–150 µs, depending on the file cache.

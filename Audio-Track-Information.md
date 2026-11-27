@@ -5,18 +5,97 @@ Every `AudioStream` now carries the track information of its file: title, artist
 <!-- toc -->
 **Contents**
 
-1\. [Music library list](#music-library-list)<br>
-2\. [Now playing with cover](#now-playing-with-cover)<br>
-3\. [Fields and groups](#fields-and-groups)<br>
-4\. [Format getters](#format-getters)<br>
-5\. [Where the tags come from](#where-the-tags-come-from)<br>
-6\. [Runtime and import](#runtime-and-import)<br>
-7\. [Playlists and wrapper streams](#playlists-and-wrapper-streams)<br>
-8\. [Localized titles](#localized-titles)<br>
-9\. [Platforms](#platforms)<br>
-10\. [Limitations](#limitations)<br>
-11\. [Measurements](#measurements)
+1\. [See the tags of a file](#see-the-tags-of-a-file)<br>
+2\. [Override a tag in the Import dock](#override-a-tag-in-the-import-dock)<br>
+3\. [Read the tags from code](#read-the-tags-from-code)<br>
+4\. [Music library list](#music-library-list)<br>
+5\. [Now playing with cover](#now-playing-with-cover)<br>
+6\. [Fields and groups](#fields-and-groups)<br>
+7\. [Format getters](#format-getters)<br>
+8\. [Where the tags come from](#where-the-tags-come-from)<br>
+9\. [Runtime and import](#runtime-and-import)<br>
+10\. [Playlists and wrapper streams](#playlists-and-wrapper-streams)<br>
+11\. [Localized titles](#localized-titles)<br>
+12\. [Platforms](#platforms)<br>
+13\. [Limitations](#limitations)<br>
+14\. [Measurements](#measurements)
 <!-- /toc -->
+
+## See the tags of a file
+
+1. Copy an MP3, WAV, Ogg Vorbis or Opus file with tags into your project and select it in the **FileSystem** dock. Here `night_drive.wav`.
+
+   ![FileSystem dock with night_drive.wav selected next to night_drive.png and night_drive.srt](images/Audio-Track-Information/filesystem-audio.png)
+
+2. Look at the **Inspector**. Under the waveform, one line gives the format of the audio data (`QOA · 22050 Hz · Mono · 71 kbit/s`; for an MP3 it reads like `MP3 · 44100 Hz · Stereo · 320 kbit/s`). Below the format properties of the file type, the **AudioStream** category has the groups **Track**, **Release**, **Artwork** and **Notes** with the values the importer read from the tags, and the cover as a texture. Imported files are read-only here; change the values in the Import dock (next step).
+
+   ![Inspector of night_drive.wav: waveform and the format line, then the groups Track (title, artist, album, track and disc numbers), Release (year, genre, composer, copyright), Artwork with the cover, Notes with the comment and Subtitle Path](images/Audio-Track-Information/insp-audio-stream-tags.png)
+
+## Override a tag in the Import dock
+
+1. Select the file in the FileSystem dock and open the **Import** dock (next to the Scene dock).
+2. Scroll to the group **Info**. **Read File Tags** off stores no track info at all; the other fields override the value from the file, and an empty text or `0` keeps the value from the file. Type `Midnight Roads (Remastered)` into **Album**, for example.
+
+   ![Import dock of night_drive.wav, scrolled to the Info group: Read File Tags checked, empty Title, Artist, Album, Album Artist, number fields at 0, Genre, Composer, Copyright, Comment and Subtitle Path](images/Audio-Track-Information/import-dock-info.png)
+
+3. Press **Reimport**. The Inspector now shows the new album.
+
+The overrides are stored in the `.import` file next to the audio, so they survive every re-import:
+
+```ini
+[params]
+
+info/read_file_tags=true
+info/title=""
+info/artist=""
+info/album="Midnight Roads (Remastered)"
+info/album_artist=""
+info/track_number=0
+info/track_count=0
+info/disc_number=0
+info/disc_count=0
+info/year=0
+info/genre=""
+info/composer=""
+info/copyright=""
+info/comment=""
+```
+
+There is no import option for the cover. Details of all options: [Runtime and import](#runtime-and-import).
+
+## Read the tags from code
+
+A normal `load()` gives the fields shown in the Inspector, with the audio. (`AudioStream.load_info(path)` gives the same fields without loading the audio, see the [library list](#music-library-list).)
+
+**GDScript**
+```gdscript
+var s := load("res://music/night_drive.wav") as AudioStream
+print("%s - %s (%s, %d)" % [s.artist, s.title, s.album, s.year])
+print("%s, %d Hz, %d ch, %d kbit/s, %.1f s" % [s.get_codec(), s.get_sample_rate(), s.get_channel_count(), s.get_bitrate() / 1000, s.get_length()])
+```
+
+**C#**
+```csharp
+AudioStream s = GD.Load<AudioStream>("res://music/night_drive.wav");
+GD.Print($"{s.Artist} - {s.Title} ({s.Album}, {s.Year})");
+GD.Print($"{s.GetCodec()}, {s.GetSampleRate()} Hz, {s.GetChannelCount()} ch, {s.GetBitrate() / 1000} kbit/s, {s.GetLength():0.0} s");
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<AudioStream> s = ResourceLoader::get_singleton()->load("res://music/night_drive.wav");
+UtilityFunctions::print(s->get_artist(), " - ", s->get_title(), " (", s->get_album(), ", ", s->get_year(), ")");
+UtilityFunctions::print(s->get_codec(), ", ", s->get_sample_rate(), " Hz, ", s->get_channel_count(), " ch, ", s->get_bitrate() / 1000, " kbit/s, ", s->get_length(), " s");
+```
+
+Output (without the album override):
+
+```text
+Example Band - Night Drive (Midnight Roads, 2026)
+QOA, 22050 Hz, 1 ch, 71 kbit/s, 2.0 s
+```
+
+The next two sections build on this: a music library list and a now-playing display with the cover.
 
 ## Music library list
 
@@ -235,9 +314,7 @@ void show_track(const String &p_path, AudioStreamPlayer *p_player, TextureRect *
 
 ## Fields and groups
 
-All fields are plain properties on `AudioStream`. Empty strings and `0` mean unknown. Select an imported file and the Inspector lists them in the groups Track, Release, Artwork and Notes, with the cover as a texture.
-
-![Inspector of night_drive.wav: the groups Track (title, artist, album, track and disc numbers), Release (year, genre, composer, copyright), Artwork with the cover and Notes with the comment](images/Audio-Track-Information/insp-track-info.png)
+All fields are plain properties on `AudioStream`. Empty strings and `0` mean unknown. The Inspector lists them in the groups Track, Release, Artwork and Notes, as [shown above](#see-the-tags-of-a-file).
 
 | Group | Property | Type | Notes |
 |---|---|---|---|
@@ -302,7 +379,7 @@ Details for MP3: `TRCK` and `TPOS` can be `n/total`. For `COMM`, the frame witho
 
 **At runtime**, `load_from_buffer()`, `load_from_file()` and `load("/path/to/x.mp3")` read the tags from the same bytes. There is no second file access. Turn it off with the project setting `audio/info/read_file_tags` (default on).
 
-**At import**, the importers for MP3, WAV, Ogg Vorbis and Opus read the tags once and save them in the imported resource. The Import dock has a group `info/`:
+**At import**, the importers for MP3, WAV, Ogg Vorbis and Opus read the tags once and save them in the imported resource. The Import dock has a group `info/` (see the [screenshot](#override-a-tag-in-the-import-dock)):
 
 | Option | Meaning |
 |---|---|

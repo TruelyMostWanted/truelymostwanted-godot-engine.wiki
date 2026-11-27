@@ -1,19 +1,44 @@
 # Data File Inspector
 
-Select a data file (`.csv`, `.json`, `.yaml`, `.toml`, `.ini`, `.xml`) in the FileSystem dock, and the Inspector shows a compact, read-only view of it instead of nested Array and Dictionary editors: a summary, the parse status, the issues of its [data schema](Data-Schemas), and a preview of the data. The same view appears for a format resource saved in a `.tres` or embedded in a scene. Editing stays in the text editor and in the CSV Table dock.
-
-![Inspector of units.csv: summary, three schema issues, buttons and a table of four rows](images/CSV/insp-csv.png)
+Click a data file (`.csv`, `.json`, `.yaml`, `.toml`, `.ini`, `.xml`) in the FileSystem dock and the Inspector shows a compact, read-only view of it: a summary, the parse status, the issues of its [data schema](Data-Schemas) and a preview of the data, instead of nested Array and Dictionary editors. The same view appears for a format resource saved in a `.tres` or embedded in a scene. Editing stays in the text editor and in the CSV Table dock ([CSV](CSV)).
 
 <!-- toc -->
 **Contents**
 
-1\. [What the view shows](#what-the-view-shows)<br>
-2\. [Large files](#large-files)<br>
-3\. [The data stays scriptable](#the-data-stays-scriptable)<br>
-4\. [Platforms](#platforms)<br>
-5\. [Further](#further)<br>
-6\. [Measurements](#measurements)
+1\. [Open a file](#open-a-file)<br>
+2\. [What the view shows](#what-the-view-shows)<br>
+3\. [Search, errors and the CSV table](#search-errors-and-the-csv-table)<br>
+4\. [Large files](#large-files)<br>
+5\. [The same data from code](#the-same-data-from-code)<br>
+6\. [A data check before the game starts](#a-data-check-before-the-game-starts)<br>
+7\. [Platforms](#platforms)<br>
+8\. [Further](#further)<br>
+9\. [Measurements](#measurements)
 <!-- /toc -->
+
+## Open a file
+
+1. Open the **FileSystem** dock and click a data file once, here `enemies.json`.
+
+   ![FileSystem dock with the folder data and enemies.json selected](images/Data-File-Inspector/filesystem-data.png)
+
+2. Look at the **Inspector**. The summary says what the file is, the status says whether it parsed, and the tree shows the data.
+
+   ![Inspector of enemies.json: summary JSON Dictionary with 2 keys, Parsed, buttons Open as Text and Validate, a search field and a tree with enemies and boss](images/JSON/insp-json.png)
+
+3. Click the arrow next to `enemies` to open it. Children are created when you open an entry, so even a huge file stays fast.
+
+The file is an ordinary text file, nothing is imported or generated:
+
+```json
+{
+	"enemies": [
+		{ "name": "Slime", "hp": 12, "speed": 1.5, "drops": ["gel"] },
+		{ "name": "Bat", "hp": 6, "speed": 4.0, "flying": true }
+	],
+	"boss": null
+}
+```
 
 ## What the view shows
 
@@ -27,9 +52,35 @@ Select a data file (`.csv`, `.json`, `.yaml`, `.toml`, `.ini`, `.xml`) in the Fi
 | Search | Above the tree: shows only the entries whose key or value contains the text (not case-sensitive), with their parents opened, at most 100 matches. Clear the field to browse again. |
 | Raw Properties | Shows the default editors of the stored properties too (`data`, and `header` of CSV), for debugging or to edit a format resource in a `.tres`. The setting holds for all data files until the editor closes. |
 
-XML is shown as elements instead of the stored dictionaries: the tag is the key, attributes are children named `@name`, text between elements is `#text`, and an element shows its text, or its attributes when it has no text.
+## Search, errors and the CSV table
 
-![Inspector of level.xml: the level element with @name, @time, two spawn elements and music](images/XML/insp-xml.png)
+**Search.** Type into the field above the tree; only matching entries stay, with their parents opened.
+
+![The search field with slime typed: enemies, entry 0 and its name Slime are shown, 1 match](images/Data-File-Inspector/insp-json-search.png)
+
+**A broken file.** A parse error shows in red with line and column, and the tree stays empty. **Open as Text** opens the file in the script editor at the file.
+
+![Inspector of broken.json: Parse error at line 4, Expected a comma, buttons Open as Text and Validate, an empty tree](images/Data-File-Inspector/insp-json-broken.png)
+
+**Schema issues.** List a schema for the file in **Project Settings > Filesystem > Data > Schema Files** (see [Data Schemas](Data-Schemas)); the status line then says `Matches schema ...` or lists the issues. This `units.csv` has three bad values in the last row. Double-click an issue to open the line in the script editor, fix it and press **Validate**.
+
+```text
+name,class,hp,ranged
+knight,warrior,100,false
+archer,ranger,60,true
+mage,caster,45,true
+ghost,unknown,500,maybe
+```
+
+![Inspector of units.csv: summary CSV 4 rows 4 columns, Schema units_schema.tres 3 issues, buttons Open as Text, Open in Table and Validate, three issues and a table with four rows](images/Data-File-Inspector/insp-csv.png)
+
+**Open in Table** (CSV only) opens the same file in the CSV Table dock, with the bad cells in red.
+
+![CSV Table dock with units.csv, the bad cells in red](images/CSV/csv-table-dock.png)
+
+**XML** is shown as elements instead of the stored dictionaries: the tag is the key, attributes are children named `@name`, text between elements is `#text`, and an element shows its text, or its attributes when it has no text.
+
+![Inspector of level.xml: the level element with @name, @time, two spawn elements and music](images/Data-File-Inspector/insp-xml.png)
 
 ## Large files
 
@@ -40,7 +91,7 @@ The view stays fast for big files because it creates only what is visible:
 - A schema is checked automatically only for files up to 256 KiB. Larger files show `press Validate`, so opening them never waits for the check.
 - The search walks the whole data once per search text, 0.3 s after the last key press.
 
-## The data stays scriptable
+## The same data from code
 
 The view only hides the editors. `data` and `header` are still stored and work from scripts:
 
@@ -87,6 +138,95 @@ void print_data() {
 }
 ```
 
+## A data check before the game starts
+
+The Inspector marks the issues in the editor; a game calls `validate()` itself. This script runs the same check on `units.csv` and reads `enemies.json`. Row and column are 0-based (row 3 is `ghost`).
+
+**GDScript**
+```gdscript
+extends Node
+
+func _ready() -> void:
+	var units := load("res://data/units.csv") as CSV
+	var schema := load("res://data/units_schema.tres") as DataSchema
+	var result := units.validate(schema)
+	print("%d issues" % result.get_issue_count())
+	for i in result.get_issue_count():
+		print("row %d, column %d: %s" % [result.get_issue_row(i), result.get_issue_column(i), result.get_issue_message(i)])
+
+	var enemies := load("res://data/enemies.json") as JSON
+	for enemy in enemies.data["enemies"]:
+		print(enemy["name"], " ", enemy["hp"])
+```
+
+**C#**
+```csharp
+using Godot;
+
+public partial class DataCheck : Node
+{
+    public override void _Ready()
+    {
+        var units = GD.Load<Csv>("res://data/units.csv");
+        var schema = GD.Load<DataSchema>("res://data/units_schema.tres");
+        DataValidation result = units.Validate(schema);
+        GD.Print($"{result.GetIssueCount()} issues");
+        for (int i = 0; i < result.GetIssueCount(); i++)
+        {
+            GD.Print($"row {result.GetIssueRow(i)}, column {result.GetIssueColumn(i)}: {result.GetIssueMessage(i)}");
+        }
+
+        var enemies = GD.Load<Json>("res://data/enemies.json");
+        foreach (Variant enemy in enemies.Data.AsGodotDictionary()["enemies"].AsGodotArray())
+        {
+            var e = enemy.AsGodotDictionary();
+            GD.Print(e["name"], " ", e["hp"]);
+        }
+    }
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/csv.hpp>
+#include <godot_cpp/classes/data_schema.hpp>
+#include <godot_cpp/classes/data_validation.hpp>
+#include <godot_cpp/classes/json.hpp>
+#include <godot_cpp/classes/resource_loader.hpp>
+#include <godot_cpp/variant/utility_functions.hpp>
+
+using namespace godot;
+
+void check_data() {
+	ResourceLoader *loader = ResourceLoader::get_singleton();
+	Ref<CSV> units = loader->load("res://data/units.csv");
+	Ref<DataSchema> schema = loader->load("res://data/units_schema.tres");
+	Ref<DataValidation> result = units->validate(schema);
+	UtilityFunctions::print(result->get_issue_count(), " issues");
+	for (int i = 0; i < result->get_issue_count(); i++) {
+		UtilityFunctions::print("row ", result->get_issue_row(i), ", column ", result->get_issue_column(i), ": ", result->get_issue_message(i));
+	}
+
+	Ref<JSON> enemies = loader->load("res://data/enemies.json");
+	Array list = Dictionary(enemies->get_data())["enemies"];
+	for (int i = 0; i < list.size(); i++) {
+		Dictionary enemy = list[i];
+		UtilityFunctions::print(enemy["name"], " ", enemy["hp"]);
+	}
+}
+```
+
+Output:
+
+```text
+3 issues
+row 3, column 1: "class": "unknown" is not one of: warrior,ranger,caster.
+row 3, column 2: "hp": 500 is outside the range 1.0 to 200.0.
+row 3, column 3: "ranged" must be of type bool, not "maybe".
+Slime 12.0
+Bat 6.0
+```
+
 ## Platforms
 
 Editor only (Windows, Linux, macOS, and the Android editor). Nothing changes at runtime, so exports, Web included, are not affected.
@@ -94,7 +234,7 @@ Editor only (Windows, Linux, macOS, and the Android editor). Nothing changes at 
 ## Further
 
 - The view is a viewer: edit data files as text ([CSV](CSV), [JSON](JSON), [YAML](YAML), [TOML](TOML), [INI](INI), [XML](XML)) or in the CSV Table dock.
-- No class reference: the view has no API of its own. The formats: [TextDataFormat](Class-TextDataFormat), [CSV](Class-CSV), [JSON](Class-JSON), [YAML](Class-YAML), [TOML](Class-TOML), [INI](Class-INI), [XML](Class-XML).
+- No class reference: the view has no API of its own. The formats: [TextDataFormat](Class-TextDataFormat), [CSV](Class-CSV), [JSON](Class-JSON), [YAML](Class-YAML), [TOML](Class-TOML), [INI](Class-INI), [XML](Class-XML); the check: [DataSchema](Class-DataSchema), [DataValidation](Class-DataValidation).
 
 Issues: #361; builds on #268, #277, #278, #279
 

@@ -295,6 +295,8 @@
 - [TTSPersonaSettings](Class-TTSPersonaSettings)
 - [TTSPersonaSettingsServer](Class-TTSPersonaSettingsServer)
 - [TTSServer](Class-TTSServer)
+- [VideoStream](Class-VideoStream)
+- [VideoStreamPlayer](Class-VideoStreamPlayer)
 - [VideoStreamWebm](Class-VideoStreamWebm)
 - [ViewportServer](Class-ViewportServer)
 - [WindowSettings](Class-WindowSettings)
