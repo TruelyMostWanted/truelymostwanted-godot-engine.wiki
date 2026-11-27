@@ -59,7 +59,7 @@ Only the radio keeps me company.
 
 **On the player.** The player's own **Subtitle Path** (next to **Stream**) wins over the stream's. Use it for one-off lines with a shared stream.
 
-![Inspector of the AudioStreamPlayer Voice: the Add SubtitlePlayer button, Stream night_drive.wav and Subtitle Path res://editor_shots/audio2/night_drive.srt](images/Subtitle-Player/insp-audio-player-subtitle.png)
+![Inspector of the AudioStreamPlayer Voice after Add SubtitlePlayer: the Select SubtitlePlayer button, Stream night_drive.wav and Subtitle Path res://subtitle-player/resources/night_drive.srt](images/Subtitle-Player/insp-audio-player-subtitle.png)
 
 **Sidecar.** No setup: put `voice.srt` next to `voice.wav`. With the export mode "Export selected resources", add `*.srt, *.vtt` (and the other subtitle extensions you use) to the filter for non-resource files, otherwise the files are missing in the PCK; sidecar files need this too.
 
@@ -96,7 +96,7 @@ voice->play();
 ## Add a SubtitlePlayer
 
 1. Select the `AudioStreamPlayer` (or `AudioStreamPlayer2D`, `AudioStreamPlayer3D`, `VideoStreamPlayer`) in the Scene dock.
-2. Click **Add SubtitlePlayer** at the top of its Inspector (the button in the screenshot above). It adds a child `SubtitlePlayer` with `sync_node` set to `..`; undo and redo work. Once the player has one, the button reads **Select SubtitlePlayer** and selects it instead of adding a second one.
+2. Click **Add SubtitlePlayer** at the top of its Inspector (in the screenshot above it already reads **Select SubtitlePlayer**). It adds a child `SubtitlePlayer` with `sync_node` set to `..`; undo and redo work. Once the player has one, the button reads **Select SubtitlePlayer** and selects it instead of adding a second one.
 
    ![Scene dock: Cutscene with the child Voice, its child SubtitlePlayer, and a SubtitleLabel](images/Subtitle-Player/scene-tree-subtitle-player.png)
 
