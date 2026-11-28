@@ -29,19 +29,20 @@ Plays [Subtitle](Class-Subtitle)s on tracks and reports which texts are visible.
 &emsp;7.2\. [enabled](#enabled)<br>
 8\. [Method Descriptions](#method-descriptions)<br>
 &emsp;8.1\. [get_active_segments](#get_active_segments)<br>
-&emsp;8.2\. [get_display_text](#get_display_text)<br>
-&emsp;8.3\. [get_track_ids](#get_track_ids)<br>
-&emsp;8.4\. [get_track_subtitle](#get_track_subtitle)<br>
-&emsp;8.5\. [get_track_text](#get_track_text)<br>
-&emsp;8.6\. [get_track_time](#get_track_time)<br>
-&emsp;8.7\. [is_paused](#is_paused)<br>
-&emsp;8.8\. [is_playing](#is_playing)<br>
-&emsp;8.9\. [pause](#pause)<br>
-&emsp;8.10\. [play](#play)<br>
-&emsp;8.11\. [resume](#resume)<br>
-&emsp;8.12\. [seek](#seek)<br>
-&emsp;8.13\. [stop](#stop)<br>
-&emsp;8.14\. [stop_all](#stop_all)
+&emsp;8.2\. [get_display_speaker](#get_display_speaker)<br>
+&emsp;8.3\. [get_display_text](#get_display_text)<br>
+&emsp;8.4\. [get_track_ids](#get_track_ids)<br>
+&emsp;8.5\. [get_track_subtitle](#get_track_subtitle)<br>
+&emsp;8.6\. [get_track_text](#get_track_text)<br>
+&emsp;8.7\. [get_track_time](#get_track_time)<br>
+&emsp;8.8\. [is_paused](#is_paused)<br>
+&emsp;8.9\. [is_playing](#is_playing)<br>
+&emsp;8.10\. [pause](#pause)<br>
+&emsp;8.11\. [play](#play)<br>
+&emsp;8.12\. [resume](#resume)<br>
+&emsp;8.13\. [seek](#seek)<br>
+&emsp;8.14\. [stop](#stop)<br>
+&emsp;8.15\. [stop_all](#stop_all)
 <!-- /toc -->
 
 ## Description
@@ -97,6 +98,7 @@ public override void _Ready()
 | Return | Signature |
 |---|---|
 | `SubtitleSegment[]` | [get_active_segments](#get_active_segments)(track_id: `int`) const |
+| `String` | [get_display_speaker](#get_display_speaker)(subtitle: `Subtitle`, segment: `SubtitleSegment`) const |
 | `String` | [get_display_text](#get_display_text)(subtitle: `Subtitle`, segment: `SubtitleSegment`, bbcode: `bool` = `false`) const |
 | `PackedInt32Array` | [get_track_ids](#get_track_ids)() const |
 | `Subtitle` | [get_track_subtitle](#get_track_subtitle)(track_id: `int`) const |
@@ -185,6 +187,11 @@ If `false`, no segment is shown: tracks keep running and finish, but emit no `se
 `SubtitleSegment[]` **get_active_segments**(track_id: `int`) const
 
 Returns the segments of track `track_id` that are visible now, in the order of the subtitle.
+
+### get_display_speaker
+`String` **get_display_speaker**(subtitle: `Subtitle`, segment: `SubtitleSegment`) const
+
+Returns the speaker name to show for `segment`: translated in the translation domain `"subtitles"` with the translation context `"speaker"` (the locale of the subtitles channel) if [`Subtitle.auto_translate`](Class-Subtitle#auto_translate) of `subtitle` is enabled, else `SubtitleSegment.speaker` as it is. `subtitle` may be `null`.
 
 ### get_display_text
 `String` **get_display_text**(subtitle: `Subtitle`, segment: `SubtitleSegment`, bbcode: `bool` = `false`) const

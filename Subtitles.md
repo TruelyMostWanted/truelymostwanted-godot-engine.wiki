@@ -20,8 +20,10 @@ To follow along, open the folder `subtitles/` of the [test project](https://gith
 &emsp;9.2\. [Translation keys in subtitles](#translation-keys-in-subtitles)<br>
 &emsp;9.3\. [One subtitle file per language](#one-subtitle-file-per-language)<br>
 &emsp;9.4\. [Extracting subtitle texts (POT)](#extracting-subtitle-texts-pot)<br>
+&emsp;9.5\. [Speaker names](#speaker-names)<br>
 10\. [Checking a subtitle](#checking-a-subtitle)<br>
-11\. [Further](#further)
+11\. [Further](#further)<br>
+12\. [Measurements](#measurements)
 <!-- /toc -->
 
 ## How it works
@@ -106,7 +108,7 @@ String ttml = subtitle->to_text(Subtitle::FORMAT_TTML);
 
 ## Editing in the Inspector
 
-A `Subtitle` shows its segments as a table under the class header: start time and the text as the player sees it. Hover a row for end time, duration and kind; double-click it to edit the segment. Rows with problems are highlighted (invalid times, empty text, overlaps, more than 20 characters per second). **Add Segment** adds a two-second segment after the last one, **Sort by Time** sorts the list; both can be undone. Save as `.tres` to keep every property (speaker, kind, placement, translation context), or as `.srt` to share the file with video tools. Saving to a subtitle file writes the times with `time_offset` applied (the Inspector notes this), and SubRip leaves out segments without text.
+A `Subtitle` shows its segments as a table under the class header: start time and the text as the player sees it. Hover a row for end time, duration and kind; double-click it to edit the segment. Rows with problems are highlighted (invalid times, empty text, overlaps, more than 20 characters per second). **Add Segment** adds a two-second segment after the last one, **Sort by Time** sorts the list; both can be undone. Save as `.tres` to keep every property (speaker, kind, placement, translation context), or as `.srt` to share the file with video tools. Saving to a subtitle file writes the times with `time_offset` applied (the Inspector notes this), and SubRip leaves out segments without text. The table updates its rows in place: a change of one segment touches only the cells that changed, so the selection and the scroll position stay, also with thousands of segments (see [Measurements](#measurements)). For timing work, the [Subtitles Dock](Subtitles-Dock) is the full editor.
 
 ![Inspector of a Subtitle with eight segments of every kind: narration, dialog with speaker, sound in brackets, reaction, music and lyrics between notes, on-screen text](images/Subtitles/insp-subtitle-table.png)
 
@@ -382,6 +384,47 @@ TypedArray<PackedStringArray> entries = subtitle->get_translatable_strings();
 
 Extraction does not depend on `auto_translate`: the file is in the POT list because you put it there. Files for "one file per language" need no POT.
 
+### Speaker names
+
+With `auto_translate` on, `SubtitleLabel` and `SubtitleServer.get_display_speaker()` also translate speaker names, in the domain `subtitles` with the translation context `speaker`. `get_translatable_strings()` lists every speaker of the dialog lines once, so the POT generation writes them:
+
+```
+msgctxt "speaker"
+msgid "Anna"
+msgstr ""
+```
+
+Translate `Anna` in the `.po` file, put the translation into the `subtitles` domain (for example with a `TextLocalizationCatalog` on the `subtitles` channel), and the label shows the name in the language of the subtitles channel.
+
+**GDScript**
+```gdscript
+var german := Translation.new()
+german.locale = "de"
+german.add_message(&"Anna", &"Annchen", &"speaker")
+TranslationServer.get_or_add_domain(&"subtitles").add_translation(german)
+TranslationServer.set_locale_for(&"subtitles", "de")
+print(SubtitleServer.get_display_speaker(subtitle, segment)) # Annchen
+```
+
+**C#**
+```csharp
+var german = new Translation { Locale = "de" };
+german.AddMessage("Anna", "Annchen", "speaker");
+TranslationServer.GetOrAddDomain("subtitles").AddTranslation(german);
+TranslationServer.SetLocaleFor("subtitles", "de");
+GD.Print(SubtitleServer.GetDisplaySpeaker(subtitle, segment)); // Annchen
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<Translation> german;
+german.instantiate();
+german->set_locale("de");
+german->add_message("Anna", "Annchen", "speaker");
+TranslationServer::get_singleton()->get_or_add_domain("subtitles")->add_translation(german);
+TranslationServer::get_singleton()->set_locale_for("subtitles", "de");
+```
+
 ## Checking a subtitle
 
 `validate()` returns a `SubtitleValidation` with the indices of segments with invalid times, empty texts, overlaps and too much text for their duration:
@@ -432,6 +475,13 @@ if (!check->is_valid()) {
 - Play a subtitle in a scene without timing code: [Subtitle Player](Subtitle-Player)
 - Show subtitles with one node: [Subtitle Display](Subtitle-Display); edit them in the editor: [Subtitles Dock](Subtitles-Dock)
 - Classes: [Subtitle](Class-Subtitle), [SubtitleLabel](Class-SubtitleLabel), [SubtitleSegment](Class-SubtitleSegment), [SubtitleValidation](Class-SubtitleValidation), [SubtitleServer](Class-SubtitleServer)
-- Issues: [#323](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/323), [#324](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/324), [#227](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/227), [#233](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/233) (formats), tracker [#230](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/230)
+- Issues: [#445](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/445), [#323](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/323), [#324](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/324), [#227](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/227), [#233](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/233) (formats), tracker [#230](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/230)
 - Test project: [`subtitles`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/subtitles) (a sample file in every format)
 
+## Measurements
+
+Windows editor build, a subtitle with 2000 segments open in the Inspector, extra time per segment edit in the Inspector table (#445):
+
+| Action | Before | After |
+|---|---|---|
+| One segment changed | 104 ms | 17 ms (median of 5, incl. 2 frames) |

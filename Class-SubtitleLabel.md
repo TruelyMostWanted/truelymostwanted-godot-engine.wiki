@@ -20,8 +20,10 @@ A ready-made subtitle line that shows the segments of a [SubtitlePlayer](Class-S
 &emsp;5.6\. [horizontal_alignment](#horizontal_alignment)<br>
 &emsp;5.7\. [mouse_filter](#mouse_filter)<br>
 &emsp;5.8\. [player](#player)<br>
-&emsp;5.9\. [show_speaker_names](#show_speaker_names)<br>
-&emsp;5.10\. [speaker_colors](#speaker_colors)<br>
+&emsp;5.9\. [preview_speaker](#preview_speaker)<br>
+&emsp;5.10\. [preview_text](#preview_text)<br>
+&emsp;5.11\. [show_speaker_names](#show_speaker_names)<br>
+&emsp;5.12\. [speaker_colors](#speaker_colors)<br>
 6\. [Method Descriptions](#method-descriptions)<br>
 &emsp;6.1\. [get_display_font_size](#get_display_font_size)<br>
 &emsp;6.2\. [get_subtitle_text](#get_subtitle_text)<br>
@@ -33,6 +35,8 @@ A ready-made subtitle line that shows the segments of a [SubtitlePlayer](Class-S
 Point `player` at a [SubtitlePlayer](Class-SubtitlePlayer) and the label shows the segments that are visible now, one line each, in the order they started. The text of each line is [`SubtitleServer.get_display_text()`](Class-SubtitleServer#get_display_text): translated through the subtitles channel when [`Subtitle.auto_translate`](Class-Subtitle#auto_translate) is enabled, and decorated by [`SubtitleSegment.kind`](Class-SubtitleSegment#kind) (`[Applause]`, music notes, italics for off-screen and narration). Dialog lines get the speaker's name in front (`show_speaker_names`) and the speaker's color (`speaker_colors`).
 
 With `follow_accessibility_settings`, the label shows nothing while [`AccessibilitySettings.subtitles_enabled`](Class-AccessibilitySettings#subtitles_enabled) is off, drops closed captions while [`AccessibilitySettings.captions_enabled`](Class-AccessibilitySettings#captions_enabled) is off, and its text size is `font_size` scaled by [`AccessibilitySettings.subtitle_scale`](Class-AccessibilitySettings#subtitle_scale) and [`AccessibilitySettings.font_size_factor`](Class-AccessibilitySettings#font_size_factor) (see [`AccessibilitySettingsServer.scale_subtitle_font_size()`](Class-AccessibilitySettingsServer#scale_subtitle_font_size)). [`SubtitleServer.captions_enabled`](Class-SubtitleServer#captions_enabled) set to `false` drops closed captions (sounds, reactions, music, lyrics), and [`SubtitleServer.enabled`](Class-SubtitleServer#enabled) set to `false` hides all lines. The label updates at once when any of these change, and when the locale of the `subtitles` channel changes (`TranslationServer.set_locale_for()`). The lines are translated only in the `subtitles` domain: [`Node.auto_translate_mode`](Class-Node#auto_translate_mode) is `Node.AUTO_TRANSLATE_MODE_DISABLED` and read-only.
+
+With `Subtitle.auto_translate` enabled, speaker names are translated like the texts, in the domain `subtitles` with the context `speaker` (see [`SubtitleServer.get_display_speaker()`](Class-SubtitleServer#get_display_speaker)). In the editor the label shows a sample line while no real line is visible: `preview_speaker` and `preview_text`.
 
 The label writes `RichTextLabel.text` itself: the text is not saved with the scene and is read-only in the Inspector. `speaker_colors` is read when it is assigned: assign a new dictionary instead of changing the returned one, or call `refresh()`. While the game runs, the label hides itself while no line is shown, so a background [StyleBox](https://docs.godotengine.org/en/stable/classes/class_stylebox.html) (theme item `normal`) disappears with the text; to hide subtitles yourself, hide a parent node. Style it like any [RichTextLabel](https://docs.godotengine.org/en/stable/classes/class_richtextlabel.html) (fonts, outline, shadow, background). [`SubtitleSegment.placement`](Class-SubtitleSegment#placement) is not applied: place the label where you want subtitles.
 
@@ -78,6 +82,8 @@ public override void _Ready()
 | `HorizontalAlignment` | [horizontal_alignment](#horizontal_alignment) | `1` |
 | `Control.MouseFilter` | [mouse_filter](#mouse_filter) | `2` |
 | `NodePath` | [player](#player) | `NodePath("")` |
+| `StringName` | [preview_speaker](#preview_speaker) | `&"Speaker"` |
+| `String` | [preview_text](#preview_text) | `"The subtitle line appears here."` |
 | `bool` | [show_speaker_names](#show_speaker_names) | `true` |
 | `Dictionary[StringName, Color]` | [speaker_colors](#speaker_colors) | `{}` |
 
@@ -136,6 +142,20 @@ The base text size in pixels, before the accessibility scale. It applies to ever
 - `NodePath get_player()`
 
 The [SubtitlePlayer](Class-SubtitlePlayer) whose segments are shown. It is resolved when the label is ready, so the player can come later in the scene, and again when the label re-enters the tree or the player leaves it.
+
+### preview_speaker
+`StringName` **preview_speaker** = `&"Speaker"`
+- `void set_preview_speaker(value: StringName)`
+- `StringName get_preview_speaker()`
+
+The speaker of the sample line that the label shows in the editor. It uses `show_speaker_names` and the entry of `speaker_colors`.
+
+### preview_text
+`String` **preview_text** = `"The subtitle line appears here."`
+- `void set_preview_text(value: String)`
+- `String get_preview_text()`
+
+The text of the sample line that the label shows in the editor, so you can place and style the label without playing a subtitle. The preview is shown only in the editor and only while no real line is visible; a running game never shows it.
 
 ### show_speaker_names
 `bool` **show_speaker_names** = `true`

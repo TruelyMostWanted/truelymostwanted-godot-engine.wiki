@@ -13,11 +13,12 @@ To follow along, open the folder `subtitle-display/` of the [test project](https
 4\. [Following the accessibility settings](#following-the-accessibility-settings)<br>
 5\. [Captions](#captions)<br>
 6\. [Visibility](#visibility)<br>
-7\. [Languages](#languages)<br>
-8\. [Moving and removing](#moving-and-removing)<br>
-9\. [Overlapping lines](#overlapping-lines)<br>
-10\. [Platforms](#platforms)<br>
-11\. [Further](#further)
+7\. [Preview in the editor](#preview-in-the-editor)<br>
+8\. [Languages](#languages)<br>
+9\. [Moving and removing](#moving-and-removing)<br>
+10\. [Overlapping lines](#overlapping-lines)<br>
+11\. [Platforms](#platforms)<br>
+12\. [Further](#further)
 <!-- /toc -->
 
 ## How it works
@@ -149,9 +150,42 @@ UtilityFunctions::print(label->get_subtitle_text());
 
 While the game runs, the label hides itself while no line is shown, so a background style box disappears with the text. To hide subtitles yourself, hide a parent node: the label's own `visible` is managed by the label. In the editor the label stays visible so you can place and style it.
 
+## Preview in the editor
+
+While you edit a scene, a `SubtitleLabel` shows a sample line, so you can place and style it without playing anything. Set it in the Inspector under **Preview**: `preview_speaker` (default `Speaker`, uses `show_speaker_names` and `speaker_colors`) and `preview_text` (default `The subtitle line appears here.`). The preview shows only in the editor and only while no real line is visible; a running game never shows it.
+
+![The Preview group of a SubtitleLabel in the Inspector](images/Subtitles/insp-subtitle-label-preview.png)
+
+Here the preview line "Anna: Where did you put the map?" sits in the 2D editor, in the color of `speaker_colors`.
+
+![A SubtitleLabel in the 2D editor showing the preview line in the speaker's color](images/Subtitles/label-editor-preview.png)
+
+**GDScript**
+```gdscript
+var label := SubtitleLabel.new()
+label.preview_speaker = &"Anna"
+label.preview_text = "Where are we?"
+label.speaker_colors = { &"Anna": Color.GOLD }
+```
+
+**C#**
+```csharp
+var label = new SubtitleLabel();
+label.PreviewSpeaker = "Anna";
+label.PreviewText = "Where are we?";
+label.SpeakerColors = new Godot.Collections.Dictionary<StringName, Color> { { "Anna", Colors.Gold } };
+```
+
+**C++ (GDExtension)**
+```cpp
+SubtitleLabel *label = memnew(SubtitleLabel);
+label->set_preview_speaker("Anna");
+label->set_preview_text("Where are we?");
+```
+
 ## Languages
 
-The lines follow the locale of the `subtitles` channel when `Subtitle.auto_translate` is on (see [Subtitle languages](Subtitles#translating-subtitles)). A change of that locale updates the line on screen at once. The label translates only there: its `auto_translate_mode` is `Disabled` and read-only, so a line is never translated a second time in the interface domain.
+The lines follow the locale of the `subtitles` channel when `Subtitle.auto_translate` is on (see [Subtitle languages](Subtitles#translating-subtitles)). A change of that locale updates the line on screen at once. Speaker names are translated too, in the same domain with the context `speaker` (see [speaker names](Subtitles#speaker-names)). The label translates only there: its `auto_translate_mode` is `Disabled` and read-only, so a line is never translated a second time in the interface domain.
 
 ## Moving and removing
 
@@ -184,4 +218,4 @@ Segments that overlap in time are shown together, one line each, the one that st
 - Class reference: [SubtitleLabel](Class-SubtitleLabel), [SubtitlePlayer](Class-SubtitlePlayer), [SubtitleServer](Class-SubtitleServer), [AccessibilitySettingsServer](Class-AccessibilitySettingsServer).
 - Guides: [Subtitles](Subtitles), [Subtitle player](Subtitle-Player), [Accessibility settings](Accessibility-Settings), [Subtitle languages](Subtitles#translating-subtitles).
 
-Issue: #324
+Issues: #324, #445

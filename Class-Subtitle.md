@@ -30,12 +30,15 @@ A timed list of texts: subtitles and closed captions.
 &emsp;7.9\. [get_translatable_strings](#get_translatable_strings)<br>
 &emsp;7.10\. [load_from_file](#load_from_file)<br>
 &emsp;7.11\. [load_from_text](#load_from_text)<br>
-&emsp;7.12\. [remove_segment](#remove_segment)<br>
-&emsp;7.13\. [save_to_file](#save_to_file)<br>
-&emsp;7.14\. [shift_times](#shift_times)<br>
-&emsp;7.15\. [sort_segments](#sort_segments)<br>
-&emsp;7.16\. [to_text](#to_text)<br>
-&emsp;7.17\. [validate](#validate)
+&emsp;7.12\. [merge_segments](#merge_segments)<br>
+&emsp;7.13\. [remove_segment](#remove_segment)<br>
+&emsp;7.14\. [save_to_file](#save_to_file)<br>
+&emsp;7.15\. [shift_times](#shift_times)<br>
+&emsp;7.16\. [sort_segments](#sort_segments)<br>
+&emsp;7.17\. [split_segment](#split_segment)<br>
+&emsp;7.18\. [sync_times](#sync_times)<br>
+&emsp;7.19\. [to_text](#to_text)<br>
+&emsp;7.20\. [validate](#validate)
 <!-- /toc -->
 
 ## Description
@@ -95,10 +98,13 @@ voice.Play();
 | `PackedStringArray[]` | [get_translatable_strings](#get_translatable_strings)() const |
 | `Error` | [load_from_file](#load_from_file)(path: `String`) |
 | `Error` | [load_from_text](#load_from_text)(text: `String`, format: `Format`) |
+| `Error` | [merge_segments](#merge_segments)(index: `int`, count: `int` = `2`) |
 | `void` | [remove_segment](#remove_segment)(index: `int`) |
 | `Error` | [save_to_file](#save_to_file)(path: `String`) const |
 | `void` | [shift_times](#shift_times)(seconds: `float`) |
 | `void` | [sort_segments](#sort_segments)() |
+| `int` | [split_segment](#split_segment)(index: `int`, time: `float`) |
+| `void` | [sync_times](#sync_times)(first_time: `float`, first_target: `float`, second_time: `float`, second_target: `float`) |
 | `String` | [to_text](#to_text)(format: `Format`) const |
 | `SubtitleValidation` | [validate](#validate)(max_characters_per_second: `float` = `20.0`) const |
 
@@ -190,7 +196,7 @@ Returns the earliest [`SubtitleSegment.start_time`](Class-SubtitleSegment#start_
 ### get_translatable_strings
 `PackedStringArray[]` **get_translatable_strings**() const
 
-Returns one entry per segment with text, for POT generation: `[text, context, "", comment]` with [`SubtitleSegment.translation_context`](Class-SubtitleSegment#translation_context) as the context and `"Speaker: name"` as the translator comment when [`SubtitleSegment.speaker`](Class-SubtitleSegment#speaker) is set. The editor uses it for subtitle files (`.srt`, `.vtt`, ...) and `Subtitle` resources added to the POT generation list (**Project Settings > Localization > POT Generation**). The entries do not depend on `auto_translate`.
+Returns one entry per segment with text, then one per speaker, for POT generation: `[text, context, "", comment]` with [`SubtitleSegment.translation_context`](Class-SubtitleSegment#translation_context) as the context and `"Speaker: name"` as the translator comment when [`SubtitleSegment.speaker`](Class-SubtitleSegment#speaker) is set. The editor uses it for subtitle files (`.srt`, `.vtt`, ...) and `Subtitle` resources added to the POT generation list (**Project Settings > Localization > POT Generation**). After the segment entries come the speakers: one entry per speaker of the dialog lines, `[name, "speaker", "", "Speaker name"]`, translated by `SubtitleLabel` and `SubtitleServer.get_display_speaker()`. Captions have no speaker name, so none is listed for them. The entries do not depend on `auto_translate`.
 
 ### load_from_file
 `Error` **load_from_file**(path: `String`)
@@ -201,6 +207,21 @@ Replaces the segments with those of the subtitle file at `path` and resets `time
 `Error` **load_from_text**(text: `String`, format: `Format`)
 
 Replaces the segments with those read from `text` and resets `time_offset` to `0.0`. Cues that can't be read are skipped. Returns `ERR_PARSE_ERROR` if `text` has content but not a single cue could be read; the subtitle is then unchanged.
+
+### merge_segments
+`Error` **merge_segments**(index: `int`, count: `int` = `2`)
+
+Merges `count` consecutive segments, starting at `index`, into the segment at `index`: it spans from the earliest start to the latest end, and its text is the texts of all merged segments, one per line. Speaker, kind and the other properties of the first segment are kept; the other segments are removed. Returns `ERR_INVALID_PARAMETER` if `count` is less than 2 or the range is outside the list.
+
+**GDScript**
+```gdscript
+subtitle.merge_segments(0) # The first two segments become one.
+```
+
+**C#**
+```csharp
+subtitle.MergeSegments(0); // The first two segments become one.
+```
 
 ### remove_segment
 `void` **remove_segment**(index: `int`)
@@ -215,12 +236,34 @@ Writes the subtitle to `path` in the format of its extension (see `Format`), lik
 ### shift_times
 `void` **shift_times**(seconds: `float`)
 
-Adds `seconds` to the start and end time of every segment. Unlike `time_offset`, this changes the segments themselves.
+Adds `seconds` to the start and end time of every segment. Unlike `time_offset`, this changes the segments themselves. See also `sync_times()`.
 
 ### sort_segments
 `void` **sort_segments**()
 
 Sorts the segments by start time, then by end time. Segments with the same times keep their order.
+
+### split_segment
+`int` **split_segment**(index: `int`, time: `float`)
+
+Splits the segment at `index` at `time`, which must lie between its start and end time. The segment ends at `time`; a copy of it (same speaker, kind, placement and translation context) starts there and is inserted after it. The text is divided at the line break nearest to where `time` falls within the segment, else at the nearest space; a text without either stays in the first segment. Returns the index of the new segment, or `-1` if the segment or the time is invalid.
+
+### sync_times
+`void` **sync_times**(first_time: `float`, first_target: `float`, second_time: `float`, second_target: `float`)
+
+Two-point sync: moves and stretches all segment times so that `first_time` becomes `first_target` and `second_time` becomes `second_target`, with every other time mapped linearly between them. Use it for a subtitle that drifts against its audio or video, for example one made for a different frame rate: pick an early and a late segment and the times at which they should start. `second_time` must differ from `first_time`, and the targets must keep the order of the times.
+
+**GDScript**
+```gdscript
+# The first line should start at 2.0 s, the line that now starts at 60.0 s at 62.5 s.
+subtitle.sync_times(1.5, 2.0, 60.0, 62.5)
+```
+
+**C#**
+```csharp
+// The first line should start at 2.0 s, the line that now starts at 60.0 s at 62.5 s.
+subtitle.SyncTimes(1.5, 2.0, 60.0, 62.5);
+```
 
 ### to_text
 `String` **to_text**(format: `Format`) const
