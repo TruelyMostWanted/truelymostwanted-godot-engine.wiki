@@ -184,7 +184,7 @@ The loading template, with the tip, the progress bar and the count while loading
 
 ![The loading screen template: logo, tip text, progress bar and the count 12 / 40](images/Scene-Transitions/template-loading.png)
 
-The root already uses the animations (`animation_player`, `intro_animation`, `outro_animation`; see [Transition Animations](441-feature-transition-animation-progress)). Edit the animations, the nodes or the tips like in any scene.
+The root already uses the animations (`animation_player`, `intro_animation`, `outro_animation`; see [Intro and outro animations](#intro-and-outro-animations)). Edit the animations, the nodes or the tips like in any scene.
 
 Start a loading screen made from the template:
 
