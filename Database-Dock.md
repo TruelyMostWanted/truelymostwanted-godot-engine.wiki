@@ -28,7 +28,6 @@ CREATE VIEW cheap_items AS SELECT name, price FROM items WHERE price < 5;
 ## Open the dock
 
 - Double-click `shop.db` in the **FileSystem** dock: the **Database** tab opens by itself in the bottom panel with the file in its side bar.
-- Or select the file and use the edit button next to a table in the Inspector to open that table.
 - Or use **Table > Open Database...** in the dock and pick any database file, also outside the project (files in the project are shown as `res://` paths).
 
 ![The editor with the Inspector's table overview of shop.db and the Database dock below with items selected](images/Database-Dock/database-dock.png)

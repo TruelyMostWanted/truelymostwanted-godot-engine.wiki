@@ -2,7 +2,7 @@
 
 Edit subtitles where you can see and hear them. The **Subtitles** dock at the bottom of the editor shows the segments of a subtitle file as a table and on a timeline with the waveform of the voice line. Move and trim segments with the mouse, or play the audio and set the segment times with the keyboard while it plays ("spotting"). Edges snap to where speech starts and stops. Timing tools shift and sync all segments, split and merge them, a list beside them shows every problem, and a video stream plays right in the dock.
 
-The Inspector of a `Subtitle` keeps its small table as the quick path; the dock is the full editor.
+The Inspector of a `Subtitle` is a read-only preview (summary, problems, the segment table); the dock is where you edit.
 
 ![The Subtitles dock with the segments of a voice line](images/Subtitles-Dock/subtitles-dock.png)
 
@@ -28,7 +28,7 @@ The Inspector of a `Subtitle` keeps its small table as the quick path; the dock 
 ## Opening the dock
 
 - **A subtitle:** the dock opens by itself when you open a subtitle file (`.srt`, `.vtt`, `.ttml`, `.ass`, `.sbv`) or a `Subtitle` resource (`.tres`) in the FileSystem dock.
-- **An audio or video stream with a subtitle** (its `subtitle_path`, or a sidecar `.srt`/`.vtt` with the same name next to it, such as `voice/intro.wav` and `voice/intro.srt`, see [Subtitle Player](Subtitle-Player)): the dock opens by itself with the stream and its subtitle.
+- **An audio or video stream with a subtitle** (its `subtitle_path`, or a sidecar `.srt`/`.vtt` with the same name next to it, such as `voice/intro.wav` and `voice/intro.srt`, see [Subtitle Player](Subtitle-Player)): open the subtitle file, and the dock opens with the subtitle and the stream next to it. A stream on its own does not open the dock, so browsing voice lines never takes over the bottom panel.
 
 The dock also opens for a subtitle that is built into a scene or another resource. It stays open while you inspect other things (for example a segment you double-clicked), and opening the same subtitle again keeps your selection, zoom and playhead. It closes with its close button, or when its file is deleted. **Editor > Editor Settings > Shortcuts > Bottom Panels > Toggle Subtitles Dock** toggles it.
 

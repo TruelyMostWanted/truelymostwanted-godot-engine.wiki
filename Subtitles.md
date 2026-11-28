@@ -1,6 +1,6 @@
 # Subtitles
 
-Show subtitles and closed captions for voice lines, cutscenes and videos. A `Subtitle` resource is a timed list of texts, loaded from SubRip (`.srt`) files or edited in the Inspector, and `SubtitleServer` plays it on a track and tells you which text is visible, frame by frame.
+Show subtitles and closed captions for voice lines, cutscenes and videos. A `Subtitle` resource is a timed list of texts, loaded from SubRip (`.srt`) files or edited in the [Subtitles Dock](Subtitles-Dock), and `SubtitleServer` plays it on a track and tells you which text is visible, frame by frame.
 
 To follow along, open the folder `subtitles/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/subtitles): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`broadcast.ttml`, `fansub.ass`, `interview.vtt`, `video_editor_export.srt`, `village_story.tres`, `voice.tres`, `youtube.sbv`).
 
@@ -10,7 +10,7 @@ To follow along, open the folder `subtitles/` of the [test project](https://gith
 1\. [How it works](#how-it-works)<br>
 2\. [Loading a SubRip file](#loading-a-subrip-file)<br>
 3\. [Subtitle formats](#subtitle-formats)<br>
-4\. [Editing in the Inspector](#editing-in-the-inspector)<br>
+4\. [Preview in the Inspector](#preview-in-the-inspector)<br>
 5\. [Creating subtitles in code](#creating-subtitles-in-code)<br>
 6\. [Playing subtitles with a voice line](#playing-subtitles-with-a-voice-line)<br>
 7\. [Following the track](#following-the-track)<br>
@@ -36,9 +36,9 @@ The text of a segment has no decoration: a sound is stored as `Applause` and sho
 
 Put an `.srt` file into the project and load it like any resource. It also loads from `user://`, packs and path prefixes. Formatting tags (`<i>`, `<b>`, `<u>`, `<font>`, `{\an8}`) are removed; a text fully in brackets becomes a sound, a text between music notes becomes music, a leading name in capitals (`GUARD: Who is there?`) becomes the speaker, and a text fully in italics is marked as off-screen.
 
-Video editors often start their timeline at `01:00:00`. Set `time_offset` to `-3600` for such files; the Inspector suggests it.
+Video editors often start their timeline at `01:00:00`. Set `time_offset` to `-3600` for such files; the Inspector names the value to set.
 
-![Inspector of a SubRip file exported from a video editor: six segments, the hint "The first segment starts after one hour" and the button "Set Time Offset to -01:00:00"](images/Subtitles/insp-srt-offset-hint.png)
+![Inspector of a SubRip file exported from a video editor: six segments, the hint "The first segment starts after one hour ... Set Time Offset to -01:00:00 to start at zero"](images/Subtitles/insp-srt-offset-hint.png)
 
 **GDScript**
 ```gdscript
@@ -106,9 +106,9 @@ ResourceSaver::get_singleton()->save(subtitle, "user://interview.ass");
 String ttml = subtitle->to_text(Subtitle::FORMAT_TTML);
 ```
 
-## Editing in the Inspector
+## Preview in the Inspector
 
-A `Subtitle` shows its segments as a table under the class header: start time and the text as the player sees it. Hover a row for end time, duration and kind; double-click it to edit the segment. Rows with problems are highlighted (invalid times, empty text, overlaps, more than 20 characters per second). **Add Segment** adds a two-second segment after the last one, **Sort by Time** sorts the list; both can be undone. Save as `.tres` to keep every property (speaker, kind, placement, translation context), or as `.srt` to share the file with video tools. Saving to a subtitle file writes the times with `time_offset` applied (the Inspector notes this), and SubRip leaves out segments without text. The table updates its rows in place: a change of one segment touches only the cells that changed, so the selection and the scroll position stay, also with thousands of segments (see [Measurements](#measurements)). For timing work, the [Subtitles Dock](Subtitles-Dock) is the full editor.
+A `Subtitle` shows its segments as a table under the class header: start time and the text as the player sees it. Hover a row for end time, duration and kind. Rows with problems are highlighted (invalid times, empty text, overlaps, more than 20 characters per second). The table is a read-only preview: you add, sort and edit segments in the [Subtitles Dock](Subtitles-Dock), which opens by itself with the subtitle. Save as `.tres` to keep every property (speaker, kind, placement, translation context), or as `.srt` to share the file with video tools. Saving to a subtitle file writes the times with `time_offset` applied (the Inspector notes this), and SubRip leaves out segments without text. The table updates its rows in place: a change of one segment touches only the cells that changed, so the selection and the scroll position stay, also with thousands of segments (see [Measurements](#measurements)). The [Subtitles Dock](Subtitles-Dock) is the editor.
 
 ![Inspector of a Subtitle with eight segments of every kind: narration, dialog with speaker, sound in brackets, reaction, music and lyrics between notes, on-screen text](images/Subtitles/insp-subtitle-table.png)
 

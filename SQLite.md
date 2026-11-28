@@ -22,7 +22,7 @@
 
 ## Table overview in the editor
 
-Select a database file in the FileSystem dock: the Inspector shows its tables with the number of columns and rows. Hover a row for the column list (type, `PRIMARY KEY`, `NOT NULL`, `DEFAULT`). The editor opens the file read-only and closes it right after reading, so the file is neither changed nor locked; **Refresh** reads it again. For files over 16 MiB, rows are counted on demand: double-click the row. Double-click the file to open it in the [Database dock](Database-Dock); the edit button next to a table opens that table there.
+Select a database file in the FileSystem dock: the Inspector shows its tables with the number of columns and rows. Hover a row for the column list (type, `PRIMARY KEY`, `NOT NULL`, `DEFAULT`). The editor opens the file read-only and closes it right after reading, so the file is neither changed nor locked; **Refresh** reads it again. For files over 16 MiB, rows are counted on demand: double-click the row. Double-click the file and the [Database dock](Database-Dock) opens by itself; pick a table in its side bar. The Inspector is a read-only preview without dock buttons.
 
 ![Inspector of a database file with its table overview](images/SQLite/sqlite-inspector.png)
 

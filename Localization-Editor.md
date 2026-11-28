@@ -82,8 +82,9 @@ The numbers come from the file's locale table, so no locale is loaded for them.
 Click the catalog file once in the FileSystem dock to see this. The list above the properties follows your edits in the table a moment after you stop typing, and shows:
 
 - the **missing keys per locale** (the first 100, with the number of the rest),
-- **Open in Table** (opens the CSV Table dock),
 - **Save POT...** for text catalogs, see [POT and PO files](#pot-and-po-files).
+
+The Inspector has no dock button: the **Localization Table** dock opens by itself with the catalog.
 
 ## Use a data file as a catalog
 

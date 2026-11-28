@@ -27,7 +27,7 @@ The examples use `json/resources/enemies.json` and `csv/resources/units.csv` of 
 
 2. Look at the **Inspector**. The summary says what the file is, the status says whether it parsed, and the tree shows the data.
 
-   ![Inspector of enemies.json: summary JSON Dictionary with 2 keys, Parsed, buttons Open as Text and Validate, a search field and a tree with enemies and boss](images/JSON/insp-json.png)
+   ![Inspector of enemies.json: summary JSON Dictionary with 2 keys, Parsed, the button Validate, a search field and a tree with enemies and boss](images/JSON/insp-json.png)
 
 3. Click the arrow next to `enemies` to open it. Children are created when you open an entry, so even a huge file stays fast.
 
@@ -91,7 +91,7 @@ name = "archer"
 
 **A broken file.** A parse error shows in red with line and column, and the tree stays empty. Double-click the error to open the file in the script editor at that line.
 
-![Inspector of broken.json: Parse error at line 4, Expected a comma, buttons Open as Text and Validate, an empty tree](images/Data-File-Inspector/insp-json-broken.png)
+![Inspector of broken.json: Parse error at line 4, Expected a comma, the button Validate, an empty tree](images/Data-File-Inspector/insp-json-broken.png)
 
 **Schema issues.** List a schema for the file in **Project Settings > Filesystem > Data > Schema Files** (see [Data Schemas](Data-Schemas)); the status line then says `Matches schema ...` or lists the issues. This `units.csv` has three bad values in the last row. Double-click an issue to open the line in the script editor, fix it and press **Validate**.
 
@@ -103,7 +103,7 @@ mage,caster,45,true
 ghost,unknown,500,maybe
 ```
 
-![Inspector of units.csv: summary CSV 4 rows 4 columns, Schema units_schema.tres 3 issues, buttons Open as Text and Validate, three issues and a table with four rows](images/Data-File-Inspector/insp-csv.png)
+![Inspector of units.csv: summary CSV 4 rows 4 columns, Schema units_schema.tres 3 issues, the button Validate, three issues and a table with four rows](images/Data-File-Inspector/insp-csv.png)
 
 The [Dataset Dock](Dataset-Dock) shows the same file with the bad cells in red.
 

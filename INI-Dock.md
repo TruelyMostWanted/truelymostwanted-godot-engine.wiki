@@ -40,11 +40,11 @@ muted=false
 ## Open the dock
 
 1. Double-click `game.ini` in the **FileSystem** dock. The text opens in the script editor and the Inspector shows the [data file view](Data-File-Inspector).
-2. Click **Open in INI Dock** in the Inspector. The **INI** tab opens in the bottom panel.
+2. The **INI** tab opens by itself in the bottom panel; the Inspector stays a read-only preview without dock buttons.
 
-![The editor with game.ini in the script editor, the Inspector with Open in INI Dock, and the INI dock below with the sections and the keys of player](images/INI-Dock/ini-dock-editor.png)
+![The editor with game.ini in the script editor, the Inspector, and the INI dock below with the sections and the keys of player](images/INI-Dock/ini-dock-editor.png)
 
-To open the dock on every double-click of an INI file, turn on the editor setting **Docks > INI Editor > Open on Double Click** (`docks/ini_editor/open_on_double_click`, off by default). The dock closes when another file is inspected; **Toggle INI Dock** in the bottom panel shortcuts reopens it.
+The dock stays at `game.ini` while you inspect other things; opening another INI file switches it. It closes with its close button or when its file is deleted; **Toggle INI Dock** in the bottom panel shortcuts reopens it.
 
 ## Sections
 
@@ -172,7 +172,7 @@ Windows 11, editor build `target=editor dev_build=no` (no .NET), 24 logical core
 
 | Step | Time |
 |---|---|
-| Open in INI Dock (first render) | 31.6 ms |
+| Open the INI dock (first render) | 31.6 ms |
 | Value edit: change the line, parse the new text, undo action | 35.9 ms |
 | Next frame: text editor reload of the whole text, its re-parse, dock render | 313.1 ms |
 | Undo (parse of the old text) | 7.4 ms |
