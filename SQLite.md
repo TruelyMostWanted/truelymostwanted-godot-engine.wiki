@@ -6,7 +6,7 @@
 **Contents**
 
 1\. [Table overview in the editor](#table-overview-in-the-editor)<br>
-2\. [Table editor](#table-editor)<br>
+2\. [Database dock](#database-dock)<br>
 3\. [Database files as resources](#database-files-as-resources)<br>
 4\. [Values and types](#values-and-types)<br>
 5\. [Open or create a database](#open-or-create-a-database)<br>
@@ -22,32 +22,13 @@
 
 ## Table overview in the editor
 
-Select a database file in the FileSystem dock: the Inspector shows its tables with the number of columns and rows. Hover a row for the column list (type, `PRIMARY KEY`, `NOT NULL`, `DEFAULT`). The editor opens the file read-only and closes it right after reading, so the file is neither changed nor locked; **Refresh** reads it again. For files over 16 MiB, rows are counted on demand: double-click the row. The **Edit** button next to a table opens the [table editor](#table-editor).
+Select a database file in the FileSystem dock: the Inspector shows its tables with the number of columns and rows. Hover a row for the column list (type, `PRIMARY KEY`, `NOT NULL`, `DEFAULT`). The editor opens the file read-only and closes it right after reading, so the file is neither changed nor locked; **Refresh** reads it again. For files over 16 MiB, rows are counted on demand: double-click the row. Double-click the file to open it in the [Database dock](Database-Dock); the edit button next to a table opens that table there.
 
 ![Inspector of a database file with its table overview](images/SQLite/sqlite-inspector.png)
 
-## Table editor
+## Database dock
 
-Click **Edit** next to a table in the Inspector to open it as a grid. The window shows 200 rows per page (**Previous**, **Next**), so tables with 100 000 rows and more stay fast: only one page is read from the file. Click a column title to sort by it (again: descending). The filter field shows only rows where any column contains the text.
-
-![Table editor window of the items table](images/SQLite/sqlite-table-editor.png)
-
-| Action | How |
-|---|---|
-| Change a cell | Select it, click again (or double-click), type, press Enter. |
-| Add a row | **Add Row**. New rows are listed first; cells left at `DEFAULT` get the column default. |
-| Delete a row | **Delete Row** marks the selected row; pressing it again unmarks it. |
-| Set NULL | **Set NULL** sets the selected cell to `NULL`. |
-| Undo, redo | **Undo**, **Redo** or the editor's undo/redo shortcuts. |
-| Write | **Save** writes all edits in one transaction. **Revert** drops them. |
-
-Edits stay pending until **Save**: changed cells, new rows and rows marked for deletion are highlighted. Typed values follow the column affinity: `INTEGER` and `NUMERIC` columns store whole numbers as integers, `REAL` columns store numbers as floats, and anything else is stored as text, as SQLite does. BLOB cells show their size and can only be set to `NULL`. `NULL` and `DEFAULT` cells are dimmed.
-
-If SQLite rejects a row on **Save** (`NOT NULL`, `UNIQUE` or primary key, a wrong type in a `STRICT` table), the whole save is rolled back: nothing is written. The row is marked red with SQLite's message, and the edits stay pending so you can fix them.
-
-Rows are found by their primary key; tables without one use the `rowid`. This also covers `WITHOUT ROWID` tables. Views are not listed. All values are bound as parameters, never pasted into the SQL.
-
-Databases in `res://` can be edited in the editor only: the editor writes the project file directly. Exported games still read them read-only. A game started from the editor keeps reading the old data until it is restarted, so stop the game or restart it after saving. The pending edits stay when the window is closed; opening another table asks to save or revert them first.
+Rows, tables and views are edited in the [Database dock](Database-Dock) in the bottom panel: pages of 200 rows, sorting and filtering, pending edits saved in one transaction, Create with SQL, Rename and Delete, and a read-only Query window. Double-click a database file to open it there.
 
 The saved data is ordinary SQLite data, so a game reads it as usual:
 
@@ -308,7 +289,7 @@ if (db->commit() != OK) {
 
 ## Databases in res:// and PCK files
 
-A database in `res://` or in an exported PCK is read-only for scripts, also in the editor (the [table editor](#table-editor) can still change it). Open it with `OPEN_MODE_READ_ONLY`; a writable mode returns `ERR_FILE_NO_PERMISSION`, and so does an `INSERT` on a read-only database. To modify a shipped database, copy it to `user://` first. Database files are resources, so they are exported as they are (no import step, no export filter needed).
+A database in `res://` or in an exported PCK is read-only for scripts, also in the editor (the [Database dock](Database-Dock) can still change it). Open it with `OPEN_MODE_READ_ONLY`; a writable mode returns `ERR_FILE_NO_PERMISSION`, and so does an `INSERT` on a read-only database. To modify a shipped database, copy it to `user://` first. Database files are resources, so they are exported as they are (no import step, no export filter needed).
 
 **GDScript**
 ```gdscript
@@ -396,10 +377,10 @@ The rules apply from top to bottom. In C# the enum is `SQLiteColumn.AffinityEnum
 
 ## Further
 
-- **Limits:** No write-ahead logging (WAL) and no `load_extension()`. No file locks: open each database file through one `SQLiteDatabase` at a time, and use one object from one thread at a time. `res://` and PCK databases are read-only at runtime; the table editor edits them in the editor only. `SQLiteStatement` stops working when its database is closed. The table editor doesn't change the schema (`CREATE`/`ALTER TABLE`), has no SQL console, and can't load BLOBs from files. No row-to-resource mapping or encryption.
-- **Platforms:** All platforms, including the schema API and loading `.db` files as resources. The table overview and the table editor are editor only; on the Web editor, the table editor can't write project files. On the Web the rollback journal is kept in memory and the file in `user://` is written to IndexedDB on every commit, so group writes in transactions. The default Web template is single-threaded. To build without the module: `module_sqlite_enabled=no`.
+- **Limits:** No write-ahead logging (WAL) and no `load_extension()`. No file locks: open each database file through one `SQLiteDatabase` at a time, and use one object from one thread at a time. `res://` and PCK databases are read-only at runtime; the Database dock edits them in the editor only. `SQLiteStatement` stops working when its database is closed. The Database dock can't load BLOBs from files. No row-to-resource mapping or encryption.
+- **Platforms:** All platforms, including the schema API and loading `.db` files as resources. The table overview and the Database dock are editor only; on the Web editor, the dock can't write project files. On the Web the rollback journal is kept in memory and the file in `user://` is written to IndexedDB on every commit, so group writes in transactions. The default Web template is single-threaded. To build without the module: `module_sqlite_enabled=no`.
 - **Related:** [CSV](CSV) (tables edited in a spreadsheet, with the CSV Table dock), [Data Schemas](Data-Schemas), [Path Prefixes](Path-Prefixes), [PCK Packages](PCK-Packages).
 - Class reference: [SQLiteDatabase](Class-SQLiteDatabase), [SQLiteStatement](Class-SQLiteStatement), [SQLiteColumn](Class-SQLiteColumn).
 - Test project: [`sqlite`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/sqlite)
 
-Issues: #252, #292, #293
+Issues: #252, #292, #293, #437
