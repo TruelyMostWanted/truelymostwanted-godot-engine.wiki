@@ -92,6 +92,7 @@
 - [Subtitles](Subtitles)
 - [Subtitle Player](Subtitle-Player)
 - [Subtitle Display](Subtitle-Display)
+- [Dialogue Speakers](Dialogue-Speakers)
 - [Subtitles Dock](Subtitles-Dock)
 - [Text to Speech](Text-to-Speech)
 
@@ -169,6 +170,8 @@
 - [DialogueChoiceNode](Class-DialogueChoiceNode)
 - [DialogueLineNode](Class-DialogueLineNode)
 - [DialogueOption](Class-DialogueOption)
+- [DialogueSpeaker](Class-DialogueSpeaker)
+- [DialogueSpeakers](Class-DialogueSpeakers)
 - [DirAccess](Class-DirAccess)
 - [Engine](Class-Engine)
 - [EngineSettings](Class-EngineSettings)

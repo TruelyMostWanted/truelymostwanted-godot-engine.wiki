@@ -16,17 +16,19 @@ Plays [Subtitle](Class-Subtitle)s on tracks and reports which texts are visible.
 &emsp;5.2\. [enabled_changed(enabled: `bool`)](#enabled_changedenabled-bool)<br>
 &emsp;5.3\. [segment_ended(track_id: `int`, segment: `SubtitleSegment`)](#segment_endedtrack_id-int-segment-subtitlesegment)<br>
 &emsp;5.4\. [segment_started(track_id: `int`, segment: `SubtitleSegment`, text: `String`)](#segment_startedtrack_id-int-segment-subtitlesegment-text-string)<br>
-&emsp;5.5\. [text_changed(track_id: `int`, text: `String`)](#text_changedtrack_id-int-text-string)<br>
-&emsp;5.6\. [track_canceled(track_id: `int`)](#track_canceledtrack_id-int)<br>
-&emsp;5.7\. [track_finished(track_id: `int`)](#track_finishedtrack_id-int)<br>
-&emsp;5.8\. [track_paused(track_id: `int`)](#track_pausedtrack_id-int)<br>
-&emsp;5.9\. [track_resumed(track_id: `int`)](#track_resumedtrack_id-int)<br>
-&emsp;5.10\. [track_seeked(track_id: `int`, time: `float`)](#track_seekedtrack_id-int-time-float)<br>
-&emsp;5.11\. [track_started(track_id: `int`, subtitle: `Subtitle`)](#track_startedtrack_id-int-subtitle-subtitle)<br>
+&emsp;5.5\. [speakers_changed(speakers: `DialogueSpeakers`)](#speakers_changedspeakers-dialoguespeakers)<br>
+&emsp;5.6\. [text_changed(track_id: `int`, text: `String`)](#text_changedtrack_id-int-text-string)<br>
+&emsp;5.7\. [track_canceled(track_id: `int`)](#track_canceledtrack_id-int)<br>
+&emsp;5.8\. [track_finished(track_id: `int`)](#track_finishedtrack_id-int)<br>
+&emsp;5.9\. [track_paused(track_id: `int`)](#track_pausedtrack_id-int)<br>
+&emsp;5.10\. [track_resumed(track_id: `int`)](#track_resumedtrack_id-int)<br>
+&emsp;5.11\. [track_seeked(track_id: `int`, time: `float`)](#track_seekedtrack_id-int-time-float)<br>
+&emsp;5.12\. [track_started(track_id: `int`, subtitle: `Subtitle`)](#track_startedtrack_id-int-subtitle-subtitle)<br>
 6\. [Constants](#constants)<br>
 7\. [Property Descriptions](#property-descriptions)<br>
 &emsp;7.1\. [captions_enabled](#captions_enabled)<br>
 &emsp;7.2\. [enabled](#enabled)<br>
+&emsp;7.3\. [speakers](#speakers)<br>
 8\. [Method Descriptions](#method-descriptions)<br>
 &emsp;8.1\. [get_active_segments](#get_active_segments)<br>
 &emsp;8.2\. [get_display_speaker](#get_display_speaker)<br>
@@ -37,12 +39,13 @@ Plays [Subtitle](Class-Subtitle)s on tracks and reports which texts are visible.
 &emsp;8.7\. [get_track_time](#get_track_time)<br>
 &emsp;8.8\. [is_paused](#is_paused)<br>
 &emsp;8.9\. [is_playing](#is_playing)<br>
-&emsp;8.10\. [pause](#pause)<br>
-&emsp;8.11\. [play](#play)<br>
-&emsp;8.12\. [resume](#resume)<br>
-&emsp;8.13\. [seek](#seek)<br>
-&emsp;8.14\. [stop](#stop)<br>
-&emsp;8.15\. [stop_all](#stop_all)
+&emsp;8.10\. [load_project_speakers](#load_project_speakers)<br>
+&emsp;8.11\. [pause](#pause)<br>
+&emsp;8.12\. [play](#play)<br>
+&emsp;8.13\. [resume](#resume)<br>
+&emsp;8.14\. [seek](#seek)<br>
+&emsp;8.15\. [stop](#stop)<br>
+&emsp;8.16\. [stop_all](#stop_all)
 <!-- /toc -->
 
 ## Description
@@ -92,6 +95,7 @@ public override void _Ready()
 |---|---|---|
 | `bool` | [captions_enabled](#captions_enabled) |  |
 | `bool` | [enabled](#enabled) |  |
+| [DialogueSpeakers](Class-DialogueSpeakers) | [speakers](#speakers) |  |
 
 ## Methods
 
@@ -106,6 +110,7 @@ public override void _Ready()
 | `float` | [get_track_time](#get_track_time)(track_id: `int`) const |
 | `bool` | [is_paused](#is_paused)(track_id: `int`) const |
 | `bool` | [is_playing](#is_playing)(track_id: `int`) const |
+| `void` | [load_project_speakers](#load_project_speakers)() |
 | `void` | [pause](#pause)(track_id: `int`) |
 | `int` | [play](#play)(subtitle: `Subtitle`, time_source: `Callable` = `Callable()`, from_time: `float` = `0.0`) |
 | `void` | [resume](#resume)(track_id: `int`) |
@@ -130,6 +135,10 @@ Emitted when `segment` is no longer visible on track `track_id`: its time is ove
 ### segment_started(track_id: `int`, segment: `SubtitleSegment`, text: `String`)
 
 Emitted when `segment` becomes visible on track `track_id`. `text` is its display text (see `get_display_text()`).
+
+### speakers_changed(speakers: `DialogueSpeakers`)
+
+Emitted when `speakers` was set or one of its speakers changed, after the TTS personas were registered again. `speakers` is the current list.
 
 ### text_changed(track_id: `int`, text: `String`)
 
@@ -181,6 +190,17 @@ If `false`, closed captions ([`SubtitleSegment.is_caption()`](Class-SubtitleSegm
 
 If `false`, no segment is shown: tracks keep running and finish, but emit no `segment_started`. Changing it updates all tracks at once and emits `enabled_changed`. Connect it to [`AccessibilitySettings.subtitles_enabled`](Class-AccessibilitySettings#subtitles_enabled) to follow the player's setting.
 
+### speakers
+[DialogueSpeakers](Class-DialogueSpeakers) **speakers**
+- `void set_speakers(value: DialogueSpeakers)`
+- `DialogueSpeakers get_speakers()`
+
+The speakers of the game, loaded from the project setting `audio/subtitles/speakers` at startup. Never `null`: setting `null` sets an empty list. `get_display_speaker()`, [SubtitleLabel](Class-SubtitleLabel) and `DialogueLineNode.get_translated_speaker_name()` take the names and colors from here, and the Inspector suggests these ids for `SubtitleSegment.speaker` and `DialogueLineNode.speaker`.
+
+The `DialogueSpeaker.tts_persona` of every speaker is registered at [TTSServer](Class-TTSServer) under the speaker id as written (a copy named after the id), so `TTSServer.speak_with_persona(text, speaker.id)` speaks with the speaker's voice and the player's overrides of `TTSPersonaSettingsServer` work per speaker. Changes update only the server's own copies: a changed persona replaces its copy in place (a default persona of that name stays the default), a removed speaker removes its copy. A persona that the game added under the same name is never overwritten or removed; the speaker's persona is then not registered and a warning is printed once.
+
+Changing the list or one of its speakers emits `speakers_changed`. The speakers API is for the main thread: setting `speakers` or calling `load_project_speakers()` elsewhere fails, and a speaker changed on another thread is handled on the main thread (deferred). Guide: [Dialogue speakers](Dialogue-Speakers).
+
 ## Method Descriptions
 
 ### get_active_segments
@@ -191,7 +211,7 @@ Returns the segments of track `track_id` that are visible now, in the order of t
 ### get_display_speaker
 `String` **get_display_speaker**(subtitle: `Subtitle`, segment: `SubtitleSegment`) const
 
-Returns the speaker name to show for `segment`: translated in the translation domain `"subtitles"` with the translation context `"speaker"` (the locale of the subtitles channel) if [`Subtitle.auto_translate`](Class-Subtitle#auto_translate) of `subtitle` is enabled, else `SubtitleSegment.speaker` as it is. `subtitle` may be `null`.
+Returns the speaker name of `segment` to show. If `speakers` has a [DialogueSpeaker](Class-DialogueSpeaker) with the id `SubtitleSegment.speaker` (ignoring case), this is its `get_translated_name()`. Otherwise it is the id itself: translated in the translation domain `"subtitles"` with the context `"speaker"` if `Subtitle.auto_translate` of `subtitle` is enabled, else unchanged. `subtitle` may be `null`.
 
 ### get_display_text
 `String` **get_display_text**(subtitle: `Subtitle`, segment: `SubtitleSegment`, bbcode: `bool` = `false`) const
@@ -227,6 +247,11 @@ Returns `true` if track `track_id` exists and is paused.
 `bool` **is_playing**(track_id: `int`) const
 
 Returns `true` if track `track_id` exists (also when it is paused).
+
+### load_project_speakers
+`void` **load_project_speakers**()
+
+Loads the [DialogueSpeakers](Class-DialogueSpeakers) of the project setting `audio/subtitles/speakers` into `speakers` (an empty list if the setting is empty or the file is not a `DialogueSpeakers`). Called when the server starts. Afterwards the server loads the speakers again by itself when the setting names another file, or on the next change of the project settings if the last load failed.
 
 ### pause
 `void` **pause**(track_id: `int`)

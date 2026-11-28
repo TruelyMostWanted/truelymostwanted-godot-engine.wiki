@@ -76,26 +76,33 @@ void MyScene::_ready() {
 
 ## Speaker names and colors
 
-A dialog line with a speaker starts with the name (`Anna: Hello`). `speaker_colors` gives each speaker a color, by `SubtitleSegment.speaker`. Speakers without an entry and closed captions use the theme's text color. Set `show_speaker_names` to `false` to show colors only.
+A dialog line with a speaker starts with the name (`Anna: Hello`). Names and colors come from the project's speakers ([Dialogue speakers](Dialogue-Speakers)): a segment whose `speaker` is the id of a `DialogueSpeaker` in `SubtitleServer.speakers` (ignoring case) shows the speaker's translated `display_name` in its `color`. A color with alpha `0`, the default, and unknown speakers use the theme's text color, and so do closed captions. Set `show_speaker_names` to `false` to show colors only.
 
 **GDScript**
 ```gdscript
-label.speaker_colors = { &"Anna": Color.GOLD, &"Ben": Color.SKY_BLUE }
+var anna := DialogueSpeaker.new()
+anna.id = &"Anna"
+anna.color = Color.GOLD
+SubtitleServer.speakers.add_speaker(anna)
 label.show_speaker_names = false
 ```
 
 **C#**
 ```csharp
-label.SpeakerColors = new Godot.Collections.Dictionary<StringName, Color> { { "Anna", Colors.Gold }, { "Ben", Colors.SkyBlue } };
+var anna = new DialogueSpeaker();
+anna.Id = "Anna";
+anna.Color = Colors.Gold;
+SubtitleServer.Speakers.AddSpeaker(anna);
 label.ShowSpeakerNames = false;
 ```
 
 **C++ (GDExtension)**
 ```cpp
-TypedDictionary<StringName, Color> colors;
-colors["Anna"] = Color(1, 0.84, 0);
-colors["Ben"] = Color(0.53, 0.81, 0.92);
-label->set_speaker_colors(colors);
+Ref<DialogueSpeaker> anna;
+anna.instantiate();
+anna->set_id("Anna");
+anna->set_color(Color(1, 0.84, 0));
+SubtitleServer::get_singleton()->get_speakers()->add_speaker(anna);
 label->set_show_speaker_names(false);
 ```
 
@@ -152,11 +159,11 @@ While the game runs, the label hides itself while no line is shown, so a backgro
 
 ## Preview in the editor
 
-While you edit a scene, a `SubtitleLabel` shows a sample line, so you can place and style it without playing anything. Set it in the Inspector under **Preview**: `preview_speaker` (default `Speaker`, uses `show_speaker_names` and `speaker_colors`) and `preview_text` (default `The subtitle line appears here.`). The preview shows only in the editor and only while no real line is visible; a running game never shows it.
+While you edit a scene, a `SubtitleLabel` shows a sample line, so you can place and style it without playing anything. Set it in the Inspector under **Preview**: `preview_speaker` (default `Speaker`, uses `show_speaker_names` and the color of the speaker with this id in [`SubtitleServer.speakers`](Class-SubtitleServer#speakers)) and `preview_text` (default `The subtitle line appears here.`). The preview shows only in the editor and only while no real line is visible; a running game never shows it.
 
 ![The Preview group of a SubtitleLabel in the Inspector](images/Subtitles/insp-subtitle-label-preview.png)
 
-Here the preview line "Anna: Where did you put the map?" sits in the 2D editor, in the color of `speaker_colors`.
+Here the preview line "Anna: Where did you put the map?" sits in the 2D editor, in the color of the speaker `Anna` (`DialogueSpeaker.color`).
 
 ![A SubtitleLabel in the 2D editor showing the preview line in the speaker's color](images/Subtitles/label-editor-preview.png)
 
@@ -165,7 +172,7 @@ Here the preview line "Anna: Where did you put the map?" sits in the 2D editor, 
 var label := SubtitleLabel.new()
 label.preview_speaker = &"Anna"
 label.preview_text = "Where are we?"
-label.speaker_colors = { &"Anna": Color.GOLD }
+SubtitleServer.speakers.add_speaker(anna) # anna: DialogueSpeaker with id "Anna" and color Color.GOLD
 ```
 
 **C#**
@@ -173,7 +180,7 @@ label.speaker_colors = { &"Anna": Color.GOLD }
 var label = new SubtitleLabel();
 label.PreviewSpeaker = "Anna";
 label.PreviewText = "Where are we?";
-label.SpeakerColors = new Godot.Collections.Dictionary<StringName, Color> { { "Anna", Colors.Gold } };
+SubtitleServer.Speakers.AddSpeaker(anna); // anna: DialogueSpeaker with id "Anna" and color Colors.Gold
 ```
 
 **C++ (GDExtension)**
@@ -210,7 +217,6 @@ Segments that overlap in time are shown together, one line each, the one that st
 
 - `SubtitleSegment.placement` is not applied: put the label where you want subtitles.
 - The text is not saved with the scene and is read-only in the Inspector; the label writes it itself.
-- `speaker_colors` is read when it is assigned: assign a new dictionary, or call `refresh()` after changing the returned one.
 - Builds with `disable_advanced_gui=yes` have no `SubtitleLabel`, like `RichTextLabel`.
 
 ## Further
