@@ -65,6 +65,7 @@ Times move in milliseconds, the steps that subtitle files store; a segment stays
 One row per segment: **#**, **Start**, **End**, **Speaker**, **Kind**, **Text**. Click a cell of the selected row to edit it.
 
 - **Start** and **End** take `5.5`, `0:05.500`, `1:00:05.500` or an SRT time `00:00:05,500`.
+- **Speaker** takes an id typed by hand, or the search button in the cell (tooltip "Pick a speaker") opens a quick-find list of the project's speakers and every `DialogueSpeaker`/`DialogueSpeakers` resource of the project, with portrait, name, id and color. Picking writes the speaker's id (can be undone); the name shown in subtitles follows from it. See [Dialogue Speakers](Dialogue-Speakers#editor).
 - **Kind** is a drop-down (Dialog, Narration, Sound, ...).
 - **Text** is edited with several lines.
 - Selecting a row scrolls the timeline to the segment and moves the playhead to its start, ready to play from there (not while playing, so you can edit a cell without losing your place).
@@ -119,7 +120,7 @@ Each tool is one undo step. Below, a shift moved a segment before 0:00: the dock
 
 ## Problems
 
-Right of the timeline and the table, the problem list shows every problem that `Subtitle.validate()` finds, one line per problem with the segment number: overlaps, empty texts, an end before the start, more than 20 characters per second. Click a problem to select its segment, scroll the timeline to it and move the playhead to its start (clicking it again jumps again). The header counts the segments with problems; the list updates with every change, so a fixed problem disappears at once. The **Problems (N)** button of the toolbar hides and shows the pane, to give the table more room; the choice is remembered per project.
+Right of the timeline and the table, the problem list shows every problem that `Subtitle.validate()` finds, one line per problem with the segment number: overlaps, empty texts, an end before the start, more than 20 characters per second, and a speaker that is not in the project's speakers ([Dialogue Speakers](Dialogue-Speakers)). Click a problem to select its segment, scroll the timeline to it and move the playhead to its start (clicking it again jumps again). The header counts the segments with problems; the list updates with every change, so a fixed problem disappears at once. The **Problems (N)** button of the toolbar hides and shows the pane, to give the table more room; the choice is remembered per project.
 
 ## Video
 
