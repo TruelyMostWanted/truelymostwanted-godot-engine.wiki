@@ -19,7 +19,8 @@ To follow along, open the folder `timers/` of the [test project](https://github.
 10\. [Pause menu: pause, resume and stop all](#pause-menu-pause-resume-and-stop-all)<br>
 11\. [Clocks](#clocks)<br>
 12\. [Timer nodes: Godot's path or TimerServer](#timer-nodes-godots-path-or-timerserver)<br>
-13\. [Further](#further)
+13\. [Further](#further)<br>
+14\. [Measurements](#measurements)
 <!-- /toc -->
 
 ## How it works
