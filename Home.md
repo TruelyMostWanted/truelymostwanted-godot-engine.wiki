@@ -45,11 +45,13 @@ Plain `.ini`, `.csv`, `.xml`, `.toml`, `.yaml` and `.json` files load as resourc
 | Overview: data files as resources, comparison of the formats, one `serialize()` call for every format, options | [Text Serialization](Text-Serialization) | [`TextDataFormat`](Class-TextDataFormat), [`ResourceTextSerializer`](Class-ResourceTextSerializer), [`SerializerOptions`](Class-SerializerOptions) | done |
 | JSON files and plain data; live errors in the editor | [JSON](JSON) | [`JSON`](Class-JSON) | done |
 | INI files with the `ConfigFile` API; plain or Godot value style | [INI](INI) | [`INI`](Class-INI) | done |
-| CSV tables: CSV Table dock, typed rows, data and translation CSVs | [CSV](CSV) | [`CSV`](Class-CSV) | done |
+| CSV tables: typed rows, data and translation CSVs, large files read row by row | [CSV](CSV) | [`CSV`](Class-CSV), [`CSVReader`](Class-CSVReader) | done |
 | XML documents and element trees | [XML](XML) | [`XML`](Class-XML), [`XMLElement`](Class-XMLElement), [`XMLWriter`](Class-XMLWriter) | done |
 | TOML files and tables | [TOML](TOML) | [`TOML`](Class-TOML) | done |
 | YAML files, paths and several documents | [YAML](YAML) | [`YAML`](Class-YAML) | done |
 | Data File Inspector: select a data file and see a compact view of its data, schema issues and a preview, even for big files | [Data File Inspector](Data-File-Inspector) | – | done |
+| Dataset dock: edit CSV, JSON, YAML, TOML, XML and INI data as a table, with typed cells, a schema and a history per file | [Dataset Dock](Dataset-Dock) | – | done |
+| Database dock: edit SQLite files in the bottom panel, with pages, sorting, Save in one transaction, Create with SQL and a read-only Query window | [Database Dock](Database-Dock) | [`SQLiteDatabase`](Class-SQLiteDatabase) | done |
 | INI dock: edit an INI file as a table of sections and typed keys, in sync with the text editor | [INI Dock](INI-Dock) | – | done |
 | Schemas for data files: fields, ranges, enums, patterns; live schema errors in the editor and the CSV Table dock | [Data Schemas](Data-Schemas) | [`DataSchema`](Class-DataSchema), [`DataField`](Class-DataField), [`DataValidation`](Class-DataValidation), [`DataValidationOptions`](Class-DataValidationOptions) | done |
 
@@ -92,7 +94,7 @@ File formats that `ResourceLoader.load()` and `ResourceSaver.save()` handle at r
 
 | Feature | Guide | Classes | Status |
 |---|---|---|---|
-| SQLite databases in `user://`, `res://` and PCKs: queries, prepared statements, transactions, schema API, table overview and table editor in the Inspector | [SQLite](SQLite) | [`SQLiteDatabase`](Class-SQLiteDatabase), [`SQLiteStatement`](Class-SQLiteStatement), [`SQLiteColumn`](Class-SQLiteColumn) | done |
+| SQLite databases in `user://`, `res://` and PCKs: queries, prepared statements, transactions, schema API, table overview in the Inspector, editing in the Database dock | [SQLite](SQLite) | [`SQLiteDatabase`](Class-SQLiteDatabase), [`SQLiteStatement`](Class-SQLiteStatement), [`SQLiteColumn`](Class-SQLiteColumn) | done |
 
 ## Packs and streaming
 
@@ -180,7 +182,7 @@ File formats that `ResourceLoader.load()` and `ResourceSaver.save()` handle at r
 |---|---|---|---|
 | Children of a type: `find_children()` in GDScript, typed `GetChildren<T>()`/`FindChildren<T>()` in C# | [Children of a Type](Children-of-a-Type) | [`Node`](Class-Node) | done |
 | Timers: countdowns, stopwatches, ticks and alerts from one server; the `Timer` node on the server | [Timers](Timers) | [`TimerServer`](Class-TimerServer), [`TimerInfo`](Class-TimerInfo), [`TimerInstance`](Class-TimerInstance), [`Timer`](Class-Timer) | done |
-| Scene transitions: change scenes behind a fading, loading or boot splash screen | [Scene Transitions](Scene-Transitions) | [`TransitionScreen`](Class-TransitionScreen), [`LoadingScreen`](Class-LoadingScreen), [`SplashScreen`](Class-SplashScreen), [`SceneTree`](Class-SceneTree) | done |
+| Scene transitions: change scenes behind a fading, animated, loading or boot splash screen, with load progress and ready-made templates | [Scene Transitions](Scene-Transitions) | [`TransitionScreen`](Class-TransitionScreen), [`LoadingScreen`](Class-LoadingScreen), [`SplashScreen`](Class-SplashScreen), [`LoadProgress`](Class-LoadProgress), [`SceneTree`](Class-SceneTree) | done |
 
 ## Display
 
