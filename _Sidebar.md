@@ -16,6 +16,8 @@
 - [YAML](YAML)
 - [Data File Inspector](Data-File-Inspector)
 - [Data Schemas](Data-Schemas)
+- [Data Tables](Data-Tables)
+- [Data Formats Tree Model](Data-Formats-Tree-Model)
 - [Dataset Dock](Dataset-Dock)
 - [INI Dock](INI-Dock)
 - [Database Dock](Database-Dock)

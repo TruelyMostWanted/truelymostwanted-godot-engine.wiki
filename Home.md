@@ -54,6 +54,8 @@ Plain `.ini`, `.csv`, `.xml`, `.toml`, `.yaml` and `.json` files load as resourc
 | Database dock: edit SQLite files in the bottom panel, with pages, sorting, Save in one transaction, Create with SQL and a read-only Query window | [Database Dock](Database-Dock) | [`SQLiteDatabase`](Class-SQLiteDatabase) | done |
 | INI dock: edit an INI file as a table of sections and typed keys, in sync with the text editor | [INI Dock](INI-Dock) | – | done |
 | Schemas for data files: fields, ranges, enums, patterns; live schema errors in the editor and the CSV Table dock | [Data Schemas](Data-Schemas) | [`DataSchema`](Class-DataSchema), [`DataField`](Class-DataField), [`DataValidation`](Class-DataValidation), [`DataValidationOptions`](Class-DataValidationOptions) | done |
+| Data tables: typed rows and columns with absent cells, signals, find, sort, validate, records and CSV, custom storage | [Data Tables](Data-Tables) | [`DataTable`](Class-DataTable) | done |
+| Tree model of text data formats: JSON, YAML, TOML, INI, XML as one tree of nodes with a round trip | [Data Formats Tree Model](Data-Formats-Tree-Model) | – | done |
 
 ## Resource loading and saving
 
