@@ -32,13 +32,16 @@ A singleton for loading resource files.
 &emsp;5.15\. [load](#load)<br>
 &emsp;5.16\. [load_manifest](#load_manifest)<br>
 &emsp;5.17\. [load_result](#load_result)<br>
-&emsp;5.18\. [load_threaded_get_result](#load_threaded_get_result)<br>
-&emsp;5.19\. [load_threaded_request_manifest](#load_threaded_request_manifest)<br>
-&emsp;5.20\. [rebuild_extension_index](#rebuild_extension_index)<br>
-&emsp;5.21\. [register_extension_loader](#register_extension_loader)<br>
-&emsp;5.22\. [remove_resource_format_loader](#remove_resource_format_loader)<br>
-&emsp;5.23\. [set_abort_on_missing_resources](#set_abort_on_missing_resources)<br>
-&emsp;5.24\. [unregister_extension_loader](#unregister_extension_loader)<br>
+&emsp;5.18\. [load_threaded_get_manifest](#load_threaded_get_manifest)<br>
+&emsp;5.19\. [load_threaded_get_manifest_status](#load_threaded_get_manifest_status)<br>
+&emsp;5.20\. [load_threaded_get_result](#load_threaded_get_result)<br>
+&emsp;5.21\. [load_threaded_request_manifest](#load_threaded_request_manifest)<br>
+&emsp;5.22\. [load_threaded_step_manifest](#load_threaded_step_manifest)<br>
+&emsp;5.23\. [rebuild_extension_index](#rebuild_extension_index)<br>
+&emsp;5.24\. [register_extension_loader](#register_extension_loader)<br>
+&emsp;5.25\. [remove_resource_format_loader](#remove_resource_format_loader)<br>
+&emsp;5.26\. [set_abort_on_missing_resources](#set_abort_on_missing_resources)<br>
+&emsp;5.27\. [unregister_extension_loader](#unregister_extension_loader)<br>
 6\. [C# additions](#c-additions)<br>
 &emsp;6.1\. [TryLoad&lt;T&gt;](#tryloadlttgt)
 <!-- /toc -->
@@ -93,8 +96,11 @@ PackedStringArray paths = ResourceLoader::get_singleton()->get_cached_paths();
 | `Resource` | [load](#load)(path: `String`, type_hint: `String` = `""`, cache_mode: `CacheMode` = `1`) |
 | `Dictionary` | [load_manifest](#load_manifest)(manifest: `FilesManifest`, cache_mode: `CacheMode` = 1) |
 | `ResourceLoadResult` | [load_result](#load_result)(path: `String`, type_hint: `String` = "", cache_mode: `CacheMode` = 1) |
+| `Dictionary` | [load_threaded_get_manifest](#load_threaded_get_manifest)(manifest: `FilesManifest`) |
+| `LoadProgress` | [load_threaded_get_manifest_status](#load_threaded_get_manifest_status)(manifest: `FilesManifest`) |
 | `ResourceLoadResult` | [load_threaded_get_result](#load_threaded_get_result)(path: `String`) |
 | `Error` | [load_threaded_request_manifest](#load_threaded_request_manifest)(manifest: `FilesManifest`, use_sub_threads: `bool` = false, cache_mode: `CacheMode` = 1) |
+| `LoadProgress` | [load_threaded_step_manifest](#load_threaded_step_manifest)(manifest: `FilesManifest`) |
 | `void` | [rebuild_extension_index](#rebuild_extension_index)() |
 | `Error` | [register_extension_loader](#register_extension_loader)(extension: `String`, load: `Callable`, type: `StringName` = &"Resource", at_front: `bool` = false) |
 | `void` | [remove_resource_format_loader](#remove_resource_format_loader)(format_loader: `ResourceFormatLoader`) *(changed: thread-safe)* |
@@ -454,6 +460,16 @@ Ref<Resource> items = result->get_resource();
 
 **Note:** Thread-safe, like `load()`.
 
+### load_threaded_get_manifest
+`Dictionary` **load_threaded_get_manifest**(manifest: `FilesManifest`)
+
+Returns the loaded files of a manifest as a Dictionary of path to resource. Failed paths are left out. After this call the status reports no loaded files and starts nothing.
+
+### load_threaded_get_manifest_status
+`LoadProgress` **load_threaded_get_manifest_status**(manifest: `FilesManifest`)
+
+Returns the files loaded, the total and the ratio (including the files still loading) of the files that `load_threaded_request_manifest()` requested, as a [LoadProgress](Class-LoadProgress). A pure query on every build.
+
 ### load_threaded_get_result
 
 `ResourceLoadResult` **load_threaded_get_result**(path: `String`)
@@ -523,6 +539,11 @@ ResourceLoader::get_singleton()->load_threaded_request_manifest(manifest);
 ```
 
 **Note:** In builds without threads (the default Web export), the worker thread pool runs each request on the calling thread, so this method blocks until all resources are loaded, like `load_manifest()`.
+
+### load_threaded_step_manifest
+`LoadProgress` **load_threaded_step_manifest**(manifest: `FilesManifest`)
+
+Advances the load of a manifest and returns the progress. With threads it only asks; without threads (Web) each call loads one requested file. Call it every frame. See [Scene Transitions](Scene-Transitions#load-progress).
 
 ### rebuild_extension_index
 

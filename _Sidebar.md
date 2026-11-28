@@ -225,6 +225,7 @@
 - [LanguageSettingsServer](Class-LanguageSettingsServer)
 - [ListSettingsServer](Class-ListSettingsServer)
 - [LoadingScreen](Class-LoadingScreen)
+- [LoadProgress](Class-LoadProgress)
 - [LocaleOptionButton](Class-LocaleOptionButton)
 - [LocalizationCatalog](Class-LocalizationCatalog)
 - [LocalizationServer](Class-LocalizationServer)

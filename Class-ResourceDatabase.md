@@ -12,6 +12,7 @@ Keeps resources in memory and finds them by path, key, type or pattern.
 3\. [Methods](#methods)<br>
 4\. [Signals](#signals)<br>
 &emsp;4.1\. [preload_finished(preloads: `Preloads`, error: `Error`)](#preload_finishedpreloads-preloads-error-error)<br>
+&emsp;4.2\. [preload_progress(preloads: `Preloads`, progress: `LoadProgress`)](#preload_progresspreloads-preloads-progress-loadprogress)<br>
 5\. [Method Descriptions](#method-descriptions)<br>
 &emsp;5.1\. [add_resource](#add_resource)<br>
 &emsp;5.2\. [add_resource_if_missing](#add_resource_if_missing)<br>
@@ -21,12 +22,13 @@ Keeps resources in memory and finds them by path, key, type or pattern.
 &emsp;5.6\. [get_entry_count](#get_entry_count)<br>
 &emsp;5.7\. [get_memory_usage](#get_memory_usage)<br>
 &emsp;5.8\. [get_resource](#get_resource)<br>
-&emsp;5.9\. [has_resource](#has_resource)<br>
-&emsp;5.10\. [is_preloading](#is_preloading)<br>
-&emsp;5.11\. [preload_from](#preload_from)<br>
-&emsp;5.12\. [preload_from_list](#preload_from_list)<br>
-&emsp;5.13\. [preload_resource](#preload_resource)<br>
-&emsp;5.14\. [remove_matching](#remove_matching)
+&emsp;5.9\. [get_preload_progress](#get_preload_progress)<br>
+&emsp;5.10\. [has_resource](#has_resource)<br>
+&emsp;5.11\. [is_preloading](#is_preloading)<br>
+&emsp;5.12\. [preload_from](#preload_from)<br>
+&emsp;5.13\. [preload_from_list](#preload_from_list)<br>
+&emsp;5.14\. [preload_resource](#preload_resource)<br>
+&emsp;5.15\. [remove_matching](#remove_matching)
 <!-- /toc -->
 
 ## Description
@@ -94,6 +96,7 @@ TypedArray<Resource> swords = db->find_resources("%sword%", "Item");
 | `Resource[]` | [find_resources](#find_resources)(pattern: `String` = `""`, type: `StringName` = `&""`) const |
 | `int` | [get_entry_count](#get_entry_count)() const |
 | `int` | [get_memory_usage](#get_memory_usage)() const |
+| `LoadProgress` | [get_preload_progress](#get_preload_progress)() const |
 | `Resource` | [get_resource](#get_resource)(key_or_path: `String`) const |
 | `bool` | [has_resource](#has_resource)(key_or_path: `String`) const |
 | `bool` | [is_preloading](#is_preloading)() const |
@@ -107,6 +110,10 @@ TypedArray<Resource> swords = db->find_resources("%sword%", "Item");
 ### preload_finished(preloads: `Preloads`, error: `Error`)
 
 Emitted on the main thread when `preload_from()` has loaded `preloads`. `error` is the first `Error` found, or `OK`.
+
+### preload_progress(preloads: `Preloads`, progress: `LoadProgress`)
+
+Emitted on the main thread after each loaded file (the files of manifests count too). The last emission is complete and comes before `preload_finished`. Without threads the signals follow on the next frame at once.
 
 ## Method Descriptions
 
@@ -149,6 +156,11 @@ Returns an estimate in bytes of the memory used by the stored resources: the sto
 `Resource` **get_resource**(key_or_path: `String`) const
 
 Returns the resource stored under the path or key `key_or_path`, or `null`. Paths can be given as `uid://` paths too. Keys that are not paths are case-sensitive.
+
+### get_preload_progress
+`LoadProgress` **get_preload_progress**() const
+
+Returns the files loaded by the preloads that run on a worker thread, as a [LoadProgress](Class-LoadProgress). It is finished if nothing preloads.
 
 ### has_resource
 `bool` **has_resource**(key_or_path: `String`) const

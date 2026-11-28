@@ -4,7 +4,7 @@ Change scenes behind a screen that fades in, loads the next scene in the backgro
 
 To follow along, open the folder `scene-transitions/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/scene-transitions): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order: `resources/loading_screen.tscn` is the loading screen of this page.
 
-Classes: [TransitionScreen](Class-TransitionScreen), [LoadingScreen](Class-LoadingScreen), [SplashScreen](Class-SplashScreen).
+Classes: [TransitionScreen](Class-TransitionScreen), [LoadingScreen](Class-LoadingScreen), [SplashScreen](Class-SplashScreen), [LoadProgress](Class-LoadProgress).
 
 <!-- toc -->
 **Contents**
@@ -12,16 +12,24 @@ Classes: [TransitionScreen](Class-TransitionScreen), [LoadingScreen](Class-Loadi
 1\. [Quick start](#quick-start)<br>
 2\. [Flow and states](#flow-and-states)<br>
 3\. [Designing a loading screen](#designing-a-loading-screen)<br>
-4\. [Press any key](#press-any-key)<br>
-5\. [Boot splash](#boot-splash)<br>
-6\. [Custom fades](#custom-fades)<br>
-7\. [Memory option](#memory-option)<br>
-8\. [Preloading assets](#preloading-assets)<br>
-9\. [Overlay without a scene change](#overlay-without-a-scene-change)<br>
-10\. [Platforms](#platforms)<br>
-11\. [Limitations and follow-ups](#limitations-and-follow-ups)<br>
-12\. [Further](#further)<br>
-13\. [Measurements](#measurements)
+4\. [Templates](#templates)<br>
+&emsp;4.1\. [From the editor](#from-the-editor)<br>
+&emsp;4.2\. [From code](#from-code)<br>
+5\. [Press any key](#press-any-key)<br>
+6\. [Boot splash](#boot-splash)<br>
+7\. [Custom fades](#custom-fades)<br>
+8\. [Intro and outro animations](#intro-and-outro-animations)<br>
+9\. [Memory option](#memory-option)<br>
+10\. [Preloading assets](#preloading-assets)<br>
+11\. [Load progress](#load-progress)<br>
+&emsp;11.1\. ["n / X loaded" for a manifest](#n--x-loaded-for-a-manifest)<br>
+&emsp;11.2\. ["n / X loaded" for preload_from](#n--x-loaded-for-preload_from)<br>
+&emsp;11.3\. [In a loading screen](#in-a-loading-screen)<br>
+12\. [Overlay without a scene change](#overlay-without-a-scene-change)<br>
+13\. [Platforms](#platforms)<br>
+14\. [Limitations and follow-ups](#limitations-and-follow-ups)<br>
+15\. [Further](#further)<br>
+16\. [Measurements](#measurements)
 <!-- /toc -->
 
 ## Quick start
@@ -152,6 +160,75 @@ screen->set_next_scene("res://levels/level_2.tscn");
 screen->connect("progress_changed", callable_mp(this, &MyNode::_on_progress_changed));
 get_tree()->get_root()->add_child(screen);
 ```
+
+## Templates
+
+Splash and loading screens do not have to be built by hand. Create one from a template, open it, change the look. Class: [TransitionScreen](Class-TransitionScreen).
+
+### From the editor
+
+**Project > Tools > Create Splash Screen Scene...** or **Create Loading Screen Scene...**: choose a file name (default `res://splash_screen.tscn` and `res://loading_screen.tscn`). The scene is saved and opened. For a splash scene the editor then asks whether to set it as **Application > Boot Splash > Scene**.
+
+What the scenes contain:
+
+- `Background` (`ColorRect`): the color of `application/boot_splash/bg_color`.
+- `Content/Column`: the logo (boot splash image, else the project icon, else the project name). A loading screen also has a smaller logo, a `Tip` label, a `ProgressBar` and a `Count` label.
+- `AnimationPlayer`: `intro` and `outro` (the background and the content fade).
+- Root: a `SplashScreen` (2 s, skippable), or a `LoadingScreen` with `progress_bar`, `tip_label`, `count_label` and two tips set, `min_duration` 0.5.
+
+The splash template:
+
+![The splash screen template: the project logo on the boot splash background color](images/Scene-Transitions/template-splash.png)
+
+The loading template, with the tip, the progress bar and the count while loading:
+
+![The loading screen template: logo, tip text, progress bar and the count 12 / 40](images/Scene-Transitions/template-loading.png)
+
+The root already uses the animations (`animation_player`, `intro_animation`, `outro_animation`; see [Transition Animations](441-feature-transition-animation-progress)). Edit the animations, the nodes or the tips like in any scene.
+
+Start a loading screen made from the template:
+
+**GDScript**
+```gdscript
+var screen: PackedScene = load("res://loading_screen.tscn")
+get_tree().change_scene_with_transition("res://levels/level_2.tscn", screen)
+```
+
+**C#**
+```csharp
+var screen = GD.Load<PackedScene>("res://loading_screen.tscn");
+GetTree().ChangeSceneWithTransition("res://levels/level_2.tscn", screen);
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<PackedScene> screen = ResourceLoader::get_singleton()->load("res://loading_screen.tscn");
+get_tree()->change_scene_with_transition("res://levels/level_2.tscn", screen);
+```
+
+### From code
+
+`TransitionScreen.create_template()` returns the same scene as a `PackedScene`, for example to create it at the start of a tool script or a build step.
+
+**GDScript**
+```gdscript
+var scene := TransitionScreen.create_template(TransitionScreen.TEMPLATE_LOADING)
+ResourceSaver.save(scene, "res://loading_screen.tscn")
+```
+
+**C#**
+```csharp
+PackedScene scene = TransitionScreen.CreateTemplate(TransitionScreen.Template.Loading);
+ResourceSaver.Save(scene, "res://loading_screen.tscn");
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<PackedScene> scene = TransitionScreen::create_template(TransitionScreen::TEMPLATE_LOADING);
+ResourceSaver::get_singleton()->save(scene, "res://loading_screen.tscn");
+```
+
+The scenes use only stock nodes. Make sure the saved scene is in the export, it is referenced by path.
 
 ## Press any key
 
@@ -293,6 +370,59 @@ void Curtain::_update_fade(float p_fade) {
 
 Register the virtual with `GDVIRTUAL_BIND(_update_fade)` in your class, as for any GDExtension virtual.
 
+## Intro and outro animations
+
+Add an `AnimationPlayer` as a child of the screen with two animations, then set in the Inspector (group **Animation**): **Animation Player** (path), **Intro Animation**, **Outro Animation** (the names are suggested from the player).
+
+- The **intro** plays while the screen covers the old scene. It has to cover the screen (slide in, dissolve in), because the scene changes right after it. The next scene starts loading together with it.
+- The **outro** plays after the scene changed. It has to uncover the new scene (slide away, dissolve out). The screen frees itself when it is done.
+- The length of the animation (divided by the player's speed scale) is the duration. `fade_in_duration` and `fade_out_duration` are ignored for an animated phase.
+- The two phases are independent: an animated intro with the built-in outro works (the fade-out starts opaque), and the other way round. With an empty name, or when the player or the animation is not found (a warning is printed), the built-in fade runs. **The built-in fade stays the default.**
+- While an animation drives a phase, the layer stays opaque and `_update_fade()` is not called. `get_fade()` still runs from 0 to 1 (intro) and from 1 to 0 (outro) with the animation.
+
+**GDScript**
+```gdscript
+var screen := TransitionScreen.new()
+var player := AnimationPlayer.new()
+player.name = "Player"
+player.add_animation_library("", my_library) # with "slide_in" and "slide_out"
+screen.add_child(player)
+screen.animation_player = ^"Player"
+screen.intro_animation = &"slide_in"
+screen.outro_animation = &"slide_out"
+screen.next_scene = "res://levels/level_2.tscn"
+get_tree().root.add_child(screen)
+```
+
+**C#**
+```csharp
+var screen = new TransitionScreen();
+var player = new AnimationPlayer { Name = "Player" };
+player.AddAnimationLibrary("", myLibrary); // with "slide_in" and "slide_out"
+screen.AddChild(player);
+screen.AnimationPlayer = "Player";
+screen.IntroAnimation = "slide_in";
+screen.OutroAnimation = "slide_out";
+screen.NextScene = "res://levels/level_2.tscn";
+GetTree().Root.AddChild(screen);
+```
+
+**C++ (GDExtension)**
+```cpp
+TransitionScreen *screen = memnew(TransitionScreen);
+AnimationPlayer *player = memnew(AnimationPlayer);
+player->set_name("Player");
+player->add_animation_library("", my_library); // with "slide_in" and "slide_out"
+screen->add_child(player);
+screen->set_animation_player(NodePath("Player"));
+screen->set_intro_animation("slide_in");
+screen->set_outro_animation("slide_out");
+screen->set_next_scene("res://levels/level_2.tscn");
+get_tree()->get_root()->add_child(screen);
+```
+
+In the editor the screen is idle and the player does nothing, so you design and preview the animations like in any scene (F6 runs the real flow).
+
 ## Memory option
 
 Set `free_current_scene_before_loading` to `true` to free the current scene as soon as the screen is fully visible; `next_scene` starts loading on the next frame. The old and the new scene are never in memory together, which helps on mobile and Web. Loading starts a little later.
@@ -357,6 +487,115 @@ screen->set_next_scene("res://levels/level_2.tscn");
 get_tree()->get_root()->add_child(screen);
 ```
 
+## Load progress
+
+[LoadProgress](Class-LoadProgress) is a snapshot with `get_loaded_count()`, `get_total_count()`, `get_ratio()` (0 to 1, includes the progress of files that are still loading where the loader reports it) and `is_finished()`.
+
+- `ResourceDatabase.preload_from(preloads)`: signal `preload_progress(preloads, progress)` after each file, `get_preload_progress()` for polling. The files of the `Preloads.manifests` count too.
+- A `FilesManifest` loaded directly: `ResourceLoader.load_threaded_get_manifest_status(manifest)` every frame, then `load_threaded_get_manifest(manifest)` for the resources (path to resource).
+- A transition screen: `get_load_progress()` and the signal `progress_changed(progress)` (the ratio). The scene counts as one file next to the files of `preload_assets`.
+
+### "n / X loaded" for a manifest
+
+**GDScript**
+```gdscript
+var manifest := FilesManifest.new()
+manifest.folder_paths = PackedStringArray(["res://levels/"])
+manifest.extensions = PackedStringArray([".tscn"])
+
+func _ready():
+    ResourceLoader.load_threaded_request_manifest(manifest)
+
+func _process(_delta):
+    var progress := ResourceLoader.load_threaded_step_manifest(manifest)
+    $Label.text = "%d / %d loaded" % [progress.get_loaded_count(), progress.get_total_count()]
+    $ProgressBar.ratio = progress.get_ratio()
+    if progress.is_finished():
+        var resources := ResourceLoader.load_threaded_get_manifest(manifest)
+        set_process(false)
+```
+
+**C#**
+```csharp
+public override void _Process(double delta)
+{
+    LoadProgress progress = ResourceLoader.LoadThreadedStepManifest(_manifest);
+    GetNode<Label>("Label").Text = $"{progress.GetLoadedCount()} / {progress.GetTotalCount()} loaded";
+    GetNode<ProgressBar>("ProgressBar").Ratio = progress.GetRatio();
+    if (progress.IsFinished())
+    {
+        Godot.Collections.Dictionary resources = ResourceLoader.LoadThreadedGetManifest(_manifest);
+        SetProcess(false);
+    }
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<LoadProgress> progress = ResourceLoader::get_singleton()->load_threaded_step_manifest(manifest);
+label->set_text(vformat("%d / %d loaded", progress->get_loaded_count(), progress->get_total_count()));
+if (progress->is_finished()) {
+	Dictionary resources = ResourceLoader::get_singleton()->load_threaded_get_manifest(manifest);
+}
+```
+
+`load_threaded_get_manifest_status()` only asks, on every platform. Start the load with `load_threaded_request_manifest()` and call `load_threaded_step_manifest()` every frame: it returns the same progress and, without threads (Web), loads one more file per call. After `load_threaded_get_manifest()` took the resources, the status reports no loaded files and starts nothing.
+
+### "n / X loaded" for preload_from
+
+**GDScript**
+```gdscript
+ResourceDatabase.preload_progress.connect(func(preloads, progress):
+    $Label.text = "%d / %d loaded" % [progress.get_loaded_count(), progress.get_total_count()])
+ResourceDatabase.preload_from(preloads)
+```
+
+**C#**
+```csharp
+ResourceDatabase.Singleton.PreloadProgress += (preloads, progress) =>
+    GetNode<Label>("Label").Text = $"{progress.GetLoadedCount()} / {progress.GetTotalCount()} loaded";
+ResourceDatabase.PreloadFrom(preloads);
+```
+
+**C++ (GDExtension)**
+```cpp
+ResourceDatabase::get_singleton()->connect("preload_progress", callable_mp(this, &MyNode::_on_preload_progress));
+```
+
+### In a loading screen
+
+Set **Count Label** (any node with a `text` property) and **Count Format** (default `%d / %d`) on a `LoadingScreen`, next to **Progress Bar**. The counts are the loaded files and the total: the next scene counts as one file, plus the files of **Preload Assets** (also its manifests).
+
+**GDScript**
+```gdscript
+var screen: LoadingScreen = preload("res://ui/loading_screen.tscn").instantiate()
+screen.count_label = ^"Count"
+screen.count_format = "%d / %d loaded"
+screen.preload_assets = my_preloads
+screen.next_scene = "res://levels/level_2.tscn"
+get_tree().root.add_child(screen)
+```
+
+**C#**
+```csharp
+var screen = GD.Load<PackedScene>("res://ui/loading_screen.tscn").Instantiate<LoadingScreen>();
+screen.CountLabel = "Count";
+screen.CountFormat = "%d / %d loaded";
+screen.PreloadAssets = myPreloads;
+screen.NextScene = "res://levels/level_2.tscn";
+GetTree().Root.AddChild(screen);
+```
+
+**C++ (GDExtension)**
+```cpp
+LoadingScreen *screen = Object::cast_to<LoadingScreen>(packed->instantiate());
+screen->set_count_label(NodePath("Count"));
+screen->set_count_format("%d / %d loaded");
+screen->set_preload_assets(my_preloads);
+screen->set_next_scene("res://levels/level_2.tscn");
+get_tree()->get_root()->add_child(screen);
+```
+
 ## Overlay without a scene change
 
 With an empty `next_scene`, a `TransitionScreen` or `LoadingScreen` only fades in, waits `min_duration` and fades out. Use it as a curtain around your own scene change. A screen never loads its own scene file.
@@ -368,28 +607,28 @@ With an empty `next_scene`, a `TransitionScreen` or `LoadingScreen` only fades i
 | Windows, Linux, macOS | Full: background loading with progress. |
 | Android, iOS | Full. The native launch screen comes before the engine image splash, then the scene splash. |
 | Web (threaded build) | Full. |
+| Web (default, no threads), preload assets | The screen loads its `preload_assets` one file per frame while it is drawn, so each frame blocks for one file only: keep single files small. `load_threaded_request_manifest()` loads nothing there, `load_threaded_step_manifest()` loads one more file per call, and `ResourceDatabase.preload_from()` called directly stays synchronous (progress signals follow at once on the next frame). |
 | Web (default, no threads) | Works, with one blocking load. `load_threaded_request()` loads on the main thread there, so the screen starts loading only on the frame after it became fully visible: the opaque screen is drawn first, then the game shows that frame (animations, tips and the progress bar stop) until the scene is loaded. Progress jumps from `0.0` to `1.0`. A boot splash is drawn first, then the main scene loads, then `min_duration` runs. |
 
 The screen runs while the tree is paused (`process_mode` is `PROCESS_MODE_ALWAYS`). In the editor it is shown fully visible and does nothing, so it can be designed like any scene; F6 runs it with its real flow. Main thread only.
 
 ## Limitations and follow-ups
 
-- Editor templates ("Create template") for splash and loading screens are planned.
-- `AnimationPlayer`-driven intro and outro (animation names, durations from the animations) are planned; use `_update_fade()` today.
-- `preload_assets` does not report per-item progress yet; the bar reflects the scene load.
+- The bar and `get_progress()` average the scene and the `preload_assets`; the counts treat the scene as one file.
 - The splash scene, `next_scene` and their assets must be in the exported PCK.
 - The boot splash does not run in headless runs (`--headless`), dedicated server exports and with `--quit-after`; the main scene starts directly.
 - If the tree quits before a screen from `change_scene_with_transition()` was added (it is added on the next frame), the screen is not freed.
 
 ## Further
 
-- Classes: [TransitionScreen](Class-TransitionScreen), [LoadingScreen](Class-LoadingScreen), [SplashScreen](Class-SplashScreen), [Preloads](Class-Preloads), [ResourceDatabase](Class-ResourceDatabase)
+- Classes: [TransitionScreen](Class-TransitionScreen), [LoadingScreen](Class-LoadingScreen), [SplashScreen](Class-SplashScreen), [LoadProgress](Class-LoadProgress), [Preloads](Class-Preloads), [ResourceDatabase](Class-ResourceDatabase), [ResourceLoader](Class-ResourceLoader)
 
-Issue: #399
+Issues: #399, #440, #441, #442
 
 ## Measurements
 
-No metric was measured yet (the build is pending). Planned:
+No metric was measured yet. Planned:
 
 - Frame time during loading (with and without a progress bar and tips).
 - Peak memory with and without `free_current_scene_before_loading`.
+- Frame time of a 200-file manifest load with and without threads (#441).

@@ -19,24 +19,30 @@ Root of a scene that covers the screen while the next scene loads, then changes 
 &emsp;4.6\. [started()](#started)<br>
 5\. [Enumerations](#enumerations)<br>
 &emsp;5.1\. [enum State](#enum-state)<br>
+&emsp;5.2\. [enum Template](#enum-template)<br>
 6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [auto_finish](#auto_finish)<br>
-&emsp;6.2\. [fade_in_duration](#fade_in_duration)<br>
-&emsp;6.3\. [fade_out_duration](#fade_out_duration)<br>
-&emsp;6.4\. [free_current_scene_before_loading](#free_current_scene_before_loading)<br>
-&emsp;6.5\. [layer](#layer)<br>
-&emsp;6.6\. [min_duration](#min_duration)<br>
-&emsp;6.7\. [next_scene](#next_scene)<br>
-&emsp;6.8\. [preload_assets](#preload_assets)<br>
-&emsp;6.9\. [process_mode](#process_mode)<br>
-&emsp;6.10\. [skippable](#skippable)<br>
+&emsp;6.1\. [animation_player](#animation_player)<br>
+&emsp;6.2\. [auto_finish](#auto_finish)<br>
+&emsp;6.3\. [fade_in_duration](#fade_in_duration)<br>
+&emsp;6.4\. [fade_out_duration](#fade_out_duration)<br>
+&emsp;6.5\. [free_current_scene_before_loading](#free_current_scene_before_loading)<br>
+&emsp;6.6\. [intro_animation](#intro_animation)<br>
+&emsp;6.7\. [layer](#layer)<br>
+&emsp;6.8\. [min_duration](#min_duration)<br>
+&emsp;6.9\. [next_scene](#next_scene)<br>
+&emsp;6.10\. [preload_assets](#preload_assets)<br>
+&emsp;6.11\. [outro_animation](#outro_animation)<br>
+&emsp;6.12\. [process_mode](#process_mode)<br>
+&emsp;6.13\. [skippable](#skippable)<br>
 7\. [Method Descriptions](#method-descriptions)<br>
 &emsp;7.1\. [_update_fade](#_update_fade)<br>
-&emsp;7.2\. [finish](#finish)<br>
-&emsp;7.3\. [get_fade](#get_fade)<br>
-&emsp;7.4\. [get_load_error](#get_load_error)<br>
-&emsp;7.5\. [get_progress](#get_progress)<br>
-&emsp;7.6\. [get_state](#get_state)
+&emsp;7.2\. [create_template](#create_template)<br>
+&emsp;7.3\. [finish](#finish)<br>
+&emsp;7.4\. [get_fade](#get_fade)<br>
+&emsp;7.5\. [get_load_error](#get_load_error)<br>
+&emsp;7.6\. [get_load_progress](#get_load_progress)<br>
+&emsp;7.7\. [get_progress](#get_progress)<br>
+&emsp;7.8\. [get_state](#get_state)
 <!-- /toc -->
 
 ## Description
@@ -69,14 +75,17 @@ See [LoadingScreen](Class-LoadingScreen) for a progress bar and tips, and [Splas
 
 | Type | Name | Default |
 |---|---|---|
+| `NodePath` | [animation_player](#animation_player) | `NodePath("")` |
 | `bool` | [auto_finish](#auto_finish) | `true` |
 | `float` | [fade_in_duration](#fade_in_duration) | `0.3` |
 | `float` | [fade_out_duration](#fade_out_duration) | `0.3` |
 | `bool` | [free_current_scene_before_loading](#free_current_scene_before_loading) | `false` |
+| `StringName` | [intro_animation](#intro_animation) | `&""` |
 | `int` | [layer](#layer) | `100` |
 | `float` | [min_duration](#min_duration) | `0.0` |
 | `String` | [next_scene](#next_scene) | `""` |
 | `Preloads` | [preload_assets](#preload_assets) |  |
+| `StringName` | [outro_animation](#outro_animation) | `&""` |
 | `Node.ProcessMode` | [process_mode](#process_mode) | `3` |
 | `bool` | [skippable](#skippable) | `false` |
 
@@ -85,9 +94,11 @@ See [LoadingScreen](Class-LoadingScreen) for a progress bar and tips, and [Splas
 | Return | Signature |
 |---|---|
 | `void` | [_update_fade](#_update_fade)(fade: `float`) virtual |
+| `PackedScene` | [create_template](#create_template)(template: `Template`) static |
 | `void` | [finish](#finish)() |
 | `float` | [get_fade](#get_fade)() const |
 | `Error` | [get_load_error](#get_load_error)() const |
+| `LoadProgress` | [get_load_progress](#get_load_progress)() const |
 | `float` | [get_progress](#get_progress)() const |
 | `State` | [get_state](#get_state)() const |
 
@@ -130,7 +141,22 @@ Emitted on the first frame of the screen in the tree, when loading starts and th
 | `STATE_FADING_OUT` | 4 | The scene has changed (or loading failed); fading out. |
 | `STATE_COMPLETED` | 5 | Done; the screen is freed at the end of the frame. |
 
+### enum Template
+
+| Constant | Value | Description |
+|---|---|---|
+| `TEMPLATE_SPLASH` | 0 | A splash screen scene. |
+| `TEMPLATE_LOADING` | 1 | A loading screen scene. |
+| `TEMPLATE_MAX` | 2 | Represents the size of the `Template` enum. |
+
 ## Property Descriptions
+
+### animation_player
+`NodePath` **animation_player** = `NodePath("")`
+- `void set_animation_player(value: NodePath)`
+- `NodePath get_animation_player()`
+
+The [AnimationPlayer](https://docs.godotengine.org/en/stable/classes/class_animationplayer.html) that plays `intro_animation` and `outro_animation`, relative to the screen.
 
 ### auto_finish
 `bool` **auto_finish** = `true`
@@ -160,6 +186,13 @@ Seconds the screen takes to fade out over the new scene. `0.0` hides it at once.
 
 If `true`, the current scene is freed as soon as the screen is fully visible, and `next_scene` starts loading on the next frame. The old and the new scene are never in memory together, which helps on mobile and Web; loading starts a little later. If loading then fails, no scene is left in the tree.
 
+### intro_animation
+`StringName` **intro_animation** = `&""`
+- `void set_intro_animation(value: StringName)`
+- `StringName get_intro_animation()`
+
+Replaces the built-in fade in. Its length (divided by the speed scale of the player) is the duration, and `fade_in_duration` is ignored. It must cover the screen. Empty names, a missing player or a missing animation run the built-in fade and print a warning.
+
 ### layer
 `int` **layer** = `100`
 - `void set_layer(value: int)`
@@ -185,6 +218,13 @@ Path or UID of the scene (`.tscn`, `.scn` or `.res`) to change to. If empty, no 
 - `Preloads get_preload_assets()`
 
 Optional assets that are loaded into the [ResourceDatabase](Class-ResourceDatabase) with [`ResourceDatabase.preload_from()`](Class-ResourceDatabase#preload_from) while the screen loads `next_scene`. The scene changes only after [`ResourceDatabase.preload_finished`](Class-ResourceDatabase#preload_finished) for these [Preloads](https://docs.godotengine.org/en/stable/classes/class_preloads.html).
+
+### outro_animation
+`StringName` **outro_animation** = `&""`
+- `void set_outro_animation(value: StringName)`
+- `StringName get_outro_animation()`
+
+Replaces the built-in fade out, played after the scene change. It must uncover the new scene, and `fade_out_duration` is ignored. Empty names, a missing player or a missing animation run the built-in fade and print a warning.
 
 ### process_mode
 `Node.ProcessMode` **process_mode** = `3`
@@ -220,6 +260,23 @@ public override void _UpdateFade(float fade)
 }
 ```
 
+### create_template
+`PackedScene` **create_template**(template: `Template`) static
+
+Returns a ready-made splash or loading screen scene as a `PackedScene`. See [Scene Transitions](Scene-Transitions#templates).
+
+**GDScript**
+```gdscript
+var scene := TransitionScreen.create_template(TransitionScreen.TEMPLATE_LOADING)
+ResourceSaver.save(scene, "res://loading_screen.tscn")
+```
+
+**C#**
+```csharp
+PackedScene scene = TransitionScreen.CreateTemplate(TransitionScreen.Template.Loading);
+ResourceSaver.Save(scene, "res://loading_screen.tscn");
+```
+
 ### finish
 `void` **finish**()
 
@@ -235,10 +292,15 @@ Returns the current visibility of the screen, from `0.0` (transparent) to `1.0` 
 
 Returns `OK`, or the error of the last failed load or scene change (see `load_failed`).
 
+### get_load_progress
+`LoadProgress` **get_load_progress**() const
+
+Returns the files loaded and the total, as a [LoadProgress](Class-LoadProgress). The scene counts as one file next to the files of `preload_assets` (its paths and manifests). Without threads the assets load one file per frame.
+
 ### get_progress
 `float` **get_progress**() const
 
-Returns the load progress of `next_scene` from `0.0` to `1.0`. It is `1.0` only when the scene and `preload_assets` are loaded.
+Returns the load progress from `0.0` to `1.0`: the average of the scene and the assets. It is `1.0` only when the scene and `preload_assets` are loaded.
 
 ### get_state
 `State` **get_state**() const
