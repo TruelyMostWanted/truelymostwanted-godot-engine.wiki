@@ -1,8 +1,8 @@
 # DataTable
 
-**Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+**Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-A table of typed columns described by a [DataSchema](Class-DataSchema), stored column by column.
+A table of typed columns described by a [DataSchema](https://docs.godotengine.org/en/stable/classes/class_dataschema.html), stored column by column.
 
 <!-- toc -->
 **Contents**
@@ -23,43 +23,45 @@ A table of typed columns described by a [DataSchema](Class-DataSchema), stored c
 &emsp;7.1\. [_erase_cell](#_erase_cell)<br>
 &emsp;7.2\. [_get_cell](#_get_cell)<br>
 &emsp;7.3\. [_get_row_count](#_get_row_count)<br>
-&emsp;7.4\. [_has_cell](#_has_cell)<br>
-&emsp;7.5\. [_insert_column](#_insert_column)<br>
-&emsp;7.6\. [_insert_rows](#_insert_rows)<br>
-&emsp;7.7\. [_remove_column](#_remove_column)<br>
-&emsp;7.8\. [_remove_rows](#_remove_rows)<br>
-&emsp;7.9\. [_set_cell](#_set_cell)<br>
-&emsp;7.10\. [add_column](#add_column)<br>
-&emsp;7.11\. [add_row](#add_row)<br>
-&emsp;7.12\. [create_from_csv](#create_from_csv)<br>
-&emsp;7.13\. [create_from_records](#create_from_records)<br>
-&emsp;7.14\. [erase_cell](#erase_cell)<br>
-&emsp;7.15\. [find_column](#find_column)<br>
-&emsp;7.16\. [find_rows](#find_rows)<br>
-&emsp;7.17\. [get_cell](#get_cell)<br>
-&emsp;7.18\. [get_column](#get_column)<br>
-&emsp;7.19\. [get_column_count](#get_column_count)<br>
-&emsp;7.20\. [get_column_name](#get_column_name)<br>
-&emsp;7.21\. [get_column_type](#get_column_type)<br>
-&emsp;7.22\. [get_row](#get_row)<br>
-&emsp;7.23\. [get_row_count](#get_row_count)<br>
-&emsp;7.24\. [has_cell](#has_cell)<br>
-&emsp;7.25\. [insert_row](#insert_row)<br>
-&emsp;7.26\. [remove_column](#remove_column)<br>
-&emsp;7.27\. [remove_rows](#remove_rows)<br>
-&emsp;7.28\. [rename_column](#rename_column)<br>
-&emsp;7.29\. [set_cell](#set_cell)<br>
-&emsp;7.30\. [set_column_type](#set_column_type)<br>
-&emsp;7.31\. [set_row](#set_row)<br>
-&emsp;7.32\. [sort_rows](#sort_rows)<br>
-&emsp;7.33\. [to_csv](#to_csv)<br>
-&emsp;7.34\. [to_records](#to_records)<br>
-&emsp;7.35\. [validate](#validate)
+&emsp;7.4\. [_get_sorted_rows](#_get_sorted_rows)<br>
+&emsp;7.5\. [_has_cell](#_has_cell)<br>
+&emsp;7.6\. [_insert_column](#_insert_column)<br>
+&emsp;7.7\. [_insert_rows](#_insert_rows)<br>
+&emsp;7.8\. [_remove_column](#_remove_column)<br>
+&emsp;7.9\. [_remove_rows](#_remove_rows)<br>
+&emsp;7.10\. [_set_cell](#_set_cell)<br>
+&emsp;7.11\. [add_column](#add_column)<br>
+&emsp;7.12\. [add_row](#add_row)<br>
+&emsp;7.13\. [create_from_csv](#create_from_csv)<br>
+&emsp;7.14\. [create_from_records](#create_from_records)<br>
+&emsp;7.15\. [erase_cell](#erase_cell)<br>
+&emsp;7.16\. [find_column](#find_column)<br>
+&emsp;7.17\. [find_rows](#find_rows)<br>
+&emsp;7.18\. [get_cell](#get_cell)<br>
+&emsp;7.19\. [get_column](#get_column)<br>
+&emsp;7.20\. [get_column_count](#get_column_count)<br>
+&emsp;7.21\. [get_column_name](#get_column_name)<br>
+&emsp;7.22\. [get_column_type](#get_column_type)<br>
+&emsp;7.23\. [get_row](#get_row)<br>
+&emsp;7.24\. [get_row_count](#get_row_count)<br>
+&emsp;7.25\. [get_sorted_rows](#get_sorted_rows)<br>
+&emsp;7.26\. [has_cell](#has_cell)<br>
+&emsp;7.27\. [insert_row](#insert_row)<br>
+&emsp;7.28\. [remove_column](#remove_column)<br>
+&emsp;7.29\. [remove_rows](#remove_rows)<br>
+&emsp;7.30\. [rename_column](#rename_column)<br>
+&emsp;7.31\. [set_cell](#set_cell)<br>
+&emsp;7.32\. [set_column_type](#set_column_type)<br>
+&emsp;7.33\. [set_row](#set_row)<br>
+&emsp;7.34\. [sort_rows](#sort_rows)<br>
+&emsp;7.35\. [to_csv](#to_csv)<br>
+&emsp;7.36\. [to_records](#to_records)<br>
+&emsp;7.37\. [validate](#validate)
 <!-- /toc -->
 
 ## Description
 
-A `DataTable` holds rows and columns of data, for example the items of a game, the rows of a [CSV](Class-CSV) file or the records of a JSON array. Each column is a [DataField](Class-DataField) of `schema`: its name, its `Variant.Type` and its rules. Cells are converted to the column type when they are set: text and numbers convert, as `"42"` or `42.0` in an `int` column, and any value becomes text in a [String](https://docs.godotengine.org/en/stable/classes/class_string.html) column.
+A `DataTable` holds rows and columns of data, for example the items of a game, the rows of a [CSV](https://docs.godotengine.org/en/stable/classes/class_csv.html) file or the records of a JSON array. Each column is a [DataField](https://docs.godotengine.org/en/stable/classes/class_datafield.html) of `schema`: its name, its `Variant.Type` and its rules. Cells are converted to the column type when they are set: text and numbers convert, as `"42"` or `42.0` in an `int` column, and any value becomes text in a [String](https://docs.godotengine.org/en/stable/classes/class_string.html) column.
 
 Cells are stored per column (Structure of Arrays): an `int`, `float`, [String](https://docs.godotengine.org/en/stable/classes/class_string.html) or `bool` column is one packed array, any other type (and a column without a fixed type, `TYPE_NIL`) is an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html). `get_column()` returns a packed column without copying it, for fast reads in games.
 
@@ -95,11 +97,11 @@ table.RowsInserted += (row, count) => GD.Print($"{count} rows inserted at {row}"
 
 **Signals:** every change emits one of `cells_changed`, `rows_inserted`, `rows_removed` or `columns_changed`, and then `Resource.changed`. A view connects to the specific signals to update only what changed.
 
-**Columns and schema:** the table creates its own `schema`; assign a saved [DataSchema](Class-DataSchema) to share the columns between tables. Changing the schema directly (adding, removing or retyping a [DataField](Class-DataField)) updates the table: cells follow their field, or a field of the same name.
+**Columns and schema:** a new table has no `schema` (`null`); the first `add_column()` creates the table's own schema. Assign a saved [DataSchema](https://docs.godotengine.org/en/stable/classes/class_dataschema.html) to share the columns between tables. Changing the schema directly (adding, removing or retyping a [DataField](https://docs.godotengine.org/en/stable/classes/class_datafield.html)) updates the table: cells follow their field, or a field of the same name.
 
 **Other storage:** by default the cells live in memory. A script, a GDExtension or an engine subclass can override `_get_row_count()`, `_get_cell()`, `_has_cell()`, `_set_cell()`, `_erase_cell()`, `_insert_rows()`, `_remove_rows()`, `_insert_column()` and `_remove_column()` to expose the data of another source, such as a file or a database, without copying it. Override all of them; the columns still come from `schema`.
 
-**Conversion:** `create_from_records()` and `to_records()` convert from and to an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) records (JSON, YAML, TOML), `create_from_csv()` and `to_csv()` from and to a [CSV](Class-CSV) resource.
+**Conversion:** `create_from_records()` and `to_records()` convert from and to an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) records (JSON, YAML, TOML), `create_from_csv()` and `to_csv()` from and to a [CSV](https://docs.godotengine.org/en/stable/classes/class_csv.html) resource.
 
 ## Properties
 
@@ -114,6 +116,7 @@ table.RowsInserted += (row, count) => GD.Print($"{count} rows inserted at {row}"
 | `void` | [_erase_cell](#_erase_cell)(row: `int`, column: `int`) virtual |
 | `Variant` | [_get_cell](#_get_cell)(row: `int`, column: `int`) virtual const |
 | `int` | [_get_row_count](#_get_row_count)() virtual const |
+| `PackedInt32Array` | [_get_sorted_rows](#_get_sorted_rows)(column: `int`, order: `int`) virtual const |
 | `bool` | [_has_cell](#_has_cell)(row: `int`, column: `int`) virtual const |
 | `void` | [_insert_column](#_insert_column)(column: `int`) virtual |
 | `void` | [_insert_rows](#_insert_rows)(row: `int`, count: `int`) virtual |
@@ -134,6 +137,7 @@ table.RowsInserted += (row, count) => GD.Print($"{count} rows inserted at {row}"
 | `Variant.Type` | [get_column_type](#get_column_type)(column: `int`) const |
 | `Dictionary` | [get_row](#get_row)(row: `int`) const |
 | `int` | [get_row_count](#get_row_count)() const |
+| `PackedInt32Array` | [get_sorted_rows](#get_sorted_rows)(column: `int`, order: `SortOrder` = `0`) const |
 | `bool` | [has_cell](#has_cell)(row: `int`, column: `int`) const |
 | `void` | [insert_row](#insert_row)(row: `int`, values: `Dictionary` = `{}`) |
 | `void` | [remove_column](#remove_column)(column: `int`) |
@@ -181,7 +185,7 @@ Emitted after `count` rows starting at `row` were removed.
 - `void set_schema(value: DataSchema)`
 - `DataSchema get_schema()`
 
-The columns of the table: one [DataField](Class-DataField) per column, in column order. The table creates its own schema; assign a saved [DataSchema](Class-DataSchema) to share the columns between tables. When a schema is assigned, the cells of each column follow the field of the same name. Setting `null` gives the table a new empty schema.
+The columns of the table: one [DataField](https://docs.godotengine.org/en/stable/classes/class_datafield.html) per column, in column order. `null` in a new table: the first `add_column()` (or `create_from_records()`, `create_from_csv()`) creates the table's own schema, which is copied with the table by `Resource.duplicate()`. Assign a saved [DataSchema](https://docs.godotengine.org/en/stable/classes/class_dataschema.html) to share the columns between tables. When a schema is assigned, the cells of each column follow the field of the same name. Setting `null` removes all columns.
 
 ## Method Descriptions
 
@@ -199,6 +203,11 @@ Storage: returns the value of a present cell, of the column type. Called with va
 `int` **_get_row_count**() virtual const
 
 Storage: returns the number of rows.
+
+### _get_sorted_rows
+`PackedInt32Array` **_get_sorted_rows**(column: `int`, order: `int`) virtual const
+
+Returns the row order for `get_sorted_rows()`; `order` is a `SortOrder` value. Override it when the storage can sort itself (a database query, an index) instead of reading every cell through `_get_cell()`. Must return every row index exactly once. The default sorts stably by the cells, absent cells last.
 
 ### _has_cell
 `bool` **_has_cell**(row: `int`, column: `int`) virtual const
@@ -233,7 +242,7 @@ Storage: sets the cell and makes it present. `value` is already converted to the
 ### add_column
 `void` **add_column**(name: `StringName`, type: `Variant.Type` = `0`, at: `int` = `-1`)
 
-Adds a column named `name` of type `type` at the position `at` (`-1`: at the end). Its cells are absent in every row. `TYPE_NIL` makes a column that holds any [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html). A new [DataField](Class-DataField) is added to `schema`; set its rules (range, enum, required) through [`DataSchema.get_field()`](Class-DataSchema#get_field).
+Adds a column named `name` of type `type` at the position `at` (`-1`: at the end). Its cells are absent in every row. `TYPE_NIL` makes a column that holds any [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html). A new [DataField](https://docs.godotengine.org/en/stable/classes/class_datafield.html) is added to `schema`; set its rules (range, enum, required) through `DataSchema.get_field()`.
 
 Prints an error if the name is empty or already used, or if `type` is not a data type (`TYPE_OBJECT`, `TYPE_RID`, `TYPE_CALLABLE` and `TYPE_SIGNAL` are not).
 
@@ -245,7 +254,7 @@ Adds a row at the end. `values` maps column names to values; the cells of the ot
 ### create_from_csv
 `DataTable` **create_from_csv**(csv: `CSV`, schema: `DataSchema` = `null`) static
 
-Creates a table from the rows of `csv`. The columns are named after [`CSV.header`](Class-CSV#header) (or `column_1`, `column_2`, … without one). The matching field of `schema` (by header name, or by position without a header) is copied into the table's schema with its type and rules; other columns are [String](https://docs.godotengine.org/en/stable/classes/class_string.html) columns.
+Creates a table from the rows of `csv`. The columns are named after `CSV.header` (or `column_1`, `column_2`, … without one). The matching field of `schema` (by header name, or by position without a header) is copied into the table's schema with its type and rules; other columns are [String](https://docs.godotengine.org/en/stable/classes/class_string.html) columns.
 
 Cells are converted from text to the column type. An empty cell of a typed column, and a cell that does not convert, is absent; a warning reports the number of cells that do not convert.
 
@@ -289,7 +298,7 @@ Returns the number of columns, the number of fields of `schema`.
 ### get_column_name
 `StringName` **get_column_name**(column: `int`) const
 
-Returns the name of the column, the [`DataField.name`](Class-DataField#name) of its field.
+Returns the name of the column, the `DataField.name` of its field.
 
 ### get_column_type
 `Variant.Type` **get_column_type**(column: `int`) const
@@ -305,6 +314,11 @@ Returns the present cells of the row as a [Dictionary](https://docs.godotengine.
 `int` **get_row_count**() const
 
 Returns the number of rows.
+
+### get_sorted_rows
+`PackedInt32Array` **get_sorted_rows**(column: `int`, order: `SortOrder` = `0`) const
+
+Returns the row indices in the order of the cells of `column`, without changing the data. The order is the one of `sort_rows()`: stable, absent cells last in both orders. [DataGrid](https://docs.godotengine.org/en/stable/classes/class_datagrid.html) uses it to sort its view.
 
 ### has_cell
 `bool` **has_cell**(row: `int`, column: `int`) const
@@ -339,7 +353,7 @@ Sets the cell to `value`, converted to the column type (for example the text `"4
 ### set_column_type
 `DataValidation` **set_column_type**(column: `int`, type: `Variant.Type`)
 
-Changes the type of the column and converts its cells (text and numbers convert, as when a cell is set). Cells that do not convert become absent; the returned [DataValidation](Class-DataValidation) lists them as [`DataValidation.ISSUE_KIND_TYPE_MISMATCH`](Class-DataValidation#ISSUE_KIND_TYPE_MISMATCH) with their row and column, so they can be shown or undone.
+Changes the type of the column and converts its cells (text and numbers convert, as when a cell is set). Cells that do not convert become absent; the returned [DataValidation](https://docs.godotengine.org/en/stable/classes/class_datavalidation.html) lists them as `DataValidation.ISSUE_KIND_TYPE_MISMATCH` with their row and column, so they can be shown or undone.
 
 ### set_row
 `void` **set_row**(row: `int`, values: `Dictionary`)
@@ -351,12 +365,12 @@ Replaces the cells of the row with `values`: the cells of columns that `values` 
 
 Sorts the rows by the cells of `column`. The sort is stable: rows with equal cells keep their order. Absent cells come last in both orders. In a column without a fixed type, values of different types are ordered by type.
 
-This changes the data. A view that only shows the rows in another order sorts its own row order instead.
+This changes the data. To show the rows in another order without changing them, use `get_sorted_rows()`.
 
 ### to_csv
 `CSV` **to_csv**() const
 
-Returns the table as a [CSV](Class-CSV) resource: the column names as [`CSV.header`](Class-CSV#header) and one row of text per table row. Absent cells are empty; numbers, `bool`s and text are written plainly, other values with `@GlobalScope.var_to_str()`.
+Returns the table as a [CSV](https://docs.godotengine.org/en/stable/classes/class_csv.html) resource: the column names as `CSV.header` and one row of text per table row. Absent cells are empty; numbers, `bool`s and text are written plainly, other values with `var_to_str()`.
 
 ### to_records
 `Array` **to_records**() const
@@ -366,5 +380,4 @@ Returns the rows as an [Array](https://docs.godotengine.org/en/stable/classes/cl
 ### validate
 `DataValidation` **validate**(options: `DataValidationOptions` = `null`) const
 
-Validates the rows against the rules of `schema` (required fields, unique values, ranges, enums, patterns) and returns every issue with its row. See [`DataSchema.validate()`](Class-DataSchema#validate).
-
+Validates the rows against the rules of `schema` (required fields, unique values, ranges, enums, patterns) and returns every issue with its row. See `DataSchema.validate()`.

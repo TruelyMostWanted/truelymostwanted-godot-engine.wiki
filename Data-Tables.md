@@ -2,6 +2,8 @@
 
 Keep rows of game data in one typed table: the units of a strategy game, the items of a shop, the rows of a CSV file or the records of a JSON array. A `DataTable` has columns with a type (`int`, `float`, `String`, `bool`, any other type, or any `Variant`), converts the values you put in, and tells you when something changed. Rows do not need every cell: a cell that a row does not have is **absent**, not `null`, so optional keys of a JSON record survive a round trip.
 
+To show a table on screen with sorting, selection and cell editing, use the [Data Grid](Data-Grid).
+
 The columns of a table are the fields of a [DataSchema](Class-DataSchema), the same resource that [validates data files](Data-Schemas). So a table gets ranges, enums, required and unique fields for free, and two tables can share their columns.
 
 The snippets below are in the test-project folder [`data-tables`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/data-tables), whose `scenes/example_gd.tscn` and `scenes/example_cs.tscn` run them in order.
