@@ -1,6 +1,6 @@
 # Data File Inspector
 
-Click a data file (`.csv`, `.tsv`, `.json`, `.yaml`, `.yml`, `.toml`, `.ini`, `.cfg`, `.xml`) in the FileSystem dock and the Inspector shows a compact, read-only view of it: a summary, the parse status, the issues of its [data schema](Data-Schemas) and a preview of the data, instead of nested Array and Dictionary editors. The same view appears for a format resource saved in a `.tres` or embedded in a scene. Editing stays in the text editor and in the CSV Table dock ([CSV](CSV)).
+Click a data file (`.csv`, `.tsv`, `.json`, `.yaml`, `.yml`, `.toml`, `.ini`, `.cfg`, `.xml`) in the FileSystem dock and the Inspector shows a compact, read-only view of it: a summary, the parse status, the issues of its [data schema](Data-Schemas) and a preview of the data, instead of nested Array and Dictionary editors. The same view appears for a format resource saved in a `.tres` or embedded in a scene. Each format has its own inspector, so the view shows what fits the format: a table for CSV, sections for INI, elements for XML, documents for YAML, tables for TOML. Editing happens in the text editor and in the docks: [Dataset Dock](Dataset-Dock), [INI Dock](INI-Dock) and the Localization Table ([CSV](CSV)).
 
 The examples use `json/resources/enemies.json` and `csv/resources/units.csv` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project), and `broken.json` from its folder [`data-file-inspector`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/data-file-inspector).
 
@@ -9,13 +9,14 @@ The examples use `json/resources/enemies.json` and `csv/resources/units.csv` of 
 
 1\. [Open a file](#open-a-file)<br>
 2\. [What the view shows](#what-the-view-shows)<br>
-3\. [Search, errors and the CSV table](#search-errors-and-the-csv-table)<br>
-4\. [Large files](#large-files)<br>
-5\. [The same data from code](#the-same-data-from-code)<br>
-6\. [A data check before the game starts](#a-data-check-before-the-game-starts)<br>
-7\. [Platforms](#platforms)<br>
-8\. [Further](#further)<br>
-9\. [Measurements](#measurements)
+3\. [Per format](#per-format)<br>
+4\. [Search, errors and the CSV table](#search-errors-and-the-csv-table)<br>
+5\. [Large files](#large-files)<br>
+6\. [The same data from code](#the-same-data-from-code)<br>
+7\. [A data check before the game starts](#a-data-check-before-the-game-starts)<br>
+8\. [Platforms](#platforms)<br>
+9\. [Further](#further)<br>
+10\. [Measurements](#measurements)
 <!-- /toc -->
 
 ## Open a file
@@ -46,13 +47,41 @@ The file is an ordinary text file, nothing is imported or generated:
 
 | Part | Shows |
 |---|---|
-| Summary | The format class and its counts: `CSV: 4 rows, 4 columns`, `INI: 2 sections, 6 keys`, `XML: Root element <level>, 3 child nodes`, `JSON: Dictionary, 2 keys`. |
+| Summary | The format class and its counts: `CSV: 4 rows, 4 columns`, `INI: 2 sections, 6 keys`, `XML: Root element <level>, 3 child nodes`, `JSON: Dictionary, 2 keys`, `TOML: 2 tables, 1 key`, `YAML: 3 documents` (see [Per format](#per-format)). |
 | Status | `Parsed.`, or the parse error with line and column in red. With a schema listed for the file (project setting `filesystem/data/schema_files`): `Matches schema units_schema.tres.` or the number of issues, with the issues listed below. Double-click an issue to open its line in the script editor. |
-| Buttons | **Open as Text** opens the file in the script editor. **Open in Table** (CSV) opens the CSV Table dock. **Validate** checks the data against the schema again. |
+| Buttons | **Validate** checks the data against the schema again. The row wraps in a narrow Inspector. The docks open by themselves when you open the file (double-click in the FileSystem dock), so the Inspector has no buttons for them; **Open as Text** in the FileSystem context menu opens the text. |
 | CSV preview | The first 100 rows as a table: row numbers, the header as column titles (column numbers without a header), column widths from the content, at most 32 columns. A line below says how many rows and columns are not shown. |
 | Tree (JSON, YAML, TOML, INI, XML) | The columns Key, Type and Value. A Dictionary shows `5 keys`, an Array `2 items`; click the arrow to open it. Long values are cut at 200 characters; the tooltip shows the cell. |
-| Search | Above the tree: shows only the entries whose key or value contains the text (not case-sensitive), with their parents opened, at most 100 matches. Clear the field to browse again. |
+| Search | Above the tree: shows only the entries whose key (as the row shows it, such as `(no section)` or `Document 2`) or value contains the text (not case-sensitive), with their parents opened, at most 100 matches. Clear the field to browse again. |
 | Raw Properties | Shows the default editors of the stored properties too (`data`, and `header` of CSV), for debugging or to edit a format resource in a `.tres`. The setting holds for all data files until the editor closes. |
+
+## Per format
+
+Every format has its own inspector on the same view. The summary, status, schema issues, **Validate**, search and **Raw Properties** are the same everywhere; the preview and the names in the tree fit the format.
+
+- **CSV, TSV**: The first 100 rows as a table. Hover a column title to see its field in the data schema: `hp: int, required` and the field's description, or `speed: not in the data schema.`
+- **INI, CFG**: A tree of sections: each top-level row has the type `Section` and shows `N keys`; keys without a section are under `(no section)`, as in the INI dock. The keys below keep their types (`bool`, `int`, `float`, `String`, ...).
+- **XML**: An element tree: the tag is the key, attributes are `@name`, text between elements is `#text`. The summary names the root element and counts its child nodes.
+- **JSON**: The value tree: Dictionaries show `N keys`, Arrays `N items`.
+- **YAML**: The value tree. A file with several documents (`---`) shows one row per document, `Document 1`, `Document 2`, ... of type `Document`, and the summary says `YAML: 3 documents`.
+- **TOML**: The value tree in TOML terms: a table (`[server]`, and inline tables, which the data does not tell apart) has the type `Table`, an array of tables (`[[unit]]`, or an inline array of tables) `Array of Tables`, at every level. The summary counts the top-level tables and keys: `TOML: 2 tables, 1 key`.
+
+The dock that edits the file opens by itself: the [Dataset Dock](Dataset-Dock) for files with a table (CSV, arrays of dictionaries in JSON and YAML, arrays of tables in TOML, XML children of one tag, INI sections), the [INI Dock](INI-Dock) for INI files, the Localization Table for translation CSVs.
+
+For this TOML file the summary is `TOML: 2 tables, 1 key`; `server` is a `Table` and `unit` an `Array of Tables` with 2 items:
+
+```toml
+title = "Game"
+
+[server]
+port = 8080
+
+[[unit]]
+name = "knight"
+
+[[unit]]
+name = "archer"
+```
 
 ## Search, errors and the CSV table
 
@@ -60,7 +89,7 @@ The file is an ordinary text file, nothing is imported or generated:
 
 ![The search field with slime typed: enemies, entry 0 and its name Slime are shown, 1 match](images/Data-File-Inspector/insp-json-search.png)
 
-**A broken file.** A parse error shows in red with line and column, and the tree stays empty. **Open as Text** opens the file in the script editor at the file.
+**A broken file.** A parse error shows in red with line and column, and the tree stays empty. Double-click the error to open the file in the script editor at that line.
 
 ![Inspector of broken.json: Parse error at line 4, Expected a comma, buttons Open as Text and Validate, an empty tree](images/Data-File-Inspector/insp-json-broken.png)
 
@@ -74,11 +103,9 @@ mage,caster,45,true
 ghost,unknown,500,maybe
 ```
 
-![Inspector of units.csv: summary CSV 4 rows 4 columns, Schema units_schema.tres 3 issues, buttons Open as Text, Open in Table and Validate, three issues and a table with four rows](images/Data-File-Inspector/insp-csv.png)
+![Inspector of units.csv: summary CSV 4 rows 4 columns, Schema units_schema.tres 3 issues, buttons Open as Text and Validate, three issues and a table with four rows](images/Data-File-Inspector/insp-csv.png)
 
-**Open in Table** (CSV only) opens the same file in the CSV Table dock, with the bad cells in red.
-
-![CSV Table dock with units.csv, the bad cells in red](images/CSV/csv-table-dock.png)
+The [Dataset Dock](Dataset-Dock) shows the same file with the bad cells in red.
 
 **XML** is shown as elements instead of the stored dictionaries: the tag is the key, attributes are children named `@name`, text between elements is `#text`, and an element shows its text, or its attributes when it has no text.
 
@@ -235,11 +262,11 @@ Editor only (Windows, Linux, macOS, and the Android editor). Nothing changes at 
 
 ## Further
 
-- The view is a viewer: edit data files as text ([CSV](CSV), [JSON](JSON), [YAML](YAML), [TOML](TOML), [INI](INI), [XML](XML)) or in the CSV Table dock; INI files also in the [INI Dock](INI-Dock).
+- The view is a viewer: edit data files as text ([CSV](CSV), [JSON](JSON), [YAML](YAML), [TOML](TOML), [INI](INI), [XML](XML)), in the [Dataset Dock](Dataset-Dock) (tables), the [INI Dock](INI-Dock) or the Localization Table (translation CSVs).
 - No class reference: the view has no API of its own. The formats: [TextDataFormat](Class-TextDataFormat), [CSV](Class-CSV), [JSON](Class-JSON), [YAML](Class-YAML), [TOML](Class-TOML), [INI](Class-INI), [XML](Class-XML); the check: [DataSchema](Class-DataSchema), [DataValidation](Class-DataValidation).
 - Test project: [`data-file-inspector`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/data-file-inspector)
 
-Issues: #361; builds on #268, #277, #278, #279
+Issues: #361, #435 (one inspector per format); builds on #268, #277, #278, #279, #424, #436
 
 ## Measurements
 

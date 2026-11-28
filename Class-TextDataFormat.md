@@ -31,6 +31,15 @@ Base class of the data file formats [INI](Class-INI), [CSV](Class-CSV), [XML](Cl
 
 `TextDataFormat` holds the parsed `data` of one text file. It is the abstract base of [INI](Class-INI), [CSV](Class-CSV), [XML](Class-XML), [TOML](Class-TOML) and [YAML](Class-YAML) and of formats added by modules or extensions; use one of those classes. Like [JSON](Class-JSON), these classes are [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)s: `load("res://x.ini")` of a plain file returns the format resource, while files with a `$type` marker load as the serialized resource. Plain files load with the project default options.
 
+`TextDataFormat` is the text document of a data file, nothing else: `parse()` with the kept text, the error with line and column, `options`, `load()` and `save()`, `validate()` and the file extensions. It holds no data model shared by the formats. Each format class gives `data` its own type ([CSV](Class-CSV): Array of rows, [INI](Class-INI), [XML](Class-XML) and [TOML](Class-TOML): Dictionary, [YAML](Class-YAML): any value) and has its own API to read and edit it, such as [`CSV.get_cell()`](Class-CSV#get_cell), [`INI.set_value()`](Class-INI#set_value), [`XML.get_root()`](Class-XML#get_root), [`TOML.get_value()`](Class-TOML#get_value) or [`YAML.get_value()`](Class-YAML#get_value). The loaders, the text editor and the serializer treat all formats alike through this class; the editor has an inspector ([Data File Inspector](Data-File-Inspector)) and docks per format. [JSON](Class-JSON) is not a `TextDataFormat`, but works the same way.
+
+| The base does | Each format does |
+|---|---|
+| `parse()` with kept text, `get_error_message()` / `get_error_line()` / `get_error_column()` | the type of `data` |
+| `options`, `load()`, `save()`, `encode_to_text()` | its editing API (`CSV.set_cell()`, `INI.set_value()`, `XML.get_root()`, ...) |
+| `validate()` against a [DataSchema](Class-DataSchema) | how a schema maps to it (CSV columns, XML attributes) |
+| `get_recognized_extensions()`, the signal `changed` | its inspector and dock in the editor |
+
 `parse()` reads text into `data`. With `keep_text`, the text is kept (also if it has errors, like [`JSON.data`](Class-JSON#data) after [`JSON.parse()`](Class-JSON#parse)) and written back as it is on save while `data` is unchanged, so comments and formatting survive. The editor keeps the text of files it opens; exported games do not, to save memory.
 
 The instance methods `load()` and `save()` work like `ConfigFile.load()` and `ConfigFile.save()`: they do not use the resource cache and do not set `Resource.resource_path`. In exported games `res://` is read-only, so save to `user://`.
