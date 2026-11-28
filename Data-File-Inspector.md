@@ -235,7 +235,7 @@ Editor only (Windows, Linux, macOS, and the Android editor). Nothing changes at 
 
 ## Further
 
-- The view is a viewer: edit data files as text ([CSV](CSV), [JSON](JSON), [YAML](YAML), [TOML](TOML), [INI](INI), [XML](XML)) or in the CSV Table dock.
+- The view is a viewer: edit data files as text ([CSV](CSV), [JSON](JSON), [YAML](YAML), [TOML](TOML), [INI](INI), [XML](XML)) or in the CSV Table dock; INI files also in the [INI Dock](INI-Dock).
 - No class reference: the view has no API of its own. The formats: [TextDataFormat](Class-TextDataFormat), [CSV](Class-CSV), [JSON](Class-JSON), [YAML](Class-YAML), [TOML](Class-TOML), [INI](Class-INI), [XML](Class-XML); the check: [DataSchema](Class-DataSchema), [DataValidation](Class-DataValidation).
 - Test project: [`data-file-inspector`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/data-file-inspector)
 

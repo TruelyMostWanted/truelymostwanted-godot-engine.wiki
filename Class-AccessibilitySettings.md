@@ -11,25 +11,26 @@ Settings resource of [AccessibilitySettingsServer](Class-AccessibilitySettingsSe
 2\. [Tutorials](#tutorials)<br>
 3\. [Properties](#properties)<br>
 4\. [Property Descriptions](#property-descriptions)<br>
-&emsp;4.1\. [color_scheme](#color_scheme)<br>
-&emsp;4.2\. [colorblind_mode](#colorblind_mode)<br>
-&emsp;4.3\. [custom_color_scheme_path](#custom_color_scheme_path)<br>
-&emsp;4.4\. [focus_outline_width](#focus_outline_width)<br>
-&emsp;4.5\. [font_size_factor](#font_size_factor)<br>
-&emsp;4.6\. [reduce_motion](#reduce_motion)<br>
-&emsp;4.7\. [reduce_transparency](#reduce_transparency)<br>
-&emsp;4.8\. [speak_focused_controls](#speak_focused_controls)<br>
-&emsp;4.9\. [speech_persona](#speech_persona)<br>
-&emsp;4.10\. [subtitle_scale](#subtitle_scale)<br>
-&emsp;4.11\. [subtitles_enabled](#subtitles_enabled)<br>
-&emsp;4.12\. [ui_scale](#ui_scale)
+&emsp;4.1\. [captions_enabled](#captions_enabled)<br>
+&emsp;4.2\. [color_scheme](#color_scheme)<br>
+&emsp;4.3\. [colorblind_mode](#colorblind_mode)<br>
+&emsp;4.4\. [custom_color_scheme_path](#custom_color_scheme_path)<br>
+&emsp;4.5\. [focus_outline_width](#focus_outline_width)<br>
+&emsp;4.6\. [font_size_factor](#font_size_factor)<br>
+&emsp;4.7\. [reduce_motion](#reduce_motion)<br>
+&emsp;4.8\. [reduce_transparency](#reduce_transparency)<br>
+&emsp;4.9\. [speak_focused_controls](#speak_focused_controls)<br>
+&emsp;4.10\. [speech_persona](#speech_persona)<br>
+&emsp;4.11\. [subtitle_scale](#subtitle_scale)<br>
+&emsp;4.12\. [subtitles_enabled](#subtitles_enabled)<br>
+&emsp;4.13\. [ui_scale](#ui_scale)
 <!-- /toc -->
 
 ## Description
 
 The data of the settings domain `"accessibility"`. [AccessibilitySettingsServer](Class-AccessibilitySettingsServer) keeps three copies of it (defaults, applied and pending values, see [`SettingsServer.get_settings()`](Class-SettingsServer#get_settings)) and stores it in `user://settings/accessibility.ini`. Change the values through [AccessibilitySettingsServer](Class-AccessibilitySettingsServer) or [`SettingsServer.set_value()`](Class-SettingsServer#set_value), not on the resource, so that they are validated and applied.
 
-`ui_scale`, `font_size_factor`, `color_scheme`, `custom_color_scheme_path`, `focus_outline_width`, `speak_focused_controls` and `speech_persona` reach the engine (root window, its theme, [TTSServer](Class-TTSServer)). `reduce_motion`, `reduce_transparency`, `colorblind_mode`, `subtitles_enabled` and `subtitle_scale` are game-side values: the engine stores them, and the game applies them.
+`ui_scale`, `font_size_factor`, `color_scheme`, `custom_color_scheme_path`, `focus_outline_width`, `speak_focused_controls` and `speech_persona` reach the engine (root window, its theme, [TTSServer](Class-TTSServer)). `reduce_motion`, `reduce_transparency`, `colorblind_mode`, `subtitles_enabled`, `captions_enabled` and `subtitle_scale` are game-side values: the engine stores them, and the game applies them.
 
 It can also be used as the project defaults of the domain: save an `AccessibilitySettings` as a `.tres` file and name it in the project setting `settings/defaults/accessibility`.
 
@@ -41,6 +42,7 @@ It can also be used as the project defaults of the domain: save an `Accessibilit
 
 | Type | Name | Default |
 |---|---|---|
+| `bool` | [captions_enabled](#captions_enabled) | `true` |
 | `int` | [color_scheme](#color_scheme) | `0` |
 | `int` | [colorblind_mode](#colorblind_mode) | `0` |
 | `String` | [custom_color_scheme_path](#custom_color_scheme_path) | `""` |
@@ -55,6 +57,13 @@ It can also be used as the project defaults of the domain: save an `Accessibilit
 | `float` | [ui_scale](#ui_scale) | `1.0` |
 
 ## Property Descriptions
+
+### captions_enabled
+`bool` **captions_enabled** = `true`
+- `void set_captions_enabled(value: bool)`
+- `bool is_captions_enabled()`
+
+If `true`, subtitles include closed captions (sounds, reactions, music, lyrics, see [`SubtitleSegment.is_caption()`](Class-SubtitleSegment#is_caption)); if `false`, they show speech only. Only applies while `subtitles_enabled` is on. Game-side: [SubtitleLabel](Class-SubtitleLabel) follows it; [`SubtitleServer.captions_enabled`](Class-SubtitleServer#captions_enabled) is the separate switch of the subtitle tracks.
 
 ### color_scheme
 `int` **color_scheme** = `0`

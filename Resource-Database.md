@@ -1,6 +1,6 @@
 # Resource database
 
-Load items, enemies or level data once and find them later by a short key, a type or a pattern, without keeping them alive in a scene. `ResourceDatabase` is a singleton that holds strong references to the resources it loaded; a `PreloadList` resource names what to load.
+Load items, enemies or level data once and find them later by a short key, a type or a pattern, without keeping them alive in a scene. `ResourceDatabase` is a singleton that holds strong references to the resources it loaded; a `Preloads` resource names what to load.
 
 <!-- toc -->
 **Contents**
@@ -18,17 +18,17 @@ Load items, enemies or level data once and find them later by a short key, a typ
 
 ## How it works
 
-Godot's resource cache forgets a resource as soon as nothing references it, and `ResourcePreloader` is a node that goes away with its scene. The database keeps what it loaded until you remove it. A `PreloadList` lists direct references, paths and [file manifests](File-Manifests), plus keys such as `hero_sword` for paths. While a resource is stored, `load()` of its path returns the stored instance. Patterns are case-insensitive, and `%` stands for any text: `items/%`, `%.tres`, `%sword%`.
+Godot's resource cache forgets a resource as soon as nothing references it, and `ResourcePreloader` is a node that goes away with its scene. The database keeps what it loaded until you remove it. A `Preloads` lists direct references, paths and [file manifests](File-Manifests), plus keys such as `hero_sword` for paths. While a resource is stored, `load()` of its path returns the stored instance. Patterns are case-insensitive, and `%` stands for any text: `items/%`, `%.tres`, `%sword%`.
 
-Full API: [ResourceDatabase](Class-ResourceDatabase), [PreloadList](Class-PreloadList).
+Full API: [ResourceDatabase](Class-ResourceDatabase), [Preloads](Class-Preloads).
 
 ## Preload the items of the game
 
-A `PreloadList` can be saved as a `.tres` and edited in the Inspector: resources, paths, manifests and keys.
+A `Preloads` can be saved as a `.tres` and edited in the Inspector: resources, paths, manifests and keys.
 
-![Inspector of a PreloadList with two paths](images/Resource-Database/insp-preload-list.png)
+![Inspector of a Preloads with two paths](images/Resource-Database/insp-preload-list.png)
 
-`preload_from_list()` loads on its own thread by default and emits `preload_finished` on the main thread.
+`preload_from()` loads on its own thread by default and emits `preload_finished` on the main thread.
 
 **GDScript**
 ```gdscript
@@ -37,15 +37,15 @@ func _ready() -> void:
 	armor.folder_paths = PackedStringArray(["res://resource-database/resources/armor"])
 	armor.extensions = PackedStringArray(["tres"])
 
-	var list := PreloadList.new()
+	var list := Preloads.new()
 	list.paths = PackedStringArray(["res://resource-database/resources/items/sword.tres", "res://resource-database/resources/items/shield.tres"])
 	list.manifests = [armor]
 	list.keys = { "hero_sword": "res://resource-database/resources/items/sword.tres" }
 
 	ResourceDatabase.preload_finished.connect(_on_preload_finished)
-	ResourceDatabase.preload_from_list(list)
+	ResourceDatabase.preload_from(list)
 
-func _on_preload_finished(_list: PreloadList, error: Error) -> void:
+func _on_preload_finished(_list: Preloads, error: Error) -> void:
 	var sword := ResourceDatabase.get_resource("hero_sword") as Item
 ```
 
@@ -54,7 +54,7 @@ func _on_preload_finished(_list: PreloadList, error: Error) -> void:
 public override void _Ready()
 {
     var armor = new FilesManifest { FolderPaths = ["res://resource-database/resources/armor"], Extensions = ["tres"] };
-    var list = new PreloadList
+    var list = new Preloads
     {
         Paths = ["res://resource-database/resources/items/sword.tres", "res://resource-database/resources/items/shield.tres"],
         Manifests = [armor],
@@ -64,14 +64,14 @@ public override void _Ready()
     {
         var sword = (Item)ResourceDatabase.GetResource("hero_sword");
     };
-    ResourceDatabase.PreloadFromList(list);
+    ResourceDatabase.PreloadFrom(list);
 }
 ```
 
 **C++ (GDExtension)**
 ```cpp
 void Game::_ready() {
-	Ref<PreloadList> list;
+	Ref<Preloads> list;
 	list.instantiate();
 	list->set_paths(PackedStringArray({ "res://resource-database/resources/items/sword.tres", "res://resource-database/resources/items/shield.tres" }));
 	TypedDictionary<String, String> keys;
@@ -80,7 +80,7 @@ void Game::_ready() {
 
 	ResourceDatabase *database = ResourceDatabase::get_singleton();
 	database->connect("preload_finished", callable_mp(this, &Game::on_preload_finished));
-	database->preload_from_list(list);
+	database->preload_from(list);
 }
 ```
 
@@ -88,7 +88,7 @@ A key that is not a path, such as `hero_sword`, is known only to the database: `
 
 ## Preload at startup
 
-Save the `PreloadList` as `.tres` and add its path to the project setting `filesystem/resources/preload_lists`. These lists load before the autoloads are created, so every script can call `get_resource()` right away. The editor doesn't preload them.
+Save the `Preloads` as `.tres` and add its path to the project setting `filesystem/resources/preloads`. These lists load before the autoloads are created, so every script can call `get_resource()` right away. The editor doesn't preload them.
 
 ## Find resources by pattern and type
 
@@ -144,7 +144,7 @@ ResourceDatabase::get_singleton()->remove_matching("res://levels/level1/%");
 
 ### Platforms
 
-All platforms. In the default single-threaded Web export, `preload_from_list()` loads synchronously and blocks; files come from the PCK and `user://`. On Android, iOS and the Web, keep the lists small: everything stored stays in memory.
+All platforms. In the default single-threaded Web export, `preload_from()` loads synchronously and blocks; files come from the PCK and `user://`. On Android, iOS and the Web, keep the lists small: everything stored stays in memory.
 
 ### Limitations
 

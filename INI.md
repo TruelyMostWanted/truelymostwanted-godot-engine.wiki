@@ -221,7 +221,8 @@ A hand-written file needs only the keys that differ, under `[root]`. Without `$t
 - **Limits:** two levels only (section and key); deeper data becomes many sections. Comments and layout survive a save only while `data` is unchanged and the text was kept: the editor keeps it, exported games don't (less memory).
 - **Platforms:** all, including the Web export: pure parsing code, no threads. `res://` is read-only in exported games; save to `user://` (IndexedDB on the Web).
 - **Related:** [ConfigFile](https://docs.godotengine.org/en/stable/classes/class_configfile.html), [Settings Servers](Settings-Servers), [Data Schemas](Data-Schemas) (check every section of a file), [Text Serialization](Text-Serialization).
+- Edit an INI file as a table: [INI Dock](INI-Dock)
 - Class reference: [INI](Class-INI), [TextDataFormat](Class-TextDataFormat), [SerializerOptions](Class-SerializerOptions), [ResourceTextSerializer](Class-ResourceTextSerializer).
 - Test project: [`ini`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/ini)
 
-Issues: #5, #73, #268
+Issues: #5, #73, #268, #424

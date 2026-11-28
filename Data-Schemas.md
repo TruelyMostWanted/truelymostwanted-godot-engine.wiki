@@ -18,7 +18,11 @@ The examples use the files of the format guides: `units.csv` and `units_schema.t
 &emsp;6.3\. [Validate YAML and TOML](#validate-yaml-and-toml)<br>
 &emsp;6.4\. [Validate XML](#validate-xml)<br>
 7\. [Check all data files in one step](#check-all-data-files-in-one-step)<br>
-8\. [Further](#further)
+8\. [Schema from a resource](#schema-from-a-resource)<br>
+&emsp;8.1\. [In the editor](#in-the-editor)<br>
+&emsp;8.2\. [In code](#in-code)<br>
+&emsp;8.3\. [What the fields look like](#what-the-fields-look-like)<br>
+9\. [Further](#further)
 <!-- /toc -->
 
 ## The schema in the Inspector
@@ -464,6 +468,51 @@ int check_data() {
 
 Rules a schema cannot say, such as "every drop must exist in the item table", go into the same result with `result.add_issue(kind, message, field, path, row)`.
 
+## Schema from a resource
+
+Game data often mirrors a resource class. Instead of writing the `DataSchema` by hand, generate it from the resource: one `DataField` per stored property, the same properties the text formats ([JSON](JSON), [INI](INI), [CSV](CSV), [XML](XML), [TOML](TOML), [YAML](YAML)) write. See [Data schemas](Data-Schemas) for validating with the result.
+
+### In the editor
+
+Select a `DataSchema` in the Inspector and press **Generate from Resource...**, then pick a Resource class (built-in or a script class). The **Fields** and **Extra Fields** are replaced (undoable).
+
+### In code
+
+**GDScript**
+```gdscript
+var schema := DataSchema.create_from_resource(ItemData.new())
+var result := schema.validate(JSON.parse_string(FileAccess.get_file_as_string("res://data/item.json")))
+print(result.is_valid())
+```
+
+**C#**
+```csharp
+DataSchema schema = DataSchema.CreateFromResource(new ItemData());
+DataValidation result = schema.Validate(Json.ParseString(FileAccess.GetFileAsString("res://data/item.json")));
+GD.Print(result.IsValid());
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<ItemData> sample;
+sample.instantiate();
+Ref<DataSchema> schema = DataSchema::create_from_resource(sample);
+```
+
+### What the fields look like
+
+| Property | Field |
+|---|---|
+| bool, int, float, String, math types, packed arrays | the same type |
+| enum (`@export_enum`) | String with the names (`enums_as_names`, default); int field with `enums_as_names = false` |
+| range hint | kept |
+| built-in resource | Dictionary with a nested schema |
+| `Array[ItemData]` | Array with `element_schema` |
+| `Array[int]` | Array with `element_type` |
+| resource saved in a file | String (the path) |
+
+Fields are optional (the formats omit default values) and extra fields are allowed so the `type` marker passes. Nesting stops at 6 levels.
+
 ## Further
 
 - **Limits:** line numbers of INI, JSON, TOML, YAML and XML issues are best effort; CSV lines are exact. `Object`, `RID`, `Callable` and `Signal` can't be field types. `unique` compares values within one list of records, not across files. Messages are in English. The editor uses only the first matching schema per file, and the size caps above.
@@ -472,4 +521,4 @@ Rules a schema cannot say, such as "every drop must exist in the item table", go
 - Test project: [`data-schemas`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/data-schemas)
 - Class reference: [DataSchema](Class-DataSchema), [DataField](Class-DataField), [DataValidation](Class-DataValidation), [DataValidationOptions](Class-DataValidationOptions), [TextDataFormat](Class-TextDataFormat).
 
-Issues: #277, #278, #279, #280
+Issues: #277, #278, #279, #280, #397

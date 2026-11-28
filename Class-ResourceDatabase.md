@@ -11,7 +11,7 @@ Keeps resources in memory and finds them by path, key, type or pattern.
 2\. [Tutorials](#tutorials)<br>
 3\. [Methods](#methods)<br>
 4\. [Signals](#signals)<br>
-&emsp;4.1\. [preload_finished(list: `PreloadList`, error: `Error`)](#preload_finishedlist-preloadlist-error-error)<br>
+&emsp;4.1\. [preload_finished(preloads: `Preloads`, error: `Error`)](#preload_finishedpreloads-preloads-error-error)<br>
 5\. [Method Descriptions](#method-descriptions)<br>
 &emsp;5.1\. [add_resource](#add_resource)<br>
 &emsp;5.2\. [add_resource_if_missing](#add_resource_if_missing)<br>
@@ -23,34 +23,35 @@ Keeps resources in memory and finds them by path, key, type or pattern.
 &emsp;5.8\. [get_resource](#get_resource)<br>
 &emsp;5.9\. [has_resource](#has_resource)<br>
 &emsp;5.10\. [is_preloading](#is_preloading)<br>
-&emsp;5.11\. [preload_from_list](#preload_from_list)<br>
-&emsp;5.12\. [preload_resource](#preload_resource)<br>
-&emsp;5.13\. [remove_matching](#remove_matching)
+&emsp;5.11\. [preload_from](#preload_from)<br>
+&emsp;5.12\. [preload_from_list](#preload_from_list)<br>
+&emsp;5.13\. [preload_resource](#preload_resource)<br>
+&emsp;5.14\. [remove_matching](#remove_matching)
 <!-- /toc -->
 
 ## Description
 
-`ResourceDatabase` loads resources once and holds strong references to them, so they stay in memory until they are removed, even when no scene uses them any more. Hand it a [PreloadList](Class-PreloadList) with `preload_from_list()`, or single paths with `preload_resource()`, or store resources you created yourself with `add_resource()`.
+`ResourceDatabase` loads resources once and holds strong references to them, so they stay in memory until they are removed, even when no scene uses them any more. Hand it a [Preloads](https://docs.godotengine.org/en/stable/classes/class_preloads.html) with `preload_from()`, or single paths with `preload_resource()`, or store resources you created yourself with `add_resource()`.
 
 Loaded resources are stored under their resource path. As long as they are stored, [`ResourceLoader.load()`](Class-ResourceLoader#load) of that path returns the stored instance without reading the disk again. A key that is not a path (for example `"hero_sword"`) is only known to the database: `get_resource()` finds it, [`ResourceLoader.load()`](Class-ResourceLoader#load) does not.
 
 `find_resources()` and `find_keys()` find entries by pattern and type. Patterns are case-insensitive; `%` matches any run of characters: `"items/sword"` (exact), `"items/%"` (prefix), `"%.tres"` (suffix), `"%sword%"` (contains). A pattern matches an entry if it matches its path or one of its keys. The type is a native class or a script `class_name`; inherited classes match too.
 
-The lists named in `ProjectSettings.filesystem/resources/preload_lists` are preloaded at startup, before the autoloads (not in the editor).
+The [Preloads](https://docs.godotengine.org/en/stable/classes/class_preloads.html) named in `ProjectSettings.filesystem/resources/preloads` are preloaded at startup, before the autoloads (not in the editor).
 
 Every stored resource stays in memory until `remove_matching()` or `clear()`. Preload small or frequently used resources; `get_memory_usage()` gives an estimate. All methods can be called from any thread; `preload_finished` is emitted on the main thread.
 
 **Note:** `ResourceLoader.CACHE_MODE_REPLACE` updates a stored resource in place. `ResourceLoader.CACHE_MODE_IGNORE` returns a new instance and leaves the database unchanged.
 
-**Note:** Without thread support (the default Web export) or on a single-core device, `preload_from_list()` always loads synchronously.
+**Note:** Without thread support (the default Web export) or on a single-core device, `preload_from()` always loads synchronously.
 
 **GDScript**
 ```gdscript
-var list := PreloadList.new()
-list.paths = PackedStringArray(["res://items/sword.tres", "res://items/shield.tres"])
-list.keys = { "hero_sword": "res://items/sword.tres" }
-ResourceDatabase.preload_finished.connect(func(_list, error): print("Preloaded: ", error_string(error)))
-ResourceDatabase.preload_from_list(list)
+var preloads := Preloads.new()
+preloads.paths = PackedStringArray(["res://items/sword.tres", "res://items/shield.tres"])
+preloads.keys = { "hero_sword": "res://items/sword.tres" }
+ResourceDatabase.preload_finished.connect(func(_preloads, error): print("Preloaded: ", error_string(error)))
+ResourceDatabase.preload_from(preloads)
 
 # Later, anywhere:
 var sword: Item = ResourceDatabase.get_resource("hero_sword")
@@ -59,11 +60,11 @@ var swords := ResourceDatabase.find_resources("%sword%", "Item")
 
 **C#**
 ```csharp
-var list = new PreloadList();
-list.Paths = ["res://items/sword.tres", "res://items/shield.tres"];
-list.Keys = new Godot.Collections.Dictionary<string, string> { { "hero_sword", "res://items/sword.tres" } };
-ResourceDatabase.Singleton.PreloadFinished += (preloadList, error) => GD.Print("Preloaded: ", error);
-ResourceDatabase.PreloadFromList(list);
+var preloads = new Preloads();
+preloads.Paths = ["res://items/sword.tres", "res://items/shield.tres"];
+preloads.Keys = new Godot.Collections.Dictionary<string, string> { { "hero_sword", "res://items/sword.tres" } };
+ResourceDatabase.Singleton.PreloadFinished += (loaded, error) => GD.Print("Preloaded: ", error);
+ResourceDatabase.PreloadFrom(preloads);
 
 // Later, anywhere:
 var sword = ResourceDatabase.GetResource("hero_sword");
@@ -96,15 +97,16 @@ TypedArray<Resource> swords = db->find_resources("%sword%", "Item");
 | `Resource` | [get_resource](#get_resource)(key_or_path: `String`) const |
 | `bool` | [has_resource](#has_resource)(key_or_path: `String`) const |
 | `bool` | [is_preloading](#is_preloading)() const |
-| `Error` | [preload_from_list](#preload_from_list)(list: `PreloadList`, use_threads: `bool` = `true`) |
+| `Error` | [preload_from](#preload_from)(preloads: `Preloads`, use_threads: `bool` = `true`) |
+| `Error` | [preload_from_list](#preload_from_list)(preloads: `Preloads`, use_threads: `bool` = `true`) |
 | `Error` | [preload_resource](#preload_resource)(path: `String`, key: `String` = `""`) |
 | `int` | [remove_matching](#remove_matching)(pattern: `String`) |
 
 ## Signals
 
-### preload_finished(list: `PreloadList`, error: `Error`)
+### preload_finished(preloads: `Preloads`, error: `Error`)
 
-Emitted on the main thread when `preload_from_list()` has loaded `list`. `error` is the first `Error` found, or `OK`.
+Emitted on the main thread when `preload_from()` has loaded `preloads`. `error` is the first `Error` found, or `OK`.
 
 ## Method Descriptions
 
@@ -136,7 +138,7 @@ Returns the stored resources whose path or key matches `pattern` and whose class
 ### get_entry_count
 `int` **get_entry_count**() const
 
-Returns the number of stored entries. Keys added by [`PreloadList.keys`](Class-PreloadList#keys) or `preload_resource()` are other names for an entry and are not counted.
+Returns the number of stored entries. Keys added by `Preloads.keys` or `preload_resource()` are other names for an entry and are not counted.
 
 ### get_memory_usage
 `int` **get_memory_usage**() const
@@ -156,16 +158,23 @@ Returns `true` if a resource is stored under the path or key `key_or_path`.
 ### is_preloading
 `bool` **is_preloading**() const
 
-Returns `true` while a preload started with `preload_from_list()` on a worker thread has not finished (until its `preload_finished` is emitted).
+Returns `true` while a preload started with `preload_from()` on a worker thread has not finished (until its `preload_finished` is emitted).
 
-### preload_from_list
-`Error` **preload_from_list**(list: `PreloadList`, use_threads: `bool` = `true`)
+### preload_from
+`Error` **preload_from**(preloads: `Preloads`, use_threads: `bool` = `true`)
 
-Loads everything `list` names and stores it: the resources of [`PreloadList.resources`](Class-PreloadList#resources) under their path (or their `Resource.resource_name` if they have no path), the files of [`PreloadList.paths`](Class-PreloadList#paths) and [`PreloadList.manifests`](Class-PreloadList#manifests) under their resource path. Then the keys of [`PreloadList.keys`](Class-PreloadList#keys) are added. Resources that are already loaded are not loaded again.
+Loads everything `preloads` names and stores it: the resources of `Preloads.resources` under their path (or their `Resource.resource_name` if they have no path), the files of `Preloads.paths` and `Preloads.manifests` under their resource path. Then the keys of `Preloads.keys` are added. Resources that are already loaded are not loaded again.
 
 If `use_threads` is `true` and threads are available, the files load on a worker thread and the method returns at once; otherwise it returns when everything is loaded. `preload_finished` is emitted on the main thread in both cases.
 
 Returns the first error found (`OK` if there was none). Files that fail to load are skipped; the others are still loaded.
+
+### preload_from_list
+`Error` **preload_from_list**(preloads: `Preloads`, use_threads: `bool` = `true`)
+
+**Deprecated:** Use [method preload_from] instead..
+
+Deprecated alias of `preload_from()`.
 
 ### preload_resource
 `Error` **preload_resource**(path: `String`, key: `String` = `""`)

@@ -32,7 +32,7 @@ One action on an [AudioMixerServer](Class-AudioMixerServer) channel, stored as d
 
 ## Description
 
-An `AudioCommand` describes one audio action, such as playing a stream, toggling a soundboard pad, fading in ambience or jumping to a queue entry, as a resource. Run it with [`AudioMixerServer.execute()`](Class-AudioMixerServer#execute), or collect many in an [AudioCommandList](Class-AudioCommandList) and register them with [`AudioMixerServer.register_commands()`](Class-AudioMixerServer#register_commands), so they run by name ([`AudioMixerServer.execute_named()`](Class-AudioMixerServer#execute_named)) or by group ([`AudioMixerServer.execute_group()`](Class-AudioMixerServer#execute_group)). A sound designer or modder can then change what plays when by editing data instead of scripts.
+An `AudioCommand` describes one audio action, such as playing a stream, toggling a soundboard pad, fading in ambience or jumping to a queue entry, as a resource. Run it with [`AudioMixerServer.execute()`](Class-AudioMixerServer#execute), or collect many in an [AudioCommands](Class-AudioCommands) and register them with [`AudioMixerServer.register_commands()`](Class-AudioMixerServer#register_commands), so they run by name ([`AudioMixerServer.execute_named()`](Class-AudioMixerServer#execute_named)) or by group ([`AudioMixerServer.execute_group()`](Class-AudioMixerServer#execute_group)). A sound designer or modder can then change what plays when by editing data instead of scripts.
 
 All stored properties are flat values (the stream is a path in `stream_path`, not an [AudioStream](https://docs.godotengine.org/en/stable/classes/class_audiostream.html)), so a command list saves as `.tres`, JSON, INI or CSV with one row per command. In text formats, `command`, `fade_curve` and `loop_mode` are written as names (for example `Toggle`, `Fade In`); numbers are accepted when loading.
 
@@ -239,7 +239,7 @@ The queue entry for `COMMAND_SET_QUEUE_INDEX` and `COMMAND_DEQUEUE`, or the inse
 - `void set_stream_path(value: String)`
 - `String get_stream_path()`
 
-The path of the [AudioStream](https://docs.godotengine.org/en/stable/classes/class_audiostream.html) to play, cross-fade to or enqueue. The stream is loaded on the first [`AudioMixerServer.execute()`](Class-AudioMixerServer#execute) (see [`AudioCommandList.preload_streams()`](Class-AudioCommandList#preload_streams) to load it earlier) and freed when nothing plays it any more.
+The path of the [AudioStream](https://docs.godotengine.org/en/stable/classes/class_audiostream.html) to play, cross-fade to or enqueue. The stream is loaded on the first [`AudioMixerServer.execute()`](Class-AudioMixerServer#execute) (see [`AudioCommands.preload_streams()`](Class-AudioCommands#preload_streams) to load it earlier) and freed when nothing plays it any more.
 
 ### volume_db
 `float` **volume_db** = `0.0`

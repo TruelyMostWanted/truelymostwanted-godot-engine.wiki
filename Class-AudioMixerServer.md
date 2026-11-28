@@ -28,54 +28,55 @@ Server for global audio channels with queues, fades and cross-fades.
 &emsp;6.6\. [duck](#duck)<br>
 &emsp;6.7\. [enqueue](#enqueue)<br>
 &emsp;6.8\. [execute](#execute)<br>
-&emsp;6.9\. [execute_group](#execute_group)<br>
-&emsp;6.10\. [execute_list](#execute_list)<br>
-&emsp;6.11\. [execute_named](#execute_named)<br>
-&emsp;6.12\. [fade_in](#fade_in)<br>
-&emsp;6.13\. [fade_out](#fade_out)<br>
-&emsp;6.14\. [get_active_utterance_count](#get_active_utterance_count)<br>
-&emsp;6.15\. [get_channel](#get_channel)<br>
-&emsp;6.16\. [get_channel_names](#get_channel_names)<br>
-&emsp;6.17\. [get_channel_pitch_scale](#get_channel_pitch_scale)<br>
-&emsp;6.18\. [get_channel_playback](#get_channel_playback)<br>
-&emsp;6.19\. [get_channel_volume_db](#get_channel_volume_db)<br>
-&emsp;6.20\. [get_command_names](#get_command_names)<br>
-&emsp;6.21\. [get_duck_volume_db](#get_duck_volume_db)<br>
-&emsp;6.22\. [get_fade_gain](#get_fade_gain)<br>
-&emsp;6.23\. [get_playback_position](#get_playback_position)<br>
-&emsp;6.24\. [get_queue](#get_queue)<br>
-&emsp;6.25\. [get_queue_index](#get_queue_index)<br>
-&emsp;6.26\. [get_voice_count](#get_voice_count)<br>
-&emsp;6.27\. [has_channel](#has_channel)<br>
-&emsp;6.28\. [has_command](#has_command)<br>
-&emsp;6.29\. [is_ducked](#is_ducked)<br>
-&emsp;6.30\. [is_ducking_enabled](#is_ducking_enabled)<br>
-&emsp;6.31\. [is_fading](#is_fading)<br>
-&emsp;6.32\. [is_paused](#is_paused)<br>
-&emsp;6.33\. [is_playing](#is_playing)<br>
-&emsp;6.34\. [pause](#pause)<br>
-&emsp;6.35\. [play](#play)<br>
-&emsp;6.36\. [play_next](#play_next)<br>
-&emsp;6.37\. [play_one_shot](#play_one_shot)<br>
-&emsp;6.38\. [play_previous](#play_previous)<br>
-&emsp;6.39\. [register_commands](#register_commands)<br>
-&emsp;6.40\. [remove_channel](#remove_channel)<br>
-&emsp;6.41\. [resume](#resume)<br>
-&emsp;6.42\. [seek](#seek)<br>
-&emsp;6.43\. [set_channel_pitch_scale](#set_channel_pitch_scale)<br>
-&emsp;6.44\. [set_channel_volume_db](#set_channel_volume_db)<br>
-&emsp;6.45\. [set_ducking_enabled](#set_ducking_enabled)<br>
-&emsp;6.46\. [set_queue_index](#set_queue_index)<br>
-&emsp;6.47\. [stop](#stop)<br>
-&emsp;6.48\. [stop_all](#stop_all)<br>
-&emsp;6.49\. [switch_to_clip](#switch_to_clip)<br>
-&emsp;6.50\. [unduck](#unduck)<br>
-&emsp;6.51\. [unregister_commands](#unregister_commands)
+&emsp;6.9\. [execute_commands](#execute_commands)<br>
+&emsp;6.10\. [execute_group](#execute_group)<br>
+&emsp;6.11\. [execute_list](#execute_list)<br>
+&emsp;6.12\. [execute_named](#execute_named)<br>
+&emsp;6.13\. [fade_in](#fade_in)<br>
+&emsp;6.14\. [fade_out](#fade_out)<br>
+&emsp;6.15\. [get_active_utterance_count](#get_active_utterance_count)<br>
+&emsp;6.16\. [get_channel](#get_channel)<br>
+&emsp;6.17\. [get_channel_names](#get_channel_names)<br>
+&emsp;6.18\. [get_channel_pitch_scale](#get_channel_pitch_scale)<br>
+&emsp;6.19\. [get_channel_playback](#get_channel_playback)<br>
+&emsp;6.20\. [get_channel_volume_db](#get_channel_volume_db)<br>
+&emsp;6.21\. [get_command_names](#get_command_names)<br>
+&emsp;6.22\. [get_duck_volume_db](#get_duck_volume_db)<br>
+&emsp;6.23\. [get_fade_gain](#get_fade_gain)<br>
+&emsp;6.24\. [get_playback_position](#get_playback_position)<br>
+&emsp;6.25\. [get_queue](#get_queue)<br>
+&emsp;6.26\. [get_queue_index](#get_queue_index)<br>
+&emsp;6.27\. [get_voice_count](#get_voice_count)<br>
+&emsp;6.28\. [has_channel](#has_channel)<br>
+&emsp;6.29\. [has_command](#has_command)<br>
+&emsp;6.30\. [is_ducked](#is_ducked)<br>
+&emsp;6.31\. [is_ducking_enabled](#is_ducking_enabled)<br>
+&emsp;6.32\. [is_fading](#is_fading)<br>
+&emsp;6.33\. [is_paused](#is_paused)<br>
+&emsp;6.34\. [is_playing](#is_playing)<br>
+&emsp;6.35\. [pause](#pause)<br>
+&emsp;6.36\. [play](#play)<br>
+&emsp;6.37\. [play_next](#play_next)<br>
+&emsp;6.38\. [play_one_shot](#play_one_shot)<br>
+&emsp;6.39\. [play_previous](#play_previous)<br>
+&emsp;6.40\. [register_commands](#register_commands)<br>
+&emsp;6.41\. [remove_channel](#remove_channel)<br>
+&emsp;6.42\. [resume](#resume)<br>
+&emsp;6.43\. [seek](#seek)<br>
+&emsp;6.44\. [set_channel_pitch_scale](#set_channel_pitch_scale)<br>
+&emsp;6.45\. [set_channel_volume_db](#set_channel_volume_db)<br>
+&emsp;6.46\. [set_ducking_enabled](#set_ducking_enabled)<br>
+&emsp;6.47\. [set_queue_index](#set_queue_index)<br>
+&emsp;6.48\. [stop](#stop)<br>
+&emsp;6.49\. [stop_all](#stop_all)<br>
+&emsp;6.50\. [switch_to_clip](#switch_to_clip)<br>
+&emsp;6.51\. [unduck](#unduck)<br>
+&emsp;6.52\. [unregister_commands](#unregister_commands)
 <!-- /toc -->
 
 ## Description
 
-`AudioMixerServer` plays audio on named channels (for example `music`, `ambience`, `voice` and `sfx`) without nodes, so music keeps playing across `SceneTree.change_scene_to_file()` and the pause menu. Each channel is defined by an [AudioMixerChannel](Class-AudioMixerChannel), plays on an existing audio bus, has a queue of streams with a cursor, and supports fades, cross-fades and overlapping one-shots.
+`AudioMixerServer` plays audio on named channels (for example `music`, `ambience`, `voice` and `sfx`) without nodes, so music keeps playing across [`SceneTree.change_scene_to_file()`](Class-SceneTree#change_scene_to_file) and the pause menu. Each channel is defined by an [AudioMixerChannel](Class-AudioMixerChannel), plays on an existing audio bus, has a queue of streams with a cursor, and supports fades, cross-fades and overlapping one-shots.
 
 Channels come from the [AudioMixerLayout](Class-AudioMixerLayout) set in the project setting `audio/mixer/default_layout` (loaded on first use), from `apply_layout()` or from `add_channel()`.
 
@@ -155,11 +156,11 @@ mixer->play("music");
 mixer->play_next("music"); // Cross-fades for 2 seconds.
 ```
 
-Channels can also be controlled by data: an [AudioCommand](Class-AudioCommand) describes one action (play, stop, toggle, fade, enqueue, ...), an [AudioCommandList](Class-AudioCommandList) holds many and saves as `.tres`, JSON, INI or CSV. `execute()` runs a command; `register_commands()` makes the commands of a list callable by name (`execute_named()`) and by group (`execute_group()`). The project setting `audio/mixer/default_commands` registers a list at startup.
+Channels can also be controlled by data: an [AudioCommand](Class-AudioCommand) describes one action (play, stop, toggle, fade, enqueue, ...), an [AudioCommands](Class-AudioCommands) holds many and saves as `.tres`, JSON, INI or CSV. `execute()` runs a command; `register_commands()` makes the commands of a list callable by name (`execute_named()`) and by group (`execute_group()`). The project setting `audio/mixer/default_commands` registers a list at startup.
 
 **Note:** All methods must be called on the main thread, like the playback API of [AudioServer](https://docs.godotengine.org/en/stable/classes/class_audioserver.html) that the mixer uses. Signals are emitted on the main thread.
 
-**Note:** The mixer updates fades, detects the end of streams and advances queues once per frame, when the [AudioServer](https://docs.godotengine.org/en/stable/classes/class_audioserver.html) updates on the main thread (also while the [SceneTree](https://docs.godotengine.org/en/stable/classes/class_scenetree.html) is paused). The next queue entry therefore starts up to one frame after the previous one ended. For gapless sequences, put an [AudioStreamPlaylist](https://docs.godotengine.org/en/stable/classes/class_audiostreamplaylist.html) into one queue entry.
+**Note:** The mixer updates fades, detects the end of streams and advances queues once per frame, when the [AudioServer](https://docs.godotengine.org/en/stable/classes/class_audioserver.html) updates on the main thread (also while the [SceneTree](Class-SceneTree) is paused). The next queue entry therefore starts up to one frame after the previous one ended. For gapless sequences, put an [AudioStreamPlaylist](https://docs.godotengine.org/en/stable/classes/class_audiostreamplaylist.html) into one queue entry.
 
 **Note:** On the Web, streams play as samples by default (project setting `audio/general/default_playback_type.web`). Fades work for samples too; browsers start audio only after the first user input.
 
@@ -180,8 +181,9 @@ Channels can also be controlled by data: an [AudioCommand](Class-AudioCommand) d
 | `void` | [duck](#duck)(channel: `StringName`, volume_db: `float`, fade_time: `float` = `-1.0`) |
 | `void` | [enqueue](#enqueue)(channel: `StringName`, stream: `Variant`, at: `int` = `-1`) |
 | `Error` | [execute](#execute)(command: `AudioCommand`) |
+| `Error` | [execute_commands](#execute_commands)(commands: `AudioCommands`) |
 | `Error` | [execute_group](#execute_group)(group: `StringName`) |
-| `Error` | [execute_list](#execute_list)(list: `AudioCommandList`) |
+| `Error` | [execute_list](#execute_list)(commands: `AudioCommands`) |
 | `Error` | [execute_named](#execute_named)(command_name: `StringName`) |
 | `void` | [fade_in](#fade_in)(channel: `StringName`, time: `float`, curve: `FadeCurve` = `0`) |
 | `void` | [fade_out](#fade_out)(channel: `StringName`, time: `float`, curve: `FadeCurve` = `0`) |
@@ -210,7 +212,7 @@ Channels can also be controlled by data: an [AudioCommand](Class-AudioCommand) d
 | `void` | [play_next](#play_next)(channel: `StringName`, fade_time: `float` = `-1.0`) |
 | `void` | [play_one_shot](#play_one_shot)(channel: `StringName`, stream: `Variant`, volume_db: `float` = `0.0`, pitch_scale: `float` = `1.0`) |
 | `void` | [play_previous](#play_previous)(channel: `StringName`, fade_time: `float` = `-1.0`) |
-| `Error` | [register_commands](#register_commands)(list: `AudioCommandList`) |
+| `Error` | [register_commands](#register_commands)(commands: `AudioCommands`) |
 | `void` | [remove_channel](#remove_channel)(channel: `StringName`) |
 | `void` | [resume](#resume)(channel: `StringName`) |
 | `void` | [seek](#seek)(channel: `StringName`, position: `float`) |
@@ -222,7 +224,7 @@ Channels can also be controlled by data: an [AudioCommand](Class-AudioCommand) d
 | `void` | [stop_all](#stop_all)(fade_time: `float` = `0.0`) |
 | `void` | [switch_to_clip](#switch_to_clip)(channel: `StringName`, clip: `StringName`) |
 | `void` | [unduck](#unduck)(channel: `StringName`, fade_time: `float` = `-1.0`) |
-| `void` | [unregister_commands](#unregister_commands)(list: `AudioCommandList`) |
+| `void` | [unregister_commands](#unregister_commands)(commands: `AudioCommands`) |
 
 ## Signals
 
@@ -236,7 +238,7 @@ Emitted when a new current voice starts on `channel`, by a call or by the queue.
 
 ### command_executed(command_name: `StringName`, command: `AudioCommand`)
 
-Emitted after `command` ran successfully through `execute()`, `execute_list()`, `execute_named()` or `execute_group()`. `command_name` is its [`AudioCommand.command_name`](Class-AudioCommand#command_name) (empty for unnamed commands).
+Emitted after `command` ran successfully through `execute()`, `execute_commands()`, `execute_named()` or `execute_group()`. `command_name` is its [`AudioCommand.command_name`](Class-AudioCommand#command_name) (empty for unnamed commands).
 
 ### ducking_changed(channel: `StringName`, ducked: `bool`)
 
@@ -325,7 +327,12 @@ Runs `command` on its channel and returns `OK`, then emits `command_executed`. `
 
 A command that cannot run changes nothing, prints one error that names the command, and returns an error code: `ERR_INVALID_PARAMETER` (no channel, missing [`AudioCommand.stream_path`](Class-AudioCommand#stream_path) or [`AudioCommand.clip_name`](Class-AudioCommand#clip_name), pitch scale not above `0`), `ERR_DOES_NOT_EXIST` (unknown channel, nothing to play), `ERR_FILE_NOT_FOUND` (the stream file does not exist), `ERR_FILE_UNRECOGNIZED` (the file is not an [AudioStream](https://docs.godotengine.org/en/stable/classes/class_audiostream.html)), `ERR_PARAMETER_RANGE_ERROR` (no queue entry at [`AudioCommand.queue_index`](Class-AudioCommand#queue_index)) or `ERR_UNAVAILABLE` (the channel is not playing, or its stream is not an [AudioStreamInteractive](https://docs.godotengine.org/en/stable/classes/class_audiostreaminteractive.html)). Other channels are not affected.
 
-A stream is loaded on first use through the resource cache: it stays in memory while it plays (or while an [AudioCommandList](Class-AudioCommandList) keeps it with [`AudioCommandList.preload_streams()`](Class-AudioCommandList#preload_streams)) and is freed afterwards.
+A stream is loaded on first use through the resource cache: it stays in memory while it plays (or while an [AudioCommands](Class-AudioCommands) keeps it with [`AudioCommands.preload_streams()`](Class-AudioCommands#preload_streams)) and is freed afterwards.
+
+### execute_commands
+`Error` **execute_commands**(commands: `AudioCommands`)
+
+Runs all commands of `commands` in order, without registering them. Every command runs even if one fails; returns the first error.
 
 ### execute_group
 `Error` **execute_group**(group: `StringName`)
@@ -333,9 +340,11 @@ A stream is loaded on first use through the resource cache: it stays in memory w
 Runs all registered commands whose [`AudioCommand.group`](Class-AudioCommand#group) is `group`, in the order they were registered, for example all ambience commands of a forest. Every command runs even if one fails; returns the first error, or `ERR_DOES_NOT_EXIST` if no registered command has that group.
 
 ### execute_list
-`Error` **execute_list**(list: `AudioCommandList`)
+`Error` **execute_list**(commands: `AudioCommands`)
 
-Runs all commands of `list` in order, without registering them. Every command runs even if one fails; returns the first error.
+**Deprecated:** Use [method execute_commands] instead..
+
+Deprecated alias of `execute_commands()`.
 
 ### execute_named
 `Error` **execute_named**(command_name: `StringName`)
@@ -463,7 +472,7 @@ Returns `true` if a voice of `channel` or its channel volume is fading.
 ### is_paused
 `bool` **is_paused**(channel: `StringName`) const
 
-Returns `true` if `channel` is paused by `pause()` or, with [`AudioMixerChannel.pause_with_tree`](Class-AudioMixerChannel#pause_with_tree), by `SceneTree.paused`.
+Returns `true` if `channel` is paused by `pause()` or, with [`AudioMixerChannel.pause_with_tree`](Class-AudioMixerChannel#pause_with_tree), by [`SceneTree.paused`](Class-SceneTree#paused).
 
 ### is_playing
 `bool` **is_playing**(channel: `StringName`) const
@@ -496,21 +505,21 @@ Plays `stream` (an [AudioStream](https://docs.godotengine.org/en/stable/classes/
 Moves to the previous queue entry of `channel` like `set_queue_index()`. At the first entry, it moves to the last one, except in `AudioMixerChannel.QUEUE_MODE_STOP`, where it does nothing.
 
 ### register_commands
-`Error` **register_commands**(list: `AudioCommandList`)
+`Error` **register_commands**(commands: `AudioCommands`)
 
-Registers the commands of `list`, so they can run by name with `execute_named()` and by group with `execute_group()`. The commands are kept by reference: later changes to a command take effect, but a changed [`AudioCommand.command_name`](Class-AudioCommand#command_name) needs a new registration. If a name is already registered by another command, the new command replaces it and a warning is printed (so a later list, for example a mod, can override a command on purpose).
+Registers the commands of `commands`, so they can run by name with `execute_named()` and by group with `execute_group()`. The commands are kept by reference: later changes to a command take effect, but a changed [`AudioCommand.command_name`](Class-AudioCommand#command_name) needs a new registration. If a name is already registered by another command, the new command replaces it and a warning is printed (so a later set, for example a mod, can override a command on purpose).
 
-A CSV file has no type of its own, so load it with the type hint `"AudioCommandList"`:
+A CSV file has no type of its own, so load it with the type hint `"AudioCommands"`:
 
 **GDScript**
 ```gdscript
-var board = ResourceLoader.load("user://soundboard.csv", "AudioCommandList")
+var board = ResourceLoader.load("user://soundboard.csv", "AudioCommands")
 AudioMixerServer.register_commands(board)
 ```
 
 **C#**
 ```csharp
-var board = ResourceLoader.Load<AudioCommandList>("user://soundboard.csv", "AudioCommandList");
+var board = ResourceLoader.Load<AudioCommands>("user://soundboard.csv", "AudioCommands");
 AudioMixerServer.RegisterCommands(board);
 ```
 
@@ -522,7 +531,7 @@ Stops all voices of `channel` and removes it.
 ### resume
 `void` **resume**(channel: `StringName`)
 
-Resumes the voices of `channel` paused by `pause()`. A channel paused by `SceneTree.paused` stays paused until the tree resumes.
+Resumes the voices of `channel` paused by `pause()`. A channel paused by [`SceneTree.paused`](Class-SceneTree#paused) stays paused until the tree resumes.
 
 ### seek
 `void` **seek**(channel: `StringName`, position: `float`)
@@ -572,6 +581,6 @@ Ends a manual duck of `channel` started with `duck()` and restores its volume ov
 A voice that was faded out with `fade_out()` while ducked stays silent: ducking only offsets the volume and never restarts or raises a fade.
 
 ### unregister_commands
-`void` **unregister_commands**(list: `AudioCommandList`)
+`void` **unregister_commands**(commands: `AudioCommands`)
 
-Removes the commands of `list` from the registered commands. A name that another list registered later stays registered; a name that this list had replaced is not restored.
+Removes the commands of `commands` from the registered commands. A name that another set of commands registered later stays registered; a name that this set had replaced is not restored.

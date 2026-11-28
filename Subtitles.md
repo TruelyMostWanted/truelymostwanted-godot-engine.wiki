@@ -16,6 +16,10 @@ To follow along, open the folder `subtitles/` of the [test project](https://gith
 7\. [Following the track](#following-the-track)<br>
 8\. [Following the player's settings](#following-the-players-settings)<br>
 9\. [Translating subtitles](#translating-subtitles)<br>
+&emsp;9.1\. [Voices in English, subtitles in German](#voices-in-english-subtitles-in-german)<br>
+&emsp;9.2\. [Translation keys in subtitles](#translation-keys-in-subtitles)<br>
+&emsp;9.3\. [One subtitle file per language](#one-subtitle-file-per-language)<br>
+&emsp;9.4\. [Extracting subtitle texts (POT)](#extracting-subtitle-texts-pot)<br>
 10\. [Checking a subtitle](#checking-a-subtitle)<br>
 11\. [Further](#further)
 <!-- /toc -->
@@ -236,6 +240,8 @@ SubtitleServer::get_singleton()->stop(track_id);
 
 ## Following the player's settings
 
+The ready-made `SubtitleLabel` follows the accessibility settings by itself: it hides while subtitles are off and scales its text with the player's subtitle scale. See [Subtitle Display](Subtitle-Display). The code below stays for custom UIs.
+
 `SubtitleServer.enabled` hides all segments, `captions_enabled` hides sounds, reactions, music and lyrics but keeps speech. Both update running tracks at once. Connect them to the accessibility settings:
 
 **GDScript**
@@ -258,10 +264,123 @@ SubtitleServer::get_singleton()->set_enabled(AccessibilitySettingsServer::get_si
 
 ## Translating subtitles
 
-Two ways, both with Godot's localization:
+Subtitles have their own locale channel, `subtitles`, next to `interface` and `audio` ([Locale Channels](Locale-Channels)): players can hear the voices in one language and read the subtitles in another ([`LanguageSettings.subtitles_locale`](Class-LanguageSettings#subtitles_locale), empty = same as the language). `SubtitleServer` translates in that channel, and the POT generator reads subtitle files. Two ways to translate:
 
-- **One file per language**: `intro.en.srt`, `intro.de.srt`, registered in **Project Settings > Localization > Remaps**. Each language can have its own timing. `load("res://dialog/intro.en.srt")` returns the file of the current locale.
-- **Translation keys**: enable `auto_translate` on the subtitle. Each segment text is then passed through `TranslationServer.translate()` with `translation_context` as the context, so one timing serves all languages.
+- **One file per language**: `intro.en.srt`, `intro.de.srt`, registered as remaps (or in a `ResourceLocalizationCatalog`). Each language can have its own timing. A `Subtitle` key follows the `subtitles` channel.
+- **Translation keys**: enable `auto_translate` on the subtitle. Each segment text is then translated in the domain `"subtitles"` with `translation_context` as the context, so one timing serves all languages.
+
+### Voices in English, subtitles in German
+
+Set the channels once, for example from the options menu. `LanguageSettingsServer` saves the choice and applies it at the next start:
+
+**GDScript**
+```gdscript
+LanguageSettingsServer.set_locale_for(&"audio", "en")
+LanguageSettingsServer.set_locale_for(&"subtitles", "de")
+```
+
+**C#**
+```csharp
+LanguageSettingsServer.SetLocaleFor("audio", "en");
+LanguageSettingsServer.SetLocaleFor("subtitles", "de");
+```
+
+**C++ (GDExtension)**
+```cpp
+LanguageSettingsServer::get_singleton()->set_locale_for("audio", "en");
+LanguageSettingsServer::get_singleton()->set_locale_for("subtitles", "de");
+```
+
+The interface stays in the general language. Without settings (for a test, or a cutscene) set the channel directly with `TranslationServer.set_locale_for(&"subtitles", "de")`; `TranslationServer.clear_locale_for(&"subtitles")` makes it follow the general locale again.
+
+### Translation keys in subtitles
+
+One subtitle with one timing for every language: the segment texts are keys (or source texts) and `auto_translate` is on. Put the texts into a `TextLocalizationCatalog` whose `channel` is `&"subtitles"`, so they land in the domain `"subtitles"`:
+
+**GDScript**
+```gdscript
+var catalog := TextLocalizationCatalog.new()
+catalog.channel = &"subtitles"
+catalog.set_text("LINE_1", "en", "Where are we?")
+catalog.set_text("LINE_1", "de", "Wo sind wir?")
+catalog.set_text("LINE_1", "de", "Wo bin ich?", &"alone")
+TextLocalizationServer.add_catalog(catalog)
+
+var subtitle: Subtitle = load("res://dialog/intro.srt")
+subtitle.auto_translate = true
+TranslationServer.set_locale_for(&"subtitles", "de")
+print(SubtitleServer.get_display_text(subtitle, subtitle.get_segment(0)))  # Wo sind wir?
+```
+
+**C#**
+```csharp
+var catalog = new TextLocalizationCatalog { Channel = "subtitles" };
+catalog.SetText("LINE_1", "en", "Where are we?");
+catalog.SetText("LINE_1", "de", "Wo sind wir?");
+catalog.SetText("LINE_1", "de", "Wo bin ich?", "alone");
+TextLocalizationServer.AddCatalog(catalog);
+
+var subtitle = GD.Load<Subtitle>("res://dialog/intro.srt");
+subtitle.AutoTranslate = true;
+TranslationServer.SetLocaleFor("subtitles", "de");
+GD.Print(SubtitleServer.GetDisplayText(subtitle, subtitle.GetSegment(0))); // Wo sind wir?
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<TextLocalizationCatalog> catalog;
+catalog.instantiate();
+catalog->set_channel("subtitles");
+catalog->set_text("LINE_1", "en", "Where are we?");
+catalog->set_text("LINE_1", "de", "Wo sind wir?");
+TextLocalizationServer::get_singleton()->add_catalog(catalog);
+
+Ref<Subtitle> subtitle = ResourceLoader::get_singleton()->load("res://dialog/intro.srt");
+subtitle->set_auto_translate(true);
+TranslationServer::get_singleton()->set_locale_for("subtitles", "de");
+```
+
+- `SubtitleSegment.translation_context` is the context: the same key can have different texts (`"alone"` above).
+- A subtitle loaded from `.srt` (or another file format) starts with `auto_translate = false`, because the file format has no such flag. Set it after loading (the loaded resource is shared, so once is enough), or save the subtitle as a `.tres` with `auto_translate` on.
+- Keys of the `subtitles` channel are not in the main domain: `tr("LINE_1")` in the interface returns `LINE_1`.
+
+### One subtitle file per language
+
+Each language has its own file and its own timing: `intro.en.srt`, `intro.de.srt`. Declare them in a `ResourceLocalizationCatalog` (or as remaps in **Project Settings > Localization > Remaps**). A key whose type is `Subtitle` follows the `subtitles` channel, an `AudioStream` key the `audio` channel, so a voice line in English and its German subtitle load together; loaded resources are relocalized when their channel changes. For an explicit locale use `ResourceLocalizationServer.get_localized_path(path, locale)`. See [Localization catalogs](Localization-Catalogs).
+
+### Extracting subtitle texts (POT)
+
+Add subtitle files (`.srt`, `.vtt`, `.ttml`, `.ass`, `.ssa`, `.sbv`) or `Subtitle` resources (`.tres`, `.res`) in **Project Settings > Localization > POT Generation** and generate the POT file. Each segment with text becomes one entry:
+
+| POT field | From |
+|---|---|
+| `msgid` | `SubtitleSegment.text` |
+| `msgctxt` | `SubtitleSegment.translation_context` |
+| `#.` (translator comment) | `Speaker: <speaker>` when `SubtitleSegment.speaker` is set |
+
+The editor reads them with `Subtitle.get_translatable_strings()`, which you can also call yourself, for example in an export tool:
+
+**GDScript**
+```gdscript
+for entry in load("res://dialog/intro.srt").get_translatable_strings():
+	print(entry[0], " | ", entry[1], " | ", entry[3])
+```
+
+**C#**
+```csharp
+foreach (string[] entry in GD.Load<Subtitle>("res://dialog/intro.srt").GetTranslatableStrings())
+{
+    GD.Print($"{entry[0]} | {entry[1]} | {entry[3]}");
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<Subtitle> subtitle = ResourceLoader::get_singleton()->load("res://dialog/intro.srt");
+TypedArray<PackedStringArray> entries = subtitle->get_translatable_strings();
+```
+
+Extraction does not depend on `auto_translate`: the file is in the POT list because you put it there. Files for "one file per language" need no POT.
 
 ## Checking a subtitle
 
@@ -303,7 +422,7 @@ if (!check->is_valid()) {
 **Not covered**
 
 - Players do not start subtitle tracks by themselves yet; you pass the time source (see the tracker).
-- No ready-made subtitle control: connect `text_changed` to your own `Label` or `RichTextLabel`.
+- For a ready-made control use [`SubtitleLabel`](Subtitle-Display); for a custom UI connect `text_changed` to your own `Label` or `RichTextLabel`.
 - No per-language resolution of subtitle files beyond translation remaps and `auto_translate`.
 - No styling: colors, fonts, pixel positions, regions and karaoke timing are dropped when a file is read. A game styles its subtitles itself.
 - No binary broadcast formats (EBU STL, SCC, MCC) and no formats without end times (LRC lyrics). JSON, TOML, XML, YAML, INI and CSV work through [Text Serialization](Text-Serialization), because `Subtitle` is a plain resource.
@@ -311,7 +430,8 @@ if (!check->is_valid()) {
 **References**
 
 - Play a subtitle in a scene without timing code: [Subtitle Player](Subtitle-Player)
-- Classes: [Subtitle](Class-Subtitle), [SubtitleSegment](Class-SubtitleSegment), [SubtitleValidation](Class-SubtitleValidation), [SubtitleServer](Class-SubtitleServer)
-- Issues: [#227](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/227), [#233](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/233) (formats), tracker [#230](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/230)
+- Show subtitles with one node: [Subtitle Display](Subtitle-Display); edit them in the editor: [Subtitles Dock](Subtitles-Dock)
+- Classes: [Subtitle](Class-Subtitle), [SubtitleLabel](Class-SubtitleLabel), [SubtitleSegment](Class-SubtitleSegment), [SubtitleValidation](Class-SubtitleValidation), [SubtitleServer](Class-SubtitleServer)
+- Issues: [#323](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/323), [#324](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/324), [#227](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/227), [#233](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/233) (formats), tracker [#230](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/230)
 - Test project: [`subtitles`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/subtitles) (a sample file in every format)
 

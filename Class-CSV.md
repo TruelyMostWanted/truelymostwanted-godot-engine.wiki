@@ -29,15 +29,17 @@ Reads and writes CSV text as arrays, and list resources as CSV.
 &emsp;6.12\. [get_row_count](#get_row_count)<br>
 &emsp;6.13\. [get_typed_column](#get_typed_column)<br>
 &emsp;6.14\. [get_typed_row](#get_typed_row)<br>
-&emsp;6.15\. [insert_row](#insert_row)<br>
-&emsp;6.16\. [parse_string](#parse_string)<br>
-&emsp;6.17\. [remove_row](#remove_row)<br>
-&emsp;6.18\. [serialize](#serialize)<br>
-&emsp;6.19\. [set_cell](#set_cell)<br>
-&emsp;6.20\. [set_cells](#set_cells)<br>
-&emsp;6.21\. [set_row](#set_row)<br>
-&emsp;6.22\. [stringify](#stringify)<br>
-&emsp;6.23\. [validate_translation](#validate_translation)
+&emsp;6.15\. [insert_column](#insert_column)<br>
+&emsp;6.16\. [insert_row](#insert_row)<br>
+&emsp;6.17\. [parse_string](#parse_string)<br>
+&emsp;6.18\. [remove_column](#remove_column)<br>
+&emsp;6.19\. [remove_row](#remove_row)<br>
+&emsp;6.20\. [serialize](#serialize)<br>
+&emsp;6.21\. [set_cell](#set_cell)<br>
+&emsp;6.22\. [set_cells](#set_cells)<br>
+&emsp;6.23\. [set_row](#set_row)<br>
+&emsp;6.24\. [stringify](#stringify)<br>
+&emsp;6.25\. [validate_translation](#validate_translation)
 <!-- /toc -->
 
 ## Description
@@ -134,8 +136,10 @@ if (csv->parse("name,level\nAnn,3\n") == OK) {
 | `int` | [get_row_count](#get_row_count)() const |
 | `Variant` | [get_typed_column](#get_typed_column)(column: `int`, schema: `DataSchema`) const |
 | `Dictionary` | [get_typed_row](#get_typed_row)(row: `int`, schema: `DataSchema`) const |
+| `void` | [insert_column](#insert_column)(column: `int`, name: `String` = `""`, value: `String` = `""`) |
 | `void` | [insert_row](#insert_row)(row: `int`, values: `PackedStringArray`) |
 | `Array` | [parse_string](#parse_string)(text: `String`, options: `SerializerOptions` = `null`) static |
+| `void` | [remove_column](#remove_column)(column: `int`) |
 | `void` | [remove_row](#remove_row)(row: `int`) |
 | `String` | [serialize](#serialize)(resource: `Resource`, options: `SerializerOptions` = `null`) static |
 | `void` | [set_cell](#set_cell)(row: `int`, column: `int`, value: `String`) |
@@ -230,6 +234,27 @@ Returns the cells of `column` converted to the type of its field in `schema`: a 
 
 Returns the row at index `row` as a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) of typed values, keyed by the column names of `header` (by field name, or column index, if there is no header). Each cell is converted to the type of its field in `schema` (by header name, or by position without a header); empty and unconvertible cells give the field's [`DataField.default_value`](Class-DataField#default_value), cells without a field stay strings.
 
+### insert_column
+`void` **insert_column**(column: `int`, name: `String` = `""`, value: `String` = `""`)
+
+Inserts a column at index `column` (from `0` to `get_column_count()`); the following columns move right. `name` goes into `header` if the CSV has a header or `name` is not empty, and every row gets `value` in the new column. Emits `Resource.changed` once and drops the kept parsed text.
+
+**GDScript**
+```gdscript
+var csv = CSV.new()
+csv.parse("id,name\n1,Ann\n")
+csv.insert_column(1, "team", "red")
+print(csv.encode_to_text()) # Prints "id,team,name\n1,red,Ann\n"
+```
+
+**C#**
+```csharp
+var csv = new Csv();
+csv.Parse("id,name\n1,Ann\n");
+csv.InsertColumn(1, "team", "red");
+GD.Print(csv.EncodeToText()); // Prints "id,team,name\n1,red,Ann\n"
+```
+
 ### insert_row
 `void` **insert_row**(row: `int`, values: `PackedStringArray`)
 
@@ -239,6 +264,11 @@ Inserts `values` as a new row at index `row`; the following rows move down. Drop
 `Array` **parse_string**(text: `String`, options: `SerializerOptions` = `null`) static
 
 Parses the CSV `text` and returns its rows, like [`TextDataFormat.parse()`](Class-TextDataFormat#parse). Returns an empty [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) and prints the error if the text can't be read.
+
+### remove_column
+`void` **remove_column**(column: `int`)
+
+Removes the column at index `column` (below `get_column_count()`) from `header` and from every row; the following columns move left. Emits `Resource.changed` once and drops the kept parsed text.
 
 ### remove_row
 `void` **remove_row**(row: `int`)

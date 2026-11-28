@@ -16,6 +16,7 @@
 - [YAML](YAML)
 - [Data File Inspector](Data-File-Inspector)
 - [Data Schemas](Data-Schemas)
+- [INI Dock](INI-Dock)
 
 **Resource loading and saving**
 - [Resource Format Limits](Resource-Format-Limits)
@@ -74,6 +75,7 @@
 - [Localization Catalogs](Localization-Catalogs)
 - [Localization Editor](Localization-Editor)
 - [Locale Channels](Locale-Channels)
+- [Locale Option Button](Locale-Option-Button)
 - [Localized Text](Localized-Text)
 - [Text Localization](Text-Localization)
 - [Text Insertion](Text-Insertion)
@@ -85,6 +87,8 @@
 - [Audio Track Information](Audio-Track-Information)
 - [Subtitles](Subtitles)
 - [Subtitle Player](Subtitle-Player)
+- [Subtitle Display](Subtitle-Display)
+- [Subtitles Dock](Subtitles-Dock)
 - [Text to Speech](Text-to-Speech)
 
 **2D**
@@ -104,6 +108,8 @@
 
 **Scene**
 - [Children of a Type](Children-of-a-Type)
+- [Timers](Timers)
+- [Scene Transitions](Scene-Transitions)
 
 **Display**
 - [Screenshots](Screenshots)
@@ -131,7 +137,7 @@
 - [AudioBusSettingsRows](Class-AudioBusSettingsRows)
 - [AudioBusSettingsServer](Class-AudioBusSettingsServer)
 - [AudioCommand](Class-AudioCommand)
-- [AudioCommandList](Class-AudioCommandList)
+- [AudioCommands](Class-AudioCommands)
 - [AudioDeviceSettings](Class-AudioDeviceSettings)
 - [AudioDeviceSettingsServer](Class-AudioDeviceSettingsServer)
 - [AudioMixerChannel](Class-AudioMixerChannel)
@@ -217,6 +223,8 @@
 - [LanguageSettings](Class-LanguageSettings)
 - [LanguageSettingsServer](Class-LanguageSettingsServer)
 - [ListSettingsServer](Class-ListSettingsServer)
+- [LoadingScreen](Class-LoadingScreen)
+- [LocaleOptionButton](Class-LocaleOptionButton)
 - [LocalizationCatalog](Class-LocalizationCatalog)
 - [LocalizationServer](Class-LocalizationServer)
 - [LocalizedText](Class-LocalizedText)
@@ -239,7 +247,7 @@
 - [PerformanceRecorder](Class-PerformanceRecorder)
 - [PerformanceRecordingProfile](Class-PerformanceRecordingProfile)
 - [PerformanceSummary](Class-PerformanceSummary)
-- [PreloadList](Class-PreloadList)
+- [Preloads](Class-Preloads)
 - [ProgressBarServer](Class-ProgressBarServer)
 - [ProgressBarStyle](Class-ProgressBarStyle)
 - [RenderEffectSettings](Class-RenderEffectSettings)
@@ -257,6 +265,7 @@
 - [ResourceSaver](Class-ResourceSaver)
 - [ResourceSaveResult](Class-ResourceSaveResult)
 - [ResourceTextSerializer](Class-ResourceTextSerializer)
+- [SceneTree](Class-SceneTree)
 - [ScreenshotServer](Class-ScreenshotServer)
 - [SeedServer](Class-SeedServer)
 - [SerializerOptions](Class-SerializerOptions)
@@ -264,6 +273,7 @@
 - [SettingsServerManager](Class-SettingsServerManager)
 - [ShadowSettings](Class-ShadowSettings)
 - [ShadowSettingsServer](Class-ShadowSettingsServer)
+- [SplashScreen](Class-SplashScreen)
 - [SpriteSheet](Class-SpriteSheet)
 - [SQLiteColumn](Class-SQLiteColumn)
 - [SQLiteDatabase](Class-SQLiteDatabase)
@@ -272,6 +282,7 @@
 - [StreamingAssetsPackBuilder](Class-StreamingAssetsPackBuilder)
 - [StreamingAssetsServer](Class-StreamingAssetsServer)
 - [Subtitle](Class-Subtitle)
+- [SubtitleLabel](Class-SubtitleLabel)
 - [SubtitlePlayback](Class-SubtitlePlayback)
 - [SubtitlePlayer](Class-SubtitlePlayer)
 - [SubtitleSegment](Class-SubtitleSegment)
@@ -292,7 +303,12 @@
 - [TileMapPathGraph](Class-TileMapPathGraph)
 - [TileMapPathGraphOptions](Class-TileMapPathGraphOptions)
 - [TileSet](Class-TileSet)
+- [Timer](Class-Timer)
+- [TimerInfo](Class-TimerInfo)
+- [TimerInstance](Class-TimerInstance)
+- [TimerServer](Class-TimerServer)
 - [TOML](Class-TOML)
+- [TransitionScreen](Class-TransitionScreen)
 - [TranslationServer](Class-TranslationServer)
 - [TTSPersona](Class-TTSPersona)
 - [TTSPersonaListSettings](Class-TTSPersonaListSettings)

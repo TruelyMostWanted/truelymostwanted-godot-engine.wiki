@@ -12,15 +12,17 @@ Plays [Subtitle](Class-Subtitle)s on tracks and reports which texts are visible.
 3\. [Properties](#properties)<br>
 4\. [Methods](#methods)<br>
 5\. [Signals](#signals)<br>
-&emsp;5.1\. [segment_ended(track_id: `int`, segment: `SubtitleSegment`)](#segment_endedtrack_id-int-segment-subtitlesegment)<br>
-&emsp;5.2\. [segment_started(track_id: `int`, segment: `SubtitleSegment`, text: `String`)](#segment_startedtrack_id-int-segment-subtitlesegment-text-string)<br>
-&emsp;5.3\. [text_changed(track_id: `int`, text: `String`)](#text_changedtrack_id-int-text-string)<br>
-&emsp;5.4\. [track_canceled(track_id: `int`)](#track_canceledtrack_id-int)<br>
-&emsp;5.5\. [track_finished(track_id: `int`)](#track_finishedtrack_id-int)<br>
-&emsp;5.6\. [track_paused(track_id: `int`)](#track_pausedtrack_id-int)<br>
-&emsp;5.7\. [track_resumed(track_id: `int`)](#track_resumedtrack_id-int)<br>
-&emsp;5.8\. [track_seeked(track_id: `int`, time: `float`)](#track_seekedtrack_id-int-time-float)<br>
-&emsp;5.9\. [track_started(track_id: `int`, subtitle: `Subtitle`)](#track_startedtrack_id-int-subtitle-subtitle)<br>
+&emsp;5.1\. [captions_enabled_changed(enabled: `bool`)](#captions_enabled_changedenabled-bool)<br>
+&emsp;5.2\. [enabled_changed(enabled: `bool`)](#enabled_changedenabled-bool)<br>
+&emsp;5.3\. [segment_ended(track_id: `int`, segment: `SubtitleSegment`)](#segment_endedtrack_id-int-segment-subtitlesegment)<br>
+&emsp;5.4\. [segment_started(track_id: `int`, segment: `SubtitleSegment`, text: `String`)](#segment_startedtrack_id-int-segment-subtitlesegment-text-string)<br>
+&emsp;5.5\. [text_changed(track_id: `int`, text: `String`)](#text_changedtrack_id-int-text-string)<br>
+&emsp;5.6\. [track_canceled(track_id: `int`)](#track_canceledtrack_id-int)<br>
+&emsp;5.7\. [track_finished(track_id: `int`)](#track_finishedtrack_id-int)<br>
+&emsp;5.8\. [track_paused(track_id: `int`)](#track_pausedtrack_id-int)<br>
+&emsp;5.9\. [track_resumed(track_id: `int`)](#track_resumedtrack_id-int)<br>
+&emsp;5.10\. [track_seeked(track_id: `int`, time: `float`)](#track_seekedtrack_id-int-time-float)<br>
+&emsp;5.11\. [track_started(track_id: `int`, subtitle: `Subtitle`)](#track_startedtrack_id-int-subtitle-subtitle)<br>
 6\. [Constants](#constants)<br>
 7\. [Property Descriptions](#property-descriptions)<br>
 &emsp;7.1\. [captions_enabled](#captions_enabled)<br>
@@ -111,6 +113,14 @@ public override void _Ready()
 
 ## Signals
 
+### captions_enabled_changed(enabled: `bool`)
+
+Emitted when `captions_enabled` changed, after the tracks were updated. `enabled` is the new value.
+
+### enabled_changed(enabled: `bool`)
+
+Emitted when `enabled` changed, after the tracks were updated. `enabled` is the new value.
+
 ### segment_ended(track_id: `int`, segment: `SubtitleSegment`)
 
 Emitted when `segment` is no longer visible on track `track_id`: its time is over, the track was moved or stopped, or it is hidden by `enabled` or `captions_enabled`.
@@ -160,14 +170,14 @@ Emitted by `play()` for the new track `track_id`, before its first segments.
 - `void set_captions_enabled(value: bool)`
 - `bool is_captions_enabled()`
 
-If `false`, closed captions ([`SubtitleSegment.is_caption()`](Class-SubtitleSegment#is_caption): sounds, reactions, music, lyrics) are skipped; speech is still shown. Changing it updates all tracks at once.
+If `false`, closed captions ([`SubtitleSegment.is_caption()`](Class-SubtitleSegment#is_caption): sounds, reactions, music, lyrics) are skipped; speech is still shown. Changing it updates all tracks at once and emits `captions_enabled_changed`.
 
 ### enabled
 `bool` **enabled**
 - `void set_enabled(value: bool)`
 - `bool is_enabled()`
 
-If `false`, no segment is shown: tracks keep running and finish, but emit no `segment_started`. Changing it updates all tracks at once. Connect it to [`AccessibilitySettings.subtitles_enabled`](Class-AccessibilitySettings#subtitles_enabled) to follow the player's setting.
+If `false`, no segment is shown: tracks keep running and finish, but emit no `segment_started`. Changing it updates all tracks at once and emits `enabled_changed`. Connect it to [`AccessibilitySettings.subtitles_enabled`](Class-AccessibilitySettings#subtitles_enabled) to follow the player's setting.
 
 ## Method Descriptions
 
@@ -179,7 +189,7 @@ Returns the segments of track `track_id` that are visible now, in the order of t
 ### get_display_text
 `String` **get_display_text**(subtitle: `Subtitle`, segment: `SubtitleSegment`, bbcode: `bool` = `false`) const
 
-Returns the text to show for `segment`: translated if [`Subtitle.auto_translate`](Class-Subtitle#auto_translate) of `subtitle` is enabled, then decorated by [`SubtitleSegment.kind`](Class-SubtitleSegment#kind) (`[Applause]` for sounds and reactions, `♪ … ♪` for music and lyrics, line by line). With `bbcode`, brackets in the text are escaped for [RichTextLabel](https://docs.godotengine.org/en/stable/classes/class_richtextlabel.html), and off-screen and narration segments are put in `[i]`. `subtitle` may be `null`.
+Returns the text to show for `segment`: translated in the translation domain `"subtitles"` (the locale of the subtitles channel, see `TranslationServer.set_locale_for()`) if [`Subtitle.auto_translate`](Class-Subtitle#auto_translate) of `subtitle` is enabled, then decorated by [`SubtitleSegment.kind`](Class-SubtitleSegment#kind) (`[Applause]` for sounds and reactions, `♪ … ♪` for music and lyrics, line by line). With `bbcode`, brackets in the text are escaped for [RichTextLabel](https://docs.godotengine.org/en/stable/classes/class_richtextlabel.html), and off-screen and narration segments are put in `[i]`. `subtitle` may be `null`.
 
 ### get_track_ids
 `PackedInt32Array` **get_track_ids**() const

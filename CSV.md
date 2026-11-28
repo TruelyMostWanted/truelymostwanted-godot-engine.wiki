@@ -12,10 +12,11 @@ To follow along, open the folder [`csv`](https://github.com/TruelyMostWanted/god
 3\. [The data](#the-data)<br>
 4\. [The file](#the-file)<br>
 5\. [Using the API](#using-the-api)<br>
-6\. [A unit roster with checked data](#a-unit-roster-with-checked-data)<br>
-7\. [Translation CSVs in the dock](#translation-csvs-in-the-dock)<br>
-8\. [Save your own resource as CSV](#save-your-own-resource-as-csv)<br>
-9\. [Further](#further)
+6\. [Add and remove columns](#add-and-remove-columns)<br>
+7\. [A unit roster with checked data](#a-unit-roster-with-checked-data)<br>
+8\. [Translation CSVs in the dock](#translation-csvs-in-the-dock)<br>
+9\. [Save your own resource as CSV](#save-your-own-resource-as-csv)<br>
+10\. [Further](#further)
 <!-- /toc -->
 
 ## Data CSV or translation CSV
@@ -114,9 +115,67 @@ Dictionary archer = units->get_typed_row(1, schema);
 UtilityFunctions::print(int(archer["hp"]) + 10); // Prints 70
 ```
 
-To change a table, use `set_cell()`, `set_row()`, `append_row()`, `insert_row()` and `remove_row()` on an instance you loaded from `user://` with `load(path)`, then `save(path)`. `get_cells()` and `set_cells()` read and write blocks of cells; with a tab delimiter and no header, `CSV.stringify()` and `CSV.parse_string()` turn a block into spreadsheet text and back, as the dock's copy and paste does. A row wider than the header is saved with empty header names for the extra columns, so the file still parses.
+To change a table, use `set_cell()`, `set_row()`, `append_row()`, `insert_row()`, `remove_row()`, `insert_column()` and `remove_column()` on an instance you loaded from `user://` with `load(path)`, then `save(path)`. `get_cells()` and `set_cells()` read and write blocks of cells; with a tab delimiter and no header, `CSV.stringify()` and `CSV.parse_string()` turn a block into spreadsheet text and back, as the dock's copy and paste does. A row wider than the header is saved with empty header names for the extra columns, so the file still parses.
 
 For text you already have, `CSV.parse_string(text)` returns an `Array` of `Dictionary` keyed by column name (an `Array` of `PackedStringArray` with `csv_headers = false`), and `CSV.stringify(rows)` writes rows back. `parse()` on an instance returns an error code; for `a,b\n1,"open` the message is `Line 2: the quoted cell is not closed.`
+
+## Add and remove columns
+
+`insert_column(column, name, value)` adds a column at an index from `0` to `get_column_count()`: `name` goes into the header, `value` into every row. `remove_column(column)` takes a column out of the header and every row. Both change the table in one step and emit `changed` once, so an editor tool can wrap each call in one undo action. Like every edit, they drop the kept text: comments and formatting of the file are lost on the next save.
+
+A new, empty `CSV` gets its header from the names, so a table can be built in code without writing the header row by hand.
+
+**GDScript**
+```gdscript
+var units := CSV.new()
+units.parse("name,hp\narcher,60\nknight,120\n")
+units.insert_column(1, "class", "melee")
+units.set_cell(0, 1, "ranger")
+print(units.encode_to_text()) # Prints "name,class,hp\narcher,ranger,60\nknight,melee,120\n"
+units.remove_column(units.find_column("hp"))
+print(units.header) # Prints ["name", "class"]
+
+var table := CSV.new()
+table.insert_column(0, "id")
+table.insert_column(1, "name")
+table.append_row(PackedStringArray(["1", "Ann"]))
+table.save("user://players.csv")
+```
+
+**C#**
+```csharp
+var units = new Csv();
+units.Parse("name,hp\narcher,60\nknight,120\n");
+units.InsertColumn(1, "class", "melee");
+units.SetCell(0, 1, "ranger");
+GD.Print(units.EncodeToText()); // Prints "name,class,hp\narcher,ranger,60\nknight,melee,120\n"
+units.RemoveColumn(units.FindColumn("hp"));
+GD.Print(string.Join(", ", units.Header)); // Prints "name, class"
+
+var table = new Csv();
+table.InsertColumn(0, "id");
+table.InsertColumn(1, "name");
+table.AppendRow(new[] { "1", "Ann" });
+table.Save("user://players.csv");
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/csv.hpp>
+
+Ref<CSV> units;
+units.instantiate();
+units->parse("name,hp\narcher,60\nknight,120\n");
+units->insert_column(1, "class", "melee");
+units->set_cell(0, 1, "ranger");
+UtilityFunctions::print(units->encode_to_text()); // Prints "name,class,hp\narcher,ranger,60\nknight,melee,120\n"
+units->remove_column(units->find_column("hp"));
+UtilityFunctions::print(units->get_header()); // Prints ["name", "class"]
+```
+
+An index out of range prints an error and changes nothing. Without a header (`SerializerOptions.csv_headers = false`) and without a name, only the rows change. A row shorter than the new column's index gets the value only if it is not empty; missing cells read as empty anyway.
+
+See [`CSV`](Class-CSV#insert_column) for the reference.
 
 ## A unit roster with checked data
 
@@ -278,4 +337,4 @@ Enums are written by name, vectors as one quoted cell. Without the type hint, th
 - Class reference: [CSV](Class-CSV), [TextDataFormat](Class-TextDataFormat), [SerializerOptions](Class-SerializerOptions), [DataSchema](Class-DataSchema), [DataValidation](Class-DataValidation).
 - Test project: [`csv`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/csv)
 
-Issues: #5, #73, #268, #277, #278, #279, #280, #281, #392, #393
+Issues: #5, #73, #268, #277, #278, #279, #280, #281, #392, #393, #421

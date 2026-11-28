@@ -21,10 +21,11 @@ Describes the fields of a data file and validates data against them, for any for
 &emsp;6.1\. [add_field](#add_field)<br>
 &emsp;6.2\. [convert_value](#convert_value)<br>
 &emsp;6.3\. [create_from_dictionary](#create_from_dictionary)<br>
-&emsp;6.4\. [find_field](#find_field)<br>
-&emsp;6.5\. [get_field](#get_field)<br>
-&emsp;6.6\. [remove_field](#remove_field)<br>
-&emsp;6.7\. [validate](#validate)
+&emsp;6.4\. [create_from_resource](#create_from_resource)<br>
+&emsp;6.5\. [find_field](#find_field)<br>
+&emsp;6.6\. [get_field](#get_field)<br>
+&emsp;6.7\. [remove_field](#remove_field)<br>
+&emsp;6.8\. [validate](#validate)
 <!-- /toc -->
 
 ## Description
@@ -88,6 +89,7 @@ Validation is explicit: nothing is validated on load or when data changes.
 | `void` | [add_field](#add_field)(field: `DataField`) |
 | `Variant` | [convert_value](#convert_value)(field_name: `StringName`, text: `String`) const |
 | `DataSchema` | [create_from_dictionary](#create_from_dictionary)(dictionary: `Dictionary`) static |
+| `DataSchema` | [create_from_resource](#create_from_resource)(resource: `Resource`, options: `SerializerOptions` = `null`) static |
 | `int` | [find_field](#find_field)(name: `StringName`) const |
 | `DataField` | [get_field](#get_field)(name: `StringName`) const |
 | `void` | [remove_field](#remove_field)(index: `int`) |
@@ -150,6 +152,13 @@ Converts `text` (a CSV cell, an XML attribute) to the type of the field `field_n
 `DataSchema` **create_from_dictionary**(dictionary: `Dictionary`) static
 
 Creates a schema from a short form: each key is a field name, each value a `Variant.Type`, a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) (a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) field with that nested schema) or an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) with one element (an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) field with that element type or element schema). The fields are [`DataField.required`](Class-DataField#required).
+
+### create_from_resource
+`DataSchema` **create_from_resource**(resource: `Resource`, options: `SerializerOptions` = `null`) static
+
+Creates a schema from the stored properties of `resource`, the properties that [ResourceTextSerializer](Class-ResourceTextSerializer) writes. Pass an instance of a class or script to describe its layout (for example `MyItem.new()`). Each property becomes an optional [DataField](Class-DataField) with its type; enum and range hints are kept. A built-in resource property becomes a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) field with a nested schema, a resource saved in a file is a [String](https://docs.godotengine.org/en/stable/classes/class_string.html) field (its path), and a resource property that is not set stays untyped because it can be either. An array gets the [`DataField.element_type`](Class-DataField#element_type) of its typed elements; an array of built-in resources, or an empty array of a script class, gets an [`DataField.element_schema`](Class-DataField#element_schema). The properties of [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) itself (`Resource.resource_name`, `Resource.resource_local_to_scene`) are left out. With [`SerializerOptions.enums_as_names`](Class-SerializerOptions#enums_as_names) (the default), enum properties are [String](https://docs.godotengine.org/en/stable/classes/class_string.html) fields with the names. Extra fields are allowed, so the type marker of the text formats passes. Cycles are cut at a depth of 6 levels.
+
+In the editor, the inspector of a `DataSchema` has the button **Generate from Resource...** that does this for a chosen class.
 
 ### find_field
 `int` **find_field**(name: `StringName`) const

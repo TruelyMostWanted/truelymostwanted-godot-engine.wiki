@@ -84,12 +84,12 @@ drums,pad_2,Toggle,res://sounds/drums.ogg,0.5
 applause,pad_3,Toggle,res://sounds/applause.ogg,1.0
 ```
 
-Load it with the type hint `"AudioCommandList"` (a CSV file has no type of its own), register it and run the commands by name. The channels `pad_1` to `pad_3` must exist in the mixer.
+Load it with the type hint `"AudioCommands"` (a CSV file has no type of its own), register it and run the commands by name. The channels `pad_1` to `pad_3` must exist in the mixer.
 
 **GDScript**
 ```gdscript
 func _ready() -> void:
-	var board := ResourceLoader.load("res://audio/soundboard.csv", "AudioCommandList") as AudioCommandList
+	var board := ResourceLoader.load("res://audio/soundboard.csv", "AudioCommands") as AudioCommands
 	AudioMixerServer.register_commands(board)
 	for command in board.commands:
 		var button := Button.new()
@@ -102,7 +102,7 @@ func _ready() -> void:
 ```csharp
 public override void _Ready()
 {
-    var board = ResourceLoader.Load<AudioCommandList>("res://audio/soundboard.csv", "AudioCommandList");
+    var board = ResourceLoader.Load<AudioCommands>("res://audio/soundboard.csv", "AudioCommands");
     AudioMixerServer.RegisterCommands(board);
     foreach (AudioCommand command in board.Commands)
     {
@@ -117,7 +117,7 @@ public override void _Ready()
 **C++ (GDExtension)**
 ```cpp
 void Soundboard::_ready() {
-	Ref<AudioCommandList> board = ResourceLoader::get_singleton()->load("res://audio/soundboard.csv", "AudioCommandList");
+	Ref<AudioCommands> board = ResourceLoader::get_singleton()->load("res://audio/soundboard.csv", "AudioCommands");
 	AudioMixerServer::get_singleton()->register_commands(board);
 }
 
@@ -142,7 +142,7 @@ forest,music,Cross Fade,res://music/forest_theme.ogg,4.0,Equal Power,On
 
 **GDScript**
 ```gdscript
-var forest := ResourceLoader.load("res://audio/levels/forest.csv", "AudioCommandList") as AudioCommandList
+var forest := ResourceLoader.load("res://audio/levels/forest.csv", "AudioCommands") as AudioCommands
 AudioMixerServer.register_commands(forest)
 AudioMixerServer.execute_group(&"forest")
 # When the level ends:
@@ -151,7 +151,7 @@ AudioMixerServer.unregister_commands(forest)
 
 **C#**
 ```csharp
-var forest = ResourceLoader.Load<AudioCommandList>("res://audio/levels/forest.csv", "AudioCommandList");
+var forest = ResourceLoader.Load<AudioCommands>("res://audio/levels/forest.csv", "AudioCommands");
 AudioMixerServer.RegisterCommands(forest);
 AudioMixerServer.ExecuteGroup("forest");
 // When the level ends:
@@ -160,7 +160,7 @@ AudioMixerServer.UnregisterCommands(forest);
 
 **C++ (GDExtension)**
 ```cpp
-Ref<AudioCommandList> forest = ResourceLoader::get_singleton()->load("res://audio/levels/forest.csv", "AudioCommandList");
+Ref<AudioCommands> forest = ResourceLoader::get_singleton()->load("res://audio/levels/forest.csv", "AudioCommands");
 AudioMixerServer *mixer = AudioMixerServer::get_singleton();
 mixer->register_commands(forest);
 mixer->execute_group("forest");
@@ -168,7 +168,7 @@ mixer->execute_group("forest");
 mixer->unregister_commands(forest);
 ```
 
-`execute_list(forest)` runs all commands of a list once without registering them.
+`execute_commands(forest)` runs all commands of a list once without registering them.
 
 ## Let a mod replace a sound
 
@@ -226,7 +226,7 @@ board->clear_preloaded_streams();
 
 ## Register commands at startup
 
-Set the project setting **Audio > Mixer > Default Commands** to an `AudioCommandList` file (`.tres`, `.json`, `.ini` or `.csv`). It is registered on the first use of the mixer in the running game, so `execute_named()` works without setup code. `command_executed` is emitted after each command that ran.
+Set the project setting **Audio > Mixer > Default Commands** to an `AudioCommands` file (`.tres`, `.json`, `.ini` or `.csv`). It is registered on the first use of the mixer in the running game, so `execute_named()` works without setup code. `command_executed` is emitted after each command that ran.
 
 The setting sits next to the mixer layout:
 
@@ -269,6 +269,6 @@ void Player::_ready() {
 - `loop_mode` changes the channel's `loop_current_entry`, and the channel keeps it.
 - `Seek` and `Switch To Clip` need a playing channel.
 
-Class reference: [AudioCommand](Class-AudioCommand) (with the properties each command uses), [AudioCommandList](Class-AudioCommandList), [AudioMixerServer](Class-AudioMixerServer).
+Class reference: [AudioCommand](Class-AudioCommand) (with the properties each command uses), [AudioCommands](Class-AudioCommands), [AudioMixerServer](Class-AudioMixerServer).
 
 Issue: #75

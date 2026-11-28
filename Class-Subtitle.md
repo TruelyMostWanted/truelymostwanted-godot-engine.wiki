@@ -27,19 +27,22 @@ A timed list of texts: subtitles and closed captions.
 &emsp;7.6\. [get_segment_count](#get_segment_count)<br>
 &emsp;7.7\. [get_segments_at](#get_segments_at)<br>
 &emsp;7.8\. [get_start_time](#get_start_time)<br>
-&emsp;7.9\. [load_from_file](#load_from_file)<br>
-&emsp;7.10\. [load_from_text](#load_from_text)<br>
-&emsp;7.11\. [remove_segment](#remove_segment)<br>
-&emsp;7.12\. [save_to_file](#save_to_file)<br>
-&emsp;7.13\. [shift_times](#shift_times)<br>
-&emsp;7.14\. [sort_segments](#sort_segments)<br>
-&emsp;7.15\. [to_text](#to_text)<br>
-&emsp;7.16\. [validate](#validate)
+&emsp;7.9\. [get_translatable_strings](#get_translatable_strings)<br>
+&emsp;7.10\. [load_from_file](#load_from_file)<br>
+&emsp;7.11\. [load_from_text](#load_from_text)<br>
+&emsp;7.12\. [remove_segment](#remove_segment)<br>
+&emsp;7.13\. [save_to_file](#save_to_file)<br>
+&emsp;7.14\. [shift_times](#shift_times)<br>
+&emsp;7.15\. [sort_segments](#sort_segments)<br>
+&emsp;7.16\. [to_text](#to_text)<br>
+&emsp;7.17\. [validate](#validate)
 <!-- /toc -->
 
 ## Description
 
 A `Subtitle` holds [SubtitleSegment](Class-SubtitleSegment)s, each with a time range and a text. It knows nothing about audio or video: [SubtitleServer](Class-SubtitleServer) plays it on a track, driven by any clock, for example the position of an [AudioStreamPlayer](https://docs.godotengine.org/en/stable/classes/class_audiostreamplayer.html), a [VideoStreamPlayer](https://docs.godotengine.org/en/stable/classes/class_videostreamplayer.html) or an [AnimationPlayer](https://docs.godotengine.org/en/stable/classes/class_animationplayer.html), or its own clock.
+
+The subtitle emits `Resource.changed` when one of its segments emits it, so an edit of a segment's times or text reaches everything that listens to the subtitle, such as [SubtitlePlayback](Class-SubtitlePlayback).
 
 Subtitle files load as `Subtitle` through [ResourceLoader](Class-ResourceLoader), also from `user://` and packs, and [ResourceSaver](Class-ResourceSaver) writes them, in every format of `Format`: SubRip (`.srt`), WebVTT (`.vtt`), TTML/DFXP (`.ttml`, `.dfxp`), SubStation Alpha (`.ass`, `.ssa`) and YouTube SBV (`.sbv`). The extension picks the format. The rules below are those of SubRip; the other formats map their own speaker, italics and top placement (see `Format`). Styling is not read. Formatting is removed on loading: `<i>`, `<b>`, `<u>`, `<font>` and `{\an8}`-style tags. Kinds and speakers are recognized: a text fully in brackets (`[Applause]` or `(Applause)`) becomes `SubtitleSegment.KIND_SOUND`, a text between music notes becomes `SubtitleSegment.KIND_MUSIC`, a leading name in capitals (`JOHN: Hello`) becomes [`SubtitleSegment.speaker`](Class-SubtitleSegment#speaker), and a text fully in `<i>` sets [`SubtitleSegment.off_screen`](Class-SubtitleSegment#off_screen). Saving writes these decorations back, so the file works in any video player. Saved as `.tres`, every property is kept.
 
@@ -89,6 +92,7 @@ voice.Play();
 | `int` | [get_segment_count](#get_segment_count)() const |
 | `SubtitleSegment[]` | [get_segments_at](#get_segments_at)(time: `float`) const |
 | `float` | [get_start_time](#get_start_time)() const |
+| `PackedStringArray[]` | [get_translatable_strings](#get_translatable_strings)() const |
 | `Error` | [load_from_file](#load_from_file)(path: `String`) |
 | `Error` | [load_from_text](#load_from_text)(text: `String`, format: `Format`) |
 | `void` | [remove_segment](#remove_segment)(index: `int`) |
@@ -183,6 +187,11 @@ Returns all segments shown at the playback time `time` (`time_offset` included),
 
 Returns the earliest [`SubtitleSegment.start_time`](Class-SubtitleSegment#start_time) plus `time_offset`, or `0.0` without segments.
 
+### get_translatable_strings
+`PackedStringArray[]` **get_translatable_strings**() const
+
+Returns one entry per segment with text, for POT generation: `[text, context, "", comment]` with [`SubtitleSegment.translation_context`](Class-SubtitleSegment#translation_context) as the context and `"Speaker: name"` as the translator comment when [`SubtitleSegment.speaker`](Class-SubtitleSegment#speaker) is set. The editor uses it for subtitle files (`.srt`, `.vtt`, ...) and `Subtitle` resources added to the POT generation list (**Project Settings > Localization > POT Generation**). The entries do not depend on `auto_translate`.
+
 ### load_from_file
 `Error` **load_from_file**(path: `String`)
 
@@ -216,7 +225,7 @@ Sorts the segments by start time, then by end time. Segments with the same times
 ### to_text
 `String` **to_text**(format: `Format`) const
 
-Returns the subtitle as text in `format`. Every format adds `time_offset` to the written times and writes the cues sorted by start time. For SubRip, the cues are sorted by start time and numbered from 1; `time_offset` is added to the written times, because SubRip has no offset field; decorations are written back (`[Applause]`, music notes, `JOHN: ` in capitals, `<i>` for [`SubtitleSegment.off_screen`](Class-SubtitleSegment#off_screen)); lines end with `\n`.
+Returns the subtitle as text in `format`. Every format adds `time_offset` to the written times and writes the cues sorted by start time. For SubRip, the cues are sorted by start time and numbered from 1, and segments without text are left out, because an empty cue cannot be read back; `time_offset` is added to the written times, because SubRip has no offset field; decorations are written back (`[Applause]`, music notes, `JOHN: ` in capitals, `<i>` for [`SubtitleSegment.off_screen`](Class-SubtitleSegment#off_screen)); lines end with `\n`.
 
 ### validate
 `SubtitleValidation` **validate**(max_characters_per_second: `float` = `20.0`) const

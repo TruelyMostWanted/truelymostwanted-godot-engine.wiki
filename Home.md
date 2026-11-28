@@ -50,6 +50,7 @@ Plain `.ini`, `.csv`, `.xml`, `.toml`, `.yaml` and `.json` files load as resourc
 | TOML files and tables | [TOML](TOML) | [`TOML`](Class-TOML) | done |
 | YAML files, paths and several documents | [YAML](YAML) | [`YAML`](Class-YAML) | done |
 | Data File Inspector: select a data file and see a compact view of its data, schema issues and a preview, even for big files | [Data File Inspector](Data-File-Inspector) | – | done |
+| INI dock: edit an INI file as a table of sections and typed keys, in sync with the text editor | [INI Dock](INI-Dock) | – | done |
 | Schemas for data files: fields, ranges, enums, patterns; live schema errors in the editor and the CSV Table dock | [Data Schemas](Data-Schemas) | [`DataSchema`](Class-DataSchema), [`DataField`](Class-DataField), [`DataValidation`](Class-DataValidation), [`DataValidationOptions`](Class-DataValidationOptions) | done |
 
 ## Resource loading and saving
@@ -61,7 +62,7 @@ Plain `.ini`, `.csv`, `.xml`, `.toml`, `.yaml` and `.json` files load as resourc
 | Register a file format with one call | [Simple Resource Formats](Simple-Resource-Formats) | [`ResourceLoader`](Class-ResourceLoader), [`ResourceSaver`](Class-ResourceSaver) | done |
 | Load and save results with error code and message; C# `TryLoad<T>` | [Load Results](Load-Results) | [`ResourceLoadResult`](Class-ResourceLoadResult), [`ResourceSaveResult`](Class-ResourceSaveResult), [`ResourceLoader`](Class-ResourceLoader), [`ResourceSaver`](Class-ResourceSaver) | done |
 | Resource paths and cache modes: which instance `load()` returns, `take_over_path()`, saver flags; loader and saver virtuals | [Resource Paths](Resource-Paths) | [`ResourceLoader`](Class-ResourceLoader), [`ResourceSaver`](Class-ResourceSaver), [`ResourceFormatLoader`](Class-ResourceFormatLoader), [`ResourceFormatSaver`](Class-ResourceFormatSaver) | done |
-| Resource database and preload lists | [Resource Database](Resource-Database) | [`ResourceDatabase`](Class-ResourceDatabase), [`PreloadList`](Class-PreloadList) | done |
+| Resource database and preload lists | [Resource Database](Resource-Database) | [`ResourceDatabase`](Class-ResourceDatabase), [`Preloads`](Class-Preloads) | done |
 
 ## ResourceLoader/Saver support
 
@@ -108,6 +109,7 @@ File formats that `ResourceLoader.load()` and `ResourceSaver.save()` handle at r
 | Audio bus settings: volume, mute, solo | [Audio Bus Settings](Audio-Bus-Settings) | [`AudioBusSettingsServer`](Class-AudioBusSettingsServer), [`AudioBusListSettings`](Class-AudioBusListSettings), [`AudioBusSettings`](Class-AudioBusSettings) | done |
 | Audio device settings: output and input device | [Audio Device Settings](Audio-Device-Settings) | [`AudioDeviceSettingsServer`](Class-AudioDeviceSettingsServer), [`AudioDeviceSettings`](Class-AudioDeviceSettings) | done |
 | Language settings: locale, pseudolocalization, layout direction | [Language Settings](Language-Settings) | [`LanguageSettingsServer`](Class-LanguageSettingsServer), [`LanguageSettings`](Class-LanguageSettings) | done |
+| Locale option button: a ready-made language menu that lists the project's locales by their own names | [Locale Option Button](Locale-Option-Button) | [`LocaleOptionButton`](Class-LocaleOptionButton) | done |
 | Input settings: sensitivity, inversion, deadzone, vibration, toggle or hold | [Input Settings](Input-Settings) | [`InputSettingsServer`](Class-InputSettingsServer), [`InputSettings`](Class-InputSettings) | done |
 | Input map settings: rebind keys, mouse and gamepad buttons, conflicts, rebind button | [Input Map Settings](Input-Map-Settings) | [`InputMapSettingsServer`](Class-InputMapSettingsServer), [`InputActionRebinder`](Class-InputActionRebinder), [`InputActions`](Class-InputActions), [`InputAction`](Class-InputAction), [`InputMap`](Class-InputMap) | done |
 | Input icons: own icon per key, mouse button, gamepad button and stick direction; editor Input Map and in-game prompts | [Input Icons](Input-Icons) | [`InputIconSet`](Class-InputIconSet), [`InputIconServer`](Class-InputIconServer) | done |
@@ -142,12 +144,14 @@ File formats that `ResourceLoader.load()` and `ResourceSaver.save()` handle at r
 | Feature | Guide | Classes | Status |
 |---|---|---|---|
 | Audio mixer: global channels with queues, fades and ducking while speaking | [Audio Mixer](Audio-Mixer) | [`AudioMixerServer`](Class-AudioMixerServer), [`AudioMixerChannel`](Class-AudioMixerChannel), [`AudioMixerLayout`](Class-AudioMixerLayout) | done |
-| Audio commands: data-driven control of the audio mixer (soundboards, ambience groups, CSV) | [Audio Commands](Audio-Commands) | [`AudioCommand`](Class-AudioCommand), [`AudioCommandList`](Class-AudioCommandList), [`AudioMixerServer`](Class-AudioMixerServer) | done |
+| Audio commands: data-driven control of the audio mixer (soundboards, ambience groups, CSV) | [Audio Commands](Audio-Commands) | [`AudioCommand`](Class-AudioCommand), [`AudioCommands`](Class-AudioCommands), [`AudioMixerServer`](Class-AudioMixerServer) | done |
 | Audio player fades and playlists: fade in and out, crossfade, track signals, a typed playlist list with time helpers | [Audio Player Fades And Playlists](Audio-Player-Fades-And-Playlists) | [`AudioStreamPlayer`](Class-AudioStreamPlayer), [`AudioStreamPlayer2D`](Class-AudioStreamPlayer2D), [`AudioStreamPlayer3D`](Class-AudioStreamPlayer3D), [`AudioStreamPlaylist`](Class-AudioStreamPlaylist), [`AudioStreamPlaybackPlaylist`](Class-AudioStreamPlaybackPlaylist) | done |
 | Audio track information: title, artist, album, cover and format of every audio stream, from MP3, WAV, Ogg and Opus tags | [Audio Track Information](Audio-Track-Information) | [`AudioStream`](Class-AudioStream) | done |
 | Text to speech with personas; music ducking | [Text to Speech](Text-to-Speech) | [`TTSServer`](Class-TTSServer), [`TTSPersona`](Class-TTSPersona) | done (manual speech test open) |
 | Subtitles and closed captions: SubRip, WebVTT, TTML, ASS and SBV files, a Subtitle resource and a server with signals | [Subtitles](Subtitles) | [`Subtitle`](Class-Subtitle), [`SubtitleSegment`](Class-SubtitleSegment), [`SubtitleServer`](Class-SubtitleServer), [`SubtitleValidation`](Class-SubtitleValidation) | done |
 | Subtitle player: subtitle paths on streams and players, an Add SubtitlePlayer button, and a node that follows an audio, video or animation player and emits the current subtitle segment | [Subtitle Player](Subtitle-Player) | [`SubtitlePlayer`](Class-SubtitlePlayer), [`SubtitlePlayback`](Class-SubtitlePlayback), [`AudioStreamPlayer`](Class-AudioStreamPlayer), [`VideoStreamPlayer`](Class-VideoStreamPlayer) | done |
+| Subtitle display: one node that shows the lines of a subtitle player with speaker colors and the accessibility settings | [Subtitle Display](Subtitle-Display) | [`SubtitleLabel`](Class-SubtitleLabel) | done |
+| Subtitles dock: edit subtitles as a table and on a timeline with the waveform, spot segments with the keyboard | [Subtitles Dock](Subtitles-Dock) | [`Subtitle`](Class-Subtitle) | done |
 
 ## 2D
 
@@ -175,6 +179,8 @@ File formats that `ResourceLoader.load()` and `ResourceSaver.save()` handle at r
 | Feature | Guide | Classes | Status |
 |---|---|---|---|
 | Children of a type: `find_children()` in GDScript, typed `GetChildren<T>()`/`FindChildren<T>()` in C# | [Children of a Type](Children-of-a-Type) | [`Node`](Class-Node) | done |
+| Timers: countdowns, stopwatches, ticks and alerts from one server; the `Timer` node on the server | [Timers](Timers) | [`TimerServer`](Class-TimerServer), [`TimerInfo`](Class-TimerInfo), [`TimerInstance`](Class-TimerInstance), [`Timer`](Class-Timer) | done |
+| Scene transitions: change scenes behind a fading, loading or boot splash screen | [Scene Transitions](Scene-Transitions) | [`TransitionScreen`](Class-TransitionScreen), [`LoadingScreen`](Class-LoadingScreen), [`SplashScreen`](Class-SplashScreen), [`SceneTree`](Class-SceneTree) | done |
 
 ## Display
 
