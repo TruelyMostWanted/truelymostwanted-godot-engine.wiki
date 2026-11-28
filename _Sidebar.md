@@ -16,7 +16,9 @@
 - [YAML](YAML)
 - [Data File Inspector](Data-File-Inspector)
 - [Data Schemas](Data-Schemas)
+- [Dataset Dock](Dataset-Dock)
 - [INI Dock](INI-Dock)
+- [Database Dock](Database-Dock)
 
 **Resource loading and saving**
 - [Resource Format Limits](Resource-Format-Limits)
