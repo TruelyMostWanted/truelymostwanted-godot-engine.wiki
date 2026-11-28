@@ -157,6 +157,7 @@
 - [Camera3DSettings](Class-Camera3DSettings)
 - [Camera3DSettingsServer](Class-Camera3DSettingsServer)
 - [CSV](Class-CSV)
+- [CSVReader](Class-CSVReader)
 - [DataField](Class-DataField)
 - [DataSchema](Class-DataSchema)
 - [DataValidation](Class-DataValidation)

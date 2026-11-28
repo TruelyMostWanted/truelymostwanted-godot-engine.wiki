@@ -13,10 +13,12 @@ To follow along, open the folder [`csv`](https://github.com/TruelyMostWanted/god
 4\. [The file](#the-file)<br>
 5\. [Using the API](#using-the-api)<br>
 6\. [Add and remove columns](#add-and-remove-columns)<br>
-7\. [A unit roster with checked data](#a-unit-roster-with-checked-data)<br>
-8\. [Translation CSVs in the dock](#translation-csvs-in-the-dock)<br>
-9\. [Save your own resource as CSV](#save-your-own-resource-as-csv)<br>
-10\. [Further](#further)
+7\. [Large files](#large-files)<br>
+8\. [A unit roster with checked data](#a-unit-roster-with-checked-data)<br>
+9\. [Translation CSVs in the dock](#translation-csvs-in-the-dock)<br>
+10\. [Save your own resource as CSV](#save-your-own-resource-as-csv)<br>
+11\. [Further](#further)<br>
+12\. [Measurements](#measurements)
 <!-- /toc -->
 
 ## Data CSV or translation CSV
@@ -177,6 +179,77 @@ An index out of range prints an error and changes nothing. Without a header (`Se
 
 See [`CSV`](Class-CSV#insert_column) for the reference.
 
+## Large files
+
+`CSV` keeps every cell in memory. For files with hundreds of thousands of rows, `CSVReader` reads one row at a time from the file: memory is one row and a 64 KiB buffer. It follows the same CSV rules as `CSV` (quoted cells with delimiters, quotes and line breaks, blank lines skipped, byte order mark ignored) and takes the delimiter and header setting from `SerializerOptions`. It reads through `FileAccess`, so `res://`, `user://` and packed files work on every platform, including the Web export.
+
+Read rows in order, or jump to a row for paging. The reader remembers the file position of every 1024th row it passes, so `seek_row()` back, or forward within 1024 rows, is cheap; a first jump far ahead reads every row on the way (without building cells). `count_rows()` reads the file once.
+
+An invalid row (an unclosed quote, more cells than the header has columns) stops the reader: `get_error()`, `get_error_message()` and `get_error_line()` tell what and where, the read methods return empty results, and `seek_row()` clears the error.
+
+**GDScript**
+```gdscript
+var reader = CSVReader.open("user://big.csv")
+print(reader.get_header()) # ["name", "level"]
+while true:
+	var row = reader.read_row()
+	if row.is_empty():
+		break # The end of the file, or an error: see reader.get_error().
+	print(row[0])
+
+# One page of 50 rows, starting at row 100000.
+reader.seek_row(100000)
+var page = reader.read_rows(50)
+print(reader.count_rows())
+
+# A row as a Dictionary keyed by the header.
+reader.seek_row(0)
+var record = reader.read_record() # { "name": "Ann", "level": "3" }
+```
+
+**C#**
+```csharp
+var reader = CsvReader.Open("user://big.csv");
+GD.Print(reader.GetHeader()); // ["name", "level"]
+while (true)
+{
+    var row = reader.ReadRow();
+    if (row.Length == 0)
+    {
+        break; // The end of the file, or an error: see reader.GetError().
+    }
+    GD.Print(row[0]);
+}
+
+// One page of 50 rows, starting at row 100000.
+reader.SeekRow(100000);
+var page = reader.ReadRows(50);
+GD.Print(reader.CountRows());
+
+// A row as a Dictionary keyed by the header.
+reader.SeekRow(0);
+var record = reader.ReadRecord(); // { "name": "Ann", "level": "3" }
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/csv_reader.hpp>
+
+Ref<CSVReader> reader = CSVReader::open("user://big.csv");
+for (;;) {
+    PackedStringArray row = reader->read_row();
+    if (row.is_empty()) {
+        break; // The end of the file, or an error: see reader->get_error().
+    }
+    UtilityFunctions::print(row[0]);
+}
+
+reader->seek_row(100000);
+Array page = reader->read_rows(50);
+```
+
+Class reference: [CSVReader](Class-CSVReader). Numbers: [Measurements](#measurements).
+
 ## A unit roster with checked data
 
 The game builds its unit list from the table at start and refuses rows that fail the schema, so a typo in the spreadsheet never reaches a battle.
@@ -334,7 +407,22 @@ Enums are written by name, vectors as one quoted cell. Without the type hint, th
 - **Limits:** cells are text; types come from a schema. A table resource fits only one typed array of flat records. The dock pages instead of scrolling, has no find, no frozen key column and no row moving, and edits cells that are not `bool` or enum as text.
 - **Platforms:** the `CSV` class, `validate()`, `validate_translation()`, `get_cells()` and `set_cells()` work everywhere, including the Web export. The CSV Table dock is editor only. `res://` is read-only in exported games; save to `user://` (IndexedDB on the Web).
 - **Related:** [Data Schemas](Data-Schemas), [SQLite](SQLite) (for tables the game writes a lot), [Text Serialization](Text-Serialization).
-- Class reference: [CSV](Class-CSV), [TextDataFormat](Class-TextDataFormat), [SerializerOptions](Class-SerializerOptions), [DataSchema](Class-DataSchema), [DataValidation](Class-DataValidation).
+- Class reference: [CSV](Class-CSV), [CSVReader](Class-CSVReader), [TextDataFormat](Class-TextDataFormat), [SerializerOptions](Class-SerializerOptions), [DataSchema](Class-DataSchema), [DataValidation](Class-DataValidation).
 - Test project: [`csv`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/csv)
 
-Issues: #5, #73, #268, #277, #278, #279, #280, #281, #392, #393, #421
+## Measurements
+Measured on AMD Ryzen 9 9900X (24 threads), Windows, debug editor build, 1,000,000 rows × 5 columns (49.1 MB). Before = `CSV.load()` (the only way today), after = `CSVReader`. Script: `measure.gd`.
+
+| Case | Before (`CSV.load`) | After (`CSVReader`) |
+|---|---|---|
+| Read all rows once, time | 2029 ms | 830 ms |
+| Memory | +446.3 MB | +0.1 MB (peak) |
+| `skip_rows()` to the end | - | 258 ms |
+| `count_rows()`, first call | - | 243 ms |
+| `seek_row(middle)` + 50 rows, indexed | - | 0.16 ms |
+| `seek_row(10)` + 50 rows | - | 0.08 ms |
+| `seek_row(middle)`, first jump | - | 120 ms |
+
+The reader is 2.4× faster than loading the whole file and needs almost no memory.
+
+Issues: #5, #73, #268, #277, #278, #279, #280, #281, #392, #393, #421, #439
