@@ -33,10 +33,10 @@ A singleton for loading resource files.
 &emsp;5.16\. [load_manifest](#load_manifest)<br>
 &emsp;5.17\. [load_result](#load_result)<br>
 &emsp;5.18\. [load_threaded_get_manifest](#load_threaded_get_manifest)<br>
-&emsp;5.19\. [load_threaded_get_manifest_status](#load_threaded_get_manifest_status)<br>
-&emsp;5.20\. [load_threaded_get_result](#load_threaded_get_result)<br>
-&emsp;5.21\. [load_threaded_request_manifest](#load_threaded_request_manifest)<br>
-&emsp;5.22\. [load_threaded_step_manifest](#load_threaded_step_manifest)<br>
+&emsp;5.19\. [load_threaded_get_result](#load_threaded_get_result)<br>
+&emsp;5.20\. [load_threaded_get_status](#load_threaded_get_status)<br>
+&emsp;5.21\. [load_threaded_request](#load_threaded_request)<br>
+&emsp;5.22\. [load_threaded_request_manifest](#load_threaded_request_manifest)<br>
 &emsp;5.23\. [rebuild_extension_index](#rebuild_extension_index)<br>
 &emsp;5.24\. [register_extension_loader](#register_extension_loader)<br>
 &emsp;5.25\. [remove_resource_format_loader](#remove_resource_format_loader)<br>
@@ -97,10 +97,10 @@ PackedStringArray paths = ResourceLoader::get_singleton()->get_cached_paths();
 | `Dictionary` | [load_manifest](#load_manifest)(manifest: `FilesManifest`, cache_mode: `CacheMode` = 1) |
 | `ResourceLoadResult` | [load_result](#load_result)(path: `String`, type_hint: `String` = "", cache_mode: `CacheMode` = 1) |
 | `Dictionary` | [load_threaded_get_manifest](#load_threaded_get_manifest)(manifest: `FilesManifest`) |
-| `LoadProgress` | [load_threaded_get_manifest_status](#load_threaded_get_manifest_status)(manifest: `FilesManifest`) |
 | `ResourceLoadResult` | [load_threaded_get_result](#load_threaded_get_result)(path: `String`) |
+| `ThreadLoadStatus` | [load_threaded_get_status](#load_threaded_get_status)(path: `String`, progress: `Array` = `[]`) |
+| `Error` | [load_threaded_request](#load_threaded_request)(path: `String`, type_hint: `String` = `""`, use_sub_threads: `bool` = `false`, cache_mode: `CacheMode` = `1`) |
 | `Error` | [load_threaded_request_manifest](#load_threaded_request_manifest)(manifest: `FilesManifest`, use_sub_threads: `bool` = false, cache_mode: `CacheMode` = 1) |
-| `LoadProgress` | [load_threaded_step_manifest](#load_threaded_step_manifest)(manifest: `FilesManifest`) |
 | `void` | [rebuild_extension_index](#rebuild_extension_index)() |
 | `Error` | [register_extension_loader](#register_extension_loader)(extension: `String`, load: `Callable`, type: `StringName` = &"Resource", at_front: `bool` = false) |
 | `void` | [remove_resource_format_loader](#remove_resource_format_loader)(format_loader: `ResourceFormatLoader`) *(changed: thread-safe)* |
@@ -465,11 +465,6 @@ Ref<Resource> items = result->get_resource();
 
 Returns the loaded files of a manifest as a Dictionary of path to resource. Failed paths are left out. After this call the status reports no loaded files and starts nothing.
 
-### load_threaded_get_manifest_status
-`LoadProgress` **load_threaded_get_manifest_status**(manifest: `FilesManifest`)
-
-Returns the files loaded, the total and the ratio (including the files still loading) of the files that `load_threaded_request_manifest()` requested, as a [LoadProgress](Class-LoadProgress). A pure query on every build.
-
 ### load_threaded_get_result
 
 `ResourceLoadResult` **load_threaded_get_result**(path: `String`)
@@ -501,6 +496,26 @@ if (!result->is_ok()) {
 	UtilityFunctions::push_error(result->get_error_message());
 }
 ```
+
+### load_threaded_get_status
+`ThreadLoadStatus` **load_threaded_get_status**(path: `String`, progress: `Array` = `[]`)
+
+Returns the status of a threaded loading operation started with `load_threaded_request()` for the resource at `path`.
+
+An array variable can optionally be passed via `progress`, and will return a one-element array containing the ratio of completion of the threaded loading (between `0.0` and `1.0`).
+
+**Note:** The recommended way of using this method is to call it during different frames (e.g., in [`Node._process()`](Class-Node#_process), instead of a loop).
+
+**Note:** See also [LoadRequest](Class-LoadRequest), which reports the progress of several loads with signals instead of polling.
+
+### load_threaded_request
+`Error` **load_threaded_request**(path: `String`, type_hint: `String` = `""`, use_sub_threads: `bool` = `false`, cache_mode: `CacheMode` = `1`)
+
+Loads the resource using threads. If `use_sub_threads` is `true`, multiple threads will be used to load the resource, which makes loading faster, but may affect the main thread (and thus cause game slowdowns).
+
+The `cache_mode` parameter defines whether and how the cache should be used or updated when loading the resource.
+
+**Note:** See also [`LoadRequest.add_resource()`](Class-LoadRequest#add_resource), which loads a resource with its dependencies and emits a signal each time a file or a load step completes.
 
 ### load_threaded_request_manifest
 
@@ -539,11 +554,6 @@ ResourceLoader::get_singleton()->load_threaded_request_manifest(manifest);
 ```
 
 **Note:** In builds without threads (the default Web export), the worker thread pool runs each request on the calling thread, so this method blocks until all resources are loaded, like `load_manifest()`.
-
-### load_threaded_step_manifest
-`LoadProgress` **load_threaded_step_manifest**(manifest: `FilesManifest`)
-
-Advances the load of a manifest and returns the progress. With threads it only asks; without threads (Web) each call loads one requested file. Call it every frame. See [Scene Transitions](Scene-Transitions#load-progress).
 
 ### rebuild_extension_index
 

@@ -4,7 +4,7 @@ Change scenes behind a screen that fades in, loads the next scene in the backgro
 
 To follow along, open the folder `scene-transitions/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/scene-transitions): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order: `resources/loading_screen.tscn` is the loading screen of this page.
 
-Classes: [TransitionScreen](Class-TransitionScreen), [LoadingScreen](Class-LoadingScreen), [SplashScreen](Class-SplashScreen), [LoadProgress](Class-LoadProgress).
+Classes: [TransitionScreen](Class-TransitionScreen), [LoadingScreen](Class-LoadingScreen), [SplashScreen](Class-SplashScreen), [LoadRequest](Class-LoadRequest).
 
 <!-- toc -->
 **Contents**
@@ -23,7 +23,7 @@ Classes: [TransitionScreen](Class-TransitionScreen), [LoadingScreen](Class-Loadi
 10\. [Preloading assets](#preloading-assets)<br>
 11\. [Load progress](#load-progress)<br>
 &emsp;11.1\. ["n / X loaded" for a manifest](#n--x-loaded-for-a-manifest)<br>
-&emsp;11.2\. ["n / X loaded" for preload_from](#n--x-loaded-for-preload_from)<br>
+&emsp;11.2\. ["n / X loaded" for preloads](#n--x-loaded-for-preloads)<br>
 &emsp;11.3\. [In a loading screen](#in-a-loading-screen)<br>
 12\. [Overlay without a scene change](#overlay-without-a-scene-change)<br>
 13\. [Platforms](#platforms)<br>
@@ -489,11 +489,10 @@ get_tree()->get_root()->add_child(screen);
 
 ## Load progress
 
-[LoadProgress](Class-LoadProgress) is a snapshot with `get_loaded_count()`, `get_total_count()`, `get_ratio()` (0 to 1, includes the progress of files that are still loading where the loader reports it) and `is_finished()`.
+[LoadRequest](Class-LoadRequest) reports the progress of loads with signals: `get_completed_count()`, `get_total_count()`, `get_ratio()` (0 to 1, includes the progress of files that are still loading where the loader reports it) and `get_current_status_text()`. It has the signals `started`, `changed`, `finished` and `failed(error)`.
 
-- `ResourceDatabase.preload_from(preloads)`: signal `preload_progress(preloads, progress)` after each file, `get_preload_progress()` for polling. The files of the `Preloads.manifests` count too.
-- A `FilesManifest` loaded directly: `ResourceLoader.load_threaded_get_manifest_status(manifest)` every frame, then `load_threaded_get_manifest(manifest)` for the resources (path to resource).
-- A transition screen: `get_load_progress()` and the signal `progress_changed(progress)` (the ratio). The scene counts as one file next to the files of `preload_assets`.
+- A group of loads: `LoadRequest.new()`, then `add_resource()`, `add_manifest()`, `add_preloads()` (the same as `ResourceDatabase.preload_from()`), `add_custom()` and `add_request()` add steps; `start()` starts them, `cancel()` stops them.
+- A transition screen: `get_load_progress()` returns its `LoadRequest`, and the signal `progress_changed(progress)` gives the ratio. The scene counts as one file next to the files of `preload_assets`.
 
 ### "n / X loaded" for a manifest
 
@@ -502,64 +501,84 @@ get_tree()->get_root()->add_child(screen);
 var manifest := FilesManifest.new()
 manifest.folder_paths = PackedStringArray(["res://levels/"])
 manifest.extensions = PackedStringArray([".tscn"])
+var request := LoadRequest.new()
 
 func _ready():
-    ResourceLoader.load_threaded_request_manifest(manifest)
+    request.add_manifest(manifest, &"levels")
+    request.changed.connect(_on_changed)
+    request.finished.connect(_on_finished)
+    request.start()
 
-func _process(_delta):
-    var progress := ResourceLoader.load_threaded_step_manifest(manifest)
-    $Label.text = "%d / %d loaded" % [progress.get_loaded_count(), progress.get_total_count()]
-    $ProgressBar.ratio = progress.get_ratio()
-    if progress.is_finished():
-        var resources := ResourceLoader.load_threaded_get_manifest(manifest)
-        set_process(false)
+func _on_changed():
+    $Label.text = "%d / %d loaded" % [request.get_completed_count(), request.get_total_count()]
+    $ProgressBar.ratio = request.get_ratio()
+
+func _on_finished():
+    var levels := request.get_resources()
 ```
 
 **C#**
 ```csharp
-public override void _Process(double delta)
+private LoadRequest _request = new LoadRequest();
+
+public override void _Ready()
 {
-    LoadProgress progress = ResourceLoader.LoadThreadedStepManifest(_manifest);
-    GetNode<Label>("Label").Text = $"{progress.GetLoadedCount()} / {progress.GetTotalCount()} loaded";
-    GetNode<ProgressBar>("ProgressBar").Ratio = progress.GetRatio();
-    if (progress.IsFinished())
-    {
-        Godot.Collections.Dictionary resources = ResourceLoader.LoadThreadedGetManifest(_manifest);
-        SetProcess(false);
-    }
+    _request.AddManifest(_manifest, "levels");
+    _request.Changed += OnChanged;
+    _request.Finished += OnFinished;
+    _request.Start();
+}
+
+private void OnChanged()
+{
+    GetNode<Label>("Label").Text = $"{_request.GetCompletedCount()} / {_request.GetTotalCount()} loaded";
+    GetNode<ProgressBar>("ProgressBar").Ratio = _request.GetRatio();
+}
+
+private void OnFinished()
+{
+    var levels = _request.GetResources();
 }
 ```
 
 **C++ (GDExtension)**
 ```cpp
-Ref<LoadProgress> progress = ResourceLoader::get_singleton()->load_threaded_step_manifest(manifest);
-label->set_text(vformat("%d / %d loaded", progress->get_loaded_count(), progress->get_total_count()));
-if (progress->is_finished()) {
-	Dictionary resources = ResourceLoader::get_singleton()->load_threaded_get_manifest(manifest);
-}
+Ref<LoadRequest> request;
+request.instantiate();
+request->add_manifest(manifest, "levels");
+request->connect("changed", callable_mp(this, &MyNode::_on_changed));
+request->start();
 ```
 
-`load_threaded_get_manifest_status()` only asks, on every platform. Start the load with `load_threaded_request_manifest()` and call `load_threaded_step_manifest()` every frame: it returns the same progress and, without threads (Web), loads one more file per call. After `load_threaded_get_manifest()` took the resources, the status reports no loaded files and starts nothing.
+The signals come on the main thread, at most once per message queue flush, so no polling is needed. Without thread support (default Web export) the files load on the main thread, one file per frame.
 
-### "n / X loaded" for preload_from
+### "n / X loaded" for preloads
 
 **GDScript**
 ```gdscript
-ResourceDatabase.preload_progress.connect(func(preloads, progress):
-    $Label.text = "%d / %d loaded" % [progress.get_loaded_count(), progress.get_total_count()])
-ResourceDatabase.preload_from(preloads)
+var request := LoadRequest.new()
+request.add_preloads(preloads)
+request.changed.connect(func():
+    $Label.text = "%d / %d loaded" % [request.get_completed_count(), request.get_total_count()])
+request.start()
 ```
 
 **C#**
 ```csharp
-ResourceDatabase.Singleton.PreloadProgress += (preloads, progress) =>
-    GetNode<Label>("Label").Text = $"{progress.GetLoadedCount()} / {progress.GetTotalCount()} loaded";
-ResourceDatabase.PreloadFrom(preloads);
+var request = new LoadRequest();
+request.AddPreloads(preloads);
+request.Changed += () =>
+    GetNode<Label>("Label").Text = $"{request.GetCompletedCount()} / {request.GetTotalCount()} loaded";
+request.Start();
 ```
 
 **C++ (GDExtension)**
 ```cpp
-ResourceDatabase::get_singleton()->connect("preload_progress", callable_mp(this, &MyNode::_on_preload_progress));
+Ref<LoadRequest> request;
+request.instantiate();
+request->add_preloads(preloads);
+request->connect("changed", callable_mp(this, &MyNode::_on_changed));
+request->start();
 ```
 
 ### In a loading screen
@@ -607,7 +626,7 @@ With an empty `next_scene`, a `TransitionScreen` or `LoadingScreen` only fades i
 | Windows, Linux, macOS | Full: background loading with progress. |
 | Android, iOS | Full. The native launch screen comes before the engine image splash, then the scene splash. |
 | Web (threaded build) | Full. |
-| Web (default, no threads), preload assets | The screen loads its `preload_assets` one file per frame while it is drawn, so each frame blocks for one file only: keep single files small. `load_threaded_request_manifest()` loads nothing there, `load_threaded_step_manifest()` loads one more file per call, and `ResourceDatabase.preload_from()` called directly stays synchronous (progress signals follow at once on the next frame). |
+| Web (default, no threads), preload assets | The screen loads its `preload_assets` one file per frame while it is drawn, so each frame blocks for one file only: keep single files small. `ResourceDatabase.preload_from()` called directly stays synchronous (progress signals follow at once on the next frame); a `LoadRequest` loads one file per frame. |
 | Web (default, no threads) | Works, with one blocking load. `load_threaded_request()` loads on the main thread there, so the screen starts loading only on the frame after it became fully visible: the opaque screen is drawn first, then the game shows that frame (animations, tips and the progress bar stop) until the scene is loaded. Progress jumps from `0.0` to `1.0`. A boot splash is drawn first, then the main scene loads, then `min_duration` runs. |
 
 The screen runs while the tree is paused (`process_mode` is `PROCESS_MODE_ALWAYS`). In the editor it is shown fully visible and does nothing, so it can be designed like any scene; F6 runs it with its real flow. Main thread only.
@@ -621,7 +640,7 @@ The screen runs while the tree is paused (`process_mode` is `PROCESS_MODE_ALWAYS
 
 ## Further
 
-- Classes: [TransitionScreen](Class-TransitionScreen), [LoadingScreen](Class-LoadingScreen), [SplashScreen](Class-SplashScreen), [LoadProgress](Class-LoadProgress), [Preloads](Class-Preloads), [ResourceDatabase](Class-ResourceDatabase), [ResourceLoader](Class-ResourceLoader)
+- Classes: [TransitionScreen](Class-TransitionScreen), [LoadingScreen](Class-LoadingScreen), [SplashScreen](Class-SplashScreen), [LoadRequest](Class-LoadRequest), [Preloads](Class-Preloads), [ResourceDatabase](Class-ResourceDatabase), [ResourceLoader](Class-ResourceLoader)
 
 Issues: #399, #440, #441, #442
 

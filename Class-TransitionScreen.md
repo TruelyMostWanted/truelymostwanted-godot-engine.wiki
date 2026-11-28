@@ -30,8 +30,8 @@ Root of a scene that covers the screen while the next scene loads, then changes 
 &emsp;6.7\. [layer](#layer)<br>
 &emsp;6.8\. [min_duration](#min_duration)<br>
 &emsp;6.9\. [next_scene](#next_scene)<br>
-&emsp;6.10\. [preload_assets](#preload_assets)<br>
-&emsp;6.11\. [outro_animation](#outro_animation)<br>
+&emsp;6.10\. [outro_animation](#outro_animation)<br>
+&emsp;6.11\. [preload_assets](#preload_assets)<br>
 &emsp;6.12\. [process_mode](#process_mode)<br>
 &emsp;6.13\. [skippable](#skippable)<br>
 7\. [Method Descriptions](#method-descriptions)<br>
@@ -63,7 +63,7 @@ The easiest way to start a transition is [`SceneTree.change_scene_with_transitio
 
 Only one transition runs at a time: [`SceneTree.change_scene_with_transition()`](Class-SceneTree#change_scene_with_transition) returns `ERR_BUSY` while one runs, and a second screen added to the tree prints an error and frees itself without doing anything. From the start of the fade-in until the scene has changed, the screen marks every input event as handled in [`Node._input()`](Class-Node#_input), so the covered scene (and the screen's own [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)s) receive no input; skip inputs still work.
 
-The fade modulates the whole layer (all children together, their own `CanvasItem.modulate` stays untouched). Override `_update_fade()` for custom intro and outro animations. In the editor the screen is shown fully visible and does nothing. It runs while the tree is paused ([`Node.process_mode`](Class-Node#process_mode) is `Node.PROCESS_MODE_ALWAYS`). Durations are in scaled time: with an [`Engine.time_scale`](Class-Engine#time_scale) of `0.0` the transition does not advance.
+The fade modulates the whole layer (all children together, their own `CanvasItem.modulate` stays untouched). Override `_update_fade()` for code-driven animations, or set `animation_player`, `intro_animation` and `outro_animation` to play an [AnimationPlayer](https://docs.godotengine.org/en/stable/classes/class_animationplayer.html) animation instead of the fade (each of the two phases separately; the built-in fade stays the default). In the editor the screen is shown fully visible and does nothing. It runs while the tree is paused ([`Node.process_mode`](Class-Node#process_mode) is `Node.PROCESS_MODE_ALWAYS`). Durations are in scaled time: with an [`Engine.time_scale`](Class-Engine#time_scale) of `0.0` the transition does not advance.
 
 See [LoadingScreen](Class-LoadingScreen) for a progress bar and tips, and [SplashScreen](Class-SplashScreen) for the boot splash.
 
@@ -84,8 +84,8 @@ See [LoadingScreen](Class-LoadingScreen) for a progress bar and tips, and [Splas
 | `int` | [layer](#layer) | `100` |
 | `float` | [min_duration](#min_duration) | `0.0` |
 | `String` | [next_scene](#next_scene) | `""` |
-| `Preloads` | [preload_assets](#preload_assets) |  |
 | `StringName` | [outro_animation](#outro_animation) | `&""` |
+| `Preloads` | [preload_assets](#preload_assets) |  |
 | `Node.ProcessMode` | [process_mode](#process_mode) | `3` |
 | `bool` | [skippable](#skippable) | `false` |
 
@@ -98,7 +98,7 @@ See [LoadingScreen](Class-LoadingScreen) for a progress bar and tips, and [Splas
 | `void` | [finish](#finish)() |
 | `float` | [get_fade](#get_fade)() const |
 | `Error` | [get_load_error](#get_load_error)() const |
-| `LoadProgress` | [get_load_progress](#get_load_progress)() const |
+| `LoadRequest` | [get_load_progress](#get_load_progress)() const |
 | `float` | [get_progress](#get_progress)() const |
 | `State` | [get_state](#get_state)() const |
 
@@ -145,8 +145,8 @@ Emitted on the first frame of the screen in the tree, when loading starts and th
 
 | Constant | Value | Description |
 |---|---|---|
-| `TEMPLATE_SPLASH` | 0 | A splash screen scene. |
-| `TEMPLATE_LOADING` | 1 | A loading screen scene. |
+| `TEMPLATE_SPLASH` | 0 | A splash screen: [SplashScreen](Class-SplashScreen) root with the project logo. |
+| `TEMPLATE_LOADING` | 1 | A loading screen: [LoadingScreen](Class-LoadingScreen) root with the logo, tips, a progress bar and a count label. |
 | `TEMPLATE_MAX` | 2 | Represents the size of the `Template` enum. |
 
 ## Property Descriptions
@@ -156,7 +156,7 @@ Emitted on the first frame of the screen in the tree, when loading starts and th
 - `void set_animation_player(value: NodePath)`
 - `NodePath get_animation_player()`
 
-The [AnimationPlayer](https://docs.godotengine.org/en/stable/classes/class_animationplayer.html) that plays `intro_animation` and `outro_animation`, relative to the screen.
+Path to the [AnimationPlayer](https://docs.godotengine.org/en/stable/classes/class_animationplayer.html) that plays `intro_animation` and `outro_animation`, relative to the screen (usually a child of it). An animation that cannot report its end runs as the built-in fade instead (a warning is printed): an animation without length, a looping one, a player with speed `0`, a player that does not process (paused or disabled) or one in manual callback mode. A phase ends when the player emits `AnimationMixer.animation_finished`; if that never comes, it ends one second after the animation length.
 
 ### auto_finish
 `bool` **auto_finish** = `true`
@@ -191,7 +191,7 @@ If `true`, the current scene is freed as soon as the screen is fully visible, an
 - `void set_intro_animation(value: StringName)`
 - `StringName get_intro_animation()`
 
-Replaces the built-in fade in. Its length (divided by the speed scale of the player) is the duration, and `fade_in_duration` is ignored. It must cover the screen. Empty names, a missing player or a missing animation run the built-in fade and print a warning.
+Name of the animation of `animation_player` that replaces the built-in fade-in. The fade-in is over when the animation has played (`fade_in_duration` is ignored; the length is divided by the player's `AnimationPlayer.speed_scale`). The animation must cover the screen, because the covered scene changes right after it. While it plays the layer is opaque and `_update_fade()` is not called; `get_fade()` runs from `0.0` to `1.0` with the animation. If empty, or the animation or the player is not found (a warning is printed), the built-in fade runs.
 
 ### layer
 `int` **layer** = `100`
@@ -212,19 +212,19 @@ Minimum seconds the screen stays fully visible before the scene changes, even if
 
 Path or UID of the scene (`.tscn`, `.scn` or `.res`) to change to. If empty, no scene change happens: the screen fades in, waits `min_duration` and fades out. [SplashScreen](Class-SplashScreen) uses `ProjectSettings.application/run/main_scene` instead. A screen never loads its own scene file.
 
-### preload_assets
-`Preloads` **preload_assets**
-- `void set_preload_assets(value: Preloads)`
-- `Preloads get_preload_assets()`
-
-Optional assets that are loaded into the [ResourceDatabase](Class-ResourceDatabase) with [`ResourceDatabase.preload_from()`](Class-ResourceDatabase#preload_from) while the screen loads `next_scene`. The scene changes only after [`ResourceDatabase.preload_finished`](Class-ResourceDatabase#preload_finished) for these [Preloads](https://docs.godotengine.org/en/stable/classes/class_preloads.html).
-
 ### outro_animation
 `StringName` **outro_animation** = `&""`
 - `void set_outro_animation(value: StringName)`
 - `StringName get_outro_animation()`
 
-Replaces the built-in fade out, played after the scene change. It must uncover the new scene, and `fade_out_duration` is ignored. Empty names, a missing player or a missing animation run the built-in fade and print a warning.
+Name of the animation of `animation_player` that replaces the built-in fade-out, played after the scene has changed. It must uncover the new scene (slide away, dissolve). The screen is freed when the animation has played (`fade_out_duration` is ignored); `get_fade()` runs from `1.0` to `0.0` with it. If empty, or not found, the built-in fade runs (starting opaque, also after an animated intro).
+
+### preload_assets
+`Preloads` **preload_assets**
+- `void set_preload_assets(value: Preloads)`
+- `Preloads get_preload_assets()`
+
+Optional assets that are loaded into the [ResourceDatabase](Class-ResourceDatabase) with [`ResourceDatabase.preload_from()`](Class-ResourceDatabase#preload_from) while the screen loads `next_scene`. The scene changes only after [`ResourceDatabase.preload_finished`](Class-ResourceDatabase#preload_finished) for these [Preloads](Class-Preloads). Their files count into `get_progress()` with the same weight as the scene. Without thread support the files load one per frame while the screen is drawn.
 
 ### process_mode
 `Node.ProcessMode` **process_mode** = `3`
@@ -263,17 +263,21 @@ public override void _UpdateFade(float fade)
 ### create_template
 `PackedScene` **create_template**(template: `Template`) static
 
-Returns a ready-made splash or loading screen scene as a `PackedScene`. See [Scene Transitions](Scene-Transitions#templates).
+Returns a ready-made screen scene to start from, or `null` if it cannot be built. All nodes are owned by the root, so it saves as a normal scene. It reads the project settings `application/boot_splash/bg_color`, `application/boot_splash/image`, `application/config/icon` and `application/config/name`; the text color follows the brightness of the background. The scene has a [ColorRect](https://docs.godotengine.org/en/stable/classes/class_colorrect.html) `Background` in the color of `application/boot_splash/bg_color`, the project logo (`application/boot_splash/image`, else `application/config/icon`, else the project name as a [Label](https://docs.godotengine.org/en/stable/classes/class_label.html)), and an [AnimationPlayer](https://docs.godotengine.org/en/stable/classes/class_animationplayer.html) with the animations `intro` and `outro` set as `intro_animation` and `outro_animation` (the background and the content fade).
+
+`TEMPLATE_SPLASH` has a [SplashScreen](Class-SplashScreen) root. `TEMPLATE_LOADING` has a [LoadingScreen](Class-LoadingScreen) root with a tip label, a [ProgressBar](https://docs.godotengine.org/en/stable/classes/class_progressbar.html) and a count label, all set up.
+
+In the editor, **Project > Tools > Create Splash Screen Scene...** and **Create Loading Screen Scene...** save these scenes to a file you choose and open them; a splash scene can be set as `ProjectSettings.application/boot_splash/scene` right away.
 
 **GDScript**
 ```gdscript
-var scene := TransitionScreen.create_template(TransitionScreen.TEMPLATE_LOADING)
+var scene = TransitionScreen.create_template(TransitionScreen.TEMPLATE_LOADING)
 ResourceSaver.save(scene, "res://loading_screen.tscn")
 ```
 
 **C#**
 ```csharp
-PackedScene scene = TransitionScreen.CreateTemplate(TransitionScreen.Template.Loading);
+var scene = TransitionScreen.CreateTemplate(TransitionScreen.Template.Loading);
 ResourceSaver.Save(scene, "res://loading_screen.tscn");
 ```
 
@@ -293,14 +297,14 @@ Returns the current visibility of the screen, from `0.0` (transparent) to `1.0` 
 Returns `OK`, or the error of the last failed load or scene change (see `load_failed`).
 
 ### get_load_progress
-`LoadProgress` **get_load_progress**() const
+`LoadRequest` **get_load_progress**() const
 
-Returns the files loaded and the total, as a [LoadProgress](Class-LoadProgress). The scene counts as one file next to the files of `preload_assets` (its paths and manifests). Without threads the assets load one file per frame.
+Returns the files loaded and the total as a [LoadRequest](Class-LoadRequest) with these counts ([`LoadRequest.get_completed_count()`](Class-LoadRequest#get_completed_count) and [`LoadRequest.get_total_count()`](Class-LoadRequest#get_total_count)): `next_scene` counts as one file next to the files of `preload_assets` (its [`Preloads.paths`](Class-Preloads#paths) and the files of its [`Preloads.manifests`](Class-Preloads#manifests)). A new snapshot on every call; the bar of the screen follows `get_progress()`.
 
 ### get_progress
 `float` **get_progress**() const
 
-Returns the load progress from `0.0` to `1.0`: the average of the scene and the assets. It is `1.0` only when the scene and `preload_assets` are loaded.
+Returns the load progress from `0.0` to `1.0`: the progress of all files together, each file weighing the same (`next_scene` is one file next to the files of `preload_assets`), so it agrees with the counts of `get_load_progress()`. It is `1.0` only when everything is loaded.
 
 ### get_state
 `State` **get_state**() const
