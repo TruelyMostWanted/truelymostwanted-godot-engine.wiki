@@ -28,11 +28,9 @@ The Inspector of a `Subtitle` keeps its small table as the quick path; the dock 
 ## Opening the dock
 
 - **A subtitle:** the dock opens by itself when you open a subtitle file (`.srt`, `.vtt`, `.ttml`, `.ass`, `.sbv`) or a `Subtitle` resource (`.tres`) in the FileSystem dock.
-- **An audio or video stream with a subtitle** (its `subtitle_path`, or a sidecar `.srt`/`.vtt` with the same name next to it, such as `voice/intro.wav` and `voice/intro.srt`, see [Subtitle Player](Subtitle-Player)): press **Open in Subtitles Dock** in its Inspector. The dock does not open by itself for audio files, so listening to voice lines does not take over the bottom panel.
+- **An audio or video stream with a subtitle** (its `subtitle_path`, or a sidecar `.srt`/`.vtt` with the same name next to it, such as `voice/intro.wav` and `voice/intro.srt`, see [Subtitle Player](Subtitle-Player)): the dock opens by itself with the stream and its subtitle.
 
-The Inspector of a `Subtitle` has the same button, also for a subtitle that is built into a scene or another resource. The dock stays open while you inspect other things (for example a segment you double-clicked), and opening the same subtitle again keeps your selection, zoom and playhead. It closes with its close button, or when its file is deleted. **Editor > Editor Settings > Shortcuts > Bottom Panels > Toggle Subtitles Dock** toggles it.
-
-![The button in the Inspector of a Subtitle](images/Subtitles-Dock/subtitles-inspector-button.png)
+The dock also opens for a subtitle that is built into a scene or another resource. It stays open while you inspect other things (for example a segment you double-clicked), and opening the same subtitle again keeps your selection, zoom and playhead. It closes with its close button, or when its file is deleted. **Editor > Editor Settings > Shortcuts > Bottom Panels > Toggle Subtitles Dock** toggles it.
 
 ## The audio
 
