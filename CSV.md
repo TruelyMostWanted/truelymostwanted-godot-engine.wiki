@@ -127,13 +127,13 @@ A new, empty `CSV` gets its header from the names, so a table can be built in co
 
 **GDScript**
 ```gdscript
-var units := CSV.new()
-units.parse("name,hp\narcher,60\nknight,120\n")
-units.insert_column(1, "class", "melee")
-units.set_cell(0, 1, "ranger")
-print(units.encode_to_text()) # Prints "name,class,hp\narcher,ranger,60\nknight,melee,120\n"
-units.remove_column(units.find_column("hp"))
-print(units.header) # Prints ["name", "class"]
+var roster := CSV.new()
+roster.parse("name,hp\narcher,60\nknight,120\n")
+roster.insert_column(1, "class", "melee")
+roster.set_cell(0, 1, "ranger")
+print(roster.encode_to_text()) # Prints "name,class,hp\narcher,ranger,60\nknight,melee,120\n"
+roster.remove_column(roster.find_column("hp"))
+print(roster.header) # Prints ["name", "class"]
 
 var table := CSV.new()
 table.insert_column(0, "id")
@@ -144,13 +144,13 @@ table.save("user://players.csv")
 
 **C#**
 ```csharp
-var units = new Csv();
-units.Parse("name,hp\narcher,60\nknight,120\n");
-units.InsertColumn(1, "class", "melee");
-units.SetCell(0, 1, "ranger");
-GD.Print(units.EncodeToText()); // Prints "name,class,hp\narcher,ranger,60\nknight,melee,120\n"
-units.RemoveColumn(units.FindColumn("hp"));
-GD.Print(string.Join(", ", units.Header)); // Prints "name, class"
+var roster = new Csv();
+roster.Parse("name,hp\narcher,60\nknight,120\n");
+roster.InsertColumn(1, "class", "melee");
+roster.SetCell(0, 1, "ranger");
+GD.Print(roster.EncodeToText()); // Prints "name,class,hp\narcher,ranger,60\nknight,melee,120\n"
+roster.RemoveColumn(roster.FindColumn("hp"));
+GD.Print(string.Join(", ", roster.Header)); // Prints "name, class"
 
 var table = new Csv();
 table.InsertColumn(0, "id");
@@ -163,14 +163,14 @@ table.Save("user://players.csv");
 ```cpp
 #include <godot_cpp/classes/csv.hpp>
 
-Ref<CSV> units;
-units.instantiate();
-units->parse("name,hp\narcher,60\nknight,120\n");
-units->insert_column(1, "class", "melee");
-units->set_cell(0, 1, "ranger");
-UtilityFunctions::print(units->encode_to_text()); // Prints "name,class,hp\narcher,ranger,60\nknight,melee,120\n"
-units->remove_column(units->find_column("hp"));
-UtilityFunctions::print(units->get_header()); // Prints ["name", "class"]
+Ref<CSV> roster;
+roster.instantiate();
+roster->parse("name,hp\narcher,60\nknight,120\n");
+roster->insert_column(1, "class", "melee");
+roster->set_cell(0, 1, "ranger");
+UtilityFunctions::print(roster->encode_to_text()); // Prints "name,class,hp\narcher,ranger,60\nknight,melee,120\n"
+roster->remove_column(roster->find_column("hp"));
+UtilityFunctions::print(roster->get_header()); // Prints ["name", "class"]
 ```
 
 An index out of range prints an error and changes nothing. Without a header (`SerializerOptions.csv_headers = false`) and without a name, only the rows change. A row shorter than the new column's index gets the value only if it is not empty; missing cells read as empty anyway.
