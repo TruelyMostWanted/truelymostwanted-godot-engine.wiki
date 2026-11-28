@@ -18,7 +18,8 @@ The snippets below are in the test-project folder [`data-tables`](https://github
 7\. [Share columns with a schema](#share-columns-with-a-schema)<br>
 8\. [Your own storage](#your-own-storage)<br>
 9\. [Platforms](#platforms)<br>
-10\. [Further](#further)
+10\. [Further](#further)<br>
+11\. [Measurements](#measurements)
 <!-- /toc -->
 
 ## Create a table
@@ -202,7 +203,7 @@ DataTable fromCsv = DataTable.CreateFromCsv(csv, units.Schema);
 
 ## Share columns with a schema
 
-A table creates its own `schema`. Assign a saved `DataSchema` (`.tres`) to give several tables the same columns: a column added to one table appears in all of them, and a field you add or remove in the schema adds or removes the column. Cells follow their field, or a field of the same name when you assign another schema.
+A new table has no `schema` (`null`); the first `add_column()` creates the table's own one, which `duplicate()` copies with the table. Assign a saved `DataSchema` (`.tres`) to give several tables the same columns: a column added to one table appears in all of them, and a field you add or remove in the schema adds or removes the column. Cells follow their field, or a field of the same name when you assign another schema.
 
 **GDScript**
 ```gdscript
@@ -312,3 +313,17 @@ public:
 - [DataTable](Class-DataTable) class reference
 - [Data schemas](Data-Schemas): the rules of the columns
 - [CSV](CSV): the CSV resource
+
+## Measurements
+
+Windows, release editor build with tests, one run.
+
+| Operation | Data | Time |
+|---|---|---|
+| Append rows (`add_row()`, 3 cells set per row) | 100k rows × 10 columns | 118.6 ms |
+| `create_from_records()` | 100k × 3 | 109.3 ms |
+| `create_from_csv()` | 100k × 3 | 48.1 ms |
+| `sort_rows()` by an `int` column | 100k rows | 58.5 ms |
+| `get_column()` | 100k rows | < 0.1 ms |
+| Save `.tres` | 100k × 3 | 112.2 ms |
+| Load `.tres` | 100k × 3 | 122.7 ms |
