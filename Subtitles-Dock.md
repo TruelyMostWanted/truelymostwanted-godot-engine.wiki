@@ -1,6 +1,6 @@
 # Subtitles dock
 
-Edit subtitles where you can see and hear them. The **Subtitles** dock at the bottom of the editor shows the segments of a subtitle file as a table and on a timeline with the waveform of the voice line. Move and trim segments with the mouse, or play the audio and set the segment times with the keyboard while it plays ("spotting"). Edges snap to where speech starts and stops. Timing tools shift and sync all segments, split and merge them, a list beside them shows every problem, and a video stream plays right in the dock.
+Edit subtitles where you can see and hear them. The **Subtitles** dock at the bottom of the editor shows the segments of a subtitle file as a table and on a timeline with the waveform of the voice line. Move and trim segments with the mouse, or play the audio and set the segment times with the keyboard while it plays ("spotting"). Edges snap to where speech starts and stops. Timing tools shift and sync all segments, split and merge them, a side panel shows the selected segment with all its fields and every problem, and a video stream plays right in the dock.
 
 The Inspector of a `Subtitle` is a read-only preview (summary, problems, the segment table); the dock is where you edit.
 
@@ -13,16 +13,17 @@ The Inspector of a `Subtitle` is a read-only preview (summary, problems, the seg
 2\. [The audio](#the-audio)<br>
 3\. [The timeline](#the-timeline)<br>
 4\. [The table](#the-table)<br>
-5\. [Spotting with the keyboard](#spotting-with-the-keyboard)<br>
-6\. [Snapping to silence](#snapping-to-silence)<br>
-7\. [Timing tools](#timing-tools)<br>
-8\. [Problems](#problems)<br>
-9\. [Video](#video)<br>
-10\. [Saving, undo and changes on disk](#saving-undo-and-changes-on-disk)<br>
-11\. [From scripts](#from-scripts)<br>
-12\. [Platforms](#platforms)<br>
-13\. [Further](#further)<br>
-14\. [Measurements](#measurements)
+5\. [The segment panel](#the-segment-panel)<br>
+6\. [Spotting with the keyboard](#spotting-with-the-keyboard)<br>
+7\. [Snapping to silence](#snapping-to-silence)<br>
+8\. [Timing tools](#timing-tools)<br>
+9\. [Problems](#problems)<br>
+10\. [Video](#video)<br>
+11\. [Saving, undo and changes on disk](#saving-undo-and-changes-on-disk)<br>
+12\. [From scripts](#from-scripts)<br>
+13\. [Platforms](#platforms)<br>
+14\. [Further](#further)<br>
+15\. [Measurements](#measurements)
 <!-- /toc -->
 
 ## Opening the dock
@@ -49,14 +50,16 @@ From top to bottom: the time ruler, the waveform, and the segment lane.
 | Action | Mouse |
 |---|---|
 | Move the playhead | Click or drag on the ruler or the waveform |
-| Select a segment | Click it (the table selects its row) |
+| Select a segment | Click it (the table selects its row, the segment panel shows it) |
 | Move a segment | Drag it (edges snap, see [Snapping to silence](#snapping-to-silence)) |
 | Trim a segment | Drag its left or right edge |
 | Place an edge freely | Hold Shift while dragging |
 | Cancel a drag | Escape |
 | Inspect all properties of a segment | Double-click it |
-| Scroll | Mouse wheel, or the scrollbar |
-| Zoom | Ctrl + mouse wheel (around the mouse) |
+| Scroll | Mouse wheel (also with Shift), horizontal wheel, two-finger pan on a touchpad, or the scrollbar |
+| Zoom | Ctrl + mouse wheel or pinch (around the mouse), or the zoom buttons in the toolbar (`-`, the percentage resets to 100 %, `+`) |
+
+**Length.** The field after the time in the toolbar is the length of the timeline in seconds. With an audio or video stream it shows the stream's length and cannot be changed. Without a stream, set any length, for example 120 s to spot a two-minute scene against a video that plays elsewhere; the dock remembers it per file in the project's editor metadata (it is not saved in the subtitle). By default the timeline is as long as the segments plus five seconds, at least 30 seconds; enter that value again to go back to it. Zoomed out fully, a whole day fits on the screen; the ruler then steps by hours.
 
 Times move in milliseconds, the steps that subtitle files store; a segment stays at least 0.1 seconds long and within the audio. Segments with problems (overlap, empty text, end before start, more than 20 characters per second) are drawn in the warning color; the table row tells why in its tooltip. The timeline shows the times as heard, that is the segment times plus the subtitle's `time_offset`. With the keyboard, select segments in the table.
 
@@ -71,6 +74,19 @@ One row per segment: **#**, **Start**, **End**, **Speaker**, **Kind**, **Text**.
 - Selecting a row scrolls the timeline to the segment and moves the playhead to its start, ready to play from there (not while playing, so you can edit a cell without losing your place).
 - Right-click a row for the segment menu.
 - Double-click **#** to inspect all properties of the segment (placement, off-screen, translation context).
+
+## The segment panel
+
+Right of the timeline and the table is the side panel with two tabs, **Segment** and **Problems**. **Segment** shows the selected segment in full; selecting a block on the timeline, a row in the table or a problem shows it here, and every edit in one place shows in the others at once.
+
+![The segment panel beside the timeline](images/Subtitles-Dock/segment-panel.png)
+
+- **Speaker:** a known speaker shows its portrait, its name in the editor's font color with a swatch of its color, its id and TTS persona (the same preview as in the Inspector of a `DialogueSpeaker`). An id that is not one of the project's speakers shows a warning. The field takes any id typed by hand; the search button next to it opens the speaker picker ("Pick a speaker").
+- **Kind**, **Time** (start and end, as heard, that is with the `time_offset`; the same formats as the table) and **Placement** with **Off-Screen**.
+- **Text** with several lines and wrapping; it is applied when the field loses focus (click elsewhere, or select another segment).
+- Below, the problems of this segment in the warning color.
+
+Every change is one step in Undo/Redo, and the file is marked as changed. The panel is a reusable editor control (`SubtitleSegmentPanel`). Drag the split to make the panel wider or narrower; the dock remembers the width per project. The **Side Panel** button in the toolbar hides and shows the panel to give the timeline and the table more room.
 
 ## Spotting with the keyboard
 
@@ -120,7 +136,9 @@ Each tool is one undo step. Below, a shift moved a segment before 0:00: the dock
 
 ## Problems
 
-Right of the timeline and the table, the problem list shows every problem that `Subtitle.validate()` finds, one line per problem with the segment number: overlaps, empty texts, an end before the start, more than 20 characters per second, and a speaker that is not in the project's speakers ([Dialogue Speakers](Dialogue-Speakers)). Click a problem to select its segment, scroll the timeline to it and move the playhead to its start (clicking it again jumps again). The header counts the segments with problems; the list updates with every change, so a fixed problem disappears at once. The **Problems (N)** button of the toolbar hides and shows the pane, to give the table more room; the choice is remembered per project.
+The **Problems** tab of the side panel shows every problem that `Subtitle.validate()` finds, one line per problem with the segment number: overlaps, empty texts, an end before the start, more than 20 characters per second, and a speaker that is not in the project's speakers ([Dialogue Speakers](Dialogue-Speakers)). Click a problem to select its segment, scroll the timeline to it and move the playhead to its start (clicking it again jumps again). The tab title counts the segments with problems (**Problems (N)**), and a warning icon on the tab tells that the selected segment has problems, also while the **Segment** tab is open. The list updates with every change, so a fixed problem disappears at once.
+
+![The Problems tab](images/Subtitles-Dock/problems.png)
 
 ## Video
 
