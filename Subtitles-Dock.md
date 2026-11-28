@@ -57,9 +57,9 @@ From top to bottom: the time ruler, the waveform, and the segment lane.
 | Cancel a drag | Escape |
 | Inspect all properties of a segment | Double-click it |
 | Scroll | Mouse wheel (also with Shift), horizontal wheel, two-finger pan on a touchpad, or the scrollbar |
-| Zoom | Ctrl + mouse wheel or pinch (around the mouse), or the zoom buttons in the toolbar (`-`, the percentage resets to 100 %, `+`) |
+| Zoom | Ctrl + mouse wheel or pinch (around the mouse), or the zoom buttons in the top-left corner of the timeline (`-`, the percentage resets to 100 %, `+`) |
 
-**Length.** The field after the time in the toolbar is the length of the timeline in seconds. With an audio or video stream it shows the stream's length and cannot be changed. Without a stream, set any length, for example 120 s to spot a two-minute scene against a video that plays elsewhere; the dock remembers it per file in the project's editor metadata (it is not saved in the subtitle). By default the timeline is as long as the segments plus five seconds, at least 30 seconds; enter that value again to go back to it. Zoomed out fully, a whole day fits on the screen; the ruler then steps by hours.
+**Length.** The field after the time in the toolbar is the length of the timeline in seconds. With an audio or video stream it shows the stream's length and cannot be changed. Without a stream, set any length, for example 120 s to spot a two-minute scene against a video that plays elsewhere; the dock remembers it per file in the project's editor metadata (it is not saved in the subtitle, and it stays when the file is moved). Changing it can be undone. By default the timeline is as long as the segments plus five seconds, at least 30 seconds; enter that value again to go back to it. Zoomed out fully, a whole day fits on the screen; the ruler then steps by hours.
 
 Times move in milliseconds, the steps that subtitle files store; a segment stays at least 0.1 seconds long and within the audio. Segments with problems (overlap, empty text, end before start, more than 20 characters per second) are drawn in the warning color; the table row tells why in its tooltip. The timeline shows the times as heard, that is the segment times plus the subtitle's `time_offset`. With the keyboard, select segments in the table.
 
@@ -83,7 +83,8 @@ Right of the timeline and the table is the side panel with two tabs, **Segment**
 
 - **Speaker:** a known speaker shows its portrait, its name in the editor's font color with a swatch of its color, its id and TTS persona (the same preview as in the Inspector of a `DialogueSpeaker`). An id that is not one of the project's speakers shows a warning. The field takes any id typed by hand; the search button next to it opens the speaker picker ("Pick a speaker").
 - **Kind**, **Time** (start and end, as heard, that is with the `time_offset`; the same formats as the table) and **Placement** with **Off-Screen**.
-- **Text** with several lines and wrapping; it is applied when the field loses focus (click elsewhere, or select another segment).
+- **Text** with several lines and wrapping; it is applied while you type (one undo step per typing run).
+- Speaker and times are applied with Enter, when the field loses focus, and before another segment is shown or the file is saved. An end that is not after the start is not applied, as on the timeline.
 - Below, the problems of this segment in the warning color.
 
 Every change is one step in Undo/Redo, and the file is marked as changed. The panel is a reusable editor control (`SubtitleSegmentPanel`). Drag the split to make the panel wider or narrower; the dock remembers the width per project. The **Side Panel** button in the toolbar hides and shows the panel to give the timeline and the table more room.
