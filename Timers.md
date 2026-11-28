@@ -444,4 +444,38 @@ A script that extends `Timer` and defines a member named `pause`, `resume`, `res
 
 Class reference: [TimerServer](Class-TimerServer), [TimerInfo](Class-TimerInfo), [TimerInstance](Class-TimerInstance), [Timer](Class-Timer).
 
+
+## Measurements
+
+AMD Ryzen 9 9900X, Windows 11, editor build, `godot --headless --fixed-fps 60`, test project `timers/bench/bench_timers.tscn`, wall time per frame (µs) minus a baseline. *Setting off*: `Timer` nodes on Godot's own code path; *on*: `application/run/timer_nodes_use_timer_server`.
+
+| variant | N | setting off | setting on |
+|---|---|---|---|
+| Timer nodes, idle | 1000 | 10.9 | 0.0 |
+| Timer nodes, firing | 1000 | 11.6 | 7.9 |
+| TimerInstance, idle | 1000 | -0.3 | 0.1 |
+| TimerInstance, firing | 1000 | 4.6 | 9.4 |
+| Timer nodes, idle | 10000 | 120.2 | 0.1 |
+| Timer nodes, firing | 10000 | 126.9 | 57.1 |
+| TimerInstance, idle | 10000 | -0.3 | 0.4 |
+| TimerInstance, firing | 10000 | 61.7 | 61.7 |
+| Timer nodes, idle | 100000 | 6156.2 | 0.3 |
+| Timer nodes, firing | 100000 | 6259.6 | 1733.6 |
+| TimerInstance, idle | 100000 | -0.3 | 3.1 |
+| TimerInstance, firing | 100000 | 2139.8 | 2119.0 |
+
+Second run (setting off) within ±5 %. Firing 100k ≈ 4300 events/frame → ~0.5 µs per event incl. signal emission.
+
+Memory per timer:
+
+| object | bytes |
+|---|---|
+| RefCounted (reference) | 465 |
+| TimerInfo | 661 |
+| TimerInstance, shared TimerInfo | 951 |
+| TimerInstance, own TimerInfo (bench) | 2167 |
+| Timer node in tree | 1087 |
+
+The bench gives every TimerInstance its own TimerInfo (Resource, 661 B) plus its `changed` connection (~550 B); the TimerInstance itself is a RefCounted (465 B) plus ~490 B server data and callables. Sharing one TimerInfo for timers with the same settings halves the memory. Not reduced further: the cost is Object/Resource/signal overhead of the API, not the server.
+
 Issue: #379
