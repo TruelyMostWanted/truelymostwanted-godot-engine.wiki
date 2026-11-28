@@ -105,6 +105,8 @@ double passed = clock->get_current_time();
 
 ## Describe a timer with TimerInfo
 
+![A TimerInfo in the Inspector: name, countdown of 90 s, tick interval, alerts; the Clock group holds time scale and process mode](images/Timers/timer-info-inspector.png)
+
 A `TimerInfo` holds everything that describes a timer: **Timer Name**, **Description**, **Tick Mode**, **Total Time**, **Loop**, **Tick Interval**, **Alerts** and, under **Clock**, **Time Scale**, **Ignore Time Scale**, **Process Mode** and **Process Callback**.
 
 1. Select a `Timer` node and open **Timer Info** in the Inspector. Choose **New TimerInfo**, or load a saved `.tres`.

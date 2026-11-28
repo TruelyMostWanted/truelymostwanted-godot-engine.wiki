@@ -65,6 +65,8 @@ The method returns `OK`, `ERR_CANT_OPEN` (nothing exists at the path, like `chan
 
 Only one transition runs at a time: a second call returns `ERR_BUSY`, and a second screen added by hand prints an error and frees itself. While the screen covers the old scene (fade-in until the scene change), it marks every input event as handled in `_input()`, so the covered scene (and the screen's own controls) get no input; skip inputs still work. A screen added inside the current scene (for example instanced in a level) moves itself to the tree root first, so it is not removed with the old scene.
 
+![A LoadingScreen in the Inspector: the Loading group (next scene, bar, tips) and the Transition group of its TransitionScreen base](images/Scene-Transitions/loading-screen-inspector.png)
+
 ## Flow and states
 
 | State | Meaning |
