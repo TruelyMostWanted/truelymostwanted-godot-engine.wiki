@@ -4,6 +4,22 @@ Every data format of the engine (JSON, YAML, TOML, INI, XML and CSV in path form
 
 Issues: #476 (this feature), concept #463.
 
+<!-- toc -->
+**Contents**
+
+1\. [Node kinds](#node-kinds)<br>
+2\. [Paths](#paths)<br>
+3\. [Mapping per format](#mapping-per-format)<br>
+&emsp;3.1\. [JSON](#json)<br>
+&emsp;3.2\. [YAML](#yaml)<br>
+&emsp;3.3\. [TOML](#toml)<br>
+&emsp;3.4\. [INI](#ini)<br>
+&emsp;3.5\. [XML](#xml)<br>
+&emsp;3.6\. [CSV (path form)](#csv-path-form)<br>
+4\. [Edits](#edits)<br>
+5\. [Measurements](#measurements)
+<!-- /toc -->
+
 ## Node kinds
 
 | Kind | Meaning | Examples |
