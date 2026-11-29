@@ -8,19 +8,20 @@ To follow along, open the folder `audio-track-information/` of the [test project
 **Contents**
 
 1\. [See the tags of a file](#see-the-tags-of-a-file)<br>
-2\. [Override a tag in the Import dock](#override-a-tag-in-the-import-dock)<br>
-3\. [Read the tags from code](#read-the-tags-from-code)<br>
-4\. [Music library list](#music-library-list)<br>
-5\. [Now playing with cover](#now-playing-with-cover)<br>
-6\. [Fields and groups](#fields-and-groups)<br>
-7\. [Format getters](#format-getters)<br>
-8\. [Where the tags come from](#where-the-tags-come-from)<br>
-9\. [Runtime and import](#runtime-and-import)<br>
-10\. [Playlists and wrapper streams](#playlists-and-wrapper-streams)<br>
-11\. [Localized titles](#localized-titles)<br>
-12\. [Platforms](#platforms)<br>
-13\. [Limitations](#limitations)<br>
-14\. [Measurements](#measurements)
+2\. [Edit the track information in the Inspector](#edit-the-track-information-in-the-inspector)<br>
+3\. [Override a tag in the Import dock](#override-a-tag-in-the-import-dock)<br>
+4\. [Read the tags from code](#read-the-tags-from-code)<br>
+5\. [Music library list](#music-library-list)<br>
+6\. [Now playing with cover](#now-playing-with-cover)<br>
+7\. [Fields and groups](#fields-and-groups)<br>
+8\. [Format getters](#format-getters)<br>
+9\. [Where the tags come from](#where-the-tags-come-from)<br>
+10\. [Runtime and import](#runtime-and-import)<br>
+11\. [Playlists and wrapper streams](#playlists-and-wrapper-streams)<br>
+12\. [Localized titles](#localized-titles)<br>
+13\. [Platforms](#platforms)<br>
+14\. [Limitations](#limitations)<br>
+15\. [Measurements](#measurements)
 <!-- /toc -->
 
 ## See the tags of a file
@@ -29,14 +30,36 @@ To follow along, open the folder `audio-track-information/` of the [test project
 
    ![FileSystem dock with night_drive.wav selected next to night_drive.png and night_drive.srt](images/Audio-Track-Information/filesystem-audio.png)
 
-2. Look at the **Inspector**. Under the waveform, one line gives the format of the audio data (`QOA · 22050 Hz · Mono · 71 kbit/s`; for an MP3 it reads like `MP3 · 44100 Hz · Stereo · 320 kbit/s`). Below the format properties of the file type, the **AudioStream** category has the groups **Track**, **Release**, **Artwork** and **Notes** with the values the importer read from the tags, and the cover as a texture. Imported files are read-only here; change the values in the Import dock (next step).
+2. Look at the **Inspector**. Under the waveform, one line gives the format of the audio data (`QOA · 22050 Hz · Mono · 71 kbit/s`; for an MP3 it reads like `MP3 · 44100 Hz · Stereo · 320 kbit/s`). Below the format properties of the file type, the **AudioStream** category has the groups **Track**, **Release**, **Artwork** and **Notes** with the values the importer read from the tags, and the cover as a texture. The other properties of an imported file are read-only here, but the track fields and the cover can be edited (next step).
 
    ![Inspector of night_drive.wav: waveform and the format line, then the groups Track (title, artist, album, track and disc numbers), Release (year, genre, composer, copyright), Artwork with the cover, Notes with the comment and Subtitle Path](images/Audio-Track-Information/insp-audio-stream-tags.png)
+
+## Edit the track information in the Inspector
+
+For an imported file, the fields of the groups **Track**, **Release**, **Artwork** and **Notes** in the Inspector edit the import options `info/<field>` of the file, not the imported resource. So a change survives every reimport. A note under "This object is read-only." says so in the Inspector.
+
+![Inspector of an imported WAV: the note that the track information can be edited, then the groups Track, Release, Artwork and Notes with editable fields, while the format properties of the file stay read-only](images/Audio-Track-Information/imported-inspector.png)
+
+1. Select `night_drive.wav` in the FileSystem dock and type `Night Drive (Radio Edit)` into **Title**. The field gets a revert arrow: it now overrides the tag of the file. The editor marks the change as unsaved.
+2. Drag `night_drive.png` from the FileSystem dock onto **Cover** to replace the cover of the file (import option `info/cover`). Only saved textures and image files work here.
+3. **Undo** (Ctrl+Z) takes back one change at a time, **Redo** (Ctrl+Shift+Z) brings it back.
+4. Press **Save** (Ctrl+S). The editor writes the overrides into the `.import` files of all changed audio files and reimports them at once:
+
+   ```ini
+   [params]
+
+   info/title="Night Drive (Radio Edit)"
+   info/cover="res://audio-track-information/resources/night_drive.png"
+   ```
+
+5. To use the tag of the file again, clear the field (empty text or `0`) or press its revert arrow, and save. For the cover, clear it in its menu.
+
+Quitting without saving drops the changes. Streams that are not imported (`.tres` files, streams built into a scene) have no import options; there the fields are edited directly, as for any other property.
 
 ## Override a tag in the Import dock
 
 1. Select the file in the FileSystem dock and open the **Import** dock (next to the Scene dock).
-2. Scroll to the group **Info**. **Read File Tags** off stores no track info at all; the other fields override the value from the file, and an empty text or `0` keeps the value from the file. Type `Midnight Roads (Remastered)` into **Album**, for example.
+2. Scroll to the group **Info**. **Read File Tags** off stores no track info at all; the other fields override the value from the file, and an empty text or `0` keeps the value from the file. **Cover** takes the path of an image or texture that replaces the cover of the file. Type `Midnight Roads (Remastered)` into **Album**, for example.
 
    ![Import dock of night_drive.wav, scrolled to the Info group: Read File Tags checked, empty Title, Artist, Album, Album Artist, number fields at 0, Genre, Composer, Copyright, Comment and Subtitle Path](images/Audio-Track-Information/import-dock-info.png)
 
@@ -61,9 +84,10 @@ info/genre=""
 info/composer=""
 info/copyright=""
 info/comment=""
+info/cover=""
 ```
 
-There is no import option for the cover. Details of all options: [Runtime and import](#runtime-and-import).
+The Inspector writes the same options (previous section). Details of all options: [Runtime and import](#runtime-and-import).
 
 ## Read the tags from code
 
@@ -377,8 +401,9 @@ Details for MP3: `TRCK` and `TPOS` can be `n/total`. For `COMM`, the frame witho
 - `info/read_file_tags`: `false` stores no track info at all.
 - `info/title`, `artist`, `album`, `album_artist`, `genre`, `composer`, `copyright`, `comment`: Override text. Empty keeps the value from the file.
 - `info/track_number`, `track_count`, `disc_number`, `disc_count`, `year`: Override number. `0` keeps the value from the file.
+- `info/cover`: Path of an image (`.png`, `.jpg`, `.webp`, `.svg`, ...) or a `Texture2D` resource that replaces the cover. A PNG, JPEG or WebP file is stored as it is in `cover_data`, anything else as PNG. Empty keeps the cover of the file.
 
-Overrides live in the `.import` file, so they survive re-imports. There is no option for the cover.
+Overrides live in the `.import` file, so they survive re-imports. The Inspector edits them too ([Edit the track information in the Inspector](#edit-the-track-information-in-the-inspector)).
 
 **GDScript**
 ```gdscript
@@ -481,14 +506,14 @@ Exported games get the tags from the import, so the source files do not need to 
 
 - ID3v2.2 (3-character frame IDs, old iTunes files) is not read. ID3v1 is still used as fallback.
 - Only one picture per file is read.
-- No import option for a cover. Set `cover` in code if you need one.
+- The audio file is not reimported when the image of `info/cover` changes. Reimport it by hand.
 - `load_info()` needs a readable file. In an exported project the source files are usually not in the PCK, so it falls back to `load()` of the imported resource and loads the audio.
 - A stream from `load_info()` has no audio data and cannot be played. Use `load()`.
 - The cover is decoded on the first read of `cover`. Read it where you need the texture. The main thread is fine.
 
 Class reference: [AudioStream](Class-AudioStream), [AudioStreamMP3](Class-AudioStreamMP3), [AudioStreamWAV](Class-AudioStreamWAV), [AudioStreamOggVorbis](Class-AudioStreamOggVorbis), [AudioStreamOpus](Class-AudioStreamOpus).
 
-Issues: #363
+Issues: #363, #505
 
 ## Measurements
 
