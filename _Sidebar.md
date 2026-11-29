@@ -30,6 +30,7 @@
 - [Load Results](Load-Results)
 - [Resource Paths](Resource-Paths)
 - [Resource Database](Resource-Database)
+- [Load Requests](Load-Requests)
 
 **ResourceLoader/Saver support**
 - [Image Files](Image-Files)

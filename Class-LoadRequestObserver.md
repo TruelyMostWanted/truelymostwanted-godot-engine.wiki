@@ -2,6 +2,8 @@
 
 **Inherits:** [Node](https://docs.godotengine.org/en/stable/classes/class_node.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
+Guide: [Load Requests](Load-Requests).
+
 Shows a [LoadRequest](Class-LoadRequest) on a stock node: a bar, a label, a path follower, a line or the visibility of a popup.
 
 <!-- toc -->

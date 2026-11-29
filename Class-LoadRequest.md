@@ -2,6 +2,8 @@
 
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
+Guide: [Load Requests](Load-Requests).
+
 One request for everything that loads: resources, the files of a [FilesManifest](Class-FilesManifest), [Preloads](Class-Preloads) and custom steps, with progress events.
 
 <!-- toc -->
