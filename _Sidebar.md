@@ -10,6 +10,7 @@
 
 **Change the engine**
 - Start here
+  - [Go Fork Yourself! (your own Godot fork)](Go-Fork-Yourself)
   - [Build locally (editor, C#, templates)](How-To-Build-Locally)
   - [Develop a feature from A to Z](How-To-Develop-A-Feature)
 - Classes and code

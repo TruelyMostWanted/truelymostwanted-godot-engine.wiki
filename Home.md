@@ -50,11 +50,12 @@ Build the engine, change it, and contribute. The how-tos go step by step with re
 
 ### Change the engine
 
-New here? First [build locally](How-To-Build-Locally), then follow [Develop a feature from A to Z](How-To-Develop-A-Feature): it links every other how-to in the order you need them.
+New here? [Go fork yourself](Go-Fork-Yourself), [build locally](How-To-Build-Locally), then follow [Develop a feature from A to Z](How-To-Develop-A-Feature): it links every other how-to in the order you need them.
 
 | Area | How-to | Covers |
 |---|---|---|
-| Start here | [Build locally](How-To-Build-Locally) | editor with C#, glue and packages, export templates, test it |
+| Start here | [Go Fork Yourself!](Go-Fork-Yourself) | your own fork of Godot (or a copy if you already have one), pull updates from upstream |
+|  | [Build locally](How-To-Build-Locally) | editor with C#, glue and packages, export templates, test it |
 |  | [Develop a feature from A to Z](How-To-Develop-A-Feature) | issue → branch → code → tests → docs → merge |
 | Classes and code | [Choose a class kind](How-To-Nodes-And-Resources) | Node, Resource, RefCounted, Object or internal data; steps every class needs |
 |  | [Add a Resource](How-To-Add-A-Resource) | data you edit, save and share: properties, hints, `changed`, collections |
