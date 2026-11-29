@@ -105,7 +105,7 @@ Emitted after the observer updated its target for a change of the request, and w
 | Constant | Value | Description |
 |---|---|---|
 | `SOURCE_PROPERTY` | 0 | The request is set in `progress` from code. |
-| `SOURCE_RUNNING_TRANSITION` | 1 | The request of the running [TransitionScreen](Class-TransitionScreen) (see `TransitionScreen.get_load_progress()`), or of the `TransitionScreen` the observer belongs to. Taken when the observer enters the tree, so the template bars of a loading screen need no code. |
+| `SOURCE_RUNNING_TRANSITION` | 1 | The live request of the running [TransitionScreen](Class-TransitionScreen) (see `TransitionScreen.get_load_progress()`), or of the `TransitionScreen` the observer belongs to. It is taken once when the observer enters the tree and stays the same for the whole transition, so the template bars of a loading screen need no code. |
 | `SOURCE_MAX` | 2 | Represents the size of the `Source` enum. |
 
 ### enum Display

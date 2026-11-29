@@ -2,7 +2,7 @@
 
 **Inherits:** [TransitionScreen](Class-TransitionScreen) < [CanvasLayer](https://docs.godotengine.org/en/stable/classes/class_canvaslayer.html) < [Node](Class-Node) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
-A [TransitionScreen](Class-TransitionScreen) that shows the load progress in a progress bar and rotates tips.
+A [TransitionScreen](Class-TransitionScreen) that rotates tips while the next scene loads.
 
 <!-- toc -->
 **Contents**
@@ -11,19 +11,18 @@ A [TransitionScreen](Class-TransitionScreen) that shows the load progress in a p
 2\. [Properties](#properties)<br>
 3\. [Methods](#methods)<br>
 4\. [Property Descriptions](#property-descriptions)<br>
-&emsp;4.1\. [count_format](#count_format)<br>
-&emsp;4.2\. [count_label](#count_label)<br>
-&emsp;4.3\. [progress_bar](#progress_bar)<br>
-&emsp;4.4\. [tip_interval](#tip_interval)<br>
-&emsp;4.5\. [tip_label](#tip_label)<br>
-&emsp;4.6\. [tips](#tips)<br>
+&emsp;4.1\. [tip_interval](#tip_interval)<br>
+&emsp;4.2\. [tip_label](#tip_label)<br>
+&emsp;4.3\. [tips](#tips)<br>
 5\. [Method Descriptions](#method-descriptions)<br>
 &emsp;5.1\. [get_current_tip](#get_current_tip)
 <!-- /toc -->
 
 ## Description
 
-A loading screen is a [TransitionScreen](Class-TransitionScreen) with two optional helpers: it writes the load progress into the [Range](https://docs.godotengine.org/en/stable/classes/class_range.html) at `progress_bar` (for example a [ProgressBar](https://docs.godotengine.org/en/stable/classes/class_progressbar.html) or [TextureProgressBar](https://docs.godotengine.org/en/stable/classes/class_textureprogressbar.html)) and shows `tips` one after another in the node at `tip_label` (any node with a `text` property: [Label](https://docs.godotengine.org/en/stable/classes/class_label.html), [RichTextLabel](https://docs.godotengine.org/en/stable/classes/class_richtextlabel.html), [Button](https://docs.godotengine.org/en/stable/classes/class_button.html)).
+A loading screen is a [TransitionScreen](Class-TransitionScreen) that shows `tips` one after another in the node at `tip_label` (any node with a `text` property: [Label](https://docs.godotengine.org/en/stable/classes/class_label.html), [RichTextLabel](https://docs.godotengine.org/en/stable/classes/class_richtextlabel.html), [Button](https://docs.godotengine.org/en/stable/classes/class_button.html)).
+
+To show the progress, put a [LoadRequestObserver](Class-LoadRequestObserver) with `source` set to `SOURCE_RUNNING_TRANSITION` under a [ProgressBar](https://docs.godotengine.org/en/stable/classes/class_progressbar.html) (it fills the bar) and under a [Label](https://docs.godotengine.org/en/stable/classes/class_label.html) (it writes "completed / total"). The loading template already has both. The request itself is `get_load_progress()`.
 
 Design the loading screen as a scene with a `LoadingScreen` root, then start it with [`SceneTree.change_scene_with_transition()`](Class-SceneTree#change_scene_with_transition):
 
@@ -41,9 +40,6 @@ GetTree().ChangeSceneWithTransition("res://levels/level_2.tscn", GD.Load<PackedS
 
 | Type | Name | Default |
 |---|---|---|
-| `String` | [count_format](#count_format) | `"%d / %d"` |
-| `NodePath` | [count_label](#count_label) | `NodePath("")` |
-| `NodePath` | [progress_bar](#progress_bar) | `NodePath("")` |
 | `float` | [tip_interval](#tip_interval) | `5.0` |
 | `NodePath` | [tip_label](#tip_label) | `NodePath("")` |
 | `PackedStringArray` | [tips](#tips) | `PackedStringArray()` |
@@ -55,27 +51,6 @@ GetTree().ChangeSceneWithTransition("res://levels/level_2.tscn", GD.Load<PackedS
 | `String` | [get_current_tip](#get_current_tip)() const |
 
 ## Property Descriptions
-
-### count_format
-`String` **count_format** = `"%d / %d"`
-- `void set_count_format(value: String)`
-- `String get_count_format()`
-
-The format of the text in `count_label`: the loaded count, then the total count. Empty clears the text.
-
-### count_label
-`NodePath` **count_label** = `NodePath("")`
-- `void set_count_label(value: NodePath)`
-- `NodePath get_count_label()`
-
-Path to a node with a `text` property that shows "loaded / total", for example `1 / 3`. The next scene counts as one file, plus the files of `preload_assets`.
-
-### progress_bar
-`NodePath` **progress_bar** = `NodePath("")`
-- `void set_progress_bar(value: NodePath)`
-- `NodePath get_progress_bar()`
-
-Path to a [Range](https://docs.godotengine.org/en/stable/classes/class_range.html) (for example a [ProgressBar](https://docs.godotengine.org/en/stable/classes/class_progressbar.html)) that shows the load progress. It is set through `Range.ratio`, so any `Range.min_value` and `Range.max_value` work.
 
 ### tip_interval
 `float` **tip_interval** = `5.0`

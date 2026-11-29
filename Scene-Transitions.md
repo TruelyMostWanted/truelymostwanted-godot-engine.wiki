@@ -4,7 +4,7 @@ Change scenes behind a screen that fades in, loads the next scene in the backgro
 
 To follow along, open the folder `scene-transitions/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/scene-transitions): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order: `resources/loading_screen.tscn` is the loading screen of this page.
 
-Classes: [TransitionScreen](Class-TransitionScreen), [LoadingScreen](Class-LoadingScreen), [SplashScreen](Class-SplashScreen), [LoadRequest](Class-LoadRequest).
+Classes: [TransitionScreen](Class-TransitionScreen), [LoadingScreen](Class-LoadingScreen), [SplashScreen](Class-SplashScreen), [LoadRequest](Class-LoadRequest), [LoadRequestObserver](Class-LoadRequestObserver).
 
 <!-- toc -->
 **Contents**
@@ -25,6 +25,7 @@ Classes: [TransitionScreen](Class-TransitionScreen), [LoadingScreen](Class-Loadi
 &emsp;11.1\. ["n / X loaded" for a manifest](#n--x-loaded-for-a-manifest)<br>
 &emsp;11.2\. ["n / X loaded" for preloads](#n--x-loaded-for-preloads)<br>
 &emsp;11.3\. [In a loading screen](#in-a-loading-screen)<br>
+&emsp;11.4\. [Custom loading steps](#custom-loading-steps)<br>
 12\. [Overlay without a scene change](#overlay-without-a-scene-change)<br>
 13\. [Platforms](#platforms)<br>
 14\. [Limitations and follow-ups](#limitations-and-follow-ups)<br>
@@ -86,15 +87,14 @@ Only one transition runs at a time: a second call returns `ERR_BUSY`, and a seco
 | `STATE_FADING_OUT` | The scene has changed (or loading failed); fading out. |
 | `STATE_COMPLETED` | Done; the screen is freed at the end of the frame. |
 
-Signals in order: `started`, `progress_changed(progress)` (repeatedly), `loaded`, `finished`; `skipped` when a skip input was pressed. If loading fails, the screen emits `load_failed(error)` instead of `loaded` (`get_load_error()` returns the error), the scene does not change, and the screen fades out and emits `finished`. With `free_current_scene_before_loading` no scene is left then: connect `load_failed` to change to a fallback scene.
+Signals in order: `started`, `loaded`, `finished` (the progress comes from `get_load_progress()`, see [Load progress](#load-progress)); `skipped` when a skip input was pressed. If loading fails, the screen emits `load_failed(error)` instead of `loaded` (`get_load_error()` returns the error), the scene does not change, and the screen fades out and emits `finished`. With `free_current_scene_before_loading` no scene is left then: connect `load_failed` to change to a fallback scene.
 
 Durations are in scaled time: with `Engine.time_scale` at `0.0` the transition does not advance.
 
 ## Designing a loading screen
 
-Make a scene with a `LoadingScreen` root. Add a `ColorRect` for the background, a logo, a `ProgressBar` and a `Label`. In the Inspector set:
+Make a scene with a `LoadingScreen` root. Add a `ColorRect` for the background, a logo, a `ProgressBar` and two `Label`s. Add a `LoadRequestObserver` as a child of the `ProgressBar` and of the count `Label` and set **Source** to **Running Transition** on both (see [In a loading screen](#in-a-loading-screen)). In the Inspector of the root set:
 
-- **Progress Bar**: path to the `ProgressBar` (any `Range`; it is set through `ratio`, so any min and max work).
 - **Tip Label**: path to the `Label` (any node with a `text` property: `Label`, `RichTextLabel`, `Button`).
 - **Tips**: the strings shown one after another; **Tip Interval**: seconds per tip (`5.0`).
 
@@ -103,7 +103,6 @@ The same in code:
 **GDScript**
 ```gdscript
 var screen := LoadingScreen.new()
-screen.progress_bar = ^"Bar"
 screen.tip_label = ^"Tip"
 screen.tips = PackedStringArray(["Save often.", "Keys open doors."])
 screen.tip_interval = 4.0
@@ -113,7 +112,6 @@ print(screen.get_current_tip())
 **C#**
 ```csharp
 var screen = new LoadingScreen();
-screen.ProgressBar = "Bar";
 screen.TipLabel = "Tip";
 screen.Tips = ["Save often.", "Keys open doors."];
 screen.TipInterval = 4.0;
@@ -123,7 +121,6 @@ GD.Print(screen.GetCurrentTip());
 **C++ (GDExtension)**
 ```cpp
 LoadingScreen *screen = memnew(LoadingScreen);
-screen->set_progress_bar(NodePath("Bar"));
 screen->set_tip_label(NodePath("Tip"));
 PackedStringArray tips;
 tips.push_back("Save often.");
@@ -134,13 +131,13 @@ screen->set_tip_interval(4.0);
 
 Shuffle `tips` in a script for a random order. Translation keys are translated by the label as usual. The fade modulates the whole layer, so the children keep their own `modulate`. A `CanvasModulate` inside the screen replaces the fade.
 
-To start a screen yourself and react to the progress, connect `progress_changed`:
+To start a screen yourself and react to the progress, connect `changed` of its request:
 
 **GDScript**
 ```gdscript
 var screen: TransitionScreen = preload("res://ui/loading_screen.tscn").instantiate()
 screen.next_scene = "res://levels/level_2.tscn"
-screen.progress_changed.connect(func(p): print("loaded ", p * 100.0, " %"))
+screen.get_load_progress().changed.connect(func(): print("loaded ", screen.get_load_progress().get_ratio() * 100.0, " %"))
 get_tree().root.add_child(screen)
 ```
 
@@ -148,7 +145,7 @@ get_tree().root.add_child(screen)
 ```csharp
 var screen = GD.Load<PackedScene>("res://ui/loading_screen.tscn").Instantiate<TransitionScreen>();
 screen.NextScene = "res://levels/level_2.tscn";
-screen.ProgressChanged += p => GD.Print("loaded ", p * 100.0, " %");
+screen.GetLoadProgress().Changed += () => GD.Print("loaded ", screen.GetLoadProgress().GetRatio() * 100.0, " %");
 GetTree().Root.AddChild(screen);
 ```
 
@@ -157,7 +154,7 @@ GetTree().Root.AddChild(screen);
 Ref<PackedScene> packed = ResourceLoader::get_singleton()->load("res://ui/loading_screen.tscn");
 TransitionScreen *screen = Object::cast_to<TransitionScreen>(packed->instantiate());
 screen->set_next_scene("res://levels/level_2.tscn");
-screen->connect("progress_changed", callable_mp(this, &MyNode::_on_progress_changed));
+screen->get_load_progress()->connect("changed", callable_mp(this, &MyNode::_on_load_changed));
 get_tree()->get_root()->add_child(screen);
 ```
 
@@ -172,9 +169,9 @@ Splash and loading screens do not have to be built by hand. Create one from a te
 What the scenes contain:
 
 - `Background` (`ColorRect`): the color of `application/boot_splash/bg_color`.
-- `Content/Column`: the logo (boot splash image, else the project icon, else the project name). A loading screen also has a smaller logo, a `Tip` label, a `ProgressBar` and a `Count` label.
+- `Content/Column`: the logo (boot splash image, else the project icon, else the project name). A loading screen also has a smaller logo, a `Tip` label, a `ProgressBar` and a `Count` label; the bar and the label each have a `LoadRequestObserver` child.
 - `AnimationPlayer`: `intro` and `outro` (the background and the content fade).
-- Root: a `SplashScreen` (2 s, skippable), or a `LoadingScreen` with `progress_bar`, `tip_label`, `count_label` and two tips set, `min_duration` 0.5.
+- Root: a `SplashScreen` (2 s, skippable), or a `LoadingScreen` with `tip_label` and two tips set, `min_duration` 0.5.
 
 The splash template:
 
@@ -452,7 +449,7 @@ get_tree()->get_root()->add_child(screen);
 
 ## Preloading assets
 
-`preload_assets` is a [Preloads](Class-Preloads) resource that is loaded into the [ResourceDatabase](Class-ResourceDatabase) with `preload_from()` while the screen loads the scene. The scene changes only after `ResourceDatabase.preload_finished` for these preloads, and `get_progress()` is `1.0` only when the scene and the preloads are loaded.
+`preload_assets` is a [Preloads](Class-Preloads) resource that is loaded into the [ResourceDatabase](Class-ResourceDatabase) with `preload_from()` while the screen loads the scene. The scene changes only after `ResourceDatabase.preload_finished` for these preloads, and they are the step `assets` of the screen's request, so the ratio is `1.0` only when the scene and the preloads are loaded.
 
 **GDScript**
 ```gdscript
@@ -492,7 +489,7 @@ get_tree()->get_root()->add_child(screen);
 [LoadRequest](Class-LoadRequest) reports the progress of loads with signals: `get_completed_count()`, `get_total_count()`, `get_ratio()` (0 to 1, includes the progress of files that are still loading where the loader reports it) and `get_current_status_text()`. It has the signals `started`, `changed`, `finished` and `failed(error)`.
 
 - A group of loads: `LoadRequest.new()`, then `add_resource()`, `add_manifest()`, `add_preloads()` (the same as `ResourceDatabase.preload_from()`), `add_custom()` and `add_request()` add steps; `start()` starts them, `cancel()` stops them.
-- A transition screen: `get_load_progress()` returns its `LoadRequest`, and the signal `progress_changed(progress)` gives the ratio. The scene counts as one file next to the files of `preload_assets`.
+- A transition screen: `get_load_progress()` returns its live `LoadRequest` (the same object until the screen is freed). It has the steps `scene` (the next scene, loaded and built in slices) and `assets` (`preload_assets`), each only if set, and the custom steps of a script. Only a failed `scene` step fails the transition (`load_failed`); a failed asset file or custom step does not. If the screen is freed early, the request is canceled. Do not hard-code totals: compare completed with total or use `get_ratio()`.
 
 ### "n / X loaded" for a manifest
 
@@ -557,19 +554,33 @@ The signals come on the main thread, at most once per message queue flush, so no
 **GDScript**
 ```gdscript
 var request := LoadRequest.new()
-request.add_preloads(preloads)
-request.changed.connect(func():
-    $Label.text = "%d / %d loaded" % [request.get_completed_count(), request.get_total_count()])
-request.start()
+
+func _ready():
+    request.add_preloads(preloads)
+    request.changed.connect(_on_request_changed)
+    request.start()
+
+func _on_request_changed():
+    $Label.text = "%d / %d loaded" % [request.get_completed_count(), request.get_total_count()]
 ```
+
+Connect a method (or a lambda that does not capture the request). A lambda that captures `request` and is connected to `request.changed` keeps the request alive forever: the request holds the connection, the connection holds the lambda, the lambda holds the request.
 
 **C#**
 ```csharp
-var request = new LoadRequest();
-request.AddPreloads(preloads);
-request.Changed += () =>
-    GetNode<Label>("Label").Text = $"{request.GetCompletedCount()} / {request.GetTotalCount()} loaded";
-request.Start();
+private readonly LoadRequest _request = new();
+
+public override void _Ready()
+{
+    _request.AddPreloads(_preloads);
+    _request.Changed += OnRequestChanged;
+    _request.Start();
+}
+
+private void OnRequestChanged()
+{
+    GetNode<Label>("Label").Text = $"{_request.GetCompletedCount()} / {_request.GetTotalCount()} loaded";
+}
 ```
 
 **C++ (GDExtension)**
@@ -583,13 +594,18 @@ request->start();
 
 ### In a loading screen
 
-Set **Count Label** (any node with a `text` property) and **Count Format** (default `%d / %d`) on a `LoadingScreen`, next to **Progress Bar**. The counts are the loaded files and the total: the next scene counts as one file, plus the files of **Preload Assets** (also its manifests).
+Show the progress with a `LoadRequestObserver` ([class](Class-LoadRequestObserver)) whose **Source** is `SOURCE_RUNNING_TRANSITION`. It takes the live request of the screen once when it enters the tree. Put one under a `ProgressBar` (it fills the bar) and one under a `Label` (it writes `{completed} / {total}` by its **Text Format**, empty until the total is known). The loading template already has both. The same in code:
 
 **GDScript**
 ```gdscript
 var screen: LoadingScreen = preload("res://ui/loading_screen.tscn").instantiate()
-screen.count_label = ^"Count"
-screen.count_format = "%d / %d loaded"
+var bar_observer := LoadRequestObserver.new()
+bar_observer.source = LoadRequestObserver.SOURCE_RUNNING_TRANSITION
+screen.get_node("Bar").add_child(bar_observer)
+var count_observer := LoadRequestObserver.new()
+count_observer.source = LoadRequestObserver.SOURCE_RUNNING_TRANSITION
+count_observer.text_format = "{completed} / {total} loaded"
+screen.get_node("Count").add_child(count_observer)
 screen.preload_assets = my_preloads
 screen.next_scene = "res://levels/level_2.tscn"
 get_tree().root.add_child(screen)
@@ -598,8 +614,13 @@ get_tree().root.add_child(screen)
 **C#**
 ```csharp
 var screen = GD.Load<PackedScene>("res://ui/loading_screen.tscn").Instantiate<LoadingScreen>();
-screen.CountLabel = "Count";
-screen.CountFormat = "%d / %d loaded";
+var barObserver = new LoadRequestObserver();
+barObserver.Source = LoadRequestObserver.SourceEnum.RunningTransition;
+screen.GetNode("Bar").AddChild(barObserver);
+var countObserver = new LoadRequestObserver();
+countObserver.Source = LoadRequestObserver.SourceEnum.RunningTransition;
+countObserver.TextFormat = "{completed} / {total} loaded";
+screen.GetNode("Count").AddChild(countObserver);
 screen.PreloadAssets = myPreloads;
 screen.NextScene = "res://levels/level_2.tscn";
 GetTree().Root.AddChild(screen);
@@ -608,12 +629,57 @@ GetTree().Root.AddChild(screen);
 **C++ (GDExtension)**
 ```cpp
 LoadingScreen *screen = Object::cast_to<LoadingScreen>(packed->instantiate());
-screen->set_count_label(NodePath("Count"));
-screen->set_count_format("%d / %d loaded");
+LoadRequestObserver *bar_observer = memnew(LoadRequestObserver);
+bar_observer->set_source(LoadRequestObserver::SOURCE_RUNNING_TRANSITION);
+screen->get_node<ProgressBar>("Bar")->add_child(bar_observer);
+LoadRequestObserver *count_observer = memnew(LoadRequestObserver);
+count_observer->set_source(LoadRequestObserver::SOURCE_RUNNING_TRANSITION);
+count_observer->set_text_format("{completed} / {total} loaded");
+screen->get_node<Label>("Count")->add_child(count_observer);
 screen->set_preload_assets(my_preloads);
 screen->set_next_scene("res://levels/level_2.tscn");
 get_tree()->get_root()->add_child(screen);
 ```
+
+The scene counts its files and nodes, `preload_assets` its files. Other displays of the observer work the same way: a `TextureProgressBar`, a `PathFollow2D` ship on a route, a spinner that is visible while loading.
+
+### Custom loading steps
+
+A script on the screen can add its own step to the live request, for example to wait for a server before the scene changes. Add it before the transition starts (in `_ready()`, or before the screen is added to the tree) and complete it when done. The scene changes, and `loaded` is emitted, only after all steps are finished. The observers show the step like the others.
+
+**GDScript**
+```gdscript
+extends LoadingScreen
+
+func _ready():
+    var server = get_load_progress().add_custom(&"server")
+    server.status_text = "Connecting"
+    Network.connected.connect(server.complete_unit.bind(1))
+```
+
+**C#**
+```csharp
+public partial class MyLoading : LoadingScreen
+{
+    public override void _Ready()
+    {
+        var server = GetLoadProgress().AddCustom("server");
+        server.StatusText = "Connecting";
+        Network.Connected += () => server.CompleteUnit(1);
+    }
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+void MyLoading::_ready() {
+	Ref<LoadRequest> server = get_load_progress()->add_custom("server");
+	server->set_status_text("Connecting");
+	network->connect("connected", callable_mp(server.ptr(), &LoadRequest::complete_unit).bind(1));
+}
+```
+
+A failed custom step does not fail the transition; only the `scene` step does.
 
 ## Overlay without a scene change
 
@@ -627,22 +693,22 @@ With an empty `next_scene`, a `TransitionScreen` or `LoadingScreen` only fades i
 | Android, iOS | Full. The native launch screen comes before the engine image splash, then the scene splash. |
 | Web (threaded build) | Full. |
 | Web (default, no threads), preload assets | The screen loads its `preload_assets` one file per frame while it is drawn, so each frame blocks for one file only: keep single files small. `ResourceDatabase.preload_from()` called directly stays synchronous (progress signals follow at once on the next frame); a `LoadRequest` loads one file per frame. |
-| Web (default, no threads) | Works, with one blocking load. `load_threaded_request()` loads on the main thread there, so the screen starts loading only on the frame after it became fully visible: the opaque screen is drawn first, then the game shows that frame (animations, tips and the progress bar stop) until the scene is loaded. Progress jumps from `0.0` to `1.0`. A boot splash is drawn first, then the main scene loads, then `min_duration` runs. |
+| Web (default, no threads) | Works. The files load on the main thread, one per frame, so the screen starts loading only on the frame after it became fully visible: the opaque screen is drawn first, then the files load one per frame. The bar moves per file; a single big file is one frame in which the screen does not move. A boot splash is drawn first, then the main scene loads, then `min_duration` runs. |
 
 The screen runs while the tree is paused (`process_mode` is `PROCESS_MODE_ALWAYS`). In the editor it is shown fully visible and does nothing, so it can be designed like any scene; F6 runs it with its real flow. Main thread only.
 
 ## Limitations and follow-ups
 
-- The bar and `get_progress()` average the scene and the `preload_assets`; the counts treat the scene as one file.
+- The counts are loading units (files and nodes of the scene), not only files; do not hard-code totals.
 - The splash scene, `next_scene` and their assets must be in the exported PCK.
 - The boot splash does not run in headless runs (`--headless`), dedicated server exports and with `--quit-after`; the main scene starts directly.
 - If the tree quits before a screen from `change_scene_with_transition()` was added (it is added on the next frame), the screen is not freed.
 
 ## Further
 
-- Classes: [TransitionScreen](Class-TransitionScreen), [LoadingScreen](Class-LoadingScreen), [SplashScreen](Class-SplashScreen), [LoadRequest](Class-LoadRequest), [Preloads](Class-Preloads), [ResourceDatabase](Class-ResourceDatabase), [ResourceLoader](Class-ResourceLoader)
+- Classes: [TransitionScreen](Class-TransitionScreen), [LoadingScreen](Class-LoadingScreen), [SplashScreen](Class-SplashScreen), [LoadRequest](Class-LoadRequest), [LoadRequestObserver](Class-LoadRequestObserver), [Preloads](Class-Preloads), [ResourceDatabase](Class-ResourceDatabase), [ResourceLoader](Class-ResourceLoader)
 
-Issues: #399, #440, #441, #442
+Issues: #399, #440, #441, #442, #491
 
 ## Measurements
 

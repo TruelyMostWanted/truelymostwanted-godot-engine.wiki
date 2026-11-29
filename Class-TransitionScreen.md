@@ -14,9 +14,8 @@ Root of a scene that covers the screen while the next scene loads, then changes 
 &emsp;4.1\. [finished()](#finished)<br>
 &emsp;4.2\. [load_failed(error: `Error`)](#load_failederror-error)<br>
 &emsp;4.3\. [loaded()](#loaded)<br>
-&emsp;4.4\. [progress_changed(progress: `float`)](#progress_changedprogress-float)<br>
-&emsp;4.5\. [skipped()](#skipped)<br>
-&emsp;4.6\. [started()](#started)<br>
+&emsp;4.4\. [skipped()](#skipped)<br>
+&emsp;4.5\. [started()](#started)<br>
 5\. [Enumerations](#enumerations)<br>
 &emsp;5.1\. [enum State](#enum-state)<br>
 &emsp;5.2\. [enum Template](#enum-template)<br>
@@ -41,21 +40,20 @@ Root of a scene that covers the screen while the next scene loads, then changes 
 &emsp;7.4\. [get_fade](#get_fade)<br>
 &emsp;7.5\. [get_load_error](#get_load_error)<br>
 &emsp;7.6\. [get_load_progress](#get_load_progress)<br>
-&emsp;7.7\. [get_progress](#get_progress)<br>
-&emsp;7.8\. [get_state](#get_state)
+&emsp;7.7\. [get_state](#get_state)
 <!-- /toc -->
 
 ## Description
 
 A transition screen is the root node of a scene you design like any other (a [ColorRect](https://docs.godotengine.org/en/stable/classes/class_colorrect.html) background, a logo, a [ProgressBar](https://docs.godotengine.org/en/stable/classes/class_progressbar.html)). Added to the [SceneTree](Class-SceneTree), it runs one transition and frees itself:
 
-1. On its first frame it emits `started` and starts loading `next_scene` in the background with [`ResourceLoader.load_threaded_request()`](Class-ResourceLoader#load_threaded_request) (and `preload_assets` with [`ResourceDatabase.preload_from()`](Class-ResourceDatabase#preload_from)).
+1. On its first frame it emits `started` and starts its [LoadRequest](Class-LoadRequest) (see `get_load_progress()`): the step `scene` loads `next_scene` in the background and builds it in slices, the step `assets` loads `preload_assets` into the [ResourceDatabase](Class-ResourceDatabase).
 
 2. It fades in over the current scene for `fade_in_duration` seconds.
 
-3. While fully visible it emits `progress_changed` and, when everything is loaded, `loaded` (or `load_failed`, then it fades out without changing the scene). It waits at least `min_duration` seconds (or until `finish()` is called, or a key, mouse button, touch or joypad button is pressed if `skippable` is `true`).
+3. While fully visible it waits until every step of the request is done, then emits `loaded` (or `load_failed`, then it fades out without changing the scene). It waits at least `min_duration` seconds (or until `finish()` is called, or a key, mouse button, touch or joypad button is pressed if `skippable` is `true`).
 
-4. It changes the scene with [`SceneTree.change_scene_to_packed()`](Class-SceneTree#change_scene_to_packed) while it is fully visible, so the old scene is never seen again.
+4. It changes the scene to the built scene with [`SceneTree.change_scene_to_node()`](Class-SceneTree#change_scene_to_node) while it is fully visible, so the old scene is never seen again.
 
 5. It fades out over the new scene for `fade_out_duration` seconds, emits `finished` and frees itself.
 
@@ -65,9 +63,9 @@ Only one transition runs at a time: [`SceneTree.change_scene_with_transition()`]
 
 The fade modulates the whole layer (all children together, their own `CanvasItem.modulate` stays untouched). Override `_update_fade()` for code-driven animations, or set `animation_player`, `intro_animation` and `outro_animation` to play an [AnimationPlayer](https://docs.godotengine.org/en/stable/classes/class_animationplayer.html) animation instead of the fade (each of the two phases separately; the built-in fade stays the default). In the editor the screen is shown fully visible and does nothing. It runs while the tree is paused ([`Node.process_mode`](Class-Node#process_mode) is `Node.PROCESS_MODE_ALWAYS`). Durations are in scaled time: with an [`Engine.time_scale`](Class-Engine#time_scale) of `0.0` the transition does not advance.
 
-See [LoadingScreen](Class-LoadingScreen) for a progress bar and tips, and [SplashScreen](Class-SplashScreen) for the boot splash.
+To show the progress, add a [LoadRequestObserver](Class-LoadRequestObserver) with `source` set to `SOURCE_RUNNING_TRANSITION` under a [ProgressBar](https://docs.godotengine.org/en/stable/classes/class_progressbar.html) or [Label](https://docs.godotengine.org/en/stable/classes/class_label.html) of the screen; it needs no code. See [LoadingScreen](Class-LoadingScreen) for tips, and [SplashScreen](Class-SplashScreen) for the boot splash.
 
-**Note:** Without threads (the default Web export) [`ResourceLoader.load_threaded_request()`](Class-ResourceLoader#load_threaded_request) loads on the main thread. The screen therefore starts loading only on the frame after it became fully visible, and the whole load is one blocking step: the game shows the screen's last frame (animations, tips and the progress bar stop) until the scene is loaded, and `get_progress()` jumps from `0.0` to `1.0`. For a boot splash this means the splash is drawn first, then the main scene loads, then `min_duration` runs.
+**Note:** Without threads (the default Web export) the files load on the main thread, one per frame. The screen therefore starts loading only on the frame after it became fully visible; the bar then moves per file, and a single big file is one frame in which the screen does not move. For a boot splash this means the splash is drawn first, then the main scene loads, then `min_duration` runs.
 
 **Note:** A [CanvasModulate](https://docs.godotengine.org/en/stable/classes/class_canvasmodulate.html) inside the screen replaces the fade, as both set the modulate of the layer's canvas.
 
@@ -99,7 +97,6 @@ See [LoadingScreen](Class-LoadingScreen) for a progress bar and tips, and [Splas
 | `float` | [get_fade](#get_fade)() const |
 | `Error` | [get_load_error](#get_load_error)() const |
 | `LoadRequest` | [get_load_progress](#get_load_progress)() const |
-| `float` | [get_progress](#get_progress)() const |
 | `State` | [get_state](#get_state)() const |
 
 ## Signals
@@ -110,15 +107,11 @@ Emitted when the screen has faded out (over the new scene, or over the unchanged
 
 ### load_failed(error: `Error`)
 
-Emitted instead of `loaded` when `next_scene` cannot be loaded, or after `loaded` when the loaded scene cannot be instantiated. The scene does not change and the screen fades out over the current scene. With `free_current_scene_before_loading` the old scene is already freed, so no scene is left: connect to this signal to change to a fallback scene. See `get_load_error()`.
+Emitted instead of `loaded` when `next_scene` cannot be loaded or built (the step `scene` of `get_load_progress()` failed or was canceled), or after `loaded` when the scene cannot be changed. The scene does not change and the screen fades out over the current scene. With `free_current_scene_before_loading` the old scene is already freed, so no scene is left: connect to this signal to change to a fallback scene. See `get_load_error()`.
 
 ### loaded()
 
-Emitted once when `next_scene` and `preload_assets` are loaded. Not emitted when loading fails (see `load_failed`).
-
-### progress_changed(progress: `float`)
-
-Emitted when the load progress changes, with a value from `0.0` to `1.0`. See `get_progress()`.
+Emitted once when every step of `get_load_progress()` is done: `next_scene` is built, `preload_assets` are loaded and the custom steps are complete. Not emitted when loading fails (see `load_failed`).
 
 ### skipped()
 
@@ -146,7 +139,7 @@ Emitted on the first frame of the screen in the tree, when loading starts and th
 | Constant | Value | Description |
 |---|---|---|
 | `TEMPLATE_SPLASH` | 0 | A splash screen: [SplashScreen](Class-SplashScreen) root with the project logo. |
-| `TEMPLATE_LOADING` | 1 | A loading screen: [LoadingScreen](Class-LoadingScreen) root with the logo, tips, a progress bar and a count label. |
+| `TEMPLATE_LOADING` | 1 | A loading screen: [LoadingScreen](Class-LoadingScreen) root with the logo, tips, a progress bar and a count label, each with a [LoadRequestObserver](Class-LoadRequestObserver). |
 | `TEMPLATE_MAX` | 2 | Represents the size of the `Template` enum. |
 
 ## Property Descriptions
@@ -224,7 +217,7 @@ Name of the animation of `animation_player` that replaces the built-in fade-out,
 - `void set_preload_assets(value: Preloads)`
 - `Preloads get_preload_assets()`
 
-Optional assets that are loaded into the [ResourceDatabase](Class-ResourceDatabase) with [`ResourceDatabase.preload_from()`](Class-ResourceDatabase#preload_from) while the screen loads `next_scene`. The scene changes only after [`ResourceDatabase.preload_finished`](Class-ResourceDatabase#preload_finished) for these [Preloads](Class-Preloads). Their files count into `get_progress()` with the same weight as the scene. Without thread support the files load one per frame while the screen is drawn.
+Optional assets that are loaded into the [ResourceDatabase](Class-ResourceDatabase) with [`ResourceDatabase.preload_from()`](Class-ResourceDatabase#preload_from) while the screen loads `next_scene`. The scene changes only after [`ResourceDatabase.preload_finished`](Class-ResourceDatabase#preload_finished) for these [Preloads](Class-Preloads). They are the step `assets` of `get_load_progress()`. Without thread support the files load one per frame while the screen is drawn.
 
 ### process_mode
 `Node.ProcessMode` **process_mode** = `3`
@@ -265,7 +258,7 @@ public override void _UpdateFade(float fade)
 
 Returns a ready-made screen scene to start from, or `null` if it cannot be built. All nodes are owned by the root, so it saves as a normal scene. It reads the project settings `application/boot_splash/bg_color`, `application/boot_splash/image`, `application/config/icon` and `application/config/name`; the text color follows the brightness of the background. The scene has a [ColorRect](https://docs.godotengine.org/en/stable/classes/class_colorrect.html) `Background` in the color of `application/boot_splash/bg_color`, the project logo (`application/boot_splash/image`, else `application/config/icon`, else the project name as a [Label](https://docs.godotengine.org/en/stable/classes/class_label.html)), and an [AnimationPlayer](https://docs.godotengine.org/en/stable/classes/class_animationplayer.html) with the animations `intro` and `outro` set as `intro_animation` and `outro_animation` (the background and the content fade).
 
-`TEMPLATE_SPLASH` has a [SplashScreen](Class-SplashScreen) root. `TEMPLATE_LOADING` has a [LoadingScreen](Class-LoadingScreen) root with a tip label, a [ProgressBar](https://docs.godotengine.org/en/stable/classes/class_progressbar.html) and a count label, all set up.
+`TEMPLATE_SPLASH` has a [SplashScreen](Class-SplashScreen) root. `TEMPLATE_LOADING` has a [LoadingScreen](Class-LoadingScreen) root with a tip label, a [ProgressBar](https://docs.godotengine.org/en/stable/classes/class_progressbar.html) and a count label, all set up: the bar (`Content/Column/ProgressBar`) and the label (`Content/Column/Count`) each have a [LoadRequestObserver](Class-LoadRequestObserver) child with `source` set to `SOURCE_RUNNING_TRANSITION`.
 
 In the editor, **Project > Tools > Create Splash Screen Scene...** and **Create Loading Screen Scene...** save these scenes to a file you choose and open them; a splash scene can be set as `ProjectSettings.application/boot_splash/scene` right away.
 
@@ -299,12 +292,33 @@ Returns `OK`, or the error of the last failed load or scene change (see `load_fa
 ### get_load_progress
 `LoadRequest` **get_load_progress**() const
 
-Returns the files loaded and the total as a [LoadRequest](Class-LoadRequest) with these counts ([`LoadRequest.get_completed_count()`](Class-LoadRequest#get_completed_count) and [`LoadRequest.get_total_count()`](Class-LoadRequest#get_total_count)): `next_scene` counts as one file next to the files of `preload_assets` (its [`Preloads.paths`](Class-Preloads#paths) and the files of its [`Preloads.manifests`](Class-Preloads#manifests)). A new snapshot on every call; the bar of the screen follows `get_progress()`.
+Returns the live [LoadRequest](Class-LoadRequest) of the screen: the same object on every call, from construction until the screen is freed. When loading starts, the screen adds the step `scene` (`next_scene`, loaded and built in slices without a parent) and the step `assets` (`preload_assets`), each only if set, and starts the request. Without any step the request stays `LoadRequest.STATE_IDLE` and the screen is done at once. Counts: the step `scene` counts the files and the nodes of the scene, `assets` the files of [`Preloads.paths`](Class-Preloads#paths) and [`Preloads.manifests`](Class-Preloads#manifests); do not hard-code totals, compare `get_completed_count()` with `get_total_count()` or use `get_ratio()` (`1.0` only when finished).
 
-### get_progress
-`float` **get_progress**() const
+A script on the screen can add its own steps before the transition starts, for example in `_ready()` (see [Custom loading steps](Scene-Transitions#custom-loading-steps)). The scene changes, and `loaded` is emitted, only when they are done too.
 
-Returns the load progress from `0.0` to `1.0`: the progress of all files together, each file weighing the same (`next_scene` is one file next to the files of `preload_assets`), so it agrees with the counts of `get_load_progress()`. It is `1.0` only when everything is loaded.
+Failure rule: only a failed or canceled step `scene` fails the transition (`load_failed`, the scene stays, the request is `LoadRequest.STATE_FAILED`). A failed asset file or custom step does not; the screen waits until no step runs any more (each one finished or failed), then the scene changes. The screen reacts to `LoadRequest.changed` of the request and does not poll it. A request that a script canceled is not started again; without a built scene the transition then fails. If the screen is freed early, it cancels the request (`LoadRequest.STATE_CANCELED`) and frees a built scene it never showed.
+
+To show the progress, use a [LoadRequestObserver](Class-LoadRequestObserver) with `SOURCE_RUNNING_TRANSITION`, or connect to `LoadRequest.changed`.
+
+**GDScript**
+```gdscript
+extends LoadingScreen
+
+func _ready():
+    var server = get_load_progress().add_custom(&"server")
+    server.status_text = "Connecting"
+    Network.connected.connect(server.complete_unit.bind(1))
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    var server = GetLoadProgress().AddCustom("server");
+    server.StatusText = "Connecting";
+    Network.Connected += () => server.CompleteUnit(1);
+}
+```
 
 ### get_state
 `State` **get_state**() const
