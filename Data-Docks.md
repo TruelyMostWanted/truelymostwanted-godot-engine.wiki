@@ -2,32 +2,33 @@
 
 Edit the data files of a project in the editor. There are three data docks:
 
-- **Data Tree**: the structures of JSON, YAML, TOML, INI, XML and path CSV files as a tree. Planned in #456, not built yet.
+- **Data Tree**: the structures of JSON, YAML, TOML, INI, XML and path CSV files: a tree of containers and a table of the values of the selected one.
 - **Data Tables**: every table, as a grid: CSV, JSON, YAML, TOML, INI and XML files, translation CSVs and localization catalogs.
 - **Database**: SQLite databases.
 
-Data Tables and Database show their data in the same virtualized table control, so a file with 100,000 rows scrolls as fast as one with ten, and both have the same keys, toolbar and colors.
+All three docks show their data in the same virtualized table control, so a file with 100,000 rows scrolls as fast as one with ten, and both have the same keys, toolbar and colors.
 
 <!-- toc -->
 **Contents**
 
 1\. [How it works](#how-it-works)<br>
 2\. [Open a file](#open-a-file)<br>
-3\. [Edit cells, rows and columns](#edit-cells-rows-and-columns)<br>
-4\. [Search and filter](#search-and-filter)<br>
-5\. [Undo, redo and save](#undo-redo-and-save)<br>
-6\. [The Script tab stays in sync](#the-script-tab-stays-in-sync)<br>
-7\. [Marked cells](#marked-cells)<br>
-8\. [Translations](#translations)<br>
-9\. [Databases](#databases)<br>
-10\. [How each file becomes a table](#how-each-file-becomes-a-table)<br>
-11\. [Platforms](#platforms)<br>
-12\. [Limitations](#limitations)
+3\. [Data Tree](#data-tree)<br>
+4\. [Edit cells, rows and columns](#edit-cells-rows-and-columns)<br>
+5\. [Search and filter](#search-and-filter)<br>
+6\. [Undo, redo and save](#undo-redo-and-save)<br>
+7\. [The Script tab stays in sync](#the-script-tab-stays-in-sync)<br>
+8\. [Marked cells](#marked-cells)<br>
+9\. [Translations](#translations)<br>
+10\. [Databases](#databases)<br>
+11\. [How each file becomes a table](#how-each-file-becomes-a-table)<br>
+12\. [Platforms](#platforms)<br>
+13\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## How it works
 
-Each table dock shows a table of the file you opened. The table reads and writes the file's own data, so nothing is copied: an edit lands in the file's resource right away, and Save writes it to disk. Each file (each database) has its own undo history, so undo in a dock never undoes an edit of another file or of the scene.
+Data Tables and Database show a table of the file you opened, the Data Tree the containers of the file and a table of the values of one container. The table reads and writes the file's own data, so nothing is copied: an edit lands in the file's resource right away, and Save writes it to disk. Each file (each database) has its own undo history, so undo in a dock never undoes an edit of another file or of the scene. A file open in both Data Tables and Data Tree has one history: an edit in either dock is a step of it, so undo in one dock also takes back an edit made in the other, and `(*)` and Ctrl+S agree in both. The history belongs to the file's resource, so it stays when the file is moved or renamed. Closing the file in one dock asks to save only when no other dock still has it open.
 
 The docks are editor features. There is no scripting API to learn: the same file formats and the [DataTable](Class-DataTable) model are available to games and tools at runtime.
 
@@ -40,15 +41,95 @@ There are no "Open in ..." buttons: selecting a file shows the fitting dock.
 | File | Opens in | On double-click |
 |---|---|---|
 | CSV with data | Data Tables | yes |
+| CSV with the header `Path,Key,Value` (path CSV) | Data Tree | yes |
 | JSON, YAML, TOML with an array of records that share a key | Data Tables | yes |
 | XML with at least two elements of one tag | Data Tables | yes |
-| INI | INI dock; Data Tables with **Open in Data Tables Dock** in the FileSystem context menu | - |
+| Any other JSON, YAML, TOML or XML file, every INI file | Data Tree | yes |
 | Translation CSV, localization catalog | Data Tables | yes |
 | SQLite database (`.db`, `.sqlite`, `.sqlite3`, `.db3`) | Database | yes |
+
+The FileSystem context menu of a data file has **Open as Text**, **Open in Data Tables Dock** (any file with a table) and **Open in Data Tree Dock** (any file with a structure). When both docks have files open, their bottom-panel tabs switch between them.
 
 Files larger than 4 MiB open as text on double-click. A large CSV opened in the Data Tables dock is read-only and reads its rows on demand.
 
 The Data Tables dock lists its open files in a side bar (middle-click closes a file). A file with several tables (two arrays in a JSON file, two XML tags, INI sections and an INI list) has a table picker in the toolbar.
+
+## Data Tree
+
+The Data Tree shows the structure of a file: on the left the open files, in the middle the tree of its containers, on the right the values of the selected container.
+
+```
++ Data Tree ------------------------------------------------------------------+
+| settings.ini(*) | File  [+][trash] [undo][redo][save]  [Filter rows]  3 / 3 rows|
+| units.xml       |-----------------------+-------------------------------------|
+| config.json     | v settings.ini        | [This/Is/A]                         |
+|                 |   v This    Section   |  #  Key    Type    Value            |
+|                 |     v Is    Section   |  1  Test   int     [ 42       (v)]  |
+|                 |       > A   Section   |  2  Name   String  [ Sword    (v)]  |
+|                 |   > MyItems List      |  3  Tint   Color   [ #ff0000  (v)]  |
++-----------------+-----------------------+-------------------------------------+
+| Saved "res://settings.ini".  |  settings.ini(*)  |  3 values                    |
++-----------------------------------------------------------------------------+
+```
+
+**The tree** holds the containers, named as the format names them:
+
+| Format | Containers |
+|---|---|
+| JSON | objects, and arrays that hold objects or arrays |
+| YAML | mappings and sequences of containers; a file with several documents has one item per document ("Document 2") |
+| TOML | tables (`[name]`), arrays of tables (`[[name]]`), inline tables |
+| INI | sections; `[This/Is/A]` is the section A under Is under This, `[MyItems/0]`, `[MyItems/1]` are the items of the list MyItems |
+| XML | the root element, elements with attributes or child elements; same-tag children are a list |
+| Path CSV | the paths of the `Path` column, split at `/` like INI sections |
+
+Children are built when you expand an item, so large files open fast. The tooltip shows the path in the syntax of the file (`[This/Is/A]`, `/player/name`, `config/player/@name`).
+
+| Action | Keys and mouse |
+|---|---|
+| Show the values of a container | select it |
+| Rename a container | double-click it (list items keep their index) |
+| Add a container or a list | right-click, **Add Container** or **Add List** (inside the selected container) |
+| Remove a container | right-click, **Remove** |
+
+**The table** has one row per value of the selected container. Containers have no row: they are in the tree.
+
+| Column | Content |
+|---|---|
+| Key | the name of the value; edit it to rename the key (list items show their index, read only) |
+| Type | the type as the format names it (`int`, `String`, `Attribute`, `Text`), read only |
+| Value | the value, edited like in the Inspector. JSON, YAML, TOML and INI keep types: the cell has the type picker with the Variant type icons, and the editor fits the type (number, check box, color, vector, array). XML and path CSV keep text: the cell is a text field. |
+
+Insert or the **+** button adds a value `new_key` (a String) at the end of the container, Delete or the trash button removes the values of the selected cells. Ctrl+F searches the values of the container, as in Data Tables.
+
+Every edit, in the tree and in the table, is one undo step of the file (Ctrl+Z, Ctrl+Shift+Z in the dock), shows in the Script tab of the file at once, and marks the file unsaved with `(*)` until Ctrl+S.
+
+**INI files keep their comments:** a changed value, a renamed, added or removed key (the section header stays when its last key goes), an added, renamed or removed section and a removed list item (the later items move down) change only their own lines, so comments, blank lines and formatting stay. Comments directly above the next section header stay with that header. Moving list items and editing a file that was not opened from its text write the whole file. A key with `=`, a leading `#` or a line break and a section name with a line break are refused with a message in the status line: they would not read back as written.
+
+The Data Tree replaces the INI dock. Its shortcut is **Toggle Data Tree Dock** (`bottom_panels/toggle_data_tree_bottom_panel`).
+
+At runtime the file is the same resource, read with the format's own API:
+
+GDScript:
+
+```gdscript
+var ini: INI = load("res://settings.ini")
+print(ini.get_value("This/Is/A", "Test")) # 42, as edited in the Data Tree.
+```
+
+C#:
+
+```csharp
+var ini = GD.Load<Ini>("res://settings.ini");
+GD.Print(ini.GetValue("This/Is/A", "Test")); // 42, as edited in the Data Tree.
+```
+
+C++ (GDExtension):
+
+```cpp
+Ref<INI> ini = ResourceLoader::get_singleton()->load("res://settings.ini");
+UtilityFunctions::print(ini->get_value("This/Is/A", "Test")); // 42, as edited in the Data Tree.
+```
 
 ## Edit cells, rows and columns
 
@@ -86,7 +167,7 @@ Both table docks have a **Filter rows** field in their toolbar. Ctrl+F in the ta
 
 ## Undo, redo and save
 
-The toolbar of every dock has the same buttons: insert and remove rows, undo, redo, save. In the table, Ctrl+Z undoes, Ctrl+Shift+Z redoes and Ctrl+S saves. A file with unsaved edits shows `(*)` in the side bar and the status line.
+The toolbar of every dock has the same buttons: insert and remove rows (values in the Data Tree), undo, redo, save. In the table (and the Data Tree's tree), Ctrl+Z undoes, Ctrl+Shift+Z redoes and Ctrl+S saves. A file with unsaved edits shows `(*)` in the side bar and the status line.
 
 - JSON, YAML, TOML, INI and XML undo to the exact text of the file, comments and formatting included.
 - CSV and catalogs undo edit by edit.
@@ -96,7 +177,7 @@ The status line shows the file, the number of rows and columns, `(*)` and the nu
 
 ## The Script tab stays in sync
 
-Open the same file as text (File > Open as Text in the dock, or the FileSystem context menu). Every table edit, undo and redo shows in the Script tab right away, before you save, and keeps the comments and formatting of the text. Text you type in the Script tab is taken over before the next table edit.
+Open the same file as text (File > Open as Text in the dock, or the FileSystem context menu). Every edit, undo and redo of a dock shows in the Script tab right away, before you save, and keeps the comments and formatting of the text. Text you type in the Script tab is taken over before the next table edit.
 
 ```gdscript
 # Nothing to script: edit res://data/units.json in the Data Tables dock and the Script tab
@@ -177,3 +258,5 @@ The docks are part of the editor: Windows, Linux and macOS, and the Web editor (
 
 - Undo of a text file keeps a copy of the text per edit (as UTF-8): for files of many megabytes, prefer the Script tab.
 - Changes of a database schema clear the undo history of that database.
+- XML keeps no comments or processing instructions in its data: an edit writes the file without them (undo brings them back).
+- INI: a null value can't be set (INI erases a key set to null).

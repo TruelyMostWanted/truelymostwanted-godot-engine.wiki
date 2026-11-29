@@ -20,7 +20,7 @@
 - [Data Grid](Data-Grid)
 - [Data Formats Tree Model](Data-Formats-Tree-Model)
 - [Data Docks](Data-Docks)
-- [INI Dock](INI-Dock)
+
 - [Database Dock](Database-Dock)
 
 **Resource loading and saving**
