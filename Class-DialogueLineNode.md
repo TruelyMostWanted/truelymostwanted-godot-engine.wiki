@@ -1,8 +1,8 @@
 # DialogueLineNode
 
-**Inherits:** [FlowNode](Class-FlowNode) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+**Inherits:** [FlowNode](https://docs.godotengine.org/en/stable/classes/class_flownode.html)
 
-A line of dialogue in a [FlowGraph](Class-FlowGraph): who speaks and what.
+A line of dialogue in a [FlowGraph](https://docs.godotengine.org/en/stable/classes/class_flowgraph.html): who speaks, what, and how it is voiced.
 
 <!-- toc -->
 **Contents**
@@ -11,38 +11,47 @@ A line of dialogue in a [FlowGraph](Class-FlowGraph): who speaks and what.
 2\. [Tutorials](#tutorials)<br>
 3\. [Properties](#properties)<br>
 4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [speaker](#speaker)<br>
-&emsp;5.2\. [speaker_name](#speaker_name)<br>
-&emsp;5.3\. [subtitle](#subtitle)<br>
-&emsp;5.4\. [text](#text)<br>
-&emsp;5.5\. [translation_context](#translation_context)<br>
-&emsp;5.6\. [voice](#voice)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [get_translated_speaker_name](#get_translated_speaker_name)<br>
-&emsp;6.2\. [get_translated_text](#get_translated_text)
+5\. [Enumerations](#enumerations)<br>
+&emsp;5.1\. [enum VoiceSource](#enum-voicesource)<br>
+&emsp;5.2\. [enum AdvanceMode](#enum-advancemode)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [advance_delay](#advance_delay)<br>
+&emsp;6.2\. [advance_mode](#advance_mode)<br>
+&emsp;6.3\. [count_variable](#count_variable)<br>
+&emsp;6.4\. [portrait_path](#portrait_path)<br>
+&emsp;6.5\. [speaker](#speaker)<br>
+&emsp;6.6\. [text](#text)<br>
+&emsp;6.7\. [translation_context](#translation_context)<br>
+&emsp;6.8\. [voice_path](#voice_path)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [get_translated_speaker_name](#get_translated_speaker_name)<br>
+&emsp;7.2\. [get_translated_text](#get_translated_text)<br>
+&emsp;7.3\. [get_voice_source](#get_voice_source)<br>
+&emsp;7.4\. [load_voice](#load_voice)<br>
+&emsp;7.5\. [to_subtitle](#to_subtitle)
 <!-- /toc -->
 
 ## Description
 
-A dialogue line node holds one line of a dialogue: the `speaker`, the `text` and optionally a `voice` recording and a `subtitle`. It has the flow input `in` and the flow output `out`.
+A dialogue line node holds one line of a dialogue: the `speaker` (an id of `SubtitleServer.speakers`), the `text` and optionally a recorded voice (`voice_path`) and a portrait for this line (`portrait_path`). It has the flow input `in` and the flow output `out`.
 
-At runtime the node waits (`FlowGraphPlayback.ENTER_RESULT_WAIT`). The game's dialogue UI shows the line when [`FlowGraphPlayback.node_waiting`](Class-FlowGraphPlayback#node_waiting) reports it and calls [`FlowGraphPlayback.advance()`](Class-FlowGraphPlayback#advance) when the player continues. The engine has no dialogue UI node; the game builds its own. Because the waiting state lives in the playback, [`FlowGraphPlayback.set_state()`](Class-FlowGraphPlayback#set_state) shows the same line again after loading a savegame.
+At runtime the node waits (`FlowGraphPlayback.ENTER_RESULT_WAIT`). The game's dialogue UI shows the line when `FlowGraphPlayback.node_waiting` reports it and calls `FlowGraphPlayback.advance()` when the player continues. With `ADVANCE_MODE_AFTER_VOICE` the line continues by itself. Because the waiting state lives in the playback, `FlowGraphPlayback.set_state()` shows the same line again after loading a savegame.
 
-**Translation.** `text` is either the sentence itself or a translation key such as `SHOP_HELLO` for a CSV translation. `get_translated_text()` translates it with `Object.tr()` and `translation_context`. The texts of a graph saved as `.tres`, `.res` or `.mmd` are collected by the POT generation of the project settings (Localization > POT Generation). Text with variables is formatted by the UI, for example with `String.format()` and the blackboard variables.
+**Voice.** `get_voice_source()` tells how the line is voiced: the recorded [AudioStream](https://docs.godotengine.org/en/stable/classes/class_audiostream.html) of `voice_path`, else the `DialogueSpeaker.tts_persona` of the speaker, else text only. Recorded audio always wins. The voice is a path and is loaded only when the line is shown (`load_voice()`), so a graph with many voiced lines stays small. A [FlowGraphPlayer](https://docs.godotengine.org/en/stable/classes/class_flowgraphplayer.html) voices waiting lines by itself: recorded voices on its `FlowGraphPlayer.voice_player`, text to speech through [TTSServer](https://docs.godotengine.org/en/stable/classes/class_ttsserver.html). Without a [FlowGraphPlayer](https://docs.godotengine.org/en/stable/classes/class_flowgraphplayer.html), the game voices lines on `FlowGraphPlayback.node_waiting`.
+
+**Translation.** `text` is either the sentence itself or a translation key. `get_translated_text()` translates it in the `subtitles` locale channel (see `TranslationServer.set_locale_for()`), picks the plural form by `count_variable` and fills `{name}` placeholders from the blackboard and [TextInsertionServer](https://docs.godotengine.org/en/stable/classes/class_textinsertionserver.html). Project translations (Project Settings > Localization) are used too, for the `subtitles` locale. The texts of a graph saved as `.tres`, `.res` or `.mmd` are collected by the POT generation of the project settings (Localization > POT Generation), with a comment for translators that names the speaker, the voice file and the plural variable; a line with `count_variable` gets its text as plural id, so translators can write plural forms.
 
 **GDScript**
 ```gdscript
 func _on_node_waiting(node_id: int, node: FlowNode) -> void:
 	if node is DialogueLineNode:
 		name_label.text = node.get_translated_speaker_name()
-		text_label.text = node.get_translated_text().format(playback.get_blackboard().variables)
-		if node.voice:
-			voice_player.stream = node.voice
-			voice_player.play()
+		if not node.portrait_path.is_empty():
+			portrait.texture = load(node.portrait_path)
+		text_label.text = node.get_translated_text(flow_player.get_playback().get_blackboard())
 
 func _on_continue_pressed() -> void:
-	playback.advance()
+	flow_player.get_playback().advance()
 ```
 
 **C#**
@@ -52,13 +61,13 @@ private void OnNodeWaiting(long nodeId, FlowNode node)
 	if (node is DialogueLineNode line)
 	{
 		_nameLabel.Text = line.GetTranslatedSpeakerName();
-		_textLabel.Text = line.GetTranslatedText();
+		_textLabel.Text = line.GetTranslatedText(_flowPlayer.GetPlayback().GetBlackboard());
 	}
 }
 
 private void OnContinuePressed()
 {
-	_playback.Advance();
+	_flowPlayer.GetPlayback().Advance();
 }
 ```
 
@@ -85,72 +94,142 @@ void Dialogue::_on_continue_pressed() {
 
 | Type | Name | Default |
 |---|---|---|
+| `float` | [advance_delay](#advance_delay) | `0.0` |
+| `AdvanceMode` | [advance_mode](#advance_mode) | `0` |
+| `StringName` | [count_variable](#count_variable) | `&""` |
+| `String` | [portrait_path](#portrait_path) | `""` |
 | `StringName` | [speaker](#speaker) | `&""` |
-| `String` | [speaker_name](#speaker_name) | `""` |
-| `Subtitle` | [subtitle](#subtitle) |  |
 | `String` | [text](#text) | `""` |
 | `StringName` | [translation_context](#translation_context) | `&""` |
-| `AudioStream` | [voice](#voice) |  |
+| `String` | [voice_path](#voice_path) | `""` |
 
 ## Methods
 
 | Return | Signature |
 |---|---|
 | `String` | [get_translated_speaker_name](#get_translated_speaker_name)() const |
-| `String` | [get_translated_text](#get_translated_text)() const |
+| `String` | [get_translated_text](#get_translated_text)(blackboard: `FlowBlackboard` = `null`) const |
+| `VoiceSource` | [get_voice_source](#get_voice_source)() const |
+| `AudioStream` | [load_voice](#load_voice)() const |
+| `Subtitle` | [to_subtitle](#to_subtitle)(duration: `float` = `-1.0`) const |
+
+## Enumerations
+
+### enum VoiceSource
+
+| Constant | Value | Description |
+|---|---|---|
+| `VOICE_SOURCE_NONE` | 0 | The line has no voice: text only. |
+| `VOICE_SOURCE_STREAM` | 1 | The recorded [AudioStream](https://docs.godotengine.org/en/stable/classes/class_audiostream.html) of `voice_path`. |
+| `VOICE_SOURCE_TTS` | 2 | Text to speech with the speaker's persona: `TTSServer.speak_with_persona()` with the speaker id. Without a speech engine on the platform the line stays text only. |
+| `VOICE_SOURCE_MAX` | 3 | Represents the size of the `VoiceSource` enum. |
+
+### enum AdvanceMode
+
+| Constant | Value | Description |
+|---|---|---|
+| `ADVANCE_MODE_INPUT` | 0 | The line waits until the game calls `FlowGraphPlayback.advance()`. |
+| `ADVANCE_MODE_AFTER_VOICE` | 1 | The line continues by itself `advance_delay` seconds after its voice ends (the stream's `finished` signal or `TTSServer.utterance_ended`); a line without voice waits `advance_delay`. The end of the voice is known only when a [FlowGraphPlayer](https://docs.godotengine.org/en/stable/classes/class_flowgraphplayer.html) voices the line; otherwise only `advance_delay` counts. A line without voice and with a delay of `0` continues on the next frame (the node shows a configuration warning). A looping voice never ends: the line then waits for `FlowGraphPlayback.advance()`. `FlowGraphPlayback.advance()` still continues at once. |
+| `ADVANCE_MODE_MAX` | 2 | Represents the size of the `AdvanceMode` enum. |
 
 ## Property Descriptions
+
+### advance_delay
+`float` **advance_delay** = `0.0`
+- `void set_advance_delay(value: float)`
+- `float get_advance_delay()`
+
+Seconds to wait after the voice ends before the line continues, with `ADVANCE_MODE_AFTER_VOICE`. A line without voice waits only this long. Not negative.
+
+### advance_mode
+`AdvanceMode` **advance_mode** = `0`
+- `void set_advance_mode(value: AdvanceMode)`
+- `AdvanceMode get_advance_mode()`
+
+How the line continues. See `AdvanceMode`.
+
+### count_variable
+`StringName` **count_variable** = `&""`
+- `void set_count_variable(value: StringName)`
+- `StringName get_count_variable()`
+
+The blackboard variable whose value picks the plural form of `text` (a key with plural forms in a [TextLocalizationCatalog](https://docs.godotengine.org/en/stable/classes/class_textlocalizationcatalog.html), or a plural message of a [Translation](https://docs.godotengine.org/en/stable/classes/class_translation.html)). If the blackboard has no such variable, the value of the [TextInsertionServer](https://docs.godotengine.org/en/stable/classes/class_textinsertionserver.html) placeholder of that name is used. Empty means no plural.
+
+### portrait_path
+`String` **portrait_path** = `""`
+- `void set_portrait_path(value: String)`
+- `String get_portrait_path()`
+
+The portrait ([Texture2D](https://docs.godotengine.org/en/stable/classes/class_texture2d.html)) for this line, for example a facial expression. Empty means the speaker's `DialogueSpeaker.portrait_path`. A path, so portraits are loaded only when shown.
 
 ### speaker
 `StringName` **speaker** = `&""`
 - `void set_speaker(value: StringName)`
 - `StringName get_speaker()`
 
-The id of the speaker for the game, for example to pick a portrait, a color or a voice bus. Not shown to the player; see `speaker_name`.
-
-### speaker_name
-`String` **speaker_name** = `""`
-- `void set_speaker_name(value: String)`
-- `String get_speaker_name()`
-
-The name of the speaker as shown to the player. Translatable, see `get_translated_speaker_name()`.
-
-### subtitle
-`Subtitle` **subtitle**
-- `void set_subtitle(value: Subtitle)`
-- `Subtitle get_subtitle()`
-
-Optional subtitles for `voice`, for example to show the line in sync with the recording.
+The id of a [DialogueSpeaker](https://docs.godotengine.org/en/stable/classes/class_dialoguespeaker.html) in `SubtitleServer.speakers`: it gives the name, color, portrait and text-to-speech voice of the line. The Inspector suggests these ids.
 
 ### text
 `String` **text** = `""`
 - `void set_text(value: String)`
 - `String get_text()`
 
-The text of the line, or a translation key. An empty text is a configuration warning.
+The text of the line, or a translation key. May contain `{name}` placeholders. An empty text is a configuration warning.
 
 ### translation_context
 `StringName` **translation_context** = `&""`
 - `void set_translation_context(value: StringName)`
 - `StringName get_translation_context()`
 
-The translation context of `text` and `speaker_name`, for texts that are the same in the source language but need different translations.
+The translation context of `text`, for texts that are the same in the source language but need different translations.
 
-### voice
-`AudioStream` **voice**
-- `void set_voice(value: AudioStream)`
-- `AudioStream get_voice()`
+### voice_path
+`String` **voice_path** = `""`
+- `void set_voice_path(value: String)`
+- `String get_voice_path()`
 
-Optional voice recording of the line. The node does not play it; the dialogue UI does.
+The recorded voice of the line (an [AudioStream](https://docs.godotengine.org/en/stable/classes/class_audiostream.html) file, saved as `uid://`). Loaded when the line is shown, see `load_voice()`. Its subtitles come from `AudioStream.subtitle_path` or a sidecar file. Empty means text-to-speech or text only, see `get_voice_source()`.
 
 ## Method Descriptions
 
 ### get_translated_speaker_name
 `String` **get_translated_speaker_name**() const
 
-Returns `speaker_name` translated with `translation_context`, or `speaker` if `speaker_name` is empty.
+Returns `DialogueSpeaker.get_translated_name()` of the speaker with the id `speaker` in `SubtitleServer.speakers`, or `speaker` itself if there is none.
 
 ### get_translated_text
-`String` **get_translated_text**() const
+`String` **get_translated_text**(blackboard: `FlowBlackboard` = `null`) const
 
-Returns `text` translated with `translation_context` through `Object.tr()`. Returns `text` unchanged if there is no translation for the current locale.
+Returns `text` translated with `translation_context` in the `subtitles` locale channel: Godot's [Translation](https://docs.godotengine.org/en/stable/classes/class_translation.html)s of the domain `subtitles` and the [TextLocalizationServer](https://docs.godotengine.org/en/stable/classes/class_textlocalizationserver.html) catalogs of that channel. If they have no message for it, the project translations of the main domain (Project Settings > Localization, for example PO files made from the POT) are read for the `subtitles` locale, then for the fallback locale. If `count_variable` is set, the plural form for its value is used. `{name}` placeholders are filled from the variables of `blackboard` first, then from [TextInsertionServer](https://docs.godotengine.org/en/stable/classes/class_textinsertionserver.html). Returns `text` with its placeholders filled if there is no translation.
+
+**GDScript**
+```gdscript
+# Catalog key "DLG_COINS": "You found {coins} coin." / "You found {coins} coins."
+line.text = "DLG_COINS"
+line.count_variable = &"coins"
+blackboard.set_variable(&"coins", 3)
+print(line.get_translated_text(blackboard)) # You found 3 coins.
+```
+
+**C#**
+```csharp
+line.Text = "DLG_COINS";
+line.CountVariable = "coins";
+blackboard.SetVariable("coins", 3);
+GD.Print(line.GetTranslatedText(blackboard)); // You found 3 coins.
+```
+
+### get_voice_source
+`VoiceSource` **get_voice_source**() const
+
+Returns how the line is voiced, in this order: `VOICE_SOURCE_STREAM` if `voice_path` is set, `VOICE_SOURCE_TTS` if the speaker in `SubtitleServer.speakers` has a `DialogueSpeaker.tts_persona`, otherwise `VOICE_SOURCE_NONE`.
+
+### load_voice
+`AudioStream` **load_voice**() const
+
+Loads the [AudioStream](https://docs.godotengine.org/en/stable/classes/class_audiostream.html) of `voice_path`, or returns `null` if it is empty. The file of the `audio` locale is loaded when a [ResourceLocalizationServer](https://docs.godotengine.org/en/stable/classes/class_resourcelocalizationserver.html) catalog lists one for the path.
+
+### to_subtitle
+`Subtitle` **to_subtitle**(duration: `float` = `-1.0`) const
+
+Returns a new [Subtitle](https://docs.godotengine.org/en/stable/classes/class_subtitle.html) with one `SubtitleSegment.KIND_DIALOG` segment from `0` to `duration` seconds, with `text`, `translation_context` and `speaker`. A negative `duration` is the length of the voice (`load_voice()`), or `0` without one. The text is the raw key or sentence and `Subtitle.auto_translate` is enabled: [SubtitleServer](https://docs.godotengine.org/en/stable/classes/class_subtitleserver.html) translates it in the `subtitles` channel when it is shown, and a saved subtitle file keeps the source text. Placeholders and plural forms are not applied; use `get_translated_text()` for them. Use it to show a text-to-speech line, which has no timed subtitle file, in a [SubtitleLabel](https://docs.godotengine.org/en/stable/classes/class_subtitlelabel.html).

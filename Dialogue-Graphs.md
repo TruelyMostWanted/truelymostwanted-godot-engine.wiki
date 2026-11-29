@@ -11,6 +11,8 @@ To follow along, open the folder `dialogue-graphs/` of the [test project](https:
 
 1\. [First dialogue in 10 steps](#first-dialogue-in-10-steps)<br>
 2\. [Lines](#lines)<br>
+&emsp;2.1\. [Voice](#voice)<br>
+&emsp;2.2\. [Auto-advance](#auto-advance)<br>
 3\. [Choices and options](#choices-and-options)<br>
 4\. [Events, branches and variables](#events-branches-and-variables)<br>
 5\. [Save and restore](#save-and-restore)<br>
@@ -28,7 +30,7 @@ Goal: a merchant says hello, the player can buy a sword (needs 10 gold), ask for
 1. **Create a FlowGraph resource** (FileSystem > New Resource > `FlowGraph`), save it as `res://shop.tres`.
 2. **Declare a variable** `gold` (`int`, default `5`) in `FlowGraph.variables`. Conditions read it by name.
 3. **Add a Start node** ([FlowStartNode](Class-FlowStartNode)).
-4. **Add a DialogueLineNode**: `speaker = merchant`, `speaker_name = "Merchant"`, `text = "Welcome, traveler!"`. Connect `Start.out` to `in`.
+4. **Add a DialogueLineNode**: `speaker = merchant` (a [DialogueSpeaker](Class-DialogueSpeaker) id, see [Dialogue Speakers](Dialogue-Speakers)), `text = "Welcome, traveler!"`. Connect `Start.out` to `in`.
 5. **Add a DialogueChoiceNode** and three options (the **Add Option** button on the node adds one with its own output; set the details in the inspector): `buy` ("Buy a sword", condition `gold >= 10`), `chat` ("Any news?", `once` on), and one without a name ("Bye", no condition: the fallback). Connect `line.out` to `in`.
 6. **Add two End nodes** ([FlowEndNode](Class-FlowEndNode)) named `bought` and `bye`.
 7. **Connect the outputs**: `buy` to `bought`, `option_2` (the unnamed option) to `bye`. A node can't connect to itself, so connect `chat` to a news line, and the news line back to the choice `in`.
@@ -56,7 +58,6 @@ func make_shop_graph() -> FlowGraph:
 
 	var hello := DialogueLineNode.new()
 	hello.speaker = &"merchant"
-	hello.speaker_name = "Merchant"
 	hello.text = "Welcome, traveler!"
 	var hello_id := graph.add_node(hello)
 
@@ -117,7 +118,7 @@ func _on_node_waiting(_node_id: int, node: FlowNode) -> void:
 	continue_button.visible = node is DialogueLineNode
 	if node is DialogueLineNode:
 		speaker_label.text = node.get_translated_speaker_name()
-		text_label.text = node.get_translated_text().format(player.get_playback().get_blackboard().get_variables())
+		text_label.text = node.get_translated_text(player.get_playback().get_blackboard())
 	elif node is DialogueChoiceNode:
 		var exits := player.get_playback().get_available_exits()
 		for i in exits.size():
@@ -141,7 +142,6 @@ public static FlowGraph MakeShopGraph()
     int hello = graph.AddNode(new DialogueLineNode
     {
         Speaker = "merchant",
-        SpeakerName = "Merchant",
         Text = "Welcome, traveler!",
     });
     var choice = new DialogueChoiceNode
@@ -198,7 +198,7 @@ public partial class DialogueBox : VBoxContainer
         if (node is DialogueLineNode line)
         {
             _speakerLabel.Text = line.GetTranslatedSpeakerName();
-            _textLabel.Text = TextInsertionServer.Insert(line.GetTranslatedText(), _player.GetPlayback().GetBlackboard().Variables);
+            _textLabel.Text = line.GetTranslatedText(_player.GetPlayback().GetBlackboard());
         }
         else if (node is DialogueChoiceNode)
         {
@@ -240,7 +240,6 @@ Ref<FlowGraph> make_shop_graph() {
 	Ref<DialogueLineNode> hello;
 	hello.instantiate();
 	hello->set_speaker("merchant");
-	hello->set_speaker_name("Merchant");
 	hello->set_text("Welcome, traveler!");
 	int hello_id = graph->add_node(hello);
 
@@ -306,7 +305,7 @@ void DialogueBox::_on_node_waiting(int p_node_id, const Ref<FlowNode> &p_node) {
 	continue_button->set_visible(line.is_valid());
 	if (line.is_valid()) {
 		speaker_label->set_text(line->get_translated_speaker_name());
-		text_label->set_text(line->get_translated_text().format(player->get_playback()->get_blackboard()->get_variables()));
+		text_label->set_text(line->get_translated_text(player->get_playback()->get_blackboard()));
 	} else if (Ref<DialogueChoiceNode>(p_node).is_valid()) {
 		TypedArray<FlowExit> exits = player->get_playback()->get_available_exits();
 		for (int i = 0; i < exits.size(); i++) {
@@ -329,17 +328,17 @@ void DialogueBox::_on_finished(int p_end_node_id) {
 
 ## Lines
 
-A [DialogueLineNode](Class-DialogueLineNode) has the ports `in` and `out` and waits until the UI calls `advance()`.
+A [DialogueLineNode](Class-DialogueLineNode) has the ports `in` and `out` and waits until the UI calls `advance()` (or continues by itself, see [Auto-advance](#auto-advance)).
 
-`speaker` is an id for your game (portrait, color, voice bus) and is not shown; `speaker_name` is the name the player sees, translatable, and `get_translated_speaker_name()` falls back to `speaker` when it is empty. `text` holds the sentence or a translation key. `voice` (an `AudioStream`) and `subtitle` (a `Subtitle` for that recording) are for your UI to play and show; the node itself doesn't play them.
+`speaker` is the id of a [DialogueSpeaker](Class-DialogueSpeaker) (name, portrait, color and text-to-speech voice, see [Dialogue Speakers](Dialogue-Speakers)); `get_translated_speaker_name()` returns the speaker's name, or the id for an unknown speaker. `text` holds the sentence or a translation key. `voice_path` is a recorded `AudioStream` and `portrait_path` a `Texture2D` for this line; both are paths and load only when the line is shown.
 
 **GDScript**
 ```gdscript
 var line := DialogueLineNode.new()
 line.speaker = &"merchant"
-line.speaker_name = "Merchant"
 line.text = "Welcome, traveler!"
-line.voice = preload("res://audio/merchant_hello.ogg")
+line.voice_path = "res://audio/merchant_hello.ogg"
+line.portrait_path = "res://portraits/merchant_smile.png"
 ```
 
 **C#**
@@ -347,9 +346,9 @@ line.voice = preload("res://audio/merchant_hello.ogg")
 var line = new DialogueLineNode
 {
     Speaker = "merchant",
-    SpeakerName = "Merchant",
     Text = "Welcome, traveler!",
-    Voice = GD.Load<AudioStream>("res://audio/merchant_hello.ogg"),
+    VoicePath = "res://audio/merchant_hello.ogg",
+    PortraitPath = "res://portraits/merchant_smile.png",
 };
 ```
 
@@ -358,9 +357,61 @@ var line = new DialogueLineNode
 Ref<DialogueLineNode> line;
 line.instantiate();
 line->set_speaker("merchant");
-line->set_speaker_name("Merchant");
 line->set_text("Welcome, traveler!");
-line->set_voice(ResourceLoader::get_singleton()->load("res://audio/merchant_hello.ogg"));
+line->set_voice_path("res://audio/merchant_hello.ogg");
+line->set_portrait_path("res://portraits/merchant_smile.png");
+```
+
+### Voice
+
+`get_voice_source()` tells how a line is voiced, in this order: `VOICE_SOURCE_STREAM` if `voice_path` is set, `VOICE_SOURCE_TTS` if the speaker has a `tts_persona`, otherwise `VOICE_SOURCE_NONE` (text only). A recorded voice always wins. Without a speech engine (for example a browser without voices) a TTS line stays text only.
+
+Set `FlowGraphPlayer.voice_player` to an `AudioStreamPlayer`, `AudioStreamPlayer2D` or `AudioStreamPlayer3D` and the player voices every waiting line before `node_waiting` is emitted: the stream of `load_voice()` on that player, or text to speech with the speaker's persona. The voice stops when the line is left; `is_voicing()` is `true` meanwhile. Text to speech needs no `voice_player`; without it, recorded voices are left to your game. To show a TTS line in a [SubtitleLabel](Class-SubtitleLabel), `to_subtitle(duration)` returns a [Subtitle](Class-Subtitle) with one dialog segment whose text is the raw key when `auto_translate` is on (the label translates it when shown); a negative `duration` (the default) is the voice length. With `CALLBACK_MODE_PROCESS_MANUAL`, call `FlowGraphPlayer.process(delta)` so an `ADVANCE_MODE_AFTER_VOICE` line waits for its voice.
+
+**GDScript**
+```gdscript
+player.voice_player = ^"VoicePlayer" # an AudioStreamPlayer in the scene
+print(line.get_voice_source() == DialogueLineNode.VOICE_SOURCE_STREAM) # true: voice_path is set
+var stream := line.load_voice()
+subtitle_label.subtitle = line.to_subtitle(3.0)
+```
+
+**C#**
+```csharp
+player.VoicePlayer = "VoicePlayer"; // an AudioStreamPlayer in the scene
+GD.Print(line.GetVoiceSource() == DialogueLineNode.VoiceSource.Stream); // true: VoicePath is set
+AudioStream stream = line.LoadVoice();
+subtitleLabel.Subtitle = line.ToSubtitle(3.0);
+```
+
+**C++ (GDExtension)**
+```cpp
+player->set_voice_player(NodePath("VoicePlayer")); // an AudioStreamPlayer in the scene
+bool is_stream = line->get_voice_source() == DialogueLineNode::VOICE_SOURCE_STREAM; // true: voice_path is set
+Ref<AudioStream> stream = line->load_voice();
+subtitle_label->set_subtitle(line->to_subtitle(3.0));
+```
+
+### Auto-advance
+
+`advance_mode` is `ADVANCE_MODE_INPUT` (wait for `advance()`, the default) or `ADVANCE_MODE_AFTER_VOICE`: the line continues `advance_delay` seconds after its voice ends. A line without voice waits only `advance_delay`. The end of the voice is known when `voice_player` voices the line; without it only `advance_delay` counts. A looping voice never ends, so the line waits for `advance()`. `advance()` still continues at once.
+
+**GDScript**
+```gdscript
+line.advance_mode = DialogueLineNode.ADVANCE_MODE_AFTER_VOICE
+line.advance_delay = 0.5
+```
+
+**C#**
+```csharp
+line.AdvanceMode = DialogueLineNode.AdvanceModeEnum.AfterVoice;
+line.AdvanceDelay = 0.5f;
+```
+
+**C++ (GDExtension)**
+```cpp
+line->set_advance_mode(DialogueLineNode::ADVANCE_MODE_AFTER_VOICE);
+line->set_advance_delay(0.5);
 ```
 
 ## Choices and options
@@ -447,9 +498,10 @@ player->get_playback()->set_state(ResourceLoader::get_singleton()->load("user://
 
 - **Text.** `text` and option texts are either a sentence in the source language or a translation key (`SHOP_HELLO`) for CSV translations. There are no separate keys per node.
 - **Context.** `translation_context` on a line and on a choice node separates texts that are equal in the source language but differ in translation.
-- **Read translated.** `line.get_translated_text()` and `line.get_translated_speaker_name()` use `Object.tr()` with the context. Option labels in `get_available_exits()` are already translated.
-- **Variables in text.** Write `"You have {gold} gold."`. The engine does not format it; the UI calls `String.format()` with the blackboard variables, as in the dialogue box above. In C#, which has no `String.format()`, use `TextInsertionServer.Insert(text, variables)`.
-- **POT generation.** Add the graph files (`.tres`, `.res` or `.mmd`) to Project Settings > Localization > POT Generation. The editor collects `text`, `speaker_name` and option texts, with the context and a comment ("Speaker: merchant"). `.mmd` files need the Mermaid loader of [Flow Graph Formats](Flow-Graph-Formats) to load.
+- **Read translated.** `line.get_translated_text(blackboard)` translates in the `subtitles` locale channel (Godot `Translation`s of the domain `subtitles` and the text localization catalogs of that channel). `line.get_translated_speaker_name()` returns the speaker's translated name. Option labels in `get_available_exits()` are already translated, in the `interface` channel.
+- **Placeholders.** Write `"You have {gold} gold."`. `get_translated_text(blackboard)` fills `{name}` from the blackboard variables first, then from `TextInsertionServer`. Option texts of a `DialogueChoiceNode` get the same placeholders.
+- **Plurals.** Set `count_variable` to a blackboard variable (or a `TextInsertionServer` placeholder) and `get_translated_text()` picks the plural form of the catalog entry for its value, for example `"You found {coins} coin."` / `"You found {coins} coins."` with `count_variable = &"coins"`. Empty means no plural.
+- **POT generation.** Add the graph files (`.tres`, `.res` or `.mmd`) to Project Settings > Localization > POT Generation. The editor collects `text` and option texts, with the context and a comment for translators: `Speaker: merchant`, `Voice: <voice_path>` (a `res://` path, also for a `uid://`) and `Plural by: <count_variable>` when set; a plural line gets its text as plural id (`msgid_plural`). PO files made from the POT go to Project Settings > Localization > Translations as usual: line texts that the `subtitles` channel has no translation for are looked up there, for the `subtitles` locale. `.mmd` files need the Mermaid loader of [Flow Graph Formats](Flow-Graph-Formats) to load.
 - **Script node types.** A script that extends `DialogueLineNode` (or any `FlowNode`) adds strings with `_get_translatable_strings()`. They are added to the built-in strings; they do not replace them.
 - **Any resource.** The POT parser (`ResourceTranslationParserPlugin`, editor only, not exposed to scripts) works for any resource with a `get_translatable_strings()` method, native or script. Each entry is `[msgid, msgctxt, plural, comment]`.
 
@@ -524,19 +576,19 @@ Reading a translated text at runtime:
 **GDScript**
 ```gdscript
 TranslationServer.set_locale("de")
-label.text = line.get_translated_text().format(playback.get_blackboard().get_variables())
+label.text = line.get_translated_text(playback.get_blackboard())
 ```
 
 **C#**
 ```csharp
 TranslationServer.SetLocale("de");
-label.Text = TextInsertionServer.Insert(line.GetTranslatedText(), playback.GetBlackboard().Variables);
+label.Text = line.GetTranslatedText(playback.GetBlackboard());
 ```
 
 **C++ (GDExtension)**
 ```cpp
 TranslationServer::get_singleton()->set_locale("de");
-label->set_text(line->get_translated_text().format(playback->get_blackboard()->get_variables()));
+label->set_text(line->get_translated_text(playback->get_blackboard()));
 ```
 
 ## Full example
@@ -589,12 +641,11 @@ void Shop::_ready() {
 
 ### Platforms
 
-Dialogue nodes run on Windows, Linux, macOS, Android, iOS and Web: they are synchronous, use no threads or files, and `voice` and `subtitle` are plain resources. The POT parser is part of the editor and only runs in desktop editors.
+Dialogue nodes run on Windows, Linux, macOS, Android, iOS and Web: they are synchronous, use no threads, and voices and portraits are paths loaded when a line is shown (the load is synchronous on every platform, one stream per shown line, released when the voice is over). On Web, audio starts only after the first user input: before it a recorded voice may never finish, so an `ADVANCE_MODE_AFTER_VOICE` line then waits for `advance()`. Text to speech needs a speech engine of the platform (Windows, macOS, iOS, Android, Web `speechSynthesis`, Linux speech-dispatcher); without one a line stays text only. The POT parser is part of the editor and only runs in desktop editors.
 
 ### Not included
 
 - No dialogue UI node. Build the box from `node_waiting`, `get_available_exits()`, `advance()` and `choose()`.
-- No `DialogueSpeaker` resource. `speaker` is a plain id; the game maps it to portraits, colors or buses.
 - No separate translation keys per node. The sentence or your own key in `text` is the key.
 
 - Previous: [Flow Graph Playback](Flow-Graph-Playback) · Next: [Flow Graph Formats](Flow-Graph-Formats)

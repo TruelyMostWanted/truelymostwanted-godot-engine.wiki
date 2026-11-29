@@ -1,8 +1,8 @@
 # FlowGraphPlayer
 
-**Inherits:** [Node](Class-Node) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+**Inherits:** [Node](https://docs.godotengine.org/en/stable/classes/class_node.html)
 
-Plays a [FlowGraph](Class-FlowGraph) in the scene tree.
+Plays a [FlowGraph](https://docs.godotengine.org/en/stable/classes/class_flowgraph.html) in the scene tree.
 
 <!-- toc -->
 **Contents**
@@ -27,18 +27,23 @@ Plays a [FlowGraph](Class-FlowGraph) in the scene tree.
 &emsp;7.2\. [blackboard](#blackboard)<br>
 &emsp;7.3\. [callback_mode_process](#callback_mode_process)<br>
 &emsp;7.4\. [graph](#graph)<br>
+&emsp;7.5\. [voice_player](#voice_player)<br>
 8\. [Method Descriptions](#method-descriptions)<br>
 &emsp;8.1\. [get_playback](#get_playback)<br>
 &emsp;8.2\. [is_playing](#is_playing)<br>
-&emsp;8.3\. [play](#play)<br>
-&emsp;8.4\. [stop](#stop)
+&emsp;8.3\. [is_voicing](#is_voicing)<br>
+&emsp;8.4\. [play](#play)<br>
+&emsp;8.5\. [process](#process)<br>
+&emsp;8.6\. [stop](#stop)
 <!-- /toc -->
 
 ## Description
 
-A `FlowGraphPlayer` is a thin node around a [FlowGraphPlayback](Class-FlowGraphPlayback) (like [AnimationPlayer](https://docs.godotengine.org/en/stable/classes/class_animationplayer.html) around its animations): it plays `graph`, optionally when it is ready (`autostart`), drives waiting nodes from the scene tree and repeats all signals of the playback. Use `get_playback()` for everything else (choices, travel, variables, save and restore).
+A `FlowGraphPlayer` is a thin node around a [FlowGraphPlayback](https://docs.godotengine.org/en/stable/classes/class_flowgraphplayback.html) (like [AnimationPlayer](https://docs.godotengine.org/en/stable/classes/class_animationplayer.html) around its animations): it plays `graph`, optionally when it is ready (`autostart`), drives waiting nodes from the scene tree and repeats all signals of the playback. Use `get_playback()` for everything else (choices, travel, variables, save and restore).
 
-**Processing.** The player processes only while the current node waits through [`FlowNode._process_waiting()`](Class-FlowNode#_process_waiting) (for example a [FlowWaitNode](Class-FlowWaitNode)); an idle player, or one that waits for the game (a dialog line, a signal), costs nothing per frame. `callback_mode_process` chooses the physics or the idle frame; in `CALLBACK_MODE_PROCESS_MANUAL`, call [`FlowGraphPlayback.process()`](Class-FlowGraphPlayback#process) yourself. Pausing follows [`Node.process_mode`](Class-Node#process_mode).
+**Processing.** The player processes only while the current node waits through `FlowNode._process_waiting()` (for example a [FlowWaitNode](https://docs.godotengine.org/en/stable/classes/class_flowwaitnode.html)); an idle player, or one that waits for the game (a dialog line, a signal), costs nothing per frame. `callback_mode_process` chooses the physics or the idle frame; in `CALLBACK_MODE_PROCESS_MANUAL`, call `process()` yourself. Pausing follows `Node.process_mode`.
+
+**Voices.** The player voices every waiting [DialogueLineNode](https://docs.godotengine.org/en/stable/classes/class_dialoguelinenode.html) by its `DialogueLineNode.get_voice_source()`: the recorded stream on `voice_player`, or text to speech with the speaker's persona. The voice stops when the line is left. Without a voice player, recorded voices are left to the game (`node_waiting`).
 
 **GDScript**
 ```gdscript
@@ -90,6 +95,7 @@ void Dialogue::_on_event(const StringName &p_name, const Array &p_arguments) {
 | `FlowBlackboard` | [blackboard](#blackboard) |  |
 | `CallbackModeProcess` | [callback_mode_process](#callback_mode_process) | `1` |
 | `FlowGraph` | [graph](#graph) |  |
+| `NodePath` | [voice_player](#voice_player) | `NodePath("")` |
 
 ## Methods
 
@@ -97,42 +103,44 @@ void Dialogue::_on_event(const StringName &p_name, const Array &p_arguments) {
 |---|---|
 | `FlowGraphPlayback` | [get_playback](#get_playback)() const |
 | `bool` | [is_playing](#is_playing)() const |
+| `bool` | [is_voicing](#is_voicing)() const |
 | `Error` | [play](#play)(from_id: `int` = `-1`) |
+| `void` | [process](#process)(delta: `float`) |
 | `void` | [stop](#stop)() |
 
 ## Signals
 
 ### event_emitted(name: `StringName`, arguments: `Array`)
 
-Repeats [`FlowGraphPlayback.event_emitted`](Class-FlowGraphPlayback#event_emitted).
+Repeats `FlowGraphPlayback.event_emitted`.
 
 ### finished(end_node_id: `int`)
 
-Repeats [`FlowGraphPlayback.finished`](Class-FlowGraphPlayback#finished).
+Repeats `FlowGraphPlayback.finished`.
 
 ### node_entered(node_id: `int`, node: `FlowNode`)
 
-Repeats [`FlowGraphPlayback.node_entered`](Class-FlowGraphPlayback#node_entered).
+Repeats `FlowGraphPlayback.node_entered`.
 
 ### node_exited(node_id: `int`, node: `FlowNode`)
 
-Repeats [`FlowGraphPlayback.node_exited`](Class-FlowGraphPlayback#node_exited).
+Repeats `FlowGraphPlayback.node_exited`.
 
 ### node_waiting(node_id: `int`, node: `FlowNode`)
 
-Repeats [`FlowGraphPlayback.node_waiting`](Class-FlowGraphPlayback#node_waiting).
+Repeats `FlowGraphPlayback.node_waiting`.
 
 ### started()
 
-Repeats [`FlowGraphPlayback.started`](Class-FlowGraphPlayback#started).
+Repeats `FlowGraphPlayback.started`.
 
 ### stopped()
 
-Repeats [`FlowGraphPlayback.stopped`](Class-FlowGraphPlayback#stopped).
+Repeats `FlowGraphPlayback.stopped`.
 
 ### variable_changed(name: `StringName`, value: `Variant`)
 
-Repeats [`FlowGraphPlayback.variable_changed`](Class-FlowGraphPlayback#variable_changed).
+Repeats `FlowGraphPlayback.variable_changed`.
 
 ## Enumerations
 
@@ -142,7 +150,7 @@ Repeats [`FlowGraphPlayback.variable_changed`](Class-FlowGraphPlayback#variable_
 |---|---|---|
 | `CALLBACK_MODE_PROCESS_PHYSICS` | 0 | Process waiting nodes during physics frames (`Node.NOTIFICATION_INTERNAL_PHYSICS_PROCESS`). |
 | `CALLBACK_MODE_PROCESS_IDLE` | 1 | Process waiting nodes during process frames (`Node.NOTIFICATION_INTERNAL_PROCESS`). |
-| `CALLBACK_MODE_PROCESS_MANUAL` | 2 | Do not process; call [`FlowGraphPlayback.process()`](Class-FlowGraphPlayback#process) yourself. |
+| `CALLBACK_MODE_PROCESS_MANUAL` | 2 | Do not process; call `process()` yourself. |
 | `CALLBACK_MODE_PROCESS_MAX` | 3 | Represents the size of the `CallbackModeProcess` enum. |
 
 ## Property Descriptions
@@ -175,6 +183,18 @@ When waiting nodes are processed.
 
 The graph to play.
 
+### voice_player
+`NodePath` **voice_player** = `NodePath("")`
+- `void set_voice_player(value: NodePath)`
+- `NodePath get_voice_player()`
+
+An [AudioStreamPlayer](https://docs.godotengine.org/en/stable/classes/class_audiostreamplayer.html), [AudioStreamPlayer2D](https://docs.godotengine.org/en/stable/classes/class_audiostreamplayer2d.html) or [AudioStreamPlayer3D](https://docs.godotengine.org/en/stable/classes/class_audiostreamplayer3d.html) for the recorded voices of dialogue lines. A waiting [DialogueLineNode](https://docs.godotengine.org/en/stable/classes/class_dialoguelinenode.html) is voiced before `node_waiting` is emitted:
+
+- `DialogueLineNode.VOICE_SOURCE_STREAM`: `DialogueLineNode.load_voice()` is played on this player. If `voice_player` is empty, the line is not voiced. The stream is released when the voice ends or the line is left.
+- `DialogueLineNode.VOICE_SOURCE_TTS`: `TTSServer.speak_with_persona()` speaks `DialogueLineNode.get_translated_text()` with the speaker's persona, with or without `voice_player`. Without a speech engine the line stays text only.
+
+The voice stops when the line is left (`FlowGraphPlayback.advance()`, a choice, travel or `stop()`) or the player leaves the tree. Text to speech stops with `TTSServer.stop()`, which also ends other speech of the game. For `DialogueLineNode.ADVANCE_MODE_AFTER_VOICE` the `DialogueLineNode.advance_delay` counts from the real end of the voice. On the Web, audio starts only after the first user input: before it a recorded voice may never finish, and an `DialogueLineNode.ADVANCE_MODE_AFTER_VOICE` line waits for `FlowGraphPlayback.advance()`.
+
 ## Method Descriptions
 
 ### get_playback
@@ -185,12 +205,22 @@ Returns the playback of this player.
 ### is_playing
 `bool` **is_playing**() const
 
-Returns `true` while the graph plays. See [`FlowGraphPlayback.is_playing()`](Class-FlowGraphPlayback#is_playing).
+Returns `true` while the graph plays. See `FlowGraphPlayback.is_playing()`.
+
+### is_voicing
+`bool` **is_voicing**() const
+
+Returns `true` while the player voices the waiting line (see `voice_player`): from the start of the voice until the stream finishes, the utterance ends, or the line is left.
 
 ### play
 `Error` **play**(from_id: `int` = `-1`)
 
-Starts `graph` at `from_id`, or at its start node for `-1`. See [`FlowGraphPlayback.start()`](Class-FlowGraphPlayback#start). Returns `ERR_UNCONFIGURED` without a graph.
+Starts `graph` at `from_id`, or at its start node for `-1`. See `FlowGraphPlayback.start()`. Returns `ERR_UNCONFIGURED` without a graph.
+
+### process
+`void` **process**(delta: `float`)
+
+Processes the waiting node by `delta` seconds, like `FlowGraphPlayback.process()`, but holds the time back while the line is voiced (see `is_voicing()`), so a `DialogueLineNode.ADVANCE_MODE_AFTER_VOICE` line waits for the end of its voice. Called by the player itself, except in `CALLBACK_MODE_PROCESS_MANUAL`.
 
 ### stop
 `void` **stop**()
