@@ -37,7 +37,8 @@ Releases are on the [Releases page](https://github.com/TruelyMostWanted/truelymo
 - **`Godot4.8`**: the Godot base version (`4.8`, `4.8.1`).
 - **`beta5`**: the status of the Godot base (`beta5`, `rc1`, `stable`).
 - **`f031fd0`**: the commit (7 characters).
-- **`windows-x86_64`**: platform and variant.
+- **`windows-x86_64`**: the platform.
+- **`_dotnet`** (optional, at the end): the version with C#. Without it, it's the standard version.
 
 | File | Contents |
 |---|---|
