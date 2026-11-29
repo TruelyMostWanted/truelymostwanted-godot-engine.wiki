@@ -249,6 +249,6 @@ Feature checks in GDScript and C# for every feature of this fork are in the [god
 
 ## Download instead
 
-Ready builds of the editors (standard and .NET, Windows, Linux, macOS) and export templates (Windows, Linux, macOS, Web) are on the [releases page](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/releases). Release files are named `Truely-v<truely>_Godot<godot>-<status>_<hash>_<platform>`, e.g. `Truely-v0.1.0_Godot4.8-beta5_f031fd0_win64.zip`; the [Releases](Releases) page explains the names and the version number.
+Ready builds of the editors (standard and .NET, Windows, Linux, macOS) and export templates (Windows, Linux, macOS, Web) are on the [releases page](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/releases). Release files are named `Truely-v<truely>_Godot<godot>-<status>_<hash>_<platform>`, e.g. `Truely-v0.1.0_Godot4.8-beta5_f031fd0_windows-x86_64.zip`; the [Releases](Releases) page explains the names and the version number.
 
 Issue: #266

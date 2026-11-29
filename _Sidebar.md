@@ -10,6 +10,7 @@
 
 **Change the engine**
 - Start here
+  - [Build locally (editor, C#, templates)](How-To-Build-Locally)
   - [Develop a feature from A to Z](How-To-Develop-A-Feature)
 - Classes and code
   - [Add a new Node or Resource](How-To-Nodes-And-Resources)

@@ -50,11 +50,12 @@ Build the engine, change it, and contribute. The how-tos go step by step with re
 
 ### Change the engine
 
-New here? Start with [Develop a feature from A to Z](How-To-Develop-A-Feature): it links every other how-to in the order you need them.
+New here? First [build locally](How-To-Build-Locally), then follow [Develop a feature from A to Z](How-To-Develop-A-Feature): it links every other how-to in the order you need them.
 
 | Area | How-to | Covers |
 |---|---|---|
-| Start here | [Develop a feature from A to Z](How-To-Develop-A-Feature) | issue → branch → code → tests → docs → merge |
+| Start here | [Build locally](How-To-Build-Locally) | editor with C#, glue and packages, export templates, test it |
+|  | [Develop a feature from A to Z](How-To-Develop-A-Feature) | issue → branch → code → tests → docs → merge |
 | Classes and code | [Add a new Node or Resource](How-To-Nodes-And-Resources) | class, bindings, registration, icon, tests |
 |  | [Add a server (singleton)](How-To-Add-A-Server) | shared state, registration, RIDs, threads, C# types |
 |  | [Add a module](How-To-Add-A-Module) | `modules/<name>/`, config.py, init levels, optional builds |
