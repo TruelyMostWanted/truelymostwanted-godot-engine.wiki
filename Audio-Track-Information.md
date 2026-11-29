@@ -40,21 +40,21 @@ For an imported file, the fields of the groups **Track**, **Release**, **Artwork
 
 ![Inspector of an imported WAV: the note that the track information can be edited, then the groups Track, Release, Artwork and Notes with editable fields, while the format properties of the file stay read-only](images/Audio-Track-Information/imported-inspector.png)
 
-1. Select `night_drive.wav` in the FileSystem dock and type `Night Drive (Radio Edit)` into **Title**. The field gets a revert arrow: it now overrides the tag of the file. The editor marks the change as unsaved.
-2. Drag `night_drive.png` from the FileSystem dock onto **Cover** to replace the cover of the file (import option `info/cover`). Only saved textures and image files work here.
-3. **Undo** (Ctrl+Z) takes back one change at a time, **Redo** (Ctrl+Shift+Z) brings it back.
+1. Select `night_drive.wav` in the FileSystem dock and type `Night Drive (Radio Edit)` into **Title**. The field gets a revert arrow: it now overrides the tag of the file. Its name gets a `(*)` until you save, and the editor marks the change as unsaved.
+2. Drag `night_drive.png` from the FileSystem dock onto **Cover** to replace the cover of the file (import option `info/cover`). Only saved textures and image files work here. The override stores the UID of the image, so moving the image keeps it.
+3. **Undo** (Ctrl+Z) takes back one change at a time, **Redo** (Ctrl+Shift+Z) brings it back. After a save, an undo brings back the previous value as an unsaved change; save again to write it.
 4. Press **Save** (Ctrl+S). The editor writes the overrides into the `.import` files of all changed audio files and reimports them at once:
 
    ```ini
    [params]
 
    info/title="Night Drive (Radio Edit)"
-   info/cover="res://audio-track-information/resources/night_drive.png"
+   info/cover="uid://b3k8x2m5n7q1w"
    ```
 
 5. To use the tag of the file again, clear the field (empty text or `0`) or press its revert arrow, and save. For the cover, clear it in its menu.
 
-Quitting without saving drops the changes. Streams that are not imported (`.tres` files, streams built into a scene) have no import options; there the fields are edited directly, as for any other property.
+If the `.import` file cannot be written (read-only, locked), an error toast lists the files and the changes stay unsaved. Quitting without saving drops the changes, and so does moving or deleting the audio file before saving. Streams that are not imported (`.tres` files, streams built into a scene) have no import options; there the fields are edited directly, as for any other property.
 
 ## Override a tag in the Import dock
 
@@ -401,7 +401,7 @@ Details for MP3: `TRCK` and `TPOS` can be `n/total`. For `COMM`, the frame witho
 - `info/read_file_tags`: `false` stores no track info at all.
 - `info/title`, `artist`, `album`, `album_artist`, `genre`, `composer`, `copyright`, `comment`: Override text. Empty keeps the value from the file.
 - `info/track_number`, `track_count`, `disc_number`, `disc_count`, `year`: Override number. `0` keeps the value from the file.
-- `info/cover`: Path of an image (`.png`, `.jpg`, `.webp`, `.svg`, ...) or a `Texture2D` resource that replaces the cover. A PNG, JPEG or WebP file is stored as it is in `cover_data`, anything else as PNG. Empty keeps the cover of the file.
+- `info/cover`: Path or `uid://` of an image (`.png`, `.jpg`, `.webp`, `.svg`, `.bmp`, `.tga`) or a `Texture2D` resource that replaces the cover. A PNG, JPEG or WebP file is stored as it is in `cover_data`. SVG, BMP and TGA files are decoded (also in `--headless --import`) and textures read from their image, both stored as PNG. Empty keeps the cover of the file.
 
 Overrides live in the `.import` file, so they survive re-imports. The Inspector edits them too ([Edit the track information in the Inspector](#edit-the-track-information-in-the-inspector)).
 
