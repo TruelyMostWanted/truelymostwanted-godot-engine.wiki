@@ -16,15 +16,16 @@ To follow along, open the folder `subtitle-player/` of the [test project](https:
 7\. [How the node works](#how-the-node-works)<br>
 8\. [Setting up by hand](#setting-up-by-hand)<br>
 9\. [Sync sources](#sync-sources)<br>
-10\. [Fixing a delay with time_offset](#fixing-a-delay-with-time_offset)<br>
-11\. [Pause and process mode](#pause-and-process-mode)<br>
-12\. [Signals and their order](#signals-and-their-order)<br>
-13\. [Using SubtitlePlayback without a node](#using-subtitleplayback-without-a-node)<br>
-14\. [Overlapping segments](#overlapping-segments)<br>
-15\. [Formatting the text](#formatting-the-text)<br>
-16\. [Performance and platforms](#performance-and-platforms)<br>
-17\. [Further](#further)<br>
-18\. [Measurements](#measurements)
+10\. [Subtitles from animation audio keys](#subtitles-from-animation-audio-keys)<br>
+11\. [Fixing a delay with time_offset](#fixing-a-delay-with-time_offset)<br>
+12\. [Pause and process mode](#pause-and-process-mode)<br>
+13\. [Signals and their order](#signals-and-their-order)<br>
+14\. [Using SubtitlePlayback without a node](#using-subtitleplayback-without-a-node)<br>
+15\. [Overlapping segments](#overlapping-segments)<br>
+16\. [Formatting the text](#formatting-the-text)<br>
+17\. [Performance and platforms](#performance-and-platforms)<br>
+18\. [Further](#further)<br>
+19\. [Measurements](#measurements)
 <!-- /toc -->
 
 ## Give a stream a subtitle file
@@ -339,7 +340,7 @@ Playing, pausing, seeking and stopping the sync node is all the control you need
 
 - `AudioStreamPlayer`, `AudioStreamPlayer2D`, `AudioStreamPlayer3D`: `get_playback_position()`.
 - `VideoStreamPlayer`: `stream_position`.
-- `AnimationPlayer`: `current_animation_position`.
+- `AnimationPlayer`: `current_animation_position`; without `subtitle`, the subtitles of its audio keys (see [Subtitles from animation audio keys](#subtitles-from-animation-audio-keys)).
 - empty: the player's own clock: `play()`, `seek()`, `stop()`, `autoplay`.
 
 The player follows a sync node only while it is playing. Any other node type is an error. With a sync node, `play()`, `seek()` and `stop()` of the subtitle player are not allowed (an error says so): control the sync node instead.
@@ -373,6 +374,102 @@ player->stop();
 ```
 
 Set `autoplay` to start the own clock when the node is ready. It has no effect with a sync node.
+
+## Subtitles from animation audio keys
+
+A cutscene is usually an `Animation` with audio keys for the voices and other tracks for the actions. Give each voice stream its subtitle (`subtitle_path` or a sidecar `.srt`), set the `AnimationPlayer` as `sync_node` and leave `subtitle` empty: the subtitle player shows the subtitles of all audio keys of the current animation at their key times.
+
+```text
+Cutscene "door" (Animation, 12 s)
+  Audio track  VoiceAnna   [anna_door.ogg ......]           <- subtitle_path anna_door.srt
+  Audio track  VoiceBen            [ben_door.ogg ....]      <- subtitle_path ben_door.srt
+  Method track Door                    open() @ 5.43
+SubtitlePlayer.sync_node = AnimationPlayer, subtitle empty -> both subtitles at their key times
+```
+
+In the editor nothing more is needed. In code:
+
+**GDScript**
+```gdscript
+var cutscene := Animation.new()
+cutscene.length = 4.0
+var track: int = cutscene.add_track(Animation.TYPE_AUDIO)
+cutscene.track_set_path(track, "Voice")
+cutscene.audio_track_insert_key(track, 0.5, a)  # a.subtitle_path = line_a.srt: shows from 0.5 s
+cutscene.audio_track_insert_key(track, 2.0, b)  # line_b.srt from 2.0 s
+var library := AnimationLibrary.new()
+library.add_animation(&"cutscene", cutscene)
+var animation_player := AnimationPlayer.new()
+animation_player.add_animation_library(&"", library)
+add_child(animation_player)
+var cutscene_subtitles := SubtitlePlayer.new()
+add_child(cutscene_subtitles)
+cutscene_subtitles.sync_node = cutscene_subtitles.get_path_to(animation_player)
+cutscene_subtitles.segment_changed.connect(_on_voice_segment_changed)
+animation_player.play(&"cutscene")
+animation_player.seek(2.5, true)  # seeking and speed_scale just work
+```
+
+**C#**
+```csharp
+var cutscene = new Animation { Length = 4.0f };
+int track = cutscene.AddTrack(Animation.TrackType.Audio);
+cutscene.TrackSetPath(track, "Voice");
+cutscene.AudioTrackInsertKey(track, 0.5, a); // line_a.srt shows from 0.5 s
+cutscene.AudioTrackInsertKey(track, 2.0, b); // line_b.srt from 2.0 s
+var library = new AnimationLibrary();
+library.AddAnimation("cutscene", cutscene);
+var animationPlayer = new AnimationPlayer();
+animationPlayer.AddAnimationLibrary("", library);
+AddChild(animationPlayer);
+var cutsceneSubtitles = new SubtitlePlayer();
+AddChild(cutsceneSubtitles);
+cutsceneSubtitles.SyncNode = cutsceneSubtitles.GetPathTo(animationPlayer);
+cutsceneSubtitles.SegmentChanged += segment => label.Text = segment?.Text ?? "";
+animationPlayer.Play("cutscene");
+animationPlayer.Seek(2.5, true); // seeking and SpeedScale just work
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/animation.hpp>
+#include <godot_cpp/classes/animation_library.hpp>
+#include <godot_cpp/classes/animation_player.hpp>
+#include <godot_cpp/classes/subtitle_player.hpp>
+
+Ref<Animation> cutscene;
+cutscene.instantiate();
+cutscene->set_length(4.0);
+int track = cutscene->add_track(Animation::TYPE_AUDIO);
+cutscene->track_set_path(track, NodePath("Voice"));
+cutscene->audio_track_insert_key(track, 0.5, a);
+cutscene->audio_track_insert_key(track, 2.0, b);
+Ref<AnimationLibrary> library;
+library.instantiate();
+library->add_animation("cutscene", cutscene);
+AnimationPlayer *animation_player = memnew(AnimationPlayer);
+animation_player->add_animation_library("", library);
+add_child(animation_player);
+SubtitlePlayer *cutscene_subtitles = memnew(SubtitlePlayer);
+add_child(cutscene_subtitles);
+cutscene_subtitles->set_sync_node(cutscene_subtitles->get_path_to(animation_player));
+cutscene_subtitles->connect("segment_changed", callable_mp(this, &MyNode::on_voice_segment_changed));
+animation_player->play("cutscene");
+```
+
+How the keys become one subtitle:
+
+- **Time:** a segment at stream time `t` shows at `key_time + t - start_offset`. The `time_offset` of the stream's subtitle is added first, the `time_offset` of the subtitle player last.
+- **Cut:** only the part of the stream that plays shows: from `start_offset` to the stream length minus `end_offset` (the handles of the key in the Animation dock). A segment outside it is left out.
+- **Overlaps** are kept: two speakers on two tracks, or a voice and a caption for a sound effect. `segment_changed` reports the one that started last, `get_active_segments()` all of them (see [Overlapping segments](#overlapping-segments)).
+- **Which keys:** all keys of enabled audio tracks of `assigned_animation`. Disabled tracks and keys without a stream or subtitle are skipped. An animation without subtitled keys has no subtitle (`get_playback().get_subtitle()` is `null`).
+- **When:** the subtitle is built once when another animation starts (`current_animation_changed`), and again in the next frame after the animation, a key stream or a subtitle emits `changed`: a key moved in the Animation dock, a segment edited in the Subtitles dock, a locale switch. A stop builds nothing. A rebuild changes the subtitle in place and keeps every segment that did not change, so an edit during playback does not make the shown text flicker. Per frame only the position is read, as before.
+- **Translation:** the built subtitle translates its texts in the `subtitles` channel if any of its subtitles has `auto_translate` on.
+- **Explicit subtitle wins:** with `subtitle` set, the player plays that one at the animation position and reads no keys.
+- `get_playback().get_subtitle()` returns the built subtitle; the subtitle player builds it as soon as it has found its sync node (the first frame after `sync_node` is set).
+- An `AnimationTree` is not a sync source: its blended animations have no single time.
+
+In the Animation dock, every audio key whose stream has a subtitle shows its segments as boxes behind the waveform, with the text and a bar in the speaker's color (from the project's [speakers](Dialogue-Speakers), else the accent color). The boxes follow the start and end handles of the key. They are read-only: edit the segments in the [Subtitles dock](Subtitles-Dock). Each track caches the subtitle and the shaped texts of its key streams and drops them when the animation, a stream, a subtitle or the project files change, so scrolling and zooming do not load anything; an edit in the Subtitles dock shows at once.
 
 ## Fixing a delay with time_offset
 
@@ -519,6 +616,7 @@ The playback reports every segment. It does not check `SubtitleServer.enabled` o
 
 - Finding the active segments is a binary search over the start times plus a short scan over overlapping segments. The segments need not be sorted in the `Subtitle`.
 - While nothing changes, a frame emits nothing and allocates no memory; a stopped sync node costs nothing.
+- With an `AnimationPlayer`, the subtitle of the audio keys is built once per animation (and after a `changed`), not per frame; the subtitles are loaded through the `ResourceLoader` cache.
 - Platforms: all, including the Web. Everything runs on the main thread, without threads or files. Audio sync works with the Web sample playback too.
 
 ## Further
@@ -532,8 +630,8 @@ The playback reports every segment. It does not check `SubtitleServer.enabled` o
 **References**
 
 - Classes: [SubtitlePlayer](Class-SubtitlePlayer), [SubtitlePlayback](Class-SubtitlePlayback), [Subtitle](Class-Subtitle), [SubtitleSegment](Class-SubtitleSegment), [SubtitleServer](Class-SubtitleServer), [AudioStream](Class-AudioStream), [AudioStreamPlayer](Class-AudioStreamPlayer), [AudioStreamPlayer2D](Class-AudioStreamPlayer2D), [AudioStreamPlayer3D](Class-AudioStreamPlayer3D), [VideoStream](Class-VideoStream), [VideoStreamPlayer](Class-VideoStreamPlayer)
-- Guide: [Subtitles](Subtitles), [Audio Player and Playlist](Audio-Player-Fades-And-Playlists)
-- Issues: [#322](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/322), [#260](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/260), tracker [#230](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/230)
+- Guide: [Subtitles](Subtitles), [Subtitles Dock](Subtitles-Dock), [Dialogue Speakers](Dialogue-Speakers), [Audio Player and Playlist](Audio-Player-Fades-And-Playlists)
+- Issues: [#485](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/485) (animation audio keys), [#322](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/322), [#260](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/260), tracker [#230](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/230)
 - Test project: [`subtitle-player`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/subtitle-player)
 
 ## Measurements
@@ -549,3 +647,12 @@ Windows 11, editor build, 2026-11-27, headless, 2 runs. 100 `AudioStreamPlayer`s
 - **Following the player costs nothing measurable:** stopped and playing are within the noise. Most of the frame time is the 100 audio players themselves.
 - **A stopped player costs nothing:** the SubtitlePlayer only processes while its player plays or is paused, and reacts to the player's signals otherwise.
 - **Switching subtitles** (new stream, playlist track or crossfade) loads the new file in 25–150 µs, depending on the file cache.
+
+**Subtitles from animation audio keys (#485).** Script: `subtitle-player/scripts/gd/Test.gd` (`_test_audio_keys`), one animation with 50 audio keys on one track, each with a one-segment subtitle.
+
+| Case | Result |
+|---|---|
+| `AnimationPlayer.play()` of the animation, including building its subtitle (GDScript test, first run) | 1077 µs |
+| The same in the C# test (second run, files cached) | 474 µs |
+
+Windows 11, editor build (mono), 2026-11-29, headless. Building is a one-time cost when the animation starts or changes; playing and seeking cost nothing extra.
