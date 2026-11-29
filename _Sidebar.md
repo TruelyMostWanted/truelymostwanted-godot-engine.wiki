@@ -135,6 +135,13 @@
 **Editor**
 - [Folder Colors](Folder-Colors)
 
+**Developer how-tos**
+- [Add a new Node or Resource](How-To-Nodes-And-Resources)
+- [Add a dock](How-To-Add-A-Dock)
+- [Add a main screen tab (2D, 3D, Script, Game)](How-To-Add-A-Main-Screen-Tab)
+- [Change the Inspector of a Resource](How-To-Customize-The-Inspector)
+- [Add a Project Setting](How-To-Add-Project-Settings)
+
 **Class reference**
 - [AccessibilityColorScheme](Class-AccessibilityColorScheme)
 - [AccessibilitySettings](Class-AccessibilitySettings)

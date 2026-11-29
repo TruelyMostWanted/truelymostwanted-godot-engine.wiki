@@ -225,6 +225,12 @@ File formats that `ResourceLoader.load()` and `ResourceSaver.save()` handle at r
 
 ## For contributors
 
+- **Developer how-tos**, step by step with real code of this fork, where the files go, naming, and whether it also works from GDScript, C# and GDExtension:
+  - [Add a new Node or Resource](How-To-Nodes-And-Resources)
+  - [Add a dock](How-To-Add-A-Dock)
+  - [Add a main screen tab (2D, 3D, Script, Game)](How-To-Add-A-Main-Screen-Tab)
+  - [Change the Inspector of a Resource](How-To-Customize-The-Inspector)
+  - [Add a Project Setting](How-To-Add-Project-Settings)
 - [Design-Decisions](Design-Decisions): results of the concept issues.
 - [Template-Guide](Template-Guide) and [Template-Class-Reference](Template-Class-Reference): copy for a new page.
 - Rules: [`truely/CONVENTIONS.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/CONVENTIONS.md), workflow: [`truely/FEATURE-WORKFLOW.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/FEATURE-WORKFLOW.md), order of work: [tracker #32](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/32).
