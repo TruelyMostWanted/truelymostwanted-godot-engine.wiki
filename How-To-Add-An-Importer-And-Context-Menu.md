@@ -124,7 +124,7 @@ float ResourceImporterCSVDataset::get_priority_for_file(const String &p_path) co
 <!-- /embed -->
 
 ## Part A, Step 3: Import options
-- `get_import_options()` uses the `PropertyInfo` hints from [How to add a new Node or Resource](How-To-Nodes-And-Resources#step-3-bind-methods-properties-and-enums).
+- `get_import_options()` uses the `PropertyInfo` hints from [How to add a Resource](How-To-Add-A-Resource#step-3-bind-properties-with-hints).
 
 <!-- embed: editor/import/resource_importer_wav.cpp#L78-L92 -->
 ```cpp
@@ -384,4 +384,4 @@ Context menu:
 - [ ] Item names its target; feedback on failure; undo/redo for changes.
 - [ ] Added with `add_context_menu_plugin()`.
 
-See also: [How to add a file format](How-To-Add-A-File-Format), [How to add a dock](How-To-Add-A-Dock), [How to add a new Node or Resource](How-To-Nodes-And-Resources).
+See also: [How to add a file format](How-To-Add-A-File-Format), [How to add a dock](How-To-Add-A-Dock), [How to choose a class kind](How-To-Nodes-And-Resources).

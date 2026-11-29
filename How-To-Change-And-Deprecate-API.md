@@ -304,4 +304,4 @@ if (itype.is_deprecated) {
 - [ ] `git grep` of the old name returns only compat lines.
 - [ ] Glossary, wiki with redirect, test project, C# glue.
 
-See also: [How to add a new Node or Resource](How-To-Nodes-And-Resources), [How to add Project Settings](How-To-Add-Project-Settings), [How to test and check](How-To-Test-And-Check).
+See also: [How to choose a class kind](How-To-Nodes-And-Resources), [How to add Project Settings](How-To-Add-Project-Settings), [How to test and check](How-To-Test-And-Check).

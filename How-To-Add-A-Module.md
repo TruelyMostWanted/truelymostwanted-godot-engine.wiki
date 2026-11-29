@@ -292,4 +292,4 @@ A module is compiled into the engine. The nearest things outside:
 - [ ] Tests as `tests/*.h`.
 - [ ] Builds and tests pass with `module_<name>_enabled=no`.
 
-See also: [How to add a file format](How-To-Add-A-File-Format), [How to add a Server](How-To-Add-A-Server), [How to add a new Node or Resource](How-To-Nodes-And-Resources).
+See also: [How to add a file format](How-To-Add-A-File-Format), [How to add a Server](How-To-Add-A-Server), [How to choose a class kind](How-To-Nodes-And-Resources).

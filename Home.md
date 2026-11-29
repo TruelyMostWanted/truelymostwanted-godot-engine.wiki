@@ -56,7 +56,11 @@ New here? First [build locally](How-To-Build-Locally), then follow [Develop a fe
 |---|---|---|
 | Start here | [Build locally](How-To-Build-Locally) | editor with C#, glue and packages, export templates, test it |
 |  | [Develop a feature from A to Z](How-To-Develop-A-Feature) | issue → branch → code → tests → docs → merge |
-| Classes and code | [Add a new Node or Resource](How-To-Nodes-And-Resources) | class, bindings, registration, icon, tests |
+| Classes and code | [Choose a class kind](How-To-Nodes-And-Resources) | Node, Resource, RefCounted, Object or internal data; steps every class needs |
+|  | [Add a Resource](How-To-Add-A-Resource) | data you edit, save and share: properties, hints, `changed`, collections |
+|  | [Add a Node](How-To-Add-A-Node) | a thin link to the scene: notifications, NodePaths, signals, warnings |
+|  | [Add a RefCounted](How-To-Add-A-RefCounted) | playback state, typed results, handles; data model under the hood |
+|  | [Understand Variant](How-To-Understand-Variant) | the value type of the engine, its types, and how to extend it |
 |  | [Add a server (singleton)](How-To-Add-A-Server) | shared state, registration, RIDs, threads, C# types |
 |  | [Add a module](How-To-Add-A-Module) | `modules/<name>/`, config.py, init levels, optional builds |
 |  | [Add a file format (loader and saver)](How-To-Add-A-File-Format) | ResourceFormatLoader/Saver, text format registry |

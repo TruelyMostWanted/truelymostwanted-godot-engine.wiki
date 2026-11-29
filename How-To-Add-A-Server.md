@@ -35,7 +35,7 @@ A **server** is one object for the whole game that owns shared state: `AudioServ
 | You need ... | Use |
 |---|---|
 | state the whole game shares (devices, settings, a pool of timers) | **Server** |
-| data you edit in the Inspector and save | Resource, see [How to add a new Node or Resource](How-To-Nodes-And-Resources) |
+| data you edit in the Inspector and save | Resource, see [How to choose a class kind](How-To-Nodes-And-Resources) |
 | something placed in a scene | Node (it may use a server inside, like `Timer` uses `TimerServer`) |
 
 - The server is the **only way** to its state. Nodes and resources ask it; they keep no copy.
@@ -279,4 +279,4 @@ void SceneTree::process_timers(double p_delta, bool p_physics_frame) {
 - [ ] Class reference, `--doctool` without a diff, C# glue regenerated.
 - [ ] Tests in GDScript and C#: [How to test and check](How-To-Test-And-Check).
 
-See also: [How to add a new Node or Resource](How-To-Nodes-And-Resources), [How to add Project Settings](How-To-Add-Project-Settings), [How to add a module](How-To-Add-A-Module), [Settings Servers](Settings-Servers), [Timers](Timers).
+See also: [How to choose a class kind](How-To-Nodes-And-Resources), [How to add Project Settings](How-To-Add-Project-Settings), [How to add a module](How-To-Add-A-Module), [Settings Servers](Settings-Servers), [Timers](Timers).

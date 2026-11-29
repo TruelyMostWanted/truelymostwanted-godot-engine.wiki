@@ -232,4 +232,4 @@ func _exit_tree() -> void:
 - [ ] No "Open in …" buttons.
 - [ ] Playtest: select → dock opens; select something else → dock stays; Ctrl+Z works; no errors in Output.
 
-See also: [How to add a main screen tab](How-To-Add-A-Main-Screen-Tab), [How to add a new Node or Resource](How-To-Nodes-And-Resources).
+See also: [How to add a main screen tab](How-To-Add-A-Main-Screen-Tab), [How to choose a class kind](How-To-Nodes-And-Resources).

@@ -286,4 +286,4 @@ func _enable_plugin() -> void:
 - [ ] Enum values never renumbered.
 - [ ] Editor check: right tab and group, field looks right, tooltip shows, a changed value lands in `project.godot`.
 
-See also: [How to add a new Node or Resource](How-To-Nodes-And-Resources), [How to add an Editor Setting](How-To-Add-Editor-Settings), [Settings Servers](Settings-Servers).
+See also: [How to choose a class kind](How-To-Nodes-And-Resources), [How to add an Editor Setting](How-To-Add-Editor-Settings), [Settings Servers](Settings-Servers).

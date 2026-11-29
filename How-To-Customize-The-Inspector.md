@@ -46,7 +46,7 @@ The Inspector builds itself from the properties of an object. When that is not e
 - Plugin `EditorInspectorPlugin<Class>`, preview `<Class>Preview`, field `EditorProperty<What>`.
 
 ## Level 1: hints, groups, hiding
-- Everything happens in the class, see [How to add a new Node or Resource](How-To-Nodes-And-Resources#step-3-bind-methods-properties-and-enums).
+- Everything happens in the class, see [How to add a Resource](How-To-Add-A-Resource#step-3-bind-properties-with-hints).
 - **Hints** choose the field:
 
 <!-- embed: scene/resources/cutscene.cpp#L218 -->
@@ -301,4 +301,4 @@ public partial class CutsceneInspectorPlugin : EditorInspectorPlugin
 - [ ] Plugin added with `add_inspector_plugin()` by a registered `EditorPlugin`.
 - [ ] Playtest: edit properties, preview follows; Ctrl+Z works; narrow Inspector has no horizontal scroll bar; no errors in Output.
 
-See also: [How to add a dock](How-To-Add-A-Dock), [How to add a new Node or Resource](How-To-Nodes-And-Resources).
+See also: [How to add a dock](How-To-Add-A-Dock), [How to choose a class kind](How-To-Nodes-And-Resources).

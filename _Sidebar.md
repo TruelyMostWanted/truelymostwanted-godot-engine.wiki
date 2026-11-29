@@ -13,7 +13,11 @@
   - [Build locally (editor, C#, templates)](How-To-Build-Locally)
   - [Develop a feature from A to Z](How-To-Develop-A-Feature)
 - Classes and code
-  - [Add a new Node or Resource](How-To-Nodes-And-Resources)
+  - [Choose a class kind: Node, Resource, RefCounted or Object](How-To-Nodes-And-Resources)
+  - [Add a Resource](How-To-Add-A-Resource)
+  - [Add a Node](How-To-Add-A-Node)
+  - [Add a RefCounted (state, results, handles)](How-To-Add-A-RefCounted)
+  - [What is a Variant, and how do you extend it?](How-To-Understand-Variant)
   - [Add a server (singleton)](How-To-Add-A-Server)
   - [Add a module](How-To-Add-A-Module)
   - [Add a file format (loader and saver)](How-To-Add-A-File-Format)

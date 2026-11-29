@@ -273,4 +273,4 @@ gh workflow run runner.yml --ref <branch>
 - [ ] Editor playtest; Output clean.
 - [ ] Results as a comment in the issue.
 
-See also: [How to add a new Node or Resource](How-To-Nodes-And-Resources), [How to change or deprecate an API](How-To-Change-And-Deprecate-API).
+See also: [How to choose a class kind](How-To-Nodes-And-Resources), [How to change or deprecate an API](How-To-Change-And-Deprecate-API).
