@@ -36,14 +36,15 @@ Base class of catalogs that store localized strings per key and locale.
 &emsp;7.15\. [load_from_file](#load_from_file)<br>
 &emsp;7.16\. [load_from_text](#load_from_text)<br>
 &emsp;7.17\. [load_locale](#load_locale)<br>
-&emsp;7.18\. [remove_key](#remove_key)<br>
-&emsp;7.19\. [remove_locale](#remove_locale)<br>
-&emsp;7.20\. [save_to_file](#save_to_file)<br>
-&emsp;7.21\. [set_entry](#set_entry)<br>
-&emsp;7.22\. [set_note](#set_note)<br>
-&emsp;7.23\. [to_text](#to_text)<br>
-&emsp;7.24\. [unload_locale](#unload_locale)<br>
-&emsp;7.25\. [validate](#validate)
+&emsp;7.18\. [move_key](#move_key)<br>
+&emsp;7.19\. [remove_key](#remove_key)<br>
+&emsp;7.20\. [remove_locale](#remove_locale)<br>
+&emsp;7.21\. [save_to_file](#save_to_file)<br>
+&emsp;7.22\. [set_entry](#set_entry)<br>
+&emsp;7.23\. [set_note](#set_note)<br>
+&emsp;7.24\. [to_text](#to_text)<br>
+&emsp;7.25\. [unload_locale](#unload_locale)<br>
+&emsp;7.26\. [validate](#validate)
 <!-- /toc -->
 
 ## Description
@@ -141,6 +142,7 @@ UtilityFunctions::print(lazy->get_text("HELLO", "de")); // Loads "de" only.
 | `Error` | [load_from_file](#load_from_file)(path: `String`) |
 | `Error` | [load_from_text](#load_from_text)(text: `String`, format: `ResourceTextSerializer.Format`, options: `SerializerOptions` = `null`) |
 | `Error` | [load_locale](#load_locale)(locale: `String`) |
+| `void` | [move_key](#move_key)(key: `StringName`, to_row: `int`, context: `StringName` = `&""`) |
 | `void` | [remove_key](#remove_key)(key: `StringName`, context: `StringName` = `&""`) |
 | `void` | [remove_locale](#remove_locale)(locale: `String`) |
 | `Error` | [save_to_file](#save_to_file)(path: `String`) |
@@ -279,6 +281,11 @@ Replaces the content of this catalog with `text` in the text format `format`. Se
 `Error` **load_locale**(locale: `String`)
 
 Reads the texts of `locale` from the `.lcat` file the catalog was loaded from, if they are not in memory yet, and emits `locale_loaded`. Getters such as [`TextLocalizationCatalog.get_text()`](Class-TextLocalizationCatalog#get_text) do this automatically.
+
+### move_key
+`void` **move_key**(key: `StringName`, to_row: `int`, context: `StringName` = `&""`)
+
+Moves the row of `key` with `context` to the row `to_row`, with its texts, plural forms and notes in all locales. The rows between the old and the new place move by one. Undoing a removal in the editor uses it to put a key back at its place.
 
 ### remove_key
 `void` **remove_key**(key: `StringName`, context: `StringName` = `&""`)

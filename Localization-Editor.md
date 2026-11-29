@@ -84,7 +84,7 @@ Click the catalog file once in the FileSystem dock to see this. The list above t
 - the **missing keys per locale** (the first 100, with the number of the rest),
 - **Save POT...** for text catalogs, see [POT and PO files](#pot-and-po-files).
 
-The Inspector has no dock button: the **Localization Table** dock opens by itself with the catalog.
+The Inspector has no dock button: the **Data Tables** dock opens by itself with the catalog ([Data Docks](Data-Docks#translations)).
 
 ## Use a data file as a catalog
 

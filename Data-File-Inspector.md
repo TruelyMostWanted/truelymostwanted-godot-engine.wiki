@@ -1,6 +1,6 @@
 # Data File Inspector
 
-Click a data file (`.csv`, `.tsv`, `.json`, `.yaml`, `.yml`, `.toml`, `.ini`, `.cfg`, `.xml`) in the FileSystem dock and the Inspector shows a compact, read-only view of it: a summary, the parse status, the issues of its [data schema](Data-Schemas) and a preview of the data, instead of nested Array and Dictionary editors. The same view appears for a format resource saved in a `.tres` or embedded in a scene. Each format has its own inspector, so the view shows what fits the format: a table for CSV, sections for INI, elements for XML, documents for YAML, tables for TOML. Editing happens in the text editor and in the docks: [Dataset Dock](Dataset-Dock), [INI Dock](INI-Dock) and the Localization Table ([CSV](CSV)).
+Click a data file (`.csv`, `.tsv`, `.json`, `.yaml`, `.yml`, `.toml`, `.ini`, `.cfg`, `.xml`) in the FileSystem dock and the Inspector shows a compact, read-only view of it: a summary, the parse status, the issues of its [data schema](Data-Schemas) and a preview of the data, instead of nested Array and Dictionary editors. The same view appears for a format resource saved in a `.tres` or embedded in a scene. Each format has its own inspector, so the view shows what fits the format: a table for CSV, sections for INI, elements for XML, documents for YAML, tables for TOML. Editing happens in the text editor and in the docks: [Data Tables dock](Data-Docks), [INI Dock](INI-Dock) and the Localization Table ([CSV](CSV)).
 
 The examples use `json/resources/enemies.json` and `csv/resources/units.csv` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project), and `broken.json` from its folder [`data-file-inspector`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/data-file-inspector).
 
@@ -66,7 +66,7 @@ Every format has its own inspector on the same view. The summary, status, schema
 - **YAML**: The value tree. A file with several documents (`---`) shows one row per document, `Document 1`, `Document 2`, ... of type `Document`, and the summary says `YAML: 3 documents`.
 - **TOML**: The value tree in TOML terms: a table (`[server]`, and inline tables, which the data does not tell apart) has the type `Table`, an array of tables (`[[unit]]`, or an inline array of tables) `Array of Tables`, at every level. The summary counts the top-level tables and keys: `TOML: 2 tables, 1 key`.
 
-The dock that edits the file opens by itself: the [Dataset Dock](Dataset-Dock) for files with a table (CSV, arrays of dictionaries in JSON and YAML, arrays of tables in TOML, XML children of one tag, INI sections), the [INI Dock](INI-Dock) for INI files, the Localization Table for translation CSVs.
+The dock that edits the file opens by itself: the [Data Tables dock](Data-Docks) for files with a table (CSV, arrays of dictionaries in JSON and YAML, arrays of tables in TOML, XML children of one tag, INI sections), the [INI Dock](INI-Dock) for INI files, the Localization Table for translation CSVs.
 
 For this TOML file the summary is `TOML: 2 tables, 1 key`; `server` is a `Table` and `unit` an `Array of Tables` with 2 items:
 
@@ -105,7 +105,7 @@ ghost,unknown,500,maybe
 
 ![Inspector of units.csv: summary CSV 4 rows 4 columns, Schema units_schema.tres 3 issues, the button Validate, three issues and a table with four rows](images/Data-File-Inspector/insp-csv.png)
 
-The [Dataset Dock](Dataset-Dock) shows the same file with the bad cells in red.
+The [Data Tables dock](Data-Docks) shows the same file with the bad cells in red.
 
 **XML** is shown as elements instead of the stored dictionaries: the tag is the key, attributes are children named `@name`, text between elements is `#text`, and an element shows its text, or its attributes when it has no text.
 
@@ -262,7 +262,7 @@ Editor only (Windows, Linux, macOS, and the Android editor). Nothing changes at 
 
 ## Further
 
-- The view is a viewer: edit data files as text ([CSV](CSV), [JSON](JSON), [YAML](YAML), [TOML](TOML), [INI](INI), [XML](XML)), in the [Dataset Dock](Dataset-Dock) (tables), the [INI Dock](INI-Dock) or the Localization Table (translation CSVs).
+- The view is a viewer: edit data files as text ([CSV](CSV), [JSON](JSON), [YAML](YAML), [TOML](TOML), [INI](INI), [XML](XML)), in the [Data Tables dock](Data-Docks) (tables), the [INI Dock](INI-Dock) or the Localization Table (translation CSVs).
 - No class reference: the view has no API of its own. The formats: [TextDataFormat](Class-TextDataFormat), [CSV](Class-CSV), [JSON](Class-JSON), [YAML](Class-YAML), [TOML](Class-TOML), [INI](Class-INI), [XML](Class-XML); the check: [DataSchema](Class-DataSchema), [DataValidation](Class-DataValidation).
 - Test project: [`data-file-inspector`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/data-file-inspector)
 

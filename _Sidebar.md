@@ -19,7 +19,7 @@
 - [Data Tables](Data-Tables)
 - [Data Grid](Data-Grid)
 - [Data Formats Tree Model](Data-Formats-Tree-Model)
-- [Dataset Dock](Dataset-Dock)
+- [Data Docks](Data-Docks)
 - [INI Dock](INI-Dock)
 - [Database Dock](Database-Dock)
 

@@ -150,7 +150,7 @@ Values are text. Edits go through `XMLElement` (`set_attribute()`, `set_text()`,
 
 ### CSV (path form)
 
-A CSV whose header is `Path,Key,Value` is a tree, one row per value; every other CSV is a table (Dataset dock).
+A CSV whose header is `Path,Key,Value` is a tree, one row per value; every other CSV is a table ([Data Tables dock](Data-Docks)).
 
 ```csv
 Path,Key,Value
