@@ -235,6 +235,7 @@
 - [ListSettingsServer](Class-ListSettingsServer)
 - [LoadingScreen](Class-LoadingScreen)
 - [LoadRequest](Class-LoadRequest)
+- [LoadRequestObserver](Class-LoadRequestObserver)
 - [LocaleOptionButton](Class-LocaleOptionButton)
 - [LocalizationCatalog](Class-LocalizationCatalog)
 - [LocalizationServer](Class-LocalizationServer)

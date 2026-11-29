@@ -186,7 +186,7 @@ File formats that `ResourceLoader.load()` and `ResourceSaver.save()` handle at r
 |---|---|---|---|
 | Children of a type: `find_children()` in GDScript, typed `GetChildren<T>()`/`FindChildren<T>()` in C# | [Children of a Type](Children-of-a-Type) | [`Node`](Class-Node) | done |
 | Timers: countdowns, stopwatches, ticks and alerts from one server; the `Timer` node on the server | [Timers](Timers) | [`TimerServer`](Class-TimerServer), [`TimerInfo`](Class-TimerInfo), [`TimerInstance`](Class-TimerInstance), [`Timer`](Class-Timer) | done |
-| Scene transitions: change scenes behind a fading, animated, loading or boot splash screen, with load progress and ready-made templates | [Scene Transitions](Scene-Transitions) | [`TransitionScreen`](Class-TransitionScreen), [`LoadingScreen`](Class-LoadingScreen), [`SplashScreen`](Class-SplashScreen), [`LoadRequest`](Class-LoadRequest), [`SceneTree`](Class-SceneTree) | done |
+| Scene transitions: change scenes behind a fading, animated, loading or boot splash screen, with load progress and ready-made templates | [Scene Transitions](Scene-Transitions) | [`TransitionScreen`](Class-TransitionScreen), [`LoadingScreen`](Class-LoadingScreen), [`SplashScreen`](Class-SplashScreen), [`LoadRequest`](Class-LoadRequest), [`LoadRequestObserver`](Class-LoadRequestObserver), [`SceneTree`](Class-SceneTree) | done |
 
 ## Display
 
