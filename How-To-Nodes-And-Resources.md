@@ -1,333 +1,339 @@
 # How to add a new Node or Resource
 
-This page walks you through adding a new class to the engine itself: a **Resource** (data you edit in the Inspector and save as a file) or a **Node** (something that lives in a scene). It uses a real pair from this fork as the model to copy: [`Cutscene`](Class-Cutscene) (Resource) and [`CutscenePlayer`](Class-CutscenePlayer) (Node), from issue #486.
-
-Code links point to a fixed commit, so the line numbers stay correct even when the files change later.
+A **Resource** is data you edit in the Inspector and save as a file. A **Node** lives in a scene. This page adds one of each, copying the pair [`Cutscene`](Class-Cutscene) (Resource) and [`CutscenePlayer`](Class-CutscenePlayer) (Node) from issue #486.
 
 <!-- toc -->
 **Contents**
 
-1\. [Resource or Node?](#resource-or-node)<br>
-2\. [Where the files go](#where-the-files-go)<br>
-3\. [Names and file layout](#names-and-file-layout)<br>
-4\. [Step by step: a new Resource](#step-by-step-a-new-resource)<br>
-&emsp;4.1\. [Write the header](#write-the-header)<br>
-&emsp;4.2\. [Write the setters](#write-the-setters)<br>
-&emsp;4.3\. [Bind methods, properties and enums](#bind-methods-properties-and-enums)<br>
-&emsp;4.4\. [Register the class](#register-the-class)<br>
-5\. [Step by step: a new Node](#step-by-step-a-new-node)<br>
-6\. [Icon, class reference, tests](#icon-class-reference-tests)<br>
-7\. [Build and check](#build-and-check)<br>
-8\. [Can I do this from GDScript, C# or GDExtension?](#can-i-do-this-from-gdscript-c-or-gdextension)<br>
-9\. [Checklist and common mistakes](#checklist-and-common-mistakes)
+1\. [At a glance](#at-a-glance)<br>
+2\. [Resource or Node?](#resource-or-node)<br>
+3\. [Where the files go](#where-the-files-go)<br>
+4\. [Naming](#naming)<br>
+5\. [Step 1: Write the header](#step-1-write-the-header)<br>
+6\. [Step 2: Write the setters](#step-2-write-the-setters)<br>
+7\. [Step 3: Bind methods, properties and enums](#step-3-bind-methods-properties-and-enums)<br>
+8\. [Step 4: Register the class](#step-4-register-the-class)<br>
+9\. [Step 5: A Node differs in three ways](#step-5-a-node-differs-in-three-ways)<br>
+10\. [Step 6: Icon, class reference, tests](#step-6-icon-class-reference-tests)<br>
+11\. [Step 7: Build and check](#step-7-build-and-check)<br>
+12\. [Watch out](#watch-out)<br>
+13\. [From GDScript, C# or GDExtension?](#from-gdscript-c-or-gdextension)<br>
+14\. [Checklist](#checklist)
 <!-- /toc -->
 
+## At a glance
+1. Pick the kind: data → Resource, lives in the tree → Node.
+2. Write the header and the `.cpp` in the right folder.
+3. Bind methods, properties, enums and signals in `_bind_methods()`.
+4. Register it with `GDREGISTER_CLASS`.
+5. Add icon, class reference XML and a unit test.
+6. Build, regenerate the C# glue, run tests and `--doctool`.
+
 ## Resource or Node?
+Ask one question: **does it need the scene tree?**
 
-Ask yourself one question: **does it need to be in the scene tree?**
+| You want | Use | Example in this fork |
+|---|---|---|
+| Data you edit and save as `.tres` | `Resource` | `Cutscene`, `FlowGraph`, `SpriteSheet` |
+| State of one *use* of the data (time, step) | `RefCounted` (playback) | `FlowGraphPlayback` |
+| `_process`, a transform, a place in the tree | `Node` | `CutscenePlayer`, `SubtitlePlayer` |
+| Shared state for the whole game | Server (singleton) | `PathPrefixServer` |
 
-| You want ... | Use | Example in Godot | Example in this fork |
-|---|---|---|---|
-| Data: edit it in the Inspector, save it as `.tres`, share it between scenes | `Resource` | `Animation`, `AudioStream` | `Cutscene`, `FlowGraph`, `SpriteSheet` |
-| The state of one *use* of that data (current time, current step) | `RefCounted` ("playback") | `AudioStreamPlayback` | `FlowGraphPlayback` |
-| Something that lives in a scene: `_process`, a transform, a place in the tree | `Node` | `AudioStreamPlayer` | `CutscenePlayer`, `SubtitlePlayer` |
-| Shared state for the whole game | Server (singleton) | `AudioServer` | `PathPrefixServer`, settings servers |
-
-Most features are **Resource + Node**: the Resource holds the data, the Node is a *thin* bridge that plays it. Keep the logic out of the Node where you can. The full reasoning is in [`truely/ARCHITECTURE.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/ARCHITECTURE.md) (section 2).
+- Most features are **Resource + Node**: the Resource holds data, the Node is a thin bridge that plays it.
+- Reasoning: [`truely/ARCHITECTURE.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/ARCHITECTURE.md), section 2.
 
 ## Where the files go
+| What | Where |
+|---|---|
+| Resources | [`scene/resources/`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/tree/truely-godot-engine/scene/resources) |
+| Nodes (general) | [`scene/main/`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/tree/truely-godot-engine/scene/main) |
+| Nodes for 2D, 3D, GUI | [`scene/2d/`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/tree/truely-godot-engine/scene/2d), [`scene/3d/`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/tree/truely-godot-engine/scene/3d), [`scene/gui/`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/tree/truely-godot-engine/scene/gui) |
+| Optional feature | [`modules/`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/tree/truely-godot-engine/modules) `<name>/` with its own `register_types.cpp` |
+| Registration | [`scene/register_scene_types.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/scene/register_scene_types.cpp) |
+| Class reference | [`doc/classes/`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/tree/truely-godot-engine/doc/classes) `<Class>.xml` |
+| Icon | [`editor/icons/`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/tree/truely-godot-engine/editor/icons) `<Class>.svg` |
+| Unit tests | [`tests/scene/`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/tree/truely-godot-engine/tests/scene) `test_<name>.cpp` |
 
-| What | Folder | Example |
-|---|---|---|
-| Resources | `scene/resources/` (or a sub-folder like `scene/resources/audio/`) | `scene/resources/cutscene.h` / `.cpp` |
-| Nodes (general) | `scene/main/` | `scene/main/cutscene_player.h` / `.cpp` |
-| Nodes for 2D / 3D / GUI | `scene/2d/`, `scene/3d/`, `scene/gui/` | `scene/gui/locale_option_button.h` |
-| Audio nodes and helpers | `scene/audio/` | `scene/audio/audio_command.h` |
-| A whole optional feature | `modules/<name>/` with its own `register_types.cpp` | `modules/flow_graph/` |
-| Registration | `scene/register_scene_types.cpp` (or the module's `register_types.cpp`) | |
-| Class reference | `doc/classes/<ClassName>.xml` (or `modules/<name>/doc_classes/`) | `doc/classes/Cutscene.xml` |
-| Editor icon | `editor/icons/<ClassName>.svg` | `editor/icons/SubtitlePlayer.svg` |
-| Unit tests | `tests/scene/test_<name>.cpp` | `tests/scene/test_cutscene.cpp` |
+- No build file to edit: every `SCsub` already picks up `*.cpp`. Only a new folder needs an `SCsub` (copy a sibling's).
 
-You don't need to touch any build file: every `SCsub` in these folders already picks up all `*.cpp` files. Only a brand-new folder needs its own `SCsub` (copy one from a sibling folder).
+## Naming
+- Class `PascalCase`, acronyms in capitals (`HTTPRequest`). C# turns them into `HttpRequest` by itself.
+- Files `snake_case`, same name as the class: `cutscene_player.h` + `.cpp`. Header starts with the license block and `#pragma once`.
+- Methods, properties, signals `snake_case`. Bool property `skippable`, getter `is_skippable()`.
+- Enum values `UPPER_SNAKE_CASE` with a shared prefix and a `*_MAX` at the end.
+- No type in the name: `DialogueSpeaker` / `DialogueSpeakers`, never `...List`.
+- Search for clashes first: `grep -rn "class MyName\b" core scene servers modules editor`.
+- More: [`truely/CONVENTIONS.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/CONVENTIONS.md), 1.2 and 1.2a.
 
-## Names and file layout
+## Step 1: Write the header
+- `GDCLASS` first, then public enums, private data with defaults, `_bind_methods()`, setters and getters.
+- Parameters start with `p_`, output parameters with `r_`.
+- A Resource holds **data only**. No timer, no "current position": that goes in the Node or a playback.
 
-- **Class:** `PascalCase`, acronyms in capitals like Godot does (`HTTPRequest`, `TTSServer`). C# turns them into `HttpRequest`, `TtsServer` by itself.
-- **Files:** `snake_case`, same name as the class: `CutscenePlayer` → `cutscene_player.h` + `cutscene_player.cpp`.
-- **Methods, properties, signals:** `snake_case`. Booleans are a property without `is_`, the getter has it: property `skippable`, getter `is_skippable()`.
-- **Enums:** type in `PascalCase`, values in `UPPER_SNAKE_CASE` with a common prefix and a `*_MAX` at the end (`SOURCE_NONE` … `SOURCE_MAX`).
-- **No type in the name:** one thing is singular, a collection is plural: `DialogueSpeaker` / `DialogueSpeakers`, never `...List` or `...Array`.
-- **No name clashes:** before you pick a name, search for it: `grep -rn "class MyName\b" core scene servers modules editor`.
-- **Every file** starts with the Godot license header (copy it from any `.h` file) and the header uses `#pragma once`.
-
-More rules: [`truely/CONVENTIONS.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/CONVENTIONS.md) (section 1.2 and 1.2a).
-
-## Step by step: a new Resource
-
-### Write the header
-
-Open [`scene/resources/cutscene.h` (lines 40–87)](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/12bdcc424dceeba09717d7077c95bfab835d700e/scene/resources/cutscene.h#L40-L87) next to your new file. The shape is always the same:
-
+<!-- embed: scene/resources/cutscene.h#L40-L66 -->
 ```cpp
-#pragma once
-
-#include "core/io/resource.h"
-
 class Cutscene : public Resource {
-	GDCLASS(Cutscene, Resource); // 1. The macro that makes it a Godot class.
+    GDCLASS(Cutscene, Resource);
 
 public:
-	enum Source { // 2. Enums first, public.
-		SOURCE_NONE,
-		SOURCE_ANIMATION,
-		SOURCE_SCENE,
-		SOURCE_VIDEO,
-		SOURCE_MAX,
-	};
+    enum Source {
+        SOURCE_NONE,
+        SOURCE_ANIMATION,
+        SOURCE_SCENE,
+        SOURCE_VIDEO,
+        SOURCE_MAX,
+    };
 
 private:
-	String scene_path; // 3. The data, with defaults.
-	bool skippable = true;
+    String scene_path;
+    StringName animation;
+    String video_path;
+    PackedStringArray video_audio_locales;
+    bool skippable = true;
+    double skip_hold_time = 0.0;
 
 protected:
-	static void _bind_methods(); // 4. Where the API is made visible.
+    static void _bind_methods();
+    void _validate_property(PropertyInfo &p_property) const;
+    static HashMap<StringName, double> _read_scene_animations(const String &p_scene_path, StringName &r_autoplay);
 
 public:
-	void set_skippable(bool p_skippable); // 5. One setter and one getter per property.
-	bool is_skippable() const { return skippable; }
-};
-
-VARIANT_ENUM_CAST(Cutscene::Source); // 6. Needed for every enum you bind.
+    void set_scene_path(const String &p_path);
 ```
+<sub>[`scene/resources/cutscene.h`, lines 40–66](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/resources/cutscene.h#L40-L66)</sub>
+<!-- /embed -->
 
-Things to watch:
+- Every bound enum needs this line, outside the class:
 
-- Parameters start with `p_` (`p_skippable`), output parameters with `r_`.
-- A Resource holds **data only**: no "current position", no timer. That belongs in the Node or a playback object.
+<!-- embed: scene/resources/cutscene.h#L87 -->
+```cpp
+VARIANT_ENUM_CAST(Cutscene::Source);
+```
+<sub>[`scene/resources/cutscene.h`, line 87](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/resources/cutscene.h#L87)</sub>
+<!-- /embed -->
 
-### Write the setters
+## Step 2: Write the setters
+- Every Resource setter calls `emit_changed()`. The Inspector, previews and Nodes listen to it.
 
-Every setter of a Resource calls `emit_changed()`. That signal is how the Inspector, previews and Nodes that use the Resource find out that something changed. See [`cutscene.cpp` (lines 63–66)](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/12bdcc424dceeba09717d7077c95bfab835d700e/scene/resources/cutscene.cpp#L63-L66):
-
+<!-- embed: scene/resources/cutscene.cpp#L63-L66 -->
 ```cpp
 void Cutscene::set_skippable(bool p_skippable) {
-	skippable = p_skippable;
-	emit_changed();
+    skippable = p_skippable;
+    emit_changed();
 }
 ```
+<sub>[`scene/resources/cutscene.cpp`, lines 63–66](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/resources/cutscene.cpp#L63-L66)</sub>
+<!-- /embed -->
 
-### Bind methods, properties and enums
+## Step 3: Bind methods, properties and enums
+- What you bind is the API. GDScript sees it, C# gets it through the glue, GDExtension sees it. Unbound = invisible.
+- Order: methods, then `ADD_PROPERTY` (type, name, hint, setter, getter), then enum constants.
 
-`_bind_methods()` is the API. Whatever you bind here is what GDScript sees directly, what C# gets through the generated glue, and what GDExtension sees. Whatever you **don't** bind does not exist for them. See [`cutscene.cpp` (lines 195–225)](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/12bdcc424dceeba09717d7077c95bfab835d700e/scene/resources/cutscene.cpp#L195-L225):
-
+<!-- embed: scene/resources/cutscene.cpp#L195-L225 -->
 ```cpp
 void Cutscene::_bind_methods() {
-	// 1. Every public method, with the names of its parameters.
-	ClassDB::bind_method(D_METHOD("set_skippable", "skippable"), &Cutscene::set_skippable);
-	ClassDB::bind_method(D_METHOD("is_skippable"), &Cutscene::is_skippable);
-	ClassDB::bind_method(D_METHOD("validate"), &Cutscene::validate);
+    ClassDB::bind_method(D_METHOD("set_scene_path", "path"), &Cutscene::set_scene_path);
+    ClassDB::bind_method(D_METHOD("get_scene_path"), &Cutscene::get_scene_path);
+    ClassDB::bind_method(D_METHOD("set_animation", "animation"), &Cutscene::set_animation);
+    ClassDB::bind_method(D_METHOD("get_animation"), &Cutscene::get_animation);
+    ClassDB::bind_method(D_METHOD("set_video_path", "path"), &Cutscene::set_video_path);
+    ClassDB::bind_method(D_METHOD("get_video_path"), &Cutscene::get_video_path);
+    ClassDB::bind_method(D_METHOD("set_video_audio_locales", "locales"), &Cutscene::set_video_audio_locales);
+    ClassDB::bind_method(D_METHOD("get_video_audio_locales"), &Cutscene::get_video_audio_locales);
+    ClassDB::bind_method(D_METHOD("set_skippable", "skippable"), &Cutscene::set_skippable);
+    ClassDB::bind_method(D_METHOD("is_skippable"), &Cutscene::is_skippable);
+    ClassDB::bind_method(D_METHOD("set_skip_hold_time", "seconds"), &Cutscene::set_skip_hold_time);
+    ClassDB::bind_method(D_METHOD("get_skip_hold_time"), &Cutscene::get_skip_hold_time);
+    ClassDB::bind_method(D_METHOD("get_source"), &Cutscene::get_source);
+    ClassDB::bind_method(D_METHOD("get_video_audio_track"), &Cutscene::get_video_audio_track);
+    ClassDB::bind_method(D_METHOD("get_length"), &Cutscene::get_length);
+    ClassDB::bind_method(D_METHOD("validate"), &Cutscene::validate);
 
-	// 2. Properties: type, name, hint (how the Inspector edits it), then setter and getter.
-	ADD_PROPERTY(PropertyInfo(Variant::STRING, "scene_path", PROPERTY_HINT_FILE, "*.tscn,*.scn"), "set_scene_path", "get_scene_path");
-	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "skippable"), "set_skippable", "is_skippable");
-	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "skip_hold_time", PROPERTY_HINT_RANGE, "0,10,0.05,or_greater,suffix:s"), "set_skip_hold_time", "get_skip_hold_time");
+    ADD_PROPERTY(PropertyInfo(Variant::STRING_NAME, "animation"), "set_animation", "get_animation");
+    ADD_PROPERTY(PropertyInfo(Variant::STRING, "scene_path", PROPERTY_HINT_FILE, "*.tscn,*.scn"), "set_scene_path", "get_scene_path");
+    ADD_PROPERTY(PropertyInfo(Variant::STRING, "video_path", PROPERTY_HINT_FILE, "*.ogv,*.tres,*.res"), "set_video_path", "get_video_path");
+    ADD_PROPERTY(PropertyInfo(Variant::PACKED_STRING_ARRAY, "video_audio_locales", PROPERTY_HINT_TYPE_STRING, vformat("%d/%d:", Variant::STRING, PROPERTY_HINT_LOCALE_ID)), "set_video_audio_locales", "get_video_audio_locales");
+    ADD_PROPERTY(PropertyInfo(Variant::BOOL, "skippable"), "set_skippable", "is_skippable");
+    ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "skip_hold_time", PROPERTY_HINT_RANGE, "0,10,0.05,or_greater,suffix:s"), "set_skip_hold_time", "get_skip_hold_time");
 
-	// 3. Every enum value.
-	BIND_ENUM_CONSTANT(SOURCE_NONE);
-	BIND_ENUM_CONSTANT(SOURCE_ANIMATION);
-	// ...
+    BIND_ENUM_CONSTANT(SOURCE_NONE);
+    BIND_ENUM_CONSTANT(SOURCE_ANIMATION);
+    BIND_ENUM_CONSTANT(SOURCE_SCENE);
+    BIND_ENUM_CONSTANT(SOURCE_VIDEO);
+    BIND_ENUM_CONSTANT(SOURCE_MAX);
 }
 ```
+<sub>[`scene/resources/cutscene.cpp`, lines 195–225](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/resources/cutscene.cpp#L195-L225)</sub>
+<!-- /embed -->
 
-The **hint** decides which field the Inspector shows. The ones you will use most:
+The hint decides the Inspector field:
 
-| Hint | Inspector shows | Hint string example |
+| Hint | Inspector shows | Hint string |
 |---|---|---|
-| none | default field for the type | |
 | `PROPERTY_HINT_RANGE` | slider / spin box | `"0,10,0.05,or_greater,suffix:s"` |
-| `PROPERTY_HINT_ENUM` | drop-down (`OptionButton`) | `"Plain,Godot Variant"` |
-| `PROPERTY_HINT_FILE` | path with a file dialog | `"*.tscn,*.scn"` |
-| `PROPERTY_HINT_DIR` | path with a folder dialog | |
+| `PROPERTY_HINT_ENUM` | drop-down | `"Plain,Godot Variant"` |
+| `PROPERTY_HINT_FILE` / `_DIR` | path + dialog | `"*.tscn,*.scn"` |
 | `PROPERTY_HINT_RESOURCE_TYPE` | resource picker | `"Cutscene"` |
-| `PROPERTY_HINT_NODE_PATH_VALID_TYPES` | node picker limited to a type | `"AnimationPlayer"` |
+| `PROPERTY_HINT_NODE_PATH_VALID_TYPES` | node picker | `"AnimationPlayer"` |
 | `PROPERTY_HINT_INPUT_NAME` | input action picker | `"show_builtin,loose_mode"` |
 
-Property names are also the keys when the Resource is saved as `.tres`, JSON, INI or CSV. Pick them carefully; renaming later breaks saved files.
+- Property names are the keys in `.tres`, JSON, INI and CSV. Renaming later breaks saved files.
+- Hints that change at runtime: override `_validate_property()` and call `notify_property_list_changed()` in the setter it depends on.
 
-To change a hint **at runtime** (for example a list of suggestions that depends on another property), override `_validate_property()`. `Cutscene` does that to suggest the animations of the chosen scene: [`cutscene.cpp` (lines 156–172)](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/12bdcc424dceeba09717d7077c95bfab835d700e/scene/resources/cutscene.cpp#L156-L172). Call `notify_property_list_changed()` in the setter of the property it depends on, so the Inspector asks again.
-
-### Register the class
-
-One line in `register_scene_types()` makes the class known to the engine (you can create it in the Inspector, `ClassDB` knows it, scripts can use it). See [`scene/register_scene_types.cpp` (lines 551–552)](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/12bdcc424dceeba09717d7077c95bfab835d700e/scene/register_scene_types.cpp#L551-L552):
-
+<!-- embed: scene/resources/cutscene.cpp#L156-L172 -->
 ```cpp
-#include "scene/resources/cutscene.h" // at the top, with the other includes
+void Cutscene::_validate_property(PropertyInfo &p_property) const {
+    if (p_property.name != "animation") {
+        return;
+    }
+    // A text field with suggestions (no StringName "&" prefix label): the animations of the scene, if one is set.
+    p_property.hint = PROPERTY_HINT_ENUM_SUGGESTION;
+    if (Engine::get_singleton()->is_editor_hint() && !scene_path.is_empty()) {
+        StringName autoplay;
+        const HashMap<StringName, double> animations = _read_scene_animations(scene_path, autoplay);
+        PackedStringArray names;
+        for (const KeyValue<StringName, double> &kv : animations) {
+            names.push_back(kv.key);
+        }
+        names.sort();
+        p_property.hint_string = String(",").join(names);
+    }
+}
+```
+<sub>[`scene/resources/cutscene.cpp`, lines 156–172](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/resources/cutscene.cpp#L156-L172)</sub>
+<!-- /embed -->
 
+## Step 4: Register the class
+- One line in `register_scene_types()`, plus the include at the top.
+- `GDREGISTER_CLASS`: normal. `GDREGISTER_ABSTRACT_CLASS`: nobody creates it. `GDREGISTER_VIRTUAL_CLASS`: scripts may extend it.
+- Mark your lines with `// Fork: ... (#issue)`. Merges with Godot get easier.
+
+<!-- embed: scene/register_scene_types.cpp#L551-L552 -->
+```cpp
 GDREGISTER_CLASS(Cutscene); // Fork: cutscenes (#486).
 GDREGISTER_CLASS(CutscenePlayer);
 ```
+<sub>[`scene/register_scene_types.cpp`, lines 551–552](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/register_scene_types.cpp#L551-L552)</sub>
+<!-- /embed -->
 
-- `GDREGISTER_CLASS`: normal class you can create.
-- `GDREGISTER_ABSTRACT_CLASS`: a base class nobody should create directly.
-- `GDREGISTER_VIRTUAL_CLASS`: a base class that scripts may extend.
-- Mark your own lines with a short `// Fork: ... (#issue)` comment. It makes merges with Godot much easier.
+## Step 5: A Node differs in three ways
+Header, `_bind_methods()` and registration are the same. See [`scene/main/cutscene_player.h`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/scene/main/cutscene_player.h) and [`.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/scene/main/cutscene_player.cpp).
 
-## Step by step: a new Node
+- **Notifications** replace `_process()` and `_exit_tree()`.
+- Use the `INTERNAL_` variants (`set_process_internal(true)`), so a user script that overrides `_process` cannot switch your logic off.
+- Process only while there is work to do.
 
-A Node is built exactly like a Resource (header, `_bind_methods()`, `GDREGISTER_CLASS`), with three differences. Compare with [`scene/main/cutscene_player.h` (lines 43–112)](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/12bdcc424dceeba09717d7077c95bfab835d700e/scene/main/cutscene_player.h#L43-L112):
-
-**1. It reacts to the scene through notifications.** Instead of `_process()` and `_exit_tree()` like in GDScript, C++ nodes use `_notification()`. See [`cutscene_player.cpp` (lines 349–365)](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/12bdcc424dceeba09717d7077c95bfab835d700e/scene/main/cutscene_player.cpp#L349-L365):
-
+<!-- embed: scene/main/cutscene_player.cpp#L349-L366 -->
 ```cpp
 void CutscenePlayer::_notification(int p_what) {
-	switch (p_what) {
-		case NOTIFICATION_INTERNAL_PROCESS: {
-			// Runs every frame, but only while set_process_internal(true).
-		} break;
-		case NOTIFICATION_EXIT_TREE: {
-			stop();
-		} break;
-	}
+    switch (p_what) {
+        case NOTIFICATION_INTERNAL_PROCESS: {
+            if (!holding || (!playing && !play_queued)) {
+                return;
+            }
+            hold_time += get_process_delta_time();
+            const double ratio = MIN(hold_time / _get_current()->get_skip_hold_time(), 1.0);
+            emit_signal(SNAME("skip_progress"), ratio);
+            if (ratio >= 1.0) {
+                skip();
+            }
+        } break;
+        case NOTIFICATION_EXIT_TREE: {
+            stop();
+        } break;
+    }
 }
 ```
+<sub>[`scene/main/cutscene_player.cpp`, lines 349–366](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/main/cutscene_player.cpp#L349-L366)</sub>
+<!-- /embed -->
 
-Use the `INTERNAL_` variants (`set_process_internal(true)`), not `set_process(true)`. Otherwise a user script on the node that overrides `_process` would turn your logic off. And only process while you have work to do: `CutscenePlayer` only processes while the skip button is held.
+- **NodePaths**, not pointers, point at other nodes. The picker is limited to a type.
 
-**2. It points at other nodes with `NodePath`s**, not with pointers. The Inspector gets a node picker limited to the right type:
-
+<!-- embed: scene/main/cutscene_player.cpp#L393-L394 -->
 ```cpp
-ADD_PROPERTY(PropertyInfo(Variant::OBJECT, "cutscene", PROPERTY_HINT_RESOURCE_TYPE, "Cutscene"), "set_cutscene", "get_cutscene");
 ADD_PROPERTY(PropertyInfo(Variant::NODE_PATH, "animation_player", PROPERTY_HINT_NODE_PATH_VALID_TYPES, "AnimationPlayer"), "set_animation_player", "get_animation_player");
+ADD_PROPERTY(PropertyInfo(Variant::NODE_PATH, "video_player", PROPERTY_HINT_NODE_PATH_VALID_TYPES, "VideoStreamPlayer"), "set_video_player", "get_video_player");
 ```
+<sub>[`scene/main/cutscene_player.cpp`, lines 393–394](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/main/cutscene_player.cpp#L393-L394)</sub>
+<!-- /embed -->
 
-**3. It usually has signals**, so the game can react. See [`cutscene_player.cpp` (lines 399–402)](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/12bdcc424dceeba09717d7077c95bfab835d700e/scene/main/cutscene_player.cpp#L399-L402):
+- **Signals** let the game react. Fire with `emit_signal(SNAME("finished"))`.
 
+<!-- embed: scene/main/cutscene_player.cpp#L399-L402 -->
 ```cpp
 ADD_SIGNAL(MethodInfo("started"));
 ADD_SIGNAL(MethodInfo("skip_progress", PropertyInfo(Variant::FLOAT, "ratio")));
+ADD_SIGNAL(MethodInfo("skipped"));
 ADD_SIGNAL(MethodInfo("finished"));
 ```
+<sub>[`scene/main/cutscene_player.cpp`, lines 399–402](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/main/cutscene_player.cpp#L399-L402)</sub>
+<!-- /embed -->
 
-Fire them with `emit_signal(SNAME("finished"));`. The `SNAME` macro caches the name, so it is cheap to call every frame.
-
-## Icon, class reference, tests
-
-**Icon.** Put a 16×16 SVG named exactly like the class into `editor/icons/` (`editor/icons/CutscenePlayer.svg`). The editor finds it by name. Without one, the class shows the icon of its parent class. Copy the colors from a sibling icon so it fits the theme.
-
-**Class reference.** Every bound class needs `doc/classes/<ClassName>.xml`. You don't write it from scratch: build the engine, then let it generate the skeleton:
+## Step 6: Icon, class reference, tests
+- **Icon:** 16x16 SVG named like the class in [`editor/icons/`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/tree/truely-godot-engine/editor/icons). Without it the parent's icon shows.
+- **Class reference:** build, then generate the skeleton and fill every `<description>` in English. Write `>` as `&gt;`. A second run must show no diff.
+- Model: [`doc/classes/Cutscene.xml`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/doc/classes/Cutscene.xml).
 
 ```bash
 bin/godot.windows.editor.x86_64.mono.exe --headless --doctool .
 ```
 
-Now fill in every empty `<description>` in English. In the XML, write `>` as `&gt;`, even in code examples. Run `--doctool` again: `git status` must not show a new change. If it does, the CI will fail later. See [`doc/classes/Cutscene.xml`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/12bdcc424dceeba09717d7077c95bfab835d700e/doc/classes/Cutscene.xml) as a model.
+- **Test:** `TEST_FORCE_LINK(test_<name>)` is all it takes to be picked up. Model: [`tests/scene/test_cutscene.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/tests/scene/test_cutscene.cpp).
 
-**Unit tests.** Add `tests/scene/test_<name>.cpp`. Copy the top of [`tests/scene/test_cutscene.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/12bdcc424dceeba09717d7077c95bfab835d700e/tests/scene/test_cutscene.cpp#L33-L52): the line `TEST_FORCE_LINK(test_<name>)` is all it takes to be picked up, no list to edit.
-
+<!-- embed: tests/scene/test_cutscene.cpp#L33 -->
 ```cpp
 TEST_FORCE_LINK(test_cutscene)
-
-namespace TestCutscene {
-TEST_CASE("[Cutscene] Source, validation and the voice track of a video") {
-	Ref<Cutscene> cutscene;
-	cutscene.instantiate();
-	CHECK(cutscene->get_source() == Cutscene::SOURCE_NONE);
-}
-} // namespace TestCutscene
 ```
+<sub>[`tests/scene/test_cutscene.cpp`, line 33](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/tests/scene/test_cutscene.cpp#L33)</sub>
+<!-- /embed -->
 
-## Build and check
+## Step 7: Build and check
+1. `./truely/build.ps1 module_mono_enabled=yes`.
+2. Regenerate the glue: `bin/<exe> --headless --generate-mono-glue modules/mono/glue`, then build the assemblies ([`FEATURE-WORKFLOW.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/FEATURE-WORKFLOW.md), section 3).
+3. `bin/<exe> --headless --test --test-case="*Cutscene*"`.
+4. `--doctool` again: no diff.
+5. Editor: **Add Node** / **New Resource** list it with the icon; **F1** shows the reference.
+6. Add GDScript and C# checks in the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project).
 
-1. Build with Mono: `./truely/build.ps1 module_mono_enabled=yes`.
-2. Regenerate the C# glue so C# sees the new class: `bin/<exe> --headless --generate-mono-glue modules/mono/glue`, then build the assemblies (see [`FEATURE-WORKFLOW.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/FEATURE-WORKFLOW.md), section 3).
-3. Run the unit tests: `bin/<exe> --headless --test --test-case="*Cutscene*"`.
-4. Run `--doctool` (see above) — no diff.
-5. Open the editor: **Add Node** must list the node, **New Resource** the resource, both with your icon, and **F1** must show your class reference.
-6. In the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project), add the GDScript and C# checks.
+## Watch out
+- *"Class not found"* → `GDREGISTER_CLASS` missing, or its file was not rebuilt.
+- *Property is not saved* → no setter/getter pair in `ADD_PROPERTY`.
+- *C# misses the new method* → glue not regenerated.
+- *CI "Check for class reference updates"* → `--doctool` diff not committed.
 
-## Can I do this from GDScript, C# or GDExtension?
+## From GDScript, C# or GDExtension?
+Yes, all three add Nodes and Resources. They live in *your project*, not in the engine.
 
-Yes, all three can add new Nodes and Resources. They show up in **Add Node** / **New Resource** like engine classes. The difference: they live in *your project* (or your extension), not in the engine, so every other project doesn't get them for free.
+- **GDScript:** `class_name`, `@icon`, `@export`.
+- **C#:** `[GlobalClass]`, `[Icon]`, `[Export]`, class must be `partial`.
+- **C++ (GDExtension):** same code as the engine (`GDCLASS`, `_bind_methods()`, `ADD_PROPERTY`), registered in your `initialize` function; includes from `godot_cpp/`.
 
-**GDScript**: `class_name` registers the class, `@icon` sets the icon, `@export` makes properties.
 ```gdscript
 @icon("res://icons/cutscene.svg")
 class_name MyCutscene
 extends Resource
 
-@export_file("*.tscn", "*.scn") var scene_path: String
-@export var skippable: bool = true:
-	set(value):
-		skippable = value
-		emit_changed()
+@export var skippable: bool = true
 ```
 
-**C#**: `[GlobalClass]` registers it, `[Icon]` sets the icon, `[Export]` makes properties. The class must be `partial`.
 ```csharp
-using Godot;
-
 [GlobalClass, Icon("res://icons/cutscene.svg")]
 public partial class MyCutscene : Resource
 {
-    [Export(PropertyHint.File, "*.tscn,*.scn")]
-    public string ScenePath { get; set; } = "";
-
-    [Export]
-    public bool Skippable { get; set; } = true;
+    [Export] public bool Skippable { get; set; } = true;
 }
 ```
 
-**C++ (GDExtension)**: almost the same code as in the engine (`GDCLASS`, `_bind_methods()`, `ADD_PROPERTY`), registered in your extension's `initialize` function. Includes come from `godot_cpp/`.
-```cpp
-#include <godot_cpp/classes/resource.hpp>
+- Put it in the **engine** when every game needs it, when it needs unbound internals, or when it is a hot path.
 
-using namespace godot;
-
-class MyCutscene : public Resource {
-	GDCLASS(MyCutscene, Resource);
-
-	bool skippable = true;
-
-protected:
-	static void _bind_methods() {
-		ClassDB::bind_method(D_METHOD("set_skippable", "skippable"), &MyCutscene::set_skippable);
-		ClassDB::bind_method(D_METHOD("is_skippable"), &MyCutscene::is_skippable);
-		ADD_PROPERTY(PropertyInfo(Variant::BOOL, "skippable"), "set_skippable", "is_skippable");
-	}
-
-public:
-	void set_skippable(bool p_skippable) {
-		skippable = p_skippable;
-		emit_changed();
-	}
-	bool is_skippable() const { return skippable; }
-};
-
-// In your register_types.cpp, at MODULE_INITIALIZATION_LEVEL_SCENE:
-// GDREGISTER_CLASS(MyCutscene);
-```
-
-When to put it into the **engine** instead: when every game of ours should have it, when it needs engine internals that are not bound, or when it must be fast in a hot path.
-
-## Checklist and common mistakes
-
-- [ ] Right kind of class (Resource for data, Node only if it lives in the scene)?
-- [ ] Every setter of a Resource calls `emit_changed()`.
-- [ ] Every public method, property, signal and enum value is bound. Unbound = invisible for GDScript, C# and GDExtension.
-- [ ] `VARIANT_ENUM_CAST` for every bound enum, outside the class.
+## Checklist
+- [ ] Right kind: Resource for data, Node only if it lives in the scene.
+- [ ] Every Resource setter calls `emit_changed()`.
+- [ ] Every public method, property, signal and enum value is bound; `VARIANT_ENUM_CAST` per enum.
 - [ ] Registered with `GDREGISTER_CLASS`, include added.
-- [ ] `doc/classes/<Class>.xml` filled in, `--doctool` without a diff.
-- [ ] Icon in `editor/icons/<Class>.svg`.
-- [ ] Unit test with `TEST_FORCE_LINK`.
-- [ ] C# glue regenerated; checks in GDScript **and** C# in the test project.
-- [ ] Entry in [`GLOSSARY.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/GLOSSARY.md), wiki pages `Class-<Class>` and a guide.
-
-Typical errors:
-
-- *"Class not found"* in the editor → `GDREGISTER_CLASS` missing, or the file that contains it was not rebuilt.
-- *Property is not saved* → no setter/getter pair in `ADD_PROPERTY`, or the getter returns a copy that never changes.
-- *C# doesn't know the new method* → glue not regenerated after the build.
-- *CI fails at "Check for class reference updates"* → `--doctool` produced a diff you didn't commit.
+- [ ] `doc/classes/<Class>.xml` filled, `--doctool` without diff.
+- [ ] Icon, unit test with `TEST_FORCE_LINK`.
+- [ ] C# glue regenerated; checks in GDScript **and** C#.
+- [ ] Entry in [`GLOSSARY.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/GLOSSARY.md); wiki pages `Class-<Class>` and a guide.
 
 See also: [How to add a dock](How-To-Add-A-Dock), [How to change the Inspector of a Resource](How-To-Customize-The-Inspector).

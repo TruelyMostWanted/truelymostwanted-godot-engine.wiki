@@ -1,239 +1,307 @@
 # How to change or deprecate an API
 
-Sooner or later a name turns out to be wrong, or a better API replaces an old one. This page shows how to change an API **without breaking** the games, scenes and scripts that already use it: when you may simply rename, when you keep the old name as a deprecated alias, and how old `.tres` files keep loading. All examples are real: the rename `AudioCommandList` → `AudioCommands` (#423, #426) and Godot's own compatibility code.
-
-Code links point to a fixed commit, so the line numbers stay correct even when the files change later.
+Sooner or later a name is wrong, or a better API replaces an old one. This page shows how to change an API **without breaking** the games, scenes and scripts that use it: when you may just rename, when you keep a deprecated alias, and how old `.tres` files keep loading. Real examples: the rename `AudioCommandList` -> `AudioCommands` (#423, #426) and Godot's own compatibility code.
 
 <!-- toc -->
 **Contents**
 
-1\. [How it works](#how-it-works)<br>
-2\. [Which case is mine?](#which-case-is-mine)<br>
-3\. [Where the files go](#where-the-files-go)<br>
-4\. [Step by step](#step-by-step)<br>
-&emsp;4.1\. [Rename a class: old files keep loading](#rename-a-class-old-files-keep-loading)<br>
-&emsp;4.2\. [Rename a method: a deprecated alias](#rename-a-method-a-deprecated-alias)<br>
-&emsp;4.3\. [Rename a Project Setting: still read the old one](#rename-a-project-setting-still-read-the-old-one)<br>
-&emsp;4.4\. [Mark it deprecated in the class reference](#mark-it-deprecated-in-the-class-reference)<br>
-&emsp;4.5\. [Change the signature of a Godot method: compat.inc](#change-the-signature-of-a-godot-method-compatinc)<br>
-&emsp;4.6\. [Test that the old way still works](#test-that-the-old-way-still-works)<br>
-&emsp;4.7\. [Update everything else](#update-everything-else)<br>
-5\. [Our rules](#our-rules)<br>
-6\. [What it means for GDScript, C# and GDExtension](#what-it-means-for-gdscript-c-and-gdextension)<br>
-7\. [Checklist and common mistakes](#checklist-and-common-mistakes)
+1\. [At a glance](#at-a-glance)<br>
+2\. [How it works](#how-it-works)<br>
+3\. [Which case is mine?](#which-case-is-mine)<br>
+4\. [Where the files go](#where-the-files-go)<br>
+5\. [Step 1: Rename a class](#step-1-rename-a-class)<br>
+6\. [Step 2: Rename a method](#step-2-rename-a-method)<br>
+7\. [Step 3: Rename a Project Setting](#step-3-rename-a-project-setting)<br>
+8\. [Step 4: Mark it deprecated in the class reference](#step-4-mark-it-deprecated-in-the-class-reference)<br>
+9\. [Step 5: Change a Godot method signature (compat.inc)](#step-5-change-a-godot-method-signature-compatinc)<br>
+10\. [Step 6: Test the old way](#step-6-test-the-old-way)<br>
+11\. [Step 7: Update everything else](#step-7-update-everything-else)<br>
+12\. [Watch out](#watch-out)<br>
+13\. [From GDScript, C# or GDExtension?](#from-gdscript-c-or-gdextension)<br>
+14\. [Checklist](#checklist)
 <!-- /toc -->
+
+## At a glance
+
+1. Find your case (table below): own unreleased, own released, or a Godot API.
+2. Renamed class? `ClassDB::add_compatibility_class`.
+3. Renamed method? Bind the old name to the new function.
+4. Renamed setting? Still read the old one.
+5. Mark the old thing `deprecated="Use ... instead."` in the class reference.
+6. Changed a Godot method signature? A `.compat.inc` method.
+7. Test the old way; `git grep` the old name; update docs, wiki, glossary, glue.
 
 ## How it works
 
-An API is used in three places, and each one needs its own kind of compatibility:
+An API lives in three places. Each needs its own compatibility:
 
-| Where the old name lives | What breaks if you just rename | What keeps it working |
+| Old name lives in | Breaks if you just rename | What keeps it working |
 |---|---|---|
-| **Saved files** (`.tscn`, `.tres`, `project.godot`) | the file doesn't load, or the value is lost | a *compatibility class* (`ClassDB::add_compatibility_class`), reading the old setting name |
-| **Scripts** (GDScript, C#) | the script doesn't compile | a *deprecated alias*: the old method name is bound to the new function |
-| **GDExtensions** (compiled `.dll`/`.so`) | the extension fails to load | a *compatibility method* (`*.compat.inc`) with the old signature |
+| **Saved files** (`.tscn`, `.tres`, `project.godot`) | file does not load, value lost | a *compatibility class*, reading the old setting name |
+| **Scripts** (GDScript, C#) | script does not compile | a *deprecated alias*: old name bound to the new function |
+| **GDExtensions** (`.dll` / `.so`) | extension fails to load | a *compatibility method* (`*.compat.inc`) with the old signature |
 
-All of that compatibility code sits inside `#ifndef DISABLE_DEPRECATED`. A build with `deprecated=no` drops it, which shows you at once whether anything still depends on the old names.
+- All compatibility code sits inside `#ifndef DISABLE_DEPRECATED`. A build with `deprecated=no` drops it, so you see what still depends on the old names.
 
 ## Which case is mine?
 
-| The API is ... | What to do |
+| The API is ... | Do this |
 |---|---|
-| **our own and not released yet** (only on a feature branch or in `truely-godot-engine` since the last release) | Just rename it. No aliases. Update docs, wiki, glossary and tests in the same issue. |
-| **our own and already released** | Ask the owner. Default: rename, keep old files loading and keep a deprecated alias, as in #426. |
-| **Godot's own API** that our new API replaces | Never remove or rebuild it. Mark it **deprecated** in the class reference, pointing to the new API (example: `TranslationServer` text methods → `TextLocalizationServer`, #339). |
-| **Godot's own method** whose parameters you must change | Avoid it. If you can't: a compatibility method in `<file>.compat.inc`. |
+| **our own, not released** (feature branch, or `truely-godot-engine` since the last release) | Just rename. No aliases. Update docs, wiki, glossary, tests in the same issue. |
+| **our own, released** | Ask the owner. Default: rename, keep old files loading, keep a deprecated alias (as in #426). |
+| **Godot's API** that our new API replaces | Never remove it. Mark it **deprecated**, point to the new API (`TranslationServer` text methods -> `TextLocalizationServer`, #339). |
+| **a Godot method** whose parameters you must change | Avoid it. If you cannot: `<file>.compat.inc`. |
 
-The background is in [`truely/CONVENTIONS.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/CONVENTIONS.md), rules "Ergänzen statt ersetzen" (additive, not destructive) and "Unveröffentlichte API" (section 1.1 and 1.2a).
+Background: [`truely/CONVENTIONS.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/CONVENTIONS.md), "Ergänzen statt ersetzen" and "Unveröffentlichte API" (1.1, 1.2a).
 
 ## Where the files go
 
-| What | Where | Example |
-|---|---|---|
-| Compatibility class (old type name in saved files) | right after `GDREGISTER_CLASS` of the new class, e.g. `scene/register_scene_types.cpp` | `ClassDB::add_compatibility_class("AudioCommandList", "AudioCommands");` |
-| Deprecated alias of a method | `_bind_methods()` of the class | `execute_list` in `scene/audio/audio_mixer_server.cpp` |
-| Old Project Setting name | where the setting is read | `filesystem/resources/preload_lists` in `core/io/resource_database.cpp` |
-| Compatibility methods for GDExtension | `<file>.compat.inc` next to the `.cpp`, included at its top | `editor/inspector/editor_inspector.compat.inc` |
-| Allowed API changes for GDExtension | `misc/extension_api_validation/<version>/GH-<pr>.txt` | |
-| `deprecated="..."` attribute | `doc/classes/<Class>.xml` | `doc/classes/AudioMixerServer.xml` |
-| Test that old files/names still work | the class's test file, inside `#ifndef DISABLE_DEPRECATED` | `tests/scene/test_audio_command.cpp` |
+| What | Where |
+|---|---|
+| Compatibility class | right after `GDREGISTER_CLASS` of the new class, e.g. [`scene/register_scene_types.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/scene/register_scene_types.cpp) |
+| Deprecated method alias | `_bind_methods()`, e.g. [`scene/audio/audio_mixer_server.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/scene/audio/audio_mixer_server.cpp) |
+| Old Project Setting name | where it is read, e.g. [`core/io/resource_database.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/core/io/resource_database.cpp) |
+| Compat methods for GDExtension | `<file>.compat.inc` next to the `.cpp`, e.g. [`editor/inspector/editor_inspector.compat.inc`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/editor/inspector/editor_inspector.compat.inc) |
+| Allowed GDExtension API changes | [`misc/extension_api_validation/`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/tree/truely-godot-engine/misc/extension_api_validation) `<version>/GH-<pr>.txt` |
+| `deprecated="..."` attribute | [`doc/classes/`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/tree/truely-godot-engine/doc/classes) `<Class>.xml` |
+| Test of the old way | the class test file, e.g. [`tests/scene/test_audio_command.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/tests/scene/test_audio_command.cpp) |
 
-## Step by step
+## Step 1: Rename a class
 
-### Rename a class: old files keep loading
+- A `.tres` stores the class name (`[gd_resource type="AudioCommandList" ...]`). One line maps the old name to the new class:
 
-A `.tres` file stores the class name: `[gd_resource type="AudioCommandList" ...]`. After a rename, the loader would not find that class any more. One line maps the old name to the new class, [`scene/register_scene_types.cpp` (lines 1146–1149)](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/12bdcc424dceeba09717d7077c95bfab835d700e/scene/register_scene_types.cpp#L1146-L1149):
-
+<!-- embed: scene/register_scene_types.cpp#L1145-L1149 -->
 ```cpp
-GDREGISTER_CLASS(AudioCommands);
+    GDREGISTER_CLASS(AudioCommands);
 #ifndef DISABLE_DEPRECATED
-	// Renamed in 0.2.2 (naming rule: no container type in a name); saved resources keep loading.
-	ClassDB::add_compatibility_class("AudioCommandList", "AudioCommands");
+    // Renamed in 0.2.2 (naming rule: no container type in a name); saved resources keep loading.
+    ClassDB::add_compatibility_class("AudioCommandList", "AudioCommands");
 #endif // DISABLE_DEPRECATED
 ```
+<sub>[`scene/register_scene_types.cpp`, lines 1145–1149](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/register_scene_types.cpp#L1145-L1149)</sub>
+<!-- /embed -->
 
-What this does and doesn't do:
+- Saved scenes and resources with the old name **load** as the new class, and get the new name when saved again.
+- **Scripts** with `AudioCommandList.new()` or `var x: AudioCommandList` do **not** work any more. Say so in the class reference:
 
-- Saved scenes and resources with the old name **load** as the new class. When they are saved again, they get the new name.
-- **Scripts** that write `AudioCommandList.new()` or `var x: AudioCommandList` do **not** work any more. Say that in the class reference, as [`AudioCommands.xml` (line 8)](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/12bdcc424dceeba09717d7077c95bfab835d700e/doc/classes/AudioCommands.xml#L8) does.
-- Rename the files too (`audio_command_list.*` → `audio_commands.*`, `doc/classes/AudioCommandList.xml` → `AudioCommands.xml`) with `git mv`, so the history follows.
-- If your class can be saved in our text formats (JSON, INI, TOML, …), check that `ResourceTextSerializer` also maps the old type name. #426 had to fix that separately.
+<!-- embed: doc/classes/AudioCommands.xml#L8 -->
+```xml
+[b]Note:[/b] This class was called [code]AudioCommandList[/code] before 0.2.2. The old name is deprecated: saved resources with the old type still load as [AudioCommands], but scripts must use the new name.
+```
+<sub>[`doc/classes/AudioCommands.xml`, line 8](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/doc/classes/AudioCommands.xml#L8)</sub>
+<!-- /embed -->
 
-### Rename a method: a deprecated alias
+- Rename the files with `git mv` (`audio_command_list.*` -> `audio_commands.*`, the XML too), so history follows.
+- Class saved by our text formats (JSON, INI, TOML, ...)? Check that `ResourceTextSerializer` maps the old type name too (#426 fixed that separately).
 
-Bind the old name **to the new function** a second time. Nothing else is needed: same code, two names. See [`audio_mixer_server.cpp` (lines 1259–1262)](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/12bdcc424dceeba09717d7077c95bfab835d700e/scene/audio/audio_mixer_server.cpp#L1259-L1262):
+## Step 2: Rename a method
 
+- Bind the old name **to the new function** a second time. Same code, two names:
+
+<!-- embed: scene/audio/audio_mixer_server.cpp#L1259-L1262 -->
 ```cpp
-ClassDB::bind_method(D_METHOD("execute_commands", "commands"), &AudioMixerServer::execute_commands);
+    ClassDB::bind_method(D_METHOD("execute_commands", "commands"), &AudioMixerServer::execute_commands);
 #ifndef DISABLE_DEPRECATED
-	ClassDB::bind_method(D_METHOD("execute_list", "commands"), &AudioMixerServer::execute_commands); // Deprecated alias.
+    ClassDB::bind_method(D_METHOD("execute_list", "commands"), &AudioMixerServer::execute_commands); // Deprecated alias.
 #endif
 ```
+<sub>[`scene/audio/audio_mixer_server.cpp`, lines 1259–1262](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/audio/audio_mixer_server.cpp#L1259-L1262)</sub>
+<!-- /embed -->
 
-The same works for a renamed **property**: bind the old setter and getter names as aliases, and add the old property with `ADD_PROPERTY` and `PROPERTY_USAGE_NO_EDITOR`, so old files still set it but the Inspector only shows the new one. (Not used in #426; this is the usual Godot pattern.)
+- A renamed **property**: bind old setter and getter as aliases, and add the old property with `PROPERTY_USAGE_NO_EDITOR`, so old files still set it but the Inspector shows only the new one. This is the usual Godot pattern (not used in #426).
+- A renamed **signal** has no alias: emit both during the deprecation time, or keep the old name.
 
-For a renamed **signal**, there is no alias: emit both signals during the deprecation time, or keep the old name.
+## Step 3: Rename a Project Setting
 
-### Rename a Project Setting: still read the old one
+- Define only the new setting, but still read the old one if present. More: [How to add Project Settings](How-To-Add-Project-Settings).
 
-A project that set the old name in `project.godot` should keep its value. Define only the new setting, but also read the old one if it's there, [`core/io/resource_database.cpp` (lines 660–669)](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/12bdcc424dceeba09717d7077c95bfab835d700e/core/io/resource_database.cpp#L660-L669):
-
+<!-- embed: core/io/resource_database.cpp#L660-L669 -->
 ```cpp
-if (settings_singleton->has_setting("filesystem/resources/preloads")) {
-	paths = GLOBAL_GET("filesystem/resources/preloads");
-}
+    if (settings_singleton->has_setting("filesystem/resources/preloads")) {
+        paths = GLOBAL_GET("filesystem/resources/preloads");
+    }
 #ifndef DISABLE_DEPRECATED
-	// Deprecated name of the setting, still read.
-	if (settings_singleton->has_setting("filesystem/resources/preload_lists")) {
-		const PackedStringArray legacy_paths = GLOBAL_GET("filesystem/resources/preload_lists");
-		paths.append_array(legacy_paths);
-	}
+    // Deprecated name of the setting, still read.
+    if (settings_singleton->has_setting("filesystem/resources/preload_lists")) {
+        const PackedStringArray legacy_paths = GLOBAL_GET("filesystem/resources/preload_lists");
+        paths.append_array(legacy_paths);
+    }
 #endif
 ```
+<sub>[`core/io/resource_database.cpp`, lines 660–669](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/core/io/resource_database.cpp#L660-L669)</sub>
+<!-- /embed -->
 
-More about settings: [How to add a Project Setting](How-To-Add-Project-Settings).
+## Step 4: Mark it deprecated in the class reference
 
-### Mark it deprecated in the class reference
+- Add `deprecated="..."` to the method, member, signal or class, and point to the replacement:
 
-Add `deprecated="..."` to the method, member, signal or class in `doc/classes/<Class>.xml` and point to the replacement. [`AudioMixerServer.xml` (lines 163–169)](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/12bdcc424dceeba09717d7077c95bfab835d700e/doc/classes/AudioMixerServer.xml#L163-L169):
-
+<!-- embed: doc/classes/AudioMixerServer.xml#L163-L169 -->
 ```xml
 <method name="execute_list" deprecated="Use [method execute_commands] instead.">
-	<return type="int" enum="Error" />
-	<param index="0" name="commands" type="AudioCommands" />
-	<description>
-		Deprecated alias of [method execute_commands].
-	</description>
+    <return type="int" enum="Error" />
+    <param index="0" name="commands" type="AudioCommands" />
+    <description>
+        Deprecated alias of [method execute_commands].
+    </description>
 </method>
 ```
+<sub>[`doc/classes/AudioMixerServer.xml`, lines 163–169](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/doc/classes/AudioMixerServer.xml#L163-L169)</sub>
+<!-- /embed -->
 
-This is also how we retire a **Godot** API that our feature replaces. The code stays as it is; only the docs change. Example: `TranslationServer.add_translation` is marked `deprecated="Use [TextLocalizationServer] and [TextLocalizationCatalog] for texts in game code."` ([`TranslationServer.xml`, line 33](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/12bdcc424dceeba09717d7077c95bfab835d700e/doc/classes/TranslationServer.xml#L33)).
+- This also retires a **Godot** API that our feature replaces. The code stays, only the docs change:
 
-The editor then shows the member as deprecated in the help and in code completion, and C# gets an `[Obsolete]` attribute (see below).
+<!-- embed: doc/classes/TranslationServer.xml#L33 -->
+```xml
+<method name="add_translation" deprecated="Use [TextLocalizationServer] and [TextLocalizationCatalog] for texts in game code.">
+```
+<sub>[`doc/classes/TranslationServer.xml`, line 33](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/doc/classes/TranslationServer.xml#L33)</sub>
+<!-- /embed -->
 
-### Change the signature of a Godot method: compat.inc
+- The editor shows it as deprecated in help and code completion. C# gets `[Obsolete]`.
 
-A compiled GDExtension calls a method by its name **and a hash of its signature**. If you add a parameter to an existing Godot method, the old hash disappears and the extension fails to load. Godot solves that with a compatibility method that has the *old* signature and calls the new one.
+## Step 5: Change a Godot method signature (compat.inc)
 
-Real example, [`editor/inspector/editor_inspector.compat.inc` (lines 31–45)](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/12bdcc424dceeba09717d7077c95bfab835d700e/editor/inspector/editor_inspector.compat.inc#L31-L45): `add_property_editor` got a fourth parameter, the old three-parameter version stays available:
+- A compiled GDExtension calls a method by name **and a hash of its signature**. Add a parameter and the old hash is gone: the extension fails to load. Fix: a compat method with the *old* signature that calls the new one. Here `add_property_editor` got a fourth parameter:
 
+<!-- embed: editor/inspector/editor_inspector.compat.inc#L31-L45 -->
 ```cpp
 #ifndef DISABLE_DEPRECATED
 
+#include "editor_inspector.h"
+
+#include "core/object/class_db.h"
+
 void EditorInspectorPlugin::_add_property_editor_bind_compat_92322(const String &p_for_property, Control *p_prop, bool p_add_to_end) {
-	add_property_editor(p_for_property, p_prop, p_add_to_end, "");
+    add_property_editor(p_for_property, p_prop, p_add_to_end, "");
 }
 
 void EditorInspectorPlugin::_bind_compatibility_methods() {
-	ClassDB::bind_compatibility_method(D_METHOD("add_property_editor", "property", "editor", "add_to_end"), &EditorInspectorPlugin::_add_property_editor_bind_compat_92322, DEFVAL(false));
+    ClassDB::bind_compatibility_method(D_METHOD("add_property_editor", "property", "editor", "add_to_end"), &EditorInspectorPlugin::_add_property_editor_bind_compat_92322, DEFVAL(false));
 }
 
 #endif // DISABLE_DEPRECATED
 ```
+<sub>[`editor/inspector/editor_inspector.compat.inc`, lines 31–45](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/inspector/editor_inspector.compat.inc#L31-L45)</sub>
+<!-- /embed -->
 
-Three pieces belong together:
+- Three pieces belong together:
+  - the `.compat.inc`, included at the top of the `.cpp`:
 
-1. The `.compat.inc` file, included at the top of the `.cpp` ([`editor_inspector.cpp`, line 32](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/12bdcc424dceeba09717d7077c95bfab835d700e/editor/inspector/editor_inspector.cpp#L32)): `#include "editor_inspector.compat.inc"`.
-2. The declarations in the header, also inside `#ifndef DISABLE_DEPRECATED` ([`editor_inspector.h`, lines 374–377](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/12bdcc424dceeba09717d7077c95bfab835d700e/editor/inspector/editor_inspector.h#L374-L377)).
-3. The number in the name (`_92322`) is the PR or issue that made the change, so the next person knows why it exists.
+<!-- embed: editor/inspector/editor_inspector.cpp#L32 -->
+```cpp
+#include "editor_inspector.compat.inc"
+```
+<sub>[`editor/inspector/editor_inspector.cpp`, line 32](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/inspector/editor_inspector.cpp#L32)</sub>
+<!-- /embed -->
 
-The CI checks this with the step "Check for GDExtension compatibility" ([`linux_builds.yml`, lines 263–267](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/12bdcc424dceeba09717d7077c95bfab835d700e/.github/workflows/linux_builds.yml#L263-L267)). It compares the API with the last stable Godot release. An intended break must be listed in `misc/extension_api_validation/<version>/` with an explanation ([README](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/12bdcc424dceeba09717d7077c95bfab835d700e/misc/extension_api_validation/README.md)). Our own new classes are not part of that stable API, so this only matters when you touch Godot's existing methods. That's one more reason to add new methods instead of changing old ones.
+  - the declarations in the header, also in `#ifndef DISABLE_DEPRECATED`:
 
-### Test that the old way still works
+<!-- embed: editor/inspector/editor_inspector.h#L374-L377 -->
+```cpp
+#ifndef DISABLE_DEPRECATED
+    void _add_property_editor_bind_compat_92322(const String &p_for_property, Control *p_prop, bool p_add_to_end);
+    static void _bind_compatibility_methods();
+#endif // DISABLE_DEPRECATED
+```
+<sub>[`editor/inspector/editor_inspector.h`, lines 374–377](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/inspector/editor_inspector.h#L374-L377)</sub>
+<!-- /embed -->
 
-Write a test that uses the **old** name and expects the **new** behavior, inside `#ifndef DISABLE_DEPRECATED`. [`tests/scene/test_audio_command.cpp` (lines 457–472)](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/12bdcc424dceeba09717d7077c95bfab835d700e/tests/scene/test_audio_command.cpp#L457-L472) writes a `.tres` with the old type and loads it:
+  - the number in the name (`_92322`) is the PR or issue of the change.
+- CI step "Check for GDExtension compatibility" compares with the last stable Godot:
 
+<!-- embed: .github/workflows/linux_builds.yml#L263-L267 -->
+```yaml
+# Check API backwards compatibility
+- name: Check for GDExtension compatibility – JSON check
+  if: matrix.api-compat
+  run: |
+    ./misc/scripts/validate_extension_api.sh "${{ matrix.bin }}"
+```
+<sub>[`.github/workflows/linux_builds.yml`, lines 263–267](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/.github/workflows/linux_builds.yml#L263-L267)</sub>
+<!-- /embed -->
+
+- An intended break goes into `misc/extension_api_validation/<version>/` with an explanation ([README](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/misc/extension_api_validation/README.md)). Our own new classes are not part of that stable API, so this only matters for Godot's existing methods. Another reason to add methods instead of changing them.
+
+## Step 6: Test the old way
+
+- Use the **old** name, expect the **new** behavior, inside `#ifndef DISABLE_DEPRECATED`. Write the old file as a string in the test, so the test shows exactly which old format it protects.
+
+<!-- embed: tests/scene/test_audio_command.cpp#L457-L472 -->
 ```cpp
 #ifndef DISABLE_DEPRECATED
 TEST_CASE("[AudioCommands] A .tres with the old type AudioCommandList loads as AudioCommands") {
-	const String path = TestUtils::get_temp_path("old_audio_command_list.tres");
-	Ref<FileAccess> file = FileAccess::open(path, FileAccess::WRITE);
-	REQUIRE(file.is_valid());
-	file->store_string("[gd_resource type=\"AudioCommandList\" format=3]\n\n[sub_resource type=\"AudioCommand\" id=\"1\"]\ncommand_name = &\"pad\"\n\n[resource]\ncommands = [SubResource(\"1\")]\n");
-	file.unref();
+    const String path = TestUtils::get_temp_path("old_audio_command_list.tres");
+    Ref<FileAccess> file = FileAccess::open(path, FileAccess::WRITE);
+    REQUIRE(file.is_valid());
+    file->store_string("[gd_resource type=\"AudioCommandList\" format=3]\n\n[sub_resource type=\"AudioCommand\" id=\"1\"]\ncommand_name = &\"pad\"\n\n[resource]\ncommands = [SubResource(\"1\")]\n");
+    file.unref();
 
-	const Ref<AudioCommands> loaded = ResourceLoader::load(path, "", ResourceFormatLoader::CACHE_MODE_IGNORE);
-	REQUIRE(loaded.is_valid());
-	CHECK(loaded->get_class() == "AudioCommands");
-	// ...
+    const Ref<AudioCommands> loaded = ResourceLoader::load(path, "", ResourceFormatLoader::CACHE_MODE_IGNORE);
+    REQUIRE(loaded.is_valid());
+    CHECK(loaded->get_class() == "AudioCommands");
+    CHECK(loaded->get_commands().size() == 1);
+    CHECK(loaded->find_command("pad").is_valid());
+    DirAccess::remove_absolute(path);
 }
 #endif // DISABLE_DEPRECATED
 ```
+<sub>[`tests/scene/test_audio_command.cpp`, lines 457–472](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/tests/scene/test_audio_command.cpp#L457-L472)</sub>
+<!-- /embed -->
 
-Write the old file as a string in the test, not as a file in the repository: then the test shows exactly which old format it protects.
+## Step 7: Update everything else
 
-### Update everything else
-
-A rename is only done when nothing points to the old name any more. Search for it everywhere:
+A rename is done only when nothing points to the old name:
 
 ```bash
 git grep -n "AudioCommandList"
 ```
 
-Then update, in the same issue:
+- `doc/classes/*.xml` (links like `[AudioCommandList]`), then `--doctool` without a diff.
+- [`GLOSSARY.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/GLOSSARY.md): the new term, with "was `AudioCommandList` before 0.2.2".
+- Wiki: `Class-<New>`, guides, sidebar. Leave `Class-<Old>` as a short "Renamed to ..." redirect.
+- Error messages and comments; the test project checks.
+- C# glue: regenerate ([How to test and check](How-To-Test-And-Check)).
 
-- `doc/classes/*.xml` (other classes link to it with `[AudioCommandList]`), then `--doctool` without a diff.
-- [`GLOSSARY.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/GLOSSARY.md): the new term, with a note "was `AudioCommandList` before 0.2.2".
-- Wiki: the `Class-<New>` page, the guides that mention it, the sidebar. Leave the old `Class-<Old>` page as a short redirect ("Renamed to …") so old links still lead somewhere.
-- Error messages and comments that name the old class.
-- The test project: GDScript and C# checks use the new name.
-- C# glue: regenerate it, see [How to test and check](How-To-Test-And-Check).
+## Watch out
 
-## Our rules
+- **Additive, not destructive.** New APIs get their own names; replaced Godot APIs are only marked deprecated.
+- **Our unreleased API: rename freely.** No alias for something nobody could use.
+- Every compatibility line is inside `#ifndef DISABLE_DEPRECATED` with a one-line comment: which rename, which version.
+- Every `deprecated="..."` points to the replacement.
+- **Never renumber enum values.** A silent break of saved files; no alias fixes it.
+- Old `.tres` fails ("Cannot get class") -> compatibility class missing or misspelled.
+- `deprecated=no` build fails -> a compat line or old-name test outside `#ifndef DISABLE_DEPRECATED`.
+- C# still shows the old name or no `[Obsolete]` -> glue not regenerated.
+- CI "Check for GDExtension compatibility" fails -> a Godot signature changed without compat method or validation entry.
 
-- **Additive, not destructive.** New APIs get their own names and data model; Godot APIs they replace are only marked deprecated, never removed (until the owner decides otherwise for a release of our own engine).
-- **Our unreleased API: rename freely.** No alias for something nobody could use yet.
-- **Every compatibility line** is inside `#ifndef DISABLE_DEPRECATED` and has a one-line comment *why* (which rename, which version).
-- **Point to the replacement** in every `deprecated="..."`: "Use [method X] instead."
-- **Never renumber enum values** — that's a silent break of saved files, no alias can fix it.
+## From GDScript, C# or GDExtension?
 
-## What it means for GDScript, C# and GDExtension
+- **GDScript:** an alias keeps scripts running; the editor shows the old name as deprecated. A renamed class (not an alias) breaks scripts; the compatibility class only helps saved files.
+- **C#:** the glue generator turns `deprecated="..."` into `[Obsolete("...")]`. Old code compiles with a warning. After any rename regenerate the glue and rebuild the assemblies. A renamed class is a renamed C# class.
 
-**GDScript**: a deprecated alias keeps scripts running. The editor shows the old name as deprecated in the help and code completion. A renamed class (not an alias) breaks scripts that use the old class name; the compatibility class only helps saved files.
+<!-- embed: modules/mono/editor/bindings_generator.cpp#L2169-L2172 -->
+```cpp
+if (itype.is_deprecated) {
+    output.append("[Obsolete(\"");
+    output.append(bbcode_to_text(itype.deprecation_message, &itype));
+    output.append("\")]\n");
+```
+<sub>[`modules/mono/editor/bindings_generator.cpp`, lines 2169–2172](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/modules/mono/editor/bindings_generator.cpp#L2169-L2172)</sub>
+<!-- /embed -->
 
-**C#**: the glue generator turns every `deprecated="..."` into an `[Obsolete("...")]` attribute ([`bindings_generator.cpp`, line 2170](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/12bdcc424dceeba09717d7077c95bfab835d700e/modules/mono/editor/bindings_generator.cpp#L2170)). Old code still compiles, with a warning. After any rename, regenerate the glue and rebuild the assemblies, or C# still sees the old API. A renamed class gets a renamed C# class (`AudioCommandList` → `AudioCommands`); C# code using the old name stops compiling.
+- **GDExtension (C++):** an alias works (a normal bound method). A changed signature needs a compat method. Extensions get new names after `--dump-extension-api` and a `godot-cpp` rebuild.
+- Same idea in your own scripts: keep the old function as a thin wrapper, mark it `## @deprecated` (GDScript) or `[Obsolete]` (C#).
 
-**C++ (GDExtension)**: calls go through method name + hash. A deprecated alias works (it's a normal bound method). A changed signature needs a compatibility method (`.compat.inc`), otherwise the extension fails to load. Extensions get the new names after regenerating `extension_api.json` (`--dump-extension-api`) and rebuilding `godot-cpp`.
+## Checklist
 
-The same ideas work in your own script code: keep an old function name as a thin wrapper that calls the new one and mark it with a `## @deprecated` doc comment (GDScript) or `[Obsolete]` (C#).
+- [ ] Case decided: own unreleased (rename) / own released (ask, alias) / Godot API (deprecate only).
+- [ ] Old saved files load: compatibility class, old setting read.
+- [ ] Old script calls work: alias bound.
+- [ ] Godot signature changed? `.compat.inc` with `bind_compatibility_method`.
+- [ ] All compat code in `#ifndef DISABLE_DEPRECATED`, with a comment.
+- [ ] `deprecated="Use ... instead."`; `--doctool` without a diff.
+- [ ] Test with the old name, guarded.
+- [ ] `git grep` of the old name returns only compat lines.
+- [ ] Glossary, wiki with redirect, test project, C# glue.
 
-## Checklist and common mistakes
-
-- [ ] Decided the case: own unreleased (rename) / own released (ask, alias) / Godot API (deprecate only).
-- [ ] Old saved files load: `add_compatibility_class`, old setting still read.
-- [ ] Old script calls work: alias bound with the old name to the new function.
-- [ ] Godot method signature changed? `.compat.inc` with `bind_compatibility_method`.
-- [ ] All compatibility code inside `#ifndef DISABLE_DEPRECATED`, with a comment.
-- [ ] `deprecated="Use ... instead."` in the class reference; `--doctool` without a diff.
-- [ ] Test with the old name, inside `#ifndef DISABLE_DEPRECATED`.
-- [ ] `git grep` for the old name returns only the compatibility lines.
-- [ ] Glossary, wiki (with a redirect page), test project, C# glue updated.
-
-Typical errors:
-
-- *Old `.tres` files fail to load ("Cannot get class")* → compatibility class missing or misspelled.
-- *Build with `deprecated=no` fails* → a compatibility line outside `#ifndef DISABLE_DEPRECATED`, or a test that uses the old name without the guard.
-- *C# still shows the old name, or not the `[Obsolete]`* → glue not regenerated.
-- *"Check for GDExtension compatibility" fails in the CI* → a Godot method signature changed without a compatibility method or a validation entry.
-
-See also: [How to add a new Node or Resource](How-To-Nodes-And-Resources), [How to add a Project Setting](How-To-Add-Project-Settings), [How to test and check](How-To-Test-And-Check).
+See also: [How to add a new Node or Resource](How-To-Nodes-And-Resources), [How to add Project Settings](How-To-Add-Project-Settings), [How to test and check](How-To-Test-And-Check).

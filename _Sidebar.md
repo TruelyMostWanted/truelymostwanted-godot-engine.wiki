@@ -9,6 +9,8 @@
 - [GLOSSARY.md](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/GLOSSARY.md)
 
 **Change the engine**
+- Start here
+  - [Develop a feature from A to Z](How-To-Develop-A-Feature)
 - Classes and code
   - [Add a new Node or Resource](How-To-Nodes-And-Resources)
   - [Add a server (singleton)](How-To-Add-A-Server)
@@ -21,11 +23,15 @@
   - [Add a main screen tab](How-To-Add-A-Main-Screen-Tab)
   - [Change the Inspector of a Resource](How-To-Customize-The-Inspector)
   - [Add an importer or a context menu entry](How-To-Add-An-Importer-And-Context-Menu)
+  - [Add icons and theme items](How-To-Add-Icons-And-Theme)
 - Settings
   - [Add a Project Setting](How-To-Add-Project-Settings)
   - [Add an Editor Setting or shortcut](How-To-Add-Editor-Settings)
-- Check
+- Check, document, ship
   - [Test and check before a merge](How-To-Test-And-Check)
+  - [Update the documentation](How-To-Update-Documentation)
+  - [Sync with Godot](How-To-Sync-With-Godot)
+  - [Create a release](How-To-Create-A-Release)
 
 **Contributing**
 - [Design-Decisions](Design-Decisions)

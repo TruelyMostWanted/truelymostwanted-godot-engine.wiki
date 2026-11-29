@@ -1,93 +1,94 @@
 # How to add a module
 
-A **module** is a self-contained part of the engine in its own folder under `modules/`: GDScript, Mono (C#), glTF and our `toml`, `yaml`, `flow_graph` and `sqlite` are modules. A module can be switched off when building (`module_toml_enabled=no`), so games that don't need it stay smaller. This page shows how to make one, using the **TOML** module of this fork ([TOML](TOML)) as the model to copy.
-
-Code links point to a fixed commit, so the line numbers stay correct even when the files change later.
+A **module** is a self-contained part of the engine in its own folder under [`modules/`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/tree/truely-godot-engine/modules): GDScript, Mono (C#), glTF and our `toml`, `yaml`, `flow_graph` and `sqlite`. It can be switched off at build time (`module_toml_enabled=no`), so games that don't need it stay smaller. Model to copy: the **TOML** module ([TOML](TOML)), [`modules/toml/`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/tree/truely-godot-engine/modules/toml).
 
 <!-- toc -->
 **Contents**
 
-1\. [How it works](#how-it-works)<br>
+1\. [At a glance](#at-a-glance)<br>
 2\. [Module or not?](#module-or-not)<br>
-3\. [Where the files go](#where-the-files-go)<br>
-4\. [Names and file layout](#names-and-file-layout)<br>
-5\. [Step by step](#step-by-step)<br>
-&emsp;5.1\. [config.py](#configpy)<br>
-&emsp;5.2\. [SCsub](#scsub)<br>
-&emsp;5.3\. [register_types.h](#register_typesh)<br>
-&emsp;5.4\. [register_types.cpp](#register_typescpp)<br>
-&emsp;5.5\. [Class reference and icons](#class-reference-and-icons)<br>
-&emsp;5.6\. [Tests](#tests)<br>
-&emsp;5.7\. [Using the module from outside](#using-the-module-from-outside)<br>
-&emsp;5.8\. [Build with and without it](#build-with-and-without-it)<br>
-6\. [Our rules for modules](#our-rules-for-modules)<br>
-7\. [Can I do this from GDScript, C# or GDExtension?](#can-i-do-this-from-gdscript-c-or-gdextension)<br>
-8\. [Checklist and common mistakes](#checklist-and-common-mistakes)
+3\. [How it works](#how-it-works)<br>
+4\. [Where the files go](#where-the-files-go)<br>
+5\. [Naming](#naming)<br>
+6\. [Step 1: config.py](#step-1-configpy)<br>
+7\. [Step 2: SCsub](#step-2-scsub)<br>
+8\. [Step 3: register_types.h](#step-3-register_typesh)<br>
+9\. [Step 4: register_types.cpp](#step-4-register_typescpp)<br>
+10\. [Step 5: Class reference, icons, tests](#step-5-class-reference-icons-tests)<br>
+11\. [Step 6: Use it from outside](#step-6-use-it-from-outside)<br>
+12\. [Step 7: Build with and without it](#step-7-build-with-and-without-it)<br>
+13\. [Watch out](#watch-out)<br>
+14\. [From GDScript, C# or GDExtension?](#from-gdscript-c-or-gdextension)<br>
+15\. [Checklist](#checklist)
 <!-- /toc -->
 
-## How it works
+## At a glance
 
-The build system looks into every folder under `modules/`. If it finds a `config.py` and an `SCsub`, it's a module. At startup the engine calls the module's `initialize_<name>_module()` several times, once per **initialization level**, and at shutdown `uninitialize_<name>_module()` in reverse order:
-
-| Level | Order | Register here |
-|---|---|---|
-| `MODULE_INITIALIZATION_LEVEL_CORE` | 1 | core types other modules need very early |
-| `MODULE_INITIALIZATION_LEVEL_SERVERS` | 2 | servers |
-| `MODULE_INITIALIZATION_LEVEL_SCENE` | 3 | classes, resource loaders and savers — **most modules only use this one** |
-| `MODULE_INITIALIZATION_LEVEL_EDITOR` | 4 | editor plugins, inspector plugins, syntax highlighters (only in editor builds) |
+1. Decide: does it have to be a module?
+2. Make the folder `modules/<name>/` with `config.py` and `SCsub`.
+3. Write `register_types.h` / `.cpp` with `initialize_<name>_module()` and `uninitialize_<name>_module()`.
+4. Register classes at the right level; remove everything again on shutdown.
+5. Add class reference, icons and tests.
+6. Build with and without the module.
 
 ## Module or not?
 
-| Make it a module when ... | Keep it in `core/` / `scene/` / `editor/` when ... |
+| Make it a module when ... | Keep it in `core/`, `scene/`, `editor/` when ... |
 |---|---|
-| a game can live without it (a file format, a database, a graph system) | everything depends on it |
-| it's a larger, closed feature with its own classes, editor and tests | it's one class or an addition to an existing one |
+| a game can live without it (file format, database, graph system) | everything depends on it |
+| it is a bigger, closed feature with own classes, editor and tests | it is one class, or an addition to an existing one |
 | it brings third-party code (`thirdparty/`) | |
 
-Our rule: modules are **optional**. Code outside the module must still build and work when the module is switched off; that's also what the CI's minimal template checks.
+- Modules are **optional**. Code outside must still build and work with the module off. The CI minimal template checks that.
+
+## How it works
+
+The build finds a module by its `config.py` and `SCsub`. At startup the engine calls `initialize_<name>_module()` once per **level**, at shutdown `uninitialize_<name>_module()` in reverse.
+
+| Level | Register here |
+|---|---|
+| `MODULE_INITIALIZATION_LEVEL_CORE` | core types other modules need very early |
+| `MODULE_INITIALIZATION_LEVEL_SERVERS` | servers |
+| `MODULE_INITIALIZATION_LEVEL_SCENE` | classes, loaders, savers (**most modules only use this**) |
+| `MODULE_INITIALIZATION_LEVEL_EDITOR` | editor plugins, highlighters (editor builds only) |
 
 ## Where the files go
 
-The TOML module ([`modules/toml/`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/tree/12bdcc424dceeba09717d7077c95bfab835d700e/modules/toml)):
+| What | Where |
+|---|---|
+| Build settings | [`modules/toml/config.py`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/modules/toml/config.py) |
+| Compiled files | [`modules/toml/SCsub`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/modules/toml/SCsub) |
+| Registration | [`modules/toml/register_types.h`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/modules/toml/register_types.h), [`.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/modules/toml/register_types.cpp) |
+| Runtime classes | [`modules/toml/toml.h`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/modules/toml/toml.h), [`resource_format_toml.h`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/modules/toml/resource_format_toml.h) |
+| Editor-only code | [`modules/toml/editor/`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/tree/truely-godot-engine/modules/toml/editor) |
+| Class reference | [`modules/toml/doc_classes/`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/tree/truely-godot-engine/modules/toml/doc_classes) |
+| Icons (by class name) | [`modules/toml/icons/`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/tree/truely-godot-engine/modules/toml/icons) |
+| Unit tests (headers) | [`modules/toml/tests/`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/tree/truely-godot-engine/modules/toml/tests) |
 
-```text
-modules/toml/
-├── config.py               build settings, doc and icon folders
-├── SCsub                   which .cpp files are compiled
-├── register_types.h        initialize_toml_module() / uninitialize_toml_module()
-├── register_types.cpp
-├── toml.h / toml.cpp       the runtime classes
-├── resource_format_toml.h / .cpp
-├── doc_classes/TOML.xml    class reference of the module's classes
-├── icons/TOML.svg          editor icons (by class name)
-├── editor/                 editor-only code: inspector plugin, syntax highlighter, ...
-└── tests/test_toml.h       unit tests (headers, picked up automatically)
-```
+## Naming
 
-## Names and file layout
+- Folder: short, `snake_case`. It is also the build option `module_<folder>_enabled` and the define `MODULE_<FOLDER>_ENABLED` (`flow_graph` -> `MODULE_FLOW_GRAPH_ENABLED`).
+- Functions are always `initialize_<folder>_module` and `uninitialize_<folder>_module`. The build finds them by name.
+- Classes follow [How to add a new Node or Resource](How-To-Nodes-And-Resources#names-and-file-layout).
 
-- Folder name: short, `snake_case`, it's also the build option (`module_<folder>_enabled`) and the define (`MODULE_<FOLDER>_ENABLED`). `modules/flow_graph` → `MODULE_FLOW_GRAPH_ENABLED`.
-- The functions in `register_types.*` are always named `initialize_<folder>_module` and `uninitialize_<folder>_module`. The build system finds them by that name.
-- Classes follow the normal rules ([How to add a new Node or Resource](How-To-Nodes-And-Resources#names-and-file-layout)).
+## Step 1: config.py
 
-## Step by step
+- `can_build()` returns `False` to skip the module (for example on a platform). Prefer making it work everywhere.
+- `get_doc_classes()` lists every class that has a class reference.
 
-### config.py
-
-Tells the build system about the module. [`modules/toml/config.py`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/12bdcc424dceeba09717d7077c95bfab835d700e/modules/toml/config.py#L1-L20):
-
+<!-- embed: modules/toml/config.py -->
 ```python
 def can_build(env, platform):
-    return True          # False to skip the module on some platforms.
+    return True
 
 
 def configure(env):
-    pass                 # Extra build flags, if any.
+    pass
 
 
 def get_doc_classes():
     return [
-        "TOML",          # Every class of the module that has a class reference.
+        "TOML",
     ]
 
 
@@ -98,34 +99,34 @@ def get_doc_path():
 def get_icons_path():
     return "icons"
 ```
+<sub>[`modules/toml/config.py`, whole file](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/modules/toml/config.py)</sub>
+<!-- /embed -->
 
-`can_build()` is where you say "not on the Web" or "needs another module": return `False` and the module is left out. Prefer making it work everywhere.
+## Step 2: SCsub
 
-### SCsub
+- Says what is compiled. `editor/` goes only into editor builds, never into export templates.
 
-Says what is compiled. [`modules/toml/SCsub`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/12bdcc424dceeba09717d7077c95bfab835d700e/modules/toml/SCsub#L1-L13):
-
-```python
-#!/usr/bin/env python
-from misc.utility.scons_hints import *
-
+<!-- embed: modules/toml/SCsub#L4-L13 -->
+```
 Import("env")
 Import("env_modules")
 
 env_toml = env_modules.Clone()
 
+# Own TOML 1.0 reader and writer, no third-party code.
 env_toml.add_source_files(env.modules_sources, "*.cpp")
 
 if env.editor_build:
     env_toml.add_source_files(env.modules_sources, "editor/*.cpp")
 ```
+<sub>[`modules/toml/SCsub`, lines 4–13](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/modules/toml/SCsub#L4-L13)</sub>
+<!-- /embed -->
 
-The `editor/` folder is only compiled into editor builds. Export templates don't contain it.
+## Step 3: register_types.h
 
-### register_types.h
+- Always the same two lines.
 
-Always the same two lines. [`modules/toml/register_types.h` (lines 31–36)](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/12bdcc424dceeba09717d7077c95bfab835d700e/modules/toml/register_types.h#L31-L36):
-
+<!-- embed: modules/toml/register_types.h#L31-L36 -->
 ```cpp
 #pragma once
 
@@ -134,72 +135,115 @@ Always the same two lines. [`modules/toml/register_types.h` (lines 31–36)](htt
 void initialize_toml_module(ModuleInitializationLevel p_level);
 void uninitialize_toml_module(ModuleInitializationLevel p_level);
 ```
+<sub>[`modules/toml/register_types.h`, lines 31–36](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/modules/toml/register_types.h#L31-L36)</sub>
+<!-- /embed -->
 
-### register_types.cpp
+## Step 4: register_types.cpp
 
-This is where the module plugs itself into the engine. [`modules/toml/register_types.cpp` (lines 62–117)](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/12bdcc424dceeba09717d7077c95bfab835d700e/modules/toml/register_types.cpp#L62-L117), shortened:
+- Objects you add somewhere live in static `Ref`s, so you can remove them again.
 
+<!-- embed: modules/toml/register_types.cpp#L62-L65 -->
 ```cpp
-// Objects the module registers somewhere are kept in static Refs, so it can remove them again.
 static Ref<ResourceFormatLoaderResourceTOML> resource_loader_toml;
 static Ref<ResourceFormatSaverResourceTOML> resource_saver_toml;
+static Ref<ResourceFormatLoaderTextData> resource_loader_text_data_toml;
+static Ref<ResourceFormatSaverTextData> resource_saver_text_data_toml;
+```
+<sub>[`modules/toml/register_types.cpp`, lines 62–65](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/modules/toml/register_types.cpp#L62-L65)</sub>
+<!-- /embed -->
 
+- Initialize: check the level first, editor code only behind `TOOLS_ENABLED`.
+
+<!-- embed: modules/toml/register_types.cpp#L71-L101 -->
+```cpp
 void initialize_toml_module(ModuleInitializationLevel p_level) {
 #ifdef TOOLS_ENABLED
-	if (p_level == MODULE_INITIALIZATION_LEVEL_EDITOR) {
-		// Editor parts: run once the editor exists.
-		EditorNode::add_init_callback(&_register_toml_syntax_highlighter);
-		EditorNode::add_init_callback(&_register_toml_inspector_plugin);
-		return;
-	}
+    if (p_level == MODULE_INITIALIZATION_LEVEL_EDITOR) {
+        EditorNode::add_init_callback(&_register_toml_syntax_highlighter);
+        EditorNode::add_init_callback(&_register_toml_inspector_plugin);
+        return;
+    }
 #endif // TOOLS_ENABLED
-	if (p_level != MODULE_INITIALIZATION_LEVEL_SCENE) {
-		return; // Nothing to do at the other levels.
-	}
+    if (p_level != MODULE_INITIALIZATION_LEVEL_SCENE) {
+        return;
+    }
 
-	GDREGISTER_CLASS(TOML);
+    GDREGISTER_CLASS(TOML);
+#ifdef TOOLS_ENABLED
+    DataTreeAdapter::register_adapter("TOML", &TOMLTreeAdapter::create);
+#endif // TOOLS_ENABLED
 
-	resource_loader_toml.instantiate();
-	ResourceLoader::add_resource_format_loader(resource_loader_toml);
-	resource_saver_toml.instantiate();
-	ResourceSaver::add_resource_format_saver(resource_saver_toml);
+    resource_loader_toml.instantiate();
+    ResourceLoader::add_resource_format_loader(resource_loader_toml);
+    resource_saver_toml.instantiate();
+    ResourceSaver::add_resource_format_saver(resource_saver_toml);
 
-	ResourceTextSerializer::register_format(ResourceTextSerializer::FORMAT_TOML, &TOML::write_resource, &_parse_toml_format);
-}
+    // Plain TOML files (no type marker) as TOML resources, after the type-marked loaders above.
+    resource_loader_text_data_toml.instantiate("TOML", Vector<String>{ "toml" });
+    ResourceLoader::add_resource_format_loader(resource_loader_text_data_toml);
+    resource_saver_text_data_toml.instantiate("TOML");
+    ResourceSaver::add_resource_format_saver(resource_saver_text_data_toml);
 
-void uninitialize_toml_module(ModuleInitializationLevel p_level) {
-	if (p_level != MODULE_INITIALIZATION_LEVEL_SCENE) {
-		return;
-	}
-	// Everything in reverse: unregister, remove, unref.
-	ResourceTextSerializer::unregister_format(ResourceTextSerializer::FORMAT_TOML);
-	ResourceLoader::remove_resource_format_loader(resource_loader_toml);
-	resource_loader_toml.unref();
-	ResourceSaver::remove_resource_format_saver(resource_saver_toml);
-	resource_saver_toml.unref();
+    // ResourceTextSerializer.serialize(resource, FORMAT_TOML) and deserialize(text, FORMAT_TOML).
+    ResourceTextSerializer::register_format(ResourceTextSerializer::FORMAT_TOML, &TOML::write_resource, &_parse_toml_format);
 }
 ```
+<sub>[`modules/toml/register_types.cpp`, lines 71–101](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/modules/toml/register_types.cpp#L71-L101)</sub>
+<!-- /embed -->
 
-The pattern to remember:
+- Uninitialize: everything in reverse. Unregister, remove, unref.
 
-1. **Check the level first** and return early for levels you don't use.
-2. **Editor code only inside `#ifdef TOOLS_ENABLED`**, at `MODULE_INITIALIZATION_LEVEL_EDITOR`. Includes of `editor/...` headers too (lines 42–60).
-3. **Whatever you add, you remove** in `uninitialize`, in reverse order. Otherwise you get leaks or crashes at exit.
-4. A module **server** (singleton) is created and registered here as well, see [How to add a Server](How-To-Add-A-Server).
+<!-- embed: modules/toml/register_types.cpp#L103-L117 -->
+```cpp
+void uninitialize_toml_module(ModuleInitializationLevel p_level) {
+    if (p_level != MODULE_INITIALIZATION_LEVEL_SCENE) {
+        return;
+    }
 
-### Class reference and icons
+    ResourceTextSerializer::unregister_format(ResourceTextSerializer::FORMAT_TOML);
+    ResourceLoader::remove_resource_format_loader(resource_loader_text_data_toml);
+    resource_loader_text_data_toml.unref();
+    ResourceSaver::remove_resource_format_saver(resource_saver_text_data_toml);
+    resource_saver_text_data_toml.unref();
+    ResourceLoader::remove_resource_format_loader(resource_loader_toml);
+    resource_loader_toml.unref();
+    ResourceSaver::remove_resource_format_saver(resource_saver_toml);
+    resource_saver_toml.unref();
+}
+```
+<sub>[`modules/toml/register_types.cpp`, lines 103–117](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/modules/toml/register_types.cpp#L103-L117)</sub>
+<!-- /embed -->
 
-- One XML per class in `modules/<name>/doc_classes/`, listed in `get_doc_classes()`. Generate the skeleton with `--doctool` after the first build, as described in [How to add a new Node or Resource](How-To-Nodes-And-Resources#icon-class-reference-tests).
-- Icons as `modules/<name>/icons/<ClassName>.svg`.
+- A module **server** is created and registered here too: [How to add a Server](How-To-Add-A-Server).
 
-### Tests
+## Step 5: Class reference, icons, tests
 
-Put test **headers** into `modules/<name>/tests/`, for example [`modules/toml/tests/test_toml.h`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/12bdcc424dceeba09717d7077c95bfab835d700e/modules/toml/tests/test_toml.h). The build collects every `tests/*.h` of every enabled module into `modules_tests.gen.h` ([`modules/SCsub` lines 45–55](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/12bdcc424dceeba09717d7077c95bfab835d700e/modules/SCsub#L45-L55)). There is nothing to list by hand. Note the difference to engine tests, which are `.cpp` files with `TEST_FORCE_LINK`.
+- One XML per class in `doc_classes/`, listed in `get_doc_classes()`. Generate with `--doctool` after the first build ([steps](How-To-Nodes-And-Resources#icon-class-reference-tests)).
+- Icons: `icons/<ClassName>.svg`.
+- Tests: **headers** in `tests/*.h`, for example [`test_toml.h`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/modules/toml/tests/test_toml.h). The build collects them, nothing to list by hand:
 
-### Using the module from outside
+<!-- embed: modules/SCsub#L45-L55 -->
+```
+        # Lookup potential headers in `tests` subfolder.
+        import glob
 
-Code outside the module (in `core/`, `scene/`, `tests/`, another module) must not assume the module exists. Check the generated define, as [`tests/core/io/test_resource_text_serializer_xml.cpp` (lines 46–50)](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/12bdcc424dceeba09717d7077c95bfab835d700e/tests/core/io/test_resource_text_serializer_xml.cpp#L46-L50) does:
+        module_tests = sorted(glob.glob(os.path.join(base_path, "tests", "*.h")))
+        if module_tests != []:
+            test_headers += module_tests
 
+
+# Generate header to be included in `tests/test_main.cpp` to run module-specific tests.
+if env["tests"]:
+    env.CommandNoCache("modules_tests.gen.h", test_headers, env.Run(modules_builders.modules_tests_builder))
+```
+<sub>[`modules/SCsub`, lines 45–55](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/modules/SCsub#L45-L55)</sub>
+<!-- /embed -->
+
+## Step 6: Use it from outside
+
+- Outside code must not assume the module exists. Check the generated define:
+
+<!-- embed: tests/core/io/test_resource_text_serializer_xml.cpp#L46-L50 -->
 ```cpp
 #include "modules/modules_enabled.gen.h" // For yaml.
 
@@ -207,73 +251,45 @@ Code outside the module (in `core/`, `scene/`, `tests/`, another module) must no
 #include "modules/yaml/yaml.h"
 #endif
 ```
+<sub>[`tests/core/io/test_resource_text_serializer_xml.cpp`, lines 46–50](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/tests/core/io/test_resource_text_serializer_xml.cpp#L46-L50)</sub>
+<!-- /embed -->
 
-Better still: don't call the module directly at all. Let the module **register** itself with something in core (a registry), and let core return an error code when nobody registered. That's exactly what `ResourceTextSerializer::register_format()` does: without the TOML module, `serialize(res, FORMAT_TOML)` returns `ERR_UNAVAILABLE` instead of crashing. See [How to add a file format](How-To-Add-A-File-Format).
+- Better: don't call the module at all. Let it **register** with a registry in core, and let core return an error code when nobody did. `ResourceTextSerializer::register_format()` does this: without TOML, `serialize(res, FORMAT_TOML)` returns `ERR_UNAVAILABLE`. See [How to add a file format](How-To-Add-A-File-Format).
 
-### Build with and without it
+## Step 7: Build with and without it
 
 ```bash
-./truely/build.ps1 module_mono_enabled=yes                       # with the module (default: modules are on)
-./truely/build.ps1 module_mono_enabled=yes module_toml_enabled=no  # without it: must still build and the tests must pass
+./truely/build.ps1 module_mono_enabled=yes                          # with the module
+./truely/build.ps1 module_mono_enabled=yes module_toml_enabled=no   # without: must build, tests must pass
 ```
 
-## Our rules for modules
+## Watch out
 
-- Optional for real: the engine builds and works without it. A missing module is an error code, never a crash or build error.
-- Editor code in `editor/`, behind `TOOLS_ENABLED`, registered at the editor level.
-- Own files instead of edits to Godot files outside the module, where possible.
-- Third-party code goes into `thirdparty/<name>/` with its license, not into the module folder.
+- A missing module is an error code, never a crash or build error.
+- Editor code in `editor/`, behind `TOOLS_ENABLED`, at the editor level.
+- Prefer own files over edits to Godot files outside the module.
+- Third-party code goes into `thirdparty/<name>/` with its license.
+- `undefined reference to initialize_x_module` -> function name does not match the folder.
+- Editor build works, export template fails -> editor include or class outside `TOOLS_ENABLED`.
+- Build fails with the module off -> other code includes its headers without the `MODULE_..._ENABLED` check.
+- Class reference missing in editor help -> class not in `get_doc_classes()`.
 
-## Can I do this from GDScript, C# or GDExtension?
+## From GDScript, C# or GDExtension?
 
-A module is an engine concept: it's compiled into the engine binary. The equivalents outside the engine:
+A module is compiled into the engine. The nearest things outside:
 
-- **GDExtension (C++)** is the closest thing: a shared library with the same `initialize`/`uninitialize` per level, loaded by a `.gdextension` file in the project. The code inside looks almost the same:
+- **GDExtension (C++):** a shared library with the same `initialize` / `uninitialize` per level, loaded by a `.gdextension` file. Register classes with `GDREGISTER_CLASS` at `MODULE_INITIALIZATION_LEVEL_SCENE`.
+- **GDScript and C#:** an **addon** in `addons/<name>/` with a `plugin.cfg`. Global classes (`class_name` / `[GlobalClass]`) replace `GDREGISTER_CLASS`; `_enter_tree()` / `_exit_tree()` replace initialize / uninitialize.
+- Make it an engine module when all our games should switch it on without installing anything, or when it needs engine internals.
 
-```cpp
-#include <godot_cpp/core/class_db.hpp>
-#include <godot_cpp/godot.hpp>
+## Checklist
 
-using namespace godot;
-
-void initialize_my_module(ModuleInitializationLevel p_level) {
-	if (p_level != MODULE_INITIALIZATION_LEVEL_SCENE) {
-		return;
-	}
-	GDREGISTER_CLASS(MyClass);
-}
-
-void uninitialize_my_module(ModuleInitializationLevel p_level) {
-}
-
-extern "C" GDExtensionBool GDE_EXPORT my_module_init(GDExtensionInterfaceGetProcAddress p_get_proc_address, const GDExtensionClassLibraryPtr p_library, GDExtensionInitialization *r_initialization) {
-	GDExtensionBinding::InitObject init_obj(p_get_proc_address, p_library, r_initialization);
-	init_obj.register_initializer(initialize_my_module);
-	init_obj.register_terminator(uninitialize_my_module);
-	init_obj.set_minimum_library_initialization_level(MODULE_INITIALIZATION_LEVEL_SCENE);
-	return init_obj.init();
-}
-```
-
-- **GDScript and C#**: an **addon** in `addons/<name>/` with a `plugin.cfg` that the user enables in Project Settings > Plugins. Global classes (`class_name` / `[GlobalClass]`) take the place of `GDREGISTER_CLASS`, the plugin's `_enter_tree()`/`_exit_tree()` take the place of initialize/uninitialize.
-
-Make it an engine module when all our games should be able to switch it on without installing anything, or when it needs engine internals.
-
-## Checklist and common mistakes
-
-- [ ] `config.py` with `can_build`, `configure`, `get_doc_classes`, `get_doc_path` (and `get_icons_path` if there are icons).
-- [ ] `SCsub`, editor files only with `env.editor_build`.
-- [ ] `register_types.h/.cpp` with the exact function names; level checked first; editor code behind `TOOLS_ENABLED`.
+- [ ] `config.py` with `can_build`, `configure`, `get_doc_classes`, `get_doc_path`, `get_icons_path`.
+- [ ] `SCsub`; editor files only with `env.editor_build`.
+- [ ] `register_types.*` with exact names; level checked first; editor code behind `TOOLS_ENABLED`.
 - [ ] Everything added in `initialize` is removed in `uninitialize`.
-- [ ] Class reference in `doc_classes/`, `--doctool` without a diff; icons in `icons/`.
+- [ ] Class reference, `--doctool` without a diff; icons.
 - [ ] Tests as `tests/*.h`.
-- [ ] Builds and tests pass with `module_<name>_enabled=no`; outside code checks `MODULE_<NAME>_ENABLED` or goes through a registry.
-
-Typical errors:
-
-- *"undefined reference to initialize_x_module"* → function name doesn't match the folder name.
-- *Editor build works, export template fails* → editor include or class used outside `TOOLS_ENABLED`.
-- *Build fails with the module off* → other code includes the module's headers without the `MODULE_..._ENABLED` check.
-- *Class reference missing in the editor help* → class not listed in `get_doc_classes()`.
+- [ ] Builds and tests pass with `module_<name>_enabled=no`.
 
 See also: [How to add a file format](How-To-Add-A-File-Format), [How to add a Server](How-To-Add-A-Server), [How to add a new Node or Resource](How-To-Nodes-And-Resources).

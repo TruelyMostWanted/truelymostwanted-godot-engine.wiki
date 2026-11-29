@@ -50,9 +50,12 @@ Build the engine, change it, and contribute. The how-tos go step by step with re
 
 ### Change the engine
 
+New here? Start with [Develop a feature from A to Z](How-To-Develop-A-Feature): it links every other how-to in the order you need them.
+
 | Area | How-to | Covers |
 |---|---|---|
-| Classes and code | [Add a new Node or Resource](How-To-Nodes-And-Resources) | class, bindings, registration, icon, class reference, tests |
+| Start here | [Develop a feature from A to Z](How-To-Develop-A-Feature) | issue → branch → code → tests → docs → merge |
+| Classes and code | [Add a new Node or Resource](How-To-Nodes-And-Resources) | class, bindings, registration, icon, tests |
 |  | [Add a server (singleton)](How-To-Add-A-Server) | shared state, registration, RIDs, threads, C# types |
 |  | [Add a module](How-To-Add-A-Module) | `modules/<name>/`, config.py, init levels, optional builds |
 |  | [Add a file format (loader and saver)](How-To-Add-A-File-Format) | ResourceFormatLoader/Saver, text format registry |
@@ -62,9 +65,13 @@ Build the engine, change it, and contribute. The how-tos go step by step with re
 |  | [Add a main screen tab](How-To-Add-A-Main-Screen-Tab) | next to 2D, 3D, Script and Game |
 |  | [Change the Inspector of a Resource](How-To-Customize-The-Inspector) | hints, previews, own property fields |
 |  | [Add an importer or a context menu entry](How-To-Add-An-Importer-And-Context-Menu) | import options, `.import` files, FileSystem menu |
+|  | [Add icons and theme items](How-To-Add-Icons-And-Theme) | editor icons, light/dark colors, theme items |
 | Settings | [Add a Project Setting](How-To-Add-Project-Settings) | bool, int, float, String and enum (drop-down) |
 |  | [Add an Editor Setting or shortcut](How-To-Add-Editor-Settings) | `EDITOR_DEF`, shortcuts, per-project editor state |
-| Check | [Test and check before a merge](How-To-Test-And-Check) | unit tests, doctool, pre-commit, C# glue, test project, playtest |
+| Check, document, ship | [Test and check before a merge](How-To-Test-And-Check) | unit tests, doctool, pre-commit, C# glue, test project, playtest |
+|  | [Update the documentation](How-To-Update-Documentation) | class reference XML, wiki pages, embeds, GLOSSARY |
+|  | [Sync with Godot](How-To-Sync-With-Godot) | upstream, merge chain, conflicts, `// Fork:` markers |
+|  | [Create a release](How-To-Create-A-Release) | releases branch, full CI, scripts, release notes |
 
 ### Contributing
 
