@@ -150,7 +150,7 @@ String name_text = speaker->get_translated_name();
 Ref<Texture2D> portrait = speaker->load_portrait();
 ```
 
-`DialogueLineNode.get_translated_speaker_name()` returns the speaker's name too when the line has no `speaker_name`.
+`DialogueLineNode.get_translated_speaker_name()` returns the speaker's translated name, or the id for an unknown speaker.
 
 ## Subtitles and SubtitleLabel
 
