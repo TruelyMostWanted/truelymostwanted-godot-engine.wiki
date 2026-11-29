@@ -1,10 +1,27 @@
 **[Home](Home)**
 
+### Guide: How To Develop Godot
+
 **Getting the engine**
 - [Building](Building)
 - [Releases](Releases)
 - [BUILDING.md](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/BUILDING.md)
 - [GLOSSARY.md](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/GLOSSARY.md)
+
+**Change the engine**
+- [Add a new Node or Resource](How-To-Nodes-And-Resources)
+- [Add a dock](How-To-Add-A-Dock)
+- [Add a main screen tab (2D, 3D, Script, Game)](How-To-Add-A-Main-Screen-Tab)
+- [Change the Inspector of a Resource](How-To-Customize-The-Inspector)
+- [Add a Project Setting](How-To-Add-Project-Settings)
+
+**Contributing**
+- [Design-Decisions](Design-Decisions)
+- [Template-Guide](Template-Guide)
+- [Template-Class-Reference](Template-Class-Reference)
+- [Tracker #32](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/32)
+
+### Guide: New Features
 
 **Text serialization**
 - [Text Serialization](Text-Serialization)
@@ -135,14 +152,8 @@
 **Editor**
 - [Folder Colors](Folder-Colors)
 
-**Developer how-tos**
-- [Add a new Node or Resource](How-To-Nodes-And-Resources)
-- [Add a dock](How-To-Add-A-Dock)
-- [Add a main screen tab (2D, 3D, Script, Game)](How-To-Add-A-Main-Screen-Tab)
-- [Change the Inspector of a Resource](How-To-Customize-The-Inspector)
-- [Add a Project Setting](How-To-Add-Project-Settings)
+### ClassRef (Class Reference)
 
-**Class reference**
 - [AccessibilityColorScheme](Class-AccessibilityColorScheme)
 - [AccessibilitySettings](Class-AccessibilitySettings)
 - [AccessibilitySettingsServer](Class-AccessibilitySettingsServer)
@@ -352,9 +363,3 @@
 - [XRSettings](Class-XRSettings)
 - [XRSettingsServer](Class-XRSettingsServer)
 - [YAML](Class-YAML)
-
-**Contributing**
-- [Design-Decisions](Design-Decisions)
-- [Template-Guide](Template-Guide)
-- [Template-Class-Reference](Template-Class-Reference)
-- [Tracker #32](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/32)
