@@ -31,14 +31,13 @@ The number is raised once per release, not once per merged change: a release wit
 
 Releases are on the [Releases page](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/releases). Every file name has the same parts, from the most to the least important for you:
 
-```text
-Truely-v0.1.0_Godot4.8-beta5_f031fd0_windows-x86_64.zip
-│        │          │      │       └─ platform and variant
-│        │          │      └───────── commit (7 characters)
-│        │          └──────────────── status of the Godot base (beta5, rc1, stable)
-│        └─────────────────────────── Godot base version (4.8, 4.8.1)
-└──────────────────────────────────── Truely version
-```
+`Truely-v0.1.0_Godot4.8-beta5_f031fd0_windows-x86_64.zip`
+
+- **`Truely-v0.1.0`**: the Truely version (the changes of this fork).
+- **`Godot4.8`**: the Godot base version (`4.8`, `4.8.1`).
+- **`beta5`**: the status of the Godot base (`beta5`, `rc1`, `stable`).
+- **`f031fd0`**: the commit (7 characters).
+- **`windows-x86_64`**: platform and variant.
 
 | File | Contents |
 |---|---|
