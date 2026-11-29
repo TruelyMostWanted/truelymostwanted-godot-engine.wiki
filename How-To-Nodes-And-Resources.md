@@ -78,14 +78,14 @@ The kind guides link here instead of repeating this.
 ClassDB::bind_method(D_METHOD("set_skippable", "skippable"), &Cutscene::set_skippable);
 ClassDB::bind_method(D_METHOD("is_skippable"), &Cutscene::is_skippable);
 ```
-<sub>[`scene/resources/cutscene.cpp`, lines 204–205](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/resources/cutscene.cpp#L204-L205)</sub>
+<sub>[`scene/resources/cutscene.cpp`, lines 204–205](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/scene/resources/cutscene.cpp#L204-L205)</sub>
 <!-- /embed -->
 
 <!-- embed: scene/resources/cutscene.cpp#L217 -->
 ```cpp
 ADD_PROPERTY(PropertyInfo(Variant::BOOL, "skippable"), "set_skippable", "is_skippable");
 ```
-<sub>[`scene/resources/cutscene.cpp`, line 217](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/resources/cutscene.cpp#L217)</sub>
+<sub>[`scene/resources/cutscene.cpp`, line 217](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/scene/resources/cutscene.cpp#L217)</sub>
 <!-- /embed -->
 
 - Every bound enum needs this line outside the class, and values `UPPER_SNAKE_CASE` with a shared prefix and a `*_MAX`:
@@ -94,7 +94,7 @@ ADD_PROPERTY(PropertyInfo(Variant::BOOL, "skippable"), "set_skippable", "is_skip
 ```cpp
 VARIANT_ENUM_CAST(Cutscene::Source);
 ```
-<sub>[`scene/resources/cutscene.h`, line 87](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/resources/cutscene.h#L87)</sub>
+<sub>[`scene/resources/cutscene.h`, line 87](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/scene/resources/cutscene.h#L87)</sub>
 <!-- /embed -->
 
 ### Register the class
@@ -105,7 +105,7 @@ VARIANT_ENUM_CAST(Cutscene::Source);
 GDREGISTER_CLASS(Cutscene); // Fork: cutscenes (#486).
 GDREGISTER_CLASS(CutscenePlayer);
 ```
-<sub>[`scene/register_scene_types.cpp`, lines 551–552](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/register_scene_types.cpp#L551-L552)</sub>
+<sub>[`scene/register_scene_types.cpp`, lines 551–552](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/scene/register_scene_types.cpp#L551-L552)</sub>
 <!-- /embed -->
 
 | Macro | Means | Example |
@@ -120,8 +120,9 @@ GDREGISTER_CLASS(CutscenePlayer);
 - **Class reference:** build, then generate the skeleton and fill every `<description>` in English. A second run must show no diff. Model: [`doc/classes/Cutscene.xml`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/doc/classes/Cutscene.xml). More: [How to update documentation](How-To-Update-Documentation).
 
 ```bash
-bin/godot.windows.editor.x86_64.mono.exe --headless --doctool .
+<editor> --headless --doctool .
 ```
+(`<editor>` = `bin/godot.windows.editor.x86_64.mono.exe`, `bin/godot.linuxbsd.editor.x86_64.mono` or `bin/godot.macos.editor.arm64.mono`; same on all systems)
 
 - **Test:** a `tests/<folder>/test_<name>.cpp` with this line is picked up. Model: [`tests/scene/test_cutscene.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/tests/scene/test_cutscene.cpp).
 
@@ -129,11 +130,11 @@ bin/godot.windows.editor.x86_64.mono.exe --headless --doctool .
 ```cpp
 TEST_FORCE_LINK(test_cutscene)
 ```
-<sub>[`tests/scene/test_cutscene.cpp`, line 33](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/tests/scene/test_cutscene.cpp#L33)</sub>
+<sub>[`tests/scene/test_cutscene.cpp`, line 33](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/tests/scene/test_cutscene.cpp#L33)</sub>
 <!-- /embed -->
 
 ### Build and check
-1. `./truely/build.ps1 module_mono_enabled=yes`.
+1. `./truely/build.ps1 module_mono_enabled=yes` (Linux/macOS: plain `scons`, see [How-To-Build-Locally](How-To-Build-Locally#step-3-build-the-editor-with-net)).
 2. Regenerate the C# glue and build the assemblies ([`truely/FEATURE-WORKFLOW.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/FEATURE-WORKFLOW.md), section 3).
 3. `bin/<exe> --headless --test --test-case="*MyClass*"`.
 4. `--doctool` again: no diff.

@@ -50,7 +50,7 @@ def get_doc_classes():
 def get_doc_path():
     return "doc_classes"
 ```
-<sub>[`modules/toml/config.py`, lines 9–16](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/modules/toml/config.py#L9-L16)</sub>
+<sub>[`modules/toml/config.py`, lines 9–16](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/modules/toml/config.py#L9-L16)</sub>
 <!-- /embed -->
 
 ## Naming
@@ -61,9 +61,10 @@ def get_doc_path():
 
 ## Step 1: Write the class reference
 - Build the editor, then let it write the skeleton. It adds every bound member with an empty description and keeps the text you already wrote.
-```powershell
-./bin/godot.windows.editor.x86_64.mono.exe --headless --doctool .
+```bash
+<editor> --headless --doctool .
 ```
+(`<editor>` = `bin/godot.windows.editor.x86_64.mono.exe`, `bin/godot.linuxbsd.editor.x86_64.mono` or `bin/godot.macos.editor.arm64.mono`; same on all systems)
 - Fill in `brief_description` (one sentence), `description`, and each member. Code examples go in `[codeblocks]` with `[gdscript]` and `[csharp]`.
 <!-- embed: doc/classes/DataGrid.xml#L1-L5 -->
 ```xml
@@ -73,7 +74,7 @@ def get_doc_path():
         A control that shows and edits the cells of a [DataTable].
     </brief_description>
 ```
-<sub>[`doc/classes/DataGrid.xml`, lines 1–5](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/doc/classes/DataGrid.xml#L1-L5)</sub>
+<sub>[`doc/classes/DataGrid.xml`, lines 1–5](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/doc/classes/DataGrid.xml#L1-L5)</sub>
 <!-- /embed -->
 - Link with BBCode: `[ClassName]`, `[member name]`, `[method name]`, `[signal name]`, `[theme_item name]`; inline code with `[code]`, keys with `[kbd]`.
 - Write `>` as `&gt;` and `&` as `&amp;`, also inside code examples. The doctool writes them that way.
@@ -81,7 +82,7 @@ def get_doc_path():
 ```xml
 grid.CellEdited += (row, column, value) =&gt; GD.Print(row, " ", column, " = ", value);
 ```
-<sub>[`doc/classes/DataGrid.xml`, line 36](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/doc/classes/DataGrid.xml#L36)</sub>
+<sub>[`doc/classes/DataGrid.xml`, line 36](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/doc/classes/DataGrid.xml#L36)</sub>
 <!-- /embed -->
 - Theme items of a Control are documented too, under `<theme_items>`:
 <!-- embed: doc/classes/DataGrid.xml#L359-L361 -->
@@ -90,7 +91,7 @@ grid.CellEdited += (row, column, value) =&gt; GD.Print(row, " ", column, " = ", 
     Text color of the cells.
 </theme_item>
 ```
-<sub>[`doc/classes/DataGrid.xml`, lines 359–361](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/doc/classes/DataGrid.xml#L359-L361)</sub>
+<sub>[`doc/classes/DataGrid.xml`, lines 359–361](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/doc/classes/DataGrid.xml#L359-L361)</sub>
 <!-- /embed -->
 
 ## Step 2: Mark deprecated and experimental API
@@ -99,7 +100,7 @@ grid.CellEdited += (row, column, value) =&gt; GD.Print(row, " ", column, " = ", 
 ```xml
 <method name="add_translation" deprecated="Use [TextLocalizationServer] and [TextLocalizationCatalog] for texts in game code.">
 ```
-<sub>[`doc/classes/TranslationServer.xml`, line 33](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/doc/classes/TranslationServer.xml#L33)</sub>
+<sub>[`doc/classes/TranslationServer.xml`, line 33](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/doc/classes/TranslationServer.xml#L33)</sub>
 <!-- /embed -->
 - API that may still change gets `experimental=""` (on the class or on one member).
 - The XML attribute is only the docs. Renames and compatibility code in C++ are on [How-To-Change-And-Deprecate-API](How-To-Change-And-Deprecate-API).
@@ -124,14 +125,14 @@ grid.CellEdited += (row, column, value) =&gt; GD.Print(row, " ", column, " = ", 
   pass_filenames: false
   files: ^(doc/classes|.*/doc_classes)/.*\.xml$
 ```
-<sub>[`.pre-commit-config.yaml`, lines 90–104](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/.pre-commit-config.yaml#L90-L104)</sub>
+<sub>[`.pre-commit-config.yaml`, lines 90–104](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/.pre-commit-config.yaml#L90-L104)</sub>
 <!-- /embed -->
 - Run `--doctool` once more. `git status` must be clean. The CI step "Check for class reference updates" fails on any diff.
 
 ## Step 4: Write the wiki pages
-- Clone the wiki once, next to the engine:
-```powershell
-git clone https://github.com/TruelyMostWanted/truelymostwanted-godot-engine.wiki.git P:/Projects/GitHub/truelymostwanted-godot-engine.wiki
+- Clone the wiki once, next to the engine (same on all systems, run from the engine folder):
+```bash
+git clone https://github.com/TruelyMostWanted/truelymostwanted-godot-engine.wiki.git ../truelymostwanted-godot-engine.wiki
 ```
 - **Class page:** copy `Template-Class-Reference.md` to `Class-<Class>.md`. Same order as the XML: Description, Tutorials, Properties, Methods, Signals, Enumerations, Constants, then the descriptions.
 - **Guide page:** copy `Template-Guide.md`. What it is for, how it works, then one heading per task, each with **GDScript**, **C#** and **C++ (GDExtension)** code. No method tables: they belong on the class page.
@@ -141,9 +142,10 @@ git clone https://github.com/TruelyMostWanted/truelymostwanted-godot-engine.wiki
 
 ## Step 5: Run the wiki tools
 - Code from the engine goes in through a pair of embed markers (HTML comments `embed: <path>#L10-L20` and `/embed`), not copy and paste. The script fills in the lines and a permalink. The script's header shows the exact syntax.
-- The table of contents goes between ``. The script writes it.
-```powershell
-cd P:/Projects/GitHub/truelymostwanted-godot-engine.wiki
+- The table of contents goes between a pair of HTML comment markers (`toc` and `/toc`) right before the first `##` heading. The script writes it.
+Same on all systems (`python3` on Linux/macOS):
+```bash
+cd ../truelymostwanted-godot-engine.wiki
 python ../truelymostwanted-godot-engine/truely/wiki-embed.py --commit truely-godot-engine Class-DataGrid.md Data-Grid.md
 python ../truelymostwanted-godot-engine/truely/wiki-toc.py Class-DataGrid.md Data-Grid.md
 git add -A; git commit -m "Data grid: guide and class reference (#479)"; git push origin master
@@ -158,7 +160,7 @@ git add -A; git commit -m "Data grid: guide and class reference (#479)"; git pus
 |---|---|---|---|
 | Settings framework | `SettingsServer`, `SettingsServerManager`, `ListSettingsServer` | `servers/settings/settings_server*.*`, `settings_server_manager.*`, `list_settings_server.*` | `tests/servers/test_settings_server.cpp`, `test_settings_float_precision.cpp` |
 ```
-<sub>[`GLOSSARY.md`, lines 263–265](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/GLOSSARY.md#L263-L265)</sub>
+<sub>[`GLOSSARY.md`, lines 263–265](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/GLOSSARY.md#L263-L265)</sub>
 <!-- /embed -->
 
 ## Release notes

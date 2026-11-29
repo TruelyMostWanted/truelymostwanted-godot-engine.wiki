@@ -99,7 +99,7 @@ def get_doc_path():
 def get_icons_path():
     return "icons"
 ```
-<sub>[`modules/toml/config.py`, whole file](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/modules/toml/config.py)</sub>
+<sub>[`modules/toml/config.py`, whole file](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/modules/toml/config.py)</sub>
 <!-- /embed -->
 
 ## Step 2: SCsub
@@ -119,7 +119,7 @@ env_toml.add_source_files(env.modules_sources, "*.cpp")
 if env.editor_build:
     env_toml.add_source_files(env.modules_sources, "editor/*.cpp")
 ```
-<sub>[`modules/toml/SCsub`, lines 4–13](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/modules/toml/SCsub#L4-L13)</sub>
+<sub>[`modules/toml/SCsub`, lines 4–13](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/modules/toml/SCsub#L4-L13)</sub>
 <!-- /embed -->
 
 ## Step 3: register_types.h
@@ -135,7 +135,7 @@ if env.editor_build:
 void initialize_toml_module(ModuleInitializationLevel p_level);
 void uninitialize_toml_module(ModuleInitializationLevel p_level);
 ```
-<sub>[`modules/toml/register_types.h`, lines 31–36](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/modules/toml/register_types.h#L31-L36)</sub>
+<sub>[`modules/toml/register_types.h`, lines 31–36](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/modules/toml/register_types.h#L31-L36)</sub>
 <!-- /embed -->
 
 ## Step 4: register_types.cpp
@@ -149,7 +149,7 @@ static Ref<ResourceFormatSaverResourceTOML> resource_saver_toml;
 static Ref<ResourceFormatLoaderTextData> resource_loader_text_data_toml;
 static Ref<ResourceFormatSaverTextData> resource_saver_text_data_toml;
 ```
-<sub>[`modules/toml/register_types.cpp`, lines 62–65](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/modules/toml/register_types.cpp#L62-L65)</sub>
+<sub>[`modules/toml/register_types.cpp`, lines 62–65](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/modules/toml/register_types.cpp#L62-L65)</sub>
 <!-- /embed -->
 
 - Initialize: check the level first, editor code only behind `TOOLS_ENABLED`.
@@ -188,7 +188,7 @@ void initialize_toml_module(ModuleInitializationLevel p_level) {
     ResourceTextSerializer::register_format(ResourceTextSerializer::FORMAT_TOML, &TOML::write_resource, &_parse_toml_format);
 }
 ```
-<sub>[`modules/toml/register_types.cpp`, lines 71–101](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/modules/toml/register_types.cpp#L71-L101)</sub>
+<sub>[`modules/toml/register_types.cpp`, lines 71–101](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/modules/toml/register_types.cpp#L71-L101)</sub>
 <!-- /embed -->
 
 - Uninitialize: everything in reverse. Unregister, remove, unref.
@@ -211,7 +211,7 @@ void uninitialize_toml_module(ModuleInitializationLevel p_level) {
     resource_saver_toml.unref();
 }
 ```
-<sub>[`modules/toml/register_types.cpp`, lines 103–117](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/modules/toml/register_types.cpp#L103-L117)</sub>
+<sub>[`modules/toml/register_types.cpp`, lines 103–117](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/modules/toml/register_types.cpp#L103-L117)</sub>
 <!-- /embed -->
 
 - A module **server** is created and registered here too: [How to add a Server](How-To-Add-A-Server).
@@ -236,7 +236,7 @@ void uninitialize_toml_module(ModuleInitializationLevel p_level) {
 if env["tests"]:
     env.CommandNoCache("modules_tests.gen.h", test_headers, env.Run(modules_builders.modules_tests_builder))
 ```
-<sub>[`modules/SCsub`, lines 45–55](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/modules/SCsub#L45-L55)</sub>
+<sub>[`modules/SCsub`, lines 45–55](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/modules/SCsub#L45-L55)</sub>
 <!-- /embed -->
 
 ## Step 6: Use it from outside
@@ -251,7 +251,7 @@ if env["tests"]:
 #include "modules/yaml/yaml.h"
 #endif
 ```
-<sub>[`tests/core/io/test_resource_text_serializer_xml.cpp`, lines 46–50](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/tests/core/io/test_resource_text_serializer_xml.cpp#L46-L50)</sub>
+<sub>[`tests/core/io/test_resource_text_serializer_xml.cpp`, lines 46–50](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/tests/core/io/test_resource_text_serializer_xml.cpp#L46-L50)</sub>
 <!-- /embed -->
 
 - Better: don't call the module at all. Let it **register** with a registry in core, and let core return an error code when nobody did. `ResourceTextSerializer::register_format()` does this: without TOML, `serialize(res, FORMAT_TOML)` returns `ERR_UNAVAILABLE`. See [How to add a file format](How-To-Add-A-File-Format).
@@ -262,6 +262,8 @@ if env["tests"]:
 ./truely/build.ps1 module_mono_enabled=yes                          # with the module
 ./truely/build.ps1 module_mono_enabled=yes module_toml_enabled=no   # without: must build, tests must pass
 ```
+
+- That is Windows (PowerShell). Linux/macOS: add the same flags to the plain `scons` line from [How-To-Build-Locally](How-To-Build-Locally#step-3-build-the-editor-with-net).
 
 ## Watch out
 

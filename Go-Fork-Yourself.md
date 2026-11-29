@@ -35,12 +35,20 @@ No offense meant: this is the friendliest way to start with your own Godot. A **
 | **`upstream`** | The remote that points to the **original** (Godot). You only pull from here. |
 
 ## Step 1: Tools (once)
-- [Git](https://git-scm.com/downloads) and the [GitHub CLI](https://cli.github.com/) (`gh`).
-- Log in once:
+- [Git](https://git-scm.com/downloads) and the [GitHub CLI](https://cli.github.com/) (`gh`):
+
+| OS | Install |
+|---|---|
+| Windows (PowerShell) | `winget install Git.Git GitHub.cli` |
+| Linux (Debian/Ubuntu; else your package manager) | `sudo apt install git gh` |
+| macOS | `brew install git gh` |
+
+- Log in once (same on all systems):
 ```bash
 gh auth login
 ```
-- Windows: also run `git config --global core.longpaths true` (Godot has long paths).
+- Windows only: also run `git config --global core.longpaths true` (Godot has long paths).
+- Everything below is the same on Windows, Linux and macOS.
 
 ## Step 2a: Fork Godot (your first fork)
 **In the browser:** open [github.com/godotengine/godot](https://github.com/godotengine/godot) → **Fork** (top right) → **Create fork**.

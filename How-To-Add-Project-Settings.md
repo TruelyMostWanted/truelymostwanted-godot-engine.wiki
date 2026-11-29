@@ -37,7 +37,7 @@
 ```cpp
 GLOBAL_DEF(PropertyInfo(Variant::INT, "application/run/load_request_frame_budget_msec", PROPERTY_HINT_RANGE, "0,100,1,or_greater,suffix:ms"), 8);
 ```
-<sub>[`scene/main/load_request.cpp`, line 163](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/main/load_request.cpp#L163)</sub>
+<sub>[`scene/main/load_request.cpp`, line 163](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/scene/main/load_request.cpp#L163)</sub>
 <!-- /embed -->
 
 ## Where the files go
@@ -65,14 +65,14 @@ void ResourceTextSerializer::register_settings() {
     GLOBAL_DEF(PropertyInfo(Variant::INT, SETTING_INI_VALUE_STYLE, PROPERTY_HINT_ENUM, "Plain,Godot Variant"), int(SerializerOptions::INI_VALUE_STYLE_GODOT_VARIANT));
     GLOBAL_DEF(SETTING_XML_DECLARATION, true);
 ```
-<sub>[`core/io/resource_text_serializer.cpp`, lines 99–107](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/core/io/resource_text_serializer.cpp#L99-L107)</sub>
+<sub>[`core/io/resource_text_serializer.cpp`, lines 99–107](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/core/io/resource_text_serializer.cpp#L99-L107)</sub>
 <!-- /embed -->
 
 <!-- embed: core/register_core_types.cpp#L539 -->
 ```cpp
 ResourceTextSerializer::register_settings();
 ```
-<sub>[`core/register_core_types.cpp`, line 539](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/core/register_core_types.cpp#L539)</sub>
+<sub>[`core/register_core_types.cpp`, line 539](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/core/register_core_types.cpp#L539)</sub>
 <!-- /embed -->
 
 ## Naming
@@ -93,7 +93,7 @@ static constexpr const char *SETTING_CSV_DELIMITER = "filesystem/resources/text_
 static constexpr const char *SETTING_CSV_HEADERS = "filesystem/resources/text_formats/csv_headers";
 static constexpr const char *SETTING_INI_VALUE_STYLE = "filesystem/resources/text_formats/ini_value_style";
 ```
-<sub>[`core/io/resource_text_serializer.cpp`, lines 63–69](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/core/io/resource_text_serializer.cpp#L63-L69)</sub>
+<sub>[`core/io/resource_text_serializer.cpp`, lines 63–69](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/core/io/resource_text_serializer.cpp#L63-L69)</sub>
 <!-- /embed -->
 
 - A typo in a name is no error: `GLOBAL_GET` just returns nothing.
@@ -106,7 +106,7 @@ static constexpr const char *SETTING_INI_VALUE_STYLE = "filesystem/resources/tex
 ```cpp
 GLOBAL_DEF("audio/info/read_file_tags", true);
 ```
-<sub>[`core/config/project_settings.cpp`, line 1824](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/core/config/project_settings.cpp#L1824)</sub>
+<sub>[`core/config/project_settings.cpp`, line 1824](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/core/config/project_settings.cpp#L1824)</sub>
 <!-- /embed -->
 
 ## Step 2: Read it
@@ -122,14 +122,14 @@ GLOBAL_DEF("audio/info/read_file_tags", true);
 ```cpp
 const uint64_t budget_usec = uint64_t(MAX(int(GLOBAL_GET("application/run/load_request_frame_budget_msec")), 0)) * 1000;
 ```
-<sub>[`scene/main/load_request.cpp`, line 847](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/main/load_request.cpp#L847)</sub>
+<sub>[`scene/main/load_request.cpp`, line 847](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/scene/main/load_request.cpp#L847)</sub>
 <!-- /embed -->
 
 <!-- embed: scene/resources/audio/audio_stream_tags.cpp#L766 -->
 ```cpp
 if (p_stream && GLOBAL_GET_CACHED(bool, "audio/info/read_file_tags")) {
 ```
-<sub>[`scene/resources/audio/audio_stream_tags.cpp`, line 766](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/resources/audio/audio_stream_tags.cpp#L766)</sub>
+<sub>[`scene/resources/audio/audio_stream_tags.cpp`, line 766](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/scene/resources/audio/audio_stream_tags.cpp#L766)</sub>
 <!-- /embed -->
 
 ## Step 3: Document it
@@ -137,8 +137,9 @@ if (p_stream && GLOBAL_GET_CACHED(bool, "audio/info/read_file_tags")) {
 - Build, run `--doctool` (adds the empty entry in order), write the text. Say what it does, what values mean, when to change it. Write `>` as `&gt;`.
 
 ```bash
-bin/godot.windows.editor.x86_64.mono.exe --headless --doctool .
+<editor> --headless --doctool .
 ```
+(`<editor>` = `bin/godot.windows.editor.x86_64.mono.exe`, `bin/godot.linuxbsd.editor.x86_64.mono` or `bin/godot.macos.editor.arm64.mono`; same on all systems)
 
 <!-- embed: doc/classes/ProjectSettings.xml#L516-L518 -->
 ```xml
@@ -146,7 +147,7 @@ bin/godot.windows.editor.x86_64.mono.exe --headless --doctool .
     If [code]true[/code], track information (title, artist, album, cover and so on, see [member AudioStream.title]) is read from the file when an [AudioStreamMP3], [AudioStreamWAV], [AudioStreamOggVorbis] or [AudioStreamOpus] is loaded from a buffer or file at runtime, and when such a file is imported. If [code]false[/code], the track information stays empty and the tags are not parsed. Can be overridden per file with the [code]info/read_file_tags[/code] import option.
 </member>
 ```
-<sub>[`doc/classes/ProjectSettings.xml`, lines 516–518](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/doc/classes/ProjectSettings.xml#L516-L518)</sub>
+<sub>[`doc/classes/ProjectSettings.xml`, lines 516–518](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/doc/classes/ProjectSettings.xml#L516-L518)</sub>
 <!-- /embed -->
 
 ## Examples for every type
@@ -158,7 +159,7 @@ bin/godot.windows.editor.x86_64.mono.exe --headless --doctool .
 ```cpp
 GLOBAL_DEF(PropertyInfo(Variant::FLOAT, "filesystem/scene_formats/animation_fps", PROPERTY_HINT_RANGE, "1,120,1"), 30.0);
 ```
-<sub>[`modules/gltf/resource_format_gltf.cpp`, line 48](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/modules/gltf/resource_format_gltf.cpp#L48)</sub>
+<sub>[`modules/gltf/resource_format_gltf.cpp`, line 48](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/modules/gltf/resource_format_gltf.cpp#L48)</sub>
 <!-- /embed -->
 
 - **String:** plain text field.
@@ -167,7 +168,7 @@ GLOBAL_DEF(PropertyInfo(Variant::FLOAT, "filesystem/scene_formats/animation_fps"
 ```cpp
 GLOBAL_DEF(SETTING_INDENT, "  ");
 ```
-<sub>[`core/io/resource_text_serializer.cpp`, line 100](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/core/io/resource_text_serializer.cpp#L100)</sub>
+<sub>[`core/io/resource_text_serializer.cpp`, line 100](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/core/io/resource_text_serializer.cpp#L100)</sub>
 <!-- /embed -->
 
 - **File, save file, folder:** `PROPERTY_HINT_FILE` + filter, `PROPERTY_HINT_SAVE_FILE`, `PROPERTY_HINT_DIR`.
@@ -176,21 +177,21 @@ GLOBAL_DEF(SETTING_INDENT, "  ");
 ```cpp
 GLOBAL_DEF_BASIC(PropertyInfo(Variant::STRING, "audio/buses/default_bus_layout", PROPERTY_HINT_FILE, "*.tres"), "res://default_bus_layout.tres");
 ```
-<sub>[`core/config/project_settings.cpp`, line 1814](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/core/config/project_settings.cpp#L1814)</sub>
+<sub>[`core/config/project_settings.cpp`, line 1814](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/core/config/project_settings.cpp#L1814)</sub>
 <!-- /embed -->
 
 <!-- embed: main/performance_recorder.cpp#L959 -->
 ```cpp
 GLOBAL_DEF(PropertyInfo(Variant::STRING, "debug/performance_recording/output_path", PROPERTY_HINT_SAVE_FILE, "*.csv"), "");
 ```
-<sub>[`main/performance_recorder.cpp`, line 959](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/main/performance_recorder.cpp#L959)</sub>
+<sub>[`main/performance_recorder.cpp`, line 959](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/main/performance_recorder.cpp#L959)</sub>
 <!-- /embed -->
 
 <!-- embed: scene/main/screenshot_server.cpp#L171 -->
 ```cpp
 GLOBAL_DEF(PropertyInfo(Variant::STRING, SETTING_FOLDER, PROPERTY_HINT_DIR), "user://screenshots");
 ```
-<sub>[`scene/main/screenshot_server.cpp`, line 171](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/main/screenshot_server.cpp#L171)</sub>
+<sub>[`scene/main/screenshot_server.cpp`, line 171](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/scene/main/screenshot_server.cpp#L171)</sub>
 <!-- /embed -->
 
 - **Enum (drop-down):** a fixed choice is an `int` setting; the hint lists names **in enum order**. Never a string the user must type.
@@ -199,7 +200,7 @@ GLOBAL_DEF(PropertyInfo(Variant::STRING, SETTING_FOLDER, PROPERTY_HINT_DIR), "us
 ```cpp
 GLOBAL_DEF(PropertyInfo(Variant::INT, SETTING_INI_VALUE_STYLE, PROPERTY_HINT_ENUM, "Plain,Godot Variant"), int(SerializerOptions::INI_VALUE_STYLE_GODOT_VARIANT));
 ```
-<sub>[`core/io/resource_text_serializer.cpp`, line 106](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/core/io/resource_text_serializer.cpp#L106)</sub>
+<sub>[`core/io/resource_text_serializer.cpp`, line 106](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/core/io/resource_text_serializer.cpp#L106)</sub>
 <!-- /embed -->
 
 <!-- embed: core/io/serializer_options.h#L43-L47 -->
@@ -210,7 +211,7 @@ enum IniValueStyle {
     INI_VALUE_STYLE_MAX,
 };
 ```
-<sub>[`core/io/serializer_options.h`, lines 43–47](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/core/io/serializer_options.h#L43-L47)</sub>
+<sub>[`core/io/serializer_options.h`, lines 43–47](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/core/io/serializer_options.h#L43-L47)</sub>
 <!-- /embed -->
 
 - Read as `int`, cast to the enum, fall back for unknown values:
@@ -219,7 +220,7 @@ enum IniValueStyle {
 ```cpp
 const int ini_style = settings->has_setting(SETTING_INI_VALUE_STYLE) ? int(settings->get_setting_with_override(SETTING_INI_VALUE_STYLE)) : int(SerializerOptions::INI_VALUE_STYLE_GODOT_VARIANT);
 ```
-<sub>[`core/io/resource_text_serializer.cpp`, line 134](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/core/io/resource_text_serializer.cpp#L134)</sub>
+<sub>[`core/io/resource_text_serializer.cpp`, line 134](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/core/io/resource_text_serializer.cpp#L134)</sub>
 <!-- /embed -->
 
 - **Never renumber or reorder** released values. Projects store the number. Add at the end.
@@ -244,7 +245,7 @@ const int ini_style = settings->has_setting(SETTING_INI_VALUE_STYLE) ? int(setti
 GLOBAL_DEF(PropertyInfo(Variant::INT, "audio/general/default_playback_type", PROPERTY_HINT_ENUM, "Stream,Sample"), 0);
 GLOBAL_DEF(PropertyInfo(Variant::INT, "audio/general/default_playback_type.web", PROPERTY_HINT_ENUM, "Stream,Sample"), 1);
 ```
-<sub>[`core/config/project_settings.cpp`, lines 1816–1817](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/core/config/project_settings.cpp#L1816-L1817)</sub>
+<sub>[`core/config/project_settings.cpp`, lines 1816–1817](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/core/config/project_settings.cpp#L1816-L1817)</sub>
 <!-- /embed -->
 
 - Think of the **Web export**: is the default right for single-threaded, low memory?

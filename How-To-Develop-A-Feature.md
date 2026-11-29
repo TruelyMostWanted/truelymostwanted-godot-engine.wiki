@@ -54,7 +54,8 @@ The red thread from idea to merge. Every change to this engine goes this way: is
 - Editor parts get a rough sketch in the issue.
 
 ## Step 2: Create the branch
-```powershell
+Same on all systems:
+```bash
 git switch truely-godot-engine
 git pull
 git switch -c 03-feature-path-prefix-server
@@ -70,22 +71,36 @@ git switch -c 03-feature-path-prefix-server
 - Commit as often as you like. Never `--no-verify`: if a hook reformats a file, stage it again and commit.
 
 ## Step 4: Build with Mono
+**Windows (PowerShell)**
 ```powershell
 ./truely/build.ps1 module_mono_enabled=yes tests=yes
 ./bin/godot.windows.editor.x86_64.mono.exe --headless --generate-mono-glue modules/mono/glue
-python modules/mono/build_scripts/build_assemblies.py --godot-output-dir=./bin --godot-platform=windows --push-nupkgs-local P:/Projects/GitHub/nuget-local
+python modules/mono/build_scripts/build_assemblies.py --godot-output-dir=./bin --godot-platform=windows --push-nupkgs-local ../nuget-local
+```
+**Linux**
+```bash
+BUILD_NAME=truely GODOT_VERSION_STATUS=$(cat truely/godot-status.txt) scons platform=linuxbsd target=editor module_mono_enabled=yes tests=yes -j$(nproc)
+bin/godot.linuxbsd.editor.x86_64.mono --headless --generate-mono-glue modules/mono/glue
+python3 modules/mono/build_scripts/build_assemblies.py --godot-output-dir=./bin --godot-platform=linuxbsd --push-nupkgs-local ../nuget-local
+```
+**macOS**
+```bash
+BUILD_NAME=truely GODOT_VERSION_STATUS=$(cat truely/godot-status.txt) scons platform=macos arch=arm64 target=editor module_mono_enabled=yes tests=yes -j$(sysctl -n hw.ncpu)
+bin/godot.macos.editor.arm64.mono --headless --generate-mono-glue modules/mono/glue
+python3 modules/mono/build_scripts/build_assemblies.py --godot-output-dir=./bin --godot-platform=macos --push-nupkgs-local ../nuget-local
 ```
 - Regenerate the glue after **every** change to a bound class, or C# won't see it.
 - Unit tests, doctool and the CI-only rules: [How-To-Test-And-Check](How-To-Test-And-Check).
 
 ## Step 5: Test in the test project
-- New topic: `./godot-project/checks/new-feature.ps1 -Name path-prefixes`. Changed topic: use its folder.
+- New topic: `./godot-project/checks/new-feature.ps1 -Name path-prefixes` (Linux/macOS: `pwsh ...`, PowerShell 7, untested). Changed topic: use its folder.
 - **Example** (`Example.gd`, `Example.cs`): the snippets of the wiki guide, in order, with `print()`.
 - **Test** (`Test.gd`, `Test.cs`): the whole API plus edge cases, with `expect()`.
 - One statement per line. Both languages show the same.
 ```powershell
-./godot-project/checks/run-checks.ps1 -Godot P:/Projects/GitHub/truelymostwanted-godot-engine/bin/godot.windows.editor.x86_64.mono.exe -Feature path-prefixes
+./godot-project/checks/run-checks.ps1 -Godot <engine>/bin/godot.windows.editor.x86_64.mono.exe -Feature path-prefixes
 ```
+- Linux/macOS: `pwsh ./godot-project/checks/run-checks.ps1 -Godot <engine>/bin/godot.linuxbsd.editor.x86_64.mono -Feature path-prefixes` (macOS: `godot.macos.editor.arm64.mono`; untested). Details: [How-To-Test-And-Check](How-To-Test-And-Check#step-7-test-project-example-and-test).
 - Post the result table as a comment in the issue.
 
 ## Step 6: Document
@@ -101,11 +116,11 @@ python modules/mono/build_scripts/build_assemblies.py --godot-output-dir=./bin -
 - [ ] Test build on the current platform done (no errors or warnings)
 - [ ] Tested in the test project (`res://<guide>/`: Example and Test) with a Mono build, in GDScript and in C#
 ```
-<sub>[`truely/CONVENTIONS.md`, lines 226–230](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/truely/CONVENTIONS.md#L226-L230)</sub>
+<sub>[`truely/CONVENTIONS.md`, lines 226–230](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/truely/CONVENTIONS.md#L226-L230)</sub>
 <!-- /embed -->
 - Local green = build without errors or warnings, unit tests, Example and Test in both languages, `--doctool` without diff.
-- Merge one commit per feature, and **keep the branch**:
-```powershell
+- Merge one commit per feature, and **keep the branch** (same on all systems):
+```bash
 gh pr create --base truely-godot-engine --head 03-feature-path-prefix-server --fill
 gh pr merge --squash
 ```

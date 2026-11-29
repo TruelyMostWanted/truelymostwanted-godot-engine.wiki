@@ -57,12 +57,22 @@ Every feature has two kinds of tests:
 
 ## Step 1: Build without warnings
 
+**Windows (PowerShell)**
 ```powershell
 ./truely/build.ps1 module_mono_enabled=yes tests=yes dev_mode=yes
 ```
+**Linux**
+```bash
+BUILD_NAME=truely GODOT_VERSION_STATUS=$(cat truely/godot-status.txt) scons platform=linuxbsd target=editor module_mono_enabled=yes tests=yes dev_mode=yes -j$(nproc)
+```
+**macOS**
+```bash
+BUILD_NAME=truely GODOT_VERSION_STATUS=$(cat truely/godot-status.txt) scons platform=macos arch=arm64 target=editor module_mono_enabled=yes tests=yes dev_mode=yes -j$(sysctl -n hw.ncpu)
+```
 
 - `tests=yes` compiles the unit tests into the editor.
-- `dev_mode=yes` makes warnings errors (MSVC `/W4 /WX`), so you see part of what GCC and Clang would say in the CI.
+- `dev_mode=yes` makes warnings errors (MSVC `/W4 /WX`, GCC/Clang `-Werror`). On Linux/macOS you see GCC/Clang warnings locally that Windows only gets from the CI.
+- Below, `<editor>` is the .NET editor: `bin/godot.windows.editor.x86_64.mono.exe`, `bin/godot.linuxbsd.editor.x86_64.mono` or `bin/godot.macos.editor.arm64.mono`.
 
 ## Step 2: Write unit tests
 
@@ -74,7 +84,7 @@ Every feature has two kinds of tests:
 
 TEST_FORCE_LINK(test_cutscene)
 ```
-<sub>[`tests/scene/test_cutscene.cpp`, lines 31–33](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/tests/scene/test_cutscene.cpp#L31-L33)</sub>
+<sub>[`tests/scene/test_cutscene.cpp`, lines 31–33](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/tests/scene/test_cutscene.cpp#L31-L33)</sub>
 <!-- /embed -->
 
 <!-- embed: tests/scene/test_cutscene.cpp#L50-L52 -->
@@ -83,7 +93,7 @@ namespace TestCutscene {
 
 TEST_CASE("[Cutscene] Source, validation and the voice track of a video") {
 ```
-<sub>[`tests/scene/test_cutscene.cpp`, lines 50–52](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/tests/scene/test_cutscene.cpp#L50-L52)</sub>
+<sub>[`tests/scene/test_cutscene.cpp`, lines 50–52](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/tests/scene/test_cutscene.cpp#L50-L52)</sub>
 <!-- /embed -->
 
 - **Tags** filter tests: use the class name, `[Cutscene]`. Add **`[SceneTree]`** to every test that needs nodes in a tree, windows or viewports. Without it such tests crash in the CI.
@@ -95,7 +105,7 @@ TEST_CASE("[SceneTree][CutscenePlayer] Skipping an animation applies its end sta
     Node *stage = memnew(Node);
     root->add_child(stage);
 ```
-<sub>[`tests/scene/test_cutscene.cpp`, lines 129–132](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/tests/scene/test_cutscene.cpp#L129-L132)</sub>
+<sub>[`tests/scene/test_cutscene.cpp`, lines 129–132](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/tests/scene/test_cutscene.cpp#L129-L132)</sub>
 <!-- /embed -->
 
 - **Signals:** `SIGNAL_WATCH` records, `SIGNAL_CHECK` checks one emission with its arguments, `SIGNAL_CHECK_FALSE` checks it did not happen. End with `SIGNAL_UNWATCH`.
@@ -113,7 +123,7 @@ CHECK(cutscenes->is_playing());
 CHECK(animation_player->is_playing());
 CHECK(subtitles->get_sync_node() == NodePath("../Animation")); // The subtitles follow the clock.
 ```
-<sub>[`tests/scene/test_cutscene.cpp`, lines 148–157](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/tests/scene/test_cutscene.cpp#L148-L157)</sub>
+<sub>[`tests/scene/test_cutscene.cpp`, lines 148–157](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/tests/scene/test_cutscene.cpp#L148-L157)</sub>
 <!-- /embed -->
 
 - **What to test:** every public method once, every signal, edge cases (empty, invalid, freed), and every bug fix (a test that failed before). `CHECK` normally, `REQUIRE` when the rest makes no sense after a failure.
@@ -125,9 +135,10 @@ CHECK(subtitles->get_sync_node() == NodePath("../Animation")); // The subtitles 
 
 ## Step 3: Run unit tests
 
-```powershell
-./bin/godot.windows.editor.x86_64.mono.exe --headless --test
-./bin/godot.windows.editor.x86_64.mono.exe --headless --test --test-case="*[Cutscene]*"
+Same on all systems:
+```bash
+<editor> --headless --test
+<editor> --headless --test --test-case="*[Cutscene]*"
 ```
 
 - The first runs all, the second only yours (tag or name, `*` wildcards). The end shows `test cases: N | N passed | 0 failed`.
@@ -135,8 +146,9 @@ CHECK(subtitles->get_sync_node() == NodePath("../Animation")); // The subtitles 
 
 ## Step 4: Class reference without a diff
 
-```powershell
-./bin/godot.windows.editor.x86_64.mono.exe --headless --doctool .
+Same on all systems:
+```bash
+<editor> --headless --doctool .
 git status
 ```
 
@@ -144,7 +156,8 @@ git status
 
 ## Step 5: pre-commit and the pipeline lint
 
-```powershell
+Same on all systems (install once: `python -m pip install pre-commit`, then `pre-commit install`):
+```bash
 pre-commit run --files <changed files>
 pre-commit run --all-files
 ```
@@ -160,7 +173,7 @@ pre-commit run --all-files
   files: \.(cpp|h|hpp|inc)$
   exclude: ^thirdparty/
 ```
-<sub>[`.pre-commit-config.yaml`, lines 235–240](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/.pre-commit-config.yaml#L235-L240)</sub>
+<sub>[`.pre-commit-config.yaml`, lines 235–240](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/.pre-commit-config.yaml#L235-L240)</sub>
 <!-- /embed -->
 
 - If a hook fixes a file, add it again and commit again.
@@ -183,9 +196,10 @@ pre-commit run --all-files
     ["test_macros", "test_main"],
 )
 ```
-<sub>[`scu_builders.py`, lines 436–449](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scu_builders.py#L436-L449)</sub>
+<sub>[`scu_builders.py`, lines 436–449](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/scu_builders.py#L436-L449)</sub>
 <!-- /embed -->
 
+In bash (Git Bash on Windows; `python3` on Linux/macOS):
 ```bash
 python truely/pipeline_lint.py --base truely-godot-engine $(git diff --name-only truely-godot-engine -- '*.cpp' '*.h')
 ```
@@ -196,10 +210,11 @@ python truely/pipeline_lint.py --base truely-godot-engine $(git diff --name-only
 
 - C# sees new API only after the glue is generated from the **built** engine and the assemblies are built. Do it after **every** change to a bound class:
 
-```powershell
-./bin/godot.windows.editor.x86_64.mono.exe --headless --generate-mono-glue modules/mono/glue
-python modules/mono/build_scripts/build_assemblies.py --godot-output-dir=./bin --godot-platform=windows --push-nupkgs-local P:/Projects/GitHub/nuget-local
+```bash
+<editor> --headless --generate-mono-glue modules/mono/glue
+python modules/mono/build_scripts/build_assemblies.py --godot-output-dir=./bin --godot-platform=windows --push-nupkgs-local ../nuget-local
 ```
+- Linux/macOS: `python3` and `--godot-platform=linuxbsd` / `--godot-platform=macos`.
 
 - The assembly build runs with warnings as errors:
   - `CS0108` -> a method name hides a member of `System.Object` / `GodotObject` (`get_type` -> `GetType`). Rename it (`get_port_type`).
@@ -213,6 +228,7 @@ python modules/mono/build_scripts/build_assemblies.py --godot-output-dir=./bin -
 ```powershell
 ./godot-project/checks/new-feature.ps1 -Name seeds
 ```
+- The test project scripts are PowerShell. Linux/macOS: `pwsh ./godot-project/checks/new-feature.ps1 -Name seeds` (PowerShell 7, untested there).
 
 | File | Content |
 |---|---|
@@ -222,9 +238,16 @@ python modules/mono/build_scripts/build_assemblies.py --godot-output-dir=./bin -
 - GDScript and C# test **the same things**, **one statement per line**. GDScript model: [`seeds/scripts/gd/Test.gd` (lines 14-32)](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/49a751b506a6641cfa4c6ce2691690d829ddfb95/godot-project/seeds/scripts/gd/Test.gd#L14-L32). C# twin: [`seeds/scripts/cs/Test.cs` (lines 21-34)](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/49a751b506a6641cfa4c6ce2691690d829ddfb95/godot-project/seeds/scripts/cs/Test.cs#L21-L34).
 - Run headless (builds the C# project first, prints a table):
 
+**Windows (PowerShell)**
 ```powershell
-./godot-project/checks/run-checks.ps1 -Godot P:/Projects/GitHub/truelymostwanted-godot-engine/bin/godot.windows.editor.x86_64.mono.exe -Feature seeds
+./godot-project/checks/run-checks.ps1 -Godot <engine>/bin/godot.windows.editor.x86_64.mono.exe -Feature seeds
 ```
+**Linux / macOS** (PowerShell 7, untested)
+```bash
+pwsh ./godot-project/checks/run-checks.ps1 -Godot <engine>/bin/godot.linuxbsd.editor.x86_64.mono -Feature seeds
+```
+- macOS: `-Godot <engine>/bin/godot.macos.editor.arm64.mono`. `<engine>` is your engine clone.
+- What it runs, in `godot-project/`: `use-engine.ps1` (packages to `nuget-local`, SDK version into the `.csproj`), `dotnet build`, `<editor> --headless --path . --import`, then `<editor> --headless --path . res://seeds/scenes/check_gd.tscn` (and `check_cs.tscn`).
 
 - Every scene ends with exit code 0 (passed) or 1 (failed). Examples must run with no `ERROR` in the output.
 - Tip: write the test code **before** the engine part is done, from the API in the issue.
@@ -263,7 +286,7 @@ gh workflow run runner.yml --ref <branch>
 
 ## Checklist
 
-- [ ] `build.ps1 module_mono_enabled=yes tests=yes dev_mode=yes`: 0 errors, 0 warnings.
+- [ ] Build with `module_mono_enabled=yes tests=yes dev_mode=yes`: 0 errors, 0 warnings.
 - [ ] Unit tests with `TEST_FORCE_LINK`, tags, `[SceneTree]`, module guards; new folder in `scu_builders.py`.
 - [ ] `--test` all green.
 - [ ] `--doctool` -> `git status` clean.
