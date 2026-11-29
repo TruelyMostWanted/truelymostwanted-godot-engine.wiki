@@ -24,21 +24,26 @@
 ### Guide: New Features
 
 **Text serialization**
-- [Text Serialization](Text-Serialization)
-- [JSON](JSON)
-- [INI](INI)
-- [CSV](CSV)
-- [XML](XML)
-- [TOML](TOML)
-- [YAML](YAML)
-- [Data File Inspector](Data-File-Inspector)
-- [Data Schemas](Data-Schemas)
-- [Data Tables](Data-Tables)
-- [Data Grid](Data-Grid)
-- [Data Formats Tree Model](Data-Formats-Tree-Model)
-- [Data Docks](Data-Docks)
-
-- [Database Dock](Database-Dock)
+- [Overview](Text-Serialization)
+- Formats
+  - [JSON](JSON)
+  - [CSV](CSV)
+  - [INI](INI)
+  - [XML](XML)
+  - [TOML](TOML)
+  - [YAML](YAML)
+- Data and tables
+  - [Data Schemas](Data-Schemas)
+  - [Data Tables](Data-Tables)
+  - [Data Grid](Data-Grid)
+  - [Data Formats Tree Model](Data-Formats-Tree-Model)
+- Inspector
+  - [Data File Inspector](Data-File-Inspector)
+- Docks
+  - [Overview](Data-Docks)
+  - [Data Tree](Data-Docks#data-tree)
+  - [Data Tables](Data-Docks#edit-cells-rows-and-columns)
+  - [Database](Database-Dock)
 
 **Resource loading and saving**
 - [Resource Format Limits](Resource-Format-Limits)
