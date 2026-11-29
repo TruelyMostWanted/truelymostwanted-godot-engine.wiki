@@ -74,7 +74,7 @@ Every feature has two kinds of tests:
 
 TEST_FORCE_LINK(test_cutscene)
 ```
-<sub>[`tests/scene/test_cutscene.cpp`, lines 31–33](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/tests/scene/test_cutscene.cpp#L31-L33)</sub>
+<sub>[`tests/scene/test_cutscene.cpp`, lines 31–33](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/tests/scene/test_cutscene.cpp#L31-L33)</sub>
 <!-- /embed -->
 
 <!-- embed: tests/scene/test_cutscene.cpp#L50-L52 -->
@@ -83,7 +83,7 @@ namespace TestCutscene {
 
 TEST_CASE("[Cutscene] Source, validation and the voice track of a video") {
 ```
-<sub>[`tests/scene/test_cutscene.cpp`, lines 50–52](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/tests/scene/test_cutscene.cpp#L50-L52)</sub>
+<sub>[`tests/scene/test_cutscene.cpp`, lines 50–52](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/tests/scene/test_cutscene.cpp#L50-L52)</sub>
 <!-- /embed -->
 
 - **Tags** filter tests: use the class name, `[Cutscene]`. Add **`[SceneTree]`** to every test that needs nodes in a tree, windows or viewports. Without it such tests crash in the CI.
@@ -95,7 +95,7 @@ TEST_CASE("[SceneTree][CutscenePlayer] Skipping an animation applies its end sta
     Node *stage = memnew(Node);
     root->add_child(stage);
 ```
-<sub>[`tests/scene/test_cutscene.cpp`, lines 129–132](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/tests/scene/test_cutscene.cpp#L129-L132)</sub>
+<sub>[`tests/scene/test_cutscene.cpp`, lines 129–132](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/tests/scene/test_cutscene.cpp#L129-L132)</sub>
 <!-- /embed -->
 
 - **Signals:** `SIGNAL_WATCH` records, `SIGNAL_CHECK` checks one emission with its arguments, `SIGNAL_CHECK_FALSE` checks it did not happen. End with `SIGNAL_UNWATCH`.
@@ -113,7 +113,7 @@ CHECK(cutscenes->is_playing());
 CHECK(animation_player->is_playing());
 CHECK(subtitles->get_sync_node() == NodePath("../Animation")); // The subtitles follow the clock.
 ```
-<sub>[`tests/scene/test_cutscene.cpp`, lines 148–157](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/tests/scene/test_cutscene.cpp#L148-L157)</sub>
+<sub>[`tests/scene/test_cutscene.cpp`, lines 148–157](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/tests/scene/test_cutscene.cpp#L148-L157)</sub>
 <!-- /embed -->
 
 - **What to test:** every public method once, every signal, edge cases (empty, invalid, freed), and every bug fix (a test that failed before). `CHECK` normally, `REQUIRE` when the rest makes no sense after a failure.
@@ -160,7 +160,7 @@ pre-commit run --all-files
   files: \.(cpp|h|hpp|inc)$
   exclude: ^thirdparty/
 ```
-<sub>[`.pre-commit-config.yaml`, lines 235–240](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/.pre-commit-config.yaml#L235-L240)</sub>
+<sub>[`.pre-commit-config.yaml`, lines 235–240](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/.pre-commit-config.yaml#L235-L240)</sub>
 <!-- /embed -->
 
 - If a hook fixes a file, add it again and commit again.
@@ -183,7 +183,7 @@ pre-commit run --all-files
     ["test_macros", "test_main"],
 )
 ```
-<sub>[`scu_builders.py`, lines 436–449](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scu_builders.py#L436-L449)</sub>
+<sub>[`scu_builders.py`, lines 436–449](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scu_builders.py#L436-L449)</sub>
 <!-- /embed -->
 
 ```bash

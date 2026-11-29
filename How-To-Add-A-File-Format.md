@@ -74,7 +74,7 @@ public:
     virtual String get_resource_type(const String &p_path) const override;
 };
 ```
-<sub>[`scene/resources/audio/audio_stream_wav_resource_format.h`, lines 39–50](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/resources/audio/audio_stream_wav_resource_format.h#L39-L50)</sub>
+<sub>[`scene/resources/audio/audio_stream_wav_resource_format.h`, lines 39–50](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/resources/audio/audio_stream_wav_resource_format.h#L39-L50)</sub>
 <!-- /embed -->
 
 - Four small methods tell `ResourceLoader` what you can do. Add `recognize_path()` only if the extension is not enough (here: leave imported files to the importer).
@@ -104,7 +104,7 @@ String ResourceFormatLoaderAudioStreamWAV::get_resource_type(const String &p_pat
     return "AudioStreamWAV";
 }
 ```
-<sub>[`scene/resources/audio/audio_stream_wav_resource_format.cpp`, lines 90–111](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/resources/audio/audio_stream_wav_resource_format.cpp#L90-L111)</sub>
+<sub>[`scene/resources/audio/audio_stream_wav_resource_format.cpp`, lines 90–111](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/resources/audio/audio_stream_wav_resource_format.cpp#L90-L111)</sub>
 <!-- /embed -->
 
 - `load()` itself:
@@ -138,7 +138,7 @@ Ref<Resource> ResourceFormatLoaderAudioStreamWAV::load(const String &p_path, con
     return stream;
 }
 ```
-<sub>[`scene/resources/audio/audio_stream_wav_resource_format.cpp`, lines 63–88](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/resources/audio/audio_stream_wav_resource_format.cpp#L63-L88)</sub>
+<sub>[`scene/resources/audio/audio_stream_wav_resource_format.cpp`, lines 63–88](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/resources/audio/audio_stream_wav_resource_format.cpp#L63-L88)</sub>
 <!-- /embed -->
 
 - `r_error` and `r_progress` may be `nullptr`: check before writing.
@@ -174,7 +174,7 @@ bool ResourceFormatSaverAudioStreamWAV::recognize(const Ref<Resource> &p_resourc
     return Object::cast_to<AudioStreamWAV>(*p_resource) != nullptr;
 }
 ```
-<sub>[`scene/resources/audio/audio_stream_wav_resource_format.cpp`, lines 120–140](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/resources/audio/audio_stream_wav_resource_format.cpp#L120-L140)</sub>
+<sub>[`scene/resources/audio/audio_stream_wav_resource_format.cpp`, lines 120–140](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/resources/audio/audio_stream_wav_resource_format.cpp#L120-L140)</sub>
 <!-- /embed -->
 
 ## Step 3: Error codes
@@ -198,7 +198,7 @@ bool ResourceFormatSaverAudioStreamWAV::recognize(const Ref<Resource> &p_resourc
 static Ref<ResourceFormatSaverAudioStreamWAV> resource_saver_audio_stream_wav;
 static Ref<ResourceFormatLoaderAudioStreamWAV> resource_loader_audio_stream_wav;
 ```
-<sub>[`scene/register_scene_types.cpp`, lines 417–418](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/register_scene_types.cpp#L417-L418)</sub>
+<sub>[`scene/register_scene_types.cpp`, lines 417–418](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/register_scene_types.cpp#L417-L418)</sub>
 <!-- /embed -->
 
 <!-- embed: scene/register_scene_types.cpp#L1151-L1158 -->
@@ -212,7 +212,7 @@ if constexpr (GD_IS_CLASS_ENABLED(AudioStreamWAV)) {
     ResourceLoader::add_resource_format_loader(resource_loader_audio_stream_wav);
 }
 ```
-<sub>[`scene/register_scene_types.cpp`, lines 1151–1158](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/register_scene_types.cpp#L1151-L1158)</sub>
+<sub>[`scene/register_scene_types.cpp`, lines 1151–1158](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/register_scene_types.cpp#L1151-L1158)</sub>
 <!-- /embed -->
 
 <!-- embed: scene/register_scene_types.cpp#L1493-L1499 -->
@@ -225,7 +225,7 @@ if constexpr (GD_IS_CLASS_ENABLED(AudioStreamWAV)) {
     resource_loader_audio_stream_wav.unref();
 }
 ```
-<sub>[`scene/register_scene_types.cpp`, lines 1493–1499](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/register_scene_types.cpp#L1493-L1499)</sub>
+<sub>[`scene/register_scene_types.cpp`, lines 1493–1499](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/register_scene_types.cpp#L1493-L1499)</sub>
 <!-- /embed -->
 
 - `add_resource_format_loader(loader, true)` puts it **at the front**. Do that only to win against an existing loader of the same extension.
@@ -255,7 +255,7 @@ protected:
     virtual Error _write_text(const Ref<Resource> &p_resource, String &r_text, String &r_error) const override;
 };
 ```
-<sub>[`modules/toml/resource_format_toml.h`, lines 36–51](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/modules/toml/resource_format_toml.h#L36-L51)</sub>
+<sub>[`modules/toml/resource_format_toml.h`, lines 36–51](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/modules/toml/resource_format_toml.h#L36-L51)</sub>
 <!-- /embed -->
 
 - The base class does file reading, type detection and errors:
@@ -298,7 +298,7 @@ public:
     virtual bool has_custom_uid_support() const override { return true; }
 };
 ```
-<sub>[`core/io/resource_format_text_tree.h`, lines 40–74](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/core/io/resource_format_text_tree.h#L40-L74)</sub>
+<sub>[`core/io/resource_format_text_tree.h`, lines 40–74](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/core/io/resource_format_text_tree.h#L40-L74)</sub>
 <!-- /embed -->
 
 - Return `ERR_FILE_UNRECOGNIZED` from `_parse_text()` (no print) when the file is not yours.
@@ -308,14 +308,14 @@ public:
 ```cpp
 ResourceTextSerializer::register_format(ResourceTextSerializer::FORMAT_TOML, &TOML::write_resource, &_parse_toml_format);
 ```
-<sub>[`modules/toml/register_types.cpp`, line 100](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/modules/toml/register_types.cpp#L100)</sub>
+<sub>[`modules/toml/register_types.cpp`, line 100](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/modules/toml/register_types.cpp#L100)</sub>
 <!-- /embed -->
 
 <!-- embed: modules/toml/register_types.cpp#L108 -->
 ```cpp
 ResourceTextSerializer::unregister_format(ResourceTextSerializer::FORMAT_TOML);
 ```
-<sub>[`modules/toml/register_types.cpp`, line 108](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/modules/toml/register_types.cpp#L108)</sub>
+<sub>[`modules/toml/register_types.cpp`, line 108](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/modules/toml/register_types.cpp#L108)</sub>
 <!-- /embed -->
 
 - A **new** built-in text format needs a new value in the `ResourceTextSerializer::Format` enum: at the end, never renumbered. Without the module it returns `ERR_UNAVAILABLE`. User side: [Text Serialization](Text-Serialization).

@@ -70,21 +70,21 @@ Code may only depend **downwards**: `core` <- `servers` <- `scene` <- `editor`. 
 class TimerServer : public Object {
     GDCLASS(TimerServer, Object);
 ```
-<sub>[`scene/main/timer_server.h`, lines 47–48](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/main/timer_server.h#L47-L48)</sub>
+<sub>[`scene/main/timer_server.h`, lines 47–48](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/main/timer_server.h#L47-L48)</sub>
 <!-- /embed -->
 
 <!-- embed: scene/main/timer_server.h#L62 -->
 ```cpp
 static TimerServer *singleton;
 ```
-<sub>[`scene/main/timer_server.h`, line 62](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/main/timer_server.h#L62)</sub>
+<sub>[`scene/main/timer_server.h`, line 62](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/main/timer_server.h#L62)</sub>
 <!-- /embed -->
 
 <!-- embed: scene/main/timer_server.h#L145 -->
 ```cpp
 static TimerServer *get_singleton();
 ```
-<sub>[`scene/main/timer_server.h`, line 145](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/main/timer_server.h#L145)</sub>
+<sub>[`scene/main/timer_server.h`, line 145](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/main/timer_server.h#L145)</sub>
 <!-- /embed -->
 
 - The `.cpp` defines the pointer, returns it, and sets it in the constructor. The destructor frees what is left and sets `singleton = nullptr`.
@@ -97,7 +97,7 @@ TimerServer *TimerServer::get_singleton() {
     return singleton;
 }
 ```
-<sub>[`scene/main/timer_server.cpp`, lines 42–46](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/main/timer_server.cpp#L42-L46)</sub>
+<sub>[`scene/main/timer_server.cpp`, lines 42–46](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/main/timer_server.cpp#L42-L46)</sub>
 <!-- /embed -->
 
 <!-- embed: scene/main/timer_server.cpp#L762-L763 -->
@@ -105,7 +105,7 @@ TimerServer *TimerServer::get_singleton() {
 TimerServer::TimerServer() {
     singleton = this;
 ```
-<sub>[`scene/main/timer_server.cpp`, lines 762–763](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/main/timer_server.cpp#L762-L763)</sub>
+<sub>[`scene/main/timer_server.cpp`, lines 762–763](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/main/timer_server.cpp#L762-L763)</sub>
 <!-- /embed -->
 
 ## Step 2: Bind the API
@@ -118,7 +118,7 @@ void TimerServer::_bind_methods() {
     ClassDB::bind_method(D_METHOD("timer_create"), &TimerServer::timer_create);
     ClassDB::bind_method(D_METHOD("free_rid", "timer"), &TimerServer::free_rid);
 ```
-<sub>[`scene/main/timer_server.cpp`, lines 692–694](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/main/timer_server.cpp#L692-L694)</sub>
+<sub>[`scene/main/timer_server.cpp`, lines 692–694](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/main/timer_server.cpp#L692-L694)</sub>
 <!-- /embed -->
 
 <!-- embed: scene/main/timer_server.cpp#L735-L736 -->
@@ -126,7 +126,7 @@ void TimerServer::_bind_methods() {
 ADD_SIGNAL(MethodInfo("timer_registered", PropertyInfo(Variant::RID, "timer")));
 ADD_SIGNAL(MethodInfo("timer_unregistered", PropertyInfo(Variant::RID, "timer")));
 ```
-<sub>[`scene/main/timer_server.cpp`, lines 735–736](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/main/timer_server.cpp#L735-L736)</sub>
+<sub>[`scene/main/timer_server.cpp`, lines 735–736](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/main/timer_server.cpp#L735-L736)</sub>
 <!-- /embed -->
 
 ## Step 3: Create, register, delete
@@ -139,7 +139,7 @@ Three places in the `register_*_types.cpp` of your layer, here [`scene/register_
 ```cpp
 static TimerServer *timer_server = nullptr;
 ```
-<sub>[`scene/register_scene_types.cpp`, line 415](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/register_scene_types.cpp#L415)</sub>
+<sub>[`scene/register_scene_types.cpp`, line 415](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/register_scene_types.cpp#L415)</sub>
 <!-- /embed -->
 
 - Register the class, create the instance, name it:
@@ -150,7 +150,7 @@ GDREGISTER_ABSTRACT_CLASS(TimerServer);
 timer_server = memnew(TimerServer);
 Engine::get_singleton()->add_singleton(Engine::Singleton("TimerServer", TimerServer::get_singleton()));
 ```
-<sub>[`scene/register_scene_types.cpp`, lines 1610–1612](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/register_scene_types.cpp#L1610-L1612)</sub>
+<sub>[`scene/register_scene_types.cpp`, lines 1610–1612](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/register_scene_types.cpp#L1610-L1612)</sub>
 <!-- /embed -->
 
 - Delete it on shutdown:
@@ -162,7 +162,7 @@ if (timer_server) {
     timer_server = nullptr;
 }
 ```
-<sub>[`scene/register_scene_types.cpp`, lines 1487–1490](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/register_scene_types.cpp#L1487-L1490)</sub>
+<sub>[`scene/register_scene_types.cpp`, lines 1487–1490](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/register_scene_types.cpp#L1487-L1490)</sub>
 <!-- /embed -->
 
 - `GDREGISTER_ABSTRACT_CLASS` stops scripts from calling `new()` on it. Safer than `GDREGISTER_CLASS`.
@@ -173,14 +173,14 @@ if (timer_server) {
 ```cpp
 _path_prefix_server = memnew(PathPrefixServer);
 ```
-<sub>[`core/register_core_types.cpp`, line 501](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/core/register_core_types.cpp#L501)</sub>
+<sub>[`core/register_core_types.cpp`, line 501](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/core/register_core_types.cpp#L501)</sub>
 <!-- /embed -->
 
 <!-- embed: core/register_core_types.cpp#L572 -->
 ```cpp
 Engine::get_singleton()->add_singleton(Engine::Singleton("PathPrefixServer", PathPrefixServer::get_singleton(), "PathPrefixServer"));
 ```
-<sub>[`core/register_core_types.cpp`, line 572](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/core/register_core_types.cpp#L572)</sub>
+<sub>[`core/register_core_types.cpp`, line 572](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/core/register_core_types.cpp#L572)</sub>
 <!-- /embed -->
 
 ## Step 4: Many things? Use RIDs
@@ -191,7 +191,7 @@ Engine::get_singleton()->add_singleton(Engine::Singleton("PathPrefixServer", Pat
 ```cpp
 mutable RID_Owner<TimerData> timer_owner;
 ```
-<sub>[`scene/main/timer_server.h`, line 123](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/main/timer_server.h#L123)</sub>
+<sub>[`scene/main/timer_server.h`, line 123](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/main/timer_server.h#L123)</sub>
 <!-- /embed -->
 
 - Creating and freeing:
@@ -221,7 +221,7 @@ void TimerServer::free_rid(const RID &p_timer) {
     emit_signal(SNAME("timer_unregistered"), p_timer);
     hold.unref();
 ```
-<sub>[`scene/main/timer_server.cpp`, lines 278–299](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/main/timer_server.cpp#L278-L299)</sub>
+<sub>[`scene/main/timer_server.cpp`, lines 278–299](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/main/timer_server.cpp#L278-L299)</sub>
 <!-- /embed -->
 
 - Every method that takes an `RID` starts with `get_or_null()` and `ERR_FAIL_NULL`: a bad handle is a message, never a crash.
@@ -239,7 +239,7 @@ void SceneTree::process_timers(double p_delta, bool p_physics_frame) {
         TimerServer::get_singleton()->process(p_delta, Engine::get_singleton()->get_process_step(), p_physics_frame, paused || suspended);
     }
 ```
-<sub>[`scene/main/scene_tree.cpp`, lines 796–800](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/main/scene_tree.cpp#L796-L800)</sub>
+<sub>[`scene/main/scene_tree.cpp`, lines 796–800](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/main/scene_tree.cpp#L796-L800)</sub>
 <!-- /embed -->
 
 - Work only when there is something to do. Keep data in arrays (`LocalVector`), no allocation or `Variant` in that path.

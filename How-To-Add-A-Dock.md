@@ -70,7 +70,7 @@ DataTablesEditor::DataTablesEditor() {
     set_global(false);
     set_transient(true);
 ```
-<sub>[`editor/data/data_tables_editor.cpp`, lines 1095–1103](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/data/data_tables_editor.cpp#L1095-L1103)</sub>
+<sub>[`editor/data/data_tables_editor.cpp`, lines 1095–1103](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/data/data_tables_editor.cpp#L1095-L1103)</sub>
 <!-- /embed -->
 
 | Setting | Rule of thumb |
@@ -119,7 +119,7 @@ SpriteSheetEditorPlugin::SpriteSheetEditorPlugin() {
     add_inspector_plugin(inspector_plugin);
 }
 ```
-<sub>[`editor/scene/texture/sprite_sheet_editor_plugin.cpp`, lines 1507–1535](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/scene/texture/sprite_sheet_editor_plugin.cpp#L1507-L1535)</sub>
+<sub>[`editor/scene/texture/sprite_sheet_editor_plugin.cpp`, lines 1507–1535](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/scene/texture/sprite_sheet_editor_plugin.cpp#L1507-L1535)</sub>
 <!-- /embed -->
 
 <!-- embed: editor/scene/texture/sprite_sheet_editor_plugin.h#L271-L283 -->
@@ -138,7 +138,7 @@ public:
     SpriteSheetEditorPlugin();
 };
 ```
-<sub>[`editor/scene/texture/sprite_sheet_editor_plugin.h`, lines 271–283](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/scene/texture/sprite_sheet_editor_plugin.h#L271-L283)</sub>
+<sub>[`editor/scene/texture/sprite_sheet_editor_plugin.h`, lines 271–283](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/scene/texture/sprite_sheet_editor_plugin.h#L271-L283)</sub>
 <!-- /embed -->
 
 - `edit()` **ignores `null`** and `make_visible(false)` **does nothing**. The dock stays on the last object until the user closes it, like Godot's Animation dock.
@@ -152,7 +152,7 @@ public:
 ```cpp
 EditorPlugins::add_by_type<SpriteSheetEditorPlugin>();
 ```
-<sub>[`editor/register_editor_types.cpp`, line 303](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/register_editor_types.cpp#L303)</sub>
+<sub>[`editor/register_editor_types.cpp`, line 303](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/register_editor_types.cpp#L303)</sub>
 <!-- /embed -->
 
 ## Step 4: Undo and redo
@@ -168,7 +168,7 @@ undo_redo->add_do_method(p_atlas.ptr(), "rename_region", p_from, p_to);
 undo_redo->add_undo_method(p_atlas.ptr(), "rename_region", p_to, p_from);
 undo_redo->commit_action();
 ```
-<sub>[`editor/scene/texture/sprite_sheet_editor_plugin.cpp`, lines 111–115](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/scene/texture/sprite_sheet_editor_plugin.cpp#L111-L115)</sub>
+<sub>[`editor/scene/texture/sprite_sheet_editor_plugin.cpp`, lines 111–115](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/scene/texture/sprite_sheet_editor_plugin.cpp#L111-L115)</sub>
 <!-- /embed -->
 
 ## Step 5: Files that move or disappear
@@ -183,7 +183,7 @@ if (p_what == NOTIFICATION_READY) {
         FileSystemDock::get_singleton()->connect(SNAME("file_removed"), callable_mp(this, &DataTablesEditor::_file_removed));
         FileSystemDock::get_singleton()->connect(SNAME("folder_removed"), callable_mp(this, &DataTablesEditor::_folder_removed));
 ```
-<sub>[`editor/data/data_tables_editor.cpp`, lines 987–992](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/data/data_tables_editor.cpp#L987-L992)</sub>
+<sub>[`editor/data/data_tables_editor.cpp`, lines 987–992](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/data/data_tables_editor.cpp#L987-L992)</sub>
 <!-- /embed -->
 
 ## Watch out

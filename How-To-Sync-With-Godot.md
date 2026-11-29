@@ -71,7 +71,7 @@ if ($ahead -gt 0) {
     throw "master hat $ahead eigene Commits, die nicht in upstream sind. master muss eine reine Kopie von upstream bleiben - verschiebe die Commits auf einen Feature-Branch."
 }
 ```
-<sub>[`truely/sync-upstream.ps1`, lines 40–43](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/truely/sync-upstream.ps1#L40-L43)</sub>
+<sub>[`truely/sync-upstream.ps1`, lines 40–43](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/truely/sync-upstream.ps1#L40-L43)</sub>
 <!-- /embed -->
 
 ## Step 3: Resolve conflicts
@@ -89,7 +89,7 @@ if ($LASTEXITCODE -ne 0) {
     $switchedBack = $null   # nicht wegwechseln, solange der Merge offen ist
     exit 1
 ```
-<sub>[`truely/sync-upstream.ps1`, lines 87–93](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/truely/sync-upstream.ps1#L87-L93)</sub>
+<sub>[`truely/sync-upstream.ps1`, lines 87–93](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/truely/sync-upstream.ps1#L87-L93)</sub>
 <!-- /embed -->
 - Build the editor and run the unit tests before you push. A clean merge can still break the build.
 
@@ -105,7 +105,7 @@ if ($LASTEXITCODE -ne 0) {
 195-feature-opus-audio  117921  195 Opus audio files
 196-feature-webm-video  119299  196 WebM video (VP9), based on 117921
 ```
-<sub>[`truely/upstream-prs.tsv`, whole file](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/truely/upstream-prs.tsv)</sub>
+<sub>[`truely/upstream-prs.tsv`, whole file](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/truely/upstream-prs.tsv)</sub>
 <!-- /embed -->
 - If Godot merges the PR, delete its line. `master` brings it in from then on.
 - If the PR author rebased, the script records a merge commit on our branch. It never force-pushes.
@@ -118,7 +118,7 @@ $statusFile = Join-Path $Root 'truely/godot-status.txt'
 $status = if (Test-Path $statusFile) { (Get-Content $statusFile -TotalCount 1).Trim() } else { '(missing)' }
 Write-Host "Reminder: truely/godot-status.txt says '$status'. If Godot moved to a new status (e.g. beta6, rc1, stable), update it." -ForegroundColor Yellow
 ```
-<sub>[`truely/merge-chain.ps1`, lines 171–173](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/truely/merge-chain.ps1#L171-L173)</sub>
+<sub>[`truely/merge-chain.ps1`, lines 171–173](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/truely/merge-chain.ps1#L171-L173)</sub>
 <!-- /embed -->
 - **Never change `version.py`.** It is Godot's file; any edit conflicts on every sync. Our own version lives in `truely/version.txt`.
 
@@ -130,14 +130,14 @@ Write-Host "Reminder: truely/godot-status.txt says '$status'. If Godot moved to 
 GDREGISTER_CLASS(SubtitleLabel); // Fork: subtitle display (#324).
 GDREGISTER_CLASS(DataGrid); // Fork: virtualized table control (#479).
 ```
-<sub>[`scene/register_scene_types.cpp`, lines 645–646](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/register_scene_types.cpp#L645-L646)</sub>
+<sub>[`scene/register_scene_types.cpp`, lines 645–646](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/register_scene_types.cpp#L645-L646)</sub>
 <!-- /embed -->
 - Bigger hooks become one call into our file, like the editor theme:
 <!-- embed: editor/themes/editor_theme_manager.cpp#L236 -->
 ```cpp
 EditorDataGrid::populate_editor_theme(theme); // Fork: DataGrid looks like Tree (#479).
 ```
-<sub>[`editor/themes/editor_theme_manager.cpp`, line 236](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/themes/editor_theme_manager.cpp#L236)</sub>
+<sub>[`editor/themes/editor_theme_manager.cpp`, line 236](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/themes/editor_theme_manager.cpp#L236)</sub>
 <!-- /embed -->
 
 ## Contributing a fix to Godot

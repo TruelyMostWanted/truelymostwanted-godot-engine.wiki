@@ -100,7 +100,7 @@ protected:
 public:
     void set_scene_path(const String &p_path);
 ```
-<sub>[`scene/resources/cutscene.h`, lines 40–66](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/resources/cutscene.h#L40-L66)</sub>
+<sub>[`scene/resources/cutscene.h`, lines 40–66](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/resources/cutscene.h#L40-L66)</sub>
 <!-- /embed -->
 
 - Every bound enum needs this line, outside the class:
@@ -109,7 +109,7 @@ public:
 ```cpp
 VARIANT_ENUM_CAST(Cutscene::Source);
 ```
-<sub>[`scene/resources/cutscene.h`, line 87](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/resources/cutscene.h#L87)</sub>
+<sub>[`scene/resources/cutscene.h`, line 87](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/resources/cutscene.h#L87)</sub>
 <!-- /embed -->
 
 ## Step 2: Write the setters
@@ -122,7 +122,7 @@ void Cutscene::set_skippable(bool p_skippable) {
     emit_changed();
 }
 ```
-<sub>[`scene/resources/cutscene.cpp`, lines 63–66](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/resources/cutscene.cpp#L63-L66)</sub>
+<sub>[`scene/resources/cutscene.cpp`, lines 63–66](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/resources/cutscene.cpp#L63-L66)</sub>
 <!-- /embed -->
 
 ## Step 3: Bind methods, properties and enums
@@ -163,7 +163,7 @@ void Cutscene::_bind_methods() {
     BIND_ENUM_CONSTANT(SOURCE_MAX);
 }
 ```
-<sub>[`scene/resources/cutscene.cpp`, lines 195–225](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/resources/cutscene.cpp#L195-L225)</sub>
+<sub>[`scene/resources/cutscene.cpp`, lines 195–225](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/resources/cutscene.cpp#L195-L225)</sub>
 <!-- /embed -->
 
 The hint decides the Inspector field:
@@ -200,7 +200,7 @@ void Cutscene::_validate_property(PropertyInfo &p_property) const {
     }
 }
 ```
-<sub>[`scene/resources/cutscene.cpp`, lines 156–172](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/resources/cutscene.cpp#L156-L172)</sub>
+<sub>[`scene/resources/cutscene.cpp`, lines 156–172](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/resources/cutscene.cpp#L156-L172)</sub>
 <!-- /embed -->
 
 ## Step 4: Register the class
@@ -213,7 +213,7 @@ void Cutscene::_validate_property(PropertyInfo &p_property) const {
 GDREGISTER_CLASS(Cutscene); // Fork: cutscenes (#486).
 GDREGISTER_CLASS(CutscenePlayer);
 ```
-<sub>[`scene/register_scene_types.cpp`, lines 551–552](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/register_scene_types.cpp#L551-L552)</sub>
+<sub>[`scene/register_scene_types.cpp`, lines 551–552](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/register_scene_types.cpp#L551-L552)</sub>
 <!-- /embed -->
 
 ## Step 5: A Node differs in three ways
@@ -244,7 +244,7 @@ void CutscenePlayer::_notification(int p_what) {
     }
 }
 ```
-<sub>[`scene/main/cutscene_player.cpp`, lines 349–366](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/main/cutscene_player.cpp#L349-L366)</sub>
+<sub>[`scene/main/cutscene_player.cpp`, lines 349–366](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/main/cutscene_player.cpp#L349-L366)</sub>
 <!-- /embed -->
 
 - **NodePaths**, not pointers, point at other nodes. The picker is limited to a type.
@@ -254,7 +254,7 @@ void CutscenePlayer::_notification(int p_what) {
 ADD_PROPERTY(PropertyInfo(Variant::NODE_PATH, "animation_player", PROPERTY_HINT_NODE_PATH_VALID_TYPES, "AnimationPlayer"), "set_animation_player", "get_animation_player");
 ADD_PROPERTY(PropertyInfo(Variant::NODE_PATH, "video_player", PROPERTY_HINT_NODE_PATH_VALID_TYPES, "VideoStreamPlayer"), "set_video_player", "get_video_player");
 ```
-<sub>[`scene/main/cutscene_player.cpp`, lines 393–394](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/main/cutscene_player.cpp#L393-L394)</sub>
+<sub>[`scene/main/cutscene_player.cpp`, lines 393–394](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/main/cutscene_player.cpp#L393-L394)</sub>
 <!-- /embed -->
 
 - **Signals** let the game react. Fire with `emit_signal(SNAME("finished"))`.
@@ -266,7 +266,7 @@ ADD_SIGNAL(MethodInfo("skip_progress", PropertyInfo(Variant::FLOAT, "ratio")));
 ADD_SIGNAL(MethodInfo("skipped"));
 ADD_SIGNAL(MethodInfo("finished"));
 ```
-<sub>[`scene/main/cutscene_player.cpp`, lines 399–402](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/main/cutscene_player.cpp#L399-L402)</sub>
+<sub>[`scene/main/cutscene_player.cpp`, lines 399–402](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/main/cutscene_player.cpp#L399-L402)</sub>
 <!-- /embed -->
 
 ## Step 6: Icon, class reference, tests
@@ -284,7 +284,7 @@ bin/godot.windows.editor.x86_64.mono.exe --headless --doctool .
 ```cpp
 TEST_FORCE_LINK(test_cutscene)
 ```
-<sub>[`tests/scene/test_cutscene.cpp`, line 33](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/tests/scene/test_cutscene.cpp#L33)</sub>
+<sub>[`tests/scene/test_cutscene.cpp`, line 33](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/tests/scene/test_cutscene.cpp#L33)</sub>
 <!-- /embed -->
 
 ## Step 7: Build and check

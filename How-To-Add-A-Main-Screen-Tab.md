@@ -40,7 +40,7 @@ CanvasItemEditor::CanvasItemEditor() {
     set_dock_shortcut(ED_GET_SHORTCUT("editor/editor_2d"));
     set_allow_switch_screen(true);
 ```
-<sub>[`editor/scene/canvas_item_editor_plugin.cpp`, lines 3927–3933](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/scene/canvas_item_editor_plugin.cpp#L3927-L3933)</sub>
+<sub>[`editor/scene/canvas_item_editor_plugin.cpp`, lines 3927–3933](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/scene/canvas_item_editor_plugin.cpp#L3927-L3933)</sub>
 <!-- /embed -->
 
 ## Tab or dock?
@@ -75,7 +75,7 @@ game_dock->set_available_layouts(EditorDock::DOCK_LAYOUT_MAIN_SCREEN);
 game_dock->set_default_slot(EditorDock::DOCK_SLOT_MAIN_SCREEN);
 game_dock->set_dock_shortcut(ED_GET_SHORTCUT("editor/editor_game"));
 ```
-<sub>[`editor/run/game_view_plugin.cpp`, lines 1557–1562](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/run/game_view_plugin.cpp#L1557-L1562)</sub>
+<sub>[`editor/run/game_view_plugin.cpp`, lines 1557–1562](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/run/game_view_plugin.cpp#L1557-L1562)</sub>
 <!-- /embed -->
 
 - For your own tab inherit `EditorDock` (like `CanvasItemEditor`) and set the same in the constructor. Made-up example:
@@ -107,7 +107,7 @@ void CanvasItemEditorPlugin::make_visible(bool p_visible) {
     }
 }
 ```
-<sub>[`editor/scene/canvas_item_editor_plugin.cpp`, lines 4521–4529](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/scene/canvas_item_editor_plugin.cpp#L4521-L4529)</sub>
+<sub>[`editor/scene/canvas_item_editor_plugin.cpp`, lines 4521–4529](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/scene/canvas_item_editor_plugin.cpp#L4521-L4529)</sub>
 <!-- /embed -->
 
 <!-- embed: editor/scene/canvas_item_editor_plugin.cpp#L4552-L4555 -->
@@ -117,7 +117,7 @@ CanvasItemEditorPlugin::CanvasItemEditorPlugin() {
     EditorDockManager::get_singleton()->add_dock(canvas_item_editor);
 }
 ```
-<sub>[`editor/scene/canvas_item_editor_plugin.cpp`, lines 4552–4555](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/scene/canvas_item_editor_plugin.cpp#L4552-L4555)</sub>
+<sub>[`editor/scene/canvas_item_editor_plugin.cpp`, lines 4552–4555](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/scene/canvas_item_editor_plugin.cpp#L4552-L4555)</sub>
 <!-- /embed -->
 
 - A workspace tied to no object: `handles()` returns `false`. The user opens it by tab or shortcut.
@@ -129,7 +129,7 @@ CanvasItemEditorPlugin::CanvasItemEditorPlugin() {
 ```cpp
 ED_SHORTCUT_AND_COMMAND("editor/editor_2d", TTRC("Open 2D Workspace"), KeyModifierMask::CTRL | Key::F1);
 ```
-<sub>[`editor/editor_node.cpp`, line 9327](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/editor_node.cpp#L9327)</sub>
+<sub>[`editor/editor_node.cpp`, line 9327](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/editor_node.cpp#L9327)</sub>
 <!-- /embed -->
 
 - For your tab define it where you use it, ideally without a key (the user binds it in **Editor Settings > Shortcuts**, nobody loses a key):

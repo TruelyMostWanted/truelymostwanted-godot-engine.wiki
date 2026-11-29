@@ -101,7 +101,7 @@ String ResourceImporterWAV::get_resource_type() const {
     return "AudioStreamWAV";
 }
 ```
-<sub>[`editor/import/resource_importer_wav.cpp`, lines 37–55](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/import/resource_importer_wav.cpp#L37-L55)</sub>
+<sub>[`editor/import/resource_importer_wav.cpp`, lines 37–55](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/import/resource_importer_wav.cpp#L37-L55)</sub>
 <!-- /embed -->
 
 | Method | What for |
@@ -120,7 +120,7 @@ float ResourceImporterCSVDataset::get_priority_for_file(const String &p_path) co
     return is_translation_file(p_path) ? 0.5 : 2.0;
 }
 ```
-<sub>[`editor/import/resource_importer_csv_dataset.cpp`, lines 52–55](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/import/resource_importer_csv_dataset.cpp#L52-L55)</sub>
+<sub>[`editor/import/resource_importer_csv_dataset.cpp`, lines 52–55](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/import/resource_importer_csv_dataset.cpp#L52-L55)</sub>
 <!-- /embed -->
 
 ## Part A, Step 3: Import options
@@ -144,7 +144,7 @@ void ResourceImporterWAV::get_import_options(const String &p_path, List<ImportOp
     AudioStreamTags::get_import_options(r_options);
 }
 ```
-<sub>[`editor/import/resource_importer_wav.cpp`, lines 78–92](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/import/resource_importer_wav.cpp#L78-L92)</sub>
+<sub>[`editor/import/resource_importer_wav.cpp`, lines 78–92](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/import/resource_importer_wav.cpp#L78-L92)</sub>
 <!-- /embed -->
 
 - Options for **several importers** go in one function next to the runtime class. All audio importers (WAV, MP3, Ogg, Opus) share the `info/` group like this:
@@ -161,7 +161,7 @@ void AudioStreamTags::get_import_options(List<ResourceImporter::ImportOption> *r
     r_options->push_back(ResourceImporter::ImportOption(PropertyInfo(Variant::STRING, "subtitle_path", PROPERTY_HINT_FILE, SUBTITLE_PATH_HINT), String()));
 }
 ```
-<sub>[`scene/resources/audio/audio_stream_tags.cpp`, lines 792–800](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/resources/audio/audio_stream_tags.cpp#L792-L800)</sub>
+<sub>[`scene/resources/audio/audio_stream_tags.cpp`, lines 792–800](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/resources/audio/audio_stream_tags.cpp#L792-L800)</sub>
 <!-- /embed -->
 
 - The default is what every existing file gets. Adding an option is safe; **renaming or removing** one loses the user's value.
@@ -176,7 +176,7 @@ bool ResourceImporterWAV::get_option_visibility(const String &p_path, const Stri
 
     // Don't show begin/end loop points if loop mode is auto-detected or disabled.
 ```
-<sub>[`editor/import/resource_importer_wav.cpp`, lines 57–62](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/import/resource_importer_wav.cpp#L57-L62)</sub>
+<sub>[`editor/import/resource_importer_wav.cpp`, lines 57–62](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/import/resource_importer_wav.cpp#L57-L62)</sub>
 <!-- /embed -->
 
 ## Part A, Step 4: Do the import
@@ -198,7 +198,7 @@ Error ResourceImporterWAV::import(ResourceUID::ID p_source_id, const String &p_s
     return OK;
 }
 ```
-<sub>[`editor/import/resource_importer_wav.cpp`, lines 94–106](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/import/resource_importer_wav.cpp#L94-L106)</sub>
+<sub>[`editor/import/resource_importer_wav.cpp`, lines 94–106](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/import/resource_importer_wav.cpp#L94-L106)</sub>
 <!-- /embed -->
 
 - **Reuse runtime code.** The importer calls `AudioStreamWAV::load_from_file()`, the same function games use.
@@ -216,7 +216,7 @@ Ref<ResourceImporterCSVDataset> import_csv_dataset;
 import_csv_dataset.instantiate();
 ResourceFormatImporter::get_singleton()->add_importer(import_csv_dataset);
 ```
-<sub>[`editor/editor_node.cpp`, lines 8837–8840](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/editor_node.cpp#L8837-L8840)</sub>
+<sub>[`editor/editor_node.cpp`, lines 8837–8840](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/editor_node.cpp#L8837-L8840)</sub>
 <!-- /embed -->
 
 - Files reimport when: the user clicks **Reimport**, the source changes, `get_format_version()` is raised, or the `.import` / imported file is missing (fresh clone).
@@ -249,7 +249,7 @@ enum ContextMenuSlot {
     CONTEXT_SLOT_INSPECTOR_PROPERTY,
 };
 ```
-<sub>[`editor/inspector/editor_context_menu_plugin.h`, lines 55–64](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/inspector/editor_context_menu_plugin.h#L55-L64)</sub>
+<sub>[`editor/inspector/editor_context_menu_plugin.h`, lines 55–64](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/inspector/editor_context_menu_plugin.h#L55-L64)</sub>
 <!-- /embed -->
 
 ## Part B, Step 2: Add the items
@@ -275,7 +275,7 @@ void EditorContextMenuPluginDataTables::get_options(const OptionsData &p_data) {
     add_context_menu_item(TTR("Open in Data Tree Dock"), callable_mp(this, &EditorContextMenuPluginDataTables::_open_data_tree), gui_base->get_editor_theme_icon(SNAME("Tree")));
 }
 ```
-<sub>[`editor/data/data_tables_editor.cpp`, lines 1342–1357](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/data/data_tables_editor.cpp#L1342-L1357)</sub>
+<sub>[`editor/data/data_tables_editor.cpp`, lines 1342–1357](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/data/data_tables_editor.cpp#L1342-L1357)</sub>
 <!-- /embed -->
 
 <!-- embed: editor/data/data_tables_editor.h#L224-L234 -->
@@ -292,7 +292,7 @@ public:
     virtual void get_options(const OptionsData &p_data) override;
 };
 ```
-<sub>[`editor/data/data_tables_editor.h`, lines 224–234](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/data/data_tables_editor.h#L224-L234)</sub>
+<sub>[`editor/data/data_tables_editor.h`, lines 224–234](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/data/data_tables_editor.h#L224-L234)</sub>
 <!-- /embed -->
 
 ## Part B, Step 3: Handle the click
@@ -314,7 +314,7 @@ void EditorContextMenuPluginDataTables::_open_data_tree(const Dictionary &p_data
     EditorToaster::get_singleton()->popup_str(vformat(TTR("\"%s\" has no data tree (a CSV needs the header Path,Key,Value)."), selected[0].get_file()), EditorToaster::SEVERITY_WARNING);
 }
 ```
-<sub>[`editor/data/data_tables_editor.cpp`, lines 1329–1340](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/data/data_tables_editor.cpp#L1329-L1340)</sub>
+<sub>[`editor/data/data_tables_editor.cpp`, lines 1329–1340](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/data/data_tables_editor.cpp#L1329-L1340)</sub>
 <!-- /embed -->
 
 ## Part B, Step 4: Register the plugin
@@ -332,7 +332,7 @@ DataTablesEditorPlugin::DataTablesEditorPlugin() {
     add_context_menu_plugin(EditorContextMenuPlugin::CONTEXT_SLOT_FILESYSTEM, context_menu_plugin);
 }
 ```
-<sub>[`editor/data/data_tables_editor.cpp`, lines 1377–1385](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/data/data_tables_editor.cpp#L1377-L1385)</sub>
+<sub>[`editor/data/data_tables_editor.cpp`, lines 1377–1385](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/data/data_tables_editor.cpp#L1377-L1385)</sub>
 <!-- /embed -->
 
 ## Watch out

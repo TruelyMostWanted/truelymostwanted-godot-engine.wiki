@@ -50,7 +50,7 @@ def get_doc_classes():
 def get_doc_path():
     return "doc_classes"
 ```
-<sub>[`modules/toml/config.py`, lines 9–16](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/modules/toml/config.py#L9-L16)</sub>
+<sub>[`modules/toml/config.py`, lines 9–16](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/modules/toml/config.py#L9-L16)</sub>
 <!-- /embed -->
 
 ## Naming
@@ -73,7 +73,7 @@ def get_doc_path():
         A control that shows and edits the cells of a [DataTable].
     </brief_description>
 ```
-<sub>[`doc/classes/DataGrid.xml`, lines 1–5](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/doc/classes/DataGrid.xml#L1-L5)</sub>
+<sub>[`doc/classes/DataGrid.xml`, lines 1–5](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/doc/classes/DataGrid.xml#L1-L5)</sub>
 <!-- /embed -->
 - Link with BBCode: `[ClassName]`, `[member name]`, `[method name]`, `[signal name]`, `[theme_item name]`; inline code with `[code]`, keys with `[kbd]`.
 - Write `>` as `&gt;` and `&` as `&amp;`, also inside code examples. The doctool writes them that way.
@@ -81,7 +81,7 @@ def get_doc_path():
 ```xml
 grid.CellEdited += (row, column, value) =&gt; GD.Print(row, " ", column, " = ", value);
 ```
-<sub>[`doc/classes/DataGrid.xml`, line 36](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/doc/classes/DataGrid.xml#L36)</sub>
+<sub>[`doc/classes/DataGrid.xml`, line 36](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/doc/classes/DataGrid.xml#L36)</sub>
 <!-- /embed -->
 - Theme items of a Control are documented too, under `<theme_items>`:
 <!-- embed: doc/classes/DataGrid.xml#L359-L361 -->
@@ -90,7 +90,7 @@ grid.CellEdited += (row, column, value) =&gt; GD.Print(row, " ", column, " = ", 
     Text color of the cells.
 </theme_item>
 ```
-<sub>[`doc/classes/DataGrid.xml`, lines 359–361](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/doc/classes/DataGrid.xml#L359-L361)</sub>
+<sub>[`doc/classes/DataGrid.xml`, lines 359–361](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/doc/classes/DataGrid.xml#L359-L361)</sub>
 <!-- /embed -->
 
 ## Step 2: Mark deprecated and experimental API
@@ -99,7 +99,7 @@ grid.CellEdited += (row, column, value) =&gt; GD.Print(row, " ", column, " = ", 
 ```xml
 <method name="add_translation" deprecated="Use [TextLocalizationServer] and [TextLocalizationCatalog] for texts in game code.">
 ```
-<sub>[`doc/classes/TranslationServer.xml`, line 33](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/doc/classes/TranslationServer.xml#L33)</sub>
+<sub>[`doc/classes/TranslationServer.xml`, line 33](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/doc/classes/TranslationServer.xml#L33)</sub>
 <!-- /embed -->
 - API that may still change gets `experimental=""` (on the class or on one member).
 - The XML attribute is only the docs. Renames and compatibility code in C++ are on [How-To-Change-And-Deprecate-API](How-To-Change-And-Deprecate-API).
@@ -124,7 +124,7 @@ grid.CellEdited += (row, column, value) =&gt; GD.Print(row, " ", column, " = ", 
   pass_filenames: false
   files: ^(doc/classes|.*/doc_classes)/.*\.xml$
 ```
-<sub>[`.pre-commit-config.yaml`, lines 90–104](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/.pre-commit-config.yaml#L90-L104)</sub>
+<sub>[`.pre-commit-config.yaml`, lines 90–104](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/.pre-commit-config.yaml#L90-L104)</sub>
 <!-- /embed -->
 - Run `--doctool` once more. `git status` must be clean. The CI step "Check for class reference updates" fails on any diff.
 
@@ -158,7 +158,7 @@ git add -A; git commit -m "Data grid: guide and class reference (#479)"; git pus
 |---|---|---|---|
 | Settings framework | `SettingsServer`, `SettingsServerManager`, `ListSettingsServer` | `servers/settings/settings_server*.*`, `settings_server_manager.*`, `list_settings_server.*` | `tests/servers/test_settings_server.cpp`, `test_settings_float_precision.cpp` |
 ```
-<sub>[`GLOSSARY.md`, lines 263–265](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/GLOSSARY.md#L263-L265)</sub>
+<sub>[`GLOSSARY.md`, lines 263–265](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/GLOSSARY.md#L263-L265)</sub>
 <!-- /embed -->
 
 ## Release notes

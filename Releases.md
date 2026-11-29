@@ -32,7 +32,7 @@ The number is raised once per release, not once per merged change: a release wit
 Releases are on the [Releases page](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/releases). Every file name has the same parts, from the most to the least important for you:
 
 ```text
-Truely-v0.1.0_Godot4.8-beta5_f031fd0_win64.zip
+Truely-v0.1.0_Godot4.8-beta5_f031fd0_windows-x86_64.zip
 │        │          │      │       └─ platform and variant
 │        │          │      └───────── commit (7 characters)
 │        │          └──────────────── status of the Godot base (beta5, rc1, stable)
@@ -42,9 +42,11 @@ Truely-v0.1.0_Godot4.8-beta5_f031fd0_win64.zip
 
 | File | Contents |
 |---|---|
-| `…_win64.zip`, `…_linux.x86_64.zip`, `…_macos.universal.zip` | Editor (standard) |
-| `…_mono_win64.zip`, `…_mono_linux_x86_64.zip`, `…_mono_macos.universal.zip` | Editor with C# (.NET) |
-| `…_export_templates.tpz`, `…_mono_export_templates.tpz` | Export templates for Windows, Linux, macOS and the Web |
+| `…_windows-x86_64.zip`, `…_linux-<arch>.zip`, `…_macos-universal.zip` | Editor (standard) |
+| `…_windows-x86_64_dotnet.zip`, `…_linux-<arch>_dotnet.zip`, `…_macos-universal_dotnet.zip` | Editor with C# (.NET) |
+| `…_web-editor.zip`, `…_android-editor.apk` | Web editor, Android editor |
+| `…_export-templates.tpz`, `…_export-templates_dotnet.tpz` | Export templates for Windows, Linux, macOS and the Web |
+| `SHA512-SUMS.txt` | Checksums of all files |
 
 The Git tag of a release is `truely-v<truely>-godot<godot>-<status>`, e.g. `truely-v0.1.0-godot4.8-beta5`. Releases before v0.1.0 are named `Truely_Godot<godot>-<status>_<hash>_…` with tags `truely-godot…`; they keep their names.
 

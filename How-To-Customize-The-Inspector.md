@@ -53,14 +53,14 @@ The Inspector builds itself from the properties of an object. When that is not e
 ```cpp
 ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "skip_hold_time", PROPERTY_HINT_RANGE, "0,10,0.05,or_greater,suffix:s"), "set_skip_hold_time", "get_skip_hold_time");
 ```
-<sub>[`scene/resources/cutscene.cpp`, line 218](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/resources/cutscene.cpp#L218)</sub>
+<sub>[`scene/resources/cutscene.cpp`, line 218](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/resources/cutscene.cpp#L218)</sub>
 <!-- /embed -->
 
 <!-- embed: scene/main/cutscene_player.cpp#L397 -->
 ```cpp
 ADD_PROPERTY(PropertyInfo(Variant::STRING_NAME, "skip_action", PROPERTY_HINT_INPUT_NAME, "show_builtin,loose_mode"), "set_skip_action", "get_skip_action");
 ```
-<sub>[`scene/main/cutscene_player.cpp`, line 397](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/main/cutscene_player.cpp#L397)</sub>
+<sub>[`scene/main/cutscene_player.cpp`, line 397](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/main/cutscene_player.cpp#L397)</sub>
 <!-- /embed -->
 
 - **Groups** fold properties; the prefix is cut in the Inspector.
@@ -71,7 +71,7 @@ ADD_GROUP("Exposure", "exposure_");
 ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "exposure_sensitivity", PROPERTY_HINT_RANGE, "0.1,32000.0,0.1,suffix:ISO"), "set_exposure_sensitivity", "get_exposure_sensitivity");
 ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "exposure_multiplier", PROPERTY_HINT_RANGE, "0.0,8.0,0.001,or_greater"), "set_exposure_multiplier", "get_exposure_multiplier");
 ```
-<sub>[`scene/resources/camera_attributes.cpp`, lines 129–131](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/resources/camera_attributes.cpp#L129-L131)</sub>
+<sub>[`scene/resources/camera_attributes.cpp`, lines 129–131](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/resources/camera_attributes.cpp#L129-L131)</sub>
 <!-- /embed -->
 
 - **Hidden but saved:** `PROPERTY_USAGE_NO_EDITOR`. `STORAGE` = saved, `EDITOR` = shown, `DEFAULT` = both.
@@ -80,7 +80,7 @@ ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "exposure_multiplier", PROPERTY_HINT_R
 ```cpp
 ADD_PROPERTY(PropertyInfo(Variant::PACKED_BYTE_ARRAY, "cover_data", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_NO_EDITOR), "set_cover_data", "get_cover_data");
 ```
-<sub>[`scene/resources/audio/audio_stream.cpp`, line 559](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/resources/audio/audio_stream.cpp#L559)</sub>
+<sub>[`scene/resources/audio/audio_stream.cpp`, line 559](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/resources/audio/audio_stream.cpp#L559)</sub>
 <!-- /embed -->
 
 - **Hints that change at runtime:** override `_validate_property()`. Hide a property with `p_property.usage &= ~PROPERTY_USAGE_EDITOR`.
@@ -94,7 +94,7 @@ void Cutscene::set_scene_path(const String &p_path) {
     notify_property_list_changed(); // The animation suggestions come from the scene.
 }
 ```
-<sub>[`scene/resources/cutscene.cpp`, lines 42–46](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/resources/cutscene.cpp#L42-L46)</sub>
+<sub>[`scene/resources/cutscene.cpp`, lines 42–46](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/resources/cutscene.cpp#L42-L46)</sub>
 <!-- /embed -->
 
 <!-- embed: scene/resources/cutscene.cpp#L156-L172 -->
@@ -117,7 +117,7 @@ void Cutscene::_validate_property(PropertyInfo &p_property) const {
     }
 }
 ```
-<sub>[`scene/resources/cutscene.cpp`, lines 156–172](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/resources/cutscene.cpp#L156-L172)</sub>
+<sub>[`scene/resources/cutscene.cpp`, lines 156–172](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/resources/cutscene.cpp#L156-L172)</sub>
 <!-- /embed -->
 
 ## Level 2: a preview with an Inspector plugin
@@ -144,7 +144,7 @@ void EditorInspectorPluginCutscene::parse_begin(Object *p_object) {
     add_custom_control(memnew(CutscenePreview(Ref<Cutscene>(Object::cast_to<Cutscene>(p_object)))));
 }
 ```
-<sub>[`editor/inspector/cutscene_editor_plugin.cpp`, lines 135–141](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/inspector/cutscene_editor_plugin.cpp#L135-L141)</sub>
+<sub>[`editor/inspector/cutscene_editor_plugin.cpp`, lines 135–141](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/inspector/cutscene_editor_plugin.cpp#L135-L141)</sub>
 <!-- /embed -->
 
 <!-- embed: editor/inspector/cutscene_editor_plugin.h#L61-L67 -->
@@ -157,7 +157,7 @@ public:
     virtual void parse_begin(Object *p_object) override;
 };
 ```
-<sub>[`editor/inspector/cutscene_editor_plugin.h`, lines 61–67](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/inspector/cutscene_editor_plugin.h#L61-L67)</sub>
+<sub>[`editor/inspector/cutscene_editor_plugin.h`, lines 61–67](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/inspector/cutscene_editor_plugin.h#L61-L67)</sub>
 <!-- /embed -->
 
 - **The preview control** follows the resource: connect `changed` on enter, disconnect on exit. Edits then update it by themselves.
@@ -183,7 +183,7 @@ void CutscenePreview::_notification(int p_what) {
     }
 }
 ```
-<sub>[`editor/inspector/cutscene_editor_plugin.cpp`, lines 105–122](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/inspector/cutscene_editor_plugin.cpp#L105-L122)</sub>
+<sub>[`editor/inspector/cutscene_editor_plugin.cpp`, lines 105–122](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/inspector/cutscene_editor_plugin.cpp#L105-L122)</sub>
 <!-- /embed -->
 
 - The Inspector rebuilds your control often. Keep state in the resource, not in the control.
@@ -196,7 +196,7 @@ Ref<EditorInspectorPluginCutscene> cutscene_plugin; // Cutscene preview (#486).
 cutscene_plugin.instantiate();
 add_inspector_plugin(cutscene_plugin);
 ```
-<sub>[`editor/inspector/subtitle_editor_plugin.cpp`, lines 502–504](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/inspector/subtitle_editor_plugin.cpp#L502-L504)</sub>
+<sub>[`editor/inspector/subtitle_editor_plugin.cpp`, lines 502–504](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/inspector/subtitle_editor_plugin.cpp#L502-L504)</sub>
 <!-- /embed -->
 
 ## Level 3: replace one field
@@ -214,7 +214,7 @@ bool EditorInspectorPluginDialogueSpeaker::parse_property(Object *p_object, cons
     return true;
 }
 ```
-<sub>[`editor/inspector/dialogue_speaker_editor_plugin.cpp`, lines 177–183](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/inspector/dialogue_speaker_editor_plugin.cpp#L177-L183)</sub>
+<sub>[`editor/inspector/dialogue_speaker_editor_plugin.cpp`, lines 177–183](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/inspector/dialogue_speaker_editor_plugin.cpp#L177-L183)</sub>
 <!-- /embed -->
 
 - **Step 2:** the field is an `EditorProperty` with two directions:
@@ -232,7 +232,7 @@ void EditorPropertySpeakerId::_commit() {
     }
 }
 ```
-<sub>[`editor/inspector/editor_speaker_picker.cpp`, lines 237–243](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/inspector/editor_speaker_picker.cpp#L237-L243)</sub>
+<sub>[`editor/inspector/editor_speaker_picker.cpp`, lines 237–243](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/inspector/editor_speaker_picker.cpp#L237-L243)</sub>
 <!-- /embed -->
 
 <!-- embed: editor/inspector/editor_speaker_picker.cpp#L263-L269 -->
@@ -245,7 +245,7 @@ void EditorPropertySpeakerId::_commit() {
     pick_button->set_disabled(is_read_only());
 }
 ```
-<sub>[`editor/inspector/editor_speaker_picker.cpp`, lines 263–269](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/inspector/editor_speaker_picker.cpp#L263-L269)</sub>
+<sub>[`editor/inspector/editor_speaker_picker.cpp`, lines 263–269](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/inspector/editor_speaker_picker.cpp#L263-L269)</sub>
 <!-- /embed -->
 
 ## Watch out

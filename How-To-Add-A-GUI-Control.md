@@ -88,7 +88,7 @@ class LocaleOptionButton : public OptionButton {
     StringName target;
     bool show_native_names = true;
 ```
-<sub>[`scene/gui/locale_option_button.h`, lines 41–45](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/gui/locale_option_button.h#L41-L45)</sub>
+<sub>[`scene/gui/locale_option_button.h`, lines 41–45](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/gui/locale_option_button.h#L41-L45)</sub>
 <!-- /embed -->
 
 - It connects to an outside signal when it enters the tree and disconnects when it leaves. It stays empty in the editor, otherwise its items would be saved into the scene.
@@ -112,7 +112,7 @@ void LocaleOptionButton::_notification(int p_what) {
             refresh();
         } break;
 ```
-<sub>[`scene/gui/locale_option_button.cpp`, lines 188–204](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/gui/locale_option_button.cpp#L188-L204)</sub>
+<sub>[`scene/gui/locale_option_button.cpp`, lines 188–204](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/gui/locale_option_button.cpp#L188-L204)</sub>
 <!-- /embed -->
 
 - Properties and the signal are bound like on any class:
@@ -121,14 +121,14 @@ void LocaleOptionButton::_notification(int p_what) {
 ```cpp
 ADD_PROPERTY(PropertyInfo(Variant::STRING_NAME, "target", PROPERTY_HINT_ENUM_SUGGESTION, "interface,audio,subtitles"), "set_target", "get_target");
 ```
-<sub>[`scene/gui/locale_option_button.cpp`, line 370](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/gui/locale_option_button.cpp#L370)</sub>
+<sub>[`scene/gui/locale_option_button.cpp`, line 370](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/gui/locale_option_button.cpp#L370)</sub>
 <!-- /embed -->
 
 <!-- embed: scene/gui/locale_option_button.cpp#L375 -->
 ```cpp
 ADD_SIGNAL(MethodInfo("locale_selected", PropertyInfo(Variant::STRING, "locale")));
 ```
-<sub>[`scene/gui/locale_option_button.cpp`, line 375](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/gui/locale_option_button.cpp#L375)</sub>
+<sub>[`scene/gui/locale_option_button.cpp`, line 375](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/gui/locale_option_button.cpp#L375)</sub>
 <!-- /embed -->
 
 - No theme items, no drawing: the look comes from `OptionButton`. `SubtitleLabel` does the same on `RichTextLabel`.
@@ -154,7 +154,7 @@ DataGrid::DataGrid() {
     v_scroll->connect(SceneStringName(value_changed), callable_mp(this, &DataGrid::_scroll_changed));
 }
 ```
-<sub>[`scene/gui/data_grid.cpp`, lines 2262–2274](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/gui/data_grid.cpp#L2262-L2274)</sub>
+<sub>[`scene/gui/data_grid.cpp`, lines 2262–2274](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/gui/data_grid.cpp#L2262-L2274)</sub>
 <!-- /embed -->
 
 ## Step 3: Theme items
@@ -194,7 +194,7 @@ struct ThemeCache {
     int v_separation = 0;
 } theme_cache;
 ```
-<sub>[`scene/gui/data_grid.h`, lines 145–172](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/gui/data_grid.h#L145-L172)</sub>
+<sub>[`scene/gui/data_grid.h`, lines 145–172](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/gui/data_grid.h#L145-L172)</sub>
 <!-- /embed -->
 
 - Bind each item at the end of `_bind_methods()`. The engine fills the cache whenever the theme changes, and the items show under **Theme Overrides**:
@@ -210,7 +210,7 @@ BIND_THEME_ITEM_CUSTOM(Theme::DATA_TYPE_STYLEBOX, DataGrid, selected_focus_style
 BIND_THEME_ITEM_CUSTOM(Theme::DATA_TYPE_STYLEBOX, DataGrid, cursor_style, "cursor");
 BIND_THEME_ITEM_CUSTOM(Theme::DATA_TYPE_STYLEBOX, DataGrid, cursor_unfocused_style, "cursor_unfocused");
 ```
-<sub>[`scene/gui/data_grid.cpp`, lines 2234–2242](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/gui/data_grid.cpp#L2234-L2242)</sub>
+<sub>[`scene/gui/data_grid.cpp`, lines 2234–2242](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/gui/data_grid.cpp#L2234-L2242)</sub>
 <!-- /embed -->
 
 - Draw with `theme_cache.font`, `theme_cache.panel_style`. Never call `get_theme_color()` per cell in `_draw`.
@@ -233,7 +233,7 @@ theme->set_stylebox("cursor", "DataGrid", focus);
 theme->set_stylebox("cursor_unfocused", "DataGrid", focus);
 theme->set_font(SceneStringName(font), "DataGrid", Ref<Font>());
 ```
-<sub>[`scene/theme/default_theme.cpp`, lines 969–979](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/theme/default_theme.cpp#L969-L979)</sub>
+<sub>[`scene/theme/default_theme.cpp`, lines 969–979](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/theme/default_theme.cpp#L969-L979)</sub>
 <!-- /embed -->
 
 - Used in a dock? Give it the editor look too. `DataGrid` takes it from the editor `Tree` (called from `editor_theme_manager.cpp`), so it follows editor theme changes:
@@ -250,7 +250,7 @@ void EditorDataGrid::populate_editor_theme(const Ref<Theme> &p_theme) {
         p_theme->set_color(color_name, grid, p_theme->get_color(color_name, tree));
     }
 ```
-<sub>[`editor/gui/editor_data_grid.cpp`, lines 328–336](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/gui/editor_data_grid.cpp#L328-L336)</sub>
+<sub>[`editor/gui/editor_data_grid.cpp`, lines 328–336](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/gui/editor_data_grid.cpp#L328-L336)</sub>
 <!-- /embed -->
 
 ## Step 5: Notifications and drawing
@@ -277,7 +277,7 @@ void DataGrid::_notification(int p_what) {
             _place_cell_editor();
             queue_redraw();
 ```
-<sub>[`scene/gui/data_grid.cpp`, lines 688–704](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/gui/data_grid.cpp#L688-L704)</sub>
+<sub>[`scene/gui/data_grid.cpp`, lines 688–704](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/gui/data_grid.cpp#L688-L704)</sub>
 <!-- /embed -->
 
 - Draw only in `NOTIFICATION_DRAW` (`draw_style_box()`, `draw_string()`, `draw_line()`). Coordinates are local, `(0, 0)` top-left.
@@ -296,7 +296,7 @@ Size2 DataGrid::get_minimum_size() const {
     return size;
 }
 ```
-<sub>[`scene/gui/data_grid.cpp`, lines 2005–2009](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/gui/data_grid.cpp#L2005-L2009)</sub>
+<sub>[`scene/gui/data_grid.cpp`, lines 2005–2009](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/gui/data_grid.cpp#L2005-L2009)</sub>
 <!-- /embed -->
 
 ## Step 7: Input and focus
@@ -310,7 +310,7 @@ void DataGrid::gui_input(const Ref<InputEvent> &p_event) {
     if (table.is_null()) {
         return;
 ```
-<sub>[`scene/gui/data_grid.cpp`, lines 1786–1789](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/gui/data_grid.cpp#L1786-L1789)</sub>
+<sub>[`scene/gui/data_grid.cpp`, lines 1786–1789](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/gui/data_grid.cpp#L1786-L1789)</sub>
 <!-- /embed -->
 
 - Use **input actions** (`ui_up`, `ui_accept`, `ui_cancel`, `ui_copy`), not raw keys, so remapping and gamepads work.
@@ -326,14 +326,14 @@ void DataGrid::gui_input(const Ref<InputEvent> &p_event) {
 ```cpp
 ADD_SIGNAL(MethodInfo("cell_activated", PropertyInfo(Variant::INT, "row"), PropertyInfo(Variant::INT, "column")));
 ```
-<sub>[`scene/gui/data_grid.cpp`, line 2220](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/gui/data_grid.cpp#L2220)</sub>
+<sub>[`scene/gui/data_grid.cpp`, line 2220](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/gui/data_grid.cpp#L2220)</sub>
 <!-- /embed -->
 
 <!-- embed: scene/gui/data_grid.cpp#L2224 -->
 ```cpp
 ADD_SIGNAL(MethodInfo("selection_changed"));
 ```
-<sub>[`scene/gui/data_grid.cpp`, line 2224](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/gui/data_grid.cpp#L2224)</sub>
+<sub>[`scene/gui/data_grid.cpp`, line 2224](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/gui/data_grid.cpp#L2224)</sub>
 <!-- /embed -->
 
 ## Step 9: Accessibility
@@ -348,7 +348,7 @@ void DataGrid::_update_accessibility() {
     AccessibilityServer *server = AccessibilityServer::get_singleton();
     server->update_set_role(element, AccessibilityServerEnums::AccessibilityRole::ROLE_TABLE);
 ```
-<sub>[`scene/gui/data_grid.cpp`, lines 940–944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/gui/data_grid.cpp#L940-L944)</sub>
+<sub>[`scene/gui/data_grid.cpp`, lines 940–944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/gui/data_grid.cpp#L940-L944)</sub>
 <!-- /embed -->
 
 - At least a **role** and a name or value. Look at `Tree`, `ItemList` or `Button`.
@@ -365,7 +365,7 @@ GDREGISTER_CLASS(RichTextLabel);
 GDREGISTER_CLASS(SubtitleLabel); // Fork: subtitle display (#324).
 GDREGISTER_CLASS(DataGrid); // Fork: virtualized table control (#479).
 ```
-<sub>[`scene/register_scene_types.cpp`, lines 640–646](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/register_scene_types.cpp#L640-L646)</sub>
+<sub>[`scene/register_scene_types.cpp`, lines 640–646](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/register_scene_types.cpp#L640-L646)</sub>
 <!-- /embed -->
 
 - **Icon:** `editor/icons/<ClassName>.svg` in the **green** of Control icons (copy `OptionButton.svg`). Without one the base icon is used.

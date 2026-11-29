@@ -61,7 +61,7 @@
 EDITOR_SETTING(Variant::INT, PROPERTY_HINT_RANGE, "text_editor/data_files/live_parse_max_size_mb", 10, "0,1024,1,or_greater")
 EDITOR_SETTING(Variant::INT, PROPERTY_HINT_RANGE, "text_editor/data_files/schema_validation_max_size_mb", 2, "0,1024,1,or_greater")
 ```
-<sub>[`editor/settings/editor_settings.cpp`, lines 897–899](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/settings/editor_settings.cpp#L897-L899)</sub>
+<sub>[`editor/settings/editor_settings.cpp`, lines 897–899](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/settings/editor_settings.cpp#L897-L899)</sub>
 <!-- /embed -->
 
 | Macro | Use |
@@ -84,7 +84,7 @@ EDITOR_SETTING(Variant::INT, PROPERTY_HINT_RANGE, "text_editor/data_files/schema
     _initial_set(m_name, m_default_value); \
     hints[m_name] = PropertyInfo(m_type, m_name, m_property_hint, m_hint_string, m_usage);
 ```
-<sub>[`editor/settings/editor_settings.cpp`, lines 406–416](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/settings/editor_settings.cpp#L406-L416)</sub>
+<sub>[`editor/settings/editor_settings.cpp`, lines 406–416](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/settings/editor_settings.cpp#L406-L416)</sub>
 <!-- /embed -->
 
 - Hints as everywhere: `RANGE`, `ENUM` (drop-down), `FILE` / `DIR`.
@@ -93,7 +93,7 @@ EDITOR_SETTING(Variant::INT, PROPERTY_HINT_RANGE, "text_editor/data_files/schema
 ```cpp
 EDITOR_SETTING_BASIC(Variant::INT, PROPERTY_HINT_ENUM, "interface/editor/docks/dock_tab_style", DockTabContainer::TabStyle::TEXT_ONLY, dock_tab_style_hint)
 ```
-<sub>[`editor/settings/editor_settings.cpp`, line 487](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/settings/editor_settings.cpp#L487)</sub>
+<sub>[`editor/settings/editor_settings.cpp`, line 487](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/settings/editor_settings.cpp#L487)</sub>
 <!-- /embed -->
 
 - Outside `_load_defaults()`, `EDITOR_DEF`, `EDITOR_DEF_RST` (restart) and `EDITOR_DEF_BASIC` define the setting if missing and return its value. Add a hint with `EditorSettings::get_singleton()->add_property_hint(PropertyInfo(...))`.
@@ -104,7 +104,7 @@ EDITOR_SETTING_BASIC(Variant::INT, PROPERTY_HINT_ENUM, "interface/editor/docks/d
 #define EDITOR_DEF_RST(m_var, m_val) _EDITOR_DEF(m_var, Variant(m_val), true)
 #define EDITOR_DEF_BASIC(m_var, m_val) _EDITOR_DEF(m_var, Variant(m_val), false, true)
 ```
-<sub>[`editor/settings/editor_settings.h`, lines 227–229](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/settings/editor_settings.h#L227-L229)</sub>
+<sub>[`editor/settings/editor_settings.h`, lines 227–229](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/settings/editor_settings.h#L227-L229)</sub>
 <!-- /embed -->
 
 ## Step 2: Read it and react to changes
@@ -114,7 +114,7 @@ EDITOR_SETTING_BASIC(Variant::INT, PROPERTY_HINT_ENUM, "interface/editor/docks/d
 ```cpp
 if (text.length() > int64_t(EDITOR_GET("text_editor/data_files/live_parse_max_size_mb")) * mib) {
 ```
-<sub>[`editor/script/text_editor.cpp`, line 64](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/script/text_editor.cpp#L64)</sub>
+<sub>[`editor/script/text_editor.cpp`, line 64](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/script/text_editor.cpp#L64)</sub>
 <!-- /embed -->
 
 - Read once in a constructor? Then listen for `NOTIFICATION_EDITOR_SETTINGS_CHANGED` and check *your* group:
@@ -128,7 +128,7 @@ void AnimationBezierTrackEdit::_notification(int p_what) {
                 panner->setup((ViewPanner::ControlScheme)EDITOR_GET("editors/panning/animation_editors_panning_scheme").operator int(), ED_GET_SHORTCUT("canvas_item_editor/pan_view"), bool(EDITOR_GET("editors/panning/simple_panning")));
                 panner->setup_warped_panning(this, EDITOR_GET("editors/panning/warped_mouse_panning"));
 ```
-<sub>[`editor/animation/animation_bezier_editor.cpp`, lines 262–267](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/animation/animation_bezier_editor.cpp#L262-L267)</sub>
+<sub>[`editor/animation/animation_bezier_editor.cpp`, lines 262–267](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/animation/animation_bezier_editor.cpp#L262-L267)</sub>
 <!-- /embed -->
 
 ## Step 3: Document it
@@ -141,7 +141,7 @@ void AnimationBezierTrackEdit::_notification(int p_what) {
     The largest data file (JSON, INI, CSV, XML, TOML, YAML), in MiB, that the script editor parses while typing to show parse errors and schema issues. Larger files are only parsed when saved.
 </member>
 ```
-<sub>[`doc/classes/EditorSettings.xml`, lines 1633–1635](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/doc/classes/EditorSettings.xml#L1633-L1635)</sub>
+<sub>[`doc/classes/EditorSettings.xml`, lines 1633–1635](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/doc/classes/EditorSettings.xml#L1633-L1635)</sub>
 <!-- /embed -->
 
 ## Step 4: A shortcut
@@ -156,7 +156,7 @@ ED_SHORTCUT("subtitles_dock/spot_start", TTRC("Set Segment Start at Playhead"), 
 ED_SHORTCUT("subtitles_dock/spot_end", TTRC("Set Segment End at Playhead"), Key::O);
 ED_SHORTCUT("subtitles_dock/back", TTRC("Back 1 Second"), Key::J);
 ```
-<sub>[`editor/audio/subtitles_dock.cpp`, lines 1661–1664](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/audio/subtitles_dock.cpp#L1661-L1664)</sub>
+<sub>[`editor/audio/subtitles_dock.cpp`, lines 1661–1664](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/audio/subtitles_dock.cpp#L1661-L1664)</sub>
 <!-- /embed -->
 
 | Function | Use |
@@ -179,7 +179,7 @@ if (focus == nullptr || !is_ancestor_of(focus) || Object::cast_to<LineEdit>(focu
 if (ED_IS_SHORTCUT("subtitles_dock/play_pause", p_event)) {
     _play_pause();
 ```
-<sub>[`editor/audio/subtitles_dock.cpp`, lines 1489–1494](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/audio/subtitles_dock.cpp#L1489-L1494)</sub>
+<sub>[`editor/audio/subtitles_dock.cpp`, lines 1489–1494](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/audio/subtitles_dock.cpp#L1489-L1494)</sub>
 <!-- /embed -->
 
 - **Show** it in menus so people find it. Buttons get it via `set_shortcut()`.
@@ -188,7 +188,7 @@ if (ED_IS_SHORTCUT("subtitles_dock/play_pause", p_event)) {
 ```cpp
 context_menu->add_shortcut(ED_GET_SHORTCUT("subtitles_dock/spot_start"), TIMING_SET_START);
 ```
-<sub>[`editor/audio/subtitles_dock.cpp`, line 1863](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/audio/subtitles_dock.cpp#L1863)</sub>
+<sub>[`editor/audio/subtitles_dock.cpp`, line 1863](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/audio/subtitles_dock.cpp#L1863)</sub>
 <!-- /embed -->
 
 - Single letters are fine *inside* a focused dock. Global shortcuts need modifiers and must not collide with Godot's. In doubt, define it **without a key**.
@@ -206,14 +206,14 @@ case TIMING_SNAP: {
     EditorSettings::get_singleton()->set_project_metadata("subtitles_dock", "snap", snap);
 } break;
 ```
-<sub>[`editor/audio/subtitles_dock.cpp`, lines 905–910](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/audio/subtitles_dock.cpp#L905-L910)</sub>
+<sub>[`editor/audio/subtitles_dock.cpp`, lines 905–910](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/audio/subtitles_dock.cpp#L905-L910)</sub>
 <!-- /embed -->
 
 <!-- embed: editor/audio/subtitles_dock.cpp#L1671 -->
 ```cpp
 snap = EditorSettings::get_singleton()->get_project_metadata("subtitles_dock", "snap", true);
 ```
-<sub>[`editor/audio/subtitles_dock.cpp`, line 1671](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/audio/subtitles_dock.cpp#L1671)</sub>
+<sub>[`editor/audio/subtitles_dock.cpp`, line 1671](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/audio/subtitles_dock.cpp#L1671)</sub>
 <!-- /embed -->
 
 ## Watch out

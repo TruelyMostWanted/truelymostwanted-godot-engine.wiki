@@ -78,7 +78,7 @@ Background: [`truely/CONVENTIONS.md`](https://github.com/TruelyMostWanted/truely
     ClassDB::add_compatibility_class("AudioCommandList", "AudioCommands");
 #endif // DISABLE_DEPRECATED
 ```
-<sub>[`scene/register_scene_types.cpp`, lines 1145–1149](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/register_scene_types.cpp#L1145-L1149)</sub>
+<sub>[`scene/register_scene_types.cpp`, lines 1145–1149](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/register_scene_types.cpp#L1145-L1149)</sub>
 <!-- /embed -->
 
 - Saved scenes and resources with the old name **load** as the new class, and get the new name when saved again.
@@ -88,7 +88,7 @@ Background: [`truely/CONVENTIONS.md`](https://github.com/TruelyMostWanted/truely
 ```xml
 [b]Note:[/b] This class was called [code]AudioCommandList[/code] before 0.2.2. The old name is deprecated: saved resources with the old type still load as [AudioCommands], but scripts must use the new name.
 ```
-<sub>[`doc/classes/AudioCommands.xml`, line 8](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/doc/classes/AudioCommands.xml#L8)</sub>
+<sub>[`doc/classes/AudioCommands.xml`, line 8](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/doc/classes/AudioCommands.xml#L8)</sub>
 <!-- /embed -->
 
 - Rename the files with `git mv` (`audio_command_list.*` -> `audio_commands.*`, the XML too), so history follows.
@@ -105,7 +105,7 @@ Background: [`truely/CONVENTIONS.md`](https://github.com/TruelyMostWanted/truely
     ClassDB::bind_method(D_METHOD("execute_list", "commands"), &AudioMixerServer::execute_commands); // Deprecated alias.
 #endif
 ```
-<sub>[`scene/audio/audio_mixer_server.cpp`, lines 1259–1262](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/scene/audio/audio_mixer_server.cpp#L1259-L1262)</sub>
+<sub>[`scene/audio/audio_mixer_server.cpp`, lines 1259–1262](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/audio/audio_mixer_server.cpp#L1259-L1262)</sub>
 <!-- /embed -->
 
 - A renamed **property**: bind old setter and getter as aliases, and add the old property with `PROPERTY_USAGE_NO_EDITOR`, so old files still set it but the Inspector shows only the new one. This is the usual Godot pattern (not used in #426).
@@ -128,7 +128,7 @@ Background: [`truely/CONVENTIONS.md`](https://github.com/TruelyMostWanted/truely
     }
 #endif
 ```
-<sub>[`core/io/resource_database.cpp`, lines 660–669](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/core/io/resource_database.cpp#L660-L669)</sub>
+<sub>[`core/io/resource_database.cpp`, lines 660–669](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/core/io/resource_database.cpp#L660-L669)</sub>
 <!-- /embed -->
 
 ## Step 4: Mark it deprecated in the class reference
@@ -145,7 +145,7 @@ Background: [`truely/CONVENTIONS.md`](https://github.com/TruelyMostWanted/truely
     </description>
 </method>
 ```
-<sub>[`doc/classes/AudioMixerServer.xml`, lines 163–169](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/doc/classes/AudioMixerServer.xml#L163-L169)</sub>
+<sub>[`doc/classes/AudioMixerServer.xml`, lines 163–169](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/doc/classes/AudioMixerServer.xml#L163-L169)</sub>
 <!-- /embed -->
 
 - This also retires a **Godot** API that our feature replaces. The code stays, only the docs change:
@@ -154,7 +154,7 @@ Background: [`truely/CONVENTIONS.md`](https://github.com/TruelyMostWanted/truely
 ```xml
 <method name="add_translation" deprecated="Use [TextLocalizationServer] and [TextLocalizationCatalog] for texts in game code.">
 ```
-<sub>[`doc/classes/TranslationServer.xml`, line 33](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/doc/classes/TranslationServer.xml#L33)</sub>
+<sub>[`doc/classes/TranslationServer.xml`, line 33](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/doc/classes/TranslationServer.xml#L33)</sub>
 <!-- /embed -->
 
 - The editor shows it as deprecated in help and code completion. C# gets `[Obsolete]`.
@@ -181,7 +181,7 @@ void EditorInspectorPlugin::_bind_compatibility_methods() {
 
 #endif // DISABLE_DEPRECATED
 ```
-<sub>[`editor/inspector/editor_inspector.compat.inc`, lines 31–45](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/inspector/editor_inspector.compat.inc#L31-L45)</sub>
+<sub>[`editor/inspector/editor_inspector.compat.inc`, lines 31–45](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/inspector/editor_inspector.compat.inc#L31-L45)</sub>
 <!-- /embed -->
 
 - Three pieces belong together:
@@ -191,7 +191,7 @@ void EditorInspectorPlugin::_bind_compatibility_methods() {
 ```cpp
 #include "editor_inspector.compat.inc"
 ```
-<sub>[`editor/inspector/editor_inspector.cpp`, line 32](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/inspector/editor_inspector.cpp#L32)</sub>
+<sub>[`editor/inspector/editor_inspector.cpp`, line 32](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/inspector/editor_inspector.cpp#L32)</sub>
 <!-- /embed -->
 
   - the declarations in the header, also in `#ifndef DISABLE_DEPRECATED`:
@@ -203,7 +203,7 @@ void EditorInspectorPlugin::_bind_compatibility_methods() {
     static void _bind_compatibility_methods();
 #endif // DISABLE_DEPRECATED
 ```
-<sub>[`editor/inspector/editor_inspector.h`, lines 374–377](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/editor/inspector/editor_inspector.h#L374-L377)</sub>
+<sub>[`editor/inspector/editor_inspector.h`, lines 374–377](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/inspector/editor_inspector.h#L374-L377)</sub>
 <!-- /embed -->
 
   - the number in the name (`_92322`) is the PR or issue of the change.
@@ -217,7 +217,7 @@ void EditorInspectorPlugin::_bind_compatibility_methods() {
   run: |
     ./misc/scripts/validate_extension_api.sh "${{ matrix.bin }}"
 ```
-<sub>[`.github/workflows/linux_builds.yml`, lines 263–267](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/.github/workflows/linux_builds.yml#L263-L267)</sub>
+<sub>[`.github/workflows/linux_builds.yml`, lines 263–267](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/.github/workflows/linux_builds.yml#L263-L267)</sub>
 <!-- /embed -->
 
 - An intended break goes into `misc/extension_api_validation/<version>/` with an explanation ([README](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/misc/extension_api_validation/README.md)). Our own new classes are not part of that stable API, so this only matters for Godot's existing methods. Another reason to add methods instead of changing them.
@@ -245,7 +245,7 @@ TEST_CASE("[AudioCommands] A .tres with the old type AudioCommandList loads as A
 }
 #endif // DISABLE_DEPRECATED
 ```
-<sub>[`tests/scene/test_audio_command.cpp`, lines 457–472](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/tests/scene/test_audio_command.cpp#L457-L472)</sub>
+<sub>[`tests/scene/test_audio_command.cpp`, lines 457–472](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/tests/scene/test_audio_command.cpp#L457-L472)</sub>
 <!-- /embed -->
 
 ## Step 7: Update everything else
@@ -286,7 +286,7 @@ if (itype.is_deprecated) {
     output.append(bbcode_to_text(itype.deprecation_message, &itype));
     output.append("\")]\n");
 ```
-<sub>[`modules/mono/editor/bindings_generator.cpp`, lines 2169–2172](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/modules/mono/editor/bindings_generator.cpp#L2169-L2172)</sub>
+<sub>[`modules/mono/editor/bindings_generator.cpp`, lines 2169–2172](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/modules/mono/editor/bindings_generator.cpp#L2169-L2172)</sub>
 <!-- /embed -->
 
 - **GDExtension (C++):** an alias works (a normal bound method). A changed signature needs a compat method. Extensions get new names after `--dump-extension-api` and a `godot-cpp` rebuild.

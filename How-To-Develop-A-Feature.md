@@ -93,7 +93,7 @@ python modules/mono/build_scripts/build_assemblies.py --godot-output-dir=./bin -
 
 ## Step 7: Accept and merge
 - Tick the five checks in the issue:
-<!-- embed: truely/CONVENTIONS.md#L187-L191 -->
+<!-- embed: truely/CONVENTIONS.md#L226-L230 -->
 ```markdown
 - [ ] C++ data structures and API created
 - [ ] C#/GDScript bindings created and registered
@@ -101,7 +101,7 @@ python modules/mono/build_scripts/build_assemblies.py --godot-output-dir=./bin -
 - [ ] Test build on the current platform done (no errors or warnings)
 - [ ] Tested in the test project (`res://<guide>/`: Example and Test) with a Mono build, in GDScript and in C#
 ```
-<sub>[`truely/CONVENTIONS.md`, lines 187–191](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/8cfa3e77853383555ebe0c87d0430d2ca1f08a83/truely/CONVENTIONS.md#L187-L191)</sub>
+<sub>[`truely/CONVENTIONS.md`, lines 226–230](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/truely/CONVENTIONS.md#L226-L230)</sub>
 <!-- /embed -->
 - Local green = build without errors or warnings, unit tests, Example and Test in both languages, `--doctool` without diff.
 - Merge one commit per feature, and **keep the branch**:
