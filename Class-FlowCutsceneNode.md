@@ -1,0 +1,68 @@
+# FlowCutsceneNode
+
+**Inherits:** [FlowNode](Class-FlowNode) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+
+Plays a [Cutscene](Class-Cutscene) from a flow graph and waits until it ends.
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [cutscene](#cutscene)
+<!-- /toc -->
+
+## Description
+
+Branching around cutscenes belongs in the graph: line, cutscene, choice, cutscene. The node has the flow input `in` and the flow output `out`. With `FlowGraphPlayer.cutscene_player` set, [FlowGraphPlayer](Class-FlowGraphPlayer) plays `cutscene` on that [CutscenePlayer](Class-CutscenePlayer) and continues through `out` on `CutscenePlayer.finished`, whether the cutscene played to its end or was skipped. A cutscene that cannot play prints an error and the graph continues in the next frame. Leaving the node early (for example `FlowGraphPlayer.stop()`) stops the cutscene. Without a cutscene player, the node waits and the game handles `FlowGraphPlayer.node_waiting`.
+
+Restoring a [FlowGraphState](Class-FlowGraphState) plays the cutscene again from its start: its position is not saved.
+
+**GDScript**
+```gdscript
+var node := FlowCutsceneNode.new()
+node.cutscene = preload("res://cutscenes/intro_door.tres")
+var id := graph.add_node(node)
+graph.connect_nodes(line_id, "out", id, "in")
+graph.connect_nodes(id, "out", choice_id, "in")
+```
+
+**C#**
+```csharp
+var node = new FlowCutsceneNode();
+node.Cutscene = GD.Load<Cutscene>("res://cutscenes/intro_door.tres");
+int id = graph.AddNode(node);
+graph.ConnectNodes(lineId, "out", id, "in");
+graph.ConnectNodes(id, "out", choiceId, "in");
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<FlowCutsceneNode> node;
+node.instantiate();
+node->set_cutscene(ResourceLoader::get_singleton()->load("res://cutscenes/intro_door.tres"));
+int id = graph->add_node(node);
+graph->connect_nodes(line_id, "out", id, "in");
+graph->connect_nodes(id, "out", choice_id, "in");
+```
+
+## Tutorials
+
+- [Guide: Dialogue and Cutscenes](Dialogue-And-Cutscenes)
+
+## Properties
+
+| Type | Name | Default |
+|---|---|---|
+| `Cutscene` | [cutscene](#cutscene) | |
+
+## Property Descriptions
+
+### cutscene
+`Cutscene` **cutscene**
+- `void set_cutscene(value: Cutscene)`
+- `Cutscene get_cutscene()`
+
+The cutscene to play. Its `Cutscene.validate()` problems are the configuration warnings of the node.

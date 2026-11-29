@@ -180,6 +180,7 @@ File formats that `ResourceLoader.load()` and `ResourceSaver.save()` handle at r
 | Flow graph debugger: highlight the active node of a running playback | [Flow Graph Debugger](Flow-Graph-Debugger) | [`FlowGraphPlayback`](Class-FlowGraphPlayback) | done |
 | Flow graph formats: Mermaid import and export, JSON/YAML/TOML | [Flow Graph Formats](Flow-Graph-Formats) | [`FlowGraphMermaid`](Class-FlowGraphMermaid), [`FlowGraphMermaidOptions`](Class-FlowGraphMermaidOptions) | done |
 | Dialogue graphs: line and choice nodes with options, conditions and translation | [Dialogue Graphs](Dialogue-Graphs) | [`DialogueLineNode`](Class-DialogueLineNode), [`DialogueChoiceNode`](Class-DialogueChoiceNode), [`DialogueOption`](Class-DialogueOption) | done |
+| Dialogue and cutscenes: voiced lines, scene, loaded-scene and video cutscenes with skipping (press, hold, while loading) and subtitles, flow graph nodes that wait for them | [Dialogue and Cutscenes](Dialogue-And-Cutscenes) | [`Cutscene`](Class-Cutscene), [`CutscenePlayer`](Class-CutscenePlayer), [`FlowCutsceneNode`](Class-FlowCutsceneNode), [`FlowAnimationNode`](Class-FlowAnimationNode) | done |
 
 ## Scene
 
