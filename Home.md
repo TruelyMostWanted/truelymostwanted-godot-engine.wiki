@@ -50,13 +50,21 @@ Build the engine, change it, and contribute. The how-tos go step by step with re
 
 ### Change the engine
 
-| How-to | Page |
-|---|---|
-| Add a new Node or Resource: class, bindings, registration, icon, class reference, tests | [How-To-Nodes-And-Resources](How-To-Nodes-And-Resources) |
-| Add a dock: `EditorDock`, its plugin, undo/redo, files that move | [How-To-Add-A-Dock](How-To-Add-A-Dock) |
-| Add a main screen tab next to 2D, 3D, Script and Game | [How-To-Add-A-Main-Screen-Tab](How-To-Add-A-Main-Screen-Tab) |
-| Change the Inspector of a Resource: hints, previews, own property fields | [How-To-Customize-The-Inspector](How-To-Customize-The-Inspector) |
-| Add a Project Setting: bool, int, float, String and enum (drop-down) | [How-To-Add-Project-Settings](How-To-Add-Project-Settings) |
+| Area | How-to | Covers |
+|---|---|---|
+| Classes and code | [Add a new Node or Resource](How-To-Nodes-And-Resources) | class, bindings, registration, icon, class reference, tests |
+|  | [Add a server (singleton)](How-To-Add-A-Server) | shared state, registration, RIDs, threads, C# types |
+|  | [Add a module](How-To-Add-A-Module) | `modules/<name>/`, config.py, init levels, optional builds |
+|  | [Add a file format (loader and saver)](How-To-Add-A-File-Format) | ResourceFormatLoader/Saver, text format registry |
+|  | [Add a GUI Control](How-To-Add-A-GUI-Control) | drawing, theme items, input, accessibility |
+|  | [Change or deprecate an API](How-To-Change-And-Deprecate-API) | rename without breaking games, compat, C# glue |
+| Editor | [Add a dock](How-To-Add-A-Dock) | `EditorDock`, its plugin, undo/redo, files that move |
+|  | [Add a main screen tab](How-To-Add-A-Main-Screen-Tab) | next to 2D, 3D, Script and Game |
+|  | [Change the Inspector of a Resource](How-To-Customize-The-Inspector) | hints, previews, own property fields |
+|  | [Add an importer or a context menu entry](How-To-Add-An-Importer-And-Context-Menu) | import options, `.import` files, FileSystem menu |
+| Settings | [Add a Project Setting](How-To-Add-Project-Settings) | bool, int, float, String and enum (drop-down) |
+|  | [Add an Editor Setting or shortcut](How-To-Add-Editor-Settings) | `EDITOR_DEF`, shortcuts, per-project editor state |
+| Check | [Test and check before a merge](How-To-Test-And-Check) | unit tests, doctool, pre-commit, C# glue, test project, playtest |
 
 ### Contributing
 

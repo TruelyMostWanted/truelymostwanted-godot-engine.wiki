@@ -9,11 +9,23 @@
 - [GLOSSARY.md](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/GLOSSARY.md)
 
 **Change the engine**
-- [Add a new Node or Resource](How-To-Nodes-And-Resources)
-- [Add a dock](How-To-Add-A-Dock)
-- [Add a main screen tab (2D, 3D, Script, Game)](How-To-Add-A-Main-Screen-Tab)
-- [Change the Inspector of a Resource](How-To-Customize-The-Inspector)
-- [Add a Project Setting](How-To-Add-Project-Settings)
+- Classes and code
+  - [Add a new Node or Resource](How-To-Nodes-And-Resources)
+  - [Add a server (singleton)](How-To-Add-A-Server)
+  - [Add a module](How-To-Add-A-Module)
+  - [Add a file format (loader and saver)](How-To-Add-A-File-Format)
+  - [Add a GUI Control](How-To-Add-A-GUI-Control)
+  - [Change or deprecate an API](How-To-Change-And-Deprecate-API)
+- Editor
+  - [Add a dock](How-To-Add-A-Dock)
+  - [Add a main screen tab](How-To-Add-A-Main-Screen-Tab)
+  - [Change the Inspector of a Resource](How-To-Customize-The-Inspector)
+  - [Add an importer or a context menu entry](How-To-Add-An-Importer-And-Context-Menu)
+- Settings
+  - [Add a Project Setting](How-To-Add-Project-Settings)
+  - [Add an Editor Setting or shortcut](How-To-Add-Editor-Settings)
+- Check
+  - [Test and check before a merge](How-To-Test-And-Check)
 
 **Contributing**
 - [Design-Decisions](Design-Decisions)
