@@ -4,7 +4,7 @@ Keep rows of game data in one typed table: the units of a strategy game, the ite
 
 To show a table on screen with sorting, selection and cell editing, use the [Data Grid](Data-Grid).
 
-The columns of a table are the fields of a [DataSchema](Class-DataSchema), the same resource that [validates data files](Data-Schemas). So a table gets ranges, enums, required and unique fields for free, and two tables can share their columns.
+The columns of a table come from a [DataTableSchema](Class-DataTableSchema), the same resource that [validates data files](Data-Schemas). So a table gets ranges, enums, required and unique columns for free, and two tables can share their columns.
 
 The snippets below are in the test-project folder [`data-tables`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/data-tables), whose `scenes/example_gd.tscn` and `scenes/example_cs.tscn` run them in order.
 
@@ -12,16 +12,20 @@ The snippets below are in the test-project folder [`data-tables`](https://github
 **Contents**
 
 1\. [Create a table](#create-a-table)<br>
-2\. [Cells and absent cells](#cells-and-absent-cells)<br>
-3\. [Read a whole column](#read-a-whole-column)<br>
-4\. [React to changes](#react-to-changes)<br>
-5\. [Find, sort and validate](#find-sort-and-validate)<br>
-6\. [Records, JSON and CSV](#records-json-and-csv)<br>
-7\. [Share columns with a schema](#share-columns-with-a-schema)<br>
-8\. [Your own storage](#your-own-storage)<br>
-9\. [Platforms](#platforms)<br>
-10\. [Further](#further)<br>
-11\. [Measurements](#measurements)
+2\. [Name the table and its rows](#name-the-table-and-its-rows)<br>
+3\. [Many columns and rows at once](#many-columns-and-rows-at-once)<br>
+4\. [Cells and absent cells](#cells-and-absent-cells)<br>
+5\. [Read a whole column](#read-a-whole-column)<br>
+6\. [React to changes](#react-to-changes)<br>
+7\. [Find, sort and validate](#find-sort-and-validate)<br>
+8\. [Find a row by its key](#find-a-row-by-its-key)<br>
+9\. [Records, JSON and CSV](#records-json-and-csv)<br>
+10\. [Share columns with a schema](#share-columns-with-a-schema)<br>
+11\. [Columns from a class](#columns-from-a-class)<br>
+12\. [Your own storage](#your-own-storage)<br>
+13\. [Platforms](#platforms)<br>
+14\. [Further](#further)<br>
+15\. [Measurements](#measurements)
 <!-- /toc -->
 
 ## Create a table
@@ -70,6 +74,51 @@ units->add_row(archer);
 
 A column without a type (`add_column(&"notes")`) holds any `Variant`. `add_column()` takes a position as third argument; `remove_column()`, `rename_column()` and `insert_row()`, `remove_rows()`, `set_row()` change the shape later.
 
+## Name the table and its rows
+
+- `table_name` names the table, `row_name` one row.
+- Formats that name their parts use them: a YAML or TOML key, an XML root and row element, a database table.
+- Empty (default): the format's own name.
+
+**GDScript**
+```gdscript
+units.table_name = &"Units"
+units.row_name = &"Unit"
+```
+
+**C#**
+```csharp
+units.TableName = "Units";
+units.RowName = "Unit";
+```
+
+## Many columns and rows at once
+
+- `add_columns()` takes a `Dictionary` of name and type. It adds all columns or none: one bad name or type adds nothing.
+- `add_rows()` appends many rows and sends one `rows_inserted`.
+- `insert_rows()` does the same at a position.
+- `rows` is every row as a `Dictionary`. Setting it replaces all rows.
+
+**GDScript**
+```gdscript
+var items := DataTable.new()
+items.add_columns({ "id": TYPE_INT, "name": TYPE_STRING, "price": TYPE_FLOAT })
+items.add_rows([{ "id": 1, "name": "Potion", "price": 5.0 }, { "id": 2, "name": "Ether" }])
+items.insert_rows(1, [{ "id": 3, "name": "Elixir", "price": 40.0 }])
+print(items.get_column_types())  # { "id": 2, "name": 4, "price": 3 }
+print(items.rows)
+```
+
+**C#**
+```csharp
+var items = new DataTable();
+items.AddColumns(new Dictionary { { "id", (int)Variant.Type.Int }, { "name", (int)Variant.Type.String }, { "price", (int)Variant.Type.Float } });
+items.AddRows(new Dictionary[] { new Dictionary { { "id", 1 }, { "name", "Potion" }, { "price", 5.0 } }, new Dictionary { { "id", 2 }, { "name", "Ether" } } });
+items.InsertRows(1, new Dictionary[] { new Dictionary { { "id", 3 }, { "name", "Elixir" }, { "price", 40.0 } } });
+GD.Print(items.GetColumnTypes());
+GD.Print(items.Rows);
+```
+
 ## Cells and absent cells
 
 Values are converted to the column type: the text `"55"` and the float `55.0` both become the `int` `55`. A value that does not convert prints an error and changes nothing.
@@ -100,17 +149,17 @@ An absent cell returns `null` from `get_cell()`. In a column without a type, `nu
 
 ## Read a whole column
 
-The cells are stored per column. `get_column()` returns the column as one array: a `PackedInt64Array` for `int`, `PackedFloat64Array` for `float`, `PackedStringArray` for `String`, `PackedByteArray` (0 and 1) for `bool`, an `Array` for every other column. Absent cells hold `0`, `""` or `null` there.
+The cells are stored per column. `get_column_values()` returns the column as one array: a `PackedInt64Array` for `int`, `PackedFloat64Array` for `float`, `PackedStringArray` for `String`, `PackedByteArray` (0 and 1) for `bool`, an `Array` for every other column. Absent cells hold `0`, `""` or `null` there.
 
 **GDScript**
 ```gdscript
-var hp_values: PackedInt64Array = units.get_column(hp_column)
+var hp_values: PackedInt64Array = units.get_column_values(hp_column)
 print("All hp: ", hp_values)
 ```
 
 **C#**
 ```csharp
-long[] hpValues = units.GetColumn(hpColumn).AsInt64Array();
+long[] hpValues = units.GetColumnValues(hpColumn).AsInt64Array();
 GD.Print("All hp: ", string.Join(", ", hpValues));
 ```
 
@@ -152,9 +201,9 @@ units.AddRow(new Dictionary { { "id", 4 }, { "name", "Rogue" }, { "hp", 35 } });
 var strong: PackedInt32Array = units.find_rows(hp_column, 45)
 units.sort_rows(hp_column, DataTable.SORT_ORDER_DESCENDING)
 
-var hp_field: DataField = units.schema.get_field(&"hp")
+var hp_field: DataTableColumn = units.schema.get_column(&"hp")
 hp_field.required = true
-var validation: DataValidation = units.validate()
+var validation: DataTableValidation = units.validate()
 print("Issues: ", validation.get_issue_count())
 ```
 
@@ -163,30 +212,51 @@ print("Issues: ", validation.get_issue_count())
 int[] strong = units.FindRows(hpColumn, 45);
 units.SortRows(hpColumn, DataTable.SortOrder.Descending);
 
-DataField hpField = units.Schema.GetField("hp");
+DataTableColumn hpField = units.Schema.GetColumn("hp");
 hpField.Required = true;
-DataValidation validation = units.Validate();
+DataTableValidation validation = units.Validate();
 GD.Print("Issues: ", validation.GetIssueCount());
 ```
 
-`set_column_type()` changes the type of a column and returns a `DataValidation` with the cells that did not convert; those cells are absent afterwards.
+`set_column_type()` changes the type of a column and returns a `DataTableValidation` with the cells that did not convert; those cells are absent afterwards.
+
+## Find a row by its key
+
+- Set `key_column` on the schema to the column that identifies a row, such as `id`.
+- `find_row(key)` returns the first row with that key, or `-1`.
+- The first call builds an index of the keys. Every change of rows, cells or columns drops it, so lookups between changes are fast.
+- `key_column` does not make the key unique. Set `unique` on the column, and `validate()` reports repeated keys.
+
+**GDScript**
+```gdscript
+units.schema.key_column = &"id"
+units.schema.get_column(&"id").unique = true
+var knight_row: int = units.find_row(2)  # 1
+```
+
+**C#**
+```csharp
+units.Schema.KeyColumn = "id";
+units.Schema.GetColumn("id").Unique = true;
+int knightRow = units.FindRow(2);  // 1
+```
 
 ## Records, JSON and CSV
 
-`create_from_records()` builds a table from an `Array` of `Dictionary` records (parsed JSON, YAML or TOML). The columns are the keys of all records in first-seen order; a column gets the type its values share, otherwise (also for `int` and `float` together) it holds any `Variant`, so every value keeps its type. Keys that are not Strings become String column names. `to_records()` gives the records back, without the keys a record did not have.
+`create_from_records()` builds a table from an `Array` of `Dictionary` records (parsed JSON, YAML or TOML). The columns are the keys of all records in first-seen order; a column gets the type its values share, otherwise (also for `int` and `float` together) it holds any `Variant`, so every value keeps its type. Keys that are not Strings become String column names. `rows` gives the records back, without the keys a record did not have.
 
 **GDScript**
 ```gdscript
 var records: Array = JSON.parse_string('[{"id": 1, "tags": ["fast"]}, {"id": 2}]')
 var from_json := DataTable.create_from_records(records)
-print("Back to JSON: ", JSON.stringify(from_json.to_records()))
+print("Back to JSON: ", JSON.stringify(from_json.rows))
 ```
 
 **C#**
 ```csharp
 Array records = Json.ParseString("[{\"id\": 1, \"tags\": [\"fast\"]}, {\"id\": 2}]").AsGodotArray();
 DataTable fromJson = DataTable.CreateFromRecords(records);
-GD.Print("Back to JSON: ", Json.Stringify(fromJson.ToRecords()));
+GD.Print("Back to JSON: ", Json.Stringify(fromJson.Rows));
 ```
 
 `create_from_csv()` reads a [CSV](CSV) resource: the header names the columns, a schema gives them types and rules (by header name), other columns are `String`. An empty cell of a typed column is absent. `to_csv()` writes the table back.
@@ -205,11 +275,15 @@ DataTable fromCsv = DataTable.CreateFromCsv(csv, units.Schema);
 
 ## Share columns with a schema
 
-A new table has no `schema` (`null`); the first `add_column()` creates the table's own one, which `duplicate()` copies with the table. Assign a saved `DataSchema` (`.tres`) to give several tables the same columns: a column added to one table appears in all of them, and a field you add or remove in the schema adds or removes the column. Cells follow their field, or a field of the same name when you assign another schema.
+A new table has no `schema` (`null`); the first `add_column()` creates the table's own one, which `duplicate()` copies with the table. Assign a saved `DataTableSchema` (`.tres`) to give several tables the same columns:
+
+- A column added to one table appears in all of them.
+- A column you add or remove in the schema adds or removes it in the table.
+- Cells follow their column, or a column of the same name when you assign another schema.
 
 **GDScript**
 ```gdscript
-var shared := DataSchema.create_from_dictionary({ "id": TYPE_INT, "name": TYPE_STRING })
+var shared := DataTableSchema.create_from_dictionary({ "id": TYPE_INT, "name": TYPE_STRING })
 var heroes := DataTable.new()
 heroes.schema = shared
 var villains := DataTable.new()
@@ -220,7 +294,7 @@ print("Villain columns: ", villains.get_column_count())  # 3
 
 **C#**
 ```csharp
-DataSchema shared = DataSchema.CreateFromDictionary(new Dictionary { { "id", (int)Variant.Type.Int }, { "name", (int)Variant.Type.String } });
+DataTableSchema shared = DataTableSchema.CreateFromDictionary(new Dictionary { { "id", (int)Variant.Type.Int }, { "name", (int)Variant.Type.String } });
 var heroes = new DataTable();
 heroes.Schema = shared;
 var villains = new DataTable();
@@ -230,6 +304,45 @@ GD.Print("Villain columns: ", villains.GetColumnCount());  // 3
 ```
 
 A table saved as `.tres` stores its cells per column, with the absent rows of each column.
+
+## Columns from a class
+
+- `DataTableSchema.create_from_class()` makes one column per stored property of a class, without an instance.
+- Pass the class name, a `Script` or a typed `Array` of the class. An empty typed array works too.
+- Base class properties come first.
+- Skipped: `Resource` properties, `script` and `metadata/*`, and types that are not data types.
+- An enum stays an `int` column with its enum hint. A resource property becomes a `String` path.
+
+**GDScript**
+```gdscript
+# item.gd
+class_name Item
+extends Resource
+
+@export var id: int
+@export var item_name: String
+@export var price: float
+```
+
+```gdscript
+var items := DataTable.new()
+items.schema = DataTableSchema.create_from_class(Item)  # or &"Item"
+```
+
+**C#**
+```csharp
+[GlobalClass]
+public partial class Item : Resource
+{
+    [Export] public int Id { get; set; }
+    [Export] public string ItemName { get; set; }
+    [Export] public float Price { get; set; }
+}
+```
+
+```csharp
+var items = new DataTable { Schema = DataTableSchema.CreateFromClass("Item") };
+```
 
 ## Your own storage
 
@@ -304,7 +417,7 @@ public:
 };
 ```
 
-`sort_rows()`, `find_rows()`, `get_column()`, the conversions and the signals work on top of these methods. `sort_rows()` rewrites the cells in place with `_set_cell()` and `_erase_cell()`; it does not remove and insert rows.
+`sort_rows()`, `find_rows()`, `get_column_values()`, the conversions and the signals work on top of these methods. `sort_rows()` rewrites the cells in place with `_set_cell()` and `_erase_cell()`; it does not remove and insert rows.
 
 ## Platforms
 
@@ -312,9 +425,11 @@ public:
 
 ## Further
 
-- [DataTable](Class-DataTable) class reference
+- [DataTable](Class-DataTable), [DataTableSchema](Class-DataTableSchema), [DataTableColumn](Class-DataTableColumn) and [DataTableValidation](Class-DataTableValidation) class references
 - [Data schemas](Data-Schemas): the rules of the columns
 - [CSV](CSV): the CSV resource
+- Limit: `find_row()` fills its index in a const method, so it is not safe to call from several threads at once.
+- Issue: [#478](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/478)
 
 ## Measurements
 
@@ -326,6 +441,6 @@ Windows, release editor build with tests, one run.
 | `create_from_records()` | 100k × 3 | 109.3 ms |
 | `create_from_csv()` | 100k × 3 | 48.1 ms |
 | `sort_rows()` by an `int` column | 100k rows | 58.5 ms |
-| `get_column()` | 100k rows | < 0.1 ms |
+| `get_column_values()` | 100k rows | < 0.1 ms |
 | Save `.tres` | 100k × 3 | 112.2 ms |
 | Load `.tres` | 100k × 3 | 122.7 ms |

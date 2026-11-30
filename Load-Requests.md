@@ -28,7 +28,9 @@ Classes: [LoadRequest](Class-LoadRequest), [LoadRequestObserver](Class-LoadReque
 9\. [Good to know](#good-to-know)<br>
 10\. [Platforms](#platforms)<br>
 11\. [Further](#further)<br>
-12\. [Measurements](#measurements)
+12\. [Measurements](#measurements)<br>
+&emsp;12.1\. [Scenes and spawns in slices (#489)](#scenes-and-spawns-in-slices-489)<br>
+&emsp;12.2\. [Requests (#488)](#requests-488)
 <!-- /toc -->
 
 ## Which class for which problem

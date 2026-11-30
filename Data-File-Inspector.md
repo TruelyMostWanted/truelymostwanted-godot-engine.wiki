@@ -177,7 +177,7 @@ extends Node
 
 func _ready() -> void:
 	var units := load("res://csv/resources/units.csv") as CSV
-	var schema := load("res://csv/resources/units_schema.tres") as DataSchema
+	var schema := load("res://csv/resources/units_schema.tres") as DataTableSchema
 	var result := units.validate(schema)
 	print("%d issues" % result.get_issue_count())
 	for i in result.get_issue_count():
@@ -197,8 +197,8 @@ public partial class DataCheck : Node
     public override void _Ready()
     {
         var units = GD.Load<Csv>("res://csv/resources/units.csv");
-        var schema = GD.Load<DataSchema>("res://csv/resources/units_schema.tres");
-        DataValidation result = units.Validate(schema);
+        var schema = GD.Load<DataTableSchema>("res://csv/resources/units_schema.tres");
+        DataTableValidation result = units.Validate(schema);
         GD.Print($"{result.GetIssueCount()} issues");
         for (int i = 0; i < result.GetIssueCount(); i++)
         {
@@ -218,8 +218,8 @@ public partial class DataCheck : Node
 **C++ (GDExtension)**
 ```cpp
 #include <godot_cpp/classes/csv.hpp>
-#include <godot_cpp/classes/data_schema.hpp>
-#include <godot_cpp/classes/data_validation.hpp>
+#include <godot_cpp/classes/data_table_schema.hpp>
+#include <godot_cpp/classes/data_table_validation.hpp>
 #include <godot_cpp/classes/json.hpp>
 #include <godot_cpp/classes/resource_loader.hpp>
 #include <godot_cpp/variant/utility_functions.hpp>
@@ -229,8 +229,8 @@ using namespace godot;
 void check_data() {
 	ResourceLoader *loader = ResourceLoader::get_singleton();
 	Ref<CSV> units = loader->load("res://csv/resources/units.csv");
-	Ref<DataSchema> schema = loader->load("res://csv/resources/units_schema.tres");
-	Ref<DataValidation> result = units->validate(schema);
+	Ref<DataTableSchema> schema = loader->load("res://csv/resources/units_schema.tres");
+	Ref<DataTableValidation> result = units->validate(schema);
 	UtilityFunctions::print(result->get_issue_count(), " issues");
 	for (int i = 0; i < result->get_issue_count(); i++) {
 		UtilityFunctions::print("row ", result->get_issue_row(i), ", column ", result->get_issue_column(i), ": ", result->get_issue_message(i));
@@ -263,7 +263,7 @@ Editor only (Windows, Linux, macOS, and the Android editor). Nothing changes at 
 ## Further
 
 - The view is a viewer: edit data files as text ([CSV](CSV), [JSON](JSON), [YAML](YAML), [TOML](TOML), [INI](INI), [XML](XML)), in the [Data Tables dock](Data-Docks) (tables), the [INI Dock](INI-Dock) or the Localization Table (translation CSVs).
-- No class reference: the view has no API of its own. The formats: [TextDataFormat](Class-TextDataFormat), [CSV](Class-CSV), [JSON](Class-JSON), [YAML](Class-YAML), [TOML](Class-TOML), [INI](Class-INI), [XML](Class-XML); the check: [DataSchema](Class-DataSchema), [DataValidation](Class-DataValidation).
+- No class reference: the view has no API of its own. The formats: [TextDataFormat](Class-TextDataFormat), [CSV](Class-CSV), [JSON](Class-JSON), [YAML](Class-YAML), [TOML](Class-TOML), [INI](Class-INI), [XML](Class-XML); the check: [DataTableSchema](Class-DataTableSchema), [DataTableValidation](Class-DataTableValidation).
 - Test project: [`data-file-inspector`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/data-file-inspector)
 
 Issues: #361, #435 (one inspector per format); builds on #268, #277, #278, #279, #424, #436

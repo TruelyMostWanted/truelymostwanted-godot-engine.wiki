@@ -37,7 +37,7 @@ Base class of the data file formats [INI](Class-INI), [CSV](Class-CSV), [XML](Cl
 |---|---|
 | `parse()` with kept text, `get_error_message()` / `get_error_line()` / `get_error_column()` | the type of `data` |
 | `options`, `load()`, `save()`, `encode_to_text()` | its editing API (`CSV.set_cell()`, `INI.set_value()`, `XML.get_root()`, ...) |
-| `validate()` against a [DataSchema](Class-DataSchema) | how a schema maps to it (CSV columns, XML attributes) |
+| `validate()` against a [DataTableSchema](Class-DataTableSchema) | how a schema maps to it (CSV columns, XML attributes) |
 | `get_recognized_extensions()`, the signal `changed` | its inspector and dock in the editor |
 
 `parse()` reads text into `data`. With `keep_text`, the text is kept (also if it has errors, like [`JSON.data`](Class-JSON#data) after [`JSON.parse()`](Class-JSON#parse)) and written back as it is on save while `data` is unchanged, so comments and formatting survive. The editor keeps the text of files it opens; exported games do not, to save memory.
@@ -95,7 +95,7 @@ else
 | `Error` | [load](#load)(path: `String`) |
 | `Error` | [parse](#parse)(text: `String`, keep_text: `bool` = `false`) |
 | `Error` | [save](#save)(path: `String`) |
-| `DataValidation` | [validate](#validate)(schema: `DataSchema`, options: `DataValidationOptions` = `null`) const |
+| `DataTableValidation` | [validate](#validate)(schema: `DataTableSchema`, options: `DataTableValidationOptions` = `null`) const |
 
 ## Property Descriptions
 
@@ -166,11 +166,11 @@ Parses `text` with `options` and stores the result in `data`. If `keep_text` is 
 Writes the file at `path`, like `ConfigFile.save()`. If text was kept by `parse()` and `data` has not changed since, the kept text is written, so comments and formatting survive; otherwise `data` is written with `options`. Returns `OK` or an error code. In exported games `res://` is read-only: save to `user://`.
 
 ### validate
-`DataValidation` **validate**(schema: `DataSchema`, options: `DataValidationOptions` = `null`) const
+`DataTableValidation` **validate**(schema: `DataTableSchema`, options: `DataTableValidationOptions` = `null`) const
 
-Validates `data` against `schema` and returns the issues (see [`DataSchema.validate()`](Class-DataSchema#validate)). If the last `parse()` failed, the result holds one `DataValidation.ISSUE_KIND_PARSE_ERROR` with the line of `get_error_line()`.
+Validates `data` against `schema` and returns the issues (see [`DataTableSchema.validate()`](Class-DataTableSchema#validate)). If the last `parse()` failed, the result holds one `DataTableValidation.ISSUE_KIND_PARSE_ERROR` with the line of `get_error_line()`.
 
-With [`DataValidationOptions.keep_positions`](Class-DataValidationOptions#keep_positions) and the text kept by `parse()` (the editor keeps it), every issue gets its 1-based line: exact for [CSV](Class-CSV) rows (also with quoted cells over several lines), searched by the keys of the issue path for the other formats.
+With [`DataTableValidationOptions.keep_positions`](Class-DataTableValidationOptions#keep_positions) and the text kept by `parse()` (the editor keeps it), every issue gets its 1-based line: exact for [CSV](Class-CSV) rows (also with quoted cells over several lines), searched by the keys of the issue path for the other formats.
 
 **GDScript**
 ```gdscript
@@ -185,7 +185,7 @@ for i in result.get_issue_count():
 ```csharp
 var items = new Csv();
 items.Parse(FileAccess.GetFileAsString("res://data/items.csv"));
-DataValidation result = items.Validate(GD.Load<DataSchema>("res://data/items_schema.tres"));
+DataTableValidation result = items.Validate(GD.Load<DataTableSchema>("res://data/items_schema.tres"));
 for (int i = 0; i < result.GetIssueCount(); i++)
 {
 	GD.Print($"Row {result.GetIssueRow(i)}: {result.GetIssueMessage(i)}");

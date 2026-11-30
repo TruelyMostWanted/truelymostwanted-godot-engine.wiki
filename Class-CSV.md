@@ -52,7 +52,7 @@ The [`TextDataFormat.data`](Class-TextDataFormat#data) of an instance is an [Arr
 
 The static `parse_string()` returns an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) keyed by column name when headers are on, and an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html) otherwise.
 
-In the editor, a CSV file opens in the text editor and in the **CSV Table** bottom dock at the same time: cells are typed and checked by a [DataSchema](Class-DataSchema) (found by [`DataSchema.file_patterns`](Class-DataSchema#file_patterns)), translation tables are checked with `validate_translation()`, and both editors always show the same data.
+In the editor, a CSV file opens in the text editor and in the **CSV Table** bottom dock at the same time: cells are typed and checked by a [DataTableSchema](Class-DataTableSchema) (found by [`DataTableSchema.file_patterns`](Class-DataTableSchema#file_patterns)), translation tables are checked with `validate_translation()`, and both editors always show the same data.
 
 **GDScript**
 ```gdscript
@@ -123,7 +123,7 @@ if (csv->parse("name,level\nAnn,3\n") == OK) {
 | Return | Signature |
 |---|---|
 | `void` | [append_row](#append_row)(values: `PackedStringArray`) |
-| `Error` | [append_typed_row](#append_typed_row)(values: `Dictionary`, schema: `DataSchema`) |
+| `Error` | [append_typed_row](#append_typed_row)(values: `Dictionary`, schema: `DataTableSchema`) |
 | `Resource` | [deserialize](#deserialize)(text: `String`, type_hint: `StringName` = `&""`, options: `SerializerOptions` = `null`) static |
 | `int` | [find_column](#find_column)(name: `String`) const |
 | `PackedInt32Array` | [find_rows](#find_rows)(column: `int`, value: `String`) const |
@@ -134,8 +134,8 @@ if (csv->parse("name,level\nAnn,3\n") == OK) {
 | `PackedStringArray` | [get_row](#get_row)(row: `int`) const |
 | `Dictionary` | [get_row_as_dictionary](#get_row_as_dictionary)(row: `int`) const |
 | `int` | [get_row_count](#get_row_count)() const |
-| `Variant` | [get_typed_column](#get_typed_column)(column: `int`, schema: `DataSchema`) const |
-| `Dictionary` | [get_typed_row](#get_typed_row)(row: `int`, schema: `DataSchema`) const |
+| `Variant` | [get_typed_column](#get_typed_column)(column: `int`, schema: `DataTableSchema`) const |
+| `Dictionary` | [get_typed_row](#get_typed_row)(row: `int`, schema: `DataTableSchema`) const |
 | `void` | [insert_column](#insert_column)(column: `int`, name: `String` = `""`, value: `String` = `""`) |
 | `void` | [insert_row](#insert_row)(row: `int`, values: `PackedStringArray`) |
 | `Array` | [parse_string](#parse_string)(text: `String`, options: `SerializerOptions` = `null`) static |
@@ -146,7 +146,7 @@ if (csv->parse("name,level\nAnn,3\n") == OK) {
 | `void` | [set_cells](#set_cells)(row: `int`, column: `int`, cells: `Array`) |
 | `void` | [set_row](#set_row)(row: `int`, values: `PackedStringArray`) |
 | `String` | [stringify](#stringify)(data: `Array`, options: `SerializerOptions` = `null`) static |
-| `DataValidation` | [validate_translation](#validate_translation)(options: `DataValidationOptions` = `null`) const |
+| `DataTableValidation` | [validate_translation](#validate_translation)(options: `DataTableValidationOptions` = `null`) const |
 
 ## Property Descriptions
 
@@ -170,9 +170,9 @@ The names of the columns. Filled by [`TextDataFormat.parse()`](Class-TextDataFor
 Adds `values` as a new row at the end. Drops the kept parsed text.
 
 ### append_typed_row
-`Error` **append_typed_row**(values: `Dictionary`, schema: `DataSchema`)
+`Error` **append_typed_row**(values: `Dictionary`, schema: `DataTableSchema`)
 
-Adds a row from typed `values`, keyed by the column names of `header` (by the field names of `schema` in order if there is no header). Numbers, booleans and strings are written plainly, other types with `var_to_str()`. A missing key writes the field's [`DataField.default_value`](Class-DataField#default_value). Returns `ERR_INVALID_DATA` and adds nothing if a value does not convert to the type of its field.
+Adds a row from typed `values`, keyed by the column names of `header` (by the field names of `schema` in order if there is no header). Numbers, booleans and strings are written plainly, other types with `var_to_str()`. A missing key writes the field's [`DataTableColumn.default_value`](Class-DataTableColumn#default_value). Returns `ERR_INVALID_DATA` and adds nothing if a value does not convert to the type of its field.
 
 ### deserialize
 `Resource` **deserialize**(text: `String`, type_hint: `StringName` = `&""`, options: `SerializerOptions` = `null`) static
@@ -225,14 +225,14 @@ Returns the row at index `row` as a [Dictionary](https://docs.godotengine.org/en
 Returns the number of data rows, not counting the header.
 
 ### get_typed_column
-`Variant` **get_typed_column**(column: `int`, schema: `DataSchema`) const
+`Variant` **get_typed_column**(column: `int`, schema: `DataTableSchema`) const
 
-Returns the cells of `column` converted to the type of its field in `schema`: a [PackedInt64Array](https://docs.godotengine.org/en/stable/classes/class_packedint64array.html) for `int`, [PackedFloat64Array](https://docs.godotengine.org/en/stable/classes/class_packedfloat64array.html) for `float`, [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html) for strings, [PackedVector2Array](https://docs.godotengine.org/en/stable/classes/class_packedvector2array.html), [PackedVector3Array](https://docs.godotengine.org/en/stable/classes/class_packedvector3array.html), [PackedVector4Array](https://docs.godotengine.org/en/stable/classes/class_packedvector4array.html) or [PackedColorArray](https://docs.godotengine.org/en/stable/classes/class_packedcolorarray.html) for those types, an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) for other types. Empty and unconvertible cells give the field's [`DataField.default_value`](Class-DataField#default_value) (0 in packed number arrays).
+Returns the cells of `column` converted to the type of its field in `schema`: a [PackedInt64Array](https://docs.godotengine.org/en/stable/classes/class_packedint64array.html) for `int`, [PackedFloat64Array](https://docs.godotengine.org/en/stable/classes/class_packedfloat64array.html) for `float`, [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html) for strings, [PackedVector2Array](https://docs.godotengine.org/en/stable/classes/class_packedvector2array.html), [PackedVector3Array](https://docs.godotengine.org/en/stable/classes/class_packedvector3array.html), [PackedVector4Array](https://docs.godotengine.org/en/stable/classes/class_packedvector4array.html) or [PackedColorArray](https://docs.godotengine.org/en/stable/classes/class_packedcolorarray.html) for those types, an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) for other types. Empty and unconvertible cells give the field's [`DataTableColumn.default_value`](Class-DataTableColumn#default_value) (0 in packed number arrays).
 
 ### get_typed_row
-`Dictionary` **get_typed_row**(row: `int`, schema: `DataSchema`) const
+`Dictionary` **get_typed_row**(row: `int`, schema: `DataTableSchema`) const
 
-Returns the row at index `row` as a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) of typed values, keyed by the column names of `header` (by field name, or column index, if there is no header). Each cell is converted to the type of its field in `schema` (by header name, or by position without a header); empty and unconvertible cells give the field's [`DataField.default_value`](Class-DataField#default_value), cells without a field stay strings.
+Returns the row at index `row` as a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) of typed values, keyed by the column names of `header` (by field name, or column index, if there is no header). Each cell is converted to the type of its field in `schema` (by header name, or by position without a header); empty and unconvertible cells give the field's [`DataTableColumn.default_value`](Class-DataTableColumn#default_value), cells without a field stay strings.
 
 ### insert_column
 `void` **insert_column**(column: `int`, name: `String` = `""`, value: `String` = `""`)
@@ -317,18 +317,18 @@ Replaces the row at index `row` with `values`. Drops the kept parsed text.
 Writes the rows in `data` as CSV text. Rows are either all [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html)s or all arrays ([Array](https://docs.godotengine.org/en/stable/classes/class_array.html) or [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html)). For dictionaries, the columns are the keys in order of first appearance (sorted with [`SerializerOptions.sort_keys`](Class-SerializerOptions#sort_keys)), a header row is written unless [`SerializerOptions.csv_headers`](Class-SerializerOptions#csv_headers) is off, and a missing key is an empty cell. Values are converted with `str()`, `null` is an empty cell. Returns an empty [String](https://docs.godotengine.org/en/stable/classes/class_string.html) and prints an error if a row has another type.
 
 ### validate_translation
-`DataValidation` **validate_translation**(options: `DataValidationOptions` = `null`) const
+`DataTableValidation` **validate_translation**(options: `DataTableValidationOptions` = `null`) const
 
 Validates the CSV as a translation table, with the rules of the CSV translation importer: column 0 holds the keys, columns named `?context` and `?plural` hold the message context and plural form, columns starting with `_` are ignored, all other columns are locales. Rows whose key is `?pluralrule` and rows without a key (further plural forms) are not checked. The importer uses the same header checks.
 
 The result contains:
 
-- `DataValidation.ISSUE_KIND_INVALID_LOCALE` for a header cell that is no locale (the importer ignores the column), for a locale whose language code is unknown (the importer imports it anyway), and once without a position when no column starts with a known language code (the file is no translation table; rows are not checked then).
-- `DataValidation.ISSUE_KIND_DUPLICATE_KEY` for a second `?context` or `?plural` column, and for a key used twice in the same context (the later row replaces the earlier one on import).
-- `DataValidation.ISSUE_KIND_EMPTY_REQUIRED` for each missing translation: an empty locale cell in a row with a key. The field of the issue is the name of the locale column.
-- `DataValidation.ISSUE_KIND_MISSING_FIELD` if the CSV has no `header`.
+- `DataTableValidation.ISSUE_KIND_INVALID_LOCALE` for a header cell that is no locale (the importer ignores the column), for a locale whose language code is unknown (the importer imports it anyway), and once without a position when no column starts with a known language code (the file is no translation table; rows are not checked then).
+- `DataTableValidation.ISSUE_KIND_DUPLICATE_KEY` for a second `?context` or `?plural` column, and for a key used twice in the same context (the later row replaces the earlier one on import).
+- `DataTableValidation.ISSUE_KIND_EMPTY_REQUIRED` for each missing translation: an empty locale cell in a row with a key. The field of the issue is the name of the locale column.
+- `DataTableValidation.ISSUE_KIND_MISSING_FIELD` if the CSV has no `header`.
 
-Rows and columns are 0-based (`row` counts data rows, without the header); header issues have no row. With [`DataValidationOptions.keep_positions`](Class-DataValidationOptions#keep_positions) and text kept by [`TextDataFormat.parse()`](Class-TextDataFormat#parse), issues also get their line.
+Rows and columns are 0-based (`row` counts data rows, without the header); header issues have no row. With [`DataTableValidationOptions.keep_positions`](Class-DataTableValidationOptions#keep_positions) and text kept by [`TextDataFormat.parse()`](Class-TextDataFormat#parse), issues also get their line.
 
 **GDScript**
 ```gdscript
@@ -343,7 +343,7 @@ for i in result.get_issue_count():
 ```csharp
 var csv = new Csv();
 csv.Parse(FileAccess.GetFileAsString("res://translations/ui.csv"));
-DataValidation result = csv.ValidateTranslation();
+DataTableValidation result = csv.ValidateTranslation();
 for (int i = 0; i < result.GetIssueCount(); i++)
 {
     GD.Print(result.GetIssueMessage(i));

@@ -151,7 +151,7 @@ catalog.set_note(&"menu.play", "12", &"", &"max_length")  # column _max_length
 print(catalog.get_note(&"menu.play"))  # Main menu button
 
 # Validate. Options limit the issues.
-var options := DataValidationOptions.new()
+var options := DataTableValidationOptions.new()
 options.max_issues = -1  # All issues (the default is 1000).
 var result := catalog.validate(options)
 for i in result.get_issue_count():
@@ -182,8 +182,8 @@ catalog.SetNote("menu.play", "Main menu button", "", "notes");
 catalog.SetNote("menu.play", "12", "", "max_length"); // Column _max_length.
 GD.Print(catalog.GetNote("menu.play", "", "notes"));
 
-var options = new DataValidationOptions { MaxIssues = -1 };
-DataValidation result = catalog.Validate(options);
+var options = new DataTableValidationOptions { MaxIssues = -1 };
+DataTableValidation result = catalog.Validate(options);
 for (int i = 0; i < result.GetIssueCount(); i++)
 {
 	GD.Print($"{result.GetIssuePath(i)} {result.GetIssueField(i)} line {result.GetIssueLine(i)}");
@@ -197,7 +197,7 @@ file.StoreString(catalog.ToPo());
 
 **C++ (GDExtension)**
 ```cpp
-#include <godot_cpp/classes/data_validation.hpp>
+#include <godot_cpp/classes/data_table_validation.hpp>
 #include <godot_cpp/classes/data_validation_options.hpp>
 #include <godot_cpp/classes/file_access.hpp>
 #include <godot_cpp/classes/text_localization_catalog.hpp>
@@ -216,10 +216,10 @@ catalog->set_entry("menu.play", before); // Undo.
 catalog->set_note("menu.play", "Main menu button");
 catalog->set_note("menu.play", "12", "", "max_length"); // Column _max_length.
 
-Ref<DataValidationOptions> options;
+Ref<DataTableValidationOptions> options;
 options.instantiate();
 options->set_max_issues(-1);
-Ref<DataValidation> result = catalog->validate(options);
+Ref<DataTableValidation> result = catalog->validate(options);
 for (int i = 0; i < result->get_issue_count(); i++) {
 	UtilityFunctions::print(result->get_issue_path(i), " line ", result->get_issue_line(i));
 }
@@ -323,7 +323,7 @@ The runtime parts (`get_entry()`, `set_entry()`, `validate()`, `to_po()`, CSV de
 ### Reference
 
 - Test project: [`localization-editor`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/localization-editor), with the example data of this page and runnable Example scenes in GDScript and C#.
-- Class reference: [LocalizationCatalog](Class-LocalizationCatalog), [TextLocalizationCatalog](Class-TextLocalizationCatalog), [ResourceLocalizationCatalog](Class-ResourceLocalizationCatalog), [DataValidation](Class-DataValidation), [DataValidationOptions](Class-DataValidationOptions).
+- Class reference: [LocalizationCatalog](Class-LocalizationCatalog), [TextLocalizationCatalog](Class-TextLocalizationCatalog), [ResourceLocalizationCatalog](Class-ResourceLocalizationCatalog), [DataTableValidation](Class-DataTableValidation), [DataTableValidationOptions](Class-DataTableValidationOptions).
 - Guides: [Localization Catalogs](Localization-Catalogs), [CSV](CSV) (the table dock), [Text Localization](Text-Localization).
 
 Issue: #346

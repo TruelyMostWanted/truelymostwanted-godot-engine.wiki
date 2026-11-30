@@ -150,7 +150,7 @@ UtilityFunctions::print(lazy->get_text("HELLO", "de")); // Loads "de" only.
 | `void` | [set_note](#set_note)(key: `StringName`, note: `String`, context: `StringName` = `&""`, column: `StringName` = `&"notes"`) |
 | `String` | [to_text](#to_text)(format: `ResourceTextSerializer.Format`, options: `SerializerOptions` = `null`) const |
 | `void` | [unload_locale](#unload_locale)(locale: `String`) |
-| `DataValidation` | [validate](#validate)(options: `DataValidationOptions` = `null`) const |
+| `DataTableValidation` | [validate](#validate)(options: `DataTableValidationOptions` = `null`) const |
 
 ## Signals
 
@@ -351,15 +351,15 @@ Returns the catalog as text in `format`, or an empty [String](https://docs.godot
 Frees the texts of `locale`; they are read again from the `.lcat` file when needed. Fails if the locale was changed since loading, or the catalog was not loaded from a `.lcat` file.
 
 ### validate
-`DataValidation` **validate**(options: `DataValidationOptions` = `null`) const
+`DataTableValidation` **validate**(options: `DataTableValidationOptions` = `null`) const
 
 Checks the catalog and returns the issues:
 
-- `DataValidation.ISSUE_KIND_EMPTY_REQUIRED`: a key without text in a locale. Row = the key's row, column = the locale's index in `locales`, field = the locale.
-- `DataValidation.ISSUE_KIND_DUPLICATE_KEY`: a key defined more than once in the text it was last loaded from (CSV rows, or entries whose `_key` and `_context` repeat another entry). The definitions were merged.
-- `DataValidation.ISSUE_KIND_INVALID_LOCALE`: a locale column that is not a standard locale code of a known language. Column = its index, field = the locale.
+- `DataTableValidation.ISSUE_KIND_EMPTY_REQUIRED`: a key without text in a locale. Row = the key's row, column = the locale's index in `locales`, field = the locale.
+- `DataTableValidation.ISSUE_KIND_DUPLICATE_KEY`: a key defined more than once in the text it was last loaded from (CSV rows, or entries whose `_key` and `_context` repeat another entry). The definitions were merged.
+- `DataTableValidation.ISSUE_KIND_INVALID_LOCALE`: a locale column that is not a standard locale code of a known language. Column = its index, field = the locale.
 
-The path of an issue is the entry name (`key` or `key@context`). For a catalog loaded from a text file through [ResourceLoader](Class-ResourceLoader) (its `Resource.resource_path` has a text extension), the issues get the line of their key in that file. `options` limits the number of issues ([`DataValidationOptions.max_issues`](Class-DataValidationOptions#max_issues), [`DataValidationOptions.stop_on_first`](Class-DataValidationOptions#stop_on_first)); `get_translated_count()` counts the missing texts without a limit.
+The path of an issue is the entry name (`key` or `key@context`). For a catalog loaded from a text file through [ResourceLoader](Class-ResourceLoader) (its `Resource.resource_path` has a text extension), the issues get the line of their key in that file. `options` limits the number of issues ([`DataTableValidationOptions.max_issues`](Class-DataTableValidationOptions#max_issues), [`DataTableValidationOptions.stop_on_first`](Class-DataTableValidationOptions#stop_on_first)); `get_translated_count()` counts the missing texts without a limit.
 
 **GDScript**
 ```gdscript
@@ -370,7 +370,7 @@ for i in result.get_issue_count():
 
 **C#**
 ```csharp
-DataValidation result = catalog.Validate();
+DataTableValidation result = catalog.Validate();
 for (int i = 0; i < result.GetIssueCount(); i++)
 {
 	GD.Print($"{result.GetIssueLine(i)}: {result.GetIssueMessage(i)}");

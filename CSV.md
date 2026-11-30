@@ -58,7 +58,7 @@ Select the file once instead of double-clicking, and the Inspector shows a compa
 
 `CSV` is a [TextDataFormat](Class-TextDataFormat) resource. `data` is an `Array` of rows, each a `PackedStringArray`; the first line is the `header` and not part of `data`. Cells are always `String`s, there is no type guessing (`007` stays `"007"`). Columns are `int` indices; `find_column(name)` resolves a header name. In C#, the class is called `Csv`.
 
-To read typed values, give a [DataSchema](Data-Schemas): `get_typed_row()` returns a `Dictionary` with an `int` for `hp` and a `bool` for `ranged`, `get_typed_column()` a packed array, `append_typed_row()` writes typed values back.
+To read typed values, give a [DataTableSchema](Data-Schemas): `get_typed_row()` returns a `Dictionary` with an `int` for `hp` and a `bool` for `ranged`, `get_typed_column()` a packed array, `append_typed_row()` writes typed values back.
 
 ## The file
 
@@ -84,7 +84,7 @@ for row in units.get_row_count():
 	print(units.get_cell(row, 0), ": ", units.get_cell(row, hp).to_int(), " hp")
 print(units.get_row_as_dictionary(1)) # Prints { "name": "archer", "class": "ranger", "hp": "60", "ranged": "true" }
 
-var schema := load("res://csv/resources/units_schema.tres") as DataSchema
+var schema := load("res://csv/resources/units_schema.tres") as DataTableSchema
 var archer := units.get_typed_row(1, schema)
 print(archer["hp"] + 10) # Prints 70: hp is an int now
 ```
@@ -96,7 +96,7 @@ int hp = units.FindColumn("hp");
 for (int row = 0; row < units.GetRowCount(); row++)
     GD.Print(units.GetCell(row, 0), ": ", units.GetCell(row, hp).ToInt(), " hp");
 
-var schema = GD.Load<DataSchema>("res://csv/resources/units_schema.tres");
+var schema = GD.Load<DataTableSchema>("res://csv/resources/units_schema.tres");
 Godot.Collections.Dictionary archer = units.GetTypedRow(1, schema);
 GD.Print((int)archer["hp"] + 10); // Prints 70
 ```
@@ -104,7 +104,7 @@ GD.Print((int)archer["hp"] + 10); // Prints 70
 **C++ (GDExtension)**
 ```cpp
 #include <godot_cpp/classes/csv.hpp>
-#include <godot_cpp/classes/data_schema.hpp>
+#include <godot_cpp/classes/data_table_schema.hpp>
 
 Ref<CSV> units = ResourceLoader::get_singleton()->load("res://csv/resources/units.csv");
 int hp = units->find_column("hp");
@@ -112,7 +112,7 @@ for (int row = 0; row < units->get_row_count(); row++) {
 	UtilityFunctions::print(units->get_cell(row, 0), ": ", units->get_cell(row, hp).to_int(), " hp");
 }
 
-Ref<DataSchema> schema = ResourceLoader::get_singleton()->load("res://csv/resources/units_schema.tres");
+Ref<DataTableSchema> schema = ResourceLoader::get_singleton()->load("res://csv/resources/units_schema.tres");
 Dictionary archer = units->get_typed_row(1, schema);
 UtilityFunctions::print(int(archer["hp"]) + 10); // Prints 70
 ```
@@ -262,7 +262,7 @@ var units: Array[Dictionary] = []
 
 func _ready() -> void:
 	var table := load("res://csv/resources/units.csv") as CSV
-	var schema := load("res://csv/resources/units_schema.tres") as DataSchema
+	var schema := load("res://csv/resources/units_schema.tres") as DataTableSchema
 	var check := table.validate(schema)
 	var bad_rows := check.get_invalid_rows()
 	for i in check.get_issue_count():
@@ -286,8 +286,8 @@ public partial class Roster : Node
     public override void _Ready()
     {
         var table = GD.Load<Csv>("res://csv/resources/units.csv");
-        var schema = GD.Load<DataSchema>("res://csv/resources/units_schema.tres");
-        DataValidation check = table.Validate(schema);
+        var schema = GD.Load<DataTableSchema>("res://csv/resources/units_schema.tres");
+        DataTableValidation check = table.Validate(schema);
         var badRows = check.GetInvalidRows();
         for (int i = 0; i < check.GetIssueCount(); i++)
             GD.PushWarning($"units.csv row {check.GetIssueRow(i) + 1}: {check.GetIssueMessage(i)}");
@@ -305,8 +305,8 @@ public partial class Roster : Node
 ```cpp
 void Roster::_ready() {
 	Ref<CSV> table = ResourceLoader::get_singleton()->load("res://csv/resources/units.csv");
-	Ref<DataSchema> schema = ResourceLoader::get_singleton()->load("res://csv/resources/units_schema.tres");
-	Ref<DataValidation> check = table->validate(schema);
+	Ref<DataTableSchema> schema = ResourceLoader::get_singleton()->load("res://csv/resources/units_schema.tres");
+	Ref<DataTableValidation> check = table->validate(schema);
 	PackedInt32Array bad_rows = check->get_invalid_rows();
 	for (int i = 0; i < check->get_issue_count(); i++) {
 		UtilityFunctions::push_warning("units.csv row ", check->get_issue_row(i) + 1, ": ", check->get_issue_message(i));
@@ -333,7 +333,7 @@ var ui := CSV.new()
 ui.load("res://csv/resources/ui.csv")
 var check := ui.validate_translation()
 for i in check.get_issue_count():
-	if check.get_issue_kind(i) == DataValidation.ISSUE_KIND_EMPTY_REQUIRED:
+	if check.get_issue_kind(i) == DataTableValidation.ISSUE_KIND_EMPTY_REQUIRED:
 		print("Missing ", check.get_issue_field(i), " in row ", check.get_issue_row(i))
 ```
 
@@ -341,10 +341,10 @@ for i in check.get_issue_count():
 ```csharp
 var ui = new Csv();
 ui.Load("res://csv/resources/ui.csv");
-DataValidation check = ui.ValidateTranslation();
+DataTableValidation check = ui.ValidateTranslation();
 for (int i = 0; i < check.GetIssueCount(); i++)
 {
-    if (check.GetIssueKind(i) == DataValidation.IssueKind.EmptyRequired)
+    if (check.GetIssueKind(i) == DataTableValidation.IssueKind.EmptyRequired)
         GD.Print("Missing ", check.GetIssueField(i), " in row ", check.GetIssueRow(i));
 }
 ```
@@ -354,9 +354,9 @@ for (int i = 0; i < check.GetIssueCount(); i++)
 Ref<CSV> ui;
 ui.instantiate();
 ui->load("res://csv/resources/ui.csv");
-Ref<DataValidation> check = ui->validate_translation();
+Ref<DataTableValidation> check = ui->validate_translation();
 for (int i = 0; i < check->get_issue_count(); i++) {
-	if (check->get_issue_kind(i) == DataValidation::ISSUE_KIND_EMPTY_REQUIRED) {
+	if (check->get_issue_kind(i) == DataTableValidation::ISSUE_KIND_EMPTY_REQUIRED) {
 		UtilityFunctions::print("Missing ", check->get_issue_field(i), " in row ", check->get_issue_row(i));
 	}
 }
@@ -407,7 +407,7 @@ Enums are written by name, vectors as one quoted cell. Without the type hint, th
 - **Limits:** cells are text; types come from a schema. A table resource fits only one typed array of flat records. The dock pages instead of scrolling, has no find, no frozen key column and no row moving, and edits cells that are not `bool` or enum as text.
 - **Platforms:** the `CSV` class, `validate()`, `validate_translation()`, `get_cells()` and `set_cells()` work everywhere, including the Web export. The CSV Table dock is editor only. `res://` is read-only in exported games; save to `user://` (IndexedDB on the Web).
 - **Related:** [Data Schemas](Data-Schemas), [SQLite](SQLite) (for tables the game writes a lot), [Text Serialization](Text-Serialization).
-- Class reference: [CSV](Class-CSV), [CSVReader](Class-CSVReader), [TextDataFormat](Class-TextDataFormat), [SerializerOptions](Class-SerializerOptions), [DataSchema](Class-DataSchema), [DataValidation](Class-DataValidation).
+- Class reference: [CSV](Class-CSV), [CSVReader](Class-CSVReader), [TextDataFormat](Class-TextDataFormat), [SerializerOptions](Class-SerializerOptions), [DataTableSchema](Class-DataTableSchema), [DataTableValidation](Class-DataTableValidation).
 - Test project: [`csv`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/csv)
 
 ## Measurements

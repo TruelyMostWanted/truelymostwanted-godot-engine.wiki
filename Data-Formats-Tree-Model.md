@@ -140,7 +140,7 @@ A container whose children are exactly `0` .. `n-1` is a list. **No `Length` key
 
 **List rule:** only an element without attributes and text whose child elements all share one tag can be a list. Then, in this order:
 
-1. **Data schema:** if a `DataSchema` is listed for the file (project setting `filesystem/data/schema_files`), it decides when it has a field for the child tag, mapped as XML validation maps it (a field per child tag; an `Array` field's element schema is the schema of each item): an `Array` field makes a list, any other type a named element. `<items><thing/></items>` with `thing: Array` is a list; `<units><unit/><unit/></units>` with `unit: Dictionary` is named (`unit`, `unit[1]`).
+1. **Data schema:** if a `DataTableSchema` is listed for the file (project setting `filesystem/data/schema_files`), it decides when it has a field for the child tag, mapped as XML validation maps it (a field per child tag; an `Array` field's element schema is the schema of each item): an `Array` field makes a list, any other type a named element. `<items><thing/></items>` with `thing: Array` is a list; `<units><unit/><unit/></units>` with `unit: Dictionary` is named (`unit`, `unit[1]`).
 2. **Two or more** same-tag children are a list.
 3. **One child** is a list when the element's tag is its plural (`<units><unit/></units>`, `<entries><entry/></entries>`: tag + `s`, tag + `es`, `y` -> `ies`, case-insensitive).
 

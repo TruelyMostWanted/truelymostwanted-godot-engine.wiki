@@ -1,6 +1,6 @@
 # Data schemas
 
-Check a data file before the game uses it: a CSV of units, a JSON of enemies, an INI of settings, a YAML or XML of levels. A `DataSchema` lists the fields a file must have (type, range, enum, pattern, required, unique). The editor uses it to mark wrong values while you type and to type the cells of the [CSV Table](CSV#in-the-editor) dock; your code gets every problem with its field, row, column and line. One schema works for [CSV](CSV), [INI](INI), [JSON](JSON), [TOML](TOML), [YAML](YAML) and [XML](XML).
+Check a data file before the game uses it: a CSV of units, a JSON of enemies, an INI of settings, a YAML or XML of levels. A `DataTableSchema` lists the fields a file must have (type, range, enum, pattern, required, unique). The editor uses it to mark wrong values while you type and to type the cells of the [CSV Table](CSV#in-the-editor) dock; your code gets every problem with its field, row, column and line. One schema works for [CSV](CSV), [INI](INI), [JSON](JSON), [TOML](TOML), [YAML](YAML) and [XML](XML).
 
 The examples use the files of the format guides: `units.csv` and `units_schema.tres` from the test-project folder [`csv`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/csv), `enemies.json` from [`json`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/json), and `monsters.ini` from [`data-schemas`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/data-schemas), whose `scenes/example_gd.tscn` runs the snippets below.
 
@@ -27,9 +27,9 @@ The examples use the files of the format guides: `units.csv` and `units_schema.t
 
 ## The schema in the Inspector
 
-A schema is a resource. Create a `DataSchema` in the FileSystem dock (**Create New > Resource**), add one `DataField` per column or key to **Fields** and save it, here as `units_schema.tres` for the `units.csv` of the [CSV](CSV) guide. Click a field to edit it: `class` is a `String` with the hint **Enum** and the names `warrior,ranger,caster`.
+A schema is a resource. Create a `DataTableSchema` in the FileSystem dock (**Create New > Resource**), add one `DataTableColumn` per column or key to **Fields** and save it, here as `units_schema.tres` for the `units.csv` of the [CSV](CSV) guide. Click a field to edit it: `class` is a `String` with the hint **Enum** and the names `warrior,ranger,caster`.
 
-![Inspector of units_schema.tres: four DataFields, the class field opened with Type String, Hint Enum and Hint String warrior,ranger,caster; Extra Fields Reject; File Patterns with one path](images/Data-Schemas/insp-schema.png)
+![Inspector of units_schema.tres: four DataTableColumns, the class field opened with Type String, Hint Enum and Hint String warrior,ranger,caster; Extra Fields Reject; File Patterns with one path](images/Data-Schemas/insp-schema.png)
 
 | Field property | Meaning |
 |---|---|
@@ -70,32 +70,32 @@ Two editor settings keep big files fast: above `text_editor/data_files/schema_va
 `units_schema.tres` is an ordinary resource file:
 
 ```ini
-[gd_resource type="DataSchema" format=3]
+[gd_resource type="DataTableSchema" format=3]
 
-[sub_resource type="DataField" id="DataField_name"]
+[sub_resource type="DataTableColumn" id="DataTableColumn_name"]
 name = &"name"
 type = 4
 unique = true
 allow_empty = false
 
-[sub_resource type="DataField" id="DataField_class"]
+[sub_resource type="DataTableColumn" id="DataTableColumn_class"]
 name = &"class"
 type = 4
 hint = 2
 hint_string = "warrior,ranger,caster"
 
-[sub_resource type="DataField" id="DataField_hp"]
+[sub_resource type="DataTableColumn" id="DataTableColumn_hp"]
 name = &"hp"
 type = 2
 hint = 1
 hint_string = "1,200,1"
 
-[sub_resource type="DataField" id="DataField_ranged"]
+[sub_resource type="DataTableColumn" id="DataTableColumn_ranged"]
 name = &"ranged"
 type = 1
 
 [resource]
-fields = Array[DataField]([SubResource("DataField_name"), SubResource("DataField_class"), SubResource("DataField_hp"), SubResource("DataField_ranged")])
+fields = Array[DataTableColumn]([SubResource("DataTableColumn_name"), SubResource("DataTableColumn_class"), SubResource("DataTableColumn_hp"), SubResource("DataTableColumn_ranged")])
 file_patterns = PackedStringArray("res://csv/resources/units.csv")
 ```
 
@@ -106,7 +106,7 @@ The editor check is editor only. In a game, call `validate()` yourself: nothing 
 **GDScript**
 ```gdscript
 var units := load("res://csv/resources/units.csv") as CSV
-var schema := load("res://csv/resources/units_schema.tres") as DataSchema
+var schema := load("res://csv/resources/units_schema.tres") as DataTableSchema
 var result := units.validate(schema)
 for i in result.get_issue_count():
 	print("Row %d, column %d: %s" % [result.get_issue_row(i), result.get_issue_column(i), result.get_issue_message(i)])
@@ -115,8 +115,8 @@ for i in result.get_issue_count():
 **C#**
 ```csharp
 var units = GD.Load<Csv>("res://csv/resources/units.csv");
-var schema = GD.Load<DataSchema>("res://csv/resources/units_schema.tres");
-DataValidation result = units.Validate(schema);
+var schema = GD.Load<DataTableSchema>("res://csv/resources/units_schema.tres");
+DataTableValidation result = units.Validate(schema);
 for (int i = 0; i < result.GetIssueCount(); i++)
     GD.Print($"Row {result.GetIssueRow(i)}, column {result.GetIssueColumn(i)}: {result.GetIssueMessage(i)}");
 ```
@@ -124,12 +124,12 @@ for (int i = 0; i < result.GetIssueCount(); i++)
 **C++ (GDExtension)**
 ```cpp
 #include <godot_cpp/classes/csv.hpp>
-#include <godot_cpp/classes/data_schema.hpp>
-#include <godot_cpp/classes/data_validation.hpp>
+#include <godot_cpp/classes/data_table_schema.hpp>
+#include <godot_cpp/classes/data_table_validation.hpp>
 
 Ref<CSV> units = ResourceLoader::get_singleton()->load("res://csv/resources/units.csv");
-Ref<DataSchema> schema = ResourceLoader::get_singleton()->load("res://csv/resources/units_schema.tres");
-Ref<DataValidation> result = units->validate(schema);
+Ref<DataTableSchema> schema = ResourceLoader::get_singleton()->load("res://csv/resources/units_schema.tres");
+Ref<DataTableValidation> result = units->validate(schema);
 for (int i = 0; i < result->get_issue_count(); i++) {
 	UtilityFunctions::print("Row ", result->get_issue_row(i), ", column ", result->get_issue_column(i), ": ", result->get_issue_message(i));
 }
@@ -141,46 +141,46 @@ A schema can also be built in code. `create_from_dictionary()` is the short form
 
 **GDScript**
 ```gdscript
-var schema := DataSchema.create_from_dictionary({ "name": TYPE_STRING, "hp": TYPE_INT, "ranged": TYPE_BOOL })
-schema.get_field("name").unique = true
-schema.get_field("hp").set_range(1, 200)
-var unit_class := DataField.new()
+var schema := DataTableSchema.create_from_dictionary({ "name": TYPE_STRING, "hp": TYPE_INT, "ranged": TYPE_BOOL })
+schema.get_column("name").unique = true
+schema.get_column("hp").set_range(1, 200)
+var unit_class := DataTableColumn.new()
 unit_class.name = &"class"
 unit_class.set_enum_values(PackedStringArray(["warrior", "ranger", "caster"]))
-schema.add_field(unit_class)
+schema.add_column(unit_class)
 ```
 
 **C#**
 ```csharp
-var schema = DataSchema.CreateFromDictionary(new Godot.Collections.Dictionary
+var schema = DataTableSchema.CreateFromDictionary(new Godot.Collections.Dictionary
 {
     { "name", (int)Variant.Type.String },
     { "hp", (int)Variant.Type.Int },
     { "ranged", (int)Variant.Type.Bool },
 });
-schema.GetField("name").Unique = true;
-schema.GetField("hp").SetRange(1, 200);
-var unitClass = new DataField { Name = "class" };
+schema.GetColumn("name").Unique = true;
+schema.GetColumn("hp").SetRange(1, 200);
+var unitClass = new DataTableColumn { Name = "class" };
 unitClass.SetEnumValues(["warrior", "ranger", "caster"]);
-schema.AddField(unitClass);
+schema.AddColumn(unitClass);
 ```
 
 **C++ (GDExtension)**
 ```cpp
-#include <godot_cpp/classes/data_field.hpp>
+#include <godot_cpp/classes/data_table_column.hpp>
 
 Dictionary shape;
 shape["name"] = Variant::STRING;
 shape["hp"] = Variant::INT;
 shape["ranged"] = Variant::BOOL;
-Ref<DataSchema> schema = DataSchema::create_from_dictionary(shape);
-schema->get_field("name")->set_unique(true);
-schema->get_field("hp")->set_range(1, 200);
-Ref<DataField> unit_class;
+Ref<DataTableSchema> schema = DataTableSchema::create_from_dictionary(shape);
+schema->get_column("name")->set_unique(true);
+schema->get_column("hp")->set_range(1, 200);
+Ref<DataTableColumn> unit_class;
 unit_class.instantiate();
-unit_class->set_field_name("class"); // Not set_name(): that is Resource's setter.
+unit_class->set_column_name("class"); // Not set_name(): that is Resource's setter.
 unit_class->set_enum_values(PackedStringArray({ "warrior", "ranger", "caster" }));
-schema->add_field(unit_class);
+schema->add_column(unit_class);
 ```
 
 ## Lines, options and the result
@@ -195,9 +195,9 @@ Each issue has a kind, an English message and its position:
 | `get_issue_column(i)` | 0-based CSV column. |
 | `get_issue_line(i)` | 1-based text line (see below). |
 
-A position that does not apply is `DataValidation.POSITION_NONE` (-1). `is_valid()` is `true` without issues; `get_invalid_rows()` returns each row with an issue once, sorted, for example to skip or highlight them. `get_issue_kind(i)` is one of `ISSUE_KIND_MISSING_FIELD`, `UNKNOWN_FIELD`, `TYPE_MISMATCH`, `OUT_OF_RANGE`, `NOT_IN_ENUM`, `PATTERN_MISMATCH`, `EMPTY_REQUIRED`, `DUPLICATE_KEY`, `PARSE_ERROR` and `INVALID_LOCALE` (in C# `DataValidation.IssueKind.MissingField` and so on).
+A position that does not apply is `DataTableValidation.POSITION_NONE` (-1). `is_valid()` is `true` without issues; `get_invalid_rows()` returns each row with an issue once, sorted, for example to skip or highlight them. `get_issue_kind(i)` is one of `ISSUE_KIND_MISSING_FIELD`, `UNKNOWN_FIELD`, `TYPE_MISMATCH`, `OUT_OF_RANGE`, `NOT_IN_ENUM`, `PATTERN_MISMATCH`, `EMPTY_REQUIRED`, `DUPLICATE_KEY`, `PARSE_ERROR` and `INVALID_LOCALE` (in C# `DataTableValidation.IssueKind.MissingField` and so on).
 
-A `DataValidationOptions` resource, passed as the last argument, changes how far the check goes. `null` means the defaults.
+A `DataTableValidationOptions` resource, passed as the last argument, changes how far the check goes. `null` means the defaults.
 
 | Option | Default | Does |
 |---|---|---|
@@ -207,7 +207,7 @@ A `DataValidationOptions` resource, passed as the last argument, changes how far
 
 **GDScript**
 ```gdscript
-var options := DataValidationOptions.new()
+var options := DataTableValidationOptions.new()
 options.keep_positions = true
 var units := CSV.new()
 units.parse(FileAccess.get_file_as_string("res://csv/resources/units.csv"), true) # keep_text
@@ -217,22 +217,22 @@ print(result.get_issue_line(0)) # Prints 5
 
 **C#**
 ```csharp
-var options = new DataValidationOptions { KeepPositions = true };
+var options = new DataTableValidationOptions { KeepPositions = true };
 var units = new Csv();
 units.Parse(FileAccess.GetFileAsString("res://csv/resources/units.csv"), true); // keepText
-DataValidation result = units.Validate(schema, options);
+DataTableValidation result = units.Validate(schema, options);
 GD.Print(result.GetIssueLine(0)); // Prints 5
 ```
 
 **C++ (GDExtension)**
 ```cpp
-Ref<DataValidationOptions> options;
+Ref<DataTableValidationOptions> options;
 options.instantiate();
 options->set_keep_positions(true);
 Ref<CSV> units;
 units.instantiate();
 units->parse(FileAccess::get_file_as_string("res://csv/resources/units.csv"), true); // keep_text
-Ref<DataValidation> result = units->validate(schema, options);
+Ref<DataTableValidation> result = units->validate(schema, options);
 UtilityFunctions::print(result->get_issue_line(0)); // Prints 5
 ```
 
@@ -246,26 +246,26 @@ The sections of an INI file are the fields of the root. To check every section w
 
 **GDScript**
 ```gdscript
-var section := DataField.new()
+var section := DataTableColumn.new()
 section.name = &"section"
 section.type = TYPE_DICTIONARY
-section.schema = DataSchema.create_from_dictionary({ "hp": TYPE_INT, "name": TYPE_STRING })
-var schema := DataSchema.new()
-schema.extra_fields = DataSchema.EXTRA_FIELDS_MATCH_TEMPLATE
-schema.extra_field_template = section
+section.schema = DataTableSchema.create_from_dictionary({ "hp": TYPE_INT, "name": TYPE_STRING })
+var schema := DataTableSchema.new()
+schema.extra_columns = DataTableSchema.EXTRA_COLUMNS_MATCH_TEMPLATE
+schema.extra_column_template = section
 var result := (load("res://data-schemas/resources/monsters.ini") as INI).validate(schema)
 ```
 
 **C#**
 ```csharp
-var section = new DataField
+var section = new DataTableColumn
 {
     Name = "section",
     Type = Variant.Type.Dictionary,
-    Schema = DataSchema.CreateFromDictionary(new Godot.Collections.Dictionary { { "hp", (int)Variant.Type.Int }, { "name", (int)Variant.Type.String } }),
+    Schema = DataTableSchema.CreateFromDictionary(new Godot.Collections.Dictionary { { "hp", (int)Variant.Type.Int }, { "name", (int)Variant.Type.String } }),
 };
-var schema = new DataSchema { ExtraFields = DataSchema.ExtraFieldsEnum.MatchTemplate, ExtraFieldTemplate = section };
-DataValidation result = GD.Load<Ini>("res://data-schemas/resources/monsters.ini").Validate(schema);
+var schema = new DataTableSchema { ExtraColumns = DataTableSchema.ExtraColumnsEnum.MatchTemplate, ExtraColumnTemplate = section };
+DataTableValidation result = GD.Load<Ini>("res://data-schemas/resources/monsters.ini").Validate(schema);
 ```
 
 **C++ (GDExtension)**
@@ -273,17 +273,17 @@ DataValidation result = GD.Load<Ini>("res://data-schemas/resources/monsters.ini"
 Dictionary shape;
 shape["hp"] = Variant::INT;
 shape["name"] = Variant::STRING;
-Ref<DataField> section;
+Ref<DataTableColumn> section;
 section.instantiate();
-section->set_field_name("section");
+section->set_column_name("section");
 section->set_value_type(Variant::DICTIONARY);
-section->set_schema(DataSchema::create_from_dictionary(shape));
-Ref<DataSchema> schema;
+section->set_schema(DataTableSchema::create_from_dictionary(shape));
+Ref<DataTableSchema> schema;
 schema.instantiate();
-schema->set_extra_fields(DataSchema::EXTRA_FIELDS_MATCH_TEMPLATE);
-schema->set_extra_field_template(section);
+schema->set_extra_columns(DataTableSchema::EXTRA_COLUMNS_MATCH_TEMPLATE);
+schema->set_extra_column_template(section);
 Ref<INI> monsters = ResourceLoader::get_singleton()->load("res://data-schemas/resources/monsters.ini");
-Ref<DataValidation> result = monsters->validate(schema);
+Ref<DataTableValidation> result = monsters->validate(schema);
 ```
 
 A section `[orc]` with `hp="strong"` and no `name` gives two issues, with the paths `orc` (missing `name`) and `orc/hp` (type mismatch).
@@ -294,7 +294,7 @@ JSON data is a plain `Variant`, so call `schema.validate(data)`. A JSON array of
 
 **GDScript**
 ```gdscript
-var schema := DataSchema.create_from_dictionary({ "name": TYPE_STRING, "hp": TYPE_INT, "drops": [TYPE_STRING] })
+var schema := DataTableSchema.create_from_dictionary({ "name": TYPE_STRING, "hp": TYPE_INT, "drops": [TYPE_STRING] })
 var text := FileAccess.get_file_as_string("res://json/resources/enemies.json")
 var result := schema.validate(JSON.parse_string(text)["enemies"])
 result.resolve_lines(text)
@@ -302,14 +302,14 @@ result.resolve_lines(text)
 
 **C#**
 ```csharp
-var schema = DataSchema.CreateFromDictionary(new Godot.Collections.Dictionary
+var schema = DataTableSchema.CreateFromDictionary(new Godot.Collections.Dictionary
 {
     { "name", (int)Variant.Type.String },
     { "hp", (int)Variant.Type.Int },
     { "drops", new Godot.Collections.Array { (int)Variant.Type.String } },
 });
 string text = FileAccess.GetFileAsString("res://json/resources/enemies.json");
-DataValidation result = schema.Validate(Json.ParseString(text).AsGodotDictionary()["enemies"]);
+DataTableValidation result = schema.Validate(Json.ParseString(text).AsGodotDictionary()["enemies"]);
 result.ResolveLines(text);
 ```
 
@@ -321,9 +321,9 @@ Dictionary shape;
 shape["name"] = Variant::STRING;
 shape["hp"] = Variant::INT;
 shape["drops"] = drops;
-Ref<DataSchema> schema = DataSchema::create_from_dictionary(shape);
+Ref<DataTableSchema> schema = DataTableSchema::create_from_dictionary(shape);
 String text = FileAccess::get_file_as_string("res://json/resources/enemies.json");
-Ref<DataValidation> result = schema->validate(Dictionary(JSON::parse_string(text))["enemies"]);
+Ref<DataTableValidation> result = schema->validate(Dictionary(JSON::parse_string(text))["enemies"]);
 result->resolve_lines(text);
 ```
 
@@ -339,28 +339,28 @@ An XML root element is validated as a `Dictionary`: attributes and child element
 
 **GDScript**
 ```gdscript
-var spawn := DataSchema.create_from_dictionary({ "enemy": TYPE_STRING, "x": TYPE_INT, "y": TYPE_INT })
-var spawns := DataField.new()
+var spawn := DataTableSchema.create_from_dictionary({ "enemy": TYPE_STRING, "x": TYPE_INT, "y": TYPE_INT })
+var spawns := DataTableColumn.new()
 spawns.name = &"spawn"
 spawns.type = TYPE_ARRAY
 spawns.element_schema = spawn
-var level := DataSchema.create_from_dictionary({ "name": TYPE_STRING, "time": TYPE_INT, "music": TYPE_STRING })
-level.add_field(spawns)
+var level := DataTableSchema.create_from_dictionary({ "name": TYPE_STRING, "time": TYPE_INT, "music": TYPE_STRING })
+level.add_column(spawns)
 var result := (load("res://xml/resources/level.xml") as XML).validate(level)
 ```
 
 **C#**
 ```csharp
-var spawn = DataSchema.CreateFromDictionary(new Godot.Collections.Dictionary
+var spawn = DataTableSchema.CreateFromDictionary(new Godot.Collections.Dictionary
 {
     { "enemy", (int)Variant.Type.String }, { "x", (int)Variant.Type.Int }, { "y", (int)Variant.Type.Int },
 });
-var level = DataSchema.CreateFromDictionary(new Godot.Collections.Dictionary
+var level = DataTableSchema.CreateFromDictionary(new Godot.Collections.Dictionary
 {
     { "name", (int)Variant.Type.String }, { "time", (int)Variant.Type.Int }, { "music", (int)Variant.Type.String },
 });
-level.AddField(new DataField { Name = "spawn", Type = Variant.Type.Array, ElementSchema = spawn });
-DataValidation result = GD.Load<Xml>("res://xml/resources/level.xml").Validate(level);
+level.AddColumn(new DataTableColumn { Name = "spawn", Type = Variant.Type.Array, ElementSchema = spawn });
+DataTableValidation result = GD.Load<Xml>("res://xml/resources/level.xml").Validate(level);
 ```
 
 **C++ (GDExtension)**
@@ -369,19 +369,19 @@ Dictionary spawn_shape;
 spawn_shape["enemy"] = Variant::STRING;
 spawn_shape["x"] = Variant::INT;
 spawn_shape["y"] = Variant::INT;
-Ref<DataField> spawns;
+Ref<DataTableColumn> spawns;
 spawns.instantiate();
-spawns->set_field_name("spawn");
+spawns->set_column_name("spawn");
 spawns->set_value_type(Variant::ARRAY);
-spawns->set_element_schema(DataSchema::create_from_dictionary(spawn_shape));
+spawns->set_element_schema(DataTableSchema::create_from_dictionary(spawn_shape));
 Dictionary level_shape;
 level_shape["name"] = Variant::STRING;
 level_shape["time"] = Variant::INT;
 level_shape["music"] = Variant::STRING;
-Ref<DataSchema> level = DataSchema::create_from_dictionary(level_shape);
-level->add_field(spawns);
+Ref<DataTableSchema> level = DataTableSchema::create_from_dictionary(level_shape);
+level->add_column(spawns);
 Ref<XML> file = ResourceLoader::get_singleton()->load("res://xml/resources/level.xml");
-Ref<DataValidation> result = file->validate(level);
+Ref<DataTableValidation> result = file->validate(level);
 ```
 
 A `<spawn x="four">` gives one issue with the path `spawn/0/x`.
@@ -398,7 +398,7 @@ extends EditorScript
 func _run() -> void:
 	var failed := 0
 	for schema_path in ProjectSettings.get_setting("filesystem/data/schema_files", PackedStringArray()):
-		var schema := load(schema_path) as DataSchema
+		var schema := load(schema_path) as DataTableSchema
 		for file_path in schema.file_patterns:
 			if not ResourceLoader.exists(file_path): # Skips glob patterns; expand them as you need.
 				continue
@@ -424,12 +424,12 @@ public partial class CheckData : EditorScript
         int failed = 0;
         foreach (string schemaPath in (string[])ProjectSettings.GetSetting("filesystem/data/schema_files", System.Array.Empty<string>()))
         {
-            var schema = GD.Load<DataSchema>(schemaPath);
+            var schema = GD.Load<DataTableSchema>(schemaPath);
             foreach (string filePath in schema.FilePatterns)
             {
                 if (!ResourceLoader.Exists(filePath) || ResourceLoader.Load(filePath) is not TextDataFormat data)
                     continue;
-                DataValidation result = data.Validate(schema);
+                DataTableValidation result = data.Validate(schema);
                 for (int i = 0; i < result.GetIssueCount(); i++)
                     GD.PrintErr($"{filePath}: {result.GetIssueMessage(i)}");
                 failed += result.GetIssueCount();
@@ -446,7 +446,7 @@ int check_data() {
 	int failed = 0;
 	PackedStringArray schema_files = ProjectSettings::get_singleton()->get_setting("filesystem/data/schema_files", PackedStringArray());
 	for (const String &schema_path : schema_files) {
-		Ref<DataSchema> schema = ResourceLoader::get_singleton()->load(schema_path);
+		Ref<DataTableSchema> schema = ResourceLoader::get_singleton()->load(schema_path);
 		for (const String &file_path : schema->get_file_patterns()) {
 			if (!ResourceLoader::get_singleton()->exists(file_path)) { // Skips glob patterns.
 				continue;
@@ -455,7 +455,7 @@ int check_data() {
 			if (data.is_null()) {
 				continue;
 			}
-			Ref<DataValidation> result = data->validate(schema);
+			Ref<DataTableValidation> result = data->validate(schema);
 			for (int i = 0; i < result->get_issue_count(); i++) {
 				UtilityFunctions::printerr(file_path, ": ", result->get_issue_message(i));
 			}
@@ -470,25 +470,25 @@ Rules a schema cannot say, such as "every drop must exist in the item table", go
 
 ## Schema from a resource
 
-Game data often mirrors a resource class. Instead of writing the `DataSchema` by hand, generate it from the resource: one `DataField` per stored property, the same properties the text formats ([JSON](JSON), [INI](INI), [CSV](CSV), [XML](XML), [TOML](TOML), [YAML](YAML)) write. See [Data schemas](Data-Schemas) for validating with the result.
+Game data often mirrors a resource class. Instead of writing the `DataTableSchema` by hand, generate it from the resource: one `DataTableColumn` per stored property, the same properties the text formats ([JSON](JSON), [INI](INI), [CSV](CSV), [XML](XML), [TOML](TOML), [YAML](YAML)) write. See [Data schemas](Data-Schemas) for validating with the result.
 
 ### In the editor
 
-Select a `DataSchema` in the Inspector and press **Generate from Resource...**, then pick a Resource class (built-in or a script class). The **Fields** and **Extra Fields** are replaced (undoable).
+Select a `DataTableSchema` in the Inspector and press **Generate from Resource...**, then pick a Resource class (built-in or a script class). The **Fields** and **Extra Fields** are replaced (undoable).
 
 ### In code
 
 **GDScript**
 ```gdscript
-var schema := DataSchema.create_from_resource(ItemData.new())
+var schema := DataTableSchema.create_from_resource(ItemData.new())
 var result := schema.validate(JSON.parse_string(FileAccess.get_file_as_string("res://data/item.json")))
 print(result.is_valid())
 ```
 
 **C#**
 ```csharp
-DataSchema schema = DataSchema.CreateFromResource(new ItemData());
-DataValidation result = schema.Validate(Json.ParseString(FileAccess.GetFileAsString("res://data/item.json")));
+DataTableSchema schema = DataTableSchema.CreateFromResource(new ItemData());
+DataTableValidation result = schema.Validate(Json.ParseString(FileAccess.GetFileAsString("res://data/item.json")));
 GD.Print(result.IsValid());
 ```
 
@@ -496,7 +496,7 @@ GD.Print(result.IsValid());
 ```cpp
 Ref<ItemData> sample;
 sample.instantiate();
-Ref<DataSchema> schema = DataSchema::create_from_resource(sample);
+Ref<DataTableSchema> schema = DataTableSchema::create_from_resource(sample);
 ```
 
 ### What the fields look like
@@ -516,9 +516,9 @@ Fields are optional (the formats omit default values) and extra fields are allow
 ## Further
 
 - **Limits:** line numbers of INI, JSON, TOML, YAML and XML issues are best effort; CSV lines are exact. `Object`, `RID`, `Callable` and `Signal` can't be field types. `unique` compares values within one list of records, not across files. Messages are in English. The editor uses only the first matching schema per file, and the size caps above.
-- **Platforms:** `DataSchema`, `DataField`, `DataValidation` and `validate()` work everywhere, including the Web export: pure data code, no threads, no file access. The live check, the highlighters and the CSV Table dock are editor only. A compiled `pattern` is created on first use, so validate from one thread at a time per schema.
+- **Platforms:** `DataTableSchema`, `DataTableColumn`, `DataTableValidation` and `validate()` work everywhere, including the Web export: pure data code, no threads, no file access. The live check, the highlighters and the CSV Table dock are editor only. A compiled `pattern` is created on first use, so validate from one thread at a time per schema.
 - **Related:** [CSV](CSV) (CSV Table dock, typed rows, translation checks), [JSON](JSON), [INI](INI), [XML](XML), [TOML](TOML), [YAML](YAML), [Text Serialization](Text-Serialization).
 - Test project: [`data-schemas`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/data-schemas)
-- Class reference: [DataSchema](Class-DataSchema), [DataField](Class-DataField), [DataValidation](Class-DataValidation), [DataValidationOptions](Class-DataValidationOptions), [TextDataFormat](Class-TextDataFormat).
+- Class reference: [DataTableSchema](Class-DataTableSchema), [DataTableColumn](Class-DataTableColumn), [DataTableValidation](Class-DataTableValidation), [DataTableValidationOptions](Class-DataTableValidationOptions), [TextDataFormat](Class-TextDataFormat).
 
 Issues: #277, #278, #279, #280, #397

@@ -32,7 +32,7 @@ A file that does not parse shows the error with its line in red; double-click it
 
 ## The data
 
-`JSON` is Godot's class: `data` holds the parsed value (`Dictionary`, `Array`, `String`, `float`, `bool` or `null`). It is not a [TextDataFormat](Class-TextDataFormat) like INI, CSV, XML, TOML and YAML, so it has no `validate()`; check its `data` with `DataSchema.validate()` instead. In C#, the class is called `Json`.
+`JSON` is Godot's class: `data` holds the parsed value (`Dictionary`, `Array`, `String`, `float`, `bool` or `null`). It is not a [TextDataFormat](Class-TextDataFormat) like INI, CSV, XML, TOML and YAML, so it has no `validate()`; check its `data` with `DataTableSchema.validate()` instead. In C#, the class is called `Json`.
 
 The engine adds `JSON.serialize()` and `JSON.deserialize()` for resources, and a loader and saver for `.json` files that start with a `"$type"` key.
 
@@ -100,7 +100,7 @@ func _on_request_completed(_result: int, code: int, _headers: PackedStringArray,
 	var data = JSON.parse_string(body.get_string_from_utf8())
 	if code != 200 or data == null:
 		return
-	var schema := load("res://json/resources/enemies_schema.tres") as DataSchema
+	var schema := load("res://json/resources/enemies_schema.tres") as DataTableSchema
 	var check := schema.validate(data)
 	if not check.is_valid():
 		push_warning(check.get_issue_message(0))
@@ -115,8 +115,8 @@ private void OnRequestCompleted(long result, long code, string[] headers, byte[]
     Variant data = Json.ParseString(body.GetStringFromUtf8());
     if (code != 200 || data.VariantType == Variant.Type.Nil)
         return;
-    var schema = GD.Load<DataSchema>("res://json/resources/enemies_schema.tres");
-    DataValidation check = schema.Validate(data);
+    var schema = GD.Load<DataTableSchema>("res://json/resources/enemies_schema.tres");
+    DataTableValidation check = schema.Validate(data);
     if (!check.IsValid())
     {
         GD.PushWarning(check.GetIssueMessage(0));
@@ -133,8 +133,8 @@ void EnemyLoader::_on_request_completed(int p_result, int p_code, const PackedSt
 	if (p_code != 200 || data.get_type() == Variant::NIL) {
 		return;
 	}
-	Ref<DataSchema> schema = ResourceLoader::get_singleton()->load("res://json/resources/enemies_schema.tres");
-	Ref<DataValidation> check = schema->validate(data);
+	Ref<DataTableSchema> schema = ResourceLoader::get_singleton()->load("res://json/resources/enemies_schema.tres");
+	Ref<DataTableValidation> check = schema->validate(data);
 	if (!check->is_valid()) {
 		UtilityFunctions::push_warning(check->get_issue_message(0));
 		return;
@@ -201,7 +201,7 @@ A hand-written file needs only the values that differ from the defaults. Without
 - **Limits:** no comments. A `Variant` property can't tell `int` from `float` after a round trip; typed properties are converted (XML and YAML keep the difference).
 - **Platforms:** all, including the Web export. `res://` is read-only in exported games; save to `user://` (IndexedDB on the Web).
 - **Related:** [HTTP Requests](HTTP-Requests), [Data Schemas](Data-Schemas), [YAML](YAML) (the same tree, easier to write by hand), [Text Serialization](Text-Serialization).
-- Class reference: [JSON](Class-JSON), [SerializerOptions](Class-SerializerOptions), [ResourceTextSerializer](Class-ResourceTextSerializer), [DataSchema](Class-DataSchema).
+- Class reference: [JSON](Class-JSON), [SerializerOptions](Class-SerializerOptions), [ResourceTextSerializer](Class-ResourceTextSerializer), [DataTableSchema](Class-DataTableSchema).
 - Test project: [`json`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/json)
 
 Issues: #5, #68, #73, #278
