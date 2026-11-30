@@ -24,12 +24,16 @@ The snippets below are in the test-project folder [`data-tables`](https://github
 10\. [Formats](#formats)<br>
 11\. [Share columns with a schema](#share-columns-with-a-schema)<br>
 12\. [Columns from a class](#columns-from-a-class)<br>
-13\. [Grid: header editing, filter, drops and enums](#grid-header-editing-filter-drops-and-enums)<br>
-14\. [Container: toolbar, search, status bar and undo](#container-toolbar-search-status-bar-and-undo)<br>
-15\. [Platforms](#platforms)<br>
-16\. [Further](#further)<br>
-17\. [Measurements](#measurements)<br>
-&emsp;17.1\. [Text columns (#530)](#text-columns-530)
+13\. [Arrays](#arrays)<br>
+&emsp;13.1\. [Plain C# classes](#plain-c-classes)<br>
+&emsp;13.2\. [In the editor](#in-the-editor)<br>
+14\. [Grid: header editing, filter, drops and enums](#grid-header-editing-filter-drops-and-enums)<br>
+15\. [Container: toolbar, search, status bar and undo](#container-toolbar-search-status-bar-and-undo)<br>
+16\. [Platforms](#platforms)<br>
+17\. [Further](#further)<br>
+18\. [Measurements](#measurements)<br>
+&emsp;18.1\. [Text columns (#530)](#text-columns-530)<br>
+&emsp;18.2\. [Arrays (#497)](#arrays-497)
 <!-- /toc -->
 
 ## Create a table
@@ -462,6 +466,71 @@ public partial class Item : Resource
 var items = new DataTable { Schema = DataTableSchema.CreateFromClass("Item") };
 ```
 
+## Arrays
+
+A typed array of resources is a table, and a table fills a typed array.
+
+- `DataTable.create_from_array(array, schema = null)` makes one column per stored property of the element class (see above) and one row per element. An empty typed array gives the columns and no rows. `row_name` is the class name.
+- `table.fill_array(target)` clears the typed `target` and adds one instance per row. An `Array[Dictionary]` or an untyped array gets one record per row.
+  - A cell that is absent, and a property without a column, keep the default of the property.
+  - A cell is converted to the type of its property (`"55"` for an `int`). One that does not convert keeps the default.
+  - A column without a property is ignored. Each case prints one warning per column.
+- `DataTable.save_array(array, path)` and `DataTable.load_array(path, target)` write and read a file in any format, by its extension, without building the table. Rows go straight to and from the elements.
+- A resource property is the path of the resource (`res://icon.svg`). One without a path is an absent cell.
+- The elements must be of a `RefCounted` class. For `Array[Dictionary]`, `load_array()` reads through a table to infer the cell types.
+- A schema overrides the columns of the class: each column is read from the property or key of the same name.
+
+**GDScript**
+```gdscript
+var items: Array[Item] = [Item.new(), Item.new()]
+var table := DataTable.create_from_array(items)
+DataTable.save_array(items, "user://items.yaml")
+
+var loaded: Array[Item] = []
+DataTable.load_array("user://items.csv", loaded)
+table.fill_array(loaded)
+```
+
+**C#**
+```csharp
+var items = new Godot.Collections.Array<Item> { new Item(), new Item() };
+DataTable table = DataTable.CreateFromArray((Godot.Collections.Array)items);
+DataTable.SaveArray((Godot.Collections.Array)items, "user://items.yaml");
+
+var loaded = new Godot.Collections.Array<Item>();
+DataTable.LoadArray("user://items.csv", (Godot.Collections.Array)loaded);
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/data_table.hpp>
+
+TypedArray<Item> items;
+Ref<DataTable> table = DataTable::create_from_array(items);
+DataTable::save_array(items, "user://items.yaml");
+
+TypedArray<Item> loaded;
+DataTable::load_array("user://items.csv", loaded);
+```
+
+### Plain C# classes
+
+`DataTableExtensions` (GodotSharp) does the same for classes that are no Godot types. The columns are the public properties with a public getter and setter, in declaration order, whose type is a Variant type. It uses reflection.
+
+```csharp
+public class Unit { public long Id { get; set; } public string Name { get; set; } = ""; public int Hp { get; set; } }
+
+var units = new List<Unit> { new() { Id = 1, Name = "Archer", Hp = 40 } };
+DataTable table = units.FromEnumerable();
+List<Unit> back = table.ToList<Unit>();
+units.SaveList("user://units.csv");
+List<Unit>? loaded = DataTableExtensions.LoadList<Unit>("user://units.csv");
+```
+
+### In the editor
+
+- Right-click an `Array` property of a typed array of resources or of dictionaries: **Create Table** (a `DataTable` `.tres`) and **Create Data File** (CSV, JSON, INI, XML, YAML, TOML). A format that cannot hold the table is disabled with the reason as tooltip.
+- Resource menu: **Export Data As** writes a table (`DataTable`, `CSV`) as records in the chosen format, and any other resource as its properties. **Import Data From** applies the values of a data file to the resource after a preview.
 ## Grid: header editing, filter, drops and enums
 
 The grid is a [DataTableGrid](Class-DataTableGrid) control; the end of the example and test scripts of the folder use it.
@@ -561,3 +630,15 @@ Windows 11, AMD Ryzen 9 9900X, editor build with tests and .NET, one run. 10 tex
 | `get_cell()` for every cell (1.1M) | 100k | 298 ms | 252 ms |
 | `get_column_values()` of 11 text columns | 100k | < 0.1 ms | 137-193 ms |
 
+### Arrays (#497)
+
+Windows 11, AMD Ryzen 9 9900X, editor build with tests and .NET, one run (the second of two, same result). 100k `Item` resources with 10 properties, CSV, 6.2 MB. Memory is the peak of the script's static memory above the start of the operation.
+
+| Operation | Time | Memory |
+|---|---|---|
+| `save_array()` | 250 ms | +87 MB |
+| `create_from_array()` + `save()` | 455 ms | +112 MB |
+| `load_array()` | 305 ms | +128 MB |
+| `load_table()` + `fill_array()` | 685 ms | +112 MB |
+
+`load_array()` is twice as fast as the table way; its peak is higher because it holds the elements while the file text is still read.

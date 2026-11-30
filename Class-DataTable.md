@@ -30,39 +30,43 @@ A table of typed columns described by a [DataTableSchema](https://docs.godotengi
 &emsp;7.3\. [add_row](#add_row)<br>
 &emsp;7.4\. [add_rows](#add_rows)<br>
 &emsp;7.5\. [clear_rows](#clear_rows)<br>
-&emsp;7.6\. [create_from_bytes](#create_from_bytes)<br>
-&emsp;7.7\. [create_from_records](#create_from_records)<br>
-&emsp;7.8\. [create_from_text](#create_from_text)<br>
-&emsp;7.9\. [erase_cell](#erase_cell)<br>
-&emsp;7.10\. [find_column](#find_column)<br>
-&emsp;7.11\. [find_row](#find_row)<br>
-&emsp;7.12\. [find_rows](#find_rows)<br>
-&emsp;7.13\. [get_cell](#get_cell)<br>
-&emsp;7.14\. [get_column_count](#get_column_count)<br>
-&emsp;7.15\. [get_column_name](#get_column_name)<br>
-&emsp;7.16\. [get_column_type](#get_column_type)<br>
-&emsp;7.17\. [get_column_types](#get_column_types)<br>
-&emsp;7.18\. [get_column_values](#get_column_values)<br>
-&emsp;7.19\. [get_format_issue](#get_format_issue)<br>
-&emsp;7.20\. [get_row](#get_row)<br>
-&emsp;7.21\. [get_row_count](#get_row_count)<br>
-&emsp;7.22\. [get_sorted_rows](#get_sorted_rows)<br>
-&emsp;7.23\. [has_cell](#has_cell)<br>
-&emsp;7.24\. [insert_row](#insert_row)<br>
-&emsp;7.25\. [insert_rows](#insert_rows)<br>
-&emsp;7.26\. [load](#load)<br>
-&emsp;7.27\. [load_table](#load_table)<br>
-&emsp;7.28\. [remove_column](#remove_column)<br>
-&emsp;7.29\. [remove_rows](#remove_rows)<br>
-&emsp;7.30\. [rename_column](#rename_column)<br>
-&emsp;7.31\. [save](#save)<br>
-&emsp;7.32\. [set_cell](#set_cell)<br>
-&emsp;7.33\. [set_column_type](#set_column_type)<br>
-&emsp;7.34\. [set_row](#set_row)<br>
-&emsp;7.35\. [sort_rows](#sort_rows)<br>
-&emsp;7.36\. [to_bytes](#to_bytes)<br>
-&emsp;7.37\. [to_text](#to_text)<br>
-&emsp;7.38\. [validate](#validate)
+&emsp;7.6\. [create_from_array](#create_from_array)<br>
+&emsp;7.7\. [create_from_bytes](#create_from_bytes)<br>
+&emsp;7.8\. [create_from_records](#create_from_records)<br>
+&emsp;7.9\. [create_from_text](#create_from_text)<br>
+&emsp;7.10\. [erase_cell](#erase_cell)<br>
+&emsp;7.11\. [fill_array](#fill_array)<br>
+&emsp;7.12\. [find_column](#find_column)<br>
+&emsp;7.13\. [find_row](#find_row)<br>
+&emsp;7.14\. [find_rows](#find_rows)<br>
+&emsp;7.15\. [get_cell](#get_cell)<br>
+&emsp;7.16\. [get_column_count](#get_column_count)<br>
+&emsp;7.17\. [get_column_name](#get_column_name)<br>
+&emsp;7.18\. [get_column_type](#get_column_type)<br>
+&emsp;7.19\. [get_column_types](#get_column_types)<br>
+&emsp;7.20\. [get_column_values](#get_column_values)<br>
+&emsp;7.21\. [get_format_issue](#get_format_issue)<br>
+&emsp;7.22\. [get_row](#get_row)<br>
+&emsp;7.23\. [get_row_count](#get_row_count)<br>
+&emsp;7.24\. [get_sorted_rows](#get_sorted_rows)<br>
+&emsp;7.25\. [has_cell](#has_cell)<br>
+&emsp;7.26\. [insert_row](#insert_row)<br>
+&emsp;7.27\. [insert_rows](#insert_rows)<br>
+&emsp;7.28\. [load](#load)<br>
+&emsp;7.29\. [load_array](#load_array)<br>
+&emsp;7.30\. [load_table](#load_table)<br>
+&emsp;7.31\. [remove_column](#remove_column)<br>
+&emsp;7.32\. [remove_rows](#remove_rows)<br>
+&emsp;7.33\. [rename_column](#rename_column)<br>
+&emsp;7.34\. [save](#save)<br>
+&emsp;7.35\. [save_array](#save_array)<br>
+&emsp;7.36\. [set_cell](#set_cell)<br>
+&emsp;7.37\. [set_column_type](#set_column_type)<br>
+&emsp;7.38\. [set_row](#set_row)<br>
+&emsp;7.39\. [sort_rows](#sort_rows)<br>
+&emsp;7.40\. [to_bytes](#to_bytes)<br>
+&emsp;7.41\. [to_text](#to_text)<br>
+&emsp;7.42\. [validate](#validate)
 <!-- /toc -->
 
 ## Description
@@ -120,7 +124,7 @@ table.RowsInserted += (row, count) => GD.Print($"{count} rows inserted at {row}"
 
 **Columns and schema:** a new table has no `schema` (`null`); the first column (`add_column()`, `add_columns()` or `columns`) creates the table's own schema. Assign a saved [DataTableSchema](https://docs.godotengine.org/en/stable/classes/class_datatableschema.html) to share the columns between tables. Changing the columns (through `columns` or the schema: adding, removing or retyping a [DataTableColumn](https://docs.godotengine.org/en/stable/classes/class_datatablecolumn.html)) updates the table: cells follow their column, or a column of the same name.
 
-**Conversion:** `create_from_records()` and `rows` convert from and to an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) records.
+**Conversion:** `create_from_records()` and `rows` convert from and to an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) records. `create_from_array()` and `fill_array()` do the same for a typed array of resources (`Array[Item]`); `save_array()` and `load_array()` read and write such an array as a file, without the table.
 
 **Formats:** `to_text()`, `to_bytes()`, `save()` and `create_from_text()`, `create_from_bytes()`, `load()`, `load_table()` write and read the table as JSON, CSV, INI, XML, YAML, TOML and SQLite, one codec per format (YAML, TOML and SQLite come from their modules). `get_format_issue()` tells whether a table fits a format.
 
@@ -143,10 +147,12 @@ table.RowsInserted += (row, count) => GD.Print($"{count} rows inserted at {row}"
 | `void` | [add_row](#add_row)(values: `Dictionary` = `{}`) |
 | `void` | [add_rows](#add_rows)(rows: `Dictionary[]`) |
 | `void` | [clear_rows](#clear_rows)() |
+| `DataTable` | [create_from_array](#create_from_array)(array: `Array`, schema: `DataTableSchema` = `null`) static |
 | `DataTable` | [create_from_bytes](#create_from_bytes)(bytes: `PackedByteArray`, format: `Format`, schema: `DataTableSchema` = `null`, options: `SerializerOptions` = `null`) static |
 | `DataTable` | [create_from_records](#create_from_records)(records: `Array`) static |
 | `DataTable` | [create_from_text](#create_from_text)(text: `String`, format: `Format`, schema: `DataTableSchema` = `null`, options: `SerializerOptions` = `null`) static |
 | `void` | [erase_cell](#erase_cell)(row: `int`, column: `int`) |
+| `Error` | [fill_array](#fill_array)(target: `Array`) const |
 | `int` | [find_column](#find_column)(name: `StringName`) const |
 | `int` | [find_row](#find_row)(key: `Variant`) const |
 | `PackedInt32Array` | [find_rows](#find_rows)(column: `int`, value: `Variant`) const |
@@ -164,11 +170,13 @@ table.RowsInserted += (row, count) => GD.Print($"{count} rows inserted at {row}"
 | `void` | [insert_row](#insert_row)(at: `int`, values: `Dictionary` = `{}`) |
 | `void` | [insert_rows](#insert_rows)(at: `int`, rows: `Dictionary[]`) |
 | `Error` | [load](#load)(path: `String`, options: `SerializerOptions` = `null`) |
+| `Error` | [load_array](#load_array)(path: `String`, target: `Array`, options: `SerializerOptions` = `null`) static |
 | `DataTable` | [load_table](#load_table)(path: `String`, schema: `DataTableSchema` = `null`, options: `SerializerOptions` = `null`) static |
 | `void` | [remove_column](#remove_column)(column: `int`) |
 | `void` | [remove_rows](#remove_rows)(at: `int`, count: `int` = `1`) |
 | `void` | [rename_column](#rename_column)(column: `int`, name: `StringName`) |
 | `Error` | [save](#save)(path: `String`, options: `SerializerOptions` = `null`) const |
+| `Error` | [save_array](#save_array)(array: `Array`, path: `String`, options: `SerializerOptions` = `null`) static |
 | `void` | [set_cell](#set_cell)(row: `int`, column: `int`, value: `Variant`) |
 | `DataTableValidation` | [set_column_type](#set_column_type)(column: `int`, type: `Variant.Type`) |
 | `void` | [set_row](#set_row)(row: `int`, values: `Dictionary`) |
@@ -286,6 +294,26 @@ Appends one row per [Dictionary](https://docs.godotengine.org/en/stable/classes/
 
 Removes every row and keeps the columns. Emits `rows_removed` if the table had rows.
 
+### create_from_array
+`DataTable` **create_from_array**(array: `Array`, schema: `DataTableSchema` = `null`) static
+
+Creates a table from an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html). A typed array of resources (`Array[Item]`, a class or a script) has one column per stored property of the class, in declaration order (without `script` and the properties of [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)); an empty typed array gives the columns and no rows. `row_name` is the name of the class. A resource-valued property is the path of the resource; one without a path is an absent cell. An `Array[Dictionary]` or an untyped array is a list of records, as in `create_from_records()`.
+
+`schema` gives the columns instead of the class: each is read from the property or key of the same name, and a missing one is an absent cell. The elements must be of a [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) class; other arrays print an error and return `null`.
+
+**GDScript**
+```gdscript
+var items: Array[Item] = [Item.new(), Item.new()]
+var table = DataTable.create_from_array(items)
+table.save("user://items.csv")
+```
+
+**C#**
+```csharp
+var table = DataTable.CreateFromArray(items);
+table.Save("user://items.csv");
+```
+
 ### create_from_bytes
 `DataTable` **create_from_bytes**(bytes: `PackedByteArray`, format: `Format`, schema: `DataTableSchema` = `null`, options: `SerializerOptions` = `null`) static
 
@@ -321,6 +349,15 @@ GD.Print(table.GetCell(0, 1)); // Sword
 `void` **erase_cell**(row: `int`, column: `int`)
 
 Makes the cell absent: `has_cell()` returns `false` and the key is left out of `get_row()`. Does nothing if the cell is already absent.
+
+### fill_array
+`Error` **fill_array**(target: `Array`) const
+
+Clears `target` and adds one element per row. The element type comes from the typed `target`: a class or script gives one new instance per row whose properties are set from the cells; `Array[Dictionary]` and an untyped array get one record per row (an absent cell leaves its key out).
+
+A cell that is absent, and a property without a column, keep the default of the property. A cell is converted to the type of its property (text and whole numbers convert; the path of a resource is loaded); one that does not convert keeps the default. A column without a property is ignored. Each case prints one warning per column, not per cell.
+
+Returns `ERR_INVALID_PARAMETER` if `target` is typed with something else than a class, a script or [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html), `ERR_LOCKED` if it is read-only, and `ERR_CANT_CREATE` if the class cannot be instantiated (not a [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html), abstract).
 
 ### find_column
 `int` **find_column**(name: `StringName`) const
@@ -411,6 +448,11 @@ Inserts one row per [Dictionary](https://docs.godotengine.org/en/stable/classes/
 
 Replaces the columns and rows with the table of the file at `path`, in the format of its extension (`.json`, `.csv`, `.tsv`, `.ini`, `.cfg`, `.xml`, `.yaml`, `.yml`, `.toml`, `.db`, `.sqlite`). The current `schema` gives the types of the columns with the same name, as in `create_from_text()`; the table then has its own schema. `table_name` selects the table of a file with several (SQLite). On an error the table stays unchanged.
 
+### load_array
+`Error` **load_array**(path: `String`, target: `Array`, options: `SerializerOptions` = `null`) static
+
+Reads the file at `path` into `target`, as `load_table()` followed by `fill_array()`, but for a typed array of resources without building the table: each row becomes an element while the file is read. `target` is cleared only if the file reads. For `Array[Dictionary]` and untyped arrays the cell types are inferred like in `load_table()`.
+
 ### load_table
 `DataTable` **load_table**(path: `String`, schema: `DataTableSchema` = `null`, options: `SerializerOptions` = `null`) static
 
@@ -435,6 +477,11 @@ Renames the column (its column in `schema`). Prints an error if the name is empt
 `Error` **save**(path: `String`, options: `SerializerOptions` = `null`) const
 
 Writes the table to `path` in the format of its extension, as `to_text()` or `to_bytes()`. A `.tsv` file uses tabs. SQLite writes into the database at `path`: `SerializerOptions.sqlite_mode` replaces the table `table_name` or appends to it; other tables stay. To save a table as a resource, use `ResourceSaver.save()` with `.tres` or `.res`.
+
+### save_array
+`Error` **save_array**(array: `Array`, path: `String`, options: `SerializerOptions` = `null`) static
+
+Writes `array` to `path` in the format of its extension, as `create_from_array()` followed by `save()`, but without building the table: the codec reads the cells from the elements. The columns are those of `create_from_array()`.
 
 ### set_cell
 `void` **set_cell**(row: `int`, column: `int`, value: `Variant`)
