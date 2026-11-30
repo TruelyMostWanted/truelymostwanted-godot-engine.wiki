@@ -16,6 +16,7 @@ The snippets below are in the test-project folder [`data-tables`](https://github
 3\. [Many columns and rows at once](#many-columns-and-rows-at-once)<br>
 4\. [Cells and absent cells](#cells-and-absent-cells)<br>
 5\. [Read a whole column](#read-a-whole-column)<br>
+&emsp;5.1\. [Memory of text columns](#memory-of-text-columns)<br>
 6\. [React to changes](#react-to-changes)<br>
 7\. [Find, sort and validate](#find-sort-and-validate)<br>
 8\. [Find a row by its key](#find-a-row-by-its-key)<br>
@@ -25,7 +26,8 @@ The snippets below are in the test-project folder [`data-tables`](https://github
 12\. [Your own storage](#your-own-storage)<br>
 13\. [Platforms](#platforms)<br>
 14\. [Further](#further)<br>
-15\. [Measurements](#measurements)
+15\. [Measurements](#measurements)<br>
+&emsp;15.1\. [Text columns (#530)](#text-columns-530)
 <!-- /toc -->
 
 ## Create a table
@@ -149,7 +151,7 @@ An absent cell returns `null` from `get_cell()`. In a column without a type, `nu
 
 ## Read a whole column
 
-The cells are stored per column. `get_column_values()` returns the column as one array: a `PackedInt64Array` for `int`, `PackedFloat64Array` for `float`, `PackedStringArray` for `String`, `PackedByteArray` (0 and 1) for `bool`, an `Array` for every other column. Absent cells hold `0`, `""` or `null` there.
+The cells are stored per column. `get_column_values()` returns the column as one array: a `PackedInt64Array` for `int`, `PackedFloat64Array` for `float`, `PackedStringArray` for `String`, `PackedByteArray` (0 and 1) for `bool`, an `Array` for every other column (also `StringName`). Absent cells hold `0`, `""` or `null` there.
 
 **GDScript**
 ```gdscript
@@ -164,6 +166,15 @@ GD.Print("All hp: ", string.Join(", ", hpValues));
 ```
 
 A packed column is shared with the table until the column changes next (that change copies it once while you hold the array); an `Array` column is always a copy. This is the fast path for game code that reads many values per frame.
+
+A text column is decoded into a new array on every call, so read it once and keep the result.
+
+### Memory of text columns
+
+- `String` and `StringName` columns store one block of UTF-8 text per column plus a 4-byte offset per row, like the columns of a `LocalizationCatalog`.
+- A 40-character Latin cell costs about 44 bytes instead of about 180 bytes as its own `String`.
+- `get_cell()` on a text column decodes a new `String`; on a `StringName` column it also interns the name.
+- Changing a text writes it at the end of the block. The column cleans up once more than half of the block is unused, and after loading or adding many rows at once.
 
 ## React to changes
 
@@ -444,3 +455,17 @@ Windows, release editor build with tests, one run.
 | `get_column_values()` | 100k rows | < 0.1 ms |
 | Save `.tres` | 100k × 3 | 112.2 ms |
 | Load `.tres` | 100k × 3 | 122.7 ms |
+
+### Text columns (#530)
+
+Windows 11, AMD Ryzen 9 9900X, editor build with tests and .NET, one run. 10 text columns of ~40 characters plus a key column.
+
+| Operation | Rows | Before (#478) | After (#530) |
+|---|---|---|---|
+| Table memory (`add_rows()`) | 10k | 19.5 MB | 4.4 MB |
+| Table memory (`add_rows()`) | 100k | 194.3 MB | 43.5 MB |
+| Table memory (`set_cell()` per cell) | 100k | 194.3 MB | 53.0 MB |
+| `add_rows()` | 100k | 261 ms | 320-380 ms |
+| `set_cell()` for every cell | 100k | 867 ms | 888 ms |
+| `get_cell()` for every cell (1.1M) | 100k | 298 ms | 252 ms |
+| `get_column_values()` of 11 text columns | 100k | < 0.1 ms | 137-193 ms |
