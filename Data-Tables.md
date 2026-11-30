@@ -20,10 +20,10 @@ The snippets below are in the test-project folder [`data-tables`](https://github
 6\. [React to changes](#react-to-changes)<br>
 7\. [Find, sort and validate](#find-sort-and-validate)<br>
 8\. [Find a row by its key](#find-a-row-by-its-key)<br>
-9\. [Records, JSON and CSV](#records-json-and-csv)<br>
-10\. [Share columns with a schema](#share-columns-with-a-schema)<br>
-11\. [Columns from a class](#columns-from-a-class)<br>
-12\. [Your own storage](#your-own-storage)<br>
+9\. [Records and JSON](#records-and-json)<br>
+10\. [Formats](#formats)<br>
+11\. [Share columns with a schema](#share-columns-with-a-schema)<br>
+12\. [Columns from a class](#columns-from-a-class)<br>
 13\. [Grid: header editing, filter, drops and enums](#grid-header-editing-filter-drops-and-enums)<br>
 14\. [Container: toolbar, search, status bar and undo](#container-toolbar-search-status-bar-and-undo)<br>
 15\. [Platforms](#platforms)<br>
@@ -254,7 +254,7 @@ units.Schema.GetColumn("id").Unique = true;
 int knightRow = units.FindRow(2);  // 1
 ```
 
-## Records, JSON and CSV
+## Records and JSON
 
 `create_from_records()` builds a table from an `Array` of `Dictionary` records (parsed JSON, YAML or TOML). The columns are the keys of all records in first-seen order; a column gets the type its values share, otherwise (also for `int` and `float` together) it holds any `Variant`, so every value keeps its type. Keys that are not Strings become String column names. `rows` gives the records back, without the keys a record did not have.
 
@@ -272,19 +272,124 @@ DataTable fromJson = DataTable.CreateFromRecords(records);
 GD.Print("Back to JSON: ", Json.Stringify(fromJson.Rows));
 ```
 
-`create_from_csv()` reads a [CSV](CSV) resource: the header names the columns, a schema gives them types and rules (by header name), other columns are `String`. An empty cell of a typed column is absent. `to_csv()` writes the table back.
+## Formats
+
+A table is saved and loaded in the format of its file extension. Every format keeps the same rows and columns; the file has the shape of the format.
+
+| Format | Extension | Written shape | Notes |
+|---|---|---|---|
+| JSON | `.json` | a list of records | `json_root_key` puts the list under a key |
+| CSV | `.csv`, `.tsv` | a header and one line per row | flat; `.tsv` uses tabs |
+| INI | `.ini`, `.cfg` | `[Items.0]` sections | `ini_list_separator` for arrays |
+| XML | `.xml` | `<Items><Item><Id>1</Id>` | attributes with `xml_cell_style`; flat |
+| YAML | `.yaml`, `.yml` | `Items:` with a list | |
+| TOML | `.toml` | `[[Items]]` | |
+| SQLite | `.db`, `.sqlite` | `CREATE TABLE` and one `INSERT` per row | `sqlite_mode` replaces or appends; several tables per file |
+| Binary | | not yet (#528) | `get_format_issue()` says so |
+
+- `to_text(format)` and `to_bytes(format)` return the table in a format; `create_from_text()` and `create_from_bytes()` read one back. Pass the schema to get the column types.
+- `save(path)` and `load(path)` use the extension; `load_table(path, schema)` returns a new table.
+- `DataTable.load_table(path)` reads a `.csv`, `.json`, `.ini`, `.xml`, `.yaml`, `.toml`, `.db` or `.sqlite` file as a table, without a schema; `table.save(path)` writes it. A `.csv` that `ResourceLoader.load()` loads without a type hint is a [CSV](CSV) resource.
+- A first column named `Key`, with the schema's `key_column` set to it, is written as a dictionary of records in JSON, YAML, TOML and INI. Reading a dictionary of records gives the same `Key` column back.
 
 **GDScript**
 ```gdscript
-var csv: CSV = units.to_csv()
-var from_csv := DataTable.create_from_csv(csv, units.schema)
+var items := DataTable.new()
+items.table_name = &"Items"
+items.row_name = &"Item"
+items.add_column(&"Id", TYPE_INT)
+items.add_column(&"Name", TYPE_STRING)
+items.add_row({ "Id": 1, "Name": "Sword" })
+items.add_row({ "Id": 2, "Name": "Shield" })
+items.save("user://items.json")
+items.save("user://items.csv")
+items.save("user://items.yaml")
+var loaded := DataTable.load_table("user://items.yaml", items.schema)
+var from_csv := DataTable.load_table("user://items.csv")
+print(items.to_text(DataTable.FORMAT_CSV))
+var from_text := DataTable.create_from_text(items.to_text(DataTable.FORMAT_YAML), DataTable.FORMAT_YAML, items.schema)
 ```
 
 **C#**
 ```csharp
-Csv csv = units.ToCsv();
-DataTable fromCsv = DataTable.CreateFromCsv(csv, units.Schema);
+var items = new DataTable();
+items.TableName = "Items";
+items.RowName = "Item";
+items.AddColumn("Id", Variant.Type.Int);
+items.AddColumn("Name", Variant.Type.String);
+items.AddRow(new Dictionary { { "Id", 1 }, { "Name", "Sword" } });
+items.AddRow(new Dictionary { { "Id", 2 }, { "Name", "Shield" } });
+items.Save("user://items.json");
+items.Save("user://items.csv");
+items.Save("user://items.yaml");
+DataTable loaded = DataTable.LoadTable("user://items.yaml", items.Schema);
+DataTable fromCsv = DataTable.LoadTable("user://items.csv");
+GD.Print(items.ToText(DataTable.Format.Csv));
+DataTable fromText = DataTable.CreateFromText(items.ToText(DataTable.Format.Yaml), DataTable.Format.Yaml, items.Schema);
 ```
+
+A nested column (an `Array` or a `Dictionary`) fits JSON, YAML, TOML and INI. In a flat format it is stored as Godot Variant text; `get_format_issue()` names the column before you save:
+
+**GDScript**
+```gdscript
+var stats := DataTable.new()
+stats.add_column(&"Id", TYPE_INT)
+stats.add_column(&"Tags", TYPE_ARRAY)
+stats.add_row({ "Id": 1, "Tags": ["fast"] })
+print("Issue: ", stats.get_format_issue(DataTable.FORMAT_CSV))  # column 'Tags' is nested, CSV is flat
+```
+
+**C#**
+```csharp
+var stats = new DataTable();
+stats.AddColumn("Id", Variant.Type.Int);
+stats.AddColumn("Tags", Variant.Type.Array);
+stats.AddRow(new Dictionary { { "Id", 1 }, { "Tags", new Array { "fast" } } });
+GD.Print("Issue: ", stats.GetFormatIssue(DataTable.Format.Csv));  // column 'Tags' is nested, CSV is flat
+```
+
+A dictionary of records, keyed by the first column:
+
+**GDScript**
+```gdscript
+var weapons := DataTable.new()
+weapons.add_column(&"Key", TYPE_STRING)
+weapons.add_column(&"Damage", TYPE_INT)
+weapons.schema.key_column = &"Key"
+weapons.add_row({ "Key": "sword", "Damage": 5 })
+print(weapons.to_text(DataTable.FORMAT_JSON))  # {"sword": {"Damage": 5}}, with the layout of the options
+```
+
+**C#**
+```csharp
+var weapons = new DataTable();
+weapons.AddColumn("Key", Variant.Type.String);
+weapons.AddColumn("Damage", Variant.Type.Int);
+weapons.Schema.KeyColumn = "Key";
+weapons.AddRow(new Dictionary { { "Key", "sword" }, { "Damage", 5 } });
+GD.Print(weapons.ToText(DataTable.Format.Json));  // {"sword": {"Damage": 5}}, with the layout of the options
+```
+
+Limits:
+
+- `to_text()` writes canonical text: no comments, and the order and indent of the options. A comment in a hand-written file is gone after a save.
+- Without a schema, text cells keep their type from the file: CSV, INI and XML values are `String` unless `infer_types` is set; JSON numbers that are all whole become `int`.
+- A cell that does not convert to the schema's type is absent, and a warning says how many.
+- `load()` leaves the table unchanged on an error. The table keeps its own copy of the schema.
+- A dictionary of records needs the `Key` column first and the schema's `key_column` set to it; a file without a dictionary reads as rows.
+- A binary table format is not available yet (#528).
+
+Measurements (#526): 5 columns (int, String, float, bool, String), load with a schema, peak = static memory during the load. AMD Ryzen 9 9900X, 62 GB, Windows, editor build (Mono, tests). The loaded table holds 3.8 MB for 100k rows in every format.
+
+| Format | save 10k | load 10k | save 100k | load 100k | file 100k | load peak 100k |
+|---|---|---|---|---|---|---|
+| CSV | 14 ms | 12 ms | 119 ms | 161 ms | 3.4 MB | 57 MB |
+| SQLite | 11 ms | 9 ms | 61 ms | 83 ms | 3.4 MB | 35 MB |
+| JSON | 38 ms | 40 ms | 620 ms | 555 ms | 11.5 MB | 174 MB |
+| YAML | 54 ms | 36 ms | 514 ms | 575 ms | 8.9 MB | 161 MB |
+| TOML | 54 ms | 68 ms | 493 ms | 594 ms | 8.9 MB | 161 MB |
+| INI | 44 ms | 128 ms | 558 ms | 1252 ms | 8.3 MB | 252 MB |
+| XML | 297 ms | 287 ms | 2649 ms | 2773 ms | 14.8 MB | 804 MB |
 
 ## Share columns with a schema
 
@@ -356,81 +461,6 @@ public partial class Item : Resource
 ```csharp
 var items = new DataTable { Schema = DataTableSchema.CreateFromClass("Item") };
 ```
-
-## Your own storage
-
-The cells of a table can live somewhere else, for example in a file you read on demand or in a database. Extend `DataTable` and override its storage methods; the columns still come from the schema. Override all of them.
-
-| Method | Does |
-|---|---|
-| `_get_row_count()` | the number of rows |
-| `_has_cell(row, column)`, `_get_cell(row, column)` | read a cell |
-| `_set_cell(row, column, value)`, `_erase_cell(row, column)` | write a cell (the value has the column type) |
-| `_insert_rows(row, count)`, `_remove_rows(row, count)` | rows; inserted cells are absent |
-| `_insert_column(column)`, `_remove_column(column)` | columns; the field is already (still) in the schema |
-
-**GDScript**
-```gdscript
-class RowsTable extends DataTable:
-	var cells: Array[Dictionary] = []
-
-	func _get_row_count() -> int:
-		return cells.size()
-
-	func _get_cell(row: int, column: int) -> Variant:
-		return cells[row][column]
-
-	func _has_cell(row: int, column: int) -> bool:
-		return cells[row].has(column)
-
-	func _set_cell(row: int, column: int, value: Variant) -> void:
-		cells[row][column] = value
-
-	func _erase_cell(row: int, column: int) -> void:
-		cells[row].erase(column)
-
-	func _insert_rows(row: int, count: int) -> void:
-		for index in count:
-			cells.insert(row, {})
-
-	func _remove_rows(row: int, count: int) -> void:
-		for index in count:
-			cells.remove_at(row)
-```
-
-**C#**
-```csharp
-public partial class RowsTable : DataTable
-{
-    public Array<Dictionary> Cells { get; } = [];
-
-    public override int _GetRowCount() => Cells.Count;
-    public override Variant _GetCell(int row, int column) => Cells[row][column];
-    public override bool _HasCell(int row, int column) => Cells[row].ContainsKey(column);
-    public override void _SetCell(int row, int column, Variant value) => Cells[row][column] = value;
-    public override void _EraseCell(int row, int column) => Cells[row].Remove(column);
-    // _InsertRows, _RemoveRows, _InsertColumn, _RemoveColumn as in the test project.
-}
-```
-
-**C++ (GDExtension)**
-```cpp
-class RowsTable : public DataTable {
-	GDCLASS(RowsTable, DataTable);
-	TypedArray<Dictionary> cells;
-
-protected:
-	static void _bind_methods() {}
-
-public:
-	int _get_row_count() const override { return cells.size(); }
-	Variant _get_cell(int p_row, int p_column) const override { return Dictionary(cells[p_row])[p_column]; }
-	bool _has_cell(int p_row, int p_column) const override { return Dictionary(cells[p_row]).has(p_column); }
-	// _set_cell, _erase_cell, _insert_rows, _remove_rows, _insert_column, _remove_column likewise.
-};
-```
-
-`sort_rows()`, `find_rows()`, `get_column_values()`, the conversions and the signals work on top of these methods. `sort_rows()` rewrites the cells in place with `_set_cell()` and `_erase_cell()`; it does not remove and insert rows.
 
 ## Grid: header editing, filter, drops and enums
 
@@ -511,7 +541,7 @@ Windows, release editor build with tests, one run.
 |---|---|---|
 | Append rows (`add_row()`, 3 cells set per row) | 100k rows × 10 columns | 118.6 ms |
 | `create_from_records()` | 100k × 3 | 109.3 ms |
-| `create_from_csv()` | 100k × 3 | 48.1 ms |
+| `create_from_csv()` (removed in #526) | 100k × 3 | 48.1 ms |
 | `sort_rows()` by an `int` column | 100k rows | 58.5 ms |
 | `get_column_values()` | 100k rows | < 0.1 ms |
 | Save `.tres` | 100k × 3 | 112.2 ms |
@@ -530,3 +560,4 @@ Windows 11, AMD Ryzen 9 9900X, editor build with tests and .NET, one run. 10 tex
 | `set_cell()` for every cell | 100k | 867 ms | 888 ms |
 | `get_cell()` for every cell (1.1M) | 100k | 298 ms | 252 ms |
 | `get_column_values()` of 11 text columns | 100k | < 0.1 ms | 137-193 ms |
+

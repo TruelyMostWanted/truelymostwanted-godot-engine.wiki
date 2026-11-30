@@ -1,8 +1,8 @@
 # SerializerOptions
 
-**Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+**Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-Typed options of the text formats of [ResourceTextSerializer](Class-ResourceTextSerializer).
+Typed options of the text formats of [ResourceTextSerializer](https://docs.godotengine.org/en/stable/classes/class_resourcetextserializer.html).
 
 <!-- toc -->
 **Contents**
@@ -12,6 +12,8 @@ Typed options of the text formats of [ResourceTextSerializer](Class-ResourceText
 3\. [Properties](#properties)<br>
 4\. [Enumerations](#enumerations)<br>
 &emsp;4.1\. [enum IniValueStyle](#enum-inivaluestyle)<br>
+&emsp;4.2\. [enum XmlCellStyle](#enum-xmlcellstyle)<br>
+&emsp;4.3\. [enum SqliteMode](#enum-sqlitemode)<br>
 5\. [Property Descriptions](#property-descriptions)<br>
 &emsp;5.1\. [csv_delimiter](#csv_delimiter)<br>
 &emsp;5.2\. [csv_headers](#csv_headers)<br>
@@ -20,16 +22,21 @@ Typed options of the text formats of [ResourceTextSerializer](Class-ResourceText
 &emsp;5.5\. [full_precision_floats](#full_precision_floats)<br>
 &emsp;5.6\. [include_type_marker](#include_type_marker)<br>
 &emsp;5.7\. [indent](#indent)<br>
-&emsp;5.8\. [ini_value_style](#ini_value_style)<br>
-&emsp;5.9\. [sort_keys](#sort_keys)<br>
-&emsp;5.10\. [xml_declaration](#xml_declaration)
+&emsp;5.8\. [infer_types](#infer_types)<br>
+&emsp;5.9\. [ini_list_separator](#ini_list_separator)<br>
+&emsp;5.10\. [ini_value_style](#ini_value_style)<br>
+&emsp;5.11\. [json_root_key](#json_root_key)<br>
+&emsp;5.12\. [sort_keys](#sort_keys)<br>
+&emsp;5.13\. [sqlite_mode](#sqlite_mode)<br>
+&emsp;5.14\. [xml_cell_style](#xml_cell_style)<br>
+&emsp;5.15\. [xml_declaration](#xml_declaration)
 <!-- /toc -->
 
 ## Description
 
-`SerializerOptions` holds the options of [`ResourceTextSerializer.serialize()`](Class-ResourceTextSerializer#serialize), [`ResourceTextSerializer.deserialize()`](Class-ResourceTextSerializer#deserialize), [`ResourceTextSerializer.resource_to_dictionary()`](Class-ResourceTextSerializer#resource_to_dictionary) and [`TOML.serialize()`](Class-TOML#serialize). It is a [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html), so a set of options can be edited in the Inspector and saved as a preset (`.tres`) that gives the same output when loaded again.
+`SerializerOptions` holds the options of `ResourceTextSerializer.serialize()`, `ResourceTextSerializer.deserialize()`, `ResourceTextSerializer.resource_to_dictionary()` and `TOML.serialize()`. It is a [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html), so a set of options can be edited in the Inspector and saved as a preset (`.tres`) that gives the same output when loaded again.
 
-`SerializerOptions.new()` has the class defaults, which are the same as the defaults of the project settings under `filesystem/resources/text_formats/`. Passing `null` instead uses the current values of these project settings, like [ResourceSaver](Class-ResourceSaver) and [ResourceLoader](Class-ResourceLoader) do. Options that a format does not use are ignored.
+`SerializerOptions.new()` has the class defaults, which are the same as the defaults of the project settings under `filesystem/resources/text_formats/`. Passing `null` instead uses the current values of these project settings, like [ResourceSaver](https://docs.godotengine.org/en/stable/classes/class_resourcesaver.html) and [ResourceLoader](https://docs.godotengine.org/en/stable/classes/class_resourceloader.html) do. Options that a format does not use are ignored. The editor's save dialogs do not offer the text formats (see [ResourceTextSerializer](https://docs.godotengine.org/en/stable/classes/class_resourcetextserializer.html)); write them with `ResourceSaver.save()` and a path with the format's extension.
 
 **GDScript**
 ```gdscript
@@ -83,8 +90,13 @@ Formats with options of their own extend this class (for example `class_name MyF
 | `bool` | [full_precision_floats](#full_precision_floats) | `false` |
 | `bool` | [include_type_marker](#include_type_marker) | `true` |
 | `String` | [indent](#indent) | `"  "` |
+| `bool` | [infer_types](#infer_types) | `true` |
+| `String` | [ini_list_separator](#ini_list_separator) | `"."` |
 | `IniValueStyle` | [ini_value_style](#ini_value_style) | `1` |
+| `bool` | [json_root_key](#json_root_key) | `false` |
 | `bool` | [sort_keys](#sort_keys) | `false` |
+| `SqliteMode` | [sqlite_mode](#sqlite_mode) | `0` |
+| `XmlCellStyle` | [xml_cell_style](#xml_cell_style) | `0` |
 | `bool` | [xml_declaration](#xml_declaration) | `true` |
 
 ## Enumerations
@@ -96,6 +108,22 @@ Formats with options of their own extend this class (for example `class_name MyF
 | `INI_VALUE_STYLE_PLAIN` | 0 | INI values are plain text without type syntax (`name=Ann`, `size=1, 2`, `color=#ff0000ff`), readable by other tools. |
 | `INI_VALUE_STYLE_GODOT_VARIANT` | 1 | INI values use Godot's Variant syntax like [ConfigFile](https://docs.godotengine.org/en/stable/classes/class_configfile.html): strings are quoted, other types use their constructor (`Vector2(1, 2)`). |
 | `INI_VALUE_STYLE_MAX` | 2 | Represents the size of the `IniValueStyle` enum. |
+
+### enum XmlCellStyle
+
+| Constant | Value | Description |
+|---|---|---|
+| `XML_CELL_STYLE_ELEMENTS` | 0 | One child element per cell: `<Item><Id>1</Id></Item>`. |
+| `XML_CELL_STYLE_ATTRIBUTES` | 1 | One attribute per cell: `<Item Id="1"/>`. |
+| `XML_CELL_STYLE_MAX` | 2 | The number of cell styles. |
+
+### enum SqliteMode
+
+| Constant | Value | Description |
+|---|---|---|
+| `SQLITE_MODE_REPLACE` | 0 | Drop the table and create it again. |
+| `SQLITE_MODE_APPEND` | 1 | Create the table if it is missing and insert the rows. |
+| `SQLITE_MODE_MAX` | 2 | The number of SQLite modes. |
 
 ## Property Descriptions
 
@@ -139,7 +167,7 @@ All formats: vectors, rectangles, transforms and colors hold 32-bit floats. If `
 - `void set_include_type_marker(value: bool)`
 - `bool is_include_type_marker()`
 
-JSON, INI, XML and TOML: if `true`, the class of the root resource is written (`"$type"`, the XML attribute `type`). If `false`, it is left out, for example for data sent to a server that knows the type; such text must be read with a type hint (the `type_hint` argument of [`ResourceTextSerializer.deserialize()`](Class-ResourceTextSerializer#deserialize)), and [ResourceLoader](Class-ResourceLoader) does not recognize it as a resource file. Nested resources whose class differs from the declared type always keep their type.
+JSON, INI, XML and TOML: if `true`, the class of the root resource is written (`"$type"`, the XML attribute `type`). If `false`, it is left out, for example for data sent to a server that knows the type; such text must be read with a type hint (the `type_hint` argument of `ResourceTextSerializer.deserialize()`), and [ResourceLoader](https://docs.godotengine.org/en/stable/classes/class_resourceloader.html) does not recognize it as a resource file. Nested resources whose class differs from the declared type always keep their type.
 
 ### indent
 `String` **indent** = `"  "`
@@ -148,6 +176,20 @@ JSON, INI, XML and TOML: if `true`, the class of the root resource is written (`
 
 JSON and XML: the indentation of one level. An empty string writes JSON on one line and XML without line breaks. INI, CSV and TOML ignore it.
 
+### infer_types
+`bool` **infer_types** = `true`
+- `void set_infer_types(value: bool)`
+- `bool is_infer_types()`
+
+If `true`, `DataTable.create_from_text()` gives the text cells of CSV, INI and XML columns without a schema the type of their literals: `int`, `float`, `bool`, else [String](https://docs.godotengine.org/en/stable/classes/class_string.html). If `false`, such columns are [String](https://docs.godotengine.org/en/stable/classes/class_string.html) columns.
+
+### ini_list_separator
+`String` **ini_list_separator** = `"."`
+- `void set_ini_list_separator(value: String)`
+- `String get_ini_list_separator()`
+
+The separator between the table name and the row in the INI sections of a [DataTable](https://docs.godotengine.org/en/stable/classes/class_datatable.html) (`[Items.0]`). Readers accept `.` and `/`.
+
 ### ini_value_style
 `IniValueStyle` **ini_value_style** = `1`
 - `void set_ini_value_style(value: IniValueStyle)`
@@ -155,12 +197,33 @@ JSON and XML: the indentation of one level. An empty string writes JSON on one l
 
 INI: the syntax of written values. `INI_VALUE_STYLE_GODOT_VARIANT` uses the Variant syntax of [ConfigFile](https://docs.godotengine.org/en/stable/classes/class_configfile.html) (`name="Ann"`, `size=Vector2(1, 2)`); `INI_VALUE_STYLE_PLAIN` writes values without type syntax (`name=Ann`, `size=1, 2`), so players and other tools can edit them. Both styles are read.
 
+### json_root_key
+`bool` **json_root_key** = `false`
+- `void set_json_root_key(value: bool)`
+- `bool is_json_root_key()`
+
+If `true`, `DataTable.to_text()` writes the JSON records under the table name (`{"Items": [...]}`) instead of a list at the root.
+
 ### sort_keys
 `bool` **sort_keys** = `false`
 - `void set_sort_keys(value: bool)`
 - `bool is_sort_keys()`
 
 JSON, INI, XML and TOML: if `true`, the keys of every object, section and element are written in alphabetical order (also the keys of [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) properties), which keeps diffs in version control small. If `false`, properties are written in property order. CSV columns always keep the property order.
+
+### sqlite_mode
+`SqliteMode` **sqlite_mode** = `0`
+- `void set_sqlite_mode(value: SqliteMode)`
+- `SqliteMode get_sqlite_mode()`
+
+What `DataTable.save()` does with an existing table of the same name in an SQLite database: replace it, or append the rows.
+
+### xml_cell_style
+`XmlCellStyle` **xml_cell_style** = `0`
+- `void set_xml_cell_style(value: XmlCellStyle)`
+- `XmlCellStyle get_xml_cell_style()`
+
+How `DataTable.to_text()` writes the cells of a row in XML: one child element per cell, or one attribute per cell. Readers accept both.
 
 ### xml_declaration
 `bool` **xml_declaration** = `true`

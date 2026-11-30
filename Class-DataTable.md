@@ -17,6 +17,7 @@ A table of typed columns described by a [DataTableSchema](https://docs.godotengi
 &emsp;4.4\. [rows_removed(row: `int`, count: `int`)](#rows_removedrow-int-count-int)<br>
 5\. [Enumerations](#enumerations)<br>
 &emsp;5.1\. [enum SortOrder](#enum-sortorder)<br>
+&emsp;5.2\. [enum Format](#enum-format)<br>
 6\. [Property Descriptions](#property-descriptions)<br>
 &emsp;6.1\. [columns](#columns)<br>
 &emsp;6.2\. [row_name](#row_name)<br>
@@ -24,57 +25,53 @@ A table of typed columns described by a [DataTableSchema](https://docs.godotengi
 &emsp;6.4\. [schema](#schema)<br>
 &emsp;6.5\. [table_name](#table_name)<br>
 7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [_erase_cell](#_erase_cell)<br>
-&emsp;7.2\. [_get_cell](#_get_cell)<br>
-&emsp;7.3\. [_get_row_count](#_get_row_count)<br>
-&emsp;7.4\. [_get_sorted_rows](#_get_sorted_rows)<br>
-&emsp;7.5\. [_has_cell](#_has_cell)<br>
-&emsp;7.6\. [_insert_column](#_insert_column)<br>
-&emsp;7.7\. [_insert_rows](#_insert_rows)<br>
-&emsp;7.8\. [_remove_column](#_remove_column)<br>
-&emsp;7.9\. [_remove_rows](#_remove_rows)<br>
-&emsp;7.10\. [_rename_column](#_rename_column)<br>
-&emsp;7.11\. [_retype_column](#_retype_column)<br>
-&emsp;7.12\. [_set_cell](#_set_cell)<br>
-&emsp;7.13\. [add_column](#add_column)<br>
-&emsp;7.14\. [add_columns](#add_columns)<br>
-&emsp;7.15\. [add_row](#add_row)<br>
-&emsp;7.16\. [add_rows](#add_rows)<br>
-&emsp;7.17\. [clear_rows](#clear_rows)<br>
-&emsp;7.18\. [create_from_csv](#create_from_csv)<br>
-&emsp;7.19\. [create_from_records](#create_from_records)<br>
-&emsp;7.20\. [erase_cell](#erase_cell)<br>
-&emsp;7.21\. [find_column](#find_column)<br>
-&emsp;7.22\. [find_row](#find_row)<br>
-&emsp;7.23\. [find_rows](#find_rows)<br>
-&emsp;7.24\. [get_cell](#get_cell)<br>
-&emsp;7.25\. [get_column_count](#get_column_count)<br>
-&emsp;7.26\. [get_column_name](#get_column_name)<br>
-&emsp;7.27\. [get_column_type](#get_column_type)<br>
-&emsp;7.28\. [get_column_types](#get_column_types)<br>
-&emsp;7.29\. [get_column_values](#get_column_values)<br>
-&emsp;7.30\. [get_row](#get_row)<br>
-&emsp;7.31\. [get_row_count](#get_row_count)<br>
-&emsp;7.32\. [get_sorted_rows](#get_sorted_rows)<br>
-&emsp;7.33\. [has_cell](#has_cell)<br>
-&emsp;7.34\. [insert_row](#insert_row)<br>
-&emsp;7.35\. [insert_rows](#insert_rows)<br>
-&emsp;7.36\. [remove_column](#remove_column)<br>
-&emsp;7.37\. [remove_rows](#remove_rows)<br>
-&emsp;7.38\. [rename_column](#rename_column)<br>
-&emsp;7.39\. [set_cell](#set_cell)<br>
-&emsp;7.40\. [set_column_type](#set_column_type)<br>
-&emsp;7.41\. [set_row](#set_row)<br>
-&emsp;7.42\. [sort_rows](#sort_rows)<br>
-&emsp;7.43\. [to_csv](#to_csv)<br>
-&emsp;7.44\. [validate](#validate)
+&emsp;7.1\. [add_column](#add_column)<br>
+&emsp;7.2\. [add_columns](#add_columns)<br>
+&emsp;7.3\. [add_row](#add_row)<br>
+&emsp;7.4\. [add_rows](#add_rows)<br>
+&emsp;7.5\. [clear_rows](#clear_rows)<br>
+&emsp;7.6\. [create_from_bytes](#create_from_bytes)<br>
+&emsp;7.7\. [create_from_records](#create_from_records)<br>
+&emsp;7.8\. [create_from_text](#create_from_text)<br>
+&emsp;7.9\. [erase_cell](#erase_cell)<br>
+&emsp;7.10\. [find_column](#find_column)<br>
+&emsp;7.11\. [find_row](#find_row)<br>
+&emsp;7.12\. [find_rows](#find_rows)<br>
+&emsp;7.13\. [get_cell](#get_cell)<br>
+&emsp;7.14\. [get_column_count](#get_column_count)<br>
+&emsp;7.15\. [get_column_name](#get_column_name)<br>
+&emsp;7.16\. [get_column_type](#get_column_type)<br>
+&emsp;7.17\. [get_column_types](#get_column_types)<br>
+&emsp;7.18\. [get_column_values](#get_column_values)<br>
+&emsp;7.19\. [get_format_issue](#get_format_issue)<br>
+&emsp;7.20\. [get_row](#get_row)<br>
+&emsp;7.21\. [get_row_count](#get_row_count)<br>
+&emsp;7.22\. [get_sorted_rows](#get_sorted_rows)<br>
+&emsp;7.23\. [has_cell](#has_cell)<br>
+&emsp;7.24\. [insert_row](#insert_row)<br>
+&emsp;7.25\. [insert_rows](#insert_rows)<br>
+&emsp;7.26\. [load](#load)<br>
+&emsp;7.27\. [load_table](#load_table)<br>
+&emsp;7.28\. [remove_column](#remove_column)<br>
+&emsp;7.29\. [remove_rows](#remove_rows)<br>
+&emsp;7.30\. [rename_column](#rename_column)<br>
+&emsp;7.31\. [save](#save)<br>
+&emsp;7.32\. [set_cell](#set_cell)<br>
+&emsp;7.33\. [set_column_type](#set_column_type)<br>
+&emsp;7.34\. [set_row](#set_row)<br>
+&emsp;7.35\. [sort_rows](#sort_rows)<br>
+&emsp;7.36\. [to_bytes](#to_bytes)<br>
+&emsp;7.37\. [to_text](#to_text)<br>
+&emsp;7.38\. [validate](#validate)
 <!-- /toc -->
 
 ## Description
 
 A `DataTable` holds rows and columns of data, for example the items of a game, the rows of a [CSV](https://docs.godotengine.org/en/stable/classes/class_csv.html) file or the records of a JSON array. Each column is a [DataTableColumn](https://docs.godotengine.org/en/stable/classes/class_datatablecolumn.html) of `schema`: its name, its `Variant.Type` and its rules. Cells are converted to the column type when they are set: text and numbers convert, as `"42"` or `42.0` in an `int` column, and any value becomes text in a [String](https://docs.godotengine.org/en/stable/classes/class_string.html) column.
 
-Cells are stored per column (Structure of Arrays): an `int`, `float`, [String](https://docs.godotengine.org/en/stable/classes/class_string.html) or `bool` column is one packed array, any other type (and a column without a fixed type, `TYPE_NIL`) is an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html). `get_column_values()` returns a packed column without copying it, for fast reads in games.
+Cells are stored per column (Structure of Arrays): an `int`, `float` or `bool` column is one packed array, a [String](https://docs.godotengine.org/en/stable/classes/class_string.html) or [StringName](https://docs.godotengine.org/en/stable/classes/class_stringname.html) column is one block of UTF-8 text plus a 4-byte offset per row (the storage of [LocalizationCatalog](https://docs.godotengine.org/en/stable/classes/class_localizationcatalog.html)), any other type (and a column without a fixed type, `TYPE_NIL`) is an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html). `get_column_values()` returns a numeric column without copying it, for fast reads in games.
+
+**Performance:** a text cell costs its UTF-8 bytes plus 4 bytes instead of a [String](https://docs.godotengine.org/en/stable/classes/class_string.html) of 4 bytes per character with its own allocation (about a quarter of the memory for 40 characters of Latin text). Reading a text cell decodes it into a new [String](https://docs.godotengine.org/en/stable/classes/class_string.html); reading a [StringName](https://docs.godotengine.org/en/stable/classes/class_stringname.html) cell also interns it, so read a [StringName](https://docs.godotengine.org/en/stable/classes/class_stringname.html) column once and keep the values when you look them up often.
 
 A row does not need to have every cell. A cell that is not set is absent: `has_cell()` returns `false`, `get_cell()` returns `null`, and `get_row()` and `rows` leave its key out. So records with optional keys keep their shape in a round trip, and `null` stays a value of its own in a column without a fixed type.
 
@@ -123,9 +120,9 @@ table.RowsInserted += (row, count) => GD.Print($"{count} rows inserted at {row}"
 
 **Columns and schema:** a new table has no `schema` (`null`); the first column (`add_column()`, `add_columns()` or `columns`) creates the table's own schema. Assign a saved [DataTableSchema](https://docs.godotengine.org/en/stable/classes/class_datatableschema.html) to share the columns between tables. Changing the columns (through `columns` or the schema: adding, removing or retyping a [DataTableColumn](https://docs.godotengine.org/en/stable/classes/class_datatablecolumn.html)) updates the table: cells follow their column, or a column of the same name.
 
-**Other storage:** by default the cells live in memory. A script, a GDExtension or an engine subclass can override `_get_row_count()`, `_get_cell()`, `_has_cell()`, `_set_cell()`, `_erase_cell()`, `_insert_rows()`, `_remove_rows()`, `_insert_column()` and `_remove_column()` to expose the data of another source, such as a file or a database, without copying it. Override all of them; the columns still come from `schema`. A source that can rename or retype a column in place (a column of a file) also overrides `_rename_column()` and `_retype_column()`.
+**Conversion:** `create_from_records()` and `rows` convert from and to an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) records.
 
-**Conversion:** `create_from_records()` and `rows` convert from and to an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) records (JSON, YAML, TOML), `create_from_csv()` and `to_csv()` from and to a [CSV](https://docs.godotengine.org/en/stable/classes/class_csv.html) resource.
+**Formats:** `to_text()`, `to_bytes()`, `save()` and `create_from_text()`, `create_from_bytes()`, `load()`, `load_table()` write and read the table as JSON, CSV, INI, XML, YAML, TOML and SQLite, one codec per format (YAML, TOML and SQLite come from their modules). `get_format_issue()` tells whether a table fits a format.
 
 ## Properties
 
@@ -141,25 +138,14 @@ table.RowsInserted += (row, count) => GD.Print($"{count} rows inserted at {row}"
 
 | Return | Signature |
 |---|---|
-| `void` | [_erase_cell](#_erase_cell)(row: `int`, column: `int`) virtual |
-| `Variant` | [_get_cell](#_get_cell)(row: `int`, column: `int`) virtual const |
-| `int` | [_get_row_count](#_get_row_count)() virtual const |
-| `PackedInt32Array` | [_get_sorted_rows](#_get_sorted_rows)(column: `int`, order: `int`) virtual const |
-| `bool` | [_has_cell](#_has_cell)(row: `int`, column: `int`) virtual const |
-| `void` | [_insert_column](#_insert_column)(column: `int`) virtual |
-| `void` | [_insert_rows](#_insert_rows)(row: `int`, count: `int`) virtual |
-| `void` | [_remove_column](#_remove_column)(column: `int`) virtual |
-| `void` | [_remove_rows](#_remove_rows)(row: `int`, count: `int`) virtual |
-| `void` | [_rename_column](#_rename_column)(column: `int`, name: `StringName`) virtual |
-| `bool` | [_retype_column](#_retype_column)(column: `int`, type: `int`) virtual |
-| `void` | [_set_cell](#_set_cell)(row: `int`, column: `int`, value: `Variant`) virtual |
 | `void` | [add_column](#add_column)(name: `StringName`, type: `Variant.Type` = `0`, at: `int` = `-1`) |
 | `void` | [add_columns](#add_columns)(columns: `Dictionary`) |
 | `void` | [add_row](#add_row)(values: `Dictionary` = `{}`) |
 | `void` | [add_rows](#add_rows)(rows: `Dictionary[]`) |
 | `void` | [clear_rows](#clear_rows)() |
-| `DataTable` | [create_from_csv](#create_from_csv)(csv: `CSV`, schema: `DataTableSchema` = `null`) static |
+| `DataTable` | [create_from_bytes](#create_from_bytes)(bytes: `PackedByteArray`, format: `Format`, schema: `DataTableSchema` = `null`, options: `SerializerOptions` = `null`) static |
 | `DataTable` | [create_from_records](#create_from_records)(records: `Array`) static |
+| `DataTable` | [create_from_text](#create_from_text)(text: `String`, format: `Format`, schema: `DataTableSchema` = `null`, options: `SerializerOptions` = `null`) static |
 | `void` | [erase_cell](#erase_cell)(row: `int`, column: `int`) |
 | `int` | [find_column](#find_column)(name: `StringName`) const |
 | `int` | [find_row](#find_row)(key: `Variant`) const |
@@ -170,20 +156,25 @@ table.RowsInserted += (row, count) => GD.Print($"{count} rows inserted at {row}"
 | `Variant.Type` | [get_column_type](#get_column_type)(column: `int`) const |
 | `Dictionary` | [get_column_types](#get_column_types)() const |
 | `Variant` | [get_column_values](#get_column_values)(column: `int`) const |
+| `String` | [get_format_issue](#get_format_issue)(format: `Format`) const |
 | `Dictionary` | [get_row](#get_row)(row: `int`) const |
 | `int` | [get_row_count](#get_row_count)() const |
 | `PackedInt32Array` | [get_sorted_rows](#get_sorted_rows)(column: `int`, order: `SortOrder` = `0`) const |
 | `bool` | [has_cell](#has_cell)(row: `int`, column: `int`) const |
 | `void` | [insert_row](#insert_row)(at: `int`, values: `Dictionary` = `{}`) |
 | `void` | [insert_rows](#insert_rows)(at: `int`, rows: `Dictionary[]`) |
+| `Error` | [load](#load)(path: `String`, options: `SerializerOptions` = `null`) |
+| `DataTable` | [load_table](#load_table)(path: `String`, schema: `DataTableSchema` = `null`, options: `SerializerOptions` = `null`) static |
 | `void` | [remove_column](#remove_column)(column: `int`) |
 | `void` | [remove_rows](#remove_rows)(at: `int`, count: `int` = `1`) |
 | `void` | [rename_column](#rename_column)(column: `int`, name: `StringName`) |
+| `Error` | [save](#save)(path: `String`, options: `SerializerOptions` = `null`) const |
 | `void` | [set_cell](#set_cell)(row: `int`, column: `int`, value: `Variant`) |
 | `DataTableValidation` | [set_column_type](#set_column_type)(column: `int`, type: `Variant.Type`) |
 | `void` | [set_row](#set_row)(row: `int`, values: `Dictionary`) |
 | `void` | [sort_rows](#sort_rows)(column: `int`, order: `SortOrder` = `0`) |
-| `CSV` | [to_csv](#to_csv)() const |
+| `PackedByteArray` | [to_bytes](#to_bytes)(format: `Format`, options: `SerializerOptions` = `null`) const |
+| `String` | [to_text](#to_text)(format: `Format`, options: `SerializerOptions` = `null`) const |
 | `DataTableValidation` | [validate](#validate)(options: `DataTableValidationOptions` = `null`) const |
 
 ## Signals
@@ -213,6 +204,20 @@ Emitted after `count` rows starting at `row` were removed.
 | `SORT_ORDER_ASCENDING` | 0 | Smallest value first. |
 | `SORT_ORDER_DESCENDING` | 1 | Largest value first. |
 
+### enum Format
+
+| Constant | Value | Description |
+|---|---|---|
+| `FORMAT_JSON` | 0 | JSON: a list of records. |
+| `FORMAT_CSV` | 1 | CSV: a header line and one line per row (`.csv`, `.tsv`). |
+| `FORMAT_INI` | 2 | INI: one section per row (`.ini`, `.cfg`). |
+| `FORMAT_XML` | 3 | XML: a root element with one element per row. |
+| `FORMAT_YAML` | 4 | YAML: the table name with a list of records (module `yaml`). |
+| `FORMAT_TOML` | 5 | TOML: an array of tables (module `toml`). |
+| `FORMAT_BINARY` | 6 | Binary table file. Has no codec yet. |
+| `FORMAT_SQLITE` | 7 | SQLite: a table of a database (`.db`, `.sqlite`); as text an SQL script (module `sqlite`). |
+| `FORMAT_MAX` | 8 | The number of formats. |
+
 ## Property Descriptions
 
 ### columns
@@ -220,7 +225,7 @@ Emitted after `count` rows starting at `row` were removed.
 - `void set_columns(value: DataTableColumn[])`
 - `DataTableColumn[] get_columns()`
 
-The columns of the table, in order: the `DataTableSchema.columns` of `schema`. Setting them sets the columns of the schema (creating the table's own schema if it has none); cells of a column that stays, or of a column with the same name, are kept and converted. The getter returns a copy of the list, so change it and assign it back.
+The columns of the table, in order: the `DataTableSchema.columns` of `schema`. Setting them prints an error and changes nothing if an entry is `null` or two columns have the same name; otherwise it sets the columns of the schema (creating the table's own schema if it has none); cells of a column that stays, or of a column with the same name, are kept and converted. The getter returns a copy of the list, so change it and assign it back.
 
 **Note:** Not saved on its own: the columns are saved with `schema`.
 
@@ -236,14 +241,14 @@ The name of one row, such as `Item`. Formats that name each row use it, such as 
 - `void set_rows(value: Dictionary[])`
 - `Dictionary[] get_rows()`
 
-Every row as a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) of column name and value, in row order; absent cells are left out. Setting it replaces all rows, like `clear_rows()` and then `add_rows()`. For scripts: the cells are stored per column, so reading this property builds every record.
+Every row as a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) of column name and value, in row order; absent cells are left out. Setting it replaces all rows, like `clear_rows()` and then `add_rows()`; it is not atomic: if a row has a value that does not convert, an error is printed and that cell stays absent, and a row key that is not a column is ignored. For scripts: the cells are stored per column, so reading this property builds every record.
 
 ### schema
 `DataTableSchema` **schema**
 - `void set_schema(value: DataTableSchema)`
 - `DataTableSchema get_schema()`
 
-The columns of the table: one [DataTableColumn](https://docs.godotengine.org/en/stable/classes/class_datatablecolumn.html) per column, in column order. `null` in a new table: the first `add_column()` (or `create_from_records()`, `create_from_csv()`) creates the table's own schema, which is copied with the table by `Resource.duplicate()`. Assign a saved [DataTableSchema](https://docs.godotengine.org/en/stable/classes/class_datatableschema.html) to share the columns between tables. When a schema is assigned, the cells of each column follow the field of the same name. Setting `null` removes all columns.
+The columns of the table: one [DataTableColumn](https://docs.godotengine.org/en/stable/classes/class_datatablecolumn.html) per column, in column order. `null` in a new table: the first `add_column()` (or `create_from_records()`, `create_from_text()`) creates the table's own schema, which is copied with the table by `Resource.duplicate()`. Assign a saved [DataTableSchema](https://docs.godotengine.org/en/stable/classes/class_datatableschema.html) to share the columns between tables. When a schema is assigned, the cells of each column follow the column of the same name. Setting `null` removes all columns.
 
 ### table_name
 `StringName` **table_name** = `&""`
@@ -253,66 +258,6 @@ The columns of the table: one [DataTableColumn](https://docs.godotengine.org/en/
 The name of the table, such as `Items`. Formats that name their tables use it, such as a YAML or TOML key, an XML root element or a database table. Empty: the format's default.
 
 ## Method Descriptions
-
-### _erase_cell
-`void` **_erase_cell**(row: `int`, column: `int`) virtual
-
-Storage: makes the cell absent. Called by `erase_cell()` and `set_row()` with valid indices for a present cell.
-
-### _get_cell
-`Variant` **_get_cell**(row: `int`, column: `int`) virtual const
-
-Storage: returns the value of a present cell, of the column type. Called with valid indices, only after `_has_cell()` returned `true`.
-
-### _get_row_count
-`int` **_get_row_count**() virtual const
-
-Storage: returns the number of rows.
-
-### _get_sorted_rows
-`PackedInt32Array` **_get_sorted_rows**(column: `int`, order: `int`) virtual const
-
-Returns the row order for `get_sorted_rows()`; `order` is a `SortOrder` value. Override it when the storage can sort itself (a database query, an index) instead of reading every cell through `_get_cell()`. Must return every row index exactly once. The default sorts stably by the cells, absent cells last.
-
-### _has_cell
-`bool` **_has_cell**(row: `int`, column: `int`) virtual const
-
-Storage: returns `true` if the cell is present, `false` if it is absent.
-
-### _insert_column
-`void` **_insert_column**(column: `int`) virtual
-
-Storage: inserts a column at `column` whose cells are all absent. The column is already in `schema` when this is called.
-
-### _insert_rows
-`void` **_insert_rows**(row: `int`, count: `int`) virtual
-
-Storage: inserts `count` rows at `row` whose cells are all absent. The rows at and after `row` move down.
-
-### _remove_column
-`void` **_remove_column**(column: `int`) virtual
-
-Storage: removes the cells of the column at `column`. The column is still in `schema` when this is called.
-
-### _remove_rows
-`void` **_remove_rows**(row: `int`, count: `int`) virtual
-
-Storage: removes `count` rows starting at `row`. The rows after them move up.
-
-### _rename_column
-`void` **_rename_column**(column: `int`, name: `StringName`) virtual
-
-Storage: renames the column at `column` to `name` in the storage, for example a header cell of a file. Called by `rename_column()` with valid arguments before the field in `schema` is renamed, so `get_column_name()` still returns the old name. The default does nothing: the in-memory cells do not store the name.
-
-### _retype_column
-`bool` **_retype_column**(column: `int`, type: `int`) virtual
-
-Storage: the type of the column at `column` changes to `type` (a `Variant.Type` value), through `set_column_type()`, `schema` or its field. `get_column_type()` still returns the old type. Return `true` if the storage converted its cells itself, so that a column of a file keeps its place; the cells are then read with `_get_cell()` as values of the new type, and the ones that do not convert are reported by `set_column_type()`. A script's `true` counts only if it also overrides `_get_cell()`, as the in-memory cells are stored by type. Return `false` (the default) to have the table take the cells out, call `_remove_column()` and `_insert_column()`, and put the cells back converted.
-
-### _set_cell
-`void` **_set_cell**(row: `int`, column: `int`, value: `Variant`) virtual
-
-Storage: sets the cell and makes it present. `value` is already converted to the column type.
 
 ### add_column
 `void` **add_column**(name: `StringName`, type: `Variant.Type` = `0`, at: `int` = `-1`)
@@ -324,7 +269,7 @@ Prints an error if the name is empty or already used, or if `type` is not a data
 ### add_columns
 `void` **add_columns**(columns: `Dictionary`)
 
-Adds one column per entry of `columns`, a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) of column name and `Variant.Type`, at the end and in order, like `add_column()`. If a name is empty or already used, or a type is not a data type, prints an error and adds no column.
+Adds one column per entry of `columns`, a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) of column name and `Variant.Type`, at the end and in order, like `add_column()`. If a key is not a [String](https://docs.godotengine.org/en/stable/classes/class_string.html), a name is empty or already used, or a type is not a data type, prints an error and adds no column.
 
 ### add_row
 `void` **add_row**(values: `Dictionary` = `{}`)
@@ -341,17 +286,36 @@ Appends one row per [Dictionary](https://docs.godotengine.org/en/stable/classes/
 
 Removes every row and keeps the columns. Emits `rows_removed` if the table had rows.
 
-### create_from_csv
-`DataTable` **create_from_csv**(csv: `CSV`, schema: `DataTableSchema` = `null`) static
+### create_from_bytes
+`DataTable` **create_from_bytes**(bytes: `PackedByteArray`, format: `Format`, schema: `DataTableSchema` = `null`, options: `SerializerOptions` = `null`) static
 
-Creates a table from the rows of `csv`. The columns are named after `CSV.header` (or `column_1`, `column_2`, … without one). The matching field of `schema` (by header name, or by position without a header) is copied into the table's schema with its type and rules; other columns are [String](https://docs.godotengine.org/en/stable/classes/class_string.html) columns.
-
-Cells are converted from text to the column type. An empty cell of a typed column, and a cell that does not convert, is absent; a warning reports the number of cells that do not convert.
+Like `create_from_text()`, from bytes: the database image for `FORMAT_SQLITE`, UTF-8 text for the text formats.
 
 ### create_from_records
 `DataTable` **create_from_records**(records: `Array`) static
 
 Creates a table from an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) records, such as a parsed JSON, YAML or TOML array. The columns are the keys of all records, in the order they first appear. A column gets the type of its values if they all have the same type; otherwise (also for `int` and `float` values together) it holds any [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html), so every value keeps its type. Keys that are not [String](https://docs.godotengine.org/en/stable/classes/class_string.html)s (YAML and TOML can have `int` keys) become [String](https://docs.godotengine.org/en/stable/classes/class_string.html) column names. A key that a record does not have is an absent cell, so `rows` gives back the same records.
+
+### create_from_text
+`DataTable` **create_from_text**(text: `String`, format: `Format`, schema: `DataTableSchema` = `null`, options: `SerializerOptions` = `null`) static
+
+Creates a table from `text` in `format`, or returns `null` and prints the error. The columns are those of the file, in order; `table_name` and `row_name` are the names found in the file.
+
+A column of `schema` with the same name is copied into the table's schema with its type and rules, and the cells are converted to its type. Other columns get the type of their cells: one type, or `float` for `int` and `float` cells. Text cells (CSV, INI, XML) count as the type of their literal (with `SerializerOptions.infer_types`); JSON numbers that are all whole become an `int` column. A cell that does not convert is absent; a warning reports how many.
+
+A dictionary of records (`{"sword": {...}}`) gives a first column `Key` with the dictionary keys, which becomes the schema's `DataTableSchema.key_column`. Records can be at the root or under one key (`{"Items": [...]}`); INI sections can be `[Items.0]` or `[Items/0]`; XML cells can be child elements or attributes.
+
+**GDScript**
+```gdscript
+var table = DataTable.create_from_text("[{\"Id\": 1, \"Name\": \"Sword\"}]", DataTable.FORMAT_JSON)
+print(table.get_cell(0, 1)) # Sword
+```
+
+**C#**
+```csharp
+var table = DataTable.CreateFromText("[{\"Id\": 1, \"Name\": \"Sword\"}]", DataTable.Format.Json);
+GD.Print(table.GetCell(0, 1)); // Sword
+```
 
 ### erase_cell
 `void` **erase_cell**(row: `int`, column: `int`)
@@ -366,7 +330,9 @@ Returns the index of the column named `name`, or `-1`.
 ### find_row
 `int` **find_row**(key: `Variant`) const
 
-Returns the first row whose cell in the `DataTableSchema.key_column` of `schema` is `key` (converted to the column type), or `-1`. The first call builds an index of the keys; every change of rows, cells or columns drops it, so lookups between changes are fast. Prints an error if the schema has no key column or the table has no column of that name.
+Returns the first row whose cell in the `DataTableSchema.key_column` of `schema` is `key` (converted to the column type), or `-1`. The first call builds an index of the keys; every change of rows, cells or columns drops it, so lookups between changes are fast, but a loop that alternates changes and lookups rebuilds it every time (it costs one pass over the rows, and a copy of the key column is kept until the next change). Prints an error if the schema has no key column or the table has no column of that name.
+
+**Note:** Not thread-safe: the index is built inside this method. Call it once before several threads read the table.
 
 ### find_rows
 `PackedInt32Array` **find_rows**(column: `int`, value: `Variant`) const
@@ -381,12 +347,12 @@ Returns the value of the cell, or `null` if it is absent. Use `has_cell()` to te
 ### get_column_count
 `int` **get_column_count**() const
 
-Returns the number of columns, the number of fields of `schema`.
+Returns the number of columns, the number of columns of `schema`.
 
 ### get_column_name
 `StringName` **get_column_name**(column: `int`) const
 
-Returns the name of the column, the `DataTableColumn.name` of its field.
+Returns the name of the column, the `DataTableColumn.name` of its column.
 
 ### get_column_type
 `Variant.Type` **get_column_type**(column: `int`) const
@@ -403,7 +369,12 @@ Returns the columns as a [Dictionary](https://docs.godotengine.org/en/stable/cla
 
 Returns the cells of `column` as one array: a [PackedInt64Array](https://docs.godotengine.org/en/stable/classes/class_packedint64array.html) for an `int` column, a [PackedFloat64Array](https://docs.godotengine.org/en/stable/classes/class_packedfloat64array.html) for a `float` column, a [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html) for a [String](https://docs.godotengine.org/en/stable/classes/class_string.html) column, a [PackedByteArray](https://docs.godotengine.org/en/stable/classes/class_packedbytearray.html) of `0` and `1` for a `bool` column, and an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) for any other column. Absent cells hold the default value of the type (`0`, `""`, `null`).
 
-For a table in memory, a packed column is shared with the table until the next change of the column: that change copies the column once while you still hold the returned array. An [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) column is always a copy. For a table with its own storage (see `_get_cell()`) the array is built from the cells.
+For a table in memory, a numeric or `bool` column is shared with the table until the next change of the column: that change copies the column once while you still hold the returned array. A text column is decoded into a new [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html) (an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of [StringName](https://docs.godotengine.org/en/stable/classes/class_stringname.html) for a [StringName](https://docs.godotengine.org/en/stable/classes/class_stringname.html) column), and an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) column is always a copy.
+
+### get_format_issue
+`String` **get_format_issue**(format: `Format`) const
+
+Returns an empty [String](https://docs.godotengine.org/en/stable/classes/class_string.html) if the table fits `format`; otherwise why not: the format has no codec in this build, or a column is nested ([Array](https://docs.godotengine.org/en/stable/classes/class_array.html), [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html)) and the format is flat (CSV, XML, SQLite store such cells as text), e.g. `column 'stats' is nested, CSV is flat`.
 
 ### get_row
 `Dictionary` **get_row**(row: `int`) const
@@ -418,7 +389,7 @@ Returns the number of rows.
 ### get_sorted_rows
 `PackedInt32Array` **get_sorted_rows**(column: `int`, order: `SortOrder` = `0`) const
 
-Returns the row indices in the order of the cells of `column`, without changing the data. The order is the one of `sort_rows()`: stable, absent cells last in both orders. [DataTableGrid](Class-DataTableGrid) uses it to sort its view.
+Returns the row indices in the order of the cells of `column`, without changing the data. The order is the one of `sort_rows()`: stable, absent cells last in both orders. [DataTableGrid](https://docs.godotengine.org/en/stable/classes/class_datatablegrid.html) uses it to sort its view.
 
 ### has_cell
 `bool` **has_cell**(row: `int`, column: `int`) const
@@ -435,10 +406,20 @@ Inserts a row at `at` (up to `get_row_count()`) with the cells in `values`, like
 
 Inserts one row per [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) of `rows` at `at` (up to `get_row_count()`), like `insert_row()`, and emits `rows_inserted` once. The rows at and after `at` move down.
 
+### load
+`Error` **load**(path: `String`, options: `SerializerOptions` = `null`)
+
+Replaces the columns and rows with the table of the file at `path`, in the format of its extension (`.json`, `.csv`, `.tsv`, `.ini`, `.cfg`, `.xml`, `.yaml`, `.yml`, `.toml`, `.db`, `.sqlite`). The current `schema` gives the types of the columns with the same name, as in `create_from_text()`; the table then has its own schema. `table_name` selects the table of a file with several (SQLite). On an error the table stays unchanged.
+
+### load_table
+`DataTable` **load_table**(path: `String`, schema: `DataTableSchema` = `null`, options: `SerializerOptions` = `null`) static
+
+Returns a new table loaded with `load()` from `path`, with the types of `schema`, or `null` on an error. `load(path, "DataTable")` does the same through the [ResourceLoader](https://docs.godotengine.org/en/stable/classes/class_resourceloader.html) for files that another loader owns (a `.csv` without the hint is a [CSV](https://docs.godotengine.org/en/stable/classes/class_csv.html)).
+
 ### remove_column
 `void` **remove_column**(column: `int`)
 
-Removes the column and its cells, and its field from `schema`.
+Removes the column and its cells, and its column from `schema`.
 
 ### remove_rows
 `void` **remove_rows**(at: `int`, count: `int` = `1`)
@@ -448,7 +429,12 @@ Removes `count` rows starting at `at`. Prints an error if a row is out of range.
 ### rename_column
 `void` **rename_column**(column: `int`, name: `StringName`)
 
-Renames the column (its field in `schema`). Prints an error if the name is empty or used by another column.
+Renames the column (its column in `schema`). Prints an error if the name is empty or used by another column.
+
+### save
+`Error` **save**(path: `String`, options: `SerializerOptions` = `null`) const
+
+Writes the table to `path` in the format of its extension, as `to_text()` or `to_bytes()`. A `.tsv` file uses tabs. SQLite writes into the database at `path`: `SerializerOptions.sqlite_mode` replaces the table `table_name` or appends to it; other tables stay. `ResourceSaver.save()` does the same for these extensions.
 
 ### set_cell
 `void` **set_cell**(row: `int`, column: `int`, value: `Variant`)
@@ -458,7 +444,7 @@ Sets the cell to `value`, converted to the column type (for example the text `"4
 ### set_column_type
 `DataTableValidation` **set_column_type**(column: `int`, type: `Variant.Type`)
 
-Changes the type of the column and converts its cells (text and numbers convert, as when a cell is set). Cells that do not convert become absent (a source that retypes in place, see `_retype_column()`, keeps them as they are); the returned [DataTableValidation](https://docs.godotengine.org/en/stable/classes/class_datatablevalidation.html) lists them as `DataTableValidation.ISSUE_KIND_TYPE_MISMATCH` with their row and column, so they can be shown or undone.
+Changes the type of the column and converts its cells (text and numbers convert, as when a cell is set). Cells that do not convert become absent; the returned [DataTableValidation](https://docs.godotengine.org/en/stable/classes/class_datatablevalidation.html) lists them as `DataTableValidation.ISSUE_KIND_TYPE_MISMATCH` with their row and column, so they can be shown or undone.
 
 ### set_row
 `void` **set_row**(row: `int`, values: `Dictionary`)
@@ -472,12 +458,33 @@ Sorts the rows by the cells of `column`. The sort is stable: rows with equal cel
 
 This changes the data. To show the rows in another order without changing them, use `get_sorted_rows()`.
 
-### to_csv
-`CSV` **to_csv**() const
+### to_bytes
+`PackedByteArray` **to_bytes**(format: `Format`, options: `SerializerOptions` = `null`) const
 
-Returns the table as a [CSV](https://docs.godotengine.org/en/stable/classes/class_csv.html) resource: the column names as `CSV.header` and one row of text per table row. Absent cells are empty; numbers, `bool`s and text are written plainly, other values with `var_to_str()`.
+Returns the table in `format` as bytes: the database image for `FORMAT_SQLITE`, the text of `to_text()` as UTF-8 for the text formats.
+
+### to_text
+`String` **to_text**(format: `Format`, options: `SerializerOptions` = `null`) const
+
+Returns the table in `format`. The text is canonical: no comments, the order and indent of `options`. Absent cells are left out (an empty CSV field, `NULL` in SQLite); an empty text in CSV is `""`. Cells of other types than `bool`, `int`, `float`, [String](https://docs.godotengine.org/en/stable/classes/class_string.html), [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) and [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) are written as Godot Variant text (e.g. `Vector2(1, 2)`); read back with a schema, every format restores the table exactly.
+
+The shapes: JSON a list of records (under `table_name` with `SerializerOptions.json_root_key`); CSV a header and one line per row; INI one section per row (`[Items.0]`, separator `SerializerOptions.ini_list_separator`); XML `<Items><Item><Id>1</Id>...` or attributes (`SerializerOptions.xml_cell_style`); YAML `Items:` with a list; TOML `[[Items]]`; SQLite a `CREATE TABLE` and one `INSERT` per row. A table whose first column is `Key` and the schema's key column is written as a dictionary of records in JSON, YAML, TOML and INI (`[Items.sword]`). Without `table_name`, the list is `Rows`, without `row_name` the XML row is `Row`.
+
+**GDScript**
+```gdscript
+var table = DataTable.load_table("res://data/items.yaml")
+table.save("user://items.toml")
+print(table.to_text(DataTable.FORMAT_CSV))
+```
+
+**C#**
+```csharp
+var table = DataTable.LoadTable("res://data/items.yaml");
+table.Save("user://items.toml");
+GD.Print(table.ToText(DataTable.Format.Csv));
+```
 
 ### validate
 `DataTableValidation` **validate**(options: `DataTableValidationOptions` = `null`) const
 
-Validates the rows against the rules of `schema` (required fields, unique values, ranges, enums, patterns) and returns every issue with its row. See `DataTableSchema.validate()`.
+Validates the rows against the rules of `schema` (required columns, unique values, ranges, enums, patterns) and returns every issue with its row. See `DataTableSchema.validate()`.
