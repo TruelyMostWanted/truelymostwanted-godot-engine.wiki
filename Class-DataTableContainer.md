@@ -1,0 +1,212 @@
+# DataTableContainer
+
+**Inherits:** [Container](https://docs.godotengine.org/en/stable/classes/class_container.html)
+
+A [DataTableGrid](https://docs.godotengine.org/en/stable/classes/class_datatablegrid.html) with a toolbar, a search field, a status bar and an empty-state text.
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+&emsp;4.1\. [redo_requested()](#redo_requested)<br>
+&emsp;4.2\. [undo_requested()](#undo_requested)<br>
+5\. [Enumerations](#enumerations)<br>
+&emsp;5.1\. [enum ToolbarButton (bitfield)](#enum-toolbarbutton-bitfield)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [editable](#editable)<br>
+&emsp;6.2\. [search_visible](#search_visible)<br>
+&emsp;6.3\. [status_bar_visible](#status_bar_visible)<br>
+&emsp;6.4\. [table](#table)<br>
+&emsp;6.5\. [toolbar_buttons](#toolbar_buttons)<br>
+&emsp;6.6\. [toolbar_visible](#toolbar_visible)<br>
+&emsp;6.7\. [undo_redo](#undo_redo)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [_get_status_text](#_get_status_text)<br>
+&emsp;7.2\. [get_grid](#get_grid)<br>
+&emsp;7.3\. [get_status_bar](#get_status_bar)<br>
+&emsp;7.4\. [get_toolbar](#get_toolbar)<br>
+&emsp;7.5\. [set_empty_text](#set_empty_text)<br>
+&emsp;7.6\. [set_redo_enabled](#set_redo_enabled)<br>
+&emsp;7.7\. [set_status_message](#set_status_message)<br>
+&emsp;7.8\. [set_undo_enabled](#set_undo_enabled)
+<!-- /toc -->
+
+## Description
+
+`DataTableContainer` lays out the parts a table usually needs around a [DataTableGrid](https://docs.godotengine.org/en/stable/classes/class_datatablegrid.html): a toolbar (add row, remove rows, undo, redo and your own buttons), a search field that filters the grid, the grid, a status bar ("12 / 340 rows, 2 selected" and a message) and a text that is shown while the table has no rows. The parts are internal children (not saved in scenes); use `get_grid()`, `get_toolbar()` and `get_status_bar()` to reach them.
+
+**Editing:** the container applies edits itself unless the grid's `DataTableGrid.commit_edits` is `false`. Without `undo_redo` the grid writes cells and columns and the container adds and removes rows. With `undo_redo` the container records every cell, paste, row and column edit as one undo step and turns `DataTableGrid.commit_edits` off while the history is set. Without a history and with `DataTableGrid.commit_edits` turned off, nothing is changed: the container only emits `undo_requested` and `redo_requested`, and the owner (for example a dock with its own history) answers the grid's signals (`DataTableGrid.row_add_requested`, `DataTableGrid.rows_removal_requested`, `DataTableGrid.column_edit_requested`).
+
+**Keys:** `Ctrl + F` focuses the search field, `Ctrl + G` asks for a row number and selects that row (as shown in the grid), `Ctrl + Z` undoes and `Ctrl + Shift + Z` (or `Ctrl + Y`) redoes. The keys work while the focus is inside the container; undo and redo are left to a text field that has the focus.
+
+**GDScript**
+```gdscript
+var table = DataTable.new()
+table.add_column(&"name", TYPE_STRING)
+table.add_column(&"hp", TYPE_INT)
+table.add_row({ "name": "Archer", "hp": 40 })
+
+var box = DataTableContainer.new()
+box.table = table
+box.undo_redo = UndoRedo.new()
+box.toolbar_buttons = DataTableContainer.TOOLBAR_ADD_ROW | DataTableContainer.TOOLBAR_REMOVE_ROWS | DataTableContainer.TOOLBAR_UNDO | DataTableContainer.TOOLBAR_REDO
+box.get_toolbar().add_child(Button.new())
+add_child(box)
+```
+
+**C#**
+```csharp
+var table = new DataTable();
+table.AddColumn("name", Variant.Type.String);
+table.AddColumn("hp", Variant.Type.Int);
+table.AddRow(new Godot.Collections.Dictionary { { "name", "Archer" }, { "hp", 40 } });
+
+var box = new DataTableContainer();
+box.Table = table;
+box.UndoRedo = new UndoRedo();
+box.ToolbarButtons = DataTableContainer.ToolbarButton.AddRow | DataTableContainer.ToolbarButton.RemoveRows | DataTableContainer.ToolbarButton.Undo | DataTableContainer.ToolbarButton.Redo;
+box.GetToolbar().AddChild(new Button());
+AddChild(box);
+```
+
+## Properties
+
+| Type | Name | Default |
+|---|---|---|
+| `bool` | [editable](#editable) | `true` |
+| `bool` | [search_visible](#search_visible) | `true` |
+| `bool` | [status_bar_visible](#status_bar_visible) | `true` |
+| `DataTable` | [table](#table) |  |
+| `ToolbarButton` | [toolbar_buttons](#toolbar_buttons) | `3` |
+| `bool` | [toolbar_visible](#toolbar_visible) | `true` |
+| `UndoRedo` | [undo_redo](#undo_redo) |  |
+
+## Methods
+
+| Return | Signature |
+|---|---|
+| `String` | [_get_status_text](#_get_status_text)() virtual const |
+| `DataTableGrid` | [get_grid](#get_grid)() const |
+| `HBoxContainer` | [get_status_bar](#get_status_bar)() const |
+| `HBoxContainer` | [get_toolbar](#get_toolbar)() const |
+| `void` | [set_empty_text](#set_empty_text)(text: `String`) |
+| `void` | [set_redo_enabled](#set_redo_enabled)(enabled: `bool`) |
+| `void` | [set_status_message](#set_status_message)(text: `String`) |
+| `void` | [set_undo_enabled](#set_undo_enabled)(enabled: `bool`) |
+
+## Signals
+
+### redo_requested()
+
+Emitted by `Ctrl + Shift + Z` and the redo button when there is no `undo_redo`; the owner answers with its own history.
+
+### undo_requested()
+
+Emitted by `Ctrl + Z` and the undo button when there is no `undo_redo`; the owner answers with its own history.
+
+## Enumerations
+
+### enum ToolbarButton (bitfield)
+
+| Constant | Value | Description |
+|---|---|---|
+| `TOOLBAR_ADD_ROW` | 1 | The toolbar button that adds a row after the selected cell. |
+| `TOOLBAR_REMOVE_ROWS` | 2 | The toolbar button that removes the selected rows. |
+| `TOOLBAR_UNDO` | 4 | The toolbar button that undoes the last edit. |
+| `TOOLBAR_REDO` | 8 | The toolbar button that redoes an undone edit. |
+
+## Property Descriptions
+
+### editable
+`bool` **editable** = `true`
+- `void set_editable(value: bool)`
+- `bool is_editable()`
+
+Forwarded to `DataTableGrid.editable` of the grid.
+
+### search_visible
+`bool` **search_visible** = `true`
+- `void set_search_visible(value: bool)`
+- `bool is_search_visible()`
+
+If `true`, the search field is shown. It filters the grid with `DataTableGrid.filter_text` (all columns).
+
+### status_bar_visible
+`bool` **status_bar_visible** = `true`
+- `void set_status_bar_visible(value: bool)`
+- `bool is_status_bar_visible()`
+
+If `true`, the status bar is shown.
+
+### table
+`DataTable` **table**
+- `void set_table(value: DataTable)`
+- `DataTable get_table()`
+
+The [DataTable](https://docs.godotengine.org/en/stable/classes/class_datatable.html) the grid shows (forwarded to `DataTableGrid.table`).
+
+### toolbar_buttons
+`ToolbarButton` **toolbar_buttons** = `3`
+- `void set_toolbar_buttons(value: ToolbarButton)`
+- `ToolbarButton get_toolbar_buttons()`
+
+The built-in toolbar buttons that are shown. The default is `TOOLBAR_ADD_ROW` and `TOOLBAR_REMOVE_ROWS`. Add and remove emit `DataTableGrid.row_add_requested` and `DataTableGrid.rows_removal_requested` of the grid, the same signals as the `Insert` and `Delete` keys.
+
+### toolbar_visible
+`bool` **toolbar_visible** = `true`
+- `void set_toolbar_visible(value: bool)`
+- `bool is_toolbar_visible()`
+
+If `true`, the toolbar is shown.
+
+### undo_redo
+`UndoRedo` **undo_redo**
+- `void set_undo_redo(value: UndoRedo)`
+- `UndoRedo get_undo_redo()`
+
+The history that records the edits, or `null` for none (the default). While it is set, the container applies all edits of the grid (`DataTableGrid.commit_edits` is turned off) and records them as undo steps; setting `null` gives `DataTableGrid.commit_edits` back. The container does not own the history. Undoing a column removal or a column retype restores the cells; settings of a [DataTableColumn](https://docs.godotengine.org/en/stable/classes/class_datatablecolumn.html) resource of the column are not restored.
+
+## Method Descriptions
+
+### _get_status_text
+`String` **_get_status_text**() virtual const
+
+Override to change the text on the left of the status bar. The default is `"12 / 340 rows, 2 selected"`: the rows the grid shows (see `DataTableGrid.get_shown_row_count()`), the rows of the table and the selected rows. It is rebuilt when the selection, the filter or the rows of the table change.
+
+### get_grid
+`DataTableGrid` **get_grid**() const
+
+Returns the grid. Connect to its signals and set its properties (`DataTableGrid.select_mode`, `DataTableGrid.column_edit`, ...) as for a grid on its own. Do not set its `DataTableGrid.table`; use `table` so the status stays in sync.
+
+### get_status_bar
+`HBoxContainer` **get_status_bar**() const
+
+Returns the status bar. It holds the status text, the row field of `Ctrl + G` and the message (`set_status_message()`); children you add come after them.
+
+### get_toolbar
+`HBoxContainer` **get_toolbar**() const
+
+Returns the toolbar. It holds the four built-in buttons (shown as set in `toolbar_buttons`); children you add come after them.
+
+### set_empty_text
+`void` **set_empty_text**(text: `String`)
+
+Sets the text shown over the grid while the table has no rows. An empty `text` restores the default ("No rows", or "No table" without a `table`).
+
+### set_redo_enabled
+`void` **set_redo_enabled**(enabled: `bool`)
+
+Enables or disables the redo button. For owners with their own history (no `undo_redo`); with an `undo_redo` the button follows its history.
+
+### set_status_message
+`void` **set_status_message**(text: `String`)
+
+Sets the message on the right of the status bar, for example `"Saved"`. An empty `text` clears it.
+
+### set_undo_enabled
+`void` **set_undo_enabled**(enabled: `bool`)
+
+Enables or disables the undo button. For owners with their own history (no `undo_redo`); with an `undo_redo` the button follows its history.

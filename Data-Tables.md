@@ -25,10 +25,11 @@ The snippets below are in the test-project folder [`data-tables`](https://github
 11\. [Columns from a class](#columns-from-a-class)<br>
 12\. [Your own storage](#your-own-storage)<br>
 13\. [Grid: header editing, filter, drops and enums](#grid-header-editing-filter-drops-and-enums)<br>
-14\. [Platforms](#platforms)<br>
-15\. [Further](#further)<br>
-16\. [Measurements](#measurements)<br>
-&emsp;16.1\. [Text columns (#530)](#text-columns-530)
+14\. [Container: toolbar, search, status bar and undo](#container-toolbar-search-status-bar-and-undo)<br>
+15\. [Platforms](#platforms)<br>
+16\. [Further](#further)<br>
+17\. [Measurements](#measurements)<br>
+&emsp;17.1\. [Text columns (#530)](#text-columns-530)
 <!-- /toc -->
 
 ## Create a table
@@ -446,6 +447,39 @@ rank.set_enum_values(["bronze", "silver", "gold"])
 ```
 
 - **Read-only lists:** `select_mode = SELECT_MODE_NONE` selects nothing; clicks are still reported by `cell_clicked`.
+
+## Container: toolbar, search, status bar and undo
+
+[DataTableContainer](Class-DataTableContainer) puts a toolbar, a search field, the grid and a status bar around the grid, and shows a text while the table has no rows. Use `get_grid()`, `get_toolbar()` and `get_status_bar()` to reach the parts.
+
+- **Toolbar:** `toolbar_buttons` is a bit set of `TOOLBAR_ADD_ROW`, `TOOLBAR_REMOVE_ROWS` (the default), `TOOLBAR_UNDO` and `TOOLBAR_REDO`; `toolbar_visible` hides the toolbar. Your own buttons go into `get_toolbar()` and come after the built-in ones.
+- **Search and status:** `search_visible` shows the search field (Ctrl + F), which filters all columns. `status_bar_visible` shows "12 / 340 rows, 2 selected"; `set_status_message("Saved")` adds a message on the right, an empty text clears it.
+- **Ctrl + G:** asks for a row number in the status bar and selects that row.
+- **Empty text:** `set_empty_text("No units")` is shown over the grid while the table has no rows; an empty text restores "No rows".
+- **Undo:** `undo_redo` takes an `UndoRedo` history. Every cell, paste, row and column edit of the grid becomes one undo step (Ctrl + Z, Ctrl + Shift + Z or Ctrl + Y). Without a history the container only emits `undo_requested` and `redo_requested`, and the owner answers them.
+- **Editing:** the container writes the edits to the table; use `table` on the container, not `get_grid().table`, so the status stays in sync.
+
+```gdscript
+var box := DataTableContainer.new()
+box.table = units
+box.undo_redo = UndoRedo.new()
+box.toolbar_buttons = DataTableContainer.TOOLBAR_ADD_ROW | DataTableContainer.TOOLBAR_REMOVE_ROWS | DataTableContainer.TOOLBAR_UNDO | DataTableContainer.TOOLBAR_REDO
+box.set_empty_text("No units")
+box.set_status_message("Loaded")
+box.get_toolbar().add_child(Button.new())
+add_child(box)
+```
+
+```csharp
+var box = new DataTableContainer();
+box.Table = units;
+box.UndoRedo = new UndoRedo();
+box.ToolbarButtons = DataTableContainer.ToolbarButton.AddRow | DataTableContainer.ToolbarButton.RemoveRows | DataTableContainer.ToolbarButton.Undo | DataTableContainer.ToolbarButton.Redo;
+box.SetEmptyText("No units");
+box.SetStatusMessage("Loaded");
+box.GetToolbar().AddChild(new Button());
+AddChild(box);
+```
 
 ## Platforms
 
