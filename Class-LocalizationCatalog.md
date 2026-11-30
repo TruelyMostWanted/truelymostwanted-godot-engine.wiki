@@ -41,10 +41,12 @@ Base class of catalogs that store localized strings per key and locale.
 &emsp;7.20\. [remove_locale](#remove_locale)<br>
 &emsp;7.21\. [save_to_file](#save_to_file)<br>
 &emsp;7.22\. [set_entry](#set_entry)<br>
-&emsp;7.23\. [set_note](#set_note)<br>
-&emsp;7.24\. [to_text](#to_text)<br>
-&emsp;7.25\. [unload_locale](#unload_locale)<br>
-&emsp;7.26\. [validate](#validate)
+&emsp;7.23\. [set_from_data_table](#set_from_data_table)<br>
+&emsp;7.24\. [set_note](#set_note)<br>
+&emsp;7.25\. [to_data_table](#to_data_table)<br>
+&emsp;7.26\. [to_text](#to_text)<br>
+&emsp;7.27\. [unload_locale](#unload_locale)<br>
+&emsp;7.28\. [validate](#validate)
 <!-- /toc -->
 
 ## Description
@@ -147,7 +149,9 @@ UtilityFunctions::print(lazy->get_text("HELLO", "de")); // Loads "de" only.
 | `void` | [remove_locale](#remove_locale)(locale: `String`) |
 | `Error` | [save_to_file](#save_to_file)(path: `String`) |
 | `void` | [set_entry](#set_entry)(key: `StringName`, entry: `Dictionary`, context: `StringName` = `&""`) |
+| `Error` | [set_from_data_table](#set_from_data_table)(table: `DataTable`) |
 | `void` | [set_note](#set_note)(key: `StringName`, note: `String`, context: `StringName` = `&""`, column: `StringName` = `&"notes"`) |
+| `DataTable` | [to_data_table](#to_data_table)() const |
 | `String` | [to_text](#to_text)(format: `ResourceTextSerializer.Format`, options: `SerializerOptions` = `null`) const |
 | `void` | [unload_locale](#unload_locale)(locale: `String`) |
 | `DataTableValidation` | [validate](#validate)(options: `DataTableValidationOptions` = `null`) const |
@@ -321,6 +325,11 @@ catalog.SetEntry("HELLO", new Godot.Collections.Dictionary { { "en", "Hi" }, { "
 catalog.SetEntry("HELLO", before); // Back to the old texts.
 ```
 
+### set_from_data_table
+`Error` **set_from_data_table**(table: `DataTable`)
+
+Replaces the keys, texts and notes with the rows of `table`, the inverse of `to_data_table()`. The table needs a `key` column; `context` and `plural` (`type` in a `ResourceLocalizationCatalog`) are optional. A column named `notes` or starting with `_` is a note column, every other column is a locale. A locale that is not a column is removed, the plural rule of a locale that stays is kept. The table is the only source of the locales. A row without a key is skipped. A row with the key and context of the row above and a number in `plural` holds the further plural forms of that key. The extra column of the other kind of catalog (`type` in a text catalog) is ignored. Emits `Resource.changed`. Returns `ERR_INVALID_PARAMETER` if `table` is `null` and `ERR_INVALID_DATA` if it has no `key` column or has the same key and context twice. In both cases the catalog is not changed.
+
 ### set_note
 `void` **set_note**(key: `StringName`, note: `String`, context: `StringName` = `&""`, column: `StringName` = `&"notes"`)
 
@@ -338,6 +347,25 @@ catalog.save_to_file("res://translations/menu.csv") # keys,en,_notes,_max_length
 catalog.SetNote("MENU_START", "Button on the title screen");
 catalog.SetNote("MENU_START", "12", "", "max_length");
 catalog.SaveToFile("res://translations/menu.csv"); // keys,en,_notes,_max_length
+```
+
+### to_data_table
+`DataTable` **to_data_table**() const
+
+Returns a new `DataTable` of the catalog, all columns `String`: `key`, `context`, `plural` (the plural key of a text catalog; `type`, the expected type, in a `ResourceLocalizationCatalog`), one column per locale, `notes` and one column `_name` for every other note column. An empty cell is absent. The further plural forms of a key are extra rows with the same `key` and `context` and `plural` set to `1`, `2` and so on. The table is a copy: changing it does not change the catalog until `set_from_data_table()` is called.
+
+**GDScript**
+```gdscript
+var table = catalog.to_data_table()
+table.set_cell(0, table.find_column("de"), "Hallo")
+catalog.set_from_data_table(table)
+```
+
+**C#**
+```csharp
+DataTable table = catalog.ToDataTable();
+table.SetCell(0, table.FindColumn("de"), "Hallo");
+catalog.SetFromDataTable(table);
 ```
 
 ### to_text

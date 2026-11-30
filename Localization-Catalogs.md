@@ -7,6 +7,7 @@ A catalog is the table behind your translations: one row per key, one column per
 
 1\. [The source file](#the-source-file)<br>
 2\. [The catalog resource](#the-catalog-resource)<br>
+&emsp;2.1\. [As a table](#as-a-table)<br>
 3\. [Catalog manifests](#catalog-manifests)<br>
 4\. [The file formats](#the-file-formats)<br>
 5\. [Using the API](#using-the-api)<br>
@@ -44,6 +45,42 @@ Loaded, the CSV becomes a `TextLocalizationCatalog`. Saved as `ui.lcat` (see [th
 ![Inspector of ui.lcat: Key Count 4, Locales en and de, Summary "4 of 4 translated, 0 missing" for En and De](images/Localization-Catalogs/insp-ui-lcat.png)
 
 The Inspector only summarises the catalog. You edit its rows in the CSV Table dock, see [Localization Editor](Localization-Editor).
+
+### As a table
+
+`to_data_table()` returns the catalog as a [DataTable](Data-Tables) and `set_from_data_table()` writes an edited table back. The Data Tables dock edits a catalog with these two methods, the same way it edits any resource that has them.
+
+- All columns are `String`: `key`, `context`, `plural` (`type` in a resource catalog), one column per locale, `notes`, and `_<name>` for every other note column.
+- A key with plural forms continues in extra rows with the same `key` and `context` and `plural` = `1`, `2`, and so on. The first row of the key holds the plural key.
+- An empty cell is an absent cell. A row without a key is skipped. The same key and context twice is an error (`ERR_INVALID_DATA`): the catalog is not changed and the dock shows a message.
+- `set_from_data_table()` makes the locale columns of the table the locales of the catalog. The plural rule of a locale that stays is kept; the channel and the file path are not touched.
+
+| key | context | plural | en | de | notes |
+|---|---|---|---|---|---|
+| `enemy.count` | | `{count} enemies` | `{count} enemy` | `{count} Gegner` | |
+| `enemy.count` | | `1` | `{count} enemies` | `{count} Gegner` | |
+| `menu.play` | | | `Play` | `Spielen` | Title screen |
+
+**GDScript**
+```gdscript
+var table := catalog.to_data_table()
+table.set_cell(0, table.find_column(&"de"), "Hallo")
+catalog.set_from_data_table(table)
+```
+**C#**
+```csharp
+DataTable table = catalog.ToDataTable();
+table.SetCell(0, table.FindColumn("de"), "Hallo");
+catalog.SetFromDataTable(table);
+```
+**C++ (GDExtension)**
+```cpp
+Ref<RefCounted> table = catalog->call("to_data_table");
+table->call("set_cell", 0, table->call("find_column", "de"), "Hallo");
+catalog->call("set_from_data_table", table);
+```
+
+The table is a copy: the catalog changes when `set_from_data_table()` runs. It replaces all keys, so a large catalog costs one pass over its cells in each direction.
 
 ## Catalog manifests
 

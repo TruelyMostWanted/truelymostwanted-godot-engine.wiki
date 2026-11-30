@@ -7,6 +7,7 @@ Texts in a game contain values that change: the player's name, the gold in the i
 
 1\. [Project settings](#project-settings)<br>
 2\. [The values resource](#the-values-resource)<br>
+&emsp;2.1\. [As a table](#as-a-table)<br>
 3\. [The file](#the-file)<br>
 4\. [Placeholders](#placeholders)<br>
 5\. [Using the API](#using-the-api)<br>
@@ -33,6 +34,34 @@ A `TextInsertionValues` resource holds values by name. Create one with **New Res
 ![Inspector of text_values.tres: Values game_name = Ashfall, max_level = 50, player_name = Traveler; Priority 0](images/Text-Insertion/insp-text-values.png)
 
 **Priority** decides between several resources with the same name: a DLC or mod adds its own resource with a higher priority to override names. With equal priority, the resource added later wins.
+
+### As a table
+
+`TextInsertionValues.to_data_table()` returns the values as a [DataTable](Data-Tables) with two `String` columns, `insertion` (the name) and `text`, and `set_from_data_table()` reads an edited table back. The Data Tables dock edits the resource through these two methods.
+
+- Numbers are written as text. A text that reads as an integer or a float becomes a number again, any other text stays a `String`. A `String` value such as `"42"` comes back as the number `42`.
+- Other types (`bool`, `Vector2`, `Color`, ...) are written with `str()` and come back as a `String`: only `String`, `int` and `float` values round trip.
+- The same insertion twice in the table is an error (`ERR_INVALID_DATA`) and nothing changes.
+- A row without an `insertion` is skipped.
+
+**GDScript**
+```gdscript
+var table := values.to_data_table()
+table.set_cell(0, table.find_column(&"text"), "12")
+values.set_from_data_table(table)
+```
+**C#**
+```csharp
+DataTable table = values.ToDataTable();
+table.SetCell(0, table.FindColumn("text"), "12");
+values.SetFromDataTable(table);
+```
+**C++ (GDExtension)**
+```cpp
+Ref<RefCounted> table = values->call("to_data_table");
+table->call("set_cell", 0, table->call("find_column", "text"), "12");
+values->call("set_from_data_table", table);
+```
 
 ## The file
 

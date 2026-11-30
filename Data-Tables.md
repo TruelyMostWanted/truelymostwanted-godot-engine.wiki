@@ -27,6 +27,7 @@ The snippets below are in the test-project folder [`data-tables`](https://github
 13\. [Arrays](#arrays)<br>
 &emsp;13.1\. [Plain C# classes](#plain-c-classes)<br>
 &emsp;13.2\. [In the editor](#in-the-editor)<br>
+&emsp;13.3\. [Resources as tables](#resources-as-tables)<br>
 14\. [Grid: header editing, filter, drops and enums](#grid-header-editing-filter-drops-and-enums)<br>
 15\. [Container: toolbar, search, status bar and undo](#container-toolbar-search-status-bar-and-undo)<br>
 16\. [Platforms](#platforms)<br>
@@ -531,6 +532,63 @@ List<Unit>? loaded = DataTableExtensions.LoadList<Unit>("user://units.csv");
 
 - Right-click an `Array` property of a typed array of resources or of dictionaries: **Create Table** (a `DataTable` `.tres`) and **Create Data File** (CSV, JSON, INI, XML, YAML, TOML). A format that cannot hold the table is disabled with the reason as tooltip.
 - Resource menu: **Export Data As** writes a table (`DataTable`, `CSV`) as records in the chosen format, and any other resource as its properties. **Import Data From** applies the values of a data file to the resource after a preview.
+### Resources as tables
+
+A resource that has `to_data_table() -> DataTable` and `set_from_data_table(table: DataTable)` opens in the Data Tables dock, with **Open in Data Tables Dock** in its context menu. The dock edits the table the resource returns and gives it back when you save or run an action. There is no list of classes in the dock: `LocalizationCatalog`, `TextInsertionValues` and `Subtitle` have the two methods, and so can a resource of your own, in GDScript or C#.
+
+- Both methods are found by name, so a script resource needs no registration.
+- A resource that has them opens automatically on double-click, except `Subtitle`, which has its own dock.
+- Columns of a catalog are fixed: only locale columns can be added or removed (right-click the header).
+- A table the resource does not accept (`set_from_data_table()` returns an error, for example a key twice in a catalog) stays as edited, and the dock shows a message.
+- Empty rows stay when the resource changes; rows with cells but without a key are not stored.
+
+**GDScript**
+```gdscript
+# unit_list.gd
+class_name UnitList extends Resource
+
+@export var names: PackedStringArray
+
+func to_data_table() -> DataTable:
+	var table := DataTable.new()
+	table.add_column(&"name", TYPE_STRING)
+	for unit_name in names:
+		table.add_row({ "name": unit_name })
+	return table
+
+func set_from_data_table(table: DataTable) -> Error:
+	names = PackedStringArray(table.get_column_values(table.find_column(&"name")))
+	return OK
+```
+**C#**
+```csharp
+[GlobalClass]
+public partial class UnitList : Resource
+{
+    [Export] public string[] Names { get; set; } = [];
+
+    public DataTable ToDataTable()
+    {
+        var table = new DataTable();
+        table.AddColumn("name", Variant.Type.String);
+        foreach (string unitName in Names)
+        {
+            table.AddRow(new Godot.Collections.Dictionary { { "name", unitName } });
+        }
+        return table;
+    }
+
+    public Error SetFromDataTable(DataTable table)
+    {
+        Names = table.GetColumnValues(table.FindColumn("name")).AsStringArray();
+        return Error.Ok;
+    }
+}
+```
+**C++ (GDExtension)**
+
+Bind the two methods in `_bind_methods()` with `ClassDB::bind_method(D_METHOD("to_data_table"), &UnitList::to_data_table)` and `ClassDB::bind_method(D_METHOD("set_from_data_table", "table"), &UnitList::set_from_data_table)`.
+
 ## Grid: header editing, filter, drops and enums
 
 The grid is a [DataTableGrid](Class-DataTableGrid) control; the end of the example and test scripts of the folder use it.

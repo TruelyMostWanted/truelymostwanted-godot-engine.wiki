@@ -18,7 +18,9 @@ A set of named values for the placeholders of [TextInsertionServer](Class-TextIn
 &emsp;6.1\. [get_value](#get_value)<br>
 &emsp;6.2\. [has_value](#has_value)<br>
 &emsp;6.3\. [remove_value](#remove_value)<br>
-&emsp;6.4\. [set_value](#set_value)
+&emsp;6.4\. [set_from_data_table](#set_from_data_table)<br>
+&emsp;6.5\. [set_value](#set_value)<br>
+&emsp;6.6\. [to_data_table](#to_data_table)
 <!-- /toc -->
 
 ## Description
@@ -79,7 +81,9 @@ TextInsertionServer::get_singleton()->add_values(values);
 | `Variant` | [get_value](#get_value)(name: `StringName`, default: `Variant` = null) const |
 | `bool` | [has_value](#has_value)(name: `StringName`) const |
 | `void` | [remove_value](#remove_value)(name: `StringName`) |
+| `Error` | [set_from_data_table](#set_from_data_table)(table: `DataTable`) |
 | `void` | [set_value](#set_value)(name: `StringName`, value: `Variant`) |
+| `DataTable` | [to_data_table](#to_data_table)() const |
 
 ## Property Descriptions
 
@@ -116,7 +120,31 @@ Returns `true` if a value for `name` exists.
 
 Removes the value for `name` and emits `Resource.changed`.
 
+### set_from_data_table
+`Error` **set_from_data_table**(table: `DataTable`)
+
+Replaces the values with the rows of `table`. The table needs the columns `insertion` and `text`. A `text` that reads as an integer or a float becomes a number, any other text stays a `String`. This is the inverse of `to_data_table()` for `String`, `int` and `float` values only: a `String` such as `"42"` comes back as a number, and other types such as `bool`, `Vector2` or `Color` come back as the `String` that `to_data_table()` wrote. A row without an `insertion` is skipped. Emits `Resource.changed`. Returns `ERR_INVALID_PARAMETER` if `table` is `null` and `ERR_INVALID_DATA` if a column is missing or an `insertion` is twice in the table. In both cases the values are not changed.
+
 ### set_value
 `void` **set_value**(name: `StringName`, value: `Variant`)
 
 Sets the value for `name` and emits `Resource.changed`.
+
+### to_data_table
+`DataTable` **to_data_table**() const
+
+Returns a new `DataTable` with one row per value and two `String` columns: `insertion` (the name) and `text` (the value as text: strings, numbers and other types as `str()` writes them). The table is a copy: changing it does not change the values until `set_from_data_table()` is called.
+
+**GDScript**
+```gdscript
+var table = values.to_data_table()
+table.set_cell(0, table.find_column("text"), "12")
+values.set_from_data_table(table)
+```
+
+**C#**
+```csharp
+DataTable table = values.ToDataTable();
+table.SetCell(0, table.FindColumn("text"), "12");
+values.SetFromDataTable(table);
+```
