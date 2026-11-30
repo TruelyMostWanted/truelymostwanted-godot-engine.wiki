@@ -2,7 +2,7 @@
 
 Keep rows of game data in one typed table: the units of a strategy game, the items of a shop, the rows of a CSV file or the records of a JSON array. A `DataTable` has columns with a type (`int`, `float`, `String`, `bool`, any other type, or any `Variant`), converts the values you put in, and tells you when something changed. Rows do not need every cell: a cell that a row does not have is **absent**, not `null`, so optional keys of a JSON record survive a round trip.
 
-To show a table on screen with sorting, selection and cell editing, use the [Data Grid](Data-Grid).
+To show a table on screen with sorting, selection and cell editing, use the [Data Grid](Data-Table-Grid).
 
 The columns of a table come from a [DataTableSchema](Class-DataTableSchema), the same resource that [validates data files](Data-Schemas). So a table gets ranges, enums, required and unique columns for free, and two tables can share their columns.
 

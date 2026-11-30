@@ -8,7 +8,7 @@ Models to copy, small to big:
 |---|---|---|
 | [`LocaleOptionButton`](Locale-Option-Button) (#414) | `OptionButton` | extend a Control: no drawing, just behavior |
 | [`SubtitleLabel`](Subtitle-Display) (#324) | `RichTextLabel` | extend a text Control |
-| [`DataTableGrid`](Data-Grid) (#479) | `Control` | from scratch: drawing, theme, input, focus, accessibility |
+| [`DataTableGrid`](Data-Table-Grid) (#479) | `Control` | from scratch: drawing, theme, input, focus, accessibility |
 
 <!-- toc -->
 **Contents**
@@ -282,7 +282,7 @@ void DataTableGrid::_notification(int p_what) {
 
 - Draw only in `NOTIFICATION_DRAW` (`draw_style_box()`, `draw_string()`, `draw_line()`). Coordinates are local, `(0, 0)` top-left.
 - When something changes call **`queue_redraw()`**. The engine draws once per frame however often you ask.
-- Draw **only what is visible**: `DataTableGrid` with 100,000 rows is as fast as with 10 ([Data Grid](Data-Grid)).
+- Draw **only what is visible**: `DataTableGrid` with 100,000 rows is as fast as with 10 ([Data Grid](Data-Table-Grid)).
 
 ## Step 6: Minimum size
 
@@ -421,4 +421,4 @@ func _draw() -> void: draw_rect(Rect2(Vector2.ZERO, Vector2(size.x * value, size
 - [ ] `GDREGISTER_CLASS`, icon, class reference with theme items, unit test.
 - [ ] Playtest: game and editor theme, narrow and wide, keyboard only, touch, no errors in Output ([How to test and check](How-To-Test-And-Check)).
 
-See also: [How to choose a class kind](How-To-Nodes-And-Resources), [How to add a dock](How-To-Add-A-Dock), [Data Grid](Data-Grid).
+See also: [How to choose a class kind](How-To-Nodes-And-Resources), [How to add a dock](How-To-Add-A-Dock), [Data Grid](Data-Table-Grid).

@@ -146,8 +146,8 @@ git clone https://github.com/TruelyMostWanted/truelymostwanted-godot-engine.wiki
 Same on all systems (`python3` on Linux/macOS):
 ```bash
 cd ../truelymostwanted-godot-engine.wiki
-python ../truelymostwanted-godot-engine/truely/wiki-embed.py --commit truely-godot-engine Class-DataTableGrid.md Data-Grid.md
-python ../truelymostwanted-godot-engine/truely/wiki-toc.py Class-DataTableGrid.md Data-Grid.md
+python ../truelymostwanted-godot-engine/truely/wiki-embed.py --commit truely-godot-engine Class-DataTableGrid.md Data-Table-Grid.md
+python ../truelymostwanted-godot-engine/truely/wiki-toc.py Class-DataTableGrid.md Data-Table-Grid.md
 git add -A; git commit -m "Data grid: guide and class reference (#479)"; git push origin master
 ```
 

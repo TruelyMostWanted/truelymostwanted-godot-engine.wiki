@@ -59,7 +59,7 @@
 - Data and tables
   - [Data Schemas](Data-Schemas)
   - [Data Tables](Data-Tables)
-  - [Data Grid](Data-Grid)
+  - [Data Grid](Data-Table-Grid)
   - [Data Formats Tree Model](Data-Formats-Tree-Model)
 - Inspector
   - [Data File Inspector](Data-File-Inspector)
