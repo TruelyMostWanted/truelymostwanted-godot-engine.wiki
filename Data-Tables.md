@@ -456,29 +456,39 @@ rank.set_enum_values(["bronze", "silver", "gold"])
 - **Search and status:** `search_visible` shows the search field (Ctrl + F), which filters all columns. `status_bar_visible` shows "12 / 340 rows, 2 selected"; `set_status_message("Saved")` adds a message on the right, an empty text clears it.
 - **Ctrl + G:** asks for a row number in the status bar and selects that row.
 - **Empty text:** `set_empty_text("No units")` is shown over the grid while the table has no rows; an empty text restores "No rows".
-- **Undo:** `undo_redo` takes an `UndoRedo` history. Every cell, paste, row and column edit of the grid becomes one undo step (Ctrl + Z, Ctrl + Shift + Z or Ctrl + Y). Without a history the container only emits `undo_requested` and `redo_requested`, and the owner answers them.
+- **Undo:** `undo_redo` takes an `UndoRedo` history. Every cell, paste, row and column edit of the grid becomes one undo step (Ctrl + Z, Ctrl + Shift + Z or Ctrl + Y). Without a history the container only emits `undo_requested` and `redo_requested`, and the owner answers them. The container does not own the history: set `undo_redo` to `null`, then free it. A removed column gets its `DataTableColumn` settings back on undo; a new `table` clears the history.
 - **Editing:** the container writes the edits to the table; use `table` on the container, not `get_grid().table`, so the status stays in sync.
 
 ```gdscript
 var box := DataTableContainer.new()
 box.table = units
-box.undo_redo = UndoRedo.new()
+var history := UndoRedo.new() # The box does not own it.
+box.undo_redo = history
 box.toolbar_buttons = DataTableContainer.TOOLBAR_ADD_ROW | DataTableContainer.TOOLBAR_REMOVE_ROWS | DataTableContainer.TOOLBAR_UNDO | DataTableContainer.TOOLBAR_REDO
 box.set_empty_text("No units")
 box.set_status_message("Loaded")
 box.get_toolbar().add_child(Button.new())
 add_child(box)
+
+# The container does not own the history: remove it, then free it.
+box.undo_redo = null
+history.free()
 ```
 
 ```csharp
 var box = new DataTableContainer();
 box.Table = units;
-box.UndoRedo = new UndoRedo();
+var history = new UndoRedo(); // The box does not own it.
+box.UndoRedo = history;
 box.ToolbarButtons = DataTableContainer.ToolbarButton.AddRow | DataTableContainer.ToolbarButton.RemoveRows | DataTableContainer.ToolbarButton.Undo | DataTableContainer.ToolbarButton.Redo;
 box.SetEmptyText("No units");
 box.SetStatusMessage("Loaded");
 box.GetToolbar().AddChild(new Button());
 AddChild(box);
+
+// The container does not own the history: remove it, then dispose it.
+box.UndoRedo = null;
+history.Dispose();
 ```
 
 ## Platforms

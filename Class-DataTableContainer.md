@@ -40,7 +40,7 @@ A [DataTableGrid](https://docs.godotengine.org/en/stable/classes/class_datatable
 
 **Editing:** the container applies edits itself unless the grid's `DataTableGrid.commit_edits` is `false`. Without `undo_redo` the grid writes cells and columns and the container adds and removes rows. With `undo_redo` the container records every cell, paste, row and column edit as one undo step and turns `DataTableGrid.commit_edits` off while the history is set. Without a history and with `DataTableGrid.commit_edits` turned off, nothing is changed: the container only emits `undo_requested` and `redo_requested`, and the owner (for example a dock with its own history) answers the grid's signals (`DataTableGrid.row_add_requested`, `DataTableGrid.rows_removal_requested`, `DataTableGrid.column_edit_requested`).
 
-**Keys:** `Ctrl + F` focuses the search field, `Ctrl + G` asks for a row number and selects that row (as shown in the grid), `Ctrl + Z` undoes and `Ctrl + Shift + Z` (or `Ctrl + Y`) redoes. The keys work while the focus is inside the container; undo and redo are left to a text field that has the focus.
+**Keys:** `Ctrl + F` focuses the search field, `Ctrl + G` asks for a row number and selects that row (as shown in the grid), `Ctrl + Z` undoes and `Ctrl + Shift + Z` (or `Ctrl + Y`) redoes. The keys work while the focus is inside the container; Undo and redo use the `ui_undo` and `ui_redo` input actions. The keys work while the focus is inside the container; all of them are left to a text field that has the focus. Controls you add as children of the container are not laid out; add them to `get_toolbar()` or `get_status_bar()`.
 
 **GDScript**
 ```gdscript
@@ -51,10 +51,15 @@ table.add_row({ "name": "Archer", "hp": 40 })
 
 var box = DataTableContainer.new()
 box.table = table
-box.undo_redo = UndoRedo.new()
+var history = UndoRedo.new() # The box does not own it.
+box.undo_redo = history
 box.toolbar_buttons = DataTableContainer.TOOLBAR_ADD_ROW | DataTableContainer.TOOLBAR_REMOVE_ROWS | DataTableContainer.TOOLBAR_UNDO | DataTableContainer.TOOLBAR_REDO
 box.get_toolbar().add_child(Button.new())
 add_child(box)
+
+# The container does not own the history: remove it, then free it.
+box.undo_redo = null
+history.free()
 ```
 
 **C#**
@@ -66,10 +71,15 @@ table.AddRow(new Godot.Collections.Dictionary { { "name", "Archer" }, { "hp", 40
 
 var box = new DataTableContainer();
 box.Table = table;
-box.UndoRedo = new UndoRedo();
+var history = new UndoRedo(); // The box does not own it.
+box.UndoRedo = history;
 box.ToolbarButtons = DataTableContainer.ToolbarButton.AddRow | DataTableContainer.ToolbarButton.RemoveRows | DataTableContainer.ToolbarButton.Undo | DataTableContainer.ToolbarButton.Redo;
 box.GetToolbar().AddChild(new Button());
 AddChild(box);
+
+// The container does not own the history: remove it, then dispose it.
+box.UndoRedo = null;
+history.Dispose();
 ```
 
 ## Properties
@@ -96,6 +106,7 @@ AddChild(box);
 | `void` | [set_redo_enabled](#set_redo_enabled)(enabled: `bool`) |
 | `void` | [set_status_message](#set_status_message)(text: `String`) |
 | `void` | [set_undo_enabled](#set_undo_enabled)(enabled: `bool`) |
+| `void` | [update_status](#update_status)() |
 
 ## Signals
 
@@ -167,7 +178,7 @@ If `true`, the toolbar is shown.
 - `void set_undo_redo(value: UndoRedo)`
 - `UndoRedo get_undo_redo()`
 
-The history that records the edits, or `null` for none (the default). While it is set, the container applies all edits of the grid (`DataTableGrid.commit_edits` is turned off) and records them as undo steps; setting `null` gives `DataTableGrid.commit_edits` back. The container does not own the history. Undoing a column removal or a column retype restores the cells; settings of a [DataTableColumn](https://docs.godotengine.org/en/stable/classes/class_datatablecolumn.html) resource of the column are not restored.
+The history that records the edits, or `null` for none (the default). While it is set, the container applies all edits of the grid (`DataTableGrid.commit_edits` is turned off) and records them as undo steps; setting `null` gives `DataTableGrid.commit_edits` back. The container does not own the history: set `null` first, then free it yourself (if it is freed first, the container gives `DataTableGrid.commit_edits` back on the next edit). Setting a new `table` clears the history. Undoing a column removal or a column retype restores the cells, and a removed column gets its [DataTableColumn](https://docs.godotengine.org/en/stable/classes/class_datatablecolumn.html) settings back. Do not set `DataTableGrid.commit_edits` to `true` yourself while the history is set; edits would be applied twice.
 
 ## Method Descriptions
 
@@ -210,3 +221,8 @@ Sets the message on the right of the status bar, for example `"Saved"`. An empty
 `void` **set_undo_enabled**(enabled: `bool`)
 
 Enables or disables the undo button. For owners with their own history (no `undo_redo`); with an `undo_redo` the button follows its history.
+
+### update_status
+`void` **update_status**()
+
+Rebuilds the status text now (calls `_get_status_text()` again). Call it when a custom status text depends on something the container does not watch, such as cell edits.
