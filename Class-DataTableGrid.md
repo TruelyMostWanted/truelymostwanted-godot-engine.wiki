@@ -49,37 +49,38 @@ A control that shows and edits the cells of a [DataTable](https://docs.godotengi
 &emsp;8.2\. [_filter_row](#_filter_row)<br>
 &emsp;8.3\. [_get_cell_background_color](#_get_cell_background_color)<br>
 &emsp;8.4\. [_get_cell_font_color](#_get_cell_font_color)<br>
-&emsp;8.5\. [_get_cell_tooltip](#_get_cell_tooltip)<br>
-&emsp;8.6\. [_get_column_types](#_get_column_types)<br>
-&emsp;8.7\. [_get_drop_value](#_get_drop_value)<br>
-&emsp;8.8\. [apply_column_edit](#apply_column_edit)<br>
-&emsp;8.9\. [begin_rename_column](#begin_rename_column)<br>
-&emsp;8.10\. [cancel_cell_edit](#cancel_cell_edit)<br>
-&emsp;8.11\. [deselect_all](#deselect_all)<br>
-&emsp;8.12\. [edit_cell](#edit_cell)<br>
-&emsp;8.13\. [ensure_cell_visible](#ensure_cell_visible)<br>
-&emsp;8.14\. [get_cell_edit_value](#get_cell_edit_value)<br>
-&emsp;8.15\. [get_cell_rect](#get_cell_rect)<br>
-&emsp;8.16\. [get_column_menu](#get_column_menu)<br>
-&emsp;8.17\. [get_column_menu_column](#get_column_menu_column)<br>
-&emsp;8.18\. [get_column_width](#get_column_width)<br>
-&emsp;8.19\. [get_selected_cell](#get_selected_cell)<br>
-&emsp;8.20\. [get_selected_rows](#get_selected_rows)<br>
-&emsp;8.21\. [get_shown_row_count](#get_shown_row_count)<br>
-&emsp;8.22\. [get_table_row](#get_table_row)<br>
-&emsp;8.23\. [get_view_row](#get_view_row)<br>
-&emsp;8.24\. [is_column_editable](#is_column_editable)<br>
-&emsp;8.25\. [is_column_expand](#is_column_expand)<br>
-&emsp;8.26\. [is_editing](#is_editing)<br>
-&emsp;8.27\. [is_row_selected](#is_row_selected)<br>
-&emsp;8.28\. [select_cell](#select_cell)<br>
-&emsp;8.29\. [select_row](#select_row)<br>
-&emsp;8.30\. [set_cell_edit_value](#set_cell_edit_value)<br>
-&emsp;8.31\. [set_column_editable](#set_column_editable)<br>
-&emsp;8.32\. [set_column_expand](#set_column_expand)<br>
-&emsp;8.33\. [set_column_width](#set_column_width)<br>
-&emsp;8.34\. [set_filter](#set_filter)<br>
-&emsp;8.35\. [submit_cell_edit](#submit_cell_edit)
+&emsp;8.5\. [_get_cell_text](#_get_cell_text)<br>
+&emsp;8.6\. [_get_cell_tooltip](#_get_cell_tooltip)<br>
+&emsp;8.7\. [_get_column_types](#_get_column_types)<br>
+&emsp;8.8\. [_get_drop_value](#_get_drop_value)<br>
+&emsp;8.9\. [_parse_cell_text](#_parse_cell_text)<br>
+&emsp;8.10\. [apply_column_edit](#apply_column_edit)<br>
+&emsp;8.11\. [begin_rename_column](#begin_rename_column)<br>
+&emsp;8.12\. [cancel_cell_edit](#cancel_cell_edit)<br>
+&emsp;8.13\. [deselect_all](#deselect_all)<br>
+&emsp;8.14\. [edit_cell](#edit_cell)<br>
+&emsp;8.15\. [ensure_cell_visible](#ensure_cell_visible)<br>
+&emsp;8.16\. [get_cell_edit_value](#get_cell_edit_value)<br>
+&emsp;8.17\. [get_cell_rect](#get_cell_rect)<br>
+&emsp;8.18\. [get_column_menu](#get_column_menu)<br>
+&emsp;8.19\. [get_column_menu_column](#get_column_menu_column)<br>
+&emsp;8.20\. [get_column_width](#get_column_width)<br>
+&emsp;8.21\. [get_selected_cell](#get_selected_cell)<br>
+&emsp;8.22\. [get_selected_rows](#get_selected_rows)<br>
+&emsp;8.23\. [get_shown_row_count](#get_shown_row_count)<br>
+&emsp;8.24\. [get_table_row](#get_table_row)<br>
+&emsp;8.25\. [get_view_row](#get_view_row)<br>
+&emsp;8.26\. [is_column_editable](#is_column_editable)<br>
+&emsp;8.27\. [is_column_expand](#is_column_expand)<br>
+&emsp;8.28\. [is_editing](#is_editing)<br>
+&emsp;8.29\. [is_row_selected](#is_row_selected)<br>
+&emsp;8.30\. [select_cell](#select_cell)<br>
+&emsp;8.31\. [select_row](#select_row)<br>
+&emsp;8.32\. [set_cell_edit_value](#set_cell_edit_value)<br>
+&emsp;8.33\. [set_column_editable](#set_column_editable)<br>
+&emsp;8.34\. [set_column_expand](#set_column_expand)<br>
+&emsp;8.35\. [set_column_width](#set_column_width)<br>
+&emsp;8.36\. [set_filter](#set_filter)<br>
 <!-- /toc -->
 
 ## Description
@@ -90,7 +91,7 @@ A control that shows and edits the cells of a [DataTable](https://docs.godotengi
 
 **Selection:** see `select_mode`. The keyboard moves the selected cell with the arrow keys, `Page Up`, `Page Down`, `Home` and `End`; `Shift` extends the selection and `Ctrl + A` selects everything. `Ctrl + C` copies the selected cells as tab-separated text, the format spreadsheets use; `Ctrl + V` pastes such text from the selected cell on and reports it with one `cells_pasted`.
 
-**Editing:** if `editable` is `true`, `Enter`, `F2` or a double click opens an editor over the cell: a [SpinBox](https://docs.godotengine.org/en/stable/classes/class_spinbox.html) for `int` columns and `float` columns with a range hint, an [OptionButton](https://docs.godotengine.org/en/stable/classes/class_optionbutton.html) for columns with an enum hint, a [ColorPickerButton](https://docs.godotengine.org/en/stable/classes/class_colorpickerbutton.html) for [Color](https://docs.godotengine.org/en/stable/classes/class_color.html) columns, a [TextEdit](https://docs.godotengine.org/en/stable/classes/class_textedit.html) with one line per item for [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html) columns (and for [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html) cells of columns without a type, such as plural forms) and a [LineEdit](https://docs.godotengine.org/en/stable/classes/class_lineedit.html) for every other type. `bool` cells are check boxes that toggle with a click or `Space`. `Enter` or `Tab` applies the value, `Escape` cancels. Override `_create_cell_editor()` for other editors, and `_get_cell_background_color()`, `_get_cell_font_color()` and `_get_cell_tooltip()` to mark single cells. `Delete` emits `rows_removal_requested` and `Insert` emits `row_add_requested`; the grid does not remove or add rows itself.
+**Editing:** if `editable` is `true`, `Enter`, `F2` or a double click opens an editor over the cell: a [SpinBox](https://docs.godotengine.org/en/stable/classes/class_spinbox.html) for `int` columns and `float` columns with a range hint, an [OptionButton](https://docs.godotengine.org/en/stable/classes/class_optionbutton.html) for columns with an enum hint, a [ColorPickerButton](https://docs.godotengine.org/en/stable/classes/class_colorpickerbutton.html) for [Color](https://docs.godotengine.org/en/stable/classes/class_color.html) columns, a [TextEdit](https://docs.godotengine.org/en/stable/classes/class_textedit.html) with one line per item for [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html) columns (and for [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html) cells of columns without a type, such as plural forms) and a [LineEdit](https://docs.godotengine.org/en/stable/classes/class_lineedit.html) for every other type. `bool` cells are check boxes that toggle with a click or `Space`. `Enter` or `Tab` applies the value, `Escape` cancels. Override `_create_cell_editor()` for other editors, and `_get_cell_background_color()`, `_get_cell_font_color()` and `_get_cell_tooltip()` to mark single cells, and `_get_cell_text()` with `_parse_cell_text()` for another text format of the values. `Delete` emits `rows_removal_requested` and `Insert` emits `row_add_requested`; the grid does not remove or add rows itself.
 
 **Header editing:** with `column_edit`, the user can rename a column in place (double click on the title or `Shift + F2`), change its type (a click on the type in the title opens a menu; a change that loses cells asks first), and use the column menu (right-click, `Menu` or `Shift + F10`; see `get_column_menu()`) to sort, insert and remove columns. Each edit emits `column_edit_requested`; with `commit_edits` the grid also changes the table.
 
@@ -159,9 +160,11 @@ AddChild(grid);
 | `bool` | [_filter_row](#_filter_row)(row: `int`, text: `String`, column: `int`) virtual const |
 | `Color` | [_get_cell_background_color](#_get_cell_background_color)(row: `int`, column: `int`) virtual const |
 | `Color` | [_get_cell_font_color](#_get_cell_font_color)(row: `int`, column: `int`) virtual const |
+| `String` | [_get_cell_text](#_get_cell_text)(row: `int`, column: `int`) virtual const |
 | `String` | [_get_cell_tooltip](#_get_cell_tooltip)(row: `int`, column: `int`) virtual const |
 | `PackedInt32Array` | [_get_column_types](#_get_column_types)(column: `int`) virtual const |
 | `Variant` | [_get_drop_value](#_get_drop_value)(row: `int`, column: `int`, data: `Variant`) virtual const |
+| `Variant` | [_parse_cell_text](#_parse_cell_text)(row: `int`, column: `int`, text: `String`) virtual const |
 | `bool` | [apply_column_edit](#apply_column_edit)(column: `int`, action: `ColumnAction`, value: `Variant` = `null`) |
 | `bool` | [begin_rename_column](#begin_rename_column)(column: `int`) |
 | `void` | [cancel_cell_edit](#cancel_cell_edit)() |
@@ -417,6 +420,11 @@ Returns a background color for the cell, drawn under its text, for example for i
 
 Returns the text color of the cell. A color with an alpha of `0` (the default) uses `font_color` or `font_selected_color`.
 
+### _get_cell_text
+`String` **_get_cell_text**(row: `int`, column: `int`) virtual const
+
+Returns the text drawn in the cell. It is also the text a `LineEdit` editor starts with. The default is the value as text (the name of the item for an enum column). Override it to show a value in another format, such as seconds as `1:05.250`, and override `_parse_cell_text()` to read that format back. Called for every drawn cell, so keep it fast.
+
 ### _get_cell_tooltip
 `String` **_get_cell_tooltip**(row: `int`, column: `int`) virtual const
 
@@ -431,6 +439,23 @@ Returns the `Variant.Type`s the type menu of `column` offers. The default (an em
 `Variant` **_get_drop_value**(row: `int`, column: `int`, data: `Variant`) virtual const
 
 Returns the value that dropping `data` on the cell writes, or `null` to refuse the drop. The default accepts a resource path ([String](https://docs.godotengine.org/en/stable/classes/class_string.html) or the first element of a [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html)) that fits the column: its type must hold a string, and with a file hint (`PROPERTY_HINT_FILE`) it must match one of the filters, with a resource type hint (`PROPERTY_HINT_RESOURCE_TYPE`) the resource must be of one of the types. Override it to accept other drag data.
+
+### _parse_cell_text
+`Variant` **_parse_cell_text**(row: `int`, column: `int`, text: `String`) virtual const
+
+Returns the value for `text` typed in a `LineEdit` editor of the cell, read in the format of `_get_cell_text()`, or `null` if the text is not valid in that format. With the default (`null`) the text is converted by the type of the column.
+
+**Example:** a grid that shows a float column in milliseconds.
+
+```gdscript
+extends DataTableGrid
+
+func _get_cell_text(row, column):
+	return "%dms" % roundi(float(table.get_cell(row, column)) * 1000.0) if column == 0 else str(table.get_cell(row, column))
+
+func _parse_cell_text(row, column, text):
+	return text.trim_suffix("ms").to_float() / 1000.0 if column == 0 and text.ends_with("ms") else null
+```
 
 ### apply_column_edit
 `bool` **apply_column_edit**(column: `int`, action: `ColumnAction`, value: `Variant` = `null`)

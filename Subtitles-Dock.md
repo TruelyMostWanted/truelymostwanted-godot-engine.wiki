@@ -70,13 +70,14 @@ The table is a [`DataTableContainer`](Class-DataTableContainer): one row per seg
 ![The segment table of the dock](images/Subtitles-Dock/segment-table.png)
 
 - Columns: `start_time`, `end_time`, `text`, `kind`, `speaker`, `off_screen`, `placement`, `translation_context`. The row number on the left is the segment number.
-- **Times** are float seconds in segment time, without the subtitle's `time_offset`. The segment panel and the timeline show the times as heard, with the `0:05.500` format.
+- **Times** are shown like on the timeline and in the segment panel, as heard (with the subtitle's `time_offset`) and in the `0:05.500` format; typing a time in a cell reads the same format. The table itself holds float seconds in segment time, without the offset. The dock does this with a `DataTableGrid` subclass that overrides `_get_cell_text()` and `_parse_cell_text()`.
 - **Kind** and **placement** are drop-downs (`OptionButton` cells), not numbers.
 - Selecting a row scrolls the timeline to the segment and moves the playhead to its start, ready to play from there (not while playing, so you can edit a cell without losing your place). Selecting a segment on the timeline selects its row.
 - An end that is not after the start is refused, and the cell shows the stored value again.
 - Every edit is one Undo/Redo step of the subtitle. The undo and redo buttons of the table step through the same history as the timeline, the segment panel and Ctrl+Z.
-- Right-click a row for the segment menu (Add, Remove, Set Start, Set End, Split, Merge, Shift and Inspect, which shows all properties of the segment in the Inspector).
-- The speaker picker (portrait, name, id and color, see [Dialogue Speakers](Dialogue-Speakers#editor)) is in the segment panel. Segments with problems are listed in the **Problems** tab.
+- Rows with a problem are drawn in the warning color, and their tooltip lists the problems (also in the **Problems** tab).
+- Right-click a row for the segment menu (Add, Remove, Set Start, Set End, Split, Merge, Shift, Pick Speaker and Inspect, which shows all properties of the segment in the Inspector).
+- The speaker picker (portrait, name, id and color, see [Dialogue Speakers](Dialogue-Speakers#editor)) opens from the segment panel and from **Pick Speaker...** in the row menu.
 
 The table is built with `Subtitle.to_data_table()` and shows a copy of the segments; the dock applies every edit to the segments itself, so the table stays in sync with all other views.
 ## The segment panel
