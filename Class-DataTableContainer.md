@@ -31,7 +31,8 @@ A [DataTableGrid](https://docs.godotengine.org/en/stable/classes/class_datatable
 &emsp;7.5\. [set_empty_text](#set_empty_text)<br>
 &emsp;7.6\. [set_redo_enabled](#set_redo_enabled)<br>
 &emsp;7.7\. [set_status_message](#set_status_message)<br>
-&emsp;7.8\. [set_undo_enabled](#set_undo_enabled)
+&emsp;7.8\. [set_undo_enabled](#set_undo_enabled)<br>
+&emsp;7.9\. [update_status](#update_status)
 <!-- /toc -->
 
 ## Description

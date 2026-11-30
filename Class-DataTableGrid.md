@@ -81,6 +81,7 @@ A control that shows and edits the cells of a [DataTable](https://docs.godotengi
 &emsp;8.34\. [set_column_expand](#set_column_expand)<br>
 &emsp;8.35\. [set_column_width](#set_column_width)<br>
 &emsp;8.36\. [set_filter](#set_filter)<br>
+&emsp;8.37\. [submit_cell_edit](#submit_cell_edit)
 <!-- /toc -->
 
 ## Description

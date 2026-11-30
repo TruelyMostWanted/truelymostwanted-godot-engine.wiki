@@ -301,7 +301,7 @@ Creates a table from an [Array](https://docs.godotengine.org/en/stable/classes/c
 
 Creates a table from `text` in `format`, or returns `null` and prints the error. The columns are those of the file, in order; `table_name` and `row_name` are the names found in the file.
 
-A column of `schema` with the same name is copied into the table's schema with its type and rules, and the cells are converted to its type. Other columns get the type of their cells: one type, or `float` for `int` and `float` cells. Text cells (CSV, INI, XML) count as the type of their literal (with `SerializerOptions.infer_types`); JSON numbers that are all whole become an `int` column. A cell that does not convert is absent; a warning reports how many.
+A column of `schema` with the same name is copied into the table's schema with its type and rules, and the cells are converted to its type. Other columns get the type of their cells: one type, or `float` for `int` and `float` cells. Text cells (CSV, INI, XML) count as the type of their literal (with `SerializerOptions.infer_types`); only a text that writes back unchanged is a number or a `bool` (the texts `01234`, `+5`, `-0`, `TRUE` and `inf` stay [String](https://docs.godotengine.org/en/stable/classes/class_string.html)s, and an `inf` or `nan` needs a schema); JSON numbers that are all whole become an `int` column. A cell that does not convert is absent; a warning reports how many.
 
 A dictionary of records (`{"sword": {...}}`) gives a first column `Key` with the dictionary keys, which becomes the schema's `DataTableSchema.key_column`. Records can be at the root or under one key (`{"Items": [...]}`); INI sections can be `[Items.0]` or `[Items/0]`; XML cells can be child elements or attributes.
 
@@ -374,7 +374,7 @@ For a table in memory, a numeric or `bool` column is shared with the table until
 ### get_format_issue
 `String` **get_format_issue**(format: `Format`) const
 
-Returns an empty [String](https://docs.godotengine.org/en/stable/classes/class_string.html) if the table fits `format`; otherwise why not: the format has no codec in this build, or a column is nested ([Array](https://docs.godotengine.org/en/stable/classes/class_array.html), [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html)) and the format is flat (CSV, XML, SQLite store such cells as text), e.g. `column 'stats' is nested, CSV is flat`.
+Returns an empty [String](https://docs.godotengine.org/en/stable/classes/class_string.html) if the table fits `format`; otherwise why not: the format has no codec in this build, or a column is nested ([Array](https://docs.godotengine.org/en/stable/classes/class_array.html), [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html)) and the format is flat (CSV, XML, SQLite store such cells as text), e.g. `column 'stats' is nested, CSV is flat`; a column name that is no XML name (`Max HP`; it is written escaped); or the first column `Key` is the key column and a row has no `Key` or a repeated one, so the table cannot be written as a dictionary of records (JSON, YAML, TOML, INI).
 
 ### get_row
 `Dictionary` **get_row**(row: `int`) const
@@ -414,7 +414,7 @@ Replaces the columns and rows with the table of the file at `path`, in the forma
 ### load_table
 `DataTable` **load_table**(path: `String`, schema: `DataTableSchema` = `null`, options: `SerializerOptions` = `null`) static
 
-Returns a new table loaded with `load()` from `path`, with the types of `schema`, or `null` on an error. `load(path, "DataTable")` does the same through the [ResourceLoader](https://docs.godotengine.org/en/stable/classes/class_resourceloader.html) for files that another loader owns (a `.csv` without the hint is a [CSV](https://docs.godotengine.org/en/stable/classes/class_csv.html)).
+Returns a new table loaded with `load()` from `path`, with the types of `schema`, or `null` on an error. The file is read directly, never through the [ResourceLoader](https://docs.godotengine.org/en/stable/classes/class_resourceloader.html) and its cache, so a `.csv` that is also loaded as a [CSV](https://docs.godotengine.org/en/stable/classes/class_csv.html) stays a [CSV](https://docs.godotengine.org/en/stable/classes/class_csv.html) there. Use this (or `create_from_text()`) to read a data file as a table; the loader returns a `DataTable` only for `.tres` and `.res`.
 
 ### remove_column
 `void` **remove_column**(column: `int`)
@@ -434,7 +434,7 @@ Renames the column (its column in `schema`). Prints an error if the name is empt
 ### save
 `Error` **save**(path: `String`, options: `SerializerOptions` = `null`) const
 
-Writes the table to `path` in the format of its extension, as `to_text()` or `to_bytes()`. A `.tsv` file uses tabs. SQLite writes into the database at `path`: `SerializerOptions.sqlite_mode` replaces the table `table_name` or appends to it; other tables stay. `ResourceSaver.save()` does the same for these extensions.
+Writes the table to `path` in the format of its extension, as `to_text()` or `to_bytes()`. A `.tsv` file uses tabs. SQLite writes into the database at `path`: `SerializerOptions.sqlite_mode` replaces the table `table_name` or appends to it; other tables stay. To save a table as a resource, use `ResourceSaver.save()` with `.tres` or `.res`.
 
 ### set_cell
 `void` **set_cell**(row: `int`, column: `int`, value: `Variant`)
@@ -466,9 +466,9 @@ Returns the table in `format` as bytes: the database image for `FORMAT_SQLITE`, 
 ### to_text
 `String` **to_text**(format: `Format`, options: `SerializerOptions` = `null`) const
 
-Returns the table in `format`. The text is canonical: no comments, the order and indent of `options`. Absent cells are left out (an empty CSV field, `NULL` in SQLite); an empty text in CSV is `""`. Cells of other types than `bool`, `int`, `float`, [String](https://docs.godotengine.org/en/stable/classes/class_string.html), [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) and [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) are written as Godot Variant text (e.g. `Vector2(1, 2)`); read back with a schema, every format restores the table exactly.
+Returns the table in `format`. The text is canonical: no comments, the order and indent of `options`. Absent cells are left out (an empty CSV field, `NULL` in SQLite); an empty text in CSV is `""`. Cells of other types than `bool`, `int`, `float`, [String](https://docs.godotengine.org/en/stable/classes/class_string.html), [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) and [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) are written as Godot Variant text (e.g. `Vector2(1, 2)`); read back with a schema, a table is restored exactly, with these limits: a `float` is written with the shortest text that reads back as the same number (CSV, INI and XML also keep `inf` and `nan`, CSV and XML `-0.0`; JSON writes `-0.0` as `0.0` and `nan` as `null`; numbers below about `1e-307` are not exact); a table with a repeated or absent `Key` cannot be written as a dictionary of records (error); CSV and XML are flat, see `get_format_issue()`. In XML, characters that are not allowed in a name are written as `_xHHHH_` (`Max HP` is `Max_x0020_HP`) and read back.
 
-The shapes: JSON a list of records (under `table_name` with `SerializerOptions.json_root_key`); CSV a header and one line per row; INI one section per row (`[Items.0]`, separator `SerializerOptions.ini_list_separator`); XML `<Items><Item><Id>1</Id>...` or attributes (`SerializerOptions.xml_cell_style`); YAML `Items:` with a list; TOML `[[Items]]`; SQLite a `CREATE TABLE` and one `INSERT` per row. A table whose first column is `Key` and the schema's key column is written as a dictionary of records in JSON, YAML, TOML and INI (`[Items.sword]`). Without `table_name`, the list is `Rows`, without `row_name` the XML row is `Row`.
+The shapes: JSON a list of records (under `table_name` with `SerializerOptions.json_root_key`); CSV a header and one line per row; INI one section per row (`[Items.0]`, separator `SerializerOptions.ini_list_separator`); XML `<Items><Item><Id>1</Id>...` or attributes (`SerializerOptions.xml_cell_style`); YAML `Items:` with a list; TOML `[[Items]]`; SQLite a `CREATE TABLE` and one `INSERT` per row. A table whose first column is `Key` and the schema's key column is written as a dictionary of records in JSON, YAML, TOML and INI (`[Items.sword]`); CSV, XML and SQLite keep `Key` as a normal column. Without `table_name`, the list is `Rows`, without `row_name` the XML row is `Row`.
 
 **GDScript**
 ```gdscript
@@ -487,4 +487,4 @@ GD.Print(table.ToText(DataTable.Format.Csv));
 ### validate
 `DataTableValidation` **validate**(options: `DataTableValidationOptions` = `null`) const
 
-Validates the rows against the rules of `schema` (required columns, unique values, ranges, enums, patterns) and returns every issue with its row. See `DataTableSchema.validate()`.
+Validates the rows against the rules of `schema` (required columns, unique values, ranges, enums, patterns) and returns every issue with its row. See `DataTableSchema.validate()`. If `DataTableSchema.key_column` is set, a row without a key is an `DataTableValidation.ISSUE_KIND_EMPTY_REQUIRED` issue and a repeated key a `DataTableValidation.ISSUE_KIND_DUPLICATE_KEY` issue, also when the column is not marked unique.

@@ -181,7 +181,7 @@ JSON and XML: the indentation of one level. An empty string writes JSON on one l
 - `void set_infer_types(value: bool)`
 - `bool is_infer_types()`
 
-If `true`, `DataTable.create_from_text()` gives the text cells of CSV, INI and XML columns without a schema the type of their literals: `int`, `float`, `bool`, else [String](https://docs.godotengine.org/en/stable/classes/class_string.html). If `false`, such columns are [String](https://docs.godotengine.org/en/stable/classes/class_string.html) columns.
+If `true`, `DataTable.create_from_text()` gives the text cells of CSV, INI and XML columns without a schema the type of their literals: `int`, `float`, `bool`, else [String](https://docs.godotengine.org/en/stable/classes/class_string.html). Only a text that writes back unchanged counts as a number or `bool`; `01234`, `+5` and `TRUE` stay [String](https://docs.godotengine.org/en/stable/classes/class_string.html)s. If `false`, such columns are [String](https://docs.godotengine.org/en/stable/classes/class_string.html) columns.
 
 ### ini_list_separator
 `String` **ini_list_separator** = `"."`
