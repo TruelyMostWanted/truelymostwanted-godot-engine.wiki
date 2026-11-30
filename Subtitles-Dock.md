@@ -75,7 +75,8 @@ The table is a [`DataTableContainer`](Class-DataTableContainer): one row per seg
 - Selecting a row scrolls the timeline to the segment and moves the playhead to its start, ready to play from there (not while playing, so you can edit a cell without losing your place). Selecting a segment on the timeline selects its row.
 - An end that is not after the start is refused, and the cell shows the stored value again.
 - Every edit is one Undo/Redo step of the subtitle. The undo and redo buttons of the table step through the same history as the timeline, the segment panel and Ctrl+Z.
-- Rows with a problem are drawn in the warning color, and their tooltip lists the problems (also in the **Problems** tab).
+- Rows with a problem have a warning-colored background (readable when selected), and their tooltip lists the problems (also in the **Problems** tab).
+- Several rows can be selected and removed in one step; copy and paste use the same text as the cells show (for example `0:03.600`), and every pasted cell is an Undo step.
 - Right-click a row for the segment menu (Add, Remove, Set Start, Set End, Split, Merge, Shift, Pick Speaker and Inspect, which shows all properties of the segment in the Inspector).
 - The speaker picker (portrait, name, id and color, see [Dialogue Speakers](Dialogue-Speakers#editor)) opens from the segment panel and from **Pick Speaker...** in the row menu.
 

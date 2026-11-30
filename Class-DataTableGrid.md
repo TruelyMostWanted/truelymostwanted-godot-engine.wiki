@@ -423,7 +423,7 @@ Returns the text color of the cell. A color with an alpha of `0` (the default) u
 ### _get_cell_text
 `String` **_get_cell_text**(row: `int`, column: `int`) virtual const
 
-Returns the text drawn in the cell. It is also the text a `LineEdit` editor starts with. The default is the value as text (the name of the item for an enum column). Override it to show a value in another format, such as seconds as `1:05.250`, and override `_parse_cell_text()` to read that format back. Called for every drawn cell, so keep it fast.
+Returns the text of the cell: it is drawn, matched by the filter and measured for the column width, it is the text a `LineEdit` editor starts with, and it is copied. The default is the value as text (the name of the item for an enum column). Override it to show a value in another format, such as seconds as `1:05.250`, and override `_parse_cell_text()` to read that format back. Sorting still uses the values of the table, not this text. Called for every drawn cell, so keep it fast.
 
 ### _get_cell_tooltip
 `String` **_get_cell_tooltip**(row: `int`, column: `int`) virtual const
@@ -443,7 +443,7 @@ Returns the value that dropping `data` on the cell writes, or `null` to refuse t
 ### _parse_cell_text
 `Variant` **_parse_cell_text**(row: `int`, column: `int`, text: `String`) virtual const
 
-Returns the value for `text` typed in a `LineEdit` editor of the cell, read in the format of `_get_cell_text()`, or `null` if the text is not valid in that format. With the default (`null`) the text is converted by the type of the column.
+Returns the value for `text` typed in a `LineEdit` editor of the cell or pasted into it, read in the format of `_get_cell_text()`, or `null` if the text is not valid in that format. With the default (`null`) the text is converted by the type of the column.
 
 **Example:** a grid that shows a float column in milliseconds.
 
