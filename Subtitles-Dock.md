@@ -61,20 +61,24 @@ From top to bottom: the time ruler, the waveform, and the segment lane.
 
 **Length.** The field after the time in the toolbar is the length of the timeline in seconds. With an audio or video stream it shows the stream's length and cannot be changed. Without a stream, set any length, for example 120 s to spot a two-minute scene against a video that plays elsewhere; the dock remembers it per file in the project's editor metadata (it is not saved in the subtitle, and it stays when the file is moved). Changing it can be undone. By default the timeline is as long as the segments plus five seconds, at least 30 seconds; enter that value again to go back to it. Zoomed out fully, a whole day fits on the screen; the ruler then steps by hours.
 
-Times move in milliseconds, the steps that subtitle files store; a segment stays at least 0.1 seconds long and within the audio. Segments with problems (overlap, empty text, end before start, more than 20 characters per second) are drawn in the warning color; the table row tells why in its tooltip. The timeline shows the times as heard, that is the segment times plus the subtitle's `time_offset`. With the keyboard, select segments in the table.
+Times move in milliseconds, the steps that subtitle files store; a segment stays at least 0.1 seconds long and within the audio. Segments with problems (overlap, empty text, end before start, more than 20 characters per second) are drawn in the warning color; the **Problems** tab tells why. The timeline shows the times as heard, that is the segment times plus the subtitle's `time_offset`. With the keyboard, select segments in the table.
 
 ## The table
 
-One row per segment: **#**, **Start**, **End**, **Speaker**, **Kind**, **Text**. Click a cell of the selected row to edit it.
+The table is a [`DataTableContainer`](Class-DataTableContainer): one row per segment, one column per segment property, with a search field and undo and redo buttons. Click a cell of a row to edit it.
 
-- **Start** and **End** take `5.5`, `0:05.500`, `1:00:05.500` or an SRT time `00:00:05,500`.
-- **Speaker** takes an id typed by hand, or the search button in the cell (tooltip "Pick a speaker") opens a quick-find list of the project's speakers and every `DialogueSpeaker`/`DialogueSpeakers` resource of the project, with portrait, name, id and color. Picking writes the speaker's id (can be undone); the name shown in subtitles follows from it. See [Dialogue Speakers](Dialogue-Speakers#editor).
-- **Kind** is a drop-down (Dialog, Narration, Sound, ...).
-- **Text** is edited with several lines.
-- Selecting a row scrolls the timeline to the segment and moves the playhead to its start, ready to play from there (not while playing, so you can edit a cell without losing your place).
-- Right-click a row for the segment menu.
-- Double-click **#** to inspect all properties of the segment (placement, off-screen, translation context).
+![The segment table of the dock](images/Subtitles-Dock/segment-table.png)
 
+- Columns: `start_time`, `end_time`, `text`, `kind`, `speaker`, `off_screen`, `placement`, `translation_context`. The row number on the left is the segment number.
+- **Times** are float seconds in segment time, without the subtitle's `time_offset`. The segment panel and the timeline show the times as heard, with the `0:05.500` format.
+- **Kind** and **placement** are drop-downs (`OptionButton` cells), not numbers.
+- Selecting a row scrolls the timeline to the segment and moves the playhead to its start, ready to play from there (not while playing, so you can edit a cell without losing your place). Selecting a segment on the timeline selects its row.
+- An end that is not after the start is refused, and the cell shows the stored value again.
+- Every edit is one Undo/Redo step of the subtitle. The undo and redo buttons of the table step through the same history as the timeline, the segment panel and Ctrl+Z.
+- Right-click a row for the segment menu (Add, Remove, Set Start, Set End, Split, Merge, Shift and Inspect, which shows all properties of the segment in the Inspector).
+- The speaker picker (portrait, name, id and color, see [Dialogue Speakers](Dialogue-Speakers#editor)) is in the segment panel. Segments with problems are listed in the **Problems** tab.
+
+The table is built with `Subtitle.to_data_table()` and shows a copy of the segments; the dock applies every edit to the segments itself, so the table stays in sync with all other views.
 ## The segment panel
 
 Right of the timeline and the table is the side panel with two tabs, **Segment** and **Problems**. **Segment** shows the selected segment in full; selecting a block on the timeline, a row in the table or a problem shows it here, and every edit in one place shows in the others at once.
@@ -189,6 +193,28 @@ subtitle->merge_segments(0); // Segments 0 and 1 become one again.
 ResourceSaver::get_singleton()->save(subtitle);
 ```
 
+The segments are also available as a [`DataTable`](Class-DataTable) (this is what the dock's table shows). `set_from_data_table()` replaces the segments with new ones read from the rows; columns are found by name, and a missing column or cell keeps the default.
+
+**GDScript**
+```gdscript
+var table: DataTable = subtitle.to_data_table()
+table.set_cell(0, table.find_column("text"), "Edited")
+subtitle.set_from_data_table(table)
+```
+
+**C#**
+```csharp
+DataTable table = subtitle.ToDataTable();
+table.SetCell(0, table.FindColumn("text"), "Edited");
+subtitle.SetFromDataTable(table);
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<DataTable> table = subtitle->to_data_table();
+table->set_cell(0, table->find_column("text"), "Edited");
+subtitle->set_from_data_table(table);
+```
 ## Platforms
 
 The dock is part of the editor (Windows, Linux, macOS, and the Android editor, where the shortcuts need a keyboard). It adds nothing to exported games, so the Web export and all other export platforms are not affected. The `Subtitle` methods of [From scripts](#from-scripts) work on every platform, the Web included: they only change numbers and texts in memory.

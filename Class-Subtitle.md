@@ -33,12 +33,14 @@ A timed list of texts: subtitles and closed captions.
 &emsp;7.12\. [merge_segments](#merge_segments)<br>
 &emsp;7.13\. [remove_segment](#remove_segment)<br>
 &emsp;7.14\. [save_to_file](#save_to_file)<br>
-&emsp;7.15\. [shift_times](#shift_times)<br>
-&emsp;7.16\. [sort_segments](#sort_segments)<br>
-&emsp;7.17\. [split_segment](#split_segment)<br>
-&emsp;7.18\. [sync_times](#sync_times)<br>
-&emsp;7.19\. [to_text](#to_text)<br>
-&emsp;7.20\. [validate](#validate)
+&emsp;7.15\. [set_from_data_table](#set_from_data_table)<br>
+&emsp;7.16\. [shift_times](#shift_times)<br>
+&emsp;7.17\. [sort_segments](#sort_segments)<br>
+&emsp;7.18\. [split_segment](#split_segment)<br>
+&emsp;7.19\. [sync_times](#sync_times)<br>
+&emsp;7.20\. [to_data_table](#to_data_table)<br>
+&emsp;7.21\. [to_text](#to_text)<br>
+&emsp;7.22\. [validate](#validate)
 <!-- /toc -->
 
 ## Description
@@ -101,10 +103,12 @@ voice.Play();
 | `Error` | [merge_segments](#merge_segments)(index: `int`, count: `int` = `2`) |
 | `void` | [remove_segment](#remove_segment)(index: `int`) |
 | `Error` | [save_to_file](#save_to_file)(path: `String`) const |
+| `Error` | [set_from_data_table](#set_from_data_table)(table: `DataTable`) |
 | `void` | [shift_times](#shift_times)(seconds: `float`) |
 | `void` | [sort_segments](#sort_segments)() |
 | `int` | [split_segment](#split_segment)(index: `int`, time: `float`) |
 | `void` | [sync_times](#sync_times)(first_time: `float`, first_target: `float`, second_time: `float`, second_target: `float`) |
+| `DataTable` | [to_data_table](#to_data_table)() const |
 | `String` | [to_text](#to_text)(format: `Format`) const |
 | `SubtitleValidation` | [validate](#validate)(max_characters_per_second: `float` = `20.0`) const |
 
@@ -233,6 +237,11 @@ Removes the segment at `index`.
 
 Writes the subtitle to `path` in the format of its extension (see `Format`), like `to_text()`. An unknown extension returns `ERR_FILE_UNRECOGNIZED`.
 
+### set_from_data_table
+`Error` **set_from_data_table**(table: `DataTable`)
+
+Replaces `segments` with new [SubtitleSegment](Class-SubtitleSegment)s read from the rows of `table`, the inverse of `to_data_table()`. Columns are found by name; a missing column, or a cell a row does not have, leaves the default of the property. A `kind` or `placement` out of range is clamped. Emits `Resource.changed`. `time_offset`, `language` and `auto_translate` are not changed. Returns `ERR_INVALID_PARAMETER` if `table` is `null`.
+
 ### shift_times
 `void` **shift_times**(seconds: `float`)
 
@@ -263,6 +272,25 @@ subtitle.sync_times(1.5, 2.0, 60.0, 62.5)
 ```csharp
 // The first line should start at 2.0 s, the line that now starts at 60.0 s at 62.5 s.
 subtitle.SyncTimes(1.5, 2.0, 60.0, 62.5);
+```
+
+### to_data_table
+`DataTable` **to_data_table**() const
+
+Returns a new [DataTable](Class-DataTable) with one row per segment and one column per segment property: `start_time` and `end_time` (float, seconds), `text`, `kind` (int, `SubtitleSegment.Kind`), `speaker`, `off_screen` (bool), `placement` (int, `SubtitleSegment.Placement`) and `translation_context`. `kind` and `placement` have an enum hint, so a [DataTableGrid](Class-DataTableGrid) edits them with a drop-down. Times are segment times, without `time_offset`. An empty slot of `segments` becomes a row without cells. The table is a copy: changing it does not change the subtitle until `set_from_data_table()` is called.
+
+**GDScript**
+```gdscript
+var table = subtitle.to_data_table()
+table.set_cell(0, table.find_column("text"), "Edited")
+subtitle.set_from_data_table(table)
+```
+
+**C#**
+```csharp
+DataTable table = subtitle.ToDataTable();
+table.SetCell(0, table.FindColumn("text"), "Edited");
+subtitle.SetFromDataTable(table);
 ```
 
 ### to_text
