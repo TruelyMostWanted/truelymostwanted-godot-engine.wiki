@@ -8,7 +8,7 @@ Models to copy, small to big:
 |---|---|---|
 | [`LocaleOptionButton`](Locale-Option-Button) (#414) | `OptionButton` | extend a Control: no drawing, just behavior |
 | [`SubtitleLabel`](Subtitle-Display) (#324) | `RichTextLabel` | extend a text Control |
-| [`DataGrid`](Data-Grid) (#479) | `Control` | from scratch: drawing, theme, input, focus, accessibility |
+| [`DataTableGrid`](Data-Grid) (#479) | `Control` | from scratch: drawing, theme, input, focus, accessibility |
 
 <!-- toc -->
 **Contents**
@@ -53,14 +53,14 @@ Start from the **closest existing Control**: you get its drawing, theme, input a
 | something that draws itself (tables, graphs, timelines) | `Control` |
 
 - Inherit `Control` directly only when nothing fits.
-- Game Control (every project can use it) or editor-only? `DataGrid` is a game Control; `EditorDataGrid` extends it with editor features.
+- Game Control (every project can use it) or editor-only? `DataTableGrid` is a game Control; `EditorDataTableGrid` extends it with editor features.
 
 ## Where the files go
 
 | What | Where |
 |---|---|
-| Game Controls | [`scene/gui/`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/tree/truely-godot-engine/scene/gui): `data_grid.*`, `locale_option_button.*`, `subtitle_label.*` |
-| Editor-only Controls | [`editor/gui/`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/tree/truely-godot-engine/editor/gui): `editor_data_grid.*` |
+| Game Controls | [`scene/gui/`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/tree/truely-godot-engine/scene/gui): `data_table_grid.*`, `locale_option_button.*`, `subtitle_label.*` |
+| Editor-only Controls | [`editor/gui/`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/tree/truely-godot-engine/editor/gui): `editor_data_table_grid.*` |
 | Registration | [`scene/register_scene_types.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/scene/register_scene_types.cpp); editor: [`editor/register_editor_types.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/editor/register_editor_types.cpp) |
 | Default look (games) | [`scene/theme/default_theme.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/scene/theme/default_theme.cpp) |
 | Editor look | [`editor/themes/editor_theme_manager.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/editor/themes/editor_theme_manager.cpp) |
@@ -138,9 +138,9 @@ ADD_SIGNAL(MethodInfo("locale_selected", PropertyInfo(Variant::STRING, "locale")
 - Set focus, clipping and children once. Child Controls you create are **internal** (`INTERNAL_MODE_FRONT` / `BACK`), or they appear in the user scene and get saved.
 - Do not read theme values here: the theme is not there yet.
 
-<!-- embed: scene/gui/data_grid.cpp#L2262-L2274 -->
+<!-- embed: scene/gui/data_table_grid.cpp#L2262-L2274 -->
 ```cpp
-DataGrid::DataGrid() {
+DataTableGrid::DataTableGrid() {
     set_focus_mode(FOCUS_ALL);
     set_clip_contents(true);
     set_default_cursor_shape(CURSOR_ARROW);
@@ -150,11 +150,11 @@ DataGrid::DataGrid() {
     v_scroll->hide();
     add_child(h_scroll, false, INTERNAL_MODE_FRONT);
     add_child(v_scroll, false, INTERNAL_MODE_FRONT);
-    h_scroll->connect(SceneStringName(value_changed), callable_mp(this, &DataGrid::_scroll_changed));
-    v_scroll->connect(SceneStringName(value_changed), callable_mp(this, &DataGrid::_scroll_changed));
+    h_scroll->connect(SceneStringName(value_changed), callable_mp(this, &DataTableGrid::_scroll_changed));
+    v_scroll->connect(SceneStringName(value_changed), callable_mp(this, &DataTableGrid::_scroll_changed));
 }
 ```
-<sub>[`scene/gui/data_grid.cpp`, lines 2262–2274](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/gui/data_grid.cpp#L2262-L2274)</sub>
+<sub>[`scene/gui/data_table_grid.cpp`, lines 2262–2274](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/gui/data_table_grid.cpp#L2262-L2274)</sub>
 <!-- /embed -->
 
 ## Step 3: Theme items
@@ -163,7 +163,7 @@ Never hard-code colors, fonts or margins. Every look value is a **theme item**, 
 
 - A cache struct in the header:
 
-<!-- embed: scene/gui/data_grid.h#L145-L172 -->
+<!-- embed: scene/gui/data_table_grid.h#L145-L172 -->
 ```cpp
 struct ThemeCache {
     Ref<StyleBox> panel_style;
@@ -194,55 +194,55 @@ struct ThemeCache {
     int v_separation = 0;
 } theme_cache;
 ```
-<sub>[`scene/gui/data_grid.h`, lines 145–172](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/gui/data_grid.h#L145-L172)</sub>
+<sub>[`scene/gui/data_table_grid.h`, lines 145–172](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/gui/data_table_grid.h#L145-L172)</sub>
 <!-- /embed -->
 
 - Bind each item at the end of `_bind_methods()`. The engine fills the cache whenever the theme changes, and the items show under **Theme Overrides**:
 
-<!-- embed: scene/gui/data_grid.cpp#L2234-L2242 -->
+<!-- embed: scene/gui/data_table_grid.cpp#L2234-L2242 -->
 ```cpp
-BIND_THEME_ITEM_CUSTOM(Theme::DATA_TYPE_STYLEBOX, DataGrid, panel_style, "panel");
-BIND_THEME_ITEM_CUSTOM(Theme::DATA_TYPE_STYLEBOX, DataGrid, focus_style, "focus");
-BIND_THEME_ITEM_CUSTOM(Theme::DATA_TYPE_STYLEBOX, DataGrid, title_button_style, "title_button_normal");
-BIND_THEME_ITEM_CUSTOM(Theme::DATA_TYPE_STYLEBOX, DataGrid, hovered_style, "hovered");
-BIND_THEME_ITEM_CUSTOM(Theme::DATA_TYPE_STYLEBOX, DataGrid, selected_style, "selected");
-BIND_THEME_ITEM_CUSTOM(Theme::DATA_TYPE_STYLEBOX, DataGrid, selected_focus_style, "selected_focus");
-BIND_THEME_ITEM_CUSTOM(Theme::DATA_TYPE_STYLEBOX, DataGrid, cursor_style, "cursor");
-BIND_THEME_ITEM_CUSTOM(Theme::DATA_TYPE_STYLEBOX, DataGrid, cursor_unfocused_style, "cursor_unfocused");
+BIND_THEME_ITEM_CUSTOM(Theme::DATA_TYPE_STYLEBOX, DataTableGrid, panel_style, "panel");
+BIND_THEME_ITEM_CUSTOM(Theme::DATA_TYPE_STYLEBOX, DataTableGrid, focus_style, "focus");
+BIND_THEME_ITEM_CUSTOM(Theme::DATA_TYPE_STYLEBOX, DataTableGrid, title_button_style, "title_button_normal");
+BIND_THEME_ITEM_CUSTOM(Theme::DATA_TYPE_STYLEBOX, DataTableGrid, hovered_style, "hovered");
+BIND_THEME_ITEM_CUSTOM(Theme::DATA_TYPE_STYLEBOX, DataTableGrid, selected_style, "selected");
+BIND_THEME_ITEM_CUSTOM(Theme::DATA_TYPE_STYLEBOX, DataTableGrid, selected_focus_style, "selected_focus");
+BIND_THEME_ITEM_CUSTOM(Theme::DATA_TYPE_STYLEBOX, DataTableGrid, cursor_style, "cursor");
+BIND_THEME_ITEM_CUSTOM(Theme::DATA_TYPE_STYLEBOX, DataTableGrid, cursor_unfocused_style, "cursor_unfocused");
 ```
-<sub>[`scene/gui/data_grid.cpp`, lines 2234–2242](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/gui/data_grid.cpp#L2234-L2242)</sub>
+<sub>[`scene/gui/data_table_grid.cpp`, lines 2234–2242](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/gui/data_table_grid.cpp#L2234-L2242)</sub>
 <!-- /embed -->
 
 - Draw with `theme_cache.font`, `theme_cache.panel_style`. Never call `get_theme_color()` per cell in `_draw`.
 
 ## Step 4: Default theme and editor theme
 
-- Every item needs a **default**, or the Control is invisible or zero. Games: `default_theme.cpp`. `DataGrid` copies the look of `Tree`:
+- Every item needs a **default**, or the Control is invisible or zero. Games: `default_theme.cpp`. `DataTableGrid` copies the look of `Tree`:
 
 <!-- embed: scene/theme/default_theme.cpp#L969-L979 -->
 ```cpp
-// DataGrid (fork, #479): the look of Tree.
+// DataTableGrid (fork, #479): the look of Tree.
 
-theme->set_stylebox(SceneStringName(panel), "DataGrid", make_flat_stylebox(style_normal_color, 4, 4, 4, 5));
-theme->set_stylebox("focus", "DataGrid", focus);
-theme->set_stylebox("title_button_normal", "DataGrid", make_flat_stylebox(style_pressed_color, 4, 4, 4, 4));
-theme->set_stylebox("hovered", "DataGrid", make_flat_stylebox(Color(1, 1, 1, 0.07)));
-theme->set_stylebox("selected", "DataGrid", make_flat_stylebox(style_selected_color));
-theme->set_stylebox("selected_focus", "DataGrid", make_flat_stylebox(style_selected_color));
-theme->set_stylebox("cursor", "DataGrid", focus);
-theme->set_stylebox("cursor_unfocused", "DataGrid", focus);
-theme->set_font(SceneStringName(font), "DataGrid", Ref<Font>());
+theme->set_stylebox(SceneStringName(panel), "DataTableGrid", make_flat_stylebox(style_normal_color, 4, 4, 4, 5));
+theme->set_stylebox("focus", "DataTableGrid", focus);
+theme->set_stylebox("title_button_normal", "DataTableGrid", make_flat_stylebox(style_pressed_color, 4, 4, 4, 4));
+theme->set_stylebox("hovered", "DataTableGrid", make_flat_stylebox(Color(1, 1, 1, 0.07)));
+theme->set_stylebox("selected", "DataTableGrid", make_flat_stylebox(style_selected_color));
+theme->set_stylebox("selected_focus", "DataTableGrid", make_flat_stylebox(style_selected_color));
+theme->set_stylebox("cursor", "DataTableGrid", focus);
+theme->set_stylebox("cursor_unfocused", "DataTableGrid", focus);
+theme->set_font(SceneStringName(font), "DataTableGrid", Ref<Font>());
 ```
 <sub>[`scene/theme/default_theme.cpp`, lines 969–979](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/theme/default_theme.cpp#L969-L979)</sub>
 <!-- /embed -->
 
-- Used in a dock? Give it the editor look too. `DataGrid` takes it from the editor `Tree` (called from `editor_theme_manager.cpp`), so it follows editor theme changes:
+- Used in a dock? Give it the editor look too. `DataTableGrid` takes it from the editor `Tree` (called from `editor_theme_manager.cpp`), so it follows editor theme changes:
 
-<!-- embed: editor/gui/editor_data_grid.cpp#L328-L336 -->
+<!-- embed: editor/gui/editor_data_table_grid.cpp#L328-L336 -->
 ```cpp
-void EditorDataGrid::populate_editor_theme(const Ref<Theme> &p_theme) {
+void EditorDataTableGrid::populate_editor_theme(const Ref<Theme> &p_theme) {
     const StringName tree = SNAME("Tree");
-    const StringName grid = SNAME("DataGrid");
+    const StringName grid = SNAME("DataTableGrid");
     for (const char *style_name : { "panel", "focus", "title_button_normal", "hovered", "selected", "selected_focus", "cursor", "cursor_unfocused" }) {
         p_theme->set_stylebox(style_name, grid, p_theme->get_stylebox(style_name, tree));
     }
@@ -250,16 +250,16 @@ void EditorDataGrid::populate_editor_theme(const Ref<Theme> &p_theme) {
         p_theme->set_color(color_name, grid, p_theme->get_color(color_name, tree));
     }
 ```
-<sub>[`editor/gui/editor_data_grid.cpp`, lines 328–336](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/gui/editor_data_grid.cpp#L328-L336)</sub>
+<sub>[`editor/gui/editor_data_table_grid.cpp`, lines 328–336](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/gui/editor_data_table_grid.cpp#L328-L336)</sub>
 <!-- /embed -->
 
 ## Step 5: Notifications and drawing
 
 - Theme change: throw away measured data, update minimum size, redraw. Resize: update scroll bars.
 
-<!-- embed: scene/gui/data_grid.cpp#L688-L704 -->
+<!-- embed: scene/gui/data_table_grid.cpp#L688-L704 -->
 ```cpp
-void DataGrid::_notification(int p_what) {
+void DataTableGrid::_notification(int p_what) {
     switch (p_what) {
         case NOTIFICATION_THEME_CHANGED: {
             _queue_layout();
@@ -277,40 +277,40 @@ void DataGrid::_notification(int p_what) {
             _place_cell_editor();
             queue_redraw();
 ```
-<sub>[`scene/gui/data_grid.cpp`, lines 688–704](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/gui/data_grid.cpp#L688-L704)</sub>
+<sub>[`scene/gui/data_table_grid.cpp`, lines 688–704](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/gui/data_table_grid.cpp#L688-L704)</sub>
 <!-- /embed -->
 
 - Draw only in `NOTIFICATION_DRAW` (`draw_style_box()`, `draw_string()`, `draw_line()`). Coordinates are local, `(0, 0)` top-left.
 - When something changes call **`queue_redraw()`**. The engine draws once per frame however often you ask.
-- Draw **only what is visible**: `DataGrid` with 100,000 rows is as fast as with 10 ([Data Grid](Data-Grid)).
+- Draw **only what is visible**: `DataTableGrid` with 100,000 rows is as fast as with 10 ([Data Grid](Data-Grid)).
 
 ## Step 6: Minimum size
 
 - Containers ask `get_minimum_size()`. Compute it from the theme; call `update_minimum_size()` when theme, text or a property changes.
 
-<!-- embed: scene/gui/data_grid.cpp#L2005-L2009 -->
+<!-- embed: scene/gui/data_table_grid.cpp#L2005-L2009 -->
 ```cpp
-Size2 DataGrid::get_minimum_size() const {
+Size2 DataTableGrid::get_minimum_size() const {
     Size2 size = theme_cache.panel_style.is_valid() ? theme_cache.panel_style->get_minimum_size() : Size2();
     size.y += _get_title_height() + _get_row_height();
     return size;
 }
 ```
-<sub>[`scene/gui/data_grid.cpp`, lines 2005–2009](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/gui/data_grid.cpp#L2005-L2009)</sub>
+<sub>[`scene/gui/data_table_grid.cpp`, lines 2005–2009](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/gui/data_table_grid.cpp#L2005-L2009)</sub>
 <!-- /embed -->
 
 ## Step 7: Input and focus
 
 - Override `gui_input()`; it gets events that hit your Control or arrive while it has focus.
 
-<!-- embed: scene/gui/data_grid.cpp#L1786-L1789 -->
+<!-- embed: scene/gui/data_table_grid.cpp#L1786-L1789 -->
 ```cpp
-void DataGrid::gui_input(const Ref<InputEvent> &p_event) {
+void DataTableGrid::gui_input(const Ref<InputEvent> &p_event) {
     ERR_FAIL_COND(p_event.is_null());
     if (table.is_null()) {
         return;
 ```
-<sub>[`scene/gui/data_grid.cpp`, lines 1786–1789](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/gui/data_grid.cpp#L1786-L1789)</sub>
+<sub>[`scene/gui/data_table_grid.cpp`, lines 1786–1789](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/gui/data_table_grid.cpp#L1786-L1789)</sub>
 <!-- /embed -->
 
 - Use **input actions** (`ui_up`, `ui_accept`, `ui_cancel`, `ui_copy`), not raw keys, so remapping and gamepads work.
@@ -322,33 +322,33 @@ void DataGrid::gui_input(const Ref<InputEvent> &p_event) {
 
 - Say what happened in the words of your Control. Copy Godot names where they fit (`item_selected`, `item_activated`, `text_changed`).
 
-<!-- embed: scene/gui/data_grid.cpp#L2220 -->
+<!-- embed: scene/gui/data_table_grid.cpp#L2220 -->
 ```cpp
 ADD_SIGNAL(MethodInfo("cell_activated", PropertyInfo(Variant::INT, "row"), PropertyInfo(Variant::INT, "column")));
 ```
-<sub>[`scene/gui/data_grid.cpp`, line 2220](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/gui/data_grid.cpp#L2220)</sub>
+<sub>[`scene/gui/data_table_grid.cpp`, line 2220](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/gui/data_table_grid.cpp#L2220)</sub>
 <!-- /embed -->
 
-<!-- embed: scene/gui/data_grid.cpp#L2224 -->
+<!-- embed: scene/gui/data_table_grid.cpp#L2224 -->
 ```cpp
 ADD_SIGNAL(MethodInfo("selection_changed"));
 ```
-<sub>[`scene/gui/data_grid.cpp`, line 2224](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/gui/data_grid.cpp#L2224)</sub>
+<sub>[`scene/gui/data_table_grid.cpp`, line 2224](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/gui/data_table_grid.cpp#L2224)</sub>
 <!-- /embed -->
 
 ## Step 9: Accessibility
 
 - Godot 4.8 has screen reader support. A Control from scratch must say what it is: handle `NOTIFICATION_ACCESSIBILITY_UPDATE`, call `queue_accessibility_update()` next to `queue_redraw()`.
 
-<!-- embed: scene/gui/data_grid.cpp#L940-L944 -->
+<!-- embed: scene/gui/data_table_grid.cpp#L940-L944 -->
 ```cpp
-void DataGrid::_update_accessibility() {
+void DataTableGrid::_update_accessibility() {
     const RID element = get_accessibility_element();
     ERR_FAIL_COND(element.is_null());
     AccessibilityServer *server = AccessibilityServer::get_singleton();
     server->update_set_role(element, AccessibilityServerEnums::AccessibilityRole::ROLE_TABLE);
 ```
-<sub>[`scene/gui/data_grid.cpp`, lines 940–944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/gui/data_grid.cpp#L940-L944)</sub>
+<sub>[`scene/gui/data_table_grid.cpp`, lines 940–944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/gui/data_table_grid.cpp#L940-L944)</sub>
 <!-- /embed -->
 
 - At least a **role** and a name or value. Look at `Tree`, `ItemList` or `Button`.
@@ -363,20 +363,20 @@ GDREGISTER_CLASS(ColorPicker);
 GDREGISTER_CLASS(ColorPickerButton);
 GDREGISTER_CLASS(RichTextLabel);
 GDREGISTER_CLASS(SubtitleLabel); // Fork: subtitle display (#324).
-GDREGISTER_CLASS(DataGrid); // Fork: virtualized table control (#479).
+GDREGISTER_CLASS(DataTableGrid); // Fork: virtualized table control (#479).
 ```
 <sub>[`scene/register_scene_types.cpp`, lines 640–646](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/register_scene_types.cpp#L640-L646)</sub>
 <!-- /embed -->
 
 - **Icon:** `editor/icons/<ClassName>.svg` in the **green** of Control icons (copy `OptionButton.svg`). Without one the base icon is used.
 - **Class reference:** `doc/classes/<ClassName>.xml` via `--doctool`, with a description for **every theme item**.
-- Editor-only Controls use `GDREGISTER_INTERNAL_CLASS` in `editor/register_editor_types.cpp`, like `EditorDataGrid`.
+- Editor-only Controls use `GDREGISTER_INTERNAL_CLASS` in `editor/register_editor_types.cpp`, like `EditorDataTableGrid`.
 - Details: [How to add a new Node or Resource](How-To-Nodes-And-Resources#icon-class-reference-tests).
 
 ## Watch out
 
 - **Extend before you rebuild.** New behavior on `OptionButton` beats a new drop-down.
-- **Reuse our Controls.** Tables use `DataGrid`, not a `Tree` with thousands of items.
+- **Reuse our Controls.** Tables use `DataTableGrid`, not a `Tree` with thousands of items.
 - **Everything from the theme**, defaults in game theme and editor theme. Sizes from theme constants (`scale` in the default theme, `EDSCALE` in editor code), no pixel numbers in `_draw`.
 - **Narrow must work:** wrap or ellipsis; rows of buttons wrap (`HFlowContainer`).
 - **Events, not polling.** Internal process only while something moves.

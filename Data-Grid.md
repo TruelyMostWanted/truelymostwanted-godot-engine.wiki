@@ -1,12 +1,12 @@
 # Data grid
 
-![A DataGrid showing a sorted table with column titles and row numbers](images/Data-Grid/sorted-grid.png)
+![A DataTableGrid showing a sorted table with column titles and row numbers](images/Data-Grid/sorted-grid.png)
 
 The grid above shows a sorted table: look at the arrow in the sorted column title and the row numbers on the left.
 
-Show a [DataTable](Class-DataTable) as a table control: column titles, row numbers, sorting, selection and cell editing. A `DataGrid` draws only the visible rows, so a table with 100,000 rows scrolls as fast as one with 100. It follows the signals of the table: change a cell and the grid redraws that cell; add or remove rows and the selection stays on the same rows.
+Show a [DataTable](Class-DataTable) as a table control: column titles, row numbers, sorting, selection and cell editing. A `DataTableGrid` draws only the visible rows, so a table with 100,000 rows scrolls as fast as one with 100. It follows the signals of the table: change a cell and the grid redraws that cell; add or remove rows and the selection stays on the same rows.
 
-See the [DataGrid](Class-DataGrid) class reference for every member and [Data tables](Data-Tables) for the table itself.
+See the [DataTableGrid](Class-DataTableGrid) class reference for every member and [Data tables](Data-Tables) for the table itself.
 
 <!-- toc -->
 **Contents**
@@ -37,7 +37,7 @@ table.add_column(&"hp", TYPE_INT)
 table.add_row({ "name": "Archer", "hp": 40 })
 table.add_row({ "name": "Knight", "hp": 55 })
 
-var grid := DataGrid.new()
+var grid := DataTableGrid.new()
 grid.table = table
 grid.set_anchors_preset(Control.PRESET_FULL_RECT)
 add_child(grid)
@@ -51,7 +51,7 @@ table.AddColumn("hp", Variant.Type.Int);
 table.AddRow(new Godot.Collections.Dictionary { { "name", "Archer" }, { "hp", 40 } });
 table.AddRow(new Godot.Collections.Dictionary { { "name", "Knight" }, { "hp", 55 } });
 
-var grid = new DataGrid();
+var grid = new DataTableGrid();
 grid.Table = table;
 grid.SetAnchorsPreset(Control.LayoutPreset.FullRect);
 AddChild(grid);
@@ -59,7 +59,7 @@ AddChild(grid);
 
 **C++ (GDExtension)**
 ```cpp
-#include <godot_cpp/classes/data_grid.hpp>
+#include <godot_cpp/classes/data_table_grid.hpp>
 #include <godot_cpp/classes/data_table.hpp>
 
 Ref<DataTable> table;
@@ -71,7 +71,7 @@ archer["name"] = "Archer";
 archer["hp"] = 40;
 table->add_row(archer);
 
-DataGrid *grid = memnew(DataGrid);
+DataTableGrid *grid = memnew(DataTableGrid);
 grid->set_table(table);
 grid->set_anchors_preset(Control::PRESET_FULL_RECT);
 add_child(grid);
@@ -87,21 +87,21 @@ A click on a column title sorts the view: ascending, descending, unsorted. Set `
 ```gdscript
 grid.sort_column = table.find_column(&"hp")
 grid.sort_order = DataTable.SORT_ORDER_DESCENDING
-grid.sort_column = DataGrid.SORT_COLUMN_NONE # table order again
+grid.sort_column = DataTableGrid.SORT_COLUMN_NONE # table order again
 ```
 
 **C#**
 ```csharp
 grid.SortColumn = table.FindColumn("hp");
 grid.SortOrder = DataTable.SortOrder.Descending;
-grid.SortColumn = DataGrid.SortColumnNone; // table order again
+grid.SortColumn = DataTableGrid.SortColumnNone; // table order again
 ```
 
 **C++ (GDExtension)**
 ```cpp
 grid->set_sort_column(table->find_column("hp"));
 grid->set_sort_order(DataTable::SORT_ORDER_DESCENDING);
-grid->set_sort_column(DataGrid::SORT_COLUMN_NONE); // table order again
+grid->set_sort_column(DataTableGrid::SORT_COLUMN_NONE); // table order again
 ```
 
 Row numbers in the methods and signals of the grid are always **table rows**. A **view row** is the position on screen. Convert with `get_view_row()` and `get_table_row()`; without sorting both are the same.
@@ -136,7 +136,7 @@ Editing a cell keeps the rows in place until you sort again, so a row does not j
 
 **GDScript**
 ```gdscript
-grid.select_mode = DataGrid.SELECT_MODE_CELLS
+grid.select_mode = DataTableGrid.SELECT_MODE_CELLS
 grid.select_row(0)
 grid.select_row(2, false) # add to the selection
 var rows: PackedInt32Array = grid.get_selected_rows()
@@ -146,7 +146,7 @@ grid.selection_changed.connect(func(): print(grid.get_selected_rows()))
 
 **C#**
 ```csharp
-grid.SelectMode = DataGrid.SelectModeEnum.Cells;
+grid.SelectMode = DataTableGrid.SelectModeEnum.Cells;
 grid.SelectRow(0);
 grid.SelectRow(2, false); // add to the selection
 int[] rows = grid.GetSelectedRows();
@@ -156,7 +156,7 @@ grid.SelectionChanged += () => GD.Print(grid.GetSelectedRows());
 
 **C++ (GDExtension)**
 ```cpp
-grid->set_select_mode(DataGrid::SELECT_MODE_CELLS);
+grid->set_select_mode(DataTableGrid::SELECT_MODE_CELLS);
 grid->select_row(0);
 grid->select_row(2, false); // add to the selection
 PackedInt32Array rows = grid->get_selected_rows();
@@ -238,7 +238,7 @@ Override `_create_cell_editor(row, column)` and return a `Control`. The grid add
 **GDScript**
 ```gdscript
 class_name HpGrid
-extends DataGrid
+extends DataTableGrid
 
 func _create_cell_editor(row: int, column: int) -> Control:
     if table.get_column_name(column) != &"hp":
@@ -256,7 +256,7 @@ func _create_cell_editor(row: int, column: int) -> Control:
 
 **C#**
 ```csharp
-public partial class HpGrid : DataGrid
+public partial class HpGrid : DataTableGrid
 {
     public override Control _CreateCellEditor(int row, int column)
     {
@@ -282,8 +282,8 @@ public partial class HpGrid : DataGrid
 ```cpp
 #include <godot_cpp/classes/h_slider.hpp>
 
-class HpGrid : public DataGrid {
-	GDCLASS(HpGrid, DataGrid);
+class HpGrid : public DataTableGrid {
+	GDCLASS(HpGrid, DataTableGrid);
 
 protected:
 	static void _bind_methods() {}
@@ -308,7 +308,7 @@ An `OptionButton` works the same way: connect `item_selected` and call `submit_c
 
 ## Cell colors and tooltips
 
-Subclass `DataGrid` and override `_get_cell_background_color(row, column)`, `_get_cell_font_color(row, column)` and `_get_cell_tooltip(row, column)` to color cells or show a tooltip, for example red for invalid values. See the [class reference](Class-DataGrid) for the return values.
+Subclass `DataTableGrid` and override `_get_cell_background_color(row, column)`, `_get_cell_font_color(row, column)` and `_get_cell_tooltip(row, column)` to color cells or show a tooltip, for example red for invalid values. See the [class reference](Class-DataTableGrid) for the return values.
 
 **GDScript**
 ```gdscript
@@ -377,17 +377,17 @@ A width of `0` measures again. `get_column_width()` returns the current width.
 
 ## Theme
 
-The grid looks like a `Tree` and has the same kind of theme items: colors (`font_color`, `font_selected_color`, `guide_color`, ...), constants (`h_separation`, `v_separation`), fonts, icons (`checked`, `unchecked`, `sort_ascending`, `sort_descending`) and styles (`panel`, `selected`, `selected_focus`, `cursor`, `hovered`, `title_button_normal`, ...). See the theme properties in the [class reference](Class-DataGrid#theme-properties).
+The grid looks like a `Tree` and has the same kind of theme items: colors (`font_color`, `font_selected_color`, `guide_color`, ...), constants (`h_separation`, `v_separation`), fonts, icons (`checked`, `unchecked`, `sort_ascending`, `sort_descending`) and styles (`panel`, `selected`, `selected_focus`, `cursor`, `hovered`, `title_button_normal`, ...). See the theme properties in the [class reference](Class-DataTableGrid#theme-properties).
 
-In the editor, the grid (`EditorDataGrid`) takes the editor theme items of `Tree` and edits cells with the Inspector's property editors (`EditorProperty`) and shows the type icons. This is editor only and not exposed to scripts.
+In the editor, the grid (`EditorDataTableGrid`) takes the editor theme items of `Tree` and edits cells with the Inspector's property editors (`EditorProperty`) and shows the type icons. This is editor only and not exposed to scripts.
 
 ## Platforms
 
-`DataGrid` is plain scene code without threads or files: it works on Windows, Linux, macOS, Android, iOS and in the Web export. The clipboard (`Ctrl + C`, `Ctrl + V`) goes through `DisplayServer`. On touch screens a tap selects and a double tap edits.
+`DataTableGrid` is plain scene code without threads or files: it works on Windows, Linux, macOS, Android, iOS and in the Web export. The clipboard (`Ctrl + C`, `Ctrl + V`) goes through `DisplayServer`. On touch screens a tap selects and a double tap edits.
 
 ## Further
 
-- [DataGrid](Class-DataGrid) class reference
+- [DataTableGrid](Class-DataTableGrid) class reference
 - [DataTable](Class-DataTable) class reference
 - [Data tables](Data-Tables): the data behind the grid
 - [Data schemas](Data-Schemas): ranges and enums that choose the cell editor
@@ -396,7 +396,7 @@ In the editor, the grid (`EditorDataGrid`) takes the editor theme items of `Tree
 
 | Operation | Time |
 |---|---|
-| Scroll DataGrid 100,000 rows x 6 columns | 6.90 ms/frame |
+| Scroll DataTableGrid 100,000 rows x 6 columns | 6.90 ms/frame |
 | Scroll Tree 500 rows x 6 columns | 6.90 ms/frame |
 | Sort the view of 100,000 rows | 36 ms |
 | Build a DataTable of 100,000 rows | 159 ms |

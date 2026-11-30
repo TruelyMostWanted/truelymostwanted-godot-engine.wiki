@@ -216,7 +216,7 @@
 - [Cutscene](Class-Cutscene)
 - [CutscenePlayer](Class-CutscenePlayer)
 - [DataTableColumn](Class-DataTableColumn)
-- [DataGrid](Class-DataGrid)
+- [DataTableGrid](Class-DataTableGrid)
 - [DataTableSchema](Class-DataTableSchema)
 - [DataTableValidation](Class-DataTableValidation)
 - [DataTableValidationOptions](Class-DataTableValidationOptions)

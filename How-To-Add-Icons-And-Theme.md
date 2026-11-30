@@ -35,13 +35,13 @@ Every new class needs an **icon** for the Scene tree, the Inspector and the "Cre
 | Dark → light color map | [`editor/themes/editor_color_map.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/editor/themes/editor_color_map.cpp) |
 | Editor theme, `EDSCALE` | [`editor/themes/`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/tree/truely-godot-engine/editor/themes) |
 | Default theme for games | [`scene/theme/default_theme.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/scene/theme/default_theme.cpp) |
-| Fork example | `DataGrid`: [`scene/gui/data_grid.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/scene/gui/data_grid.cpp), [`editor/gui/editor_data_grid.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/editor/gui/editor_data_grid.cpp) |
+| Fork example | `DataTableGrid`: [`scene/gui/data_table_grid.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/scene/gui/data_table_grid.cpp), [`editor/gui/editor_data_table_grid.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/editor/gui/editor_data_table_grid.cpp) |
 
 ## Naming
 - Icon file = class name, exactly: `SubtitleLabel.svg` for `SubtitleLabel`. The file name becomes the icon name.
 - Other editor icons (buttons, docks) get a plain name: `Add`, `Remove`, `Tree`. Reuse Godot's before you draw a new one.
 - Theme items: `snake_case`, like Godot's: `font_color`, `font_selected_color`, `guide_color`, `h_separation`.
-- The theme type is the class name: `"DataGrid"`.
+- The theme type is the class name: `"DataTableGrid"`.
 
 ## Step 1: Draw the icon
 - 16×16, `width="16" height="16"`, flat shapes, no text.
@@ -169,26 +169,26 @@ side_bar->set_custom_minimum_size(Size2(160, 0) * EDSCALE);
 
 ## Step 5: Give a Control theme items (games)
 - Keep the values in a `theme_cache` struct and bind each item. The Control reads `theme_cache.font_color`, never a hard-coded color.
-<!-- embed: scene/gui/data_grid.cpp#L2247-L2251 -->
+<!-- embed: scene/gui/data_table_grid.cpp#L2247-L2251 -->
 ```cpp
-BIND_THEME_ITEM(Theme::DATA_TYPE_COLOR, DataGrid, font_color);
-BIND_THEME_ITEM(Theme::DATA_TYPE_COLOR, DataGrid, font_selected_color);
-BIND_THEME_ITEM(Theme::DATA_TYPE_COLOR, DataGrid, font_disabled_color);
-BIND_THEME_ITEM(Theme::DATA_TYPE_COLOR, DataGrid, title_button_color);
-BIND_THEME_ITEM(Theme::DATA_TYPE_COLOR, DataGrid, guide_color);
+BIND_THEME_ITEM(Theme::DATA_TYPE_COLOR, DataTableGrid, font_color);
+BIND_THEME_ITEM(Theme::DATA_TYPE_COLOR, DataTableGrid, font_selected_color);
+BIND_THEME_ITEM(Theme::DATA_TYPE_COLOR, DataTableGrid, font_disabled_color);
+BIND_THEME_ITEM(Theme::DATA_TYPE_COLOR, DataTableGrid, title_button_color);
+BIND_THEME_ITEM(Theme::DATA_TYPE_COLOR, DataTableGrid, guide_color);
 ```
-<sub>[`scene/gui/data_grid.cpp`, lines 2247–2251](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/gui/data_grid.cpp#L2247-L2251)</sub>
+<sub>[`scene/gui/data_table_grid.cpp`, lines 2247–2251](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/gui/data_table_grid.cpp#L2247-L2251)</sub>
 <!-- /embed -->
 - Set the default for games in `fill_default_theme()`. Copy a similar Control (here: `Tree`) and scale sizes with `scale`:
 <!-- embed: scene/theme/default_theme.cpp#L969-L975 -->
 ```cpp
-// DataGrid (fork, #479): the look of Tree.
+// DataTableGrid (fork, #479): the look of Tree.
 
-theme->set_stylebox(SceneStringName(panel), "DataGrid", make_flat_stylebox(style_normal_color, 4, 4, 4, 5));
-theme->set_stylebox("focus", "DataGrid", focus);
-theme->set_stylebox("title_button_normal", "DataGrid", make_flat_stylebox(style_pressed_color, 4, 4, 4, 4));
-theme->set_stylebox("hovered", "DataGrid", make_flat_stylebox(Color(1, 1, 1, 0.07)));
-theme->set_stylebox("selected", "DataGrid", make_flat_stylebox(style_selected_color));
+theme->set_stylebox(SceneStringName(panel), "DataTableGrid", make_flat_stylebox(style_normal_color, 4, 4, 4, 5));
+theme->set_stylebox("focus", "DataTableGrid", focus);
+theme->set_stylebox("title_button_normal", "DataTableGrid", make_flat_stylebox(style_pressed_color, 4, 4, 4, 4));
+theme->set_stylebox("hovered", "DataTableGrid", make_flat_stylebox(Color(1, 1, 1, 0.07)));
+theme->set_stylebox("selected", "DataTableGrid", make_flat_stylebox(style_selected_color));
 ```
 <sub>[`scene/theme/default_theme.cpp`, lines 969–975](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/theme/default_theme.cpp#L969-L975)</sub>
 <!-- /embed -->
@@ -196,12 +196,12 @@ theme->set_stylebox("selected", "DataGrid", make_flat_stylebox(style_selected_co
 
 ## Step 6: Match the editor theme
 - The editor has its own theme. Without entries there, your Control looks like the game default inside the editor.
-- The fork copies `Tree`'s items, so `DataGrid` follows the editor's style, light or dark, classic or modern:
-<!-- embed: editor/gui/editor_data_grid.cpp#L328-L336 -->
+- The fork copies `Tree`'s items, so `DataTableGrid` follows the editor's style, light or dark, classic or modern:
+<!-- embed: editor/gui/editor_data_table_grid.cpp#L328-L336 -->
 ```cpp
-void EditorDataGrid::populate_editor_theme(const Ref<Theme> &p_theme) {
+void EditorDataTableGrid::populate_editor_theme(const Ref<Theme> &p_theme) {
     const StringName tree = SNAME("Tree");
-    const StringName grid = SNAME("DataGrid");
+    const StringName grid = SNAME("DataTableGrid");
     for (const char *style_name : { "panel", "focus", "title_button_normal", "hovered", "selected", "selected_focus", "cursor", "cursor_unfocused" }) {
         p_theme->set_stylebox(style_name, grid, p_theme->get_stylebox(style_name, tree));
     }
@@ -209,12 +209,12 @@ void EditorDataGrid::populate_editor_theme(const Ref<Theme> &p_theme) {
         p_theme->set_color(color_name, grid, p_theme->get_color(color_name, tree));
     }
 ```
-<sub>[`editor/gui/editor_data_grid.cpp`, lines 328–336](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/gui/editor_data_grid.cpp#L328-L336)</sub>
+<sub>[`editor/gui/editor_data_table_grid.cpp`, lines 328–336](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/gui/editor_data_table_grid.cpp#L328-L336)</sub>
 <!-- /embed -->
 - Godot's theme file gets one call with a `// Fork:` comment, nothing more:
 <!-- embed: editor/themes/editor_theme_manager.cpp#L236 -->
 ```cpp
-EditorDataGrid::populate_editor_theme(theme); // Fork: DataGrid looks like Tree (#479).
+EditorDataTableGrid::populate_editor_theme(theme); // Fork: DataTableGrid looks like Tree (#479).
 ```
 <sub>[`editor/themes/editor_theme_manager.cpp`, line 236](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/themes/editor_theme_manager.cpp#L236)</sub>
 <!-- /embed -->

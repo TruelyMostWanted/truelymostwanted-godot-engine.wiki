@@ -153,19 +153,19 @@ Write-Host "Reminder: truely/godot-status.txt says '$status'. If Godot moved to 
 - **Never change `version.py`.** It is Godot's file; any edit conflicts on every sync. Our own version lives in `truely/version.txt`.
 
 ## Why conflicts stay small
-- **Own files first.** New classes go in new files (`scene/gui/data_grid.cpp`), not into Godot's files.
+- **Own files first.** New classes go in new files (`scene/gui/data_table_grid.cpp`), not into Godot's files.
 - **One line in Godot's files**, with a `// Fork:` comment and the issue. You see at once what is ours when a conflict shows up there:
 <!-- embed: scene/register_scene_types.cpp#L645-L646 -->
 ```cpp
 GDREGISTER_CLASS(SubtitleLabel); // Fork: subtitle display (#324).
-GDREGISTER_CLASS(DataGrid); // Fork: virtualized table control (#479).
+GDREGISTER_CLASS(DataTableGrid); // Fork: virtualized table control (#479).
 ```
 <sub>[`scene/register_scene_types.cpp`, lines 645–646](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/scene/register_scene_types.cpp#L645-L646)</sub>
 <!-- /embed -->
 - Bigger hooks become one call into our file, like the editor theme:
 <!-- embed: editor/themes/editor_theme_manager.cpp#L236 -->
 ```cpp
-EditorDataGrid::populate_editor_theme(theme); // Fork: DataGrid looks like Tree (#479).
+EditorDataTableGrid::populate_editor_theme(theme); // Fork: DataTableGrid looks like Tree (#479).
 ```
 <sub>[`editor/themes/editor_theme_manager.cpp`, line 236](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/editor/themes/editor_theme_manager.cpp#L236)</sub>
 <!-- /embed -->

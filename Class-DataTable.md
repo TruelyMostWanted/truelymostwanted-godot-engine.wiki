@@ -418,7 +418,7 @@ Returns the number of rows.
 ### get_sorted_rows
 `PackedInt32Array` **get_sorted_rows**(column: `int`, order: `SortOrder` = `0`) const
 
-Returns the row indices in the order of the cells of `column`, without changing the data. The order is the one of `sort_rows()`: stable, absent cells last in both orders. [DataGrid](https://docs.godotengine.org/en/stable/classes/class_datagrid.html) uses it to sort its view.
+Returns the row indices in the order of the cells of `column`, without changing the data. The order is the one of `sort_rows()`: stable, absent cells last in both orders. [DataTableGrid](Class-DataTableGrid) uses it to sort its view.
 
 ### has_cell
 `bool` **has_cell**(row: `int`, column: `int`) const

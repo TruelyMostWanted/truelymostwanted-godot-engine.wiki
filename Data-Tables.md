@@ -24,10 +24,11 @@ The snippets below are in the test-project folder [`data-tables`](https://github
 10\. [Share columns with a schema](#share-columns-with-a-schema)<br>
 11\. [Columns from a class](#columns-from-a-class)<br>
 12\. [Your own storage](#your-own-storage)<br>
-13\. [Platforms](#platforms)<br>
-14\. [Further](#further)<br>
-15\. [Measurements](#measurements)<br>
-&emsp;15.1\. [Text columns (#530)](#text-columns-530)
+13\. [Grid: header editing, filter, drops and enums](#grid-header-editing-filter-drops-and-enums)<br>
+14\. [Platforms](#platforms)<br>
+15\. [Further](#further)<br>
+16\. [Measurements](#measurements)<br>
+&emsp;16.1\. [Text columns (#530)](#text-columns-530)
 <!-- /toc -->
 
 ## Create a table
@@ -429,6 +430,22 @@ public:
 ```
 
 `sort_rows()`, `find_rows()`, `get_column_values()`, the conversions and the signals work on top of these methods. `sort_rows()` rewrites the cells in place with `_set_cell()` and `_erase_cell()`; it does not remove and insert rows.
+
+## Grid: header editing, filter, drops and enums
+
+The grid is a [DataTableGrid](Class-DataTableGrid) control; the end of the example and test scripts of the folder use it.
+
+- **Header editing:** `column_edit` is a bit set of `COLUMN_EDIT_RENAME` (double click on a title or Shift + F2), `COLUMN_EDIT_RETYPE` (click on the type), `COLUMN_EDIT_STRUCTURE` (insert and remove columns) and `COLUMN_EDIT_RESIZE` (the default). In code, `apply_column_edit(column, COLUMN_ACTION_RENAME, "title")` does the same; `column_edit_requested` reports every edit, and with `commit_edits` the grid changes the table.
+- **Filter:** `filter_text` and `filter_column` (or `set_filter()`) show only the matching rows; `get_shown_row_count()` counts them. The table keeps all rows, and `get_view_row()` returns `-1` for a hidden row.
+- **Drag and drop:** dropping data on an editable cell writes a value. The default takes a resource path that fits the column. For a node path or the text of a node, override `_get_drop_value(row, column, data)` and return the value, or `null` to refuse the drop.
+- **Enum cells:** `set_enum_values()` on the column makes the cell editor an `OptionButton` with the names:
+
+```gdscript
+var rank := table.schema.get_column(&"rank")
+rank.set_enum_values(["bronze", "silver", "gold"])
+```
+
+- **Read-only lists:** `select_mode = SELECT_MODE_NONE` selects nothing; clicks are still reported by `cell_clicked`.
 
 ## Platforms
 

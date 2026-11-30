@@ -49,7 +49,7 @@
 
 ## Naming
 - `area/group/name`, `snake_case`. Areas are the tabs of the dialog: `interface/`, `text_editor/`, `editors/`, `filesystem/`, `run/`, `network/`, `docks/`.
-- Shortcuts: `<context>/<action>` (`subtitles_dock/play_pause`, `data_grid/find`).
+- Shortcuts: `<context>/<action>` (`subtitles_dock/play_pause`, `data_table_grid/find`).
 - A name starting with `_` is saved but **hidden**. Use it for internal state only.
 
 ## Step 1: Define an Editor Setting

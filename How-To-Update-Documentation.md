@@ -54,8 +54,8 @@ def get_doc_path():
 <!-- /embed -->
 
 ## Naming
-- XML file = class name: `DataGrid.xml`, `TOML.xml`.
-- Class page = `Class-<Class>`: `Class-DataGrid`.
+- XML file = class name: `DataTableGrid.xml`, `TOML.xml`.
+- Class page = `Class-<Class>`: `Class-DataTableGrid`.
 - Guide page = the topic, not the branch: `Data-Grid`, `Path-Prefixes`.
 - Images = `images/<Page>/<name>.png` in the wiki repo.
 
@@ -66,32 +66,32 @@ def get_doc_path():
 ```
 (`<editor>` = `bin/godot.windows.editor.x86_64.mono.exe`, `bin/godot.linuxbsd.editor.x86_64.mono` or `bin/godot.macos.editor.arm64.mono`; same on all systems)
 - Fill in `brief_description` (one sentence), `description`, and each member. Code examples go in `[codeblocks]` with `[gdscript]` and `[csharp]`.
-<!-- embed: doc/classes/DataGrid.xml#L1-L5 -->
+<!-- embed: doc/classes/DataTableGrid.xml#L1-L5 -->
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
-<class name="DataGrid" inherits="Control" api_type="core" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../class.xsd">
+<class name="DataTableGrid" inherits="Control" api_type="core" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../class.xsd">
     <brief_description>
         A control that shows and edits the cells of a [DataTable].
     </brief_description>
 ```
-<sub>[`doc/classes/DataGrid.xml`, lines 1–5](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/doc/classes/DataGrid.xml#L1-L5)</sub>
+<sub>[`doc/classes/DataTableGrid.xml`, lines 1–5](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/doc/classes/DataTableGrid.xml#L1-L5)</sub>
 <!-- /embed -->
 - Link with BBCode: `[ClassName]`, `[member name]`, `[method name]`, `[signal name]`, `[theme_item name]`; inline code with `[code]`, keys with `[kbd]`.
 - Write `>` as `&gt;` and `&` as `&amp;`, also inside code examples. The doctool writes them that way.
-<!-- embed: doc/classes/DataGrid.xml#L36 -->
+<!-- embed: doc/classes/DataTableGrid.xml#L36 -->
 ```xml
 grid.CellEdited += (row, column, value) =&gt; GD.Print(row, " ", column, " = ", value);
 ```
-<sub>[`doc/classes/DataGrid.xml`, line 36](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/doc/classes/DataGrid.xml#L36)</sub>
+<sub>[`doc/classes/DataTableGrid.xml`, line 36](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/doc/classes/DataTableGrid.xml#L36)</sub>
 <!-- /embed -->
 - Theme items of a Control are documented too, under `<theme_items>`:
-<!-- embed: doc/classes/DataGrid.xml#L359-L361 -->
+<!-- embed: doc/classes/DataTableGrid.xml#L359-L361 -->
 ```xml
 <theme_item name="font_color" data_type="color" type="Color" default="Color(0.7, 0.7, 0.7, 1)">
     Text color of the cells.
 </theme_item>
 ```
-<sub>[`doc/classes/DataGrid.xml`, lines 359–361](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/doc/classes/DataGrid.xml#L359-L361)</sub>
+<sub>[`doc/classes/DataTableGrid.xml`, lines 359–361](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/doc/classes/DataTableGrid.xml#L359-L361)</sub>
 <!-- /embed -->
 
 ## Step 2: Mark deprecated and experimental API
@@ -146,8 +146,8 @@ git clone https://github.com/TruelyMostWanted/truelymostwanted-godot-engine.wiki
 Same on all systems (`python3` on Linux/macOS):
 ```bash
 cd ../truelymostwanted-godot-engine.wiki
-python ../truelymostwanted-godot-engine/truely/wiki-embed.py --commit truely-godot-engine Class-DataGrid.md Data-Grid.md
-python ../truelymostwanted-godot-engine/truely/wiki-toc.py Class-DataGrid.md Data-Grid.md
+python ../truelymostwanted-godot-engine/truely/wiki-embed.py --commit truely-godot-engine Class-DataTableGrid.md Data-Grid.md
+python ../truelymostwanted-godot-engine/truely/wiki-toc.py Class-DataTableGrid.md Data-Grid.md
 git add -A; git commit -m "Data grid: guide and class reference (#479)"; git push origin master
 ```
 

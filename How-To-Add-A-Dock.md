@@ -191,7 +191,7 @@ Rules from playtests of our docks ([`truely/ARCHITECTURE.md`](https://github.com
 
 - **No "Open in … Dock" buttons** in the Inspector or toolbars. The dock opens through `handles()` and `make_visible()`. The FileSystem context menu may keep "Open in …".
 - **The Inspector is a preview**, the dock edits. Actions on the file (Validate, Save POT…) may stay buttons there.
-- **Big lists:** `DataGrid` (draws visible rows only), not a `Tree` with thousands of items.
+- **Big lists:** `DataTableGrid` (draws visible rows only), not a `Tree` with thousands of items.
 - **Follow the object:** connect to its `changed` signal. Never poll per frame.
 - **Fit on resize:** a dock may open hidden. Refit on `NOTIFICATION_RESIZED` until the user zooms.
 - *Dock never shows up* → plugin not registered, `handles()` false (class name?), or `set_global(false)` and `make_visible()` never called.
