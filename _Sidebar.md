@@ -62,6 +62,7 @@
 - Data and tables
   - [Data Schemas](Data-Schemas)
   - [Data Tables](Data-Tables)
+  - [Large Data Tables](Large-Data-Tables)
 - [Load Rows Into Your Own Classes](Load-Rows-Into-Your-Own-Classes)
   - [Data Grid](Data-Table-Grid)
   - [Data Formats Tree Model](Data-Formats-Tree-Model)
@@ -242,6 +243,7 @@
 - [DataTableSchema](Class-DataTableSchema)
 - [DataTableValidation](Class-DataTableValidation)
 - [DataTableValidationOptions](Class-DataTableValidationOptions)
+- [DataTableView](Class-DataTableView)
 - [DialogueChoiceNode](Class-DialogueChoiceNode)
 - [DialogueLineNode](Class-DialogueLineNode)
 - [DialogueOption](Class-DialogueOption)
