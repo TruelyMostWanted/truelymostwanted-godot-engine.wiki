@@ -9,17 +9,19 @@ The snippets below are in the test-project folder `binary-table-format` (see [Da
 
 1\. [When to use it](#when-to-use-it)<br>
 2\. [Save and load](#save-and-load)<br>
-3\. [Layouts](#layouts)<br>
-4\. [Read row by row](#read-row-by-row)<br>
-5\. [Byte layout](#byte-layout)<br>
-&emsp;5.1\. [Header](#header)<br>
-&emsp;5.2\. [Columns](#columns)<br>
-&emsp;5.3\. [Body](#body)<br>
-&emsp;5.4\. [Cells and bitmaps](#cells-and-bitmaps)<br>
-&emsp;5.5\. [RAW layout](#raw-layout)<br>
-&emsp;5.6\. [Version](#version)<br>
-6\. [RAW example](#raw-example)<br>
-7\. [Platforms](#platforms)
+3\. [As a resource](#as-a-resource)<br>
+4\. [Layouts](#layouts)<br>
+5\. [Read row by row](#read-row-by-row)<br>
+6\. [Byte layout](#byte-layout)<br>
+&emsp;6.1\. [Header](#header)<br>
+&emsp;6.2\. [Columns](#columns)<br>
+&emsp;6.3\. [Body](#body)<br>
+&emsp;6.4\. [Cells and bitmaps](#cells-and-bitmaps)<br>
+&emsp;6.5\. [RAW layout](#raw-layout)<br>
+&emsp;6.6\. [Version](#version)<br>
+7\. [RAW example](#raw-example)<br>
+8\. [Platforms](#platforms)<br>
+9\. [Measurements](#measurements)
 <!-- /toc -->
 
 ## When to use it
@@ -86,6 +88,28 @@ Ref<DataTable> copy = DataTable::create_from_bytes(bytes, DataTable::FORMAT_BINA
 ```
 
 `load_table(path, schema, options)` and `create_from_bytes(bytes, format, schema, options)` take a [DataTableSchema](Data-Tables#share-columns-with-a-schema) and [SerializerOptions](Class-SerializerOptions) as well. `DataTable.save_array()` and `DataTable.load_array()` work with the format too.
+
+## As a resource
+
+A `.gdtable` file is a `DataTable` resource. `load()` returns the table, `ResourceSaver.save()` writes it, and the FileSystem dock lists the file, opens it in the [Data Table dock](Data-Tables) on double-click and offers "Open in Data Table Dock" in its context menu. Edits in the dock are saved with the file (the rows layout). The other table files (`.csv`, `.json`, ...) keep their own resource types; read them with `load_table()`.
+
+**GDScript**
+```gdscript
+var items: DataTable = load("res://data/items.gdtable")
+ResourceSaver.save(items, "res://data/items_copy.gdtable")
+```
+
+**C#**
+```csharp
+var items = GD.Load<DataTable>("res://data/items.gdtable");
+ResourceSaver.Save(items, "res://data/items_copy.gdtable");
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<DataTable> items = ResourceLoader::get_singleton()->load("res://data/items.gdtable");
+ResourceSaver::get_singleton()->save(items, "res://data/items_copy.gdtable");
+```
 
 ## Layouts
 
@@ -252,3 +276,7 @@ Hex: `01 00 00 00 | 07 00 00 00 | 02 00 00 00 61 62`
 ## Platforms
 
 Works on Windows, Linux, macOS, Android, iOS and in the Web export. Files are read through `FileAccess`, so `user://` and the PCK work everywhere. The Web export is single-threaded and needs no thread for reading. The format is little-endian on every platform.
+
+## Measurements
+
+None taken yet.
