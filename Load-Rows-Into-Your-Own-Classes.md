@@ -138,7 +138,7 @@ Windows, Linux, macOS, Android, iOS and Web: the same code path; the generator r
 
 ## Measurements
 
-#588, CSV 100,000 rows, 10-field `Item` class. Expected values were written before measuring. Machine: Ryzen 9 9900X, Windows 11, release editor build (GDScript rows). The C# rows are from the same issue; their machine and build type are not recorded in the drafts.
+#588, CSV 100,000 rows, 10-field `Item` class. Expected values were written before measuring. Machine: Ryzen 9 9900X, Windows 11, editor release build with Mono, for both GDScript and C# rows.
 
 GDScript: median of 5 runs after one warm-up.
 
@@ -156,6 +156,6 @@ C#: building objects on the C# side from typed columns (`DataTableRows<T>`) took
 
 | Case | Expected ms | Measured ms |
 |---|---|---|
-| `DataTableRows<T>`: objects from typed columns | not recorded | 232 |
-| One call per cell | not recorded | 366 |
-| `Dictionary` per row | not recorded | 1639 |
+| `DataTableRows<T>`: objects from typed columns | 351 | 232 |
+| One call per cell | 1051 | 366 |
+| `Dictionary` per row | 1301 | 1639 |
