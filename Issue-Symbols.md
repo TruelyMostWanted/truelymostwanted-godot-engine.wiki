@@ -2,6 +2,13 @@
 
 Every issue title starts with a role word and its symbol, then the title: `CODE 💻 Load tables in the background in the Data Table dock`. The role tells what kind of issue it is and where it sits in the tree of a feature. The first line of the issue repeats it as a tag, with a link to its parent.
 
+<!-- toc -->
+**Contents**
+
+1\. [In issue titles](#in-issue-titles)<br>
+2\. [In release posts](#in-release-posts)
+<!-- /toc -->
+
 ## In issue titles
 
 | Prefix | Kind | Place in the tree | Example |
