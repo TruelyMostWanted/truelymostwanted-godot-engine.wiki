@@ -20,8 +20,9 @@ A control that shows and edits the cells of a [DataTable](https://docs.godotengi
 &emsp;4.7\. [empty_clicked(at_position: `Vector2`, mouse_button_index: `int`)](#empty_clickedat_position-vector2-mouse_button_index-int)<br>
 &emsp;4.8\. [filter_changed()](#filter_changed)<br>
 &emsp;4.9\. [row_add_requested(row: `int`)](#row_add_requestedrow-int)<br>
-&emsp;4.10\. [rows_removal_requested(rows: `PackedInt32Array`)](#rows_removal_requestedrows-packedint32array)<br>
-&emsp;4.11\. [selection_changed()](#selection_changed)<br>
+&emsp;4.10\. [row_range_changed()](#row_range_changed)<br>
+&emsp;4.11\. [rows_removal_requested(rows: `PackedInt32Array`)](#rows_removal_requestedrows-packedint32array)<br>
+&emsp;4.12\. [selection_changed()](#selection_changed)<br>
 5\. [Enumerations](#enumerations)<br>
 &emsp;5.1\. [enum SelectMode](#enum-selectmode)<br>
 &emsp;5.2\. [enum ColumnAction](#enum-columnaction)<br>
@@ -38,12 +39,14 @@ A control that shows and edits the cells of a [DataTable](https://docs.godotengi
 &emsp;7.8\. [filter_column](#filter_column)<br>
 &emsp;7.9\. [filter_text](#filter_text)<br>
 &emsp;7.10\. [focus_mode](#focus_mode)<br>
-&emsp;7.11\. [row_numbers_visible](#row_numbers_visible)<br>
-&emsp;7.12\. [select_mode](#select_mode)<br>
-&emsp;7.13\. [sort_column](#sort_column)<br>
-&emsp;7.14\. [sort_order](#sort_order)<br>
-&emsp;7.15\. [sortable](#sortable)<br>
-&emsp;7.16\. [table](#table)<br>
+&emsp;7.11\. [row_limit](#row_limit)<br>
+&emsp;7.12\. [row_numbers_visible](#row_numbers_visible)<br>
+&emsp;7.13\. [row_offset](#row_offset)<br>
+&emsp;7.14\. [select_mode](#select_mode)<br>
+&emsp;7.15\. [sort_column](#sort_column)<br>
+&emsp;7.16\. [sort_order](#sort_order)<br>
+&emsp;7.17\. [sortable](#sortable)<br>
+&emsp;7.18\. [table](#table)<br>
 8\. [Method Descriptions](#method-descriptions)<br>
 &emsp;8.1\. [_create_cell_editor](#_create_cell_editor)<br>
 &emsp;8.2\. [_filter_row](#_filter_row)<br>
@@ -66,22 +69,23 @@ A control that shows and edits the cells of a [DataTable](https://docs.godotengi
 &emsp;8.19\. [get_column_menu_column](#get_column_menu_column)<br>
 &emsp;8.20\. [get_column_width](#get_column_width)<br>
 &emsp;8.21\. [get_selected_cell](#get_selected_cell)<br>
-&emsp;8.22\. [get_selected_rows](#get_selected_rows)<br>
-&emsp;8.23\. [get_shown_row_count](#get_shown_row_count)<br>
-&emsp;8.24\. [get_table_row](#get_table_row)<br>
-&emsp;8.25\. [get_view_row](#get_view_row)<br>
-&emsp;8.26\. [is_column_editable](#is_column_editable)<br>
-&emsp;8.27\. [is_column_expand](#is_column_expand)<br>
-&emsp;8.28\. [is_editing](#is_editing)<br>
-&emsp;8.29\. [is_row_selected](#is_row_selected)<br>
-&emsp;8.30\. [select_cell](#select_cell)<br>
-&emsp;8.31\. [select_row](#select_row)<br>
-&emsp;8.32\. [set_cell_edit_value](#set_cell_edit_value)<br>
-&emsp;8.33\. [set_column_editable](#set_column_editable)<br>
-&emsp;8.34\. [set_column_expand](#set_column_expand)<br>
-&emsp;8.35\. [set_column_width](#set_column_width)<br>
-&emsp;8.36\. [set_filter](#set_filter)<br>
-&emsp;8.37\. [submit_cell_edit](#submit_cell_edit)
+&emsp;8.22\. [get_selected_row_count](#get_selected_row_count)<br>
+&emsp;8.23\. [get_selected_rows](#get_selected_rows)<br>
+&emsp;8.24\. [get_shown_row_count](#get_shown_row_count)<br>
+&emsp;8.25\. [get_table_row](#get_table_row)<br>
+&emsp;8.26\. [get_view_row](#get_view_row)<br>
+&emsp;8.27\. [is_column_editable](#is_column_editable)<br>
+&emsp;8.28\. [is_column_expand](#is_column_expand)<br>
+&emsp;8.29\. [is_editing](#is_editing)<br>
+&emsp;8.30\. [is_row_selected](#is_row_selected)<br>
+&emsp;8.31\. [select_cell](#select_cell)<br>
+&emsp;8.32\. [select_row](#select_row)<br>
+&emsp;8.33\. [set_cell_edit_value](#set_cell_edit_value)<br>
+&emsp;8.34\. [set_column_editable](#set_column_editable)<br>
+&emsp;8.35\. [set_column_expand](#set_column_expand)<br>
+&emsp;8.36\. [set_column_width](#set_column_width)<br>
+&emsp;8.37\. [set_filter](#set_filter)<br>
+&emsp;8.38\. [submit_cell_edit](#submit_cell_edit)
 <!-- /toc -->
 
 ## Description
@@ -99,6 +103,8 @@ A control that shows and edits the cells of a [DataTable](https://docs.godotengi
 **Drops:** data dropped on an editable cell is written to it as an edit (see `cell_edited`); `_get_drop_value()` decides what is written.
 
 **Filter:** `filter_text` shows only the rows that match it, see `_filter_row()`.
+
+**Paging:** `row_offset` and `row_limit` cut the view to a page: the view rows from `row_offset` up to, not including, `row_offset + row_limit` of the sorted and filtered order. Sorting and filtering always cover the whole table and a page change copies no rows. The selection stays in table rows across pages. `Ctrl + A` selects every row of the table, not only the shown page (as a spreadsheet does), and `Ctrl + C` copies all of them. `Delete` with selected rows on other pages asks first ("Remove 100,000 rows? 99,000 of them are on other pages."). The page stays inside the shown rows when rows are removed or the filter hides rows. `Ctrl + Page Down` and `Ctrl + Page Up` step one page (`row_limit` rows) and stop at the first and the last page; the arrow keys, `Page Up`, `Page Down`, `Home` and `End` stay on the shown page. `ensure_cell_visible()` shows the page of a row.
 
 **Touch and accessibility:** on a touchscreen, a finger that moves more than `ProjectSettings.gui/common/default_scroll_deadzone` (at least 8 pixels) scrolls the grid and lets it coast; a tap selects the cell and a double tap edits it. Screen readers see a table with column headers and the rows and cells in view.
 
@@ -146,7 +152,9 @@ AddChild(grid);
 | `int` | [filter_column](#filter_column) | `-1` |
 | `String` | [filter_text](#filter_text) | `""` |
 | `Control.FocusMode` | [focus_mode](#focus_mode) | `2` |
+| `int` | [row_limit](#row_limit) | `0` |
 | `bool` | [row_numbers_visible](#row_numbers_visible) | `true` |
+| `int` | [row_offset](#row_offset) | `0` |
 | `SelectMode` | [select_mode](#select_mode) | `1` |
 | `int` | [sort_column](#sort_column) | `-1` |
 | `DataTable.SortOrder` | [sort_order](#sort_order) | `0` |
@@ -178,6 +186,7 @@ AddChild(grid);
 | `int` | [get_column_menu_column](#get_column_menu_column)() const |
 | `int` | [get_column_width](#get_column_width)(column: `int`) const |
 | `Vector2i` | [get_selected_cell](#get_selected_cell)() const |
+| `int` | [get_selected_row_count](#get_selected_row_count)() const |
 | `PackedInt32Array` | [get_selected_rows](#get_selected_rows)() const |
 | `int` | [get_shown_row_count](#get_shown_row_count)() const |
 | `int` | [get_table_row](#get_table_row)(view_row: `int`) const |
@@ -233,9 +242,13 @@ Emitted when `filter_text`, `filter_column` or `filter_case_sensitive` changed, 
 
 Emitted when `Insert` is pressed in an `editable` grid. `row` is the table row after the selected cell, or the row count if no cell is selected. The grid does not add the row itself.
 
+### row_range_changed()
+
+Emitted when `row_offset` or `row_limit` changed.
+
 ### rows_removal_requested(rows: `PackedInt32Array`)
 
-Emitted when `Delete` is pressed in an `editable` grid with selected rows. `rows` are the selected table rows in ascending order. The grid does not remove the rows itself.
+Emitted when `Delete` is pressed in an `editable` grid with selected rows (after the user confirmed, if some of the rows are not on the shown page). `rows` are the selected table rows in ascending order. The grid does not remove the rows itself.
 
 ### selection_changed()
 
@@ -346,12 +359,26 @@ Shows only the rows that match this text (see `_filter_row()`); an empty text sh
 - `void set_focus_mode(value: Control.FocusMode)`
 - `Control.FocusMode get_focus_mode()`
 
+### row_limit
+`int` **row_limit** = `0`
+- `void set_row_limit(value: int)`
+- `int get_row_limit()`
+
+The number of view rows shown from `row_offset` on. `0` shows all rows from the offset. See **Paging** in the description.
+
 ### row_numbers_visible
 `bool` **row_numbers_visible** = `true`
 - `void set_row_numbers_visible(value: bool)`
 - `bool is_row_numbers_visible()`
 
 If `true`, the table row numbers (from 1) are shown left of the rows. A click on a row number selects the row.
+
+### row_offset
+`int` **row_offset** = `0`
+- `void set_row_offset(value: int)`
+- `int get_row_offset()`
+
+The first view row shown (a position in the sorted and filtered order, not a table row). Setting it scrolls the grid to the top and emits `row_range_changed`. An offset after the last row shows no rows. With a `DataTableContainer`, set `DataTableContainer.page_size` and `DataTableContainer.page` instead.
 
 ### select_mode
 `SelectMode` **select_mode** = `1`
@@ -524,6 +551,11 @@ Returns the width of `column` in pixels: the width set with `set_column_width()`
 `Vector2i` **get_selected_cell**() const
 
 Returns the selected cell, the one the keyboard moves and edits: `x` is the column and `y` the table row. Both are `-1` if no cell is selected.
+
+### get_selected_row_count
+`int` **get_selected_row_count**() const
+
+Returns the number of selected rows without building the list of `get_selected_rows()`. The selection is kept as ranges of rows, so this and `Ctrl + A` take the same time for 100 and for 100,000 rows. In `SELECT_MODE_CELLS`, it is the number of rows of the selected cells.
 
 ### get_selected_rows
 `PackedInt32Array` **get_selected_rows**() const

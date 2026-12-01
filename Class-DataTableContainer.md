@@ -17,29 +17,34 @@ A [DataTableGrid](https://docs.godotengine.org/en/stable/classes/class_datatable
 &emsp;5.1\. [enum ToolbarButton (bitfield)](#enum-toolbarbutton-bitfield)<br>
 6\. [Property Descriptions](#property-descriptions)<br>
 &emsp;6.1\. [editable](#editable)<br>
-&emsp;6.2\. [search_visible](#search_visible)<br>
-&emsp;6.3\. [status_bar_visible](#status_bar_visible)<br>
-&emsp;6.4\. [table](#table)<br>
-&emsp;6.5\. [toolbar_buttons](#toolbar_buttons)<br>
-&emsp;6.6\. [toolbar_visible](#toolbar_visible)<br>
-&emsp;6.7\. [undo_redo](#undo_redo)<br>
+&emsp;6.2\. [page](#page)<br>
+&emsp;6.3\. [page_size](#page_size)<br>
+&emsp;6.4\. [search_visible](#search_visible)<br>
+&emsp;6.5\. [status_bar_visible](#status_bar_visible)<br>
+&emsp;6.6\. [table](#table)<br>
+&emsp;6.7\. [toolbar_buttons](#toolbar_buttons)<br>
+&emsp;6.8\. [toolbar_visible](#toolbar_visible)<br>
+&emsp;6.9\. [undo_redo](#undo_redo)<br>
 7\. [Method Descriptions](#method-descriptions)<br>
 &emsp;7.1\. [_get_status_text](#_get_status_text)<br>
 &emsp;7.2\. [get_grid](#get_grid)<br>
-&emsp;7.3\. [get_status_bar](#get_status_bar)<br>
-&emsp;7.4\. [get_toolbar](#get_toolbar)<br>
-&emsp;7.5\. [set_empty_text](#set_empty_text)<br>
-&emsp;7.6\. [set_redo_enabled](#set_redo_enabled)<br>
-&emsp;7.7\. [set_status_message](#set_status_message)<br>
-&emsp;7.8\. [set_undo_enabled](#set_undo_enabled)<br>
-&emsp;7.9\. [update_status](#update_status)
+&emsp;7.3\. [get_page_count](#get_page_count)<br>
+&emsp;7.4\. [get_status_bar](#get_status_bar)<br>
+&emsp;7.5\. [get_toolbar](#get_toolbar)<br>
+&emsp;7.6\. [set_empty_text](#set_empty_text)<br>
+&emsp;7.7\. [set_redo_enabled](#set_redo_enabled)<br>
+&emsp;7.8\. [set_status_message](#set_status_message)<br>
+&emsp;7.9\. [set_undo_enabled](#set_undo_enabled)<br>
+&emsp;7.10\. [update_status](#update_status)
 <!-- /toc -->
 
 ## Description
 
-`DataTableContainer` lays out the parts a table usually needs around a [DataTableGrid](https://docs.godotengine.org/en/stable/classes/class_datatablegrid.html): a toolbar (add row, remove rows, undo, redo and your own buttons), a search field that filters the grid, the grid, a status bar ("12 / 340 rows, 2 selected" and a message) and a text that is shown while the table has no rows. The parts are internal children (not saved in scenes); use `get_grid()`, `get_toolbar()` and `get_status_bar()` to reach them.
+`DataTableContainer` lays out the parts a table usually needs around a [DataTableGrid](https://docs.godotengine.org/en/stable/classes/class_datatablegrid.html): a toolbar (add row, remove rows, undo, redo and your own buttons), a search field that filters the grid, the grid, a status bar ("12 / 340 rows, 2 selected", a message and a paging bar) and a text that is shown while the table has no rows. The parts are internal children (not saved in scenes); use `get_grid()`, `get_toolbar()` and `get_status_bar()` to reach them.
 
 **Editing:** the container applies edits itself unless the grid's `DataTableGrid.commit_edits` is `false`. Without `undo_redo` the grid writes cells and columns and the container adds and removes rows. With `undo_redo` the container records every cell, paste, row and column edit as one undo step and turns `DataTableGrid.commit_edits` off while the history is set. Without a history and with `DataTableGrid.commit_edits` turned off, nothing is changed: the container only emits `undo_requested` and `redo_requested`, and the owner (for example a dock with its own history) answers the grid's signals (`DataTableGrid.row_add_requested`, `DataTableGrid.rows_removal_requested`, `DataTableGrid.column_edit_requested`).
+
+**Paging:** `page_size` cuts the grid to pages of that many rows and the paging bar at the right of the status bar steps through them: first, previous, the shown range ("101-200 / 100,000"), next, last, and a list of page sizes (100, 500, 1000, All). Until `page_size` is set, the container shows all rows under 10,000 rows and pages of 1000 rows above. Sorting and filtering cover the whole table; the selection stays in table rows across pages. `Ctrl + Page Down` and `Ctrl + Page Up` in the grid step pages (not past the last page). The bar is hidden while the table has 100 rows or fewer and all rows are shown. `Ctrl + A` selects every row of the table, not only the shown page, and `Delete` or **Remove Rows** with selected rows on other pages asks first. When the status bar is too narrow, the page size list goes first, then first and last; the previous and next buttons and the range stay. The status text and the message clip with an ellipsis (the tooltip shows the whole text) and never widen the container.
 
 **Keys:** `Ctrl + F` focuses the search field, `Ctrl + G` asks for a row number and selects that row (as shown in the grid), `Ctrl + Z` undoes and `Ctrl + Shift + Z` (or `Ctrl + Y`) redoes. The keys work while the focus is inside the container; Undo and redo use the `ui_undo` and `ui_redo` input actions. The keys work while the focus is inside the container; all of them are left to a text field that has the focus. Controls you add as children of the container are not laid out; add them to `get_toolbar()` or `get_status_bar()`.
 
@@ -88,6 +93,8 @@ history.Dispose();
 | Type | Name | Default |
 |---|---|---|
 | `bool` | [editable](#editable) | `true` |
+| `int` | [page](#page) | `0` |
+| `int` | [page_size](#page_size) | `0` |
 | `bool` | [search_visible](#search_visible) | `true` |
 | `bool` | [status_bar_visible](#status_bar_visible) | `true` |
 | `DataTable` | [table](#table) |  |
@@ -101,6 +108,7 @@ history.Dispose();
 |---|---|
 | `String` | [_get_status_text](#_get_status_text)() virtual const |
 | `DataTableGrid` | [get_grid](#get_grid)() const |
+| `int` | [get_page_count](#get_page_count)() const |
 | `HBoxContainer` | [get_status_bar](#get_status_bar)() const |
 | `HBoxContainer` | [get_toolbar](#get_toolbar)() const |
 | `void` | [set_empty_text](#set_empty_text)(text: `String`) |
@@ -138,6 +146,20 @@ Emitted by `Ctrl + Z` and the undo button when there is no `undo_redo`; the owne
 - `bool is_editable()`
 
 Forwarded to `DataTableGrid.editable` of the grid.
+
+### page
+`int` **page** = `0`
+- `void set_page(value: int)`
+- `int get_page()`
+
+The shown page, from `0`. Values after the last page show the last page. Setting it while `page_size` is `0` (all rows on one page) does nothing and is not an error, because the automatic size can be `0` without the caller knowing. Scenes do not save it.
+
+### page_size
+`int` **page_size** = `0`
+- `void set_page_size(value: int)`
+- `int get_page_size()`
+
+The rows per page; `0` shows all rows. Forwarded to `DataTableGrid.row_limit` of the grid. Setting it turns off the automatic choice (all rows under 10,000 rows, 1000 per page above; once paged, a table goes back to all rows below 9,000 rows, so the size does not flap around the limit). A scene saves `page_size` only after it was set; `0` stays the automatic size when the scene loads.
 
 ### search_visible
 `bool` **search_visible** = `true`
@@ -186,17 +208,22 @@ The history that records the edits, or `null` for none (the default). While it i
 ### _get_status_text
 `String` **_get_status_text**() virtual const
 
-Override to change the text on the left of the status bar. The default is `"12 / 340 rows, 2 selected"`: the rows the grid shows (see `DataTableGrid.get_shown_row_count()`), the rows of the table and the selected rows. It is rebuilt when the selection, the filter or the rows of the table change.
+Override to change the text on the left of the status bar. The default is `"12 / 340 rows, 2 selected"`: the rows the grid shows (see `DataTableGrid.get_shown_row_count()`), the rows of the table and the selected rows, with the thousands separated for the locale (`100,000`). If more rows are selected than the shown page holds, it adds the count on the page: `"100,000 / 100,000 rows, 100,000 selected (1,000 on this page)"`. It is rebuilt when the selection, the filter or the rows of the table change.
 
 ### get_grid
 `DataTableGrid` **get_grid**() const
 
 Returns the grid. Connect to its signals and set its properties (`DataTableGrid.select_mode`, `DataTableGrid.column_edit`, ...) as for a grid on its own. Do not set its `DataTableGrid.table`; use `table` so the status stays in sync.
 
+### get_page_count
+`int` **get_page_count**() const
+
+Returns the number of pages of the rows the grid shows (at least `1`; `1` if `page_size` is `0`).
+
 ### get_status_bar
 `HBoxContainer` **get_status_bar**() const
 
-Returns the status bar. It holds the status text, the row field of `Ctrl + G` and the message (`set_status_message()`); children you add come after them.
+Returns the status bar. It holds the status text, the row field of `Ctrl + G`, the message (`set_status_message()`) and the paging bar; children you add come after them.
 
 ### get_toolbar
 `HBoxContainer` **get_toolbar**() const

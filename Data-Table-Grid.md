@@ -14,15 +14,16 @@ See the [DataTableGrid](Class-DataTableGrid) class reference for every member an
 1\. [Show a table](#show-a-table)<br>
 2\. [Sort the view](#sort-the-view)<br>
 3\. [Select rows and cells](#select-rows-and-cells)<br>
-4\. [Edit cells](#edit-cells)<br>
-5\. [Own cell editors](#own-cell-editors)<br>
-6\. [Cell colors and tooltips](#cell-colors-and-tooltips)<br>
-7\. [Add and remove rows](#add-and-remove-rows)<br>
-8\. [Columns](#columns)<br>
-9\. [Theme](#theme)<br>
-10\. [Platforms](#platforms)<br>
-11\. [Further](#further)<br>
-12\. [Measurements](#measurements)
+4\. [Page the view](#page-the-view)<br>
+5\. [Edit cells](#edit-cells)<br>
+6\. [Own cell editors](#own-cell-editors)<br>
+7\. [Cell colors and tooltips](#cell-colors-and-tooltips)<br>
+8\. [Add and remove rows](#add-and-remove-rows)<br>
+9\. [Columns](#columns)<br>
+10\. [Theme](#theme)<br>
+11\. [Platforms](#platforms)<br>
+12\. [Further](#further)<br>
+13\. [Measurements](#measurements)
 <!-- /toc -->
 
 ## Show a table
@@ -166,7 +167,59 @@ grid->connect("selection_changed", callable_mp(this, &MyNode::_on_selection_chan
 
 `get_selected_cell()` returns `Vector2i(column, row)`, both `-1` if nothing is selected. `is_row_selected()` and `deselect_all()` do the rest.
 
-The keyboard works as in a spreadsheet: arrow keys, `Page Up`, `Page Down`, `Home` and `End` move the cell, `Shift` extends the selection and `Ctrl + A` selects all. `Ctrl + C` copies the selected cells as tab-separated text and `Ctrl + V` pastes such text from the selected cell on, so you can exchange cells with a spreadsheet program. A paste emits `cells_pasted(rows, columns, values)`. A click on empty space emits `empty_clicked`.
+The keyboard works as in a spreadsheet: arrow keys, `Page Up`, `Page Down`, `Home` and `End` move the cell, `Shift` extends the selection and `Ctrl + A` selects all (a selection is kept as ranges of rows, so select all and `get_selected_row_count()` do not depend on the number of rows). `Ctrl + C` copies the selected cells as tab-separated text and `Ctrl + V` pastes such text from the selected cell on, so you can exchange cells with a spreadsheet program. A paste emits `cells_pasted(rows, columns, values)`. A click on empty space emits `empty_clicked`.
+
+## Page the view
+
+![The paging bar at the right of the status bar: page 4 of a 100,000-row table](images/Data-Table-Grid/paging-bar.png)
+
+A table with 100,000 rows is fine to draw (only the visible rows cost anything), but a page of 1,000 rows is easier to read and to step through. `row_offset` and `row_limit` (`0` = all) show a page of the view: the rows after sorting and filtering, so sort and filter always cover the whole table. A page step copies no rows and the selection stays in table rows, also on other pages.
+
+**GDScript**
+```gdscript
+grid.row_limit = 1000
+grid.row_offset = 2000                 # rows 2,001 to 3,000 of the sorted, filtered view
+print(grid.get_shown_row_count())       # still all rows of the view
+print(grid.get_selected_row_count())    # no list is built
+grid.ensure_cell_visible(150000, 0)     # shows the page of that row
+
+var box := DataTableContainer.new()     # with a paging bar
+box.table = table
+box.page_size = 500                     # 0 = all; automatic until set: all under 10,000 rows, 1000 above
+box.page = 3
+print(box.get_page_count())
+```
+
+**C#**
+```csharp
+grid.RowLimit = 1000;
+grid.RowOffset = 2000;                  // rows 2,001 to 3,000 of the sorted, filtered view
+GD.Print(grid.GetShownRowCount());      // still all rows of the view
+GD.Print(grid.GetSelectedRowCount());   // no list is built
+grid.EnsureCellVisible(150000, 0);      // shows the page of that row
+
+var box = new DataTableContainer();     // with a paging bar
+box.Table = table;
+box.PageSize = 500;                     // 0 = all; automatic until set: all under 10,000 rows, 1000 above
+box.Page = 3;
+GD.Print(box.GetPageCount());
+```
+
+**C++ (GDExtension)**
+```cpp
+grid->set_row_limit(1000);
+grid->set_row_offset(2000); // rows 2,001 to 3,000 of the sorted, filtered view
+int shown = grid->get_shown_row_count();
+int selected = grid->get_selected_row_count(); // no list is built
+grid->ensure_cell_visible(150000, 0); // shows the page of that row
+
+DataTableContainer *box = memnew(DataTableContainer);
+box->set_table(table);
+box->set_page_size(500); // 0 = all
+box->set_page(3);
+```
+
+`DataTableContainer` adds the paging bar at the right of its status bar: first, previous, the shown range (`101-200 / 100,000`), next, last, and the page size (100, 500, 1000, All). `Ctrl + Page Down` and `Ctrl + Page Up` in the grid step pages (not past the last page); `Page Up`, `Page Down`, `Home`, `End` and the arrow keys stay on the shown page. `row_range_changed` is emitted when the page changes. `Ctrl + A` selects every row of the table, not only the shown page (as a spreadsheet does) and `Ctrl + C` copies all of them; `Delete` or **Remove Rows** with selected rows on other pages asks first ("Remove 100,000 rows? 99,000 of them are on other pages."). If the selection is larger than the page, the status line says so (`100,000 selected (1,000 on this page)`); its numbers and the range use the thousands separator of the locale. A narrow status bar collapses the paging bar (the page size list goes first, then first and last; the range and the previous and next buttons stay) and clips the status text and the message with an ellipsis (the tooltip shows the whole text), so the bar never widens the container. The Data Table dock starts every file with the automatic page size: a size chosen for one file does not carry over to the next. The automatic size looks at the rows of the table, not the shown ones, and has a margin: a table pages above 10,000 rows and goes back to all rows below 9,000. A scene saves `page_size` only after it was set, and never `page`; a standalone `DataTableGrid` keeps its page inside the rows when rows are removed or the filter shrinks the view.
 
 ## Edit cells
 
@@ -403,4 +456,37 @@ In the editor, the grid (`EditorDataTableGrid`) takes the editor theme items of 
 
 Windows, RTX 3080, editor build, playtest pt_479.
 
-Issue: #479
+| Operation (rows, select mode) | Before: `get_selected_rows()` (the old status call) | After: `get_selected_row_count()` |
+|---|---|---|
+| Selection count, 1,000 rows, rows | 0.7 us | 0.6 us |
+| Selection count, 1,000 rows, cells | 6.2 us | 0.3 us |
+| Selection count, 100,000 rows, rows | 18.3 us, 400 KB array | 0.4 us, no allocation |
+| Selection count, 100,000 rows, cells | 680 us, 400 KB array | 0.4 us, no allocation |
+| Page step (`row_offset`, 1,000-row pages), 100,000 rows | n/a | 10-13 us call, 6.2-6.9 ms with the frame (an idle frame is 6.9 ms) |
+
+Data Table dock in the editor (100,000-row CSV, 1,000-row pages), Windows 11, RTX 3080, editor build (Mono), scripted playtest:
+
+| Operation | Time |
+|---|---|
+| Ctrl+A to the drawn frame | 6.2 ms (idle frame 5-7 ms) |
+| Page step (button, Ctrl+Page Down) to the drawn frame | 6.1 ms median, 98 steps |
+| Scroll through a page (201 steps) | 6.0 ms per frame |
+| Scroll through all 100,000 rows (201 steps) | 6.0 ms per frame |
+| Page size change | 3.6-6.1 ms |
+| Memory after 196 page steps | +0.34 MB |
+
+Select all and shift steps in a `DataTableContainer` with 100,000 rows (Windows 11, RTX 3080, editor build (Mono), headless scripted run; one frame is about 7 ms there, so differences below that are noise):
+
+| Operation | Time to the frame |
+|---|---|
+| Idle frame | 6.9 ms |
+| Ctrl+A, page size All, unsorted / sorted | 5.1 / 6.9 ms |
+| Ctrl+A, page size 1000, unsorted / sorted | 6.9 / 6.0 ms |
+| Shift+Down and Shift+Page Down steps in a sorted view | 6.2-6.9 ms (only the rows between the old and the new cursor change) |
+| Shift+End from the first row of a sorted view (the whole range is selected again) | 11 ms, about 4 ms above a frame |
+
+The earlier 280-821 ms for select all in the dock was a harness artifact: the cost came from the frame after an undo, not from select all. What is left: a jump of more than 256 rows with Shift (Shift+End, Shift+click far away) in a sorted or filtered view builds the range again (O(rows in range), about 4 ms at 100,000 rows); "(n on this page)" in the status line costs O(rows of the page) in a sorted or filtered view and O(ranges) otherwise, and is skipped when the page covers every row; deleting 100,000 selected rows (1.7 s) and its undo (0.8-1.0 s) belong to #555.
+
+Windows 11, editor build (target `editor`, Mono, not an export template), headless, scripted check, average of 20 runs; Ctrl+A with the frame costs the same as an idle frame (7.0 ms).
+
+Issue: #479, #553
