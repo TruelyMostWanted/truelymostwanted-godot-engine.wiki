@@ -165,6 +165,7 @@
 
 **Scene**
 - [Children of a Type](Children-of-a-Type)
+- [Flex Container](Flex-Container)
 - [Timers](Timers)
 - [Scene Transitions](Scene-Transitions)
 
@@ -239,6 +240,7 @@
 - [FilesManifest](Class-FilesManifest)
 - [FilesManifestServer](Class-FilesManifestServer)
 - [FilesManifestValidation](Class-FilesManifestValidation)
+- [FlexContainer](Class-FlexContainer)
 - [FlowAnimationNode](Class-FlowAnimationNode)
 - [FlowBlackboard](Class-FlowBlackboard)
 - [FlowBranchNode](Class-FlowBranchNode)

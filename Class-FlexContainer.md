@@ -1,0 +1,71 @@
+# FlexContainer
+
+**Inherits:** [Container](https://docs.godotengine.org/en/stable/classes/class_container.html)
+
+A container that lays out its children on lines like a CSS flexbox: wrap, distributed spacing, grow and shrink. Guide: [Flex container](Flex-Container).
+
+<!-- toc -->
+**Contents**
+
+1\. [Properties](#properties)<br>
+2\. [Methods](#methods)<br>
+3\. [Enumerations](#enumerations)<br>
+4\. [Theme properties](#theme-properties)<br>
+5\. [Property descriptions](#property-descriptions)<br>
+6\. [Method descriptions](#method-descriptions)<br>
+7\. [Added to Control](#added-to-control)
+<!-- /toc -->
+
+## Properties
+
+| Type | Name | Default |
+|---|---|---|
+| `AlignMode` | `align_items` | `ALIGN_STRETCH` |
+| `DirectionMode` | `direction` | `DIRECTION_ROW` |
+| `int` | `gap` | theme `gap` (4) |
+| `JustifyMode` | `justify` | `JUSTIFY_START` |
+| `int` | `line_gap` | theme `line_gap` (4) |
+| `WrapMode` | `wrap` | `WRAP_NONE` |
+
+## Methods
+
+| Return | Method |
+|---|---|
+| `int` | `get_line_count()` const |
+
+## Enumerations
+
+- `DirectionMode`: `DIRECTION_ROW` 0, `DIRECTION_ROW_REVERSE` 1, `DIRECTION_COLUMN` 2, `DIRECTION_COLUMN_REVERSE` 3
+- `WrapMode`: `WRAP_NONE` 0, `WRAP_WRAP` 1, `WRAP_REVERSE` 2
+- `JustifyMode`: `JUSTIFY_START` 0, `JUSTIFY_CENTER` 1, `JUSTIFY_END` 2, `JUSTIFY_SPACE_BETWEEN` 3, `JUSTIFY_SPACE_AROUND` 4, `JUSTIFY_SPACE_EVENLY` 5
+- `AlignMode`: `ALIGN_START` 0, `ALIGN_CENTER` 1, `ALIGN_END` 2, `ALIGN_STRETCH` 3
+
+## Theme properties
+
+| Type | Name | Default |
+|---|---|---|
+| `int` | `gap` | 4 |
+| `int` | `line_gap` | 4 |
+
+## Property descriptions
+
+- **align_items**: cross-axis alignment of the children inside their line; a child overrides it with `Control.flex_align_self`.
+- **direction**: main axis and order of the children.
+- **gap**: space in pixels between two children of a line. View of the theme constant `gap` (override or theme value); setting creates the override, a negative value removes it.
+- **justify**: how the space left on the main axis is distributed on each line (no effect without free space).
+- **line_gap**: space in pixels between two lines, like `gap`.
+- **wrap**: whether children that do not fit move to a new line.
+
+## Method descriptions
+
+- **get_line_count() const**: the number of lines of the last layout.
+
+## Added to Control
+
+| Type | Name | Default |
+|---|---|---|
+| `FlexAlign` | `flex_align_self` | `FLEX_ALIGN_AUTO` |
+| `float` | `flex_basis` | `-1.0` |
+| `float` | `flex_shrink` | `1.0` |
+
+`Control.FlexAlign`: `FLEX_ALIGN_AUTO` 0, `FLEX_ALIGN_START` 1, `FLEX_ALIGN_CENTER` 2, `FLEX_ALIGN_END` 3, `FLEX_ALIGN_STRETCH` 4. The properties only act on a child of a `FlexContainer` and are hidden in the Inspector elsewhere.
