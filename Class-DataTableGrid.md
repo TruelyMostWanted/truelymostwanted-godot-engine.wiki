@@ -24,9 +24,9 @@ A control that shows and edits the cells of a [DataTable](https://docs.godotengi
 &emsp;4.11\. [rows_removal_requested(rows: `PackedInt32Array`)](#rows_removal_requestedrows-packedint32array)<br>
 &emsp;4.12\. [selection_changed()](#selection_changed)<br>
 5\. [Enumerations](#enumerations)<br>
-&emsp;5.1\. [enum SelectMode](#enum-selectmode)<br>
+&emsp;5.1\. [enum SelectionKind](#enum-selectionkind)<br>
 &emsp;5.2\. [enum ColumnAction](#enum-columnaction)<br>
-&emsp;5.3\. [enum ColumnEdit (bitfield)](#enum-columnedit-bitfield)<br>
+&emsp;5.3\. [enum ColumnPermission (bitfield)](#enum-columnpermission-bitfield)<br>
 6\. [Constants](#constants)<br>
 7\. [Property Descriptions](#property-descriptions)<br>
 &emsp;7.1\. [clip_contents](#clip_contents)<br>
@@ -143,7 +143,7 @@ AddChild(grid);
 | Type | Name | Default |
 |---|---|---|
 | `bool` | [clip_contents](#clip_contents) | `true` |
-| `ColumnEdit` | [column_edit](#column_edit) | `8` |
+| `ColumnPermission` | [column_edit](#column_edit) | `8` |
 | `bool` | [column_titles_visible](#column_titles_visible) | `true` |
 | `bool` | [column_types_visible](#column_types_visible) | `true` |
 | `bool` | [commit_edits](#commit_edits) | `true` |
@@ -155,7 +155,7 @@ AddChild(grid);
 | `int` | [row_limit](#row_limit) | `0` |
 | `bool` | [row_numbers_visible](#row_numbers_visible) | `true` |
 | `int` | [row_offset](#row_offset) | `0` |
-| `SelectMode` | [select_mode](#select_mode) | `1` |
+| `SelectionKind` | [select_mode](#select_mode) | `1` |
 | `int` | [sort_column](#sort_column) | `-1` |
 | `DataTable.SortOrder` | [sort_order](#sort_order) | `0` |
 | `bool` | [sortable](#sortable) | `true` |
@@ -256,14 +256,14 @@ Emitted when the selected rows or cells, or the selected cell, changed.
 
 ## Enumerations
 
-### enum SelectMode
+### enum SelectionKind
 
 | Constant | Value | Description |
 |---|---|---|
-| `SELECT_MODE_ROW` | 0 | One row is selected at a time. |
-| `SELECT_MODE_ROWS` | 1 | Several rows can be selected: `Ctrl` + click toggles a row, `Shift` + click or `Shift` + arrow selects a range. |
-| `SELECT_MODE_CELLS` | 2 | A rectangle of cells is selected, from the cell where the selection started to the selected cell, as in a spreadsheet. |
-| `SELECT_MODE_NONE` | 3 | Nothing can be selected: clicks and keys select nothing and the keys only scroll. Clicks are still reported by `cell_clicked`, so a read-only list such as a leaderboard works. |
+| `SELECTION_KIND_ROW` | 0 | One row is selected at a time. |
+| `SELECTION_KIND_ROWS` | 1 | Several rows can be selected: `Ctrl` + click toggles a row, `Shift` + click or `Shift` + arrow selects a range. |
+| `SELECTION_KIND_CELLS` | 2 | A rectangle of cells is selected, from the cell where the selection started to the selected cell, as in a spreadsheet. |
+| `SELECTION_KIND_NONE` | 3 | Nothing can be selected: clicks and keys select nothing and the keys only scroll. Clicks are still reported by `cell_clicked`, so a read-only list such as a leaderboard works. |
 
 ### enum ColumnAction
 
@@ -274,15 +274,15 @@ Emitted when the selected rows or cells, or the selected cell, changed.
 | `COLUMN_ACTION_INSERT` | 2 | Inserts a new column. |
 | `COLUMN_ACTION_REMOVE` | 3 | Removes the column. |
 
-### enum ColumnEdit (bitfield)
+### enum ColumnPermission (bitfield)
 
 | Constant | Value | Description |
 |---|---|---|
-| `COLUMN_EDIT_NONE` | 0 | No header edits. |
-| `COLUMN_EDIT_RENAME` | 1 | The user can rename a column: double click on its title or `Shift + F2` edits the name in place. |
-| `COLUMN_EDIT_RETYPE` | 2 | The user can change the type of a column: the type in the title opens a menu of the types of `_get_column_types()`. A change that loses cells asks first. |
-| `COLUMN_EDIT_STRUCTURE` | 4 | The user can insert and remove columns with the column menu. |
-| `COLUMN_EDIT_RESIZE` | 8 | The user can drag the right edge of a title to change the width of the column. |
+| `COLUMN_PERMISSION_NONE` | 0 | No header edits. |
+| `COLUMN_PERMISSION_RENAME` | 1 | The user can rename a column: double click on its title or `Shift + F2` edits the name in place. |
+| `COLUMN_PERMISSION_RETYPE` | 2 | The user can change the type of a column: the type in the title opens a menu of the types of `_get_column_types()`. A change that loses cells asks first. |
+| `COLUMN_PERMISSION_STRUCTURE` | 4 | The user can insert and remove columns with the column menu. |
+| `COLUMN_PERMISSION_RESIZE` | 8 | The user can drag the right edge of a title to change the width of the column. |
 
 ## Constants
 
@@ -299,11 +299,11 @@ Emitted when the selected rows or cells, or the selected cell, changed.
 - `bool is_clipping_contents()`
 
 ### column_edit
-`ColumnEdit` **column_edit** = `8`
-- `void set_column_edit(value: ColumnEdit)`
-- `ColumnEdit get_column_edit()`
+X** = `8`
+- `void set_column_edit(value: ColumnPermission)`
+- `ColumnPermission get_column_edit()`
 
-The header edits the grid offers, a combination of `ColumnEdit` flags. Rename, type and structure edits also need `editable` and an editable column (see `set_column_editable()`).
+The header edits the grid offers, a combination of `ColumnPermission` flags. Rename, type and structure edits also need `editable` and an editable column (see `set_column_editable()`).
 
 ### column_titles_visible
 `bool` **column_titles_visible** = `true`
@@ -381,9 +381,9 @@ If `true`, the table row numbers (from 1) are shown left of the rows. A click on
 The first view row shown (a position in the sorted and filtered order, not a table row). Setting it scrolls the grid to the top and emits `row_range_changed`. An offset after the last row shows no rows. With a `DataTableContainer`, set `DataTableContainer.page_size` and `DataTableContainer.page` instead.
 
 ### select_mode
-`SelectMode` **select_mode** = `1`
-- `void set_select_mode(value: SelectMode)`
-- `SelectMode get_select_mode()`
+`SelectionKind` **select_mode** = `1`
+- `void set_select_mode(value: SelectionKind)`
+- `SelectionKind get_select_mode()`
 
 How rows and cells are selected.
 
@@ -500,7 +500,7 @@ With `commit_edits` the grid changes the table; either way `column_edit_requeste
 ### begin_rename_column
 `bool` **begin_rename_column**(column: `int`)
 
-Opens the inline name editor over the title of `column`: Enter applies it (as `COLUMN_ACTION_RENAME`), Escape or a click elsewhere cancels. A double click on a title and `Shift + F2` do the same. Returns `false` if `column_edit` has no `COLUMN_EDIT_RENAME`, the grid or the column is not editable, or the titles are hidden.
+Opens the inline name editor over the title of `column`: Enter applies it (as `COLUMN_ACTION_RENAME`), Escape or a click elsewhere cancels. A double click on a title and `Shift + F2` do the same. Returns `false` if `column_edit` has no `COLUMN_PERMISSION_RENAME`, the grid or the column is not editable, or the titles are hidden.
 
 ### cancel_cell_edit
 `void` **cancel_cell_edit**()
@@ -515,7 +515,7 @@ Deselects all rows and cells and removes the selected cell.
 ### edit_cell
 `bool` **edit_cell**(row: `int`, column: `int`)
 
-Selects the cell and opens its editor. In `SELECT_MODE_ROWS`, a cell of an already selected row keeps the selection and only moves the selected cell to it. A `bool` cell toggles instead. Returns `false` if the grid or the column is not editable (see `editable` and `set_column_editable()`) or no editor could be created.
+Selects the cell and opens its editor. In `SELECTION_KIND_ROWS`, a cell of an already selected row keeps the selection and only moves the selected cell to it. A `bool` cell toggles instead. Returns `false` if the grid or the column is not editable (see `editable` and `set_column_editable()`) or no editor could be created.
 
 ### ensure_cell_visible
 `void` **ensure_cell_visible**(row: `int`, column: `int`)
@@ -555,12 +555,12 @@ Returns the selected cell, the one the keyboard moves and edits: `x` is the colu
 ### get_selected_row_count
 `int` **get_selected_row_count**() const
 
-Returns the number of selected rows without building the list of `get_selected_rows()`. The selection is kept as ranges of rows, so this and `Ctrl + A` take the same time for 100 and for 100,000 rows. In `SELECT_MODE_CELLS`, it is the number of rows of the selected cells.
+Returns the number of selected rows without building the list of `get_selected_rows()`. The selection is kept as ranges of rows, so this and `Ctrl + A` take the same time for 100 and for 100,000 rows. In `SELECTION_KIND_CELLS`, it is the number of rows of the selected cells.
 
 ### get_selected_rows
 `PackedInt32Array` **get_selected_rows**() const
 
-Returns the selected table rows in ascending order. In `SELECT_MODE_CELLS`, these are the rows of the selected cells.
+Returns the selected table rows in ascending order. In `SELECTION_KIND_CELLS`, these are the rows of the selected cells.
 
 ### get_shown_row_count
 `int` **get_shown_row_count**() const
@@ -600,12 +600,12 @@ Returns `true` if the table row `row` is selected.
 ### select_cell
 `void` **select_cell**(row: `int`, column: `int`)
 
-Selects the cell at `row` and `column` and scrolls to it. In `SELECT_MODE_ROW` and `SELECT_MODE_ROWS`, its row becomes the only selected row. Emits `selection_changed`. Does nothing while the table has no columns.
+Selects the cell at `row` and `column` and scrolls to it. In `SELECTION_KIND_ROW` and `SELECTION_KIND_ROWS`, its row becomes the only selected row. Emits `selection_changed`. Does nothing while the table has no columns.
 
 ### select_row
 `void` **select_row**(row: `int`, single: `bool` = `true`)
 
-Selects the table row `row`. If `single` is `true` (or in `SELECT_MODE_ROW`), the other rows are deselected. In `SELECT_MODE_CELLS`, selects all cells of the row. Emits `selection_changed`.
+Selects the table row `row`. If `single` is `true` (or in `SELECTION_KIND_ROW`), the other rows are deselected. In `SELECTION_KIND_CELLS`, selects all cells of the row. Emits `selection_changed`.
 
 ### set_cell_edit_value
 `void` **set_cell_edit_value**(value: `Variant`)

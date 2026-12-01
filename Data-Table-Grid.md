@@ -131,13 +131,13 @@ Editing a cell keeps the rows in place until you sort again, so a row does not j
 
 `select_mode` sets how the user selects:
 
-- `SELECT_MODE_ROW`: one row at a time.
-- `SELECT_MODE_ROWS` (default): several rows; `Ctrl` + click toggles a row, `Shift` + click selects a range.
-- `SELECT_MODE_CELLS`: a rectangle of cells, as in a spreadsheet.
+- `SELECTION_KIND_ROW`: one row at a time.
+- `SELECTION_KIND_ROWS` (default): several rows; `Ctrl` + click toggles a row, `Shift` + click selects a range.
+- `SELECTION_KIND_CELLS`: a rectangle of cells, as in a spreadsheet.
 
 **GDScript**
 ```gdscript
-grid.select_mode = DataTableGrid.SELECT_MODE_CELLS
+grid.select_mode = DataTableGrid.SELECTION_KIND_CELLS
 grid.select_row(0)
 grid.select_row(2, false) # add to the selection
 var rows: PackedInt32Array = grid.get_selected_rows()
@@ -147,7 +147,7 @@ grid.selection_changed.connect(func(): print(grid.get_selected_rows()))
 
 **C#**
 ```csharp
-grid.SelectMode = DataTableGrid.SelectModeEnum.Cells;
+grid.SelectMode = DataTableGrid.SelectionKind.Cells;
 grid.SelectRow(0);
 grid.SelectRow(2, false); // add to the selection
 int[] rows = grid.GetSelectedRows();
@@ -157,7 +157,7 @@ grid.SelectionChanged += () => GD.Print(grid.GetSelectedRows());
 
 **C++ (GDExtension)**
 ```cpp
-grid->set_select_mode(DataTableGrid::SELECT_MODE_CELLS);
+grid->set_select_mode(DataTableGrid::SELECTION_KIND_CELLS);
 grid->select_row(0);
 grid->select_row(2, false); // add to the selection
 PackedInt32Array rows = grid->get_selected_rows();

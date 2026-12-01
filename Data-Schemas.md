@@ -251,7 +251,7 @@ section.name = &"section"
 section.type = TYPE_DICTIONARY
 section.schema = DataTableSchema.create_from_dictionary({ "hp": TYPE_INT, "name": TYPE_STRING })
 var schema := DataTableSchema.new()
-schema.extra_columns = DataTableSchema.EXTRA_COLUMNS_MATCH_TEMPLATE
+schema.extra_columns = DataTableSchema.EXTRA_COLUMN_POLICY_MATCH_TEMPLATE
 schema.extra_column_template = section
 var result := (load("res://data-schemas/resources/monsters.ini") as INI).validate(schema)
 ```
@@ -264,7 +264,7 @@ var section = new DataTableColumn
     Type = Variant.Type.Dictionary,
     Schema = DataTableSchema.CreateFromDictionary(new Godot.Collections.Dictionary { { "hp", (int)Variant.Type.Int }, { "name", (int)Variant.Type.String } }),
 };
-var schema = new DataTableSchema { ExtraColumns = DataTableSchema.ExtraColumnsEnum.MatchTemplate, ExtraColumnTemplate = section };
+var schema = new DataTableSchema { ExtraColumns = DataTableSchema.ExtraColumnPolicy.MatchTemplate, ExtraColumnTemplate = section };
 DataTableValidation result = GD.Load<Ini>("res://data-schemas/resources/monsters.ini").Validate(schema);
 ```
 
@@ -280,7 +280,7 @@ section->set_value_type(Variant::DICTIONARY);
 section->set_schema(DataTableSchema::create_from_dictionary(shape));
 Ref<DataTableSchema> schema;
 schema.instantiate();
-schema->set_extra_columns(DataTableSchema::EXTRA_COLUMNS_MATCH_TEMPLATE);
+schema->set_extra_columns(DataTableSchema::EXTRA_COLUMN_POLICY_MATCH_TEMPLATE);
 schema->set_extra_column_template(section);
 Ref<INI> monsters = ResourceLoader::get_singleton()->load("res://data-schemas/resources/monsters.ini");
 Ref<DataTableValidation> result = monsters->validate(schema);

@@ -11,7 +11,7 @@ Describes the fields of a data file and validates data against them, for any for
 2\. [Properties](#properties)<br>
 3\. [Methods](#methods)<br>
 4\. [Enumerations](#enumerations)<br>
-&emsp;4.1\. [enum ExtraColumns](#enum-extracolumns)<br>
+&emsp;4.1\. [enum ExtraColumnPolicy](#enum-extracolumnpolicy)<br>
 5\. [Property Descriptions](#property-descriptions)<br>
 &emsp;5.1\. [columns](#columns)<br>
 &emsp;5.2\. [extra_column_template](#extra_column_template)<br>
@@ -81,7 +81,7 @@ Validation is explicit: nothing is validated on load or when data changes.
 |---|---|---|
 | `DataTableColumn[]` | [columns](#columns) | `[]` |
 | `DataTableColumn` | [extra_column_template](#extra_column_template) |  |
-| `ExtraColumns` | [extra_columns](#extra_columns) | `0` |
+| `ExtraColumnPolicy` | [extra_columns](#extra_columns) | `0` |
 | `PackedStringArray` | [file_patterns](#file_patterns) | `PackedStringArray()` |
 | `StringName` | [key_column](#key_column) | `&""` |
 
@@ -101,14 +101,14 @@ Validation is explicit: nothing is validated on load or when data changes.
 
 ## Enumerations
 
-### enum ExtraColumns
+### enum ExtraColumnPolicy
 
 | Constant | Value | Description |
 |---|---|---|
-| `EXTRA_COLUMNS_REJECT` | 0 | Keys and columns that are not in `columns` are reported as `DataTableValidation.ISSUE_KIND_UNKNOWN_FIELD`. Catches typos. |
-| `EXTRA_COLUMNS_ALLOW` | 1 | Keys and columns that are not in `columns` are accepted without checks. |
-| `EXTRA_COLUMNS_MATCH_TEMPLATE` | 2 | Keys and columns that are not in `columns` are validated against `extra_column_template`. |
-| `EXTRA_COLUMNS_MAX` | 3 | Represents the size of the `ExtraColumns` enum. |
+| `EXTRA_COLUMN_POLICY_REJECT` | 0 | Keys and columns that are not in `columns` are reported as `DataTableValidation.ISSUE_KIND_UNKNOWN_FIELD`. Catches typos. |
+| `EXTRA_COLUMN_POLICY_ALLOW` | 1 | Keys and columns that are not in `columns` are accepted without checks. |
+| `EXTRA_COLUMN_POLICY_MATCH_TEMPLATE` | 2 | Keys and columns that are not in `columns` are validated against `extra_column_template`. |
+| `EXTRA_COLUMN_POLICY_MAX` | 3 | Represents the size of the `ExtraColumnPolicy` enum. |
 
 ## Property Descriptions
 
@@ -124,12 +124,12 @@ The columns, in file order (the column order of a CSV file without header). A [D
 - `void set_extra_column_template(value: DataTableColumn)`
 - `DataTableColumn get_extra_column_template()`
 
-With `EXTRA_COLUMNS_MATCH_TEMPLATE`, every key that is not in `columns` is validated against this field. For example, a template of type [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) with a nested `DataTableColumn.schema` validates every section of an [INI](https://docs.godotengine.org/en/stable/classes/class_ini.html) file.
+With `EXTRA_COLUMN_POLICY_MATCH_TEMPLATE`, every key that is not in `columns` is validated against this field. For example, a template of type [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) with a nested `DataTableColumn.schema` validates every section of an [INI](https://docs.godotengine.org/en/stable/classes/class_ini.html) file.
 
 ### extra_columns
-`ExtraColumns` **extra_columns** = `0`
-- `void set_extra_columns(value: ExtraColumns)`
-- `ExtraColumns get_extra_columns()`
+`ExtraColumnPolicy` **extra_columns** = `0`
+- `void set_extra_columns(value: ExtraColumnPolicy)`
+- `ExtraColumnPolicy get_extra_columns()`
 
 What happens with keys and columns that are not in `columns`.
 
