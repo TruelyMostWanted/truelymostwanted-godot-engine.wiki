@@ -1,0 +1,49 @@
+# AudioDeviceOptionButton
+
+Inherits: `OptionButton`
+
+A menu that lists the output or input audio devices of the system. Guide: [Audio Device Option Button](Audio-Device-Option-Button).
+
+<!-- toc -->
+**Contents**
+
+1\. [Properties](#properties)<br>
+2\. [Methods](#methods)<br>
+3\. [Signals](#signals)<br>
+4\. [Enumerations](#enumerations)<br>
+5\. [Descriptions](#descriptions)
+<!-- /toc -->
+
+## Properties
+
+| Type | Name | Default |
+|---|---|---|
+| bool | `apply_to_settings` | `false` |
+| String | `device` | `"Default"` |
+| Kind | `device_kind` | `KIND_OUTPUT` |
+
+## Methods
+
+| Return | Method |
+|---|---|
+| PackedStringArray | `get_devices()` const |
+| PackedStringArray | `get_system_devices(kind: Kind)` static |
+| void | `refresh()` |
+
+## Signals
+
+- `device_selected(device: String)`: the player selected an entry (after the settings were set, if `apply_to_settings`).
+
+## Enumerations
+
+- `Kind`: `KIND_OUTPUT` = 0 (C#: `Output`), `KIND_INPUT` = 1 (C#: `Input`).
+
+## Descriptions
+
+- `apply_to_settings`: selecting sets `AudioDeviceSettingsServer.output_device` / `input_device`; the button follows their `*_changed` signals.
+- `device`: name of the selected device; empty means `Default`; a name not in the list is added.
+- `device_kind`: output or input devices.
+- `get_system_devices(kind)`: `Default` first, then the driver's devices, each once.
+- `refresh()`: rebuilds the list; does nothing in the editor.
+
+C++ header: `scene/gui/audio_device_option_button.h`.
