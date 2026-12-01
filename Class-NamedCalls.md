@@ -1,0 +1,53 @@
+# NamedCalls
+
+**Inherits:** Resource
+
+A list of NamedCall resources, run together. Connect `run` to a signal.
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Enumerations](#enumerations)<br>
+5\. [Examples](#examples)
+<!-- /toc -->
+
+## Description
+
+- `run(source)` runs all calls in order and returns the first error (or `OK`).
+- Save it as a `.tres` file and share it between scenes and scripts.
+- Connect `run` to a signal without arguments, or drop the arguments with `unbind()`.
+
+## Properties
+
+| Type | Name | Default |
+|---|---|---|
+| `Array[NamedCall]` | `calls` | `[]` |
+
+## Methods
+
+| Return type | Method |
+|---|---|
+| `Error` | `run(source: Object = null)` |
+
+## Enumerations
+
+None.
+
+## Examples
+
+GDScript:
+
+```gdscript
+var calls: NamedCalls = load("res://resources/buy_calls.tres")
+$Timer.timeout.connect(calls.run)
+```
+
+C#:
+
+```csharp
+var calls = ResourceLoader.Load<NamedCalls>("res://resources/buy_calls.tres");
+GetNode<Timer>("Timer").Timeout += () => calls.Run(null);
+```

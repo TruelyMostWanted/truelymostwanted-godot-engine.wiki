@@ -188,6 +188,9 @@
 **Editor**
 - [Folder Colors](Folder-Colors)
 
+**Scripting and UI**
+- [Callable Server](Callable-Server)
+
 ### ClassRef (Class Reference)
 
 - [AccessibilityColorScheme](Class-AccessibilityColorScheme)
@@ -217,6 +220,8 @@
 - [AudioStreamPlayer3D](Class-AudioStreamPlayer3D)
 - [AudioStreamPlaylist](Class-AudioStreamPlaylist)
 - [AudioStreamWAV](Class-AudioStreamWAV)
+- [CallableButton](Class-CallableButton)
+- [CallableServer](Class-CallableServer)
 - [Camera3DSettings](Class-Camera3DSettings)
 - [Camera3DSettingsServer](Class-Camera3DSettingsServer)
 - [CSV](Class-CSV)
@@ -311,6 +316,8 @@
 - [LocalizationCatalog](Class-LocalizationCatalog)
 - [LocalizationServer](Class-LocalizationServer)
 - [LocalizedText](Class-LocalizedText)
+- [NamedCall](Class-NamedCall)
+- [NamedCalls](Class-NamedCalls)
 - [Node](Class-Node)
 - [OS](Class-OS)
 - [PathInfo](Class-PathInfo)
