@@ -62,6 +62,7 @@
 - Data and tables
   - [Data Schemas](Data-Schemas)
   - [Data Tables](Data-Tables)
+- [Load Rows Into Your Own Classes](Load-Rows-Into-Your-Own-Classes)
   - [Data Grid](Data-Table-Grid)
   - [Data Formats Tree Model](Data-Formats-Tree-Model)
   - [Binary Table Format](Binary-Table-Format)

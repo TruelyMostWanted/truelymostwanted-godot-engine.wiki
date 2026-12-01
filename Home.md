@@ -112,6 +112,7 @@ Plain `.ini`, `.csv`, `.xml`, `.toml`, `.yaml` and `.json` files load as resourc
 | Schemas for data files: fields, ranges, enums, patterns; live schema errors in the editor and the CSV Table dock | [Data Schemas](Data-Schemas) | [`DataTableSchema`](Class-DataTableSchema), [`DataTableColumn`](Class-DataTableColumn), [`DataTableValidation`](Class-DataTableValidation), [`DataTableValidationOptions`](Class-DataTableValidationOptions) | done |
 | Binary table format: `.gdtable` files with rows, columns or raw layout; read row by row with a reader | [Binary Table Format](Binary-Table-Format) | [`DataTable`](Class-DataTable), [`DataTableReader`](Class-DataTableReader), [`SerializerOptions`](Class-SerializerOptions) | done |
 | Data tables: typed rows and columns with absent cells, signals, find, sort, validate, records and CSV, custom storage | [Data Tables](Data-Tables) | [`DataTable`](Class-DataTable) | done |
+| Rows into your own classes: load table files straight into GDScript, C# and C++ classes (`DataTableRows<T>` in C#) | [Load Rows Into Your Own Classes](Load-Rows-Into-Your-Own-Classes) | [`DataTable`](Class-DataTable) | in progress |
 | Data grid: show a data table as a fast table control with sorting, selection, cell editing and own editors | [Data Grid](Data-Table-Grid) | [`DataTableGrid`](Class-DataTableGrid) | done |
 | Tree model of text data formats: JSON, YAML, TOML, INI, XML as one tree of nodes with a round trip | [Data Formats Tree Model](Data-Formats-Tree-Model) | – | done |
 
