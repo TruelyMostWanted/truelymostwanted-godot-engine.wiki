@@ -30,50 +30,52 @@ A table of typed columns described by a [DataTableSchema](https://docs.godotengi
 &emsp;7.2\. [add_columns](#add_columns)<br>
 &emsp;7.3\. [add_row](#add_row)<br>
 &emsp;7.4\. [add_rows](#add_rows)<br>
-&emsp;7.5\. [clear_rows](#clear_rows)<br>
-&emsp;7.6\. [create_from_array](#create_from_array)<br>
-&emsp;7.7\. [create_from_bytes](#create_from_bytes)<br>
-&emsp;7.8\. [create_from_records](#create_from_records)<br>
-&emsp;7.9\. [create_from_text](#create_from_text)<br>
-&emsp;7.10\. [create_matrix](#create_matrix)<br>
-&emsp;7.11\. [erase_cell](#erase_cell)<br>
-&emsp;7.12\. [fill_array](#fill_array)<br>
-&emsp;7.13\. [find_column](#find_column)<br>
-&emsp;7.14\. [find_row](#find_row)<br>
-&emsp;7.15\. [find_rows](#find_rows)<br>
-&emsp;7.16\. [get_absent_cells](#get_absent_cells)<br>
-&emsp;7.17\. [get_cell](#get_cell)<br>
-&emsp;7.18\. [get_column_count](#get_column_count)<br>
-&emsp;7.19\. [get_column_name](#get_column_name)<br>
-&emsp;7.20\. [get_column_type](#get_column_type)<br>
-&emsp;7.21\. [get_column_types](#get_column_types)<br>
-&emsp;7.22\. [get_column_values](#get_column_values)<br>
-&emsp;7.23\. [get_format_issue](#get_format_issue)<br>
-&emsp;7.24\. [get_row](#get_row)<br>
-&emsp;7.25\. [get_row_count](#get_row_count)<br>
-&emsp;7.26\. [get_sorted_rows](#get_sorted_rows)<br>
-&emsp;7.27\. [get_value](#get_value)<br>
-&emsp;7.28\. [has_cell](#has_cell)<br>
-&emsp;7.29\. [has_value](#has_value)<br>
-&emsp;7.30\. [insert_row](#insert_row)<br>
-&emsp;7.31\. [insert_rows](#insert_rows)<br>
-&emsp;7.32\. [load](#load)<br>
-&emsp;7.33\. [load_array](#load_array)<br>
-&emsp;7.34\. [load_table](#load_table)<br>
-&emsp;7.35\. [remove_column](#remove_column)<br>
-&emsp;7.36\. [remove_rows](#remove_rows)<br>
-&emsp;7.37\. [rename_column](#rename_column)<br>
-&emsp;7.38\. [save](#save)<br>
-&emsp;7.39\. [save_array](#save_array)<br>
-&emsp;7.40\. [set_cell](#set_cell)<br>
-&emsp;7.41\. [set_column_type](#set_column_type)<br>
-&emsp;7.42\. [set_column_values](#set_column_values)<br>
-&emsp;7.43\. [set_row](#set_row)<br>
-&emsp;7.44\. [set_value](#set_value)<br>
-&emsp;7.45\. [sort_rows](#sort_rows)<br>
-&emsp;7.46\. [to_bytes](#to_bytes)<br>
-&emsp;7.47\. [to_text](#to_text)<br>
-&emsp;7.48\. [validate](#validate)
+&emsp;7.5\. [apply_operation](#apply_operation)<br>
+&emsp;7.6\. [clear_rows](#clear_rows)<br>
+&emsp;7.7\. [create_from_array](#create_from_array)<br>
+&emsp;7.8\. [create_from_bytes](#create_from_bytes)<br>
+&emsp;7.9\. [create_from_records](#create_from_records)<br>
+&emsp;7.10\. [create_from_text](#create_from_text)<br>
+&emsp;7.11\. [create_matrix](#create_matrix)<br>
+&emsp;7.12\. [erase_cell](#erase_cell)<br>
+&emsp;7.13\. [fill_array](#fill_array)<br>
+&emsp;7.14\. [find_column](#find_column)<br>
+&emsp;7.15\. [find_row](#find_row)<br>
+&emsp;7.16\. [find_rows](#find_rows)<br>
+&emsp;7.17\. [get_absent_cells](#get_absent_cells)<br>
+&emsp;7.18\. [get_cell](#get_cell)<br>
+&emsp;7.19\. [get_column_count](#get_column_count)<br>
+&emsp;7.20\. [get_column_name](#get_column_name)<br>
+&emsp;7.21\. [get_column_type](#get_column_type)<br>
+&emsp;7.22\. [get_column_types](#get_column_types)<br>
+&emsp;7.23\. [get_column_values](#get_column_values)<br>
+&emsp;7.24\. [get_format_issue](#get_format_issue)<br>
+&emsp;7.25\. [get_row](#get_row)<br>
+&emsp;7.26\. [get_row_count](#get_row_count)<br>
+&emsp;7.27\. [get_sorted_rows](#get_sorted_rows)<br>
+&emsp;7.28\. [get_value](#get_value)<br>
+&emsp;7.29\. [has_cell](#has_cell)<br>
+&emsp;7.30\. [has_value](#has_value)<br>
+&emsp;7.31\. [insert_row](#insert_row)<br>
+&emsp;7.32\. [insert_rows](#insert_rows)<br>
+&emsp;7.33\. [load](#load)<br>
+&emsp;7.34\. [load_array](#load_array)<br>
+&emsp;7.35\. [load_table](#load_table)<br>
+&emsp;7.36\. [remove_column](#remove_column)<br>
+&emsp;7.37\. [remove_rows](#remove_rows)<br>
+&emsp;7.38\. [rename_column](#rename_column)<br>
+&emsp;7.39\. [revert_operation](#revert_operation)<br>
+&emsp;7.40\. [save](#save)<br>
+&emsp;7.41\. [save_array](#save_array)<br>
+&emsp;7.42\. [set_cell](#set_cell)<br>
+&emsp;7.43\. [set_column_type](#set_column_type)<br>
+&emsp;7.44\. [set_column_values](#set_column_values)<br>
+&emsp;7.45\. [set_row](#set_row)<br>
+&emsp;7.46\. [set_value](#set_value)<br>
+&emsp;7.47\. [sort_rows](#sort_rows)<br>
+&emsp;7.48\. [to_bytes](#to_bytes)<br>
+&emsp;7.49\. [to_text](#to_text)<br>
+&emsp;7.50\. [validate](#validate)
 <!-- /toc -->
 
 ## Description
@@ -156,6 +158,7 @@ A table with a key column can be a lookup table: `get_value()` and `set_value()`
 | `void` | [add_columns](#add_columns)(columns: `Dictionary`) |
 | `void` | [add_row](#add_row)(values: `Dictionary` = `{}`) |
 | `void` | [add_rows](#add_rows)(rows: `Dictionary[]`) |
+| `Error` | [apply_operation](#apply_operation)(operation: `DataOperation`) |
 | `void` | [clear_rows](#clear_rows)() |
 | `DataTable` | [create_from_array](#create_from_array)(array: `Array`, schema: `DataTableSchema` = `null`) static |
 | `DataTable` | [create_from_bytes](#create_from_bytes)(bytes: `PackedByteArray`, format: `Format`, schema: `DataTableSchema` = `null`, options: `SerializerOptions` = `null`) static |
@@ -189,6 +192,7 @@ A table with a key column can be a lookup table: `get_value()` and `set_value()`
 | `void` | [remove_column](#remove_column)(column: `int`) |
 | `void` | [remove_rows](#remove_rows)(at: `int`, count: `int` = `1`) |
 | `void` | [rename_column](#rename_column)(column: `int`, name: `StringName`) |
+| `Error` | [revert_operation](#revert_operation)(operation: `DataOperation`) |
 | `Error` | [save](#save)(path: `String`, options: `SerializerOptions` = `null`) const |
 | `Error` | [save_array](#save_array)(array: `Array`, path: `String`, options: `SerializerOptions` = `null`) static |
 | `void` | [set_cell](#set_cell)(row: `int`, column: `int`, value: `Variant`) |
@@ -313,6 +317,12 @@ Adds a row at the end. `values` maps column names to values; the cells of the ot
 `void` **add_rows**(rows: `Dictionary[]`)
 
 Appends one row per [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) of `rows`, like `add_row()`, and emits `rows_inserted` once.
+
+### apply_operation
+
+`Error` **apply_operation**(operation: `DataOperation`)
+
+Applies `operation` (do and redo) and emits the usual signals (`cells_changed`, `rows_inserted`, `rows_removed`, `columns_changed`). The operation is checked first: on an error nothing changes. Returns `ERR_BUSY` while a background load fills the table, `ERR_ALREADY_IN_USE` if the operation is applied already. Undo it with `revert_operation()`.
 
 ### clear_rows
 `void` **clear_rows**()
@@ -552,6 +562,12 @@ Removes `count` rows starting at `at`. Prints an error if a row is out of range.
 `void` **rename_column**(column: `int`, name: `StringName`)
 
 Renames the column (its column in `schema`). Prints an error if the name is empty or used by another column.
+
+### revert_operation
+
+`Error` **revert_operation**(operation: `DataOperation`)
+
+Undoes `operation`, which must be the last operation applied to this table (LIFO). Returns `ERR_INVALID_DATA` if the row or column count changed since it was applied, `ERR_DOES_NOT_EXIST` if it is not applied, and `ERR_BUSY` while a background load fills the table. Emits the same signals as the edit.
 
 ### save
 `Error` **save**(path: `String`, options: `SerializerOptions` = `null`) const

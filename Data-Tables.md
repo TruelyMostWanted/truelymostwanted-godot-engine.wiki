@@ -42,14 +42,18 @@ The snippets below are in the test-project folder [`data-tables`](https://github
 17\. [Saving to .res and .tres](#saving-to-res-and-tres)<br>
 18\. [Load large tables in the background](#load-large-tables-in-the-background)<br>
 &emsp;18.1\. [In the editor](#in-the-editor-1)<br>
-19\. [Platforms](#platforms)<br>
-20\. [Further](#further)<br>
-21\. [Measurements](#measurements)<br>
-&emsp;21.1\. [Text columns (#530)](#text-columns-530)<br>
-&emsp;21.2\. [Arrays (#497)](#arrays-497)<br>
-&emsp;21.3\. [Row header and matrix tables (#552)](#row-header-and-matrix-tables-552)<br>
-&emsp;21.4\. [Saving to .res and .tres](#saving-to-res-and-tres-1)<br>
-&emsp;21.5\. [Background loading (#554)](#background-loading-554)
+19\. [Undo, redo and editing large files](#undo-redo-and-editing-large-files)<br>
+&emsp;19.1\. [In the Data Table dock](#in-the-data-table-dock)<br>
+&emsp;19.2\. [Platforms](#platforms)<br>
+20\. [Platforms](#platforms-1)<br>
+21\. [Further](#further)<br>
+22\. [Measurements](#measurements)<br>
+&emsp;22.1\. [Text columns (#530)](#text-columns-530)<br>
+&emsp;22.2\. [Arrays (#497)](#arrays-497)<br>
+&emsp;22.3\. [Row header and matrix tables (#552)](#row-header-and-matrix-tables-552)<br>
+&emsp;22.4\. [Saving to .res and .tres](#saving-to-res-and-tres-1)<br>
+&emsp;22.5\. [Background loading (#554)](#background-loading-554)<br>
+&emsp;22.6\. [Undo, redo and editing large files (#555)](#undo-redo-and-editing-large-files-555)
 <!-- /toc -->
 
 ## Create a table
@@ -834,11 +838,11 @@ Ref<DataTable> loaded = ResourceLoader::load("user://table.res");
 
 ### In the editor
 
-- A JSON, CSV, YAML, TOML, INI or XML file larger than `application/data_tables/document_limit_mb` (4 MiB) opens read-only in the Data Table dock and loads in the background. This applies to the FileSystem dock, Quick Open, Find in Files, File > Open in the Script editor, drag and drop, and restored tabs.
+- A JSON, CSV, YAML, TOML, INI or XML file larger than `application/data_tables/document_limit_mb` (4 MiB) opens in the Data Table dock and loads in the background; it is editable once loaded (a load that failed stays read-only). This applies to the FileSystem dock, Quick Open, Find in Files, File > Open in the Script editor, drag and drop, and restored tabs.
 - FileSystem > "Open as Text" opens it there too, with a note that the file is too large for the text editor.
-- Editing and saving such files come with #555.
+- Such files are editable and save in the background: see [Undo, redo and editing large files](#undo-redo-and-editing-large-files).
 
-![Loaded large file, read-only](images/Data-Tables/large-file-read-only.png)
+![A large file after an edit: the tab shows (*), undo is enabled](images/Data-Tables/large-file-edited.png)
 
 **GDScript**
 ```gdscript
@@ -896,6 +900,67 @@ while (reader->read_rows(table, 4096, 4000) == OK) {
 - `load_finished(OK)`: all rows are loaded.
 - `load_finished(ERR_SKIP)`: cancelled with `cancel_load()`; the rows read so far stay in `table`.
 - Any other error: the rows before the error stay in `table`.
+
+## Undo, redo and editing large files
+
+![A float cell edits in a SpinBox](images/Data-Tables/float-cell-spinbox.png)
+Every edit of a table can be undone: build a [DataOperation](Class-DataOperation), apply it, revert it to undo, apply it again to redo.
+
+- **Build:** `DataOperation.set_cells()`, `insert_rows()`, `remove_rows()`, `order_rows()` and the column constructors. Each stores only what it changes.
+- **Apply:** `table.apply_operation(op)` does the edit and emits the usual signals. Applied again after a revert, it redoes the edit.
+- **Revert:** `table.revert_operation(op)` undoes the edit.
+- **Group:** `DataOperation.group([a, b])` applies both and reverts both in one step.
+- **Merge:** `op.merge(next)` joins two edits of the same cell: the first old value and the last new value stay.
+- **LIFO:** revert the newest operation first. Reverting an older one after a row or column count change returns `ERR_INVALID_DATA`.
+- **Loading:** while a background load fills the table, `apply_operation()` returns `ERR_BUSY`.
+- **Errors:** a value that does not convert returns `ERR_INVALID_DATA`, a bad row or column `ERR_PARAMETER_RANGE_ERROR`, an applied operation applied again `ERR_ALREADY_IN_USE`.
+
+**GDScript**
+```gdscript
+var edit: DataOperation = DataOperation.set_cells(PackedInt32Array([1]), PackedInt32Array([2]), [55])
+units.apply_operation(edit)   # hp of the knight is 55
+units.revert_operation(edit)  # undo: the old hp is back
+units.apply_operation(edit)   # redo
+
+var add_scout: DataOperation = DataOperation.insert_rows(3, [{ "id": 4, "name": "Scout" }])
+var fill_hp: DataOperation = DataOperation.set_cells(PackedInt32Array([3]), PackedInt32Array([2]), [35])
+var both: DataOperation = DataOperation.group([add_scout, fill_hp])
+units.apply_operation(both)
+units.revert_operation(both)  # one step: the row and the cell are gone
+```
+
+**C#**
+```csharp
+var edit = DataOperation.SetCells(new int[] { 1 }, new int[] { 2 }, new Array { 55 });
+units.ApplyOperation(edit);   // hp of the knight is 55
+units.RevertOperation(edit);  // undo: the old hp is back
+units.ApplyOperation(edit);   // redo
+
+var addScout = DataOperation.InsertRows(3, new Array<Dictionary> { new Dictionary { { "id", 4 }, { "name", "Scout" } } });
+var fillHp = DataOperation.SetCells(new int[] { 3 }, new int[] { 2 }, new Array { 35 });
+var both = DataOperation.Group(new Array<DataOperation> { addScout, fillHp });
+units.ApplyOperation(both);
+units.RevertOperation(both);  // one step: the row and the cell are gone
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<DataOperation> edit = DataOperation::set_cells(PackedInt32Array({ 1 }), PackedInt32Array({ 2 }), Array{ 55 });
+units->apply_operation(edit);   // hp of the knight is 55
+units->revert_operation(edit);  // undo: the old hp is back
+units->apply_operation(edit);   // redo
+```
+
+### In the Data Table dock
+
+- **Text files:** undo and redo give a JSON, CSV or INI file its exact text back, spacing and number spelling included. Each step keeps only the part of the text it changed.
+- **Large edits ask first:** an edit that keeps more than `application/data_tables/undo_confirm_mb` (32 MiB) for undo (removed rows, a removed column, a retyped column) asks before it runs. `0` never asks.
+- **Refused edits:** a taken column name or a value that does not convert shows a toast; nothing changes and nothing is recorded.
+- **Large files:** a file above `document_limit_mb` is editable once loaded and saves in the background. A load that stopped with an error stays read-only, so a partial table never overwrites the file. A failed save keeps the old file (`<path>.tmp`, then rename). A compact JSON or XML file stays compact and an indented one keeps its indent.
+
+### Platforms
+
+- **Web:** without threads, the background save runs on the main thread one frame after Save, so "Saving" shows first; the frame of the save itself is long for large files. The editor does not run on the Web, so this only applies to tools built on `EditorDataFile`.
 
 ## Platforms
 
@@ -989,3 +1054,24 @@ Windows 11 desktop, `editor.x86_64.mono` dev build (`build.ps1`), headless, work
 - `load_table()` returns in under 1 ms (expected < 2 ms; measured 0.4-0.9 ms). Before the file opened on the worker it took 7-18 ms on the main thread.
 - The peak is 1.07x the final table, under the expected 2x.
 - YAML, TOML, INI and XML files that are parsed as a whole parse on the worker too. The status says "Reading" and the progress stays at 0 until the parse ends.
+
+### Undo, redo and editing large files (#555)
+
+Windows 11 x86_64, editor build (mono, tests=yes, MSVC), `--headless --test`, 100k-row tables. Expected first, then measured.
+
+| Check | Expected | Measured |
+|---|---|---|
+| edit + undo + redo of one cell | < 1 ms | 2-4 µs |
+| size of one operation, own part (without the RefCounted state) | < 200 B | 144 B (88 B object + 56 B payload); RefCounted adds 336 B on MSVC |
+| kept for undo, remove an int column of 100,000 rows (estimated before the apply) | 800 KB | 800,520 B |
+| kept for undo, remove 10,000 of those rows | 80 KB + row list | 120,512 B |
+| remove + undo a column of 100,000 rows, grid shown (unit test) | < 50 ms | 0.47 ms / 0.57 ms |
+| remove column 0 of the 100k CSV in the dock, max frame gap over 2 s (playtest pt_555, editor debug-info build) | <= 33 ms (r2 playtest: 198 ms) | 24, 44, 93, 45, 26 ms over 5 runs |
+| `DataTableActions::apply`, whole call (same run) | < 10 ms | 5.4-6.9 ms |
+| edit + undo + save of a 3000-row file, four layouts and CSV (unit test) | identical bytes | identical |
+| paste 10,000 cells, then undo and redo | < 16 ms, < 1 MiB | not measured |
+| first edit of an int column during a background save | < 2 ms, +0.8 MB | not measured |
+| save of the 100k CSV in the background, longest frame | <= 33 ms | not measured (playtest) |
+| snapshot at save start (`DataTable.create_snapshot()`), 100k rows | < 10 ms | not measured |
+
+The 93 ms frame of the playtest ran outside the feature (no node, queued call or timer above 3 ms in the process phase).

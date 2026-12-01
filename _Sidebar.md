@@ -224,6 +224,7 @@
 - [CSVWriter](Class-CSVWriter)
 - [Cutscene](Class-Cutscene)
 - [CutscenePlayer](Class-CutscenePlayer)
+- [DataOperation](Class-DataOperation)
 - [DataTableArrayIndex](Class-DataTableArrayIndex)
 - [DataTableColumn](Class-DataTableColumn)
 - [DataTableContainer](Class-DataTableContainer)
