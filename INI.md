@@ -119,7 +119,7 @@ func _ready() -> void:
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if vsync else DisplayServer.VSYNC_DISABLED)
 
 	var plain := SerializerOptions.new()
-	plain.ini_value_style = SerializerOptions.INI_VALUE_STYLE_PLAIN
+	plain.ini_value_style = SerializerOptions.INI_VALUE_SYNTAX_PLAIN
 	settings.options = plain
 	settings.save("user://settings.ini") # device=Speakers, without quotes
 ```
@@ -140,7 +140,7 @@ public partial class SettingsLoader : Node
         bool vsync = (bool)settings.GetValue("video", "vsync", true);
         DisplayServer.WindowSetVsyncMode(vsync ? DisplayServer.VSyncMode.Enabled : DisplayServer.VSyncMode.Disabled);
 
-        settings.Options = new SerializerOptions { IniValueStyle = SerializerOptions.IniValueStyleEnum.Plain };
+        settings.Options = new SerializerOptions { IniValueStyle = SerializerOptions.IniValueSyntax.Plain };
         settings.Save("user://settings.ini"); // device=Speakers, without quotes
     }
 }
@@ -161,7 +161,7 @@ void SettingsLoader::_ready() {
 
 	Ref<SerializerOptions> plain;
 	plain.instantiate();
-	plain->set_ini_value_style(SerializerOptions::INI_VALUE_STYLE_PLAIN);
+	plain->set_ini_value_style(SerializerOptions::INI_VALUE_SYNTAX_PLAIN);
 	settings->set_options(plain);
 	settings->save("user://settings.ini"); // device=Speakers, without quotes
 }

@@ -62,7 +62,7 @@ void ResourceTextSerializer::register_settings() {
     GLOBAL_DEF(SETTING_FULL_PRECISION_FLOATS, false);
     GLOBAL_DEF(SETTING_CSV_DELIMITER, ",");
     GLOBAL_DEF(SETTING_CSV_HEADERS, true);
-    GLOBAL_DEF(PropertyInfo(Variant::INT, SETTING_INI_VALUE_STYLE, PROPERTY_HINT_ENUM, "Plain,Godot Variant"), int(SerializerOptions::INI_VALUE_STYLE_GODOT_VARIANT));
+    GLOBAL_DEF(PropertyInfo(Variant::INT, SETTING_INI_VALUE_STYLE, PROPERTY_HINT_ENUM, "Plain,Godot Variant"), int(SerializerOptions::INI_VALUE_SYNTAX_GODOT_VARIANT));
     GLOBAL_DEF(SETTING_XML_DECLARATION, true);
 ```
 <sub>[`core/io/resource_text_serializer.cpp`, lines 99–107](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/core/io/resource_text_serializer.cpp#L99-L107)</sub>
@@ -198,17 +198,17 @@ GLOBAL_DEF(PropertyInfo(Variant::STRING, SETTING_FOLDER, PROPERTY_HINT_DIR), "us
 
 <!-- embed: core/io/resource_text_serializer.cpp#L106 -->
 ```cpp
-GLOBAL_DEF(PropertyInfo(Variant::INT, SETTING_INI_VALUE_STYLE, PROPERTY_HINT_ENUM, "Plain,Godot Variant"), int(SerializerOptions::INI_VALUE_STYLE_GODOT_VARIANT));
+GLOBAL_DEF(PropertyInfo(Variant::INT, SETTING_INI_VALUE_STYLE, PROPERTY_HINT_ENUM, "Plain,Godot Variant"), int(SerializerOptions::INI_VALUE_SYNTAX_GODOT_VARIANT));
 ```
 <sub>[`core/io/resource_text_serializer.cpp`, line 106](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/core/io/resource_text_serializer.cpp#L106)</sub>
 <!-- /embed -->
 
 <!-- embed: core/io/serializer_options.h#L43-L47 -->
 ```cpp
-enum IniValueStyle {
-    INI_VALUE_STYLE_PLAIN, // Plain text that other tools can read (`name=Ann`, `size=1, 2`).
-    INI_VALUE_STYLE_GODOT_VARIANT, // Godot Variant syntax like ConfigFile (`name="Ann"`, `size=Vector2(1, 2)`).
-    INI_VALUE_STYLE_MAX,
+enum IniValueSyntax {
+    INI_VALUE_SYNTAX_PLAIN, // Plain text that other tools can read (`name=Ann`, `size=1, 2`).
+    INI_VALUE_SYNTAX_GODOT_VARIANT, // Godot Variant syntax like ConfigFile (`name="Ann"`, `size=Vector2(1, 2)`).
+    INI_VALUE_SYNTAX_MAX,
 };
 ```
 <sub>[`core/io/serializer_options.h`, lines 43–47](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/core/io/serializer_options.h#L43-L47)</sub>
@@ -218,7 +218,7 @@ enum IniValueStyle {
 
 <!-- embed: core/io/resource_text_serializer.cpp#L134 -->
 ```cpp
-const int ini_style = settings->has_setting(SETTING_INI_VALUE_STYLE) ? int(settings->get_setting_with_override(SETTING_INI_VALUE_STYLE)) : int(SerializerOptions::INI_VALUE_STYLE_GODOT_VARIANT);
+const int ini_style = settings->has_setting(SETTING_INI_VALUE_STYLE) ? int(settings->get_setting_with_override(SETTING_INI_VALUE_STYLE)) : int(SerializerOptions::INI_VALUE_SYNTAX_GODOT_VARIANT);
 ```
 <sub>[`core/io/resource_text_serializer.cpp`, line 134](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/core/io/resource_text_serializer.cpp#L134)</sub>
 <!-- /embed -->

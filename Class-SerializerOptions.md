@@ -11,9 +11,9 @@ Typed options of the text formats of [ResourceTextSerializer](https://docs.godot
 2\. [Tutorials](#tutorials)<br>
 3\. [Properties](#properties)<br>
 4\. [Enumerations](#enumerations)<br>
-&emsp;4.1\. [enum IniValueStyle](#enum-inivaluestyle)<br>
-&emsp;4.2\. [enum XmlCellStyle](#enum-xmlcellstyle)<br>
-&emsp;4.3\. [enum SqliteMode](#enum-sqlitemode)<br>
+&emsp;4.1\. [enum IniValueSyntax](#enum-inivaluesyntax)<br>
+&emsp;4.2\. [enum XmlCellMarkup](#enum-xmlcellmarkup)<br>
+&emsp;4.3\. [enum SqliteWriteMode](#enum-sqlitewritemode)<br>
 &emsp;4.4\. [enum TableLayout](#enum-tablelayout)<br>
 5\. [Property Descriptions](#property-descriptions)<br>
 &emsp;5.1\. [binary_layout](#binary_layout)<br>
@@ -95,38 +95,38 @@ Formats with options of their own extend this class (for example `class_name MyF
 | `String` | [indent](#indent) | `"  "` |
 | `bool` | [infer_types](#infer_types) | `true` |
 | `String` | [ini_list_separator](#ini_list_separator) | `"."` |
-| `IniValueStyle` | [ini_value_style](#ini_value_style) | `1` |
+| `IniValueSyntax` | [ini_value_style](#ini_value_style) | `1` |
 | `bool` | [json_root_key](#json_root_key) | `false` |
 | `bool` | [sort_keys](#sort_keys) | `false` |
-| `SqliteMode` | [sqlite_mode](#sqlite_mode) | `0` |
-| `XmlCellStyle` | [xml_cell_style](#xml_cell_style) | `0` |
+| `SqliteWriteMode` | [sqlite_mode](#sqlite_mode) | `0` |
+| `XmlCellMarkup` | [xml_cell_style](#xml_cell_style) | `0` |
 | `bool` | [xml_declaration](#xml_declaration) | `true` |
 
 ## Enumerations
 
-### enum IniValueStyle
+### enum IniValueSyntax
 
 | Constant | Value | Description |
 |---|---|---|
-| `INI_VALUE_STYLE_PLAIN` | 0 | INI values are plain text without type syntax (`name=Ann`, `size=1, 2`, `color=#ff0000ff`), readable by other tools. |
-| `INI_VALUE_STYLE_GODOT_VARIANT` | 1 | INI values use Godot's Variant syntax like [ConfigFile](https://docs.godotengine.org/en/stable/classes/class_configfile.html): strings are quoted, other types use their constructor (`Vector2(1, 2)`). |
-| `INI_VALUE_STYLE_MAX` | 2 | Represents the size of the `IniValueStyle` enum. |
+| `INI_VALUE_SYNTAX_PLAIN` | 0 | INI values are plain text without type syntax (`name=Ann`, `size=1, 2`, `color=#ff0000ff`), readable by other tools. |
+| `INI_VALUE_SYNTAX_GODOT_VARIANT` | 1 | INI values use Godot's Variant syntax like [ConfigFile](https://docs.godotengine.org/en/stable/classes/class_configfile.html): strings are quoted, other types use their constructor (`Vector2(1, 2)`). |
+| `INI_VALUE_SYNTAX_MAX` | 2 | Represents the size of the `IniValueSyntax` enum. |
 
-### enum XmlCellStyle
-
-| Constant | Value | Description |
-|---|---|---|
-| `XML_CELL_STYLE_ELEMENTS` | 0 | One child element per cell: `<Item><Id>1</Id></Item>`. |
-| `XML_CELL_STYLE_ATTRIBUTES` | 1 | One attribute per cell: `<Item Id="1"/>`. |
-| `XML_CELL_STYLE_MAX` | 2 | The number of cell styles. |
-
-### enum SqliteMode
+### enum XmlCellMarkup
 
 | Constant | Value | Description |
 |---|---|---|
-| `SQLITE_MODE_REPLACE` | 0 | Drop the table and create it again. |
-| `SQLITE_MODE_APPEND` | 1 | Create the table if it is missing and insert the rows. |
-| `SQLITE_MODE_MAX` | 2 | The number of SQLite modes. |
+| `XML_CELL_MARKUP_ELEMENTS` | 0 | One child element per cell: `<Item><Id>1</Id></Item>`. |
+| `XML_CELL_MARKUP_ATTRIBUTES` | 1 | One attribute per cell: `<Item Id="1"/>`. |
+| `XML_CELL_MARKUP_MAX` | 2 | The number of cell styles. |
+
+### enum SqliteWriteMode
+
+| Constant | Value | Description |
+|---|---|---|
+| `SQLITE_WRITE_MODE_REPLACE` | 0 | Drop the table and create it again. |
+| `SQLITE_WRITE_MODE_APPEND` | 1 | Create the table if it is missing and insert the rows. |
+| `SQLITE_WRITE_MODE_MAX` | 2 | The number of SQLite modes. |
 
 ### enum TableLayout
 
@@ -210,11 +210,11 @@ If `true`, `DataTable.create_from_text()` gives the text cells of CSV, INI and X
 The separator between the table name and the row in the INI sections of a [DataTable](https://docs.godotengine.org/en/stable/classes/class_datatable.html) (`[Items.0]`). Readers accept `.` and `/`.
 
 ### ini_value_style
-`IniValueStyle` **ini_value_style** = `1`
+`IniValueSyntax` **ini_value_style** = `1`
 - `void set_ini_value_style(value: IniValueStyle)`
-- `IniValueStyle get_ini_value_style()`
+- `IniValueSyntax get_ini_value_style()`
 
-INI: the syntax of written values. `INI_VALUE_STYLE_GODOT_VARIANT` uses the Variant syntax of [ConfigFile](https://docs.godotengine.org/en/stable/classes/class_configfile.html) (`name="Ann"`, `size=Vector2(1, 2)`); `INI_VALUE_STYLE_PLAIN` writes values without type syntax (`name=Ann`, `size=1, 2`), so players and other tools can edit them. Both styles are read.
+INI: the syntax of written values. `INI_VALUE_SYNTAX_GODOT_VARIANT` uses the Variant syntax of [ConfigFile](https://docs.godotengine.org/en/stable/classes/class_configfile.html) (`name="Ann"`, `size=Vector2(1, 2)`); `INI_VALUE_SYNTAX_PLAIN` writes values without type syntax (`name=Ann`, `size=1, 2`), so players and other tools can edit them. Both styles are read.
 
 ### json_root_key
 `bool` **json_root_key** = `false`
@@ -231,16 +231,16 @@ If `true`, `DataTable.to_text()` writes the JSON records under the table name (`
 JSON, INI, XML and TOML: if `true`, the keys of every object, section and element are written in alphabetical order (also the keys of [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) properties), which keeps diffs in version control small. If `false`, properties are written in property order. CSV columns always keep the property order.
 
 ### sqlite_mode
-`SqliteMode` **sqlite_mode** = `0`
-- `void set_sqlite_mode(value: SqliteMode)`
-- `SqliteMode get_sqlite_mode()`
+`SqliteWriteMode` **sqlite_mode** = `0`
+- `void set_sqlite_mode(value: SqliteWriteMode)`
+- `SqliteWriteMode get_sqlite_mode()`
 
 What `DataTable.save()` does with an existing table of the same name in an SQLite database: replace it, or append the rows.
 
 ### xml_cell_style
-`XmlCellStyle` **xml_cell_style** = `0`
-- `void set_xml_cell_style(value: XmlCellStyle)`
-- `XmlCellStyle get_xml_cell_style()`
+`XmlCellMarkup` **xml_cell_style** = `0`
+- `void set_xml_cell_style(value: XmlCellMarkup)`
+- `XmlCellMarkup get_xml_cell_style()`
 
 How `DataTable.to_text()` writes the cells of a row in XML: one child element per cell, or one attribute per cell. Readers accept both.
 
