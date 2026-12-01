@@ -39,12 +39,14 @@ The snippets below are in the test-project folder [`data-tables`](https://github
 &emsp;14.8\. [Limits](#limits)<br>
 15\. [Grid: header editing, filter, drops and enums](#grid-header-editing-filter-drops-and-enums)<br>
 16\. [Container: toolbar, search, status bar and undo](#container-toolbar-search-status-bar-and-undo)<br>
-17\. [Platforms](#platforms)<br>
-18\. [Further](#further)<br>
-19\. [Measurements](#measurements)<br>
-&emsp;19.1\. [Text columns (#530)](#text-columns-530)<br>
-&emsp;19.2\. [Arrays (#497)](#arrays-497)<br>
-&emsp;19.3\. [Row header and matrix tables (#552)](#row-header-and-matrix-tables-552)
+17\. [Saving to .res and .tres](#saving-to-res-and-tres)<br>
+18\. [Measurements](#measurements)<br>
+19\. [Platforms](#platforms)<br>
+20\. [Further](#further)<br>
+21\. [Measurements](#measurements-1)<br>
+&emsp;21.1\. [Text columns (#530)](#text-columns-530)<br>
+&emsp;21.2\. [Arrays (#497)](#arrays-497)<br>
+&emsp;21.3\. [Row header and matrix tables (#552)](#row-header-and-matrix-tables-552)
 <!-- /toc -->
 
 ## Create a table
@@ -789,6 +791,45 @@ AddChild(box);
 box.UndoRedo = null;
 history.Dispose();
 ```
+
+## Saving to .res and .tres
+
+A `DataTable` saved as binary `.res` stores each String and StringName column as the UTF-8 bytes of all its rows plus one offset per row (`PackedByteArray`, `PackedInt32Array`). Saving builds no UTF-32 `String` per cell, so the memory peak while saving stays near the table's resting size. A text `.tres` keeps the readable layout: one `PackedStringArray` per String column, an Array for a StringName column.
+
+- Both layouts load from both kinds of file; files saved by older versions still load.
+- The format decides the layout: `.res` is compact, `.tres` stays readable and diff friendly.
+- A text column over 2 GiB is not saved in `.res` (error); its cells stay empty and the other columns are saved.
+- A column whose offsets do not fit its bytes is dropped on load with an error; the other columns load.
+- The UTF-8 bytes are not validated on load; invalid bytes read back as replacement characters.
+- `get_column_values()` is unchanged: it returns a `PackedStringArray`.
+
+```gdscript
+ResourceSaver.save(table, "user://table.res")
+var loaded: DataTable = ResourceLoader.load("user://table.res")
+```
+
+```csharp
+ResourceSaver.Save(table, "user://table.res");
+var loaded = ResourceLoader.Load<DataTable>("user://table.res");
+```
+
+```cpp
+ResourceSaver::save(table, "user://table.res");
+Ref<DataTable> loaded = ResourceLoader::load("user://table.res");
+```
+
+## Measurements
+
+100,000 rows, 3 long text columns. Windows 11, editor mono build (tests=yes), 2 runs each.
+
+| Case | Expected | Measured |
+|---|---|---|
+| .tres file | 66.2 MB (unchanged) | 66.2 MB |
+| .tres save peak | 1417.0 MB (unchanged) | 1417.0 MB |
+| .res file | 66.3 MB | 66.3 MB |
+| .res save peak | 201.9 MB | 201.9 MB |
+| .res save over resting | 65.6 MB | 65.6 MB |
+| .res load | ~30 ms | 27-28 ms |
 
 ## Platforms
 
