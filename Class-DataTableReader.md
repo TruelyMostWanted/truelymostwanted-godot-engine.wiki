@@ -9,7 +9,7 @@ Reads a table file row by row.
 
 1\. [Description](#description)<br>
 2\. [Methods](#methods)<br>
-3\. [Method Descriptions](#method-descriptions)<br>
+3\. [Method descriptions](#method-descriptions)<br>
 &emsp;3.1\. [close](#close)<br>
 &emsp;3.2\. [get_columns](#get_columns)<br>
 &emsp;3.3\. [get_row_count](#get_row_count)<br>
@@ -20,19 +20,16 @@ Reads a table file row by row.
 &emsp;3.8\. [read_into](#read_into)<br>
 &emsp;3.9\. [read_row](#read_row)<br>
 &emsp;3.10\. [read_rows](#read_rows)<br>
-&emsp;3.11\. [seek_row](#seek_row)<br>
-4\. [Example](#example)
+&emsp;3.11\. [seek_row](#seek_row)
 <!-- /toc -->
 
 ## Description
 
-`DataTableReader` reads a table file in any [DataTable.Format](Data-Tables#formats) one row at a time, as a `Dictionary` of the present cells keyed by column name. `DataTable.FORMAT_BINARY` (both layouts), `DataTable.FORMAT_CSV` (through [CSVReader](Class-CSVReader)) and `DataTable.FORMAT_SQLITE` stream from the file: memory use is one row and a read buffer (a buffer per column for the columns layout), not the size of the file. The other formats are read whole once when the reader opens them and then iterated.
+[DataTableReader](Class-DataTableReader) reads a table file in any `DataTable.Format` one row at a time, as a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) of the present cells keyed by column name. `DataTable.FORMAT_BINARY` (both layouts), the text formats (`DataTable.FORMAT_CSV`, JSON, INI, XML, YAML and TOML, through a [RecordReader](Class-RecordReader)) and `DataTable.FORMAT_SQLITE` stream from the file: memory use is one row (one record for a text format) and a read buffer (a buffer per column for the column layout), not the size of the file. A few layouts of the text formats cannot be cut into records and are parsed whole once ([`RecordReader.is_streamed()`](Class-RecordReader#is_streamed)).
 
-The cells have the types of their columns, as with `DataTable.load()`: the types the file declares, or the types of the `DataTableSchema` passed to `open()`. Text cells of untyped columns (CSV) become numbers or bools with `SerializerOptions.infer_types`, cell by cell. A cell that does not convert to its column type is absent from the row.
+The cells have the types of their columns, as with [`DataTable.load()`](Class-DataTable#load): the types the file declares, or the types of the [DataTableSchema](Class-DataTableSchema) passed to [`open()`](#open). Text cells of untyped columns (CSV) become numbers or bools with [`SerializerOptions.infer_types`](Class-SerializerOptions#infer_types), cell by cell. A cell that does not convert to its column type is absent from the row.
 
-The file is read through `FileAccess`, so `res://`, `user://` and packed files work on every platform, including the Web export. Nothing is read in a thread. `close()`, a new `open()`, an error and freeing the reader release the file.
-
-See the guide [Binary table format](Binary-Table-Format) for the `.gdtable` layouts.
+The file is read through [FileAccess](https://docs.godotengine.org/en/stable/classes/class_fileaccess.html), so `res://`, `user://` and packed files work on every platform, including the Web export. Nothing is read in a thread. [`close()`](#close), a new [`open()`](#open), an error and freeing the reader release the file.
 
 **GDScript**
 ```gdscript
@@ -56,127 +53,88 @@ if (reader.Open("user://items.gdtable") == Error.Ok)
 }
 ```
 
-**C++ (GDExtension)**
-```cpp
-Ref<DataTableReader> reader;
-reader.instantiate();
-if (reader->open("user://items.gdtable") == OK) {
-    while (!reader->is_eof()) {
-        Dictionary row = reader->read_row();
-        UtilityFunctions::print(row["Name"]);
-    }
-}
-```
+See the guide [Record readers and writers](Record-Readers-And-Writers).
 
 ## Methods
 
 | Return | Method |
 |---|---|
-| `void` | [close](#close)() |
-| `DataTableColumn[]` | [get_columns](#get_columns)() const |
-| `int` | [get_row_count](#get_row_count)() const |
-| `int` | [get_row_index](#get_row_index)() const |
-| `bool` | [is_eof](#is_eof)() const |
-| `bool` | [is_open](#is_open)() const |
-| `Error` | [open](#open)(path: `String`, options: `SerializerOptions` = null, schema: `DataTableSchema` = null) |
-| `Error` | [read_into](#read_into)(target: `Object`) |
-| `Dictionary` | [read_row](#read_row)() |
-| `Dictionary[]` | [read_rows](#read_rows)(count: `int`) |
-| `Error` | [seek_row](#seek_row)(row: `int`) |
+| void | [close](#close)() |
+| DataTableColumn[] | [get_columns](#get_columns)() const |
+| int | [get_row_count](#get_row_count)() const |
+| int | [get_row_index](#get_row_index)() const |
+| bool | [is_eof](#is_eof)() const |
+| bool | [is_open](#is_open)() const |
+| int | [open](#open)(String path, SerializerOptions options = null, DataTableSchema schema = null) |
+| int | [read_into](#read_into)(Object target) |
+| Dictionary | [read_row](#read_row)() |
+| Dictionary[] | [read_rows](#read_rows)(int count) |
+| int | [seek_row](#seek_row)(int row) |
 
-## Method Descriptions
+## Method descriptions
 
 ### close
-`void` **close**()
 
-Closes the file and frees the buffers. `is_eof()` returns `true` afterwards.
+`void close()`
+
+Closes the file and frees the buffers. [`is_eof()`](#is_eof) returns `true` afterwards.
 
 ### get_columns
-`DataTableColumn[]` **get_columns**() const
 
-Returns the columns found so far: a copy of the schema column of the same name, else a new column with the type the file declares (`TYPE_NIL` for a Variant column).
+`DataTableColumn[] get_columns() const`
+
+Returns the columns found so far: a copy of the schema column of the same name, else a new column with the type the file declares ([constant @GlobalScope.TYPE_NIL] for a Variant column).
 
 ### get_row_count
-`int` **get_row_count**() const
 
-Returns the number of rows, or `-1` if the file does not tell before its end (CSV, a streamed `.gdtable`). Returns `0` when the reader is closed.
+`int get_row_count() const`
+
+Returns the number of rows, or `-1` if the file does not tell before its end (the text formats, a streamed `.gdtable`). Returns `0` when the reader is closed.
 
 ### get_row_index
-`int` **get_row_index**() const
 
-Returns the index of the next row that `read_row()` returns.
+`int get_row_index() const`
+
+Returns the index of the next row that [`read_row()`](#read_row) returns.
 
 ### is_eof
-`bool` **is_eof**() const
+
+`bool is_eof() const`
 
 Returns `true` if there are no more rows, or the reader is closed.
 
 ### is_open
-`bool` **is_open**() const
 
-Returns `true` between a successful `open()` and `close()` or a read error.
+`bool is_open() const`
+
+Returns `true` between a successful [`open()`](#open) and [`close()`](#close) or a read error.
 
 ### open
-`Error` **open**(path: `String`, options: `SerializerOptions` = null, schema: `DataTableSchema` = null)
 
-Opens the file at `path` in the format of its extension and closes the previous file. `options` are the options of `DataTable.load()` (`null`: the defaults). `schema` gives the types of the columns of the same name, and the columns of a `TABLE_LAYOUT_RAW` file. Returns `ERR_CANT_OPEN` and prints an error if the file cannot be read.
+`int open(String path, SerializerOptions options = null, DataTableSchema schema = null)`
+
+Opens the file at `path` in the format of its extension and closes the previous file. `options` are the options of [`DataTable.load()`](Class-DataTable#load) (`null`: the defaults). `schema` gives the types of the columns of the same name, and the columns of a `SerializerOptions.TABLE_LAYOUT_RAW` file. Returns `ERR_CANT_OPEN` and prints an error if the file cannot be read.
 
 ### read_into
-`Error` **read_into**(target: `Object`)
+
+`int read_into(Object target)`
 
 Reads the next row and sets the property of `target` of each present cell (cells without a property are ignored). Returns `ERR_FILE_EOF` at the end.
 
 ### read_row
-`Dictionary` **read_row**()
 
-Reads the next row: the present cells keyed by column name. Returns an empty `Dictionary` at the end, and also for a row whose cells are all absent: use [is_eof](#is_eof) to tell them apart. On a read error, prints it, closes the reader and returns an empty `Dictionary`.
+`Dictionary read_row()`
+
+Reads the next row: the present cells keyed by column name. Returns an empty [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) at the end, and also for a row whose cells are all absent: use [`is_eof()`](#is_eof) to tell them apart. On a read error, prints it, closes the reader and returns an empty [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html).
 
 ### read_rows
-`Dictionary[]` **read_rows**(count: `int`)
+
+`Dictionary[] read_rows(int count)`
 
 Reads up to `count` rows; fewer at the end of the file.
 
 ### seek_row
-`Error` **seek_row**(row: `int`)
 
-Moves to `row`, so the next `read_row()` returns it. Binary rows jump to the nearest known 1024th row and read forward from there; formats that cannot seek are opened again and read forward. Returns `ERR_PARAMETER_RANGE_ERROR` if `row` is after the end; the reader then stays at its row. If the file cannot be read up to `row`, it prints the error and closes the reader.
+`int seek_row(int row)`
 
-## Example
-
-Read the rows of a RAW file with a schema:
-
-**GDScript**
-```gdscript
-var schema := DataTableSchema.create_from_dictionary({ "Id": TYPE_INT, "Name": TYPE_STRING })
-var options := SerializerOptions.new()
-options.binary_layout = SerializerOptions.TABLE_LAYOUT_RAW
-var reader := DataTableReader.new()
-if reader.open("user://items.raw.gdtable", options, schema) == OK:
-    var rows: Array[Dictionary] = reader.read_rows(100)
-    print(rows)
-```
-
-**C#**
-```csharp
-var schema = DataTableSchema.CreateFromDictionary(new Dictionary { { "Id", (int)Variant.Type.Int }, { "Name", (int)Variant.Type.String } });
-var options = new SerializerOptions { TableLayout = SerializerOptions.TableLayout.Raw };
-var reader = new DataTableReader();
-if (reader.Open("user://items.raw.gdtable", options, schema) == Error.Ok)
-{
-    var rows = reader.ReadRows(100);
-    GD.Print(rows.Length);
-}
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<SerializerOptions> options;
-options.instantiate();
-options->set_binary_layout(SerializerOptions::TABLE_LAYOUT_RAW);
-Ref<DataTableSchema> schema;  // filled with the columns Id and Name
-Ref<DataTableReader> reader;
-reader.instantiate();
-if (reader->open("user://items.raw.gdtable", options, schema) == OK) {
-    TypedArray<Dictionary> rows = reader->read_rows(100);
-}
-```
+Moves to `row`, so the next [`read_row()`](#read_row) returns it. Binary rows jump to the nearest known 1024th row and read forward from there; formats that cannot seek are opened again and read forward. Returns `ERR_PARAMETER_RANGE_ERROR` if `row` is after the end; the reader then stays at its row. If the file cannot be read up to `row`, prints the error and closes the reader.

@@ -183,9 +183,11 @@ See [`CSV`](Class-CSV#insert_column) for the reference.
 
 `CSV` keeps every cell in memory. For files with hundreds of thousands of rows, `CSVReader` reads one row at a time from the file: memory is one row and a 64 KiB buffer. It follows the same CSV rules as `CSV` (quoted cells with delimiters, quotes and line breaks, blank lines skipped, byte order mark ignored) and takes the delimiter and header setting from `SerializerOptions`. It reads through `FileAccess`, so `res://`, `user://` and packed files work on every platform, including the Web export.
 
-Read rows in order, or jump to a row for paging. The reader remembers the file position of every 1024th row it passes, so `seek_row()` back, or forward within 1024 rows, is cheap; a first jump far ahead reads every row on the way (without building cells). `count_rows()` reads the file once.
+`CSVReader` is a [`RecordReader`](Record-Readers-And-Writers) like the readers of the other text formats. As in `DataTable.load()`, an empty unquoted cell is absent from `read_record()` (`""` is an empty text), a row with more cells than the header adds `column_N` columns, and empty or repeated header names become `column_N` and `name_2`. `is_eof()` is `true` right after the last row. `CSVWriter` writes the same files.
 
-An invalid row (an unclosed quote, more cells than the header has columns) stops the reader: `get_error()`, `get_error_message()` and `get_error_line()` tell what and where, the read methods return empty results, and `seek_row()` clears the error.
+Read rows in order, or jump to a row for paging. The reader remembers the file position of every 1024th row it passes, so `seek_record()` back, or forward within 1024 rows, is cheap; a first jump far ahead reads every row on the way (without building cells). `count_records()` reads the file once.
+
+An invalid row (an unclosed quote) stops the reader: `get_error()`, `get_error_message()` and `get_error_line()` tell what and where, the read methods return empty results, and `seek_record()` clears the error.
 
 **GDScript**
 ```gdscript
@@ -198,12 +200,12 @@ while true:
 	print(row[0])
 
 # One page of 50 rows, starting at row 100000.
-reader.seek_row(100000)
+reader.seek_record(100000)
 var page = reader.read_rows(50)
-print(reader.count_rows())
+print(reader.count_records())
 
 # A row as a Dictionary keyed by the header.
-reader.seek_row(0)
+reader.seek_record(0)
 var record = reader.read_record() # { "name": "Ann", "level": "3" }
 ```
 
@@ -222,12 +224,12 @@ while (true)
 }
 
 // One page of 50 rows, starting at row 100000.
-reader.SeekRow(100000);
+reader.SeekRecord(100000);
 var page = reader.ReadRows(50);
-GD.Print(reader.CountRows());
+GD.Print(reader.CountRecords());
 
 // A row as a Dictionary keyed by the header.
-reader.SeekRow(0);
+reader.SeekRecord(0);
 var record = reader.ReadRecord(); // { "name": "Ann", "level": "3" }
 ```
 
@@ -244,7 +246,7 @@ for (;;) {
     UtilityFunctions::print(row[0]);
 }
 
-reader->seek_row(100000);
+reader->seek_record(100000);
 Array page = reader->read_rows(50);
 ```
 
@@ -417,11 +419,11 @@ Measured on AMD Ryzen 9 9900X (24 threads), Windows, debug editor build, 1,000,0
 |---|---|---|
 | Read all rows once, time | 2029 ms | 830 ms |
 | Memory | +446.3 MB | +0.1 MB (peak) |
-| `skip_rows()` to the end | - | 258 ms |
-| `count_rows()`, first call | - | 243 ms |
-| `seek_row(middle)` + 50 rows, indexed | - | 0.16 ms |
-| `seek_row(10)` + 50 rows | - | 0.08 ms |
-| `seek_row(middle)`, first jump | - | 120 ms |
+| `skip_records()` to the end | - | 258 ms |
+| `count_records()`, first call | - | 243 ms |
+| `seek_record(middle)` + 50 rows, indexed | - | 0.16 ms |
+| `seek_record(10)` + 50 rows | - | 0.08 ms |
+| `seek_record(middle)`, first jump | - | 120 ms |
 
 The reader is 2.4× faster than loading the whole file and needs almost no memory.
 

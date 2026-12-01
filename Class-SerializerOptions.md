@@ -28,10 +28,11 @@ Typed options of the text formats of [ResourceTextSerializer](https://docs.godot
 &emsp;5.10\. [ini_list_separator](#ini_list_separator)<br>
 &emsp;5.11\. [ini_value_style](#ini_value_style)<br>
 &emsp;5.12\. [json_root_key](#json_root_key)<br>
-&emsp;5.13\. [sort_keys](#sort_keys)<br>
-&emsp;5.14\. [sqlite_mode](#sqlite_mode)<br>
-&emsp;5.15\. [xml_cell_style](#xml_cell_style)<br>
-&emsp;5.16\. [xml_declaration](#xml_declaration)
+&emsp;5.13\. [max_record_size](#max_record_size)<br>
+&emsp;5.14\. [sort_keys](#sort_keys)<br>
+&emsp;5.15\. [sqlite_mode](#sqlite_mode)<br>
+&emsp;5.16\. [xml_cell_style](#xml_cell_style)<br>
+&emsp;5.17\. [xml_declaration](#xml_declaration)
 <!-- /toc -->
 
 ## Description
@@ -97,6 +98,7 @@ Formats with options of their own extend this class (for example `class_name MyF
 | `String` | [ini_list_separator](#ini_list_separator) | `"."` |
 | `IniValueSyntax` | [ini_value_style](#ini_value_style) | `1` |
 | `bool` | [json_root_key](#json_root_key) | `false` |
+| `int` | [max_record_size](#max_record_size) | `16777216` |
 | `bool` | [sort_keys](#sort_keys) | `false` |
 | `SqliteWriteMode` | [sqlite_mode](#sqlite_mode) | `0` |
 | `XmlCellMarkup` | [xml_cell_style](#xml_cell_style) | `0` |
@@ -223,12 +225,19 @@ INI: the syntax of written values. `INI_VALUE_SYNTAX_GODOT_VARIANT` uses the Var
 
 If `true`, `DataTable.to_text()` writes the JSON records under the table name (`{"Items": [...]}`) instead of a list at the root.
 
+### max_record_size
+`int` **max_record_size** = `16777216`
+- `void set_max_record_size(value: int)`
+- `int get_max_record_size()`
+
+The largest record, in bytes, that a [RecordReader](Class-RecordReader) reads (and the codecs of `DataTable.load()` for the text formats): the length of a CSV row, an INI section, a JSON, YAML or TOML record or an XML record element. A larger record stops the reader with `ERR_OUT_OF_MEMORY`, so a file without line breaks or with a missing closing bracket cannot fill the memory. Raise it for tables with very large cells.
+
 ### sort_keys
 `bool` **sort_keys** = `false`
 - `void set_sort_keys(value: bool)`
 - `bool is_sort_keys()`
 
-JSON, INI, XML and TOML: if `true`, the keys of every object, section and element are written in alphabetical order (also the keys of [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) properties), which keeps diffs in version control small. If `false`, properties are written in property order. CSV columns always keep the property order.
+JSON, INI, XML and TOML: if `true`, the keys of every object, section and element are written in alphabetical order (also the keys of [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) properties), which keeps diffs in version control small. If `false`, properties are written in property order. CSV columns always keep the property order. The records of a `DataTable` are not reordered: a keyed JSON table and the INI sections keep the order of the rows.
 
 ### sqlite_mode
 `SqliteWriteMode` **sqlite_mode** = `0`

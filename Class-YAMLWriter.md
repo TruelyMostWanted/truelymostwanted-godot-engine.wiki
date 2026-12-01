@@ -1,0 +1,58 @@
+# YAMLWriter
+
+**Inherits:** [RecordWriter](Class-RecordWriter) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+
+Writes a YAML table file record by record.
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Methods](#methods)<br>
+3\. [Method descriptions](#method-descriptions)<br>
+&emsp;3.1\. [open](#open)<br>
+&emsp;3.2\. [open_buffer](#open_buffer)
+<!-- /toc -->
+
+## Description
+
+[YAMLWriter](Class-YAMLWriter) writes a YAML file: `Items:` with a block sequence of records, or a mapping keyed by the key column ([`RecordWriter.set_key_column()`](Class-RecordWriter#set_key_column)). Each record is emitted by [YAML](Class-YAML) the same way as in a whole document. An empty [`SerializerOptions.indent`](Class-SerializerOptions#indent) writes flow style, which is one line and has no comments. [`RecordWriter.write_comment()`](Class-RecordWriter#write_comment) writes a `# text` line.
+
+**GDScript**
+```gdscript
+var writer = YAMLWriter.open("user://items.yaml")
+writer.write_record({"Name": "Sword", "Level": 3})
+writer.close()
+```
+
+**C#**
+```csharp
+var writer = YamlWriter.Open("user://items.yaml");
+writer.WriteRecord(new Godot.Collections.Dictionary { { "Name", "Sword" }, { "Level", 3 } });
+writer.Close();
+```
+
+See [RecordWriter](Class-RecordWriter) for the writing methods, the temporary file and errors.
+
+See the guide [Record readers and writers](Record-Readers-And-Writers).
+
+## Methods
+
+| Return | Method |
+|---|---|
+| static YAMLWriter | [open](#open)(String path, SerializerOptions options = null) |
+| static YAMLWriter | [open_buffer](#open_buffer)(SerializerOptions options = null) |
+
+## Method descriptions
+
+### open
+
+`static YAMLWriter open(String path, SerializerOptions options = null)`
+
+Opens `path` for writing. The records go to `path.tmp`; [`RecordWriter.close()`](Class-RecordWriter#close) replaces the file at `path` with it. `options` `null` uses the defaults. Returns `null` and prints an error if the file cannot be opened.
+
+### open_buffer
+
+`static YAMLWriter open_buffer(SerializerOptions options = null)`
+
+Opens a writer that keeps the output in memory: read it with [`RecordWriter.get_text()`](Class-RecordWriter#get_text) or [`RecordWriter.get_buffer()`](Class-RecordWriter#get_buffer) after [`RecordWriter.close()`](Class-RecordWriter#close).

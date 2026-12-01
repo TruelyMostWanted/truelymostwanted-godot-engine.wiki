@@ -1,0 +1,60 @@
+# CSVWriter
+
+**Inherits:** [RecordWriter](Class-RecordWriter) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+
+Writes a CSV table file record by record.
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Methods](#methods)<br>
+3\. [Method descriptions](#method-descriptions)<br>
+&emsp;3.1\. [open](#open)<br>
+&emsp;3.2\. [open_buffer](#open_buffer)
+<!-- /toc -->
+
+## Description
+
+[CSVWriter](Class-CSVWriter) writes a CSV file ([RFC 4180](https://www.rfc-editor.org/rfc/rfc4180), UTF-8): a header row with the column names (see [`SerializerOptions.csv_headers`](Class-SerializerOptions#csv_headers)), then one line per record. The delimiter comes from [`SerializerOptions.csv_delimiter`](Class-SerializerOptions#csv_delimiter). An absent cell is an empty field; an empty text is `""`, so the reader can tell them apart. The header is written with the first record: after it, a record with a field that is no column is an error. CSV has no comments: [`RecordWriter.write_comment()`](Class-RecordWriter#write_comment) returns `ERR_UNAVAILABLE`.
+
+**GDScript**
+```gdscript
+var writer = CSVWriter.open("user://items.csv")
+writer.write_record({"Name": "Sword", "Level": 3})
+writer.write_record({"Name": "Shield", "Level": 5})
+writer.close()
+```
+
+**C#**
+```csharp
+var writer = CsvWriter.Open("user://items.csv");
+writer.WriteRecord(new Godot.Collections.Dictionary { { "Name", "Sword" }, { "Level", 3 } });
+writer.WriteRecord(new Godot.Collections.Dictionary { { "Name", "Shield" }, { "Level", 5 } });
+writer.Close();
+```
+
+See [RecordWriter](Class-RecordWriter) for the writing methods, the temporary file and errors.
+
+See the guide [Record readers and writers](Record-Readers-And-Writers).
+
+## Methods
+
+| Return | Method |
+|---|---|
+| static CSVWriter | [open](#open)(String path, SerializerOptions options = null) |
+| static CSVWriter | [open_buffer](#open_buffer)(SerializerOptions options = null) |
+
+## Method descriptions
+
+### open
+
+`static CSVWriter open(String path, SerializerOptions options = null)`
+
+Opens `path` for writing. The records go to `path.tmp`; [`RecordWriter.close()`](Class-RecordWriter#close) replaces the file at `path` with it. `options` `null` uses the defaults. Returns `null` and prints an error if the file cannot be opened.
+
+### open_buffer
+
+`static CSVWriter open_buffer(SerializerOptions options = null)`
+
+Opens a writer that keeps the output in memory: read it with [`RecordWriter.get_text()`](Class-RecordWriter#get_text) or [`RecordWriter.get_buffer()`](Class-RecordWriter#get_buffer) after [`RecordWriter.close()`](Class-RecordWriter#close).
