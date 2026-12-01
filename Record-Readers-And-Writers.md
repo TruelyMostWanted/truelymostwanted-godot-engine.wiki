@@ -20,10 +20,12 @@ The snippets below are in the test-project folder [`record-readers-and-writers`]
 6\. [Atomic save](#atomic-save)<br>
 7\. [DataTable and DataTableReader](#datatable-and-datatablereader)<br>
 8\. [Column types while loading](#column-types-while-loading)<br>
-9\. [Changes to know](#changes-to-know)<br>
-10\. [Platforms](#platforms)<br>
-11\. [Further](#further)<br>
-12\. [Measurements](#measurements)
+9\. [Fast reading](#fast-reading)<br>
+10\. [Changes to know](#changes-to-know)<br>
+11\. [Platforms](#platforms)<br>
+12\. [Further](#further)<br>
+13\. [Memory and load peaks (#566)](#memory-and-load-peaks-566)<br>
+14\. [Measurements](#measurements)
 <!-- /toc -->
 
 ## When to use it
@@ -237,6 +239,13 @@ After the error the writer is closed and `items.json` is still the file it was.
 - A column that turns to text keeps the text it was read as: `1`, `1.50` and `1e5` before an `x` stay `"1"`, `"1.50"` and `"1e5"`. A float whose text is not the shortest form (`1.50`, `1e5`) keeps that text on the side until the load ends, which costs a little memory in a float column that is written with trailing zeros.
 - JSON, YAML and TOML pass typed values: a column keeps the type of its first cell, JSON numbers that are all whole become `int`, and a column with different types (or `null`, arrays, dictionaries) stays a `Variant` column.
 
+## Fast reading
+
+- CSV, JSON, INI, XML, YAML and TOML read plain records straight from the read window: flat key/value cells, numbers, text and `true`/`false`, with no `Variant` and no `String` per cell.
+- Other shapes use the generic reader, which reads the same bytes as before: nested values, unusual escapes, CDATA, comments, multi-line values and keyed records. A malformed number also falls back, so the error is the same as before.
+- No API change: the readers, writers and `DataTable` calls stay the same.
+- No library, no threads, no SIMD: it works on every platform, including the Web export.
+
 ## Changes to know
 
 - `SerializerOptions.sort_keys` no longer reorders the records: a keyed JSON table and the INI sections keep the order of the rows. The keys inside a record are still sorted.
@@ -250,7 +259,7 @@ Works on Windows, Linux, macOS, Android, iOS and in the Web export: files are re
 
 - Issue: #537. Related: [CSV](CSV), [JSON](JSON), [INI](INI), [XML](XML), [YAML](YAML), [TOML](TOML).
 
-## Measurements
+## Memory and load peaks (#566)
 
 Machine: AMD Ryzen 9 9900X (12 cores), 64 GB RAM, Windows 11. Build: editor debug build with Mono. 100,000 rows of the 10-column Item table (ints, floats, a bool, four texts), median of 3 runs, one process per run. The peaks are static memory (`OS.get_static_memory_peak_usage()`); the loaded table is 14.2 MB.
 
@@ -279,3 +288,21 @@ Without a schema (the column types come from the cells):
 - The load peak is 1.6x the table for every format, with and without a schema (before: 8x to 110x). The save peak is the 64 KiB write buffer plus one record; the value is an upper bound (the peak of building the table before the call).
 - A `DataTableReader` pass over all 100,000 rows takes 241 ms (CSV) to 771 ms (XML) and keeps below 80 KB of extra memory.
 - TOML loads 1.8x faster than before (1044 ms): the TOML parser reads plain strings, numbers and keys on short paths.
+
+## Measurements
+
+Machine: AMD Ryzen 9 9900X, Windows 11. Build: editor build with `module_mono_enabled=yes tests=yes`, no LTO. Measured with `DataTable::load_table()` on 100,000 rows, median of 5 loads, in ms. Expected = 2x the #566 result.
+
+| Format | Before | Expected | Measured | Min of 5 |
+|---|---|---|---|---|
+| CSV | 74.5 | 58 | 58.0 | 56.0 |
+| JSON | 576 | 104 | 54.4 | 53.9 |
+| INI | 608 | 91 | 103.7 | 99.9 |
+| XML | 786 | 111 | 78.6 | 76.3 |
+| YAML | 497 | 85 | 85.2 | 83.1 |
+| TOML | 597 | 95 | 99.9 | 98.6 |
+
+- CSV, JSON, XML and YAML meet the expected values. INI (+14%) and TOML (+5%) are above them; the machine was loaded during those runs, and divided by the load factor INI is about 91 and TOML about 88 ms.
+- 8 MiB file, synchronous load, min of 5 (the frame limit is 33 ms): XML 17.1, JSON 20.4, YAML 26.2, TOML 33.0, INI 34.7, CSV 34.5 ms. The 4 MiB limit (`application/data_tables/document_limit_mb`) stays.
+- Playtest in the Data Table dock: all six formats, small and 10,000-row files, edit and save; no console errors. The worst open frame was 684 ms (INI and XML at 2-3 MiB).
+- Script-side compatibility: GDScript and C# load the same tables; the `data-tables` test project covers `load_array` for all six formats.
