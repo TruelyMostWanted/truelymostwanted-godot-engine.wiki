@@ -102,6 +102,7 @@ Plain `.ini`, `.csv`, `.xml`, `.toml`, `.yaml` and `.json` files load as resourc
 | INI files with the `ConfigFile` API; plain or Godot value style | [INI](INI) | [`INI`](Class-INI) | done |
 | CSV tables: typed rows, data and translation CSVs, large files read row by row | [CSV](CSV) | [`CSV`](Class-CSV), [`CSVReader`](Class-CSVReader) | done |
 | Record readers and writers: read and write big text tables one record at a time, one reader and writer per format | [Record Readers And Writers](Record-Readers-And-Writers) | [`RecordReader`](Class-RecordReader), [`RecordWriter`](Class-RecordWriter) | done |
+| File I/O: layers from file access to entry points, which load and save call to use | [Files, Formats And Loading](Files-Formats-And-Loading) | [`DataTable`](Class-DataTable), [`DataTableReader`](Class-DataTableReader) | done |
 | XML documents and element trees | [XML](XML) | [`XML`](Class-XML), [`XMLElement`](Class-XMLElement), [`XMLWriter`](Class-XMLWriter) | done |
 | TOML files and tables | [TOML](TOML) | [`TOML`](Class-TOML) | done |
 | YAML files, paths and several documents | [YAML](YAML) | [`YAML`](Class-YAML) | done |

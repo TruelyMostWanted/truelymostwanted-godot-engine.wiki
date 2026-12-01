@@ -58,6 +58,7 @@
   - [TOML](TOML)
   - [YAML](YAML)
   - [Record Readers And Writers](Record-Readers-And-Writers)
+  - [Files, Formats And Loading](Files-Formats-And-Loading)
 - Data and tables
   - [Data Schemas](Data-Schemas)
   - [Data Tables](Data-Tables)
