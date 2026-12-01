@@ -40,6 +40,7 @@
   - [Create a release](How-To-Create-A-Release)
 
 **Contributing**
+- [Issue Symbols](Issue-Symbols)
 - [Design-Decisions](Design-Decisions)
 - [Template-Guide](Template-Guide)
 - [Template-Class-Reference](Template-Class-Reference)
