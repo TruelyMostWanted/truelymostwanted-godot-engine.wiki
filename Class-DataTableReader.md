@@ -11,17 +11,20 @@ Reads a table file row by row.
 2\. [Methods](#methods)<br>
 3\. [Method descriptions](#method-descriptions)<br>
 &emsp;3.1\. [close](#close)<br>
-&emsp;3.2\. [get_columns](#get_columns)<br>
-&emsp;3.3\. [get_key_column](#get_key_column)<br>
-&emsp;3.4\. [get_row_count](#get_row_count)<br>
-&emsp;3.5\. [get_row_index](#get_row_index)<br>
-&emsp;3.6\. [is_eof](#is_eof)<br>
-&emsp;3.7\. [is_open](#is_open)<br>
-&emsp;3.8\. [open](#open)<br>
-&emsp;3.9\. [read_into](#read_into)<br>
-&emsp;3.10\. [read_row](#read_row)<br>
-&emsp;3.11\. [read_rows](#read_rows)<br>
-&emsp;3.12\. [seek_row](#seek_row)<br>
+&emsp;3.2\. [get_absent_cells](#get_absent_cells)<br>
+&emsp;3.3\. [get_columns](#get_columns)<br>
+&emsp;3.4\. [get_key_column](#get_key_column)<br>
+&emsp;3.5\. [get_row_count](#get_row_count)<br>
+&emsp;3.6\. [get_row_index](#get_row_index)<br>
+&emsp;3.7\. [is_eof](#is_eof)<br>
+&emsp;3.8\. [is_open](#is_open)<br>
+&emsp;3.9\. [open](#open)<br>
+&emsp;3.10\. [read_columns](#read_columns)<br>
+&emsp;3.11\. [read_each_into](#read_each_into)<br>
+&emsp;3.12\. [read_into](#read_into)<br>
+&emsp;3.13\. [read_row](#read_row)<br>
+&emsp;3.14\. [read_rows](#read_rows)<br>
+&emsp;3.15\. [seek_row](#seek_row)<br>
 4\. [Example](#example)
 <!-- /toc -->
 
@@ -62,6 +65,7 @@ See the guide [Record readers and writers](Record-Readers-And-Writers).
 | Return | Method |
 |---|---|
 | void | [close](#close)() |
+| PackedInt64Array | [get_absent_cells](#get_absent_cells)(column: int) const |
 | DataTableColumn[] | [get_columns](#get_columns)() const |
 | StringName | [get_key_column](#get_key_column)() const |
 | int | [get_row_count](#get_row_count)() const |
@@ -69,6 +73,8 @@ See the guide [Record readers and writers](Record-Readers-And-Writers).
 | bool | [is_eof](#is_eof)() const |
 | bool | [is_open](#is_open)() const |
 | int | [open](#open)(String path, SerializerOptions options = null, DataTableSchema schema = null) |
+| Array | [read_columns](#read_columns)(count: int) |
+| int | [read_each_into](#read_each_into)(Object target, Callable callback, count: int = -1) |
 | int | [read_into](#read_into)(Object target) |
 | Dictionary | [read_row](#read_row)() |
 | Dictionary[] | [read_rows](#read_rows)(int count) |
@@ -81,6 +87,11 @@ See the guide [Record readers and writers](Record-Readers-And-Writers).
 `void close()`
 
 Closes the file and frees the buffers. [`is_eof()`](#is_eof) returns `true` afterwards.
+
+### get_absent_cells
+`PackedInt64Array get_absent_cells(column: int) const`
+
+Returns the absent cells of `column` among the rows of the last `read_columns()` as a bitmap: bit `row % 64` of word `row / 64` is set if the row has no cell. Empty if all cells are present. Valid until the next call of `read_columns()`, which replaces it.
 
 ### get_columns
 
@@ -147,6 +158,16 @@ Returns `true` between a successful [`open()`](#open) and [`close()`](#close) or
 
 Opens the file at `path` in the format of its extension and closes the previous file. `options` are the options of [`DataTable.load()`](Class-DataTable#load) (`null`: the defaults). `schema` gives the types of the columns of the same name, and the columns of a `SerializerOptions.TABLE_LAYOUT_RAW` file. Returns `ERR_CANT_OPEN` and prints an error if the file cannot be read.
 
+### read_columns
+`Array read_columns(count: int)`
+
+Reads up to `count` rows (fewer at the end of the file) as one array per column, in the order of `get_columns()`: a `PackedInt64Array` for an `int` column, a `PackedFloat64Array` for a `float` column, a `PackedByteArray` of `0` and `1` for a `bool` column, a `PackedStringArray` for a `String` column and an `Array` for any other column. An absent cell holds the default of the type; `get_absent_cells()` tells which cells are absent. Call it again for the next page: the memory stays bounded by one page, and there is no `Dictionary` per row. If a row cannot be read, an error is printed, the reader is closed and the page holds the rows before it; check `is_eof()`.
+
+### read_each_into
+`int read_each_into(target: Object, callback: Callable, count: int = -1)`
+
+Reads the remaining rows (at most `count`, `-1` for all) into the **one** object `target` and calls `callback(target)` after each row. This allocates no object per row. **Do not keep `target`** (or let the callback store it): the next row overwrites its properties, so copy what you need. A cell the row does not have resets its property to the value it had before the first row. If the callback returns `true`, reading stops after that row. Returns the number of rows read.
+
 ### read_into
 
 `int read_into(Object target)`
@@ -209,4 +230,51 @@ reader.instantiate();
 if (reader->open("user://items.raw.gdtable", options, schema) == OK) {
     TypedArray<Dictionary> rows = reader->read_rows(100);
 }
+```
+
+Read each row into one reused object, and read a page of columns:
+
+**GDScript**
+```gdscript
+var reader := DataTableReader.new()
+reader.open("user://items.csv", null, schema)
+var item := Item.new()
+var total := 0
+reader.read_each_into(item, func(row: Item) -> bool:
+    total += row.buy_price # copy the values, do not keep row
+    return false)
+
+reader.open("user://items.gdtable")
+while not reader.is_eof():
+    var page: Array = reader.read_columns(4096)
+    var prices: PackedInt64Array = page[3]
+```
+
+**C#**
+```csharp
+var reader = new DataTableReader();
+reader.Open("user://items.csv", null, schema);
+var item = new Item();
+long total = 0;
+reader.ReadEachInto(item, Callable.From((GodotObject row) =>
+{
+    total += ((Item)row).BuyPrice; // copy the values, do not keep row
+    return false;
+}));
+
+reader.Open("user://items.gdtable");
+while (!reader.IsEof())
+{
+    var page = reader.ReadColumns(4096);
+    long[] prices = page[3].AsInt64Array();
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<DataTableReader> reader;
+reader.instantiate();
+reader->open("user://items.gdtable");
+Array page = reader->read_columns(4096);
+PackedInt64Array absent = reader->get_absent_cells(0);
 ```

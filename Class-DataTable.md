@@ -41,37 +41,39 @@ A table of typed columns described by a [DataTableSchema](https://docs.godotengi
 &emsp;7.13\. [find_column](#find_column)<br>
 &emsp;7.14\. [find_row](#find_row)<br>
 &emsp;7.15\. [find_rows](#find_rows)<br>
-&emsp;7.16\. [get_cell](#get_cell)<br>
-&emsp;7.17\. [get_column_count](#get_column_count)<br>
-&emsp;7.18\. [get_column_name](#get_column_name)<br>
-&emsp;7.19\. [get_column_type](#get_column_type)<br>
-&emsp;7.20\. [get_column_types](#get_column_types)<br>
-&emsp;7.21\. [get_column_values](#get_column_values)<br>
-&emsp;7.22\. [get_format_issue](#get_format_issue)<br>
-&emsp;7.23\. [get_row](#get_row)<br>
-&emsp;7.24\. [get_row_count](#get_row_count)<br>
-&emsp;7.25\. [get_sorted_rows](#get_sorted_rows)<br>
-&emsp;7.26\. [get_value](#get_value)<br>
-&emsp;7.27\. [has_cell](#has_cell)<br>
-&emsp;7.28\. [has_value](#has_value)<br>
-&emsp;7.29\. [insert_row](#insert_row)<br>
-&emsp;7.30\. [insert_rows](#insert_rows)<br>
-&emsp;7.31\. [load](#load)<br>
-&emsp;7.32\. [load_array](#load_array)<br>
-&emsp;7.33\. [load_table](#load_table)<br>
-&emsp;7.34\. [remove_column](#remove_column)<br>
-&emsp;7.35\. [remove_rows](#remove_rows)<br>
-&emsp;7.36\. [rename_column](#rename_column)<br>
-&emsp;7.37\. [save](#save)<br>
-&emsp;7.38\. [save_array](#save_array)<br>
-&emsp;7.39\. [set_cell](#set_cell)<br>
-&emsp;7.40\. [set_column_type](#set_column_type)<br>
-&emsp;7.41\. [set_row](#set_row)<br>
-&emsp;7.42\. [set_value](#set_value)<br>
-&emsp;7.43\. [sort_rows](#sort_rows)<br>
-&emsp;7.44\. [to_bytes](#to_bytes)<br>
-&emsp;7.45\. [to_text](#to_text)<br>
-&emsp;7.46\. [validate](#validate)
+&emsp;7.16\. [get_absent_cells](#get_absent_cells)<br>
+&emsp;7.17\. [get_cell](#get_cell)<br>
+&emsp;7.18\. [get_column_count](#get_column_count)<br>
+&emsp;7.19\. [get_column_name](#get_column_name)<br>
+&emsp;7.20\. [get_column_type](#get_column_type)<br>
+&emsp;7.21\. [get_column_types](#get_column_types)<br>
+&emsp;7.22\. [get_column_values](#get_column_values)<br>
+&emsp;7.23\. [get_format_issue](#get_format_issue)<br>
+&emsp;7.24\. [get_row](#get_row)<br>
+&emsp;7.25\. [get_row_count](#get_row_count)<br>
+&emsp;7.26\. [get_sorted_rows](#get_sorted_rows)<br>
+&emsp;7.27\. [get_value](#get_value)<br>
+&emsp;7.28\. [has_cell](#has_cell)<br>
+&emsp;7.29\. [has_value](#has_value)<br>
+&emsp;7.30\. [insert_row](#insert_row)<br>
+&emsp;7.31\. [insert_rows](#insert_rows)<br>
+&emsp;7.32\. [load](#load)<br>
+&emsp;7.33\. [load_array](#load_array)<br>
+&emsp;7.34\. [load_table](#load_table)<br>
+&emsp;7.35\. [remove_column](#remove_column)<br>
+&emsp;7.36\. [remove_rows](#remove_rows)<br>
+&emsp;7.37\. [rename_column](#rename_column)<br>
+&emsp;7.38\. [save](#save)<br>
+&emsp;7.39\. [save_array](#save_array)<br>
+&emsp;7.40\. [set_cell](#set_cell)<br>
+&emsp;7.41\. [set_column_type](#set_column_type)<br>
+&emsp;7.42\. [set_column_values](#set_column_values)<br>
+&emsp;7.43\. [set_row](#set_row)<br>
+&emsp;7.44\. [set_value](#set_value)<br>
+&emsp;7.45\. [sort_rows](#sort_rows)<br>
+&emsp;7.46\. [to_bytes](#to_bytes)<br>
+&emsp;7.47\. [to_text](#to_text)<br>
+&emsp;7.48\. [validate](#validate)
 <!-- /toc -->
 
 ## Description
@@ -165,6 +167,7 @@ A table with a key column can be a lookup table: `get_value()` and `set_value()`
 | `int` | [find_column](#find_column)(name: `StringName`) const |
 | `int` | [find_row](#find_row)(key: `Variant`) const |
 | `PackedInt32Array` | [find_rows](#find_rows)(column: `int`, value: `Variant`) const |
+| `PackedInt64Array` | [get_absent_cells](#get_absent_cells)(column: `int`) const |
 | `Variant` | [get_cell](#get_cell)(row: `int`, column: `int`) const |
 | `int` | [get_column_count](#get_column_count)() const |
 | `StringName` | [get_column_name](#get_column_name)(column: `int`) const |
@@ -181,7 +184,7 @@ A table with a key column can be a lookup table: `get_value()` and `set_value()`
 | `void` | [insert_row](#insert_row)(at: `int`, values: `Dictionary` = `{}`) |
 | `void` | [insert_rows](#insert_rows)(at: `int`, rows: `Dictionary[]`) |
 | `Error` | [load](#load)(path: `String`, options: `SerializerOptions` = `null`) |
-| `Error` | [load_array](#load_array)(path: `String`, target: `Array`, options: `SerializerOptions` = `null`) static |
+| `Error` | [load_array](#load_array)(path: `String`, target: `Array`, options: `SerializerOptions` = `null`, validation: `DataTableValidation` = `null`) static |
 | `DataTable` | [load_table](#load_table)(path: `String`, schema: `DataTableSchema` = `null`, options: `SerializerOptions` = `null`) static |
 | `void` | [remove_column](#remove_column)(column: `int`) |
 | `void` | [remove_rows](#remove_rows)(at: `int`, count: `int` = `1`) |
@@ -190,6 +193,7 @@ A table with a key column can be a lookup table: `get_value()` and `set_value()`
 | `Error` | [save_array](#save_array)(array: `Array`, path: `String`, options: `SerializerOptions` = `null`) static |
 | `void` | [set_cell](#set_cell)(row: `int`, column: `int`, value: `Variant`) |
 | `DataTableValidation` | [set_column_type](#set_column_type)(column: `int`, type: `Variant.Type`) |
+| `Error` | [set_column_values](#set_column_values)(column: `int`, values: `Variant`, absent: `PackedInt64Array` = `PackedInt64Array()`) |
 | `void` | [set_row](#set_row)(row: `int`, values: `Dictionary`) |
 | `void` | [set_value](#set_value)(row_key: `Variant`, column: `StringName`, value: `Variant`) |
 | `void` | [sort_rows](#sort_rows)(column: `int`, order: `SortOrder` = `0`) |
@@ -414,6 +418,11 @@ Returns the first row whose cell in the `DataTableSchema.key_column` of `schema`
 
 Returns the rows whose cell in `column` equals `value`, converted to the column type first. Absent cells never match.
 
+### get_absent_cells
+`PackedInt64Array` **get_absent_cells**(column: `int`) const
+
+Returns the absent cells of `column` as a bitmap: bit `row % 64` of word `row / 64` is set if the row has no cell. Empty if all cells are present. Use it with `get_column_values()`, whose absent cells hold the default of the type.
+
 ### get_cell
 `Variant` **get_cell**(row: `int`, column: `int`) const
 
@@ -509,9 +518,20 @@ Inserts one row per [Dictionary](https://docs.godotengine.org/en/stable/classes/
 Replaces the columns and rows with the table of the file at `path`, in the format of its extension (`.json`, `.csv`, `.tsv`, `.ini`, `.cfg`, `.xml`, `.yaml`, `.yml`, `.toml`, `.db`, `.sqlite`). The current `schema` gives the types of the columns with the same name, as in `create_from_text()`; the table then has its own schema. `table_name` selects the table of a file with several (SQLite). On an error the table stays unchanged.
 
 ### load_array
-`Error` **load_array**(path: `String`, target: `Array`, options: `SerializerOptions` = `null`) static
+`Error` **load_array**(path: `String`, target: `Array`, options: `SerializerOptions` = `null`, validation: `DataTableValidation` = `null`) static
 
-Reads the file at `path` into `target`, as `load_table()` followed by `fill_array()`, but for a typed array of resources without building the table: each row becomes an element while the file is read. `target` is cleared only if the file reads. For `Array[Dictionary]` and untyped arrays the cell types are inferred like in `load_table()`.
+Reads the file at `path` into `target`, as `load_table()` followed by `fill_array()`, but for a typed array of your own classes without building the table: each row becomes an element while the file is read. `target` is cleared only if the file reads. For `Array[Dictionary]` and untyped arrays the cell types are inferred like in `load_table()`.
+
+A column is matched to a stored property of the element class by name (`@export` in GDScript, `[Export]` in C#). Values are written with the setter of the property, so setters and `_set()` run. Integer properties with an enum (an enum hint or an enum type) also read the name of a member, in any spelling (`"TWO_HANDED"`, `"two handed"`), or its number.
+
+A column without a property, a property without a column and a cell that does not convert are not errors: they are reported once per column, as a warning, or as `DataTableValidation.ISSUE_KIND_UNKNOWN_COLUMN`, `DataTableValidation.ISSUE_KIND_MISSING_COLUMN` and `DataTableValidation.ISSUE_KIND_TYPE_MISMATCH` in `validation` if you pass one. `validation` is ignored when `target` is an `Array[Dictionary]` or untyped: records have no properties to compare with. A property that rejects a value (a typed array, a resource of another class, a setter that keeps the old value of another type) counts as a cell that does not convert; a setter that only adjusts the value (a clamp) is accepted. Enum names are matched without case, spaces, underscores and dashes; if two names of one enum are the same after that, the first one is used and a warning is printed. Use [DataTableArrayIndex](Class-DataTableArrayIndex) to find the loaded elements by a key.
+
+```gdscript
+var validation := DataTableValidation.new()
+DataTable.load_array("user://items.csv", items, null, validation)
+for i in validation.get_issue_count():
+    print(validation.get_issue_message(i))
+```
 
 ### load_table
 `DataTable` **load_table**(path: `String`, schema: `DataTableSchema` = `null`, options: `SerializerOptions` = `null`) static
@@ -552,6 +572,19 @@ Sets the cell to `value`, converted to the column type (for example the text `"4
 `DataTableValidation` **set_column_type**(column: `int`, type: `Variant.Type`)
 
 Changes the type of the column and converts its cells (text and numbers convert, as when a cell is set). Cells that do not convert become absent; the returned [DataTableValidation](https://docs.godotengine.org/en/stable/classes/class_datatablevalidation.html) lists them as `DataTableValidation.ISSUE_KIND_TYPE_MISMATCH` with their row and column, so they can be shown or undone.
+
+### set_column_values
+`Error` **set_column_values**(column: `int`, values: `Variant`, absent: `PackedInt64Array` = `PackedInt64Array()`)
+
+Replaces all cells of `column` with `values`, without a `Dictionary` per row. The array has the type `get_column_values()` returns for the column: `PackedInt64Array` for an `int` column, `PackedFloat64Array` for `float`, `PackedByteArray` of `0` and `1` for `bool`, `PackedStringArray` for `String` and `Array` for any other column. `absent` is a bitmap as `get_absent_cells()` returns it: a set bit makes that cell absent. A table without rows takes its rows from the array (the other columns get absent cells); else the array must have one value per row. Returns `ERR_INVALID_PARAMETER` for a wrong array type and `ERR_PARAMETER_RANGE_ERROR` for a wrong size.
+
+```gdscript
+var table := DataTable.new()
+table.add_column("id", TYPE_INT)
+table.add_column("name", TYPE_STRING)
+table.set_column_values(0, PackedInt64Array([1, 2, 3]))
+table.set_column_values(1, PackedStringArray(["a", "", "c"]), PackedInt64Array([2])) # row 1 has no name
+```
 
 ### set_row
 `void` **set_row**(row: `int`, values: `Dictionary`)

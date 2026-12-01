@@ -3,20 +3,89 @@
 Load the rows of a table file (CSV, TSV, JSON, INI, XML, YAML, TOML, `.gdtable`, SQLite) straight into objects of a class you write yourself, in GDScript, C# or C++. Your class is the schema: its members are the columns. The `Item` used below is only an example (#471); the engine has no item class.
 
 - C#: `DataTableRows<T>` with a source generator (this page, below).
-- GDScript and C++: `DataTable.load_array()` into a typed `Array[T]` (section follows with #590).
+- GDScript and C++: `DataTable.load_array()` into a typed `Array[T]` (section below).
 - Why not a `Dictionary` per row: measured in #588, see `## Measurements`.
 
 <!-- toc -->
 **Contents**
 
-1\. [C#: DataTableRows<T>](#c-datatablerowst)<br>
-&emsp;1.1\. [Mark the class](#mark-the-class)<br>
-&emsp;1.2\. [Load and save](#load-and-save)<br>
-&emsp;1.3\. [Pages and keys](#pages-and-keys)<br>
-&emsp;1.4\. [GDScript and C++](#gdscript-and-c)<br>
-&emsp;1.5\. [Platforms](#platforms)<br>
-2\. [Measurements](#measurements)
+1\. [GDScript and C++](#gdscript-and-c)<br>
+&emsp;1.1\. [GDScript](#gdscript)<br>
+&emsp;1.2\. [C++ (module or GDExtension)](#c-module-or-gdextension)<br>
+2\. [C#: DataTableRows<T>](#c-datatablerowst)<br>
+&emsp;2.1\. [Mark the class](#mark-the-class)<br>
+&emsp;2.2\. [Load and save](#load-and-save)<br>
+&emsp;2.3\. [Pages and keys](#pages-and-keys)<br>
+&emsp;2.4\. [Platforms](#platforms)<br>
+3\. [Measurements](#measurements)
 <!-- /toc -->
+
+## GDScript and C++
+
+### GDScript
+
+- `DataTable.load_array(path, target, options, validation)` fills an `Array[Item]`: one object per row, no `DataTable` and no `Dictionary` in between.
+- A column is matched to a property of the class by name (`@export`). A column without a property is ignored; a property without a column keeps its default.
+- Enum properties read the member name in any spelling (`WEAPON`, `Weapon`, `two handed`) or its number.
+- Pass a `DataTableValidation` to get unknown columns, missing columns and cells that do not convert (with the first row) as issues instead of warnings. It is ignored for `Array[Dictionary]`.
+
+```gdscript
+class_name ShopItem extends Resource
+enum ItemType { WEAPON, ARMOR, POTION }
+@export var id: int
+@export var item_name: String
+@export var item_type: ItemType
+@export var weight: float
+
+var items: Array[ShopItem] = []
+var validation := DataTableValidation.new()
+DataTable.load_array("res://items.csv", items, null, validation)
+for i in validation.get_issue_count():
+	print(validation.get_issue_message(i))
+```
+
+Find a loaded object by its key with `DataTableArrayIndex` (built on the first lookup, rebuilt after a change; a key set to a new value is found after `rebuild()`):
+
+```gdscript
+var index := DataTableArrayIndex.create(items, &"id")
+var sword: ShopItem = index.get_by_key(1001)
+print(index.has_key(9999))
+```
+
+Read rows without an object per row: `read_each_into` fills one reused object and calls your callback for each row. **Do not keep the object**; copy what you need. Return `true` from the callback to stop. An absent cell gets back the value the property had before the first row.
+
+```gdscript
+var reader := DataTableReader.new()
+reader.open("res://items.csv")
+var row := ShopItem.new()
+var total := 0.0
+reader.read_each_into(row, func(item: ShopItem) -> bool:
+	total += item.weight
+	return false)
+```
+
+For tools in C# and for large files, `read_columns(count)` returns one typed packed array per column and page, `get_absent_cells(column)` the absent bitmap (valid until the next `read_columns`), and `DataTable.set_column_values(column, values, absent)` saves a column without a `Dictionary` per row.
+
+### C++ (module or GDExtension)
+
+```cpp
+Array items;
+items.set_typed(Variant::OBJECT, StringName("Item"), Variant()); // a native class by name; a script class by its Script
+Ref<DataTableValidation> validation;
+validation.instantiate();
+DataTable::load_array("res://items.csv", items, Ref<SerializerOptions>(), validation);
+Ref<DataTableArrayIndex> index = DataTableArrayIndex::create(items, "id");
+Variant sword = index->get_by_key(1001);
+
+Ref<DataTableReader> reader;
+reader.instantiate();
+reader->open("res://items.csv");
+Ref<Item> row;
+row.instantiate();
+reader->read_each_into(row.ptr(), callable_mp_static(&on_row)); // static bool on_row(Object *p_row); do not keep p_row
+```
+
+A native class gets its values through the setter of the property (a pointer call for int, float, bool); a setter that returns a value is called normally. A GDScript or C# class goes through `Object::set()`, so `set` setters and `_set()` run.
 
 ## C#: DataTableRows<T>
 
@@ -64,14 +133,29 @@ Item sword = rows.GetByKey(12);
 - `GetByKey()` throws `InvalidOperationException` if the class has no `KeyColumn`, and `ObjectDisposedException` after `Dispose()`.
 - The engine reads the whole file into typed columns once; each column comes over in one call, `T` is built from them in C#. `Open()` does not stream: the file is in memory until `Dispose()`.
 
-### GDScript and C++
-`DataTableRows<T>` is C# only. GDScript and GDExtension use `DataTable.load_array()` and `DataTable.save_array()` with a typed array of the class.
-
 ### Platforms
 Windows, Linux, macOS, Android, iOS and Web: the same code path; the generator replaces reflection.
 
 ## Measurements
 
-See #588 (100,000 CSV rows of a user `Item` class): building objects on the C# side from typed columns 232 ms against 366 ms for one call per cell and 1,639 ms for a `Dictionary` per row.
+#588, CSV 100,000 rows, 10-field `Item` class. Expected values were written before measuring. Machine: Ryzen 9 9900X, Windows 11, release editor build (GDScript rows). The C# rows are from the same issue; their machine and build type are not recorded in the drafts.
 
-Not measured yet (#588).
+GDScript: median of 5 runs after one warm-up.
+
+| Case | Expected ms | Measured ms |
+|---|---|---|
+| `read_row()` + `item.set(key, value)` loop | 600.5 | 680.9 |
+| `CSVReader.read_records()` + GDScript set loop | 550.4 | 800.2 |
+| `DataTable.load_array(path, Array[Item])` | 400.6 | 315.3 |
+| Flyweight (one reused object) | 140.4 | 91.2 |
+| Parse only (no objects) | 35.2 | 57.4 |
+
+`load_array` is 2.2x faster than the `read_row()` loop and 2.5x faster than `read_records()`; the flyweight is 7.5x faster than the loop.
+
+C#: building objects on the C# side from typed columns (`DataTableRows<T>`) took 232 ms, against 366 ms for one call per cell and 1,639 ms for a `Dictionary` per row. No expected values were recorded for these cases.
+
+| Case | Expected ms | Measured ms |
+|---|---|---|
+| `DataTableRows<T>`: objects from typed columns | not recorded | 232 |
+| One call per cell | not recorded | 366 |
+| `Dictionary` per row | not recorded | 1639 |
