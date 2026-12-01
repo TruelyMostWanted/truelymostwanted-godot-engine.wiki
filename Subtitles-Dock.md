@@ -2,7 +2,7 @@
 
 Edit subtitles where you can see and hear them. The **Subtitles** dock at the bottom of the editor shows the segments of a subtitle file as a table and on a timeline with the waveform of the voice line. Move and trim segments with the mouse, or play the audio and set the segment times with the keyboard while it plays ("spotting"). Edges snap to where speech starts and stops. Timing tools shift and sync all segments, split and merge them, a side panel shows the selected segment with all its fields and every problem, and a video stream plays right in the dock.
 
-The Inspector of a `Subtitle` is a read-only preview (summary, problems, the segment table); the dock is where you edit.
+The Inspector of a `Subtitle` shows a read-only summary only; the dock is where you edit the segments and see the problems.
 
 ![The Subtitles dock with the segments of a voice line](images/Subtitles-Dock/subtitles-dock.png)
 

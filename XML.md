@@ -26,9 +26,7 @@ The file is checked while you type. Here the `/` of the second `<spawn>` is miss
 
 ![level_bad.xml with line 7 marked and the status line "Line 7: </level> does not close <spawn> (line 5)."](images/XML/text-xml-error.png)
 
-Select the file once instead, and the Inspector shows the summary `XML: Root element <level>, 3 child nodes`, the parse status and the document as a tree of elements: the tag is the key, attributes are children named `@name`, text between elements is `#text`, and an element shows its text, or its attributes when it has no text. The stored `data` (the root element as a `Dictionary` with `name`, `attributes`, `children` and `text`) is hidden; **Raw Properties** shows it. More in [Data File Inspector](Data-File-Inspector).
-
-![Inspector of level.xml: summary XML: Root element <level>, 3 child nodes, and a tree with level opened to @name Forest, @time 120, two spawn elements and music forest.ogg](images/XML/insp-xml.png)
+Select the file once instead, and the Inspector shows the format and the row count (the child nodes of the root element) and the parse status. The [Data Tree dock](Data-Docks) shows the document as elements: the tag is the key, attributes are children named `@name`, text between elements is `#text`. More in [Data File Inspector](Data-File-Inspector).
 
 ## The data
 

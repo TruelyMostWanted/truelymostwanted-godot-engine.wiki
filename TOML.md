@@ -22,9 +22,7 @@ Double-click `server.toml` in the FileSystem dock: it opens in the script editor
 
 ![server.toml in the script editor: a title, the tables server and server.limits and two maps array-of-tables entries](images/TOML/text-toml.png)
 
-Select the file once instead, and the Inspector shows the summary `TOML: Dictionary, 3 keys`, the parse status and a tree with the columns Key, Type and Value: tables are nested dictionaries, `[[maps]]` is an `Array` of dictionaries, and every value keeps its TOML type. More in [Data File Inspector](Data-File-Inspector).
-
-![Inspector of server.toml: summary TOML: Dictionary, 3 keys, and a tree with title, server opened to port, public and limits, and maps (Array, 2 items)](images/TOML/insp-toml.png)
+Select the file once instead, and the Inspector shows the format and the row count, `TOML: 3 rows` for `title`, `server` and `unit`, and the parse status. The [Data Tree dock](Data-Docks) shows the tables and values with their TOML types. More in [Data File Inspector](Data-File-Inspector).
 
 ## The data
 

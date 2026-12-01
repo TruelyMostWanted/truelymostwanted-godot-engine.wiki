@@ -50,9 +50,7 @@ Both editors stay in sync, and every table edit is one undo step:
 
 Text that does not parse makes the table read-only until it parses again.
 
-Select the file once instead of double-clicking, and the Inspector shows a compact view of it: the summary `CSV: 4 rows, 4 columns`, the schema result `Parsed. Schema units_schema.tres: 3 issues.` with the three issues below (double-click one to open its line), and the first 100 rows as a read-only table with row numbers and the header as column titles. A bigger file ends with a line such as `19900 more rows`. **Validate** checks the schema again. The Inspector has no dock buttons: double-click the file and the [Data Tables](Data-Docks) dock opens by itself (data and translation CSVs); **Open as Text** is in the FileSystem context menu. The stored `header` and `data` are hidden in this view; **Raw Properties** shows their editors. More in [Data File Inspector](Data-File-Inspector).
-
-![Inspector of units.csv: summary CSV: 4 rows, 4 columns, three schema issues, the buttons Open as Text, Open in Table and Validate, and a table with the rows knight, archer, mage and ghost](images/CSV/insp-csv.png)
+Select the file once instead of double-clicking, and the Inspector shows the format and the row count, `CSV: 4 rows` (data rows, without the header), and the parse status. Double-click the file and the [Data Tables](Data-Docks) dock opens by itself (data and translation CSVs); **Open as Text** is in the FileSystem context menu. More in [Data File Inspector](Data-File-Inspector).
 
 ## The data
 
