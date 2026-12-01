@@ -12,15 +12,16 @@ Reads a table file row by row.
 3\. [Method descriptions](#method-descriptions)<br>
 &emsp;3.1\. [close](#close)<br>
 &emsp;3.2\. [get_columns](#get_columns)<br>
-&emsp;3.3\. [get_row_count](#get_row_count)<br>
-&emsp;3.4\. [get_row_index](#get_row_index)<br>
-&emsp;3.5\. [is_eof](#is_eof)<br>
-&emsp;3.6\. [is_open](#is_open)<br>
-&emsp;3.7\. [open](#open)<br>
-&emsp;3.8\. [read_into](#read_into)<br>
-&emsp;3.9\. [read_row](#read_row)<br>
-&emsp;3.10\. [read_rows](#read_rows)<br>
-&emsp;3.11\. [seek_row](#seek_row)<br>
+&emsp;3.3\. [get_key_column](#get_key_column)<br>
+&emsp;3.4\. [get_row_count](#get_row_count)<br>
+&emsp;3.5\. [get_row_index](#get_row_index)<br>
+&emsp;3.6\. [is_eof](#is_eof)<br>
+&emsp;3.7\. [is_open](#is_open)<br>
+&emsp;3.8\. [open](#open)<br>
+&emsp;3.9\. [read_into](#read_into)<br>
+&emsp;3.10\. [read_row](#read_row)<br>
+&emsp;3.11\. [read_rows](#read_rows)<br>
+&emsp;3.12\. [seek_row](#seek_row)<br>
 4\. [Example](#example)
 <!-- /toc -->
 
@@ -62,6 +63,7 @@ See the guide [Record readers and writers](Record-Readers-And-Writers).
 |---|---|
 | void | [close](#close)() |
 | DataTableColumn[] | [get_columns](#get_columns)() const |
+| StringName | [get_key_column](#get_key_column)() const |
 | int | [get_row_count](#get_row_count)() const |
 | int | [get_row_index](#get_row_index)() const |
 | bool | [is_eof](#is_eof)() const |
@@ -85,6 +87,35 @@ Closes the file and frees the buffers. [`is_eof()`](#is_eof) returns `true` afte
 `DataTableColumn[] get_columns() const`
 
 Returns the columns found so far: a copy of the schema column of the same name, else a new column with the type the file declares ([constant @GlobalScope.TYPE_NIL] for a Variant column).
+
+### get_key_column
+`StringName get_key_column() const`
+
+Returns the column that holds the row keys of the file (the key column of [DataTable.key_column](Class-DataTable#key_column)), or an empty name if the file has none. Call it before `read_row()` to find the keys.
+
+- `DataTableReader.get_key_column()` returns the key column of an opened file, or an empty name. Use it before `read_row()` to find the keys.
+
+```gdscript
+var reader := DataTableReader.new()
+reader.open("user://levels.gdtable")
+print(reader.get_key_column()) # Level
+reader.close()
+```
+
+```csharp
+var reader = new DataTableReader();
+reader.Open("user://levels.gdtable");
+GD.Print(reader.GetKeyColumn()); // Level
+reader.Close();
+```
+
+```cpp
+Ref<DataTableReader> reader;
+reader.instantiate();
+reader->open("user://levels.gdtable");
+print_line(reader->get_key_column());
+reader->close();
+```
 
 ### get_row_count
 

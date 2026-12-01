@@ -20,8 +20,9 @@ The snippets below are in the test-project folder `binary-table-format` (see [Da
 &emsp;6.5\. [RAW layout](#raw-layout)<br>
 &emsp;6.6\. [Version](#version)<br>
 7\. [RAW example](#raw-example)<br>
-8\. [Platforms](#platforms)<br>
-9\. [Measurements](#measurements)
+8\. [Key column](#key-column)<br>
+9\. [Platforms](#platforms)<br>
+10\. [Measurements](#measurements)
 <!-- /toc -->
 
 ## When to use it
@@ -275,6 +276,12 @@ A RAW table with one INT column `Id` = `7` and one String column `Name` = `"ab"`
 ```
 
 Hex: `01 00 00 00 | 07 00 00 00 | 02 00 00 00 61 62`
+
+## Key column
+
+Each column of a `.gdtable` file has a KEY flag (version 1.1); the key column is the flagged column. A file with two key flags uses the first. The names and types are stored exactly.
+
+See [Data Tables: Key types per format](Data-Tables#key-types-per-format).
 
 ## Platforms
 

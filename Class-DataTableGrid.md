@@ -26,7 +26,8 @@ A control that shows and edits the cells of a [DataTable](https://docs.godotengi
 5\. [Enumerations](#enumerations)<br>
 &emsp;5.1\. [enum SelectionKind](#enum-selectionkind)<br>
 &emsp;5.2\. [enum ColumnAction](#enum-columnaction)<br>
-&emsp;5.3\. [enum ColumnPermission (bitfield)](#enum-columnpermission-bitfield)<br>
+&emsp;5.3\. [enum RowHeaderMode](#enum-rowheadermode)<br>
+&emsp;5.4\. [enum ColumnPermission (bitfield)](#enum-columnpermission-bitfield)<br>
 6\. [Constants](#constants)<br>
 7\. [Property Descriptions](#property-descriptions)<br>
 &emsp;7.1\. [clip_contents](#clip_contents)<br>
@@ -40,7 +41,7 @@ A control that shows and edits the cells of a [DataTable](https://docs.godotengi
 &emsp;7.9\. [filter_text](#filter_text)<br>
 &emsp;7.10\. [focus_mode](#focus_mode)<br>
 &emsp;7.11\. [row_limit](#row_limit)<br>
-&emsp;7.12\. [row_numbers_visible](#row_numbers_visible)<br>
+&emsp;7.12\. [row_header](#row_header)<br>
 &emsp;7.13\. [row_offset](#row_offset)<br>
 &emsp;7.14\. [select_mode](#select_mode)<br>
 &emsp;7.15\. [sort_column](#sort_column)<br>
@@ -138,6 +139,10 @@ grid.CellEdited += (row, column, value) => GD.Print(row, " ", column, " = ", val
 AddChild(grid);
 ```
 
+**Row header:** `row_header` shows the keys of the table's key column (see `DataTable.key_column`) as the row header, or the row numbers. The default `ROW_HEADER_AUTO` shows the keys when the table has a key column.
+
+The cursor never lands on the key column, it is not drawn among the columns. A key that an earlier row has too is drawn in the warning color with a tooltip. The "Data Table" dock "New Matrix Table..." asks for the key column name and type, the value type, and the row keys and column keys as comma-separated lists (the counts are only used when a list is empty). "Create and Save..." then asks for the file.
+
 ## Properties
 
 | Type | Name | Default |
@@ -153,7 +158,7 @@ AddChild(grid);
 | `String` | [filter_text](#filter_text) | `""` |
 | `Control.FocusMode` | [focus_mode](#focus_mode) | `2` |
 | `int` | [row_limit](#row_limit) | `0` |
-| `bool` | [row_numbers_visible](#row_numbers_visible) | `true` |
+| `RowHeaderMode` | [row_header](#row_header) | `0` |
 | `int` | [row_offset](#row_offset) | `0` |
 | `SelectionKind` | [select_mode](#select_mode) | `1` |
 | `int` | [sort_column](#sort_column) | `-1` |
@@ -220,11 +225,11 @@ Emitted when the user changed a cell by editing or toggling. `value` has the col
 
 ### cells_pasted(rows: `PackedInt32Array`, columns: `PackedInt32Array`, values: `Array`)
 
-Emitted once per paste (`Ctrl + V`) with every changed cell: the table row, the column and the new value (of the column type) at the same index. Cells that are read-only, unchanged or do not convert are left out. With `commit_edits`, the table already holds the values; without it, the owner applies them, for example as one undo step.
+Emitted once per paste (`Ctrl + V`) with every changed cell: the table row, the column and the new value (of the column type) at the same index. Cells that are read-only, unchanged or do not convert are left out. With `commit_edits`, the table already holds the values; without it, the caller applies them, for example as one undo step.
 
 ### column_edit_requested(column: `int`, action: `int`, value: `Variant`)
 
-Emitted when a header edit was asked for, by the user in the title or the column menu or by `apply_column_edit()`, after the grid changed the table if `commit_edits` is on. `action` is a `ColumnAction`; `value` is the new name, the new `Variant.Type`, or for an insert a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) with the `"name"` and `"type"` of the new column (`column` is its position). Without `commit_edits` the owner applies the edit, for example as an undo action.
+Emitted when a header edit was asked for, by the user in the title or the column menu or by `apply_column_edit()`, after the grid changed the table if `commit_edits` is on. `action` is a `ColumnAction`; `value` is the new name, the new `Variant.Type`, or for an insert a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) with the `"name"` and `"type"` of the new column (`column` is its position). Without `commit_edits` the caller applies the edit, for example as an undo action.
 
 ### column_title_clicked(column: `int`, at_position: `Vector2`, mouse_button_index: `int`)
 
@@ -273,6 +278,15 @@ Emitted when the selected rows or cells, or the selected cell, changed.
 | `COLUMN_ACTION_RETYPE` | 1 | Changes the type of the column; the cells are converted. |
 | `COLUMN_ACTION_INSERT` | 2 | Inserts a new column. |
 | `COLUMN_ACTION_REMOVE` | 3 | Removes the column. |
+| `COLUMN_ACTION_ROW_HEADER` | 4 | `true` uses the column `column` as the row header (the key column; a String or int column), `false` clears the key column. The entry "Use as Row Header" of the column menu does this. |
+
+### enum RowHeaderMode
+| Constant | Value | Description |
+|---|---|---|
+| `ROW_HEADER_AUTO` | 0 | The keys of the key column if `table` has one (see `DataTable.key_column`), else the row numbers. |
+| `ROW_HEADER_NUMBERS` | 1 | The row numbers (from 1), left of the rows. |
+| `ROW_HEADER_KEY` | 2 | The keys of the key column, in the pinned gutter in title style. Without a key column, the row numbers. |
+| `ROW_HEADER_NONE` | 3 | No row header. |
 
 ### enum ColumnPermission (bitfield)
 
@@ -324,7 +338,7 @@ If `true`, the column titles show the type of the column.
 - `void set_commit_edits(value: bool)`
 - `bool is_commit_edits()`
 
-If `true`, edited and pasted values are written to the table. If `false`, the grid only emits `cell_edited` and the owner writes the value, for example through an undo history.
+If `true`, edited and pasted values are written to the table. If `false`, the grid only emits `cell_edited` and the caller writes the value, for example through an undo history.
 
 ### editable
 `bool` **editable** = `true`
@@ -366,12 +380,16 @@ Shows only the rows that match this text (see `_filter_row()`); an empty text sh
 
 The number of view rows shown from `row_offset` on. `0` shows all rows from the offset. See **Paging** in the description.
 
-### row_numbers_visible
-`bool` **row_numbers_visible** = `true`
-- `void set_row_numbers_visible(value: bool)`
-- `bool is_row_numbers_visible()`
+### row_header
+`RowHeaderMode` **row_header** = `0`
+- `void set_row_header(value: RowHeaderMode)`
+- `RowHeaderMode get_row_header()`
 
-If `true`, the table row numbers (from 1) are shown left of the rows. A click on a row number selects the row.
+The header left of the rows (see `RowHeaderMode`). With `ROW_HEADER_KEY` or `ROW_HEADER_AUTO` on a table with a key column, the keys stay in the pinned gutter while the columns scroll to the right. The corner cell shows the name of the key column: a click sorts by it, a double click renames it. A click on a row header selects the row, `Ctrl` + click adds it to the selection, and a double click edits the key. A duplicate key is drawn in the warning color and kept.
+
+The width of the header is the widest key of the visible page, at most the theme constant `row_header_max_width` (default `200`; longer keys end with an ellipsis and show the full key as tooltip). The width is measured when the page changes.
+
+**Note:** Replaces `row_numbers_visible` (removed). `row_numbers_visible = true` is `ROW_HEADER_NUMBERS`, and `false` is `ROW_HEADER_NONE`.
 
 ### row_offset
 `int` **row_offset** = `0`

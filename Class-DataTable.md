@@ -20,10 +20,11 @@ A table of typed columns described by a [DataTableSchema](https://docs.godotengi
 &emsp;5.2\. [enum Format](#enum-format)<br>
 6\. [Property Descriptions](#property-descriptions)<br>
 &emsp;6.1\. [columns](#columns)<br>
-&emsp;6.2\. [row_name](#row_name)<br>
-&emsp;6.3\. [rows](#rows)<br>
-&emsp;6.4\. [schema](#schema)<br>
-&emsp;6.5\. [table_name](#table_name)<br>
+&emsp;6.2\. [key_column](#key_column)<br>
+&emsp;6.3\. [row_name](#row_name)<br>
+&emsp;6.4\. [rows](#rows)<br>
+&emsp;6.5\. [schema](#schema)<br>
+&emsp;6.6\. [table_name](#table_name)<br>
 7\. [Method Descriptions](#method-descriptions)<br>
 &emsp;7.1\. [add_column](#add_column)<br>
 &emsp;7.2\. [add_columns](#add_columns)<br>
@@ -34,39 +35,43 @@ A table of typed columns described by a [DataTableSchema](https://docs.godotengi
 &emsp;7.7\. [create_from_bytes](#create_from_bytes)<br>
 &emsp;7.8\. [create_from_records](#create_from_records)<br>
 &emsp;7.9\. [create_from_text](#create_from_text)<br>
-&emsp;7.10\. [erase_cell](#erase_cell)<br>
-&emsp;7.11\. [fill_array](#fill_array)<br>
-&emsp;7.12\. [find_column](#find_column)<br>
-&emsp;7.13\. [find_row](#find_row)<br>
-&emsp;7.14\. [find_rows](#find_rows)<br>
-&emsp;7.15\. [get_cell](#get_cell)<br>
-&emsp;7.16\. [get_column_count](#get_column_count)<br>
-&emsp;7.17\. [get_column_name](#get_column_name)<br>
-&emsp;7.18\. [get_column_type](#get_column_type)<br>
-&emsp;7.19\. [get_column_types](#get_column_types)<br>
-&emsp;7.20\. [get_column_values](#get_column_values)<br>
-&emsp;7.21\. [get_format_issue](#get_format_issue)<br>
-&emsp;7.22\. [get_row](#get_row)<br>
-&emsp;7.23\. [get_row_count](#get_row_count)<br>
-&emsp;7.24\. [get_sorted_rows](#get_sorted_rows)<br>
-&emsp;7.25\. [has_cell](#has_cell)<br>
-&emsp;7.26\. [insert_row](#insert_row)<br>
-&emsp;7.27\. [insert_rows](#insert_rows)<br>
-&emsp;7.28\. [load](#load)<br>
-&emsp;7.29\. [load_array](#load_array)<br>
-&emsp;7.30\. [load_table](#load_table)<br>
-&emsp;7.31\. [remove_column](#remove_column)<br>
-&emsp;7.32\. [remove_rows](#remove_rows)<br>
-&emsp;7.33\. [rename_column](#rename_column)<br>
-&emsp;7.34\. [save](#save)<br>
-&emsp;7.35\. [save_array](#save_array)<br>
-&emsp;7.36\. [set_cell](#set_cell)<br>
-&emsp;7.37\. [set_column_type](#set_column_type)<br>
-&emsp;7.38\. [set_row](#set_row)<br>
-&emsp;7.39\. [sort_rows](#sort_rows)<br>
-&emsp;7.40\. [to_bytes](#to_bytes)<br>
-&emsp;7.41\. [to_text](#to_text)<br>
-&emsp;7.42\. [validate](#validate)
+&emsp;7.10\. [create_matrix](#create_matrix)<br>
+&emsp;7.11\. [erase_cell](#erase_cell)<br>
+&emsp;7.12\. [fill_array](#fill_array)<br>
+&emsp;7.13\. [find_column](#find_column)<br>
+&emsp;7.14\. [find_row](#find_row)<br>
+&emsp;7.15\. [find_rows](#find_rows)<br>
+&emsp;7.16\. [get_cell](#get_cell)<br>
+&emsp;7.17\. [get_column_count](#get_column_count)<br>
+&emsp;7.18\. [get_column_name](#get_column_name)<br>
+&emsp;7.19\. [get_column_type](#get_column_type)<br>
+&emsp;7.20\. [get_column_types](#get_column_types)<br>
+&emsp;7.21\. [get_column_values](#get_column_values)<br>
+&emsp;7.22\. [get_format_issue](#get_format_issue)<br>
+&emsp;7.23\. [get_row](#get_row)<br>
+&emsp;7.24\. [get_row_count](#get_row_count)<br>
+&emsp;7.25\. [get_sorted_rows](#get_sorted_rows)<br>
+&emsp;7.26\. [get_value](#get_value)<br>
+&emsp;7.27\. [has_cell](#has_cell)<br>
+&emsp;7.28\. [has_value](#has_value)<br>
+&emsp;7.29\. [insert_row](#insert_row)<br>
+&emsp;7.30\. [insert_rows](#insert_rows)<br>
+&emsp;7.31\. [load](#load)<br>
+&emsp;7.32\. [load_array](#load_array)<br>
+&emsp;7.33\. [load_table](#load_table)<br>
+&emsp;7.34\. [remove_column](#remove_column)<br>
+&emsp;7.35\. [remove_rows](#remove_rows)<br>
+&emsp;7.36\. [rename_column](#rename_column)<br>
+&emsp;7.37\. [save](#save)<br>
+&emsp;7.38\. [save_array](#save_array)<br>
+&emsp;7.39\. [set_cell](#set_cell)<br>
+&emsp;7.40\. [set_column_type](#set_column_type)<br>
+&emsp;7.41\. [set_row](#set_row)<br>
+&emsp;7.42\. [set_value](#set_value)<br>
+&emsp;7.43\. [sort_rows](#sort_rows)<br>
+&emsp;7.44\. [to_bytes](#to_bytes)<br>
+&emsp;7.45\. [to_text](#to_text)<br>
+&emsp;7.46\. [validate](#validate)
 <!-- /toc -->
 
 ## Description
@@ -128,11 +133,14 @@ table.RowsInserted += (row, count) => GD.Print($"{count} rows inserted at {row}"
 
 **Formats:** `to_text()`, `to_bytes()`, `save()` and `create_from_text()`, `create_from_bytes()`, `load()`, `load_table()` write and read the table as JSON, CSV, INI, XML, YAML, TOML and SQLite, one codec per format (YAML, TOML and SQLite come from their modules). `get_format_issue()` tells whether a table fits a format.
 
+A table with a key column can be a lookup table: `get_value()` and `set_value()` read and write a cell by its row key and column name. See [Data Tables: Row header and matrix tables](Data-Tables#row-header-and-matrix-tables).
+
 ## Properties
 
 | Type | Name | Default |
 |---|---|---|
 | `DataTableColumn[]` | [columns](#columns) | `[]` |
+| `StringName` | [key_column](#key_column) | `&""` |
 | `StringName` | [row_name](#row_name) | `&""` |
 | `Dictionary[]` | [rows](#rows) |  |
 | `DataTableSchema` | [schema](#schema) |  |
@@ -151,6 +159,7 @@ table.RowsInserted += (row, count) => GD.Print($"{count} rows inserted at {row}"
 | `DataTable` | [create_from_bytes](#create_from_bytes)(bytes: `PackedByteArray`, format: `Format`, schema: `DataTableSchema` = `null`, options: `SerializerOptions` = `null`) static |
 | `DataTable` | [create_from_records](#create_from_records)(records: `Array`) static |
 | `DataTable` | [create_from_text](#create_from_text)(text: `String`, format: `Format`, schema: `DataTableSchema` = `null`, options: `SerializerOptions` = `null`) static |
+| `DataTable` | [create_matrix](#create_matrix)(row_keys: `Array`, column_keys: `PackedStringArray`, type: `Variant.Type`, default: `Variant` = `null`, key_column: `StringName` = `&""`, key_type: `Variant.Type` = `4`) static |
 | `void` | [erase_cell](#erase_cell)(row: `int`, column: `int`) |
 | `Error` | [fill_array](#fill_array)(target: `Array`) const |
 | `int` | [find_column](#find_column)(name: `StringName`) const |
@@ -166,7 +175,9 @@ table.RowsInserted += (row, count) => GD.Print($"{count} rows inserted at {row}"
 | `Dictionary` | [get_row](#get_row)(row: `int`) const |
 | `int` | [get_row_count](#get_row_count)() const |
 | `PackedInt32Array` | [get_sorted_rows](#get_sorted_rows)(column: `int`, order: `SortOrder` = `0`) const |
+| `Variant` | [get_value](#get_value)(row_key: `Variant`, column: `StringName`, default: `Variant` = `null`) const |
 | `bool` | [has_cell](#has_cell)(row: `int`, column: `int`) const |
+| `bool` | [has_value](#has_value)(row_key: `Variant`, column: `StringName`) const |
 | `void` | [insert_row](#insert_row)(at: `int`, values: `Dictionary` = `{}`) |
 | `void` | [insert_rows](#insert_rows)(at: `int`, rows: `Dictionary[]`) |
 | `Error` | [load](#load)(path: `String`, options: `SerializerOptions` = `null`) |
@@ -180,6 +191,7 @@ table.RowsInserted += (row, count) => GD.Print($"{count} rows inserted at {row}"
 | `void` | [set_cell](#set_cell)(row: `int`, column: `int`, value: `Variant`) |
 | `DataTableValidation` | [set_column_type](#set_column_type)(column: `int`, type: `Variant.Type`) |
 | `void` | [set_row](#set_row)(row: `int`, values: `Dictionary`) |
+| `void` | [set_value](#set_value)(row_key: `Variant`, column: `StringName`, value: `Variant`) |
 | `void` | [sort_rows](#sort_rows)(column: `int`, order: `SortOrder` = `0`) |
 | `PackedByteArray` | [to_bytes](#to_bytes)(format: `Format`, options: `SerializerOptions` = `null`) const |
 | `String` | [to_text](#to_text)(format: `Format`, options: `SerializerOptions` = `null`) const |
@@ -236,6 +248,15 @@ Emitted after `count` rows starting at `row` were removed.
 The columns of the table, in order: the `DataTableSchema.columns` of `schema`. Setting them prints an error and changes nothing if an entry is `null` or two columns have the same name; otherwise it sets the columns of the schema (creating the table's own schema if it has none); cells of a column that stays, or of a column with the same name, are kept and converted. The getter returns a copy of the list, so change it and assign it back.
 
 **Note:** Not saved on its own: the columns are saved with `schema`.
+
+### key_column
+`StringName` **key_column** = `&""`
+- `void set_key_column(value: StringName)`
+- `StringName get_key_column()`
+
+The column that identifies each row, the row header of a [DataTableGrid](Class-DataTableGrid). It is a proxy to `schema.key_column`: setting it sets the key of the schema, and empty means no key. The data is not moved.
+
+Only a `String` or `int` column can be the key column (see [Data Tables: Key types](Data-Tables#key-types)); another type prints an error and changes nothing. Without a schema, a built-in one is created. A saved schema shared with other tables is duplicated first, so the other tables do not change. `rename_column()` of the key column also renames `key_column`.
 
 ### row_name
 `StringName` **row_name** = `&""`
@@ -345,6 +366,23 @@ var table = DataTable.CreateFromText("[{\"Id\": 1, \"Name\": \"Sword\"}]", DataT
 GD.Print(table.GetCell(0, 1)); // Sword
 ```
 
+### create_matrix
+`DataTable` **create_matrix**(row_keys: `Array`, column_keys: `PackedStringArray`, type: `Variant.Type`, default: `Variant` = `null`, key_column: `StringName` = `&""`, key_type: `Variant.Type` = `TYPE_STRING`) static
+
+Creates a table with one key column and one column per entry of `column_keys`, all of `type`. Each row is one entry of `row_keys`, and every value cell starts as `default`. `key_column` names the key column; empty means `Key`. `key_type` is `TYPE_STRING` or `TYPE_INT`; `row_keys` must convert to it.
+
+The table has a built-in schema whose `extra_columns` is `MATCH_TEMPLATE` with `type` as the template: `set_value()` of an unknown column adds it with that type. Prints an error and returns `null` if `key_type` or `type` is not allowed, or a key does not convert.
+
+**GDScript**
+```gdscript
+var levels := DataTable.create_matrix(range(1, 51), ["hp", "attack"], TYPE_INT, 0, &"Level", TYPE_INT)
+```
+
+**C#**
+```csharp
+var levels = DataTable.CreateMatrix(new Godot.Collections.Array { 1, 2, 3 }, new string[] { "hp", "attack" }, Variant.Type.Int, 0, "Level", Variant.Type.Int);
+```
+
 ### erase_cell
 `void` **erase_cell**(row: `int`, column: `int`)
 
@@ -428,10 +466,32 @@ Returns the number of rows.
 
 Returns the row indices in the order of the cells of `column`, without changing the data. The order is the one of `sort_rows()`: stable, absent cells last in both orders. [DataTableGrid](https://docs.godotengine.org/en/stable/classes/class_datatablegrid.html) uses it to sort its view.
 
+### get_value
+`Variant` **get_value**(row_key: `Variant`, column: `StringName`, default: `Variant` = `null`) const
+
+Returns the cell of the row with key `row_key` in the column named `column`. `row_key` is converted to the key type, so `3` and `"3"` find the same row when the key is an `int`. Returns `default` if there is no such row, no such column or the cell is absent.
+
+If several rows have the same key, the first one is used. The first call builds the key index (`find_row()`); later calls are fast until the next change.
+
+**GDScript**
+```gdscript
+var factor: float = armor.get_value("Fire", &"Plate")
+```
+
+**C#**
+```csharp
+double factor = armor.GetValue("Fire", "Plate").AsDouble();
+```
+
 ### has_cell
 `bool` **has_cell**(row: `int`, column: `int`) const
 
 Returns `true` if the cell is present, `false` if it is absent.
+
+### has_value
+`bool` **has_value**(row_key: `Variant`, column: `StringName`) const
+
+Returns `true` if the row with key `row_key` has a present cell in `column`. Use it to tell an absent cell from a value that is `null`.
 
 ### insert_row
 `void` **insert_row**(at: `int`, values: `Dictionary` = `{}`)
@@ -497,6 +557,21 @@ Changes the type of the column and converts its cells (text and numbers convert,
 `void` **set_row**(row: `int`, values: `Dictionary`)
 
 Replaces the cells of the row with `values`: the cells of columns that `values` does not have become absent.
+
+### set_value
+`void` **set_value**(row_key: `Variant`, column: `StringName`, value: `Variant`)
+
+Sets the cell of the row with key `row_key` in the column `column`. `row_key` is converted to the key type. If no row has the key, a row is added with that key. If `column` does not exist, it is added with the template type when the table is a matrix (see `create_matrix()`); otherwise prints an error and changes nothing.
+
+**GDScript**
+```gdscript
+levels.set_value(10, &"hp", 420)
+```
+
+**C#**
+```csharp
+levels.SetValue(10, "hp", 420);
+```
 
 ### sort_rows
 `void` **sort_rows**(column: `int`, order: `SortOrder` = `0`)

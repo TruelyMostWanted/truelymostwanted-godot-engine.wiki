@@ -13,7 +13,8 @@ To follow along, open the folder [`xml`](https://github.com/TruelyMostWanted/god
 4\. [Using the API](#using-the-api)<br>
 5\. [Spawn the enemies of a level](#spawn-the-enemies-of-a-level)<br>
 6\. [Save your own resource as XML](#save-your-own-resource-as-xml)<br>
-7\. [Further](#further)
+7\. [Key column](#key-column)<br>
+8\. [Further](#further)
 <!-- /toc -->
 
 ## In the editor
@@ -242,6 +243,12 @@ String text = XML::serialize(sword);
 ```
 
 A nested resource is a child element with its properties, and gets a `type` attribute only when its class differs from the declared type. Arrays are `<items kind="array">` with one `<item>` per element; a dictionary key that is not a valid tag becomes `<entry key="...">`.
+
+## Key column
+
+The root element has the attribute `key="Level"` that names the key column. Read back, the key column keeps its name.
+
+See [Data Tables: Key types per format](Data-Tables#key-types-per-format).
 
 ## Further
 

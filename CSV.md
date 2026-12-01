@@ -17,8 +17,9 @@ To follow along, open the folder [`csv`](https://github.com/TruelyMostWanted/god
 8\. [A unit roster with checked data](#a-unit-roster-with-checked-data)<br>
 9\. [Translation CSVs in the dock](#translation-csvs-in-the-dock)<br>
 10\. [Save your own resource as CSV](#save-your-own-resource-as-csv)<br>
-11\. [Further](#further)<br>
-12\. [Measurements](#measurements)
+11\. [Key column](#key-column)<br>
+12\. [Further](#further)<br>
+13\. [Measurements](#measurements)
 <!-- /toc -->
 
 ## Data CSV or translation CSV
@@ -401,6 +402,12 @@ Potion,3,0.5,Common,"0.0, 0.0",
 ```
 
 Enums are written by name, vectors as one quoted cell. Without the type hint, the file loads as `CSV`.
+
+## Key column
+
+The key column is the first column when the first header cell is empty, or the key column of the schema. Read back without a schema, it is named `Key`. A first column named `Key` is no longer the key column by its name alone.
+
+See [Data Tables: Key types per format](Data-Tables#key-types-per-format).
 
 ## Further
 

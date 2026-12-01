@@ -16,8 +16,9 @@
 9\. [Transactions](#transactions)<br>
 10\. [Databases in res:// and PCK files](#databases-in-res-and-pck-files)<br>
 11\. [Tables and columns](#tables-and-columns)<br>
-12\. [Reference](#reference)<br>
-13\. [Further](#further)
+12\. [Key column](#key-column)<br>
+13\. [Reference](#reference)<br>
+14\. [Further](#further)
 <!-- /toc -->
 
 ## Table overview in the editor
@@ -358,6 +359,12 @@ Table names are plain names (no `main.` prefix) and are matched without case, li
 | `AFFINITY_NUMERIC` | anything else | `NUMERIC`, `DECIMAL`, `BOOLEAN`, `DATE` |
 
 The rules apply from top to bottom. In C# the enum is `SQLiteColumn.AffinityEnum`, because the property `Affinity` has the same name.
+
+## Key column
+
+A keyed table is written `WITHOUT ROWID`, so its key is the primary key: an integer key reads back as a key and not as a row number. A `TEXT` primary key or the single key of a `WITHOUT ROWID` table is the key column; an `INTEGER PRIMARY KEY` of a rowid table stays a normal column.
+
+See [Data Tables: Key types per format](Data-Tables#key-types-per-format).
 
 ## Reference
 

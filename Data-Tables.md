@@ -28,13 +28,23 @@ The snippets below are in the test-project folder [`data-tables`](https://github
 &emsp;13.1\. [Plain C# classes](#plain-c-classes)<br>
 &emsp;13.2\. [In the editor](#in-the-editor)<br>
 &emsp;13.3\. [Resources as tables](#resources-as-tables)<br>
-14\. [Grid: header editing, filter, drops and enums](#grid-header-editing-filter-drops-and-enums)<br>
-15\. [Container: toolbar, search, status bar and undo](#container-toolbar-search-status-bar-and-undo)<br>
-16\. [Platforms](#platforms)<br>
-17\. [Further](#further)<br>
-18\. [Measurements](#measurements)<br>
-&emsp;18.1\. [Text columns (#530)](#text-columns-530)<br>
-&emsp;18.2\. [Arrays (#497)](#arrays-497)
+14\. [Row header and matrix tables](#row-header-and-matrix-tables)<br>
+&emsp;14.1\. [Key types](#key-types)<br>
+&emsp;14.2\. [Matrix tables](#matrix-tables)<br>
+&emsp;14.3\. [Key types per format](#key-types-per-format)<br>
+&emsp;14.4\. [Changes to know](#changes-to-know)<br>
+&emsp;14.5\. [Column order on read](#column-order-on-read)<br>
+&emsp;14.6\. [How the key column is marked in files](#how-the-key-column-is-marked-in-files)<br>
+&emsp;14.7\. [Ask a file for its key column](#ask-a-file-for-its-key-column)<br>
+&emsp;14.8\. [Limits](#limits)<br>
+15\. [Grid: header editing, filter, drops and enums](#grid-header-editing-filter-drops-and-enums)<br>
+16\. [Container: toolbar, search, status bar and undo](#container-toolbar-search-status-bar-and-undo)<br>
+17\. [Platforms](#platforms)<br>
+18\. [Further](#further)<br>
+19\. [Measurements](#measurements)<br>
+&emsp;19.1\. [Text columns (#530)](#text-columns-530)<br>
+&emsp;19.2\. [Arrays (#497)](#arrays-497)<br>
+&emsp;19.3\. [Row header and matrix tables (#552)](#row-header-and-matrix-tables-552)
 <!-- /toc -->
 
 ## Create a table
@@ -589,6 +599,138 @@ public partial class UnitList : Resource
 
 Bind the two methods in `_bind_methods()` with `ClassDB::bind_method(D_METHOD("to_data_table"), &UnitList::to_data_table)` and `ClassDB::bind_method(D_METHOD("set_from_data_table", "table"), &UnitList::set_from_data_table)`.
 
+## Row header and matrix tables
+
+A lookup table has labels on both axes: damage type × armor type, level × stat, item × locale. The row label is the **key column** of the table. It stays in the pinned gutter of the grid while you scroll right, and `find_row()`-style lookups use it.
+
+- `DataTable.key_column` names the key column. Empty: no row header, the data is not moved.
+- The key column is the column of the schema's `key_column`, so a table and its schema agree.
+- A key must be unique: `validate()` reports a repeated key, and `get_value()` takes the first row.
+- Use it for lookup tables. Use [`find_row()`](Class-DataTable#find_row) for a single key.
+
+![Row header with the keys of a table](images/Data-Tables/row-header-keys.png)
+
+### Key types
+
+- **Allowed:** `String` (default) and `int`. Names, ids and locales are strings; levels, waves and tiers are ints.
+- **Not allowed:** `float`, `bool`, vectors, colors, resources and arrays. `create_matrix()` and `key_column` print an error.
+- **Enum-like keys:** use a `String` key with an enum hint (`DataTableColumn.set_enum_values()`). Files store the names.
+- **Which type wins:** the schema's column type, then the type stored in the file, then inference (`SerializerOptions.infer_types`), then `String`.
+- A key that does not convert to the key type is a warning and the row has no key.
+
+### Matrix tables
+
+![Matrix table with keys on both axes](images/Data-Tables/matrix-table.png)
+
+- `DataTable.create_matrix()` makes a keyed table with one value column per column key. Each value column has the same type.
+- A matrix is a normal keyed table: no own class and no own file format. Set `set_value()` and `get_value()` to read and write cells by key.
+- `set_value()` adds a row for a new key. An unknown column is added with the matrix type.
+
+**GDScript**
+```gdscript
+# 1. Levels 1..50 × stats: int keys.
+var levels := DataTable.create_matrix(range(1, 51), ["hp", "attack"], TYPE_INT, 0, &"Level", TYPE_INT)
+levels.set_value(10, &"hp", 420)
+
+# 2. Item ids × locales: String keys and values.
+var names := DataTable.create_matrix(["sword_01", "shield_02"], ["en", "de"], TYPE_STRING, "", &"Item")
+names.set_value("sword_01", &"de", "Schwert")
+
+# 3. Damage types × armor: String keys with an enum hint (in the schema), float values.
+var armor := DataTable.load_table("res://data/armor.csv", armor_schema)
+var factor: float = armor.get_value("Fire", &"Plate")
+```
+
+**C#**
+```csharp
+// 1. Levels 1..50 × stats: int keys.
+var levels = DataTable.CreateMatrix(new Godot.Collections.Array { 1, 2, 3 }, new string[] { "hp", "attack" }, Variant.Type.Int, 0, "Level", Variant.Type.Int);
+levels.SetValue(2, "hp", 420);
+
+// 2. Item ids × locales: String keys and values.
+var names = DataTable.CreateMatrix(new Godot.Collections.Array { "sword_01", "shield_02" }, new string[] { "en", "de" }, Variant.Type.String, "", "Item");
+names.SetValue("sword_01", "de", "Schwert");
+
+// 3. Damage types × armor: String keys with an enum hint (in the schema), float values.
+DataTable armor = DataTable.LoadTable("res://data/armor.csv", armorSchema);
+double factor = armor.GetValue("Fire", "Plate").AsDouble();
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/data_table.hpp>
+
+Array rowKeys;
+rowKeys.push_back(1);
+rowKeys.push_back(2);
+PackedStringArray columnKeys;
+columnKeys.push_back("hp");
+columnKeys.push_back("attack");
+
+Ref<DataTable> levels = DataTable::create_matrix(rowKeys, columnKeys, Variant::INT, 0, "Level", Variant::INT);
+levels->set_value(2, "hp", 420);
+```
+
+### Key types per format
+
+| Format | Key stored as | Read back without a schema |
+|---|---|---|
+| CSV | a cell; the header's first cell is empty or the key column's name | String, or int by inference; an empty first header cell is the key column `Key` |
+| JSON, YAML, TOML | the dictionary key of a dictionary of records | `Key`, String or int by inference |
+| INI, XML | the section or element name | as JSON |
+| `.gdtable` | a typed column with the KEY flag (version 1.1) | name and type exact |
+| SQLite | the primary key of a `WITHOUT ROWID` table | a `TEXT` primary key or the single key of a `WITHOUT ROWID` table is the key column; `INTEGER PRIMARY KEY` of a rowid table stays a normal column |
+
+- Without a schema, a text key like `"7"` reads as int and `"007"` stays String. Give a schema with `key_type` String to keep digit-only ids as text.
+- The matrix value type and the enum hint are not in the files: they come from the schema.
+- SQLite writes keyed tables `WITHOUT ROWID`, so an integer key reads back as a key and not as a row number.
+
+### Changes to know
+
+- JSON, YAML, TOML, INI and XML write a table with a key column that is not named `Key` as a dictionary of records. Before, these formats wrote a list.
+- A CSV or `.gdtable` first column named `Key` is no longer the key column by its name alone. CSV uses an empty first header cell or the schema.
+- The grid's `row_numbers_visible` is removed. Use `row_header` (see [DataTableGrid](Class-DataTableGrid)).
+
+### Column order on read
+- A schema passed when reading sets the column order: its columns come first, in its order. The other columns of the file follow in file order.
+
+### How the key column is marked in files
+- CSV: the first header cell is empty (when the key column is the first column). Read back, the key column is named `Key`.
+- XML: the root element has the attribute `key="Level"`. Read back, the key column keeps its name.
+- Other keyed formats (JSON, YAML, TOML, INI) write a dictionary of records; `.gdtable` has a key flag per column; SQLite uses the primary key of a `WITHOUT ROWID` table.
+- A `.gdtable` file with two key flags uses the first. A `WITHOUT ROWID` table with a row that has no usable key (`NULL`, or text in an `INTEGER` key) fails to read, and the message names the table and the row.
+
+### Ask a file for its key column
+- `DataTableReader.get_key_column()` returns the key column of an opened file, or an empty name. Use it before `read_row()` to find the keys.
+
+```gdscript
+var reader := DataTableReader.new()
+reader.open("user://levels.gdtable")
+print(reader.get_key_column()) # Level
+reader.close()
+```
+
+```csharp
+var reader = new DataTableReader();
+reader.Open("user://levels.gdtable");
+GD.Print(reader.GetKeyColumn()); // Level
+reader.Close();
+```
+
+```cpp
+Ref<DataTableReader> reader;
+reader.instantiate();
+reader->open("user://levels.gdtable");
+print_line(reader->get_key_column());
+reader->close();
+```
+
+### Limits
+- Without a schema, a dictionary of records or a CSV with an empty corner cell reads its key column as `Key`. Pass a schema with the real `key_column` name to get it back.
+- An INI file whose section names are all numbers (`[Rows.1]`, `[Rows.2]`) is read as a list of records: int keys of an INI file are not kept as the key column.
+- `DataTableGrid.row_header = ROW_HEADER_KEY` on a table without a key column shows the row numbers.
+- A duplicate key is drawn with the theme color `row_header_duplicate_color`.
+
 ## Grid: header editing, filter, drops and enums
 
 The grid is a [DataTableGrid](Class-DataTableGrid) control; the end of the example and test scripts of the folder use it.
@@ -613,7 +755,7 @@ rank.set_enum_values(["bronze", "silver", "gold"])
 - **Search and status:** `search_visible` shows the search field (Ctrl + F), which filters all columns. `status_bar_visible` shows "12 / 340 rows, 2 selected"; `set_status_message("Saved")` adds a message on the right, an empty text clears it.
 - **Ctrl + G:** asks for a row number in the status bar and selects that row.
 - **Empty text:** `set_empty_text("No units")` is shown over the grid while the table has no rows; an empty text restores "No rows".
-- **Undo:** `undo_redo` takes an `UndoRedo` history. Every cell, paste, row and column edit of the grid becomes one undo step (Ctrl + Z, Ctrl + Shift + Z or Ctrl + Y). Without a history the container only emits `undo_requested` and `redo_requested`, and the owner answers them. The container does not own the history: set `undo_redo` to `null`, then free it. A removed column gets its `DataTableColumn` settings back on undo; a new `table` clears the history.
+- **Undo:** `undo_redo` takes an `UndoRedo` history. Every cell, paste, row and column edit of the grid becomes one undo step (Ctrl + Z, Ctrl + Shift + Z or Ctrl + Y). Without a history the container only emits `undo_requested` and `redo_requested`, and the code answers them. The container does not own the history: set `undo_redo` to `null`, then free it. A removed column gets its `DataTableColumn` settings back on undo; a new `table` clears the history.
 - **Editing:** the container writes the edits to the table; use `table` on the container, not `get_grid().table`, so the status stays in sync.
 
 ```gdscript
@@ -701,3 +843,14 @@ Windows 11, AMD Ryzen 9 9900X, editor build with tests and .NET, one run (the se
 | `load_table()` + `fill_array()` | 685 ms | +112 MB |
 
 `load_array()` is twice as fast as the table way; its peak is higher because it holds the elements while the file text is still read.
+
+### Row header and matrix tables (#552)
+
+Expected: the key cache (key to row) of `find_row()` is built once per table change and costs about 64 bytes per row for int keys, about 100 bytes per row for short String keys (estimate from the hash map entry plus the Variant; not measured yet).
+
+| Rows | Key type | Expected | Measured |
+|---|---|---|---|
+| 100000 | int | about 6 MB | to fill |
+| 100000 | String (8 chars) | about 10 MB | to fill |
+
+Machine and build type (Windows, editor `dev_build` or template_release) go with the measured values.

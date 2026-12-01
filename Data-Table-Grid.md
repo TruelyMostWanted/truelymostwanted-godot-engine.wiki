@@ -12,18 +12,19 @@ See the [DataTableGrid](Class-DataTableGrid) class reference for every member an
 **Contents**
 
 1\. [Show a table](#show-a-table)<br>
-2\. [Sort the view](#sort-the-view)<br>
-3\. [Select rows and cells](#select-rows-and-cells)<br>
-4\. [Page the view](#page-the-view)<br>
-5\. [Edit cells](#edit-cells)<br>
-6\. [Own cell editors](#own-cell-editors)<br>
-7\. [Cell colors and tooltips](#cell-colors-and-tooltips)<br>
-8\. [Add and remove rows](#add-and-remove-rows)<br>
-9\. [Columns](#columns)<br>
-10\. [Theme](#theme)<br>
-11\. [Platforms](#platforms)<br>
-12\. [Further](#further)<br>
-13\. [Measurements](#measurements)
+2\. [Row header](#row-header)<br>
+3\. [Sort the view](#sort-the-view)<br>
+4\. [Select rows and cells](#select-rows-and-cells)<br>
+5\. [Page the view](#page-the-view)<br>
+6\. [Edit cells](#edit-cells)<br>
+7\. [Own cell editors](#own-cell-editors)<br>
+8\. [Cell colors and tooltips](#cell-colors-and-tooltips)<br>
+9\. [Add and remove rows](#add-and-remove-rows)<br>
+10\. [Columns](#columns)<br>
+11\. [Theme](#theme)<br>
+12\. [Platforms](#platforms)<br>
+13\. [Further](#further)<br>
+14\. [Measurements](#measurements)
 <!-- /toc -->
 
 ## Show a table
@@ -78,7 +79,17 @@ grid->set_anchors_preset(Control::PRESET_FULL_RECT);
 add_child(grid);
 ```
 
-Use `column_titles_visible`, `column_types_visible` and `row_numbers_visible` to hide parts of the header and the row numbers.
+Use `column_titles_visible` and `column_types_visible` to hide parts of the header, and `row_header` for the row header (see [Row header](#row-header)).
+
+## Row header
+
+`row_header` sets what is left of the rows. The default `ROW_HEADER_AUTO` shows the keys of the table's key column when the table has one, else the row numbers. `ROW_HEADER_KEY` always shows the key column, `ROW_HEADER_NUMBERS` the row numbers and `ROW_HEADER_NONE` no header.
+
+![Row header with the keys of a table](images/Data-Tables/row-header-keys.png)
+
+The keys stay in the pinned gutter while the columns scroll to the right. The corner cell shows the name of the key column: a click sorts by it, a double click renames it. A click on a row header selects the row, `Ctrl` + click adds it to the selection, and a double click edits the key. A duplicate key is drawn in the warning color (`row_header_duplicate_color`) and kept. The width is the widest key of the visible page, at most `row_header_max_width` (default `200`); longer keys end with an ellipsis and show the full key as tooltip.
+
+The cursor never lands on the key column, it is not drawn among the columns. The Data Table dock's **New Matrix Table...** asks for the key column name and type, the value type, and the row keys and column keys as comma-separated lists (the counts are only used when a list is empty). **Create and Save...** then asks for the file.
 
 ## Sort the view
 
@@ -371,7 +382,7 @@ func _get_cell_font_color(row: int, column: int) -> Color:
 
 ## Add and remove rows
 
-`Delete` and `Insert` do not change the table. In an editable grid they emit `rows_removal_requested(rows)` and `row_add_requested(row)`; the owner decides and changes the table. The grid then follows the table signals.
+`Delete` and `Insert` do not change the table. In an editable grid they emit `rows_removal_requested(rows)` and `row_add_requested(row)`; the caller decides and changes the table. The grid then follows the table signals.
 
 **GDScript**
 ```gdscript
@@ -427,6 +438,8 @@ grid->set_column_editable(0, false);
 ```
 
 A width of `0` measures again. `get_column_width()` returns the current width.
+
+The column menu entry **Use as Row Header** makes the column the key column of the table (`COLUMN_ACTION_ROW_HEADER`); a second use clears it. Only a `String` or `int` column can be used.
 
 ## Theme
 
