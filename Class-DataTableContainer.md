@@ -44,7 +44,7 @@ A [DataTableGrid](https://docs.godotengine.org/en/stable/classes/class_datatable
 
 **Editing:** the container applies edits itself unless the grid's `DataTableGrid.commit_edits` is `false`. Without `undo_redo` the grid writes cells and columns and the container adds and removes rows. With `undo_redo` the container records every cell, paste, row and column edit as one undo step and turns `DataTableGrid.commit_edits` off while the history is set. Without a history and with `DataTableGrid.commit_edits` turned off, nothing is changed: the container only emits `undo_requested` and `redo_requested`, and the owner (for example a dock with its own history) answers the grid's signals (`DataTableGrid.row_add_requested`, `DataTableGrid.rows_removal_requested`, `DataTableGrid.column_edit_requested`).
 
-**Paging:** `page_size` cuts the grid to pages of that many rows and the paging bar at the right of the status bar steps through them: first, previous, the shown range ("101-200 / 100,000"), next, last, and a list of page sizes (100, 500, 1000, All). Until `page_size` is set, the container shows all rows under 10,000 rows and pages of 1000 rows above. Sorting and filtering cover the whole table; the selection stays in table rows across pages. `Ctrl + Page Down` and `Ctrl + Page Up` in the grid step pages (not past the last page). The bar is hidden while the table has 100 rows or fewer and all rows are shown. `Ctrl + A` selects every row of the table, not only the shown page, and `Delete` or **Remove Rows** with selected rows on other pages asks first. When the status bar is too narrow, the page size list goes first, then first and last; the previous and next buttons and the range stay. The status text and the message clip with an ellipsis (the tooltip shows the whole text) and never widen the container.
+**Paging:** `page_size` cuts the grid to pages of that many rows and the paging bar at the right of the status bar steps through them: first, previous, the shown range ("101-200 / 100,000"), next, last, and a list of page sizes (100, 500, 1000, All). Every table starts with pages of 100 rows, whatever its size, because showing every row of a large table freezes the editor; `0` ("All" in the list) shows all rows when it is set on purpose. Sorting and filtering cover the whole table; the selection stays in table rows across pages. `Ctrl + Page Down` and `Ctrl + Page Up` in the grid step pages (not past the last page). The bar is hidden while the table has 100 rows or fewer and all rows are shown. `Ctrl + A` selects every row of the table, not only the shown page, and `Delete` or **Remove Rows** with selected rows on other pages asks first. When the status bar is too narrow, the page size list goes first, then first and last; the previous and next buttons and the range stay. The status text and the message clip with an ellipsis (the tooltip shows the whole text) and never widen the container.
 
 **Keys:** `Ctrl + F` focuses the search field, `Ctrl + G` asks for a row number and selects that row (as shown in the grid), `Ctrl + Z` undoes and `Ctrl + Shift + Z` (or `Ctrl + Y`) redoes. The keys work while the focus is inside the container; Undo and redo use the `ui_undo` and `ui_redo` input actions. The keys work while the focus is inside the container; all of them are left to a text field that has the focus. Controls you add as children of the container are not laid out; add them to `get_toolbar()` or `get_status_bar()`.
 
@@ -94,7 +94,7 @@ history.Dispose();
 |---|---|---|
 | `bool` | [editable](#editable) | `true` |
 | `int` | [page](#page) | `0` |
-| `int` | [page_size](#page_size) | `0` |
+| `int` | [page_size](#page_size) | `100` |
 | `bool` | [search_visible](#search_visible) | `true` |
 | `bool` | [status_bar_visible](#status_bar_visible) | `true` |
 | `DataTable` | [table](#table) |  |
@@ -152,14 +152,14 @@ Forwarded to `DataTableGrid.editable` of the grid.
 - `void set_page(value: int)`
 - `int get_page()`
 
-The shown page, from `0`. Values after the last page show the last page. Setting it while `page_size` is `0` (all rows on one page) does nothing and is not an error, because the automatic size can be `0` without the caller knowing. Scenes do not save it.
+The shown page, from `0`. Values after the last page show the last page. Setting it while `page_size` is `0` (all rows on one page) does nothing and is not an error, because `0` was set on purpose. Scenes do not save it.
 
 ### page_size
 `int` **page_size** = `0`
 - `void set_page_size(value: int)`
 - `int get_page_size()`
 
-The rows per page; `0` shows all rows. Forwarded to `DataTableGrid.row_limit` of the grid. Setting it turns off the automatic choice (all rows under 10,000 rows, 1000 per page above; once paged, a table goes back to all rows below 9,000 rows, so the size does not flap around the limit). A scene saves `page_size` only after it was set; `0` stays the automatic size when the scene loads.
+The rows per page (default `100`); `0` shows all rows, which freezes the editor on large tables, so set it only on purpose. Forwarded to `DataTableGrid.row_limit` of the grid. A scene saves it like any property.
 
 ### search_visible
 `bool` **search_visible** = `true`

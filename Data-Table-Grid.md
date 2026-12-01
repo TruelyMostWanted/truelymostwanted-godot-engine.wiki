@@ -185,7 +185,7 @@ grid.ensure_cell_visible(150000, 0)     # shows the page of that row
 
 var box := DataTableContainer.new()     # with a paging bar
 box.table = table
-box.page_size = 500                     # 0 = all; automatic until set: all under 10,000 rows, 1000 above
+box.page_size = 500                     # 0 = all; default 100
 box.page = 3
 print(box.get_page_count())
 ```
@@ -200,7 +200,7 @@ grid.EnsureCellVisible(150000, 0);      // shows the page of that row
 
 var box = new DataTableContainer();     // with a paging bar
 box.Table = table;
-box.PageSize = 500;                     // 0 = all; automatic until set: all under 10,000 rows, 1000 above
+box.PageSize = 500;                     // 0 = all; default 100
 box.Page = 3;
 GD.Print(box.GetPageCount());
 ```
@@ -219,7 +219,7 @@ box->set_page_size(500); // 0 = all
 box->set_page(3);
 ```
 
-`DataTableContainer` adds the paging bar at the right of its status bar: first, previous, the shown range (`101-200 / 100,000`), next, last, and the page size (100, 500, 1000, All). `Ctrl + Page Down` and `Ctrl + Page Up` in the grid step pages (not past the last page); `Page Up`, `Page Down`, `Home`, `End` and the arrow keys stay on the shown page. `row_range_changed` is emitted when the page changes. `Ctrl + A` selects every row of the table, not only the shown page (as a spreadsheet does) and `Ctrl + C` copies all of them; `Delete` or **Remove Rows** with selected rows on other pages asks first ("Remove 100,000 rows? 99,000 of them are on other pages."). If the selection is larger than the page, the status line says so (`100,000 selected (1,000 on this page)`); its numbers and the range use the thousands separator of the locale. A narrow status bar collapses the paging bar (the page size list goes first, then first and last; the range and the previous and next buttons stay) and clips the status text and the message with an ellipsis (the tooltip shows the whole text), so the bar never widens the container. The Data Table dock starts every file with the automatic page size: a size chosen for one file does not carry over to the next. The automatic size looks at the rows of the table, not the shown ones, and has a margin: a table pages above 10,000 rows and goes back to all rows below 9,000. A scene saves `page_size` only after it was set, and never `page`; a standalone `DataTableGrid` keeps its page inside the rows when rows are removed or the filter shrinks the view.
+`DataTableContainer` adds the paging bar at the right of its status bar: first, previous, the shown range (`101-200 / 100,000`), next, last, and the page size (100, 500, 1000, All). `Ctrl + Page Down` and `Ctrl + Page Up` in the grid step pages (not past the last page); `Page Up`, `Page Down`, `Home`, `End` and the arrow keys stay on the shown page. `row_range_changed` is emitted when the page changes. `Ctrl + A` selects every row of the table, not only the shown page (as a spreadsheet does) and `Ctrl + C` copies all of them; `Delete` or **Remove Rows** with selected rows on other pages asks first ("Remove 100,000 rows? 99,000 of them are on other pages."). If the selection is larger than the page, the status line says so (`100,000 selected (1,000 on this page)`); its numbers and the range use the thousands separator of the locale. A narrow status bar collapses the paging bar (the page size list goes first, then first and last; the range and the previous and next buttons stay) and clips the status text and the message with an ellipsis (the tooltip shows the whole text), so the bar never widens the container. The Data Table dock starts every file with pages of 100 rows: a size chosen for one file does not carry over to the next. A scene saves `page_size` like any property, and never `page`; a standalone `DataTableGrid` keeps its page inside the rows when rows are removed or the filter shrinks the view.
 
 ## Edit cells
 
