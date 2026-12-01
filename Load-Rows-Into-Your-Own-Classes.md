@@ -12,6 +12,7 @@ Load the rows of a table file (CSV, TSV, JSON, INI, XML, YAML, TOML, `.gdtable`,
 1\. [GDScript and C++](#gdscript-and-c)<br>
 &emsp;1.1\. [GDScript](#gdscript)<br>
 &emsp;1.2\. [C++ (module or GDExtension)](#c-module-or-gdextension)<br>
+&emsp;1.3\. [Hot reload](#hot-reload)<br>
 2\. [C#: DataTableRows<T>](#c-datatablerowst)<br>
 &emsp;2.1\. [Mark the class](#mark-the-class)<br>
 &emsp;2.2\. [Load and save](#load-and-save)<br>
@@ -86,6 +87,23 @@ reader->read_each_into(row.ptr(), callable_mp_static(&on_row)); // static bool o
 ```
 
 A native class gets its values through the setter of the property (a pointer call for int, float, bool); a setter that returns a value is called normally. A GDScript or C# class goes through `Object::set()`, so `set` setters and `_set()` run.
+
+In a GDExtension (godot-cpp), the same call reads into a typed array of your own native class. This is the code of the test folder `user-class-rows-gdextension` in the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/user-class-rows-gdextension):
+
+```cpp
+Array ShopItemNative::load_rows(const String &p_path) {
+	Array rows = Array(Array(), Variant::OBJECT, StringName("ShopItemNative"), Variant());
+	Error error = DataTable::load_array(p_path, rows);
+	ERR_FAIL_COND_V_MSG(error != OK, Array(), "load_array failed.");
+	return rows;
+}
+```
+
+godot-cpp has no 4.8 branch yet: build against `master` with the API dumped from this engine (`--dump-extension-api`).
+
+### Hot reload
+
+When a GDScript class gets a new property, the next `load_array()` fills it. Free the old rows first: a script cannot reload while instances exist.
 
 ## C#: DataTableRows<T>
 
