@@ -91,6 +91,8 @@ Ref<DataTable> copy = DataTable::create_from_bytes(bytes, DataTable::FORMAT_BINA
 
 ## As a resource
 
+![A .gdtable file open in the Data Table dock](images/Binary-Table-Format/gdtable-in-data-table-dock.png)
+
 A `.gdtable` file is a `DataTable` resource. `load()` returns the table, `ResourceSaver.save()` writes it, and the FileSystem dock lists the file, opens it in the [Data Table dock](Data-Tables) on double-click and offers "Open in Data Table Dock" in its context menu. Edits in the dock are saved with the file (the rows layout). The other table files (`.csv`, `.json`, ...) keep their own resource types; read them with `load_table()`.
 
 **GDScript**
@@ -151,7 +153,7 @@ PackedByteArray columns_bytes = items->to_bytes(DataTable::FORMAT_BINARY, option
 
 ## Read row by row
 
-[DataTableReader](Class-DataTableReader) reads a `.gdtable` file one row at a time. With the rows layout, memory is one row and a read buffer, not the size of the file.
+[DataTableReader](Class-DataTableReader) reads a `.gdtable` file one row at a time. Memory is one row and a read buffer (a small buffer per column with the columns layout), not the size of the file.
 
 **GDScript**
 ```gdscript
@@ -187,7 +189,8 @@ if (reader->open("user://items.gdtable") == OK) {
 }
 ```
 
-- A COLUMNS file, and any file of another format, is read whole once when the reader opens it.
+- A file of another format than binary, CSV and SQLite is read whole once when the reader opens it.
+- The reader of a COLUMNS file walks the file once when it opens it, to find where each column starts; a file whose columns do not fit fails then, before the first row.
 - A RAW file needs `open(path, options, schema)` with the RAW layout in the options.
 - `seek_row()` is cheap on the rows layout after the reader has passed a row (see the class page).
 
@@ -279,4 +282,13 @@ Works on Windows, Linux, macOS, Android, iOS and in the Web export. Files are re
 
 ## Measurements
 
-None taken yet.
+Machine: AMD Ryzen 9 9900X (12 cores), 64 GB RAM, Windows 11. Build: editor debug build with Mono. 100,000 rows of the 10-column Item table (ints, floats, a bool, four texts), median of 3 runs, one process per run.
+
+| Format | Load time | Load peak / resident |
+|---|---|---|
+| `.gdtable` rows | 21 ms | 1.6x |
+| `.gdtable` columns | 33 ms | 1.6x |
+| CSV | 330 ms | 11.2x |
+| `.res` | 1309 ms | 5.4x |
+
+`DataTableReader` reads all 100,000 rows with `read_row()` in 140 ms (rows) and 184 ms (columns); its memory stays below 1 MB for both layouts.

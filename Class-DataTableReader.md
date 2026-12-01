@@ -26,7 +26,7 @@ Reads a table file row by row.
 
 ## Description
 
-`DataTableReader` reads a table file in any [DataTable.Format](Data-Tables#formats) one row at a time, as a `Dictionary` of the present cells keyed by column name. `DataTable.FORMAT_BINARY` (rows layout), `DataTable.FORMAT_CSV` (through [CSVReader](Class-CSVReader)) and `DataTable.FORMAT_SQLITE` stream from the file: memory use is one row and a read buffer, not the size of the file. The other formats, and binary files in the columns layout, are read whole once when the reader opens them and then iterated.
+`DataTableReader` reads a table file in any [DataTable.Format](Data-Tables#formats) one row at a time, as a `Dictionary` of the present cells keyed by column name. `DataTable.FORMAT_BINARY` (both layouts), `DataTable.FORMAT_CSV` (through [CSVReader](Class-CSVReader)) and `DataTable.FORMAT_SQLITE` stream from the file: memory use is one row and a read buffer (a buffer per column for the columns layout), not the size of the file. The other formats are read whole once when the reader opens them and then iterated.
 
 The cells have the types of their columns, as with `DataTable.load()`: the types the file declares, or the types of the `DataTableSchema` passed to `open()`. Text cells of untyped columns (CSV) become numbers or bools with `SerializerOptions.infer_types`, cell by cell. A cell that does not convert to its column type is absent from the row.
 
