@@ -20,7 +20,8 @@ Reads a table file row by row.
 &emsp;3.8\. [read_into](#read_into)<br>
 &emsp;3.9\. [read_row](#read_row)<br>
 &emsp;3.10\. [read_rows](#read_rows)<br>
-&emsp;3.11\. [seek_row](#seek_row)
+&emsp;3.11\. [seek_row](#seek_row)<br>
+4\. [Example](#example)
 <!-- /toc -->
 
 ## Description
@@ -138,3 +139,43 @@ Reads up to `count` rows; fewer at the end of the file.
 `int seek_row(int row)`
 
 Moves to `row`, so the next [`read_row()`](#read_row) returns it. Binary rows jump to the nearest known 1024th row and read forward from there; formats that cannot seek are opened again and read forward. Returns `ERR_PARAMETER_RANGE_ERROR` if `row` is after the end; the reader then stays at its row. If the file cannot be read up to `row`, prints the error and closes the reader.
+
+## Example
+
+Read the rows of a RAW file with a schema:
+
+**GDScript**
+```gdscript
+var schema := DataTableSchema.create_from_dictionary({ "Id": TYPE_INT, "Name": TYPE_STRING })
+var options := SerializerOptions.new()
+options.binary_layout = SerializerOptions.TABLE_LAYOUT_RAW
+var reader := DataTableReader.new()
+if reader.open("user://items.raw.gdtable", options, schema) == OK:
+    var rows: Array[Dictionary] = reader.read_rows(100)
+    print(rows)
+```
+
+**C#**
+```csharp
+var schema = DataTableSchema.CreateFromDictionary(new Dictionary { { "Id", (int)Variant.Type.Int }, { "Name", (int)Variant.Type.String } });
+var options = new SerializerOptions { TableLayout = SerializerOptions.TableLayout.Raw };
+var reader = new DataTableReader();
+if (reader.Open("user://items.raw.gdtable", options, schema) == Error.Ok)
+{
+    var rows = reader.ReadRows(100);
+    GD.Print(rows.Length);
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<SerializerOptions> options;
+options.instantiate();
+options->set_binary_layout(SerializerOptions::TABLE_LAYOUT_RAW);
+Ref<DataTableSchema> schema;  // filled with the columns Id and Name
+Ref<DataTableReader> reader;
+reader.instantiate();
+if (reader->open("user://items.raw.gdtable", options, schema) == OK) {
+    TypedArray<Dictionary> rows = reader->read_rows(100);
+}
+```

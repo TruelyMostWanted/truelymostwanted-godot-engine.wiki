@@ -8,29 +8,30 @@ Writes XML text element by element.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Properties](#properties)<br>
-3\. [Methods](#methods)<br>
-4\. [Property descriptions](#property-descriptions)<br>
-&emsp;4.1\. [indent](#indent)<br>
-5\. [Method descriptions](#method-descriptions)<br>
-&emsp;5.1\. [add_attribute](#add_attribute)<br>
-&emsp;5.2\. [begin_element](#begin_element)<br>
-&emsp;5.3\. [clear](#clear)<br>
-&emsp;5.4\. [end_all](#end_all)<br>
-&emsp;5.5\. [end_element](#end_element)<br>
-&emsp;5.6\. [escape_attribute](#escape_attribute)<br>
-&emsp;5.7\. [escape_text](#escape_text)<br>
-&emsp;5.8\. [get_depth](#get_depth)<br>
-&emsp;5.9\. [get_output](#get_output)<br>
-&emsp;5.10\. [get_output_buffer](#get_output_buffer)<br>
-&emsp;5.11\. [is_valid_name](#is_valid_name)<br>
-&emsp;5.12\. [open](#open)<br>
-&emsp;5.13\. [open_buffer](#open_buffer)<br>
-&emsp;5.14\. [save](#save)<br>
-&emsp;5.15\. [write_cdata](#write_cdata)<br>
-&emsp;5.16\. [write_declaration](#write_declaration)<br>
-&emsp;5.17\. [write_element](#write_element)<br>
-&emsp;5.18\. [write_text](#write_text)
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Property descriptions](#property-descriptions)<br>
+&emsp;5.1\. [indent](#indent)<br>
+6\. [Method descriptions](#method-descriptions)<br>
+&emsp;6.1\. [add_attribute](#add_attribute)<br>
+&emsp;6.2\. [begin_element](#begin_element)<br>
+&emsp;6.3\. [clear](#clear)<br>
+&emsp;6.4\. [end_all](#end_all)<br>
+&emsp;6.5\. [end_element](#end_element)<br>
+&emsp;6.6\. [escape_attribute](#escape_attribute)<br>
+&emsp;6.7\. [escape_text](#escape_text)<br>
+&emsp;6.8\. [get_depth](#get_depth)<br>
+&emsp;6.9\. [get_output](#get_output)<br>
+&emsp;6.10\. [get_output_buffer](#get_output_buffer)<br>
+&emsp;6.11\. [is_valid_name](#is_valid_name)<br>
+&emsp;6.12\. [open](#open)<br>
+&emsp;6.13\. [open_buffer](#open_buffer)<br>
+&emsp;6.14\. [save](#save)<br>
+&emsp;6.15\. [write_cdata](#write_cdata)<br>
+&emsp;6.16\. [write_declaration](#write_declaration)<br>
+&emsp;6.17\. [write_element](#write_element)<br>
+&emsp;6.18\. [write_text](#write_text)
 <!-- /toc -->
 
 ## Description
@@ -77,6 +78,11 @@ writer.Save("user://inventory.xml");
 The methods return `OK` on success, or an error (and print it) if a call does not fit the document, for example [`add_attribute()`](#add_attribute) after a child element, or a second root element.
 
 See the guide [Record readers and writers](Record-Readers-And-Writers).
+
+## Tutorials
+
+- [Guide: Text-Serialization](Text-Serialization)
+- [Guide: Record readers and writers](Record-Readers-And-Writers)
 
 ## Properties
 
