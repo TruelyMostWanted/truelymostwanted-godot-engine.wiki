@@ -188,6 +188,9 @@
 **Editor**
 - [Folder Colors](Folder-Colors)
 
+**UI**
+- [Container Separation](Container-Separation)
+
 **Scripting and UI**
 - [Callable Server](Callable-Server)
 
@@ -222,6 +225,7 @@
 - [AudioStreamWAV](Class-AudioStreamWAV)
 - [CallableButton](Class-CallableButton)
 - [CallableServer](Class-CallableServer)
+- [Container separation properties](Class-Container-Separation-Properties)
 - [Camera3DSettings](Class-Camera3DSettings)
 - [Camera3DSettingsServer](Class-Camera3DSettingsServer)
 - [CSV](Class-CSV)
