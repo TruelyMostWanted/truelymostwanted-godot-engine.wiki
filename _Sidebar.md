@@ -61,6 +61,7 @@
   - [Data Tables](Data-Tables)
   - [Data Grid](Data-Table-Grid)
   - [Data Formats Tree Model](Data-Formats-Tree-Model)
+  - [Binary Table Format](Binary-Table-Format)
 - Inspector
   - [Data File Inspector](Data-File-Inspector)
 - Docks
@@ -218,6 +219,7 @@
 - [DataTableColumn](Class-DataTableColumn)
 - [DataTableContainer](Class-DataTableContainer)
 - [DataTableGrid](Class-DataTableGrid)
+- [DataTableReader](Class-DataTableReader)
 - [DataTableSchema](Class-DataTableSchema)
 - [DataTableValidation](Class-DataTableValidation)
 - [DataTableValidationOptions](Class-DataTableValidationOptions)

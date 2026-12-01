@@ -290,7 +290,7 @@ A table is saved and loaded in the format of its file extension. Every format ke
 | YAML | `.yaml`, `.yml` | `Items:` with a list | |
 | TOML | `.toml` | `[[Items]]` | |
 | SQLite | `.db`, `.sqlite` | `CREATE TABLE` and one `INSERT` per row | `sqlite_mode` replaces or appends; several tables per file |
-| Binary | | not yet (#528) | `get_format_issue()` says so |
+| Binary | `.gdtable` | a binary image: header, column types, rows or columns | [Binary table format](Binary-Table-Format); `binary_layout` picks the layout |
 
 - `to_text(format)` and `to_bytes(format)` return the table in a format; `create_from_text()` and `create_from_bytes()` read one back. Pass the schema to get the column types.
 - `save(path)` and `load(path)` use the extension; `load_table(path, schema)` returns a new table.
@@ -656,6 +656,7 @@ history.Dispose();
 
 - [DataTable](Class-DataTable), [DataTableSchema](Class-DataTableSchema), [DataTableColumn](Class-DataTableColumn) and [DataTableValidation](Class-DataTableValidation) class references
 - [Data schemas](Data-Schemas): the rules of the columns
+- [Binary table format](Binary-Table-Format): the `.gdtable` file, layouts and byte layout
 - [CSV](CSV): the CSV resource
 - Limit: `find_row()` fills its index in a const method, so it is not safe to call from several threads at once.
 - Issue: [#478](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/478)

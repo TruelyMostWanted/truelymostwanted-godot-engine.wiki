@@ -14,22 +14,24 @@ Typed options of the text formats of [ResourceTextSerializer](https://docs.godot
 &emsp;4.1\. [enum IniValueStyle](#enum-inivaluestyle)<br>
 &emsp;4.2\. [enum XmlCellStyle](#enum-xmlcellstyle)<br>
 &emsp;4.3\. [enum SqliteMode](#enum-sqlitemode)<br>
+&emsp;4.4\. [enum TableLayout](#enum-tablelayout)<br>
 5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [csv_delimiter](#csv_delimiter)<br>
-&emsp;5.2\. [csv_headers](#csv_headers)<br>
-&emsp;5.3\. [defaults](#defaults)<br>
-&emsp;5.4\. [enums_as_names](#enums_as_names)<br>
-&emsp;5.5\. [full_precision_floats](#full_precision_floats)<br>
-&emsp;5.6\. [include_type_marker](#include_type_marker)<br>
-&emsp;5.7\. [indent](#indent)<br>
-&emsp;5.8\. [infer_types](#infer_types)<br>
-&emsp;5.9\. [ini_list_separator](#ini_list_separator)<br>
-&emsp;5.10\. [ini_value_style](#ini_value_style)<br>
-&emsp;5.11\. [json_root_key](#json_root_key)<br>
-&emsp;5.12\. [sort_keys](#sort_keys)<br>
-&emsp;5.13\. [sqlite_mode](#sqlite_mode)<br>
-&emsp;5.14\. [xml_cell_style](#xml_cell_style)<br>
-&emsp;5.15\. [xml_declaration](#xml_declaration)
+&emsp;5.1\. [binary_layout](#binary_layout)<br>
+&emsp;5.2\. [csv_delimiter](#csv_delimiter)<br>
+&emsp;5.3\. [csv_headers](#csv_headers)<br>
+&emsp;5.4\. [defaults](#defaults)<br>
+&emsp;5.5\. [enums_as_names](#enums_as_names)<br>
+&emsp;5.6\. [full_precision_floats](#full_precision_floats)<br>
+&emsp;5.7\. [include_type_marker](#include_type_marker)<br>
+&emsp;5.8\. [indent](#indent)<br>
+&emsp;5.9\. [infer_types](#infer_types)<br>
+&emsp;5.10\. [ini_list_separator](#ini_list_separator)<br>
+&emsp;5.11\. [ini_value_style](#ini_value_style)<br>
+&emsp;5.12\. [json_root_key](#json_root_key)<br>
+&emsp;5.13\. [sort_keys](#sort_keys)<br>
+&emsp;5.14\. [sqlite_mode](#sqlite_mode)<br>
+&emsp;5.15\. [xml_cell_style](#xml_cell_style)<br>
+&emsp;5.16\. [xml_declaration](#xml_declaration)
 <!-- /toc -->
 
 ## Description
@@ -84,6 +86,7 @@ Formats with options of their own extend this class (for example `class_name MyF
 | Type | Name | Default |
 |---|---|---|
 | `String` | [csv_delimiter](#csv_delimiter) | `","` |
+| `TableLayout` | [binary_layout](#binary_layout) | `0` |
 | `bool` | [csv_headers](#csv_headers) | `true` |
 | `Resource` | [defaults](#defaults) |  |
 | `bool` | [enums_as_names](#enums_as_names) | `true` |
@@ -125,7 +128,23 @@ Formats with options of their own extend this class (for example `class_name MyF
 | `SQLITE_MODE_APPEND` | 1 | Create the table if it is missing and insert the rows. |
 | `SQLITE_MODE_MAX` | 2 | The number of SQLite modes. |
 
+### enum TableLayout
+
+| Constant | Value | Description |
+|---|---|---|
+| `TABLE_LAYOUT_ROWS` | 0 | Binary `.gdtable`: one row after another. Default. Can be read row by row from a file stream. |
+| `TABLE_LAYOUT_COLUMNS` | 1 | Binary `.gdtable`: one column after another. The reader needs the row count, so no streaming. |
+| `TABLE_LAYOUT_RAW` | 2 | Binary, no header: only the values. The reader needs the schema (or the class) for the columns. |
+| `TABLE_LAYOUT_MAX` | 3 | The number of table layouts. |
+
 ## Property Descriptions
+
+### binary_layout
+`TableLayout` **binary_layout** = `0`
+- `void set_binary_layout(value: TableLayout)`
+- `TableLayout get_binary_layout()`
+
+Layout of a binary table (`DataTable.FORMAT_BINARY`, `.gdtable`) that `DataTable.save()` or `to_bytes()` writes: `TABLE_LAYOUT_ROWS`, `TABLE_LAYOUT_COLUMNS` or `TABLE_LAYOUT_RAW`. Readers take ROWS and COLUMNS from the file header; RAW needs this option set when reading. See [Binary table format](Binary-Table-Format#layouts).
 
 ### csv_delimiter
 `String` **csv_delimiter** = `","`

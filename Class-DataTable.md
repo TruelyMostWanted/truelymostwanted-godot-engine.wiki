@@ -222,7 +222,7 @@ Emitted after `count` rows starting at `row` were removed.
 | `FORMAT_XML` | 3 | XML: a root element with one element per row. |
 | `FORMAT_YAML` | 4 | YAML: the table name with a list of records (module `yaml`). |
 | `FORMAT_TOML` | 5 | TOML: an array of tables (module `toml`). |
-| `FORMAT_BINARY` | 6 | Binary table file. Has no codec yet. |
+| `FORMAT_BINARY` | 6 | Binary table file (`.gdtable`) with rows, column types and absent cells; see [Binary table format](Binary-Table-Format). |
 | `FORMAT_SQLITE` | 7 | SQLite: a table of a database (`.db`, `.sqlite`); as text an SQL script (module `sqlite`). |
 | `FORMAT_MAX` | 8 | The number of formats. |
 
