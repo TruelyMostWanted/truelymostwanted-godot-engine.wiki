@@ -21,7 +21,7 @@ Reads a table file row by row.
 &emsp;3.9\. [open](#open)<br>
 &emsp;3.10\. [read_columns](#read_columns)<br>
 &emsp;3.11\. [read_each_into](#read_each_into)<br>
-&emsp;3.12\. [read_into](#read_into)<br>
+&emsp;3.12\. [read_object](#read_object)<br>
 &emsp;3.13\. [read_row](#read_row)<br>
 &emsp;3.14\. [read_rows](#read_rows)<br>
 &emsp;3.15\. [seek_row](#seek_row)<br>
@@ -75,9 +75,9 @@ See the guide [Record readers and writers](Record-Readers-And-Writers).
 | int | [open](#open)(String path, SerializerOptions options = null, DataTableSchema schema = null) |
 | Array | [read_columns](#read_columns)(count: int) |
 | int | [read_each_into](#read_each_into)(Object target, Callable callback, count: int = -1) |
-| int | [read_into](#read_into)(Object target) |
+| int | [read_object](#read_object)(target: Object) |
 | Dictionary | [read_row](#read_row)() |
-| Dictionary[] | [read_rows](#read_rows)(int count) |
+| int | [read_rows](#read_rows)(table: DataTable, max_rows: int = 4096, max_usec: int = 0) |
 | int | [seek_row](#seek_row)(int row) |
 
 ## Method descriptions
@@ -168,11 +168,11 @@ Reads up to `count` rows (fewer at the end of the file) as one array per column,
 
 Reads the remaining rows (at most `count`, `-1` for all) into the **one** object `target` and calls `callback(target)` after each row. This allocates no object per row. **Do not keep `target`** (or let the callback store it): the next row overwrites its properties, so copy what you need. A cell the row does not have resets its property to the value it had before the first row. If the callback returns `true`, reading stops after that row. Returns the number of rows read.
 
-### read_into
+### read_object
 
-`int read_into(Object target)`
+`int read_object(target: Object)`
 
-Reads the next row and sets the property of `target` of each present cell (cells without a property are ignored). Returns `ERR_FILE_EOF` at the end.
+Reads the next row and sets the property of `target` for each cell that is present in the row (cells without a property are ignored). Returns `ERR_FILE_EOF` at the end of the file.
 
 ### read_row
 
@@ -182,9 +182,9 @@ Reads the next row: the present cells keyed by column name. Returns an empty [Di
 
 ### read_rows
 
-`Dictionary[] read_rows(int count)`
+`int read_rows(table: DataTable, max_rows: int = 4096, max_usec: int = 0)`
 
-Reads up to `count` rows; fewer at the end of the file.
+Reads up to `max_rows` rows into `table`, and stops after `max_usec` microseconds if that is greater than `0`. Missing columns are added; their types follow the cells (an int and a float give a float, a number or bool with a String gives a String) and are set before the rows arrive. Each call emits one `rows_inserted` signal of `DataTable`. Returns `OK` when more rows follow, `ERR_FILE_EOF` at the end, or the error code of a read error; the rows read before an error stay in `table` and the reader closes.
 
 ### seek_row
 
@@ -203,8 +203,10 @@ var options := SerializerOptions.new()
 options.binary_layout = SerializerOptions.TABLE_LAYOUT_RAW
 var reader := DataTableReader.new()
 if reader.open("user://items.raw.gdtable", options, schema) == OK:
-    var rows: Array[Dictionary] = reader.read_rows(100)
-    print(rows)
+    var table := DataTable.new()
+    while reader.read_rows(table, 100) == OK:
+        pass
+    print(table.get_row_count())
 ```
 
 **C#**
@@ -214,8 +216,11 @@ var options = new SerializerOptions { TableLayout = SerializerOptions.TableLayou
 var reader = new DataTableReader();
 if (reader.Open("user://items.raw.gdtable", options, schema) == Error.Ok)
 {
-    var rows = reader.ReadRows(100);
-    GD.Print(rows.Length);
+    var table = new DataTable();
+    while (reader.ReadRows(table, 100) == Error.Ok)
+    {
+    }
+    GD.Print(table.GetRowCount());
 }
 ```
 
@@ -225,10 +230,14 @@ Ref<SerializerOptions> options;
 options.instantiate();
 options->set_binary_layout(SerializerOptions::TABLE_LAYOUT_RAW);
 Ref<DataTableSchema> schema;  // filled with the columns Id and Name
+Ref<DataTable> table;
+table.instantiate();
 Ref<DataTableReader> reader;
 reader.instantiate();
 if (reader->open("user://items.raw.gdtable", options, schema) == OK) {
-    TypedArray<Dictionary> rows = reader->read_rows(100);
+    while (reader->read_rows(table, 100) == OK) {
+    }
+    UtilityFunctions::print(table->get_row_count());
 }
 ```
 

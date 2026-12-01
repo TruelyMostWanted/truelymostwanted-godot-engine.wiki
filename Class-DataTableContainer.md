@@ -11,8 +11,10 @@ A [DataTableGrid](https://docs.godotengine.org/en/stable/classes/class_datatable
 2\. [Properties](#properties)<br>
 3\. [Methods](#methods)<br>
 4\. [Signals](#signals)<br>
-&emsp;4.1\. [redo_requested()](#redo_requested)<br>
-&emsp;4.2\. [undo_requested()](#undo_requested)<br>
+&emsp;4.1\. [load_finished(error: int)](#load_finishederror-int)<br>
+&emsp;4.2\. [load_progressed(progress: float)](#load_progressedprogress-float)<br>
+&emsp;4.3\. [redo_requested()](#redo_requested)<br>
+&emsp;4.4\. [undo_requested()](#undo_requested)<br>
 5\. [Enumerations](#enumerations)<br>
 &emsp;5.1\. [enum ToolbarButton (bitfield)](#enum-toolbarbutton-bitfield)<br>
 6\. [Property Descriptions](#property-descriptions)<br>
@@ -27,15 +29,19 @@ A [DataTableGrid](https://docs.godotengine.org/en/stable/classes/class_datatable
 &emsp;6.9\. [undo_redo](#undo_redo)<br>
 7\. [Method Descriptions](#method-descriptions)<br>
 &emsp;7.1\. [_get_status_text](#_get_status_text)<br>
-&emsp;7.2\. [get_grid](#get_grid)<br>
-&emsp;7.3\. [get_page_count](#get_page_count)<br>
-&emsp;7.4\. [get_status_bar](#get_status_bar)<br>
-&emsp;7.5\. [get_toolbar](#get_toolbar)<br>
-&emsp;7.6\. [set_empty_text](#set_empty_text)<br>
-&emsp;7.7\. [set_redo_enabled](#set_redo_enabled)<br>
-&emsp;7.8\. [set_status_message](#set_status_message)<br>
-&emsp;7.9\. [set_undo_enabled](#set_undo_enabled)<br>
-&emsp;7.10\. [update_status](#update_status)
+&emsp;7.2\. [cancel_load](#cancel_load)<br>
+&emsp;7.3\. [get_grid](#get_grid)<br>
+&emsp;7.4\. [get_load_progress](#get_load_progress)<br>
+&emsp;7.5\. [get_page_count](#get_page_count)<br>
+&emsp;7.6\. [get_status_bar](#get_status_bar)<br>
+&emsp;7.7\. [get_toolbar](#get_toolbar)<br>
+&emsp;7.8\. [is_loading](#is_loading)<br>
+&emsp;7.9\. [load_table](#load_table)<br>
+&emsp;7.10\. [set_empty_text](#set_empty_text)<br>
+&emsp;7.11\. [set_redo_enabled](#set_redo_enabled)<br>
+&emsp;7.12\. [set_status_message](#set_status_message)<br>
+&emsp;7.13\. [set_undo_enabled](#set_undo_enabled)<br>
+&emsp;7.14\. [update_status](#update_status)
 <!-- /toc -->
 
 ## Description
@@ -107,10 +113,14 @@ history.Dispose();
 | Return | Signature |
 |---|---|
 | `String` | [_get_status_text](#_get_status_text)() virtual const |
+| `void` | [cancel_load](#cancel_load)() |
 | `DataTableGrid` | [get_grid](#get_grid)() const |
+| `float` | [get_load_progress](#get_load_progress)() const |
 | `int` | [get_page_count](#get_page_count)() const |
 | `HBoxContainer` | [get_status_bar](#get_status_bar)() const |
 | `HBoxContainer` | [get_toolbar](#get_toolbar)() const |
+| `bool` | [is_loading](#is_loading)() const |
+| `Error` | [load_table](#load_table)(path: `String`, schema: `DataTableSchema` = null, options: `SerializerOptions` = null) |
 | `void` | [set_empty_text](#set_empty_text)(text: `String`) |
 | `void` | [set_redo_enabled](#set_redo_enabled)(enabled: `bool`) |
 | `void` | [set_status_message](#set_status_message)(text: `String`) |
@@ -118,6 +128,14 @@ history.Dispose();
 | `void` | [update_status](#update_status)() |
 
 ## Signals
+
+### load_finished(error: int)
+
+Emitted when `load_table()` ends: `OK` when all rows are loaded, `ERR_SKIP` when cancelled with `cancel_load()`, or the read error. The rows read before an error or a cancel stay in `table`.
+
+### load_progressed(progress: float)
+
+Emitted after each chunk of rows of `load_table()`, with the progress from `0.0` to `1.0` (see `get_load_progress()`).
 
 ### redo_requested()
 
@@ -210,10 +228,20 @@ The history that records the edits, or `null` for none (the default). While it i
 
 Override to change the text on the left of the status bar. The default is `"12 / 340 rows, 2 selected"`: the rows the grid shows (see `DataTableGrid.get_shown_row_count()`), the rows of the table and the selected rows, with the thousands separated for the locale (`100,000`). If more rows are selected than the shown page holds, it adds the count on the page: `"100,000 / 100,000 rows, 100,000 selected (1,000 on this page)"`. It is rebuilt when the selection, the filter or the rows of the table change.
 
+### cancel_load
+`void` **cancel_load**()
+
+Stops the running `load_table()`. The rows read so far stay in `table`, and `load_finished` is emitted with `ERR_SKIP`. Does nothing if no load is running.
+
 ### get_grid
 `DataTableGrid` **get_grid**() const
 
 Returns the grid. Connect to its signals and set its properties (`DataTableGrid.select_mode`, `DataTableGrid.column_edit`, ...) as for a grid on its own. Do not set its `DataTableGrid.table`; use `table` so the status stays in sync.
+
+### get_load_progress
+`float` **get_load_progress**() const
+
+Returns the progress of the running `load_table()` from `0.0` to `1.0`, by bytes or by rows, as the file allows. YAML, TOML, INI and XML are parsed as a whole, so the progress stays `0.0` until the parse ends. Returns `1.0` after the load has finished.
 
 ### get_page_count
 `int` **get_page_count**() const
@@ -229,6 +257,16 @@ Returns the status bar. It holds the status text, the row field of `Ctrl + G`, t
 `HBoxContainer` **get_toolbar**() const
 
 Returns the toolbar. It holds the four built-in buttons (shown as set in `toolbar_buttons`); children you add come after them.
+
+### is_loading
+`bool` **is_loading**() const
+
+Returns `true` while a `load_table()` runs. The table is not editable or sortable until `load_finished` is emitted.
+
+### load_table
+`Error` **load_table**(path: `String`, schema: `DataTableSchema` = null, options: `SerializerOptions` = null)
+
+Loads the file at `path` in the background into a new `table`: a worker thread opens it with a `DataTableReader` and reads chunks of 4096 rows; the first rows show after the first chunk. Returns `ERR_FILE_NOT_FOUND` or `ERR_FILE_UNRECOGNIZED` at once, before a running load is touched. Every other result, also an error of opening the file, comes with `load_finished`. A running load is cancelled first (`load_finished` with `ERR_SKIP`); setting `table` cancels it too. While loading, the grid is not editable or sortable, search is read-only, and Esc calls `cancel_load()`. Web builds without threads load 4 ms per frame on the main thread.
 
 ### set_empty_text
 `void` **set_empty_text**(text: `String`)

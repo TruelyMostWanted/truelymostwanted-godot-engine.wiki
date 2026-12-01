@@ -40,13 +40,16 @@ The snippets below are in the test-project folder [`data-tables`](https://github
 15\. [Grid: header editing, filter, drops and enums](#grid-header-editing-filter-drops-and-enums)<br>
 16\. [Container: toolbar, search, status bar and undo](#container-toolbar-search-status-bar-and-undo)<br>
 17\. [Saving to .res and .tres](#saving-to-res-and-tres)<br>
-18\. [Platforms](#platforms)<br>
-19\. [Further](#further)<br>
-20\. [Measurements](#measurements)<br>
-&emsp;20.1\. [Text columns (#530)](#text-columns-530)<br>
-&emsp;20.2\. [Arrays (#497)](#arrays-497)<br>
-&emsp;20.3\. [Row header and matrix tables (#552)](#row-header-and-matrix-tables-552)<br>
-&emsp;20.4\. [Saving to .res and .tres](#saving-to-res-and-tres-1)
+18\. [Load large tables in the background](#load-large-tables-in-the-background)<br>
+&emsp;18.1\. [In the editor](#in-the-editor-1)<br>
+19\. [Platforms](#platforms)<br>
+20\. [Further](#further)<br>
+21\. [Measurements](#measurements)<br>
+&emsp;21.1\. [Text columns (#530)](#text-columns-530)<br>
+&emsp;21.2\. [Arrays (#497)](#arrays-497)<br>
+&emsp;21.3\. [Row header and matrix tables (#552)](#row-header-and-matrix-tables-552)<br>
+&emsp;21.4\. [Saving to .res and .tres](#saving-to-res-and-tres-1)<br>
+&emsp;21.5\. [Background loading (#554)](#background-loading-554)
 <!-- /toc -->
 
 ## Create a table
@@ -818,6 +821,82 @@ ResourceSaver::save(table, "user://table.res");
 Ref<DataTable> loaded = ResourceLoader::load("user://table.res");
 ```
 
+## Load large tables in the background
+
+- `DataTableContainer.load_table(path)` fills a new `table` in the background: a worker thread opens and reads the file in chunks of 4096 rows.
+- The first rows show after the first chunk. While loading, the grid is not editable or sortable, search is read-only, and Esc calls `cancel_load()`.
+- Signals: `load_progressed(progress)` after each chunk, `load_finished(error)` at the end.
+- Use it for files too large to load in one step in a frame (large CSV, JSON or `.gdtable`).
+- Use `DataTableReader.read_rows()` in your own loop when you process rows without a grid.
+- Without threads (Web), the table loads 4 ms per frame on the main thread.
+
+![Data Table dock while a large file loads](images/Data-Tables/large-file-loading.png)
+
+### In the editor
+
+- A JSON, CSV, YAML, TOML, INI or XML file larger than `application/data_tables/document_limit_mb` (4 MiB) opens read-only in the Data Table dock and loads in the background. This applies to the FileSystem dock, Quick Open, Find in Files, File > Open in the Script editor, drag and drop, and restored tabs.
+- FileSystem > "Open as Text" opens it there too, with a note that the file is too large for the text editor.
+- Editing and saving such files come with #555.
+
+![Loaded large file, read-only](images/Data-Tables/large-file-read-only.png)
+
+**GDScript**
+```gdscript
+var box := DataTableContainer.new()
+add_child(box)
+box.load_progressed.connect(func(progress: float) -> void: print("%d %%" % (progress * 100)))
+box.load_finished.connect(func(error: int) -> void: print("finished: ", error_string(error)))
+if box.load_table("user://items.csv") != OK:
+	print("cannot open the file")
+```
+
+```gdscript
+var reader := DataTableReader.new()
+var table := DataTable.new()
+reader.open("user://items.gdtable")
+while reader.read_rows(table, 4096, 4000) == OK:
+	pass # about 4 ms per call; the table holds the rows so far
+```
+
+**C#**
+```csharp
+var box = new DataTableContainer();
+AddChild(box);
+box.LoadFinished += (error) => GD.Print("finished: ", error);
+box.LoadTable("user://items.csv");
+```
+
+```csharp
+var reader = new DataTableReader();
+var table = new DataTable();
+reader.Open("user://items.gdtable");
+while (reader.ReadRows(table, 4096, 4000) == Error.Ok)
+{
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+DataTableContainer *box = memnew(DataTableContainer);
+add_child(box);
+box->connect("load_finished", callable_mp(this, &MyNode::_on_load_finished));
+box->load_table("user://items.csv");
+```
+
+```cpp
+Ref<DataTableReader> reader;
+reader.instantiate();
+Ref<DataTable> table;
+table.instantiate();
+reader->open("user://items.gdtable");
+while (reader->read_rows(table, 4096, 4000) == OK) {
+}
+```
+
+- `load_finished(OK)`: all rows are loaded.
+- `load_finished(ERR_SKIP)`: cancelled with `cancel_load()`; the rows read so far stay in `table`.
+- Any other error: the rows before the error stay in `table`.
+
 ## Platforms
 
 `DataTable` is plain core code without threads or files: it works on Windows, Linux, macOS, Android, iOS and in the Web export.
@@ -895,3 +974,18 @@ Machine and build type (Windows, editor `dev_build` or template_release) go with
 | .res save peak | 201.9 MB | 201.9 MB |
 | .res save over resting | 65.6 MB | 65.6 MB |
 | .res load | ~30 ms | 27-28 ms |
+
+### Background loading (#554)
+
+Windows 11 desktop, `editor.x86_64.mono` dev build (`build.ps1`), headless, worker path, one process per case, 2 runs each. 5 columns (int, String, float, int, bool). The first frame includes the `load_table()` call; headless frame pacing is about 16 ms.
+
+| Case | File | Expected first frame | Measured first frame | Expected longest frame | Measured longest frame | Measured total | Memory (final / peak) |
+|---|---|---|---|---|---|---|---|
+| CSV 10 000 rows | 294 KiB | < 50 ms | 19 ms | < 33 ms | 19 ms | 34-35 ms | 1.9 / 2.3 MiB |
+| CSV 100 000 rows | 3.2 MiB | < 100 ms | 20-22 ms | < 33 ms | 20-22 ms | 194-195 ms | 7.1 / 7.6 MiB |
+| JSON 10 000 rows | 694 KiB | < 50 ms | 19-21 ms | < 33 ms | 19-21 ms | 35-36 ms | 1.9 / 2.3 MiB |
+| JSON 100 000 rows | 7.1 MiB | < 100 ms | 20 ms | < 33 ms | 20 ms | 339 ms | 7.1 / 7.6 MiB |
+
+- `load_table()` returns in under 1 ms (expected < 2 ms; measured 0.4-0.9 ms). Before the file opened on the worker it took 7-18 ms on the main thread.
+- The peak is 1.07x the final table, under the expected 2x.
+- YAML, TOML, INI and XML files that are parsed as a whole parse on the worker too. The status says "Reading" and the progress stays at 0 until the parse ends.
