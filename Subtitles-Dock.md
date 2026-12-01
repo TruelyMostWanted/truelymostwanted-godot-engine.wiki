@@ -19,17 +19,20 @@ The Inspector of a `Subtitle` is a read-only preview (summary, problems, the seg
 8\. [Timing tools](#timing-tools)<br>
 9\. [Problems](#problems)<br>
 10\. [Video](#video)<br>
-11\. [Saving, undo and changes on disk](#saving-undo-and-changes-on-disk)<br>
-12\. [From scripts](#from-scripts)<br>
-13\. [Platforms](#platforms)<br>
-14\. [Further](#further)<br>
-15\. [Measurements](#measurements)
+11\. [Dialogue lines and video cutscenes](#dialogue-lines-and-video-cutscenes)<br>
+12\. [Saving, undo and changes on disk](#saving-undo-and-changes-on-disk)<br>
+13\. [From scripts](#from-scripts)<br>
+14\. [Platforms](#platforms)<br>
+15\. [Further](#further)<br>
+16\. [Measurements](#measurements)
 <!-- /toc -->
 
 ## Opening the dock
 
 - **A subtitle:** the dock opens by itself when you open a subtitle file (`.srt`, `.vtt`, `.ttml`, `.ass`, `.sbv`) or a `Subtitle` resource (`.tres`) in the FileSystem dock.
 - **An audio or video stream with a subtitle** (its `subtitle_path`, or a sidecar `.srt`/`.vtt` with the same name next to it, such as `voice/intro.wav` and `voice/intro.srt`, see [Subtitle Player](Subtitle-Player)): open the subtitle file, and the dock opens with the subtitle and the stream next to it. A stream on its own does not open the dock, so browsing voice lines never takes over the bottom panel.
+- **A dialogue line:** select a `DialogueLineNode` with a voice in the FlowGraph dock. The dock opens the line's voice and its subtitle, or starts a new subtitle from the line text. See [Dialogue lines and video cutscenes](#dialogue-lines-and-video-cutscenes).
+- **A video cutscene:** open a `Cutscene` with a `video_path` in the FileSystem dock (or select it in the Inspector). The dock opens the video and its subtitle, or an empty subtitle for it.
 
 The dock also opens for a subtitle that is built into a scene or another resource. It stays open while you inspect other things (for example a segment you double-clicked), and opening the same subtitle again keeps your selection, zoom and playhead. It closes with its close button, or when its file is deleted. **Editor > Editor Settings > Shortcuts > Bottom Panels > Toggle Subtitles Dock** toggles it.
 
@@ -139,7 +142,7 @@ The **Timing** menu of the toolbar (Split and Merge also have their own toolbar 
 
 Each tool is one undo step. Below, a shift moved a segment before 0:00: the dock lists it under the problems and says so in a notification.
 
-![The Subtitles dock after a shift: the Timing menu in the toolbar, the problem list on the right and the notification at the bottom](images/Subtitles-Dock/dock-timing-tools.png)
+![The Shift dialog of the Timing menu: move the selected segments or all segments by a time](images/Subtitles-Dock/dock-timing-tools.png)
 
 ## Problems
 
@@ -152,6 +155,97 @@ The **Problems** tab of the side panel shows every problem that `Subtitle.valida
 Pick a `VideoStream` (for example an `.ogv` file) in the stream field, or open a subtitle with a video of the same name. The picture shows left of the timeline with the segments at the playhead over it, as a player would show them. **Play** plays the video with its sound (**Mute** below the picture silences it); when paused, the picture follows the playhead while you scrub, select rows or jump to problems. While you scrub, the picture updates a dozen times per second and shows the exact frame when you let go. A hidden dock frees the video decoder. Spotting with I, O and N works the same as with audio. A video has no waveform.
 
 ![A video stream in the dock: the picture left of the timeline, and the notice that the subtitle file changed on disk and was reloaded](images/Subtitles-Dock/dock-video-reload.png)
+
+## Dialogue lines and video cutscenes
+
+The subtitle of a line or a video cutscene is a normal subtitle file next to its voice or video, the file a `SubtitlePlayer` finds by itself (the `subtitle_path` of the stream, else `.srt` or `.vtt` with the same name, see [Subtitle Player](Subtitle-Player)). The dock finds that file and times it against the voice or the picture. Nothing points from the line or the cutscene to the subtitle file, so nothing has to be kept in sync.
+
+**A line with a recorded voice** (`voice_path`): the dock shows the waveform of the voice.
+
+![A dialogue line with a recorded voice: the new subtitle starts from the line text](images/Subtitles-Dock/dialogue-line-voice.png)
+
+- If the voice already has a subtitle, the dock opens it.
+- If not, the dock starts from the line text: one segment with the speaker, the text and the length of the voice (`DialogueLineNode.to_subtitle()`). The file name in the toolbar shows where it will be saved, for example `anna_ready.srt (new)`. The first **Save** writes it next to the voice (`voice/anna_ready.ogg` → `voice/anna_ready.srt`), and from then on it is a normal subtitle file.
+- Split the segment at the pauses (**Split**, or spot new segments with I and O) to show a long line in parts.
+
+**A line spoken by text to speech** (no `voice_path`, the speaker has a `tts_persona`, see [Dialogue Speakers](Dialogue-Speakers)): the dock shows the line text as one segment, and **Play** speaks it with the speaker's persona while the playhead runs (the speech ends **Play**, not the estimated length), so you hear the line and see how long it takes. There is nothing to save: speech engines do not tell the timing of the words on every platform, and players can change the speed of a persona, so a TTS line shows its text while it is spoken. **Save** is disabled and the status line says why. A line without any voice does not open the dock.
+
+**A video cutscene** (`Cutscene` with `video_path`): the dock shows the picture of the video left of the timeline, as for any video (see [Video](#video)). If the video has no subtitle yet, the dock starts with an empty one; spot the segments against the picture and the sound, and the first **Save** writes the file next to the video (`cutscenes/ending.ogv` → `cutscenes/ending.srt`). A scene cutscene does not open the dock: its subtitles are those of the audio keys of its animation, shown in the Animation dock.
+
+![A video cutscene with a new, edited subtitle: the picture at the playhead, the segment on the timeline and the segment panel](images/Subtitles-Dock/video-cutscene-edited.png)
+
+**With the FlowGraph dock.** Both docks are in the bottom panel by default. Selecting a line in the graph opens the **Subtitles** tab next to the **FlowGraph** tab without switching to it, so the graph you are clicking in stays in view; click the tab to time the line. To see both at once, drag the Subtitles dock to another slot or make it floating: then it shows the line at once. Selecting another line or cutscene, or closing the dock, while a new subtitle has unsaved changes shows a warning; quitting or reloading the editor asks to save it first, and **Save All** saves it. The dock never saves by itself.
+
+**Edits in the Inspector.** Changing the voice file, speaker, text or video of the line or cutscene that the dock shows updates the dock at once (the view stays when the media is the same). A voice or video file that is not found is named in the status line (nothing is loaded, so the editor log stays clean) together with the subtitle file it would be saved as, and the toolbar shows **New subtitle for ...**. There is nothing to time against, so **Save**, **Add Segment**, **Set Start**, **Set End**, **Split**, **Merge**, **Remove Segment** and the **Timing** menu are disabled, and their tooltips say why; the table is read-only. Fix the path in the Inspector and the dock follows.
+
+![A missing voice file: the status line names gone.wav and the subtitle gone.srt it would be saved as, the toolbar shows New subtitle for ben, and the tools are disabled](images/Subtitles-Dock/dialogue-line-missing-voice.png)
+
+**The status line** is below the toolbar and wraps to two lines; the tooltip has all of it. When segments have problems, a button next to it (for example **2 segments with problems**) lists them in its tooltip and selects the first one when clicked. If text to speech is not available on this system, the status line says so and **Play** is disabled with a tooltip.
+
+**Not past the media.** **Add Segment** ends at the end of the voice, the video or the estimated speech when less than two seconds remain; if nothing remains the segment is added anyway, the status says so, and the problem list flags every segment that ends after the media ("ends after the media (2.81 s > 2.00 s)"). **Set Start**, **Set End** and **Split** say in the status line when the playhead is already at that time instead of doing nothing. **Play** is disabled for a missing voice or video, with a tooltip. **Undo** and **Redo** only cover what you did since the source was opened. In a narrow dock the toolbar wraps to a second line and the status line wraps to two.
+
+![Add Segment with the playhead at the end of the voice: the status line says the new segment ends after the media, and the segment has a problem](images/Subtitles-Dock/add-segment-past-media.png)
+
+![The Subtitles dock in a narrow editor: the toolbar wraps to a second line, the side panel stays beside the table](images/Subtitles-Dock/dock-narrow.png)
+
+**The timeline** opens zoomed to the length of the voice or video (or the estimated speech of a TTS line), and the zoom buttons sit left of the scroll bar so they never cover the waveform. The table shows readable column titles (**Start**, **End**, **Text**, **Kind**, **Speaker**, **Context**) without type labels; **Off-screen** and **Placement** are in the segment panel.
+
+**Tool script for many lines.** The same in a tool script, for many lines at once:
+
+**GDScript**
+```gdscript
+@tool
+extends EditorScript
+
+func _run() -> void:
+	var graph: FlowGraph = load("res://dialog/intro.tres")
+	for id in graph.get_node_ids():
+		var line := graph.get_node(id) as DialogueLineNode
+		if line == null or line.voice_path.is_empty():
+			continue
+		var sidecar := line.voice_path.get_basename() + ".srt"
+		if not ResourceLoader.exists(sidecar):
+			ResourceSaver.save(line.to_subtitle(), sidecar) # One segment over the voice length.
+```
+
+**C#**
+```csharp
+[Tool]
+public partial class MakeLineSubtitles : EditorScript
+{
+	public override void _Run()
+	{
+		var graph = GD.Load<FlowGraph>("res://dialog/intro.tres");
+		foreach (int id in graph.GetNodeIds())
+		{
+			if (graph.GetNode(id) is not DialogueLineNode line || string.IsNullOrEmpty(line.VoicePath))
+			{
+				continue;
+			}
+			string sidecar = line.VoicePath.GetBaseName() + ".srt";
+			if (!ResourceLoader.Exists(sidecar))
+			{
+				ResourceSaver.Save(line.ToSubtitle(), sidecar); // One segment over the voice length.
+			}
+		}
+	}
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<FlowGraph> graph = ResourceLoader::get_singleton()->load("res://dialog/intro.tres");
+for (int64_t id : graph->get_node_ids()) {
+	Ref<DialogueLineNode> line = graph->get_node(id);
+	if (line.is_null() || line->get_voice_path().is_empty()) {
+		continue;
+	}
+	String sidecar = line->get_voice_path().get_basename() + ".srt";
+	if (!ResourceLoader::get_singleton()->exists(sidecar)) {
+		ResourceSaver::get_singleton()->save(line->to_subtitle(), sidecar); // One segment over the voice length.
+	}
+}
+```
 
 ## Saving, undo and changes on disk
 
@@ -224,11 +318,12 @@ The dock is part of the editor (Windows, Linux, macOS, and the Android editor, w
 ## Further
 
 - [Subtitles](Subtitles): the subtitle formats and `SubtitleServer`.
+- [Dialogue and Cutscenes](Dialogue-And-Cutscenes): lines with voices, scene and video cutscenes.
 - [Subtitle Player](Subtitle-Player): `subtitle_path` and sidecar files.
 - [Subtitle Player](Subtitle-Player) and [Subtitle Display](Subtitle-Display): playing and showing subtitles in the game.
 - [Subtitle](Class-Subtitle): `shift_times()`, `sync_times()`, `split_segment()`, `merge_segments()`, `validate()`.
 
-Issues: #325, #443, #444
+Issues: #325, #443, #444, #487
 
 ## Measurements
 

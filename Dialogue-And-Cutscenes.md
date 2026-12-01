@@ -232,6 +232,8 @@ player->play();
 
 A line is voiced in a fixed order (`DialogueLineNode.get_voice_source()`): the recorded `voice_path`, else the speaker's `tts_persona`, else text only. Recorded audio always wins. With `FlowGraphPlayer.voice_player` set, the player voices every waiting line by itself and stops the voice when the line is left; Ben's line above needs no recording. Details: [Dialogue Graphs](Dialogue-Graphs#voice).
 
+The subtitle of a line is edited in the [Subtitles Dock](Subtitles-Dock#dialogue-lines-and-video-cutscenes), which opens when the line is selected in the FlowGraph dock.
+
 **GDScript**
 ```gdscript
 print(ready_line.get_voice_source() == DialogueLineNode.VOICE_SOURCE_STREAM) # true
@@ -295,7 +297,7 @@ double length = door->get_length();                           // length of "open
 
 ## Video cutscenes
 
-A video cutscene (`Cutscene.SOURCE_VIDEO`) plays a `VideoStream` on `CutscenePlayer.video_player`, a `VideoStreamPlayer` the game places and styles (usually full-screen). The stream is set for the cutscene and cleared afterwards, which releases the decoder and the file. The subtitles of the video come from its `subtitle_path` or a sidecar file.
+A video cutscene (`Cutscene.SOURCE_VIDEO`) plays a `VideoStream` on `CutscenePlayer.video_player`, a `VideoStreamPlayer` the game places and styles (usually full-screen). The stream is set for the cutscene and cleared afterwards, which releases the decoder and the file. The subtitles of the video come from its `subtitle_path` or a sidecar file. The sidecar is edited in the [Subtitles Dock](Subtitles-Dock#dialogue-lines-and-video-cutscenes), which shows the video's picture at the playhead.
 
 **Voice languages.** Either one file per language (the video path follows the `audio` channel of [ResourceLocalizationServer](Class-ResourceLocalizationServer), see [Localization Catalogs](Localization-Catalogs)), or one video with one audio track per language: list the locales by track index in `video_audio_locales`. `get_video_audio_track()` picks the track for the current `audio` locale (`TranslationServer.set_locale_for("audio", ...)`): the first locale of its locale chain that is listed, else track `0`. Without `video_audio_locales` the player's `audio_track` stays as it is.
 
