@@ -22,13 +22,13 @@
 
 ## Table overview in the editor
 
-Select a database file in the FileSystem dock: the Inspector shows its tables with the number of columns and rows. Hover a row for the column list (type, `PRIMARY KEY`, `NOT NULL`, `DEFAULT`). The editor opens the file read-only and closes it right after reading, so the file is neither changed nor locked; **Refresh** reads it again. For files over 16 MiB, rows are counted on demand: double-click the row. Double-click the file and the [Database dock](Database-Dock) opens by itself; pick a table in its side bar. The Inspector is a read-only preview without dock buttons.
+Select a database file in the FileSystem dock: the Inspector shows its tables with the number of columns and rows. Hover a row for the column list (type, `PRIMARY KEY`, `NOT NULL`, `DEFAULT`). The editor opens the file read-only and closes it right after reading, so the file is neither changed nor locked; **Refresh** reads it again. For files over 16 MiB, rows are counted on demand: double-click the row. Double-click the file and the [Data Table dock](Data-Docks#databases) opens by itself; pick a table in its side bar. The Inspector is a read-only preview without dock buttons.
 
 ![Inspector of a database file with its table overview](images/SQLite/sqlite-inspector.png)
 
 ## Database dock
 
-Rows, tables and views are edited in the [Database dock](Database-Dock) in the bottom panel: pages of 200 rows, sorting and filtering, pending edits saved in one transaction, Create with SQL, Rename and Delete, and a read-only Query window. Double-click a database file to open it there.
+Rows, tables and views are edited in the [Data Table dock](Data-Docks#databases) in the bottom panel: pages of 200 rows, sorting and filtering, pending edits saved in one transaction, Create with SQL, Rename and Delete, and a read-only Query window. Double-click a database file to open it there.
 
 The saved data is ordinary SQLite data, so a game reads it as usual:
 
@@ -289,7 +289,7 @@ if (db->commit() != OK) {
 
 ## Databases in res:// and PCK files
 
-A database in `res://` or in an exported PCK is read-only for scripts, also in the editor (the [Database dock](Database-Dock) can still change it). Open it with `OPEN_MODE_READ_ONLY`; a writable mode returns `ERR_FILE_NO_PERMISSION`, and so does an `INSERT` on a read-only database. To modify a shipped database, copy it to `user://` first. Database files are resources, so they are exported as they are (no import step, no export filter needed).
+A database in `res://` or in an exported PCK is read-only for scripts, also in the editor (the [Data Table dock](Data-Docks#databases) can still change it). Open it with `OPEN_MODE_READ_ONLY`; a writable mode returns `ERR_FILE_NO_PERMISSION`, and so does an `INSERT` on a read-only database. To modify a shipped database, copy it to `user://` first. Database files are resources, so they are exported as they are (no import step, no export filter needed).
 
 **GDScript**
 ```gdscript
@@ -377,8 +377,8 @@ The rules apply from top to bottom. In C# the enum is `SQLiteColumn.AffinityEnum
 
 ## Further
 
-- **Limits:** No write-ahead logging (WAL) and no `load_extension()`. No file locks: open each database file through one `SQLiteDatabase` at a time, and use one object from one thread at a time. `res://` and PCK databases are read-only at runtime; the Database dock edits them in the editor only. `SQLiteStatement` stops working when its database is closed. The Database dock can't load BLOBs from files. No row-to-resource mapping or encryption.
-- **Platforms:** All platforms, including the schema API and loading `.db` files as resources. The table overview and the Database dock are editor only; on the Web editor, the dock can't write project files. On the Web the rollback journal is kept in memory and the file in `user://` is written to IndexedDB on every commit, so group writes in transactions. The default Web template is single-threaded. To build without the module: `module_sqlite_enabled=no`.
+- **Limits:** No write-ahead logging (WAL) and no `load_extension()`. No file locks: open each database file through one `SQLiteDatabase` at a time, and use one object from one thread at a time. `res://` and PCK databases are read-only at runtime; the Data Table dock edits them in the editor only. `SQLiteStatement` stops working when its database is closed. The Database dock can't load BLOBs from files. No row-to-resource mapping or encryption.
+- **Platforms:** All platforms, including the schema API and loading `.db` files as resources. The table overview and the Data Table dock are editor only; on the Web editor, the dock can't write project files. On the Web the rollback journal is kept in memory and the file in `user://` is written to IndexedDB on every commit, so group writes in transactions. The default Web template is single-threaded. To build without the module: `module_sqlite_enabled=no`.
 - **Related:** [CSV](CSV) (tables edited in a spreadsheet, with the CSV Table dock), [Data Schemas](Data-Schemas), [Path Prefixes](Path-Prefixes), [PCK Packages](PCK-Packages).
 - Class reference: [SQLiteDatabase](Class-SQLiteDatabase), [SQLiteStatement](Class-SQLiteStatement), [SQLiteColumn](Class-SQLiteColumn).
 - Test project: [`sqlite`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/sqlite)

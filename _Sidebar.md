@@ -65,9 +65,9 @@
   - [Data File Inspector](Data-File-Inspector)
 - Docks
   - [Overview](Data-Docks)
+  - [Data Table](Data-Docks#data-table)
   - [Data Tree](Data-Docks#data-tree)
-  - [Data Tables](Data-Docks#edit-cells-rows-and-columns)
-  - [Database](Database-Dock)
+  - [Databases](Data-Docks#databases)
 
 **Resource loading and saving**
 - [Resource Format Limits](Resource-Format-Limits)
