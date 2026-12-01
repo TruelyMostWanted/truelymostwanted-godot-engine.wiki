@@ -10,11 +10,13 @@ Find paths on a `TileMapLayer` without writing a graph yourself. `TileMapPathGra
 3\. [Update the graph when cells change](#update-the-graph-when-cells-change)<br>
 4\. [Diagonal steps and corner cutting](#diagonal-steps-and-corner-cutting)<br>
 5\. [Costs and walls from code](#costs-and-walls-from-code)<br>
-6\. [Large maps](#large-maps)<br>
-7\. [Further](#further)<br>
-&emsp;7.1\. [Reference](#reference)<br>
-&emsp;7.2\. [Platforms](#platforms)<br>
-&emsp;7.3\. [Limitations](#limitations)
+6\. [Neighbor masks (blocked and one-way edges)](#neighbor-masks-blocked-and-one-way-edges)<br>
+7\. [Large maps](#large-maps)<br>
+8\. [Further](#further)<br>
+&emsp;8.1\. [Reference](#reference)<br>
+&emsp;8.2\. [Platforms](#platforms)<br>
+&emsp;8.3\. [Limitations](#limitations)<br>
+9\. [Measurements](#measurements)
 <!-- /toc -->
 
 ## How it works
@@ -195,13 +197,125 @@ public:
 };
 ```
 
+## Neighbor masks (blocked and one-way edges)
+
+A blocked cell stops every step into it. A neighbor mask is finer: it says towards which neighbors a cell can be left, so you can build a fence between two walkable cells (a wall on one edge) or a ledge you can jump down but not climb up (a one-way edge).
+
+**Data model:** one byte per cell. Bit `i` is the `i`-th existing neighbor of the tile shape, in `TileSet.CellNeighbor` order. A step from a cell to a neighbor is only taken when the cell has the bit of that neighbor. `0xFF` (`TileMapPathGraph.NEIGHBORS_ALL`) is the default of every cell, so a map without masks finds the same paths as before.
+
+| Bit | Value | Square and diamond isometric | Half-offset square, hexagon |
+|---|---|---|---|
+| 0 | 1 | right | 1st side |
+| 1 | 2 | bottom right (corner) | 2nd side |
+| 2 | 4 | bottom | 3rd side |
+| 3 | 8 | bottom left (corner) | 4th side |
+| 4 | 16 | left | 5th side |
+| 5 | 32 | top left (corner) | 6th side |
+| 6 | 64 | top | unused |
+| 7 | 128 | top right (corner) | unused |
+
+Do not count bits yourself: `get_neighbor_bit(TileSet.CELL_NEIGHBOR_TOP_SIDE)` returns the bit of a neighbor for the TileSet of your map (`0` if the shape has no such neighbor), and `get_bit_neighbor()` is the reverse. Corner bits only count with `NEIGHBOR_MODE_SIDES_AND_CORNERS`.
+
+The mask of a cell comes from three sources, each one replacing the one before:
+
+1. **Data layer:** `TileMapPathGraphOptions.neighbors_data_layer` names an `int` custom data layer of the TileSet. Paint the exits per tile, for example a fence tile without the bit towards the fence. `0` is the value of unpainted tiles and means "all exits".
+2. **Painted cells:** in the TileMap editor, [click the arrows of a cell](Tile-Map-Path-Graph-Debug#neighbors-edit-exits-in-the-editor). The masks are stored on the `TileMapLayer` as metadata `path_graph_neighbors` (a `Dictionary` of cell to mask, only the painted cells), saved with the scene and read on every build. A painted mask replaces the data layer mask of that cell.
+3. **Run time:** `set_cell_neighbors(cell, mask)` for doors and bridges. The value lasts until `update_cells()` or `update_all()` reads the sources of that cell again.
+
+Notes on the sources:
+
+- **Data layer 0 = all exits.** The value of an unpainted tile is `0`, so `0` in the data layer means "all exits", never "no exits". To give a tile no exits, paint its cell in the editor with all arrows closed (a painted `0` means no exits).
+- **Masks are bit-ordered per tile shape.** If you change the TileSet shape (for example square to hexagon), a stored mask keeps its bits, but they now mean other neighbors. Repaint or convert the masks after changing the shape.
+- **Painted masks equal to the tile's own mask are not stored.** Closing and reopening an exit in the editor leaves the metadata as it was; an empty metadata is removed.
+- `get_cell_neighbors()` returns `0` before the first build with `update_all()`, because the graph has no cells yet; `set_cell_neighbors()` needs a build too.
+- `set_cell_neighbors()` emits `updated` once per call, also in a loop over many cells. Connect to it with care, or batch the changes in a data layer.
+
+**Door:** close the east edge between two cells. A wall needs the bit cleared on both sides.
+
+**GDScript**
+```gdscript
+var east := graph.get_neighbor_bit(TileSet.CELL_NEIGHBOR_RIGHT_SIDE)
+var west := graph.get_neighbor_bit(TileSet.CELL_NEIGHBOR_LEFT_SIDE)
+graph.set_cell_neighbors(room, graph.get_cell_neighbors(room) & ~east)
+graph.set_cell_neighbors(hall, graph.get_cell_neighbors(hall) & ~west)
+```
+
+**C#**
+```csharp
+var east = _graph.GetNeighborBit(TileSet.CellNeighbor.RightSide);
+var west = _graph.GetNeighborBit(TileSet.CellNeighbor.LeftSide);
+_graph.SetCellNeighbors(room, _graph.GetCellNeighbors(room) & ~east);
+_graph.SetCellNeighbors(hall, _graph.GetCellNeighbors(hall) & ~west);
+```
+
+**C++ (GDExtension)**
+```cpp
+int64_t east = graph->get_neighbor_bit(TileSet::CELL_NEIGHBOR_RIGHT_SIDE);
+int64_t west = graph->get_neighbor_bit(TileSet::CELL_NEIGHBOR_LEFT_SIDE);
+graph->set_cell_neighbors(room, (int64_t)graph->get_cell_neighbors(room) & ~east);
+graph->set_cell_neighbors(hall, (int64_t)graph->get_cell_neighbors(hall) & ~west);
+```
+
+Open it again with `graph.set_cell_neighbors(room, TileMapPathGraph.NEIGHBORS_ALL)` (and the same for `hall`).
+
+**Ledge:** `low` lies below `high`. Units step down from `high` to `low`, but the way back up is closed, so only `low` loses its top bit.
+
+**GDScript**
+```gdscript
+var up := graph.get_neighbor_bit(TileSet.CELL_NEIGHBOR_TOP_SIDE)
+graph.set_cell_neighbors(low, graph.get_cell_neighbors(low) & ~up)
+```
+
+**C#**
+```csharp
+var up = _graph.GetNeighborBit(TileSet.CellNeighbor.TopSide);
+_graph.SetCellNeighbors(low, _graph.GetCellNeighbors(low) & ~up);
+```
+
+**C++ (GDExtension)**
+```cpp
+int64_t up = graph->get_neighbor_bit(TileSet::CELL_NEIGHBOR_TOP_SIDE);
+graph->set_cell_neighbors(low, (int64_t)graph->get_cell_neighbors(low) & ~up);
+```
+
+Use the data layer when the exits belong to the tile (a fence or cliff tile):
+
+**GDScript**
+```gdscript
+options.neighbors_data_layer = "exits" # An int custom data layer; 0 = all exits.
+graph.update_all()
+```
+
+**C#**
+```csharp
+options.NeighborsDataLayer = "exits"; // An int custom data layer; 0 = all exits.
+_graph.UpdateAll();
+```
+
+**C++ (GDExtension)**
+```cpp
+options->set_neighbors_data_layer("exits"); // An int custom data layer; 0 = all exits.
+graph->update_all();
+```
+
+**How the backends use it**
+
+- **Grid backend (square and diamond isometric):** each tile mask is translated into an `AStarGrid2D` mask (`AStarGrid2D.set_point_neighbors()`), which needs no extra memory per cell. In the diagonal modes `DIAGONAL_MODE_AT_LEAST_ONE_WALKABLE` and `DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES`, a side a cell cannot be left towards counts as an obstacle for the diagonal steps next to it, like a solid neighbor: a wall on the top edge also blocks the top-left and top-right steps.
+- **Graph backend (stacked and stairs isometric, half-offset, hexagon):** every allowed exit becomes a one-way connection of the `AStar2D`; two allowed exits between a cell and its neighbor are one two-way segment, so a map without masks has the same graph as before. A closed side does not block the diagonal steps next to it here, only the bit of the edge itself counts.
+
+The two backends differ in this one point: on the grid backend a closed side blocks the adjacent diagonal steps in the diagonal modes `AT_LEAST_ONE_WALKABLE` and `ONLY_IF_NO_OBSTACLES`, on the graph backend it does not.
+
+Masks need `jumping_enabled = false` on the grid backend (jump point search only checks the masks of the expanded cell, not of the cells it jumps over). `AStarGrid2D` prints a warning once when masks are set and jumping is on. `TileMapPathGraph` never turns jumping on itself.
+
+Masks and costs combine: a mask only removes edges, the cost of entering the target cell still applies. A blocked cell stays blocked whatever its mask says.
+
 ## Large maps
 
 - Build once at load, then use `update_cells()`.
-- Square maps: `graph.get_astar_grid().jumping_enabled = true` speeds up long paths on open, uniform-cost maps (jump point search ignores costs).
+- Square maps: `graph.get_astar_grid().jumping_enabled = true` speeds up long paths on open, uniform-cost maps (jump point search ignores costs and [neighbor masks](#neighbor-masks-blocked-and-one-way-edges)).
 - Pass `allow_partial_path = true` to get the way to the closest reachable cell when the goal is walled off.
 - The graph covers the used rect, also its empty cells: a few far-away cells make the graph large.
-- Hexagon and other graph-backend maps use several times the memory of square maps. Build time, memory and query time for 400×400 maps are not measured yet.
+- Hexagon and other graph-backend maps use several times the memory of square maps. Build time, memory and query time for 400×400 maps: see [Measurements](#measurements).
 
 ## Further
 
@@ -210,13 +324,13 @@ See what the graph sees, in the editor and in the game: [Tile Map Path Graph Deb
 ### Reference
 
 - Debug overlay in the TileMap editor and at runtime: [Tile Map Path Graph Debug](Tile-Map-Path-Graph-Debug)
-- Classes: [TileMapPathGraph](Class-TileMapPathGraph), [TileMapPathGraphOptions](Class-TileMapPathGraphOptions), [TileMapLayer](Class-TileMapLayer), [TileSet](Class-TileSet)
-- Issues: [#262](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/262) (decision), [#282](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/282), [#283](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/283) (debug overlay)
+- Classes: [TileMapPathGraph](Class-TileMapPathGraph), [TileMapPathGraphOptions](Class-TileMapPathGraphOptions), `AStarGrid2D` ([Godot docs](https://docs.godotengine.org/en/stable/classes/class_astargrid2d.html), new `Neighbors` flags and `set_point_neighbors()`), [TileMapLayer](Class-TileMapLayer), [TileSet](Class-TileSet)
+- Issues: [#262](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/262) (decision), [#282](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/282), [#283](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/283) (debug overlay), [#512](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/512) (neighbor masks)
 - Test project: [`tile-map-pathfinding`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/tile-map-pathfinding)
 
 ### Platforms
 
-All platforms, including the Web. Building and queries run on the calling thread and need no threads. Needs the tilemap module (not in builds with `disable_2d`).
+All platforms, including the Web. Building and queries run on the calling thread and need no threads. Neighbor masks cost one byte per cell on the graph backend and nothing extra on the grid backend; painted masks are saved with the scene and need no files. Needs the tilemap module (not in builds with `disable_2d`).
 
 ### Limitations
 
@@ -226,5 +340,20 @@ All platforms, including the Web. Building and queries run on the calling thread
 - On stacked and stairs isometric maps, corner steps ignore `diagonal_mode` (they are always allowed).
 - Cells must stay within -32768 to 32767 per coordinate on the graph backend (the range a `TileMapLayer` saves).
 - Positions of `get_astar_grid()` are in cell units; use `get_point_path()` for local positions.
+- Neighbor masks are not honored by jump point search (`AStarGrid2D.jumping_enabled`); keep jumping off on maps with masks.
+- A run-time mask from `set_cell_neighbors()` is overwritten when `update_cells()` or `update_all()` reads that cell again; set it again afterwards, or paint the mask in the editor or the data layer.
 
-Issue: #282
+Issue: #282, #512
+
+## Measurements
+
+Windows 11, editor build (mono, dev), `benchmark.tscn` of the test project, 400×400 map with walls every 20 columns. "With masks": a ledge tile in every 10th cell of every 10th row (data layer) plus 1600 painted cells.
+
+| Backend | Map | Build | Memory | Path query | update_cells (100) |
+|---|---|---|---|---|---|
+| grid | square | 62.1 ms | 11.9 MB | 9.60 ms | 0.07 ms |
+| grid | square, neighbor masks | 66.9 ms | 11.9 MB | 9.39 ms | 0.10 ms |
+| graph | hexagon | 476.2 ms | 87.1 MB | 74.00 ms | 0.57 ms |
+| graph | hexagon, neighbor masks | 429.1 ms | 87.1 MB | 69.72 ms | 0.62 ms |
+
+The mask costs no memory in `AStarGrid2D` (it uses the padding of `Point`); the graph keeps 1 byte per cell (160 KB here).

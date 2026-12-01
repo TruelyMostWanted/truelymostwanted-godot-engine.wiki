@@ -15,6 +15,7 @@ A pathfinding graph built from a [TileMapLayer](Class-TileMapLayer).
 &emsp;5.1\. [updated()](#updated)<br>
 6\. [Enumerations](#enumerations)<br>
 &emsp;6.1\. [enum Backend](#enum-backend)<br>
+&emsp;6.2\. [enum Neighbors](#enum-neighbors)<br>
 7\. [Property Descriptions](#property-descriptions)<br>
 &emsp;7.1\. [options](#options)<br>
 8\. [Method Descriptions](#method-descriptions)<br>
@@ -26,16 +27,20 @@ A pathfinding graph built from a [TileMapLayer](Class-TileMapLayer).
 &emsp;8.6\. [get_astar](#get_astar)<br>
 &emsp;8.7\. [get_astar_grid](#get_astar_grid)<br>
 &emsp;8.8\. [get_backend](#get_backend)<br>
-&emsp;8.9\. [get_cell_cost](#get_cell_cost)<br>
-&emsp;8.10\. [get_cell_path](#get_cell_path)<br>
-&emsp;8.11\. [get_layer](#get_layer)<br>
-&emsp;8.12\. [get_point_path](#get_point_path)<br>
-&emsp;8.13\. [get_region](#get_region)<br>
-&emsp;8.14\. [is_cell_blocked](#is_cell_blocked)<br>
-&emsp;8.15\. [point_id_to_cell](#point_id_to_cell)<br>
-&emsp;8.16\. [set_layer](#set_layer)<br>
-&emsp;8.17\. [update_all](#update_all)<br>
-&emsp;8.18\. [update_cells](#update_cells)
+&emsp;8.9\. [get_bit_neighbor](#get_bit_neighbor)<br>
+&emsp;8.10\. [get_cell_cost](#get_cell_cost)<br>
+&emsp;8.11\. [get_cell_neighbors](#get_cell_neighbors)<br>
+&emsp;8.12\. [get_cell_path](#get_cell_path)<br>
+&emsp;8.13\. [get_layer](#get_layer)<br>
+&emsp;8.14\. [get_neighbor_bit](#get_neighbor_bit)<br>
+&emsp;8.15\. [get_point_path](#get_point_path)<br>
+&emsp;8.16\. [get_region](#get_region)<br>
+&emsp;8.17\. [is_cell_blocked](#is_cell_blocked)<br>
+&emsp;8.18\. [point_id_to_cell](#point_id_to_cell)<br>
+&emsp;8.19\. [set_cell_neighbors](#set_cell_neighbors)<br>
+&emsp;8.20\. [set_layer](#set_layer)<br>
+&emsp;8.21\. [update_all](#update_all)<br>
+&emsp;8.22\. [update_cells](#update_cells)
 <!-- /toc -->
 
 ## Description
@@ -46,7 +51,15 @@ Two backends are used, chosen from the [TileSet](Class-TileSet) (see `Backend`):
 
 The graph covers the used rect of the layer (`get_region()`). Blocked cells stay in the graph as solid or disabled points, so changing them is cheap. The layer has no per-cell change signal: call `update_cells()` after changing cells and `update_all()` after larger changes or a change of `options`.
 
-To see the graph, use `draw_debug()` at runtime, or the path graph toggle in the toolbar of the TileMap editor, which also previews the path between two Alt+clicked cells.
+Each cell has a mask of the neighbors it can be left towards (`Neighbors`): bit `i` is the `i`-th existing neighbor of the tile shape in `TileSet.CellNeighbor` order (see `get_neighbor_bit()`). A step from a cell to a neighbor is only taken when the cell has the bit of that neighbor, so one cleared bit is a one-way edge (a ledge) and the bit cleared on both cells is a wall between them (a fence). The mask comes from [`TileMapPathGraphOptions.neighbors_data_layer`](Class-TileMapPathGraphOptions#neighbors_data_layer), then from cells painted in the editor (layer metadata `path_graph_neighbors`, a `Dictionary` of cell to mask), then from `set_cell_neighbors()` at run time.
+
+To see the graph, use `draw_debug()` at runtime, or the path graph toggle in the toolbar of the TileMap editor, which also previews the path between two Alt+clicked cells. Its Neighbors mode draws the open exits of each cell as arrows and the closed ones as bars (only when few cells are on screen, zoom in otherwise): click near an edge of a cell to toggle the exit towards that neighbor, Shift+click to toggle both directions of the edge. Tile painting is off while the Neighbors mode is on. A painted mask equal to the mask of the tile itself is not stored.
+
+**Note:** Masks are bit-ordered per tile shape. A mask painted in the editor or stored in a data layer keeps its bits when the `TileSet.tile_shape` changes, but the bits then mean other neighbors: repaint or convert the masks after changing the shape.
+
+**Note:** The grid backend (square and diamond isometric tiles) treats a closed side of a cell as an obstacle for the diagonal steps next to it, depending on `TileMapPathGraphOptions.diagonal_mode`. The graph backend (other shapes) only checks the bit of the edge itself.
+
+**Note:** `get_cell_neighbors()` returns `0` before the first build with `update_all()`.
 
 **GDScript**
 ```gdscript
@@ -105,13 +118,17 @@ graph->update_cells(changed);
 | `AStar2D` | [get_astar](#get_astar)() const |
 | `AStarGrid2D` | [get_astar_grid](#get_astar_grid)() const |
 | `Backend` | [get_backend](#get_backend)() const |
+| `TileSet.CellNeighbor` | [get_bit_neighbor](#get_bit_neighbor)(bit: `Neighbors`) const |
 | `float` | [get_cell_cost](#get_cell_cost)(cell: `Vector2i`) const |
+| `Neighbors` | [get_cell_neighbors](#get_cell_neighbors)(cell: `Vector2i`) const |
 | `Vector2i[]` | [get_cell_path](#get_cell_path)(from: `Vector2i`, to: `Vector2i`, allow_partial_path: `bool` = `false`) |
 | `TileMapLayer` | [get_layer](#get_layer)() const |
+| `Neighbors` | [get_neighbor_bit](#get_neighbor_bit)(neighbor: `TileSet.CellNeighbor`) const |
 | `PackedVector2Array` | [get_point_path](#get_point_path)(from: `Vector2i`, to: `Vector2i`, allow_partial_path: `bool` = `false`) |
 | `Rect2i` | [get_region](#get_region)() const |
 | `bool` | [is_cell_blocked](#is_cell_blocked)(cell: `Vector2i`) const |
 | `Vector2i` | [point_id_to_cell](#point_id_to_cell)(id: `int`) static |
+| `void` | [set_cell_neighbors](#set_cell_neighbors)(cell: `Vector2i`, neighbors: `Neighbors`) |
 | `void` | [set_layer](#set_layer)(layer: `TileMapLayer`) |
 | `Error` | [update_all](#update_all)() |
 | `void` | [update_cells](#update_cells)(cells: `Vector2i[]`) |
@@ -120,7 +137,7 @@ graph->update_cells(changed);
 
 ### updated()
 
-Emitted after `update_all()` and `update_cells()`, for example to redraw a debug overlay.
+Emitted after `update_all()`, `update_cells()` and `set_cell_neighbors()`, for example to redraw a debug overlay.
 
 ## Enumerations
 
@@ -131,6 +148,24 @@ Emitted after `update_all()` and `update_cells()`, for example to redraw a debug
 | `BACKEND_GRID` | 0 | [AStarGrid2D](https://docs.godotengine.org/en/stable/classes/class_astargrid2d.html): square maps and isometric maps with a diamond layout. Compact and contiguous in memory. |
 | `BACKEND_GRAPH` | 1 | [AStar2D](https://docs.godotengine.org/en/stable/classes/class_astar2d.html) with the neighbors of the [TileSet](Class-TileSet) layout: stacked and stairs isometric, half-offset square and hexagon maps. |
 | `BACKEND_MAX` | 2 | Represents the size of the `Backend` enum. |
+
+### enum Neighbors
+
+Flags, a bitfield. A cell mask: the neighbors a cell can be left towards. Bit `i` is the `i`-th existing neighbor of the tile shape in [TileSet](Class-TileSet) `CellNeighbor` order. Square and diamond isometric tiles have 8 neighbors (4 sides, 4 corners), half-offset square and hexagon tiles 6 sides.
+
+| Constant | Value | Description |
+|---|---|---|
+| `NEIGHBOR_0` | 1 | The first existing neighbor of the tile shape in `TileSet.CellNeighbor` order (square tiles: right). |
+| `NEIGHBOR_1` | 2 | The second existing neighbor of the tile shape (square tiles: bottom right corner). |
+| `NEIGHBOR_2` | 4 | The third existing neighbor of the tile shape (square tiles: bottom). |
+| `NEIGHBOR_3` | 8 | The fourth existing neighbor of the tile shape (square tiles: bottom left corner). |
+| `NEIGHBOR_4` | 16 | The fifth existing neighbor of the tile shape (square tiles: left). |
+| `NEIGHBOR_5` | 32 | The sixth existing neighbor of the tile shape (square tiles: top left corner). |
+| `NEIGHBOR_6` | 64 | The seventh existing neighbor of the tile shape (square tiles: top). Unused by half-offset square and hexagon tiles. |
+| `NEIGHBOR_7` | 128 | The eighth existing neighbor of the tile shape (square tiles: top right corner). Unused by half-offset square and hexagon tiles. |
+| `NEIGHBORS_ALL` | 255 | All neighbors, the default of every cell. |
+
+In C#: `TileMapPathGraph.Neighbors.Neighbor0` ... `Neighbor7`, `TileMapPathGraph.Neighbors.NeighborsAll`.
 
 ## Property Descriptions
 
@@ -233,10 +268,20 @@ Returns the [AStarGrid2D](https://docs.godotengine.org/en/stable/classes/class_a
 
 Returns the backend chosen at the last `update_all()`.
 
+### get_bit_neighbor
+`TileSet.CellNeighbor` **get_bit_neighbor**(bit: `Neighbors`) const
+
+Returns the neighbor of a single `bit` for the tile shape of the [TileSet](Class-TileSet), or `CELL_NEIGHBOR_MAX` (16) if the shape has no neighbor for it or `bit` has more than one bit set. The reverse of `get_neighbor_bit()`. Square tiles: bits 0 to 7 are right, bottom right, bottom, bottom left, left, top left, top and top right.
+
 ### get_cell_cost
 `float` **get_cell_cost**(cell: `Vector2i`) const
 
 Returns the cost of entering `cell`, or `0` for cells outside `get_region()`.
+
+### get_cell_neighbors
+`Neighbors` **get_cell_neighbors**(cell: `Vector2i`) const
+
+Returns the neighbors `cell` can be left towards, or `0` for cells outside `get_region()`. See `set_cell_neighbors()`.
 
 ### get_cell_path
 `Vector2i[]` **get_cell_path**(from: `Vector2i`, to: `Vector2i`, allow_partial_path: `bool` = `false`)
@@ -249,6 +294,11 @@ If `allow_partial_path` is `true` and `to` can't be reached, returns the path to
 `TileMapLayer` **get_layer**() const
 
 Returns the layer the graph is built from, or `null` if none is set or it was freed.
+
+### get_neighbor_bit
+`Neighbors` **get_neighbor_bit**(neighbor: `TileSet.CellNeighbor`) const
+
+Returns the bit of `neighbor` in a cell mask for the tile shape of the [TileSet](Class-TileSet) (of the last build, or of the layer before the first build), or `0` if the shape has no such neighbor. Square and diamond isometric tiles have 8 neighbors (4 sides, 4 corners), half-offset square and hexagon tiles 6 sides.
 
 ### get_point_path
 `PackedVector2Array` **get_point_path**(from: `Vector2i`, to: `Vector2i`, allow_partial_path: `bool` = `false`)
@@ -270,6 +320,32 @@ Returns `true` if `cell` is blocked or outside `get_region()`.
 
 Returns the cell of an [AStar2D](https://docs.godotengine.org/en/stable/classes/class_astar2d.html) point id made by `cell_to_point_id()`.
 
+### set_cell_neighbors
+`void` **set_cell_neighbors**(cell: `Vector2i`, neighbors: `Neighbors`)
+
+Sets the neighbors `cell` can be left towards, for example for doors and bridges. The value lasts until `update_cells()` or `update_all()` reads the sources of the cell again. Corners only count with [`NEIGHBOR_MODE_SIDES_AND_CORNERS`](Class-TileMapPathGraphOptions#enum-neighbormode). Emits `updated`.
+
+**GDScript**
+```gdscript
+var north = graph.get_neighbor_bit(TileSet.CELL_NEIGHBOR_TOP_SIDE)
+graph.set_cell_neighbors(door_cell, graph.get_cell_neighbors(door_cell) & ~north) # Close north.
+graph.set_cell_neighbors(door_cell, TileMapPathGraph.NEIGHBORS_ALL) # Open.
+```
+
+**C#**
+```csharp
+var north = graph.GetNeighborBit(TileSet.CellNeighbor.TopSide);
+graph.SetCellNeighbors(doorCell, graph.GetCellNeighbors(doorCell) & ~north); // Close north.
+graph.SetCellNeighbors(doorCell, TileMapPathGraph.Neighbors.NeighborsAll); // Open.
+```
+
+**C++ (GDExtension)**
+```cpp
+int64_t north = graph->get_neighbor_bit(TileSet::CELL_NEIGHBOR_TOP_SIDE);
+graph->set_cell_neighbors(door_cell, (int64_t)graph->get_cell_neighbors(door_cell) & ~north); // Close north.
+graph->set_cell_neighbors(door_cell, TileMapPathGraph::NEIGHBORS_ALL); // Open.
+```
+
 ### set_layer
 `void` **set_layer**(layer: `TileMapLayer`)
 
@@ -283,4 +359,4 @@ Builds the whole graph from the layer: chooses the backend, takes the used rect,
 ### update_cells
 `void` **update_cells**(cells: `Vector2i[]`)
 
-Recomputes only `cells` (blocked state and cost) after they were changed in the layer. Cells outside `get_region()` that now hold a tile trigger a full `update_all()`. Emits `updated`.
+Recomputes only `cells` (blocked state, cost and neighbors) after they were changed in the layer. Cells outside `get_region()` that now hold a tile trigger a full `update_all()`. Emits `updated`.

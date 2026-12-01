@@ -8,13 +8,14 @@ To follow along, open the folder `tile-map-path-graph-debug/` of the [test proje
 **Contents**
 
 1\. [In the TileMap editor](#in-the-tilemap-editor)<br>
-2\. [Runtime overlay in 4 steps](#runtime-overlay-in-4-steps)<br>
-3\. [Large maps: draw only the visible cells](#large-maps-draw-only-the-visible-cells)<br>
-4\. [Colors and shading](#colors-and-shading)<br>
-5\. [Further](#further)<br>
-&emsp;5.1\. [Reference](#reference)<br>
-&emsp;5.2\. [Platforms](#platforms)<br>
-&emsp;5.3\. [Limitations](#limitations)
+2\. [Neighbors: edit exits in the editor](#neighbors-edit-exits-in-the-editor)<br>
+3\. [Runtime overlay in 4 steps](#runtime-overlay-in-4-steps)<br>
+4\. [Large maps: draw only the visible cells](#large-maps-draw-only-the-visible-cells)<br>
+5\. [Colors and shading](#colors-and-shading)<br>
+6\. [Further](#further)<br>
+&emsp;6.1\. [Reference](#reference)<br>
+&emsp;6.2\. [Platforms](#platforms)<br>
+&emsp;6.3\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## In the TileMap editor
@@ -27,6 +28,28 @@ To follow along, open the folder `tile-map-path-graph-debug/` of the [test proje
 Only the cells on screen are drawn. The graph is rebuilt after each paint stroke, undo or redo, after a TileSet change and when the options resource changes, not on mouse moves. The path uses the debug path color and width of the project settings (`debug/shapes/paths/geometry_color`, `debug/shapes/paths/geometry_width`).
 
 ![TileMap editor with the path graph overlay: blocked cells red, expensive cells shaded, an Alt+click path in green](images/Tile-Map-Path-Graph-Debug/tilemap-path-graph-overlay.png)
+
+## Neighbors: edit exits in the editor
+
+While the overlay is on, the **Neighbors** toggle (icon `OneWayTile`) appears in the toolbar next to it. It shows and edits the [neighbor masks](Tile-Map-Pathfinding#neighbor-masks-blocked-and-one-way-edges) of the graph: towards which neighbors each cell can be left.
+
+1. Press the path graph toggle, then the **Neighbors** toggle.
+2. Each cell on screen shows one arrow per exit: an open exit is an arrow in the debug path color (`debug/shapes/paths/geometry_color`), a closed exit is an orange bar across the edge (not red, so it differs from blocked cells). Blocked cells show no arrows and cannot be toggled.
+3. **Click** inside a cell near one of its edges to toggle the exit towards that neighbor. One closed side is a one-way edge.
+4. **Shift+click** toggles both directions of that edge at once: the exit of this cell and the matching exit of the neighbor. Use it for walls.
+5. **Alt+click** still sets the path preview, so you can check the result at once.
+
+![Neighbors mode, zoomed in: open exits as arrows, closed exits as orange bars](images/Tile-Map-Path-Graph-Debug/tilemap-path-graph-neighbors-zoomed.png)
+
+When too many cells are on screen, the arrows are hidden and the editor shows a hint to zoom in:
+
+![Neighbors mode, zoomed out: the hint to zoom in](images/Tile-Map-Path-Graph-Debug/tilemap-path-graph-neighbors-zoom-hint.png)
+
+**Tile painting is off while the Neighbors toggle is on:** every left click, drag and release is used by the Neighbors mode and does not reach the tile tools. Switch the toggle off to paint tiles again.
+
+Each click is one undo/redo action. The result is stored as metadata `path_graph_neighbors` on the `TileMapLayer` (only the painted cells) and saved with the scene, so the game reads it without the editor. A painted cell replaces the mask of the TileSet data layer `neighbors_data_layer`; the arrows show the mask the graph really uses, from every source.
+
+The arrows are only drawn when at most 4096 cells are on screen; otherwise a hint says "Zoom in to see the neighbor arrows." A painted mask equal to the mask of the tile itself is not stored, so reopening an exit removes the entry again.
 
 ## Runtime overlay in 4 steps
 
@@ -213,6 +236,8 @@ The shading is relative to the drawn cells, so a mud cell looks the same whether
 - `updated` (signal): Emitted after `update_all()` and `update_cells()`: redraw the overlay.
 - `is_cell_blocked(cell)`, `get_cell_cost(cell)`: The values the overlay draws.
 - TileMap editor: path graph toggle: Overlay of the selected layer, options picker, Alt+click path preview.
+- TileMap editor: Neighbors toggle: Arrows per exit, click toggles an exit, Shift+click toggles both directions of an edge.
+- `get_cell_neighbors(cell)`, `set_cell_neighbors(cell, neighbors)`: The masks the arrows show and edit at run time.
 
 Class reference: [TileMapPathGraph](Class-TileMapPathGraph). Build the graph first: [Tile Map Pathfinding](Tile-Map-Pathfinding).
 
@@ -220,15 +245,17 @@ Class reference: [TileMapPathGraph](Class-TileMapPathGraph). Build the graph fir
 
 | Platform | Editor overlay | Runtime `draw_debug()` |
 |---|---|---|
-| Windows, Linux, macOS | yes | yes |
+| Windows, Linux, macOS | yes (with Neighbors) | yes |
 | Android, iOS | Android editor only | yes |
 | Web | no editor | yes (single-threaded, no files, Compatibility renderer) |
 
 ### Limitations
 
-- No editing in the overlay: paint custom data in the TileSet editor.
+- Only the Neighbors mode edits: paint custom data (blocked, cost) in the TileSet editor.
+- The Neighbors arrows are drawn only while at most 4096 cells are on screen.
+- The runtime overlay draws no neighbor arrows; read masks with `get_cell_neighbors()`.
 - The runtime overlay draws no path: draw `get_point_path()` with a `Line2D` or `draw_polyline()`.
 - The editor overlay is rebuilt after a paint stroke, not during it.
 - The editor overlay keeps its options resource for the session only; it is not saved in the scene.
 
-Issue: #283
+Issue: #283, #512

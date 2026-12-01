@@ -18,14 +18,15 @@ Settings of a [TileMapPathGraph](Class-TileMapPathGraph): neighbors, corner cutt
 &emsp;5.3\. [default_cost](#default_cost)<br>
 &emsp;5.4\. [diagonal_mode](#diagonal_mode)<br>
 &emsp;5.5\. [empty_cells_blocked](#empty_cells_blocked)<br>
-&emsp;5.6\. [neighbor_mode](#neighbor_mode)
+&emsp;5.6\. [neighbor_mode](#neighbor_mode)<br>
+&emsp;5.7\. [neighbors_data_layer](#neighbors_data_layer)
 <!-- /toc -->
 
 ## Description
 
 Describes how a [TileMapPathGraph](Class-TileMapPathGraph) turns the cells of a [TileMapLayer](Class-TileMapLayer) into a pathfinding graph. As a [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) it can be saved and edited in the inspector.
 
-Costs and blocked cells come from custom data layers of the [TileSet](Class-TileSet), given by name. Paint them in the TileSet editor: add a custom data layer of type `bool` (for example `"blocked"`) and one of type `float` (for example `"cost"`), then set the values per tile.
+Costs and blocked cells come from custom data layers of the [TileSet](Class-TileSet), given by name. Paint them in the TileSet editor: add a custom data layer of type `bool` (for example `"blocked"`) and one of type `float` (for example `"cost"`), then set the values per tile. An `int` custom data layer (`neighbors_data_layer`) holds the exits of a tile as a neighbor mask.
 
 **GDScript**
 ```gdscript
@@ -71,6 +72,7 @@ Changes take effect at the next [`TileMapPathGraph.update_all()`](Class-TileMapP
 | `AStarGrid2D.DiagonalMode` | [diagonal_mode](#diagonal_mode) | `3` |
 | `bool` | [empty_cells_blocked](#empty_cells_blocked) | `true` |
 | `NeighborMode` | [neighbor_mode](#neighbor_mode) | `0` |
+| `String` | [neighbors_data_layer](#neighbors_data_layer) | `""` |
 
 ## Enumerations
 
@@ -127,3 +129,29 @@ If `true`, cells without a tile inside the used rect of the layer are blocked. I
 - `NeighborMode get_neighbor_mode()`
 
 Which neighbors a cell is connected to. See `NeighborMode`.
+
+### neighbors_data_layer
+`String` **neighbors_data_layer** = `""`
+- `void set_neighbors_data_layer(value: String)`
+- `String get_neighbors_data_layer()`
+
+Name of an integer custom data layer of the [TileSet](Class-TileSet) with the exits of each tile, a mask of [`TileMapPathGraph.Neighbors`](Class-TileMapPathGraph#enum-neighbors) (for example a fence tile without the exit towards the fence). `0`, the value of unpainted tiles, means all exits. Cells painted in the editor (layer metadata `path_graph_neighbors`) replace this mask, see [`TileMapPathGraph.set_cell_neighbors()`](Class-TileMapPathGraph#set_cell_neighbors). If the [TileSet](Class-TileSet) has no layer with this name, a warning is printed and every tile has all exits.
+
+**GDScript**
+```gdscript
+var options = TileMapPathGraphOptions.new()
+options.neighbors_data_layer = "exits"
+```
+
+**C#**
+```csharp
+var options = new TileMapPathGraphOptions();
+options.NeighborsDataLayer = "exits";
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<TileMapPathGraphOptions> options;
+options.instantiate();
+options->set_neighbors_data_layer("exits");
+```
