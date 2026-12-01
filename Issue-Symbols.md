@@ -14,7 +14,8 @@ Every issue title starts with a role word and its symbol, then the title: `CODE 
 | `PERF ⚡` | Measurement / optimization | child of a feature or concept: expected vs. measured numbers | `PERF ⚡ Measure today's parsers for JSON, XML, YAML, TOML, CSV and INI` |
 | `REVIEW 📝` | Review | child of a feature or concept: code or concept review | `REVIEW 📝 Review row headers and matrix tables` |
 | `PLAYTEST 🎮` | Playtest | child of a feature or concept: scripted editor test with screenshots | `PLAYTEST 🎮 Playtest row headers and matrix tables` |
-| `BUGFIX ❌` | Bugfix | child of a feature or concept: a defect found later | `BUGFIX ❌ Fix duplicate keys not shown in the row header` |
+| `BUGFIX 🔨` | Bugfix | child of a feature or concept: wrong behaviour found later | `BUGFIX 🔨 Fix duplicate keys not shown in the row header` |
+| `ERROR ❌` | Error fix | child of a feature or concept: an error message, exception or crash | `ERROR ❌ Fix "UndoRedo history mismatch" when setting a row header` |
 
 Children are real sub-issues of their parent and are done in the parent's order.
 
