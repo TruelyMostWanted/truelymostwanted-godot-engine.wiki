@@ -9,7 +9,9 @@ Every issue title starts with a role word and its symbol, then the title: `CODE 
 | `TRACKER ⏱️` | Tracker | top: order and log of a release | `TRACKER ⏱️ Track release 0.2.3: data docks, load progress, dialogue` |
 | `MILESTONE 🎯` | Milestone | top: a goal that groups features | `MILESTONE 🎯 Ship the data docks` |
 | `FEATURE 📦` | Feature | parent of the issues below | `FEATURE 📦 Support large data tables in the editor` |
+| `BRAINSTORM 🧠` | Idea collection | before a concept: open ideas, no decision yet | `BRAINSTORM 🧠 Collect ideas for an in-game inventory UI` |
 | `CONCEPT 💡` | Concept | child of a feature: data model, API, sketches, open questions | `CONCEPT 💡 Design row headers and matrix tables` |
+| `DATAMODEL 🔢` | Data model | child of a concept when new classes, resources, enums or formats come in: fields, types, ownership, API sketch; CODE issues build on it | `DATAMODEL 🔢 Define DataOperation for undo and redo of table edits` |
 | `CODE 💻` | Implementation | child of a feature or concept: the code | `CODE 💻 Load tables in the background in the Data Table dock` |
 | `PERFORMANCE ⚡` | Measurement / optimization | child of a feature or concept: expected vs. measured numbers | `PERFORMANCE ⚡ Measure today's parsers for JSON, XML, YAML, TOML, CSV and INI` |
 | `RESEARCH ✒️` | Free analysis | standalone: gaps, comparisons, proposals; result = new FEATURE / CONCEPT issues | `RESEARCH ✒️ Find features a game engine should have that are missing or incomplete` |
