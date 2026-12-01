@@ -11,7 +11,7 @@ Every issue title starts with a role word and its symbol, then the title: `CODE 
 | `FEATURE 📦` | Feature | parent of the issues below | `FEATURE 📦 Support large data tables in the editor` |
 | `CONCEPT 💡` | Concept | child of a feature: data model, API, sketches, open questions | `CONCEPT 💡 Design row headers and matrix tables` |
 | `CODE 💻` | Implementation | child of a feature or concept: the code | `CODE 💻 Load tables in the background in the Data Table dock` |
-| `PERF ⚡` | Measurement / optimization | child of a feature or concept: expected vs. measured numbers | `PERF ⚡ Measure today's parsers for JSON, XML, YAML, TOML, CSV and INI` |
+| `PERFORMANCE ⚡` | Measurement / optimization | child of a feature or concept: expected vs. measured numbers | `PERFORMANCE ⚡ Measure today's parsers for JSON, XML, YAML, TOML, CSV and INI` |
 | `TESTS ✅` | Tests | child of a feature or concept: unit tests and test-project checks in GDScript and C# | `TESTS ✅ Test row headers and matrix tables in every file format` |
 | `REVIEW 📝` | Review | child of a feature or concept: code or concept review | `REVIEW 📝 Review row headers and matrix tables` |
 | `PLAYTEST 🎮` | Playtest | child of a feature or concept: scripted editor test with screenshots | `PLAYTEST 🎮 Playtest row headers and matrix tables` |
