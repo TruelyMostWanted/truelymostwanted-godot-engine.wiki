@@ -110,8 +110,8 @@ The editor also registers an export plugin for packs. It keeps every file that i
 
 | Return | Signature |
 |---|---|
-| `Error` | [export_description](#export_description)(description: `PCKPackage`, preset_name: `String`, target_path: `String`, debug: `bool` = `false`, include_dependencies: `bool` = `true`) static |
-| `Error` | [export_description_with_preset](#export_description_with_preset)(description: `PCKPackage`, preset: `EditorExportPreset`, target_path: `String`, debug: `bool` = `false`, include_dependencies: `bool` = `true`) static |
+| `Error` | [export_description](#export_description)(description: `PCKPackage`, preset_name: `String`, destination_path: `String`, debug: `bool` = `false`, include_dependencies: `bool` = `true`) static |
+| `Error` | [export_description_with_preset](#export_description_with_preset)(description: `PCKPackage`, preset: `EditorExportPreset`, destination_path: `String`, debug: `bool` = `false`, include_dependencies: `bool` = `true`) static |
 | `String` | [export_target_to_res_path](#export_target_to_res_path)(export_path: `String`, project_dir: `String`) static |
 | `EditorExportPreset` | [find_preset](#find_preset)(name: `String`) static |
 | `PackedStringArray` | [get_export_target_paths](#get_export_target_paths)() static |
@@ -126,20 +126,20 @@ The editor also registers an export plugin for packs. It keeps every file that i
 ## Method Descriptions
 
 ### export_description
-`Error` **export_description**(description: `PCKPackage`, preset_name: `String`, target_path: `String`, debug: `bool` = `false`, include_dependencies: `bool` = `true`) static
+`Error` **export_description**(description: `PCKPackage`, preset_name: `String`, destination_path: `String`, debug: `bool` = `false`, include_dependencies: `bool` = `true`) static
 
-Builds `description` into a pack at `target_path`, with the export pipeline of the export preset named `preset_name` (see `get_preset_names()`). `debug` exports like a debug export. If `include_dependencies` is `false`, only the listed `res://` files (with their own `.import`, `.remap` and imported files) are packed, not the files they depend on; use it when the main game already ships them.
+Builds `description` into a pack at `destination_path`, with the export pipeline of the export preset named `preset_name` (see `get_preset_names()`). `debug` exports like a debug export. If `include_dependencies` is `false`, only the listed `res://` files (with their own `.import`, `.remap` and imported files) are packed, not the files they depend on; use it when the main game already ships them.
 
 Returns `ERR_DOES_NOT_EXIST` if there is no such preset. See `export_description_with_preset()` for the other errors.
 
 ### export_description_with_preset
-`Error` **export_description_with_preset**(description: `PCKPackage`, preset: `EditorExportPreset`, target_path: `String`, debug: `bool` = `false`, include_dependencies: `bool` = `true`) static
+`Error` **export_description_with_preset**(description: `PCKPackage`, preset: `EditorExportPreset`, destination_path: `String`, debug: `bool` = `false`, include_dependencies: `bool` = `true`) static
 
 Like `export_description()`, with an [EditorExportPreset](https://docs.godotengine.org/en/stable/classes/class_editorexportpreset.html), for example the one an [EditorExportPlugin](https://docs.godotengine.org/en/stable/classes/class_editorexportplugin.html) gets from `EditorExportPlugin.get_export_preset()`. The preset is never changed: the export uses a temporary copy that is not added to the project's presets.
 
 This method may be called during another export, for example from an export plugin. The export plugins' `EditorExportPlugin._export_begin()` and `EditorExportPlugin._export_end()` are then not called a second time, so they keep the state of the running export. Outside an export, they are called for the build like for "Export PCK/ZIP".
 
-Returns `ERR_INVALID_PARAMETER` for a null description or preset, an empty target path or a description that can't be built (see `plan_description()`), `ERR_FILE_NOT_FOUND` if a source file is missing, `ERR_BUSY` while another description is built, the project is scanned or `target_path` is mounted, `ERR_FILE_MISSING_DEPENDENCIES` if the export wrote nothing for a listed file (it is excluded by the preset's exclude filter or skipped by an export plugin), and `ERR_UNCONFIGURED` outside the editor or without a matching export platform.
+Returns `ERR_INVALID_PARAMETER` for a null description or preset, an empty destination path or a description that can't be built (see `plan_description()`), `ERR_FILE_NOT_FOUND` if a source file is missing, `ERR_BUSY` while another description is built, the project is scanned or `destination_path` is mounted, `ERR_FILE_MISSING_DEPENDENCIES` if the export wrote nothing for a listed file (it is excluded by the preset's exclude filter or skipped by an export plugin), and `ERR_UNCONFIGURED` outside the editor or without a matching export platform.
 
 ### export_target_to_res_path
 `String` **export_target_to_res_path**(export_path: `String`, project_dir: `String`) static

@@ -120,6 +120,7 @@ A JSON file changed in the Data Tree or Data Table dock keeps its text. Only the
 - **Verify:** after each patch the editor reads the result back. Up to 256 KiB it checks the whole file, above that the changed part. Files up to 4 MiB are kept this way.
 - **Fallback:** if the result does not read back as the edited data, or the file is larger than 4 MiB, the file's text is dropped, the data edit stays, and the next save writes the data in canonical form. The dock shows one notice for this.
 - **Save:** saving never reformats a data file by itself. The text stays unless an edit fell back.
+- **INI:** set value, rename, add, remove and move keep the text too. A moved key or section takes the comment lines directly above it along; a section moves with its sub-sections (`[A]`, `[A/B]`). A blank line between a comment and its entry detaches the comment, so it stays. A moved list item is renumbered. If a move cannot be checked, the file is written again and the dock shows the notice in its status line until the next save.
 
 This is editor behaviour with no script API: GDScript and C# need no code for it.
 

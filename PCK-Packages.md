@@ -1,25 +1,26 @@
 # PCK packages
 
-Mods, DLC, patches and level editors all work with `.pck` files. `PCKPackageServer` opens a pack and lists its files without mounting it, reads and verifies single files, builds and extracts packs, and mounts and unmounts them while the game runs. A `PCKPackage` is a resource, so a pack can also be described as a `.tres`, edited in the Inspector and built later.
+Mods, DLC, patches and level editors all work with `.pck` files. `PCKPackageServer` opens a pack and lists its files without mounting it, reads and verifies single files, builds and extracts packs, and mounts and unmounts them while the game runs. A `PCKPackage` is a resource, so a pack can also be described as a `.tres`, edited in the PCK Package dock and built later.
 
 <!-- toc -->
 **Contents**
 
 1\. [How it works](#how-it-works)<br>
-2\. [Edit a pack description in the Inspector](#edit-a-pack-description-in-the-inspector)<br>
-3\. [Extract a pack in the editor](#extract-a-pack-in-the-editor)<br>
-4\. [Describe a pack as a .tres file](#describe-a-pack-as-a-tres-file)<br>
-5\. [List the files of a mod pack](#list-the-files-of-a-mod-pack)<br>
-6\. [Mount a DLC and unmount it again](#mount-a-dlc-and-unmount-it-again)<br>
-7\. [Add a file to a pack](#add-a-file-to-a-pack)<br>
-8\. [Build a DLC pack with imported resources](#build-a-dlc-pack-with-imported-resources)<br>
-9\. [Keep DLC content out of the main export](#keep-dlc-content-out-of-the-main-export)<br>
-10\. [Unpack a mod into user://](#unpack-a-mod-into-user)<br>
-11\. [Open an encrypted pack](#open-an-encrypted-pack)<br>
-12\. [Further](#further)<br>
-&emsp;12.1\. [Platforms](#platforms)<br>
-&emsp;12.2\. [Limitations](#limitations)<br>
-&emsp;12.3\. [Related](#related)
+2\. [Edit a pack description in the PCK Package dock](#edit-a-pack-description-in-the-pck-package-dock)<br>
+3\. [Edit the file list as a table](#edit-the-file-list-as-a-table)<br>
+4\. [Extract a pack in the editor](#extract-a-pack-in-the-editor)<br>
+5\. [Describe a pack as a .tres file](#describe-a-pack-as-a-tres-file)<br>
+6\. [List the files of a mod pack](#list-the-files-of-a-mod-pack)<br>
+7\. [Mount a DLC and unmount it again](#mount-a-dlc-and-unmount-it-again)<br>
+8\. [Add a file to a pack](#add-a-file-to-a-pack)<br>
+9\. [Build a DLC pack with imported resources](#build-a-dlc-pack-with-imported-resources)<br>
+10\. [Keep DLC content out of the main export](#keep-dlc-content-out-of-the-main-export)<br>
+11\. [Unpack a mod into user://](#unpack-a-mod-into-user)<br>
+12\. [Open an encrypted pack](#open-an-encrypted-pack)<br>
+13\. [Further](#further)<br>
+&emsp;13.1\. [Platforms](#platforms)<br>
+&emsp;13.2\. [Limitations](#limitations)<br>
+&emsp;13.3\. [Related](#related)
 <!-- /toc -->
 
 ## How it works
@@ -28,22 +29,59 @@ Mods, DLC, patches and level editors all work with `.pck` files. `PCKPackageServ
 
 Full API: [PCKPackageServer](Class-PCKPackageServer), [PCKPackage](Class-PCKPackage), [PCKPackageEntry](Class-PCKPackageEntry), [PCKExtractResult](Class-PCKExtractResult), [PCKPackageExporter](Class-PCKPackageExporter), [PCKBuildPlan](Class-PCKBuildPlan).
 
-## Edit a pack description in the Inspector
+## Edit a pack description in the PCK Package dock
 
-Create a description with **New Resource... > PCKPackage**, or select a `.tres` or `.pck` in the FileSystem dock. The Inspector shows the files with their target path, source, size and an **Encrypt** switch, and the removals below.
+Create a description with **New Resource... > PCKPackage**, or select a `.tres` or `.pck` in the FileSystem dock. The **PCK Package** dock opens at the bottom of the editor by itself; the Inspector shows a read-only summary.
 
-![Inspector of a PCKPackage description with three files and one removal](images/PCK-Packages/insp-pck-package-description.png)
+![PCK Package dock with the folders of a description on the left and its files on the right](images/PCK-Packages/pck-package-dock.png)
 
-1. Drag files and folders from the FileSystem dock onto the list, or use **Add Files...** and **Add Folder...**. The target path is the path relative to `res://`; `.import` and `.uid` files are skipped.
-2. Double-click a target path to rename it.
-3. Tick **Encrypt** for files the pack should encrypt. **Add Removal...** adds paths the pack hides from earlier packs.
-4. **Build Pack...** asks for the `.pck` path and a key and builds the pack. **Use Key from Export Preset** takes the preset's key; the key is not stored.
+- **Left:** the folders of the pack (`res://` layout) with the number of files, and **Removals** with the paths the pack hides from earlier packs.
+- **Right:** the files of the selected folder, or of all folders below it with **Subfolders**. The columns are `source_path`, `size`, `destination_path` and `encrypted`; the number on the left is the order in the pack. Sorting, search, multi-selection and the status bar come from the data table grid.
 
-Every step can be undone with Ctrl+Z; save the description with Ctrl+S. An opened `.pck` is read-only in the Inspector: **Extract...** unpacks it, and **Create Description...** turns it into an editable description.
+1. Drag files and folders from the FileSystem dock onto the table to add them with their path (`res://art/a.png` becomes `art/a.png`), or onto a folder of the tree to add them below it. Hold Ctrl while dropping to type the destination folder. `.import` and `.uid` files are skipped. **Add** and **Add Folder...** open a file dialog instead.
+2. Double-click a `destination_path` or `source_path` to change it, or tick **encrypted**. Drag a folder of the tree onto another folder to move all its files.
+3. Select rows and press the trash button to remove them. Drop files onto **Removals** to hide them from earlier packs.
+4. Undo with Ctrl+Z; save the description with Ctrl+S. Moving a source file in the FileSystem dock updates the `source_path` of the file in one undo step.
 
-Here a `.pck` with three files is selected in the FileSystem dock: the header line shows format, engine version and size, the buttons sit above and below the file list.
+In the Inspector, **Build Pack...** asks for the `.pck` path and a key and builds the pack. **Use Key from Export Preset** takes the preset's key; the key is not stored. An opened `.pck` is read-only in the dock and the Inspector: **Extract...** unpacks it, and **Create Description...** turns it into an editable description.
 
 ![Read-only Inspector of an opened .pck: Create Description... button, file list with path, MD5, size and encryption, and the Extract... button](images/PCK-Packages/insp-pck-package.png)
+
+## Edit the file list as a table
+
+`PCKPackage.to_data_table()` returns the files as a `DataTable` (columns `source_path`, `size`, `destination_path`, `encrypted`) and `set_from_data_table()` replaces the files with its rows, so a pack can be exported to CSV or JSON, edited in a spreadsheet and imported again.
+
+**GDScript**
+```gdscript
+var table := package.to_data_table()
+var destination := table.find_column("destination_path")
+for row in table.get_row_count():
+	table.set_cell(row, destination, "res://dlc/" + str(table.get_cell(row, destination)).trim_prefix("res://"))
+package.set_from_data_table(table)
+```
+
+**C#**
+```csharp
+DataTable table = package.ToDataTable();
+int destination = table.FindColumn("destination_path");
+for (int row = 0; row < table.GetRowCount(); row++)
+{
+    table.SetCell(row, destination, "res://dlc/" + table.GetCell(row, destination).AsString().TrimPrefix("res://"));
+}
+package.SetFromDataTable(table);
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<DataTable> table = package->to_data_table();
+int destination = table->find_column("destination_path");
+for (int row = 0; row < table->get_row_count(); row++) {
+	table->set_cell(row, destination, "res://dlc/" + String(table->get_cell(row, destination)).trim_prefix("res://"));
+}
+package->set_from_data_table(table);
+```
+
+A row with the same `destination_path` and `source_path` as before keeps its file, also data in memory and files of the pack. Removal entries are not rows and stay.
 
 ## Extract a pack in the editor
 
@@ -94,7 +132,7 @@ A description in a `.tres` file, here with a file taken from the base pack under
 [resource]
 base_pack = "res://base.pck"
 alignment = 32
-files = [{"path": "textures/a.png", "source": "res://art/a.png"}, {"path": "config.json", "data": PackedByteArray(123, 125)}, {"path": "new/b.txt", "from_pack": "old/b.txt"}]
+files = [{"destination_path": "textures/a.png", "source": "res://art/a.png"}, {"destination_path": "config.json", "data": PackedByteArray(123, 125)}, {"destination_path": "new/b.txt", "from_pack": "old/b.txt"}]
 removals = PackedStringArray("old/c.png")
 ```
 
@@ -110,7 +148,7 @@ var package := PCKPackageServer.open("user://mods/level_pack.pck")
 if package == null:
 	return
 for entry in package.get_entries():
-	print(entry.path, " ", entry.size)
+	print(entry.destination_path, " ", entry.size)
 var readme := PCKPackageServer.read_file(package, "res://levels/readme.txt").get_string_from_utf8()
 var intact := PCKPackageServer.verify(package) == OK # checks the MD5 of every file
 ```
@@ -124,7 +162,7 @@ if (package == null)
 }
 foreach (PckPackageEntry entry in package.GetEntries())
 {
-    GD.Print(entry.Path, " ", entry.Size);
+    GD.Print(entry.DestinationPath, " ", entry.Size);
 }
 string readme = PckPackageServer.ReadFile(package, "res://levels/readme.txt").GetStringFromUtf8();
 bool intact = PckPackageServer.Verify(package) == Error.Ok;

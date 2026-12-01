@@ -12,10 +12,10 @@ One file entry of a [PCKPackage](Class-PCKPackage).
 3\. [Properties](#properties)<br>
 4\. [Property Descriptions](#property-descriptions)<br>
 &emsp;4.1\. [delta](#delta)<br>
-&emsp;4.2\. [encrypted](#encrypted)<br>
-&emsp;4.3\. [md5](#md5)<br>
-&emsp;4.4\. [offset](#offset)<br>
-&emsp;4.5\. [path](#path)<br>
+&emsp;4.2\. [destination_path](#destination_path)<br>
+&emsp;4.3\. [encrypted](#encrypted)<br>
+&emsp;4.4\. [md5](#md5)<br>
+&emsp;4.5\. [offset](#offset)<br>
 &emsp;4.6\. [pending](#pending)<br>
 &emsp;4.7\. [removal](#removal)<br>
 &emsp;4.8\. [size](#size)<br>
@@ -32,7 +32,7 @@ Describes one entry of a [PCKPackage](Class-PCKPackage), as returned by [`PCKPac
 var package := PCKPackageServer.open("user://mods/level_pack.pck")
 for entry in package.get_entries():
 	if not entry.removal:
-		print(entry.path, " ", entry.size, " bytes, MD5 ", entry.md5)
+		print(entry.destination_path, " ", entry.size, " bytes, MD5 ", entry.md5)
 ```
 
 **C#**
@@ -42,7 +42,7 @@ foreach (PckPackageEntry entry in package.GetEntries())
 {
     if (!entry.Removal)
     {
-        GD.Print(entry.Path, " ", entry.Size, " bytes, MD5 ", entry.Md5);
+        GD.Print(entry.DestinationPath, " ", entry.Size, " bytes, MD5 ", entry.Md5);
     }
 }
 ```
@@ -54,7 +54,7 @@ TypedArray<PCKPackageEntry> entries = package->get_entries();
 for (int i = 0; i < entries.size(); i++) {
 	Ref<PCKPackageEntry> entry = entries[i];
 	if (!entry->is_removal()) {
-		UtilityFunctions::print(entry->get_path(), " ", entry->get_size(), " bytes, MD5 ", entry->get_md5());
+		UtilityFunctions::print(entry->get_destination_path(), " ", entry->get_size(), " bytes, MD5 ", entry->get_md5());
 	}
 }
 ```
@@ -68,10 +68,10 @@ for (int i = 0; i < entries.size(); i++) {
 | Type | Name | Default |
 |---|---|---|
 | `bool` | [delta](#delta) | `false` |
+| `String` | [destination_path](#destination_path) | `""` |
 | `bool` | [encrypted](#encrypted) | `false` |
 | `String` | [md5](#md5) | `""` |
 | `int` | [offset](#offset) | `0` |
-| `String` | [path](#path) | `""` |
 | `bool` | [pending](#pending) | `false` |
 | `bool` | [removal](#removal) | `false` |
 | `int` | [size](#size) | `0` |
@@ -85,6 +85,12 @@ for (int i = 0; i < entries.size(); i++) {
 - `bool is_delta()`
 
 If `true`, the entry is a delta patch of a file in an earlier pack.
+
+### destination_path
+`String` **destination_path** = `""`
+- `String get_destination_path()`
+
+The path of the file in the pack, with `res://`.
 
 ### encrypted
 `bool` **encrypted** = `false`
@@ -104,12 +110,6 @@ The MD5 sum of the file data as a hexadecimal [String](https://docs.godotengine.
 
 The position of the data in the pack file at [`PCKPackage.pack_path`](Class-PCKPackage#pack_path), or `0` for pending entries.
 
-### path
-`String` **path** = `""`
-- `String get_path()`
-
-The path of the file, with `res://`.
-
 ### pending
 `bool` **pending** = `false`
 - `bool is_pending()`
@@ -120,7 +120,7 @@ If `true`, the entry is not in the pack file at [`PCKPackage.pack_path`](Class-P
 `bool` **removal** = `false`
 - `bool is_removal()`
 
-If `true`, the entry is a removal entry (see [`PCKPackage.add_removal()`](Class-PCKPackage#add_removal)): when the pack is mounted, `path` disappears from `res://`.
+If `true`, the entry is a removal entry (see [`PCKPackage.add_removal()`](Class-PCKPackage#add_removal)): when the pack is mounted, `destination_path` disappears from `res://`.
 
 ### size
 `int` **size** = `0`

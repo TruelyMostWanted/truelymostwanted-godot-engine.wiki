@@ -31,7 +31,9 @@ A `.pck` file as a resource: an opened pack, or a pack description that can be b
 &emsp;7.8\. [is_description](#is_description)<br>
 &emsp;7.9\. [remove_file](#remove_file)<br>
 &emsp;7.10\. [rename_file](#rename_file)<br>
-&emsp;7.11\. [set_key](#set_key)
+&emsp;7.11\. [set_from_data_table](#set_from_data_table)<br>
+&emsp;7.12\. [set_key](#set_key)<br>
+&emsp;7.13\. [to_data_table](#to_data_table)
 <!-- /toc -->
 
 ## Description
@@ -39,11 +41,11 @@ A `.pck` file as a resource: an opened pack, or a pack description that can be b
 A `PCKPackage` holds the file list of a pack. It has two forms:
 
 - An **opened pack** is read from a `.pck` file by [`PCKPackageServer.open()`](Class-PCKPackageServer#open) or by `load("res://dlc.pck")`. Only the header and the directory are read, and the pack is never mounted (see [`PCKPackageServer.mount()`](Class-PCKPackageServer#mount)). `pack_path` is the pack file.
-- A **pack description** is created with `PCKPackage.new()` or loaded from a `.tres` or `.res` file. It maps target paths to sources: files on disk (`add_file()`), data in memory (`add_file_from_buffer()`) or files of the `base_pack`. Saved as `.tres`, it is plain text that can be versioned. `is_description()` returns `true`.
+- A **pack description** is created with `PCKPackage.new()` or loaded from a `.tres` or `.res` file. It maps destination paths to sources: files on disk (`add_file()`), data in memory (`add_file_from_buffer()`) or files of the `base_pack`. Saved as `.tres`, it is plain text that can be versioned. `is_description()` returns `true`.
 
 Files can be added, removed and renamed in memory in both forms. [`PCKPackageServer.build()`](Class-PCKPackageServer#build) writes the result as a new pack, and so does `ResourceSaver.save(package, "user://patch.pck")`. Reading file data and verifying go through [PCKPackageServer](Class-PCKPackageServer).
 
-A description stores `base_pack`, `alignment`, `encrypted_directory` and two storage-only properties: `files`, an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) with the keys `path` and one of `source` (a file path), `data` (a [PackedByteArray](https://docs.godotengine.org/en/stable/classes/class_packedbytearray.html)) or `from_pack` (a path in `base_pack`), plus `encrypt` if the file is encrypted; and `removals`, a [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html) of removal entries. An opened pack saved as `.tres` becomes a description whose files come from the pack. The key set with `set_key()` is never stored.
+A description stores `base_pack`, `alignment`, `encrypted_directory` and two storage-only properties: `files`, an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) with the keys `destination_path` and one of `source` (a file path), `data` (a [PackedByteArray](https://docs.godotengine.org/en/stable/classes/class_packedbytearray.html)) or `from_pack` (a path in `base_pack`), plus `encrypt` if the file is encrypted; and `removals`, a [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html) of removal entries. An opened pack saved as `.tres` becomes a description whose files come from the pack. The key set with `set_key()` is never stored.
 
 Paths inside a package can be given with or without `res://`; they are always listed with `res://`.
 
@@ -116,8 +118,8 @@ ResourceSaver::get_singleton()->save(description, "user://textures.pck");
 
 | Return | Signature |
 |---|---|
-| `Error` | [add_file](#add_file)(target_path: `String`, source_path: `String`, encrypt: `bool` = `false`) |
-| `Error` | [add_file_from_buffer](#add_file_from_buffer)(target_path: `String`, data: `PackedByteArray`, encrypt: `bool` = `false`) |
+| `Error` | [add_file](#add_file)(destination_path: `String`, source_path: `String`, encrypt: `bool` = `false`) |
+| `Error` | [add_file_from_buffer](#add_file_from_buffer)(destination_path: `String`, data: `PackedByteArray`, encrypt: `bool` = `false`) |
 | `Error` | [add_removal](#add_removal)(path: `String`) |
 | `PCKPackageEntry[]` | [get_entries](#get_entries)() const |
 | `int` | [get_file_count](#get_file_count)() const |
@@ -126,7 +128,9 @@ ResourceSaver::get_singleton()->save(description, "user://textures.pck");
 | `bool` | [is_description](#is_description)() const |
 | `Error` | [remove_file](#remove_file)(path: `String`) |
 | `Error` | [rename_file](#rename_file)(from: `String`, to: `String`) |
+| `Error` | [set_from_data_table](#set_from_data_table)(table: `DataTable`) |
 | `Error` | [set_key](#set_key)(key: `String`) |
+| `DataTable` | [to_data_table](#to_data_table)() const |
 
 ## Enumerations
 
@@ -184,16 +188,16 @@ The path of the pack file the package was read from. Empty for a pack descriptio
 ## Method Descriptions
 
 ### add_file
-`Error` **add_file**(target_path: `String`, source_path: `String`, encrypt: `bool` = `false`)
+`Error` **add_file**(destination_path: `String`, source_path: `String`, encrypt: `bool` = `false`)
 
-Adds the file `source_path` to the package as `target_path`, or replaces the entry with that path. Only the source path is recorded: the file does not need to exist yet, and its data is read when the pack is built. [`PCKPackageServer.build()`](Class-PCKPackageServer#build) fails with `ERR_FILE_NOT_FOUND` and lists all sources that are missing then. The size and MD5 sum of the entry stay `0` until the pack is built. If `encrypt` is `true`, the file is encrypted with the key used by [`PCKPackageServer.build()`](Class-PCKPackageServer#build).
+Adds the file `source_path` to the package as `destination_path`, or replaces the entry with that path. Only the source path is recorded: the file does not need to exist yet, and its data is read when the pack is built. [`PCKPackageServer.build()`](Class-PCKPackageServer#build) fails with `ERR_FILE_NOT_FOUND` and lists all sources that are missing then. The size and MD5 sum of the entry stay `0` until the pack is built. If `encrypt` is `true`, the file is encrypted with the key used by [`PCKPackageServer.build()`](Class-PCKPackageServer#build).
 
-Returns `ERR_INVALID_PARAMETER` if `target_path` is empty or a folder, or if `source_path` is empty.
+Returns `ERR_INVALID_PARAMETER` if `destination_path` is empty or a folder, or if `source_path` is empty.
 
 ### add_file_from_buffer
-`Error` **add_file_from_buffer**(target_path: `String`, data: `PackedByteArray`, encrypt: `bool` = `false`)
+`Error` **add_file_from_buffer**(destination_path: `String`, data: `PackedByteArray`, encrypt: `bool` = `false`)
 
-Adds `data` to the package as the file `target_path`, or replaces the entry with that path. If `encrypt` is `true`, the file is encrypted with the key used by [`PCKPackageServer.build()`](Class-PCKPackageServer#build). A description saved as `.tres` stores the data in the file.
+Adds `data` to the package as the file `destination_path`, or replaces the entry with that path. If `encrypt` is `true`, the file is encrypted with the key used by [`PCKPackageServer.build()`](Class-PCKPackageServer#build). A description saved as `.tres` stores the data in the file.
 
 ### add_removal
 `Error` **add_removal**(path: `String`)
@@ -235,9 +239,44 @@ Removes the entry for `path` from the package. The built pack will not contain t
 
 Moves the entry `from` to the path `to`. The renamed entry moves to the end of the pack order. Returns `ERR_DOES_NOT_EXIST` if `from` is not in the package, and `ERR_ALREADY_EXISTS` if `to` is.
 
+### set_from_data_table
+`Error` **set_from_data_table**(table: `DataTable`)
+
+Replaces the files of the package with the rows of `table`, in its order: the inverse of [`to_data_table()`](#to_data_table). Columns are found by name; `destination_path` is required, `source_path` and `encrypted` are optional, `size` is ignored.
+
+A row with the `destination_path` and `source_path` of an existing file keeps that file (also data in memory and files of the pack). A `source_path` that is the source of a file of the `base_pack` (`res://` and the path in that pack) reads that file under the new destination path. Any other `source_path` is a file on disk, read when the pack is built. A row without `source_path` keeps the data in memory of the file with the same destination path, or of the file in the same row of `to_data_table()` if its destination path is not in the table any more (a renamed file). A row without `destination_path`, or that finds no data this way, is skipped with a warning. Removal entries are kept, unless a row has the same path.
+
+Emits `changed`. Returns `ERR_INVALID_PARAMETER` if `table` is `null` and `ERR_INVALID_DATA` if it has no `destination_path` column or the same path in two rows. In both cases the package is not changed.
+
 ### set_key
 `Error` **set_key**(key: `String`)
 
 Sets the key used to read encrypted files of the pack and of the `base_pack`, and to build when [`PCKPackageServer.build()`](Class-PCKPackageServer#build) gets no key: 64 hexadecimal characters, or an empty [String](https://docs.godotengine.org/en/stable/classes/class_string.html) for the script encryption key compiled into the engine. Returns `ERR_INVALID_PARAMETER` for an invalid key.
 
 The key is only kept in memory. It is never saved with the resource, and there is no getter.
+
+### to_data_table
+`DataTable` **to_data_table**() const
+
+Returns a new [DataTable](Class-DataTable) with one row per file in pack order, without removal entries, and the columns `source_path` (String; the source file, or `res://` and the path in the `base_pack`; absent for data in memory), `size` (int, in bytes; of a source file as it is now), `destination_path` (String, with `res://`) and `encrypted` (bool). The row number is the order in the pack. The table is a copy: changing it does not change the package until [`set_from_data_table()`](#set_from_data_table) is called.
+
+**GDScript**
+```gdscript
+var table = package.to_data_table()
+table.set_cell(0, table.find_column("destination_path"), "res://dlc/a.tscn")
+package.set_from_data_table(table)
+```
+
+**C#**
+```csharp
+DataTable table = package.ToDataTable();
+table.SetCell(0, table.FindColumn("destination_path"), "res://dlc/a.tscn");
+package.SetFromDataTable(table);
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<DataTable> table = package->to_data_table();
+table->set_cell(0, table->find_column("destination_path"), "res://dlc/a.tscn");
+package->set_from_data_table(table);
+```

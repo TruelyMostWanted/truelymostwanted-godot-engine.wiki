@@ -39,7 +39,7 @@ Reads, edits, builds, extracts, mounts and unmounts `.pck` files.
 # Inspect a pack without mounting it.
 var package := PCKPackageServer.open("user://mods/level_pack.pck")
 for entry in package.get_entries():
-	print(entry.path, " ", entry.size)
+	print(entry.destination_path, " ", entry.size)
 print(PCKPackageServer.read_file(package, "res://levels/readme.txt").get_string_from_utf8())
 
 # Mount it, use it, unmount it.
@@ -54,7 +54,7 @@ PCKPackageServer.unmount("user://mods/level_pack.pck")
 PckPackage package = PckPackageServer.Open("user://mods/level_pack.pck");
 foreach (PckPackageEntry entry in package.GetEntries())
 {
-    GD.Print(entry.Path, " ", entry.Size);
+    GD.Print(entry.DestinationPath, " ", entry.Size);
 }
 GD.Print(PckPackageServer.ReadFile(package, "res://levels/readme.txt").GetStringFromUtf8());
 
@@ -88,7 +88,7 @@ Pack paths can use any path prefix registered with [PathPrefixServer](Class-Path
 
 | Return | Signature |
 |---|---|
-| `Error` | [build](#build)(package: `PCKPackage`, target_path: `String`, key: `String` = `""`) |
+| `Error` | [build](#build)(package: `PCKPackage`, destination_path: `String`, key: `String` = `""`) |
 | `PCKExtractResult` | [extract](#extract)(package: `PCKPackage`, target_dir: `String`, paths: `PackedStringArray` = `PackedStringArray()`, policy: `ExtractPolicy` = `0`, skip_engine_files: `bool` = `true`) |
 | `PackedStringArray` | [get_mounted_packs](#get_mounted_packs)() const |
 | `String` | [get_providing_pack](#get_providing_pack)(res_path: `String`) const |
@@ -127,13 +127,13 @@ Emitted on the main thread after the pack `path` was unmounted with `unmount()`.
 ## Method Descriptions
 
 ### build
-`Error` **build**(package: `PCKPackage`, target_path: `String`, key: `String` = `""`)
+`Error` **build**(package: `PCKPackage`, destination_path: `String`, key: `String` = `""`)
 
-Writes `package` as a new pack to `target_path`, using [PCKPacker](https://docs.godotengine.org/en/stable/classes/class_pckpacker.html). The pack uses the current format, [`PCKPackage.alignment`](Class-PCKPackage#alignment) and [`PCKPackage.encrypted_directory`](Class-PCKPackage#encrypted_directory). Encrypted entries stay encrypted and are encrypted again with `key`; an empty `key` uses the key of the package (see [`PCKPackage.set_key()`](Class-PCKPackage#set_key)), or the key compiled into the engine. `ResourceSaver.save(package, "user://x.pck")` calls this method with an empty `key`.
+Writes `package` as a new pack to `destination_path`, using [PCKPacker](https://docs.godotengine.org/en/stable/classes/class_pckpacker.html). The pack uses the current format, [`PCKPackage.alignment`](Class-PCKPackage#alignment) and [`PCKPackage.encrypted_directory`](Class-PCKPackage#encrypted_directory). Encrypted entries stay encrypted and are encrypted again with `key`; an empty `key` uses the key of the package (see [`PCKPackage.set_key()`](Class-PCKPackage#set_key)), or the key compiled into the engine. `ResourceSaver.save(package, "user://x.pck")` calls this method with an empty `key`.
 
 Building onto the pack the package was read from, or onto its [`PCKPackage.base_pack`](Class-PCKPackage#base_pack), is allowed: the new pack is written to a temporary file first, then replaces the old one. A package that was read from that pack is read again from the new file.
 
-Returns `ERR_BUSY` if `target_path` is mounted (unmount it first), `ERR_FILE_NOT_FOUND` if source files added with [`PCKPackage.add_file()`](Class-PCKPackage#add_file) are missing (all of them are listed in the error, and nothing is written), and `ERR_UNAVAILABLE` if the package has delta patches, which can't be rebuilt.
+Returns `ERR_BUSY` if `destination_path` is mounted (unmount it first), `ERR_FILE_NOT_FOUND` if source files added with [`PCKPackage.add_file()`](Class-PCKPackage#add_file) are missing (all of them are listed in the error, and nothing is written), and `ERR_UNAVAILABLE` if the package has delta patches, which can't be rebuilt.
 
 ### extract
 `PCKExtractResult` **extract**(package: `PCKPackage`, target_dir: `String`, paths: `PackedStringArray` = `PackedStringArray()`, policy: `ExtractPolicy` = `0`, skip_engine_files: `bool` = `true`)
