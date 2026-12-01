@@ -15,16 +15,17 @@ Both docks show a container in the same virtualized table control, so a file wit
 3\. [Data Table](#data-table)<br>
 4\. [Data Tree](#data-tree)<br>
 5\. [Edit cells, rows and columns](#edit-cells-rows-and-columns)<br>
-6\. [Search and filter](#search-and-filter)<br>
-7\. [Undo, redo and save](#undo-redo-and-save)<br>
-8\. [The Script tab stays in sync](#the-script-tab-stays-in-sync)<br>
-9\. [Schema](#schema)<br>
-10\. [Marked cells](#marked-cells)<br>
-11\. [Translations](#translations)<br>
-12\. [Databases](#databases)<br>
-13\. [How each file becomes a table](#how-each-file-becomes-a-table)<br>
-14\. [Platforms](#platforms)<br>
-15\. [Limits](#limits)
+6\. [Edits keep the text of the file](#edits-keep-the-text-of-the-file)<br>
+7\. [Search and filter](#search-and-filter)<br>
+8\. [Undo, redo and save](#undo-redo-and-save)<br>
+9\. [The Script tab stays in sync](#the-script-tab-stays-in-sync)<br>
+10\. [Schema](#schema)<br>
+11\. [Marked cells](#marked-cells)<br>
+12\. [Translations](#translations)<br>
+13\. [Databases](#databases)<br>
+14\. [How each file becomes a table](#how-each-file-becomes-a-table)<br>
+15\. [Platforms](#platforms)<br>
+16\. [Limits](#limits)
 <!-- /toc -->
 
 ## How it works
@@ -108,6 +109,19 @@ Dictionary data = json->get_data();
 
 - Every edit is one undo action: a cell, a paste of many cells, a row, a column.
 - A list of texts in a cell (a `PackedStringArray`) shows as one line with a middle dot, `an apple · apples`, and edits with one text per line; Ctrl+Enter applies.
+
+## Edits keep the text of the file
+
+A JSON file changed in the Data Tree or Data Table dock keeps its text. Only the entry you edited changes; key order, spacing, number spelling (`1.50`, `1e3`), indentation and line endings of everything else stay as you wrote them.
+
+- **Kept:** set value, rename key, add, remove and move patch the kept text. A new entry copies the white space and colon style of the last entry of its container (tabs, spaces, compact files, CRLF).
+- **No change, no write:** a value you commit unchanged writes nothing and does not mark the file as changed.
+- **One edit:** many edits at once (paste, set container) are one check, one change and one undo step.
+- **Verify:** after each patch the editor reads the result back. Up to 256 KiB it checks the whole file, above that the changed part. Files up to 4 MiB are kept this way.
+- **Fallback:** if the result does not read back as the edited data, or the file is larger than 4 MiB, the file's text is dropped, the data edit stays, and the next save writes the data in canonical form. The dock shows one notice for this.
+- **Save:** saving never reformats a data file by itself. The text stays unless an edit fell back.
+
+This is editor behaviour with no script API: GDScript and C# need no code for it.
 
 ## Search and filter
 

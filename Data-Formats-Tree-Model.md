@@ -17,7 +17,8 @@ Issues: #476 (this feature), concept #463.
 &emsp;3.5\. [XML](#xml)<br>
 &emsp;3.6\. [CSV (path form)](#csv-path-form)<br>
 4\. [Edits](#edits)<br>
-5\. [Measurements](#measurements)
+5\. [Measurements](#measurements)<br>
+&emsp;5.1\. [Text-preserving JSON edits (#577)](#text-preserving-json-edits-577)
 <!-- /toc -->
 
 ## Node kinds
@@ -63,7 +64,7 @@ The tree also shows each path in the syntax of the file (the tooltip of the Key 
 | array of scalars | `VALUE` |
 | string, number, `true`/`false`, `null` | `VALUE` (numbers are `float`) |
 
-Edits change `data` and drop the kept text, so the next save writes the edit.
+Edits keep the text of the file (#577, see [Data docks](Data-Docks#edits-keep-the-text-of-the-file)); a file over 4 MiB or a result that does not read back is written again on save.
 
 ### YAML
 
@@ -181,7 +182,7 @@ Paths are kept verbatim, as INI section names. Values are text. Values are set w
 | `remove(path)` | Removes a node; the items of a list after it move up. |
 | `move(path, index)` | Moves a node among its siblings; a list is numbered again. |
 
-Each edit goes through the format's own API and makes the resource emit `changed`, so every view of the file (Inspector, text editor, docks) updates. Keeping comments and formatting of the untouched text is the next step (#477); until then an edit encodes the file again (INI dock edits keep the text as before).
+Each edit goes through the format's own API and makes the resource emit `changed`, so every view of the file (Inspector, text editor, docks) updates. JSON edits keep the text of the untouched file (#577, see [Data docks](Data-Docks#edits-keep-the-text-of-the-file)). Keeping comments and formatting in the other formats is the next step (#477); until then their edits encode the file again (INI dock edits keep the text as before).
 
 ## Measurements
 
@@ -192,3 +193,18 @@ Unit test "[DataTreeAdapter] Big data: the first page stays cheap" (`tests/edito
 | JSON, 20 000 objects nested 10 levels | first page (200 rows) | (from the test run) |
 | INI, 10 000 numbered sections | first page of the list, tree built | (from the test run) |
 | CSV, 20 000 rows | preview column widths | (from the test run) |
+
+### Text-preserving JSON edits (#577)
+
+Windows 11 dev PC, editor build with tests (mono). Pretty-printed file of items, edit in the middle; whole parse up to 256 KiB, changed part above.
+
+| Operation at 4 MiB | Expected | Measured |
+|---|---|---|
+| set value | < 100 ms | 13 ms |
+| add | < 100 ms | 15.6 ms |
+| rename | < 100 ms | 9.6 ms |
+| remove (container parsed again) | < 100 ms | 281 ms (missed) |
+| move (container parsed again, not in the issue, measured anyway) | < 100 ms | about as remove (missed) |
+| encode of the whole data (today's save) | - | 140 ms |
+
+Remove and move miss the target above 1 MiB (67 ms at 1 MiB) because the whole parent container is parsed again; they are slower than an encode. Idea for later: verify by member count plus the neighbours.

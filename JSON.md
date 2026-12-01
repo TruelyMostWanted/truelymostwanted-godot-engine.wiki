@@ -13,7 +13,8 @@ To follow along, open the folder [`json`](https://github.com/TruelyMostWanted/go
 4\. [Using the API](#using-the-api)<br>
 5\. [Load enemies from a web service](#load-enemies-from-a-web-service)<br>
 6\. [Save your own resource as JSON](#save-your-own-resource-as-json)<br>
-7\. [Further](#further)
+7\. [Edits keep the text](#edits-keep-the-text)<br>
+8\. [Further](#further)
 <!-- /toc -->
 
 ## In the editor
@@ -192,6 +193,10 @@ Ref<Item> copy = JSON::deserialize(text);
 
 A hand-written file needs only the values that differ from the defaults. Without `"$type"`, it loads as Godot's `JSON` resource; name the class to get yours: `ResourceLoader.load("res://items/shield.json", "Item")`. With [SerializerOptions](Class-SerializerOptions) `indent = ""` and `sort_keys = true`, `JSON.serialize(sword, options)` writes one sorted line, which keeps diffs in version control small.
 
+## Edits keep the text
+
+Edits to a `.json` file in the Data Tree or Data Table dock keep the file's text: the key order, spacing and number spelling of everything you did not touch stay. The rules and the fallback for files over 4 MiB are in [Data docks](Data-Docks#edits-keep-the-text-of-the-file). This is editor behaviour; scripts need no code for it.
+
 ## Further
 
 - **Limits:** no comments. A `Variant` property can't tell `int` from `float` after a round trip; typed properties are converted (XML and YAML keep the difference).
@@ -200,4 +205,4 @@ A hand-written file needs only the values that differ from the defaults. Without
 - Class reference: [JSON](Class-JSON), [SerializerOptions](Class-SerializerOptions), [ResourceTextSerializer](Class-ResourceTextSerializer), [DataTableSchema](Class-DataTableSchema).
 - Test project: [`json`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/json)
 
-Issues: #5, #68, #73, #278
+Issues: #5, #68, #73, #278, #577
