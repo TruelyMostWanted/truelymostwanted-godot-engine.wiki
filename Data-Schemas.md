@@ -137,11 +137,11 @@ for (int i = 0; i < result->get_issue_count(); i++) {
 
 For `units.csv` this prints three issues in row 3 (the ghost; rows count data rows from 0): `class` not in the enum (column 1), `hp` out of range (column 2) and `ranged` not a `bool` (column 3). A CSV maps columns to fields by header name, so the column order does not matter.
 
-A schema can also be built in code. `create_from_dictionary()` is the short form: each key is a field name, each value a `Variant.Type`, a `Dictionary` (a nested schema) or an `Array` with one element (a list); its fields are required.
+A schema can also be built in code. `create_from_data()` is the short form: each key is a field name, each value a `Variant.Type`, a `Dictionary` (a nested schema) or an `Array` with one element (a list); its fields are required.
 
 **GDScript**
 ```gdscript
-var schema := DataTableSchema.create_from_dictionary({ "name": TYPE_STRING, "hp": TYPE_INT, "ranged": TYPE_BOOL })
+var schema := DataTableSchema.create_from_data({ "name": TYPE_STRING, "hp": TYPE_INT, "ranged": TYPE_BOOL })
 schema.get_column("name").unique = true
 schema.get_column("hp").set_range(1, 200)
 var unit_class := DataTableColumn.new()
@@ -152,7 +152,7 @@ schema.add_column(unit_class)
 
 **C#**
 ```csharp
-var schema = DataTableSchema.CreateFromDictionary(new Godot.Collections.Dictionary
+var schema = DataTableSchema.CreateFromData(new Godot.Collections.Dictionary
 {
     { "name", (int)Variant.Type.String },
     { "hp", (int)Variant.Type.Int },
@@ -173,7 +173,7 @@ Dictionary shape;
 shape["name"] = Variant::STRING;
 shape["hp"] = Variant::INT;
 shape["ranged"] = Variant::BOOL;
-Ref<DataTableSchema> schema = DataTableSchema::create_from_dictionary(shape);
+Ref<DataTableSchema> schema = DataTableSchema::create_from_data(shape);
 schema->get_column("name")->set_unique(true);
 schema->get_column("hp")->set_range(1, 200);
 Ref<DataTableColumn> unit_class;
@@ -249,7 +249,7 @@ The sections of an INI file are the fields of the root. To check every section w
 var section := DataTableColumn.new()
 section.name = &"section"
 section.type = TYPE_DICTIONARY
-section.schema = DataTableSchema.create_from_dictionary({ "hp": TYPE_INT, "name": TYPE_STRING })
+section.schema = DataTableSchema.create_from_data({ "hp": TYPE_INT, "name": TYPE_STRING })
 var schema := DataTableSchema.new()
 schema.extra_columns = DataTableSchema.EXTRA_COLUMN_POLICY_MATCH_TEMPLATE
 schema.extra_column_template = section
@@ -262,7 +262,7 @@ var section = new DataTableColumn
 {
     Name = "section",
     Type = Variant.Type.Dictionary,
-    Schema = DataTableSchema.CreateFromDictionary(new Godot.Collections.Dictionary { { "hp", (int)Variant.Type.Int }, { "name", (int)Variant.Type.String } }),
+    Schema = DataTableSchema.CreateFromData(new Godot.Collections.Dictionary { { "hp", (int)Variant.Type.Int }, { "name", (int)Variant.Type.String } }),
 };
 var schema = new DataTableSchema { ExtraColumns = DataTableSchema.ExtraColumnPolicy.MatchTemplate, ExtraColumnTemplate = section };
 DataTableValidation result = GD.Load<Ini>("res://data-schemas/resources/monsters.ini").Validate(schema);
@@ -277,7 +277,7 @@ Ref<DataTableColumn> section;
 section.instantiate();
 section->set_column_name("section");
 section->set_value_type(Variant::DICTIONARY);
-section->set_schema(DataTableSchema::create_from_dictionary(shape));
+section->set_schema(DataTableSchema::create_from_data(shape));
 Ref<DataTableSchema> schema;
 schema.instantiate();
 schema->set_extra_columns(DataTableSchema::EXTRA_COLUMN_POLICY_MATCH_TEMPLATE);
@@ -294,7 +294,7 @@ JSON data is a plain `Variant`, so call `schema.validate(data)`. A JSON array of
 
 **GDScript**
 ```gdscript
-var schema := DataTableSchema.create_from_dictionary({ "name": TYPE_STRING, "hp": TYPE_INT, "drops": [TYPE_STRING] })
+var schema := DataTableSchema.create_from_data({ "name": TYPE_STRING, "hp": TYPE_INT, "drops": [TYPE_STRING] })
 var text := FileAccess.get_file_as_string("res://json/resources/enemies.json")
 var result := schema.validate(JSON.parse_string(text)["enemies"])
 result.resolve_lines(text)
@@ -302,7 +302,7 @@ result.resolve_lines(text)
 
 **C#**
 ```csharp
-var schema = DataTableSchema.CreateFromDictionary(new Godot.Collections.Dictionary
+var schema = DataTableSchema.CreateFromData(new Godot.Collections.Dictionary
 {
     { "name", (int)Variant.Type.String },
     { "hp", (int)Variant.Type.Int },
@@ -321,7 +321,7 @@ Dictionary shape;
 shape["name"] = Variant::STRING;
 shape["hp"] = Variant::INT;
 shape["drops"] = drops;
-Ref<DataTableSchema> schema = DataTableSchema::create_from_dictionary(shape);
+Ref<DataTableSchema> schema = DataTableSchema::create_from_data(shape);
 String text = FileAccess::get_file_as_string("res://json/resources/enemies.json");
 Ref<DataTableValidation> result = schema->validate(Dictionary(JSON::parse_string(text))["enemies"]);
 result->resolve_lines(text);
@@ -339,23 +339,23 @@ An XML root element is validated as a `Dictionary`: attributes and child element
 
 **GDScript**
 ```gdscript
-var spawn := DataTableSchema.create_from_dictionary({ "enemy": TYPE_STRING, "x": TYPE_INT, "y": TYPE_INT })
+var spawn := DataTableSchema.create_from_data({ "enemy": TYPE_STRING, "x": TYPE_INT, "y": TYPE_INT })
 var spawns := DataTableColumn.new()
 spawns.name = &"spawn"
 spawns.type = TYPE_ARRAY
 spawns.element_schema = spawn
-var level := DataTableSchema.create_from_dictionary({ "name": TYPE_STRING, "time": TYPE_INT, "music": TYPE_STRING })
+var level := DataTableSchema.create_from_data({ "name": TYPE_STRING, "time": TYPE_INT, "music": TYPE_STRING })
 level.add_column(spawns)
 var result := (load("res://xml/resources/level.xml") as XML).validate(level)
 ```
 
 **C#**
 ```csharp
-var spawn = DataTableSchema.CreateFromDictionary(new Godot.Collections.Dictionary
+var spawn = DataTableSchema.CreateFromData(new Godot.Collections.Dictionary
 {
     { "enemy", (int)Variant.Type.String }, { "x", (int)Variant.Type.Int }, { "y", (int)Variant.Type.Int },
 });
-var level = DataTableSchema.CreateFromDictionary(new Godot.Collections.Dictionary
+var level = DataTableSchema.CreateFromData(new Godot.Collections.Dictionary
 {
     { "name", (int)Variant.Type.String }, { "time", (int)Variant.Type.Int }, { "music", (int)Variant.Type.String },
 });
@@ -373,12 +373,12 @@ Ref<DataTableColumn> spawns;
 spawns.instantiate();
 spawns->set_column_name("spawn");
 spawns->set_value_type(Variant::ARRAY);
-spawns->set_element_schema(DataTableSchema::create_from_dictionary(spawn_shape));
+spawns->set_element_schema(DataTableSchema::create_from_data(spawn_shape));
 Dictionary level_shape;
 level_shape["name"] = Variant::STRING;
 level_shape["time"] = Variant::INT;
 level_shape["music"] = Variant::STRING;
-Ref<DataTableSchema> level = DataTableSchema::create_from_dictionary(level_shape);
+Ref<DataTableSchema> level = DataTableSchema::create_from_data(level_shape);
 level->add_column(spawns);
 Ref<XML> file = ResourceLoader::get_singleton()->load("res://xml/resources/level.xml");
 Ref<DataTableValidation> result = file->validate(level);

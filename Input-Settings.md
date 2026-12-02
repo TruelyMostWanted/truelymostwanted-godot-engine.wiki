@@ -51,7 +51,7 @@ metadata/settings_version=1
 
 ## Using the API
 
-Set and read the values, and use the helpers in your input code: `apply_to_mouse_motion()`, `apply_to_stick()`, `get_look_vector()`, `is_action_active()` for toggled actions and `vibrate()`. Changes are saved at the end of the frame; with `apply_mode = APPLY_MODE_MANUAL`, they wait for `apply()`. In C#, `Apply()`, `Save()` and `Load()` of the base class go through `Singleton`. The C++ examples use `call()`, because godot-cpp only has classes for this engine's own types if you regenerate `extension_api.json` with it; they are not compiled for this page.
+Set and read the values, and use the helpers in your input code: `apply_to_mouse_motion()`, `apply_to_stick()`, `get_look_direction()`, `is_action_active()` for toggled actions and `vibrate()`. Changes are saved at the end of the frame; with `apply_mode = APPLY_MODE_MANUAL`, they wait for `apply()`. In C#, `Apply()`, `Save()` and `Load()` of the base class go through `Singleton`. The C++ examples use `call()`, because godot-cpp only has classes for this engine's own types if you regenerate `extension_api.json` with it; they are not compiled for this page.
 
 **GDScript**
 ```gdscript

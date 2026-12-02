@@ -22,7 +22,7 @@ Describes the fields of a data file and validates data against them, for any for
 &emsp;6.1\. [add_column](#add_column)<br>
 &emsp;6.2\. [convert_value](#convert_value)<br>
 &emsp;6.3\. [create_from_class](#create_from_class)<br>
-&emsp;6.4\. [create_from_dictionary](#create_from_dictionary)<br>
+&emsp;6.4\. [create_from_data](#create_from_data)<br>
 &emsp;6.5\. [create_from_resource](#create_from_resource)<br>
 &emsp;6.6\. [find_column](#find_column)<br>
 &emsp;6.7\. [get_column](#get_column)<br>
@@ -32,7 +32,7 @@ Describes the fields of a data file and validates data against them, for any for
 
 ## Description
 
-A `DataTableSchema` is an ordered list of [DataTableColumn](https://docs.godotengine.org/en/stable/classes/class_datatablecolumn.html)s that describes the keys, columns or attributes of a data file, independent of its format: [CSV](https://docs.godotengine.org/en/stable/classes/class_csv.html), [INI](https://docs.godotengine.org/en/stable/classes/class_ini.html), [JSON](https://docs.godotengine.org/en/stable/classes/class_json.html), [TOML](https://docs.godotengine.org/en/stable/classes/class_toml.html), [YAML](https://docs.godotengine.org/en/stable/classes/class_yaml.html) and [XML](https://docs.godotengine.org/en/stable/classes/class_xml.html). `validate()` checks parsed data and returns a [DataTableValidation](https://docs.godotengine.org/en/stable/classes/class_datatablevalidation.html) with every issue and its position. Save a schema as a `.tres` file and edit it in the inspector, or create one in code with `create_from_dictionary()`.
+A `DataTableSchema` is an ordered list of [DataTableColumn](https://docs.godotengine.org/en/stable/classes/class_datatablecolumn.html)s that describes the keys, columns or attributes of a data file, independent of its format: [CSV](https://docs.godotengine.org/en/stable/classes/class_csv.html), [INI](https://docs.godotengine.org/en/stable/classes/class_ini.html), [JSON](https://docs.godotengine.org/en/stable/classes/class_json.html), [TOML](https://docs.godotengine.org/en/stable/classes/class_toml.html), [YAML](https://docs.godotengine.org/en/stable/classes/class_yaml.html) and [XML](https://docs.godotengine.org/en/stable/classes/class_xml.html). `validate()` checks parsed data and returns a [DataTableValidation](https://docs.godotengine.org/en/stable/classes/class_datatablevalidation.html) with every issue and its position. Save a schema as a `.tres` file and edit it in the inspector, or create one in code with `create_from_data()`.
 
 `validate()` understands three shapes of data: a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) (fields by key, such as a JSON object or the sections of an [INI](https://docs.godotengine.org/en/stable/classes/class_ini.html) file), an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) records (such as a JSON array; the index is the issue row) and an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of rows ([PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html), fields by position). `TextDataFile.validate()` validates the data of a format resource and adds lines; [CSV](https://docs.godotengine.org/en/stable/classes/class_csv.html) matches its columns to the fields by header name.
 
@@ -40,7 +40,7 @@ Nested data is validated through `DataTableColumn.schema` ([Dictionary](https://
 
 **GDScript**
 ```gdscript
-var schema = DataTableSchema.create_from_dictionary({
+var schema = DataTableSchema.create_from_data({
 	"id": TYPE_INT,
 	"name": TYPE_STRING,
 	"stats": { "attack": TYPE_INT },
@@ -55,7 +55,7 @@ for i in result.get_issue_count():
 
 **C#**
 ```csharp
-var schema = DataTableSchema.CreateFromDictionary(new Godot.Collections.Dictionary
+var schema = DataTableSchema.CreateFromData(new Godot.Collections.Dictionary
 {
 	{ "id", (int)Variant.Type.Int },
 	{ "name", (int)Variant.Type.String },
@@ -92,7 +92,7 @@ Validation is explicit: nothing is validated on load or when data changes.
 | `void` | [add_column](#add_column)(column: `DataTableColumn`) |
 | `Variant` | [convert_value](#convert_value)(column_name: `StringName`, text: `String`) const |
 | `DataTableSchema` | [create_from_class](#create_from_class)(type: `Variant`) static |
-| `DataTableSchema` | [create_from_dictionary](#create_from_dictionary)(dictionary: `Dictionary`) static |
+| `DataTableSchema` | [create_from_data](#create_from_data)(dictionary: `Dictionary`) static |
 | `DataTableSchema` | [create_from_resource](#create_from_resource)(resource: `Resource`, options: `SerializerOptions` = `null`) static |
 | `int` | [find_column](#find_column)(name: `StringName`) const |
 | `DataTableColumn` | [get_column](#get_column)(name: `StringName`) const |
@@ -177,8 +177,8 @@ var schema = DataTableSchema.CreateFromClass("Item");
 var table = new DataTable { Schema = schema };
 ```
 
-### create_from_dictionary
-`DataTableSchema` **create_from_dictionary**(dictionary: `Dictionary`) static
+### create_from_data
+`DataTableSchema` **create_from_data**(dictionary: `Dictionary`) static
 
 Creates a schema from a short form: each key is a field name, each value a `Variant.Type`, a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) (a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) field with that nested schema) or an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) with one element (an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) field with that element type or element schema). The fields are `DataTableColumn.required`.
 

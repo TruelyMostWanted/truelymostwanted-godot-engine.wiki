@@ -36,17 +36,17 @@ Converts any [Resource](https://docs.godotengine.org/en/stable/classes/class_res
 
 **GDScript**
 ```gdscript
-var settings = AudioBusSettings.new() # A Resource with class_name AudioBusSettings.
+var settings = AudioBusSetting.new() # A Resource with class_name AudioBusSetting.
 settings.master_volume = 0.8
 ResourceSaver.save(settings, "user://audio.json")
 ResourceSaver.save(settings, "user://audio.xml")
 
-var loaded = ResourceLoader.load("user://audio.json") as AudioBusSettings
+var loaded = ResourceLoader.load("user://audio.json") as AudioBusSetting
 print(loaded.master_volume) # Prints 0.8
 
 # The same as text, without a file:
 var text = ResourceTextSerializer.serialize(settings, ResourceTextSerializer.FORMAT_XML)
-var copy = ResourceTextSerializer.deserialize(text, ResourceTextSerializer.FORMAT_XML) as AudioBusSettings
+var copy = ResourceTextSerializer.deserialize(text, ResourceTextSerializer.FORMAT_XML) as AudioBusSetting
 
 # Options are a SerializerOptions resource, text options a format instance (null = the project settings).
 var options = SerializerOptions.new()
@@ -58,17 +58,17 @@ var compact = ResourceTextSerializer.serialize(settings, ResourceTextSerializer.
 
 **C#**
 ```csharp
-var settings = new AudioBusSettings(); // A [GlobalClass] Resource.
+var settings = new AudioBusSetting(); // A [GlobalClass] Resource.
 settings.MasterVolume = 0.8f;
 ResourceSaver.Save(settings, "user://audio.json");
 ResourceSaver.Save(settings, "user://audio.xml");
 
-var loaded = ResourceLoader.Load<AudioBusSettings>("user://audio.json");
+var loaded = ResourceLoader.Load<AudioBusSetting>("user://audio.json");
 GD.Print(loaded.MasterVolume); // Prints 0.8
 
 // The same as text, without a file:
 string text = ResourceTextSerializer.Serialize(settings, ResourceTextSerializer.Format.Xml);
-var copy = (AudioBusSettings)ResourceTextSerializer.Deserialize(text, ResourceTextSerializer.Format.Xml);
+var copy = (AudioBusSetting)ResourceTextSerializer.Deserialize(text, ResourceTextSerializer.Format.Xml);
 
 // Options are a SerializerOptions resource (null = the project settings).
 var options = new SerializerOptions { EnumsAsNames = false };
@@ -92,13 +92,13 @@ json->set_indent("");
 String compact = serializer->serialize(settings, ResourceTextSerializer::FORMAT_JSON, options, json);
 ```
 
-**JSON** (`FORMAT_JSON`): one object per resource. The root object has the keys `"$type"` (the class name, for example `"AudioBusSettings"`) and `"$format_version"` (see `TEXT_LAYOUT_VERSION`), followed by one key per property in property order. Nested resources are nested objects, arrays of resources are arrays of objects. A nested object only has a `"$type"` key if its class differs from the declared type of the property. The type is looked up in the first 4 KB of a file only (savers write it first). A `.json` file without a `"$type"` key that names a [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) class is still loaded as [JSON](Class-JSON), as before (and `.ini`, `.xml`, `.toml` and `.yaml` files without one load as [INI](Class-INI), [XML](Class-XML), [TOML](Class-TOML) and [YAML](Class-YAML)); [`ResourceLoader.load()`](Class-ResourceLoader#load) with a type hint (for example `load(path, "AudioBusSettings")`) also reads such files as that type.
+**JSON** (`FORMAT_JSON`): one object per resource. The root object has the keys `"$type"` (the class name, for example `"AudioBusSetting"`) and `"$format_version"` (see `TEXT_LAYOUT_VERSION`), followed by one key per property in property order. Nested resources are nested objects, arrays of resources are arrays of objects. A nested object only has a `"$type"` key if its class differs from the declared type of the property. The type is looked up in the first 4 KB of a file only (savers write it first). A `.json` file without a `"$type"` key that names a [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) class is still loaded as [JSON](Class-JSON), as before (and `.ini`, `.xml`, `.toml` and `.yaml` files without one load as [INI](Class-INI), [XML](Class-XML), [TOML](Class-TOML) and [YAML](Class-YAML)); [`ResourceLoader.load()`](Class-ResourceLoader#load) with a type hint (for example `load(path, "AudioBusSetting")`) also reads such files as that type.
 
 **INI** (`FORMAT_INI`): one section per resource. The root resource is in `[root]` with the key `$type`; a nested resource is in its own section named after its path, for example `[root/entries/0]`. By default the values use the Variant syntax of [ConfigFile](https://docs.godotengine.org/en/stable/classes/class_configfile.html) (`name="Ann"`, `size=Vector2(1, 2)`). With [`INI.value_style`](Class-INI#value_style) (or the project setting `ProjectSettings.filesystem/resources/text_formats/ini_value_style`), values are written without type syntax (`name=Ann`, `size=1, 2`, `color=#ff0000ff`), so other tools can read them. Both styles are read.
 
 **CSV** (`FORMAT_CSV`): only for list resources: a resource with exactly one typed array of resources (for example `Array[Entry]`) whose elements have only simple properties (no resources, arrays or dictionaries). The file has a header row with the property names and one row per element (see [`CSV.headers`](Class-CSV#headers) and [`CSV.delimiter`](Class-CSV#delimiter)). A CSV file contains no type, so it must be loaded with a type hint: `ResourceLoader.load("user://voices.csv", "VoiceList")` or `deserialize(text, FORMAT_CSV, &"VoiceList")`; without a hint, it loads as a [CSV](Class-CSV) resource. A resource that does not fit gives an error and no file is written; check it first with `can_serialize()`.
 
-**XML** (`FORMAT_XML`): the root element `<resource type="AudioBusSettings" format_version="1">` has one child element per property, in property order: `<master_volume>0.8</master_volume>`. Integers, floats, booleans and strings are text; a float always has a `.` (`1.0`). Nested resources and dictionaries are elements with one child element per key; a key that is not a valid XML name is written as `<entry key="my key">`. Arrays have `kind="array"`: arrays of numbers (vectors, packed arrays) as one text (`<offset kind="array">0.5, -2.0</offset>`), other arrays with one `<item>` per element. `kind="string"` marks a string that would otherwise be read as a number or boolean (`<code kind="string">007</code>`), `kind="null"` marks `null`, `kind="dictionary"` an empty dictionary. A nested resource has a `type` attribute only if its class differs from the declared type. Comments and CDATA sections are allowed when editing by hand. A `.xml` file is only loaded as a resource if its root element is `<resource>` with a `type` attribute that names a [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) class; other XML files are left to other loaders.
+**XML** (`FORMAT_XML`): the root element `<resource type="AudioBusSetting" format_version="1">` has one child element per property, in property order: `<master_volume>0.8</master_volume>`. Integers, floats, booleans and strings are text; a float always has a `.` (`1.0`). Nested resources and dictionaries are elements with one child element per key; a key that is not a valid XML name is written as `<entry key="my key">`. Arrays have `kind="array"`: arrays of numbers (vectors, packed arrays) as one text (`<offset kind="array">0.5, -2.0</offset>`), other arrays with one `<item>` per element. `kind="string"` marks a string that would otherwise be read as a number or boolean (`<code kind="string">007</code>`), `kind="null"` marks `null`, `kind="dictionary"` an empty dictionary. A nested resource has a `type` attribute only if its class differs from the declared type. Comments and CDATA sections are allowed when editing by hand. A `.xml` file is only loaded as a resource if its root element is `<resource>` with a `type` attribute that names a [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) class; other XML files are left to other loaders.
 
 **TOML** (`FORMAT_TOML`): implemented by the TOML module (see [TOML](Class-TOML)). **YAML** (`FORMAT_YAML`): implemented by the YAML module (see [YAML](Class-YAML)).
 

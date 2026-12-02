@@ -1,4 +1,4 @@
-# InputMapSettingsRows
+# InputMapSettings
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
@@ -15,19 +15,19 @@ The content of a version 2 settings file of [InputMapSettingsServer](Class-Input
 
 ## Description
 
-The file form of [InputActions](Class-InputActions) in the settings files of [InputMapSettingsServer](Class-InputMapSettingsServer) before format version 3: one [InputMapSettingsRow](Class-InputMapSettingsRow) per action. The server only reads it, to load old files; it writes [InputMapSettingsActions](Class-InputMapSettingsActions) (CSV: [InputMapSettingsEventRows](Class-InputMapSettingsEventRows)). Games do not need this class.
+The file form of [InputActions](Class-InputActions) in the settings files of [InputMapSettingsServer](Class-InputMapSettingsServer) before format version 3: one [InputMapSetting](Class-InputMapSetting) per action. The server only reads it, to load old files; it writes [InputMapSettingsActions](Class-InputMapSettingsActions) (CSV: [InputMapSettingEvents](Class-InputMapSettingEvents)). Games do not need this class.
 
 ## Properties
 
 | Type | Name | Default |
 |---|---|---|
-| `InputMapSettingsRow[]` | [actions](#actions) | `[]` |
+| `InputMapSetting[]` | [actions](#actions) | `[]` |
 
 ## Property Descriptions
 
 ### actions
-`InputMapSettingsRow[]` **actions** = `[]`
-- `void set_actions(value: InputMapSettingsRow[])`
-- `InputMapSettingsRow[] get_actions()`
+`InputMapSetting[]` **actions** = `[]`
+- `void set_actions(value: InputMapSetting[])`
+- `InputMapSetting[] get_actions()`
 
 The actions, one row each.

@@ -425,7 +425,7 @@ A new table has no `schema` (`null`); the first `add_column()` creates the table
 
 **GDScript**
 ```gdscript
-var shared := DataTableSchema.create_from_dictionary({ "id": TYPE_INT, "name": TYPE_STRING })
+var shared := DataTableSchema.create_from_data({ "id": TYPE_INT, "name": TYPE_STRING })
 var heroes := DataTable.new()
 heroes.schema = shared
 var villains := DataTable.new()
@@ -436,7 +436,7 @@ print("Villain columns: ", villains.get_column_count())  # 3
 
 **C#**
 ```csharp
-DataTableSchema shared = DataTableSchema.CreateFromDictionary(new Dictionary { { "id", (int)Variant.Type.Int }, { "name", (int)Variant.Type.String } });
+DataTableSchema shared = DataTableSchema.CreateFromData(new Dictionary { { "id", (int)Variant.Type.Int }, { "name", (int)Variant.Type.String } });
 var heroes = new DataTable();
 heroes.Schema = shared;
 var villains = new DataTable();

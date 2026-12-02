@@ -158,7 +158,7 @@ git add -A; git commit -m "Data grid: guide and class reference (#479)"; git pus
 ```markdown
 | Area | Classes | Source | Tests |
 |---|---|---|---|
-| Settings framework | `SettingsServer`, `SettingsServerManager`, `ListSettingsServer` | `servers/settings/settings_server*.*`, `settings_server_manager.*`, `list_settings_server.*` | `tests/servers/test_settings_server.cpp`, `test_settings_float_precision.cpp` |
+| Settings framework | `SettingsServer`, `SettingsServerManager`, `RecordSettingsServer` | `servers/settings/settings_server*.*`, `settings_server_manager.*`, `list_settings_server.*` | `tests/servers/test_settings_server.cpp`, `test_settings_float_precision.cpp` |
 ```
 <sub>[`GLOSSARY.md`, lines 263–265](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/GLOSSARY.md#L263-L265)</sub>
 <!-- /embed -->

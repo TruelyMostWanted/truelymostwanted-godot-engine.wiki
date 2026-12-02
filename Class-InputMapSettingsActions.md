@@ -15,7 +15,7 @@ The content of the settings file of [InputMapSettingsServer](Class-InputMapSetti
 
 ## Description
 
-The file form of [InputActions](Class-InputActions) in the settings file of [InputMapSettingsServer](Class-InputMapSettingsServer) (JSON, INI, YAML, TOML, XML): one [InputMapSettingsAction](Class-InputMapSettingsAction) per action, each with its [InputMapSettingsEvent](Class-InputMapSettingsEvent) records. CSV uses [InputMapSettingsEventRows](Class-InputMapSettingsEventRows). [InputMapSettingsServer](Class-InputMapSettingsServer) converts between [InputActions](Class-InputActions) and this resource when it saves and loads; games do not need this class.
+The file form of [InputActions](Class-InputActions) in the settings file of [InputMapSettingsServer](Class-InputMapSettingsServer) (JSON, INI, YAML, TOML, XML): one [InputMapSettingsAction](Class-InputMapSettingsAction) per action, each with its [InputMapSettingsEvent](Class-InputMapSettingsEvent) records. CSV uses [InputMapSettingEvents](Class-InputMapSettingEvents). [InputMapSettingsServer](Class-InputMapSettingsServer) converts between [InputActions](Class-InputActions) and this resource when it saves and loads; games do not need this class.
 
 ## Properties
 

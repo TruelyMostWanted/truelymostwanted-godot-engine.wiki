@@ -31,10 +31,10 @@ Settings server for input: sensitivity and inversion per device, deadzone, vibra
 6\. [Method Descriptions](#method-descriptions)<br>
 &emsp;6.1\. [apply_to_mouse_motion](#apply_to_mouse_motion)<br>
 &emsp;6.2\. [apply_to_stick](#apply_to_stick)<br>
-&emsp;6.3\. [apply_to_vector](#apply_to_vector)<br>
+&emsp;6.3\. [apply_to_direction](#apply_to_direction)<br>
 &emsp;6.4\. [get_first_player_device_id](#get_first_player_device_id)<br>
 &emsp;6.5\. [get_gamepad_deadzone](#get_gamepad_deadzone)<br>
-&emsp;6.6\. [get_look_vector](#get_look_vector)<br>
+&emsp;6.6\. [get_look_direction](#get_look_direction)<br>
 &emsp;6.7\. [get_mouse_smoothing](#get_mouse_smoothing)<br>
 &emsp;6.8\. [get_sensitivity](#get_sensitivity)<br>
 &emsp;6.9\. [get_toggle_actions](#get_toggle_actions)<br>
@@ -144,7 +144,7 @@ void Player::_ready() {
 }
 
 void Player::_unhandled_input(const Ref<InputEvent> &p_event) {
-	Vector2 look = InputSettingsServer::get_singleton()->get_look_vector(p_event);
+	Vector2 look = InputSettingsServer::get_singleton()->get_look_direction(p_event);
 	rotate_y(-look.x * 0.002f);
 }
 
@@ -168,10 +168,10 @@ void Player::_physics_process(double p_delta) {
 |---|---|
 | `Vector2` | [apply_to_mouse_motion](#apply_to_mouse_motion)(relative: `Vector2`) |
 | `Vector2` | [apply_to_stick](#apply_to_stick)(axis: `Vector2`) const |
-| `Vector2` | [apply_to_vector](#apply_to_vector)(device: `Device`, vector: `Vector2`) const |
+| `Vector2` | [apply_to_direction](#apply_to_direction)(device: `Device`, vector: `Vector2`) const |
 | `int` | [get_first_player_device_id](#get_first_player_device_id)() const |
 | `float` | [get_gamepad_deadzone](#get_gamepad_deadzone)() const |
-| `Vector2` | [get_look_vector](#get_look_vector)(event: `InputEvent`) |
+| `Vector2` | [get_look_direction](#get_look_direction)(event: `InputEvent`) |
 | `float` | [get_mouse_smoothing](#get_mouse_smoothing)() const |
 | `float` | [get_sensitivity](#get_sensitivity)(device: `Device`) const |
 | `PackedStringArray` | [get_toggle_actions](#get_toggle_actions)() const |
@@ -309,8 +309,8 @@ Vector2 look = InputSettingsServer.ApplyToStick(Input.GetVector("look_left", "lo
 
 **Note:** Pass the raw stick position (deadzone `0.0`), otherwise the deadzone is applied twice.
 
-### apply_to_vector
-`Vector2` **apply_to_vector**(device: `Device`, vector: `Vector2`) const
+### apply_to_direction
+`Vector2` **apply_to_direction**(device: `Device`, vector: `Vector2`) const
 
 Returns `vector` multiplied by the sensitivity of `device`, with its inverted axes negated. No deadzone and no smoothing.
 
@@ -324,15 +324,15 @@ Returns the pending value of [`InputSettings.first_player_device_id`](Class-Inpu
 
 Returns the pending value of [`InputSettings.gamepad_deadzone`](Class-InputSettings#gamepad_deadzone).
 
-### get_look_vector
-`Vector2` **get_look_vector**(event: `InputEvent`)
+### get_look_direction
+`Vector2` **get_look_direction**(event: `InputEvent`)
 
 Returns the look input of `event` with the settings applied: for an [InputEventMouseMotion](https://docs.godotengine.org/en/stable/classes/class_inputeventmousemotion.html), `apply_to_mouse_motion()` of its `InputEventMouseMotion.screen_relative`; for an [InputEventJoypadMotion](https://docs.godotengine.org/en/stable/classes/class_inputeventjoypadmotion.html) of the right stick, `apply_to_stick()` of the whole right stick of its device. Returns `Vector2.ZERO` for all other events.
 
 **GDScript**
 ```gdscript
 func _unhandled_input(event):
-	var look = InputSettingsServer.get_look_vector(event)
+	var look = InputSettingsServer.get_look_direction(event)
 	rotate_y(-look.x * 0.002)
 	$Camera3D.rotate_x(-look.y * 0.002)
 ```
@@ -341,7 +341,7 @@ func _unhandled_input(event):
 ```csharp
 public override void _UnhandledInput(InputEvent @event)
 {
-    Vector2 look = InputSettingsServer.GetLookVector(@event);
+    Vector2 look = InputSettingsServer.GetLookDirection(@event);
     RotateY(-look.X * 0.002f);
     GetNode<Camera3D>("Camera3D").RotateX(-look.Y * 0.002f);
 }

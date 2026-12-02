@@ -36,11 +36,11 @@ Under **Audio Bus**, list the buses the player controls in **Player Buses**, for
 
 ## The settings resource
 
-An `AudioBusListSettings` holds one `AudioBusSettings` per player bus: the player's values on top of the layout. At runtime the server keeps one for you and saves it to `user://`. Saved as a `.tres` in `res://`, it becomes a **preset** that lists only the buses it changes.
+An `AudioBusSettings` holds one `AudioBusSetting` per player bus: the player's values on top of the layout. At runtime the server keeps one for you and saves it to `user://`. Saved as a `.tres` in `res://`, it becomes a **preset** that lists only the buses it changes.
 
 Select a preset and the Inspector shows a mixer of the player buses: check a bus to list it, then set its volume and mute. This "night mode" lists only Music, at -18 dB and muted. A listed bus that is not a player bus (for example after you changed **Player Buses**) appears under "Also listed, but not a player bus" with a **Remove** button. If **Player Buses** matches no bus of the layout, the mixer says so instead of staying empty. The mixer follows changes of the project settings and the bus layout while it is open.
 
-![Inspector of an AudioBusListSettings preset with a mixer: Master, Music and Sfx, Music checked at -18 dB and muted](images/Audio-Bus-Settings/insp-audio-bus-list-mixer.png)
+![Inspector of an AudioBusSettings preset with a mixer: Master, Music and Sfx, Music checked at -18 dB and muted](images/Audio-Bus-Settings/insp-audio-bus-list-mixer.png)
 
 With **Store Solo** on, a **Solo** column appears.
 
@@ -52,7 +52,7 @@ After the [API example](#using-the-api) below, `user://settings/audio_bus.ini` h
 
 ```ini
 [root]
-$type=AudioBusSettingsRows
+$type=AudioBusSettings
 $format_version=1
 metadata/settings_version=1
 
@@ -180,8 +180,8 @@ Apply a preset with one call. The server remembers it until a value changes, so 
 extends Node
 
 func _ready() -> void:
-	# A preset is an AudioBusListSettings saved in res://. This one lists only Music (-18 dB, muted).
-	var night_mode := load("res://audio/night_mode.tres") as AudioBusListSettings
+	# A preset is an AudioBusSettings saved in res://. This one lists only Music (-18 dB, muted).
+	var night_mode := load("res://audio/night_mode.tres") as AudioBusSettings
 
 	# Sets the values of the listed buses in one change; Master and Sfx keep theirs.
 	AudioBusSettingsServer.apply_preset(night_mode)
@@ -201,8 +201,8 @@ public partial class AudioPresets : Node
 {
     public override void _Ready()
     {
-        // A preset is an AudioBusListSettings saved in res://. This one lists only Music (-18 dB, muted).
-        var nightMode = GD.Load<AudioBusListSettings>("res://audio/night_mode.tres");
+        // A preset is an AudioBusSettings saved in res://. This one lists only Music (-18 dB, muted).
+        var nightMode = GD.Load<AudioBusSettings>("res://audio/night_mode.tres");
 
         // Sets the values of the listed buses in one change; Master and Sfx keep theirs.
         AudioBusSettingsServer.ApplyPreset(nightMode);
@@ -235,7 +235,7 @@ protected:
 public:
 	void _ready() override {
 		Object *buses = Engine::get_singleton()->get_singleton("AudioBusSettingsServer");
-		// A preset is an AudioBusListSettings saved in res://. This one lists only Music (-18 dB, muted).
+		// A preset is an AudioBusSettings saved in res://. This one lists only Music (-18 dB, muted).
 		Ref<Resource> night_mode = ResourceLoader::get_singleton()->load("res://audio/night_mode.tres");
 
 		// Sets the values of the listed buses in one change; Master and Sfx keep theirs.
@@ -395,10 +395,12 @@ public:
 };
 ```
 
+Files written with the old type names `AudioBusSettingsRows` and `AudioBusSettingsRow` still load.
+
 ## Further
 
 - [Settings Servers](Settings-Servers): [Apply and Cancel buttons](Settings-Servers#add-apply-and-cancel-buttons), [confirming a change](Settings-Servers#ask-the-player-to-keep-a-risky-change), [other file formats](Settings-Servers#choose-where-and-in-which-format-settings-are-stored), [failed loads](Settings-Servers#react-when-a-file-cant-be-loaded-or-saved).
-- Class reference: [AudioBusSettingsServer](Class-AudioBusSettingsServer), [AudioBusListSettings](Class-AudioBusListSettings), [AudioBusSettings](Class-AudioBusSettings), [SettingsServer](Class-SettingsServer), [ListSettingsServer](Class-ListSettingsServer).
+- Class reference: [AudioBusSettingsServer](Class-AudioBusSettingsServer), [AudioBusSettings](Class-AudioBusSettings), [AudioBusSetting](Class-AudioBusSetting), [SettingsServer](Class-SettingsServer), [RecordSettingsServer](Class-RecordSettingsServer).
 - [Audio Mixer](Audio-Mixer): channels with queues, fades and ducking on top of the buses.
 
 Issues: #16, #122, #173, #184, #185

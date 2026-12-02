@@ -89,6 +89,8 @@ key_mode=Physical
 device_id=Any
 ```
 
+Files written with the old type names `InputMapSettingsRows` and `InputMapSettings` (version 2) still load.
+
 - `layer`: `Custom` or `BuiltIn` (the `ui_*` actions, only with **Save Mode** **All**).
 - `device`: `Keyboard`, `Mouse`, `Gamepad`.
 - `input`: the key, button or axis: `W`, `Colon`, `Plus`, `Left`, `WheelUp`, `A`, `LeftStickPress`, `LeftStickLeft`, `RightTrigger` (a gamepad axis has its direction in the name).
@@ -602,7 +604,7 @@ Every rebinder is its own object, so each player's menu can wait at the same tim
 ## Further
 
 - [Settings Servers](Settings-Servers): [Apply and Cancel buttons](Settings-Servers#add-apply-and-cancel-buttons), [other file formats](Settings-Servers#choose-where-and-in-which-format-settings-are-stored), [failed loads](Settings-Servers#react-when-a-file-cant-be-loaded-or-saved).
-- Class reference: [InputMapSettingsServer](Class-InputMapSettingsServer), [InputActionRebinder](Class-InputActionRebinder), [InputActions](Class-InputActions), [InputAction](Class-InputAction) (all text forms of events), [InputMap](Class-InputMap), [ListSettingsServer](Class-ListSettingsServer).
+- Class reference: [InputMapSettingsServer](Class-InputMapSettingsServer), [InputActionRebinder](Class-InputActionRebinder), [InputActions](Class-InputActions), [InputAction](Class-InputAction) (all text forms of events), [InputMap](Class-InputMap), [RecordSettingsServer](Class-RecordSettingsServer).
 - [Input Settings](Input-Settings): sensitivity, inversion, deadzone, vibration, hold or toggle.
 - Platforms: all. Key labels follow the keyboard layout on Windows, Linux and macOS; elsewhere they show the US key. Touch and MIDI events stay as the project defines them.
 

@@ -37,10 +37,10 @@ The module also registers a loader and a saver for the file extensions `.yaml` a
 
 **GDScript**
 ```gdscript
-var settings = AudioBusSettings.new() # A Resource with class_name AudioBusSettings.
+var settings = AudioBusSetting.new() # A Resource with class_name AudioBusSetting.
 settings.master_volume = 0.8
 ResourceSaver.save(settings, "user://audio.yaml")
-var loaded = ResourceLoader.load("user://audio.yaml") as AudioBusSettings
+var loaded = ResourceLoader.load("user://audio.yaml") as AudioBusSetting
 print(loaded.master_volume) # Prints 0.8
 
 # Any YAML document:
@@ -53,10 +53,10 @@ else:
 
 **C#**
 ```csharp
-var settings = new AudioBusSettings(); // A [GlobalClass] Resource.
+var settings = new AudioBusSetting(); // A [GlobalClass] Resource.
 settings.MasterVolume = 0.8f;
 ResourceSaver.Save(settings, "user://audio.yaml");
-var loaded = ResourceLoader.Load<AudioBusSettings>("user://audio.yaml");
+var loaded = ResourceLoader.Load<AudioBusSetting>("user://audio.yaml");
 GD.Print(loaded.MasterVolume); // Prints 0.8
 
 // Any YAML document:
@@ -74,7 +74,7 @@ else
 A resource file looks like this:
 
 ```text
-$type: AudioBusSettings
+$type: AudioBusSetting
 $format_version: 1
 master_volume: 0.8
 mode: Stereo
@@ -121,7 +121,7 @@ GD.Print(yaml.GetValue("enemies/1/name")); // Prints Bat
 **GDScript**
 ```gdscript
 ResourceSaver.save(settings, "user://audio.yaml")
-var loaded = ResourceLoader.load("user://audio.yaml") as AudioBusSettings
+var loaded = ResourceLoader.load("user://audio.yaml") as AudioBusSetting
 
 var yaml = YAML.new()
 if yaml.parse("window:\n  width: 1280\n") == OK:
@@ -131,7 +131,7 @@ if yaml.parse("window:\n  width: 1280\n") == OK:
 **C#**
 ```csharp
 ResourceSaver.Save(settings, "user://audio.yaml");
-var loaded = ResourceLoader.Load<AudioBusSettings>("user://audio.yaml");
+var loaded = ResourceLoader.Load<AudioBusSetting>("user://audio.yaml");
 
 var yaml = new Yaml();
 if (yaml.Parse("window:\n  width: 1280\n") == Error.Ok)
@@ -141,7 +141,7 @@ if (yaml.Parse("window:\n  width: 1280\n") == Error.Ok)
 **C++ (GDExtension)**
 ```cpp
 ResourceSaver::get_singleton()->save(settings, "user://audio.yaml");
-Ref<AudioBusSettings> loaded = ResourceLoader::get_singleton()->load("user://audio.yaml");
+Ref<AudioBusSetting> loaded = ResourceLoader::get_singleton()->load("user://audio.yaml");
 
 Ref<YAML> yaml;
 yaml.instantiate();

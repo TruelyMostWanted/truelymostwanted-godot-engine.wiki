@@ -59,8 +59,8 @@ Background: [`truely/CONVENTIONS.md`](https://github.com/TruelyMostWanted/truely
 | What | Where |
 |---|---|
 | Compatibility class | right after `GDREGISTER_CLASS` of the new class, e.g. [`scene/register_scene_types.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/scene/register_scene_types.cpp) |
-| Deprecated method alias | `_bind_methods()`, e.g. [`scene/audio/audio_mixer_server.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/scene/audio/audio_mixer_server.cpp) |
-| Old Project Setting name | where it is read, e.g. [`core/io/resource_database.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/core/io/resource_database.cpp) |
+| Deprecated method alias | `_bind_methods()`, in the `_bind_methods()` of the class |
+| Old Project Setting name | where it is read |
 | Compat methods for GDExtension | `<file>.compat.inc` next to the `.cpp`, e.g. [`editor/inspector/editor_inspector.compat.inc`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/editor/inspector/editor_inspector.compat.inc) |
 | Allowed GDExtension API changes | [`misc/extension_api_validation/`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/tree/truely-godot-engine/misc/extension_api_validation) `<version>/GH-<pr>.txt` |
 | `deprecated="..."` attribute | [`doc/classes/`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/tree/truely-godot-engine/doc/classes) `<Class>.xml` |
@@ -98,15 +98,12 @@ Background: [`truely/CONVENTIONS.md`](https://github.com/TruelyMostWanted/truely
 
 - Bind the old name **to the new function** a second time. Same code, two names:
 
-<!-- embed: scene/audio/audio_mixer_server.cpp#L1259-L1262 -->
 ```cpp
-    ClassDB::bind_method(D_METHOD("execute_commands", "commands"), &AudioMixerServer::execute_commands);
+    ClassDB::bind_method(D_METHOD("new_name", "value"), &MyClass::new_name);
 #ifndef DISABLE_DEPRECATED
-    ClassDB::bind_method(D_METHOD("execute_list", "commands"), &AudioMixerServer::execute_commands); // Deprecated alias.
+    ClassDB::bind_method(D_METHOD("old_name", "value"), &MyClass::new_name); // Deprecated alias.
 #endif
 ```
-<sub>[`scene/audio/audio_mixer_server.cpp`, lines 1259–1262](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/audio/audio_mixer_server.cpp#L1259-L1262)</sub>
-<!-- /embed -->
 
 - A renamed **property**: bind old setter and getter as aliases, and add the old property with `PROPERTY_USAGE_NO_EDITOR`, so old files still set it but the Inspector shows only the new one. This is the usual Godot pattern (not used in #426).
 - A renamed **signal** has no alias: emit both during the deprecation time, or keep the old name.
@@ -115,38 +112,31 @@ Background: [`truely/CONVENTIONS.md`](https://github.com/TruelyMostWanted/truely
 
 - Define only the new setting, but still read the old one if present. More: [How to add Project Settings](How-To-Add-Project-Settings).
 
-<!-- embed: core/io/resource_database.cpp#L660-L669 -->
 ```cpp
-    if (settings_singleton->has_setting("filesystem/resources/preloads")) {
-        paths = GLOBAL_GET("filesystem/resources/preloads");
+    if (settings_singleton->has_setting("my_area/new_setting")) {
+        value = GLOBAL_GET("my_area/new_setting");
     }
 #ifndef DISABLE_DEPRECATED
     // Deprecated name of the setting, still read.
-    if (settings_singleton->has_setting("filesystem/resources/preload_lists")) {
-        const PackedStringArray legacy_paths = GLOBAL_GET("filesystem/resources/preload_lists");
-        paths.append_array(legacy_paths);
+    if (settings_singleton->has_setting("my_area/old_setting")) {
+        value = GLOBAL_GET("my_area/old_setting");
     }
 #endif
 ```
-<sub>[`core/io/resource_database.cpp`, lines 660–669](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/core/io/resource_database.cpp#L660-L669)</sub>
-<!-- /embed -->
 
 ## Step 4: Mark it deprecated in the class reference
 
 - Add `deprecated="..."` to the method, member, signal or class, and point to the replacement:
 
-<!-- embed: doc/classes/AudioMixerServer.xml#L163-L169 -->
 ```xml
-<method name="execute_list" deprecated="Use [method execute_commands] instead.">
+<method name="old_name" deprecated="Use [method new_name] instead.">
     <return type="int" enum="Error" />
-    <param index="0" name="commands" type="AudioCommands" />
+    <param index="0" name="value" type="int" />
     <description>
-        Deprecated alias of [method execute_commands].
+        Deprecated alias of [method new_name].
     </description>
 </method>
 ```
-<sub>[`doc/classes/AudioMixerServer.xml`, lines 163–169](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/doc/classes/AudioMixerServer.xml#L163-L169)</sub>
-<!-- /embed -->
 
 - This also retires a **Godot** API that our feature replaces. The code stays, only the docs change:
 

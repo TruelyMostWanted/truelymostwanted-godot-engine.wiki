@@ -81,7 +81,7 @@ var units := load("res://csv/resources/units.csv") as CSV
 var hp := units.find_column("hp")
 for row in units.get_row_count():
 	print(units.get_cell(row, 0), ": ", units.get_cell(row, hp).to_int(), " hp")
-print(units.get_row_as_dictionary(1)) # Prints { "name": "archer", "class": "ranger", "hp": "60", "ranged": "true" }
+print(units.get_row_values(1)) # Prints { "name": "archer", "class": "ranger", "hp": "60", "ranged": "true" }
 
 var schema := load("res://csv/resources/units_schema.tres") as DataTableSchema
 var archer := units.get_typed_row(1, schema)

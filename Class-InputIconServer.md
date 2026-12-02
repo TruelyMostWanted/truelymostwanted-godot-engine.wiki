@@ -2,7 +2,7 @@
 
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
-Returns the icon of an input event from one [InputIconSet](Class-InputIconSet) per device family.
+Returns the icon of an input event from one [InputIconTheme](Class-InputIconTheme) per device family.
 
 <!-- toc -->
 **Contents**
@@ -12,7 +12,7 @@ Returns the icon of an input event from one [InputIconSet](Class-InputIconSet) p
 3\. [Properties](#properties)<br>
 4\. [Methods](#methods)<br>
 5\. [Signals](#signals)<br>
-&emsp;5.1\. [icon_set_changed(family: `InputIconFamily`)](#icon_set_changedfamily-inputiconfamily)<br>
+&emsp;5.1\. [icon_theme_changed(family: `InputIconFamily`)](#icon_theme_changedfamily-inputiconfamily)<br>
 6\. [Enumerations](#enumerations)<br>
 &emsp;6.1\. [enum InputIconFamily](#enum-inputiconfamily)<br>
 7\. [Property Descriptions](#property-descriptions)<br>
@@ -23,15 +23,15 @@ Returns the icon of an input event from one [InputIconSet](Class-InputIconSet) p
 &emsp;8.3\. [get_family_for_joy_name](#get_family_for_joy_name)<br>
 &emsp;8.4\. [get_icon](#get_icon)<br>
 &emsp;8.5\. [get_icon_for_text](#get_icon_for_text)<br>
-&emsp;8.6\. [get_icon_set](#get_icon_set)<br>
-&emsp;8.7\. [has_icon_set_override](#has_icon_set_override)<br>
-&emsp;8.8\. [reset_icon_set](#reset_icon_set)<br>
-&emsp;8.9\. [set_icon_set](#set_icon_set)
+&emsp;8.6\. [get_icon_theme](#get_icon_theme)<br>
+&emsp;8.7\. [has_icon_theme_override](#has_icon_theme_override)<br>
+&emsp;8.8\. [reset_icon_theme](#reset_icon_theme)<br>
+&emsp;8.9\. [set_icon_theme](#set_icon_theme)
 <!-- /toc -->
 
 ## Description
 
-`InputIconServer` holds one [InputIconSet](Class-InputIconSet) per `InputIconFamily` (keyboard and mouse, generic gamepad, Xbox, PlayStation, Nintendo). The sets come from the project settings `input_devices/icons/keyboard_mouse`, `input_devices/icons/generic_gamepad`, `input_devices/icons/xbox`, `input_devices/icons/playstation` and `input_devices/icons/nintendo` (loaded on first use), or from `set_icon_set()` at runtime.
+`InputIconServer` holds one [InputIconTheme](Class-InputIconTheme) per `InputIconFamily` (keyboard and mouse, generic gamepad, Xbox, PlayStation, Nintendo). The themes come from the project settings `input_devices/icons/keyboard_mouse`, `input_devices/icons/generic_gamepad`, `input_devices/icons/xbox`, `input_devices/icons/playstation` and `input_devices/icons/nintendo` (loaded on first use), or from `set_icon_theme()` at runtime.
 
 `get_icon()` picks the family from the event: keys and mouse buttons use `INPUT_ICON_FAMILY_KEYBOARD_MOUSE`; gamepad events use `gamepad_family` if it is set, else the family of the event's device (joypad name and vendor id), else, for events of all devices, the family of the first connected gamepad, else `INPUT_ICON_FAMILY_GENERIC_GAMEPAD`.
 
@@ -40,7 +40,7 @@ The editor's Input Map uses the same icons when they are set and the theme icons
 **GDScript**
 ```gdscript
 func _ready():
-    InputIconServer.icon_set_changed.connect(_update_prompt)
+    InputIconServer.icon_theme_changed.connect(_update_prompt)
     _update_prompt(InputIconServer.INPUT_ICON_FAMILY_AUTO)
 
 func _update_prompt(_family):
@@ -53,7 +53,7 @@ func _update_prompt(_family):
 ```csharp
 public override void _Ready()
 {
-    InputIconServer.IconSetChanged += family => UpdatePrompt();
+    InputIconServer.IconThemeChanged += family => UpdatePrompt();
     UpdatePrompt();
 }
 
@@ -71,12 +71,12 @@ private void UpdatePrompt()
 ```cpp
 InputIconServer *server = InputIconServer::get_singleton();
 
-Ref<InputIconSet> icons;
+Ref<InputIconTheme> icons;
 icons.instantiate();
 icons->set_key_icon(KEY_SPACE, ResourceLoader::get_singleton()->load("res://prompts/space.png"));
 icons->set_joy_button_icon(JOY_BUTTON_A, ResourceLoader::get_singleton()->load("res://prompts/a.png"));
 icons->set_joy_axis_icon(JOY_AXIS_LEFT_X, -1.0, ResourceLoader::get_singleton()->load("res://prompts/left_stick_left.png"));
-server->set_icon_set(InputIconServer::INPUT_ICON_FAMILY_XBOX, icons);
+server->set_icon_theme(InputIconServer::INPUT_ICON_FAMILY_XBOX, icons);
 
 TypedArray<InputEvent> events = InputMap::get_singleton()->action_get_events("jump");
 if (!events.is_empty()) {
@@ -105,16 +105,16 @@ if (!events.is_empty()) {
 | `InputIconFamily` | [get_family_for_joy_name](#get_family_for_joy_name)(joy_name: `String`, vendor_id: `int` = `-1`) static |
 | `Texture2D` | [get_icon](#get_icon)(event: `InputEvent`, family: `InputIconFamily` = `-1`) |
 | `Texture2D` | [get_icon_for_text](#get_icon_for_text)(text: `String`, family: `InputIconFamily` = `-1`) |
-| `InputIconSet` | [get_icon_set](#get_icon_set)(family: `InputIconFamily`) |
-| `bool` | [has_icon_set_override](#has_icon_set_override)(family: `InputIconFamily`) const |
-| `void` | [reset_icon_set](#reset_icon_set)(family: `InputIconFamily`) |
-| `void` | [set_icon_set](#set_icon_set)(family: `InputIconFamily`, set: `InputIconSet`) |
+| `InputIconTheme` | [get_icon_theme](#get_icon_theme)(family: `InputIconFamily`) |
+| `bool` | [has_icon_theme_override](#has_icon_theme_override)(family: `InputIconFamily`) const |
+| `void` | [reset_icon_theme](#reset_icon_theme)(family: `InputIconFamily`) |
+| `void` | [set_icon_theme](#set_icon_theme)(family: `InputIconFamily`, theme: `InputIconTheme`) |
 
 ## Signals
 
-### icon_set_changed(family: `InputIconFamily`)
+### icon_theme_changed(family: `InputIconFamily`)
 
-Emitted when the set of `family` was replaced or reset, when its project setting changed, or when the set itself changed (for example when it is edited in the Inspector). Prompts should look up their icons again. When `gamepad_family` changes, it is emitted with `INPUT_ICON_FAMILY_GENERIC_GAMEPAD`.
+Emitted when the theme of `family` was replaced or reset, when its project setting changed, or when the theme itself changed (for example when it is edited in the Inspector). Prompts should look up their icons again. When `gamepad_family` changes, it is emitted with `INPUT_ICON_FAMILY_GENERIC_GAMEPAD`.
 
 ## Enumerations
 
@@ -159,29 +159,29 @@ Returns the family of a joypad name and USB vendor id. The vendor ids of Microso
 ### get_icon
 `Texture2D` **get_icon**(event: `InputEvent`, family: `InputIconFamily` = `-1`)
 
-Returns the icon of `event`. With `INPUT_ICON_FAMILY_AUTO`, the family is chosen as described in the class description. The lookup order is: the icon of the event in the family's set, the icon in the `INPUT_ICON_FAMILY_GENERIC_GAMEPAD` set (for the Xbox, PlayStation and Nintendo families), the fallback icon of the event type in the same order. Returns `null` if no set has an icon.
+Returns the icon of `event`. With `INPUT_ICON_FAMILY_AUTO`, the family is chosen as described in the class description. The lookup order is: the icon of the event in the family's theme, the icon in the `INPUT_ICON_FAMILY_GENERIC_GAMEPAD` set (for the Xbox, PlayStation and Nintendo families), the fallback icon of the event type in the same order. Returns `null` if no set has an icon.
 
 ### get_icon_for_text
 `Texture2D` **get_icon_for_text**(text: `String`, family: `InputIconFamily` = `-1`)
 
 Like `get_icon()` for the event of a text form of [`InputAction.text_to_event()`](Class-InputAction#text_to_event), for example `"Gamepad:A"` or `"Keyboard:Space"`.
 
-### get_icon_set
-`InputIconSet` **get_icon_set**(family: `InputIconFamily`)
+### get_icon_theme
+`InputIconTheme` **get_icon_theme**(family: `InputIconFamily`)
 
-Returns the set of a family: the set of `set_icon_set()`, else the set of the project setting `input_devices/icons/<family>`, else `null`.
+Returns the theme of a family: the theme of `set_icon_theme()`, else the theme of the project setting `input_devices/icons/<family>`, else `null`.
 
-### has_icon_set_override
-`bool` **has_icon_set_override**(family: `InputIconFamily`) const
+### has_icon_theme_override
+`bool` **has_icon_theme_override**(family: `InputIconFamily`) const
 
-Returns `true` if the family's set was set with `set_icon_set()` and the project setting is ignored.
+Returns `true` if the family's theme was set with `set_icon_theme()` and the project setting is ignored.
 
-### reset_icon_set
-`void` **reset_icon_set**(family: `InputIconFamily`)
+### reset_icon_theme
+`void` **reset_icon_theme**(family: `InputIconFamily`)
 
-Drops the set of `set_icon_set()`; the project setting applies again. Emits `icon_set_changed`.
+Drops the theme of `set_icon_theme()`; the project setting applies again. Emits `icon_theme_changed`.
 
-### set_icon_set
-`void` **set_icon_set**(family: `InputIconFamily`, set: `InputIconSet`)
+### set_icon_theme
+`void` **set_icon_theme**(family: `InputIconFamily`, theme: `InputIconTheme`)
 
-Sets the set of a family at runtime, in place of the project setting. `null` means no set for this family; use `reset_icon_set()` to return to the project setting. Emits `icon_set_changed`.
+Sets the theme of a family at runtime, in place of the project setting. `null` means no theme for this family; use `reset_icon_theme()` to return to the project setting. Emits `icon_theme_changed`.

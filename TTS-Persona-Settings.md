@@ -30,9 +30,9 @@ Turn on **Project Settings > Audio > General > Text to Speech** and add your per
 
 ## The settings resource
 
-A `TTSPersonaListSettings` holds one `TTSPersonaSettings` per persona the player changed or created: the values of a `TTSPersona`, and **Default** for the player's default persona. Removing an entry brings the game's persona back. The defaults are empty, so only the player's changes are stored.
+A `TTSPersonaSettings` holds one `TTSPersonaSetting` per persona the player changed or created: the values of a `TTSPersona`, and **Default** for the player's default persona. Removing a record brings the game's persona back. The defaults are empty, so only the player's changes are stored.
 
-![Inspector of a TTSPersonaSettings entry: narrator, language en, rate 1.5, Default on](images/TTS-Persona-Settings/insp-tts-persona-settings.png)
+![Inspector of a TTSPersonaSetting record: narrator, language en, rate 1.5, Default on](images/TTS-Persona-Settings/insp-tts-persona-settings.png)
 
 A stored voice that doesn't exist on the current device is kept; `TTSServer` picks a voice for the persona's language instead, and `get_missing_voice_personas()` names these personas for a hint in the menu.
 
@@ -42,7 +42,7 @@ After the [API example](#using-the-api) below, `user://settings/tts_personas.ini
 
 ```ini
 [root]
-$type=TTSPersonaListSettings
+$type=TTSPersonaSettings
 $format_version=1
 metadata/settings_version=1
 [root/personas/0]
@@ -55,6 +55,8 @@ rate=1.5
 interrupt=false
 default=true
 ```
+
+Files written with the old type names `TTSPersonaListSettings` (with its personas `TTSPersonaSettings`) still load.
 
 ## Using the API
 
@@ -319,7 +321,7 @@ public:
 ## Further
 
 - [Settings Servers](Settings-Servers): [Apply and Cancel buttons](Settings-Servers#add-apply-and-cancel-buttons), [other file formats](Settings-Servers#choose-where-and-in-which-format-settings-are-stored), [failed loads](Settings-Servers#react-when-a-file-cant-be-loaded-or-saved).
-- Class reference: [TTSPersonaSettingsServer](Class-TTSPersonaSettingsServer), [TTSPersonaListSettings](Class-TTSPersonaListSettings), [TTSPersonaSettings](Class-TTSPersonaSettings), [TTSPersona](Class-TTSPersona), [TTSServer](Class-TTSServer), [ListSettingsServer](Class-ListSettingsServer).
+- Class reference: [TTSPersonaSettingsServer](Class-TTSPersonaSettingsServer), [TTSPersonaSettings](Class-TTSPersonaSettings), [TTSPersonaSetting](Class-TTSPersonaSetting), [TTSPersona](Class-TTSPersona), [TTSServer](Class-TTSServer), [RecordSettingsServer](Class-RecordSettingsServer).
 - [Text to Speech](Text-to-Speech): personas and speaking; [Accessibility Settings](Accessibility-Settings): spoken focus with a persona.
 - Platforms: all. Linux needs Speech Dispatcher. Voice IDs differ per device; on the Web the browser loads its voices late, so ask `get_missing_voice_personas()` when the options menu opens.
 

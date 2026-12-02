@@ -24,9 +24,8 @@ Keeps resources in memory and finds them by path, key, type or pattern.
 &emsp;5.9\. [has_resource](#has_resource)<br>
 &emsp;5.10\. [is_preloading](#is_preloading)<br>
 &emsp;5.11\. [preload_from](#preload_from)<br>
-&emsp;5.12\. [preload_from_list](#preload_from_list)<br>
-&emsp;5.13\. [preload_resource](#preload_resource)<br>
-&emsp;5.14\. [remove_matching](#remove_matching)
+&emsp;5.12\. [preload_resource](#preload_resource)<br>
+&emsp;5.13\. [remove_matching](#remove_matching)
 <!-- /toc -->
 
 ## Description
@@ -98,7 +97,6 @@ TypedArray<Resource> swords = db->find_resources("%sword%", "Item");
 | `bool` | [has_resource](#has_resource)(key_or_path: `String`) const |
 | `bool` | [is_preloading](#is_preloading)() const |
 | `Error` | [preload_from](#preload_from)(preloads: `Preloads`, use_threads: `bool` = `true`) |
-| `Error` | [preload_from_list](#preload_from_list)(preloads: `Preloads`, use_threads: `bool` = `true`) |
 | `Error` | [preload_resource](#preload_resource)(path: `String`, key: `String` = `""`) |
 | `int` | [remove_matching](#remove_matching)(pattern: `String`) |
 
@@ -169,12 +167,6 @@ If `use_threads` is `true` and threads are available, the files load on a worker
 
 Returns the first error found (`OK` if there was none). Files that fail to load are skipped; the others are still loaded.
 
-### preload_from_list
-`Error` **preload_from_list**(preloads: `Preloads`, use_threads: `bool` = `true`)
-
-**Deprecated:** Use [method preload_from] instead..
-
-Deprecated alias of `preload_from()`.
 
 ### preload_resource
 `Error` **preload_resource**(path: `String`, key: `String` = `""`)

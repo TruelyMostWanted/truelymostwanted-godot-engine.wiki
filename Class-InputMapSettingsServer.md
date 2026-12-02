@@ -1,6 +1,6 @@
 # InputMapSettingsServer
 
-**Inherits:** [ListSettingsServer](Class-ListSettingsServer) < [SettingsServer](Class-SettingsServer) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+**Inherits:** [RecordSettingsServer](Class-RecordSettingsServer) < [SettingsServer](Class-SettingsServer) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Settings server for the player's events of the [InputMap](Class-InputMap) actions, mirrored as [InputActions](Class-InputActions).
 
@@ -43,7 +43,7 @@ Settings server for the player's events of the [InputMap](Class-InputMap) action
 
 An event slot is addressed by action, device (`InputAction.InputDevice`: keyboard, mouse or gamepad) and slot. Slot `n` of a device is the `n`-th event of that device in the action. A rebinding menu with the columns "Keyboard 1", "Keyboard 2" and "Gamepad" waits for the next input of the player and calls `rebind()` with the slot of the column; the device follows from the event. `clear_event()` removes the event of a slot, and the later slots of that device move up. `find_conflicts()` tells which other actions use the event already, so the game can swap, clear or refuse. `get_event_label()` gives the text for the buttons of the menu.
 
-The settings resource is an [InputActions](Class-InputActions) with one [InputAction](Class-InputAction) per action; the key of an entry is [`InputAction.action`](Class-InputAction#action). The defaults are the [InputMap](Class-InputMap) of the project settings when the game starts, so `reset_action()` and `reset_all()` give back the bindings of the project. `save_mode` decides which actions are managed: only the custom actions of the project by default, or the built-in `ui_*` actions too (see `InputMap.INPUT_ACTION_LAYER_CUSTOM`).
+The settings resource is an [InputActions](Class-InputActions) with one [InputAction](Class-InputAction) per action; the key of a record is [`InputAction.action`](Class-InputAction#action). The defaults are the [InputMap](Class-InputMap) of the project settings when the game starts, so `reset_action()` and `reset_all()` give back the bindings of the project. `save_mode` decides which actions are managed: only the custom actions of the project by default, or the built-in `ui_*` actions too (see `InputMap.INPUT_ACTION_LAYER_CUSTOM`).
 
 When the file is loaded, the saved actions replace the bindings of their action. Actions added to the project since the file was saved keep their project bindings; saved actions that the project no longer has are skipped with a warning. Applying replaces the key, mouse button and joypad events of each action; other event types (touch, MIDI, ...) stay. An action that the player cleared is saved with its remaining events, so the project binding does not come back.
 

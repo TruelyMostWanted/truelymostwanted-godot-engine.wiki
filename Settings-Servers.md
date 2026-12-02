@@ -547,45 +547,45 @@ if (OS::get_singleton()->get_cmdline_user_args().has("--hard")) {
 
 ## Write a list domain
 
-Settings that are a list of entries (audio buses, key bindings, voices) derive from `ListSettingsServer`. The settings resource has one typed `Array` of entry resources; `_get_entry_key()` names the property that identifies an entry. Change entries through the server so the change is noticed, validated and applied. A list of simple entries can be stored as CSV.
+Settings that are a list of records (audio buses, key bindings, voices) derive from `RecordSettingsServer`. The settings resource has one typed `Array` of record resources; `_get_record_key()` names the property that identifies a record. Change records through the server so the change is noticed, validated and applied. A list of simple records can be stored as CSV.
 
 **GDScript**
 ```gdscript
 # voices_settings.gd, listed in settings/startup/custom_servers
-extends ListSettingsServer
+extends RecordSettingsServer
 
 func _get_domain() -> StringName:
 	return &"voices"
 
-func _get_entry_key() -> StringName:
+func _get_record_key() -> StringName:
 	return &"voice_name"
 
 func _create_settings() -> Resource:
-	return VoiceList.new() # A Resource with "@export var entries: Array[VoiceEntry]".
+	return VoiceList.new() # A Resource with "@export var records: Array[VoiceRecord]".
 ```
 
 ```gdscript
-var voices := SettingsServerManager.get_server(&"voices") as ListSettingsServer
-var index := voices.find_entry("guard")
-voices.set_entry_value(index, "pitch", 0.8)
+var voices := SettingsServerManager.get_server(&"voices") as RecordSettingsServer
+var index := voices.find_record("guard")
+voices.set_record_value(index, "pitch", 0.8)
 ```
 
 **C#**
 ```csharp
-var voices = (ListSettingsServer)SettingsServerManager.GetServer("voices");
-int index = voices.FindEntry("guard");
-voices.SetEntryValue(index, "pitch", 0.8f);
+var voices = (RecordSettingsServer)SettingsServerManager.GetServer("voices");
+int index = voices.FindRecord("guard");
+voices.SetRecordValue(index, "pitch", 0.8f);
 ```
 
 **C++ (GDExtension)**
 ```cpp
-ListSettingsServer *voices = Object::cast_to<ListSettingsServer>(
+RecordSettingsServer *voices = Object::cast_to<RecordSettingsServer>(
 		SettingsServerManager::get_singleton()->get_server("voices"));
-int index = voices->find_entry("guard");
-voices->set_entry_value(index, "pitch", 0.8);
+int index = voices->find_record("guard");
+voices->set_record_value(index, "pitch", 0.8);
 ```
 
-`add_entry()`, `remove_entry()` and `move_entry()` change the list.
+`add_record()`, `remove_record()` and `move_record()` change the list.
 
 ## Viewport target
 
@@ -608,6 +608,6 @@ It is a choice of the game, not a player setting, and is not saved. See [Viewpor
 - Startup runs in games only, not in the editor.
 - With only-changed-values, a list is written completely as soon as one entry differs from the defaults.
 
-Class reference: [SettingsServer](Class-SettingsServer), [ListSettingsServer](Class-ListSettingsServer), [SettingsServerManager](Class-SettingsServerManager).
+Class reference: [SettingsServer](Class-SettingsServer), [RecordSettingsServer](Class-RecordSettingsServer), [SettingsServerManager](Class-SettingsServerManager).
 
 Issues: #15, #71, #251

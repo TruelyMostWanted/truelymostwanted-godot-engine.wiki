@@ -1,6 +1,6 @@
 # Input Icons
 
-Button prompts ("Press A to jump") need one icon per key, mouse button, gamepad button and stick direction, and the right gamepad family (Xbox, PlayStation, Nintendo). `InputIconSet` holds the icons, `InputIconServer` picks the set for the player's device. The editor's Input Map shows the same icons.
+Button prompts ("Press A to jump") need one icon per key, mouse button, gamepad button and stick direction, and the right gamepad family (Xbox, PlayStation, Nintendo). `InputIconTheme` holds the icons, `InputIconServer` picks the theme for the player's device. The editor's Input Map shows the same icons.
 
 To follow along, open the folder `input-icons/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/input-icons): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`example_icons.tres`).
 
@@ -8,8 +8,8 @@ To follow along, open the folder `input-icons/` of the [test project](https://gi
 **Contents**
 
 1\. [How it works](#how-it-works)<br>
-2\. [Create an icon set](#create-an-icon-set)<br>
-3\. [Register the sets in the project settings](#register-the-sets-in-the-project-settings)<br>
+2\. [Create an icon theme](#create-an-icon-theme)<br>
+3\. [Register the themes in the project settings](#register-the-themes-in-the-project-settings)<br>
 4\. [Editor](#editor)<br>
 5\. [Show the prompt of an action](#show-the-prompt-of-an-action)<br>
 6\. [Let the player choose the gamepad icons](#let-the-player-choose-the-gamepad-icons)<br>
@@ -19,21 +19,21 @@ To follow along, open the folder `input-icons/` of the [test project](https://gi
 
 ## How it works
 
-An `InputIconSet` is a resource with one `Texture2D` per value: keys, the 9 mouse buttons, the gamepad buttons and the 10 axis directions (`LeftStickLeft` … `RightTrigger`), plus one fallback icon per event type. The names are the text names of [InputAction](Class-InputAction) (`Keyboard:Space`, `Gamepad:A`, `GamepadAxis:LeftStickLeft`).
+An `InputIconTheme` is a resource with one `Texture2D` per value: keys, the 9 mouse buttons, the gamepad buttons and the 10 axis directions (`LeftStickLeft` … `RightTrigger`), plus one fallback icon per event type. The names are the text names of [InputAction](Class-InputAction) (`Keyboard:Space`, `Gamepad:A`, `GamepadAxis:LeftStickLeft`).
 
-`InputIconServer` holds one set per family: `KEYBOARD_MOUSE`, `GENERIC_GAMEPAD`, `XBOX`, `PLAYSTATION`, `NINTENDO`. `get_icon(event)` uses `KEYBOARD_MOUSE` for keys and mouse buttons and the family of the gamepad for gamepad events (from its name and vendor id). It looks for the icon in the family's set, then in the `GENERIC_GAMEPAD` set, then for the fallback icons in the same order, and returns `null` if nothing matches.
+`InputIconServer` holds one theme per family: `KEYBOARD_MOUSE`, `GENERIC_GAMEPAD`, `XBOX`, `PLAYSTATION`, `NINTENDO`. `get_icon(event)` uses `KEYBOARD_MOUSE` for keys and mouse buttons and the family of the gamepad for gamepad events (from its name and vendor id). It looks for the icon in the family's set, then in the `GENERIC_GAMEPAD` set, then for the fallback icons in the same order, and returns `null` if nothing matches.
 
-## Create an icon set
+## Create an icon theme
 
-In the FileSystem dock: **New Resource > InputIconSet**. The Inspector shows one slot per value, grouped as **Keyboard**, **Mouse**, **Gamepad Buttons** and **Gamepad Axes**; drag the images of a prompt pack (for example a CC0 pack) onto the slots. Only filled slots are saved.
+In the FileSystem dock: **New Resource > InputIconTheme**. The Inspector shows one slot per value, grouped as **Keyboard**, **Mouse**, **Gamepad Buttons** and **Gamepad Axes**; drag the images of a prompt pack (for example a CC0 pack) onto the slots. Only filled slots are saved.
 
-![Inspector of an InputIconSet: the Fallback group and the first keyboard slots](images/Input-Icons/insp-input-icon-set.png)
+![Inspector of an InputIconTheme: the Fallback group and the first keyboard slots](images/Input-Icons/insp-input-icon-set.png)
 
 From code:
 
 **GDScript**
 ```gdscript
-var xbox := InputIconSet.new()
+var xbox := InputIconTheme.new()
 xbox.set_joy_button_icon(JOY_BUTTON_A, preload("res://prompts/xbox/a.png"))
 xbox.set_joy_axis_icon(JOY_AXIS_LEFT_X, -1.0, preload("res://prompts/xbox/left_stick_left.png"))
 xbox.joy_button_icons = {"B": preload("res://prompts/xbox/b.png"), "LeftStickPress": preload("res://prompts/xbox/ls.png")}
@@ -42,7 +42,7 @@ ResourceSaver.save(xbox, "res://prompts/xbox.tres")
 
 **C#**
 ```csharp
-var xbox = new InputIconSet();
+var xbox = new InputIconTheme();
 xbox.SetJoyButtonIcon(JoyButton.A, GD.Load<Texture2D>("res://prompts/xbox/a.png"));
 xbox.SetJoyAxisIcon(JoyAxis.LeftX, -1.0f, GD.Load<Texture2D>("res://prompts/xbox/left_stick_left.png"));
 xbox.JoyButtonIcons = new Godot.Collections.Dictionary
@@ -55,7 +55,7 @@ ResourceSaver.Save(xbox, "res://prompts/xbox.tres");
 
 **C++ (GDExtension)**
 ```cpp
-Ref<InputIconSet> xbox;
+Ref<InputIconTheme> xbox;
 xbox.instantiate();
 ResourceLoader *loader = ResourceLoader::get_singleton();
 xbox->set_joy_button_icon(JOY_BUTTON_A, loader->load("res://prompts/xbox/a.png"));
@@ -65,45 +65,45 @@ ResourceSaver::get_singleton()->save(xbox, "res://prompts/xbox.tres");
 
 The `.tres` file stores the icons by name (`joy_button_icons = {"A": ..., "LeftStickPress": ...}`), so it stays readable.
 
-## Register the sets in the project settings
+## Register the themes in the project settings
 
-**Project Settings > Input Devices > Icons** has one path per family (`input_devices/icons/keyboard_mouse`, `generic_gamepad`, `xbox`, `playstation`, `nintendo`). The sets load on first use, also in the editor. At runtime, `set_icon_set()` replaces a set and `reset_icon_set()` returns to the project setting.
+**Project Settings > Input Devices > Icons** has one path per family (`input_devices/icons/keyboard_mouse`, `generic_gamepad`, `xbox`, `playstation`, `nintendo`). The themes load on first use, also in the editor. At runtime, `set_icon_theme()` replaces a set and `reset_icon_theme()` returns to the project setting.
 
-Here only the Xbox family has its own set; the other families use the built-in icons:
+Here only the Xbox family has its own theme; the other families use the built-in icons:
 
-![Project Settings, Input Devices > Icons: one path field per family, Xbox set to an InputIconSet .tres](images/Input-Icons/ps-input-devices-icons.png)
+![Project Settings, Input Devices > Icons: one path field per family, Xbox theme to an InputIconTheme .tres](images/Input-Icons/ps-input-devices-icons.png)
 
 **GDScript**
 ```gdscript
-InputIconServer.set_icon_set(InputIconServer.INPUT_ICON_FAMILY_PLAYSTATION, load("res://prompts/ps5.tres"))
-InputIconServer.reset_icon_set(InputIconServer.INPUT_ICON_FAMILY_PLAYSTATION)
+InputIconServer.set_icon_theme(InputIconServer.INPUT_ICON_FAMILY_PLAYSTATION, load("res://prompts/ps5.tres"))
+InputIconServer.reset_icon_theme(InputIconServer.INPUT_ICON_FAMILY_PLAYSTATION)
 ```
 
 **C#**
 ```csharp
-InputIconServer.SetIconSet(InputIconServer.InputIconFamily.Playstation, GD.Load<InputIconSet>("res://prompts/ps5.tres"));
-InputIconServer.ResetIconSet(InputIconServer.InputIconFamily.Playstation);
+InputIconServer.SetIconTheme(InputIconServer.InputIconFamily.Playstation, GD.Load<InputIconTheme>("res://prompts/ps5.tres"));
+InputIconServer.ResetIconTheme(InputIconServer.InputIconFamily.Playstation);
 ```
 
 **C++ (GDExtension)**
 ```cpp
 InputIconServer *icons = InputIconServer::get_singleton();
-icons->set_icon_set(InputIconServer::INPUT_ICON_FAMILY_PLAYSTATION, ResourceLoader::get_singleton()->load("res://prompts/ps5.tres"));
-icons->reset_icon_set(InputIconServer::INPUT_ICON_FAMILY_PLAYSTATION);
+icons->set_icon_theme(InputIconServer::INPUT_ICON_FAMILY_PLAYSTATION, ResourceLoader::get_singleton()->load("res://prompts/ps5.tres"));
+icons->reset_icon_theme(InputIconServer::INPUT_ICON_FAMILY_PLAYSTATION);
 ```
 
 ## Editor
 
-**Project Settings > Input Map** and the event dialog show the icon of `InputIconServer.get_icon()` when there is one and the editor's own icons otherwise. Custom icons are scaled to the editor icon size. Editing a set in the Inspector updates the Input Map.
+**Project Settings > Input Map** and the event dialog show the icon of `InputIconServer.get_icon()` when there is one and the editor's own icons otherwise. Custom icons are scaled to the editor icon size. Editing a theme in the Inspector updates the Input Map.
 
 ## Show the prompt of an action
 
-Look up the icon of the action's first event, and again when `icon_set_changed` fires (set replaced, set edited, gamepad family changed). With the rebinding of [InputActionRebinder](Class-InputActionRebinder), look up the icon again after a rebind.
+Look up the icon of the action's first event, and again when `icon_theme_changed` fires (theme replaced, theme edited, gamepad family changed). With the rebinding of [InputActionRebinder](Class-InputActionRebinder), look up the icon again after a rebind.
 
 **GDScript**
 ```gdscript
 func _ready() -> void:
-    InputIconServer.icon_set_changed.connect(func(_family): _update_prompt())
+    InputIconServer.icon_theme_changed.connect(func(_family): _update_prompt())
     _update_prompt()
 
 func _update_prompt() -> void:
@@ -115,7 +115,7 @@ func _update_prompt() -> void:
 ```csharp
 public override void _Ready()
 {
-    InputIconServer.IconSetChanged += family => UpdatePrompt();
+    InputIconServer.IconThemeChanged += family => UpdatePrompt();
     UpdatePrompt();
 }
 
@@ -163,7 +163,7 @@ InputIconServer::get_singleton()->set_gamepad_family(InputIconServer::INPUT_ICON
 
 ## Further
 
-**Platforms.** All platforms, including the Web: the lookup is a hash map access, the sets and images load from the PCK. The gamepad family comes from the name the platform reports; on the Web it is the browser's `Gamepad.id`, which contains the vendor id. Unknown gamepads use `GENERIC_GAMEPAD`.
+**Platforms.** All platforms, including the Web: the lookup is a hash map access, the themes and images load from the PCK. The gamepad family comes from the name the platform reports; on the Web it is the browser's `Gamepad.id`, which contains the vendor id. Unknown gamepads use `GENERIC_GAMEPAD`.
 
 **Limits**
 
@@ -173,6 +173,6 @@ InputIconServer::get_singleton()->set_gamepad_family(InputIconServer::INPUT_ICON
 - No animated prompts and no `RichTextLabel` tag.
 - Gamepad events for all devices (device `-1`, the default in the Input Map) use the family of the first connected gamepad.
 
-Class reference: [InputIconSet](Class-InputIconSet), [InputIconServer](Class-InputIconServer), [InputActionRebinder](Class-InputActionRebinder). Rebinding keys: [Input Map Settings](Input-Map-Settings).
+Class reference: [InputIconTheme](Class-InputIconTheme), [InputIconServer](Class-InputIconServer), [InputActionRebinder](Class-InputActionRebinder). Rebinding keys: [Input Map Settings](Input-Map-Settings).
 
 Issue: #198

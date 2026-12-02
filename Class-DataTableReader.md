@@ -198,7 +198,7 @@ Read the rows of a RAW file with a schema:
 
 **GDScript**
 ```gdscript
-var schema := DataTableSchema.create_from_dictionary({ "Id": TYPE_INT, "Name": TYPE_STRING })
+var schema := DataTableSchema.create_from_data({ "Id": TYPE_INT, "Name": TYPE_STRING })
 var options := SerializerOptions.new()
 options.binary_layout = SerializerOptions.TABLE_LAYOUT_RAW
 var reader := DataTableReader.new()
@@ -211,7 +211,7 @@ if reader.open("user://items.raw.gdtable", options, schema) == OK:
 
 **C#**
 ```csharp
-var schema = DataTableSchema.CreateFromDictionary(new Dictionary { { "Id", (int)Variant.Type.Int }, { "Name", (int)Variant.Type.String } });
+var schema = DataTableSchema.CreateFromData(new Dictionary { { "Id", (int)Variant.Type.Int }, { "Name", (int)Variant.Type.String } });
 var options = new SerializerOptions { TableLayout = SerializerOptions.TableLayout.Raw };
 var reader = new DataTableReader();
 if (reader.Open("user://items.raw.gdtable", options, schema) == Error.Ok)

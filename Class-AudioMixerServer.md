@@ -30,48 +30,47 @@ Server for global audio channels with queues, fades and cross-fades.
 &emsp;6.8\. [execute](#execute)<br>
 &emsp;6.9\. [execute_commands](#execute_commands)<br>
 &emsp;6.10\. [execute_group](#execute_group)<br>
-&emsp;6.11\. [execute_list](#execute_list)<br>
-&emsp;6.12\. [execute_named](#execute_named)<br>
-&emsp;6.13\. [fade_in](#fade_in)<br>
-&emsp;6.14\. [fade_out](#fade_out)<br>
-&emsp;6.15\. [get_active_utterance_count](#get_active_utterance_count)<br>
-&emsp;6.16\. [get_channel](#get_channel)<br>
-&emsp;6.17\. [get_channel_names](#get_channel_names)<br>
-&emsp;6.18\. [get_channel_pitch_scale](#get_channel_pitch_scale)<br>
-&emsp;6.19\. [get_channel_playback](#get_channel_playback)<br>
-&emsp;6.20\. [get_channel_volume_db](#get_channel_volume_db)<br>
-&emsp;6.21\. [get_command_names](#get_command_names)<br>
-&emsp;6.22\. [get_duck_volume_db](#get_duck_volume_db)<br>
-&emsp;6.23\. [get_fade_gain](#get_fade_gain)<br>
-&emsp;6.24\. [get_playback_position](#get_playback_position)<br>
-&emsp;6.25\. [get_queue](#get_queue)<br>
-&emsp;6.26\. [get_queue_index](#get_queue_index)<br>
-&emsp;6.27\. [get_voice_count](#get_voice_count)<br>
-&emsp;6.28\. [has_channel](#has_channel)<br>
-&emsp;6.29\. [has_command](#has_command)<br>
-&emsp;6.30\. [is_ducked](#is_ducked)<br>
-&emsp;6.31\. [is_ducking_enabled](#is_ducking_enabled)<br>
-&emsp;6.32\. [is_fading](#is_fading)<br>
-&emsp;6.33\. [is_paused](#is_paused)<br>
-&emsp;6.34\. [is_playing](#is_playing)<br>
-&emsp;6.35\. [pause](#pause)<br>
-&emsp;6.36\. [play](#play)<br>
-&emsp;6.37\. [play_next](#play_next)<br>
-&emsp;6.38\. [play_one_shot](#play_one_shot)<br>
-&emsp;6.39\. [play_previous](#play_previous)<br>
-&emsp;6.40\. [register_commands](#register_commands)<br>
-&emsp;6.41\. [remove_channel](#remove_channel)<br>
-&emsp;6.42\. [resume](#resume)<br>
-&emsp;6.43\. [seek](#seek)<br>
-&emsp;6.44\. [set_channel_pitch_scale](#set_channel_pitch_scale)<br>
-&emsp;6.45\. [set_channel_volume_db](#set_channel_volume_db)<br>
-&emsp;6.46\. [set_ducking_enabled](#set_ducking_enabled)<br>
-&emsp;6.47\. [set_queue_index](#set_queue_index)<br>
-&emsp;6.48\. [stop](#stop)<br>
-&emsp;6.49\. [stop_all](#stop_all)<br>
-&emsp;6.50\. [switch_to_clip](#switch_to_clip)<br>
-&emsp;6.51\. [unduck](#unduck)<br>
-&emsp;6.52\. [unregister_commands](#unregister_commands)
+&emsp;6.11\. [execute_named](#execute_named)<br>
+&emsp;6.12\. [fade_in](#fade_in)<br>
+&emsp;6.13\. [fade_out](#fade_out)<br>
+&emsp;6.14\. [get_active_utterance_count](#get_active_utterance_count)<br>
+&emsp;6.15\. [get_channel](#get_channel)<br>
+&emsp;6.16\. [get_channel_names](#get_channel_names)<br>
+&emsp;6.17\. [get_channel_pitch_scale](#get_channel_pitch_scale)<br>
+&emsp;6.18\. [get_channel_playback](#get_channel_playback)<br>
+&emsp;6.19\. [get_channel_volume_db](#get_channel_volume_db)<br>
+&emsp;6.20\. [get_command_names](#get_command_names)<br>
+&emsp;6.21\. [get_duck_volume_db](#get_duck_volume_db)<br>
+&emsp;6.22\. [get_fade_gain](#get_fade_gain)<br>
+&emsp;6.23\. [get_playback_position](#get_playback_position)<br>
+&emsp;6.24\. [get_queue](#get_queue)<br>
+&emsp;6.25\. [get_queue_index](#get_queue_index)<br>
+&emsp;6.26\. [get_voice_count](#get_voice_count)<br>
+&emsp;6.27\. [has_channel](#has_channel)<br>
+&emsp;6.28\. [has_command](#has_command)<br>
+&emsp;6.29\. [is_ducked](#is_ducked)<br>
+&emsp;6.30\. [is_ducking_enabled](#is_ducking_enabled)<br>
+&emsp;6.31\. [is_fading](#is_fading)<br>
+&emsp;6.32\. [is_paused](#is_paused)<br>
+&emsp;6.33\. [is_playing](#is_playing)<br>
+&emsp;6.34\. [pause](#pause)<br>
+&emsp;6.35\. [play](#play)<br>
+&emsp;6.36\. [play_next](#play_next)<br>
+&emsp;6.37\. [play_one_shot](#play_one_shot)<br>
+&emsp;6.38\. [play_previous](#play_previous)<br>
+&emsp;6.39\. [register_commands](#register_commands)<br>
+&emsp;6.40\. [remove_channel](#remove_channel)<br>
+&emsp;6.41\. [resume](#resume)<br>
+&emsp;6.42\. [seek](#seek)<br>
+&emsp;6.43\. [set_channel_pitch_scale](#set_channel_pitch_scale)<br>
+&emsp;6.44\. [set_channel_volume_db](#set_channel_volume_db)<br>
+&emsp;6.45\. [set_ducking_enabled](#set_ducking_enabled)<br>
+&emsp;6.46\. [set_queue_index](#set_queue_index)<br>
+&emsp;6.47\. [stop](#stop)<br>
+&emsp;6.48\. [stop_all](#stop_all)<br>
+&emsp;6.49\. [switch_to_clip](#switch_to_clip)<br>
+&emsp;6.50\. [unduck](#unduck)<br>
+&emsp;6.51\. [unregister_commands](#unregister_commands)
 <!-- /toc -->
 
 ## Description
@@ -183,7 +182,6 @@ Channels can also be controlled by data: an [AudioCommand](Class-AudioCommand) d
 | `Error` | [execute](#execute)(command: `AudioCommand`) |
 | `Error` | [execute_commands](#execute_commands)(commands: `AudioCommands`) |
 | `Error` | [execute_group](#execute_group)(group: `StringName`) |
-| `Error` | [execute_list](#execute_list)(commands: `AudioCommands`) |
 | `Error` | [execute_named](#execute_named)(command_name: `StringName`) |
 | `void` | [fade_in](#fade_in)(channel: `StringName`, time: `float`, curve: `FadeCurve` = `0`) |
 | `void` | [fade_out](#fade_out)(channel: `StringName`, time: `float`, curve: `FadeCurve` = `0`) |
@@ -339,12 +337,6 @@ Runs all commands of `commands` in order, without registering them. Every comman
 
 Runs all registered commands whose [`AudioCommand.group`](Class-AudioCommand#group) is `group`, in the order they were registered, for example all ambience commands of a forest. Every command runs even if one fails; returns the first error, or `ERR_DOES_NOT_EXIST` if no registered command has that group.
 
-### execute_list
-`Error` **execute_list**(commands: `AudioCommands`)
-
-**Deprecated:** Use [method execute_commands] instead..
-
-Deprecated alias of `execute_commands()`.
 
 ### execute_named
 `Error` **execute_named**(command_name: `StringName`)

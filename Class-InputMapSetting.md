@@ -1,4 +1,4 @@
-# InputMapSettingsRow
+# InputMapSetting
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
@@ -17,7 +17,7 @@ One action as stored in a version 2 file of [InputMapSettingsServer](Class-Input
 
 ## Description
 
-The file form of an [InputAction](Class-InputAction) in the settings files of [InputMapSettingsServer](Class-InputMapSettingsServer) before format version 3: the events are one text cell (`bindings`). The server only reads it, to load old files; it writes [InputMapSettingsAction](Class-InputMapSettingsAction) and [InputMapSettingsEventRow](Class-InputMapSettingsEventRow). Games do not need this class.
+The file form of an [InputAction](Class-InputAction) in the settings files of [InputMapSettingsServer](Class-InputMapSettingsServer) before format version 3: the events are one text cell (`bindings`). The server only reads it, to load old files; it writes [InputMapSettingsAction](Class-InputMapSettingsAction) and [InputMapSettingEvent](Class-InputMapSettingEvent). Games do not need this class.
 
 ## Properties
 

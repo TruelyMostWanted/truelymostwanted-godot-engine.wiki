@@ -1,4 +1,4 @@
-# InputIconSet
+# InputIconTheme
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
@@ -38,13 +38,13 @@ Custom icons per key, mouse button, gamepad button and gamepad axis direction.
 
 ## Description
 
-An `InputIconSet` assigns a [Texture2D](https://docs.godotengine.org/en/stable/classes/class_texture2d.html) to each `Key`, `MouseButton`, `JoyButton` and gamepad axis direction, plus one fallback icon per event type. Use it for in-game button prompts, and register it in [InputIconServer](Class-InputIconServer) (or in the project settings `input_devices/icons/*`) so the editor's Input Map shows the icons too.
+An `InputIconTheme` assigns a [Texture2D](https://docs.godotengine.org/en/stable/classes/class_texture2d.html) to each `Key`, `MouseButton`, `JoyButton` and gamepad axis direction, plus one fallback icon per event type. Use it for in-game button prompts, and register it in [InputIconServer](Class-InputIconServer) (or in the project settings `input_devices/icons/*`) so the editor's Input Map shows the icons too.
 
 In the Inspector, every value has its own property, grouped as **Keyboard**, **Mouse**, **Gamepad Buttons** and **Gamepad Axes**. The icons are saved in `key_icons`, `mouse_button_icons`, `joy_button_icons` and `joy_axis_icons`, keyed by the text names of [`InputAction.event_to_text()`](Class-InputAction#event_to_text) (`"Space"`, `"Left"`, `"LeftStickPress"`, `"LeftStickLeft"`).
 
 **GDScript**
 ```gdscript
-var icons = InputIconSet.new()
+var icons = InputIconTheme.new()
 icons.set_key_icon(KEY_SPACE, preload("res://prompts/space.png"))
 icons.set_joy_button_icon(JOY_BUTTON_A, preload("res://prompts/a.png"))
 icons.set_joy_axis_icon(JOY_AXIS_LEFT_X, -1.0, preload("res://prompts/left_stick_left.png"))
@@ -53,7 +53,7 @@ var icon = icons.get_icon_for_text("Gamepad:A")
 
 **C#**
 ```csharp
-var icons = new InputIconSet();
+var icons = new InputIconTheme();
 icons.SetKeyIcon(Key.Space, GD.Load<Texture2D>("res://prompts/space.png"));
 icons.SetJoyButtonIcon(JoyButton.A, GD.Load<Texture2D>("res://prompts/a.png"));
 icons.SetJoyAxisIcon(JoyAxis.LeftX, -1.0f, GD.Load<Texture2D>("res://prompts/left_stick_left.png"));
@@ -62,7 +62,7 @@ Texture2D icon = icons.GetIconForText("Gamepad:A");
 
 **C++ (GDExtension)**
 ```cpp
-Ref<InputIconSet> icons;
+Ref<InputIconTheme> icons;
 icons.instantiate();
 ResourceLoader *loader = ResourceLoader::get_singleton();
 icons->set_key_icon(KEY_SPACE, loader->load("res://prompts/space.png"));
@@ -211,7 +211,7 @@ Returns the icon of a mouse button, or `null`.
 ### has_icon
 `bool` **has_icon**(event: `InputEvent`) const
 
-Returns `true` if the set has an icon for the event's key, button or axis direction (fallback icons do not count).
+Returns `true` if the theme has an icon for the event's key, button or axis direction (fallback icons do not count).
 
 ### set_joy_axis_icon
 `void` **set_joy_axis_icon**(axis: `JoyAxis`, direction: `float`, icon: `Texture2D`)

@@ -33,10 +33,10 @@ The module also registers a loader and a saver for the file extension `.toml`, s
 
 **GDScript**
 ```gdscript
-var settings = AudioBusSettings.new() # A Resource with class_name AudioBusSettings.
+var settings = AudioBusSetting.new() # A Resource with class_name AudioBusSetting.
 settings.master_volume = 0.8
 ResourceSaver.save(settings, "user://audio.toml")
-var loaded = ResourceLoader.load("user://audio.toml") as AudioBusSettings
+var loaded = ResourceLoader.load("user://audio.toml") as AudioBusSetting
 print(loaded.master_volume) # Prints 0.8
 
 # Any TOML document as a Dictionary:
@@ -49,10 +49,10 @@ else:
 
 **C#**
 ```csharp
-var settings = new AudioBusSettings(); // A [GlobalClass] Resource.
+var settings = new AudioBusSetting(); // A [GlobalClass] Resource.
 settings.MasterVolume = 0.8f;
 ResourceSaver.Save(settings, "user://audio.toml");
-var loaded = ResourceLoader.Load<AudioBusSettings>("user://audio.toml");
+var loaded = ResourceLoader.Load<AudioBusSetting>("user://audio.toml");
 GD.Print(loaded.MasterVolume); // Prints 0.8
 
 // Any TOML document as a Dictionary:
@@ -70,7 +70,7 @@ else
 A resource file looks like this:
 
 ```text
-"$type" = "AudioBusSettings"
+"$type" = "AudioBusSetting"
 "$format_version" = 1
 master_volume = 0.8
 mode = "Stereo"
@@ -115,7 +115,7 @@ GD.Print(toml.GetValue("window", "width")); // Prints 1280
 **GDScript**
 ```gdscript
 ResourceSaver.save(settings, "user://audio.toml")
-var loaded = ResourceLoader.load("user://audio.toml") as AudioBusSettings
+var loaded = ResourceLoader.load("user://audio.toml") as AudioBusSetting
 
 var toml = TOML.new()
 if toml.parse("[window]\nwidth = 1280\n") == OK:
@@ -125,7 +125,7 @@ if toml.parse("[window]\nwidth = 1280\n") == OK:
 **C#**
 ```csharp
 ResourceSaver.Save(settings, "user://audio.toml");
-var loaded = ResourceLoader.Load<AudioBusSettings>("user://audio.toml");
+var loaded = ResourceLoader.Load<AudioBusSetting>("user://audio.toml");
 
 var toml = new Toml();
 if (toml.Parse("[window]\nwidth = 1280\n") == Error.Ok)
@@ -135,7 +135,7 @@ if (toml.Parse("[window]\nwidth = 1280\n") == Error.Ok)
 **C++ (GDExtension)**
 ```cpp
 ResourceSaver::get_singleton()->save(settings, "user://audio.toml");
-Ref<AudioBusSettings> loaded = ResourceLoader::get_singleton()->load("user://audio.toml");
+Ref<AudioBusSetting> loaded = ResourceLoader::get_singleton()->load("user://audio.toml");
 
 Ref<TOML> toml;
 toml.instantiate();

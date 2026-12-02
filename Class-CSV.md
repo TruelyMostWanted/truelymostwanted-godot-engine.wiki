@@ -27,7 +27,7 @@ Reads and writes CSV text as arrays, and list resources as CSV.
 &emsp;6.8\. [get_column](#get_column)<br>
 &emsp;6.9\. [get_column_count](#get_column_count)<br>
 &emsp;6.10\. [get_row](#get_row)<br>
-&emsp;6.11\. [get_row_as_dictionary](#get_row_as_dictionary)<br>
+&emsp;6.11\. [get_row_values](#get_row_values)<br>
 &emsp;6.12\. [get_row_count](#get_row_count)<br>
 &emsp;6.13\. [get_typed_column](#get_typed_column)<br>
 &emsp;6.14\. [get_typed_row](#get_typed_row)<br>
@@ -50,7 +50,7 @@ Reads and writes CSV text as arrays, and list resources as CSV.
 
 Cells that contain the delimiter, a double quote, a line break or leading or trailing spaces are written in double quotes, and a double quote inside is doubled (`""`). The delimiter comes from [`CSV.delimiter`](#delimiter) (one character, for example `;` or a tab).
 
-The [`TextDataFile.data`](Class-TextDataFile#data) of an instance is an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of rows, each row a [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html). With [`CSV.headers`](#headers) (the default), the first line names the columns: it is stored in `header` and is not part of the data, and `get_row_as_dictionary()` keys a row by column name. Without it, `header` is empty and every line is a data row. Columns are `int` indices; `find_column()` resolves a name. Cells are always [String](https://docs.godotengine.org/en/stable/classes/class_string.html)s, there is no type guessing (`007` stays `"007"`).
+The [`TextDataFile.data`](Class-TextDataFile#data) of an instance is an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of rows, each row a [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html). With [`CSV.headers`](#headers) (the default), the first line names the columns: it is stored in `header` and is not part of the data, and `get_row_values()` keys a row by column name. Without it, `header` is empty and every line is a data row. Columns are `int` indices; `find_column()` resolves a name. Cells are always [String](https://docs.godotengine.org/en/stable/classes/class_string.html)s, there is no type guessing (`007` stays `"007"`).
 
 The static `parse_string()` returns an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) keyed by column name when headers are on, and an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html) otherwise.
 
@@ -136,7 +136,7 @@ if (csv->parse("name,level\nAnn,3\n") == OK) {
 | `PackedStringArray` | [get_column](#get_column)(column: `int`) const |
 | `int` | [get_column_count](#get_column_count)() const |
 | `PackedStringArray` | [get_row](#get_row)(row: `int`) const |
-| `Dictionary` | [get_row_as_dictionary](#get_row_as_dictionary)(row: `int`) const |
+| `Dictionary` | [get_row_values](#get_row_values)(row: `int`) const |
 | `int` | [get_row_count](#get_row_count)() const |
 | `Variant` | [get_typed_column](#get_typed_column)(column: `int`, schema: `DataTableSchema`) const |
 | `Dictionary` | [get_typed_row](#get_typed_row)(row: `int`, schema: `DataTableSchema`) const |
@@ -171,7 +171,7 @@ The delimiter between cells, one character, for example `;` for spreadsheets in 
 - `void set_header(value: PackedStringArray)`
 - `PackedStringArray get_header()`
 
-The names of the columns. Filled by [`TextDataFile.parse()`](Class-TextDataFile#parse) only if [`CSV.headers`](#headers) is on; empty otherwise. `find_column()` and `get_row_as_dictionary()` use it, and it is written as the first line, with unnamed columns added for rows that are wider, so the text parses again. Changing it drops the kept parsed text.
+The names of the columns. Filled by [`TextDataFile.parse()`](Class-TextDataFile#parse) only if [`CSV.headers`](#headers) is on; empty otherwise. `find_column()` and `get_row_values()` use it, and it is written as the first line, with unnamed columns added for rows that are wider, so the text parses again. Changing it drops the kept parsed text.
 
 ### headers
 `bool` **headers** = `true`
@@ -234,8 +234,8 @@ Returns the number of columns: the larger of the size of `header` and the length
 
 Returns the cells of the row at index `row`. Prints an error and returns an empty array if `row` is out of range.
 
-### get_row_as_dictionary
-`Dictionary` **get_row_as_dictionary**(row: `int`) const
+### get_row_values
+`Dictionary` **get_row_values**(row: `int`) const
 
 Returns the row at index `row` as a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) keyed by the column names of `header`. Prints an error if `header` is empty or `row` is out of range.
 
