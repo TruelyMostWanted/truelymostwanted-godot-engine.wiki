@@ -16,7 +16,7 @@ Writes a JSON table file record by record.
 
 ## Description
 
-[JSONWriter](Class-JSONWriter) writes a JSON file: an array of objects, or an object of objects keyed by the key column ([`RecordWriter.set_key_column()`](Class-RecordWriter#set_key_column)); under the table name with [`SerializerOptions.json_root_key`](Class-SerializerOptions#json_root_key). Each record is written with [`JSON.stringify()`](Class-JSON#stringify) and the indentation of [`SerializerOptions.indent`](Class-SerializerOptions#indent). With [`SerializerOptions.sort_keys`](Class-SerializerOptions#sort_keys) the keys of a record are sorted; the records stay in the order they are written. JSON has no comments: [`RecordWriter.write_comment()`](Class-RecordWriter#write_comment) returns `ERR_UNAVAILABLE`.
+[JSONWriter](Class-JSONWriter) writes a JSON file: an array of objects, or an object of objects keyed by the key column ([`RecordWriter.set_key_column()`](Class-RecordWriter#set_key_column)); under the table name with [`SerializerOptions.json_root_key`](Class-SerializerOptions#json_root_key). Each record is written with [`JSON.stringify()`](Class-JSON#stringify) and the indentation of [`JSON.indent`](Class-JSON#indent). With [`SerializerOptions.sort_keys`](Class-SerializerOptions#sort_keys) the keys of a record are sorted; the records stay in the order they are written. JSON has no comments: [`RecordWriter.write_comment()`](Class-RecordWriter#write_comment) returns `ERR_UNAVAILABLE`.
 
 **GDScript**
 ```gdscript

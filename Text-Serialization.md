@@ -179,29 +179,33 @@ All options sit in one [SerializerOptions](Class-SerializerOptions) resource tha
 
 ![Inspector of a SerializerOptions resource with Common, CSV, INI and XML options](images/Text-Serialization/insp-serializer-options.png)
 
-Pass it to `serialize()` and `stringify()`, or assign it to `options` of a data file. Without options (`null`), the project settings under **Filesystem > Resources > Text Formats** apply (`filesystem/resources/text_formats/`): `indent`, `enums_as_names`, `sort_keys`, `full_precision_floats`, `csv_delimiter`, `csv_headers`, `ini_value_style` and `xml_declaration`. Plain data files always load with these project defaults, because a plain file has no room for options.
+Pass it to `serialize()` and `stringify()`, or assign it to `options` of a data file. Without options (`null`), the project settings under **Filesystem > Resources > Text Formats** apply (`filesystem/resources/text_formats/`): `enums_as_names`, `sort_keys` and `full_precision_floats` in [SerializerOptions](Class-SerializerOptions). The text properties of each format (`indent`, `delimiter`, `headers`, `value_style`, `root_key`, `spacing`, `cell_style`, `declaration`) come from the format instance: [CSV](Class-CSV), [INI](Class-INI), [JSON](Class-JSON), [XML](Class-XML), [YAML](Class-YAML), [TOML](Class-TOML). Filters: [Property-Filter](Property-Filter). Plain data files always load with these project defaults, because a plain file has no room for options.
 
 **GDScript**
 ```gdscript
 var options := SerializerOptions.new()
-options.indent = ""
 options.sort_keys = true
-print(ResourceTextSerializer.serialize(sword, ResourceTextSerializer.FORMAT_JSON, options))
+var json := JSON.new()
+json.indent = ""
+print(ResourceTextSerializer.serialize(sword, ResourceTextSerializer.FORMAT_JSON, options, json))
 ```
 
 **C#**
 ```csharp
-var options = new SerializerOptions { Indent = "", SortKeys = true };
-GD.Print(ResourceTextSerializer.Serialize(sword, ResourceTextSerializer.Format.Json, options));
+var options = new SerializerOptions { SortKeys = true };
+var json = new Json { Indent = "" };
+GD.Print(ResourceTextSerializer.Serialize(sword, ResourceTextSerializer.Format.Json, options, json));
 ```
 
 **C++ (GDExtension)**
 ```cpp
 Ref<SerializerOptions> options;
 options.instantiate();
-options->set_indent("");
 options->set_sort_keys(true);
-UtilityFunctions::print(ResourceTextSerializer::get_singleton()->serialize(sword, ResourceTextSerializer::FORMAT_JSON, options));
+Ref<JSON> json;
+json.instantiate();
+json->set_indent("");
+UtilityFunctions::print(ResourceTextSerializer::get_singleton()->serialize(sword, ResourceTextSerializer::FORMAT_JSON, options, json));
 ```
 
 Output:

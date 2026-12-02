@@ -380,19 +380,19 @@ Returns the region name used for a TexturePacker frame file name: `"hero/walk_01
 
 Returns the sheet as text in the layout of `format` described in the class description, with the regions in their order: `ResourceTextSerializer.FORMAT_JSON`, `ResourceTextSerializer.FORMAT_CSV` (the margin columns are written only if at least one region has a margin) or `ResourceTextSerializer.FORMAT_INI`. Other formats print an error and return an empty string.
 
-Of `options`, only [`SerializerOptions.indent`](Class-SerializerOptions#indent) is used (JSON indentation per level; an empty string writes one line). The layouts are fixed, so the other options do not apply. If `options` is `null`, the project settings `filesystem/resources/text_formats/*` are used.
+Of the `text_format` argument (a [JSON](Class-JSON)), only [`JSON.indent`](Class-JSON#indent) is used (JSON indentation per level; an empty string writes one line). The layouts are fixed, so the `SerializerOptions` do not apply. If `text_format` is `null`, the project settings `filesystem/resources/text_formats/*` are used.
 
 `TexturePath` is `texture_path` if it is set; otherwise the `uid://` path of `texture` if the texture has a UID, otherwise its resource path.
 
 **GDScript**
 ```gdscript
-var options = SerializerOptions.new()
-options.indent = "\t"
-var json = sheet.to_text(ResourceTextSerializer.FORMAT_JSON, options)
+var format = JSON.new()
+format.indent = "\t"
+var json = sheet.to_text(ResourceTextSerializer.FORMAT_JSON, format)
 ```
 
 **C#**
 ```csharp
-var options = new SerializerOptions { Indent = "\t" };
-string json = sheet.ToText(ResourceTextSerializer.Format.Json, options);
+var format = new Json { Indent = "\t" };
+string json = sheet.ToText(ResourceTextSerializer.Format.Json, format);
 ```

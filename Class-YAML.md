@@ -13,6 +13,7 @@ Reads and writes YAML, and any [Resource](https://docs.godotengine.org/en/stable
 4\. [Methods](#methods)<br>
 5\. [Property Descriptions](#property-descriptions)<br>
 &emsp;5.1\. [data](#data)<br>
+&emsp;5.2\. [indent](#indent)<br>
 6\. [Method Descriptions](#method-descriptions)<br>
 &emsp;6.1\. [add_document](#add_document)<br>
 &emsp;6.2\. [deserialize](#deserialize)<br>
@@ -87,11 +88,11 @@ buses:
 
 **Not supported:** anchors (`&a`) and aliases (`*a`), merge keys (`<<`), other tags and the `%TAG` directive, complex keys (`?`), collections as keys, content on the line of `---`, tabs in indentation, plain scalars over several lines inside flow collections, integers outside 64 bits and nesting deeper than 256 levels. They stop the parsing with an error that has the line and column. Comments are not kept when a document is written again.
 
-**Writing:** keys keep their order (or are sorted with [`SerializerOptions.sort_keys`](Class-SerializerOptions#sort_keys)). Mappings and sequences are written in block style, indented by the number of spaces in [`SerializerOptions.indent`](Class-SerializerOptions#indent) (a tab counts as four spaces); an empty [`SerializerOptions.indent`](Class-SerializerOptions#indent) writes the whole document in flow style on one line. Arrays of only numbers, booleans and `null` (for example vectors and colors of a resource) stay on one line: `[1.5, 2.0]`. Strings are written without quotes where they read back as the same string, otherwise in double quotes; strings with line breaks become literal block scalars (`|`).
+**Writing:** keys keep their order (or are sorted with [`SerializerOptions.sort_keys`](Class-SerializerOptions#sort_keys)). Mappings and sequences are written in block style, indented by the number of spaces in [`YAML.indent`](#indent) (a tab counts as four spaces); an empty [`YAML.indent`](#indent) writes the whole document in flow style on one line. Arrays of only numbers, booleans and `null` (for example vectors and colors of a resource) stay on one line: `[1.5, 2.0]`. Strings are written without quotes where they read back as the same string, otherwise in double quotes; strings with line breaks become literal block scalars (`|`).
 
 **Resource and files:** `YAML` is a [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) (see [TextDataFormat](Class-TextDataFormat)). `load("res://x.yaml")` of a plain file returns an instance, while files with a `$type` marker load as the serialized resource. Plain files load with the project default options. The instance methods [`TextDataFormat.load()`](Class-TextDataFormat#load) and [`TextDataFormat.save()`](Class-TextDataFormat#save) work like `ConfigFile.load()` and `ConfigFile.save()`: they do not use the resource cache and do not set `Resource.resource_path`. In exported games `res://` is read-only, so save to `user://`.
 
-**Changes:** changing the data ([`TextDataFormat.data`](Class-TextDataFormat#data) in the inspector, [`TextDataFormat.data`](Class-TextDataFormat#data), `set_value()`, `erase_value()` ...) drops the kept parsed text, so comments and formatting of the file are lost on the next save. [`TextDataFormat.options`](Class-TextDataFormat#options) set to `null` uses the project settings. The extensions `.yaml` and `.yml` are recognized.
+**Changes:** changing the data ([`TextDataFormat.data`](Class-TextDataFormat#data) in the inspector, [`TextDataFormat.data`](Class-TextDataFormat#data), `set_value()`, `erase_value()` ...) drops the kept parsed text, so comments and formatting of the file are lost on the next save. The format properties set to `null` use the project settings. The extensions `.yaml` and `.yml` are recognized.
 
 **Paths:** a path is made of mapping keys and sequence indices separated by `/` (`"enemies/0/name"`); the empty path is the whole document. Inside a key, `~` is written `~0` and `/` is written `~1`, as in JSON Pointer ([RFC 6901](https://www.rfc-editor.org/rfc/rfc6901)). `set_value()` with an index equal to the size of the sequence appends.
 
@@ -160,14 +161,15 @@ if (yaml->parse("window:\n  width: 1280\n") == OK) {
 
 | Type | Name | Default |
 |---|---|---|
-| `Variant` | [data](#data) | `null` |
+| `Variant` | [data](#data) | `{}` |
+| `String` | [indent](#indent) | `"  "` |
 
 ## Methods
 
 | Return | Signature |
 |---|---|
 | `void` | [add_document](#add_document)(data: `Variant`) |
-| `Resource` | [deserialize](#deserialize)(text: `String`, type_hint: `StringName` = `&""`, options: `SerializerOptions` = `null`) static |
+| `Resource` | [deserialize](#deserialize)(text: `String`, type_hint: `StringName` = `&""`, options: `SerializerOptions` = `null`, format: `YAML` = `null`) static |
 | `void` | [erase_value](#erase_value)(path: `String`) |
 | `Variant` | [get_document](#get_document)(index: `int`) const |
 | `int` | [get_document_count](#get_document_count)() const |
@@ -175,16 +177,23 @@ if (yaml->parse("window:\n  width: 1280\n") == OK) {
 | `bool` | [has_value](#has_value)(path: `String`) const |
 | `Variant` | [parse_string](#parse_string)(text: `String`) static |
 | `void` | [remove_document](#remove_document)(index: `int`) |
-| `String` | [serialize](#serialize)(resource: `Resource`, options: `SerializerOptions` = `null`) static |
+| `String` | [serialize](#serialize)(resource: `Resource`, options: `SerializerOptions` = `null`, format: `YAML` = `null`) static |
 | `void` | [set_value](#set_value)(path: `String`, value: `Variant`) |
-| `String` | [stringify](#stringify)(data: `Variant`, options: `SerializerOptions` = `null`) static |
+| `String` | [stringify](#stringify)(data: `Variant`, options: `SerializerOptions` = `null`, format: `YAML` = `null`) static |
 
 ## Property Descriptions
 
 ### data
-`Variant` **data** = `null`
+`Variant` **data** = `{}`
 - `void set_data(value: Variant)`
 - `Variant get_data()`
+
+### indent
+`String` **indent** = `"  "`
+- `void set_indent(value: String)`
+- `String get_indent()`
+
+The indentation of one level of the YAML text.
 
 ## Method Descriptions
 
@@ -194,9 +203,11 @@ if (yaml->parse("window:\n  width: 1280\n") == OK) {
 Appends `data` as a new document after the last one. Drops the kept parsed text.
 
 ### deserialize
-`Resource` **deserialize**(text: `String`, type_hint: `StringName` = `&""`, options: `SerializerOptions` = `null`) static
+`Resource` **deserialize**(text: `String`, type_hint: `StringName` = `&""`, options: `SerializerOptions` = `null`, format: `YAML` = `null`) static
 
 Creates a resource from YAML `text`. The class comes from the key `$type` of the root mapping, or from `type_hint`. Missing keys keep the default value of the class; unknown keys are skipped with a warning. Returns `null` and prints an error if the text can't be read. `options` is accepted for symmetry with [`ResourceTextSerializer.deserialize()`](Class-ResourceTextSerializer#deserialize); reading YAML has no options yet. The same as `ResourceTextSerializer.deserialize(text, ResourceTextSerializer.FORMAT_YAML, type_hint, options)`.
+
+`format`: A [YAML](Class-YAML) whose properties set the text, for example `YAML.indent`; `null` uses the project settings.
 
 **GDScript**
 ```gdscript
@@ -244,9 +255,11 @@ Reads the YAML document `text` and returns it as a tree of [Dictionary](https://
 Removes the document at `index`. Removing document `0` makes the next document [`TextDataFormat.data`](Class-TextDataFormat#data); removing the only document clears it. Prints an error if `index` is out of range. Drops the kept parsed text.
 
 ### serialize
-`String` **serialize**(resource: `Resource`, options: `SerializerOptions` = `null`) static
+`String` **serialize**(resource: `Resource`, options: `SerializerOptions` = `null`, format: `YAML` = `null`) static
 
-Returns `resource` as YAML text, with the same property mapping as the JSON format of [ResourceTextSerializer](Class-ResourceTextSerializer). Of `options`, [`SerializerOptions.indent`](Class-SerializerOptions#indent), [`SerializerOptions.enums_as_names`](Class-SerializerOptions#enums_as_names), [`SerializerOptions.defaults`](Class-SerializerOptions#defaults), [`SerializerOptions.include_type_marker`](Class-SerializerOptions#include_type_marker), [`SerializerOptions.sort_keys`](Class-SerializerOptions#sort_keys) and [`SerializerOptions.full_precision_floats`](Class-SerializerOptions#full_precision_floats) apply. `null` uses the project settings under `filesystem/resources/text_formats/`. Returns an empty string and prints an error if the resource can't be written, for example if it contains itself. The same as `ResourceTextSerializer.serialize(resource, ResourceTextSerializer.FORMAT_YAML, options)`.
+Returns `resource` as YAML text, with the same property mapping as the JSON format of [ResourceTextSerializer](Class-ResourceTextSerializer). Of `options`, [`SerializerOptions.enums_as_names`](Class-SerializerOptions#enums_as_names), [`SerializerOptions.defaults`](Class-SerializerOptions#defaults), [`SerializerOptions.include_type_marker`](Class-SerializerOptions#include_type_marker), [`SerializerOptions.sort_keys`](Class-SerializerOptions#sort_keys) and [`SerializerOptions.full_precision_floats`](Class-SerializerOptions#full_precision_floats) apply. [`YAML.indent`](#indent) comes from `format`. `null` uses the project settings under `filesystem/resources/text_formats/`. Returns an empty string and prints an error if the resource can't be written, for example if it contains itself. The same as `ResourceTextSerializer.serialize(resource, ResourceTextSerializer.FORMAT_YAML, options, format)`.
+
+`format`: A [YAML](Class-YAML) whose properties set the text, for example `YAML.indent`; `null` uses the project settings.
 
 ### set_value
 `void` **set_value**(path: `String`, value: `Variant`)
@@ -254,9 +267,11 @@ Returns `resource` as YAML text, with the same property mapping as the JSON form
 Sets the value at `path`. An empty `path` replaces the whole document. Missing mappings on the way are created. An index equal to the size of a sequence appends to it. Drops the kept parsed text.
 
 ### stringify
-`String` **stringify**(data: `Variant`, options: `SerializerOptions` = `null`) static
+`String` **stringify**(data: `Variant`, options: `SerializerOptions` = `null`, format: `YAML` = `null`) static
 
-Returns `data` as a YAML document. `data` can be any value: [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html), [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) and packed arrays become mappings and sequences; `bool`, `int`, `float`, [String](https://docs.godotengine.org/en/stable/classes/class_string.html), [StringName](https://docs.godotengine.org/en/stable/classes/class_stringname.html), [NodePath](https://docs.godotengine.org/en/stable/classes/class_nodepath.html) and `null` become scalars. Godot types without YAML syntax ([Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html), [Color](https://docs.godotengine.org/en/stable/classes/class_color.html), ...) are written as strings, like [`JSON.stringify()`](Class-JSON#stringify) does. Of `options`, [`SerializerOptions.indent`](Class-SerializerOptions#indent) and [`SerializerOptions.sort_keys`](Class-SerializerOptions#sort_keys) apply; `null` uses the project settings. Returns an empty string and prints an error for [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)s, [RID](https://docs.godotengine.org/en/stable/classes/class_rid.html)s, [Callable](https://docs.godotengine.org/en/stable/classes/class_callable.html)s and [Signal](https://docs.godotengine.org/en/stable/classes/class_signal.html)s and for containers that contain themselves.
+Returns `data` as a YAML document. `data` can be any value: [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html), [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) and packed arrays become mappings and sequences; `bool`, `int`, `float`, [String](https://docs.godotengine.org/en/stable/classes/class_string.html), [StringName](https://docs.godotengine.org/en/stable/classes/class_stringname.html), [NodePath](https://docs.godotengine.org/en/stable/classes/class_nodepath.html) and `null` become scalars. Godot types without YAML syntax ([Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html), [Color](https://docs.godotengine.org/en/stable/classes/class_color.html), ...) are written as strings, like [`JSON.stringify()`](Class-JSON#stringify) does. Of `options`, [`YAML.indent`](#indent) and [`SerializerOptions.sort_keys`](Class-SerializerOptions#sort_keys) apply; `null` uses the project settings. Returns an empty string and prints an error for [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)s, [RID](https://docs.godotengine.org/en/stable/classes/class_rid.html)s, [Callable](https://docs.godotengine.org/en/stable/classes/class_callable.html)s and [Signal](https://docs.godotengine.org/en/stable/classes/class_signal.html)s and for containers that contain themselves.
+
+`format`: A [YAML](Class-YAML) whose properties set the text, for example `YAML.indent`; `null` uses the project settings.
 
 **GDScript**
 ```gdscript

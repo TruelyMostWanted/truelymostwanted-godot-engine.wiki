@@ -2,7 +2,7 @@
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-Typed options of the text formats of [ResourceTextSerializer](https://docs.godotengine.org/en/stable/classes/class_resourcetextserializer.html).
+Typed options of the text formats of [ResourceTextSerializer](https://docs.godotengine.org/en/stable/classes/class_resourcetextserializer.html) and [DataTable](https://docs.godotengine.org/en/stable/classes/class_datatable.html).
 
 <!-- toc -->
 **Contents**
@@ -11,42 +11,53 @@ Typed options of the text formats of [ResourceTextSerializer](https://docs.godot
 2\. [Tutorials](#tutorials)<br>
 3\. [Properties](#properties)<br>
 4\. [Enumerations](#enumerations)<br>
-&emsp;4.1\. [enum IniValueSyntax](#enum-inivaluesyntax)<br>
-&emsp;4.2\. [enum XmlCellMarkup](#enum-xmlcellmarkup)<br>
-&emsp;4.3\. [enum SqliteWriteMode](#enum-sqlitewritemode)<br>
-&emsp;4.4\. [enum TableLayout](#enum-tablelayout)<br>
+&emsp;4.1\. [enum SqliteWriteMode](#enum-sqlitewritemode)<br>
+&emsp;4.2\. [enum TableLayout](#enum-tablelayout)<br>
+&emsp;4.3\. [enum FilterRule](#enum-filterrule)<br>
+&emsp;4.4\. [enum NestedLayout](#enum-nestedlayout)<br>
 5\. [Property Descriptions](#property-descriptions)<br>
 &emsp;5.1\. [binary_layout](#binary_layout)<br>
-&emsp;5.2\. [csv_delimiter](#csv_delimiter)<br>
-&emsp;5.3\. [csv_headers](#csv_headers)<br>
-&emsp;5.4\. [defaults](#defaults)<br>
-&emsp;5.5\. [enums_as_names](#enums_as_names)<br>
-&emsp;5.6\. [full_precision_floats](#full_precision_floats)<br>
-&emsp;5.7\. [include_type_marker](#include_type_marker)<br>
-&emsp;5.8\. [indent](#indent)<br>
-&emsp;5.9\. [infer_types](#infer_types)<br>
-&emsp;5.10\. [ini_list_separator](#ini_list_separator)<br>
-&emsp;5.11\. [ini_value_style](#ini_value_style)<br>
-&emsp;5.12\. [json_root_key](#json_root_key)<br>
-&emsp;5.13\. [max_record_size](#max_record_size)<br>
-&emsp;5.14\. [sort_keys](#sort_keys)<br>
-&emsp;5.15\. [sqlite_mode](#sqlite_mode)<br>
-&emsp;5.16\. [xml_cell_style](#xml_cell_style)<br>
-&emsp;5.17\. [xml_declaration](#xml_declaration)
+&emsp;5.2\. [defaults](#defaults)<br>
+&emsp;5.3\. [enums_as_names](#enums_as_names)<br>
+&emsp;5.4\. [filter_mode](#filter_mode)<br>
+&emsp;5.5\. [full_precision_floats](#full_precision_floats)<br>
+&emsp;5.6\. [include_type_marker](#include_type_marker)<br>
+&emsp;5.7\. [infer_types](#infer_types)<br>
+&emsp;5.8\. [max_record_size](#max_record_size)<br>
+&emsp;5.9\. [nested_mode](#nested_mode)<br>
+&emsp;5.10\. [property_filter](#property_filter)<br>
+&emsp;5.11\. [sort_keys](#sort_keys)<br>
+&emsp;5.12\. [sqlite_mode](#sqlite_mode)
 <!-- /toc -->
 
 ## Description
 
-`SerializerOptions` holds the options of `ResourceTextSerializer.serialize()`, `ResourceTextSerializer.deserialize()`, `ResourceTextSerializer.resource_to_dictionary()` and `TOML.serialize()`. It is a [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html), so a set of options can be edited in the Inspector and saved as a preset (`.tres`) that gives the same output when loaded again.
+`SerializerOptions` holds the options of `ResourceTextSerializer.serialize()`, `ResourceTextSerializer.deserialize()`, `ResourceTextSerializer.resource_to_dictionary()`, `TOML.serialize()` and `DataTable.create_from_array()` (and the save and load methods of `DataTable`). It is a [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html), so a set of options can be edited in the Inspector and saved as a preset (`.tres`) that gives the same output when loaded again.
 
-`SerializerOptions.new()` has the class defaults, which are the same as the defaults of the project settings under `filesystem/resources/text_formats/`. Passing `null` instead uses the current values of these project settings, like [ResourceSaver](https://docs.godotengine.org/en/stable/classes/class_resourcesaver.html) and [ResourceLoader](https://docs.godotengine.org/en/stable/classes/class_resourceloader.html) do. Options that a format does not use are ignored. The editor's save dialogs do not offer the text formats (see [ResourceTextSerializer](https://docs.godotengine.org/en/stable/classes/class_resourcetextserializer.html)); write them with `ResourceSaver.save()` and a path with the format's extension.
+`SerializerOptions.new()` has the class defaults, which are the same as the defaults of the project settings under `filesystem/resources/text_formats/`. Passing `null` instead uses the current values of these project settings, like [ResourceSaver](https://docs.godotengine.org/en/stable/classes/class_resourcesaver.html) and [ResourceLoader](https://docs.godotengine.org/en/stable/classes/class_resourceloader.html) do. Options that a format does not use are ignored. The binary table format (`DataTable.FORMAT_BINARY`, `.gdtable`) reads `binary_layout`.
+
+The text options (indentation, delimiter, declaration, ...) are not here: they are properties of the format classes [JSON](Class-JSON), [CSV](Class-CSV), [INI](Class-INI), [XML](Class-XML) and [YAML](Class-YAML). Pass an instance of one of them as the last argument of a method (for example `format` of `ResourceTextSerializer.serialize()`) to use its text options. The editor's save dialogs do not offer the text formats (see [ResourceTextSerializer](https://docs.godotengine.org/en/stable/classes/class_resourcetextserializer.html)); write them with `ResourceSaver.save()` and a path with the format's extension.
+
+`property_filter` chooses the properties that are written. Each entry is `p:name` for one property (`p:visible`, or a nested field such as `p:data.price`), `c:Class` for every property that the class itself declares (also a script class by its `class_name`), or `t:Type` for every property of a Variant type (`t:Color`). An entry without a prefix is a property. Entries can be mixed. Only stored properties count; an unknown entry prints one warning and is ignored. An empty filter writes all properties. `filter_mode` decides whether the listed properties are the only ones written or are left out. In include mode, the columns of a table follow the order of the filter. See [enum FilterRule](#enum-filterrule).
+
+`nested_mode` decides how a nested resource is written. See [enum NestedLayout](#enum-nestedlayout): CSV and INI flatten nested resources into one column per field by default, `NESTED_FLATTEN` does that for the other formats too (columns `data.name`, `data.price`).
 
 **GDScript**
 ```gdscript
+var json = JSON.new()
+json.indent = "\t"
 var options = SerializerOptions.new()
-options.indent = "\t"
 options.sort_keys = true
-var text = ResourceTextSerializer.serialize(settings, ResourceTextSerializer.FORMAT_JSON, options)
+var text = ResourceTextSerializer.serialize(settings, ResourceTextSerializer.FORMAT_JSON, options, json)
+
+# Only the Control part of the properties, the color properties and the price of nested items, as CSV columns
+var csv = CSV.new()
+csv.delimiter = ";"
+var table_options = SerializerOptions.new()
+table_options.property_filter = PackedStringArray(["c:Control", "t:Color", "p:data.price"])
+table_options.nested_mode = SerializerOptions.NESTED_FLATTEN
+var table = DataTable.create_from_array(items, null, table_options)
+table.save("user://items.csv", null, csv)
 
 # A preset made in the Inspector:
 var preset = load("res://export_options.tres") as SerializerOptions
@@ -55,8 +66,16 @@ var xml = ResourceTextSerializer.serialize(settings, ResourceTextSerializer.FORM
 
 **C#**
 ```csharp
-var options = new SerializerOptions { Indent = "\t", SortKeys = true };
-string text = ResourceTextSerializer.Serialize(settings, ResourceTextSerializer.Format.Json, options);
+var json = new Json { Indent = "\t" };
+var options = new SerializerOptions { SortKeys = true };
+string text = ResourceTextSerializer.Serialize(settings, ResourceTextSerializer.Format.Json, options, json);
+
+// Only the Control part of the properties, the color properties and the price of nested items, as CSV columns
+var csv = new Csv { Delimiter = ";" };
+var tableOptions = new SerializerOptions { NestedMode = SerializerOptions.NestedLayout.Flatten };
+tableOptions.PropertyFilter = new[] { "c:Control", "t:Color", "p:data.price" };
+var table = DataTable.CreateFromArray(items, null, tableOptions);
+table.Save("user://items.csv", null, csv);
 
 // A preset made in the Inspector:
 var preset = GD.Load<SerializerOptions>("res://export_options.tres");
@@ -67,16 +86,16 @@ string xml = ResourceTextSerializer.Serialize(settings, ResourceTextSerializer.F
 ```cpp
 Ref<SerializerOptions> options;
 options.instantiate();
-options->set_indent("\t");
 options->set_sort_keys(true);
-String text = ResourceTextSerializer::get_singleton()->serialize(settings, ResourceTextSerializer::FORMAT_JSON, options);
+Ref<JSON> json;
+json.instantiate();
+json->set_indent("\t");
+String text = ResourceTextSerializer::get_singleton()->serialize(settings, ResourceTextSerializer::FORMAT_JSON, options, json);
 
 // A preset made in the Inspector:
 Ref<SerializerOptions> preset = ResourceLoader::get_singleton()->load("res://export_options.tres");
 String xml = ResourceTextSerializer::get_singleton()->serialize(settings, ResourceTextSerializer::FORMAT_XML, preset);
 ```
-
-Formats with options of their own extend this class (for example `class_name MyFormatOptions extends SerializerOptions`, or a C++ subclass in a module) instead of passing untyped values.
 
 ## Tutorials
 
@@ -86,41 +105,20 @@ Formats with options of their own extend this class (for example `class_name MyF
 
 | Type | Name | Default |
 |---|---|---|
-| `String` | [csv_delimiter](#csv_delimiter) | `","` |
 | `TableLayout` | [binary_layout](#binary_layout) | `0` |
-| `bool` | [csv_headers](#csv_headers) | `true` |
 | `Resource` | [defaults](#defaults) |  |
 | `bool` | [enums_as_names](#enums_as_names) | `true` |
+| `FilterRule` | [filter_mode](#filter_mode) | `0` |
 | `bool` | [full_precision_floats](#full_precision_floats) | `false` |
 | `bool` | [include_type_marker](#include_type_marker) | `true` |
-| `String` | [indent](#indent) | `"  "` |
 | `bool` | [infer_types](#infer_types) | `true` |
-| `String` | [ini_list_separator](#ini_list_separator) | `"."` |
-| `IniValueSyntax` | [ini_value_style](#ini_value_style) | `1` |
-| `bool` | [json_root_key](#json_root_key) | `false` |
 | `int` | [max_record_size](#max_record_size) | `16777216` |
+| `NestedLayout` | [nested_mode](#nested_mode) | `0` |
+| `PackedStringArray` | [property_filter](#property_filter) |  |
 | `bool` | [sort_keys](#sort_keys) | `false` |
 | `SqliteWriteMode` | [sqlite_mode](#sqlite_mode) | `0` |
-| `XmlCellMarkup` | [xml_cell_style](#xml_cell_style) | `0` |
-| `bool` | [xml_declaration](#xml_declaration) | `true` |
 
 ## Enumerations
-
-### enum IniValueSyntax
-
-| Constant | Value | Description |
-|---|---|---|
-| `INI_VALUE_SYNTAX_PLAIN` | 0 | INI values are plain text without type syntax (`name=Ann`, `size=1, 2`, `color=#ff0000ff`), readable by other tools. |
-| `INI_VALUE_SYNTAX_GODOT_VARIANT` | 1 | INI values use Godot's Variant syntax like [ConfigFile](https://docs.godotengine.org/en/stable/classes/class_configfile.html): strings are quoted, other types use their constructor (`Vector2(1, 2)`). |
-| `INI_VALUE_SYNTAX_MAX` | 2 | Represents the size of the `IniValueSyntax` enum. |
-
-### enum XmlCellMarkup
-
-| Constant | Value | Description |
-|---|---|---|
-| `XML_CELL_MARKUP_ELEMENTS` | 0 | One child element per cell: `<Item><Id>1</Id></Item>`. |
-| `XML_CELL_MARKUP_ATTRIBUTES` | 1 | One attribute per cell: `<Item Id="1"/>`. |
-| `XML_CELL_MARKUP_MAX` | 2 | The number of cell styles. |
 
 ### enum SqliteWriteMode
 
@@ -139,6 +137,22 @@ Formats with options of their own extend this class (for example `class_name MyF
 | `TABLE_LAYOUT_RAW` | 2 | Binary, no header: only the values. The reader needs the schema (or the class) for the columns. |
 | `TABLE_LAYOUT_MAX` | 3 | The number of table layouts. |
 
+### enum FilterRule
+
+| Constant | Value | Description |
+|---|---|---|
+| `FILTER_INCLUDE_ONLY` | 0 | `property_filter` lists the only properties that are written. |
+| `FILTER_EXCLUDE` | 1 | `property_filter` lists the properties that are left out; all others are written. |
+
+### enum NestedLayout
+
+| Constant | Value | Description |
+|---|---|---|
+| `NESTED_DEFAULT` | 0 | The default of the format: an object for JSON, YAML, TOML and XML, one column per field for CSV and INI. |
+| `NESTED_OBJECT` | 1 | A nested resource is an object (or a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html)) in every format. |
+| `NESTED_FLATTEN` | 2 | One column per field of the nested resource, named `data.name`, `data.price` and so on. |
+| `NESTED_PATH` | 3 | A nested resource is written as its resource path. |
+
 ## Property Descriptions
 
 ### binary_layout
@@ -147,20 +161,6 @@ Formats with options of their own extend this class (for example `class_name MyF
 - `TableLayout get_binary_layout()`
 
 Layout of a binary table (`DataTable.FORMAT_BINARY`, `.gdtable`) that `DataTable.save()` or `to_bytes()` writes: `TABLE_LAYOUT_ROWS`, `TABLE_LAYOUT_COLUMNS` or `TABLE_LAYOUT_RAW`. Readers take ROWS and COLUMNS from the file header; RAW needs this option set when reading. See [Binary table format](Binary-Table-Format#layouts).
-
-### csv_delimiter
-`String` **csv_delimiter** = `","`
-- `void set_csv_delimiter(value: String)`
-- `String get_csv_delimiter()`
-
-CSV: the delimiter between cells, one character, for example `";"` for spreadsheets in many European languages or `"\t"` for tab-separated values. Used for writing and reading. Other values (empty, longer than one character, a quote or a line break) fall back to `","`.
-
-### csv_headers
-`bool` **csv_headers** = `true`
-- `void set_csv_headers(value: bool)`
-- `bool is_csv_headers()`
-
-CSV: if `true`, the first row holds the property names and only the columns that are used are written; reading maps the cells by these names. If `false`, there is no header row: every stored property of the element class is written as a column, in property order, and reading maps the cells by position. Use the same value for writing and reading.
 
 ### defaults
 `Resource` **defaults**
@@ -176,6 +176,13 @@ JSON, INI, XML and TOML: values of the root resource that are equal to the same 
 
 All formats: if `true`, enum properties are written as their names (`"High"`); if `false`, as numbers (`2`). Both are read.
 
+### filter_mode
+`FilterRule` **filter_mode** = `0`
+- `void set_filter_mode(value: FilterRule)`
+- `FilterRule get_filter_mode()`
+
+What `property_filter` does: `FILTER_INCLUDE_ONLY` writes only the listed properties, `FILTER_EXCLUDE` writes all properties except the listed ones.
+
 ### full_precision_floats
 `bool` **full_precision_floats** = `false`
 - `void set_full_precision_floats(value: bool)`
@@ -190,13 +197,6 @@ All formats: vectors, rectangles, transforms and colors hold 32-bit floats. If `
 
 JSON, INI, XML and TOML: if `true`, the class of the root resource is written (`"$type"`, the XML attribute `type`). If `false`, it is left out, for example for data sent to a server that knows the type; such text must be read with a type hint (the `type_hint` argument of `ResourceTextSerializer.deserialize()`), and [ResourceLoader](https://docs.godotengine.org/en/stable/classes/class_resourceloader.html) does not recognize it as a resource file. Nested resources whose class differs from the declared type always keep their type.
 
-### indent
-`String` **indent** = `"  "`
-- `void set_indent(value: String)`
-- `String get_indent()`
-
-JSON and XML: the indentation of one level. An empty string writes JSON on one line and XML without line breaks. INI, CSV and TOML ignore it.
-
 ### infer_types
 `bool` **infer_types** = `true`
 - `void set_infer_types(value: bool)`
@@ -204,33 +204,26 @@ JSON and XML: the indentation of one level. An empty string writes JSON on one l
 
 If `true`, `DataTable.create_from_text()` gives the text cells of CSV, INI and XML columns without a schema the type of their literals: `int`, `float`, `bool`, else [String](https://docs.godotengine.org/en/stable/classes/class_string.html). Only a text that writes back unchanged counts as a number or `bool`; `01234`, `+5` and `TRUE` stay [String](https://docs.godotengine.org/en/stable/classes/class_string.html)s. If `false`, such columns are [String](https://docs.godotengine.org/en/stable/classes/class_string.html) columns.
 
-### ini_list_separator
-`String` **ini_list_separator** = `"."`
-- `void set_ini_list_separator(value: String)`
-- `String get_ini_list_separator()`
-
-The separator between the table name and the row in the INI sections of a [DataTable](https://docs.godotengine.org/en/stable/classes/class_datatable.html) (`[Items.0]`). Readers accept `.` and `/`.
-
-### ini_value_style
-`IniValueSyntax` **ini_value_style** = `1`
-- `void set_ini_value_style(value: IniValueStyle)`
-- `IniValueSyntax get_ini_value_style()`
-
-INI: the syntax of written values. `INI_VALUE_SYNTAX_GODOT_VARIANT` uses the Variant syntax of [ConfigFile](https://docs.godotengine.org/en/stable/classes/class_configfile.html) (`name="Ann"`, `size=Vector2(1, 2)`); `INI_VALUE_SYNTAX_PLAIN` writes values without type syntax (`name=Ann`, `size=1, 2`), so players and other tools can edit them. Both styles are read.
-
-### json_root_key
-`bool` **json_root_key** = `false`
-- `void set_json_root_key(value: bool)`
-- `bool is_json_root_key()`
-
-If `true`, `DataTable.to_text()` writes the JSON records under the table name (`{"Items": [...]}`) instead of a list at the root.
-
 ### max_record_size
 `int` **max_record_size** = `16777216`
 - `void set_max_record_size(value: int)`
 - `int get_max_record_size()`
 
 The largest record, in bytes, that a [RecordReader](Class-RecordReader) reads (and the codecs of `DataTable.load()` for the text formats): the length of a CSV row, an INI section, a JSON, YAML or TOML record or an XML record element. A larger record stops the reader with `ERR_OUT_OF_MEMORY`, so a file without line breaks or with a missing closing bracket cannot fill the memory. Raise it for tables with very large cells.
+
+### nested_mode
+`NestedLayout` **nested_mode** = `0`
+- `void set_nested_mode(value: NestedLayout)`
+- `NestedLayout get_nested_mode()`
+
+How a nested resource is written: `NESTED_DEFAULT` (an object for JSON, YAML, TOML and XML, one column per field for CSV and INI), `NESTED_OBJECT` (an object everywhere), `NESTED_FLATTEN` (one column per field, `data.name`) or `NESTED_PATH` (the resource path).
+
+### property_filter
+`PackedStringArray` **property_filter**
+- `void set_property_filter(value: PackedStringArray)`
+- `PackedStringArray get_property_filter()`
+
+The properties to write, as entries of the form `p:name` (one property, or a nested field such as `p:data.price`), `c:Class` (every property the class declares itself) or `t:Type` (every property of a Variant type such as `t:Color`). No prefix means `p:`. Entries can be mixed; an unknown entry prints one warning. Empty writes all properties. See `filter_mode`.
 
 ### sort_keys
 `bool` **sort_keys** = `false`
@@ -245,17 +238,3 @@ JSON, INI, XML and TOML: if `true`, the keys of every object, section and elemen
 - `SqliteWriteMode get_sqlite_mode()`
 
 What `DataTable.save()` does with an existing table of the same name in an SQLite database: replace it, or append the rows.
-
-### xml_cell_style
-`XmlCellMarkup` **xml_cell_style** = `0`
-- `void set_xml_cell_style(value: XmlCellMarkup)`
-- `XmlCellMarkup get_xml_cell_style()`
-
-How `DataTable.to_text()` writes the cells of a row in XML: one child element per cell, or one attribute per cell. Readers accept both.
-
-### xml_declaration
-`bool` **xml_declaration** = `true`
-- `void set_xml_declaration(value: bool)`
-- `bool is_xml_declaration()`
-
-XML: if `true`, the text starts with `<?xml version="1.0" encoding="UTF-8"?>`. Both are read.

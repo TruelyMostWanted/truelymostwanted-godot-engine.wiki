@@ -99,6 +99,7 @@ Plain `.ini`, `.csv`, `.xml`, `.toml`, `.yaml` and `.json` files load as resourc
 | Feature | Guide | Classes | Status |
 |---|---|---|---|
 | Overview: data files as resources, comparison of the formats, one `serialize()` call for every format, options | [Text Serialization](Text-Serialization) | [`TextDataFormat`](Class-TextDataFormat), [`ResourceTextSerializer`](Class-ResourceTextSerializer), [`SerializerOptions`](Class-SerializerOptions) | done |
+| Choose which properties become columns or keys (`p:`, `c:`, `t:`), nested resources as objects, flattened columns or paths | [Property Filter](Property-Filter) | [`SerializerOptions`](Class-SerializerOptions), [`DataTable`](Class-DataTable) | done |
 | JSON files and plain data; live errors in the editor | [JSON](JSON) | [`JSON`](Class-JSON) | done |
 | INI files with the `ConfigFile` API; plain or Godot value style | [INI](INI) | [`INI`](Class-INI) | done |
 | CSV tables: typed rows, data and translation CSVs, large files read row by row | [CSV](CSV) | [`CSV`](Class-CSV), [`CSVReader`](Class-CSVReader) | done |

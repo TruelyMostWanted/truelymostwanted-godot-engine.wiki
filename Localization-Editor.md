@@ -158,9 +158,9 @@ for i in result.get_issue_count():
 	print(result.get_issue_path(i), " ", result.get_issue_field(i), " line ", result.get_issue_line(i))
 
 # CSV with ; as delimiter, and the POT.
-var csv_options := SerializerOptions.new()
-csv_options.csv_delimiter = ";"
-print(catalog.to_text(ResourceTextSerializer.FORMAT_CSV, csv_options))
+var csv := CSV.new()
+csv.delimiter = ";"
+print(catalog.to_text(ResourceTextSerializer.FORMAT_CSV, csv))
 FileAccess.open("res://localization/ui.pot", FileAccess.WRITE).store_string(catalog.to_po())
 ```
 

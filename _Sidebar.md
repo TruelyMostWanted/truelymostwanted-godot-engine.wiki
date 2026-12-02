@@ -50,6 +50,7 @@
 
 **Text serialization**
 - [Overview](Text-Serialization)
+- [Property Filter](Property-Filter)
 - Formats
   - [JSON](JSON)
   - [CSV](CSV)

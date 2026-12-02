@@ -16,7 +16,7 @@ Writes a CSV table file record by record.
 
 ## Description
 
-[CSVWriter](Class-CSVWriter) writes a CSV file ([RFC 4180](https://www.rfc-editor.org/rfc/rfc4180), UTF-8): a header row with the column names (see [`SerializerOptions.csv_headers`](Class-SerializerOptions#csv_headers)), then one line per record. The delimiter comes from [`SerializerOptions.csv_delimiter`](Class-SerializerOptions#csv_delimiter). An absent cell is an empty field; an empty text is `""`, so the reader can tell them apart. The header is written with the first record: after it, a record with a field that is no column is an error. CSV has no comments: [`RecordWriter.write_comment()`](Class-RecordWriter#write_comment) returns `ERR_UNAVAILABLE`.
+[CSVWriter](Class-CSVWriter) writes a CSV file ([RFC 4180](https://www.rfc-editor.org/rfc/rfc4180), UTF-8): a header row with the column names (see [`CSV.headers`](Class-CSV#headers)), then one line per record. The delimiter comes from [`CSV.delimiter`](Class-CSV#delimiter). An absent cell is an empty field; an empty text is `""`, so the reader can tell them apart. The header is written with the first record: after it, a record with a field that is no column is an error. CSV has no comments: [`RecordWriter.write_comment()`](Class-RecordWriter#write_comment) returns `ERR_UNAVAILABLE`.
 
 **GDScript**
 ```gdscript
@@ -42,19 +42,19 @@ See the guide [Record readers and writers](Record-Readers-And-Writers).
 
 | Return | Method |
 |---|---|
-| static CSVWriter | [open](#open)(String path, SerializerOptions options = null) |
-| static CSVWriter | [open_buffer](#open_buffer)(SerializerOptions options = null) |
+| static CSVWriter | [open](#open)(String path, SerializerOptions options = null, CSV format = null) |
+| static CSVWriter | [open_buffer](#open_buffer)(SerializerOptions options = null, CSV format = null) |
 
 ## Method descriptions
 
 ### open
 
-`static CSVWriter open(String path, SerializerOptions options = null)`
+`static CSVWriter open(String path, SerializerOptions options = null, CSV format = null)`
 
 Opens `path` for writing. The records go to `path.tmp`; [`RecordWriter.close()`](Class-RecordWriter#close) replaces the file at `path` with it. `options` `null` uses the defaults. Returns `null` and prints an error if the file cannot be opened.
 
 ### open_buffer
 
-`static CSVWriter open_buffer(SerializerOptions options = null)`
+`static CSVWriter open_buffer(SerializerOptions options = null, CSV format = null)`
 
 Opens a writer that keeps the output in memory: read it with [`RecordWriter.get_text()`](Class-RecordWriter#get_text) or [`RecordWriter.get_buffer()`](Class-RecordWriter#get_buffer) after [`RecordWriter.close()`](Class-RecordWriter#close).

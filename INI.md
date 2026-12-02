@@ -51,7 +51,7 @@ device="Speakers"
 
 Values come in two styles. **Godot Variant** is the `ConfigFile` syntax: strings are quoted, other types use their constructor (`size=Vector2i(1280, 720)`). **Plain** values are what other tools expect (`device=Speakers`, `size=1280, 720`). Reading understands both: text that is not a number, a boolean, `null` or Godot syntax is a `String`.
 
-The style that is written is set per file with `options.ini_value_style`, or for the project in **Project Settings > Filesystem > Resources > Text Formats > Ini Value Style** (`filesystem/resources/text_formats/ini_value_style`, default **Godot Variant**). The old bool `ini_plain_values` is still read from an old `project.godot` while the new setting is at its default.
+The style that is written is set per file with the property `value_style` (INI.ValueSyntax), or for the project in **Project Settings > Filesystem > Resources > Text Formats > Ini Value Style** (`filesystem/resources/text_formats/ini_value_style`, default **Godot Variant**). The old bool `ini_plain_values` is still read from an old `project.godot` while the new setting is at its default.
 
 ## Using the API
 
@@ -116,10 +116,8 @@ func _ready() -> void:
 	var vsync: bool = settings.get_value("video", "vsync", true)
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if vsync else DisplayServer.VSYNC_DISABLED)
 
-	var plain := SerializerOptions.new()
-	plain.ini_value_style = SerializerOptions.INI_VALUE_SYNTAX_PLAIN
-	settings.options = plain
-	settings.save("user://settings.ini") # device=Speakers, without quotes
+	settings.value_style = INI.VALUE_SYNTAX_PLAIN
+		settings.save("user://settings.ini") # device=Speakers, without quotes
 ```
 
 **C#**
@@ -138,7 +136,7 @@ public partial class SettingsLoader : Node
         bool vsync = (bool)settings.GetValue("video", "vsync", true);
         DisplayServer.WindowSetVsyncMode(vsync ? DisplayServer.VSyncMode.Enabled : DisplayServer.VSyncMode.Disabled);
 
-        settings.Options = new SerializerOptions { IniValueStyle = SerializerOptions.IniValueSyntax.Plain };
+        settings.ValueStyle = Ini.ValueSyntax.Plain;
         settings.Save("user://settings.ini"); // device=Speakers, without quotes
     }
 }
@@ -157,11 +155,8 @@ void SettingsLoader::_ready() {
 	bool vsync = settings->get_value("video", "vsync", true);
 	DisplayServer::get_singleton()->window_set_vsync_mode(vsync ? DisplayServer::VSYNC_ENABLED : DisplayServer::VSYNC_DISABLED);
 
-	Ref<SerializerOptions> plain;
-	plain.instantiate();
-	plain->set_ini_value_style(SerializerOptions::INI_VALUE_SYNTAX_PLAIN);
-	settings->set_options(plain);
-	settings->save("user://settings.ini"); // device=Speakers, without quotes
+	settings->set_value_style(INI::VALUE_SYNTAX_PLAIN);
+		settings->save("user://settings.ini"); // device=Speakers, without quotes
 }
 ```
 

@@ -9,16 +9,23 @@ Reads and writes XML as dictionaries, and any [Resource](https://docs.godotengin
 
 1\. [Description](#description)<br>
 2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Method Descriptions](#method-descriptions)<br>
-&emsp;4.1\. [create_root](#create_root)<br>
-&emsp;4.2\. [deserialize](#deserialize)<br>
-&emsp;4.3\. [find_all](#find_all)<br>
-&emsp;4.4\. [find_first](#find_first)<br>
-&emsp;4.5\. [get_root](#get_root)<br>
-&emsp;4.6\. [parse_string](#parse_string)<br>
-&emsp;4.7\. [serialize](#serialize)<br>
-&emsp;4.8\. [stringify](#stringify)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Enumerations](#enumerations)<br>
+&emsp;5.1\. [enum CellMarkup](#enum-cellmarkup)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [cell_style](#cell_style)<br>
+&emsp;6.2\. [declaration](#declaration)<br>
+&emsp;6.3\. [indent](#indent)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [create_root](#create_root)<br>
+&emsp;7.2\. [deserialize](#deserialize)<br>
+&emsp;7.3\. [find_all](#find_all)<br>
+&emsp;7.4\. [find_first](#find_first)<br>
+&emsp;7.5\. [get_root](#get_root)<br>
+&emsp;7.6\. [parse_string](#parse_string)<br>
+&emsp;7.7\. [serialize](#serialize)<br>
+&emsp;7.8\. [stringify](#stringify)
 <!-- /toc -->
 
 ## Description
@@ -91,7 +98,7 @@ UtilityFunctions::print(XML::stringify(element));
 
 **Resource and files:** `XML` is a [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) (see [TextDataFormat](Class-TextDataFormat)). `load("res://x.xml")` of a plain file returns an instance, while files with a `$type` marker load as the serialized resource. Plain files load with the project default options. The instance methods [`TextDataFormat.load()`](Class-TextDataFormat#load) and [`TextDataFormat.save()`](Class-TextDataFormat#save) work like `ConfigFile.load()` and `ConfigFile.save()`: they do not use the resource cache and do not set `Resource.resource_path`. In exported games `res://` is read-only, so save to `user://`.
 
-**Changes:** changing the data ([`TextDataFormat.data`](Class-TextDataFormat#data) in the inspector, [`TextDataFormat.data`](Class-TextDataFormat#data), [XMLElement](Class-XMLElement) writes) drops the kept parsed text, so comments and formatting of the file are lost on the next save. [`TextDataFormat.options`](Class-TextDataFormat#options) set to `null` uses the project settings.
+**Changes:** changing the data ([`TextDataFormat.data`](Class-TextDataFormat#data) in the inspector, [`TextDataFormat.data`](Class-TextDataFormat#data), [XMLElement](Class-XMLElement) writes) drops the kept parsed text, so comments and formatting of the file are lost on the next save. The format properties set to `null` use the project settings.
 
 **Tree and elements:** [`TextDataFormat.data`](Class-TextDataFormat#data) is the element [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) tree, stored once. `get_root()` returns an [XMLElement](Class-XMLElement), a lazy view of the root element that is created on first use; writes through an [XMLElement](Class-XMLElement) change the tree. Paths of `find_first()` and `find_all()` are element names separated by `/`, relative to the root element (`"items/item"`; the root's own name is not part of the path).
 
@@ -126,18 +133,59 @@ xml.FindFirst("item").Text = "Axe";
 - [Guide: XML](XML)
 - [XMLWriter](Class-XMLWriter) for writing large documents piece by piece
 
+## Properties
+
+| Type | Name | Default |
+|---|---|---|
+| `CellMarkup` | [cell_style](#cell_style) | `0` |
+| `bool` | [declaration](#declaration) | `true` |
+| `String` | [indent](#indent) | `"  "` |
+
 ## Methods
 
 | Return | Signature |
 |---|---|
 | `XMLElement` | [create_root](#create_root)(name: `String`) |
-| `Resource` | [deserialize](#deserialize)(text: `String`, type_hint: `StringName` = `&""`, options: `SerializerOptions` = `null`) static |
+| `Resource` | [deserialize](#deserialize)(text: `String`, type_hint: `StringName` = `&""`, options: `SerializerOptions` = `null`, format: `XML` = `null`) static |
 | `XMLElement[]` | [find_all](#find_all)(path: `String`) |
 | `XMLElement` | [find_first](#find_first)(path: `String`) |
 | `XMLElement` | [get_root](#get_root)() |
 | `Dictionary` | [parse_string](#parse_string)(text: `String`) static |
-| `String` | [serialize](#serialize)(resource: `Resource`, options: `SerializerOptions` = `null`) static |
-| `String` | [stringify](#stringify)(data: `Dictionary`, options: `SerializerOptions` = `null`) static |
+| `String` | [serialize](#serialize)(resource: `Resource`, options: `SerializerOptions` = `null`, format: `XML` = `null`) static |
+| `String` | [stringify](#stringify)(data: `Dictionary`, options: `SerializerOptions` = `null`, format: `XML` = `null`) static |
+
+## Enumerations
+
+### enum CellMarkup
+
+| Constant | Value | Description |
+|---|---|---|
+| `CELL_MARKUP_ELEMENTS` | 0 | One child element per cell. |
+| `CELL_MARKUP_ATTRIBUTES` | 1 | One attribute per cell. |
+| `CELL_MARKUP_MAX` | 2 | Represents the size of the `CellMarkup` enum. |
+
+## Property Descriptions
+
+### cell_style
+`CellMarkup` **cell_style** = `0`
+- `void set_cell_style(value: CellMarkup)`
+- `CellMarkup get_cell_style()`
+
+How `DataTable.to_text()` writes the cells of a row: `CELL_MARKUP_ELEMENTS` one child element per cell (`<Item><Id>1</Id></Item>`), `CELL_MARKUP_ATTRIBUTES` one attribute per cell (`<Item Id="1"/>`). Readers accept both.
+
+### declaration
+`bool` **declaration** = `true`
+- `void set_declaration(value: bool)`
+- `bool has_declaration()`
+
+If `true`, the text starts with `<?xml version="1.0" encoding="UTF-8"?>`. Both are read.
+
+### indent
+`String` **indent** = `"  "`
+- `void set_indent(value: String)`
+- `String get_indent()`
+
+The indentation of one level. An empty string writes the XML without line breaks.
 
 ## Method Descriptions
 
@@ -147,9 +195,11 @@ xml.FindFirst("item").Text = "Axe";
 Replaces the data with a new, empty root element named `name` and returns it. Drops the kept parsed text.
 
 ### deserialize
-`Resource` **deserialize**(text: `String`, type_hint: `StringName` = `&""`, options: `SerializerOptions` = `null`) static
+`Resource` **deserialize**(text: `String`, type_hint: `StringName` = `&""`, options: `SerializerOptions` = `null`, format: `XML` = `null`) static
 
 Creates a [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) from XML `text` written by `serialize()`. The class comes from the attribute `type` of the root element, or from `type_hint`. Returns `null` and prints an error if the text can't be read. The same as `ResourceTextSerializer.deserialize(text, ResourceTextSerializer.FORMAT_XML, type_hint, options)`.
+
+`format`: A [XML](Class-XML) whose properties set the text, for example `XML.declaration`; `null` uses the project settings.
 
 ### find_all
 `XMLElement[]` **find_all**(path: `String`)
@@ -172,13 +222,17 @@ Returns the root element as an [XMLElement](Class-XMLElement) view, or `null` if
 Parses the XML document `text` and returns its root element. Returns an empty [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) and prints the error if the text can't be read. Use [`TextDataFormat.parse()`](Class-TextDataFormat#parse) for the error details.
 
 ### serialize
-`String` **serialize**(resource: `Resource`, options: `SerializerOptions` = `null`) static
+`String` **serialize**(resource: `Resource`, options: `SerializerOptions` = `null`, format: `XML` = `null`) static
 
 Returns `resource` as XML text, with its stored properties, sub-resources and the type marker (attribute `type` of the root element `<resource>`). `null` `options` uses the project settings `filesystem/resources/text_formats/*`. Returns an empty [String](https://docs.godotengine.org/en/stable/classes/class_string.html) and prints an error if the resource can't be written. The same as `ResourceTextSerializer.serialize(resource, ResourceTextSerializer.FORMAT_XML, options)`.
 
 **Note:** `stringify()` writes element dictionaries; use `serialize()` for resources.
 
-### stringify
-`String` **stringify**(data: `Dictionary`, options: `SerializerOptions` = `null`) static
+`format`: A [XML](Class-XML) whose properties set the text, for example `XML.declaration`; `null` uses the project settings.
 
-Writes the element [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) `data` (see the class description) as an XML document. Without `"children"`, the [String](https://docs.godotengine.org/en/stable/classes/class_string.html) in `"text"` is the content. `options` sets the indentation ([`SerializerOptions.indent`](Class-SerializerOptions#indent)), the declaration ([`SerializerOptions.xml_declaration`](Class-SerializerOptions#xml_declaration)) and the attribute order ([`SerializerOptions.sort_keys`](Class-SerializerOptions#sort_keys)); `null` uses the project settings. Attribute values and text that are not [String](https://docs.godotengine.org/en/stable/classes/class_string.html)s are converted with `str()`. Returns an empty [String](https://docs.godotengine.org/en/stable/classes/class_string.html) and prints an error if an element has no valid `"name"`, an attribute name is invalid or a child is neither a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) nor text.
+### stringify
+`String` **stringify**(data: `Dictionary`, options: `SerializerOptions` = `null`, format: `XML` = `null`) static
+
+Writes the element [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) `data` (see the class description) as an XML document. Without `"children"`, the [String](https://docs.godotengine.org/en/stable/classes/class_string.html) in `"text"` is the content. `options` sets the indentation ([`XML.indent`](#indent)), the declaration ([`XML.declaration`](#declaration)) and the attribute order ([`SerializerOptions.sort_keys`](Class-SerializerOptions#sort_keys)); `null` uses the project settings. Attribute values and text that are not [String](https://docs.godotengine.org/en/stable/classes/class_string.html)s are converted with `str()`. Returns an empty [String](https://docs.godotengine.org/en/stable/classes/class_string.html) and prints an error if an element has no valid `"name"`, an attribute name is invalid or a child is neither a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) nor text.
+
+`format`: A [XML](Class-XML) whose properties set the text, for example `XML.declaration`; `null` uses the project settings.

@@ -181,7 +181,7 @@ Returns `true` if the file is read record by record, and `false` if the layout o
 
 `Dictionary read_record()`
 
-Reads the next record: the present cells keyed by column name. Returns an empty [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) at the end of the file or on an error, and also for a record whose cells are all absent: use [`is_eof()`](#is_eof) and [`get_error()`](#get_error) to tell them apart. CSV and XML cells are text; INI cells follow [`SerializerOptions.ini_value_style`](Class-SerializerOptions#ini_value_style); JSON, YAML and TOML cells have the types of the file.
+Reads the next record: the present cells keyed by column name. Returns an empty [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) at the end of the file or on an error, and also for a record whose cells are all absent: use [`is_eof()`](#is_eof) and [`get_error()`](#get_error) to tell them apart. CSV and XML cells are text; INI cells follow [`INI.value_style`](Class-SerializerOptions#ini_value_style); JSON, YAML and TOML cells have the types of the file.
 
 ### read_records
 

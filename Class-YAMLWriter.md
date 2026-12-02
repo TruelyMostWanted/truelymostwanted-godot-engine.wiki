@@ -16,7 +16,7 @@ Writes a YAML table file record by record.
 
 ## Description
 
-[YAMLWriter](Class-YAMLWriter) writes a YAML file: `Items:` with a block sequence of records, or a mapping keyed by the key column ([`RecordWriter.set_key_column()`](Class-RecordWriter#set_key_column)). Each record is emitted by [YAML](Class-YAML) the same way as in a whole document. An empty [`SerializerOptions.indent`](Class-SerializerOptions#indent) writes flow style, which is one line and has no comments. [`RecordWriter.write_comment()`](Class-RecordWriter#write_comment) writes a `# text` line.
+[YAMLWriter](Class-YAMLWriter) writes a YAML file: `Items:` with a block sequence of records, or a mapping keyed by the key column ([`RecordWriter.set_key_column()`](Class-RecordWriter#set_key_column)). Each record is emitted by [YAML](Class-YAML) the same way as in a whole document. An empty [`JSON.indent`](Class-JSON#indent) writes flow style, which is one line and has no comments. [`RecordWriter.write_comment()`](Class-RecordWriter#write_comment) writes a `# text` line.
 
 **GDScript**
 ```gdscript

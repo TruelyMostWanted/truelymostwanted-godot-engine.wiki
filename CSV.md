@@ -71,7 +71,7 @@ mage,caster,45,true
 ghost,unknown,500,maybe
 ```
 
-A `.tsv` file is the same table with a tab as delimiter. Cells that contain the delimiter, a double quote, a line break or leading or trailing spaces are written in double quotes, and a quote inside is doubled (`""`). The delimiter is [SerializerOptions](Class-SerializerOptions) `csv_delimiter` (one character: `,`, `;` or a tab), set per file with `options` or for the project in `filesystem/resources/text_formats/csv_delimiter`; `.tsv` files use a tab unless `options` says otherwise. Spreadsheets in many locales save with `;`.
+A `.tsv` file is the same table with a tab as delimiter. Cells that contain the delimiter, a double quote, a line break or leading or trailing spaces are written in double quotes, and a quote inside is doubled (`""`). The delimiter is the property `delimiter` of [CSV](Class-CSV) (one character: `,`, `;` or a tab), set per file with `options` or for the project in `filesystem/resources/text_formats/csv_delimiter`; `.tsv` files use a tab unless `options` says otherwise. Spreadsheets in many locales save with `;`.
 
 ## Using the API
 
@@ -118,7 +118,7 @@ UtilityFunctions::print(int(archer["hp"]) + 10); // Prints 70
 
 To change a table, use `set_cell()`, `set_row()`, `append_row()`, `insert_row()`, `remove_row()`, `insert_column()` and `remove_column()` on an instance you loaded from `user://` with `load(path)`, then `save(path)`. `get_cells()` and `set_cells()` read and write blocks of cells; with a tab delimiter and no header, `CSV.stringify()` and `CSV.parse_string()` turn a block into spreadsheet text and back, as the dock's copy and paste does. A row wider than the header is saved with empty header names for the extra columns, so the file still parses.
 
-For text you already have, `CSV.parse_string(text)` returns an `Array` of `Dictionary` keyed by column name (an `Array` of `PackedStringArray` with `csv_headers = false`), and `CSV.stringify(rows)` writes rows back. `parse()` on an instance returns an error code; for `a,b\n1,"open` the message is `Line 2: the quoted cell is not closed.`
+For text you already have, `CSV.parse_string(text)` returns an `Array` of `Dictionary` keyed by column name (an `Array` of `PackedStringArray` with `headers = false`), and `CSV.stringify(rows)` writes rows back. `parse()` on an instance returns an error code; for `a,b\n1,"open` the message is `Line 2: the quoted cell is not closed.`
 
 ## Add and remove columns
 
@@ -174,7 +174,7 @@ roster->remove_column(roster->find_column("hp"));
 UtilityFunctions::print(roster->get_header()); // Prints ["name", "class"]
 ```
 
-An index out of range prints an error and changes nothing. Without a header (`SerializerOptions.csv_headers = false`) and without a name, only the rows change. A row shorter than the new column's index gets the value only if it is not empty; missing cells read as empty anyway.
+An index out of range prints an error and changes nothing. Without a header (`CSV.headers = false`) and without a name, only the rows change. A row shorter than the new column's index gets the value only if it is not empty; missing cells read as empty anyway.
 
 See [`CSV`](Class-CSV#insert_column) for the reference.
 

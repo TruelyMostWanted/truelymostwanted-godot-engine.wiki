@@ -48,11 +48,12 @@ print(loaded.master_volume) # Prints 0.8
 var text = ResourceTextSerializer.serialize(settings, ResourceTextSerializer.FORMAT_XML)
 var copy = ResourceTextSerializer.deserialize(text, ResourceTextSerializer.FORMAT_XML) as AudioBusSettings
 
-# Options are a SerializerOptions resource (null = the project settings).
+# Options are a SerializerOptions resource, text options a format instance (null = the project settings).
 var options = SerializerOptions.new()
-options.indent = ""
 options.enums_as_names = false
-var compact = ResourceTextSerializer.serialize(settings, ResourceTextSerializer.FORMAT_JSON, options)
+var json = JSON.new()
+json.indent = ""
+var compact = ResourceTextSerializer.serialize(settings, ResourceTextSerializer.FORMAT_JSON, options, json)
 ```
 
 **C#**
@@ -70,8 +71,9 @@ string text = ResourceTextSerializer.Serialize(settings, ResourceTextSerializer.
 var copy = (AudioBusSettings)ResourceTextSerializer.Deserialize(text, ResourceTextSerializer.Format.Xml);
 
 // Options are a SerializerOptions resource (null = the project settings).
-var options = new SerializerOptions { Indent = "", EnumsAsNames = false };
-string compact = ResourceTextSerializer.Serialize(settings, ResourceTextSerializer.Format.Json, options);
+var options = new SerializerOptions { EnumsAsNames = false };
+var json = new Json { Indent = "" };
+string compact = ResourceTextSerializer.Serialize(settings, ResourceTextSerializer.Format.Json, options, json);
 ```
 
 **C++ (GDExtension)**
@@ -83,16 +85,18 @@ Ref<Resource> copy = serializer->deserialize(text, ResourceTextSerializer::FORMA
 // Options are a SerializerOptions resource (null = the project settings).
 Ref<SerializerOptions> options;
 options.instantiate();
-options->set_indent("");
 options->set_enums_as_names(false);
-String compact = serializer->serialize(settings, ResourceTextSerializer::FORMAT_JSON, options);
+Ref<JSON> json;
+json.instantiate();
+json->set_indent("");
+String compact = serializer->serialize(settings, ResourceTextSerializer::FORMAT_JSON, options, json);
 ```
 
 **JSON** (`FORMAT_JSON`): one object per resource. The root object has the keys `"$type"` (the class name, for example `"AudioBusSettings"`) and `"$format_version"` (see `TEXT_LAYOUT_VERSION`), followed by one key per property in property order. Nested resources are nested objects, arrays of resources are arrays of objects. A nested object only has a `"$type"` key if its class differs from the declared type of the property. The type is looked up in the first 4 KB of a file only (savers write it first). A `.json` file without a `"$type"` key that names a [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) class is still loaded as [JSON](Class-JSON), as before (and `.ini`, `.xml`, `.toml` and `.yaml` files without one load as [INI](Class-INI), [XML](Class-XML), [TOML](Class-TOML) and [YAML](Class-YAML)); [`ResourceLoader.load()`](Class-ResourceLoader#load) with a type hint (for example `load(path, "AudioBusSettings")`) also reads such files as that type.
 
-**INI** (`FORMAT_INI`): one section per resource. The root resource is in `[root]` with the key `$type`; a nested resource is in its own section named after its path, for example `[root/entries/0]`. By default the values use the Variant syntax of [ConfigFile](https://docs.godotengine.org/en/stable/classes/class_configfile.html) (`name="Ann"`, `size=Vector2(1, 2)`). With [`SerializerOptions.ini_value_style`](Class-SerializerOptions#ini_value_style) (or the project setting `ProjectSettings.filesystem/resources/text_formats/ini_value_style`), values are written without type syntax (`name=Ann`, `size=1, 2`, `color=#ff0000ff`), so other tools can read them. Both styles are read.
+**INI** (`FORMAT_INI`): one section per resource. The root resource is in `[root]` with the key `$type`; a nested resource is in its own section named after its path, for example `[root/entries/0]`. By default the values use the Variant syntax of [ConfigFile](https://docs.godotengine.org/en/stable/classes/class_configfile.html) (`name="Ann"`, `size=Vector2(1, 2)`). With [`INI.value_style`](Class-INI#value_style) (or the project setting `ProjectSettings.filesystem/resources/text_formats/ini_value_style`), values are written without type syntax (`name=Ann`, `size=1, 2`, `color=#ff0000ff`), so other tools can read them. Both styles are read.
 
-**CSV** (`FORMAT_CSV`): only for list resources: a resource with exactly one typed array of resources (for example `Array[Entry]`) whose elements have only simple properties (no resources, arrays or dictionaries). The file has a header row with the property names and one row per element (see [`SerializerOptions.csv_headers`](Class-SerializerOptions#csv_headers) and [`SerializerOptions.csv_delimiter`](Class-SerializerOptions#csv_delimiter)). A CSV file contains no type, so it must be loaded with a type hint: `ResourceLoader.load("user://voices.csv", "VoiceList")` or `deserialize(text, FORMAT_CSV, &"VoiceList")`; without a hint, it loads as a [CSV](Class-CSV) resource. A resource that does not fit gives an error and no file is written; check it first with `can_serialize()`.
+**CSV** (`FORMAT_CSV`): only for list resources: a resource with exactly one typed array of resources (for example `Array[Entry]`) whose elements have only simple properties (no resources, arrays or dictionaries). The file has a header row with the property names and one row per element (see [`CSV.headers`](Class-CSV#headers) and [`CSV.delimiter`](Class-CSV#delimiter)). A CSV file contains no type, so it must be loaded with a type hint: `ResourceLoader.load("user://voices.csv", "VoiceList")` or `deserialize(text, FORMAT_CSV, &"VoiceList")`; without a hint, it loads as a [CSV](Class-CSV) resource. A resource that does not fit gives an error and no file is written; check it first with `can_serialize()`.
 
 **XML** (`FORMAT_XML`): the root element `<resource type="AudioBusSettings" format_version="1">` has one child element per property, in property order: `<master_volume>0.8</master_volume>`. Integers, floats, booleans and strings are text; a float always has a `.` (`1.0`). Nested resources and dictionaries are elements with one child element per key; a key that is not a valid XML name is written as `<entry key="my key">`. Arrays have `kind="array"`: arrays of numbers (vectors, packed arrays) as one text (`<offset kind="array">0.5, -2.0</offset>`), other arrays with one `<item>` per element. `kind="string"` marks a string that would otherwise be read as a number or boolean (`<code kind="string">007</code>`), `kind="null"` marks `null`, `kind="dictionary"` an empty dictionary. A nested resource has a `type` attribute only if its class differs from the declared type. Comments and CDATA sections are allowed when editing by hand. A `.xml` file is only loaded as a resource if its root element is `<resource>` with a `type` attribute that names a [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) class; other XML files are left to other loaders.
 
@@ -156,13 +160,13 @@ Returns `true` if `resource` can be written in `format`: the format is available
 ### deserialize
 `Resource` **deserialize**(text: `String`, format: `Format`, type_hint: `StringName` = `&""`, options: `SerializerOptions` = `null`) const
 
-Creates a resource from `text` in the text format `format`. The class comes from the type stored in the text (`"$type"` in JSON and TOML, `$type` in the INI section `[root]`, the `type` attribute of the XML root element), or from `type_hint`. CSV text and text written with [`SerializerOptions.include_type_marker`](Class-SerializerOptions#include_type_marker) set to `false` have no type, so `type_hint` is required there. Of `options`, CSV reads [`SerializerOptions.csv_delimiter`](Class-SerializerOptions#csv_delimiter) and [`SerializerOptions.csv_headers`](Class-SerializerOptions#csv_headers); `null` uses the project settings. Returns `null` and prints an error if the text can't be read or the format is not available.
+Creates a resource from `text` in the text format `format`. The class comes from the type stored in the text (`"$type"` in JSON and TOML, `$type` in the INI section `[root]`, the `type` attribute of the XML root element), or from `type_hint`. CSV text and text written with [`SerializerOptions.include_type_marker`](Class-SerializerOptions#include_type_marker) set to `false` have no type, so `type_hint` is required there. Of `options`, CSV reads [`CSV.delimiter`](Class-CSV#delimiter) and [`CSV.headers`](Class-CSV#headers); `null` uses the project settings. Returns `null` and prints an error if the text can't be read or the format is not available.
 
 **GDScript**
 ```gdscript
-var options = SerializerOptions.new()
-options.csv_delimiter = ";"
-var list = ResourceTextSerializer.deserialize(csv_text, ResourceTextSerializer.FORMAT_CSV, &"VoiceList", options)
+var csv := CSV.new()
+csv.delimiter = ";"
+var list = ResourceTextSerializer.deserialize(csv_text, ResourceTextSerializer.FORMAT_CSV, &"VoiceList", null, csv)
 ```
 
 **C#**
@@ -209,16 +213,18 @@ Returns `resource` as text in the format `format`. The text is the same that [Re
 **GDScript**
 ```gdscript
 var options = SerializerOptions.new()
-options.indent = ""
 options.enums_as_names = false
-var compact = ResourceTextSerializer.serialize(settings, ResourceTextSerializer.FORMAT_JSON, options)
+var json = JSON.new()
+json.indent = ""
+var compact = ResourceTextSerializer.serialize(settings, ResourceTextSerializer.FORMAT_JSON, options, json)
 var xml = ResourceTextSerializer.serialize(settings, ResourceTextSerializer.FORMAT_XML)
 ```
 
 **C#**
 ```csharp
-var options = new SerializerOptions { Indent = "", EnumsAsNames = false };
-string compact = ResourceTextSerializer.Serialize(settings, ResourceTextSerializer.Format.Json, options);
+var options = new SerializerOptions { EnumsAsNames = false };
+var json = new Json { Indent = "" };
+string compact = ResourceTextSerializer.Serialize(settings, ResourceTextSerializer.Format.Json, options, json);
 string xml = ResourceTextSerializer.Serialize(settings, ResourceTextSerializer.Format.Xml);
 ```
 

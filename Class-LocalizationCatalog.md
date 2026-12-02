@@ -142,7 +142,7 @@ UtilityFunctions::print(lazy->get_text("HELLO", "de")); // Loads "de" only.
 | `bool` | [has_locale](#has_locale)(locale: `String`) const |
 | `bool` | [is_locale_loaded](#is_locale_loaded)(locale: `String`) const |
 | `Error` | [load_from_file](#load_from_file)(path: `String`) |
-| `Error` | [load_from_text](#load_from_text)(text: `String`, format: `ResourceTextSerializer.Format`, options: `SerializerOptions` = `null`) |
+| `Error` | [load_from_text](#load_from_text)(text: `String`, format: `ResourceTextSerializer.Format`, text_format: `Resource` = `null`) |
 | `Error` | [load_locale](#load_locale)(locale: `String`) |
 | `void` | [move_key](#move_key)(key: `StringName`, to_row: `int`, context: `StringName` = `&""`) |
 | `void` | [remove_key](#remove_key)(key: `StringName`, context: `StringName` = `&""`) |
@@ -152,7 +152,7 @@ UtilityFunctions::print(lazy->get_text("HELLO", "de")); // Loads "de" only.
 | `Error` | [set_from_data_table](#set_from_data_table)(table: `DataTable`) |
 | `void` | [set_note](#set_note)(key: `StringName`, note: `String`, context: `StringName` = `&""`, column: `StringName` = `&"notes"`) |
 | `DataTable` | [to_data_table](#to_data_table)() const |
-| `String` | [to_text](#to_text)(format: `ResourceTextSerializer.Format`, options: `SerializerOptions` = `null`) const |
+| `String` | [to_text](#to_text)(format: `ResourceTextSerializer.Format`, text_format: `Resource` = `null`) const |
 | `void` | [unload_locale](#unload_locale)(locale: `String`) |
 | `DataTableValidation` | [validate](#validate)(options: `DataTableValidationOptions` = `null`) const |
 
@@ -277,9 +277,9 @@ Returns `true` if the texts of `locale` are in memory. Only a catalog loaded fro
 Replaces the content of this catalog with the file at `path`. The extension selects the format: `lcat` (binary, locales are loaded on first use), `csv`, `json`, `yaml`/`yml`, `toml`, `ini` or `xml`. Returns `ERR_UNAVAILABLE` if the format's module is disabled, `ERR_INVALID_DATA` if a `.lcat` file holds another kind of catalog.
 
 ### load_from_text
-`Error` **load_from_text**(text: `String`, format: `ResourceTextSerializer.Format`, options: `SerializerOptions` = `null`)
+`Error` **load_from_text**(text: `String`, format: `ResourceTextSerializer.Format`, text_format: `Resource` = `null`)
 
-Replaces the content of this catalog with `text` in the text format `format`. See the class description for the layout of each format. `options` sets the CSV delimiter ([`SerializerOptions.csv_delimiter`](Class-SerializerOptions#csv_delimiter)); without options, CSV text uses the delimiter found in its header row. Its header setting is ignored: a catalog CSV always has a header row.
+Replaces the content of this catalog with `text` in the text format `format`. See the class description for the layout of each format. `text_format`, a [CSV](Class-CSV) instance, sets the delimiter ([`CSV.delimiter`](Class-CSV#delimiter)); without options, CSV text uses the delimiter found in its header row. Its header setting is ignored: a catalog CSV always has a header row.
 
 ### load_locale
 `Error` **load_locale**(locale: `String`)
@@ -369,7 +369,7 @@ catalog.SetFromDataTable(table);
 ```
 
 ### to_text
-`String` **to_text**(format: `ResourceTextSerializer.Format`, options: `SerializerOptions` = `null`) const
+`String` **to_text**(format: `ResourceTextSerializer.Format`, text_format: `Resource` = `null`) const
 
 Returns the catalog as text in `format`, or an empty [String](https://docs.godotengine.org/en/stable/classes/class_string.html) on error (for example a disabled module). Loads all locales. `options` sets for example the CSV delimiter or the indentation of JSON and XML (JSON without options is indented with tabs).
 

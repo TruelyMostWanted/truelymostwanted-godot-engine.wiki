@@ -46,7 +46,7 @@ The instance methods `load()` and `save()` work like `ConfigFile.load()` and `Co
 
 Changing the data (in the inspector, by setting `data`, or with the editing methods of the subclasses such as [`INI.set_value()`](Class-INI#set_value), [`CSV.set_cell()`](Class-CSV#set_cell) or the writes of [XMLElement](Class-XMLElement)) drops the kept text, so comments and formatting are lost on the next save.
 
-`options` decides how text is read and written ([`SerializerOptions.csv_delimiter`](Class-SerializerOptions#csv_delimiter), [`SerializerOptions.indent`](Class-SerializerOptions#indent), ...). `null` uses the project settings.
+`options` decides how text is read and written ([`SerializerOptions`](Class-SerializerOptions) for the mapping; the text properties such as [`CSV.delimiter`](Class-CSV#delimiter) and [`JSON.indent`](Class-JSON#indent) belong to the format instance). `null` uses the project settings.
 
 **GDScript**
 ```gdscript
