@@ -53,6 +53,7 @@
 - [Text Files](Text-Files)
 - [Node Tables](Node-Tables)
 - [Data Edit](Data-Edit)
+- [Markdown Files](Markdown-Files)
 - [Property Filter](Property-Filter)
 - Formats
   - [JSON](JSON)
@@ -332,6 +333,9 @@
 - [LocalizationServer](Class-LocalizationServer)
 - [LocalizedText](Class-LocalizedText)
 - [Mask2D](Class-Mask2D)
+- [Markdown](Class-Markdown)
+- [MarkdownEdit](Class-MarkdownEdit)
+- [MarkdownSection](Class-MarkdownSection)
 - [NamedCall](Class-NamedCall)
 - [NamedCalls](Class-NamedCalls)
 - [Node](Class-Node)

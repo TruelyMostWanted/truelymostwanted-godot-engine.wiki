@@ -1,0 +1,95 @@
+# MarkdownSection
+
+**Inherits:** `RefCounted`
+
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [level](#level)<br>
+&emsp;5.2\. [line_end](#line_end)<br>
+&emsp;5.3\. [line_start](#line_start)<br>
+&emsp;5.4\. [parent](#parent)<br>
+&emsp;5.5\. [text](#text)<br>
+&emsp;5.6\. [title](#title)
+<!-- /toc -->
+
+## Description
+
+`MarkdownSection` is one heading of a [Markdown](Class-Markdown) file with its position and text. It is a read-only snapshot, returned by [Markdown.get_sections](Class-Markdown#get_sections) and [Markdown.get_section](Class-Markdown#get_section). After the text changed, the section is stale: get the sections again. Edit through the methods of [Markdown](Class-Markdown). See [Guide: Markdown Files](Markdown-Files).
+
+**GDScript**
+```gdscript
+for section in guide.get_sections():
+	print(section.level, " ", section.title, " at line ", section.line_start)
+```
+
+**C#**
+```csharp
+foreach (MarkdownSection section in guide.GetSections())
+{
+    GD.Print(section.Level, " ", section.Title, " at line ", section.LineStart);
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<MarkdownSection> section = guide->get_sections()[0];
+UtilityFunctions::print(section->get_level(), " ", section->get_title(), " at line ", section->get_line_start());
+```
+
+## Tutorials
+
+- [Guide: Markdown Files](Markdown-Files)
+
+## Properties
+
+| Type | Name |
+|---|---|
+| `int` | [level](#level) = 1 |
+| `int` | [line_end](#line_end) = 1 |
+| `int` | [line_start](#line_start) = 1 |
+| `int` | [parent](#parent) = -1 |
+| `String` | [text](#text) = "" |
+| `String` | [title](#title) = "" |
+
+## Methods
+
+None.
+
+## Property Descriptions
+
+### level
+`int` **level** = `1`
+
+The heading level, `1` for `#` to `6` for `######`.
+
+### line_end
+`int` **line_end** = `1`
+
+The last line of the section including its subsections. Counted from 1.
+
+### line_start
+`int` **line_start** = `1`
+
+The line of the heading. Counted from 1.
+
+### parent
+`int` **parent** = `-1`
+
+The index of the parent section in [Markdown.get_sections](Class-Markdown#get_sections), or `-1` for a top-level section.
+
+### text
+`String` **text** = `""`
+
+The text of the section without the heading line and without its subsections (up to the next heading), as in the file.
+
+### title
+`String` **title** = `""`
+
+The title of the heading without the `#` marks and without a closing `#` sequence.
