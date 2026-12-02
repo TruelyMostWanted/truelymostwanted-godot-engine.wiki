@@ -154,6 +154,7 @@
 - [Text to Speech](Text-to-Speech)
 
 **2D**
+- [Mask2D](Mask2D)
 - [TileSet Coordinate Axes](TileSet-Coordinate-Axes)
 - [Tile Map Pathfinding](Tile-Map-Pathfinding)
 - [Tile Map Quadrants](Tile-Map-Quadrants)
@@ -325,6 +326,7 @@
 - [LocalizationCatalog](Class-LocalizationCatalog)
 - [LocalizationServer](Class-LocalizationServer)
 - [LocalizedText](Class-LocalizedText)
+- [Mask2D](Class-Mask2D)
 - [NamedCall](Class-NamedCall)
 - [NamedCalls](Class-NamedCalls)
 - [Node](Class-Node)
