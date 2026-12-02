@@ -1,0 +1,105 @@
+# CommandConsole
+
+Inherits: Control
+
+An in-app console with an input line, a log, history and completion, built on `CommandServer`. See [Commands](Commands) for the guide.
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+5\. [Theme properties](#theme-properties)<br>
+6\. [Example](#example)
+<!-- /toc -->
+
+## Description
+
+- Type a command line, press Enter: the log shows the command, then the result or the error.
+- Up and Down walk the history, Tab completes the word (names, subcommands, enum values, `{` placeholders), Escape closes.
+- It holds a [CommandLine](Class-CommandLine) (input, history, completion) and a log, and shows the signal `output_added` of `CommandServer`.
+- Starts closed when the project runs. Open it with `open()`, an input action or a three-finger tap.
+- Available in debug builds. In release builds the control stays hidden unless the project setting `application/commands/console` is on (`CommandServer.is_console_available()`).
+- Lines without the prefix (`/`) are chat text; the console ignores them (the game connects `CommandLine.text_submitted_plain` for chat).
+- The `CommandLine` and the log are internal children, they do not show up in the scene tree.
+
+## Properties
+
+| Type | Name | Default | Description |
+|---|---|---|---|
+| `int` | `max_lines` | `500` | Most lines the log keeps; the oldest are dropped. |
+| `StringName` | `open_action` | `&""` | Input action that opens and closes the console. Empty: no shortcut. |
+| `bool` | `touch_open_enabled` | `true` | A short three-finger tap opens and closes the console. |
+
+## Methods
+
+| Return | Method |
+|---|---|
+| `void` | `clear()` |
+| `void` | `close()` |
+| `bool` | `is_open() const` |
+| `void` | `open()` |
+| `CommandResult` | `submit(line: String)` |
+| `void` | `toggle()` |
+
+- `clear`: removes all lines from the log. The history of `CommandServer` stays.
+- `close`: hides the console, emits `closed`, gives the focus back to the control that had it before `open()`.
+- `is_open`: `true` while the console is open (visible in the tree).
+- `open`: shows the console and focuses the input line, emits `opened`. Does nothing when the console is not available.
+- `submit`: delegates to `CommandLine.submit()`: runs `line` as if it was typed (`CommandServer.run(line, true)`, so it enters the history) and returns the `CommandResult`; `ERR_UNAVAILABLE` (nothing runs) in the editor or when the console is not available.
+- `toggle`: `close()` if visible, else `open()`.
+
+## Signals
+
+- `opened()`: the console was opened (by code, the shortcut, the tap or by showing the control).
+- `closed()`: the console was closed.
+
+## Theme properties
+
+Theme type `CommandConsole`.
+
+| Type | Name | Default | Description |
+|---|---|---|---|
+| `Color` | `command_color` | `Color(0.55, 0.8, 1, 1)` | Lines that show an executed command. |
+| `Color` | `error_color` | `Color(1, 0.47, 0.42, 1)` | Error lines. |
+| `Color` | `font_color` | `Color(0.875, 0.875, 0.875, 1)` | Input line and normal log lines. |
+| `Color` | `warning_color` | `Color(1, 0.87, 0.4, 1)` | Warning lines. |
+| `int` | `separation` | `4` | Space between the log and the input line. |
+| `Font` | `font` | default font | Font of log and input. |
+| `int` | `font_size` | default size | Font size of log and input. |
+| `StyleBox` | `panel` | flat, black 80 % | Background. |
+
+## Example
+
+```gdscript
+var console := CommandConsole.new()
+console.open_action = &"toggle_console"
+console.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+console.custom_minimum_size.y = 240
+$CanvasLayer.add_child(console)
+console.opened.connect(func(): get_tree().paused = true)
+console.closed.connect(func(): get_tree().paused = false)
+```
+
+```csharp
+var console = new CommandConsole();
+console.OpenAction = "toggle_console";
+console.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.TopWide);
+console.CustomMinimumSize = new Vector2(0, 240);
+GetNode("CanvasLayer").AddChild(console);
+console.Opened += () => GetTree().Paused = true;
+console.Closed += () => GetTree().Paused = false;
+```
+
+```cpp
+// GDExtension
+CommandConsole *console = memnew(CommandConsole);
+console->set_open_action("toggle_console");
+console->set_custom_minimum_size(Size2(0, 240));
+canvas_layer->add_child(console);
+console->connect("opened", callable_mp(this, &Game::_on_console_opened));
+```
+
+Back to [Commands](Commands).

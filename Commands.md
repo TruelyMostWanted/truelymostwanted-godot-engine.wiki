@@ -17,10 +17,11 @@
 5\. [Run a line](#run-a-line)<br>
 6\. [Help, completion and history](#help-completion-and-history)<br>
 7\. [Output](#output)<br>
-8\. [Error codes](#error-codes)<br>
-9\. [Platforms](#platforms)<br>
-10\. [See also](#see-also)<br>
-11\. [Measurements](#measurements)
+8\. [Chat line and console](#chat-line-and-console)<br>
+9\. [Error codes](#error-codes)<br>
+10\. [Platforms](#platforms)<br>
+11\. [See also](#see-also)<br>
+12\. [Measurements](#measurements)
 <!-- /toc -->
 
 ## Syntax
@@ -228,6 +229,54 @@ if (result->is_ok()) {
 - The engine log (`print`, errors, warnings) is queued from any thread and emitted on the main thread once per frame. It is only emitted while the project runs, not in the editor.
 - A console only needs to connect this signal.
 
+## Chat line and console
+
+- `CommandLine` (a `LineEdit`) is the input: `/` lines run through `CommandServer.run(line, true)`, other lines are chat (`text_submitted_plain`). Up/Down walk the history, Tab completes names, subcommands, enum values, `{` placeholders and `/help <domain>`.
+- `CommandConsole` is a ready developer console: a `CommandLine` plus a log of `output_added` (commands, results, errors and the engine log).
+- It opens by an input action (`open_action`) or a three-finger tap (`touch_open_enabled`), and closes with Escape.
+- Debug builds always have it; a release build needs `application/commands/console` (`CommandServer.is_console_available()`).
+- Colors, font and background come from the theme type `CommandConsole`.
+
+```gdscript
+func _ready() -> void:
+	var console := CommandConsole.new()
+	console.open_action = &"toggle_console"
+	console.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	console.custom_minimum_size.y = 240
+	$CanvasLayer.add_child(console)
+
+	var chat := CommandLine.new()
+	chat.text_submitted_plain.connect(func(text: String): print("chat: ", text))
+	add_child(chat)
+```
+
+```csharp
+public override void _Ready()
+{
+    var console = new CommandConsole { OpenAction = "toggle_console" };
+    console.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.TopWide);
+    console.CustomMinimumSize = new Vector2(0, 240);
+    GetNode("CanvasLayer").AddChild(console);
+
+    var chat = new CommandLine();
+    chat.TextSubmittedPlain += text => GD.Print("chat: ", text);
+    AddChild(chat);
+}
+```
+
+```cpp
+// GDExtension
+CommandConsole *console = memnew(CommandConsole);
+console->set_open_action("toggle_console");
+canvas_layer->add_child(console);
+
+CommandLine *chat = memnew(CommandLine);
+chat->connect("text_submitted_plain", callable_mp(this, &Game::_on_chat));
+add_child(chat);
+```
+
+See [Class-CommandLine](Class-CommandLine) and [Class-CommandConsole](Class-CommandConsole). Platforms: the console works everywhere; on mobile the three-finger tap opens it, on the web the log drains on the main thread.
+
 ## Error codes
 
 `CommandServer.run()` sets `CommandResult.error`. `CommandResult.message` names the column.
@@ -253,8 +302,8 @@ if (result->is_ok()) {
 
 ## See also
 
-- Coming later: cheat codes (#647) and the `CommandLine` and `CommandConsole` controls (#650).
-- Class pages: [Class-Command](Class-Command), [Class-Commands](Class-Commands), [Class-CommandServer](Class-CommandServer), [Class-CommandResult](Class-CommandResult).
+- Coming later: cheat codes (#647).
+- Class pages: [Class-Command](Class-Command), [Class-Commands](Class-Commands), [Class-CommandServer](Class-CommandServer), [Class-CommandResult](Class-CommandResult), [Class-CommandLine](Class-CommandLine), [Class-CommandConsole](Class-CommandConsole).
 
 ## Measurements
 
@@ -264,3 +313,4 @@ Windows 11, AMD Ryzen 9 9900X, editor build (`target=editor`, debug, optimized),
 |---|---|---|
 | Run `/item add torch 20 {self}` | < 20 us | 2.2 us (C++), 2.7 us (GDScript loop), 5.4 us (C# loop) |
 | 1000 registered commands, resolve | < 5 us | 0.5 us |
+| Tab completion with 1004 registered commands, word `/generated99` | < 2000 us | 408 us |

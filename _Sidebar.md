@@ -236,6 +236,8 @@
 - [CallableButton](Class-CallableButton)
 - [CallableServer](Class-CallableServer)
 - [Command](Class-Command)
+- [CommandConsole](Class-CommandConsole)
+- [CommandLine](Class-CommandLine)
 - [CommandResult](Class-CommandResult)
 - [Commands](Class-Commands)
 - [CommandServer](Class-CommandServer)
