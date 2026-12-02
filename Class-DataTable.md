@@ -31,51 +31,53 @@ A table of typed columns described by a [DataTableSchema](https://docs.godotengi
 &emsp;7.3\. [add_row](#add_row)<br>
 &emsp;7.4\. [add_rows](#add_rows)<br>
 &emsp;7.5\. [apply_operation](#apply_operation)<br>
-&emsp;7.6\. [clear_rows](#clear_rows)<br>
-&emsp;7.7\. [create_from_array](#create_from_array)<br>
-&emsp;7.8\. [create_from_bytes](#create_from_bytes)<br>
-&emsp;7.9\. [create_from_records](#create_from_records)<br>
-&emsp;7.10\. [create_from_text](#create_from_text)<br>
-&emsp;7.11\. [create_matrix](#create_matrix)<br>
-&emsp;7.12\. [erase_cell](#erase_cell)<br>
-&emsp;7.13\. [fill_array](#fill_array)<br>
-&emsp;7.14\. [find_column](#find_column)<br>
-&emsp;7.15\. [find_row](#find_row)<br>
-&emsp;7.16\. [find_rows](#find_rows)<br>
-&emsp;7.17\. [get_absent_cells](#get_absent_cells)<br>
-&emsp;7.18\. [get_cell](#get_cell)<br>
-&emsp;7.19\. [get_column_count](#get_column_count)<br>
-&emsp;7.20\. [get_column_name](#get_column_name)<br>
-&emsp;7.21\. [get_column_type](#get_column_type)<br>
-&emsp;7.22\. [get_column_types](#get_column_types)<br>
-&emsp;7.23\. [get_column_values](#get_column_values)<br>
-&emsp;7.24\. [get_format_issue](#get_format_issue)<br>
-&emsp;7.25\. [get_row](#get_row)<br>
-&emsp;7.26\. [get_row_count](#get_row_count)<br>
-&emsp;7.27\. [get_sorted_rows](#get_sorted_rows)<br>
-&emsp;7.28\. [get_value](#get_value)<br>
-&emsp;7.29\. [has_cell](#has_cell)<br>
-&emsp;7.30\. [has_value](#has_value)<br>
-&emsp;7.31\. [insert_row](#insert_row)<br>
-&emsp;7.32\. [insert_rows](#insert_rows)<br>
-&emsp;7.33\. [load](#load)<br>
-&emsp;7.34\. [load_array](#load_array)<br>
-&emsp;7.35\. [load_table](#load_table)<br>
-&emsp;7.36\. [remove_column](#remove_column)<br>
-&emsp;7.37\. [remove_rows](#remove_rows)<br>
-&emsp;7.38\. [rename_column](#rename_column)<br>
-&emsp;7.39\. [revert_operation](#revert_operation)<br>
-&emsp;7.40\. [save](#save)<br>
-&emsp;7.41\. [save_array](#save_array)<br>
-&emsp;7.42\. [set_cell](#set_cell)<br>
-&emsp;7.43\. [set_column_type](#set_column_type)<br>
-&emsp;7.44\. [set_column_values](#set_column_values)<br>
-&emsp;7.45\. [set_row](#set_row)<br>
-&emsp;7.46\. [set_value](#set_value)<br>
-&emsp;7.47\. [sort_rows](#sort_rows)<br>
-&emsp;7.48\. [to_bytes](#to_bytes)<br>
-&emsp;7.49\. [to_text](#to_text)<br>
-&emsp;7.50\. [validate](#validate)
+&emsp;7.6\. [apply_to_nodes](#apply_to_nodes)<br>
+&emsp;7.7\. [clear_rows](#clear_rows)<br>
+&emsp;7.8\. [create_from_array](#create_from_array)<br>
+&emsp;7.9\. [create_from_bytes](#create_from_bytes)<br>
+&emsp;7.10\. [create_from_nodes](#create_from_nodes)<br>
+&emsp;7.11\. [create_from_records](#create_from_records)<br>
+&emsp;7.12\. [create_from_text](#create_from_text)<br>
+&emsp;7.13\. [create_matrix](#create_matrix)<br>
+&emsp;7.14\. [erase_cell](#erase_cell)<br>
+&emsp;7.15\. [fill_array](#fill_array)<br>
+&emsp;7.16\. [find_column](#find_column)<br>
+&emsp;7.17\. [find_row](#find_row)<br>
+&emsp;7.18\. [find_rows](#find_rows)<br>
+&emsp;7.19\. [get_absent_cells](#get_absent_cells)<br>
+&emsp;7.20\. [get_cell](#get_cell)<br>
+&emsp;7.21\. [get_column_count](#get_column_count)<br>
+&emsp;7.22\. [get_column_name](#get_column_name)<br>
+&emsp;7.23\. [get_column_type](#get_column_type)<br>
+&emsp;7.24\. [get_column_types](#get_column_types)<br>
+&emsp;7.25\. [get_column_values](#get_column_values)<br>
+&emsp;7.26\. [get_format_issue](#get_format_issue)<br>
+&emsp;7.27\. [get_row](#get_row)<br>
+&emsp;7.28\. [get_row_count](#get_row_count)<br>
+&emsp;7.29\. [get_sorted_rows](#get_sorted_rows)<br>
+&emsp;7.30\. [get_value](#get_value)<br>
+&emsp;7.31\. [has_cell](#has_cell)<br>
+&emsp;7.32\. [has_value](#has_value)<br>
+&emsp;7.33\. [insert_row](#insert_row)<br>
+&emsp;7.34\. [insert_rows](#insert_rows)<br>
+&emsp;7.35\. [load](#load)<br>
+&emsp;7.36\. [load_array](#load_array)<br>
+&emsp;7.37\. [load_table](#load_table)<br>
+&emsp;7.38\. [remove_column](#remove_column)<br>
+&emsp;7.39\. [remove_rows](#remove_rows)<br>
+&emsp;7.40\. [rename_column](#rename_column)<br>
+&emsp;7.41\. [revert_operation](#revert_operation)<br>
+&emsp;7.42\. [save](#save)<br>
+&emsp;7.43\. [save_array](#save_array)<br>
+&emsp;7.44\. [set_cell](#set_cell)<br>
+&emsp;7.45\. [set_column_type](#set_column_type)<br>
+&emsp;7.46\. [set_column_values](#set_column_values)<br>
+&emsp;7.47\. [set_row](#set_row)<br>
+&emsp;7.48\. [set_value](#set_value)<br>
+&emsp;7.49\. [sort_rows](#sort_rows)<br>
+&emsp;7.50\. [to_bytes](#to_bytes)<br>
+&emsp;7.51\. [to_text](#to_text)<br>
+&emsp;7.52\. [validate](#validate)
 <!-- /toc -->
 
 ## Description
@@ -159,9 +161,11 @@ A table with a key column can be a lookup table: `get_value()` and `set_value()`
 | `void` | [add_row](#add_row)(values: `Dictionary` = `{}`) |
 | `void` | [add_rows](#add_rows)(rows: `Dictionary[]`) |
 | `Error` | [apply_operation](#apply_operation)(operation: `DataOperation`) |
+| `Error` | [apply_to_nodes](#apply_to_nodes)(root: `Node`) const |
 | `void` | [clear_rows](#clear_rows)() |
 | `DataTable` | [create_from_array](#create_from_array)(array: `Array`, schema: `DataTableSchema` = `null`, options: `SerializerOptions` = `null`) static |
 | `DataTable` | [create_from_bytes](#create_from_bytes)(bytes: `PackedByteArray`, format: `Format`, schema: `DataTableSchema` = `null`, options: `SerializerOptions` = `null`, text_format: `Resource` = `null`) static |
+| `DataTable` | [create_from_nodes](#create_from_nodes)(root: `Node`, mode: `Node.NodeTableMode`, options: `SerializerOptions` = `null`, use_relative_paths: `bool` = `true`) static |
 | `DataTable` | [create_from_records](#create_from_records)(records: `Array`) static |
 | `DataTable` | [create_from_text](#create_from_text)(text: `String`, format: `Format`, schema: `DataTableSchema` = `null`, options: `SerializerOptions` = `null`, text_format: `Resource` = `null`) static |
 | `DataTable` | [create_matrix](#create_matrix)(row_keys: `Array`, column_keys: `PackedStringArray`, type: `Variant.Type`, default: `Variant` = `null`, key_column: `StringName` = `&""`, key_type: `Variant.Type` = `4`) static |
@@ -324,6 +328,11 @@ Appends one row per [Dictionary](https://docs.godotengine.org/en/stable/classes/
 
 Applies `operation` (do and redo) and emits the usual signals (`cells_changed`, `rows_inserted`, `rows_removed`, `columns_changed`). The operation is checked first: on an error nothing changes. Returns `ERR_BUSY` while a background load fills the table, `ERR_ALREADY_IN_USE` if the operation is applied already. Undo it with `revert_operation()`.
 
+### apply_to_nodes
+`Error` **apply_to_nodes**(root: `Node`) const
+
+Writes the cells of a node table back to the nodes. Each row's node is found by its `node_path` from `root`. Only present cells whose value differs from the property are set; an absent cell leaves the property unchanged, and a column the node does not have is ignored. A cell is converted to the type of the property; a resource cell is loaded from its path or created from its fields (a Dictionary); a dotted column (`material.albedo_color`) sets the field of the nested resource. A row whose node does not exist prints one warning and is skipped. Returns `ERR_INVALID_DATA` if the table has no `node_path` column.
+
 ### clear_rows
 `void` **clear_rows**()
 
@@ -365,6 +374,11 @@ table.Save("user://items.csv");
 Like `create_from_text()`, from bytes: the database image for `FORMAT_SQLITE`, UTF-8 text for the text formats.
 
 `text_format`: A [JSON](Class-JSON) (or [CSV](Class-CSV), [INI](Class-INI), [XML](Class-XML) or [YAML](Class-YAML)) whose properties set the text, for example [`JSON.indent`](Class-JSON#indent); `null` uses the project settings.
+
+### create_from_nodes
+`DataTable` **create_from_nodes**(root: `Node`, mode: `Node.NodeTableMode`, options: `SerializerOptions` = `null`, use_relative_paths: `bool` = `true`) static
+
+Creates a table with one row per node of `root` that `mode` selects, in tree order. The first column `node_path` is the `key_column`: relative to `root` (`"."` for `root` itself) or absolute (then `root` must be inside the tree). The other columns are the stored properties of the nodes in the order they are first seen (without `script`), chosen and ordered by `SerializerOptions.property_filter` and `filter_mode` as in `create_from_array()`. A node without a column's property has an absent cell; a column has the type of its first present value. A resource is a Dictionary of its fields (`NESTED_DEFAULT`, `NESTED_OBJECT`), one column per field (`NESTED_FLATTEN`: `material.albedo_color`, up to 4 levels) or its path (`NESTED_PATH`; a resource without a path is an absent cell). A table has no file format yet, so the default is the object layout; `save()` and `to_text()` of a table made here write it as dotted columns when the file is CSV or TSV and `nested_mode` is default (a loaded CSV applies back with `apply_to_nodes()`). Other tables are not changed. Other objects are absent cells.
 
 ### create_from_records
 `DataTable` **create_from_records**(records: `Array`) static

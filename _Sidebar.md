@@ -51,6 +51,7 @@
 **Text serialization**
 - [Overview](Text-Serialization)
 - [Text Files](Text-Files)
+- [Node Tables](Node-Tables)
 - [Property Filter](Property-Filter)
 - Formats
   - [JSON](JSON)
