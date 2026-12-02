@@ -31,7 +31,7 @@ Select the file once instead, and the Inspector shows the format and the row cou
 
 ## The data
 
-`XML` is a [TextDataFormat](Class-TextDataFormat) resource. `data` is the `Dictionary` of the root element; every element has these keys:
+`XML` is a [TextDataFile](Class-TextDataFile) resource. `data` is the `Dictionary` of the root element; every element has these keys:
 
 | Key | Value |
 |---|---|
@@ -255,7 +255,7 @@ See [Data Tables: Key types per format](Data-Tables#key-types-per-format).
 - **Limits:** the whole document is kept in memory as dictionaries; for huge files use [XMLParser](https://docs.godotengine.org/en/stable/classes/class_xmlparser.html) to read and [XMLWriter](Class-XMLWriter) to write. Comments, the declaration and processing instructions are not part of `data`.
 - **Platforms:** all, including the Web export: pure parsing code, no threads. `res://` is read-only in exported games; save to `user://` (IndexedDB on the Web).
 - **Related:** [Data Schemas](Data-Schemas), [Text Serialization](Text-Serialization).
-- Class reference: [XML](Class-XML), [XMLElement](Class-XMLElement), [XMLWriter](Class-XMLWriter), [TextDataFormat](Class-TextDataFormat), [SerializerOptions](Class-SerializerOptions).
+- Class reference: [XML](Class-XML), [XMLElement](Class-XMLElement), [XMLWriter](Class-XMLWriter), [TextDataFile](Class-TextDataFile), [SerializerOptions](Class-SerializerOptions).
 - Test project: [`xml`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/xml)
 
 Issues: #5, #73, #268, #278

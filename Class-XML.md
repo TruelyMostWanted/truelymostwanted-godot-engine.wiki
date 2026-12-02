@@ -1,6 +1,6 @@
 # XML
 
-**Inherits:** [TextDataFormat](Class-TextDataFormat) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+**Inherits:** [TextDataFile](Class-TextDataFile) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Reads and writes XML as dictionaries, and any [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) as XML.
 
@@ -30,7 +30,7 @@ Reads and writes XML as dictionaries, and any [Resource](https://docs.godotengin
 
 ## Description
 
-`XML` converts XML documents to [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) trees and back, with [XMLElement](Class-XMLElement) views to read and change the tree. Parsing, errors, [`TextDataFormat.load()`](Class-TextDataFormat#load) and [`TextDataFormat.save()`](Class-TextDataFormat#save) come from [TextDataFormat](Class-TextDataFormat); `parse_string()` and `stringify()` work on data without an instance, `serialize()` and `deserialize()` on resources.
+`XML` converts XML documents to [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) trees and back, with [XMLElement](Class-XMLElement) views to read and change the tree. Parsing, errors, [`TextDataFile.load()`](Class-TextDataFile#load) and [`TextDataFile.save()`](Class-TextDataFile#save) come from [TextDataFile](Class-TextDataFile); `parse_string()` and `stringify()` work on data without an instance, `serialize()` and `deserialize()` on resources.
 
 A document is read into the [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) of its root element. Every element is a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) with these keys:
 
@@ -96,11 +96,11 @@ UtilityFunctions::print(XML::stringify(element));
 
 **Round trip:** reading drops whitespace-only text between elements (indentation), but keeps CDATA sections as text. Writing puts whitespace-only text into CDATA and writes an element that contains text on one line, so no indentation becomes part of the text. Therefore `XML.parse_string(XML.stringify(data)) == data` for all data returned by `parse_string()`. Adjacent text nodes are joined into one [String](https://docs.godotengine.org/en/stable/classes/class_string.html). Comments, processing instructions and the XML declaration are not kept.
 
-**Resource and files:** `XML` is a [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) (see [TextDataFormat](Class-TextDataFormat)). `load("res://x.xml")` of a plain file returns an instance, while files with a `$type` marker load as the serialized resource. Plain files load with the project default options. The instance methods [`TextDataFormat.load()`](Class-TextDataFormat#load) and [`TextDataFormat.save()`](Class-TextDataFormat#save) work like `ConfigFile.load()` and `ConfigFile.save()`: they do not use the resource cache and do not set `Resource.resource_path`. In exported games `res://` is read-only, so save to `user://`.
+**Resource and files:** `XML` is a [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) (see [TextDataFile](Class-TextDataFile)). `load("res://x.xml")` of a plain file returns an instance, while files with a `$type` marker load as the serialized resource. Plain files load with the project default options. The instance methods [`TextDataFile.load()`](Class-TextDataFile#load) and [`TextDataFile.save()`](Class-TextDataFile#save) work like `ConfigFile.load()` and `ConfigFile.save()`: they do not use the resource cache and do not set `Resource.resource_path`. In exported games `res://` is read-only, so save to `user://`.
 
-**Changes:** changing the data ([`TextDataFormat.data`](Class-TextDataFormat#data) in the inspector, [`TextDataFormat.data`](Class-TextDataFormat#data), [XMLElement](Class-XMLElement) writes) drops the kept parsed text, so comments and formatting of the file are lost on the next save. The format properties set to `null` use the project settings.
+**Changes:** changing the data ([`TextDataFile.data`](Class-TextDataFile#data) in the inspector, [`TextDataFile.data`](Class-TextDataFile#data), [XMLElement](Class-XMLElement) writes) drops the kept parsed text, so comments and formatting of the file are lost on the next save. The format properties set to `null` use the project settings.
 
-**Tree and elements:** [`TextDataFormat.data`](Class-TextDataFormat#data) is the element [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) tree, stored once. `get_root()` returns an [XMLElement](Class-XMLElement), a lazy view of the root element that is created on first use; writes through an [XMLElement](Class-XMLElement) change the tree. Paths of `find_first()` and `find_all()` are element names separated by `/`, relative to the root element (`"items/item"`; the root's own name is not part of the path).
+**Tree and elements:** [`TextDataFile.data`](Class-TextDataFile#data) is the element [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) tree, stored once. `get_root()` returns an [XMLElement](Class-XMLElement), a lazy view of the root element that is created on first use; writes through an [XMLElement](Class-XMLElement) change the tree. Paths of `find_first()` and `find_all()` are element names separated by `/`, relative to the root element (`"items/item"`; the root's own name is not part of the path).
 
 **GDScript**
 ```gdscript
@@ -214,12 +214,12 @@ Returns the first element that matches `path`: element names separated by `/`, r
 ### get_root
 `XMLElement` **get_root**()
 
-Returns the root element as an [XMLElement](Class-XMLElement) view, or `null` if the document has no root. The view is created on first use and shares the tree: writes through it change [`TextDataFormat.data`](Class-TextDataFormat#data).
+Returns the root element as an [XMLElement](Class-XMLElement) view, or `null` if the document has no root. The view is created on first use and shares the tree: writes through it change [`TextDataFile.data`](Class-TextDataFile#data).
 
 ### parse_string
 `Dictionary` **parse_string**(text: `String`) static
 
-Parses the XML document `text` and returns its root element. Returns an empty [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) and prints the error if the text can't be read. Use [`TextDataFormat.parse()`](Class-TextDataFormat#parse) for the error details.
+Parses the XML document `text` and returns its root element. Returns an empty [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) and prints the error if the text can't be read. Use [`TextDataFile.parse()`](Class-TextDataFile#parse) for the error details.
 
 ### serialize
 `String` **serialize**(resource: `Resource`, options: `SerializerOptions` = `null`, format: `XML` = `null`) static

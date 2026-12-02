@@ -43,7 +43,7 @@ Use `ConfigFile` or [INI](INI) for flat settings, [CSV](CSV) for tables from a s
 
 ## Data files as resources
 
-`INI`, `CSV`, `XML`, `TOML` and `YAML` share the base class [TextDataFormat](Class-TextDataFormat); `JSON` is Godot's own class. Each holds the parsed text in `data` and adds typed access on top:
+`INI`, `CSV`, `XML`, `TOML` and `YAML` share the base class [TextDataFile](Class-TextDataFile); `JSON` is Godot's own class. Each holds the parsed text in `data` and adds typed access on top:
 
 | Class | `data` | Access |
 |---|---|---|
@@ -339,7 +339,7 @@ void uninitialize_my_module(ModuleInitializationLevel p_level) {
 }
 ```
 
-`encode_resource()` and `decode_resource()` map between resource and tree, so a module only writes and parses text. Registering a format again replaces it. A plain data file class of a module derives from `TextDataFormat` and registers its own loader and saver, as `TOML` and `YAML` do.
+`encode_resource()` and `decode_resource()` map between resource and tree, so a module only writes and parses text. Registering a format again replaces it. A plain data file class of a module derives from `TextDataFile` and registers its own loader and saver, as `TOML` and `YAML` do.
 
 ## Further
 
@@ -347,6 +347,6 @@ void uninitialize_my_module(ModuleInitializationLevel p_level) {
 - **Platforms:** all, including the Web export: parsing is pure code without threads or native libraries. The type check of a plain file reads only its first 4 KB, and a file is parsed once. `res://` is read-only in exported games; save to `user://` (IndexedDB on the Web). Without the `toml` or `yaml` module (`module_toml_enabled=no`, `module_yaml_enabled=no`), the class, its loader and its highlighter are gone.
 - **Related:** [Data Schemas](Data-Schemas), [Simple Resource Formats](Simple-Resource-Formats) (a format of your own with two functions), [Settings Servers](Settings-Servers) (player settings in these formats).
 - Test project: [`text-serialization`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/text-serialization) (the `Item`, `ItemTable`, `GameSettings` and other example classes of this page)
-- Class reference: [ResourceTextSerializer](Class-ResourceTextSerializer), [SerializerOptions](Class-SerializerOptions), [TextDataFormat](Class-TextDataFormat), [JSON](Class-JSON), [INI](Class-INI), [CSV](Class-CSV), [XML](Class-XML), [XMLElement](Class-XMLElement), [XMLWriter](Class-XMLWriter), [TOML](Class-TOML), [YAML](Class-YAML).
+- Class reference: [ResourceTextSerializer](Class-ResourceTextSerializer), [SerializerOptions](Class-SerializerOptions), [TextDataFile](Class-TextDataFile), [JSON](Class-JSON), [INI](Class-INI), [CSV](Class-CSV), [XML](Class-XML), [XMLElement](Class-XMLElement), [XMLWriter](Class-XMLWriter), [TOML](Class-TOML), [YAML](Class-YAML).
 
 Issues: #5, #68, #73, #93, #268, #278, #392, #393

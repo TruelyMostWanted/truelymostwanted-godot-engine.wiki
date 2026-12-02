@@ -30,7 +30,7 @@ Parse errors are checked while you type. YAML does not allow tabs in indentation
 
 ## The data
 
-`YAML` is a [TextDataFormat](Class-TextDataFormat) resource. `data` is a tree of `Dictionary` (mappings, keys in the order of the file), `Array` (sequences), `String`, `int`, `float`, `bool` and `null`. `yes` and `on` are strings, as in YAML 1.2; quoted values and keys are always strings.
+`YAML` is a [TextDataFile](Class-TextDataFile) resource. `data` is a tree of `Dictionary` (mappings, keys in the order of the file), `Array` (sequences), `String`, `int`, `float`, `bool` and `null`. `yes` and `on` are strings, as in YAML 1.2; quoted values and keys are always strings.
 
 On top of `data`, `YAML` addresses values by a path of keys and indices separated by `/`: `get_value("enemies/0/hp")`, `set_value()`, `has_value()`, `erase_value()`. `set_value()` with an index equal to the size of a sequence appends. A file can hold several documents separated by `---`: `data` is the first, and `get_document_count()`, `get_document()`, `add_document()` and `remove_document()` reach all of them. In C#, the class is called `Yaml`.
 
@@ -218,7 +218,7 @@ A hand-written file needs only what differs from the defaults. Without `$type`, 
 - **Limits:** anchors and aliases, merge keys (`<<`), tags other than `!!str`, `!!int`, `!!float`, `!!bool`, `!!null`, complex keys (`?`), tabs in indentation and nesting deeper than 256 levels stop the parsing with an error. `parse_string()`, `stringify()`, `serialize()` and `deserialize()` use the first document only. Comments survive a save only while `data` is unchanged and the text was kept (the editor keeps it, exported games don't).
 - **Platforms:** all, including the Web export: pure parsing code, no threads. `res://` is read-only in exported games; save to `user://` (IndexedDB on the Web). A build with `module_yaml_enabled=no` has no `YAML` class, no `.yaml` loader and no YAML highlighter; check `ClassDB.class_exists("YAML")` in code that must run without it.
 - **Related:** [JSON](JSON) (the same tree, for web services), [TOML](TOML), [Data Schemas](Data-Schemas), [Text Serialization](Text-Serialization).
-- Class reference: [YAML](Class-YAML), [TextDataFormat](Class-TextDataFormat), [SerializerOptions](Class-SerializerOptions).
+- Class reference: [YAML](Class-YAML), [TextDataFile](Class-TextDataFile), [SerializerOptions](Class-SerializerOptions).
 - Test project: [`yaml`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/yaml)
 
 Issues: #155, #268, #278

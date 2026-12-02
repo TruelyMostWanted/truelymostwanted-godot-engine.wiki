@@ -236,7 +236,7 @@ Editor only (Windows, Linux, macOS, and the Android editor). Nothing changes at 
 ## Further
 
 - The view is a viewer: edit data files as text ([CSV](CSV), [JSON](JSON), [YAML](YAML), [TOML](TOML), [INI](INI), [XML](XML)), in the [Data Tables dock](Data-Docks) (tables), the [INI Dock](INI-Dock) or the Localization Table (translation CSVs).
-- No class reference: the view has no API of its own. The formats: [TextDataFormat](Class-TextDataFormat), [CSV](Class-CSV), [JSON](Class-JSON), [YAML](Class-YAML), [TOML](Class-TOML), [INI](Class-INI), [XML](Class-XML); the check: [DataTableSchema](Class-DataTableSchema), [DataTableValidation](Class-DataTableValidation).
+- No class reference: the view has no API of its own. The formats: [TextDataFile](Class-TextDataFile), [CSV](Class-CSV), [JSON](Class-JSON), [YAML](Class-YAML), [TOML](Class-TOML), [INI](Class-INI), [XML](Class-XML); the check: [DataTableSchema](Class-DataTableSchema), [DataTableValidation](Class-DataTableValidation).
 - Test project: [`data-file-inspector`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/data-file-inspector)
 
 Issues: #361, #435, #464 (the Inspector shows only format and row count) (one inspector per format); builds on #268, #277, #278, #279, #424, #436

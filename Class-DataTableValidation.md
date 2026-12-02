@@ -29,7 +29,7 @@ The issues found by a data validation, with their positions.
 
 ## Description
 
-Returned by `DataTableSchema.validate()` and `TextDataFormat.validate()`. Each issue has a kind (`IssueKind`), a message and its position:
+Returned by `DataTableSchema.validate()` and `TextDataFile.validate()`. Each issue has a kind (`IssueKind`), a message and its position:
 
 - the field name (`get_issue_field()`),
 - the path of keys and indices joined with `/` (`get_issue_path()`, such as `"enemies/3/hp"`; `~` and `/` in keys are written `~0` and `~1`),
@@ -95,7 +95,7 @@ Own checks can add issues with `add_issue()`, so one result type serves all chec
 | `ISSUE_KIND_PATTERN_MISMATCH` | 5 | A value does not match `DataTableColumn.pattern`. |
 | `ISSUE_KIND_EMPTY_REQUIRED` | 6 | A value is empty, but `DataTableColumn.allow_empty` is `false`. `CSV.validate_translation()` reports missing translations with this kind. |
 | `ISSUE_KIND_DUPLICATE_KEY` | 7 | A value of a `DataTableColumn.unique` field repeats. `CSV.validate_translation()` reports repeated keys and repeated `?context`/`?plural` columns with this kind. |
-| `ISSUE_KIND_PARSE_ERROR` | 8 | The text could not be parsed (see `TextDataFormat.get_error_message()`). |
+| `ISSUE_KIND_PARSE_ERROR` | 8 | The text could not be parsed (see `TextDataFile.get_error_message()`). |
 | `ISSUE_KIND_INVALID_LOCALE` | 9 | A header cell of a translation table is no locale or has an unknown language code, or the table has no column with a known language code (see `CSV.validate_translation()`). |
 | `ISSUE_KIND_MAX` | 10 | Represents the size of the `IssueKind` enum. |
 

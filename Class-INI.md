@@ -1,6 +1,6 @@
 # INI
 
-**Inherits:** [TextDataFormat](Class-TextDataFormat) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+**Inherits:** [TextDataFile](Class-TextDataFile) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Reads and writes INI text as dictionaries, and any [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) as INI.
 
@@ -40,7 +40,7 @@ Reads and writes INI text as dictionaries, and any [Resource](https://docs.godot
 
 ## Description
 
-`INI` converts INI text to a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) and back, and offers the [ConfigFile](https://docs.godotengine.org/en/stable/classes/class_configfile.html) API (`set_value()`, `get_value()`, `get_sections()`, ...) on the same data. Parsing, errors, [`TextDataFormat.load()`](Class-TextDataFormat#load) and [`TextDataFormat.save()`](Class-TextDataFormat#save) come from [TextDataFormat](Class-TextDataFormat); `parse_string()` and `stringify()` work on data without an instance, `serialize()` and `deserialize()` on resources.
+`INI` converts INI text to a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) and back, and offers the [ConfigFile](https://docs.godotengine.org/en/stable/classes/class_configfile.html) API (`set_value()`, `get_value()`, `get_sections()`, ...) on the same data. Parsing, errors, [`TextDataFile.load()`](Class-TextDataFile#load) and [`TextDataFile.save()`](Class-TextDataFile#save) come from [TextDataFile](Class-TextDataFile); `parse_string()` and `stringify()` work on data without an instance, `serialize()` and `deserialize()` on resources.
 
 The data is a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) of sections: each section name maps to a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) of keys and values. Keys before the first `[section]` header belong to the section `""` and are written first, without a header. Lines starting with `;` or `#` are comments. A section that appears twice is merged.
 
@@ -96,9 +96,9 @@ data["audio"] = audio;
 UtilityFunctions::print(INI::stringify(data));
 ```
 
-**Resource and files:** `INI` is a [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) (see [TextDataFormat](Class-TextDataFormat)). `load("res://x.ini")` of a plain file returns an instance, while files with a `$type` marker load as the serialized resource. Plain files load with the project default options. The instance methods [`TextDataFormat.load()`](Class-TextDataFormat#load) and [`TextDataFormat.save()`](Class-TextDataFormat#save) work like `ConfigFile.load()` and `ConfigFile.save()`: they do not use the resource cache and do not set `Resource.resource_path`. In exported games `res://` is read-only, so save to `user://`.
+**Resource and files:** `INI` is a [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) (see [TextDataFile](Class-TextDataFile)). `load("res://x.ini")` of a plain file returns an instance, while files with a `$type` marker load as the serialized resource. Plain files load with the project default options. The instance methods [`TextDataFile.load()`](Class-TextDataFile#load) and [`TextDataFile.save()`](Class-TextDataFile#save) work like `ConfigFile.load()` and `ConfigFile.save()`: they do not use the resource cache and do not set `Resource.resource_path`. In exported games `res://` is read-only, so save to `user://`.
 
-**Changes:** changing the data ([`TextDataFormat.data`](Class-TextDataFormat#data) in the inspector, [`TextDataFormat.data`](Class-TextDataFormat#data), `set_value()`, `erase_section()` ...) drops the kept parsed text, so comments and formatting of the file are lost on the next save. the format properties set to `null` uses the project settings.
+**Changes:** changing the data ([`TextDataFile.data`](Class-TextDataFile#data) in the inspector, [`TextDataFile.data`](Class-TextDataFile#data), `set_value()`, `erase_section()` ...) drops the kept parsed text, so comments and formatting of the file are lost on the next save. the format properties set to `null` uses the project settings.
 
 **ConfigFile and INI:** files with the extension `.ini` or `.cfg` load as `INI`. Godot's own `export_presets.cfg` and `override.cfg` are not listed as `INI` resources in the editor, but `load()` still reads them; [ConfigFile](https://docs.godotengine.org/en/stable/classes/class_configfile.html) reads any `.cfg` file. `set_value()` with a `null` value erases the key, and an emptied section is erased with it, like [ConfigFile](https://docs.godotengine.org/en/stable/classes/class_configfile.html). Use `to_config_file()` and `from_config_file()` to convert between the two classes.
 
@@ -258,7 +258,7 @@ Loads the encrypted INI file at `path`, using the `password` it was saved with b
 ### parse_string
 `Dictionary` **parse_string**(text: `String`) static
 
-Parses the INI `text` and returns its sections. Returns an empty [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) and prints the error if the text can't be read. Use [`TextDataFormat.parse()`](Class-TextDataFormat#parse) for the error details.
+Parses the INI `text` and returns its sections. Returns an empty [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) and prints the error if the text can't be read. Use [`TextDataFile.parse()`](Class-TextDataFile#parse) for the error details.
 
 ### save_encrypted
 `Error` **save_encrypted**(path: `String`, key: `PackedByteArray`)

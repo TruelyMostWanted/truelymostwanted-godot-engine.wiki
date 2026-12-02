@@ -27,7 +27,7 @@ flowchart TB
     subgraph L4["4. Entry points (thin)"]
         A1["DataTable.load() / save() / load_table()"]
         A2["ResourceLoader.load() / ResourceSaver.save()"]
-        A3["TextDataFormat.load() / save()"]
+        A3["TextDataFile.load() / save()"]
     end
     subgraph L3["3. Objects"]
         O1["DataTable"]
@@ -74,7 +74,7 @@ flowchart TB
 
 - **`DataTableCodec`** (`core/io/data_table_codec.h`): one per `DataTable.Format` (JSON, CSV, INI, XML, YAML, TOML, BINARY, SQLite). It reads rows into a `DataTableRowSink` and writes from a `DataTableRowSource`. YAML, TOML and SQLite register theirs from their modules. A codec that can stream offers a `DataTableRowCursor`.
 - **`RecordReader` / `RecordWriter`** (`core/io/record_reader.*`, `record_writer.*`): one reader and one writer per text format. They work record by record through one 64 KiB `RecordWindow`. A writer writes to `file.tmp` and renames it at the end, so a failed save leaves the old file.
-- **`TextDataFormat`** resources: `CSV`, `INI`, `XML`, `TOML`, `YAML` keep the text document (comments survive a save); `JSON` stays Godot's class.
+- **`TextDataFile`** resources: `CSV`, `INI`, `XML`, `TOML`, `YAML` keep the text document (comments survive a save); `JSON` stays Godot's class.
 - **`DataTableBinary`** (`core/io/data_table_binary.cpp`): the `.gdtable` format, see [Binary Table Format](Binary-Table-Format).
 - **SQLite codec** (`modules/sqlite`): a table as a database table, read through a cursor.
 - Layouts that cannot be cut into records (YAML flow style, TOML keys at the root, ...) use the **parse-once fallback**: the file is parsed at open, a warning is printed, memory is that of the file.
@@ -236,6 +236,6 @@ if (reader->open("user://items.csv") == OK) {
 ## Class pages
 
 - [DataTable](Class-DataTable), [DataTableReader](Class-DataTableReader), [DataTableSchema](Class-DataTableSchema)
-- [RecordReader](Class-RecordReader), [RecordWriter](Class-RecordWriter), [TextDataFormat](Class-TextDataFormat)
+- [RecordReader](Class-RecordReader), [RecordWriter](Class-RecordWriter), [TextDataFile](Class-TextDataFile)
 - [JSON](Class-JSON), [INI](Class-INI), [CSV](Class-CSV)
 - [ResourceLoader](Class-ResourceLoader), [ResourceSaver](Class-ResourceSaver)

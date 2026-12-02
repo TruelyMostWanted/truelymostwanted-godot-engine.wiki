@@ -402,7 +402,7 @@ func _run() -> void:
 		for file_path in schema.file_patterns:
 			if not ResourceLoader.exists(file_path): # Skips glob patterns; expand them as you need.
 				continue
-			var data := load(file_path) as TextDataFormat
+			var data := load(file_path) as TextDataFile
 			if data == null:
 				continue
 			var result := data.validate(schema)
@@ -427,7 +427,7 @@ public partial class CheckData : EditorScript
             var schema = GD.Load<DataTableSchema>(schemaPath);
             foreach (string filePath in schema.FilePatterns)
             {
-                if (!ResourceLoader.Exists(filePath) || ResourceLoader.Load(filePath) is not TextDataFormat data)
+                if (!ResourceLoader.Exists(filePath) || ResourceLoader.Load(filePath) is not TextDataFile data)
                     continue;
                 DataTableValidation result = data.Validate(schema);
                 for (int i = 0; i < result.GetIssueCount(); i++)
@@ -451,7 +451,7 @@ int check_data() {
 			if (!ResourceLoader::get_singleton()->exists(file_path)) { // Skips glob patterns.
 				continue;
 			}
-			Ref<TextDataFormat> data = ResourceLoader::get_singleton()->load(file_path);
+			Ref<TextDataFile> data = ResourceLoader::get_singleton()->load(file_path);
 			if (data.is_null()) {
 				continue;
 			}
@@ -519,6 +519,6 @@ Fields are optional (the formats omit default values) and extra fields are allow
 - **Platforms:** `DataTableSchema`, `DataTableColumn`, `DataTableValidation` and `validate()` work everywhere, including the Web export: pure data code, no threads, no file access. The live check, the highlighters and the CSV Table dock are editor only. A compiled `pattern` is created on first use, so validate from one thread at a time per schema.
 - **Related:** [CSV](CSV) (CSV Table dock, typed rows, translation checks), [JSON](JSON), [INI](INI), [XML](XML), [TOML](TOML), [YAML](YAML), [Text Serialization](Text-Serialization).
 - Test project: [`data-schemas`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/data-schemas)
-- Class reference: [DataTableSchema](Class-DataTableSchema), [DataTableColumn](Class-DataTableColumn), [DataTableValidation](Class-DataTableValidation), [DataTableValidationOptions](Class-DataTableValidationOptions), [TextDataFormat](Class-TextDataFormat).
+- Class reference: [DataTableSchema](Class-DataTableSchema), [DataTableColumn](Class-DataTableColumn), [DataTableValidation](Class-DataTableValidation), [DataTableValidationOptions](Class-DataTableValidationOptions), [TextDataFile](Class-TextDataFile).
 
 Issues: #277, #278, #279, #280, #397

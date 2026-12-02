@@ -1,6 +1,6 @@
 # YAML
 
-**Inherits:** [TextDataFormat](Class-TextDataFormat) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+**Inherits:** [TextDataFile](Class-TextDataFile) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Reads and writes YAML, and any [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) as a YAML file.
 
@@ -90,13 +90,13 @@ buses:
 
 **Writing:** keys keep their order (or are sorted with [`SerializerOptions.sort_keys`](Class-SerializerOptions#sort_keys)). Mappings and sequences are written in block style, indented by the number of spaces in [`YAML.indent`](#indent) (a tab counts as four spaces); an empty [`YAML.indent`](#indent) writes the whole document in flow style on one line. Arrays of only numbers, booleans and `null` (for example vectors and colors of a resource) stay on one line: `[1.5, 2.0]`. Strings are written without quotes where they read back as the same string, otherwise in double quotes; strings with line breaks become literal block scalars (`|`).
 
-**Resource and files:** `YAML` is a [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) (see [TextDataFormat](Class-TextDataFormat)). `load("res://x.yaml")` of a plain file returns an instance, while files with a `$type` marker load as the serialized resource. Plain files load with the project default options. The instance methods [`TextDataFormat.load()`](Class-TextDataFormat#load) and [`TextDataFormat.save()`](Class-TextDataFormat#save) work like `ConfigFile.load()` and `ConfigFile.save()`: they do not use the resource cache and do not set `Resource.resource_path`. In exported games `res://` is read-only, so save to `user://`.
+**Resource and files:** `YAML` is a [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) (see [TextDataFile](Class-TextDataFile)). `load("res://x.yaml")` of a plain file returns an instance, while files with a `$type` marker load as the serialized resource. Plain files load with the project default options. The instance methods [`TextDataFile.load()`](Class-TextDataFile#load) and [`TextDataFile.save()`](Class-TextDataFile#save) work like `ConfigFile.load()` and `ConfigFile.save()`: they do not use the resource cache and do not set `Resource.resource_path`. In exported games `res://` is read-only, so save to `user://`.
 
-**Changes:** changing the data ([`TextDataFormat.data`](Class-TextDataFormat#data) in the inspector, [`TextDataFormat.data`](Class-TextDataFormat#data), `set_value()`, `erase_value()` ...) drops the kept parsed text, so comments and formatting of the file are lost on the next save. The format properties set to `null` use the project settings. The extensions `.yaml` and `.yml` are recognized.
+**Changes:** changing the data ([`TextDataFile.data`](Class-TextDataFile#data) in the inspector, [`TextDataFile.data`](Class-TextDataFile#data), `set_value()`, `erase_value()` ...) drops the kept parsed text, so comments and formatting of the file are lost on the next save. The format properties set to `null` use the project settings. The extensions `.yaml` and `.yml` are recognized.
 
 **Paths:** a path is made of mapping keys and sequence indices separated by `/` (`"enemies/0/name"`); the empty path is the whole document. Inside a key, `~` is written `~0` and `/` is written `~1`, as in JSON Pointer ([RFC 6901](https://www.rfc-editor.org/rfc/rfc6901)). `set_value()` with an index equal to the size of the sequence appends.
 
-**Several documents:** a file can hold several documents separated by `---` lines. [`TextDataFormat.data`](Class-TextDataFormat#data) is the first document, so files with one document and all path methods work on it; `get_document_count()`, `get_document()`, `add_document()` and `remove_document()` reach all documents. Writing puts `---` before every document after the first. `parse_string()`, `stringify()`, `serialize()` and `deserialize()` use the first document only. `Resource.duplicate()` copies only the first document.
+**Several documents:** a file can hold several documents separated by `---` lines. [`TextDataFile.data`](Class-TextDataFile#data) is the first document, so files with one document and all path methods work on it; `get_document_count()`, `get_document()`, `add_document()` and `remove_document()` reach all documents. Writing puts `---` before every document after the first. `parse_string()`, `stringify()`, `serialize()` and `deserialize()` use the first document only. `Resource.duplicate()` copies only the first document.
 
 **GDScript**
 ```gdscript
@@ -222,12 +222,12 @@ var entry = Yaml.Deserialize("name: Ann\nlevel: 3\n", "PlayerEntry") as PlayerEn
 ### erase_value
 `void` **erase_value**(path: `String`)
 
-Erases the mapping key or removes the sequence element at `path`. Prints an error if it does not exist. An empty `path` clears all documents (see [`TextDataFormat.clear()`](Class-TextDataFormat#clear)). Drops the kept parsed text.
+Erases the mapping key or removes the sequence element at `path`. Prints an error if it does not exist. An empty `path` clears all documents (see [`TextDataFile.clear()`](Class-TextDataFile#clear)). Drops the kept parsed text.
 
 ### get_document
 `Variant` **get_document**(index: `int`) const
 
-Returns the document at `index`; `0` is [`TextDataFormat.data`](Class-TextDataFormat#data). Dictionaries and arrays are returned by reference, so changing them changes the document (call `add_document()` or `remove_document()`, or set [`TextDataFormat.data`](Class-TextDataFormat#data), to drop the kept parsed text). Prints an error and returns `null` if `index` is out of range.
+Returns the document at `index`; `0` is [`TextDataFile.data`](Class-TextDataFile#data). Dictionaries and arrays are returned by reference, so changing them changes the document (call `add_document()` or `remove_document()`, or set [`TextDataFile.data`](Class-TextDataFile#data), to drop the kept parsed text). Prints an error and returns `null` if `index` is out of range.
 
 ### get_document_count
 `int` **get_document_count**() const
@@ -247,12 +247,12 @@ Returns `true` if a value exists at `path`.
 ### parse_string
 `Variant` **parse_string**(text: `String`) static
 
-Reads the YAML document `text` and returns it as a tree of [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html), [Array](https://docs.godotengine.org/en/stable/classes/class_array.html), [String](https://docs.godotengine.org/en/stable/classes/class_string.html), `int`, `float`, `bool` and `null`. Returns `null` and prints an error with line and column if the text is not valid YAML. Use [`TextDataFormat.parse()`](Class-TextDataFormat#parse) to tell an empty document from an error. If `text` has several documents, returns the first one.
+Reads the YAML document `text` and returns it as a tree of [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html), [Array](https://docs.godotengine.org/en/stable/classes/class_array.html), [String](https://docs.godotengine.org/en/stable/classes/class_string.html), `int`, `float`, `bool` and `null`. Returns `null` and prints an error with line and column if the text is not valid YAML. Use [`TextDataFile.parse()`](Class-TextDataFile#parse) to tell an empty document from an error. If `text` has several documents, returns the first one.
 
 ### remove_document
 `void` **remove_document**(index: `int`)
 
-Removes the document at `index`. Removing document `0` makes the next document [`TextDataFormat.data`](Class-TextDataFormat#data); removing the only document clears it. Prints an error if `index` is out of range. Drops the kept parsed text.
+Removes the document at `index`. Removing document `0` makes the next document [`TextDataFile.data`](Class-TextDataFile#data); removing the only document clears it. Prints an error if `index` is out of range. Drops the kept parsed text.
 
 ### serialize
 `String` **serialize**(resource: `Resource`, options: `SerializerOptions` = `null`, format: `YAML` = `null`) static

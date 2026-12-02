@@ -17,7 +17,7 @@ Settings of one data validation.
 
 ## Description
 
-Passed to `DataTableSchema.validate()` and `TextDataFormat.validate()`. `null` there means the defaults: at most 1000 issues, no lines.
+Passed to `DataTableSchema.validate()` and `TextDataFile.validate()`. `null` there means the defaults: at most 1000 issues, no lines.
 
 ## Properties
 
@@ -34,7 +34,7 @@ Passed to `DataTableSchema.validate()` and `TextDataFormat.validate()`. `null` t
 - `void set_keep_positions(value: bool)`
 - `bool is_keep_positions()`
 
-If `true`, `TextDataFormat.validate()` fills the line of every issue from the text kept by `TextDataFormat.parse()`. Costs one pass over the text; editors turn it on, games usually do not need it.
+If `true`, `TextDataFile.validate()` fills the line of every issue from the text kept by `TextDataFile.parse()`. Costs one pass over the text; editors turn it on, games usually do not need it.
 
 ### max_issues
 `int` **max_issues** = `1000`

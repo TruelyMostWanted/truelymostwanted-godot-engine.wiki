@@ -1,6 +1,6 @@
 # TOML
 
-**Inherits:** [TextDataFormat](Class-TextDataFormat) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+**Inherits:** [TextDataFile](Class-TextDataFile) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Reads and writes TOML, and any [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) as a TOML file.
 
@@ -86,9 +86,9 @@ volume = 0.5
 
 **Note:** TOML has no `null`. `null` is written as an empty string `""`; when a resource is loaded, an empty string sets an object property to `null` and keeps the default value of a number or `bool` property.
 
-**Resource and files:** `TOML` is a [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) (see [TextDataFormat](Class-TextDataFormat)). `load("res://x.toml")` of a plain file returns an instance, while files with a `$type` marker load as the serialized resource. Plain files load with the project default options. The instance methods [`TextDataFormat.load()`](Class-TextDataFormat#load) and [`TextDataFormat.save()`](Class-TextDataFormat#save) work like `ConfigFile.load()` and `ConfigFile.save()`: they do not use the resource cache and do not set `Resource.resource_path`. In exported games `res://` is read-only, so save to `user://`.
+**Resource and files:** `TOML` is a [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) (see [TextDataFile](Class-TextDataFile)). `load("res://x.toml")` of a plain file returns an instance, while files with a `$type` marker load as the serialized resource. Plain files load with the project default options. The instance methods [`TextDataFile.load()`](Class-TextDataFile#load) and [`TextDataFile.save()`](Class-TextDataFile#save) work like `ConfigFile.load()` and `ConfigFile.save()`: they do not use the resource cache and do not set `Resource.resource_path`. In exported games `res://` is read-only, so save to `user://`.
 
-**Changes:** changing the data ([`TextDataFormat.data`](Class-TextDataFormat#data) in the inspector, [`TextDataFormat.data`](Class-TextDataFormat#data), `set_value()`, `erase_table()` ...) drops the kept parsed text, so comments and formatting of the file are lost on the next save. [`TextDataFormat.options`](Class-TextDataFormat#options) set to `null` uses the project settings.
+**Changes:** changing the data ([`TextDataFile.data`](Class-TextDataFile#data) in the inspector, [`TextDataFile.data`](Class-TextDataFile#data), `set_value()`, `erase_table()` ...) drops the kept parsed text, so comments and formatting of the file are lost on the next save. [`TextDataFile.options`](Class-TextDataFile#options) set to `null` uses the project settings.
 
 **Paths:** a table path is dotted (`"window.size"`); the empty path `""` is the root table. A table name that contains `.` or `\` is escaped with `\` in the path (`"a\.b"` is the one table `a.b`).
 
@@ -177,7 +177,7 @@ Creates a resource from TOML `text`. The class comes from the key `"$type"` of t
 ### erase_table
 `void` **erase_table**(table_path: `String`)
 
-Erases the table at `table_path` with all its keys and sub-tables. Prints an error if it does not exist; the root table can't be erased (use [`TextDataFormat.clear()`](Class-TextDataFormat#clear)). Drops the kept parsed text.
+Erases the table at `table_path` with all its keys and sub-tables. Prints an error if it does not exist; the root table can't be erased (use [`TextDataFile.clear()`](Class-TextDataFile#clear)). Drops the kept parsed text.
 
 ### erase_table_key
 `void` **erase_table_key**(table_path: `String`, key: `String`)

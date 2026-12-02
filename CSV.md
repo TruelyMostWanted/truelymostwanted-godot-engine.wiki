@@ -55,7 +55,7 @@ Select the file once instead of double-clicking, and the Inspector shows the for
 
 ## The data
 
-`CSV` is a [TextDataFormat](Class-TextDataFormat) resource. `data` is an `Array` of rows, each a `PackedStringArray`; the first line is the `header` and not part of `data`. Cells are always `String`s, there is no type guessing (`007` stays `"007"`). Columns are `int` indices; `find_column(name)` resolves a header name. In C#, the class is called `Csv`.
+`CSV` is a [TextDataFile](Class-TextDataFile) resource. `data` is an `Array` of rows, each a `PackedStringArray`; the first line is the `header` and not part of `data`. Cells are always `String`s, there is no type guessing (`007` stays `"007"`). Columns are `int` indices; `find_column(name)` resolves a header name. In C#, the class is called `Csv`.
 
 To read typed values, give a [DataTableSchema](Data-Schemas): `get_typed_row()` returns a `Dictionary` with an `int` for `hp` and a `bool` for `ranged`, `get_typed_column()` a packed array, `append_typed_row()` writes typed values back.
 
@@ -414,7 +414,7 @@ See [Data Tables: Key types per format](Data-Tables#key-types-per-format).
 - **Limits:** cells are text; types come from a schema. A table resource fits only one typed array of flat records. The dock pages instead of scrolling, has no find, no frozen key column and no row moving, and edits cells that are not `bool` or enum as text.
 - **Platforms:** the `CSV` class, `validate()`, `validate_translation()`, `get_cells()` and `set_cells()` work everywhere, including the Web export. The CSV Table dock is editor only. `res://` is read-only in exported games; save to `user://` (IndexedDB on the Web).
 - **Related:** [Data Schemas](Data-Schemas), [SQLite](SQLite) (for tables the game writes a lot), [Text Serialization](Text-Serialization).
-- Class reference: [CSV](Class-CSV), [CSVReader](Class-CSVReader), [TextDataFormat](Class-TextDataFormat), [SerializerOptions](Class-SerializerOptions), [DataTableSchema](Class-DataTableSchema), [DataTableValidation](Class-DataTableValidation).
+- Class reference: [CSV](Class-CSV), [CSVReader](Class-CSVReader), [TextDataFile](Class-TextDataFile), [SerializerOptions](Class-SerializerOptions), [DataTableSchema](Class-DataTableSchema), [DataTableValidation](Class-DataTableValidation).
 - Test project: [`csv`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/csv)
 
 ## Measurements

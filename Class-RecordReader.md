@@ -23,10 +23,11 @@ Base class of the readers that read a table file record by record.
 &emsp;3.11\. [is_eof](#is_eof)<br>
 &emsp;3.12\. [is_open](#is_open)<br>
 &emsp;3.13\. [is_streamed](#is_streamed)<br>
-&emsp;3.14\. [read_record](#read_record)<br>
-&emsp;3.15\. [read_records](#read_records)<br>
-&emsp;3.16\. [seek_record](#seek_record)<br>
-&emsp;3.17\. [skip_records](#skip_records)
+&emsp;3.14\. [parse_document](#parse_document)<br>
+&emsp;3.15\. [read_record](#read_record)<br>
+&emsp;3.16\. [read_records](#read_records)<br>
+&emsp;3.17\. [seek_record](#seek_record)<br>
+&emsp;3.18\. [skip_records](#skip_records)
 <!-- /toc -->
 
 ## Description
@@ -94,6 +95,7 @@ See the guide [Record readers and writers](Record-Readers-And-Writers).
 | bool | [is_streamed](#is_streamed)() const |
 | Dictionary | [read_record](#read_record)() |
 | Array | [read_records](#read_records)(int count) |
+| Variant | [parse_document](#parse_document)() |
 | int | [seek_record](#seek_record)(int record) |
 | int | [skip_records](#skip_records)(int count) |
 
@@ -176,6 +178,44 @@ Returns `true` until [`close()`](#close) is called. A reader that has read to th
 `bool is_streamed() const`
 
 Returns `true` if the file is read record by record, and `false` if the layout of the file made the reader parse it whole once (see the description).
+
+### parse_document
+
+`Variant parse_document()`
+
+Reads the whole file or buffer as one tree (`Dictionary` or `Array`) with the document parser of the format, the same one the reader uses for nested records and for files that do not stream. The tree is the `data` the format class (`JSON`, `CSV`, `INI`, `XML`, `YAML`, `TOML`) gets from the same text. The text properties of the `format` given to `open()` apply (for example `CSV.delimiter`); that instance is not changed. The record position does not change. Returns `null` on an error: see [`get_error_message()`](#get_error_message) and [`get_error_line()`](#get_error_line).
+
+Use [`read_record()`](#read_record) for large tables (one record in memory) and `parse_document()` for a small file when you need the nesting (sub-sections, child elements); it keeps the whole file in memory.
+
+**GDScript**
+```gdscript
+var reader := JSONReader.open("user://items.json")
+var first := reader.read_record()
+var tree = reader.parse_document()
+if tree == null:
+	print(reader.get_error_message())
+```
+
+**C#**
+```csharp
+var reader = JsonReader.Open("user://items.json");
+var first = reader.ReadRecord();
+var tree = reader.ParseDocument();
+if (tree.VariantType == Variant.Type.Nil)
+{
+    GD.Print(reader.GetErrorMessage());
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<JSONReader> reader = JSONReader::open("user://items.json");
+Dictionary first = reader->read_record();
+Variant tree = reader->parse_document();
+if (tree.get_type() == Variant::NIL) {
+	UtilityFunctions::print(reader->get_error_message());
+}
+```
 
 ### read_record
 

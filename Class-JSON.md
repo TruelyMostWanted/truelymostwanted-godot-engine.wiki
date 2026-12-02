@@ -1,6 +1,6 @@
 # JSON
 
-**Inherits:** `Resource`
+**Inherits:** [TextDataFile](Class-TextDataFile) < [TextFile](Class-TextFile) < `Resource`
 
 Godot's `JSON` class, extended in this engine with [serialize](#serialize) and [deserialize](#deserialize) for resources, and with the text options `indent`, `root_key` and `spacing`. The methods of Godot (`parse()`, `parse_string()`, `stringify()`, `from_native()`, `to_native()`) are listed too, because the class reference of this engine has them; the [Godot class reference](https://docs.godotengine.org/en/stable/classes/class_json.html) describes them in more detail.
 
@@ -36,6 +36,8 @@ Godot's `JSON` class, extended in this engine with [serialize](#serialize) and [
 `JSON.stringify()` writes plain data and keeps an `Object` as it is; `JSON.parse_string()` returns plain data. To write a `Resource` with its stored properties, sub-resources and type marker, use [serialize](#serialize); [deserialize](#deserialize) creates the resource again. Both are shortcuts for `ResourceTextSerializer` with `FORMAT_JSON`. The other format classes [XML](Class-XML), [INI](Class-INI) and [CSV](Class-CSV) have the same two methods.
 
 The text options (`indent`, `root_key`, `spacing`) are properties of the `JSON` instance. Pass an instance as the last argument (`format`) of `serialize()` and `deserialize()`; `null` uses the project settings. [SerializerOptions](Class-SerializerOptions) chooses the mapping of the objects only.
+
+`JSON` is a [TextDataFile](Class-TextDataFile): it inherits `load()`, `save()`, `set_text()`, `get_text()`, `get_error_message()`, `get_error_line()`, `get_error_column()`, `get_save_text()`, `get_recognized_extensions()`, `is_recognized_path()`, `validate()` and `clear()`. The only extension is `.json`. The `.tres` and `.res` savers do not write it any more: save a `JSON` with `save()`. `set_text()` parses the text and keeps it; `get_text()` returns the kept text, or the encoded `data` after a change. The static methods of Godot (`stringify()`, `parse_string()`, `from_native()`, `to_native()`) are unchanged. See [Text files](Text-Files).
 
 In C# the class is called `Json`.
 
@@ -88,7 +90,7 @@ Ref<AudioSettings> copy = JSON::deserialize(text);
 | `int` | [get_error_line](#get_error_line)() const |
 | `String` | [get_error_message](#get_error_message)() const |
 | `String` | [get_parsed_text](#get_parsed_text)() const |
-| `int` | [parse](#parse)(json_text: `String`, keep_text: `bool` = `false`) |
+| `int` | [parse](#parse)(text: `String`, keep_text: `bool` = `false`) |
 | `Variant` | [parse_string](#parse_string)(json_string: `String`) static |
 | `String` | [serialize](#serialize)(resource: `Resource`, options: `SerializerOptions` = `null`, format: `JSON` = `null`) static |
 | `String` | [stringify](#stringify)(data: `Variant`, indent: `String` = `""`, sort_keys: `bool` = `true`, full_precision: `bool` = `false`) static |
@@ -108,7 +110,7 @@ The parsed JSON data in `Variant` form. Setting it clears the parsed text ([get_
 - `void set_indent(value: String)`
 - `String get_indent()`
 
-The indentation of one level. An empty string writes the JSON on one line.
+The indentation of one level (two spaces; older versions of this engine wrote a tab). An empty string writes the JSON on one line.
 
 ### root_key
 `bool` **root_key** = `false`
@@ -139,14 +141,14 @@ Creates a `Resource` from JSON `text` written by [serialize](#serialize). The cl
 **GDScript**
 ```gdscript
 var options := SerializerOptions.new()
-options.include_type_marker = false
+options.include_metadata = false
 var text := JSON.serialize(settings, options)
-var copy := JSON.deserialize(text, &"AudioSettings") as AudioSettings # Without the marker, the hint is needed.
+var copy := JSON.deserialize(text, &"AudioSettings") as AudioSettings # Without the metadata, the hint is needed.
 ```
 
 **C#**
 ```csharp
-string text = Json.Serialize(settings, new SerializerOptions { IncludeTypeMarker = false });
+string text = Json.Serialize(settings, new SerializerOptions { IncludeMetadata = false });
 var copy = (AudioSettings)Json.Deserialize(text, "AudioSettings");
 ```
 
@@ -154,7 +156,7 @@ var copy = (AudioSettings)Json.Deserialize(text, "AudioSettings");
 ```cpp
 Ref<SerializerOptions> options;
 options.instantiate();
-options->set_include_type_marker(false);
+options->set_include_metadata(false);
 String text = JSON::serialize(settings, options);
 Ref<AudioSettings> copy = JSON::deserialize(text, "AudioSettings");
 ```
@@ -169,7 +171,7 @@ Converts a native engine type to a JSON-compliant value. By default, objects are
 
 `int` **get_error_line**() const
 
-Returns `0` if the last call to [parse](#parse) was successful, or the line number where the parse failed.
+Returns `0` if the last call to [parse](#parse) was successful, or the line number where the parse failed. The line is 0-based, as in Godot (compatibility); the messages of [JSONReader](Class-JSONReader) and `parse_document()` count lines from 1.
 
 ### get_error_message
 
@@ -185,9 +187,9 @@ Returns the text parsed by [parse](#parse). Requires `keep_text` to be `true` in
 
 ### parse
 
-`int` **parse**(json_text: `String`, keep_text: `bool` = `false`)
+`int` **parse**(text: `String`, keep_text: `bool` = `false`)
 
-Parses `json_text` and returns an `Error`. If the parse was successful, it returns `OK` and the result is in [data](#data). If not, use [get_error_line](#get_error_line) and [get_error_message](#get_error_message). The optional `keep_text` argument keeps a copy of the original text, which [get_parsed_text](#get_parsed_text) returns and which is used when saving the resource.
+Parses `text` and returns an `Error`. If the parse was successful, it returns `OK` and the result is in [data](#data). If not, use [get_error_line](#get_error_line) and [get_error_message](#get_error_message). The optional `keep_text` argument keeps a copy of the original text, which [get_parsed_text](#get_parsed_text) returns and which is used when saving the resource.
 
 ### parse_string
 
@@ -199,7 +201,7 @@ Parses `json_string` and returns the parsed data. Returns `null` if the parse fa
 
 `String` **serialize**(resource: `Resource`, options: `SerializerOptions` = `null`, format: `JSON` = `null`) static
 
-Returns `resource` as JSON text, with its stored properties, sub-resources and the type marker `"$type"`. `options` chooses the properties and the mapping (see [SerializerOptions](Class-SerializerOptions)); `null` uses the project settings `filesystem/resources/text_formats/*`. Returns an empty `String` and prints an error if the resource can't be written. The same as `ResourceTextSerializer.serialize(resource, ResourceTextSerializer.FORMAT_JSON, options, format)`.
+Returns `resource` as JSON text, with its stored properties and sub-resources. The root `"$type"` and `"$format_version"` are written only if [SerializerOptions](Class-SerializerOptions) `include_metadata` is `true` (default `false`); a nested value keeps `$type` where its real type differs from the declared one. A file without `$format_version` is read as the current layout. `options` chooses the properties and the mapping (see [SerializerOptions](Class-SerializerOptions)); `null` uses the project settings `filesystem/resources/text_formats/*`. Returns an empty `String` and prints an error if the resource can't be written. The same as `ResourceTextSerializer.serialize(resource, ResourceTextSerializer.FORMAT_JSON, options, format)`.
 
 `format`: A [JSON](Class-JSON) whose properties set the text, for example `JSON.indent`; `null` uses the project settings.
 

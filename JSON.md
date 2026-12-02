@@ -29,7 +29,7 @@ A file that does not parse shows the error with its line in red; double-click it
 
 ## The data
 
-`JSON` is Godot's class: `data` holds the parsed value (`Dictionary`, `Array`, `String`, `float`, `bool` or `null`). It is not a [TextDataFormat](Class-TextDataFormat) like INI, CSV, XML, TOML and YAML, so it has no `validate()`; check its `data` with `DataTableSchema.validate()` instead. In C#, the class is called `Json`.
+`JSON` is Godot's class: `data` holds the parsed value (`Dictionary`, `Array`, `String`, `float`, `bool` or `null`). It is not a [TextDataFile](Class-TextDataFile) like INI, CSV, XML, TOML and YAML, so it has no `validate()`; check its `data` with `DataTableSchema.validate()` instead. In C#, the class is called `Json`.
 
 The engine adds `JSON.serialize()` and `JSON.deserialize()` for resources, and a loader and saver for `.json` files that start with a `"$type"` key.
 

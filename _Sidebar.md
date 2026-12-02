@@ -50,6 +50,7 @@
 
 **Text serialization**
 - [Overview](Text-Serialization)
+- [Text Files](Text-Files)
 - [Property Filter](Property-Filter)
 - Formats
   - [JSON](JSON)
@@ -233,6 +234,7 @@
 - [Container separation properties](Class-Container-Separation-Properties)
 - [Camera3DSettings](Class-Camera3DSettings)
 - [Camera3DSettingsServer](Class-Camera3DSettingsServer)
+- [CFG](Class-CFG)
 - [CSV](Class-CSV)
 - [CSVReader](Class-CSVReader)
 - [CSVWriter](Class-CSVWriter)
@@ -392,7 +394,8 @@
 - [SubtitleServer](Class-SubtitleServer)
 - [SubtitleValidation](Class-SubtitleValidation)
 - [SystemFont](Class-SystemFont)
-- [TextDataFormat](Class-TextDataFormat)
+- [TextDataFile](Class-TextDataFile)
+- [TextFile](Class-TextFile)
 - [TextInsertionServer](Class-TextInsertionServer)
 - [TextInsertionTemplate](Class-TextInsertionTemplate)
 - [TextInsertionValues](Class-TextInsertionValues)

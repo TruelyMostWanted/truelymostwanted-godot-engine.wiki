@@ -28,7 +28,7 @@ The Inspector only shows the row count; edit the file as text or in the INI dock
 
 ## The data
 
-`INI` is a [TextDataFormat](Class-TextDataFormat) resource. `data` is a `Dictionary` of sections, each a `Dictionary` of keys; keys before the first header are in the section `""`. A section that appears twice is merged. On top of `data`, `INI` has the `ConfigFile` methods (`get_value()`, `set_value()`, `get_sections()`, `has_section_key()`, `erase_section()`, `load_encrypted()`, `save_encrypted()`, ...), so code written for `ConfigFile` works with few changes. In C#, the class is called `Ini`.
+`INI` is a [TextDataFile](Class-TextDataFile) resource. `data` is a `Dictionary` of sections, each a `Dictionary` of keys; keys before the first header are in the section `""`. A section that appears twice is merged. On top of `data`, `INI` has the `ConfigFile` methods (`get_value()`, `set_value()`, `get_sections()`, `has_section_key()`, `erase_section()`, `load_encrypted()`, `save_encrypted()`, ...), so code written for `ConfigFile` works with few changes. In C#, the class is called `Ini`.
 
 `.cfg` files load as `INI` too, and a new `INI` resource can be saved as `.ini` or `.cfg`. Godot's own `export_presets.cfg` and `override.cfg` are not listed as `INI` resources in the editor; `project.godot` and `.import` files are not `.cfg` files and stay with `ConfigFile`. Convert between the two classes with `to_config_file()` and `from_config_file()`.
 
@@ -215,7 +215,7 @@ A hand-written file needs only the keys that differ, under `[root]`. Without `$t
 - **Platforms:** all, including the Web export: pure parsing code, no threads. `res://` is read-only in exported games; save to `user://` (IndexedDB on the Web).
 - **Related:** [ConfigFile](https://docs.godotengine.org/en/stable/classes/class_configfile.html), [Settings Servers](Settings-Servers), [Data Schemas](Data-Schemas) (check every section of a file), [Text Serialization](Text-Serialization).
 - Edit an INI file as a table: [INI Dock](INI-Dock)
-- Class reference: [INI](Class-INI), [TextDataFormat](Class-TextDataFormat), [SerializerOptions](Class-SerializerOptions), [ResourceTextSerializer](Class-ResourceTextSerializer).
+- Class reference: [INI](Class-INI), [TextDataFile](Class-TextDataFile), [SerializerOptions](Class-SerializerOptions), [ResourceTextSerializer](Class-ResourceTextSerializer).
 - Test project: [`ini`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/ini)
 
 Issues: #5, #73, #268, #424

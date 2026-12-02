@@ -266,7 +266,7 @@ void EditorContextMenuPluginDataTables::get_options(const OptionsData &p_data) {
     }
     // By the type the file loads as, without loading it (a large file opens only when the item is used).
     const String type = ResourceLoader::get_resource_type(selected[0]);
-    if (type != "JSON" && !ClassDB::is_parent_class(type, "TextDataFormat")) {
+    if (type != "JSON" && !ClassDB::is_parent_class(type, "TextDataFile")) {
         return;
     }
     Control *gui_base = EditorNode::get_singleton()->get_gui_base();

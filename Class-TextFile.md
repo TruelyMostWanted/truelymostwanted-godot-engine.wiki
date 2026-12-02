@@ -1,0 +1,142 @@
+# TextFile
+
+**Inherits:** `Resource`
+
+**Inherited By:** [TextDataFile](Class-TextDataFile)
+
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [get_error_column](#get_error_column)<br>
+&emsp;5.2\. [get_error_line](#get_error_line)<br>
+&emsp;5.3\. [get_error_message](#get_error_message)<br>
+&emsp;5.4\. [get_text](#get_text)<br>
+&emsp;5.5\. [has_text](#has_text)<br>
+&emsp;5.6\. [load](#load)<br>
+&emsp;5.7\. [load_text](#load_text)<br>
+&emsp;5.8\. [save](#save)<br>
+&emsp;5.9\. [set_text](#set_text)
+<!-- /toc -->
+
+## Description
+
+`TextFile` reads and writes plain text. [load](#load) reads a file, [save](#save) writes one. The extensions are `.txt` and `.log`. For a text that is parsed into values, use [TextDataFile](Class-TextDataFile) or one of its classes. See [Guide: Text Files](Text-Files).
+
+**GDScript**
+```gdscript
+var log := TextFile.new()
+log.set_text("started\n")
+log.save("user://run.log")
+```
+
+**C#**
+```csharp
+var log = new TextFile();
+log.SetText("started\n");
+log.Save("user://run.log");
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<TextFile> log;
+log.instantiate();
+log->set_text("started\n");
+log->save("user://run.log");
+```
+
+## Tutorials
+
+- [Guide: Text Files](Text-Files)
+
+## Properties
+
+None.
+
+## Methods
+
+| Return | Signature |
+|---|---|
+| `bool` | [has_text](#has_text)() const |
+| `String` | [get_text](#get_text)() const |
+| `Error` | [load](#load)(path: `String`) |
+| `Error` | [load_text](#load_text)(path: `String`) |
+| `Error` | [save](#save)(path: `String`) |
+| `void` | [set_text](#set_text)(text: `String`) |
+| `String` | [get_error_message](#get_error_message)() const |
+| `int` | [get_error_line](#get_error_line)() const |
+| `int` | [get_error_column](#get_error_column)() const |
+
+## Method Descriptions
+
+### get_error_column
+`int` **get_error_column**() const
+
+The column of the last error, starting at 1. `0` if there is no error.
+
+### get_error_line
+`int` **get_error_line**() const
+
+The line of the last error, starting at 1. `0` if there is no error.
+
+### get_error_message
+`String` **get_error_message**() const
+
+The text of the last error. Empty if there is no error.
+
+### get_text
+`String` **get_text**() const
+
+Returns the text of the resource.
+
+### has_text
+`bool` **has_text**() const
+
+Returns `true` if the resource holds text.
+
+### load
+`Error` **load**(path: `String`)
+
+Reads the file at `path` into the resource and returns `OK` on success. On failure, read [get_error_message](#get_error_message).
+
+### load_text
+`Error` **load_text**(path: `String`)
+
+Reads the file at `path` as text. Kept for compatibility with Godot. Same as [load](#load).
+
+
+Reads the file again from the path the resource was loaded from.
+
+### save
+`Error` **save**(path: `String`)
+
+Writes the text to the file at `path` and returns `OK` on success. The extension must be `.txt` or `.log`, otherwise the result is `ERR_FILE_UNRECOGNIZED`.
+
+### set_text
+`void` **set_text**(text: `String`)
+
+Sets the text of the resource.
+
+**GDScript**
+```gdscript
+var log := TextFile.new()
+log.set_text("started\n")
+```
+
+**C#**
+```csharp
+var log = new TextFile();
+log.SetText("started\n");
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<TextFile> log;
+log.instantiate();
+log->set_text("started\n");
+```

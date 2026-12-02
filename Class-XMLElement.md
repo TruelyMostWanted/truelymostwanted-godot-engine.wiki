@@ -29,7 +29,7 @@ A view of one element of an [XML](Class-XML) tree.
 
 ## Description
 
-`XMLElement` is a lightweight, lazily created view of one element in the tree of an [XML](Class-XML) resource. It stores no copy: reads show the tree and writes (name, text, attributes, children) change the tree of the [XML](Class-XML) resource. A change drops the text kept by [`TextDataFormat.parse()`](Class-TextDataFormat#parse), so comments and formatting are lost on the next save.
+`XMLElement` is a lightweight, lazily created view of one element in the tree of an [XML](Class-XML) resource. It stores no copy: reads show the tree and writes (name, text, attributes, children) change the tree of the [XML](Class-XML) resource. A change drops the text kept by [`TextDataFile.parse()`](Class-TextDataFile#parse), so comments and formatting are lost on the next save.
 
 Get the root element with [`XML.get_root()`](Class-XML#get_root) or [`XML.create_root()`](Class-XML#create_root). Create a new element with `XMLElement.new()` and attach it with `add_child()`.
 

@@ -130,7 +130,7 @@ Read the output against the [table below](#how-it-works): a plain `save()` leave
 | `res.resource_path = path` | – | set, or an error if another resource holds the path (the resource then has no path) | yes |
 | `res.take_over_path(path)` | – | set; the previous holder loses its path | yes |
 
-Methods that read a file into an existing object, such as `TextDataFormat.load()`, `LocalizationCatalog.load_from_file()` or `ConfigFile.load()`, never touch `resource_path` or the cache.
+Methods that read a file into an existing object, such as `TextDataFile.load()`, `LocalizationCatalog.load_from_file()` or `ConfigFile.load()`, never touch `resource_path` or the cache.
 
 Full API: [ResourceLoader](Class-ResourceLoader), [ResourceFormatLoader](Class-ResourceFormatLoader), [ResourceSaver](Class-ResourceSaver).
 

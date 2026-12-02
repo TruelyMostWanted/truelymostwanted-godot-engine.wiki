@@ -26,7 +26,7 @@ Select the file once instead, and the Inspector shows the format and the row cou
 
 ## The data
 
-`TOML` is a [TextDataFormat](Class-TextDataFormat) resource. `data` is a `Dictionary` whose keys keep the order of the file; tables become nested dictionaries, arrays and arrays of tables become arrays. All of TOML 1.0 is read. Dates and times have no `Variant` type and stay `String`s, as written.
+`TOML` is a [TextDataFile](Class-TextDataFile) resource. `data` is a `Dictionary` whose keys keep the order of the file; tables become nested dictionaries, arrays and arrays of tables become arrays. All of TOML 1.0 is read. Dates and times have no `Variant` type and stay `String`s, as written.
 
 On top of `data`, `TOML` addresses tables by a dotted path: `get_value("server.limits", "players")`, `set_value()`, `has_table()`, `get_tables()`, `get_table_keys()`, `erase_table()`. The empty path `""` is the root table. In C#, the class is called `Toml`.
 
@@ -214,7 +214,7 @@ A hand-written file needs only what differs from the defaults. Without `"$type"`
 - **Limits:** dates and times are strings. No `null` (written as `""`). Comments survive a save only while `data` is unchanged and the text was kept (the editor keeps it, exported games don't).
 - **Platforms:** all, including the Web export: pure parsing code, no threads. `res://` is read-only in exported games; save to `user://` (IndexedDB on the Web). A build with `module_toml_enabled=no` has no `TOML` class, no `.toml` loader and no TOML highlighter; check `ClassDB.class_exists("TOML")` in code that must run without it.
 - **Related:** [YAML](YAML) (nested data without table headers), [INI](INI), [Data Schemas](Data-Schemas), [Text Serialization](Text-Serialization).
-- Class reference: [TOML](Class-TOML), [TextDataFormat](Class-TextDataFormat), [SerializerOptions](Class-SerializerOptions).
+- Class reference: [TOML](Class-TOML), [TextDataFile](Class-TextDataFile), [SerializerOptions](Class-SerializerOptions).
 - Test project: [`toml`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/toml)
 
 Issues: #36, #93, #268, #278
