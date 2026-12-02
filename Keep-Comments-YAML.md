@@ -46,7 +46,7 @@ stats:
 
 - Every patch is checked by parsing it and comparing with the data; if that fails, the data write is used.
 - Undo restores the exact text and clears the notice.
-- TOML is not covered here (#477).
+- TOML keeps no comments: every edit writes the file from the data and shows the notice "comments not kept" when the file had a comment (#477).
 
 ![A flow-style file: the notice "comments not kept" after an edit](images/YAML/r4_flow_notice.png)
 
