@@ -1,0 +1,70 @@
+# CommandResult
+
+**Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
+
+The outcome of `CommandServer.run()`: the error code, a readable message and the return value.
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Properties](#properties)<br>
+3\. [Error codes](#error-codes)
+<!-- /toc -->
+
+## Description
+
+`CommandServer.run()` returns a `CommandResult` for every line. On success, `error` is `OK` and `value` holds what the command returned. On failure, `message` explains what went wrong in words a player can read, for example a missing parameter with the usage of the command. The result is read-only.
+
+GDScript:
+
+```gdscript
+var result = CommandServer.run("/item add torch 20")
+if result.ok:
+	print(result.value)
+else:
+	print(error_string(result.error), ": ", result.message)
+```
+
+C#:
+
+```csharp
+CommandResult result = CommandServer.Run("/item add torch 20");
+if (result.Ok)
+{
+	GD.Print(result.Value);
+}
+else
+{
+	GD.Print(result.Error, ": ", result.Message);
+}
+```
+
+## Properties
+
+| Type | Name (GDScript / C#) | Default |
+|---|---|---|
+| `Error` | `error` / `Error` (get only) | `OK` |
+| `String` | `message` / `Message` (get only) | `""` |
+| `bool` | `ok` / `Ok` (get only) | `true` |
+| `Variant` | `value` / `Value` (get only) | `null` |
+
+- `error`: `OK` when the command ran. Otherwise one of the codes below. `message` names the column.
+- `message`: a readable description of the error, empty on success.
+- `ok`: `true` when `error` is `OK`.
+- `value`: the return value of the command, `null` on failure or for a command that returns nothing.
+
+## Error codes
+
+| Code | When |
+|---|---|
+| `OK` | The command ran. |
+| `ERR_PARSE_ERROR` | A quote is not closed. |
+| `ERR_DOES_NOT_EXIST` | Unknown domain, name or subcommand. |
+| `ERR_UNAUTHORIZED` | The kind of the command is not enabled. |
+| `ERR_CANT_RESOLVE` | Unknown placeholder. |
+| `ERR_INVALID_DATA` | A word does not convert to the column type. |
+| `ERR_PARAMETER_RANGE_ERROR` | The value fails the range, enum or pattern of the column. |
+| `ERR_INVALID_PARAMETER` | A missing required or an extra word. |
+| `ERR_UNCONFIGURED` | No callable is registered under `Command.call_name`. |
+| `ERR_SCRIPT_FAILED` | The call itself failed. |

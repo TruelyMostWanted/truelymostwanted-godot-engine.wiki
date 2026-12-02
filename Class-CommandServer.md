@@ -1,0 +1,126 @@
+# CommandServer
+
+**Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+
+Singleton. Runs command lines like `/item add torch 20 {self}`: finds the `Command`, converts the words and calls it through `CallableServer`.
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+5\. [Enumerations](#enumerations)<br>
+6\. [See also](#see-also)
+<!-- /toc -->
+
+## Description
+
+The game registers `Commands` resources with `add_commands()` and its functions with `CallableServer.register_callable()`. `run()` then turns a line into one call: the callable receives a `Dictionary` with one typed value per parameter column.
+
+**Syntax:** `/domain [name] [subcommand] parameters...`. The leading `/` is optional. Spaces separate the words; double quotes keep spaces in one word (`"red potion"`); inside quotes, `\"` and `\\` escape a quote and a backslash.
+
+**Resolution:** first the domain (`Command.domain`); among its commands the longest `Command.name` that matches the next words (an empty name matches none); then a `Command.subcommand` only if the next word is one, else the default variant with an empty subcommand. Quoted words never match a name or subcommand: `/item "add"` passes `add` as a value. A word that is no domain can be a value of a command with `FLAG_SHORT_VALUES` (`/dance` = `/emote dance`).
+
+**Values:** a word that is exactly `{name}` is the value of that `TextInsertionServer` placeholder and keeps its type (`{self}` stays an `int`). A word with a placeholder inside (`"slot {self}"`) is inserted as text first. Then each word is converted to the type of its column, checked against the hint (range, enum) and, if missing, replaced by the default; a missing required word fails.
+
+**Kinds:** a command runs only if its `Command.kind` is in `enabled_kinds`. `KIND_API` commands always run from code; a typed line needs the bit. `KIND_DEBUG` commands never run in release builds.
+
+**Built-in:** `/help` lists the visible commands with their usage, `/help domain` the commands of one domain with the parameter descriptions.
+
+**Output:** `output_added` reports the line, the result and the engine log, so a console only needs this signal.
+
+**Threads:** `run()` runs on the main thread only. Commands may be added and removed from any thread, and the engine log is collected from any thread.
+
+GDScript:
+
+```gdscript
+func _ready():
+	CallableServer.register_callable(&"add_item_to_player_inventory", add_item)
+	TextInsertionServer.register_provider(&"self", func(): return player_id)
+	CommandServer.add_commands(load("res://commands/items.tres"))
+	var result = CommandServer.run("/item add torch 20 {self}")
+	print(result.value) # Prints "20 x torch".
+
+func add_item(args: Dictionary) -> String:
+	return "%d x %s" % [args.ItemAmount, args.ItemName]
+```
+
+C#:
+
+```csharp
+public override void _Ready()
+{
+	CallableServer.RegisterCallable("add_item_to_player_inventory", Callable.From<Godot.Collections.Dictionary, string>(AddItem));
+	TextInsertionServer.RegisterProvider("self", Callable.From(() => PlayerId));
+	CommandServer.AddCommands(GD.Load<Commands>("res://commands/items.tres"));
+	CommandResult result = CommandServer.Run("/item add torch 20 {self}");
+	GD.Print(result.Value); // Prints "20 x torch".
+}
+
+private string AddItem(Godot.Collections.Dictionary args) => $"{(int)args["ItemAmount"]} x {(string)args["ItemName"]}";
+```
+
+C++ (GDExtension):
+
+```cpp
+CommandServer::get_singleton()->add_commands(ResourceLoader::get_singleton()->load("res://commands/items.tres"));
+Ref<CommandResult> result = CommandServer::get_singleton()->run("/reload");
+```
+
+## Properties
+
+| Type | Name (GDScript / C#) | Default |
+|---|---|---|
+| `BitField[Command.CommandKind]` | `enabled_kinds` / `EnabledKinds` | `CHAT \| GAMEPLAY` (+ `DEBUG` in debug builds) |
+| `PackedStringArray` | `history` / `History` (get only) | `[]` |
+| `String` | `history_path` / `HistoryPath` | `"user://command_history.txt"` |
+| `int` | `history_size` / `HistorySize` | `100` |
+
+- `enabled_kinds`: the `Command.CommandKind` values that may run. In release builds the setter clears `KIND_DEBUG`. A cheat code command such as `/cheats enable` adds `KIND_CHEAT`.
+- `history`: the typed lines (see `run()`), oldest first. A line equal to the previous one is not added again.
+- `history_path`: the file the history is loaded from and saved to after each typed line. Empty keeps the history in memory only. Not used in the editor. Setting it reloads the history from the new file.
+- `history_size`: the maximum number of lines in `history`; older lines are dropped. `0` keeps no history.
+
+## Methods
+
+| Return | Method (GDScript / C#) |
+|---|---|
+| `void` | `add_commands(commands: Commands)` / `AddCommands(Commands)` |
+| `void` | `clear_history()` / `ClearHistory()` |
+| `PackedStringArray` | `complete(line: String)` / `Complete(string)` |
+| `Command[]` | `get_commands()` / `GetCommands()` |
+| `bool` | `is_console_available() const` / `IsConsoleAvailable()` |
+| `void` | `remove_commands(commands: Commands)` / `RemoveCommands(Commands)` |
+| `Command` | `resolve(line: String)` / `Resolve(string)` |
+| `CommandResult` | `run(line: String, typed: bool = false)` / `Run(string, bool)` |
+
+- `add_commands()`: registers the commands of `commands`. Adding the same resource twice does nothing. Prints a warning for a command with an empty domain or the domain `help`, for a second command with the same `Command.get_full_name()`, and for a short value that another command already uses.
+- `clear_history()`: removes every line from `history` and from the file at `history_path`.
+- `complete(line)`: returns the sorted candidates for the last word of `line`, for Tab completion: domains, short values and `help` for the first word, then names, subcommands and the values of an enum column. After `{` it returns the placeholder names of `TextInsertionServer` in braces. A line ending with a space completes a new word. Only commands a typed line may run are offered, without `FLAG_HIDDEN`.
+- `get_commands()`: returns the registered commands that `run()` can resolve, grouped by domain.
+- `is_console_available()`: returns `true` if a developer console may open: always in debug builds, in release builds only with `application/commands/console`. Running commands does not depend on it.
+- `remove_commands()`: removes the commands of `commands` that `add_commands()` registered.
+- `resolve(line)`: returns the `Command` `run()` would use for `line`, or `null`. Does not check the kind or the parameters. A console can use it to show `Command.get_usage()` while the player types.
+- `run(line, typed)`: runs `line` and returns the result. Pass `true` for `typed` when a player typed the line: then `KIND_API` commands need their bit in `enabled_kinds` and the line is added to `history`. Code and cheat codes leave it `false`. An empty line returns `OK` and does nothing. See `CommandResult.error` for the error codes.
+
+## Signals
+
+**output_added**(text: String, level: int `OutputLevel`)
+
+Emitted for every line a console shows: the line that runs, the result and the engine log. The log is queued from any thread and emitted on the main thread once per frame, only while the project runs (not in the editor) and something is connected; the engine log starts with the frame after the first connection. Errors and warnings report their message only, without the file, line and function. Prints of a connected callable during this signal are not reported again. At most 1000 lines are queued per frame; more are dropped and reported as one `OUTPUT_WARNING` line.
+
+## Enumerations
+
+`enum OutputLevel`:
+
+- `OUTPUT_INFO = 0` (`OutputInfo`): a printed line or the return value of a command.
+- `OUTPUT_WARNING = 1` (`OutputWarning`): a warning of the engine or a script.
+- `OUTPUT_ERROR = 2` (`OutputError`): an error of the engine or a script, or the message of a failed command.
+- `OUTPUT_COMMAND = 3` (`OutputCommand`): the line passed to `run()`.
+
+## See also
+
+- [Commands](Commands) (guide), [Class-Command](Class-Command), [Class-Commands](Class-Commands), [Class-CommandResult](Class-CommandResult).
+- Coming later: cheat codes (#647), `CommandLine` and `CommandConsole` (#650).

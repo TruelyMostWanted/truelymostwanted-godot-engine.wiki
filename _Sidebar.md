@@ -203,7 +203,7 @@
 
 **Scripting and UI**
 - [Callable Server](Callable-Server)
-- [Console](Console)
+- [Commands](Commands)
 
 ### ClassRef (Class Reference)
 
@@ -234,8 +234,10 @@
 - [AudioStreamWAV](Class-AudioStreamWAV)
 - [CallableButton](Class-CallableButton)
 - [CallableServer](Class-CallableServer)
-- [ConsoleResult](Class-ConsoleResult)
-- [ConsoleServer](Class-ConsoleServer)
+- [Command](Class-Command)
+- [CommandResult](Class-CommandResult)
+- [Commands](Class-Commands)
+- [CommandServer](Class-CommandServer)
 - [Container separation properties](Class-Container-Separation-Properties)
 - [Camera3DSettings](Class-Camera3DSettings)
 - [Camera3DSettingsServer](Class-Camera3DSettingsServer)
