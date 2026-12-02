@@ -12,6 +12,8 @@ Mods, DLC, patches and level editors all work with `.pck` files. `PCKPackageServ
 5\. [Describe a pack as a .tres file](#describe-a-pack-as-a-tres-file)<br>
 6\. [List the files of a mod pack](#list-the-files-of-a-mod-pack)<br>
 7\. [Mount a DLC and unmount it again](#mount-a-dlc-and-unmount-it-again)<br>
+&emsp;7.1\. [See what a pack brought](#see-what-a-pack-brought)<br>
+&emsp;7.2\. [Cached resources of replaced files](#cached-resources-of-replaced-files)<br>
 8\. [Add a file to a pack](#add-a-file-to-a-pack)<br>
 9\. [Build a DLC pack with imported resources](#build-a-dlc-pack-with-imported-resources)<br>
 10\. [Keep DLC content out of the main export](#keep-dlc-content-out-of-the-main-export)<br>
@@ -20,7 +22,8 @@ Mods, DLC, patches and level editors all work with `.pck` files. `PCKPackageServ
 13\. [Further](#further)<br>
 &emsp;13.1\. [Platforms](#platforms)<br>
 &emsp;13.2\. [Limitations](#limitations)<br>
-&emsp;13.3\. [Related](#related)
+&emsp;13.3\. [Related](#related)<br>
+14\. [Measurements](#measurements)
 <!-- /toc -->
 
 ## How it works
@@ -180,7 +183,7 @@ String readme = server->read_file(package, "res://levels/readme.txt").get_string
 bool intact = server->verify(package) == OK;
 ```
 
-In C#, the classes are called `PckPackageServer`, `PckPackage`, `PckPackageEntry`, `PckExtractResult`, `PckBuildPlan` and `PckPackageExporter`. To read a pack embedded in another file, pass its offset: `open(path, key, offset)`, or `0` for a pack appended to the executable.
+In C#, the classes are called `PckPackageServer`, `PckPackage`, `PckPackageEntry`, `PckExtractResult`, `PckMountResult`, `PckBuildPlan` and `PckPackageExporter`. To read a pack embedded in another file, pass its offset: `open(path, key, offset)`, or `0` for a pack appended to the executable.
 
 ## Mount a DLC and unmount it again
 
@@ -213,7 +216,72 @@ if (server->mount("user://dlc/forest.pck") == OK) {
 server->unmount("user://dlc/forest.pck");
 ```
 
-A missing or broken pack returns `ERR_FILE_NOT_FOUND` or `ERR_FILE_UNRECOGNIZED` without printing, so optional packs can be probed. When two packs contain the same file, the last mounted wins; `get_providing_pack("res://levels/boss.tscn")` tells which pack that is. `get_mounted_packs()` lists all packs, and the signals `pack_mounted` and `pack_unmounted` report changes. Resources already loaded from a pack stay valid after `unmount()`.
+A missing or broken pack returns `ERR_FILE_NOT_FOUND` or `ERR_FILE_UNRECOGNIZED` without printing, so optional packs can be probed. When two packs contain the same file, the last mounted wins; `get_providing_pack("res://levels/boss.tscn")` tells which pack that is. `get_mounted_packs()` lists all packs, and the signals `pack_mounted` and `pack_unmounted` report changes and carry a `PCKMountResult`. Resources already loaded from a pack stay valid after `unmount()`.
+
+### See what a pack brought
+
+`pack_mounted(path, result)` and `pack_unmounted(path, result)` tell which files a pack added, replaced or removed. The lists are collected while the pack is read, so mounting needs no second scan (see Measurements). It works for every mount, also for `ProjectSettings.load_resource_pack()`.
+
+**GDScript**
+```gdscript
+PCKPackageServer.pack_mounted.connect(func(path: String, result: PCKMountResult) -> void:
+	print(path, ": ", result.file_count, " files")
+	print("new: ", result.added_files)
+	print("replaced: ", result.replaced_files))
+```
+
+**C#**
+```csharp
+PckPackageServer.PackMounted += (path, result) =>
+{
+    GD.Print(path, ": ", result.FileCount, " files");
+    GD.Print("new: ", result.AddedFiles);
+    GD.Print("replaced: ", result.ReplacedFiles);
+};
+```
+
+**C++ (GDExtension)**
+```cpp
+PCKPackageServer::get_singleton()->connect("pack_mounted", callable_mp(this, &MyNode::_on_pack_mounted));
+
+void MyNode::_on_pack_mounted(const String &p_path, const Ref<PCKMountResult> &p_result) {
+	UtilityFunctions::print(p_path, ": ", p_result->get_file_count(), " files");
+}
+```
+
+`pack_unmounted` lists `removed_files` (gone from `res://`) and `restored_files` (served again by an earlier pack). To load new files in the background, pass `result.added_files` to the preload steps of the `ResourceDatabase`.
+
+### Cached resources of replaced files
+
+A resource that is already loaded keeps its old content when a pack replaces its file: `load()` returns the cached one. The project setting `application/packs/replaced_resources` decides what the server does with such resources, after a mount and also after an unmount that brings an old file back:
+
+| Value | Effect |
+|---|---|
+| `Keep` | Nothing; the cached resource stays as it is. |
+| `Reload` (default) | `Resource.reload_from_file()`: holders of the resource see the new content. |
+| `Evict` | The resource leaves the cache (its path is cleared); the next `load()` reads the new file. |
+
+The signal `resources_reloaded(paths)` follows `pack_mounted` or `pack_unmounted` and lists the paths that were reloaded or evicted.
+
+**GDScript**
+```gdscript
+PCKPackageServer.resources_reloaded.connect(func(paths: PackedStringArray) -> void:
+	print("Reloaded: ", paths))
+ProjectSettings.set_setting("application/packs/replaced_resources", PCKPackageServer.REPLACED_EVICT)
+```
+
+**C#**
+```csharp
+PckPackageServer.ResourcesReloaded += paths => GD.Print("Reloaded: ", paths);
+ProjectSettings.SetSetting("application/packs/replaced_resources", (int)PckPackageServer.ReplacedResources.Evict);
+```
+
+**C++ (GDExtension)**
+```cpp
+ProjectSettings::get_singleton()->set_setting("application/packs/replaced_resources", PCKPackageServer::REPLACED_EVICT);
+```
+
+`FilesManifestServer` also reacts to both signals: watched manifests report `file_added` and `file_removed` right after a mount instead of at the next poll.
 
 ## Add a file to a pack
 
@@ -406,4 +474,16 @@ All platforms open, read, build, extract and mount packs. On Android, iOS and th
 - [Streaming Assets](Streaming-Assets) for files next to the game, [Path Prefixes](Path-Prefixes) for `mods://`, [File Manifests](File-Manifests) to list pack content.
 - Test project: [`pck-packages`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/pck-packages)
 
-Issues: #10, #83, #84, #85, #86
+## Measurements
+
+Mounting a pack of 1,000 files; the extra time is what the file lists cost.
+
+| What | Expected | Measured |
+|---|---|---|
+| Extra time of the lists, 1,000 files | below 1 ms (one string append per file) | 26 us (about 1.4 %) |
+| `add_pack` without lists | reference | 1,826 us |
+| `add_pack` with lists | within 5 % of the reference | 1,852 us |
+
+Machine and build: Windows 11 dev PC, editor build with Mono and tests (not a release template), average of 50 runs.
+
+Issues: #10, #83, #84, #85, #86, #653

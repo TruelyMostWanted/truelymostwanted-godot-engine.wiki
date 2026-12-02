@@ -12,10 +12,12 @@ Reads, edits, builds, extracts, mounts and unmounts `.pck` files.
 3\. [Methods](#methods)<br>
 4\. [Signals](#signals)<br>
 &emsp;4.1\. [extract_progress(path: `String`, done: `int`, total: `int`)](#extract_progresspath-string-done-int-total-int)<br>
-&emsp;4.2\. [pack_mounted(path: `String`)](#pack_mountedpath-string)<br>
-&emsp;4.3\. [pack_unmounted(path: `String`)](#pack_unmountedpath-string)<br>
+&emsp;4.2\. [pack_mounted(path: `String`, result: `PCKMountResult`)](#pack_mountedpath-string-result-pckmountresult)<br>
+&emsp;4.3\. [pack_unmounted(path: `String`, result: `PCKMountResult`)](#pack_unmountedpath-string-result-pckmountresult)<br>
+&emsp;4.4\. [resources_reloaded(paths: `PackedStringArray`)](#resources_reloadedpaths-packedstringarray)<br>
 5\. [Enumerations](#enumerations)<br>
 &emsp;5.1\. [enum ExtractPolicy](#enum-extractpolicy)<br>
+&emsp;5.2\. [enum ReplacedResources](#enum-replacedresources)<br>
 6\. [Method Descriptions](#method-descriptions)<br>
 &emsp;6.1\. [build](#build)<br>
 &emsp;6.2\. [extract](#extract)<br>
@@ -106,13 +108,17 @@ Pack paths can use any path prefix registered with [PathPrefixServer](Class-Path
 
 Emitted by `extract()` after each selected file of the pack, whether it was written or not. `path` is the path of the file in the pack (`res://…`), `done` the number of files handled so far and `total` the number of selected files. Emitted on the main thread: when `extract()` runs on another thread, the signal is deferred.
 
-### pack_mounted(path: `String`)
+### pack_mounted(path: `String`, result: `PCKMountResult`)
 
-Emitted on the main thread after the pack `path` was mounted with `mount()` or `ProjectSettings.load_resource_pack()`.
+Emitted on the main thread after the pack `path` was mounted with `mount()` or `ProjectSettings.load_resource_pack()`. `result` lists the files the pack added, replaced and removed ([PCKMountResult](Class-PCKMountResult)). The lists are collected while the pack is read, so the signal costs no second scan. Cached resources of replaced files are already handled (see `application/packs/replaced_resources`).
 
-### pack_unmounted(path: `String`)
+### pack_unmounted(path: `String`, result: `PCKMountResult`)
 
-Emitted on the main thread after the pack `path` was unmounted with `unmount()`.
+Emitted on the main thread after the pack `path` was unmounted with `unmount()`. `result` lists the files that disappeared ([`PCKMountResult.removed_files`](Class-PCKMountResult#removed_files)) and the files that an earlier pack or a removal of the unmounted pack gave back ([`PCKMountResult.restored_files`](Class-PCKMountResult#restored_files)).
+
+### resources_reloaded(paths: `PackedStringArray`)
+
+Emitted on the main thread, right after `pack_mounted` or `pack_unmounted`, when cached resources were reloaded or evicted because a pack changed their file. `paths` are the `res://` paths of these resources. Not emitted when `application/packs/replaced_resources` is `Keep` or no replaced file was cached.
 
 ## Enumerations
 
@@ -123,6 +129,16 @@ Emitted on the main thread after the pack `path` was unmounted with `unmount()`.
 | `EXTRACT_SKIP` | 0 | `extract()` leaves files that already exist in the target folder unchanged and lists them in [`PCKExtractResult.skipped`](Class-PCKExtractResult#skipped). |
 | `EXTRACT_OVERWRITE` | 1 | `extract()` overwrites files that already exist in the target folder. |
 | `EXTRACT_RENAME` | 2 | `extract()` writes files that already exist in the target folder under a free name (`a_2.txt`, `a_3.txt`, …) and lists them in [`PCKExtractResult.renamed`](Class-PCKExtractResult#renamed). |
+
+### enum ReplacedResources
+
+Values of the project setting `application/packs/replaced_resources`.
+
+| Constant | Value | Description |
+|---|---|---|
+| `REPLACED_KEEP` | 0 | Cached resources keep their old content when a pack replaces their file. |
+| `REPLACED_RELOAD` | 1 | Cached resources are reloaded in place with `Resource.reload_from_file()` (default). |
+| `REPLACED_EVICT` | 2 | Cached resources are removed from the cache (their path is cleared), so the next `ResourceLoader.load()` reads the new file. |
 
 ## Method Descriptions
 
