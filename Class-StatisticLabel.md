@@ -1,0 +1,57 @@
+# StatisticLabel
+
+Inherits: Label
+
+Label that shows one statistic from `StatisticsServer`. See [Statistics](Statistics) for the guide.
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Properties](#properties)<br>
+3\. [Format placeholders](#format-placeholders)<br>
+4\. [Example](#example)
+<!-- /toc -->
+
+## Description
+
+- Set `statistic` to the `id` of a registered statistic.
+- The text is built from `format` and is not stored in the scene.
+- Updates on `statistic_changed`, `statistics_changed`, `loaded` and translation changes.
+
+## Properties
+
+| Type | Name | Default | Description |
+|---|---|---|---|
+| `StringName` | `statistic` | `&""` | The `id` of the statistic to show. |
+| `String` | `format` | `"{name}: {value}"` | Text template. |
+
+## Format placeholders
+
+- `{name}`: the translated `display_name`, or the `id` when there is none.
+- `{value}`: the value. Empty when the `id` is not registered.
+
+## Example
+
+```gdscript
+var label := StatisticLabel.new()
+label.statistic = &"enemies_killed"
+label.format = "Kills: {value}"
+add_child(label)
+```
+
+```csharp
+var label = new StatisticLabel();
+label.Statistic = "enemies_killed";
+label.Format = "Kills: {value}";
+AddChild(label);
+```
+
+```cpp
+StatisticLabel *label = memnew(StatisticLabel);
+label->set_statistic("enemies_killed");
+label->set_format("Kills: {value}");
+add_child(label);
+```
+
+Back to [Statistics](Statistics).

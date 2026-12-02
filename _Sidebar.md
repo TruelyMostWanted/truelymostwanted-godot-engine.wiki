@@ -204,6 +204,7 @@
 **Scripting and UI**
 - [Callable Server](Callable-Server)
 - [Commands](Commands)
+- [Statistics](Statistics)
 
 ### ClassRef (Class Reference)
 
@@ -394,6 +395,11 @@
 - [SQLiteColumn](Class-SQLiteColumn)
 - [SQLiteDatabase](Class-SQLiteDatabase)
 - [SQLiteStatement](Class-SQLiteStatement)
+- [Statistic](Class-Statistic)
+- [StatisticLabel](Class-StatisticLabel)
+- [StatisticsServer](Class-StatisticsServer)
+- [StatisticState](Class-StatisticState)
+- [StatisticsView](Class-StatisticsView)
 - [StreamingAssetsExportPlugin](Class-StreamingAssetsExportPlugin)
 - [StreamingAssetsPackBuilder](Class-StreamingAssetsPackBuilder)
 - [StreamingAssetsServer](Class-StreamingAssetsServer)
