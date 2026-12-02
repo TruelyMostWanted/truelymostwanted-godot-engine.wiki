@@ -16,7 +16,7 @@ Definition of one achievement: text, icons and the conditions that unlock it. Se
 
 ## Description
 
-- An achievement of an `AchievementCatalog`.
+- An achievement of an `Achievements` resource.
 - Unlocks when all or any of its `conditions` hold (`match_mode`), or by code with `AchievementsServer.unlock()`.
 - Holds no state: `AchievementsServer` owns the unlock state.
 - `display_name`, `description`, `hidden_text` and `category` are shown through `Object.tr()`, so they can be translation keys.
@@ -25,7 +25,7 @@ Definition of one achievement: text, icons and the conditions that unlock it. Se
 
 | Type | Name | Default | Description |
 |---|---|---|---|
-| `StringName` | `id` | `&""` | The id, unique in its catalog. A catalog with an id adds it as a prefix: `meatpack/meat_master`. |
+| `StringName` | `id` | `&""` | The id, unique in its `Achievements` resource. A resource with an id adds it as a prefix: `meatpack/meat_master`. |
 | `String` | `display_name` | `""` | The name shown to the player. Empty: the id is shown. |
 | `String` | `description` | `""` | The text that tells the player what to do. |
 | `Texture2D` | `icon` | - | The icon. While locked and without `icon_locked`, it is shown darkened. |
@@ -78,4 +78,4 @@ slayer->set_match_mode(Achievement::MATCH_ANY);
 ## See also
 
 - [Achievements](Achievements)
-- [Class-AchievementCondition](Class-AchievementCondition), [Class-AchievementCatalog](Class-AchievementCatalog), [Class-AchievementsServer](Class-AchievementsServer)
+- [Class-AchievementCondition](Class-AchievementCondition), [Class-Achievements](Class-Achievements), [Class-AchievementsServer](Class-AchievementsServer)

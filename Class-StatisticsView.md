@@ -2,7 +2,7 @@
 
 Inherits: DataTableGrid
 
-Read-only table of all registered statistics. See [Statistics](Statistics) for the guide.
+Read-only table of all loaded statistics. See [Statistics](Statistics) for the guide.
 
 <!-- toc -->
 **Contents**
@@ -14,9 +14,9 @@ Read-only table of all registered statistics. See [Statistics](Statistics) for t
 
 ## Description
 
-- Shows one row per registered statistic, in registration order.
+- Shows one row per loaded statistic, in the order of loading.
 - Columns: `name` and `value`.
-- Updates one cell on `statistic_changed`. Rebuilds on `statistics_changed` and `loaded`.
+- Updates one cell on `statistic_changed`. Rebuilds on `statistics_loaded`, `statistics_unloaded` and `loaded`.
 - Sorting and filtering of `DataTableGrid` work.
 - The view fills `table` itself. `table` and `editable` are hidden.
 

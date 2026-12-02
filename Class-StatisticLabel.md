@@ -15,21 +15,21 @@ Label that shows one statistic from `StatisticsServer`. See [Statistics](Statist
 
 ## Description
 
-- Set `statistic` to the `id` of a registered statistic.
+- Set `statistic` to the full id of a loaded statistic.
 - The text is built from `format` and is not stored in the scene.
-- Updates on `statistic_changed`, `statistics_changed`, `loaded` and translation changes.
+- Updates on `statistic_changed`, `statistics_loaded`, `statistics_unloaded`, `loaded` and translation changes.
 
 ## Properties
 
 | Type | Name | Default | Description |
 |---|---|---|---|
-| `StringName` | `statistic` | `&""` | The `id` of the statistic to show. |
+| `StringName` | `statistic` | `&""` | The `Statistic.id` of the statistic to show. |
 | `String` | `format` | `"{name}: {value}"` | Text template. |
 
 ## Format placeholders
 
 - `{name}`: the translated `display_name`, or the `id` when there is none.
-- `{value}`: the value. Empty when the `id` is not registered.
+- `{value}`: the value. Empty when the `id` is not loaded.
 
 ## Example
 

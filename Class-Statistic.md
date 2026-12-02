@@ -16,19 +16,19 @@ A named number with a type, a default and limits. See [Statistics](Statistics) f
 
 ## Description
 
-- Register a `Statistic` with `StatisticsServer.register_statistic()`.
-- The `id` identifies the statistic. Set it before registering.
+- Put a `Statistic` into the `entries` of a `Statistics` resource and load that with `StatisticsServer.add_statistics()`.
+- The `id` identifies the statistic. Set it before the statistic is loaded. A `Statistics.id` on its resource is added as a prefix: `resource_id/id`.
 - The value lives in `StatisticsServer`, not in the resource.
 
 ## Properties
 
 | Type | Name | Default | Description |
 |---|---|---|---|
-| `StringName` | `id` | `&""` | Unique, case-sensitive identifier. Required. |
+| `StringName` | `id` | `&""` | Unique, case-sensitive identifier. Required. A `Statistics.id` adds a prefix: `resource_id/id`. |
 | `String` | `display_name` | `""` | Name shown by the Controls. Translated by the Controls. |
 | `String` | `description` | `""` | Text for the game or the editor. |
 | `Statistic.Type` | `value_type` | `TYPE_INT` | `INT` or `FLOAT`. |
-| `float` | `default_value` | `0.0` | Value after `reset_value()`, in the value type, clamped. |
+| `float` | `default_value` | `0.0` | Value after loading, after `reset_value()`, in the value type, clamped. |
 | `float` | `min_value` | `-INF` | Lowest allowed value. |
 | `float` | `max_value` | `INF` | Highest allowed value. |
 | `float` | `step` | `0.0` | Rounds every new value to a multiple of `step`. `0`: no rounding (`INT` uses 1). Also the Inspector step. |
@@ -56,7 +56,9 @@ kills.id = &"enemies_killed"
 kills.display_name = "Enemies killed"
 kills.value_type = Statistic.TYPE_INT
 kills.min_value = 0
-StatisticsServer.register_statistic(kills)
+var statistics := Statistics.new()
+statistics.entries = [kills]
+StatisticsServer.add_statistics(statistics)
 ```
 
 ```csharp
@@ -65,7 +67,9 @@ kills.Id = "enemies_killed";
 kills.DisplayName = "Enemies killed";
 kills.ValueType = Statistic.Type.Int;
 kills.MinValue = 0;
-StatisticsServer.RegisterStatistic(kills);
+var statistics = new Statistics();
+statistics.Entries = new Godot.Collections.Array<Statistic> { kills };
+StatisticsServer.AddStatistics(statistics);
 ```
 
 ```cpp
@@ -75,7 +79,12 @@ kills->set_id("enemies_killed");
 kills->set_display_name("Enemies killed");
 kills->set_value_type(Statistic::TYPE_INT);
 kills->set_min_value(0);
-StatisticsServer::get_singleton()->register_statistic(kills);
+Ref<Statistics> statistics;
+statistics.instantiate();
+Array entries;
+entries.push_back(kills);
+statistics->set_entries(entries);
+StatisticsServer::get_singleton()->add_statistics(statistics);
 ```
 
 Back to [Statistics](Statistics).

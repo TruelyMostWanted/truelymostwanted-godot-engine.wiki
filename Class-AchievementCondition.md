@@ -18,15 +18,15 @@ A condition of an `Achievement` on the value of a statistic. See [Achievements](
 ## Description
 
 - Compares the value of a statistic of `StatisticsServer` with `value`, for example `enemies_killed >= 500`.
-- The `statistic` is an id of the same `AchievementCatalog` (it gets the catalog prefix) or of any other registered statistic.
-- A statistic that is not registered never meets the condition.
+- The `statistic` is the full id of the statistic, as `StatisticsServer` knows it, including the prefix of its `Statistics.id` (see `StatisticsServer.get_statistic_ids()`).
+- A statistic that is not loaded never meets the condition.
 - `Achievement.match_mode` decides whether one or all conditions must hold.
 
 ## Properties
 
 | Type | Name | Default | Description |
 |---|---|---|---|
-| `StringName` | `statistic` | `&""` | The id of the statistic. |
+| `StringName` | `statistic` | `&""` | The full id of the statistic. A statistic that is not loaded never meets the condition. |
 | `int` | `compare` | `5` (`GREATER_EQUAL`) | How the value of the statistic is compared with `value`. Enum `Comparison`. |
 | `float` | `value` | `0.0` | The value to compare with, the goal of the condition. |
 

@@ -19,7 +19,7 @@ Lists all achievements, grouped by category. See [Achievements](Achievements) fo
 
 - Shows every achievement of `AchievementsServer` as an `AchievementItem`.
 - A title per `Achievement.category`, sorted by `Achievement.order`.
-- Rebuilds when catalogs change.
+- Rebuilds when `Achievements` resources are loaded or unloaded.
 - With a `filter`, also rebuilds on unlocks and resets.
 
 ## Properties

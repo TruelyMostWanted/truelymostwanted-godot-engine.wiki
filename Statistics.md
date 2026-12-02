@@ -8,48 +8,53 @@ Achievements, save files and HUD labels read these numbers.
 **Contents**
 
 1\. [Define a statistic](#define-a-statistic)<br>
-2\. [Change values](#change-values)<br>
-3\. [Read the state](#read-the-state)<br>
-4\. [React to changes](#react-to-changes)<br>
-5\. [Sync with a store](#sync-with-a-store)<br>
-6\. [Saving](#saving)<br>
-7\. [Controls](#controls)<br>
-8\. [Platforms](#platforms)<br>
-9\. [Errors and edge cases](#errors-and-edge-cases)<br>
-10\. [What comes next](#what-comes-next)<br>
-11\. [Measurements](#measurements)<br>
-12\. [See also](#see-also)
+2\. [Load statistics](#load-statistics)<br>
+3\. [Packs and ids](#packs-and-ids)<br>
+4\. [Change values](#change-values)<br>
+5\. [Read the state](#read-the-state)<br>
+6\. [React to changes](#react-to-changes)<br>
+7\. [Sync with a store](#sync-with-a-store)<br>
+8\. [Saving](#saving)<br>
+9\. [Controls](#controls)<br>
+10\. [Platforms](#platforms)<br>
+11\. [Errors and edge cases](#errors-and-edge-cases)<br>
+12\. [See also](#see-also)<br>
+13\. [Measurements](#measurements)
 <!-- /toc -->
 
 ## Define a statistic
 
 - A statistic is a `Statistic` resource with an `id`. The `id` is unique and case-sensitive.
+- Statistics live in a `Statistics` resource: its `entries` are the `Statistic`s, its `id` is the prefix of their ids, its `priority` decides clashes.
 - Set `value_type` to `TYPE_INT` (default) or `TYPE_FLOAT`.
 - Set `default_value`, `min_value`, `max_value`, `step` and `increment_only` as needed.
 - `step` rounds every new value to a multiple (`0.01` for prices, `5` for stacks). `0` is no rounding.
-- Register it once, for example in an autoload, before other code reads it.
 
 Inspector:
 
-- Create a `Statistic` resource in the FileSystem dock and save it as `.tres`.
-- Fill in `id`, `display_name` and `description`.
+- Create a `Statistics` resource in the FileSystem dock and save it as `.tres`.
+- Add `Statistic` entries and fill in `id`, `display_name` and `description`.
 
 GDScript:
 
 ```gdscript
-var kills := Statistic.new()
-kills.id = &"enemies_killed"
+var kills: Statistic = Statistic.new()
+kills.id = &"kills"
 kills.display_name = "Enemies killed"
-StatisticsServer.register_statistic(kills)
+var statistics: Statistics = Statistics.new()
+statistics.entries.append(kills)
+StatisticsServer.add_statistics(statistics)
 ```
 
 C#:
 
 ```csharp
-var kills = new Statistic();
-kills.Id = "enemies_killed";
+Statistic kills = new Statistic();
+kills.Id = "kills";
 kills.DisplayName = "Enemies killed";
-StatisticsServer.RegisterStatistic(kills);
+Statistics statistics = new Statistics();
+statistics.Entries.Add(kills);
+StatisticsServer.AddStatistics(statistics);
 ```
 
 C++ (GDExtension):
@@ -57,16 +62,84 @@ C++ (GDExtension):
 ```cpp
 Ref<Statistic> kills;
 kills.instantiate();
-kills->set_id("enemies_killed");
+kills->set_id("kills");
 kills->set_display_name("Enemies killed");
-StatisticsServer::get_singleton()->register_statistic(kills);
+Ref<Statistics> statistics;
+statistics.instantiate();
+Array entries;
+entries.push_back(kills);
+statistics->set_entries(entries);
+StatisticsServer::get_singleton()->add_statistics(statistics);
 ```
 
-- `register_statistic` returns `ERR_ALREADY_EXISTS` when another object has the same `id`. The same object again is OK.
-- A value saved earlier for this `id` is applied at registration.
-- `unregister_statistic` removes the statistic, but keeps its value in the save file.
+- Nothing registers a statistic on its own. Load a `Statistics` resource before other code reads or changes its values.
+- `add_statistics` returns `ERR_ALREADY_EXISTS` when a resource with the same `id` is loaded, and `ERR_INVALID_PARAMETER` for `null`.
+- A value saved earlier for a full id is applied when a resource defines it.
 
-See [Class-Statistic](Class-Statistic) for all properties.
+See [Class-Statistic](Class-Statistic) and [Class-Statistics](Class-Statistics) for all properties.
+
+## Load statistics
+
+- `load_statistics(path)` reads a `.tres`, a `.res` or a `statistics.json` and adds it. It returns `ERR_FILE_UNRECOGNIZED` if the file is no `Statistics`.
+- `add_statistics(statistics)` adds a resource built in code.
+- `unload_statistics(id)` removes the definitions of a resource. The values stay in memory and in the save file and apply again when a resource defines them.
+- `has_statistics(id)`, `get_statistics(id)` and `get_loaded_ids()` tell which resources are loaded.
+- `has_statistic(id)`, `get_statistic(id)` and `get_statistic_ids()` work with the full ids of the entries.
+
+Project settings:
+
+- With `statistics/enabled`, a running game loads `statistics/definitions` (a `.tres`, `.res` or `statistics.json`) and the save file before its autoloads.
+- Without it, the calls from code work as well. The server does nothing on its own.
+
+GDScript:
+
+```gdscript
+StatisticsServer.statistics_loaded.connect(_on_statistics_loaded)
+StatisticsServer.load_statistics("res://meatpack/statistics.json")
+```
+
+C#:
+
+```csharp
+StatisticsServer.StatisticsLoaded += OnStatisticsLoaded;
+StatisticsServer.LoadStatistics("res://meatpack/statistics.json");
+```
+
+C++ (GDExtension):
+
+```cpp
+StatisticsServer *stats = StatisticsServer::get_singleton();
+stats->connect("statistics_loaded", callable_mp(this, &MyGame::on_statistics_loaded));
+stats->load_statistics("res://meatpack/statistics.json");
+```
+
+## Packs and ids
+
+- A `Statistics` resource with an `id` is a pack: the ids of its entries get the prefix `<id>/`. The resource `meatpack` with the statistic `meat_eaten` gives `meatpack/meat_eaten`.
+- A resource without an `id` adds no prefix.
+- `Statistics.get_prefixed_id(local_id)` returns the full id.
+- Every method of the server and every `AchievementCondition` uses the full id.
+- On the same full id the resource with the higher `priority` wins; on equal priority the one loaded later.
+
+`statistics.json` has the property names of the resources:
+
+```json
+{
+	"id": "meatpack",
+	"priority": 0,
+	"entries": [
+		{ "id": "meat_eaten", "display_name": "Meat eaten", "value_type": "int" }
+	]
+}
+```
+
+- `value_type`: `int`, `float`.
+- `Statistics.to_json()` writes this format, `parse_json(text)` reads it. It returns `ERR_PARSE_ERROR` for text that is no JSON object.
+
+Load packs by hand, or let the engine do it:
+
+- Default: the game calls `load_statistics()` for each pack it accepts.
+- `statistics/auto_load_packs = true` (with `statistics/enabled`): when `PCKPackageServer` mounts a pack, every `statistics.json` in it is loaded; when the pack is unmounted, these `Statistics` are unloaded.
 
 ## Change values
 
@@ -81,32 +154,33 @@ See [Class-Statistic](Class-Statistic) for all properties.
 GDScript:
 
 ```gdscript
-StatisticsServer.add_value(&"enemies_killed")
-StatisticsServer.set_value(&"meters", 3.25)
-print(StatisticsServer.get_value(&"enemies_killed"))
+StatisticsServer.add_value(&"kills")
+StatisticsServer.add_value(&"kills", 2)
+var value: Variant = StatisticsServer.get_value(&"kills")
+print("kills: ", value)
 ```
 
 C#:
 
 ```csharp
-StatisticsServer.AddValue("enemies_killed");
-StatisticsServer.SetValue("meters", 3.25);
-GD.Print(StatisticsServer.GetValue("enemies_killed"));
+StatisticsServer.AddValue("kills");
+StatisticsServer.AddValue("kills", 2);
+Variant value = StatisticsServer.GetValue("kills");
+GD.Print("kills: ", value);
 ```
 
 C++ (GDExtension):
 
 ```cpp
 StatisticsServer *stats = StatisticsServer::get_singleton();
-stats->add_value("enemies_killed");
-stats->set_value("meters", 3.25);
-UtilityFunctions::print(stats->get_value("enemies_killed"));
+stats->add_value("kills");
+stats->add_value("kills", 2);
+UtilityFunctions::print("kills: ", stats->get_value("kills"));
 ```
 
 Rules:
 
-- Values clamp to `min_value` and `max_value`. Changing a limit or the type of a registered statistic clamps the stored value at once and emits `statistic_changed`.
-- If the save file is unreadable, `save()` prints a warning and replaces it.
+- Values clamp to `min_value` and `max_value`.
 - `step` rounds a value before the limits clamp it.
 - `INT` converts a float value by truncation, like `int()`.
 - `INT` adds saturate at the 64-bit integer limits.
@@ -118,36 +192,39 @@ Rules:
 
 - `get_state(id)` returns a `StatisticState`: `id`, `value`, `changed_time` (Unix seconds), `from_sync`.
 - `get_states()` returns all of them, for example to send them to a store.
-- A state is a read-only copy. It does not follow later changes. The server keeps only compact values.
+- A state is a read-only copy. It does not follow later changes.
 - `changed_time` is saved with the value (section `statistics_changed_time`) and restored on load, for a store sync. 0 means it never changed or an older file has no time.
 
 ```gdscript
-var state: StatisticState = StatisticsServer.get_state(&"enemies_killed")
-print(state.value, " ", state.changed_time, " ", state.from_sync)
+var state: StatisticState = StatisticsServer.get_state(&"kills")
+print("state: ", state.value, " changed at ", state.changed_time)
 ```
 
 ```csharp
-StatisticState state = StatisticsServer.GetState("enemies_killed");
-GD.Print(state.Value, " ", state.ChangedTime, " ", state.FromSync);
+StatisticState state = StatisticsServer.GetState("kills");
+GD.Print("state: ", state.Value, " changed at ", state.ChangedTime);
 ```
 
 ```cpp
-Ref<StatisticState> state = StatisticsServer::get_singleton()->get_state("enemies_killed");
-UtilityFunctions::print(state->get_value(), " ", state->get_changed_time(), " ", state->is_from_sync());
+Ref<StatisticState> state = StatisticsServer::get_singleton()->get_state("kills");
+UtilityFunctions::print("state: ", state->get_value(), " changed at ", state->get_changed_time());
 ```
 
 ## React to changes
 
-- `statistic_changed(id, old_value, new_value, from_sync)` is emitted for each change of a value.
-- `statistics_changed()` is emitted when a statistic is registered or unregistered.
-- `loaded()` is emitted after `load()`.
-- `saved()` is emitted after `save()`.
+| Signal | When |
+|---|---|
+| `statistic_changed(id, old_value, new_value, from_sync)` | The value of a statistic changed. |
+| `statistics_loaded(id)` / `statistics_unloaded(id)` | A `Statistics` resource was loaded or unloaded. `id` is the id of the resource. |
+| `loaded()` | After `load()`, also for a missing file. |
+| `saved()` | After `save()`. |
+
+`statistics_loaded` and `statistics_unloaded` replace the old `statistics_changed` signal.
 
 GDScript:
 
 ```gdscript
-func _ready() -> void:
-	StatisticsServer.statistic_changed.connect(_on_statistic_changed)
+StatisticsServer.statistic_changed.connect(_on_statistic_changed)
 
 func _on_statistic_changed(id: StringName, old_value: Variant, new_value: Variant, from_sync: bool) -> void:
 	print(id, ": ", old_value, " -> ", new_value)
@@ -156,10 +233,7 @@ func _on_statistic_changed(id: StringName, old_value: Variant, new_value: Varian
 C#:
 
 ```csharp
-public override void _Ready()
-{
-	StatisticsServer.StatisticChanged += OnStatisticChanged;
-}
+StatisticsServer.StatisticChanged += OnStatisticChanged;
 
 private void OnStatisticChanged(StringName id, Variant oldValue, Variant newValue, bool fromSync)
 {
@@ -204,21 +278,26 @@ StatisticsServer::get_singleton()->sync_value(id, value);
 
 ## Saving
 
-The save file is a `ConfigFile`. It has one section `[statistics]` with one key per `id`, for example `kills=12` and `meters=3.25`. The section `[statistics_changed_time]` has the Unix time of the last change per `id` (only for values that changed). Other sections in the file are kept.
+The statistics have their own save file, `user://statistics.cfg` by default. The server writes it whole and nobody else writes into it. It is a `ConfigFile` with the section `[statistics]` (one key per full id, for example `kills=12`) and the section `[statistics_changed_time]` (Unix time of the last change per id, only for values that changed).
 
 Project settings:
 
 | Setting | Default | Description |
 |---|---|---|
-| `application/achievements/save_path` | `user://achievements.cfg` | Save file. Empty uses the default. |
-| `application/achievements/auto_save` | On Unlock | `On Unlock`, `Interval` or `Never`. |
-| `application/achievements/auto_save_interval` | `60` | Seconds between saves with `Interval`. |
+| `statistics/enabled` | `false` | A running game loads the definitions and the file, saves and loads packs as set below. |
+| `statistics/definitions` | `""` | The `Statistics` resource of the game. |
+| `statistics/values` | `user://statistics.cfg` | Save file. `StatisticsServer.save_path` overrides it. |
+| `statistics/auto_save` | On Unlock | `On Unlock`, `Interval` or `Never`. |
+| `statistics/auto_save_interval` | `60` | Seconds between saves with `Interval`. |
+| `statistics/auto_load_packs` | `false` | Load the `statistics.json` of mounted packs. |
+
+`statistics/enabled` switches on the loading at start, the automatic saves and the pack hooks only. The calls from code work either way.
 
 Auto save modes:
 
-- `AUTO_SAVE_ON_UNLOCK`: saves when an achievement unlocks. Default. Achievements follow in a later issue. Changed statistic values alone are not saved mid-session; call `save()` after important changes or use `Interval`.
-- `AUTO_SAVE_INTERVAL`: saves every `auto_save_interval` seconds.
-- `AUTO_SAVE_NEVER`: never saves on its own. Call `save()` yourself.
+- `AUTO_SAVE_ON_UNLOCK`: saves when an achievement unlocks. Default. Changed statistic values alone are not saved mid-session; call `save()` after important changes or use `Interval`.
+- `AUTO_SAVE_INTERVAL`: saves every `auto_save_interval` seconds when a value changed.
+- `AUTO_SAVE_NEVER`: saves only on `save()` and on quit.
 
 When the game saves:
 
@@ -230,44 +309,53 @@ When the game saves:
 Profiles:
 
 - Set `save_path` on `StatisticsServer` to use another file for a profile, for example `user://profile_2.cfg`.
-- An empty `save_path` uses the project setting.
+- An empty `save_path` uses `statistics/values`.
 - Call `load()` after changing `save_path`.
 
 GDScript:
 
 ```gdscript
 StatisticsServer.save_path = "user://profile_2.cfg"
-StatisticsServer.load()
+var error: Error = StatisticsServer.save()
+print("save: ", error_string(error))
+error = StatisticsServer.load()
+print("load: ", error_string(error))
 ```
 
 C#:
 
 ```csharp
 StatisticsServer.SavePath = "user://profile_2.cfg";
-StatisticsServer.Load();
+Error error = StatisticsServer.Save();
+GD.Print("save: ", error);
+error = StatisticsServer.Load();
+GD.Print("load: ", error);
 ```
 
 C++ (GDExtension):
 
 ```cpp
-StatisticsServer::get_singleton()->set_save_path("user://profile_2.cfg");
-StatisticsServer::get_singleton()->load();
+StatisticsServer *stats = StatisticsServer::get_singleton();
+stats->set_save_path("user://profile_2.cfg");
+stats->save();
+stats->load();
 ```
 
 - `save()` and `load()` return an `Error`.
-- A missing file sets every value to its default, returns `ERR_FILE_NOT_FOUND` without a printed error, and still emits `loaded`.
+- `load()` replaces every value: statistics that are not in the file go back to their `default_value`. Values of ids that no loaded resource defines are kept.
+- A missing file returns `ERR_FILE_NOT_FOUND` without a printed error, and still emits `loaded`.
 - `is_dirty()` returns `true` when a value changed since the last save.
 
 ## Controls
 
 - [Class-StatisticLabel](Class-StatisticLabel) shows one statistic as text.
-- [Class-StatisticsView](Class-StatisticsView) shows all registered statistics in a read-only table.
+- [Class-StatisticsView](Class-StatisticsView) shows all loaded statistics in a read-only table.
 
-Set `statistic` on a `StatisticLabel` to its `id`. The text is not stored in the scene. The label updates itself on changes, on `loaded()` and on translation changes.
+Set `statistic` on a `StatisticLabel` to its full id. The text is not stored in the scene. The label updates itself on `statistic_changed`, `statistics_loaded`, `statistics_unloaded`, `loaded()` and on translation changes.
 
 - `format` default: `"{name}: {value}"`.
 - `{name}` is the translated `display_name`, or the `id` when there is none.
-- `{value}` is the value. It is empty when the `id` is not registered.
+- `{value}` is the value. It is empty when the `id` is not loaded.
 
 ## Platforms
 
@@ -283,26 +371,24 @@ Set `statistic` on a `StatisticLabel` to its `id`. The text is not stored in the
 | Unknown `id` | Error printed, `ERR_DOES_NOT_EXIST`, no change. `get_value` returns `null`. |
 | Value is not a number | `ERR_INVALID_PARAMETER`. |
 | Lower value with `increment_only` | `ERR_INVALID_PARAMETER`, error printed. |
-| Another object with the same `id` | `ERR_ALREADY_EXISTS` on registration. |
+| `Statistics` with an `id` that is loaded | `ERR_ALREADY_EXISTS` on `add_statistics`. |
 | Missing save file | Defaults, `ERR_FILE_NOT_FOUND`, no printed error. |
 
-## What comes next
+## See also
 
-- Achievements use statistics as conditions; with `AUTO_SAVE_ON_UNLOCK` the file is saved when one unlocks ([issue #638](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/638)).
+- [Achievements](Achievements)
+- [Class-Statistic](Class-Statistic), [Class-Statistics](Class-Statistics)
+- [Class-StatisticsServer](Class-StatisticsServer)
+- [Class-StatisticLabel](Class-StatisticLabel)
+- [Class-StatisticsView](Class-StatisticsView)
 
 ## Measurements
 
 | Case | Expected | Measured |
 |---|---|---|
-| `add_value` on one of 1,000 registered statistics | < 5 us | 0.16-0.17 us |
-| `add_value` with a connected `statistic_changed` listener | < 20 us | 0.32-0.33 us |
-| Save + load of 1,000 statistics | < 10 ms | median of 5 runs 8.2 ms (7.7-8.6; save 1.2-2.0, load 5.9-6.7) |
+| `add_value` on a statistic without achievements, 110 achievements on other statistics | 0.241 us (baseline of #652) | 0.175 us |
+| Load of 100 entries from `statistics.json` (parse + add + prefix copies) | 0.781 ms (baseline, achievements catalog) | 1.09 ms |
 
-Machine: AMD Ryzen 9 9900X, 62 GB RAM, Windows 11. Build: Windows editor build with Mono (`target=editor`), measured from GDScript (`Time.get_ticks_usec()`, 100,000 calls per case).
+The load is a bit slower than the baseline: every entry is copied once for the id prefix, and the index is rebuilt.
 
-## See also
-
-- [Class-Statistic](Class-Statistic)
-- [Class-StatisticsServer](Class-StatisticsServer)
-- [Class-StatisticLabel](Class-StatisticLabel)
-- [Class-StatisticsView](Class-StatisticsView)
+Machine: AMD Ryzen 9 9900X, 62 GB RAM, Windows 11. Build: editor mono build (`tests=yes`, not release).

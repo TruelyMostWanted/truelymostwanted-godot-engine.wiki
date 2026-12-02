@@ -10,79 +10,149 @@ It builds on [Statistics](Statistics): conditions read `StatisticsServer` values
 **Contents**
 
 1\. [Define achievements](#define-achievements)<br>
-2\. [The game catalog in the Project Settings](#the-game-catalog-in-the-project-settings)<br>
-3\. [Load catalogs in code](#load-catalogs-in-code)<br>
-4\. [Packs and ids](#packs-and-ids)<br>
-5\. [Unlock and progress](#unlock-and-progress)<br>
-6\. [Signals](#signals)<br>
-7\. [Store sync](#store-sync)<br>
-8\. [Saving](#saving)<br>
-9\. [Controls](#controls)<br>
-10\. [Translation](#translation)<br>
-11\. [Platforms](#platforms)<br>
-12\. [Errors and edge cases](#errors-and-edge-cases)<br>
-13\. [Measurements](#measurements)<br>
-14\. [See also](#see-also)
+2\. [Load achievements](#load-achievements)<br>
+3\. [Packs and ids](#packs-and-ids)<br>
+4\. [Unlock and progress](#unlock-and-progress)<br>
+5\. [Signals](#signals)<br>
+6\. [Store sync](#store-sync)<br>
+7\. [Saving](#saving)<br>
+8\. [Controls](#controls)<br>
+9\. [Translation](#translation)<br>
+10\. [Platforms](#platforms)<br>
+11\. [Errors and edge cases](#errors-and-edge-cases)<br>
+12\. [See also](#see-also)<br>
+13\. [Measurements](#measurements)
 <!-- /toc -->
 
 ## Define achievements
 
 - An `Achievement` resource has an `id`, `display_name`, `description`, `icon` and a list of `AchievementCondition`s.
 - A condition reads one statistic and compares it with `value`: `EQUAL`, `NOT_EQUAL`, `LESS_THAN`, `LESS_EQUAL`, `GREATER_THAN`, `GREATER_EQUAL` (enum `AchievementCondition.Comparison`).
+- The condition names the statistic by its full id: the `id` of its `Statistics` resource, a `/` and the local id (`meatpack/meat_eaten`). A statistic that is not loaded never meets the condition.
 - `match_mode` is `MATCH_ALL` (every condition, default) or `MATCH_ANY` (one is enough).
 - An achievement without conditions unlocks only by code (`unlock()`).
 - `hidden` shows `hidden_text` ("???") instead of name and description until it unlocks.
 - `category` groups and `order` sorts the achievements in an `AchievementView`.
 - `icon_locked` is shown while locked; without it the `icon` is shown darkened.
 
-All definitions of the game live in one `AchievementCatalog`: its `statistics` and its `achievements`.
+All achievements of a game, a mod or a pack live in an `Achievements` resource: its `entries`, its `id` (the prefix) and its `priority`. It holds no statistics: load them as a `Statistics` resource into `StatisticsServer`. No statistic is registered automatically.
 
-## The game catalog in the Project Settings
+## Load achievements
 
-- Open **Project > Project Settings > Achievements**.
-- **Create...** makes a new catalog file (`.tres` or `achievements.json`); **Browse...** chooses an existing one.
-- The path goes to `application/achievements/catalog`. A game loads it at start, before the autoloads.
-- The Inspector below edits the catalog: add statistics and achievements, and the conditions inline. Every change is saved to the file.
+- `load_achievements(path)` reads a `.tres`, a `.res` or an `achievements.json`.
+- `add_achievements(achievements)` adds a resource built in code.
+- Saved unlocks apply, and conditions that already hold unlock when the resource is added.
+- `unload_achievements(id)` removes the resource. The unlock state stays in the save file.
+- `has_achievements(id)`, `get_achievements(id)` and `get_loaded_ids()` tell which resources are loaded.
+- With `achievements/enabled`, a running game loads `achievements/definitions` (a `.tres`, `.res` or `achievements.json`) and the save file before its autoloads.
 
-![Achievements tab in the Project Settings](https://raw.githubusercontent.com/wiki/TruelyMostWanted/truelymostwanted-godot-engine/images/Achievements/settings-tab.png)
-
-## Load catalogs in code
+![Achievements section in Project Settings > General](https://raw.githubusercontent.com/wiki/TruelyMostWanted/truelymostwanted-godot-engine/images/Achievements/settings-general.png)
 
 GDScript:
 
 ```gdscript
+var kills: Statistic = Statistic.new()
+kills.id = &"kills"
+var condition: AchievementCondition = AchievementCondition.new()
+condition.statistic = &"gd_example/kills"
+condition.compare = AchievementCondition.GREATER_EQUAL
+condition.value = 10
+var slayer: Achievement = Achievement.new()
+slayer.id = &"slayer"
+slayer.display_name = "Slayer"
+slayer.conditions = [condition]
+var statistics: Statistics = Statistics.new()
+statistics.id = &"gd_example"
+statistics.entries = [kills]
+var achievements: Achievements = Achievements.new()
+achievements.id = &"gd_example"
+achievements.entries = [slayer]
 AchievementsServer.achievement_unlocked.connect(_on_achievement_unlocked)
-AchievementsServer.load_catalog("res://meatpack/achievements.json")
+StatisticsServer.add_statistics(statistics)
+AchievementsServer.add_achievements(achievements)
 ```
 
 C#:
 
 ```csharp
+Statistic kills = new Statistic();
+kills.Id = "kills";
+AchievementCondition condition = new AchievementCondition();
+condition.Statistic = "gd_example/kills";
+condition.Compare = AchievementCondition.Comparison.GreaterEqual;
+condition.Value = 10;
+Achievement slayer = new Achievement();
+slayer.Id = "slayer";
+slayer.DisplayName = "Slayer";
+slayer.Conditions = new Godot.Collections.Array<AchievementCondition> { condition };
+Statistics statistics = new Statistics();
+statistics.Id = "gd_example";
+statistics.Entries = new Godot.Collections.Array<Statistic> { kills };
+Achievements achievements = new Achievements();
+achievements.Id = "gd_example";
+achievements.Entries = new Godot.Collections.Array<Achievement> { slayer };
 AchievementsServer.AchievementUnlocked += OnAchievementUnlocked;
-AchievementsServer.LoadCatalog("res://meatpack/achievements.json");
+StatisticsServer.AddStatistics(statistics);
+AchievementsServer.AddAchievements(achievements);
 ```
 
 C++ (GDExtension):
 
 ```cpp
-AchievementsServer *achievements = AchievementsServer::get_singleton();
-achievements->connect("achievement_unlocked", callable_mp(this, &MyGame::on_achievement_unlocked));
-achievements->load_catalog("res://meatpack/achievements.json");
+Ref<Statistic> kills;
+kills.instantiate();
+kills->set_id("kills");
+Ref<AchievementCondition> condition;
+condition.instantiate();
+condition->set_statistic("gd_example/kills");
+condition->set_compare(AchievementCondition::GREATER_EQUAL);
+condition->set_value(10.0);
+Ref<Achievement> slayer;
+slayer.instantiate();
+slayer->set_id("slayer");
+slayer->set_display_name("Slayer");
+Array conditions;
+conditions.push_back(condition);
+slayer->set_conditions(conditions);
+Ref<Statistics> statistics;
+statistics.instantiate();
+statistics->set_id("gd_example");
+Array statistic_entries;
+statistic_entries.push_back(kills);
+statistics->set_entries(statistic_entries);
+Ref<Achievements> achievements;
+achievements.instantiate();
+achievements->set_id("gd_example");
+Array achievement_entries;
+achievement_entries.push_back(slayer);
+achievements->set_entries(achievement_entries);
+AchievementsServer *server = AchievementsServer::get_singleton();
+server->connect("achievement_unlocked", callable_mp(this, &MyGame::on_achievement_unlocked));
+StatisticsServer::get_singleton()->add_statistics(statistics);
+server->add_achievements(achievements);
 ```
 
-- `load_catalog(path)` reads a `.tres`/`.res` catalog or an `achievements.json`.
-- `add_catalog(catalog)` adds a catalog built in code.
-- The statistics of a catalog are registered in `StatisticsServer`. A statistic that is already registered stays as it is.
-- Saved statistic values may already meet the conditions: they unlock when the catalog is added.
-- `unload_catalog(id)` removes a catalog and unregisters its statistics. Unlock state and statistic values stay in the save file.
+Load from a file instead:
+
+```gdscript
+AchievementsServer.load_achievements("res://meatpack/achievements.json")
+```
+
+```csharp
+AchievementsServer.LoadAchievements("res://meatpack/achievements.json");
+```
+
+```cpp
+AchievementsServer::get_singleton()->load_achievements("res://meatpack/achievements.json");
+```
 
 ## Packs and ids
 
-- A catalog with an `id` is a pack: its ids get the prefix `<id>/`. The pack `meatpack` with the achievement `meat_master` gives `meatpack/meat_master`.
-- The game catalog has no `id` and no prefix.
-- A condition names a statistic of its own catalog (it gets the prefix) or any other registered statistic, for example one of the game.
-- A second catalog with an `id` that is already loaded is refused (`ERR_ALREADY_EXISTS`).
-- On equal full ids the catalog with the higher `priority` wins; on equal priority the one loaded later.
+- An `Achievements` resource with an `id` is a pack: the ids of its entries get the prefix `<id>/`. The pack `meatpack` with the achievement `meat_master` gives `meatpack/meat_master`.
+- A resource without an `id` adds no prefix.
+- A second resource with an `id` that is already loaded is refused (`ERR_ALREADY_EXISTS`).
+- On the same full id the resource with the higher `priority` wins; on equal priority the one loaded later.
+- Conditions use the full id of the statistic. The statistics can come from the same pack or from the game.
 
 `achievements.json` has the property names of the resources:
 
@@ -90,34 +160,32 @@ achievements->load_catalog("res://meatpack/achievements.json");
 {
 	"id": "meatpack",
 	"priority": 0,
-	"statistics": [
-		{ "id": "meat_eaten", "display_name": "Meat eaten", "value_type": "int" }
-	],
-	"achievements": [
+	"entries": [
 		{
 			"id": "meat_master",
 			"display_name": "Meat master",
 			"description": "Eat 50 pieces of meat.",
 			"icon": "icons/meat.png",
 			"category": "Food",
-			"conditions": [ { "statistic": "meat_eaten", "compare": "greater_equal", "value": 50 } ]
+			"conditions": [ { "statistic": "meatpack/meat_eaten", "compare": "greater_equal", "value": 50 } ]
 		}
 	]
 }
 ```
 
-- `compare`: `equal`, `not_equal`, `less_than`, `less_equal`, `greater_than`, `greater_equal`. `match_mode`: `all`, `any`. `value_type`: `int`, `float`.
-- Icon paths are relative to the JSON file or absolute (`res://`).
-- `AchievementCatalog.to_json()` writes this format, `parse_json(text)` reads it.
+- `compare`: `equal`, `not_equal`, `less_than`, `less_equal`, `greater_than`, `greater_equal`. `match_mode`: `all`, `any`.
+- Icon paths are relative to the JSON file or absolute (`res://`). `parse_json(text, base_dir)` takes the base directory.
+- `Achievements.to_json()` writes this format, `parse_json(text, base_dir)` reads it. It returns `ERR_PARSE_ERROR` for text that is no JSON object.
+- The statistics of the pack come in a `statistics.json` of the same pack (see [Statistics](Statistics)).
 
 Load packs by hand, or let the engine do it:
 
-- Default: the game calls `load_catalog()` for each pack it accepts.
-- `application/achievements/auto_load_packs = true`: when `PCKPackageServer` mounts a pack, every `achievements.json` in it is loaded; when the pack is unmounted, its catalogs are unloaded.
+- Default: the game calls `load_achievements()` for each pack it accepts.
+- `achievements/auto_load_packs = true` (with `achievements/enabled`): when `PCKPackageServer` mounts a pack, every `achievements.json` in it is loaded; when the pack is unmounted, these `Achievements` are unloaded.
 
 ## Unlock and progress
 
-- A change of a statistic checks only the achievements that read it.
+- A change of a statistic checks only the achievements that read it. `AchievementsServer` also checks all when `StatisticsServer` emits `loaded` or `statistics_loaded`.
 - `unlock(id)` unlocks by code. Unlocking twice sends no second signal.
 - `is_unlocked(id)` and `get_unlock_time(id)` (Unix time) tell the state.
 - `get_progress(id)` is met / total conditions (0.0 to 1.0; 1.0 when unlocked).
@@ -127,29 +195,29 @@ Load packs by hand, or let the engine do it:
 GDScript:
 
 ```gdscript
-StatisticsServer.add_value(&"kills", 4)
-var progress: PackedFloat64Array = AchievementsServer.get_condition_progress(&"slayer", 0)
+StatisticsServer.add_value(&"gd_example/kills", 4)
+var progress: PackedFloat64Array = AchievementsServer.get_condition_progress(&"gd_example/slayer", 0)
 print("progress: ", progress[0], " / ", progress[1])
-var state: AchievementState = AchievementsServer.get_state(&"slayer")
+var state: AchievementState = AchievementsServer.get_state(&"gd_example/slayer")
 print("unlocked: ", state.unlocked, " at ", state.unlock_time)
 ```
 
 C#:
 
 ```csharp
-StatisticsServer.AddValue("kills", 4);
-double[] progress = AchievementsServer.GetConditionProgress("slayer", 0);
+StatisticsServer.AddValue("gd_example/kills", 4);
+double[] progress = AchievementsServer.GetConditionProgress("gd_example/slayer", 0);
 GD.Print("progress: ", progress[0], " / ", progress[1]);
-AchievementState state = AchievementsServer.GetState("slayer");
+AchievementState state = AchievementsServer.GetState("gd_example/slayer");
 GD.Print("unlocked: ", state.Unlocked, " at ", state.UnlockTime);
 ```
 
 C++ (GDExtension):
 
 ```cpp
-StatisticsServer::get_singleton()->add_value("kills", 4);
-PackedFloat64Array progress = AchievementsServer::get_singleton()->get_condition_progress("slayer", 0);
-Ref<AchievementState> state = AchievementsServer::get_singleton()->get_state("slayer");
+StatisticsServer::get_singleton()->add_value("gd_example/kills", 4);
+PackedFloat64Array progress = AchievementsServer::get_singleton()->get_condition_progress("gd_example/slayer", 0);
+Ref<AchievementState> state = AchievementsServer::get_singleton()->get_state("gd_example/slayer");
 ```
 
 - `get_state(id)` returns an `AchievementState`, a read-only copy. `get_states()` returns all, for a store sync.
@@ -161,8 +229,10 @@ Ref<AchievementState> state = AchievementsServer::get_singleton()->get_state("sl
 | `achievement_unlocked(id, from_sync)` | An achievement unlocked. |
 | `achievement_progress_changed(id)` | A statistic of a locked achievement changed. |
 | `achievement_reset(id)` | `reset()` locked an achievement. |
-| `catalog_loaded(id)` / `catalog_unloaded(id)` | A catalog was added or removed. |
+| `achievements_loaded(id)` / `achievements_unloaded(id)` | An `Achievements` resource was loaded or unloaded. `id` is the id of the resource. |
 | `loaded` / `saved` | The unlock state was read or written. |
+
+`achievements_loaded` and `achievements_unloaded` replace the old `catalog_loaded` and `catalog_unloaded`.
 
 ## Store sync
 
@@ -172,9 +242,24 @@ Ref<AchievementState> state = AchievementsServer::get_singleton()->get_state("sl
 
 ## Saving
 
-- The unlock times are saved in the statistics save file (`application/achievements/save_path`, default `user://achievements.cfg`), section `achievements`.
-- Saved together with the statistics: on quit, on focus loss and pause, every interval with `Interval`, and on every unlock with `On Unlock` (setting `application/achievements/auto_save`).
+The unlock times have their own save file, `user://achievements.cfg` by default, section `achievements`. The server writes it whole. The statistics are saved in their own file by `StatisticsServer`.
+
+Project settings:
+
+| Setting | Default | Description |
+|---|---|---|
+| `achievements/enabled` | `false` | A running game loads the definitions and the file, saves and loads packs as set below. |
+| `achievements/definitions` | `""` | The `Achievements` resource of the game. |
+| `achievements/states` | `user://achievements.cfg` | Save file. `AchievementsServer.save_path` overrides it. |
+| `achievements/auto_save` | On Unlock | `On Unlock`, `Interval` or `Never`. |
+| `achievements/auto_save_interval` | `60` | Seconds between saves with `Interval`. |
+| `achievements/auto_load_packs` | `false` | Load the `achievements.json` of mounted packs. |
+
+- `achievements/enabled` switches on the loading at start, the automatic saves and the pack hooks only. The calls from code work either way.
+- Saved on quit, on focus loss and pause, every interval with `Interval`, and on every unlock with `On Unlock`.
+- An unlock also saves the statistics file when `statistics/auto_save` is `On Unlock`.
 - `save()` and `load()` do it by hand. Unlocks of packs that are not loaded stay in the file.
+- Set `save_path` on `AchievementsServer` for a profile, then call `load()`.
 
 ## Controls
 
@@ -207,24 +292,25 @@ Ref<AchievementState> state = AchievementsServer::get_singleton()->get_state("sl
 | Situation | Result |
 |---|---|
 | Unknown achievement id | Error printed, `ERR_DOES_NOT_EXIST`, no change. `is_unlocked` is `false`. |
-| Catalog id already loaded | Error printed, `ERR_ALREADY_EXISTS`. |
-| Condition on a statistic that is not registered | Not met; its current value is 0. |
-| Broken `achievements.json` | Error printed, the catalog is not loaded. |
-| Pack unloaded | Its achievements disappear; unlock state and values stay saved. |
+| `Achievements` id already loaded | Error printed, `ERR_ALREADY_EXISTS`. |
+| Condition on a statistic that is not loaded | Not met; its current value is 0. |
+| Broken `achievements.json` | Error printed, the resource is not loaded. |
+| Pack unloaded | Its achievements disappear; unlock state stays saved. |
+
+## See also
+
+- [Statistics](Statistics)
+- [Class-Achievement](Class-Achievement), [Class-Achievements](Class-Achievements), [Class-AchievementCondition](Class-AchievementCondition), [Class-AchievementState](Class-AchievementState)
+- [Class-AchievementsServer](Class-AchievementsServer)
+- [Class-AchievementItem](Class-AchievementItem), [Class-AchievementView](Class-AchievementView), [Class-AchievementProgressBar](Class-AchievementProgressBar), [Class-AchievementPopup](Class-AchievementPopup)
 
 ## Measurements
 
 | Case | Expected | Measured |
 |---|---|---|
-| `add_value` on a statistic without achievements, 110 achievements on other statistics | < 5 us | 0.24 us |
-| `add_value` on a statistic read by 10 locked achievements | < 20 us | 1.03 us |
-| `load_catalog` of 100 entries (50 statistics + 50 achievements, `achievements.json`) | < 10 ms | 0.78 ms (best of 20) |
+| `add_value` on a statistic read by 10 locked achievements | 1.027 us | 1.165 us |
+| Load of 100 entries from `achievements.json` (parse + add + prefix copies) | 0.781 ms (baseline, achievements catalog) | 1.19 ms |
 
-Machine: AMD Ryzen 9 9900X, 62 GB RAM, Windows 11. Build: Windows editor build with Mono (`target=editor`), measured in C++ (`OS::get_ticks_usec()`, 100,000 calls per `add_value` case).
+The load is a bit slower than the baseline: every entry is copied once for the id prefix, and the index is rebuilt.
 
-## See also
-
-- [Statistics](Statistics)
-- [Class-Achievement](Class-Achievement), [Class-AchievementCondition](Class-AchievementCondition), [Class-AchievementCatalog](Class-AchievementCatalog), [Class-AchievementState](Class-AchievementState)
-- [Class-AchievementsServer](Class-AchievementsServer)
-- [Class-AchievementItem](Class-AchievementItem), [Class-AchievementView](Class-AchievementView), [Class-AchievementProgressBar](Class-AchievementProgressBar), [Class-AchievementPopup](Class-AchievementPopup)
+Machine: AMD Ryzen 9 9900X, 62 GB RAM, Windows 11. Build: editor mono build (`tests=yes`, not release).
