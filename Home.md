@@ -119,6 +119,7 @@ Plain `.ini`, `.csv`, `.xml`, `.toml`, `.yaml` and `.json` files load as resourc
 | Data grid: show a data table as a fast table control with sorting, selection, cell editing and own editors | [Data Grid](Data-Table-Grid) | [`DataTableGrid`](Class-DataTableGrid) | done |
 | Data edit: a text control that checks JSON, CSV, INI, XML, YAML and TOML while typing, with error marks and colors | [Data Edit](Data-Edit) | [`DataEdit`](Class-DataEdit) | done |
 | Markdown files: read sections, check links and headings, show as BBCode, edit in the script editor and the Data Tree dock | [Markdown Files](Markdown-Files) | [`Markdown`](Class-Markdown), [`MarkdownSection`](Class-MarkdownSection), [`MarkdownEdit`](Class-MarkdownEdit) | done |
+| Keep comments in YAML: edits in the Data Tree dock and its tables change only the edited line; other edits show a notice and undo restores the text | [Keep Comments in YAML](Keep-Comments-YAML) | [`YAML`](Class-YAML) | done |
 | Tree model of text data formats: JSON, YAML, TOML, INI, XML as one tree of nodes with a round trip | [Data Formats Tree Model](Data-Formats-Tree-Model) | – | done |
 
 ### Resource loading and saving

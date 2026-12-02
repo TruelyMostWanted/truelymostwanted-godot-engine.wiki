@@ -215,7 +215,7 @@ A hand-written file needs only what differs from the defaults. Without `$type`, 
 
 ## Further
 
-- **Limits:** anchors and aliases, merge keys (`<<`), tags other than `!!str`, `!!int`, `!!float`, `!!bool`, `!!null`, complex keys (`?`), tabs in indentation and nesting deeper than 256 levels stop the parsing with an error. `parse_string()`, `stringify()`, `serialize()` and `deserialize()` use the first document only. Comments survive a save only while `data` is unchanged and the text was kept (the editor keeps it, exported games don't).
+- **Limits:** anchors and aliases, merge keys (`<<`), tags other than `!!str`, `!!int`, `!!float`, `!!bool`, `!!null`, complex keys (`?`), tabs in indentation and nesting deeper than 256 levels stop the parsing with an error. `parse_string()`, `stringify()`, `serialize()` and `deserialize()` use the first document only. Comments survive a save only while `data` is unchanged and the text was kept (the editor keeps it, exported games don't). Edits in the Data Tree dock patch only the changed line, see [Keep Comments When Editing YAML](Keep-Comments-YAML).
 - **Platforms:** all, including the Web export: pure parsing code, no threads. `res://` is read-only in exported games; save to `user://` (IndexedDB on the Web). A build with `module_yaml_enabled=no` has no `YAML` class, no `.yaml` loader and no YAML highlighter; check `ClassDB.class_exists("YAML")` in code that must run without it.
 - **Related:** [JSON](JSON) (the same tree, for web services), [TOML](TOML), [Data Schemas](Data-Schemas), [Text Serialization](Text-Serialization).
 - Class reference: [YAML](Class-YAML), [TextDataFile](Class-TextDataFile), [SerializerOptions](Class-SerializerOptions).

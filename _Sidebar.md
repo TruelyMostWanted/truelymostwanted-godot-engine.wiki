@@ -54,6 +54,7 @@
 - [Node Tables](Node-Tables)
 - [Data Edit](Data-Edit)
 - [Markdown Files](Markdown-Files)
+- [Keep Comments in YAML](Keep-Comments-YAML)
 - [Property Filter](Property-Filter)
 - Formats
   - [JSON](JSON)
