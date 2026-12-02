@@ -52,6 +52,7 @@
 - [Overview](Text-Serialization)
 - [Text Files](Text-Files)
 - [Node Tables](Node-Tables)
+- [Data Edit](Data-Edit)
 - [Property Filter](Property-Filter)
 - Formats
   - [JSON](JSON)
@@ -242,6 +243,7 @@
 - [Cutscene](Class-Cutscene)
 - [CutscenePlayer](Class-CutscenePlayer)
 - [DataOperation](Class-DataOperation)
+- [DataEdit](Class-DataEdit)
 - [DataTableArrayIndex](Class-DataTableArrayIndex)
 - [DataTableColumn](Class-DataTableColumn)
 - [DataTableContainer](Class-DataTableContainer)
