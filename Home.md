@@ -229,6 +229,7 @@ File formats that `ResourceLoader.load()` and `ResourceSaver.save()` handle at r
 | Tile coordinate axes: choose the direction of X and Y for every tile shape and layout | [TileSet Coordinate Axes](TileSet-Coordinate-Axes) | [`TileSet`](Class-TileSet), [`TileMapLayer`](Class-TileMapLayer) | done |
 | Pathfinding on a `TileMapLayer`: grid and hexagon maps, walls and costs from custom data | [Tile Map Pathfinding](Tile-Map-Pathfinding) | [`TileMapPathGraph`](Class-TileMapPathGraph), [`TileMapPathGraphOptions`](Class-TileMapPathGraphOptions) | done |
 | Turn single rendering and physics quadrants of a `TileMapLayer` off, with Inspector lists and an editor tint | [Tile Map Quadrants](Tile-Map-Quadrants) | [`TileMapLayer`](Class-TileMapLayer) | done |
+| Skip off-screen 2D items and draw commands, cull before Y-sorting | [2D Rendering Performance](2D-Rendering-Performance) | | done |
 | Debug overlay for the path graph: blocked and expensive cells in the TileMap editor and at runtime, path preview | [Tile Map Path Graph Debug](Tile-Map-Path-Graph-Debug) | [`TileMapPathGraph`](Class-TileMapPathGraph) | done |
 | World-space progress bars: stock `ProgressBar` recipes and a server for hundreds of unit bars | [World-Space Progress Bars](World-Space-Progress-Bars) | [`ProgressBarServer`](Class-ProgressBarServer), [`ProgressBarStyle`](Class-ProgressBarStyle) | done |
 | Sprite sheet: one texture with named regions, editor, auto slice, edit one region in the region editor | [Sprite Sheet](Sprite-Sheet) | [`SpriteSheet`](Class-SpriteSheet) | done |

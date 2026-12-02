@@ -157,6 +157,7 @@
 - [TileSet Coordinate Axes](TileSet-Coordinate-Axes)
 - [Tile Map Pathfinding](Tile-Map-Pathfinding)
 - [Tile Map Quadrants](Tile-Map-Quadrants)
+- [2D Rendering Performance](2D-Rendering-Performance)
 - [Tile Map Path Graph Debug](Tile-Map-Path-Graph-Debug)
 - [World-Space Progress Bars](World-Space-Progress-Bars)
 - [Sprite Sheet](Sprite-Sheet)
