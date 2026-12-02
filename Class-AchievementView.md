@@ -1,0 +1,68 @@
+# AchievementView
+
+Inherits: ScrollContainer
+
+Lists all achievements, grouped by category. See [Achievements](Achievements) for the guide.
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Properties](#properties)<br>
+3\. [Enumerations](#enumerations)<br>
+4\. [Theme Properties](#theme-properties)<br>
+5\. [Example](#example)<br>
+6\. [See also](#see-also)
+<!-- /toc -->
+
+## Description
+
+- Shows every achievement of `AchievementsServer` as an `AchievementItem`.
+- A title per `Achievement.category`, sorted by `Achievement.order`.
+- Rebuilds when catalogs change.
+- With a `filter`, also rebuilds on unlocks and resets.
+
+## Properties
+
+| Type | Name | Default | Description |
+|---|---|---|---|
+| `int` | `filter` | `0` (`FILTER_ALL`) | Which achievements are listed. Enum `FilterMode`. |
+| `int` | `horizontal_scroll_mode` | `0` | Overrides `ScrollContainer.horizontal_scroll_mode`. |
+
+## Enumerations
+
+- `enum FilterMode`: which achievements are listed, set in `filter`.
+  - `FILTER_ALL = 0`: all achievements. Default.
+  - `FILTER_UNLOCKED = 1`: only unlocked achievements.
+  - `FILTER_LOCKED = 2`: only locked achievements.
+
+## Theme Properties
+
+| Type | Name | Default | Description |
+|---|---|---|---|
+| `int` | `separation` | `4` | The space between the rows. |
+
+## Example
+
+```gdscript
+var view := AchievementView.new()
+view.filter = AchievementView.FILTER_LOCKED
+add_child(view)
+```
+
+```csharp
+var view = new AchievementView();
+view.Filter = AchievementView.FilterMode.Locked;
+AddChild(view);
+```
+
+```cpp
+AchievementView *view = memnew(AchievementView);
+view->set_filter(AchievementView::FILTER_LOCKED);
+add_child(view);
+```
+
+## See also
+
+- [Achievements](Achievements)
+- [Class-AchievementItem](Class-AchievementItem), [Class-AchievementsServer](Class-AchievementsServer)

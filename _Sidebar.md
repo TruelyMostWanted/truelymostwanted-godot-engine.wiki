@@ -203,11 +203,21 @@
 
 **Scripting and UI**
 - [Callable Server](Callable-Server)
+- [Achievements](Achievements)
 - [Commands](Commands)
 - [Statistics](Statistics)
 
 ### ClassRef (Class Reference)
 
+- [Achievement](Class-Achievement)
+- [AchievementCatalog](Class-AchievementCatalog)
+- [AchievementCondition](Class-AchievementCondition)
+- [AchievementItem](Class-AchievementItem)
+- [AchievementPopup](Class-AchievementPopup)
+- [AchievementProgressBar](Class-AchievementProgressBar)
+- [AchievementState](Class-AchievementState)
+- [AchievementView](Class-AchievementView)
+- [AchievementsServer](Class-AchievementsServer)
 - [AccessibilityColorScheme](Class-AccessibilityColorScheme)
 - [AccessibilitySettings](Class-AccessibilitySettings)
 - [AccessibilitySettingsServer](Class-AccessibilitySettingsServer)

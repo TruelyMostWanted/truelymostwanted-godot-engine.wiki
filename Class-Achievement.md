@@ -1,0 +1,81 @@
+# Achievement
+
+Inherits: Resource
+
+Definition of one achievement: text, icons and the conditions that unlock it. See [Achievements](Achievements) for the guide.
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Properties](#properties)<br>
+3\. [Enumerations](#enumerations)<br>
+4\. [Example](#example)<br>
+5\. [See also](#see-also)
+<!-- /toc -->
+
+## Description
+
+- An achievement of an `AchievementCatalog`.
+- Unlocks when all or any of its `conditions` hold (`match_mode`), or by code with `AchievementsServer.unlock()`.
+- Holds no state: `AchievementsServer` owns the unlock state.
+- `display_name`, `description`, `hidden_text` and `category` are shown through `Object.tr()`, so they can be translation keys.
+
+## Properties
+
+| Type | Name | Default | Description |
+|---|---|---|---|
+| `StringName` | `id` | `&""` | The id, unique in its catalog. A catalog with an id adds it as a prefix: `meatpack/meat_master`. |
+| `String` | `display_name` | `""` | The name shown to the player. Empty: the id is shown. |
+| `String` | `description` | `""` | The text that tells the player what to do. |
+| `Texture2D` | `icon` | - | The icon. While locked and without `icon_locked`, it is shown darkened. |
+| `Texture2D` | `icon_locked` | - | The icon while locked. Empty: `icon` is shown darkened. |
+| `AchievementCondition[]` | `conditions` | `[]` | The conditions on statistics. Empty: the achievement unlocks only by code. |
+| `int` | `match_mode` | `0` (`MATCH_ALL`) | Whether all or any of the `conditions` must hold. Enum `Match`. |
+| `bool` | `hidden` | `false` | If `true`, a locked achievement shows `hidden_text` instead of its name and description. |
+| `String` | `hidden_text` | `"???"` | The name of a `hidden` achievement while it is locked. |
+| `String` | `category` | `""` | The group in an `AchievementView`. Empty: no group title. |
+| `int` | `order` | `0` | The position in its `category` in an `AchievementView`. Lower first. |
+
+## Enumerations
+
+- `enum Match`: whether all or any condition must hold, set in `match_mode`.
+  - `MATCH_ALL = 0`: every condition must hold. Default.
+  - `MATCH_ANY = 1`: one condition is enough.
+
+## Example
+
+```gdscript
+var slayer := Achievement.new()
+slayer.id = &"slayer"
+slayer.display_name = "Slayer"
+var kills := AchievementCondition.new()
+kills.statistic = &"kills"
+kills.compare = AchievementCondition.GREATER_EQUAL
+kills.value = 500
+slayer.conditions = [kills]
+```
+
+```csharp
+var slayer = new Achievement();
+slayer.Id = "slayer";
+slayer.DisplayName = "Slayer";
+var kills = new AchievementCondition();
+kills.Statistic = "kills";
+kills.Compare = AchievementCondition.Comparison.GreaterEqual;
+kills.Value = 500;
+slayer.Conditions = new Godot.Collections.Array<AchievementCondition> { kills };
+```
+
+```cpp
+Ref<Achievement> slayer;
+slayer.instantiate();
+slayer->set_id("slayer");
+slayer->set_display_name("Slayer");
+slayer->set_match_mode(Achievement::MATCH_ANY);
+```
+
+## See also
+
+- [Achievements](Achievements)
+- [Class-AchievementCondition](Class-AchievementCondition), [Class-AchievementCatalog](Class-AchievementCatalog), [Class-AchievementsServer](Class-AchievementsServer)

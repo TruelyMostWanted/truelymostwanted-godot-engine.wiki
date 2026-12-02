@@ -1,0 +1,55 @@
+# AchievementProgressBar
+
+Inherits: ProgressBar
+
+Shows the progress of one achievement. See [Achievements](Achievements) for the guide.
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Properties](#properties)<br>
+3\. [Example](#example)<br>
+4\. [See also](#see-also)
+<!-- /toc -->
+
+## Description
+
+- With `condition_index` `-1`, the bar shows the met conditions of all conditions.
+- Otherwise the bar shows the current value and the goal of one condition, as `AchievementsServer.get_condition_progress()`.
+- Updates on the server signals, never per frame.
+
+## Properties
+
+| Type | Name | Default | Description |
+|---|---|---|---|
+| `StringName` | `achievement` | `&""` | The full id of the achievement. |
+| `int` | `condition_index` | `-1` | The condition to show, or `-1` for the met conditions of all conditions. |
+
+## Example
+
+```gdscript
+var bar := AchievementProgressBar.new()
+bar.achievement = &"slayer"
+bar.condition_index = 0
+add_child(bar)
+```
+
+```csharp
+var bar = new AchievementProgressBar();
+bar.Achievement = "slayer";
+bar.ConditionIndex = 0;
+AddChild(bar);
+```
+
+```cpp
+AchievementProgressBar *bar = memnew(AchievementProgressBar);
+bar->set_achievement("slayer");
+bar->set_condition_index(0);
+add_child(bar);
+```
+
+## See also
+
+- [Achievements](Achievements)
+- [Class-AchievementItem](Class-AchievementItem), [Class-AchievementsServer](Class-AchievementsServer)
