@@ -4,6 +4,7 @@
 - `CommandServer` parses a line, converts the words to typed values and calls your callable.
 - You define commands as `Command` resources in a `Commands` resource, not in code.
 - `run()` returns a `CommandResult` with `error`, `message` and `value`.
+- Cheat codes (`CheatCode`) run a command line when a sequence of keys or buttons is pressed.
 - Every line is a `/domain [name] [subcommand] parameters...` line.
 - Examples: `/reload` (domain only), `/emote dance`, `/dance` (short value), `/item add torch 20 {self}` (name and placeholder), `/item slot set 1 torch 20 {self}` (name `slot` and subcommand `set`).
 
@@ -18,10 +19,14 @@
 6\. [Help, completion and history](#help-completion-and-history)<br>
 7\. [Output](#output)<br>
 8\. [Chat line and console](#chat-line-and-console)<br>
-9\. [Error codes](#error-codes)<br>
-10\. [Platforms](#platforms)<br>
-11\. [See also](#see-also)<br>
-12\. [Measurements](#measurements)
+9\. [Cheat codes](#cheat-codes)<br>
+&emsp;9.1\. [Project Settings tab "Cheat Codes"](#project-settings-tab-cheat-codes)<br>
+&emsp;9.2\. [From code](#from-code)<br>
+&emsp;9.3\. [When codes listen](#when-codes-listen)<br>
+10\. [Error codes](#error-codes)<br>
+11\. [Platforms](#platforms)<br>
+12\. [See also](#see-also)<br>
+13\. [Measurements](#measurements)
 <!-- /toc -->
 
 ## Syntax
@@ -277,6 +282,101 @@ add_child(chat);
 
 See [Class-CommandLine](Class-CommandLine) and [Class-CommandConsole](Class-CommandConsole). Platforms: the console works everywhere; on mobile the three-finger tap opens it, on the web the log drains on the main thread.
 
+## Cheat codes
+
+![Cheat Codes tab in the Project Settings](https://raw.githubusercontent.com/wiki/TruelyMostWanted/truelymostwanted-godot-engine/images/Commands/cheat-codes-tab.png)
+
+- A cheat code is a sequence of presses that runs a command line: `IDDQD`, or hold Ctrl and type `TRIBLADE2002`.
+- `CheatCode` (Resource): `name`, `steps`, optional `hold`, `step_time`, `command_line`, `once`.
+- `CheatStep` (Resource): one event per kind (`key`, `mouse_button`, `joypad_button`, `joypad_motion`). The kinds are alternatives: Up on the keyboard or Up on the D-pad.
+- A wrong press or a pause longer than `step_time` starts over at step 0 (no fallback to a shorter partial match). Releasing the `hold` step starts over.
+- A full match runs `command_line` with `CommandServer.run(line)`: `KIND_API` commands always run, other kinds need their bit in `enabled_kinds`. Then `cheat_code_matched(code, result)` is emitted.
+- Typical flow: a main-menu code runs `/cheats enable` (an `API` command that adds `KIND_CHEAT`), after that the in-game `CHEAT` commands and hotkeys work.
+
+### Project Settings tab "Cheat Codes"
+
+- Works like the Input Map: type a name, press **Add**. The name fills the **Key** column, one step per character.
+- One row per step, one column per kind (Key, Mouse Button, Joypad Button, Joypad Motion), plus a **Hold** row. **+** on a cell records an event with the Input Map dialog; glyphs come from `InputIconServer`.
+- Buttons of a code: **Add Step**, **Fill From Name**, **Remove**. Below the list: **Command Line**, **Step Time**, **Once**. Every change has undo.
+- Stored in `project.godot` as `cheat_codes/<name>`; `CommandServer` adds these codes on first use.
+
+### From code
+
+```gdscript
+func _ready() -> void:
+	var enable := Command.new()
+	enable.domain = "cheats"
+	enable.subcommand = "enable"
+	enable.kind = Command.KIND_API
+	enable.call_name = &"enable_cheats"
+	var commands := Commands.new()
+	commands.entries = [enable]
+	CallableServer.register_callable(&"enable_cheats", func(_args: Dictionary) -> String:
+		CommandServer.enabled_kinds = CommandServer.enabled_kinds | Command.KIND_CHEAT
+		return "cheats enabled")
+	CommandServer.add_commands(commands)
+
+	var code := CheatCode.new()
+	code.name = "TRIBLADE2002"
+	code.fill_keys_from_name()
+	var hold := CheatStep.new()
+	var ctrl := InputEventKey.new()
+	ctrl.keycode = KEY_CTRL
+	hold.key = ctrl
+	code.hold = hold
+	code.command_line = "/cheats enable"
+	CommandServer.cheat_code_matched.connect(func(matched: CheatCode, result: CommandResult) -> void:
+		print(matched.name, ": ", result.value))
+	CommandServer.add_cheat_code(code)
+```
+
+```csharp
+public override void _Ready()
+{
+    var enable = new Command { Domain = "cheats", Subcommand = "enable", Kind = Command.CommandKind.Api, CallName = "enable_cheats" };
+    var commands = new Commands { Entries = new Godot.Collections.Array<Command> { enable } };
+    CallableServer.RegisterCallable("enable_cheats", Callable.From((Godot.Collections.Dictionary args) =>
+    {
+        CommandServer.EnabledKinds |= Command.CommandKind.Cheat;
+        return "cheats enabled";
+    }));
+    CommandServer.AddCommands(commands);
+
+    var code = new CheatCode { Name = "TRIBLADE2002", CommandLine = "/cheats enable" };
+    code.FillKeysFromName();
+    code.Hold = new CheatStep { Key = new InputEventKey { Keycode = Key.Ctrl } };
+    CommandServer.CheatCodeMatched += (matched, result) => GD.Print(matched.Name, ": ", result.Value);
+    CommandServer.AddCheatCode(code);
+}
+```
+
+```cpp
+// GDExtension
+Ref<CheatCode> code;
+code.instantiate();
+code->set_code_name("TRIBLADE2002");
+code->fill_keys_from_name();
+Ref<InputEventKey> ctrl;
+ctrl.instantiate();
+ctrl->set_keycode(KEY_CTRL);
+Ref<CheatStep> hold;
+hold.instantiate();
+hold->set_key(ctrl);
+code->set_hold(hold);
+code->set_command_line("/cheats enable");
+CommandServer::get_singleton()->add_cheat_code(code);
+```
+
+### When codes listen
+
+- Every input event of a game window goes through the matcher once. Events no code uses cost one hash lookup.
+- Skipped: in the editor, while a `LineEdit` or `TextEdit` has the focus (chat, name fields), and while a `CommandConsole` is open.
+- Mouse motion and touch are never steps. A stick presses at `0.5` of its range and releases below `0.3`; a flip to the other direction releases the first and presses the second.
+- Focus loss of a window or the application drops all holds and progress. A key press in a text field starts every code over without counting. With several windows an event without a window (gamepad) counts once, in the main window.
+- Test input from scripts with `Input.parse_input_event()` and `Input.flush_buffered_events()`; send a new event object per press.
+
+See [Class-CheatCode](Class-CheatCode) and [Class-CheatStep](Class-CheatStep).
+
 ## Error codes
 
 `CommandServer.run()` sets `CommandResult.error`. `CommandResult.message` names the column.
@@ -299,11 +399,11 @@ See [Class-CommandLine](Class-CommandLine) and [Class-CommandConsole](Class-Comm
 - All platforms: GDScript, C# and GDExtension; same syntax and results.
 - Web: single-threaded. `run()` and the callable run on the main thread; the log queue drains on the main thread. History is stored in `user://` only, bounded by `history_size`.
 - Desktop and mobile: same behavior; the file history is in `user://`.
+- Cheat codes: keyboard, mouse buttons and gamepads on every platform. Touch gestures are not steps, so on phones without a keyboard or gamepad a code cannot be entered.
 
 ## See also
 
-- Coming later: cheat codes (#647).
-- Class pages: [Class-Command](Class-Command), [Class-Commands](Class-Commands), [Class-CommandServer](Class-CommandServer), [Class-CommandResult](Class-CommandResult), [Class-CommandLine](Class-CommandLine), [Class-CommandConsole](Class-CommandConsole).
+- Class pages: [Class-Command](Class-Command), [Class-Commands](Class-Commands), [Class-CommandServer](Class-CommandServer), [Class-CommandResult](Class-CommandResult), [Class-CommandLine](Class-CommandLine), [Class-CommandConsole](Class-CommandConsole), [Class-CheatCode](Class-CheatCode), [Class-CheatStep](Class-CheatStep).
 
 ## Measurements
 
@@ -314,3 +414,6 @@ Windows 11, AMD Ryzen 9 9900X, editor build (`target=editor`, debug, optimized),
 | Run `/item add torch 20 {self}` | < 20 us | 2.2 us (C++), 2.7 us (GDScript loop), 5.4 us (C# loop) |
 | 1000 registered commands, resolve | < 5 us | 0.5 us |
 | Tab completion with 1004 registered commands, word `/generated99` | < 2000 us | 408 us |
+| Cheat codes: event no code uses, 0 / 50 codes (C++ matcher) | < 0.1 us | 0.033 us / 0.035 us |
+| Cheat codes: event that advances 50 codes (C++ matcher) | < 1 us | 0.20 us |
+| Cheat codes: script event with 50 codes vs 0 codes (`parse_input_event` + flush) | < +1 us | GDScript +0.19 us unused, +0.51 us advancing; C# +0.23 us, +0.33 us |

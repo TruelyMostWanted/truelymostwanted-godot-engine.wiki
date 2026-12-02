@@ -218,6 +218,8 @@
 - [AchievementState](Class-AchievementState)
 - [AchievementView](Class-AchievementView)
 - [AchievementsServer](Class-AchievementsServer)
+- [CheatStep](Class-CheatStep)
+- [CheatCode](Class-CheatCode)
 - [AccessibilityColorScheme](Class-AccessibilityColorScheme)
 - [AccessibilitySettings](Class-AccessibilitySettings)
 - [AccessibilitySettingsServer](Class-AccessibilitySettingsServer)
