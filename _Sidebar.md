@@ -193,6 +193,7 @@
 - [Seeds](Seeds)
 
 **Performance**
+- [Array Capacity](Array-Capacity)
 - [Performance Recorder](Performance-Recorder)
 
 **Editor**
