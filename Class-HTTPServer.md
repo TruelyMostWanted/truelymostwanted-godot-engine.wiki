@@ -1,0 +1,85 @@
+# HTTPServer
+
+**Inherits:** RefCounted < Object
+
+A small HTTP server for plain HTTP, polled by the engine every frame.
+
+Guide: [[HTTP-Server]].
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+5\. [Enumerations](#enumerations)<br>
+6\. [Property descriptions](#property-descriptions)<br>
+7\. [Method descriptions](#method-descriptions)<br>
+8\. [Example](#example)
+<!-- /toc -->
+
+## Description
+[HTTPServer] answers HTTP/1.0 and HTTP/1.1 requests on one port, for example OAuth callbacks, local tool APIs or a remote control from a phone on the same network. It is built on [TCPServer]. Every answer closes its connection (`Connection: close`); a body is read only with `Content-Length`.
+
+Register a handler per method and path with `add_route`. A handler receives an [HTTPServerRequest] and an [HTTPServerResponse] and answers with `HTTPServerResponse.send` or its variants. It may keep the response and send later. Requests that match no route go to `request_received`, or get `404` if nothing is connected to it.
+
+While the server listens, the engine polls it once per frame after `MainLoop._process`. All listening servers share a budget of 2 ms per frame; a running handler is never cut. Handlers and `poll` run on the main thread only. In C++ and GDExtension, hold the server in a `Ref`.
+
+Security: binds to `127.0.0.1` by default and serves only requests whose `Host` header is in `allowed_hosts`. No TLS.
+
+Not available on the web: `listen` returns `ERR_UNAVAILABLE`, `is_available` returns `false`.
+
+## Properties
+| Type | Name | Default |
+|---|---|---|
+| PackedStringArray | allowed_hosts | `PackedStringArray("localhost", "127.0.0.1")` |
+| int | max_body_size | `1048576` |
+| int | max_connections | `32` |
+| int | max_header_size | `8192` |
+| float | request_timeout | `10.0` |
+| float | response_timeout | `30.0` |
+
+## Methods
+| Return | Method |
+|---|---|
+| void | `add_route(method: HTTPClient.Method, pattern: String, callable: Callable)` |
+| int (Error) | `listen(port: int, bind_address: String = "127.0.0.1")` |
+| void | `poll()` |
+| void | `remove_route(method: HTTPClient.Method, pattern: String)` |
+| void | `stop()` |
+| int | `get_local_port() const` |
+| bool | `is_available() static` |
+
+## Signals
+- `request_failed(remote_address: String, status_code: int)`
+- `request_received(request: HTTPServerRequest, response: HTTPServerResponse)`
+
+## Enumerations
+None.
+
+## Property descriptions
+- **allowed_hosts**: host names a request's `Host` header may have, compared without case and without the port. Other requests get `403`. An empty array turns the check off.
+- **max_body_size**: largest request body in bytes. A larger `Content-Length` gets `413` before the body is read.
+- **max_connections**: connections served at the same time. Further clients wait in the listen backlog.
+- **max_header_size**: largest request line plus headers in bytes. Larger gets `431`.
+- **request_timeout**: seconds from accepting a connection until the request is complete (`408` if slower), and from `send` until the answer is written. Must be above `0`.
+- **response_timeout**: seconds from calling a handler until it sends; then the server answers `500`. `0` turns it off.
+
+## Method descriptions
+- **add_route**: calls the callable for every request with the method whose path matches the pattern. `{name}` segments match one non-empty segment and go to `HTTPServerRequest.parameters`. A second call with the same method and pattern replaces the handler. HEAD uses the GET route unless a HEAD route exists. Other methods on a matching path get `405` with `Allow`, except OPTIONS, which goes to `request_received`. If the callable fails, the server answers `500`.
+- **get_local_port**: returns the listening port, or `0` if not listening. After `listen(0)` it is the port the system chose.
+- **is_available**: `false` on the web, `true` elsewhere.
+- **listen**: starts listening on the port (`0` = system choice) and the bind address (an IP or `"*"` for every interface). Returns `ERR_ALREADY_IN_USE` if already listening, `ERR_UNAVAILABLE` on the web, or the error of `TCPServer.listen`. Prints a warning for a non-loopback address while `allowed_hosts` has its default.
+- **poll**: accepts, reads, calls handlers and writes. The engine calls it every frame, so only call it yourself for an answer within the same frame. No time budget. Main thread only.
+- **remove_route**: removes the route for the method and pattern.
+- **stop**: stops listening and closes every connection. Later `send` calls return `ERR_UNAVAILABLE`. The server also stops when its last reference is dropped.
+
+## Example
+See [[HTTP-Server]]. Callback from the test project:
+
+<!-- embed: godot-project/http-server/scripts/gd/Example.gd#L34-L35 -->
+
+<!-- embed: godot-project/http-server/scripts/cs/Example.cs#L43-L47 -->
+
+Issue: #687
