@@ -1,0 +1,66 @@
+# PhysicsIntersectRaysResult2D
+
+**Inherits:** RefCounted < Object
+
+Stores the results of a batch of ray intersection queries.
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Property descriptions](#property-descriptions)<br>
+5\. [Method descriptions](#method-descriptions)<br>
+6\. [Measurements](#measurements)
+<!-- /toc -->
+
+## Description
+This class contains the intersection information produced by `PhysicsDirectSpaceState2D.intersect_rays_into()`. Entry `i` of every array belongs to ray `i`. Rays that hit nothing hold the miss value given in each property description. The `RID` of the colliding object is only available through `get_collider_rid()`.
+
+Guide: [[Physics-Intersect-Rays]]. For a single ray, see `PhysicsIntersectRayResult2D`.
+
+- Create this object once and reuse it. Every call resizes all arrays and rewrites every entry.
+- Read the arrays after the call; do not keep them across calls.
+- Only `intersect_rays_into()` writes this object, on the calling thread.
+
+## Properties
+| Type | Name | Default |
+|---|---|---|
+| PackedInt64Array | collider_ids | `PackedInt64Array()` |
+| PackedInt32Array | collider_shapes | `PackedInt32Array()` |
+| int | hit_count | `0` |
+| PackedByteArray | hits | `PackedByteArray()` |
+| PackedVector2Array | normals | `PackedVector2Array()` |
+| PackedVector2Array | positions | `PackedVector2Array()` |
+
+## Methods
+| Return | Method |
+|---|---|
+| Object | `get_collider(ray_index: int) const` |
+| int | `get_collider_id(ray_index: int) const` |
+| RID | `get_collider_rid(ray_index: int) const` |
+| int | `get_collider_shape(ray_index: int) const` |
+| Vector2 | `get_normal(ray_index: int) const` |
+| Vector2 | `get_position(ray_index: int) const` |
+| bool | `is_hit(ray_index: int) const` |
+
+## Property descriptions
+- **collider_ids**: ID of the colliding object per ray, `0` for a miss. Bodies that exist only on the physics server also have `0`; use `hits` to tell a miss from a hit.
+- **collider_shapes**: shape index per ray, `0` for a miss.
+- **hit_count**: rays that hit in the last `intersect_rays_into()` call.
+- **hits**: one byte per ray, `1` for a hit, `0` for a miss.
+- **normals**: normal per ray, `Vector2(0, 0)` for a miss.
+- **positions**: intersection point per ray in global coordinates, `Vector2(0, 0)` for a miss.
+
+## Method descriptions
+- **get_collider(ray_index)**: colliding object, or `null` on a miss or when it no longer exists. Out of range: error, `null`.
+- **get_collider_id(ray_index)**: object ID, `0` on a miss. Out of range: error, same value.
+- **get_collider_rid(ray_index)**: `RID`, invalid on a miss. Out of range: error, same value.
+- **get_collider_shape(ray_index)**: shape index, `0` on a miss. Out of range: error, same value.
+- **get_normal(ray_index)**: normal, `Vector2(0, 0)` on a miss. Out of range: error, same value.
+- **get_position(ray_index)**: intersection point, `Vector2(0, 0)` on a miss. Out of range: error, same value.
+- **is_hit(ray_index)**: `true` if the ray hit a shape. Out of range: error, `false`.
+
+## Measurements
+<!-- Pending: see Physics-Intersect-Rays. -->
