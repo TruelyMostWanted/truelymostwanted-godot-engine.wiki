@@ -149,7 +149,7 @@ coordinates.trim_excess()
 
 **C#**
 
-There is no C# API for this. C# marshals a packed array to a `T[]` (`byte[]`, `int[]`, `Vector2[]`, ...), so there is no wrapper that could carry a capacity.
+There is no C# API for this. C# marshals a packed array to a `T[]` (`byte[]`, `int[]`, `Vector2[]`, ...), and the read-only [`PackedArray<T>`](Packed-Array-Views) view carries no capacity.
 
 **C++ (GDExtension)**
 

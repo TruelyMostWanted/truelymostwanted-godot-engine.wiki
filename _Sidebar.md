@@ -194,6 +194,7 @@
 
 **Performance**
 - [Array Capacity](Array-Capacity)
+- [Packed Array Views](Packed-Array-Views)
 - [Performance Recorder](Performance-Recorder)
 
 **Editor**

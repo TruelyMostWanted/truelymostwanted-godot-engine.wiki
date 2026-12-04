@@ -191,6 +191,8 @@ long[] hpValues = units.GetColumnValues(hpColumn).AsInt64Array();
 GD.Print("All hp: ", string.Join(", ", hpValues));
 ```
 
+In C#, `AsInt64Array()` copies the column. To read it without a copy, see [Packed Array Views](Packed-Array-Views).
+
 A packed column is shared with the table until the column changes next (that change copies it once while you hold the array); an `Array` column is always a copy. This is the fast path for game code that reads many values per frame.
 
 A text column is decoded into a new array on every call, so read it once and keep the result.
