@@ -132,6 +132,7 @@ Plain `.ini`, `.csv`, `.xml`, `.toml`, `.yaml` and `.json` files load as resourc
 | Fast loader lookup through an index by extension | [Loader Index](Loader-Index) | [`ResourceLoader`](Class-ResourceLoader), [`ResourceFormatLoader`](Class-ResourceFormatLoader) | done |
 | Register a file format with one call | [Simple Resource Formats](Simple-Resource-Formats) | [`ResourceLoader`](Class-ResourceLoader), [`ResourceSaver`](Class-ResourceSaver) | done |
 | Load and save results with error code and message; C# `TryLoad<T>` | [Load Results](Load-Results) | [`ResourceLoadResult`](Class-ResourceLoadResult), [`ResourceSaveResult`](Class-ResourceSaveResult), [`ResourceLoader`](Class-ResourceLoader), [`ResourceSaver`](Class-ResourceSaver) | done |
+| Save a resource on a thread: the file is written and replaced off the frame, with progress and a result; `ResourceSaver.save_threaded_request()` | [Threaded Saving](Threaded-Saving) | [`SaveRequest`](Class-SaveRequest), [`ResourceSaver`](Class-ResourceSaver) | done |
 | Load requests: one progress for resources, manifests, preloads, scenes and spawns in slices, custom steps; observers for bars, labels and corner indicators; boot, level change, streaming and Web examples | [Load Requests](Load-Requests) | [`LoadRequest`](Class-LoadRequest), [`LoadRequestObserver`](Class-LoadRequestObserver) | done |
 | Resource paths and cache modes: which instance `load()` returns, `take_over_path()`, saver flags; loader and saver virtuals | [Resource Paths](Resource-Paths) | [`ResourceLoader`](Class-ResourceLoader), [`ResourceSaver`](Class-ResourceSaver), [`ResourceFormatLoader`](Class-ResourceFormatLoader), [`ResourceFormatSaver`](Class-ResourceFormatSaver) | done |
 | Resource database and preload lists | [Resource Database](Resource-Database) | [`ResourceDatabase`](Class-ResourceDatabase), [`Preloads`](Class-Preloads) | done |
@@ -272,6 +273,7 @@ File formats that `ResourceLoader.load()` and `ResourceSaver.save()` handle at r
 | Feature | Guide | Classes | Status |
 |---|---|---|---|
 | HTTP requests as resources with placeholders and typed responses | [HTTP Requests](HTTP-Requests) | [`HTTPRequestTarget`](Class-HTTPRequestTarget), [`HTTPResponse`](Class-HTTPResponse), [`HTTPRequest`](Class-HTTPRequest) | done |
+| HTTP server: answer plain HTTP requests from the game or the editor, polled by the engine, with routes, limits and a Host check | [HTTP Server](HTTP-Server) | [`HTTPServer`](Class-HTTPServer), [`HTTPServerRequest`](Class-HTTPServerRequest), [`HTTPServerResponse`](Class-HTTPServerResponse) | done |
 
 ### Random
 
@@ -283,6 +285,7 @@ File formats that `ResourceLoader.load()` and `ResourceSaver.save()` handle at r
 
 | Feature | Guide | Classes | Status |
 |---|---|---|---|
+| Batched ray queries: cast many rays in one call in 3D and 2D, results in reusable arrays (`intersect_rays_into()`) | [Physics Intersect Rays](Physics-Intersect-Rays) | [`PhysicsIntersectRaysResult3D`](Class-PhysicsIntersectRaysResult3D), [`PhysicsIntersectRaysResult2D`](Class-PhysicsIntersectRaysResult2D) | done |
 | Per-frame performance metrics to a ring buffer and CSV; summary statistics, hitches and performance budgets | [Performance Recorder](Performance-Recorder) | [`PerformanceRecorder`](Class-PerformanceRecorder), [`PerformanceRecordingProfile`](Class-PerformanceRecordingProfile), [`PerformanceSummary`](Class-PerformanceSummary), [`PerformanceBudget`](Class-PerformanceBudget) | done |
 
 ### Editor
