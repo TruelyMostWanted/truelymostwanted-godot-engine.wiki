@@ -2,7 +2,7 @@
 
 Anisotropic filtering, mipmap bias, decal and projector filters and the 2D texture options: `TextureSettingsServer` stores the player's choice in `user://` and pushes it to the root viewport before the main scene loads. It is one of the [settings servers](Settings-Servers); texture streaming has its own: [Texture Streaming Settings](Texture-Streaming-Settings).
 
-To follow along, open the folder `texture-settings/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/texture-settings): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`pixel_art_textures.tres`).
+To follow along, open the folder `texture-settings/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/texture-settings): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`pixel_art_textures.tres`).
 
 <!-- toc -->
 **Contents**

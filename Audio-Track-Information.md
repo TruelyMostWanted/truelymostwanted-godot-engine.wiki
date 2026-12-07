@@ -2,7 +2,7 @@
 
 Every `AudioStream` now carries the track information of its file: title, artist, album, track number, year, genre, a cover image and more, plus the format (sample rate, channels, bitrate, codec). The values come from the tags inside MP3, WAV, Ogg Vorbis and Opus files. With `AudioStream.load_info(path)` you read them without loading the audio, which is what a music library list needs.
 
-To follow along, open the folder `audio-track-information/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/audio-track-information): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`night_drive.png`, `night_drive.wav`, `test/`).
+To follow along, open the folder `audio-track-information/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/audio-track-information): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`night_drive.png`, `night_drive.wav`, `test/`).
 
 <!-- toc -->
 **Contents**
@@ -517,7 +517,7 @@ Issues: #363, #505
 
 ## Measurements
 
-Windows 11, editor build, 2026-11-27. 100 generated MP3 files (ID3v2.3 tag with a 500×500 JPEG cover, 40 audio frames each), 2 runs. Script: `godot-custom-build-project/godot-project/audio-track-information/scripts/gd/measure_track_info.gd`.
+Windows 11, editor build, 2026-11-27. 100 generated MP3 files (ID3v2.3 tag with a 500×500 JPEG cover, 40 audio frames each), 2 runs. Script: `godot-custom-build-project/unit-tests/audio-track-information/scripts/gd/measure_track_info.gd`.
 
 | Measurement | Run 1 (ms per file) | Run 2 (ms per file) |
 |---|---|---|

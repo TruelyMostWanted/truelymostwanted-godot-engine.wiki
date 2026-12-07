@@ -2,7 +2,7 @@
 
 YAML is the format for nested data that people write by hand: enemy lists, dialogue, configuration with lists inside lists. A `.yaml` or `.yml` file in your project loads as a `YAML` resource. The format comes from the `yaml` module, which is part of every build unless it is turned off. For the other text formats, see [Text Serialization](Text-Serialization).
 
-To follow along, open the folder [`yaml`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/yaml) of the test project: `resources/enemies.yaml` is the file of this page, and `scenes/example_gd.tscn` runs the snippets below.
+To follow along, open the folder [`yaml`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/yaml) of the test project: `resources/enemies.yaml` is the file of this page, and `scenes/example_gd.tscn` runs the snippets below.
 
 <!-- toc -->
 **Contents**
@@ -219,6 +219,6 @@ A hand-written file needs only what differs from the defaults. Without `$type`, 
 - **Platforms:** all, including the Web export: pure parsing code, no threads. `res://` is read-only in exported games; save to `user://` (IndexedDB on the Web). A build with `module_yaml_enabled=no` has no `YAML` class, no `.yaml` loader and no YAML highlighter; check `ClassDB.class_exists("YAML")` in code that must run without it.
 - **Related:** [JSON](JSON) (the same tree, for web services), [TOML](TOML), [Data Schemas](Data-Schemas), [Text Serialization](Text-Serialization).
 - Class reference: [YAML](Class-YAML), [TextDataFile](Class-TextDataFile), [SerializerOptions](Class-SerializerOptions).
-- Test project: [`yaml`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/yaml)
+- Test project: [`yaml`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/yaml)
 
 Issues: #155, #268, #278

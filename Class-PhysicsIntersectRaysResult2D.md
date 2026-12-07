@@ -63,4 +63,4 @@ Guide: [[Physics-Intersect-Rays]]. For a single ray, see `PhysicsIntersectRayRes
 - **is_hit(ray_index)**: `true` if the ray hit a shape. Out of range: error, `false`.
 
 ## Measurements
-<!-- Pending: see Physics-Intersect-Rays. -->
+Timings per backend and language, and the read-path advice, are in the [Measurements of Physics-Intersect-Rays](Physics-Intersect-Rays#measurements). In C#, the array properties allocate a new managed array per access (13,048 bytes per call for 1,000 rays in 3D, 9,048 bytes in 2D); the indexed methods allocate 0 bytes (#685).

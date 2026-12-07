@@ -2,7 +2,7 @@
 
 Change scenes behind a screen that fades in, loads the next scene in the background, shows progress and tips, and fades out over the new scene. Design the screen like any scene (background, logo, progress bar), then call `SceneTree.change_scene_with_transition()`. The same screens work as a boot splash after the engine image.
 
-To follow along, open the folder `scene-transitions/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/scene-transitions): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order: `resources/loading_screen.tscn` is the loading screen of this page.
+To follow along, open the folder `scene-transitions/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/scene-transitions): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order: `resources/loading_screen.tscn` is the loading screen of this page.
 
 Classes: [TransitionScreen](Class-TransitionScreen), [LoadingScreen](Class-LoadingScreen), [SplashScreen](Class-SplashScreen), [LoadRequest](Class-LoadRequest), [LoadRequestObserver](Class-LoadRequestObserver).
 

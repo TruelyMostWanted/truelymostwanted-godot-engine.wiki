@@ -90,6 +90,7 @@ Expected values are the bench plan's estimates; measured values are medians on t
 | save 64 MiB | ~150-400 ms | 1475 ms |
 | call 64 MiB | save() minus ~60-200 ms | 958.5 ms |
 | finished 64 MiB | save() ± 20 ms | 1549 ms |
+| editor: `<path>.tmp` under `res://` (FileSystem dock, import, console) | skipped by the scan (extension outside `valid_extensions`, read from the code) | not measured |
 | plain `save()` per call (small graph) | < 1 µs guard overhead | 371.8 µs per call (guard not separable) |
 
 - Byte identity with `save()`: `.res` at 1, 8 and 64 MiB: identical (true).

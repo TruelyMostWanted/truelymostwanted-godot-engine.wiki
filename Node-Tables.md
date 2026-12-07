@@ -147,7 +147,7 @@ table->set_value("Hud", "visible", false);
 level->apply_node_table(table);
 ```
 
-Test project: [`node-tables`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/node-tables) (Example and Test in GDScript and C#).
+Test project: [`node-tables`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/node-tables) (Example and Test in GDScript and C#).
 
 ## Platforms
 

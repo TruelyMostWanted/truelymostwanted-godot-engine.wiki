@@ -80,8 +80,8 @@ private void OnItem(HttpServerRequest request, HttpServerResponse response)
 ## Example
 See [[HTTP-Server]]. Callback from the test project:
 
-<!-- embed: godot-project/http-server/scripts/gd/Example.gd#L34-L35 -->
+<!-- embed: guides/http-server/scripts/gd/Example.gd#L34-L35 -->
 
-<!-- embed: godot-project/http-server/scripts/cs/Example.cs#L43-L47 -->
+<!-- embed: guides/http-server/scripts/cs/Example.cs#L43-L47 -->
 
 Issue: #687

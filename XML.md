@@ -2,7 +2,7 @@
 
 XML is the format for documents with attributes and for data exchanged with other systems: level files from a level editor, dialogue from a writing tool, feeds. A `.xml` file in your project loads as an `XML` resource, and `XMLElement` reads and changes its element tree. For writing very large files piece by piece, use [XMLWriter](Class-XMLWriter). For the other text formats, see [Text Serialization](Text-Serialization).
 
-To follow along, open the folder [`xml`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/xml) of the test project: `resources/level.xml` is the file of this page, and `scenes/example_gd.tscn` runs the snippets below.
+To follow along, open the folder [`xml`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/xml) of the test project: `resources/level.xml` is the file of this page, and `scenes/example_gd.tscn` runs the snippets below.
 
 <!-- toc -->
 **Contents**
@@ -256,6 +256,6 @@ See [Data Tables: Key types per format](Data-Tables#key-types-per-format).
 - **Platforms:** all, including the Web export: pure parsing code, no threads. `res://` is read-only in exported games; save to `user://` (IndexedDB on the Web).
 - **Related:** [Data Schemas](Data-Schemas), [Text Serialization](Text-Serialization).
 - Class reference: [XML](Class-XML), [XMLElement](Class-XMLElement), [XMLWriter](Class-XMLWriter), [TextDataFile](Class-TextDataFile), [SerializerOptions](Class-SerializerOptions).
-- Test project: [`xml`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/xml)
+- Test project: [`xml`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/xml)
 
 Issues: #5, #73, #268, #278

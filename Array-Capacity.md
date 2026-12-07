@@ -210,7 +210,7 @@ In C++, `trim_excess()` on an array that shares its memory with a copy makes its
 - Godot's [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) class page. This fork adds `capacity`, `reserve()`, `trim_excess()` and `copy_of()` to it. There is no own class page.
 - Godot's packed array class pages, for example [PackedByteArray](https://docs.godotengine.org/en/stable/classes/class_packedbytearray.html). This fork adds `capacity`, `reserve()` and `trim_excess()` to all ten. There are no own class pages.
 - Issues [#661](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/661) (`Array`) and [#662](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/662) (packed arrays), concept [#644](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/644).
-- Engine files: `core/variant/array.cpp`, `core/templates/cowdata.h`, `modules/mono/glue/GodotSharp/GodotSharp/Core/Array.cs`. Packed arrays: `core/variant/variant_call.cpp`, `core/variant/variant_setget.h`, unit test `tests/core/variant/test_packed_array_capacity.cpp`. Test project: folder `godot-project/array-capacity`.
+- Engine files: `core/variant/array.cpp`, `core/templates/cowdata.h`, `modules/mono/glue/GodotSharp/GodotSharp/Core/Array.cs`. Packed arrays: `core/variant/variant_call.cpp`, `core/variant/variant_setget.h`, unit test `tests/core/variant/test_packed_array_capacity.cpp`. Test project: folder `guides/array-capacity`.
 
 ### Platforms
 
@@ -218,7 +218,7 @@ All platforms. On the web the memory is small: reserve only what you need, and c
 
 ### Measurements
 
-Expected values first, then the measured values next to them. The benchmark runs in the test project `godot-project/array-capacity`.
+Expected values first, then the measured values next to them. The benchmark runs in the test project `guides/array-capacity`.
 
 Machine: AMD Ryzen 9 9900X, 62 GB RAM, Windows 11. Build: Windows editor (`target=editor`) with Mono, headless. Median of 30 runs after 5 warm-up runs, N = 100,000 `int` appends.
 

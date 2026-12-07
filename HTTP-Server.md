@@ -77,12 +77,12 @@ void MyNode::_ready() {
 Full example from the test project, the snippets above in order (it answers its own request once and quits):
 
 GDScript:
-<!-- embed: godot-project/http-server/scripts/gd/Example.gd#L5-L35 -->
+<!-- embed: guides/http-server/scripts/gd/Example.gd#L5-L35 -->
 
 C#:
-<!-- embed: godot-project/http-server/scripts/cs/Example.cs#L8-L47 -->
+<!-- embed: guides/http-server/scripts/cs/Example.cs#L8-L47 -->
 
-Test project folder: [http-server](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/http-server) (scenes `example_gd`, `example_cs`; API tests `test_gd`, `test_cs`).
+Test project folder: [http-server](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/http-server) (scenes `example_gd`, `example_cs`; API tests `test_gd`, `test_cs`).
 
 ## Further
 - Security: the server binds to `127.0.0.1` by default and serves only requests whose `Host` header is in `allowed_hosts`. A non-loopback bind is for trusted networks only; there is no per-client limit and no TLS (TLS is out of scope, see #688).

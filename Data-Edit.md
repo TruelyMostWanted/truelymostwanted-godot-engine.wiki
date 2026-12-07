@@ -54,7 +54,7 @@ edit.text = '{ "name": "Castle", "units": [1, 2, }'
 edit.check()
 print("State: ", edit.get_check_state(), " line ", edit.get_error_line(), ": ", edit.get_error_message())
 ```
-<sub>[`godot-project/data-edit/scripts/gd/Example.gd`, lines 8-13](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/main/godot-project/data-edit/scripts/gd/Example.gd#L8-L13)</sub>
+<sub>[`guides/data-edit/scripts/gd/Example.gd`, lines 8-13](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/main/guides/data-edit/scripts/gd/Example.gd#L8-L13)</sub>
 
 **C#**
 ```csharp
@@ -65,7 +65,7 @@ edit.Text = "{ \"name\": \"Castle\", \"units\": [1, 2, }";
 edit.Check();
 GD.Print("State: ", edit.GetCheckState(), " line ", edit.GetErrorLine(), ": ", edit.GetErrorMessage());
 ```
-<sub>[`godot-project/data-edit/scripts/cs/Example.cs`, lines 12-17](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/main/godot-project/data-edit/scripts/cs/Example.cs#L12-L17)</sub>
+<sub>[`guides/data-edit/scripts/cs/Example.cs`, lines 12-17](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/main/guides/data-edit/scripts/cs/Example.cs#L12-L17)</sub>
 
 **C++ (GDExtension)**
 ```cpp
@@ -85,13 +85,13 @@ Lines and columns are 1-based. `check()` is synchronous; without it, the check r
 ```gdscript
 edit.checked.connect(func(state: DataEdit.CheckState) -> void: print("Checked: ", state))
 ```
-<sub>[`godot-project/data-edit/scripts/gd/Example.gd`, lines 16-16](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/main/godot-project/data-edit/scripts/gd/Example.gd#L16-L16)</sub>
+<sub>[`guides/data-edit/scripts/gd/Example.gd`, lines 16-16](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/main/guides/data-edit/scripts/gd/Example.gd#L16-L16)</sub>
 
 **C#**
 ```csharp
 edit.Checked += state => GD.Print("Checked: ", state);
 ```
-<sub>[`godot-project/data-edit/scripts/cs/Example.cs`, lines 20-20](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/main/godot-project/data-edit/scripts/cs/Example.cs#L20-L20)</sub>
+<sub>[`guides/data-edit/scripts/cs/Example.cs`, lines 20-20](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/main/guides/data-edit/scripts/cs/Example.cs#L20-L20)</sub>
 
 **C++ (GDExtension)**
 ```cpp
@@ -112,7 +112,7 @@ yaml_edit.text = "name: Castle # a comment\nunits:\n  - id: knight\n"
 yaml_edit.check()
 print("Format: ", yaml_edit.format, " name: ", mod.data["name"])
 ```
-<sub>[`godot-project/data-edit/scripts/gd/Example.gd`, lines 21-27](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/main/godot-project/data-edit/scripts/gd/Example.gd#L21-L27)</sub>
+<sub>[`guides/data-edit/scripts/gd/Example.gd`, lines 21-27](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/main/guides/data-edit/scripts/gd/Example.gd#L21-L27)</sub>
 
 **C#**
 ```csharp
@@ -124,7 +124,7 @@ yamlEdit.Text = "name: Castle # a comment\nunits:\n  - id: knight\n";
 yamlEdit.Check();
 GD.Print("Format: ", yamlEdit.Format, " name: ", mod.Data.AsGodotDictionary()["name"]);
 ```
-<sub>[`godot-project/data-edit/scripts/cs/Example.cs`, lines 25-31](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/main/godot-project/data-edit/scripts/cs/Example.cs#L25-L31)</sub>
+<sub>[`guides/data-edit/scripts/cs/Example.cs`, lines 25-31](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/main/guides/data-edit/scripts/cs/Example.cs#L25-L31)</sub>
 
 **C++ (GDExtension)**
 ```cpp
@@ -155,7 +155,7 @@ csv_edit.text = "hp\n5\nlots\n"
 csv_edit.check()
 print("Issue lines: ", csv_edit.get_issue_lines())
 ```
-<sub>[`godot-project/data-edit/scripts/gd/Example.gd`, lines 30-41](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/main/godot-project/data-edit/scripts/gd/Example.gd#L30-L41)</sub>
+<sub>[`guides/data-edit/scripts/gd/Example.gd`, lines 30-41](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/main/guides/data-edit/scripts/gd/Example.gd#L30-L41)</sub>
 
 **C#**
 ```csharp
@@ -172,7 +172,7 @@ csvEdit.Text = "hp\n5\nlots\n";
 csvEdit.Check();
 GD.Print("Issue lines: ", string.Join(", ", csvEdit.GetIssueLines()));
 ```
-<sub>[`godot-project/data-edit/scripts/cs/Example.cs`, lines 34-45](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/main/godot-project/data-edit/scripts/cs/Example.cs#L34-L45)</sub>
+<sub>[`guides/data-edit/scripts/cs/Example.cs`, lines 34-45](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/main/guides/data-edit/scripts/cs/Example.cs#L34-L45)</sub>
 
 **C++ (GDExtension)**
 ```cpp
@@ -190,13 +190,13 @@ edit->check();
 ```gdscript
 edit.splice(0, 1, "{\n")
 ```
-<sub>[`godot-project/data-edit/scripts/gd/Example.gd`, lines 44-44](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/main/godot-project/data-edit/scripts/gd/Example.gd#L44-L44)</sub>
+<sub>[`guides/data-edit/scripts/gd/Example.gd`, lines 44-44](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/main/guides/data-edit/scripts/gd/Example.gd#L44-L44)</sub>
 
 **C#**
 ```csharp
 edit.Splice(0, 1, "{\n");
 ```
-<sub>[`godot-project/data-edit/scripts/cs/Example.cs`, lines 48-48](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/main/godot-project/data-edit/scripts/cs/Example.cs#L48-L48)</sub>
+<sub>[`guides/data-edit/scripts/cs/Example.cs`, lines 48-48](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/main/guides/data-edit/scripts/cs/Example.cs#L48-L48)</sub>
 
 **C++ (GDExtension)**
 ```cpp

@@ -2,7 +2,7 @@
 
 Describe every speaker of a game once: the name in the subtitles language, a portrait, a color and a text-to-speech voice. Dialogue lines, subtitle segments, subtitle files and `SubtitleLabel` name a speaker by its id; the engine finds the rest.
 
-To follow along, open the folder `dialogue-speakers/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/dialogue-speakers): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order.
+To follow along, open the folder `dialogue-speakers/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/dialogue-speakers): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order.
 
 <!-- toc -->
 **Contents**

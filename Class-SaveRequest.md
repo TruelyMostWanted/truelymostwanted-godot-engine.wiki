@@ -19,7 +19,8 @@ One resource save that writes its file on a thread.
 8\. [Example](#example)<br>
 &emsp;8.1\. [GDScript](#gdscript)<br>
 &emsp;8.2\. [C#](#c)<br>
-&emsp;8.3\. [C++ (GDExtension)](#c-gdextension)
+&emsp;8.3\. [C++ (GDExtension)](#c-gdextension)<br>
+9\. [Measurements](#measurements)
 <!-- /toc -->
 
 ## Description
@@ -102,3 +103,6 @@ request->connect("failed", callable_mp(this, &MyNode::_on_world_failed));
 ```
 
 Issue: #692
+
+## Measurements
+Timings of `save_threaded_request()` against `save()` at 1, 8 and 64 MiB, with machine and build type, are in the [Measurements of Threaded-Saving](Threaded-Saving#measurements).

@@ -322,7 +322,7 @@ The runtime parts (`get_entry()`, `set_entry()`, `validate()`, `to_po()`, CSV de
 
 ### Reference
 
-- Test project: [`localization-editor`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/localization-editor), with the example data of this page and runnable Example scenes in GDScript and C#.
+- Test project: [`localization-editor`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/localization-editor), with the example data of this page and runnable Example scenes in GDScript and C#.
 - Class reference: [LocalizationCatalog](Class-LocalizationCatalog), [TextLocalizationCatalog](Class-TextLocalizationCatalog), [ResourceLocalizationCatalog](Class-ResourceLocalizationCatalog), [DataTableValidation](Class-DataTableValidation), [DataTableValidationOptions](Class-DataTableValidationOptions).
 - Guides: [Localization Catalogs](Localization-Catalogs), [CSV](CSV) (the table dock), [Text Localization](Text-Localization).
 
@@ -330,7 +330,7 @@ Issue: #346
 
 ## Measurements
 
-Benchmark: `godot-custom-build-project/godot-project/localization-editor` (check scripts, BENCH lines).
+Benchmark: `godot-custom-build-project/unit-tests/localization-editor` (check scripts, BENCH lines).
 
 | Metric | GDScript | C# |
 |---|---|---|

@@ -2,7 +2,7 @@
 
 The player's field of view, clip planes and the strength of camera shake, head bob and motion blur, stored in `user://` and applied to your player cameras by the `Camera3DSettingsServer` ([settings server](Settings-Servers)).
 
-To follow along, open the folder `camera-3d-settings/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/camera-3d-settings): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`wide_fov_no_bob.tres`).
+To follow along, open the folder `camera-3d-settings/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/camera-3d-settings): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`wide_fov_no_bob.tres`).
 
 <!-- toc -->
 **Contents**

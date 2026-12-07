@@ -285,7 +285,7 @@ File formats that `ResourceLoader.load()` and `ResourceSaver.save()` handle at r
 
 | Feature | Guide | Classes | Status |
 |---|---|---|---|
-| Batched ray queries: cast many rays in one call in 3D and 2D, results in reusable arrays (`intersect_rays_into()`) | [Physics Intersect Rays](Physics-Intersect-Rays) | [`PhysicsIntersectRaysResult3D`](Class-PhysicsIntersectRaysResult3D), [`PhysicsIntersectRaysResult2D`](Class-PhysicsIntersectRaysResult2D) | done |
+| Batched ray queries: cast many rays in one call in 3D and 2D, results in reusable arrays (`intersect_rays_into()`) | [Physics Intersect Rays](Physics-Intersect-Rays) | [`PhysicsIntersectRaysResult3D`](Class-PhysicsIntersectRaysResult3D), [`PhysicsIntersectRaysResult2D`](Class-PhysicsIntersectRaysResult2D), [`PhysicsDirectSpaceState3D`](Class-PhysicsDirectSpaceState3D), [`PhysicsDirectSpaceState2D`](Class-PhysicsDirectSpaceState2D), [`PhysicsRayQueryParameters3D`](Class-PhysicsRayQueryParameters3D), [`PhysicsRayQueryParameters2D`](Class-PhysicsRayQueryParameters2D) | done |
 | Per-frame performance metrics to a ring buffer and CSV; summary statistics, hitches and performance budgets | [Performance Recorder](Performance-Recorder) | [`PerformanceRecorder`](Class-PerformanceRecorder), [`PerformanceRecordingProfile`](Class-PerformanceRecordingProfile), [`PerformanceSummary`](Class-PerformanceSummary), [`PerformanceBudget`](Class-PerformanceBudget) | done |
 
 ### Editor

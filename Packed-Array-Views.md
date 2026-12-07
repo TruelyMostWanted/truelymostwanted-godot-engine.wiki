@@ -4,7 +4,7 @@ Read a packed array from C# without copying it. `Variant.AsPackedArray<T>()` and
 
 - C# only. GDScript and GDExtension work on the packed array itself and need no view.
 - Read-only. To write, pass a `T[]` or a `ReadOnlySpan<T>` to the engine method, as before.
-- Test project: [`packed-array-views`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/packed-array-views).
+- Test project: [`packed-array-views`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/packed-array-views).
 
 <!-- toc -->
 **Contents**
@@ -115,7 +115,8 @@ GD.Print("Image bytes: ", pixels.Count);
 | `MultiMesh` | `GetBufferPacked()` | `float` |
 
 - Dispose the view before the engine writes to the array (for example `Image.SetPixel`), or the engine copies the whole buffer first. The view then keeps the old values.
-- `MultiMesh.GetBufferPacked()` saves only the managed copy: the renderer builds the buffer on every call (#704).
+- `MultiMesh.GetBufferPacked()` saves the managed copy; in the Compatibility renderer with colors or custom data, the renderer also builds the buffer on every call (#704). Without colors and custom data it uses a cache (not measured).
+- Size rule: below about 256 elements the copy is faster than the view (measured in #682, row 4); use the view for large arrays and for arrays that you read often without writing.
 - Getters that build their array on every call (`Mesh.GetFaces()`, `AudioStreamWav.Data`) have no sibling: a view would save nothing in the engine. The Curve bake caches and the `CpuParticles` emission arrays are not in the list yet.
 
 ## The span rule
@@ -224,3 +225,29 @@ Getter siblings (#702): Mono editor of branch `702-feature-csharp-packed-getters
 | `GetDataPacked()` (view): time per call | under 1 µs | 0.148 to 0.174 µs |
 | `GetDataPacked()`: allocation per call | 224 B | 112 B |
 | `GetDataPacked()`: gen-2 collections per 1,000 calls | 0 | 0 |
+
+Copy against view (#682, rows 1 to 4). Machine: Windows 11 Pro, AMD Ryzen 9 9900X, 62 GB RAM. Build: Mono editor build `5df7442762` (`truely/build.ps1 module_mono_enabled=yes tests=yes accesskit=no d3d12=no`), GodotSharp Release, project ExportRelease, .NET 11, workstation GC. Not an export template. Median of 5 runs, 1,000 calls per value, GC time included.
+
+| Row: case | Expected | Measured |
+|---|---|---|
+| 1: 1,000,000-row int column, `GetColumnValues(c).AsInt64Array()` | 8 MB copied per call, 0.5-2 ms | 8,000,152 B allocated, 1.05 ms, 397 gen-2 collections per 1,000 calls |
+| 2: same column, `AsPackedArray<long>()` | 0 B copied, 2-3 small objects, under 1 µs | 0 B copied, 224 B (112 B view + 112 B `Variant`), 0.35 µs, 0 gen-2 collections |
+| 3: engine `set_cell` on that column: view alive / view and `Variant` disposed | one 8 MB copy / 0 B | +8,000,024 B static memory and 1.12 ms / 0 B and 0.22 µs |
+| 4: small arrays, copy vs. view | view not faster at 16-64; break-even unknown | copy 32-67 ns, view 97-125 ns at 16-64; break-even 256 elements (512 in 2 of 5 runs) |
+
+Row 2 has 224 B instead of "2-3 small objects": one 112 B view plus one 112 B `Variant`, so 2 objects. Not explained: the copy at n=16 is slower than at n=32 in all 5 runs; 16-40 B extra per row-1 call; +24 B static memory in row 3.
+
+Reading the `MultiMesh` buffer (#704). Machine: AMD Ryzen 9 9900X (24 threads), 62 GB RAM, RTX 3080, Windows 11. Build: Mono editor build of branch `704-performance-multimesh-view-bench` (base 3944173ffe, `module_mono_enabled=yes accesskit=no d3d12=no`), GodotSharp Debug and project Debug (the editor binary does not load a Release GodotSharp), .NET 11, workstation GC. Window open (no `--headless`), Vulkan Forward+ and OpenGL 3.3 Compatibility. 100,000 instances, `Transform3D` + color (6.4 MB), 1,000 calls per repeat, 3 warm-up rounds, median of 5 repeats per process, 5 processes, median of those. GC time included.
+
+| Case | Expected | Measured | Delta |
+|---|---|---|---|
+| Forward+: `GetBuffer()` | about 1,000 us, 4.8 MB | 1,456 us, 6,400,024 B, 400 gen-2 per 1,000 calls | +46 % time, +33 % bytes |
+| Forward+: `Get("buffer").AsPackedArray<float>()` | about 500 us, 224 B | 707 us, 827 B, 1 gen-2 | +41 % time, +603 B |
+| Compatibility: `GetBuffer()` | about 500 us, 4.8 MB | 1,946 us, 6,400,024 B, 400 gen-2 | +289 % time, +33 % bytes |
+| Compatibility: view | under 1 us, 0 copies | 1,290 us, 827 B, 1 gen-2 | +1,290 us |
+
+- Bytes: with colors one instance is 16 floats, so the buffer is 6.4 MB, not 4.8 MB (the size without colors).
+- Forward+ view 827 B instead of 224 B: `Get("buffer")` adds the property-name marshaling, the result `Variant` and the wrapper. Not split further.
+- Compatibility: with colors or custom data the renderer decompresses into a new `Vector<float>` per call (`drivers/gles3/storage/mesh_storage.cpp:2133-2175`), so the native build (1.29 ms) is paid here too. A `MultiMesh` without colors and custom data uses the cache; not measured.
+- The view saves the managed copy and the GC load in both renderers (6.4 MB to 0.8 KB per call, 400 gen-2 collections to 1 per 1,000 calls) and 51 % (Forward+) / 34 % (Compatibility) of the time.
+- Not measured: Linux, macOS, Android, iOS, Release GodotSharp, Compatibility without colors. No console error or warning in the 10 runs.
