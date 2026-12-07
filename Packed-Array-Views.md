@@ -1,6 +1,6 @@
 # Packed Array Views
 
-Read a packed array from C# without copying it. `Variant.AsPackedArray<T>()` and 13 engine getters such as `Image.GetDataPacked()` return a `Godot.Collections.PackedArray<T>`, and its `AsReadOnlySpan()` reads the buffer the engine holds. Related: [Data Tables](Data-Tables), [Array Capacity](Array-Capacity).
+Read a packed array from C# without copying it. `Variant.AsPackedArray<T>()` and 14 engine getters such as `Image.GetDataPacked()` return a `Godot.Collections.PackedArray<T>`, and its `AsReadOnlySpan()` reads the buffer the engine holds. Related: [Data Tables](Data-Tables), [Array Capacity](Array-Capacity).
 
 - C# only. GDScript and GDExtension work on the packed array itself and need no view.
 - Read-only. To write, pass a `T[]` or a `ReadOnlySpan<T>` to the engine method, as before.
@@ -112,9 +112,11 @@ GD.Print("Image bytes: ", pixels.Count);
 | `FontFile` | `GetDataPacked()` | `byte` |
 | `HttpResponse` | `GetBodyPacked()` | `byte` |
 | `ImporterMesh` | `GetSurfaceLodIndicesPacked(surfaceIdx, lodIdx)` | `int` |
+| `MultiMesh` | `GetBufferPacked()` | `float` |
 
 - Dispose the view before the engine writes to the array (for example `Image.SetPixel`), or the engine copies the whole buffer first. The view then keeps the old values.
-- Getters that build their array on every call (`MultiMesh.GetBuffer()`, `Mesh.GetFaces()`, `AudioStreamWav.Data`) have no sibling: a view would save nothing in the engine. The Curve bake caches and the `CpuParticles` emission arrays are not in the list yet.
+- `MultiMesh.GetBufferPacked()` saves only the managed copy: the renderer builds the buffer on every call (#704).
+- Getters that build their array on every call (`Mesh.GetFaces()`, `AudioStreamWav.Data`) have no sibling: a view would save nothing in the engine. The Curve bake caches and the `CpuParticles` emission arrays are not in the list yet.
 
 ## The span rule
 
