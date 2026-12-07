@@ -155,7 +155,7 @@ cfg->save("user://settings.cfg");
 - `JSON` is a `TextDataFile`. Its base class is `TextDataFile`, and its methods are inherited.
 - `set_text()` parses the text and keeps it. `get_text()` returns the kept text, or the encoded `data` after a change.
 - Godot's static methods (`stringify()`, `parse_string()`, `from_native()`, `to_native()`) are unchanged.
-- The changes on the [JSON page](Class-JSON-changes) list what is new.
+- The changes on the [JSON page](JSON) list what is new.
 
 **GDScript**
 ```gdscript

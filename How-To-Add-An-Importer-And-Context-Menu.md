@@ -256,9 +256,9 @@ enum ContextMenuSlot {
 - On every menu open the editor calls `get_options(data)` (scripts: `_get_menu_options`). Look at the data, call `add_context_menu_item(name, callable, icon)`.
 - Keep it **fast**: it runs on every right-click. Decide by `ResourceLoader::get_resource_type()`, never by loading the file.
 
-<!-- embed: editor/data/data_tables_editor.cpp#L1342-L1357 -->
+<!-- embed: editor/data/data_table_editor.cpp#L1854-L1869 -->
 ```cpp
-void EditorContextMenuPluginDataTables::get_options(const OptionsData &p_data) {
+void EditorContextMenuPluginDataTable::get_options(const OptionsData &p_data) {
     EditorContextMenuPlugin::get_options(p_data);
     const PackedStringArray selected = p_data.get("selected_files", PackedStringArray());
     if (selected.size() != 1) {
@@ -266,25 +266,25 @@ void EditorContextMenuPluginDataTables::get_options(const OptionsData &p_data) {
     }
     // By the type the file loads as, without loading it (a large file opens only when the item is used).
     const String type = ResourceLoader::get_resource_type(selected[0]);
-    if (type != "JSON" && !ClassDB::is_parent_class(type, "TextDataFile")) {
+    Control *gui_base = EditorNode::get_singleton()->get_gui_base();
+    if (type == "SQLiteDatabase" || type == "DataTable") {
+        add_context_menu_item(TTR("Open in Data Table Dock"), callable_mp(this, &EditorContextMenuPluginDataTable::_open_data_table), gui_base->get_editor_theme_icon(SNAME("Grid")));
         return;
     }
-    Control *gui_base = EditorNode::get_singleton()->get_gui_base();
-    add_context_menu_item(TTR("Open as Text"), callable_mp(this, &EditorContextMenuPluginDataTables::_open_text), gui_base->get_editor_theme_icon(SNAME("TextFile")));
-    add_context_menu_item(TTR("Open in Data Tables Dock"), callable_mp(this, &EditorContextMenuPluginDataTables::_open_data_tables), gui_base->get_editor_theme_icon(SNAME("Grid")));
-    add_context_menu_item(TTR("Open in Data Tree Dock"), callable_mp(this, &EditorContextMenuPluginDataTables::_open_data_tree), gui_base->get_editor_theme_icon(SNAME("Tree")));
-}
+    if (!ClassDB::is_parent_class(type, "TextDataFile")) {
+        return;
+    }
 ```
-<sub>[`editor/data/data_tables_editor.cpp`, lines 1342–1357](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/data/data_tables_editor.cpp#L1342-L1357)</sub>
+<sub>[`editor/data/data_table_editor.cpp`, lines 1854–1869](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/cb3ad56ea71ccbcd8e6c737f7edc13c4fb270338/editor/data/data_table_editor.cpp#L1854-L1869)</sub>
 <!-- /embed -->
 
-<!-- embed: editor/data/data_tables_editor.h#L224-L234 -->
+<!-- embed: editor/data/data_table_editor.h#L301-L311 -->
 ```cpp
-class EditorContextMenuPluginDataTables : public EditorContextMenuPlugin {
-    GDCLASS(EditorContextMenuPluginDataTables, EditorContextMenuPlugin);
+class EditorContextMenuPluginDataTable : public EditorContextMenuPlugin {
+    GDCLASS(EditorContextMenuPluginDataTable, EditorContextMenuPlugin);
 
     void _open_text(const Dictionary &p_data);
-    void _open_data_tables(const Dictionary &p_data);
+    void _open_data_table(const Dictionary &p_data);
     void _open_data_tree(const Dictionary &p_data);
 
 public:
@@ -292,18 +292,21 @@ public:
     virtual void get_options(const OptionsData &p_data) override;
 };
 ```
-<sub>[`editor/data/data_tables_editor.h`, lines 224–234](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/data/data_tables_editor.h#L224-L234)</sub>
+<sub>[`editor/data/data_table_editor.h`, lines 301–311](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/cb3ad56ea71ccbcd8e6c737f7edc13c4fb270338/editor/data/data_table_editor.h#L301-L311)</sub>
 <!-- /embed -->
 
 ## Part B, Step 3: Handle the click
 - The callable gets the **same dictionary**. Load, act, and tell the user if it fails (a toast, no silent no-op).
 - Changes to a resource or scene go through `EditorUndoRedoManager` ([How to add a dock](How-To-Add-A-Dock#step-4-undo-and-redo)).
 
-<!-- embed: editor/data/data_tables_editor.cpp#L1329-L1340 -->
+<!-- embed: editor/data/data_table_editor.cpp#L1838-L1852 -->
 ```cpp
-void EditorContextMenuPluginDataTables::_open_data_tree(const Dictionary &p_data) {
+void EditorContextMenuPluginDataTable::_open_data_tree(const Dictionary &p_data) {
     const PackedStringArray selected = p_data.get("selected_files", PackedStringArray());
     ERR_FAIL_COND(selected.size() != 1);
+    if (DataTableEditor::open_large(selected[0], true)) {
+        return;
+    }
     const Ref<Resource> resource = ResourceLoader::load(selected[0]);
     DataTreeEditor *data_tree_editor = DataTreeEditor::get_singleton();
     if (data_tree_editor && DataTreeEditor::can_edit(resource.ptr())) {
@@ -314,25 +317,25 @@ void EditorContextMenuPluginDataTables::_open_data_tree(const Dictionary &p_data
     EditorToaster::get_singleton()->popup_str(vformat(TTR("\"%s\" has no data tree (a CSV needs the header Path,Key,Value)."), selected[0].get_file()), EditorToaster::SEVERITY_WARNING);
 }
 ```
-<sub>[`editor/data/data_tables_editor.cpp`, lines 1329–1340](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/data/data_tables_editor.cpp#L1329-L1340)</sub>
+<sub>[`editor/data/data_table_editor.cpp`, lines 1838–1852](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/cb3ad56ea71ccbcd8e6c737f7edc13c4fb270338/editor/data/data_table_editor.cpp#L1838-L1852)</sub>
 <!-- /embed -->
 
 ## Part B, Step 4: Register the plugin
 - The feature's `EditorPlugin` creates it and adds it to its slot. Two menus = two plugins.
 
-<!-- embed: editor/data/data_tables_editor.cpp#L1377-L1385 -->
+<!-- embed: editor/data/data_table_editor.cpp#L1893-L1901 -->
 ```cpp
-DataTablesEditorPlugin::DataTablesEditorPlugin() {
-    data_tables_editor = memnew(DataTablesEditor);
-    data_tables_editor->set_custom_minimum_size(Size2(0, 250) * EDSCALE);
-    EditorDockManager::get_singleton()->add_dock(data_tables_editor);
-    data_tables_editor->close();
+DataTableEditorPlugin::DataTableEditorPlugin() {
+    data_table_editor = memnew(DataTableEditor);
+    data_table_editor->set_custom_minimum_size(Size2(0, 250) * EDSCALE);
+    EditorDockManager::get_singleton()->add_dock(data_table_editor);
+    data_table_editor->close();
 
     context_menu_plugin.instantiate();
     add_context_menu_plugin(EditorContextMenuPlugin::CONTEXT_SLOT_FILESYSTEM, context_menu_plugin);
 }
 ```
-<sub>[`editor/data/data_tables_editor.cpp`, lines 1377–1385](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/data/data_tables_editor.cpp#L1377-L1385)</sub>
+<sub>[`editor/data/data_table_editor.cpp`, lines 1893–1901](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/cb3ad56ea71ccbcd8e6c737f7edc13c4fb270338/editor/data/data_table_editor.cpp#L1893-L1901)</sub>
 <!-- /embed -->
 
 ## Watch out

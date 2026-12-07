@@ -197,7 +197,7 @@ theme->set_stylebox("selected", "DataTableGrid", make_flat_stylebox(style_select
 ## Step 6: Match the editor theme
 - The editor has its own theme. Without entries there, your Control looks like the game default inside the editor.
 - The fork copies `Tree`'s items, so `DataTableGrid` follows the editor's style, light or dark, classic or modern:
-<!-- embed: editor/gui/editor_data_table_grid.cpp#L328-L336 -->
+<!-- embed: editor/gui/editor_data_table_grid.cpp#L250-L260 -->
 ```cpp
 void EditorDataTableGrid::populate_editor_theme(const Ref<Theme> &p_theme) {
     const StringName tree = SNAME("Tree");
@@ -205,11 +205,13 @@ void EditorDataTableGrid::populate_editor_theme(const Ref<Theme> &p_theme) {
     for (const char *style_name : { "panel", "focus", "title_button_normal", "hovered", "selected", "selected_focus", "cursor", "cursor_unfocused" }) {
         p_theme->set_stylebox(style_name, grid, p_theme->get_stylebox(style_name, tree));
     }
+    p_theme->set_stylebox("title_type_chip", grid, p_theme->get_stylebox("hovered", tree));
     for (const char *color_name : { "font_color", "font_selected_color", "font_disabled_color", "title_button_color", "guide_color" }) {
         p_theme->set_color(color_name, grid, p_theme->get_color(color_name, tree));
     }
+    for (const char *font_name : { "font", "title_button_font" }) {
 ```
-<sub>[`editor/gui/editor_data_table_grid.cpp`, lines 328–336](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/gui/editor_data_table_grid.cpp#L328-L336)</sub>
+<sub>[`editor/gui/editor_data_table_grid.cpp`, lines 250–260](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/cb3ad56ea71ccbcd8e6c737f7edc13c4fb270338/editor/gui/editor_data_table_grid.cpp#L250-L260)</sub>
 <!-- /embed -->
 - Godot's theme file gets one call with a `// Fork:` comment, nothing more:
 <!-- embed: editor/themes/editor_theme_manager.cpp#L236 -->

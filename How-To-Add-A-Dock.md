@@ -52,25 +52,25 @@ A **dock** is a panel of the editor: Scene, FileSystem, Inspector, and bottom pa
 ## Naming
 - One file pair holds both classes: `<thing>_editor_plugin.h` / `.cpp`.
 - Dock `<Thing>Editor`, plugin `<Thing>EditorPlugin`.
-- A dock not tied to one class gets its own file (`data_tables_editor.h`).
+- A dock not tied to one class gets its own file (`data_table_editor.h`).
 - Bottom-dock shortcuts: `bottom_panels/toggle_<name>_bottom_panel`.
 
 ## Step 1: The dock
 - Inherit `EditorDock` and set everything in the **constructor**.
 
-<!-- embed: editor/data/data_tables_editor.cpp#L1095-L1103 -->
+<!-- embed: editor/data/data_table_editor.cpp#L1562-L1570 -->
 ```cpp
-DataTablesEditor::DataTablesEditor() {
+DataTableEditor::DataTableEditor() {
     singleton = this;
-    set_name(TTRC("Data Tables"));
+    set_name(TTRC("Data Table"));
     set_icon_name("Grid");
-    set_dock_shortcut(ED_SHORTCUT_AND_COMMAND("bottom_panels/toggle_data_tables_bottom_panel", TTRC("Toggle Data Tables Dock")));
+    set_dock_shortcut(ED_SHORTCUT_AND_COMMAND("bottom_panels/toggle_data_table_bottom_panel", TTRC("Toggle Data Table Dock")));
     set_default_slot(EditorDock::DOCK_SLOT_BOTTOM);
     set_available_layouts(EditorDock::DOCK_LAYOUT_HORIZONTAL | EditorDock::DOCK_LAYOUT_FLOATING);
     set_global(false);
     set_transient(true);
 ```
-<sub>[`editor/data/data_tables_editor.cpp`, lines 1095–1103](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/data/data_tables_editor.cpp#L1095-L1103)</sub>
+<sub>[`editor/data/data_table_editor.cpp`, lines 1562–1570](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/cb3ad56ea71ccbcd8e6c737f7edc13c4fb270338/editor/data/data_table_editor.cpp#L1562-L1570)</sub>
 <!-- /embed -->
 
 | Setting | Rule of thumb |
@@ -174,16 +174,16 @@ undo_redo->commit_action();
 ## Step 5: Files that move or disappear
 - A dock that edits a **file** listens to the FileSystem dock: moved → update the tab, removed → close it.
 
-<!-- embed: editor/data/data_tables_editor.cpp#L987-L992 -->
+<!-- embed: editor/data/data_table_editor.cpp#L1383-L1388 -->
 ```cpp
-if (p_what == NOTIFICATION_READY) {
-    if (FileSystemDock::get_singleton()) {
-        FileSystemDock::get_singleton()->connect(SNAME("files_moved"), callable_mp(this, &DataTablesEditor::_file_moved));
-        FileSystemDock::get_singleton()->connect(SNAME("folder_moved"), callable_mp(this, &DataTablesEditor::_file_moved));
-        FileSystemDock::get_singleton()->connect(SNAME("file_removed"), callable_mp(this, &DataTablesEditor::_file_removed));
-        FileSystemDock::get_singleton()->connect(SNAME("folder_removed"), callable_mp(this, &DataTablesEditor::_folder_removed));
+    if (p_what == NOTIFICATION_READY) {
+        if (FileSystemDock::get_singleton()) {
+            FileSystemDock::get_singleton()->connect(SNAME("files_moved"), callable_mp(this, &DataTableEditor::_file_moved));
+            FileSystemDock::get_singleton()->connect(SNAME("folder_moved"), callable_mp(this, &DataTableEditor::_file_moved));
+            FileSystemDock::get_singleton()->connect(SNAME("file_removed"), callable_mp(this, &DataTableEditor::_file_removed));
+            FileSystemDock::get_singleton()->connect(SNAME("folder_removed"), callable_mp(this, &DataTableEditor::_folder_removed));
 ```
-<sub>[`editor/data/data_tables_editor.cpp`, lines 987–992](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/data/data_tables_editor.cpp#L987-L992)</sub>
+<sub>[`editor/data/data_table_editor.cpp`, lines 1383–1388](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/cb3ad56ea71ccbcd8e6c737f7edc13c4fb270338/editor/data/data_table_editor.cpp#L1383-L1388)</sub>
 <!-- /embed -->
 
 ## Watch out
