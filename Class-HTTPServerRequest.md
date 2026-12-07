@@ -50,6 +50,7 @@ private void OnItem(HttpServerRequest request, HttpServerResponse response)
 | PackedStringArray | raw_headers | |
 | String | remote_address | |
 | int | remote_port | |
+| bool | secure | |
 
 ## Methods
 | Return | Method |
@@ -70,6 +71,7 @@ private void OnItem(HttpServerRequest request, HttpServerResponse response)
 - **raw_headers**: header lines as `"Name: value"`, in the order received.
 - **remote_address**: client IP without brackets for IPv6. IPv4 clients show as `127.0.0.1`.
 - **remote_port**: client port.
+- **secure**: `true` if the request arrived over TLS, on a server that listens with `TLSOptions`.
 
 ## Method descriptions
 - **get_form**: the body of an `application/x-www-form-urlencoded` request as names mapped to values. Other content types, also `multipart/form-data`, print an error and return an empty dictionary.
@@ -84,4 +86,4 @@ See [[HTTP-Server]]. Callback from the test project:
 
 <!-- embed: guides/http-server/scripts/cs/Example.cs#L43-L47 -->
 
-Issue: #687
+Issues: #687, #688

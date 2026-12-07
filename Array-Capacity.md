@@ -24,7 +24,7 @@ Reserve the memory of an `Array` or a packed array before you fill it, so that a
 
 ## How it works
 
-- `capacity` is the number of elements the array can hold without a new allocation. `size()` is the number of elements in use.
+- `get_capacity()` is the number of elements the array can hold without a new allocation. `size()` is the number of elements in use.
 - Godot grows the capacity by about 1.5x when an append does not fit. `reserve()` jumps there in one step.
 - Removing elements shrinks the capacity automatically when fewer than 1/4 of it is used. A reserved capacity can be given back this way.
 - Capacity is not part of `==`, hashing or serialization. `duplicate()` keeps it.
@@ -34,16 +34,15 @@ Reserve the memory of an `Array` or a packed array before you fill it, so that a
 
 **GDScript**
 ```gdscript
-var scores := Array([], TYPE_INT, &"", null, 1000)
-scores.reserve(100000)
+var scores := Array.with_capacity(100000)
 for i in 100000:
 	scores.append(i)
-print(scores.capacity)
+print(scores.get_capacity())
 ```
 
 **C#**
 ```csharp
-var scores = new Godot.Collections.Array(100000);
+var scores = Godot.Collections.Array.WithCapacity(100000);
 for (int i = 0; i < 100000; i++)
 {
 	scores.Add(i);
@@ -58,7 +57,7 @@ scores.reserve(100000);
 for (int i = 0; i < 100000; i++) {
 	scores.append(i);
 }
-UtilityFunctions::print(Variant(scores).get("capacity"));
+UtilityFunctions::print(Variant(scores).call("get_capacity"));
 ```
 
 `reserve()` never shrinks. It returns `ERR_INVALID_PARAMETER` for a negative value or a value above 2147483647, and `ERR_LOCKED` for a read-only array.
@@ -86,16 +85,16 @@ On a shared copy, `trim_excess()` makes its own copy first, so other references 
 
 ## Typed arrays
 
-The typed constructor takes the capacity as last argument. A typed array created this way starts with the reserved capacity.
+The static `Array.with_capacity_typed(capacity, type, class_name, script)` creates an empty typed array with reserved capacity. In C#, use `Array<T>.WithCapacity()`.
 
 **GDScript**
 ```gdscript
-var values: Array[int] = Array([], TYPE_INT, &"", null, 1000)
+var values: Array[int] = Array.with_capacity_typed(1000, TYPE_INT, &"", null)
 ```
 
 **C#**
 ```csharp
-var values = new Godot.Collections.Array<int>(1000);
+var values = Godot.Collections.Array<int>.WithCapacity(1000);
 ```
 
 **C++ (GDExtension)**
@@ -104,7 +103,7 @@ Array values;
 values.reserve(1000);
 ```
 
-Setting `capacity` writes the reserved size exactly. Setting it below `size()` or to a negative value is an error, and the array stays unchanged. In C#, `Capacity` throws `ArgumentOutOfRangeException` below `Count` and `InvalidOperationException` on a read-only array.
+In GDScript `capacity` is no member any more; read it with `get_capacity()` and reserve with `reserve()`. In C#, the `Capacity` property reads and writes the reserved size exactly. It throws `ArgumentOutOfRangeException` below `Count` (or negative) and `InvalidOperationException` on a read-only array.
 
 ## Copy with room to grow
 
@@ -130,9 +129,9 @@ In C#, the constructors that take a collection reserve the same way when the col
 
 ## Packed arrays
 
-All ten packed arrays have the same three members as `Array`: `PackedByteArray`, `PackedInt32Array`, `PackedInt64Array`, `PackedFloat32Array`, `PackedFloat64Array`, `PackedStringArray`, `PackedVector2Array`, `PackedVector3Array`, `PackedColorArray` and `PackedVector4Array`.
+All ten packed arrays have the same three methods as `Array`: `PackedByteArray`, `PackedInt32Array`, `PackedInt64Array`, `PackedFloat32Array`, `PackedFloat64Array`, `PackedStringArray`, `PackedVector2Array`, `PackedVector3Array`, `PackedColorArray` and `PackedVector4Array`.
 
-- `capacity`: elements the array can hold without a new allocation, always at least `size()`. Setting it reserves exactly that much and never shrinks; use `trim_excess()` to shrink.
+- `get_capacity()`: elements the array can hold without a new allocation, always at least `size()`. There is no `capacity` member and no setter; use `reserve()` and `trim_excess()`.
 - `reserve(capacity)`: reserves at least that much. It never shrinks and never changes the size. It returns `OK`, `ERR_INVALID_PARAMETER` or `ERR_OUT_OF_MEMORY`.
 - `trim_excess()`: sets the capacity to `size()`. It returns `OK` or `ERR_OUT_OF_MEMORY`.
 - There are no new constructors and no `copy_of()` for packed arrays.
@@ -143,7 +142,7 @@ var coordinates := PackedVector2Array()
 coordinates.reserve(1000)
 for i in 1000:
 	coordinates.append(Vector2(i, i))
-print(coordinates.capacity)
+print(coordinates.get_capacity())
 coordinates.trim_excess()
 ```
 
@@ -160,14 +159,14 @@ coordinates.reserve(1000);
 for (int i = 0; i < 1000; i++) {
 	coordinates.append(Vector2(i, i));
 }
-UtilityFunctions::print(Variant(coordinates).get("capacity"));
+UtilityFunctions::print(Variant(coordinates).call("get_capacity"));
 coordinates.trim_excess();
 ```
 
 ### Limits
 
-- `reserve()` and the `capacity` setter refuse a value above `2147483647`. This is the same limit as for `Array`.
-- Both refuse a negative value. The setter also refuses a value below `size()`.
+- `reserve()` refuses a value above `2147483647`. This is the same limit as for `Array`.
+- It also refuses a negative value.
 - A refused call leaves the array unchanged.
 
 ### Automatic shrinking
@@ -178,15 +177,15 @@ coordinates.trim_excess();
 
 ### Shared arrays in GDScript
 
-`var other := source` does not copy a packed array in GDScript. Both variables share one array, so a capacity set through one is visible through the other. Use `duplicate()` when the copy needs its own capacity.
+`var other := source` does not copy a packed array in GDScript. Both variables share one array, so a capacity reserved through one is visible through the other. Use `duplicate()` when the copy needs its own capacity.
 
 ```gdscript
 var source := PackedInt32Array([1, 2])
 source.reserve(10)
 var other := source.duplicate()
-other.capacity = 64
-print(source.capacity) # 10
-print(other.capacity) # 64
+other.reserve(64)
+print(source.get_capacity()) # 10
+print(other.get_capacity()) # 64
 ```
 
 In C++, `trim_excess()` on an array that shares its memory with a copy makes its own copy first, so the other one keeps its memory.
@@ -199,16 +198,16 @@ In C++, `trim_excess()` on an array that shares its memory with a copy makes its
 
 ## Errors
 
-- `Array(capacity)` fails for a negative capacity, a capacity above `2147483647` and a `bool` (a compile error in GDScript when the type is known).
-- Packed arrays: `reserve()` and the `capacity` setter refuse a negative value and a value above `2147483647`. The setter also refuses a value below `size()`.
+- `Array.with_capacity()` and `Array.with_capacity_typed()` print an error and return an empty array without reserved memory for a negative capacity or one above `2147483647`.
+- Packed arrays: `reserve()` refuses a negative value and a value above `2147483647`.
 - A number is not converted to an `Array`: `5 as Array`, `convert(5, TYPE_ARRAY)`, `GD.Convert(5, Variant.Type.Array)` and assigning `5` to an `Array` property through `set()` stay errors, as before.
 
 ## Further
 
 ### Reference
 
-- Godot's [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) class page. This fork adds `capacity`, `reserve()`, `trim_excess()` and `copy_of()` to it. There is no own class page.
-- Godot's packed array class pages, for example [PackedByteArray](https://docs.godotengine.org/en/stable/classes/class_packedbytearray.html). This fork adds `capacity`, `reserve()` and `trim_excess()` to all ten. There are no own class pages.
+- Godot's [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) class page. This fork adds `get_capacity()`, `reserve()`, `trim_excess()`, `copy_of()`, `with_capacity()` and `with_capacity_typed()` to it. There is no own class page.
+- Godot's packed array class pages, for example [PackedByteArray](https://docs.godotengine.org/en/stable/classes/class_packedbytearray.html). This fork adds `get_capacity()`, `reserve()` and `trim_excess()` to all ten. There are no own class pages.
 - Issues [#661](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/661) (`Array`) and [#662](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/662) (packed arrays), concept [#644](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/644).
 - Engine files: `core/variant/array.cpp`, `core/templates/cowdata.h`, `modules/mono/glue/GodotSharp/GodotSharp/Core/Array.cs`. Packed arrays: `core/variant/variant_call.cpp`, `core/variant/variant_setget.h`, unit test `tests/core/variant/test_packed_array_capacity.cpp`. Test project: folder `guides/array-capacity`.
 
@@ -227,7 +226,7 @@ Machine: AMD Ryzen 9 9900X, 62 GB RAM, Windows 11. Build: Windows editor (`targe
 | GDScript Array plain append 100k (baseline) | ~27 reallocations | 7491 µs, capacity 138254 |
 | GDScript Array reserve first | fewer allocations, lower time; gain capped by per-append Variant work | 7044 µs (-6 %), capacity 100000 |
 | GDScript Array[int] plain append (typed baseline) | same allocations as untyped plain append | 7485 µs, capacity 138254 |
-| Array[int] 5-arg constructor with capacity | typed baseline minus reallocation | 7280 µs (-3 %), capacity 100000 |
+| Array[int] `with_capacity_typed()` | typed baseline minus reallocation | 7280 µs (-3 %), capacity 100000 |
 | C# Array plain | reallocations as GDScript plain | 4580 µs, capacity 138254 |
 | C# Array Capacity first | fewer allocations than plain | 4123 µs (-10 %), capacity 100000 |
 | C# Array&lt;int&gt; plain | reallocations as GDScript Array[int] plain | 2498 µs, capacity 138254 |
