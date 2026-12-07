@@ -1,6 +1,6 @@
 # Packed Array Views
 
-Read a packed array from C# without copying it. `Variant.AsPackedArray<T>()` returns a `Godot.Collections.PackedArray<T>`, and its `AsReadOnlySpan()` reads the buffer the engine holds. Related: [Data Tables](Data-Tables), [Array Capacity](Array-Capacity).
+Read a packed array from C# without copying it. `Variant.AsPackedArray<T>()` and 13 engine getters such as `Image.GetDataPacked()` return a `Godot.Collections.PackedArray<T>`, and its `AsReadOnlySpan()` reads the buffer the engine holds. Related: [Data Tables](Data-Tables), [Array Capacity](Array-Capacity).
 
 - C# only. GDScript and GDExtension work on the packed array itself and need no view.
 - Read-only. To write, pass a `T[]` or a `ReadOnlySpan<T>` to the engine method, as before.
@@ -13,14 +13,15 @@ Read a packed array from C# without copying it. `Variant.AsPackedArray<T>()` ret
 2\. [Element types](#element-types)<br>
 3\. [A view is a snapshot](#a-view-is-a-snapshot)<br>
 4\. [A packed array from Get or Call](#a-packed-array-from-get-or-call)<br>
-5\. [The span rule](#the-span-rule)<br>
-6\. [Invalid uses](#invalid-uses)<br>
-7\. [Threads](#threads)<br>
-8\. [Class reference](#class-reference)<br>
-9\. [GDScript and GDExtension](#gdscript-and-gdextension)<br>
-10\. [Reference](#reference)<br>
-11\. [Platforms](#platforms)<br>
-12\. [Measurements](#measurements)
+5\. [Views from engine getters](#views-from-engine-getters)<br>
+6\. [The span rule](#the-span-rule)<br>
+7\. [Invalid uses](#invalid-uses)<br>
+8\. [Threads](#threads)<br>
+9\. [Class reference](#class-reference)<br>
+10\. [GDScript and GDExtension](#gdscript-and-gdextension)<br>
+11\. [Reference](#reference)<br>
+12\. [Platforms](#platforms)<br>
+13\. [Measurements](#measurements)
 <!-- /toc -->
 
 ## Read a column without a copy
@@ -88,6 +89,33 @@ ReadOnlySpan<Vector2> points = path.AsReadOnlySpan();
 GD.Print("Path length: ", points[0].DistanceTo(points[1]));
 ```
 
+## Views from engine getters
+
+Engine getters that return an array they store have a sibling `<Name>Packed()` that returns a view instead of a `T[]` copy. It takes the same arguments, and the `T[]` method stays as it is.
+
+```csharp
+Image image = Image.CreateEmpty(64, 64, false, Image.Format.Rgba8);
+using PackedArray<byte> pixels = image.GetDataPacked();
+GD.Print("Image bytes: ", pixels.Count);
+```
+
+| Class | Sibling | `T` |
+|---|---|---|
+| `Image` | `GetDataPacked()` | `byte` |
+| `StreamPeerBuffer` | `GetDataArrayPacked()` | `byte` |
+| `HeightMapShape3D` | `GetMapDataPacked()` | `float` (`double` with `precision=double`) |
+| `ConcavePolygonShape3D` | `GetFacesPacked()` | `Vector3` |
+| `NavigationMesh` | `GetVerticesPacked()` | `Vector3` |
+| `NavigationPolygon` | `GetVerticesPacked()` | `Vector2` |
+| `NavigationMeshSourceGeometryData3D` | `GetVerticesPacked()`, `GetIndicesPacked()` | `float`, `int` |
+| `Occluder3D` | `GetVerticesPacked()`, `GetIndicesPacked()` | `Vector3`, `int` |
+| `FontFile` | `GetDataPacked()` | `byte` |
+| `HttpResponse` | `GetBodyPacked()` | `byte` |
+| `ImporterMesh` | `GetSurfaceLodIndicesPacked(surfaceIdx, lodIdx)` | `int` |
+
+- Dispose the view before the engine writes to the array (for example `Image.SetPixel`), or the engine copies the whole buffer first. The view then keeps the old values.
+- Getters that build their array on every call (`MultiMesh.GetBuffer()`, `Mesh.GetFaces()`, `AudioStreamWav.Data`) have no sibling: a view would save nothing in the engine. The Curve bake caches and the `CpuParticles` emission arrays are not in the list yet.
+
 ## The span rule
 
 A span is a raw pointer into the engine buffer and keeps nothing alive. It is valid only while its `PackedArray<T>` is reachable and not disposed.
@@ -134,6 +162,7 @@ The engine disposes every view that is still alive when it unloads the C# assemb
 | `ReadOnlySpan<T> AsReadOnlySpan()` | The elements, without a copy. See the span rule. |
 | `void Dispose()` | Releases the reference to the buffer. Every span obtained before becomes invalid. |
 | `PackedArray<T> Variant.AsPackedArray<T>()` | A view of the packed array in the `Variant`. Adds its own reference. |
+| `PackedArray<T> <Class>.<Name>Packed(...)` | A view of the array an engine getter returns, see [Views from engine getters](#views-from-engine-getters). Takes over the reference of the return value. |
 
 It has no indexer and no enumerator: use `foreach` over `AsReadOnlySpan()`. Compare contents with `a.AsReadOnlySpan().SequenceEqual(b.AsReadOnlySpan())`.
 
@@ -152,8 +181,8 @@ print("Rows: ", hp.size(), ", total hp: ", total)
 
 ## Reference
 
-- Issues [#681](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/681), data model [#680](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/680), concept [#676](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/676).
-- Engine files: `modules/mono/glue/GodotSharp/GodotSharp/Core/PackedArray.cs`, `Core/Variant.cs`. There is no own class page: the class has no class XML.
+- Issues [#681](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/681), [#702](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/702) (getter siblings), data model [#680](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/680), concept [#676](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/676).
+- Engine files: `modules/mono/glue/GodotSharp/GodotSharp/Core/PackedArray.cs`, `Core/Variant.cs`; the list of getter siblings is `packed_view_getters` in `modules/mono/editor/bindings_generator.cpp`. There is no own class page: the class has no class XML.
 
 ## Platforms
 
@@ -183,3 +212,13 @@ Branch build: Mono editor of this branch (`4.8.rc1.mono.acdd9e664` plus the revi
 | 3 undisposed `PackedArray<long>`, finalizers run: refcount, warnings | back by 3, 1 | back by 3, 1 |
 | 1 undisposed `PackedArray<double>`: warnings | 1 | 1 |
 
+Getter siblings (#702): Mono editor of branch `702-feature-csharp-packed-getters` (base `781dfe46d`), GodotSharp Debug, same machine. `Image` 1024 x 1024 RGBA8 (4,194,304 B), 1,000 calls per measurement, median of the repeats, 3 runs.
+
+| `Image` 1024 x 1024 RGBA8 | Expected | Measured |
+|---|---|---|
+| `GetData()` (copy): time per call | about 500 µs | 341 to 383 µs |
+| `GetData()`: allocation per call | 4 MB | 4,194,328 B |
+| `GetData()`: gen-2 collections per 1,000 calls | no estimate | 318 to 327 |
+| `GetDataPacked()` (view): time per call | under 1 µs | 0.148 to 0.174 µs |
+| `GetDataPacked()`: allocation per call | 224 B | 112 B |
+| `GetDataPacked()`: gen-2 collections per 1,000 calls | 0 | 0 |
