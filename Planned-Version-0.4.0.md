@@ -10,82 +10,82 @@ After [Version 0.3.2](Planned-Version-0.3.2)
 **Contents**
 
 1\. [Core](#core)<br>
-&emsp;1.1\. [Date and time type](#date-and-time-type)<br>
-&emsp;1.2\. [Event bus](#event-bus)<br>
-&emsp;1.3\. [Extend the `Error` enum](#extend-the-error-enum)<br>
-&emsp;1.4\. [`--user-dir` start parameter](#--user-dir-start-parameter)<br>
-&emsp;1.5\. [Fix class_name cache in `--headless --script` and `--check-only`](#fix-class_name-cache-in---headless---script-and---check-only)<br>
-&emsp;1.6\. [Fix static Callable bound to a node at quit](#fix-static-callable-bound-to-a-node-at-quit)<br>
-&emsp;1.7\. [Screenshot options](#screenshot-options)<br>
+&emsp;1.1\. [Add a `DateTime` class for dates and times](#add-a-datetime-class-for-dates-and-times)<br>
+&emsp;1.2\. [Add an event bus for broadcast events](#add-an-event-bus-for-broadcast-events)<br>
+&emsp;1.3\. [Add more specific values to the `Error` enum](#add-more-specific-values-to-the-error-enum)<br>
+&emsp;1.4\. [Add a `--user-dir` start parameter to choose the `user://` folder](#add-a---user-dir-start-parameter-to-choose-the-user-folder)<br>
+&emsp;1.5\. [Fix misleading `class_name` errors in headless and check-only runs](#fix-misleading-class_name-errors-in-headless-and-check-only-runs)<br>
+&emsp;1.6\. [Fix the crash at quit caused by static `Callable`s bound to nodes](#fix-the-crash-at-quit-caused-by-static-callables-bound-to-nodes)<br>
+&emsp;1.7\. [Add info overlays to screenshots (version, date, system info)](#add-info-overlays-to-screenshots-version-date-system-info)<br>
 2\. [Platform](#platform)<br>
-&emsp;2.1\. [One "app in background" signal](#one-app-in-background-signal)<br>
+&emsp;2.1\. [Add one "app went to background" signal for all platforms](#add-one-app-went-to-background-signal-for-all-platforms)<br>
 3\. [Files and network](#files-and-network)<br>
-&emsp;3.1\. [Fix silent reads of res:// files missing from the export](#fix-silent-reads-of-res-files-missing-from-the-export)<br>
-&emsp;3.2\. [`HTTPRequest` and `HTTPResponse` as resources](#httprequest-and-httpresponse-as-resources)<br>
+&emsp;3.1\. [Fix silent failures when reading `res://` files missing from the export](#fix-silent-failures-when-reading-res-files-missing-from-the-export)<br>
+&emsp;3.2\. [Make `HTTPRequest` and `HTTPResponse` usable as resources](#make-httprequest-and-httpresponse-usable-as-resources)<br>
 4\. [2D](#2d)<br>
-&emsp;4.1\. [`TileMapLayer`: shared cells and path graphs as resources](#tilemaplayer-shared-cells-and-path-graphs-as-resources)<br>
-&emsp;4.2\. [Many sprites with Y-sort](#many-sprites-with-y-sort)<br>
+&emsp;4.1\. [Share `TileMapLayer` cells and path graphs as resources](#share-tilemaplayer-cells-and-path-graphs-as-resources)<br>
+&emsp;4.2\. [Add a node that draws thousands of Y-sorted sprites](#add-a-node-that-draws-thousands-of-y-sorted-sprites)<br>
 5\. [Physics (2D and 3D)](#physics-2d-and-3d)<br>
-&emsp;5.1\. [Bake static 2D colliders into chunks](#bake-static-2d-colliders-into-chunks)<br>
-&emsp;5.2\. [64 collision layers](#64-collision-layers)<br>
+&emsp;5.1\. [Merge static 2D colliders into chunks for faster physics](#merge-static-2d-colliders-into-chunks-for-faster-physics)<br>
+&emsp;5.2\. [Increase collision layers from 32 to 64](#increase-collision-layers-from-32-to-64)<br>
 6\. [Rendering (2D and 3D)](#rendering-2d-and-3d)<br>
-&emsp;6.1\. [Batched draw commands](#batched-draw-commands)<br>
-&emsp;6.2\. [Animated PNG and GIF](#animated-png-and-gif)<br>
+&emsp;6.1\. [Send many draw commands to the GPU as one batch](#send-many-draw-commands-to-the-gpu-as-one-batch)<br>
+&emsp;6.2\. [Add support for animated PNG (APNG) and GIF](#add-support-for-animated-png-apng-and-gif)<br>
 7\. [Audio](#audio)<br>
-&emsp;7.1\. [Mute button node](#mute-button-node)<br>
+&emsp;7.1\. [Add a mute button node for games](#add-a-mute-button-node-for-games)<br>
 8\. [GUI](#gui)<br>
-&emsp;8.1\. [`DateTimePicker`](#datetimepicker)<br>
-&emsp;8.2\. [Color tokens](#color-tokens)<br>
-&emsp;8.3\. [`ResponsiveContainer`](#responsivecontainer)<br>
-&emsp;8.4\. [Transition screens with tweens](#transition-screens-with-tweens)<br>
-&emsp;8.5\. [Notifications](#notifications)<br>
+&emsp;8.1\. [Add a date and time picker control](#add-a-date-and-time-picker-control)<br>
+&emsp;8.2\. [Add named color tokens with light, dark and high-contrast variants](#add-named-color-tokens-with-light-dark-and-high-contrast-variants)<br>
+&emsp;8.3\. [Add a container that adapts its layout to the screen size](#add-a-container-that-adapts-its-layout-to-the-screen-size)<br>
+&emsp;8.4\. [Use transition screens from tweens](#use-transition-screens-from-tweens)<br>
+&emsp;8.5\. [Add toast notifications](#add-toast-notifications)<br>
 9\. [Editor](#editor)<br>
-&emsp;9.1\. [Paint tool for `DrawableTexture2D`](#paint-tool-for-drawabletexture2d)<br>
+&emsp;9.1\. [Add a paint tool for `DrawableTexture2D`](#add-a-paint-tool-for-drawabletexture2d)<br>
 10\. [Maps](#maps)<br>
-&emsp;10.1\. [OpenStreetMap data](#openstreetmap-data)<br>
+&emsp;10.1\. [Add support for OpenStreetMap data and map nodes](#add-support-for-openstreetmap-data-and-map-nodes)<br>
 11\. [Tests](#tests)<br>
-&emsp;11.1\. [Tests in code](#tests-in-code)
+&emsp;11.1\. [Add unit tests in code with `@test` and `[Test]`](#add-unit-tests-in-code-with-test-and-test)
 <!-- /toc -->
 
 ## Core
 
-### Date and time type
+### Add a `DateTime` class for dates and times
 
 A `DateTime` class for GDScript, C# and C++ with `now()`, arithmetic, formatting and parsing, saved in resources. It is a class, not a new `Variant` type: a new `Variant` type changes every binding and file format of Godot. C# maps it to `System.DateTime`.
 
-### Event bus
+### Add an event bus for broadcast events
 
 Godot notifications (`_notification(what)`) are integer messages an object sends to itself or down the scene tree, not a broadcast. An event bus adds the broadcast: `emit(sender, event, payload)`, a signal `event_emitted(sender, event, payload)`, and filters by event name or sender, from GDScript, C# and C++.
 
-### Extend the `Error` enum
+### Add more specific values to the `Error` enum
 
 The `Error` enum looks as if it could hold many more, more specific states. The existing values keep their numbers so old projects do not break.
 
-### `--user-dir` start parameter
+### Add a `--user-dir` start parameter to choose the `user://` folder
 
 A start parameter `--user-dir <path>` sets the `user://` folder. Tests, also headless ones, can then use a custom user path and never write into the real data of a player.
 
-### Fix class_name cache in `--headless --script` and `--check-only`
+### Fix misleading `class_name` errors in headless and check-only runs
 
 The `class_name` cache is not refreshed in `--headless --script` and `--check-only` runs. The parse errors are misleading. Fix: an import step before every such run.
 
-### Fix static Callable bound to a node at quit
+### Fix the crash at quit caused by static `Callable`s bound to nodes
 
 A static `Callable` bound to a node corrupts the heap at quit (exit code 134). Test runs turn red although every test passed, and statics have to be cleaned up by hand. Fix: the engine releases such statics safely at quit.
 
-### Screenshot options
+### Add info overlays to screenshots (version, date, system info)
 
 Extend the [screenshot server](Screenshots) with "ScreenshotOptions" in the project settings: engine version, date, time, system info, tick, monitoring info and more. A setting decides where it is drawn (corner, anchor preset). This is the base of a "Report a problem" feature.
 
 ## Platform
 
-### One "app in background" signal
+### Add one "app went to background" signal for all platforms
 
 One signal for "app goes to background" on all platforms, including the web (`visibilitychange`). [Statistics](Statistics) and [Achievements](Achievements) use it for auto-save.
 
 ## Files and network
 
-### Fix silent reads of res:// files missing from the export
+### Fix silent failures when reading `res://` files missing from the export
 
 `ConfigFile`, `FileAccess` and `DirAccess`: reads of `res://` files that are not in the export seem to fail silently.
 
@@ -93,7 +93,7 @@ One signal for "app goes to background" on all platforms, including the web (`vi
 
 - Is this true? To check first, per class and per platform.
 
-### `HTTPRequest` and `HTTPResponse` as resources
+### Make `HTTPRequest` and `HTTPResponse` usable as resources
 
 Maybe make [`HTTPRequest`](Class-HTTPRequest) and [`HTTPResponse`](Class-HTTPResponse) usable as resources.
 
@@ -104,30 +104,30 @@ Maybe make [`HTTPRequest`](Class-HTTPRequest) and [`HTTPResponse`](Class-HTTPRes
 
 ## 2D
 
-### `TileMapLayer`: shared cells and path graphs as resources
+### Share `TileMapLayer` cells and path graphs as resources
 
 Split data from the node that renders it:
 
 - Painted tile cells in a resource that several `TileMapLayer` nodes share ([#786](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/786), concept [#787](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/787)).
 - A free path graph: a node with points and edges edited in the 2D view, its data in a resource, built on `AStar2D`, with the same debug overlay as the [tile path graph](Tile-Map-Pathfinding).
 
-### Many sprites with Y-sort
+### Add a node that draws thousands of Y-sorted sprites
 
 Thousands of units drawn like tiles: one node that draws many sprites from atlases at free positions (one canvas item, batched), with per-instance Y-sort that interleaves with `TileMapLayer` cells and other Y-sorted nodes. `MultiMeshInstance2D` batches but sorts only as a whole; this closes that gap.
 
 ## Physics (2D and 3D)
 
-### Bake static 2D colliders into chunks
+### Merge static 2D colliders into chunks for faster physics
 
 `TileMapLayer` merges the collision shapes of neighboring cells into chunks since [Godot 4.5](https://godotengine.org/article/dev-snapshot-godot-4-5-dev-1/#chunk-tilemap-physics). The same for free 2D nodes: a `CollisionChunk2D` area bakes the `CollisionPolygon2D`, `CollisionShape2D` and `Polygon2D` outlines of the static bodies inside it into one merged polygon collider (one body, fewer shapes), rebuilt on change in the editor.
 
-### 64 collision layers
+### Increase collision layers from 32 to 64
 
 Collision layers and masks with 64 bits instead of 32, with 64 named physics layers and a 64-button grid in the Inspector. The concept measures the cost first: the layer test is one bitwise AND either way, but the value type changes in the physics servers, in both physics engines, in saved scenes and in the C# and GDExtension bindings. Expected | Measured goes into the concept before any change.
 
 ## Rendering (2D and 3D)
 
-### Batched draw commands
+### Send many draw commands to the GPU as one batch
 
 Prepare many draw commands (`draw_rect`, `draw_line`, ...) like a database transaction and send them to the GPU as one batch, for more efficient draw calls. This is only a rough concept.
 
@@ -136,23 +136,23 @@ Prepare many draw commands (`draw_rect`, `draw_line`, ...) like a database trans
 - Is it possible? It needs a deep analysis of the code and the rendering options.
 - What follows from it for 2D, 3D, `Control` and the other node families?
 
-### Animated PNG and GIF
+### Add support for animated PNG (APNG) and GIF
 
 Import APNG and GIF files and play them on `Control`, 2D and 3D nodes, for example as a streamed texture that advances its frames by itself. The concept decides the form: a `Texture2D` that changes its frame, `SpriteFrames` made by the importer, or a `VideoStream`. It also covers memory (all frames decoded or streamed) and the web export.
 
 ## Audio
 
-### Mute button node
+### Add a mute button node for games
 
 The "Mute Game" toggle of the Godot 4.5 editor as a `Control` node for games: one button that mutes and unmutes an audio bus (default: Master) and shows its state, next to the existing audio bus slider.
 
 ## GUI
 
-### `DateTimePicker`
+### Add a date and time picker control
 
 A calendar and clock control (and a dialog), like `ColorPicker` and `ColorPickerButton`, for `DateTime` values, also usable in the Inspector.
 
-### Color tokens
+### Add named color tokens with light, dark and high-contrast variants
 
 Today all `Colors.<Name>` values are statics that exist only in code. Instead:
 
@@ -168,7 +168,7 @@ Variants and live switching, for games that draw a lot themselves (dark mode is 
 - Usable from `Theme`, from `_draw` (`get_token(&"ink")`) and from shaders (global shader parameters).
 - Coupled to [Accessibility settings](Accessibility-Settings) (high contrast, color-blind palettes) and to the system theme (`DisplayServer.is_dark_mode()`).
 
-### `ResponsiveContainer`
+### Add a container that adapts its layout to the screen size
 
 An idea: a `ResponsiveContainer` with rules by width, aspect ratio and safe area.
 
@@ -177,11 +177,11 @@ An idea: a `ResponsiveContainer` with rules by width, aspect ratio and safe area
 - Which rules and which actions (layout, visibility, theme)?
 - How does it relate to the existing containers and anchors?
 
-### Transition screens with tweens
+### Use transition screens from tweens
 
 [Transition screens](Scene-Transitions) are bound to `change_scene_with_transition` today. Extend the concept so they can also be used from a `Tween`.
 
-### Notifications
+### Add toast notifications
 
 A toast queue: a stack of short messages with icon, color, lifetime, deduplication and a maximum count, responsive (between HUD blocks, or below them on mobile). A game built this itself. The suggestion:
 
@@ -191,13 +191,13 @@ A toast queue: a stack of short messages with icon, color, lifetime, deduplicati
 
 ## Editor
 
-### Paint tool for `DrawableTexture2D`
+### Add a paint tool for `DrawableTexture2D`
 
 A small paint window for `DrawableTexture2D` (Godot 4.7), opened with "Edit" in the Inspector: brushes, texture brushes, shapes, fill, eraser, layers and undo, inspired by common paint programs. The same UI is a set of nodes that a running game can use too, for example for drawing or decals.
 
 ## Maps
 
-### OpenStreetMap data
+### Add support for OpenStreetMap data and map nodes
 
 Support for OpenStreetMap data ([data usage](https://www.openstreetmap.de/nutzen/daten/), [PBF format](https://wiki.openstreetmap.org/wiki/PBF_Format)). Also nodes (`Control`, 2D, 3D) that render a section of a map, and a way to style it (themes).
 
@@ -209,7 +209,7 @@ Support for OpenStreetMap data ([data usage](https://www.openstreetmap.de/nutzen
 
 ## Tests
 
-### Tests in code
+### Add unit tests in code with `@test` and `[Test]`
 
 Unit tests directly in code: a GDScript `@test` annotation and a C# `[Test("Test Name")]` attribute on callables that always return a `bool` (or a Godot `Error`). The debugger gets a "Tests" tab that lists them.
 
