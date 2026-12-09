@@ -1,6 +1,6 @@
 # RenderQualitySettings
 
-**Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+**Inherits:** [Settings](Class-Settings) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Settings resource of [RenderQualitySettingsServer](Class-RenderQualitySettingsServer): 3D scaling, mesh LOD, anti-aliasing, variable rate shading and occlusion culling.
 
