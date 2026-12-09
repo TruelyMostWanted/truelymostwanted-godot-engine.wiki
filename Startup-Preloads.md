@@ -28,9 +28,9 @@ You set this up in the **Preloads** tab of the Project Settings. The editor does
 
 Open **Project > Project Settings > Preloads** (the tab right after **Globals**). It has three sections:
 
-- **Preloads Files** (`filesystem/resources/preloads`): **Add Preloads File** adds a `.tres` or `.res` file. The order of the list is the load order. Move a file up or down, or remove it. All changes can be undone. Moving or deleting a listed file in the FileSystem dock updates the list. The two settings are not shown in the General tab.
+- **Preloads Files** (`filesystem/resources/preloads`): **Add Preloads File** adds a `.tres` or `.res` file. The order of the list is the load order. Move a file up or down, or remove it. All changes can be undone. Moving or deleting a listed file in the FileSystem dock updates the list. The two settings are not shown in the General tab; their feature overrides (such as `filesystem/resources/preloads.web`) still are.
 - **Named Manifests** (`filesystem/manifests/autoload`): **Add Files Manifest** adds a `FilesManifest` file. Its name is the file name without extension (`icons.tres` becomes `icons`). Double-click a name to rename it. Reorder or remove entries the same way.
-- **Preview** (folded by default): a read-only tree of what each Preloads file loads: resources, paths, manifests with their files (the first 100) and keys. Each named manifest lists its files here too. Use it to check the setup without starting the game.
+- **Preview** (folded by default; unfolding loads the Preloads files with their resources into the editor, built again only when a list or a listed file changes): a read-only tree of what each Preloads file loads: resources, paths, manifests with their files (the first 100) and keys. Each named manifest lists its files here too. Use it to check the setup without starting the game.
 
 <!-- TODO image: images/Startup-Preloads/ps-preloads-tab.png (Preloads tab with one Preloads file, one named manifest and the Preview folded) -->
 

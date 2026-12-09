@@ -67,12 +67,12 @@ Dynamic names: `settings/<domain>/*` has one group per settings domain, `input_d
 
 The **Localization** tab replaces Godot's **Localization** tab at the same place. It has five sections:
 
-- **Catalogs**: read-only list of the text and resource catalogs of `internationalization/localization/catalog_manifests`: path, type, channel, locales and key count. Edit the catalogs as tables (see [Localization Editor](Localization-Editor)).
-- **Resource Remaps**: Godot's `internationalization/locale/translation_remaps`. Deprecated in favor of `ResourceLocalizationCatalog`; still read and shown read-only with a warning.
+- **Catalogs**: read-only list (built while the section is unfolded; a catalog file is read again only when it changed) of the text and resource catalogs of `internationalization/localization/catalog_manifests`: path, type, channel, locales and key count. Edit the catalogs as tables (see [Localization Editor](Localization-Editor)).
+- **Resource Remaps**: Godot's `internationalization/locale/translation_remaps`. Deprecated in favor of `ResourceLocalizationCatalog` (shown with a warning), still read and still editable as in Godot: add or remove a resource, add or remove a remap, change its locale, all with undo.
 - **POT Generation**: Godot's template generation, unchanged: the files with translation strings (`internationalization/locale/translations_pot_files`, **Add...**, **Quick Add...**, remove), **Add Built-in Strings**, **Add Project Title** and **Generate** (also "Generate Translation Template" in the command palette). The POT of a text catalog is saved with **Save POT** in the Data Tables dock.
 - Moving or deleting a file in the FileSystem dock updates the legacy translations, the remaps and the POT files, as Godot's tab did; the same holds for the paths in the Preloads tab.
 - **Insertions**: the three `internationalization/text_insertion/*` values, edited in place with tooltips (see [Text Insertion](Text-Insertion)).
-- **Legacy Translations**: Godot's `.po` and `.translation` files of `internationalization/locale/translations`. Still loaded, collapsed by default and read-only. Convert them (see [Localization](Localization#migrate-from-csv-and-translation-files)).
+- **Legacy Translations**: Godot's `.po` and `.translation` files of `internationalization/locale/translations`. Still loaded and collapsed by default; add, remove and drag to reorder as in Godot, with undo. Convert them (see [Localization](Localization#migrate-from-csv-and-translation-files)).
 
 ## The Preloads tab
 

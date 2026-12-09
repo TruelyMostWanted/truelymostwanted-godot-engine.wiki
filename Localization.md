@@ -49,7 +49,7 @@ You set this up in two places in the editor: the catalog manifests under **Proje
 
 1. Select the CSV in the FileSystem dock and set **Import As** to **Keep File (exported as is)** in the Import dock.
 2. Add it to **Project Settings > Localization > Catalogs**.
-3. Remove its `.translation` files from `internationalization/locale/translations`. The **Legacy Translations** section of the Localization tab is read-only; edit the setting in the General tab (Advanced Settings), or use Project > Tools > "Convert Project Translations to Catalogs...".
+3. Remove its `.translation` files from `internationalization/locale/translations`. Remove them in the **Legacy Translations** section of the Localization tab, or use Project > Tools > "Convert Project Translations to Catalogs...".
 
 **`.translation` and `.po` files** convert with `TextLocalizationCatalog.add_translation()`. This editor script takes every translation listed in the project settings and writes one `.lcat`; afterwards list `game.lcat` under **Catalogs** and empty `internationalization/locale/translations`. Translations imported from a CSV with **Compress** on are `OptimizedTranslation`s, which don't keep their keys: use the CSV itself instead.
 
