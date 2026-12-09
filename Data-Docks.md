@@ -177,8 +177,8 @@ UtilityFunctions::print(Array(units->get_data()).size());
 
 - The schema field is in the toolbar of both docks. A [data schema](Data-Schemas) types the cells and checks them.
 - **Click the field** to open the schema in the Inspector.
-- A schema is found for a file by its `file_patterns`, listed in the project setting `filesystem/data/schema_files`.
-- **New DataTableSchema** (field menu) builds a schema from the columns of the shown table (names and types), sets `file_patterns` to this file, asks where to save it, lists it in `filesystem/data/schema_files` and uses it for the file. It opens in the Inspector: change types or add hints there. The next time the file opens, its cells are typed.
+- A schema is found for a file by its `file_patterns`, listed in the project setting `filesystem/data_tables/schema_files`.
+- **New DataTableSchema** (field menu) builds a schema from the columns of the shown table (names and types), sets `file_patterns` to this file, asks where to save it, lists it in `filesystem/data_tables/schema_files` and uses it for the file. It opens in the Inspector: change types or add hints there. The next time the file opens, its cells are typed.
 - The other dock picks up a schema made in one dock when you show the file again.
 
 ## Marked cells

@@ -18,7 +18,7 @@ A Button that runs its NamedCalls when pressed. No script needed.
 
 - A press at runtime runs `calls.run(self)`, so `self` (the button) is the source.
 - In the editor nothing runs.
-- Configuration warnings: no calls, a call without a name, and a name that is not in `application/callable_server/names` (only if that list is not empty).
+- Configuration warnings: no calls, a call without a name, and a name that is not in `application/callables/declared_names` (only if that list is not empty).
 
 ## Properties
 

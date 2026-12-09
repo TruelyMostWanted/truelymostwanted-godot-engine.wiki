@@ -138,7 +138,7 @@ What happens with keys and columns that are not in `columns`.
 - `void set_file_patterns(value: PackedStringArray)`
 - `PackedStringArray get_file_patterns()`
 
-Glob patterns of the files this schema describes (such as `"res://data/items_*.csv"`). Used by the editor to find the schema of an open file when this schema is listed in `ProjectSettings.filesystem/data/schema_files`; not used at runtime, where the schema is passed to `validate()` directly.
+Glob patterns of the files this schema describes (such as `"res://data/items_*.csv"`). Used by the editor to find the schema of an open file when this schema is listed in `ProjectSettings.filesystem/data_tables/schema_files`; not used at runtime, where the schema is passed to `validate()` directly.
 
 ### key_column
 `StringName` **key_column** = `&""`

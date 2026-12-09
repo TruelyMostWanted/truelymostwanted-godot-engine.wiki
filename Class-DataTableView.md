@@ -26,7 +26,7 @@ A page of a table file that is too large to load whole.
 
 `DataTableView` shows a table file, such as a CSV with a million rows, one page at a time. It indexes the file in the background, reads the rows of the current `page` into one [DataTable](Class-DataTable) (`get_table()`) and sorts and filters the whole file by scanning one column. Memory use is the page, 4 bytes per row for the row ids and, while a scan runs, one sort key per row.
 
-A table is paged when its estimated size as a `DataTable` is above the project setting `application/data_tables/memory_budget_mb` (`needs_view()`). [DataTableContainer](Class-DataTableContainer).`load_table()` checks it for you. Guide: [Large data tables](Large-Data-Tables).
+A table is paged when its estimated size as a `DataTable` is above the project setting `filesystem/data_tables/memory_budget_mb` (`needs_view()`). [DataTableContainer](Class-DataTableContainer).`load_table()` checks it for you. Guide: [Large data tables](Large-Data-Tables).
 
 Pageable formats: CSV, JSON and binary tables in the rows layout (`is_pageable()`).
 

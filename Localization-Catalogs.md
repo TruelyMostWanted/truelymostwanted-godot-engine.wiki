@@ -84,7 +84,7 @@ The table is a copy: the catalog changes when `set_from_data_table()` runs. It r
 
 ## Catalog manifests
 
-Catalog files are listed in a [FilesManifest](File-Manifests): files and folders (wildcards `*` and `?` work in folder names), with the `type_hint` `TextLocalizationCatalog` or `ResourceLocalizationCatalog`. The manifests go into **Project Settings > Internationalization > Localization > Catalog Manifests**; the list order is the priority, so a later manifest, such as the one for mods, wins for the same key ([Text Localization](Text-Localization#project-settings)). A manifest is also useful for a DLC that brings its own catalogs.
+Catalog files are listed in a [FilesManifest](File-Manifests): files and folders (wildcards `*` and `?` work in folder names), with the `type_hint` `TextLocalizationCatalog` or `ResourceLocalizationCatalog`. The manifests go into **Project Settings > Localization > Catalogs**; the list order is the priority, so a later manifest, such as the one for mods, wins for the same key ([Text Localization](Text-Localization#project-settings)). A manifest is also useful for a DLC that brings its own catalogs.
 
 ![Inspector of a FilesManifest: type hint TextLocalizationCatalog, extensions .csv and .lcat, folder user://mods/*/translations](images/Text-Localization/insp-catalog-manifest.png)
 

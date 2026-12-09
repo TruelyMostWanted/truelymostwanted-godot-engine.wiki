@@ -30,7 +30,7 @@
 ## Which kind do I need?
 | You store | Use | Saved in | Example |
 |---|---|---|---|
-| how **the game** behaves for the whole team | **Project Setting** ([how-to](How-To-Add-Project-Settings)) | `project.godot` | `audio/info/read_file_tags` |
+| how **the game** behaves for the whole team | **Project Setting** ([how-to](How-To-Add-Project-Settings)) | `project.godot` | `audio/general/read_file_tags` |
 | how **the editor** behaves for **me**, in every project | **Editor Setting** | user's editor settings file | `text_editor/data_files/live_parse_max_size_mb` |
 | a **key** for an editor action | **Shortcut** (a special Editor Setting) | same | `subtitles_dock/play_pause` |
 | UI state of **one project** for **me** | **Project metadata** | `.godot/editor/project_metadata.cfg` (not committed) | `subtitles_dock` / `snap` |

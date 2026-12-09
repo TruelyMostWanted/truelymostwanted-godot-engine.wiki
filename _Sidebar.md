@@ -88,6 +88,7 @@
 - [Load Results](Load-Results)
 - [Resource Paths](Resource-Paths)
 - [Resource Database](Resource-Database)
+- [Startup Preloads](Startup-Preloads)
 - [Load Requests](Load-Requests)
 
 **ResourceLoader/Saver support**
@@ -115,6 +116,7 @@
 - [Streaming Assets](Streaming-Assets)
 
 **Settings**
+- [Project Settings of Truely](Project-Settings-Of-Truely)
 - [Settings Servers](Settings-Servers)
 - [Audio Bus Settings](Audio-Bus-Settings)
 - [Audio Device Settings](Audio-Device-Settings)

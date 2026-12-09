@@ -44,7 +44,7 @@ All achievements of a game, a mod or a pack live in an `Achievements` resource: 
 - Saved unlocks apply, and conditions that already hold unlock when the resource is added.
 - `unload_achievements(id)` removes the resource. The unlock state stays in the save file.
 - `has_achievements(id)`, `get_achievements(id)` and `get_loaded_ids()` tell which resources are loaded.
-- With `achievements/enabled`, a running game loads `achievements/definitions` (a `.tres`, `.res` or `achievements.json`) and the save file before its autoloads.
+- With `analytics/achievements/enabled`, a running game loads `analytics/achievements/definitions` (a `.tres`, `.res` or `achievements.json`) and the save file before its autoloads.
 
 ![Achievements section in Project Settings > General](https://raw.githubusercontent.com/wiki/TruelyMostWanted/truelymostwanted-godot-engine/images/Achievements/settings-general.png)
 
@@ -181,7 +181,7 @@ AchievementsServer::get_singleton()->load_achievements("res://meatpack/achieveme
 Load packs by hand, or let the engine do it:
 
 - Default: the game calls `load_achievements()` for each pack it accepts.
-- `achievements/auto_load_packs = true` (with `achievements/enabled`): when `PCKPackageServer` mounts a pack, every `achievements.json` in it is loaded; when the pack is unmounted, these `Achievements` are unloaded.
+- `analytics/achievements/auto_load_packs = true` (with `analytics/achievements/enabled`): when `PCKPackageServer` mounts a pack, every `achievements.json` in it is loaded; when the pack is unmounted, these `Achievements` are unloaded.
 
 ## Unlock and progress
 
@@ -248,16 +248,16 @@ Project settings:
 
 | Setting | Default | Description |
 |---|---|---|
-| `achievements/enabled` | `false` | A running game loads the definitions and the file, saves and loads packs as set below. |
-| `achievements/definitions` | `""` | The `Achievements` resource of the game. |
-| `achievements/states` | `user://achievements.cfg` | Save file. `AchievementsServer.save_path` overrides it. |
-| `achievements/auto_save` | On Unlock | `On Unlock`, `Interval` or `Never`. |
-| `achievements/auto_save_interval` | `60` | Seconds between saves with `Interval`. |
-| `achievements/auto_load_packs` | `false` | Load the `achievements.json` of mounted packs. |
+| `analytics/achievements/enabled` | `false` | A running game loads the definitions and the file, saves and loads packs as set below. |
+| `analytics/achievements/definitions` | `""` | The `Achievements` resource of the game. |
+| `analytics/achievements/states` | `user://achievements.cfg` | Save file. `AchievementsServer.save_path` overrides it. |
+| `analytics/achievements/auto_save` | On Unlock | `On Unlock`, `Interval` or `Never`. |
+| `analytics/achievements/auto_save_interval` | `60` | Seconds between saves with `Interval`. |
+| `analytics/achievements/auto_load_packs` | `false` | Load the `achievements.json` of mounted packs. |
 
-- `achievements/enabled` switches on the loading at start, the automatic saves and the pack hooks only. The calls from code work either way.
+- `analytics/achievements/enabled` switches on the loading at start, the automatic saves and the pack hooks only. The calls from code work either way.
 - Saved on quit, on focus loss and pause, every interval with `Interval`, and on every unlock with `On Unlock`.
-- An unlock also saves the statistics file when `statistics/auto_save` is `On Unlock`.
+- An unlock also saves the statistics file when `analytics/statistics/auto_save` is `On Unlock`.
 - `save()` and `load()` do it by hand. Unlocks of packs that are not loaded stay in the file.
 - Set `save_path` on `AchievementsServer` for a profile, then call `load()`.
 

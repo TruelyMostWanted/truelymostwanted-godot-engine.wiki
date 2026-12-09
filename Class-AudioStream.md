@@ -58,7 +58,7 @@ Base class for audio streams.
 
 Base class for audio streams. Audio streams are used for sound effects and music playback, and support WAV (via [AudioStreamWAV](Class-AudioStreamWAV)), Ogg (via [AudioStreamOggVorbis](Class-AudioStreamOggVorbis)), and MP3 (via [AudioStreamMP3](Class-AudioStreamMP3)) file formats.
 
-Every stream also carries optional track information such as `title`, `artist`, `album` and `cover`. It is read from the tags of the audio file (ID3, RIFF INFO, Vorbis comments) when the file is loaded or imported, unless `ProjectSettings.audio/info/read_file_tags` is disabled. Use `load_info()` to read only the information of a file without loading its audio data. Empty strings and `0` mean unknown.
+Every stream also carries optional track information such as `title`, `artist`, `album` and `cover`. It is read from the tags of the audio file (ID3, RIFF INFO, Vorbis comments) when the file is loaded or imported, unless `ProjectSettings.audio/general/read_file_tags` is disabled. Use `load_info()` to read only the information of a file without loading its audio data. Empty strings and `0` mean unknown.
 
 **GDScript**
 ```gdscript
@@ -371,7 +371,7 @@ Returns `true` if this audio stream only supports one channel (*monophony*), or 
 
 Returns a stream of the matching class ([AudioStreamMP3](Class-AudioStreamMP3), [AudioStreamWAV](Class-AudioStreamWAV), [AudioStreamOggVorbis](Class-AudioStreamOggVorbis) or [AudioStreamOpus](Class-AudioStreamOpus), detected from the file content, not the extension) with the track information and the format values filled in, but **without any audio data**. Only the headers and tags are read (for MP3 the ID3v2 tag, the last 128 bytes and the first frame; for WAV the RIFF chunks, skipping the audio data; for Ogg the first pages and the last page for the length). This is much faster and uses less memory than loading the file, so it suits music libraries and playlists. The returned stream cannot be played, load the file for that.
 
-If `path` is not a readable file (for example in an exported project, where only the imported resource exists), the resource is loaded with [`ResourceLoader.load()`](Class-ResourceLoader#load) instead, which contains the track information saved at import. Returns `null` and prints an error if the file is unknown or broken. The track information stays empty if `ProjectSettings.audio/info/read_file_tags` is `false`.
+If `path` is not a readable file (for example in an exported project, where only the imported resource exists), the resource is loaded with [`ResourceLoader.load()`](Class-ResourceLoader#load) instead, which contains the track information saved at import. Returns `null` and prints an error if the file is unknown or broken. The track information stays empty if `ProjectSettings.audio/general/read_file_tags` is `false`.
 
 **GDScript**
 ```gdscript

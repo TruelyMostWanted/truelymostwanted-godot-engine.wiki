@@ -20,11 +20,11 @@ Engine singleton that holds the achievements of the loaded `Achievements` resour
 ## Description
 
 - Works on top of `StatisticsServer`: when a statistic changes, only the achievements whose conditions read it are checked.
-- Achievements come from `Achievements` resources. With `achievements/enabled`, a game loads `achievements/definitions` and the save file before its autoloads.
+- Achievements come from `Achievements` resources. With `analytics/achievements/enabled`, a game loads `analytics/achievements/definitions` and the save file before its autoloads.
 - Conditions name statistics by their full id. Those statistics must be loaded in `StatisticsServer`. On the same full id the resource with the higher `priority` wins.
-- Unlock times are saved as the section `achievements` of their own file (`save_path`, default `user://achievements.cfg`), written whole, on quit, on focus loss and pause, and as set in `achievements/auto_save`.
+- Unlock times are saved as the section `achievements` of their own file (`save_path`, default `user://achievements.cfg`), written whole, on quit, on focus loss and pause, and as set in `analytics/achievements/auto_save`.
 - An unlock also saves the statistics file with `StatisticsServer.AUTO_SAVE_ON_UNLOCK`.
-- With `achievements/auto_load_packs`, every `achievements.json` of a pack mounted by `PCKPackageServer` is loaded.
+- With `analytics/achievements/auto_load_packs`, every `achievements.json` of a pack mounted by `PCKPackageServer` is loaded.
 - A store backend listens to `achievement_unlocked` and reports store unlocks with `sync_unlock()`. Their signals have `from_sync = true`, so they are not sent back.
 - Main thread only: calls from other threads print an error and do nothing.
 
@@ -32,7 +32,7 @@ Engine singleton that holds the achievements of the loaded `Achievements` resour
 
 | Type | Name | Default | Description |
 |---|---|---|---|
-| `String` | `save_path` | `""` | The file the unlock state is saved to and loaded from. Empty uses `achievements/states`. |
+| `String` | `save_path` | `""` | The file the unlock state is saved to and loaded from. Empty uses `analytics/achievements/states`. |
 
 ## Methods
 
@@ -96,21 +96,21 @@ Engine singleton that holds the achievements of the loaded `Achievements` resour
 
 ## Enumerations
 
-- `enum AutoSave`: the mode of automatic saving, set in `achievements/auto_save`.
+- `enum AutoSave`: the mode of automatic saving, set in `analytics/achievements/auto_save`.
   - `AUTO_SAVE_ON_UNLOCK = 0`: saves when an achievement unlocks, besides quit, focus loss and pause. Default.
-  - `AUTO_SAVE_INTERVAL = 1`: saves every `achievements/auto_save_interval` seconds when the state changed, besides quit, focus loss and pause.
+  - `AUTO_SAVE_INTERVAL = 1`: saves every `analytics/achievements/auto_save_interval` seconds when the state changed, besides quit, focus loss and pause.
   - `AUTO_SAVE_NEVER = 2`: saves only on `save()` and on quit.
 
 ## Project settings
 
 | Setting | Default | Description |
 |---|---|---|
-| `achievements/enabled` | `false` | A running game loads the definitions and the file, saves and loads packs as set below. |
-| `achievements/definitions` | `""` | The `Achievements` resource of the game (`.tres`, `.res` or `achievements.json`). |
-| `achievements/states` | `user://achievements.cfg` | Save file. `save_path` overrides it. Web: must start with `user://`. |
-| `achievements/auto_save` | On Unlock | `On Unlock`, `Interval` or `Never`. |
-| `achievements/auto_save_interval` | `60` | Seconds between saves with `Interval`. |
-| `achievements/auto_load_packs` | `false` | Load every `achievements.json` of a pack mounted by `PCKPackageServer`, unload it with the pack. |
+| `analytics/achievements/enabled` | `false` | A running game loads the definitions and the file, saves and loads packs as set below. |
+| `analytics/achievements/definitions` | `""` | The `Achievements` resource of the game (`.tres`, `.res` or `achievements.json`). |
+| `analytics/achievements/states` | `user://achievements.cfg` | Save file. `save_path` overrides it. Web: must start with `user://`. |
+| `analytics/achievements/auto_save` | On Unlock | `On Unlock`, `Interval` or `Never`. |
+| `analytics/achievements/auto_save_interval` | `60` | Seconds between saves with `Interval`. |
+| `analytics/achievements/auto_load_packs` | `false` | Load every `achievements.json` of a pack mounted by `PCKPackageServer`, unload it with the pack. |
 
 ## Example
 

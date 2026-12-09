@@ -82,7 +82,7 @@ C++ (GDExtension, godot-cpp): the same calls on `CallableServer::get_singleton()
 
 - `NamedCall` holds `call_name`, `arguments`, `mode` (`CALL_ALL` or `CALL_FIRST`) and `append_source` (getter `is_appending_source()`).
 - `NamedCalls` holds `calls`, an array of `NamedCall`.
-- The Inspector suggests names from the project setting `application/callable_server/names`.
+- The Inspector suggests names from the project setting `application/callables/declared_names`.
 - `run(source)` returns `OK`, `ERR_UNAVAILABLE` (unknown name) or `ERR_INVALID_PARAMETER` (empty name or call error).
 - `NamedCalls.run()` runs all calls and returns the first error.
 
@@ -141,7 +141,7 @@ GetNode<Timer>("Timer").Timeout += () => calls.Run(null);
 
 ## Declared names setting
 
-- `application/callable_server/names` (PackedStringArray) lists the names of the project.
+- `application/callables/declared_names` (PackedStringArray) lists the names of the project.
 - The Inspector suggests them, and a name outside the list gives a configuration warning.
 - Empty means no suggestions and no warning.
 

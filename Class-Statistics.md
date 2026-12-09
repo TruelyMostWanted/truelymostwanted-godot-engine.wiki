@@ -17,8 +17,8 @@ A set of `Statistic` definitions of a game, loaded into `StatisticsServer`. See 
 ## Description
 
 - Groups the `Statistic`s of a game, a mod or a pack.
-- Load it with `StatisticsServer.load_statistics()` or `add_statistics()`, or set it as `statistics/definitions`.
-- A file `statistics.json` in a mounted pack is loaded with `statistics/auto_load_packs`.
+- Load it with `StatisticsServer.load_statistics()` or `add_statistics()`, or set it as `analytics/statistics/definitions`.
+- A file `statistics.json` in a mounted pack is loaded with `analytics/statistics/auto_load_packs`.
 - A non-empty `id` is added as a prefix to the ids of its entries (`id/local_id`), so packs do not clash.
 - On the same full id the resource with the higher `priority` wins.
 

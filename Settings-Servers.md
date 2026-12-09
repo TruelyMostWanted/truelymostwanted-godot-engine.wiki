@@ -49,7 +49,7 @@ extends Resource
 ```
 
 ```gdscript
-# game_settings.gd, listed in settings/startup/custom_servers
+# game_settings.gd, listed in settings/general/custom_servers
 extends SettingsServer
 
 func _get_domain() -> StringName:
@@ -78,7 +78,7 @@ public partial class GameSettingsResource : Resource
 ```
 
 ```csharp
-// GameSettings.cs, listed in settings/startup/custom_servers
+// GameSettings.cs, listed in settings/general/custom_servers
 public partial class GameSettings : SettingsServer
 {
     public override StringName _GetDomain() => "game";
@@ -506,7 +506,7 @@ Dictionary _migrate(int64_t p_from_version, const Dictionary &p_data) override {
 
 ## Ship different defaults
 
-Save a settings resource as `.tres` or `.res` (for example `res://audio_device_defaults.tres`) and pick it in **Project Settings > Settings > Defaults** (advanced settings): every built-in domain has an entry there with a file picker. The setting is `settings/defaults/<domain>`. Its values replace the class defaults; `reset_to_defaults()` returns to them.
+Save a settings resource as `.tres` or `.res` (for example `res://audio_device_defaults.tres`) and pick it in **Project Settings > Settings > Defaults** (advanced settings): every built-in domain has an entry there with a file picker. The setting is `settings/<domain>/defaults`. Its values replace the class defaults; `reset_to_defaults()` returns to them.
 
 Here the input domain uses the preset `inverted_mouse_settings.tres` of the [Input Settings](Input-Settings) guide:
 
@@ -551,7 +551,7 @@ Settings that are a list of records (audio buses, key bindings, voices) derive f
 
 **GDScript**
 ```gdscript
-# voices_settings.gd, listed in settings/startup/custom_servers
+# voices_settings.gd, listed in settings/general/custom_servers
 extends RecordSettingsServer
 
 func _get_domain() -> StringName:

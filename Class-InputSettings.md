@@ -39,7 +39,7 @@ The data of the settings domain `"input"`. [InputSettingsServer](Class-InputSett
 
 Only `emulate_mouse_from_touch`, `emulate_touch_from_mouse` and `use_accumulated_input` reach the engine ([Input](https://docs.godotengine.org/en/stable/classes/class_input.html)). All other values are game-side values: the engine stores them, and the game applies them through the helpers of [InputSettingsServer](Class-InputSettingsServer), for example [`InputSettingsServer.apply_to_mouse_motion()`](Class-InputSettingsServer#apply_to_mouse_motion).
 
-It can also be used as the project defaults of the domain: save an `InputSettings` as a `.tres` file and name it in the project setting `settings/defaults/input`.
+It can also be used as the project defaults of the domain: save an `InputSettings` as a `.tres` file and name it in the project setting `settings/input/defaults`.
 
 **GDScript**
 ```gdscript

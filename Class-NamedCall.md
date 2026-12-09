@@ -20,7 +20,7 @@ One call to a name of the CallableServer, editable in the Inspector.
 - `mode` `CALL_ALL` calls every callable, `CALL_FIRST` only the first live one.
 - `append_source` appends the source object as the last argument.
 - Returns `ERR_UNAVAILABLE` for an unknown name (WARNING printed) and `ERR_INVALID_PARAMETER` for an empty name or a call error (ERROR printed).
-- The Inspector suggests names from `application/callable_server/names`.
+- The Inspector suggests names from `application/callables/declared_names`.
 
 ## Properties
 

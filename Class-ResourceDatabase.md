@@ -38,6 +38,8 @@ Loaded resources are stored under their resource path. As long as they are store
 
 The [Preloads](Class-Preloads) named in `ProjectSettings.filesystem/resources/preloads` are preloaded at startup, before the autoloads (not in the editor).
 
+The list is edited in the **Preloads** tab of the Project Settings; see [Startup Preloads](Startup-Preloads).
+
 Every stored resource stays in memory until `remove_matching()` or `clear()`. Preload small or frequently used resources; `get_memory_usage()` gives an estimate. All methods can be called from any thread; `preload_finished` is emitted on the main thread.
 
 **Note:** `ResourceLoader.CACHE_MODE_REPLACE` updates a stored resource in place. `ResourceLoader.CACHE_MODE_IGNORE` returns a new instance and leaves the database unchanged.

@@ -19,7 +19,7 @@ Settings resource of [AudioDeviceSettingsServer](Class-AudioDeviceSettingsServer
 
 The data of the settings domain `"audio_device"`. [AudioDeviceSettingsServer](Class-AudioDeviceSettingsServer) keeps three copies of it (defaults, applied and pending values, see [`SettingsServer.get_settings()`](Class-SettingsServer#get_settings)) and stores it in `user://settings/audio_device.ini`. Change the values through [`AudioDeviceSettingsServer.set_output_device()`](Class-AudioDeviceSettingsServer#set_output_device) or [`SettingsServer.set_value()`](Class-SettingsServer#set_value), not on the resource, so that they are validated and applied.
 
-It can also be used as the project defaults of the domain: save an `AudioDeviceSettings` as a `.tres` file and name it in the project setting `settings/defaults/audio_device`.
+It can also be used as the project defaults of the domain: save an `AudioDeviceSettings` as a `.tres` file and name it in the project setting `settings/audio_device/defaults`.
 
 **C++ (GDExtension)**
 ```cpp

@@ -29,7 +29,7 @@ The data of the settings domain `"camera_3d"`. [Camera3DSettingsServer](Class-Ca
 
 The setters store values as they are; [Camera3DSettingsServer](Class-Camera3DSettingsServer) clamps values out of range with a warning when they are set or loaded.
 
-It can also be used as the project defaults of the domain: save a `Camera3DSettings` as a `.tres` file and name it in the project setting `settings/defaults/camera_3d`.
+It can also be used as the project defaults of the domain: save a `Camera3DSettings` as a `.tres` file and name it in the project setting `settings/camera_3d/defaults`.
 
 **Note:** This class does not exist when the engine is built with `disable_3d=yes`.
 

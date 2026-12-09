@@ -30,7 +30,7 @@ Godot has no global sensitivity or deadzone, so your code reads input from `Inpu
 
 ## The settings resource
 
-An `InputSettings` holds the player's values, grouped by keyboard, mouse, gamepad, vibration, behavior and the engine values. The server keeps it at runtime and saves it to `user://`; saved as a `.tres` and named in the project setting `settings/defaults/input`, it becomes your defaults.
+An `InputSettings` holds the player's values, grouped by keyboard, mouse, gamepad, vibration, behavior and the engine values. The server keeps it at runtime and saves it to `user://`; saved as a `.tres` and named in the project setting `settings/input/defaults`, it becomes your defaults.
 
 ![Inspector of an InputSettings resource: mouse sensitivity 1.5, mouse Y inverted, vibration strength 0.5](images/Input-Settings/insp-input-settings.png)
 

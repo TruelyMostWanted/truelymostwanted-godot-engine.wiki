@@ -5,6 +5,8 @@
 - Not the same: **Editor Settings** are personal ([How to add an Editor Setting](How-To-Add-Editor-Settings)).
 - Not the same: **player settings** (volume, language a player picks) are our [Settings Servers](Settings-Servers).
 
+- Settings of this fork, the two tabs (**Localization**, **Preloads**) and the rename table of 0.3.1: [Project Settings of Truely](Project-Settings-Of-Truely). A renamed setting gets an entry at the end of the table of `ProjectSettingsMigration`.
+
 <!-- toc -->
 **Contents**
 
@@ -104,7 +106,7 @@ static constexpr const char *SETTING_INI_VALUE_STYLE = "filesystem/resources/tex
 
 <!-- embed: core/config/project_settings.cpp#L1824 -->
 ```cpp
-GLOBAL_DEF("audio/info/read_file_tags", true);
+GLOBAL_DEF("audio/general/read_file_tags", true);
 ```
 <sub>[`core/config/project_settings.cpp`, line 1824](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/core/config/project_settings.cpp#L1824)</sub>
 <!-- /embed -->
@@ -127,7 +129,7 @@ const uint64_t budget_usec = uint64_t(MAX(int(GLOBAL_GET("application/run/load_r
 
 <!-- embed: scene/resources/audio/audio_stream_tags.cpp#L766 -->
 ```cpp
-if (p_stream && GLOBAL_GET_CACHED(bool, "audio/info/read_file_tags")) {
+if (p_stream && GLOBAL_GET_CACHED(bool, "audio/general/read_file_tags")) {
 ```
 <sub>[`scene/resources/audio/audio_stream_tags.cpp`, line 766](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/scene/resources/audio/audio_stream_tags.cpp#L766)</sub>
 <!-- /embed -->
@@ -143,7 +145,7 @@ if (p_stream && GLOBAL_GET_CACHED(bool, "audio/info/read_file_tags")) {
 
 <!-- embed: doc/classes/ProjectSettings.xml#L516-L518 -->
 ```xml
-<member name="audio/info/read_file_tags" type="bool" setter="" getter="" default="true">
+<member name="audio/general/read_file_tags" type="bool" setter="" getter="" default="true">
     If [code]true[/code], track information (title, artist, album, cover and so on, see [member AudioStream.title]) is read from the file when an [AudioStreamMP3], [AudioStreamWAV], [AudioStreamOggVorbis] or [AudioStreamOpus] is loaded from a buffer or file at runtime, and when such a file is imported. If [code]false[/code], the track information stays empty and the tags are not parsed. Can be overridden per file with the [code]info/read_file_tags[/code] import option.
 </member>
 ```

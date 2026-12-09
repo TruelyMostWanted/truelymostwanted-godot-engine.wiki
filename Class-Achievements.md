@@ -17,8 +17,8 @@ A set of `Achievement` definitions of a game, loaded into `AchievementsServer`. 
 ## Description
 
 - Groups the `Achievement`s of a game, a mod or a pack.
-- Load it with `AchievementsServer.load_achievements()` or `add_achievements()`, or set it as `achievements/definitions`.
-- A file `achievements.json` in a mounted pack is loaded with `achievements/auto_load_packs`.
+- Load it with `AchievementsServer.load_achievements()` or `add_achievements()`, or set it as `analytics/achievements/definitions`.
+- A file `achievements.json` in a mounted pack is loaded with `analytics/achievements/auto_load_packs`.
 - A non-empty `id` is added as a prefix to the ids of its entries (`id/local_id`), so packs do not clash.
 - On the same full id the resource with the higher `priority` wins.
 

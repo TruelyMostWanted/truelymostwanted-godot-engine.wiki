@@ -28,7 +28,7 @@ The data of the settings domain `"engine"`. [EngineSettingsServer](Class-EngineS
 
 The setters store values as they are; [EngineSettingsServer](Class-EngineSettingsServer) clamps values out of range with a warning when they are set or loaded. The Inspector shows the usual range of each value.
 
-It can also be used as the project defaults of the domain: save an `EngineSettings` as a `.tres` file and name it in the project setting `settings/defaults/engine`.
+It can also be used as the project defaults of the domain: save an `EngineSettings` as a `.tres` file and name it in the project setting `settings/engine/defaults`.
 
 **GDScript**
 ```gdscript

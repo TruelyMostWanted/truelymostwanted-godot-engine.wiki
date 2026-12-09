@@ -32,11 +32,11 @@
 
 ## Project settings
 
-Open **Project Settings > Internationalization > Localization** with **Advanced Settings** on. **Catalog Manifests** lists the [FilesManifest](File-Manifests)s with the catalogs of the game, DLCs and mods; the list order is the priority, so a later manifest wins over the game's. A manifest names files and folders (wildcards `*` and `?` work in folder names, a missing folder gives no files), and its `type_hint` says whether it lists text or resource catalogs. The manifests are loaded at startup and again when a watched file appears or goes away.
+Open **Project Settings > Localization** with **Advanced Settings** on. **Catalog Manifests** lists the [FilesManifest](File-Manifests)s with the catalogs of the game, DLCs and mods; the list order is the priority, so a later manifest wins over the game's. A manifest names files and folders (wildcards `*` and `?` work in folder names, a missing folder gives no files), and its `type_hint` says whether it lists text or resource catalogs. The manifests are loaded at startup and again when a watched file appears or goes away.
 
 ![Inspector of a FilesManifest for the mods: type hint TextLocalizationCatalog, folder user://mods/*/translations](images/Text-Localization/insp-catalog-manifest.png)
 
-You no longer list translations under **Localization > Translations**; that list belongs to the deprecated `TranslationServer` path.
+You no longer list translations under **Localization > Legacy Translations**; that list belongs to the deprecated `TranslationServer` path.
 
 ## The catalogs
 

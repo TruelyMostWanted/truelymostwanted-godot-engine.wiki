@@ -38,7 +38,7 @@ A list domain can be stored as CSV (`ProjectSettings.settings/general/default_fo
 
 **GDScript**
 ```gdscript
-# voices_settings.gd, listed in settings/startup/custom_servers.
+# voices_settings.gd, listed in settings/general/custom_servers.
 extends RecordSettingsServer
 
 func _get_domain() -> StringName:
@@ -63,7 +63,7 @@ func add_voice():
 
 **C#**
 ```csharp
-// VoicesSettings.cs, listed in settings/startup/custom_servers.
+// VoicesSettings.cs, listed in settings/general/custom_servers.
 public partial class VoicesSettings : RecordSettingsServer
 {
     public override StringName _GetDomain() => "voices";

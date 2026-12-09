@@ -24,7 +24,7 @@ Open a table file that is too large for memory, one page at a time: [DataTableVi
 - The Web export and mobile have little memory: the budget there is 64 MB.
 - You still want to scroll, sort, filter and edit it, and save it back.
 
-`DataTableContainer.load_table()` decides for you: a file whose estimate is above `application/data_tables/memory_budget_mb` opens as a view (`container.is_paged()`). Use `DataTableView` yourself in tools and games that read big data files.
+`DataTableContainer.load_table()` decides for you: a file whose estimate is above `filesystem/data_tables/memory_budget_mb` opens as a view (`container.is_paged()`). Use `DataTableView` yourself in tools and games that read big data files.
 
 ## How it works
 
@@ -106,7 +106,7 @@ view.save()                                  # Writes the file, then indexes it 
 
 | Setting | Default |
 |---|---|
-| `application/data_tables/memory_budget_mb` | 256 (`.web` and `.mobile`: 64; 0 = never page) |
+| `filesystem/data_tables/memory_budget_mb` | 256 (`.web` and `.mobile`: 64; 0 = never page) |
 
 `DataTableView.needs_view(path)` is true when the file is pageable and its estimate (file size times 8 for text, times 3 for binary) is above the budget. The cost of a view is the page (about 1 MB), 4 bytes per row for the row ids and, during a scan, 13 bytes per row for the sort keys.
 

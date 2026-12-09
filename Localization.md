@@ -35,7 +35,7 @@ flowchart LR
     server -- "tr() adapter" --> controls["Button with the text menu.play"]
 ```
 
-You set this up in two places in the editor: the catalog manifests under **Project Settings > Internationalization > Localization** and the default values under **Internationalization > Text Insertion**. Catalogs open as a table: [Localization Editor](Localization-Editor).
+You set this up in two places in the editor: the catalog manifests under **Project Settings > Localization** and the default values under **Localization > Insertions**. Catalogs open as a table: [Localization Editor](Localization-Editor).
 
 ![Inspector of a FilesManifest with the folder user://mods/*/translations, listed in Catalog Manifests](images/Text-Localization/insp-catalog-manifest.png)
 
@@ -48,10 +48,10 @@ You set this up in two places in the editor: the catalog manifests under **Proje
 **A translation CSV** works as a catalog without changes; the catalog reads the same columns (`?context`, `?plural`, `_` notes, `?pluralrule`).
 
 1. Select the CSV in the FileSystem dock and set **Import As** to **Keep File (exported as is)** in the Import dock.
-2. Add it to **Project Settings > Internationalization > Localization > Catalogs**.
-3. Remove its `.translation` files from **Localization > Translations**.
+2. Add it to **Project Settings > Localization > Catalogs**.
+3. Remove its `.translation` files from `internationalization/locale/translations`. The **Legacy Translations** section of the Localization tab is read-only, so edit the setting in `project.godot` or in the Inspector of the project settings file.
 
-**`.translation` and `.po` files** convert with `TextLocalizationCatalog.add_translation()`. This editor script takes every translation listed in the project settings and writes one `.lcat`; afterwards list `game.lcat` under **Catalogs** and empty the **Translations** list. Translations imported from a CSV with **Compress** on are `OptimizedTranslation`s, which don't keep their keys: use the CSV itself instead.
+**`.translation` and `.po` files** convert with `TextLocalizationCatalog.add_translation()`. This editor script takes every translation listed in the project settings and writes one `.lcat`; afterwards list `game.lcat` under **Catalogs** and empty `internationalization/locale/translations`. Translations imported from a CSV with **Compress** on are `OptimizedTranslation`s, which don't keep their keys: use the CSV itself instead.
 
 **GDScript**
 ```gdscript

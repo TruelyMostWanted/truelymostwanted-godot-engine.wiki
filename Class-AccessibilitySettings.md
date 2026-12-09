@@ -32,7 +32,7 @@ The data of the settings domain `"accessibility"`. [AccessibilitySettingsServer]
 
 `ui_scale`, `font_size_factor`, `color_scheme`, `custom_color_scheme_path`, `focus_outline_width`, `speak_focused_controls` and `speech_persona` reach the engine (root window, its theme, [TTSServer](Class-TTSServer)). `reduce_motion`, `reduce_transparency`, `colorblind_mode`, `subtitles_enabled`, `captions_enabled` and `subtitle_scale` are game-side values: the engine stores them, and the game applies them.
 
-It can also be used as the project defaults of the domain: save an `AccessibilitySettings` as a `.tres` file and name it in the project setting `settings/defaults/accessibility`.
+It can also be used as the project defaults of the domain: save an `AccessibilitySettings` as a `.tres` file and name it in the project setting `settings/accessibility/defaults`.
 
 ## Tutorials
 

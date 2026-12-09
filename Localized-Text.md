@@ -25,7 +25,7 @@ A label that says "Hello Ada!" in English and "Hallo Ada!" in German, or "3 enem
 
 ## The texts
 
-The page uses four texts from one catalog, `res://localization/hud.csv`: a greeting with a `casual` context and the enemies left with a plural form. The catalog is listed in a `FilesManifest` under **Project Settings > Internationalization > Localization > Catalog Manifests** (see [Localization Catalogs](Localization-Catalogs)).
+The page uses four texts from one catalog, `res://localization/hud.csv`: a greeting with a `casual` context and the enemies left with a plural form. The catalog is listed in a `FilesManifest` under **Project Settings > Localization > Catalogs** (see [Localization Catalogs](Localization-Catalogs)).
 
 ```text
 keys,?context,?plural,en,de,ja
@@ -38,7 +38,7 @@ CUTSCENE_01,,,The gate opens.,Das Tor öffnet sich.,門が開く。
 
 `NPC_GREETING_TIP` and `CUTSCENE_01` are used in the section on other properties and channels.
 
-![Project Settings, Internationalization > Localization with the setting Catalog Manifests](images/Localized-Text/ps-localization.png)
+![Project Settings, Localization with the setting Catalog Manifests](images/Localized-Text/ps-localization.png)
 
 `LocalizedText` is not tied to a node type. Where `auto_translate` only translates a plain key, it adds context, plurals and values:
 
