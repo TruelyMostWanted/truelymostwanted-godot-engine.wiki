@@ -44,7 +44,7 @@ All achievements of a game, a mod or a pack live in an `Achievements` resource: 
 - Saved unlocks apply, and conditions that already hold unlock when the resource is added.
 - `unload_achievements(id)` removes the resource. The unlock state stays in the save file.
 - `has_achievements(id)`, `get_achievements(id)` and `get_loaded_ids()` tell which resources are loaded.
-- With `achievements/enabled`, a running game loads `achievements/definitions` (a `.tres`, `.res` or `achievements.json`) and the save file before its autoloads.
+- With `analytics/achievements/enabled`, a running game loads `analytics/achievements/definitions` (a `.tres`, `.res` or `achievements.json`) and the save file before its autoloads.
 
 ![Achievements section in Project Settings > General](https://raw.githubusercontent.com/wiki/TruelyMostWanted/truelymostwanted-godot-engine/images/Achievements/settings-general.png)
 
@@ -181,7 +181,7 @@ AchievementsServer::get_singleton()->load_achievements("res://meatpack/achieveme
 Load packs by hand, or let the engine do it:
 
 - Default: the game calls `load_achievements()` for each pack it accepts.
-- `achievements/auto_load_packs = true` (with `achievements/enabled`): when `PCKPackageServer` mounts a pack, every `achievements.json` in it is loaded; when the pack is unmounted, these `Achievements` are unloaded.
+- `analytics/achievements/auto_load_packs = true` (with `analytics/achievements/enabled`): when `PCKPackageServer` mounts a pack, every `achievements.json` in it is loaded; when the pack is unmounted, these `Achievements` are unloaded.
 
 ## Unlock and progress
 
@@ -240,24 +240,53 @@ Ref<AchievementState> state = AchievementsServer::get_singleton()->get_state("gd
 - Unlocks that come from the store go in through `sync_unlock(id, time)`. The signal then has `from_sync = true`, so the app does not send them back.
 - An unlock caused by a synced statistic has `from_sync = false`: the app reports it; store unlocks do not mind a repeat.
 
+## Edit in the Data Table dock
+
+Double-click an `Achievements` resource (`.tres`) in the FileSystem dock to edit all achievements as one table, one row per achievement. Columns: `id`, `display_name`, `description`, `icon`, `icon_locked` (`res://` paths), `hidden`, `hidden_text`, `category`, `order`, `match_mode` (`all` or `any`) and `conditions`.
+
+The `conditions` cell is one text: `<statistic id> <op> <value>`, with `;` between conditions. `<op>` is one of `==`, `!=`, `<`, `<=`, `>`, `>=`. For example:
+
+```
+games_played >= 1; meatpack/kills > 10
+```
+
+- An empty cell means no conditions.
+- A text that does not parse keeps the old conditions of that row and prints an error; the other cells are applied. The same holds for an icon path that does not load. In the Data Table dock the cell shows the kept value again, and the status bar says why.
+- A new achievement whose conditions do not parse is not added until the text parses; `set_from_data_table()` returns `ERR_PARSE_ERROR` and prints an error.
+- A row with the `id` of an existing achievement updates it; a row without `id` is skipped, so new empty rows wait for their `id`; empty cells are empty texts; a `match_mode` other than `all` or `any` and a doubled `id` are refused. The dock reports an `id` that is in two rows as an issue.
+
+```gdscript
+var table: DataTable = achievements.to_data_table()
+table.set_cell(0, table.find_column("conditions"), "kills >= 10; distance > 5000")
+achievements.set_from_data_table(table)
+```
+
+```csharp
+DataTable table = achievements.ToDataTable();
+table.SetCell(0, table.FindColumn("conditions"), "kills >= 10; distance > 5000");
+achievements.SetFromDataTable(table);
+```
+
 ## Saving
 
 The unlock times have their own save file, `user://achievements.cfg` by default, section `achievements`. The server writes it whole. The statistics are saved in their own file by `StatisticsServer`.
+
+In the Project Settings the settings sit under the group **Analytics**, with **Statistics** and **Achievements** as its categories. Before version 0.3.1 they were `achievements/*`; a `project.godot` with the old keys gets them moved once when it loads (an `analytics/achievements/*` key that is set to another value than its default wins). An exported `project.binary` is not migrated; export the game again after the editor moved the keys.
 
 Project settings:
 
 | Setting | Default | Description |
 |---|---|---|
-| `achievements/enabled` | `false` | A running game loads the definitions and the file, saves and loads packs as set below. |
-| `achievements/definitions` | `""` | The `Achievements` resource of the game. |
-| `achievements/states` | `user://achievements.cfg` | Save file. `AchievementsServer.save_path` overrides it. |
-| `achievements/auto_save` | On Unlock | `On Unlock`, `Interval` or `Never`. |
-| `achievements/auto_save_interval` | `60` | Seconds between saves with `Interval`. |
-| `achievements/auto_load_packs` | `false` | Load the `achievements.json` of mounted packs. |
+| `analytics/achievements/enabled` | `false` | A running game loads the definitions and the file, saves and loads packs as set below. |
+| `analytics/achievements/definitions` | `""` | The `Achievements` resource of the game. |
+| `analytics/achievements/states` | `user://achievements.cfg` | Save file. `AchievementsServer.save_path` overrides it. |
+| `analytics/achievements/auto_save` | On Unlock | `On Unlock`, `Interval` or `Never`. |
+| `analytics/achievements/auto_save_interval` | `60` | Seconds between saves with `Interval`. |
+| `analytics/achievements/auto_load_packs` | `false` | Load the `achievements.json` of mounted packs. |
 
-- `achievements/enabled` switches on the loading at start, the automatic saves and the pack hooks only. The calls from code work either way.
+- `analytics/achievements/enabled` switches on the loading at start, the automatic saves and the pack hooks only. The calls from code work either way.
 - Saved on quit, on focus loss and pause, every interval with `Interval`, and on every unlock with `On Unlock`.
-- An unlock also saves the statistics file when `statistics/auto_save` is `On Unlock`.
+- An unlock also saves the statistics file when `analytics/statistics/auto_save` is `On Unlock`.
 - `save()` and `load()` do it by hand. Unlocks of packs that are not loaded stay in the file.
 - Set `save_path` on `AchievementsServer` for a profile, then call `load()`.
 

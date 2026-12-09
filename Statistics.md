@@ -86,9 +86,11 @@ See [Class-Statistic](Class-Statistic) and [Class-Statistics](Class-Statistics) 
 - `has_statistics(id)`, `get_statistics(id)` and `get_loaded_ids()` tell which resources are loaded.
 - `has_statistic(id)`, `get_statistic(id)` and `get_statistic_ids()` work with the full ids of the entries.
 
+In the Project Settings the settings sit under the group **Analytics**, with **Statistics** and **Achievements** as its categories. Before version 0.3.1 they were `statistics/*`; a `project.godot` with the old keys gets them moved once when it loads (an `analytics/statistics/*` key that is set to another value than its default wins). An exported `project.binary` is not migrated; export the game again after the editor moved the keys.
+
 Project settings:
 
-- With `statistics/enabled`, a running game loads `statistics/definitions` (a `.tres`, `.res` or `statistics.json`) and the save file before its autoloads.
+- With `analytics/statistics/enabled`, a running game loads `analytics/statistics/definitions` (a `.tres`, `.res` or `statistics.json`) and the save file before its autoloads.
 - Without it, the calls from code work as well. The server does nothing on its own.
 
 GDScript:
@@ -139,7 +141,7 @@ stats->load_statistics("res://meatpack/statistics.json");
 Load packs by hand, or let the engine do it:
 
 - Default: the game calls `load_statistics()` for each pack it accepts.
-- `statistics/auto_load_packs = true` (with `statistics/enabled`): when `PCKPackageServer` mounts a pack, every `statistics.json` in it is loaded; when the pack is unmounted, these `Statistics` are unloaded.
+- `analytics/statistics/auto_load_packs = true` (with `analytics/statistics/enabled`): when `PCKPackageServer` mounts a pack, every `statistics.json` in it is loaded; when the pack is unmounted, these `Statistics` are unloaded.
 
 ## Change values
 
@@ -276,6 +278,31 @@ C++ (GDExtension):
 StatisticsServer::get_singleton()->sync_value(id, value);
 ```
 
+## Edit in the Data Table dock
+
+Double-click a `Statistics` resource (`.tres`) in the FileSystem dock to edit all statistics as one table, one row per statistic. The Inspector stays the place for a single entry.
+
+| Column | Meaning |
+|---|---|
+| `id`, `display_name`, `description` | Text. Rows without `id` are skipped; two rows with the same `id` are refused. |
+| `value_type` | `int` or `float`. |
+| `default_value`, `min_value`, `max_value`, `step` | Numbers. An empty `min_value` or `max_value` is no limit. |
+| `increment_only` | Boolean. |
+
+The same works from code with `to_data_table()` and `set_from_data_table()`. A row with the `id` of an existing statistic updates that statistic. The runtime values (`user://statistics.cfg`) are not part of the table.
+
+```gdscript
+var table: DataTable = statistics.to_data_table()
+table.set_cell(0, table.find_column("max_value"), 100.0)
+statistics.set_from_data_table(table)
+```
+
+```csharp
+DataTable table = statistics.ToDataTable();
+table.SetCell(0, table.FindColumn("max_value"), 100.0);
+statistics.SetFromDataTable(table);
+```
+
 ## Saving
 
 The statistics have their own save file, `user://statistics.cfg` by default. The server writes it whole and nobody else writes into it. It is a `ConfigFile` with the section `[statistics]` (one key per full id, for example `kills=12`) and the section `[statistics_changed_time]` (Unix time of the last change per id, only for values that changed).
@@ -284,14 +311,14 @@ Project settings:
 
 | Setting | Default | Description |
 |---|---|---|
-| `statistics/enabled` | `false` | A running game loads the definitions and the file, saves and loads packs as set below. |
-| `statistics/definitions` | `""` | The `Statistics` resource of the game. |
-| `statistics/values` | `user://statistics.cfg` | Save file. `StatisticsServer.save_path` overrides it. |
-| `statistics/auto_save` | On Unlock | `On Unlock`, `Interval` or `Never`. |
-| `statistics/auto_save_interval` | `60` | Seconds between saves with `Interval`. |
-| `statistics/auto_load_packs` | `false` | Load the `statistics.json` of mounted packs. |
+| `analytics/statistics/enabled` | `false` | A running game loads the definitions and the file, saves and loads packs as set below. |
+| `analytics/statistics/definitions` | `""` | The `Statistics` resource of the game. |
+| `analytics/statistics/values` | `user://statistics.cfg` | Save file. `StatisticsServer.save_path` overrides it. |
+| `analytics/statistics/auto_save` | On Unlock | `On Unlock`, `Interval` or `Never`. |
+| `analytics/statistics/auto_save_interval` | `60` | Seconds between saves with `Interval`. |
+| `analytics/statistics/auto_load_packs` | `false` | Load the `statistics.json` of mounted packs. |
 
-`statistics/enabled` switches on the loading at start, the automatic saves and the pack hooks only. The calls from code work either way.
+`analytics/statistics/enabled` switches on the loading at start, the automatic saves and the pack hooks only. The calls from code work either way.
 
 Auto save modes:
 
@@ -309,7 +336,7 @@ When the game saves:
 Profiles:
 
 - Set `save_path` on `StatisticsServer` to use another file for a profile, for example `user://profile_2.cfg`.
-- An empty `save_path` uses `statistics/values`.
+- An empty `save_path` uses `analytics/statistics/values`.
 - Call `load()` after changing `save_path`.
 
 GDScript:

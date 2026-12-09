@@ -22,7 +22,7 @@ Engine singleton that holds, changes and saves the values of the statistics of t
 - Converts every value to the type of its statistic and clamps it to the limits.
 - Reports every change with `statistic_changed`.
 - Saves the values as a `ConfigFile` (sections `statistics` and `statistics_changed_time`) at `save_path`. The file is written whole and belongs to this server alone.
-- With `statistics/enabled`, a running game loads `statistics/definitions` and the file before its autoloads and saves on quit, on focus loss, on app pause and as set in `statistics/auto_save`. The editor never loads or saves on its own. The methods work without the setting.
+- With `analytics/statistics/enabled`, a running game loads `analytics/statistics/definitions` and the file before its autoloads and saves on quit, on focus loss, on app pause and as set in `analytics/statistics/auto_save`. The editor never loads or saves on its own. The methods work without the setting.
 - A `Statistics` resource with an `id` prefixes the ids of its statistics with `id/`. On the same full id the resource with the higher `priority` wins, on equal priority the later loaded one.
 - Main thread only.
 
@@ -30,7 +30,7 @@ Engine singleton that holds, changes and saves the values of the statistics of t
 
 | Type | Name | Default | Description |
 |---|---|---|---|
-| `String` | `save_path` | `""` | Save file. Empty uses `statistics/values`. Web: must start with `user://`. |
+| `String` | `save_path` | `""` | Save file. Empty uses `analytics/statistics/values`. Web: must start with `user://`. |
 
 ## Methods
 
@@ -96,21 +96,21 @@ An unknown `id` prints an error and changes nothing.
 
 ## Enumerations
 
-- `enum AutoSave`: the mode of automatic saving, set in `statistics/auto_save`.
+- `enum AutoSave`: the mode of automatic saving, set in `analytics/statistics/auto_save`.
   - `AUTO_SAVE_ON_UNLOCK = 0`: saves when an achievement unlocks, besides quit, focus loss and pause. Changed values alone are not saved between those events; use `AUTO_SAVE_INTERVAL` or call `save()` to protect them from a crash. Default.
-  - `AUTO_SAVE_INTERVAL = 1`: saves every `statistics/auto_save_interval` seconds when a value changed, besides quit, focus loss and pause.
+  - `AUTO_SAVE_INTERVAL = 1`: saves every `analytics/statistics/auto_save_interval` seconds when a value changed, besides quit, focus loss and pause.
   - `AUTO_SAVE_NEVER = 2`: saves only on `save()` and on quit.
 
 ## Project settings
 
 | Setting | Default | Description |
 |---|---|---|
-| `statistics/enabled` | `false` | A running game loads the definitions and the file, saves and loads packs as set below. |
-| `statistics/definitions` | `""` | The `Statistics` resource of the game (`.tres`, `.res` or `statistics.json`). |
-| `statistics/values` | `user://statistics.cfg` | Save file. `save_path` overrides it. |
-| `statistics/auto_save` | On Unlock | `On Unlock`, `Interval` or `Never`. |
-| `statistics/auto_save_interval` | `60` | Seconds between saves with `Interval`. |
-| `statistics/auto_load_packs` | `false` | Load every `statistics.json` of a pack mounted by `PCKPackageServer`, unload it with the pack. |
+| `analytics/statistics/enabled` | `false` | A running game loads the definitions and the file, saves and loads packs as set below. |
+| `analytics/statistics/definitions` | `""` | The `Statistics` resource of the game (`.tres`, `.res` or `statistics.json`). |
+| `analytics/statistics/values` | `user://statistics.cfg` | Save file. `save_path` overrides it. |
+| `analytics/statistics/auto_save` | On Unlock | `On Unlock`, `Interval` or `Never`. |
+| `analytics/statistics/auto_save_interval` | `60` | Seconds between saves with `Interval`. |
+| `analytics/statistics/auto_load_packs` | `false` | Load every `statistics.json` of a pack mounted by `PCKPackageServer`, unload it with the pack. |
 
 The editor never saves on its own.
 
