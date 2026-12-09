@@ -220,7 +220,7 @@ The query parameters appended to `url`, encoded with `encode_query()`. Placehold
 - `void set_timeout(value: float)`
 - `float get_timeout()`
 
-The time in seconds before the request times out. `0.0` disables the timeout. `-1.0` uses [`HTTPRequest.timeout`](Class-HTTPRequest#timeout) of the node that sends the request. Other values replace it for this request only.
+The time in seconds before the request times out. `0.0` disables the timeout. `-1.0` (any negative value is stored as `-1.0`) uses [`HTTPRequest.timeout`](Class-HTTPRequest#timeout) of the node that sends the request. Other values replace it for this request only.
 
 ### url
 `String` **url** = `""`

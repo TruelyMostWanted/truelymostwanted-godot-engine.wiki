@@ -95,7 +95,7 @@ The request that [request_target](#request_target) sends when it is called with 
 
 Sends the request described by `target`, or by the `target` property if `target` is `null`: `HTTPRequestTarget.build_url()`, `HTTPRequestTarget.build_headers()` and `HTTPRequestTarget.build_body()` are called with `variables` to fill the `{name}` placeholders, and the method of `HTTPRequestTarget.method` is used. A target field replaces the node's value for this request only, unless it inherits: `timeout` (`-1`), `max_redirects` (`-2`) and `gzip` (`GZIP_MODE_INHERIT`) then use `timeout`, `max_redirects` and `accept_gzip` of the node. The node's properties never change.
 
-When the request is completed, `request_completed` and then `response_received` are emitted; `HTTPResponse.target` is `target`.
+When the request is completed, `request_completed` and then `response_received` are emitted; `HTTPResponse.target` is the sent target (`target`, or the `target` property when `target` is `null`).
 
 Returns the same errors as `request()`, and `ERR_INVALID_PARAMETER` if `target` and the `target` property are both `null`.
 
