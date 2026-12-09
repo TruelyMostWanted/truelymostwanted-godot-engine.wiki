@@ -7,6 +7,19 @@ Only the changes of 0.2.0 since [0.1.0](Whats-New-0.1.0): the data-oriented loca
 - **Versions:** Previous: [0.1.0](Whats-New-0.1.0) · Next: [0.2.1](Whats-New-0.2.1) · all versions in the [Features overview](Features-Overview).
 - Symbols: ✨ new · 🔧 improved · 🐛 fixed · ⚠️ breaking · 🧪 experimental · 🛠️ editor · 📦 build/release.
 
+<!-- toc -->
+**Contents**
+
+1\. [Upgrade notes](#upgrade-notes)<br>
+2\. [What's new](#whats-new)<br>
+&emsp;2.1\. [Localization](#localization)<br>
+&emsp;2.2\. [Audio](#audio)<br>
+&emsp;2.3\. [Files and editor](#files-and-editor)<br>
+&emsp;2.4\. [Build and release](#build-and-release)<br>
+3\. [Fixes](#fixes)<br>
+4\. [Godot pull requests carried](#godot-pull-requests-carried)
+<!-- /toc -->
+
 ## Upgrade notes
 
 - ⚠️ The text-content methods of `TranslationServer` (`add_translation`, `translate`, ...) are deprecated in favour of `TextLocalizationServer`; the locale API stays. [Text-Localization](Text-Localization) (#339, #357)

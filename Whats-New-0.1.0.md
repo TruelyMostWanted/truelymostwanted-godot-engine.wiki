@@ -8,6 +8,95 @@ The first numbered release: a compact topic list of everything it shipped. Later
 - **Versions:** Previous: none (first release) · Next: [0.2.0](Whats-New-0.2.0) · all versions in the [Features overview](Features-Overview).
 - Symbols: ✨ new · 🔧 improved · 🐛 fixed · ⚠️ breaking · 🧪 experimental · 🛠️ editor · 📦 build/release.
 
+<!-- toc -->
+**Contents**
+
+1\. [What's new](#whats-new)<br>
+2\. [Paths and files](#paths-and-files)<br>
+&emsp;2.1\. [✨ Path prefixes](#-path-prefixespath-prefixes)<br>
+&emsp;2.2\. [✨ Recursive directory listing](#-recursive-directory-listingrecursive-directory-listing)<br>
+&emsp;2.3\. [✨ File manifests](#-file-manifestsfile-manifests)<br>
+&emsp;2.4\. [✨ Cached resource paths](#-cached-resource-pathscached-resource-paths)<br>
+3\. [Resource loading and saving](#resource-loading-and-saving)<br>
+&emsp;3.1\. [🔧 No format limit](#-no-format-limitresource-format-limits)<br>
+&emsp;3.2\. [🔧 Loader index](#-loader-indexloader-index)<br>
+&emsp;3.3\. [✨ Simple resource formats](#-simple-resource-formatssimple-resource-formats)<br>
+&emsp;3.4\. [✨ Load results](#-load-resultsload-results)<br>
+&emsp;3.5\. [✨ Resource database](#-resource-databaseresource-database)<br>
+4\. [Text serialization](#text-serialization)<br>
+&emsp;4.1\. [✨🔧 Text formats as resources](#-text-formats-as-resourcestext-serialization)<br>
+&emsp;4.2\. [✨ JSON](#-jsonjson)<br>
+&emsp;4.3\. [✨ YAML and TOML modules](#-yamlyaml-and-tomltoml-modules)<br>
+&emsp;4.4\. [✨ Data schemas](#-data-schemasdata-schemas)<br>
+&emsp;4.5\. [🛠️ Data files in the script editor](#-data-files-in-the-script-editordata-schemaslive-errors-and-the-csv-table-dock)<br>
+&emsp;4.6\. [🛠️ CSV Table dock](#-csv-table-dockcsvin-the-editor)<br>
+5\. [Runtime file loaders](#runtime-file-loaders)<br>
+&emsp;5.1\. [✨ Image files](#-image-filesimage-files)<br>
+&emsp;5.2\. [✨ Audio files](#-audio-filesaudio-files)<br>
+&emsp;5.3\. [✨ Opus audio](#-opus-audioopus-audio)<br>
+&emsp;5.4\. [✨ Video files](#-video-filesvideo-files)<br>
+&emsp;5.5\. [✨🧪 WebM video](#-webm-videowebm-video)<br>
+&emsp;5.6\. [✨ Font files](#-font-filesfont-files)<br>
+&emsp;5.7\. [✨ Scene formats](#-scene-formatsscene-formats)<br>
+6\. [Packs and streaming](#packs-and-streaming)<br>
+&emsp;6.1\. [✨🛠️ PCK packages](#-pck-packagespck-packages)<br>
+&emsp;6.2\. [✨ Streaming assets](#-streaming-assetsstreaming-assets)<br>
+7\. [Databases](#databases)<br>
+&emsp;7.1\. [✨🛠️ SQLite](#-sqlitesqlite)<br>
+8\. [Audio](#audio)<br>
+&emsp;8.1\. [✨ Text to speech](#-text-to-speechtext-to-speech)<br>
+&emsp;8.2\. [✨ Audio mixer](#-audio-mixeraudio-mixer)<br>
+&emsp;8.3\. [✨ Audio commands](#-audio-commandsaudio-commands)<br>
+&emsp;8.4\. [✨ Subtitles](#-subtitlessubtitles)<br>
+&emsp;8.5\. [✨ Subtitle player](#-subtitle-playersubtitle-player)<br>
+9\. [Settings](#settings)<br>
+&emsp;9.1\. [✨ Settings servers](#-settings-serverssettings-servers)<br>
+&emsp;9.2\. [✨🛠️ Audio bus settings](#-audio-bus-settingsaudio-bus-settings)<br>
+&emsp;9.3\. [✨ Audio device settings](#-audio-device-settingsaudio-device-settings)<br>
+&emsp;9.4\. [✨ Language settings](#-language-settingslanguage-settings)<br>
+&emsp;9.5\. [✨ Engine settings](#-engine-settingsengine-settings)<br>
+&emsp;9.6\. [✨ Input settings](#-input-settingsinput-settings)<br>
+&emsp;9.7\. [✨ Input map settings](#-input-map-settingsinput-map-settings)<br>
+&emsp;9.8\. [✨🛠️ Input icons](#-input-iconsinput-icons)<br>
+&emsp;9.9\. [✨ Window settings](#-window-settingswindow-settings)<br>
+&emsp;9.10\. [✨ Render quality settings](#-render-quality-settingsrender-quality-settings)<br>
+&emsp;9.11\. [✨ Texture and texture streaming settings](#-texturetexture-settings-and-texture-streaming-settingstexture-streaming-settings)<br>
+&emsp;9.12\. [✨ Shadow settings](#-shadow-settingsshadow-settings)<br>
+&emsp;9.13\. [✨ Render effect settings](#-render-effect-settingsrender-effect-settings)<br>
+&emsp;9.14\. [✨ Graphics presets](#-graphics-presetsgraphics-presets)<br>
+&emsp;9.15\. [✨ Camera 3D settings](#-camera-3d-settingscamera-3d-settings)<br>
+&emsp;9.16\. [✨ Accessibility settings](#-accessibility-settingsaccessibility-settings)<br>
+&emsp;9.17\. [✨ TTS persona settings](#-tts-persona-settingstts-persona-settings)<br>
+&emsp;9.18\. [✨ XR settings](#-xr-settingsxr-settings)<br>
+10\. [2D](#2d)<br>
+&emsp;10.1\. [✨🛠️ Sprite sheet](#-sprite-sheetsprite-sheet)<br>
+&emsp;10.2\. [✨ TileSet coordinate axes](#-tileset-coordinate-axestileset-coordinate-axes)<br>
+&emsp;10.3\. [✨🛠️ Tile map pathfinding](#-tile-map-pathfindingtile-map-pathfinding)<br>
+&emsp;10.4\. [✨ World-space progress bars](#-world-space-progress-barsworld-space-progress-bars)<br>
+11\. [Flow graphs](#flow-graphs)<br>
+&emsp;11.1\. [✨ Flow graph resources](#-flow-graph-resourcesflow-graphs)<br>
+&emsp;11.2\. [🛠️ Flow graph editor](#-flow-graph-editorflow-graph-editor)<br>
+&emsp;11.3\. [✨ Flow graph playback](#-flow-graph-playbackflow-graph-playback)<br>
+&emsp;11.4\. [✨ Dialogue graphs](#-dialogue-graphsdialogue-graphs)<br>
+&emsp;11.5\. [✨ Flow graph formats](#-flow-graph-formatsflow-graph-formats)<br>
+&emsp;11.6\. [🛠️ Flow graph debugger](#-flow-graph-debuggerflow-graph-debugger)<br>
+12\. [Scene, display, networking, random, performance](#scene-display-networking-random-performance)<br>
+&emsp;12.1\. [✨ Children of a type](#-children-of-a-typechildren-of-a-type)<br>
+&emsp;12.2\. [✨ Viewport registry](#-viewport-registryviewport-registry)<br>
+&emsp;12.3\. [✨ Screenshots](#-screenshotsscreenshots)<br>
+&emsp;12.4\. [✨ HTTP requests](#-http-requestshttp-requests)<br>
+&emsp;12.5\. [✨ Seeds](#-seedsseeds)<br>
+&emsp;12.6\. [✨ Process memory](#-process-memoryprocess-memory)<br>
+&emsp;12.7\. [✨ Performance recorder](#-performance-recorderperformance-recorder)<br>
+13\. [Editor](#editor)<br>
+&emsp;13.1\. [🛠️ Folder colors](#-folder-colorsfolder-colors)<br>
+&emsp;13.2\. [🛠️ Editor icons](#-editor-icons)<br>
+&emsp;13.3\. [🔧 API review](#-api-review)<br>
+14\. [Building and releases](#building-and-releases)<br>
+15\. [Fixes](#fixes)<br>
+16\. [Upgrade notes](#upgrade-notes)
+<!-- /toc -->
+
 ## What's new
 
 ## Paths and files

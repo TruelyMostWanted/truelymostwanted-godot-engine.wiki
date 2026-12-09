@@ -8,6 +8,19 @@ Only the changes of 0.3.0 since [0.2.2](Whats-New-0.2.2): 121 merged pull reques
 - **Versions:** Previous: [0.2.2](Whats-New-0.2.2) · Next: [0.3.1](Whats-New-0.3.1) · all versions in the [Features overview](Features-Overview).
 - Symbols: ✨ new · 🔧 improved · 🐛 fixed · ⚠️ breaking · 🧪 experimental · 🛠️ editor · 📦 build/release.
 
+<!-- toc -->
+**Contents**
+
+1\. [Upgrade notes](#upgrade-notes)<br>
+2\. [What's new](#whats-new)<br>
+&emsp;2.1\. [Core, files and performance](#core-files-and-performance)<br>
+&emsp;2.2\. [Data](#data)<br>
+&emsp;2.3\. [Game systems and UI](#game-systems-and-ui)<br>
+3\. [Build and release](#build-and-release)<br>
+4\. [Fixes](#fixes)<br>
+5\. [Measurements](#measurements)
+<!-- /toc -->
+
 ## Upgrade notes
 
 - ⚠️ `capacity` is no longer a member of Array or the Packed arrays: use `get_capacity()` (C#: `Capacity` property). (#661, #662, #725)

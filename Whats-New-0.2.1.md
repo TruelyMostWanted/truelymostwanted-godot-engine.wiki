@@ -7,6 +7,20 @@ Only the changes of 0.2.1 since [0.2.0](Whats-New-0.2.0): the move to Godot 4.8 
 - **Versions:** Previous: [0.2.0](Whats-New-0.2.0) · Next: [0.2.2](Whats-New-0.2.2) · all versions in the [Features overview](Features-Overview).
 - Symbols: ✨ new · 🔧 improved · 🐛 fixed · ⚠️ breaking · 🧪 experimental · 🛠️ editor · 📦 build/release.
 
+<!-- toc -->
+**Contents**
+
+1\. [Upgrade notes](#upgrade-notes)<br>
+2\. [What's new](#whats-new)<br>
+&emsp;2.1\. [Build](#build)<br>
+&emsp;2.2\. [Editor: flow graphs](#editor-flow-graphs)<br>
+&emsp;2.3\. [Editor: data files](#editor-data-files)<br>
+&emsp;2.4\. [Editor: packs, SQLite, manifests](#editor-packs-sqlite-manifests)<br>
+&emsp;2.5\. [Editor: media and 2D](#editor-media-and-2d)<br>
+&emsp;2.6\. [Editor: settings and input](#editor-settings-and-input)<br>
+3\. [Fixes](#fixes)
+<!-- /toc -->
+
 ## Upgrade notes
 
 - ⚠️ `streaming://` (and every read-only path prefix) refuses writes through `FileAccess` and the static `DirAccess` methods with `ERR_FILE_NO_PERMISSION`; in the editor the source folder stays writable. [Streaming-Assets](Streaming-Assets) (#88)

@@ -7,6 +7,17 @@ Only the changes of 0.2.2 since [0.2.1](Whats-New-0.2.1): timers, scene transiti
 - **Versions:** Previous: [0.2.1](Whats-New-0.2.1) · Next: [0.3.0](Whats-New-0.3.0) · all versions in the [Features overview](Features-Overview).
 - Symbols: ✨ new · 🔧 improved · 🐛 fixed · ⚠️ breaking · 🧪 experimental · 🛠️ editor · 📦 build/release.
 
+<!-- toc -->
+**Contents**
+
+1\. [Upgrade notes](#upgrade-notes)<br>
+2\. [What's new](#whats-new)<br>
+&emsp;2.1\. [Timers and scenes](#timers-and-scenes)<br>
+&emsp;2.2\. [Subtitles and language](#subtitles-and-language)<br>
+&emsp;2.3\. [Data files](#data-files)<br>
+3\. [Measurements](#measurements)
+<!-- /toc -->
+
 ## Upgrade notes
 
 - ⚠️ **Renames** (#423): `AudioCommandList` → `AudioCommands`, `PreloadList` → `Preloads`, `execute_list` → `execute_commands`, `preload_from_list` → `preload_from`, setting `filesystem/resources/preloads`. Files with the old type names still load, and the old methods and setting stay as deprecated aliases; **scripts (GDScript and C#) must use the new class names**.

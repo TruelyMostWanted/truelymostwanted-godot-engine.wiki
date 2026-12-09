@@ -8,6 +8,25 @@ Only the changes of 0.3.1 since [0.3.0](Whats-New-0.3.0): audio waveforms and tr
 - **Versions:** Previous: [0.3.0](Whats-New-0.3.0) · Next: none (latest) · all versions in the [Features overview](Features-Overview).
 - Symbols: ✨ new · 🔧 improved · 🐛 fixed · ⚠️ breaking · 🧪 experimental · 🛠️ editor · 📦 build/release.
 
+<!-- toc -->
+**Contents**
+
+1\. [Upgrade note](#upgrade-note)<br>
+2\. [Changes](#changes)<br>
+&emsp;2.1\. [Audio](#audio)<br>
+&emsp;2.2\. [Data tables](#data-tables)<br>
+&emsp;2.3\. [Settings and project settings](#settings-and-project-settings)<br>
+&emsp;2.4\. [UI](#ui)<br>
+&emsp;2.5\. [Input](#input)<br>
+&emsp;2.6\. [Networking](#networking)<br>
+&emsp;2.7\. [Tile maps](#tile-maps)<br>
+&emsp;2.8\. [File formats](#file-formats)<br>
+&emsp;2.9\. [Editor](#editor)<br>
+3\. [Fixes](#fixes)<br>
+4\. [Godot base](#godot-base)<br>
+5\. [Measurements](#measurements)
+<!-- /toc -->
+
 ## Upgrade note
 
 - ⚠️ **Project settings renamed (#756):** our settings moved into Godot's section names with clear groups (for example `analytics/*` for statistics and achievements). Old names migrate automatically: they are read at load and moved on save. Check the [Project Settings of Truely](Project-Settings-Of-Truely) page for the new names.
