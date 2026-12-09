@@ -401,6 +401,7 @@ Files written with the old type names `AudioBusSettingsRows` and `AudioBusSettin
 
 - [Settings Servers](Settings-Servers): [Apply and Cancel buttons](Settings-Servers#add-apply-and-cancel-buttons), [confirming a change](Settings-Servers#ask-the-player-to-keep-a-risky-change), [other file formats](Settings-Servers#choose-where-and-in-which-format-settings-are-stored), [failed loads](Settings-Servers#react-when-a-file-cant-be-loaded-or-saved).
 - Class reference: [AudioBusSettingsServer](Class-AudioBusSettingsServer), [AudioBusSettings](Class-AudioBusSettings), [AudioBusSetting](Class-AudioBusSetting), [SettingsServer](Class-SettingsServer), [RecordSettingsServer](Class-RecordSettingsServer).
+- [Audio Bus Slider](Audio-Bus-Slider): `AudioBusHSlider` and `AudioBusVSlider` set the volume of one bus without script.
 - [Audio Mixer](Audio-Mixer): channels with queues, fades and ducking on top of the buses.
 
 Issues: #16, #122, #173, #184, #185

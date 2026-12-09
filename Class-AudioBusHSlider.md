@@ -1,0 +1,43 @@
+# AudioBusHSlider
+
+Inherits: `HSlider`
+
+A horizontal slider that sets the volume of one audio bus. Guide: [Audio Bus Slider](Audio-Bus-Slider).
+
+<!-- toc -->
+**Contents**
+
+1\. [Properties](#properties)<br>
+2\. [Methods](#methods)<br>
+3\. [Enumerations](#enumerations)<br>
+4\. [Descriptions](#descriptions)
+<!-- /toc -->
+
+## Properties
+
+| Type | Name | Default |
+|---|---|---|
+| StringName | `bus_name` | `&""` |
+| DisplayMode | `display_mode` | `DISPLAY_LINEAR` |
+| bool | `mute_on_zero` | `false` |
+| bool | `store` | `true` |
+
+## Methods
+
+| Return | Method |
+|---|---|
+| void | `toggle_mute()` |
+
+## Enumerations
+
+- `DisplayMode`: `DISPLAY_LINEAR` = 0 (C#: `Linear`), `DISPLAY_DECIBEL` = 1 (C#: `Decibel`). C# type: `AudioBusHSlider.DisplayModeEnum`.
+
+## Descriptions
+
+- `bus_name`: the bus whose volume the slider sets; the Inspector offers the buses of the project.
+- `display_mode`: linear is 0 to 100 percent (100 is 0 dB), decibel is -80 to 24 dB.
+- `mute_on_zero`: mutes the bus at the minimum, unmutes it when the slider leaves it.
+- `store`: true writes through `AudioBusSettingsServer` (saved); false changes only `AudioServer`.
+- `toggle_mute()`: mutes the bus or unmutes it; nothing for an unknown bus.
+
+C++ header: `scene/gui/audio_bus_slider.h`.
