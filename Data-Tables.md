@@ -1074,6 +1074,6 @@ Windows 11 x86_64, editor build (mono, tests=yes, MSVC), `--headless --test`, 10
 | paste 10,000 cells, then undo and redo | < 16 ms, < 1 MiB | not measured |
 | first edit of an int column during a background save | < 2 ms, +0.8 MB | not measured |
 | save of the 100k CSV in the background, longest frame | <= 33 ms | not measured (playtest) |
-| snapshot at save start (`DataTable.create_snapshot()`), 100k rows | < 10 ms | not measured |
+| snapshot at save start (`DataTable::create_snapshot()` (C++ only)), 100k rows | < 10 ms | not measured |
 
 The 93 ms frame of the playtest ran outside the feature (no node, queued call or timer above 3 ms in the process phase).

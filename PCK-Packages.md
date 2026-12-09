@@ -260,7 +260,7 @@ A resource that is already loaded keeps its old content when a pack replaces its
 | Value | Effect |
 |---|---|
 | `Keep` | Nothing; the cached resource stays as it is. |
-| `Reload` (default) | `Resource.reload_from_file()`: holders of the resource see the new content. |
+| `Reload` (default) | `Resource::reload_from_file()` (Godot's C++ virtual, not callable from scripts): holders of the resource see the new content. |
 | `Evict` | The resource leaves the cache (its path is cleared); the next `load()` reads the new file. |
 
 The signal `resources_reloaded(paths)` follows `pack_mounted` or `pack_unmounted` and lists the paths that were reloaded or evicted.
