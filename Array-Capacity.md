@@ -95,7 +95,7 @@ var values: Array[int] = Array([], TYPE_INT, &"", null, 1000)
 
 **C#**
 ```csharp
-var values = new Godot.Collections.Array<int>(1000);
+var values = Godot.Collections.Array.WithCapacity<int>(1000);
 ```
 
 **C++ (GDExtension)**

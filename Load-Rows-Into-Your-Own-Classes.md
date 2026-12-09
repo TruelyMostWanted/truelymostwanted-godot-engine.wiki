@@ -131,10 +131,11 @@ public partial class Item
 
 ### Load and save
 ```csharp
-List<Item> items = DataTableRows<Item>.LoadAll("user://items.csv");
-Item[] array = DataTableRows<Item>.LoadArray("user://items.json");
-DataTableRows<Item>.SaveAll(items, "user://items.yaml");
+List<Item> items = DataTableRows.LoadAll<Item>("user://items.csv");
+Item[] array = DataTableRows.LoadArray<Item>("user://items.json");
+DataTableRows.SaveAll<Item>(items, "user://items.yaml");
 ```
+- `Open<T>()`, `LoadAll<T>()`, `LoadArray<T>()` and `SaveAll<T>()` are static methods of the non-generic `DataTableRows` class; `Open<T>()` returns a `DataTableRows<T>`.
 - `LoadAll()` and `LoadArray()` return `null` if the file does not read.
 - An enum is read by member name (ignoring case) or number and written as its name.
 - A column the file lacks keeps the value of the constructor. A file column without a member is ignored. An absent cell, or a cell that does not convert to the member type, gives the default of the type (not the constructor value).
@@ -143,7 +144,7 @@ DataTableRows<Item>.SaveAll(items, "user://items.yaml");
 
 ### Pages and keys
 ```csharp
-using DataTableRows<Item> rows = DataTableRows<Item>.Open("user://items.json");
+using DataTableRows<Item> rows = DataTableRows.Open<Item>("user://items.json");
 List<Item> page = rows.ReadPage(100);
 Item sword = rows.GetByKey(12);
 ```

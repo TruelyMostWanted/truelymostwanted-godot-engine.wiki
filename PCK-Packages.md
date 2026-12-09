@@ -468,6 +468,7 @@ All platforms open, read, build, extract and mount packs. On Android, iOS and th
 - `extract()` doesn't decompile: imported and converted files of an exported pack don't turn back into sources.
 - A pack has no UID cache: load a resource that exists only in a pack by its path, not by `uid://`.
 - No metadata, versions or dependencies between packs.
+- Without a main pack (in the editor and in tool scripts), `mount()` switches `res://` to the directory access of packs, as `ProjectSettings.load_resource_pack()` does. After that, renaming or removing files in `res://` fails, and the editor can leave `.uidren` files behind.
 
 ### Related
 
