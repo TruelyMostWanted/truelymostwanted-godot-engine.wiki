@@ -251,8 +251,9 @@ games_played >= 1; meatpack/kills > 10
 ```
 
 - An empty cell means no conditions.
-- A text that does not parse keeps the old conditions of that row and prints an error; the other cells are applied. The same holds for an icon path that does not load.
-- A row with the `id` of an existing achievement updates it; a row without `id` is skipped; a `match_mode` other than `all` or `any` and a doubled `id` are refused.
+- A text that does not parse keeps the old conditions of that row and prints an error; the other cells are applied. The Data Table dock shows the cell in the warning color, and its tooltip says why. The same holds for an icon path that does not load.
+- A new achievement whose conditions do not parse is not added until the text parses; `set_from_data_table()` returns `ERR_PARSE_ERROR` and prints an error.
+- A row with the `id` of an existing achievement updates it; a row without `id` is skipped, so new empty rows wait for their `id`; empty cells are empty texts; a `match_mode` other than `all` or `any` and a doubled `id` are refused.
 
 ```gdscript
 var table: DataTable = achievements.to_data_table()
@@ -270,7 +271,7 @@ achievements.SetFromDataTable(table);
 
 The unlock times have their own save file, `user://achievements.cfg` by default, section `achievements`. The server writes it whole. The statistics are saved in their own file by `StatisticsServer`.
 
-In the Project Settings the settings sit under the group **Analytics**, with **Statistics** and **Achievements** as its categories. Before version 0.3.1 they were `achievements/*`; a `project.godot` with the old keys gets them moved once when it loads (an existing `analytics/achievements/*` key wins).
+In the Project Settings the settings sit under the group **Analytics**, with **Statistics** and **Achievements** as its categories. Before version 0.3.1 they were `achievements/*`; a `project.godot` with the old keys gets them moved once when it loads (an `analytics/achievements/*` key that is set to another value than its default wins). An exported `project.binary` is not migrated; export the game again after the editor moved the keys.
 
 Project settings:
 

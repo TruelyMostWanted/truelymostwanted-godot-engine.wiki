@@ -86,7 +86,7 @@ See [Class-Statistic](Class-Statistic) and [Class-Statistics](Class-Statistics) 
 - `has_statistics(id)`, `get_statistics(id)` and `get_loaded_ids()` tell which resources are loaded.
 - `has_statistic(id)`, `get_statistic(id)` and `get_statistic_ids()` work with the full ids of the entries.
 
-In the Project Settings the settings sit under the group **Analytics**, with **Statistics** and **Achievements** as its categories. Before version 0.3.1 they were `statistics/*`; a `project.godot` with the old keys gets them moved once when it loads (an existing `analytics/statistics/*` key wins).
+In the Project Settings the settings sit under the group **Analytics**, with **Statistics** and **Achievements** as its categories. Before version 0.3.1 they were `statistics/*`; a `project.godot` with the old keys gets them moved once when it loads (an `analytics/statistics/*` key that is set to another value than its default wins). An exported `project.binary` is not migrated; export the game again after the editor moved the keys.
 
 Project settings:
 
