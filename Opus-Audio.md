@@ -134,7 +134,7 @@ playback->start(0.0);
 **Limits**
 
 - The `tags` of a file are read-only metadata; not every file has every tag.
-- Opus files cannot be saved (no encoder): `ResourceSaver.save()` to `.opus` fails. Save the stream as `.tres` or `.res` instead.
+- Opus files cannot be saved (no encoder): `ResourceSaver.save()` to `.opus` fails. "New Resource" does not offer `AudioStreamOpus`, and **Save As** in the editor offers no `.tres` or `.res`; from code, `ResourceSaver.save()` still writes a stream as `.tres` or `.res`.
 - `load_from_buffer()` returns a stream with empty `data` (not `null`) for invalid bytes; `load()` returns `null` instead.
 - Only Opus in an Ogg container (`.opus`) is read here. Opus inside WebM is played by [VideoStreamWebm](Class-VideoStreamWebm).
 
