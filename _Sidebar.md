@@ -211,6 +211,7 @@
 - [Achievements](Achievements)
 - [Commands](Commands)
 - [Statistics](Statistics)
+- [User Values](User-Values)
 
 ### ClassRef (Class Reference)
 
@@ -470,6 +471,8 @@
 - [TTSPersonaSetting](Class-TTSPersonaSetting)
 - [TTSPersonaSettingsServer](Class-TTSPersonaSettingsServer)
 - [TTSServer](Class-TTSServer)
+- [UserValues](Class-UserValues)
+- [UserValuesServer](Class-UserValuesServer)
 - [VideoStream](Class-VideoStream)
 - [VideoStreamPlayer](Class-VideoStreamPlayer)
 - [VideoStreamWebm](Class-VideoStreamWebm)
