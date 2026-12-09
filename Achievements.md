@@ -251,9 +251,9 @@ games_played >= 1; meatpack/kills > 10
 ```
 
 - An empty cell means no conditions.
-- A text that does not parse keeps the old conditions of that row and prints an error; the other cells are applied. The Data Table dock shows the cell in the warning color, and its tooltip says why. The same holds for an icon path that does not load.
+- A text that does not parse keeps the old conditions of that row and prints an error; the other cells are applied. The same holds for an icon path that does not load. In the Data Table dock the cell shows the kept value again, and the status bar says why.
 - A new achievement whose conditions do not parse is not added until the text parses; `set_from_data_table()` returns `ERR_PARSE_ERROR` and prints an error.
-- A row with the `id` of an existing achievement updates it; a row without `id` is skipped, so new empty rows wait for their `id`; empty cells are empty texts; a `match_mode` other than `all` or `any` and a doubled `id` are refused.
+- A row with the `id` of an existing achievement updates it; a row without `id` is skipped, so new empty rows wait for their `id`; empty cells are empty texts; a `match_mode` other than `all` or `any` and a doubled `id` are refused. The dock reports an `id` that is in two rows as an issue.
 
 ```gdscript
 var table: DataTable = achievements.to_data_table()
