@@ -96,7 +96,7 @@ A CSV, JSON, YAML, TOML, INI or XML file in your project is not a catalog until 
 2. A `.csv` is reimported as **Keep File (exported as is)**, so Godot no longer turns it into a `Translation`. Other formats are not imported anyway.
 3. The file is added to a `FilesManifest` listed in **Project Settings > Localization > Catalogs**. There is one manifest per kind (text, resource); it is created on first use. A file can be in only one of them: a file already used as a text catalog can't also be used as a resource catalog.
 
-   ![Project Settings, Localization > Catalogs, an empty array of FilesManifest, and Export > Convert Text to Binary on](images/Localization-Editor/ps-localization-catalogs.png)
+   ![Project Settings, Localization tab: the Catalogs section with the columns Catalog, Type, Channel, Locales and Keys, still empty](images/Localization-Editor/ps-localization-catalogs.png)
 
 4. The catalog opens in the Inspector and the table.
 

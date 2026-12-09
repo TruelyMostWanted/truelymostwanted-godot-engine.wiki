@@ -39,6 +39,8 @@ While the overlay is on, the **Neighbors** toggle (icon `OneWayTile`) appears in
 4. **Shift+click** toggles both directions of that edge at once: the exit of this cell and the matching exit of the neighbor. Use it for walls.
 5. **Alt+click** still sets the path preview, so you can check the result at once.
 
+![Neighbors mode: one arrow per open exit of each cell](images/Tile-Map-Path-Graph-Debug/tilemap-path-graph-neighbors-arrows.png)
+
 ![Neighbors mode, zoomed in: open exits as arrows, closed exits as orange bars](images/Tile-Map-Path-Graph-Debug/tilemap-path-graph-neighbors-zoomed.png)
 
 When too many cells are on screen, the arrows are hidden and the editor shows a hint to zoom in:

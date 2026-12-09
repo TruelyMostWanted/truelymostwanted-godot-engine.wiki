@@ -22,6 +22,8 @@ Ready-made menus for an options screen and for tools: the input device of the fi
 11\. [Test project](#test-project)
 <!-- /toc -->
 
+![The option buttons in a running scene: audio device, screen, resolution, GPU, window, input action, input device, voice (disabled: no voices) and locale](images/Device-Option-Buttons/option-buttons-running.png)
+
 ## Picking the input device
 
 - Entries: "Any device" (`DEVICE_ANY` = -1), "Keyboard", "Mouse", then the connected gamepads.
@@ -103,6 +105,8 @@ ResolutionOptionButton *sizes = memnew(ResolutionOptionButton);
 sizes->connect("resolution_selected", callable_mp(this, &MyMenu::_on_resolution));
 add_child(sizes);
 ```
+
+![A window size that is not in the list, 1111 × 777, is shown as the selected entry "Custom (1111 × 777)"](images/Device-Option-Buttons/resolution-custom.png)
 
 ## Picking the GPU
 

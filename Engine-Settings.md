@@ -20,7 +20,7 @@ To follow along, open the folder `engine-settings/` of the [test project](https:
 
 Set your project's values as usual. Under **Application > Run** (with **Advanced Settings** on), **Max FPS**, **Low Processor Mode** and **Low Processor Mode Sleep (µsec)** are what a new player gets.
 
-![Project Settings, Application > Run: Max FPS, Low Processor Mode](images/Engine-Settings/ps-application-run.png)
+![Project Settings, Application > Run: Max FPS, Low Processor Mode, Load Request Frame Budget Msec, Timer Nodes Use Timer Server](images/Engine-Settings/ps-application-run.png)
 
 Under **Physics > Common**, the physics rate, the steps per frame, the jitter fix and **Physics Interpolation** are the other defaults.
 

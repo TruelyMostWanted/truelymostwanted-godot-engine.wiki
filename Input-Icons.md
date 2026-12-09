@@ -29,7 +29,7 @@ In the FileSystem dock: **New Resource > InputIconTheme**. The Inspector shows o
 
 A new theme made in the editor (**New InputIconTheme** on an Inspector property, the Inspector toolbar's **New Resource**, or FileSystem **New Resource**) starts with the icons of the Input Map as `DPITexture`s that keep their SVG text: the four fallback icons (`Keyboard`, `Mouse`, `JoyButton`, `JoyAxis`) and the 9 mouse button icons. They are saved in the `.tres` and exported with it. Replace a slot like any other, clear it with one click, or extract one with **Make Unique** or **Save As** on the icon. The editor's `KeyboardPhysical` and `KeyboardLabel` icons get no slot. The SVGs are the dark editor theme's colors. A theme made in code (`InputIconTheme.new()`) stays empty: the editor icons are not part of export templates.
 
-![Inspector of an InputIconTheme: the Fallback group and the first keyboard slots](images/Input-Icons/insp-input-icon-set.png)
+![Inspector of a new InputIconTheme: it starts with the default mouse icons and the fallback icons](images/Input-Icons/insp-input-icon-set.png)
 
 From code:
 

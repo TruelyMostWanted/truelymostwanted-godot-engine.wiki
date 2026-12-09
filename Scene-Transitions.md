@@ -168,6 +168,8 @@ Splash and loading screens do not have to be built by hand. Create one from a te
 
 From the Project Settings: **Application > Boot Splash** lists the boot image settings (`bg_color`, `show_image`, `image`, `stretch_mode`, `use_filter`, `minimum_display_time`) under the header **Boot image** (shown while the engine starts) and `scene` under **Splash scene** (runs after the start, before the main scene). Under `scene`, **Create from Default...** asks where to save the scene, saves it, sets `application/boot_splash/scene` and opens it. The setting keys are the same as before.
 
+![Project Settings, Application > Boot Splash: the headers Boot image and Splash scene, and the button Create Splash Screen Scene...](images/Scene-Transitions/ps-boot-splash.png)
+
 What the scenes contain:
 
 - `Background` (`ColorRect`): the color of `application/boot_splash/bg_color`.
@@ -178,7 +180,7 @@ What the scenes contain:
 
 The splash template:
 
-![The splash screen template: Godot's boot logo on the boot splash background color](images/Scene-Transitions/template-splash.png)
+![The splash screen template opened in the editor: a SplashScreen root with Background, Content/Logo and an AnimationPlayer](images/Scene-Transitions/template-splash.png)
 
 The loading template, with the tip, the progress bar and the count while loading:
 

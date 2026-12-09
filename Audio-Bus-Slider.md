@@ -107,6 +107,10 @@ mute_button->connect("pressed", callable_mp(slider, &AudioBusHSlider::toggle_mut
 - The `AudioBusListSettings` mixer in the Inspector uses `AudioBusHSlider` (decibel, no bus name) for its volume sliders.
 - The Subtitles dock timeline draws its waveform with `AudioWaveform`.
 
+![Inspector of an AudioBusHSlider: Bus Name Master, Display Mode, Store, Mute on Zero](images/Audio-Bus-Slider/insp-audio-bus-h-slider.png)
+
+![Inspector of an AudioBusVSlider with the same properties](images/Audio-Bus-Slider/insp-audio-bus-v-slider.png)
+
 ## Platforms
 
 - All platforms, including the web export; no files other than the settings file in `user://`.

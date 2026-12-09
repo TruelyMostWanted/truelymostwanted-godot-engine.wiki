@@ -58,6 +58,8 @@ add_child(waveform);
 waveform->set_player(waveform->get_path_to(music));
 ```
 
+![An AudioWaveform control in a scene and its Inspector](images/Audio-Waveform/insp-audio-waveform.png)
+
 ## Reacting to a click
 
 - A left click emits `position_clicked(time)` with the clicked time in seconds.
@@ -167,6 +169,8 @@ texture->set_stream(stream);
 texture->set_mode(AudioWaveformTexture::MODE_VOLUME);
 texture->connect_changed(callable_mp(this, &MyTool::_on_texture_ready));
 ```
+
+![An AudioWaveformTexture on a TextureRect, drawn in orange](images/Audio-Waveform/insp-audio-waveform-texture.png)
 
 ## Behaviour
 

@@ -145,6 +145,8 @@ GetNode<Timer>("Timer").Timeout += () => calls.Run(null);
 - The Inspector suggests them, and a name outside the list gives a configuration warning.
 - Empty means no suggestions and no warning.
 
+![Project Settings, Application > Callables: Declared Names](images/Callable-Server/ps-application-callables.png)
+
 ## Threads
 
 - Calls from worker threads are allowed. The target callable must be thread-safe.

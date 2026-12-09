@@ -31,6 +31,8 @@ Select a database file in the FileSystem dock: the Inspector shows its tables as
 
 Rows, tables and views are edited in the [Data Tables dock](Data-Docks#databases) in the bottom panel: pages of 200 rows, sorting and filtering, pending edits saved in one transaction, Create with SQL, Rename and Delete, and a read-only Query window. Double-click a database file to open it there.
 
+![The Data Tables dock with the table items of items.db (3 rows, 2 columns); the Inspector shows "1 table, 8.00 KiB"](images/Database-Dock/database-dock.png)
+
 The saved data is ordinary SQLite data, so a game reads it as usual:
 
 **GDScript**
@@ -91,6 +93,8 @@ if (db->open() != OK) { // Read-only: res:// can't be written.
 ```
 
 `load()` returns the same object for the same file while it is in use. For a second, independent connection, use `SQLiteDatabase.new()` and open the path. `resource_path` is the file the resource was loaded from; `get_database_path()` is the file of the open connection.
+
+![Save Resource As of a SQLiteDatabase: only *.db, *.sqlite, *.sqlite3 and *.db3 are offered](images/SQLite/save-dialog-sqlite.png)
 
 ## Values and types
 

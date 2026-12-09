@@ -251,6 +251,8 @@ The `conditions` cell is one text: `<statistic id> <op> <value>`, with `;` betwe
 games_played >= 1; meatpack/kills > 10
 ```
 
+![The Data Tables dock with an Achievements resource, one row per achievement](images/Achievements/data-tables-achievements.png)
+
 - An empty cell means no conditions.
 - A text that does not parse keeps the old conditions of that row and prints an error; the other cells are applied. The same holds for an icon path that does not load. In the Data Table dock the cell shows the kept value again, and the status bar says why.
 - A new achievement whose conditions do not parse is not added until the text parses; `set_from_data_table()` returns `ERR_PARSE_ERROR` and prints an error.
@@ -267,6 +269,10 @@ DataTable table = achievements.ToDataTable();
 table.SetCell(0, table.FindColumn("conditions"), "kills >= 10; distance > 5000");
 achievements.SetFromDataTable(table);
 ```
+
+![A conditions cell whose text does not parse, shown in the warning color](images/Achievements/data-tables-warning-cell.png)
+
+![Two rows with the id "slayer": the second cell is marked and the status line says "1 issue: hover a marked cell"](images/Achievements/data-tables-duplicate-id.png)
 
 ## Saving
 

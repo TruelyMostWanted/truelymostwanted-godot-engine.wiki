@@ -193,7 +193,7 @@ UtilityFunctions::print(Array(units->get_data()).size());
 
 The Data Tables dock edits translation CSVs and localization catalogs: one row per key, one column per locale, plus context, plural and translator notes.
 
-![The Data Tables dock with a catalog](images/Data-Docks/data-table-catalog.png)
+![The Data Tables dock with a text catalog: one row per key, one column per locale](images/Data-Docks/data-table-catalog.png)
 
 - **Plural forms** are rows: the key repeats, and the plural column holds the form number (`1`, `2`).
 - **Missing translations** are gaps, not errors: tinted and counted per locale in the status line.

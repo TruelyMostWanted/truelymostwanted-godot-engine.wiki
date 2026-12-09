@@ -304,6 +304,8 @@ table.SetCell(0, table.FindColumn("max_value"), 100.0);
 statistics.SetFromDataTable(table);
 ```
 
+![The Data Tables dock with a Statistics resource, one row per statistic](images/Statistics/data-tables-statistics.png)
+
 ## Saving
 
 The statistics have their own save file, `user://statistics.cfg` by default. The server writes it whole and nobody else writes into it. It is a `ConfigFile` with the section `[statistics]` (one key per full id, for example `kills=12`) and the section `[statistics_changed_time]` (Unix time of the last change per id, only for values that changed).

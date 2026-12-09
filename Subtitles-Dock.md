@@ -4,7 +4,7 @@ Edit subtitles where you can see and hear them. The **Subtitles** dock at the bo
 
 The Inspector of a `Subtitle` is a read-only preview (summary, problems, the segment table); the dock is where you edit.
 
-![The Subtitles dock with the segments of a voice line](images/Subtitles-Dock/subtitles-dock.png)
+![The Subtitles dock with an opened subtitle: the table with its toolbar (Add Segment, Remove Segment, Set Start, Set End, Split, Merge, Timing) and the length field](images/Subtitles-Dock/subtitles-dock.png)
 
 <!-- toc -->
 **Contents**
@@ -46,6 +46,8 @@ The audio (or video) is found like this:
 
 The toolbar shows the name of the stream file next to the field. Without a stream there is no waveform, and **Play** runs a clock instead, so you can still spot segments against speech or a video that plays elsewhere.
 
+![The timeline of the dock with the waveform of the audio file next to the subtitle, zoomed to 2000 %](images/Subtitles-Dock/subtitles-dock-waveform.png)
+
 ## The timeline
 
 From top to bottom: the time ruler, the waveform, and the segment lane.
@@ -72,7 +74,7 @@ The table is a [`DataTableContainer`](Class-DataTableContainer): one row per seg
 
 The segment table has its own toolbar with Undo, Redo, **Add Segment**, **Remove Segment**, **Set Start**, **Set End**, **Split**, **Merge** and **Timing**. The toolbar of the dock keeps the file, the stream, **Play**, the time and length, the side panel button and **Save**.
 
-![The segment table of the dock](images/Subtitles-Dock/segment-table.png)
+![The segment table of the dock: undo and redo icon buttons, a two-line text shown as "Welcome to the show / & thanks for coming."](images/Subtitles-Dock/segment-table.png)
 
 - Columns: `start_time`, `end_time`, `text`, `kind`, `speaker`, `off_screen`, `placement`, `translation_context`. The row number on the left is the segment number.
 - **Times** are shown like on the timeline and in the segment panel, as heard (with the subtitle's `time_offset`) and in the `0:05.500` format; typing a time in a cell reads the same format. The table itself holds float seconds in segment time, without the offset. The dock does this with a `DataTableGrid` subclass that overrides `_get_cell_text()` and `_parse_cell_text()`.
@@ -163,6 +165,8 @@ Pick a `VideoStream` (for example an `.ogv` file) in the stream field, or open a
 The subtitle of a line or a video cutscene is a normal subtitle file next to its voice or video, the file a `SubtitlePlayer` finds by itself (the `subtitle_path` of the stream, else `.srt` or `.vtt` with the same name, see [Subtitle Player](Subtitle-Player)). The dock finds that file and times it against the voice or the picture. Nothing points from the line or the cutscene to the subtitle file, so nothing has to be kept in sync.
 
 **A line without a recorded voice but with a `subtitle_path`** (no voice or text to speech; several speakers spoken by text to speech, see [Dialogue Graphs](Dialogue-Graphs)): the dock opens that file like any subtitle, with no stream to time against unless a sidecar audio or video sits next to it.
+
+![A DialogueLineNode with a subtitle_path selected in the flow graph: the Subtitles dock shows its subtitle](images/Subtitles-Dock/dialogue-line-subtitle-path.png)
 
 **A line with a recorded voice** (`voice_path`): the dock shows the waveform of the voice.
 

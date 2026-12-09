@@ -36,7 +36,7 @@ Full API: [PCKPackageServer](Class-PCKPackageServer), [PCKPackage](Class-PCKPack
 
 Create a description with **New Resource... > PCKPackage**, or select a `.tres` or `.pck` in the FileSystem dock. The **PCK Package** dock opens at the bottom of the editor by itself; the Inspector shows a read-only summary.
 
-![PCK Package dock with the folders of a description on the left and its files on the right](images/PCK-Packages/pck-package-dock.png)
+![PCK Package dock: the folders of a description on the left, its files on the right with the columns Order, Source Path, Size, Destination Path and Encrypted](images/PCK-Packages/pck-package-dock.png)
 
 - **Left:** the folders of the pack (`res://` layout) with the number of files, and **Removals** with the paths the pack hides from earlier packs.
 - **Right:** the files of the selected folder, or of all folders below it with **Subfolders**. The columns are `source_path`, `size`, `destination_path` and `encrypted`; the number on the left is the order in the pack. Sorting, search, multi-selection and the status bar come from the data table grid.
@@ -48,7 +48,7 @@ Create a description with **New Resource... > PCKPackage**, or select a `.tres` 
 
 In the dock toolbar, **Build Pack...** asks for the `.pck` path and a key and builds the pack. **Use Key from Export Preset** takes the preset's key; the key is not stored. An opened `.pck` is read-only: its dock toolbar has **Extract Pack...** to unpack it and **Create Description...** to turn it into an editable description. The Inspector only summarizes the pack. A source file that no longer exists is marked in the `source_path` cell.
 
-![Read-only Inspector of an opened .pck: summary of the pack, file list with path, MD5, size and encryption](images/PCK-Packages/insp-pck-package.png)
+![An opened .pck: the Inspector shows a summary line (format, engine version, 3 files, 1.02 KiB, read-only), the PCK Package dock lists the files with Create Description... and Extract Pack...](images/PCK-Packages/insp-pck-package.png)
 
 ## Edit the file list as a table
 
@@ -254,6 +254,8 @@ void MyNode::_on_pack_mounted(const String &p_path, const Ref<PCKMountResult> &p
 ### Cached resources of replaced files
 
 A resource that is already loaded keeps its old content when a pack replaces its file: `load()` returns the cached one. The project setting `application/packs/replaced_resources` decides what the server does with such resources, after a mount and also after an unmount that brings an old file back:
+
+![Project Settings, Application > Packs: Replaced Resources](images/PCK-Packages/ps-application-packs.png)
 
 | Value | Effect |
 |---|---|

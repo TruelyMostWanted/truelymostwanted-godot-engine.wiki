@@ -95,6 +95,8 @@ Every `AudioStreamWAV` can be written as `.wav`. IMA ADPCM and QOA streams are d
 
 The editor's **Save As** dialog for an `AudioStreamWAV` offers only `.wav`, and "New Resource" saves a new `AudioStreamWAV` only as `.wav`. In code, `ResourceSaver.save()` still writes `.tres` and `.res` for Godot's stream types, so existing `.tres`/`.res` files of them load and save as before. `AudioStreamMP3`, `AudioStreamOggVorbis` and `AudioStreamOpus` have no encoder: "New Resource" does not offer them, and **Save As** on such a stream says that the editor cannot write it to a file of its own format (keep it inside the scene or resource that uses it, or save it from code as `.tres` or `.res`). Generated streams (`AudioStreamGenerator`, `AudioStreamPlaylist`, `AudioStreamRandomizer`, `AudioStreamSynchronized`, `AudioStreamInteractive`) have no file format and keep `.tres` and `.res`. The importer's own files (`.sample`, `.mp3str`, `.oggvorbisstr`, `.oggopusstr` in `.godot/imported/`) are not affected.
 
+![Save Resource As of an AudioStreamWAV in the editor: only *.wav is offered](images/Audio-Files/save-dialog-wav.png)
+
 ## Choose a format
 
 | Format | Load | Save | Memory |

@@ -242,6 +242,8 @@ if (result->is_ok()) {
 - Debug builds always have it; a release build needs `application/commands/console` (`CommandServer.is_console_available()`).
 - Colors, font and background come from the theme type `CommandConsole`.
 
+![Project Settings, Application > Commands](images/Commands/ps-application-commands.png)
+
 ```gdscript
 func _ready() -> void:
 	var console := CommandConsole.new()

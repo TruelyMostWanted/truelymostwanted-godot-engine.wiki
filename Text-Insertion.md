@@ -25,7 +25,7 @@ Texts in a game contain values that change: the player's name, the gold in the i
 
 Open **Project Settings > Localization > Insertions** with **Advanced Settings** on. **Default Values** lists `TextInsertionValues` resources that the server adds on its first use; here the game's `res://localization/text_values.tres`. **Warn Missing Values** prints a warning once per placeholder without a value (debug builds). **Escape BBCode** makes escaping for `RichTextLabel` the default.
 
-![Project Settings, Localization > Insertions: Default Values with res://localization/text_values.tres, Warn Missing Values on, Escape BBCode off](images/Text-Insertion/ps-text-insertion.png)
+![Project Settings, Localization tab, Insertions section: Default Values (empty), Warn Missing Values on, Escape BBCode off](images/Text-Insertion/ps-text-insertion.png)
 
 ## The values resource
 

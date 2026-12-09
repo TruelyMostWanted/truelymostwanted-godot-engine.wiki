@@ -82,6 +82,10 @@ catalog->call("set_from_data_table", table);
 
 The table is a copy: the catalog changes when `set_from_data_table()` runs. It replaces all keys, so a large catalog costs one pass over its cells in each direction.
 
+![A ResourceLocalizationCatalog as a table in the Data Tables dock](images/Localization-Catalogs/data-tables-resource-catalog.png)
+
+![A node dragged from the Scene dock onto the table: the new row "Box/BusHSlider"](images/Localization-Catalogs/data-tables-nodepath-drop.png)
+
 ## Catalog manifests
 
 Catalog files are listed in a [FilesManifest](File-Manifests): files and folders (wildcards `*` and `?` work in folder names), with the `type_hint` `TextLocalizationCatalog` or `ResourceLocalizationCatalog`. The manifests go into **Project Settings > Localization > Catalogs**; the list order is the priority, so a later manifest, such as the one for mods, wins for the same key ([Text Localization](Text-Localization#project-settings)). A manifest is also useful for a DLC that brings its own catalogs.

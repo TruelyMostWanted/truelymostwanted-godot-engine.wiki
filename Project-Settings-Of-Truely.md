@@ -74,9 +74,15 @@ The **Localization** tab replaces Godot's **Localization** tab at the same place
 - **Insertions**: the three `internationalization/text_insertion/*` values, edited in place with tooltips (see [Text Insertion](Text-Insertion)).
 - **Legacy Translations**: Godot's `.po` and `.translation` files of `internationalization/locale/translations`. Still loaded and collapsed by default; add, remove and drag to reorder as in Godot, with undo. Convert them (see [Localization](Localization#migrate-from-csv-and-translation-files)).
 
+![The Localization tab: Catalogs, Resource Remaps (Deprecated), POT Generation, Insertions and the folded Legacy Translations](images/Project-Settings-Of-Truely/ps-localization-tab.png)
+
+![POT Generation with one script added to the files with translation strings](images/Project-Settings-Of-Truely/ps-localization-pot.png)
+
 ## The Preloads tab
 
 The **Preloads** tab sits right after **Globals**. It has three sections: **Preloads Files** (`filesystem/resources/preloads`), **Named Manifests** (`filesystem/manifests/autoload`) and **Preview** (folded by default, read-only). Both settings are hidden from the General tab, like Godot's `autoload/`: this tab is their place. The steps are on [Startup Preloads](Startup-Preloads#set-up-the-preloads-tab).
+
+![The Preloads tab: one Preloads file, the named manifest "sounds" and the folded Preview](images/Startup-Preloads/ps-preloads-tab.png)
 
 ## Renamed settings (0.3.1)
 
