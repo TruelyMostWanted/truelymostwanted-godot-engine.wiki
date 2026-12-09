@@ -172,6 +172,18 @@ texture->connect_changed(callable_mp(this, &MyTool::_on_texture_ready));
 
 ![An AudioWaveformTexture on a TextureRect, drawn in orange](images/Audio-Waveform/insp-audio-waveform-texture.png)
 
+The same clip imported as WAV, MP3, Ogg Vorbis and Opus gives the same picture in all three views. The Inspector preview of the stream resource:
+
+![The Inspector preview of a WAV, MP3, Ogg Vorbis and Opus stream](images/Audio-Waveform/inspector-all-formats.png)
+
+The AudioWaveform control with each stream:
+
+![An AudioWaveform control showing a WAV, MP3, Ogg Vorbis and Opus stream](images/Audio-Waveform/control-all-formats.png)
+
+An AudioWaveformTexture with each stream:
+
+![An AudioWaveformTexture showing a WAV, MP3, Ogg Vorbis and Opus stream](images/Audio-Waveform/texture-all-formats.png)
+
 ## Behaviour
 
 - Each peak covers `frames_per_peak` frames (default 20). Memory: 6 bytes per peak (min, max and RMS per channel), about 13 KB per second at 44.1 kHz.

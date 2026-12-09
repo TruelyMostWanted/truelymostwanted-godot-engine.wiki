@@ -905,7 +905,7 @@ while (reader->read_rows(table, 4096, 4000) == OK) {
 
 ## Undo, redo and editing large files
 
-![A float cell edits in a SpinBox](images/Data-Tables/float-cell-spinbox.png)
+![A float cell edits in a plain text field](images/Data-Tables/float-cell-text-field.png)
 Every edit of a table can be undone: build a [DataOperation](Class-DataOperation), apply it, revert it to undo, apply it again to redo.
 
 - **Build:** `DataOperation.set_cells()`, `insert_rows()`, `remove_rows()`, `order_rows()` and the column constructors. Each stores only what it changes.

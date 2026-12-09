@@ -46,7 +46,7 @@ The audio (or video) is found like this:
 
 The toolbar shows the name of the stream file next to the field. Without a stream there is no waveform, and **Play** runs a clock instead, so you can still spot segments against speech or a video that plays elsewhere.
 
-![The timeline of the dock with the waveform of the audio file next to the subtitle, zoomed to 2000 %](images/Subtitles-Dock/subtitles-dock-waveform.png)
+![The timeline of the dock with the waveform of the audio file next to the subtitle, with the segments below it](images/Subtitles-Dock/subtitles-dock-waveform.png)
 
 ## The timeline
 
@@ -166,7 +166,7 @@ The subtitle of a line or a video cutscene is a normal subtitle file next to its
 
 **A line without a recorded voice but with a `subtitle_path`** (no voice or text to speech; several speakers spoken by text to speech, see [Dialogue Graphs](Dialogue-Graphs)): the dock opens that file like any subtitle, with no stream to time against unless a sidecar audio or video sits next to it.
 
-![A DialogueLineNode with a subtitle_path selected in the flow graph: the Subtitles dock shows its subtitle](images/Subtitles-Dock/dialogue-line-subtitle-path.png)
+![A DialogueLineNode with a subtitle_path in the Inspector (top left): the Subtitles dock shows its subtitle](images/Subtitles-Dock/dialogue-line-subtitle-path.png)
 
 **A line with a recorded voice** (`voice_path`): the dock shows the waveform of the voice.
 
@@ -188,13 +188,12 @@ The subtitle of a line or a video cutscene is a normal subtitle file next to its
 
 ![A missing voice file: the status line names gone.wav and the subtitle gone.srt it would be saved as, the toolbar shows New subtitle for ben, and the tools are disabled](images/Subtitles-Dock/dialogue-line-missing-voice.png)
 
-**The status line** is below the toolbar and wraps to two lines; the tooltip has all of it. When segments have problems, a button next to it (for example **2 segments with problems**) lists them in its tooltip and selects the first one when clicked. If text to speech is not available on this system, the status line says so and **Play** is disabled with a tooltip.
+**The status line** is below the toolbar; the tooltip has all of it. When segments have problems, a button next to it (for example **2 segments with problems**) lists them in its tooltip and selects the first one when clicked. If text to speech is not available on this system, the status line says so and **Play** is disabled with a tooltip.
 
-**Not past the media.** **Add Segment** (in the toolbar of the segment table) ends at the end of the voice, the video or the estimated speech when less than two seconds remain; if nothing remains the segment is added anyway, the status says so, and the problem list flags every segment that ends after the media ("ends after the media (2.81 s > 2.00 s)"). **Set Start**, **Set End** and **Split** say in the status line when the playhead is already at that time instead of doing nothing. **Play** is disabled for a missing voice or video, with a tooltip. **Undo** and **Redo** only cover what you did since the source was opened. In a narrow dock the toolbar wraps to a second line and the status line wraps to two.
+**Not past the media.** **Add Segment** (in the toolbar of the segment table) ends at the end of the voice, the video or the estimated speech when less than two seconds remain; if nothing remains the segment is added anyway, the status says so, and the problem list flags every segment that ends after the media ("ends after the media (2.81 s > 2.00 s)"). **Set Start**, **Set End** and **Split** say in the status line when the playhead is already at that time instead of doing nothing. **Play** is disabled for a missing voice or video, with a tooltip. **Undo** and **Redo** only cover what you did since the source was opened. **Known limitation:** the dock needs about 1030 px of width; in a narrower dock the toolbar and the status line do not wrap but are clipped (Split, Merge and Timing go first), see [issue #533](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/533).
 
 ![Add Segment with the playhead at the end of the voice: the status line says the new segment ends after the media, and the segment has a problem](images/Subtitles-Dock/add-segment-past-media.png)
 
-![The Subtitles dock in a narrow editor: the toolbar wraps to a second line, the side panel stays beside the table](images/Subtitles-Dock/dock-narrow.png)
 
 **The timeline** opens zoomed to the length of the voice or video (or the estimated speech of a TTS line), and the zoom buttons sit left of the scroll bar so they never cover the waveform. The table shows readable column titles (**Start**, **End**, **Text**, **Kind**, **Speaker**, **Context**) without type labels; **Off-screen** and **Placement** are in the segment panel.
 

@@ -33,9 +33,9 @@ A domain is a `SettingsServer` with a resource that extends [`Settings`](Class-S
 
 1. Write a resource that extends `Settings` with the settings as exported properties. A resource that extends `Resource` directly still works, but the server prints a warning; `Settings` groups your domain with the engine domains in the create dialog. Range and enum hints are checked: `set_value()` clamps a value to the range and rejects a value that is not in the enum.
 2. Write a `SettingsServer` that returns the domain name and a new resource.
-3. Add the script to **Project Settings > Settings > Startup > Custom Servers** (enable **Advanced Settings**). `SettingsServerManager` creates the server when the game starts, loads `user://settings/game.ini` and applies it.
+3. Add the script to **Project Settings > Settings > General > Custom Servers** (enable **Advanced Settings**). `SettingsServerManager` creates the server when the game starts, loads `user://settings/game.ini` and applies it.
 
-![Project Settings, section Settings > Startup](images/Settings-Servers/ps-settings-startup.png)
+![Project Settings, section Settings > General: Apply on Startup and Custom Servers (a list of script paths) above the storage options](images/Settings-Servers/ps-settings-general.png)
 
 **GDScript**
 ```gdscript
@@ -506,11 +506,11 @@ Dictionary _migrate(int64_t p_from_version, const Dictionary &p_data) override {
 
 ## Ship different defaults
 
-Save a settings resource as `.tres` or `.res` (for example `res://audio_device_defaults.tres`) and pick it in **Project Settings > Settings > Defaults** (advanced settings): every built-in domain has an entry there with a file picker. The setting is `settings/<domain>/defaults`. Its values replace the class defaults; `reset_to_defaults()` returns to them.
+Save a settings resource as `.tres` or `.res` (for example `res://audio_device_defaults.tres`) and pick it in the **Defaults** entry of the domain's group in **Project Settings > Settings** (advanced settings), for example **Settings > Input > Defaults**: every built-in domain has this entry with a file picker. The setting is `settings/<domain>/defaults`. Its values replace the class defaults; `reset_to_defaults()` returns to them.
 
 Here the input domain uses the preset `inverted_mouse_settings.tres` of the [Input Settings](Input-Settings) guide:
 
-![Project Settings, Settings > Defaults: one file picker per built-in domain, Input set to res://input-settings/resources/inverted_mouse_settings.tres](images/Settings-Servers/ps-settings-defaults.png)
+![Project Settings, Settings > Input: File Name, Override Format, Format and the Defaults file picker set to res://input-settings/resources/inverted_mouse_settings.tres](images/Settings-Servers/ps-settings-defaults.png)
 
 A script domain from **Custom Servers** has no entry in the editor (see above). Add the key to `project.godot` by hand:
 

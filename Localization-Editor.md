@@ -77,7 +77,7 @@ summary/de   18 of 20 translated (90%), 2 missing
 
 The numbers come from the file's locale table, so no locale is loaded for them.
 
-![Inspector of ui_missing.csv: 2 issues, fr: 2 missing, Key Count 4, Summary per locale](images/Localization-Editor/insp-catalog.png)
+![Inspector of ui_missing.csv: No issues, Missing translations en: 0, de: 0, fr: 2, Key Count 4, Summary per locale](images/Localization-Editor/insp-catalog.png)
 
 Click the catalog file once in the FileSystem dock to see this. The list above the properties follows your edits in the table a moment after you stop typing, and shows:
 

@@ -2,7 +2,7 @@
 
 *2026-11-28 · Godot 4.8 RC 1 · commit [`a9982b1cc2`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/commit/a9982b1cc2)*
 
-![The Subtitles dock with a waveform timeline, buttons for editing and a segment table.](images/Whats-New/0.2.2/cover-subtitles-dock.png)
+![Banner of Truely 0.2.2](images/Whats-New/0.2.2/banner.png)
 
 Truely 0.2.2 adds timers, scene transitions, subtitle display and a subtitles dock, a language menu, an INI dock and data tools. The fixes of the 0.2.1 playtest are listed in [0.2.1](Whats-New-0.2.1). `Engine.get_version_info()["truely_version"]` returns `0.2.2`. Jump to the [Downloads](#downloads) section.
 

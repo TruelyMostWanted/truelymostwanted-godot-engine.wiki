@@ -61,7 +61,7 @@ If the `.import` file cannot be written (read-only, locked), an error toast list
 1. Select the file in the FileSystem dock and open the **Import** dock (next to the Scene dock).
 2. Scroll to the group **Info**. **Read File Tags** off stores no track info at all; the other fields override the value from the file, and an empty text or `0` keeps the value from the file. Every field shows the value read from the file as gray placeholder text, so you can see what an empty field stands for; this includes the number fields (track, disc and year), which take a whole number. With several files selected, the placeholders are those of the first file. **Cover** takes the path of an image or texture that replaces the cover of the file. Type `Midnight Roads (Remastered)` into **Album**, for example.
 
-   ![Import dock of an MP3 file, Info group: the tags of the file (title, track 3 / 12, disc 1 / 2, year 2001, genre Rock) are shown as placeholders in the empty fields](images/Audio-Track-Information/import-dock-info.png)
+   ![Import dock of night_drive.wav, Info group: the tags of the file (title Night Drive, artist Example Band, album Midnight Roads) are shown as placeholders in the empty fields](images/Audio-Track-Information/import-dock-info.png)
 
 3. Press **Reimport**. The Inspector now shows the new album.
 

@@ -2,7 +2,7 @@
 
 *2026-12-09 · Godot 4.8 RC 3 · commit [`fa7f69d190`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/commit/fa7f69d190) · [Release post](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/releases/tag/truely-0.3.1-godot4.8-rc3)*
 
-![Truely 0.3.1: the PCK Package dock opens a pack read-only](images/Whats-New/0.3.1/cover-pck-dock.png)
+![Banner of Truely 0.3.1](images/Whats-New/0.3.1/banner.png)
 
 Truely 0.3.1 adds audio waveforms and track information, resources in array tables, option buttons for devices, HTTP request targets, user values and input icons. It is based on Godot 4.8 RC 3.
 
@@ -55,7 +55,7 @@ Showing the shape of a sound in a game needed custom code to read the samples. `
 
 Set the `stream` of an `AudioWaveform` node, or assign an `AudioWaveformTexture` as texture.
 
-![An AudioWaveform control (white) and a TextureRect with an AudioWaveformTexture (orange).](images/Whats-New/0.3.1/waveform.png)
+![The Inspector of WAV, MP3, Vorbis and Opus files, each with an AudioWaveform preview.](images/Whats-New/0.3.1/waveform.png)
 
 Wiki: [Audio Waveform](Audio-Waveform)  
 Issue: [#749](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/749)  
@@ -145,7 +145,7 @@ All settings domains now share a `Settings` base class ([Settings Servers](Setti
 
 Old setting names migrate automatically.
 
-![The Localization tab in Project Settings: the Catalogs and Insertions sections.](images/Whats-New/0.3.1/localization-tab.png)
+![The Localization tab in Project Settings with the read-only Catalogs section.](images/Whats-New/0.3.1/localization-tab.png)
 
 Wiki: [Project Settings Of Truely](Project-Settings-Of-Truely)  
 Issue: [#751](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/751), [#756](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/756), [#754](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/754)  

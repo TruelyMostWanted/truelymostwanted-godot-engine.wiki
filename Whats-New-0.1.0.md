@@ -2,7 +2,7 @@
 
 *2026-11-26 · Godot 4.8 beta 5 · commit [`995b042db8`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/commit/995b042db8)*
 
-![The flow graph editor showing a dialogue with a choice node.](images/Whats-New/0.1.0/cover.png)
+![Banner of Truely 0.1.0](images/Whats-New/0.1.0/banner.png)
 
 Truely 0.1.0 is the first numbered release of the fork. It brings native features for paths, resources, data files, audio, settings, 2D and flow graphs, usable from GDScript, C# and GDExtension. Every feature below is a highlight. Jump to the [Downloads](#downloads) section.
 

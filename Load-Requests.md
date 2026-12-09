@@ -336,7 +336,7 @@ The five common loading screens, each with its user code. The test project runs 
 
 Preload the assets the menu needs and build the menu, then show it:
 
-![A loading screen: a bar at 60 % and the label "Loading assets (6 / 10)"](images/Load-Requests/loading-screen.png)
+![A loading screen: a bar at 60 % and the label "Loading assets (60 %)", both driven by a LoadRequestObserver](images/Load-Requests/loading-screen.png)
 
 **GDScript**
 ```gdscript

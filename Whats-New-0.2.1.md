@@ -2,7 +2,7 @@
 
 *2026-11-28 · Godot 4.8 RC 1 · commit [`f5b22b58ed`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/commit/f5b22b58ed)*
 
-![A flow graph in the Flow Graph editor with a frame around two custom nodes.](images/Whats-New/0.2.1/cover-flow-graph.png)
+![Banner of Truely 0.2.1](images/Whats-New/0.2.1/banner.png)
 
 Truely 0.2.1 moves to Godot 4.8 RC 1 and fixes what a full UI/UX playtest of every editor feature found, once by hand and once with scripted editor sessions ([#389](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/389)). `Engine.get_version_info()["truely_version"]` returns `0.2.1`. Jump to the [Downloads](#downloads) section.
 

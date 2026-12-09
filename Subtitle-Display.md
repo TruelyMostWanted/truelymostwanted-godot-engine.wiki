@@ -25,7 +25,7 @@ To follow along, open the folder `subtitle-display/` of the [test project](https
 
 `SubtitleLabel` is a `RichTextLabel` that listens to a [SubtitlePlayer](Subtitle-Player). Whenever a segment starts or ends, it rebuilds its text from the segments visible now, one line each, in the order they started. Each line is the display text of the segment (translated, with brackets for sounds, notes for music, italics for narration), with the speaker's name and color for dialog.
 
-![A SubtitleLabel in the Inspector: player, speaker colors, speaker names, font size and Follow Accessibility Settings](images/Subtitle-Display/subtitle-label-inspector.png)
+![A SubtitleLabel in the Inspector: player, show speaker names, font size and Follow Accessibility Settings](images/Subtitle-Display/subtitle-label-inspector.png)
 
 ## Adding a SubtitleLabel
 

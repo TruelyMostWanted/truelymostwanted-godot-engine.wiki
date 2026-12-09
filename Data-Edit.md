@@ -27,6 +27,12 @@
 - Before, the check lived inside the script editor and the colors came from the editor settings, so exported games had neither.
 - `DataEdit` is a `CodeEdit`: gutters, folding, undo and the rest of the API work as usual.
 
+![A JSON file in the script editor: the text is colored and the Data Tables dock below shows its rows](images/Data-Edit/json_valid.png)
+
+Select the `DataEdit` in the Inspector to see its own properties, here for a YAML file:
+
+![Inspector of a DataEdit: Format YAML, Target, Schema, Check Delay and Max Check Size, then the CodeEdit and TextEdit properties](images/Data-Edit/inspector_dataedit.png)
+
 ## How it works
 
 - The format (`format`) picks the highlighter. After a pause of typing (`check_delay`, 0.5 s) one check parses the text.
@@ -209,7 +215,15 @@ edit->splice(0, 1, "{\n");
 - `check()` runs up to `max_check_size` bytes; `-1` uses the project setting `filesystem/data_tables/document_limit_mb` (4 MiB).
 - The script editor sets it from its own setting `text_editor/data_files/live_parse_max_size_mb`.
 
+A parse error marks its line with the mark color and a `!` in the gutter; fixing the text removes the mark.
+
+![A missing comma in a JSON file: line 5 is marked and the Data Tables dock shows no rows](images/Data-Edit/json_error_mark.png)
+
+![The comma is back: the mark is gone and the Data Tables dock shows the rows again](images/Data-Edit/json_fixed.png)
+
 ## Colors
+
+![A YAML file with colored keys, numbers and a comment](images/Data-Edit/yaml_colors.png)
 
 The colors are theme items of `DataEdit` (`mark_color`, `mark_gutter_color`, `symbol_color`, `number_color`, `string_color`, `comment_color`, `keyword_color`, `function_color`, `member_variable_color`, `base_type_color`); the text color is `font_color`. The script editor shows its own highlighter colors from the editor settings.
 

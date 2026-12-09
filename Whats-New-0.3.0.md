@@ -2,7 +2,7 @@
 
 *2026-12-08 · Godot 4.8 RC 2 · commit [`6a583e7118`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/commit/6a583e7118) · [Release post](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/releases/tag/truely-v0.3.0-godot4.8-rc2)*
 
-![Data Tables dock with a localization catalog open in the editor.](images/Whats-New/0.3.0/cover.png)
+![Banner of Truely 0.3.0](images/Whats-New/0.3.0/banner.png)
 
 Truely 0.3.0 adds an HTTP server, threaded saving, data tables with new docks, cutscenes and console commands, and removes copies from arrays and packed data. It is based on Godot 4.8 RC 2. `Engine.get_version_info()["truely_version"]` returns `0.3.0`.
 

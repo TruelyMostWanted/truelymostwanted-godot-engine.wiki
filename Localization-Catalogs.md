@@ -84,7 +84,7 @@ The table is a copy: the catalog changes when `set_from_data_table()` runs. It r
 
 ![A ResourceLocalizationCatalog as a table in the Data Tables dock](images/Localization-Catalogs/data-tables-resource-catalog.png)
 
-![A node dragged from the Scene dock onto the table: the new row "Box/BusHSlider"](images/Localization-Catalogs/data-tables-nodepath-drop.png)
+![A node dragged from the Scene dock onto the table below the rows adds a row with its path: the new row "Hud/Score" with empty locale cells](images/Localization-Catalogs/data-tables-nodepath-drop.png)
 
 ## Catalog manifests
 

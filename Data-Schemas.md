@@ -27,9 +27,9 @@ The examples use the files of the format guides: `units.csv` and `units_schema.t
 
 ## The schema in the Inspector
 
-A schema is a resource. Create a `DataTableSchema` in the FileSystem dock (**Create New > Resource**), add one `DataTableColumn` per column or key to **Fields** and save it, here as `units_schema.tres` for the `units.csv` of the [CSV](CSV) guide. Click a field to edit it: `class` is a `String` with the hint **Enum** and the names `warrior,ranger,caster`.
+A schema is a resource. Create a `DataTableSchema` in the FileSystem dock (**Create New > Resource**), add one `DataTableColumn` per column or key to **Columns** and save it, here as `units_schema.tres` for the `units.csv` of the [CSV](CSV) guide. Click a field to edit it: `class` is a `String` with the hint **Enum** and the names `warrior,ranger,caster`.
 
-![Inspector of units_schema.tres: four DataTableColumns, the class field opened with Type String, Hint Enum and Hint String warrior,ranger,caster; Extra Fields Reject; File Patterns with one path](images/Data-Schemas/insp-schema.png)
+![Inspector of units_schema.tres: four DataTableColumns, the class field opened with Type String, Hint Enum and Hint String warrior,ranger,caster; Extra Columns Reject; File Patterns with one path](images/Data-Schemas/insp-schema.png)
 
 | Field property | Meaning |
 |---|---|
@@ -43,7 +43,7 @@ A schema is a resource. Create a `DataTableSchema` in the FileSystem dock (**Cre
 | **Pattern** | A regular expression the whole value must match. |
 | **Schema**, **Element Schema**, **Element Type** | Nested data: a `Dictionary` value, the records of an `Array`, the elements of a plain `Array`. |
 
-**Extra Fields** decides what happens with keys that are no field: **Reject** (default, catches typos), **Allow**, or **Match Template**, which checks each of them with **Extra Field Template** (one schema for every section of an INI file). **File Patterns** says which files the schema describes.
+**Extra Columns** decides what happens with keys that are no column: **Reject** (default, catches typos), **Allow**, or **Match Template**, which checks each of them with **Extra Column Template** (one schema for every section of an INI file). **File Patterns** says which files the schema describes.
 
 ## Live errors and the Data Tables dock
 
@@ -95,7 +95,7 @@ name = &"ranged"
 type = 1
 
 [resource]
-fields = Array[DataTableColumn]([SubResource("DataTableColumn_name"), SubResource("DataTableColumn_class"), SubResource("DataTableColumn_hp"), SubResource("DataTableColumn_ranged")])
+columns = Array[DataTableColumn]([SubResource("DataTableColumn_name"), SubResource("DataTableColumn_class"), SubResource("DataTableColumn_hp"), SubResource("DataTableColumn_ranged")])
 file_patterns = PackedStringArray("res://csv/resources/units.csv")
 ```
 
@@ -474,7 +474,7 @@ Game data often mirrors a resource class. Instead of writing the `DataTableSchem
 
 ### In the editor
 
-Select a `DataTableSchema` in the Inspector and press **Generate from Resource...**, then pick a Resource class (built-in or a script class). The **Fields** and **Extra Fields** are replaced (undoable). To start a new schema file from a class, use **New from Resource Class...** in the schema field of the Data Tables or Data Tree dock; **New from This Table** builds it from the shown table.
+Select a `DataTableSchema` in the Inspector and press **Generate from Resource...**, then pick a Resource class (built-in or a script class). The **Columns** and **Extra Columns** are replaced (undoable). To start a new schema file from a class, use **New from Resource Class...** in the schema field of the Data Tables or Data Tree dock; **New from This Table** builds it from the shown table.
 
 ### In code
 

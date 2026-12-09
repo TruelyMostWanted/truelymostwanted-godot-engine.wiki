@@ -1,5 +1,7 @@
 # Planned: Version 0.3.2
 
+![Banner of Truely 0.3.2](images/Whats-New/planned/banner-0.3.2.png)
+
 *Planned for 0.3.2: small, self-contained changes. Every item has an issue; plans can change.*
 
 After [Version 0.3.1](Whats-New-0.3.1) · next: [Version 0.4.0](Planned-Version-0.4.0)

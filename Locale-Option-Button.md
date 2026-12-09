@@ -37,6 +37,8 @@ PackedStringArray locales = LanguageSettingsServer::get_singleton()->call("get_a
 
 Add a `LocaleOptionButton` in the scene editor, or in code. The selected entry always shows the active language, also when it is changed from somewhere else.
 
+![A LocaleOptionButton in a running game with its menu open: Deutsch, English, Español, Français and 日本語, each under its own name, Deutsch selected](images/Locale-Option-Button/locale-option-button-popup.png)
+
 **GDScript**
 ```gdscript
 var menu := LocaleOptionButton.new()

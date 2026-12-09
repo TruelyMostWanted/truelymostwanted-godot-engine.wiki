@@ -353,6 +353,20 @@ Masks and costs combine: a mask only removes edges, the cost of entering the tar
 
 The editor stores the plain number (`247` is all exits but bit 3, `0` is all exits), so scripts and the inspector see the same value. It works for alternative tiles too, and every click is one undo step.
 
+The Paint tab with the property `blocked` shows a tick on every blocked tile (the sea). With `path_neighbors` the arrows appear on the tiles; the grass tile has four closed exits (orange bars), the yellow tile one.
+
+![TileSet editor, Paint tab, property blocked on the square TileSet: the blue tile is ticked](images/Tile-Map-Pathfinding/tileset-paint-blocked-square.png)
+
+![TileSet editor, Paint tab, property path_neighbors on the square TileSet: green arrows for open exits, orange bars for closed exits](images/Tile-Map-Pathfinding/tileset-paint-exits-square.png)
+
+An isometric TileSet (diamond tiles, sand walkable, sea blocked) has 4 sides and 4 corners per tile, drawn the same way:
+
+![TileSet editor, Paint tab, property blocked on the isometric sand and sea TileSet: only the sea tile is ticked](images/Tile-Map-Pathfinding/tileset-paint-blocked-iso.png)
+
+![TileSet editor, Paint tab, property path_neighbors on the isometric TileSet: arrows on the diamond tiles, orange bars for the closed exits](images/Tile-Map-Pathfinding/tileset-paint-exits-iso.png)
+
+The [path graph overlay](Tile-Map-Path-Graph-Debug#isometric-example-sand-and-sea) shows the result on the isometric map.
+
 ## Large maps
 
 - Build once at load, then use `update_cells()`.

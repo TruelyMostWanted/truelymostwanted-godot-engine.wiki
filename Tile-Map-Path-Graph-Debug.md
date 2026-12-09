@@ -53,6 +53,20 @@ Each click is one undo/redo action. The result is stored as metadata `path_graph
 
 The arrows are only drawn when at most 4096 cells are on screen; otherwise a hint says "Zoom in to see the neighbor arrows." A painted mask equal to the mask of the tile itself is not stored, so reopening an exit removes the entry again.
 
+## Isometric example: sand and sea
+
+The overlay shows the graph of any tile shape. This map uses an isometric `TileSet` (`tile_shape` isometric, `tile_layout` diamond right): sand is walkable, the sea is blocked through the custom data layer `blocked`, and the dark yellow mud tiles cost more through the layer `cost`. Blocked cells are tinted red, so you see at a glance which neighbors a unit can enter.
+
+![Isometric map with the path graph overlay: sand cells walkable, sea cells tinted red, mud cells shaded](images/Tile-Map-Path-Graph-Debug/tilemap-path-graph-iso-overlay.png)
+
+Alt+click a start and an end cell: the path leads around the water over the sand.
+
+![The same isometric map with an Alt+click path from the lower left to the upper right, around the sea](images/Tile-Map-Path-Graph-Debug/tilemap-path-graph-iso-path.png)
+
+With the Neighbors toggle on, every walkable cell shows an arrow per open exit; the sea cells have none, so no arrow leads into the water.
+
+![Isometric map in Neighbors mode: arrows between sand cells, none into the sea](images/Tile-Map-Path-Graph-Debug/tilemap-path-graph-iso-neighbors.png)
+
 ## Runtime overlay in 4 steps
 
 1. Add a `Node2D` as a child of the `TileMapLayer`, so it shares the layer's transform.

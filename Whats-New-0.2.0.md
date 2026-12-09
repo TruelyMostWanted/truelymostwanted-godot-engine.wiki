@@ -2,7 +2,7 @@
 
 *2026-11-27 · Godot 4.8 beta 5 · commit [`61d68d72e6`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/commit/61d68d72e6)*
 
-![A catalog table in the Localization editor with a missing French translation marked in red.](images/Whats-New/0.2.0/cover-localization-table.png)
+![Banner of Truely 0.2.0](images/Whats-New/0.2.0/banner.png)
 
 Truely 0.2.0 is about data that the game reads in the language and shape the player needs: a localization system built on data files, audio players with fades and track information, and the first manifest and inspector tools for data files. Version string: `4.8.beta5.truely.61d68d72e` (.NET: `4.8.beta5.mono.truely.61d68d72e`). Jump to the [Downloads](#downloads) section.
 

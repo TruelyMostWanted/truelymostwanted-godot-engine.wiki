@@ -1,5 +1,7 @@
 # Planned: Version 0.4.0
 
+![Banner of Truely 0.4.0](images/Whats-New/planned/banner-0.4.0.png)
+
 *Ideas for 0.4.0: new data models, node families and changes that touch many systems. Each idea gets a concept before work starts; plans can change.*
 
 After [Version 0.3.2](Planned-Version-0.3.2)

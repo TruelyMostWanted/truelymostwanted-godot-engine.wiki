@@ -288,7 +288,7 @@ Ref<Subtitle> in_use = player->get_playback()->get_subtitle();
 
 The Inspector of the node after steps 2 and 3, here with a `time_offset` of 0.2 seconds:
 
-![Inspector of a SubtitlePlayer: Subtitle village_story.tres, Sync Node Voice, Time Offset 0.2 s, Autoplay off](images/Subtitle-Player/insp-subtitle-player.png)
+![Inspector of a SubtitlePlayer: Subtitle village_story.srt, Sync Node Voice, Time Offset 0.2 s, Autoplay off](images/Subtitle-Player/insp-subtitle-player.png)
 
 **GDScript**
 ```gdscript

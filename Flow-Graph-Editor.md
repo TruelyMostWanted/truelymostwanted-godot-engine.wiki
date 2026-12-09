@@ -4,7 +4,7 @@ Edit a [FlowGraph](Class-FlowGraph) visually in the **FlowGraph** dock at the bo
 
 *Flow graph series:* [Flow Graphs](Flow-Graphs) > **Flow Graph Editor** > [Flow Graph Playback](Flow-Graph-Playback) > [Dialogue Graphs](Dialogue-Graphs) > [Flow Graph Formats](Flow-Graph-Formats) > [Flow Graph Debugger](Flow-Graph-Debugger)
 
-To follow along, open the folder `flow-graphs/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project): its graph `resources/flow_graph.tres` is the one on this page. It has a Start node, two **Has Item** nodes (a GDScript and a C# version of the custom node type from [Flow Graphs](Flow-Graphs#write-your-own-node-type)) in a frame called *Custom node types*, and an End node named `done`.
+To follow along, open the folder `flow-graphs/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project): its graph `resources/flow_graph.tres` is the one on this page. It has a Start node, two **Has Item** nodes (the first the GDScript, the second the C# version of the custom node type from [Flow Graphs](Flow-Graphs#write-your-own-node-type); both look the same in the graph) in a frame called *Custom node types*, and an End node named `done`.
 
 <!-- toc -->
 **Contents**
@@ -27,7 +27,7 @@ Double-click `flow_graph.tres` in the FileSystem dock. The inspector shows the g
 
 The dock shows the four nodes from left to right. The white line from Start leads into the first Has Item node, and the **Item** fields are inline properties you can type into.
 
-![FlowGraph dock with flow_graph.tres: Start, the frame "Custom node types" with the nodes Has Item (item key) and Has Item Node Cs (item lamp), and End with the end name done](images/Flow-Graph-Editor/flow-graph-dock.png)
+![FlowGraph dock with flow_graph.tres: Start, the frame "Custom node types" with two Has Item nodes (item key and item lamp), and End with the end name done](images/Flow-Graph-Editor/flow-graph-dock.png)
 
 The dock can float in its own window (dock menu, **Make Floating**), which helps with big graphs on a second screen.
 

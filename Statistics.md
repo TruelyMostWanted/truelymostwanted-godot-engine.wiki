@@ -36,6 +36,8 @@ Inspector:
 - Create a `Statistics` resource in the FileSystem dock and save it as `.tres`.
 - Add `Statistic` entries and fill in `id`, `display_name` and `description`.
 
+![Inspector of a Statistic: id, display name, description, value type, default, minimum, maximum, step and increment only](images/Statistics/inspector.png)
+
 GDScript:
 
 ```gdscript
@@ -93,6 +95,8 @@ Project settings:
 
 - With `analytics/statistics/enabled`, a running game loads `analytics/statistics/definitions` (a `.tres`, `.res` or `statistics.json`) and the save file before its autoloads.
 - Without it, the calls from code work as well. The server does nothing on its own.
+
+![Project Settings, Analytics > Statistics: Enabled, Definitions, Values, Auto Save, Auto Save Interval and Auto Load Packs](images/Statistics/project-settings.png)
 
 GDScript:
 
