@@ -38,15 +38,15 @@ A timer created in code, without a scene.
 
 ## Description
 
-A `TimerInstance` is a timer of [TimerServer](Class-TimerServer) that is created in code with [`TimerServer.create_timer()`](Class-TimerServer#create_timer). It has the same methods and signals as the [Timer](Class-Timer) node, but needs no node in the scene tree. It is stopped until `start()` is called.
+A `TimerInstance` is a timer of [TimeServer](Class-TimeServer) that is created in code with [`TimeServer.create_timer()`](Class-TimeServer#create_timer). It has the same methods and signals as the [Timer](Class-Timer) node, but needs no node in the scene tree. It is stopped until `start()` is called.
 
-A running instance is kept alive by [TimerServer](Class-TimerServer), so you do not have to store a reference to it. Its timer is freed when the instance is freed.
+A running instance is kept alive by [TimeServer](Class-TimeServer), so you do not have to store a reference to it. Its timer is freed when the instance is freed.
 
 **GDScript**
 ```gdscript
 var info = TimerInfo.new()
 info.total_time = 2.5
-var timer = TimerServer.create_timer(info)
+var timer = TimeServer.create_timer(info)
 timer.start()
 await timer.timeout
 print("Done")
@@ -56,7 +56,7 @@ print("Done")
 ```csharp
 var info = new TimerInfo();
 info.TotalTime = 2.5;
-TimerInstance timer = TimerServer.CreateTimer(info);
+TimerInstance timer = TimeServer.CreateTimer(info);
 timer.Start();
 await ToSignal(timer, TimerInstance.SignalName.Timeout);
 GD.Print("Done");
@@ -151,7 +151,7 @@ Returns the time that has passed since the timer was started, in seconds.
 ### get_rid
 `RID` **get_rid**() const
 
-Returns the [RID](https://docs.godotengine.org/en/stable/classes/class_rid.html) of the timer in [TimerServer](Class-TimerServer).
+Returns the [RID](https://docs.godotengine.org/en/stable/classes/class_rid.html) of the timer in [TimeServer](Class-TimeServer).
 
 ### get_time_left
 `float` **get_time_left**() const
@@ -161,7 +161,7 @@ Returns the time until the timer ends, in seconds. This is `0.0` if the timer is
 ### get_time_text
 `String` **get_time_text**(format: `String` = `"{mm}:{ss}"`) const
 
-Returns `current_time` formatted with [`TimerServer.format_time()`](Class-TimerServer#format_time). A countdown is rounded up to the smallest unit in `format`.
+Returns `current_time` formatted with [`TimeServer.format_time()`](Class-TimeServer#format_time). A countdown is rounded up to the smallest unit in `format`.
 
 ### is_running
 `bool` **is_running**() const
@@ -191,7 +191,7 @@ Resumes the timer if it is paused. Emits `pause_changed`.
 ### start
 `void` **start**()
 
-Starts the timer from the beginning, or resets it if it was started already. Emits `started`. This does not resume a paused timer; see `resume()`. While running, the instance is kept alive by [TimerServer](Class-TimerServer); one that never ends (looping, or a stopwatch without [`TimerInfo.total_time`](Class-TimerInfo#total_time)) must be stopped to be freed.
+Starts the timer from the beginning, or resets it if it was started already. Emits `started`. This does not resume a paused timer; see `resume()`. While running, the instance is kept alive by [TimeServer](Class-TimeServer); one that never ends (looping, or a stopwatch without [`TimerInfo.total_time`](Class-TimerInfo#total_time)) must be stopped to be freed.
 
 ### stop
 `void` **stop**()

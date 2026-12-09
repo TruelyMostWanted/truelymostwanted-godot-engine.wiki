@@ -28,7 +28,7 @@ Dynamic names: `settings/<domain>/*` has one group per settings domain, `input_d
 | `application/commands/console` | off | [Commands](Commands) |
 | `application/packs/replaced_resources` | `1` | [PCK Packages](PCK-Packages) |
 | `application/run/load_request_frame_budget_msec` | `8` | [Load Requests](Load-Requests) |
-| `application/run/timer_nodes_use_timer_server` | off | [Timers](Timers) |
+| `application/run/timer_nodes_use_time_server` | off | [Timers](Timers) |
 | **audio** | | |
 | `audio/general/read_file_tags` | on | [Audio Track Information](Audio-Track-Information) |
 | `audio/mixer/default_commands`, `audio/mixer/default_layout` | `""` | [Audio Mixer](Audio-Mixer) |

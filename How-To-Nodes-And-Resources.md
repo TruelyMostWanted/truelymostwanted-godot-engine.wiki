@@ -43,8 +43,8 @@ Ask them in this order. The first "yes" decides.
 | `Resource` | Data: edited in the Inspector, saved, shared, options | It changes while it runs (position, timer) | `Animation`, `AudioStream` | `Cutscene`, `FlowGraph`, `SerializerOptions` | [Resource](How-To-Add-A-Resource) |
 | `Node` | It lives in the scene: tree lifetime, process, transform, editor placement | It is only data or logic without the tree | `AudioStreamPlayer`, `AnimationPlayer` | `CutscenePlayer`, `FlowGraphPlayer` | [Node](How-To-Add-A-Node) |
 | `RefCounted` | State of one use, typed results, handles | It must be saved (→ Resource) or shared globally (→ server) | `AudioStreamPlayback`, `Tween`, `KinematicCollision3D` | `FlowGraphPlayback`, `FilesManifestValidation`, `LoadRequest` | [RefCounted](How-To-Add-A-RefCounted) |
-| `Object` (server) | One shared state for the whole game | Many short-lived things (→ RefCounted or RIDs) | `AudioServer`, `DisplayServer` | `PathPrefixServer`, `TimerServer` | [Server](How-To-Add-A-Server) |
-| C++ `struct` | Internal hot-path data | A script must see it | `InstanceData` in the renderer | `TimerServer::TimerData`, `FlowGraph::Connection` | [RefCounted](How-To-Add-A-RefCounted#data-model-under-the-hood) |
+| `Object` (server) | One shared state for the whole game | Many short-lived things (→ RefCounted or RIDs) | `AudioServer`, `DisplayServer` | `PathPrefixServer`, `TimeServer` | [Server](How-To-Add-A-Server) |
+| C++ `struct` | Internal hot-path data | A script must see it | `InstanceData` in the renderer | `TimeServer::TimerData`, `FlowGraph::Connection` | [RefCounted](How-To-Add-A-RefCounted#data-model-under-the-hood) |
 
 - A `Control` is a Node too: [How to add a GUI Control](How-To-Add-A-GUI-Control).
 - Full reasoning: [`truely/ARCHITECTURE.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/ARCHITECTURE.md), section 2.
@@ -111,7 +111,7 @@ GDREGISTER_CLASS(CutscenePlayer);
 | Macro | Means | Example |
 |---|---|---|
 | `GDREGISTER_CLASS` | Normal: scripts can `new()` it | `Cutscene` |
-| `GDREGISTER_ABSTRACT_CLASS` | Nobody calls `new()`; the engine hands it out | `SceneTreeTimer`, `TimerServer` |
+| `GDREGISTER_ABSTRACT_CLASS` | Nobody calls `new()`; the engine hands it out | `SceneTreeTimer`, `TimeServer` |
 | `GDREGISTER_VIRTUAL_CLASS` | Scripts extend it and override its `_` virtuals | `MultiplayerAPIExtension` |
 | `GDREGISTER_INTERNAL_CLASS` | Engine-only helper, hidden from scripts and docs | |
 

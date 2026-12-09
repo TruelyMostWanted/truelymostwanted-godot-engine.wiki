@@ -37,7 +37,7 @@ The editor has a locale dialog with two lists (languages and countries), but it 
 
 ## Core: `ClockServer`
 
-One place for the clocks a game needs, next to the [TimerServer](Timers):
+One place for the clocks a game needs, next to the [TimeServer](Timers):
 
 - Real time (wall clock, e.g. 23:59).
 - Play time: total time played (dd:hh:mm:ss), pausable, saved with the game.

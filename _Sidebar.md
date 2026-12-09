@@ -452,7 +452,6 @@
 - [TimerInfo](Class-TimerInfo)
 - [TimerInstance](Class-TimerInstance)
 - [TimerLabel](Class-TimerLabel)
-- [TimerServer](Class-TimerServer)
 - [TimeServer](Class-TimeServer)
 - [TOML](Class-TOML)
 - [TOMLReader](Class-TOMLReader)
