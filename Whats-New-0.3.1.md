@@ -53,9 +53,9 @@ PR: [#764](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pul
 
 Showing the shape of a sound in a game needed custom code to read the samples. `AudioWaveform`, `AudioWaveformData` and `AudioWaveformTexture` now compute the peaks of an `AudioStream` and draw them. The texture can be used by any `TextureRect`.
 
-Set the `stream` of an `AudioWaveform` node, or assign an `AudioWaveformTexture` as texture. The two sliders above the waveforms are the new bus sliders.
+Set the `stream` of an `AudioWaveform` node, or assign an `AudioWaveformTexture` as texture.
 
-![An AudioWaveform control (white) and a TextureRect with an AudioWaveformTexture (orange), next to a horizontal and a vertical bus slider.](images/Whats-New/0.3.1/waveform.png)
+![An AudioWaveform control (white) and a TextureRect with an AudioWaveformTexture (orange).](images/Whats-New/0.3.1/waveform.png)
 
 Wiki: [Audio Waveform](Audio-Waveform)  
 Issue: [#749](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/749)  
