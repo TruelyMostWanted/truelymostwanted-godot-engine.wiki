@@ -4,7 +4,7 @@ Edit subtitles where you can see and hear them. The **Subtitles** dock at the bo
 
 The Inspector of a `Subtitle` is a read-only preview (summary, problems, the segment table); the dock is where you edit.
 
-![The Subtitles dock with an opened subtitle: the table with its toolbar (Add Segment, Remove Segment, Set Start, Set End, Split, Merge, Timing) and the length field](images/Subtitles-Dock/subtitles-dock.png)
+![The Subtitles dock with the segments of a voice line](images/Subtitles-Dock/subtitles-dock.png)
 
 <!-- toc -->
 **Contents**
@@ -31,7 +31,7 @@ The Inspector of a `Subtitle` is a read-only preview (summary, problems, the seg
 
 - **A subtitle:** the dock opens by itself when you open a subtitle file (`.srt`, `.vtt`, `.ttml`, `.ass`, `.sbv`) or a `Subtitle` resource (`.tres`) in the FileSystem dock.
 - **An audio or video stream with a subtitle** (its `subtitle_path`, or a sidecar `.srt`/`.vtt` with the same name next to it, such as `voice/intro.wav` and `voice/intro.srt`, see [Subtitle Player](Subtitle-Player)): open the subtitle file, and the dock opens with the subtitle and the stream next to it. A stream on its own does not open the dock, so browsing voice lines never takes over the bottom panel.
-- **A dialogue line:** select a `DialogueLineNode` with a voice in the FlowGraph dock. The dock opens the line's voice and its subtitle, or starts a new subtitle from the line text. A line without a recorded voice (no voice, or text to speech) but with a `subtitle_path` opens that file instead, so you edit the segments and speakers it plays. See [Dialogue lines and video cutscenes](#dialogue-lines-and-video-cutscenes).
+- **A dialogue line:** select a `DialogueLineNode` with a voice in the FlowGraph dock. The dock opens the line's voice and its subtitle, or starts a new subtitle from the line text. See [Dialogue lines and video cutscenes](#dialogue-lines-and-video-cutscenes).
 - **A video cutscene:** open a `Cutscene` with a `video_path` in the FileSystem dock (or select it in the Inspector). The dock opens the video and its subtitle, or an empty subtitle for it.
 
 The dock also opens for a subtitle that is built into a scene or another resource. It stays open while you inspect other things (for example a segment you double-clicked), and opening the same subtitle again keeps your selection, zoom and playhead. It closes with its close button, or when its file is deleted. **Editor > Editor Settings > Shortcuts > Bottom Panels > Toggle Subtitles Dock** toggles it.
@@ -45,8 +45,6 @@ The audio (or video) is found like this:
 - otherwise pick one in the stream field of the toolbar: an `AudioStream` or a `VideoStream`. The pick is for editing only and is not saved.
 
 The toolbar shows the name of the stream file next to the field. Without a stream there is no waveform, and **Play** runs a clock instead, so you can still spot segments against speech or a video that plays elsewhere.
-
-![The timeline of the dock with the waveform of the audio file next to the subtitle, with the segments below it](images/Subtitles-Dock/subtitles-dock-waveform.png)
 
 ## The timeline
 
@@ -64,17 +62,15 @@ From top to bottom: the time ruler, the waveform, and the segment lane.
 | Scroll | Mouse wheel (also with Shift), horizontal wheel, two-finger pan on a touchpad, or the scrollbar |
 | Zoom | Ctrl + mouse wheel or pinch (around the mouse), or the zoom buttons in the top-left corner of the timeline (`-`, the percentage resets to 100 %, `+`) |
 
-**Length.** The toolbar shows the playhead and the length of the timeline in seconds as `0:00.000 / 0:30.000`. With an audio or video stream, or a text to speech line, the length is plain text and cannot be changed. Without a stream the length is a field after the slash: set any length, for example 120 s to spot a two-minute scene against a video that plays elsewhere; the dock remembers it per file in the project's editor metadata (it is not saved in the subtitle, and it stays when the file is moved). Changing it can be undone. By default the timeline is as long as the segments plus five seconds, at least 30 seconds; enter that value again to go back to it. Zoomed out fully, a whole day fits on the screen; the ruler then steps by hours.
+**Length.** The field after the time in the toolbar is the length of the timeline in seconds. With an audio or video stream it shows the stream's length and cannot be changed. Without a stream, set any length, for example 120 s to spot a two-minute scene against a video that plays elsewhere; the dock remembers it per file in the project's editor metadata (it is not saved in the subtitle, and it stays when the file is moved). Changing it can be undone. By default the timeline is as long as the segments plus five seconds, at least 30 seconds; enter that value again to go back to it. Zoomed out fully, a whole day fits on the screen; the ruler then steps by hours.
 
 Times move in milliseconds, the steps that subtitle files store; a segment stays at least 0.1 seconds long and within the audio. Segments with problems (overlap, empty text, end before start, more than 20 characters per second) are drawn in the warning color; the **Problems** tab tells why. The timeline shows the times as heard, that is the segment times plus the subtitle's `time_offset`. With the keyboard, select segments in the table.
 
 ## The table
 
-The table is a [`DataTableContainer`](Class-DataTableContainer): one row per segment, one column per segment property, with a search field and undo and redo icon buttons (their tooltips name the shortcut), as in the Data Tables dock. Click a cell of a row to edit it. A line break of a text shows as ` / ` in its cell; type ` / ` in a cell for a line break.
+The table is a [`DataTableContainer`](Class-DataTableContainer): one row per segment, one column per segment property, with a search field and undo and redo buttons. Click a cell of a row to edit it.
 
-The segment table has its own toolbar with Undo, Redo, **Add Segment**, **Remove Segment**, **Set Start**, **Set End**, **Split**, **Merge** and **Timing**. The toolbar of the dock keeps the file, the stream, **Play**, the time and length, the side panel button and **Save**.
-
-![The segment table of the dock: undo and redo icon buttons, a two-line text shown as "Welcome to the show / & thanks for coming."](images/Subtitles-Dock/segment-table.png)
+![The segment table of the dock](images/Subtitles-Dock/segment-table.png)
 
 - Columns: `start_time`, `end_time`, `text`, `kind`, `speaker`, `off_screen`, `placement`, `translation_context`. The row number on the left is the segment number.
 - **Times** are shown like on the timeline and in the segment panel, as heard (with the subtitle's `time_offset`) and in the `0:05.500` format; typing a time in a cell reads the same format. The table itself holds float seconds in segment time, without the offset. The dock does this with a `DataTableGrid` subclass that overrides `_get_cell_text()` and `_parse_cell_text()`.
@@ -134,7 +130,7 @@ While an edge sits on a snap target, a dashed green line marks it. "Speech" is e
 
 ## Timing tools
 
-The **Timing** menu in the toolbar of the segment table (next to Undo and Redo; Split and Merge also have their own buttons there, and a right-click on a table row opens a menu with Add, Remove, Set Start, Set End, Split, Merge, Shift and Inspect):
+The **Timing** menu of the toolbar (Split and Merge also have their own toolbar buttons, and a right-click on a table row opens a menu with Add, Remove, Set Start, Set End, Split, Merge, Shift and Inspect):
 
 | Item | What it does |
 |---|---|
@@ -164,10 +160,6 @@ Pick a `VideoStream` (for example an `.ogv` file) in the stream field, or open a
 
 The subtitle of a line or a video cutscene is a normal subtitle file next to its voice or video, the file a `SubtitlePlayer` finds by itself (the `subtitle_path` of the stream, else `.srt` or `.vtt` with the same name, see [Subtitle Player](Subtitle-Player)). The dock finds that file and times it against the voice or the picture. Nothing points from the line or the cutscene to the subtitle file, so nothing has to be kept in sync.
 
-**A line without a recorded voice but with a `subtitle_path`** (no voice or text to speech; several speakers spoken by text to speech, see [Dialogue Graphs](Dialogue-Graphs)): the dock opens that file like any subtitle, with no stream to time against unless a sidecar audio or video sits next to it.
-
-![A DialogueLineNode with a subtitle_path in the Inspector (top left): the Subtitles dock shows its subtitle](images/Subtitles-Dock/dialogue-line-subtitle-path.png)
-
 **A line with a recorded voice** (`voice_path`): the dock shows the waveform of the voice.
 
 ![A dialogue line with a recorded voice: the new subtitle starts from the line text](images/Subtitles-Dock/dialogue-line-voice.png)
@@ -188,9 +180,11 @@ The subtitle of a line or a video cutscene is a normal subtitle file next to its
 
 ![A missing voice file: the status line names gone.wav and the subtitle gone.srt it would be saved as, the toolbar shows New subtitle for ben, and the tools are disabled](images/Subtitles-Dock/dialogue-line-missing-voice.png)
 
-**The status line** is below the toolbar; the tooltip has all of it. When segments have problems, a button next to it (for example **2 segments with problems**) lists them in its tooltip and selects the first one when clicked. If text to speech is not available on this system, the status line says so and **Play** is disabled with a tooltip.
+**The status line** is below the toolbar and wraps to two lines; the tooltip has all of it. When segments have problems, a button next to it (for example **2 segments with problems**) lists them in its tooltip and selects the first one when clicked. If text to speech is not available on this system, the status line says so and **Play** is disabled with a tooltip.
 
-**Not past the media.** **Add Segment** (in the toolbar of the segment table) ends at the end of the voice, the video or the estimated speech when less than two seconds remain; if nothing remains the segment is added anyway, the status says so, and the problem list flags every segment that ends after the media ("ends after the media (2.81 s > 2.00 s)"). **Set Start**, **Set End** and **Split** say in the status line when the playhead is already at that time instead of doing nothing. **Play** is disabled for a missing voice or video, with a tooltip. **Undo** and **Redo** only cover what you did since the source was opened. **Known limitation:** the dock needs about 1030 px of width; in a narrower dock the toolbar and the status line do not wrap but are clipped (Split, Merge and Timing go first), see [issue #533](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/533).
+**Not past the media.** **Add Segment** ends at the end of the voice, the video or the estimated speech when less than two seconds remain; if nothing remains the segment is added anyway, the status says so, and the problem list flags every segment that ends after the media ("ends after the media (2.81 s > 2.00 s)"). **Set Start**, **Set End** and **Split** say in the status line when the playhead is already at that time instead of doing nothing. **Play** is disabled for a missing voice or video, with a tooltip. **Undo** and **Redo** only cover what you did since the source was opened. In a narrow dock the toolbar wraps to more lines and the status line wraps to two; the search field of the table sits on its own row below the toolbar.
+
+![The dock at a narrow width: the table toolbar wraps and the search field has its own row](images/Subtitles-Dock/dock-narrow.png)
 
 ![Add Segment with the playhead at the end of the voice: the status line says the new segment ends after the media, and the segment has a problem](images/Subtitles-Dock/add-segment-past-media.png)
 

@@ -17,34 +17,31 @@ A [DataTableGrid](https://docs.godotengine.org/en/stable/classes/class_datatable
 &emsp;4.4\. [undo_requested()](#undo_requested)<br>
 5\. [Enumerations](#enumerations)<br>
 &emsp;5.1\. [enum ToolbarButton (bitfield)](#enum-toolbarbutton-bitfield)<br>
-6\. [Theme Properties](#theme-properties)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [editable](#editable)<br>
-&emsp;7.2\. [page](#page)<br>
-&emsp;7.3\. [page_size](#page_size)<br>
-&emsp;7.4\. [search_visible](#search_visible)<br>
-&emsp;7.5\. [status_bar_visible](#status_bar_visible)<br>
-&emsp;7.6\. [table](#table)<br>
-&emsp;7.7\. [toolbar_buttons](#toolbar_buttons)<br>
-&emsp;7.8\. [toolbar_visible](#toolbar_visible)<br>
-&emsp;7.9\. [undo_redo](#undo_redo)<br>
-8\. [Method Descriptions](#method-descriptions)<br>
-&emsp;8.1\. [_get_status_text](#_get_status_text)<br>
-&emsp;8.2\. [cancel_load](#cancel_load)<br>
-&emsp;8.3\. [get_grid](#get_grid)<br>
-&emsp;8.4\. [get_load_progress](#get_load_progress)<br>
-&emsp;8.5\. [get_page_count](#get_page_count)<br>
-&emsp;8.6\. [get_status_bar](#get_status_bar)<br>
-&emsp;8.7\. [get_toolbar](#get_toolbar)<br>
-&emsp;8.8\. [get_view](#get_view)<br>
-&emsp;8.9\. [is_loading](#is_loading)<br>
-&emsp;8.10\. [is_paged](#is_paged)<br>
-&emsp;8.11\. [load_table](#load_table)<br>
-&emsp;8.12\. [set_empty_text](#set_empty_text)<br>
-&emsp;8.13\. [set_redo_enabled](#set_redo_enabled)<br>
-&emsp;8.14\. [set_status_message](#set_status_message)<br>
-&emsp;8.15\. [set_undo_enabled](#set_undo_enabled)<br>
-&emsp;8.16\. [update_status](#update_status)
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [editable](#editable)<br>
+&emsp;6.2\. [page](#page)<br>
+&emsp;6.3\. [page_size](#page_size)<br>
+&emsp;6.4\. [search_visible](#search_visible)<br>
+&emsp;6.5\. [status_bar_visible](#status_bar_visible)<br>
+&emsp;6.6\. [table](#table)<br>
+&emsp;6.7\. [toolbar_buttons](#toolbar_buttons)<br>
+&emsp;6.8\. [toolbar_visible](#toolbar_visible)<br>
+&emsp;6.9\. [undo_redo](#undo_redo)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [_get_status_text](#_get_status_text)<br>
+&emsp;7.2\. [cancel_load](#cancel_load)<br>
+&emsp;7.3\. [get_grid](#get_grid)<br>
+&emsp;7.4\. [get_load_progress](#get_load_progress)<br>
+&emsp;7.5\. [get_page_count](#get_page_count)<br>
+&emsp;7.6\. [get_status_bar](#get_status_bar)<br>
+&emsp;7.7\. [get_toolbar](#get_toolbar)<br>
+&emsp;7.8\. [is_loading](#is_loading)<br>
+&emsp;7.9\. [load_table](#load_table)<br>
+&emsp;7.10\. [set_empty_text](#set_empty_text)<br>
+&emsp;7.11\. [set_redo_enabled](#set_redo_enabled)<br>
+&emsp;7.12\. [set_status_message](#set_status_message)<br>
+&emsp;7.13\. [set_undo_enabled](#set_undo_enabled)<br>
+&emsp;7.14\. [update_status](#update_status)
 <!-- /toc -->
 
 ## Description
@@ -122,9 +119,7 @@ history.Dispose();
 | `int` | [get_page_count](#get_page_count)() const |
 | `HBoxContainer` | [get_status_bar](#get_status_bar)() const |
 | `HBoxContainer` | [get_toolbar](#get_toolbar)() const |
-| `DataTableView` | [get_view](#get_view)() const |
 | `bool` | [is_loading](#is_loading)() const |
-| `bool` | [is_paged](#is_paged)() const |
 | `Error` | [load_table](#load_table)(path: `String`, schema: `DataTableSchema` = null, options: `SerializerOptions` = null) |
 | `void` | [set_empty_text](#set_empty_text)(text: `String`) |
 | `void` | [set_redo_enabled](#set_redo_enabled)(enabled: `bool`) |
@@ -160,14 +155,6 @@ Emitted by `Ctrl + Z` and the undo button when there is no `undo_redo`; the owne
 | `TOOLBAR_REMOVE_ROWS` | 2 | The toolbar button that removes the selected rows. |
 | `TOOLBAR_UNDO` | 4 | The toolbar button that undoes the last edit. |
 | `TOOLBAR_REDO` | 8 | The toolbar button that redoes an undone edit. |
-
-## Theme Properties
-
-| Type | Name | Default | Description |
-|---|---|---|---|
-| `int` | `separation` | `4` | The distance between the toolbar, the grid and the status bar. |
-| `StyleBox` | `panel` |  | The background of the container; its margins surround the parts. |
-
 
 ## Property Descriptions
 
@@ -267,24 +254,14 @@ Returns the number of pages of the rows the grid shows (at least `1`; `1` if `pa
 Returns the status bar. It holds the status text, the row field of `Ctrl + G`, the message (`set_status_message()`) and the paging bar; children you add come after them.
 
 ### get_toolbar
-`HBoxContainer` **get_toolbar**() const
+`HFlowContainer` **get_toolbar**() const
 
-Returns the toolbar. It holds the four built-in buttons (shown as set in `toolbar_buttons`); children you add come after them.
-
-### get_view
-`DataTableView` **get_view**() const
-
-Returns the [DataTableView](Class-DataTableView) of a table that `load_table()` opened above the memory budget, or `null`. See `is_paged()`.
+Returns the toolbar. It holds the four built-in buttons (shown as set in `toolbar_buttons`); children you add come after them. The search field sits on its own row below the toolbar and takes the full width, so neither of them widens the minimum size beyond the widest single part. It is a `HFlowContainer`: when the table is narrow, the buttons wrap to a second line.
 
 ### is_loading
 `bool` **is_loading**() const
 
 Returns `true` while a `load_table()` runs. The table is not editable or sortable until `load_finished` is emitted.
-
-### is_paged
-`bool` **is_paged**() const
-
-Returns `true` if `load_table()` opened the file as a [DataTableView](Class-DataTableView): its estimated size as a [DataTable](Class-DataTable) is above `ProjectSettings.filesystem/data_tables/memory_budget_mb`. The grid then shows one page of the file (`page_size` rows, `1000` by default; the paging bar and `page` go to the view, and its **All** item is disabled), sorting by a column title and the search field scan the whole file in the background (the search waits 0.3 s after the last key), and the status bar shows the progress. Cell edits, pasted cells, added and removed rows go to the view and are written with [`DataTableView.save()`](Class-DataTableView#save). The columns are the columns of the file: renaming, retyping, inserting and removing columns is off.
 
 ### load_table
 `Error` **load_table**(path: `String`, schema: `DataTableSchema` = null, options: `SerializerOptions` = null)
