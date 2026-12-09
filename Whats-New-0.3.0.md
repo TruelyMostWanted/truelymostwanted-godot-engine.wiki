@@ -185,7 +185,7 @@ Issue: [#599](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/
 ### And more!
 
 - Build: Release builds for all platforms and architectures like a Godot release ([#419](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/419), [#475](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/475)).
-- Build: Test project split into `guides/` and `unit-tests/<feature>/` ([#695](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/695)).
+- Build: Test project split into `minimal-test-projects/` and `unit-test-projects/<feature>/` ([#695](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/695)).
 - Build: Wiki pages embed code lines from the repository ([#522](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/522), [#523](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/523)).
 - Build: Godot 4.8 RC 2 merged (0.2.2: RC 1).
 - C#: `Variant` finalizer crash at quit fixed; pending finalizers run before Godot shuts down ([#711](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/711), [#724](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/724)).

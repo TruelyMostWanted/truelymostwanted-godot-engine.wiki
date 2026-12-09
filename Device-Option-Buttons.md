@@ -238,4 +238,4 @@ devices.apply_to_settings = true
 
 ## Test project
 
-- [`device-option-buttons`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/device-option-buttons): `Example` and `Test` in GDScript and C#.
+- [`device-option-buttons`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/device-option-buttons): `Example` and `Test` in GDScript and C#.

@@ -4,7 +4,7 @@ Write dialogue as a [FlowGraph](Class-FlowGraph): [DialogueLineNode](Class-Dialo
 
 *Flow graph series:* [Flow Graphs](Flow-Graphs) > [Flow Graph Editor](Flow-Graph-Editor) > [Flow Graph Playback](Flow-Graph-Playback) > **Dialogue Graphs** > [Flow Graph Formats](Flow-Graph-Formats) > [Flow Graph Debugger](Flow-Graph-Debugger)
 
-To follow along, open the folder `dialogue-graphs/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project): `resources/shop.tres` is the shop dialogue of this page, and `scenes/example_gd.tscn` (or `example_cs.tscn`) plays the same dialogue, built in code, with the dialogue box from step 9.
+To follow along, open the folder `dialogue-graphs/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing): `resources/shop.tres` is the shop dialogue of this page, and `scenes/example_gd.tscn` (or `example_cs.tscn`) plays the same dialogue, built in code, with the dialogue box from step 9.
 
 <!-- toc -->
 **Contents**

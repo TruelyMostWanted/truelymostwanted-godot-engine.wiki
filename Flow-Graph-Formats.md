@@ -22,7 +22,7 @@ Save and load a [FlowGraph](Class-FlowGraph) as readable text: as a Mermaid flow
 
 ## Mermaid files
 
-A `.mmd` file loads and saves as a `FlowGraph`, like a `.tres`. [FlowGraphMermaid](Class-FlowGraphMermaid) does the same with strings. The examples use `door.mmd` from the folder `flow-graph-formats/resources/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project), the hand-written flowchart shown [below](#hand-written-flowcharts).
+A `.mmd` file loads and saves as a `FlowGraph`, like a `.tres`. [FlowGraphMermaid](Class-FlowGraphMermaid) does the same with strings. The examples use `door.mmd` from the folder `flow-graph-formats/resources/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing), the hand-written flowchart shown [below](#hand-written-flowcharts).
 
 **GDScript**
 ```gdscript

@@ -384,7 +384,7 @@ See what the graph sees, in the editor and in the game: [Tile Map Path Graph Deb
 - Debug overlay in the TileMap editor and at runtime: [Tile Map Path Graph Debug](Tile-Map-Path-Graph-Debug)
 - Classes: [TileMapPathGraph](Class-TileMapPathGraph), [TileMapPathGraphOptions](Class-TileMapPathGraphOptions), `AStarGrid2D` ([Godot docs](https://docs.godotengine.org/en/stable/classes/class_astargrid2d.html), new `Neighbors` flags and `set_point_neighbors()`), [TileMapLayer](Class-TileMapLayer), [TileSet](Class-TileSet)
 - Issues: [#262](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/262) (decision), [#282](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/282), [#283](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/283) (debug overlay), [#512](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/512) (neighbor masks)
-- Test project: [`tile-map-pathfinding`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/tile-map-pathfinding)
+- Test project: [`tile-map-pathfinding`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/tile-map-pathfinding)
 
 ### Platforms
 

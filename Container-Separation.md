@@ -142,7 +142,7 @@ print_line(box->get_separation());
 
 ### Reference
 
-[Container separation properties](Class-Container-Separation-Properties). Test project: [`container-separation`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/container-separation).
+[Container separation properties](Class-Container-Separation-Properties). Test project: [`container-separation`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/container-separation).
 
 ### Platforms
 

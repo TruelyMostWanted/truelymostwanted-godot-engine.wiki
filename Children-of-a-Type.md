@@ -66,6 +66,6 @@ for (int i = 0; i < enemies.size(); i++) {
 - The C# methods walk the tree in C#; for very large trees and frequent calls, keep the result instead of searching every frame.
 
 - Issue: [#239](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/239)
-- Test project: [`children-of-a-type`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/children-of-a-type)
+- Test project: [`children-of-a-type`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/children-of-a-type)
 - Class: [Node](Class-Node) (C# additions)
 

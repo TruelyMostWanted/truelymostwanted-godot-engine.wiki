@@ -4,7 +4,7 @@ Describe dialogues, quests, tutorials and scripted sequences as data. A `FlowGra
 
 *Flow graph series:* **Flow Graphs** > [Flow Graph Editor](Flow-Graph-Editor) > [Flow Graph Playback](Flow-Graph-Playback) > [Dialogue Graphs](Dialogue-Graphs) > [Flow Graph Formats](Flow-Graph-Formats) > [Flow Graph Debugger](Flow-Graph-Debugger)
 
-To follow along, open the folder `flow-graphs/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project): its scene `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/flow_graph.tres` is a saved graph with the custom node type of [Write your own node type](#write-your-own-node-type).
+To follow along, open the folder `flow-graphs/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing): its scene `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/flow_graph.tres` is a saved graph with the custom node type of [Write your own node type](#write-your-own-node-type).
 
 <!-- toc -->
 **Contents**

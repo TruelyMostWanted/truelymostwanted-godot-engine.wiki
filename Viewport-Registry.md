@@ -2,7 +2,7 @@
 
 Find every `Viewport` and `Window` of the running game without searching the scene tree. `ViewportServer` keeps a list of all viewports in the tree, finds the node behind a viewport `RID` or a window ID, and reports viewports that come and go.
 
-To follow along, open the folder `viewport-registry/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/viewport-registry): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order.
+To follow along, open the folder `viewport-registry/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/viewport-registry): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order.
 
 <!-- toc -->
 **Contents**
@@ -225,5 +225,5 @@ Issue: #251
 - Class: [ViewportServer](Class-ViewportServer)
 - Graphics settings servers: [RenderQualitySettingsServer](Class-RenderQualitySettingsServer), [ShadowSettingsServer](Class-ShadowSettingsServer), [TextureSettingsServer](Class-TextureSettingsServer), enum `ViewportTargetMode` in [SettingsServer](Class-SettingsServer)
 - Issue: [#251](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/251) (concept: [#242](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/242))
-- Test project: [`viewport-registry`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/viewport-registry)
+- Test project: [`viewport-registry`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/viewport-registry)
 

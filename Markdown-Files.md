@@ -44,7 +44,7 @@ var guide := load("res://markdown/resources/guide.md") as Markdown
 for section in guide.get_sections():
 	print(section.level, " ", section.title)
 ```
-<sub>[`guides/markdown-files/scripts/gd/Example.gd`, lines 9-11](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/main/guides/markdown-files/scripts/gd/Example.gd#L9-L11)</sub>
+<sub>[`minimal-test-projects/markdown-files/scripts/gd/Example.gd`, lines 9-11](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/blob/main/minimal-test-projects/markdown-files/scripts/gd/Example.gd#L9-L11)</sub>
 
 **C#**
 ```csharp
@@ -52,7 +52,7 @@ var guide = GD.Load<Markdown>("res://markdown/resources/guide.md");
 foreach (MarkdownSection section in guide.GetSections())
     GD.Print(section.Level, " ", section.Title);
 ```
-<sub>[`guides/markdown-files/scripts/cs/Example.cs`, lines 11-13](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/main/guides/markdown-files/scripts/cs/Example.cs#L11-L13)</sub>
+<sub>[`minimal-test-projects/markdown-files/scripts/cs/Example.cs`, lines 11-13](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/blob/main/minimal-test-projects/markdown-files/scripts/cs/Example.cs#L11-L13)</sub>
 
 **C++ (GDExtension)**
 ```cpp
@@ -75,7 +75,7 @@ guide.rename_section(1, "Setup")
 guide.add_section("Notes", 0)
 guide.move_section(2, 0, 1)
 ```
-<sub>[`guides/markdown-files/scripts/gd/Example.gd`, lines 14-16](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/main/guides/markdown-files/scripts/gd/Example.gd#L14-L16)</sub>
+<sub>[`minimal-test-projects/markdown-files/scripts/gd/Example.gd`, lines 14-16](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/blob/main/minimal-test-projects/markdown-files/scripts/gd/Example.gd#L14-L16)</sub>
 
 **C#**
 ```csharp
@@ -83,7 +83,7 @@ guide.RenameSection(1, "Setup");
 guide.AddSection("Notes", 0);
 guide.MoveSection(2, 0, 1);
 ```
-<sub>[`guides/markdown-files/scripts/cs/Example.cs`, lines 16-18](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/main/guides/markdown-files/scripts/cs/Example.cs#L16-L18)</sub>
+<sub>[`minimal-test-projects/markdown-files/scripts/cs/Example.cs`, lines 16-18](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/blob/main/minimal-test-projects/markdown-files/scripts/cs/Example.cs#L16-L18)</sub>
 
 **C++ (GDExtension)**
 ```cpp
@@ -106,7 +106,7 @@ var issues := guide.validate()
 for i in issues.get_issue_count():
 	print(issues.get_issue_kind(i), " at line ", issues.get_issue_line(i), ": ", issues.get_issue_message(i))
 ```
-<sub>[`guides/markdown-files/scripts/gd/Example.gd`, lines 19-21](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/main/guides/markdown-files/scripts/gd/Example.gd#L19-L21)</sub>
+<sub>[`minimal-test-projects/markdown-files/scripts/gd/Example.gd`, lines 19-21](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/blob/main/minimal-test-projects/markdown-files/scripts/gd/Example.gd#L19-L21)</sub>
 
 **C#**
 ```csharp
@@ -114,7 +114,7 @@ DataTableValidation issues = guide.Validate();
 for (int i = 0; i < issues.GetIssueCount(); i++)
     GD.Print(issues.GetIssueKind(i), " at line ", issues.GetIssueLine(i), ": ", issues.GetIssueMessage(i));
 ```
-<sub>[`guides/markdown-files/scripts/cs/Example.cs`, lines 21-23](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/main/guides/markdown-files/scripts/cs/Example.cs#L21-L23)</sub>
+<sub>[`minimal-test-projects/markdown-files/scripts/cs/Example.cs`, lines 21-23](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/blob/main/minimal-test-projects/markdown-files/scripts/cs/Example.cs#L21-L23)</sub>
 
 **C++ (GDExtension)**
 ```cpp
@@ -138,7 +138,7 @@ label.bbcode_enabled = true
 label.text = guide.to_bbcode()
 add_child(label)
 ```
-<sub>[`guides/markdown-files/scripts/gd/Example.gd`, lines 24-27](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/main/guides/markdown-files/scripts/gd/Example.gd#L24-L27)</sub>
+<sub>[`minimal-test-projects/markdown-files/scripts/gd/Example.gd`, lines 24-27](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/blob/main/minimal-test-projects/markdown-files/scripts/gd/Example.gd#L24-L27)</sub>
 
 **C#**
 ```csharp
@@ -147,7 +147,7 @@ label.BbcodeEnabled = true;
 label.Text = guide.ToBbcode();
 AddChild(label);
 ```
-<sub>[`guides/markdown-files/scripts/cs/Example.cs`, lines 26-29](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/main/guides/markdown-files/scripts/cs/Example.cs#L26-L29)</sub>
+<sub>[`minimal-test-projects/markdown-files/scripts/cs/Example.cs`, lines 26-29](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/blob/main/minimal-test-projects/markdown-files/scripts/cs/Example.cs#L26-L29)</sub>
 
 **C++ (GDExtension)**
 ```cpp
@@ -177,7 +177,7 @@ edit.text = "# Title\n\n### Skipped\n"
 edit.check_now()
 print(edit.get_validation().get_issue_count(), " issues")
 ```
-<sub>[`guides/markdown-files/scripts/gd/Example.gd`, lines 30-36](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/main/guides/markdown-files/scripts/gd/Example.gd#L30-L36)</sub>
+<sub>[`minimal-test-projects/markdown-files/scripts/gd/Example.gd`, lines 30-36](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/blob/main/minimal-test-projects/markdown-files/scripts/gd/Example.gd#L30-L36)</sub>
 
 **C#**
 ```csharp
@@ -189,7 +189,7 @@ edit.Text = "# Title\n\n### Skipped\n";
 edit.CheckNow();
 GD.Print(edit.GetValidation().GetIssueCount(), " issues");
 ```
-<sub>[`guides/markdown-files/scripts/cs/Example.cs`, lines 32-38](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/main/guides/markdown-files/scripts/cs/Example.cs#L32-L38)</sub>
+<sub>[`minimal-test-projects/markdown-files/scripts/cs/Example.cs`, lines 32-38](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/blob/main/minimal-test-projects/markdown-files/scripts/cs/Example.cs#L32-L38)</sub>
 
 **C++ (GDExtension)**
 ```cpp

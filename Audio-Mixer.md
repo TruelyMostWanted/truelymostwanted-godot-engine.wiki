@@ -2,7 +2,7 @@
 
 Play music, ambience and sound effects on named channels that don't depend on any scene: the music keeps playing through a scene change, a playlist moves on by itself, and tracks cross-fade. `AudioMixerServer` is a singleton with channels such as `music`, `ambience`, `voice` and `sfx`, each playing on an audio bus you choose.
 
-To follow along, open the folder `audio-mixer/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/audio-mixer): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`mixer_layout.tres`, `tone.tres`). The scene `scenes/next_level.tscn` belongs to the examples too.
+To follow along, open the folder `audio-mixer/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/audio-mixer): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`mixer_layout.tres`, `tone.tres`). The scene `scenes/next_level.tscn` belongs to the examples too.
 
 <!-- toc -->
 **Contents**

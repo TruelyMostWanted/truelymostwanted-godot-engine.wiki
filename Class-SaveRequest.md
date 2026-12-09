@@ -84,7 +84,7 @@ Once the replace has begun, this method does nothing: the request ends with `fin
 
 ### GDScript
 ```gdscript
-<!-- embed: guides/threaded-saving/scripts/gd/Example.gd#L9-L13 -->
+<!-- embed: minimal-test-projects/threaded-saving/scripts/gd/Example.gd#L9-L13 -->
 ```gdscript
 var world: Gradient = Gradient.new()
 var request: SaveRequest = ResourceSaver.save_threaded_request(world, "user://threaded_saving_example.res", ResourceSaver.FLAG_COMPRESS)
@@ -92,12 +92,12 @@ request.changed.connect(_on_progress)
 request.finished.connect(_on_world_saved)
 request.failed.connect(func(error): push_error(error_string(error)))
 ```
-<sub>[`guides/threaded-saving/scripts/gd/Example.gd`, lines 9–13](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/323ff7637a2da4871afa53c2c0533083c30b2280/guides/threaded-saving/scripts/gd/Example.gd#L9-L13)</sub>
+<sub>[`minimal-test-projects/threaded-saving/scripts/gd/Example.gd`, lines 9–13](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/blob/main/minimal-test-projects/threaded-saving/scripts/gd/Example.gd#L9-L13)</sub>
 <!-- /embed -->
 ```
 ### C#
 ```csharp
-<!-- embed: guides/threaded-saving/scripts/cs/Example.cs#L11-L15 -->
+<!-- embed: minimal-test-projects/threaded-saving/scripts/cs/Example.cs#L11-L15 -->
 ```csharp
 var world = new Gradient();
 SaveRequest request = ResourceSaver.SaveThreadedRequest(world, "user://threaded_saving_example.res", ResourceSaver.SaverFlags.Compress);
@@ -105,7 +105,7 @@ request.Changed += () => GD.Print("Progress changed");
 request.Finished += OnWorldSaved;
 request.Failed += error => GD.PushError(error.ToString());
 ```
-<sub>[`guides/threaded-saving/scripts/cs/Example.cs`, lines 11–15](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/323ff7637a2da4871afa53c2c0533083c30b2280/guides/threaded-saving/scripts/cs/Example.cs#L11-L15)</sub>
+<sub>[`minimal-test-projects/threaded-saving/scripts/cs/Example.cs`, lines 11–15](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/blob/main/minimal-test-projects/threaded-saving/scripts/cs/Example.cs#L11-L15)</sub>
 <!-- /embed -->
 ```
 The C# enum of `state` is `SaveRequest.StateEnum`.

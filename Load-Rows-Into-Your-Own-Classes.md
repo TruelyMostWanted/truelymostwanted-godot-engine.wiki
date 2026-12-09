@@ -88,7 +88,7 @@ reader->read_each_into(row.ptr(), callable_mp_static(&on_row)); // static bool o
 
 A native class gets its values through the setter of the property (a pointer call for int, float, bool); a setter that returns a value is called normally. A GDScript or C# class goes through `Object::set()`, so `set` setters and `_set()` run.
 
-In a GDExtension (godot-cpp), the same call reads into a typed array of your own native class. This is the code of the test folder `user-class-rows-gdextension` in the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/user-class-rows-gdextension):
+In a GDExtension (godot-cpp), the same call reads into a typed array of your own native class. This is the code of the test folder `user-class-rows-gdextension` in the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/unit-test-projects/load-rows-into-your-own-classes/native):
 
 ```cpp
 Array ShopItemNative::load_rows(const String &p_path) {

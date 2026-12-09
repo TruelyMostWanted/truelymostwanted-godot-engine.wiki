@@ -2,7 +2,7 @@
 
 Show the subtitle of a voice line, a video or an animation without code for the timing. Give a stream or a player a subtitle file, click **Add SubtitlePlayer** on the player, and a `SubtitlePlayer` node follows it: it emits a signal when the text changes, and you connect that to a label. Playing, pausing and stopping are followed automatically.
 
-To follow along, open the folder `subtitle-player/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/subtitle-player): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`line_a.srt`, `line_a.tres`, `line_b.srt`, `line_b.tres`, `night_drive.srt`, `night_drive_alt.srt`, `test/`, `voice.tres`).
+To follow along, open the folder `subtitle-player/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/subtitle-player): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`line_a.srt`, `line_a.tres`, `line_b.srt`, `line_b.tres`, `night_drive.srt`, `night_drive_alt.srt`, `test/`, `voice.tres`).
 
 <!-- toc -->
 **Contents**
@@ -632,11 +632,11 @@ The playback reports every segment. It does not check `SubtitleServer.enabled` o
 - Classes: [SubtitlePlayer](Class-SubtitlePlayer), [SubtitlePlayback](Class-SubtitlePlayback), [Subtitle](Class-Subtitle), [SubtitleSegment](Class-SubtitleSegment), [SubtitleServer](Class-SubtitleServer), [AudioStream](Class-AudioStream), [AudioStreamPlayer](Class-AudioStreamPlayer), [AudioStreamPlayer2D](Class-AudioStreamPlayer2D), [AudioStreamPlayer3D](Class-AudioStreamPlayer3D), [VideoStream](Class-VideoStream), [VideoStreamPlayer](Class-VideoStreamPlayer)
 - Guide: [Subtitles](Subtitles), [Subtitles Dock](Subtitles-Dock), [Dialogue Speakers](Dialogue-Speakers), [Audio Player and Playlist](Audio-Player-Fades-And-Playlists)
 - Issues: [#485](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/485) (animation audio keys), [#322](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/322), [#260](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/260), tracker [#230](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/230)
-- Test project: [`subtitle-player`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/subtitle-player)
+- Test project: [`subtitle-player`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/subtitle-player)
 
 ## Measurements
 
-Windows 11, editor build, 2026-11-27, headless, 2 runs. 100 `AudioStreamPlayer`s, each with a synced `SubtitlePlayer`. Script: `godot-custom-build-project/unit-tests/subtitle-player/scripts/gd/measure_subtitle_paths.gd`.
+Windows 11, editor build, 2026-11-27, headless, 2 runs. 100 `AudioStreamPlayer`s, each with a synced `SubtitlePlayer`. Script: `truelymostwanted-godot-engine-testing/unit-test-projects/subtitle-player/scripts/gd/measure_subtitle_paths.gd`.
 
 | Case | Run 1 | Run 2 |
 |---|---|---|

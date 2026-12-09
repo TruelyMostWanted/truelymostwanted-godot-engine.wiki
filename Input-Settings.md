@@ -4,7 +4,7 @@ How input feels for the player: sensitivity and inversion per device, the gamepa
 
 A ready-made menu for the first player's device: `InputDeviceOptionButton` in [Device Option Buttons](Device-Option-Buttons).
 
-To follow along, open the folder `input-settings/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/input-settings): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`inverted_mouse_settings.tres`).
+To follow along, open the folder `input-settings/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/input-settings): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`inverted_mouse_settings.tres`).
 
 <!-- toc -->
 **Contents**

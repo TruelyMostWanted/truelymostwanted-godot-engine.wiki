@@ -2,7 +2,7 @@
 
 Show subtitles and closed captions for voice lines, cutscenes and videos. A `Subtitle` resource is a timed list of texts, loaded from SubRip (`.srt`) files or edited in the [Subtitles Dock](Subtitles-Dock), and `SubtitleServer` plays it on a track and tells you which text is visible, frame by frame.
 
-To follow along, open the folder `subtitles/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/subtitles): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`broadcast.ttml`, `fansub.ass`, `interview.vtt`, `video_editor_export.srt`, `village_story.tres`, `voice.tres`, `youtube.sbv`).
+To follow along, open the folder `subtitles/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/subtitles): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`broadcast.ttml`, `fansub.ass`, `interview.vtt`, `video_editor_export.srt`, `village_story.tres`, `voice.tres`, `youtube.sbv`).
 
 <!-- toc -->
 **Contents**
@@ -478,7 +478,7 @@ if (!check->is_valid()) {
 - Show subtitles with one node: [Subtitle Display](Subtitle-Display); edit them in the editor: [Subtitles Dock](Subtitles-Dock)
 - Classes: [Subtitle](Class-Subtitle), [SubtitleLabel](Class-SubtitleLabel), [SubtitleSegment](Class-SubtitleSegment), [SubtitleValidation](Class-SubtitleValidation), [SubtitleServer](Class-SubtitleServer)
 - Issues: [#445](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/445), [#323](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/323), [#324](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/324), [#227](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/227), [#233](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/233) (formats), tracker [#230](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/230)
-- Test project: [`subtitles`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/subtitles) (a sample file in every format)
+- Test project: [`subtitles`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/subtitles) (a sample file in every format)
 
 ## Measurements
 

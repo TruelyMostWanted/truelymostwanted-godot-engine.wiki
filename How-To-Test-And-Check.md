@@ -39,7 +39,7 @@ Every feature has two kinds of tests:
 | Kind | Language | Where | Tests ... |
 |---|---|---|---|
 | **Unit tests** | C++ ([doctest](https://github.com/doctest/doctest)) | [`tests/`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/tree/truely-godot-engine/tests) | the C++ code directly, fast, edge cases |
-| **Feature checks** | GDScript **and** C# | [godot-custom-build-project](https://github.com/TruelyMostWanted/godot-custom-build-project) | the API as a game developer sees it, through bindings and glue |
+| **Feature checks** | GDScript **and** C# | [truelymostwanted-godot-engine-testing](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing) | the API as a game developer sees it, through bindings and glue |
 
 - Around them: the class reference must match the code, pre-commit must pass, the C# assemblies must build.
 - Exact commands and reasons: [`truely/FEATURE-WORKFLOW.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/FEATURE-WORKFLOW.md), [`truely/PIPELINE-CONVENTIONS.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/PIPELINE-CONVENTIONS.md).
@@ -52,7 +52,7 @@ Every feature has two kinds of tests:
 | Module tests | `modules/<name>/tests/test_<name>.h`, e.g. [`modules/gltf/tests/`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/tree/truely-godot-engine/modules/gltf/tests) |
 | Helpers | [`tests/signal_watcher.h`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/tests/signal_watcher.h), [`tests/test_utils.h`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/tests/test_utils.h), [`tests/test_macros.h`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/tests/test_macros.h) |
 | New test folder | also in the list in [`scu_builders.py`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/scu_builders.py) |
-| Feature checks | test project, `godot-project/<guide-name>/` (e.g. `seeds/`) |
+| Feature checks | test project, `unit-test-projects/<guide-name>/` (e.g. `seeds/`) |
 | Pipeline lint | [`truely/pipeline_lint.py`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/pipeline_lint.py) |
 
 ## Step 1: Build without warnings
@@ -223,31 +223,31 @@ python modules/mono/build_scripts/build_assemblies.py --godot-output-dir=./bin -
 
 ## Step 7: Test project, Example and Test
 
-- Every wiki guide has a folder in [godot-custom-build-project](https://github.com/TruelyMostWanted/godot-custom-build-project), named like the guide in lower case (`Seeds` -> `seeds/`). New one from the template:
+- Every wiki guide has a folder in [truelymostwanted-godot-engine-testing](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing), named like the guide in lower case (`Seeds` -> `seeds/`). New one from the template:
 
 ```powershell
-./godot-project/checks/new-feature.ps1 -Name seeds
+./tools/new-feature.ps1 -Name seeds
 ```
-- The test project scripts are PowerShell. Linux/macOS: `pwsh ./godot-project/checks/new-feature.ps1 -Name seeds` (PowerShell 7, untested there).
+- The test project scripts are PowerShell. Linux/macOS: `pwsh ./tools/new-feature.ps1 -Name seeds` (PowerShell 7, untested there).
 
 | File | Content |
 |---|---|
 | `scripts/gd/Example.gd`, `scripts/cs/Example.cs` | exactly the snippets of the wiki guide, same order, `print()`, no asserts |
 | `scripts/gd/Test.gd`, `scripts/cs/Test.cs` | the **whole** API: every method, property, signal, enum, edge cases; extends `FeatureTest`, one function per area, `expect()` / `expect_equal()` |
 
-- GDScript and C# test **the same things**, **one statement per line**. GDScript model: [`seeds/scripts/gd/Test.gd` (lines 14-32)](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/49a751b506a6641cfa4c6ce2691690d829ddfb95/godot-project/seeds/scripts/gd/Test.gd#L14-L32). C# twin: [`seeds/scripts/cs/Test.cs` (lines 21-34)](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/49a751b506a6641cfa4c6ce2691690d829ddfb95/godot-project/seeds/scripts/cs/Test.cs#L21-L34).
+- GDScript and C# test **the same things**, **one statement per line**. GDScript model: [`seeds/scripts/gd/Test.gd` (lines 14-32)](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/blob/main/unit-test-projects/seeds/scripts/gd/Test.gd#L14-L32). C# twin: [`seeds/scripts/cs/Test.cs` (lines 21-34)](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/blob/main/unit-test-projects/seeds/scripts/cs/Test.cs#L21-L34).
 - Run headless (builds the C# project first, prints a table):
 
 **Windows (PowerShell)**
 ```powershell
-./godot-project/checks/run-checks.ps1 -Godot <engine>/bin/godot.windows.editor.x86_64.mono.exe -Feature seeds
+./tools/run-checks.ps1 -Godot <engine>/bin/godot.windows.editor.x86_64.mono.exe -Feature seeds
 ```
 **Linux / macOS** (PowerShell 7, untested)
 ```bash
-pwsh ./godot-project/checks/run-checks.ps1 -Godot <engine>/bin/godot.linuxbsd.editor.x86_64.mono -Feature seeds
+pwsh ./tools/run-checks.ps1 -Godot <engine>/bin/godot.linuxbsd.editor.x86_64.mono -Feature seeds
 ```
 - macOS: `-Godot <engine>/bin/godot.macos.editor.arm64.mono`. `<engine>` is your engine clone.
-- What it runs, in `godot-project/`: `use-engine.ps1` (packages to `nuget-local`, SDK version into the `.csproj`), `dotnet build`, `<editor> --headless --path . --import`, then `<editor> --headless --path . res://seeds/scenes/check_gd.tscn` (and `check_cs.tscn`).
+- What it runs, per project in `unit-test-projects/<guide-name>/` and once for `minimal-test-projects/`: `use-engine.ps1` (packages to `nuget-local`, SDK version into the `.csproj`), `dotnet build`, `<editor> --headless --path . --import`, then the test scenes headless (GDScript and C#).
 
 - Every scene ends with exit code 0 (passed) or 1 (failed). Examples must run with no `ERROR` in the output.
 - Tip: write the test code **before** the engine part is done, from the API in the issue.

@@ -475,7 +475,7 @@ All platforms open, read, build, extract and mount packs. On Android, iOS and th
 ### Related
 
 - [Streaming Assets](Streaming-Assets) for files next to the game, [Path Prefixes](Path-Prefixes) for `mods://`, [File Manifests](File-Manifests) to list pack content.
-- Test project: [`pck-packages`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/pck-packages)
+- Test project: [`pck-packages`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/pck-packages)
 
 ## Measurements
 

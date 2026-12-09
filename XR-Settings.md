@@ -2,7 +2,7 @@
 
 The player's foveation, render scale, refresh rate, performance levels and hand options for a headset, stored in `user://` and pushed to the OpenXR interface by the `XRSettingsServer` ([settings server](Settings-Servers)).
 
-To follow along, open the folder `xr-settings/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/xr-settings): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`comfort_90hz.tres`).
+To follow along, open the folder `xr-settings/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/xr-settings): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`comfort_90hz.tres`).
 
 <!-- toc -->
 **Contents**

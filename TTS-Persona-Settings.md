@@ -2,7 +2,7 @@
 
 The player's voice, speed and volume of your game's [text-to-speech](Text-to-Speech) personas, and the player's default persona, stored in `user://` and applied to `TTSServer` before the game speaks. `TTSPersonaSettingsServer` is the [settings server](Settings-Servers) for them.
 
-To follow along, open the folder `tts-persona-settings/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/tts-persona-settings): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`guard_persona.tres`, `persona_list.tres`).
+To follow along, open the folder `tts-persona-settings/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/tts-persona-settings): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`guard_persona.tres`, `persona_list.tres`).
 
 <!-- toc -->
 **Contents**

@@ -2,7 +2,7 @@
 
 TOML is a configuration format with typed values, tables and comments: server settings, mod descriptions, build configuration. A `.toml` file in your project loads as a `TOML` resource. The format comes from the `toml` module, which is part of every build unless it is turned off. For the other text formats, see [Text Serialization](Text-Serialization).
 
-To follow along, open the folder [`toml`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/toml) of the test project: `resources/server.toml` is the file of this page, and `scenes/example_gd.tscn` runs the snippets below.
+To follow along, open the folder [`toml`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/toml) of the test project: `resources/server.toml` is the file of this page, and `scenes/example_gd.tscn` runs the snippets below.
 
 <!-- toc -->
 **Contents**
@@ -215,6 +215,6 @@ A hand-written file needs only what differs from the defaults. Without `"$type"`
 - **Platforms:** all, including the Web export: pure parsing code, no threads. `res://` is read-only in exported games; save to `user://` (IndexedDB on the Web). A build with `module_toml_enabled=no` has no `TOML` class, no `.toml` loader and no TOML highlighter; check `ClassDB.class_exists("TOML")` in code that must run without it.
 - **Related:** [YAML](YAML) (nested data without table headers), [INI](INI), [Data Schemas](Data-Schemas), [Text Serialization](Text-Serialization).
 - Class reference: [TOML](Class-TOML), [TextDataFile](Class-TextDataFile), [SerializerOptions](Class-SerializerOptions).
-- Test project: [`toml`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/toml)
+- Test project: [`toml`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/toml)
 
 Issues: #36, #93, #268, #278

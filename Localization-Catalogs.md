@@ -274,7 +274,7 @@ Windows, Linux, macOS, Android, iOS and Web. Only `FileAccess` and `DirAccess` a
 
 ### Reference
 
-- Test project: [`localization-catalogs`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/localization-catalogs), with the example data of this page and runnable Example scenes in GDScript and C#.
+- Test project: [`localization-catalogs`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/localization-catalogs), with the example data of this page and runnable Example scenes in GDScript and C#.
 - Class reference: [LocalizationCatalog](Class-LocalizationCatalog), [TextLocalizationCatalog](Class-TextLocalizationCatalog), [ResourceLocalizationCatalog](Class-ResourceLocalizationCatalog), [FilesManifest](Class-FilesManifest).
 - Formats: [CSV](CSV), [JSON](JSON), [YAML](YAML), [TOML](TOML), [INI](INI), [XML](XML).
 - Next: [Text Localization](Text-Localization) reads the catalogs; [Text Insertion](Text-Insertion) fills `{player_name}`.

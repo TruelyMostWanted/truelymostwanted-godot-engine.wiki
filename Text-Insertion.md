@@ -373,7 +373,7 @@ All platforms, including the Web export: string code only, no threads or files o
 
 Class reference: [TextInsertionServer](Class-TextInsertionServer), [TextInsertionValues](Class-TextInsertionValues), [TextInsertionTemplate](Class-TextInsertionTemplate).
 
-Test project: [`text-insertion`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/text-insertion), with the example data of this page and runnable Example scenes in GDScript and C#.
+Test project: [`text-insertion`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/text-insertion), with the example data of this page and runnable Example scenes in GDScript and C#.
 
 Issues: #339 (decision), #342
 

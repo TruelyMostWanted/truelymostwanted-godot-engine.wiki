@@ -2,7 +2,7 @@
 
 The player's output and input audio device, stored in `user://` and applied to `AudioServer` before the first sound plays by the `AudioDeviceSettingsServer` ([settings server](Settings-Servers)). For volume and mute, see [Audio Bus Settings](Audio-Bus-Settings).
 
-To follow along, open the folder `audio-device-settings/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/audio-device-settings): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`devices.tres`).
+To follow along, open the folder `audio-device-settings/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/audio-device-settings): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`devices.tres`).
 
 <!-- toc -->
 **Contents**

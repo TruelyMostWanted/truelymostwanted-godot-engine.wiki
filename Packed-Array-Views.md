@@ -4,7 +4,7 @@ Read a packed array from C# without copying it. `Variant.AsPackedArray<T>()` and
 
 - C# only. GDScript and GDExtension work on the packed array itself and need no view.
 - Read-only. To write, pass a `T[]` or a `ReadOnlySpan<T>` to the engine method, as before.
-- Test project: [`packed-array-views`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/packed-array-views).
+- Test project: [`packed-array-views`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/packed-array-views).
 
 <!-- toc -->
 **Contents**

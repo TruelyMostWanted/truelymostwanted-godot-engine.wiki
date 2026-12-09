@@ -40,7 +40,7 @@ After a code change you only repeat steps 3–4 (and 5–6 if you want to export
 | Godot status of the build (`rc1`, `beta5`, …) | [`truely/godot-status.txt`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/godot-status.txt) |
 | Everything you build | `bin/` in the repository (ignored by Git) |
 | C# packages for your projects | a local NuGet folder of your choice, e.g. `../nuget-local` |
-| Test project with checks for every feature | [godot-custom-build-project](https://github.com/TruelyMostWanted/godot-custom-build-project) |
+| Test project with checks for every feature | [truelymostwanted-godot-engine-testing](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing) |
 
 ## Naming
 | | Windows | Linux | macOS |

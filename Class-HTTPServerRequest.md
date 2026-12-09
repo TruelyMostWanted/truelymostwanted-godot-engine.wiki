@@ -82,15 +82,15 @@ private void OnItem(HttpServerRequest request, HttpServerResponse response)
 ## Example
 See [[HTTP-Server]]. Callback from the test project:
 
-<!-- embed: guides/http-server/scripts/gd/Example.gd#L34-L35 -->
+<!-- embed: minimal-test-projects/http-server/scripts/gd/Example.gd#L34-L35 -->
 ```gdscript
 func _ask(path: String, tls_options: TLSOptions) -> String:
     var client := HTTPClient.new()
 ```
-<sub>[`guides/http-server/scripts/gd/Example.gd`, lines 34–35](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/323ff7637a2da4871afa53c2c0533083c30b2280/guides/http-server/scripts/gd/Example.gd#L34-L35)</sub>
+<sub>[`minimal-test-projects/http-server/scripts/gd/Example.gd`, lines 34–35](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/blob/main/minimal-test-projects/http-server/scripts/gd/Example.gd#L34-L35)</sub>
 <!-- /embed -->
 
-<!-- embed: guides/http-server/scripts/cs/Example.cs#L43-L47 -->
+<!-- embed: minimal-test-projects/http-server/scripts/cs/Example.cs#L43-L47 -->
 ```csharp
 client.ConnectToHost("127.0.0.1", _server.GetLocalPort(), tlsOptions);
 while (client.GetStatus() is HttpClient.Status.Connecting or HttpClient.Status.Resolving)
@@ -98,7 +98,7 @@ while (client.GetStatus() is HttpClient.Status.Connecting or HttpClient.Status.R
     client.Poll();
     await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
 ```
-<sub>[`guides/http-server/scripts/cs/Example.cs`, lines 43–47](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/323ff7637a2da4871afa53c2c0533083c30b2280/guides/http-server/scripts/cs/Example.cs#L43-L47)</sub>
+<sub>[`minimal-test-projects/http-server/scripts/cs/Example.cs`, lines 43–47](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/blob/main/minimal-test-projects/http-server/scripts/cs/Example.cs#L43-L47)</sub>
 <!-- /embed -->
 
 Issues: #687, #688

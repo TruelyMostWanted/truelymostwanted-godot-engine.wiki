@@ -2,7 +2,7 @@
 
 Player settings (volume, language, key bindings, video mode, your game's own options) are loaded when the game starts, pushed to the engine, changed in an options menu and saved to `user://`. A **settings server** does all of this for one **domain** of settings, so a game writes no load, save or apply code of its own. The engine ships ready-made domains ([Audio Bus Settings](Audio-Bus-Settings), [Audio Device Settings](Audio-Device-Settings), [Language Settings](Language-Settings), the video domains, …); this page shows the common base and how to write a domain for your game.
 
-To follow along, open the folder `settings-servers/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/settings-servers): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order.
+To follow along, open the folder `settings-servers/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/settings-servers): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order.
 
 <!-- toc -->
 **Contents**

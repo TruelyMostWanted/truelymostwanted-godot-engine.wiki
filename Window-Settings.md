@@ -4,7 +4,7 @@ Fullscreen or windowed, the resolution, the monitor and V-Sync: `WindowSettingsS
 
 Ready-made menus for the screen, the resolution and the GPU (`gpu_index`, used from the next start): `ScreenOptionButton`, `ResolutionOptionButton` and `GPUOptionButton` in [Device Option Buttons](Device-Option-Buttons).
 
-To follow along, open the folder `window-settings/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/window-settings): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`windowed_720p.tres`).
+To follow along, open the folder `window-settings/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/window-settings): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`windowed_720p.tres`).
 
 <!-- toc -->
 **Contents**

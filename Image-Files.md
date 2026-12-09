@@ -2,7 +2,7 @@
 
 Load screenshots, mod textures and downloaded pictures with `load()`, and save images with `ResourceSaver.save()`. Files that the editor doesn't import (in `user://`, a mod folder, an absolute path, raw files in a PCK) load as an `ImageTexture`, ready for a `Sprite2D` or a material.
 
-To follow along, open the folder `image-files/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/image-files): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`high_quality_save_options.tres`).
+To follow along, open the folder `image-files/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/image-files): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`high_quality_save_options.tres`).
 
 <!-- toc -->
 **Contents**

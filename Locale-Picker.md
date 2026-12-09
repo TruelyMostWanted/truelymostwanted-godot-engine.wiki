@@ -148,7 +148,7 @@ Windows, Linux, macOS, Android, iOS and Web: no files are read, no threads are u
 
 - [Class-LocalePicker](Class-LocalePicker), [Class-LocaleDialog](Class-LocaleDialog)
 - [Locale-Option-Button](Locale-Option-Button): a drop-down that sets the language itself
-- Example and checks: test project folders `guides/locale-picker` and `unit-tests/locale-picker`
+- Example and checks: test project folders `minimal-test-projects/locale-picker` and `unit-test-projects/locale-picker`
 
 ## Measurements
 

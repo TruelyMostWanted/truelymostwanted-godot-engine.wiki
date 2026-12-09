@@ -4,7 +4,7 @@ Voiced dialogue and cutscenes in one flow graph: a line with a recorded voice, a
 
 *Flow graph series:* [Dialogue Graphs](Dialogue-Graphs) > **Dialogue and Cutscenes**. Related: [Dialogue Speakers](Dialogue-Speakers), [Subtitle Player](Subtitle-Player), [LoadRequest](Class-LoadRequest).
 
-To follow along, open the folder `dialogue-and-cutscenes/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project): `scenes/example_gd.tscn` (or `example_cs.tscn`) runs the snippets of this page in order.
+To follow along, open the folder `dialogue-and-cutscenes/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing): `scenes/example_gd.tscn` (or `example_cs.tscn`) runs the snippets of this page in order.
 
 <!-- toc -->
 **Contents**

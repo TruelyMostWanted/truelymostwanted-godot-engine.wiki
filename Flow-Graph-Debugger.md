@@ -4,7 +4,7 @@ While the game runs from the editor, the **FlowGraph** dock highlights the node 
 
 *Flow graph series:* [Flow Graphs](Flow-Graphs) > [Flow Graph Editor](Flow-Graph-Editor) > [Flow Graph Playback](Flow-Graph-Playback) > [Dialogue Graphs](Dialogue-Graphs) > [Flow Graph Formats](Flow-Graph-Formats) > **Flow Graph Debugger**
 
-To follow along, open the folder `flow-graph-debugger/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project). Its graph `resources/debug_dialogue.tres` waits 1.5 seconds ("greet"), enters a subgraph that waits another 1.5 seconds, waits once more ("bye") and ends. The scene `scenes/example_gd.tscn` plays this graph with two `FlowGraphPlayer` nodes, the second one 0.7 seconds after the first.
+To follow along, open the folder `flow-graph-debugger/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing). Its graph `resources/debug_dialogue.tres` waits 1.5 seconds ("greet"), enters a subgraph that waits another 1.5 seconds, waits once more ("bye") and ends. The scene `scenes/example_gd.tscn` plays this graph with two `FlowGraphPlayer` nodes, the second one 0.7 seconds after the first.
 
 <!-- toc -->
 **Contents**

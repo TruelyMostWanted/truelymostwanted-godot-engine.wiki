@@ -111,4 +111,4 @@ add_child(saved);
 
 ## Test project
 
-- [`audio-device-option-button`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/audio-device-option-button): `Example` and `Test` in GDScript and C#.
+- [`audio-device-option-button`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/audio-device-option-button): `Example` and `Test` in GDScript and C#.

@@ -4,7 +4,7 @@ Run a [FlowGraph](Class-FlowGraph): [FlowGraphPlayback](Class-FlowGraphPlayback)
 
 *Flow graph series:* [Flow Graphs](Flow-Graphs) > [Flow Graph Editor](Flow-Graph-Editor) > **Flow Graph Playback** > [Dialogue Graphs](Dialogue-Graphs) > [Flow Graph Formats](Flow-Graph-Formats) > [Flow Graph Debugger](Flow-Graph-Debugger)
 
-To follow along, open the folder `flow-graph-playback/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project): its Example scenes run the snippets of this page in order, with the node types of [Custom node types](#custom-node-types) in `scripts/`.
+To follow along, open the folder `flow-graph-playback/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing): its Example scenes run the snippets of this page in order, with the node types of [Custom node types](#custom-node-types) in `scripts/`.
 
 <!-- toc -->
 **Contents**

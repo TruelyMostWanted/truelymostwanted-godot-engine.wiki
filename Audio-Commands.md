@@ -2,7 +2,7 @@
 
 Let a sound designer, a level or a mod decide what plays when, by editing a `.tres` or a CSV file instead of scripts. An `AudioCommand` resource describes one action on an [audio mixer](Audio-Mixer) channel (play, toggle, fade, cross-fade, queue, volume, ...), and `AudioMixerServer` runs it directly, by name or by group.
 
-To follow along, open the folder `audio-commands/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/audio-commands): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`audio_command_list.tres`, `forest.csv`, `mixer_layout.tres`, `mod.csv`, `mod_horn.tres`, `soundboard.csv`, `tone.tres`).
+To follow along, open the folder `audio-commands/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/audio-commands): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`audio_command_list.tres`, `forest.csv`, `mixer_layout.tres`, `mod.csv`, `mod_horn.tres`, `soundboard.csv`, `tone.tres`).
 
 <!-- toc -->
 **Contents**

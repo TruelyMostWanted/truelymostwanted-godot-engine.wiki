@@ -2,7 +2,7 @@
 
 JSON is the format for data that other programs read too: web services, editors, build tools. A `.json` file loads as Godot's `JSON` resource, as in upstream Godot. This engine adds live errors in the script editor and saves and loads any `Resource` of yours as JSON. For the other text formats, see [Text Serialization](Text-Serialization); to check a file against a list of fields, see [Data Schemas](Data-Schemas).
 
-To follow along, open the folder [`json`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/json) of the test project: `resources/enemies.json` and `enemies_schema.tres` are the file and schema of this page, and `scenes/example_gd.tscn` runs the snippets below.
+To follow along, open the folder [`json`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/json) of the test project: `resources/enemies.json` and `enemies_schema.tres` are the file and schema of this page, and `scenes/example_gd.tscn` runs the snippets below.
 
 <!-- toc -->
 **Contents**
@@ -203,6 +203,6 @@ Edits to a `.json` file in the Data Tree or Data Tables dock keep the file's tex
 - **Platforms:** all, including the Web export. `res://` is read-only in exported games; save to `user://` (IndexedDB on the Web).
 - **Related:** [HTTP Requests](HTTP-Requests), [Data Schemas](Data-Schemas), [YAML](YAML) (the same tree, easier to write by hand), [Text Serialization](Text-Serialization).
 - Class reference: [JSON](Class-JSON), [SerializerOptions](Class-SerializerOptions), [ResourceTextSerializer](Class-ResourceTextSerializer), [DataTableSchema](Class-DataTableSchema).
-- Test project: [`json`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/json)
+- Test project: [`json`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/json)
 
 Issues: #5, #68, #73, #278, #577

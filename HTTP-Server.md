@@ -97,7 +97,7 @@ void MyNode::_ready() {
 Full example from the test project, the snippets above in order (it answers its own request once and quits):
 
 GDScript:
-<!-- embed: guides/http-server/scripts/gd/Example.gd#L5-L35 -->
+<!-- embed: minimal-test-projects/http-server/scripts/gd/Example.gd#L5-L35 -->
 ```gdscript
 var server := HTTPServer.new()
 
@@ -131,11 +131,11 @@ func _on_callback(request: HTTPServerRequest, response: HTTPServerResponse) -> v
 func _ask(path: String, tls_options: TLSOptions) -> String:
     var client := HTTPClient.new()
 ```
-<sub>[`guides/http-server/scripts/gd/Example.gd`, lines 5–35](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/323ff7637a2da4871afa53c2c0533083c30b2280/guides/http-server/scripts/gd/Example.gd#L5-L35)</sub>
+<sub>[`minimal-test-projects/http-server/scripts/gd/Example.gd`, lines 5–35](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/blob/main/minimal-test-projects/http-server/scripts/gd/Example.gd#L5-L35)</sub>
 <!-- /embed -->
 
 C#:
-<!-- embed: guides/http-server/scripts/cs/Example.cs#L8-L47 -->
+<!-- embed: minimal-test-projects/http-server/scripts/cs/Example.cs#L8-L47 -->
 ```csharp
 {
     private readonly Godot.HttpServer _server = new();
@@ -178,10 +178,10 @@ C#:
             client.Poll();
             await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
 ```
-<sub>[`guides/http-server/scripts/cs/Example.cs`, lines 8–47](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/323ff7637a2da4871afa53c2c0533083c30b2280/guides/http-server/scripts/cs/Example.cs#L8-L47)</sub>
+<sub>[`minimal-test-projects/http-server/scripts/cs/Example.cs`, lines 8–47](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/blob/main/minimal-test-projects/http-server/scripts/cs/Example.cs#L8-L47)</sub>
 <!-- /embed -->
 
-Test project folder: [http-server](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/http-server) (scenes `example_gd`, `example_cs`; API tests `test_gd`, `test_cs`).
+Test project folder: [http-server](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/http-server) (scenes `example_gd`, `example_cs`; API tests `test_gd`, `test_cs`).
 
 ## Further
 - Security: the server binds to `127.0.0.1` by default and serves only requests whose `Host` header is in `allowed_hosts`. A non-loopback bind is for trusted networks only; `max_connections_per_address` (8, `0` = off) limits open connections per client address; clients behind one NAT share it. HTTPS needs `tls_options` in `listen()`.

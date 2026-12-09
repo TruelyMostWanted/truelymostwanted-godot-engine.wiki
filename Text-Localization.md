@@ -425,7 +425,7 @@ Windows, Linux, macOS, Android, iOS and Web. The server has no threads of its ow
 
 ### Reference
 
-- Test project: [`text-localization`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/text-localization), with the example data of this page and runnable Example scenes in GDScript and C#.
+- Test project: [`text-localization`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/text-localization), with the example data of this page and runnable Example scenes in GDScript and C#.
 - Class reference: [TextLocalizationServer](Class-TextLocalizationServer), [LocalizationServer](Class-LocalizationServer), [TextLocalizationCatalog](Class-TextLocalizationCatalog), [FilesManifest](Class-FilesManifest).
 - Project settings under `internationalization/localization/`: `catalog_manifests`.
 - [Localization Catalogs](Localization-Catalogs), [Text Insertion](Text-Insertion), [Language Settings](Language-Settings), [Locale Channels](Locale-Channels) (one locale per interface, audio and subtitles), [Localized Text](Localized-Text) (labels that follow locale and values).

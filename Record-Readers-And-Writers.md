@@ -2,7 +2,7 @@
 
 Read and write a big table file one record at a time: the file is never in memory as a whole. One reader and one writer per text format (CSV, INI, JSON, XML, YAML, TOML), all with the same methods. Related: [Data tables](Data-Tables), [Binary table format](Binary-Table-Format), [Class RecordReader](Class-RecordReader), [Class RecordWriter](Class-RecordWriter).
 
-The snippets below are in the test-project folder [`record-readers-and-writers`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/record-readers-and-writers) (`Example` for the guide, `Test` for the whole API, each in GDScript and C#).
+The snippets below are in the test-project folder [`record-readers-and-writers`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/record-readers-and-writers) (`Example` for the guide, `Test` for the whole API, each in GDScript and C#).
 
 <!-- toc -->
 **Contents**

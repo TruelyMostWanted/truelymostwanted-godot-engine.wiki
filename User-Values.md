@@ -213,7 +213,7 @@ While a game runs from the editor, the debugger has a **User Values** tab. It sh
 
 - Class pages: [UserValuesServer](Class-UserValuesServer), [UserValues](Class-UserValues).
 - Issue [#759](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/759).
-- Engine files: `servers/user_values/user_values_server.cpp`, `servers/user_values/user_values.cpp`, `editor/debugger/user_values_debugger_plugin.cpp`, hooks in `main/main.cpp`. Unit test `tests/servers/test_user_values_server.cpp`. Test project: `unit-tests/user-values`, `guides/user-values`.
+- Engine files: `servers/user_values/user_values_server.cpp`, `servers/user_values/user_values.cpp`, `editor/debugger/user_values_debugger_plugin.cpp`, hooks in `main/main.cpp`. Unit test `tests/servers/test_user_values_server.cpp`. Test project: `unit-test-projects/user-values`, `minimal-test-projects/user-values`.
 
 ### Platforms
 

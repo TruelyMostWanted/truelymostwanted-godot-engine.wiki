@@ -87,7 +87,7 @@ New here? [Go fork yourself](Go-Fork-Yourself), [build locally](How-To-Build-Loc
 - [Issue-Symbols](Issue-Symbols): what TRACKER ⏱️, FEATURE 📦, CONCEPT 💡, CODE 💻, BUGFIX 🔨, ERROR ❌ and the other issue title prefixes mean.
 - [Design-Decisions](Design-Decisions): results of the concept issues.
 - [Template-Guide](Template-Guide) and [Template-Class-Reference](Template-Class-Reference): copy for a new page.
-- Feature checks in GDScript and C#: [godot-custom-build-project](https://github.com/TruelyMostWanted/godot-custom-build-project).
+- Feature checks in GDScript and C#: [truelymostwanted-godot-engine-testing](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing).
 
 ## Guide: New Features
 

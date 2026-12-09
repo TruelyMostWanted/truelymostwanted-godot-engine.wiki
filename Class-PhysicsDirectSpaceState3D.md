@@ -32,7 +32,7 @@ Direct access to a physics space. This page lists only what this fork adds: `int
   - The batch runs on the calling thread, as a loop over `intersect_ray()` in the base class; backends are not changed.
 
 ## Example
-<!-- embed: guides/physics-intersect-rays/scripts/gd/Example.gd#L9-L30 -->
+<!-- embed: minimal-test-projects/physics-intersect-rays/scripts/gd/Example.gd#L9-L30 -->
 ```gdscript
 var shape := CollisionShape3D.new()
 shape.shape = BoxShape3D.new()
@@ -57,10 +57,10 @@ for i in from.size():
         print("Ray %d missed" % i)
 get_tree().quit()
 ```
-<sub>[`guides/physics-intersect-rays/scripts/gd/Example.gd`, lines 9–30](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/323ff7637a2da4871afa53c2c0533083c30b2280/guides/physics-intersect-rays/scripts/gd/Example.gd#L9-L30)</sub>
+<sub>[`minimal-test-projects/physics-intersect-rays/scripts/gd/Example.gd`, lines 9–30](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/blob/main/minimal-test-projects/physics-intersect-rays/scripts/gd/Example.gd#L9-L30)</sub>
 <!-- /embed -->
 
-<!-- embed: guides/physics-intersect-rays/scripts/cs/Example.cs#L10-L36 -->
+<!-- embed: minimal-test-projects/physics-intersect-rays/scripts/cs/Example.cs#L10-L36 -->
 ```csharp
 {
     // One box on the floor, five rays straight down: three hit it, two miss.
@@ -90,7 +90,7 @@ get_tree().quit()
     }
     GetTree().Quit();
 ```
-<sub>[`guides/physics-intersect-rays/scripts/cs/Example.cs`, lines 10–36](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/323ff7637a2da4871afa53c2c0533083c30b2280/guides/physics-intersect-rays/scripts/cs/Example.cs#L10-L36)</sub>
+<sub>[`minimal-test-projects/physics-intersect-rays/scripts/cs/Example.cs`, lines 10–36](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/blob/main/minimal-test-projects/physics-intersect-rays/scripts/cs/Example.cs#L10-L36)</sub>
 <!-- /embed -->
 
 (The example uses the 3D classes; the 2D call has the same shape with `Vector2`.)

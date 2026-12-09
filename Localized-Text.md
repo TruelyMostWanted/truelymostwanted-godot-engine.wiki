@@ -403,7 +403,7 @@ Windows, Linux, macOS, Android, iOS and Web. Pure engine code: no threads, no fi
 
 ### Reference
 
-- Test project: [`localized-text`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/localized-text), with the example data of this page and runnable Example scenes in GDScript and C#.
+- Test project: [`localized-text`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/localized-text), with the example data of this page and runnable Example scenes in GDScript and C#.
 - Class reference: [LocalizedText](Class-LocalizedText), [TextInsertionServer](Class-TextInsertionServer), [TextLocalizationServer](Class-TextLocalizationServer), [TranslationServer](Class-TranslationServer).
 - Guides: [Locale Channels](Locale-Channels), [Text Localization](Text-Localization), [Text Insertion](Text-Insertion), [Localization Catalogs](Localization-Catalogs), [Localization Editor](Localization-Editor).
 

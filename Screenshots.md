@@ -2,7 +2,7 @@
 
 Take a screenshot with one call. `ScreenshotServer` captures the main window, any `Window` or `SubViewport`, or a whole screen, and saves the image to a project-wide folder with a file name pattern. No screenshot is overwritten.
 
-To follow along, open the folder `screenshots/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/screenshots): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order. The scene `scenes/screenshot_demo.tscn` belongs to the examples too.
+To follow along, open the folder `screenshots/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/screenshots): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order. The scene `scenes/screenshot_demo.tscn` belongs to the examples too.
 
 <!-- toc -->
 **Contents**
@@ -94,7 +94,7 @@ A whole screen: `ScreenshotServer.take_screen_screenshot()` (the screen with the
 
 ## Further
 
-- Class: [ScreenshotServer](Class-ScreenshotServer). Test project: [`screenshots`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/screenshots), demo scene `scenes/screenshot_demo.tscn` (press F12).
+- Class: [ScreenshotServer](Class-ScreenshotServer). Test project: [`screenshots`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/screenshots), demo scene `scenes/screenshot_demo.tscn` (press F12).
 - Not covered: video recording (use Godot's movie writer), a built-in hotkey (one line in your input handler, above), cropping, and capturing the UI without the 3D world.
 
 - A viewport screenshot is the last rendered frame. Headless runs render nothing, so there is no viewport screenshot in headless mode.

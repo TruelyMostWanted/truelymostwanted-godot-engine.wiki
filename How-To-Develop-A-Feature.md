@@ -38,7 +38,7 @@ The red thread from idea to merge. Every change to this engine goes this way: is
 | What only the CI checks | [`truely/PIPELINE-CONVENTIONS.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/PIPELINE-CONVENTIONS.md) |
 | The workflow in full | [`truely/FEATURE-WORKFLOW.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/FEATURE-WORKFLOW.md) |
 | Issue and PR templates | [`.github/ISSUE_TEMPLATE/`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/tree/truely-godot-engine/.github/ISSUE_TEMPLATE), [`.github/PULL_REQUEST_TEMPLATE.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/.github/PULL_REQUEST_TEMPLATE.md) |
-| Tests in GDScript and C# | [godot-custom-build-project](https://github.com/TruelyMostWanted/godot-custom-build-project), one folder per guide |
+| Tests in GDScript and C# | [truelymostwanted-godot-engine-testing](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing), one folder per guide |
 
 ## Naming
 - Branch: `<issue>-<type>-<short-name>`, issue number at least two digits: `03-feature-path-prefix-server`, `123-bug-…`. Type = `feature`, `refactoring`, `bug`, `concept`.
@@ -93,14 +93,14 @@ python3 modules/mono/build_scripts/build_assemblies.py --godot-output-dir=./bin 
 - Unit tests, doctool and the CI-only rules: [How-To-Test-And-Check](How-To-Test-And-Check).
 
 ## Step 5: Test in the test project
-- New topic: `./godot-project/checks/new-feature.ps1 -Name path-prefixes` (Linux/macOS: `pwsh ...`, PowerShell 7, untested). Changed topic: use its folder.
+- New topic: `./tools/new-feature.ps1 -Name path-prefixes` (Linux/macOS: `pwsh ...`, PowerShell 7, untested). Changed topic: use its folder.
 - **Example** (`Example.gd`, `Example.cs`): the snippets of the wiki guide, in order, with `print()`.
 - **Test** (`Test.gd`, `Test.cs`): the whole API plus edge cases, with `expect()`.
 - One statement per line. Both languages show the same.
 ```powershell
-./godot-project/checks/run-checks.ps1 -Godot <engine>/bin/godot.windows.editor.x86_64.mono.exe -Feature path-prefixes
+./tools/run-checks.ps1 -Godot <engine>/bin/godot.windows.editor.x86_64.mono.exe -Feature path-prefixes
 ```
-- Linux/macOS: `pwsh ./godot-project/checks/run-checks.ps1 -Godot <engine>/bin/godot.linuxbsd.editor.x86_64.mono -Feature path-prefixes` (macOS: `godot.macos.editor.arm64.mono`; untested). Details: [How-To-Test-And-Check](How-To-Test-And-Check#step-7-test-project-example-and-test).
+- Linux/macOS: `pwsh ./tools/run-checks.ps1 -Godot <engine>/bin/godot.linuxbsd.editor.x86_64.mono -Feature path-prefixes` (macOS: `godot.macos.editor.arm64.mono`; untested). Details: [How-To-Test-And-Check](How-To-Test-And-Check#step-7-test-project-example-and-test).
 - Post the result table as a comment in the issue.
 
 ## Step 6: Document

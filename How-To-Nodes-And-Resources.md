@@ -138,7 +138,7 @@ TEST_FORCE_LINK(test_cutscene)
 2. Regenerate the C# glue and build the assemblies ([`truely/FEATURE-WORKFLOW.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/FEATURE-WORKFLOW.md), section 3).
 3. `bin/<exe> --headless --test --test-case="*MyClass*"`.
 4. `--doctool` again: no diff.
-5. Add GDScript and C# checks in the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project). More: [How to test and check](How-To-Test-And-Check).
+5. Add GDScript and C# checks in the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing). More: [How to test and check](How-To-Test-And-Check).
 
 ## From GDScript, C# or GDExtension?
 All four kinds can also live in *your project* instead of the engine.

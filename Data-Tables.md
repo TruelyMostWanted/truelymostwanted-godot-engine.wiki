@@ -6,7 +6,7 @@ To show a table on screen with sorting, selection and cell editing, use the [Dat
 
 The columns of a table come from a [DataTableSchema](Class-DataTableSchema), the same resource that [validates data files](Data-Schemas). So a table gets ranges, enums, required and unique columns for free, and two tables can share their columns.
 
-The snippets below are in the test-project folder [`data-tables`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/data-tables), whose `scenes/example_gd.tscn` and `scenes/example_cs.tscn` run them in order.
+The snippets below are in the test-project folder [`data-tables`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/data-tables), whose `scenes/example_gd.tscn` and `scenes/example_cs.tscn` run them in order.
 
 <!-- toc -->
 **Contents**

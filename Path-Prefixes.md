@@ -284,6 +284,6 @@ Chains are followed (`levels://` to `streaming://levels` to `res://streaming_ass
 ### Related
 
 - [Streaming Assets](Streaming-Assets), [PCK Packages](PCK-Packages), [Recursive Directory Listing](Recursive-Directory-Listing).
-- Test project: [`path-prefixes`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/path-prefixes)
+- Test project: [`path-prefixes`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/path-prefixes)
 
 Issues: #3, #87

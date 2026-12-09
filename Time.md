@@ -32,20 +32,20 @@ Time in your game: real time, session time, play time and an in-game clock, all 
 
 ## Use it
 ### GDScript
-<!-- embed: guides/clocks/scripts/gd/Example.gd#L12-L17 -->
-<!-- embed: guides/clocks/scripts/gd/Example.gd#L19-L45 -->
-<!-- embed: guides/clocks/scripts/gd/Example.gd#L47-L71 -->
+<!-- embed: minimal-test-projects/clocks/scripts/gd/Example.gd#L12-L17 -->
+<!-- embed: minimal-test-projects/clocks/scripts/gd/Example.gd#L19-L45 -->
+<!-- embed: minimal-test-projects/clocks/scripts/gd/Example.gd#L47-L71 -->
 ### C#
-<!-- embed: guides/clocks/scripts/cs/Example.cs#L15-L20 -->
-<!-- embed: guides/clocks/scripts/cs/Example.cs#L22-L49 -->
-<!-- embed: guides/clocks/scripts/cs/Example.cs#L50-L82 -->
+<!-- embed: minimal-test-projects/clocks/scripts/cs/Example.cs#L15-L20 -->
+<!-- embed: minimal-test-projects/clocks/scripts/cs/Example.cs#L22-L49 -->
+<!-- embed: minimal-test-projects/clocks/scripts/cs/Example.cs#L50-L82 -->
 ### C++ (GDExtension)
 Missing: no GDExtension example for clocks exists in the test project yet (see Open Questions in the issue).
 
 ## Example
-The test project folder [clocks](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/clocks) runs the snippets above in order: `scenes/example_gd.tscn` and `scenes/example_cs.tscn`.
+The test project folder [clocks](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/clocks) runs the snippets above in order: `scenes/example_gd.tscn` and `scenes/example_cs.tscn`.
 
-<!-- embed: guides/clocks/scripts/gd/Example.gd#L82-L84 -->
+<!-- embed: minimal-test-projects/clocks/scripts/gd/Example.gd#L82-L84 -->
 
 ## Further
 - Nodes (no `_process()` except `ClockCycle`): `ClockLabel` (shows a clock with `format`), `TimerLabel` (shows a timer; works without `tick_interval` and without the server), `ClockAlarm` (fires at a moment: `repeat`, `day`, `hour`, `minute`; signal `triggered`), `ClockSchedule` (active between two times; `effect` NONE, VISIBLE or PROCESS; signals `activated` and `deactivated`), `ClockCycle` (seeks an `AnimationPlayer` through the day; `get_progress()`).

@@ -48,7 +48,7 @@ Cast many rays with one call to `intersect_rays_into()` on `PhysicsDirectSpaceSt
 
 ## Use it
 ### GDScript
-<!-- embed: guides/physics-intersect-rays/scripts/gd/Example.gd#L9-L30 -->
+<!-- embed: minimal-test-projects/physics-intersect-rays/scripts/gd/Example.gd#L9-L30 -->
 ```gdscript
 var shape := CollisionShape3D.new()
 shape.shape = BoxShape3D.new()
@@ -73,11 +73,11 @@ for i in from.size():
         print("Ray %d missed" % i)
 get_tree().quit()
 ```
-<sub>[`guides/physics-intersect-rays/scripts/gd/Example.gd`, lines 9–30](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/323ff7637a2da4871afa53c2c0533083c30b2280/guides/physics-intersect-rays/scripts/gd/Example.gd#L9-L30)</sub>
+<sub>[`minimal-test-projects/physics-intersect-rays/scripts/gd/Example.gd`, lines 9–30](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/blob/main/minimal-test-projects/physics-intersect-rays/scripts/gd/Example.gd#L9-L30)</sub>
 <!-- /embed -->
 
 ### C#
-<!-- embed: guides/physics-intersect-rays/scripts/cs/Example.cs#L10-L36 -->
+<!-- embed: minimal-test-projects/physics-intersect-rays/scripts/cs/Example.cs#L10-L36 -->
 ```csharp
 {
     // One box on the floor, five rays straight down: three hit it, two miss.
@@ -107,7 +107,7 @@ get_tree().quit()
     }
     GetTree().Quit();
 ```
-<sub>[`guides/physics-intersect-rays/scripts/cs/Example.cs`, lines 10–36](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/323ff7637a2da4871afa53c2c0533083c30b2280/guides/physics-intersect-rays/scripts/cs/Example.cs#L10-L36)</sub>
+<sub>[`minimal-test-projects/physics-intersect-rays/scripts/cs/Example.cs`, lines 10–36](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/blob/main/minimal-test-projects/physics-intersect-rays/scripts/cs/Example.cs#L10-L36)</sub>
 <!-- /embed -->
 
 ### C++ (GDExtension)
@@ -131,7 +131,7 @@ for (int i = 0; i < from.size(); i++) {
 ```
 
 ## Example
-One box on the floor, five rays straight down: three hit it, two miss. The GDScript and C# files in `guides/physics-intersect-rays` (`scenes/example_gd.tscn`, `scenes/example_cs.tscn`) run this snippet; `scripts/gd/Test.gd` and `scripts/cs/Test.cs` check it.
+One box on the floor, five rays straight down: three hit it, two miss. The GDScript and C# files in `minimal-test-projects/physics-intersect-rays` (`scenes/example_gd.tscn`, `scenes/example_cs.tscn`) run this snippet; `scripts/gd/Test.gd` and `scripts/cs/Test.cs` check it.
 
 ## Further
 - Limits and platforms: Windows, Linux, macOS, Android, iOS, Web. One thread only; the batch runs on the calling thread.
@@ -148,7 +148,7 @@ Machine: AMD Ryzen 9 9900X, 62 GB RAM, Windows 11, editor build (Mono). Correctn
 | Hits in the 1,000-ray batch | same count as the 1,000 single calls | 857 hits, 857 single-call hits |
 | `exclude_per_ray`, 100 bodies, own body per ray | 0 self-hits | 0 self-hits (100 without) |
 
-Timings (#685). Test project: `unit-tests/physics-intersect-rays` (`Benchmark.gd`, `Benchmark.cs`, scenes `bench_gd.tscn`, `bench_cs.tscn`). 1,000 rays, 500 hit (every other ray misses), 100 static bodies, 60 warm-up and 600 measured frames, median usec per frame, median of 5 runs. Hit count and position sum are equal in every row (500 hits); 0 errors.
+Timings (#685). Test project: `unit-test-projects/physics-intersect-rays` (`Benchmark.gd`, `Benchmark.cs`, scenes `bench_gd.tscn`, `bench_cs.tscn`). 1,000 rays, 500 hit (every other ray misses), 100 static bodies, 60 warm-up and 600 measured frames, median usec per frame, median of 5 runs. Hit count and position sum are equal in every row (500 hits); 0 errors.
 
 Machine and build: AMD Ryzen 9 9900X, 24 cores, 62 GB RAM, Windows 11 (10.0.26200). Editor build, Mono, `dev_build=no`, `optimize=speed_trace`; the game assembly built with `dotnet build -p:Optimize=true`. Run with `--headless`. Not an export template. Windows only.
 

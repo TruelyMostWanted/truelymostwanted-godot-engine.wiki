@@ -4,7 +4,7 @@
 
 Full API: [SpriteSheet](Class-SpriteSheet).
 
-To follow along, open the folder `sprite-sheet/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/sprite-sheet): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`icons.atlas.json`, `icons_sheet.tres`, `sheet.png`, `texturepacker_array.json`, `texturepacker_hash.json`).
+To follow along, open the folder `sprite-sheet/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/sprite-sheet): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`icons.atlas.json`, `icons_sheet.tres`, `sheet.png`, `texturepacker_array.json`, `texturepacker_hash.json`).
 
 <!-- toc -->
 **Contents**

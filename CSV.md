@@ -2,7 +2,7 @@
 
 CSV is the format for tables: unit lists, item stats, level data and balance values that a designer edits in a spreadsheet. A `.csv` (or tab-separated `.tsv`) file loads as a `CSV` resource, opens in the script editor and in the **CSV Table** dock, and can be checked cell by cell with a [data schema](Data-Schemas). For the other text formats, see [Text Serialization](Text-Serialization).
 
-To follow along, open the folder [`csv`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/csv) of the test project: `resources/units.csv` and `units_schema.tres` are the table and schema of this page, `resources/ui.csv` the translation table, and `scenes/example_gd.tscn` runs the snippets below.
+To follow along, open the folder [`csv`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/csv) of the test project: `resources/units.csv` and `units_schema.tres` are the table and schema of this page, `resources/ui.csv` the translation table, and `scenes/example_gd.tscn` runs the snippets below.
 
 <!-- toc -->
 **Contents**
@@ -415,7 +415,7 @@ See [Data Tables: Key types per format](Data-Tables#key-types-per-format).
 - **Platforms:** the `CSV` class, `validate()`, `validate_translation()`, `get_cells()` and `set_cells()` work everywhere, including the Web export. The Data Tables dock is editor only. `res://` is read-only in exported games; save to `user://` (IndexedDB on the Web).
 - **Related:** [Data Schemas](Data-Schemas), [SQLite](SQLite) (for tables the game writes a lot), [Text Serialization](Text-Serialization).
 - Class reference: [CSV](Class-CSV), [CSVReader](Class-CSVReader), [TextDataFile](Class-TextDataFile), [SerializerOptions](Class-SerializerOptions), [DataTableSchema](Class-DataTableSchema), [DataTableValidation](Class-DataTableValidation).
-- Test project: [`csv`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/csv)
+- Test project: [`csv`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/csv)
 
 ## Measurements
 Measured on AMD Ryzen 9 9900X (24 threads), Windows, debug editor build, 1,000,000 rows × 5 columns (49.1 MB). Before = `CSV.load()` (the only way today), after = `CSVReader`. Script: `measure.gd`.

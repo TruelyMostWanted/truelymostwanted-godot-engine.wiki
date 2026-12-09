@@ -166,4 +166,4 @@ All platforms, including Web (single-threaded). CPU only.
 ## Tested
 
 - Unit tests: `tests/scene/test_trail_2d.cpp`
-- Test project: `guides/trail-2d/` (Example) and `unit-tests/trail-2d/` (Test), GDScript and C#
+- Test project: `minimal-test-projects/trail-2d/` (Example) and `unit-test-projects/trail-2d/` (Test), GDScript and C#

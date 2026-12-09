@@ -117,6 +117,6 @@ mute_button->connect("pressed", callable_mp(slider, &AudioBusHSlider::toggle_mut
 
 ## Test project
 
-- [`audio-bus-slider`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/audio-bus-slider): `Example` and `Test` in GDScript and C#.
+- [`audio-bus-slider`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/audio-bus-slider): `Example` and `Test` in GDScript and C#.
 
 Issues: #755

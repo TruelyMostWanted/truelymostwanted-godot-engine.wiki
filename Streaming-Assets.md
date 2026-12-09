@@ -2,7 +2,7 @@
 
 Some files should not go into the main pack in imported form: videos a player seeks in, raw data that a native library opens by OS path, files that modders replace. Put them into one folder, `res://streaming_assets`, and the export ships it unchanged next to the game. At runtime, `streaming://` reads the files with the same path on every platform.
 
-To follow along, open the folder [`streaming-assets`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/streaming-assets) of the test project. Its `project.godot` sets **Source Folder** to `res://streaming-assets/resources/streaming_assets`, which holds the `config/levels.json` of this page, and `scenes/example_gd.tscn` runs the snippets below.
+To follow along, open the folder [`streaming-assets`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/streaming-assets) of the test project. Its `project.godot` sets **Source Folder** to `res://streaming-assets/resources/streaming_assets`, which holds the `config/levels.json` of this page, and `scenes/example_gd.tscn` runs the snippets below.
 
 <!-- toc -->
 **Contents**
@@ -322,6 +322,6 @@ With the Embed fallback, the files are part of the main pack; on the Web they ar
 ### Related
 
 - [Path Prefixes](Path-Prefixes), [PCK Packages](PCK-Packages).
-- Test project: [`streaming-assets`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/streaming-assets)
+- Test project: [`streaming-assets`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/streaming-assets)
 
 Issues: #88, #89, #90, #91

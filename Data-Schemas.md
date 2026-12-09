@@ -2,7 +2,7 @@
 
 Check a data file before the game uses it: a CSV of units, a JSON of enemies, an INI of settings, a YAML or XML of levels. A `DataTableSchema` lists the fields a file must have (type, range, enum, pattern, required, unique). The editor uses it to mark wrong values while you type and to type the cells of the [CSV Table](CSV#in-the-editor) dock; your code gets every problem with its field, row, column and line. One schema works for [CSV](CSV), [INI](INI), [JSON](JSON), [TOML](TOML), [YAML](YAML) and [XML](XML).
 
-The examples use the files of the format guides: `units.csv` and `units_schema.tres` from the test-project folder [`csv`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/csv), `enemies.json` from [`json`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/json), and `monsters.ini` from [`data-schemas`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/data-schemas), whose `scenes/example_gd.tscn` runs the snippets below.
+The examples use the files of the format guides: `units.csv` and `units_schema.tres` from the test-project folder [`csv`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/csv), `enemies.json` from [`json`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/json), and `monsters.ini` from [`data-schemas`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/data-schemas), whose `scenes/example_gd.tscn` runs the snippets below.
 
 <!-- toc -->
 **Contents**
@@ -518,7 +518,7 @@ Fields are optional (the formats omit default values) and extra fields are allow
 - **Limits:** line numbers of INI, JSON, TOML, YAML and XML issues are best effort; CSV lines are exact. `Object`, `RID`, `Callable` and `Signal` can't be field types. `unique` compares values within one list of records, not across files. Messages are in English. The editor uses only the first matching schema per file, and the size caps above.
 - **Platforms:** `DataTableSchema`, `DataTableColumn`, `DataTableValidation` and `validate()` work everywhere, including the Web export: pure data code, no threads, no file access. The live check, the highlighters and the Data Tables dock are editor only. A compiled `pattern` is created on first use, so validate from one thread at a time per schema.
 - **Related:** [CSV](CSV) (Data Tables dock, typed rows, translation checks), [JSON](JSON), [INI](INI), [XML](XML), [TOML](TOML), [YAML](YAML), [Text Serialization](Text-Serialization).
-- Test project: [`data-schemas`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/data-schemas)
+- Test project: [`data-schemas`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/data-schemas)
 - Class reference: [DataTableSchema](Class-DataTableSchema), [DataTableColumn](Class-DataTableColumn), [DataTableValidation](Class-DataTableValidation), [DataTableValidationOptions](Class-DataTableValidationOptions), [TextDataFile](Class-TextDataFile).
 
 Issues: #277, #278, #279, #280, #397

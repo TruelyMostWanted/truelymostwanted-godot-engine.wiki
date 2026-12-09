@@ -2,7 +2,7 @@
 
 Let players and mods bring their own fonts. `load()` reads TrueType, OpenType, WOFF, WOFF2, Type 1 and BMFont files at runtime as a `FontFile`, and `ResourceSaver.save()` writes a loaded font back to its file. Fonts installed on the player's system load by name, from code or from a `sysfont://` path. Shader files load and save from any folder the same way.
 
-To follow along, open the folder `font-files/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/font-files): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`bmfont/`, `fonts/`, `imported/`).
+To follow along, open the folder `font-files/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/font-files): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`bmfont/`, `fonts/`, `imported/`).
 
 <!-- toc -->
 **Contents**
@@ -372,7 +372,7 @@ Issues: #96, #365
 
 ## Measurements
 
-Windows 11, editor build, 2026-11-27, font "Arial" (DirectWrite). Measured by the checks in `godot-custom-build-project/unit-tests/font-files` (PERF lines).
+Windows 11, editor build, 2026-11-27, font "Arial" (DirectWrite). Measured by the checks in `truelymostwanted-godot-engine-testing/unit-test-projects/font-files` (PERF lines).
 
 | Operation | GDScript | C# |
 |---|---|---|

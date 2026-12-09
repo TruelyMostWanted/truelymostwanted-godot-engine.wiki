@@ -209,4 +209,4 @@ An AudioWaveformTexture with each stream:
 
 ## Test project
 
-- [`audio-waveform`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/audio-waveform): `Example` and `Test` in GDScript and C#.
+- [`audio-waveform`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/audio-waveform): `Example` and `Test` in GDScript and C#.
