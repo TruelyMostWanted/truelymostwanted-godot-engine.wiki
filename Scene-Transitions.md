@@ -166,16 +166,19 @@ Splash and loading screens do not have to be built by hand. Create one from a te
 
 **Project > Tools > Create Splash Screen Scene...** or **Create Loading Screen Scene...**: choose a file name (default `res://splash_screen.tscn` and `res://loading_screen.tscn`). The scene is saved and opened. For a splash scene the editor then asks whether to set it as **Application > Boot Splash > Scene**.
 
+From the Project Settings: **Application > Boot Splash** lists the boot image settings (`bg_color`, `show_image`, `image`, `stretch_mode`, `use_filter`, `minimum_display_time`) under the header **Boot image** (shown while the engine starts) and `scene` under **Splash scene** (runs after the start, before the main scene). Under `scene`, **Create from Default...** asks where to save the scene, saves it, sets `application/boot_splash/scene` and opens it. The setting keys are the same as before.
+
 What the scenes contain:
 
 - `Background` (`ColorRect`): the color of `application/boot_splash/bg_color`.
-- `Content/Column`: the logo (boot splash image, else the project icon, else the project name). A loading screen also has a smaller logo, a `Tip` label, a `ProgressBar` and a `Count` label; the bar and the label each have a `LoadRequestObserver` child.
+- Splash: `Content/Logo` (`TextureRect`), the look of Godot's boot splash. It exists only when `show_image` is on. Its image is `application/boot_splash/image`, else Godot's boot logo (saved once as `splash_logo.png` next to the scene; an existing `splash_logo.png` in that folder is reused whatever it shows, so delete or rename it to get Godot's logo again; the project icon is not used). `stretch_mode` sets the stretch and expand mode of the logo (Disabled: keep centered; Keep: keep aspect centered; Keep Width and Keep Height: the same, fitting the width or height; Cover: keep aspect covered; Ignore: scaled to the screen), `use_filter` sets the texture filter.
+- Loading screen: `Content/Column` with the logo (boot splash image, else the project icon), the project name, a `Tip` label, a `ProgressBar` and a `Count` label; the bar and the label each have a `LoadRequestObserver` child.
 - `AnimationPlayer`: `intro` and `outro` (the background and the content fade).
-- Root: a `SplashScreen` (2 s, skippable), or a `LoadingScreen` with `tip_label` and two tips set, `min_duration` 0.5.
+- Root: a `SplashScreen` (2 s, skippable; this `min_duration` is the hold time, `minimum_display_time` only belongs to the boot image, so the two never add up), or a `LoadingScreen` with `tip_label` and two tips set, `min_duration` 0.5.
 
 The splash template:
 
-![The splash screen template: the project logo on the boot splash background color](images/Scene-Transitions/template-splash.png)
+![The splash screen template: Godot's boot logo on the boot splash background color](images/Scene-Transitions/template-splash.png)
 
 The loading template, with the tip, the progress bar and the count while loading:
 
