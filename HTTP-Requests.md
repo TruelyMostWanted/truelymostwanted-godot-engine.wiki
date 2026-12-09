@@ -10,9 +10,10 @@ Describe a web request once, as a resource, and send it from anywhere with diffe
 3\. [Describe the request in the Inspector](#describe-the-request-in-the-inspector)<br>
 4\. [Check what will be sent](#check-what-will-be-sent)<br>
 5\. [Give one request a shorter timeout](#give-one-request-a-shorter-timeout)<br>
-6\. [Further](#further)<br>
-&emsp;6.1\. [Platforms](#platforms)<br>
-&emsp;6.2\. [Limitations](#limitations)
+6\. [Wire a request to the node](#wire-a-request-to-the-node)<br>
+7\. [Further](#further)<br>
+&emsp;7.1\. [Platforms](#platforms)<br>
+&emsp;7.2\. [Limitations](#limitations)
 <!-- /toc -->
 
 ## How it works
@@ -174,7 +175,7 @@ https://example.com/api/players/7?page=2&q=red%20apple
 
 ## Give one request a shorter timeout
 
-`timeout`, `accept_gzip` (C#: `AcceptGZip`) and `max_redirects` of a target replace the node's values for that request only.
+`timeout`, `gzip` and `max_redirects` of a target replace the node's values for that request only. A new target inherits them: `timeout = -1`, `max_redirects = -2` and `gzip = GZIP_MODE_INHERIT` (C#: `GZip`, `GZipMode.Inherit`) use the `timeout`, `max_redirects` and `accept_gzip` of the node, which never change.
 
 **GDScript**
 ```gdscript
@@ -196,6 +197,34 @@ target->set_timeout(5.0);
 target->set_max_redirects(2);
 http->request_target(target, variables);
 ```
+
+## Wire a request to the node
+
+`HTTPRequest.target` holds the request that the node sends, so a scene can set it in the Inspector. Call `request_target()` with `null` to send it. `request()` and `request_raw()` ignore `target`.
+
+**GDScript**
+```gdscript
+$HTTPRequest.timeout = 10.0
+$HTTPRequest.target = preload("res://api/get_user.tres")
+$HTTPRequest.request_target(null, { "id": "42" })
+```
+
+**C#**
+```csharp
+var http = GetNode<HttpRequest>("HTTPRequest");
+http.Timeout = 10.0;
+http.Target = GD.Load<HttpRequestTarget>("res://api/get_user.tres");
+http.RequestTarget(null, new Godot.Collections.Dictionary { { "id", "42" } });
+```
+
+**C++ (GDExtension)**
+```cpp
+http->set_timeout(10.0);
+http->set_target(ResourceLoader::get_singleton()->load("res://api/get_user.tres"));
+http->request_target(nullptr, Dictionary());
+```
+
+The target keeps the inherit values, so the request uses the timeout of 10 s from the node. The Inspector preview of a selected node's target shows these values and says that they come from the node.
 
 ## Further
 

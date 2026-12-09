@@ -13,12 +13,13 @@ A reusable description of one HTTP request, sent by [HTTPRequest](Class-HTTPRequ
 4\. [Methods](#methods)<br>
 5\. [Enumerations](#enumerations)<br>
 &emsp;5.1\. [enum BodyType](#enum-bodytype)<br>
+&emsp;5.2\. [enum GzipMode](#enum-gzipmode)<br>
 6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [accept_gzip](#accept_gzip)<br>
-&emsp;6.2\. [body_data](#body_data)<br>
-&emsp;6.3\. [body_fields](#body_fields)<br>
-&emsp;6.4\. [body_text](#body_text)<br>
-&emsp;6.5\. [body_type](#body_type)<br>
+&emsp;6.1\. [body_data](#body_data)<br>
+&emsp;6.2\. [body_fields](#body_fields)<br>
+&emsp;6.3\. [body_text](#body_text)<br>
+&emsp;6.4\. [body_type](#body_type)<br>
+&emsp;6.5\. [gzip](#gzip)<br>
 &emsp;6.6\. [headers](#headers)<br>
 &emsp;6.7\. [max_redirects](#max_redirects)<br>
 &emsp;6.8\. [method](#method)<br>
@@ -101,16 +102,16 @@ request->request_target(target, variables);
 
 | Type | Name | Default |
 |---|---|---|
-| `bool` | [accept_gzip](#accept_gzip) | `true` |
 | `PackedByteArray` | [body_data](#body_data) | `PackedByteArray()` |
 | `Dictionary` | [body_fields](#body_fields) | `{}` |
 | `String` | [body_text](#body_text) | `""` |
 | `BodyType` | [body_type](#body_type) | `0` |
+| `GzipMode` | [gzip](#gzip) | `0` |
 | `Dictionary` | [headers](#headers) | `{}` |
-| `int` | [max_redirects](#max_redirects) | `8` |
+| `int` | [max_redirects](#max_redirects) | `-2` |
 | `HTTPClient.Method` | [method](#method) | `0` |
 | `Dictionary` | [query](#query) | `{}` |
-| `float` | [timeout](#timeout) | `0.0` |
+| `float` | [timeout](#timeout) | `-1.0` |
 | `String` | [url](#url) | `""` |
 
 ## Methods
@@ -137,14 +138,15 @@ request->request_target(target, variables);
 | `BODY_TYPE_FORM_URLENCODED` | 3 | The body is a URL-encoded form built from `body_fields` (or `body_text`), sent as `application/x-www-form-urlencoded`. |
 | `BODY_TYPE_BINARY` | 4 | The body is `body_data`, sent as `application/octet-stream`. |
 
+### enum GzipMode
+
+| Constant | Value | Description |
+|---|---|---|
+| `GZIP_MODE_INHERIT` | 0 | The `HTTPRequest.accept_gzip` value of the node that sends the request is used. |
+| `GZIP_MODE_ON` | 1 | The request accepts compressed response bodies, whatever the node says. |
+| `GZIP_MODE_OFF` | 2 | The request does not ask for compressed response bodies, whatever the node says. |
+
 ## Property Descriptions
-
-### accept_gzip
-`bool` **accept_gzip** = `true`
-- `void set_accept_gzip(value: bool)`
-- `bool is_accepting_gzip()`
-
-If `true`, the request accepts compressed response bodies and decompresses them. Replaces [`HTTPRequest.accept_gzip`](Class-HTTPRequest#accept_gzip) for this request.
 
 ### body_data
 `PackedByteArray` **body_data** = `PackedByteArray()`
@@ -174,6 +176,15 @@ The body text sent with `BODY_TYPE_TEXT`, and with `BODY_TYPE_JSON` or `BODY_TYP
 
 The kind of body that is sent. It selects the body property that is used and the `Content-Type` header (see `get_content_type()`). The Inspector shows only the body properties of the selected type.
 
+### gzip
+`GzipMode` **gzip** = `0`
+- `void set_gzip(value: GzipMode)`
+- `GzipMode get_gzip()`
+
+Whether the request accepts compressed response bodies and decompresses them. With `GZIP_MODE_INHERIT`, [`HTTPRequest.accept_gzip`](Class-HTTPRequest#accept_gzip) of the node decides. In C# the property is `GZip`.
+
+**Note:** Targets saved with an `accept_gzip` value are read into this property when they are loaded.
+
 ### headers
 `Dictionary` **headers** = `{}`
 - `void set_headers(value: Dictionary)`
@@ -182,11 +193,11 @@ The kind of body that is sent. It selects the body property that is used and the
 The request headers as header names mapped to values, for example `{ "Authorization": "Bearer {token}" }`. Placeholders are replaced in names and values.
 
 ### max_redirects
-`int` **max_redirects** = `8`
+`int` **max_redirects** = `-2`
 - `void set_max_redirects(value: int)`
 - `int get_max_redirects()`
 
-The maximum number of redirects that are followed. `-1` allows any number. Replaces [`HTTPRequest.max_redirects`](Class-HTTPRequest#max_redirects) for this request.
+The maximum number of redirects that are followed. `-1` allows any number. `-2` uses [`HTTPRequest.max_redirects`](Class-HTTPRequest#max_redirects) of the node that sends the request. Other values replace it for this request only.
 
 **Note:** On the Web platform, the browser follows redirects and this value is ignored.
 
@@ -205,11 +216,11 @@ The HTTP method (verb) of the request.
 The query parameters appended to `url`, encoded with `encode_query()`. Placeholders are replaced in keys and [String](https://docs.godotengine.org/en/stable/classes/class_string.html) values before encoding.
 
 ### timeout
-`float` **timeout** = `0.0`
+`float` **timeout** = `-1.0`
 - `void set_timeout(value: float)`
 - `float get_timeout()`
 
-The time in seconds before the request times out. `0.0` disables the timeout. Replaces [`HTTPRequest.timeout`](Class-HTTPRequest#timeout) for this request.
+The time in seconds before the request times out. `0.0` disables the timeout. `-1.0` uses [`HTTPRequest.timeout`](Class-HTTPRequest#timeout) of the node that sends the request. Other values replace it for this request only.
 
 ### url
 `String` **url** = `""`
