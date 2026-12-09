@@ -17,7 +17,8 @@ Only the changes of 0.2.0 since [0.1.0](Whats-New-0.1.0): the data-oriented loca
 &emsp;2.3\. [Files and editor](#files-and-editor)<br>
 &emsp;2.4\. [Build and release](#build-and-release)<br>
 3\. [Fixes](#fixes)<br>
-4\. [Godot pull requests carried](#godot-pull-requests-carried)
+4\. [Measurements](#measurements)<br>
+5\. [Godot pull requests carried](#godot-pull-requests-carried)
 <!-- /toc -->
 
 ## Upgrade notes
@@ -60,6 +61,13 @@ Only the changes of 0.2.0 since [0.1.0](Whats-New-0.1.0): the data-oriented loca
 
 - 🐛 [Language-Settings](Language-Settings) no longer ignores locales that only exist in localization catalogs. (#352)
 - 🐛 CI: GCC range-for over `const char*` lists in tests; `AudioServer` leaked playback nodes at shutdown. (#375)
+
+## Measurements
+
+- Localization: 64 bytes per text instead of ~380; 12 locales load in 8 ms instead of 2.5 s. (#341)
+- Localization lookups: one hash and one array read, up to 88× faster than Godot's `tr()`. (#343, #357)
+- 1,000 bound labels switch locale in 40 ms. (#345)
+- Numbers as stated in the 0.2.1 release post; machine and build type are not recorded there.
 
 ## Godot pull requests carried
 

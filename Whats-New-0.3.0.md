@@ -80,3 +80,4 @@ Only the changes of 0.3.0 since [0.2.2](Whats-New-0.2.2): 121 merged pull reques
 - HTTP server: longest frame while sending 8 MiB 17 ms (expected below 100 ms).
 - 2D rendering: tiles with Y-sort 9.03 → 4.55 ms render CPU (Forward+, Ryzen 9 9900X, RTX 3080).
 - Data files load up to 10× faster (see [Data-Tables](Data-Tables)).
+- The HTTP and data-file numbers are as stated in the 0.3.0 release post, without machine or build type; the Y-sort numbers name the machine there.
