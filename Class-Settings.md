@@ -22,7 +22,7 @@ Base class of the settings domain resources. Guide: [Settings Servers](Settings-
 
 ## Inherited by
 
-`AccessibilitySettings`, `AudioBusSettings`, `AudioDeviceSettings`, `Camera3DSettings`, `EngineSettings`, `GraphicsPresetSettings`, `InputMapSettings`, `InputSettings`, `LanguageSettings`, `RenderEffectSettings`, `RenderQualitySettings`, `ShadowSettings`, `TextureSettings`, `TextureStreamingSettings`, `TTSPersonaSettings`, `WindowSettings`, `XRSettings`.
+`AccessibilitySettings`, `AudioBusSettings`, `AudioDeviceSettings`, `Camera3DSettings`, `EngineSettings`, `GraphicsPresetSettings`, `InputMapSettings`, `InputSettings`, `LanguageSettings`, `RenderEffectSettings`, `RenderQualitySettings`, `ShadowSettings`, `TextureSettings`, `TextureStreamingSettings`, `TTSPersonaSettings`, `WindowSettings`, `XRSettings`, and `InputActions` (the resource of the `input_map` domain; `InputMapSettings` is its form in the settings file).
 
 Records inside a domain (`AudioBusSetting`, `TTSPersonaSetting`, `GraphicsPreset`, `InputMapSettingsAction`, ...) extend `Resource`.
 
@@ -59,4 +59,4 @@ class MyGameSettings : public Settings {
 - `SettingsServer` keeps `Resource` in its API (`_create_settings() -> Resource`).
 - C#: a class named `Settings` in your global namespace hides `Godot.Settings`; write `Godot.Settings` there.
 
-C++ header: `servers/settings/settings.h`.
+C++ header: `core/config/settings.h`.
