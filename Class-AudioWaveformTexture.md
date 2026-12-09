@@ -1,0 +1,45 @@
+# AudioWaveformTexture
+
+Inherits: `Texture2D`
+
+A texture that shows the waveform of an `AudioStream`, like `NoiseTexture2D`. Guide: [Audio Waveform](Audio-Waveform#showing-the-waveform-as-a-texture).
+
+<!-- toc -->
+**Contents**
+
+1\. [Properties](#properties)<br>
+2\. [Enumerations](#enumerations)<br>
+3\. [Descriptions](#descriptions)
+<!-- /toc -->
+
+## Properties
+
+| Type | Property | Default |
+|---|---|---|
+| AudioStream | `stream` | `null` |
+| int | `width` | `512` |
+| int | `height` | `128` |
+| DrawMode | `mode` | `MODE_WAVEFORM` |
+| ChannelLayout | `channels` | `CHANNELS_MIXED` |
+| Color | `color` | `Color(1, 1, 1, 1)` |
+| Color | `background_color` | `Color(0, 0, 0, 0)` |
+| float | `start_time` | `0.0` |
+| float | `end_time` | `0.0` |
+
+## Enumerations
+
+- `DrawMode`: `MODE_WAVEFORM` (min and max sample around a centre line), `MODE_VOLUME` (RMS volume as bars from the bottom).
+- `ChannelLayout`: `CHANNELS_MIXED` (one waveform), `CHANNELS_SEPARATE` (one band per channel, left on top).
+
+## Descriptions
+
+- `stream`: decoded once in the background by `AudioWaveformData`; a new stream decodes again.
+- `width`, `height`: the size in pixels, 1 or more. Each column covers an equal part of the time range.
+- `color`: drawn over `background_color`.
+- `start_time`, `end_time`: the drawn part in seconds; `end_time` `0.0` = up to the end.
+- `changed`: emitted when the image is ready. Until then the texture is an empty placeholder and `get_image()` returns `null`.
+- Saving: only the settings; the image is generated again on load.
+- No stream or a stream without a length (`AudioStreamGenerator`): an image of `background_color` only, no error.
+- Threads: decoded in a `WorkerThreadPool` task; without threads (Web) in slices per frame. The image is drawn on the main thread.
+
+C++ header: `scene/resources/audio/audio_waveform_texture.h`.
