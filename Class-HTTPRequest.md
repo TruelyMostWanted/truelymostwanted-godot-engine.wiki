@@ -11,12 +11,15 @@ A node with the ability to send HTTP requests.
 
 1\. [Description](#description)<br>
 2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Signals](#signals)<br>
-&emsp;4.1\. [request_completed(result: `int`, response_code: `int`, headers: `PackedStringArray`, body: `PackedByteArray`)](#request_completedresult-int-response_code-int-headers-packedstringarray-body-packedbytearray)<br>
-&emsp;4.2\. [response_received(response: `HTTPResponse`)](#response_receivedresponse-httpresponse)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [request_target](#request_target)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [request_completed(result: `int`, response_code: `int`, headers: `PackedStringArray`, body: `PackedByteArray`)](#request_completedresult-int-response_code-int-headers-packedstringarray-body-packedbytearray)<br>
+&emsp;5.2\. [response_received(response: `HTTPResponse`)](#response_receivedresponse-httpresponse)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [target](#target)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [request_target](#request_target)
 <!-- /toc -->
 
 ## Description
@@ -53,6 +56,12 @@ request->request_target(target, variables);
 
 - [Guide: HTTP-Requests](HTTP-Requests)
 
+## Properties
+
+| Type | Name | Default |
+|---|---|---|
+| `HTTPRequestTarget` | [target](#target) | `null` |
+
 ## Methods
 
 | Return | Signature |
@@ -69,16 +78,25 @@ Emitted when a request is completed.
 
 Emitted after `request_completed` for every completed request, with the same values as a typed [HTTPResponse](Class-HTTPResponse). For requests sent with [request_target](#request_target), `HTTPResponse.target` is the sent [HTTPRequestTarget](Class-HTTPRequestTarget).
 
+## Property Descriptions
+
+### target
+`HTTPRequestTarget` **target**
+- `void set_target(value: HTTPRequestTarget)`
+- `HTTPRequestTarget get_target()`
+
+The request that [request_target](#request_target) sends when it is called with `null`. It lets a scene wire "this node sends that request" in the Inspector. The shared fields `timeout`, `max_redirects` and `gzip` of the target can inherit the values of this node. `request()` and `request_raw()` ignore this property.
+
 ## Method Descriptions
 
 ### request_target
 
 `Error` **request_target**(target: `HTTPRequestTarget`, variables: `Dictionary` = `{}`)
 
-Sends the request described by `target`: `HTTPRequestTarget.build_url()`, `HTTPRequestTarget.build_headers()` and `HTTPRequestTarget.build_body()` are called with `variables` to fill the `{name}` placeholders, and the method of `HTTPRequestTarget.method` is used. The target's `timeout`, `accept_gzip` and `max_redirects` replace the node's `timeout`, `accept_gzip` and `max_redirects` for this request only; the node's properties do not change.
+Sends the request described by `target`, or by the `target` property if `target` is `null`: `HTTPRequestTarget.build_url()`, `HTTPRequestTarget.build_headers()` and `HTTPRequestTarget.build_body()` are called with `variables` to fill the `{name}` placeholders, and the method of `HTTPRequestTarget.method` is used. A target field replaces the node's value for this request only, unless it inherits: `timeout` (`-1`), `max_redirects` (`-2`) and `gzip` (`GZIP_MODE_INHERIT`) then use `timeout`, `max_redirects` and `accept_gzip` of the node. The node's properties never change.
 
-When the request is completed, `request_completed` and then `response_received` are emitted; `HTTPResponse.target` is `target`.
+When the request is completed, `request_completed` and then `response_received` are emitted; `HTTPResponse.target` is the sent target (`target`, or the `target` property when `target` is `null`).
 
-Returns the same errors as `request()`, and `ERR_INVALID_PARAMETER` if `target` is `null`.
+Returns the same errors as `request()`, and `ERR_INVALID_PARAMETER` if `target` and the `target` property are both `null`.
 
 **Note:** `HTTPClient.METHOD_CONNECT` is refused by `HTTPClient` when sent through `HTTPRequest` (it needs `host:port`, but `HTTPRequest` sends a path). **Web:** the browser sends the request, so CORS applies and `max_redirects` is ignored.
