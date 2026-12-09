@@ -1,10 +1,10 @@
 # Device Option Buttons
 
-Ready-made menus for an options screen: the input device of the first player, the screen, the window resolution and the graphics preset.
+Ready-made menus for an options screen and for tools: the input device of the first player, the screen, the window resolution, the GPU, a window, an input action and a text-to-speech voice.
 
-- Four `OptionButton` classes, built like the [Audio Device Option Button](Audio-Device-Option-Button): a typed value, a `*_selected` signal and `apply_to_settings`.
+- Seven `OptionButton` classes, built like the [Audio Device Option Button](Audio-Device-Option-Button): a typed value, a `*_selected` signal and `apply_to_settings`.
 - With `apply_to_settings = true` a choice goes into the [settings servers](Settings-Servers) (saved, applied on the next start) and the button follows them.
-- Class reference: [Class-InputDeviceOptionButton](Class-InputDeviceOptionButton), [Class-ScreenOptionButton](Class-ScreenOptionButton), [Class-ResolutionOptionButton](Class-ResolutionOptionButton), [Class-GraphicsPresetOptionButton](Class-GraphicsPresetOptionButton).
+- Class reference: [Class-InputDeviceOptionButton](Class-InputDeviceOptionButton), [Class-ScreenOptionButton](Class-ScreenOptionButton), [Class-ResolutionOptionButton](Class-ResolutionOptionButton), [Class-GPUOptionButton](Class-GPUOptionButton), [Class-WindowOptionButton](Class-WindowOptionButton), [Class-InputActionOptionButton](Class-InputActionOptionButton), [Class-TTSVoiceOptionButton](Class-TTSVoiceOptionButton).
 
 <!-- toc -->
 **Contents**
@@ -12,11 +12,14 @@ Ready-made menus for an options screen: the input device of the first player, th
 1\. [Picking the input device](#picking-the-input-device)<br>
 2\. [Picking the screen](#picking-the-screen)<br>
 3\. [Picking the resolution](#picking-the-resolution)<br>
-4\. [Picking the graphics preset](#picking-the-graphics-preset)<br>
-5\. [Saving the choice](#saving-the-choice)<br>
-6\. [Behaviour](#behaviour)<br>
-7\. [Platforms](#platforms)<br>
-8\. [Test project](#test-project)
+4\. [Picking the GPU](#picking-the-gpu)<br>
+5\. [Picking a window](#picking-a-window)<br>
+6\. [Picking an input action](#picking-an-input-action)<br>
+7\. [Picking a voice](#picking-a-voice)<br>
+8\. [Saving the choice](#saving-the-choice)<br>
+9\. [Behaviour](#behaviour)<br>
+10\. [Platforms](#platforms)<br>
+11\. [Test project](#test-project)
 <!-- /toc -->
 
 ## Picking the input device
@@ -101,26 +104,102 @@ sizes->connect("resolution_selected", callable_mp(this, &MyMenu::_on_resolution)
 add_child(sizes);
 ```
 
-## Picking the graphics preset
+## Picking the GPU
 
-- Entries: the presets of [Graphics Presets](Graphics-Presets), then "Custom".
+- Entries: "Automatic" (`GPU_INDEX_AUTOMATIC` = -1), then the adapters of the Forward+ and Mobile renderers: `0: NVIDIA GeForce RTX 4070`.
+- Godot picks the GPU once, while the game starts: the choice takes effect on the next start.
+- With `apply_to_settings` the choice is stored as `WindowSettings.gpu_index`; `Main` reads it before the `RenderingDevice` exists, like `--gpu-index` (which wins). The window settings report it in `restart_required`, so the menu can say "Restart to use the new GPU".
 
 ```gdscript
-var presets := GraphicsPresetOptionButton.new()
-presets.preset_selected.connect(func(preset: String) -> void: print("Preset: ", preset))
-add_child(presets)
+var gpus := GPUOptionButton.new()
+gpus.gpu_selected.connect(func(index: int) -> void: print("GPU from the next start: ", index))
+add_child(gpus)
 ```
 
 ```csharp
-var presets = new GraphicsPresetOptionButton();
-presets.PresetSelected += (preset) => GD.Print("Preset: ", preset);
-AddChild(presets);
+var gpus = new GpuOptionButton();
+gpus.GpuSelected += (index) => GD.Print("GPU from the next start: ", index);
+AddChild(gpus);
 ```
 
 ```cpp
-GraphicsPresetOptionButton *presets = memnew(GraphicsPresetOptionButton);
-presets->connect("preset_selected", callable_mp(this, &MyMenu::_on_preset));
-add_child(presets);
+GPUOptionButton *gpus = memnew(GPUOptionButton);
+gpus->connect("gpu_selected", callable_mp(this, &MyMenu::_on_gpu));
+add_child(gpus);
+```
+
+## Picking a window
+
+- Entries: the root window, then every `Window` node in the tree (popups are left out), by title or node name.
+- The list follows windows that are added or removed, in the next frame. `get_selected_window()` returns the window.
+
+```gdscript
+var windows := WindowOptionButton.new()
+windows.window_selected.connect(func(window: Window) -> void: print("Window: ", window.title))
+add_child(windows)
+```
+
+```csharp
+var windows = new WindowOptionButton();
+windows.WindowSelected += (window) => GD.Print("Window: ", window.Title);
+AddChild(windows);
+```
+
+```cpp
+WindowOptionButton *windows = memnew(WindowOptionButton);
+windows->connect("window_selected", callable_mp(this, &MyTool::_on_window));
+add_child(windows);
+```
+
+## Picking an input action
+
+- Entries: the actions of the `InputMap`; Godot's `ui_*` actions only with `show_builtin_actions`.
+- Each entry shows the [input icon](Input-Icons) of the first event of its action, when a set has one.
+- Added, removed or renamed actions show up in the next frame. Pair it with a rebind button in [Input Map Settings](Input-Map-Settings).
+
+```gdscript
+var actions := InputActionOptionButton.new()
+actions.action_selected.connect(func(action: StringName) -> void: print("Rebind ", action))
+add_child(actions)
+```
+
+```csharp
+var actions = new InputActionOptionButton();
+actions.ActionSelected += (action) => GD.Print("Rebind ", action);
+AddChild(actions);
+```
+
+```cpp
+InputActionOptionButton *actions = memnew(InputActionOptionButton);
+actions->connect("action_selected", callable_mp(this, &MyMenu::_on_action));
+add_child(actions);
+```
+
+## Picking a voice
+
+- Entries: "Default" (an empty voice id), then the voices of `DisplayServer.tts_get_voices()` whose language starts with `language`: `Microsoft Zira (en_US)`.
+- The voice id works with `DisplayServer.tts_speak()` and a [TTS persona](Text-To-Speech).
+- With `audio/general/text_to_speech` off, or without text-to-speech on the platform, only "Default" is listed and the button is disabled.
+
+```gdscript
+var voices := TTSVoiceOptionButton.new()
+voices.language = "en"
+voices.voice_selected.connect(func(voice: String) -> void: print("Voice: ", voice))
+add_child(voices)
+```
+
+```csharp
+var voices = new TtsVoiceOptionButton();
+voices.Language = "en";
+voices.VoiceSelected += (voice) => GD.Print("Voice: ", voice);
+AddChild(voices);
+```
+
+```cpp
+TTSVoiceOptionButton *voices = memnew(TTSVoiceOptionButton);
+voices->set_language("en");
+voices->connect("voice_selected", callable_mp(this, &MyMenu::_on_voice));
+add_child(voices);
 ```
 
 ## Saving the choice
@@ -130,7 +209,7 @@ add_child(presets);
 | `InputDeviceOptionButton` | `InputSettingsServer.first_player_device_id` | `first_player_device_id_changed` |
 | `ScreenOptionButton` | `WindowSettingsServer.screen` | `screen_changed` |
 | `ResolutionOptionButton` | `WindowSettingsServer.window_size` | `window_size_changed`, `screen_changed` |
-| `GraphicsPresetOptionButton` | `GraphicsPresetSettingsServer.apply_preset()` ("Custom" applies nothing) | `preset_changed` |
+| `GPUOptionButton` | `WindowSettingsServer.gpu_index` (next start) | `gpu_index_changed` |
 
 ```gdscript
 devices.apply_to_settings = true
@@ -139,15 +218,16 @@ devices.apply_to_settings = true
 ## Behaviour
 
 - The lists are built when a button enters the tree and each time its popup opens; the input device list also on `Input.joy_connection_changed`.
-- A stored value the system does not report (unplugged gamepad, removed screen, deleted preset) stays in the list.
+- A stored value the system does not report (unplugged gamepad, removed screen, missing GPU or voice) stays in the list.
+- `WindowOptionButton`, `InputActionOptionButton` and `TTSVoiceOptionButton` only pick; they write no settings.
 - Device 0 is the keyboard, the mouse and the first gamepad: the button keeps the entry the player picked; set from code, the gamepad entry wins.
 - Gamepad entries show the [input icon](Input-Icons) of their family when one is set.
 - In the editor the lists stay empty (items would be saved into the scene).
 
 ## Platforms
 
-- Windows, Linux, macOS: all screens and gamepads.
-- Web: one screen; a gamepad shows up after its first button press; the resolution list only shows sizes, the browser decides the canvas.
+- Windows, Linux, macOS: all screens, gamepads and GPUs (Forward+ and Mobile).
+- Web: one screen; no GPU list (the button shows only "Automatic"); text-to-speech voices of the browser; a gamepad shows up after its first button press; the resolution list only shows sizes, the browser decides the canvas.
 - Android, iOS: one screen and a fixed window size; hide the resolution picker with `OS.has_feature("mobile")`.
 
 ## Test project

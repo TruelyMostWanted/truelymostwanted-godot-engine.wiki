@@ -2,6 +2,8 @@
 
 The player's key, mouse and gamepad bindings, stored in `user://` and applied to the `InputMap` before the first scene runs. `InputMapSettingsServer` is the [settings server](Settings-Servers) for them; sensitivity, inversion and vibration are [Input Settings](Input-Settings).
 
+A ready-made action menu: `InputActionOptionButton` in [Device Option Buttons](Device-Option-Buttons).
+
 To follow along, open the folder `input-map-settings/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/input-map-settings): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`default_bindings.tres`, `gamepad_axis_event.tres`, `interact_action.tres`, `jump_action.tres`, `player_actions.tres`, `settings_action.tres`, `settings_event_row.tres`, `settings_row.tres`).
 
 <!-- toc -->

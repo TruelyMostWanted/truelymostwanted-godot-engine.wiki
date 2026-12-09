@@ -1,0 +1,41 @@
+# InputActionOptionButton
+
+Inherits: `OptionButton`
+
+A menu that lists the actions of the InputMap. Guide: [Device Option Buttons](Device-Option-Buttons).
+
+<!-- toc -->
+**Contents**
+
+1\. [Properties](#properties)<br>
+2\. [Methods](#methods)<br>
+3\. [Signals](#signals)<br>
+4\. [Descriptions](#descriptions)
+<!-- /toc -->
+
+## Properties
+
+| Type | Name | Default |
+|---|---|---|
+| StringName | `action` | `&""` |
+| bool | `show_builtin_actions` | `false` |
+
+## Methods
+
+| Return | Method |
+|---|---|
+| void | `refresh()` |
+
+## Signals
+
+- `action_selected(action: StringName)`: the player selected an entry.
+
+## Descriptions
+
+- `action`: the selected action; empty or unknown selects nothing.
+- `show_builtin_actions` (getter `is_showing_builtin_actions()`): lists Godot's `ui_*` actions too.
+- Entries show the `InputIconServer` icon of the first event of their action.
+- The list follows the `changed` signal of both action layers and `InputMap.project_settings_loaded`, once per frame.
+- `refresh()`: rebuilds the list; does nothing in the editor.
+
+C++ header: `scene/gui/input_action_option_button.h`. C#: `InputActionOptionButton`.

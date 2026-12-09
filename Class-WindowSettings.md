@@ -17,18 +17,19 @@ Settings resource for windows and display: mode, size, screen, V-Sync, content s
 &emsp;4.4\. [content_scale_factor](#content_scale_factor)<br>
 &emsp;4.5\. [content_scale_mode](#content_scale_mode)<br>
 &emsp;4.6\. [content_scale_stretch](#content_scale_stretch)<br>
-&emsp;4.7\. [hdr_max_luminance](#hdr_max_luminance)<br>
-&emsp;4.8\. [hdr_output_requested](#hdr_output_requested)<br>
-&emsp;4.9\. [hdr_reference_luminance](#hdr_reference_luminance)<br>
-&emsp;4.10\. [screen](#screen)<br>
-&emsp;4.11\. [transparent](#transparent)<br>
-&emsp;4.12\. [unresizable](#unresizable)<br>
-&emsp;4.13\. [vsync_mode](#vsync_mode)<br>
-&emsp;4.14\. [window_centered](#window_centered)<br>
-&emsp;4.15\. [window_mode](#window_mode)<br>
-&emsp;4.16\. [window_position](#window_position)<br>
-&emsp;4.17\. [window_size](#window_size)<br>
-&emsp;4.18\. [window_states](#window_states)
+&emsp;4.7\. [gpu_index](#gpu_index)<br>
+&emsp;4.8\. [hdr_max_luminance](#hdr_max_luminance)<br>
+&emsp;4.9\. [hdr_output_requested](#hdr_output_requested)<br>
+&emsp;4.10\. [hdr_reference_luminance](#hdr_reference_luminance)<br>
+&emsp;4.11\. [screen](#screen)<br>
+&emsp;4.12\. [transparent](#transparent)<br>
+&emsp;4.13\. [unresizable](#unresizable)<br>
+&emsp;4.14\. [vsync_mode](#vsync_mode)<br>
+&emsp;4.15\. [window_centered](#window_centered)<br>
+&emsp;4.16\. [window_mode](#window_mode)<br>
+&emsp;4.17\. [window_position](#window_position)<br>
+&emsp;4.18\. [window_size](#window_size)<br>
+&emsp;4.19\. [window_states](#window_states)
 <!-- /toc -->
 
 ## Description
@@ -75,6 +76,7 @@ UtilityFunctions::print("Mode: ", applied->get_window_mode(), ", size: ", applie
 | `float` | [content_scale_factor](#content_scale_factor) | `1.0` |
 | `Window.ContentScaleMode` | [content_scale_mode](#content_scale_mode) | `0` |
 | `Window.ContentScaleStretch` | [content_scale_stretch](#content_scale_stretch) | `0` |
+| `int` | [gpu_index](#gpu_index) | `-1` |
 | `float` | [hdr_max_luminance](#hdr_max_luminance) | `-1.0` |
 | `bool` | [hdr_output_requested](#hdr_output_requested) | `false` |
 | `float` | [hdr_reference_luminance](#hdr_reference_luminance) | `-1.0` |
@@ -131,6 +133,13 @@ How the root window scales the game to the window size (`Window.content_scale_mo
 - `Window.ContentScaleStretch get_content_scale_stretch()`
 
 Whether the root window scales by fractional or by integer factors (`Window.content_scale_stretch`). The default is `ProjectSettings.display/window/stretch/scale_mode`.
+
+### gpu_index
+`int` **gpu_index** = `-1`
+- `void set_gpu_index(value: int)`
+- `int get_gpu_index()`
+
+The GPU used from the next start: an index of the adapter list of the Forward+ and Mobile renderers ([`GPUOptionButton`](Class-GPUOptionButton) lists it). `-1` (the default) chooses automatically. `Main` reads the value once, after `SettingsServer.APPLY_PHASE_PRE_DISPLAY` and before the `RenderingDevice` exists, so a change needs a restart (`SETTING_FLAG_RESTART_REQUIRED`). The `--gpu-index` command line argument wins. No effect on the Compatibility renderer and on the Web.
 
 ### hdr_max_luminance
 `float` **hdr_max_luminance** = `-1.0`

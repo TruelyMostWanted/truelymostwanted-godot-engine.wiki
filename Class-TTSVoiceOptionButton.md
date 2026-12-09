@@ -1,0 +1,41 @@
+# TTSVoiceOptionButton
+
+Inherits: `OptionButton`
+
+A menu that lists the text-to-speech voices of the system. Guide: [Device Option Buttons](Device-Option-Buttons).
+
+<!-- toc -->
+**Contents**
+
+1\. [Properties](#properties)<br>
+2\. [Methods](#methods)<br>
+3\. [Signals](#signals)<br>
+4\. [Descriptions](#descriptions)
+<!-- /toc -->
+
+## Properties
+
+| Type | Name | Default |
+|---|---|---|
+| String | `language` | `""` |
+| String | `voice` | `""` |
+
+## Methods
+
+| Return | Method |
+|---|---|
+| bool | `is_tts_available()` static |
+| void | `refresh()` |
+
+## Signals
+
+- `voice_selected(voice: String)`: the player selected an entry; the voice id.
+
+## Descriptions
+
+- `language`: lists voices whose language starts with it (`"en"` matches `en_US`); empty lists all.
+- `voice`: the selected voice id; empty is "Default"; a voice this system does not have stays listed.
+- `is_tts_available()`: `audio/general/text_to_speech` is on and the display server supports text-to-speech; otherwise only "Default" is listed and the button is disabled.
+- `refresh()`: rebuilds the list; does nothing in the editor.
+
+C++ header: `scene/gui/tts_voice_option_button.h`. C#: `TtsVoiceOptionButton`.

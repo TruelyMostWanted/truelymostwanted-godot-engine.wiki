@@ -15,11 +15,12 @@ Settings server for windows and display: mode, size, screen, V-Sync, content sca
 &emsp;4.2\. [content_scale_aspect_changed(aspect: `Window.ContentScaleAspect`)](#content_scale_aspect_changedaspect-windowcontentscaleaspect)<br>
 &emsp;4.3\. [content_scale_factor_changed(factor: `float`)](#content_scale_factor_changedfactor-float)<br>
 &emsp;4.4\. [content_scale_mode_changed(mode: `Window.ContentScaleMode`)](#content_scale_mode_changedmode-windowcontentscalemode)<br>
-&emsp;4.5\. [hdr_output_requested_changed(requested: `bool`)](#hdr_output_requested_changedrequested-bool)<br>
-&emsp;4.6\. [screen_changed(screen: `int`)](#screen_changedscreen-int)<br>
-&emsp;4.7\. [vsync_mode_changed(mode: `DisplayServer.VSyncMode`)](#vsync_mode_changedmode-displayservervsyncmode)<br>
-&emsp;4.8\. [window_mode_changed(mode: `DisplayServer.WindowMode`)](#window_mode_changedmode-displayserverwindowmode)<br>
-&emsp;4.9\. [window_size_changed(size: `Vector2i`)](#window_size_changedsize-vector2i)<br>
+&emsp;4.5\. [gpu_index_changed(index: `int`)](#gpu_index_changedindex-int)<br>
+&emsp;4.6\. [hdr_output_requested_changed(requested: `bool`)](#hdr_output_requested_changedrequested-bool)<br>
+&emsp;4.7\. [screen_changed(screen: `int`)](#screen_changedscreen-int)<br>
+&emsp;4.8\. [vsync_mode_changed(mode: `DisplayServer.VSyncMode`)](#vsync_mode_changedmode-displayservervsyncmode)<br>
+&emsp;4.9\. [window_mode_changed(mode: `DisplayServer.WindowMode`)](#window_mode_changedmode-displayserverwindowmode)<br>
+&emsp;4.10\. [window_size_changed(size: `Vector2i`)](#window_size_changedsize-vector2i)<br>
 5\. [Method Descriptions](#method-descriptions)<br>
 &emsp;5.1\. [clear_window_state](#clear_window_state)<br>
 &emsp;5.2\. [get_command_line_options](#get_command_line_options)<br>
@@ -27,40 +28,42 @@ Settings server for windows and display: mode, size, screen, V-Sync, content sca
 &emsp;5.4\. [get_content_scale_factor](#get_content_scale_factor)<br>
 &emsp;5.5\. [get_content_scale_mode](#get_content_scale_mode)<br>
 &emsp;5.6\. [get_content_scale_stretch](#get_content_scale_stretch)<br>
-&emsp;5.7\. [get_hdr_max_luminance](#get_hdr_max_luminance)<br>
-&emsp;5.8\. [get_hdr_reference_luminance](#get_hdr_reference_luminance)<br>
-&emsp;5.9\. [get_screen](#get_screen)<br>
-&emsp;5.10\. [get_vsync_mode](#get_vsync_mode)<br>
-&emsp;5.11\. [get_window_mode](#get_window_mode)<br>
-&emsp;5.12\. [get_window_position](#get_window_position)<br>
-&emsp;5.13\. [get_window_size](#get_window_size)<br>
-&emsp;5.14\. [has_window_state](#has_window_state)<br>
-&emsp;5.15\. [is_always_on_top](#is_always_on_top)<br>
-&emsp;5.16\. [is_borderless](#is_borderless)<br>
-&emsp;5.17\. [is_hdr_output_requested](#is_hdr_output_requested)<br>
-&emsp;5.18\. [is_transparent](#is_transparent)<br>
-&emsp;5.19\. [is_unresizable](#is_unresizable)<br>
-&emsp;5.20\. [is_window_centered](#is_window_centered)<br>
-&emsp;5.21\. [place_main_window](#place_main_window)<br>
-&emsp;5.22\. [restore_window_state](#restore_window_state)<br>
-&emsp;5.23\. [save_window_state](#save_window_state)<br>
-&emsp;5.24\. [set_always_on_top](#set_always_on_top)<br>
-&emsp;5.25\. [set_borderless](#set_borderless)<br>
-&emsp;5.26\. [set_content_scale_aspect](#set_content_scale_aspect)<br>
-&emsp;5.27\. [set_content_scale_factor](#set_content_scale_factor)<br>
-&emsp;5.28\. [set_content_scale_mode](#set_content_scale_mode)<br>
-&emsp;5.29\. [set_content_scale_stretch](#set_content_scale_stretch)<br>
-&emsp;5.30\. [set_hdr_max_luminance](#set_hdr_max_luminance)<br>
-&emsp;5.31\. [set_hdr_output_requested](#set_hdr_output_requested)<br>
-&emsp;5.32\. [set_hdr_reference_luminance](#set_hdr_reference_luminance)<br>
-&emsp;5.33\. [set_screen](#set_screen)<br>
-&emsp;5.34\. [set_transparent](#set_transparent)<br>
-&emsp;5.35\. [set_unresizable](#set_unresizable)<br>
-&emsp;5.36\. [set_vsync_mode](#set_vsync_mode)<br>
-&emsp;5.37\. [set_window_centered](#set_window_centered)<br>
-&emsp;5.38\. [set_window_mode](#set_window_mode)<br>
-&emsp;5.39\. [set_window_position](#set_window_position)<br>
-&emsp;5.40\. [set_window_size](#set_window_size)
+&emsp;5.7\. [get_gpu_index](#get_gpu_index)<br>
+&emsp;5.8\. [get_hdr_max_luminance](#get_hdr_max_luminance)<br>
+&emsp;5.9\. [get_hdr_reference_luminance](#get_hdr_reference_luminance)<br>
+&emsp;5.10\. [get_screen](#get_screen)<br>
+&emsp;5.11\. [get_vsync_mode](#get_vsync_mode)<br>
+&emsp;5.12\. [get_window_mode](#get_window_mode)<br>
+&emsp;5.13\. [get_window_position](#get_window_position)<br>
+&emsp;5.14\. [get_window_size](#get_window_size)<br>
+&emsp;5.15\. [has_window_state](#has_window_state)<br>
+&emsp;5.16\. [is_always_on_top](#is_always_on_top)<br>
+&emsp;5.17\. [is_borderless](#is_borderless)<br>
+&emsp;5.18\. [is_hdr_output_requested](#is_hdr_output_requested)<br>
+&emsp;5.19\. [is_transparent](#is_transparent)<br>
+&emsp;5.20\. [is_unresizable](#is_unresizable)<br>
+&emsp;5.21\. [is_window_centered](#is_window_centered)<br>
+&emsp;5.22\. [place_main_window](#place_main_window)<br>
+&emsp;5.23\. [restore_window_state](#restore_window_state)<br>
+&emsp;5.24\. [save_window_state](#save_window_state)<br>
+&emsp;5.25\. [set_always_on_top](#set_always_on_top)<br>
+&emsp;5.26\. [set_borderless](#set_borderless)<br>
+&emsp;5.27\. [set_content_scale_aspect](#set_content_scale_aspect)<br>
+&emsp;5.28\. [set_content_scale_factor](#set_content_scale_factor)<br>
+&emsp;5.29\. [set_content_scale_mode](#set_content_scale_mode)<br>
+&emsp;5.30\. [set_content_scale_stretch](#set_content_scale_stretch)<br>
+&emsp;5.31\. [set_gpu_index](#set_gpu_index)<br>
+&emsp;5.32\. [set_hdr_max_luminance](#set_hdr_max_luminance)<br>
+&emsp;5.33\. [set_hdr_output_requested](#set_hdr_output_requested)<br>
+&emsp;5.34\. [set_hdr_reference_luminance](#set_hdr_reference_luminance)<br>
+&emsp;5.35\. [set_screen](#set_screen)<br>
+&emsp;5.36\. [set_transparent](#set_transparent)<br>
+&emsp;5.37\. [set_unresizable](#set_unresizable)<br>
+&emsp;5.38\. [set_vsync_mode](#set_vsync_mode)<br>
+&emsp;5.39\. [set_window_centered](#set_window_centered)<br>
+&emsp;5.40\. [set_window_mode](#set_window_mode)<br>
+&emsp;5.41\. [set_window_position](#set_window_position)<br>
+&emsp;5.42\. [set_window_size](#set_window_size)
 <!-- /toc -->
 
 ## Description
@@ -135,6 +138,7 @@ window->confirm_changes(); // Keep the new mode and size; saved now.
 | `float` | [get_content_scale_factor](#get_content_scale_factor)() const |
 | `Window.ContentScaleMode` | [get_content_scale_mode](#get_content_scale_mode)() const |
 | `Window.ContentScaleStretch` | [get_content_scale_stretch](#get_content_scale_stretch)() const |
+| `int` | [get_gpu_index](#get_gpu_index)() const |
 | `float` | [get_hdr_max_luminance](#get_hdr_max_luminance)() const |
 | `float` | [get_hdr_reference_luminance](#get_hdr_reference_luminance)() const |
 | `int` | [get_screen](#get_screen)() const |
@@ -158,6 +162,7 @@ window->confirm_changes(); // Keep the new mode and size; saved now.
 | `void` | [set_content_scale_factor](#set_content_scale_factor)(factor: `float`) |
 | `void` | [set_content_scale_mode](#set_content_scale_mode)(mode: `Window.ContentScaleMode`) |
 | `void` | [set_content_scale_stretch](#set_content_scale_stretch)(stretch: `Window.ContentScaleStretch`) |
+| `void` | [set_gpu_index](#set_gpu_index)(index: `int`) |
 | `void` | [set_hdr_max_luminance](#set_hdr_max_luminance)(luminance: `float`) |
 | `void` | [set_hdr_output_requested](#set_hdr_output_requested)(requested: `bool`) |
 | `void` | [set_hdr_reference_luminance](#set_hdr_reference_luminance)(luminance: `float`) |
@@ -189,6 +194,9 @@ Use it for UI that is not under the root window.
 ### content_scale_mode_changed(mode: `Window.ContentScaleMode`)
 
 Emitted once when a changed [`WindowSettings.content_scale_mode`](Class-WindowSettings#content_scale_mode) reached the engine: by [`SettingsServer.apply()`](Class-SettingsServer#apply) (also at startup after the settings file is loaded, and after [`SettingsServer.reset_to_defaults()`](Class-SettingsServer#reset_to_defaults) in `SettingsServer.APPLY_MODE_IMMEDIATE`), [`SettingsServer.apply_with_confirmation()`](Class-SettingsServer#apply_with_confirmation), [`SettingsServer.cancel_confirmation()`](Class-SettingsServer#cancel_confirmation) (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; [`SettingsServer.value_changed`](Class-SettingsServer#value_changed) reports those.
+
+### gpu_index_changed(index: `int`)
+Emitted when [`WindowSettings.gpu_index`](Class-WindowSettings#gpu_index) was applied. It takes effect on the next start.
 
 ### hdr_output_requested_changed(requested: `bool`)
 
@@ -243,6 +251,11 @@ Returns the pending value of [`WindowSettings.content_scale_mode`](Class-WindowS
 `Window.ContentScaleStretch` **get_content_scale_stretch**() const
 
 Returns the pending value of [`WindowSettings.content_scale_stretch`](Class-WindowSettings#content_scale_stretch). See `set_content_scale_stretch()`.
+
+### get_gpu_index
+`int` **get_gpu_index**() const
+
+Returns the pending value of [`WindowSettings.gpu_index`](Class-WindowSettings#gpu_index). See `set_gpu_index()`.
 
 ### get_hdr_max_luminance
 `float` **get_hdr_max_luminance**() const
@@ -358,6 +371,11 @@ Sets [`WindowSettings.content_scale_mode`](Class-WindowSettings#content_scale_mo
 `void` **set_content_scale_stretch**(stretch: `Window.ContentScaleStretch`)
 
 Sets [`WindowSettings.content_scale_stretch`](Class-WindowSettings#content_scale_stretch). Whether the root window scales by fractional or by integer factors (`Window.content_scale_stretch`). The default is `ProjectSettings.display/window/stretch/scale_mode`.
+
+### set_gpu_index
+`void` **set_gpu_index**(index: `int`)
+
+Sets [`WindowSettings.gpu_index`](Class-WindowSettings#gpu_index). Read once while the game starts, so it needs a restart (`restart_required`).
 
 ### set_hdr_max_luminance
 `void` **set_hdr_max_luminance**(luminance: `float`)
