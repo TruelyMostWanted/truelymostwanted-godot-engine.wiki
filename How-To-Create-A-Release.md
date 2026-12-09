@@ -75,7 +75,7 @@ git rev-parse -q --verify refs/tags/truely-0.3.1-godot4.8-rc3  # nothing, or the
 git push origin $(git rev-parse origin/truely-godot-engine):refs/heads/truely-godot-engine-releases
 ```
 - The script reads version and status **from that commit**, builds the tag name and stops if the tag already sits on another commit:
-<!-- embed: truely/release.ps1#L45-L60 -->
+<!-- embed: truely/release.ps1#L45-L61 -->
 ```powershell
 $status = (Get-FileAt 'truely/godot-status.txt').Trim()
 $truely = (Get-FileAt 'truely/version.txt').Trim()
@@ -87,22 +87,23 @@ foreach ($key in 'major', 'minor', 'patch') {
     $v[$key] = [int]$Matches[1]
 }
 $godot = "$($v.major).$($v.minor)" + $(if ($v.patch) { ".$($v.patch)" } else { '' })
-$tag = "truely-v$truely-godot$godot-$status"
+$shown = if ($status -eq 'stable') { '' } elseif ($status -match '^rc(\d*)$') { "RC$($Matches[1])" } else { (Get-Culture).TextInfo.ToTitleCase($status) }
+$tag = "truely-$truely-godot$godot" + $(if ($shown) { "-$status" } else { '' })
 & git rev-parse -q --verify "refs/tags/$tag" *> $null
 if ($LASTEXITCODE -eq 0) {
     $tagged = (& git rev-parse "$tag^{commit}").Trim()
     if ($tagged -ne $sha) { throw "Tag $tag already exists on $($tagged.Substring(0, 7)). Raise truely/version.txt (MINOR for features, PATCH for fixes) first." }
 }
 ```
-<sub>[`truely/release.ps1`, lines 45–60](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/truely/release.ps1#L45-L60)</sub>
+<sub>[`truely/release.ps1`, lines 45–61](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/e5ec6516e8f302498e94780b7a3b07438d7882bb/truely/release.ps1#L45-L61)</sub>
 <!-- /embed -->
 - Then it pushes the commit to the release branch. A plain push, so only a fast-forward works:
-<!-- embed: truely/release.ps1#L63-L64 -->
+<!-- embed: truely/release.ps1#L64-L65 -->
 ```powershell
 & git push origin "${sha}:refs/heads/$ReleaseBranch"
 if ($LASTEXITCODE -ne 0) { throw "Push to $ReleaseBranch failed (not a fast-forward?)." }
 ```
-<sub>[`truely/release.ps1`, lines 63–64](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/truely/release.ps1#L63-L64)</sub>
+<sub>[`truely/release.ps1`, lines 64–65](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/e5ec6516e8f302498e94780b7a3b07438d7882bb/truely/release.ps1#L64-L65)</sub>
 <!-- /embed -->
 
 ## Step 4: Let the workflows run
@@ -114,10 +115,10 @@ on:
     branches: [truely-godot-engine-releases] # truely-godot-engine and feature branches: by hand (workflow_dispatch)
   workflow_dispatch:
 ```
-<sub>[`.github/workflows/runner.yml`, lines 6–9](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/.github/workflows/runner.yml#L6-L9)</sub>
+<sub>[`.github/workflows/runner.yml`, lines 6–9](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/e5ec6516e8f302498e94780b7a3b07438d7882bb/.github/workflows/runner.yml#L6-L9)</sub>
 <!-- /embed -->
 - A green run starts "📦 Truely Release". It builds exactly the commit the CI tested:
-<!-- embed: .github/workflows/truely_release.yml#L24-L29 -->
+<!-- embed: .github/workflows/truely_release.yml#L25-L30 -->
 ```yaml
 on:
   workflow_run:
@@ -126,18 +127,18 @@ on:
     branches: [truely-godot-engine-releases]
   workflow_dispatch:
 ```
-<sub>[`.github/workflows/truely_release.yml`, lines 24–29](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/.github/workflows/truely_release.yml#L24-L29)</sub>
+<sub>[`.github/workflows/truely_release.yml`, lines 25–30](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/e5ec6516e8f302498e94780b7a3b07438d7882bb/.github/workflows/truely_release.yml#L25-L30)</sub>
 <!-- /embed -->
 - It skips the release if only Markdown files and `.agents/` changed since the last tag. Started by hand (*Actions → 📦 Truely Release → Run workflow*), it always releases; options `draft`, `dry_run` (build and pack only) and `ref`.
 - It builds editors (standard and .NET) and export templates for Windows, Linux, macOS, Android, iOS and Web, with `production=yes` and without the SCons cache.
 - Only `stable` becomes "Latest"; every other status is a pre-release:
-<!-- embed: .github/workflows/truely_release.yml#L750-L752 -->
+<!-- embed: .github/workflows/truely_release.yml#L758-L760 -->
 ```yaml
 # Only stable releases become "Latest"; everything else is a pre-release.
 flags="--prerelease --latest=false"
 if [ "$(tr -d '[:space:]' < truely/godot-status.txt)" = "stable" ]; then flags="--latest"; fi
 ```
-<sub>[`.github/workflows/truely_release.yml`, lines 750–752](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/.github/workflows/truely_release.yml#L750-L752)</sub>
+<sub>[`.github/workflows/truely_release.yml`, lines 758–760](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/e5ec6516e8f302498e94780b7a3b07438d7882bb/.github/workflows/truely_release.yml#L758-L760)</sub>
 <!-- /embed -->
 - macOS or iOS runners missing? "📦 Truely Release Update" publishes a finished run's files later, without building again.
 
@@ -158,7 +159,7 @@ if [ "$(tr -d '[:space:]' < truely/godot-status.txt)" = "stable" ]; then flags="
 # the author knows whether they shipped code; without one they are left out. "type: review" and
 # "type: playtest" are always left out.
 ```
-<sub>[`.github/truely/changelog-categories.tsv`, lines 1–11](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/.github/truely/changelog-categories.tsv#L1-L11)</sub>
+<sub>[`.github/truely/changelog-categories.tsv`, lines 1–11](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/e5ec6516e8f302498e94780b7a3b07438d7882bb/.github/truely/changelog-categories.tsv#L1-L11)</sub>
 <!-- /embed -->
 - On top: the Truely version step, the Godot base, the carried Godot PRs, install notes and the full diff link.
 - Test them locally (bash: Git Bash on Windows, the normal shell on Linux/macOS; `gh` logged in): `bash .github/truely/release-notes.sh HEAD <tag> 4.8.beta5 [<previous-tag>]`.
@@ -171,11 +172,11 @@ if [ "$(tr -d '[:space:]' < truely/godot-status.txt)" = "stable" ]; then flags="
 ./truely/pack-release.ps1 -OutDir D:/releases
 ```
 - Reads the name from `<exe> --truely-version` and `<exe> --version`:
-<!-- embed: truely/pack-release.ps1#L129 -->
+<!-- embed: truely/pack-release.ps1#L130 -->
 ```powershell
-$name = "Truely-v$($ref.Truely)_Godot$($ref.Base)_$($ref.Hash)"
+$name = "Truely$($ref.Truely)-Godot$($ref.Base)$(if ($ref.Status) { "-$($ref.Status)" })_$($ref.Hash)"
 ```
-<sub>[`truely/pack-release.ps1`, line 129](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/truely/pack-release.ps1#L129)</sub>
+<sub>[`truely/pack-release.ps1`, line 130](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/e5ec6516e8f302498e94780b7a3b07438d7882bb/truely/pack-release.ps1#L130)</sub>
 <!-- /embed -->
 - Editor zips get a folder with the exe and `._sc_` (self-contained mode). Local `.tpz` hold **Windows templates only**.
 - The script reads Windows builds only. On Linux/macOS, zip the editor folder yourself and pack templates by hand: [How-To-Build-Locally, step 6](How-To-Build-Locally#step-6-install-the-templates).
