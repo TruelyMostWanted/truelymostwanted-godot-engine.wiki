@@ -48,7 +48,7 @@ The Inspector only summarises the catalog. You edit its rows in the CSV Table do
 
 ### As a table
 
-`to_data_table()` returns the catalog as a [DataTable](Data-Tables) and `set_from_data_table()` writes an edited table back. The Data Tables dock edits a catalog with these two methods, the same way it edits any resource that has them.
+`to_data_table()` returns the catalog as a [DataTable](Data-Tables) and `set_from_data_table()` writes an edited table back. The Data Tables dock edits a catalog with these two methods, the same way it edits any resource that has them. Drag a node from the Scene dock or a file from the FileSystem dock onto the table, below the rows, to add a row with its path (a node adds its path relative to the scene root); dropped onto a cell, the value goes into that cell, and a cell that does not take the data adds nothing.
 
 - All columns are `String`: `key`, `context`, `plural` (`type` in a resource catalog), one column per locale, `notes`, and `_<name>` for every other note column.
 - A key with plural forms continues in extra rows with the same `key` and `context` and `plural` = `1`, `2`, and so on. The first row of the key holds the plural key.
