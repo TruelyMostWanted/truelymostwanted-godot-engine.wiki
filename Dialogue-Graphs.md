@@ -392,6 +392,31 @@ Ref<AudioStream> stream = line->load_voice();
 subtitle_label->set_subtitle(line->to_subtitle(3.0));
 ```
 
+### Subtitle file per line
+
+A line can run from a text-only subtitle file with several speakers, with no audio. Set `subtitle_path` (`.srt` or `.vtt`, loaded when the line is shown). Without a recorded voice, `FlowGraphPlayer` plays the file on its own clock and shows it on `FlowGraphPlayer.subtitle_player` (a `SubtitlePlayer` without `sync_node`). Each segment is spoken with the `tts_persona` of its `SubtitleSegment.speaker`; the times of the file decide, and when speaking takes longer, the next segment waits for `utterance_ended`. The line ends after the last segment, then `advance_delay` applies. Without a speech engine the segments stay text only. `load_subtitle()` returns the subtitle in this order: the voice's subtitle, then `subtitle_path`, then `to_subtitle()`.
+
+**GDScript**
+```gdscript
+line.subtitle_path = "res://dialogue/shop_intro.srt"
+player.subtitle_player = ^"SubtitlePlayer"
+var subtitle := line.load_subtitle()
+```
+
+**C#**
+```csharp
+line.SubtitlePath = "res://dialogue/shop_intro.srt";
+player.SubtitlePlayer = "SubtitlePlayer";
+Subtitle subtitle = line.LoadSubtitle();
+```
+
+**C++ (GDExtension)**
+```cpp
+line->set_subtitle_path("res://dialogue/shop_intro.srt");
+player->set_subtitle_player(NodePath("SubtitlePlayer"));
+Ref<Subtitle> subtitle = line->load_subtitle();
+```
+
 ### Auto-advance
 
 `advance_mode` is `ADVANCE_MODE_INPUT` (wait for `advance()`, the default) or `ADVANCE_MODE_AFTER_VOICE`: the line continues `advance_delay` seconds after its voice ends. A line without voice waits only `advance_delay`. The end of the voice is known when `voice_player` voices the line; without it only `advance_delay` counts. A looping voice never ends, so the line waits for `advance()`. `advance()` still continues at once.
