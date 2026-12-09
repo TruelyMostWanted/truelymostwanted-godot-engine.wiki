@@ -23,7 +23,7 @@ After [Version 0.3.2](Planned-Version-0.3.2)
 &emsp;3.1\. [Fix silent reads of res:// files missing from the export](#fix-silent-reads-of-res-files-missing-from-the-export)<br>
 &emsp;3.2\. [`HTTPRequest` and `HTTPResponse` as resources](#httprequest-and-httpresponse-as-resources)<br>
 4\. [2D](#2d)<br>
-&emsp;4.1\. [Shared tile cells and graphs as resources](#shared-tile-cells-and-graphs-as-resources)<br>
+&emsp;4.1\. [`TileMapLayer`: shared cells and path graphs as resources](#tilemaplayer-shared-cells-and-path-graphs-as-resources)<br>
 &emsp;4.2\. [Many sprites with Y-sort](#many-sprites-with-y-sort)<br>
 5\. [Physics (2D and 3D)](#physics-2d-and-3d)<br>
 &emsp;5.1\. [Bake static 2D colliders into chunks](#bake-static-2d-colliders-into-chunks)<br>
@@ -104,7 +104,7 @@ Maybe make [`HTTPRequest`](Class-HTTPRequest) and [`HTTPResponse`](Class-HTTPRes
 
 ## 2D
 
-### Shared tile cells and graphs as resources
+### `TileMapLayer`: shared cells and path graphs as resources
 
 Split data from the node that renders it:
 
