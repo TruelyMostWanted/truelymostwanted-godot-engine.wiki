@@ -27,6 +27,8 @@ An `InputIconTheme` is a resource with one `Texture2D` per value: keys, the 9 mo
 
 In the FileSystem dock: **New Resource > InputIconTheme**. The Inspector shows one slot per value, grouped as **Keyboard**, **Mouse**, **Gamepad Buttons** and **Gamepad Axes**; drag the images of a prompt pack (for example a CC0 pack) onto the slots. Only filled slots are saved.
 
+A new theme made in the editor (Inspector **New InputIconTheme** or FileSystem **New Resource**) starts with the icons of the Input Map as `DPITexture`s that keep their SVG text: the four fallback icons (`Keyboard`, `Mouse`, `JoyButton`, `JoyAxis`) and the 9 mouse button icons. They are saved in the `.tres` and exported with it. Replace a slot like any other, clear it with one click, or extract one with **Make Unique** or **Save As** on the icon. The editor's `KeyboardPhysical` and `KeyboardLabel` icons get no slot. The SVGs are the dark editor theme's colors. A theme made in code (`InputIconTheme.new()`) stays empty: the editor icons are not part of export templates.
+
 ![Inspector of an InputIconTheme: the Fallback group and the first keyboard slots](images/Input-Icons/insp-input-icon-set.png)
 
 From code:
