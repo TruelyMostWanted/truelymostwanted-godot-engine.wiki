@@ -130,7 +130,7 @@ data->connect("generated", callable_mp(this, &MyTool::_on_generated));
 - `AudioWaveformTexture` draws the waveform into an image, like `NoiseTexture2D`: set `stream`, `width` and `height`.
 - `mode`: `MODE_WAVEFORM` draws the peaks around a centre line, `MODE_VOLUME` the RMS volume as bars from the bottom.
 - `channels`: `CHANNELS_MIXED` draws one waveform, `CHANNELS_SEPARATE` one band per channel (left on top).
-- `color`, `background_color` (transparent by default), `begin_time` and `end_time` (0 = up to the end) choose the look and the part.
+- `color`, `background_color` (transparent by default), `start_time` and `end_time` (0 = up to the end) choose the look and the part.
 - The stream decodes once in the background; `changed` is emitted when the image is ready. Other settings only draw again.
 - A saved `.tres` keeps only the settings; the image is generated again on load.
 

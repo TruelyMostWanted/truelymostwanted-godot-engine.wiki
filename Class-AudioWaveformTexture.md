@@ -23,7 +23,7 @@ A texture that shows the waveform of an `AudioStream`, like `NoiseTexture2D`. Gu
 | ChannelLayout | `channels` | `CHANNELS_MIXED` |
 | Color | `color` | `Color(1, 1, 1, 1)` |
 | Color | `background_color` | `Color(0, 0, 0, 0)` |
-| float | `begin_time` | `0.0` |
+| float | `start_time` | `0.0` |
 | float | `end_time` | `0.0` |
 
 ## Enumerations
@@ -36,7 +36,7 @@ A texture that shows the waveform of an `AudioStream`, like `NoiseTexture2D`. Gu
 - `stream`: decoded once in the background by `AudioWaveformData`; a new stream decodes again.
 - `width`, `height`: the size in pixels, 1 or more. Each column covers an equal part of the time range.
 - `color`: drawn over `background_color`.
-- `begin_time`, `end_time`: the drawn part in seconds; `end_time` `0.0` = up to the end.
+- `start_time`, `end_time`: the drawn part in seconds; `end_time` `0.0` = up to the end.
 - `changed`: emitted when the image is ready. Until then the texture is an empty placeholder and `get_image()` returns `null`.
 - Saving: only the settings; the image is generated again on load.
 - No stream or a stream without a length (`AudioStreamGenerator`): an image of `background_color` only, no error.
