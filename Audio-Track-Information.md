@@ -59,7 +59,7 @@ If the `.import` file cannot be written (read-only, locked), an error toast list
 ## Override a tag in the Import dock
 
 1. Select the file in the FileSystem dock and open the **Import** dock (next to the Scene dock).
-2. Scroll to the group **Info**. **Read File Tags** off stores no track info at all; the other fields override the value from the file, and an empty text or `0` keeps the value from the file. The text fields show the value read from the file as gray placeholder text, so you can see what an empty field stands for (the number fields cannot show a placeholder; the Inspector shows their values). **Cover** takes the path of an image or texture that replaces the cover of the file. Type `Midnight Roads (Remastered)` into **Album**, for example.
+2. Scroll to the group **Info**. **Read File Tags** off stores no track info at all; the other fields override the value from the file, and an empty text or `0` keeps the value from the file. Every field shows the value read from the file as gray placeholder text, so you can see what an empty field stands for; this includes the number fields (track, disc and year), which take a whole number. With several files selected, the placeholders are those of the first file. **Cover** takes the path of an image or texture that replaces the cover of the file. Type `Midnight Roads (Remastered)` into **Album**, for example.
 
    ![Import dock of night_drive.wav, scrolled to the Info group: Read File Tags checked, empty Title, Artist, Album, Album Artist, number fields at 0, Genre, Composer, Copyright, Comment and Subtitle Path](images/Audio-Track-Information/import-dock-info.png)
 
@@ -400,7 +400,7 @@ Details for MP3: `TRCK` and `TPOS` can be `n/total`. For `COMM`, the frame witho
 
 - `info/read_file_tags`: `false` stores no track info at all.
 - `info/title`, `artist`, `album`, `album_artist`, `genre`, `composer`, `copyright`, `comment`: Override text. Empty keeps the value from the file.
-- `info/track_number`, `track_count`, `disc_number`, `disc_count`, `year`: Override number. `0` keeps the value from the file.
+- `info/track_number`, `track_count`, `disc_number`, `disc_count`, `year`: Override number, typed as text in the Import dock so it can show the file value as placeholder. Empty or `0` keeps the value from the file; text that is not a whole number prints a warning on import and keeps the value from the file. An integer stored by the Inspector or an older `.import` file works too.
 - `info/cover`: Path or `uid://` of an image (`.png`, `.jpg`, `.webp`, `.svg`, `.bmp`, `.tga`) or a `Texture2D` resource that replaces the cover. A PNG, JPEG or WebP file is stored as it is in `cover_data`. SVG, BMP and TGA files are decoded (also in `--headless --import`) and textures read from their image, both stored as PNG. Empty keeps the cover of the file.
 
 Overrides live in the `.import` file, so they survive re-imports. The Inspector edits them too ([Edit the track information in the Inspector](#edit-the-track-information-in-the-inspector)).
