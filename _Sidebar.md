@@ -1,61 +1,18 @@
 **[Home](Home)**
 
-### Guide: How To Develop Godot
-
-**Getting the engine**
-- [Building](Building)
-- [Releases](Releases)
-- [BUILDING.md](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/BUILDING.md)
-- [GLOSSARY.md](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/GLOSSARY.md)
-
-**Change the engine**
-- Start here
-  - [Go Fork Yourself! (your own Godot fork)](Go-Fork-Yourself)
-  - [Build locally (editor, C#, templates)](How-To-Build-Locally)
-  - [Develop a feature from A to Z](How-To-Develop-A-Feature)
-- Classes and code
-  - [Choose a class kind: Node, Resource, RefCounted or Object](How-To-Nodes-And-Resources)
-  - [Add a Resource](How-To-Add-A-Resource)
-  - [Add a Node](How-To-Add-A-Node)
-  - [Add a RefCounted (state, results, handles)](How-To-Add-A-RefCounted)
-  - [What is a Variant, and how do you extend it?](How-To-Understand-Variant)
-  - [Add a server (singleton)](How-To-Add-A-Server)
-  - [Add a module](How-To-Add-A-Module)
-  - [Add a file format (loader and saver)](How-To-Add-A-File-Format)
-  - [Add a GUI Control](How-To-Add-A-GUI-Control)
-  - [Change or deprecate an API](How-To-Change-And-Deprecate-API)
-- Editor
-  - [Add a dock](How-To-Add-A-Dock)
-  - [Add a main screen tab](How-To-Add-A-Main-Screen-Tab)
-  - [Change the Inspector of a Resource](How-To-Customize-The-Inspector)
-  - [Add an importer or a context menu entry](How-To-Add-An-Importer-And-Context-Menu)
-  - [Add icons and theme items](How-To-Add-Icons-And-Theme)
-- Settings
-  - [Add a Project Setting](How-To-Add-Project-Settings)
-  - [Add an Editor Setting or shortcut](How-To-Add-Editor-Settings)
-- Check, document, ship
-  - [Test and check before a merge](How-To-Test-And-Check)
-  - [Update the documentation](How-To-Update-Documentation)
-  - [Sync with Godot](How-To-Sync-With-Godot)
-  - [Create a release](How-To-Create-A-Release)
-
-**Contributing**
-- [Issue Symbols](Issue-Symbols)
-- [Design-Decisions](Design-Decisions)
-- [Template-Guide](Template-Guide)
-- [Template-Class-Reference](Template-Class-Reference)
-- [Tracker #32](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/32)
-
 ### Guide: New Features
 
+
+**What's New?**
+- [Version 0.3.1](Whats-New-0.3.1)
+- [Version 0.3.0](Whats-New-0.3.0)
+- [Version 0.2.2](Whats-New-0.2.2)
+- [Version 0.2.1](Whats-New-0.2.1)
+- [Version 0.2.0](Whats-New-0.2.0)
+- [Version 0.1.0](Whats-New-0.1.0)
+
+**Overview**
 - [Features overview](Features-Overview)
-  - What's New:
-    - [0.3.1](Whats-New-0.3.1)
-    - [0.3.0](Whats-New-0.3.0)
-    - [0.2.2](Whats-New-0.2.2)
-    - [0.2.1](Whats-New-0.2.1)
-    - [0.2.0](Whats-New-0.2.0)
-    - [0.1.0](Whats-New-0.1.0)
 
 **Paths and files**
 - [Path prefixes](Path-Prefixes)
@@ -220,7 +177,8 @@
 **Editor**
 - [Folder Colors](Folder-Colors)
 
-### ClassRef (Class Reference)
+### Class Reference
+
 
 - [AccessibilityColorScheme](Class-AccessibilityColorScheme)
 - [AccessibilitySettings](Class-AccessibilitySettings)
@@ -512,3 +470,50 @@
 - [YAML](Class-YAML)
 - [YAMLReader](Class-YAMLReader)
 - [YAMLWriter](Class-YAMLWriter)
+
+### Dev Guide: How To Develop Features
+
+
+**Getting the engine**
+- [Building](Building)
+- [Releases](Releases)
+- [BUILDING.md](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/BUILDING.md)
+- [GLOSSARY.md](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/GLOSSARY.md)
+
+**Change the engine**
+- Start here
+  - [Go Fork Yourself! (your own Godot fork)](Go-Fork-Yourself)
+  - [Build locally (editor, C#, templates)](How-To-Build-Locally)
+  - [Develop a feature from A to Z](How-To-Develop-A-Feature)
+- Classes and code
+  - [Choose a class kind: Node, Resource, RefCounted or Object](How-To-Nodes-And-Resources)
+  - [Add a Resource](How-To-Add-A-Resource)
+  - [Add a Node](How-To-Add-A-Node)
+  - [Add a RefCounted (state, results, handles)](How-To-Add-A-RefCounted)
+  - [What is a Variant, and how do you extend it?](How-To-Understand-Variant)
+  - [Add a server (singleton)](How-To-Add-A-Server)
+  - [Add a module](How-To-Add-A-Module)
+  - [Add a file format (loader and saver)](How-To-Add-A-File-Format)
+  - [Add a GUI Control](How-To-Add-A-GUI-Control)
+  - [Change or deprecate an API](How-To-Change-And-Deprecate-API)
+- Editor
+  - [Add a dock](How-To-Add-A-Dock)
+  - [Add a main screen tab](How-To-Add-A-Main-Screen-Tab)
+  - [Change the Inspector of a Resource](How-To-Customize-The-Inspector)
+  - [Add an importer or a context menu entry](How-To-Add-An-Importer-And-Context-Menu)
+  - [Add icons and theme items](How-To-Add-Icons-And-Theme)
+- Settings
+  - [Add a Project Setting](How-To-Add-Project-Settings)
+  - [Add an Editor Setting or shortcut](How-To-Add-Editor-Settings)
+- Check, document, ship
+  - [Test and check before a merge](How-To-Test-And-Check)
+  - [Update the documentation](How-To-Update-Documentation)
+  - [Sync with Godot](How-To-Sync-With-Godot)
+  - [Create a release](How-To-Create-A-Release)
+
+**Contributing**
+- [Issue Symbols](Issue-Symbols)
+- [Design-Decisions](Design-Decisions)
+- [Template-Guide](Template-Guide)
+- [Template-Class-Reference](Template-Class-Reference)
+- [Tracker #32](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/32)
