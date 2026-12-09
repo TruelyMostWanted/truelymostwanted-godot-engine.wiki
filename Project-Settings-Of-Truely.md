@@ -103,6 +103,7 @@ Only settings our fork adds were renamed. Godot's own settings keep their names.
 When `project.godot` or `override.cfg` is loaded, every old name is moved to its new name. The next save writes only the new name.
 
 - A new name that the project already sets to something other than its default keeps its value; the old one is dropped.
+- An override file (`override.cfg` or a custom one) loads after `project.godot`: its old names win over the new names of the project. A `project.binary` of an earlier build is migrated the same way.
 - Feature overrides move with their setting: `name.web` becomes `new_name.web`.
 - New renames are added at the end of the table; entries are never removed, so an old project moves in one step.
 
