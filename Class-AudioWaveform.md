@@ -1,0 +1,53 @@
+# AudioWaveform
+
+Inherits: `Control`
+
+A control that draws the waveform of an `AudioStream` or of an audio player. Guide: [Audio Waveform](Audio-Waveform).
+
+<!-- toc -->
+**Contents**
+
+1\. [Properties](#properties)<br>
+2\. [Signals](#signals)<br>
+3\. [Theme items](#theme-items)<br>
+4\. [Descriptions](#descriptions)
+<!-- /toc -->
+
+## Properties
+
+| Type | Name | Default |
+|---|---|---|
+| float | `end_time` | `0.0` |
+| int | `frames_per_peak` | `20` |
+| bool | `mirror` | `false` |
+| NodePath | `player` | `NodePath("")` |
+| bool | `seek_on_click` | `true` |
+| bool | `show_playhead` | `true` |
+| float | `start_time` | `0.0` |
+| AudioStream | `stream` | `null` |
+
+## Signals
+
+- `position_clicked(time: float)`: the waveform was clicked with the left mouse button; `time` in seconds.
+
+## Theme items
+
+| Type | Name | Default |
+|---|---|---|
+| Color | `played_color` | `Color(0.44, 0.73, 0.98, 1)` |
+| Color | `playhead_color` | `Color(1, 1, 1, 1)` |
+| Color | `waveform_color` | `Color(0.875, 0.875, 0.875, 1)` |
+| StyleBox | `background` | flat, dark |
+
+## Descriptions
+
+- `end_time`: where the drawn part ends, in seconds; `0.0` is the end of the stream.
+- `frames_per_peak`: frames per peak; smaller is more detail and more memory; a change generates again.
+- `mirror`: symmetric around the center line.
+- `player`: `AudioStreamPlayer`, `AudioStreamPlayer2D` or `AudioStreamPlayer3D`; wins over `stream`, follows its position.
+- `seek_on_click`: a left click seeks the player; `position_clicked` is emitted either way.
+- `show_playhead` (getter `is_playhead_shown()`): a line at the player's position.
+- `start_time`: where the drawn part starts, in seconds.
+- `stream`: drawn when no player is set.
+
+C++ header: `scene/gui/audio_waveform.h`.

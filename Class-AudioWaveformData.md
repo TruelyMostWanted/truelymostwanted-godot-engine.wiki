@@ -1,0 +1,37 @@
+# AudioWaveformData
+
+Inherits: `RefCounted`
+
+Min/max peaks of an `AudioStream`, generated in the background. Guide: [Audio Waveform](Audio-Waveform).
+
+<!-- toc -->
+**Contents**
+
+1\. [Methods](#methods)<br>
+2\. [Signals](#signals)<br>
+3\. [Descriptions](#descriptions)
+<!-- /toc -->
+
+## Methods
+
+| Return | Method |
+|---|---|
+| AudioWaveformData | `create(stream: AudioStream, frames_per_peak: int = 20)` static |
+| float | `get_length()` const |
+| float | `get_max(from: float, to: float)` const |
+| float | `get_min(from: float, to: float)` const |
+| bool | `is_ready()` const |
+
+## Signals
+
+- `generated()`: the generation is done (main thread).
+
+## Descriptions
+
+- `create(stream, frames_per_peak)`: starts the generation; `null` for a `null` stream or `frames_per_peak` below 1.
+- `get_length()`: length in seconds; `0.0` for streams without a length (ready at once, no error).
+- `get_max(from, to)`, `get_min(from, to)`: highest and lowest sample in the range, -1 to 1; `0.0` where nothing is generated yet.
+- `is_ready()`: the generation is done.
+- Threads: a `WorkerThreadPool` task; without threads (Web) about 4 ms per frame on the main thread.
+
+C++ header: `scene/audio/audio_waveform_data.h`.
