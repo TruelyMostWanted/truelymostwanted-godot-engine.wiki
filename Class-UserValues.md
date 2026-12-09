@@ -1,0 +1,52 @@
+# UserValues
+
+Inherits: Resource
+
+A copy of the small values a game keeps between runs. See [User Values](User-Values) for the guide.
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Properties](#properties)<br>
+3\. [Example](#example)
+<!-- /toc -->
+
+## Description
+
+- Holds the values of [UserValuesServer](Class-UserValuesServer) as one dictionary: key to value.
+- `UserValuesServer.get_values()` returns a copy as this resource, for example to show or compare all values.
+- Changing it does not change the stored values. Use `UserValuesServer.set_value()` for that.
+
+## Properties
+
+| Type | Name | Default | Description |
+|---|---|---|---|
+| `Dictionary[String, Variant]` | `values` | `{}` | The values by key. Every `Variant` type without objects. |
+
+## Example
+
+**GDScript**
+```gdscript
+var user_values: UserValues = UserValuesServer.get_values()
+for key in user_values.values:
+	print(key, " = ", user_values.values[key])
+```
+
+**C#**
+```csharp
+UserValues userValues = UserValuesServer.GetValues();
+foreach (var (key, value) in userValues.Values)
+{
+	GD.Print(key, " = ", value);
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<UserValues> user_values = UserValuesServer::get_singleton()->get_values();
+Dictionary values = user_values->get_values();
+for (const Variant &key : values.keys()) {
+	UtilityFunctions::print(key, " = ", values[key]);
+}
+```
