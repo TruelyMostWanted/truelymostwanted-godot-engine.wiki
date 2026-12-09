@@ -45,7 +45,7 @@ A control that draws the waveform of an `AudioStream` or of an audio player. Gui
 - `frames_per_peak`: frames per peak; smaller is more detail and more memory; a change generates again.
 - `mirror`: symmetric around the center line.
 - `player`: `AudioStreamPlayer`, `AudioStreamPlayer2D` or `AudioStreamPlayer3D`; wins over `stream`, follows its position.
-- `seek_on_click`: a left click seeks the player; `position_clicked` is emitted either way.
+- `seek_on_click`: a left click seeks a playing player; `position_clicked` is emitted either way.
 - `show_playhead` (getter `is_playhead_shown()`): a line at the player's position.
 - `start_time`: where the drawn part starts, in seconds.
 - `stream`: drawn when no player is set.

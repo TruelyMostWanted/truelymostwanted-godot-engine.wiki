@@ -59,7 +59,7 @@ waveform->set_player(waveform->get_path_to(music));
 ## Reacting to a click
 
 - A left click emits `position_clicked(time)` with the clicked time in seconds.
-- With `seek_on_click` (on by default) the click also seeks the player.
+- With `seek_on_click` (on by default) the click also seeks a playing player (a stopped player does not move).
 
 ```gdscript
 waveform.position_clicked.connect(func(time: float) -> void: print("Clicked at ", time, " s"))
