@@ -26,9 +26,9 @@ Keep small values of a game between runs: "tutorial seen", the last save slot, a
 - `UserValuesServer` is an engine singleton. It holds the values by key (`String`) and saves them in `user://user_values.bin`.
 - Options the player sees belong in a settings server ([Settings Servers](Settings-Servers)), large game states in save files.
 - The values load on the first call, or at the start of a running game, before the autoloads.
-- A change marks the file dirty. The server saves at the end of that frame and when the game quits.
+- A change marks the file dirty. The server saves at the end of that frame, at most once per second, and when the game quits.
 - The file is written whole to `user_values.bin.tmp`, which then replaces the old file. A failed write leaves the old file.
-- A file that fails to load (wrong `encryption_key`, damaged, holds objects) is never overwritten: an error names it, it is renamed to `user_values.bin.bad` (an older one is replaced) and the values start empty.
+- A file that fails to load (wrong `encryption_key`, damaged or cut off, holds objects, over `max_size_kb`) is never overwritten: an error names it, it is renamed to `user_values.bin.bad` (an older one is replaced) and the values start empty.
 - Call it from the main thread.
 
 ## Store and read a value
@@ -88,7 +88,7 @@ user_values->set_value("unlocked_levels", Array::make(1, 2, 3));
 UtilityFunctions::print("Keys: ", user_values->get_keys());
 ```
 
-Arrays and dictionaries are stored and returned as copies. Changing a returned array does not change the stored value: set it again with `set_value()`.
+Arrays and dictionaries are stored and returned as copies. A typed and an untyped array with the same content are different values. Changing a returned array does not change the stored value: set it again with `set_value()`.
 
 ## React to changes
 
@@ -136,7 +136,7 @@ UtilityFunctions::print("All values: ", all_values->get_values());
 
 ## Save now
 
-The server saves on its own at the end of a frame with changes and on quit. `save()` writes the file at once, for example before a risky step. It returns `ERR_FILE_CANT_WRITE` if the file cannot be written; the old file then stays.
+The server saves on its own at the end of a frame with changes (at most once per second) and on quit. `save()` writes the file at once, for example before a risky step. It returns `ERR_FILE_CANT_WRITE` if the file cannot be written; the old file then stays.
 
 **GDScript**
 ```gdscript
@@ -194,14 +194,14 @@ Store the path or the id of a resource instead of the resource.
 
 | Project setting | Default | Description |
 |---|---|---|
-| `application/user_values/max_size_kb` | `2048` | Largest size of all values together, measured as their encoded size. A `set_value()` that would grow the values over it fails with `ERR_OUT_OF_MEMORY` and changes nothing. A smaller value always fits. |
+| `application/user_values/max_size_kb` | `2048` | Largest size of all values together, measured as their encoded size. A `set_value()` that would grow the values over it fails with `ERR_OUT_OF_MEMORY` and changes nothing. A smaller value always fits. A file over it does not load and is renamed to `user_values.bin.bad`. |
 | `application/user_values/encryption_key` | `""` | If set, the file is encrypted with this key (`FileAccessEncrypted`). |
 
 The encryption protects the values against simple editing, not against cheating: the key is part of the exported game. A file written with another key, or without a key, does not load: an error names it, it is renamed to `user_values.bin.bad` and the values start empty. The next save writes a fresh file with the current key; the old values stay in the `.bad` file.
 
 ## Debugger view
 
-While a game runs from the editor, the debugger has a **User Values** tab. It shows key, type and value of every value, read-only. The game sends the values at its start and at the end of every frame with changes.
+While a game runs from the editor, the debugger has a **User Values** tab. It shows key, type and value of every value, read-only. The game sends the values at its start and after changes, at most twice per second.
 
 ## Further
 

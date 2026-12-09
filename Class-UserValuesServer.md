@@ -19,8 +19,8 @@ Engine singleton that keeps small values of a game between runs, like "tutorial 
 - Holds the values by key (`String`). A value can be every `Variant` type without objects.
 - Refuses objects and resources, `RID`, `Callable` and `Signal`, also inside arrays and dictionaries. The file is read without objects, so a changed file cannot load code.
 - Saves one binary file, `user://user_values.bin`. It is written whole to `user_values.bin.tmp`, which then replaces the old file; a failed write leaves the old file.
-- A file that fails to load (wrong key, damaged, holds objects) is renamed to `user_values.bin.bad` (an older one is replaced) with an error, and the values start empty. It is never overwritten.
-- Saves at the end of a frame with changes and on quit. `save()` saves at once.
+- A file that fails to load (wrong key, damaged or cut off, holds objects, over `max_size_kb`) is renamed to `user_values.bin.bad` (an older one is replaced) with an error, and the values start empty. It is never overwritten.
+- Saves at the end of a frame with changes, at most once per second, and on quit. `save()` saves at once.
 - Loads the values on the first call, or at the start of a running game, before the autoloads.
 - While a game runs from the editor, the debugger shows the values in the **User Values** tab (read-only).
 - Main thread only.
