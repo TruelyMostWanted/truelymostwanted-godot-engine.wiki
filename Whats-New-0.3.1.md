@@ -243,4 +243,4 @@ Files are listed in the [Release post](https://github.com/TruelyMostWanted/truel
 
 Report bugs on the [issues page](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues).
 
-← [Version 0.3.0](Whats-New-0.3.0)
+← [Version 0.3.0](Whats-New-0.3.0) · [Planned: Version 0.3.2](Planned-Version-0.3.2) →
