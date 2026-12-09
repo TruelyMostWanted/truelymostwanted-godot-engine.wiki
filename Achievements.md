@@ -270,7 +270,7 @@ table.SetCell(0, table.FindColumn("conditions"), "kills >= 10; distance > 5000")
 achievements.SetFromDataTable(table);
 ```
 
-![A conditions cell whose text does not parse, shown in the warning color](images/Achievements/data-tables-warning-cell.png)
+![After an edit of the conditions cell with a text that does not parse, the cell shows the kept value again and the status bar says that the edit was not applied](images/Achievements/data-tables-warning-cell.png)
 
 ![Two rows with the id "slayer": the second cell is marked and the status line says "1 issue: hover a marked cell"](images/Achievements/data-tables-duplicate-id.png)
 
