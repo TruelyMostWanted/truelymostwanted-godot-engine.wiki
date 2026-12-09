@@ -114,7 +114,7 @@ graph->update_cells(changed);
 | `bool` | [_is_cell_blocked](#_is_cell_blocked)(cell: `Vector2i`, tile_data: `TileData`) virtual const |
 | `int` | [cell_to_point_id](#cell_to_point_id)(cell: `Vector2i`) static |
 | `TileMapPathGraph` | [create](#create)(layer: `TileMapLayer`, options: `TileMapPathGraphOptions` = `null`) static |
-| `void` | [draw_debug](#draw_debug)(canvas_item: `RID`, cells: `Rect2i` = `Rect2i(0, 0, 0, 0)`, blocked_color: `Color` = `Color(1, 0.2, 0.1, 0.5)`, cost_color: `Color` = `Color(1, 0.8, 0, 0.5)`) const |
+| `void` | [draw_debug](#draw_debug)(canvas_item: `RID`, cells: `Rect2i` = `Rect2i(0, 0, 0, 0)`, blocked_color: `Color` = `Color(1, 0.1, 0.1, 0.6)`, cost_color: `Color` = `Color(1, 0.8, 0, 0.5)`, walkable_color: `Color` = `Color(0.2, 0.9, 0.3, 0.25)`) const |
 | `AStar2D` | [get_astar](#get_astar)() const |
 | `AStarGrid2D` | [get_astar_grid](#get_astar_grid)() const |
 | `Backend` | [get_backend](#get_backend)() const |
@@ -137,7 +137,7 @@ graph->update_cells(changed);
 
 ### updated()
 
-Emitted after `update_all()`, `update_cells()` and `set_cell_neighbors()`, and once per automatic update with [`auto_update`](Class-TileMapPathGraphOptions#auto_update), for example to redraw a debug overlay.
+Emitted after `update_all()`, `update_cells()` and `set_cell_neighbors()`, for example to redraw a debug overlay.
 
 ## Enumerations
 
@@ -201,9 +201,9 @@ Returns the [AStar2D](https://docs.godotengine.org/en/stable/classes/class_astar
 Creates a graph for `layer` with `options` (default options if `null`) and builds it with `update_all()`. For a subclass with overridden virtuals, use `new()`, `set_layer()` and `update_all()` instead.
 
 ### draw_debug
-`void` **draw_debug**(canvas_item: `RID`, cells: `Rect2i` = `Rect2i(0, 0, 0, 0)`, blocked_color: `Color` = `Color(1, 0.2, 0.1, 0.5)`, cost_color: `Color` = `Color(1, 0.8, 0, 0.5)`) const
+`void` **draw_debug**(canvas_item: `RID`, cells: `Rect2i` = `Rect2i(0, 0, 0, 0)`, blocked_color: `Color` = `Color(1, 0.1, 0.1, 0.6)`, cost_color: `Color` = `Color(1, 0.8, 0, 0.5)`, walkable_color: `Color` = `Color(0.2, 0.9, 0.3, 0.25)`) const
 
-Draws the graph into `canvas_item` for debugging: blocked cells are filled with `blocked_color`, walkable cells are shaded with `cost_color` by cost. The alpha of `cost_color` is scaled from `0` for the cheapest drawn cell to its full value for the most expensive one; if all drawn cells cost the same, none is shaded. Each cell is drawn with the tile shape of the [TileSet](Class-TileSet).
+Draws the graph into `canvas_item` for debugging: blocked cells are filled with `blocked_color`, walkable cells are filled with `walkable_color` and shaded towards `cost_color` by cost: the cheapest drawn cell gets `walkable_color`, the most expensive one `cost_color`, in between the colors are mixed (alpha included). If all drawn cells cost the same, they all get `walkable_color`. A color with alpha `0` draws nothing for its cells. Each cell is drawn with the tile shape of the [TileSet](Class-TileSet).
 
 Only the cells of `cells` inside `get_region()` are drawn; an empty `cells` draws the whole region. On large maps, pass the cells on screen. The geometry is in local coordinates of the layer and is added in one `RenderingServer.canvas_item_add_triangle_array()` call; the canvas item is not cleared first. Draws nothing before the first `update_all()`.
 
@@ -303,12 +303,12 @@ Returns the bit of `neighbor` in a cell mask for the tile shape of the [TileSet]
 ### get_point_path
 `PackedVector2Array` **get_point_path**(from: `Vector2i`, to: `Vector2i`, allow_partial_path: `bool` = `false`)
 
-Like `get_cell_path()`, but returns the centers of the cells as local positions of the layer ([`TileMapLayer.map_to_local()`](https://docs.godotengine.org/en/latest/classes/class_tilemaplayer.html#class-tilemaplayer-method-map-to-local)).
+Like `get_cell_path()`, but returns the centers of the cells as local positions of the layer ([`TileMapLayer.map_to_local()`](Class-TileMapLayer#map_to_local)).
 
 ### get_region
 `Rect2i` **get_region**() const
 
-Returns the cells covered by the graph: the used rect of the layer at the last build ([`TileMapLayer.get_used_rect()`](https://docs.godotengine.org/en/latest/classes/class_tilemaplayer.html#class-tilemaplayer-method-get-used-rect)). Grows when `update_cells()` gets a painted cell outside of it.
+Returns the cells covered by the graph: the used rect of the layer at the last build ([`TileMapLayer.get_used_rect()`](Class-TileMapLayer#get_used_rect)). Grows when `update_cells()` gets a painted cell outside of it.
 
 ### is_cell_blocked
 `bool` **is_cell_blocked**(cell: `Vector2i`) const

@@ -14,8 +14,10 @@ Node for 2D tile-based maps.
 3\. [Methods](#methods)<br>
 4\. [Properties](#properties)<br>
 5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [disabled_physics_quadrants](#disabled_physics_quadrants)<br>
-&emsp;5.2\. [disabled_rendering_quadrants](#disabled_rendering_quadrants)<br>
+&emsp;5.1\. [debug_show_neighbors](#debug_show_neighbors)<br>
+&emsp;5.2\. [debug_show_path](#debug_show_path)<br>
+&emsp;5.3\. [disabled_physics_quadrants](#disabled_physics_quadrants)<br>
+&emsp;5.4\. [disabled_rendering_quadrants](#disabled_rendering_quadrants)<br>
 6\. [Method Descriptions](#method-descriptions)<br>
 &emsp;6.1\. [convert_cell_coordinates](#convert_cell_coordinates)<br>
 &emsp;6.2\. [get_physics_quadrant_at](#get_physics_quadrant_at)<br>
@@ -64,10 +66,22 @@ On a Y-sorted layer, `rendering_quadrant_size` splits the rows by x into pieces 
 
 | Type | Name | Default |
 |---|---|---|
+| `bool` | [debug_show_neighbors](#debug_show_neighbors) | `false` |
+| `bool` | [debug_show_path](#debug_show_path) | `false` |
 | `Array[Vector2i]` | [disabled_physics_quadrants](#disabled_physics_quadrants) | `[]` |
 | `Array[Vector2i]` | [disabled_rendering_quadrants](#disabled_rendering_quadrants) | `[]` |
 
 ## Property Descriptions
+
+### debug_show_neighbors
+`bool` **debug_show_neighbors** = `false` (setter `set_debug_show_neighbors`, getter `is_debug_show_neighbors`)
+
+If `true`, the TileMap editor draws the exits of each cell of this layer as arrows (open exits, green) and bars (closed exits, red) while the layer is edited, even when the Neighbors button of the path graph toolbar is off. Saved with the scene and only used in the editor. Inspector group **Debug**.
+
+### debug_show_path
+`bool` **debug_show_path** = `false` (setter `set_debug_show_path`, getter `is_debug_show_path`)
+
+If `true`, the TileMap editor shades the cells of this layer as a [TileMapPathGraph](Class-TileMapPathGraph) while the layer is edited, even when the path graph button of the toolbar is off: blocked cells in red, walkable cells in light green that gets deeper with the cost. Without picked options in the toolbar, the custom data layers named `blocked` (`bool`) and `cost` (`float` or `int`) of the [TileSet](Class-TileSet) are used if it has them. Saved with the scene and only used in the editor. Inspector group **Debug**.
 
 ### disabled_physics_quadrants
 `Array[Vector2i]` **disabled_physics_quadrants** = `[]` (setter `set_disabled_physics_quadrants`, getter `get_disabled_physics_quadrants`)
