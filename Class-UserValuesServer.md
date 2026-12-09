@@ -19,6 +19,7 @@ Engine singleton that keeps small values of a game between runs, like "tutorial 
 - Holds the values by key (`String`). A value can be every `Variant` type without objects.
 - Refuses objects and resources, `RID`, `Callable` and `Signal`, also inside arrays and dictionaries. The file is read without objects, so a changed file cannot load code.
 - Saves one binary file, `user://user_values.bin`. It is written whole to `user_values.bin.tmp`, which then replaces the old file; a failed write leaves the old file.
+- A file that fails to load (wrong key, damaged, holds objects) is renamed to `user_values.bin.bad` (an older one is replaced) with an error, and the values start empty. It is never overwritten.
 - Saves at the end of a frame with changes and on quit. `save()` saves at once.
 - Loads the values on the first call, or at the start of a running game, before the autoloads.
 - While a game runs from the editor, the debugger shows the values in the **User Values** tab (read-only).
@@ -55,7 +56,7 @@ Engine singleton that keeps small values of a game between runs, like "tutorial 
 | Setting | Default | Description |
 |---|---|---|
 | `application/user_values/max_size_kb` | `2048` | Largest encoded size of all values in KiB. A growing `set_value()` over it fails and changes nothing. |
-| `application/user_values/encryption_key` | `""` | Encrypts the file with `FileAccessEncrypted`. Against simple editing, not against cheating. A file with another key does not load. |
+| `application/user_values/encryption_key` | `""` | Encrypts the file with `FileAccessEncrypted`. Against simple editing, not against cheating. A file with another key does not load and is renamed to `user_values.bin.bad`. |
 
 ## Example
 

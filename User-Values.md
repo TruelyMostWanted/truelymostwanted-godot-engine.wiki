@@ -28,6 +28,7 @@ Keep small values of a game between runs: "tutorial seen", the last save slot, a
 - The values load on the first call, or at the start of a running game, before the autoloads.
 - A change marks the file dirty. The server saves at the end of that frame and when the game quits.
 - The file is written whole to `user_values.bin.tmp`, which then replaces the old file. A failed write leaves the old file.
+- A file that fails to load (wrong `encryption_key`, damaged, holds objects) is never overwritten: an error names it, it is renamed to `user_values.bin.bad` (an older one is replaced) and the values start empty.
 - Call it from the main thread.
 
 ## Store and read a value
@@ -185,7 +186,7 @@ UtilityFunctions::print("Keys after clear: ", user_values->get_keys());
 
 `set_value()` refuses a value that is or holds an `Object` (also a `Resource` or a `Node`), an `RID`, a `Callable` or a `Signal`, also inside arrays and dictionaries. It prints an error, returns `ERR_INVALID_PARAMETER` and changes nothing. An empty key is refused the same way.
 
-The file is read without objects (`allow_objects = false`), so a changed file cannot load code. A file that holds an object does not load at all.
+The file is read without objects (`allow_objects = false`), so a changed file cannot load code. A file that holds an object does not load at all; it is renamed to `user_values.bin.bad`.
 
 Store the path or the id of a resource instead of the resource.
 
@@ -196,7 +197,7 @@ Store the path or the id of a resource instead of the resource.
 | `application/user_values/max_size_kb` | `2048` | Largest size of all values together, measured as their encoded size. A `set_value()` that would grow the values over it fails with `ERR_OUT_OF_MEMORY` and changes nothing. A smaller value always fits. |
 | `application/user_values/encryption_key` | `""` | If set, the file is encrypted with this key (`FileAccessEncrypted`). |
 
-The encryption protects the values against simple editing, not against cheating: the key is part of the exported game. A file written with another key, or without a key, does not load (an error is printed and the values are empty); the next save writes it with the current key.
+The encryption protects the values against simple editing, not against cheating: the key is part of the exported game. A file written with another key, or without a key, does not load: an error names it, it is renamed to `user_values.bin.bad` and the values start empty. The next save writes a fresh file with the current key; the old values stay in the `.bad` file.
 
 ## Debugger view
 
