@@ -58,6 +58,8 @@ UtilityFunctions::print(db->query("SELECT name, price FROM items ORDER BY id;"))
 
 Files ending in `.db`, `.sqlite`, `.sqlite3` or `.db3` load as an `SQLiteDatabase`. Loading only creates the object; `open()` without a path opens the loaded file, and a file in `res://` then always opens read-only. A database file can also be assigned to an exported property.
 
+A new `SQLiteDatabase` (New Resource in the editor) saves only as `.db`, `.sqlite`, `.sqlite3` or `.db3`; `.tres` and `.res` are not offered and `ResourceSaver.save()` refuses them. Saving creates an empty database file; select that file (not the unsaved resource) in the [Data Table dock](Data-Docks#databases) to create tables.
+
 **GDScript**
 ```gdscript
 @export var items_db: SQLiteDatabase # Drag a .db file from the FileSystem dock.
