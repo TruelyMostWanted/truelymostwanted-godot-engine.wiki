@@ -2,6 +2,8 @@
 
 Low, Medium, High, Ultra, your own presets and "Custom": `GraphicsPresetSettingsServer` sets the values of the four graphics domains in one call and remembers which preset the player picked. It is one of the [settings servers](Settings-Servers).
 
+A ready-made preset menu: `GraphicsPresetOptionButton` in [Device Option Buttons](Device-Option-Buttons).
+
 <!-- toc -->
 **Contents**
 

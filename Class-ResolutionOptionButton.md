@@ -1,0 +1,45 @@
+# ResolutionOptionButton
+
+Inherits: `OptionButton`
+
+A menu that lists window resolutions that fit on a screen. Guide: [Device Option Buttons](Device-Option-Buttons).
+
+<!-- toc -->
+**Contents**
+
+1\. [Properties](#properties)<br>
+2\. [Methods](#methods)<br>
+3\. [Signals](#signals)<br>
+4\. [Descriptions](#descriptions)
+<!-- /toc -->
+
+## Properties
+
+| Type | Name | Default |
+|---|---|---|
+| bool | `apply_to_settings` | `false` |
+| bool | `include_current` | `true` |
+| Vector2i | `resolution` | `Vector2i(0, 0)` |
+| PackedVector2Array | `resolutions` | `[]` (built-in list) |
+| int | `screen` | `-2` (`DisplayServer.SCREEN_PRIMARY`) |
+
+## Methods
+
+| Return | Method |
+|---|---|
+| void | `refresh()` |
+
+## Signals
+
+- `resolution_selected(size: Vector2i)`: the player selected an entry (after the settings were set, if `apply_to_settings`).
+
+## Descriptions
+
+- `apply_to_settings`: selecting sets `WindowSettingsServer.window_size`; `resolution` and `screen` follow `window_size_changed` and `screen_changed`.
+- `include_current` (getter `is_including_current()`): lists the current size of the main window.
+- `resolution`: the selected size; `(0, 0)` selects nothing; a size not in the list stays listed.
+- `resolutions`: own sizes; empty is 1280 × 720 to 3840 × 2160 (16:9 and 16:10).
+- `screen`: sizes larger than this screen are hidden.
+- `refresh()`: rebuilds the list; does nothing in the editor.
+
+C++ header: `scene/gui/resolution_option_button.h`.
