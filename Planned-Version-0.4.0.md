@@ -29,7 +29,11 @@ After [Version 0.3.2](Planned-Version-0.3.2)
 18\. [IO: fix silent reads of res:// files missing from the export](#io-fix-silent-reads-of-res-files-missing-from-the-export)<br>
 19\. [GUI: notifications](#gui-notifications)<br>
 20\. [GUI: `ResponsiveContainer`](#gui-responsivecontainer)<br>
-21\. [Maps: OpenStreetMap data](#maps-openstreetmap-data)
+21\. [Maps: OpenStreetMap data](#maps-openstreetmap-data)<br>
+22\. [Rendering: animated PNG and GIF](#rendering-animated-png-and-gif)<br>
+23\. [Physics: 64 collision layers](#physics-64-collision-layers)<br>
+24\. [Audio: mute button node](#audio-mute-button-node)<br>
+25\. [Editor: paint tool for `DrawableTexture2D`](#editor-paint-tool-for-drawabletexture2d)
 <!-- /toc -->
 
 ## Physics: bake static 2D colliders into chunks
@@ -164,3 +168,19 @@ Support for OpenStreetMap data ([data usage](https://www.openstreetmap.de/nutzen
 - Which data to read (PBF, other formats) and how much of it fits in memory, also on the web?
 - Which nodes: `Control`, 2D, 3D?
 - How is the map styled: theme items, or something else?
+
+## Rendering: animated PNG and GIF
+
+Import APNG and GIF files and play them on `Control`, 2D and 3D nodes, for example as a streamed texture that advances its frames by itself. The concept decides the form: a `Texture2D` that changes its frame, `SpriteFrames` made by the importer, or a `VideoStream`. It also covers memory (all frames decoded or streamed) and the web export.
+
+## Physics: 64 collision layers
+
+Collision layers and masks with 64 bits instead of 32, with 64 named physics layers and a 64-button grid in the Inspector. The concept measures the cost first: the layer test is one bitwise AND either way, but the value type changes in the physics servers, in both physics engines, in saved scenes and in the C# and GDExtension bindings. Expected | Measured goes into the concept before any change.
+
+## Audio: mute button node
+
+The "Mute Game" toggle of the Godot 4.5 editor as a `Control` node for games: one button that mutes and unmutes an audio bus (default: Master) and shows its state, next to the existing audio bus slider.
+
+## Editor: paint tool for `DrawableTexture2D`
+
+A small paint window for `DrawableTexture2D` (Godot 4.7), opened with "Edit" in the Inspector: brushes, texture brushes, shapes, fill, eraser, layers and undo, inspired by common paint programs. The same UI is a set of nodes that a running game can use too, for example for drawing or decals.
