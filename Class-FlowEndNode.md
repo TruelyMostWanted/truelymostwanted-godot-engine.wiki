@@ -18,7 +18,7 @@ Ends a [FlowGraph](Class-FlowGraph), or returns from a [FlowSubgraphNode](Class-
 
 The end node has one flow input port, `in`, and no outputs. When the execution reaches it, the graph is finished. The optional `end_name` tells the caller which end was reached, which is useful when a graph has several ends, for example a dialogue with different outcomes. When a graph runs as a [FlowSubgraphNode](Class-FlowSubgraphNode), its end nodes are where it returns to the calling graph.
 
-At runtime the node ends the graph: [`FlowGraphPlayback.finished`](Class-FlowGraphPlayback#finished) is emitted with the id of this node and the playback stops playing. Inside a [FlowSubgraphNode](Class-FlowSubgraphNode) it only ends the inner graph; the outer graph continues at the output of the subgraph node that matches `end_name` (see [`FlowSubgraphNode.exit_names`](Class-FlowSubgraphNode#exit_names)), or at `out`.
+At runtime the node ends the graph: [`FlowGraphPlayback.finished`](Class-FlowGraphPlayback#finishedend_node_id-int) is emitted with the id of this node and the playback stops playing. Inside a [FlowSubgraphNode](Class-FlowSubgraphNode) it only ends the inner graph; the outer graph continues at the output of the subgraph node that matches `end_name` (see [`FlowSubgraphNode.exit_names`](Class-FlowSubgraphNode#exit_names)), or at `out`.
 
 **GDScript**
 ```gdscript

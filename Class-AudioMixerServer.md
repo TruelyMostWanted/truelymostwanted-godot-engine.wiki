@@ -75,7 +75,7 @@ Server for global audio channels with queues, fades and cross-fades.
 
 ## Description
 
-`AudioMixerServer` plays audio on named channels (for example `music`, `ambience`, `voice` and `sfx`) without nodes, so music keeps playing across [`SceneTree.change_scene_to_file()`](Class-SceneTree#change_scene_to_file) and the pause menu. Each channel is defined by an [AudioMixerChannel](Class-AudioMixerChannel), plays on an existing audio bus, has a queue of streams with a cursor, and supports fades, cross-fades and overlapping one-shots.
+`AudioMixerServer` plays audio on named channels (for example `music`, `ambience`, `voice` and `sfx`) without nodes, so music keeps playing across [`SceneTree.change_scene_to_file()`](https://docs.godotengine.org/en/latest/classes/class_scenetree.html#class-scenetree-method-change-scene-to-file) and the pause menu. Each channel is defined by an [AudioMixerChannel](Class-AudioMixerChannel), plays on an existing audio bus, has a queue of streams with a cursor, and supports fades, cross-fades and overlapping one-shots.
 
 Channels come from the [AudioMixerLayout](Class-AudioMixerLayout) set in the project setting `audio/mixer/default_layout` (loaded on first use), from `apply_layout()` or from `add_channel()`.
 
@@ -464,7 +464,7 @@ Returns `true` if a voice of `channel` or its channel volume is fading.
 ### is_paused
 `bool` **is_paused**(channel: `StringName`) const
 
-Returns `true` if `channel` is paused by `pause()` or, with [`AudioMixerChannel.pause_with_tree`](Class-AudioMixerChannel#pause_with_tree), by [`SceneTree.paused`](Class-SceneTree#paused).
+Returns `true` if `channel` is paused by `pause()` or, with [`AudioMixerChannel.pause_with_tree`](Class-AudioMixerChannel#pause_with_tree), by [`SceneTree.paused`](https://docs.godotengine.org/en/latest/classes/class_scenetree.html#class-scenetree-property-paused).
 
 ### is_playing
 `bool` **is_playing**(channel: `StringName`) const
@@ -523,7 +523,7 @@ Stops all voices of `channel` and removes it.
 ### resume
 `void` **resume**(channel: `StringName`)
 
-Resumes the voices of `channel` paused by `pause()`. A channel paused by [`SceneTree.paused`](Class-SceneTree#paused) stays paused until the tree resumes.
+Resumes the voices of `channel` paused by `pause()`. A channel paused by [`SceneTree.paused`](https://docs.godotengine.org/en/latest/classes/class_scenetree.html#class-scenetree-property-paused) stays paused until the tree resumes.
 
 ### seek
 `void` **seek**(channel: `StringName`, position: `float`)

@@ -249,7 +249,7 @@ The [AudioStream](Class-AudioStream) resource to be played. Setting this propert
 
 If `true`, the sounds are paused. Setting `stream_paused` to `false` resumes all sounds.
 
-**Note:** This property is automatically changed when exiting or entering the tree, or this node is paused (see [`Node.process_mode`](Class-Node#process_mode)).
+**Note:** This property is automatically changed when exiting or entering the tree, or this node is paused (see [`Node.process_mode`](https://docs.godotengine.org/en/latest/classes/class_node.html#class-node-property-process-mode)).
 
 ### subtitle_path
 `String` **subtitle_path** = `""`

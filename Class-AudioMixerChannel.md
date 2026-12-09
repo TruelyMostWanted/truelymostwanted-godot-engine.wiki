@@ -114,7 +114,7 @@ AudioMixerServer::get_singleton()->add_channel(ambience);
 
 | Constant | Value | Description |
 |---|---|---|
-| `QUEUE_MODE_STOP` | 0 | After an entry ends, the next entry plays. After the last entry, the channel stops and [`AudioMixerServer.queue_finished`](Class-AudioMixerServer#queue_finished) is emitted. |
+| `QUEUE_MODE_STOP` | 0 | After an entry ends, the next entry plays. After the last entry, the channel stops and [`AudioMixerServer.queue_finished`](Class-AudioMixerServer#queue_finishedchannel-stringname) is emitted. |
 | `QUEUE_MODE_LOOP_QUEUE` | 1 | After an entry ends, the next entry plays. After the last entry, the queue starts again at the first entry. |
 | `QUEUE_MODE_SHUFFLE` | 2 | After an entry ends, a random other entry plays. The queue never finishes. |
 
@@ -153,7 +153,7 @@ The time in seconds the channel takes to fade down when ducking starts and back 
 - `void set_duck_on_tts(value: bool)`
 - `bool is_duck_on_tts()`
 
-If `true`, the channel is lowered by `duck_volume_db` while [TTSServer](Class-TTSServer) speaks (from the first [`TTSServer.utterance_started`](Class-TTSServer#utterance_started) until the last active utterance has ended or was canceled), so spoken text stays understandable over music. See [`AudioMixerServer.set_ducking_enabled()`](Class-AudioMixerServer#set_ducking_enabled).
+If `true`, the channel is lowered by `duck_volume_db` while [TTSServer](Class-TTSServer) speaks (from the first [`TTSServer.utterance_started`](Class-TTSServer#utterance_startedid-int) until the last active utterance has ended or was canceled), so spoken text stays understandable over music. See [`AudioMixerServer.set_ducking_enabled()`](Class-AudioMixerServer#set_ducking_enabled).
 
 Changes take effect on the next frame, also for a channel that is already added to the [AudioMixerServer](Class-AudioMixerServer).
 
@@ -169,7 +169,7 @@ The volume offset in decibels applied while the channel is ducked for speech, be
 - `void set_loop_current_entry(value: bool)`
 - `bool is_loop_current_entry()`
 
-If `true`, the current entry starts again when it ends instead of advancing the queue. The restart happens in the next frame; for a seamless loop, use the loop setting of the stream itself (for example [`AudioStreamWAV.loop_mode`](Class-AudioStreamWAV#loop_mode)).
+If `true`, the current entry starts again when it ends instead of advancing the queue. The restart happens in the next frame; for a seamless loop, use the loop setting of the stream itself (for example [`AudioStreamWAV.loop_mode`](https://docs.godotengine.org/en/latest/classes/class_audiostreamwav.html#class-audiostreamwav-property-loop-mode)).
 
 ### max_polyphony
 `int` **max_polyphony** = `1`

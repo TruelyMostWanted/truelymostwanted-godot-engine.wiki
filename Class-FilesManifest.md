@@ -71,7 +71,7 @@ Dictionary textures = ResourceLoader::get_singleton()->load_manifest(manifest);
 UtilityFunctions::print(textures.size(), " textures loaded");
 ```
 
-**Note:** Folders are listed with [`ResourceLoader.list_directory()`](Class-ResourceLoader#list_directory), so imported files are found by their original names in the editor and in exported projects (files inside the PCK).
+**Note:** Folders are listed with [`ResourceLoader.list_directory()`](https://docs.godotengine.org/en/latest/classes/class_resourceloader.html#class-resourceloader-method-list-directory), so imported files are found by their original names in the editor and in exported projects (files inside the PCK).
 
 ## Tutorials
 

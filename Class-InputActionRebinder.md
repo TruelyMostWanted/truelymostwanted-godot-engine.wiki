@@ -43,7 +43,7 @@ Captures the next input of the player, filters it and binds it to an action thro
 
 If another action already uses the event, `conflict_mode` decides: ask the menu (`CONFLICT_ASK`, the default), refuse and wait for another input, swap the two events, or allow both actions to use it. Conflicts are looked up in the merged [InputMap](Class-InputMap): the built-in and the custom actions, with the pending events of the actions that [InputMapSettingsServer](Class-InputMapSettingsServer) stores. Only events of the device class of `device_filter` are compared.
 
-The signals of this class describe the flow (`started`, `conflict`, `completed`, `canceled`). The new events themselves are announced by the server: [`InputMapSettingsServer.action_events_changed`](Class-InputMapSettingsServer#action_events_changed) is emitted for every action that changed (both actions on a swap) after the change is applied to the [InputMap](Class-InputMap) and before `completed`. There is no built-in cancel key, because Escape can be a binding; the menu calls `cancel()`.
+The signals of this class describe the flow (`started`, `conflict`, `completed`, `canceled`). The new events themselves are announced by the server: [`InputMapSettingsServer.action_events_changed`](Class-InputMapSettingsServer#action_events_changedaction-stringname) is emitted for every action that changed (both actions on a swap) after the change is applied to the [InputMap](Class-InputMap) and before `completed`. There is no built-in cancel key, because Escape can be a binding; the menu calls `cancel()`.
 
 Several rebinders can run at the same time, for example one per player in local co-op with `device_filter` `DEVICE_GAMEPAD` and their own `gamepad_device`. Use it from the main thread.
 
@@ -147,7 +147,7 @@ Emitted when `cancel()` ends the session, or `begin()` starts a new one while th
 
 Emitted when the session ended with `event` bound to `action`. `event_index` is the index where the event is now, counted like in `begin()` (an index behind the last event becomes the index of the added event). `event` is in the stored form of [InputMapSettingsServer](Class-InputMapSettingsServer).
 
-It is emitted after the server changed the events and after [`InputMapSettingsServer.action_events_changed`](Class-InputMapSettingsServer#action_events_changed) was emitted for every changed action (both actions on a swap). In `SettingsServer.APPLY_MODE_IMMEDIATE` the new binding is in [InputMap](Class-InputMap) already. Also emitted if the event was already in this slot (nothing changed, so the server emits nothing).
+It is emitted after the server changed the events and after [`InputMapSettingsServer.action_events_changed`](Class-InputMapSettingsServer#action_events_changedaction-stringname) was emitted for every changed action (both actions on a swap). In `SettingsServer.APPLY_MODE_IMMEDIATE` the new binding is in [InputMap](Class-InputMap) already. Also emitted if the event was already in this slot (nothing changed, so the server emits nothing).
 
 ### conflict(source_action: `StringName`, source_event_index: `int`, dest_action: `StringName`, dest_event_index: `int`)
 
@@ -269,7 +269,7 @@ Returns `ERR_UNCONFIGURED` if no conflict is open, and `ERR_UNAVAILABLE` if an a
 ### update
 `bool` **update**(event: `InputEvent`)
 
-Gives the rebinder an input event, usually from [`Node._input()`](Class-Node#_input). Returns `true` if the event was used, so the caller can mark it as handled (`Viewport.set_input_as_handled()`).
+Gives the rebinder an input event, usually from [`Node._input()`](https://docs.godotengine.org/en/latest/classes/class_node.html#class-node-private-method-input). Returns `true` if the event was used, so the caller can mark it as handled (`Viewport.set_input_as_handled()`).
 
 Not used: events while no session is active or a conflict of `CONFLICT_ASK` is open, mouse motion and other events that can't be bound (touch, MIDI, actions), released keys and buttons, echo events, joypad motion weaker than `axis_threshold`, and events outside `device_filter` or from another pad than `gamepad_device`.
 

@@ -137,7 +137,7 @@ The schema methods (`get_table_names()`, `has_table()`, `get_columns()`, `get_co
 
 **Note:** `load()` returns the same object for the same file while it is in use. For a second, separate connection, create one with `SQLiteDatabase.new()` and open the path explicitly.
 
-**Note:** Databases in `res://` are read-only for scripts, also in the editor (the Inspector's table editor can still change them). To modify a database shipped with the project, copy it to `user://` first, for example with [`DirAccess.copy_absolute()`](Class-DirAccess#copy_absolute).
+**Note:** Databases in `res://` are read-only for scripts, also in the editor (the Inspector's table editor can still change them). To modify a database shipped with the project, copy it to `user://` first, for example with [`DirAccess.copy_absolute()`](https://docs.godotengine.org/en/latest/classes/class_diraccess.html#class-diraccess-method-copy-absolute).
 
 **Note:** On the Web, the rollback journal is kept in memory and the database file is written to IndexedDB on every commit.
 

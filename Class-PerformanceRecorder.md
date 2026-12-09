@@ -149,7 +149,7 @@ Emitted by `stop()` after the remaining rows are written. `path` is the CSV file
 
 | Constant | Value | Description |
 |---|---|---|
-| `BUILTIN_FRAME` | 0 | Column `frame`: the frame number ([`Engine.get_process_frames()`](Class-Engine#get_process_frames)). |
+| `BUILTIN_FRAME` | 0 | Column `frame`: the frame number ([`Engine.get_process_frames()`](https://docs.godotengine.org/en/latest/classes/class_engine.html#class-engine-method-get-process-frames)). |
 | `BUILTIN_TIME_USEC` | 1 | Column `time_usec`: microseconds since recording started. |
 | `BUILTIN_FRAME_TIME` | 2 | Column `frame_time`: microseconds the engine spent on this frame (physics, process and rendering), without the wait for the next frame. |
 | `BUILTIN_PROCESS_TIME` | 3 | Column `process_time`: microseconds spent in process and rendering this frame. |

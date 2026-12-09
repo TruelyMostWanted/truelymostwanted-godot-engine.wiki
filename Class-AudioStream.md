@@ -264,14 +264,14 @@ Override this method to return the bar beats of this stream.
 
 Overridable method. Should return the total number of beats of this audio stream. Used by the engine to determine the position of every beat.
 
-Ideally, the returned value should be based off the stream's sample rate ([`AudioStreamWAV.mix_rate`](Class-AudioStreamWAV#mix_rate), for example).
+Ideally, the returned value should be based off the stream's sample rate ([`AudioStreamWAV.mix_rate`](https://docs.godotengine.org/en/latest/classes/class_audiostreamwav.html#class-audiostreamwav-property-mix-rate), for example).
 
 ### _get_bpm
 `float` **_get_bpm**() virtual const
 
 Overridable method. Should return the tempo of this audio stream, in beats per minute (BPM). Used by the engine to determine the position of every beat.
 
-Ideally, the returned value should be based off the stream's sample rate ([`AudioStreamWAV.mix_rate`](Class-AudioStreamWAV#mix_rate), for example).
+Ideally, the returned value should be based off the stream's sample rate ([`AudioStreamWAV.mix_rate`](https://docs.godotengine.org/en/latest/classes/class_audiostreamwav.html#class-audiostreamwav-property-mix-rate), for example).
 
 ### _get_length
 `float` **_get_length**() virtual const

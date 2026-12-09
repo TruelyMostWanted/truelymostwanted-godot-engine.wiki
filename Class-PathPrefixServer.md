@@ -42,9 +42,9 @@ The `PathPrefixServer` keeps a table of path prefixes. Each prefix is resolved b
 
 The engine prefixes are registered first and are locked: `res://`, `user://`, `uid://`, `pipe://` and `exec://`. `exec://` is the folder of the executable in an exported project (on macOS the folder that contains the `.app` bundle) and the project folder in the editor. It is not available on Android, iOS and the Web.
 
-If `ProjectSettings.filesystem/path_prefixes/defaults` is enabled, `appdata://`, `config://`, `cache://` and `temp://` are registered at startup for the OS folders of [`OS.get_data_dir()`](Class-OS#get_data_dir), [`OS.get_config_dir()`](Class-OS#get_config_dir), [`OS.get_cache_dir()`](Class-OS#get_cache_dir) and [`OS.get_temp_dir()`](Class-OS#get_temp_dir). They can be replaced or removed. On the Web only `temp://` is registered, because the other folders are not persistent there.
+If `ProjectSettings.filesystem/path_prefixes/defaults` is enabled, `appdata://`, `config://`, `cache://` and `temp://` are registered at startup for the OS folders of [`OS.get_data_dir()`](https://docs.godotengine.org/en/latest/classes/class_os.html#class-os-method-get-data-dir), [`OS.get_config_dir()`](https://docs.godotengine.org/en/latest/classes/class_os.html#class-os-method-get-config-dir), [`OS.get_cache_dir()`](https://docs.godotengine.org/en/latest/classes/class_os.html#class-os-method-get-cache-dir) and [`OS.get_temp_dir()`](https://docs.godotengine.org/en/latest/classes/class_os.html#class-os-method-get-temp-dir). They can be replaced or removed. On the Web only `temp://` is registered, because the other folders are not persistent there.
 
-A prefix whose folder is inside `res://` or `user://` (for example `register_prefix_folder("streaming://", "res://streaming_assets")`) is passed on as that engine path by `FileAccess.open()`, `FileAccess.file_exists()`, [`DirAccess.open()`](Class-DirAccess#open), [`DirAccess.dir_exists_absolute()`](Class-DirAccess#dir_exists_absolute), [`DirAccess.make_dir_absolute()`](Class-DirAccess#make_dir_absolute), [`DirAccess.make_dir_recursive_absolute()`](Class-DirAccess#make_dir_recursive_absolute) and [`DirAccess.remove_absolute()`](Class-DirAccess#remove_absolute) (see `resolve_engine_path()`). It therefore reads from the PCK in exported projects, also on Android, iOS and the Web. `FileAccess.get_path()` of such a file returns the engine path. [ResourceLoader](Class-ResourceLoader) does the same for prefixes into `res://`: the loaded resource has the `res://` path and shares the cache with it. Resources loaded through a prefix into `user://` keep the prefixed path, so that saved references stay portable.
+A prefix whose folder is inside `res://` or `user://` (for example `register_prefix_folder("streaming://", "res://streaming_assets")`) is passed on as that engine path by `FileAccess.open()`, `FileAccess.file_exists()`, [`DirAccess.open()`](https://docs.godotengine.org/en/latest/classes/class_diraccess.html#class-diraccess-method-open), [`DirAccess.dir_exists_absolute()`](https://docs.godotengine.org/en/latest/classes/class_diraccess.html#class-diraccess-method-dir-exists-absolute), [`DirAccess.make_dir_absolute()`](https://docs.godotengine.org/en/latest/classes/class_diraccess.html#class-diraccess-method-make-dir-absolute), [`DirAccess.make_dir_recursive_absolute()`](https://docs.godotengine.org/en/latest/classes/class_diraccess.html#class-diraccess-method-make-dir-recursive-absolute) and [`DirAccess.remove_absolute()`](https://docs.godotengine.org/en/latest/classes/class_diraccess.html#class-diraccess-method-remove-absolute) (see `resolve_engine_path()`). It therefore reads from the PCK in exported projects, also on Android, iOS and the Web. `FileAccess.get_path()` of such a file returns the engine path. [ResourceLoader](Class-ResourceLoader) does the same for prefixes into `res://`: the loaded resource has the `res://` path and shares the cache with it. Resources loaded through a prefix into `user://` keep the prefixed path, so that saved references stay portable.
 
 `resolve()` returns a [PathInfo](Class-PathInfo) with all forms of a path. `resolve_safe()` does the same for untrusted paths from players, mods or the network.
 
@@ -126,10 +126,10 @@ Emitted on the main thread after a registration of `prefix` was removed.
 
 | Constant | Value | Description |
 |---|---|---|
-| `OS_PATH_DATA` | 0 | The folder of [`OS.get_data_dir()`](Class-OS#get_data_dir). |
-| `OS_PATH_CONFIG` | 1 | The folder of [`OS.get_config_dir()`](Class-OS#get_config_dir). |
-| `OS_PATH_CACHE` | 2 | The folder of [`OS.get_cache_dir()`](Class-OS#get_cache_dir). |
-| `OS_PATH_TEMP` | 3 | The folder of [`OS.get_temp_dir()`](Class-OS#get_temp_dir). |
+| `OS_PATH_DATA` | 0 | The folder of [`OS.get_data_dir()`](https://docs.godotengine.org/en/latest/classes/class_os.html#class-os-method-get-data-dir). |
+| `OS_PATH_CONFIG` | 1 | The folder of [`OS.get_config_dir()`](https://docs.godotengine.org/en/latest/classes/class_os.html#class-os-method-get-config-dir). |
+| `OS_PATH_CACHE` | 2 | The folder of [`OS.get_cache_dir()`](https://docs.godotengine.org/en/latest/classes/class_os.html#class-os-method-get-cache-dir). |
+| `OS_PATH_TEMP` | 3 | The folder of [`OS.get_temp_dir()`](https://docs.godotengine.org/en/latest/classes/class_os.html#class-os-method-get-temp-dir). |
 
 C#: `PathPrefixServer.OSPath.Data`, `.Config`, `.Cache`, `.Temp`.
 
@@ -157,7 +157,7 @@ Returns a [PathPrefix](Class-PathPrefix) that maps a prefix to an OS folder, see
 ### create_system_dir_prefix
 `PathPrefix` **create_system_dir_prefix**(dir: `OS.SystemDir`, shared_storage: `bool` = `true`) const
 
-Returns a [PathPrefix](Class-PathPrefix) that maps a prefix to the system folder `dir`, see [`OS.get_system_dir()`](Class-OS#get_system_dir).
+Returns a [PathPrefix](Class-PathPrefix) that maps a prefix to the system folder `dir`, see [`OS.get_system_dir()`](https://docs.godotengine.org/en/latest/classes/class_os.html#class-os-method-get-system-dir).
 
 ### get_prefixes
 `PackedStringArray` **get_prefixes**() const
@@ -199,7 +199,7 @@ Returns the prefixed path for the OS path `global_path`, or an empty string if i
 
 Registers `path_prefix` for `prefix`. `prefix` consists of lowercase letters, digits and `_`, followed by `://`; URL schemes such as `http://` are not allowed.
 
-`platforms` are feature tags (see [`OS.has_feature()`](Class-OS#has_feature)), for example `["windows", "linux"]`. Empty means all platforms. A registration for named platforms that match wins over one for all platforms. Registering again with the same platforms replaces the logic.
+`platforms` are feature tags (see [`OS.has_feature()`](https://docs.godotengine.org/en/latest/classes/class_os.html#class-os-method-has-feature)), for example `["windows", "linux"]`. Empty means all platforms. A registration for named platforms that match wins over one for all platforms. Registering again with the same platforms replaces the logic.
 
 Returns `ERR_LOCKED` for engine prefixes and `ERR_INVALID_PARAMETER` for invalid names.
 

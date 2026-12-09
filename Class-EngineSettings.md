@@ -84,28 +84,28 @@ The playback speed of all audio, pushed to `AudioServer.playback_speed_scale`. V
 - `void set_low_processor_mode_enabled(value: bool)`
 - `bool is_low_processor_mode_enabled()`
 
-If `true`, the engine only redraws when something changes and sleeps between frames, pushed to [`OS.low_processor_usage_mode`](Class-OS#low_processor_usage_mode). Saves power in menus and calm scenes, but a game that animates every frame gains little.
+If `true`, the engine only redraws when something changes and sleeps between frames, pushed to [`OS.low_processor_usage_mode`](https://docs.godotengine.org/en/latest/classes/class_os.html#class-os-property-low-processor-usage-mode). Saves power in menus and calm scenes, but a game that animates every frame gains little.
 
 ### low_processor_mode_sleep_usec
 `int` **low_processor_mode_sleep_usec** = `6900`
 - `void set_low_processor_mode_sleep_usec(value: int)`
 - `int get_low_processor_mode_sleep_usec()`
 
-The time the engine sleeps between frames in low-processor mode, in microseconds, pushed to [`OS.low_processor_usage_mode_sleep_usec`](Class-OS#low_processor_usage_mode_sleep_usec). Valid range: `0` to `1000000`. Has no effect in the Web export.
+The time the engine sleeps between frames in low-processor mode, in microseconds, pushed to [`OS.low_processor_usage_mode_sleep_usec`](https://docs.godotengine.org/en/latest/classes/class_os.html#class-os-property-low-processor-usage-mode-sleep-usec). Valid range: `0` to `1000000`. Has no effect in the Web export.
 
 ### max_fps
 `int` **max_fps** = `0`
 - `void set_max_fps(value: int)`
 - `int get_max_fps()`
 
-The frame rate limit, pushed to [`Engine.max_fps`](Class-Engine#max_fps). `0` means unlimited. Negative values are clamped to `0`.
+The frame rate limit, pushed to [`Engine.max_fps`](https://docs.godotengine.org/en/latest/classes/class_engine.html#class-engine-property-max-fps). `0` means unlimited. Negative values are clamped to `0`.
 
 ### max_physics_steps_per_frame
 `int` **max_physics_steps_per_frame** = `8`
 - `void set_max_physics_steps_per_frame(value: int)`
 - `int get_max_physics_steps_per_frame()`
 
-The maximum number of physics steps per rendered frame, pushed to [`Engine.max_physics_steps_per_frame`](Class-Engine#max_physics_steps_per_frame). Valid range: `1` to `100`. A simulation value.
+The maximum number of physics steps per rendered frame, pushed to [`Engine.max_physics_steps_per_frame`](https://docs.godotengine.org/en/latest/classes/class_engine.html#class-engine-property-max-physics-steps-per-frame). Valid range: `1` to `100`. A simulation value.
 
 ### physics_interpolation
 `bool` **physics_interpolation** = `false`
@@ -119,18 +119,18 @@ If `true`, physics objects are drawn between two physics ticks, pushed to `Scene
 - `void set_physics_jitter_fix(value: float)`
 - `float get_physics_jitter_fix()`
 
-The physics jitter fix threshold, pushed to [`Engine.physics_jitter_fix`](Class-Engine#physics_jitter_fix). Valid range: `0.0` to `2.0`. A simulation value.
+The physics jitter fix threshold, pushed to [`Engine.physics_jitter_fix`](https://docs.godotengine.org/en/latest/classes/class_engine.html#class-engine-property-physics-jitter-fix). Valid range: `0.0` to `2.0`. A simulation value.
 
 ### physics_ticks_per_second
 `int` **physics_ticks_per_second** = `60`
 - `void set_physics_ticks_per_second(value: int)`
 - `int get_physics_ticks_per_second()`
 
-The physics rate, pushed to [`Engine.physics_ticks_per_second`](Class-Engine#physics_ticks_per_second). Valid range: `1` to `1000`. A simulation value: changing it changes how the game behaves.
+The physics rate, pushed to [`Engine.physics_ticks_per_second`](https://docs.godotengine.org/en/latest/classes/class_engine.html#class-engine-property-physics-ticks-per-second). Valid range: `1` to `1000`. A simulation value: changing it changes how the game behaves.
 
 ### time_scale
 `float` **time_scale** = `1.0`
 - `void set_time_scale(value: float)`
 - `float get_time_scale()`
 
-The game speed, pushed to [`Engine.time_scale`](Class-Engine#time_scale). Valid range: `0.01` to `100.0`; `0` is not allowed as a stored value. A simulation value.
+The game speed, pushed to [`Engine.time_scale`](https://docs.godotengine.org/en/latest/classes/class_engine.html#class-engine-property-time-scale). Valid range: `0.01` to `100.0`; `0` is not allowed as a stored value. A simulation value.

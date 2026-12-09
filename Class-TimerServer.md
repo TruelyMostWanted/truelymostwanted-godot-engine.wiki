@@ -310,12 +310,12 @@ Sets the shown time of `timer`. A countdown may get more time left than its tota
 ### timer_set_ignore_time_scale
 `void` **timer_set_ignore_time_scale**(timer: `RID`, ignore: `bool`)
 
-If `ignore` is `true`, `timer` ignores [`Engine.time_scale`](Class-Engine#time_scale).
+If `ignore` is `true`, `timer` ignores [`Engine.time_scale`](https://docs.godotengine.org/en/latest/classes/class_engine.html#class-engine-property-time-scale).
 
 ### timer_set_info
 `void` **timer_set_info**(timer: `RID`, info: `TimerInfo`, include_clock: `bool` = `true`)
 
-Applies all values of `info` to `timer`. If `include_clock` is `false`, [`TimerInfo.process_mode`](Class-TimerInfo#process_mode) is not applied; [Timer](Class-Timer) nodes use this because they follow [`Node.process_mode`](Class-Node#process_mode).
+Applies all values of `info` to `timer`. If `include_clock` is `false`, [`TimerInfo.process_mode`](Class-TimerInfo#process_mode) is not applied; [Timer](Class-Timer) nodes use this because they follow [`Node.process_mode`](https://docs.godotengine.org/en/latest/classes/class_node.html#class-node-property-process-mode).
 
 ### timer_set_loop
 `void` **timer_set_loop**(timer: `RID`, enable: `bool`)
@@ -350,7 +350,7 @@ If `enable` is `true`, `timer` is updated every physics frame instead of every p
 ### timer_set_suspended
 `void` **timer_set_suspended**(timer: `RID`, suspended: `bool`)
 
-Suspends or unsuspends `timer` without changing its paused state. [Timer](Class-Timer) nodes use this while they cannot process (outside the tree, [`Node.process_mode`](Class-Node#process_mode), tree pause).
+Suspends or unsuspends `timer` without changing its paused state. [Timer](Class-Timer) nodes use this while they cannot process (outside the tree, [`Node.process_mode`](https://docs.godotengine.org/en/latest/classes/class_node.html#class-node-property-process-mode), tree pause).
 
 ### timer_set_tick_interval
 `void` **timer_set_tick_interval**(timer: `RID`, interval_sec: `float`)

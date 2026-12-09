@@ -26,7 +26,7 @@ To follow along, open the folder `dialogue-speakers/` of the [test project](http
 | [DialogueSpeaker](Class-DialogueSpeaker) | Resource | one speaker: `id`, `display_name`, `portrait_path`, `color`, `tts_persona` |
 | [DialogueSpeakers](Class-DialogueSpeakers) | Resource | the speakers of a game, found by id |
 | [`SubtitleServer.speakers`](Class-SubtitleServer#speakers) | Server property | the project's speakers, loaded from `audio/subtitles/speakers`; never `null` |
-| [`SubtitleServer.speakers_changed`](Class-SubtitleServer#speakers_changed) | Signal | the list was set or a speaker changed |
+| [`SubtitleServer.speakers_changed`](Class-SubtitleServer#speakers_changedspeakers-dialoguespeakers) | Signal | the list was set or a speaker changed |
 
 One id everywhere: `DialogueLineNode.speaker`, `SubtitleSegment.speaker` (SubRip `ANNA:`, WebVTT `<v Anna>`, ASS `Name`), `SubtitleLabel` and the persona name at `TTSServer`. Ids compare without case, so `ANNA:` in a SubRip file finds the speaker `anna`; the id is kept as written.
 

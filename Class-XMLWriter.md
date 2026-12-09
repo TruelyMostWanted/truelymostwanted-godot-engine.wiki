@@ -73,7 +73,7 @@ writer.EndElement();
 writer.Save("user://inventory.xml");
 ```
 
-**Table mode:** [`open()`](#open) and [`open_buffer()`](#open_buffer) open an [XMLWriter](Class-XMLWriter) as a [RecordWriter](Class-RecordWriter): the root element is the table (see [`RecordWriter.set_table_name()`](Class-RecordWriter#set_table_name)), each record one child element (see [`RecordWriter.set_row_name()`](Class-RecordWriter#set_row_name)) with its cells as attributes or child elements ([`SerializerOptions.xml_cell_style`](Class-SerializerOptions#xml_cell_style)). A writer made with `XMLWriter.new()` writes elements only; table mode and element methods are not mixed. In table mode [`RecordWriter.write_comment()`](Class-RecordWriter#write_comment) writes an XML comment between the records.
+**Table mode:** [`open()`](#open) and [`open_buffer()`](#open_buffer) open an [XMLWriter](Class-XMLWriter) as a [RecordWriter](Class-RecordWriter): the root element is the table (see [`RecordWriter.set_table_name()`](Class-RecordWriter#set_table_name)), each record one child element (see [`RecordWriter.set_row_name()`](Class-RecordWriter#set_row_name)) with its cells as attributes or child elements ([`SerializerOptions.xml_cell_style`](Class-SerializerOptions)). A writer made with `XMLWriter.new()` writes elements only; table mode and element methods are not mixed. In table mode [`RecordWriter.write_comment()`](Class-RecordWriter#write_comment) writes an XML comment between the records.
 
 The methods return `OK` on success, or an error (and print it) if a call does not fit the document, for example [`add_attribute()`](#add_attribute) after a child element, or a second root element.
 

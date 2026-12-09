@@ -169,7 +169,7 @@ Names of the pushed metrics to record (see [`PerformanceRecorder.register_metric
 - `void set_output_path(value: String)`
 - `String get_output_path()`
 
-Path of the CSV file. The placeholders `{date}` (`YYYY-MM-DD`), `{time}` (`HH-MM-SS`) and `{platform}` (lower-case [`OS.get_name()`](Class-OS#get_name)) are replaced when recording starts. Missing directories are created. An existing file is overwritten. If empty, nothing is written and the rows stay in memory.
+Path of the CSV file. The placeholders `{date}` (`YYYY-MM-DD`), `{time}` (`HH-MM-SS`) and `{platform}` (lower-case [`OS.get_name()`](https://docs.godotengine.org/en/latest/classes/class_os.html#class-os-method-get-name)) are replaced when recording starts. Missing directories are created. An existing file is overwritten. If empty, nothing is written and the rows stay in memory.
 
 A path under `user://` is recommended. On Web it is the only writable location (stored in IndexedDB).
 

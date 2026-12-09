@@ -30,8 +30,8 @@ To follow along, open the folder `dialogue-and-cutscenes/` of the [test project]
 | [CutscenePlayer](Class-CutscenePlayer) | Node | `prepare()`, `play()`, `skip()`, `stop()`; signals `started`, `skip_progress`, `skipped`, `finished` |
 | [FlowCutsceneNode](Class-FlowCutsceneNode) | FlowNode | plays a `Cutscene` and waits until it ends |
 | [FlowAnimationNode](Class-FlowAnimationNode) | FlowNode | plays an animation of the current scene; not skippable, no screen takeover |
-| [`FlowGraphPlayer.cutscene_player`](Class-FlowGraphPlayer#cutscene_player) | NodePath | the `CutscenePlayer` that plays `FlowCutsceneNode`s |
-| [`FlowGraphPlayer.animation_player`](Class-FlowGraphPlayer#animation_player) | NodePath | the `AnimationPlayer` that plays `FlowAnimationNode`s |
+| [`FlowGraphPlayer.cutscene_player`](https://docs.godotengine.org/en/latest/classes/class_flowgraphplayer.html#class-flowgraphplayer-property-cutscene-player) | NodePath | the `CutscenePlayer` that plays `FlowCutsceneNode`s |
+| [`FlowGraphPlayer.animation_player`](https://docs.godotengine.org/en/latest/classes/class_flowgraphplayer.html#class-flowgraphplayer-property-animation-player) | NodePath | the `AnimationPlayer` that plays `FlowAnimationNode`s |
 
 "Time-locked things are animation, who speaks next is the graph." A cutscene has no timeline of its own. Voices of a scene animation are audio keys (their subtitles come from the stream's `subtitle_path`), actions are method and value tracks. Branching around cutscenes happens in the graph: line, cutscene, choice, cutscene.
 

@@ -88,7 +88,7 @@ The pad of a gamepad event: `Any` (all pads) or the number of one pad.
 - `void set_input(value: String)`
 - `String get_input()`
 
-The key, button or axis: a key name of [`OS.get_keycode_string()`](Class-OS#get_keycode_string) such as `W`, `Space`, `Colon` or `Plus` (never a character), a mouse button (`Left`, `WheelUp`, ...), a gamepad button (`A`, `LeftShoulder`, `LeftStickPress`, ...) or a gamepad axis with its direction (`LeftStickLeft`, `LeftStickUp`, `RightTrigger`, ...). The names are those of [`InputAction.text_to_event()`](Class-InputAction#text_to_event).
+The key, button or axis: a key name of [`OS.get_keycode_string()`](https://docs.godotengine.org/en/latest/classes/class_os.html#class-os-method-get-keycode-string) such as `W`, `Space`, `Colon` or `Plus` (never a character), a mouse button (`Left`, `WheelUp`, ...), a gamepad button (`A`, `LeftShoulder`, `LeftStickPress`, ...) or a gamepad axis with its direction (`LeftStickLeft`, `LeftStickUp`, `RightTrigger`, ...). The names are those of [`InputAction.text_to_event()`](Class-InputAction#text_to_event).
 
 ### key_mode
 `KeyMode` **key_mode** = `0`

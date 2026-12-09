@@ -88,7 +88,7 @@ volume = 0.5
 
 **Resource and files:** `TOML` is a [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) (see [TextDataFile](Class-TextDataFile)). `load("res://x.toml")` of a plain file returns an instance, while files with a `$type` marker load as the serialized resource. Plain files load with the project default options. The instance methods [`TextDataFile.load()`](Class-TextDataFile#load) and [`TextDataFile.save()`](Class-TextDataFile#save) work like `ConfigFile.load()` and `ConfigFile.save()`: they do not use the resource cache and do not set `Resource.resource_path`. In exported games `res://` is read-only, so save to `user://`.
 
-**Changes:** changing the data ([`TextDataFile.data`](Class-TextDataFile#data) in the inspector, [`TextDataFile.data`](Class-TextDataFile#data), `set_value()`, `erase_table()` ...) drops the kept parsed text, so comments and formatting of the file are lost on the next save. [`TextDataFile.options`](Class-TextDataFile#options) set to `null` uses the project settings.
+**Changes:** changing the data ([`TextDataFile.data`](Class-TextDataFile#data) in the inspector, [`TextDataFile.data`](Class-TextDataFile#data), `set_value()`, `erase_table()` ...) drops the kept parsed text, so comments and formatting of the file are lost on the next save. [`TextDataFile.options`](Class-TextDataFile) set to `null` uses the project settings.
 
 **Paths:** a table path is dotted (`"window.size"`); the empty path `""` is the root table. A table name that contains `.` or `\` is escaped with `\` in the path (`"a\.b"` is the one table `a.b`).
 

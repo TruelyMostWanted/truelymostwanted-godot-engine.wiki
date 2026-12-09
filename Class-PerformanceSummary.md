@@ -113,7 +113,7 @@ Returns the number of frames whose frame time was above `get_hitch_threshold_use
 ### get_hitch_frames
 `PackedInt64Array` **get_hitch_frames**() const
 
-Returns the process frame numbers ([`Engine.get_process_frames()`](Class-Engine#get_process_frames)) of the hitches, oldest first. Only the first 1024 hitches are kept; `get_hitch_count()` keeps counting after that.
+Returns the process frame numbers ([`Engine.get_process_frames()`](https://docs.godotengine.org/en/latest/classes/class_engine.html#class-engine-method-get-process-frames)) of the hitches, oldest first. Only the first 1024 hitches are kept; `get_hitch_count()` keeps counting after that.
 
 ### get_hitch_threshold_usec
 `int` **get_hitch_threshold_usec**() const

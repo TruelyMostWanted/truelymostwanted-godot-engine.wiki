@@ -75,7 +75,7 @@ If `true`, speaking with this persona stops the current utterance and clears the
 - `void set_language(value: String)`
 - `String get_language()`
 
-The language of the persona, such as `"en"` or `"en_US"`. Used to find a voice when `voice` is empty or does not exist on this machine. `"en"` matches every English voice, `"en_US"` prefers American English. Hyphens and underscores are treated the same. If empty, the language of the system ([`OS.get_locale()`](Class-OS#get_locale)) is used.
+The language of the persona, such as `"en"` or `"en_US"`. Used to find a voice when `voice` is empty or does not exist on this machine. `"en"` matches every English voice, `"en_US"` prefers American English. Hyphens and underscores are treated the same. If empty, the language of the system ([`OS.get_locale()`](https://docs.godotengine.org/en/latest/classes/class_os.html#class-os-method-get-locale)) is used.
 
 ### persona_name
 `StringName` **persona_name** = `&""`

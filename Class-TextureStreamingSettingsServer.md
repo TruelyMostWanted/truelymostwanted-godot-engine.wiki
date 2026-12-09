@@ -66,7 +66,7 @@ public override void _Ready()
 }
 ```
 
-**Note:** Because the class is missing in some builds, code that must run in every build reaches it through [`Engine.get_singleton()`](Class-Engine#get_singleton) and `Object.call()`, as above. In builds with the module, C# also has the static class `TextureStreamingSettingsServer`.
+**Note:** Because the class is missing in some builds, code that must run in every build reaches it through [`Engine.get_singleton()`](https://docs.godotengine.org/en/latest/classes/class_engine.html#class-engine-method-get-singleton) and `Object.call()`, as above. In builds with the module, C# also has the static class `TextureStreamingSettingsServer`.
 
 **C++ (GDExtension)**
 ```cpp

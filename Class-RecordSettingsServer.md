@@ -32,7 +32,7 @@ A [SettingsServer](Class-SettingsServer) whose settings are a list of records, s
 
 A `RecordSettingsServer` is a [SettingsServer](Class-SettingsServer) whose settings resource holds a list of record resources in one typed [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) property, for example the buses of an audio layout or the personas of a game. The records are found by their index or by the value of a key property (see `_get_record_key()`).
 
-Every change of the list or of a record emits [`SettingsServer.value_changed`](Class-SettingsServer#value_changed) for the list property and, in `SettingsServer.APPLY_MODE_IMMEDIATE`, applies the settings. The list property is the name that [`SettingsServer.get_dirty_setting_names()`](Class-SettingsServer#get_dirty_setting_names) and [`SettingsServer.applied`](Class-SettingsServer#applied) report.
+Every change of the list or of a record emits [`SettingsServer.value_changed`](Class-SettingsServer#value_changedname-stringname-value-variant) for the list property and, in `SettingsServer.APPLY_MODE_IMMEDIATE`, applies the settings. The list property is the name that [`SettingsServer.get_dirty_setting_names()`](Class-SettingsServer#get_dirty_setting_names) and [`SettingsServer.applied`](Class-SettingsServer#appliednames-packedstringarray) report.
 
 A list domain can be stored as CSV (`ProjectSettings.settings/general/default_format`, or the format of the domain group `settings/<domain>/`, set to `ResourceTextSerializer.FORMAT_CSV`) if its settings resource has exactly one typed array of resources with simple properties (see [`ResourceTextSerializer.can_serialize()`](Class-ResourceTextSerializer#can_serialize) with `ResourceTextSerializer.FORMAT_CSV`). The file then has one row per record. If the domain does not fit, INI is used and a warning is printed once.
 
@@ -158,7 +158,7 @@ Returns the valid form of `value` for the property `name` of the record at `inde
 ### add_record
 `void` **add_record**(record: `Resource`, at_index: `int` = `-1`)
 
-Inserts `record` at `at_index`. If `at_index` is negative or not smaller than the size of the list, the record is added to the end. Reports an error if `record` is `null`. The `float` values of `record` are snapped to three decimals first (see [`SettingsServer.snap_float()`](Class-SettingsServer#snap_float)). Emits [`SettingsServer.value_changed`](Class-SettingsServer#value_changed).
+Inserts `record` at `at_index`. If `at_index` is negative or not smaller than the size of the list, the record is added to the end. Reports an error if `record` is `null`. The `float` values of `record` are snapped to three decimals first (see [`SettingsServer.snap_float()`](Class-SettingsServer#snap_float)). Emits [`SettingsServer.value_changed`](Class-SettingsServer#value_changedname-stringname-value-variant).
 
 ### clear_records
 `void` **clear_records**()
@@ -213,6 +213,6 @@ Removes the record at `index`. Reports an error if `index` is out of range.
 ### set_record_value
 `void` **set_record_value**(index: `int`, name: `StringName`, value: `Variant`)
 
-Sets the property `name` of the record at `index`. The value is validated like a single value: a `float` is snapped to the step of its range hint or to `0.001` (see [`SettingsServer.snap_float()`](Class-SettingsServer#snap_float)), a number is clamped to the range hint of the record's property (`PROPERTY_HINT_RANGE`), a value that is not one of its enum values (`PROPERTY_HINT_ENUM`) is rejected with an error and the current value is kept, then `_validate_record_value()` is called and a `float` it returns is snapped again. Does nothing if the valid value does not change. Reports an error if `index` is out of range or the record has no such property. Emits [`SettingsServer.value_changed`](Class-SettingsServer#value_changed) for the list property.
+Sets the property `name` of the record at `index`. The value is validated like a single value: a `float` is snapped to the step of its range hint or to `0.001` (see [`SettingsServer.snap_float()`](Class-SettingsServer#snap_float)), a number is clamped to the range hint of the record's property (`PROPERTY_HINT_RANGE`), a value that is not one of its enum values (`PROPERTY_HINT_ENUM`) is rejected with an error and the current value is kept, then `_validate_record_value()` is called and a `float` it returns is snapped again. Does nothing if the valid value does not change. Reports an error if `index` is out of range or the record has no such property. Emits [`SettingsServer.value_changed`](Class-SettingsServer#value_changedname-stringname-value-variant) for the list property.
 
 Record values in a hand-edited settings file are validated the same way when it is loaded.

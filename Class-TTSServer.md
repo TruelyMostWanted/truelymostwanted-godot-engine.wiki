@@ -309,7 +309,7 @@ Returns the voice ID that `speak()` would use for `persona` (or the default pers
 
 2. Otherwise the first voice for [`TTSPersona.language`](Class-TTSPersona#language), first with the same region, then with any region.
 
-3. Otherwise the first voice for the language of the system ([`OS.get_locale()`](Class-OS#get_locale)).
+3. Otherwise the first voice for the language of the system ([`OS.get_locale()`](https://docs.godotengine.org/en/latest/classes/class_os.html#class-os-method-get-locale)).
 
 4. Otherwise the first voice of the system.
 

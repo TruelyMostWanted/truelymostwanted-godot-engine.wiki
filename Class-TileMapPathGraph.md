@@ -303,12 +303,12 @@ Returns the bit of `neighbor` in a cell mask for the tile shape of the [TileSet]
 ### get_point_path
 `PackedVector2Array` **get_point_path**(from: `Vector2i`, to: `Vector2i`, allow_partial_path: `bool` = `false`)
 
-Like `get_cell_path()`, but returns the centers of the cells as local positions of the layer ([`TileMapLayer.map_to_local()`](Class-TileMapLayer#map_to_local)).
+Like `get_cell_path()`, but returns the centers of the cells as local positions of the layer ([`TileMapLayer.map_to_local()`](https://docs.godotengine.org/en/latest/classes/class_tilemaplayer.html#class-tilemaplayer-method-map-to-local)).
 
 ### get_region
 `Rect2i` **get_region**() const
 
-Returns the cells covered by the graph: the used rect of the layer at the last build ([`TileMapLayer.get_used_rect()`](Class-TileMapLayer#get_used_rect)). Grows when `update_cells()` gets a painted cell outside of it.
+Returns the cells covered by the graph: the used rect of the layer at the last build ([`TileMapLayer.get_used_rect()`](https://docs.godotengine.org/en/latest/classes/class_tilemaplayer.html#class-tilemaplayer-method-get-used-rect)). Grows when `update_cells()` gets a painted cell outside of it.
 
 ### is_cell_blocked
 `bool` **is_cell_blocked**(cell: `Vector2i`) const

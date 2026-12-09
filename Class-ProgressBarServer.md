@@ -27,7 +27,7 @@ A server for many world-space progress bars, such as health bars over units.
 
 Draws progress bars attached to [CanvasItem](https://docs.godotengine.org/en/stable/classes/class_canvasitem.html)s without one node per bar. Each bar is a canvas item that is a child of its parent's canvas item, so it moves with the parent and is hidden with it at no per-frame cost. A bar is redrawn only when its ratio, visibility, offset or [ProgressBarStyle](Class-ProgressBarStyle) changes; bars that share [StyleBox](https://docs.godotengine.org/en/stable/classes/class_stylebox.html)es are batched by the renderer. Only bars whose style uses `ProgressBarStyle.FOLLOW_MODE_POSITION_ONLY` are updated once per frame.
 
-When a parent is deleted, the server frees its bars on the next frame. Freeing them yourself with `bar_free()` (for example in [`Node._exit_tree()`](Class-Node#_exit_tree)) is still the cleanest way.
+When a parent is deleted, the server frees its bars on the next frame. Freeing them yourself with `bar_free()` (for example in [`Node._exit_tree()`](https://docs.godotengine.org/en/latest/classes/class_node.html#class-node-private-method-exit-tree)) is still the cleanest way.
 
 The returned bar [RID](https://docs.godotengine.org/en/stable/classes/class_rid.html) is the [RID](https://docs.godotengine.org/en/stable/classes/class_rid.html) of the bar's canvas item: [RenderingServer](https://docs.godotengine.org/en/stable/classes/class_renderingserver.html) calls such as `RenderingServer.canvas_item_set_z_index()` work on it, but never free it with `RenderingServer.free_rid()`. Call the server from the main thread.
 

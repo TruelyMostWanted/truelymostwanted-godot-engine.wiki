@@ -259,7 +259,7 @@ Adds a step that loads every file of `manifest` (see [`ResourceLoader.get_manife
 ### add_preloads
 `LoadRequest` **add_preloads**(preloads: `Preloads`, name: `StringName` = `&""`)
 
-Adds a step that loads `preloads` into the [ResourceDatabase](Class-ResourceDatabase) and returns it (`KIND_PRELOADS`): its direct resources are stored when the step starts, each file of its paths and manifests is one unit, and after the last file the keys are applied and [`ResourceDatabase.preload_finished`](Class-ResourceDatabase#preload_finished) is emitted, like [`ResourceDatabase.preload_from()`](Class-ResourceDatabase#preload_from).
+Adds a step that loads `preloads` into the [ResourceDatabase](Class-ResourceDatabase) and returns it (`KIND_PRELOADS`): its direct resources are stored when the step starts, each file of its paths and manifests is one unit, and after the last file the keys are applied and [`ResourceDatabase.preload_finished`](Class-ResourceDatabase#preload_finishedpreloads-preloads-error-error) is emitted, like [`ResourceDatabase.preload_from()`](Class-ResourceDatabase#preload_from).
 
 ### add_request
 `LoadRequest` **add_request**(request: `LoadRequest`, name: `StringName` = `&""`)

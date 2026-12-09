@@ -32,7 +32,7 @@ This engine adds [`change_scene_with_transition()`](#change_scene_with_transitio
 
 Changes the running scene to the scene at `path` behind a [TransitionScreen](Class-TransitionScreen): the root of `transition_scene` (a [TransitionScreen](Class-TransitionScreen), [LoadingScreen](Class-LoadingScreen) or [SplashScreen](Class-SplashScreen)) is instantiated, its [`TransitionScreen.next_scene`](Class-TransitionScreen#next_scene) is set to `path`, and it is added to the root on the next frame. It fades in over the current scene, loads `path` in the background, changes the scene while it is fully visible, fades out over the new scene and frees itself. If `transition_scene` is `null`, a black fade is used.
 
-Returns `OK` on success, `ERR_CANT_OPEN` if no resource exists at `path` (like `change_scene_to_file()`), `ERR_BUSY` if a transition is already running (also the boot splash), `ERR_CANT_CREATE` if `transition_scene` cannot be instantiated, or `ERR_INVALID_PARAMETER` if `path` is empty or the root of `transition_scene` is not a [TransitionScreen](Class-TransitionScreen). A load that fails later emits [`TransitionScreen.load_failed`](Class-TransitionScreen#load_failed).
+Returns `OK` on success, `ERR_CANT_OPEN` if no resource exists at `path` (like `change_scene_to_file()`), `ERR_BUSY` if a transition is already running (also the boot splash), `ERR_CANT_CREATE` if `transition_scene` cannot be instantiated, or `ERR_INVALID_PARAMETER` if `path` is empty or the root of `transition_scene` is not a [TransitionScreen](Class-TransitionScreen). A load that fails later emits [`TransitionScreen.load_failed`](Class-TransitionScreen#load_failederror-error).
 
 **GDScript**
 ```gdscript

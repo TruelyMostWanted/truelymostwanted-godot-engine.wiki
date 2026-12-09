@@ -16,7 +16,7 @@ Reads a JSON table file record by record.
 
 ## Description
 
-[JSONReader](Class-JSONReader) reads a JSON table file, one object at a time. The table is an array of objects, or an object of objects (a dictionary of records: the key of each entry becomes the cell `Key`), at the root or under one root key (see [`SerializerOptions.json_root_key`](Class-SerializerOptions#json_root_key)). It is the format [JSONWriter](Class-JSONWriter) and [`DataTable.save()`](Class-DataTable#save) write.
+[JSONReader](Class-JSONReader) reads a JSON table file, one object at a time. The table is an array of objects, or an object of objects (a dictionary of records: the key of each entry becomes the cell `Key`), at the root or under one root key (see [`SerializerOptions.json_root_key`](Class-SerializerOptions)). It is the format [JSONWriter](Class-JSONWriter) and [`DataTable.save()`](Class-DataTable#save) write.
 
 On open the reader scans the root entries once (bytes only) to choose the table the same way [`DataTable.load()`](Class-DataTable#load) does; then it cuts one object at a time out of the file and parses only that object with [JSON](Class-JSON). A document that holds no list of records is an error (`ERR_INVALID_DATA`).
 

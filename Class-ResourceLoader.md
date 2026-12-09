@@ -504,7 +504,7 @@ Returns the status of a threaded loading operation started with `load_threaded_r
 
 An array variable can optionally be passed via `progress`, and will return a one-element array containing the ratio of completion of the threaded loading (between `0.0` and `1.0`).
 
-**Note:** The recommended way of using this method is to call it during different frames (e.g., in [`Node._process()`](Class-Node#_process), instead of a loop).
+**Note:** The recommended way of using this method is to call it during different frames (e.g., in [`Node._process()`](https://docs.godotengine.org/en/latest/classes/class_node.html#class-node-private-method-process), instead of a loop).
 
 **Note:** See also [LoadRequest](Class-LoadRequest), which reports the progress of several loads with signals instead of polling.
 

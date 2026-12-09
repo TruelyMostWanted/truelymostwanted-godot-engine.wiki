@@ -38,7 +38,7 @@ A reusable description of one HTTP request, sent by [HTTPRequest](Class-HTTPRequ
 
 ## Description
 
-`HTTPRequestTarget` describes one HTTP request: the `url`, the HTTP `method`, the `query` parameters, the `headers` and a typed body. It can be edited in the Inspector and saved as a `.tres` file, so one target can be reused by many nodes and calls. Send it with [`HTTPRequest.request_target()`](Class-HTTPRequest#request_target); the answer arrives as an [HTTPResponse](Class-HTTPResponse) through [`HTTPRequest.response_received`](Class-HTTPRequest#response_received).
+`HTTPRequestTarget` describes one HTTP request: the `url`, the HTTP `method`, the `query` parameters, the `headers` and a typed body. It can be edited in the Inspector and saved as a `.tres` file, so one target can be reused by many nodes and calls. Send it with [`HTTPRequest.request_target()`](Class-HTTPRequest#request_target); the answer arrives as an [HTTPResponse](Class-HTTPResponse) through [`HTTPRequest.response_received`](Class-HTTPRequest#response_receivedresponse-httpresponse).
 
 Placeholders written as `{name}` in `url`, `headers`, `query`, `body_text` and `body_fields` are replaced with the values of the `variables` dictionary passed to [`HTTPRequest.request_target()`](Class-HTTPRequest#request_target) or to the `build_*` methods. Unknown placeholders stay unchanged.
 
@@ -181,7 +181,7 @@ The kind of body that is sent. It selects the body property that is used and the
 - `void set_gzip(value: GzipMode)`
 - `GzipMode get_gzip()`
 
-Whether the request accepts compressed response bodies and decompresses them. With `GZIP_MODE_INHERIT`, [`HTTPRequest.accept_gzip`](Class-HTTPRequest#accept_gzip) of the node decides. In C# the property is `GZip`.
+Whether the request accepts compressed response bodies and decompresses them. With `GZIP_MODE_INHERIT`, [`HTTPRequest.accept_gzip`](https://docs.godotengine.org/en/latest/classes/class_httprequest.html#class-httprequest-property-accept-gzip) of the node decides. In C# the property is `GZip`.
 
 **Note:** Targets saved with an `accept_gzip` value are read into this property when they are loaded.
 
@@ -197,7 +197,7 @@ The request headers as header names mapped to values, for example `{ "Authorizat
 - `void set_max_redirects(value: int)`
 - `int get_max_redirects()`
 
-The maximum number of redirects that are followed. `-1` allows any number. `-2` uses [`HTTPRequest.max_redirects`](Class-HTTPRequest#max_redirects) of the node that sends the request. Other values replace it for this request only.
+The maximum number of redirects that are followed. `-1` allows any number. `-2` uses [`HTTPRequest.max_redirects`](https://docs.godotengine.org/en/latest/classes/class_httprequest.html#class-httprequest-property-max-redirects) of the node that sends the request. Other values replace it for this request only.
 
 **Note:** On the Web platform, the browser follows redirects and this value is ignored.
 
@@ -220,7 +220,7 @@ The query parameters appended to `url`, encoded with `encode_query()`. Placehold
 - `void set_timeout(value: float)`
 - `float get_timeout()`
 
-The time in seconds before the request times out. `0.0` disables the timeout. `-1.0` (any negative value is stored as `-1.0`) uses [`HTTPRequest.timeout`](Class-HTTPRequest#timeout) of the node that sends the request. Other values replace it for this request only.
+The time in seconds before the request times out. `0.0` disables the timeout. `-1.0` (any negative value is stored as `-1.0`) uses [`HTTPRequest.timeout`](https://docs.godotengine.org/en/latest/classes/class_httprequest.html#class-httprequest-property-timeout) of the node that sends the request. Other values replace it for this request only.
 
 ### url
 `String` **url** = `""`

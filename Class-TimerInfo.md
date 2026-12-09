@@ -31,7 +31,7 @@ A shareable description of a timer.
 
 `TimerInfo` describes a timer: countdown or stopwatch, length, looping, tick interval, alerts and clock. Assign it to [`Timer.timer_info`](Class-Timer#timer_info) or pass it to [`TimerServer.create_timer()`](Class-TimerServer#create_timer). It holds no running state; that lives in [TimerServer](Class-TimerServer). Changes to the resource apply live to the timers that use it.
 
-The shown time is the time left for a countdown and the elapsed time for a stopwatch. `alerts` and the time passed with [`Timer.ticked`](Class-Timer#ticked) are in shown time.
+The shown time is the time left for a countdown and the elapsed time for a stopwatch. `alerts` and the time passed with [`Timer.ticked`](Class-Timer#tickedtime-float) are in shown time.
 
 **GDScript**
 ```gdscript
@@ -99,7 +99,7 @@ timer.Start();
 - `void set_alerts(value: PackedFloat64Array)`
 - `PackedFloat64Array get_alerts()`
 
-Times at which [`Timer.alert_reached`](Class-Timer#alert_reached) is emitted, once per run. The times are in shown time: the time left for a countdown (for example `10.0` for "10 seconds left"), the elapsed time for a stopwatch.
+Times at which [`Timer.alert_reached`](Class-Timer#alert_reachedtime-float) is emitted, once per run. The times are in shown time: the time left for a countdown (for example `10.0` for "10 seconds left"), the elapsed time for a stopwatch.
 
 ### description
 `String` **description** = `""`
@@ -113,14 +113,14 @@ A free text describing the timer. It is not used by the engine.
 - `void set_ignore_time_scale(value: bool)`
 - `bool is_ignoring_time_scale()`
 
-If `true`, the timer ignores [`Engine.time_scale`](Class-Engine#time_scale) and updates with the real elapsed time.
+If `true`, the timer ignores [`Engine.time_scale`](https://docs.godotengine.org/en/latest/classes/class_engine.html#class-engine-property-time-scale) and updates with the real elapsed time.
 
 ### loop
 `bool` **loop** = `false`
 - `void set_loop(value: bool)`
 - `bool is_loop()`
 
-If `true`, the timer restarts when it reaches `total_time`. The remainder of the frame carries over. On a [Timer](Class-Timer) node this is the opposite of [`Timer.one_shot`](Class-Timer#one_shot).
+If `true`, the timer restarts when it reaches `total_time`. The remainder of the frame carries over. On a [Timer](Class-Timer) node this is the opposite of [`Timer.one_shot`](https://docs.godotengine.org/en/latest/classes/class_timer.html#class-timer-property-one-shot).
 
 ### process_callback
 `TimerProcessCallback` **process_callback** = `0`
@@ -136,14 +136,14 @@ Specifies when the timer is updated during the main loop.
 
 Specifies whether the timer keeps running while the [SceneTree](Class-SceneTree) is paused.
 
-**Note:** This is ignored by [Timer](Class-Timer) nodes, which follow [`Node.process_mode`](Class-Node#process_mode).
+**Note:** This is ignored by [Timer](Class-Timer) nodes, which follow [`Node.process_mode`](https://docs.godotengine.org/en/latest/classes/class_node.html#class-node-property-process-mode).
 
 ### tick_interval
 `float` **tick_interval** = `0.0`
 - `void set_tick_interval(value: float)`
 - `float get_tick_interval()`
 
-The interval in seconds between [`Timer.ticked`](Class-Timer#ticked) signals. `0` disables ticks.
+The interval in seconds between [`Timer.ticked`](Class-Timer#tickedtime-float) signals. `0` disables ticks.
 
 ### tick_mode
 `TimerTickMode` **tick_mode** = `0`
@@ -171,4 +171,4 @@ The name of the timer, used by [`TimerServer.get_timer()`](Class-TimerServer#get
 - `void set_total_time(value: float)`
 - `float get_total_time()`
 
-The time in seconds the timer takes to end. For a stopwatch, `0` means it has no end. On a [Timer](Class-Timer) node a value greater than `0` replaces [`Timer.wait_time`](Class-Timer#wait_time).
+The time in seconds the timer takes to end. For a stopwatch, `0` means it has no end. On a [Timer](Class-Timer) node a value greater than `0` replaces [`Timer.wait_time`](https://docs.godotengine.org/en/latest/classes/class_timer.html#class-timer-property-wait-time).

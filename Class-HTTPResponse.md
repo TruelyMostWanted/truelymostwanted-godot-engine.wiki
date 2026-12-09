@@ -27,7 +27,7 @@ The typed result of a request sent by [HTTPRequest](Class-HTTPRequest).
 
 ## Description
 
-`HTTPResponse` holds the result of one request sent by an [HTTPRequest](Class-HTTPRequest) node: the `result` of the transfer, the HTTP `status_code`, the response `headers` and the `body`. It is passed to [`HTTPRequest.response_received`](Class-HTTPRequest#response_received) after every completed request, including requests started with [`HTTPRequest.request()`](Class-HTTPRequest#request) and [`HTTPRequest.request_raw()`](Class-HTTPRequest#request_raw). All properties are read-only.
+`HTTPResponse` holds the result of one request sent by an [HTTPRequest](Class-HTTPRequest) node: the `result` of the transfer, the HTTP `status_code`, the response `headers` and the `body`. It is passed to [`HTTPRequest.response_received`](Class-HTTPRequest#response_receivedresponse-httpresponse) after every completed request, including requests started with [`HTTPRequest.request()`](https://docs.godotengine.org/en/latest/classes/class_httprequest.html#class-httprequest-method-request) and [`HTTPRequest.request_raw()`](https://docs.godotengine.org/en/latest/classes/class_httprequest.html#class-httprequest-method-request-raw). All properties are read-only.
 
 **GDScript**
 ```gdscript
@@ -99,7 +99,7 @@ void MyNode::_on_response_received(const Ref<HTTPResponse> &p_response) {
 `PackedByteArray` **body**
 - `PackedByteArray get_body()`
 
-The response body. It is already decompressed if the server sent it compressed. It is empty if [`HTTPRequest.download_file`](Class-HTTPRequest#download_file) was set.
+The response body. It is already decompressed if the server sent it compressed. It is empty if [`HTTPRequest.download_file`](https://docs.godotengine.org/en/latest/classes/class_httprequest.html#class-httprequest-property-download-file) was set.
 
 ### headers
 `Dictionary` **headers**
@@ -111,7 +111,7 @@ The response headers as lower-case names mapped to values. Values of repeated he
 `PackedStringArray` **raw_headers**
 - `PackedStringArray get_raw_headers()`
 
-The response header lines as received, as in [`HTTPRequest.request_completed`](Class-HTTPRequest#request_completed).
+The response header lines as received, as in [`HTTPRequest.request_completed`](Class-HTTPRequest#request_completedresult-int-response_code-int-headers-packedstringarray-body-packedbytearray).
 
 ### result
 `HTTPRequest.Result` **result**
@@ -129,7 +129,7 @@ The HTTP status code of the response, for example `200` or `404`. It is `0` if n
 `HTTPRequestTarget` **target**
 - `HTTPRequestTarget get_target()`
 
-The [HTTPRequestTarget](Class-HTTPRequestTarget) that was sent with [`HTTPRequest.request_target()`](Class-HTTPRequest#request_target), or `null` for requests started with [`HTTPRequest.request()`](Class-HTTPRequest#request) or [`HTTPRequest.request_raw()`](Class-HTTPRequest#request_raw).
+The [HTTPRequestTarget](Class-HTTPRequestTarget) that was sent with [`HTTPRequest.request_target()`](Class-HTTPRequest#request_target), or `null` for requests started with [`HTTPRequest.request()`](https://docs.godotengine.org/en/latest/classes/class_httprequest.html#class-httprequest-method-request) or [`HTTPRequest.request_raw()`](https://docs.godotengine.org/en/latest/classes/class_httprequest.html#class-httprequest-method-request-raw).
 
 ## Method Descriptions
 

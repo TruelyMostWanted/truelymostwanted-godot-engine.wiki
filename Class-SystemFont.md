@@ -50,7 +50,7 @@ You can create [FontVariation](https://docs.godotengine.org/en/stable/classes/cl
 
 To get a font only if it is installed, use `find()` or `find_first()`: they return `null` instead of falling back to the default theme font.
 
-A system font can also be loaded from a `sysfont://` path, for example in a [Theme](https://docs.godotengine.org/en/stable/classes/class_theme.html), a setting or a mod. The path holds one or more comma-separated family names (percent-encoded, `%20` or `+` for spaces) and the optional query options `weight` (100-999), `italic` (`true`/`false`) and `stretch` (50-200). The result is the same as `find_first()`; [`ResourceLoader.exists()`](Class-ResourceLoader#exists) tells whether the font is installed. Loaded fonts are cached by their exact path.
+A system font can also be loaded from a `sysfont://` path, for example in a [Theme](https://docs.godotengine.org/en/stable/classes/class_theme.html), a setting or a mod. The path holds one or more comma-separated family names (percent-encoded, `%20` or `+` for spaces) and the optional query options `weight` (100-999), `italic` (`true`/`false`) and `stretch` (50-200). The result is the same as `find_first()`; [`ResourceLoader.exists()`](https://docs.godotengine.org/en/latest/classes/class_resourceloader.html#class-resourceloader-method-exists) tells whether the font is installed. Loaded fonts are cached by their exact path.
 
 **GDScript**
 ```gdscript

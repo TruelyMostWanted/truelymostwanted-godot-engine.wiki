@@ -188,7 +188,7 @@ Returns the length in seconds the playlist gives the stream at `index`: `beat_co
 ### get_stream_name
 `String` **get_stream_name**(index: `int`) const
 
-Returns a display name for the stream at `index`: its `Resource.resource_name`, else its file name without extension, else an empty string (built-in streams without a name). Useful for a "now playing" label together with [`AudioStreamPlayer.track_changed`](Class-AudioStreamPlayer#track_changed).
+Returns a display name for the stream at `index`: its `Resource.resource_name`, else its file name without extension, else an empty string (built-in streams without a name). Useful for a "now playing" label together with [`AudioStreamPlayer.track_changed`](Class-AudioStreamPlayer#track_changedindex-int-stream-audiostream).
 
 ### get_stream_start_time
 `float` **get_stream_start_time**(index: `int`) const
