@@ -134,7 +134,7 @@ All platforms, including the Web export (single-threaded decoding on the main th
 - Experimental: the API and behavior can change.
 - Video codecs VP9 and VP8 (VP8 can be switched off with `webm_vp8=no`). AV1 and AV2 give a blank video. Audio: Opus and Vorbis.
 - Loading only checks the EBML header. A broken stream loads, and the error shows when playback starts.
-- `ResourceSaver.save()` can't write `.webm` (no encoder).
+- `ResourceSaver.save()` can't write `.webm` (no encoder). `.tres` and `.res` are refused too, and the editor's **Save As** dialog shows "has no file format that can be saved".
 - Decoded on the CPU; high resolutions can be slow on low-end devices.
 - Keep the file in place while the video plays.
 

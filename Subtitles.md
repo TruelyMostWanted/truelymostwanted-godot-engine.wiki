@@ -108,7 +108,7 @@ String ttml = subtitle->to_text(Subtitle::FORMAT_TTML);
 
 ## Preview in the Inspector
 
-A `Subtitle` shows its segments as a table under the class header: start time and the text as the player sees it. Hover a row for end time, duration and kind. Rows with problems are highlighted (invalid times, empty text, overlaps, more than 20 characters per second). The table is a read-only preview: you add, sort and edit segments in the [Subtitles Dock](Subtitles-Dock), which opens by itself with the subtitle. Save as `.tres` to keep every property (speaker, kind, placement, translation context), or as `.srt` to share the file with video tools. Saving to a subtitle file writes the times with `time_offset` applied (the Inspector notes this), and SubRip leaves out segments without text. The table updates its rows in place: a change of one segment touches only the cells that changed, so the selection and the scroll position stay, also with thousands of segments (see [Measurements](#measurements)). The [Subtitles Dock](Subtitles-Dock) is the editor.
+A `Subtitle` shows its segments as a table under the class header: start time and the text as the player sees it. Hover a row for end time, duration and kind. Rows with problems are highlighted (invalid times, empty text, overlaps, more than 20 characters per second). The table is a read-only preview: you add, sort and edit segments in the [Subtitles Dock](Subtitles-Dock), which opens by itself with the subtitle. The **Save As** dialog offers only the subtitle extensions (`.srt`, `.vtt`, `.ttml`, `.ass`, `.ssa`, `.sbv`), not `.tres` or `.res`: save as `.srt` to share the file with video tools. Saving to a subtitle file writes the times with `time_offset` applied (the Inspector notes this), and SubRip leaves out segments without text. The table updates its rows in place: a change of one segment touches only the cells that changed, so the selection and the scroll position stay, also with thousands of segments (see [Measurements](#measurements)). The [Subtitles Dock](Subtitles-Dock) is the editor.
 
 ![Inspector of a Subtitle with eight segments of every kind: narration, dialog with speaker, sound in brackets, reaction, music and lyrics between notes, on-screen text](images/Subtitles/insp-subtitle-table.png)
 
@@ -343,7 +343,7 @@ TranslationServer::get_singleton()->set_locale_for("subtitles", "de");
 ```
 
 - `SubtitleSegment.translation_context` is the context: the same key can have different texts (`"alone"` above).
-- A subtitle loaded from `.srt` (or another file format) starts with `auto_translate = false`, because the file format has no such flag. Set it after loading (the loaded resource is shared, so once is enough), or save the subtitle as a `.tres` with `auto_translate` on.
+- A subtitle loaded from `.srt` (or another file format) starts with `auto_translate = false`, because the file format has no such flag. Set it after loading (the loaded resource is shared, so once is enough).
 - Keys of the `subtitles` channel are not in the main domain: `tr("LINE_1")` in the interface returns `LINE_1`.
 
 ### One subtitle file per language

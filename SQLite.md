@@ -56,7 +56,7 @@ UtilityFunctions::print(db->query("SELECT name, price FROM items ORDER BY id;"))
 
 ## Database files as resources
 
-Files ending in `.db`, `.sqlite`, `.sqlite3` or `.db3` load as an `SQLiteDatabase`. Loading only creates the object; `open()` without a path opens the loaded file, and a file in `res://` then always opens read-only. A database file can also be assigned to an exported property.
+Files ending in `.db`, `.sqlite`, `.sqlite3` or `.db3` load as an `SQLiteDatabase`. Loading only creates the object; `open()` without a path opens the loaded file, and a file in `res://` then always opens read-only. The **Save As** dialog for an `SQLiteDatabase` offers only these four extensions, not `.tres` or `.res`. A database file can also be assigned to an exported property.
 
 **GDScript**
 ```gdscript

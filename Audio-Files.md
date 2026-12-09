@@ -91,7 +91,9 @@ stream->set_data(recorded_pcm);
 ResourceSaver::get_singleton()->save(stream, "user://recordings/take1.wav");
 ```
 
-IMA ADPCM and QOA streams can't be written (`ERR_UNAVAILABLE`); save them as `.tres` or `.res`.
+IMA ADPCM and QOA streams can't be written (`ERR_UNAVAILABLE`).
+
+The editor's **Save As** dialog for an `AudioStreamWAV` offers only `.wav`; `.tres` and `.res` are not offered, because a stream has one file format. `AudioStreamMP3`, `AudioStreamOggVorbis` and `AudioStreamOpus` have no encoder, so the dialog offers nothing: **Save As** shows "has no file format that can be saved" instead. Generated streams (`AudioStreamGenerator`, `AudioStreamPlaylist`, `AudioStreamRandomizer`, `AudioStreamSynchronized`, `AudioStreamInteractive`) have no file format and keep `.tres` and `.res`. The importer's own files (`.sample`, `.mp3str`, `.oggvorbisstr`, `.oggopusstr` in `.godot/imported/`) are not affected.
 
 ## Choose a format
 

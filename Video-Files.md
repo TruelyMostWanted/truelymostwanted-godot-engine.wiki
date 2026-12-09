@@ -56,6 +56,6 @@ All platforms; Theora is decoded on the CPU. On the Web, files come from `user:/
 - The file must stay in place while the video plays; don't delete or overwrite it.
 - Loading only checks the Ogg container. A broken Theora stream loads, and the error shows when playback starts.
 - Only the extension `.ogv`: a Theora video named `.ogg` loads as audio ([Audio Files](Audio-Files)). Rename it.
-- Videos can't be saved; copy the file with `DirAccess.copy_absolute()`.
+- Videos can't be saved; copy the file with `DirAccess.copy_absolute()`. The **Save As** dialog for a `VideoStreamTheora` or `VideoStreamWebm` shows "has no file format that can be saved" and offers no `.tres` or `.res`.
 
 Issue: #105, #200
