@@ -58,5 +58,6 @@ class MyGameSettings : public Settings {
 - A domain resource that extends `Resource` keeps working; its server prints one warning: "extend Settings to show it under Settings".
 - `SettingsServer` keeps `Resource` in its API (`_create_settings() -> Resource`).
 - C#: a class named `Settings` in your global namespace hides `Godot.Settings`; write `Godot.Settings` there.
+- GDScript (migration): a script with `class_name Settings` no longer parses ("hides a native class"). Rename the script class, for example to `GameSettings`, and update its uses.
 
 C++ header: `core/config/settings.h`.
