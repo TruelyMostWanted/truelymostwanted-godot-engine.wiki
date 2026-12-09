@@ -253,7 +253,7 @@ Do not count bits yourself: `get_neighbor_bit(TileSet.CELL_NEIGHBOR_TOP_SIDE)` r
 
 The mask of a cell comes from three sources, each one replacing the one before:
 
-1. **Data layer:** `TileMapPathGraphOptions.neighbors_data_layer` names an `int` custom data layer of the TileSet; it defaults to the project setting `tile_map/path_graph/neighbors_data_layer` (`path_neighbors`). [Paint the exits per tile with arrows](#paint-the-exits-of-a-tile-in-the-tileset-editor), for example a fence tile without the bit towards the fence. `0` is the value of unpainted tiles and means "all exits".
+1. **Data layer:** `TileMapPathGraphOptions.neighbors_data_layer` names an `int` custom data layer of the TileSet; it defaults to the project setting `navigation/path_graph/neighbors_data_layer` (`path_neighbors`). [Paint the exits per tile with arrows](#paint-the-exits-of-a-tile-in-the-tileset-editor), for example a fence tile without the bit towards the fence. `0` is the value of unpainted tiles and means "all exits".
 2. **Painted cells:** in the TileMap editor, [click the arrows of a cell](Tile-Map-Path-Graph-Debug#neighbors-edit-exits-in-the-editor). The masks are stored on the `TileMapLayer` as metadata `path_graph_neighbors` (a `Dictionary` of cell to mask, only the painted cells), saved with the scene and read on every build. A painted mask replaces the data layer mask of that cell.
 3. **Run time:** `set_cell_neighbors(cell, mask)` for doors and bridges. The value lasts until `update_cells()` or `update_all()` reads the sources of that cell again.
 
@@ -346,7 +346,7 @@ Masks and costs combine: a mask only removes edges, the cost of entering the tar
 
 ### Paint the exits of a tile in the TileSet editor
 
-1. In the inspector of the TileSet, add a custom data layer named `path_neighbors` (the project setting `tile_map/path_graph/neighbors_data_layer` changes the name) with the type `int`.
+1. In the inspector of the TileSet, add a custom data layer named `path_neighbors` (the project setting `navigation/path_graph/neighbors_data_layer` changes the name) with the type `int`.
 2. Open the TileSet editor, tab **Paint**, and pick `path_neighbors` in the property list. Instead of a number, every tile shows one arrow per exit of the tile shape (4 sides and 4 corners on square and diamond tiles, 6 sides on hexagon and half-offset tiles).
 3. **Click an arrow** to toggle that exit: a green arrow is open, an orange bar is closed. **Shift+click** the tile to open all exits again. The last open exit cannot be closed; use the `blocked` layer for a tile that nobody enters.
 4. Paint the fence tile on the map. The graph reads the mask of the tile; a cell painted in the TileMap editor still wins.

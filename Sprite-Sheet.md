@@ -271,7 +271,7 @@ Works on Windows, Linux, macOS, Android, iOS.
 - Rotated regions are not supported (`AtlasTexture` draws axis-aligned regions). Animation timing is one `fps` per call.
 - Lookups are O(1); `AtlasTexture`s are created only for names that are used. A removed region drops its `AtlasTexture`; textures handed out before keep their last values.
 - Like other resources, a `SpriteSheet` is not thread-safe.
-- `to_text()` and `save_to_file()` indent JSON with the project setting for text formats (two spaces by default) unless `SerializerOptions.indent` says otherwise; the other serializer options do not apply to the fixed layouts.
+- `to_text()` and `save_to_file()` indent JSON with the project setting for text formats (two spaces by default) unless `JSON.indent` says otherwise; the other serializer options do not apply to the fixed layouts.
 - `.json`, `.csv` and `.ini` files in `res://` must be in the export (`.json` is exported by default; add `*.csv`, `*.ini` to the non-resource filter; `.csv` files are imported as translations unless set to "Keep File").
 
 Issues: #50, #51

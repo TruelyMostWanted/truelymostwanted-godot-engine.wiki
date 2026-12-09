@@ -39,14 +39,15 @@ Base class of catalogs that store localized strings per key and locale.
 &emsp;7.18\. [move_key](#move_key)<br>
 &emsp;7.19\. [remove_key](#remove_key)<br>
 &emsp;7.20\. [remove_locale](#remove_locale)<br>
-&emsp;7.21\. [save_to_file](#save_to_file)<br>
-&emsp;7.22\. [set_entry](#set_entry)<br>
-&emsp;7.23\. [set_from_data_table](#set_from_data_table)<br>
-&emsp;7.24\. [set_note](#set_note)<br>
-&emsp;7.25\. [to_data_table](#to_data_table)<br>
-&emsp;7.26\. [to_text](#to_text)<br>
-&emsp;7.27\. [unload_locale](#unload_locale)<br>
-&emsp;7.28\. [validate](#validate)
+&emsp;7.21\. [rename_key](#rename_key)<br>
+&emsp;7.22\. [save_to_file](#save_to_file)<br>
+&emsp;7.23\. [set_entry](#set_entry)<br>
+&emsp;7.24\. [set_from_data_table](#set_from_data_table)<br>
+&emsp;7.25\. [set_note](#set_note)<br>
+&emsp;7.26\. [to_data_table](#to_data_table)<br>
+&emsp;7.27\. [to_text](#to_text)<br>
+&emsp;7.28\. [unload_locale](#unload_locale)<br>
+&emsp;7.29\. [validate](#validate)
 <!-- /toc -->
 
 ## Description
@@ -147,6 +148,7 @@ UtilityFunctions::print(lazy->get_text("HELLO", "de")); // Loads "de" only.
 | `void` | [move_key](#move_key)(key: `StringName`, to_row: `int`, context: `StringName` = `&""`) |
 | `void` | [remove_key](#remove_key)(key: `StringName`, context: `StringName` = `&""`) |
 | `void` | [remove_locale](#remove_locale)(locale: `String`) |
+| `void` | [rename_key](#rename_key)(key: `StringName`, new_key: `StringName`, context: `StringName` = `&""`, new_context: `StringName` = `&""`) |
 | `Error` | [save_to_file](#save_to_file)(path: `String`) |
 | `void` | [set_entry](#set_entry)(key: `StringName`, entry: `Dictionary`, context: `StringName` = `&""`) |
 | `Error` | [set_from_data_table](#set_from_data_table)(table: `DataTable`) |
@@ -300,6 +302,11 @@ Removes the row of `key` with `context` from all locales. The rows after it move
 `void` **remove_locale**(locale: `String`)
 
 Removes the column of `locale`.
+
+### rename_key
+`void` **rename_key**(key: `StringName`, new_key: `StringName`, context: `StringName` = `&""`, new_context: `StringName` = `&""`)
+
+Renames the row of `key` with `context` to `new_key` with `new_context`. The row keeps its position, texts, plural forms, plural key and notes. Fails if `key` is missing or `new_key` with `new_context` exists already.
 
 ### save_to_file
 `Error` **save_to_file**(path: `String`)

@@ -16,13 +16,11 @@ Texts with context, plurals and placeholders from [TextLocalizationCatalog](Clas
 6\. [Method Descriptions](#method-descriptions)<br>
 &emsp;6.1\. [get_key_id](#get_key_id)<br>
 &emsp;6.2\. [get_missing_keys](#get_missing_keys)<br>
-&emsp;6.3\. [get_translation_key](#get_translation_key)<br>
-&emsp;6.4\. [get_translation_key_for_locale](#get_translation_key_for_locale)<br>
-&emsp;6.5\. [get_translation_keys](#get_translation_keys)<br>
-&emsp;6.6\. [has_translation](#has_translation)<br>
-&emsp;6.7\. [translate](#translate)<br>
-&emsp;6.8\. [translate_for_locale](#translate_for_locale)<br>
-&emsp;6.9\. [translate_id](#translate_id)<br>
+&emsp;6.3\. [get_translation_keys](#get_translation_keys)<br>
+&emsp;6.4\. [has_translation](#has_translation)<br>
+&emsp;6.5\. [translate](#translate)<br>
+&emsp;6.6\. [translate_for_locale](#translate_for_locale)<br>
+&emsp;6.7\. [translate_id](#translate_id)<br>
 7\. [Examples](#examples)
 <!-- /toc -->
 
@@ -55,8 +53,6 @@ This class has no properties.
 |---|---|
 | `int` | [get_key_id](#get_key_id)(key: `StringName`, context: `StringName` = &"") const |
 | `PackedStringArray` | [get_missing_keys](#get_missing_keys)(locale: `String` = "") const |
-| `StringName` | [get_translation_key](#get_translation_key)(text: `String`) const |
-| `StringName` | [get_translation_key_for_locale](#get_translation_key_for_locale)(locale: `String`, text: `String`) const |
 | `PackedStringArray` | [get_translation_keys](#get_translation_keys)(text: `String`) const |
 | `bool` | [has_translation](#has_translation)(key: `StringName`, context: `StringName` = &"") const |
 | `String` | [translate](#translate)(key: `StringName`, context: `StringName` = &"", count: `int` = -1, args: `Dictionary` = {}) const |
@@ -82,16 +78,6 @@ Returns the id of a key, or `-1` if no catalog has it. Ids are row numbers and s
 `PackedStringArray` **get_missing_keys**(locale: `String` = "") const
 
 Returns the keys that have no text in `locale` or its parent locales (they show the fallback locale or the key). An empty `locale` uses the current locale.
-
-### get_translation_key
-`StringName` **get_translation_key**(text: `String`) const
-
-Returns the key whose text in the current locale is `text`, or an empty `StringName` if there is none. If several keys have the text, the first is returned. The index is built on first use.
-
-### get_translation_key_for_locale
-`StringName` **get_translation_key_for_locale**(locale: `String`, text: `String`) const
-
-Like `get_translation_key()`, for another locale. This scans the rows and is meant for tools, not for every frame.
 
 ### get_translation_keys
 `PackedStringArray` **get_translation_keys**(text: `String`) const
@@ -123,7 +109,7 @@ Like `translate()` for an id from `get_key_id()`: one array read, no hashing. An
 **GDScript**
 ```gdscript
 TextLocalizationServer.add_catalog(load("res://translations/ui.lcat"))
-LocalizationServer.set_locale("de")
+TranslationServer.set_locale("de")
 
 print(TextLocalizationServer.translate("HELLO"))                          # Hallo
 print(TextLocalizationServer.translate("HELLO", "menu"))                  # Hallo (Menü)
@@ -132,14 +118,14 @@ print(TextLocalizationServer.translate("GREET", "", -1, { "name": "Ann" })) # Ha
 
 var id := TextLocalizationServer.get_key_id("HELLO")
 print(TextLocalizationServer.translate_id(id))                            # Hallo
-print(TextLocalizationServer.get_translation_key("Hallo"))                # HELLO
+print(TextLocalizationServer.get_translation_keys("Hallo"))               # ["HELLO"]
 print(TextLocalizationServer.get_missing_keys("de"))
 ```
 
 **C#**
 ```csharp
 TextLocalizationServer.Singleton.AddCatalog(GD.Load<TextLocalizationCatalog>("res://translations/ui.lcat"));
-LocalizationServer.SetLocale("de");
+TranslationServer.SetLocale("de");
 
 GD.Print(TextLocalizationServer.Translate("HELLO"));
 GD.Print(TextLocalizationServer.Translate("HELLO", "menu"));
@@ -147,7 +133,7 @@ GD.Print(TextLocalizationServer.Translate("APPLE", "", 3, new Godot.Collections.
 
 int id = TextLocalizationServer.GetKeyId("HELLO");
 GD.Print(TextLocalizationServer.TranslateId(id));
-GD.Print(TextLocalizationServer.GetTranslationKey("Hallo"));
+GD.Print(TextLocalizationServer.GetTranslationKeys("Hallo"));
 GD.Print(TextLocalizationServer.GetMissingKeys("de"));
 ```
 
@@ -155,7 +141,7 @@ GD.Print(TextLocalizationServer.GetMissingKeys("de"));
 ```cpp
 TextLocalizationServer *texts = TextLocalizationServer::get_singleton();
 texts->add_catalog(ResourceLoader::get_singleton()->load("res://translations/ui.lcat"));
-LocalizationServer::set_locale("de");
+TranslationServer::get_singleton()->set_locale("de");
 
 String hello = texts->translate("HELLO");
 String menu = texts->translate("HELLO", "menu");
@@ -165,6 +151,6 @@ String apples = texts->translate("APPLE", "", 3, args);
 
 int id = texts->get_key_id("HELLO");
 String again = texts->translate_id(id);
-StringName key = texts->get_translation_key("Hallo");
+PackedStringArray keys = texts->get_translation_keys("Hallo");
 PackedStringArray missing = texts->get_missing_keys("de");
 ```

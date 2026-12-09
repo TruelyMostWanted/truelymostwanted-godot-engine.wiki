@@ -11,10 +11,11 @@ Reads, edits, builds, extracts, mounts and unmounts `.pck` files.
 2\. [Tutorials](#tutorials)<br>
 3\. [Methods](#methods)<br>
 4\. [Signals](#signals)<br>
-&emsp;4.1\. [extract_progress(path: `String`, done: `int`, total: `int`)](#extract_progresspath-string-done-int-total-int)<br>
-&emsp;4.2\. [pack_mounted(path: `String`, result: `PCKMountResult`)](#pack_mountedpath-string-result-pckmountresult)<br>
-&emsp;4.3\. [pack_unmounted(path: `String`, result: `PCKMountResult`)](#pack_unmountedpath-string-result-pckmountresult)<br>
-&emsp;4.4\. [resources_reloaded(paths: `PackedStringArray`)](#resources_reloadedpaths-packedstringarray)<br>
+&emsp;4.1\. [build_progress(path: `String`, done: `int`, total: `int`)](#build_progresspath-string-done-int-total-int)<br>
+&emsp;4.2\. [extract_progress(path: `String`, done: `int`, total: `int`)](#extract_progresspath-string-done-int-total-int)<br>
+&emsp;4.3\. [pack_mounted(path: `String`, result: `PCKMountResult`)](#pack_mountedpath-string-result-pckmountresult)<br>
+&emsp;4.4\. [pack_unmounted(path: `String`, result: `PCKMountResult`)](#pack_unmountedpath-string-result-pckmountresult)<br>
+&emsp;4.5\. [resources_reloaded(paths: `PackedStringArray`)](#resources_reloadedpaths-packedstringarray)<br>
 5\. [Enumerations](#enumerations)<br>
 &emsp;5.1\. [enum ExtractPolicy](#enum-extractpolicy)<br>
 &emsp;5.2\. [enum ReplacedResources](#enum-replacedresources)<br>
@@ -103,6 +104,10 @@ Pack paths can use any path prefix registered with [PathPrefixServer](Class-Path
 | `Error` | [verify](#verify)(package: `PCKPackage`) |
 
 ## Signals
+
+### build_progress(path: `String`, done: `int`, total: `int`)
+
+Emitted by `build()` after each file and removal written to the pack. `path` is the path in the pack (`res://…`), `done` the number of entries written so far and `total` the number of entries. Emitted on the main thread: when `build()` runs on another thread, the signal is deferred.
 
 ### extract_progress(path: `String`, done: `int`, total: `int`)
 

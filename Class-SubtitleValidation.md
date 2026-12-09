@@ -16,7 +16,8 @@ The result of [`Subtitle.validate()`](Class-Subtitle#validate): the segments wit
 &emsp;5.2\. [fast_reading_segments](#fast_reading_segments)<br>
 &emsp;5.3\. [invalid_time_segments](#invalid_time_segments)<br>
 &emsp;5.4\. [overlapping_segments](#overlapping_segments)<br>
-&emsp;5.5\. [valid](#valid)<br>
+&emsp;5.5\. [unknown_speaker_segments](#unknown_speaker_segments)<br>
+&emsp;5.6\. [valid](#valid)<br>
 6\. [Method Descriptions](#method-descriptions)<br>
 &emsp;6.1\. [get_problem_count](#get_problem_count)
 <!-- /toc -->
@@ -37,6 +38,7 @@ Each list holds indices into [`Subtitle.segments`](Class-Subtitle#segments). A s
 | `PackedInt32Array` | [fast_reading_segments](#fast_reading_segments) | `PackedInt32Array()` |
 | `PackedInt32Array` | [invalid_time_segments](#invalid_time_segments) | `PackedInt32Array()` |
 | `PackedInt32Array` | [overlapping_segments](#overlapping_segments) | `PackedInt32Array()` |
+| `PackedInt32Array` | [unknown_speaker_segments](#unknown_speaker_segments) | `PackedInt32Array()` |
 | `bool` | [valid](#valid) | `true` |
 
 ## Methods
@@ -70,6 +72,11 @@ Segments whose [`SubtitleSegment.end_time`](Class-SubtitleSegment#end_time) is n
 - `PackedInt32Array get_overlapping_segments()`
 
 Segments that are still shown when the next segment starts. Overlaps are allowed (two people talking at once), but often a timing mistake.
+
+### unknown_speaker_segments
+`PackedInt32Array` **unknown_speaker_segments** = `PackedInt32Array()`
+
+Dialog segments (not closed captions) whose [`SubtitleSegment.speaker`](Class-SubtitleSegment#speaker) is not an id of [`SubtitleServer.speakers`](Class-SubtitleServer#speakers), for example after a speaker was renamed. Only checked when the project has speakers; ids ignore case.
 
 ### valid
 `bool` **valid** = `true`

@@ -37,7 +37,7 @@ A menu that lists the input devices: any device, keyboard, mouse and the connect
 ## Descriptions
 
 - `DEVICE_ANY` = -1: constant of the "Any device" entry.
-- `apply_to_settings`: selecting sets `InputSettingsServer.first_player_device_id`; the button follows `first_player_device_id_changed`.
+- `apply_to_settings`: selecting sets `InputSettings.first_player_device_id`; the button follows `first_player_device_id_changed`.
 - `device`: `DEVICE_ANY` or a device id; keyboard, mouse and the first gamepad are 0.
 - `show_any`, `show_joypads`, `show_keyboard`, `show_mouse` (getters `is_showing_*()`): which entries are listed.
 - `refresh()`: rebuilds the list; does nothing in the editor.

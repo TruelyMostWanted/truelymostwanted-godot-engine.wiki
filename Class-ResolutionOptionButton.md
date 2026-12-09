@@ -35,7 +35,7 @@ A menu that lists window resolutions that fit on a screen. Guide: [Device Option
 
 ## Descriptions
 
-- `apply_to_settings`: selecting sets `WindowSettingsServer.window_size`; `resolution` and `screen` follow `window_size_changed` and `screen_changed`.
+- `apply_to_settings`: selecting sets `WindowSettings.window_size`; `resolution` and `screen` follow `window_size_changed` and `screen_changed`.
 - `include_current` (getter `is_including_current()`): lists the current size of the main window.
 - `resolution`: the selected size; `(0, 0)` selects nothing; a size not in the list stays listed.
 - `resolutions`: own sizes; empty is 1280 × 720 to 3840 × 2160 (16:9 and 16:10).

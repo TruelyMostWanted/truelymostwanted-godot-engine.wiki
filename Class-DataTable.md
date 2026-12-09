@@ -51,33 +51,34 @@ A table of typed columns described by a [DataTableSchema](https://docs.godotengi
 &emsp;7.23\. [get_column_type](#get_column_type)<br>
 &emsp;7.24\. [get_column_types](#get_column_types)<br>
 &emsp;7.25\. [get_column_values](#get_column_values)<br>
-&emsp;7.26\. [get_format_issue](#get_format_issue)<br>
-&emsp;7.27\. [get_row](#get_row)<br>
-&emsp;7.28\. [get_row_count](#get_row_count)<br>
-&emsp;7.29\. [get_sorted_rows](#get_sorted_rows)<br>
-&emsp;7.30\. [get_value](#get_value)<br>
-&emsp;7.31\. [has_cell](#has_cell)<br>
-&emsp;7.32\. [has_value](#has_value)<br>
-&emsp;7.33\. [insert_row](#insert_row)<br>
-&emsp;7.34\. [insert_rows](#insert_rows)<br>
-&emsp;7.35\. [load](#load)<br>
-&emsp;7.36\. [load_array](#load_array)<br>
-&emsp;7.37\. [load_table](#load_table)<br>
-&emsp;7.38\. [remove_column](#remove_column)<br>
-&emsp;7.39\. [remove_rows](#remove_rows)<br>
-&emsp;7.40\. [rename_column](#rename_column)<br>
-&emsp;7.41\. [revert_operation](#revert_operation)<br>
-&emsp;7.42\. [save](#save)<br>
-&emsp;7.43\. [save_array](#save_array)<br>
-&emsp;7.44\. [set_cell](#set_cell)<br>
-&emsp;7.45\. [set_column_type](#set_column_type)<br>
-&emsp;7.46\. [set_column_values](#set_column_values)<br>
-&emsp;7.47\. [set_row](#set_row)<br>
-&emsp;7.48\. [set_value](#set_value)<br>
-&emsp;7.49\. [sort_rows](#sort_rows)<br>
-&emsp;7.50\. [to_bytes](#to_bytes)<br>
-&emsp;7.51\. [to_text](#to_text)<br>
-&emsp;7.52\. [validate](#validate)
+&emsp;7.26\. [get_file_table_names](#get_file_table_names)<br>
+&emsp;7.27\. [get_format_issue](#get_format_issue)<br>
+&emsp;7.28\. [get_row](#get_row)<br>
+&emsp;7.29\. [get_row_count](#get_row_count)<br>
+&emsp;7.30\. [get_sorted_rows](#get_sorted_rows)<br>
+&emsp;7.31\. [get_value](#get_value)<br>
+&emsp;7.32\. [has_cell](#has_cell)<br>
+&emsp;7.33\. [has_value](#has_value)<br>
+&emsp;7.34\. [insert_row](#insert_row)<br>
+&emsp;7.35\. [insert_rows](#insert_rows)<br>
+&emsp;7.36\. [load](#load)<br>
+&emsp;7.37\. [load_array](#load_array)<br>
+&emsp;7.38\. [load_table](#load_table)<br>
+&emsp;7.39\. [remove_column](#remove_column)<br>
+&emsp;7.40\. [remove_rows](#remove_rows)<br>
+&emsp;7.41\. [rename_column](#rename_column)<br>
+&emsp;7.42\. [revert_operation](#revert_operation)<br>
+&emsp;7.43\. [save](#save)<br>
+&emsp;7.44\. [save_array](#save_array)<br>
+&emsp;7.45\. [set_cell](#set_cell)<br>
+&emsp;7.46\. [set_column_type](#set_column_type)<br>
+&emsp;7.47\. [set_column_values](#set_column_values)<br>
+&emsp;7.48\. [set_row](#set_row)<br>
+&emsp;7.49\. [set_value](#set_value)<br>
+&emsp;7.50\. [sort_rows](#sort_rows)<br>
+&emsp;7.51\. [to_bytes](#to_bytes)<br>
+&emsp;7.52\. [to_text](#to_text)<br>
+&emsp;7.53\. [validate](#validate)
 <!-- /toc -->
 
 ## Description
@@ -181,6 +182,7 @@ A table with a key column can be a lookup table: `get_value()` and `set_value()`
 | `Variant.Type` | [get_column_type](#get_column_type)(column: `int`) const |
 | `Dictionary` | [get_column_types](#get_column_types)() const |
 | `Variant` | [get_column_values](#get_column_values)(column: `int`) const |
+| `PackedStringArray` | [get_file_table_names](#get_file_table_names)(path: `String`) static |
 | `String` | [get_format_issue](#get_format_issue)(format: `Format`) const |
 | `Dictionary` | [get_row](#get_row)(row: `int`) const |
 | `int` | [get_row_count](#get_row_count)() const |
@@ -492,6 +494,19 @@ Returns the columns as a [Dictionary](https://docs.godotengine.org/en/stable/cla
 Returns the cells of `column` as one array: a [PackedInt64Array](https://docs.godotengine.org/en/stable/classes/class_packedint64array.html) for an `int` column, a [PackedFloat64Array](https://docs.godotengine.org/en/stable/classes/class_packedfloat64array.html) for a `float` column, a [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html) for a [String](https://docs.godotengine.org/en/stable/classes/class_string.html) column, a [PackedByteArray](https://docs.godotengine.org/en/stable/classes/class_packedbytearray.html) of `0` and `1` for a `bool` column, and an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) for any other column. Absent cells hold the default value of the type (`0`, `""`, `null`).
 
 For a table in memory, a numeric or `bool` column is shared with the table until the next change of the column: that change copies the column once while you still hold the returned array. A text column is decoded into a new [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html) (an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of [StringName](https://docs.godotengine.org/en/stable/classes/class_stringname.html) for a [StringName](https://docs.godotengine.org/en/stable/classes/class_stringname.html) column), and an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) column is always a copy.
+
+### get_file_table_names
+`PackedStringArray` **get_file_table_names**(path: `String`) static
+
+Returns the names of the tables in the file at `path`: the tables of an INI file in file order, the tables of a SQLite database by name. In INI, every section prefix before `.` or `/` is a table (`[Audiobus.Master]` and `[Audiobus.Music]` are the table `Audiobus`), and a section without a separator is a table with one row (`[Window](https://docs.godotengine.org/en/stable/classes/class_window.html)`). Set `table_name` to one of them before `load()`. Returns an empty array for a format with one table per file, or if the file cannot be read.
+
+```gdscript
+var names := DataTable.get_file_table_names("user://audio.ini") # ["Audiobus", "Window"]
+var buses := DataTable.new()
+buses.table_name = &"Audiobus"
+buses.load("user://audio.ini")
+print(buses.get_value("Music", &"volume_db"))
+```
 
 ### get_format_issue
 `String` **get_format_issue**(format: `Format`) const

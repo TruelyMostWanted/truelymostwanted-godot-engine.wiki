@@ -165,31 +165,31 @@ Removes `catalog`. Its keys keep their ids but have no text from it anymore. Emi
 
 **GDScript**
 ```gdscript
-LocalizationServer.set_locale("de_DE")
-print(LocalizationServer.get_locale_chain("de_DE")) # ["de_DE", "de", "en"]
+TranslationServer.set_locale("de_DE")
+print(TextLocalizationServer.get_locale_chain("de_DE")) # ["de_DE", "de", "en"]
 
 TextLocalizationServer.add_catalog(load("res://translations/ui.lcat"))
 TextLocalizationServer.add_catalog(load("user://mods/pirates/pirates.lcat"), 100)
-TextLocalizationServer.locale_changed.connect(func(locale, previous): print(previous, " -> ", locale))
+TranslationServer.locale_changed.connect(func(channel, locale, previous): print(previous, " -> ", locale))
 ```
 
 **C#**
 ```csharp
-LocalizationServer.SetLocale("de_DE");
-GD.Print(LocalizationServer.GetLocaleChain("de_DE")); // ["de_DE", "de", "en"]
+TranslationServer.SetLocale("de_DE");
+GD.Print(TextLocalizationServer.Singleton.GetLocaleChain("de_DE")); // ["de_DE", "de", "en"]
 
 TextLocalizationServer.Singleton.AddCatalog(GD.Load<TextLocalizationCatalog>("res://translations/ui.lcat"));
 TextLocalizationServer.Singleton.AddCatalog(GD.Load<TextLocalizationCatalog>("user://mods/pirates/pirates.lcat"), 100);
-TextLocalizationServer.Singleton.LocaleChanged += (locale, previous) => GD.Print($"{previous} -> {locale}");
+TranslationServer.LocaleChanged += (channel, locale, previous) => GD.Print($"{previous} -> {locale}");
 ```
 
 **C++ (GDExtension)**
 ```cpp
-LocalizationServer::set_locale("de_DE");
-PackedStringArray chain = LocalizationServer::get_locale_chain("de_DE");
-
+TranslationServer::get_singleton()->set_locale("de_DE");
 TextLocalizationServer *texts = TextLocalizationServer::get_singleton();
+PackedStringArray chain = texts->get_locale_chain("de_DE");
+
 texts->add_catalog(ResourceLoader::get_singleton()->load("res://translations/ui.lcat"));
 texts->add_catalog(ResourceLoader::get_singleton()->load("user://mods/pirates/pirates.lcat"), 100);
-texts->connect("locale_changed", callable_mp(this, &MyNode::_on_locale_changed));
+TranslationServer::get_singleton()->connect("locale_changed", callable_mp(this, &MyNode::_on_locale_changed));
 ```

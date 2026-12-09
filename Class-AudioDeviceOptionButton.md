@@ -40,7 +40,7 @@ A menu that lists the output or input audio devices of the system. Guide: [Audio
 
 ## Descriptions
 
-- `apply_to_settings`: selecting sets `AudioDeviceSettingsServer.output_device` / `input_device`; the button follows their `*_changed` signals.
+- `apply_to_settings`: selecting sets `AudioDeviceSettings.output_device` / `input_device` through `AudioDeviceSettingsServer`; the button follows their `*_changed` signals.
 - `device`: name of the selected device; empty means `Default`; a name not in the list is added.
 - `device_kind`: output or input devices.
 - `get_system_devices(kind)`: `Default` first, then the driver's devices, each once.

@@ -35,26 +35,29 @@ One request for everything that loads: resources, the files of a [FilesManifest]
 &emsp;7.3\. [add_preloads](#add_preloads)<br>
 &emsp;7.4\. [add_request](#add_request)<br>
 &emsp;7.5\. [add_resource](#add_resource)<br>
-&emsp;7.6\. [cancel](#cancel)<br>
-&emsp;7.7\. [complete_unit](#complete_unit)<br>
-&emsp;7.8\. [get_completed_count](#get_completed_count)<br>
-&emsp;7.9\. [get_current_status_text](#get_current_status_text)<br>
-&emsp;7.10\. [get_current_step](#get_current_step)<br>
-&emsp;7.11\. [get_error](#get_error)<br>
-&emsp;7.12\. [get_kind](#get_kind)<br>
-&emsp;7.13\. [get_name](#get_name)<br>
-&emsp;7.14\. [get_ratio](#get_ratio)<br>
-&emsp;7.15\. [get_resource](#get_resource)<br>
-&emsp;7.16\. [get_resources](#get_resources)<br>
-&emsp;7.17\. [get_state](#get_state)<br>
-&emsp;7.18\. [get_step](#get_step)<br>
-&emsp;7.19\. [get_steps](#get_steps)<br>
-&emsp;7.20\. [get_total_count](#get_total_count)<br>
-&emsp;7.21\. [is_finished](#is_finished)<br>
-&emsp;7.22\. [is_running](#is_running)<br>
-&emsp;7.23\. [set_completed_count](#set_completed_count)<br>
-&emsp;7.24\. [set_total_count](#set_total_count)<br>
-&emsp;7.25\. [start](#start)
+&emsp;7.6\. [add_scene](#add_scene)<br>
+&emsp;7.7\. [add_spawn](#add_spawn)<br>
+&emsp;7.8\. [cancel](#cancel)<br>
+&emsp;7.9\. [complete_unit](#complete_unit)<br>
+&emsp;7.10\. [get_completed_count](#get_completed_count)<br>
+&emsp;7.11\. [get_current_status_text](#get_current_status_text)<br>
+&emsp;7.12\. [get_current_step](#get_current_step)<br>
+&emsp;7.13\. [get_error](#get_error)<br>
+&emsp;7.14\. [get_kind](#get_kind)<br>
+&emsp;7.15\. [get_name](#get_name)<br>
+&emsp;7.16\. [get_node](#get_node)<br>
+&emsp;7.17\. [get_ratio](#get_ratio)<br>
+&emsp;7.18\. [get_resource](#get_resource)<br>
+&emsp;7.19\. [get_resources](#get_resources)<br>
+&emsp;7.20\. [get_state](#get_state)<br>
+&emsp;7.21\. [get_step](#get_step)<br>
+&emsp;7.22\. [get_steps](#get_steps)<br>
+&emsp;7.23\. [get_total_count](#get_total_count)<br>
+&emsp;7.24\. [is_finished](#is_finished)<br>
+&emsp;7.25\. [is_running](#is_running)<br>
+&emsp;7.26\. [set_completed_count](#set_completed_count)<br>
+&emsp;7.27\. [set_total_count](#set_total_count)<br>
+&emsp;7.28\. [start](#start)
 <!-- /toc -->
 
 ## Description
@@ -121,6 +124,8 @@ server.CompleteUnit();
 | `LoadRequest` | [add_preloads](#add_preloads)(preloads: `Preloads`, name: `StringName` = `&""`) |
 | `LoadRequest` | [add_request](#add_request)(request: `LoadRequest`, name: `StringName` = `&""`) |
 | `LoadRequest` | [add_resource](#add_resource)(path: `String`, type_hint: `String` = `""`, name: `StringName` = `&""`) |
+| `LoadRequest` | [add_scene](#add_scene)(path: `String`, parent: `Node` = `null`, name: `StringName` = `&""`) |
+| `LoadRequest` | [add_spawn](#add_spawn)(scene: `PackedScene`, count: `int`, parent: `Node`, setup: `Callable` = `Callable()`, name: `StringName` = `&""`) |
 | `void` | [cancel](#cancel)() |
 | `void` | [complete_unit](#complete_unit)(count: `int` = `1`) |
 | `int` | [get_completed_count](#get_completed_count)() const |
@@ -129,6 +134,7 @@ server.CompleteUnit();
 | `Error` | [get_error](#get_error)() const |
 | `Kind` | [get_kind](#get_kind)() const |
 | `StringName` | [get_name](#get_name)() const |
+| `Node` | [get_node](#get_node)() const |
 | `float` | [get_ratio](#get_ratio)() const |
 | `Resource` | [get_resource](#get_resource)(path: `String`) const |
 | `Dictionary` | [get_resources](#get_resources)() const |
@@ -171,7 +177,9 @@ Emitted when `start()` moves the request from idle or finished to running.
 | `KIND_MANIFEST` | 2 | The files of a [FilesManifest](Class-FilesManifest), see `add_manifest()`. |
 | `KIND_PRELOADS` | 3 | [Preloads](Class-Preloads) loaded into the [ResourceDatabase](Class-ResourceDatabase), see `add_preloads()`. |
 | `KIND_CUSTOM` | 4 | Units of game code, see `add_custom()`. |
-| `KIND_MAX` | 5 | Represents the size of the `Kind` enum. |
+| `KIND_SCENE` | 5 | A scene loaded and built in slices, see `add_scene()`. |
+| `KIND_SPAWN` | 6 | Instances of a scene added in slices, see `add_spawn()`. |
+| `KIND_MAX` | 7 | Represents the size of the `Kind` enum. |
 
 ### enum State
 
@@ -271,6 +279,69 @@ Adds an existing `request` as a step and returns it, for example a request that 
 
 Adds a step that loads the resource at `path` with its dependencies and returns it (`KIND_RESOURCE`). The file and each dependency that is not cached yet are one unit each; the load steps inside a file move `get_ratio()` while it loads. Without `name` the step is named after `path`. Get the resource with `get_resource()`.
 
+### add_scene
+`LoadRequest` **add_scene**(path: `String`, parent: `Node` = `null`, name: `StringName` = `&""`)
+
+Adds a step that loads the scene at `path` like `add_resource()` (with its dependencies), then builds its nodes in slices on the main thread, and returns it (`KIND_SCENE`). Each frame builds as many nodes as fit into `ProjectSettings.application/run/load_request_frame_budget_msec`; an instanced sub-scene, and in an inherited scene the whole base scene, is built in one go as one node. Signal connections, groups and node path properties are set up after the last node, exactly as `PackedScene.instantiate()` does. If `parent` is given, the root is added to it with one [`Node.add_child()`](Class-Node#add_child) when it is built, so [`Node._enter_tree()`](Class-Node#_enter_tree) and [`Node._ready()`](Class-Node#_ready) of all its nodes run in that frame: this last step gets a frame of its own and takes about as long as building the nodes did. For a large scene, split it into smaller scenes or add its many repeated nodes with `add_spawn()`, which adds them to the tree spread over several frames. Without a parent the root stays outside the tree: get it with `get_node()` and add or free it yourself, as with a node from `PackedScene.instantiate()`.
+
+`get_completed_count()` counts the files loaded and the nodes built; the node count is known once the file is loaded. In `get_ratio()` building is one more unit after the files, filled by the nodes.
+
+**GDScript**
+```gdscript
+var request := LoadRequest.new()
+var arena := request.add_scene("res://battle/arena.tscn", $World, &"arena")
+arena.status_text = "Building the arena"
+request.start()
+await request.finished
+var root: Node = arena.get_node()
+```
+
+**C#**
+```csharp
+var request = new LoadRequest();
+LoadRequest arena = request.AddScene("res://battle/arena.tscn", GetNode("World"), "arena");
+arena.StatusText = "Building the arena";
+request.Finished += () => GD.Print("Built: ", arena.GetNode().Name);
+request.Start();
+```
+
+Fails with `ERR_INVALID_DATA` if the file is not a [PackedScene](https://docs.godotengine.org/en/stable/classes/class_packedscene.html), with `ERR_CANT_CREATE` if the scene cannot be built, and with `ERR_DOES_NOT_EXIST` if `parent` was freed before the root was added (the built nodes are freed then). `cancel()` while the nodes are built frees them at once. When the game quits while nodes are built, they are freed with the [SceneTree](Class-SceneTree).
+
+### add_spawn
+`LoadRequest` **add_spawn**(scene: `PackedScene`, count: `int`, parent: `Node`, setup: `Callable` = `Callable()`, name: `StringName` = `&""`)
+
+Adds a step that instantiates `scene` `count` times in slices on the main thread and adds each instance to `parent`, and returns it (`KIND_SPAWN`). Each instance is one unit. `setup` is called as `setup(node, index)` before the instance is added, so it can be placed before its [`Node._ready()`](Class-Node#_ready) runs; a `setup` that cannot be called with these two arguments prints one error and fails the step with `ERR_INVALID_PARAMETER`. Use it for many nodes at once, for example units, props or bullets of a pool: unlike `add_scene()`, the nodes enter the tree spread over several frames.
+
+**GDScript**
+```gdscript
+func _place(node: Node3D, index: int) -> void:
+	node.position = Vector3(index % 100, 0.0, floorf(index / 100.0))
+
+func _deploy() -> void:
+	var request := LoadRequest.new()
+	request.add_spawn(preload("res://units/soldier.tscn"), 5000, $World/Units, _place).status_text = "Deploying units"
+	request.start()
+	await request.finished
+```
+
+**C#**
+```csharp
+private void Place(Node3D node, int index)
+{
+	node.Position = new Vector3(index % 100, 0, index / 100);
+}
+
+private void Deploy()
+{
+	var request = new LoadRequest();
+	var soldier = GD.Load<PackedScene>("res://units/soldier.tscn");
+	request.AddSpawn(soldier, 5000, GetNode("World/Units"), Callable.From<Node3D, int>(Place)).StatusText = "Deploying units";
+	request.Start();
+}
+```
+
+Fails with `ERR_CANT_CREATE` if an instance cannot be created and with `ERR_DOES_NOT_EXIST` if `parent` was freed meanwhile. `cancel()` stops the spawning; the instances added so far stay.
+
 ### cancel
 `void` **cancel**()
 
@@ -310,6 +381,11 @@ Returns what this request loads: `KIND_GROUP` for a request made with `LoadReque
 `StringName` **get_name**() const
 
 Returns the name of this step inside its group. Names are unique within a group; `get_step()` finds a step by its name, and `timing_profile` stores the durations under it.
+
+### get_node
+`Node` **get_node**() const
+
+Returns the root of the scene built by a scene step (see `add_scene()`) once the step finished, or `null` before, after a failure, for other steps, or when the root was freed.
 
 ### get_ratio
 `float` **get_ratio**() const

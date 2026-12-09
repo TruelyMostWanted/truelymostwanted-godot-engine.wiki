@@ -21,7 +21,7 @@ Typed options of the text formats of [ResourceTextSerializer](https://docs.godot
 &emsp;5.3\. [enums_as_names](#enums_as_names)<br>
 &emsp;5.4\. [filter_mode](#filter_mode)<br>
 &emsp;5.5\. [full_precision_floats](#full_precision_floats)<br>
-&emsp;5.6\. [include_type_marker](#include_type_marker)<br>
+&emsp;5.6\. [include_metadata](#include_metadata)<br>
 &emsp;5.7\. [infer_types](#infer_types)<br>
 &emsp;5.8\. [max_record_size](#max_record_size)<br>
 &emsp;5.9\. [nested_mode](#nested_mode)<br>
@@ -110,7 +110,7 @@ String xml = ResourceTextSerializer::get_singleton()->serialize(settings, Resour
 | `bool` | [enums_as_names](#enums_as_names) | `true` |
 | `FilterRule` | [filter_mode](#filter_mode) | `0` |
 | `bool` | [full_precision_floats](#full_precision_floats) | `false` |
-| `bool` | [include_type_marker](#include_type_marker) | `true` |
+| `bool` | [include_metadata](#include_metadata) | `false` |
 | `bool` | [infer_types](#infer_types) | `true` |
 | `int` | [max_record_size](#max_record_size) | `16777216` |
 | `NestedLayout` | [nested_mode](#nested_mode) | `0` |
@@ -190,12 +190,10 @@ What `property_filter` does: `FILTER_INCLUDE_ONLY` writes only the listed proper
 
 All formats: vectors, rectangles, transforms and colors hold 32-bit floats. If `false`, each is written as the shortest decimal that reads back as the same 32-bit value (`0.1`). If `true`, the exact value is written (`0.10000000149011612`), for tools that compare the text with 64-bit values. The same applies to a `float` value that is exactly a 32-bit float, such as a property stored as a 32-bit float in C++ (`0.2` instead of `0.20000000298023224`); other `float` values are 64-bit and always written exactly (`0.30000000000000004`). Has no effect in builds with `precision=double` for vectors.
 
-### include_type_marker
-`bool` **include_type_marker** = `true`
-- `void set_include_type_marker(value: bool)`
-- `bool is_include_type_marker()`
+### include_metadata
+`bool` **include_metadata** = `false`
 
-JSON, INI, XML and TOML: if `true`, the class of the root resource is written (`"$type"`, the XML attribute `type`). If `false`, it is left out, for example for data sent to a server that knows the type; such text must be read with a type hint (the `type_hint` argument of `ResourceTextSerializer.deserialize()`), and [ResourceLoader](https://docs.godotengine.org/en/stable/classes/class_resourceloader.html) does not recognize it as a resource file. Nested resources whose class differs from the declared type always keep their type.
+JSON, INI, XML, TOML and YAML: if `true`, the root also holds its class (`"$type"`, the XML attribute `type`) and the layout version (`"$format_version"`). If `false`, they are left out, so the text holds only the data, for example for a server that knows the type. A nested value keeps its `$type` where its real type differs from the declared one. A text without `$format_version` is read as the current layout. Resource files saved by [ResourceSaver](Class-ResourceSaver) always write both.
 
 ### infer_types
 `bool` **infer_types** = `true`

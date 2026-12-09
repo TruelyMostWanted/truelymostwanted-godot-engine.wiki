@@ -16,8 +16,8 @@ The issues found by a data validation, with their positions.
 &emsp;5.1\. [add_issue](#add_issue)<br>
 &emsp;5.2\. [get_invalid_rows](#get_invalid_rows)<br>
 &emsp;5.3\. [get_issue_column](#get_issue_column)<br>
-&emsp;5.4\. [get_issue_count](#get_issue_count)<br>
-&emsp;5.5\. [get_issue_field](#get_issue_field)<br>
+&emsp;5.4\. [get_issue_column_name](#get_issue_column_name)<br>
+&emsp;5.5\. [get_issue_count](#get_issue_count)<br>
 &emsp;5.6\. [get_issue_kind](#get_issue_kind)<br>
 &emsp;5.7\. [get_issue_line](#get_issue_line)<br>
 &emsp;5.8\. [get_issue_message](#get_issue_message)<br>
@@ -43,7 +43,7 @@ Positions that do not apply are `POSITION_NONE`.
 var result = schema.validate(data)
 if not result.is_valid():
 	for i in result.get_issue_count():
-		if result.get_issue_kind(i) == DataTableValidation.ISSUE_KIND_MISSING_FIELD:
+		if result.get_issue_kind(i) == DataTableValidation.ISSUE_KIND_MISSING_COLUMN:
 			print("Missing: ", result.get_issue_field(i))
 ```
 
@@ -54,7 +54,7 @@ if (!result.IsValid())
 {
 	for (int i = 0; i < result.GetIssueCount(); i++)
 	{
-		if (result.GetIssueKind(i) == DataTableValidation.IssueKind.MissingField)
+		if (result.GetIssueKind(i) == DataTableValidation.IssueKind.MissingColumn)
 		{
 			GD.Print("Missing: ", result.GetIssueField(i));
 		}
@@ -71,8 +71,8 @@ Own checks can add issues with `add_issue()`, so one result type serves all chec
 | `void` | [add_issue](#add_issue)(kind: `IssueKind`, message: `String`, field: `StringName` = `&""`, path: `String` = `""`, row: `int` = `-1`, column: `int` = `-1`, line: `int` = `-1`) |
 | `PackedInt32Array` | [get_invalid_rows](#get_invalid_rows)() const |
 | `int` | [get_issue_column](#get_issue_column)(index: `int`) const |
+| `StringName` | [get_issue_column_name](#get_issue_column_name)(index: `int`) const |
 | `int` | [get_issue_count](#get_issue_count)() const |
-| `StringName` | [get_issue_field](#get_issue_field)(index: `int`) const |
 | `IssueKind` | [get_issue_kind](#get_issue_kind)(index: `int`) const |
 | `int` | [get_issue_line](#get_issue_line)(index: `int`) const |
 | `String` | [get_issue_message](#get_issue_message)(index: `int`) const |
@@ -87,17 +87,24 @@ Own checks can add issues with `add_issue()`, so one result type serves all chec
 
 | Constant | Value | Description |
 |---|---|---|
-| `ISSUE_KIND_MISSING_FIELD` | 0 | A `DataTableColumn.required` key or column is missing. |
-| `ISSUE_KIND_UNKNOWN_FIELD` | 1 | A key or column is not in the schema (see `DataTableSchema.extra_columns`). |
-| `ISSUE_KIND_TYPE_MISMATCH` | 2 | A value does not have, or does not convert to, the type of its field. |
+| `ISSUE_KIND_MISSING_COLUMN` | 0 | A [`DataTableColumn.required`](Class-DataTableColumn#required) key or column is missing. |
+| `ISSUE_KIND_UNKNOWN_COLUMN` | 1 | A key or column is not in the schema (see [`DataTableSchema.extra_columns`](Class-DataTableSchema#extra_columns)). |
+| `ISSUE_KIND_TYPE_MISMATCH` | 2 | A value does not have, or does not convert to, the type of its column. |
 | `ISSUE_KIND_OUT_OF_RANGE` | 3 | A number is outside the range of `PROPERTY_HINT_RANGE`. |
 | `ISSUE_KIND_NOT_IN_ENUM` | 4 | A value is not one of `PROPERTY_HINT_ENUM`. |
-| `ISSUE_KIND_PATTERN_MISMATCH` | 5 | A value does not match `DataTableColumn.pattern`. |
-| `ISSUE_KIND_EMPTY_REQUIRED` | 6 | A value is empty, but `DataTableColumn.allow_empty` is `false`. `CSV.validate_translation()` reports missing translations with this kind. |
-| `ISSUE_KIND_DUPLICATE_KEY` | 7 | A value of a `DataTableColumn.unique` field repeats. `CSV.validate_translation()` reports repeated keys and repeated `?context`/`?plural` columns with this kind. |
-| `ISSUE_KIND_PARSE_ERROR` | 8 | The text could not be parsed (see `TextDataFile.get_error_message()`). |
-| `ISSUE_KIND_INVALID_LOCALE` | 9 | A header cell of a translation table is no locale or has an unknown language code, or the table has no column with a known language code (see `CSV.validate_translation()`). |
-| `ISSUE_KIND_MAX` | 10 | Represents the size of the `IssueKind` enum. |
+| `ISSUE_KIND_PATTERN_MISMATCH` | 5 | A value does not match [`DataTableColumn.pattern`](Class-DataTableColumn#pattern). |
+| `ISSUE_KIND_EMPTY_REQUIRED` | 6 | A value is empty, but [`DataTableColumn.allow_empty`](Class-DataTableColumn#allow_empty) is `false`. [`CSV.validate_translation()`](Class-CSV#validate_translation) reports missing translations with this kind. |
+| `ISSUE_KIND_DUPLICATE_KEY` | 7 | A value of a [`DataTableColumn.unique`](Class-DataTableColumn#unique) column repeats. [`CSV.validate_translation()`](Class-CSV#validate_translation) reports repeated keys and repeated `?context`/`?plural` columns with this kind. |
+| `ISSUE_KIND_PARSE_ERROR` | 8 | The text could not be parsed (see [`TextFile.get_error_message()`](Class-TextFile#get_error_message)). |
+| `ISSUE_KIND_INVALID_LOCALE` | 9 | A header cell of a translation table is no locale or has an unknown language code, or the table has no column with a known language code (see [`CSV.validate_translation()`](Class-CSV#validate_translation)). |
+| `ISSUE_KIND_HEADING_LEVEL_SKIPPED` | 10 | A Markdown heading is more than one level deeper than the heading before it (for example `#` followed by `###`). See [`Markdown.validate()`](Class-Markdown#validate). |
+| `ISSUE_KIND_HEADING_DUPLICATE` | 11 | Two Markdown headings with the same title have the same parent heading. See [`Markdown.validate()`](Class-Markdown#validate). |
+| `ISSUE_KIND_CODE_FENCE_UNCLOSED` | 12 | A Markdown code fence is opened and never closed. See [`Markdown.validate()`](Class-Markdown#validate). |
+| `ISSUE_KIND_TABLE_COLUMN_COUNT` | 13 | A row of a Markdown table has a different number of cells than the header row. See [`Markdown.validate()`](Class-Markdown#validate). |
+| `ISSUE_KIND_LINK_BROKEN` | 14 | A relative Markdown link points to a file that does not exist, or to a `#anchor` that no heading of the file has. See [`Markdown.validate()`](Class-Markdown#validate). |
+| `ISSUE_KIND_IMAGE_BROKEN` | 15 | A relative Markdown image points to a file that does not exist. See [`Markdown.validate()`](Class-Markdown#validate). |
+| `ISSUE_KIND_TRAILING_SPACES` | 16 | A Markdown line ends with spaces or tabs (exactly two spaces, a hard line break, are allowed). See [`Markdown.validate()`](Class-Markdown#validate). |
+| `ISSUE_KIND_MAX` | 17 | Represents the size of the `IssueKind` enum. |
 
 ## Constants
 
@@ -122,15 +129,15 @@ Returns the rows that have at least one issue, sorted, each once.
 
 Returns the 0-based CSV column of the issue at `index`, or `POSITION_NONE`.
 
+### get_issue_column_name
+`StringName` **get_issue_column_name**(index: `int`) const
+
+Returns the name of the column (key, column or attribute) of the issue at `index`, or an empty [StringName](https://docs.godotengine.org/en/stable/classes/class_stringname.html).
+
 ### get_issue_count
 `int` **get_issue_count**() const
 
 Returns the number of issues.
-
-### get_issue_field
-`StringName` **get_issue_field**(index: `int`) const
-
-Returns the name of the field (key, column or attribute) of the issue at `index`, or an empty [StringName](https://docs.godotengine.org/en/stable/classes/class_stringname.html).
 
 ### get_issue_kind
 `IssueKind` **get_issue_kind**(index: `int`) const

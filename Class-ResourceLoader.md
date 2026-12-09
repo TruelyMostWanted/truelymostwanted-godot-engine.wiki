@@ -591,7 +591,7 @@ ResourceLoader::get_singleton()->rebuild_extension_index();
 
 `Error` **register_extension_loader**(extension: `String`, load: `Callable`, type: `StringName` = &"Resource", at_front: `bool` = false)
 
-Registers a simple resource format with one call: files whose name ends with `extension` are loaded by calling `load`, without writing a `ResourceFormatLoader`. Use `ResourceSaver.register_extension_loader()` to save files of the same format.
+Registers a simple resource format with one call: files whose name ends with `extension` are loaded by calling `load`, without writing a `ResourceFormatLoader`. Use `ResourceSaver.register_extension_saver()` to save files of the same format.
 
 - `extension` is given without the leading dot and is compared case-insensitively; it may contain dots, for example `"quiz.json"`.
 - `load` receives the path of the file, `func(path: String)`, and returns the loaded `Resource`, or an `Error` code if loading fails. `ERR_FILE_UNRECOGNIZED` hands the file to the next loader that recognizes it, without an error message.

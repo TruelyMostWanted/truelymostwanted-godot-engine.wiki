@@ -16,7 +16,7 @@ Reads an XML table file record by record.
 
 ## Description
 
-[XMLReader](Class-XMLReader) reads an XML table file, one element at a time. The root element is the table and each of its child elements is a record. The attributes and the child elements of a record are its cells, as text: `<Item Id="1"/>` and `<Item><Id>1</Id></Item>` are the same record (see [`SerializerOptions.xml_cell_style`](Class-SerializerOptions)). Names that are no XML names are written as `_xHHHH_` and read back. It is the format [XMLWriter](Class-XMLWriter) and [`DataTable.save()`](Class-DataTable#save) write.
+[XMLReader](Class-XMLReader) reads an XML table file, one element at a time. The root element is the table and each of its child elements is a record. The attributes and the child elements of a record are its cells, as text: `<Item Id="1"/>` and `<Item><Id>1</Id></Item>` are the same record (see [`XML.cell_style`](Class-XML#cell_style)). Names that are no XML names are written as `_xHHHH_` and read back. It is the format [XMLWriter](Class-XMLWriter) and [`DataTable.save()`](Class-DataTable#save) write.
 
 The reader cuts one record element out of the file and parses only that element with [XMLParser](https://docs.godotengine.org/en/stable/classes/class_xmlparser.html). If the table is below another element, the file is parsed once ([`RecordReader.is_streamed()`](Class-RecordReader#is_streamed) returns `false`).
 

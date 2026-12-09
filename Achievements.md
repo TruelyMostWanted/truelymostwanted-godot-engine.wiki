@@ -15,13 +15,14 @@ It builds on [Statistics](Statistics): conditions read `StatisticsServer` values
 4\. [Unlock and progress](#unlock-and-progress)<br>
 5\. [Signals](#signals)<br>
 6\. [Store sync](#store-sync)<br>
-7\. [Saving](#saving)<br>
-8\. [Controls](#controls)<br>
-9\. [Translation](#translation)<br>
-10\. [Platforms](#platforms)<br>
-11\. [Errors and edge cases](#errors-and-edge-cases)<br>
-12\. [See also](#see-also)<br>
-13\. [Measurements](#measurements)
+7\. [Edit in the Data Table dock](#edit-in-the-data-table-dock)<br>
+8\. [Saving](#saving)<br>
+9\. [Controls](#controls)<br>
+10\. [Translation](#translation)<br>
+11\. [Platforms](#platforms)<br>
+12\. [Errors and edge cases](#errors-and-edge-cases)<br>
+13\. [See also](#see-also)<br>
+14\. [Measurements](#measurements)
 <!-- /toc -->
 
 ## Define achievements

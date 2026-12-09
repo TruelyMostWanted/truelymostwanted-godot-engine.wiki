@@ -16,7 +16,7 @@ Writes an INI table file record by record.
 
 ## Description
 
-[INIWriter](Class-INIWriter) writes an INI file with one section per record: `[Items.0]`, `[Items.1]`, ... (the table name and the record number), or `[Items.sword]` with a key column. Nested [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) cells become sub-sections. The values are written as plain text or as [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html) syntax ([`INI.value_style`](Class-SerializerOptions)); [`SerializerOptions.ini_list_separator`](Class-SerializerOptions) is the separator between the table name and the record number. With [`SerializerOptions.sort_keys`](Class-SerializerOptions#sort_keys) the keys of a section are sorted; the records stay in the order they are written. [`RecordWriter.write_comment()`](Class-RecordWriter#write_comment) writes a `; text` line.
+[INIWriter](Class-INIWriter) writes an INI file with one section per record: `[Items.0]`, `[Items.1]`, ... (the table name and the record number), or `[Items.sword]` with a key column. Nested [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) cells become sub-sections. The values are written as plain text or as [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html) syntax ([`INI.value_style`](Class-INI#value_style)); [`INI.list_separator`](Class-INI#list_separator) is the separator between the table name and the record number. With [`SerializerOptions.sort_keys`](Class-SerializerOptions#sort_keys) the keys of a section are sorted; the records stay in the order they are written. [`RecordWriter.write_comment()`](Class-RecordWriter#write_comment) writes a `; text` line.
 
 **GDScript**
 ```gdscript

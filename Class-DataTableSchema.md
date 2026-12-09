@@ -105,7 +105,7 @@ Validation is explicit: nothing is validated on load or when data changes.
 
 | Constant | Value | Description |
 |---|---|---|
-| `EXTRA_COLUMN_POLICY_REJECT` | 0 | Keys and columns that are not in `columns` are reported as `DataTableValidation.ISSUE_KIND_UNKNOWN_FIELD`. Catches typos. |
+| `EXTRA_COLUMN_POLICY_REJECT` | 0 | Keys and columns that are not in `columns` are reported as `DataTableValidation.ISSUE_KIND_UNKNOWN_COLUMN`. Catches typos. |
 | `EXTRA_COLUMN_POLICY_ALLOW` | 1 | Keys and columns that are not in `columns` are accepted without checks. |
 | `EXTRA_COLUMN_POLICY_MATCH_TEMPLATE` | 2 | Keys and columns that are not in `columns` are validated against `extra_column_template`. |
 | `EXTRA_COLUMN_POLICY_MAX` | 3 | Represents the size of the `ExtraColumnPolicy` enum. |

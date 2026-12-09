@@ -32,7 +32,7 @@ A menu that lists the screens with their size and refresh rate. Guide: [Device O
 
 ## Descriptions
 
-- `apply_to_settings`: selecting sets `WindowSettingsServer.screen`; the button follows `screen_changed`.
+- `apply_to_settings`: selecting sets `WindowSettings.screen`; the button follows `screen_changed`.
 - `screen`: `SCREEN_PRIMARY` or a screen index; a screen that is not connected stays listed.
 - `refresh()`: rebuilds the list; does nothing in the editor.
 

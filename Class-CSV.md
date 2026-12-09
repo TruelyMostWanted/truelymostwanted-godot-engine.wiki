@@ -352,7 +352,7 @@ The result contains:
 - `DataTableValidation.ISSUE_KIND_INVALID_LOCALE` for a header cell that is no locale (the importer ignores the column), for a locale whose language code is unknown (the importer imports it anyway), and once without a position when no column starts with a known language code (the file is no translation table; rows are not checked then).
 - `DataTableValidation.ISSUE_KIND_DUPLICATE_KEY` for a second `?context` or `?plural` column, and for a key used twice in the same context (the later row replaces the earlier one on import).
 - `DataTableValidation.ISSUE_KIND_EMPTY_REQUIRED` for each missing translation: an empty locale cell in a row with a key. The field of the issue is the name of the locale column.
-- `DataTableValidation.ISSUE_KIND_MISSING_FIELD` if the CSV has no `header`.
+- `DataTableValidation.ISSUE_KIND_MISSING_COLUMN` if the CSV has no `header`.
 
 Rows and columns are 0-based (`row` counts data rows, without the header); header issues have no row. With [`DataTableValidationOptions.keep_positions`](Class-DataTableValidationOptions#keep_positions) and text kept by [`TextDataFile.parse()`](Class-TextDataFile#parse), issues also get their line.
 

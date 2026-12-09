@@ -21,13 +21,14 @@ Base class of the readers that read a table file record by record.
 &emsp;3.9\. [get_table_name](#get_table_name)<br>
 &emsp;3.10\. [get_warning](#get_warning)<br>
 &emsp;3.11\. [is_eof](#is_eof)<br>
-&emsp;3.12\. [is_open](#is_open)<br>
-&emsp;3.13\. [is_streamed](#is_streamed)<br>
-&emsp;3.14\. [parse_document](#parse_document)<br>
-&emsp;3.15\. [read_record](#read_record)<br>
-&emsp;3.16\. [read_records](#read_records)<br>
-&emsp;3.17\. [seek_record](#seek_record)<br>
-&emsp;3.18\. [skip_records](#skip_records)
+&emsp;3.12\. [is_keyed](#is_keyed)<br>
+&emsp;3.13\. [is_open](#is_open)<br>
+&emsp;3.14\. [is_streamed](#is_streamed)<br>
+&emsp;3.15\. [parse_document](#parse_document)<br>
+&emsp;3.16\. [read_record](#read_record)<br>
+&emsp;3.17\. [read_records](#read_records)<br>
+&emsp;3.18\. [seek_record](#seek_record)<br>
+&emsp;3.19\. [skip_records](#skip_records)
 <!-- /toc -->
 
 ## Description
@@ -91,6 +92,7 @@ See the guide [Record readers and writers](Record-Readers-And-Writers).
 | String | [get_table_name](#get_table_name)() const |
 | String | [get_warning](#get_warning)() const |
 | bool | [is_eof](#is_eof)() const |
+| `bool` | [is_keyed](#is_keyed)() const |
 | bool | [is_open](#is_open)() const |
 | bool | [is_streamed](#is_streamed)() const |
 | Dictionary | [read_record](#read_record)() |
@@ -167,6 +169,11 @@ Returns why the reader does not stream (the file is read whole once, see [`is_st
 
 Returns `true` if there are no more records: right after the last one has been read, or when the file has none, or on an error, or when the reader is closed.
 
+### is_keyed
+`bool` **is_keyed**() const
+
+Returns `true` if the records carry their key in the field `Key`: a dictionary of records, INI sections by name, or a CSV whose first header cell is empty. [DataTable](Class-DataTable) makes that field its [`DataTable.key_column`](Class-DataTable#key_column).
+
 ### is_open
 
 `bool is_open() const`
@@ -221,7 +228,7 @@ if (tree.get_type() == Variant::NIL) {
 
 `Dictionary read_record()`
 
-Reads the next record: the present cells keyed by column name. Returns an empty [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) at the end of the file or on an error, and also for a record whose cells are all absent: use [`is_eof()`](#is_eof) and [`get_error()`](#get_error) to tell them apart. CSV and XML cells are text; INI cells follow [`INI.value_style`](Class-SerializerOptions); JSON, YAML and TOML cells have the types of the file.
+Reads the next record: the present cells keyed by column name. Returns an empty [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) at the end of the file or on an error, and also for a record whose cells are all absent: use [`is_eof()`](#is_eof) and [`get_error()`](#get_error) to tell them apart. CSV and XML cells are text; INI cells follow [`INI.value_style`](Class-INI#value_style); JSON, YAML and TOML cells have the types of the file.
 
 ### read_records
 

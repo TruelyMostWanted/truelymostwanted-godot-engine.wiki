@@ -322,7 +322,7 @@ var catalog = new TextLocalizationCatalog { Channel = "subtitles" };
 catalog.SetText("LINE_1", "en", "Where are we?");
 catalog.SetText("LINE_1", "de", "Wo sind wir?");
 catalog.SetText("LINE_1", "de", "Wo bin ich?", "alone");
-TextLocalizationServer.AddCatalog(catalog);
+TextLocalizationServer.Singleton.AddCatalog(catalog);
 
 var subtitle = GD.Load<Subtitle>("res://dialog/intro.srt");
 subtitle.AutoTranslate = true;

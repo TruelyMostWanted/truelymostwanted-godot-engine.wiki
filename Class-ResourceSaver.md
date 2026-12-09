@@ -114,7 +114,7 @@ UtilityFunctions::print(ResourceSaver::get_singleton()->has_extension_saver("qui
 
 `Error` **register_extension_saver**(extension: `String`, save: `Callable`, type: `StringName` = &"Resource", at_front: `bool` = false)
 
-Registers a simple resource format with one call: resources saved to a path ending with `extension` are written by calling `save`, without writing a `ResourceFormatSaver`. Use `ResourceLoader.register_extension_saver()` to load files of the same format.
+Registers a simple resource format with one call: resources saved to a path ending with `extension` are written by calling `save`, without writing a `ResourceFormatSaver`. Use `ResourceLoader.register_extension_loader()` to load files of the same format.
 
 - `extension` is given without the leading dot and is compared case-insensitively; it may contain dots, for example `"quiz.json"`.
 - `save` receives the resource and the path, `func(resource: Resource, path: String)`, and returns an `Error` code; a function without a return value counts as `OK`.

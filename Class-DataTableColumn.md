@@ -158,7 +158,7 @@ A regular expression (see [RegEx](https://docs.godotengine.org/en/stable/classes
 - `void set_required(value: bool)`
 - `bool is_required()`
 
-If `true`, a missing key or CSV column is reported as `DataTableValidation.ISSUE_KIND_MISSING_FIELD`.
+If `true`, a missing key or CSV column is reported as `DataTableValidation.ISSUE_KIND_MISSING_COLUMN`.
 
 ### schema
 `DataTableSchema` **schema**

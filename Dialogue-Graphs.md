@@ -12,7 +12,8 @@ To follow along, open the folder `dialogue-graphs/` of the [test project](https:
 1\. [First dialogue in 10 steps](#first-dialogue-in-10-steps)<br>
 2\. [Lines](#lines)<br>
 &emsp;2.1\. [Voice](#voice)<br>
-&emsp;2.2\. [Auto-advance](#auto-advance)<br>
+&emsp;2.2\. [Subtitle file per line](#subtitle-file-per-line)<br>
+&emsp;2.3\. [Auto-advance](#auto-advance)<br>
 3\. [Choices and options](#choices-and-options)<br>
 4\. [Events, branches and variables](#events-branches-and-variables)<br>
 5\. [Save and restore](#save-and-restore)<br>

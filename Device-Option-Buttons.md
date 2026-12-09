@@ -206,10 +206,10 @@ add_child(voices);
 
 | Button | `apply_to_settings` writes | Follows |
 |---|---|---|
-| `InputDeviceOptionButton` | `InputSettingsServer.first_player_device_id` | `first_player_device_id_changed` |
-| `ScreenOptionButton` | `WindowSettingsServer.screen` | `screen_changed` |
-| `ResolutionOptionButton` | `WindowSettingsServer.window_size` | `window_size_changed`, `screen_changed` |
-| `GPUOptionButton` | `WindowSettingsServer.gpu_index` (next start) | `gpu_index_changed` |
+| `InputDeviceOptionButton` | `InputSettings.first_player_device_id` | `first_player_device_id_changed` |
+| `ScreenOptionButton` | `WindowSettings.screen` | `screen_changed` |
+| `ResolutionOptionButton` | `WindowSettings.window_size` | `window_size_changed`, `screen_changed` |
+| `GPUOptionButton` | `WindowSettings.gpu_index` (next start) | `gpu_index_changed` |
 
 ```gdscript
 devices.apply_to_settings = true

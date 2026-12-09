@@ -30,64 +30,66 @@ A control that shows and edits the cells of a [DataTable](https://docs.godotengi
 &emsp;5.3\. [enum RowHeaderMode](#enum-rowheadermode)<br>
 &emsp;5.4\. [enum ColumnPermission (bitfield)](#enum-columnpermission-bitfield)<br>
 6\. [Constants](#constants)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [clip_contents](#clip_contents)<br>
-&emsp;7.2\. [column_edit](#column_edit)<br>
-&emsp;7.3\. [column_titles_visible](#column_titles_visible)<br>
-&emsp;7.4\. [column_types_visible](#column_types_visible)<br>
-&emsp;7.5\. [commit_edits](#commit_edits)<br>
-&emsp;7.6\. [editable](#editable)<br>
-&emsp;7.7\. [filter_case_sensitive](#filter_case_sensitive)<br>
-&emsp;7.8\. [filter_column](#filter_column)<br>
-&emsp;7.9\. [filter_text](#filter_text)<br>
-&emsp;7.10\. [focus_mode](#focus_mode)<br>
-&emsp;7.11\. [row_limit](#row_limit)<br>
-&emsp;7.12\. [row_header](#row_header)<br>
-&emsp;7.13\. [row_offset](#row_offset)<br>
-&emsp;7.14\. [select_mode](#select_mode)<br>
-&emsp;7.15\. [sort_column](#sort_column)<br>
-&emsp;7.16\. [sort_order](#sort_order)<br>
-&emsp;7.17\. [sortable](#sortable)<br>
-&emsp;7.18\. [table](#table)<br>
-8\. [Method Descriptions](#method-descriptions)<br>
-&emsp;8.1\. [_create_cell_editor](#_create_cell_editor)<br>
-&emsp;8.2\. [_filter_row](#_filter_row)<br>
-&emsp;8.3\. [_get_cell_background_color](#_get_cell_background_color)<br>
-&emsp;8.4\. [_get_cell_font_color](#_get_cell_font_color)<br>
-&emsp;8.5\. [_get_cell_text](#_get_cell_text)<br>
-&emsp;8.6\. [_get_cell_tooltip](#_get_cell_tooltip)<br>
-&emsp;8.7\. [_get_column_types](#_get_column_types)<br>
-&emsp;8.8\. [_get_drop_value](#_get_drop_value)<br>
-&emsp;8.9\. [_parse_cell_text](#_parse_cell_text)<br>
-&emsp;8.10\. [apply_column_edit](#apply_column_edit)<br>
-&emsp;8.11\. [begin_rename_column](#begin_rename_column)<br>
-&emsp;8.12\. [cancel_cell_edit](#cancel_cell_edit)<br>
-&emsp;8.13\. [deselect_all](#deselect_all)<br>
-&emsp;8.14\. [edit_cell](#edit_cell)<br>
-&emsp;8.15\. [ensure_cell_visible](#ensure_cell_visible)<br>
-&emsp;8.16\. [get_cell_edit_value](#get_cell_edit_value)<br>
-&emsp;8.17\. [get_cell_rect](#get_cell_rect)<br>
-&emsp;8.18\. [get_column_menu](#get_column_menu)<br>
-&emsp;8.19\. [get_column_menu_column](#get_column_menu_column)<br>
-&emsp;8.20\. [get_column_width](#get_column_width)<br>
-&emsp;8.21\. [get_selected_cell](#get_selected_cell)<br>
-&emsp;8.22\. [get_selected_row_count](#get_selected_row_count)<br>
-&emsp;8.23\. [get_selected_rows](#get_selected_rows)<br>
-&emsp;8.24\. [get_shown_row_count](#get_shown_row_count)<br>
-&emsp;8.25\. [get_table_row](#get_table_row)<br>
-&emsp;8.26\. [get_view_row](#get_view_row)<br>
-&emsp;8.27\. [is_column_editable](#is_column_editable)<br>
-&emsp;8.28\. [is_column_expand](#is_column_expand)<br>
-&emsp;8.29\. [is_editing](#is_editing)<br>
-&emsp;8.30\. [is_row_selected](#is_row_selected)<br>
-&emsp;8.31\. [select_cell](#select_cell)<br>
-&emsp;8.32\. [select_row](#select_row)<br>
-&emsp;8.33\. [set_cell_edit_value](#set_cell_edit_value)<br>
-&emsp;8.34\. [set_column_editable](#set_column_editable)<br>
-&emsp;8.35\. [set_column_expand](#set_column_expand)<br>
-&emsp;8.36\. [set_column_width](#set_column_width)<br>
-&emsp;8.37\. [set_filter](#set_filter)<br>
-&emsp;8.38\. [submit_cell_edit](#submit_cell_edit)
+7\. [Theme Properties](#theme-properties)<br>
+8\. [Property Descriptions](#property-descriptions)<br>
+&emsp;8.1\. [clip_contents](#clip_contents)<br>
+&emsp;8.2\. [column_edit](#column_edit)<br>
+&emsp;8.3\. [column_titles_visible](#column_titles_visible)<br>
+&emsp;8.4\. [column_types_visible](#column_types_visible)<br>
+&emsp;8.5\. [commit_edits](#commit_edits)<br>
+&emsp;8.6\. [editable](#editable)<br>
+&emsp;8.7\. [filter_case_sensitive](#filter_case_sensitive)<br>
+&emsp;8.8\. [filter_column](#filter_column)<br>
+&emsp;8.9\. [filter_text](#filter_text)<br>
+&emsp;8.10\. [focus_mode](#focus_mode)<br>
+&emsp;8.11\. [row_limit](#row_limit)<br>
+&emsp;8.12\. [row_header](#row_header)<br>
+&emsp;8.13\. [row_number_offset](#row_number_offset)<br>
+&emsp;8.14\. [row_offset](#row_offset)<br>
+&emsp;8.15\. [select_mode](#select_mode)<br>
+&emsp;8.16\. [sort_column](#sort_column)<br>
+&emsp;8.17\. [sort_order](#sort_order)<br>
+&emsp;8.18\. [sortable](#sortable)<br>
+&emsp;8.19\. [table](#table)<br>
+9\. [Method Descriptions](#method-descriptions)<br>
+&emsp;9.1\. [_create_cell_editor](#_create_cell_editor)<br>
+&emsp;9.2\. [_filter_row](#_filter_row)<br>
+&emsp;9.3\. [_get_cell_background_color](#_get_cell_background_color)<br>
+&emsp;9.4\. [_get_cell_font_color](#_get_cell_font_color)<br>
+&emsp;9.5\. [_get_cell_text](#_get_cell_text)<br>
+&emsp;9.6\. [_get_cell_tooltip](#_get_cell_tooltip)<br>
+&emsp;9.7\. [_get_column_types](#_get_column_types)<br>
+&emsp;9.8\. [_get_drop_value](#_get_drop_value)<br>
+&emsp;9.9\. [_parse_cell_text](#_parse_cell_text)<br>
+&emsp;9.10\. [apply_column_edit](#apply_column_edit)<br>
+&emsp;9.11\. [begin_rename_column](#begin_rename_column)<br>
+&emsp;9.12\. [cancel_cell_edit](#cancel_cell_edit)<br>
+&emsp;9.13\. [deselect_all](#deselect_all)<br>
+&emsp;9.14\. [edit_cell](#edit_cell)<br>
+&emsp;9.15\. [ensure_cell_visible](#ensure_cell_visible)<br>
+&emsp;9.16\. [get_cell_edit_value](#get_cell_edit_value)<br>
+&emsp;9.17\. [get_cell_rect](#get_cell_rect)<br>
+&emsp;9.18\. [get_column_menu](#get_column_menu)<br>
+&emsp;9.19\. [get_column_menu_column](#get_column_menu_column)<br>
+&emsp;9.20\. [get_column_width](#get_column_width)<br>
+&emsp;9.21\. [get_selected_cell](#get_selected_cell)<br>
+&emsp;9.22\. [get_selected_row_count](#get_selected_row_count)<br>
+&emsp;9.23\. [get_selected_rows](#get_selected_rows)<br>
+&emsp;9.24\. [get_shown_row_count](#get_shown_row_count)<br>
+&emsp;9.25\. [get_table_row](#get_table_row)<br>
+&emsp;9.26\. [get_view_row](#get_view_row)<br>
+&emsp;9.27\. [is_column_editable](#is_column_editable)<br>
+&emsp;9.28\. [is_column_expand](#is_column_expand)<br>
+&emsp;9.29\. [is_editing](#is_editing)<br>
+&emsp;9.30\. [is_row_selected](#is_row_selected)<br>
+&emsp;9.31\. [select_cell](#select_cell)<br>
+&emsp;9.32\. [select_row](#select_row)<br>
+&emsp;9.33\. [set_cell_edit_value](#set_cell_edit_value)<br>
+&emsp;9.34\. [set_column_editable](#set_column_editable)<br>
+&emsp;9.35\. [set_column_expand](#set_column_expand)<br>
+&emsp;9.36\. [set_column_width](#set_column_width)<br>
+&emsp;9.37\. [set_filter](#set_filter)<br>
+&emsp;9.38\. [submit_cell_edit](#submit_cell_edit)
 <!-- /toc -->
 
 ## Description
@@ -160,6 +162,7 @@ The cursor never lands on the key column, it is not drawn among the columns. A k
 | `Control.FocusMode` | [focus_mode](#focus_mode) | `2` |
 | `int` | [row_limit](#row_limit) | `0` |
 | `RowHeaderMode` | [row_header](#row_header) | `0` |
+| `int` | [row_number_offset](#row_number_offset) | `0` |
 | `int` | [row_offset](#row_offset) | `0` |
 | `SelectionKind` | [select_mode](#select_mode) | `1` |
 | `int` | [sort_column](#sort_column) | `-1` |
@@ -310,6 +313,38 @@ Emitted when the selected rows or cells, or the selected cell, changed.
 | `SORT_COLUMN_NONE` | -1 | The value of `sort_column` for a view in table order. |
 | `FILTER_ALL_COLUMNS` | -1 | The value of `filter_column` for every column. |
 
+## Theme Properties
+
+| Type | Name | Default | Description |
+|---|---|---|---|
+| `Color` | `font_color` | `Color(0.7, 0.7, 0.7, 1)` | Text color of the cells. |
+| `Color` | `font_disabled_color` | `Color(0.875, 0.875, 0.875, 0.5)` | Color of the row numbers, the type names in the titles and the dash of absent cells. |
+| `Color` | `font_selected_color` | `Color(1, 1, 1, 1)` | Text color of selected cells. |
+| `Color` | `guide_color` | `Color(0.7, 0.7, 0.7, 0.25)` | Color of the lines between rows and columns. |
+| `Color` | `row_header_duplicate_color` | `Color(1, 0.45, 0.4, 1)` | Text color of a key in the row header that an earlier row uses already. |
+| `Color` | `title_button_color` | `Color(0.875, 0.875, 0.875, 1)` | Text color of the column titles. |
+| `int` | `h_separation` | `4` | Horizontal space between the text and the edges of a cell. |
+| `int` | `row_header_max_width` | `200` | The largest width of the row header with keys (`ROW_HEADER_KEY`); longer keys are cut. |
+| `int` | `v_separation` | `4` | Vertical space added to the text height of a row. |
+| `Font` | `font` |  | Font of the cells and row numbers. |
+| `Font` | `title_button_font` |  | Font of the column titles. |
+| `int` | `font_size` |  | Font size of the cells and row numbers. |
+| `int` | `title_button_font_size` |  | Font size of the column titles. |
+| `Texture2D` | `checked` |  | Icon of a [bool] cell that is `true`. |
+| `Texture2D` | `sort_ascending` |  | Arrow in the title of the `sort_column` when sorted ascending. |
+| `Texture2D` | `sort_descending` |  | Arrow in the title of the `sort_column` when sorted descending. |
+| `Texture2D` | `unchecked` |  | Icon of a [bool] cell that is `false`. |
+| `StyleBox` | `cursor` |  | Frame of the selected cell while the grid has the focus. |
+| `StyleBox` | `cursor_unfocused` |  | Frame of the selected cell while the grid does not have the focus. |
+| `StyleBox` | `focus` |  | Drawn over the grid while it has the focus. |
+| `StyleBox` | `hovered` |  | Background of the row under the mouse. |
+| `StyleBox` | `panel` |  | Background of the grid. |
+| `StyleBox` | `selected` |  | Background of selected rows and cells while the grid does not have the focus. |
+| `StyleBox` | `selected_focus` |  | Background of selected rows and cells while the grid has the focus. |
+| `StyleBox` | `title_button_normal` |  | Background of the column titles and the row numbers. |
+| `StyleBox` | `title_type_chip` |  | The background of the type in a title when `COLUMN_PERMISSION_RETYPE` is on. |
+
+
 ## Property Descriptions
 
 ### clip_contents
@@ -395,6 +430,11 @@ The header left of the rows (see `RowHeaderMode`). With `ROW_HEADER_KEY` or `ROW
 The width of the header is the widest key of the visible page, at most the theme constant `row_header_max_width` (default `200`; longer keys end with an ellipsis and show the full key as tooltip). The width is measured when the page changes.
 
 **Note:** Replaces `row_numbers_visible` (removed). `row_numbers_visible = true` is `ROW_HEADER_NUMBERS`, and `false` is `ROW_HEADER_NONE`.
+
+### row_number_offset
+`int` **row_number_offset** = `0`
+
+The number added to the row numbers in the row header. A [DataTableContainer](Class-DataTableContainer) that pages a file with a [DataTableView](Class-DataTableView) sets it to the first row of the page, so the rows show as `3073` to `4096`.
 
 ### row_offset
 `int` **row_offset** = `0`

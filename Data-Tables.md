@@ -304,10 +304,10 @@ A table is saved and loaded in the format of its file extension. Every format ke
 
 | Format | Extension | Written shape | Notes |
 |---|---|---|---|
-| JSON | `.json` | a list of records | `json_root_key` puts the list under a key |
+| JSON | `.json` | a list of records | `JSON.root_key` puts the list under a key |
 | CSV | `.csv`, `.tsv` | a header and one line per row | flat; `.tsv` uses tabs |
-| INI | `.ini`, `.cfg` | `[Items.0]` sections | `ini_list_separator` for arrays |
-| XML | `.xml` | `<Items><Item><Id>1</Id>` | attributes with `xml_cell_style`; flat |
+| INI | `.ini`, `.cfg` | `[Items.0]` sections | `INI.list_separator` for arrays |
+| XML | `.xml` | `<Items><Item><Id>1</Id>` | attributes with `XML.cell_style`; flat |
 | YAML | `.yaml`, `.yml` | `Items:` with a list | |
 | TOML | `.toml` | `[[Items]]` | |
 | SQLite | `.db`, `.sqlite` | `CREATE TABLE` and one `INSERT` per row | `sqlite_mode` replaces or appends; several tables per file |

@@ -11,16 +11,17 @@ Settings server for accessibility: UI scale, font size, color scheme, focus outl
 2\. [Tutorials](#tutorials)<br>
 3\. [Methods](#methods)<br>
 4\. [Signals](#signals)<br>
-&emsp;4.1\. [color_scheme_changed(scheme: `AccessibilityColorScheme`)](#color_scheme_changedscheme-accessibilitycolorscheme)<br>
-&emsp;4.2\. [colorblind_mode_changed(mode: `ColorblindMode`)](#colorblind_mode_changedmode-colorblindmode)<br>
-&emsp;4.3\. [focus_outline_width_changed(width: `int`)](#focus_outline_width_changedwidth-int)<br>
-&emsp;4.4\. [font_size_factor_changed(factor: `float`)](#font_size_factor_changedfactor-float)<br>
-&emsp;4.5\. [reduce_motion_changed(enabled: `bool`)](#reduce_motion_changedenabled-bool)<br>
-&emsp;4.6\. [reduce_transparency_changed(enabled: `bool`)](#reduce_transparency_changedenabled-bool)<br>
-&emsp;4.7\. [speak_focused_controls_changed(enabled: `bool`)](#speak_focused_controls_changedenabled-bool)<br>
-&emsp;4.8\. [subtitle_scale_changed(scale: `float`)](#subtitle_scale_changedscale-float)<br>
-&emsp;4.9\. [subtitles_enabled_changed(enabled: `bool`)](#subtitles_enabled_changedenabled-bool)<br>
-&emsp;4.10\. [ui_scale_changed(scale: `float`)](#ui_scale_changedscale-float)<br>
+&emsp;4.1\. [captions_enabled_changed(enabled: `bool`)](#captions_enabled_changedenabled-bool)<br>
+&emsp;4.2\. [color_scheme_changed(scheme: `AccessibilityColorScheme`)](#color_scheme_changedscheme-accessibilitycolorscheme)<br>
+&emsp;4.3\. [colorblind_mode_changed(mode: `ColorblindMode`)](#colorblind_mode_changedmode-colorblindmode)<br>
+&emsp;4.4\. [focus_outline_width_changed(width: `int`)](#focus_outline_width_changedwidth-int)<br>
+&emsp;4.5\. [font_size_factor_changed(factor: `float`)](#font_size_factor_changedfactor-float)<br>
+&emsp;4.6\. [reduce_motion_changed(enabled: `bool`)](#reduce_motion_changedenabled-bool)<br>
+&emsp;4.7\. [reduce_transparency_changed(enabled: `bool`)](#reduce_transparency_changedenabled-bool)<br>
+&emsp;4.8\. [speak_focused_controls_changed(enabled: `bool`)](#speak_focused_controls_changedenabled-bool)<br>
+&emsp;4.9\. [subtitle_scale_changed(scale: `float`)](#subtitle_scale_changedscale-float)<br>
+&emsp;4.10\. [subtitles_enabled_changed(enabled: `bool`)](#subtitles_enabled_changedenabled-bool)<br>
+&emsp;4.11\. [ui_scale_changed(scale: `float`)](#ui_scale_changedscale-float)<br>
 5\. [Enumerations](#enumerations)<br>
 &emsp;5.1\. [enum ColorScheme](#enum-colorscheme)<br>
 &emsp;5.2\. [enum ColorblindMode](#enum-colorblindmode)<br>
@@ -39,26 +40,28 @@ Settings server for accessibility: UI scale, font size, color scheme, focus outl
 &emsp;6.12\. [get_speech_persona](#get_speech_persona)<br>
 &emsp;6.13\. [get_subtitle_scale](#get_subtitle_scale)<br>
 &emsp;6.14\. [get_ui_scale](#get_ui_scale)<br>
-&emsp;6.15\. [is_reducing_motion](#is_reducing_motion)<br>
-&emsp;6.16\. [is_reducing_transparency](#is_reducing_transparency)<br>
-&emsp;6.17\. [is_screen_reader_active](#is_screen_reader_active)<br>
-&emsp;6.18\. [is_speaking_focused_controls](#is_speaking_focused_controls)<br>
-&emsp;6.19\. [is_subtitles_enabled](#is_subtitles_enabled)<br>
-&emsp;6.20\. [scale_font_size](#scale_font_size)<br>
-&emsp;6.21\. [scale_subtitle_font_size](#scale_subtitle_font_size)<br>
-&emsp;6.22\. [set_color_scheme](#set_color_scheme)<br>
-&emsp;6.23\. [set_colorblind_mode](#set_colorblind_mode)<br>
-&emsp;6.24\. [set_custom_color_scheme_path](#set_custom_color_scheme_path)<br>
-&emsp;6.25\. [set_focus_outline_width](#set_focus_outline_width)<br>
-&emsp;6.26\. [set_font_size_factor](#set_font_size_factor)<br>
-&emsp;6.27\. [set_reduce_motion](#set_reduce_motion)<br>
-&emsp;6.28\. [set_reduce_transparency](#set_reduce_transparency)<br>
-&emsp;6.29\. [set_speak_focused_controls](#set_speak_focused_controls)<br>
-&emsp;6.30\. [set_speech_persona](#set_speech_persona)<br>
-&emsp;6.31\. [set_subtitle_scale](#set_subtitle_scale)<br>
-&emsp;6.32\. [set_subtitles_enabled](#set_subtitles_enabled)<br>
-&emsp;6.33\. [set_ui_scale](#set_ui_scale)<br>
-&emsp;6.34\. [speak_control](#speak_control)
+&emsp;6.15\. [is_captions_enabled](#is_captions_enabled)<br>
+&emsp;6.16\. [is_reducing_motion](#is_reducing_motion)<br>
+&emsp;6.17\. [is_reducing_transparency](#is_reducing_transparency)<br>
+&emsp;6.18\. [is_screen_reader_active](#is_screen_reader_active)<br>
+&emsp;6.19\. [is_speaking_focused_controls](#is_speaking_focused_controls)<br>
+&emsp;6.20\. [is_subtitles_enabled](#is_subtitles_enabled)<br>
+&emsp;6.21\. [scale_font_size](#scale_font_size)<br>
+&emsp;6.22\. [scale_subtitle_font_size](#scale_subtitle_font_size)<br>
+&emsp;6.23\. [set_captions_enabled](#set_captions_enabled)<br>
+&emsp;6.24\. [set_color_scheme](#set_color_scheme)<br>
+&emsp;6.25\. [set_colorblind_mode](#set_colorblind_mode)<br>
+&emsp;6.26\. [set_custom_color_scheme_path](#set_custom_color_scheme_path)<br>
+&emsp;6.27\. [set_focus_outline_width](#set_focus_outline_width)<br>
+&emsp;6.28\. [set_font_size_factor](#set_font_size_factor)<br>
+&emsp;6.29\. [set_reduce_motion](#set_reduce_motion)<br>
+&emsp;6.30\. [set_reduce_transparency](#set_reduce_transparency)<br>
+&emsp;6.31\. [set_speak_focused_controls](#set_speak_focused_controls)<br>
+&emsp;6.32\. [set_speech_persona](#set_speech_persona)<br>
+&emsp;6.33\. [set_subtitle_scale](#set_subtitle_scale)<br>
+&emsp;6.34\. [set_subtitles_enabled](#set_subtitles_enabled)<br>
+&emsp;6.35\. [set_ui_scale](#set_ui_scale)<br>
+&emsp;6.36\. [speak_control](#speak_control)
 <!-- /toc -->
 
 ## Description
@@ -141,6 +144,7 @@ public void OpenPanel()
 | `String` | [get_speech_persona](#get_speech_persona)() const |
 | `float` | [get_subtitle_scale](#get_subtitle_scale)() const |
 | `float` | [get_ui_scale](#get_ui_scale)() const |
+| `bool` | [is_captions_enabled](#is_captions_enabled)() const |
 | `bool` | [is_reducing_motion](#is_reducing_motion)() const |
 | `bool` | [is_reducing_transparency](#is_reducing_transparency)() const |
 | `bool` | [is_screen_reader_active](#is_screen_reader_active)() const |
@@ -148,6 +152,7 @@ public void OpenPanel()
 | `bool` | [is_subtitles_enabled](#is_subtitles_enabled)() const |
 | `int` | [scale_font_size](#scale_font_size)(size: `int`) const |
 | `int` | [scale_subtitle_font_size](#scale_subtitle_font_size)(size: `int`) const |
+| `void` | [set_captions_enabled](#set_captions_enabled)(enabled: `bool`) |
 | `void` | [set_color_scheme](#set_color_scheme)(scheme: `ColorScheme`) |
 | `void` | [set_colorblind_mode](#set_colorblind_mode)(mode: `ColorblindMode`) |
 | `void` | [set_custom_color_scheme_path](#set_custom_color_scheme_path)(path: `String`) |
@@ -163,6 +168,10 @@ public void OpenPanel()
 | `int` | [speak_control](#speak_control)(control: `Control`) |
 
 ## Signals
+
+### captions_enabled_changed(enabled: `bool`)
+
+Emitted once when a changed [`AccessibilitySettings.captions_enabled`](Class-AccessibilitySettings#captions_enabled) reached the engine: by [`SettingsServer.apply()`](Class-SettingsServer#apply) (also at startup after the settings file is loaded, and after [`SettingsServer.reset_to_defaults()`](Class-SettingsServer#reset_to_defaults) in `SettingsServer.APPLY_MODE_IMMEDIATE`), [`SettingsServer.apply_with_confirmation()`](Class-SettingsServer#apply_with_confirmation), [`SettingsServer.cancel_confirmation()`](Class-SettingsServer#cancel_confirmation) (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; `SettingsServer.value_changed` reports those.
 
 ### color_scheme_changed(scheme: `AccessibilityColorScheme`)
 
@@ -320,6 +329,11 @@ Returns the pending value of [`AccessibilitySettings.subtitle_scale`](Class-Acce
 
 Returns the pending value of [`AccessibilitySettings.ui_scale`](Class-AccessibilitySettings#ui_scale).
 
+### is_captions_enabled
+`bool` **is_captions_enabled**() const
+
+Returns the pending value of [`AccessibilitySettings.captions_enabled`](Class-AccessibilitySettings#captions_enabled).
+
 ### is_reducing_motion
 `bool` **is_reducing_motion**() const
 
@@ -354,6 +368,11 @@ Returns `size` multiplied with [`AccessibilitySettings.font_size_factor`](Class-
 `int` **scale_subtitle_font_size**(size: `int`) const
 
 Returns `size` multiplied with [`AccessibilitySettings.font_size_factor`](Class-AccessibilitySettings#font_size_factor) and [`AccessibilitySettings.subtitle_scale`](Class-AccessibilitySettings#subtitle_scale), rounded, at least `1`.
+
+### set_captions_enabled
+`void` **set_captions_enabled**(enabled: `bool`)
+
+Sets [`AccessibilitySettings.captions_enabled`](Class-AccessibilitySettings#captions_enabled). A game-side value.
 
 ### set_color_scheme
 `void` **set_color_scheme**(scheme: `ColorScheme`)

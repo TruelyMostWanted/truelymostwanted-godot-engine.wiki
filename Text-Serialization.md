@@ -214,7 +214,7 @@ Output:
 {"$format_version":1,"$type":"Item","code":"007","count":1,"name":"Sword","offset":[0.5,-2.0],"rarity":"Epic","weight":0.5}
 ```
 
-`include_type_marker` and `defaults` have no project setting on purpose: files without a type marker need a type hint to load.
+`include_metadata` and `defaults` have no project setting on purpose: files without a type marker need a type hint to load.
 
 ## Compare the formats
 

@@ -195,7 +195,7 @@ Each issue has a kind, an English message and its position:
 | `get_issue_column(i)` | 0-based CSV column. |
 | `get_issue_line(i)` | 1-based text line (see below). |
 
-A position that does not apply is `DataTableValidation.POSITION_NONE` (-1). `is_valid()` is `true` without issues; `get_invalid_rows()` returns each row with an issue once, sorted, for example to skip or highlight them. `get_issue_kind(i)` is one of `ISSUE_KIND_MISSING_FIELD`, `UNKNOWN_FIELD`, `TYPE_MISMATCH`, `OUT_OF_RANGE`, `NOT_IN_ENUM`, `PATTERN_MISMATCH`, `EMPTY_REQUIRED`, `DUPLICATE_KEY`, `PARSE_ERROR` and `INVALID_LOCALE` (in C# `DataTableValidation.IssueKind.MissingField` and so on).
+A position that does not apply is `DataTableValidation.POSITION_NONE` (-1). `is_valid()` is `true` without issues; `get_invalid_rows()` returns each row with an issue once, sorted, for example to skip or highlight them. `get_issue_kind(i)` is one of `ISSUE_KIND_MISSING_COLUMN`, `UNKNOWN_COLUMN`, `TYPE_MISMATCH`, `OUT_OF_RANGE`, `NOT_IN_ENUM`, `PATTERN_MISMATCH`, `EMPTY_REQUIRED`, `DUPLICATE_KEY`, `PARSE_ERROR` and `INVALID_LOCALE` (in C# `DataTableValidation.IssueKind.MissingColumn` and so on).
 
 A `DataTableValidationOptions` resource, passed as the last argument, changes how far the check goes. `null` means the defaults.
 

@@ -14,12 +14,13 @@ Achievements, save files and HUD labels read these numbers.
 5\. [Read the state](#read-the-state)<br>
 6\. [React to changes](#react-to-changes)<br>
 7\. [Sync with a store](#sync-with-a-store)<br>
-8\. [Saving](#saving)<br>
-9\. [Controls](#controls)<br>
-10\. [Platforms](#platforms)<br>
-11\. [Errors and edge cases](#errors-and-edge-cases)<br>
-12\. [See also](#see-also)<br>
-13\. [Measurements](#measurements)
+8\. [Edit in the Data Table dock](#edit-in-the-data-table-dock)<br>
+9\. [Saving](#saving)<br>
+10\. [Controls](#controls)<br>
+11\. [Platforms](#platforms)<br>
+12\. [Errors and edge cases](#errors-and-edge-cases)<br>
+13\. [See also](#see-also)<br>
+14\. [Measurements](#measurements)
 <!-- /toc -->
 
 ## Define a statistic
