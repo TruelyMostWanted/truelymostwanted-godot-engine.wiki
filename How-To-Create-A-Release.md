@@ -40,8 +40,10 @@ A release is a tested state of `truely-godot-engine` with editors and export tem
 What users see of it: [Releases](Releases).
 
 ## Naming
-- Files: `Truely-v<truely>_Godot<godot>-<status>_<hash>_<platform>`, e.g. `Truely-v0.2.0_Godot4.8-beta5_a1b2c3d_windows-x86_64.zip`, `…_windows-x86_64_dotnet.zip`, `…_export-templates.tpz`, `…_export-templates_dotnet.tpz`.
-- Tag: `truely-v<truely>-godot<godot>-<status>`, no hash, e.g. `truely-v0.1.0-godot4.8-beta5`.
+- Files: `Truely<truely>-Godot<godot>-<Status>_<hash>_<platform>`, e.g. `Truely0.3.1-Godot4.8-RC3_a1b2c3d_windows-x86_64.zip`, `…_windows-x86_64_dotnet.zip`, `…_export-templates.tpz`, `…_export-templates_dotnet.tpz`.
+- Tag: `truely-<truely>-godot<godot>-<status>`, lower case, no hash, e.g. `truely-0.3.1-godot4.8-rc3`. Title of the post: `Truely 0.3.1 (Godot 4.8 RC3, a1b2c3d)`.
+- A stable base has no status: `Truely0.4.0-Godot4.8_a1b2c3d_…`, tag `truely-0.4.0-godot4.8`.
+- Releases up to 0.3.0 keep their names (`Truely-v0.3.0_Godot4.8-rc2_…`, tag `truely-v0.3.0-godot4.8-rc2`); the scripts find all tag forms.
 - Order: our version, Godot base, commit, platform. `dotnet` in our names; Godot's binaries keep `.mono`.
 
 ## Step 1: Raise the version
@@ -67,9 +69,9 @@ gh run list -b truely-godot-engine
 **Linux / macOS:** `pwsh ./truely/release.ps1` (PowerShell 7, untested), or the same steps with plain git, on any system:
 ```bash
 git fetch origin
-git show origin/truely-godot-engine:truely/version.txt       # e.g. 0.3.0
-git show origin/truely-godot-engine:truely/godot-status.txt  # e.g. rc1
-git rev-parse -q --verify refs/tags/truely-v0.3.0-godot4.8-rc1  # nothing, or the same commit
+git show origin/truely-godot-engine:truely/version.txt       # e.g. 0.3.1
+git show origin/truely-godot-engine:truely/godot-status.txt  # e.g. rc3
+git rev-parse -q --verify refs/tags/truely-0.3.1-godot4.8-rc3  # nothing, or the same commit
 git push origin $(git rev-parse origin/truely-godot-engine):refs/heads/truely-godot-engine-releases
 ```
 - The script reads version and status **from that commit**, builds the tag name and stops if the tag already sits on another commit:

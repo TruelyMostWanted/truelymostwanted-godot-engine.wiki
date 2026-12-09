@@ -31,12 +31,12 @@ The number is raised once per release, not once per merged change: a release wit
 
 Releases are on the [Releases page](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/releases). Every file name has the same parts, from the most to the least important for you:
 
-`Truely-v0.1.0_Godot4.8-beta5_f031fd0_windows-x86_64.zip`
+`Truely0.3.1-Godot4.8-RC3_d083ce9_windows-x86_64.zip`
 
-- **`Truely-v0.1.0`**: the Truely version (the changes of this fork).
+- **`Truely0.3.1`**: the Truely version (the changes of this fork).
 - **`Godot4.8`**: the Godot base version (`4.8`, `4.8.1`).
-- **`beta5`**: the status of the Godot base (`beta5`, `rc1`, `stable`).
-- **`f031fd0`**: the commit (7 characters).
+- **`RC3`**: the status of the Godot base (`Dev1`, `Beta5`, `RC3`). A stable base has no status: `Truely0.4.0-Godot4.8_d083ce9_…`.
+- **`d083ce9`**: the commit (7 characters).
 - **`windows-x86_64`**: the platform.
 - **`_dotnet`** (optional, at the end): the version with C#. Without it, it's the standard version.
 
@@ -48,7 +48,11 @@ Releases are on the [Releases page](https://github.com/TruelyMostWanted/truelymo
 | `…_export-templates.tpz`, `…_export-templates_dotnet.tpz` | Export templates for Windows, Linux, macOS and the Web |
 | `SHA512-SUMS.txt` | Checksums of all files |
 
-The Git tag of a release is `truely-v<truely>-godot<godot>-<status>`, e.g. `truely-v0.1.0-godot4.8-beta5`. Releases before v0.1.0 are named `Truely_Godot<godot>-<status>_<hash>_…` with tags `truely-godot…`; they keep their names.
+The Git tag of a release is `truely-<truely>-godot<godot>-<status>` in lower case and without the commit, e.g. `truely-0.3.1-godot4.8-rc3` (stable base: `truely-0.4.0-godot4.8`). The title of the release post is `Truely 0.3.1 (Godot 4.8 RC3, d083ce9)`.
+
+Older releases keep their names: up to 0.3.0 the files are `Truely-v<truely>_Godot<godot>-<status>_<hash>_…` with tags `truely-v<truely>-godot<godot>-<status>` (e.g. `truely-v0.3.0-godot4.8-rc2`), and before 0.1.0 `Truely_Godot<godot>-<status>_<hash>_…` with tags `truely-godot…`.
+
+What each release contains is listed by topic in the [Features overview](Features-Overview).
 
 Export templates are matched by the **Godot** version (`templates/version.txt` holds `4.8.beta5` or `4.8.beta5.mono`). Install the templates of the same release as your editor: two Truely releases on the same Godot base use the same template folder.
 
