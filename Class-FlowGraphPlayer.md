@@ -190,7 +190,7 @@ The graph to play.
 - `void set_subtitle_player(value: NodePath)`
 - `NodePath get_subtitle_player()`
 
-A [SubtitlePlayer](https://docs.godotengine.org/en/stable/classes/class_subtitleplayer.html) that shows the segments of a `DialogueLineNode` with a `DialogueLineNode.subtitle_path` and no recorded voice. The player must not have a `SubtitlePlayer.sync_node`; this node keeps the clock, so a segment that is still spoken delays the next one. If empty, the line is still timed and spoken, but nothing is shown.
+A [SubtitlePlayer](https://docs.godotengine.org/en/stable/classes/class_subtitleplayer.html) that shows the segments of a `DialogueLineNode` with a `DialogueLineNode.subtitle_path` and no recorded voice. The player must not have a `SubtitlePlayer.sync_node` (if it has one, a warning is printed once and nothing is shown); this node keeps the clock, so a segment that is still spoken delays the next one. If empty, the line is still timed and spoken, but nothing is shown.
 
 ### voice_player
 `NodePath` **voice_player** = `NodePath("")`
