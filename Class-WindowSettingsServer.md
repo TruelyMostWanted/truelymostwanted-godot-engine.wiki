@@ -29,41 +29,42 @@ Settings server for windows and display: mode, size, screen, V-Sync, content sca
 &emsp;5.5\. [get_content_scale_mode](#get_content_scale_mode)<br>
 &emsp;5.6\. [get_content_scale_stretch](#get_content_scale_stretch)<br>
 &emsp;5.7\. [get_gpu_index](#get_gpu_index)<br>
-&emsp;5.8\. [get_hdr_max_luminance](#get_hdr_max_luminance)<br>
-&emsp;5.9\. [get_hdr_reference_luminance](#get_hdr_reference_luminance)<br>
-&emsp;5.10\. [get_screen](#get_screen)<br>
-&emsp;5.11\. [get_vsync_mode](#get_vsync_mode)<br>
-&emsp;5.12\. [get_window_mode](#get_window_mode)<br>
-&emsp;5.13\. [get_window_position](#get_window_position)<br>
-&emsp;5.14\. [get_window_size](#get_window_size)<br>
-&emsp;5.15\. [has_window_state](#has_window_state)<br>
-&emsp;5.16\. [is_always_on_top](#is_always_on_top)<br>
-&emsp;5.17\. [is_borderless](#is_borderless)<br>
-&emsp;5.18\. [is_hdr_output_requested](#is_hdr_output_requested)<br>
-&emsp;5.19\. [is_transparent](#is_transparent)<br>
-&emsp;5.20\. [is_unresizable](#is_unresizable)<br>
-&emsp;5.21\. [is_window_centered](#is_window_centered)<br>
-&emsp;5.22\. [place_main_window](#place_main_window)<br>
-&emsp;5.23\. [restore_window_state](#restore_window_state)<br>
-&emsp;5.24\. [save_window_state](#save_window_state)<br>
-&emsp;5.25\. [set_always_on_top](#set_always_on_top)<br>
-&emsp;5.26\. [set_borderless](#set_borderless)<br>
-&emsp;5.27\. [set_content_scale_aspect](#set_content_scale_aspect)<br>
-&emsp;5.28\. [set_content_scale_factor](#set_content_scale_factor)<br>
-&emsp;5.29\. [set_content_scale_mode](#set_content_scale_mode)<br>
-&emsp;5.30\. [set_content_scale_stretch](#set_content_scale_stretch)<br>
-&emsp;5.31\. [set_gpu_index](#set_gpu_index)<br>
-&emsp;5.32\. [set_hdr_max_luminance](#set_hdr_max_luminance)<br>
-&emsp;5.33\. [set_hdr_output_requested](#set_hdr_output_requested)<br>
-&emsp;5.34\. [set_hdr_reference_luminance](#set_hdr_reference_luminance)<br>
-&emsp;5.35\. [set_screen](#set_screen)<br>
-&emsp;5.36\. [set_transparent](#set_transparent)<br>
-&emsp;5.37\. [set_unresizable](#set_unresizable)<br>
-&emsp;5.38\. [set_vsync_mode](#set_vsync_mode)<br>
-&emsp;5.39\. [set_window_centered](#set_window_centered)<br>
-&emsp;5.40\. [set_window_mode](#set_window_mode)<br>
-&emsp;5.41\. [set_window_position](#set_window_position)<br>
-&emsp;5.42\. [set_window_size](#set_window_size)
+&emsp;5.8\. [get_gpu_name](#get_gpu_name)<br>
+&emsp;5.9\. [get_hdr_max_luminance](#get_hdr_max_luminance)<br>
+&emsp;5.10\. [get_hdr_reference_luminance](#get_hdr_reference_luminance)<br>
+&emsp;5.11\. [get_screen](#get_screen)<br>
+&emsp;5.12\. [get_vsync_mode](#get_vsync_mode)<br>
+&emsp;5.13\. [get_window_mode](#get_window_mode)<br>
+&emsp;5.14\. [get_window_position](#get_window_position)<br>
+&emsp;5.15\. [get_window_size](#get_window_size)<br>
+&emsp;5.16\. [has_window_state](#has_window_state)<br>
+&emsp;5.17\. [is_always_on_top](#is_always_on_top)<br>
+&emsp;5.18\. [is_borderless](#is_borderless)<br>
+&emsp;5.19\. [is_hdr_output_requested](#is_hdr_output_requested)<br>
+&emsp;5.20\. [is_transparent](#is_transparent)<br>
+&emsp;5.21\. [is_unresizable](#is_unresizable)<br>
+&emsp;5.22\. [is_window_centered](#is_window_centered)<br>
+&emsp;5.23\. [place_main_window](#place_main_window)<br>
+&emsp;5.24\. [restore_window_state](#restore_window_state)<br>
+&emsp;5.25\. [save_window_state](#save_window_state)<br>
+&emsp;5.26\. [set_always_on_top](#set_always_on_top)<br>
+&emsp;5.27\. [set_borderless](#set_borderless)<br>
+&emsp;5.28\. [set_content_scale_aspect](#set_content_scale_aspect)<br>
+&emsp;5.29\. [set_content_scale_factor](#set_content_scale_factor)<br>
+&emsp;5.30\. [set_content_scale_mode](#set_content_scale_mode)<br>
+&emsp;5.31\. [set_content_scale_stretch](#set_content_scale_stretch)<br>
+&emsp;5.32\. [set_gpu_index](#set_gpu_index)<br>
+&emsp;5.33\. [set_hdr_max_luminance](#set_hdr_max_luminance)<br>
+&emsp;5.34\. [set_hdr_output_requested](#set_hdr_output_requested)<br>
+&emsp;5.35\. [set_hdr_reference_luminance](#set_hdr_reference_luminance)<br>
+&emsp;5.36\. [set_screen](#set_screen)<br>
+&emsp;5.37\. [set_transparent](#set_transparent)<br>
+&emsp;5.38\. [set_unresizable](#set_unresizable)<br>
+&emsp;5.39\. [set_vsync_mode](#set_vsync_mode)<br>
+&emsp;5.40\. [set_window_centered](#set_window_centered)<br>
+&emsp;5.41\. [set_window_mode](#set_window_mode)<br>
+&emsp;5.42\. [set_window_position](#set_window_position)<br>
+&emsp;5.43\. [set_window_size](#set_window_size)
 <!-- /toc -->
 
 ## Description
@@ -139,6 +140,7 @@ window->confirm_changes(); // Keep the new mode and size; saved now.
 | `Window.ContentScaleMode` | [get_content_scale_mode](#get_content_scale_mode)() const |
 | `Window.ContentScaleStretch` | [get_content_scale_stretch](#get_content_scale_stretch)() const |
 | `int` | [get_gpu_index](#get_gpu_index)() const |
+| `String` | [get_gpu_name](#get_gpu_name)() const |
 | `float` | [get_hdr_max_luminance](#get_hdr_max_luminance)() const |
 | `float` | [get_hdr_reference_luminance](#get_hdr_reference_luminance)() const |
 | `int` | [get_screen](#get_screen)() const |
@@ -256,6 +258,11 @@ Returns the pending value of [`WindowSettings.content_scale_stretch`](Class-Wind
 `int` **get_gpu_index**() const
 
 Returns the pending value of [`WindowSettings.gpu_index`](Class-WindowSettings#gpu_index). See `set_gpu_index()`.
+
+### get_gpu_name
+`String` **get_gpu_name**() const
+
+Returns the pending value of [`WindowSettings.gpu_name`](Class-WindowSettings#gpu_name), the adapter name stored by `set_gpu_index()`.
 
 ### get_hdr_max_luminance
 `float` **get_hdr_max_luminance**() const
@@ -375,7 +382,7 @@ Sets [`WindowSettings.content_scale_stretch`](Class-WindowSettings#content_scale
 ### set_gpu_index
 `void` **set_gpu_index**(index: `int`)
 
-Sets [`WindowSettings.gpu_index`](Class-WindowSettings#gpu_index). Read once while the game starts, so it needs a restart (`restart_required`).
+Sets [`WindowSettings.gpu_index`](Class-WindowSettings#gpu_index) and stores the name of that adapter in [`WindowSettings.gpu_name`](Class-WindowSettings#gpu_name) (empty without a `RenderingDevice`). Read once while the game starts, so it needs a restart (`restart_required`). At the start the index is used only if the adapter still has that name and can present to the window; otherwise the GPU is chosen automatically.
 
 ### set_hdr_max_luminance
 `void` **set_hdr_max_luminance**(luminance: `float`)

@@ -108,7 +108,7 @@ add_child(sizes);
 
 - Entries: "Automatic" (`GPU_INDEX_AUTOMATIC` = -1), then the adapters of the Forward+ and Mobile renderers: `0: NVIDIA GeForce RTX 4070`.
 - Godot picks the GPU once, while the game starts: the choice takes effect on the next start.
-- With `apply_to_settings` the choice is stored as `WindowSettings.gpu_index`; `Main` reads it before the `RenderingDevice` exists, like `--gpu-index` (which wins). The window settings report it in `restart_required`, so the menu can say "Restart to use the new GPU".
+- With `apply_to_settings` the choice is stored as `WindowSettings.gpu_index`; `Main` reads it before the `RenderingDevice` exists, like `--gpu-index` (which wins). The adapter name is stored with it: after a driver, API or hardware change that moves another adapter to that index, or when the adapter cannot present, the next start chooses automatically, so a wrong choice never locks the player out of the menu. The window settings report it in `restart_required`, so the menu can say "Restart to use the new GPU".
 
 ```gdscript
 var gpus := GPUOptionButton.new()

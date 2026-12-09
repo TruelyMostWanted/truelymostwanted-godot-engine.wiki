@@ -18,18 +18,19 @@ Settings resource for windows and display: mode, size, screen, V-Sync, content s
 &emsp;4.5\. [content_scale_mode](#content_scale_mode)<br>
 &emsp;4.6\. [content_scale_stretch](#content_scale_stretch)<br>
 &emsp;4.7\. [gpu_index](#gpu_index)<br>
-&emsp;4.8\. [hdr_max_luminance](#hdr_max_luminance)<br>
-&emsp;4.9\. [hdr_output_requested](#hdr_output_requested)<br>
-&emsp;4.10\. [hdr_reference_luminance](#hdr_reference_luminance)<br>
-&emsp;4.11\. [screen](#screen)<br>
-&emsp;4.12\. [transparent](#transparent)<br>
-&emsp;4.13\. [unresizable](#unresizable)<br>
-&emsp;4.14\. [vsync_mode](#vsync_mode)<br>
-&emsp;4.15\. [window_centered](#window_centered)<br>
-&emsp;4.16\. [window_mode](#window_mode)<br>
-&emsp;4.17\. [window_position](#window_position)<br>
-&emsp;4.18\. [window_size](#window_size)<br>
-&emsp;4.19\. [window_states](#window_states)
+&emsp;4.8\. [gpu_name](#gpu_name)<br>
+&emsp;4.9\. [hdr_max_luminance](#hdr_max_luminance)<br>
+&emsp;4.10\. [hdr_output_requested](#hdr_output_requested)<br>
+&emsp;4.11\. [hdr_reference_luminance](#hdr_reference_luminance)<br>
+&emsp;4.12\. [screen](#screen)<br>
+&emsp;4.13\. [transparent](#transparent)<br>
+&emsp;4.14\. [unresizable](#unresizable)<br>
+&emsp;4.15\. [vsync_mode](#vsync_mode)<br>
+&emsp;4.16\. [window_centered](#window_centered)<br>
+&emsp;4.17\. [window_mode](#window_mode)<br>
+&emsp;4.18\. [window_position](#window_position)<br>
+&emsp;4.19\. [window_size](#window_size)<br>
+&emsp;4.20\. [window_states](#window_states)
 <!-- /toc -->
 
 ## Description
@@ -77,6 +78,7 @@ UtilityFunctions::print("Mode: ", applied->get_window_mode(), ", size: ", applie
 | `Window.ContentScaleMode` | [content_scale_mode](#content_scale_mode) | `0` |
 | `Window.ContentScaleStretch` | [content_scale_stretch](#content_scale_stretch) | `0` |
 | `int` | [gpu_index](#gpu_index) | `-1` |
+| `String` | [gpu_name](#gpu_name) | `""` |
 | `float` | [hdr_max_luminance](#hdr_max_luminance) | `-1.0` |
 | `bool` | [hdr_output_requested](#hdr_output_requested) | `false` |
 | `float` | [hdr_reference_luminance](#hdr_reference_luminance) | `-1.0` |
@@ -139,7 +141,14 @@ Whether the root window scales by fractional or by integer factors (`Window.cont
 - `void set_gpu_index(value: int)`
 - `int get_gpu_index()`
 
-The GPU used from the next start: an index of the adapter list of the Forward+ and Mobile renderers ([`GPUOptionButton`](Class-GPUOptionButton) lists it). `-1` (the default) chooses automatically. `Main` reads the value once, after `SettingsServer.APPLY_PHASE_PRE_DISPLAY` and before the `RenderingDevice` exists, so a change needs a restart (`SETTING_FLAG_RESTART_REQUIRED`). The `--gpu-index` command line argument wins. No effect on the Compatibility renderer and on the Web.
+The GPU used from the next start: an index of the adapter list of the Forward+ and Mobile renderers ([`GPUOptionButton`](Class-GPUOptionButton) lists it). `-1` (the default) chooses automatically. `Main` reads the value once, after `SettingsServer.APPLY_PHASE_PRE_DISPLAY` and before the `RenderingDevice` exists, so a change needs a restart (`SETTING_FLAG_RESTART_REQUIRED`). The `--gpu-index` command line argument wins. No effect on the Compatibility renderer and on the Web. The index is used only while the adapter at that index still has the name [`gpu_name`](#gpu_name) and can present to the window; otherwise the GPU is chosen automatically (the adapter order can change after a driver, API or hardware change).
+
+### gpu_name
+`String` **gpu_name** = `""`
+- `void set_gpu_name(value: String)`
+- `String get_gpu_name()`
+
+The name of the adapter at [`gpu_index`](#gpu_index) when it was chosen. `WindowSettingsServer.set_gpu_index()` stores it. An empty name skips the name check.
 
 ### hdr_max_luminance
 `float` **hdr_max_luminance** = `-1.0`
