@@ -40,7 +40,7 @@ Custom icons per key, mouse button, gamepad button and gamepad axis direction.
 
 An `InputIconTheme` assigns a [Texture2D](https://docs.godotengine.org/en/stable/classes/class_texture2d.html) to each `Key`, `MouseButton`, `JoyButton` and gamepad axis direction, plus one fallback icon per event type. Use it for in-game button prompts, and register it in [InputIconServer](Class-InputIconServer) (or in the project settings `input_devices/icons/*`) so the editor's Input Map shows the icons too.
 
-A new theme made in the editor starts with the icons of the Input Map: the four fallback icons and the 9 mouse button icons, as [DPITexture](https://docs.godotengine.org/en/stable/classes/class_dpitexture.html)s that keep their SVG text, so they are saved with the theme and can be replaced or extracted with **Make Unique**. A theme made in code starts empty.
+A new theme made in the editor (FileSystem dock, resource picker or the Inspector toolbar's **New Resource**) starts with the icons of the Input Map: the four fallback icons and the 9 mouse button icons, as [DPITexture](https://docs.godotengine.org/en/stable/classes/class_dpitexture.html)s that keep their SVG text, so they are saved with the theme and can be replaced or extracted with **Make Unique**. A theme made in code starts empty.
 
 In the Inspector, every value has its own property, grouped as **Keyboard**, **Mouse**, **Gamepad Buttons** and **Gamepad Axes**. The icons are saved in `key_icons`, `mouse_button_icons`, `joy_button_icons` and `joy_axis_icons`, keyed by the text names of [`InputAction.event_to_text()`](Class-InputAction#event_to_text) (`"Space"`, `"Left"`, `"LeftStickPress"`, `"LeftStickLeft"`).
 
