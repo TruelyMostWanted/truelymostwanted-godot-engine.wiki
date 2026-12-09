@@ -748,7 +748,7 @@ The grid is a [DataTableGrid](Class-DataTableGrid) control; the end of the examp
 
 - **Header editing:** `column_edit` is a bit set of `COLUMN_PERMISSION_RENAME` (double click on a title or Shift + F2), `COLUMN_PERMISSION_RETYPE` (click on the type), `COLUMN_PERMISSION_STRUCTURE` (insert and remove columns) and `COLUMN_PERMISSION_RESIZE` (the default). In code, `apply_column_edit(column, COLUMN_ACTION_RENAME, "title")` does the same; `column_edit_requested` reports every edit, and with `commit_edits` the grid changes the table.
 - **Filter:** `filter_text` and `filter_column` (or `set_filter()`) show only the matching rows; `get_shown_row_count()` counts them. The table keeps all rows, and `get_view_row()` returns `-1` for a hidden row.
-- **Drag and drop:** dropping data on an editable cell writes a value. The default takes a resource path that fits the column. For a node path or the text of a node, override `_get_drop_value(row, column, data)` and return the value, or `null` to refuse the drop.
+- **Drag and drop:** dropping data on an editable cell writes a value. The default takes a resource path that fits the column. For a node path or the text of a node, override `_get_drop_value(row, column, data)` and return the value, or `null` to refuse the drop. A drop below the rows, on a row number or on an empty table emits `row_drop_requested` (when connected) so the caller can add a row with the value; the Data Tables dock does this, so a node dragged from the Scene dock onto a catalog adds a row with its path.
 - **Enum cells:** `set_enum_values()` on the column makes the cell editor an `OptionButton` with the names:
 
 ```gdscript

@@ -20,9 +20,10 @@ A control that shows and edits the cells of a [DataTable](https://docs.godotengi
 &emsp;4.7\. [empty_clicked(at_position: `Vector2`, mouse_button_index: `int`)](#empty_clickedat_position-vector2-mouse_button_index-int)<br>
 &emsp;4.8\. [filter_changed()](#filter_changed)<br>
 &emsp;4.9\. [row_add_requested(row: `int`)](#row_add_requestedrow-int)<br>
-&emsp;4.10\. [row_range_changed()](#row_range_changed)<br>
-&emsp;4.11\. [rows_removal_requested(rows: `PackedInt32Array`)](#rows_removal_requestedrows-packedint32array)<br>
-&emsp;4.12\. [selection_changed()](#selection_changed)<br>
+&emsp;4.10\. [row_drop_requested(row: `int`, column: `int`, value: `Variant`)](#row_drop_requestedrow-int-column-int-value-variant)<br>
+&emsp;4.11\. [row_range_changed()](#row_range_changed)<br>
+&emsp;4.12\. [rows_removal_requested(rows: `PackedInt32Array`)](#rows_removal_requestedrows-packedint32array)<br>
+&emsp;4.13\. [selection_changed()](#selection_changed)<br>
 5\. [Enumerations](#enumerations)<br>
 &emsp;5.1\. [enum SelectionKind](#enum-selectionkind)<br>
 &emsp;5.2\. [enum ColumnAction](#enum-columnaction)<br>
@@ -246,6 +247,10 @@ Emitted when `filter_text`, `filter_column` or `filter_case_sensitive` changed, 
 ### row_add_requested(row: `int`)
 
 Emitted when `Insert` is pressed in an `editable` grid. `row` is the table row after the selected cell, or the row count if no cell is selected. The grid does not add the row itself.
+
+### row_drop_requested(row: `int`, column: `int`, value: `Variant`)
+
+Emitted when data is dropped on an `editable` grid below the rows, on a row number or on an empty table (not on a cell, which takes the data or refuses it) and this signal has a connection. `column` is the first editable column that takes the data and `value` what `_get_drop_value()` returned for it. `row` is the row count: the new row goes to the end. The grid does not add the row itself. Without a connection such a drop is refused.
 
 ### row_range_changed()
 
@@ -484,7 +489,7 @@ Returns the `Variant.Type`s the type menu of `column` offers. The default (an em
 ### _get_drop_value
 `Variant` **_get_drop_value**(row: `int`, column: `int`, data: `Variant`) virtual const
 
-Returns the value that dropping `data` on the cell writes, or `null` to refuse the drop. The default accepts a resource path ([String](https://docs.godotengine.org/en/stable/classes/class_string.html) or the first element of a [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html)) that fits the column: its type must hold a string, and with a file hint (`PROPERTY_HINT_FILE`) it must match one of the filters, with a resource type hint (`PROPERTY_HINT_RESOURCE_TYPE`) the resource must be of one of the types. Override it to accept other drag data.
+Returns the value that dropping `data` on the cell writes, or `null` to refuse the drop. For a drop that adds a row (see `row_drop_requested`), `row` is the row count: a row that does not exist yet. The default accepts a resource path ([String](https://docs.godotengine.org/en/stable/classes/class_string.html) or the first element of a [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html)) that fits the column: its type must hold a string, and with a file hint (`PROPERTY_HINT_FILE`) it must match one of the filters, with a resource type hint (`PROPERTY_HINT_RESOURCE_TYPE`) the resource must be of one of the types. Override it to accept other drag data.
 
 ### _parse_cell_text
 `Variant` **_parse_cell_text**(row: `int`, column: `int`, text: `String`) virtual const

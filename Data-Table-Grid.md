@@ -384,6 +384,8 @@ func _get_cell_font_color(row: int, column: int) -> Color:
 
 `Delete` and `Insert` do not change the table. In an editable grid they emit `rows_removal_requested(rows)` and `row_add_requested(row)`; the caller decides and changes the table. The grid then follows the table signals.
 
+Data dropped below the rows, on a row number or on an empty table (not on a cell) emits `row_drop_requested(row, column, value)` once you connect it: `column` is the first editable column that takes the data (see `_get_drop_value()`), `value` the value for it and `row` the row count. Add a row with that value in the handler. A cell that refuses the data adds no row.
+
 **GDScript**
 ```gdscript
 grid.rows_removal_requested.connect(func(rows):
