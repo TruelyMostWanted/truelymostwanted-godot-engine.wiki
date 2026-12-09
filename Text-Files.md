@@ -2,7 +2,7 @@
 
 Read and write text files such as `.txt`, `.log`, `.json`, `.csv`, `.ini`, `.cfg`, `.xml`, `.yaml` and `.toml` as resources.
 
-![A JSON file in the Data Table dock](images/Text-Files/table_json.png)
+![A JSON file in the Data Tables dock](images/Text-Files/table_json.png)
 
 **Red thread:** pick the class by the extension, load it with `load()`, read `data` (or `get_text()` for the raw text), and `save()` it again.
 

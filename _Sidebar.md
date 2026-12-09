@@ -77,7 +77,7 @@
   - [Data File Inspector](Data-File-Inspector)
 - Docks
   - [Overview](Data-Docks)
-  - [Data Table](Data-Docks#data-table)
+  - [Data Tables](Data-Docks#data-tables)
   - [Data Tree](Data-Docks#data-tree)
   - [Databases](Data-Docks#databases)
 

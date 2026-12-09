@@ -23,7 +23,7 @@ To follow along, open the folder `flow-graphs/` of the [test project](https://gi
 
 ## Open the editor
 
-Double-click `flow_graph.tres` in the FileSystem dock. The inspector shows the graph, and the FlowGraph dock opens at the bottom with the view moved to the top left of the graph. If you closed the dock, press **Open Graph Editor** at the top of the inspector. A graph inside another resource or a scene, such as the `graph` of a `FlowGraphPlayer`, opens the same way when you click it in the inspector.
+Double-click `flow_graph.tres` in the FileSystem dock. The inspector shows the graph, and the FlowGraph dock opens at the bottom with the view moved to the top left of the graph. The dock stays open while you select other objects, like the other docks; if you closed it, select the graph again. A graph inside another resource or a scene, such as the `graph` of a `FlowGraphPlayer`, opens the same way when you click it in the inspector.
 
 The dock shows the four nodes from left to right. The white line from Start leads into the first Has Item node, and the **Item** fields are inline properties you can type into.
 

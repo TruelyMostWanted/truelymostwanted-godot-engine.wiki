@@ -195,7 +195,7 @@ A hand-written file needs only the values that differ from the defaults. Without
 
 ## Edits keep the text
 
-Edits to a `.json` file in the Data Tree or Data Table dock keep the file's text: the key order, spacing and number spelling of everything you did not touch stay. The rules and the fallback for files over 4 MiB are in [Data docks](Data-Docks#edits-keep-the-text-of-the-file). This is editor behaviour; scripts need no code for it.
+Edits to a `.json` file in the Data Tree or Data Tables dock keep the file's text: the key order, spacing and number spelling of everything you did not touch stay. The rules and the fallback for files over 4 MiB are in [Data docks](Data-Docks#edits-keep-the-text-of-the-file). This is editor behaviour; scripts need no code for it.
 
 ## Further
 

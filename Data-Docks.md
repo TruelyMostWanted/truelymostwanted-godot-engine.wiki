@@ -3,7 +3,7 @@
 Edit the data files of a project in the editor. There are two data docks, and they work the same way:
 
 - **Data Tree**: the structure of a file. JSON, YAML, TOML, INI, XML and path CSV files as a tree of containers; the selected container is a table.
-- **Data Table**: every table. CSV, JSON, YAML, TOML, INI and XML files, translation CSVs, localization catalogs and SQLite databases, each file with its tables in a side bar.
+- **Data Tables**: every table. CSV, JSON, YAML, TOML, INI and XML files, translation CSVs, localization catalogs and SQLite databases, each file with its tables in a side bar.
 
 Both docks show a container in the same virtualized table control, so a file with 100,000 rows scrolls as fast as one with ten. They have the same toolbar, search, status line and keys. A container you see in one dock opens in the other with one click.
 
@@ -12,7 +12,7 @@ Both docks show a container in the same virtualized table control, so a file wit
 
 1\. [How it works](#how-it-works)<br>
 2\. [Open a file](#open-a-file)<br>
-3\. [Data Table](#data-table)<br>
+3\. [Data Tables](#data-tables)<br>
 4\. [Data Tree](#data-tree)<br>
 5\. [Edit cells, rows and columns](#edit-cells-rows-and-columns)<br>
 6\. [Edits keep the text of the file](#edits-keep-the-text-of-the-file)<br>
@@ -35,27 +35,26 @@ Both docks show a container in the same virtualized table control, so a file wit
 - Each file (each database) has its own undo history. Undo in a dock never undoes an edit of another file or of the scene.
 - The docks are editor features, there is no scripting API to learn. The same formats and the [DataTable](Class-DataTable) model are available to games and tools at runtime.
 
-![The Data Table dock with a JSON file](images/Data-Docks/data-table.png)
+![The Data Tables dock with a JSON file](images/Data-Docks/data-table.png)
 
 ## Open a file
 
 - There are no dock buttons. A dock shows up when you open a file for it, and keeps its files while you edit other things.
-- Double-click a file in the FileSystem dock, or use its context menu: **Open in Data Table Dock**, **Open in Data Tree Dock**, **Open as Text**.
+- Double-click a file in the FileSystem dock, or use its context menu: **Open as Table**, **Open as Tree**, **Open as Text**.
 
 | File | Opens in | On double-click |
 |---|---|---|
-| CSV with data, translation CSV, localization catalog | Data Table | yes |
-| `Statistics` or `Achievements` resource (`.tres`) | Data Table | yes |
-| JSON, YAML, TOML with an array of records that share a key | Data Table | yes |
-| XML with at least two elements of one tag | Data Table | yes |
+| CSV with data, translation CSV, localization catalog | Data Tables | yes |
+| JSON, YAML, TOML with an array of records that share a key | Data Tables | yes |
+| XML with at least two elements of one tag | Data Tables | yes |
 | Any other JSON, YAML, TOML, INI or XML file | Data Tree | yes |
-| INI | Data Tree; Data Table from the context menu | - |
+| INI | Data Tree; Data Tables from the context menu | - |
 | CSV with the header `Path,Key,Value` | Data Tree | yes |
-| SQLite database (`.db`, `.sqlite`, `.sqlite3`, `.db3`) | Data Table | yes |
+| SQLite database (`.db`, `.sqlite`, `.sqlite3`, `.db3`) | Data Tables | yes |
 
 Files larger than 4 MiB open as text on double-click; the context menu opens them anyway.
 
-## Data Table
+## Data Tables
 
 - **Side bar:** the open files, each with its tables (`items (3)`). A file with one table of its own (a CSV, a catalog) shows no child. Click a table to show it. The **x** closes a file; right-click shows the file menu.
 - **Toolbar:** menus **File** (Save, Open as Text, Show in FileSystem, Close, Close Others, Close All) and **Table** (New Table, Save Table As in every table format), flat icon buttons for add row, remove rows, undo, redo and save, the search field and the schema field. Hover a button for its key.
@@ -67,11 +66,11 @@ Files larger than 4 MiB open as text on double-click; the context menu opens the
 
 ![The Data Tree dock with an XML file](images/Data-Docks/data-tree.png)
 
-- **Left:** the open files. **Middle:** the tree. **Right:** the selected container as a table, with the toolbar of the Data Table dock.
+- **Left:** the open files. **Middle:** the tree. **Right:** the selected container as a table, with the toolbar of the Data Tables dock.
 - Only containers are tree nodes, labeled `Name (n rows)` with the rows of their table. There are no index children. A mixed XML parent counts only its text elements, because only they are rows of its table.
 - An **Array** is one row per element. A **Dictionary** is one row per entry: the column `Key` holds the key, the other columns are the keys of the entries. Plain values are the column `value`.
 - A nested container is a read-only cell, `{3 keys}` or `[4 items]`. **Double-click** it to select that container in the tree.
-- **Open as Table** (tree menu or toolbar) shows the selected container in the Data Table dock, also when the file has no table-shaped data.
+- **Open as Table** (right-click menu of the tree) shows the selected container in the Data Tables dock, also when the file has no table-shaped data.
 - Right-click a node: Add Container, Add List, Rename, Remove. Double-click a node name renames it.
 - The two splits are saved with the editor layout.
 
@@ -113,7 +112,7 @@ Dictionary data = json->get_data();
 
 ## Edits keep the text of the file
 
-A JSON file changed in the Data Tree or Data Table dock keeps its text. Only the entry you edited changes; key order, spacing, number spelling (`1.50`, `1e3`), indentation and line endings of everything else stay as you wrote them.
+A JSON file changed in the Data Tree or Data Tables dock keeps its text. Only the entry you edited changes; key order, spacing, number spelling (`1.50`, `1e3`), indentation and line endings of everything else stay as you wrote them.
 
 - **Kept:** set value, rename key, add, remove and move patch the kept text. A new entry copies the white space and colon style of the last entry of its container (tabs, spaces, compact files, CRLF).
 - **No change, no write:** a value you commit unchanged writes nothing and does not mark the file as changed.
@@ -141,7 +140,7 @@ This is editor behaviour with no script API: GDScript and C# need no code for it
 - **The filter clears when you switch** to another file or table.
 - The search matches the text a cell shows: enum names, `true`/`false`, numbers as written. A database table runs one `LIKE` query (ignores case for ASCII letters only); pending edits are matched in memory.
 
-![The Data Table dock with a filter](images/Data-Docks/filter.png)
+![The Data Tables dock with a filter](images/Data-Docks/filter.png)
 
 ## Undo, redo and save
 
@@ -156,7 +155,7 @@ This is editor behaviour with no script API: GDScript and C# need no code for it
 - **YAML and TOML keep their comments** outside the edited key: only the lines of the key you edit are replaced (see [Limits](#limits)).
 
 ```gdscript
-# Nothing to script: edit res://data/units.json in the Data Table dock and the Script tab
+# Nothing to script: edit res://data/units.json in the Data Tables dock and the Script tab
 # shows the new row at once. At runtime the same file is a JSON resource:
 var units: JSON = load("res://data/units.json")
 print(units.data.size())
@@ -179,7 +178,7 @@ UtilityFunctions::print(Array(units->get_data()).size());
 - The schema field is in the toolbar of both docks. A [data schema](Data-Schemas) types the cells and checks them.
 - **Click the field** to open the schema in the Inspector.
 - A schema is found for a file by its `file_patterns`, listed in the project setting `filesystem/data/schema_files`.
-- **New DataTableSchema** (field menu) builds a schema from the columns of the shown table (names and types), sets `file_patterns` to this file, asks where to save it, lists it in `filesystem/data/schema_files` and uses it for the file. It opens in the Inspector: change types or add hints there. The next time the file opens, its cells are typed.
+- **New from This Table** (field menu) builds a schema from the columns of the shown table (names and types), sets `file_patterns` to this file, asks where to save it, lists it in `filesystem/data/schema_files` and uses it for the file. It opens in the Inspector: change types or add hints there. The next time the file opens, its cells are typed.
 - The other dock picks up a schema made in one dock when you show the file again.
 
 ## Marked cells
@@ -192,9 +191,9 @@ UtilityFunctions::print(Array(units->get_data()).size());
 
 ## Translations
 
-The Data Table dock edits translation CSVs and localization catalogs: one row per key, one column per locale, plus context, plural and translator notes.
+The Data Tables dock edits translation CSVs and localization catalogs: one row per key, one column per locale, plus context, plural and translator notes.
 
-![The Data Table dock with a catalog](images/Data-Docks/data-table-catalog.png)
+![The Data Tables dock with a catalog](images/Data-Docks/data-table-catalog.png)
 
 - **Plural forms** are rows: the key repeats, and the plural column holds the form number (`1`, `2`).
 - **Missing translations** are gaps, not errors: tinted and counted per locale in the status line.
@@ -204,9 +203,9 @@ The Data Table dock edits translation CSVs and localization catalogs: one row pe
 
 ## Databases
 
-SQLite databases open in the Data Table dock with their tables and views in the side bar. Two more tabs show up, **SQL** and **Keys**, and a **Database** menu.
+SQLite databases open in the Data Tables dock with their tables and views in the side bar. Two more tabs show up, **SQL** and **Keys**, and a **Database** menu.
 
-![The Data Table dock with a pending database edit](images/Data-Docks/database-pending.png)
+![The Data Tables dock with a pending database edit](images/Data-Docks/database-pending.png)
 
 - Edits of rows stay pending, tinted in the accent color, until you save. Save writes the edits of all tables of the database in one transaction. If a row fails, nothing is written, the row is marked and the status line shows SQLite's message.
 - **SQL** runs a query (read only) or SQL in one transaction. **Keys** lists primary and foreign keys.

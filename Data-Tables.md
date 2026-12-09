@@ -43,7 +43,7 @@ The snippets below are in the test-project folder [`data-tables`](https://github
 18\. [Load large tables in the background](#load-large-tables-in-the-background)<br>
 &emsp;18.1\. [In the editor](#in-the-editor-1)<br>
 19\. [Undo, redo and editing large files](#undo-redo-and-editing-large-files)<br>
-&emsp;19.1\. [In the Data Table dock](#in-the-data-table-dock)<br>
+&emsp;19.1\. [In the Data Tables dock](#in-the-data-tables-dock)<br>
 &emsp;19.2\. [Platforms](#platforms)<br>
 20\. [Platforms](#platforms-1)<br>
 21\. [Further](#further)<br>
@@ -555,7 +555,7 @@ List<Unit>? loaded = DataTableExtensions.LoadList<Unit>("user://units.csv");
 - Resource menu: **Export Data As** writes a table (`DataTable`, `CSV`) as records in the chosen format, and any other resource as its properties. **Import Data From** applies the values of a data file to the resource after a preview.
 ### Resources as tables
 
-A resource that has `to_data_table() -> DataTable` and `set_from_data_table(table: DataTable)` opens in the Data Tables dock, with **Open in Data Tables Dock** in its context menu. The dock edits the table the resource returns and gives it back when you save or run an action. There is no list of classes in the dock: `LocalizationCatalog`, `TextInsertionValues` and `Subtitle` have the two methods, and so can a resource of your own, in GDScript or C#.
+A resource that has `to_data_table() -> DataTable` and `set_from_data_table(table: DataTable)` opens in the Data Tables dock, with **Open as Table** in its context menu. The dock edits the table the resource returns and gives it back when you save or run an action. There is no list of classes in the dock: `LocalizationCatalog`, `TextInsertionValues` and `Subtitle` have the two methods, and so can a resource of your own, in GDScript or C#.
 
 - Both methods are found by name, so a script resource needs no registration.
 - A resource that has them opens automatically on double-click, except `Subtitle`, which has its own dock.
@@ -836,11 +836,11 @@ Ref<DataTable> loaded = ResourceLoader::load("user://table.res");
 - Use `DataTableReader.read_rows()` in your own loop when you process rows without a grid.
 - Without threads (Web), the table loads 4 ms per frame on the main thread.
 
-![Data Table dock while a large file loads](images/Data-Tables/large-file-loading.png)
+![Data Tables dock while a large file loads](images/Data-Tables/large-file-loading.png)
 
 ### In the editor
 
-- A JSON, CSV, YAML, TOML, INI or XML file larger than `application/data_tables/document_limit_mb` (4 MiB) opens in the Data Table dock and loads in the background; it is editable once loaded (a load that failed stays read-only). This applies to the FileSystem dock, Quick Open, Find in Files, File > Open in the Script editor, drag and drop, and restored tabs.
+- A JSON, CSV, YAML, TOML, INI or XML file larger than `application/data_tables/document_limit_mb` (4 MiB) opens in the Data Tables dock and loads in the background; it is editable once loaded (a load that failed stays read-only). This applies to the FileSystem dock, Quick Open, Find in Files, File > Open in the Script editor, drag and drop, and restored tabs.
 - FileSystem > "Open as Text" opens it there too, with a note that the file is too large for the text editor.
 - Such files are editable and save in the background: see [Undo, redo and editing large files](#undo-redo-and-editing-large-files).
 
@@ -953,7 +953,7 @@ units->revert_operation(edit);  // undo: the old hp is back
 units->apply_operation(edit);   // redo
 ```
 
-### In the Data Table dock
+### In the Data Tables dock
 
 - **Text files:** undo and redo give a JSON, CSV or INI file its exact text back, spacing and number spelling included. Each step keeps only the part of the text it changed.
 - **Large edits ask first:** an edit that keeps more than `application/data_tables/undo_confirm_mb` (32 MiB) for undo (removed rows, a removed column, a retyped column) asks before it runs. `0` never asks.

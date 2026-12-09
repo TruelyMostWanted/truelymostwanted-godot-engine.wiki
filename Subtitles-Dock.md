@@ -62,13 +62,15 @@ From top to bottom: the time ruler, the waveform, and the segment lane.
 | Scroll | Mouse wheel (also with Shift), horizontal wheel, two-finger pan on a touchpad, or the scrollbar |
 | Zoom | Ctrl + mouse wheel or pinch (around the mouse), or the zoom buttons in the top-left corner of the timeline (`-`, the percentage resets to 100 %, `+`) |
 
-**Length.** The field after the time in the toolbar is the length of the timeline in seconds. With an audio or video stream it shows the stream's length and cannot be changed. Without a stream, set any length, for example 120 s to spot a two-minute scene against a video that plays elsewhere; the dock remembers it per file in the project's editor metadata (it is not saved in the subtitle, and it stays when the file is moved). Changing it can be undone. By default the timeline is as long as the segments plus five seconds, at least 30 seconds; enter that value again to go back to it. Zoomed out fully, a whole day fits on the screen; the ruler then steps by hours.
+**Length.** The toolbar shows the playhead and the length of the timeline in seconds as `0:00.000 / 0:30.000`. With an audio or video stream, or a text to speech line, the length is plain text and cannot be changed. Without a stream the length is a field after the slash: set any length, for example 120 s to spot a two-minute scene against a video that plays elsewhere; the dock remembers it per file in the project's editor metadata (it is not saved in the subtitle, and it stays when the file is moved). Changing it can be undone. By default the timeline is as long as the segments plus five seconds, at least 30 seconds; enter that value again to go back to it. Zoomed out fully, a whole day fits on the screen; the ruler then steps by hours.
 
 Times move in milliseconds, the steps that subtitle files store; a segment stays at least 0.1 seconds long and within the audio. Segments with problems (overlap, empty text, end before start, more than 20 characters per second) are drawn in the warning color; the **Problems** tab tells why. The timeline shows the times as heard, that is the segment times plus the subtitle's `time_offset`. With the keyboard, select segments in the table.
 
 ## The table
 
-The table is a [`DataTableContainer`](Class-DataTableContainer): one row per segment, one column per segment property, with a search field and undo and redo buttons. Click a cell of a row to edit it.
+The table is a [`DataTableContainer`](Class-DataTableContainer): one row per segment, one column per segment property, with a search field and undo and redo icon buttons (their tooltips name the shortcut), as in the Data Table dock. Click a cell of a row to edit it. A line break of a text shows as ` / ` in its cell; type ` / ` in a cell for a line break.
+
+The segment table has its own toolbar with Undo, Redo, **Add Segment**, **Remove Segment**, **Set Start**, **Set End**, **Split**, **Merge** and **Timing**. The toolbar of the dock keeps the file, the stream, **Play**, the time and length, the side panel button and **Save**.
 
 ![The segment table of the dock](images/Subtitles-Dock/segment-table.png)
 
@@ -130,7 +132,7 @@ While an edge sits on a snap target, a dashed green line marks it. "Speech" is e
 
 ## Timing tools
 
-The **Timing** menu of the toolbar (Split and Merge also have their own toolbar buttons, and a right-click on a table row opens a menu with Add, Remove, Set Start, Set End, Split, Merge, Shift and Inspect):
+The **Timing** menu in the toolbar of the segment table (next to Undo and Redo; Split and Merge also have their own buttons there, and a right-click on a table row opens a menu with Add, Remove, Set Start, Set End, Split, Merge, Shift and Inspect):
 
 | Item | What it does |
 |---|---|
@@ -184,7 +186,7 @@ The subtitle of a line or a video cutscene is a normal subtitle file next to its
 
 **The status line** is below the toolbar and wraps to two lines; the tooltip has all of it. When segments have problems, a button next to it (for example **2 segments with problems**) lists them in its tooltip and selects the first one when clicked. If text to speech is not available on this system, the status line says so and **Play** is disabled with a tooltip.
 
-**Not past the media.** **Add Segment** ends at the end of the voice, the video or the estimated speech when less than two seconds remain; if nothing remains the segment is added anyway, the status says so, and the problem list flags every segment that ends after the media ("ends after the media (2.81 s > 2.00 s)"). **Set Start**, **Set End** and **Split** say in the status line when the playhead is already at that time instead of doing nothing. **Play** is disabled for a missing voice or video, with a tooltip. **Undo** and **Redo** only cover what you did since the source was opened. In a narrow dock the toolbar wraps to a second line and the status line wraps to two.
+**Not past the media.** **Add Segment** (in the toolbar of the segment table) ends at the end of the voice, the video or the estimated speech when less than two seconds remain; if nothing remains the segment is added anyway, the status says so, and the problem list flags every segment that ends after the media ("ends after the media (2.81 s > 2.00 s)"). **Set Start**, **Set End** and **Split** say in the status line when the playhead is already at that time instead of doing nothing. **Play** is disabled for a missing voice or video, with a tooltip. **Undo** and **Redo** only cover what you did since the source was opened. In a narrow dock the toolbar wraps to a second line and the status line wraps to two.
 
 ![Add Segment with the playhead at the end of the voice: the status line says the new segment ends after the media, and the segment has a problem](images/Subtitles-Dock/add-segment-past-media.png)
 

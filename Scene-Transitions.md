@@ -164,7 +164,7 @@ Splash and loading screens do not have to be built by hand. Create one from a te
 
 ### From the editor
 
-**Project > Tools > Create Splash Screen Scene...** or **Create Loading Screen Scene...**: choose a file name (default `res://splash_screen.tscn` and `res://loading_screen.tscn`). The scene is saved and opened. For a splash scene the editor then asks whether to set it as **Application > Boot Splash > Scene**.
+**Project > Tools > Create Splash Screen Scene...** or **Create Loading Screen Scene...**: choose a file name (default `res://splash_screen.tscn` and `res://loading_screen.tscn`). The scene is saved and opened. For a splash scene the editor then asks whether to set it as **Application > Boot Splash > Scene** (replacing the scene that is set). The Boot Splash page of the Project Settings has the same **Create Splash Screen Scene...** button under **Scene**.
 
 From the Project Settings: **Application > Boot Splash** lists the boot image settings (`bg_color`, `show_image`, `image`, `stretch_mode`, `use_filter`, `minimum_display_time`) under the header **Boot image** (shown while the engine starts) and `scene` under **Splash scene** (runs after the start, before the main scene). Under `scene`, **Create from Default...** asks where to save the scene, saves it, sets `application/boot_splash/scene` and opens it. The setting keys are the same as before.
 
