@@ -1,8 +1,8 @@
 # Node Tables
 
-Turn the properties of a node tree into a table, edit it (in code, a file or the Data Table dock) and write the changes back. One row per node, one column per property.
+Turn the properties of a node tree into a table, edit it (in code, a file or the Data Tables dock) and write the changes back. One row per node, one column per property.
 
-![A node table in the Data Table dock](images/Node-Tables/dock_nodetable_csv.png)
+![A node table in the Data Tables dock](images/Node-Tables/dock_nodetable_csv.png)
 
 <!-- toc -->
 **Contents**
@@ -77,7 +77,7 @@ The [property filter](Property-Filter) of `SerializerOptions` works for nodes li
 - **Types** menu: a check adds `t:Type`, every property of that Variant type.
 - **Filter**: the same filter as text, in the code format of `SerializerOptions.property_filter` (`c:Control, p:visible, t:Color`). You can edit it, **Copy** puts it on the clipboard, and the checks follow the text. A filter that matches nothing is shown in red. An empty filter takes all stored properties.
 - **Preview**: up to 10 rows (the first node of each class first, so that every class shows its columns), with the count of all rows. It follows the filter text 0.3 s after you stop typing. Entries that match nothing are listed as "Ignored".
-- **Open in Data Table Dock** opens the whole table as an unsaved table; save it from there in any format.
+- **Open as Table** opens the whole table as an unsaved table; save it from there in any format.
 - The last choice per scene and node is kept in the project's editor metadata.
 
 ### Apply a node table

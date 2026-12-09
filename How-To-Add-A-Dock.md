@@ -64,7 +64,7 @@ DataTableEditor::DataTableEditor() {
     singleton = this;
     set_name(TTRC("Data Table"));
     set_icon_name("Grid");
-    set_dock_shortcut(ED_SHORTCUT_AND_COMMAND("bottom_panels/toggle_data_table_bottom_panel", TTRC("Toggle Data Table Dock")));
+    set_dock_shortcut(ED_SHORTCUT_AND_COMMAND("bottom_panels/toggle_data_table_bottom_panel", TTRC("Toggle Data Tables Dock")));
     set_default_slot(EditorDock::DOCK_SLOT_BOTTOM);
     set_available_layouts(EditorDock::DOCK_LAYOUT_HORIZONTAL | EditorDock::DOCK_LAYOUT_FLOATING);
     set_global(false);
@@ -190,7 +190,7 @@ undo_redo->commit_action();
 Rules from playtests of our docks ([`truely/ARCHITECTURE.md`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/truely/ARCHITECTURE.md), 6 and 7):
 
 - **No "Open in … Dock" buttons** in the Inspector or toolbars. The dock opens through `handles()` and `make_visible()`. The FileSystem context menu may keep "Open in …".
-- **The Inspector is a preview**, the dock edits. Actions on the file (Validate, Save POT…) may stay buttons there.
+- **The Inspector is a preview**, the dock edits. Actions on the file may stay buttons there (an `EditorInspectorActionButton`); never a button that opens a dock.
 - **Big lists:** `DataTableGrid` (draws visible rows only), not a `Tree` with thousands of items.
 - **Follow the object:** connect to its `changed` signal. Never poll per frame.
 - **Fit on resize:** a dock may open hidden. Refit on `NOTIFICATION_RESIZED` until the user zooms.

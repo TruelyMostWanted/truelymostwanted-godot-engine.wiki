@@ -474,7 +474,7 @@ Game data often mirrors a resource class. Instead of writing the `DataTableSchem
 
 ### In the editor
 
-Select a `DataTableSchema` in the Inspector and press **Generate from Resource...**, then pick a Resource class (built-in or a script class). The **Fields** and **Extra Fields** are replaced (undoable).
+Select a `DataTableSchema` in the Inspector and press **Generate from Resource...**, then pick a Resource class (built-in or a script class). The **Fields** and **Extra Fields** are replaced (undoable). To start a new schema file from a class, use **New from Resource Class...** in the schema field of the Data Tables or Data Tree dock; **New from This Table** builds it from the shown table.
 
 ### In code
 

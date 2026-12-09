@@ -225,9 +225,9 @@ Bat 6.0
 
 ## DataTable
 
-The Inspector of a `DataTable` shows `table_name`, `schema` and the row count, read-only. `row_name` and `columns` are hidden there. They stay in the API and in the saved file, and the [Data Table dock](Data-Docks) edits them.
+The Inspector of a `DataTable` shows `table_name`, `schema` and the row count, read-only. `row_name` and `columns` are hidden there. They stay in the API and in the saved file, and the [Data Tables dock](Data-Docks) edits them.
 
-![DataTable Inspector and the Data Table dock with a row added](images/Data-File-Inspector/data-table-inspector-row-added.png)
+![DataTable Inspector and the Data Tables dock with a row added](images/Data-File-Inspector/data-table-inspector-row-added.png)
 
 ## Platforms
 

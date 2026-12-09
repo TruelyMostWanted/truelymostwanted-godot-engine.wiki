@@ -3,7 +3,7 @@
 Two small editor extensions that often come together for a new kind of file:
 
 - **Part A, importer:** turns a source file (`.wav`, `.png`, `.csv`) into a resource the game loads, with options in the **Import** dock.
-- **Part B, context menu entry:** an extra item in a right-click menu, like "Open in Data Tables Dock".
+- **Part B, context menu entry:** an extra item in a right-click menu, like "Open as Table".
 
 Models: the **WAV importer** with the fork's `info/` options (#363), the **CSV Dataset** importer (#393), the **Data Tables** context menu (#420, #456).
 
@@ -268,7 +268,7 @@ void EditorContextMenuPluginDataTable::get_options(const OptionsData &p_data) {
     const String type = ResourceLoader::get_resource_type(selected[0]);
     Control *gui_base = EditorNode::get_singleton()->get_gui_base();
     if (type == "SQLiteDatabase" || type == "DataTable") {
-        add_context_menu_item(TTR("Open in Data Table Dock"), callable_mp(this, &EditorContextMenuPluginDataTable::_open_data_table), gui_base->get_editor_theme_icon(SNAME("Grid")));
+        add_context_menu_item(TTR("Open as Table"), callable_mp(this, &EditorContextMenuPluginDataTable::_open_data_table), gui_base->get_editor_theme_icon(SNAME("Grid")));
         return;
     }
     if (!ClassDB::is_parent_class(type, "TextDataFile")) {
@@ -340,7 +340,7 @@ DataTableEditorPlugin::DataTableEditorPlugin() {
 
 ## Watch out
 - **"Open in …" lives in the context menu**, never as a button in the Inspector or a dock. The dock also opens by itself on selection; the menu is the manual way.
-- **Name the target:** "Open in Data Tables Dock", not "Open".
+- **Name the target:** "Open as Table", not "Open".
 - **Importer and option names are forever.** Changing them breaks `.import` files of every project.
 - **Same code at runtime and in the importer.** The importer only adds editor options.
 - **Web export:** imported files land in the PCK. Pick a small, quick-to-load output.

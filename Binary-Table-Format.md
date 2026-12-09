@@ -92,9 +92,9 @@ Ref<DataTable> copy = DataTable::create_from_bytes(bytes, DataTable::FORMAT_BINA
 
 ## As a resource
 
-![A .gdtable file open in the Data Table dock](images/Binary-Table-Format/gdtable-in-data-table-dock.png)
+![A .gdtable file open in the Data Tables dock](images/Binary-Table-Format/gdtable-in-data-table-dock.png)
 
-A `.gdtable` file is a `DataTable` resource. `load()` returns the table, `ResourceSaver.save()` writes it, and the FileSystem dock lists the file, opens it in the [Data Table dock](Data-Tables) on double-click and offers "Open in Data Table Dock" in its context menu. Edits in the dock are saved with the file (the rows layout). The other table files (`.csv`, `.json`, ...) keep their own resource types; read them with `load_table()`.
+A `.gdtable` file is a `DataTable` resource. `load()` returns the table, `ResourceSaver.save()` writes it, and the FileSystem dock lists the file, opens it in the [Data Tables dock](Data-Tables) on double-click and offers "Open as Table" in its context menu. Edits in the dock are saved with the file (the rows layout). The other table files (`.csv`, `.json`, ...) keep their own resource types; read them with `load_table()`.
 
 **GDScript**
 ```gdscript

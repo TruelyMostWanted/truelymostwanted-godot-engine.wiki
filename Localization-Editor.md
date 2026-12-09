@@ -77,12 +77,14 @@ summary/de   18 of 20 translated (90%), 2 missing
 
 The numbers come from the file's locale table, so no locale is loaded for them.
 
-![Inspector of ui_missing.csv: 2 issues, fr: 2 missing, Save POT button, Key Count 4, Summary per locale](images/Localization-Editor/insp-catalog.png)
+![Inspector of ui_missing.csv: 2 issues, fr: 2 missing, Key Count 4, Summary per locale](images/Localization-Editor/insp-catalog.png)
 
 Click the catalog file once in the FileSystem dock to see this. The list above the properties follows your edits in the table a moment after you stop typing, and shows:
 
 - the **missing keys per locale** (the first 100, with the number of the rest),
-- **Save POT...** for text catalogs, see [POT and PO files](#pot-and-po-files).
+- the same issue and missing counts as the status line of the Data Tables dock.
+
+**Save POT...** for text catalogs is in the **Table** menu of the Data Tables dock, see [POT and PO files](#pot-and-po-files).
 
 The Inspector has no dock button: the **Data Tables** dock opens by itself with the catalog ([Data Docks](Data-Docks#translations)).
 
@@ -121,7 +123,7 @@ With **Project Settings > Internationalization > Localization > Export > Convert
 - an empty `locale` gives a **template** (POT): every `msgid` with an empty `msgstr` (and `msgstr[N]` per plural form),
 - a locale gives a **PO** file with its texts, its plural rule as `Plural-Forms` and a `Language` header.
 
-Contexts become `msgctxt`, plural keys `msgid_plural`, notes `#.` comments. Godot loads the PO file as a `Translation`, so you can hand the template to a translation tool and use its result. The Inspector button **Save POT...** writes the template.
+Contexts become `msgctxt`, plural keys `msgid_plural`, notes `#.` comments. Godot loads the PO file as a `Translation`, so you can hand the template to a translation tool and use its result. **Table > Save POT...** in the Data Tables dock writes the template.
 
 ## Using the API
 

@@ -12,7 +12,7 @@ Open a table file that is too large for memory, one page at a time: [DataTableVi
 5\. [Edit and save](#edit-and-save)<br>
 6\. [The memory budget](#the-memory-budget)<br>
 7\. [In the container](#in-the-container)<br>
-8\. [In the Data Table dock](#in-the-data-table-dock)<br>
+8\. [In the Data Tables dock](#in-the-data-tables-dock)<br>
 9\. [Platforms](#platforms)<br>
 10\. [Measurements](#measurements)<br>
 11\. [Further](#further)
@@ -120,9 +120,9 @@ view.save()                                  # Writes the file, then indexes it 
 
 ![Filter active on the whole file](https://raw.githubusercontent.com/wiki/TruelyMostWanted/truelymostwanted-godot-engine/images/Large-Data-Tables/csv_05_filter_active.png)
 
-## In the Data Table dock
+## In the Data Tables dock
 
-A CSV or JSON file above the memory budget opens in the Data Table dock as a view, the same way as in the container (double-click it in the FileSystem dock, or "Open in Data Table Dock"). Files above the document limit but below the budget keep loading in the background as before; other formats (YAML, TOML, XML, INI, SQLite) are not paged.
+A CSV or JSON file above the memory budget opens in the Data Tables dock as a view, the same way as in the container (double-click it in the FileSystem dock, or "Open as Table"). Files above the document limit but below the budget keep loading in the background as before; other formats (YAML, TOML, XML, INI, SQLite) are not paged.
 
 - The dock edits the file through its undo history: a cell, a paste, an added row and removed rows are one step each. Undo and redo work on rows of other pages, after a sort or a filter and after a save.
 - Save writes the whole file on the editor thread (the status line shows `Indexing` afterwards). The history stays: the steps keep row ids and the generation of the view, and the view translates them. A removed row that was saved comes back as a new row at its place.
