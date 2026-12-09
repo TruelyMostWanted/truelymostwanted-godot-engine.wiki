@@ -59,7 +59,7 @@ If the `.import` file cannot be written (read-only, locked), an error toast list
 ## Override a tag in the Import dock
 
 1. Select the file in the FileSystem dock and open the **Import** dock (next to the Scene dock).
-2. Scroll to the group **Info**. **Read File Tags** off stores no track info at all; the other fields override the value from the file, and an empty text or `0` keeps the value from the file. **Cover** takes the path of an image or texture that replaces the cover of the file. Type `Midnight Roads (Remastered)` into **Album**, for example.
+2. Scroll to the group **Info**. **Read File Tags** off stores no track info at all; the other fields override the value from the file, and an empty text or `0` keeps the value from the file. The text fields show the value read from the file as gray placeholder text, so you can see what an empty field stands for (the number fields cannot show a placeholder; the Inspector shows their values). **Cover** takes the path of an image or texture that replaces the cover of the file. Type `Midnight Roads (Remastered)` into **Album**, for example.
 
    ![Import dock of night_drive.wav, scrolled to the Info group: Read File Tags checked, empty Title, Artist, Album, Album Artist, number fields at 0, Genre, Composer, Copyright, Comment and Subtitle Path](images/Audio-Track-Information/import-dock-info.png)
 
