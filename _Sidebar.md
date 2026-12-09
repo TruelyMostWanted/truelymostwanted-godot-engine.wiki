@@ -4,6 +4,7 @@
 
 
 **What's New?**
+- [Planning: 0.3.2 and 0.4.0](Whats-New-0.3.2-Planning)
 - [Version 0.3.1](Whats-New-0.3.1)
 - [Version 0.3.0](Whats-New-0.3.0)
 - [Version 0.2.2](Whats-New-0.2.2)
