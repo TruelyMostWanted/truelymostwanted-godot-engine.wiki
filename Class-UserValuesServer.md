@@ -55,7 +55,7 @@ Engine singleton that keeps small values of a game between runs, like "tutorial 
 
 | Setting | Default | Description |
 |---|---|---|
-| `application/user_values/max_size_kb` | `2048` | Largest encoded size of all values in KiB. A growing `set_value()` over it fails and changes nothing. |
+| `application/user_values/max_size_kb` | `2048` | Largest encoded size of all values in KB (1 KB = 1024 bytes). A growing `set_value()` over it fails and changes nothing. |
 | `application/user_values/encryption_key` | `""` | Encrypts the file with `FileAccessEncrypted`. Against simple editing, not against cheating. A file with another key does not load and is renamed to `user_values.bin.bad`. |
 
 ## Example

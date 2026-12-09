@@ -194,7 +194,7 @@ Store the path or the id of a resource instead of the resource.
 
 | Project setting | Default | Description |
 |---|---|---|
-| `application/user_values/max_size_kb` | `2048` | Largest size of all values together, measured as their encoded size. A `set_value()` that would grow the values over it fails with `ERR_OUT_OF_MEMORY` and changes nothing. A smaller value always fits. A file over it does not load and is renamed to `user_values.bin.bad`. |
+| `application/user_values/max_size_kb` | `2048` | Largest size of all values together in KB (1 KB = 1024 bytes), measured as their encoded size. A `set_value()` that would grow the values over it fails with `ERR_OUT_OF_MEMORY` and changes nothing. A smaller value always fits. A file over it does not load and is renamed to `user_values.bin.bad`. |
 | `application/user_values/encryption_key` | `""` | If set, the file is encrypted with this key (`FileAccessEncrypted`). |
 
 The encryption protects the values against simple editing, not against cheating: the key is part of the exported game. A file written with another key, or without a key, does not load: an error names it, it is renamed to `user_values.bin.bad` and the values start empty. The next save writes a fresh file with the current key; the old values stay in the `.bad` file.
