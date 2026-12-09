@@ -2,7 +2,7 @@
 
 Load everything a screen waits for with one object and show its progress without polling: resources, the files of a manifest, preloads, scenes built over several frames, thousands of spawned nodes and steps of your own. A `LoadRequest` counts the real units (files, load steps inside a file, nodes, your own units) and reports them with signals; a `LoadRequestObserver` puts them on a bar, a label or a corner indicator.
 
-To follow along, open the folder `load-requests/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/load-requests): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, `resources/` holds the files of the loading cases.
+To follow along, open the folder `load-requests/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/load-requests): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, `resources/` holds the files of the loading cases.
 
 Classes: [LoadRequest](Class-LoadRequest), [LoadRequestObserver](Class-LoadRequestObserver), [TransitionScreen](Class-TransitionScreen), [LoadingScreen](Class-LoadingScreen).
 
@@ -622,7 +622,7 @@ Issues: #467, #488, #489, #490, #491, #492
 
 ### Scenes and spawns in slices (#489)
 
-Windows 11, RTX 3080, editor build (`target=editor`), headless, budget `application/run/load_request_frame_budget_msec` = 8. Data set: a generated scene of 5001 `Node3D` nodes (root, 50 groups of 99 leaves, a position and a group per leaf) as `.tscn` and `.scn`; spawn: 5000 instances of a one-node scene. Work time per frame (from `process_frame` to the end of the frame's `_process()`), file loading measured apart; three runs each. Script: `res://load-requests/measure/measure_scene_slicing.gd` in the test project (`godot --headless --path godot-project -s res://load-requests/measure/measure_scene_slicing.gd`).
+Windows 11, RTX 3080, editor build (`target=editor`), headless, budget `application/run/load_request_frame_budget_msec` = 8. Data set: a generated scene of 5001 `Node3D` nodes (root, 50 groups of 99 leaves, a position and a group per leaf) as `.tscn` and `.scn`; spawn: 5000 instances of a one-node scene. Work time per frame (from `process_frame` to the end of the frame's `_process()`), file loading measured apart; three runs each. Script: `res://measure/measure_scene_slicing.gd` in `unit-tests/load-requests` of the test project (`godot --headless --path unit-tests/load-requests -s res://measure/measure_scene_slicing.gd`).
 
 | Case | Load (ms) | Worst frame (ms) | Work total (ms) | Frames |
 |---|---|---|---|---|

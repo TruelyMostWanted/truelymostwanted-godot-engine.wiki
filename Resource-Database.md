@@ -154,6 +154,6 @@ All platforms. In the default single-threaded Web export, `preload_from()` loads
 ### Related
 
 - [File Manifests](File-Manifests), [Load Results](Load-Results).
-- Test project: [`resource-database`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/resource-database)
+- Test project: [`resource-database`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/resource-database)
 
 Issue: #9

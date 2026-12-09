@@ -388,6 +388,6 @@ See [Data Tables: Key types per format](Data-Tables#key-types-per-format).
 - **Platforms:** All platforms, including the schema API and loading `.db` files as resources. The table overview and the Data Table dock are editor only; on the Web editor, the dock can't write project files. On the Web the rollback journal is kept in memory and the file in `user://` is written to IndexedDB on every commit, so group writes in transactions. The default Web template is single-threaded. To build without the module: `module_sqlite_enabled=no`.
 - **Related:** [CSV](CSV) (tables edited in a spreadsheet, with the CSV Table dock), [Data Schemas](Data-Schemas), [Path Prefixes](Path-Prefixes), [PCK Packages](PCK-Packages).
 - Class reference: [SQLiteDatabase](Class-SQLiteDatabase), [SQLiteStatement](Class-SQLiteStatement), [SQLiteColumn](Class-SQLiteColumn).
-- Test project: [`sqlite`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/sqlite)
+- Test project: [`sqlite`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/sqlite)
 
 Issues: #252, #292, #293, #437

@@ -2,7 +2,7 @@
 
 Count down, count up, tick and alert without writing a countdown yourself. `TimerServer` is a singleton that owns timers by RID and does no work per timer and frame while nothing happens. The `Timer` node you know keeps working exactly as in Godot and gains new members; with the project setting `application/run/timer_nodes_use_timer_server` it runs on `TimerServer` too. A `TimerInfo` resource describes a timer once and can be shared; `TimerInstance` gives the same timer in code, without a scene.
 
-To follow along, open the folder `timers/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/timers): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order.
+To follow along, open the folder `timers/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/timers): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order.
 
 <!-- toc -->
 **Contents**

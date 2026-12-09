@@ -2,7 +2,7 @@
 
 Shadow resolution and soft shadow quality: `ShadowSettingsServer` stores the player's choice in `user://` and pushes it to the renderer and the root viewport before the main scene loads. It is one of the [settings servers](Settings-Servers).
 
-To follow along, open the folder `shadow-settings/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/shadow-settings): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`high_shadows.tres`).
+To follow along, open the folder `shadow-settings/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/shadow-settings): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`high_shadows.tres`).
 
 <!-- toc -->
 **Contents**

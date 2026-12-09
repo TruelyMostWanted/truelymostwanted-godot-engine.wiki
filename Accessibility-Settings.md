@@ -2,7 +2,7 @@
 
 Larger UI and text, high contrast, spoken menus and less motion, stored in `user://` and applied before the first menu is shown. `AccessibilitySettingsServer` is the [settings server](Settings-Servers) for them.
 
-To follow along, open the folder `accessibility-settings/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/accessibility-settings): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`large_text_settings.tres`, `yellow_on_dark_scheme.tres`).
+To follow along, open the folder `accessibility-settings/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/accessibility-settings): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`large_text_settings.tres`, `yellow_on_dark_scheme.tres`).
 
 <!-- toc -->
 **Contents**

@@ -1,6 +1,6 @@
 # HTTP Server
 
-What it is in one or two sentences. [HTTPServer] answers plain HTTP/1.0 and HTTP/1.1 requests on one port, polled by the engine every frame, so a game can receive an OAuth callback or serve a small local tool API without a poll loop. Related: [[Class-HTTPServer]], [[Class-HTTPServerRequest]], [[Class-HTTPServerResponse]].
+What it is in one or two sentences. [HTTPServer] answers HTTP/1.0 and HTTP/1.1 requests, plain or over TLS (HTTPS), on one port, polled by the engine every frame, so a game can receive an OAuth callback or serve a small local tool API without a poll loop. Related: [[Class-HTTPServer]], [[Class-HTTPServerRequest]], [[Class-HTTPServerResponse]].
 
 <!-- toc -->
 **Contents**
@@ -9,8 +9,9 @@ What it is in one or two sentences. [HTTPServer] answers plain HTTP/1.0 and HTTP
 2\. [Data model and files](#data-model-and-files)<br>
 3\. [Use it](#use-it)<br>
 &emsp;3.1\. [GDScript](#gdscript)<br>
-&emsp;3.2\. [C#](#c)<br>
-&emsp;3.3\. [C++ (GDExtension)](#c-gdextension)<br>
+&emsp;3.2\. [HTTPS, keep-alive and files](#https-keep-alive-and-files)<br>
+&emsp;3.3\. [C#](#c)<br>
+&emsp;3.4\. [C++ (GDExtension)](#c-gdextension)<br>
 4\. [Example](#example)<br>
 5\. [Further](#further)<br>
 &emsp;5.1\. [Platforms](#platforms)<br>
@@ -23,7 +24,8 @@ TODO: no editor screenshot yet. Game profile: a script in the scene tree that ho
 ## Data model and files
 - Nothing is stored on disk. A server is a `RefCounted` object: keep it in a variable while it listens.
 - Requests are matched to routes by method and path pattern, for example `"/callback"` or `"/items/{id}"`.
-- Every answer closes its connection (`Connection: close`). A body is read only with `Content-Length`.
+- Connections are kept open for further requests (`keep_alive`, default on) until `keep_alive_timeout` or `max_requests_per_connection`. Errors the server answers itself close the connection. A body is read only with `Content-Length`.
+- `file_root` (`res://` or `user://`) is the folder `HTTPServerResponse.send_file()` serves from; empty = off.
 
 ## Use it
 Example data for the whole page: a loopback server on port 8080 with a `GET /callback?code=...` route.
@@ -41,6 +43,24 @@ func _ready():
 func _on_callback(request: HTTPServerRequest, response: HTTPServerResponse):
 	response.send_text(200, "Signed in as %s" % request.query.get("code", ""))
 ```
+### HTTPS, keep-alive and files
+```gdscript
+var crypto := Crypto.new()
+var key := crypto.generate_rsa(2048)
+var certificate := crypto.generate_self_signed_certificate(key, "CN=localhost")
+server.keep_alive_timeout = 5.0
+server.max_requests_per_connection = 100
+server.max_connections_per_address = 8
+server.file_root = "user://web"
+server.add_route(HTTPClient.METHOD_GET, "/files/{name}", func(request, response):
+	response.send_file(200, request.parameters["name"]))
+server.listen(8443, "127.0.0.1", TLSOptions.server(key, certificate))
+```
+C#: `_server.Listen(8443, "127.0.0.1", TlsOptions.Server(key, certificate))`, `_server.FileRoot = "user://web"`, `response.SendFile(200, name)`. `request.secure` is `true` over TLS.
+
+- `send_file()` path is relative to `file_root`. An empty or absolute path, any `:`, a backslash or a `..` segment is refused. A refused path, a missing file or a folder, or an empty `file_root` answers `404`. The file is sent in 64 KiB chunks.
+- A plain HTTP request on a TLS port is closed without an answer. `listen()` returns `ERR_INVALID_PARAMETER` for client TLS options and `ERR_UNAVAILABLE` without TLS support.
+
 ### C#
 ```csharp
 private HttpServer _server = new HttpServer();
@@ -77,16 +97,16 @@ void MyNode::_ready() {
 Full example from the test project, the snippets above in order (it answers its own request once and quits):
 
 GDScript:
-<!-- embed: godot-project/http-server/scripts/gd/Example.gd#L5-L35 -->
+<!-- embed: guides/http-server/scripts/gd/Example.gd#L5-L35 -->
 
 C#:
-<!-- embed: godot-project/http-server/scripts/cs/Example.cs#L8-L47 -->
+<!-- embed: guides/http-server/scripts/cs/Example.cs#L8-L47 -->
 
-Test project folder: [http-server](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/http-server) (scenes `example_gd`, `example_cs`; API tests `test_gd`, `test_cs`).
+Test project folder: [http-server](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/http-server) (scenes `example_gd`, `example_cs`; API tests `test_gd`, `test_cs`).
 
 ## Further
-- Security: the server binds to `127.0.0.1` by default and serves only requests whose `Host` header is in `allowed_hosts`. A non-loopback bind is for trusted networks only; there is no per-client limit and no TLS (TLS is out of scope, see #688).
-- Limits: `max_body_size` 1 MiB, `max_header_size` 8 KiB, `max_connections` 32, `request_timeout` 10 s, `response_timeout` 30 s (0 turns it off).
+- Security: the server binds to `127.0.0.1` by default and serves only requests whose `Host` header is in `allowed_hosts`. A non-loopback bind is for trusted networks only; `max_connections_per_address` (8, `0` = off) limits open connections per client address; clients behind one NAT share it. HTTPS needs `tls_options` in `listen()`.
+- Limits: `max_body_size` 1 MiB, `max_header_size` 8 KiB, `max_connections` 32, `max_connections_per_address` 8, `keep_alive_timeout` 5 s, `max_requests_per_connection` 100, `request_timeout` 10 s (the TLS handshake counts against it), `response_timeout` 30 s (0 turns it off).
 - Frame budget: all listening servers share 2 ms per frame in the engine poll; a running handler is never cut. `poll()` has no budget.
 - Handlers and `poll()` run on the main thread only.
 - Percent decoding: the server decodes `path`, `query` and `get_form()` with its own decoder, which prints no error for invalid UTF-8 from a client. A query key or value that is not valid UTF-8 stays as received; a path segment that does not decode gets `400`.
@@ -95,7 +115,7 @@ Test project folder: [http-server](https://github.com/TruelyMostWanted/godot-cus
 - Malformed `Host`: a port that is not empty or `:` plus 1 to 5 digits gets `400`, also with an empty `allowed_hosts`.
 - `get_text()` on invalid UTF-8 returns `""` without an error, so `get_json()` returns `null` and `get_form()` an empty dictionary.
 - Related classes: [[Class-HTTPServer]], [[Class-HTTPServerRequest]], [[Class-HTTPServerResponse]].
-- Issue: #687 (parent #679; plan and contract in #686).
+- Issues: #687 (parent #679; plan and contract in #686), #688 (HTTPS), #718 (keep-alive), #719 (per-address limit), #720 (`send_file`).
 
 ### Platforms
 - Windows, Linux, macOS: supported.
@@ -117,5 +137,20 @@ Machine: AMD Ryzen 9 9900X, 62 GB RAM, Windows 11, editor build (Mono). Timeouts
 | Console while the tests run | no errors | 0 ERROR; 4 WARNING, the intended `listen("*")` warning, one per call |
 
 Tests: engine 2929 cases passed, 0 failed, 5 skipped; 20 HTTPServer cases with 471 assertions. Test project: example gd and cs passed; test gd 116 passed, 0 failed; test cs 116 passed, 0 failed.
+
+Added for HTTPS, keep-alive, per-address limit and `send_file` (Windows 11, AMD Ryzen 9 9900X, 62 GiB RAM, editor build `target=editor`, Mono, `tests=yes`; server and client in one process on loopback):
+
+| Case | Expected | Measured |
+|---|---|---|
+| HTTP, new connection per request (30 requests) | below 1 ms | 0.58 ms per request; server poll 0.07 ms |
+| HTTPS (RSA 2048, self-signed), new connection per request (30) | a few ms more, handshake on the main thread | 10.98 ms per request; server poll 9.19 ms, longest poll 10.60 ms |
+| GET, new connection per request (300) | open | 10.3 ms per request, 97 requests/s |
+| GET, one kept connection (300, reconnect after 100) | faster than above | 0.126 ms per request, 7915 requests/s |
+| Per-address count at accept | not measurable next to the accept | not measured separately; covered by the rows above (limit 8 on) |
+| 64 MiB `send_file`, peak static memory | about 64 KiB plus head | 57.0 KiB above baseline; sent in 0.03 s |
+| 64 MiB `send_file`, longest server poll | below 16.6 ms | 3.11 ms |
+| Same file loaded whole | 64 MiB | +64.0 MiB |
+
+Engine tests of the HTTPServer: 33 of 33 cases passed.
 
 Not measured: write timeout (Windows takes 8 to 64 MiB in one send), web export, port 0 and backlog on other platforms.

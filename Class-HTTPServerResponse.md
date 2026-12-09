@@ -16,7 +16,7 @@ Guide: [[HTTP-Server]].
 <!-- /toc -->
 
 ## Description
-`HTTPServerResponse` is passed to a route handler and to `HTTPServer.request_received`. Set headers with `set_header` or `add_header`, then answer once with `send`, `send_text` or `send_json`. Sending only queues the answer; the server writes it in its next poll and closes the connection.
+`HTTPServerResponse` is passed to a route handler and to `HTTPServer.request_received`. Set headers with `set_header` or `add_header`, then answer once with `send`, `send_text`, `send_json` or `send_file`. Sending only queues the answer; the server writes it in its next poll and closes the connection or keeps it for the next request (`HTTPServer.keep_alive`).
 
 The response holds its connection, not the server, so a handler may keep it and send later, for example after an `await`. Set `HTTPServer.response_timeout` to `0` if that can take longer than its default.
 
@@ -43,12 +43,14 @@ private async void OnStatus(HttpServerRequest request, HttpServerResponse respon
 | int (Error) | `send(status_code: int, body: PackedByteArray = PackedByteArray(), content_type: String = "application/octet-stream")` |
 | int (Error) | `send_json(status_code: int, data: Variant)` |
 | int (Error) | `send_text(status_code: int, text: String, content_type: String = "text/plain; charset=utf-8")` |
+| int (Error) | `send_file(status_code: int, path: String, content_type: String = "")` |
 | int (Error) | `set_header(name: String, value: String)` |
 
 ## Method descriptions
 - **add_header**: adds a header line, even if one with that name exists (for example a second `Set-Cookie`). Returns `ERR_INVALID_PARAMETER` for an invalid name or a value with a line break or NUL; `ERR_ALREADY_IN_USE` after a send.
 - **is_sent**: `true` once `send` or a variant returned `OK`.
-- **send**: queues the answer with status `200` to `599`, body and content type. An empty content type keeps one set with `set_header`. The server writes `Content-Length` and `Connection: close` itself; such headers from the game are dropped. For HEAD only headers are written. Returns `ERR_UNAVAILABLE` if the response can no longer be sent (second send, server stopped, `408`/`500` already answered, connection closed while the request was read). A client that leaves while the handler runs is noticed only when the answer is written: `send` returns `OK`, then `request_failed` passes `0`. Returns `ERR_INVALID_PARAMETER` for a status outside `200` to `599` or a content type with a line break.
+- **send**: queues the answer with status `200` to `599`, body and content type. An empty content type keeps one set with `set_header`. The server writes `Content-Length` and `Connection` itself; such headers from the game are dropped. For HEAD only headers are written. Returns `ERR_UNAVAILABLE` if the response can no longer be sent (second send, server stopped, `408`/`500` already answered, connection closed while the request was read). A client that leaves while the handler runs is noticed only when the answer is written: `send` returns `OK`, then `request_failed` passes `0`. Returns `ERR_INVALID_PARAMETER` for a status outside `200` to `599` or a content type with a line break.
+- **send_file**: sends the file at `path`, relative to `HTTPServer.file_root`, in chunks of 64 KiB over the next frames. An empty content type comes from the file extension, else `application/octet-stream`. `path` must stay inside the root: an empty or absolute path, any `:`, a backslash or a `..` segment returns `ERR_FILE_BAD_PATH`; percent signs are not decoded. A missing file or a folder returns `ERR_FILE_NOT_FOUND`, an empty `file_root` `ERR_UNCONFIGURED`. In all these cases the client gets `404` without your headers and the response counts as sent. `ERR_UNAVAILABLE` as for `send`. The timeout restarts with every chunk. Imported `res://` files (such as `.png`) need the export filter for non-resource files. Symbolic links in a `user://` root are followed.
 - **send_json**: sends `data` converted with `JSON.stringify`, content type `application/json`. See `send`.
 - **send_text**: sends the text as UTF-8. See `send`.
 - **set_header**: sets a header, replacing every header with the same name (compared without case). Same errors as `add_header`.
@@ -56,8 +58,8 @@ private async void OnStatus(HttpServerRequest request, HttpServerResponse respon
 ## Example
 See [[HTTP-Server]]. Callback from the test project:
 
-<!-- embed: godot-project/http-server/scripts/gd/Example.gd#L34-L35 -->
+<!-- embed: guides/http-server/scripts/gd/Example.gd#L34-L35 -->
 
-<!-- embed: godot-project/http-server/scripts/cs/Example.cs#L43-L47 -->
+<!-- embed: guides/http-server/scripts/cs/Example.cs#L43-L47 -->
 
-Issue: #687
+Issues: #687, #720

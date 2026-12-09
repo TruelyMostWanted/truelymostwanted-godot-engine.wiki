@@ -1,0 +1,108 @@
+# SaveRequest
+
+**Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+
+One resource save that writes its file on a thread.
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+5\. [Enumerations](#enumerations)<br>
+&emsp;5.1\. [enum State](#enum-state)<br>
+6\. [Property descriptions](#property-descriptions)<br>
+7\. [Method descriptions](#method-descriptions)<br>
+&emsp;7.1\. [cancel](#cancel)<br>
+8\. [Example](#example)<br>
+&emsp;8.1\. [GDScript](#gdscript)<br>
+&emsp;8.2\. [C#](#c)<br>
+&emsp;8.3\. [C++ (GDExtension)](#c-gdextension)<br>
+9\. [Measurements](#measurements)
+<!-- /toc -->
+
+## Description
+
+A `SaveRequest` is returned by [ResourceSaver.save_threaded_request()](Class-ResourceSaver#save_threaded_request), already running. It cannot be created in any other way. It holds the `state`, the `progress` and, once it ended, the `result`. Exactly one of `finished` and `failed` arrives, always from the main message queue and never inside the call that created the request; a canceled request emits nothing.
+
+The resource is serialized on the calling thread. A worker compresses the bytes (with `ResourceSaver.FLAG_COMPRESS`), writes `<path>.tmp` and replaces `path` with that file. Guide: [Threaded Saving](Threaded-Saving).
+
+## Properties
+
+| Type | Name |
+|---|---|
+| `int` | `flags` |
+| `String` | `path` |
+| `float` | `progress` |
+| `ResourceSaveResult` | `result` |
+| `int` | `state` |
+
+## Methods
+
+| Return | Signature |
+|---|---|
+| `void` | [cancel](#cancel)() |
+
+## Signals
+
+- `changed()`: emitted on the main thread when `progress` moved, at most once per frame.
+- `failed(error: Error)`: emitted when the save failed; `result` holds the error and the message. `finished` is not emitted.
+- `finished()`: emitted when the file at `path` has been replaced. `failed` is not emitted.
+
+## Enumerations
+
+### enum State
+
+| Constant | Value | Description |
+|---|---|---|
+| `STATE_RUNNING` | 0 | The save waits or runs. |
+| `STATE_FINISHED` | 1 | The file was written and replaced the target. |
+| `STATE_FAILED` | 2 | The save failed; see `result`. |
+| `STATE_CANCELED` | 3 | Canceled with `cancel()` or replaced by a newer save to the same path. The target is unchanged. |
+
+## Property descriptions
+
+- `flags`: the `ResourceSaver.SaverFlags` the save was requested with.
+- `path`: the target path, as given to `save_threaded_request()` (or `Resource.resource_path` if that was empty).
+- `progress`: share of the uncompressed bytes written, from `0.0` to `1.0`. `0.0` while waiting and for savers that write by path; `1.0` once `STATE_FINISHED`.
+- `result`: `null` while `STATE_RUNNING`. A canceled request holds `ERR_SKIP`. If writing succeeded but the target could not be replaced, `error_message` names the kept temporary file.
+- `state`: changes only on the main thread, in the same flush that emits `finished` or `failed`.
+
+## Method descriptions
+
+### cancel
+
+`void` **cancel**()
+
+Stops the save before the file is written, between two written chunks, or before the target is replaced. The temporary file is deleted and `state` becomes `STATE_CANCELED` in a later frame; no signal is emitted. A request that still waits for another save to the same path ends `STATE_CANCELED` at once.
+
+Once the replace has begun, this method does nothing: the request ends with `finished` or `failed`. Call it on the main thread only.
+
+## Example
+
+### GDScript
+```gdscript
+<!-- embed: guides/threaded-saving/scripts/gd/Example.gd#L9-L13 -->
+```
+### C#
+```csharp
+<!-- embed: guides/threaded-saving/scripts/cs/Example.cs#L11-L15 -->
+```
+The C# enum of `state` is `SaveRequest.StateEnum`.
+
+### C++ (GDExtension)
+```cpp
+#include "core/io/resource_saver.h"
+#include "core/io/save_request.h"
+
+Ref<SaveRequest> request = ResourceSaver::save_threaded_request(world, "user://world.res", ResourceSaver::FLAG_COMPRESS);
+request->connect("finished", callable_mp(this, &MyNode::_on_world_saved));
+request->connect("failed", callable_mp(this, &MyNode::_on_world_failed));
+```
+
+Issue: #692
+
+## Measurements
+Timings of `save_threaded_request()` against `save()` at 1, 8 and 64 MiB, with machine and build type, are in the [Measurements of Threaded-Saving](Threaded-Saving#measurements).

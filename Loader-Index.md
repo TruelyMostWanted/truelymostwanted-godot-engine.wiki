@@ -137,6 +137,6 @@ All platforms; core code only. Works in the single-threaded Web export.
 ### Related
 
 - [ResourceLoader](Class-ResourceLoader), [ResourceFormatLoader](Class-ResourceFormatLoader), [Load Results](Load-Results), [Simple Resource Formats](Simple-Resource-Formats).
-- Test project: [`loader-index`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/loader-index)
+- Test project: [`loader-index`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/loader-index)
 
 Issues: #34, #53

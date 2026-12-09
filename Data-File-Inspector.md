@@ -2,7 +2,7 @@
 
 Click a data file (`.csv`, `.tsv`, `.json`, `.yaml`, `.yml`, `.toml`, `.ini`, `.cfg`, `.xml`) in the FileSystem dock and the Inspector shows a read-only summary: the format and the row count, such as `JSON: 2 rows`. A file that cannot be parsed shows the parse error instead. The Inspector has no tree, table, search or Validate button; browse and edit the data in the docks ([Data Tree and Data Table](Data-Docks), [Database](Data-Docks#databases)).
 
-The examples use `json/resources/enemies.json` and `csv/resources/units.csv` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project), and `broken.json` from its folder [`data-file-inspector`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/data-file-inspector).
+The examples use `json/resources/enemies.json` and `csv/resources/units.csv` (under `guides/`) of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides), and `broken.json` from its folder [`data-file-inspector`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/data-file-inspector).
 
 <!-- toc -->
 **Contents**
@@ -237,7 +237,7 @@ Editor only (Windows, Linux, macOS, and the Android editor). Nothing changes at 
 
 - The view is a viewer: edit data files as text ([CSV](CSV), [JSON](JSON), [YAML](YAML), [TOML](TOML), [INI](INI), [XML](XML)), in the [Data Tables dock](Data-Docks) (tables), the [INI Dock](INI-Dock) or the Localization Table (translation CSVs).
 - No class reference: the view has no API of its own. The formats: [TextDataFile](Class-TextDataFile), [CSV](Class-CSV), [JSON](Class-JSON), [YAML](Class-YAML), [TOML](Class-TOML), [INI](Class-INI), [XML](Class-XML); the check: [DataTableSchema](Class-DataTableSchema), [DataTableValidation](Class-DataTableValidation).
-- Test project: [`data-file-inspector`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/data-file-inspector)
+- Test project: [`data-file-inspector`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/data-file-inspector)
 
 Issues: #361, #435, #464 (the Inspector shows only format and row count) (one inspector per format); builds on #268, #277, #278, #279, #424, #436
 

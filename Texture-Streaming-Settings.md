@@ -2,7 +2,7 @@
 
 Texture streaming keeps only the mip levels the camera needs in VRAM. `TextureStreamingSettingsServer` stores whether the player wants it and how much VRAM it may use, in `user://`. It is one of the [settings servers](Settings-Servers); the texture filters have their own: [Texture Settings](Texture-Settings).
 
-To follow along, open the folder `texture-streaming-settings/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/texture-streaming-settings): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`streaming_1gb.tres`).
+To follow along, open the folder `texture-streaming-settings/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/texture-streaming-settings): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`streaming_1gb.tres`).
 
 <!-- toc -->
 **Contents**

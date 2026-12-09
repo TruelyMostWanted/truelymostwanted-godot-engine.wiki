@@ -2,7 +2,7 @@
 
 Play `.opus` files: music and sounds with better quality than MP3 or Ogg Vorbis at the same bitrate. Import them in the editor, or load them at runtime from `user://`, a download or a byte buffer. Carried from the upstream Godot pull request [#117921](https://github.com/godotengine/godot/pull/117921).
 
-To follow along, open the folder `opus-audio/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/opus-audio): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`sine_440.opus`).
+To follow along, open the folder `opus-audio/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/opus-audio): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`sine_440.opus`).
 
 <!-- toc -->
 **Contents**

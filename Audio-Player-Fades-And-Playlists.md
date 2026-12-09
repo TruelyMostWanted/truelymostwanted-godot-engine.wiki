@@ -2,7 +2,7 @@
 
 Fade music in and out, crossfade between two tracks and show what a playlist plays, all on the player node in your scene. `AudioStreamPlayer`, `AudioStreamPlayer2D` and `AudioStreamPlayer3D` get fade methods, track information and signals; `AudioStreamPlaylist` gets a typed list, track names and time helpers.
 
-To follow along, open the folder `audio-player-fades-and-playlists/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/audio-player-fades-and-playlists): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`forest.tres`, `music.tres`, `river.tres`, `title.tres`).
+To follow along, open the folder `audio-player-fades-and-playlists/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/audio-player-fades-and-playlists): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`forest.tres`, `music.tres`, `river.tres`, `title.tres`).
 
 <!-- toc -->
 **Contents**
@@ -389,7 +389,7 @@ Issue: #362
 
 ## Measurements
 
-Cost of the player logic per player and frame: 200 `AudioStreamPlayer` nodes, a 30 s silent WAV, headless with the dummy audio driver, average process time over 300 frames minus an empty scene, 3 runs each. Benchmark: `godot-custom-build-project/godot-project/audio-player-fades-and-playlists/scripts/gd/bench_player_cost.gd`.
+Cost of the player logic per player and frame: 200 `AudioStreamPlayer` nodes, a 30 s silent WAV, headless with the dummy audio driver, average process time over 300 frames minus an empty scene, 3 runs each. Benchmark: `godot-custom-build-project/unit-tests/audio-player-fades-and-playlists/scripts/gd/bench_player_cost.gd`.
 
 Windows 11, editor build (`target=editor`), 2026-11-27.
 

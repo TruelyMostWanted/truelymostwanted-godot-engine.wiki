@@ -2,7 +2,7 @@
 
 Health bars over hundreds of RTS units should not need a `Control` per unit. `ProgressBarServer` draws many bars as plain canvas items attached to the units, styled by a shared `ProgressBarStyle` resource. Static bars cost nothing per frame, and thousands of values can be set in one call. For a single bar in a UI, use the stock `ProgressBar` (see [Single bars with the stock ProgressBar](#single-bars-with-the-stock-progressbar)).
 
-To follow along, open the folder `world-space-progress-bars/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/world-space-progress-bars): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`health_bar.tres`).
+To follow along, open the folder `world-space-progress-bars/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/world-space-progress-bars): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`health_bar.tres`).
 
 <!-- toc -->
 **Contents**

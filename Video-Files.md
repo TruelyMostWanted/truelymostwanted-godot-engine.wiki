@@ -4,7 +4,7 @@ Play Ogg Theora videos (`.ogv`) from any folder: intro videos in `res://`, cutsc
 
 WebM videos (`.webm`, VP9 with Opus or Vorbis audio, transparent video) load the same way as `VideoStreamWebm`; see [WebM Video](WebM-Video#load-at-runtime).
 
-To follow along, open the folder `video-files/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/video-files): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`clip.ogv`, `kept_clip.ogv`, `testsrc.webm`).
+To follow along, open the folder `video-files/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/video-files): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`clip.ogv`, `kept_clip.ogv`, `testsrc.webm`).
 
 <!-- toc -->
 **Contents**

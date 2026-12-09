@@ -2,7 +2,7 @@
 
 Show subtitles on screen with one node. `SubtitleLabel` shows the lines of a `SubtitlePlayer`, with speaker names and colors, and follows the player's accessibility settings (on or off, text size) by itself.
 
-To follow along, open the folder `subtitle-display/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/subtitle-display): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order.
+To follow along, open the folder `subtitle-display/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/subtitle-display): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order.
 
 <!-- toc -->
 **Contents**

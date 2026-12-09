@@ -21,8 +21,9 @@ A singleton for saving resource files.
 &emsp;5.4\. [remove_resource_format_saver](#remove_resource_format_saver)<br>
 &emsp;5.5\. [save](#save)<br>
 &emsp;5.6\. [save_result](#save_result)<br>
-&emsp;5.7\. [set_uid](#set_uid)<br>
-&emsp;5.8\. [unregister_extension_saver](#unregister_extension_saver)<br>
+&emsp;5.7\. [save_threaded_request](#save_threaded_request)<br>
+&emsp;5.8\. [set_uid](#set_uid)<br>
+&emsp;5.9\. [unregister_extension_saver](#unregister_extension_saver)<br>
 6\. [C# additions](#c-additions)<br>
 &emsp;6.1\. [TrySave](#trysave)
 <!-- /toc -->
@@ -54,6 +55,7 @@ ResourceSaver::get_singleton()->add_resource_format_saver(saver);
 - [Guide: Resource-Format-Limits](Resource-Format-Limits)
 - [Guide: Simple-Resource-Formats](Simple-Resource-Formats)
 - [Guide: Load-Results](Load-Results)
+- [Guide: Threaded-Saving](Threaded-Saving)
 
 ## Methods
 
@@ -65,6 +67,7 @@ ResourceSaver::get_singleton()->add_resource_format_saver(saver);
 | `void` | [remove_resource_format_saver](#remove_resource_format_saver)(format_saver: `ResourceFormatSaver`) *(changed: thread-safe)* |
 | `Error` | [save](#save)(resource: `Resource`, path: `String` = `""`, flags: `SaverFlags` = `0`) |
 | `ResourceSaveResult` | [save_result](#save_result)(resource: `Resource`, path: `String` = "", flags: `BitField[SaverFlags]` = 0) |
+| `SaveRequest` | [save_threaded_request](#save_threaded_request)(resource: `Resource`, path: `String` = `""`, flags: `SaverFlags` = `0`) |
 | `Error` | [set_uid](#set_uid)(resource: `String`, uid: `int`) |
 | `Error` | [unregister_extension_saver](#unregister_extension_saver)(extension: `String`) |
 
@@ -219,6 +222,17 @@ if (!result->is_ok()) {
 	UtilityFunctions::push_error(result->get_error_message());
 }
 ```
+
+### save_threaded_request
+`SaveRequest` **save_threaded_request**(resource: `Resource`, path: `String` = `""`, flags: `SaverFlags` = `0`)
+
+Saves a resource like `save()`, but writes the file on a thread of the WorkerThreadPool. Returns a `SaveRequest` that is already running; it is never `null`. Connect to `SaveRequest.finished` and `SaveRequest.failed`: one of them arrives on the main thread, never inside this call. If `path` is empty, `Resource.resource_path` is used.
+
+Serializing the resource still runs on the calling thread, so the game can change the resource right after the call. Only compressing, writing `<path>.tmp` and replacing `path` with it leave the frame. A failed, canceled or killed save leaves the old file at `path` unchanged.
+
+Only the binary (`.res`, `.scn`) and text (`.tres`, `.tscn`) formats serialize into memory. Savers that write several files must use `save()`. `save()` and `save_result()` wait until a threaded save to the same path has written its file.
+
+Call on the main thread only. From another thread it returns a request that already failed with `ERR_UNAVAILABLE`. On the Web without threads, the file is written inside this call. See [Threaded Saving](Threaded-Saving) and [SaveRequest](Class-SaveRequest).
 
 ### set_uid
 `Error` **set_uid**(resource: `String`, uid: `int`)

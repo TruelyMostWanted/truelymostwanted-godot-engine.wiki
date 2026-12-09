@@ -2,7 +2,7 @@
 
 INI is the format for flat settings that people edit by hand: `[section]` headers, `key=value` lines and `;` or `#` comments. A `.ini` file in your project loads as an `INI` resource, with the `ConfigFile` API on top. For the other text formats, see [Text Serialization](Text-Serialization); to check a file against a list of fields, see [Data Schemas](Data-Schemas).
 
-To follow along, open the folder [`ini`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/ini) of the test project: `resources/settings.ini` is the file of this page, and `scenes/example_gd.tscn` runs the snippets below.
+To follow along, open the folder [`ini`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/ini) of the test project: `resources/settings.ini` is the file of this page, and `scenes/example_gd.tscn` runs the snippets below.
 
 <!-- toc -->
 **Contents**
@@ -216,6 +216,6 @@ A hand-written file needs only the keys that differ, under `[root]`. Without `$t
 - **Related:** [ConfigFile](https://docs.godotengine.org/en/stable/classes/class_configfile.html), [Settings Servers](Settings-Servers), [Data Schemas](Data-Schemas) (check every section of a file), [Text Serialization](Text-Serialization).
 - Edit an INI file as a table: [INI Dock](INI-Dock)
 - Class reference: [INI](Class-INI), [TextDataFile](Class-TextDataFile), [SerializerOptions](Class-SerializerOptions), [ResourceTextSerializer](Class-ResourceTextSerializer).
-- Test project: [`ini`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/ini)
+- Test project: [`ini`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/ini)
 
 Issues: #5, #73, #268, #424

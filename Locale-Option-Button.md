@@ -2,7 +2,7 @@
 
 `LocaleOptionButton` is a ready-made language menu: an `OptionButton` that lists the locales of your project under their own names (`Deutsch`, `Français`, `日本語`) and sets the language when the player picks one.
 
-To follow along, open the folder `locale-option-button/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/godot-project/locale-option-button): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order.
+To follow along, open the folder `locale-option-button/` of the [test project](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/locale-option-button): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order.
 
 <!-- toc -->
 **Contents**

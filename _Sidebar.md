@@ -104,6 +104,7 @@
 - [Cached Resource Paths](Cached-Resource-Paths)
 - [File Manifests](File-Manifests)
 - [Recursive Directory Listing](Recursive-Directory-Listing)
+- [Threaded Saving](Threaded-Saving)
 - [Process Memory](Process-Memory)
 
 **Databases**
@@ -188,6 +189,7 @@
 
 **Networking**
 - [HTTP Requests](HTTP-Requests)
+- [HTTP Server](HTTP-Server)
 
 **Random**
 - [Seeds](Seeds)
@@ -195,6 +197,7 @@
 **Performance**
 - [Array Capacity](Array-Capacity)
 - [Packed Array Views](Packed-Array-Views)
+- [Physics Intersect Rays](Physics-Intersect-Rays)
 - [Performance Recorder](Performance-Recorder)
 
 **Editor**
@@ -320,6 +323,9 @@
 - [HTTPRequest](Class-HTTPRequest)
 - [HTTPRequestTarget](Class-HTTPRequestTarget)
 - [HTTPResponse](Class-HTTPResponse)
+- [HTTPServer](Class-HTTPServer)
+- [HTTPServerRequest](Class-HTTPServerRequest)
+- [HTTPServerResponse](Class-HTTPServerResponse)
 - [ImageSaveOptions](Class-ImageSaveOptions)
 - [INI](Class-INI)
 - [INIReader](Class-INIReader)
@@ -379,6 +385,12 @@
 - [PerformanceRecorder](Class-PerformanceRecorder)
 - [PerformanceRecordingProfile](Class-PerformanceRecordingProfile)
 - [PerformanceSummary](Class-PerformanceSummary)
+- [PhysicsDirectSpaceState2D](Class-PhysicsDirectSpaceState2D)
+- [PhysicsDirectSpaceState3D](Class-PhysicsDirectSpaceState3D)
+- [PhysicsIntersectRaysResult2D](Class-PhysicsIntersectRaysResult2D)
+- [PhysicsIntersectRaysResult3D](Class-PhysicsIntersectRaysResult3D)
+- [PhysicsRayQueryParameters2D](Class-PhysicsRayQueryParameters2D)
+- [PhysicsRayQueryParameters3D](Class-PhysicsRayQueryParameters3D)
 - [Preloads](Class-Preloads)
 - [ProgressBarServer](Class-ProgressBarServer)
 - [ProgressBarStyle](Class-ProgressBarStyle)
