@@ -13,13 +13,14 @@ Settings of a [TileMapPathGraph](Class-TileMapPathGraph): neighbors, corner cutt
 4\. [Enumerations](#enumerations)<br>
 &emsp;4.1\. [enum NeighborMode](#enum-neighbormode)<br>
 5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [blocked_data_layer](#blocked_data_layer)<br>
-&emsp;5.2\. [cost_data_layer](#cost_data_layer)<br>
-&emsp;5.3\. [default_cost](#default_cost)<br>
-&emsp;5.4\. [diagonal_mode](#diagonal_mode)<br>
-&emsp;5.5\. [empty_cells_blocked](#empty_cells_blocked)<br>
-&emsp;5.6\. [neighbor_mode](#neighbor_mode)<br>
-&emsp;5.7\. [neighbors_data_layer](#neighbors_data_layer)
+&emsp;5.1\. [auto_update](#auto_update)<br>
+&emsp;5.2\. [blocked_data_layer](#blocked_data_layer)<br>
+&emsp;5.3\. [cost_data_layer](#cost_data_layer)<br>
+&emsp;5.4\. [default_cost](#default_cost)<br>
+&emsp;5.5\. [diagonal_mode](#diagonal_mode)<br>
+&emsp;5.6\. [empty_cells_blocked](#empty_cells_blocked)<br>
+&emsp;5.7\. [neighbor_mode](#neighbor_mode)<br>
+&emsp;5.8\. [neighbors_data_layer](#neighbors_data_layer)
 <!-- /toc -->
 
 ## Description
@@ -66,13 +67,14 @@ Changes take effect at the next [`TileMapPathGraph.update_all()`](Class-TileMapP
 
 | Type | Name | Default |
 |---|---|---|
+| `bool` | [auto_update](#auto_update) | `false` |
 | `String` | [blocked_data_layer](#blocked_data_layer) | `""` |
 | `String` | [cost_data_layer](#cost_data_layer) | `""` |
 | `float` | [default_cost](#default_cost) | `1.0` |
 | `AStarGrid2D.DiagonalMode` | [diagonal_mode](#diagonal_mode) | `3` |
 | `bool` | [empty_cells_blocked](#empty_cells_blocked) | `true` |
 | `NeighborMode` | [neighbor_mode](#neighbor_mode) | `0` |
-| `String` | [neighbors_data_layer](#neighbors_data_layer) | `""` |
+| `String` | [neighbors_data_layer](#neighbors_data_layer) | `"path_neighbors"` |
 
 ## Enumerations
 
@@ -85,6 +87,27 @@ Changes take effect at the next [`TileMapPathGraph.update_all()`](Class-TileMapP
 | `NEIGHBOR_MODE_MAX` | 2 | Represents the size of the `NeighborMode` enum. |
 
 ## Property Descriptions
+
+### auto_update
+`bool` **auto_update** = `false`
+- `void set_auto_update(value: bool)`
+- `bool is_auto_update()`
+
+If `true`, the [TileMapPathGraph](Class-TileMapPathGraph) follows its [TileMapLayer](Class-TileMapLayer): the layer's own deferred update pass (the one that calls `_update_cells()`) hands the changed cells to the graph, which runs one [`update_cells()`](Class-TileMapPathGraph#update_cells) and emits [`updated`](Class-TileMapPathGraph#updated) once per pass. Painting a stroke or filling an area is one pass, so one update. A frame without a change costs nothing. The graph follows the layer also while the layer is hidden or disabled (for example a hidden logic layer), as long as it is inside the tree and has a TileSet. Cells that the layer's `_update_cells()` changes in the same pass reach the graph too.
+
+The graph must have been built once with `update_all()` (or `create()`). Masks set with [`set_cell_neighbors()`](Class-TileMapPathGraph#set_cell_neighbors) stay until the cell is part of a pass again.
+
+**GDScript**
+```gdscript
+var options = TileMapPathGraphOptions.new()
+options.auto_update = true
+```
+
+**C#**
+```csharp
+var options = new TileMapPathGraphOptions();
+options.AutoUpdate = true;
+```
 
 ### blocked_data_layer
 `String` **blocked_data_layer** = `""`
@@ -131,11 +154,11 @@ If `true`, cells without a tile inside the used rect of the layer are blocked. I
 Which neighbors a cell is connected to. See `NeighborMode`.
 
 ### neighbors_data_layer
-`String` **neighbors_data_layer** = `""`
+`String` **neighbors_data_layer** = `"path_neighbors"`
 - `void set_neighbors_data_layer(value: String)`
 - `String get_neighbors_data_layer()`
 
-Name of an integer custom data layer of the [TileSet](Class-TileSet) with the exits of each tile, a mask of [`TileMapPathGraph.Neighbors`](Class-TileMapPathGraph#enum-neighbors) (for example a fence tile without the exit towards the fence). `0`, the value of unpainted tiles, means all exits. Cells painted in the editor (layer metadata `path_graph_neighbors`) replace this mask, see [`TileMapPathGraph.set_cell_neighbors()`](Class-TileMapPathGraph#set_cell_neighbors). If the [TileSet](Class-TileSet) has no layer with this name, a warning is printed and every tile has all exits.
+Name of an integer custom data layer of the [TileSet](Class-TileSet) with the exits of each tile, a mask of [`TileMapPathGraph.Neighbors`](Class-TileMapPathGraph#enum-neighbors) (for example a fence tile without the exit towards the fence). The default is the project setting `tile_map/path_graph/neighbors_data_layer`. In the TileSet editor, an `int` layer with that name is painted with arrows: click toggles one exit, Shift+click sets all exits. `0`, the value of unpainted tiles, means all exits. Cells painted in the editor (layer metadata `path_graph_neighbors`) replace this mask, see [`TileMapPathGraph.set_cell_neighbors()`](Class-TileMapPathGraph#set_cell_neighbors). If the [TileSet](Class-TileSet) has no layer with this name, every tile has all exits; a warning is printed only for a name other than the project setting. Options saved before this default existed (with the implicit empty value) load with the project setting's name; that only changes paths if the TileSet has a layer with that name.
 
 **GDScript**
 ```gdscript
