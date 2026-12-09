@@ -69,13 +69,14 @@ The **Localization** tab replaces Godot's **Localization** tab at the same place
 
 - **Catalogs**: read-only list of the text and resource catalogs of `internationalization/localization/catalog_manifests`: path, type, channel, locales and key count. Edit the catalogs as tables (see [Localization Editor](Localization-Editor)).
 - **Resource Remaps**: Godot's `internationalization/locale/translation_remaps`. Deprecated in favor of `ResourceLocalizationCatalog`; still read and shown read-only with a warning.
-- **POT**: points to **Save POT** in the Data Tables dock.
+- **POT Generation**: Godot's template generation, unchanged: the files with translation strings (`internationalization/locale/translations_pot_files`, **Add...**, **Quick Add...**, remove), **Add Built-in Strings**, **Add Project Title** and **Generate** (also "Generate Translation Template" in the command palette). The POT of a text catalog is saved with **Save POT** in the Data Tables dock.
+- Moving or deleting a file in the FileSystem dock updates the legacy translations, the remaps and the POT files, as Godot's tab did; the same holds for the paths in the Preloads tab.
 - **Insertions**: the three `internationalization/text_insertion/*` values, edited in place with tooltips (see [Text Insertion](Text-Insertion)).
 - **Legacy Translations**: Godot's `.po` and `.translation` files of `internationalization/locale/translations`. Still loaded, collapsed by default and read-only. Convert them (see [Localization](Localization#migrate-from-csv-and-translation-files)).
 
 ## The Preloads tab
 
-The **Preloads** tab sits right after **Globals**. It has three sections: **Preloads Files** (`filesystem/resources/preloads`), **Named Manifests** (`filesystem/manifests/autoload`) and **Preview** (folded by default, read-only). The steps are on [Startup Preloads](Startup-Preloads#set-up-the-preloads-tab).
+The **Preloads** tab sits right after **Globals**. It has three sections: **Preloads Files** (`filesystem/resources/preloads`), **Named Manifests** (`filesystem/manifests/autoload`) and **Preview** (folded by default, read-only). Both settings are hidden from the General tab, like Godot's `autoload/`: this tab is their place. The steps are on [Startup Preloads](Startup-Preloads#set-up-the-preloads-tab).
 
 ## Renamed settings (0.3.1)
 
