@@ -138,7 +138,7 @@ Emitted on the first frame of the screen in the tree, when loading starts and th
 
 | Constant | Value | Description |
 |---|---|---|
-| `TEMPLATE_SPLASH` | 0 | A splash screen: [SplashScreen](Class-SplashScreen) root with the project logo. |
+| `TEMPLATE_SPLASH` | 0 | A splash screen: [SplashScreen](Class-SplashScreen) root that looks like Godot's boot splash (boot image or Godot logo, background color, stretch mode, filter). |
 | `TEMPLATE_LOADING` | 1 | A loading screen: [LoadingScreen](Class-LoadingScreen) root with the logo, tips, a progress bar and a count label, each with a [LoadRequestObserver](Class-LoadRequestObserver). |
 | `TEMPLATE_MAX` | 2 | Represents the size of the `Template` enum. |
 
@@ -256,11 +256,13 @@ public override void _UpdateFade(float fade)
 ### create_template
 `PackedScene` **create_template**(template: `Template`) static
 
-Returns a ready-made screen scene to start from, or `null` if it cannot be built. All nodes are owned by the root, so it saves as a normal scene. It reads the project settings `application/boot_splash/bg_color`, `application/boot_splash/image`, `application/config/icon` and `application/config/name`; the text color follows the brightness of the background. The scene has a [ColorRect](https://docs.godotengine.org/en/stable/classes/class_colorrect.html) `Background` in the color of `application/boot_splash/bg_color`, the project logo (`application/boot_splash/image`, else `application/config/icon`, else the project name as a [Label](https://docs.godotengine.org/en/stable/classes/class_label.html)), and an [AnimationPlayer](https://docs.godotengine.org/en/stable/classes/class_animationplayer.html) with the animations `intro` and `outro` set as `intro_animation` and `outro_animation` (the background and the content fade).
+Returns a ready-made screen scene to start from, or `null` if it cannot be built. All nodes are owned by the root, so it saves as a normal scene. Both scenes have a [ColorRect](https://docs.godotengine.org/en/stable/classes/class_colorrect.html) `Background` in the color of `application/boot_splash/bg_color` and an [AnimationPlayer](https://docs.godotengine.org/en/stable/classes/class_animationplayer.html) with the animations `intro` and `outro` set as `intro_animation` and `outro_animation` (the background and the content fade).
 
-`TEMPLATE_SPLASH` has a [SplashScreen](Class-SplashScreen) root. `TEMPLATE_LOADING` has a [LoadingScreen](Class-LoadingScreen) root with a tip label, a [ProgressBar](https://docs.godotengine.org/en/stable/classes/class_progressbar.html) and a count label, all set up: the bar (`Content/Column/ProgressBar`) and the label (`Content/Column/Count`) each have a [LoadRequestObserver](Class-LoadRequestObserver) child with `source` set to `SOURCE_RUNNING_TRANSITION`.
+`TEMPLATE_SPLASH` has a [SplashScreen](Class-SplashScreen) root and looks like Godot's own boot splash. It reads `application/boot_splash/bg_color`, `show_image`, `image`, `stretch_mode` and `use_filter`: `show_image` decides whether the [TextureRect](https://docs.godotengine.org/en/stable/classes/class_texturerect.html) `Content/Logo` exists; its image is `application/boot_splash/image`, else Godot's boot logo (the editor saves it once as `splash_logo.png` next to the scene); `stretch_mode` sets the stretch and expand mode of the logo (Disabled: keep centered; Keep: keep aspect centered; Keep Width and Keep Height: the same with the expand mode fit width or height; Cover: keep aspect covered; Ignore: scale); `use_filter` sets the texture filter. The hold time is the `min_duration` of the scene. The project icon is not used.
 
-In the editor, **Project > Tools > Create Splash Screen Scene...** and **Create Loading Screen Scene...** save these scenes to a file you choose and open them; a splash scene can be set as `ProjectSettings.application/boot_splash/scene` right away.
+`TEMPLATE_LOADING` has a [LoadingScreen](Class-LoadingScreen) root with the project logo (`application/boot_splash/image`, else `application/config/icon`), the project name (`application/config/name`), a tip label, a [ProgressBar](https://docs.godotengine.org/en/stable/classes/class_progressbar.html) and a count label, all set up; the text color follows the brightness of the background. The bar (`Content/Column/ProgressBar`) and the label (`Content/Column/Count`) each have a [LoadRequestObserver](Class-LoadRequestObserver) child with `source` set to `SOURCE_RUNNING_TRANSITION`.
+
+In the editor, **Project > Tools > Create Splash Screen Scene...** and **Create Loading Screen Scene...** save these scenes to a file you choose and open them; a splash scene can be set as `ProjectSettings.application/boot_splash/scene` right away. The Boot Splash page of the Project Settings has two headers (boot image, splash scene) and a **Create from Default...** button under `scene` that saves the splash scene, sets the setting and opens it.
 
 **GDScript**
 ```gdscript
