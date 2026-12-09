@@ -98,9 +98,88 @@ Full example from the test project, the snippets above in order (it answers its 
 
 GDScript:
 <!-- embed: guides/http-server/scripts/gd/Example.gd#L5-L35 -->
+```gdscript
+var server := HTTPServer.new()
+
+
+func _ready() -> void:
+    # Answer a route
+    server.add_route(HTTPClient.METHOD_GET, "/callback", _on_callback)
+    var error := server.listen(0)
+    print("listen: ", error_string(error))
+
+    # Ask it once from the same process (the engine polls the server every frame)
+    print("response: ", await _ask("/callback?code=abc", null))
+    server.stop()
+
+    # HTTPS: the game makes its own key and self-signed certificate
+    var crypto := Crypto.new()
+    var key := crypto.generate_rsa(2048)
+    var certificate := crypto.generate_self_signed_certificate(key, "CN=localhost")
+    error = server.listen(0, "127.0.0.1", TLSOptions.server(key, certificate))
+    print("listen with TLS: ", error_string(error))
+    # A client that trusts this certificate; client_unsafe() skips the check for this example only
+    print("response over HTTPS: ", await _ask("/callback?code=abc", TLSOptions.client_unsafe()))
+    server.stop()
+    get_tree().quit()
+
+
+func _on_callback(request: HTTPServerRequest, response: HTTPServerResponse) -> void:
+    response.send_text(200, "Signed in as %s (secure: %s)" % [request.query.get("code", ""), request.secure])
+
+
+func _ask(path: String, tls_options: TLSOptions) -> String:
+    var client := HTTPClient.new()
+```
+<sub>[`guides/http-server/scripts/gd/Example.gd`, lines 5–35](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/323ff7637a2da4871afa53c2c0533083c30b2280/guides/http-server/scripts/gd/Example.gd#L5-L35)</sub>
+<!-- /embed -->
 
 C#:
 <!-- embed: guides/http-server/scripts/cs/Example.cs#L8-L47 -->
+```csharp
+{
+    private readonly Godot.HttpServer _server = new();
+
+    public override async void _Ready()
+    {
+        // Answer a route
+        _server.AddRoute(HttpClient.Method.Get, "/callback", Callable.From<HttpServerRequest, HttpServerResponse>(OnCallback));
+        Error error = _server.Listen(0);
+        GD.Print("listen: ", error);
+
+        // Ask it once from the same process (the engine polls the server every frame)
+        GD.Print("response: ", await Ask("/callback?code=abc", null));
+        _server.Stop();
+
+        // HTTPS: the game makes its own key and self-signed certificate
+        var crypto = new Crypto();
+        CryptoKey key = crypto.GenerateRsa(2048);
+        X509Certificate certificate = crypto.GenerateSelfSignedCertificate(key, "CN=localhost");
+        error = _server.Listen(0, "127.0.0.1", TlsOptions.Server(key, certificate));
+        GD.Print("listen with TLS: ", error);
+        // A client that trusts this certificate; ClientUnsafe() skips the check for this example only
+        GD.Print("response over HTTPS: ", await Ask("/callback?code=abc", TlsOptions.ClientUnsafe()));
+        _server.Stop();
+        GetTree().Quit();
+    }
+
+    private void OnCallback(HttpServerRequest request, HttpServerResponse response)
+    {
+        string code = request.Query.TryGetValue("code", out var value) ? (string)value : "";
+        response.SendText(200, $"Signed in as {code} (secure: {(request.Secure ? "true" : "false")})");
+    }
+
+    private async Task<string> Ask(string path, TlsOptions tlsOptions)
+    {
+        var client = new HttpClient();
+        client.ConnectToHost("127.0.0.1", _server.GetLocalPort(), tlsOptions);
+        while (client.GetStatus() is HttpClient.Status.Connecting or HttpClient.Status.Resolving)
+        {
+            client.Poll();
+            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+```
+<sub>[`guides/http-server/scripts/cs/Example.cs`, lines 8–47](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/323ff7637a2da4871afa53c2c0533083c30b2280/guides/http-server/scripts/cs/Example.cs#L8-L47)</sub>
+<!-- /embed -->
 
 Test project folder: [http-server](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/http-server) (scenes `example_gd`, `example_cs`; API tests `test_gd`, `test_cs`).
 

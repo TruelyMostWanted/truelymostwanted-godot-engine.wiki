@@ -150,31 +150,19 @@ Ref<Resource> ResourceFormatLoaderAudioStreamWAV::load(const String &p_path, con
 
 - Every failure has a message that says what went wrong **and** what is possible.
 
-<!-- embed: scene/resources/audio/audio_stream_wav_resource_format.cpp#L120-L140 -->
+<!-- embed: scene/resources/audio/audio_stream_wav_resource_format.cpp#L115-L123 -->
 ```cpp
 Error ResourceFormatSaverAudioStreamWAV::save(const Ref<Resource> &p_resource, const String &p_path, uint32_t p_flags) {
     Ref<AudioStreamWAV> stream = p_resource;
     ERR_FAIL_COND_V(stream.is_null(), ERR_INVALID_PARAMETER);
     ERR_FAIL_COND_V_MSG(p_path.get_extension().to_lower() != "wav", ERR_FILE_UNRECOGNIZED, vformat("Cannot save AudioStreamWAV to %s: only .wav files are supported.", p_path));
-    ERR_FAIL_COND_V_MSG(!_can_save_format(stream.ptr()), ERR_UNAVAILABLE, vformat("Cannot save AudioStreamWAV to %s: only 8-bit and 16-bit PCM data can be written (not IMA ADPCM or QOA).", p_path));
     // A WAV file without samples cannot be loaded again.
     ERR_FAIL_COND_V_MSG(stream->get_data().is_empty(), ERR_INVALID_DATA, vformat("Cannot save an empty AudioStreamWAV to %s.", p_path));
 
     return stream->save_to_wav(p_path);
 }
-
-void ResourceFormatSaverAudioStreamWAV::get_recognized_extensions(const Ref<Resource> &p_resource, List<String> *p_extensions) const {
-    const AudioStreamWAV *stream = Object::cast_to<AudioStreamWAV>(*p_resource);
-    if (stream != nullptr && _can_save_format(stream)) {
-        p_extensions->push_back("wav");
-    }
-}
-
-bool ResourceFormatSaverAudioStreamWAV::recognize(const Ref<Resource> &p_resource) const {
-    return Object::cast_to<AudioStreamWAV>(*p_resource) != nullptr;
-}
 ```
-<sub>[`scene/resources/audio/audio_stream_wav_resource_format.cpp`, lines 120–140](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/resources/audio/audio_stream_wav_resource_format.cpp#L120-L140)</sub>
+<sub>[`scene/resources/audio/audio_stream_wav_resource_format.cpp`, lines 115–123](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/scene/resources/audio/audio_stream_wav_resource_format.cpp#L115-L123)</sub>
 <!-- /embed -->
 
 ## Step 3: Error codes

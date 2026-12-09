@@ -49,10 +49,65 @@ Cast many rays with one call to `intersect_rays_into()` on `PhysicsDirectSpaceSt
 ## Use it
 ### GDScript
 <!-- embed: guides/physics-intersect-rays/scripts/gd/Example.gd#L9-L30 -->
+```gdscript
+var shape := CollisionShape3D.new()
+shape.shape = BoxShape3D.new()
+body.add_child(shape)
+add_child(body)
+await get_tree().physics_frame
+
+var space: PhysicsDirectSpaceState3D = get_viewport().world_3d.direct_space_state
+var parameters := PhysicsRayQueryParameters3D.create(Vector3.ZERO, Vector3.UP)
+var from := PackedVector3Array([Vector3(0, 5, 0), Vector3(0.4, 5, 0), Vector3(3, 5, 0), Vector3(-0.4, 5, 0), Vector3(9, 5, 0)])
+var to := PackedVector3Array([Vector3(0, -5, 0), Vector3(0.4, -5, 0), Vector3(3, -5, 0), Vector3(-0.4, -5, 0), Vector3(9, -5, 0)])
+var result := PhysicsIntersectRaysResult3D.new()
+var hit_count: int = space.intersect_rays_into(parameters, from, to, result, [])
+print("Hits: ", hit_count)
+
+var hits := result.hits
+var positions := result.positions
+for i in from.size():
+    if hits[i]:
+        print("Ray %d hit at %s" % [i, positions[i]])
+    else:
+        print("Ray %d missed" % i)
+get_tree().quit()
+```
+<sub>[`guides/physics-intersect-rays/scripts/gd/Example.gd`, lines 9–30](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/323ff7637a2da4871afa53c2c0533083c30b2280/guides/physics-intersect-rays/scripts/gd/Example.gd#L9-L30)</sub>
 <!-- /embed -->
 
 ### C#
 <!-- embed: guides/physics-intersect-rays/scripts/cs/Example.cs#L10-L36 -->
+```csharp
+{
+    // One box on the floor, five rays straight down: three hit it, two miss.
+    var body = new StaticBody3D();
+    body.AddChild(new CollisionShape3D { Shape = new BoxShape3D() });
+    AddChild(body);
+    await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+
+    PhysicsDirectSpaceState3D space = GetViewport().World3D.DirectSpaceState;
+    var parameters = PhysicsRayQueryParameters3D.Create(Vector3.Zero, Vector3.Up);
+    var from = new Vector3[] { new(0, 5, 0), new(0.4f, 5, 0), new(3, 5, 0), new(-0.4f, 5, 0), new(9, 5, 0) };
+    var to = new Vector3[] { new(0, -5, 0), new(0.4f, -5, 0), new(3, -5, 0), new(-0.4f, -5, 0), new(9, -5, 0) };
+    var result = new PhysicsIntersectRaysResult3D();
+    int hitCount = space.IntersectRaysInto(parameters, from, to, result, new Godot.Collections.Array<Rid>());
+    GD.Print("Hits: ", hitCount);
+
+    for (int i = 0; i < from.Length; i++)
+    {
+        if (result.IsHit(i))
+        {
+            GD.Print($"Ray {i} hit at {result.GetPosition(i)}");
+        }
+        else
+        {
+            GD.Print($"Ray {i} missed");
+        }
+    }
+    GetTree().Quit();
+```
+<sub>[`guides/physics-intersect-rays/scripts/cs/Example.cs`, lines 10–36](https://github.com/TruelyMostWanted/godot-custom-build-project/blob/323ff7637a2da4871afa53c2c0533083c30b2280/guides/physics-intersect-rays/scripts/cs/Example.cs#L10-L36)</sub>
 <!-- /embed -->
 
 ### C++ (GDExtension)
