@@ -93,7 +93,7 @@ Changes take effect at the next [`TileMapPathGraph.update_all()`](Class-TileMapP
 - `void set_auto_update(value: bool)`
 - `bool is_auto_update()`
 
-If `true`, the [TileMapPathGraph](Class-TileMapPathGraph) follows its [TileMapLayer](Class-TileMapLayer): the layer's own deferred update pass (the one that calls `_update_cells()`) hands the changed cells to the graph, which runs one [`update_cells()`](Class-TileMapPathGraph#update_cells) and emits [`updated`](Class-TileMapPathGraph#updated) once per pass. Painting a stroke or filling an area is one pass, so one update. A frame without a change costs nothing.
+If `true`, the [TileMapPathGraph](Class-TileMapPathGraph) follows its [TileMapLayer](Class-TileMapLayer): the layer's own deferred update pass (the one that calls `_update_cells()`) hands the changed cells to the graph, which runs one [`update_cells()`](Class-TileMapPathGraph#update_cells) and emits [`updated`](Class-TileMapPathGraph#updated) once per pass. Painting a stroke or filling an area is one pass, so one update. A frame without a change costs nothing. The graph follows the layer also while the layer is hidden or disabled (for example a hidden logic layer), as long as it is inside the tree and has a TileSet. Cells that the layer's `_update_cells()` changes in the same pass reach the graph too.
 
 The graph must have been built once with `update_all()` (or `create()`). Masks set with [`set_cell_neighbors()`](Class-TileMapPathGraph#set_cell_neighbors) stay until the cell is part of a pass again.
 
@@ -158,7 +158,7 @@ Which neighbors a cell is connected to. See `NeighborMode`.
 - `void set_neighbors_data_layer(value: String)`
 - `String get_neighbors_data_layer()`
 
-Name of an integer custom data layer of the [TileSet](Class-TileSet) with the exits of each tile, a mask of [`TileMapPathGraph.Neighbors`](Class-TileMapPathGraph#enum-neighbors) (for example a fence tile without the exit towards the fence). The default is the project setting `tile_map/path_graph/neighbors_data_layer`. In the TileSet editor, an `int` layer with that name is painted with arrows: click toggles one exit, Shift+click sets all exits. `0`, the value of unpainted tiles, means all exits. Cells painted in the editor (layer metadata `path_graph_neighbors`) replace this mask, see [`TileMapPathGraph.set_cell_neighbors()`](Class-TileMapPathGraph#set_cell_neighbors). If the [TileSet](Class-TileSet) has no layer with this name, every tile has all exits; a warning is printed only for a name other than the project setting.
+Name of an integer custom data layer of the [TileSet](Class-TileSet) with the exits of each tile, a mask of [`TileMapPathGraph.Neighbors`](Class-TileMapPathGraph#enum-neighbors) (for example a fence tile without the exit towards the fence). The default is the project setting `tile_map/path_graph/neighbors_data_layer`. In the TileSet editor, an `int` layer with that name is painted with arrows: click toggles one exit, Shift+click sets all exits. `0`, the value of unpainted tiles, means all exits. Cells painted in the editor (layer metadata `path_graph_neighbors`) replace this mask, see [`TileMapPathGraph.set_cell_neighbors()`](Class-TileMapPathGraph#set_cell_neighbors). If the [TileSet](Class-TileSet) has no layer with this name, every tile has all exits; a warning is printed only for a name other than the project setting. Options saved before this default existed (with the implicit empty value) load with the project setting's name; that only changes paths if the TileSet has a layer with that name.
 
 **GDScript**
 ```gdscript

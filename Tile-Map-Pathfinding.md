@@ -123,7 +123,7 @@ graph->update_cells(cells);
 
 ## Keep the graph up to date while painting
 
-Set `auto_update` on the options and the graph follows its layer. `TileMapLayer` collects every changed cell and handles them once per frame in its own update pass (the pass that calls `_update_cells()`). With `auto_update`, the layer hands that list to the graph, which runs one `update_cells()` and emits `updated` once. A paint stroke, a fill or a loop of `set_cell()` calls is one pass, so one update, and a frame without a change costs nothing.
+Set `auto_update` on the options and the graph follows its layer. `TileMapLayer` collects every changed cell and handles them once per frame in its own update pass (the pass that calls `_update_cells()`). With `auto_update`, the layer hands that list to the graph, which runs one `update_cells()` and emits `updated` once. A paint stroke, a fill or a loop of `set_cell()` calls is one pass, so one update, and a frame without a change costs nothing. A hidden or disabled layer still updates its graph, so a hidden logic layer works too.
 
 **GDScript**
 ```gdscript
