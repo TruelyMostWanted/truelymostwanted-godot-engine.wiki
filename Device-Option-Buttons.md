@@ -177,27 +177,27 @@ add_child(actions);
 
 ## Picking a voice
 
-- Entries: "Default" (an empty voice id), then the voices of `DisplayServer.tts_get_voices()` whose language starts with `language`: `Microsoft Zira (en_US)`.
+- Entries: "Default" (an empty voice id), then the voices of `DisplayServer.tts_get_voices()` whose language starts with `voice_language`: `Microsoft Zira (en_US)`.
 - The voice id works with `DisplayServer.tts_speak()` and a [TTS persona](Text-To-Speech).
 - With `audio/general/text_to_speech` off, or without text-to-speech on the platform, only "Default" is listed and the button is disabled.
 
 ```gdscript
 var voices := TTSVoiceOptionButton.new()
-voices.language = "en"
+voices.voice_language = "en"
 voices.voice_selected.connect(func(voice: String) -> void: print("Voice: ", voice))
 add_child(voices)
 ```
 
 ```csharp
 var voices = new TtsVoiceOptionButton();
-voices.Language = "en";
+voices.VoiceLanguage = "en";
 voices.VoiceSelected += (voice) => GD.Print("Voice: ", voice);
 AddChild(voices);
 ```
 
 ```cpp
 TTSVoiceOptionButton *voices = memnew(TTSVoiceOptionButton);
-voices->set_language("en");
+voices->set_voice_language("en");
 voices->connect("voice_selected", callable_mp(this, &MyMenu::_on_voice));
 add_child(voices);
 ```

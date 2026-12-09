@@ -17,8 +17,8 @@ A menu that lists the text-to-speech voices of the system. Guide: [Device Option
 
 | Type | Name | Default |
 |---|---|---|
-| String | `language` | `""` |
 | String | `voice` | `""` |
+| String | `voice_language` | `""` |
 
 ## Methods
 
@@ -33,8 +33,8 @@ A menu that lists the text-to-speech voices of the system. Guide: [Device Option
 
 ## Descriptions
 
-- `language`: lists voices whose language starts with it (`"en"` matches `en_US`); empty lists all.
 - `voice`: the selected voice id; empty is "Default"; a voice this system does not have stays listed.
+- `voice_language`: lists voices whose language starts with it (`"en"` matches `en_US`); empty lists all.
 - `is_tts_available()`: `audio/general/text_to_speech` is on and the display server supports text-to-speech; otherwise only "Default" is listed and the button is disabled.
 - `refresh()`: rebuilds the list; does nothing in the editor.
 
