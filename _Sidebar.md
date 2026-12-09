@@ -253,6 +253,7 @@
 - [AudioStreamWAV](Class-AudioStreamWAV)
 - [AudioWaveform](Class-AudioWaveform)
 - [AudioWaveformData](Class-AudioWaveformData)
+- [AudioWaveformTexture](Class-AudioWaveformTexture)
 - [CallableButton](Class-CallableButton)
 - [CallableServer](Class-CallableServer)
 - [Command](Class-Command)

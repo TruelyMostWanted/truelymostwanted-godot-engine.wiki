@@ -2,7 +2,7 @@
 
 Inherits: `RefCounted`
 
-Min/max peaks of an `AudioStream`, generated in the background. Guide: [Audio Waveform](Audio-Waveform).
+Min/max and RMS peaks of an `AudioStream` per channel, generated in the background. `AudioWaveform` and `AudioWaveformTexture` draw them. Guide: [Audio Waveform](Audio-Waveform).
 
 <!-- toc -->
 **Contents**
@@ -30,7 +30,7 @@ Min/max peaks of an `AudioStream`, generated in the background. Guide: [Audio Wa
 
 - `create(stream, frames_per_peak)`: starts the generation; `null` for a `null` stream or `frames_per_peak` below 1.
 - `get_length()`: length in seconds; `0.0` for streams without a length (ready at once, no error).
-- `get_max(from, to)`, `get_min(from, to)`: highest and lowest sample in the range, -1 to 1; `0.0` where nothing is generated yet.
+- `get_max(from, to)`, `get_min(from, to)`: highest and lowest sample of both channels in the range, -1 to 1; `0.0` where nothing is generated yet.
 - `is_ready()`: the generation is done.
 - Threads: a `WorkerThreadPool` task; without threads (Web) about 4 ms per frame on the main thread.
 
