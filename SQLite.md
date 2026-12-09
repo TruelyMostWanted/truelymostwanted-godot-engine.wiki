@@ -60,7 +60,7 @@ UtilityFunctions::print(db->query("SELECT name, price FROM items ORDER BY id;"))
 
 Files ending in `.db`, `.sqlite`, `.sqlite3` or `.db3` load as an `SQLiteDatabase`. Loading only creates the object; `open()` without a path opens the loaded file, and a file in `res://` then always opens read-only. An `SQLiteDatabase` saves only with these four extensions, in the editor and in code; `.tres` and `.res` are refused ("File unrecognized"). A database saved as `.tres` or `.res` before 0.3.1 still loads: open it, then **Save As** `.db` and point its users to the new file. A database file can also be assigned to an exported property.
 
-A new `SQLiteDatabase` (New Resource in the editor) saves only as `.db`, `.sqlite`, `.sqlite3` or `.db3`; `.tres` and `.res` are not offered and `ResourceSaver.save()` refuses them. Saving creates an empty database file; select that file (not the unsaved resource) in the [Data Table dock](Data-Docks#databases) to create tables.
+A new `SQLiteDatabase` (New Resource in the editor) saves only as `.db`, `.sqlite`, `.sqlite3` or `.db3`; `.tres` and `.res` are not offered and `ResourceSaver.save()` refuses them. Saving creates an empty database file; select that file (not the unsaved resource) in the [Data Tables dock](Data-Docks#databases) to create tables.
 
 **GDScript**
 ```gdscript
@@ -392,7 +392,7 @@ See [Data Tables: Key types per format](Data-Tables#key-types-per-format).
 
 - **Limits:** No write-ahead logging (WAL) and no `load_extension()`. No file locks: open each database file through one `SQLiteDatabase` at a time, and use one object from one thread at a time. `res://` and PCK databases are read-only at runtime; the Data Tables dock edits them in the editor only. `SQLiteStatement` stops working when its database is closed. The Database dock can't load BLOBs from files. No row-to-resource mapping or encryption.
 - **Platforms:** All platforms, including the schema API and loading `.db` files as resources. The table overview and the Data Tables dock are editor only; on the Web editor, the dock can't write project files. On the Web the rollback journal is kept in memory and the file in `user://` is written to IndexedDB on every commit, so group writes in transactions. The default Web template is single-threaded. To build without the module: `module_sqlite_enabled=no`.
-- **Related:** [CSV](CSV) (tables edited in a spreadsheet, with the CSV Table dock), [Data Schemas](Data-Schemas), [Path Prefixes](Path-Prefixes), [PCK Packages](PCK-Packages).
+- **Related:** [CSV](CSV) (tables edited in a spreadsheet, with the Data Tables dock), [Data Schemas](Data-Schemas), [Path Prefixes](Path-Prefixes), [PCK Packages](PCK-Packages).
 - Class reference: [SQLiteDatabase](Class-SQLiteDatabase), [SQLiteStatement](Class-SQLiteStatement), [SQLiteColumn](Class-SQLiteColumn).
 - Test project: [`sqlite`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/sqlite)
 

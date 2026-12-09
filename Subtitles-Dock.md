@@ -70,7 +70,7 @@ Times move in milliseconds, the steps that subtitle files store; a segment stays
 
 ## The table
 
-The table is a [`DataTableContainer`](Class-DataTableContainer): one row per segment, one column per segment property, with a search field and undo and redo icon buttons (their tooltips name the shortcut), as in the Data Table dock. Click a cell of a row to edit it. A line break of a text shows as ` / ` in its cell; type ` / ` in a cell for a line break.
+The table is a [`DataTableContainer`](Class-DataTableContainer): one row per segment, one column per segment property, with a search field and undo and redo icon buttons (their tooltips name the shortcut), as in the Data Tables dock. Click a cell of a row to edit it. A line break of a text shows as ` / ` in its cell; type ` / ` in a cell for a line break.
 
 The segment table has its own toolbar with Undo, Redo, **Add Segment**, **Remove Segment**, **Set Start**, **Set End**, **Split**, **Merge** and **Timing**. The toolbar of the dock keeps the file, the stream, **Play**, the time and length, the side panel button and **Save**.
 

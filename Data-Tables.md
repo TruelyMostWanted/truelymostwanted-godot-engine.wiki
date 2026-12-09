@@ -840,7 +840,7 @@ Ref<DataTable> loaded = ResourceLoader::load("user://table.res");
 
 ### In the editor
 
-- A JSON, CSV, YAML, TOML, INI or XML file larger than `filesystem/data_tables/document_limit_mb` (4 MiB) opens in the Data Table dock and loads in the background; it is editable once loaded (a load that failed stays read-only). This applies to the FileSystem dock, Quick Open, Find in Files, File > Open in the Script editor, drag and drop, and restored tabs.
+- A JSON, CSV, YAML, TOML, INI or XML file larger than `filesystem/data_tables/document_limit_mb` (4 MiB) opens in the Data Tables dock and loads in the background; it is editable once loaded (a load that failed stays read-only). This applies to the FileSystem dock, Quick Open, Find in Files, File > Open in the Script editor, drag and drop, and restored tabs.
 - FileSystem > "Open as Text" opens it there too, with a note that the file is too large for the text editor.
 - Such files are editable and save in the background: see [Undo, redo and editing large files](#undo-redo-and-editing-large-files).
 

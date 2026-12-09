@@ -42,7 +42,7 @@ You no longer list translations under **Localization > Legacy Translations**; th
 
 The game's texts are in `ui.csv`, built on [Localization Catalogs](Localization-Catalogs#the-source-file): `menu.play`, `menu.quit`, `npc.greeting` with the placeholder `{player_name}` and the plural `enemy.count`, in English and German.
 
-![CSV Table dock with ui.csv: keys menu.play, menu.quit, npc.greeting, enemy.count; columns en and de](images/Localization-Catalogs/csv-table-dock-ui.png)
+![Data Tables dock with ui.csv: keys menu.play, menu.quit, npc.greeting, enemy.count; columns en and de](images/Localization-Catalogs/csv-table-dock-ui.png)
 
 Any catalog format works: `.lcat`, `.tres`, CSV, JSON, YAML, TOML, INI and XML. The server only takes `TextLocalizationCatalog`s; resource catalogs in the same list are skipped.
 

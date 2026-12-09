@@ -36,7 +36,7 @@ Double-click `resources/units.csv`: it opens in the script editor, and the **CSV
 
 The **CSV Table** dock shows the same data as a table. With the schema, `class` is an option list, `ranged` a check box, and cells the schema rejects are red with the message as tooltip. A value that is no option or no `bool`, such as `unknown` and `maybe` in the `ghost` row, stays a text cell, so one click doesn't overwrite it.
 
-![CSV Table dock of units.csv: columns name, class, hp, ranged; the ghost row shows unknown, 500 and maybe in red text cells](images/CSV/csv-table-dock.png)
+![Data Tables dock of units.csv: columns name, class, hp, ranged; the ghost row shows unknown, 500 and maybe in red text cells](images/CSV/csv-table-dock.png)
 
 Both editors stay in sync, and every table edit is one undo step:
 
@@ -412,7 +412,7 @@ See [Data Tables: Key types per format](Data-Tables#key-types-per-format).
 ## Further
 
 - **Limits:** cells are text; types come from a schema. A table resource fits only one typed array of flat records. The dock pages instead of scrolling, has no find, no frozen key column and no row moving, and edits cells that are not `bool` or enum as text.
-- **Platforms:** the `CSV` class, `validate()`, `validate_translation()`, `get_cells()` and `set_cells()` work everywhere, including the Web export. The CSV Table dock is editor only. `res://` is read-only in exported games; save to `user://` (IndexedDB on the Web).
+- **Platforms:** the `CSV` class, `validate()`, `validate_translation()`, `get_cells()` and `set_cells()` work everywhere, including the Web export. The Data Tables dock is editor only. `res://` is read-only in exported games; save to `user://` (IndexedDB on the Web).
 - **Related:** [Data Schemas](Data-Schemas), [SQLite](SQLite) (for tables the game writes a lot), [Text Serialization](Text-Serialization).
 - Class reference: [CSV](Class-CSV), [CSVReader](Class-CSVReader), [TextDataFile](Class-TextDataFile), [SerializerOptions](Class-SerializerOptions), [DataTableSchema](Class-DataTableSchema), [DataTableValidation](Class-DataTableValidation).
 - Test project: [`csv`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/csv)

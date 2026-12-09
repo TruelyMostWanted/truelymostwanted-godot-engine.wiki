@@ -6,6 +6,8 @@ Ready-made menus for an options screen and for tools: the input device of the fi
 - With `apply_to_settings = true` a choice goes into the [settings servers](Settings-Servers) (saved, applied on the next start) and the button follows them.
 - Class reference: [Class-InputDeviceOptionButton](Class-InputDeviceOptionButton), [Class-ScreenOptionButton](Class-ScreenOptionButton), [Class-ResolutionOptionButton](Class-ResolutionOptionButton), [Class-GPUOptionButton](Class-GPUOptionButton), [Class-WindowOptionButton](Class-WindowOptionButton), [Class-InputActionOptionButton](Class-InputActionOptionButton), [Class-TTSVoiceOptionButton](Class-TTSVoiceOptionButton).
 
+![The option buttons in a running scene: audio device, screen, resolution, GPU, window, input action, input device, voice (disabled: no voices) and locale](images/Device-Option-Buttons/option-buttons-running.png)
+
 <!-- toc -->
 **Contents**
 
@@ -21,8 +23,6 @@ Ready-made menus for an options screen and for tools: the input device of the fi
 10\. [Platforms](#platforms)<br>
 11\. [Test project](#test-project)
 <!-- /toc -->
-
-![The option buttons in a running scene: audio device, screen, resolution, GPU, window, input action, input device, voice (disabled: no voices) and locale](images/Device-Option-Buttons/option-buttons-running.png)
 
 ## Picking the input device
 

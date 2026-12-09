@@ -45,6 +45,7 @@ Both docks show a container in the same virtualized table control, so a file wit
 | File | Opens in | On double-click |
 |---|---|---|
 | CSV with data, translation CSV, localization catalog | Data Tables | yes |
+| `Statistics` or `Achievements` resource (`.tres`) | Data Tables | yes |
 | JSON, YAML, TOML with an array of records that share a key | Data Tables | yes |
 | XML with at least two elements of one tag | Data Tables | yes |
 | Any other JSON, YAML, TOML, INI or XML file | Data Tree | yes |

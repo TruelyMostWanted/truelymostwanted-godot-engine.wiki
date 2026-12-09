@@ -8,7 +8,7 @@ The examples use the files of the format guides: `units.csv` and `units_schema.t
 **Contents**
 
 1\. [The schema in the Inspector](#the-schema-in-the-inspector)<br>
-2\. [Live errors and the CSV Table dock](#live-errors-and-the-csv-table-dock)<br>
+2\. [Live errors and the Data Tables dock](#live-errors-and-the-data-tables-dock)<br>
 3\. [The file](#the-file)<br>
 4\. [Using the API](#using-the-api)<br>
 5\. [Lines, options and the result](#lines-options-and-the-result)<br>
@@ -45,7 +45,7 @@ A schema is a resource. Create a `DataTableSchema` in the FileSystem dock (**Cre
 
 **Extra Fields** decides what happens with keys that are no field: **Reject** (default, catches typos), **Allow**, or **Match Template**, which checks each of them with **Extra Field Template** (one schema for every section of an INI file). **File Patterns** says which files the schema describes.
 
-## Live errors and the CSV Table dock
+## Live errors and the Data Tables dock
 
 List the schema in **Project Settings > Filesystem > Data > Schema Files** (`filesystem/data_tables/schema_files`) and give it **File Patterns** that match the file (globs such as `res://csv/resources/units*.csv`). The first listed schema whose patterns match an open file is used, so the order of the list decides between overlapping patterns.
 
@@ -61,7 +61,7 @@ Now the script editor checks `units.csv` on its idle timer (`text_editor/complet
 
 The **CSV Table** dock uses the same schema: `bool` fields are check boxes, enum fields option lists, and rejected cells are red with the message as tooltip. A value that fits neither (`unknown`, `maybe`) stays text, so you see what is wrong.
 
-![CSV Table dock of units.csv: the ghost row shows unknown, 500 and maybe in red text cells](images/Data-Schemas/csv-table-dock.png)
+![Data Tables dock of units.csv: the ghost row shows unknown, 500 and maybe in red text cells](images/Data-Schemas/csv-table-dock.png)
 
 Two editor settings keep big files fast: above `text_editor/data_files/schema_validation_max_size_mb` (2) only parse errors are checked, above `text_editor/data_files/live_parse_max_size_mb` (10) nothing is checked while typing.
 
@@ -516,8 +516,8 @@ Fields are optional (the formats omit default values) and extra fields are allow
 ## Further
 
 - **Limits:** line numbers of INI, JSON, TOML, YAML and XML issues are best effort; CSV lines are exact. `Object`, `RID`, `Callable` and `Signal` can't be field types. `unique` compares values within one list of records, not across files. Messages are in English. The editor uses only the first matching schema per file, and the size caps above.
-- **Platforms:** `DataTableSchema`, `DataTableColumn`, `DataTableValidation` and `validate()` work everywhere, including the Web export: pure data code, no threads, no file access. The live check, the highlighters and the CSV Table dock are editor only. A compiled `pattern` is created on first use, so validate from one thread at a time per schema.
-- **Related:** [CSV](CSV) (CSV Table dock, typed rows, translation checks), [JSON](JSON), [INI](INI), [XML](XML), [TOML](TOML), [YAML](YAML), [Text Serialization](Text-Serialization).
+- **Platforms:** `DataTableSchema`, `DataTableColumn`, `DataTableValidation` and `validate()` work everywhere, including the Web export: pure data code, no threads, no file access. The live check, the highlighters and the Data Tables dock are editor only. A compiled `pattern` is created on first use, so validate from one thread at a time per schema.
+- **Related:** [CSV](CSV) (Data Tables dock, typed rows, translation checks), [JSON](JSON), [INI](INI), [XML](XML), [TOML](TOML), [YAML](YAML), [Text Serialization](Text-Serialization).
 - Test project: [`data-schemas`](https://github.com/TruelyMostWanted/godot-custom-build-project/tree/main/guides/data-schemas)
 - Class reference: [DataTableSchema](Class-DataTableSchema), [DataTableColumn](Class-DataTableColumn), [DataTableValidation](Class-DataTableValidation), [DataTableValidationOptions](Class-DataTableValidationOptions), [TextDataFile](Class-TextDataFile).
 

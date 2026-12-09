@@ -43,7 +43,7 @@ A set of `Achievement` definitions of a game, loaded into `AchievementsServer`. 
 - `get_prefixed_id`: returns `local_id` with the prefix `id`, or `local_id` itself if `id` is empty.
 - `parse_json`: fills the resource from the JSON text of an `achievements.json`: `id`, `priority` and `entries`. Returns `ERR_PARSE_ERROR` for text that is no JSON object.
 - `set_from_data_table`: replaces `entries` with the rows of the table (`id` required). `conditions` is text, `<statistic id> <op> <value>` with `;` between conditions and `==`, `!=`, `<`, `<=`, `>`, `>=`. A condition text or icon that cannot be read keeps the old value of that cell and the result is `ERR_PARSE_ERROR`; a missing `id` column, a doubled `id` or a bad `match_mode` returns `ERR_INVALID_DATA` without a change.
-- `to_data_table`: returns a copy as a table, one row per achievement: `id`, `display_name`, `description`, `icon`, `icon_locked`, `hidden`, `hidden_text`, `category`, `order`, `match_mode`, `conditions`. The Data Table dock opens the resource through it.
+- `to_data_table`: returns a copy as a table, one row per achievement: `id`, `display_name`, `description`, `icon`, `icon_locked`, `hidden`, `hidden_text`, `category`, `order`, `match_mode`, `conditions`. The Data Tables dock opens the resource through it.
 - `to_json`: returns the resource as JSON text that `parse_json` reads back.
 
 ## Example

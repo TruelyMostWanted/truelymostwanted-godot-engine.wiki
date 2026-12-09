@@ -43,7 +43,7 @@ A set of `Statistic` definitions of a game, loaded into `StatisticsServer`. See 
 - `get_prefixed_id`: returns `local_id` with the prefix `id`, or `local_id` itself if `id` is empty.
 - `parse_json`: fills the resource from the JSON text of a `statistics.json`: `id`, `priority` and `entries`. Returns `ERR_PARSE_ERROR` for text that is no JSON object.
 - `set_from_data_table`: replaces `entries` with the rows of the table (columns as in `to_data_table`; `id` required). A row with the `id` of an existing `Statistic` updates it. Returns `ERR_INVALID_DATA` without a change for a missing `id` column, a doubled `id` or a `value_type` other than `int`/`float`.
-- `to_data_table`: returns a copy as a table, one row per statistic: `id`, `display_name`, `description`, `value_type`, `default_value`, `min_value`, `max_value`, `step`, `increment_only`. An open limit has no cell. The Data Table dock opens the resource through it.
+- `to_data_table`: returns a copy as a table, one row per statistic: `id`, `display_name`, `description`, `value_type`, `default_value`, `min_value`, `max_value`, `step`, `increment_only`. An open limit has no cell. The Data Tables dock opens the resource through it.
 - `to_json`: returns the resource as JSON text that `parse_json` reads back.
 
 ## Example

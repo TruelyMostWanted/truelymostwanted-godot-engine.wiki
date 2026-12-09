@@ -14,7 +14,7 @@ Achievements, save files and HUD labels read these numbers.
 5\. [Read the state](#read-the-state)<br>
 6\. [React to changes](#react-to-changes)<br>
 7\. [Sync with a store](#sync-with-a-store)<br>
-8\. [Edit in the Data Table dock](#edit-in-the-data-table-dock)<br>
+8\. [Edit in the Data Tables dock](#edit-in-the-data-tables-dock)<br>
 9\. [Saving](#saving)<br>
 10\. [Controls](#controls)<br>
 11\. [Platforms](#platforms)<br>
@@ -279,7 +279,7 @@ C++ (GDExtension):
 StatisticsServer::get_singleton()->sync_value(id, value);
 ```
 
-## Edit in the Data Table dock
+## Edit in the Data Tables dock
 
 Double-click a `Statistics` resource (`.tres`) in the FileSystem dock to edit all statistics as one table, one row per statistic. The Inspector stays the place for a single entry.
 

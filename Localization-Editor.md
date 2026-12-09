@@ -39,7 +39,7 @@ enemy.count,enemy.count.plural,plural,{count} enemy,{count} Gegner,{count} ennem
 
 The table has a column for the key, the context and the plural key (in a resource catalog: the expected resource type), one column per locale and one per translator note column such as `_notes`. A key with plural forms has child rows: the row of the key holds the first form, the child rows `form 1`, `form 2`, ... the others. Which forms a locale needs follows its plural rule.
 
-![CSV Table dock in catalog mode: columns key, context, plural key, en, de, fr and a notes column; the row enemy.count has a child row for the second plural form, two fr cells are red](images/Localization-Editor/csv-table-catalog.png)
+![Data Tables dock in catalog mode: columns key, context, plural key, en, de, fr and a notes column; the row enemy.count has a child row for the second plural form, two fr cells are red](images/Localization-Editor/csv-table-catalog.png)
 
 ## Edit in the table
 

@@ -30,7 +30,7 @@ This page follows one small game UI: a main menu with **Play** and **Quit**, an 
 
 The same file in the **CSV Table** dock ([CSV](CSV)) is easier to fill for translators. Row 5 has no key: it is the second plural form of `enemy.count`.
 
-![CSV Table dock with ui.csv: columns keys, ?plural, _notes, en and de; row 5 holds "{count} enemies" and "{count} Gegner"](images/Localization-Catalogs/csv-table-dock-ui.png)
+![Data Tables dock with ui.csv: columns keys, ?plural, _notes, en and de; row 5 holds "{count} enemies" and "{count} Gegner"](images/Localization-Catalogs/csv-table-dock-ui.png)
 
 Godot imports every `.csv` as a translation by default. Select `ui.csv` in the FileSystem dock and set **Import As** to **Keep File (exported as is)** in the Import dock, so the catalog reads the file itself, also in the exported game. The FileSystem context menu entry **Use as Text Localization Catalog** does this for you and adds the file to a catalog manifest ([Localization Editor](Localization-Editor#use-a-data-file-as-a-catalog)).
 
@@ -44,7 +44,7 @@ Loaded, the CSV becomes a `TextLocalizationCatalog`. Saved as `ui.lcat` (see [th
 
 ![Inspector of ui.lcat: Key Count 4, Locales en and de, Summary "4 of 4 translated, 0 missing" for En and De](images/Localization-Catalogs/insp-ui-lcat.png)
 
-The Inspector only summarises the catalog. You edit its rows in the CSV Table dock, see [Localization Editor](Localization-Editor).
+The Inspector only summarises the catalog. You edit its rows in the Data Tables dock, see [Localization Editor](Localization-Editor).
 
 ### As a table
 

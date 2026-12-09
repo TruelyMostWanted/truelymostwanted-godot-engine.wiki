@@ -15,7 +15,7 @@ It builds on [Statistics](Statistics): conditions read `StatisticsServer` values
 4\. [Unlock and progress](#unlock-and-progress)<br>
 5\. [Signals](#signals)<br>
 6\. [Store sync](#store-sync)<br>
-7\. [Edit in the Data Table dock](#edit-in-the-data-table-dock)<br>
+7\. [Edit in the Data Tables dock](#edit-in-the-data-tables-dock)<br>
 8\. [Saving](#saving)<br>
 9\. [Controls](#controls)<br>
 10\. [Translation](#translation)<br>
@@ -241,7 +241,7 @@ Ref<AchievementState> state = AchievementsServer::get_singleton()->get_state("gd
 - Unlocks that come from the store go in through `sync_unlock(id, time)`. The signal then has `from_sync = true`, so the app does not send them back.
 - An unlock caused by a synced statistic has `from_sync = false`: the app reports it; store unlocks do not mind a repeat.
 
-## Edit in the Data Table dock
+## Edit in the Data Tables dock
 
 Double-click an `Achievements` resource (`.tres`) in the FileSystem dock to edit all achievements as one table, one row per achievement. Columns: `id`, `display_name`, `description`, `icon`, `icon_locked` (`res://` paths), `hidden`, `hidden_text`, `category`, `order`, `match_mode` (`all` or `any`) and `conditions`.
 
@@ -254,7 +254,7 @@ games_played >= 1; meatpack/kills > 10
 ![The Data Tables dock with an Achievements resource, one row per achievement](images/Achievements/data-tables-achievements.png)
 
 - An empty cell means no conditions.
-- A text that does not parse keeps the old conditions of that row and prints an error; the other cells are applied. The same holds for an icon path that does not load. In the Data Table dock the cell shows the kept value again, and the status bar says why.
+- A text that does not parse keeps the old conditions of that row and prints an error; the other cells are applied. The same holds for an icon path that does not load. In the Data Tables dock the cell shows the kept value again, and the status bar says why.
 - A new achievement whose conditions do not parse is not added until the text parses; `set_from_data_table()` returns `ERR_PARSE_ERROR` and prints an error.
 - A row with the `id` of an existing achievement updates it; a row without `id` is skipped, so new empty rows wait for their `id`; empty cells are empty texts; a `match_mode` other than `all` or `any` and a doubled `id` are refused. The dock reports an `id` that is in two rows as an issue.
 
