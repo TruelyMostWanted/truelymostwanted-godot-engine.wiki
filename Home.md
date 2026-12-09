@@ -91,7 +91,7 @@ New here? [Go fork yourself](Go-Fork-Yourself), [build locally](How-To-Build-Loc
 
 ## Guide: New Features
 
-One guide per topic: what the feature is for, how it works, and tasks with code in GDScript, C# and C++. The [Features overview](Features-Overview) lists every feature in one line.
+One guide per topic: what the feature is for, how it works, and tasks with code in GDScript, C# and C++. The [Features overview](Features-Overview) lists every feature in one line; What's New pages per version: [0.3.1](Whats-New-0.3.1), [0.3.0](Whats-New-0.3.0), [0.2.2](Whats-New-0.2.2), [0.2.1](Whats-New-0.2.1), [0.2.0](Whats-New-0.2.0), [0.1.0](Whats-New-0.1.0).
 
 ### Paths and files
 

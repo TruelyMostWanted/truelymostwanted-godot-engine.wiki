@@ -49,6 +49,13 @@
 ### Guide: New Features
 
 - [Features overview](Features-Overview)
+  - What's New:
+    - [0.3.1](Whats-New-0.3.1)
+    - [0.3.0](Whats-New-0.3.0)
+    - [0.2.2](Whats-New-0.2.2)
+    - [0.2.1](Whats-New-0.2.1)
+    - [0.2.0](Whats-New-0.2.0)
+    - [0.1.0](Whats-New-0.1.0)
 
 **Paths and files**
 - [Path prefixes](Path-Prefixes)
