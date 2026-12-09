@@ -26,17 +26,39 @@ Texts with context, plurals and placeholders from [TextLocalizationCatalog](Clas
 
 ## Description
 
-`TextLocalizationServer` returns texts for the current locale from the [TextLocalizationCatalog](Class-TextLocalizationCatalog) layers added to it. It replaces `TranslationServer` for game code. Catalogs, layer priorities, the locale API and the signals `locale_changed`, `locale_loaded` and `catalogs_changed` come from the base class [LocalizationServer](Class-LocalizationServer); the catalogs listed in the project settings `internationalization/localization/catalogs` and `external_catalogs` are loaded at startup.
+[TextLocalizationServer](Class-TextLocalizationServer) is the text server of the localization system and replaces [TranslationServer](Class-TranslationServer) for game code. It reads [TextLocalizationCatalog](Class-TextLocalizationCatalog)s (see [LocalizationServer](Class-LocalizationServer) for layers, priorities and the locale chain).
 
-A text is found by key and optional context. A text of a more specific locale wins (`de_DE` before `de` before the fallback locale), then the higher layer priority, then the catalog added later. If no text exists, `translate()` returns the key, so source texts work as keys. An empty text counts as missing.
+On a locale or catalog change it builds one resolved column for the active locale chain: one text per key. `translate()` is then one hash lookup and one array read, `translate_id()` one array read. Texts are [String](https://docs.godotengine.org/en/stable/classes/class_string.html)s, not [StringName](https://docs.godotengine.org/en/stable/classes/class_stringname.html)s.
 
-**Placeholders:** `{name}` placeholders are filled through [TextInsertionServer](Class-TextInsertionServer) only when `args` is given. The parsed template of a text is cached. Without `args`, a translation is one hash lookup and one array read. For values that are the same in all texts, use `TextInsertionServer.insert(translate(key))`.
+**tr() keeps working:** while the server has catalogs, one adapter [Translation](https://docs.godotengine.org/en/stable/classes/class_translation.html) per channel domain answers `Object.tr()`, [`Node.atr()`](https://docs.godotengine.org/en/latest/classes/class_node.html#class-node-method-atr), [`Node.auto_translate_mode`](https://docs.godotengine.org/en/latest/classes/class_node.html#class-node-property-auto-translate-mode), [`TranslationServer.translate()`](Class-TranslationServer#translate) and their plural forms from the same column, for the keys of that channel: the catalogs of the `interface` channel in the main [TranslationDomain](https://docs.godotengine.org/en/stable/classes/class_translationdomain.html), those of `subtitles` in the domain `"subtitles"` (nodes with `Object.set_translation_domain()` `"subtitles"`), and so on. Pseudolocalization and POT generation work as before.
 
-**Plurals:** with `count` of 0 or more, the plural form is chosen with the plural rule of the locale that provides the text. `count` of -1 returns the first form.
+**Channels:** every key is translated in the locale of its channel ([`TranslationServer.get_locale_for()`](Class-TranslationServer#get_locale_for)); a change of one channel rebuilds only its keys.
 
-**tr() adapter:** while the server has catalogs, an adapter `Translation` in the main translation domain answers `tr()`, `atr()`, `TranslationServer.translate()`, auto translate of controls, pseudolocalization and POT generation from the same data. `TranslationServer` itself is deprecated for game code and remains functional.
+**Missing texts:** a key without a text in the chain returns the key itself. In debug builds `key_missing` is emitted once per key and locale.
 
-**Note:** `translate()`, `translate_id()`, `translate_for_locale()`, the reverse lookup and `has_translation()` can be called from any thread. Catalog changes run on the main thread.
+**Placeholders:** when `args` is not empty, `{name}` placeholders are filled with [`TextInsertionServer.insert_template()`](Class-TextInsertionServer#insert_template); the parsed template is cached per key. Without `args` the text is returned as it is (use [`TextInsertionServer.insert()`](Class-TextInsertionServer#insert) to fill global values).
+
+**GDScript**
+```gdscript
+var title = TextLocalizationServer.translate(&"MENU_TITLE")
+var open = TextLocalizationServer.translate(&"OPEN", &"door")
+var apples = TextLocalizationServer.translate(&"APPLES", &"", count, { "n": count })
+
+# Hot code: look the key up once, then translate by id.
+var gold_id = TextLocalizationServer.get_key_id(&"HUD_GOLD")
+label.text = TextLocalizationServer.translate_id(gold_id, -1, { "gold": gold })
+```
+
+**C#**
+```csharp
+string title = TextLocalizationServer.Translate("MENU_TITLE");
+string open = TextLocalizationServer.Translate("OPEN", "door");
+string apples = TextLocalizationServer.Translate("APPLES", "", count, new Godot.Collections.Dictionary { { "n", count } });
+
+// Hot code: look the key up once, then translate by id (no StringName conversion per call).
+int goldId = TextLocalizationServer.GetKeyId("HUD_GOLD");
+label.Text = TextLocalizationServer.TranslateId(goldId, -1, new Godot.Collections.Dictionary { { "gold", gold } });
+```
 
 ## Tutorials
 

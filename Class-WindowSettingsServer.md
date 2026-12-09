@@ -382,7 +382,7 @@ Sets [`WindowSettings.content_scale_stretch`](Class-WindowSettings#content_scale
 ### set_gpu_index
 `void` **set_gpu_index**(index: `int`)
 
-Sets [`WindowSettings.gpu_index`](Class-WindowSettings#gpu_index) and stores the name of that adapter in [`WindowSettings.gpu_name`](Class-WindowSettings#gpu_name) (empty without a `RenderingDevice`). Read once while the game starts, so it needs a restart (`restart_required`). At the start the index is used only if the adapter still has that name and can present to the window; otherwise the GPU is chosen automatically.
+Sets [`WindowSettings.gpu_index`](Class-WindowSettings#gpu_index) and stores the name of that adapter in [`WindowSettings.gpu_name`](Class-WindowSettings#gpu_name) (empty without a `RenderingDevice`). Read once while the game starts, so it needs a restart (`restart_required`). At the start the adapter at that index is used. After the DisplayServer is created, the server compares the adapter in use (`RenderingDevice.get_device_name()`) with the stored name; on a mismatch it prints a warning, sets `gpu_index` back to `-1` and saves the settings, so the next start chooses automatically. An empty stored name skips the check; the Compatibility renderer and the Web have no `RenderingDevice` and no check.
 
 ### set_hdr_max_luminance
 `void` **set_hdr_max_luminance**(luminance: `float`)

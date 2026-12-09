@@ -69,7 +69,7 @@ add_child(input);
 
 ## Saving the choice
 
-- `apply_to_settings = true` sets `AudioDeviceSettingsServer.output_device` or `input_device` (saved, applied on the next start).
+- `apply_to_settings = true` sets `AudioDeviceSettings.output_device` or `input_device` through `AudioDeviceSettingsServer` (saved, applied on the next start).
 - The button follows the settings when they change.
 - If the settings refuse a name, the button shows the device that is active.
 

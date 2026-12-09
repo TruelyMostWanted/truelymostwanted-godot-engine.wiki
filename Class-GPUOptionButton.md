@@ -35,7 +35,7 @@ A menu that lists the GPUs of the system for the next start. Guide: [Device Opti
 
 - `GPU_INDEX_AUTOMATIC` = -1: the "Automatic" entry.
 - `apply_to_settings`: selecting sets `WindowSettings.gpu_index` (saved, used from the next start, reported in `restart_required`); the button follows `gpu_index_changed`.
-- `gpu_index`: `GPU_INDEX_AUTOMATIC` or an adapter index; an adapter that is gone stays listed. At the next start a stored adapter whose name changed falls back to automatic selection.
+- `gpu_index`: `GPU_INDEX_AUTOMATIC` or an adapter index; an adapter that is gone stays listed. At a start where the adapter in use does not have the stored name, `WindowSettingsServer` prints a warning and sets `gpu_index` back to automatic for the next start.
 - `get_adapter_names()`: adapter names in index order; empty on Compatibility, the Web and headless (the button is then disabled).
 - `refresh()`: rebuilds the list; does nothing in the editor.
 

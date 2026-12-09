@@ -20,20 +20,26 @@ A text file that is parsed into `data`. It replaces the former `TextDataFile`. I
 &emsp;6.2\. [encode_to_text](#encode_to_text)<br>
 &emsp;6.3\. [get_parsed_text](#get_parsed_text)<br>
 &emsp;6.4\. [get_recognized_extensions](#get_recognized_extensions)<br>
-&emsp;6.5\. [get_save_text](#get_save_text)<br>
-&emsp;6.6\. [is_recognized_path](#is_recognized_path)<br>
-&emsp;6.7\. [load](#load)<br>
-&emsp;6.8\. [parse](#parse)<br>
-&emsp;6.9\. [save](#save)<br>
-&emsp;6.10\. [set_text](#set_text)<br>
-&emsp;6.11\. [validate](#validate)
+&emsp;6.5\. [load](#load)<br>
+&emsp;6.6\. [parse](#parse)<br>
+&emsp;6.7\. [save](#save)<br>
+&emsp;6.8\. [set_text](#set_text)<br>
+&emsp;6.9\. [validate](#validate)
 <!-- /toc -->
 
 ## Description
 
-`TextDataFile` is the base of the data formats. Its `data` is a `Variant` (`Dictionary`, `Array` or a value, depending on the class). [parse](#parse) reads a text into `data`, [encode_to_text](#encode_to_text) writes `data` as text. [set_text](#set_text) parses the text and keeps it. [validate](#validate) checks `data` against a [DataTableSchema](Class-DataTable).
+[TextDataFile](Class-TextDataFile) holds the parsed `data` of one text file. It is the abstract base of [INI](Class-INI), [CSV](Class-CSV), [XML](Class-XML), [TOML](Class-TOML) and [YAML](Class-YAML) and of formats added by modules or extensions; use one of those classes. Like [JSON](Class-JSON), these classes are [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)s: `load("res://x.ini")` of a plain file returns the format resource, while files with a `$type` marker load as the serialized resource. Plain files load with the project default options.
 
-Each class has its own extensions, see [get_recognized_extensions](#get_recognized_extensions). See [Guide: Text Files](Text-Files).
+[TextDataFile](Class-TextDataFile) is the text document of a data file, nothing else: `parse()` with the kept text, the error with line and column, [`TextFile.load()`](Class-TextFile#load) and [`TextFile.save()`](Class-TextFile#save), `validate()` and the file extensions. It holds no data model shared by the formats. Each format class gives `data` its own type ([CSV](Class-CSV): [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of rows, [INI](Class-INI), [XML](Class-XML) and [TOML](Class-TOML): [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html), [YAML](Class-YAML): any value) and has its own API to read and edit it, such as [`CSV.get_cell()`](Class-CSV#get_cell), [`INI.set_value()`](Class-INI#set_value), [`XML.get_root()`](Class-XML#get_root), [`TOML.get_value()`](Class-TOML#get_value) or [`YAML.get_value()`](Class-YAML#get_value). The loaders, the text editor and the serializer treat all formats alike through this class; the editor has an inspector per format, and docks by use: the Data Tree dock for the structure of every format and the Data Tables dock shared by every format with a table (translation CSVs included). [JSON](Class-JSON) is not a [TextDataFile](Class-TextDataFile), but works the same way.
+
+`parse()` reads text into `data`. With `keep_text`, the text is kept (also if it has errors, like `data` after `parse()`) and written back as it is on save while `data` is unchanged, so comments and formatting survive. The editor keeps the text of files it opens; exported games do not, to save memory.
+
+The instance methods [`TextFile.load()`](Class-TextFile#load) and [`TextFile.save()`](Class-TextFile#save) work like `ConfigFile.load()` and `ConfigFile.save()`: they do not use the resource cache and do not set `Resource.resource_path`. In exported games `res://` is read-only, so save to `user://`.
+
+Changing the data (in the inspector, by setting `data`, or with the editing methods of the subclasses such as [`INI.set_value()`](Class-INI#set_value), [`CSV.set_cell()`](Class-CSV#set_cell) or the writes of [XMLElement](Class-XMLElement)) drops the kept text, so comments and formatting are lost on the next save.
+
+The text options (indentation, delimiter, ...) are properties of the format classes themselves, for example [`CSV.delimiter`](Class-CSV#delimiter) or [`JSON.indent`](Class-JSON#indent), not of this class.
 
 **GDScript**
 ```gdscript
@@ -76,13 +82,11 @@ String text = json->encode_to_text();
 |---|---|
 | `Error` | [parse](#parse)(text: `String`, keep_text: `bool` = `false`) |
 | `String` | [encode_to_text](#encode_to_text)() const |
-| `Error` | [get_save_text](#get_save_text)(text: `String`, error: `String`) const |
 | `String` | [get_parsed_text](#get_parsed_text)() const |
 | `void` | [set_text](#set_text)(text: `String`) |
 | `void` | [clear](#clear)() |
 | `DataTableValidation` | [validate](#validate)(schema: `DataTableSchema`, options: `DataTableValidationOptions` = `null`) const |
 | `PackedStringArray` | [get_recognized_extensions](#get_recognized_extensions)() const |
-| `bool` | [is_recognized_path](#is_recognized_path)(path: `String`) const |
 | `Error` | [load](#load)(path: `String`) |
 | `Error` | [save](#save)(path: `String`) |
 
@@ -116,16 +120,6 @@ Returns the text that was last parsed or set. Use it to see the text the user wr
 `PackedStringArray` **get_recognized_extensions**() const
 
 Returns the extensions this class reads and writes, for example `[".cfg"]` for [CFG](Class-CFG).
-
-### get_save_text
-`Error` **get_save_text**(text: `String`, error: `String`) const
-
-Returns the text that [save](#save) writes. The kept text is used when `data` is unchanged.
-
-### is_recognized_path
-`bool` **is_recognized_path**(path: `String`) const
-
-Returns `true` if the extension of `path` is one of [get_recognized_extensions](#get_recognized_extensions).
 
 ### load
 `Error` **load**(path: `String`)

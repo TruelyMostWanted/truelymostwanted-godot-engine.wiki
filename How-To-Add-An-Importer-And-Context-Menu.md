@@ -52,7 +52,7 @@ Models: the **WAV importer** with the fork's `info/` options (#363), the **CSV D
 | Importer of a module | [`modules/`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/tree/truely-godot-engine/modules) `<name>/editor/` |
 | Options shared by importers | next to the runtime class: [`scene/resources/audio/audio_stream_tags.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/scene/resources/audio/audio_stream_tags.cpp) |
 | Importer registration | `EditorNode::EditorNode()` in [`editor/editor_node.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/editor/editor_node.cpp), or the module's `register_types.cpp` |
-| Context menu plugin | the file of its dock, e.g. [`editor/data/data_tables_editor.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/editor/data/data_tables_editor.cpp) |
+| Context menu plugin | the file of its dock, e.g. [`editor/data/data_table_editor.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/editor/data/data_table_editor.cpp) |
 | Context menu registration | constructor of the `EditorPlugin` |
 
 - All of it is editor-only code. It never ends up in an exported game.

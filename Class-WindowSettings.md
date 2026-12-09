@@ -141,7 +141,7 @@ Whether the root window scales by fractional or by integer factors (`Window.cont
 - `void set_gpu_index(value: int)`
 - `int get_gpu_index()`
 
-The GPU used from the next start: an index of the adapter list of the Forward+ and Mobile renderers ([`GPUOptionButton`](Class-GPUOptionButton) lists it). `-1` (the default) chooses automatically. `Main` reads the value once, after `SettingsServer.APPLY_PHASE_PRE_DISPLAY` and before the `RenderingDevice` exists, so a change needs a restart (`SETTING_FLAG_RESTART_REQUIRED`). The `--gpu-index` command line argument wins. No effect on the Compatibility renderer and on the Web. The index is used only while the adapter at that index still has the name [`gpu_name`](#gpu_name) and can present to the window; otherwise the GPU is chosen automatically (the adapter order can change after a driver, API or hardware change).
+The GPU used from the next start: an index of the adapter list of the Forward+ and Mobile renderers ([`GPUOptionButton`](Class-GPUOptionButton) lists it). `-1` (the default) chooses automatically. `Main` reads the value once, after `SettingsServer.APPLY_PHASE_PRE_DISPLAY` and before the `RenderingDevice` exists, so a change needs a restart (`SETTING_FLAG_RESTART_REQUIRED`). The `--gpu-index` command line argument wins. No effect on the Compatibility renderer and on the Web. The adapter at that index is used for this start. `WindowSettingsServer` then compares the adapter in use with [`gpu_name`](#gpu_name); on a mismatch (the adapter order can change after a driver or hardware change) it prints a warning, sets the index back to `-1` and saves the settings, so the next start chooses automatically.
 
 ### gpu_name
 `String` **gpu_name** = `""`
