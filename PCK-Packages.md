@@ -46,7 +46,7 @@ Create a description with **New Resource... > PCKPackage**, or select a `.tres` 
 3. Select rows and press the trash button to remove them. Drop files onto **Removals** to hide them from earlier packs.
 4. Undo with Ctrl+Z; save the description with Ctrl+S. Moving a source file in the FileSystem dock updates the `source_path` of the file in one undo step.
 
-In the Inspector, **Build Pack...** asks for the `.pck` path and a key and builds the pack. **Use Key from Export Preset** takes the preset's key; the key is not stored. An opened `.pck` is read-only in the dock and the Inspector: **Extract...** unpacks it, and **Create Description...** turns it into an editable description.
+**Build Pack...** is in the toolbar of the PCK Package dock and in the Inspector of a description. Both open the same dialog: it asks for the `.pck` path and a key and builds the pack. In the dock the path is proposed for the selected description; another description gets its own path. **Use Key from Export Preset** takes the preset's key; the key is not stored. An opened `.pck` is read-only in the dock and the Inspector: **Extract...** unpacks it, and **Create Description...** turns it into an editable description.
 
 ![Read-only Inspector of an opened .pck: Create Description... button, file list with path, MD5, size and encryption, and the Extract... button](images/PCK-Packages/insp-pck-package.png)
 
