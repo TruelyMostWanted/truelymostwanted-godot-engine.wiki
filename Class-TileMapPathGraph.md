@@ -137,7 +137,7 @@ graph->update_cells(changed);
 
 ### updated()
 
-Emitted after `update_all()`, `update_cells()` and `set_cell_neighbors()`, for example to redraw a debug overlay.
+Emitted after `update_all()`, `update_cells()` and `set_cell_neighbors()`, and once per automatic update with [`auto_update`](Class-TileMapPathGraphOptions#auto_update), for example to redraw a debug overlay.
 
 ## Enumerations
 

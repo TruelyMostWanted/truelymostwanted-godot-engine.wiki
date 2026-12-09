@@ -8,15 +8,18 @@ Find paths on a `TileMapLayer` without writing a graph yourself. `TileMapPathGra
 1\. [How it works](#how-it-works)<br>
 2\. [Grid pathfinding in 6 steps](#grid-pathfinding-in-6-steps)<br>
 3\. [Update the graph when cells change](#update-the-graph-when-cells-change)<br>
-4\. [Diagonal steps and corner cutting](#diagonal-steps-and-corner-cutting)<br>
-5\. [Costs and walls from code](#costs-and-walls-from-code)<br>
-6\. [Neighbor masks (blocked and one-way edges)](#neighbor-masks-blocked-and-one-way-edges)<br>
-7\. [Large maps](#large-maps)<br>
-8\. [Further](#further)<br>
-&emsp;8.1\. [Reference](#reference)<br>
-&emsp;8.2\. [Platforms](#platforms)<br>
-&emsp;8.3\. [Limitations](#limitations)<br>
-9\. [Measurements](#measurements)
+4\. [Keep the graph up to date while painting](#keep-the-graph-up-to-date-while-painting)<br>
+5\. [Diagonal steps and corner cutting](#diagonal-steps-and-corner-cutting)<br>
+6\. [Costs and walls from code](#costs-and-walls-from-code)<br>
+7\. [Neighbor masks (blocked and one-way edges)](#neighbor-masks-blocked-and-one-way-edges)<br>
+&emsp;7.1\. [Paint the exits of a tile in the TileSet editor](#paint-the-exits-of-a-tile-in-the-tileset-editor)<br>
+8\. [Large maps](#large-maps)<br>
+9\. [Further](#further)<br>
+&emsp;9.1\. [Reference](#reference)<br>
+&emsp;9.2\. [Platforms](#platforms)<br>
+&emsp;9.3\. [Limitations](#limitations)<br>
+10\. [Measurements](#measurements)<br>
+&emsp;10.1\. [Automatic update](#automatic-update)
 <!-- /toc -->
 
 ## How it works
@@ -118,6 +121,38 @@ cells.push_back(cell);
 graph->update_cells(cells);
 ```
 
+## Keep the graph up to date while painting
+
+Set `auto_update` on the options and the graph follows its layer. `TileMapLayer` collects every changed cell and handles them once per frame in its own update pass (the pass that calls `_update_cells()`). With `auto_update`, the layer hands that list to the graph, which runs one `update_cells()` and emits `updated` once. A paint stroke, a fill or a loop of `set_cell()` calls is one pass, so one update, and a frame without a change costs nothing.
+
+**GDScript**
+```gdscript
+options.auto_update = true
+ground.set_cell(Vector2i(4, 2), 0, Vector2i(1, 0)) # A wall tile where the door was.
+await get_tree().process_frame # The layer's update pass hands the changed cell to the graph.
+print(walk(Vector2i(0, 2), Vector2i(7, 2)))
+```
+
+**C#**
+```csharp
+options.AutoUpdate = true;
+_ground.SetCell(new Vector2I(4, 2), 0, new Vector2I(1, 0)); // A wall tile where the door was.
+await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); // The layer's update pass hands the changed cell to the graph.
+GD.Print(string.Join(", ", Walk(new Vector2I(0, 2), new Vector2I(7, 2))));
+```
+
+**C++ (GDExtension)**
+```cpp
+options->set_auto_update(true);
+ground->set_cell(Vector2i(4, 2), 0, Vector2i(1, 0)); // The graph follows in the next update pass of the layer.
+```
+
+- `auto_update` is `false` by default, so existing code is unchanged.
+- The graph must be built once (`create()` or `update_all()`); the pass only updates a built graph. A tile placed outside the built region rebuilds the graph, as in `update_cells()`.
+- Saving needs no step: the graph is built from the tile data. The path graph overlay of the TileMap editor follows the painting the same way.
+- The pass runs only while the layer is enabled and visible in the tree. Call `update_internals()` on the layer to run it at once, for example in a test.
+- Masks from `set_cell_neighbors()` last until their cell is part of a pass again.
+
 ## Diagonal steps and corner cutting
 
 `neighbor_mode` chooses between steps across sides only (default) and steps across sides and corners. On square and diamond-isometric maps, `diagonal_mode` (the `AStarGrid2D` enum) decides when a corner step is allowed; the default `DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES` never cuts the corner of a wall. Half-offset and hexagon maps have no corner neighbors. The snippets change the `options` resource you passed to `create()`, then call `update_all()`.
@@ -218,7 +253,7 @@ Do not count bits yourself: `get_neighbor_bit(TileSet.CELL_NEIGHBOR_TOP_SIDE)` r
 
 The mask of a cell comes from three sources, each one replacing the one before:
 
-1. **Data layer:** `TileMapPathGraphOptions.neighbors_data_layer` names an `int` custom data layer of the TileSet. Paint the exits per tile, for example a fence tile without the bit towards the fence. `0` is the value of unpainted tiles and means "all exits".
+1. **Data layer:** `TileMapPathGraphOptions.neighbors_data_layer` names an `int` custom data layer of the TileSet; it defaults to the project setting `tile_map/path_graph/neighbors_data_layer` (`path_neighbors`). [Paint the exits per tile with arrows](#paint-the-exits-of-a-tile-in-the-tileset-editor), for example a fence tile without the bit towards the fence. `0` is the value of unpainted tiles and means "all exits".
 2. **Painted cells:** in the TileMap editor, [click the arrows of a cell](Tile-Map-Path-Graph-Debug#neighbors-edit-exits-in-the-editor). The masks are stored on the `TileMapLayer` as metadata `path_graph_neighbors` (a `Dictionary` of cell to mask, only the painted cells), saved with the scene and read on every build. A painted mask replaces the data layer mask of that cell.
 3. **Run time:** `set_cell_neighbors(cell, mask)` for doors and bridges. The value lasts until `update_cells()` or `update_all()` reads the sources of that cell again.
 
@@ -278,7 +313,7 @@ int64_t up = graph->get_neighbor_bit(TileSet::CELL_NEIGHBOR_TOP_SIDE);
 graph->set_cell_neighbors(low, (int64_t)graph->get_cell_neighbors(low) & ~up);
 ```
 
-Use the data layer when the exits belong to the tile (a fence or cliff tile):
+Use the data layer when the exits belong to the tile (a fence or cliff tile). A layer named like the project setting needs no option at all; any other name is set on the options:
 
 **GDScript**
 ```gdscript
@@ -309,6 +344,15 @@ Masks need `jumping_enabled = false` on the grid backend (jump point search only
 
 Masks and costs combine: a mask only removes edges, the cost of entering the target cell still applies. A blocked cell stays blocked whatever its mask says.
 
+### Paint the exits of a tile in the TileSet editor
+
+1. In the inspector of the TileSet, add a custom data layer named `path_neighbors` (the project setting `tile_map/path_graph/neighbors_data_layer` changes the name) with the type `int`.
+2. Open the TileSet editor, tab **Paint**, and pick `path_neighbors` in the property list. Instead of a number, every tile shows one arrow per exit of the tile shape (4 sides and 4 corners on square and diamond tiles, 6 sides on hexagon and half-offset tiles).
+3. **Click an arrow** to toggle that exit: a green arrow is open, an orange bar is closed. **Shift+click** the tile to open all exits again. The last open exit cannot be closed; use the `blocked` layer for a tile that nobody enters.
+4. Paint the fence tile on the map. The graph reads the mask of the tile; a cell painted in the TileMap editor still wins.
+
+The editor stores the plain number (`247` is all exits but bit 3, `0` is all exits), so scripts and the inspector see the same value. It works for alternative tiles too, and every click is one undo step.
+
 ## Large maps
 
 - Build once at load, then use `update_cells()`.
@@ -335,7 +379,7 @@ All platforms, including the Web. Building and queries run on the calling thread
 ### Limitations
 
 - One layer per graph. Combining a ground and a building layer, unit sizes and clearance are not covered.
-- No automatic update: call `update_cells()` or `update_all()` after changing cells.
+- The graph updates on its own only with `auto_update`; without it, call `update_cells()` or `update_all()` after changing cells.
 - Not thread-safe: build and query on one thread, like `AStar2D`.
 - On stacked and stairs isometric maps, corner steps ignore `diagonal_mode` (they are always allowed).
 - Cells must stay within -32768 to 32767 per coordinate on the graph backend (the range a `TileMapLayer` saves).
@@ -355,5 +399,15 @@ Windows 11, editor build (mono, dev), `benchmark.tscn` of the test project, 400Ã
 | grid | square, neighbor masks | 66.9 ms | 11.9 MB | 9.39 ms | 0.10 ms |
 | graph | hexagon | 476.2 ms | 87.1 MB | 74.00 ms | 0.57 ms |
 | graph | hexagon, neighbor masks | 429.1 ms | 87.1 MB | 69.72 ms | 0.62 ms |
+
+### Automatic update
+
+`auto_update` runs one `update_cells()` per update pass of the layer. Expected values come from the baseline above (build 62.1 ms and 476.2 ms for 160,000 cells; `update_cells` of 100 cells 0.07 ms and 0.57 ms); the unit test "Measurements of update_cells() and auto_update on 400x400 cells" of the engine prints the measured values.
+
+| Case | Expected | Measured |
+|---|---|---|
+| grid, square: 1,000-cell batch | about 0.4 ms (< 1 ms) | pending |
+| graph, hexagon: 1,000-cell batch | about 3 ms (< 6 ms) | pending |
+| frame without a change | 0 ms extra | pending |
 
 The mask costs no memory in `AStarGrid2D` (it uses the padding of `Point`); the graph keeps 1 byte per cell (160 KB here).

@@ -25,7 +25,7 @@ To follow along, open the folder `tile-map-path-graph-debug/` of the [test proje
 3. Optional: pick or drag a `TileMapPathGraphOptions` resource into the field next to the toggle. Empty uses the default options (all painted cells walkable, empty cells blocked, cost 1). Use the same `.tres` as your game to see the game's graph.
 4. **Alt+click** a cell to set the start, **Alt+click** another cell to set the end: the path from `get_point_path()` is drawn as a line. A third Alt+click starts a new path.
 
-Only the cells on screen are drawn. The graph is rebuilt after each paint stroke, undo or redo, after a TileSet change and when the options resource changes, not on mouse moves. The path uses the debug path color and width of the project settings (`debug/shapes/paths/geometry_color`, `debug/shapes/paths/geometry_width`).
+Only the cells on screen are drawn. The graph follows the painting through `auto_update` (one update per paint stroke or fill) and is rebuilt after undo or redo, after a TileSet change and when the options resource changes, not on mouse moves. The path uses the debug path color and width of the project settings (`debug/shapes/paths/geometry_color`, `debug/shapes/paths/geometry_width`).
 
 ![TileMap editor with the path graph overlay: blocked cells red, expensive cells shaded, an Alt+click path in green](images/Tile-Map-Path-Graph-Debug/tilemap-path-graph-overlay.png)
 
