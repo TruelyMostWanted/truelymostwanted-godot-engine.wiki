@@ -17,6 +17,8 @@ After [Version 0.3.2](Planned-Version-0.3.2)
 &emsp;1.5\. [Fix misleading `class_name` errors in headless and check-only runs](#fix-misleading-class_name-errors-in-headless-and-check-only-runs)<br>
 &emsp;1.6\. [Fix the crash at quit caused by static `Callable`s bound to nodes](#fix-the-crash-at-quit-caused-by-static-callables-bound-to-nodes)<br>
 &emsp;1.7\. [Add info overlays to screenshots (version, date, system info)](#add-info-overlays-to-screenshots-version-date-system-info)<br>
+&emsp;1.8\. [Add queue and heap methods to `Array`](#add-queue-and-heap-methods-to-array)<br>
+&emsp;1.9\. [Add a data-oriented `Graph` with pathfinding algorithms](#add-a-data-oriented-graph-with-pathfinding-algorithms)<br>
 2\. [Platform](#platform)<br>
 &emsp;2.1\. [Add one "app went to background" signal for all platforms](#add-one-app-went-to-background-signal-for-all-platforms)<br>
 3\. [Files and network](#files-and-network)<br>
@@ -76,6 +78,18 @@ A static `Callable` bound to a node corrupts the heap at quit (exit code 134). T
 ### Add info overlays to screenshots (version, date, system info)
 
 Extend the [screenshot server](Screenshots) with "ScreenshotOptions" in the project settings: engine version, date, time, system info, tick, monitoring info and more. A setting decides where it is drawn (corner, anchor preset). This is the base of a "Report a problem" feature.
+
+### Add queue and heap methods to `Array`
+
+`Array` stays the one type for lists, stacks and queues. `pop_front()` and the new `enqueue()` / `dequeue()` become fast (today every call moves all elements), and `heap_push()`, `heap_pop()` and `heap_peek()` turn any array into a priority queue. `insert_sorted()` keeps an array sorted next to `bsearch()`. Works in GDScript, C# and C++, typed and untyped.
+
+- Issue: [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797), concept [#798](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/798)
+
+### Add a data-oriented `Graph` with pathfinding algorithms
+
+One general graph for scripts, stored in packed arrays and saved as a resource: breadth-first and depth-first search, Dijkstra and A* through one `find_path()`, connected components and topological sort. A tree is a graph where every node has one parent. Your own data sits in a typed array beside it (node id = index). `AStar2D`, `AStar3D` and the tile path graph may build on it later.
+
+- Issue: [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797), concept [#798](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/798)
 
 ## Platform
 
