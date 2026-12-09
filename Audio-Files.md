@@ -91,15 +91,15 @@ stream->set_data(recorded_pcm);
 ResourceSaver::get_singleton()->save(stream, "user://recordings/take1.wav");
 ```
 
-IMA ADPCM and QOA streams can't be written (`ERR_UNAVAILABLE`).
+Every `AudioStreamWAV` can be written as `.wav`. IMA ADPCM and QOA streams are decoded and written as 16-bit PCM. The loop (`loop_mode`, `loop_begin`, `loop_end`) goes into a `smpl` chunk and the `tags` into a `LIST/INFO` chunk, so `load()` gives them back. Tags are written when they have a RIFF INFO id: the mapped names (`title`, `artist`, `album`, `comment`, `date`, `genre`, ...) and keys that are four-character ids themselves (`ISRC`); other keys are left out. Import options still win over the file: an imported `.wav` with **Loop Mode** set to anything but "Detect From WAV" ignores the `smpl` chunk.
 
-The editor's **Save As** dialog for an `AudioStreamWAV` offers only `.wav`; `.tres` and `.res` are not offered, because a stream has one file format. `AudioStreamMP3`, `AudioStreamOggVorbis` and `AudioStreamOpus` have no encoder, so the dialog offers nothing: **Save As** shows "has no file format that can be saved" instead. Generated streams (`AudioStreamGenerator`, `AudioStreamPlaylist`, `AudioStreamRandomizer`, `AudioStreamSynchronized`, `AudioStreamInteractive`) have no file format and keep `.tres` and `.res`. The importer's own files (`.sample`, `.mp3str`, `.oggvorbisstr`, `.oggopusstr` in `.godot/imported/`) are not affected.
+The editor's **Save As** dialog for an `AudioStreamWAV` offers only `.wav`, and "New Resource" saves a new `AudioStreamWAV` only as `.wav`. In code, `ResourceSaver.save()` still writes `.tres` and `.res` for Godot's stream types, so existing `.tres`/`.res` files of them load and save as before. `AudioStreamMP3`, `AudioStreamOggVorbis` and `AudioStreamOpus` have no encoder: "New Resource" does not offer them, and **Save As** on such a stream says that the editor cannot write it to a file of its own format (keep it inside the scene or resource that uses it, or save it from code as `.tres` or `.res`). Generated streams (`AudioStreamGenerator`, `AudioStreamPlaylist`, `AudioStreamRandomizer`, `AudioStreamSynchronized`, `AudioStreamInteractive`) have no file format and keep `.tres` and `.res`. The importer's own files (`.sample`, `.mp3str`, `.oggvorbisstr`, `.oggopusstr` in `.godot/imported/`) are not affected.
 
 ## Choose a format
 
 | Format | Load | Save | Memory |
 |---|---|---|---|
-| WAV | 8, 16, 24, 32-bit PCM and float, mono or stereo | 8 and 16 bit | fully decoded |
+| WAV | 8, 16, 24, 32-bit PCM and float, mono or stereo | 8 and 16 bit PCM (IMA ADPCM and QOA as 16 bit), loop and tags | fully decoded |
 | Ogg Vorbis | yes (not FLAC) | no | compressed, decoded while playing |
 | MP3 | yes | no | compressed, decoded while playing |
 | Opus | yes, see [Opus Audio](Opus-Audio#load-at-runtime) | no | compressed, decoded while playing |
@@ -113,7 +113,7 @@ Use Ogg Vorbis for long music, WAV for short sounds.
 **Limits**
 
 - Ogg Vorbis, MP3 and Opus can't be saved (no encoder).
-- WAV loop points and tags are not written.
+- WAV tags without a RIFF INFO id are not written.
 - `.mp1` and `.mp2` load only in a build with `mp3_extra_formats=yes`.
 
 Class reference: [AudioStreamWAV](Class-AudioStreamWAV), [AudioStreamOggVorbis](Class-AudioStreamOggVorbis), [AudioStreamMP3](Class-AudioStreamMP3), [AudioStreamOpus](Class-AudioStreamOpus). See also [Opus Audio](Opus-Audio) and [Audio Mixer](Audio-Mixer).

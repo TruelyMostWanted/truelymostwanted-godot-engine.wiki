@@ -81,6 +81,8 @@ Video editors, web players and subtitle tools exchange subtitles in a handful of
 | Advanced SubStation Alpha | `.ass` (`.ssa` is read too) | subtitle editors such as Aegisub | `Name` field | `{\i1}` | `{\an8}` |
 | YouTube SBV | `.sbv` | YouTube Studio | `NAME:` in capitals | — | — |
 
+**Subtitles saved as `.tres` before 0.3.1** still load with every property, but can't be saved as `.tres` again. Move them with **Save As**: `.vtt` keeps speaker, italics and top placement; `.ass` keeps them too; `.ttml` keeps `language` (`xml:lang`) and italics, speakers as `NAME:`. `time_offset` is applied to the times in every format, and `auto_translate` and `translation_context` are not stored in any of them: set them again after loading.
+
 Sounds in brackets and music between notes are recognized in every format. TTML times can be clock times, frames (`ttp:frameRate`), offsets such as `1.5s`, `1500ms` or `90f`, ticks, or `dur`; `xml:lang` becomes `language`.
 
 ![Inspector of a WebVTT file: the speakers Host and Guest come from voice tags, [Applause] from the text](images/Subtitles/insp-webvtt-interview.png)
@@ -108,7 +110,7 @@ String ttml = subtitle->to_text(Subtitle::FORMAT_TTML);
 
 ## Preview in the Inspector
 
-A `Subtitle` shows its segments as a table under the class header: start time and the text as the player sees it. Hover a row for end time, duration and kind. Rows with problems are highlighted (invalid times, empty text, overlaps, more than 20 characters per second). The table is a read-only preview: you add, sort and edit segments in the [Subtitles Dock](Subtitles-Dock), which opens by itself with the subtitle. The **Save As** dialog offers only the subtitle extensions (`.srt`, `.vtt`, `.ttml`, `.ass`, `.ssa`, `.sbv`), not `.tres` or `.res`: save as `.srt` to share the file with video tools. Saving to a subtitle file writes the times with `time_offset` applied (the Inspector notes this), and SubRip leaves out segments without text. The table updates its rows in place: a change of one segment touches only the cells that changed, so the selection and the scroll position stay, also with thousands of segments (see [Measurements](#measurements)). The [Subtitles Dock](Subtitles-Dock) is the editor.
+A `Subtitle` shows its segments as a table under the class header: start time and the text as the player sees it. Hover a row for end time, duration and kind. Rows with problems are highlighted (invalid times, empty text, overlaps, more than 20 characters per second). The table is a read-only preview: you add, sort and edit segments in the [Subtitles Dock](Subtitles-Dock), which opens by itself with the subtitle. A `Subtitle` saves only in the subtitle formats (`.srt`, `.vtt`, `.ttml`, `.dfxp`, `.ass`, `.ssa`, `.sbv`), in the editor and in code; `.tres` and `.res` are refused. Save as `.srt` to share the file with video tools. Saving to a subtitle file writes the times with `time_offset` applied (the Inspector notes this), and SubRip leaves out segments without text. The table updates its rows in place: a change of one segment touches only the cells that changed, so the selection and the scroll position stay, also with thousands of segments (see [Measurements](#measurements)). The [Subtitles Dock](Subtitles-Dock) is the editor.
 
 ![Inspector of a Subtitle with eight segments of every kind: narration, dialog with speaker, sound in brackets, reaction, music and lyrics between notes, on-screen text](images/Subtitles/insp-subtitle-table.png)
 
