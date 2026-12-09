@@ -92,7 +92,7 @@ A `SettingsServer` manages one **domain** of settings, for example `"audio"` or 
 
 **Three copies.** A server holds three copies of its settings resource:
 
-- **defaults** (`get_default_settings()`): the values a player gets without a settings file. They are built in this order: the default values of the class, then the engine state captured at startup (`_read_from_engine()` and the getters of the bindings), then an optional `res://` resource named in the project setting `settings/defaults/<domain>`, for example `settings/defaults/audio = "res://audio_defaults.tres"`. Only the properties that exist in both resources are taken from that resource.
+- **defaults** (`get_default_settings()`): the values a player gets without a settings file. They are built in this order: the default values of the class, then the engine state captured at startup (`_read_from_engine()` and the getters of the bindings), then an optional `res://` resource named in the project setting `settings/<domain>/defaults`, for example `settings/audio/defaults = "res://audio_defaults.tres"`. Only the properties that exist in both resources are taken from that resource.
 - **applied** (`get_applied_settings()`): what the engine uses now.
 - **pending** (`get_settings()`): what `set_value()` changes. `get_dirty_setting_names()` lists the values that differ from the applied copy.
 
@@ -112,7 +112,7 @@ With `ProjectSettings.settings/general/autosave`, a save is queued after every `
 
 **Session overrides.** `set_session_override()` pushes a value to the engine without changing the stored value, for example from a command line argument. It is never saved. A later `set_value()` for the same setting removes the override.
 
-**Writing a domain for your game.** Extend `SettingsServer`, implement `_get_domain()` and `_create_settings()`, and list the script in the project setting `ProjectSettings.settings/startup/custom_servers`. [SettingsServerManager](Class-SettingsServerManager) creates and starts it.
+**Writing a domain for your game.** Extend `SettingsServer`, implement `_get_domain()` and `_create_settings()`, and list the script in the project setting `ProjectSettings.settings/general/custom_servers`. [SettingsServerManager](Class-SettingsServerManager) creates and starts it.
 
 **GDScript**
 ```gdscript
@@ -124,7 +124,7 @@ extends Resource
 @export_enum("Easy", "Normal", "Hard") var difficulty := 1
 @export var show_hints := true
 
-# game_settings.gd, listed in settings/startup/custom_servers.
+# game_settings.gd, listed in settings/general/custom_servers.
 extends SettingsServer
 
 func _get_domain() -> StringName:
@@ -155,7 +155,7 @@ public partial class GameSettingsResource : Resource
     [Export] public bool ShowHints { get; set; } = true;
 }
 
-// GameSettings.cs, listed in settings/startup/custom_servers.
+// GameSettings.cs, listed in settings/general/custom_servers.
 public partial class GameSettings : SettingsServer
 {
     public override StringName _GetDomain() => "game";
@@ -356,7 +356,7 @@ Emitted when the pending value of a setting changed, with the new value: by `set
 | `APPLY_PHASE_NONE` | -1 | No phase: [SettingsServerManager](Class-SettingsServerManager) has not started any phase yet (see [`SettingsServerManager.get_startup_phase()`](Class-SettingsServerManager#get_startup_phase)). |
 | `APPLY_PHASE_PRE_DISPLAY` | 0 | Started right after the servers and modules are registered, before the [DisplayServer](https://docs.godotengine.org/en/stable/classes/class_displayserver.html) is created. Use it for values that the window needs at creation, such as the window mode or the rendering driver. |
 | `APPLY_PHASE_SERVERS` | 1 | Started after all servers and the script languages are initialized and the default bus layout is loaded. This is the default phase. |
-| `APPLY_PHASE_SCENE` | 2 | Started after the [SceneTree](https://docs.godotengine.org/en/stable/classes/class_scenetree.html) and the root window exist, before the main scene is loaded and before the `_ready()` of the autoloads. Script domains from `ProjectSettings.settings/startup/custom_servers` are started in this phase. |
+| `APPLY_PHASE_SCENE` | 2 | Started after the [SceneTree](https://docs.godotengine.org/en/stable/classes/class_scenetree.html) and the root window exist, before the main scene is loaded and before the `_ready()` of the autoloads. Script domains from `ProjectSettings.settings/general/custom_servers` are started in this phase. |
 | `APPLY_PHASE_MAX` | 3 | Represents the size of the `ApplyPhase` enum. |
 
 ### enum ViewportTargetMode
@@ -393,7 +393,7 @@ When changed values are applied: at once or when `apply()` is called.
 The path of the settings file. The getter returns the path in use, which is the first of:
 
 - the path set with the setter at runtime;
-- `<folder>/<file_name>.<extension of the format>` from the project settings, for example `user://settings/audio.ini` (the default) or `user://settings/profiles/audio.json`. The folder is `ProjectSettings.settings/general/folder` (see [`SettingsServerManager.get_storage_folder()`](Class-SettingsServerManager#get_storage_folder)). The file name is `settings/<domain>/file_name` without extension, by default the domain name; it may contain a relative subfolder, which `save()` creates. An absolute path, a path with `..` or an empty folder name is rejected with an error and the domain name is used. The format is `ProjectSettings.settings/general/default_format` (see [`SettingsServerManager.get_storage_format()`](Class-SettingsServerManager#get_storage_format)), or `settings/<domain>/format` if `settings/<domain>/override_format` is `true`. [SettingsServerManager](Class-SettingsServerManager) defines the three settings of the domain group when the domain registers, so the engine domains show them in **Project Settings > Settings** (advanced settings). Script domains from `ProjectSettings.settings/startup/custom_servers` define them when the game runs; add them by hand in the editor with these names.
+- `<folder>/<file_name>.<extension of the format>` from the project settings, for example `user://settings/audio.ini` (the default) or `user://settings/profiles/audio.json`. The folder is `ProjectSettings.settings/general/folder` (see [`SettingsServerManager.get_storage_folder()`](Class-SettingsServerManager#get_storage_folder)). The file name is `settings/<domain>/file_name` without extension, by default the domain name; it may contain a relative subfolder, which `save()` creates. An absolute path, a path with `..` or an empty folder name is rejected with an error and the domain name is used. The format is `ProjectSettings.settings/general/default_format` (see [`SettingsServerManager.get_storage_format()`](Class-SettingsServerManager#get_storage_format)), or `settings/<domain>/format` if `settings/<domain>/override_format` is `true`. [SettingsServerManager](Class-SettingsServerManager) defines the three settings of the domain group when the domain registers, so the engine domains show them in **Project Settings > Settings** (advanced settings). Script domains from `ProjectSettings.settings/general/custom_servers` define them when the game runs; add them by hand in the editor with these names.
 
 For a path set at runtime, the format is taken from the extension of the path ([`ResourceTextSerializer.get_format_from_extension()`](Class-ResourceTextSerializer#get_format_from_extension)): `.json`, `.ini`, `.csv` (only [RecordSettingsServer](Class-RecordSettingsServer)), `.xml`, `.toml`, `.yaml` or `.yml`. An unknown extension, or a format whose module is not in the build, prints an error once that names the domain and the path; the file is then read and written in the format of `ProjectSettings.settings/general/default_format` (or of its domain group `settings/<domain>/`).
 
@@ -411,7 +411,7 @@ Called by `apply()` to push values that have no binding to the engine. `settings
 
 Returns a new [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) whose stored properties (for example `@export` variables) are the settings of this domain, with the default values of the class. Called once, the first time the settings are needed. Required. If it returns `null`, an error is printed and an empty [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) is used.
 
-After this call, the engine state is read into the resource (`_read_from_engine()` and the getters of the bindings), and the optional defaults from `settings/defaults/<domain>` are applied. The result becomes `get_default_settings()`.
+After this call, the engine state is read into the resource (`_read_from_engine()` and the getters of the bindings), and the optional defaults from `settings/<domain>/defaults` are applied. The result becomes `get_default_settings()`.
 
 Properties named `script` or starting with `resource_`, `metadata/` or `__`, and properties without storage usage, are not settings.
 
@@ -420,7 +420,7 @@ Properties named `script` or starting with `resource_`, `metadata/` or `__`, and
 
 Returns the `ApplyPhase` in which [SettingsServerManager](Class-SettingsServerManager) starts this server while the game starts. The default is `APPLY_PHASE_SERVERS`. `APPLY_PHASE_NONE` and values outside the range of `ApplyPhase` are clamped to the first or the last phase.
 
-**Note:** A script domain listed in `ProjectSettings.settings/startup/custom_servers` is created in `APPLY_PHASE_SCENE`, the latest phase, and is started at once, whatever this method returns: scripts can't run before the [DisplayServer](https://docs.godotengine.org/en/stable/classes/class_displayserver.html) exists. Only a domain written in C++ (an engine module or a GDExtension registered at the servers level) can start in `APPLY_PHASE_PRE_DISPLAY` or `APPLY_PHASE_SERVERS`. A domain registered after its phase (for example by an autoload) is started when it is registered.
+**Note:** A script domain listed in `ProjectSettings.settings/general/custom_servers` is created in `APPLY_PHASE_SCENE`, the latest phase, and is started at once, whatever this method returns: scripts can't run before the [DisplayServer](https://docs.godotengine.org/en/stable/classes/class_displayserver.html) exists. Only a domain written in C++ (an engine module or a GDExtension registered at the servers level) can start in `APPLY_PHASE_PRE_DISPLAY` or `APPLY_PHASE_SERVERS`. A domain registered after its phase (for example by an autoload) is started when it is registered.
 
 ### _get_domain
 `StringName` **_get_domain**() virtual const

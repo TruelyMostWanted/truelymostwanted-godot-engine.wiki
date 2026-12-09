@@ -27,6 +27,8 @@ A resource that describes a set of files to load together.
 
 A `FilesManifest` describes a set of files as data instead of code: folders (optionally with their subfolders), the extensions and the type of the files to take from them, and single files. Create it in the Inspector or in code, save it as a resource, and load everything it describes with [`ResourceLoader.load_manifest()`](Class-ResourceLoader#load_manifest) or [`ResourceLoader.load_threaded_request_manifest()`](Class-ResourceLoader#load_threaded_request_manifest). [`ResourceLoader.get_manifest_paths()`](Class-ResourceLoader#get_manifest_paths) returns the paths without loading them.
 
+Named manifests (`filesystem/manifests/autoload`) are set up in the **Preloads** tab of the Project Settings; see [Startup Preloads](Startup-Preloads).
+
 Paths may use any prefix of [PathPrefixServer](Class-PathPrefixServer), for example `res://`, `user://`, `exec://` or `appdata://`. Relative paths are relative to `res://`.
 
 **Load order:** the paths are returned and loaded in a defined order, so that consumers that layer data (later files override earlier ones) can rely on it:

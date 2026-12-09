@@ -303,6 +303,6 @@ Machine: AMD Ryzen 9 9900X, Windows 11. Build: editor build with `module_mono_en
 | TOML | 597 | 95 | 99.9 | 98.6 |
 
 - CSV, JSON, XML and YAML meet the expected values. INI (+14%) and TOML (+5%) are above them; the machine was loaded during those runs, and divided by the load factor INI is about 91 and TOML about 88 ms.
-- 8 MiB file, synchronous load, min of 5 (the frame limit is 33 ms): XML 17.1, JSON 20.4, YAML 26.2, TOML 33.0, INI 34.7, CSV 34.5 ms. The 4 MiB limit (`application/data_tables/document_limit_mb`) stays.
-- Playtest in the Data Tables dock: all six formats, small and 10,000-row files, edit and save; no console errors. The worst open frame was 684 ms (INI and XML at 2-3 MiB).
+- 8 MiB file, synchronous load, min of 5 (the frame limit is 33 ms): XML 17.1, JSON 20.4, YAML 26.2, TOML 33.0, INI 34.7, CSV 34.5 ms. The 4 MiB limit (`filesystem/data_tables/document_limit_mb`) stays.
+- Playtest in the Data Table dock: all six formats, small and 10,000-row files, edit and save; no console errors. The worst open frame was 684 ms (INI and XML at 2-3 MiB).
 - Script-side compatibility: GDScript and C# load the same tables; the `data-tables` test project covers `load_array` for all six formats.

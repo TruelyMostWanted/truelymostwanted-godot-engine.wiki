@@ -206,7 +206,7 @@ edit->splice(0, 1, "{\n");
 ## Large texts
 
 - The check after a pause runs up to 256 KiB. Above that the state is `SKIPPED` until you call `check()`.
-- `check()` runs up to `max_check_size` bytes; `-1` uses the project setting `application/data_tables/document_limit_mb` (4 MiB).
+- `check()` runs up to `max_check_size` bytes; `-1` uses the project setting `filesystem/data_tables/document_limit_mb` (4 MiB).
 - The script editor sets it from its own setting `text_editor/data_files/live_parse_max_size_mb`.
 
 ## Colors

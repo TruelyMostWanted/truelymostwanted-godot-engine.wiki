@@ -33,7 +33,7 @@ The data of the settings domain `"shadow"`. [ShadowSettingsServer](Class-ShadowS
 
 The setters store values as they are; [ShadowSettingsServer](Class-ShadowSettingsServer) rounds atlas sizes up to a power of two, clamps them to `256` to `16384` and replaces invalid enum values with the default, with a warning, when they are set or loaded.
 
-It can also be used as the project defaults of the domain: save a `ShadowSettings` as a `.tres` file and name it in the project setting `settings/defaults/shadow`.
+It can also be used as the project defaults of the domain: save a `ShadowSettings` as a `.tres` file and name it in the project setting `settings/shadow/defaults`.
 
 **GDScript**
 ```gdscript

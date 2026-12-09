@@ -179,6 +179,7 @@ File formats that `ResourceLoader.load()` and `ResourceSaver.save()` handle at r
 
 | Feature | Guide | Classes | Status |
 |---|---|---|---|
+| Project settings of Truely: every setting the fork adds by section, the Localization and Preloads tabs, the 0.3.1 rename table and the migration rule | [Project Settings of Truely](Project-Settings-Of-Truely) | [`ProjectSettings`](https://docs.godotengine.org/en/stable/classes/class_projectsettings.html) | done |
 | Settings servers: load, save, apply, defaults, startup, file per domain, signals | [Settings Servers](Settings-Servers) | [`SettingsServer`](Class-SettingsServer), [`RecordSettingsServer`](Class-RecordSettingsServer), [`SettingsServerManager`](Class-SettingsServerManager) | done |
 | Audio bus settings: volume, mute, solo | [Audio Bus Settings](Audio-Bus-Settings) | [`AudioBusSettingsServer`](Class-AudioBusSettingsServer), [`AudioBusSettings`](Class-AudioBusSettings), [`AudioBusSetting`](Class-AudioBusSetting) | done |
 | Audio device settings: output and input device | [Audio Device Settings](Audio-Device-Settings) | [`AudioDeviceSettingsServer`](Class-AudioDeviceSettingsServer), [`AudioDeviceSettings`](Class-AudioDeviceSettings) | done |

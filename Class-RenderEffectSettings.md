@@ -53,7 +53,7 @@ The data of the settings domain `"render_effect"`. [RenderEffectSettingsServer](
 
 The setters store values as they are; [RenderEffectSettingsServer](Class-RenderEffectSettingsServer) clamps values out of range and replaces invalid enum values with the default, with a warning, when they are set or loaded. Values the current renderer ignores are stored too, so that the same file works with every renderer.
 
-It can also be used as the project defaults of the domain: save a `RenderEffectSettings` as a `.tres` file and name it in the project setting `settings/defaults/render_effect`.
+It can also be used as the project defaults of the domain: save a `RenderEffectSettings` as a `.tres` file and name it in the project setting `settings/render_effect/defaults`.
 
 **GDScript**
 ```gdscript

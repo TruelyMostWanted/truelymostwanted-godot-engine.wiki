@@ -24,7 +24,7 @@ Settings resource of [LanguageSettingsServer](https://docs.godotengine.org/en/st
 
 The data of the settings domain `"language"`. [LanguageSettingsServer](https://docs.godotengine.org/en/stable/classes/class_languagesettingsserver.html) keeps three copies of it (defaults, applied and pending values, see `SettingsServer.get_settings()`) and stores it in `user://settings/language.ini`. Change the values through `LanguageSettingsServer.set_locale()` or `SettingsServer.set_value()`, not on the resource, so that they are validated and applied.
 
-It can also be used as the project defaults of the domain: save a `LanguageSettings` as a `.tres` file and name it in the project setting `settings/defaults/language`.
+It can also be used as the project defaults of the domain: save a `LanguageSettings` as a `.tres` file and name it in the project setting `settings/language/defaults`.
 
 **GDScript**
 ```gdscript

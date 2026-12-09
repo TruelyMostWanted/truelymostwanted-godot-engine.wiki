@@ -39,7 +39,7 @@ The data of the settings domain `"window"`, which [WindowSettingsServer](Class-W
 
 Each property is one stored value; its default is the project setting it replaces. The enums are those of the engine (`DisplayServer.WindowMode`, `DisplayServer.VSyncMode`, `Window.ContentScaleMode`, `Window.ContentScaleAspect`, `Window.ContentScaleStretch`).
 
-A `WindowSettings` resource saved in `res://` and named in the project setting `settings/defaults/window` replaces the defaults, so a game can ship its own (for example fullscreen on the first start). Edit it in the Inspector like any resource.
+A `WindowSettings` resource saved in `res://` and named in the project setting `settings/window/defaults` replaces the defaults, so a game can ship its own (for example fullscreen on the first start). Edit it in the Inspector like any resource.
 
 **GDScript**
 ```gdscript

@@ -94,9 +94,9 @@ A CSV, JSON, YAML, TOML, INI or XML file in your project is not a catalog until 
 
 1. Right-click the file in the FileSystem dock and choose **Use as Text Localization Catalog** (texts) or **Use as Resource Localization Catalog** (resource paths per locale).
 2. A `.csv` is reimported as **Keep File (exported as is)**, so Godot no longer turns it into a `Translation`. Other formats are not imported anyway.
-3. The file is added to a `FilesManifest` listed in **Project Settings > Internationalization > Localization > Catalog Manifests**. There is one manifest per kind (text, resource); it is created on first use. A file can be in only one of them: a file already used as a text catalog can't also be used as a resource catalog.
+3. The file is added to a `FilesManifest` listed in **Project Settings > Localization > Catalogs**. There is one manifest per kind (text, resource); it is created on first use. A file can be in only one of them: a file already used as a text catalog can't also be used as a resource catalog.
 
-   ![Project Settings, Internationalization > Localization: Catalog Manifests, an empty array of FilesManifest, and Export > Convert Text to Binary on](images/Localization-Editor/ps-localization-catalogs.png)
+   ![Project Settings, Localization > Catalogs, an empty array of FilesManifest, and Export > Convert Text to Binary on](images/Localization-Editor/ps-localization-catalogs.png)
 
 4. The catalog opens in the Inspector and the table.
 
@@ -114,7 +114,7 @@ You see one confirmation dialog with the list of files first. The conversion wri
 
 ## Export as .lcat
 
-With **Project Settings > Internationalization > Localization > Export > Convert Text To Binary** (`internationalization/localization/export/convert_text_to_binary`, on by default), the text catalogs of the manifests are exported as binary `.lcat` files: the text is parsed once in the editor, and the game reads only the keys and one locale at a time. The original path keeps working through a remap, so manifests and `load()` need no change. Catalogs that are already `.lcat`, `.tres` or `.res` are exported unchanged. Switch the setting off to export the text files as they are.
+With **Project Settings > Localization** (`internationalization/localization/export/convert_text_to_binary`, on by default), the text catalogs of the manifests are exported as binary `.lcat` files: the text is parsed once in the editor, and the game reads only the keys and one locale at a time. The original path keeps working through a remap, so manifests and `load()` need no change. Catalogs that are already `.lcat`, `.tres` or `.res` are exported unchanged. Switch the setting off to export the text files as they are.
 
 ## POT and PO files
 

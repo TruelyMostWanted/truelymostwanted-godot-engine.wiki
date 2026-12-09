@@ -40,11 +40,11 @@ Registry of all [SettingsServer](Class-SettingsServer)s and entry point for star
 
 - `SettingsServer.APPLY_PHASE_PRE_DISPLAY`: right after the servers and modules are registered, before [DisplayServer](https://docs.godotengine.org/en/stable/classes/class_displayserver.html) is created. Values that the window needs at creation belong here.
 - `SettingsServer.APPLY_PHASE_SERVERS`: after the script languages are initialized and the default bus layout is loaded. This is the default.
-- `SettingsServer.APPLY_PHASE_SCENE`: in the start of the game after the root window is set up, before the main scene is loaded and before the autoloads are ready. The script domains from `ProjectSettings.settings/startup/custom_servers` are created in this phase.
+- `SettingsServer.APPLY_PHASE_SCENE`: in the start of the game after the root window is set up, before the main scene is loaded and before the autoloads are ready. The script domains from `ProjectSettings.settings/general/custom_servers` are created in this phase.
 
 After each phase, `startup_applied` is emitted. A server that is registered after its phase has already passed (for example by a GDExtension) is started at once.
 
-Startup only happens in games, not in the editor and the project manager, and only if `ProjectSettings.settings/startup/apply_on_startup` is `true`. When the game exits, queued autosaves are written and the servers created from `ProjectSettings.settings/startup/custom_servers` are freed.
+Startup only happens in games, not in the editor and the project manager, and only if `ProjectSettings.settings/general/apply_on_startup` is `true`. When the game exits, queued autosaves are written and the servers created from `ProjectSettings.settings/general/custom_servers` are freed.
 
 **GDScript**
 ```gdscript
@@ -147,7 +147,7 @@ Emitted when a server was removed from the registry, by `unregister_server()` or
 
 ### startup_applied(phase: `SettingsServer.ApplyPhase`)
 
-Emitted after the servers of a startup phase were started. `phase` is a value of `SettingsServer.ApplyPhase`. Not emitted if `ProjectSettings.settings/startup/apply_on_startup` is `false`.
+Emitted after the servers of a startup phase were started. `phase` is a value of `SettingsServer.ApplyPhase`. Not emitted if `ProjectSettings.settings/general/apply_on_startup` is `false`.
 
 ## Method Descriptions
 

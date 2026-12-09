@@ -135,7 +135,7 @@ The format of the text. Only `DataTable.FORMAT_JSON`, `DataTable.FORMAT_CSV`, `D
 - `void set_max_check_size(value: int)`
 - `int get_max_check_size()`
 
-The largest text in bytes that `check()` parses. `-1` uses the project setting `ProjectSettings.application/data_tables/document_limit_mb`. Above the limit the state is `CHECK_STATE_SKIPPED`.
+The largest text in bytes that `check()` parses. `-1` uses the project setting `ProjectSettings.filesystem/data_tables/document_limit_mb`. Above the limit the state is `CHECK_STATE_SKIPPED`.
 
 ### schema
 `DataTableSchema` **schema**

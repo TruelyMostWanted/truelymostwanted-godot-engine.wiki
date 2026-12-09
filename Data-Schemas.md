@@ -47,7 +47,7 @@ A schema is a resource. Create a `DataTableSchema` in the FileSystem dock (**Cre
 
 ## Live errors and the CSV Table dock
 
-List the schema in **Project Settings > Filesystem > Data > Schema Files** (`filesystem/data/schema_files`) and give it **File Patterns** that match the file (globs such as `res://csv/resources/units*.csv`). The first listed schema whose patterns match an open file is used, so the order of the list decides between overlapping patterns.
+List the schema in **Project Settings > Filesystem > Data > Schema Files** (`filesystem/data_tables/schema_files`) and give it **File Patterns** that match the file (globs such as `res://csv/resources/units*.csv`). The first listed schema whose patterns match an open file is used, so the order of the list decides between overlapping patterns.
 
 ```ini
 [filesystem]
@@ -397,7 +397,7 @@ extends EditorScript
 
 func _run() -> void:
 	var failed := 0
-	for schema_path in ProjectSettings.get_setting("filesystem/data/schema_files", PackedStringArray()):
+	for schema_path in ProjectSettings.get_setting("filesystem/data_tables/schema_files", PackedStringArray()):
 		var schema := load(schema_path) as DataTableSchema
 		for file_path in schema.file_patterns:
 			if not ResourceLoader.exists(file_path): # Skips glob patterns; expand them as you need.
@@ -422,7 +422,7 @@ public partial class CheckData : EditorScript
     public override void _Run()
     {
         int failed = 0;
-        foreach (string schemaPath in (string[])ProjectSettings.GetSetting("filesystem/data/schema_files", System.Array.Empty<string>()))
+        foreach (string schemaPath in (string[])ProjectSettings.GetSetting("filesystem/data_tables/schema_files", System.Array.Empty<string>()))
         {
             var schema = GD.Load<DataTableSchema>(schemaPath);
             foreach (string filePath in schema.FilePatterns)
@@ -444,7 +444,7 @@ public partial class CheckData : EditorScript
 ```cpp
 int check_data() {
 	int failed = 0;
-	PackedStringArray schema_files = ProjectSettings::get_singleton()->get_setting("filesystem/data/schema_files", PackedStringArray());
+	PackedStringArray schema_files = ProjectSettings::get_singleton()->get_setting("filesystem/data_tables/schema_files", PackedStringArray());
 	for (const String &schema_path : schema_files) {
 		Ref<DataTableSchema> schema = ResourceLoader::get_singleton()->load(schema_path);
 		for (const String &file_path : schema->get_file_patterns()) {

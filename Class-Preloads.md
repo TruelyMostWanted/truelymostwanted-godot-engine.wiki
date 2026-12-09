@@ -24,6 +24,8 @@ A resource that names resources to load once and keep in memory.
 
 A `Preloads` names resources for [ResourceDatabase](Class-ResourceDatabase): direct references (`resources`), paths (`paths`) and file manifests (`manifests`), plus optional keys (`keys`). Hand it to [`ResourceDatabase.preload_from()`](Class-ResourceDatabase#preload_from), or save it as a resource and add its path to `ProjectSettings.filesystem/resources/preloads` to preload it at startup.
 
+Set up the startup list in the **Preloads** tab of the Project Settings: see [Startup Preloads](Startup-Preloads).
+
 **Note:** This class was called `PreloadList` before 0.2.2. The old name is deprecated: saved resources with the old type still load as `Preloads`, but scripts must use the new name.
 
 **GDScript**

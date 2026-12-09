@@ -32,7 +32,7 @@ The data of the settings domain `"render_quality"`. [RenderQualitySettingsServer
 
 The setters store values as they are; [RenderQualitySettingsServer](Class-RenderQualitySettingsServer) clamps values out of range and replaces invalid enum values with the default, with a warning, when they are set or loaded. Values the current renderer ignores are stored too, so that the same file works with every renderer.
 
-It can also be used as the project defaults of the domain: save a `RenderQualitySettings` as a `.tres` file and name it in the project setting `settings/defaults/render_quality`.
+It can also be used as the project defaults of the domain: save a `RenderQualitySettings` as a `.tres` file and name it in the project setting `settings/render_quality/defaults`.
 
 **GDScript**
 ```gdscript

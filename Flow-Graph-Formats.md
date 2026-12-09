@@ -200,7 +200,7 @@ Ref<FlowGraph> copy = ResourceTextSerializer::get_singleton()->deserialize(yaml,
 ## Editor and export
 
 - **Open as Text:** double-click on a `.mmd` file opens the graph. The context menu of the FileSystem dock has **Open as Text**, which opens the file in the script editor with Mermaid highlighting. Saving the graph from the graph editor rewrites the file, so hand formatting is lost.
-- **Export:** `FlowGraph` files in text formats (`.mmd`, JSON/YAML/TOML with type marker) are exported as binary `<file>.res` with a remap; `load("res://door.mmd")` keeps working in the exported game. Project setting `flow_graph/export/convert_text_to_binary` (default `true`). `.tres` files follow `editor/export/convert_text_resources_to_binary`.
+- **Export:** `FlowGraph` files in text formats (`.mmd`, JSON/YAML/TOML with type marker) are exported as binary `<file>.res` with a remap; `load("res://door.mmd")` keeps working in the exported game. Project setting `editor/export/convert_flow_graphs_to_binary` (default `true`). `.tres` files follow `editor/export/convert_text_resources_to_binary`.
 
 ## Further
 
@@ -208,7 +208,7 @@ Ref<FlowGraph> copy = ResourceTextSerializer::get_singleton()->deserialize(yaml,
 
 - [FlowGraphMermaid](Class-FlowGraphMermaid): parse a string with line errors, or `serialize()` and `deserialize()` in one call.
 - [FlowGraphMermaidOptions](Class-FlowGraphMermaidOptions): direction and what the output includes.
-- Project setting `flow_graph/export/convert_text_to_binary`: export text graphs as binary `.res` (default `true`).
+- Project setting `editor/export/convert_flow_graphs_to_binary`: export text graphs as binary `.res` (default `true`).
 
 ### Platforms
 

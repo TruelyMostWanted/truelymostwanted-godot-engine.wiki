@@ -82,7 +82,7 @@ C++ (GDExtension, godot-cpp): the same calls on `CallableServer::get_singleton()
 
 - `NamedCall` holds `call_name`, `arguments`, `mode` (`CALL_ALL` or `CALL_FIRST`) and `append_source` (getter `is_appending_source()`).
 - `NamedCalls` holds `calls`, an array of `NamedCall`.
-- The Inspector suggests names from the project setting `application/callable_server/declared_call_names`.
+- The Inspector suggests names from the project setting `application/callables/declared_names`.
 - `run(source)` returns `OK`, `ERR_UNAVAILABLE` (unknown name) or `ERR_INVALID_PARAMETER` (empty name or call error).
 - `NamedCalls.run()` runs all calls and returns the first error.
 
@@ -141,9 +141,7 @@ GetNode<Timer>("Timer").Timeout += () => calls.Run(null);
 
 ## Declared names setting
 
-- `application/callable_server/declared_call_names` (PackedStringArray, Project Settings: Application > Callable Server > Declared Call Names) lists the call names of the project, for example `shop/buy`. A call name is the text you pass to `call_named()` or set in `NamedCall.call_name`.
-- The list is optional and only helps the editor: calls work the same without it.
-- Projects of earlier builds: the old key `application/callable_server/names` moves into `declared_call_names` when the project loads, and the old key is removed.
+- `application/callables/declared_names` (PackedStringArray) lists the names of the project.
 - The Inspector suggests them, and a name outside the list gives a configuration warning.
 - Empty means no suggestions and no warning.
 

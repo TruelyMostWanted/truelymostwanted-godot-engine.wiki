@@ -18,9 +18,9 @@ To follow along, open the folder `language-settings/` of the [test project](http
 
 ## The translations
 
-Add your translations in **Project Settings > Localization > Translations** as usual. Their locales are the languages the player can choose from.
+Add your translations as catalogs under **Project Settings > Localization > Catalogs** (see [Localization Catalogs](Localization-Catalogs)). Their locales are the languages the player can choose from.
 
-![Project Settings, Localization > Translations with a German and a French translation](images/Language-Settings/ps-localization-translations.png)
+![Project Settings, Localization > Legacy Translations with a German and a French translation](images/Language-Settings/ps-localization-translations.png)
 
 The locale is taken in this order: `--language` on the command line, **Internationalization > Locale > Test**, the player's choice, the operating system. The first two are used for the session only and never saved.
 

@@ -34,7 +34,7 @@ An `AccessibilitySettings` holds the player's values. The engine applies **Inter
 
 ![Inspector of an AccessibilitySettings resource: UI scale 1.25, font size factor 1.5, High Contrast Dark, Reduce Motion on](images/Accessibility-Settings/insp-accessibility-settings.png)
 
-Saved as a `.tres` and named in the project setting `settings/defaults/accessibility`, it becomes your defaults. An own color scheme is an `AccessibilityColorScheme` saved as `.tres`.
+Saved as a `.tres` and named in the project setting `settings/accessibility/defaults`, it becomes your defaults. An own color scheme is an `AccessibilityColorScheme` saved as `.tres`.
 
 ## The file
 

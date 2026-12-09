@@ -840,7 +840,7 @@ Ref<DataTable> loaded = ResourceLoader::load("user://table.res");
 
 ### In the editor
 
-- A JSON, CSV, YAML, TOML, INI or XML file larger than `application/data_tables/document_limit_mb` (4 MiB) opens in the Data Tables dock and loads in the background; it is editable once loaded (a load that failed stays read-only). This applies to the FileSystem dock, Quick Open, Find in Files, File > Open in the Script editor, drag and drop, and restored tabs.
+- A JSON, CSV, YAML, TOML, INI or XML file larger than `filesystem/data_tables/document_limit_mb` (4 MiB) opens in the Data Table dock and loads in the background; it is editable once loaded (a load that failed stays read-only). This applies to the FileSystem dock, Quick Open, Find in Files, File > Open in the Script editor, drag and drop, and restored tabs.
 - FileSystem > "Open as Text" opens it there too, with a note that the file is too large for the text editor.
 - Such files are editable and save in the background: see [Undo, redo and editing large files](#undo-redo-and-editing-large-files).
 
@@ -956,7 +956,7 @@ units->apply_operation(edit);   // redo
 ### In the Data Tables dock
 
 - **Text files:** undo and redo give a JSON, CSV or INI file its exact text back, spacing and number spelling included. Each step keeps only the part of the text it changed.
-- **Large edits ask first:** an edit that keeps more than `application/data_tables/undo_confirm_mb` (32 MiB) for undo (removed rows, a removed column, a retyped column) asks before it runs. `0` never asks.
+- **Large edits ask first:** an edit that keeps more than `filesystem/data_tables/undo_confirm_mb` (32 MiB) for undo (removed rows, a removed column, a retyped column) asks before it runs. `0` never asks.
 - **Refused edits:** a taken column name or a value that does not convert shows a toast; nothing changes and nothing is recorded.
 - **Large files:** a file above `document_limit_mb` is editable once loaded and saves in the background. A load that stopped with an error stays read-only, so a partial table never overwrites the file. A failed save keeps the old file (`<path>.tmp`, then rename). A compact JSON or XML file stays compact and an indented one keeps its indent.
 
