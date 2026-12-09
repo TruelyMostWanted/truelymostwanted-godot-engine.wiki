@@ -31,7 +31,7 @@ The Inspector of a `Subtitle` is a read-only preview (summary, problems, the seg
 
 - **A subtitle:** the dock opens by itself when you open a subtitle file (`.srt`, `.vtt`, `.ttml`, `.ass`, `.sbv`) or a `Subtitle` resource (`.tres`) in the FileSystem dock.
 - **An audio or video stream with a subtitle** (its `subtitle_path`, or a sidecar `.srt`/`.vtt` with the same name next to it, such as `voice/intro.wav` and `voice/intro.srt`, see [Subtitle Player](Subtitle-Player)): open the subtitle file, and the dock opens with the subtitle and the stream next to it. A stream on its own does not open the dock, so browsing voice lines never takes over the bottom panel.
-- **A dialogue line:** select a `DialogueLineNode` with a voice in the FlowGraph dock. The dock opens the line's voice and its subtitle, or starts a new subtitle from the line text. See [Dialogue lines and video cutscenes](#dialogue-lines-and-video-cutscenes).
+- **A dialogue line:** select a `DialogueLineNode` with a voice in the FlowGraph dock. The dock opens the line's voice and its subtitle, or starts a new subtitle from the line text. A line without a recorded voice (no voice, or text to speech) but with a `subtitle_path` opens that file instead, so you edit the segments and speakers it plays. See [Dialogue lines and video cutscenes](#dialogue-lines-and-video-cutscenes).
 - **A video cutscene:** open a `Cutscene` with a `video_path` in the FileSystem dock (or select it in the Inspector). The dock opens the video and its subtitle, or an empty subtitle for it.
 
 The dock also opens for a subtitle that is built into a scene or another resource. It stays open while you inspect other things (for example a segment you double-clicked), and opening the same subtitle again keeps your selection, zoom and playhead. It closes with its close button, or when its file is deleted. **Editor > Editor Settings > Shortcuts > Bottom Panels > Toggle Subtitles Dock** toggles it.
@@ -159,6 +159,8 @@ Pick a `VideoStream` (for example an `.ogv` file) in the stream field, or open a
 ## Dialogue lines and video cutscenes
 
 The subtitle of a line or a video cutscene is a normal subtitle file next to its voice or video, the file a `SubtitlePlayer` finds by itself (the `subtitle_path` of the stream, else `.srt` or `.vtt` with the same name, see [Subtitle Player](Subtitle-Player)). The dock finds that file and times it against the voice or the picture. Nothing points from the line or the cutscene to the subtitle file, so nothing has to be kept in sync.
+
+**A line without a recorded voice but with a `subtitle_path`** (no voice or text to speech; several speakers spoken by text to speech, see [Dialogue Graphs](Dialogue-Graphs)): the dock opens that file like any subtitle, with no stream to time against unless a sidecar audio or video sits next to it.
 
 **A line with a recorded voice** (`voice_path`): the dock shows the waveform of the voice.
 

@@ -27,7 +27,8 @@ Plays a [FlowGraph](https://docs.godotengine.org/en/stable/classes/class_flowgra
 &emsp;7.2\. [blackboard](#blackboard)<br>
 &emsp;7.3\. [callback_mode_process](#callback_mode_process)<br>
 &emsp;7.4\. [graph](#graph)<br>
-&emsp;7.5\. [voice_player](#voice_player)<br>
+&emsp;7.5\. [subtitle_player](#subtitle_player)<br>
+&emsp;7.6\. [voice_player](#voice_player)<br>
 8\. [Method Descriptions](#method-descriptions)<br>
 &emsp;8.1\. [get_playback](#get_playback)<br>
 &emsp;8.2\. [is_playing](#is_playing)<br>
@@ -95,6 +96,7 @@ void Dialogue::_on_event(const StringName &p_name, const Array &p_arguments) {
 | `FlowBlackboard` | [blackboard](#blackboard) |  |
 | `CallbackModeProcess` | [callback_mode_process](#callback_mode_process) | `1` |
 | `FlowGraph` | [graph](#graph) |  |
+| `NodePath` | [subtitle_player](#subtitle_player) | `NodePath("")` |
 | `NodePath` | [voice_player](#voice_player) | `NodePath("")` |
 
 ## Methods
@@ -182,6 +184,13 @@ When waiting nodes are processed.
 - `FlowGraph get_graph()`
 
 The graph to play.
+
+### subtitle_player
+`NodePath` **subtitle_player** = `NodePath("")`
+- `void set_subtitle_player(value: NodePath)`
+- `NodePath get_subtitle_player()`
+
+A [SubtitlePlayer](https://docs.godotengine.org/en/stable/classes/class_subtitleplayer.html) that shows the segments of a `DialogueLineNode` with a `DialogueLineNode.subtitle_path` and no recorded voice. The player must not have a `SubtitlePlayer.sync_node` (if it has one, a warning is printed once and nothing is shown); this node keeps the clock, so a segment that is still spoken delays the next one. If empty, the line is still timed and spoken, but nothing is shown.
 
 ### voice_player
 `NodePath` **voice_player** = `NodePath("")`

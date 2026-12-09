@@ -20,15 +20,17 @@ A line of dialogue in a [FlowGraph](https://docs.godotengine.org/en/stable/class
 &emsp;6.3\. [count_variable](#count_variable)<br>
 &emsp;6.4\. [portrait_path](#portrait_path)<br>
 &emsp;6.5\. [speaker](#speaker)<br>
-&emsp;6.6\. [text](#text)<br>
-&emsp;6.7\. [translation_context](#translation_context)<br>
-&emsp;6.8\. [voice_path](#voice_path)<br>
+&emsp;6.6\. [subtitle_path](#subtitle_path)<br>
+&emsp;6.7\. [text](#text)<br>
+&emsp;6.8\. [translation_context](#translation_context)<br>
+&emsp;6.9\. [voice_path](#voice_path)<br>
 7\. [Method Descriptions](#method-descriptions)<br>
 &emsp;7.1\. [get_translated_speaker_name](#get_translated_speaker_name)<br>
 &emsp;7.2\. [get_translated_text](#get_translated_text)<br>
 &emsp;7.3\. [get_voice_source](#get_voice_source)<br>
-&emsp;7.4\. [load_voice](#load_voice)<br>
-&emsp;7.5\. [to_subtitle](#to_subtitle)
+&emsp;7.4\. [load_subtitle](#load_subtitle)<br>
+&emsp;7.5\. [load_voice](#load_voice)<br>
+&emsp;7.6\. [to_subtitle](#to_subtitle)
 <!-- /toc -->
 
 ## Description
@@ -99,6 +101,7 @@ void Dialogue::_on_continue_pressed() {
 | `StringName` | [count_variable](#count_variable) | `&""` |
 | `String` | [portrait_path](#portrait_path) | `""` |
 | `StringName` | [speaker](#speaker) | `&""` |
+| `String` | [subtitle_path](#subtitle_path) | `""` |
 | `String` | [text](#text) | `""` |
 | `StringName` | [translation_context](#translation_context) | `&""` |
 | `String` | [voice_path](#voice_path) | `""` |
@@ -110,6 +113,7 @@ void Dialogue::_on_continue_pressed() {
 | `String` | [get_translated_speaker_name](#get_translated_speaker_name)() const |
 | `String` | [get_translated_text](#get_translated_text)(blackboard: `FlowBlackboard` = `null`) const |
 | `VoiceSource` | [get_voice_source](#get_voice_source)() const |
+| `Subtitle` | [load_subtitle](#load_subtitle)() const |
 | `AudioStream` | [load_voice](#load_voice)() const |
 | `Subtitle` | [to_subtitle](#to_subtitle)(duration: `float` = `-1.0`) const |
 
@@ -129,7 +133,7 @@ void Dialogue::_on_continue_pressed() {
 | Constant | Value | Description |
 |---|---|---|
 | `ADVANCE_MODE_INPUT` | 0 | The line waits until the game calls `FlowGraphPlayback.advance()`. |
-| `ADVANCE_MODE_AFTER_VOICE` | 1 | The line continues by itself `advance_delay` seconds after its voice ends (the stream's `finished` signal or `TTSServer.utterance_ended`); a line without voice waits `advance_delay`. The end of the voice is known only when a [FlowGraphPlayer](https://docs.godotengine.org/en/stable/classes/class_flowgraphplayer.html) voices the line; otherwise only `advance_delay` counts. A line without voice and with a delay of `0` continues on the next frame (the node shows a configuration warning). A looping voice never ends: the line then waits for `FlowGraphPlayback.advance()`. `FlowGraphPlayback.advance()` still continues at once. |
+| `ADVANCE_MODE_AFTER_VOICE` | 1 | The line continues by itself `advance_delay` seconds after its voice ends (the stream's `finished` signal or `TTSServer.utterance_ended`); a line without voice waits `advance_delay`. The end of the voice is known only when a [FlowGraphPlayer](https://docs.godotengine.org/en/stable/classes/class_flowgraphplayer.html) voices the line; otherwise only `advance_delay` counts. A line without voice and with a delay of `0` continues on the next frame (the node shows a configuration warning, unless a `subtitle_path` file times the line). A looping voice never ends: the line then waits for `FlowGraphPlayback.advance()`. `FlowGraphPlayback.advance()` still continues at once. |
 | `ADVANCE_MODE_MAX` | 2 | Represents the size of the `AdvanceMode` enum. |
 
 ## Property Descriptions
@@ -168,6 +172,13 @@ The portrait ([Texture2D](https://docs.godotengine.org/en/stable/classes/class_t
 - `StringName get_speaker()`
 
 The id of a [DialogueSpeaker](https://docs.godotengine.org/en/stable/classes/class_dialoguespeaker.html) in `SubtitleServer.speakers`: it gives the name, color, portrait and text-to-speech voice of the line. The Inspector suggests these ids.
+
+### subtitle_path
+`String` **subtitle_path** = `""`
+- `void set_subtitle_path(value: String)`
+- `String get_subtitle_path()`
+
+A subtitle file (`.srt` or `.vtt`) for this line. Loaded only when the line is shown, like `voice_path`. Without a recorded voice, a [FlowGraphPlayer](https://docs.godotengine.org/en/stable/classes/class_flowgraphplayer.html) plays the file segment by segment on its own clock: the times of the file decide, and each segment is spoken with the `DialogueSpeaker.tts_persona` of its `SubtitleSegment.speaker` (the line's `speaker` if the segment has none). If speaking takes longer than the segment, the next segment waits for `TTSServer.utterance_ended`. The line ends after the last segment, then `advance_delay` applies. If the file cannot be loaded, an error is printed and the line is voiced as if it had no subtitle file. Without text to speech the file is shown as text only. A line with several speakers can therefore run from one text-only subtitle file. See `load_subtitle()` for the source order. In the editor, selecting a line without a recorded voice (also a text-to-speech line) opens this file in the Subtitles dock.
 
 ### text
 `String` **text** = `""`
@@ -223,6 +234,11 @@ GD.Print(line.GetTranslatedText(blackboard)); // You found 3 coins.
 `VoiceSource` **get_voice_source**() const
 
 Returns how the line is voiced, in this order: `VOICE_SOURCE_STREAM` if `voice_path` is set, `VOICE_SOURCE_TTS` if the speaker in `SubtitleServer.speakers` has a `DialogueSpeaker.tts_persona`, otherwise `VOICE_SOURCE_NONE`.
+
+### load_subtitle
+`Subtitle` **load_subtitle**() const
+
+Returns the subtitle of the line. The source order is: the subtitle of the voice (`AudioStream.subtitle_path` or a sidecar file next to the voice), then `subtitle_path`, then `to_subtitle()`. A file that cannot be loaded is skipped.
 
 ### load_voice
 `AudioStream` **load_voice**() const
