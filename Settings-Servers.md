@@ -27,11 +27,11 @@ To follow along, open the folder `settings-servers/` of the [test project](https
 
 ## How it works
 
-A domain is a `SettingsServer` with a `Resource` whose exported properties are the settings. The server keeps three copies of that resource: the **defaults** (class defaults, then the engine state at startup), the **applied** values (what the engine uses) and the **pending** values (what the menu edits). `set_value()` changes the pending copy; `apply()` pushes the changes to the engine and saves them at the end of the frame. `SettingsServerManager` starts every server while the game starts, in one of three phases (`APPLY_PHASE_PRE_DISPLAY` before the window exists, `APPLY_PHASE_SERVERS` before the autoloads, `APPLY_PHASE_SCENE` before the main scene), so the player's values are in place before the first frame. Each domain has one text file, by default `user://settings/<domain>.ini`, holding only the values that differ from the defaults.
+A domain is a `SettingsServer` with a resource that extends [`Settings`](Class-Settings) and whose exported properties are the settings. The server keeps three copies of that resource: the **defaults** (class defaults, then the engine state at startup), the **applied** values (what the engine uses) and the **pending** values (what the menu edits). `set_value()` changes the pending copy; `apply()` pushes the changes to the engine and saves them at the end of the frame. `SettingsServerManager` starts every server while the game starts, in one of three phases (`APPLY_PHASE_PRE_DISPLAY` before the window exists, `APPLY_PHASE_SERVERS` before the autoloads, `APPLY_PHASE_SCENE` before the main scene), so the player's values are in place before the first frame. Each domain has one text file, by default `user://settings/<domain>.ini`, holding only the values that differ from the defaults.
 
 ## Write a settings domain for your game
 
-1. Write a `Resource` with the settings as exported properties. Range and enum hints are checked: `set_value()` clamps a value to the range and rejects a value that is not in the enum.
+1. Write a resource that extends `Settings` with the settings as exported properties. A resource that extends `Resource` directly still works, but the server prints a warning; `Settings` groups your domain with the engine domains in the create dialog. Range and enum hints are checked: `set_value()` clamps a value to the range and rejects a value that is not in the enum.
 2. Write a `SettingsServer` that returns the domain name and a new resource.
 3. Add the script to **Project Settings > Settings > Startup > Custom Servers** (enable **Advanced Settings**). `SettingsServerManager` creates the server when the game starts, loads `user://settings/game.ini` and applies it.
 
@@ -41,7 +41,7 @@ A domain is a `SettingsServer` with a `Resource` whose exported properties are t
 ```gdscript
 # game_settings_resource.gd
 class_name GameSettingsResource
-extends Resource
+extends Settings
 
 @export_range(0.0, 1.0, 0.01) var music_volume := 0.8
 @export_enum("Easy", "Normal", "Hard") var difficulty := 1
@@ -69,7 +69,7 @@ func _apply(settings: Resource, names: PackedStringArray) -> void:
 ```csharp
 // GameSettingsResource.cs
 [GlobalClass]
-public partial class GameSettingsResource : Resource
+public partial class GameSettingsResource : Settings
 {
     [Export(PropertyHint.Range, "0,1,0.01")] public float MusicVolume { get; set; } = 0.8f;
     [Export(PropertyHint.Enum, "Easy,Normal,Hard")] public int Difficulty { get; set; } = 1;

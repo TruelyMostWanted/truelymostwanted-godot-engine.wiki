@@ -425,6 +425,7 @@
 - [ScreenshotServer](Class-ScreenshotServer)
 - [SeedServer](Class-SeedServer)
 - [SerializerOptions](Class-SerializerOptions)
+- [Settings](Class-Settings)
 - [SettingsServer](Class-SettingsServer)
 - [SettingsServerManager](Class-SettingsServerManager)
 - [ShadowSettings](Class-ShadowSettings)

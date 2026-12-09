@@ -1,6 +1,6 @@
 # LanguageSettings
 
-**Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
+**Inherits:** [Settings](Class-Settings) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
 Settings resource of [LanguageSettingsServer](https://docs.godotengine.org/en/stable/classes/class_languagesettingsserver.html): locale, locale channels, pseudolocalization, layout direction and auto-translate mode.
 
