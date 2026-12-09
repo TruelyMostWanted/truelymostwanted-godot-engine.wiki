@@ -94,7 +94,9 @@ mute_button->connect("pressed", callable_mp(slider, &AudioBusHSlider::toggle_mut
 
 ## Behaviour
 
-- The slider follows outside changes: code, a second slider of the same bus, a changed bus layout.
+- The slider follows changes made through `AudioBusSettingsServer` (for example a second slider of the same bus) and reads the bus again on `AudioServer.bus_layout_changed`. `AudioServer.set_bus_volume_db()` alone emits no signal, so the slider does not see it.
+- Changing `display_mode` converts the shown value; the bus volume stays as it is, also when a saved decibel slider is loaded.
+- In the editor the slider neither changes nor reads the buses: editing a slider in a scene leaves the editor's buses and the stored settings alone.
 - `store = true` uses `AudioBusSettingsServer` when the bus is a player bus and `settings/audio_bus/store_volume` is on; otherwise it sets `AudioServer` directly.
 - A bus that the project does not have changes nothing, and the node shows a configuration warning. Without `bus_name` the slider is a plain slider with the range of the display mode.
 - The range properties of the slider (`min_value`, `max_value`, `step`) are set by `display_mode`.
