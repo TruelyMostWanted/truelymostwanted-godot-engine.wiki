@@ -4,7 +4,7 @@ Every feature of truely-godot-engine in one list, grouped by topic. Each line na
 
 Symbols: ✨ new feature · 🔧 improvement of Godot · 🛠️ editor · 🧪 experimental.
 
-What changed in which version: [0.3.1](Whats-New-0.3.1), [0.3.0](Whats-New-0.3.0), [0.2.2](Whats-New-0.2.2), [0.2.1](Whats-New-0.2.1), [0.2.0](Whats-New-0.2.0), [0.1.0](Whats-New-0.1.0).
+What changed in which version: [0.3.2](Whats-New-0.3.2), [0.3.1](Whats-New-0.3.1), [0.3.0](Whats-New-0.3.0), [0.2.2](Whats-New-0.2.2), [0.2.1](Whats-New-0.2.1), [0.2.0](Whats-New-0.2.0), [0.1.0](Whats-New-0.1.0).
 
 <!-- toc -->
 **Contents**
@@ -128,6 +128,7 @@ What changed in which version: [0.3.1](Whats-New-0.3.1), [0.3.0](Whats-New-0.3.0
 - 🛠️ [Localization editor](Localization-Editor): edit catalogs as tables in the Data Tables dock, with missing keys, notes and POT export.
 - ✨ [Text localization](Text-Localization): texts of the current locale with fallback, contexts, plurals and placeholders.
 - ✨ [Locale channels](Locale-Channels): one locale per part of the game (interface, audio, subtitles).
+- ✨ [Locale picker](Locale-Picker): language and country lists with filter and a dialog for games.
 - ✨ [Localized text](Localized-Text): a resource that binds a translated text to a Label or Button.
 - ✨ [Text insertion](Text-Insertion): fill `{name}` placeholders from arguments, providers and resources.
 
@@ -177,6 +178,7 @@ What changed in which version: [0.3.1](Whats-New-0.3.1), [0.3.0](Whats-New-0.3.0
 ## Game flow
 
 - ✨ [Timers](Timers): countdowns, stopwatches, ticks and alerts from one server; idle timers cost nothing per frame.
+- ✨ [Time](Time): named clocks (real, session, play, simulation) in TimeServer, with clock labels, alarms, schedules and cycles.
 - ✨ [Scene transitions](Scene-Transitions): change scenes behind a fading, loading or splash screen; ready-made splash and loading scenes from the editor **(0.3.1)**.
 - ✨ [Commands](Commands): console commands, a chat line, a console and cheat codes.
 - ✨ [Statistics](Statistics): counters with limits and packs, change signals, controls and store sync.

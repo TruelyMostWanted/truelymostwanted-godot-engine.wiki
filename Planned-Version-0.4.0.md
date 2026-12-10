@@ -4,21 +4,23 @@
 
 *Ideas for 0.4.0: new data models, node families and changes that touch many systems. Each idea gets a concept before work starts; plans can change.*
 
-After [Version 0.3.2](Planned-Version-0.3.2)
+After [Version 0.3.2](Whats-New-0.3.2)
 
 <!-- toc -->
 **Contents**
 
 1\. [Core](#core)<br>
 &emsp;1.1\. [Add a `DateTime` class for dates and times](#add-a-datetime-class-for-dates-and-times)<br>
-&emsp;1.2\. [Add an event bus for broadcast events](#add-an-event-bus-for-broadcast-events)<br>
-&emsp;1.3\. [Add more specific values to the `Error` enum](#add-more-specific-values-to-the-error-enum)<br>
-&emsp;1.4\. [Add a `--user-dir` start parameter to choose the `user://` folder](#add-a---user-dir-start-parameter-to-choose-the-user-folder)<br>
-&emsp;1.5\. [Fix misleading `class_name` errors in headless and check-only runs](#fix-misleading-class_name-errors-in-headless-and-check-only-runs)<br>
-&emsp;1.6\. [Fix the crash at quit caused by static `Callable`s bound to nodes](#fix-the-crash-at-quit-caused-by-static-callables-bound-to-nodes)<br>
-&emsp;1.7\. [Add info overlays to screenshots (version, date, system info)](#add-info-overlays-to-screenshots-version-date-system-info)<br>
-&emsp;1.8\. [Add queue and heap methods to `Array`](#add-queue-and-heap-methods-to-array)<br>
-&emsp;1.9\. [Add a data-oriented `Graph` with pathfinding algorithms](#add-a-data-oriented-graph-with-pathfinding-algorithms)<br>
+&emsp;1.2\. [Add a `Stopwatch` class for performance measurement](#add-a-stopwatch-class-for-performance-measurement)<br>
+&emsp;1.3\. [Add an event bus for broadcast events](#add-an-event-bus-for-broadcast-events)<br>
+&emsp;1.4\. [Add more specific values to the `Error` enum](#add-more-specific-values-to-the-error-enum)<br>
+&emsp;1.5\. [Add a `--user-dir` start parameter to choose the `user://` folder](#add-a---user-dir-start-parameter-to-choose-the-user-folder)<br>
+&emsp;1.6\. [Fix misleading `class_name` errors in headless and check-only runs](#fix-misleading-class_name-errors-in-headless-and-check-only-runs)<br>
+&emsp;1.7\. [Fix the crash at quit caused by static `Callable`s bound to nodes](#fix-the-crash-at-quit-caused-by-static-callables-bound-to-nodes)<br>
+&emsp;1.8\. [Add info overlays to screenshots (version, date, system info)](#add-info-overlays-to-screenshots-version-date-system-info)<br>
+&emsp;1.9\. [Add queue and heap methods to `Array`](#add-queue-and-heap-methods-to-array)<br>
+&emsp;1.10\. [Add a data-oriented `Graph` with pathfinding algorithms](#add-a-data-oriented-graph-with-pathfinding-algorithms)<br>
+&emsp;1.11\. [Add a node-group tag bitmask next to string groups](#add-a-node-group-tag-bitmask-next-to-string-groups)<br>
 2\. [Platform](#platform)<br>
 &emsp;2.1\. [Add one "app went to background" signal for all platforms](#add-one-app-went-to-background-signal-for-all-platforms)<br>
 3\. [Files and network](#files-and-network)<br>
@@ -30,19 +32,29 @@ After [Version 0.3.2](Planned-Version-0.3.2)
 5\. [Physics (2D and 3D)](#physics-2d-and-3d)<br>
 &emsp;5.1\. [Merge static 2D colliders into chunks for faster physics](#merge-static-2d-colliders-into-chunks-for-faster-physics)<br>
 &emsp;5.2\. [Increase collision layers from 32 to 64](#increase-collision-layers-from-32-to-64)<br>
+&emsp;5.3\. [Add `CollisionRegion2D` and `CollisionRegion3D` for merged static colliders](#add-collisionregion2d-and-collisionregion3d-for-merged-static-colliders)<br>
 6\. [Rendering (2D and 3D)](#rendering-2d-and-3d)<br>
 &emsp;6.1\. [Send many draw commands to the GPU as one batch](#send-many-draw-commands-to-the-gpu-as-one-batch)<br>
 &emsp;6.2\. [Add support for animated PNG (APNG) and GIF](#add-support-for-animated-png-apng-and-gif)<br>
+&emsp;6.3\. [Add `TexturePath2D` and `TexturePath3D` for a texture band along a path](#add-texturepath2d-and-texturepath3d-for-a-texture-band-along-a-path)<br>
+&emsp;6.4\. [Add recording of GIF and WebM in the editor and at runtime](#add-recording-of-gif-and-webm-in-the-editor-and-at-runtime)<br>
 7\. [Audio](#audio)<br>
 &emsp;7.1\. [Add a mute button node for games](#add-a-mute-button-node-for-games)<br>
+&emsp;7.2\. [Add a `Pad` base class and `AudioStreamPad` for soundboards](#add-a-pad-base-class-and-audiostreampad-for-soundboards)<br>
+&emsp;7.3\. [Add a `CallablePad` that calls functions](#add-a-callablepad-that-calls-functions)<br>
+&emsp;7.4\. [Add playback of `.mid` files](#add-playback-of-mid-files)<br>
+&emsp;7.5\. [Add MIDI output to devices](#add-midi-output-to-devices)<br>
+&emsp;7.6\. [Add `AudioSpectrumTexture` for live spectrum and waveform textures](#add-audiospectrumtexture-for-live-spectrum-and-waveform-textures)<br>
 8\. [GUI](#gui)<br>
 &emsp;8.1\. [Add a date and time picker control](#add-a-date-and-time-picker-control)<br>
 &emsp;8.2\. [Add named color tokens with light, dark and high-contrast variants](#add-named-color-tokens-with-light-dark-and-high-contrast-variants)<br>
 &emsp;8.3\. [Add a container that adapts its layout to the screen size](#add-a-container-that-adapts-its-layout-to-the-screen-size)<br>
 &emsp;8.4\. [Use transition screens from tweens](#use-transition-screens-from-tweens)<br>
 &emsp;8.5\. [Add toast notifications](#add-toast-notifications)<br>
+&emsp;8.6\. [Add a `BitmaskEdit` control for bit flags](#add-a-bitmaskedit-control-for-bit-flags)<br>
 9\. [Editor](#editor)<br>
 &emsp;9.1\. [Add a paint tool for `DrawableTexture2D`](#add-a-paint-tool-for-drawabletexture2d)<br>
+&emsp;9.2\. [Add a `PianoRoll` control and a read-only MIDI dock](#add-a-pianoroll-control-and-a-read-only-midi-dock)<br>
 10\. [Maps](#maps)<br>
 &emsp;10.1\. [Add support for OpenStreetMap data and map nodes](#add-support-for-openstreetmap-data-and-map-nodes)<br>
 11\. [Tests](#tests)<br>
@@ -53,7 +65,19 @@ After [Version 0.3.2](Planned-Version-0.3.2)
 
 ### Add a `DateTime` class for dates and times
 
-A `DateTime` class for GDScript, C# and C++ with `now()`, arithmetic, formatting and parsing, saved in resources. It is a class, not a new `Variant` type: a new `Variant` type changes every binding and file format of Godot. C# maps it to `System.DateTime`.
+Idea, concept open. A `DateTime` class for GDScript, C# and C++ with fields for year, month, day, hour, minute, second and millisecond, plus `now()`, arithmetic, formatting and parsing, saved in resources. It is a class, not a new `Variant` type: a new `Variant` type changes every binding and file format of Godot.
+
+Direction from the comments of [#791](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/791):
+
+- Name: `DateTime`. In C# it is `Godot.DateTime`, next to `System.DateTime`.
+- UTC inside (Unix time). Comparing, saving and sending over the network use UTC.
+- Display and date parts default to local time, as with `Time`; UTC is one parameter away.
+- Time zones: fixed offsets in minutes (e.g. +60) and the system zone from `Time.get_time_zone_from_system()`. No IANA zone database.
+- Not based on `ClockCalendar`; it is based on the system time.
+
+### Add a `Stopwatch` class for performance measurement
+
+Idea, concept open. A `Stopwatch` for timing code, the counterpart of C#'s `System.Diagnostics.Stopwatch`, usable from GDScript, C# and C++. Name: `Stopwatch` (decided in [#791](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/791)); the clash with `System.Diagnostics.Stopwatch` is accepted, the namespace resolves it.
 
 ### Add an event bus for broadcast events
 
@@ -90,6 +114,10 @@ Extend the [screenshot server](Screenshots) with "ScreenshotOptions" in the proj
 One general graph for scripts, stored in packed arrays and saved as a resource: breadth-first and depth-first search, Dijkstra and A* through one `find_path()`, connected components and topological sort. A tree is a graph where every node has one parent. Your own data sits in a typed array beside it (node id = index). `AStar2D`, `AStar3D` and the tile path graph may build on it later.
 
 - Issue: [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797), concept [#798](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/798)
+
+### Add a node-group tag bitmask next to string groups
+
+Idea, concept open. Node groups stay strings (global groups exist). An optional extra tag bitmask on `Node` can be used for fast checks, for example in physics or queries, instead of or next to the string groups.
 
 ## Platform
 
@@ -139,6 +167,10 @@ Thousands of units drawn like tiles: one node that draws many sprites from atlas
 
 Collision layers and masks with 64 bits instead of 32, with 64 named physics layers and a 64-button grid in the Inspector. The concept measures the cost first: the layer test is one bitwise AND either way, but the value type changes in the physics servers, in both physics engines, in saved scenes and in the C# and GDExtension bindings. Expected | Measured goes into the concept before any change.
 
+### Add `CollisionRegion2D` and `CollisionRegion3D` for merged static colliders
+
+Idea, concept open. A region node that merges the static colliders inside it into one collider, as an explicit node next to the automatic chunks of [5.1](#merge-static-2d-colliders-into-chunks-for-faster-physics).
+
 ## Rendering (2D and 3D)
 
 ### Send many draw commands to the GPU as one batch
@@ -154,11 +186,46 @@ Prepare many draw commands (`draw_rect`, `draw_line`, ...) like a database trans
 
 Import APNG and GIF files and play them on `Control`, 2D and 3D nodes, for example as a streamed texture that advances its frames by itself. The concept decides the form: a `Texture2D` that changes its frame, `SpriteFrames` made by the importer, or a `VideoStream`. It also covers memory (all frames decoded or streamed) and the web export.
 
+### Add `TexturePath2D` and `TexturePath3D` for a texture band along a path
+
+Idea, concept open. A band along a `Curve2D` or `Curve3D` (`Path2D` / `Path3D`): U runs 0..1 along the path, V 0..1 across it, with texture, height and material. In 3D: an up vector or facing the camera; reuse the band code of `Trail3D` where possible. This closes the gap that `Line2D` with `texture_mode` Stretch takes only points, not a `Curve`. Also for use outside audio: conveyor belts, energy streams, rails, progress along a way.
+
+### Add recording of GIF and WebM in the editor and at runtime
+
+Idea, concept open. Record the viewport as GIF and as WebM. WebM can use libvpx with the encoder and `modules/webm`, which the fork already has; GIF needs a small MIT encoder.
+
 ## Audio
 
 ### Add a mute button node for games
 
 The "Mute Game" toggle of the Godot 4.5 editor as a `Control` node for games: one button that mutes and unmutes an audio bus (default: Master) and shows its state, next to the existing audio bus slider.
+
+### Add a `Pad` base class and `AudioStreamPad` for soundboards
+
+Idea, concept open. A `Pad` is a button that maps a press to something. `AudioStreamPad` (working name `SoundPad`) is a soundboard: it maps names such as `"drum_1"` to `AudioStream`s, and a server plays them by name with `play("drum_1")`. A pad button lists one or more names and has a color, as in music software. Pads can be triggered by keyboard and by MIDI notes.
+
+### Add a `CallablePad` that calls functions
+
+Idea, concept open. A `CallablePad` triggers functions when pressed, like a Stream Deck inside the engine.
+
+### Add playback of `.mid` files
+
+Idea, concept open. Play `.mid` files. Priority: high. Needs a SoundFont synthesizer.
+
+### Add MIDI output to devices
+
+Idea, concept open. Send MIDI to devices. Priority: medium. MIDI input exists as `InputEventMIDI`; output to devices is missing.
+
+### Add `AudioSpectrumTexture` for live spectrum and waveform textures
+
+Idea, concept open. Counterpart of `AudioWaveformTexture`: a live data texture 1 px high and N px wide, built on `AudioEffectSpectrumAnalyzer` (reuse first).
+
+- Spectrum mode: each pixel is the loudness 0..1 of one frequency band, low to high, on a log range (e.g. 20 Hz to 16 kHz).
+- Waveform (oscilloscope) mode: each pixel is a sample of the current wave.
+- Source: an audio bus, or a single `AudioStreamPlayer` (e.g. a radio in the level).
+- Settings: band count, frequency range, smoothing on rise and fall.
+- Shader templates: bars (fill where `UV.y` is below the loudness) and an electric line (a bright band around 0.5 plus loudness, with glow and noise). Mirror and colour by frequency in the shader.
+- Platforms: the web export plays audio as samples by default and bus effects may not run there; the concept checks this first.
 
 ## GUI
 
@@ -203,11 +270,19 @@ A toast queue: a stack of short messages with icon, color, lifetime, deduplicati
 - Accessibility: optionally read out via TTS, compatible with subtitles.
 - `AchievementPopup` ([Achievements](Achievements)) uses the same queue, so popups and toasts do not overlap.
 
+### Add a `BitmaskEdit` control for bit flags
+
+Idea, concept open. A runtime control to edit bit masks with 8 to 128 bits. Bit names come from the project settings.
+
 ## Editor
 
 ### Add a paint tool for `DrawableTexture2D`
 
 A small paint window for `DrawableTexture2D` (Godot 4.7), opened with "Edit" in the Inspector: brushes, texture brushes, shapes, fill, eraser, layers and undo, inspired by common paint programs. The same UI is a set of nodes that a running game can use too, for example for drawing or decals.
+
+### Add a `PianoRoll` control and a read-only MIDI dock
+
+Idea, concept open. A `PianoRoll` control and a read-only MIDI dock in the editor. Nice to have.
 
 ## Maps
 

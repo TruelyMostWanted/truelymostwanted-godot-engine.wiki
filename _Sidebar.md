@@ -4,10 +4,10 @@
 
 
 **Planned Versions**
-- [Version 0.3.2](Planned-Version-0.3.2)
 - [Version 0.4.0](Planned-Version-0.4.0)
 
 **What's New?**
+- [Version 0.3.2](Whats-New-0.3.2)
 - [Version 0.3.1](Whats-New-0.3.1)
 - [Version 0.3.0](Whats-New-0.3.0)
 - [Version 0.2.2](Whats-New-0.2.2)
