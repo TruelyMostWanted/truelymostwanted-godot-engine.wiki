@@ -173,11 +173,11 @@ CSV cannot tell an object inside that is `null` from one whose variables are all
 
 ## Names in the file
 
-The options of YAML, TOML, XML and INI have `name`: the name of the list or record I write. JSON has none on purpose: a JSON file of records is always just the list.
+The options of JSON, YAML, TOML, XML and INI have `name`: the name of the list or record I write. An empty name is the default: JSON then writes just the list.
 
 | Format | Without a name | With `options.name = "items"` |
 |---|---|---|
-| JSON | no `name` option: the list is always the top of the file, `[ {...}, {...} ]` | |
+| JSON | the list is the top of the file: `[ {...}, {...} ]` | an object with one entry: `{ "items": [ {...}, {...} ] }` |
 | YAML | the list is the top of the file | `items:` with the list below it |
 | TOML | needs a name, takes the fallback: `[[items]]` | `[[items]]` |
 | XML | needs a name, takes the fallback: `<items>` | `<items>` |
@@ -188,10 +188,10 @@ The options of YAML, TOML, XML and INI have `name`: the name of the list or reco
 - **The fallback** for TOML and XML: the name of the property when the editor menu serializes a property (through `name_case`, so `Entries` in C# and `entries` in GDScript give the same file), then the file name without its ending (`items.toml` gives `items`), then `records`. A call that returns text has no file and takes `records`.
 - **TOML needs a name only for a list of records.** A dictionary and one record alone are written at the top of the file.
 - **Written as given.** `Items` stays `Items`; `name_case` does not touch it.
-- **Several lists in one file.** With names, one YAML, TOML or INI file holds several lists, one call per list; a write with a name keeps the other entries of the file.
-- **An empty named list** is written as `items: []` in YAML and `items = []` in TOML; INI writes nothing for it, so there a missing name reads as an empty list.
-- **One record alone** (a resource) needs no name; with a name it is wrapped the same way (`profile:` in YAML, `[profile]` in INI and TOML). In XML the top element is the record itself: `<profile player_name="Ada"/>`.
-- **Dictionaries** take a name the same way: `[prices]` and `[enemies/rat]` in INI, `[enemies.rat]` in TOML, `<enemies><record key="rat" .../></enemies>` in XML. The declared type of the target decides how a reader takes `[prices]`: as a named key/value list, or as the entry `prices` of a dictionary of records.
+- **Several lists in one file.** With names, one JSON, YAML, TOML or INI file holds several lists, one call per list; a write with a name keeps the other entries of the file.
+- **An empty named list** is written as `"items": []` in JSON, `items: []` in YAML and `items = []` in TOML; INI writes nothing for it, so there a missing name reads as an empty list.
+- **One record alone** (a resource) needs no name; with a name it is wrapped the same way (`{ "profile": {...} }` in JSON, `profile:` in YAML, `[profile]` in INI and TOML). In XML the top element is the record itself: `<profile player_name="Ada"/>`.
+- **Dictionaries** take a name the same way: `{ "prices": { "iron_sword": 120 } }` in JSON, `[prices]` and `[enemies/rat]` in INI, `[enemies.rat]` in TOML, `<enemies><record key="rat" .../></enemies>` in XML. The declared type of the target decides how a reader takes `[prices]`: as a named key/value list, or as the entry `prices` of a dictionary of records.
 - **Inner files** of CSV and binary layout are always named after the main file: `items.csv` and `items.effects.csv`. A reader that does not find an inner file stops with an error; it never reads the list as empty.
 
 Reading with names:
@@ -201,7 +201,7 @@ Reading with names:
 | has `options.name` | has an entry with that name | that entry is read |
 | has `options.name` | has no such entry | error that names it; nothing is read |
 | has no name, the target is a list | the top is a list | the list is read |
-| has no name, the target is a list | the top is an object with exactly one entry, and it is a list | that list is read (TOML and XML always look like this; a JSON file wrapped by another tool reads too) |
+| has no name, the target is a list | the top is an object with exactly one entry, and it is a list | that list is read (TOML and XML always look like this) |
 | has no name, the target is one object or a dictionary | anything | the top of the file is read as it is, never unwrapped |
 
 A plain call that reads an object and finds no name of the file among its variables prints a warning: the file was probably written with a name.
@@ -261,7 +261,7 @@ Every options object has the settings of its format and one shared part, `mappin
 | `mapping.color_form` | hex code, parts | hex code |
 | `mapping.name_case` | snake_case, as declared, camelCase, PascalCase | snake_case |
 | `mapping.selection` | a `PropertySelection` | empty: all stored variables |
-| `name` (YAML, TOML, XML, INI), `record_name` (XML) | text | empty |
+| `name` (JSON, YAML, TOML, XML, INI), `record_name` (XML) | text | empty |
 | `key` (CSV, binary layout, SQLite) | name of a variable | empty |
 | `layout` | a `DataLayout`: gives typed plain values when a call names no type | empty |
 | format settings | JSON: indent. YAML: indent width, quotes. XML: indent. CSV: separator, line of column names, line ending. TOML, INI: blank line between records. | tab; 2; tab; `,`, on, LF; on |
