@@ -59,6 +59,8 @@ gh workflow run runner.yml --ref truely-godot-engine
 gh run list -b truely-godot-engine
 ```
 - This catches GCC, Clang, sanitizer and Web errors that MSVC lets through. It saves a red release branch.
+- The CI starts with static checks and a syntax check (about 1 min); a compile error there ends the run before the 20 builds.
+- Quick check first on a batch branch: `gh workflow run runner.yml --ref <branch> -f pre-release=true` (static checks, syntax check and five builds). A pre-release run never starts a release.
 
 ## Step 3: Release with the script
 **Windows (PowerShell)**

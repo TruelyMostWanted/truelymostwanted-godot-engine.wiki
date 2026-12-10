@@ -162,7 +162,7 @@ pre-commit run --files <changed files>
 pre-commit run --all-files
 ```
 
-- Hooks run on every commit: format, spelling, line endings, header guards, copyright, class reference XML, C# format, SVG, and the pipeline lint:
+- Hooks run on every commit: format, spelling, line endings, header guards, copyright, class reference XML, C# format, SVG, `actionlint` (with shellcheck, for the workflows), `gitleaks` (secrets in the staged changes), and the pipeline lint:
 
 <!-- embed: .pre-commit-config.yaml#L235-L240 -->
 ```yaml
@@ -270,7 +270,14 @@ Anything with editor UI (dock, Inspector plugin, new node or resource) gets a sh
 gh workflow run runner.yml --ref <branch>
 ```
 
-- It adds GCC and Clang with warnings as errors, the SCU build, sanitizers (memory, leaks, races), the minimal template, Web without threads, Android, iOS, macOS, and the GDExtension compatibility check. Run it by hand when you change C++ in `core/` or `servers/`, platform code or thread code.
+- The syntax check runs after the static checks and before the builds (about 1 min): `-fsyntax-only` (Clang) and `-c -O0 -o /dev/null` (GCC) on the changed `.cpp` files against the merge base, editor and Linux minimal template. It builds the generated `*.gen.h` headers first. Run it by hand on Linux: `python truely/ci_syntax_check.py --config minimal --compiler gcc --base truely-godot-engine`.
+- Before a release, a batch or a feature branch can run the pre-release subset: static checks, syntax check and five builds (Linux minimal template, ThreadSanitizer, clang ASAN+UBSAN, GCC doubles with sanitizers, Windows Template w/ GCC). It never starts a release:
+
+```powershell
+gh workflow run runner.yml --ref <branch> -f pre-release=true
+```
+
+- The full CI adds GCC and Clang with warnings as errors, the SCU build, sanitizers (memory, leaks, races), the minimal template, Web without threads, Android, iOS, macOS, and the GDExtension compatibility check. Run it by hand when you change C++ in `core/` or `servers/`, platform code or thread code.
 - When it fails: fix on the **feature branch** that caused it, add a rule to `PIPELINE-CONVENTIONS.md` (and to the lint if it can be seen statically), merge again.
 
 ## Watch out

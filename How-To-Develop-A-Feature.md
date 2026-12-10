@@ -131,6 +131,7 @@ gh pr merge --squash
 - Pushes to feature branches and merges into `truely-godot-engine` start **no** CI.
 - The full CI runs when `truely-godot-engine` goes to `truely-godot-engine-releases`: [How-To-Create-A-Release](How-To-Create-A-Release).
 - Unsure about one platform? Start it by hand: `gh workflow run runner.yml --ref <branch>`.
+- Before a batch release, run the pre-release subset on the batch branch: `gh workflow run runner.yml --ref <branch> -f pre-release=true` (static checks, syntax check and five builds).
 
 ## Watch out
 - C# doesn't know the new class → glue not regenerated or assemblies not rebuilt.
