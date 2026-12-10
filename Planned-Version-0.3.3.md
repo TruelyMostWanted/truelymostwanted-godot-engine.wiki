@@ -229,6 +229,10 @@ sequenceDiagram
 
 ![The right-click menu of a typed array](images/Planned-0.3.3/array-menu.png)
 
+The dialog is the same for every target and format.
+
+![The Serialize As dialog](images/Planned-0.3.3/serialize-dialog.png)
+
 A flat format that needs more than one file shows all of them before it writes.
 
 ![The dialog lists the files a flat format writes](images/Planned-0.3.3/nested-files-dialog.png)
@@ -241,7 +245,13 @@ A node opens a dialog that picks node classes and variables.
 
 ![The Serialize Nodes dialog](images/Planned-0.3.3/node-serialize-dialog.png)
 
+**Deserialize From...** shows what will arrive before anything changes.
+
+![The Deserialize From preview](images/Planned-0.3.3/deserialize-preview.png)
+
 ![Create New Table dialog](images/Planned-0.3.3/array-create-table.png)
+
+![Insert Into Table dialog](images/Planned-0.3.3/insert-into-table.png)
 
 - Concept: [#821](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/821)
 
@@ -350,4 +360,4 @@ The rules for text formats in `truely/CONVENTIONS.md` and `truely/ARCHITECTURE.m
 
 ## Review
 
-Four independent reviews checked this plan before it was published: formats and round trip, API and architecture, editor and mock-ups, requirements and consistency. They found 18 blocking and about 86 major points. The blocking points and the majors that change a rule are worked into these pages; the mock-ups that are still missing are listed in the concept issues of the docks.
+Four independent reviews checked this plan before it was published: formats and round trip, API and architecture, editor and mock-ups, requirements and consistency. They found 18 blocking and about 86 major points. The blocking points and the majors that change a rule are worked into these pages and into the concept issues.
