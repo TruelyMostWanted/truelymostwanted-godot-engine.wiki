@@ -181,6 +181,22 @@ TOML needs a name for a list at the top, XML for its top element, a flat format 
 
 One record alone needs no name in TOML and is the element `record` in XML. The entries of a list are always `record` elements in XML.
 
+INI needs no name: a list is the sections `[0]`, `[1]`, ... A name is written only when the options or the dialog give one. It then stands in front of every section, which also lets one file hold several lists:
+
+```ini
+[items/0]
+id=iron_sword
+
+[items/0/reward]
+gold=50
+
+[items/1]
+id=health_potion
+```
+
+- The name uses `/`, the separator sections already use for nested objects, so a section path reads the same at every level.
+- The name is written as given. The reader accepts files with and without a name; with several lists in one file, the call names the one it wants (`options.name`).
+
 ## Reading back
 
 The file holds no types, so the reader gets the type from the caller.
