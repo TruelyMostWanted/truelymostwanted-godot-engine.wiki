@@ -53,7 +53,7 @@ flowchart TD
 - **One shared first step.** `DataMapper` turns objects, arrays and dictionaries into plain values and back; `NodeRecords` does the same for the nodes of a scene. Every format starts from plain values.
 - **Docks and menus do not know formats.** In the editor each module registers one `EditorDataFormat`: its name and file endings, whether it nests, how to write and read a file, which tables and which tree a file has, and how to change one value in the text. Docks and menus ask the list of registered formats.
 - **Settings on three levels.** Project Settings apply to a call without options, an options object sets one call, a converter sets one class. Reading an enum, a color or a name never depends on them. See [Settings](Planned-0.3.3-Values-And-Rules#settings-three-levels).
-- **Names when I want them.** JSON, YAML, TOML, XML and INI take a name for the list they write, XML also for its entries. See [Names in the file](Planned-0.3.3-Values-And-Rules#names-in-the-file).
+- **Names when I want them.** YAML, TOML, XML and INI take a name for the list they write, XML also for its entries. JSON is always just the list. See [Names in the file](Planned-0.3.3-Values-And-Rules#names-in-the-file).
 - **A module can be switched off.** The engine builds without any one format; its classes and its menu entries are then gone, nothing else changes.
 - **One source of truth.** A file is edited either as text or in a dock, never both at once.
 
@@ -204,14 +204,14 @@ Every target has the same entries where it lives in the editor. The formats are 
 
 | Target | Where | Entries |
 |---|---|---|
-| Array, dictionary | right-click the property in the Inspector | Serialize As, Deserialize From..., Save In SQLite Database |
+| Array, dictionary (typed or untyped) | right-click the property in the Inspector | Serialize As, Deserialize From..., Save In SQLite Database |
 | Resource | the resource menu at the top of the Inspector dock; right-click the resource file in the FileSystem dock; right-click a property that holds a resource | Serialize As, Deserialize From..., Save In SQLite Database |
 | Node, node tree | right-click the node in the Scene dock | Serialize As, Deserialize From..., Save In SQLite Database |
 
-- **Serialize As > format:** always the same dialog. It asks for the path and the name (XML: also the entry name), lists every file it will write (one, or several for a flat format with inner tables), and has two checkboxes, **Data** and **DataLayout** (both ticked at first, remembered per project). Ticking only one exports the data or the layout alone. **Settings...** opens the options of this format for this export, filled with the project values; it has **Reset to Project Settings** and never changes the Project Settings. CSV and binary layout have no name field; binary layout has a picker for its `BinaryLayout`. Nodes get the node and variable picker on top.
-- **Deserialize From...:** pick a file. A preview shows the first records and what does not fit. An array or dictionary is replaced, with a checkbox to append instead. The change is one undo step.
-- **Save In SQLite Database > Create New Table:** pick or create a database, enter the table name, pick the key column, check the columns, create and insert.
-- **Save In SQLite Database > Insert Into Table:** lists the tables that have a column for every variable of the entries. Rows whose key already exists are reported and skipped, or replaced when I tick that.
+- **Serialize As > format:** always the same dialog. It asks for the path and the name (YAML, TOML, XML, INI; XML also the entry name, when the source is a list), lists every file it will write (one, or several for a flat format with inner tables), and has two checkboxes, **Data** and **DataLayout** (both ticked at first, remembered per project). Ticking only one exports the data or the layout alone. **Settings...** opens the options of this format for this export, filled with the project values; it has **Reset to Project Settings** and never changes the Project Settings. CSV and binary layout have no name field; binary layout has a picker for its `BinaryLayout`. Nodes get the node and variable picker on top.
+- **Deserialize From...:** pick a file. One preview for every target shows what will arrive and what does not fit; a value that does not fit blocks the button. When the file holds several named lists, a **List** picker chooses one. An array or dictionary is replaced; **Append** is the other choice. For a dictionary, Append keeps the existing keys and the value of the file wins on the same key. The change is one undo step.
+- **Save In SQLite Database > Create New Table:** the New Table dialog of the SQLite Database dock, filled from the entries: pick or create a database, enter the table name, pick the key column, adjust the columns, create and insert.
+- **Save In SQLite Database > Insert Into Table:** lists all tables of the database; those without a column for every variable are greyed, with the missing columns. A row whose key exists is skipped and reported, or replaced (a choice in the dialog). All rows are written in one transaction.
 - After writing, the file is selected in the FileSystem dock. No button opens a dock; double-clicking a data file shows it in its dock.
 
 ```mermaid
@@ -236,17 +236,27 @@ The dialog is the same for every target and format.
 
 ![The Serialize As dialog](images/Planned-0.3.3/serialize-dialog.png)
 
+**Settings...** shows the options of the format for this export.
+
+![The settings of one export](images/Planned-0.3.3/serialize-settings-popup.png)
+
+A binary layout has no name, but needs its layout.
+
+![Serialize As for a binary layout](images/Planned-0.3.3/serialize-dialog-binary.png)
+
 A flat format that needs more than one file shows all of them before it writes.
 
 ![The dialog lists the files a flat format writes](images/Planned-0.3.3/nested-files-dialog.png)
 
-A resource has the same entries in the resource menu of the Inspector dock; deserializing into it ends with a report.
+A resource has the same entries in the resource menu of the Inspector dock, and the same preview before anything changes.
 
 ![Serialize As on a resource, and the report after Deserialize From](images/Planned-0.3.3/resource-menu.png)
 
-A node opens a dialog that picks node classes and variables.
+A node adds a picker for node classes and variables on top of the same dialog. Reading back shows which rows find their node.
 
-![The Serialize Nodes dialog](images/Planned-0.3.3/node-serialize-dialog.png)
+![Serialize As for the nodes of a scene](images/Planned-0.3.3/node-serialize-dialog.png)
+
+![The Deserialize From preview for nodes](images/Planned-0.3.3/node-deserialize-preview.png)
 
 **Deserialize From...** shows what will arrive before anything changes.
 
@@ -313,6 +323,10 @@ The **Columns** tab changes the structure of a table.
 
 ![SQLite Database dock, Columns tab](images/Planned-0.3.3/sqlite-dock-columns.png)
 
+A change that rebuilds the table says what it costs, and unsaved rows are settled first.
+
+![The rebuild warning and the question about unsaved rows](images/Planned-0.3.3/sqlite-prompts.png)
+
 The **Query** tab runs SQL statements and shows the result.
 
 ![SQLite Database dock, Query tab](images/Planned-0.3.3/sqlite-dock-query.png)
@@ -331,6 +345,8 @@ What a call without options uses sits in one section, **Data Files**: the shared
 
 A selected data file shows a read-only preview in the Inspector: format, size, number of records, the first records. It has no buttons. Editing happens as text or in a dock.
 
+![The read-only preview of a data file in the Inspector](images/Planned-0.3.3/inspector-data-preview.png)
+
 ## What goes away
 
 0.3.3 has no aliases for what 0.3.2 had. Godot's own `ConfigFile` and `XMLParser` stay untouched; `JSON` goes back to Godot's state.
@@ -346,6 +362,7 @@ A selected data file shows a read-only preview in the Inspector: format, size, n
 | `DataTable` | stays as the table type of the engine (localization catalogs, pack lists, the Subtitles dock use it); it no longer loads or saves data files itself |
 | `DataTableLoadTask`, the worker loading of today | the `request_` calls |
 | `CFG` class | removed; a file without sections is an INI file |
+| `DataEdit` | `JSONEdit` and the edit control of each format |
 | C# `LoadList<T>` / `SaveList<T>` and the row generator | `Deserialize<T>` / `Serialize`; plain C# classes that are not Godot objects keep working |
 | Data Table dock, Data Tree dock and their shortcuts | Tables dock, Tree dock, SQLite Database dock |
 | Project Settings `filesystem/resources/text_formats/*` and `filesystem/data/schema_files` | `data_files/...`; layout files are found next to their data file |

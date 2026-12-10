@@ -147,13 +147,13 @@ flowchart TD
 
 A flat format never refuses a nested object and never drops it. It writes one table per list of objects: the main table, and one more for every list inside it, named `<table>.<variable>`.
 
-Each row of an inner table must name its parent object. For that, the owning table needs one value per row that stays the same when rows are sorted or deleted:
+Each row of an inner table must name the row it belongs to. For that, the owning table needs one value per row that stays the same when rows are sorted or deleted:
 
-| The parent object is | Its rows are named by | Inner rows hold in `parent` |
+| The outer table is | Its rows are named by | Inner rows hold in `parent` |
 |---|---|---|
-| a dictionary of objects | the column `key` | the key of the parent object |
+| a dictionary of objects | the column `key` | the key of the outer row |
 | an array, and the options name a key variable (`key = "id"`) | that variable | the value of that variable |
-| an array without a key | a generated first column `index`, counted from 0 | the index of the parent object |
+| an array without a key | a generated first column `index`, counted from 0 | the index of the outer row |
 
 - `index` exists only in tables that own inner tables. It is not a variable of the class and is not read into one.
 - Appending to tables that already have rows (**Insert Into Table**) continues `index` after the highest value in the table, so old and new rows never share one.
@@ -173,11 +173,11 @@ CSV cannot tell an object inside that is `null` from one whose variables are all
 
 ## Names in the file
 
-The options of a format that can hold a name have `name`: the name of the list or record I write.
+The options of YAML, TOML, XML and INI have `name`: the name of the list or record I write. JSON has none on purpose: a JSON file of records is always just the list.
 
 | Format | Without a name | With `options.name = "items"` |
 |---|---|---|
-| JSON | the list is the top of the file: `[ {...}, {...} ]` | an object with one entry: `{ "items": [ {...}, {...} ] }` |
+| JSON | no `name` option: the list is always the top of the file, `[ {...}, {...} ]` | |
 | YAML | the list is the top of the file | `items:` with the list below it |
 | TOML | needs a name, takes the fallback: `[[items]]` | `[[items]]` |
 | XML | needs a name, takes the fallback: `<items>` | `<items>` |
@@ -185,11 +185,13 @@ The options of a format that can hold a name have `name`: the name of the list o
 | CSV, binary layout | no `name` option: the file name is the name | |
 | SQLite | no `name` option: the table is an argument of the call | |
 
-- **The fallback** for TOML and XML: the name of the property when the editor menu serializes a property, then the file name without its ending (`items.toml` gives `items`), then `records`. A call that returns text has no file and takes `records`.
+- **The fallback** for TOML and XML: the name of the property when the editor menu serializes a property (through `name_case`, so `Entries` in C# and `entries` in GDScript give the same file), then the file name without its ending (`items.toml` gives `items`), then `records`. A call that returns text has no file and takes `records`.
+- **TOML needs a name only for a list of records.** A dictionary and one record alone are written at the top of the file.
 - **Written as given.** `Items` stays `Items`; `name_case` does not touch it.
-- **Several lists in one file.** With names, one JSON, YAML, TOML or INI file holds several lists, one call per list; a write with a name keeps the other entries of the file.
-- **One record alone** (a resource) needs no name; with a name it is wrapped the same way (`{ "profile": {...} }`, `[profile]` in INI and TOML, `<profile>` in XML).
-- **Dictionaries** take a name the same way: `{ "prices": { "iron_sword": 120 } }`, `[prices]`, `[enemies/rat]`.
+- **Several lists in one file.** With names, one YAML, TOML or INI file holds several lists, one call per list; a write with a name keeps the other entries of the file.
+- **An empty named list** is written as `items: []` in YAML and `items = []` in TOML; INI writes nothing for it, so there a missing name reads as an empty list.
+- **One record alone** (a resource) needs no name; with a name it is wrapped the same way (`profile:` in YAML, `[profile]` in INI and TOML). In XML the top element is the record itself: `<profile player_name="Ada"/>`.
+- **Dictionaries** take a name the same way: `[prices]` and `[enemies/rat]` in INI, `[enemies.rat]` in TOML, `<enemies><record key="rat" .../></enemies>` in XML. The declared type of the target decides how a reader takes `[prices]`: as a named key/value list, or as the entry `prices` of a dictionary of records.
 - **Inner files** of CSV and binary layout are always named after the main file: `items.csv` and `items.effects.csv`. A reader that does not find an inner file stops with an error; it never reads the list as empty.
 
 Reading with names:
@@ -199,7 +201,7 @@ Reading with names:
 | has `options.name` | has an entry with that name | that entry is read |
 | has `options.name` | has no such entry | error that names it; nothing is read |
 | has no name, the target is a list | the top is a list | the list is read |
-| has no name, the target is a list | the top is an object with exactly one entry, and it is a list | that list is read (TOML and XML always look like this) |
+| has no name, the target is a list | the top is an object with exactly one entry, and it is a list | that list is read (TOML and XML always look like this; a JSON file wrapped by another tool reads too) |
 | has no name, the target is one object or a dictionary | anything | the top of the file is read as it is, never unwrapped |
 
 A plain call that reads an object and finds no name of the file among its variables prints a warning: the file was probably written with a name.
@@ -230,7 +232,7 @@ gold=50
 id=health_potion
 ```
 
-In a section name, `/`, `[`, `]` and `\` inside a name or a dictionary key get a `\` in front. A dictionary key that is a number is a key, not a position: `[enemies/7]` under the name `enemies` is the entry with the key `7`.
+In a section name, `/`, `[`, `]` and `\` inside a name or a dictionary key get a `\` in front; an empty key is written `\e`. A reader without a type takes sections `0` to `n-1` in order as a list, anything else as a dictionary. A dictionary key that is a number is a key, not a position: `[enemies/7]` under the name `enemies` is the entry with the key `7`.
 
 **Names the engine adds.** `key`, `index`, `parent` and `value` are added by the rules of this page. When a class has a variable with one of these names and both would stand in the same record, the call stops with an error that names the variable.
 
@@ -259,7 +261,7 @@ Every options object has the settings of its format and one shared part, `mappin
 | `mapping.color_form` | hex code, parts | hex code |
 | `mapping.name_case` | snake_case, as declared, camelCase, PascalCase | snake_case |
 | `mapping.selection` | a `PropertySelection` | empty: all stored variables |
-| `name` (JSON, YAML, TOML, XML, INI), `record_name` (XML) | text | empty |
+| `name` (YAML, TOML, XML, INI), `record_name` (XML) | text | empty |
 | `key` (CSV, binary layout, SQLite) | name of a variable | empty |
 | `layout` | a `DataLayout`: gives typed plain values when a call names no type | empty |
 | format settings | JSON: indent. YAML: indent width, quotes. XML: indent. CSV: separator, line of column names, line ending. TOML, INI: blank line between records. | tab; 2; tab; `,`, on, LF; on |
@@ -275,11 +277,11 @@ var mine := JSONOptions.create_from_project_settings()       # the project value
 mine.indent = "  "
 ```
 
-- **Project Settings:** `data_files/mapping/enum_form`, `data_files/mapping/color_form`, `data_files/mapping/name_case`, and one group per format: `data_files/json/indent`, `data_files/csv/separator`, ... They are read when a call starts, on the thread that makes the call; a request copies them before it hands work to a worker.
+- **Project Settings:** `data_files/json/indent` is a choice (tab, 2 spaces, 4 spaces, none) and fills `JSONOptions.indent`. The others: `data_files/mapping/enum_form`, `data_files/mapping/color_form`, `data_files/mapping/name_case`, and one group per format: `data_files/json/indent`, `data_files/csv/separator`, ... They are read when a call starts, on the thread that makes the call; a request copies them before it hands work to a worker.
 - **`Options.new()`** always has the defaults of the engine. An options resource saved as a file therefore means the same in every project, and a tool or plugin that passes options writes the same file everywhere.
 - **Default values are always written.** Every record has the same names, in every format.
 - **Name case.** snake_case is Godot's `to_snake_case()`. Two variables of one class that give the same name stop the call with an error. A reader matches a name of the file exactly first, then by its snake_case form.
-- **A converter's names** are written as the converter returns them; `name_case` does not touch them.
+- **A converter's names** are written as the converter returns them and handed back as they are in the file; `name_case` does not touch them. A converter can take the `DataMapperOptions` of the call as an optional second argument, to follow `enum_form`.
 - **What reading does not depend on:** `enum_form`, `color_form` and `name_case`. A reader accepts an enum as name or number, a color as hex code or parts, and a variable name in any of the four cases.
 - **What reading does depend on:** `name`, `record_name` is ignored, `key`, the CSV separator and line of column names, and `selection`, which limits the variables that are read.
 - **A binary layout** always stores an enum as its number; `enum_form` does not apply.
@@ -401,7 +403,7 @@ DataMapper.RegisterConverter<Item>(ItemToValues, ValuesToItem);
 | V-10 | Build check: the engine compiles with any single format module switched off, and no format module includes a header of another format module. |
 | V-12 | With `options.name`, each format writes the form of the table "Names in the file"; reading that file with the same name gives equal values. A file with two named lists gives each list by its name. |
 | V-13 | A call without options follows the Project Settings. A call with `Options.new()` writes the same bytes in every project, whatever the Project Settings say. A converter decides the plain values of its class under both. |
-| V-14 | A file written with any combination of `enum_form`, `color_form` and `name_case` reads back equal with `Options.new()`. |
+| V-14 | A file written with any combination of `enum_form`, `color_form` and `name_case` reads back equal with `Options.new()` and the same `name`. |
 | V-15 | A file written with `options.name` and read with another name stops with an error. A class with a variable `key`, `index`, `parent` or `value` that would stand next to the added name stops the call with an error that names the variable. |
 | V-11 | The type of a call is a script class, an engine class name, a `Variant.Type` or a typed target. A typed array or dictionary that is filled keeps its type; assigning the result to `Array[Item]` does not fail. |
 
