@@ -3,23 +3,6 @@
 *Part of [Planned: Version 0.3.3](Planned-Version-0.3.3). Rules: [Values and rules](Planned-0.3.3-Values-And-Rules). Other targets: [array of records](Planned-0.3.3-Target-Array-Of-Records) · [dictionary](Planned-0.3.3-Target-Dictionary) · [resource](Planned-0.3.3-Target-Resource) · [node](Planned-0.3.3-Target-Node).*
 
 <!-- toc -->
-**Contents**
-
-1\. [The goal](#the-goal)<br>
-2\. [The classes](#the-classes)<br>
-3\. [In code](#in-code)<br>
-4\. [In the editor](#in-the-editor)<br>
-5\. [The same two quests in every format](#the-same-two-quests-in-every-format)<br>
-&emsp;5.1\. [JSON](#json)<br>
-&emsp;5.2\. [YAML](#yaml)<br>
-&emsp;5.3\. [TOML](#toml)<br>
-&emsp;5.4\. [XML](#xml)<br>
-&emsp;5.5\. [INI](#ini)<br>
-&emsp;5.6\. [CSV](#csv)<br>
-&emsp;5.7\. [SQLite](#sqlite)<br>
-&emsp;5.8\. [Binary layout](#binary-layout)<br>
-6\. [Reading back](#reading-back)<br>
-7\. [Requirements](#requirements)
 <!-- /toc -->
 
 ## The goal

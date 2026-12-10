@@ -3,24 +3,6 @@
 *Part of [Planned: Version 0.3.3](Planned-Version-0.3.3). Rules: [Values and rules](Planned-0.3.3-Values-And-Rules). Other targets: [array of records](Planned-0.3.3-Target-Array-Of-Records) · [array of nested objects](Planned-0.3.3-Target-Array-Of-Nested-Objects) · [dictionary](Planned-0.3.3-Target-Dictionary) · [resource](Planned-0.3.3-Target-Resource).*
 
 <!-- toc -->
-**Contents**
-
-1\. [The goal](#the-goal)<br>
-2\. [The example](#the-example)<br>
-3\. [What a row holds](#what-a-row-holds)<br>
-4\. [In code](#in-code)<br>
-5\. [In the editor](#in-the-editor)<br>
-6\. [The same three nodes in every format](#the-same-three-nodes-in-every-format)<br>
-&emsp;6.1\. [JSON](#json)<br>
-&emsp;6.2\. [YAML](#yaml)<br>
-&emsp;6.3\. [TOML](#toml)<br>
-&emsp;6.4\. [XML](#xml)<br>
-&emsp;6.5\. [INI](#ini)<br>
-&emsp;6.6\. [CSV](#csv)<br>
-&emsp;6.7\. [SQLite](#sqlite)<br>
-&emsp;6.8\. [Binary layout](#binary-layout)<br>
-7\. [One node alone](#one-node-alone)<br>
-8\. [Requirements](#requirements)
 <!-- /toc -->
 
 ## The goal

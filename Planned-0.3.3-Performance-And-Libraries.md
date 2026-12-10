@@ -3,13 +3,6 @@
 *Part of [Planned: Version 0.3.3](Planned-Version-0.3.3). Rules: [Values and rules](Planned-0.3.3-Values-And-Rules).*
 
 <!-- toc -->
-**Contents**
-
-1\. [The goal](#the-goal)<br>
-2\. [Streaming: record by record](#streaming-record-by-record)<br>
-3\. [Off the main thread](#off-the-main-thread)<br>
-4\. [Libraries: use one or build it](#libraries-use-one-or-build-it)<br>
-5\. [Requirements](#requirements)
 <!-- /toc -->
 
 ## The goal

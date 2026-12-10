@@ -247,6 +247,8 @@ The dialog is the same for every target and format.
 | an options file, for example `items_xml_options.tres` | the settings as a resource, through **Save As...** in the popup; code loads it and passes it to a call | yes |
 | Project Settings (`project.godot`) | what a call without options uses; changed only in the Project Settings | yes |
 
+The first row of the popup is **Use Project Defaults**, ticked by default. Ticked: all fields are greyed out and show the current Project Settings `data_files/mapping/*` and `data_files/<format>/*`. Unticked: the fields are editable, and the values are remembered per file and per format in `.godot/` and prefilled next time.
+
 ![The settings of one export](images/Planned-0.3.3/serialize-settings-popup.png)
 
 A binary layout has no name, but needs its layout.

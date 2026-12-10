@@ -3,23 +3,6 @@
 *Part of [Planned: Version 0.3.3](Planned-Version-0.3.3). This page defines how any value becomes file content and back. The five targets build on it: [array of records](Planned-0.3.3-Target-Array-Of-Records) · [array of nested objects](Planned-0.3.3-Target-Array-Of-Nested-Objects) · [dictionary](Planned-0.3.3-Target-Dictionary) · [resource](Planned-0.3.3-Target-Resource) · [node](Planned-0.3.3-Target-Node).*
 
 <!-- toc -->
-**Contents**
-
-1\. [The goal](#the-goal)<br>
-2\. [Two steps, always](#two-steps-always)<br>
-3\. [Which variables are written](#which-variables-are-written)<br>
-4\. [The three groups of formats](#the-three-groups-of-formats)<br>
-5\. [How each kind of value is written](#how-each-kind-of-value-is-written)<br>
-6\. [Node paths: new calls on `Node`](#node-paths-new-calls-on-node)<br>
-7\. [Nested or flat: one decision per value](#nested-or-flat-one-decision-per-value)<br>
-8\. [Linked tables in a flat format](#linked-tables-in-a-flat-format)<br>
-9\. [Empty, null and missing](#empty-null-and-missing)<br>
-10\. [Names in the file](#names-in-the-file)<br>
-11\. [Settings: three levels](#settings-three-levels)<br>
-12\. [Reading back](#reading-back)<br>
-13\. [How it works, as pseudo-code](#how-it-works-as-pseudo-code)<br>
-14\. [Own rules for a class](#own-rules-for-a-class)<br>
-15\. [Requirements](#requirements)
 <!-- /toc -->
 
 ## The goal
