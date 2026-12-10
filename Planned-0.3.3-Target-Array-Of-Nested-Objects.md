@@ -24,7 +24,7 @@
 
 ## The goal
 
-An array of objects that hold other objects is written in every format, and comes back complete. A format that nests writes the objects inside each other. A flat format writes one table per list; each row of an inner table names its owner in a `parent` column. Nothing is dropped and nothing is refused.
+An array of objects that hold other objects is written in every format, and comes back complete. A format that nests writes the objects inside each other. A flat format writes one table per list; each row of an inner table names its parent object in a `parent` column. Nothing is dropped and nothing is refused.
 
 The example: a `Quest` holds one `QuestReward` (one object inside) and a list of `QuestObjective` (a list of objects inside).
 
@@ -263,7 +263,7 @@ count = 10
 
 ### INI
 
-One object inside is a section below its owner (`[0/reward]`); a list inside is a group of numbered sections (`[0/objectives/0]`).
+One object inside is a section below its parent object (`[0/reward]`); a list inside is a group of numbered sections (`[0/objectives/0]`).
 
 ```ini
 [0]
@@ -368,7 +368,7 @@ CREATE TABLE "quests.objectives" (
 
 Two files, each with its own `BinaryLayout`.
 
-`quests.bin`, 2 records of 129 bytes = 258 bytes:
+`quests.bin`, 2 records of 130 bytes = 260 bytes:
 
 | Field | Stored as | Bytes |
 |---|---|---|
@@ -377,10 +377,11 @@ Two files, each with its own `BinaryLayout`.
 | `title` | text (UTF-8) | 48 |
 | `level` | `int64` | 8 |
 | `repeatable` | `uint8` | 1 |
+| `reward` (present) | `uint8`: 1 when the object exists, 0 for `null` | 1 |
 | `reward.gold` | `int64` | 8 |
 | `reward.experience` | `int64` | 8 |
 | `reward.item_id` | text (UTF-8) | 24 |
-| | **one record** | **129** |
+| | **one record** | **130** |
 
 `quests.objectives.bin`, 3 records of 44 bytes = 132 bytes:
 
@@ -414,10 +415,10 @@ flowchart TD
 | T2-1 | The two quests of this page, written with `serialize_to_file()` to `quests.<ending>` with default options, give byte for byte the files and tables shown on this page. |
 | T2-2 | `deserialize_from_file_into()` of each result into an empty `Array[Quest]` gives two quests; every variable of every quest, reward and objective is `==` to the original, and the objectives keep their order. |
 | T2-3 | A flat format writes one table per list of objects, named `<table>.<variable>` in all three flat formats, with `parent` as its first column. Lists inside lists repeat the rule (`quests.objectives.hints`); a test with three levels reads back equal. |
-| T2-4 | One object inside an object is spread into the row of its owner in a flat format; it never becomes a table of its own. |
+| T2-4 | One object inside an object is spread into the row of its parent object in a flat format; it never becomes a table of its own. |
 | T2-5 | A `reward` that is `null` reads back as `null` in every format, as the table "Empty, null and missing" defines. The one stated exception is CSV with an object whose variables are all empty texts. |
 | T2-6 | `serialize()` of a flat format returns an empty text and an error that names `serialize_tables()` when the value needs more than one table. |
 | T2-7 | The editor lists every file or table before it writes. All files are written under temporary names and renamed at the end; when a step fails, the dialog names the files that were replaced and the ones that were not. SQLite writes all tables in one transaction. |
-| T2-8 | After shuffling the rows of every table of a flat result, reading gives the same owners for all inner rows. After appending the same two quests to existing SQLite tables, the new objectives belong to the new quests. |
+| T2-8 | After shuffling the rows of every table of a flat result, reading gives the same parent objects for all inner rows. After appending the same two quests to existing SQLite tables, the new objectives belong to the new quests. |
 
 - Concept: [#826](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/826)

@@ -87,7 +87,7 @@ var records: Array[Dictionary] = NodeRecords.collect($Level, selection)
 CSVSerializer.serialize_to_file("res://level/nodes.csv", records)
 
 var changed: Array = CSVDeserializer.deserialize_from_file("res://level/nodes.csv")   # no type: plain values
-var result := NodeRecords.apply($Level, changed)                # result.warnings: rows that found no node
+var result := NodeRecords.apply($Level, changed)                # result.get_warnings(): rows that found no node
 ```
 
 ```csharp

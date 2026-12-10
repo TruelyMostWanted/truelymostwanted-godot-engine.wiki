@@ -18,10 +18,11 @@ After [Version 0.3.2](Whats-New-0.3.2) · next: [Version 0.4.0](Planned-Version-
 8\. [Editor: Tables dock](#editor-tables-dock)<br>
 9\. [Editor: Tree dock](#editor-tree-dock)<br>
 10\. [Editor: SQLite Database dock](#editor-sqlite-database-dock)<br>
-11\. [The Inspector](#the-inspector)<br>
-12\. [What goes away](#what-goes-away)<br>
-13\. [Platforms](#platforms)<br>
-14\. [Review](#review)
+11\. [Editor: Project Settings](#editor-project-settings)<br>
+12\. [The Inspector](#the-inspector)<br>
+13\. [What goes away](#what-goes-away)<br>
+14\. [Platforms](#platforms)<br>
+15\. [Review](#review)
 <!-- /toc -->
 
 ## The idea
@@ -51,6 +52,8 @@ flowchart TD
 - **One job per class.** Reading, writing, serializing and options are separate classes.
 - **One shared first step.** `DataMapper` turns objects, arrays and dictionaries into plain values and back; `NodeRecords` does the same for the nodes of a scene. Every format starts from plain values.
 - **Docks and menus do not know formats.** In the editor each module registers one `EditorDataFormat`: its name and file endings, whether it nests, how to write and read a file, which tables and which tree a file has, and how to change one value in the text. Docks and menus ask the list of registered formats.
+- **Settings on three levels.** Project Settings apply to a call without options, an options object sets one call, a converter sets one class. Reading an enum, a color or a name never depends on them. See [Settings](Planned-0.3.3-Values-And-Rules#settings-three-levels).
+- **Names when I want them.** JSON, YAML, TOML, XML and INI take a name for the list they write, XML also for its entries. See [Names in the file](Planned-0.3.3-Values-And-Rules#names-in-the-file).
 - **A module can be switched off.** The engine builds without any one format; its classes and its menu entries are then gone, nothing else changes.
 - **One source of truth.** A file is edited either as text or in a dock, never both at once.
 
@@ -205,7 +208,7 @@ Every target has the same entries where it lives in the editor. The formats are 
 | Resource | the resource menu at the top of the Inspector dock; right-click the resource file in the FileSystem dock; right-click a property that holds a resource | Serialize As, Deserialize From..., Save In SQLite Database |
 | Node, node tree | right-click the node in the Scene dock | Serialize As, Deserialize From..., Save In SQLite Database |
 
-- **Serialize As > format:** always the same dialog. It asks for the path, lists every file it will write (one, or several for a flat format with inner tables), and has two checkboxes, **Data** and **DataLayout** (both ticked at first, remembered per project). Ticking only one exports the data or the layout alone. Nodes get the node and variable picker on top.
+- **Serialize As > format:** always the same dialog. It asks for the path and the name (XML: also the entry name), lists every file it will write (one, or several for a flat format with inner tables), and has two checkboxes, **Data** and **DataLayout** (both ticked at first, remembered per project). Ticking only one exports the data or the layout alone. **Settings...** opens the options of this format for this export, filled with the project values; it has **Reset to Project Settings** and never changes the Project Settings. CSV and binary layout have no name field; binary layout has a picker for its `BinaryLayout`. Nodes get the node and variable picker on top.
 - **Deserialize From...:** pick a file. A preview shows the first records and what does not fit. An array or dictionary is replaced, with a checkbox to append instead. The change is one undo step.
 - **Save In SQLite Database > Create New Table:** pick or create a database, enter the table name, pick the key column, check the columns, create and insert.
 - **Save In SQLite Database > Insert Into Table:** lists the tables that have a column for every variable of the entries. Rows whose key already exists are reported and skipped, or replaced when I tick that.
@@ -294,7 +297,7 @@ Shows JSON, INI, XML, YAML and TOML files with a nested structure. CSV has no ne
 
 ## Editor: SQLite Database dock
 
-For SQLite files only. Selecting or creating a database opens the dock, with or without tables. Two lists on the left, **Databases** and **Tables**; three tabs on the right.
+For SQLite files only. Double-clicking a database in the FileSystem dock, or creating one, shows it in the dock, with or without tables. Two lists on the left, **Databases** and **Tables**; three tabs on the right.
 
 The **Rows** tab edits the content of a table.
 
@@ -315,6 +318,14 @@ The **Query** tab runs SQL statements and shows the result.
 ![SQLite Database dock, Query tab](images/Planned-0.3.3/sqlite-dock-query.png)
 
 - Concept: [#825](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/825)
+
+## Editor: Project Settings
+
+What a call without options uses sits in one section, **Data Files**: the shared mapping settings first, then one group per format.
+
+![Project Settings, section Data Files](images/Planned-0.3.3/project-settings.png)
+
+- Concept: [#811](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/811)
 
 ## The Inspector
 
@@ -337,6 +348,7 @@ A selected data file shows a read-only preview in the Inspector: format, size, n
 | `CFG` class | removed; a file without sections is an INI file |
 | C# `LoadList<T>` / `SaveList<T>` and the row generator | `Deserialize<T>` / `Serialize`; plain C# classes that are not Godot objects keep working |
 | Data Table dock, Data Tree dock and their shortcuts | Tables dock, Tree dock, SQLite Database dock |
+| Project Settings `filesystem/resources/text_formats/*` and `filesystem/data/schema_files` | `data_files/...`; layout files are found next to their data file |
 
 Editor entries:
 
@@ -360,4 +372,4 @@ The rules for text formats in `truely/CONVENTIONS.md` and `truely/ARCHITECTURE.m
 
 ## Review
 
-Four independent reviews checked this plan before it was published: formats and round trip, API and architecture, editor and mock-ups, requirements and consistency. They found 18 blocking and about 86 major points. The blocking points and the majors that change a rule are worked into these pages and into the concept issues.
+Four independent reviews checked this plan before it was published: formats and round trip, API and architecture, editor and mock-ups, requirements and consistency. They found 18 blocking and about 86 major points. The blocking points and the majors that change a rule are worked into these pages and into the concept issues. A second round of three reviews checked the names, the settings, the dialogs and the agreement between these pages and the issue texts (7 blocking, 42 major points); they are worked in as well.

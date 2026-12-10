@@ -78,14 +78,14 @@ TOMLDeserializer.deserialize_into(text, profile)                                
 
 var result := TOMLDeserializer.try_deserialize(text, PlayerProfile)
 if not result.is_ok():
-	print(result.error_message, " at line ", result.line)
+	print(result.get_error_message(), " at line ", result.get_error_line())
 ```
 
 ```csharp
 string text = TomlSerializer.Serialize(profile);
 PlayerProfile loaded = TomlDeserializer.Deserialize<PlayerProfile>(text);
 TomlDeserializer.DeserializeInto(text, profile);
-if (TomlDeserializer.TryDeserialize<PlayerProfile>(text, out PlayerProfile checkedProfile))
+if (TomlDeserializer.TryDeserialize(text, out PlayerProfile checkedProfile, out DataResult result))
 {
 	GD.Print(checkedProfile.PlayerName);
 }

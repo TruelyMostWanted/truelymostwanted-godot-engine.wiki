@@ -169,7 +169,7 @@ CSVDeserializer.deserialize_from_file_into("user://items.csv", entries)
 string text = JsonSerializer.Serialize(items.Entries);
 var entries = JsonDeserializer.Deserialize<Godot.Collections.Array<Item>>(text);
 
-if (CsvDeserializer.TryDeserializeFromFile("user://items.csv", out Godot.Collections.Array<Item> fromFile))
+if (CsvDeserializer.TryDeserializeFromFile("user://items.csv", out Godot.Collections.Array<Item> fromFile, out DataResult result))
 {
 	GD.Print(fromFile.Count);
 }
@@ -257,7 +257,7 @@ The result opens in the [Tables dock](Planned-Version-0.3.3#editor-tables-dock):
 
 ### TOML
 
-A TOML file is a table at the top, so the list needs a name. Here it is the file name, `items.toml` ([the top-level name](Planned-0.3.3-Values-And-Rules#the-top-level-name)).
+A TOML file is a table at the top, so the list needs a name. Here it is the file name, `items.toml` ([names in the file](Planned-0.3.3-Values-And-Rules#names-in-the-file)).
 
 ```toml
 [[items]]
