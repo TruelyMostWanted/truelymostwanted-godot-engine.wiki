@@ -11,20 +11,23 @@ After [Version 0.3.2](Whats-New-0.3.2) · next: [Version 0.4.0](Planned-Version-
 2\. [Rules for every block](#rules-for-every-block)<br>
 3\. [`DataLayout`](#datalayout)<br>
 4\. [Formats](#formats)<br>
-&emsp;4.1\. [JSON](#json)<br>
-&emsp;4.2\. [CSV](#csv)<br>
-&emsp;4.3\. [INI](#ini)<br>
-&emsp;4.4\. [XML](#xml)<br>
-&emsp;4.5\. [YAML](#yaml)<br>
-&emsp;4.6\. [TOML](#toml)<br>
-&emsp;4.7\. [Binary layout](#binary-layout)<br>
-&emsp;4.8\. [SQLite](#sqlite)<br>
-5\. [Editor: typed arrays in the Inspector](#editor-typed-arrays-in-the-inspector)<br>
-6\. [Editor: View Mode and Edit Mode](#editor-view-mode-and-edit-mode)<br>
-7\. [Editor: Tables dock](#editor-tables-dock)<br>
-8\. [Editor: Tree dock](#editor-tree-dock)<br>
-9\. [Editor: SQLite Database dock](#editor-sqlite-database-dock)<br>
-10\. [What goes away](#what-goes-away)
+&emsp;4.1\. [The classes](#the-classes)<br>
+&emsp;4.2\. [How each kind of value is written](#how-each-kind-of-value-is-written)<br>
+&emsp;4.3\. [JSON](#json)<br>
+&emsp;4.4\. [CSV](#csv)<br>
+&emsp;4.5\. [INI](#ini)<br>
+&emsp;4.6\. [XML](#xml)<br>
+&emsp;4.7\. [YAML](#yaml)<br>
+&emsp;4.8\. [TOML](#toml)<br>
+&emsp;4.9\. [Binary layout](#binary-layout)<br>
+&emsp;4.10\. [SQLite](#sqlite)<br>
+5\. [Records and documents](#records-and-documents)<br>
+6\. [Editor: typed arrays in the Inspector](#editor-typed-arrays-in-the-inspector)<br>
+7\. [Editor: View Mode and Edit Mode](#editor-view-mode-and-edit-mode)<br>
+8\. [Editor: Tables dock](#editor-tables-dock)<br>
+9\. [Editor: Tree dock](#editor-tree-dock)<br>
+10\. [Editor: SQLite Database dock](#editor-sqlite-database-dock)<br>
+11\. [What goes away](#what-goes-away)
 <!-- /toc -->
 
 ## The idea
@@ -67,8 +70,8 @@ The class set is the same in each format; JSON is the model.
 | `JSONEdit` (optional) | Text control with highlighting and error marks while typing. |
 
 ```gdscript
-var text := JSONSerializer.serialize(statistics.entries)
-var entries: Array[Statistic] = JSONDeserializer.deserialize_array(text, Statistic)
+var text := JSONSerializer.serialize(items.entries)
+var entries: Array[Item] = JSONDeserializer.deserialize_array(text, Item)
 ```
 
 - Concept: [#811](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/811)
@@ -86,7 +89,149 @@ A small resource that describes one record: the names of its variables (columns)
 
 ## Formats
 
-A typed array becomes the plain record set of the format, nothing around it. The example in every format: two `Statistic` entries.
+One example runs through every format: an `Item` of a game with ten variables of different kinds, and an `Items` resource that holds the list.
+
+| Variable | Type | Kind |
+|---|---|---|
+| `id` | `StringName` | text |
+| `display_name` | `String` | text |
+| `category` | enum | one name out of a fixed set |
+| `price` | `int` | whole number |
+| `weight` | `float` | number |
+| `stackable` | `bool` | true or false |
+| `tint` | `Color` | color |
+| `grid_size` | `Vector2i` | value with parts (`x`, `y`) |
+| `tags` | `PackedStringArray` | list of simple values |
+| `icon` | `Texture2D` | another resource with a file |
+
+### The classes
+
+GDScript:
+
+```gdscript
+class_name Item
+extends Resource
+
+enum Category { WEAPON, ARMOR, CONSUMABLE, MATERIAL }
+
+@export var id: StringName
+@export var display_name: String
+@export var category: Category
+@export var price: int
+@export var weight: float
+@export var stackable: bool
+@export var tint: Color = Color.WHITE
+@export var grid_size: Vector2i = Vector2i.ONE
+@export var tags: PackedStringArray
+@export var icon: Texture2D
+```
+
+```gdscript
+class_name Items
+extends Resource
+
+@export var entries: Array[Item]
+```
+
+C#:
+
+```csharp
+[GlobalClass]
+public partial class Item : Resource
+{
+	public enum ItemCategory { Weapon, Armor, Consumable, Material }
+
+	[Export] public StringName Id { get; set; }
+	[Export] public string DisplayName { get; set; }
+	[Export] public ItemCategory Category { get; set; }
+	[Export] public int Price { get; set; }
+	[Export] public float Weight { get; set; }
+	[Export] public bool Stackable { get; set; }
+	[Export] public Color Tint { get; set; } = Colors.White;
+	[Export] public Vector2I GridSize { get; set; } = Vector2I.One;
+	[Export] public string[] Tags { get; set; }
+	[Export] public Texture2D Icon { get; set; }
+}
+```
+
+```csharp
+[GlobalClass]
+public partial class Items : Resource
+{
+	[Export] public Godot.Collections.Array<Item> Entries { get; set; }
+}
+```
+
+C++:
+
+```cpp
+class Item : public Resource {
+	GDCLASS(Item, Resource);
+
+public:
+	enum Category {
+		CATEGORY_WEAPON,
+		CATEGORY_ARMOR,
+		CATEGORY_CONSUMABLE,
+		CATEGORY_MATERIAL,
+	};
+
+private:
+	StringName id;
+	String display_name;
+	Category category = CATEGORY_WEAPON;
+	int price = 0;
+	float weight = 0.0;
+	bool stackable = false;
+	Color tint = Color(1, 1, 1);
+	Vector2i grid_size = Vector2i(1, 1);
+	PackedStringArray tags;
+	Ref<Texture2D> icon;
+
+protected:
+	static void _bind_methods();
+
+public:
+	void set_price(int p_price) { price = p_price; }
+	int get_price() const { return price; }
+	// One setter and one getter per variable.
+};
+
+VARIANT_ENUM_CAST(Item::Category);
+```
+
+```cpp
+void Item::_bind_methods() {
+	ClassDB::bind_method(D_METHOD("set_price", "price"), &Item::set_price);
+	ClassDB::bind_method(D_METHOD("get_price"), &Item::get_price);
+	ADD_PROPERTY(PropertyInfo(Variant::INT, "price"), "set_price", "get_price");
+	// The same three lines for every other variable.
+
+	BIND_ENUM_CONSTANT(CATEGORY_WEAPON);
+	BIND_ENUM_CONSTANT(CATEGORY_ARMOR);
+	BIND_ENUM_CONSTANT(CATEGORY_CONSUMABLE);
+	BIND_ENUM_CONSTANT(CATEGORY_MATERIAL);
+}
+```
+
+All three classes give the same files. Variable names are written in snake_case and enum names in lower case without a shared prefix, so `DisplayName` and `CATEGORY_WEAPON` become `display_name` and `weapon`.
+
+### How each kind of value is written
+
+A format either nests (JSON, INI, XML, YAML, TOML) or is flat (CSV, binary layout, SQLite). The same rule decides every value:
+
+| Kind | In a format that nests | In a flat format |
+|---|---|---|
+| Text, number, true/false | as it is | as it is |
+| Enum | its name: `weapon` | its name: `weapon` |
+| Color | `#c0c0c8ff` | `#c0c0c8ff` |
+| Value with parts | nested: `grid_size` with `x` and `y` | one column per part: `grid_size.x`, `grid_size.y` |
+| List of simple values | a list | one cell: `melee,metal` |
+| Another resource with a file | its path | its path |
+| One object inside the object | nested | spread into columns: `stats.damage` |
+| List of objects inside the object | nested | refused, with the name of the variable |
+
+- Concept: [#826](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/826)
 
 ### JSON
 
@@ -94,8 +239,30 @@ Arrays and objects are native. Whole numbers stay whole numbers. Godot's `JSON` 
 
 ```json
 [
-	{ "id": "kills", "value": 3 },
-	{ "id": "deaths", "value": 1 }
+	{
+		"id": "iron_sword",
+		"display_name": "Iron Sword",
+		"category": "weapon",
+		"price": 120,
+		"weight": 3.5,
+		"stackable": false,
+		"tint": "#c0c0c8ff",
+		"grid_size": { "x": 1, "y": 3 },
+		"tags": ["melee", "metal"],
+		"icon": "res://icons/iron_sword.png"
+	},
+	{
+		"id": "health_potion",
+		"display_name": "Health Potion",
+		"category": "consumable",
+		"price": 25,
+		"weight": 0.3,
+		"stackable": true,
+		"tint": "#e03c3cff",
+		"grid_size": { "x": 1, "y": 1 },
+		"tags": ["healing", "liquid"],
+		"icon": "res://icons/health_potion.png"
+	}
 ]
 ```
 
@@ -103,41 +270,67 @@ Arrays and objects are native. Whole numbers stay whole numbers. Godot's `JSON` 
 
 ### CSV
 
-One record per line, one value per column, all text. Tables only; a nested object is flattened into columns (`position/x`).
+One record per line, one value per column, all text. The first line holds the column names. A value with parts takes one column per part; a list takes one quoted cell.
 
 ```csv
-id,value
-kills,3
-deaths,1
+id,display_name,category,price,weight,stackable,tint,grid_size.x,grid_size.y,tags,icon
+iron_sword,Iron Sword,weapon,120,3.5,false,#c0c0c8ff,1,3,"melee,metal",res://icons/iron_sword.png
+health_potion,Health Potion,consumable,25,0.3,true,#e03c3cff,1,1,"healing,liquid",res://icons/health_potion.png
 ```
 
 - Concept: [#814](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/814)
 
 ### INI
 
-One object is one section. A nested object is a section path (`[player/position]`), a list is a group of numbered sections. Values are plain text.
+One object is one section; a list is a group of numbered sections. A value with parts is a section below its object. Values are plain text.
 
 ```ini
 [0]
-id=kills
-value=3
+id=iron_sword
+display_name=Iron Sword
+category=weapon
+price=120
+weight=3.5
+stackable=false
+tint=#c0c0c8ff
+tags=melee,metal
+icon=res://icons/iron_sword.png
+
+[0/grid_size]
+x=1
+y=3
 
 [1]
-id=deaths
-value=1
+id=health_potion
+display_name=Health Potion
+category=consumable
+price=25
+weight=0.3
+stackable=true
+tint=#e03c3cff
+tags=healing,liquid
+icon=res://icons/health_potion.png
+
+[1/grid_size]
+x=1
+y=1
 ```
 
 - Concept: [#815](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/815)
 
 ### XML
 
-A record is an element, its values are attributes; nested objects and lists are child elements. The top element takes the name of the array property.
+A record is an element, its values are attributes; a value with parts is a child element. The top element takes the name of the array property.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <entries>
-	<item id="kills" value="3"/>
-	<item id="deaths" value="1"/>
+	<item id="iron_sword" display_name="Iron Sword" category="weapon" price="120" weight="3.5" stackable="false" tint="#c0c0c8ff" tags="melee,metal" icon="res://icons/iron_sword.png">
+		<grid_size x="1" y="3"/>
+	</item>
+	<item id="health_potion" display_name="Health Potion" category="consumable" price="25" weight="0.3" stackable="true" tint="#e03c3cff" tags="healing,liquid" icon="res://icons/health_potion.png">
+		<grid_size x="1" y="1"/>
+	</item>
 </entries>
 ```
 
@@ -148,10 +341,34 @@ A record is an element, its values are attributes; nested objects and lists are 
 Native nesting and lists, block style. No tags, anchors or several documents are written. Optional module.
 
 ```yaml
-- id: kills
-  value: 3
-- id: deaths
-  value: 1
+- id: iron_sword
+  display_name: Iron Sword
+  category: weapon
+  price: 120
+  weight: 3.5
+  stackable: false
+  tint: "#c0c0c8ff"
+  grid_size:
+    x: 1
+    y: 3
+  tags:
+    - melee
+    - metal
+  icon: res://icons/iron_sword.png
+- id: health_potion
+  display_name: Health Potion
+  category: consumable
+  price: 25
+  weight: 0.3
+  stackable: true
+  tint: "#e03c3cff"
+  grid_size:
+    x: 1
+    y: 1
+  tags:
+    - healing
+    - liquid
+  icon: res://icons/health_potion.png
 ```
 
 - Concept: [#817](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/817)
@@ -162,23 +379,57 @@ A file is always a table at the top, so an array is written under the name of it
 
 ```toml
 [[entries]]
-id = "kills"
-value = 3
+id = "iron_sword"
+display_name = "Iron Sword"
+category = "weapon"
+price = 120
+weight = 3.5
+stackable = false
+tint = "#c0c0c8ff"
+tags = ["melee", "metal"]
+icon = "res://icons/iron_sword.png"
+
+[entries.grid_size]
+x = 1
+y = 3
 
 [[entries]]
-id = "deaths"
-value = 1
+id = "health_potion"
+display_name = "Health Potion"
+category = "consumable"
+price = 25
+weight = 0.3
+stackable = true
+tint = "#e03c3cff"
+tags = ["healing", "liquid"]
+icon = "res://icons/health_potion.png"
+
+[entries.grid_size]
+x = 1
+y = 1
 ```
 
 - Concept: [#818](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/818)
 
 ### Binary layout
 
-The only binary format: records of a fixed size, field after field. A `BinaryLayout` says which field has which type and size; it lives outside of the file. The record count is the file size divided by the record size, so no header is needed and any record can be read directly.
+The only binary format: records of a fixed size, field after field. The file holds the bytes of the records and nothing else. A `BinaryLayout` outside of the file says which field has which type and size:
 
-```text
-| id (16 bytes text) | value (int32) |  -> 20 bytes per record
-```
+| Field | Stored as | Bytes |
+|---|---|---|
+| `id` | text | 24 |
+| `display_name` | text | 32 |
+| `category` | `uint8` (position in the enum) | 1 |
+| `price` | `int32` | 4 |
+| `weight` | `float32` | 4 |
+| `stackable` | `uint8` | 1 |
+| `tint` | 4 x `uint8` (red, green, blue, alpha) | 4 |
+| `grid_size.x`, `grid_size.y` | 2 x `int32` | 8 |
+| `tags` | text `melee,metal` | 32 |
+| `icon` | text (path) | 64 |
+| | **one record** | **174** |
+
+Two items are a file of 348 bytes. The record count is the file size divided by 174, so no header is needed and item 5000 is read with one jump.
 
 - Concept: [#819](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/819)
 
@@ -187,12 +438,63 @@ The only binary format: records of a fixed size, field after field. A `BinaryLay
 The one data file that describes itself: a database knows its columns and types. New on top of running SQL: a table from a `DataLayout`, rows from a typed array, and rows back as objects.
 
 ```gdscript
-db.create_table("statistics", DataLayout.create_from_class(Statistic))
-db.insert_records("statistics", statistics.entries)
-var entries: Array[Statistic] = db.read_records("statistics", Statistic)
+db.create_table("items", DataLayout.create_from_class(Item))
+db.insert_records("items", items.entries)
+var entries: Array[Item] = db.read_records("items", Item)
 ```
 
+The table that `create_table()` builds, and its rows:
+
+```sql
+CREATE TABLE items (
+	id TEXT PRIMARY KEY,
+	display_name TEXT,
+	category TEXT,
+	price INTEGER,
+	weight REAL,
+	stackable INTEGER,
+	tint TEXT,
+	grid_size_x INTEGER,
+	grid_size_y INTEGER,
+	tags TEXT,
+	icon TEXT
+);
+```
+
+| id | display_name | category | price | weight | stackable | tint | grid_size_x | grid_size_y | tags | icon |
+|---|---|---|---|---|---|---|---|---|---|---|
+| iron_sword | Iron Sword | weapon | 120 | 3.5 | 0 | #c0c0c8ff | 1 | 3 | melee,metal | res://icons/iron_sword.png |
+| health_potion | Health Potion | consumable | 25 | 0.3 | 1 | #e03c3cff | 1 | 1 | healing,liquid | res://icons/health_potion.png |
+
 - Concept: [#820](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/820)
+
+## Records and documents
+
+Two shapes of data, and the engine supports both without forcing one:
+
+- A **record** is flat: every variable is one value, or a value with parts. A list of records is a table. It works in all eight formats, in the Tables dock, in a spreadsheet and in a SQL query.
+- A **document** nests: an object holds a list of other objects. It works in JSON, INI, XML, YAML and TOML and is edited in the Tree dock.
+
+One object inside an object still counts as a record, because it can be spread into columns. Say an item gets `stats`, an `ItemStats` with `damage` and `durability`:
+
+```json
+{ "id": "iron_sword", "price": 120, "stats": { "damage": 14, "durability": 200 } }
+```
+
+```csv
+id,price,stats.damage,stats.durability
+iron_sword,120,14,200
+```
+
+A list of objects inside an object does not fit into one line. Say an item gets `effects`, an `Array[ItemEffect]`. JSON nests it; CSV, a binary layout and SQLite refuse it and name the variable. The way that works everywhere is a second list with a key, which is a second file or table:
+
+```csv
+item_id,kind,amount
+health_potion,heal,50
+health_potion,regeneration,5
+```
+
+The type of a nested object comes from the declared type of the variable, so no file needs a type marker. An `Array[Item]` that holds a `Sword` comes back as `Item` objects.
 
 ## Editor: typed arrays in the Inspector
 
