@@ -23,7 +23,7 @@ After [Version 0.3.2](Whats-New-0.3.2) · next: [Version 0.4.0](Planned-Version-
 &emsp;4.10\. [SQLite](#sqlite)<br>
 5\. [Records and documents](#records-and-documents)<br>
 6\. [Own rules for a class](#own-rules-for-a-class)<br>
-7\. [Editor: typed arrays in the Inspector](#editor-typed-arrays-in-the-inspector)<br>
+7\. [Editor: arrays and dictionaries in the Inspector](#editor-arrays-and-dictionaries-in-the-inspector)<br>
 8\. [Editor: View Mode and Edit Mode](#editor-view-mode-and-edit-mode)<br>
 9\. [Editor: Tables dock](#editor-tables-dock)<br>
 10\. [Editor: Tree dock](#editor-tree-dock)<br>
@@ -518,13 +518,19 @@ The serializer asks in this order: a registered converter, the methods of the cl
 
 - Concept: [#811](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/811)
 
-## Editor: typed arrays in the Inspector
+## Editor: arrays and dictionaries in the Inspector
 
-Right-click a typed array of objects in the Inspector:
+Right-click a typed array of objects or a dictionary in the Inspector:
 
 - **Serialize As > JSON / CSV / INI / XML / YAML / TOML / Binary Layout:** a file dialog asks for the path; the file gets the record set shown above.
+- **Deserialize From:** pick a file; its records fill the array or the dictionary.
 - **Save In SQLite Database > Create New Table:** pick a database, enter the table name, check the columns, create and insert.
 - **Save In SQLite Database > Insert Into Table:** pick a table whose columns match the variables of the entries; the entries are appended as rows.
+
+A dictionary is written by what its values are:
+
+- Values are objects (`Dictionary[StringName, Item]`): a list of records with a name each. Formats that nest use the key as the name of the entry (`"iron_sword": { ... }`, `[iron_sword]`); flat formats add a first column `key`.
+- Values are simple (`Dictionary[String, int]`): one record in formats that nest (`{ "kills": 3, "deaths": 1 }`); two columns `key` and `value` in flat formats.
 
 ![The right-click menu of a typed array](images/Planned-0.3.3/array-menu.png)
 
