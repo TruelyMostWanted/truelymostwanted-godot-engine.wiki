@@ -10,14 +10,15 @@
 3\. [Which variables are written](#which-variables-are-written)<br>
 4\. [The three groups of formats](#the-three-groups-of-formats)<br>
 5\. [How each kind of value is written](#how-each-kind-of-value-is-written)<br>
-6\. [Nested or flat: one decision per value](#nested-or-flat-one-decision-per-value)<br>
-7\. [Linked tables in a flat format](#linked-tables-in-a-flat-format)<br>
-8\. [Empty, null and missing](#empty-null-and-missing)<br>
-9\. [The top-level name](#the-top-level-name)<br>
-10\. [Reading back](#reading-back)<br>
-11\. [How it works, as pseudo-code](#how-it-works-as-pseudo-code)<br>
-12\. [Own rules for a class](#own-rules-for-a-class)<br>
-13\. [Requirements](#requirements)
+6\. [Node paths: new calls on `Node`](#node-paths-new-calls-on-node)<br>
+7\. [Nested or flat: one decision per value](#nested-or-flat-one-decision-per-value)<br>
+8\. [Linked tables in a flat format](#linked-tables-in-a-flat-format)<br>
+9\. [Empty, null and missing](#empty-null-and-missing)<br>
+10\. [The top-level name](#the-top-level-name)<br>
+11\. [Reading back](#reading-back)<br>
+12\. [How it works, as pseudo-code](#how-it-works-as-pseudo-code)<br>
+13\. [Own rules for a class](#own-rules-for-a-class)<br>
+14\. [Requirements](#requirements)
 <!-- /toc -->
 
 ## The goal
@@ -99,9 +100,27 @@ The exact rules behind the table:
 - **Lists of values with parts** (`PackedVector2Array`, `PackedColorArray`) are lists of records in JSON, YAML and TOML. Elsewhere the parts of one value are joined with a space and the values with `,`: `0 0,16 0,16 16`.
 - **A list inside a list** is a list of records with one variable `value` each, and follows the rule for lists of objects.
 - **Names in flat formats** join with `.`: `reward.gold`. SQLite uses the same names and always writes them in quotes (`"reward.gold"`), so no two names can collide and words like `order` work. Inside a name that comes from a dictionary key, `.` is written `\.`, `/` is written `\/` and `\` is written `\\`. An INI key that starts with `#`, `;` or `[` gets a `\` in front.
-- **Paths.** A resource path starts with `res://` or `user://`. A node path is relative to the root of the scene when both nodes are in the same scene. Else it is relative to the nearest `Window` above the node, which for most nodes is the root of the tree: `Level/Player`. The scene comes first because in the editor a scene hangs below editor nodes, and those names must never reach a file. `Node` gets two calls for this next to `get_path()` and `get_path_to()`: `get_path_to_viewport()` and `get_path_to_window()`. Each returns the path from the nearest `Viewport` or `Window` above the node (the node itself counts) down to the node, so `get_window().get_node(path)` finds it again. A node outside of the tree is left out with a warning.
+- **Paths.** A resource path starts with `res://` or `user://`. A node path is relative to the root of the scene when both nodes are in the same scene. Else it is relative to the nearest `Window` above the node, which for most nodes is the root of the tree: `Level/Player`. The scene comes first because in the editor a scene hangs below editor nodes, and those names must never reach a file. The calls for this are new on `Node`, see below.
 - **Text in XML attributes** keeps line breaks as `&#10;`.
 - **Depth.** An object that contains itself stops the call with an error that names the variable.
+
+## Node paths: new calls on `Node`
+
+Godot has `get_path()` (the full path, `/root/Level/Player`) and `get_path_to(node)`. Both stay. 0.3.3 adds the other direction and helpers for the three usual anchors:
+
+| Call | Returns | Example for `Player` in `/root/Level/Player` |
+|---|---|---|
+| `get_path_from_node(node)` | the path from `node` down or across to this node | from `Level`: `Player` |
+| `get_path_from_root()` | the same, from the root of the tree | `Level/Player` |
+| `get_path_from_window()` | the same, from the nearest `Window` above (the node itself counts) | `Level/Player` |
+| `get_path_from_viewport()` | the same, from the nearest `Viewport` above (the node itself counts) | `Level/Player` |
+| `get_path_to(node)` | Godot's call: the path from this node to `node` | to `Level`: `..` |
+| `get_path_to_root()` | the same, to the root of the tree | `../..` |
+| `get_path_to_window()` | the same, to the nearest `Window` above | `../..` |
+| `get_path_to_viewport()` | the same, to the nearest `Viewport` above | `../..` |
+
+- A file holds a `from` path: `anchor.get_node(path)` finds the node again.
+- `get_path_to_node(node)` is not added: it would be a second name for Godot's `get_path_to(node)`.
 
 ## Nested or flat: one decision per value
 
