@@ -1,6 +1,6 @@
 # Planned: Version 0.3.3
 
-*Planned for 0.3.3: the data file formats and their docks, built again from a clean start. Each building block below has a concept issue with the open decisions; plans can change.*
+*Planned for 0.3.3: the data file formats and their docks, built again from a clean start. Each building block below has a concept issue with its decisions; plans can change.*
 
 After [Version 0.3.2](Whats-New-0.3.2) · next: [Version 0.4.0](Planned-Version-0.4.0)
 
@@ -129,7 +129,7 @@ A small resource that describes one record: the names of its variables (columns)
 - It is created from a class, from a typed array, from one record or from a SQLite table.
 - A column can also say that its value is an enum (with its names), a color, a resource path or a node path, so the docks offer the right editor.
 - Saved as a file it is a record set like any other, in the format of its data file: `[{ "name": "id", "type": "string" }, ...]`. The module of that format writes it, so no format needs another one. `BinaryLayout` is its own resource and is saved as `.tres`.
-- **Serialize As** offers a checkbox to write it next to the data: `statistics.json` and `statistics_data_layout.json`.
+- **Serialize As** writes it next to the data on request: `statistics.json` and `statistics_data_layout.json`. The dialog has two checkboxes, **Data** and **DataLayout**, so each can be exported alone.
 
 - Concept: [#812](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/812)
 
@@ -205,7 +205,7 @@ Every target has the same entries where it lives in the editor. The formats are 
 | Resource | the resource menu at the top of the Inspector dock; right-click the resource file in the FileSystem dock; right-click a property that holds a resource | Serialize As, Deserialize From..., Save In SQLite Database |
 | Node, node tree | right-click the node in the Scene dock | Serialize As, Deserialize From..., Save In SQLite Database |
 
-- **Serialize As > format:** always the same dialog. It asks for the path, lists every file it will write (one, or several for a flat format with inner tables), and has the checkbox for the `DataLayout` file. Nodes get the node and variable picker on top.
+- **Serialize As > format:** always the same dialog. It asks for the path, lists every file it will write (one, or several for a flat format with inner tables), and has two checkboxes, **Data** and **DataLayout** (both ticked at first, remembered per project). Ticking only one exports the data or the layout alone. Nodes get the node and variable picker on top.
 - **Deserialize From...:** pick a file. A preview shows the first records and what does not fit. An array or dictionary is replaced, with a checkbox to append instead. The change is one undo step.
 - **Save In SQLite Database > Create New Table:** pick or create a database, enter the table name, pick the key column, check the columns, create and insert.
 - **Save In SQLite Database > Insert Into Table:** lists the tables that have a column for every variable of the entries. Rows whose key already exists are reported and skipped, or replaced when I tick that.
@@ -220,7 +220,7 @@ sequenceDiagram
     U->>E: right-click > Serialize As > CSV
     E->>M: to plain values (array, dictionary, resource or nodes)
     M-->>E: records
-    E->>U: dialog: path, files it will write, DataLayout checkbox
+    E->>U: dialog: path, files it will write, checkboxes Data and DataLayout
     U->>E: Save
     E->>S: serialize_to_file(path, records)
     S-->>E: done, or error with the variable name
@@ -325,7 +325,7 @@ A selected data file shows a read-only preview in the Inspector: format, size, n
 | `DataTable` | stays as the table type of the engine (localization catalogs, pack lists, the Subtitles dock use it); it no longer loads or saves data files itself |
 | `DataTableLoadTask`, the worker loading of today | the `request_` calls |
 | `CFG` class | removed; a file without sections is an INI file |
-| C# `LoadList<T>` / `SaveList<T>` and the row generator | `Deserialize<T>` / `Serialize`; plain C# classes that are not Godot objects are an open decision in #811 |
+| C# `LoadList<T>` / `SaveList<T>` and the row generator | `Deserialize<T>` / `Serialize`; plain C# classes that are not Godot objects keep working |
 | Data Table dock, Data Tree dock and their shortcuts | Tables dock, Tree dock, SQLite Database dock |
 
 Editor entries:

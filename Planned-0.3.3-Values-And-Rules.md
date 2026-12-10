@@ -99,7 +99,7 @@ The exact rules behind the table:
 - **Lists of values with parts** (`PackedVector2Array`, `PackedColorArray`) are lists of records in JSON, YAML and TOML. Elsewhere the parts of one value are joined with a space and the values with `,`: `0 0,16 0,16 16`.
 - **A list inside a list** is a list of records with one variable `value` each, and follows the rule for lists of objects.
 - **Names in flat formats** join with `.`: `reward.gold`. SQLite uses the same names and always writes them in quotes (`"reward.gold"`), so no two names can collide and words like `order` work. Inside a name that comes from a dictionary key, `.` is written `\.`, `/` is written `\/` and `\` is written `\\`. An INI key that starts with `#`, `;` or `[` gets a `\` in front.
-- **Paths.** A resource path starts with `res://` or `user://`. A node path is relative to the root of the scene when both nodes are in the same scene, else it is the full path from the tree root. A node outside of the tree is left out with a warning.
+- **Paths.** A resource path starts with `res://` or `user://`. A node path is relative to the root of the scene when both nodes are in the same scene. Else it is relative to the nearest `Window` above the node, which for most nodes is the root of the tree: `Level/Player`. The scene comes first because in the editor a scene hangs below editor nodes, and those names must never reach a file. A node outside of the tree is left out with a warning.
 - **Text in XML attributes** keeps line breaks as `&#10;`.
 - **Depth.** An object that contains itself stops the call with an error that names the variable.
 
@@ -149,7 +149,7 @@ Each row of an inner table must name its owner. For that, the owner table needs 
 | `null` path (no texture) | name left out | name left out | empty cell | `NULL` | zero bytes |
 | `null` object inside | name left out | no element, no section | all its columns empty | all its columns `NULL` | its presence byte is 0 |
 
-CSV cannot tell an object inside that is `null` from one whose variables are all empty texts; both read back as `null`. Every other case reads back as it was written.
+CSV cannot tell an object inside that is `null` from one whose variables are all empty texts; both read back as `null`. This is accepted, as other CSV libraries do; no extra column is written. Every other case reads back as it was written.
 
 ## The top-level name
 

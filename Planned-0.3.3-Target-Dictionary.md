@@ -314,7 +314,7 @@ CREATE TABLE "enemies" (
 
 ## In the editor
 
-Right-click the dictionary in the Inspector: the same **Serialize As**, **Deserialize From** and **Save In SQLite Database** entries as for an array. With the checkbox of the dialog, a `DataLayout` file is written next to the data. A dictionary of objects shows as one table in the Tables dock, with the key as the row header.
+Right-click the dictionary in the Inspector: the same **Serialize As**, **Deserialize From** and **Save In SQLite Database** entries as for an array. With the **DataLayout** checkbox of the dialog, a `DataLayout` file is written next to the data. A dictionary of objects shows as one table in the Tables dock, with the key as the row header.
 
 ## Requirements
 
