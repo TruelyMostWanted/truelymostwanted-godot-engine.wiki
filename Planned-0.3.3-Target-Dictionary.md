@@ -3,6 +3,30 @@
 *Part of [Planned: Version 0.3.3](Planned-Version-0.3.3). Rules: [Values and rules](Planned-0.3.3-Values-And-Rules). Other targets: [array of records](Planned-0.3.3-Target-Array-Of-Records) · [array of nested objects](Planned-0.3.3-Target-Array-Of-Nested-Objects) · [resource](Planned-0.3.3-Target-Resource) · [node](Planned-0.3.3-Target-Node).*
 
 <!-- toc -->
+**Contents**
+
+1\. [The goal](#the-goal)<br>
+2\. [Dictionary of simple values](#dictionary-of-simple-values)<br>
+&emsp;2.1\. [JSON](#json)<br>
+&emsp;2.2\. [YAML](#yaml)<br>
+&emsp;2.3\. [TOML](#toml)<br>
+&emsp;2.4\. [INI](#ini)<br>
+&emsp;2.5\. [XML](#xml)<br>
+&emsp;2.6\. [CSV](#csv)<br>
+&emsp;2.7\. [SQLite](#sqlite)<br>
+&emsp;2.8\. [Binary layout](#binary-layout)<br>
+3\. [Dictionary of objects](#dictionary-of-objects)<br>
+&emsp;3.1\. [JSON](#json-1)<br>
+&emsp;3.2\. [YAML](#yaml-1)<br>
+&emsp;3.3\. [TOML](#toml-1)<br>
+&emsp;3.4\. [INI](#ini-1)<br>
+&emsp;3.5\. [XML](#xml-1)<br>
+&emsp;3.6\. [CSV](#csv-1)<br>
+&emsp;3.7\. [SQLite](#sqlite-1)<br>
+&emsp;3.8\. [Binary layout](#binary-layout-1)<br>
+4\. [Keys](#keys)<br>
+5\. [In the editor](#in-the-editor)<br>
+6\. [Requirements](#requirements)
 <!-- /toc -->
 
 ## The goal
