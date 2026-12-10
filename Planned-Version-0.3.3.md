@@ -236,7 +236,14 @@ The dialog is the same for every target and format.
 
 ![The Serialize As dialog](images/Planned-0.3.3/serialize-dialog.png)
 
-**Settings...** shows the options of the format for this export.
+**Settings...** shows the options of the format for this export. Where the values end up:
+
+| Where | What | Shared with the team |
+|---|---|---|
+| the data file | nothing; a file holds values only | |
+| the editor's memory of the project (`.godot/`) | the last settings per format, and per file the ones it was written with, so **Deserialize From...** starts with them | no |
+| an options file, for example `items_xml_options.tres` | the settings as a resource, through **Save As...** in the popup; code loads it and passes it to a call | yes |
+| Project Settings (`project.godot`) | what a call without options uses; changed only in the Project Settings | yes |
 
 ![The settings of one export](images/Planned-0.3.3/serialize-settings-popup.png)
 
