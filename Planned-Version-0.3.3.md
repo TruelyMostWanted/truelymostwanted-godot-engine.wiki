@@ -9,26 +9,19 @@ After [Version 0.3.2](Whats-New-0.3.2) · next: [Version 0.4.0](Planned-Version-
 
 1\. [The idea](#the-idea)<br>
 2\. [Rules for every block](#rules-for-every-block)<br>
+&emsp;2.1\. [The calls of every format](#the-calls-of-every-format)<br>
 3\. [`DataLayout`](#datalayout)<br>
-4\. [Formats](#formats)<br>
-&emsp;4.1\. [The classes](#the-classes)<br>
-&emsp;4.2\. [How each kind of value is written](#how-each-kind-of-value-is-written)<br>
-&emsp;4.3\. [JSON](#json)<br>
-&emsp;4.4\. [CSV](#csv)<br>
-&emsp;4.5\. [INI](#ini)<br>
-&emsp;4.6\. [XML](#xml)<br>
-&emsp;4.7\. [YAML](#yaml)<br>
-&emsp;4.8\. [TOML](#toml)<br>
-&emsp;4.9\. [Binary layout](#binary-layout)<br>
-&emsp;4.10\. [SQLite](#sqlite)<br>
-5\. [Records and documents](#records-and-documents)<br>
-6\. [Own rules for a class](#own-rules-for-a-class)<br>
-7\. [Editor: arrays and dictionaries in the Inspector](#editor-arrays-and-dictionaries-in-the-inspector)<br>
-8\. [Editor: View Mode and Edit Mode](#editor-view-mode-and-edit-mode)<br>
-9\. [Editor: Tables dock](#editor-tables-dock)<br>
-10\. [Editor: Tree dock](#editor-tree-dock)<br>
-11\. [Editor: SQLite Database dock](#editor-sqlite-database-dock)<br>
-12\. [What goes away](#what-goes-away)
+4\. [The five targets](#the-five-targets)<br>
+5\. [Formats](#formats)<br>
+6\. [Editor: Serialize As and Deserialize From](#editor-serialize-as-and-deserialize-from)<br>
+7\. [Editor: View Mode and Edit Mode](#editor-view-mode-and-edit-mode)<br>
+8\. [Editor: Tables dock](#editor-tables-dock)<br>
+9\. [Editor: Tree dock](#editor-tree-dock)<br>
+10\. [Editor: SQLite Database dock](#editor-sqlite-database-dock)<br>
+11\. [The Inspector](#the-inspector)<br>
+12\. [What goes away](#what-goes-away)<br>
+13\. [Platforms](#platforms)<br>
+14\. [Review](#review)
 <!-- /toc -->
 
 ## The idea
@@ -42,10 +35,12 @@ flowchart TD
     subgraph Formats[One module per format]
         J[json] --- C[csv] --- I[ini] --- X[xml] --- Y[yaml] --- T[toml] --- B[binary layout] --- S[sqlite]
     end
-    H[Shared helpers: DataLayout, object to plain values] --> Formats
-    Formats -->|register: tables, tree, text patches| D[Docks: Tables, Tree]
+    H[Shared helpers in core: DataMapper, DataLayout, DataResult] --> Formats
+    N[NodeRecords, next to the scene tree] --> H
+    Formats -->|each registers an EditorDataFormat| R[EditorDataFormats: the list of formats]
+    R --> D[Docks: Tables, Tree]
+    R --> M[Menus: Serialize As, Deserialize From]
     S --> Q[SQLite Database dock]
-    Formats --> M[Inspector menu: Serialize As, Save In SQLite Database]
 ```
 
 ## Rules for every block
@@ -54,46 +49,70 @@ flowchart TD
 - **The caller names the type.** Reading a file gives plain values. Whoever wants objects says which class, or hands over a `DataLayout`.
 - **One format, one module.** Every format has its own classes, API and resource. A format never depends on another format; shared parts are small helpers a format uses.
 - **One job per class.** Reading, writing, serializing and options are separate classes.
-- **Docks do not know formats.** A module registers what its format can do (list tables, give a tree, change a value in the text); the docks ask for that.
+- **One shared first step.** `DataMapper` turns objects, arrays and dictionaries into plain values and back; `NodeRecords` does the same for the nodes of a scene. Every format starts from plain values.
+- **Docks and menus do not know formats.** In the editor each module registers one `EditorDataFormat`: its name and file endings, whether it nests, how to write and read a file, which tables and which tree a file has, and how to change one value in the text. Docks and menus ask the list of registered formats.
+- **A module can be switched off.** The engine builds without any one format; its classes and its menu entries are then gone, nothing else changes.
 - **One source of truth.** A file is edited either as text or in a dock, never both at once.
 
 The class set is the same in each format; JSON is the model.
 
 | Class | Job |
 |---|---|
-| `JSON` | The resource: the text of the file and its plain values. |
-| `JSONReader` | Text to plain values (dictionaries, arrays, numbers, text). Can read record by record. |
-| `JSONWriter` | Plain values to text. |
-| `JSONSerializer` | Objects or a typed array to text, through the writer. |
-| `JSONDeserializer` | Text to objects of the class the caller names. |
-| `JSONOptions` | Settings for reading and writing. |
+| `JSON` | Godot's resource for a `.json` file. It goes back to the state of Godot: 0.3.2 had put it on a shared base class with its own `serialize()`; that is removed. |
+| `JSONReader` | Text to plain values (dictionaries, arrays, numbers, text). Reads record by record. Whole numbers stay whole numbers. |
+| `JSONWriter` | Plain values to text, record by record. |
+| `JSONSerializer` | Any value to text, through `DataMapper` and the writer. Static calls only. |
+| `JSONDeserializer` | Text to objects of the type the caller names. Static calls only. |
+| `JSONOptions` | Settings for reading and writing, passed as the last argument of every call. |
 | `JSONFormatter` (optional) | Pretty-print or minify existing text. |
 | `JSONEdit` (optional) | Text control with highlighting and error marks while typing. |
 
-`serialize()` takes anything: one object, an array, a dictionary or a single value. The way back needs the type, because the file does not hold it:
+The docks and the plain values of 0.3.3 always come from the `Reader`, never from the resource. In C# the classes are `JsonSerializer`, `CsvSerializer`, `IniSerializer` and so on, by Godot's naming rule. The binary classes are named `BinaryRecordReader`, `BinaryRecordWriter`, ... because `BinaryReader` and `BinaryWriter` exist in .NET.
+
+### The calls of every format
+
+`serialize()` takes anything: one object, an array, a dictionary or a single value. The way back needs the type, because the file does not hold it. A typed array, a typed dictionary or an existing object already knows its type, so it is filled in place.
+
+| Serializer | Deserializer |
+|---|---|
+| `serialize(value) -> String` | `deserialize(text, type) -> Variant` |
+| `serialize_to_file(path, value) -> Error` | `deserialize_from_file(path, type) -> Variant` |
+| `serialize_tables(value) -> Dictionary` (flat formats) | `deserialize_into(text, target) -> Error` |
+| `try_serialize(value) -> DataResult` | `deserialize_from_file_into(path, target) -> Error` |
+| `try_serialize_to_file(path, value) -> DataResult` | `deserialize_tables_into(tables, target) -> Error` (flat formats) |
+| `request_serialize_to_file(path, value) -> LoadRequest` | `try_deserialize(text, type) -> DataResult` |
+| | `try_deserialize_into(text, target) -> DataResult` |
+| | `try_deserialize_from_file_into(path, target) -> DataResult` |
+| | `request_deserialize_from_file_into(path, target) -> LoadRequest` |
+
+Every call takes an options object as an optional last argument. The binary serializer returns bytes instead of text and takes a `BinaryLayout`. SQLite takes a database and a table name instead of a path (`serialize_to_table`, `deserialize_table_into`).
 
 ```gdscript
 var text := JSONSerializer.serialize(items.entries)
-var entries: Array[Item] = JSONDeserializer.deserialize_array(text, Item)
+
+var entries: Array[Item] = []
+JSONDeserializer.deserialize_into(text, entries)            # the typed array carries the type
+var item: Item = JSONDeserializer.deserialize(one_text, Item)  # one object: the type is an argument
 ```
 
 ```csharp
 string text = JsonSerializer.Serialize(items.Entries);
-Godot.Collections.Array<Item> entries = JsonDeserializer.DeserializeArray<Item>(text);
+var entries = JsonDeserializer.Deserialize<Godot.Collections.Array<Item>>(text);
+Item item = JsonDeserializer.Deserialize<Item>(oneText);
 ```
 
-The `try_` forms never print an error; they return what went wrong and where:
+The `try_` forms never print an error. They return a `DataResult`, one class for all formats: the value, the error, its message, line, column and variable, and the warnings.
 
 ```gdscript
 var result := JSONDeserializer.try_deserialize(text, Item)
 if result.is_ok():
-	var item: Item = result.value
+	var item: Item = result.get_value()
 else:
-	print(result.error_message, " at line ", result.line)
+	print(result.get_error_message(), " at line ", result.get_error_line())
 ```
 
 ```csharp
-if (JsonDeserializer.TryDeserialize<Item>(text, out Item item))
+if (JsonDeserializer.TryDeserialize(text, out Item item, out DataResult result))
 {
 	GD.Print(item.DisplayName);
 }
@@ -108,456 +127,119 @@ A small resource that describes one record: the names of its variables (columns)
 - The docks use it to offer the right cell editor (number field, checkbox, color).
 - A deserializer uses it to turn text (`"3"`) into a typed value (`3`) for CSV, INI and XML.
 - It is created from a class, from a typed array, from one record or from a SQLite table.
-- Saved as a file it is a record set like any other: `[{ "name": "id", "type": "String" }, ...]`.
+- A column can also say that its value is an enum (with its names), a color, a resource path or a node path, so the docks offer the right editor.
+- Saved as a file it is a record set like any other, in the format of its data file: `[{ "name": "id", "type": "string" }, ...]`. The module of that format writes it, so no format needs another one. `BinaryLayout` is its own resource and is saved as `.tres`.
+- **Serialize As** offers a checkbox to write it next to the data: `statistics.json` and `statistics_data_layout.json`.
 
 - Concept: [#812](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/812)
 
+## The five targets
+
+Five things of a game go into a data file and come back. Each has its own page with the classes, the calls, the result in all eight formats and its requirements.
+
+| | Target | Example | Shape in the file |
+|---|---|---|---|
+| 1 | [Array of records](Planned-0.3.3-Target-Array-Of-Records) | `Array[Item]`: ten variables of different kinds | one table |
+| 2 | [Array of nested objects](Planned-0.3.3-Target-Array-Of-Nested-Objects) | `Array[Quest]` with a reward and a list of objectives | nested, or one table per list |
+| 3 | [Dictionary](Planned-0.3.3-Target-Dictionary) | `Dictionary[StringName, int]`, `Dictionary[StringName, EnemyStats]` | key/value list, or records with a key |
+| 4 | [One resource](Planned-0.3.3-Target-Resource) | `PlayerProfile` | one record |
+| 5 | [Node and node tree](Planned-0.3.3-Target-Node) | spawners and chests of a level | one record per node: `node_path`, `type`, `script`, variables |
+
+```mermaid
+flowchart LR
+    T1[Array of records] --> V
+    T2[Array of nested objects] --> V
+    T3[Dictionary] --> V
+    T4[One resource] --> V
+    T5[Node, node tree] --> V
+    V[Plain values<br>DataMapper] --> J[JSON] & Y[YAML] & T[TOML] & X[XML] & I[INI]
+    V --> C[CSV] & B[Binary layout] & S[SQLite]
+```
+
+How a value of each kind is written, what a flat format does with nested objects, how a file is read back and how a class brings its own rules: [Values and rules](Planned-0.3.3-Values-And-Rules). How large files stream, what runs off the main thread and why the readers are our own: [Performance and libraries](Planned-0.3.3-Performance-And-Libraries).
+
+- Concepts: [#826](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/826) (values and nesting), [#827](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/827) (streaming, requests, libraries)
+
 ## Formats
 
-One example runs through every format: an `Item` of a game with ten variables of different kinds, and an `Items` resource that holds the list.
+Five formats nest, three are flat. XML and INI nest objects but write a list of simple values as one text. Each is its own module with the class set above.
 
-| Variable | Type | Kind |
-|---|---|---|
-| `id` | `StringName` | text |
-| `display_name` | `String` | text |
-| `category` | enum | one name out of a fixed set |
-| `price` | `int` | whole number |
-| `weight` | `float` | number |
-| `stackable` | `bool` | true or false |
-| `tint` | `Color` | color |
-| `grid_size` | `Vector2i` | value with parts (`x`, `y`) |
-| `tags` | `PackedStringArray` | list of simple values |
-| `icon` | `Texture2D` | another resource with a file |
+| Format | Kind | What is special | Concept |
+|---|---|---|---|
+| JSON | nests | Whole numbers stay whole numbers. The `JSON` resource goes back to Godot's state; the new classes stand next to it. | [#813](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/813) |
+| YAML | nests | Block style. No tags, anchors or several documents are written. Optional module. | [#817](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/817) |
+| TOML | nests | A file is a table at the top, so a list is written under a name. Optional module. | [#818](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/818) |
+| XML | nests | A record is a `record` element, its values are attributes, nested values are child elements. | [#816](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/816) |
+| INI | nests | In a list, one record is one section; one record alone is keys without a section. Nested objects are section paths (`[0/reward]`); a value with parts is keys (`grid_size.x`). | [#815](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/815) |
+| CSV | flat | The first line holds the column names; all values are text. | [#814](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/814) |
+| Binary layout | flat | Records of a fixed size; the layout lives outside of the file; any record is read directly. | [#819](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/819) |
+| SQLite | flat | The one file that knows its columns. Tables from a `DataLayout` or a class, rows from any of the five targets, rows back as objects. | [#820](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/820) |
 
-### The classes
-
-GDScript:
-
-```gdscript
-class_name Item
-extends Resource
-
-enum Category { WEAPON, ARMOR, CONSUMABLE, MATERIAL }
-
-@export var id: StringName
-@export var display_name: String
-@export var category: Category
-@export var price: int
-@export var weight: float
-@export var stackable: bool
-@export var tint: Color = Color.WHITE
-@export var grid_size: Vector2i = Vector2i.ONE
-@export var tags: PackedStringArray
-@export var icon: Texture2D
-```
-
-```gdscript
-class_name Items
-extends Resource
-
-@export var entries: Array[Item]
-```
-
-C#:
-
-```csharp
-[GlobalClass]
-public partial class Item : Resource
-{
-	public enum ItemCategory { Weapon, Armor, Consumable, Material }
-
-	[Export] public StringName Id { get; set; }
-	[Export] public string DisplayName { get; set; }
-	[Export] public ItemCategory Category { get; set; }
-	[Export] public int Price { get; set; }
-	[Export] public float Weight { get; set; }
-	[Export] public bool Stackable { get; set; }
-	[Export] public Color Tint { get; set; } = Colors.White;
-	[Export] public Vector2I GridSize { get; set; } = Vector2I.One;
-	[Export] public string[] Tags { get; set; }
-	[Export] public Texture2D Icon { get; set; }
-}
-```
-
-```csharp
-[GlobalClass]
-public partial class Items : Resource
-{
-	[Export] public Godot.Collections.Array<Item> Entries { get; set; }
-}
-```
-
-C++:
-
-```cpp
-class Item : public Resource {
-	GDCLASS(Item, Resource);
-
-public:
-	enum Category {
-		CATEGORY_WEAPON,
-		CATEGORY_ARMOR,
-		CATEGORY_CONSUMABLE,
-		CATEGORY_MATERIAL,
-	};
-
-private:
-	StringName id;
-	String display_name;
-	Category category = CATEGORY_WEAPON;
-	int price = 0;
-	float weight = 0.0;
-	bool stackable = false;
-	Color tint = Color(1, 1, 1);
-	Vector2i grid_size = Vector2i(1, 1);
-	PackedStringArray tags;
-	Ref<Texture2D> icon;
-
-protected:
-	static void _bind_methods();
-
-public:
-	void set_price(int p_price) { price = p_price; }
-	int get_price() const { return price; }
-	// One setter and one getter per variable.
-};
-
-VARIANT_ENUM_CAST(Item::Category);
-```
-
-```cpp
-void Item::_bind_methods() {
-	ClassDB::bind_method(D_METHOD("set_price", "price"), &Item::set_price);
-	ClassDB::bind_method(D_METHOD("get_price"), &Item::get_price);
-	ADD_PROPERTY(PropertyInfo(Variant::INT, "price"), "set_price", "get_price");
-	// The same three lines for every other variable.
-
-	BIND_ENUM_CONSTANT(CATEGORY_WEAPON);
-	BIND_ENUM_CONSTANT(CATEGORY_ARMOR);
-	BIND_ENUM_CONSTANT(CATEGORY_CONSUMABLE);
-	BIND_ENUM_CONSTANT(CATEGORY_MATERIAL);
-}
-```
-
-All three classes give the same files. Variable names are written in snake_case and enum names in lower case without a shared prefix, so `DisplayName` and `CATEGORY_WEAPON` become `display_name` and `weapon`.
-
-### How each kind of value is written
-
-A format either nests (JSON, INI, XML, YAML, TOML) or is flat (CSV, binary layout, SQLite). The same rule decides every value:
-
-| Kind | In a format that nests | In a flat format |
-|---|---|---|
-| Text, number, true/false | as it is | as it is |
-| Enum | its name: `weapon` | its name: `weapon` |
-| Color | `#c0c0c8ff` | `#c0c0c8ff` |
-| Value with parts | nested: `grid_size` with `x` and `y` (INI: keys `grid_size.x`, `grid_size.y`) | one column per part: `grid_size.x`, `grid_size.y` |
-| List of simple values | a list | one cell: `melee,metal` |
-| Another resource with a file (texture, audio, scene) | its path: `res://icons/iron_sword.png` | its path |
-| A node | its node path: `Player/Inventory` | its node path |
-| One object inside the object | nested | spread into columns: `stats.damage` |
-| List of objects inside the object | nested | refused, with the name of the variable |
-
-- Concept: [#826](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/826)
-
-### JSON
-
-Arrays and objects are native. Whole numbers stay whole numbers. Godot's `JSON` class stays as it is; the new classes are added next to it.
+One item of target 1 in three of them, to show the difference:
 
 ```json
-[
-	{
-		"id": "iron_sword",
-		"display_name": "Iron Sword",
-		"category": "weapon",
-		"price": 120,
-		"weight": 3.5,
-		"stackable": false,
-		"tint": "#c0c0c8ff",
-		"grid_size": { "x": 1, "y": 3 },
-		"tags": ["melee", "metal"],
-		"icon": "res://icons/iron_sword.png"
-	},
-	{
-		"id": "health_potion",
-		"display_name": "Health Potion",
-		"category": "consumable",
-		"price": 25,
-		"weight": 0.3,
-		"stackable": true,
-		"tint": "#e03c3cff",
-		"grid_size": { "x": 1, "y": 1 },
-		"tags": ["healing", "liquid"],
-		"icon": "res://icons/health_potion.png"
-	}
-]
+{ "id": "iron_sword", "price": 120, "grid_size": { "x": 1, "y": 3 }, "tags": ["melee", "metal"] }
 ```
-
-- Concept: [#813](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/813)
-
-### CSV
-
-One record per line, one value per column, all text. The first line holds the column names. A value with parts takes one column per part; a list takes one quoted cell.
-
-```csv
-id,display_name,category,price,weight,stackable,tint,grid_size.x,grid_size.y,tags,icon
-iron_sword,Iron Sword,weapon,120,3.5,false,#c0c0c8ff,1,3,"melee,metal",res://icons/iron_sword.png
-health_potion,Health Potion,consumable,25,0.3,true,#e03c3cff,1,1,"healing,liquid",res://icons/health_potion.png
-```
-
-- Concept: [#814](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/814)
-
-### INI
-
-One object is one section; a list is a group of numbered sections. A value with parts takes one key per part, as in CSV. Values are plain text.
 
 ```ini
 [0]
 id=iron_sword
-display_name=Iron Sword
-category=weapon
 price=120
-weight=3.5
-stackable=false
-tint=#c0c0c8ff
 grid_size.x=1
 grid_size.y=3
 tags=melee,metal
-icon=res://icons/iron_sword.png
-
-[1]
-id=health_potion
-display_name=Health Potion
-category=consumable
-price=25
-weight=0.3
-stackable=true
-tint=#e03c3cff
-grid_size.x=1
-grid_size.y=1
-tags=healing,liquid
-icon=res://icons/health_potion.png
 ```
 
-- Concept: [#815](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/815)
-
-### XML
-
-A record is an element, its values are attributes; a value with parts is a child element. The top element takes the name of the array property.
-
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<entries>
-	<item id="iron_sword" display_name="Iron Sword" category="weapon" price="120" weight="3.5" stackable="false" tint="#c0c0c8ff" tags="melee,metal" icon="res://icons/iron_sword.png">
-		<grid_size x="1" y="3"/>
-	</item>
-	<item id="health_potion" display_name="Health Potion" category="consumable" price="25" weight="0.3" stackable="true" tint="#e03c3cff" tags="healing,liquid" icon="res://icons/health_potion.png">
-		<grid_size x="1" y="1"/>
-	</item>
-</entries>
+```csv
+id,price,grid_size.x,grid_size.y,tags
+iron_sword,120,1,3,"melee,metal"
 ```
 
-- Concept: [#816](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/816)
+## Editor: Serialize As and Deserialize From
 
-### YAML
+Every target has the same entries where it lives in the editor. The formats are always listed in this order: JSON, YAML, TOML, XML, INI, CSV, Binary Layout.
 
-Native nesting and lists, block style. No tags, anchors or several documents are written. Optional module.
-
-```yaml
-- id: iron_sword
-  display_name: Iron Sword
-  category: weapon
-  price: 120
-  weight: 3.5
-  stackable: false
-  tint: "#c0c0c8ff"
-  grid_size:
-    x: 1
-    y: 3
-  tags:
-    - melee
-    - metal
-  icon: res://icons/iron_sword.png
-- id: health_potion
-  display_name: Health Potion
-  category: consumable
-  price: 25
-  weight: 0.3
-  stackable: true
-  tint: "#e03c3cff"
-  grid_size:
-    x: 1
-    y: 1
-  tags:
-    - healing
-    - liquid
-  icon: res://icons/health_potion.png
-```
-
-- Concept: [#817](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/817)
-
-### TOML
-
-A file is always a table at the top, so an array is written under the name of its property. Optional module.
-
-```toml
-[[entries]]
-id = "iron_sword"
-display_name = "Iron Sword"
-category = "weapon"
-price = 120
-weight = 3.5
-stackable = false
-tint = "#c0c0c8ff"
-tags = ["melee", "metal"]
-icon = "res://icons/iron_sword.png"
-
-[entries.grid_size]
-x = 1
-y = 3
-
-[[entries]]
-id = "health_potion"
-display_name = "Health Potion"
-category = "consumable"
-price = 25
-weight = 0.3
-stackable = true
-tint = "#e03c3cff"
-tags = ["healing", "liquid"]
-icon = "res://icons/health_potion.png"
-
-[entries.grid_size]
-x = 1
-y = 1
-```
-
-- Concept: [#818](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/818)
-
-### Binary layout
-
-The only binary format: records of a fixed size, field after field. The file holds the bytes of the records and nothing else. A `BinaryLayout` outside of the file says which field has which type and size:
-
-| Field | Stored as | Bytes |
+| Target | Where | Entries |
 |---|---|---|
-| `id` | text | 24 |
-| `display_name` | text | 32 |
-| `category` | `uint8` (position in the enum) | 1 |
-| `price` | `int32` | 4 |
-| `weight` | `float32` | 4 |
-| `stackable` | `uint8` | 1 |
-| `tint` | 4 x `uint8` (red, green, blue, alpha) | 4 |
-| `grid_size.x`, `grid_size.y` | 2 x `int32` | 8 |
-| `tags` | text `melee,metal` | 32 |
-| `icon` | text (path) | 64 |
-| | **one record** | **174** |
+| Array, dictionary | right-click the property in the Inspector | Serialize As, Deserialize From..., Save In SQLite Database |
+| Resource | the resource menu at the top of the Inspector dock; right-click the resource file in the FileSystem dock; right-click a property that holds a resource | Serialize As, Deserialize From..., Save In SQLite Database |
+| Node, node tree | right-click the node in the Scene dock | Serialize As, Deserialize From..., Save In SQLite Database |
 
-Two items are a file of 348 bytes. The record count is the file size divided by 174, so no header is needed and item 5000 is read with one jump.
+- **Serialize As > format:** always the same dialog. It asks for the path, lists every file it will write (one, or several for a flat format with inner tables), and has the checkbox for the `DataLayout` file. Nodes get the node and variable picker on top.
+- **Deserialize From...:** pick a file. A preview shows the first records and what does not fit. An array or dictionary is replaced, with a checkbox to append instead. The change is one undo step.
+- **Save In SQLite Database > Create New Table:** pick or create a database, enter the table name, pick the key column, check the columns, create and insert.
+- **Save In SQLite Database > Insert Into Table:** lists the tables that have a column for every variable of the entries. Rows whose key already exists are reported and skipped, or replaced when I tick that.
+- After writing, the file is selected in the FileSystem dock. No button opens a dock; double-clicking a data file shows it in its dock.
 
-- Concept: [#819](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/819)
-
-### SQLite
-
-The one data file that describes itself: a database knows its columns and types. New on top of running SQL: a table from a `DataLayout`, rows from a typed array, and rows back as objects.
-
-```gdscript
-db.create_table("items", DataLayout.create_from_class(Item))
-db.insert_records("items", items.entries)
-var entries: Array[Item] = db.read_records("items", Item)
+```mermaid
+sequenceDiagram
+    participant U as Me
+    participant E as Editor menu
+    participant M as DataMapper or NodeRecords
+    participant S as Serializer of the format
+    U->>E: right-click > Serialize As > CSV
+    E->>M: to plain values (array, dictionary, resource or nodes)
+    M-->>E: records
+    E->>U: dialog: path, files it will write, DataLayout checkbox
+    U->>E: Save
+    E->>S: serialize_to_file(path, records)
+    S-->>E: done, or error with the variable name
+    E->>U: the files are selected in the FileSystem dock
 ```
-
-The table that `create_table()` builds, and its rows:
-
-```sql
-CREATE TABLE items (
-	id TEXT PRIMARY KEY,
-	display_name TEXT,
-	category TEXT,
-	price INTEGER,
-	weight REAL,
-	stackable INTEGER,
-	tint TEXT,
-	grid_size_x INTEGER,
-	grid_size_y INTEGER,
-	tags TEXT,
-	icon TEXT
-);
-```
-
-| id | display_name | category | price | weight | stackable | tint | grid_size_x | grid_size_y | tags | icon |
-|---|---|---|---|---|---|---|---|---|---|---|
-| iron_sword | Iron Sword | weapon | 120 | 3.5 | 0 | #c0c0c8ff | 1 | 3 | melee,metal | res://icons/iron_sword.png |
-| health_potion | Health Potion | consumable | 25 | 0.3 | 1 | #e03c3cff | 1 | 1 | healing,liquid | res://icons/health_potion.png |
-
-- Concept: [#820](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/820)
-
-## Records and documents
-
-Two shapes of data, and the engine supports both without forcing one:
-
-- A **record** is flat: every variable is one value, or a value with parts. A list of records is a table. It works in all eight formats, in the Tables dock, in a spreadsheet and in a SQL query.
-- A **document** nests: an object holds a list of other objects. It works in JSON, INI, XML, YAML and TOML and is edited in the Tree dock.
-
-One object inside an object still counts as a record, because it can be spread into columns. Say an item gets `stats`, an `ItemStats` with `damage` and `durability`:
-
-```json
-{ "id": "iron_sword", "price": 120, "stats": { "damage": 14, "durability": 200 } }
-```
-
-```csv
-id,price,stats.damage,stats.durability
-iron_sword,120,14,200
-```
-
-A list of objects inside an object does not fit into one line. Say an item gets `effects`, an `Array[ItemEffect]`. JSON nests it; CSV, a binary layout and SQLite refuse it and name the variable. The way that works everywhere is a second list with a key, which is a second file or table:
-
-```csv
-item_id,kind,amount
-health_potion,heal,50
-health_potion,regeneration,5
-```
-
-The type of a nested object comes from the declared type of the variable, so no file needs a type marker. An `Array[Item]` that holds a `Sword` comes back as `Item` objects.
-
-## Own rules for a class
-
-The rules above are the default. A class that needs something else gets a converter: one function that turns the object into plain values and one that reads it back. It works on plain values, so one converter serves every format.
-
-In the class itself:
-
-```gdscript
-func _serialize() -> Dictionary:
-	return { "id": id, "price_in_gold": price / 100.0 }
-
-func _deserialize(values: Dictionary) -> void:
-	id = values["id"]
-	price = int(values["price_in_gold"] * 100)
-```
-
-Or registered for a class that is not mine to change:
-
-```gdscript
-DataConverters.register(Texture2D, texture_to_values, values_to_texture)
-```
-
-The serializer asks in this order: a registered converter, the methods of the class, the default rules. This part is a proposal and not decided yet.
-
-- Concept: [#811](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/811)
-
-## Editor: arrays and dictionaries in the Inspector
-
-Right-click a typed array of objects or a dictionary in the Inspector:
-
-- **Serialize As > JSON / CSV / INI / XML / YAML / TOML / Binary Layout:** a file dialog asks for the path; the file gets the record set shown above.
-- **Deserialize From:** pick a file; its records fill the array or the dictionary.
-- **Save In SQLite Database > Create New Table:** pick a database, enter the table name, check the columns, create and insert.
-- **Save In SQLite Database > Insert Into Table:** pick a table whose columns match the variables of the entries; the entries are appended as rows.
-
-A dictionary is written by what its values are:
-
-- Values are objects (`Dictionary[StringName, Item]`): a list of records with a name each. Formats that nest use the key as the name of the entry (`"iron_sword": { ... }`, `[iron_sword]`); flat formats add a first column `key`.
-- Values are simple (`Dictionary[String, int]`): one record in formats that nest (`{ "kills": 3, "deaths": 1 }`); two columns `key` and `value` in flat formats.
 
 ![The right-click menu of a typed array](images/Planned-0.3.3/array-menu.png)
+
+A flat format that needs more than one file shows all of them before it writes.
+
+![The dialog lists the files a flat format writes](images/Planned-0.3.3/nested-files-dialog.png)
+
+A resource has the same entries in the resource menu of the Inspector dock; deserializing into it ends with a report.
+
+![Serialize As on a resource, and the report after Deserialize From](images/Planned-0.3.3/resource-menu.png)
+
+A node opens a dialog that picks node classes and variables.
+
+![The Serialize Nodes dialog](images/Planned-0.3.3/node-serialize-dialog.png)
 
 ![Create New Table dialog](images/Planned-0.3.3/array-create-table.png)
 
@@ -569,6 +251,10 @@ The Tables dock and the Tree dock share one switch. The mode belongs to the file
 
 - **View Mode** (default): the file is edited as text in the script editor. The dock shows the same content and cannot change it.
 - **Edit Mode:** the file is locked in the script editor. The dock is the editor, and the text follows every change.
+- **One document per file.** Text editor and docks show the same unsaved state and share one undo history. Ctrl+Z undoes the last change wherever the focus is; Ctrl+S and Save All save the file wherever the focus is.
+- **Closing the text tab without saving** throws away the changes of the dock too, after the usual question. The dock then shows the file as it is on disk.
+- **Large files** that the script editor does not open as text start in Edit Mode; the switch is disabled with a note.
+- **A new editor session** starts every file in View Mode. A locked text tab says why it is locked and has the switch next to the note.
 
 ![The script editor and a dock in both modes](images/Planned-0.3.3/modes.png)
 
@@ -620,6 +306,48 @@ The **Query** tab runs SQL statements and shows the result.
 
 - Concept: [#825](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/825)
 
+## The Inspector
+
+A selected data file shows a read-only preview in the Inspector: format, size, number of records, the first records. It has no buttons. Editing happens as text or in a dock.
+
 ## What goes away
 
-The classes of 0.3.2 that did several jobs at once are replaced, without aliases: `TextDataFile`, `ResourceTextSerializer`, `SerializerOptions`, `DataTableSchema` (replaced by `DataLayout`), the `CFG` class (a file without sections is an INI file) and the shared Data Table and Data Tree docks. Godot's own `JSON`, `ConfigFile` and `XMLParser` stay untouched.
+0.3.3 has no aliases for what 0.3.2 had. Godot's own `ConfigFile` and `XMLParser` stay untouched; `JSON` goes back to Godot's state.
+
+| 0.3.2 | 0.3.3 |
+|---|---|
+| `TextDataFile`, the shared base of all text resources | removed; each format has its own resource |
+| `ResourceTextSerializer`, `SerializerOptions`, `JSON.serialize()` / `deserialize()` | the `Serializer`, `Deserializer` and `Options` of each format |
+| `$type`, `$script`, `$format_version` in files | no longer written; in files of 0.3.2 the three entries are ignored on reading |
+| `DataTableSchema`, its columns and validation | `DataLayout` |
+| `RecordReader`, `RecordWriter` and the readers of the formats | move into the modules as the `Reader` and `Writer` classes, with their fast paths |
+| The table codec list that formats register with | `EditorDataFormat` |
+| `DataTable` | stays as the table type of the engine (localization catalogs, pack lists, the Subtitles dock use it); it no longer loads or saves data files itself |
+| `DataTableLoadTask`, the worker loading of today | the `request_` calls |
+| `CFG` class | removed; a file without sections is an INI file |
+| C# `LoadList<T>` / `SaveList<T>` and the row generator | `Deserialize<T>` / `Serialize`; plain C# classes that are not Godot objects are an open decision in #811 |
+| Data Table dock, Data Tree dock and their shortcuts | Tables dock, Tree dock, SQLite Database dock |
+
+Editor entries:
+
+| 0.3.2 | 0.3.3 |
+|---|---|
+| Inspector property menu: Create Table, Create Data File | Save In SQLite Database > Create New Table; Serialize As |
+| Inspector dock menu: Export Data As..., Import Data From... | Serialize As, Deserialize From... |
+| Scene dock: Create Node Table..., Apply Node Table... | Serialize As, Deserialize From... |
+| Open in Data Table Dock, Open in Data Tree Dock, Show this container in the Data Table dock | removed; double-click a file or a row |
+| Inspector: Generate from Resource... | removed; a `DataLayout` is created in the Tables dock or by Serialize As |
+
+The rules for text formats in `truely/CONVENTIONS.md` and `truely/ARCHITECTURE.md` are rewritten with the first code issue.
+
+## Platforms
+
+| Platform | What differs |
+|---|---|
+| Windows, Linux, macOS, Android, iOS | nothing; a game writes to `user://` |
+| Web export | no threads: requests work in slices on the main thread. Files only in `user://` and the pack. SQLite as in 0.3.2. |
+| Exported game, all platforms | `res://` is read-only: reading works, writing returns an error |
+
+## Review
+
+Four independent reviews checked this plan before it was published: formats and round trip, API and architecture, editor and mock-ups, requirements and consistency. They found 18 blocking and about 86 major points. The blocking points and the majors that change a rule are worked into these pages; the mock-ups that are still missing are listed in the concept issues of the docks.

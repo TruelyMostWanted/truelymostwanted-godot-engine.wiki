@@ -5,6 +5,13 @@
 
 **Planned Versions**
 - [Version 0.3.3](Planned-Version-0.3.3)
+  - [Values and rules](Planned-0.3.3-Values-And-Rules)
+  - [Target 1: Array of records](Planned-0.3.3-Target-Array-Of-Records)
+  - [Target 2: Array of nested objects](Planned-0.3.3-Target-Array-Of-Nested-Objects)
+  - [Target 3: Dictionary](Planned-0.3.3-Target-Dictionary)
+  - [Target 4: One resource](Planned-0.3.3-Target-Resource)
+  - [Target 5: Node and node tree](Planned-0.3.3-Target-Node)
+  - [Performance and libraries](Planned-0.3.3-Performance-And-Libraries)
 - [Version 0.4.0](Planned-Version-0.4.0)
 
 **What's New?**
