@@ -1,5 +1,7 @@
 # Planned: Version 0.3.3
 
+![Banner of Truely 0.3.3](images/Whats-New/planned/banner-0.3.3.png)
+
 *Planned for 0.3.3: the data file formats and their docks, built again from a clean start. Each building block below has a concept issue with its decisions; plans can change.*
 
 After [Version 0.3.2](Whats-New-0.3.2) · next: [Version 0.4.0](Planned-Version-0.4.0)
