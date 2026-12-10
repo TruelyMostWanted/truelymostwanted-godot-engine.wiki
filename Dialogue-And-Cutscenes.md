@@ -46,6 +46,8 @@ Goal: Anna says a line with a recorded voice, Ben speaks without a recording (te
 5. **Play the graph.** Lines are voiced by the player; the cutscenes take over the screen and the graph goes on when they end or are skipped.
 6. **Show the choice** from `node_waiting` (a dialogue box, see [Dialogue Graphs](Dialogue-Graphs)).
 
+![Flow graph: Start, two Dialogue Line nodes (anna: Ready?, ben: Let's go.), a Cutscene node, a Dialogue Choice with Follow to a Cutscene and Stay to End](images/Dialogue-And-Cutscenes/story-graph.png)
+
 **GDScript**
 ```gdscript
 # Speakers: Ben has no recordings, so his lines are spoken by text to speech.

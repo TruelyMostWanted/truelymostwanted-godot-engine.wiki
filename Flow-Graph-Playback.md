@@ -71,6 +71,8 @@ playback->stop();
 
 `FlowGraphPlayer.autostart` plays the graph when the node is ready. `start()` runs until a node waits or the graph ends, so it returns after the whole synchronous part ran. The validation of the graph runs at the first `start()` per playback; issues are printed as warnings and the playback still starts.
 
+![Editor Output panel of a graph run: nodes entered in order, say events Hello and Bye, a wait from 0 to 2 seconds, finished at node 4](images/Flow-Graph-Playback/output-playback.png)
+
 ## Signals
 
 Your game listens to the playback (or the player, which forwards the same signals). The one you need most is `node_waiting(node_id, node)`: a node waits, so show your dialogue line or menu now. `event_emitted(name, arguments)` comes from a [FlowEmitEventNode](Class-FlowEmitEventNode) or `emit_event()` and tells the game something, and `variable_changed(name, value)` reports a blackboard change. `finished(end_node_id)` comes when the graph ends at a [FlowEndNode](Class-FlowEndNode) or at a flow output without a connection (a dead end ends the graph, no error). `started` and `stopped`, and `node_entered` and `node_exited` around every node (also inside subgraphs), complete the set.

@@ -133,6 +133,8 @@ void uninitialize_quiz_module(ModuleInitializationLevel p_level) {
 
 The functions run on the thread that loads or saves (a worker thread with `load_threaded_request()`). Prefer static functions and don't touch the scene tree in them.
 
+![Editor Output panel: .quiz file loaded as QuizSet with its 3 questions, exists true, save OK, and the saved file content](images/Simple-Resource-Formats/quiz-format.png)
+
 ## Limit a format to one resource type
 
 The third argument (`&"QuizSet"` above) ties the format to a native `Resource` class or a global script class. `load(path, type_hint)` then uses the format only when the type fits the hint, and the saver only accepts resources of that type; others get `ERR_FILE_UNRECOGNIZED`. Pass `at_front = true` to put your function before the built-in loaders, for example to read `.json` files of one type with your own code:

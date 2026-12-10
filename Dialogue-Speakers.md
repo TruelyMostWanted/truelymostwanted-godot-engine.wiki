@@ -78,6 +78,8 @@ anna->set_tts_persona(voice);
 
 `portrait_path` is a path, not a texture: a list of 50 speakers keeps no portraits in memory, and portraits can be localized. `load_portrait()` loads it when needed.
 
+![Inspector of ben.tres: DialogueSpeaker with id ben, display name Ben, portrait path, blue color and TTS persona](images/Dialogue-Speakers/speaker-inspector.png)
+
 ## The speakers of the project
 
 Create a `DialogueSpeakers` resource in the FileSystem dock (**New Resource > DialogueSpeakers**), add the speakers in the Inspector and set its path in **Project Settings > Audio > Subtitles > Speakers** (`audio/subtitles/speakers`). The engine loads it into `SubtitleServer.speakers` when it starts, again when the setting names another file, and on the next settings change if the file could not be loaded. Edits of the resource in the Inspector reach the server at once. In code:
@@ -124,6 +126,8 @@ SubtitleServer::get_singleton()->set_speakers(speakers);
 ```
 
 `validate()` reports empty slots, empty ids, ids with `,` or `:` and ids used twice (ignoring case). `Subtitle.validate()` reports segments whose speaker is not in the list (`unknown_speaker_segments`), for example after a rename. Setting `null` sets an empty list. The speakers API is for the main thread.
+
+![Inspector of speakers.tres: DialogueSpeakers list at audio/subtitles/speakers with 3 speakers: anna, ben, narrator](images/Dialogue-Speakers/speakers-inspector.png)
 
 ## Showing a line
 
@@ -211,6 +215,8 @@ if (TTSServer::get_singleton()->is_available()) {
 ```
 
 The player's overrides of `TTSPersonaSettingsServer` work per speaker ("Anna slower"). Editing a persona in the Inspector replaces the server's copy in place, so a default persona of that name stays the default. A persona that the game added under a speaker id wins: it is never overwritten or removed, the speaker's persona is not registered, and a warning is printed once.
+
+![Pick a Speaker dialog listing Anna, Ben and Narrator with their ids, and Pick and Cancel buttons](images/Dialogue-Speakers/pick-a-speaker.png)
 
 ## Translating names
 

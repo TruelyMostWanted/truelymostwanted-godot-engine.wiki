@@ -65,6 +65,8 @@ for (int i = 0; i < 10000; i++) {
 }
 ```
 
+![Running game: grid of 10 000 blue rounded squares with the camera on about 1 percent of them, overlay 'render CPU 0.173 ms per frame, nodes: 10005'](images/2D-Rendering-Performance/offscreen-sprites.png)
+
 ## Platforms
 
 All platforms and both renderers (Forward+/Mobile and Compatibility). On the web the renderer runs on the main thread, so the saved time goes straight to the frame.

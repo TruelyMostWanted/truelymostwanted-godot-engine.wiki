@@ -196,6 +196,8 @@ In C++, `trim_excess()` on an array that shares its memory with a copy makes its
 - Capacity is not part of `==`, hashing or serialization.
 - A packed array appends faster than an `Array`, so `reserve()` saves less time. See [Measurements](#measurements).
 
+![Editor Output panel with array capacities: 100000 after with_capacity, 138254 after plain append, 8 for a copy of 5 items, packed array reserve and trim, shared-array values 10 and 64](images/Array-Capacity/capacity-values.png)
+
 ## Errors
 
 - `Array.with_capacity()` and `Array.with_capacity_typed()` print an error and return an empty array without reserved memory for a negative capacity or one above `2147483647`.

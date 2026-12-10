@@ -111,6 +111,8 @@ my_loader->extensions.push_back("mydata2");
 ResourceLoader::get_singleton()->rebuild_extension_index();
 ```
 
+![Editor Output panel: exists for level.mydata true and level.mydata2 false before the rebuild, both true after rebuild_extension_index()](images/Loader-Index/rebuild-extension-index.png)
+
 ## Load runtime files next to imported ones
 
 The runtime loaders for [images](Image-Files), [audio](Audio-Files), [video](Video-Files), [scenes](Scene-Formats) and [fonts](Font-Files) follow one rule, so a mod folder and the project's own files never get in each other's way:

@@ -59,6 +59,8 @@ for (int i = 0; i < enemies.size(); i++) {
 }
 ```
 
+![Editor Output panel: 6 nodes below Level, 0 enemies with owned true, 4 enemies with owned false: Grunt, Archer, Squad/Scout, Squad/Brute](images/Children-of-a-Type/output-find-children.png)
+
 ## Further
 
 - `find_children()` in GDScript takes a class name, not an interface. GDScript has no interfaces; use a common base class or a group (`get_tree().get_nodes_in_group()`).

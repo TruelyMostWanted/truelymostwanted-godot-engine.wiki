@@ -31,6 +31,8 @@ Issues: #476 (this feature), concept #463.
 
 An inline Array of scalars (`tags=["a", "b"]` in INI, `[1, 2]` in TOML) is one **value**, not a container. Only arrays that hold containers are tree nodes, except at the root: a file that is an Array (`[1, 2, 3]`) lists its items. A file that is a single scalar (`42`) shows one row.
 
+![Data Tree dock with world.json: File tree with This, player, settings and quests; the player container as a table; JSON text in the Script editor above](images/Data-Formats-Tree-Model/data-tree-nested-json.png)
+
 ## Paths
 
 A path is a list of segments: a key, a decimal index, or an XML name (`@attribute`, `Tag[1]`, `#text`). Its text form joins the segments with `/` and escapes, in every format, the same way `YAML.get_value()` does:

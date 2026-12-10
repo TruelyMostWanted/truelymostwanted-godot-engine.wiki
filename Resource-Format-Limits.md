@@ -53,6 +53,8 @@ for (const String &extension : { "foo", "bar", "baz" }) {
 
 For a format that only needs a load and a save function, [Simple Resource Formats](Simple-Resource-Formats) is shorter.
 
+![Editor Output panel: 100 loaders and 100 savers registered, files fmt0, fmt63, fmt64 and fmt99 load, save to fmt99 OK](images/Resource-Format-Limits/many-formats.png)
+
 ## Further
 
 - **Limits:** Every loader is still asked in order for paths its extension doesn't explain; with hundreds of loaders that gets slower. The [Loader Index](Loader-Index) makes the common case fast.

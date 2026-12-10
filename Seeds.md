@@ -55,6 +55,8 @@ bool rain = weather->randf() < 0.3;
 
 With `global_seed = 12345`, `get_derived_seed("loot")` is `-5897437094724455890`, and the first `randi()` of the `loot` stream is `1463604985`, on every platform. To make a new run repeatable, call `randomize_seed()` and store the seed it returns.
 
+![Editor Output panel: global seed 12345, derived loot seed, first loot randi value, and the seed from text](images/Seeds/named-streams.png)
+
 ## Offer a daily challenge
 
 Derive the seed from a text that is the same for every player that day.

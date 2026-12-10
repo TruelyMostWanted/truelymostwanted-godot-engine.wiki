@@ -51,6 +51,8 @@ int scenes = loader->get_cached_paths_with_extension("tscn").size();
 overlay->set_text(vformat("%d resources loaded, %d scenes", files, scenes));
 ```
 
+![Editor Output panel: 8 resources and 1 scene loaded, the two forest textures, imported and own-file counts, per-class counts](images/Cached-Resource-Paths/cached-counts.png)
+
 ## List the loaded textures of a level
 
 Start with the most selective filter in C++, then check the rest in your code.

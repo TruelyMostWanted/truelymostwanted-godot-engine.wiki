@@ -101,6 +101,8 @@ Array ShopItemNative::load_rows(const String &p_path) {
 
 godot-cpp has no 4.8 branch yet: build against `master` with the API dumped from this engine (`--dump-extension-api`).
 
+![Editor Output panel: three ShopItem objects loaded, a DataTableArrayIndex lookup for Sword, has_key false, total weight 15.7](images/Load-Rows-Into-Your-Own-Classes/rows-into-shop-items.png)
+
 ### Hot reload
 
 When a GDScript class gets a new property, the next `load_array()` fills it. Free the old rows first: a script cannot reload while instances exist.

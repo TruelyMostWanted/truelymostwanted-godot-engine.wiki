@@ -22,6 +22,8 @@ Time in your game: real time, session time, play time and an in-game clock, all 
 - Inspector: every `clock` property is a drop-down (built-in clocks, a separator, then your clocks). `Clock` and `ClockCalendar` show a read-only preview of their time (a `ClockCalendar` with a different number of month names and months shows a warning line). The start time of a simulation clock is edited as year, month, day, hour and minute. A `ClockLabel` shows a sample time in the editor so you can place it.
 - Bottom panel > Debugger > Time: live clocks (name, kind, date in the same text as the Inspector, time scale, state) with the timers of the selected clock below them, while the game runs (desktop editor only). "Set time..." takes year, month, day, hour and minute for a simulation clock and seconds for a session clock; it does not work on the built-in clocks and the real clock.
 
+![Inspector of the world.tres Clock resource: start time, time scale, notify units and calendar](images/Time/clock-inspector.png)
+
 ## Data model and files
 - `Clock` (resource): `name`, `kind`, `start_time`, `time_scale`, `notify_units`, `pause_unfocused`, `process_mode`, `process_callback`, `calendar`.
 - `ClockKind`: `CLOCK_KIND_REAL` (system time, never saved), `CLOCK_KIND_SESSION` (this session, never saved), `CLOCK_KIND_PLAY` (play time, saved), `CLOCK_KIND_SIMULATION` (in-game date, saved).
@@ -46,6 +48,8 @@ Missing: no GDExtension example for clocks exists in the test project yet (see O
 The test project folder [clocks](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/clocks) runs the snippets above in order: `scenes/example_gd.tscn` and `scenes/example_cs.tscn`.
 
 <!-- embed: minimal-test-projects/clocks/scripts/gd/Example.gd#L82-L84 -->
+
+![ClockLabel in the editor showing 09:41, with Clock world, Format {hh}:{mm} and Refresh Second](images/Time/clock-label.png)
 
 ## Further
 - Nodes (no `_process()` except `ClockCycle`): `ClockLabel` (shows a clock with `format`), `TimerLabel` (shows a timer; works without `tick_interval` and without the server), `ClockAlarm` (fires at a moment: `repeat`, `day`, `hour`, `minute`; signal `triggered`), `ClockSchedule` (active between two times; `effect` NONE, VISIBLE or PROCESS; signals `activated` and `deactivated`), `ClockCycle` (seeks an `AnimationPlayer` through the day; `get_progress()`).

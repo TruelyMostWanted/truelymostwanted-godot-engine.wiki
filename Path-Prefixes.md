@@ -246,6 +246,8 @@ Ref<Resource> level = ResourceLoader::get_singleton()->load("levels://a.tres");
 
 Chains are followed (`levels://` to `streaming://levels` to `res://streaming_assets/levels` (`streaming://` is the prefix of [Streaming Assets](Streaming-Assets) when that feature is on)). `FileAccess.get_path()` and `Resource.resource_path` then show the `res://` path. A resource loaded through a prefix into `user://` keeps its prefixed path, so references between mod files stay portable.
 
+![Editor Output panel with mods:// listing and manifest, resolve, globalize and localize results, resolve_safe accepting one path and rejecting three, and resolve_engine_path](images/Path-Prefixes/prefix-examples.png)
+
 ## Reference
 
 | Call | Does |

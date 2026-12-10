@@ -180,6 +180,8 @@ The reader releases the file at the end of the file, on an error and on `close()
 
 A few layouts cannot be cut into records without parsing the whole file: INI records spread over the file, an XML table below another element, YAML in flow style or with several documents, TOML keys at the root. The reader parses the file once, prints a warning and `is_streamed()` is `false`. The records read the same, only the memory is that of the whole file.
 
+![Editor Output panel: JSONWriter wrote 10000 records, JSONReader printed the first five and the last record, records read: 10000](images/Record-Readers-And-Writers/write-and-read-records.png)
+
 ## Write to memory
 
 `open_buffer()` keeps the output in memory instead of a file: read it with `get_text()` or `get_buffer()` after `close()`. Readers have `open_buffer()` too, for bytes that are already in memory (a download, a `PackedByteArray` from a pack).

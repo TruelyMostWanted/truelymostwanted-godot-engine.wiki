@@ -70,6 +70,8 @@ if (result->is_ok()) {
 
 `TryLoad<T>()` checks the type after loading; use `LoadResult(path, typeHint)` when a loader needs the hint.
 
+![Editor Output panel: existing save loads (ok true), missing file gives File not found, wrong-type file gives Invalid data, save ok true; the load errors are red](images/Load-Results/save-game-errors.png)
+
 ## Check that a file was saved
 
 **GDScript**

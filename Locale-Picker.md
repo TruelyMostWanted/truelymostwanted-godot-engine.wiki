@@ -61,6 +61,8 @@ add_child(picker);
 - Setting `locale` from code selects the entries and emits nothing.
 - The picker never changes the language of the game. Apply the choice with `TranslationServer.set_locale()` or `LanguageSettingsServer.set_locale()`.
 
+![Game menu with the Language window open: Deutsch selected in the language list, Select and Cancel buttons](images/Locale-Picker/locale-picker.png)
+
 ## Limit the picker to the locales of the project
 
 ```gdscript
@@ -74,6 +76,8 @@ picker.ProjectLocalesOnly = true;
 With `project_locales_only` the lists hold only the locales the project has texts for (catalogs and loaded translations, `LanguageSettingsServer.get_available_locales_for()`): the languages of those locales and, for the selected language, the countries of its locales. The first entry of the country list, `[Default]`, means the language alone; it is missing when the project has the language only with a country (then the first country is picked). Without the limit every language and country of the engine is listed.
 
 The locales come from what is loaded, not from the file system, so this works the same on every platform including the Web.
+
+![Two locale lists side by side: project_locales_only false shows all languages and countries, true shows only the project's languages and Österreich](images/Locale-Picker/project-locales-only.png)
 
 ## Names
 
@@ -124,6 +128,8 @@ dialog.PopupLocaleDialog();
 ```
 
 OK is enabled once a language is picked. OK, or activating an entry, emits `locale_selected` and closes the dialog. `get_picker()` returns the picker inside, for example to set `filter_text`.
+
+![Choose your language dialog with language and country lists, Deutsch and Österreich highlighted](images/Locale-Picker/locale-dialog.png)
 
 ## Keyboard and gamepad
 

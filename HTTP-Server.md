@@ -93,6 +93,8 @@ void MyNode::_ready() {
 }
 ```
 
+![Editor Output panel: listen OK, response 200 with the signed-in name, then the same over TLS with secure: true](images/HTTP-Server/http-and-https-example.png)
+
 ## Example
 Full example from the test project, the snippets above in order (it answers its own request once and quits):
 

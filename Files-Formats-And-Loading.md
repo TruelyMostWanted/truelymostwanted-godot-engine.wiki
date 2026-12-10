@@ -233,6 +233,8 @@ if (reader->open("user://items.csv") == OK) {
 }
 ```
 
+![Editor Output panel: CSV loaded as a table with 3 rows, saved to JSON (OK), start of the JSON text, then three names streamed with DataTableReader](images/Files-Formats-And-Loading/load-and-stream-table.png)
+
 ## Class pages
 
 - [DataTable](Class-DataTable), [DataTableReader](Class-DataTableReader), [DataTableSchema](Class-DataTableSchema)

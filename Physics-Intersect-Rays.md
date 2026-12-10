@@ -133,6 +133,8 @@ for (int i = 0; i < from.size(); i++) {
 ## Example
 One box on the floor, five rays straight down: three hit it, two miss. The GDScript and C# files in `minimal-test-projects/physics-intersect-rays` (`scenes/example_gd.tscn`, `scenes/example_cs.tscn`) run this snippet; `scripts/gd/Test.gd` and `scripts/cs/Test.cs` check it.
 
+![Editor Output panel: Hits 3; rays 0, 1 and 3 hit, rays 2 and 4 missed](images/Physics-Intersect-Rays/output-rays.png)
+
 ## Further
 - Limits and platforms: Windows, Linux, macOS, Android, iOS, Web. One thread only; the batch runs on the calling thread.
 - Backends (GodotPhysics 2D and 3D, Jolt, extension servers) are not changed: the batch is a loop over `intersect_ray()` in the base class.

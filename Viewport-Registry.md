@@ -70,6 +70,8 @@ void set_msaa_everywhere(Viewport::MSAA p_msaa) {
 }
 ```
 
+![Editor Output panel: 1 viewport at start, 3 in the tree after adding MiniMap and InventoryWindow, RID lookup, MiniMap removed, 2 viewports left](images/Viewport-Registry/output-viewports.png)
+
 ## From an RID or a window ID back to the node
 
 A tool that only has an `RID` (for example from `RenderingServer` or a profiler) or a window ID (from `DisplayServer`) gets the node back. A stale `RID` or ID returns `null` without an error.

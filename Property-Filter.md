@@ -92,6 +92,8 @@ csv->set_delimiter(";");
 DataTable::save_array(npcs, "user://npcs.csv", options, csv);
 ```
 
+![Editor Output panel with CSV text using semicolons (instance_id;npc_id;position;data.price) and three rows, then the rows loaded back](images/Property-Filter/output-csv.png)
+
 ## Measurements
 
 Load of 100000 rows per format (`median_ms` of one benchmark process per run, median of 5 runs), base `truely-godot-engine` against this branch, both built with the same flags, runs alternated. Expected: within 3 %.

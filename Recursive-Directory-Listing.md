@@ -48,6 +48,8 @@ for (const String &path : DirAccess::get_file_paths_at("user://saves", true)) {
 
 `get_directory_paths_at("user://saves", true)` lists the folders the same way.
 
+![Editor Output panel: recursive file list of user://saves, folder list, PNG and WebP images of a mod, list of extensions](images/Recursive-Directory-Listing/listing-output.png)
+
 ## Find the images of a mod
 
 **GDScript**

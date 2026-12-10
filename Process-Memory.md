@@ -49,6 +49,8 @@ void MemoryDisplay::_on_timer_timeout() {
 }
 ```
 
+![Running game with a label showing Memory: 558.5 MiB](images/Process-Memory/memory-label.png)
+
 ## Add memory to the debugger monitors
 
 Register a custom monitor; it appears under **Debugger > Monitors**.
@@ -107,6 +109,8 @@ for (int i = 0; i < keys.size(); i++) {
 ```
 
 `get_process_memory_info()` collects heap statistics and is slower; don't call it every frame.
+
+![Editor Output panel listing resident, private, peak and heap memory of the game; heap shows unknown on Windows](images/Process-Memory/memory-details.png)
 
 ## Reference
 

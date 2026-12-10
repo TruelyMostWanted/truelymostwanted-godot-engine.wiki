@@ -26,7 +26,7 @@ Sprite2D
 └── Trail2D
 ```
 
-<!-- SCREENSHOT: scene tree with Sprite2D and a Trail2D child, inspector of the Trail2D -->
+![Scene tree with Level, Sprite2D and Trail2D, and the Trail2D inspector: Limit Mode Time, Lifetime 0.5 s, Max Length 200 px, Width 16 px](images/Trail-2D/trail-inspector.png)
 
 **GDScript**
 
@@ -52,7 +52,7 @@ trail.Width = 16.0f;
 sprite.AddChild(trail);
 ```
 
-<!-- SCREENSHOT: the sprite moving with a plain white trail behind it -->
+![Plain white trail curving behind a glowing blue sprite](images/Trail-2D/trail-plain.png)
 
 ## Choose how long the trail is
 
@@ -111,7 +111,7 @@ gradient.SetColor(1, new Color(1.0f, 0.2f, 0.0f, 0.0f));
 trail.Gradient = gradient;
 ```
 
-<!-- SCREENSHOT: the same sprite with a tapering, orange-to-transparent trail -->
+![Tapering trail from orange-yellow at the sprite to transparent brown at the tail](images/Trail-2D/trail-tapered.png)
 
 ## Start, stop and clear
 

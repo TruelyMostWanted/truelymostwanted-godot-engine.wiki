@@ -146,6 +146,8 @@ public partial class Example : Node
 <sub>[`minimal-test-projects/threaded-saving/scripts/cs/Example.cs`, lines 1–26](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/blob/main/minimal-test-projects/threaded-saving/scripts/cs/Example.cs#L1-L26)</sub>
 <!-- /embed -->
 
+![Editor Output panel: request running right after the call, then finished, state FINISHED with progress 1.0, file exists and loads back as Gradient](images/Threaded-Saving/save-request.png)
+
 ## Further
 - Web without threads: the file is written inside the call; `state` and `result` are final on return, only the signals arrive later.
 - Files only in `user://` and the PCK on the web.
