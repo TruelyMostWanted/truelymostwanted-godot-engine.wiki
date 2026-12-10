@@ -253,6 +253,7 @@ A format either nests (JSON, INI, XML, YAML, TOML) or is flat (CSV, binary layou
 | Value with parts | nested: `grid_size` with `x` and `y` (INI: keys `grid_size.x`, `grid_size.y`) | one column per part: `grid_size.x`, `grid_size.y` |
 | List of simple values | a list | one cell: `melee,metal` |
 | Another resource with a file (texture, audio, scene) | its path: `res://icons/iron_sword.png` | its path |
+| A node | its node path: `Player/Inventory` | its node path |
 | One object inside the object | nested | spread into columns: `stats.damage` |
 | List of objects inside the object | nested | refused, with the name of the variable |
 
