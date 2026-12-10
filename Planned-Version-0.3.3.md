@@ -70,9 +70,33 @@ The class set is the same in each format; JSON is the model.
 | `JSONFormatter` (optional) | Pretty-print or minify existing text. |
 | `JSONEdit` (optional) | Text control with highlighting and error marks while typing. |
 
+`serialize()` takes anything: one object, an array, a dictionary or a single value. The way back needs the type, because the file does not hold it:
+
 ```gdscript
 var text := JSONSerializer.serialize(items.entries)
 var entries: Array[Item] = JSONDeserializer.deserialize_array(text, Item)
+```
+
+```csharp
+string text = JsonSerializer.Serialize(items.Entries);
+Godot.Collections.Array<Item> entries = JsonDeserializer.DeserializeArray<Item>(text);
+```
+
+The `try_` forms never print an error; they return what went wrong and where:
+
+```gdscript
+var result := JSONDeserializer.try_deserialize(text, Item)
+if result.is_ok():
+	var item: Item = result.value
+else:
+	print(result.error_message, " at line ", result.line)
+```
+
+```csharp
+if (JsonDeserializer.TryDeserialize<Item>(text, out Item item))
+{
+	GD.Print(item.DisplayName);
+}
 ```
 
 - Concept: [#811](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/811)
