@@ -22,12 +22,13 @@ After [Version 0.3.2](Whats-New-0.3.2) · next: [Version 0.4.0](Planned-Version-
 &emsp;4.9\. [Binary layout](#binary-layout)<br>
 &emsp;4.10\. [SQLite](#sqlite)<br>
 5\. [Records and documents](#records-and-documents)<br>
-6\. [Editor: typed arrays in the Inspector](#editor-typed-arrays-in-the-inspector)<br>
-7\. [Editor: View Mode and Edit Mode](#editor-view-mode-and-edit-mode)<br>
-8\. [Editor: Tables dock](#editor-tables-dock)<br>
-9\. [Editor: Tree dock](#editor-tree-dock)<br>
-10\. [Editor: SQLite Database dock](#editor-sqlite-database-dock)<br>
-11\. [What goes away](#what-goes-away)
+6\. [Own rules for a class](#own-rules-for-a-class)<br>
+7\. [Editor: typed arrays in the Inspector](#editor-typed-arrays-in-the-inspector)<br>
+8\. [Editor: View Mode and Edit Mode](#editor-view-mode-and-edit-mode)<br>
+9\. [Editor: Tables dock](#editor-tables-dock)<br>
+10\. [Editor: Tree dock](#editor-tree-dock)<br>
+11\. [Editor: SQLite Database dock](#editor-sqlite-database-dock)<br>
+12\. [What goes away](#what-goes-away)
 <!-- /toc -->
 
 ## The idea
@@ -225,9 +226,9 @@ A format either nests (JSON, INI, XML, YAML, TOML) or is flat (CSV, binary layou
 | Text, number, true/false | as it is | as it is |
 | Enum | its name: `weapon` | its name: `weapon` |
 | Color | `#c0c0c8ff` | `#c0c0c8ff` |
-| Value with parts | nested: `grid_size` with `x` and `y` | one column per part: `grid_size.x`, `grid_size.y` |
+| Value with parts | nested: `grid_size` with `x` and `y` (INI: keys `grid_size.x`, `grid_size.y`) | one column per part: `grid_size.x`, `grid_size.y` |
 | List of simple values | a list | one cell: `melee,metal` |
-| Another resource with a file | its path | its path |
+| Another resource with a file (texture, audio, scene) | its path: `res://icons/iron_sword.png` | its path |
 | One object inside the object | nested | spread into columns: `stats.damage` |
 | List of objects inside the object | nested | refused, with the name of the variable |
 
@@ -282,7 +283,7 @@ health_potion,Health Potion,consumable,25,0.3,true,#e03c3cff,1,1,"healing,liquid
 
 ### INI
 
-One object is one section; a list is a group of numbered sections. A value with parts is a section below its object. Values are plain text.
+One object is one section; a list is a group of numbered sections. A value with parts takes one key per part, as in CSV. Values are plain text.
 
 ```ini
 [0]
@@ -293,12 +294,10 @@ price=120
 weight=3.5
 stackable=false
 tint=#c0c0c8ff
+grid_size.x=1
+grid_size.y=3
 tags=melee,metal
 icon=res://icons/iron_sword.png
-
-[0/grid_size]
-x=1
-y=3
 
 [1]
 id=health_potion
@@ -308,12 +307,10 @@ price=25
 weight=0.3
 stackable=true
 tint=#e03c3cff
+grid_size.x=1
+grid_size.y=1
 tags=healing,liquid
 icon=res://icons/health_potion.png
-
-[1/grid_size]
-x=1
-y=1
 ```
 
 - Concept: [#815](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/815)
@@ -495,6 +492,31 @@ health_potion,regeneration,5
 ```
 
 The type of a nested object comes from the declared type of the variable, so no file needs a type marker. An `Array[Item]` that holds a `Sword` comes back as `Item` objects.
+
+## Own rules for a class
+
+The rules above are the default. A class that needs something else gets a converter: one function that turns the object into plain values and one that reads it back. It works on plain values, so one converter serves every format.
+
+In the class itself:
+
+```gdscript
+func _serialize() -> Dictionary:
+	return { "id": id, "price_in_gold": price / 100.0 }
+
+func _deserialize(values: Dictionary) -> void:
+	id = values["id"]
+	price = int(values["price_in_gold"] * 100)
+```
+
+Or registered for a class that is not mine to change:
+
+```gdscript
+DataConverters.register(Texture2D, texture_to_values, values_to_texture)
+```
+
+The serializer asks in this order: a registered converter, the methods of the class, the default rules. This part is a proposal and not decided yet.
+
+- Concept: [#811](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/811)
 
 ## Editor: typed arrays in the Inspector
 
