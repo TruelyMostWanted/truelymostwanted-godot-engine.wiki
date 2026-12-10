@@ -247,7 +247,7 @@ The dialog is the same for every target and format.
 | an options file, for example `items_xml_options.tres` | the settings as a resource, through **Save As...** in the popup; code loads it and passes it to a call | yes |
 | Project Settings (`project.godot`) | what a call without options uses; changed only in the Project Settings | yes |
 
-The first row of the popup is **Use Project Defaults**, ticked by default. Ticked: all fields are greyed out and show the current Project Settings `data_files/mapping/*` and `data_files/<format>/*`. Unticked: the fields are editable, and the values are remembered per file and per format in `.godot/` and prefilled next time.
+The first row of the popup is **Use Project Defaults**, ticked by default. Ticked: all fields are greyed out and show the current Project Settings `data_files/mapping/*` and `data_files/<format>/*`. Unticked: the fields are editable, and the values are remembered per file and per format through `EditorSettings.set_project_metadata()` (in `.godot/`, not versioned) and prefilled next time; the lookup is per file, then per format, then Project Settings. To share settings with the team, use **Save As...** in the popup: it writes an options resource (`.tres`).
 
 ![The settings of one export](images/Planned-0.3.3/serialize-settings-popup.png)
 

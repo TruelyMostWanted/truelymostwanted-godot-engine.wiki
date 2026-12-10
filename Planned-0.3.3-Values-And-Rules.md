@@ -313,9 +313,9 @@ The file holds no types, so the reader gets the type from the caller.
 Object to plain values, the shared step:
 
 ```gdscript
-func to_values(value, selection) -> Variant:
+func to_values(value, options) -> Variant:
 	if DataMapper.has_converter(value):          # own rules of a class, see below
-		return DataMapper.convert(value)
+		return converter_of(value).to_values(value)  # the registered converter
 	match kind_of(value):
 		SIMPLE: return value
 		ENUM: return enum_name(value)            # "weapon"

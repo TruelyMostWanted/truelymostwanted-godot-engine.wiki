@@ -34,7 +34,7 @@ flowchart LR
 var reader := JSONReader.open("user://items.json")       # the readers of today: a static open(), then record by record
 while not reader.is_eof():
 	var record: Dictionary = reader.read_record()         # only this record is in memory
-	inventory.add(DataMapper.to_object(record, Item))
+	inventory.add(DataMapper.from_values(record, Item))
 reader.close()
 ```
 

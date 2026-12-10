@@ -100,7 +100,7 @@ sequenceDiagram
     G->>D: try_deserialize(text, PlayerProfile)
     D->>R: read(text)
     R-->>D: plain values, or error with line and column
-    D->>M: to_object(values, PlayerProfile)
+    D->>M: from_values(values, PlayerProfile)
     M-->>D: PlayerProfile, warnings
     D-->>G: result: value, error, warnings
 ```
