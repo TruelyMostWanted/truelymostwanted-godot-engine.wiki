@@ -42,8 +42,6 @@ Games had no single place for real time, session time, play time and an in-game 
 
 Add a `Clock` with `TimeServer.add_clock()` and pick it in a timer or label.
 
-![The Time tab of the Debugger lists the named clocks of TimeServer with their kind, time and paused state.](images/Whats-New/0.3.2/time-debugger.png)
-
 Wiki: [Time](Time), [Timers](Timers)  
 Issue: [#790](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/790)  
 PR: [#799](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/799)
