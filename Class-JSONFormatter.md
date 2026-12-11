@@ -1,0 +1,49 @@
+# JSONFormatter
+
+**Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+
+Pretty-prints and minifies JSON text.
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Methods](#methods)<br>
+3\. [Method descriptions](#method-descriptions)<br>
+&emsp;3.1\. [minify](#minify)<br>
+&emsp;3.2\. [pretty_print](#pretty_print)
+<!-- /toc -->
+
+## Description
+
+[JSONFormatter](Class-JSONFormatter) rewrites valid JSON text without parsing the values: number texts and the key order stay as written. A list or object whose members are all simple values is written on one line, every other one with one member per line. Invalid text returns an empty string and prints the error with its line.
+
+
+**GDScript**
+```gdscript
+var pretty := JSONFormatter.pretty_print('{"a":[1,2],"b":{"c":1}}')
+var small := JSONFormatter.minify(pretty)
+```
+
+**C#**
+```csharp
+string pretty = JsonFormatter.PrettyPrint("{\"a\":[1,2],\"b\":{\"c\":1}}");
+string small = JsonFormatter.Minify(pretty);
+```
+
+See [JSON](JSON).
+
+## Methods
+
+| Return | Method |
+|---|---|
+| `String` | [minify](#minify)(text: String) static |
+| `String` | [pretty_print](#pretty_print)(text: String, options: JSONOptions = null) static |
+
+## Method descriptions
+
+### minify
+Returns `text` without whitespace outside strings.
+
+### pretty_print
+Returns `text` indented with `JSONOptions.indent`, with a final newline.

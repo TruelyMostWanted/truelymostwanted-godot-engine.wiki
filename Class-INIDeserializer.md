@@ -1,0 +1,78 @@
+# INIDeserializer
+
+**Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+
+Reads INI text or files as objects and values.
+
+<!-- toc -->
+**Contents**
+
+1\. [Description](#description)<br>
+2\. [Methods](#methods)<br>
+3\. [Method descriptions](#method-descriptions)<br>
+&emsp;3.1\. [deserialize](#deserialize)<br>
+&emsp;3.2\. [deserialize_from_file](#deserialize_from_file)<br>
+&emsp;3.3\. [deserialize_from_file_into](#deserialize_from_file_into)<br>
+&emsp;3.4\. [deserialize_into](#deserialize_into)<br>
+&emsp;3.5\. [request_deserialize_from_file_into](#request_deserialize_from_file_into)<br>
+&emsp;3.6\. [try_deserialize](#try_deserialize)<br>
+&emsp;3.7\. [try_deserialize_from_file_into](#try_deserialize_from_file_into)<br>
+&emsp;3.8\. [try_deserialize_into](#try_deserialize_into)
+<!-- /toc -->
+
+## Description
+
+[INIDeserializer](Class-INIDeserializer) reads INI text. It is static; the caller names the type (a class, a script, a typed array such as `Array[Item](Class-Item)`). Without a type (`null`) every value is text, or typed by `INIOptions.layout`; a layout file `<name>_data_layout.ini` next to the file is used before it. A file without sections is one record: a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html), else an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of records.
+Values come from text: `3` reads as an [int] into an [int] variable, `melee,metal` as a list into an array variable. An empty value keeps the default of the variable. Names of 0.3.2 files (`$type`) are unknown names.
+
+
+**GDScript**
+```gdscript
+var items = INIDeserializer.deserialize_from_file("user://items.ini", Array[Item](Class-Item))
+```
+
+**C#**
+```csharp
+var items = IniDeserializer.DeserializeFromFile("user://items.ini", typeof(Item[]));
+```
+
+See [INI](INI).
+
+## Methods
+
+| Return | Method |
+|---|---|
+| `Variant` | [deserialize](#deserialize)(text: String, type: Variant, options: INIOptions = null) static |
+| `Variant` | [deserialize_from_file](#deserialize_from_file)(path: String, type: Variant, options: INIOptions = null) static |
+| `int` | [deserialize_from_file_into](#deserialize_from_file_into)(path: String, target: Variant, options: INIOptions = null) static |
+| `int` | [deserialize_into](#deserialize_into)(text: String, target: Variant, options: INIOptions = null) static |
+| `LoadRequest` | [request_deserialize_from_file_into](#request_deserialize_from_file_into)(path: String, target: Variant, options: INIOptions = null) static |
+| `DataResult` | [try_deserialize](#try_deserialize)(text: String, type: Variant, options: INIOptions = null) static |
+| `DataResult` | [try_deserialize_from_file_into](#try_deserialize_from_file_into)(path: String, target: Variant, options: INIOptions = null) static |
+| `DataResult` | [try_deserialize_into](#try_deserialize_into)(text: String, target: Variant, options: INIOptions = null) static |
+
+## Method descriptions
+
+### deserialize
+Reads `text` as `type`. Prints the error and returns `null` on failure.
+
+### deserialize_from_file
+Like [deserialize](#deserialize) for a file.
+
+### deserialize_from_file_into
+Fills `target` (an object, a typed array or a dictionary) from a file.
+
+### deserialize_into
+Fills `target` from `text`.
+
+### request_deserialize_from_file_into
+Reads the file on a worker thread and fills `target` on the main thread, or on the worker with `INIOptions.build_on_worker`. `LoadRequest.get_result` of the request returns the [DataResult](Class-DataResult).
+
+### try_deserialize
+Like [deserialize](#deserialize); the result holds the value, or the error with its line, and the warnings.
+
+### try_deserialize_from_file_into
+Like [deserialize_from_file_into](#deserialize_from_file_into), with the details in the result.
+
+### try_deserialize_into
+Like [deserialize_into](#deserialize_into), with the details in the result.
