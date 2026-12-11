@@ -17,8 +17,17 @@
 10\. [Databases in res:// and PCK files](#databases-in-res-and-pck-files)<br>
 11\. [Tables and columns](#tables-and-columns)<br>
 12\. [Key column](#key-column)<br>
-13\. [Reference](#reference)<br>
-14\. [Further](#further)
+13\. [Typed tables](#typed-tables)<br>
+&emsp;13.1\. [Write and read back](#write-and-read-back)<br>
+&emsp;13.2\. [Inner tables](#inner-tables)<br>
+&emsp;13.3\. [Options](#options)<br>
+&emsp;13.4\. [try_ and request_](#try_-and-request_)<br>
+&emsp;13.5\. [Busy database](#busy-database)<br>
+&emsp;13.6\. [Errors](#errors)<br>
+&emsp;13.7\. [Platforms and limits](#platforms-and-limits)<br>
+14\. [Reference](#reference)<br>
+15\. [Further](#further)<br>
+16\. [Measurements](#measurements)
 <!-- /toc -->
 
 ## Table overview in the editor
@@ -372,6 +381,203 @@ A keyed table is written `WITHOUT ROWID`, so its key is the primary key: an inte
 
 See [Data Tables: Key types per format](Data-Tables#key-types-per-format).
 
+## Typed tables
+
+*New with #862 and #863.* `SQLiteSerializer` and `SQLiteDeserializer` turn a typed array of objects (`Array[Item]`) into one table and back, without hand-written SQL. The table stores no type: the declared column type (`INTEGER bool`, `TEXT color`) lets the read give the types back. Related: [Data Mapper](Data-Mapper), [Data Layout](Data-Layout), [CSV](CSV). Classes: [SQLiteSerializer](Class-SQLiteSerializer), [SQLiteDeserializer](Class-SQLiteDeserializer), [SQLiteOptions](Class-SQLiteOptions).
+
+The same example runs through this section: an `Item` with `id`, `price`, `grid_size` (a `Vector2i`), `tags` and a list of `objectives`.
+
+| Value in your game | In the table `items` |
+|---|---|
+| `Array[Item]`, one object per row | one row per item |
+| `id: String` (the key) | `"id" TEXT PRIMARY KEY NOT NULL` |
+| `price: int` | `"price" INTEGER` |
+| `grid_size: Vector2i` | `"grid_size.x" INTEGER vector2i`, `"grid_size.y" INTEGER vector2i` |
+| `tags: PackedStringArray` | `"tags" TEXT packed_string_array`, `'melee,metal'` |
+| `data: PackedByteArray` | `"data" BLOB` |
+| list of objects (`objectives`) | own table `"items.objectives"` with a `parent` column |
+
+- Without a `key` the rows keep their order and the hidden row number links the inner tables.
+- A variable named `key`, `index`, `parent` or `value` is `ERR_DUPLICATE_SYMBOL`: these names are reserved for the generated columns.
+- An existing table is reused when every variable has a column of the same name and affinity; its rows are replaced and a missing column is added with a warning. Anything else is left as it is (`ERR_INVALID_DATA`).
+
+### Write and read back
+
+Set the key on an `SQLiteOptions`, write the typed array, read it back into a typed array.
+
+**GDScript**
+<!-- embed: unit-test-projects/sqlite/scripts/gd/Test.gd#L370-L370 -->
+```gdscript
+	expect_equal(SQLiteSerializer.serialize_to_table(db, "items", _items(), _keyed("id")), OK, "serialize_to_table writes a typed array")
+```
+<sub>[`unit-test-projects/sqlite/scripts/gd/Test.gd`, line 370](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/blob/main/unit-test-projects/sqlite/scripts/gd/Test.gd#L370-L370)</sub>
+<!-- /embed -->
+
+**C#**
+<!-- embed: unit-test-projects/sqlite/scripts/cs/Test.cs#L431-L431 -->
+```csharp
+        ExpectEqual(SQLiteSerializer.SerializeToTable(db, "items", Items(), Keyed("id")), Error.Ok, "SerializeToTable writes a typed array");
+```
+<sub>[`unit-test-projects/sqlite/scripts/cs/Test.cs`, line 431](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/blob/main/unit-test-projects/sqlite/scripts/cs/Test.cs#L431-L431)</sub>
+<!-- /embed -->
+
+**GDScript**
+<!-- embed: unit-test-projects/sqlite/scripts/gd/Test.gd#L382-L383 -->
+```gdscript
+	var target: Array[SqliteItem] = []
+	expect_equal(SQLiteDeserializer.deserialize_table_into(db, "items", target, _keyed("id")), OK, "deserialize_table_into fills a typed array")
+```
+<sub>[`unit-test-projects/sqlite/scripts/gd/Test.gd`, lines 382–383](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/blob/main/unit-test-projects/sqlite/scripts/gd/Test.gd#L382-L383)</sub>
+<!-- /embed -->
+
+**C#**
+<!-- embed: unit-test-projects/sqlite/scripts/cs/Test.cs#L447-L448 -->
+```csharp
+        var target = TypedArrayOf(_itemScript);
+        ExpectEqual(SQLiteDeserializer.DeserializeTableInto(db, "items", target, Keyed("id")), Error.Ok, "DeserializeTableInto fills a typed array");
+```
+<sub>[`unit-test-projects/sqlite/scripts/cs/Test.cs`, lines 447–448](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/blob/main/unit-test-projects/sqlite/scripts/cs/Test.cs#L447-L448)</sub>
+<!-- /embed -->
+
+- `deserialize_table(db, table, type)` returns the value; with `null` as type the rows come back as dictionaries.
+
+**GDScript**
+<!-- embed: unit-test-projects/sqlite/scripts/gd/Test.gd#L401-L401 -->
+```gdscript
+	var plain: Variant = SQLiteDeserializer.deserialize_table(db, "items", null, _keyed("id"))
+```
+<sub>[`unit-test-projects/sqlite/scripts/gd/Test.gd`, line 401](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/blob/main/unit-test-projects/sqlite/scripts/gd/Test.gd#L401-L401)</sub>
+<!-- /embed -->
+
+**C#**
+<!-- embed: unit-test-projects/sqlite/scripts/cs/Test.cs#L468-L468 -->
+```csharp
+        var plain = SQLiteDeserializer.DeserializeTable(db, "items", default, Keyed("id")).AsGodotArray();
+```
+<sub>[`unit-test-projects/sqlite/scripts/cs/Test.cs`, line 468](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/blob/main/unit-test-projects/sqlite/scripts/cs/Test.cs#L468-L468)</sub>
+<!-- /embed -->
+
+- A table written by 0.3.2 (also `WITHOUT ROWID`) reads the same way: columns are matched by name.
+- `db.get_table_layout("items")` returns the `DataLayout` of a table, read from the declared types.
+
+**GDScript**
+<!-- embed: unit-test-projects/sqlite/scripts/gd/Test.gd#L458-L458 -->
+```gdscript
+	var layout := db.get_table_layout("items")
+```
+<sub>[`unit-test-projects/sqlite/scripts/gd/Test.gd`, line 458](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/blob/main/unit-test-projects/sqlite/scripts/gd/Test.gd#L458-L458)</sub>
+<!-- /embed -->
+
+**C#**
+<!-- embed: unit-test-projects/sqlite/scripts/cs/Test.cs#L527-L527 -->
+```csharp
+        var layout = db.GetTableLayout("items");
+```
+<sub>[`unit-test-projects/sqlite/scripts/cs/Test.cs`, line 527](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/blob/main/unit-test-projects/sqlite/scripts/cs/Test.cs#L527-L527)</sub>
+<!-- /embed -->
+
+### Inner tables
+
+A list of objects inside an object (`Item.objectives`) is written to its own table `items.objectives`. Its `parent` column holds the key of the item (or the row number without a key). Reading with a type reads the inner tables too; a missing inner table is `ERR_FILE_NOT_FOUND`. A table name must not hold a `.`: the dot is for inner tables.
+
+### Options
+
+| Option | Does |
+|---|---|
+| `key` | Variable that is the primary key; empty: no key |
+| `mapping` | Form of enums and colors, case of names, selected variables |
+| `build_on_worker` | `request_` calls build the objects on the worker thread |
+
+`SQLiteOptions` is a resource: save it as `.tres` and load it. A call without options uses the Project Settings `data_files/mapping/...`.
+
+### try_ and request_
+
+- `try_serialize_to_table`, `try_deserialize_table` and `try_deserialize_table_into` return a `DataResult` with the error, its message and the warnings; they print nothing.
+
+**GDScript**
+<!-- embed: unit-test-projects/sqlite/scripts/gd/Test.gd#L416-L416 -->
+```gdscript
+	var tried := SQLiteDeserializer.try_deserialize_table(db, "tried", _item_type(), _keyed("id"))
+```
+<sub>[`unit-test-projects/sqlite/scripts/gd/Test.gd`, line 416](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/blob/main/unit-test-projects/sqlite/scripts/gd/Test.gd#L416-L416)</sub>
+<!-- /embed -->
+
+**C#**
+<!-- embed: unit-test-projects/sqlite/scripts/cs/Test.cs#L483-L483 -->
+```csharp
+        var tried = SQLiteDeserializer.TryDeserializeTable(db, "tried", TypedArrayOf(_itemScript), Keyed("id"));
+```
+<sub>[`unit-test-projects/sqlite/scripts/cs/Test.cs`, line 483](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/blob/main/unit-test-projects/sqlite/scripts/cs/Test.cs#L483-L483)</sub>
+<!-- /embed -->
+
+- `request_serialize_to_table` and `request_deserialize_table_into` return a `LoadRequest`. The SQL runs on a worker thread inside one transaction, in blocks; `LoadRequest.cancel` rolls it back at the next block.
+
+**GDScript**
+<!-- embed: unit-test-projects/sqlite/scripts/gd/Test.gd#L466-L469 -->
+```gdscript
+	var save := SQLiteSerializer.request_serialize_to_table(db, "items", _items(), _keyed("id"))
+	expect_equal(db.execute("SELECT 1;"), ERR_BUSY, "a held database is busy")
+	await save.finished
+	expect(save.get_result().is_ok(), "request_serialize_to_table writes the table")
+```
+<sub>[`unit-test-projects/sqlite/scripts/gd/Test.gd`, lines 466–469](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/blob/main/unit-test-projects/sqlite/scripts/gd/Test.gd#L466-L469)</sub>
+<!-- /embed -->
+
+**C#**
+<!-- embed: unit-test-projects/sqlite/scripts/cs/Test.cs#L536-L539 -->
+```csharp
+        var save = SQLiteSerializer.RequestSerializeToTable(db, "items", Items(), Keyed("id"));
+        ExpectEqual(db.Execute("SELECT 1;"), Error.Busy, "a held database is busy");
+        await ToSignal(save, LoadRequest.SignalName.Finished);
+        Expect(save.GetResult().IsOk(), "RequestSerializeToTable writes the table");
+```
+<sub>[`unit-test-projects/sqlite/scripts/cs/Test.cs`, lines 536–539](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/blob/main/unit-test-projects/sqlite/scripts/cs/Test.cs#L536-L539)</sub>
+<!-- /embed -->
+
+### Busy database
+
+While a request holds the database, every other call on it returns `ERR_BUSY` until the request has finished, failed or was canceled. A write request on a database that is inside a transaction of the caller fails with `ERR_BUSY`.
+
+**GDScript**
+<!-- embed: unit-test-projects/sqlite/scripts/gd/Test.gd#L466-L467 -->
+```gdscript
+	var save := SQLiteSerializer.request_serialize_to_table(db, "items", _items(), _keyed("id"))
+	expect_equal(db.execute("SELECT 1;"), ERR_BUSY, "a held database is busy")
+```
+<sub>[`unit-test-projects/sqlite/scripts/gd/Test.gd`, lines 466–467](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/blob/main/unit-test-projects/sqlite/scripts/gd/Test.gd#L466-L467)</sub>
+<!-- /embed -->
+
+**C#**
+<!-- embed: unit-test-projects/sqlite/scripts/cs/Test.cs#L536-L537 -->
+```csharp
+        var save = SQLiteSerializer.RequestSerializeToTable(db, "items", Items(), Keyed("id"));
+        ExpectEqual(db.Execute("SELECT 1;"), Error.Busy, "a held database is busy");
+```
+<sub>[`unit-test-projects/sqlite/scripts/cs/Test.cs`, lines 536–537](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/blob/main/unit-test-projects/sqlite/scripts/cs/Test.cs#L536-L537)</sub>
+<!-- /embed -->
+
+### Errors
+
+| Case | Error |
+|---|---|
+| `null` or closed database | `ERR_UNCONFIGURED` |
+| Read-only database | `ERR_FILE_CANT_WRITE` |
+| Table name empty, with `.` or starting with `sqlite_` | `ERR_INVALID_PARAMETER` |
+| Key without a single primary key (typed Dictionary) | `ERR_INVALID_PARAMETER` |
+| Reserved variable name | `ERR_DUPLICATE_SYMBOL` |
+| Table missing (main or inner) | `ERR_FILE_NOT_FOUND` |
+| Other key, affinity or an extra `NOT NULL` column | `ERR_INVALID_DATA` |
+| One object from a table with other than one row | `ERR_INVALID_DATA` |
+| Database held by a request | `ERR_BUSY` |
+
+Replaced by the typed tables: the hand-written SQL of 0.3.2 for saving a list of records (`CREATE TABLE`, `INSERT` per row, `SELECT` and a loop to build the objects). `execute`, `query`, `prepare` and the transactions above stay for everything else. The old `SerializerOptions.sqlite_mode` is removed.
+
+### Platforms and limits
+
+- All platforms. On the Web, `request_` calls run in slices of the main thread and `build_on_worker` is ignored.
+- A table is written in one `SAVEPOINT`; large tables use many blocks of about 1 MiB (requests).
+- Measurements: see below.
+
 ## Reference
 
 | Call | Does |
@@ -393,7 +599,11 @@ See [Data Tables: Key types per format](Data-Tables#key-types-per-format).
 - **Limits:** No write-ahead logging (WAL) and no `load_extension()`. No file locks: open each database file through one `SQLiteDatabase` at a time, and use one object from one thread at a time. `res://` and PCK databases are read-only at runtime; the Data Tables dock edits them in the editor only. `SQLiteStatement` stops working when its database is closed. The Database dock can't load BLOBs from files. No row-to-resource mapping or encryption.
 - **Platforms:** All platforms, including the schema API and loading `.db` files as resources. The table overview and the Data Tables dock are editor only; on the Web editor, the dock can't write project files. On the Web the rollback journal is kept in memory and the file in `user://` is written to IndexedDB on every commit, so group writes in transactions. The default Web template is single-threaded. To build without the module: `module_sqlite_enabled=no`.
 - **Related:** [CSV](CSV) (tables edited in a spreadsheet, with the Data Tables dock), [Data Schemas](Data-Schemas), [Path Prefixes](Path-Prefixes), [PCK Packages](PCK-Packages).
-- Class reference: [SQLiteDatabase](Class-SQLiteDatabase), [SQLiteStatement](Class-SQLiteStatement), [SQLiteColumn](Class-SQLiteColumn).
+- Class reference: [SQLiteDatabase](Class-SQLiteDatabase), [SQLiteStatement](Class-SQLiteStatement), [SQLiteColumn](Class-SQLiteColumn), [SQLiteSerializer](Class-SQLiteSerializer), [SQLiteDeserializer](Class-SQLiteDeserializer), [SQLiteOptions](Class-SQLiteOptions).
 - Test project: [`sqlite`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/sqlite)
 
-Issues: #252, #292, #293, #437
+Issues: #252, #292, #293, #437, #862, #863
+
+## Measurements
+
+Not measured yet: the baseline (0.3.2 codec, 100k rows x 10 columns) comes first, then Expected | Measured with machine and build type.
