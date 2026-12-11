@@ -1,8 +1,8 @@
 # YAMLReader
 
-**Inherits:** [RecordReader](Class-RecordReader) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+**Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
-Reads a YAML table file record by record.
+Reads a YAML file record by record. Guide: [YAML](YAML).
 
 <!-- toc -->
 **Contents**
@@ -10,49 +10,64 @@ Reads a YAML table file record by record.
 1\. [Description](#description)<br>
 2\. [Methods](#methods)<br>
 3\. [Method descriptions](#method-descriptions)<br>
-&emsp;3.1\. [open](#open)<br>
-&emsp;3.2\. [open_buffer](#open_buffer)
+4\. [Measurements](#measurements)
 <!-- /toc -->
 
 ## Description
 
-[YAMLReader](Class-YAMLReader) reads a YAML table file, one record at a time. The table is a block sequence of mappings at the root, or a block sequence or a mapping of mappings under one root key (`Items:`); the key of each entry of a mapping becomes the cell `Key`. It is the format [YAMLWriter](Class-YAMLWriter) and [`DataTable.save()`](Class-DataTable#save) write. The reader cuts each record out of the file by its indentation and parses only that record with [YAML](Class-YAML).
+- Reads the top sequence, or the sequence under `YAMLOptions.name`, one record at a time. The first document is read; `read_documents()` gives all of them.
+- Only `true` and `false` are booleans; only `null`, `~` and an empty value are `null`. `yes`, `on`, `True` are text.
+- Tags are ignored, one warning per tag. Anchors and aliases are read; an alias is a copy. Merge keys `<<` are read.
+- `open()` always returns a reader. After a failed open, `is_open()` is `false` and `get_result()` holds the error.
+- After an error, `read_record()` returns `null` and `is_eof()` is `true`.
 
-Other layouts (flow style, several root keys or documents) cannot be cut: the file is parsed once ([`RecordReader.is_streamed()`](Class-RecordReader#is_streamed) returns `false`).
-
-**GDScript**
 ```gdscript
-var reader = YAMLReader.open("user://items.yaml")
-var first_page = reader.read_records(50)
+var reader := YAMLReader.open("user://statistics.yaml")
+while not reader.is_eof():
+	var record: Dictionary = reader.read_record()
+reader.close()
 ```
 
-**C#**
 ```csharp
-var reader = YamlReader.Open("user://items.yaml");
-var firstPage = reader.ReadRecords(50);
+var reader = YamlReader.Open("user://statistics.yaml");
+while (!reader.IsEof())
+{
+    var record = (Godot.Collections.Dictionary)reader.ReadRecord();
+}
+reader.Close();
 ```
 
-See [RecordReader](Class-RecordReader) for reading, seeking, errors and the whole file fallback.
-
-See the guide [Record readers and writers](Record-Readers-And-Writers).
+```cpp
+Ref<YAMLReader> reader = YAMLReader::open("user://statistics.yaml");
+while (!reader->is_eof()) {
+	Dictionary record = reader->read_record();
+}
+reader->close();
+```
 
 ## Methods
 
 | Return | Method |
 |---|---|
-| static YAMLReader | [open](#open)(String path, SerializerOptions options = null) |
-| static YAMLReader | [open_buffer](#open_buffer)(PackedByteArray bytes, SerializerOptions options = null) |
+| `void` | `close()` |
+| `int` | `get_line()` |
+| `DataResult` | `get_result()` |
+| `bool` | `is_eof()` |
+| `bool` | `is_open()` |
+| `YAMLReader` | `open(path: String, options: YAMLOptions = null)` static |
+| `Array` | `read_documents()` |
+| `Variant` | `read_record()` |
+| `Array` | `read_records()` |
 
 ## Method descriptions
 
-### open
+- `open(path, options)`: `null` options use the Project Settings.
+- `get_line()`: 1-based line of the last error, `0` without one.
+- `get_result()`: error with line and column, and the warnings. The result never has a value.
+- `read_documents()`: all documents as plain values; `YAMLOptions.name` and `YAMLOptions.layout` are not applied. Works only before any record is read; otherwise it returns an empty array and `get_result()` holds `ERR_UNAVAILABLE`.
+- `read_record()`: next record as plain values, or `null` at the end and after an error.
+- `close()`: closes the file.
 
-`static YAMLReader open(String path, SerializerOptions options = null)`
+## Measurements
 
-Opens the file at `path` and reads what comes before the first record. `options` `null` uses the defaults. Returns `null` and prints an error if the file cannot be opened or holds no table.
-
-### open_buffer
-
-`static YAMLReader open_buffer(PackedByteArray bytes, SerializerOptions options = null)`
-
-Like [`open()`](#open), for a document that is already in memory, for example from a download. The bytes are kept until the reader is closed.
+Not measured yet: the baseline comes first.
