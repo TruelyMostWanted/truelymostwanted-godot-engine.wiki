@@ -161,6 +161,7 @@ Plain `.ini`, `.csv`, `.xml`, `.toml`, `.yaml` and `.json` files load as resourc
 | Tables of nodes: one row per node of a scene branch, edited as a table and written back | [Node Tables](Node-Tables) | [`Node`](Class-Node), [`DataTable`](Class-DataTable) | done |
 | Data table grid: show a data table as a fast table control with sorting, selection, cell editing and own editors | [Data Table Grid](Data-Table-Grid) | [`DataTableGrid`](Class-DataTableGrid) | done |
 | Tree model of text data formats: JSON, YAML, TOML, INI, XML as one tree of nodes with a round trip | [Data Formats Tree Model](Data-Formats-Tree-Model) | – | done |
+| Playtest of the data formats and their docks: what works, what fails | [Data Formats Playtest](Data-Formats-Playtest) | – | report |
 | Data docks: Data Table (CSV, JSON, YAML, TOML, XML, INI, translation CSVs, catalogs and SQLite databases as tables, with a side bar, search, typed cells, a schema and a history per file) and Data Tree (containers of a document as tables) | [Data Docks](Data-Docks) | [`SQLiteDatabase`](Class-SQLiteDatabase) | done |
 
 ### Runtime file loaders

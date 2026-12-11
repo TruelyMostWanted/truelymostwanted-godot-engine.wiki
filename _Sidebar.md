@@ -77,6 +77,7 @@
 - [Node Tables](Node-Tables)
 - [Data grid](Data-Table-Grid)
 - [Data formats: tree model](Data-Formats-Tree-Model)
+- [Data formats: playtest](Data-Formats-Playtest)
 - [Data docks](Data-Docks)
 
 **Runtime file loaders**
