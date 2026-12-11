@@ -462,6 +462,7 @@
 - [TimerLabel](Class-TimerLabel)
 - [TimeServer](Class-TimeServer)
 - [TOML](Class-TOML)
+- [TOMLOptions](Class-TOMLOptions)
 - [TOMLReader](Class-TOMLReader)
 - [TOMLWriter](Class-TOMLWriter)
 - [TransitionScreen](Class-TransitionScreen)
@@ -487,7 +488,6 @@
 - [XMLWriter](Class-XMLWriter)
 - [XRSettings](Class-XRSettings)
 - [XRSettingsServer](Class-XRSettingsServer)
-- [YAML](Class-YAML)
 - [YAMLReader](Class-YAMLReader)
 - [YAMLWriter](Class-YAMLWriter)
 

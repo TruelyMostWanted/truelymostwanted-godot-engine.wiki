@@ -1,220 +1,119 @@
 # TOML
 
-TOML is a configuration format with typed values, tables and comments: server settings, mod descriptions, build configuration. A `.toml` file in your project loads as a `TOML` resource. The format comes from the `toml` module, which is part of every build unless it is turned off. For the other text formats, see [Text Serialization](Text-Serialization).
+*Related: [Data Mapper](Data-Mapper), [Data Layout](Data-Layout), [INI](INI), [JSON](JSON), [Platforms](#errors).*
 
-To follow along, open the folder [`toml`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/toml) of the test project: `resources/server.toml` is the file of this page, and `scenes/example_gd.tscn` runs the snippets below.
+The TOML module (`modules/toml`) reads and writes records as TOML 1.0 text, without a type marker. The caller names the type. `TOML` (the 0.3.2 class with `data`) stays as it is until the editor part follows; `TOMLReader` and `TOMLWriter` are the new streaming classes.
 
 <!-- toc -->
 **Contents**
 
-1\. [In the editor](#in-the-editor)<br>
-2\. [The data](#the-data)<br>
-3\. [The file](#the-file)<br>
-4\. [Using the API](#using-the-api)<br>
-5\. [Start a server from its file](#start-a-server-from-its-file)<br>
-6\. [Save your own resource as TOML](#save-your-own-resource-as-toml)<br>
-7\. [Further](#further)
+1\. [What a file looks like](#what-a-file-looks-like)<br>
+2\. [Write and read](#write-and-read)<br>
+3\. [Options](#options)<br>
+4\. [Layout files](#layout-files)<br>
+5\. [Errors](#errors)<br>
+6\. [Measurements](#measurements)
 <!-- /toc -->
 
-## In the editor
+## What a file looks like
 
-Double-click `server.toml` in the FileSystem dock: it opens in the script editor with TOML highlighting for tables, keys, strings and comments. Parse errors are checked while you type; the line is marked and the status line shows the message.
-
-![server.toml in the script editor: a title, the tables server and server.limits and two maps array-of-tables entries](images/TOML/text-toml.png)
-
-Select the file once instead, and the Inspector shows the format and the row count, `TOML: 3 rows` for `title`, `server` and `unit`, and the parse status. The [Data Tree dock](Data-Docks) shows the tables and values with their TOML types. More in [Data File Inspector](Data-File-Inspector).
-
-## The data
-
-`TOML` is a [TextDataFile](Class-TextDataFile) resource. `data` is a `Dictionary` whose keys keep the order of the file; tables become nested dictionaries, arrays and arrays of tables become arrays. All of TOML 1.0 is read. Dates and times have no `Variant` type and stay `String`s, as written.
-
-On top of `data`, `TOML` addresses tables by a dotted path: `get_value("server.limits", "players")`, `set_value()`, `has_table()`, `get_tables()`, `get_table_keys()`, `erase_table()`. The empty path `""` is the root table. In C#, the class is called `Toml`.
-
-## The file
-
-The `server.toml` of this page:
+| Value in your game | In the file |
+|---|---|
+| A list of records | one `[[name]]` table per record |
+| One record alone | values at the top of the file, no table |
+| A nested object | a sub-table below its record: `[items.position]` |
+| A list of records inside a record | `[[items.objectives]]` |
+| A value with parts (`Vector2`) | an inline table or a sub-table: `position = { x = 4, y = 2 }` |
+| A list of simple values | an array: `tags = ["melee", "metal"]` |
 
 ```toml
-# Server configuration
-title = "Arena"
+[[quests]]
+id = "first_blood"
+tags = ["melee", "metal"]
 
-[server]
-port = 8080
-public = true
+[quests.reward]
+gold = 50
 
-[server.limits]
-players = 16
-tick_rate = 30.0
-
-[[maps]]
-name = "Forest"
-rounds = 3
-
-[[maps]]
-name = "Desert"
-rounds = 5
+[[quests]]
+id = "survivor"
 ```
 
-When `TOML` writes data, the plain keys of a table come first, then its sub-tables and arrays of tables, because TOML allows no key of a table after the header of one of its sub-tables. TOML has no `null`; it is written as `""`.
+- Values keep their TOML type: `3` is an `int`, `["melee", "metal"]` an array. Dates and times are text.
+- Without a class or a layout every value is text. With a class (`Array[Item]`) the values get the types of its variables.
+- No type is written. A 0.3.2 file with `$type` or `$script`: these are unknown names.
+- A null value is left out of the file. A list element that is not a record is an error (`ERR_INVALID_DATA`).
+- Plain values are written before the tables, so a record never gets a value after its sub-table.
 
-## Using the API
+## Write and read
 
-**GDScript**
 ```gdscript
-var config := load("res://toml/resources/server.toml") as TOML
-print(config.get_value("server", "port")) # Prints 8080
-print(config.get_value("server.limits", "players")) # Prints 16
-for map in config.data["maps"]:
-	print(map["name"], ": ", map["rounds"], " rounds")
-
-var mine := TOML.new()
-mine.parse(config.encode_to_text()) # A copy, not the cached resource.
-mine.set_value("server.limits", "players", 32)
-mine.save("user://server.toml")
+# A list of records
+var quests: Array = [{"id": "first_blood", "tags": ["melee", "metal"], "reward": {"gold": 50}}, {"id": "survivor"}]
+var text := TOMLSerializer.serialize(quests)
+# One record alone, a value with parts
+print(TOMLSerializer.serialize({"name": "Ada", "position": {"x": 4, "y": 2}}))
+# Read back: without a type every value is text
+var records: Array = TOMLDeserializer.deserialize(text, null)
+print(records[0].reward.gold)
+# A name, and a file
+var options := TOMLOptions.new()
+options.name = "quests"
+TOMLSerializer.serialize_to_file("user://quests.toml", quests, options)
+var result := TOMLDeserializer.try_deserialize(FileAccess.get_file_as_string("user://quests.toml"), null, options)
+if not result.is_ok():
+	print(result.get_error_message(), " at line ", result.get_error_line())
 ```
 
-**C#**
 ```csharp
-var config = GD.Load<Toml>("res://toml/resources/server.toml");
-GD.Print(config.GetValue("server", "port")); // Prints 8080
-GD.Print(config.GetValue("server.limits", "players")); // Prints 16
-foreach (var map in config.Data.AsGodotDictionary()["maps"].AsGodotArray())
-    GD.Print(map.AsGodotDictionary()["name"], ": ", map.AsGodotDictionary()["rounds"], " rounds");
-
-var mine = new Toml();
-mine.Parse(config.EncodeToText()); // A copy, not the cached resource.
-mine.SetValue("server.limits", "players", 32);
-mine.Save("user://server.toml");
-```
-
-**C++ (GDExtension)**
-```cpp
-#include <godot_cpp/classes/toml.hpp>
-
-Ref<TOML> config = ResourceLoader::get_singleton()->load("res://toml/resources/server.toml");
-UtilityFunctions::print(config->get_value("server", "port")); // Prints 8080
-UtilityFunctions::print(config->get_value("server.limits", "players")); // Prints 16
-
-Ref<TOML> mine;
-mine.instantiate();
-mine->parse(config->encode_to_text()); // A copy, not the cached resource.
-mine->set_value("server.limits", "players", 32);
-mine->save("user://server.toml");
-```
-
-A table name that contains `.` or `\` is escaped with `\` in the path (`"a\.b"` is the one table `a.b`). `get_error_line()`, `get_error_column()` and `get_error_message()` say what is wrong after a failed `parse()`.
-
-## Start a server from its file
-
-A dedicated server reads its port and limits, and lets an admin override them with a file next to the executable.
-
-**GDScript**
-```gdscript
-extends Node
-
-func _ready() -> void:
-	var config := TOML.new()
-	if config.load(OS.get_executable_path().get_base_dir().path_join("server.toml")) != OK:
-		config.parse(FileAccess.get_file_as_string("res://toml/resources/server.toml"))
-
-	var peer := ENetMultiplayerPeer.new()
-	var port: int = config.get_value("server", "port", 8080)
-	var players: int = config.get_value("server.limits", "players", 16)
-	peer.create_server(port, players)
-	multiplayer.multiplayer_peer = peer
-	Engine.physics_ticks_per_second = int(config.get_value("server.limits", "tick_rate", 30.0))
-```
-
-**C#**
-```csharp
-using Godot;
-
-public partial class Server : Node
+var first = new Godot.Collections.Dictionary { ["id"] = "first_blood", ["tags"] = new Godot.Collections.Array { "melee", "metal" }, ["reward"] = new Godot.Collections.Dictionary { ["gold"] = 50 } };
+var quests = new Godot.Collections.Array { first, new Godot.Collections.Dictionary { ["id"] = "survivor" } };
+var text = TomlSerializer.Serialize(quests);
+GD.Print(TomlSerializer.Serialize(new Godot.Collections.Dictionary { ["name"] = "Ada", ["position"] = new Godot.Collections.Dictionary { ["x"] = 4, ["y"] = 2 } }));
+var records = TomlDeserializer.Deserialize(text, default).AsGodotArray();
+GD.Print(records[0].AsGodotDictionary()["reward"]);
+var options = new TomlOptions();
+options.Name = "quests";
+TomlSerializer.SerializeToFile("user://quests.toml", quests, options);
+var result = TomlDeserializer.TryDeserialize(FileAccess.GetFileAsString("user://quests.toml"), default, options);
+if (!result.IsOk())
 {
-    public override void _Ready()
-    {
-        var config = new Toml();
-        if (config.Load(OS.GetExecutablePath().GetBaseDir().PathJoin("server.toml")) != Error.Ok)
-            config.Parse(FileAccess.GetFileAsString("res://toml/resources/server.toml"));
-
-        var peer = new ENetMultiplayerPeer();
-        peer.CreateServer((int)config.GetValue("server", "port", 8080), (int)config.GetValue("server.limits", "players", 16));
-        Multiplayer.MultiplayerPeer = peer;
-        Engine.PhysicsTicksPerSecond = (int)(double)config.GetValue("server.limits", "tick_rate", 30.0);
-    }
+    GD.Print(result.GetErrorMessage(), " at line ", result.GetErrorLine());
 }
 ```
 
-**C++ (GDExtension)**
-```cpp
-void Server::_ready() {
-	Ref<TOML> config;
-	config.instantiate();
-	if (config->load(OS::get_singleton()->get_executable_path().get_base_dir().path_join("server.toml")) != OK) {
-		config->parse(FileAccess::get_file_as_string("res://toml/resources/server.toml"));
-	}
+C++ (`TOMLWriter` / `TOMLReader` for streaming): `TOMLWriter::open(path, options)`, `write_records()`, `write_record()`, `close()`; `TOMLReader::open(path, options)`, `read_record()`, `read_records()`, `is_eof()`, `close()`.
 
-	Ref<ENetMultiplayerPeer> peer;
-	peer.instantiate();
-	peer->create_server(config->get_value("server", "port", 8080), config->get_value("server.limits", "players", 16));
-	get_multiplayer()->set_multiplayer_peer(peer);
-	Engine::get_singleton()->set_physics_ticks_per_second(int(double(config->get_value("server.limits", "tick_rate", 30.0))));
-}
-```
+The same code is in the test project (`minimal-test-projects/toml`, `scripts/gd/Example.gd` and `scripts/cs/Example.cs`).
 
-## Save your own resource as TOML
+## Options
 
-Any `Resource` can be saved as TOML, with `"$type"` and `"$format_version"` keys first. Nested resources are sub-tables (`[audio]`), arrays of resources are arrays of tables (`[[profiles]]`). Such a file loads back as your class, not as `TOML`.
+| Field | Default | Meaning |
+|---|---|---|
+| `name` | `""` | table name: `[[items]]`; a read takes exactly that entry, a write replaces only that block |
+| `blank_line` | `true` | empty line before every table except the first (Project Setting `data_files/toml/blank_line`) |
+| `layout` | `null` | names and types for a read without a type |
+| `build_on_worker` | `false` | `request_` calls build objects on the worker |
+| `mapping` | `null` | `DataMapperOptions`: enum names, color form, name case; shared with the other formats (`data_files/mapping/*`) |
 
-**GDScript**
-```gdscript
-ResourceSaver.save(settings, "user://settings.toml") # settings is a GameSettings (class_name GameSettings extends Resource)
-var loaded := load("user://settings.toml") as GameSettings
-var text := TOML.serialize(settings)
-```
+`TOMLOptions.create_from_project_settings()` fills an object with the Project Settings; `TOMLOptions.new()` has the engine defaults.
 
-**C#**
-```csharp
-ResourceSaver.Save(settings, "user://settings.toml");
-var loaded = GD.Load<GameSettings>("user://settings.toml");
-string text = Toml.Serialize(settings);
-```
+## Layout files
 
-**C++ (GDExtension)**
-```cpp
-ResourceSaver::get_singleton()->save(settings, "user://settings.toml");
-Ref<GameSettings> loaded = ResourceLoader::get_singleton()->load("user://settings.toml");
-String text = TOML::serialize(settings);
-```
+`serialize_to_file("user://items.toml", ...)` of typed objects also writes `items_data_layout.toml`: one record per column (`name`, `type`, `kind`, `enum_names`, `object_class`). A read without a type uses it. With `name = "items"` the file is `items.items_data_layout.toml`.
 
-`user://settings.toml` for a `GameSettings` with an enum `quality`, a `Vector2i` `resolution`, a nested `audio` resource and an `Array[PlayerProfile]` named `profiles`:
+## Errors
 
-```toml
-"$type" = "GameSettings"
-"$format_version" = 1
-title = "Space Trader"
-quality = "High"
-resolution = [1920, 1080]
-fullscreen = true
+`try_` calls return a `DataResult` and print nothing; `get_error_message()` and `get_error_line()` tell where the file failed.
 
-[audio]
-master_volume = 1.0
-music_volume = 0.5
-muted = false
+| Case | Error |
+|---|---|
+| Text is not valid TOML 1.0 | `ERR_PARSE_ERROR`, with the line |
+| A name that finds no entry in the file | `ERR_DOES_NOT_EXIST` |
+| An element of a list that is not a record (Dictionary) | `ERR_INVALID_DATA` |
+| A file over 256 MiB | `ERR_OUT_OF_MEMORY` |
 
-[[profiles]]
-name = "Ann"
-level = 12
-```
+A writer freed without `close()`, or after an error, deletes its temp file and leaves the old file as it was. Web: `request_` calls run in slices of the main thread.
 
-A hand-written file needs only what differs from the defaults. Without `"$type"`, it loads as `TOML`; name the class to get yours: `ResourceLoader.load("res://config/low.toml", "GameSettings")`. When a resource is loaded, an empty string sets an object property to `null` and keeps the default of a number or `bool` property.
+## Measurements
 
-## Further
-
-- **Limits:** dates and times are strings. No `null` (written as `""`). Comments survive a save only while `data` is unchanged and the text was kept (the editor keeps it, exported games don't).
-- **Platforms:** all, including the Web export: pure parsing code, no threads. `res://` is read-only in exported games; save to `user://` (IndexedDB on the Web). A build with `module_toml_enabled=no` has no `TOML` class, no `.toml` loader and no TOML highlighter; check `ClassDB.class_exists("TOML")` in code that must run without it.
-- **Related:** [YAML](YAML) (nested data without table headers), [INI](INI), [Data Schemas](Data-Schemas), [Text Serialization](Text-Serialization).
-- Class reference: [TOML](Class-TOML), [TextDataFile](Class-TextDataFile), [SerializerOptions](Class-SerializerOptions).
-- Test project: [`toml`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/toml)
-
-Issues: #36, #93, #268, #278
+Not measured yet: the baseline comes first.
