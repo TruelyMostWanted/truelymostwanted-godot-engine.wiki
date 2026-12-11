@@ -1,8 +1,8 @@
 # XMLReader
 
-**Inherits:** [RecordReader](Class-RecordReader) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+**Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
-Reads an XML table file record by record.
+Reads an XML file record by record.
 
 <!-- toc -->
 **Contents**
@@ -10,21 +10,26 @@ Reads an XML table file record by record.
 1\. [Description](#description)<br>
 2\. [Methods](#methods)<br>
 3\. [Method descriptions](#method-descriptions)<br>
-&emsp;3.1\. [open](#open)<br>
-&emsp;3.2\. [open_buffer](#open_buffer)
+&emsp;3.1\. [close](#close)<br>
+&emsp;3.2\. [get_line](#get_line)<br>
+&emsp;3.3\. [get_result](#get_result)<br>
+&emsp;3.4\. [is_eof](#is_eof)<br>
+&emsp;3.5\. [is_open](#is_open)<br>
+&emsp;3.6\. [open](#open)<br>
+&emsp;3.7\. [read_record](#read_record)<br>
+&emsp;3.8\. [read_records](#read_records)
 <!-- /toc -->
 
 ## Description
 
-[XMLReader](Class-XMLReader) reads an XML table file, one element at a time. The root element is the table and each of its child elements is a record. The attributes and the child elements of a record are its cells, as text: `<Item Id="1"/>` and `<Item><Id>1</Id></Item>` are the same record (see [`XML.cell_style`](Class-XML#cell_style)). Names that are no XML names are written as `_xHHHH_` and read back. It is the format [XMLWriter](Class-XMLWriter) and [`DataTable.save()`](Class-DataTable#save) write.
-
-The reader cuts one record element out of the file and parses only that element with [XMLParser](https://docs.godotengine.org/en/stable/classes/class_xmlparser.html). If the table is below another element, the file is parsed once ([`RecordReader.is_streamed()`](Class-RecordReader#is_streamed) returns `false`).
+[XMLReader](Class-XMLReader) reads the records of an XML file one at a time; one chunk of 64 KiB and one record are in memory, not the file. A record is a child element of the top element, whatever its name, or the top element itself when it has an attribute. A record is a `Dictionary` of its attributes and child elements; an element with only text is the text. Values are text; [XMLDeserializer](Class-XMLDeserializer) types them. Text and CDATA are the value `text`; comments and processing instructions are dropped. With [XMLOptions](Class-XMLOptions) `name` set, the top element must have that name. See [XML](XML).
 
 **GDScript**
 ```gdscript
 var reader = XMLReader.open("user://items.xml")
 while not reader.is_eof():
-	print(reader.read_record())
+	var record = reader.read_record()
+reader.close()
 ```
 
 **C#**
@@ -32,31 +37,46 @@ while not reader.is_eof():
 var reader = XmlReader.Open("user://items.xml");
 while (!reader.IsEof())
 {
-    GD.Print(reader.ReadRecord());
+    var record = reader.ReadRecord();
 }
+reader.Close();
 ```
-
-See [RecordReader](Class-RecordReader) for reading, seeking, errors and the whole file fallback.
-
-See the guide [Record readers and writers](Record-Readers-And-Writers).
 
 ## Methods
 
 | Return | Method |
 |---|---|
-| static XMLReader | [open](#open)(String path, SerializerOptions options = null) |
-| static XMLReader | [open_buffer](#open_buffer)(PackedByteArray bytes, SerializerOptions options = null) |
+| `void` | [close](#close)() |
+| `int` | [get_line](#get_line)() const |
+| `DataResult` | [get_result](#get_result)() const |
+| `bool` | [is_eof](#is_eof)() |
+| `bool` | [is_open](#is_open)() const |
+| `XMLReader` | [open](#open)(path: String, options: XMLOptions = null) static |
+| `Variant` | [read_record](#read_record)() |
+| `Array` | [read_records](#read_records)(count: int) |
 
 ## Method descriptions
 
+### close
+Closes the file. Records already read stay valid.
+
+### get_line
+Returns the 1-based number of the line read last.
+
+### get_result
+Returns the state of the reader: the error with its line, or `OK`, and the warnings (a name used as attribute and child, a skipped `DOCTYPE`).
+
+### is_eof
+Returns `true` after the last record and after an error.
+
+### is_open
+Returns `true` if the file is open.
+
 ### open
+Opens the file at `path`. Always returns a reader; after a failed open `is_open` is `false` and `get_result` holds the error.
 
-`static XMLReader open(String path, SerializerOptions options = null)`
+### read_record
+Returns the next record, a `Dictionary` of text values (or a `String` for an element with only text), or `null` at the end and after an error.
 
-Opens the file at `path` and reads what comes before the first record. `options` `null` uses the defaults. Returns `null` and prints an error if the file cannot be opened or holds no table.
-
-### open_buffer
-
-`static XMLReader open_buffer(PackedByteArray bytes, SerializerOptions options = null)`
-
-Like [`open()`](#open), for a document that is already in memory, for example from a download. The bytes are kept until the reader is closed.
+### read_records
+Returns up to `count` records.
