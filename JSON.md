@@ -1,208 +1,103 @@
 # JSON
 
-JSON is the format for data that other programs read too: web services, editors, build tools. A `.json` file loads as Godot's `JSON` resource, as in upstream Godot. This engine adds live errors in the script editor and saves and loads any `Resource` of yours as JSON. For the other text formats, see [Text Serialization](Text-Serialization); to check a file against a list of fields, see [Data Schemas](Data-Schemas).
+*Related: [Data Mapper](Data-Mapper), [Data Layout](Data-Layout), [CSV](CSV), [INI](INI), [Platforms](#platforms).*
 
-To follow along, open the folder [`json`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/json) of the test project: `resources/enemies.json` and `enemies_schema.tres` are the file and schema of this page, and `scenes/example_gd.tscn` runs the snippets below.
+The JSON module reads and writes a list of records as JSON text, without a type marker. A whole number stays an `int`; the type comes from the call. `JSON` (Godot's parser) stays as it is.
 
 <!-- toc -->
 **Contents**
 
-1\. [In the editor](#in-the-editor)<br>
-2\. [The data](#the-data)<br>
-3\. [The file](#the-file)<br>
-4\. [Using the API](#using-the-api)<br>
-5\. [Load enemies from a web service](#load-enemies-from-a-web-service)<br>
-6\. [Save your own resource as JSON](#save-your-own-resource-as-json)<br>
-7\. [Edits keep the text](#edits-keep-the-text)<br>
-8\. [Further](#further)
+1\. [Quick start](#quick-start)<br>
+2\. [Format](#format)<br>
+3\. [Classes](#classes)<br>
+4\. [Options](#options)<br>
+5\. [Layout files](#layout-files)<br>
+6\. [Platforms](#platforms)<br>
+7\. [Measurements](#measurements)
 <!-- /toc -->
 
-## In the editor
+## Quick start
 
-Double-click `enemies.json` in the FileSystem dock: it opens in the script editor with JSON highlighting. Parse errors, and the issues of a [data schema](Data-Schemas) listed for the file, are checked while you type; the lines are marked and the status line shows the first message.
+```gdscript
+var reader := JSONReader.open("user://statistics.json")
+while not reader.is_eof():
+	var record: Dictionary = reader.read_record()
+	print(record.id, ": ", record.value)
+reader.close()
 
-![enemies.json in the script editor: an enemies array with two objects and a boss key set to null](images/JSON/text-json.png)
+var result := JSONDeserializer.try_deserialize("[1, // comment\n2]")
+print(result.get_error() == ERR_PARSE_ERROR, " at line ", result.get_error_line())
+```
 
-Select the file once instead, and the Inspector shows the format and the row count, `JSON: 2 rows` (one per top-level entry), and the parse status. Every JSON number is a `float`: `hp` shows as `12.0`. Browse the data in the [Data Tree dock](Data-Docks). More in [Data File Inspector](Data-File-Inspector).
+```csharp
+var reader = JsonReader.Open("user://statistics.json");
+while (!reader.IsEof())
+{
+    var record = reader.ReadRecord().AsGodotDictionary();
+    GD.Print(record["id"], ": ", record["value"]);
+}
+reader.Close();
 
-A file that does not parse shows the error with its line in red; double-click it to open the line in the script editor.
+var result = JsonDeserializer.TryDeserialize("[1, // comment\n2]");
+GD.Print(result.GetError() == Error.ParseError, " at line ", result.GetErrorLine());
+```
 
-## The data
+```cpp
+Ref<JSONReader> reader = JSONReader::open("user://statistics.json");
+while (!reader->is_eof()) {
+	Dictionary record = reader->read_record();
+	print_line(record["id"], ": ", record["value"]);
+}
+reader->close();
 
-`JSON` is Godot's class: `data` holds the parsed value (`Dictionary`, `Array`, `String`, `float`, `bool` or `null`). It is not a [TextDataFile](Class-TextDataFile) like INI, CSV, XML, TOML and YAML, so it has no `validate()`; check its `data` with `DataTableSchema.validate()` instead. In C#, the class is called `Json`.
+Ref<DataResult> result = JSONDeserializer::try_deserialize("[1, // comment\n2]");
+print_line(result->get_error() == ERR_PARSE_ERROR, " at line ", result->get_error_line());
+```
 
-The engine adds `JSON.serialize()` and `JSON.deserialize()` for resources, and a loader and saver for `.json` files that start with a `"$type"` key.
+The same code is in the test project (`minimal-test-projects/json`, `Example.gd` and `Example.cs`).
 
-## The file
-
-The `enemies.json` of this page:
+## Format
 
 ```json
-{
-	"enemies": [
-		{ "name": "Slime", "hp": 12, "speed": 1.5, "drops": ["gel"] },
-		{ "name": "Bat", "hp": 6, "speed": 4.0, "flying": true }
-	],
-	"boss": null
-}
+[
+	{ "id": "kills", "value": 3 },
+	{ "id": "deaths", "value": 1 }
+]
 ```
 
-## Using the API
+| Rule | Value |
+|---|---|
+| Numbers | without `.` or exponent: `int`; otherwise `float` |
+| Comments | refused (`ERR_PARSE_ERROR` with the line) |
+| Top of the file | `[ ... ]` without a name; `{ "Items": [ ... ] }` with `options.name` |
+| With a name | the reader takes exactly that entry or fails with `ERR_DOES_NOT_EXIST`; the writer replaces it and copies the other entries |
+| Key order | order of the variables in the class |
 
-`load()` returns the `JSON` resource; `JSON.parse_string()` parses text you already have. Use a `JSON` instance when you need the error.
+No type marker is written. A 0.3.2 file with `$type` reads as plain keys.
 
-**GDScript**
-```gdscript
-var file := load("res://json/resources/enemies.json") as JSON
-for enemy in file.data["enemies"]:
-	print(enemy["name"], " ", int(enemy["hp"])) # Slime 12, Bat 6
+## Classes
 
-var json := JSON.new()
-if json.parse('{"name": ') != OK:
-	print(json.get_error_line(), ": ", json.get_error_message()) # 0: Expected value, got 'EOF'
-```
+- `JSONReader`: `open(path, options)`, `is_eof()`, `read_record()`, `read_records()`, `close()`, `is_open()`, `get_line()`, `get_result()`. Streams record by record.
+- `JSONWriter`, `JSONSerializer`, `JSONDeserializer`: calls with `try_` and `request_` forms as in the other formats.
+- `JSONFormatter`: `pretty_print()`, `minify()`.
+- `JSONEdit`: JSON part of the data edit (`check()`, `check_delay`, `max_check_size`, `options`).
 
-**C#**
-```csharp
-var file = GD.Load<Json>("res://json/resources/enemies.json");
-foreach (var enemy in file.Data.AsGodotDictionary()["enemies"].AsGodotArray())
-{
-    var e = enemy.AsGodotDictionary();
-    GD.Print(e["name"], " ", (int)e["hp"].AsDouble()); // Slime 12, Bat 6
-}
+## Options
 
-var json = new Json();
-if (json.Parse("{\"name\": ") != Error.Ok)
-    GD.Print(json.GetErrorLine(), ": ", json.GetErrorMessage());
-```
+`JSONOptions`: `name`, `indent`, `layout`, `build_on_worker`, `mapping`.
 
-**C++ (GDExtension)**
-```cpp
-Ref<JSON> file = ResourceLoader::get_singleton()->load("res://json/resources/enemies.json");
-Dictionary data = file->get_data();
-Array enemies = data["enemies"];
-for (int i = 0; i < enemies.size(); i++) {
-	Dictionary enemy = enemies[i];
-	UtilityFunctions::print(enemy["name"], " ", int(enemy["hp"]));
-}
-```
+- `indent`: tabs or spaces only; empty writes one line; anything else is an error.
+- `mapping` is never null: setting `null` gives fresh default options.
+- `JSONOptions.new()` has the engine defaults; a call without options uses the Project Settings; `create_from_project_settings()` fills an object with them (`data_files/json/indent`, `data_files/mapping/*`).
 
-## Load enemies from a web service
+## Layout files
 
-The same file can come from a server: parse the body of an `HTTPRequest` and check it with the schema you use for the shipped file, before the game trusts it.
+`<name>_data_layout.json` next to the data types plain values when a call names no type. The column key is `type` in the file and `value_type` in `DataLayoutColumn`; the module maps both ways.
 
-**GDScript**
-```gdscript
-func _on_request_completed(_result: int, code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
-	var data = JSON.parse_string(body.get_string_from_utf8())
-	if code != 200 or data == null:
-		return
-	var schema := load("res://json/resources/enemies_schema.tres") as DataTableSchema
-	var check := schema.validate(data)
-	if not check.is_valid():
-		push_warning(check.get_issue_message(0))
-		return
-	spawn_enemies(data["enemies"])
-```
+## Platforms
 
-**C#**
-```csharp
-private void OnRequestCompleted(long result, long code, string[] headers, byte[] body)
-{
-    Variant data = Json.ParseString(body.GetStringFromUtf8());
-    if (code != 200 || data.VariantType == Variant.Type.Nil)
-        return;
-    var schema = GD.Load<DataTableSchema>("res://json/resources/enemies_schema.tres");
-    DataTableValidation check = schema.Validate(data);
-    if (!check.IsValid())
-    {
-        GD.PushWarning(check.GetIssueMessage(0));
-        return;
-    }
-    SpawnEnemies(data.AsGodotDictionary()["enemies"].AsGodotArray());
-}
-```
+Web: the reader streams from `user://` or the PCK, so a large array never sits in memory twice; `request_` calls run on the main thread; writing to `res://` in an exported game fails.
 
-**C++ (GDExtension)**
-```cpp
-void EnemyLoader::_on_request_completed(int p_result, int p_code, const PackedStringArray &p_headers, const PackedByteArray &p_body) {
-	Variant data = JSON::parse_string(p_body.get_string_from_utf8());
-	if (p_code != 200 || data.get_type() == Variant::NIL) {
-		return;
-	}
-	Ref<DataTableSchema> schema = ResourceLoader::get_singleton()->load("res://json/resources/enemies_schema.tres");
-	Ref<DataTableValidation> check = schema->validate(data);
-	if (!check->is_valid()) {
-		UtilityFunctions::push_warning(check->get_issue_message(0));
-		return;
-	}
-	spawn_enemies(Dictionary(data)["enemies"]);
-}
-```
+## Measurements
 
-`int` fields of a schema accept JSON floats without a fraction, so `"hp": 12` passes. How to build `enemies_schema.tres` is in [Data Schemas](Data-Schemas); to get the text line of each issue, call `check.resolve_lines(text)`.
-
-## Save your own resource as JSON
-
-`JSON.serialize()` writes the stored properties of a resource as one JSON object, with the class name under `"$type"`; `JSON.deserialize()` creates the resource again. `ResourceSaver` and `ResourceLoader` do the same for `.json` files.
-
-**GDScript**
-```gdscript
-ResourceSaver.save(sword, "user://sword.json") # sword is an Item (class_name Item extends Resource)
-var loaded := load("user://sword.json") as Item
-
-var text := JSON.serialize(sword)
-var copy := JSON.deserialize(text) as Item
-```
-
-**C#**
-```csharp
-ResourceSaver.Save(sword, "user://sword.json");
-var loaded = GD.Load<Item>("user://sword.json");
-
-string text = Json.Serialize(sword);
-var copy = (Item)Json.Deserialize(text);
-```
-
-**C++ (GDExtension)**
-```cpp
-ResourceSaver::get_singleton()->save(sword, "user://sword.json");
-Ref<Item> loaded = ResourceLoader::get_singleton()->load("user://sword.json");
-
-String text = JSON::serialize(sword);
-Ref<Item> copy = JSON::deserialize(text);
-```
-
-`user://sword.json` (the `Item` class is in [Text Serialization](Text-Serialization#compare-the-formats)):
-
-```json
-{
-  "$type": "Item",
-  "$format_version": 1,
-  "name": "Sword",
-  "count": 1,
-  "weight": 0.5,
-  "rarity": "Epic",
-  "offset": [
-    0.5,
-    -2.0
-  ],
-  "code": "007"
-}
-```
-
-A hand-written file needs only the values that differ from the defaults. Without `"$type"`, it loads as Godot's `JSON` resource; name the class to get yours: `ResourceLoader.load("res://items/shield.json", "Item")`. With [SerializerOptions](Class-SerializerOptions) `indent = ""` and `sort_keys = true`, `JSON.serialize(sword, options)` writes one sorted line, which keeps diffs in version control small.
-
-## Edits keep the text
-
-Edits to a `.json` file in the Data Tree or Data Tables dock keep the file's text: the key order, spacing and number spelling of everything you did not touch stay. The rules and the fallback for files over 4 MiB are in [Data docks](Data-Docks#edits-keep-the-text-of-the-file). This is editor behaviour; scripts need no code for it.
-
-## Further
-
-- **Limits:** no comments. A `Variant` property can't tell `int` from `float` after a round trip; typed properties are converted (XML and YAML keep the difference).
-- **Platforms:** all, including the Web export. `res://` is read-only in exported games; save to `user://` (IndexedDB on the Web).
-- **Related:** [HTTP Requests](HTTP-Requests), [Data Schemas](Data-Schemas), [YAML](YAML) (the same tree, easier to write by hand), [Text Serialization](Text-Serialization).
-- Class reference: [JSON](Class-JSON), [SerializerOptions](Class-SerializerOptions), [ResourceTextSerializer](Class-ResourceTextSerializer), [DataTableSchema](Class-DataTableSchema).
-- Test project: [`json`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/json)
-
-Issues: #5, #68, #73, #278, #577
+Not measured yet: the baseline comes first.
