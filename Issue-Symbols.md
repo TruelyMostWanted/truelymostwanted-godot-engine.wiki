@@ -1,6 +1,6 @@
 # Issue symbols
 
-Every issue title starts with a role word and its symbol, then the title: `CODE 💻 Load tables in the background in the Data Table dock`. The role tells what kind of issue it is and where it sits in the tree of a feature. The first line of the issue repeats it as a tag, with a link to its parent.
+Every issue title starts with a role word and its symbol, then the title: `CODE 💻 Load tables in the background in the Data Table dock`. The role tells what kind of issue it is and where it sits: tracker, feature, or one of the three chapters of a feature (planning, implementation, validation). The first line of the issue repeats it as a tag, with a link to its parent.
 
 <!-- toc -->
 **Contents**
@@ -13,22 +13,31 @@ Every issue title starts with a role word and its symbol, then the title: `CODE 
 
 | Prefix | Kind | Place in the tree | Example |
 |---|---|---|---|
-| `TRACKER ⏱️` | Tracker | top: order and log of a release | `TRACKER ⏱️ Track release 0.2.3: data docks, load progress, dialogue` |
-| `MILESTONE 🎯` | Milestone | top: a goal that groups features | `MILESTONE 🎯 Ship the data docks` |
-| `FEATURE 📦` | Feature | parent of the issues below | `FEATURE 📦 Support large data tables in the editor` |
-| `BRAINSTORM 🧠` | Idea collection | before a concept: open ideas, no decision yet | `BRAINSTORM 🧠 Collect ideas for an in-game inventory UI` |
-| `CONCEPT 💡` | Concept | child of a feature: data model, API, sketches, open questions | `CONCEPT 💡 Design row headers and matrix tables` |
-| `DATAMODEL 🔢` | Data model | child of a concept when new classes, resources, enums or formats come in: fields, types, ownership, API sketch; CODE issues build on it | `DATAMODEL 🔢 Define DataOperation for undo and redo of table edits` |
-| `CODE 💻` | Implementation | child of a feature or concept: the code | `CODE 💻 Load tables in the background in the Data Table dock` |
-| `PERFORMANCE ⚡` | Measurement / optimization | child of a feature or concept: expected vs. measured numbers | `PERFORMANCE ⚡ Measure today's parsers for JSON, XML, YAML, TOML, CSV and INI` |
-| `RESEARCH ✒️` | Free analysis | standalone: gaps, comparisons, proposals; result = new FEATURE / CONCEPT issues | `RESEARCH ✒️ Find features a game engine should have that are missing or incomplete` |
-| `TESTS ✅` | Tests | child of a feature or concept: unit tests and test-project checks in GDScript and C# | `TESTS ✅ Test row headers and matrix tables in every file format` |
-| `REVIEW 📝` | Review | child of a feature or concept: code or concept review | `REVIEW 📝 Review row headers and matrix tables` |
-| `PLAYTEST 🎮` | Playtest | child of a feature or concept: scripted editor test with screenshots | `PLAYTEST 🎮 Playtest row headers and matrix tables` |
-| `BUGFIX 🔨` | Bugfix | child of a feature or concept: wrong behaviour found later | `BUGFIX 🔨 Fix duplicate keys not shown in the row header` |
-| `ERROR ❌` | Error fix | child of a feature or concept: an error message, exception or crash | `ERROR ❌ Fix "UndoRedo history mismatch" when setting a row header` |
+| `TRACKER ⏱️` | Tracker | top: one version with its goal, date and features in order | `TRACKER ⏱️ Track release 0.2.3: data docks, load progress, dialogue` |
+| `FEATURE 📦` | Feature | child of the tracker: one goal in plain words, tracks its tasks | `FEATURE 📦 Support large data tables in the editor` |
+| `EPIC 🧩` | Epic | child of the tracker: a goal too large for one feature text | `EPIC 🧩 Support data-driven content from tables to dialogue` |
+| `RESEARCH ✒️` | Research | chapter 1: what exists, gaps, comparisons | `RESEARCH ✒️ Research how other engines load large tables` |
+| `BRAINSTORM 🧠` | Idea collection | chapter 1: ideas, wishes and limits, no decision yet | `BRAINSTORM 🧠 Collect ideas for an in-game inventory UI` |
+| `CONCEPT 💡` | Concept | chapter 1: how it works, options, decision | `CONCEPT 💡 Design row headers and matrix tables` |
+| `MOCKUP 📐` | Mockup | chapter 1: wireframes per state, scene tree | `MOCKUP 📐 Sketch the Data Table dock with row headers` |
+| `DATAMODEL 🔢` | Data model | chapter 1: classes, resources, enums, formats: fields, types, ownership | `DATAMODEL 🔢 Define DataOperation for undo and redo of table edits` |
+| `CONTRACT 🤝` | Contract | chapter 1: every public name with its signature | `CONTRACT 🤝 Name the API of DataTableReader` |
+| `TESTS ✅` | Test plan | chapter 1: what must work, as cases; no test code | `TESTS ✅ Define what must work for row headers and matrix tables` |
+| `CODE 💻` | Code task | chapter 2: one module of code, also the tests of the plan | `CODE 💻 Load tables in the background in the Data Table dock` |
+| `UI 🎨` | UI task | chapter 2: one UI module, a Control scene as PackedScene | `UI 🎨 Build the row header bar of the Data Table dock` |
+| `ASSET 🧱` | Asset task | chapter 2: images, music, sound, 3D models with their license | `ASSET 🧱 Create the editor icons of the data docks` |
+| `PLAYTEST 🎮` | Playtest | chapter 3: round 1 by the AI with a report, round 2 by a person | `PLAYTEST 🎮 Playtest row headers and matrix tables` |
+| `BUGFIX 🔨` | Bugfix | chapter 3: wrong behaviour, error message or crash | `BUGFIX 🔨 Fix duplicate keys not shown in the row header` |
+| `PERFORMANCE ⚡` | Measurement | chapter 3: expected vs. measured numbers | `PERFORMANCE ⚡ Measure loading a table with 100 000 rows` |
+| `REVIEW 📝` | Code review | chapter 3: the code against chapter 1 | `REVIEW 📝 Review row headers and matrix tables` |
+| `UXREVIEW 👀` | UI/UX review | chapter 3: the UI against mockup and concept | `UXREVIEW 👀 Review the Data Table dock against its mockup` |
+| `ITERATE 🔁` | Iteration | chapter 3: a change wanted after seeing the result | `ITERATE 🔁 Rework the column picker after the playtest` |
+| `FINALIZE 🏁` | Finalize | chapter 3: cleanup, glossary, changelog line | `FINALIZE 🏁 Finalize large data tables` |
+| `DOCS 📚` | Docs | chapter 3: the wiki pages of the feature | `DOCS 📚 Document data tables in the wiki` |
 
-Children are real sub-issues of their parent and are done in the parent's order.
+Every task is a real sub-issue of its feature, and every feature of its tracker. Tasks are done in the order they are listed. Why the issues are split this way: [AI-Agent Strategy](AI-Agent-Strategy).
+
+Older issues may still carry `MILESTONE 🎯` (a goal that groups features) or `ERROR ❌` (an error message or crash, now `BUGFIX 🔨`).
 
 ## In release posts
 
