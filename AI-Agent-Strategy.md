@@ -16,8 +16,9 @@ The idea in one sentence: **split each feature into small issues, decide everyth
 4\. [Who leads](#who-leads)<br>
 5\. [Order makes it reviewable](#order-makes-it-reviewable)<br>
 6\. [When no person is there](#when-no-person-is-there)<br>
-7\. [How the texts are written](#how-the-texts-are-written)<br>
-8\. [In short](#in-short)
+7\. [The Action-Decision-Dashboard](#the-action-decision-dashboard)<br>
+8\. [How the texts are written](#how-the-texts-are-written)<br>
+9\. [In short](#in-short)
 <!-- /toc -->
 
 ## Why split at all
@@ -168,17 +169,45 @@ Reading the issues of a feature from top to bottom tells its whole story.
 
 ## When no person is there
 
-Sometimes the person is away, or a run is meant to be fully automatic. Then a **human agent** stands in. It reads the goal and the rules of the project and answers the interview in the person's place.
+Sometimes the person is away for a few hours or a night, or a run is meant to be fully automatic. The work does not stop and wait. A **human agent** stands in for the person.
 
-It has to follow the same rule we ask of everyone, KISS:
+**When it steps in**
 
-- Short, simple, direct.
-- No filler words.
-- Bullet points over walls of text.
-- One clear thread, also in reviews.
-- Asks back when something is unclear.
+- The person says "I am away until 9:00": the orchestrator sets an absence window. While it runs, every open question goes to the human agent.
+- A run started as fully automatic (the `Mode=Auto` setting).
+- When the person is back, questions go to the person again.
 
-Each of its answers is marked as decided by the human agent. The person can reopen any of them later. Publishing a release always stays with the real person.
+**What it does**
+
+- Answers the questions the orchestrator would ask the person: options, a recommendation, a choice.
+- For hard design questions the orchestrator can also ask a stronger **advisor** model (for example Fable). Its answers are recorded the same way.
+- Takes the recommended option unless the project rules or an earlier decision say otherwise.
+- Thinks like a careless user: every test case must work, nothing may behave unpredictably.
+- Writes each answer into the issue it belongs to, marked "Decided by the human agent".
+- Asks back when the question is unclear, instead of guessing.
+
+**What it never does**
+
+- Publish a release, delete something for good, or change a decision the person froze.
+- Loosen a test to make it pass.
+
+It follows the same rule we ask of everyone, KISS: short, simple, direct, no filler, bullets over walls of text.
+
+The person can reopen any of its answers later.
+
+## The Action-Decision-Dashboard
+
+Every answered question lands on one page, the **Action-Decision-Dashboard**. After an autonomous run, the person reads it and sees what was decided, by whom, and where.
+
+| Date + time | Decided by | Question | Decision / answer | Issue | MR/PR |
+|---|---|---|---|---|---|
+| when | who: the person, the human agent, the advisor model (for example Fable), the orchestrator, or an agent named by its type | what was asked | what was chosen | the issue that records it | the pull request that builds it |
+
+- Newest decisions first, with a search box and a filter by who decided.
+- Decisions made without the person stand out in color, so they are easy to check.
+- Each decision is also written into its issue; the dashboard is the overview, the issue is the record.
+- It is kept up to date after every answer, also for the person's own answers in the chat.
+- It is a private page for the person, styled like the Godot editor. It is not published on this wiki.
 
 ## How the texts are written
 
@@ -198,8 +227,11 @@ A reader who knows Godot should understand any issue without opening the code.
 | Question | What and why? | Build it. | Is it what we planned? |
 | Output | Frozen issues | Merged pull requests | Fixes, reviews, wiki |
 | Person | Decides, in an interview | Watches | Plays, reviews, asks for changes |
+| Away? | Human agent answers | Human agent answers | Two AI playtests instead of one AI + one human |
 | AI | Researches, asks, writes down | Builds | Tests, measures, reviews, documents |
 | Text review | Yes | No | Only pull request and wiki |
 | Measured against | The goal of the feature | Chapter 1 | Chapter 1 |
+
+Every decision, by anyone, is on the [Action-Decision-Dashboard](#the-action-decision-dashboard).
 
 See also: [Develop a feature from A to Z](How-To-Develop-A-Feature) for the technical steps (branch, build, tests, merge) and [Issue Symbols](Issue-Symbols) for all title prefixes.

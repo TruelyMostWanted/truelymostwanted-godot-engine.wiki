@@ -560,7 +560,6 @@
   - [Create a release](How-To-Create-A-Release)
 
 **Contributing**
-- [AI-Agent Strategy: issue splitting](AI-Agent-Strategy)
 - [Issue Symbols](Issue-Symbols)
 - [Design-Decisions](Design-Decisions)
 - [Template-Guide](Template-Guide)
