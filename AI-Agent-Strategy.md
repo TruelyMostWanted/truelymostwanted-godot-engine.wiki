@@ -37,29 +37,22 @@ You review ten small things at the right moment instead of one huge thing too la
 
 ```mermaid
 flowchart TD
-    T["TRACKER ⏱️<br>one version: goal, date"]
-    T --> F1["FEATURE 📦 1"]
-    T --> F2["FEATURE 📦 2"]
-    T --> F3["EPIC 🧩 3"]
-
-    F1 --> P
-    subgraph P["Chapter 1 · Planning (declaration)"]
-        direction LR
-        B["BRAINSTORM 🧠"] --> R["RESEARCH ✒️"] --> C["CONCEPT 💡"] --> M["MOCKUP 📐"] --> D["DATAMODEL 🔢"] --> K["CONTRACT 🤝"] --> TS["TESTS ✅"] --> DC["DOCS 📚"]
-        R -->|"exists already"| X["done"]
-    end
-    P -->|frozen by the person| I
-    subgraph I["Chapter 2 · Implementation (definition)"]
-        direction LR
-        CO["CODE 💻"] --- UI["UI 🎨"] --- A["ASSET 🧱"]
-    end
-    I -->|merged, PR by PR| V
-    subgraph V["Chapter 3 · Validation"]
-        direction LR
-        PT["PLAYTEST 🎮"] --> BF["BUGFIX 🔨"] --> PF["PERFORMANCE ⚡"] --> RV["REVIEW 📝"] --> UX["UXREVIEW 👀"] --> IT["ITERATE 🔁"] --> FN["FINALIZE 🏁"]
-    end
+    T["TRACKER ⏱️<br>one version: goal, date"] --> F1["FEATURE 📦 1"] & F2["FEATURE 📦 2"] & F3["EPIC 🧩 3"]
+    F1 --> P["Chapter 1 · Planning<br>what and why, on paper"]
+    P -->|"frozen by the person"| I["Chapter 2 · Implementation<br>build it"]
+    I -->|"merged, PR by PR"| V["Chapter 3 · Validation<br>prove it and polish it"]
     V -.->|"checked against"| P
+    classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
+    classDef build fill:#1a7f37,stroke:#0b4a1e,color:#ffffff
+    classDef check fill:#9a4b00,stroke:#5c2d00,color:#ffffff
+    classDef top fill:#57606a,stroke:#32383f,color:#ffffff
+    class T,F1,F2,F3 top
+    class P plan
+    class I build
+    class V check
 ```
+
+The colors stay the same on this page: 🟦 planning, 🟩 implementation, 🟧 validation.
 
 | Level | What it is | Done when |
 |---|---|---|
@@ -75,17 +68,31 @@ Think of a C++ class: first you **declare** it, then you **define** it, then you
 
 ### Chapter 1 · Planning: what and why, on paper
 
+```mermaid
+flowchart TD
+    B["BRAINSTORM 🧠<br>what do we want?"] --> R["RESEARCH ✒️<br>does it exist already?"]
+    R -->|"yes"| X["Feature closed,<br>with a link to what exists"]
+    R -->|"no, or only parts"| RQ["REQUIREMENTS ✅<br>what must be true?"]
+    RQ --> C["CONCEPT 💡<br>how does it work?"]
+    C --> M["MOCKUP 📐"] --> D["DATAMODEL 🔢"] --> K["CONTRACT 🤝<br>class pages in the wiki"]
+    K --> DC["DOCS 📚<br>guide in the wiki"]
+    classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
+    classDef top fill:#57606a,stroke:#32383f,color:#ffffff
+    class B,R,RQ,C,M,D,K,DC plan
+    class X top
+```
+
 No code is written here. Each issue answers one question and is frozen before the next one starts. It builds on the result of the one before.
 
 | Issue | Question it answers | Who leads |
 |---|---|---|
 | BRAINSTORM 🧠 | What do we want? What must it do, what would be nice, what is out? | Person |
 | RESEARCH ✒️ | Does it exist already, here, in Godot or elsewhere? Which classes and APIs help? | AI |
+| REQUIREMENTS ✅ | What must be true in the end? Numbered, in user words, each with its proof. No solution yet. | Person |
 | CONCEPT 💡 | How does it work, step by step? Which option do we take? | Person |
 | MOCKUP 📐 | What does it look like, in every state? | Person |
 | DATAMODEL 🔢 | Which data exists? Per struct a table (name, C++ type, bytes, description) and an example with real values. | Person |
 | CONTRACT 🤝 | Which class does which job, and what is every method, signal, property and parameter called? | Person |
-| TESTS ✅ | What must work? Written as cases: given, when, then. A plan, no test code. | Person |
 | DOCS 📚 | How does a user work with it, step by step? The guide, written before the code. | Person |
 
 **After the research there are two ways:**
@@ -93,7 +100,16 @@ No code is written here. Each issue answers one question and is frozen before th
 - The feature exists already: the issue links it and the feature is closed.
 - Parts exist: they go into the concept, so nothing is built twice.
 
-**The concept has parts.** The concept says how it works. Mockup, data model, contract and test plan say it exactly. All of them lead to the docs.
+**Requirements come before the concept**, because the concept is the answer to them. Example:
+
+| REQ | What must be true | Proof |
+|---|---|---|
+| REQ-1 | Cancelling a save leaves the old file unchanged | unit test |
+| REQ-2 | Loading a large file shows its progress | playtest |
+
+Each task names the numbers it fulfils. Chapter 3 ticks them off one by one.
+
+**The concept has parts.** The concept says how it works. Mockup, data model and contract say it exactly. All of them lead to the docs.
 
 **What lives where:**
 
@@ -106,20 +122,36 @@ These texts are reviewed, by an AI reviewer and by the person. This is the only 
 
 ### Chapter 2 · Implementation: build what was planned
 
+```mermaid
+flowchart LR
+    CO["CODE 💻<br>class + unit tests"] --> A["ASSET 🧱<br>icons, sounds, models"] --> U["UI 🎨<br>scenes"]
+    classDef build fill:#1a7f37,stroke:#0b4a1e,color:#ffffff
+    class CO,A,U build
+```
+
 | Issue | What is built |
 |---|---|
-| CODE 💻 | One module of code: a server class, an API, logic, a data container. Also the tests from the test plan. |
-| UI 🎨 | One UI module: a Control scene, saved as a PackedScene. |
+| CODE 💻 | One module of code: a server class, an API, logic, a data container. Its unit tests are part of the same task. |
 | ASSET 🧱 | Images, music, sound effects, 3D models, each with its license. |
+| UI 🎨 | One UI module: a Control scene, saved as a PackedScene. |
 
 Rules of this chapter:
 
 - A task only says: goal, links to chapter 1, checklist. **It decides nothing new**, so its text needs no review.
 - The code tasks come from the contract: one task per class page, a class before the classes that use it.
+- The unit tests come first: they fail, then the class is built until they pass. Both are in one pull request.
 - One task, one branch, one pull request.
 - A gap in the plan is not filled by guessing. It goes back to the chapter 1 issue as a question.
 
 ### Chapter 3 · Validation: prove it and polish it
+
+```mermaid
+flowchart LR
+    PT["PLAYTEST 🎮"] --> BF["BUGFIX 🔨"] --> PF["PERFORMANCE ⚡"] --> RV["REVIEW 📝"]
+    RV --> UX["UXREVIEW 👀"] --> IT["ITERATE 🔁"] --> FN["FINALIZE 🏁"]
+    classDef check fill:#9a4b00,stroke:#5c2d00,color:#ffffff
+    class PT,BF,PF,RV,UX,IT,FN check
+```
 
 | Issue | What happens | Who leads |
 |---|---|---|
@@ -133,7 +165,7 @@ Rules of this chapter:
 
 An iteration that changes how something works updates the docs in the same task.
 
-The reviews do not ask "do I like this code?". They ask **"does this match chapter 1?"**: the names from the contract, the fields from the data model, every case of the test plan, every screen of the mockup. A difference is a finding, even if the code is good.
+The reviews do not ask "do I like this code?". They ask **"does this match chapter 1?"**: the names from the contract, the fields from the data model, every requirement number, every screen of the mockup. A difference is a finding, even if the code is good.
 
 **The playtest in two rounds:**
 

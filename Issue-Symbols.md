@@ -18,15 +18,15 @@ Every issue title starts with a role word and its symbol, then the title: `CODE 
 | `EPIC 🧩` | Epic | child of the tracker: a goal too large for one feature text | `EPIC 🧩 Support data-driven content from tables to dialogue` |
 | `BRAINSTORM 🧠` | Idea collection | chapter 1: ideas, wishes and limits, no decision yet | `BRAINSTORM 🧠 Collect ideas for an in-game inventory UI` |
 | `RESEARCH ✒️` | Research | chapter 1: does it exist already, which parts help | `RESEARCH ✒️ Research how other engines load large tables` |
+| `REQUIREMENTS ✅` | Requirements | chapter 1: what must be true, numbered, each with its proof | `REQUIREMENTS ✅ Define what must work for row headers and matrix tables` |
 | `CONCEPT 💡` | Concept | chapter 1: how it works, options, decision | `CONCEPT 💡 Design row headers and matrix tables` |
 | `MOCKUP 📐` | Mockup | chapter 1: wireframes per state, scene tree | `MOCKUP 📐 Sketch the Data Table dock with row headers` |
 | `DATAMODEL 🔢` | Data model | chapter 1: data structures with fields, C++ types, bytes and example records | `DATAMODEL 🔢 Define DataOperation for undo and redo of table edits` |
 | `CONTRACT 🤝` | Contract | chapter 1: links one wiki class page per class with its job and every public name | `CONTRACT 🤝 Name the API of DataTableReader` |
-| `TESTS ✅` | Test plan | chapter 1: what must work, as cases; no test code | `TESTS ✅ Define what must work for row headers and matrix tables` |
 | `DOCS 📚` | Docs | chapter 1: the guide, written before the code and checked in chapter 3 | `DOCS 📚 Document data tables in the wiki` |
-| `CODE 💻` | Code task | chapter 2: one module of code, also the tests of the plan | `CODE 💻 Load tables in the background in the Data Table dock` |
-| `UI 🎨` | UI task | chapter 2: one UI module, a Control scene as PackedScene | `UI 🎨 Build the row header bar of the Data Table dock` |
+| `CODE 💻` | Code task | chapter 2: one module of code with its unit tests | `CODE 💻 Load tables in the background in the Data Table dock` |
 | `ASSET 🧱` | Asset task | chapter 2: images, music, sound, 3D models with their license | `ASSET 🧱 Create the editor icons of the data docks` |
+| `UI 🎨` | UI task | chapter 2: one UI module, a Control scene as PackedScene | `UI 🎨 Build the row header bar of the Data Table dock` |
 | `PLAYTEST 🎮` | Playtest | chapter 3: round 1 by the AI with a report, round 2 by a person | `PLAYTEST 🎮 Playtest row headers and matrix tables` |
 | `BUGFIX 🔨` | Bugfix | chapter 3: wrong behaviour, error message or crash | `BUGFIX 🔨 Fix duplicate keys not shown in the row header` |
 | `PERFORMANCE ⚡` | Measurement | chapter 3: expected vs. measured numbers | `PERFORMANCE ⚡ Measure loading a table with 100 000 rows` |
@@ -37,7 +37,7 @@ Every issue title starts with a role word and its symbol, then the title: `CODE 
 
 Every task is a real sub-issue of its feature, and every feature of its tracker. Tasks are done in the order they are listed. Why the issues are split this way: [AI-Agent Strategy](AI-Agent-Strategy).
 
-Older issues may still carry `MILESTONE 🎯` (a goal that groups features) or `ERROR ❌` (an error message or crash, now `BUGFIX 🔨`).
+Older issues may still carry `TESTS ✅` (the test plan, now `REQUIREMENTS ✅`), `MILESTONE 🎯` (a goal that groups features) or `ERROR ❌` (an error message or crash, now `BUGFIX 🔨`).
 
 ## In release posts
 
