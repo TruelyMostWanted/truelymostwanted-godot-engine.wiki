@@ -70,30 +70,36 @@ Think of a C++ class: first you **declare** it, then you **define** it, then you
 
 ```mermaid
 flowchart TD
-    B["BRAINSTORM 🧠<br>what do we want?"] --> R["RESEARCH ✒️<br>does it exist already?"]
-    R -->|"yes"| X["Feature closed,<br>with a link to what exists"]
-    R -->|"no, or only parts"| RQ["REQUIREMENTS ✅<br>what must be true?"]
-    RQ --> C["CONCEPT 💡<br>how does it work?"]
-    C --> M["MOCKUP 📐"] --> D["DATAMODEL 🔢"] --> K["CONTRACT 🤝<br>class pages in the wiki"]
-    K --> DC["DOCS 📚<br>guide in the wiki"]
+    F["FEATURE 📦<br>What do we want?"] --> B["BRAINSTORM 🧠<br>What comes to mind?"]
+    B --> R["RESEARCH ✒️<br>What does already exist?"]
+    R -->|"all of it"| X["Feature closed,<br>with a link to what exists"]
+    R -->|"nothing, or only parts"| RQ["REQUIREMENTS ✅<br>What does it need to pass?"]
+    RQ --> C["CONCEPT 💡<br>What does it consist of?"]
+    C --> M["MOCKUP 📐<br>How does the design look?"]
+    C --> D["DATAMODEL 🔢<br>What data does it need?"]
+    C --> K["CONTRACT 🤝<br>What class declarations are needed?"]
+    M & D & K --> DC["DOCS 📚<br>How do you use it?"]
     classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
+    classDef part fill:#0a3069,stroke:#54aeff,color:#ffffff
     classDef top fill:#57606a,stroke:#32383f,color:#ffffff
-    class B,R,RQ,C,M,D,K,DC plan
-    class X top
+    class B,R,RQ,C,DC plan
+    class M,D,K part
+    class F,X top
 ```
 
 No code is written here. Each issue answers one question and is frozen before the next one starts. It builds on the result of the one before.
 
-| Issue | Question it answers | Who leads |
-|---|---|---|
-| BRAINSTORM 🧠 | What do we want? What must it do, what would be nice, what is out? | Person |
-| RESEARCH ✒️ | Does it exist already, here, in Godot or elsewhere? Which classes and APIs help? | AI |
-| REQUIREMENTS ✅ | What must be true in the end? Numbered, in user words, each with its proof. No solution yet. | Person |
-| CONCEPT 💡 | How does it work, step by step? Which option do we take? | Person |
-| MOCKUP 📐 | What does it look like, in every state? | Person |
-| DATAMODEL 🔢 | Which data exists? Per struct a table (name, C++ type, bytes, description) and an example with real values. | Person |
-| CONTRACT 🤝 | Which class does which job, and what is every method, signal, property and parameter called? | Person |
-| DOCS 📚 | How does a user work with it, step by step? The guide, written before the code. | Person |
+| Issue | Question | What comes out | Who leads |
+|---|---|---|---|
+| FEATURE 📦 | What do we want? | One goal in plain words. | Person |
+| BRAINSTORM 🧠 | What comes to mind? | Ideas, sorted into must, nice and out. | Person |
+| RESEARCH ✒️ | What does already exist? | Classes and APIs that help, here, in Godot and elsewhere. | AI |
+| REQUIREMENTS ✅ | What does it need to pass? | Numbered sentences in user words, each with its proof. No solution yet. | Person |
+| CONCEPT 💡 | What does it consist of? | How it works, step by step. Bundles the next three. | Person |
+| MOCKUP 📐 | How does the design look? | A sketch of every screen in every state. | Person |
+| DATAMODEL 🔢 | What data does it need? | Per struct a table (name, C++ type, bytes, description) and an example with real values. | Person |
+| CONTRACT 🤝 | What class declarations are needed? | One wiki page per class: its job, and every method, signal, property and parameter. | Person |
+| DOCS 📚 | How do you use it? | The guide in the wiki, written before the code. | Person |
 
 **After the research there are two ways:**
 
@@ -102,14 +108,22 @@ No code is written here. Each issue answers one question and is frozen before th
 
 **Requirements come before the concept**, because the concept is the answer to them. Example:
 
-| REQ | What must be true | Proof |
-|---|---|---|
-| REQ-1 | Cancelling a save leaves the old file unchanged | unit test |
-| REQ-2 | Loading a large file shows its progress | playtest |
+| REQ | What must be true | Proof | Decided in |
+|---|---|---|---|
+| REQ-1 | Cancelling a save leaves the old file unchanged | unit test | link to the answer |
+| REQ-2 | Loading a large file shows its progress | playtest | link to the answer |
 
-Each task names the numbers it fulfils. Chapter 3 ticks them off one by one.
+Each task names the numbers it fulfils. Chapter 3 ticks them off one by one. The requirements are also the place where the decisions about **what** the feature does are kept: each row links the question and the answer behind it. Decisions about **how** it is solved are in the concept.
 
-**The concept has parts.** The concept says how it works. Mockup, data model and contract say it exactly. All of them lead to the docs.
+**The concept bundles three parts, and you can start with any of them.** Begin with the one you already have an idea for:
+
+| You already have | Order |
+|---|---|
+| a rough idea of the classes | CONTRACT → DATAMODEL → MOCKUP |
+| an idea of the design | MOCKUP → CONTRACT → DATAMODEL |
+| an idea of the data | DATAMODEL → CONTRACT → MOCKUP |
+
+A later part may change an earlier one. So the three are frozen together, once they fit. Then all of it goes into the wiki through the docs.
 
 **What lives where:**
 
