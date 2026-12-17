@@ -45,7 +45,8 @@ flowchart TD
     F1 --> P
     subgraph P["Chapter 1 · Planning (declaration)"]
         direction LR
-        R["RESEARCH ✒️"] --> B["BRAINSTORM 🧠"] --> C["CONCEPT 💡"] --> M["MOCKUP 📐"] --> D["DATAMODEL 🔢"] --> K["CONTRACT 🤝"] --> TS["TESTS ✅"]
+        B["BRAINSTORM 🧠"] --> R["RESEARCH ✒️"] --> C["CONCEPT 💡"] --> M["MOCKUP 📐"] --> D["DATAMODEL 🔢"] --> K["CONTRACT 🤝"] --> TS["TESTS ✅"] --> DC["DOCS 📚"]
+        R -->|"exists already"| X["done"]
     end
     P -->|frozen by the person| I
     subgraph I["Chapter 2 · Implementation (definition)"]
@@ -55,7 +56,7 @@ flowchart TD
     I -->|merged, PR by PR| V
     subgraph V["Chapter 3 · Validation"]
         direction LR
-        PT["PLAYTEST 🎮"] --> BF["BUGFIX 🔨"] --> PF["PERFORMANCE ⚡"] --> RV["REVIEW 📝"] --> UX["UXREVIEW 👀"] --> IT["ITERATE 🔁"] --> FN["FINALIZE 🏁"] --> DC["DOCS 📚"]
+        PT["PLAYTEST 🎮"] --> BF["BUGFIX 🔨"] --> PF["PERFORMANCE ⚡"] --> RV["REVIEW 📝"] --> UX["UXREVIEW 👀"] --> IT["ITERATE 🔁"] --> FN["FINALIZE 🏁"]
     end
     V -.->|"checked against"| P
 ```
@@ -74,19 +75,32 @@ Think of a C++ class: first you **declare** it, then you **define** it, then you
 
 ### Chapter 1 · Planning: what and why, on paper
 
-No code is written here. Each issue answers one question and is frozen before the next one starts.
+No code is written here. Each issue answers one question and is frozen before the next one starts. It builds on the result of the one before.
 
 | Issue | Question it answers | Who leads |
 |---|---|---|
-| RESEARCH ✒️ | What exists already, here, in Godot and elsewhere? What is missing? | AI |
 | BRAINSTORM 🧠 | What do we want? What must it do, what would be nice, what is out? | Person |
+| RESEARCH ✒️ | Does it exist already, here, in Godot or elsewhere? Which classes and APIs help? | AI |
 | CONCEPT 💡 | How does it work, step by step? Which option do we take? | Person |
 | MOCKUP 📐 | What does it look like, in every state? | Person |
-| DATAMODEL 🔢 | Which data exists? Fields, types, who owns it, what is saved? | Person |
-| CONTRACT 🤝 | What is every class, method, signal, property and parameter called? | Person |
+| DATAMODEL 🔢 | Which data exists? Per struct a table (name, C++ type, bytes, description) and an example with real values. | Person |
+| CONTRACT 🤝 | Which class does which job, and what is every method, signal, property and parameter called? | Person |
 | TESTS ✅ | What must work? Written as cases: given, when, then. A plan, no test code. | Person |
+| DOCS 📚 | How does a user work with it, step by step? The guide, written before the code. | Person |
 
-From the brainstorm on, the AI **interviews** the person: one question at a time, in plain words, with options and a recommendation. In the contract every single name is asked and confirmed.
+**After the research there are two ways:**
+
+- The feature exists already: the issue links it and the feature is closed.
+- Parts exist: they go into the concept, so nothing is built twice.
+
+**The concept has parts.** The concept says how it works. Mockup, data model, contract and test plan say it exactly. All of them lead to the docs.
+
+**What lives where:**
+
+- The wiki holds the class pages of the contract and the guide. Until release they carry a status: 🟡 Planned, then 🔵 Frozen. The contract issue only links them.
+- Everything else is the text of its own issue. The text is what holds now, the comments show how it came to that.
+
+The AI **interviews** the person: one question at a time, in plain words, with options and a recommendation. In the contract every single name is asked and confirmed.
 
 These texts are reviewed, by an AI reviewer and by the person. This is the only chapter where issue texts are reviewed.
 
@@ -101,6 +115,7 @@ These texts are reviewed, by an AI reviewer and by the person. This is the only 
 Rules of this chapter:
 
 - A task only says: goal, links to chapter 1, checklist. **It decides nothing new**, so its text needs no review.
+- The code tasks come from the contract: one task per class page, a class before the classes that use it.
 - One task, one branch, one pull request.
 - A gap in the plan is not filled by guessing. It goes back to the chapter 1 issue as a question.
 
@@ -114,8 +129,9 @@ Rules of this chapter:
 | REVIEW 📝 | Code review. | AI, then person |
 | UXREVIEW 👀 | Does the UI match the mockup, and does it feel right? | Person |
 | ITERATE 🔁 | Changes the person wants after seeing it. | Person |
-| FINALIZE 🏁 | Cleanup, glossary, changelog line. | AI |
-| DOCS 📚 | The wiki pages: a guide and one page per class. | AI, then person |
+| FINALIZE 🏁 | Cleanup, glossary, changelog line. The docs of chapter 1 are checked against the result, screenshots and numbers are added. | AI |
+
+An iteration that changes how something works updates the docs in the same task.
 
 The reviews do not ask "do I like this code?". They ask **"does this match chapter 1?"**: the names from the contract, the fields from the data model, every case of the test plan, every screen of the mockup. A difference is a finding, even if the code is good.
 
@@ -138,9 +154,11 @@ sequenceDiagram
     participant P as Person
     participant O as Orchestrator (AI)
     participant A as Role agents (AI)
-    O->>A: research
-    A-->>O: facts, gaps
-    loop chapter 1, issue by issue
+    O->>P: brainstorm, one question at a time
+    P-->>O: idea, must, nice, out
+    O->>A: research: does it exist?
+    A-->>O: facts, useful classes
+    loop rest of chapter 1, issue by issue
         O->>P: one question, options, recommendation
         P-->>O: decision
         O->>A: write the draft, review the text
@@ -155,8 +173,8 @@ sequenceDiagram
     O->>A: playtest, review against chapter 1
     O->>P: your playtest, your UI review
     P-->>O: list of changes
-    O->>A: fix, finalize, write the wiki
-    O->>P: read the wiki
+    O->>A: fix, finalize, check the docs
+    O->>P: done, with the checked docs
 ```
 
 ## Order makes it reviewable
@@ -225,11 +243,11 @@ A reader who knows Godot should understand any issue without opening the code.
 | | Chapter 1 · Planning | Chapter 2 · Implementation | Chapter 3 · Validation |
 |---|---|---|---|
 | Question | What and why? | Build it. | Is it what we planned? |
-| Output | Frozen issues | Merged pull requests | Fixes, reviews, wiki |
+| Output | Frozen issues, planned wiki pages | Merged pull requests | Fixes, reviews, checked docs |
 | Person | Decides, in an interview | Watches | Plays, reviews, asks for changes |
 | Away? | Human agent answers | Human agent answers | Two AI playtests instead of one AI + one human |
-| AI | Researches, asks, writes down | Builds | Tests, measures, reviews, documents |
-| Text review | Yes | No | Only pull request and wiki |
+| AI | Asks, researches, writes down | Builds | Tests, measures, reviews, checks the docs |
+| Text review | Yes, also the planned wiki pages | No | Only pull request and wiki |
 | Measured against | The goal of the feature | Chapter 1 | Chapter 1 |
 
 Every decision, by anyone, is on the [Action-Decision-Dashboard](#the-action-decision-dashboard).
