@@ -164,9 +164,25 @@ Windows 11, editor build with Mono. Text of 100,000 lines from PR [#909](https:/
 
 ### Reading data files
 
-#### GDScript
+Time to read a file with 100,000 records, shorter is better. – means Godot has no class for the format.
 
-| Read 100,000 records | Godot 4.8 | Truely 0.3.2 | Truely 0.3.3 |
+#### C++ Measurements
+
+| Format | Godot 4.8 | Truely 0.3.2 | Truely 0.3.3 |
+|---|---|---|---|
+| JSON, `JSON::parse_string()` | 456 ms | 486 ms | 472 ms |
+| JSON, `JSONReader` | – | 159 ms | 296 ms |
+| CSV | 950 ms | 188 ms | 214 ms |
+| INI | 955 ms | 205 ms | 584 ms |
+| XML | 408 ms | 196 ms | 773 ms |
+| YAML | – | 187 ms | 446 ms |
+| TOML | – | 194 ms | 269 ms |
+| Binary records | 583 ms | 145 ms | 141 ms |
+| SQLite | – | 171 ms | 171 ms |
+
+#### GDScript Measurements
+
+| Format | Godot 4.8 | Truely 0.3.2 | Truely 0.3.3 |
 |---|---|---|---|
 | JSON, `JSON.parse_string()` | 436 ms | 467 ms | 470 ms |
 | JSON, `JSONReader` | – | 157 ms | 298 ms |
@@ -178,9 +194,9 @@ Windows 11, editor build with Mono. Text of 100,000 lines from PR [#909](https:/
 | Binary records | 602 ms | 143 ms | 140 ms |
 | SQLite | – | 167 ms | 172 ms |
 
-#### C#
+#### C# Measurements
 
-| Read 100,000 records | Godot 4.8 | Truely 0.3.2 | Truely 0.3.3 |
+| Format | Godot 4.8 | Truely 0.3.2 | Truely 0.3.3 |
 |---|---|---|---|
 | JSON, `Json.ParseString()` | 562 ms | 586 ms | 591 ms |
 | JSON, `JsonReader` | – | 158 ms | 297 ms |
@@ -191,20 +207,6 @@ Windows 11, editor build with Mono. Text of 100,000 lines from PR [#909](https:/
 | TOML | – | 194 ms | 270 ms |
 | Binary records | 1169 ms | 197 ms | 141 ms |
 | SQLite | – | 171 ms | 175 ms |
-
-#### C++ (GDExtension)
-
-| Read 100,000 records | Godot 4.8 | Truely 0.3.2 | Truely 0.3.3 |
-|---|---|---|---|
-| JSON, `JSON::parse_string()` | 456 ms | 486 ms | 472 ms |
-| JSON, `JSONReader` | – | 159 ms | 296 ms |
-| CSV | 950 ms | 188 ms | 214 ms |
-| INI | 955 ms | 205 ms | 584 ms |
-| XML | 408 ms | 196 ms | 773 ms |
-| YAML | – | 187 ms | 446 ms |
-| TOML | – | 194 ms | 269 ms |
-| Binary records | 583 ms | 145 ms | 141 ms |
-| SQLite | – | 171 ms | 171 ms |
 
 #### What the numbers show
 
