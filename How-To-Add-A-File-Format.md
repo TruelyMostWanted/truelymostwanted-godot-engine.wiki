@@ -26,7 +26,7 @@ When you call `load("res://song.wav")` or `ResourceSaver.save(res, "user://data.
 3. Read and write only through `FileAccess`; return clear error codes.
 4. Keep the parsing in the resource class, not in the loader.
 5. Register both in static `Ref`s at startup; remove them at shutdown.
-6. A text format? Use the tree base classes and `ResourceTextSerializer`.
+6. A text format? Make a `TextFile` subclass, let `ResourceFormatLoaderTextData` and `ResourceFormatSaverTextData` handle the file, and register the values with `TextValues`.
 7. Test: load, save, load again, broken file.
 
 ## How it works
@@ -37,7 +37,7 @@ When you call `load("res://song.wav")` or `ResourceSaver.save(res, "user://data.
 | `ResourceFormatSaver` | `Resource` -> file | `ResourceSaver.save()`, editor Save |
 
 - For a path, `ResourceLoader` asks the loaders in order and takes the first that **recognizes** it (extension, and type if asked). Savers work the same.
-- Text formats have a second registry here: `ResourceTextSerializer.serialize(resource, format)`. A module registers a write and a parse function per `Format`. That is how JSON, TOML, YAML work through one API.
+- Text formats have a second registry here: `TextValues`. A module registers a write and a read function per `TextValues::Format` for a tree of plain values (Dictionary, Array, String, numbers, booleans). That is how INI, XML, TOML and YAML work through one API; JSON and INI are filled by core.
 - **Importers** (`EditorImportPlugin`) are different: they convert in the editor into `.godot/imported/`. A loader also works at runtime on any path (`user://`, mods). See [How to add an importer](How-To-Add-An-Importer-And-Context-Menu).
 
 ## Where the files go
@@ -51,7 +51,7 @@ When you call `load("res://song.wav")` or `ResourceSaver.save(res, "user://data.
 
 ## Naming
 
-- `ResourceFormatLoader<What>` and `ResourceFormatSaver<What>`: `ResourceFormatLoaderAudioStreamWAV`, `ResourceFormatSaverResourceTOML`.
+- `ResourceFormatLoader<What>` and `ResourceFormatSaver<What>`: `ResourceFormatLoaderAudioStreamWAV`, `ResourceFormatSaverTextData`.
 - Both in one file pair.
 - Use `GDSOFTCLASS`, not `GDCLASS`: loaders are internal helpers, scripts do not see them.
 
@@ -181,15 +181,15 @@ Error ResourceFormatSaverAudioStreamWAV::save(const Ref<Resource> &p_resource, c
 
 - Loaders and savers live in **static `Ref`s**, added at startup, removed at shutdown. WAV in [`scene/register_scene_types.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/scene/register_scene_types.cpp):
 
-<!-- embed: scene/register_scene_types.cpp#L455-L456 -->
+<!-- embed: scene/register_scene_types.cpp#L464-L465 -->
 ```cpp
 static Ref<ResourceFormatSaverAudioStreamWAV> resource_saver_audio_stream_wav;
 static Ref<ResourceFormatLoaderAudioStreamWAV> resource_loader_audio_stream_wav;
 ```
-<sub>[`scene/register_scene_types.cpp`, lines 455–456](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/e5ec6516e8f302498e94780b7a3b07438d7882bb/scene/register_scene_types.cpp#L455-L456)</sub>
+<sub>[`scene/register_scene_types.cpp`, lines 464–465](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/scene/register_scene_types.cpp#L464-L465)</sub>
 <!-- /embed -->
 
-<!-- embed: scene/register_scene_types.cpp#L1230-L1238 -->
+<!-- embed: scene/register_scene_types.cpp#L1258-L1266 -->
 ```cpp
 if constexpr (GD_IS_CLASS_ENABLED(AudioStreamWAV)) {
     // Not at the front: ResourceFormatImporter keeps precedence for imported WAV files.
@@ -201,10 +201,10 @@ if constexpr (GD_IS_CLASS_ENABLED(AudioStreamWAV)) {
     ResourceOwnFormats::add_class("AudioStreamWAV", ResourceOwnFormats::SCOPE_EDITOR_DIALOGS);
 }
 ```
-<sub>[`scene/register_scene_types.cpp`, lines 1230–1238](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/e5ec6516e8f302498e94780b7a3b07438d7882bb/scene/register_scene_types.cpp#L1230-L1238)</sub>
+<sub>[`scene/register_scene_types.cpp`, lines 1258–1266](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/scene/register_scene_types.cpp#L1258-L1266)</sub>
 <!-- /embed -->
 
-<!-- embed: scene/register_scene_types.cpp#L1581-L1588 -->
+<!-- embed: scene/register_scene_types.cpp#L1619-L1626 -->
 ```cpp
 if constexpr (GD_IS_CLASS_ENABLED(AudioStreamWAV)) {
     ResourceOwnFormats::remove_class("AudioStreamWAV");
@@ -215,7 +215,7 @@ if constexpr (GD_IS_CLASS_ENABLED(AudioStreamWAV)) {
     resource_loader_audio_stream_wav.unref();
 }
 ```
-<sub>[`scene/register_scene_types.cpp`, lines 1581–1588](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/e5ec6516e8f302498e94780b7a3b07438d7882bb/scene/register_scene_types.cpp#L1581-L1588)</sub>
+<sub>[`scene/register_scene_types.cpp`, lines 1619–1626](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/scene/register_scene_types.cpp#L1619-L1626)</sub>
 <!-- /embed -->
 
 - `add_resource_format_loader(loader, true)` puts it **at the front**. Do that only to win against an existing loader of the same extension.
@@ -224,91 +224,92 @@ if constexpr (GD_IS_CLASS_ENABLED(AudioStreamWAV)) {
 
 ## Step 5: Text formats, the shortcut
 
-- For a **text** format that stores any resource as a tree (JSON, INI, TOML, YAML) you do not write `load()` and `save()`. Inherit the base classes and implement a few small methods. All of TOML:
+- For a **text** data file (INI, CSV, XML, TOML, YAML) you do not write `load()` and `save()`. Make a small class that inherits `TextFile` (the resource that holds the text) and let the shared loader and saver do the file work. The class of TOML:
 
-<!-- embed: modules/toml/resource_format_toml.h#L36-L51 -->
+<!-- embed: modules/toml/toml.h#L37-L57 -->
 ```cpp
-class ResourceFormatLoaderResourceTOML : public ResourceFormatLoaderTextTree {
-    GDSOFTCLASS(ResourceFormatLoaderResourceTOML, ResourceFormatLoaderTextTree);
+// A TOML file as a resource (#855): the text with its comments, and the whole file as a read-only tree in `data`. Typed objects and
+// writing are in TOMLDeserializer and TOMLSerializer.
+class TOML : public TextFile {
+    GDCLASS(TOML, TextFile);
+
+    PackedText packed_text;
+    Dictionary data;
 
 protected:
-    virtual String _get_extension() const override { return "toml"; }
-    virtual Error _parse_text(const String &p_text, const String &p_type_hint, Ref<Resource> &r_resource, String &r_error) const override;
-    virtual String _get_marker_type(const String &p_text) const override;
-};
+    static void _bind_methods();
 
-class ResourceFormatSaverResourceTOML : public ResourceFormatSaverTextTree {
-    GDSOFTCLASS(ResourceFormatSaverResourceTOML, ResourceFormatSaverTextTree);
-
-protected:
-    virtual String _get_extension() const override { return "toml"; }
-    virtual Error _write_text(const Ref<Resource> &p_resource, String &r_text, String &r_error) const override;
-};
-```
-<sub>[`modules/toml/resource_format_toml.h`, lines 36–51](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/e5ec6516e8f302498e94780b7a3b07438d7882bb/modules/toml/resource_format_toml.h#L36-L51)</sub>
-<!-- /embed -->
-
-- The base class does file reading, type detection and errors:
-
-<!-- embed: core/io/resource_format_text_tree.h#L40-L74 -->
-```cpp
-class ResourceFormatLoaderTextTree : public ResourceFormatLoader {
-    GDSOFTCLASS(ResourceFormatLoaderTextTree, ResourceFormatLoader);
+    virtual bool editor_can_reload_from_file() override { return true; }
+    virtual Error _text_changed() override;
 
 public:
-    // Bytes read to find the type marker of a file.
-    static constexpr int MARKER_HEAD_SIZE = 4096;
+    virtual bool has_text() const override { return !packed_text.is_empty() || TextFile::has_text(); }
+    virtual String get_text() const override { return packed_text.get(text); }
+    Variant get_data() const { return data; }
 
-protected:
-    virtual String _get_extension() const = 0;
-    // Returns ERR_FILE_UNRECOGNIZED (without printing) if the file is not a resource file of this format and another loader may take it.
-    virtual Error _parse_text(const String &p_text, const String &p_type_hint, Ref<Resource> &r_resource, String &r_error) const = 0;
-    // Type stored in the file, or an empty string. `p_text` is only the head of the file (MARKER_HEAD_SIZE
-    // bytes): the type marker must be written at the start of the file.
-    virtual String _get_marker_type(const String &p_text) const { return String(); }
-    // False for formats without a type marker (CSV): the type then comes only from the type hint of load().
-    virtual bool _has_type_marker() const { return true; }
+    TOML();
+};
+```
+<sub>[`modules/toml/toml.h`, lines 37–57](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/modules/toml/toml.h#L37-L57)</sub>
+<!-- /embed -->
 
-    // The first MARKER_HEAD_SIZE bytes of a file as text (a code point cut at the end is dropped).
-    static String _read_head(const String &p_path);
-    // The value of the first `$type` key in `p_head` (JSON, INI, TOML, YAML), if it names a Resource class.
-    static String _scan_key_marker(const String &p_head);
-    String _get_file_type(const String &p_path, String *r_script_class) const;
+- One loader class and one saver class serve every `TextFile` format; they get the class name and the file extensions. They do file reading, type detection and errors:
+
+<!-- embed: core/io/resource_format_text_data.h#L37-L62 -->
+```cpp
+// Loader and saver of one TextFile class: the data files (INI, CSV, XML, TOML, YAML), Markdown, and TextFile itself for `.cfg`.
+// A file with an error gives null in a game. The editor gets the resource with its error and a warning, so the file can be
+// repaired, like ResourceFormatLoaderJSON.
+class ResourceFormatLoaderTextData : public ResourceFormatLoader {
+    GDSOFTCLASS(ResourceFormatLoaderTextData, ResourceFormatLoader);
+
+    StringName format_class;
+    Vector<String> extensions;
+
+    bool _has_extension(const String &p_path) const;
 
 public:
     virtual Ref<Resource> load(const String &p_path, const String &p_original_path = "", Error *r_error = nullptr, bool p_use_sub_threads = false, float *r_progress = nullptr, CacheMode p_cache_mode = CACHE_MODE_REUSE) override;
     virtual void get_recognized_extensions(List<String> *p_extensions) const override;
-    virtual bool recognize_path(const String &p_path, const String &p_for_type = String()) const override;
     virtual bool handles_type(const String &p_type) const override;
     virtual String get_resource_type(const String &p_path) const override;
-    virtual String get_resource_script_class(const String &p_path) const override;
-
     // Text files that players edit: no `*.uid` files next to them.
     virtual ResourceUID::ID get_resource_uid(const String &p_path) const override { return ResourceUID::INVALID_ID; }
     virtual bool has_custom_uid_support() const override { return true; }
+
+    // `export_presets.cfg` and `override.cfg`: files of Godot itself, never data files of the project (not exported as such).
+    static bool is_engine_file(const String &p_path);
+
+    // `p_class` must be a subclass of TextFile (registered before the first load), `p_extensions` its file extensions.
+    ResourceFormatLoaderTextData(const StringName &p_class, const Vector<String> &p_extensions);
 };
 ```
-<sub>[`core/io/resource_format_text_tree.h`, lines 40–74](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/e5ec6516e8f302498e94780b7a3b07438d7882bb/core/io/resource_format_text_tree.h#L40-L74)</sub>
+<sub>[`core/io/resource_format_text_data.h`, lines 37–62](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/core/io/resource_format_text_data.h#L37-L62)</sub>
 <!-- /embed -->
 
-- Return `ERR_FILE_UNRECOGNIZED` from `_parse_text()` (no print) when the file is not yours.
-- Register the format with the text registry too, so `ResourceTextSerializer.serialize(res, FORMAT_TOML)` works:
+- A file with an error gives `null` in a game; the editor gets the resource with its error, so the file can be repaired.
+- The module creates the pair with its class name and extension and adds it to `ResourceLoader` and `ResourceSaver` (WAV loader above, here TOML). It registers the format with the values registry as well, so `TextValues::write()` and `read()` work for it:
 
-<!-- embed: modules/toml/register_types.cpp#L121 -->
+<!-- embed: modules/toml/register_types.cpp#L126-L131 -->
 ```cpp
-ResourceTextSerializer::register_format(ResourceTextSerializer::FORMAT_TOML, &TOML::write_resource, &_parse_toml_format);
+    resource_loader_text_data_toml.instantiate("TOML", Vector<String>{ "toml" });
+    ResourceLoader::add_resource_format_loader(resource_loader_text_data_toml);
+    resource_saver_text_data_toml.instantiate("TOML", Vector<String>{ "toml" });
+    ResourceSaver::add_resource_format_saver(resource_saver_text_data_toml);
+
+    TextValues::register_format(TextValues::FORMAT_TOML, &_write_toml_values, &_read_toml_values);
 ```
-<sub>[`modules/toml/register_types.cpp`, line 121](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/e5ec6516e8f302498e94780b7a3b07438d7882bb/modules/toml/register_types.cpp#L121)</sub>
+<sub>[`modules/toml/register_types.cpp`, lines 126–131](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/modules/toml/register_types.cpp#L126-L131)</sub>
 <!-- /embed -->
 
-<!-- embed: modules/toml/register_types.cpp#L130 -->
+<!-- embed: modules/toml/register_types.cpp#L150 -->
 ```cpp
-ResourceTextSerializer::unregister_format(ResourceTextSerializer::FORMAT_TOML);
+    TextValues::unregister_format(TextValues::FORMAT_TOML);
 ```
-<sub>[`modules/toml/register_types.cpp`, line 130](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/e5ec6516e8f302498e94780b7a3b07438d7882bb/modules/toml/register_types.cpp#L130)</sub>
+<sub>[`modules/toml/register_types.cpp`, line 150](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/modules/toml/register_types.cpp#L150)</sub>
 <!-- /embed -->
 
-- A **new** built-in text format needs a new value in the `ResourceTextSerializer::Format` enum: at the end, never renumbered. Without the module it returns `ERR_UNAVAILABLE`. User side: [Text Serialization](Text-Serialization).
+- A **new** built-in text format needs a new value in the `TextValues::Format` enum: at the end, never renumbered. Without the module it returns `ERR_UNAVAILABLE`. User side: [Text Serialization](Text-Serialization).
 
 ## Watch out
 
@@ -329,7 +330,7 @@ Yes. A loader or saver with a **global class name** registers itself when the pr
 - **GDScript:** `@tool`, `class_name`, `extends ResourceFormatLoader`; override `_get_recognized_extensions()`, `_handles_type()`, `_get_resource_type()`, `_load()`. Return an `Error` to fail.
 - **C#:** `[Tool, GlobalClass]`, `partial class : ResourceFormatSaver`; override `_GetRecognizedExtensions()`, `_Recognize()`, `_Save()`.
 - **GDExtension (C++):** subclass the `godot_cpp` classes, override the same underscore methods, and call `ResourceLoader::get_singleton()->add_resource_format_loader(loader)` in `initialize` (remove in `uninitialize`).
-- The `ResourceTextSerializer` registry (`register_format()`) is C++ in the engine only. Scripts and GDExtension add formats as a loader/saver pair.
+- The `TextValues` registry (`register_format()`) is C++ in the engine only. Scripts and GDExtension add formats as a loader/saver pair.
 - Put it in the **engine** when every game should read the format without an addon, or when it must be fast on big files.
 
 ## Checklist
@@ -339,7 +340,7 @@ Yes. A loader or saver with a **global class name** registers itself when the pr
 - [ ] `r_error` / `r_progress` null-checked; success set last.
 - [ ] Only `FileAccess`.
 - [ ] Static `Ref`s: added at startup, removed and unref'd at shutdown.
-- [ ] Text format: tree base classes plus `register_format()` / `unregister_format()`.
+- [ ] Text format: a `TextFile` subclass, `ResourceFormatLoaderTextData` / `ResourceFormatSaverTextData`, and `TextValues::register_format()` / `unregister_format()`.
 - [ ] Tests: load, save, load again, broken file, wrong type; on `res://` and `user://` ([How to test and check](How-To-Test-And-Check)).
 
 See also: [How to add a module](How-To-Add-A-Module), [How to add an importer](How-To-Add-An-Importer-And-Context-Menu), [Text Serialization](Text-Serialization), [Simple Resource Formats](Simple-Resource-Formats).

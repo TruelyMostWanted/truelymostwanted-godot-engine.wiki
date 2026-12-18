@@ -2,7 +2,7 @@
 
 *Related: [Data Mapper](Data-Mapper), [Data Layout](Data-Layout), [CSV](CSV), [INI](INI), [Platforms](#platforms).*
 
-The JSON module reads and writes a list of records as JSON text, without a type marker. A whole number stays an `int`; the type comes from the call. `JSON` (Godot's parser) stays as it is.
+The JSON module reads and writes a list of records as JSON text, without a type marker. A whole number stays an `int`; the type comes from the call. `JSON` is Godot's own class: `JSON.parse()`, `JSON.stringify()`.
 
 <!-- toc -->
 **Contents**
@@ -77,7 +77,7 @@ No type marker is written. A 0.3.2 file with `$type` reads as plain keys.
 
 ## Classes
 
-- `JSONReader`: `open(path, options)`, `is_eof()`, `read_record()`, `read_records()`, `close()`, `is_open()`, `get_line()`, `get_result()`. Streams record by record.
+- `JSONReader`: `open(path, options)`, `is_eof()`, `read_record()`, `read_records()`, `close()`, `is_open()`, `get_line()`, `get_result()`. Reads record by record.
 - `JSONWriter`, `JSONSerializer`, `JSONDeserializer`: calls with `try_` and `request_` forms as in the other formats.
 - `JSONFormatter`: `pretty_print()`, `minify()`.
 - `JSONEdit`: JSON part of the data edit (`check()`, `check_delay`, `max_check_size`, `options`).
@@ -96,8 +96,16 @@ No type marker is written. A 0.3.2 file with `$type` reads as plain keys.
 
 ## Platforms
 
-Web: the reader streams from `user://` or the PCK, so a large array never sits in memory twice; `request_` calls run on the main thread; writing to `res://` in an exported game fails.
+Web: the reader reads from `user://` or the PCK; `request_` calls run on the main thread; writing to `res://` in an exported game fails.
 
 ## Measurements
 
-Not measured yet: the baseline comes first.
+Windows 11, AMD Ryzen 9 9900X, editor build (`target=editor`, mono, no `dev_build`), a file of 100,000 flat records with 9 fields (about 16 MB), pages of 100 rows, median of 3 runs. Expected: the old byte scanner of 0.3.2.
+
+| Step of `JSONReader` | Expected (0.3.2) | Measured |
+|---|---|---|
+| First page | 0.2 ms | 0.7 ms |
+| Jump to the middle page | 11.9 ms | 22.7 to 27.4 ms |
+| Read all 100,000 rows | 78.5 ms | 393 to 415 ms |
+
+The reader builds a `Dictionary` per record; the old code wrote cells straight into the table. It is slower by 2 to 5 times. The serializers and deserializers are not measured.

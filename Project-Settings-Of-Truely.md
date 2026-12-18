@@ -33,6 +33,13 @@ Dynamic names: `settings/<domain>/*` has one group per settings domain, `input_d
 | `audio/general/read_file_tags` | on | [Audio Track Information](Audio-Track-Information) |
 | `audio/mixer/default_commands`, `audio/mixer/default_layout` | `""` | [Audio Mixer](Audio-Mixer) |
 | `audio/subtitles/speakers` | `""` | [Subtitles](Subtitles) |
+| **data_files** (advanced) | | |
+| `data_files/mapping/enum_form`, `color_form`, `name_case` | `Name`, `Hex Code`, `snake_case` | [Data Mapper](Data-Mapper) |
+| `data_files/csv/separator`, `header`, `line_ending` | `Auto`, on, `LF` | [CSV](CSV) |
+| `data_files/ini/blank_line`, `data_files/toml/blank_line` | on | [INI](INI), [TOML](TOML) |
+| `data_files/json/indent`, `data_files/xml/indent` | `Tab` (choices: Tab, 2 Spaces, 4 Spaces, None) | [JSON](JSON), [XML](XML) |
+| `data_files/yaml/indent_width`, `quotes` | `2`, `Double` | [YAML](YAML) |
+| `data_files/docks/max_file_size_mb` | `4` | [Data Files: View Mode And Edit Mode](Data-Files-View-And-Edit-Mode#file-size-limit) |
 | **debug** | | |
 | `debug/performance_recording/enabled`, `budget`, `output_path`, `profile` | off, `""` | [Performance Recorder](Performance-Recorder) |
 | **display** | | |
@@ -40,14 +47,13 @@ Dynamic names: `settings/<domain>/*` has one group per settings domain, `input_d
 | **editor** | | |
 | `editor/export/convert_flow_graphs_to_binary` | on | [Flow Graph Formats](Flow-Graph-Formats) |
 | **filesystem** | | |
-| `filesystem/data_tables/schema_files` | empty | [Data Tables](Data-Tables) |
 | `filesystem/data_tables/document_limit_mb` | `4` | [Data Tables](Data-Tables) |
 | `filesystem/data_tables/memory_budget_mb` (`.mobile`, `.web`) | `256` (`64`, `64`) | [Large Data Tables](Large-Data-Tables) |
 | `filesystem/data_tables/undo_confirm_mb` | `32` | [Data Tables](Data-Tables) |
 | `filesystem/manifests/autoload` | `{}` | [File Manifests](File-Manifests) |
 | `filesystem/path_prefixes/defaults` | on | [Path Prefixes](Path-Prefixes) |
 | `filesystem/resources/preloads` | empty | [Startup Preloads](Startup-Preloads) |
-| `filesystem/resources/text_formats/*` (`csv_delimiter`, `csv_headers`, `enums_as_names`, `full_precision_floats`, `indent`, `ini_value_style`, `sort_keys`, `xml_declaration`) | see the guide | [Text Serialization](Text-Serialization) |
+| `filesystem/resources/text_formats/indent`, `csv_delimiter` | `"  "` (two spaces), `","` | the text of settings files and the `TextValues` table; see [Text Serialization](Text-Serialization) |
 | `filesystem/scene_formats/*` (`animation_fps`, `animation_trimming`, `embedded_image_handling`, `import_animations`, `remove_immutable_tracks`) | see the guide | [Scene Formats](Scene-Formats) |
 | `filesystem/streaming_assets/*` (`enabled`, `fallback`, `mode`, `pack_file`, `source_folder`, `target_folder`) | off, see the guide | [Streaming Assets](Streaming-Assets) |
 | **input_devices** | | |
@@ -95,7 +101,7 @@ Only settings our fork adds were renamed. Godot's own settings keep their names.
 | `application/data_tables/document_limit_mb` | `filesystem/data_tables/document_limit_mb` | Data tables are files: one group with the schema files |
 | `application/data_tables/undo_confirm_mb` | `filesystem/data_tables/undo_confirm_mb` | Same group |
 | `application/data_tables/memory_budget_mb` (`.web`, `.mobile`) | `filesystem/data_tables/memory_budget_mb` (`.web`, `.mobile`) | Same group; feature overrides move with it |
-| `filesystem/data/schema_files` | `filesystem/data_tables/schema_files` | Same group |
+| `filesystem/data/schema_files` | `filesystem/data_tables/schema_files` | Same group; removed in 0.3.3 with the schemas |
 | `audio/info/read_file_tags` | `audio/general/read_file_tags` | Godot's `audio/general` group instead of a one-setting group |
 | `flow_graph/export/convert_text_to_binary` | `editor/export/convert_flow_graphs_to_binary` | Next to Godot's `editor/export/convert_text_resources_to_binary` |
 | `tile_map/path_graph/neighbors_data_layer` | `navigation/path_graph/neighbors_data_layer` | Godot's `navigation` section; no own section for one module |

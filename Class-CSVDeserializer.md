@@ -17,9 +17,10 @@ Turns CSV text and files into typed values.
 &emsp;3.5\. [deserialize_tables_into](#deserialize_tables_into)<br>
 &emsp;3.6\. [request_deserialize_from_file_into](#request_deserialize_from_file_into)<br>
 &emsp;3.7\. [try_deserialize](#try_deserialize)<br>
-&emsp;3.8\. [try_deserialize_from_file_into](#try_deserialize_from_file_into)<br>
-&emsp;3.9\. [try_deserialize_into](#try_deserialize_into)<br>
-&emsp;3.10\. [try_deserialize_tables_into](#try_deserialize_tables_into)
+&emsp;3.8\. [try_deserialize_from_file](#try_deserialize_from_file)<br>
+&emsp;3.9\. [try_deserialize_from_file_into](#try_deserialize_from_file_into)<br>
+&emsp;3.10\. [try_deserialize_into](#try_deserialize_into)<br>
+&emsp;3.11\. [try_deserialize_tables_into](#try_deserialize_tables_into)
 <!-- /toc -->
 
 ## Description
@@ -30,7 +31,7 @@ A type with a list of objects inside a record has inner tables. File calls read 
 
 **GDScript**
 ```gdscript
-var entries: Array[Item](Class-Item) = []
+var entries: Array[Item] = []
 CSVDeserializer.deserialize_from_file_into("user://items.csv", entries)
 ```
 
@@ -53,6 +54,7 @@ See [CSV](CSV).
 | `int` | [deserialize_tables_into](#deserialize_tables_into)(tables: Dictionary, target: Variant, options: CSVOptions = null) static |
 | `LoadRequest` | [request_deserialize_from_file_into](#request_deserialize_from_file_into)(path: String, target: Variant, options: CSVOptions = null) static |
 | `DataResult` | [try_deserialize](#try_deserialize)(text: String, type: Variant = null, options: CSVOptions = null) static |
+| `DataResult` | [try_deserialize_from_file](#try_deserialize_from_file)(path: String, type: Variant = null, options: CSVOptions = null) static |
 | `DataResult` | [try_deserialize_from_file_into](#try_deserialize_from_file_into)(path: String, target: Variant, options: CSVOptions = null) static |
 | `DataResult` | [try_deserialize_into](#try_deserialize_into)(text: String, target: Variant, options: CSVOptions = null) static |
 | `DataResult` | [try_deserialize_tables_into](#try_deserialize_tables_into)(tables: Dictionary, target: Variant, options: CSVOptions = null) static |
@@ -79,6 +81,9 @@ Like [deserialize_from_file_into](#deserialize_from_file_into), as a [LoadReques
 
 ### try_deserialize
 Like [deserialize](#deserialize), but returns a [DataResult](Class-DataResult) and prints nothing.
+
+### try_deserialize_from_file
+Like [deserialize_from_file](#deserialize_from_file), but returns a [DataResult](Class-DataResult) and prints nothing. Without a `type`, the inner tables are the files `<name>.<variable>.csv` next to the file whose rows carry an `index` column.
 
 ### try_deserialize_from_file_into
 Like [deserialize_from_file_into](#deserialize_from_file_into), but returns a [DataResult](Class-DataResult) and prints nothing.

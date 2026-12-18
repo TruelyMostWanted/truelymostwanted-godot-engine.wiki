@@ -2,7 +2,7 @@
 
 *Related: [Data Mapper](Data-Mapper), [Data Layout](Data-Layout), [JSON](JSON), [INI](INI), [Errors and platforms](#errors).*
 
-The XML module (`modules/xml`) reads and writes records as XML elements without a type marker. The caller names the type. The `XML` resource and `XMLElement` of 0.3.2 stay as they are until #879; `XMLReader` and `XMLWriter` are the streaming classes of this module.
+The XML module (`modules/xml`) reads and writes records as XML elements without a type marker. The caller names the type. An `.xml` file loads as an [XML](Class-XML) resource with its text and its element tree as `data` ([Text Files](Text-Files)); `XMLReader` and `XMLWriter` are the reader and writer classes of this module.
 
 <!-- toc -->
 **Contents**
@@ -64,7 +64,7 @@ XMLSerializer.serialize_to_file("user://quests.xml", quests, options)
 var result := XMLDeserializer.try_deserialize(FileAccess.get_file_as_string("user://quests.xml"), null, options)
 if not result.is_ok():
 	print(result.get_error_message(), " at line ", result.get_error_line())
-# Streaming: one record at a time
+# One record at a time
 var reader := XMLReader.open("user://quests.xml")
 while not reader.is_eof():
 	var record = reader.read_record()
@@ -138,4 +138,11 @@ The same code is in the test project (`minimal-test-projects/xml`, `Example.gd` 
 
 ## Measurements
 
-Not measured yet: the baseline comes first.
+Windows 11, AMD Ryzen 9 9900X, editor build (`target=editor`, mono, no `dev_build`), game mode, a 10 MiB file, median of 5. No exported template was measured.
+
+| Value of the `XML` resource | Expected | Measured |
+|---|---|---|
+| `load()` time | 822 ms (0.3.2 baseline) | 833 ms |
+| Memory after `load()` | 509 MB (baseline 499 MB plus the 10.5 MB of kept UTF-8 text) | 534 MB |
+
+The serializers and deserializers of this module are not measured.

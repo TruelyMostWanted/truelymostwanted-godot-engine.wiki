@@ -1,6 +1,6 @@
 # How to add a dock
 
-A **dock** is a panel of the editor: Scene, FileSystem, Inspector, and bottom panels like Animation or our [Data Tables](Data-Docks). This page adds your own, copying the **SpriteSheet** dock ([Sprite Sheet](Sprite-Sheet)) and the **Data Tables** dock.
+A **dock** is a panel of the editor: Scene, FileSystem, Inspector, and bottom panels like Animation or our [data docks](Data-Docks). This page adds your own, copying the **SpriteSheet** dock ([Sprite Sheet](Sprite-Sheet)) and the **Tables** dock of the data files.
 
 <!-- toc -->
 **Contents**
@@ -30,7 +30,7 @@ A **dock** is a panel of the editor: Scene, FileSystem, Inspector, and bottom pa
 ## How a dock works
 | Class | Job | Example |
 |---|---|---|
-| `EditorDock` (the dock) | The panel: title, icon, slot, controls. Edits *one object* it is given. | `SpriteSheetEditor`, `DataTablesEditor` |
+| `EditorDock` (the dock) | The panel: title, icon, slot, controls. Edits *one object* it is given. | `SpriteSheetEditor`, `FileDataTablesDock` |
 | `EditorPlugin` (the plugin) | Decides *when*: "this is mine" (`handles`), "edit it" (`edit`), "show" (`make_visible`). | `SpriteSheetEditorPlugin` |
 
 - You click a `SpriteSheet`; the editor asks every plugin "do you handle this?"; ours says yes and passes it to the dock.
@@ -52,25 +52,25 @@ A **dock** is a panel of the editor: Scene, FileSystem, Inspector, and bottom pa
 ## Naming
 - One file pair holds both classes: `<thing>_editor_plugin.h` / `.cpp`.
 - Dock `<Thing>Editor`, plugin `<Thing>EditorPlugin`.
-- A dock not tied to one class gets its own file (`data_table_editor.h`).
+- A dock not tied to one class gets its own file (`file_data_tables_dock.h`).
 - Bottom-dock shortcuts: `bottom_panels/toggle_<name>_bottom_panel`.
 
 ## Step 1: The dock
 - Inherit `EditorDock` and set everything in the **constructor**.
 
-<!-- embed: editor/data/data_table_editor.cpp#L1562-L1570 -->
+<!-- embed: editor/data/file_data_tables_dock.cpp#L2382-L2390 -->
 ```cpp
-DataTableEditor::DataTableEditor() {
+FileDataTablesDock::FileDataTablesDock() {
     singleton = this;
-    set_name(TTRC("Data Table"));
+    set_name(TTRC("Tables"));
     set_icon_name("Grid");
-    set_dock_shortcut(ED_SHORTCUT_AND_COMMAND("bottom_panels/toggle_data_table_bottom_panel", TTRC("Toggle Data Tables Dock")));
+    set_dock_shortcut(ED_SHORTCUT_AND_COMMAND("bottom_panels/toggle_file_data_tables_bottom_panel", TTRC("Toggle Tables Dock")));
     set_default_slot(EditorDock::DOCK_SLOT_BOTTOM);
     set_available_layouts(EditorDock::DOCK_LAYOUT_HORIZONTAL | EditorDock::DOCK_LAYOUT_FLOATING);
     set_global(false);
     set_transient(true);
 ```
-<sub>[`editor/data/data_table_editor.cpp`, lines 1562–1570](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/cb3ad56ea71ccbcd8e6c737f7edc13c4fb270338/editor/data/data_table_editor.cpp#L1562-L1570)</sub>
+<sub>[`editor/data/file_data_tables_dock.cpp`, lines 2382–2390](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/editor/data/file_data_tables_dock.cpp#L2382-L2390)</sub>
 <!-- /embed -->
 
 | Setting | Rule of thumb |
@@ -87,7 +87,7 @@ DataTableEditor::DataTableEditor() {
 ## Step 2: The plugin
 - Create the dock once, add it to the dock manager, close it until needed.
 
-<!-- embed: editor/scene/texture/sprite_sheet_editor_plugin.cpp#L1507-L1535 -->
+<!-- embed: editor/scene/texture/sprite_sheet_editor_plugin.cpp#L1508-L1536 -->
 ```cpp
 void SpriteSheetEditorPlugin::edit(Object *p_object) {
     // Keep the last atlas when the selection moves to a node, so "Assign to Selected Nodes" works.
@@ -119,7 +119,7 @@ SpriteSheetEditorPlugin::SpriteSheetEditorPlugin() {
     add_inspector_plugin(inspector_plugin);
 }
 ```
-<sub>[`editor/scene/texture/sprite_sheet_editor_plugin.cpp`, lines 1507–1535](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/scene/texture/sprite_sheet_editor_plugin.cpp#L1507-L1535)</sub>
+<sub>[`editor/scene/texture/sprite_sheet_editor_plugin.cpp`, lines 1508–1536](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/editor/scene/texture/sprite_sheet_editor_plugin.cpp#L1508-L1536)</sub>
 <!-- /embed -->
 
 <!-- embed: editor/scene/texture/sprite_sheet_editor_plugin.h#L271-L283 -->
@@ -148,11 +148,11 @@ public:
 - One line in [`editor/register_editor_types.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/editor/register_editor_types.cpp), plus the include.
 - In a module: the same line in `register_types.cpp`, inside `MODULE_INITIALIZATION_LEVEL_EDITOR` and `#ifdef TOOLS_ENABLED`.
 
-<!-- embed: editor/register_editor_types.cpp#L303 -->
+<!-- embed: editor/register_editor_types.cpp#L334 -->
 ```cpp
 EditorPlugins::add_by_type<SpriteSheetEditorPlugin>();
 ```
-<sub>[`editor/register_editor_types.cpp`, line 303](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/register_editor_types.cpp#L303)</sub>
+<sub>[`editor/register_editor_types.cpp`, line 334](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/editor/register_editor_types.cpp#L334)</sub>
 <!-- /embed -->
 
 ## Step 4: Undo and redo
@@ -160,7 +160,7 @@ EditorPlugins::add_by_type<SpriteSheetEditorPlugin>();
 - Pass the edited object as context, so the step lands in *its* history.
 - Do and undo methods are called by name: they must be **bound** methods of the resource.
 
-<!-- embed: editor/scene/texture/sprite_sheet_editor_plugin.cpp#L111-L115 -->
+<!-- embed: editor/scene/texture/sprite_sheet_editor_plugin.cpp#L112-L116 -->
 ```cpp
 EditorUndoRedoManager *undo_redo = EditorUndoRedoManager::get_singleton();
 undo_redo->create_action(TTR("Rename Region"), UndoRedo::MERGE_DISABLE, p_atlas.ptr());
@@ -168,22 +168,22 @@ undo_redo->add_do_method(p_atlas.ptr(), "rename_region", p_from, p_to);
 undo_redo->add_undo_method(p_atlas.ptr(), "rename_region", p_to, p_from);
 undo_redo->commit_action();
 ```
-<sub>[`editor/scene/texture/sprite_sheet_editor_plugin.cpp`, lines 111–115](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/scene/texture/sprite_sheet_editor_plugin.cpp#L111-L115)</sub>
+<sub>[`editor/scene/texture/sprite_sheet_editor_plugin.cpp`, lines 112–116](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/editor/scene/texture/sprite_sheet_editor_plugin.cpp#L112-L116)</sub>
 <!-- /embed -->
 
 ## Step 5: Files that move or disappear
-- A dock that edits a **file** listens to the FileSystem dock: moved → update the tab, removed → close it.
+- A dock that edits a **file** listens to the FileSystem dock: removed → close it (the Tables dock also reacts to a removed folder).
 
-<!-- embed: editor/data/data_table_editor.cpp#L1383-L1388 -->
+<!-- embed: editor/data/file_data_tables_dock.cpp#L2338-L2343 -->
 ```cpp
-    if (p_what == NOTIFICATION_READY) {
-        if (FileSystemDock::get_singleton()) {
-            FileSystemDock::get_singleton()->connect(SNAME("files_moved"), callable_mp(this, &DataTableEditor::_file_moved));
-            FileSystemDock::get_singleton()->connect(SNAME("folder_moved"), callable_mp(this, &DataTableEditor::_file_moved));
-            FileSystemDock::get_singleton()->connect(SNAME("file_removed"), callable_mp(this, &DataTableEditor::_file_removed));
-            FileSystemDock::get_singleton()->connect(SNAME("folder_removed"), callable_mp(this, &DataTableEditor::_folder_removed));
+    switch (p_what) {
+        case NOTIFICATION_READY: {
+            if (FileSystemDock::get_singleton()) {
+                FileSystemDock::get_singleton()->connect(SNAME("file_removed"), callable_mp(this, &FileDataTablesDock::_file_removed));
+                FileSystemDock::get_singleton()->connect(SNAME("folder_removed"), callable_mp(this, &FileDataTablesDock::_folder_removed));
+            }
 ```
-<sub>[`editor/data/data_table_editor.cpp`, lines 1383–1388](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/cb3ad56ea71ccbcd8e6c737f7edc13c4fb270338/editor/data/data_table_editor.cpp#L1383-L1388)</sub>
+<sub>[`editor/data/file_data_tables_dock.cpp`, lines 2338–2343](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/editor/data/file_data_tables_dock.cpp#L2338-L2343)</sub>
 <!-- /embed -->
 
 ## Watch out

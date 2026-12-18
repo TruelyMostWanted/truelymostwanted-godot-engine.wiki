@@ -598,7 +598,7 @@ Replaced by the typed tables: the hand-written SQL of 0.3.2 for saving a list of
 
 - **Limits:** No write-ahead logging (WAL) and no `load_extension()`. No file locks: open each database file through one `SQLiteDatabase` at a time, and use one object from one thread at a time. `res://` and PCK databases are read-only at runtime; the Data Tables dock edits them in the editor only. `SQLiteStatement` stops working when its database is closed. The Database dock can't load BLOBs from files. No row-to-resource mapping or encryption.
 - **Platforms:** All platforms, including the schema API and loading `.db` files as resources. The table overview and the Data Tables dock are editor only; on the Web editor, the dock can't write project files. On the Web the rollback journal is kept in memory and the file in `user://` is written to IndexedDB on every commit, so group writes in transactions. The default Web template is single-threaded. To build without the module: `module_sqlite_enabled=no`.
-- **Related:** [CSV](CSV) (tables edited in a spreadsheet, with the Data Tables dock), [Data Schemas](Data-Schemas), [Path Prefixes](Path-Prefixes), [PCK Packages](PCK-Packages).
+- **Related:** [CSV](CSV) (tables edited in a spreadsheet, with the Data Tables dock), Data Schemas, [Path Prefixes](Path-Prefixes), [PCK Packages](PCK-Packages).
 - Class reference: [SQLiteDatabase](Class-SQLiteDatabase), [SQLiteStatement](Class-SQLiteStatement), [SQLiteColumn](Class-SQLiteColumn), [SQLiteSerializer](Class-SQLiteSerializer), [SQLiteDeserializer](Class-SQLiteDeserializer), [SQLiteOptions](Class-SQLiteOptions).
 - Test project: [`sqlite`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/sqlite)
 

@@ -2,7 +2,7 @@
 
 **Inherits:** `Resource`
 
-**Inherited By:** [TextDataFile](Class-TextDataFile)
+**Inherited By:** TextDataFile
 
 
 <!-- toc -->
@@ -26,7 +26,7 @@
 
 ## Description
 
-`TextFile` reads and writes plain text. [load](#load) reads a file, [save](#save) writes one. The extensions are `.txt` and `.log`. For a text that is parsed into values, use [TextDataFile](Class-TextDataFile) or one of its classes. See [Guide: Text Files](Text-Files).
+`TextFile` reads and writes plain text. [load](#load) reads a file, [save](#save) writes one. The extensions are `.txt` and `.log`. For a text that is parsed into values, use TextDataFile or one of its classes. See [Guide: Text Files](Text-Files).
 
 **GDScript**
 ```gdscript

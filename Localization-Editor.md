@@ -1,6 +1,6 @@
 # Editing Catalogs
 
-A localization catalog is a table, and you edit it like one. Open a `TextLocalizationCatalog` or `ResourceLocalizationCatalog` and the **CSV Table** dock shows one row per key and one column per locale; the Inspector tells you what is still missing. The same data is available from scripts: `get_entry()`, `set_entry()`, `get_note()`, `set_note()`, `validate()` and `to_po()`. The catalogs themselves: [Localization Catalogs](Localization-Catalogs); the files they come from are listed in a [FilesManifest](File-Manifests) in the project settings.
+A localization catalog is a table, and you edit it like one. Open a `TextLocalizationCatalog` or `ResourceLocalizationCatalog` and the **Tables** dock shows one row per key and one column per locale; the Inspector tells you what is still missing. The same data is available from scripts: `get_entry()`, `set_entry()`, `get_note()`, `set_note()`, `validate()` and `to_po()`. The catalogs themselves: [Localization Catalogs](Localization-Catalogs); the files they come from are listed in a [FilesManifest](File-Manifests) in the project settings.
 
 <!-- toc -->
 **Contents**
@@ -35,23 +35,24 @@ enemy.count,enemy.count.plural,plural,{count} enemy,{count} Gegner,{count} ennem
 ```
 
 1. Right-click `ui_missing.csv` in the FileSystem dock and choose **Use as Text Localization Catalog** (see [below](#use-a-data-file-as-a-catalog) for what this does). An `.lcat` or `.tres` catalog needs no such step.
-2. Double-click the file. The **CSV Table** dock opens the table in *catalog mode*, and the Inspector shows the catalog. The red cells are the missing `fr` texts; `enemy.count` has a second row for its plural form.
+2. Double-click the file. The catalog opens in the normal **Tables** dock, and the Inspector shows the catalog. The grey cells are the missing `fr` texts; `enemy.count` has a second row for its plural form.
 
-The table has a column for the key, the context and the plural key (in a resource catalog: the expected resource type), one column per locale and one per translator note column such as `_notes`. A key with plural forms has child rows: the row of the key holds the first form, the child rows `form 1`, `form 2`, ... the others. Which forms a locale needs follows its plural rule.
+The table has a column for the key, the context and the plural key (in a resource catalog: the expected resource type), one column per locale and one per translator note column such as `_notes`. A key with plural forms has one row per form: the first row holds the plural key and the first form, the next rows repeat the key and show the form number (`1`, `2`, ...) in the plural column. Which forms a locale needs follows its plural rule.
 
-![Data Tables dock in catalog mode: columns key, context, plural key, en, de, fr and a notes column; the row enemy.count has a child row for the second plural form, two fr cells are red](images/Localization-Editor/csv-table-catalog.png)
+![Tables dock with a catalog in Edit Mode: columns key, context, plural, en, de, fr and notes; enemy.count has a second row for the second plural form, two fr cells are grey](images/Localization-Editor/csv-table-catalog.png)
 
 ## Edit in the table
 
+- **Edit Mode:** click **Edit Mode** above the table. **View Mode** only shows the catalog.
 - **Edit a cell:** double-click it, type, press Enter. One edit is one undo step.
-- **Add a key:** **Add Key** adds an empty row at the end; type the key (and a context if you need one).
-- **Remove keys:** select cells of the keys, press Delete or click **Remove Keys**.
-- **Add a locale:** **Add Locale...** opens a dialog where you pick a language and, if you need them, a script and a country (`fr`, `pt_BR`); the locale becomes a column. **Remove Locale Column** (or the context menu of a locale header) removes the locale of the selected column.
-- **Add a note column:** type a name into the **Note column** field, for example `max_length`, and click **Add Note Column**; it is stored as `_max_length`.
+- **Add a key:** **+ Row** adds an empty row; type the key (and a context if you need one).
+- **Remove keys:** select the rows of the keys and click **Delete**.
+- **Add a locale:** **+ Locale...** opens a dialog where you pick a language and, if you need them, a script and a country (`fr`, `pt_BR`); the locale becomes a column. To remove a locale, right-click its column header and choose **Remove Locale "fr" from Catalog**.
+- **Add a note column:** right-click a column header and choose **Add Note Column...**; type a name, for example `max_length`. It is stored as `_max_length`. The same menu removes a note column.
 - **Resource paths:** in a resource catalog, drag a file from the FileSystem dock onto a locale cell to fill in its path.
 - **Paste:** copy cells from a spreadsheet and paste them into the table; tab-separated cells fill a block starting at the selected cell. The paste is one undo step.
 - **Undo / redo:** `Ctrl+Z` / `Ctrl+Y`. Every change is one or more `set_entry()` calls in the undo history of the catalog: the global history for a catalog saved as its own file, the scene's history for a new catalog that is not saved yet.
-- **Save:** **Save** or `Ctrl+S` writes the catalog in the format of its file (`csv`, `json`, `yaml`, `toml`, `ini`, `xml`, `lcat`, `tres`). A CSV you marked as a catalog is saved in place, as CSV.
+- **Save:** `Ctrl+S` writes the catalog in the format of its file (`csv`, `json`, `yaml`, `toml`, `ini`, `xml`, `lcat`, `tres`). A CSV you marked as a catalog is saved in place, as CSV.
 
 The table stays open while you click other files in the FileSystem dock, so you can look something up and come back; it is replaced only when you open another table, and closed when its file is deleted or moved. The status line at the bottom shows the result of your last action; the next change clears it.
 
@@ -65,7 +66,7 @@ The table validates the catalog a moment after you stop typing (the same check a
 - a **duplicate key** (a key defined twice in the file you loaded) colors the key cell; the definitions were merged,
 - an **invalid locale** colors the header of a column whose code is not a known language.
 
-The red cells above are the missing `fr` texts. The status line at the bottom lists the missing translations per locale, for example `Missing translations: de: 3, fr: 12`. Issues carry the line of their key in the source file when the catalog was loaded from a text file, so you can jump to it in the script editor.
+The grey cells above are the missing `fr` texts. The status line at the bottom lists the missing translations per locale, for example `Missing translations: de: 3, fr: 12`. Issues carry the line of their key in the source file when the catalog was loaded from a text file, so you can jump to it in the script editor.
 
 ## The Inspector summary
 
@@ -82,11 +83,11 @@ The numbers come from the file's locale table, so no locale is loaded for them.
 Click the catalog file once in the FileSystem dock to see this. The list above the properties follows your edits in the table a moment after you stop typing, and shows:
 
 - the **missing keys per locale** (the first 100, with the number of the rest),
-- the same issue and missing counts as the status line of the Data Tables dock.
+- the same issue and missing counts as the status line of the Tables dock.
 
-**Save POT...** for text catalogs is in the **Table** menu of the Data Tables dock, see [POT and PO files](#pot-and-po-files).
+**Save POT...** for text catalogs is in the right-click menu of the list of tables in the Tables dock, see [POT and PO files](#pot-and-po-files).
 
-The Inspector has no dock button: the **Data Tables** dock opens by itself with the catalog ([Data Docks](Data-Docks#translations)).
+The Inspector has no dock button: the **Tables** dock opens by itself with the catalog ([Data Docks](Data-Docks#translations)).
 
 ## Use a data file as a catalog
 
@@ -123,7 +124,7 @@ With **Project Settings > Localization** (`internationalization/localization/exp
 - an empty `locale` gives a **template** (POT): every `msgid` with an empty `msgstr` (and `msgstr[N]` per plural form),
 - a locale gives a **PO** file with its texts, its plural rule as `Plural-Forms` and a `Language` header.
 
-Contexts become `msgctxt`, plural keys `msgid_plural`, notes `#.` comments. Godot loads the PO file as a `Translation`, so you can hand the template to a translation tool and use its result. **Table > Save POT...** in the Data Tables dock writes the template.
+Contexts become `msgctxt`, plural keys `msgid_plural`, notes `#.` comments. Godot loads the PO file as a `Translation`, so you can hand the template to a translation tool and use its result. **Save POT...** in the right-click menu of the table list of the Tables dock writes the template.
 
 ## Using the API
 
@@ -152,17 +153,15 @@ catalog.set_note(&"menu.play", "Main menu button")
 catalog.set_note(&"menu.play", "12", &"", &"max_length")  # column _max_length
 print(catalog.get_note(&"menu.play"))  # Main menu button
 
-# Validate. Options limit the issues.
-var options := DataTableValidationOptions.new()
-options.max_issues = -1  # All issues (the default is 1000).
-var result := catalog.validate(options)
-for i in result.get_issue_count():
-	print(result.get_issue_path(i), " ", result.get_issue_field(i), " line ", result.get_issue_line(i))
+# Validate. The DataResult is ok when nothing is wrong; every problem is a line of its warnings.
+var result := catalog.validate()  # validate(false) skips the missing translations.
+if not result.is_ok():
+	print("First problem, line ", result.get_error_line(), ": ", result.get_error_message())
+	for problem in result.get_warnings():
+		print(problem)
 
-# CSV with ; as delimiter, and the POT.
-var csv := CSV.new()
-csv.delimiter = ";"
-print(catalog.to_text(ResourceTextSerializer.FORMAT_CSV, csv))
+# CSV text (the delimiter is the Project Setting filesystem/resources/text_formats/csv_delimiter), and the POT.
+print(catalog.to_text(LocalizationCatalog.TEXT_FORMAT_CSV))
 FileAccess.open("res://localization/ui.pot", FileAccess.WRITE).store_string(catalog.to_po())
 ```
 
@@ -184,23 +183,24 @@ catalog.SetNote("menu.play", "Main menu button", "", "notes");
 catalog.SetNote("menu.play", "12", "", "max_length"); // Column _max_length.
 GD.Print(catalog.GetNote("menu.play", "", "notes"));
 
-var options = new DataTableValidationOptions { MaxIssues = -1 };
-DataTableValidation result = catalog.Validate(options);
-for (int i = 0; i < result.GetIssueCount(); i++)
+DataResult result = catalog.Validate();
+if (!result.IsOk())
 {
-	GD.Print($"{result.GetIssuePath(i)} {result.GetIssueField(i)} line {result.GetIssueLine(i)}");
+	GD.Print($"First problem, line {result.GetErrorLine()}: {result.GetErrorMessage()}");
+	foreach (string problem in result.GetWarnings())
+	{
+		GD.Print(problem);
+	}
 }
 
-var csvOptions = new SerializerOptions { CsvDelimiter = ";" };
-GD.Print(catalog.ToText(ResourceTextSerializer.Format.Csv, csvOptions));
+GD.Print(catalog.ToText(LocalizationCatalog.TextFormat.Csv));
 using var file = FileAccess.Open("res://localization/ui.pot", FileAccess.ModeFlags.Write);
 file.StoreString(catalog.ToPo());
 ```
 
 **C++ (GDExtension)**
 ```cpp
-#include <godot_cpp/classes/data_table_validation.hpp>
-#include <godot_cpp/classes/data_validation_options.hpp>
+#include <godot_cpp/classes/data_result.hpp>
 #include <godot_cpp/classes/file_access.hpp>
 #include <godot_cpp/classes/text_localization_catalog.hpp>
 
@@ -218,19 +218,20 @@ catalog->set_entry("menu.play", before); // Undo.
 catalog->set_note("menu.play", "Main menu button");
 catalog->set_note("menu.play", "12", "", "max_length"); // Column _max_length.
 
-Ref<DataTableValidationOptions> options;
-options.instantiate();
-options->set_max_issues(-1);
-Ref<DataTableValidation> result = catalog->validate(options);
-for (int i = 0; i < result->get_issue_count(); i++) {
-	UtilityFunctions::print(result->get_issue_path(i), " line ", result->get_issue_line(i));
+Ref<DataResult> result = catalog->validate();
+if (!result->is_ok()) {
+	UtilityFunctions::print("First problem, line ", result->get_error_line(), ": ", result->get_error_message());
+	PackedStringArray warnings = result->get_warnings();
+	for (int i = 0; i < warnings.size(); i++) {
+		UtilityFunctions::print(warnings[i]);
+	}
 }
 
 Ref<FileAccess> file = FileAccess::open("res://localization/ui.pot", FileAccess::WRITE);
 file->store_string(catalog->to_po());
 ```
 
-A note is a text for translators in a column such as `_notes` or `_max_length`; it is never used to look up a text, and an empty note removes it. `set_note()` adds the key and the column when needed; the names `key`, `context`, `plural` and `type` are reserved. `get_entry()` returns an empty `Dictionary` for a missing key; `_key` and `_context` appear only for keys with a context, and empty texts and notes are left out. `set_entry()` clears every field the entry does not have. Lines in `validate()` need a catalog that was loaded from a text file through `ResourceLoader` (`load()`); a catalog from `load_from_text()` has no file and gives no lines.
+A note is a text for translators in a column such as `_notes` or `_max_length`; it is never used to look up a text, and an empty note removes it. `set_note()` adds the key and the column when needed; the names `key`, `context`, `plural` and `type` are reserved. `get_entry()` returns an empty `Dictionary` for a missing key; `_key` and `_context` appear only for keys with a context, and empty texts and notes are left out. `set_entry()` clears every field the entry does not have. `validate()` gives the line of a problem for a catalog that was loaded from a text file with `load_from_file()`; a catalog from `load_from_text()` has no file and gives line `0` and warnings without a line.
 
 ## A complete example: fill the missing French texts
 
@@ -325,21 +326,21 @@ The runtime parts (`get_entry()`, `set_entry()`, `validate()`, `to_po()`, CSV de
 ### Reference
 
 - Test project: [`localization-editor`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/localization-editor), with the example data of this page and runnable Example scenes in GDScript and C#.
-- Class reference: [LocalizationCatalog](Class-LocalizationCatalog), [TextLocalizationCatalog](Class-TextLocalizationCatalog), [ResourceLocalizationCatalog](Class-ResourceLocalizationCatalog), [DataTableValidation](Class-DataTableValidation), [DataTableValidationOptions](Class-DataTableValidationOptions).
+- Class reference: [LocalizationCatalog](Class-LocalizationCatalog), [TextLocalizationCatalog](Class-TextLocalizationCatalog), [ResourceLocalizationCatalog](Class-ResourceLocalizationCatalog), [DataResult](Class-DataResult).
 - Guides: [Localization Catalogs](Localization-Catalogs), [CSV](CSV) (the table dock), [Text Localization](Text-Localization).
 
 Issue: #346
 
 ## Measurements
 
-Benchmark: `truelymostwanted-godot-engine-testing/unit-test-projects/localization-editor` (check scripts, BENCH lines).
+Data set: 20,000 keys × 12 locales, 90 % filled, loaded with `load_from_text()`. GDScript, headless editor build (debug, Mono), Windows 11, 2026-12-18, one run of the example project, `validate()` three runs. C# was not measured. The expected values are those of the build before 0.3.3 (2026-11-27, same data set).
 
-| Metric | GDScript | C# |
+| Metric | Expected (0.3.2, GDScript) | Measured (0.3.3, GDScript) |
 |---|---|---|
-| `validate()` default options (stops at 1,000 issues) | 0.9 ms | 1.1 ms |
-| `validate()` without limit (22,000 issues) | 18.2 ms | 24.8 ms |
-| One table page: 500 × `get_entry()` | 2.8 ms | 3.6 ms |
-| Inspector missing list: `get_missing_rows()` × 12 locales | 0.4 ms | 1.0 ms |
-| `to_po("de")` (1.18 MB) | 29.7 ms | 39.0 ms |
+| `validate()` all problems (24,000 warnings) | 18.2 ms (22,000 issues, without limit) | 23.2 to 32.9 ms |
+| `validate(false)` (no missing-translation check) | not measured | 0.1 ms |
+| 500 × `get_entry()` | 2.8 ms | 1.9 ms |
+| `get_missing_rows()` × 12 locales | 0.4 ms | 0.5 ms |
+| `to_po("de")` | 29.7 ms (1.18 MB) | 25.2 ms (0.78 MB: shorter texts) |
 
-Windows 11, editor build, 2026-11-27. Data set: 20,000 keys × 12 locales, 90 % filled. The inspector and the table dock only touch one page and the missing counts, so opening them stays in the low milliseconds even for this catalog.
+`validate()` has no issue limit in 0.3.3 (the 0.3.2 default stopped at 1,000 issues). The inspector and the table dock only touch one page and the missing counts, so opening them stays in the low milliseconds even for this catalog.

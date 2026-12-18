@@ -1,6 +1,6 @@
 # JSONReader
 
-**Inherits:** [RecordReader](Class-RecordReader) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+**Inherits:** RecordReader < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Reads a JSON table file record by record.
 
@@ -34,9 +34,9 @@ GD.Print(reader.GetTableName()); // "Items" for {"Items": [ ... ]}.
 var records = reader.ReadRecords(100);
 ```
 
-See [RecordReader](Class-RecordReader) for reading, seeking, errors and the whole file fallback.
+See RecordReader for reading, seeking, errors and the whole file fallback.
 
-See the guide [Record readers and writers](Record-Readers-And-Writers).
+See the guide [Record readers and writers](Text-Serialization).
 
 ## Methods
 

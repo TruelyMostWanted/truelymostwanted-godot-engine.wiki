@@ -35,11 +35,11 @@
 - One line defines a setting: **name**, **type and hint** (which field), **default**.
 - Only values that **differ from the default** go to `project.godot`. The default is what every existing project gets.
 
-<!-- embed: scene/main/load_request.cpp#L163 -->
+<!-- embed: scene/main/load_request.cpp#L166 -->
 ```cpp
 GLOBAL_DEF(PropertyInfo(Variant::INT, "application/run/load_request_frame_budget_msec", PROPERTY_HINT_RANGE, "0,100,1,or_greater,suffix:ms"), 8);
 ```
-<sub>[`scene/main/load_request.cpp`, line 163](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/scene/main/load_request.cpp#L163)</sub>
+<sub>[`scene/main/load_request.cpp`, line 166](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/scene/main/load_request.cpp#L166)</sub>
 <!-- /embed -->
 
 ## Where the files go
@@ -47,7 +47,7 @@ A setting is defined by the part of the engine that uses it, in a function that 
 
 | Where | Use when | Example |
 |---|---|---|
-| static `register_settings()`, called from `register_core_types()` / `register_scene_types()` | a class with several settings | [`resource_text_serializer.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/core/io/resource_text_serializer.cpp), called in [`core/register_core_types.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/core/register_core_types.cpp) |
+| static `register_settings()`, called from the module's initialize function (or `register_core_types()` / `register_scene_types()`) | a class with several settings | [`modules/csv/csv_options.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/modules/csv/csv_options.cpp), called in [`modules/csv/register_types.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/modules/csv/register_types.cpp) |
 | `initialize()` of your class | one setting, init exists | [`scene/main/load_request.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/scene/main/load_request.cpp) |
 | `define_project_settings()` in a module | optional module | [`modules/gltf/resource_format_gltf.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/modules/gltf/resource_format_gltf.cpp) |
 | `ProjectSettings::_register()` | small change in an existing Godot area | [`core/config/project_settings.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/core/config/project_settings.cpp) |
@@ -55,47 +55,39 @@ A setting is defined by the part of the engine that uses it, in a function that 
 - Prefer your **own** file over Godot's big `project_settings.cpp`. Merges stay easy.
 - Docs for every setting: [`doc/classes/ProjectSettings.xml`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/doc/classes/ProjectSettings.xml).
 
-<!-- embed: core/io/resource_text_serializer.cpp#L99-L107 -->
+<!-- embed: modules/csv/csv_options.cpp#L41-L45 -->
 ```cpp
-void ResourceTextSerializer::register_settings() {
-    GLOBAL_DEF(SETTING_INDENT, "  ");
-    GLOBAL_DEF(SETTING_ENUMS_AS_NAMES, true);
-    GLOBAL_DEF(SETTING_SORT_KEYS, false);
-    GLOBAL_DEF(SETTING_FULL_PRECISION_FLOATS, false);
-    GLOBAL_DEF(SETTING_CSV_DELIMITER, ",");
-    GLOBAL_DEF(SETTING_CSV_HEADERS, true);
-    GLOBAL_DEF(PropertyInfo(Variant::INT, SETTING_INI_VALUE_STYLE, PROPERTY_HINT_ENUM, "Plain,Godot Variant"), int(SerializerOptions::INI_VALUE_SYNTAX_GODOT_VARIANT));
-    GLOBAL_DEF(SETTING_XML_DECLARATION, true);
+void CSVOptions::register_settings() {
+    GLOBAL_DEF_BASIC(PropertyInfo(Variant::INT, SETTING_SEPARATOR, PROPERTY_HINT_ENUM, "Auto,Comma,Semicolon,Tab"), 0);
+    GLOBAL_DEF_BASIC(PropertyInfo(Variant::BOOL, SETTING_HEADER), true);
+    GLOBAL_DEF_BASIC(PropertyInfo(Variant::INT, SETTING_LINE_ENDING, PROPERTY_HINT_ENUM, "LF,CRLF"), int(LINE_ENDING_LF));
+}
 ```
-<sub>[`core/io/resource_text_serializer.cpp`, lines 99–107](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/core/io/resource_text_serializer.cpp#L99-L107)</sub>
+<sub>[`modules/csv/csv_options.cpp`, lines 41–45](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/modules/csv/csv_options.cpp#L41-L45)</sub>
 <!-- /embed -->
 
-<!-- embed: core/register_core_types.cpp#L539 -->
+<!-- embed: modules/csv/register_types.cpp#L68 -->
 ```cpp
-ResourceTextSerializer::register_settings();
+    CSVOptions::register_settings();
 ```
-<sub>[`core/register_core_types.cpp`, line 539](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/core/register_core_types.cpp#L539)</sub>
+<sub>[`modules/csv/register_types.cpp`, line 68](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/modules/csv/register_types.cpp#L68)</sub>
 <!-- /embed -->
 
 ## Naming
 - `area/group/name`, all `snake_case`.
 - **area** = tab on the left (`application`, `audio`, `display`, `filesystem`, `rendering`, `debug`…). Reuse one if it fits.
-- **group** = heading in that tab (`run`, `info`, `resources/text_formats`).
+- **group** = heading in that tab (`run`, `info`, `csv`).
 - **name** says what is *on*: `read_file_tags`, not `dont_read_file_tags`.
 - Unit in the hint (`suffix:ms`); in the name only if unclear (`..._msec`).
 - Used twice? Make a constant once:
 
-<!-- embed: core/io/resource_text_serializer.cpp#L63-L69 -->
+<!-- embed: modules/csv/csv_options.h#L50-L52 -->
 ```cpp
-static constexpr const char *SETTING_INDENT = "filesystem/resources/text_formats/indent";
-static constexpr const char *SETTING_ENUMS_AS_NAMES = "filesystem/resources/text_formats/enums_as_names";
-static constexpr const char *SETTING_SORT_KEYS = "filesystem/resources/text_formats/sort_keys";
-static constexpr const char *SETTING_FULL_PRECISION_FLOATS = "filesystem/resources/text_formats/full_precision_floats";
-static constexpr const char *SETTING_CSV_DELIMITER = "filesystem/resources/text_formats/csv_delimiter";
-static constexpr const char *SETTING_CSV_HEADERS = "filesystem/resources/text_formats/csv_headers";
-static constexpr const char *SETTING_INI_VALUE_STYLE = "filesystem/resources/text_formats/ini_value_style";
+    static constexpr const char *SETTING_SEPARATOR = "data_files/csv/separator";
+    static constexpr const char *SETTING_HEADER = "data_files/csv/header";
+    static constexpr const char *SETTING_LINE_ENDING = "data_files/csv/line_ending";
 ```
-<sub>[`core/io/resource_text_serializer.cpp`, lines 63–69](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/core/io/resource_text_serializer.cpp#L63-L69)</sub>
+<sub>[`modules/csv/csv_options.h`, lines 50–52](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/modules/csv/csv_options.h#L50-L52)</sub>
 <!-- /embed -->
 
 - A typo in a name is no error: `GLOBAL_GET` just returns nothing.
@@ -104,11 +96,11 @@ static constexpr const char *SETTING_INI_VALUE_STYLE = "filesystem/resources/tex
 - Without a `PropertyInfo` the type comes from the default value. For a hint (range, enum, file) pass a `PropertyInfo`.
 - Make sure the function runs once at startup, **before** anything reads the setting.
 
-<!-- embed: core/config/project_settings.cpp#L1824 -->
+<!-- embed: core/config/project_settings.cpp#L1832 -->
 ```cpp
 GLOBAL_DEF("audio/general/read_file_tags", true);
 ```
-<sub>[`core/config/project_settings.cpp`, line 1824](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/core/config/project_settings.cpp#L1824)</sub>
+<sub>[`core/config/project_settings.cpp`, line 1832](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/core/config/project_settings.cpp#L1832)</sub>
 <!-- /embed -->
 
 ## Step 2: Read it
@@ -120,18 +112,18 @@ GLOBAL_DEF("audio/general/read_file_tags", true);
 - Both return the value **with overrides** (feature tags like `.web`, `override.cfg`). That is what you want.
 - Users can type anything into `project.godot`: clamp numbers, fall back for unknown enum values.
 
-<!-- embed: scene/main/load_request.cpp#L847 -->
+<!-- embed: scene/main/load_request.cpp#L918 -->
 ```cpp
 const uint64_t budget_usec = uint64_t(MAX(int(GLOBAL_GET("application/run/load_request_frame_budget_msec")), 0)) * 1000;
 ```
-<sub>[`scene/main/load_request.cpp`, line 847](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/scene/main/load_request.cpp#L847)</sub>
+<sub>[`scene/main/load_request.cpp`, line 918](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/scene/main/load_request.cpp#L918)</sub>
 <!-- /embed -->
 
-<!-- embed: scene/resources/audio/audio_stream_tags.cpp#L766 -->
+<!-- embed: scene/resources/audio/audio_stream_tags.cpp#L834 -->
 ```cpp
 if (p_stream && GLOBAL_GET_CACHED(bool, "audio/general/read_file_tags")) {
 ```
-<sub>[`scene/resources/audio/audio_stream_tags.cpp`, line 766](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/scene/resources/audio/audio_stream_tags.cpp#L766)</sub>
+<sub>[`scene/resources/audio/audio_stream_tags.cpp`, line 834](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/scene/resources/audio/audio_stream_tags.cpp#L834)</sub>
 <!-- /embed -->
 
 ## Step 3: Document it
@@ -143,13 +135,13 @@ if (p_stream && GLOBAL_GET_CACHED(bool, "audio/general/read_file_tags")) {
 ```
 (`<editor>` = `bin/godot.windows.editor.x86_64.mono.exe`, `bin/godot.linuxbsd.editor.x86_64.mono` or `bin/godot.macos.editor.arm64.mono`; same on all systems)
 
-<!-- embed: doc/classes/ProjectSettings.xml#L516-L518 -->
+<!-- embed: doc/classes/ProjectSettings.xml#L563-L565 -->
 ```xml
 <member name="audio/general/read_file_tags" type="bool" setter="" getter="" default="true">
     If [code]true[/code], track information (title, artist, album, cover and so on, see [member AudioStream.title]) is read from the file when an [AudioStreamMP3], [AudioStreamWAV], [AudioStreamOggVorbis] or [AudioStreamOpus] is loaded from a buffer or file at runtime, and when such a file is imported. If [code]false[/code], the track information stays empty and the tags are not parsed. Can be overridden per file with the [code]info/read_file_tags[/code] import option.
 </member>
 ```
-<sub>[`doc/classes/ProjectSettings.xml`, lines 516–518](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/doc/classes/ProjectSettings.xml#L516-L518)</sub>
+<sub>[`doc/classes/ProjectSettings.xml`, lines 563–565](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/doc/classes/ProjectSettings.xml#L563-L565)</sub>
 <!-- /embed -->
 
 ## Examples for every type
@@ -166,20 +158,20 @@ GLOBAL_DEF(PropertyInfo(Variant::FLOAT, "filesystem/scene_formats/animation_fps"
 
 - **String:** plain text field.
 
-<!-- embed: core/io/resource_text_serializer.cpp#L100 -->
+<!-- embed: scene/main/screenshot_server.cpp#L172 -->
 ```cpp
-GLOBAL_DEF(SETTING_INDENT, "  ");
+    GLOBAL_DEF(PropertyInfo(Variant::STRING, SETTING_FILE_NAME), "Screenshot {year}-{month}-{day} {hour}-{minute}-{second}");
 ```
-<sub>[`core/io/resource_text_serializer.cpp`, line 100](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/core/io/resource_text_serializer.cpp#L100)</sub>
+<sub>[`scene/main/screenshot_server.cpp`, line 172](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/scene/main/screenshot_server.cpp#L172)</sub>
 <!-- /embed -->
 
 - **File, save file, folder:** `PROPERTY_HINT_FILE` + filter, `PROPERTY_HINT_SAVE_FILE`, `PROPERTY_HINT_DIR`.
 
-<!-- embed: core/config/project_settings.cpp#L1814 -->
+<!-- embed: core/config/project_settings.cpp#L1822 -->
 ```cpp
 GLOBAL_DEF_BASIC(PropertyInfo(Variant::STRING, "audio/buses/default_bus_layout", PROPERTY_HINT_FILE, "*.tres"), "res://default_bus_layout.tres");
 ```
-<sub>[`core/config/project_settings.cpp`, line 1814](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/core/config/project_settings.cpp#L1814)</sub>
+<sub>[`core/config/project_settings.cpp`, line 1822](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/core/config/project_settings.cpp#L1822)</sub>
 <!-- /embed -->
 
 <!-- embed: main/performance_recorder.cpp#L959 -->
@@ -198,31 +190,30 @@ GLOBAL_DEF(PropertyInfo(Variant::STRING, SETTING_FOLDER, PROPERTY_HINT_DIR), "us
 
 - **Enum (drop-down):** a fixed choice is an `int` setting; the hint lists names **in enum order**. Never a string the user must type.
 
-<!-- embed: core/io/resource_text_serializer.cpp#L106 -->
+<!-- embed: modules/csv/csv_options.cpp#L43 -->
 ```cpp
-GLOBAL_DEF(PropertyInfo(Variant::INT, SETTING_INI_VALUE_STYLE, PROPERTY_HINT_ENUM, "Plain,Godot Variant"), int(SerializerOptions::INI_VALUE_SYNTAX_GODOT_VARIANT));
+    GLOBAL_DEF_BASIC(PropertyInfo(Variant::BOOL, SETTING_HEADER), true);
 ```
-<sub>[`core/io/resource_text_serializer.cpp`, line 106](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/core/io/resource_text_serializer.cpp#L106)</sub>
+<sub>[`modules/csv/csv_options.cpp`, line 43](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/modules/csv/csv_options.cpp#L43)</sub>
 <!-- /embed -->
 
-<!-- embed: core/io/serializer_options.h#L43-L47 -->
+<!-- embed: modules/csv/csv_options.h#L45-L48 -->
 ```cpp
-enum IniValueSyntax {
-    INI_VALUE_SYNTAX_PLAIN, // Plain text that other tools can read (`name=Ann`, `size=1, 2`).
-    INI_VALUE_SYNTAX_GODOT_VARIANT, // Godot Variant syntax like ConfigFile (`name="Ann"`, `size=Vector2(1, 2)`).
-    INI_VALUE_SYNTAX_MAX,
-};
+    enum LineEndingStyle {
+        LINE_ENDING_LF,
+        LINE_ENDING_CRLF,
+    };
 ```
-<sub>[`core/io/serializer_options.h`, lines 43–47](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/core/io/serializer_options.h#L43-L47)</sub>
+<sub>[`modules/csv/csv_options.h`, lines 45–48](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/modules/csv/csv_options.h#L45-L48)</sub>
 <!-- /embed -->
 
 - Read as `int`, cast to the enum, fall back for unknown values:
 
-<!-- embed: core/io/resource_text_serializer.cpp#L134 -->
+<!-- embed: modules/csv/csv_options.cpp#L58 -->
 ```cpp
-const int ini_style = settings->has_setting(SETTING_INI_VALUE_STYLE) ? int(settings->get_setting_with_override(SETTING_INI_VALUE_STYLE)) : int(SerializerOptions::INI_VALUE_SYNTAX_GODOT_VARIANT);
+    options->line_ending = LineEndingStyle(CLAMP(int(settings->get_setting_with_override(SETTING_LINE_ENDING)), 0, int(LINE_ENDING_CRLF)));
 ```
-<sub>[`core/io/resource_text_serializer.cpp`, line 134](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/core/io/resource_text_serializer.cpp#L134)</sub>
+<sub>[`modules/csv/csv_options.cpp`, line 58](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/modules/csv/csv_options.cpp#L58)</sub>
 <!-- /embed -->
 
 - **Never renumber or reorder** released values. Projects store the number. Add at the end.
@@ -242,12 +233,12 @@ const int ini_style = settings->has_setting(SETTING_INI_VALUE_STYLE) ? int(setti
 - **RST** when the value is read once at startup.
 - **Per platform:** users add overrides like `name.web`; `GLOBAL_GET` picks the right one. If *your default* differs per platform, define both:
 
-<!-- embed: core/config/project_settings.cpp#L1816-L1817 -->
+<!-- embed: core/config/project_settings.cpp#L1824-L1825 -->
 ```cpp
 GLOBAL_DEF(PropertyInfo(Variant::INT, "audio/general/default_playback_type", PROPERTY_HINT_ENUM, "Stream,Sample"), 0);
 GLOBAL_DEF(PropertyInfo(Variant::INT, "audio/general/default_playback_type.web", PROPERTY_HINT_ENUM, "Stream,Sample"), 1);
 ```
-<sub>[`core/config/project_settings.cpp`, lines 1816–1817](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/core/config/project_settings.cpp#L1816-L1817)</sub>
+<sub>[`core/config/project_settings.cpp`, lines 1824–1825](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/core/config/project_settings.cpp#L1824-L1825)</sub>
 <!-- /embed -->
 
 - Think of the **Web export**: is the default right for single-threaded, low memory?

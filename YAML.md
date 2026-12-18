@@ -2,7 +2,7 @@
 
 *Related: [Data Mapper](Data-Mapper), [Data Layout](Data-Layout), [JSON](JSON), [CSV](CSV), [INI](INI), [Platforms](#platforms).*
 
-The YAML module reads and writes a list of records as YAML text, without a type marker. A whole number stays an `int`; the type comes from the call. The old `YAML` resource class is gone: use the reader, the writer, the serializer and the deserializer below. A YAML text is no longer a resource that opens in the editor as `YAML`.
+The YAML module reads and writes a list of records as YAML text, without a type marker. A whole number stays an `int`; the type comes from the call. A `.yaml` file also loads as a [YAML](Class-YAML) resource with its text and its first document as `data` ([Text Files](Text-Files)); the reader, the writer, the serializer and the deserializer below read and write records.
 
 <!-- toc -->
 **Contents**
@@ -111,4 +111,11 @@ Web: `request_` calls run on the main thread; writing to `res://` in an exported
 
 ## Measurements
 
-Not measured yet: the baseline comes first.
+Windows 11, AMD Ryzen 9 9900X, editor build (`target=editor`, mono, no `dev_build`), game mode, a 10 MiB file, median of 5. No exported template was measured.
+
+| Value of the `YAML` resource | Expected | Measured |
+|---|---|---|
+| `load()` time | 410 ms (0.3.2 baseline) | 346 ms |
+| Memory after `load()` | 175 MB (baseline 164 MB plus the 10.5 MB of kept UTF-8 text) | 179 MB |
+
+The serializers and deserializers of this module are not measured.

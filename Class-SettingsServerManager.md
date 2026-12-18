@@ -184,7 +184,7 @@ Returns the folder of the settings files: `ProjectSettings.settings/general/fold
 ### get_storage_format
 `ResourceTextSerializer.Format` **get_storage_format**() const
 
-Returns the default text format of the settings files: `ProjectSettings.settings/general/default_format`. A domain with `settings/<domain>/override_format` uses its own `settings/<domain>/format` instead. A format name written by hand into `project.godot` (such as `"json"`) is accepted too; unknown values give `ResourceTextSerializer.FORMAT_INI`. A domain uses INI instead if it can't use the format: `ResourceTextSerializer.FORMAT_CSV` is only for a [RecordSettingsServer](Class-RecordSettingsServer) whose list fits into CSV, and a format whose module is missing is not available (see [`ResourceTextSerializer.is_format_available()`](Class-ResourceTextSerializer#is_format_available)).
+Returns the default text format of the settings files: `ProjectSettings.settings/general/default_format`. A domain with `settings/<domain>/override_format` uses its own `settings/<domain>/format` instead. A format name written by hand into `project.godot` (such as `"json"`) is accepted too; unknown values give `ResourceTextSerializer.FORMAT_INI`. A domain uses INI instead if it can't use the format: `ResourceTextSerializer.FORMAT_CSV` is only for a [RecordSettingsServer](Class-RecordSettingsServer) whose list fits into CSV, and a format whose module is missing is not available (see `ResourceTextSerializer.is_format_available()`).
 
 ### has_dirty_servers
 `bool` **has_dirty_servers**() const

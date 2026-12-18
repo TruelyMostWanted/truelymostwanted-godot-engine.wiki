@@ -11,38 +11,39 @@ A sprite sheet with named regions of any size.
 2\. [Tutorials](#tutorials)<br>
 3\. [Properties](#properties)<br>
 4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [filter_clip](#filter_clip)<br>
-&emsp;5.2\. [margins](#margins)<br>
-&emsp;5.3\. [region_order](#region_order)<br>
-&emsp;5.4\. [regions](#regions)<br>
-&emsp;5.5\. [texture](#texture)<br>
-&emsp;5.6\. [texture_path](#texture_path)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [add_regions](#add_regions)<br>
-&emsp;6.2\. [auto_slice](#auto_slice)<br>
-&emsp;6.3\. [clear_regions](#clear_regions)<br>
-&emsp;6.4\. [create_sprite_frames](#create_sprite_frames)<br>
-&emsp;6.5\. [detect_sprite_rects](#detect_sprite_rects)<br>
-&emsp;6.6\. [get_region](#get_region)<br>
-&emsp;6.7\. [get_region_count](#get_region_count)<br>
-&emsp;6.8\. [get_region_margin](#get_region_margin)<br>
-&emsp;6.9\. [get_region_names](#get_region_names)<br>
-&emsp;6.10\. [get_region_texture](#get_region_texture)<br>
-&emsp;6.11\. [has_region](#has_region)<br>
-&emsp;6.12\. [import_texture_packer_json](#import_texture_packer_json)<br>
-&emsp;6.13\. [is_valid_region_name](#is_valid_region_name)<br>
-&emsp;6.14\. [load_from_file](#load_from_file)<br>
-&emsp;6.15\. [load_from_text](#load_from_text)<br>
-&emsp;6.16\. [make_grid_rects](#make_grid_rects)<br>
-&emsp;6.17\. [make_unique_region_name](#make_unique_region_name)<br>
-&emsp;6.18\. [remove_region](#remove_region)<br>
-&emsp;6.19\. [rename_region](#rename_region)<br>
-&emsp;6.20\. [save_to_file](#save_to_file)<br>
-&emsp;6.21\. [set_region](#set_region)<br>
-&emsp;6.22\. [set_region_margin](#set_region_margin)<br>
-&emsp;6.23\. [texture_packer_name_to_region_name](#texture_packer_name_to_region_name)<br>
-&emsp;6.24\. [to_text](#to_text)
+5\. [Enumerations](#enumerations)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [filter_clip](#filter_clip)<br>
+&emsp;6.2\. [margins](#margins)<br>
+&emsp;6.3\. [region_order](#region_order)<br>
+&emsp;6.4\. [regions](#regions)<br>
+&emsp;6.5\. [texture](#texture)<br>
+&emsp;6.6\. [texture_path](#texture_path)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [add_regions](#add_regions)<br>
+&emsp;7.2\. [auto_slice](#auto_slice)<br>
+&emsp;7.3\. [clear_regions](#clear_regions)<br>
+&emsp;7.4\. [create_sprite_frames](#create_sprite_frames)<br>
+&emsp;7.5\. [detect_sprite_rects](#detect_sprite_rects)<br>
+&emsp;7.6\. [get_region](#get_region)<br>
+&emsp;7.7\. [get_region_count](#get_region_count)<br>
+&emsp;7.8\. [get_region_margin](#get_region_margin)<br>
+&emsp;7.9\. [get_region_names](#get_region_names)<br>
+&emsp;7.10\. [get_region_texture](#get_region_texture)<br>
+&emsp;7.11\. [has_region](#has_region)<br>
+&emsp;7.12\. [import_texture_packer_json](#import_texture_packer_json)<br>
+&emsp;7.13\. [is_valid_region_name](#is_valid_region_name)<br>
+&emsp;7.14\. [load_from_file](#load_from_file)<br>
+&emsp;7.15\. [load_from_text](#load_from_text)<br>
+&emsp;7.16\. [make_grid_rects](#make_grid_rects)<br>
+&emsp;7.17\. [make_unique_region_name](#make_unique_region_name)<br>
+&emsp;7.18\. [remove_region](#remove_region)<br>
+&emsp;7.19\. [rename_region](#rename_region)<br>
+&emsp;7.20\. [save_to_file](#save_to_file)<br>
+&emsp;7.21\. [set_region](#set_region)<br>
+&emsp;7.22\. [set_region_margin](#set_region_margin)<br>
+&emsp;7.23\. [texture_packer_name_to_region_name](#texture_packer_name_to_region_name)<br>
+&emsp;7.24\. [to_text](#to_text)
 <!-- /toc -->
 
 ## Description
@@ -72,7 +73,7 @@ Ref<SpriteFrames> frames = atlas->create_sprite_frames("walk_");
 
 Besides `.tres`, a sheet is read from and written to three fixed text layouts with `load_from_text()` and `to_text()` (or `load_from_file()` and `save_to_file()`) and can import TexturePacker JSON files (Hash and Array), the sprite sheet format used by Phaser and PixiJS:
 
-**JSON** (`ResourceTextSerializer.FORMAT_JSON`): an object with the keys `TexturePath` and `AtlasImages`; `AtlasImages` maps each sprite name to an object with `X`, `Y`, `Width` and `Height`, in region order. Unknown keys are ignored.
+**JSON** (`SpriteSheet.TEXT_FORMAT_JSON`): an object with the keys `TexturePath` and `AtlasImages`; `AtlasImages` maps each sprite name to an object with `X`, `Y`, `Width` and `Height`, in region order. Unknown keys are ignored.
 
 ```text
 {
@@ -84,11 +85,11 @@ Besides `.tres`, a sheet is read from and written to three fixed text layouts wi
 }
 ```
 
-**CSV** (`ResourceTextSerializer.FORMAT_CSV`): the first row is `TexturePath,<path>`, the second row the column names `Name,X,Y,Width,Height`, then one row per sprite.
+**CSV** (`SpriteSheet.TEXT_FORMAT_CSV`): the first row is `TexturePath,<path>`, the second row the column names `Name,X,Y,Width,Height`, then one row per sprite.
 
-**INI** (`ResourceTextSerializer.FORMAT_INI`): a section `[Atlas]` with the key `TexturePath`, then one section per sprite with the keys `X`, `Y`, `Width` and `Height`.
+**INI** (`SpriteSheet.TEXT_FORMAT_INI`): a section `[Atlas]` with the key `TexturePath`, then one section per sprite with the keys `X`, `Y`, `Width` and `Height`.
 
-All three layouts have the optional keys (or columns) `MarginX`, `MarginY`, `SourceWidth` and `SourceHeight` for regions with a margin (see `set_region_margin()`); they are written only for regions that have one. CSV rows and INI sections are read and written with the same rules as the text formats of [ResourceTextSerializer](Class-ResourceTextSerializer) (quoting, comments, byte order mark).
+All three layouts have the optional keys (or columns) `MarginX`, `MarginY`, `SourceWidth` and `SourceHeight` for regions with a margin (see `set_region_margin()`); they are written only for regions that have one. CSV rows and INI sections are read and written with the same rules as the CSV and INI classes (quoting, comments, byte order mark).
 
 Loading is all-or-nothing: the text is parsed and every region is validated first. On an error, the atlas is not changed and the error message names the sprite.
 
@@ -127,7 +128,7 @@ Loading is all-or-nothing: the text is parsed and every region is validated firs
 | `Error` | [import_texture_packer_json](#import_texture_packer_json)(json: `String`, base_dir: `String` = `""`) |
 | `bool` | [is_valid_region_name](#is_valid_region_name)(name: `String`) static |
 | `Error` | [load_from_file](#load_from_file)(path: `String`) |
-| `Error` | [load_from_text](#load_from_text)(text: `String`, format: `ResourceTextSerializer.Format`) |
+| `Error` | [load_from_text](#load_from_text)(text: `String`, format: `SpriteSheet.TextFormat`) |
 | `Rect2i[]` | [make_grid_rects](#make_grid_rects)(area_size: `Vector2i`, cell_size: `Vector2i`, separation: `Vector2i` = `Vector2i(0, 0)`, offset: `Vector2i` = `Vector2i(0, 0)`) static |
 | `String` | [make_unique_region_name](#make_unique_region_name)(prefix: `String`) const |
 | `void` | [remove_region](#remove_region)(name: `StringName`) |
@@ -136,7 +137,14 @@ Loading is all-or-nothing: the text is parsed and every region is validated firs
 | `Error` | [set_region](#set_region)(name: `StringName`, rect: `Rect2i`) |
 | `Error` | [set_region_margin](#set_region_margin)(name: `StringName`, margin: `Rect2i`) |
 | `String` | [texture_packer_name_to_region_name](#texture_packer_name_to_region_name)(file_name: `String`) static |
-| `String` | [to_text](#to_text)(format: `ResourceTextSerializer.Format`, options: `SerializerOptions` = `null`) const |
+| `String` | [to_text](#to_text)(format: `SpriteSheet.TextFormat`) const |
+
+## Enumerations
+
+- `enum TextFormat`: the layout of `load_from_text()` and `to_text()`.
+  - `TEXT_FORMAT_JSON = 0`: the keys `TexturePath` and `AtlasImages`.
+  - `TEXT_FORMAT_INI = 1`: a section `[Atlas]` and one section per sprite.
+  - `TEXT_FORMAT_CSV = 2`: the row `TexturePath,<path>`, a row of column names and one row per sprite.
 
 ## Property Descriptions
 
@@ -294,25 +302,25 @@ Returns `true` if `name` can be used as a region name: not empty, no `/`, `:` or
 ### load_from_file
 `Error` **load_from_file**(path: `String`)
 
-Reads the file at `path` and loads it with `load_from_text()` in the format of its extension (see [`ResourceTextSerializer.get_format_from_extension()`](Class-ResourceTextSerializer#get_format_from_extension)): `.json`, `.csv` or `.ini`. A `.json` file whose object has a `frames` key is imported with `import_texture_packer_json()` instead (relative image paths are resolved against the folder of the file). Returns `ERR_FILE_UNRECOGNIZED` for other extensions.
+Reads the file at `path` and loads it with `load_from_text()` in the format of its extension (the extension decides: `json`, `csv`, `ini`): `.json`, `.csv` or `.ini`. A `.json` file whose object has a `frames` key is imported with `import_texture_packer_json()` instead (relative image paths are resolved against the folder of the file). Returns `ERR_FILE_UNRECOGNIZED` for other extensions.
 
 ### load_from_text
-`Error` **load_from_text**(text: `String`, format: `ResourceTextSerializer.Format`)
+`Error` **load_from_text**(text: `String`, format: `SpriteSheet.TextFormat`)
 
-Replaces the texture and all regions with the content of `text` in the layout of `format` described in the class description: `ResourceTextSerializer.FORMAT_JSON` (keeping the order of `AtlasImages`), `ResourceTextSerializer.FORMAT_CSV` (column names in any order and case) or `ResourceTextSerializer.FORMAT_INI` (the first section `[Atlas]` holds the texture path, every other section is a sprite). Other formats print an error and return `ERR_UNAVAILABLE`.
+Replaces the texture and all regions with the content of `text` in the layout of `format` described in the class description: `TEXT_FORMAT_JSON` (keeping the order of `AtlasImages`), `TEXT_FORMAT_CSV` (column names in any order and case) or `TEXT_FORMAT_INI` (the first section `[Atlas]` holds the texture path, every other section is a sprite). Another value prints an error and returns `ERR_UNAVAILABLE`.
 
 The texture path is stored in `texture_path`. If it equals `texture_path` or the resource path of the current `texture`, the current texture is kept; otherwise it is loaded with [`ResourceLoader.load()`](Class-ResourceLoader#load) (any path the engine can load, including `uid://` and path prefixes such as `mods://`). A missing texture path, a texture that cannot be loaded, an invalid name or a region outside the texture is an error; the sheet is then not changed.
 
 **GDScript**
 ```gdscript
 var sheet = SpriteSheet.new()
-var error = sheet.load_from_text(FileAccess.get_file_as_string("res://ui/icons.csv"), ResourceTextSerializer.FORMAT_CSV)
+var error = sheet.load_from_text(FileAccess.get_file_as_string("res://ui/icons.csv"), SpriteSheet.TEXT_FORMAT_CSV)
 ```
 
 **C#**
 ```csharp
 var sheet = new SpriteSheet();
-Error error = sheet.LoadFromText(FileAccess.GetFileAsString("res://ui/icons.csv"), ResourceTextSerializer.Format.Csv);
+Error error = sheet.LoadFromText(FileAccess.GetFileAsString("res://ui/icons.csv"), SpriteSheet.TextFormat.Csv);
 ```
 
 ### make_grid_rects
@@ -376,23 +384,20 @@ Sets the margin of the region `name`, used as `AtlasTexture.margin` of its textu
 Returns the region name used for a TexturePacker frame file name: `"hero/walk_01.png"` becomes `"hero_walk_01"`. Image extensions (`png`, `jpg`, `jpeg`, `webp`, `bmp`, `tga`, `gif`, `svg`, `ktx`, `dds`) are removed; slashes, backslashes, `:` and `"` become `_`.
 
 ### to_text
-`String` **to_text**(format: `ResourceTextSerializer.Format`, options: `SerializerOptions` = `null`) const
+`String` **to_text**(format: `SpriteSheet.TextFormat`) const
 
-Returns the sheet as text in the layout of `format` described in the class description, with the regions in their order: `ResourceTextSerializer.FORMAT_JSON`, `ResourceTextSerializer.FORMAT_CSV` (the margin columns are written only if at least one region has a margin) or `ResourceTextSerializer.FORMAT_INI`. Other formats print an error and return an empty string.
+Returns the sheet as text in the layout of `format` described in the class description, with the regions in their order: `TEXT_FORMAT_JSON`, `TEXT_FORMAT_CSV` (the margin columns are written only if at least one region has a margin) or `TEXT_FORMAT_INI`. Another value prints an error and returns an empty string.
 
-Of the `text_format` argument (a [JSON](Class-JSON)), only [`JSON.indent`](Class-JSON#indent) is used (JSON indentation per level; an empty string writes one line). The layouts are fixed, so the `SerializerOptions` do not apply. If `text_format` is `null`, the project settings `filesystem/resources/text_formats/*` are used.
+The indentation of the JSON is the Project Setting `filesystem/resources/text_formats/indent` (an empty string writes one line). The layouts are fixed, so other options do not apply.
 
 `TexturePath` is `texture_path` if it is set; otherwise the `uid://` path of `texture` if the texture has a UID, otherwise its resource path.
 
 **GDScript**
 ```gdscript
-var format = JSON.new()
-format.indent = "\t"
-var json = sheet.to_text(ResourceTextSerializer.FORMAT_JSON, format)
+var json = sheet.to_text(SpriteSheet.TEXT_FORMAT_JSON)
 ```
 
 **C#**
 ```csharp
-var format = new Json { Indent = "\t" };
-string json = sheet.ToText(ResourceTextSerializer.Format.Json, format);
+string json = sheet.ToText(SpriteSheet.TextFormat.Json);
 ```

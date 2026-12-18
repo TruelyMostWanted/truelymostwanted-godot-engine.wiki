@@ -22,13 +22,13 @@ Reads TOML text or files as objects and values.
 
 ## Description
 
-[TOMLDeserializer](Class-TOMLDeserializer) reads TOML text. It is static; the caller names the type (a class, a script, a typed array such as `Array[Item](Class-Item)`). Without a type (`null`) every value is text, or typed by `TOMLOptions.layout`; a layout file `<name>_data_layout.toml` next to the file is used before it. A file that is one record (the top table, or the table of `TOMLOptions.name`) gives a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html), else an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of records.
+[TOMLDeserializer](Class-TOMLDeserializer) reads TOML text. It is static; the caller names the type (a class, a script, a typed array such as `Array[Item]`). Without a type (`null`) every value is text, or typed by `TOMLOptions.layout`; a layout file `<name>_data_layout.toml` next to the file is used before it. A file that is one record (the top table, or the table of `TOMLOptions.name`) gives a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html), else an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of records.
 Values keep their TOML type: `3` is an [int], `["melee", "metal"]` an array. Dates and times are text. Names of 0.3.2 files (`$type`) are unknown names.
 
 
 **GDScript**
 ```gdscript
-var items = TOMLDeserializer.deserialize_from_file("user://items.toml", Array[Item](Class-Item))
+var items = TOMLDeserializer.deserialize_from_file("user://items.toml", Array[Item])
 ```
 
 **C#**

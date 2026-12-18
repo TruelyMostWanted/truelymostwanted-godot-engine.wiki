@@ -12,9 +12,12 @@
 &emsp;4.1\. [GDScript](#gdscript)<br>
 &emsp;4.2\. [C#](#c)<br>
 &emsp;4.3\. [C++ (GDExtension)](#c-gdextension)<br>
-5\. [Error handling](#error-handling)<br>
-6\. [Further](#further)<br>
-7\. [Measurements](#measurements)
+5\. [How values are written](#how-values-are-written)<br>
+6\. [Flat tables: nested objects](#flat-tables-nested-objects)<br>
+7\. [Reading back](#reading-back)<br>
+8\. [Error handling](#error-handling)<br>
+9\. [Further](#further)<br>
+10\. [Measurements](#measurements)
 <!-- /toc -->
 
 ## Where you see it
@@ -49,6 +52,52 @@
 <!-- embed: minimal-test-projects/data-mapper/scripts/cs/Example.cs#L11-L19 -->
 ### C++ (GDExtension)
 - Missing: no C++ example in the test project yet. The class is core (`api_type="core"`), so the bindings are the same as above.
+
+## How values are written
+
+| Value | JSON, YAML, TOML | XML, INI, flat tables |
+|---|---|---|
+| Enum | name in lower case without the shared prefix: `heavy_armor` | the same |
+| Flags | list of names | names in one text |
+| Color | `#rrggbbaa`; an HDR color as `r`, `g`, `b`, `a` | the same |
+| `Vector2` and other values with parts | record of its parts | XML: child element. INI and flat tables: `grid_size.x` |
+| List of simple values | list | one text: `a,"b,c"`, quoted like a CSV line |
+| `PackedVector2Array` and other lists of parts | list of records | one text: `0 0,16 0` |
+| `PackedByteArray` | Base64 text | the same |
+| Resource with a file, inside an object | its path | the same |
+
+- A float is the shortest text that reads back to the same value, always with a decimal point.
+- An object that contains itself stops the call with an error.
+- Binary layouts store numbers instead of names: see [Binary Layout](Binary-Layout).
+
+## Flat tables: nested objects
+
+CSV, binary layouts and SQLite write one table per list of objects. A `Quest` with a `reward` and a list of `objectives` gives two tables:
+
+```csv
+index,id,reward.gold
+0,rat_problem,50
+```
+
+```csv
+parent,kind,count
+0,kill,5
+```
+
+- The second table is `quests.objectives`. `parent` names the row of the first table: by `index`, or by the variable in the `key` option.
+- The columns follow the declared type, so an empty list has the same columns as a full one.
+- A dot inside a dictionary key is written `\.`: `prices.iron\.sword`.
+- An object whose cells are all empty reads back as `null`.
+
+## Reading back
+
+| In the file | Result |
+|---|---|
+| A name the class does not have | ignored, with a warning in the `DataResult` |
+| A variable is missing | the object keeps its default, with a warning in the `DataResult` |
+| A value does not fit its type | error that names the variable |
+| A path without a file | `null`, with a warning |
+| An inner row whose `parent` names no row | error |
 
 ## Error handling
 - `to_values`, `from_values`, `from_values_into` print the error and return `null`.

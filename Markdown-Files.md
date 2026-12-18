@@ -35,7 +35,7 @@ Source: `modules/markdown/markdown.h`, `modules/markdown/markdown_edit.h`.
 - The text stays the source of truth. The outline is built from it and built again after a change.
 - Lines count from 1. Section indexes count from 0. A parent of `-1` is the top level.
 - Headings in fenced code blocks and in the front matter are not sections. Only `#` to `######` headings are.
-- The loader and saver are shared with [Text-Files](Text-Files) (`TextFile`, `TextDataFile`, see [Class-TextDataFile](Class-TextDataFile)).
+- The loader and saver are shared with [Text-Files](Text-Files) (`TextFile`, `TextDataFile`, see Class-TextDataFile).
 - `ResourceSaver.save()` to another extension than `.md` returns `ERR_FILE_UNRECOGNIZED`.
 
 **GDScript**

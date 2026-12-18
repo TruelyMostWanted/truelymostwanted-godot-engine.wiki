@@ -84,6 +84,8 @@ anna->set_tts_persona(voice);
 
 Create a `DialogueSpeakers` resource in the FileSystem dock (**New Resource > DialogueSpeakers**), add the speakers in the Inspector and set its path in **Project Settings > Audio > Subtitles > Speakers** (`audio/subtitles/speakers`). The engine loads it into `SubtitleServer.speakers` when it starts, again when the setting names another file, and on the next settings change if the file could not be loaded. Edits of the resource in the Inspector reach the server at once. In code:
 
+The file loads once at start, after the scene types are registered, so a `.tres` of speakers loads with no error.
+
 **GDScript**
 ```gdscript
 var ben := DialogueSpeaker.new()

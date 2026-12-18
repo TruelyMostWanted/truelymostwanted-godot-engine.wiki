@@ -22,7 +22,7 @@ Open a table file that is too large for memory, one page at a time: [DataTableVi
 
 - A CSV or JSON file has hundreds of thousands of rows. As a `DataTable` it would take far more memory than the file.
 - The Web export and mobile have little memory: the budget there is 64 MB.
-- You still want to scroll, sort, filter and edit it, and save it back.
+- You still want to scroll, sort and filter it. A `.gdtable` file can also be edited and saved back; a CSV or JSON file is read-only in a view.
 
 `DataTableContainer.load_table()` decides for you: a file whose estimate is above `filesystem/data_tables/memory_budget_mb` opens as a view (`container.is_paged()`). Use `DataTableView` yourself in tools and games that read big data files.
 
@@ -31,9 +31,11 @@ Open a table file that is too large for memory, one page at a time: [DataTableVi
 1. `open()` indexes the file in the background (a worker thread; on the Web a few milliseconds per frame).
 2. `table` holds the rows of the current `page` (1000 rows by default; a page seeks to the nearest index entry, every 1024th row, before its first row).
 3. `sort()` and `filter()` scan the whole file once and keep a list of row ids (4 bytes per row).
-4. Edits are kept in a change list and written by `save()`: the file is streamed through the record writer into a temporary file that replaces it.
+4. Edits of a `.gdtable` file are kept in a change list and written by `save()`: the rows are streamed through the writer into a temporary file that replaces it.
 
-Pageable: CSV, JSON and binary tables in the rows layout. Other formats return `ERR_UNAVAILABLE` from `open()`: load them with `DataTable.load()`.
+Pageable: CSV, JSON and binary tables in the rows layout. Other formats return `ERR_UNAVAILABLE` from `open()`: read them with their deserializer, or with the reader of their module ([INIReader](Class-INIReader), [XMLReader](Class-XMLReader), [YAMLReader](Class-YAMLReader), [TOMLReader](Class-TOMLReader)).
+
+A CSV or JSON file is paged, sorted, filtered and searched, but never edited: its edit methods and `save()` return `ERR_UNAVAILABLE` and `is_read_only()` is `true`. To edit a large text file, raise the memory budget, or read it with its deserializer and write it with its serializer.
 
 ## Open a file and show a page
 
@@ -44,7 +46,7 @@ var view := DataTableView.new()
 view.open("user://items.csv")
 while view.is_loading():
     await get_tree().process_frame
-$DataTableGrid.table = view.table
+$DataTableGrid.table = view.get_table()
 view.page = 3 # Refills the table with rows 3072 to 4095.
 ```
 
@@ -87,17 +89,20 @@ view.filter("sword", -1, false)               # Any column, ignoring case.
 
 ## Edit and save
 
+A `.gdtable` file can be edited:
+
 ```gdscript
+view.open("user://items.gdtable")
 view.set_cell(5, 1, 42)                      # A row of the page.
 var id := view.insert_row(2, { "name": "New" })
 var removed := view.remove_rows(PackedInt32Array([5, 6]))
 view.save()                                  # Writes the file, then indexes it again.
 ```
 
-- Edits are kept until `save()`. The page shows them at once; the order of a sorted view changes with the next scan.
+- Edits of a `.gdtable` view are kept until `save()`. The page shows them at once; the order of a sorted view changes with the next scan.
 - Rows have ids: the rows of the file are `0..N-1`, rows inserted later get `N, N+1, ...`. `get_row_id(page_row)` gives the id.
 - `save()` renumbers the rows (`get_generation()` grows). `translate_row_id(id, generation)` gives the id an older id has now, so an undo history that holds ids stays valid. A removed and saved row has no id (`-1`); after you bring it back with `insert_row_at()`, `register_row_alias(old_id, generation, new_id)` connects the ids again.
-- `save()` writes on the calling thread, row by row (also the binary format: no whole file in memory). It writes a hidden file next to the file (`.name.view-save.ext`) and puts it in place of the file; if that fails the file stays as it was. On the Web the file must be in `user://`; a `res://` file is read-only.
+- `save()` writes on the calling thread, row by row (no whole file in memory). It writes a hidden file next to the file (`.name.view-save.ext`) and puts it in place of the file; if that fails the file stays as it was. On the Web the file must be in `user://`; a `res://` file is read-only.
 - The sort and the filter stay across a save: the view applies them to the saved file (state `Scanning` after the indexing).
 - `cancel()` of a sort or filter scan, and a scan that fails, leave the page, the sort and the filter as they were before the scan. If the indexing fails, the state is `STATE_ERROR`: the view has no rows and no save; `close()` it.
 - Without threads (Web) the end of a scan (sorting the keys, 10 million rows: seconds) runs in one frame.
@@ -112,7 +117,7 @@ view.save()                                  # Writes the file, then indexes it 
 
 ## In the container
 
-`DataTableContainer.load_table()` shows a paged file in the grid: the paging bar goes to the view (page size 1000; the **All** item is disabled), a click on a column title sorts the whole file, the search field filters the whole file 0.3 s after the last key, and the status line shows `Indexing`, `Scanning` and `paged: 3.2 GB over the 256 MB budget`. Cell edits, pasted cells, added and removed rows go to the view. Renaming, retyping, inserting and removing columns are off.
+`DataTableContainer.load_table()` shows a paged file in the grid: the paging bar goes to the view (page size 1000; the **All** item is disabled), a click on a column title sorts the whole file, the search field filters the whole file 0.3 s after the last key, and the status line shows `Indexing`, `Scanning` and `paged: 3.2 GB over the 256 MB budget`. For a `.gdtable` file, cell edits, pasted cells, added and removed rows go to the view; a CSV or JSON file stays read-only. Renaming, retyping, inserting and removing columns are off.
 
 ![Paged CSV grid](https://raw.githubusercontent.com/wiki/TruelyMostWanted/truelymostwanted-godot-engine/images/Large-Data-Tables/csv_01_paged_grid.png)
 
@@ -122,12 +127,7 @@ view.save()                                  # Writes the file, then indexes it 
 
 ## In the Data Tables dock
 
-A CSV or JSON file above the memory budget opens in the Data Tables dock as a view, the same way as in the container (double-click it in the FileSystem dock, or "Open as Table"). Files above the document limit but below the budget keep loading in the background as before; other formats (YAML, TOML, XML, INI, SQLite) are not paged.
-
-- The dock edits the file through its undo history: a cell, a paste, an added row and removed rows are one step each. Undo and redo work on rows of other pages, after a sort or a filter and after a save.
-- Save writes the whole file on the editor thread (the status line shows `Indexing` afterwards). The history stays: the steps keep row ids and the generation of the view, and the view translates them. A removed row that was saved comes back as a new row at its place.
-- The grid does not edit columns (add, remove, rename, retype) and the Table menu and the schema picker are off: the columns are the columns of the file. Undo and Save wait until a running scan ends.
-- Not paged in the dock: `.gdtable` files (they open as before) and the Data Tree.
+The Data Tables dock does not page a file: it shows a file as a table, in View Mode or Edit Mode. See [Data docks](Data-Docks) and [Data Tables](Data-Tables#load-large-tables-in-the-background) for large files in the editor.
 
 ## Platforms
 
@@ -150,9 +150,10 @@ Machine: AMD Ryzen 9 9900X, Windows 11. Build: editor (`module_mono_enabled=yes 
 | Filter, one column | < 2 s | not measured | not measured |
 | Save with 1,000 edits | < 5 s | not measured | not measured |
 
-- The String sort on CSV is above the target: the CSV reader parses the file again in each tie-refine pass; the owner accepted 4 s for a million rows.
+- The String sort on CSV is above the target: the CSV reader parses the file again in each tie-refine pass; 4 s for a million rows was accepted.
+- These numbers come from 0.3.2. The CSV and JSON rows now go through the row cursor of the csv and json modules; they were not measured again for 0.3.3 (the JSON jump and full read are slower than the old byte scanner).
 - Web export: not measured (no web build).
 
 ## Further
 
-- [Class DataTableView](Class-DataTableView), [Data tables](Data-Tables), [Data table grid](Data-Table-Grid), [Record readers and writers](Record-Readers-And-Writers).
+- [Class DataTableView](Class-DataTableView), [Data tables](Data-Tables), [Data table grid](Data-Table-Grid), [DataTableReader](Class-DataTableReader).

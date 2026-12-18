@@ -34,7 +34,7 @@ A `RecordSettingsServer` is a [SettingsServer](Class-SettingsServer) whose setti
 
 Every change of the list or of a record emits [`SettingsServer.value_changed`](Class-SettingsServer#value_changedname-stringname-value-variant) for the list property and, in `SettingsServer.APPLY_MODE_IMMEDIATE`, applies the settings. The list property is the name that [`SettingsServer.get_dirty_setting_names()`](Class-SettingsServer#get_dirty_setting_names) and [`SettingsServer.applied`](Class-SettingsServer#appliednames-packedstringarray) report.
 
-A list domain can be stored as CSV (`ProjectSettings.settings/general/default_format`, or the format of the domain group `settings/<domain>/`, set to `ResourceTextSerializer.FORMAT_CSV`) if its settings resource has exactly one typed array of resources with simple properties (see [`ResourceTextSerializer.can_serialize()`](Class-ResourceTextSerializer#can_serialize) with `ResourceTextSerializer.FORMAT_CSV`). The file then has one row per record. If the domain does not fit, INI is used and a warning is printed once.
+A list domain can be stored as CSV (`ProjectSettings.settings/general/default_format`, or the format of the domain group `settings/<domain>/`, set to `ResourceTextSerializer.FORMAT_CSV`) if its settings resource has exactly one typed array of resources with simple properties (see `ResourceTextSerializer.can_serialize()` with `ResourceTextSerializer.FORMAT_CSV`). The file then has one row per record. If the domain does not fit, INI is used and a warning is printed once.
 
 **GDScript**
 ```gdscript

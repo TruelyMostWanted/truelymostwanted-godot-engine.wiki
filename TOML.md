@@ -2,7 +2,7 @@
 
 *Related: [Data Mapper](Data-Mapper), [Data Layout](Data-Layout), [INI](INI), [JSON](JSON), [Platforms](#errors).*
 
-The TOML module (`modules/toml`) reads and writes records as TOML 1.0 text, without a type marker. The caller names the type. `TOML` (the 0.3.2 class with `data`) stays as it is until the editor part follows; `TOMLReader` and `TOMLWriter` are the new streaming classes.
+The TOML module (`modules/toml`) reads and writes records as TOML 1.0 text, without a type marker. The caller names the type. A `.toml` file also loads as a [TOML](Class-TOML) resource with its text and `data` ([Text Files](Text-Files)); `TOMLReader` and `TOMLWriter` are the reader and writer classes of this module.
 
 <!-- toc -->
 **Contents**
@@ -81,7 +81,7 @@ if (!result.IsOk())
 }
 ```
 
-C++ (`TOMLWriter` / `TOMLReader` for streaming): `TOMLWriter::open(path, options)`, `write_records()`, `write_record()`, `close()`; `TOMLReader::open(path, options)`, `read_record()`, `read_records()`, `is_eof()`, `close()`.
+C++ (`TOMLWriter` / `TOMLReader`): `TOMLWriter::open(path, options)`, `write_records()`, `write_record()`, `close()`; `TOMLReader::open(path, options)`, `read_record()`, `read_records()`, `is_eof()`, `close()`.
 
 The same code is in the test project (`minimal-test-projects/toml`, `scripts/gd/Example.gd` and `scripts/cs/Example.cs`).
 
@@ -116,4 +116,11 @@ A writer freed without `close()`, or after an error, deletes its temp file and l
 
 ## Measurements
 
-Not measured yet: the baseline comes first.
+Windows 11, AMD Ryzen 9 9900X, editor build (`target=editor`, mono, no `dev_build`), game mode, a 10 MiB file, median of 5. No exported template was measured.
+
+| Value of the `TOML` resource | Expected | Measured |
+|---|---|---|
+| `load()` time | 289 ms (0.3.2 baseline) | 271 ms |
+| Memory after `load()` | 155 MB (baseline 144 MB plus the 10.5 MB of kept UTF-8 text) | 158 MB |
+
+The serializers and deserializers of this module are not measured.

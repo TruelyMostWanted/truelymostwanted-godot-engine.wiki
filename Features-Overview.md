@@ -1,10 +1,10 @@
 # Features overview
 
-Every feature of truely-godot-engine in one list, grouped by topic. Each line names one feature and links to its guide; the guide has the tasks and the code in GDScript, C# and C++. Features that are new in 0.3.1 are marked **(0.3.1)**. The release posts link to this page instead of repeating the list.
+Every feature of truely-godot-engine in one list, grouped by topic. Each line names one feature and links to its guide; the guide has the tasks and the code in GDScript, C# and C++. Features that are new in 0.3.1 or 0.3.3 are marked **(0.3.1)** or **(0.3.3)**. The release posts link to this page instead of repeating the list.
 
 Symbols: ✨ new feature · 🔧 improvement of Godot · 🛠️ editor · 🧪 experimental.
 
-What changed in which version: [0.3.2](Whats-New-0.3.2), [0.3.1](Whats-New-0.3.1), [0.3.0](Whats-New-0.3.0), [0.2.2](Whats-New-0.2.2), [0.2.1](Whats-New-0.2.1), [0.2.0](Whats-New-0.2.0), [0.1.0](Whats-New-0.1.0).
+What changed in which version: [0.3.3](Whats-New-0.3.3), [0.3.2](Whats-New-0.3.2), [0.3.1](Whats-New-0.3.1), [0.3.0](Whats-New-0.3.0), [0.2.2](Whats-New-0.2.2), [0.2.1](Whats-New-0.2.1), [0.2.0](Whats-New-0.2.0), [0.1.0](Whats-New-0.1.0).
 
 <!-- toc -->
 **Contents**
@@ -61,15 +61,16 @@ What changed in which version: [0.3.2](Whats-New-0.3.2), [0.3.1](Whats-New-0.3.1
 
 ## Text serialization
 
-- ✨🔧 [Text formats as resources](Text-Serialization): INI, CSV, XML, TOML, YAML and JSON files load with `load()`; one `serialize()` call writes a resource in every format.
-- ✨ [Property filter](Property-Filter): choose which properties become columns or keys (`p:`, `c:`, `t:`) and how nested resources are written.
+- ✨🔧 [Text serialization](Text-Serialization) **(0.3.3)**: one module per format with the same calls; write objects, arrays and dictionaries to a file and read them back by type.
+- ✨ [Data mapper](Data-Mapper) **(0.3.3)**: the rules that turn objects into plain values and back, the same for every format.
+- ✨ [Data layout](Data-Layout) **(0.3.3)**: names and types of one record, for formats that hold no types.
+- ✨ [Binary layout](Binary-Layout) **(0.3.3)**: records of a fixed size; any record is read directly.
+- ✨ [Property filter](Property-Filter): choose which properties become columns or keys by plain names, with `reward.gold` for a nested field.
 - ✨ [JSON](JSON), [INI](INI), [CSV](CSV), [XML](XML), [TOML](TOML), [YAML](YAML): one guide per format.
 - 🔧 [Comments stay when editing](Keep-Comments-YAML): an edit changes only the edited line of a YAML, TOML or INI file.
-- ✨ [Data schemas](Data-Schemas): columns, ranges, enums and patterns for data files, with live errors in the editor.
-- ✨ [Data edit](Data-Edit): a text control that checks JSON, CSV, INI, XML, YAML and TOML while typing.
 - ✨ [Markdown files](Markdown-Files): read sections, check links and headings, show as BBCode.
-- 🛠️ [Data files in the Inspector](Data-File-Inspector): a compact read-only view of a data file with its schema issues.
-- ✨ [Record readers and writers](Record-Readers-And-Writers): read and write big text tables one record at a time.
+- 🛠️ [Data files in the Inspector](Data-File-Inspector): a compact read-only view of a data file.
+- ✨ [Record readers and writers](Text-Serialization): read and write big text tables one record at a time.
 - ✨ [Files, formats and loading](Files-Formats-And-Loading): the layers from file access to entry points, and which call to use.
 
 ## Data tables
@@ -78,10 +79,12 @@ What changed in which version: [0.3.2](Whats-New-0.3.2), [0.3.1](Whats-New-0.3.1
 - ✨ [Binary table format](Binary-Table-Format): `.gdtable` files with a row, column or raw layout.
 - ✨ [Large data tables](Large-Data-Tables): a table too big for memory opens one page at a time.
 - ✨ [Rows into your own classes](Load-Rows-Into-Your-Own-Classes): load table files straight into GDScript, C# and C++ classes.
-- ✨ [Tables of nodes](Node-Tables): one row per node of a scene branch, and back.
+- ✨ [Node records](Node-Records) **(0.3.3)**: one record per node of a scene branch, and back.
 - ✨ [Data table grid](Data-Table-Grid): a fast table control with sorting, selection, cell editing and own editors.
 - ✨ [Data tree model](Data-Formats-Tree-Model): JSON, YAML, TOML, INI and XML as one tree of nodes with a round trip.
-- 🛠️ [Data docks](Data-Docks): the Data Tables and Data Tree docks; catalogs, statistics, achievements and SQLite tables open as tables **(0.3.1)**.
+- 🛠️ [Data docks](Data-Docks) **(0.3.3)**: the Tables and Tree docks edit JSON, CSV, INI, XML, YAML and TOML files; the Truely editor style.
+- 🛠️ [View Mode and Edit Mode](Data-Files-View-And-Edit-Mode) **(0.3.3)**: a file is edited as text or in a dock, with one undo history.
+- 🛠️ [Serialize As and Deserialize From](Serialize-As-And-Deserialize-From) **(0.3.3)**: write arrays, dictionaries, resources and nodes to a file from the context menu, and read them back.
 
 ## Runtime file loaders
 
@@ -100,7 +103,7 @@ What changed in which version: [0.3.2](Whats-New-0.3.2), [0.3.1](Whats-New-0.3.1
 
 ## Databases
 
-- ✨🛠️ [SQLite](SQLite): databases in `user://`, `res://` and PCKs with queries, prepared statements and transactions; tables are edited in the Data Tables dock.
+- ✨🛠️ [SQLite](SQLite): databases in `user://`, `res://` and PCKs with queries, prepared statements and transactions; tables are created and edited in the [SQLite Database dock](SQLite-Database-Dock) **(0.3.3)**.
 
 ## Networking
 
@@ -125,7 +128,7 @@ What changed in which version: [0.3.2](Whats-New-0.3.2), [0.3.1](Whats-New-0.3.1
 
 - ✨ [Localization](Localization): the overview of catalogs, text localization and text insertion, and the migration from `TranslationServer`.
 - ✨ [Localization catalogs](Localization-Catalogs): one table per key and locale for texts and localized files.
-- 🛠️ [Localization editor](Localization-Editor): edit catalogs as tables in the Data Tables dock, with missing keys, notes and POT export.
+- 🛠️ [Localization editor](Localization-Editor): edit catalogs as tables in the Tables dock, with missing keys, notes and POT export.
 - ✨ [Text localization](Text-Localization): texts of the current locale with fallback, contexts, plurals and placeholders.
 - ✨ [Locale channels](Locale-Channels): one locale per part of the game (interface, audio, subtitles).
 - ✨ [Locale picker](Locale-Picker): language and country lists with filter and a dialog for games.

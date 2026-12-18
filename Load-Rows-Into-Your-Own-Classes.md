@@ -1,10 +1,10 @@
 # Load rows into your own classes
 
-Load the rows of a table file (CSV, TSV, JSON, INI, XML, YAML, TOML, `.gdtable`, SQLite) straight into objects of a class you write yourself, in GDScript, C# or C++. Your class is the schema: its members are the columns. The `Item` used below is only an example (#471); the engine has no item class.
+Load the rows of a table file (CSV, TSV, JSON, INI, XML, YAML, TOML, `.gdtable`, SQLite) straight into objects of a class you write yourself, in GDScript, C# or C++. Your class is the layout: its members are the columns. The `Item` used below is only an example; the engine has no item class.
 
-- C#: `DataTableRows<T>` with a source generator (this page, below).
-- GDScript and C++: `DataTable.load_array()` into a typed `Array[T]` (section below).
-- Why not a `Dictionary` per row: measured in #588, see `## Measurements`.
+- GDScript and C++: the deserializer of the format (`CSVDeserializer.deserialize_from_file_into()`) fills a typed `Array[T]`.
+- C#: `DataTableRows<T>` with a source generator (below).
+- Why not a `Dictionary` per row: measured, see `## Measurements`.
 
 <!-- toc -->
 **Contents**
@@ -25,10 +25,11 @@ Load the rows of a table file (CSV, TSV, JSON, INI, XML, YAML, TOML, `.gdtable`,
 
 ### GDScript
 
-- `DataTable.load_array(path, target, options, validation)` fills an `Array[Item]`: one object per row, no `DataTable` and no `Dictionary` in between.
-- A column is matched to a property of the class by name (`@export`). A column without a property is ignored; a property without a column keeps its default.
-- Enum properties read the member name in any spelling (`WEAPON`, `Weapon`, `two handed`) or its number.
-- Pass a `DataTableValidation` to get unknown columns, missing columns and cells that do not convert (with the first row) as issues instead of warnings. It is ignored for `Array[Dictionary]`.
+- `CSVDeserializer.deserialize_from_file_into(path, target)` fills an `Array[Item]`: one object per row, no `DataTable` and no `Dictionary` in between. The other formats have the same method: `JSONDeserializer`, `INIDeserializer`, `XMLDeserializer`, `YAMLDeserializer`, `TOMLDeserializer`.
+- A column is matched to a property of the class by name (`@export`) in any name case. A column without a property is ignored; a property without a column keeps its default.
+- The deserializer reads an enum property from the member name in any spelling (`WEAPON`, `Weapon`, `two handed`) or from its number. `DataTableReader` reads the number only: a name in a CSV cell is not converted there and the property keeps its default.
+- `try_deserialize_from_file_into()` returns a [DataResult](Class-DataResult) instead of printing: its warnings list cells that do not convert.
+- To write the objects back, use the serializer of a format: `JSONSerializer.serialize_to_file(path, items)`.
 
 ```gdscript
 class_name ShopItem extends Resource
@@ -39,11 +40,15 @@ enum ItemType { WEAPON, ARMOR, POTION }
 @export var weight: float
 
 var items: Array[ShopItem] = []
-var validation := DataTableValidation.new()
-DataTable.load_array("res://items.csv", items, null, validation)
-for i in validation.get_issue_count():
-	print(validation.get_issue_message(i))
+var result := CSVDeserializer.try_deserialize_from_file_into("res://items.csv", items)
+if not result.is_ok():
+	print(result.get_error_message())
+for warning in result.get_warnings():
+	print(warning)
+JSONSerializer.serialize_to_file("user://items_saved.json", items)
 ```
+
+To validate the keys of the loaded objects, make a table of them: `DataTable.create_from_array(items).validate()` returns a `DataResult` (see [Data tables](Data-Tables#find-sort-and-validate)).
 
 Find a loaded object by its key with `DataTableArrayIndex` (built on the first lookup, rebuilt after a change; a key set to a new value is found after `rebuild()`):
 
@@ -53,15 +58,15 @@ var sword: ShopItem = index.get_by_key(1001)
 print(index.has_key(9999))
 ```
 
-Read rows without an object per row: `read_each_into` fills one reused object and calls your callback for each row. **Do not keep the object**; copy what you need. Return `true` from the callback to stop. An absent cell gets back the value the property had before the first row.
+Read rows without an object per row: `read_each_into` fills one reused object and calls your callback for each row. **Do not keep the object**; copy what you need. Return `true` from the callback to stop. An absent cell gets back the value the property had before the first row. The layout of the class types the cells of a text file:
 
 ```gdscript
 var reader := DataTableReader.new()
-reader.open("res://items.csv")
+reader.open("res://items.csv", DataLayout.create_from_class(ShopItem))
 var row := ShopItem.new()
-var total := 0.0
+var totals := [0.0] # A lambda changes the content of an array, not a local number.
 reader.read_each_into(row, func(item: ShopItem) -> bool:
-	total += item.weight
+	totals[0] += item.weight
 	return false)
 ```
 
@@ -72,9 +77,7 @@ For tools in C# and for large files, `read_columns(count)` returns one typed pac
 ```cpp
 Array items;
 items.set_typed(Variant::OBJECT, StringName("Item"), Variant()); // a native class by name; a script class by its Script
-Ref<DataTableValidation> validation;
-validation.instantiate();
-DataTable::load_array("res://items.csv", items, Ref<SerializerOptions>(), validation);
+Ref<DataResult> result = CSVDeserializer::try_deserialize_from_file_into("res://items.csv", items);
 Ref<DataTableArrayIndex> index = DataTableArrayIndex::create(items, "id");
 Variant sword = index->get_by_key(1001);
 
@@ -88,13 +91,13 @@ reader->read_each_into(row.ptr(), callable_mp_static(&on_row)); // static bool o
 
 A native class gets its values through the setter of the property (a pointer call for int, float, bool); a setter that returns a value is called normally. A GDScript or C# class goes through `Object::set()`, so `set` setters and `_set()` run.
 
-In a GDExtension (godot-cpp), the same call reads into a typed array of your own native class. This is the code of the test folder `user-class-rows-gdextension` in the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/unit-test-projects/load-rows-into-your-own-classes/native):
+In a GDExtension (godot-cpp), the same call reads into a typed array of your own native class:
 
 ```cpp
 Array ShopItemNative::load_rows(const String &p_path) {
 	Array rows = Array(Array(), Variant::OBJECT, StringName("ShopItemNative"), Variant());
-	Error error = DataTable::load_array(p_path, rows);
-	ERR_FAIL_COND_V_MSG(error != OK, Array(), "load_array failed.");
+	Error error = CSVDeserializer::deserialize_from_file_into(p_path, rows);
+	ERR_FAIL_COND_V_MSG(error != OK, Array(), "deserialize_from_file_into failed.");
 	return rows;
 }
 ```
@@ -105,11 +108,11 @@ godot-cpp has no 4.8 branch yet: build against `master` with the API dumped from
 
 ### Hot reload
 
-When a GDScript class gets a new property, the next `load_array()` fills it. Free the old rows first: a script cannot reload while instances exist.
+When a GDScript class gets a new property, the next `deserialize_from_file_into()` fills it. Free the old rows first: a script cannot reload while instances exist.
 
 ## C#: DataTableRows<T>
 
-Load a data file into objects of your own C# class and save them back. Works for every `DataTable` format (CSV, JSON, INI, XML, YAML, TOML, `.gdtable`, SQLite). No reflection and no delegates: a source generator writes the column code, so it is safe for AOT and iOS.
+Load a data file into objects of your own C# class and save them back. It works on a `DataTable`: make one of your objects with `ToTable()`, or load a table from a `.gdtable` file or a deserializer. No reflection and no delegates: a source generator writes the column code, so it is safe for AOT and iOS.
 
 ### Mark the class
 - The class is `partial` (so are its containing types), not generic, and has `[DataTableRow]`; records and structs are not supported (GD0501). It can be a plain class, a `RefCounted` or a `Resource`, with a public parameterless constructor.
@@ -133,33 +136,35 @@ public partial class Item
 
 ### Load and save
 ```csharp
-List<Item> items = DataTableRows.LoadAll<Item>("user://items.csv");
-Item[] array = DataTableRows.LoadArray<Item>("user://items.json");
-DataTableRows.SaveAll<Item>(items, "user://items.yaml");
+var items = new List<Item> { new Item { Id = 1, Name = "Iron Sword" }, new Item { Id = 2, Name = "Elixir" } };
+DataTable table = DataTableRows.ToTable(items);            // the objects as a table
+CsvSerializer.SerializeToFile("user://items.csv", table);  // the table as a file
+using DataTableRows<Item> rows = DataTableRows.Open<Item>(table); // the table as objects
 ```
-- `Open<T>()`, `LoadAll<T>()`, `LoadArray<T>()` and `SaveAll<T>()` are static methods of the non-generic `DataTableRows` class; `Open<T>()` returns a `DataTableRows<T>`.
-- `LoadAll()` and `LoadArray()` return `null` if the file does not read.
+- `Open<T>(table)` and `ToTable<T>(items)` are static methods of the non-generic `DataTableRows` class; `Open<T>()` returns a `DataTableRows<T>`.
+- To read a file, make the table first: `DataTable.CreateFromRecords()` of the records of a deserializer, or `GD.Load<DataTable>("user://items.gdtable")`.
 - An enum is read by member name (ignoring case) or number and written as its name.
-- A column the file lacks keeps the value of the constructor. A file column without a member is ignored. An absent cell, or a cell that does not convert to the member type, gives the default of the type (not the constructor value).
-- The file column is converted to the member type in place; a cell that does not convert (text in an integer column, a float with a fraction in an integer column) gives the default of the type. `rows.Warnings` lists the columns with such cells (one entry per column); `LoadAll()` prints them as warnings.
-- `SaveAll()` builds one dictionary per row, in chunks of 1024.
+- A column the table lacks keeps the value of the constructor. A table column without a member is ignored. An absent cell, or a cell that does not convert to the member type, gives the default of the type (not the constructor value).
+- The table column is converted to the member type in place; a cell that does not convert (text in an integer column, a float with a fraction in an integer column) gives the default of the type. `rows.Warnings` lists the columns with such cells (one entry per column).
+- `ToTable()` builds one dictionary per row, in chunks of 1024.
+- Column names: the table of `ToTable()` has the names of the members; `DataTable.CreateFromArray()` names columns in snake_case, and `FillArray()`, `ReadObject()` and `DataTableRows<T>` match columns in any name case.
 
 ### Pages and keys
 ```csharp
-using DataTableRows<Item> rows = DataTableRows.Open<Item>("user://items.json");
+using DataTableRows<Item> rows = DataTableRows.Open<Item>(table);
 List<Item> page = rows.ReadPage(100);
 Item sword = rows.GetByKey(12);
 ```
 - `RowCount`, `Position` (clamped to 0 to `RowCount`) and `IsEof` follow `ReadPage()`.
 - `GetByKey()` throws `InvalidOperationException` if the class has no `KeyColumn`, and `ObjectDisposedException` after `Dispose()`.
-- The engine reads the whole file into typed columns once; each column comes over in one call, `T` is built from them in C#. `Open()` does not stream: the file is in memory until `Dispose()`.
+- The engine hands over each typed column in one call, `T` is built from them in C#. `Open()` does not stream: the table is in memory until `Dispose()`.
 
 ### Platforms
 Windows, Linux, macOS, Android, iOS and Web: the same code path; the generator replaces reflection.
 
 ## Measurements
 
-#588, CSV 100,000 rows, 10-field `Item` class. Expected values were written before measuring. Machine: Ryzen 9 9900X, Windows 11, editor release build with Mono, for both GDScript and C# rows.
+#588, CSV 100,000 rows, 10-field `Item` class. Expected values were written before measuring. Machine: Ryzen 9 9900X, Windows 11, editor release build with Mono, for both GDScript and C# rows. These numbers come from 0.3.2. They were not measured again for 0.3.3.
 
 GDScript: median of 5 runs after one warm-up.
 
@@ -167,11 +172,12 @@ GDScript: median of 5 runs after one warm-up.
 |---|---|---|
 | `read_row()` + `item.set(key, value)` loop | 600.5 | 680.9 |
 | `CSVReader.read_records()` + GDScript set loop | 550.4 | 800.2 |
-| `DataTable.load_array(path, Array[Item])` | 400.6 | 315.3 |
-| Flyweight (one reused object) | 140.4 | 91.2 |
+| Array load of 0.3.2 (`DataTable.load_array()`, removed) | 400.6 | 315.3 |
+| `CSVDeserializer.deserialize_from_file_into()` | not recorded | not measured |
+| Flyweight (`read_each_into()`, one reused object) | 140.4 | 91.2 |
 | Parse only (no objects) | 35.2 | 57.4 |
 
-`load_array` is 2.2x faster than the `read_row()` loop and 2.5x faster than `read_records()`; the flyweight is 7.5x faster than the loop.
+The flyweight is 7.5x faster than the `read_row()` loop.
 
 C#: building objects on the C# side from typed columns (`DataTableRows<T>`) took 232 ms, against 366 ms for one call per cell and 1,639 ms for a `Dictionary` per row. No expected values were recorded for these cases.
 

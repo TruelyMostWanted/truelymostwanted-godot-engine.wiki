@@ -1,6 +1,6 @@
 # JSONWriter
 
-**Inherits:** [RecordWriter](Class-RecordWriter) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+**Inherits:** RecordWriter < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Writes a JSON table file record by record.
 
@@ -16,7 +16,7 @@ Writes a JSON table file record by record.
 
 ## Description
 
-[JSONWriter](Class-JSONWriter) writes a JSON file: an array of objects, or an object of objects keyed by the key column ([`RecordWriter.set_key_column()`](Class-RecordWriter#set_key_column)); under the table name with [`JSON.root_key`](Class-JSON#root_key). Each record is written with [`JSON.stringify()`](Class-JSON#stringify) and the indentation of [`JSON.indent`](Class-JSON#indent). With [`SerializerOptions.sort_keys`](Class-SerializerOptions#sort_keys) the keys of a record are sorted; the records stay in the order they are written. JSON has no comments: [`RecordWriter.write_comment()`](Class-RecordWriter#write_comment) returns `ERR_UNAVAILABLE`.
+[JSONWriter](Class-JSONWriter) writes a JSON file: an array of objects, or an object of objects keyed by the key column (`RecordWriter.set_key_column()`); under the table name with [`JSON.root_key`](Class-JSON#root_key). Each record is written with [`JSON.stringify()`](Class-JSON#stringify) and the indentation of [`JSON.indent`](Class-JSON#indent). With `SerializerOptions.sort_keys` the keys of a record are sorted; the records stay in the order they are written. JSON has no comments: `RecordWriter.write_comment()` returns `ERR_UNAVAILABLE`.
 
 **GDScript**
 ```gdscript
@@ -32,9 +32,9 @@ writer.WriteRecord(new Godot.Collections.Dictionary { { "Name", "Sword" }, { "Le
 writer.Close();
 ```
 
-See [RecordWriter](Class-RecordWriter) for the writing methods, the temporary file and errors.
+See RecordWriter for the writing methods, the temporary file and errors.
 
-See the guide [Record readers and writers](Record-Readers-And-Writers).
+See the guide [Record readers and writers](Text-Serialization).
 
 ## Methods
 
@@ -49,10 +49,10 @@ See the guide [Record readers and writers](Record-Readers-And-Writers).
 
 `static JSONWriter open(String path, SerializerOptions options = null)`
 
-Opens `path` for writing. The records go to `path.tmp`; [`RecordWriter.close()`](Class-RecordWriter#close) replaces the file at `path` with it. `options` `null` uses the defaults. Returns `null` and prints an error if the file cannot be opened.
+Opens `path` for writing. The records go to `path.tmp`; `RecordWriter.close()` replaces the file at `path` with it. `options` `null` uses the defaults. Returns `null` and prints an error if the file cannot be opened.
 
 ### open_buffer
 
 `static JSONWriter open_buffer(SerializerOptions options = null)`
 
-Opens a writer that keeps the output in memory: read it with [`RecordWriter.get_text()`](Class-RecordWriter#get_text) or [`RecordWriter.get_buffer()`](Class-RecordWriter#get_buffer) after [`RecordWriter.close()`](Class-RecordWriter#close).
+Opens a writer that keeps the output in memory: read it with `RecordWriter.get_text()` or `RecordWriter.get_buffer()` after `RecordWriter.close()`.

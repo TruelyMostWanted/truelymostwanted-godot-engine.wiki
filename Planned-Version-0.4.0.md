@@ -4,7 +4,7 @@
 
 *Ideas for 0.4.0: new data models, node families and changes that touch many systems. Each idea gets a concept before work starts; plans can change.*
 
-After [Version 0.3.3](Planned-Version-0.3.3)
+After [Version 0.3.3](Whats-New-0.3.3)
 
 <!-- toc -->
 **Contents**
@@ -26,6 +26,7 @@ After [Version 0.3.3](Planned-Version-0.3.3)
 3\. [Files and network](#files-and-network)<br>
 &emsp;3.1\. [Fix silent failures when reading `res://` files missing from the export](#fix-silent-failures-when-reading-res-files-missing-from-the-export)<br>
 &emsp;3.2\. [Make `HTTPRequest` and `HTTPResponse` usable as resources](#make-httprequest-and-httpresponse-usable-as-resources)<br>
+&emsp;3.3\. [Load and save large data files in the background](#load-and-save-large-data-files-in-the-background)<br>
 4\. [2D](#2d)<br>
 &emsp;4.1\. [Share `TileMapLayer` cells and path graphs as resources](#share-tilemaplayer-cells-and-path-graphs-as-resources)<br>
 &emsp;4.2\. [Add a node that draws thousands of Y-sorted sprites](#add-a-node-that-draws-thousands-of-y-sorted-sprites)<br>
@@ -143,6 +144,13 @@ Maybe make [`HTTPRequest`](Class-HTTPRequest) and [`HTTPResponse`](Class-HTTPRes
 
 - Is it worth it? (The idea is tentative.)
 - What would the resource hold: only the data, or also the sending?
+
+### Load and save large data files in the background
+
+Moved here from 0.3.3. A list of 100,000 records loads or saves block by block, without a visible stall: a worker thread turns the file into plain values, the main thread turns them into objects a slice per frame, and a loading screen shows the progress. The web export has no threads and does both in slices. The data docks open files above their size limit page by page.
+
+- Own readers stay. A library comes in only when it is more than 2x faster end to end and builds on every platform; only simdjson beat our own reader, by 1.2x ([#566](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/566), [#576](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/576), [#597](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/597)).
+- Issues: [#865](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/865), data model [#864](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/864), requirements [#866](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/866), research [#900](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/900)
 
 ## 2D
 

@@ -25,7 +25,7 @@ Mermaid flowcharts render on GitHub and in many tools, and they diff line by lin
 
 **Mapping:**
 
-- A node with id `3` is `n3["Title"]` (start and end nodes as stadium `n3(["Title"])`, branch nodes as rhombus `n3{"Title"}`), followed by `%% flow:node n3 {...}` with its type and stored properties as JSON (the tree of the JSON format of [ResourceTextSerializer](Class-ResourceTextSerializer)).
+- A node with id `3` is `n3["Title"]` (start and end nodes as stadium `n3(["Title"])`, branch nodes as rhombus `n3{"Title"}`), followed by `%% flow:node n3 {...}` with its type and stored properties as JSON (the tree of the JSON format of ResourceTextSerializer).
 - A flow connection is `n3 -->|out| n5`. The label is the output port; `out:enter` if the input port is not `in`.
 - A data connection is the dotted `n4 -.->|value:condition| n1`, or `%% flow:edge n4 value n1 condition` if [`FlowGraphMermaidOptions.draw_data_connections`](Class-FlowGraphMermaidOptions#draw_data_connections) is `false`.
 - A frame is `subgraph f0["Title"]` listing its nodes, then `end` and `%% flow:frame f0 {...}`.

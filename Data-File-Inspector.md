@@ -60,7 +60,7 @@ Every format shows the same two lines; only the row is different:
 - **YAML**: one row per document (`---`).
 - **TOML**: one row per top-level key or table.
 
-The dock that edits the file opens by itself: the [Data Tables dock](Data-Docks) for files with a table (CSV, arrays of dictionaries in JSON and YAML, arrays of tables in TOML, XML children of one tag, INI sections), the [INI Dock](INI-Dock) for INI files, the Localization Table for translation CSVs.
+The dock that edits the file opens by itself: the [Data Tables dock](Data-Docks) for files with a table (CSV, arrays of dictionaries in JSON and YAML, arrays of tables in TOML, XML children of one tag, INI sections), the [Tree dock](Data-Docks#tree-dock) for any file as a tree, the Localization Table for translation CSVs.
 
 For this TOML file the summary is `TOML: 3 rows` (`title`, `server` and `unit`):
 
@@ -81,7 +81,7 @@ name = "archer"
 
 **A broken file.** A parse error shows in red with line and message instead of the row count. Double-click the error to open the file in the script editor at that line.
 
-**Schema issues.** List a schema for the file in **Project Settings > Filesystem > Data > Schema Files** (see [Data Schemas](Data-Schemas)). The issues are listed in the status line of the [Data Tables dock](Data-Docks), where the bad cells are shown in red, not in the Inspector.
+**Layout issues.** A [DataLayout](Class-DataLayout) types the columns of a table. The status line of the [Data Tables dock](Data-Docks) lists the issues, and the bad cells are shown in red, not in the Inspector. From code, `DataTable.validate()` returns them, see below.
 
 ## Large files
 
@@ -89,14 +89,13 @@ The Inspector reads the file once for its row count and creates no tree or table
 
 ## The same data from code
 
-The view only hides the editors. `data` and `header` are still stored and work from scripts:
+The view shows a summary only. The data is read from scripts with the deserializer of the format, or from the `data` of `JSON`:
 
 **GDScript**
 ```gdscript
-var units := CSV.new()
-units.load("res://csv/resources/units.csv")
-print("%d rows, %d columns" % [units.get_row_count(), units.get_column_count()])
-print(units.header)
+var records: Array = CSVDeserializer.deserialize_from_file("res://csv/resources/units.csv")
+print("%d rows, %d columns" % [records.size(), records[0].size()])
+print(records[0].keys())
 
 var enemies := load("res://json/resources/enemies.json") as JSON
 print(enemies.data["enemies"].size())
@@ -104,10 +103,9 @@ print(enemies.data["enemies"].size())
 
 **C#**
 ```csharp
-var units = new Csv();
-units.Load("res://csv/resources/units.csv");
-GD.Print($"{units.GetRowCount()} rows, {units.GetColumnCount()} columns");
-GD.Print(string.Join(", ", units.Header));
+var records = CsvDeserializer.DeserializeFromFile("res://csv/resources/units.csv").AsGodotArray();
+GD.Print($"{records.Count} rows, {records[0].AsGodotDictionary().Count} columns");
+GD.Print(string.Join(", ", records[0].AsGodotDictionary().Keys));
 
 var enemies = GD.Load<Json>("res://json/resources/enemies.json");
 GD.Print(enemies.Data.AsGodotDictionary()["enemies"].AsGodotArray().Count);
@@ -115,7 +113,7 @@ GD.Print(enemies.Data.AsGodotDictionary()["enemies"].AsGodotArray().Count);
 
 **C++ (GDExtension)**
 ```cpp
-#include <godot_cpp/classes/csv.hpp>
+#include <godot_cpp/classes/csv_deserializer.hpp>
 #include <godot_cpp/classes/json.hpp>
 #include <godot_cpp/classes/resource_loader.hpp>
 #include <godot_cpp/variant/utility_functions.hpp>
@@ -123,10 +121,9 @@ GD.Print(enemies.Data.AsGodotDictionary()["enemies"].AsGodotArray().Count);
 using namespace godot;
 
 void print_data() {
-	Ref<CSV> units;
-	units.instantiate();
-	units->load("res://csv/resources/units.csv");
-	UtilityFunctions::print(units->get_row_count(), " rows, ", units->get_column_count(), " columns");
+	Array records = CSVDeserializer::deserialize_from_file("res://csv/resources/units.csv");
+	Dictionary first = records[0];
+	UtilityFunctions::print(records.size(), " rows, ", first.size(), " columns");
 
 	Ref<JSON> enemies = ResourceLoader::get_singleton()->load("res://json/resources/enemies.json");
 	Dictionary data = enemies->get_data();
@@ -136,22 +133,24 @@ void print_data() {
 
 ## A data check before the game starts
 
-The [Data Tables dock](Data-Docks) marks the issues in the editor; a game calls `validate()` itself. This script runs the same check on `units.csv` and reads `enemies.json`. Row and column are 0-based (row 3 is `ghost`).
+The [Data Tables dock](Data-Docks) marks the issues in the editor; a game calls `validate()` itself. This script makes a table of `units.csv`, gives it a [DataLayout](Class-DataLayout) with the column types, and checks the key column. It also reads `enemies.json`.
 
 **GDScript**
 ```gdscript
 extends Node
 
 func _ready() -> void:
-	var units := load("res://csv/resources/units.csv") as CSV
-	var schema := load("res://csv/resources/units_schema.tres") as DataTableSchema
-	var result := units.validate(schema)
-	print("%d issues" % result.get_issue_count())
-	for i in result.get_issue_count():
-		print("row %d, column %d: %s" % [result.get_issue_row(i), result.get_issue_column(i), result.get_issue_message(i)])
+	var records: Array = CSVDeserializer.deserialize_from_file("res://csv/resources/units.csv")
+	var table := DataTable.create_from_records(records)
+	table.layout = load("res://csv/resources/units_schema.tres") as DataLayout
+	table.key_column = &"name"
+	var result: DataResult = table.validate()
+	print("%d issues" % result.get_warnings().size())
+	for warning in result.get_warnings():
+		print(warning)
 
 	var enemies := load("res://json/resources/enemies.json") as JSON
-	for enemy in enemies.data["enemies"]:
+	for enemy: Dictionary in enemies.data["enemies"]:
 		print(enemy["name"], " ", enemy["hp"])
 ```
 
@@ -163,13 +162,16 @@ public partial class DataCheck : Node
 {
     public override void _Ready()
     {
-        var units = GD.Load<Csv>("res://csv/resources/units.csv");
-        var schema = GD.Load<DataTableSchema>("res://csv/resources/units_schema.tres");
-        DataTableValidation result = units.Validate(schema);
-        GD.Print($"{result.GetIssueCount()} issues");
-        for (int i = 0; i < result.GetIssueCount(); i++)
+        var records = CsvDeserializer.DeserializeFromFile("res://csv/resources/units.csv");
+        var table = DataTable.CreateFromRecords(records.AsGodotArray());
+        table.Layout = GD.Load<DataLayout>("res://csv/resources/units_schema.tres");
+        table.KeyColumn = "name";
+        DataResult result = table.Validate();
+        string[] warnings = result.GetWarnings();
+        GD.Print($"{warnings.Length} issues");
+        foreach (string warning in warnings)
         {
-            GD.Print($"row {result.GetIssueRow(i)}, column {result.GetIssueColumn(i)}: {result.GetIssueMessage(i)}");
+            GD.Print(warning);
         }
 
         var enemies = GD.Load<Json>("res://json/resources/enemies.json");
@@ -184,9 +186,10 @@ public partial class DataCheck : Node
 
 **C++ (GDExtension)**
 ```cpp
-#include <godot_cpp/classes/csv.hpp>
-#include <godot_cpp/classes/data_table_schema.hpp>
-#include <godot_cpp/classes/data_table_validation.hpp>
+#include <godot_cpp/classes/csv_deserializer.hpp>
+#include <godot_cpp/classes/data_layout.hpp>
+#include <godot_cpp/classes/data_result.hpp>
+#include <godot_cpp/classes/data_table.hpp>
 #include <godot_cpp/classes/json.hpp>
 #include <godot_cpp/classes/resource_loader.hpp>
 #include <godot_cpp/variant/utility_functions.hpp>
@@ -195,12 +198,15 @@ using namespace godot;
 
 void check_data() {
 	ResourceLoader *loader = ResourceLoader::get_singleton();
-	Ref<CSV> units = loader->load("res://csv/resources/units.csv");
-	Ref<DataTableSchema> schema = loader->load("res://csv/resources/units_schema.tres");
-	Ref<DataTableValidation> result = units->validate(schema);
-	UtilityFunctions::print(result->get_issue_count(), " issues");
-	for (int i = 0; i < result->get_issue_count(); i++) {
-		UtilityFunctions::print("row ", result->get_issue_row(i), ", column ", result->get_issue_column(i), ": ", result->get_issue_message(i));
+	Array records = CSVDeserializer::deserialize_from_file("res://csv/resources/units.csv");
+	Ref<DataTable> table = DataTable::create_from_records(records);
+	table->set_layout(loader->load("res://csv/resources/units_schema.tres"));
+	table->set_key_column("name");
+	Ref<DataResult> result = table->validate();
+	PackedStringArray warnings = result->get_warnings();
+	UtilityFunctions::print(warnings.size(), " issues");
+	for (int i = 0; i < warnings.size(); i++) {
+		UtilityFunctions::print(warnings[i]);
 	}
 
 	Ref<JSON> enemies = loader->load("res://json/resources/enemies.json");
@@ -215,17 +221,17 @@ void check_data() {
 Output:
 
 ```text
-3 issues
-row 3, column 1: "class": "unknown" is not one of: warrior,ranger,caster.
-row 3, column 2: "hp": 500 is outside the range 1.0 to 200.0.
-row 3, column 3: "ranged" must be of type bool, not "maybe".
+WARNING: 1 cells of the table do not convert to the new type of their column.
+0 issues
 Slime 12.0
 Bat 6.0
 ```
 
+Assigning the layout converts the cells to the column types. The cell `"maybe"` in the `bool` column `ranged` does not convert: it becomes absent, and the engine prints the warning. `validate()` checks the key column (`name`): an empty or repeated key is one entry in `get_warnings()`.
+
 ## DataTable
 
-The Inspector of a `DataTable` shows `table_name`, `schema` and the row count, read-only. `row_name` and `columns` are hidden there. They stay in the API and in the saved file, and the [Data Tables dock](Data-Docks) edits them.
+The Inspector of a `DataTable` shows `table_name`, `layout` and the row count, read-only. `row_name` and `columns` are hidden there. They stay in the API and in the saved file, and the [Data Tables dock](Data-Docks) edits them.
 
 ![DataTable Inspector and the Data Tables dock with a row added](images/Data-File-Inspector/data-table-inspector-row-added.png)
 
@@ -235,8 +241,8 @@ Editor only (Windows, Linux, macOS, and the Android editor). Nothing changes at 
 
 ## Further
 
-- The view is a viewer: edit data files as text ([CSV](CSV), [JSON](JSON), [YAML](YAML), [TOML](TOML), [INI](INI), [XML](XML)), in the [Data Tables dock](Data-Docks) (tables), the [INI Dock](INI-Dock) or the Localization Table (translation CSVs).
-- No class reference: the view has no API of its own. The formats: [TextDataFile](Class-TextDataFile), [CSV](Class-CSV), [JSON](Class-JSON), [YAML](Class-YAML), [TOML](Class-TOML), [INI](Class-INI), [XML](Class-XML); the check: [DataTableSchema](Class-DataTableSchema), [DataTableValidation](Class-DataTableValidation).
+- The view is a viewer: edit data files as text ([CSV](CSV), [JSON](JSON), [YAML](YAML), [TOML](TOML), [INI](INI), [XML](XML)), in the [Data Tables dock](Data-Docks) (tables), the [Tree dock](Data-Docks#tree-dock) or the Localization Table (translation CSVs).
+- No class reference: the view has no API of its own. The formats: [CSV](Class-CSV), [JSON](Class-JSON), [YAML](Class-YAML), [TOML](Class-TOML), [INI](Class-INI), [XML](Class-XML); the check: [DataTable](Class-DataTable), [DataLayout](Class-DataLayout), [DataResult](Class-DataResult).
 - Test project: [`data-file-inspector`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/data-file-inspector)
 
 Issues: #361, #435, #464 (the Inspector shows only format and row count) (one inspector per format); builds on #268, #277, #278, #279, #424, #436

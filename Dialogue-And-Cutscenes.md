@@ -334,6 +334,8 @@ PackedStringArray problems = ending->validate(); // empty
 
 A cutscene is `skippable` by default. Pressing `skip_action` (default `ui_cancel`) skips it; with `Cutscene.skip_hold_time` above `0` the action must be held that long, and `skip_progress(ratio)` drives a "hold to skip" ring (`0.0` again on release). `skip()` does the same from code. `skippable = false` blocks both.
 
+The Inspector preview of a cutscene names the action: `Skipping: press CutscenePlayer.skip_action (default: ui_cancel)`, or `hold ... for 1.50 s`. `CutscenePlayer` shows a configuration warning when `skip_action` is empty or not in the Input Map: then only `skip()` skips the cutscene.
+
 What a skip does:
 
 | Source | On skip |

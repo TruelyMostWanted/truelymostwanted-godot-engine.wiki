@@ -59,7 +59,7 @@ The build finds a module by its `config.py` and `SCsub`. At startup the engine c
 | Build settings | [`modules/toml/config.py`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/modules/toml/config.py) |
 | Compiled files | [`modules/toml/SCsub`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/modules/toml/SCsub) |
 | Registration | [`modules/toml/register_types.h`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/modules/toml/register_types.h), [`.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/modules/toml/register_types.cpp) |
-| Runtime classes | [`modules/toml/toml.h`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/modules/toml/toml.h), [`resource_format_toml.h`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/modules/toml/resource_format_toml.h) |
+| Runtime classes | [`modules/toml/toml.h`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/modules/toml/toml.h), [`toml_options.h`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/modules/toml/toml_options.h) |
 | Editor-only code | [`modules/toml/editor/`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/tree/truely-godot-engine/modules/toml/editor) |
 | Class reference | [`modules/toml/doc_classes/`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/tree/truely-godot-engine/modules/toml/doc_classes) |
 | Icons (by class name) | [`modules/toml/icons/`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/tree/truely-godot-engine/modules/toml/icons) |
@@ -142,25 +142,27 @@ void uninitialize_toml_module(ModuleInitializationLevel p_level);
 
 - Objects you add somewhere live in static `Ref`s, so you can remove them again.
 
-<!-- embed: modules/toml/register_types.cpp#L62-L65 -->
+<!-- embed: modules/toml/register_types.cpp#L63-L64 -->
 ```cpp
-static Ref<ResourceFormatLoaderResourceTOML> resource_loader_toml;
-static Ref<ResourceFormatSaverResourceTOML> resource_saver_toml;
 static Ref<ResourceFormatLoaderTextData> resource_loader_text_data_toml;
 static Ref<ResourceFormatSaverTextData> resource_saver_text_data_toml;
 ```
-<sub>[`modules/toml/register_types.cpp`, lines 62–65](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/modules/toml/register_types.cpp#L62-L65)</sub>
+<sub>[`modules/toml/register_types.cpp`, lines 63–64](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/modules/toml/register_types.cpp#L63-L64)</sub>
 <!-- /embed -->
 
 - Initialize: check the level first, editor code only behind `TOOLS_ENABLED`.
 
-<!-- embed: modules/toml/register_types.cpp#L71-L101 -->
+<!-- embed: modules/toml/register_types.cpp#L95-L133 -->
 ```cpp
 void initialize_toml_module(ModuleInitializationLevel p_level) {
 #ifdef TOOLS_ENABLED
     if (p_level == MODULE_INITIALIZATION_LEVEL_EDITOR) {
+        GDREGISTER_INTERNAL_CLASS(TOMLEditorFormat);
+        DataTextEdit::set_tree_reader("TOML", &TOMLEditorFormat::read_tree);
+        if (EditorDataFormats::get_singleton()) {
+            EditorDataFormats::get_singleton()->register_format(Ref<TOMLEditorFormat>(memnew(TOMLEditorFormat)));
+        }
         EditorNode::add_init_callback(&_register_toml_syntax_highlighter);
-        EditorNode::add_init_callback(&_register_toml_inspector_plugin);
         return;
     }
 #endif // TOOLS_ENABLED
@@ -168,50 +170,60 @@ void initialize_toml_module(ModuleInitializationLevel p_level) {
         return;
     }
 
+    TOMLOptions::register_settings();
+    TOMLOptions::register_default_watch();
+
     GDREGISTER_CLASS(TOML);
-#ifdef TOOLS_ENABLED
-    DataTreeAdapter::register_adapter("TOML", &TOMLTreeAdapter::create);
-#endif // TOOLS_ENABLED
+    GDREGISTER_CLASS(TOMLOptions);
+    GDREGISTER_CLASS(TOMLReader);
+    GDREGISTER_CLASS(TOMLWriter);
+    GDREGISTER_ABSTRACT_CLASS(TOMLSerializer);
+    GDREGISTER_ABSTRACT_CLASS(TOMLDeserializer);
+#ifndef ADVANCED_GUI_DISABLED
+    GDREGISTER_INTERNAL_CLASS(TOMLSyntaxHighlighter); // Runtime highlighter (#584).
+    DataSyntaxHighlighter::register_factory(DataTable::FORMAT_TOML, &_create_toml_data_highlighter);
+#endif // ADVANCED_GUI_DISABLED
 
-    resource_loader_toml.instantiate();
-    ResourceLoader::add_resource_format_loader(resource_loader_toml);
-    resource_saver_toml.instantiate();
-    ResourceSaver::add_resource_format_saver(resource_saver_toml);
-
-    // Plain TOML files (no type marker) as TOML resources, after the type-marked loaders above.
+    // Plain TOML files as TOML resources.
     resource_loader_text_data_toml.instantiate("TOML", Vector<String>{ "toml" });
     ResourceLoader::add_resource_format_loader(resource_loader_text_data_toml);
-    resource_saver_text_data_toml.instantiate("TOML");
+    resource_saver_text_data_toml.instantiate("TOML", Vector<String>{ "toml" });
     ResourceSaver::add_resource_format_saver(resource_saver_text_data_toml);
 
-    // ResourceTextSerializer.serialize(resource, FORMAT_TOML) and deserialize(text, FORMAT_TOML).
-    ResourceTextSerializer::register_format(ResourceTextSerializer::FORMAT_TOML, &TOML::write_resource, &_parse_toml_format);
+    TextValues::register_format(TextValues::FORMAT_TOML, &_write_toml_values, &_read_toml_values);
 }
+
 ```
-<sub>[`modules/toml/register_types.cpp`, lines 71–101](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/modules/toml/register_types.cpp#L71-L101)</sub>
+<sub>[`modules/toml/register_types.cpp`, lines 95–133](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/modules/toml/register_types.cpp#L95-L133)</sub>
 <!-- /embed -->
 
 - Uninitialize: everything in reverse. Unregister, remove, unref.
 
-<!-- embed: modules/toml/register_types.cpp#L103-L117 -->
+<!-- embed: modules/toml/register_types.cpp#L135-L155 -->
 ```cpp
-void uninitialize_toml_module(ModuleInitializationLevel p_level) {
+#ifdef TOOLS_ENABLED
+    if (p_level == MODULE_INITIALIZATION_LEVEL_EDITOR) {
+        if (EditorDataFormats::get_singleton()) {
+            EditorDataFormats::get_singleton()->unregister_format("TOML");
+        }
+        DataTextEdit::set_tree_reader("TOML", nullptr);
+        return;
+    }
+#endif // TOOLS_ENABLED
     if (p_level != MODULE_INITIALIZATION_LEVEL_SCENE) {
         return;
     }
 
-    ResourceTextSerializer::unregister_format(ResourceTextSerializer::FORMAT_TOML);
+    TOMLOptions::unregister_default_watch();
+    DataSyntaxHighlighter::unregister_factory(DataTable::FORMAT_TOML);
+    TextValues::unregister_format(TextValues::FORMAT_TOML);
     ResourceLoader::remove_resource_format_loader(resource_loader_text_data_toml);
     resource_loader_text_data_toml.unref();
     ResourceSaver::remove_resource_format_saver(resource_saver_text_data_toml);
     resource_saver_text_data_toml.unref();
-    ResourceLoader::remove_resource_format_loader(resource_loader_toml);
-    resource_loader_toml.unref();
-    ResourceSaver::remove_resource_format_saver(resource_saver_toml);
-    resource_saver_toml.unref();
 }
 ```
-<sub>[`modules/toml/register_types.cpp`, lines 103–117](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/modules/toml/register_types.cpp#L103-L117)</sub>
+<sub>[`modules/toml/register_types.cpp`, lines 135–155](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/modules/toml/register_types.cpp#L135-L155)</sub>
 <!-- /embed -->
 
 - A module **server** is created and registered here too: [How to add a Server](How-To-Add-A-Server).
@@ -241,20 +253,18 @@ if env["tests"]:
 
 ## Step 6: Use it from outside
 
-- Outside code must not assume the module exists. Check the generated define:
+- Outside code must not assume the module exists. Check the generated define, as the tests of the data files do:
 
-<!-- embed: tests/core/io/test_resource_text_serializer_xml.cpp#L46-L50 -->
+<!-- embed: tests/core/io/test_data_file_resources.cpp#L64-L66 -->
 ```cpp
-#include "modules/modules_enabled.gen.h" // For yaml.
-
-#ifdef MODULE_YAML_ENABLED
-#include "modules/yaml/yaml.h"
+#ifdef MODULE_TOML_ENABLED
+    { "TOML", "toml", "# the server\n[server]\nport = 8080\nnames = [\"a\", { x = 1 }]\n", "{\"server\": {\"names\": [\"a\", {\"x\": 1}],\"port\": 8080}}", "a = 1\n", "a = 1\nb = \n", 2, "{}" },
 #endif
 ```
-<sub>[`tests/core/io/test_resource_text_serializer_xml.cpp`, lines 46–50](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/72b9b9a6bcd9d0eee5676fd9902fddf2ba606d0a/tests/core/io/test_resource_text_serializer_xml.cpp#L46-L50)</sub>
+<sub>[`tests/core/io/test_data_file_resources.cpp`, lines 64–66](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/tests/core/io/test_data_file_resources.cpp#L64-L66)</sub>
 <!-- /embed -->
 
-- Better: don't call the module at all. Let it **register** with a registry in core, and let core return an error code when nobody did. `ResourceTextSerializer::register_format()` does this: without TOML, `serialize(res, FORMAT_TOML)` returns `ERR_UNAVAILABLE`. See [How to add a file format](How-To-Add-A-File-Format).
+- Better: don't call the module at all. Let it **register** with a registry in core, and let core return an error code when nobody did. `TextValues::register_format()` does this: without TOML, `TextValues::write()` and `read()` for `FORMAT_TOML` return `ERR_UNAVAILABLE` with a message. See [How to add a file format](How-To-Add-A-File-Format).
 
 ## Step 7: Build with and without it
 

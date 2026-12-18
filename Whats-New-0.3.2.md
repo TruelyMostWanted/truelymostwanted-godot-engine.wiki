@@ -147,4 +147,4 @@ Measured in the PRs of this release. Machine for all: AMD Ryzen 9 9900X, Windows
 
 Trail2D (PR [#795](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/795)) and LocalePicker (PR [#796](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/796)) have no measurements: `baseline first`.
 
-← [Version 0.3.1](Whats-New-0.3.1) · [Planned: Version 0.4.0](Planned-Version-0.4.0) →
+← [Version 0.3.1](Whats-New-0.3.1) · [Version 0.3.3](Whats-New-0.3.3) →

@@ -1,6 +1,6 @@
 # INIWriter
 
-**Inherits:** [RecordWriter](Class-RecordWriter) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+**Inherits:** RecordWriter < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Writes an INI table file record by record.
 
@@ -16,7 +16,7 @@ Writes an INI table file record by record.
 
 ## Description
 
-[INIWriter](Class-INIWriter) writes an INI file with one section per record: `[Items.0]`, `[Items.1]`, ... (the table name and the record number), or `[Items.sword]` with a key column. Nested [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) cells become sub-sections. The values are written as plain text or as [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html) syntax ([`INI.value_style`](Class-INI#value_style)); [`INI.list_separator`](Class-INI#list_separator) is the separator between the table name and the record number. With [`SerializerOptions.sort_keys`](Class-SerializerOptions#sort_keys) the keys of a section are sorted; the records stay in the order they are written. [`RecordWriter.write_comment()`](Class-RecordWriter#write_comment) writes a `; text` line.
+[INIWriter](Class-INIWriter) writes an INI file with one section per record: `[Items.0]`, `[Items.1]`, ... (the table name and the record number), or `[Items.sword]` with a key column. Nested [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) cells become sub-sections. The values are written as plain text or as [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html) syntax ([`INI.value_style`](Class-INI#value_style)); [`INI.list_separator`](Class-INI#list_separator) is the separator between the table name and the record number. With `SerializerOptions.sort_keys` the keys of a section are sorted; the records stay in the order they are written. `RecordWriter.write_comment()` writes a `; text` line.
 
 **GDScript**
 ```gdscript
@@ -36,9 +36,9 @@ writer.WriteRecord(new Godot.Collections.Dictionary { { "Name", "Sword" }, { "Le
 writer.Close();
 ```
 
-See [RecordWriter](Class-RecordWriter) for the writing methods, the temporary file and errors.
+See RecordWriter for the writing methods, the temporary file and errors.
 
-See the guide [Record readers and writers](Record-Readers-And-Writers).
+See the guide [Record readers and writers](Text-Serialization).
 
 ## Methods
 
@@ -53,10 +53,10 @@ See the guide [Record readers and writers](Record-Readers-And-Writers).
 
 `static INIWriter open(String path, SerializerOptions options = null)`
 
-Opens `path` for writing. The records go to `path.tmp`; [`RecordWriter.close()`](Class-RecordWriter#close) replaces the file at `path` with it. `options` `null` uses the defaults. Returns `null` and prints an error if the file cannot be opened.
+Opens `path` for writing. The records go to `path.tmp`; `RecordWriter.close()` replaces the file at `path` with it. `options` `null` uses the defaults. Returns `null` and prints an error if the file cannot be opened.
 
 ### open_buffer
 
 `static INIWriter open_buffer(SerializerOptions options = null)`
 
-Opens a writer that keeps the output in memory: read it with [`RecordWriter.get_text()`](Class-RecordWriter#get_text) or [`RecordWriter.get_buffer()`](Class-RecordWriter#get_buffer) after [`RecordWriter.close()`](Class-RecordWriter#close).
+Opens a writer that keeps the output in memory: read it with `RecordWriter.get_text()` or `RecordWriter.get_buffer()` after `RecordWriter.close()`.

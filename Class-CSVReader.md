@@ -1,8 +1,8 @@
 # CSVReader
 
-**Inherits:** [RecordReader](Class-RecordReader) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+**Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
-Reads a large CSV file row by row.
+Reads a CSV file line by line.
 
 <!-- toc -->
 **Contents**
@@ -10,93 +10,123 @@ Reads a large CSV file row by row.
 1\. [Description](#description)<br>
 2\. [Methods](#methods)<br>
 3\. [Method descriptions](#method-descriptions)<br>
-&emsp;3.1\. [get_header](#get_header)<br>
-&emsp;3.2\. [open](#open)<br>
-&emsp;3.3\. [open_buffer](#open_buffer)<br>
-&emsp;3.4\. [read_row](#read_row)<br>
-&emsp;3.5\. [read_rows](#read_rows)
+&emsp;3.1\. [close](#close)<br>
+&emsp;3.2\. [get_column_names](#get_column_names)<br>
+&emsp;3.3\. [get_line](#get_line)<br>
+&emsp;3.4\. [get_result](#get_result)<br>
+&emsp;3.5\. [get_separator](#get_separator)<br>
+&emsp;3.6\. [is_eof](#is_eof)<br>
+&emsp;3.7\. [is_open](#is_open)<br>
+&emsp;3.8\. [open](#open)<br>
+&emsp;3.9\. [read_record](#read_record)<br>
+&emsp;3.10\. [read_records](#read_records)
 <!-- /toc -->
 
 ## Description
 
-[CSVReader](Class-CSVReader) reads a CSV file ([RFC 4180](https://www.rfc-editor.org/rfc/rfc4180), UTF-8) from a file buffer, one row at a time. Memory use is one row and a 64 KiB buffer, not the size of the file, so it suits files that are too large for [CSV](Class-CSV), which holds every cell in memory. The syntax is the same as in [CSV](Class-CSV): quoted cells may contain the delimiter, double quotes (`""`) and line breaks, blank lines are skipped and a byte order mark is ignored. The delimiter and the header row come from [SerializerOptions](Class-SerializerOptions) ([`CSV.delimiter`](Class-CSV#delimiter), [`CSV.headers`](Class-CSV#headers)); the delimiter must be an ASCII character. A record is a row; there is no type guessing.
+[CSVReader](Class-CSVReader) reads a CSV file ([RFC 4180](https://www.rfc-editor.org/rfc/rfc4180), UTF-8, a byte order mark is skipped) one line at a time. Memory use is one 64 KiB chunk and one record. One record is one line: a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) from column name to [String](https://docs.godotengine.org/en/stable/classes/class_string.html); names such as `reward.gold` stay as they are. Fewer cells than names: the rest is absent (counted as one warning in [`get_result()`](#get_result)). More cells: `ERR_INVALID_DATA` with the line.
 
-The reader follows the rules of the CSV codec of [`DataTable.load()`](Class-DataTable#load): an empty cell that is not quoted is **absent** (the key is missing from the record), `""` is an empty text. Empty header names become `column_N` and repeated ones `name_2`, `name_3` (the reader prints a warning). A row with more cells than the header adds columns to the record (`column_N`) instead of being an error. In a file of one column, a blank line is a record without a cell.
+[`open()`](#open) always returns a reader. After a failed open [`is_open()`](#is_open) is `false` and [`get_result()`](#get_result) holds the error. [`read_record()`](#read_record) returns `null` at the end and after an error.
 
-Rows are read in order with [`read_row()`](#read_row) (the cells as a [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html); empty cells are empty strings), [`read_rows()`](#read_rows) or, from [RecordReader](Class-RecordReader), [`RecordReader.read_record()`](Class-RecordReader#read_record) (a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) keyed by the header). [`RecordReader.seek_record()`](Class-RecordReader#seek_record) jumps to a row number, for example to show one page of a table; see [RecordReader](Class-RecordReader) for seeking, counting, errors and closing. A quoted cell that is not closed is an error and stops the reader. [`RecordReader.is_eof()`](Class-RecordReader#is_eof) is `true` right after the last row has been read.
+The cells stay text. [CSVDeserializer](Class-CSVDeserializer) types them. To read a CSV file as a table with typed columns, use [DataTableReader](Class-DataTableReader).
 
 **GDScript**
 ```gdscript
-var reader = CSVReader.open("user://big.csv")
-print(reader.get_header()) # ["name", "level"]
+var reader := CSVReader.open("user://items.csv")
 while not reader.is_eof():
-	var record = reader.read_record()
-	print(record["name"])
-
-# One page of 50 rows, starting at row 100000.
-reader.seek_record(100000)
-var page = reader.read_rows(50)
+    var record = reader.read_record()
+    if record == null:
+        break
+    print(record)
 ```
 
 **C#**
 ```csharp
-var reader = CsvReader.Open("user://big.csv");
-GD.Print(reader.GetHeader()); // ["name", "level"]
+var reader = CsvReader.Open("user://items.csv");
 while (!reader.IsEof())
 {
     var record = reader.ReadRecord();
-    GD.Print(record["name"]);
+    if (record.VariantType == Variant.Type.Nil)
+    {
+        break;
+    }
+    GD.Print(record);
 }
-
-// One page of 50 rows, starting at row 100000.
-reader.SeekRecord(100000);
-var page = reader.ReadRows(50);
 ```
-
-**Note:** A [CSVReader](Class-CSVReader) should be used by one thread at a time.
-
-**Note:** The row methods are named after records since the reader is a [RecordReader](Class-RecordReader): [`RecordReader.seek_record()`](Class-RecordReader#seek_record), [`RecordReader.count_records()`](Class-RecordReader#count_records), [`RecordReader.skip_records()`](Class-RecordReader#skip_records) and [`RecordReader.get_record_index()`](Class-RecordReader#get_record_index) replace `seek_row()`, `count_rows()`, `skip_rows()` and `get_row_index()`.
-
-See the guide [Record readers and writers](Record-Readers-And-Writers).
 
 ## Methods
 
 | Return | Method |
 |---|---|
-| PackedStringArray | [get_header](#get_header)() const |
-| static CSVReader | [open](#open)(String path, SerializerOptions options = null, CSV format = null) |
-| static CSVReader | [open_buffer](#open_buffer)(PackedByteArray bytes, SerializerOptions options = null, CSV format = null) |
-| PackedStringArray | [read_row](#read_row)() |
-| Array | [read_rows](#read_rows)(int count) |
+| void | [close](#close)() |
+| PackedStringArray | [get_column_names](#get_column_names)() const |
+| int | [get_line](#get_line)() const |
+| DataResult | [get_result](#get_result)() const |
+| String | [get_separator](#get_separator)() const |
+| bool | [is_eof](#is_eof)() const |
+| bool | [is_open](#is_open)() const |
+| static CSVReader | [open](#open)(path: String, options: CSVOptions = null) |
+| Variant | [read_record](#read_record)() |
+| Array | [read_records](#read_records)(count: int) |
 
 ## Method descriptions
 
-### get_header
+### close
 
-`PackedStringArray get_header() const`
+`void close()`
 
-Returns the column names of the header row (empty and repeated names already made unique), or an empty array if [`CSV.headers`](Class-CSV#headers) is off or the file is empty.
+Closes the file. Called at the end or on an error by itself.
+
+### get_column_names
+
+`PackedStringArray get_column_names() const`
+
+Returns the column names, before the first record is read.
+
+### get_line
+
+`int get_line() const`
+
+Returns the first line of the last record. The line of column names is line 1; a quoted cell may span lines.
+
+### get_result
+
+`DataResult get_result() const`
+
+Returns the state: `OK` or the error with its line and column, and the warnings so far. It never holds a value. See [DataResult](Class-DataResult).
+
+### get_separator
+
+`String get_separator() const`
+
+Returns the separator that is used, detected or set.
+
+### is_eof
+
+`bool is_eof() const`
+
+Returns `true` when no record is left, and after an error.
+
+### is_open
+
+`bool is_open() const`
+
+Returns `true` if the file is open.
 
 ### open
 
-`static CSVReader open(String path, SerializerOptions options = null, CSV format = null)`
+`static CSVReader open(path: String, options: CSVOptions = null)`
 
-Opens the file at `path` and reads the header row (with [`CSV.headers`](Class-CSV#headers)). `options` `null` uses the defaults. Returns `null` and prints an error if the file cannot be opened, the header row is invalid (a quoted cell that is not closed) or the delimiter is not an ASCII character.
+Opens the file at `path` and reads the line of column names. `options` `null` uses the project defaults. See [CSVOptions](Class-CSVOptions).
 
-### open_buffer
+### read_record
 
-`static CSVReader open_buffer(PackedByteArray bytes, SerializerOptions options = null, CSV format = null)`
+`Variant read_record()`
 
-Like [`open()`](#open), for a document that is already in memory. The bytes are kept until the reader is closed.
+Returns the next line as a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html), or `null` at the end and after an error.
 
-### read_row
+### read_records
 
-`PackedStringArray read_row()`
+`Array read_records(count: int)`
 
-Reads the next row as the text of its cells. Returns an empty array at the end of the file or on an error.
-
-### read_rows
-
-`Array read_rows(int count)`
-
-Reads up to `count` rows as an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html). The rows are all in memory at once: read large files in pages with a bounded `count`. Fewer are returned at the end of the file or on an error.
+Returns up to `count` records.

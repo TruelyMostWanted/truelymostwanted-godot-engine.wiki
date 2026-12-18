@@ -520,6 +520,8 @@ A script domain from **Custom Servers** has no entry in the editor (see above). 
 defaults/game="res://game_defaults.tres"
 ```
 
+- The Defaults file of a domain is read before the project settings are parsed: a `.tres` (window, texture streaming) works at every start with no error. The same holds for `internationalization/localization/catalog_manifests` as a `.tres`.
+
 ## Override a value for one run
 
 `set_session_override(name, value)` pushes a value to the engine without storing it, for example from a command line argument. `clear_session_override(name)` goes back; a later `set_value()` of that setting removes the override.

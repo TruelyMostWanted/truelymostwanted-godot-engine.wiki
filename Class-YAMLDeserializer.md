@@ -32,7 +32,7 @@ The `try_` forms return a [DataResult](Class-DataResult); an error has line and 
 
 **GDScript**
 ```gdscript
-var entries: Array[Statistic](Class-Statistic) = []
+var entries: Array[Statistic] = []
 YAMLDeserializer.deserialize_from_file_into("user://statistics.yaml", entries)
 ```
 

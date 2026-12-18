@@ -49,7 +49,7 @@ The CSV table froze on large files and a wide paste could lose data. The table n
 
 ![A catalog table with a missing translation marked in red.](images/Whats-New/0.2.1/localization-table.png)
 
-Wiki: [Data-File-Inspector](Data-File-Inspector), [CSV](CSV), [Data-Schemas](Data-Schemas), [Localization-Editor](Localization-Editor)  
+Wiki: [Data-File-Inspector](Data-File-Inspector), [CSV](CSV), Data-Schemas, [Localization-Editor](Localization-Editor)  
 Issue: [#278](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/278), [#279](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/279), [#346](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/346), [#361](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/361), [#387](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/387), [#391](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/391), [#392](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/392), [#393](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/393), [#394](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/394), [#395](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/395), [#402](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/402), [#403](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/403)  
 PR: [#417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/417), [#418](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/418)
 

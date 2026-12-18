@@ -197,7 +197,7 @@ Data files had no way to state what they must contain. A `DataSchema` describes 
 
 ![Data schemas: insp schema.](images/Whats-New/0.1.0/data-schemas-insp-schema.png)
 
-Wiki: [Data schemas](Data-Schemas)  
+Wiki: Data schemas  
 Issue: [#270](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/270), [#277](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/277)  
 PR: [#319](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/319)
 
@@ -207,7 +207,7 @@ CSV, XML, TOML and YAML files get syntax highlighting in the script editor, with
 
 ![Data files in the script editor: data file schema errors.](images/Whats-New/0.1.0/data-files-in-the-script-editor-data-file-schema-errors.png)
 
-Wiki: [Data files in the script editor](Data-Schemas#live-errors-and-the-csv-table-dock)  
+Wiki: Data files in the script editor  
 Issue: [#278](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/278), [#332](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/332)  
 PR: [#320](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/320), [#329](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/329), [#331](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/331), [#333](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/333)
 

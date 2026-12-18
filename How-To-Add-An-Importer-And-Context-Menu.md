@@ -3,9 +3,9 @@
 Two small editor extensions that often come together for a new kind of file:
 
 - **Part A, importer:** turns a source file (`.wav`, `.png`, `.csv`) into a resource the game loads, with options in the **Import** dock.
-- **Part B, context menu entry:** an extra item in a right-click menu, like "Open as Table".
+- **Part B, context menu entry:** an extra item in a right-click menu, like "Use as Text Localization Catalog".
 
-Models: the **WAV importer** with the fork's `info/` options (#363), the **CSV Dataset** importer (#393), the **Data Tables** context menu (#420, #456).
+Models: the **WAV importer** with the fork's `info/` options (#363), the **CSV Dataset** importer (#393), the **Localization Catalog** context menu (FileSystem dock).
 
 <!-- toc -->
 **Contents**
@@ -52,7 +52,7 @@ Models: the **WAV importer** with the fork's `info/` options (#363), the **CSV D
 | Importer of a module | [`modules/`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/tree/truely-godot-engine/modules) `<name>/editor/` |
 | Options shared by importers | next to the runtime class: [`scene/resources/audio/audio_stream_tags.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/scene/resources/audio/audio_stream_tags.cpp) |
 | Importer registration | `EditorNode::EditorNode()` in [`editor/editor_node.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/editor/editor_node.cpp), or the module's `register_types.cpp` |
-| Context menu plugin | the file of its dock, e.g. [`editor/data/data_table_editor.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/editor/data/data_table_editor.cpp) |
+| Context menu plugin | the file of its editor plugin, e.g. [`editor/data/localization_catalog_editor_plugin.cpp`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/editor/data/localization_catalog_editor_plugin.cpp) |
 | Context menu registration | constructor of the `EditorPlugin` |
 
 - All of it is editor-only code. It never ends up in an exported game.
@@ -113,14 +113,14 @@ String ResourceImporterWAV::get_resource_type() const {
 
 - The **CSV Dataset** importer shows priorities. It beats the translation importer for data files, loses for translation files. It saves nothing (empty save extension), so the CSV loader reads the file as is.
 
-<!-- embed: editor/import/resource_importer_csv_dataset.cpp#L52-L55 -->
+<!-- embed: editor/import/resource_importer_csv_dataset.cpp#L50-L53 -->
 ```cpp
 float ResourceImporterCSVDataset::get_priority_for_file(const String &p_path) const {
     // Above CSV Translation (1.0) for data files, below it for translation files.
     return is_translation_file(p_path) ? 0.5 : 2.0;
 }
 ```
-<sub>[`editor/import/resource_importer_csv_dataset.cpp`, lines 52–55](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/import/resource_importer_csv_dataset.cpp#L52-L55)</sub>
+<sub>[`editor/import/resource_importer_csv_dataset.cpp`, lines 50–53](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/editor/import/resource_importer_csv_dataset.cpp#L50-L53)</sub>
 <!-- /embed -->
 
 ## Part A, Step 3: Import options
@@ -141,27 +141,30 @@ void ResourceImporterWAV::get_import_options(const String &p_path, List<ImportOp
     r_options->push_back(ImportOption(PropertyInfo(Variant::INT, "edit/loop_end"), -1));
     // Quite OK Audio is lightweight enough and supports virtually every significant AudioStreamWAV feature.
     r_options->push_back(ImportOption(PropertyInfo(Variant::INT, "compress/mode", PROPERTY_HINT_ENUM, "PCM (Uncompressed),IMA ADPCM,Quite OK Audio"), 2));
-    AudioStreamTags::get_import_options(r_options);
+    AudioStreamTags::get_import_options(p_path, r_options);
 }
 ```
-<sub>[`editor/import/resource_importer_wav.cpp`, lines 78–92](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/import/resource_importer_wav.cpp#L78-L92)</sub>
+<sub>[`editor/import/resource_importer_wav.cpp`, lines 78–92](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/editor/import/resource_importer_wav.cpp#L78-L92)</sub>
 <!-- /embed -->
 
 - Options for **several importers** go in one function next to the runtime class. All audio importers (WAV, MP3, Ogg, Opus) share the `info/` group like this:
 
-<!-- embed: scene/resources/audio/audio_stream_tags.cpp#L792-L800 -->
+<!-- embed: scene/resources/audio/audio_stream_tags.cpp#L851-L862 -->
 ```cpp
-void AudioStreamTags::get_import_options(List<ResourceImporter::ImportOption> *r_options) {
+void AudioStreamTags::get_import_options(const String &p_path, List<ResourceImporter::ImportOption> *r_options) {
+    // The values read from the file are shown as placeholder text, so the Import dock is not empty
+    // while an empty field still means "from the file" on every reimport. Numbers are text options for the same reason.
+    const Vector<String> placeholders = get_info_placeholders(p_path);
     r_options->push_back(ResourceImporter::ImportOption(PropertyInfo(Variant::BOOL, "info/read_file_tags"), true));
     for (int i = 0; i < int(sizeof(info_fields) / sizeof(info_fields[0])); i++) {
-        const bool is_number = i >= 4 && i <= 8;
-        r_options->push_back(ResourceImporter::ImportOption(PropertyInfo(is_number ? Variant::INT : Variant::STRING, String("info/") + info_fields[i]), is_number ? Variant(0) : Variant(String())));
+        const String placeholder = i < placeholders.size() ? placeholders[i] : String();
+        r_options->push_back(ResourceImporter::ImportOption(PropertyInfo(Variant::STRING, String("info/") + info_fields[i], PROPERTY_HINT_PLACEHOLDER_TEXT, placeholder), String()));
     }
     r_options->push_back(ResourceImporter::ImportOption(PropertyInfo(Variant::STRING, "info/cover", PROPERTY_HINT_FILE, COVER_PATH_HINT), String()));
     r_options->push_back(ResourceImporter::ImportOption(PropertyInfo(Variant::STRING, "subtitle_path", PROPERTY_HINT_FILE, SUBTITLE_PATH_HINT), String()));
 }
 ```
-<sub>[`scene/resources/audio/audio_stream_tags.cpp`, lines 792–800](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/resources/audio/audio_stream_tags.cpp#L792-L800)</sub>
+<sub>[`scene/resources/audio/audio_stream_tags.cpp`, lines 851–862](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/scene/resources/audio/audio_stream_tags.cpp#L851-L862)</sub>
 <!-- /embed -->
 
 - The default is what every existing file gets. Adding an option is safe; **renaming or removing** one loses the user's value.
@@ -209,14 +212,16 @@ Error ResourceImporterWAV::import(ResourceUID::ID p_source_id, const String &p_s
 - Engine importers register in `EditorNode::EditorNode()`. Mark fork lines with a comment.
 - In a module: `register_types.cpp` at `MODULE_INITIALIZATION_LEVEL_EDITOR`, inside `#ifdef TOOLS_ENABLED`.
 
-<!-- embed: editor/editor_node.cpp#L8837-L8840 -->
+<!-- embed: editor/editor_node.cpp#L8851-L8856 -->
 ```cpp
-// Truely: data CSVs (#393).
-Ref<ResourceImporterCSVDataset> import_csv_dataset;
-import_csv_dataset.instantiate();
-ResourceFormatImporter::get_singleton()->add_importer(import_csv_dataset);
+        // Truely: data CSVs (#393), with the class of the csv module.
+        if (ClassDB::class_exists("CSV")) {
+            Ref<ResourceImporterCSVDataset> import_csv_dataset;
+            import_csv_dataset.instantiate();
+            ResourceFormatImporter::get_singleton()->add_importer(import_csv_dataset);
+        }
 ```
-<sub>[`editor/editor_node.cpp`, lines 8837–8840](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/editor_node.cpp#L8837-L8840)</sub>
+<sub>[`editor/editor_node.cpp`, lines 8851–8856](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/editor/editor_node.cpp#L8851-L8856)</sub>
 <!-- /embed -->
 
 - Files reimport when: the user clicks **Reimport**, the source changes, `get_format_version()` is raised, or the `.import` / imported file is missing (fresh clone).
@@ -254,93 +259,81 @@ enum ContextMenuSlot {
 
 ## Part B, Step 2: Add the items
 - On every menu open the editor calls `get_options(data)` (scripts: `_get_menu_options`). Look at the data, call `add_context_menu_item(name, callable, icon)`.
-- Keep it **fast**: it runs on every right-click. Decide by `ResourceLoader::get_resource_type()`, never by loading the file.
+- Keep it **fast**: it runs on every right-click. Decide by the path or by `ResourceLoader::get_resource_type()`, never by loading the file. The catalog plugin checks the file extension of every selected file.
 
-<!-- embed: editor/data/data_table_editor.cpp#L1854-L1869 -->
+<!-- embed: editor/data/localization_catalog_editor_plugin.cpp#L312-L327 -->
 ```cpp
-void EditorContextMenuPluginDataTable::get_options(const OptionsData &p_data) {
+void EditorContextMenuPluginLocalizationCatalog::get_options(const OptionsData &p_data) {
     EditorContextMenuPlugin::get_options(p_data);
     const PackedStringArray selected = p_data.get("selected_files", PackedStringArray());
-    if (selected.size() != 1) {
+    if (selected.is_empty()) {
         return;
     }
-    // By the type the file loads as, without loading it (a large file opens only when the item is used).
-    const String type = ResourceLoader::get_resource_type(selected[0]);
-    Control *gui_base = EditorNode::get_singleton()->get_gui_base();
-    if (type == "SQLiteDatabase" || type == "DataTable") {
-        add_context_menu_item(TTR("Open as Table"), callable_mp(this, &EditorContextMenuPluginDataTable::_open_data_table), gui_base->get_editor_theme_icon(SNAME("Grid")));
-        return;
+    for (const String &path : selected) {
+        if (!_is_text_catalog_path(path)) {
+            return;
+        }
     }
-    if (!ClassDB::is_parent_class(type, "TextDataFile")) {
-        return;
-    }
+    const Ref<Texture2D> icon = EditorNode::get_singleton()->get_gui_base()->get_editor_theme_icon(SNAME("LocalizationCatalog"));
+    add_context_menu_item(TTR("Use as Text Localization Catalog"), callable_mp(this, &EditorContextMenuPluginLocalizationCatalog::_use_as_catalog).bind(StringName("TextLocalizationCatalog")), icon);
+    add_context_menu_item(TTR("Use as Resource Localization Catalog"), callable_mp(this, &EditorContextMenuPluginLocalizationCatalog::_use_as_catalog).bind(StringName("ResourceLocalizationCatalog")), icon);
+}
+
 ```
-<sub>[`editor/data/data_table_editor.cpp`, lines 1854–1869](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/cb3ad56ea71ccbcd8e6c737f7edc13c4fb270338/editor/data/data_table_editor.cpp#L1854-L1869)</sub>
+<sub>[`editor/data/localization_catalog_editor_plugin.cpp`, lines 312–327](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/editor/data/localization_catalog_editor_plugin.cpp#L312-L327)</sub>
 <!-- /embed -->
 
-<!-- embed: editor/data/data_table_editor.h#L301-L311 -->
+<!-- embed: editor/data/localization_catalog_editor_plugin.h#L129-L137 -->
 ```cpp
-class EditorContextMenuPluginDataTable : public EditorContextMenuPlugin {
-    GDCLASS(EditorContextMenuPluginDataTable, EditorContextMenuPlugin);
+class EditorContextMenuPluginLocalizationCatalog : public EditorContextMenuPlugin {
+    GDCLASS(EditorContextMenuPluginLocalizationCatalog, EditorContextMenuPlugin);
 
-    void _open_text(const Dictionary &p_data);
-    void _open_data_table(const Dictionary &p_data);
-    void _open_data_tree(const Dictionary &p_data);
+    void _use_as_catalog(const Dictionary &p_data, const StringName &p_class);
 
 public:
     using EditorContextMenuPlugin::get_options;
     virtual void get_options(const OptionsData &p_data) override;
 };
 ```
-<sub>[`editor/data/data_table_editor.h`, lines 301–311](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/cb3ad56ea71ccbcd8e6c737f7edc13c4fb270338/editor/data/data_table_editor.h#L301-L311)</sub>
+<sub>[`editor/data/localization_catalog_editor_plugin.h`, lines 129–137](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/editor/data/localization_catalog_editor_plugin.h#L129-L137)</sub>
 <!-- /embed -->
 
 ## Part B, Step 3: Handle the click
 - The callable gets the **same dictionary**. Load, act, and tell the user if it fails (a toast, no silent no-op).
 - Changes to a resource or scene go through `EditorUndoRedoManager` ([How to add a dock](How-To-Add-A-Dock#step-4-undo-and-redo)).
 
-<!-- embed: editor/data/data_table_editor.cpp#L1838-L1852 -->
+<!-- embed: editor/data/localization_catalog_editor_plugin.cpp#L300-L310 -->
 ```cpp
-void EditorContextMenuPluginDataTable::_open_data_tree(const Dictionary &p_data) {
+void EditorContextMenuPluginLocalizationCatalog::_use_as_catalog(const Dictionary &p_data, const StringName &p_class) {
     const PackedStringArray selected = p_data.get("selected_files", PackedStringArray());
-    ERR_FAIL_COND(selected.size() != 1);
-    if (DataTableEditor::open_large(selected[0], true)) {
-        return;
+    LocalizationCatalogEditorPlugin::add_catalog_files(selected, p_class);
+    if (selected.size() != 1 || LocalizationCatalogEditorPlugin::get_manifest_catalog_class(selected[0]) != p_class) {
+        return; // Several files, or refused.
     }
-    const Ref<Resource> resource = ResourceLoader::load(selected[0]);
-    DataTreeEditor *data_tree_editor = DataTreeEditor::get_singleton();
-    if (data_tree_editor && DataTreeEditor::can_edit(resource.ptr())) {
-        data_tree_editor->edit(resource);
-        data_tree_editor->make_visible();
-        return;
+    const Ref<Resource> catalog = LocalizationCatalogEditorPlugin::load_catalog(selected[0], p_class);
+    if (catalog.is_valid()) {
+        EditorNode::get_singleton()->edit_resource(catalog);
     }
-    EditorToaster::get_singleton()->popup_str(vformat(TTR("\"%s\" has no data tree (a CSV needs the header Path,Key,Value)."), selected[0].get_file()), EditorToaster::SEVERITY_WARNING);
 }
 ```
-<sub>[`editor/data/data_table_editor.cpp`, lines 1838–1852](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/cb3ad56ea71ccbcd8e6c737f7edc13c4fb270338/editor/data/data_table_editor.cpp#L1838-L1852)</sub>
+<sub>[`editor/data/localization_catalog_editor_plugin.cpp`, lines 300–310](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/editor/data/localization_catalog_editor_plugin.cpp#L300-L310)</sub>
 <!-- /embed -->
 
 ## Part B, Step 4: Register the plugin
 - The feature's `EditorPlugin` creates it and adds it to its slot. Two menus = two plugins.
 
-<!-- embed: editor/data/data_table_editor.cpp#L1893-L1901 -->
+<!-- embed: editor/data/localization_catalog_editor_plugin.cpp#L564-L566 -->
 ```cpp
-DataTableEditorPlugin::DataTableEditorPlugin() {
-    data_table_editor = memnew(DataTableEditor);
-    data_table_editor->set_custom_minimum_size(Size2(0, 250) * EDSCALE);
-    EditorDockManager::get_singleton()->add_dock(data_table_editor);
-    data_table_editor->close();
 
+    Ref<EditorContextMenuPluginLocalizationCatalog> context_menu_plugin;
     context_menu_plugin.instantiate();
-    add_context_menu_plugin(EditorContextMenuPlugin::CONTEXT_SLOT_FILESYSTEM, context_menu_plugin);
-}
 ```
-<sub>[`editor/data/data_table_editor.cpp`, lines 1893–1901](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/cb3ad56ea71ccbcd8e6c737f7edc13c4fb270338/editor/data/data_table_editor.cpp#L1893-L1901)</sub>
+<sub>[`editor/data/localization_catalog_editor_plugin.cpp`, lines 564–566](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/editor/data/localization_catalog_editor_plugin.cpp#L564-L566)</sub>
 <!-- /embed -->
 
 ## Watch out
 - **"Open in …" lives in the context menu**, never as a button in the Inspector or a dock. The dock also opens by itself on selection; the menu is the manual way.
-- **Name the target:** "Open as Table", not "Open".
+- **Name the target:** "Use as Text Localization Catalog", not "Open".
 - **Importer and option names are forever.** Changing them breaks `.import` files of every project.
 - **Same code at runtime and in the importer.** The importer only adds editor options.
 - **Web export:** imported files land in the PCK. Pick a small, quick-to-load output.

@@ -30,9 +30,11 @@ Reads a table file row by row.
 
 ## Description
 
-[DataTableReader](Class-DataTableReader) reads a table file in any `DataTable.Format` one row at a time, as a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) of the present cells keyed by column name. `DataTable.FORMAT_BINARY` (both layouts), the text formats (`DataTable.FORMAT_CSV`, JSON, INI, XML, YAML and TOML, through a [RecordReader](Class-RecordReader)) and `DataTable.FORMAT_SQLITE` stream from the file: memory use is one row (one record for a text format) and a read buffer (a buffer per column for the column layout), not the size of the file. A few layouts of the text formats cannot be cut into records and are parsed whole once ([`RecordReader.is_streamed()`](Class-RecordReader#is_streamed)).
+[DataTableReader](Class-DataTableReader) reads a table file in the formats that register a row cursor one row at a time, as a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) of the present cells keyed by column name. `DataTable.FORMAT_BINARY` (both layouts), `DataTable.FORMAT_CSV`, `DataTable.FORMAT_JSON` and `DataTable.FORMAT_SQLITE` stream from the file: memory use is one row (one record for a text format) and a read buffer (a buffer per column for the column layout), not the size of the file. A JSON file whose top value is an object is read whole once, up to 16 MiB.
 
-The cells have the types of their columns, as with [`DataTable.load()`](Class-DataTable#load): the types the file declares, or the types of the [DataTableSchema](Class-DataTableSchema) passed to [`open()`](#open). Text cells of untyped columns (CSV) become numbers or bools with [`SerializerOptions.infer_types`](Class-SerializerOptions#infer_types), cell by cell. A cell that does not convert to its column type is absent from the row.
+Other formats are read by the reader of their module: [INIReader](Class-INIReader), [XMLReader](Class-XMLReader), [YAMLReader](Class-YAMLReader) and [TOMLReader](Class-TOMLReader). `open()` returns `ERR_CANT_OPEN` for an INI, XML, YAML or TOML file.
+
+The cells have the types of their columns: the types the file declares, or the types of the [DataLayout](Class-DataLayout) passed to [`open()`](#open). Text cells of untyped columns (CSV) become numbers or bools, cell by cell. A cell that does not convert to its column type is absent from the row.
 
 The file is read through [FileAccess](https://docs.godotengine.org/en/stable/classes/class_fileaccess.html), so `res://`, `user://` and packed files work on every platform, including the Web export. Nothing is read in a thread. [`close()`](#close), a new [`open()`](#open), an error and freeing the reader release the file.
 
@@ -58,7 +60,7 @@ if (reader.Open("user://items.gdtable") == Error.Ok)
 }
 ```
 
-See the guide [Record readers and writers](Record-Readers-And-Writers).
+See the guide [Record readers and writers](Text-Serialization).
 
 ## Methods
 
@@ -66,13 +68,13 @@ See the guide [Record readers and writers](Record-Readers-And-Writers).
 |---|---|
 | void | [close](#close)() |
 | PackedInt64Array | [get_absent_cells](#get_absent_cells)(column: int) const |
-| DataTableColumn[] | [get_columns](#get_columns)() const |
+| DataLayoutColumn[] | [get_columns](#get_columns)() const |
 | StringName | [get_key_column](#get_key_column)() const |
 | int | [get_row_count](#get_row_count)() const |
 | int | [get_row_index](#get_row_index)() const |
 | bool | [is_eof](#is_eof)() const |
 | bool | [is_open](#is_open)() const |
-| int | [open](#open)(String path, SerializerOptions options = null, DataTableSchema schema = null) |
+| int | [open](#open)(path: String, layout: DataLayout = null) |
 | Array | [read_columns](#read_columns)(count: int) |
 | int | [read_each_into](#read_each_into)(Object target, Callable callback, count: int = -1) |
 | int | [read_object](#read_object)(target: Object) |
@@ -95,16 +97,14 @@ Returns the absent cells of `column` among the rows of the last `read_columns()`
 
 ### get_columns
 
-`DataTableColumn[] get_columns() const`
+`DataLayoutColumn[] get_columns() const`
 
-Returns the columns found so far: a copy of the schema column of the same name, else a new column with the type the file declares ([constant @GlobalScope.TYPE_NIL] for a Variant column).
+Returns the columns found so far: a copy of the layout column of the same name, else a new column with the type the file declares ([constant @GlobalScope.TYPE_NIL] for a Variant column).
 
 ### get_key_column
 `StringName get_key_column() const`
 
-Returns the column that holds the row keys of the file (the key column of [DataTable.key_column](Class-DataTable#key_column)), or an empty name if the file has none. Call it before `read_row()` to find the keys.
-
-- `DataTableReader.get_key_column()` returns the key column of an opened file, or an empty name. Use it before `read_row()` to find the keys.
+Returns the column that holds the row keys of the file (the key column of [DataTable.key_column](Class-DataTable#key_column)), or an empty name if the file has none. Keyed JSON files, SQLite tables `WITHOUT ROWID` and `.gdtable`/binary files with a key column declare one. Valid after [`open()`](#open).
 
 ```gdscript
 var reader := DataTableReader.new()
@@ -154,9 +154,9 @@ Returns `true` between a successful [`open()`](#open) and [`close()`](#close) or
 
 ### open
 
-`int open(String path, SerializerOptions options = null, DataTableSchema schema = null)`
+`int open(path: String, layout: DataLayout = null)`
 
-Opens the file at `path` in the format of its extension and closes the previous file. `options` are the options of [`DataTable.load()`](Class-DataTable#load) (`null`: the defaults). `schema` gives the types of the columns of the same name, and the columns of a `SerializerOptions.TABLE_LAYOUT_RAW` file. Returns `ERR_CANT_OPEN` and prints an error if the file cannot be read.
+Opens the file at `path` in the format of its extension and closes the previous file. `layout` gives the types of the columns of the same name (the exact name). Returns `ERR_CANT_OPEN` and prints an error if the file cannot be read, also for an INI, XML, YAML or TOML file.
 
 ### read_columns
 `Array read_columns(count: int)`
@@ -166,13 +166,13 @@ Reads up to `count` rows (fewer at the end of the file) as one array per column,
 ### read_each_into
 `int read_each_into(target: Object, callback: Callable, count: int = -1)`
 
-Reads the remaining rows (at most `count`, `-1` for all) into the **one** object `target` and calls `callback(target)` after each row. This allocates no object per row. **Do not keep `target`** (or let the callback store it): the next row overwrites its properties, so copy what you need. A cell the row does not have resets its property to the value it had before the first row. If the callback returns `true`, reading stops after that row. Returns the number of rows read.
+Reads the remaining rows (at most `count`, `-1` for all) into the **one** object `target`, as [`read_object()`](#read_object) does, and calls `callback` with it after each row. This allocates no object per row. **Do not keep `target`** (or let the callback store it): the next row overwrites its properties, so copy what you need. A cell the row does not have resets its property to the value it had before the first row. If the callback returns `true`, reading stops after that row. Returns the number of rows read.
 
 ### read_object
 
 `int read_object(target: Object)`
 
-Reads the next row and sets the property of `target` for each cell that is present in the row (cells without a property are ignored). Returns `ERR_FILE_EOF` at the end of the file.
+Reads the next row and sets the property of `target` for each cell that is present in the row, in any name case (the column `item_name` sets `item_name` or `ItemName`). Returns `ERR_FILE_EOF` at the end of the file.
 
 ### read_row
 
@@ -194,15 +194,21 @@ Moves to `row`, so the next [`read_row()`](#read_row) returns it. Binary rows ju
 
 ## Example
 
-Read the rows of a RAW file with a schema:
+Read the rows of a file with a layout, a page at a time, into a table:
 
 **GDScript**
 ```gdscript
-var schema := DataTableSchema.create_from_data({ "Id": TYPE_INT, "Name": TYPE_STRING })
-var options := SerializerOptions.new()
-options.binary_layout = SerializerOptions.TABLE_LAYOUT_RAW
+var layout := DataLayout.new()
+var id := DataLayoutColumn.new()
+id.name = &"id"
+id.value_type = TYPE_INT
+var item_name := DataLayoutColumn.new()
+item_name.name = &"name"
+item_name.value_type = TYPE_STRING
+layout.columns = [id, item_name]
+
 var reader := DataTableReader.new()
-if reader.open("user://items.raw.gdtable", options, schema) == OK:
+if reader.open("user://items.csv", layout) == OK:
     var table := DataTable.new()
     while reader.read_rows(table, 100) == OK:
         pass
@@ -211,10 +217,12 @@ if reader.open("user://items.raw.gdtable", options, schema) == OK:
 
 **C#**
 ```csharp
-var schema = DataTableSchema.CreateFromData(new Dictionary { { "Id", (int)Variant.Type.Int }, { "Name", (int)Variant.Type.String } });
-var options = new SerializerOptions { TableLayout = SerializerOptions.TableLayout.Raw };
+var id = new DataLayoutColumn { Name = "id", ValueType = Variant.Type.Int };
+var itemName = new DataLayoutColumn { Name = "name", ValueType = Variant.Type.String };
+var layout = new DataLayout { Columns = new Godot.Collections.Array<DataLayoutColumn> { id, itemName } };
+
 var reader = new DataTableReader();
-if (reader.Open("user://items.raw.gdtable", options, schema) == Error.Ok)
+if (reader.Open("user://items.csv", layout) == Error.Ok)
 {
     var table = new DataTable();
     while (reader.ReadRows(table, 100) == Error.Ok)
@@ -226,15 +234,12 @@ if (reader.Open("user://items.raw.gdtable", options, schema) == Error.Ok)
 
 **C++ (GDExtension)**
 ```cpp
-Ref<SerializerOptions> options;
-options.instantiate();
-options->set_binary_layout(SerializerOptions::TABLE_LAYOUT_RAW);
-Ref<DataTableSchema> schema;  // filled with the columns Id and Name
+Ref<DataLayout> layout;  // filled with the columns id and name
 Ref<DataTable> table;
 table.instantiate();
 Ref<DataTableReader> reader;
 reader.instantiate();
-if (reader->open("user://items.raw.gdtable", options, schema) == OK) {
+if (reader->open("user://items.csv", layout) == OK) {
     while (reader->read_rows(table, 100) == OK) {
     }
     UtilityFunctions::print(table->get_row_count());
@@ -246,11 +251,11 @@ Read each row into one reused object, and read a page of columns:
 **GDScript**
 ```gdscript
 var reader := DataTableReader.new()
-reader.open("user://items.csv", null, schema)
+reader.open("user://items.csv", layout)
 var item := Item.new()
-var total := 0
+var totals := [0] # A lambda changes the content of an array, not a local number.
 reader.read_each_into(item, func(row: Item) -> bool:
-    total += row.buy_price # copy the values, do not keep row
+    totals[0] += row.buy_price # copy the values, do not keep row
     return false)
 
 reader.open("user://items.gdtable")
@@ -262,7 +267,7 @@ while not reader.is_eof():
 **C#**
 ```csharp
 var reader = new DataTableReader();
-reader.Open("user://items.csv", null, schema);
+reader.Open("user://items.csv", layout);
 var item = new Item();
 long total = 0;
 reader.ReadEachInto(item, Callable.From((GodotObject row) =>

@@ -17,12 +17,10 @@ The snippets below are in the test-project folder `binary-table-format` (see [Da
 &emsp;6.2\. [Columns](#columns)<br>
 &emsp;6.3\. [Body](#body)<br>
 &emsp;6.4\. [Cells and bitmaps](#cells-and-bitmaps)<br>
-&emsp;6.5\. [RAW layout](#raw-layout)<br>
-&emsp;6.6\. [Version](#version)<br>
-7\. [RAW example](#raw-example)<br>
-8\. [Key column](#key-column)<br>
-9\. [Platforms](#platforms)<br>
-10\. [Measurements](#measurements)
+&emsp;6.5\. [Version](#version)<br>
+7\. [Key column](#key-column)<br>
+8\. [Platforms](#platforms)<br>
+9\. [Measurements](#measurements)
 <!-- /toc -->
 
 ## When to use it
@@ -30,11 +28,11 @@ The snippets below are in the test-project folder `binary-table-format` (see [Da
 - Tools and build steps that read big tables fast.
 - Network packets and saved games where size and load time matter.
 - Modding: a compact file with the types stored in it.
-- Not for hand editing. Use [CSV](CSV), JSON or YAML for files people edit.
+- Not for hand editing. Use CSV, JSON or YAML for files people edit.
 
 ## Save and load
 
-The format is `DataTable.FORMAT_BINARY`, and the extension `.gdtable` selects it.
+The extension `.gdtable` selects the format. A `DataTable` is a resource: `ResourceSaver.save()` writes the file and `load()` reads it back.
 
 **GDScript**
 ```gdscript
@@ -42,8 +40,8 @@ var items := DataTable.new()
 items.add_column(&"Id", TYPE_INT)
 items.add_column(&"Name", TYPE_STRING)
 items.add_row({ "Id": 1, "Name": "Sword" })
-items.save("user://items.gdtable")
-var loaded := DataTable.load_table("user://items.gdtable")
+ResourceSaver.save(items, "user://items.gdtable")
+var loaded: DataTable = load("user://items.gdtable")
 ```
 
 **C#**
@@ -52,8 +50,8 @@ var items = new DataTable();
 items.AddColumn("Id", Variant.Type.Int);
 items.AddColumn("Name", Variant.Type.String);
 items.AddRow(new Dictionary { { "Id", 1 }, { "Name", "Sword" } });
-items.Save("user://items.gdtable");
-DataTable loaded = DataTable.LoadTable("user://items.gdtable");
+ResourceSaver.Save(items, "user://items.gdtable");
+var loaded = GD.Load<DataTable>("user://items.gdtable");
 ```
 
 **C++ (GDExtension)**
@@ -64,37 +62,17 @@ Ref<DataTable> items;
 items.instantiate();
 items->add_column("Id", Variant::INT);
 items->add_column("Name", Variant::STRING);
-items->save("user://items.gdtable");
-Ref<DataTable> loaded = DataTable::load_table("user://items.gdtable");
+ResourceSaver::get_singleton()->save(items, "user://items.gdtable");
+Ref<DataTable> loaded = ResourceLoader::get_singleton()->load("user://items.gdtable");
 ```
 
-To keep the bytes in memory (for a network packet, for example), use `to_bytes()` and `create_from_bytes()`:
-
-**GDScript**
-```gdscript
-var bytes: PackedByteArray = items.to_bytes(DataTable.FORMAT_BINARY)
-var copy := DataTable.create_from_bytes(bytes, DataTable.FORMAT_BINARY)
-```
-
-**C#**
-```csharp
-byte[] bytes = items.ToBytes(DataTable.Format.Binary);
-DataTable copy = DataTable.CreateFromBytes(bytes, DataTable.Format.Binary);
-```
-
-**C++ (GDExtension)**
-```cpp
-PackedByteArray bytes = items->to_bytes(DataTable::FORMAT_BINARY);
-Ref<DataTable> copy = DataTable::create_from_bytes(bytes, DataTable::FORMAT_BINARY);
-```
-
-`load_table(path, schema, options)` and `create_from_bytes(bytes, format, schema, options)` take a [DataTableSchema](Data-Tables#share-columns-with-a-schema) and [SerializerOptions](Class-SerializerOptions) as well. `DataTable.save_array()` and `DataTable.load_array()` work with the format too.
+To keep the bytes in memory (for a network packet, for example), use [BinaryRecordSerializer](Class-BinaryRecordSerializer) and [BinaryRecordDeserializer](Class-BinaryRecordDeserializer) with a [BinaryLayout](Class-BinaryLayout), see [Binary layout](Binary-Layout).
 
 ## As a resource
 
 ![A .gdtable file open in the Data Tables dock](images/Binary-Table-Format/gdtable-in-data-table-dock.png)
 
-A `.gdtable` file is a `DataTable` resource. `load()` returns the table, `ResourceSaver.save()` writes it, and the FileSystem dock lists the file, opens it in the [Data Tables dock](Data-Tables) on double-click and offers "Open as Table" in its context menu. Edits in the dock are saved with the file (the rows layout). The other table files (`.csv`, `.json`, ...) keep their own resource types; read them with `load_table()`.
+A `.gdtable` file is a `DataTable` resource. `load()` returns the table, `ResourceSaver.save()` writes it, and the FileSystem dock lists the file, opens it in the [Data Tables dock](Data-Tables) on double-click and offers "Open as Table" in its context menu. Edits in the dock are saved with the file (the rows layout). The other table files (`.csv`, `.json`, ...) are read with their deserializer, see [Data tables](Data-Tables#formats).
 
 **GDScript**
 ```gdscript
@@ -116,41 +94,14 @@ ResourceSaver::get_singleton()->save(items, "res://data/items_copy.gdtable");
 
 ## Layouts
 
-Set the layout in `SerializerOptions.binary_layout` before you save.
+`ResourceSaver.save()` writes the rows layout: one row after another. A reader takes the layout from the file header.
 
-| Layout | Value | Use |
+| Layout | Written | Use |
 |---|---|---|
-| `TABLE_LAYOUT_ROWS` | 0 (default) | One row after another. Can be streamed by [DataTableReader](Class-DataTableReader). |
-| `TABLE_LAYOUT_COLUMNS` | 1 | One column after another. Good for reading a few columns of a big table. Needs a row count, so it cannot be streamed. |
-| `TABLE_LAYOUT_RAW` | 2 | No header, no names, no types. The smallest file, for code that knows the layout. Needs a schema (or the class of `load_array()`) to read. |
+| Rows (`COLUMN_MAJOR` flag clear) | yes | One row after another. Can be streamed by [DataTableReader](Class-DataTableReader). |
+| Columns (`COLUMN_MAJOR` flag set) | no | One column after another. Files written in this layout by 0.3.2 still load. Needs a row count, so it cannot be streamed. |
 
-The reader takes ROWS or COLUMNS from the file header. RAW must be set in the options to read, and the schema gives the columns.
-
-**GDScript**
-```gdscript
-var options := SerializerOptions.new()
-options.binary_layout = SerializerOptions.TABLE_LAYOUT_COLUMNS
-var columns_bytes: PackedByteArray = items.to_bytes(DataTable.FORMAT_BINARY, options)
-var raw := SerializerOptions.new()
-raw.binary_layout = SerializerOptions.TABLE_LAYOUT_RAW
-var raw_bytes: PackedByteArray = items.to_bytes(DataTable.FORMAT_BINARY, raw)
-```
-
-**C#**
-```csharp
-var options = new SerializerOptions { TableLayout = SerializerOptions.TableLayout.Columns };
-byte[] columnsBytes = items.ToBytes(DataTable.Format.Binary, options);
-var raw = new SerializerOptions { TableLayout = SerializerOptions.TableLayout.Raw };
-byte[] rawBytes = items.ToBytes(DataTable.Format.Binary, raw);
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<SerializerOptions> options;
-options.instantiate();
-options->set_binary_layout(SerializerOptions::TABLE_LAYOUT_COLUMNS);
-PackedByteArray columns_bytes = items->to_bytes(DataTable::FORMAT_BINARY, options);
-```
+The RAW layout (no header, no names, no types) is gone. For records with a fixed layout and no header, use [BinaryLayout](Class-BinaryLayout), see [Binary layout](Binary-Layout).
 
 ## Read row by row
 
@@ -190,14 +141,13 @@ if (reader->open("user://items.gdtable") == OK) {
 }
 ```
 
-- A file of another format than binary, CSV and SQLite is read whole once when the reader opens it.
+- A `.json` file is read row by row, except one whose top value is an object: that is read whole once, up to 16 MiB. INI, XML, YAML and TOML files have their own readers ([INIReader](Class-INIReader), [XMLReader](Class-XMLReader), [YAMLReader](Class-YAMLReader), [TOMLReader](Class-TOMLReader)).
 - The reader of a COLUMNS file walks the file once when it opens it, to find where each column starts; a file whose columns do not fit fails then, before the first row.
-- A RAW file needs `open(path, options, schema)` with the RAW layout in the options.
 - `seek_row()` is cheap on the rows layout after the reader has passed a row (see the class page).
 
 ## Byte layout
 
-All numbers are little-endian. The file starts with the header, unless it is RAW.
+All numbers are little-endian. The file starts with the header.
 
 ### Header
 
@@ -248,14 +198,6 @@ Writers set INT32 on an INT column, and FLOAT32 on a FLOAT column, only when eve
 - `str` = `u32` byte length, then UTF-8 text.
 - Bitmap: bit `i` is in byte `i / 8`, lowest bit first. A set bit means absent. The bitmap is `ceil(n / 8)` bytes.
 
-### RAW layout
-
-- No header. The file starts with `u32` row count.
-- Then every row: every cell in column order, with no bitmap.
-- Int is `i32` and float is `f32` (like C# `int` and `float`). String is `str`. Other types are as above.
-- An absent cell is written as the default of its type.
-- An int outside the `i32` range fails the write.
-
 ### Version
 
 - A reader refuses a higher major version, with an error that says this build reads version 1.
@@ -264,24 +206,11 @@ Writers set INT32 on an INT column, and FLOAT32 on a FLOAT column, only when eve
 - Bytes after the body of a file with a row count are ignored; in a streamed file every byte up to the end belongs to the rows.
 - Readers check every count against the bytes left before they allocate anything, so a corrupt file fails with an error instead of using a lot of memory.
 
-## RAW example
-
-A RAW table with one INT column `Id` = `7` and one String column `Name` = `"ab"` (the names are not in the file, the schema gives them):
-
-```
-01 00 00 00    row_count = 1
-07 00 00 00    Id (i32) = 7
-02 00 00 00    Name length = 2
-61 62          "ab"
-```
-
-Hex: `01 00 00 00 | 07 00 00 00 | 02 00 00 00 61 62`
-
 ## Key column
 
 Each column of a `.gdtable` file has a KEY flag (version 1.1); the key column is the flagged column. A file with two key flags uses the first. The names and types are stored exactly.
 
-See [Data Tables: Key types per format](Data-Tables#key-types-per-format).
+`DataTableReader.get_key_column()` tells the key column of a file, see [Data Tables: How the key column is marked in files](Data-Tables#how-the-key-column-is-marked-in-files).
 
 ## Platforms
 

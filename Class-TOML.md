@@ -1,244 +1,122 @@
 # TOML
 
-**Inherits:** [TextDataFile](Class-TextDataFile) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+**Inherits:** [TextFile](Class-TextFile) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
-Reads and writes TOML, and any [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) as a TOML file.
+A TOML file as a resource, with its text and its tables.
 
 <!-- toc -->
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Method Descriptions](#method-descriptions)<br>
-&emsp;4.1\. [deserialize](#deserialize)<br>
-&emsp;4.2\. [erase_table](#erase_table)<br>
-&emsp;4.3\. [erase_table_key](#erase_table_key)<br>
-&emsp;4.4\. [get_table_keys](#get_table_keys)<br>
-&emsp;4.5\. [get_tables](#get_tables)<br>
-&emsp;4.6\. [get_value](#get_value)<br>
-&emsp;4.7\. [has_table](#has_table)<br>
-&emsp;4.8\. [has_table_key](#has_table_key)<br>
-&emsp;4.9\. [parse_string](#parse_string)<br>
-&emsp;4.10\. [serialize](#serialize)<br>
-&emsp;4.11\. [set_value](#set_value)<br>
-&emsp;4.12\. [stringify](#stringify)
+2\. [Properties](#properties)<br>
+3\. [Property descriptions](#property-descriptions)<br>
+&emsp;3.1\. [data](#data)<br>
+&emsp;3.2\. [text](#text)<br>
+4\. [What differs from the other formats](#what-differs-from-the-other-formats)<br>
+5\. [A file that does not load](#a-file-that-does-not-load)<br>
+6\. [Notes](#notes)<br>
+7\. [Measurements](#measurements)
 <!-- /toc -->
 
 ## Description
 
-`TOML` reads and writes [TOML 1.0](https://toml.io/en/v1.0.0) documents, a configuration format that is easy for people to read and edit. A document is read into a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) whose keys keep the order of the file; tables become nested [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html)s, arrays and arrays of tables become [Array](https://docs.godotengine.org/en/stable/classes/class_array.html)s.
+A `.toml` file loads as a [TOML](Class-TOML) resource. `data` is the whole file as a `Dictionary`.
 
-The module also registers a loader and a saver for the file extension `.toml`, so any [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) can be saved and loaded as TOML with [`ResourceSaver.save()`](Class-ResourceSaver#save) and [`ResourceLoader.load()`](Class-ResourceLoader#load). It uses the same property mapping as the JSON format of [ResourceTextSerializer](Class-ResourceTextSerializer): the root table has the keys `"$type"` and `"$format_version"`, followed by one key per stored property. Nested resources are sub-tables (`[main]`), arrays of resources are arrays of tables (`[[entries]]`). The module also implements `ResourceTextSerializer.FORMAT_TOML`, so `ResourceTextSerializer.serialize(resource, ResourceTextSerializer.FORMAT_TOML)` and [`ResourceTextSerializer.deserialize()`](Class-ResourceTextSerializer#deserialize) work with TOML like with the built-in formats.
+The file is read when it loads. `load("a.yaml") as TOML` is `null` for a file of another format. A field `@export var x: TOML` accepts only TOML files. The text is the truth and `data` is a view of it: they always match. Typed objects come from [TOMLDeserializer](Class-TOMLDeserializer); writing comes from [TOMLSerializer](Class-TOMLSerializer); large files from [TOMLReader](Class-TOMLReader). The members `get_text()`, `set_text()`, `load()`, `save()`, `get_error_message()`, `get_error_line()` and `get_error_column()` are those of [TextFile](Class-TextFile).
 
 **GDScript**
 ```gdscript
-var settings = AudioBusSetting.new() # A Resource with class_name AudioBusSetting.
-settings.master_volume = 0.8
-ResourceSaver.save(settings, "user://audio.toml")
-var loaded = ResourceLoader.load("user://audio.toml") as AudioBusSetting
-print(loaded.master_volume) # Prints 0.8
+@export var config: TOML # Accepts only TOML files.
 
-# Any TOML document as a Dictionary:
-var toml = TOML.new()
-if toml.parse("[window]\nwidth = 1280\n") == OK:
-	print(toml.get_data()["window"]["width"]) # Prints 1280
-else:
-	print("Line %d: %s" % [toml.get_error_line(), toml.get_error_message()])
+func _ready():
+	print(config.data["server"]["port"]) # Prints 8080
+
+	var values = config.data.duplicate(true)
+	values["server"]["port"] = 9000
+	TOMLSerializer.serialize_to_file("user://server.toml", values)
+
+	var custom = TOML.new()
+	if custom.load("user://server.toml") != OK:
+		print("Line %d: %s" % [custom.get_error_line(), custom.get_error_message()])
 ```
 
 **C#**
 ```csharp
-var settings = new AudioBusSetting(); // A [GlobalClass] Resource.
-settings.MasterVolume = 0.8f;
-ResourceSaver.Save(settings, "user://audio.toml");
-var loaded = ResourceLoader.Load<AudioBusSetting>("user://audio.toml");
-GD.Print(loaded.MasterVolume); // Prints 0.8
+[Export]
+public Toml Config { get; set; } // Accepts only TOML files.
 
-// Any TOML document as a Dictionary:
-var toml = new Toml();
-if (toml.Parse("[window]\nwidth = 1280\n") == Error.Ok)
+public override void _Ready()
 {
-	GD.Print(toml.GetData()["window"].AsGodotDictionary()["width"]); // Prints 1280
+	var server = Config.Data.AsGodotDictionary()["server"].AsGodotDictionary();
+	GD.Print(server["port"]); // Prints 8080
+
+	var values = Config.Data.AsGodotDictionary().Duplicate(true);
+	values["server"].AsGodotDictionary()["port"] = 9000;
+	TomlSerializer.SerializeToFile("user://server.toml", values);
+
+	var custom = new Toml();
+	if (custom.Load("user://server.toml") != Error.Ok)
+	{
+		GD.Print($"Line {custom.GetErrorLine()}: {custom.GetErrorMessage()}");
+	}
 }
-else
-{
-	GD.Print($"Line {toml.GetErrorLine()}: {toml.GetErrorMessage()}");
-}
-```
-
-A resource file looks like this:
-
-```text
-"$type" = "AudioBusSetting"
-"$format_version" = 1
-master_volume = 0.8
-mode = "Stereo"
-
-[[buses]]
-name = "Music"
-volume = 0.5
-```
-
-**Reading:** all of TOML 1.0 is supported: tables, dotted keys, arrays of tables, inline tables, basic, literal and multi-line strings, integers in decimal, hexadecimal (`0x`), octal (`0o`) and binary (`0b`), floats including `inf` and `nan`, booleans and comments. Dates and times have no [Variant](https://docs.godotengine.org/en/stable/classes/class_variant.html) type and are returned as [String](https://docs.godotengine.org/en/stable/classes/class_string.html)s, as written in the file. Errors stop the parsing and are reported with line and column.
-
-**Writing:** keys keep their order. In each table the plain keys come first, then its sub-tables and arrays of tables, because TOML does not allow a key of a table after the header of one of its sub-tables. Strings with line breaks are written as multi-line strings. Arrays that contain tables together with other values are written with inline tables.
-
-**Note:** TOML has no `null`. `null` is written as an empty string `""`; when a resource is loaded, an empty string sets an object property to `null` and keeps the default value of a number or `bool` property.
-
-**Resource and files:** `TOML` is a [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) (see [TextDataFile](Class-TextDataFile)). `load("res://x.toml")` of a plain file returns an instance, while files with a `$type` marker load as the serialized resource. Plain files load with the project default options. The instance methods [`TextDataFile.load()`](Class-TextDataFile#load) and [`TextDataFile.save()`](Class-TextDataFile#save) work like `ConfigFile.load()` and `ConfigFile.save()`: they do not use the resource cache and do not set `Resource.resource_path`. In exported games `res://` is read-only, so save to `user://`.
-
-**Changes:** changing the data ([`TextDataFile.data`](Class-TextDataFile#data) in the inspector, [`TextDataFile.data`](Class-TextDataFile#data), `set_value()`, `erase_table()` ...) drops the kept parsed text, so comments and formatting of the file are lost on the next save. Format properties left at their defaults use the project settings.
-
-**Paths:** a table path is dotted (`"window.size"`); the empty path `""` is the root table. A table name that contains `.` or `\` is escaped with `\` in the path (`"a\.b"` is the one table `a.b`).
-
-**GDScript**
-```gdscript
-var toml = TOML.new()
-toml.set_value("window", "width", 1280)
-toml.set_value("window.mode", "fullscreen", false)
-toml.save("user://settings.toml")
-print(toml.get_value("window", "width")) # Prints 1280
-```
-
-**C#**
-```csharp
-var toml = new Toml();
-toml.SetValue("window", "width", 1280);
-toml.SetValue("window.mode", "fullscreen", false);
-toml.Save("user://settings.toml");
-GD.Print(toml.GetValue("window", "width")); // Prints 1280
-```
-
-**Note:** The static methods can be called from any thread. A `TOML` instance should be used by one thread at a time.
-
-**GDScript**
-```gdscript
-ResourceSaver.save(settings, "user://audio.toml")
-var loaded = ResourceLoader.load("user://audio.toml") as AudioBusSetting
-
-var toml = TOML.new()
-if toml.parse("[window]\nwidth = 1280\n") == OK:
-	print(toml.get_data()["window"]["width"]) # Prints 1280
-```
-
-**C#**
-```csharp
-ResourceSaver.Save(settings, "user://audio.toml");
-var loaded = ResourceLoader.Load<AudioBusSetting>("user://audio.toml");
-
-var toml = new Toml();
-if (toml.Parse("[window]\nwidth = 1280\n") == Error.Ok)
-    GD.Print(toml.GetData()["window"].AsGodotDictionary()["width"]); // Prints 1280
 ```
 
 **C++ (GDExtension)**
 ```cpp
-ResourceSaver::get_singleton()->save(settings, "user://audio.toml");
-Ref<AudioBusSetting> loaded = ResourceLoader::get_singleton()->load("user://audio.toml");
-
-Ref<TOML> toml;
-toml.instantiate();
-if (toml->parse("[window]\nwidth = 1280\n") == OK) {
-	Dictionary window = toml->get_data()["window"];
-	UtilityFunctions::print(window["width"]); // Prints 1280
+Ref<TOML> file = ResourceLoader::get_singleton()->load("res://data/file.toml");
+if (file.is_valid()) {
+	Variant data = file->get_data(); // read-only
+	UtilityFunctions::print(file->get_text());
+} else {
+	// Not a valid TOML file: load() gave null and printed the error with its line.
 }
 ```
 
-## Tutorials
+## Properties
 
-- [Guide: TOML](TOML)
-- [TOML 1.0 specification](https://toml.io/en/v1.0.0)
+| Type | Name | Default |
+|---|---|---|
+| `Variant` | [data](#data) | read-only |
+| `String` | [text](#text) | `""` |
 
-## Methods
+## Property descriptions
 
-| Return | Signature |
-|---|---|
-| `Resource` | [deserialize](#deserialize)(text: `String`, type_hint: `StringName` = `&""`, options: `SerializerOptions` = `null`) static |
-| `void` | [erase_table](#erase_table)(table_path: `String`) |
-| `void` | [erase_table_key](#erase_table_key)(table_path: `String`, key: `String`) |
-| `PackedStringArray` | [get_table_keys](#get_table_keys)(table_path: `String`) const |
-| `PackedStringArray` | [get_tables](#get_tables)() const |
-| `Variant` | [get_value](#get_value)(table_path: `String`, key: `String`, default: `Variant` = `null`) const |
-| `bool` | [has_table](#has_table)(table_path: `String`) const |
-| `bool` | [has_table_key](#has_table_key)(table_path: `String`, key: `String`) const |
-| `Dictionary` | [parse_string](#parse_string)(text: `String`) static |
-| `String` | [serialize](#serialize)(resource: `Resource`, options: `SerializerOptions` = `null`) static |
-| `void` | [set_value](#set_value)(table_path: `String`, key: `String`, value: `Variant`) |
-| `String` | [stringify](#stringify)(data: `Dictionary`) static |
+### data
+The whole file as a `Dictionary` in the order of the file. Dates and times are `String`s, as they are written in the file. It is read-only at every level and not stored. After a parse error, and without a text, it is `{}`. For a copy that can be changed use `duplicate(true)`.
 
-## Method Descriptions
+### text
+The text of the file with its comments, through `get_text()` and `set_text()`. Setting it parses the text, fills `data` and emits `changed`. It is stored, so `duplicate()` keeps it, and it is hidden in the Inspector. When the text is not valid, `get_error_message()`, `get_error_line()` (1-based, `0` = none or unknown) and `get_error_column()` tell why.
 
-### deserialize
-`Resource` **deserialize**(text: `String`, type_hint: `StringName` = `&""`, options: `SerializerOptions` = `null`) static
+## What differs from the other formats
 
-Creates a resource from TOML `text`. The class comes from the key `"$type"` of the root table, or from `type_hint`. Missing keys keep the default value of the class; unknown keys are skipped with a warning. Returns `null` and prints an error if the text can't be read. `options` is accepted for symmetry with [`ResourceTextSerializer.deserialize()`](Class-ResourceTextSerializer#deserialize); reading TOML has no options yet. The same as `ResourceTextSerializer.deserialize(text, ResourceTextSerializer.FORMAT_TOML, type_hint, options)`.
+- **TOML 1.0:** a file that is not valid [TOML 1.0](https://toml.io/en/v1.0.0) does not load.
+- **Tables:** `data["server"]["port"]` instead of `get_value("server", "port")` of 0.3.2.
 
-### erase_table
-`void` **erase_table**(table_path: `String`)
+## A file that does not load
 
-Erases the table at `table_path` with all its keys and sub-tables. Prints an error if it does not exist; the root table can't be erased (use [`TextDataFile.clear()`](Class-TextDataFile#clear)). Drops the kept parsed text.
+- a file that is not valid TOML 1.0.
 
-### erase_table_key
-`void` **erase_table_key**(table_path: `String`, key: `String`)
+In a game, `load()` prints the error with its line and gives `null`, as for `JSON`. The editor gives the resource with its error, so you can repair the file. `load(path)` on an existing resource returns the error and sets the message; `text` and `data` stay as they were.
 
-Erases the key `key` of the table at `table_path`. Prints an error if it does not exist. Drops the kept parsed text.
+## Notes
 
-### get_table_keys
-`PackedStringArray` **get_table_keys**(table_path: `String`) const
 
-Returns the keys of the table at `table_path` in file order, or an empty array if the table does not exist.
+- **Change a value:** make a deep copy of `data`, change it, write it with [TOMLSerializer](Class-TOMLSerializer). The new text has no comments. To keep comments, change `text` and call `save()`.
+- **Saving** writes `text` unchanged. A UTF-8 byte order mark (BOM) of the file is kept; `text` does not show it, and `duplicate()` has none. A file that could not be read (for example not valid UTF-8) is never overwritten: `save()` to its path returns `ERR_FILE_CANT_WRITE` until it was read.
+- **Read again in a game:** `x.load(x.resource_path)`. The editor does this after an outside edit.
+- **Threads:** the text is parsed on load, so `ResourceLoader.load_threaded_request()` parses on a worker thread.
+- **Export:** like `JSON`, by "Export all resources" or as a dependency of a scene. This also packs private files of this type: name them in the exclude filter of the export preset.
+- **Web:** `data` makes one read-only `Dictionary` or `Array` per node of the file, and a frame stops while the file is parsed (no threads). Read large files with [TOMLReader](Class-TOMLReader).
+- **Module off:** the class does not exist and `load()` fails. `FileAccess` still reads the text.
 
-### get_tables
-`PackedStringArray` **get_tables**() const
+See also [TextFile](Class-TextFile), [Migrate From 0.3.2 To 0.3.3](Migrate-From-0.3.2-To-0.3.3).
 
-Returns the dotted paths of all tables, including nested ones, in file order. The root table is not included. Names with `.` or `\` are escaped as described in the class description.
+## Measurements
 
-### get_value
-`Variant` **get_value**(table_path: `String`, key: `String`, default: `Variant` = `null`) const
+Windows 11, AMD Ryzen 9 9900X, editor build (`target=editor`, mono, no `dev_build`), game mode, a 10 MiB file, median of 5. No exported template was measured.
 
-Returns the value of `key` in the table at `table_path`, or `default` if the table or key does not exist. Use `""` as `table_path` for the root table.
-
-### has_table
-`bool` **has_table**(table_path: `String`) const
-
-Returns `true` if the table at `table_path` exists.
-
-### has_table_key
-`bool` **has_table_key**(table_path: `String`, key: `String`) const
-
-Returns `true` if the table at `table_path` has the key `key`.
-
-### parse_string
-`Dictionary` **parse_string**(text: `String`) static
-
-Reads the TOML document `text` and returns it as a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html). Returns an empty [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) and prints an error with line and column if the text is not valid TOML.
-
-### serialize
-`String` **serialize**(resource: `Resource`, options: `SerializerOptions` = `null`) static
-
-Returns `resource` as TOML text, with the same property mapping as the JSON format of [ResourceTextSerializer](Class-ResourceTextSerializer). Of `options`, [`SerializerOptions.enums_as_names`](Class-SerializerOptions#enums_as_names), [`SerializerOptions.defaults`](Class-SerializerOptions#defaults), [`SerializerOptions.include_metadata`](Class-SerializerOptions#include_metadata), [`SerializerOptions.sort_keys`](Class-SerializerOptions#sort_keys) and [`SerializerOptions.full_precision_floats`](Class-SerializerOptions#full_precision_floats) apply; TOML ignores [`JSON.indent`](Class-JSON#indent). `null` uses the project settings under `filesystem/resources/text_formats/`. Returns an empty string and prints an error if the resource can't be written, for example if it contains itself. The same as `ResourceTextSerializer.serialize(resource, ResourceTextSerializer.FORMAT_TOML, options)`.
-
-### set_value
-`void` **set_value**(table_path: `String`, key: `String`, value: `Variant`)
-
-Sets the value of `key` in the table at `table_path`; missing tables are created. TOML has no `null`, so a `null` `value` erases the key. Use `""` as `table_path` for the root table. Drops the kept parsed text.
-
-### stringify
-`String` **stringify**(data: `Dictionary`) static
-
-Returns `data` as a TOML document. Values can be `bool`, `int`, `float`, [String](https://docs.godotengine.org/en/stable/classes/class_string.html), [StringName](https://docs.godotengine.org/en/stable/classes/class_stringname.html), [NodePath](https://docs.godotengine.org/en/stable/classes/class_nodepath.html), [Array](https://docs.godotengine.org/en/stable/classes/class_array.html), packed arrays and [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html); `null` is written as `""`. Returns an empty string and prints an error for other types (for example [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html) or [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)) and for containers that contain themselves.
-
-**GDScript**
-```gdscript
-var text = TOML.stringify({ "name": "Game", "window": { "width": 1280 } })
-# name = "Game"
-#
-# [window]
-# width = 1280
-```
-
-**C#**
-```csharp
-string text = Toml.Stringify(new Godot.Collections.Dictionary { { "name", "Game" }, { "window", new Godot.Collections.Dictionary { { "width", 1280 } } } });
-```
+| Value of the `TOML` resource | Expected | Measured |
+|---|---|---|
+| `load()` time | 289 ms (0.3.2 baseline) | 271 ms |
+| Memory after `load()` | 155 MB (baseline 144 MB plus the 10.5 MB of kept UTF-8 text) | 158 MB |

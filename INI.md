@@ -2,7 +2,7 @@
 
 *Related: [Data Mapper](Data-Mapper), [Data Layout](Data-Layout), [JSON](JSON), [CSV](CSV), [Platforms](#errors).*
 
-The INI module (`modules/ini`) reads and writes INI files without a type marker. The caller names the type. It replaces `INIFormat` and the flat `CFGFormat` of 0.3.2; `ConfigFile` stays as it is (Godot values, encrypted files).
+The INI module (`modules/ini`) reads and writes INI files without a type marker. The caller names the type. An `.ini` file also loads as an [INI](Class-INI) resource ([Text Files](Text-Files)). Every value of it is text; Godot values (`Vector2(1, 2)`) and encrypted files stay with `ConfigFile`.
 
 <!-- toc -->
 **Contents**
@@ -84,7 +84,7 @@ if (!result.IsOk())
 }
 ```
 
-C++ (`INIWriter` / `INIReader` for streaming): `INIWriter::open_text()`, `write_document()`, `INIReader::open_text()`, `read_entry()`.
+C++ (`INIWriter` / `INIReader`): `INIWriter::open_text()`, `write_document()`, `INIReader::open_text()`, `read_entry()`.
 
 The same code is in the test project (`minimal-test-projects/ini`, `Example.gd` and `Example.cs`).
 
@@ -108,4 +108,11 @@ The same code is in the test project (`minimal-test-projects/ini`, `Example.gd` 
 
 ## Measurements
 
-Not measured yet: the baseline comes first.
+Windows 11, AMD Ryzen 9 9900X, editor build (`target=editor`, mono, no `dev_build`), game mode, a 10 MiB file, median of 5. No exported template was measured.
+
+| Value of the `INI` resource | Expected | Measured |
+|---|---|---|
+| `load()` time | 1162 ms (0.3.2 baseline) | 731 ms |
+| Memory after `load()` | 188 MB (baseline 177 MB plus the 10.5 MB of kept UTF-8 text) | 212 MB |
+
+The serializers and deserializers of this module are not measured.

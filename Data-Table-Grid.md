@@ -458,7 +458,7 @@ In the editor, the grid (`EditorDataTableGrid`) takes the editor theme items of 
 - [DataTableGrid](Class-DataTableGrid) class reference
 - [DataTable](Class-DataTable) class reference
 - [Data tables](Data-Tables): the data behind the grid
-- [Data schemas](Data-Schemas): ranges and enums that choose the cell editor
+- Data schemas: ranges and enums that choose the cell editor
 
 ## Measurements
 

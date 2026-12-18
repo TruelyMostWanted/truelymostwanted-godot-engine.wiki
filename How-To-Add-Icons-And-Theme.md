@@ -86,12 +86,12 @@ for path in env.module_icons_paths:
 <sub>[`editor/icons/SCsub`, lines 10–17](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/icons/SCsub#L10-L17)</sub>
 <!-- /embed -->
 - A module names its icons folder in `config.py`:
-<!-- embed: modules/toml/config.py#L19-L20 -->
+<!-- embed: modules/toml/config.py#L24-L25 -->
 ```python
 def get_icons_path():
     return "icons"
 ```
-<sub>[`modules/toml/config.py`, lines 19–20](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/modules/toml/config.py#L19-L20)</sub>
+<sub>[`modules/toml/config.py`, lines 24–25](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/modules/toml/config.py#L24-L25)</sub>
 <!-- /embed -->
 - Commit: the `svgo` pre-commit hook minifies the file. Stage it again if it changed.
 <!-- embed: .pre-commit-config.yaml#L171-L177 -->
@@ -109,7 +109,7 @@ def get_icons_path():
 
 ## Step 3: Know how a class finds its icon
 - The editor looks up the class name in the `EditorIcons` theme type:
-<!-- embed: editor/editor_node.cpp#L6044-L6049 -->
+<!-- embed: editor/editor_node.cpp#L6071-L6076 -->
 ```cpp
 
 // Look up the class name or the fallback name in the editor theme.
@@ -118,38 +118,37 @@ if (theme.is_valid()) {
     if (theme->has_icon(p_class, EditorStringName(EditorIcons))) {
         return theme->get_icon(p_class, EditorStringName(EditorIcons));
 ```
-<sub>[`editor/editor_node.cpp`, lines 6044–6049](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/editor_node.cpp#L6044-L6049)</sub>
+<sub>[`editor/editor_node.cpp`, lines 6071–6076](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/editor/editor_node.cpp#L6071-L6076)</sub>
 <!-- /embed -->
 - No icon? It walks up to the parent class. So a class without an SVG shows its parent's icon:
-<!-- embed: editor/editor_node.cpp#L6068-L6071 -->
+<!-- embed: editor/editor_node.cpp#L6095-L6098 -->
 ```cpp
 StringName parent = ClassDB::get_parent_class_nocheck(p_class);
 if (parent) {
     // Skip virtual class if `p_skip_fallback_virtual` is true or `p_class` is instantiable.
     return _get_class_or_script_icon(parent, "", "", false, true);
 ```
-<sub>[`editor/editor_node.cpp`, lines 6068–6071](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/editor_node.cpp#L6068-L6071)</sub>
+<sub>[`editor/editor_node.cpp`, lines 6095–6098](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/editor/editor_node.cpp#L6095-L6098)</sub>
 <!-- /embed -->
 
 ## Step 4: Use icons in editor code
 - Docks name their icon once, in the constructor:
-<!-- embed: editor/data/data_tree_editor.cpp#L919 -->
+<!-- embed: editor/data/file_data_tree_dock.cpp#L1384 -->
 ```cpp
-set_icon_name("Tree");
+    set_icon_name("Tree");
 ```
-<sub>[`editor/data/data_tree_editor.cpp`, line 919](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/data/data_tree_editor.cpp#L919)</sub>
+<sub>[`editor/data/file_data_tree_dock.cpp`, line 1384](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/editor/data/file_data_tree_dock.cpp#L1384)</sub>
 <!-- /embed -->
-- Buttons fetch theirs in `NOTIFICATION_THEME_CHANGED`, never in the constructor. The theme can change at runtime (light/dark, accent, scale):
-<!-- embed: editor/data/data_tree_editor.cpp#L865-L870 -->
+- Buttons fetch theirs in `NOTIFICATION_THEME_CHANGED`, never in the constructor. The theme can change at runtime (light/dark, accent, scale). The Tables dock does it in a method `_apply_style()`, which calls `set_button_icon(get_editor_theme_icon(SNAME("GuiDropdown")))`:
+<!-- embed: editor/data/file_data_tables_dock.cpp#L2349-L2353 -->
 ```cpp
-} else if (p_what == NOTIFICATION_THEME_CHANGED) {
-    add_button->set_button_icon(get_editor_theme_icon(SNAME("Add")));
-    remove_button->set_button_icon(get_editor_theme_icon(SNAME("Remove")));
-    undo_button->set_button_icon(get_editor_theme_icon(SNAME("UndoRedo")));
-    redo_button->set_button_icon(get_editor_theme_icon(SNAME("Redo")));
-    save_button->set_button_icon(get_editor_theme_icon(SNAME("Save")));
+        case NOTIFICATION_THEME_CHANGED: {
+            if (grid) {
+                _apply_style();
+            }
+        } break;
 ```
-<sub>[`editor/data/data_tree_editor.cpp`, lines 865–870](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/data/data_tree_editor.cpp#L865-L870)</sub>
+<sub>[`editor/data/file_data_tables_dock.cpp`, lines 2349–2353](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/editor/data/file_data_tables_dock.cpp#L2349-L2353)</sub>
 <!-- /embed -->
 - Sizes in editor code scale with `EDSCALE` (the editor's display scale):
 <!-- embed: editor/themes/editor_scale.h#L41-L43 -->
@@ -160,27 +159,27 @@ set_icon_name("Tree");
 ```
 <sub>[`editor/themes/editor_scale.h`, lines 41–43](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/themes/editor_scale.h#L41-L43)</sub>
 <!-- /embed -->
-<!-- embed: editor/data/data_tree_editor.cpp#L930 -->
+<!-- embed: editor/data/file_data_tree_dock.cpp#L1390 -->
 ```cpp
-side_bar->set_custom_minimum_size(Size2(160, 0) * EDSCALE);
+    set_custom_minimum_size(Size2(0, 320) * EDSCALE);
 ```
-<sub>[`editor/data/data_tree_editor.cpp`, line 930](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/data/data_tree_editor.cpp#L930)</sub>
+<sub>[`editor/data/file_data_tree_dock.cpp`, line 1390](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/editor/data/file_data_tree_dock.cpp#L1390)</sub>
 <!-- /embed -->
 
 ## Step 5: Give a Control theme items (games)
 - Keep the values in a `theme_cache` struct and bind each item. The Control reads `theme_cache.font_color`, never a hard-coded color.
-<!-- embed: scene/gui/data_table_grid.cpp#L2247-L2251 -->
+<!-- embed: scene/gui/data_table_grid.cpp#L3484-L3488 -->
 ```cpp
-BIND_THEME_ITEM(Theme::DATA_TYPE_COLOR, DataTableGrid, font_color);
-BIND_THEME_ITEM(Theme::DATA_TYPE_COLOR, DataTableGrid, font_selected_color);
-BIND_THEME_ITEM(Theme::DATA_TYPE_COLOR, DataTableGrid, font_disabled_color);
-BIND_THEME_ITEM(Theme::DATA_TYPE_COLOR, DataTableGrid, title_button_color);
-BIND_THEME_ITEM(Theme::DATA_TYPE_COLOR, DataTableGrid, guide_color);
+    BIND_THEME_ITEM(Theme::DATA_TYPE_COLOR, DataTableGrid, font_color);
+    BIND_THEME_ITEM(Theme::DATA_TYPE_COLOR, DataTableGrid, font_selected_color);
+    BIND_THEME_ITEM(Theme::DATA_TYPE_COLOR, DataTableGrid, font_disabled_color);
+    BIND_THEME_ITEM(Theme::DATA_TYPE_COLOR, DataTableGrid, title_button_color);
+    BIND_THEME_ITEM(Theme::DATA_TYPE_COLOR, DataTableGrid, title_type_color);
 ```
-<sub>[`scene/gui/data_table_grid.cpp`, lines 2247–2251](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/gui/data_table_grid.cpp#L2247-L2251)</sub>
+<sub>[`scene/gui/data_table_grid.cpp`, lines 3484–3488](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/scene/gui/data_table_grid.cpp#L3484-L3488)</sub>
 <!-- /embed -->
 - Set the default for games in `fill_default_theme()`. Copy a similar Control (here: `Tree`) and scale sizes with `scale`:
-<!-- embed: scene/theme/default_theme.cpp#L969-L975 -->
+<!-- embed: scene/theme/default_theme.cpp#L1003-L1009 -->
 ```cpp
 // DataTableGrid (fork, #479): the look of Tree.
 
@@ -190,14 +189,14 @@ theme->set_stylebox("title_button_normal", "DataTableGrid", make_flat_stylebox(s
 theme->set_stylebox("hovered", "DataTableGrid", make_flat_stylebox(Color(1, 1, 1, 0.07)));
 theme->set_stylebox("selected", "DataTableGrid", make_flat_stylebox(style_selected_color));
 ```
-<sub>[`scene/theme/default_theme.cpp`, lines 969–975](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/scene/theme/default_theme.cpp#L969-L975)</sub>
+<sub>[`scene/theme/default_theme.cpp`, lines 1003–1009](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/scene/theme/default_theme.cpp#L1003-L1009)</sub>
 <!-- /embed -->
 - Document every item in `<theme_items>` of the class XML ([How-To-Update-Documentation](How-To-Update-Documentation)).
 
 ## Step 6: Match the editor theme
 - The editor has its own theme. Without entries there, your Control looks like the game default inside the editor.
 - The fork copies `Tree`'s items, so `DataTableGrid` follows the editor's style, light or dark, classic or modern:
-<!-- embed: editor/gui/editor_data_table_grid.cpp#L250-L260 -->
+<!-- embed: editor/gui/editor_data_table_grid.cpp#L254-L264 -->
 ```cpp
 void EditorDataTableGrid::populate_editor_theme(const Ref<Theme> &p_theme) {
     const StringName tree = SNAME("Tree");
@@ -209,16 +208,16 @@ void EditorDataTableGrid::populate_editor_theme(const Ref<Theme> &p_theme) {
     for (const char *color_name : { "font_color", "font_selected_color", "font_disabled_color", "title_button_color", "guide_color" }) {
         p_theme->set_color(color_name, grid, p_theme->get_color(color_name, tree));
     }
-    for (const char *font_name : { "font", "title_button_font" }) {
+    p_theme->set_color("title_type_color", grid, p_theme->get_color("font_disabled_color", tree));
 ```
-<sub>[`editor/gui/editor_data_table_grid.cpp`, lines 250–260](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/cb3ad56ea71ccbcd8e6c737f7edc13c4fb270338/editor/gui/editor_data_table_grid.cpp#L250-L260)</sub>
+<sub>[`editor/gui/editor_data_table_grid.cpp`, lines 254–264](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/editor/gui/editor_data_table_grid.cpp#L254-L264)</sub>
 <!-- /embed -->
 - Godot's theme file gets one call with a `// Fork:` comment, nothing more:
-<!-- embed: editor/themes/editor_theme_manager.cpp#L236 -->
+<!-- embed: editor/themes/editor_theme_manager.cpp#L242 -->
 ```cpp
 EditorDataTableGrid::populate_editor_theme(theme); // Fork: DataTableGrid looks like Tree (#479).
 ```
-<sub>[`editor/themes/editor_theme_manager.cpp`, line 236](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/4c805bcd8651a94d01d9633da34792ad0751d48a/editor/themes/editor_theme_manager.cpp#L236)</sub>
+<sub>[`editor/themes/editor_theme_manager.cpp`, line 242](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/blob/truely-godot-engine/editor/themes/editor_theme_manager.cpp#L242)</sub>
 <!-- /embed -->
 
 ## Watch out

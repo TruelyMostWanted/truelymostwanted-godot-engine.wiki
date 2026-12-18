@@ -79,7 +79,7 @@ INI files were edited as plain text. The dock shows sections and a typed Key / T
 
 ![The INI dock with sections and a typed key table.](images/Whats-New/0.2.2/ini-dock.png)
 
-Wiki: [INI-Dock](INI-Dock)  
+Wiki: INI-Dock  
 Issue: [#424](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/424)  
 PR: [#433](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/433)
 
@@ -87,7 +87,7 @@ PR: [#433](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pul
 
 `DataSchema.create_from_resource()` and *Generate from Resource...* in the Inspector build a schema from an existing resource; `CSV.insert_column()` and `CSV.remove_column()` change the columns of a CSV from code.
 
-Wiki: [Data-Schemas](Data-Schemas), [CSV](CSV)  
+Wiki: Data-Schemas, [CSV](CSV)  
 Issue: [#397](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/397), [#421](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/421)  
 PR: [#428](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/428), [#427](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/427)
 

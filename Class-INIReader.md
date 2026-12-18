@@ -1,8 +1,8 @@
 # INIReader
 
-**Inherits:** [RecordReader](Class-RecordReader) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+**Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
-Reads an INI table file record by record.
+Reads an INI file record by record.
 
 <!-- toc -->
 **Contents**
@@ -10,22 +10,27 @@ Reads an INI table file record by record.
 1\. [Description](#description)<br>
 2\. [Methods](#methods)<br>
 3\. [Method descriptions](#method-descriptions)<br>
-&emsp;3.1\. [open](#open)<br>
-&emsp;3.2\. [open_buffer](#open_buffer)
+&emsp;3.1\. [close](#close)<br>
+&emsp;3.2\. [get_line](#get_line)<br>
+&emsp;3.3\. [get_result](#get_result)<br>
+&emsp;3.4\. [is_eof](#is_eof)<br>
+&emsp;3.5\. [is_open](#is_open)<br>
+&emsp;3.6\. [open](#open)<br>
+&emsp;3.7\. [read_record](#read_record)<br>
+&emsp;3.8\. [read_records](#read_records)
 <!-- /toc -->
 
 ## Description
 
-[INIReader](Class-INIReader) reads an INI table file, one section at a time. The records are the sections of the table: `[Items.0]` and `[Items.1]` (the numbered rows of a table, the prefix `Items` is the table name), or `[Items.sword]` (a record with its key in the cell `Key`). The sub-sections `[Items.0.Stats]` of a record are nested cells ([Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html)) of the record. Values are read as `ConfigFile.get_value()` does (`INI.VALUE_SYNTAX_GODOT_VARIANT`) or as plain text (`INI.VALUE_SYNTAX_PLAIN`), see [`INI.value_style`](Class-INI#value_style). The format is the one [INIWriter](Class-INIWriter) and [`DataTable.save()`](Class-DataTable#save) write.
+[INIReader](Class-INIReader) reads the records of an INI file one at a time; one chunk of 64 KiB and one record are in memory, not the file. A record is a top section with its sub-sections (`[0]`, `[0/reward]`, `[0/objectives/0]`), or the keys of a file without sections. The label of the section is dropped. Values are text; [INIDeserializer](Class-INIDeserializer) types them.
 
-On open the reader scans the section lines once (bytes only) to find the table name and to see whether the sections of a record stay together; then it reads one section at a time. If the sections of a record are spread over the file, the file is parsed once ([`RecordReader.is_streamed()`](Class-RecordReader#is_streamed) returns `false`).
+Lines that start with `;` or `#` are comments. A file with a section twice fails with `ERR_INVALID_DATA`; a sub-section that does not follow its record fails with `ERR_PARSE_ERROR`. One record of more than 16 MiB fails with `ERR_OUT_OF_MEMORY`.
 
 **GDScript**
 ```gdscript
 var reader = INIReader.open("user://items.ini")
 while not reader.is_eof():
-	var record = reader.read_record()
-	print(record["Name"])
+    var record = reader.read_record()
 ```
 
 **C#**
@@ -34,31 +39,68 @@ var reader = IniReader.Open("user://items.ini");
 while (!reader.IsEof())
 {
     var record = reader.ReadRecord();
-    GD.Print(record["Name"]);
 }
 ```
-
-See [RecordReader](Class-RecordReader) for reading, seeking, errors and the whole file fallback.
-
-See the guide [Record readers and writers](Record-Readers-And-Writers).
 
 ## Methods
 
 | Return | Method |
 |---|---|
-| static INIReader | [open](#open)(String path, SerializerOptions options = null) |
-| static INIReader | [open_buffer](#open_buffer)(PackedByteArray bytes, SerializerOptions options = null) |
+| void | [close](#close)() |
+| int | [get_line](#get_line)() const |
+| DataResult | [get_result](#get_result)() const |
+| bool | [is_eof](#is_eof)() const |
+| bool | [is_open](#is_open)() const |
+| static INIReader | [open](#open)(path: String, options: INIOptions = null) |
+| Variant | [read_record](#read_record)() |
+| Array | [read_records](#read_records)(count: int) |
 
 ## Method descriptions
 
+### close
+
+`void close()`
+
+Closes the file. Records already read stay valid.
+
+### get_line
+
+`int get_line() const`
+
+Returns the 1-based number of the line read last.
+
+### get_result
+
+`DataResult get_result() const`
+
+Returns the state of the reader: the error with its line, or `OK`, and the warnings (a key twice, keys before the first section of a file with sections). See [DataResult](Class-DataResult).
+
+### is_eof
+
+`bool is_eof() const`
+
+Returns `true` after the last record and after an error.
+
+### is_open
+
+`bool is_open() const`
+
+Returns `true` if the file is open.
+
 ### open
 
-`static INIReader open(String path, SerializerOptions options = null)`
+`static INIReader open(path: String, options: INIOptions = null)`
 
-Opens the file at `path` and reads what comes before the first record. `options` `null` uses the defaults. Returns `null` and prints an error if the file cannot be opened or holds no table.
+Opens the file at `path`. Always returns a reader; after a failed open [`is_open()`](#is_open) is `false` and [`get_result()`](#get_result) holds the error. See [INIOptions](Class-INIOptions).
 
-### open_buffer
+### read_record
 
-`static INIReader open_buffer(PackedByteArray bytes, SerializerOptions options = null)`
+`Variant read_record()`
 
-Like [`open()`](#open), for a document that is already in memory, for example from a download. The bytes are kept until the reader is closed.
+Returns the next record as a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) of text values, or `null` at the end and after an error.
+
+### read_records
+
+`Array read_records(count: int)`
+
+Returns up to `count` records.

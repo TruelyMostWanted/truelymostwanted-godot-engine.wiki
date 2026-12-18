@@ -52,7 +52,7 @@ The Git tag of a release is `truely-<truely>-godot<godot>-<status>` in lower cas
 
 Older releases keep their names: up to 0.3.0 the files are `Truely-v<truely>_Godot<godot>-<status>_<hash>_…` with tags `truely-v<truely>-godot<godot>-<status>` (e.g. `truely-v0.3.0-godot4.8-rc2`), and before 0.1.0 `Truely_Godot<godot>-<status>_<hash>_…` with tags `truely-godot…`.
 
-What each release contains is listed by topic in the [Features overview](Features-Overview); the changes of each version are on its What's New page: [0.3.2](Whats-New-0.3.2), [0.3.1](Whats-New-0.3.1), [0.3.0](Whats-New-0.3.0), [0.2.2](Whats-New-0.2.2), [0.2.1](Whats-New-0.2.1), [0.2.0](Whats-New-0.2.0), [0.1.0](Whats-New-0.1.0).
+What each release contains is listed by topic in the [Features overview](Features-Overview); the changes of each version are on its What's New page: [0.3.3](Whats-New-0.3.3), [0.3.2](Whats-New-0.3.2), [0.3.1](Whats-New-0.3.1), [0.3.0](Whats-New-0.3.0), [0.2.2](Whats-New-0.2.2), [0.2.1](Whats-New-0.2.1), [0.2.0](Whats-New-0.2.0), [0.1.0](Whats-New-0.1.0).
 
 Export templates are matched by the **Godot** version (`templates/version.txt` holds `4.8.beta5` or `4.8.beta5.mono`). Install the templates of the same release as your editor: two Truely releases on the same Godot base use the same template folder.
 

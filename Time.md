@@ -30,6 +30,7 @@ Time in your game: real time, session time, play time and an in-game clock, all 
 - `ClockCalendar` (resource): `hours_per_day`, `days_per_month`, `month_names`, `weekday_names`.
 - `ClockSet` (resource): `clocks: Array[Clock]`. Saved as `.tres` or `.res`, packed into the PCK, works on Web.
 - Built-in clocks (always there, read-only): `game`, `game_unscaled`, `always`, `always_unscaled`, `physics`, `physics_unscaled`, `physics_always`, `physics_always_unscaled`, `real`. They follow the engine frame and cannot be paused, set or removed. Use `SceneTree.paused` and `Engine.time_scale` for them.
+- On a physics tick the unscaled physics clocks (`physics_unscaled`, `physics_always_unscaled`) count one physics step, `1 / physics_ticks_per_second`, as the other unscaled clocks count their step at time scale 1. In the Debugger Time tab the **Left** column is no longer cut off.
 - `TimeServer.get_state()` returns a Dictionary for your save file; `TimeServer.set_state()` loads it. Saved state: version 1.
 
 ## Use it
