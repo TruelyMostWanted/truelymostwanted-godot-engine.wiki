@@ -134,7 +134,7 @@ The old classes are gone without aliases. [Migrate From 0.3.2 To 0.3.3](Migrate-
 
 ## Known limits
 
-- Reading a whole JSON file takes 3 to 5 times as long as in 0.3.2.
+- The new readers are slower than those of 0.3.2, most of all for XML, INI and YAML. The numbers are under [Measurements](#measurements).
 - The docks show files up to 4 MiB. To raise that, raise both project settings `data_files/docks/max_file_size_mb` and `filesystem/data_tables/document_limit_mb`.
 - A `.gd` file with 100,000 lines still takes minutes to open.
 - Background loading of large data files moved to [0.4.0](Planned-Version-0.4.0#load-and-save-large-data-files-in-the-background).
@@ -160,6 +160,27 @@ Windows 11, editor build with Mono. Text of 100,000 lines from PR [#909](https:/
 | Extra start time with the text open | about 2 s | 15.1 s | 1.7 s |
 | Set the text | about 0.5 s | 4501 ms | 716 ms |
 | Change the font size | below 0.5 s | 3964 ms | 279 ms |
-| `JSONReader`, all rows | 78.5 ms | 78.5 ms | 393 to 415 ms |
+| JSON file into a table, row by row | 78.5 ms | 78.5 ms | 393 to 415 ms |
+
+### Reading data files
+
+| Read 100,000 records | Godot 4.8 | Truely 0.3.2 | Truely 0.3.3 |
+|---|---|---|---|
+| JSON, `JSON.parse_string()` | 433 ms | 455 ms | 463 ms |
+| JSON, `JSONReader` | – | 152 ms | 286 ms |
+| CSV | 964 ms | 188 ms | 216 ms |
+| INI | 969 ms | 195 ms | 564 ms |
+| XML | 750 ms | 198 ms | 772 ms |
+| YAML | – | 182 ms | 458 ms |
+| TOML | – | 186 ms | 278 ms |
+| Binary records | 589 ms | 140 ms | 144 ms |
+| SQLite | – | 163 ms | 169 ms |
+
+The time covers opening the file and reading all records into an `Array` of `Dictionary`. Median of 7 rounds, the three versions in turn, on Windows 11 with an AMD Ryzen 9 9900X. The builds are the published standard editors (Godot 4.8 stable, Truely 0.3.2 and 0.3.3), run with `--headless`. A record has 9 fields; the files are 9 to 25 MB.
+
+- **Truely:** the reader of each format (`CSVReader`, `INIReader`, ...), called with `read_records()`. SQLite uses `SQLiteDatabase.query()`.
+- **Godot:** `JSON`, `FileAccess.get_csv_line()`, `ConfigFile`, `XMLParser` and the `FileAccess.get_*()` calls. Except for JSON, a GDScript loop builds the dictionaries, and that loop is part of the time. Godot has no class for YAML, TOML and SQLite.
+- **Binary records:** Godot and 0.3.3 read the same file with fixed-size records. 0.3.2 reads its own `.gdtable` format with `DataTableReader`.
+- **Types:** CSV and XML give text in all versions. INI gives text in 0.3.3 and typed values in Godot and 0.3.2.
 
 ← [Version 0.3.2](Whats-New-0.3.2) · [Planned: Version 0.4.0](Planned-Version-0.4.0) →

@@ -102,10 +102,10 @@ Web: the reader reads from `user://` or the PCK; `request_` calls run on the mai
 
 Windows 11, AMD Ryzen 9 9900X, editor build (`target=editor`, mono, no `dev_build`), a file of 100,000 flat records with 9 fields (about 16 MB), pages of 100 rows, median of 3 runs. Expected: the old byte scanner of 0.3.2.
 
-| Step of `JSONReader` | Expected (0.3.2) | Measured |
+| Step, JSON file into a table | Expected (0.3.2) | Measured |
 |---|---|---|
 | First page | 0.2 ms | 0.7 ms |
 | Jump to the middle page | 11.9 ms | 22.7 to 27.4 ms |
 | Read all 100,000 rows | 78.5 ms | 393 to 415 ms |
 
-The reader builds a `Dictionary` per record; the old code wrote cells straight into the table. It is slower by 2 to 5 times. The serializers and deserializers are not measured.
+The reader builds a `Dictionary` per record; the old code wrote cells straight into the table. Loading into a table is slower by 2 to 5 times. `JSONReader` itself and `JSON.parse_string()` are compared with Godot 4.8 and 0.3.2 in [What's New in 0.3.3](Whats-New-0.3.3#reading-data-files). The serializers and deserializers are not measured.
