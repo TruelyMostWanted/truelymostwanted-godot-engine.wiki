@@ -148,13 +148,9 @@ Maybe make [`HTTPRequest`](Class-HTTPRequest) and [`HTTPResponse`](Class-HTTPRes
 
 ### Load and save large data files in the background
 
-- A list of 100,000 records loads or saves block by block, without a visible stall.
-- Progress and cancel work in every format, for example for a loading screen.
-- After a cancel or an error, the old file and the old values stay as they were.
-- The Tables dock opens files above its size limit page by page.
-- The web export has no threads: it does the same work in small slices.
-- Own readers stay. A library comes in only when it is more than 2x faster and builds on every platform ([#566](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/566), [#576](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/576), [#597](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/597)).
-- Issues: [#919](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/919), concept [#903](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/903), data model [#864](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/864), requirements [#866](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/866), research [#900](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/900), code [#865](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/865)
+Large data files load and save block by block in the background, with progress and cancel, so the game does not stall. The Tables dock opens files above its size limit page by page.
+
+- Issue: [#919](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/919)
 
 ### Store data field after field, with Apache Parquet as a new format
 
