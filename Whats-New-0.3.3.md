@@ -166,6 +166,9 @@ Windows 11, editor build with Mono. Text of 100,000 lines from PR [#909](https:/
 
 Time to read a file with 100,000 records, shorter is better. – means Godot has no class for the format.
 
+> [!NOTE]
+> These are the first numbers of the new readers. We plan to optimize the readers and writers considerably in the next versions, with 0.4.0 as the target: [#913](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/913).
+
 #### C++ Measurements
 
 | Format | Godot 4.8 | Truely 0.3.2 | Truely 0.3.3 |
