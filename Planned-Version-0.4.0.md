@@ -27,6 +27,7 @@ After [Version 0.3.4](Planned-Version-0.3.4)
 &emsp;3.1\. [Fix silent failures when reading `res://` files missing from the export](#fix-silent-failures-when-reading-res-files-missing-from-the-export)<br>
 &emsp;3.2\. [Make `HTTPRequest` and `HTTPResponse` usable as resources](#make-httprequest-and-httpresponse-usable-as-resources)<br>
 &emsp;3.3\. [Load and save large data files in the background](#load-and-save-large-data-files-in-the-background)<br>
+&emsp;3.4\. [Store data field after field, with Apache Parquet as a new format](#store-data-field-after-field-with-apache-parquet-as-a-new-format)<br>
 4\. [2D](#2d)<br>
 &emsp;4.1\. [Share `TileMapLayer` cells and path graphs as resources](#share-tilemaplayer-cells-and-path-graphs-as-resources)<br>
 &emsp;4.2\. [Add a node that draws thousands of Y-sorted sprites](#add-a-node-that-draws-thousands-of-y-sorted-sprites)<br>
@@ -151,6 +152,18 @@ Moved here from 0.3.3. A list of 100,000 records loads or saves block by block, 
 
 - Own readers stay. A library comes in only when it is more than 2x faster end to end and builds on every platform; only simdjson beat our own reader, by 1.2x ([#566](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/566), [#576](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/576), [#597](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/597)).
 - Issues: [#865](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/865), data model [#864](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/864), requirements [#866](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/866), research [#900](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/900)
+
+### Store data field after field, with Apache Parquet as a new format
+
+Today a [`BinaryLayout`](Class-BinaryLayout) file holds one record after the other. A setting lets it hold one field after the other: all ids, then all names, then all prices. Apache Parquet comes as its own format for flat tables: small files that pandas and DuckDB read too. `BinaryLayout` stays.
+
+- First a comparison with JSON, CSV and SQLite: file size and loading time of 100,000 records. Its numbers decide what gets built.
+- Parquet files are written as a whole. For single changes SQLite stays the better choice.
+- Issues: [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916), research [#917](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/917)
+
+**Open questions:**
+
+- Is JSON with one list per field worth an option? It may load faster, but it is hard to edit by hand.
 
 ## 2D
 
