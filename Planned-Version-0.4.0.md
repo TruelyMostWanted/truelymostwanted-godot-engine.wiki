@@ -4,7 +4,7 @@
 
 *Ideas for 0.4.0: new data models, node families and changes that touch many systems. Each idea gets a concept before work starts; plans can change.*
 
-After [Version 0.3.3](Whats-New-0.3.3)
+After [Version 0.3.4](Planned-Version-0.3.4)
 
 <!-- toc -->
 **Contents**

@@ -167,7 +167,7 @@ Windows 11, editor build with Mono. Text of 100,000 lines from PR [#909](https:/
 Time to read a file with 100,000 records, shorter is better. – means Godot has no class for the format.
 
 > [!NOTE]
-> These are the first numbers of the new readers. We plan to optimize the readers and writers considerably in the next versions, with 0.4.0 as the target: [#913](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/913).
+> These are the first numbers of the new readers. The readers and writers will be optimized considerably in the next version: [Planned: Version 0.3.4](Planned-Version-0.3.4).
 
 #### C++ Measurements
 
@@ -229,4 +229,4 @@ The time covers opening the file and reading all records into an `Array` of `Dic
 - **C++:** a GDExtension built with godot-cpp in release mode. Code in an engine module calls the classes directly and was not measured.
 - **Types:** CSV and XML give text in all versions. INI gives text in 0.3.3 and typed values in Godot and 0.3.2.
 
-← [Version 0.3.2](Whats-New-0.3.2) · [Planned: Version 0.4.0](Planned-Version-0.4.0) →
+← [Version 0.3.2](Whats-New-0.3.2) · [Planned: Version 0.3.4](Planned-Version-0.3.4) →
