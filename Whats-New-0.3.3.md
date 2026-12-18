@@ -164,23 +164,64 @@ Windows 11, editor build with Mono. Text of 100,000 lines from PR [#909](https:/
 
 ### Reading data files
 
+#### GDScript
+
 | Read 100,000 records | Godot 4.8 | Truely 0.3.2 | Truely 0.3.3 |
 |---|---|---|---|
-| JSON, `JSON.parse_string()` | 433 ms | 455 ms | 463 ms |
-| JSON, `JSONReader` | – | 152 ms | 286 ms |
-| CSV | 964 ms | 188 ms | 216 ms |
-| INI | 969 ms | 195 ms | 564 ms |
-| XML | 750 ms | 198 ms | 772 ms |
-| YAML | – | 182 ms | 458 ms |
-| TOML | – | 186 ms | 278 ms |
-| Binary records | 589 ms | 140 ms | 144 ms |
-| SQLite | – | 163 ms | 169 ms |
+| JSON, `JSON.parse_string()` | 436 ms | 467 ms | 470 ms |
+| JSON, `JSONReader` | – | 157 ms | 298 ms |
+| CSV | 999 ms | 187 ms | 213 ms |
+| INI | 991 ms | 207 ms | 580 ms |
+| XML | 751 ms | 197 ms | 760 ms |
+| YAML | – | 185 ms | 433 ms |
+| TOML | – | 192 ms | 270 ms |
+| Binary records | 602 ms | 143 ms | 140 ms |
+| SQLite | – | 167 ms | 172 ms |
 
-The time covers opening the file and reading all records into an `Array` of `Dictionary`. Median of 7 rounds, the three versions in turn, on Windows 11 with an AMD Ryzen 9 9900X. The builds are the published standard editors (Godot 4.8 stable, Truely 0.3.2 and 0.3.3), run with `--headless`. A record has 9 fields; the files are 9 to 25 MB.
+#### C#
+
+| Read 100,000 records | Godot 4.8 | Truely 0.3.2 | Truely 0.3.3 |
+|---|---|---|---|
+| JSON, `Json.ParseString()` | 562 ms | 586 ms | 591 ms |
+| JSON, `JsonReader` | – | 158 ms | 297 ms |
+| CSV | 1873 ms | 189 ms | 214 ms |
+| INI | 1623 ms | 205 ms | 582 ms |
+| XML | 1495 ms | 201 ms | 801 ms |
+| YAML | – | 184 ms | 438 ms |
+| TOML | – | 194 ms | 270 ms |
+| Binary records | 1169 ms | 197 ms | 141 ms |
+| SQLite | – | 171 ms | 175 ms |
+
+#### C++ (GDExtension)
+
+| Read 100,000 records | Godot 4.8 | Truely 0.3.2 | Truely 0.3.3 |
+|---|---|---|---|
+| JSON, `JSON::parse_string()` | 456 ms | 486 ms | 472 ms |
+| JSON, `JSONReader` | – | 159 ms | 296 ms |
+| CSV | 950 ms | 188 ms | 214 ms |
+| INI | 955 ms | 205 ms | 584 ms |
+| XML | 408 ms | 196 ms | 773 ms |
+| YAML | – | 187 ms | 446 ms |
+| TOML | – | 194 ms | 269 ms |
+| Binary records | 583 ms | 145 ms | 141 ms |
+| SQLite | – | 171 ms | 171 ms |
+
+#### What the numbers show
+
+- The Truely readers take about the same time in all three languages, because one call reads all records.
+- Godot's own classes need one call per line, node or value. In C# each call costs more, so CSV, INI, XML and binary records take longer there.
+- `XMLReader` of 0.3.3 is as fast as a GDScript loop over `XMLParser`, but takes 1.9 times as long as the same loop in C++.
+- The readers of 0.3.3 are new and slower than those of 0.3.2: in GDScript 3.9 times for XML, 2.8 for INI, 2.3 for YAML, 1.9 for JSON, 1.4 for TOML and 1.1 for CSV. Binary records and SQLite are equal.
+
+#### How it was measured
+
+The time covers opening the file and reading all records into an `Array` of `Dictionary`. Median of 7 rounds, the three versions in turn, on Windows 11 with an AMD Ryzen 9 9900X. The builds are the published .NET editors (Godot 4.8 stable, Truely 0.3.2 and 0.3.3), run with `--headless`; all three languages ran in the same editor. A record has 9 fields; the files are 9 to 25 MB.
 
 - **Truely:** the reader of each format (`CSVReader`, `INIReader`, ...), called with `read_records()`. SQLite uses `SQLiteDatabase.query()`.
-- **Godot:** `JSON`, `FileAccess.get_csv_line()`, `ConfigFile`, `XMLParser` and the `FileAccess.get_*()` calls. Except for JSON, a GDScript loop builds the dictionaries, and that loop is part of the time. Godot has no class for YAML, TOML and SQLite.
+- **Godot:** `JSON`, `FileAccess.get_csv_line()`, `ConfigFile`, `XMLParser` and the `FileAccess.get_*()` calls. Except for JSON, a loop in the measured language builds the dictionaries, and that loop is part of the time. Godot has no class for YAML, TOML and SQLite.
 - **Binary records:** Godot and 0.3.3 read the same file with fixed-size records. 0.3.2 reads its own `.gdtable` format with `DataTableReader`.
+- **C#:** the typed classes (`CsvReader`, `JsonReader`, ...) with `Godot.Collections`, in an optimized assembly. .NET's own classes such as `System.Text.Json` were not measured.
+- **C++:** a GDExtension built with godot-cpp in release mode. Code in an engine module calls the classes directly and was not measured.
 - **Types:** CSV and XML give text in all versions. INI gives text in 0.3.3 and typed values in Godot and 0.3.2.
 
 ← [Version 0.3.2](Whats-New-0.3.2) · [Planned: Version 0.4.0](Planned-Version-0.4.0) →
