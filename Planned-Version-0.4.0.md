@@ -14,58 +14,60 @@ After [Version 0.3.4](Planned-Version-0.3.4)
 &emsp;1.2\. [Add a `Stopwatch` class for performance measurement](#add-a-stopwatch-class-for-performance-measurement)<br>
 &emsp;1.3\. [Add an event bus for broadcast events](#add-an-event-bus-for-broadcast-events)<br>
 &emsp;1.4\. [Add more specific values to the `Error` enum](#add-more-specific-values-to-the-error-enum)<br>
-&emsp;1.5\. [Add a `--user-dir` start parameter to choose the `user://` folder](#add-a---user-dir-start-parameter-to-choose-the-user-folder)<br>
-&emsp;1.6\. [Fix misleading `class_name` errors in headless and check-only runs](#fix-misleading-class_name-errors-in-headless-and-check-only-runs)<br>
-&emsp;1.7\. [Fix the crash at quit caused by static `Callable`s bound to nodes](#fix-the-crash-at-quit-caused-by-static-callables-bound-to-nodes)<br>
-&emsp;1.8\. [Add info overlays to screenshots (version, date, system info)](#add-info-overlays-to-screenshots-version-date-system-info)<br>
-&emsp;1.9\. [Add queue and heap methods to `Array`](#add-queue-and-heap-methods-to-array)<br>
-&emsp;1.10\. [Add a data-oriented `Graph` with pathfinding algorithms](#add-a-data-oriented-graph-with-pathfinding-algorithms)<br>
-&emsp;1.11\. [Add a node-group tag bitmask next to string groups](#add-a-node-group-tag-bitmask-next-to-string-groups)<br>
-2\. [Platform](#platform)<br>
-&emsp;2.1\. [Add one "app went to background" signal for all platforms](#add-one-app-went-to-background-signal-for-all-platforms)<br>
-3\. [Files and network](#files-and-network)<br>
-&emsp;3.1\. [Fix silent failures when reading `res://` files missing from the export](#fix-silent-failures-when-reading-res-files-missing-from-the-export)<br>
-&emsp;3.2\. [Make `HTTPRequest` and `HTTPResponse` usable as resources](#make-httprequest-and-httpresponse-usable-as-resources)<br>
-&emsp;3.3\. [Load and save large data files in the background](#load-and-save-large-data-files-in-the-background)<br>
-&emsp;3.4\. [Store data field after field, with Apache Parquet as a new format](#store-data-field-after-field-with-apache-parquet-as-a-new-format)<br>
-4\. [2D](#2d)<br>
-&emsp;4.1\. [Share `TileMapLayer` cells and path graphs as resources](#share-tilemaplayer-cells-and-path-graphs-as-resources)<br>
-&emsp;4.2\. [Add a node that draws thousands of Y-sorted sprites](#add-a-node-that-draws-thousands-of-y-sorted-sprites)<br>
-5\. [Physics (2D and 3D)](#physics-2d-and-3d)<br>
-&emsp;5.1\. [Merge static 2D colliders into chunks for faster physics](#merge-static-2d-colliders-into-chunks-for-faster-physics)<br>
-&emsp;5.2\. [Increase collision layers from 32 to 64](#increase-collision-layers-from-32-to-64)<br>
-&emsp;5.3\. [Add `CollisionRegion2D` and `CollisionRegion3D` for merged static colliders](#add-collisionregion2d-and-collisionregion3d-for-merged-static-colliders)<br>
-6\. [Rendering (2D and 3D)](#rendering-2d-and-3d)<br>
-&emsp;6.1\. [Send many draw commands to the GPU as one batch](#send-many-draw-commands-to-the-gpu-as-one-batch)<br>
-&emsp;6.2\. [Add support for animated PNG (APNG) and GIF](#add-support-for-animated-png-apng-and-gif)<br>
-&emsp;6.3\. [Add `TexturePath2D` and `TexturePath3D` for a texture band along a path](#add-texturepath2d-and-texturepath3d-for-a-texture-band-along-a-path)<br>
-&emsp;6.4\. [Add recording of GIF and WebM in the editor and at runtime](#add-recording-of-gif-and-webm-in-the-editor-and-at-runtime)<br>
-7\. [Audio](#audio)<br>
-&emsp;7.1\. [Add an `AudioStreamPlayerServer` to manage all players](#add-an-audiostreamplayerserver-to-manage-all-players)<br>
-&emsp;7.2\. [Add `AudioStreamTransition` for changes between streams](#add-audiostreamtransition-for-changes-between-streams)<br>
-&emsp;7.3\. [Let one `AudioStreamPlayer` play through many speakers](#let-one-audiostreamplayer-play-through-many-speakers)<br>
-&emsp;7.4\. [Add `AudioSpectrumTexture` for live spectrum and waveform textures](#add-audiospectrumtexture-for-live-spectrum-and-waveform-textures)<br>
-&emsp;7.5\. [Add a mute button node for games](#add-a-mute-button-node-for-games)<br>
-&emsp;7.6\. [Add a `Pad` base class and `AudioStreamPad` for soundboards](#add-a-pad-base-class-and-audiostreampad-for-soundboards)<br>
-&emsp;7.7\. [Add a `CallablePad` that calls functions](#add-a-callablepad-that-calls-functions)<br>
-&emsp;7.8\. [Add playback of `.mid` files](#add-playback-of-mid-files)<br>
-&emsp;7.9\. [Add MIDI output to devices](#add-midi-output-to-devices)<br>
-8\. [Video](#video)<br>
-&emsp;8.1\. [Stream a video into a `DrawableTexture2D`](#stream-a-video-into-a-drawabletexture2d)<br>
-9\. [GUI](#gui)<br>
-&emsp;9.1\. [Add a date and time picker control](#add-a-date-and-time-picker-control)<br>
-&emsp;9.2\. [Add named color tokens with light, dark and high-contrast variants](#add-named-color-tokens-with-light-dark-and-high-contrast-variants)<br>
-&emsp;9.3\. [Add a container that adapts its layout to the screen size](#add-a-container-that-adapts-its-layout-to-the-screen-size)<br>
-&emsp;9.4\. [Use transition screens from tweens](#use-transition-screens-from-tweens)<br>
-&emsp;9.5\. [Add toast notifications](#add-toast-notifications)<br>
-&emsp;9.6\. [Add a `BitmaskEdit` control for bit flags](#add-a-bitmaskedit-control-for-bit-flags)<br>
-10\. [Editor](#editor)<br>
-&emsp;10.1\. [Add a paint tool for `DrawableTexture2D`](#add-a-paint-tool-for-drawabletexture2d)<br>
-&emsp;10.2\. [Add a `PianoRoll` control and a read-only MIDI dock](#add-a-pianoroll-control-and-a-read-only-midi-dock)<br>
+&emsp;1.5\. [Add queue and heap methods to `Array`](#add-queue-and-heap-methods-to-array)<br>
+&emsp;1.6\. [Add a node-group tag bitmask next to string groups](#add-a-node-group-tag-bitmask-next-to-string-groups)<br>
+&emsp;1.7\. [Add one "app went to background" signal for all platforms](#add-one-app-went-to-background-signal-for-all-platforms)<br>
+&emsp;1.8\. [Fix the crash at quit caused by static `Callable`s bound to nodes](#fix-the-crash-at-quit-caused-by-static-callables-bound-to-nodes)<br>
+2\. [File formats](#file-formats)<br>
+&emsp;2.1\. [Load and save large data files in the background](#load-and-save-large-data-files-in-the-background)<br>
+&emsp;2.2\. [Store data field after field, with Apache Parquet as a new format](#store-data-field-after-field-with-apache-parquet-as-a-new-format)<br>
+&emsp;2.3\. [Fix silent failures when reading `res://` files missing from the export](#fix-silent-failures-when-reading-res-files-missing-from-the-export)<br>
+3\. [Network](#network)<br>
+&emsp;3.1\. [Make `HTTPRequest` and `HTTPResponse` usable as resources](#make-httprequest-and-httpresponse-usable-as-resources)<br>
+4\. [Audio](#audio)<br>
+&emsp;4.1\. [Add an `AudioStreamPlayerServer` to manage all players](#add-an-audiostreamplayerserver-to-manage-all-players)<br>
+&emsp;4.2\. [Add `AudioStreamTransition` for changes between streams](#add-audiostreamtransition-for-changes-between-streams)<br>
+&emsp;4.3\. [Let one `AudioStreamPlayer` play through many speakers](#let-one-audiostreamplayer-play-through-many-speakers)<br>
+&emsp;4.4\. [Add `AudioSpectrumTexture` for live spectrum and waveform textures](#add-audiospectrumtexture-for-live-spectrum-and-waveform-textures)<br>
+&emsp;4.5\. [Add a mute button node for games](#add-a-mute-button-node-for-games)<br>
+&emsp;4.6\. [Add a `Pad` base class and `AudioStreamPad` for soundboards](#add-a-pad-base-class-and-audiostreampad-for-soundboards)<br>
+&emsp;4.7\. [Add a `CallablePad` that calls functions](#add-a-callablepad-that-calls-functions)<br>
+&emsp;4.8\. [Add playback of `.mid` files](#add-playback-of-mid-files)<br>
+&emsp;4.9\. [Add MIDI output to devices](#add-midi-output-to-devices)<br>
+5\. [Images and video](#images-and-video)<br>
+&emsp;5.1\. [Stream a video into a `DrawableTexture2D`](#stream-a-video-into-a-drawabletexture2d)<br>
+&emsp;5.2\. [Add support for animated PNG (APNG) and GIF](#add-support-for-animated-png-apng-and-gif)<br>
+&emsp;5.3\. [Add recording of GIF and WebM in the editor and at runtime](#add-recording-of-gif-and-webm-in-the-editor-and-at-runtime)<br>
+&emsp;5.4\. [Add info overlays to screenshots (version, date, system info)](#add-info-overlays-to-screenshots-version-date-system-info)<br>
+6\. [2D](#2d)<br>
+&emsp;6.1\. [Add a node that draws thousands of Y-sorted sprites](#add-a-node-that-draws-thousands-of-y-sorted-sprites)<br>
+7\. [TileMaps](#tilemaps)<br>
+&emsp;7.1\. [Share `TileMapLayer` cells and path graphs as resources](#share-tilemaplayer-cells-and-path-graphs-as-resources)<br>
+8\. [Navigation](#navigation)<br>
+&emsp;8.1\. [Add a data-oriented `Graph` with pathfinding algorithms](#add-a-data-oriented-graph-with-pathfinding-algorithms)<br>
+9\. [Physics (2D and 3D)](#physics-2d-and-3d)<br>
+&emsp;9.1\. [Merge static 2D colliders into chunks for faster physics](#merge-static-2d-colliders-into-chunks-for-faster-physics)<br>
+&emsp;9.2\. [Increase collision layers from 32 to 64](#increase-collision-layers-from-32-to-64)<br>
+&emsp;9.3\. [Add `CollisionRegion2D` and `CollisionRegion3D` for merged static colliders](#add-collisionregion2d-and-collisionregion3d-for-merged-static-colliders)<br>
+10\. [Rendering (2D and 3D)](#rendering-2d-and-3d)<br>
+&emsp;10.1\. [Send many draw commands to the GPU as one batch](#send-many-draw-commands-to-the-gpu-as-one-batch)<br>
+&emsp;10.2\. [Add `TexturePath2D` and `TexturePath3D` for a texture band along a path](#add-texturepath2d-and-texturepath3d-for-a-texture-band-along-a-path)<br>
 11\. [Maps](#maps)<br>
 &emsp;11.1\. [Add support for OpenStreetMap data and map nodes](#add-support-for-openstreetmap-data-and-map-nodes)<br>
-12\. [Tests](#tests)<br>
-&emsp;12.1\. [Add unit tests in code with `@test` and `[Test]`](#add-unit-tests-in-code-with-test-and-test)
+12\. [GUI](#gui)<br>
+&emsp;12.1\. [Add a date and time picker control](#add-a-date-and-time-picker-control)<br>
+&emsp;12.2\. [Add named color tokens with light, dark and high-contrast variants](#add-named-color-tokens-with-light-dark-and-high-contrast-variants)<br>
+&emsp;12.3\. [Add a container that adapts its layout to the screen size](#add-a-container-that-adapts-its-layout-to-the-screen-size)<br>
+&emsp;12.4\. [Use transition screens from tweens](#use-transition-screens-from-tweens)<br>
+&emsp;12.5\. [Add toast notifications](#add-toast-notifications)<br>
+&emsp;12.6\. [Add a `BitmaskEdit` control for bit flags](#add-a-bitmaskedit-control-for-bit-flags)<br>
+13\. [Editor](#editor)<br>
+&emsp;13.1\. [Add a paint tool for `DrawableTexture2D`](#add-a-paint-tool-for-drawabletexture2d)<br>
+&emsp;13.2\. [Add a `PianoRoll` control and a read-only MIDI dock](#add-a-pianoroll-control-and-a-read-only-midi-dock)<br>
+14\. [Tests](#tests)<br>
+&emsp;14.1\. [Add unit tests in code with `@test` and `[Test]`](#add-unit-tests-in-code-with-test-and-test)<br>
+&emsp;14.2\. [Add a `--user-dir` start parameter to choose the `user://` folder](#add-a---user-dir-start-parameter-to-choose-the-user-folder)<br>
+&emsp;14.3\. [Fix misleading `class_name` errors in headless and check-only runs](#fix-misleading-class_name-errors-in-headless-and-check-only-runs)
 <!-- /toc -->
 
 ## Core
@@ -94,31 +96,9 @@ Godot notifications (`_notification(what)`) are integer messages an object sends
 
 The `Error` enum looks as if it could hold many more, more specific states. The existing values keep their numbers so old projects do not break.
 
-### Add a `--user-dir` start parameter to choose the `user://` folder
-
-A start parameter `--user-dir <path>` sets the `user://` folder. Tests, also headless ones, can then use a custom user path and never write into the real data of a player.
-
-### Fix misleading `class_name` errors in headless and check-only runs
-
-The `class_name` cache is not refreshed in `--headless --script` and `--check-only` runs. The parse errors are misleading. Fix: an import step before every such run.
-
-### Fix the crash at quit caused by static `Callable`s bound to nodes
-
-A static `Callable` bound to a node corrupts the heap at quit (exit code 134). Test runs turn red although every test passed, and statics have to be cleaned up by hand. Fix: the engine releases such statics safely at quit.
-
-### Add info overlays to screenshots (version, date, system info)
-
-Extend the [screenshot server](Screenshots) with "ScreenshotOptions" in the project settings: engine version, date, time, system info, tick, monitoring info and more. A setting decides where it is drawn (corner, anchor preset). This is the base of a "Report a problem" feature.
-
 ### Add queue and heap methods to `Array`
 
 `Array` stays the one type for lists, stacks and queues. `pop_front()` and the new `enqueue()` / `dequeue()` become fast (today every call moves all elements), and `heap_push()`, `heap_pop()` and `heap_peek()` turn any array into a priority queue. `insert_sorted()` keeps an array sorted next to `bsearch()`. Works in GDScript, C# and C++, typed and untyped.
-
-- Issue: [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797), concept [#798](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/798)
-
-### Add a data-oriented `Graph` with pathfinding algorithms
-
-One general graph for scripts, stored in packed arrays and saved as a resource: breadth-first and depth-first search, Dijkstra and A* through one `find_path()`, connected components and topological sort. A tree is a graph where every node has one parent. Your own data sits in a typed array beside it (node id = index). `AStar2D`, `AStar3D` and the tile path graph may build on it later.
 
 - Issue: [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797), concept [#798](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/798)
 
@@ -126,30 +106,15 @@ One general graph for scripts, stored in packed arrays and saved as a resource: 
 
 Idea, concept open. Node groups stay strings (global groups exist). An optional extra tag bitmask on `Node` can be used for fast checks, for example in physics or queries, instead of or next to the string groups.
 
-## Platform
-
 ### Add one "app went to background" signal for all platforms
 
 One signal for "app goes to background" on all platforms, including the web (`visibilitychange`). [Statistics](Statistics) and [Achievements](Achievements) use it for auto-save.
 
-## Files and network
+### Fix the crash at quit caused by static `Callable`s bound to nodes
 
-### Fix silent failures when reading `res://` files missing from the export
+A static `Callable` bound to a node corrupts the heap at quit (exit code 134). Test runs turn red although every test passed, and statics have to be cleaned up by hand. Fix: the engine releases such statics safely at quit.
 
-`ConfigFile`, `FileAccess` and `DirAccess`: reads of `res://` files that are not in the export seem to fail silently.
-
-**Open questions:**
-
-- Is this true? To check first, per class and per platform.
-
-### Make `HTTPRequest` and `HTTPResponse` usable as resources
-
-Maybe make [`HTTPRequest`](Class-HTTPRequest) and [`HTTPResponse`](Class-HTTPResponse) usable as resources.
-
-**Open questions:**
-
-- Is it worth it? (The idea is tentative.)
-- What would the resource hold: only the data, or also the sending?
+## File formats
 
 ### Load and save large data files in the background
 
@@ -169,55 +134,24 @@ Today a [`BinaryLayout`](Class-BinaryLayout) file holds one record after the oth
 
 - Is JSON with one list per field worth an option? It may load faster, but it is hard to edit by hand.
 
-## 2D
+### Fix silent failures when reading `res://` files missing from the export
 
-### Share `TileMapLayer` cells and path graphs as resources
-
-Split data from the node that renders it:
-
-- Painted tile cells in a resource that several `TileMapLayer` nodes share ([#786](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/786), concept [#787](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/787)).
-- A free path graph: a node with points and edges edited in the 2D view, its data in a resource, built on `AStar2D`, with the same debug overlay as the [tile path graph](Tile-Map-Pathfinding).
-
-### Add a node that draws thousands of Y-sorted sprites
-
-Thousands of units drawn like tiles: one node that draws many sprites from atlases at free positions (one canvas item, batched), with per-instance Y-sort that interleaves with `TileMapLayer` cells and other Y-sorted nodes. `MultiMeshInstance2D` batches but sorts only as a whole; this closes that gap.
-
-## Physics (2D and 3D)
-
-### Merge static 2D colliders into chunks for faster physics
-
-`TileMapLayer` merges the collision shapes of neighboring cells into chunks since [Godot 4.5](https://godotengine.org/article/dev-snapshot-godot-4-5-dev-1/#chunk-tilemap-physics). The same for free 2D nodes: a `CollisionChunk2D` area bakes the `CollisionPolygon2D`, `CollisionShape2D` and `Polygon2D` outlines of the static bodies inside it into one merged polygon collider (one body, fewer shapes), rebuilt on change in the editor.
-
-### Increase collision layers from 32 to 64
-
-Collision layers and masks with 64 bits instead of 32, with 64 named physics layers and a 64-button grid in the Inspector. The concept measures the cost first: the layer test is one bitwise AND either way, but the value type changes in the physics servers, in both physics engines, in saved scenes and in the C# and GDExtension bindings. Expected | Measured goes into the concept before any change.
-
-### Add `CollisionRegion2D` and `CollisionRegion3D` for merged static colliders
-
-Idea, concept open. A region node that merges the static colliders inside it into one collider, as an explicit node next to the automatic chunks of [5.1](#merge-static-2d-colliders-into-chunks-for-faster-physics).
-
-## Rendering (2D and 3D)
-
-### Send many draw commands to the GPU as one batch
-
-Prepare many draw commands (`draw_rect`, `draw_line`, ...) like a database transaction and send them to the GPU as one batch, for more efficient draw calls. This is only a rough concept.
+`ConfigFile`, `FileAccess` and `DirAccess`: reads of `res://` files that are not in the export seem to fail silently.
 
 **Open questions:**
 
-- Is it possible? It needs a deep analysis of the code and the rendering options.
-- What follows from it for 2D, 3D, `Control` and the other node families?
+- Is this true? To check first, per class and per platform.
 
-### Add support for animated PNG (APNG) and GIF
+## Network
 
-Import APNG and GIF files and play them on `Control`, 2D and 3D nodes, for example as a streamed texture that advances its frames by itself. The concept decides the form: a `Texture2D` that changes its frame, `SpriteFrames` made by the importer, or a `VideoStream`. It also covers memory (all frames decoded or streamed) and the web export.
+### Make `HTTPRequest` and `HTTPResponse` usable as resources
 
-### Add `TexturePath2D` and `TexturePath3D` for a texture band along a path
+Maybe make [`HTTPRequest`](Class-HTTPRequest) and [`HTTPResponse`](Class-HTTPResponse) usable as resources.
 
-Idea, concept open. A band along a `Curve2D` or `Curve3D` (`Path2D` / `Path3D`): U runs 0..1 along the path, V 0..1 across it, with texture, height and material. In 3D: an up vector or facing the camera; reuse the band code of `Trail3D` where possible. This closes the gap that `Line2D` with `texture_mode` Stretch takes only points, not a `Curve`. Also for use outside audio: conveyor belts, energy streams, rails, progress along a way.
+**Open questions:**
 
-### Add recording of GIF and WebM in the editor and at runtime
-
-Idea, concept open. Record the viewport as GIF and as WebM. WebM can use libvpx with the encoder and `modules/webm`, which the fork already has; GIF needs a small MIT encoder.
+- Is it worth it? (The idea is tentative.)
+- What would the resource hold: only the data, or also the sending?
 
 ## Audio
 
@@ -279,7 +213,7 @@ Idea, concept open. Play `.mid` files. Priority: high. Needs a SoundFont synthes
 
 Idea, concept open. Send MIDI to devices. Priority: medium. MIDI input exists as `InputEventMIDI`; output to devices is missing.
 
-## Video
+## Images and video
 
 ### Stream a video into a `DrawableTexture2D`
 
@@ -292,6 +226,82 @@ The video frame in the `DrawableTexture2D` can be used on:
 - **3D nodes:** the video in the 3D world, in shaders, in materials, on top of mesh surfaces and more.
 
 Notes and diagrams: [Audio speakers and video textures](Planned-Version-0.4.0-Speakers-And-Video-Textures)
+
+### Add support for animated PNG (APNG) and GIF
+
+Import APNG and GIF files and play them on `Control`, 2D and 3D nodes, for example as a streamed texture that advances its frames by itself. The concept decides the form: a `Texture2D` that changes its frame, `SpriteFrames` made by the importer, or a `VideoStream`. It also covers memory (all frames decoded or streamed) and the web export.
+
+### Add recording of GIF and WebM in the editor and at runtime
+
+Idea, concept open. Record the viewport as GIF and as WebM. WebM can use libvpx with the encoder and `modules/webm`, which the fork already has; GIF needs a small MIT encoder.
+
+### Add info overlays to screenshots (version, date, system info)
+
+Extend the [screenshot server](Screenshots) with "ScreenshotOptions" in the project settings: engine version, date, time, system info, tick, monitoring info and more. A setting decides where it is drawn (corner, anchor preset). This is the base of a "Report a problem" feature.
+
+## 2D
+
+### Add a node that draws thousands of Y-sorted sprites
+
+Thousands of units drawn like tiles: one node that draws many sprites from atlases at free positions (one canvas item, batched), with per-instance Y-sort that interleaves with `TileMapLayer` cells and other Y-sorted nodes. `MultiMeshInstance2D` batches but sorts only as a whole; this closes that gap.
+
+## TileMaps
+
+### Share `TileMapLayer` cells and path graphs as resources
+
+Split data from the node that renders it:
+
+- Painted tile cells in a resource that several `TileMapLayer` nodes share ([#786](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/786), concept [#787](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/787)).
+- A free path graph: a node with points and edges edited in the 2D view, its data in a resource, built on `AStar2D`, with the same debug overlay as the [tile path graph](Tile-Map-Pathfinding).
+
+## Navigation
+
+### Add a data-oriented `Graph` with pathfinding algorithms
+
+One general graph for scripts, stored in packed arrays and saved as a resource: breadth-first and depth-first search, Dijkstra and A* through one `find_path()`, connected components and topological sort. A tree is a graph where every node has one parent. Your own data sits in a typed array beside it (node id = index). `AStar2D`, `AStar3D` and the tile path graph may build on it later.
+
+- Issue: [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797), concept [#798](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/798)
+
+## Physics (2D and 3D)
+
+### Merge static 2D colliders into chunks for faster physics
+
+`TileMapLayer` merges the collision shapes of neighboring cells into chunks since [Godot 4.5](https://godotengine.org/article/dev-snapshot-godot-4-5-dev-1/#chunk-tilemap-physics). The same for free 2D nodes: a `CollisionChunk2D` area bakes the `CollisionPolygon2D`, `CollisionShape2D` and `Polygon2D` outlines of the static bodies inside it into one merged polygon collider (one body, fewer shapes), rebuilt on change in the editor.
+
+### Increase collision layers from 32 to 64
+
+Collision layers and masks with 64 bits instead of 32, with 64 named physics layers and a 64-button grid in the Inspector. The concept measures the cost first: the layer test is one bitwise AND either way, but the value type changes in the physics servers, in both physics engines, in saved scenes and in the C# and GDExtension bindings. Expected | Measured goes into the concept before any change.
+
+### Add `CollisionRegion2D` and `CollisionRegion3D` for merged static colliders
+
+Idea, concept open. A region node that merges the static colliders inside it into one collider, as an explicit node next to the automatic chunks of [`CollisionChunk2D`](#merge-static-2d-colliders-into-chunks-for-faster-physics).
+
+## Rendering (2D and 3D)
+
+### Send many draw commands to the GPU as one batch
+
+Prepare many draw commands (`draw_rect`, `draw_line`, ...) like a database transaction and send them to the GPU as one batch, for more efficient draw calls. This is only a rough concept.
+
+**Open questions:**
+
+- Is it possible? It needs a deep analysis of the code and the rendering options.
+- What follows from it for 2D, 3D, `Control` and the other node families?
+
+### Add `TexturePath2D` and `TexturePath3D` for a texture band along a path
+
+Idea, concept open. A band along a `Curve2D` or `Curve3D` (`Path2D` / `Path3D`): U runs 0..1 along the path, V 0..1 across it, with texture, height and material. In 3D: an up vector or facing the camera; reuse the band code of `Trail3D` where possible. This closes the gap that `Line2D` with `texture_mode` Stretch takes only points, not a `Curve`. Also for use outside audio: conveyor belts, energy streams, rails, progress along a way.
+
+## Maps
+
+### Add support for OpenStreetMap data and map nodes
+
+Support for OpenStreetMap data ([data usage](https://www.openstreetmap.de/nutzen/daten/), [PBF format](https://wiki.openstreetmap.org/wiki/PBF_Format)). Also nodes (`Control`, 2D, 3D) that render a section of a map, and a way to style it (themes).
+
+**Open questions:**
+
+- Which data to read (PBF, other formats) and how much of it fits in memory, also on the web?
+- Which nodes: `Control`, 2D, 3D?
+- How is the map styled: theme items, or something else?
 
 ## GUI
 
@@ -350,18 +360,6 @@ A small paint window for `DrawableTexture2D` (Godot 4.7), opened with "Edit" in 
 
 Idea, concept open. A `PianoRoll` control and a read-only MIDI dock in the editor. Nice to have.
 
-## Maps
-
-### Add support for OpenStreetMap data and map nodes
-
-Support for OpenStreetMap data ([data usage](https://www.openstreetmap.de/nutzen/daten/), [PBF format](https://wiki.openstreetmap.org/wiki/PBF_Format)). Also nodes (`Control`, 2D, 3D) that render a section of a map, and a way to style it (themes).
-
-**Open questions:**
-
-- Which data to read (PBF, other formats) and how much of it fits in memory, also on the web?
-- Which nodes: `Control`, 2D, 3D?
-- How is the map styled: theme items, or something else?
-
 ## Tests
 
 ### Add unit tests in code with `@test` and `[Test]`
@@ -372,3 +370,11 @@ Unit tests directly in code: a GDScript `@test` annotation and a C# `[Test("Test
 
 - Do the tests run only as `@tool` scripts, or also at runtime?
 - Return `bool` or `Error`?
+
+### Add a `--user-dir` start parameter to choose the `user://` folder
+
+A start parameter `--user-dir <path>` sets the `user://` folder. Tests, also headless ones, can then use a custom user path and never write into the real data of a player.
+
+### Fix misleading `class_name` errors in headless and check-only runs
+
+The `class_name` cache is not refreshed in `--headless --script` and `--check-only` runs. The parse errors are misleading. Fix: an import step before every such run.
