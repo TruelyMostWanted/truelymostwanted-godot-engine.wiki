@@ -26,7 +26,7 @@ This engine adds [`change_scene_with_transition()`](#change_scene_with_transitio
 
 ## Planned changes
 
-> **Status:** 🟡 Planned · Contract: [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1087](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1087) · Version: 0.4.0
 
 The tree lists its nodes by tag. The tags themselves are on [Node](Class-Node#node_tags). See the guide [Node Tags](Node-Tags).
 

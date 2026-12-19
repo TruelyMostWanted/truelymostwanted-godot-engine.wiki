@@ -40,7 +40,7 @@ This engine adds `create_node_table()` and `apply_node_table()` (a table of chil
 
 ## Planned changes
 
-> **Status:** 🟡 Planned · Contract: [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1087](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1087) · Version: 0.4.0
 
 Every node can carry up to 64 named tags, next to its groups. See the guide [Node Tags](Node-Tags).
 

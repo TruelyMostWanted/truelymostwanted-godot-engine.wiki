@@ -1,6 +1,6 @@
 # Node Tags
 
-> **Status:** 🟡 Planned · Docs: [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Docs: [#1088](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1088) · Version: 0.4.0
 
 A node can carry up to 64 named tags, such as enemy, flying or boss. One check asks for several tags at once, and you pick them in the inspector. This page builds a fire tower that shoots at flying or burning enemies, but never at a boss. Every name is explained in [[Class-Node]] and [[Class-SceneTree]].
 
@@ -259,7 +259,7 @@ The console shows an error or a warning, and the game goes on.
 - A scene that inherits and changes one tag keeps its own set. A tag added to the base scene later does not arrive there.
 - If thousands of nodes have tags and you look for a few, a group is the faster list.
 - Your own variables `tags` and methods `has_tag()` still work.
-- More collision layers are planned in [#945](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/945), a control for such numbers in a game in [#946](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/946).
+- A control for such numbers in a game is [BitmaskEdit](Class-BitmaskEdit), from [#946](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/946).
 - Issue: [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922)
 
 ## Measurements
