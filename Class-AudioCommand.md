@@ -8,26 +8,27 @@ One action on an [AudioMixerServer](Class-AudioMixerServer) channel, stored as d
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Enumerations](#enumerations)<br>
-&emsp;4.1\. [enum Command](#enum-command)<br>
-&emsp;4.2\. [enum LoopMode](#enum-loopmode)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [channel](#channel)<br>
-&emsp;5.2\. [clip_name](#clip_name)<br>
-&emsp;5.3\. [command](#command)<br>
-&emsp;5.4\. [command_name](#command_name)<br>
-&emsp;5.5\. [fade_curve](#fade_curve)<br>
-&emsp;5.6\. [fade_time](#fade_time)<br>
-&emsp;5.7\. [group](#group)<br>
-&emsp;5.8\. [loop_mode](#loop_mode)<br>
-&emsp;5.9\. [pitch_scale](#pitch_scale)<br>
-&emsp;5.10\. [position](#position)<br>
-&emsp;5.11\. [queue_index](#queue_index)<br>
-&emsp;5.12\. [stream_path](#stream_path)<br>
-&emsp;5.13\. [volume_db](#volume_db)<br>
-6\. [Properties per command](#properties-per-command)
+2\. [Planned changes](#planned-changes)<br>
+3\. [Tutorials](#tutorials)<br>
+4\. [Properties](#properties)<br>
+5\. [Enumerations](#enumerations)<br>
+&emsp;5.1\. [enum Command](#enum-command)<br>
+&emsp;5.2\. [enum LoopMode](#enum-loopmode)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [channel](#channel)<br>
+&emsp;6.2\. [clip_name](#clip_name)<br>
+&emsp;6.3\. [command](#command)<br>
+&emsp;6.4\. [command_name](#command_name)<br>
+&emsp;6.5\. [fade_curve](#fade_curve)<br>
+&emsp;6.6\. [fade_time](#fade_time)<br>
+&emsp;6.7\. [group](#group)<br>
+&emsp;6.8\. [loop_mode](#loop_mode)<br>
+&emsp;6.9\. [pitch_scale](#pitch_scale)<br>
+&emsp;6.10\. [position](#position)<br>
+&emsp;6.11\. [queue_index](#queue_index)<br>
+&emsp;6.12\. [stream_path](#stream_path)<br>
+&emsp;6.13\. [volume_db](#volume_db)<br>
+7\. [Properties per command](#properties-per-command)
 <!-- /toc -->
 
 ## Description
@@ -97,6 +98,33 @@ forest->set_fade_time(3.0f);
 forest->set_loop_mode(AudioCommand::LOOP_MODE_ON);
 AudioMixerServer::get_singleton()->execute(forest);
 ```
+
+## Planned changes
+
+> **Status:** 🟡 Planned · Contract: [#1145](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/927) · Version: 0.4.0
+
+No new member, and saved files stay as they are. A command can also run on audio players, with [`AudioStreamPlayerServer.execute()`](Class-AudioStreamPlayerServer#execute). `AudioMixerServer.execute()` does the same as before.
+
+| Type | Name | Change |
+|---|---|---|
+| `StringName` | [channel](#channel) | For `AudioStreamPlayerServer`: the name, path or [pattern](Class-AudioStreamPlayerServer#patterns) of the players, such as `Steps`. |
+
+What each command does with a player:
+
+| Command | On a player |
+|---|---|
+| `Play`, `Toggle` | Sets `stream_path` if it is not empty, then plays from `position`. `Toggle` stops a player that plays or is paused. |
+| `Stop` | Stops, after `fade_time`. |
+| `Pause`, `Resume` | As `pause()` and `resume()` of the server. |
+| `Fade In` | Fades in. With a `stream_path`, cross-fades to it. |
+| `Fade Out`, `Cross Fade` | As `fade_out()` and `crossfade_to()` of the player. |
+| `Set Volume` | Moves `volume_db` of the player to the value, in `fade_time` seconds. |
+| `Set Pitch`, `Seek` | Sets `pitch_scale`, jumps to `position`. |
+| `Switch To Clip` | Switches the clip of an `AudioStreamInteractive`. |
+| `Stop All` | Stops all players. |
+| `Enqueue`, `Dequeue`, `Clear`, `Set Queue Index`, `Play Next`, `Play Previous`, `Play One Shot` | Error and `ERR_UNAVAILABLE`. Only `AudioMixerServer` has a queue and one-shots. |
+
+A negative `fade_time` acts at once. `loop_mode` is not used, because the stream of the player decides. Any other value than `LOOP_MODE_CHANNEL` gives one warning.
 
 ## Tutorials
 
