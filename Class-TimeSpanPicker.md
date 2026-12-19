@@ -1,6 +1,6 @@
 # TimeSpanPicker
 
-> **Status:** 🟡 Planned · Contract: [#973](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/973) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#973](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/973) · Version: 0.4.0
 
 **Inherits:** [VBoxContainer](https://docs.godotengine.org/en/stable/classes/class_vboxcontainer.html) < [BoxContainer](https://docs.godotengine.org/en/stable/classes/class_boxcontainer.html) < [Container](https://docs.godotengine.org/en/stable/classes/class_container.html) < [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)
 

@@ -1,6 +1,6 @@
 # TimeSpan
 
-> **Status:** 🟡 Planned · Contract: [#973](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/973) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#973](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/973) · Version: 0.4.0
 
 **Inherits:** none, `TimeSpan` is a Variant type like [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html)
 
@@ -80,6 +80,12 @@ Every part can be read and set: `wait_time.hours = 4`. The `total_` properties a
 `to_text()` gives a fixed text, and `print()` shows the same: `01:30:00`, with days `2.03:30:00`, with fractions of a second `00:00:00.002400`, negative `-02:00:00`.
 
 A duration that gets too large or too small stays at the largest or smallest value, about 292,000 years. The console shows an error and the game goes on.
+
+A `float` is rounded to the nearest microsecond, a half away from zero: `from_milliseconds(2.4)` gives 2400 microseconds. Infinity counts as out of range. This is for the constructor, `from_`, `add_` and `subtract_`: a part you set, such as `microseconds = 1.5`, is cut off. 0 is allowed in every `add_` and `subtract_` method and changes nothing.
+
+`typeof(wait_time)` gives `TYPE_TIME_SPAN`, in C# `Variant.Type.TimeSpan`. `type_string()` gives `"TimeSpan"`. Use the name, not its number: the number can change with a new Godot version.
+
+Two durations of the same length are the same key in a `Dictionary`, and `in` finds them in an `Array`. `wait_time == null` is `false`, without an error. In an `if`, a duration of zero counts as `false`, every other one as `true`.
 
 **GDScript**
 ```gdscript
@@ -162,6 +168,7 @@ public override void _Ready()
 |---|---|---|
 | `TimeSpan` | operator +(right: `TimeSpan`) | Adds two durations: 1 hour and 30 minutes give 90 minutes. Out of range: stays at the largest or smallest value, with an error. |
 | `TimeSpan` | operator -(right: `TimeSpan`) | Subtracts: 1 hour minus 3 hours gives -2 hours. Out of range: stays at the largest or smallest value, with an error. |
+| `TimeSpan` | operator unary-() | The same length with the other sign: `-wait_time` of 2 hours is -2 hours. The smallest value gives the largest one, with an error. |
 | `bool` | operator ==(right: `TimeSpan`) | `true` if both have the same length. 60 minutes equal 1 hour. |
 | `bool` | operator !=(right: `TimeSpan`) | `true` if the lengths differ. |
 | `bool` | operator <(right: `TimeSpan`) | `true` if this duration is shorter. -2 hours are less than zero. |
@@ -278,7 +285,22 @@ Adds seconds to this duration itself, only positive numbers. 1 minute plus `add_
 ### format
 `String` **format**(format: `String`) const
 
-The duration as text in your own format, with the letters of C#: 4 hours with `"hh:mm"` give `04:00`, a lap time with `"mm:ss.fff"` gives `01:23.456`. A backslash before `:` and `.` is allowed and changes nothing. A negative duration gets a minus in front: -2 hours with `"hh:mm"` give `-02:00`. On invalid input such as `"hh:xx"`: an error in the console, returns the fixed text of `to_text()`.
+The duration as text in your own format, with the letters of C#: 4 hours with `"hh:mm"` give `04:00`, a lap time with `"mm:ss.fff"` gives `01:23.456`. A backslash before `:` and `.` is allowed and changes nothing. A negative duration gets a minus in front: -2 hours with `"hh:mm"` give `-02:00`.
+
+| Letters | Meaning | 2 days, 3 hours, 5 minutes, 7.0420 seconds |
+|---|---|---|
+| `d` to `dddddddd` | days, at least that many digits | `d`: `2`, `ddd`: `002` |
+| `h`, `hh` | hours, 0 to 23 | `3`, `03` |
+| `m`, `mm` | minutes, 0 to 59 | `5`, `05` |
+| `s`, `ss` | seconds, 0 to 59 | `7`, `07` |
+| `f` to `fffffff` | that many digits of the fraction | `fff`: `042` |
+| `F` to `FFFFFFF` | the same, without zeros at the end | `FFF`: `042`, `FF`: `04` |
+
+Text in `'single'` or `"double"` quotes and a character after a backslash stay as they are: `"h' h 'mm' min'"` gives `3 h 05 min`. Every character that is not a letter needs no quotes. A `%` in front of a single letter, as in C#, is allowed and changes nothing. `"c"` and an empty format give the fixed text.
+
+A unit without its letter is left out: 2 days and 4 hours with `"hh:mm"` give `04:00`, as in C#. Nothing is rounded: 1.999 seconds with `"ss"` give `01`.
+
+On invalid input, which is another letter (`"hh:xx"`), too many of one letter (`"hhh"`) or an open quote: an error in the console, returns the fixed text of `to_text()`.
 
 In C#: `ToString("hh:mm")`. Unlike `System.TimeSpan`, it keeps the minus.
 
@@ -315,7 +337,7 @@ Creates a duration from seconds. `from_seconds(0.5)` gives 500 ms. On invalid in
 ### from_text
 `TimeSpan` **from_text**(text: `String`) static
 
-Creates a duration from the fixed text that `to_text()` gives: `"04:00:00"`, `"2.03:30:00"`, `"-02:00:00"` or `"00:00:00.002400"`. Use it for JSON files, tables and input fields. On invalid input such as `"4 hours"`: an error in the console, returns zero. A text out of range gives the largest or smallest value, with an error.
+Creates a duration from the fixed text that `to_text()` gives: `"04:00:00"`, `"2.03:30:00"`, `"-02:00:00"` or `"00:00:00.002400"`. Use it for JSON files, tables and input fields. The form is `[-][days.]hours:minutes:seconds[.fraction]`. Hours go from 0 to 23, minutes and seconds from 0 to 59, with one or two digits. The fraction has one to seven digits: `.5` is half a second, the seventh digit (from .NET) is dropped. Spaces around the text are ignored. On invalid input such as `"4 hours"`, `"04:00"`, `"24:00:00"` or an empty text: an error in the console, returns zero. A text out of range gives the largest or smallest value, with an error.
 
 In C#: `Parse("04:00:00")`.
 

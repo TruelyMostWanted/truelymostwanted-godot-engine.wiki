@@ -1,6 +1,6 @@
 # TimeSpanPickerButton
 
-> **Status:** 🟡 Planned · Contract: [#973](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/973) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#973](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/973) · Version: 0.4.0
 
 **Inherits:** [Button](https://docs.godotengine.org/en/stable/classes/class_button.html) < [BaseButton](https://docs.godotengine.org/en/stable/classes/class_basebutton.html) < [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)
 
