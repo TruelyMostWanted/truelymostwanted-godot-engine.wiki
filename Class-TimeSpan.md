@@ -1,0 +1,198 @@
+# TimeSpan
+
+> **Status:** 🟡 Planned · Contract: [#973](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/973) · Version: 0.4.0
+
+**Inherits:** none, `TimeSpan` is a Variant type like [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html)
+
+One duration, such as 4 hours or 2.4 ms.
+
+<!-- toc -->
+<!-- /toc -->
+
+## Responsibility
+
+- **Does:** holds one duration: create, calculate, compare, read, show as text.
+- **Does not:** hold a point in time (that is `DateTime`, [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920)), measure (`Stopwatch`, [#942](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942)) or let a player pick a duration (`TimeSpanPicker`, [#971](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/971)).
+- **Used by:** scripts, the inspector, `DateTime`, `Stopwatch`.
+- **Data model:** [#972](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/972), one `int64_t` with microseconds.
+
+## Description
+
+Use `TimeSpan` instead of a loose number, so the unit is always clear: a chest opens after 4 hours, a function took 2.4 ms. It is a value like `Vector2`: every variable has its own copy. It can be negative and is exact to one microsecond. It works the same on all platforms and on the web.
+
+`str()` gives a fixed text: `01:30:00`, with days `2.03:30:00`, with fractions of a second `00:00:00.002400`, negative `-02:00:00`.
+
+A duration that gets too large or too small stays at the largest or smallest value, about 292,000 years. The console shows an error and the game goes on.
+
+**GDScript**
+```gdscript
+@export var wait_time := TimeSpan.from_hours(4)
+
+func _ready() -> void:
+	var longer := wait_time + TimeSpan(0, 1, 30, 0, 0)
+	print(longer)                # 05:30:00
+	print(longer.minutes)        # 30
+	print(longer.total_minutes)  # 330.0
+```
+
+**C#**
+```csharp
+[Export] public Godot.TimeSpan WaitTime { get; set; } = Godot.TimeSpan.FromHours(4);
+
+public override void _Ready()
+{
+    Godot.TimeSpan longer = WaitTime + new Godot.TimeSpan(0, 1, 30, 0, 0);
+    GD.Print(longer);               // 05:30:00
+    GD.Print(longer.Minutes);       // 30
+    GD.Print(longer.TotalMinutes);  // 330
+}
+```
+
+## Constructors
+
+| Signature | Description |
+|---|---|
+| TimeSpan() | A duration of zero. Takes no input, so nothing can be invalid. |
+| TimeSpan(from: `TimeSpan`) | A copy of `from`. Every `TimeSpan` is valid, so no input is invalid. |
+| TimeSpan(days: `int`, hours: `int`, minutes: `int`, seconds: `int`, milliseconds: `float`) | The sum of all units. 1 hour and 30 minutes are `TimeSpan(0, 1, 30, 0, 0)`, the same as `TimeSpan(0, 0, 90, 0, 0)`. On invalid input: a sum out of range stays at the largest or smallest value, with an error. |
+
+## Properties
+
+| Type | Name | Default |
+|---|---|---|
+| `int` | [days](#days) | `0` |
+| `int` | [hours](#hours) | `0` |
+| `int` | [microseconds](#microseconds) | `0` |
+| `int` | [milliseconds](#milliseconds) | `0` |
+| `int` | [minutes](#minutes) | `0` |
+| `int` | [seconds](#seconds) | `0` |
+| `float` | [total_days](#total_days) | `0.0` |
+| `float` | [total_hours](#total_hours) | `0.0` |
+| `int` | [total_microseconds](#total_microseconds) | `0` |
+| `float` | [total_milliseconds](#total_milliseconds) | `0.0` |
+| `float` | [total_minutes](#total_minutes) | `0.0` |
+| `float` | [total_seconds](#total_seconds) | `0.0` |
+
+## Methods
+
+| Return | Signature |
+|---|---|
+| `String` | [format](#format)(format: `String`) const |
+| `TimeSpan` | [from_days](#from_days)(days: `float`) static |
+| `TimeSpan` | [from_hours](#from_hours)(hours: `float`) static |
+| `TimeSpan` | [from_microseconds](#from_microseconds)(microseconds: `int`) static |
+| `TimeSpan` | [from_milliseconds](#from_milliseconds)(milliseconds: `float`) static |
+| `TimeSpan` | [from_minutes](#from_minutes)(minutes: `float`) static |
+| `TimeSpan` | [from_seconds](#from_seconds)(seconds: `float`) static |
+
+## Operators
+
+| Return | Signature | Description |
+|---|---|---|
+| `TimeSpan` | operator +(right: `TimeSpan`) | Adds two durations: 1 hour and 30 minutes give 90 minutes. Out of range: stays at the largest or smallest value, with an error. |
+| `TimeSpan` | operator -(right: `TimeSpan`) | Subtracts: 1 hour minus 3 hours gives -2 hours. Out of range: stays at the largest or smallest value, with an error. |
+| `bool` | operator ==(right: `TimeSpan`) | `true` if both have the same length. 60 minutes equal 1 hour. |
+| `bool` | operator !=(right: `TimeSpan`) | `true` if the lengths differ. |
+| `bool` | operator <(right: `TimeSpan`) | `true` if this duration is shorter. -2 hours are less than zero. |
+| `bool` | operator <=(right: `TimeSpan`) | `true` if this duration is shorter or equal. |
+| `bool` | operator >(right: `TimeSpan`) | `true` if this duration is longer. |
+| `bool` | operator >=(right: `TimeSpan`) | `true` if this duration is longer or equal. |
+
+## Property Descriptions
+
+### days
+`int` **days** = `0`
+
+The days part of the duration. 2 days, 3 hours and 30 minutes give `2`. Range: any number in the range of the type, negative for a negative duration. Read-only. For the whole duration, use `total_days`.
+
+### hours
+`int` **hours** = `0`
+
+The hours part of the duration. 2 days, 3 hours and 30 minutes give `3`. Range: -23 to 23, negative for a negative duration. Read-only. For the whole duration, use `total_hours`.
+
+### microseconds
+`int` **microseconds** = `0`
+
+The microseconds part of the duration. 2.4 ms give `400`. Range: -999 to 999, negative for a negative duration. Read-only. For the whole duration, use `total_microseconds`.
+
+### milliseconds
+`int` **milliseconds** = `0`
+
+The milliseconds part of the duration. 2.4 ms give `2`. Range: -999 to 999, negative for a negative duration. Read-only. For the whole duration, use `total_milliseconds`.
+
+### minutes
+`int` **minutes** = `0`
+
+The minutes part of the duration. 90 minutes give `30`. Range: -59 to 59, negative for a negative duration. Read-only. For the whole duration, use `total_minutes`.
+
+### seconds
+`int` **seconds** = `0`
+
+The seconds part of the duration. 90 seconds give `30`. Range: -59 to 59, negative for a negative duration. Read-only. For the whole duration, use `total_seconds`.
+
+### total_days
+`float` **total_days** = `0.0`
+
+The whole duration in days, with fractions. 36 hours give `1.5`. Read-only. For one part, use `days`.
+
+### total_hours
+`float` **total_hours** = `0.0`
+
+The whole duration in hours, with fractions. 90 minutes give `1.5`. Read-only. For one part, use `hours`.
+
+### total_microseconds
+`int` **total_microseconds** = `0`
+
+The whole duration in microseconds. 2.4 ms give `2400`. This is the stored value, so it is exact. Read-only.
+
+### total_milliseconds
+`float` **total_milliseconds** = `0.0`
+
+The whole duration in milliseconds, with fractions. 2.4 ms give `2.4`. Read-only. For one part, use `milliseconds`.
+
+### total_minutes
+`float` **total_minutes** = `0.0`
+
+The whole duration in minutes, with fractions. 90 minutes give `90.0`. Read-only. For one part, use `minutes`.
+
+### total_seconds
+`float` **total_seconds** = `0.0`
+
+The whole duration in seconds, with fractions. 90 minutes give `5400.0`. Read-only. For one part, use `seconds`.
+
+## Method Descriptions
+
+### format
+`String` **format**(format: `String`) const
+
+The duration as text in your own format, with the letters of C#: 4 hours with `"hh:mm"` give `04:00`, a lap time with `"mm:ss.fff"` gives `01:23.456`. A backslash before `:` and `.` is allowed and changes nothing. On invalid input such as `"hh:xx"`: an error in the console, returns the fixed text of `str()`.
+
+### from_days
+`TimeSpan` **from_days**(days: `float`) static
+
+Creates a duration from days. `from_days(1.5)` gives 36 hours. On invalid input: a value out of range gives the largest or smallest value, `NAN` gives zero, both with an error.
+
+### from_hours
+`TimeSpan` **from_hours**(hours: `float`) static
+
+Creates a duration from hours. `from_hours(4)` gives 4 hours. On invalid input: a value out of range gives the largest or smallest value, `NAN` gives zero, both with an error.
+
+### from_microseconds
+`TimeSpan` **from_microseconds**(microseconds: `int`) static
+
+Creates a duration from microseconds. `from_microseconds(2400)` gives 2.4 ms. Every `int` is in range, so no input is invalid.
+
+### from_milliseconds
+`TimeSpan` **from_milliseconds**(milliseconds: `float`) static
+
+Creates a duration from milliseconds. `from_milliseconds(2.4)` gives 2400 microseconds. On invalid input: a value out of range gives the largest or smallest value, `NAN` gives zero, both with an error.
+
+### from_minutes
+`TimeSpan` **from_minutes**(minutes: `float`) static
+
+Creates a duration from minutes. `from_minutes(90)` gives 1 hour and 30 minutes. On invalid input: a value out of range gives the largest or smallest value, `NAN` gives zero, both with an error.
+
+### from_seconds
+`TimeSpan` **from_seconds**(seconds: `float`) static
+
+Creates a duration from seconds. `from_seconds(0.5)` gives 500 ms. On invalid input: a value out of range gives the largest or smallest value, `NAN` gives zero, both with an error.
