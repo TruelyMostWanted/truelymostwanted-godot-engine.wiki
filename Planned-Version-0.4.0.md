@@ -10,14 +10,15 @@ After [Version 0.3.3](Whats-New-0.3.3)
 **Contents**
 
 1\. [Core](#core)<br>
-&emsp;1.1\. [Add a `DateTime` class for dates and times](#add-a-datetime-class-for-dates-and-times)<br>
-&emsp;1.2\. [Add a `Stopwatch` class for performance measurement](#add-a-stopwatch-class-for-performance-measurement)<br>
-&emsp;1.3\. [Add an event bus for broadcast events](#add-an-event-bus-for-broadcast-events)<br>
-&emsp;1.4\. [Add more specific values to the `Error` enum](#add-more-specific-values-to-the-error-enum)<br>
-&emsp;1.5\. [Add queue and heap methods to `Array`](#add-queue-and-heap-methods-to-array)<br>
-&emsp;1.6\. [Add a node-group tag bitmask next to string groups](#add-a-node-group-tag-bitmask-next-to-string-groups)<br>
-&emsp;1.7\. [Add one "app went to background" signal for all platforms](#add-one-app-went-to-background-signal-for-all-platforms)<br>
-&emsp;1.8\. [Fix the crash at quit caused by static `Callable`s bound to nodes](#fix-the-crash-at-quit-caused-by-static-callables-bound-to-nodes)<br>
+&emsp;1.1\. [Add a `TimeSpan` class for durations](#add-a-timespan-class-for-durations)<br>
+&emsp;1.2\. [Add a `DateTime` class for dates and times](#add-a-datetime-class-for-dates-and-times)<br>
+&emsp;1.3\. [Add a `Stopwatch` class for performance measurement](#add-a-stopwatch-class-for-performance-measurement)<br>
+&emsp;1.4\. [Add an event bus for broadcast events](#add-an-event-bus-for-broadcast-events)<br>
+&emsp;1.5\. [Add more specific values to the `Error` enum](#add-more-specific-values-to-the-error-enum)<br>
+&emsp;1.6\. [Add queue and heap methods to `Array`](#add-queue-and-heap-methods-to-array)<br>
+&emsp;1.7\. [Add a node-group tag bitmask next to string groups](#add-a-node-group-tag-bitmask-next-to-string-groups)<br>
+&emsp;1.8\. [Add one "app went to background" signal for all platforms](#add-one-app-went-to-background-signal-for-all-platforms)<br>
+&emsp;1.9\. [Fix the crash at quit caused by static `Callable`s bound to nodes](#fix-the-crash-at-quit-caused-by-static-callables-bound-to-nodes)<br>
 2\. [File formats](#file-formats)<br>
 &emsp;2.1\. [Load and save large data files in the background](#load-and-save-large-data-files-in-the-background)<br>
 &emsp;2.2\. [Store data field after field, with Apache Parquet as a new format](#store-data-field-after-field-with-apache-parquet-as-a-new-format)<br>
@@ -42,7 +43,8 @@ After [Version 0.3.3](Whats-New-0.3.3)
 6\. [2D](#2d)<br>
 &emsp;6.1\. [Add a node that draws thousands of Y-sorted sprites](#add-a-node-that-draws-thousands-of-y-sorted-sprites)<br>
 7\. [TileMaps](#tilemaps)<br>
-&emsp;7.1\. [Share `TileMapLayer` cells and path graphs as resources](#share-tilemaplayer-cells-and-path-graphs-as-resources)<br>
+&emsp;7.1\. [Share painted tile cells between `TileMapLayer` nodes](#share-painted-tile-cells-between-tilemaplayer-nodes)<br>
+&emsp;7.2\. [Add a path graph node for free paths in 2D](#add-a-path-graph-node-for-free-paths-in-2d)<br>
 8\. [Navigation](#navigation)<br>
 &emsp;8.1\. [Add a data-oriented `Graph` with pathfinding algorithms](#add-a-data-oriented-graph-with-pathfinding-algorithms)<br>
 9\. [Physics (2D and 3D)](#physics-2d-and-3d)<br>
@@ -403,7 +405,7 @@ Support for OpenStreetMap data ([data usage](https://www.openstreetmap.de/nutzen
 
 A calendar and clock control (and a dialog), like `ColorPicker` and `ColorPickerButton`, for `DateTime` values, also usable in the Inspector.
 
-- Issue: [#943](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/943)
+- Part of the `DateTime` feature: [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920)
 
 ### Add a chart control that draws data points as a graph
 

@@ -7,12 +7,66 @@
 One duration, such as 4 hours or 2.4 ms.
 
 <!-- toc -->
+**Contents**
+
+1\. [Responsibility](#responsibility)<br>
+2\. [Description](#description)<br>
+3\. [Constructors](#constructors)<br>
+4\. [Properties](#properties)<br>
+5\. [Methods](#methods)<br>
+6\. [Operators](#operators)<br>
+7\. [Property Descriptions](#property-descriptions)<br>
+&emsp;7.1\. [days](#days)<br>
+&emsp;7.2\. [hours](#hours)<br>
+&emsp;7.3\. [microseconds](#microseconds)<br>
+&emsp;7.4\. [milliseconds](#milliseconds)<br>
+&emsp;7.5\. [minutes](#minutes)<br>
+&emsp;7.6\. [seconds](#seconds)<br>
+&emsp;7.7\. [total_days](#total_days)<br>
+&emsp;7.8\. [total_hours](#total_hours)<br>
+&emsp;7.9\. [total_microseconds](#total_microseconds)<br>
+&emsp;7.10\. [total_milliseconds](#total_milliseconds)<br>
+&emsp;7.11\. [total_minutes](#total_minutes)<br>
+&emsp;7.12\. [total_seconds](#total_seconds)<br>
+8\. [Method Descriptions](#method-descriptions)<br>
+&emsp;8.1\. [add_days](#add_days)<br>
+&emsp;8.2\. [add_hours](#add_hours)<br>
+&emsp;8.3\. [add_microseconds](#add_microseconds)<br>
+&emsp;8.4\. [add_milliseconds](#add_milliseconds)<br>
+&emsp;8.5\. [add_minutes](#add_minutes)<br>
+&emsp;8.6\. [add_seconds](#add_seconds)<br>
+&emsp;8.7\. [format](#format)<br>
+&emsp;8.8\. [from_days](#from_days)<br>
+&emsp;8.9\. [from_hours](#from_hours)<br>
+&emsp;8.10\. [from_microseconds](#from_microseconds)<br>
+&emsp;8.11\. [from_milliseconds](#from_milliseconds)<br>
+&emsp;8.12\. [from_minutes](#from_minutes)<br>
+&emsp;8.13\. [from_seconds](#from_seconds)<br>
+&emsp;8.14\. [from_text](#from_text)<br>
+&emsp;8.15\. [subtract_days](#subtract_days)<br>
+&emsp;8.16\. [subtract_hours](#subtract_hours)<br>
+&emsp;8.17\. [subtract_microseconds](#subtract_microseconds)<br>
+&emsp;8.18\. [subtract_milliseconds](#subtract_milliseconds)<br>
+&emsp;8.19\. [subtract_minutes](#subtract_minutes)<br>
+&emsp;8.20\. [subtract_seconds](#subtract_seconds)<br>
+&emsp;8.21\. [to_text](#to_text)<br>
+9\. [Decisions](#decisions)<br>
+&emsp;9.1\. [How do I create a duration?](#how-do-i-create-a-duration)<br>
+&emsp;9.2\. [How do I read a duration?](#how-do-i-read-a-duration)<br>
+&emsp;9.3\. [How is the whole value called?](#how-is-the-whole-value-called)<br>
+&emsp;9.4\. [How do I get my own text format?](#how-do-i-get-my-own-text-format)<br>
+&emsp;9.5\. [What does my own format show for a negative duration?](#what-does-my-own-format-show-for-a-negative-duration)<br>
+&emsp;9.6\. [How do I use a TimeSpan of .NET in C#?](#how-do-i-use-a-timespan-of-net-in-c)<br>
+&emsp;9.7\. [How do I change a duration?](#how-do-i-change-a-duration)<br>
+&emsp;9.8\. [What happens with a duration of another object?](#what-happens-with-a-duration-of-another-object)<br>
+&emsp;9.9\. [What happens with an invalid number?](#what-happens-with-an-invalid-number)<br>
+&emsp;9.10\. [How does a text become a duration again?](#how-does-a-text-become-a-duration-again)
 <!-- /toc -->
 
 ## Responsibility
 
 - **Does:** holds one duration: create, calculate, compare, read, show as text.
-- **Does not:** hold a point in time (that is `DateTime`, [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920)), measure (`Stopwatch`, [#942](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942)) or let a player pick a duration (`TimeSpanPicker`, [#971](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/971)).
+- **Does not:** hold a point in time (that is `DateTime`, [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920)), measure (`Stopwatch`, [#942](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942)) or let a player pick a duration (`TimeSpanPicker`, [#966](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/966)).
 - **Used by:** scripts, the inspector, `DateTime`, `Stopwatch`.
 - **Data model:** [#972](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/972), one `int64_t` with microseconds.
 

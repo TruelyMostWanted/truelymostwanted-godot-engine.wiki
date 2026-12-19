@@ -252,7 +252,8 @@ Sometimes the person is away for a few hours or a night, or a run is meant to be
 - Asks back when the question is unclear, instead of guessing.
 - Walks the same chain, issue by issue. Nothing is skipped because nobody watches.
 - Looks ahead before each freeze: what is usual in other engines and C#, what is practical, what a careless user does, what is missing. Every gap is the next question.
-- Turns a neighbour idea into its own feature. Example: the duration `TimeSpan` ([#966](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/966)) led to the control `TimeSpanPicker` ([#971](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/971)).
+- Keeps an API and its UI in one feature. Example: the duration `TimeSpan` and its control `TimeSpanPicker` ([#966](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/966)).
+- Turns any other neighbour idea into its own feature. Example: `Stopwatch` ([#942](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942)).
 
 **What it never does**
 
