@@ -260,7 +260,7 @@ Notes and diagrams: [Audio speakers and video textures](Planned-Version-0.4.0-Sp
 
 ### Add an `AudioStreamPlayerServer` to manage all players
 
-An own singleton, next to `AudioMixerServer`, to find and control every `AudioStreamPlayer`, `AudioStreamPlayer2D` and `AudioStreamPlayer3D` in the scene from one place. It also runs `AudioCommand`s on them.
+A singleton of its own, next to `AudioMixerServer`, to find and control every `AudioStreamPlayer`, `AudioStreamPlayer2D` and `AudioStreamPlayer3D` in the scene from one place. It also runs `AudioCommand`s on them.
 
 ### Add `AudioStreamTransition` for changes between streams
 
