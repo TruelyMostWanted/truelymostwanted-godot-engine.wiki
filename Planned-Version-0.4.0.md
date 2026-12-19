@@ -48,6 +48,7 @@ After [Version 0.3.4](Planned-Version-0.3.4)
 &emsp;7.5\. [Add MIDI output to devices](#add-midi-output-to-devices)<br>
 &emsp;7.6\. [Add `AudioSpectrumTexture` for live spectrum and waveform textures](#add-audiospectrumtexture-for-live-spectrum-and-waveform-textures)<br>
 &emsp;7.7\. [Let one `AudioStreamPlayer` play through many speakers](#let-one-audiostreamplayer-play-through-many-speakers)<br>
+&emsp;7.8\. [Add an `AudioStreamPlayerServer` to manage all players](#add-an-audiostreamplayerserver-to-manage-all-players)<br>
 8\. [Video](#video)<br>
 &emsp;8.1\. [Stream a video into a `DrawableTexture2D`](#stream-a-video-into-a-drawabletexture2d)<br>
 9\. [GUI](#gui)<br>
@@ -255,6 +256,14 @@ Idea, concept open. Counterpart of `AudioWaveformTexture`: a live data texture 1
 An `AudioStreamPlayer` can have N speakers that deliver positional audio in 2D and 3D: 1 decoder, N outputs.
 
 Notes and diagrams: [Audio speakers and video textures](Planned-Version-0.4.0-Speakers-And-Video-Textures)
+
+### Add an `AudioStreamPlayerServer` to manage all players
+
+One singleton to find and control every `AudioStreamPlayer`, `AudioStreamPlayer2D` and `AudioStreamPlayer3D` in the scene from one place. It also runs `AudioCommand`s on them.
+
+**Open question:**
+
+- Own singleton, or part of `AudioMixerServer`, which already runs `AudioCommand`s on its global channels?
 
 ## Video
 
