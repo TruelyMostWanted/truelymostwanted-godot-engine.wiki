@@ -41,15 +41,15 @@ After [Version 0.3.4](Planned-Version-0.3.4)
 &emsp;6.3\. [Add `TexturePath2D` and `TexturePath3D` for a texture band along a path](#add-texturepath2d-and-texturepath3d-for-a-texture-band-along-a-path)<br>
 &emsp;6.4\. [Add recording of GIF and WebM in the editor and at runtime](#add-recording-of-gif-and-webm-in-the-editor-and-at-runtime)<br>
 7\. [Audio](#audio)<br>
-&emsp;7.1\. [Add a mute button node for games](#add-a-mute-button-node-for-games)<br>
-&emsp;7.2\. [Add a `Pad` base class and `AudioStreamPad` for soundboards](#add-a-pad-base-class-and-audiostreampad-for-soundboards)<br>
-&emsp;7.3\. [Add a `CallablePad` that calls functions](#add-a-callablepad-that-calls-functions)<br>
-&emsp;7.4\. [Add playback of `.mid` files](#add-playback-of-mid-files)<br>
-&emsp;7.5\. [Add MIDI output to devices](#add-midi-output-to-devices)<br>
-&emsp;7.6\. [Add `AudioSpectrumTexture` for live spectrum and waveform textures](#add-audiospectrumtexture-for-live-spectrum-and-waveform-textures)<br>
-&emsp;7.7\. [Let one `AudioStreamPlayer` play through many speakers](#let-one-audiostreamplayer-play-through-many-speakers)<br>
-&emsp;7.8\. [Add an `AudioStreamPlayerServer` to manage all players](#add-an-audiostreamplayerserver-to-manage-all-players)<br>
-&emsp;7.9\. [Add `AudioStreamTransition` for changes between streams](#add-audiostreamtransition-for-changes-between-streams)<br>
+&emsp;7.1\. [Add an `AudioStreamPlayerServer` to manage all players](#add-an-audiostreamplayerserver-to-manage-all-players)<br>
+&emsp;7.2\. [Add `AudioStreamTransition` for changes between streams](#add-audiostreamtransition-for-changes-between-streams)<br>
+&emsp;7.3\. [Let one `AudioStreamPlayer` play through many speakers](#let-one-audiostreamplayer-play-through-many-speakers)<br>
+&emsp;7.4\. [Add `AudioSpectrumTexture` for live spectrum and waveform textures](#add-audiospectrumtexture-for-live-spectrum-and-waveform-textures)<br>
+&emsp;7.5\. [Add a mute button node for games](#add-a-mute-button-node-for-games)<br>
+&emsp;7.6\. [Add a `Pad` base class and `AudioStreamPad` for soundboards](#add-a-pad-base-class-and-audiostreampad-for-soundboards)<br>
+&emsp;7.7\. [Add a `CallablePad` that calls functions](#add-a-callablepad-that-calls-functions)<br>
+&emsp;7.8\. [Add playback of `.mid` files](#add-playback-of-mid-files)<br>
+&emsp;7.9\. [Add MIDI output to devices](#add-midi-output-to-devices)<br>
 8\. [Video](#video)<br>
 &emsp;8.1\. [Stream a video into a `DrawableTexture2D`](#stream-a-video-into-a-drawabletexture2d)<br>
 9\. [GUI](#gui)<br>
@@ -221,6 +221,39 @@ Idea, concept open. Record the viewport as GIF and as WebM. WebM can use libvpx 
 
 ## Audio
 
+### Add an `AudioStreamPlayerServer` to manage all players
+
+A singleton of its own, next to `AudioMixerServer`, to find and control every `AudioStreamPlayer`, `AudioStreamPlayer2D` and `AudioStreamPlayer3D` in the scene from one place. It also runs `AudioCommand`s on them.
+
+### Add `AudioStreamTransition` for changes between streams
+
+Idea, concept open. A resource that describes how an `AudioStreamPlayer` changes from one stream to the next: cut, crossfade, or fade out and then fade in, with a duration.
+
+It is an alternative to `AudioStreamInteractive`, which already has the base: clips inside one stream and a table of transitions between them, with fades counted in beats. Its presentation is hard to work with, so the new one should be easier to read and set up.
+
+**Open questions:**
+
+- How are the transitions shown and edited?
+- Can it reuse the fade code of `AudioStreamInteractive`?
+- Is there also a resource with rules for "from this stream to that stream" and a default?
+
+### Let one `AudioStreamPlayer` play through many speakers
+
+An `AudioStreamPlayer` can have N speakers that deliver positional audio in 2D and 3D: 1 decoder, N outputs.
+
+Notes and diagrams: [Audio speakers and video textures](Planned-Version-0.4.0-Speakers-And-Video-Textures)
+
+### Add `AudioSpectrumTexture` for live spectrum and waveform textures
+
+Idea, concept open. Counterpart of `AudioWaveformTexture`: a live data texture 1 px high and N px wide, built on `AudioEffectSpectrumAnalyzer` (reuse first).
+
+- Spectrum mode: each pixel is the loudness 0..1 of one frequency band, low to high, on a log range (e.g. 20 Hz to 16 kHz).
+- Waveform (oscilloscope) mode: each pixel is a sample of the current wave.
+- Source: an audio bus, or a single `AudioStreamPlayer` (e.g. a radio in the level).
+- Settings: band count, frequency range, smoothing on rise and fall.
+- Shader templates: bars (fill where `UV.y` is below the loudness) and an electric line (a bright band around 0.5 plus loudness, with glow and noise). Mirror and colour by frequency in the shader.
+- Platforms: the web export plays audio as samples by default and bus effects may not run there; the concept checks this first.
+
 ### Add a mute button node for games
 
 The "Mute Game" toggle of the Godot 4.5 editor as a `Control` node for games: one button that mutes and unmutes an audio bus (default: Master) and shows its state, next to the existing audio bus slider.
@@ -240,39 +273,6 @@ Idea, concept open. Play `.mid` files. Priority: high. Needs a SoundFont synthes
 ### Add MIDI output to devices
 
 Idea, concept open. Send MIDI to devices. Priority: medium. MIDI input exists as `InputEventMIDI`; output to devices is missing.
-
-### Add `AudioSpectrumTexture` for live spectrum and waveform textures
-
-Idea, concept open. Counterpart of `AudioWaveformTexture`: a live data texture 1 px high and N px wide, built on `AudioEffectSpectrumAnalyzer` (reuse first).
-
-- Spectrum mode: each pixel is the loudness 0..1 of one frequency band, low to high, on a log range (e.g. 20 Hz to 16 kHz).
-- Waveform (oscilloscope) mode: each pixel is a sample of the current wave.
-- Source: an audio bus, or a single `AudioStreamPlayer` (e.g. a radio in the level).
-- Settings: band count, frequency range, smoothing on rise and fall.
-- Shader templates: bars (fill where `UV.y` is below the loudness) and an electric line (a bright band around 0.5 plus loudness, with glow and noise). Mirror and colour by frequency in the shader.
-- Platforms: the web export plays audio as samples by default and bus effects may not run there; the concept checks this first.
-
-### Let one `AudioStreamPlayer` play through many speakers
-
-An `AudioStreamPlayer` can have N speakers that deliver positional audio in 2D and 3D: 1 decoder, N outputs.
-
-Notes and diagrams: [Audio speakers and video textures](Planned-Version-0.4.0-Speakers-And-Video-Textures)
-
-### Add an `AudioStreamPlayerServer` to manage all players
-
-A singleton of its own, next to `AudioMixerServer`, to find and control every `AudioStreamPlayer`, `AudioStreamPlayer2D` and `AudioStreamPlayer3D` in the scene from one place. It also runs `AudioCommand`s on them.
-
-### Add `AudioStreamTransition` for changes between streams
-
-Idea, concept open. A resource that describes how an `AudioStreamPlayer` changes from one stream to the next: cut, crossfade, or fade out and then fade in, with a duration.
-
-It is an alternative to `AudioStreamInteractive`, which already has the base: clips inside one stream and a table of transitions between them, with fades counted in beats. Its presentation is hard to work with, so the new one should be easier to read and set up.
-
-**Open questions:**
-
-- How are the transitions shown and edited?
-- Can it reuse the fade code of `AudioStreamInteractive`?
-- Is there also a resource with rules for "from this stream to that stream" and a default?
 
 ## Video
 
