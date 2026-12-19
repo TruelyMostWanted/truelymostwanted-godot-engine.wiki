@@ -358,7 +358,9 @@ Two classes:
 
 ### Increase collision layers from 32 to 64
 
-Collision layers and masks with 64 bits instead of 32, with 64 named physics layers and a 64-button grid in the Inspector. The concept measures the cost first: the layer test is one bitwise AND either way, but the value type changes in the physics servers, in both physics engines, in saved scenes and in the C# and GDExtension bindings. Expected | Measured goes into the concept before any change.
+**On hold:** 32 layers stay. No game of mine is full, about 72 files would have to follow every Godot update, and C# code with `uint` masks would no longer build. The guide [Collision Layers](Collision-Layers) shows how to get by with 32.
+
+The idea was: collision layers and masks with 64 bits instead of 32, with 64 named physics layers and a 64-button grid in the Inspector. The concept measures the cost first: the layer test is one bitwise AND either way, but the value type changes in the physics servers, in both physics engines, in saved scenes and in the C# and GDExtension bindings. Expected | Measured goes into the concept before any change.
 
 - Issue: [#945](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/945)
 
@@ -459,7 +461,7 @@ An idea: a `ResponsiveContainer` with rules by width, aspect ratio and safe area
 
 A toast queue: a stack of short messages with icon, color, lifetime, deduplication and a maximum count, responsive (between HUD blocks, or below them on mobile). A game built this itself. The suggestion:
 
-- A `NotificationServer` and a `NotificationStack` control: queue, priorities, rate limit.
+- A `ToastServer` and a control that shows the stack: queue, priorities, rate limit. Notifications of the device are another feature ([#1115](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1115)).
 - Accessibility: optionally read out via TTS, compatible with subtitles.
 - `AchievementPopup` ([Achievements](Achievements)) uses the same queue, so popups and toasts do not overlap.
 - Issue: [#939](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/939)
