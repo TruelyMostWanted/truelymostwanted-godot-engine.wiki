@@ -1,0 +1,350 @@
+# Broadcast Events
+
+> **Status:** 🟡 Planned · Docs: [##1073](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/#1073) · Version: 0.4.0
+
+`EventServer` tells everyone who listens that something happened, without sender and listener knowing each other. This page builds an arena: enemies give points, a bar shows the health of the boss, and a quest from a file counts. Every name is explained in [[Class-EventServer]]. To call a function by name and get an answer, see [[Callable-Server]].
+
+<!-- toc -->
+**Contents**
+
+1\. [When to use it](#when-to-use-it)<br>
+2\. [Where you see it](#where-you-see-it)<br>
+3\. [Data model and files](#data-model-and-files)<br>
+4\. [Use it](#use-it)<br>
+&emsp;4.1\. [1. Send an event](#1-send-an-event)<br>
+&emsp;4.2\. [2. Listen to it](#2-listen-to-it)<br>
+&emsp;4.3\. [3. Listen to one sender](#3-listen-to-one-sender)<br>
+&emsp;4.4\. [4. Hear everything](#4-hear-everything)<br>
+&emsp;4.5\. [5. Wait for an event from a file](#5-wait-for-an-event-from-a-file)<br>
+&emsp;4.6\. [6. Protect yourself from typos](#6-protect-yourself-from-typos)<br>
+&emsp;4.7\. [7. See what ran](#7-see-what-ran)<br>
+&emsp;4.8\. [8. Send from a thread](#8-send-from-a-thread)<br>
+&emsp;4.9\. [9. Put an enemy back into a pool](#9-put-an-enemy-back-into-a-pool)<br>
+&emsp;4.10\. [When something goes wrong](#when-something-goes-wrong)<br>
+&emsp;4.11\. [C++ (GDExtension)](#c-gdextension)<br>
+5\. [Example](#example)<br>
+6\. [Further](#further)<br>
+7\. [Measurements](#measurements)
+<!-- /toc -->
+
+## When to use it
+
+| Your game | Take |
+|---|---|
+| One object follows another one that it knows | A signal |
+| A few events that never change | An autoload with signals. The script editor finds a wrong name while you write. |
+| Names from files or mods, one listener for everything, or senders that come and go | `EventServer` |
+| You want an answer | `CallableServer` |
+
+## Where you see it
+
+In the arena, score, quest, boss bar and message each react on their own. The goblin knows none of them:
+
+![Sketch of the arena before and after two events: score, quest, boss bar and message have changed](images/Broadcast-Events/game-arena.png)
+
+The tab "Events" of the debugger shows what ran:
+
+![Sketch of the Events tab: recording, filtered, filter without a hit, too many events and empty](images/Broadcast-Events/debugger-events.png)
+
+<!-- chapter 3: screenshot images/Broadcast-Events/events-tab.png -->
+
+## Data model and files
+
+An event has a sender, a name and one value, the payload. Events and listeners are never saved. Only the list of names from step 6 is in `project.godot`:
+
+```ini
+[application]
+
+events/declared_names=PackedStringArray("boss/health_changed", "enemy/defeated", "player/healed", "quest/advanced", "wave/started")
+```
+
+## Use it
+
+### 1. Send an event
+
+The enemy sends its points. If nobody listens, nothing happens.
+
+**GDScript**
+```gdscript
+# enemy.gd
+extends CharacterBody2D
+
+func die() -> void:
+	EventServer.emit(self, &"enemy/defeated", 10)
+	queue_free()
+```
+
+**C#**
+```csharp
+// Enemy.cs
+using Godot;
+
+public partial class Enemy : CharacterBody2D
+{
+    public void Die()
+    {
+        EventServer.Emit(this, "enemy/defeated", 10);
+        QueueFree();
+    }
+}
+```
+
+### 2. Listen to it
+
+A listener has three parameters: who, what, and the value. Give the value the type you expect.
+
+```gdscript
+# score.gd
+extends Label
+
+var points := 0
+
+func _ready() -> void:
+	EventServer.add_listener(&"enemy/defeated", _on_enemy_defeated)
+
+func _on_enemy_defeated(sender: Object, event: StringName, payload: int) -> void:
+	points += payload
+	text = str(points)
+```
+
+```csharp
+// Score.cs
+using Godot;
+
+public partial class Score : Label
+{
+    private int _points;
+
+    public override void _Ready()
+    {
+        EventServer.AddListener("enemy/defeated", Callable.From<GodotObject, StringName, int>(OnEnemyDefeated));
+    }
+
+    private void OnEnemyDefeated(GodotObject sender, StringName eventName, int payload)
+    {
+        _points += payload;
+        Text = _points.ToString();
+    }
+}
+```
+
+When the label is freed, it stops listening by itself.
+
+### 3. Listen to one sender
+
+Two trolls send `boss/health_changed`. The bar follows only its own:
+
+```gdscript
+# boss_bar.gd
+extends ProgressBar
+
+@export var boss: Node
+
+func _ready() -> void:
+	EventServer.add_listener(&"boss/health_changed", _on_health_changed, boss)
+
+func _on_health_changed(sender: Object, event: StringName, payload: int) -> void:
+	value = payload
+```
+
+```csharp
+// BossBar.cs
+using Godot;
+
+public partial class BossBar : ProgressBar
+{
+    [Export] public Node Boss { get; set; }
+
+    public override void _Ready()
+    {
+        EventServer.AddListener("boss/health_changed", Callable.From<GodotObject, StringName, int>(OnHealthChanged), Boss);
+    }
+
+    private void OnHealthChanged(GodotObject sender, StringName eventName, int payload)
+    {
+        Value = payload;
+    }
+}
+```
+
+If `boss` is empty in the inspector, the bar hears every troll. To hear everything one object reports, whatever the name:
+
+```gdscript
+EventServer.add_sender_listener(boss, _on_boss_event)
+```
+
+```csharp
+EventServer.AddSenderListener(Boss, Callable.From<GodotObject, StringName, Variant>(OnBossEvent));
+```
+
+### 4. Hear everything
+
+A message line or a log takes the signal. It comes after the listeners of an event.
+
+```gdscript
+func _ready() -> void:
+	EventServer.event_emitted.connect(_on_event_emitted)
+
+func _on_event_emitted(sender: Object, event: StringName, payload: Variant) -> void:
+	print(event, " ", payload)  # enemy/defeated 10
+```
+
+```csharp
+public override void _Ready()
+{
+    EventServer.EventEmitted += OnEventEmitted;
+}
+
+public override void _ExitTree()
+{
+    EventServer.EventEmitted -= OnEventEmitted;
+}
+
+private void OnEventEmitted(GodotObject sender, StringName eventName, Variant payload)
+{
+    GD.Print(eventName, " ", payload);  // enemy/defeated 10
+}
+```
+
+### 5. Wait for an event from a file
+
+A quest file says what to count: `{"event": "enemy/defeated", "count": 3}`. The script does not have to know the name. When the quest is done, it removes its listener and sends an event itself.
+
+```gdscript
+# quest.gd
+extends Node
+
+var event_name: StringName
+var left := 0
+
+func start(data: Dictionary) -> void:
+	event_name = data["event"]
+	left = data["count"]
+	EventServer.add_listener(event_name, _on_event)
+
+func _on_event(sender: Object, event: StringName, payload: Variant) -> void:
+	left -= 1
+	if left == 0:
+		EventServer.remove_listener(event_name, _on_event)
+		EventServer.emit(self, &"quest/advanced")
+```
+
+```csharp
+// Quest.cs
+using Godot;
+
+public partial class Quest : Node
+{
+    private StringName _eventName;
+    private int _left;
+
+    public void Start(Godot.Collections.Dictionary data)
+    {
+        _eventName = data["event"].AsStringName();
+        _left = data["count"].AsInt32();
+        EventServer.AddListener(_eventName, Callable.From<GodotObject, StringName, Variant>(OnEvent));
+    }
+
+    private void OnEvent(GodotObject sender, StringName eventName, Variant payload)
+    {
+        _left--;
+        if (_left == 0)
+        {
+            EventServer.RemoveListener(_eventName, Callable.From<GodotObject, StringName, Variant>(OnEvent));
+            EventServer.Emit(this, "quest/advanced");
+        }
+    }
+}
+```
+
+`quest/advanced` runs at once, before the next listener of `enemy/defeated`.
+
+### 6. Protect yourself from typos
+
+Open Project Settings, Application, Events and write down your names:
+
+![Sketch of the project settings with five declared names, and empty](images/Broadcast-Events/project-settings-events.png)
+
+The script editor now suggests them in GDScript:
+
+![Sketch of the completion in emit and add_listener, the parameter hint, and no list without declared names](images/Broadcast-Events/script-editor-completion.png)
+
+A name that is not in the list gives one warning with the closest name. The event still arrives. An exported release game does not check.
+
+### 7. See what ran
+
+1. Run the game and open the tab "Events" of the debugger.
+2. Press Record.
+3. Type a part of an event or a sender into the filter.
+
+| You see | It means |
+|---|---|
+| No row | The event was never sent. |
+| A grey row with 0 listeners | Nobody listened in time. |
+| A yellow name | The name is not in your list. |
+
+Listeners of the signal from step 4 are not counted.
+
+### 8. Send from a thread
+
+Call `emit()` in the thread. Listeners run on the main thread at the end of the frame, so they may change the scene.
+
+```gdscript
+WorkerThreadPool.add_task(func() -> void:
+	var level := load("res://level_2.tscn")
+	EventServer.emit(null, &"level/loaded", level))
+```
+
+```csharp
+WorkerThreadPool.AddTask(Callable.From(() =>
+{
+    var level = GD.Load("res://level_2.tscn");
+    EventServer.Emit(null, "level/loaded", level);
+}));
+```
+
+### 9. Put an enemy back into a pool
+
+An object in a pool is never freed, so it goes on listening. Remove its listeners:
+
+```gdscript
+EventServer.remove_all_listeners(enemy)
+```
+
+```csharp
+EventServer.RemoveAllListeners(enemy);
+```
+
+### When something goes wrong
+
+The game goes on in each case.
+
+| What you do | What happens |
+|---|---|
+| Add the same listener twice | An error. It is still called once. `has_listener()` tells whether it is there. |
+| Send a text, the listener wants an `int` | An error with the event and the function. The others still hear it. |
+| Use an empty name | An error, nothing is sent or added. |
+| Two listeners send each other's event | An error after 64 events inside each other. The last one is not sent. |
+| Use a C# lambda with local variables | It stays after its node is freed. Remove it yourself, or use a method. |
+
+![Sketch of the errors in the debugger: typo, wrong type, endless loop and added twice](images/Broadcast-Events/debugger-errors.png)
+
+### C++ (GDExtension)
+
+<!-- chapter 3: example with EventServer::get_singleton() -->
+
+## Example
+
+<!-- chapter 3: link to the folder broadcast-events in the test project -->
+
+## Further
+
+- Works on Windows, Linux, macOS, Android, iOS and the web, also without threads.
+- An `Array`, `Dictionary` or object as payload is not copied: what one listener changes, the next one sees.
+- Several values: send a `Dictionary`, such as `{"id": 7, "gold": 30}`.
+- Related: [[Callable-Server]], [[Commands]]
+- Issue: #921
+
+## Measurements
+
+<!-- chapter 3: ten listeners against ten signal connections -->
