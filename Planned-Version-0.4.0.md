@@ -252,6 +252,20 @@ Thousands of units drawn like tiles: one node that draws many sprites from atlas
 - All other quadrants follow from it in every direction. One step to the right (+X) raises `x` of the quadrant coordinates by 1, one step down (+Y) raises `y` by 1. The position (450, 100) is in quadrant (1, 0).
 - The coordinate system is configurable as for tile maps: swap X and Y, flip X, flip Y ([Tile set coordinate axes](TileSet-Coordinate-Axes)).
 - Same calls as on `TileMapLayer`: turn one quadrant or a range of quadrants on or off, get the quadrant at a position and the rectangle of a quadrant.
+- A sprite belongs to the quadrant its origin is in. A large sprite may reach over the edge; it is hidden as a whole, never cut off. The visibility check uses its full image size.
+
+**Sprites in a resource:** a new resource, working name `SpriteSet`, lists what the node can draw. Several nodes can share it. It works like a `TileSet`, but without a grid: a person, an elephant and a mouse each keep their own size.
+
+- An entry has a fixed id and a name. It is a single image, a region of a sheet, or animated with the existing `SpriteFrames` (several named animations such as `idle` and `walk`).
+- Each entry has its own size, origin, Y-sort point and an optional material. The origin is where the figure stands (its feet), so figures of different sizes stand on the same ground line and sort correctly.
+- The node stores only a few values per sprite: position, entry, animation, start time, flip and color.
+- Images of different sizes can be packed into one shared atlas. Y-sort mixes the textures, and every texture change costs a draw call. The gain has to be measured.
+
+**Drawing in the editor:** a dock like the one for tile maps shows the entries with a preview, animated ones play.
+
+- I select an entry and place it at any position in the 2D view, with an optional snap to a grid.
+- Select, move and delete sprites; a brush scatters several entries at random, for example trees and stones.
+- The same works in code while the game runs.
 
 ## TileMaps
 
