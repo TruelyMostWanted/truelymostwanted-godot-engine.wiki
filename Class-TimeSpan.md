@@ -167,6 +167,8 @@ The whole duration in seconds, with fractions. 90 minutes give `5400.0`. Read-on
 
 The duration as text in your own format, with the letters of C#: 4 hours with `"hh:mm"` give `04:00`, a lap time with `"mm:ss.fff"` gives `01:23.456`. A backslash before `:` and `.` is allowed and changes nothing. On invalid input such as `"hh:xx"`: an error in the console, returns the fixed text of `str()`.
 
+In C#: `ToString("hh:mm")`.
+
 ### from_days
 `TimeSpan` **from_days**(days: `float`) static
 
