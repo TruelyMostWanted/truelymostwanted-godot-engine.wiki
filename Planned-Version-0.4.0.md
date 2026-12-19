@@ -47,6 +47,7 @@ After [Version 0.3.4](Planned-Version-0.3.4)
 &emsp;7.4\. [Add playback of `.mid` files](#add-playback-of-mid-files)<br>
 &emsp;7.5\. [Add MIDI output to devices](#add-midi-output-to-devices)<br>
 &emsp;7.6\. [Add `AudioSpectrumTexture` for live spectrum and waveform textures](#add-audiospectrumtexture-for-live-spectrum-and-waveform-textures)<br>
+&emsp;7.7\. [Add speakers for audio buses and textures for videos](#add-speakers-for-audio-buses-and-textures-for-videos)<br>
 8\. [GUI](#gui)<br>
 &emsp;8.1\. [Add a date and time picker control](#add-a-date-and-time-picker-control)<br>
 &emsp;8.2\. [Add named color tokens with light, dark and high-contrast variants](#add-named-color-tokens-with-light-dark-and-high-contrast-variants)<br>
@@ -246,6 +247,15 @@ Idea, concept open. Counterpart of `AudioWaveformTexture`: a live data texture 1
 - Settings: band count, frequency range, smoothing on rise and fall.
 - Shader templates: bars (fill where `UV.y` is below the loudness) and an electric line (a bright band around 0.5 plus loudness, with glow and noise). Mirror and colour by frequency in the shader.
 - Platforms: the web export plays audio as samples by default and bus effects may not run there; the concept checks this first.
+
+### Add speakers for audio buses and textures for videos
+
+Idea, concept open. One player, many outputs:
+
+- **1 player, N speakers:** `AudioSpeaker`, `AudioSpeaker2D` and `AudioSpeaker3D` put out the mix of an audio bus at their own position, for example 6 speakers in a club.
+- **1 player, 1 texture, N usages:** `VideoStreamPlayer` writes into a `target_texture` that many materials, sprites and controls can show.
+
+Notes and diagrams: [Audio speakers and video textures](Planned-Version-0.4.0-Speakers-And-Video-Textures)
 
 ## GUI
 
