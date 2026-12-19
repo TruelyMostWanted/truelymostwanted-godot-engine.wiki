@@ -1,6 +1,6 @@
 # Dates and Times
 
-> **Status:** 🟡 Planned · Docs: [#998](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/998) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Docs: [#998](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/998) · Version: 0.4.0
 
 A `DateTime` holds one moment, such as 24 December 2026 at 18:30. This page builds a guild event: it has a start, a countdown and a menu where the player picks the date. Every name is explained in [[Class-DateTime]], [[Class-DateTimePicker]], [[Class-DateTimePickerButton]] and [[Class-DateTimeDialog]]. For durations, see [[Durations]].
 
@@ -68,7 +68,7 @@ using Godot;
 
 public partial class GuildEvent : Node
 {
-    [Export] public Godot.DateTime StartsAt { get; set; } = new Godot.DateTime(2026, 12, 24, 18, 30, 0);
+    [Export] public Godot.DateTime StartsAt { get; set; } = new Godot.DateTime(year: 2026, month: 12, day: 24, hour: 18, minute: 30, second: 0);
 }
 ```
 
@@ -79,7 +79,7 @@ var season_end := DateTime.from_parts(2026, 12, 31, 23, 0, 0, DateTime.UTC)
 ```
 
 ```csharp
-var seasonEnd = Godot.DateTime.FromParts(2026, 12, 31, 23, 0, 0, Godot.DateTime.Utc);
+var seasonEnd = Godot.DateTime.FromParts(year: 2026, month: 12, day: 31, hour: 23, minute: 0, second: 0, offsetMinutes: Godot.DateTime.Utc);
 ```
 
 A date set in the inspector is one moment, the same on every device. One exception: if it equals the default in the script, the scene does not save it, and every device works out the default in its own local time. If that matters, write the default as text with its zone: `@export var starts_at := DateTime("2026-12-24T17:30:00Z")`.
@@ -102,7 +102,7 @@ public override void _Process(double delta)
     {
         return;  // The event has started.
     }
-    _label.Text = $"{left.Days} days, {left.ToString("hh:mm:ss")}";
+    _label.Text = $"{left.Days} days, {left.ToString(format: "hh:mm:ss")}";
 }
 ```
 
@@ -120,12 +120,12 @@ print(starts_at.format("HH:mm", DateTime.UTC))          # 17:30
 ```
 
 ```csharp
-GD.Print(StartsAt);                                         // 2026-12-24T18:30:00+01:00
-GD.Print(StartsAt.Hour);                                    // 18
-GD.Print(StartsAt.Weekday == Time.Weekday.Thursday);        // True
-GD.Print(StartsAt.ToString("dddd, d MMMM yyyy, HH:mm"));    // Thursday, 24 December 2026, 18:30
-GD.Print(StartsAt.ToString("MMMM d, h:mm tt"));             // December 24, 6:30 PM
-GD.Print(StartsAt.ToString("HH:mm", Godot.DateTime.Utc));   // 17:30
+GD.Print(StartsAt);                                                               // 2026-12-24T18:30:00+01:00
+GD.Print(StartsAt.Hour);                                                          // 18
+GD.Print(StartsAt.Weekday == (int)Time.Weekday.Thursday);                         // True
+GD.Print(StartsAt.ToString(format: "dddd, d MMMM yyyy, HH:mm"));                  // Thursday, 24 December 2026, 18:30
+GD.Print(StartsAt.ToString(format: "MMMM d, h:mm tt"));                           // December 24, 6:30 PM
+GD.Print(StartsAt.ToString(format: "HH:mm", offsetMinutes: Godot.DateTime.Utc));  // 17:30
 ```
 
 - `HH` is 18, `hh` is 06. `MM` is the month, `mm` the minute.
@@ -142,8 +142,8 @@ starts_at.change_date(2027, 3, 31)  # 31 March 2027, 20:30
 
 ```csharp
 Godot.DateTime moved = StartsAt;
-moved.Hour = 20;                 // 24 December, 20:30
-moved.ChangeDate(2027, 3, 31);   // 31 March 2027, 20:30
+moved.Hour = 20;                                  // 24 December, 20:30
+moved.ChangeDate(year: 2027, month: 3, day: 31);  // 31 March 2027, 20:30
 StartsAt = moved;
 ```
 
@@ -157,9 +157,9 @@ starts_at += TimeSpan.from_hours(24)  # exactly 24 hours
 
 ```csharp
 Godot.DateTime next = StartsAt;
-next.AddDays(1);    // tomorrow, 18:30, also when the clocks change
-next.AddMonths(1);  // 31 January becomes 28 or 29 February
-StartsAt = next + Godot.TimeSpan.FromHours(24);  // exactly 24 hours
+next.AddDays(days: 1);      // tomorrow, 18:30, also when the clocks change
+next.AddMonths(months: 1);  // 31 January becomes 28 or 29 February
+StartsAt = next + Godot.TimeSpan.FromHours(hours: 24);  // exactly 24 hours
 ```
 
 In GDScript, `event.starts_at.hour = 20` also changes the event of another object. A method such as `add_days()` changes only a copy: put the date into a variable, change it, write it back. In C#, do this for a part too. The script editor warns if you forget:
@@ -205,8 +205,8 @@ starts_at = DateTime.from_text(data["starts_at"])
 ```
 
 ```csharp
-string text = StartsAt.ToString(Godot.DateTime.Utc);  // 2026-12-24T17:30:00Z
-StartsAt = Godot.DateTime.Parse(text);
+string text = StartsAt.ToString(offsetMinutes: Godot.DateTime.Utc);  // 2026-12-24T17:30:00Z
+StartsAt = Godot.DateTime.Parse(text: text);
 ```
 
 A text without "Z" or "+01:00" means local time.
@@ -219,7 +219,7 @@ print(changed.unix_time)  # 1798133400.0
 ```
 
 ```csharp
-var changed = Godot.DateTime.FromUnixTime(FileAccess.GetModifiedTime("user://save.dat"));
+var changed = Godot.DateTime.FromUnixTime(unixTime: FileAccess.GetModifiedTime(file: "user://save.dat"));
 System.DateTime netDate = changed;               // UTC
 Godot.DateTime godotDate = System.DateTime.Now;  // the same moment
 ```
@@ -243,7 +243,7 @@ func _ready() -> void:
 ```csharp
 public override void _Ready()
 {
-    var picker = GetNode<DateTimePicker>("DateTimePicker");
+    var picker = GetNode<DateTimePicker>(path: "DateTimePicker");
     picker.MinValue = Godot.DateTime.Now();
     picker.Value = guildEvent.StartsAt;
     picker.ValueChanged += (value) => guildEvent.StartsAt = value;
@@ -318,7 +318,7 @@ button.PlaceholderText = "Your birthday";
 
 private void ShowBirthday(Godot.DateTime birthday)
 {
-    _label.Text = birthday.IsEmpty() ? "Unknown" : birthday.ToString("d MMMM", Godot.DateTime.Utc);
+    _label.Text = birthday.IsEmpty() ? "Unknown" : birthday.ToString(format: "d MMMM", offsetMinutes: Godot.DateTime.Utc);
 }
 ```
 

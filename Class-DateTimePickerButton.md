@@ -1,6 +1,6 @@
 # DateTimePickerButton
 
-> **Status:** 🟡 Planned · Contract: [#997](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/997) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#997](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/997) · Version: 0.4.0
 
 **Inherits:** [Button](https://docs.godotengine.org/en/stable/classes/class_button.html) < [BaseButton](https://docs.godotengine.org/en/stable/classes/class_basebutton.html) < [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)
 
@@ -72,10 +72,10 @@ func _ready() -> void:
 ```csharp
 public override void _Ready()
 {
-    var button = GetNode<DateTimePickerButton>("DateTimePickerButton");
+    var button = GetNode<DateTimePickerButton>(path: "DateTimePickerButton");
     button.MinValue = Godot.DateTime.Now();
     button.TextFormat = "d MMM, HH:mm";
-    button.Value = new Godot.DateTime(2026, 12, 24, 18, 30, 0);  // the button shows "24 Dec, 18:30"
+    button.Value = new Godot.DateTime(year: 2026, month: 12, day: 24, hour: 18, minute: 30, second: 0);  // the button shows "24 Dec, 18:30"
     button.ValueChanged += (value) => GD.Print(value);
 }
 ```

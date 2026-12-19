@@ -1,6 +1,6 @@
 # DateTimeDialog
 
-> **Status:** 🟡 Planned · Contract: [#997](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/997) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#997](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/997) · Version: 0.4.0
 
 **Inherits:** [ConfirmationDialog](https://docs.godotengine.org/en/stable/classes/class_confirmationdialog.html) < [AcceptDialog](https://docs.godotengine.org/en/stable/classes/class_acceptdialog.html) < [Window](https://docs.godotengine.org/en/stable/classes/class_window.html) < [Viewport](https://docs.godotengine.org/en/stable/classes/class_viewport.html) < [Node](Class-Node) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
@@ -67,9 +67,9 @@ dialog.popup_centered()
 ```csharp
 var dialog = new DateTimeDialog();
 dialog.MinValue = Godot.DateTime.Now();
-dialog.Value = new Godot.DateTime(2026, 12, 24, 18, 30, 0);
+dialog.Value = new Godot.DateTime(year: 2026, month: 12, day: 24, hour: 18, minute: 30, second: 0);
 dialog.ValueSelected += (value) => GD.Print(value);  // 2026-12-24T18:30:00+01:00
-AddChild(dialog);
+AddChild(node: dialog);
 dialog.PopupCentered();
 ```
 

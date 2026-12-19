@@ -1,6 +1,6 @@
 # DateTime
 
-> **Status:** 🟡 Planned · Contract: [#997](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/997) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#997](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/997) · Version: 0.4.0
 
 **Inherits:** none, `DateTime` is a Variant type like [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html)
 
@@ -112,12 +112,12 @@ func _ready() -> void:
 
 **C#**
 ```csharp
-[Export] public Godot.DateTime OpensAt { get; set; } = new Godot.DateTime(2026, 12, 24, 18, 30, 0);
+[Export] public Godot.DateTime OpensAt { get; set; } = new Godot.DateTime(year: 2026, month: 12, day: 24, hour: 18, minute: 30, second: 0);
 
 public override void _Ready()
 {
-    GD.Print(OpensAt);                                  // 2026-12-24T18:30:00+01:00
-    GD.Print(OpensAt.ToString("d MMMM yyyy, HH:mm"));   // 24 December 2026, 18:30
+    GD.Print(OpensAt);                                         // 2026-12-24T18:30:00+01:00
+    GD.Print(OpensAt.ToString(format: "d MMMM yyyy, HH:mm"));  // 24 December 2026, 18:30
     if (Godot.DateTime.Now() < OpensAt)
     {
         Godot.TimeSpan left = OpensAt - Godot.DateTime.Now();
@@ -359,7 +359,7 @@ The date as text in your own format, with the letters of C#: `"d MMMM yyyy, HH:m
 
 On invalid input: an unknown letter such as in `"HH:xx"`, or an offset that no zone has, shows an error in the console and returns the fixed text of `to_text()`.
 
-In C#: `ToString("d MMMM yyyy, HH:mm")`. Unlike in .NET, a single letter such as `"d"` is the day, not a whole format.
+In C#: `ToString(format: "d MMMM yyyy, HH:mm")`. Unlike in .NET, a single letter such as `"d"` is the day, not a whole format.
 
 ### from_parts
 `DateTime` **from_parts**(year: int, month: int, day: int, hour: int = 0, minute: int = 0, second: int = 0, offset_minutes: int = DateTime.LOCAL_TIME) static
@@ -381,7 +381,7 @@ Creates a date from ISO 8601 text, as `to_text()` gives it. Use it for JSON file
 
 The texts of `Time.get_datetime_string_from_system(true)` are in UTC but do not say so: pass `DateTime.UTC`. Digits after the sixth one of a second are cut. On invalid input such as `"24.12.2026"`, `"2026-02-30"` or an offset that no zone has in `offset_minutes`: an error in the console, returns an empty date. A moment out of range gives the earliest or latest date, with an error.
 
-In C#: `Parse("2026-12-24T18:30:00+01:00")`.
+In C#: `Parse(text: "2026-12-24T18:30:00+01:00")`.
 
 ### from_unix_microseconds
 `DateTime` **from_unix_microseconds**(unix_microseconds: int) static
@@ -458,7 +458,7 @@ All parts at once, in local time or another zone: `year`, `month`, `day`, `weekd
 
 The date in the fixed format, ISO 8601 in local time with its offset: `2026-12-24T18:30:00+01:00`. With `DateTime.UTC`: `2026-12-24T17:30:00Z`. Fractions of a second only when there are some: `18:30:00.002400`. An empty date gives `""`. `from_text()` reads it back on every device. On invalid input: an offset that no zone has gives local time, with an error. For your own format, use `format()`.
 
-In C#: `ToString()` and `ToString(Godot.DateTime.Utc)`.
+In C#: `ToString()` and `ToString(offsetMinutes: Godot.DateTime.Utc)`.
 
 ## Decisions
 

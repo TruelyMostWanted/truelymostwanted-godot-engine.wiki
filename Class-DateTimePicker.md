@@ -1,6 +1,6 @@
 # DateTimePicker
 
-> **Status:** 🟡 Planned · Contract: [#997](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/997) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#997](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/997) · Version: 0.4.0
 
 **Inherits:** [VBoxContainer](https://docs.godotengine.org/en/stable/classes/class_vboxcontainer.html) < [BoxContainer](https://docs.godotengine.org/en/stable/classes/class_boxcontainer.html) < [Container](https://docs.godotengine.org/en/stable/classes/class_container.html) < [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)
 
@@ -74,9 +74,9 @@ func _on_picker_value_changed(value: DateTime) -> void:
 ```csharp
 public override void _Ready()
 {
-    var picker = GetNode<DateTimePicker>("DateTimePicker");
+    var picker = GetNode<DateTimePicker>(path: "DateTimePicker");
     picker.MinValue = Godot.DateTime.Now();
-    picker.Value = new Godot.DateTime(2026, 12, 24, 18, 30, 0);
+    picker.Value = new Godot.DateTime(year: 2026, month: 12, day: 24, hour: 18, minute: 30, second: 0);
     picker.ValueChanged += OnPickerValueChanged;
 }
 
