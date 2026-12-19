@@ -90,6 +90,7 @@ public override void _Ready()
 | `TimeSpan` | [from_milliseconds](#from_milliseconds)(milliseconds: `float`) static |
 | `TimeSpan` | [from_minutes](#from_minutes)(minutes: `float`) static |
 | `TimeSpan` | [from_seconds](#from_seconds)(seconds: `float`) static |
+| `TimeSpan` | [from_text](#from_text)(text: `String`) static |
 | `void` | [subtract_days](#subtract_days)(days: `float`) |
 | `void` | [subtract_hours](#subtract_hours)(hours: `float`) |
 | `void` | [subtract_microseconds](#subtract_microseconds)(microseconds: `int`) |
@@ -241,6 +242,13 @@ Creates a duration from minutes. `from_minutes(90)` gives 1 hour and 30 minutes.
 
 Creates a duration from seconds. `from_seconds(0.5)` gives 500 ms. On invalid input: a value out of range gives the largest or smallest value, `NAN` gives zero, both with an error.
 
+### from_text
+`TimeSpan` **from_text**(text: `String`) static
+
+Creates a duration from the fixed text that `str()` gives: `"04:00:00"`, `"2.03:30:00"`, `"-02:00:00"` or `"00:00:00.002400"`. Use it for JSON files, tables and input fields. On invalid input such as `"4 hours"`: an error in the console, returns zero. A text out of range gives the largest or smallest value, with an error.
+
+In C#: `Parse("04:00:00")`.
+
 ### subtract_days
 `void` **subtract_days**(days: `float`)
 
@@ -352,4 +360,13 @@ var wait_time := TimeSpan.from_minutes(90)
 wait_time.add_minutes(-10)                 # error, stays 01:30:00
 print(TimeSpan.from_minutes(NAN))          # error, 00:00:00
 print(TimeSpan.from_minutes(-10))          # -00:10:00
+```
+
+### How does a text become a duration again?
+
+With `from_text()`, the way back from `str()`. Scene files do not need it: they store `TimeSpan(0, 4, 0, 0, 0)`, like the constructor.
+
+```gdscript
+var text := str(chest.wait_time)  # "04:00:00"
+chest.wait_time = TimeSpan.from_text(text)
 ```
