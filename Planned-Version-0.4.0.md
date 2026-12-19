@@ -47,21 +47,23 @@ After [Version 0.3.4](Planned-Version-0.3.4)
 &emsp;7.4\. [Add playback of `.mid` files](#add-playback-of-mid-files)<br>
 &emsp;7.5\. [Add MIDI output to devices](#add-midi-output-to-devices)<br>
 &emsp;7.6\. [Add `AudioSpectrumTexture` for live spectrum and waveform textures](#add-audiospectrumtexture-for-live-spectrum-and-waveform-textures)<br>
-&emsp;7.7\. [Add speakers for audio buses and textures for videos](#add-speakers-for-audio-buses-and-textures-for-videos)<br>
-8\. [GUI](#gui)<br>
-&emsp;8.1\. [Add a date and time picker control](#add-a-date-and-time-picker-control)<br>
-&emsp;8.2\. [Add named color tokens with light, dark and high-contrast variants](#add-named-color-tokens-with-light-dark-and-high-contrast-variants)<br>
-&emsp;8.3\. [Add a container that adapts its layout to the screen size](#add-a-container-that-adapts-its-layout-to-the-screen-size)<br>
-&emsp;8.4\. [Use transition screens from tweens](#use-transition-screens-from-tweens)<br>
-&emsp;8.5\. [Add toast notifications](#add-toast-notifications)<br>
-&emsp;8.6\. [Add a `BitmaskEdit` control for bit flags](#add-a-bitmaskedit-control-for-bit-flags)<br>
-9\. [Editor](#editor)<br>
-&emsp;9.1\. [Add a paint tool for `DrawableTexture2D`](#add-a-paint-tool-for-drawabletexture2d)<br>
-&emsp;9.2\. [Add a `PianoRoll` control and a read-only MIDI dock](#add-a-pianoroll-control-and-a-read-only-midi-dock)<br>
-10\. [Maps](#maps)<br>
-&emsp;10.1\. [Add support for OpenStreetMap data and map nodes](#add-support-for-openstreetmap-data-and-map-nodes)<br>
-11\. [Tests](#tests)<br>
-&emsp;11.1\. [Add unit tests in code with `@test` and `[Test]`](#add-unit-tests-in-code-with-test-and-test)
+&emsp;7.7\. [Let one `AudioStreamPlayer` play through many speakers](#let-one-audiostreamplayer-play-through-many-speakers)<br>
+8\. [Video](#video)<br>
+&emsp;8.1\. [Stream a video into a `DrawableTexture2D`](#stream-a-video-into-a-drawabletexture2d)<br>
+9\. [GUI](#gui)<br>
+&emsp;9.1\. [Add a date and time picker control](#add-a-date-and-time-picker-control)<br>
+&emsp;9.2\. [Add named color tokens with light, dark and high-contrast variants](#add-named-color-tokens-with-light-dark-and-high-contrast-variants)<br>
+&emsp;9.3\. [Add a container that adapts its layout to the screen size](#add-a-container-that-adapts-its-layout-to-the-screen-size)<br>
+&emsp;9.4\. [Use transition screens from tweens](#use-transition-screens-from-tweens)<br>
+&emsp;9.5\. [Add toast notifications](#add-toast-notifications)<br>
+&emsp;9.6\. [Add a `BitmaskEdit` control for bit flags](#add-a-bitmaskedit-control-for-bit-flags)<br>
+10\. [Editor](#editor)<br>
+&emsp;10.1\. [Add a paint tool for `DrawableTexture2D`](#add-a-paint-tool-for-drawabletexture2d)<br>
+&emsp;10.2\. [Add a `PianoRoll` control and a read-only MIDI dock](#add-a-pianoroll-control-and-a-read-only-midi-dock)<br>
+11\. [Maps](#maps)<br>
+&emsp;11.1\. [Add support for OpenStreetMap data and map nodes](#add-support-for-openstreetmap-data-and-map-nodes)<br>
+12\. [Tests](#tests)<br>
+&emsp;12.1\. [Add unit tests in code with `@test` and `[Test]`](#add-unit-tests-in-code-with-test-and-test)
 <!-- /toc -->
 
 ## Core
@@ -248,12 +250,17 @@ Idea, concept open. Counterpart of `AudioWaveformTexture`: a live data texture 1
 - Shader templates: bars (fill where `UV.y` is below the loudness) and an electric line (a bright band around 0.5 plus loudness, with glow and noise). Mirror and colour by frequency in the shader.
 - Platforms: the web export plays audio as samples by default and bus effects may not run there; the concept checks this first.
 
-### Add speakers for audio buses and textures for videos
+### Let one `AudioStreamPlayer` play through many speakers
 
-Idea, concept open. One player, many outputs:
+An `AudioStreamPlayer` can have N speakers that deliver positional audio in 2D and 3D: 1 decoder, N outputs.
 
-- **1 player, N speakers:** `AudioSpeaker`, `AudioSpeaker2D` and `AudioSpeaker3D` put out the mix of an audio bus at their own position, for example 6 speakers in a club.
-- **1 player, 1 texture, N usages:** `VideoStreamPlayer` writes into a `target_texture` that many materials, sprites and controls can show.
+Notes and diagrams: [Audio speakers and video textures](Planned-Version-0.4.0-Speakers-And-Video-Textures)
+
+## Video
+
+### Stream a video into a `DrawableTexture2D`
+
+A `VideoStreamPlayer` can stream its current frame into a `DrawableTexture2D`. The texture can be used in materials (3D), sprites (2D), controls and more.
 
 Notes and diagrams: [Audio speakers and video textures](Planned-Version-0.4.0-Speakers-And-Video-Textures)
 
