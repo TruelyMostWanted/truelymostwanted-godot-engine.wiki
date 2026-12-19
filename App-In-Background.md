@@ -1,6 +1,6 @@
 # App in the background
 
-> **Status:** 🟡 Planned · Docs: [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Docs: [#1048](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1048) · Version: 0.4.0
 
 A player gets a call, switches the browser tab or minimizes the window. Your game hears about it once, in time to save. This page adds it to a small platformer. Related: [[Class-ApplicationServer]], [[Class-Window]], [[Statistics]], [[Achievements]].
 
@@ -104,7 +104,7 @@ public partial class SaveGame : Node
 }
 ```
 
-Save directly in the function. After an `await` it can be too late. [[Statistics]] and [[Achievements]] save by themselves.
+Save directly in the function. After an `await` it can be too late. [[Statistics]] and [[Achievements]] save by themselves, unless their auto-save is `Never`.
 
 ### 2. Save when the player closes the window too
 
@@ -192,7 +192,7 @@ private void OnReturned()
 
 ### 5. Turn the music down when the player clicks away
 
-The game is still visible, but the player types in a chat window. That is the focus, not the background.
+The game is still visible, but the player types in a chat window. That is the focus, not the background. A click into another window of the same game does not count.
 
 ```gdscript
 func _ready() -> void:

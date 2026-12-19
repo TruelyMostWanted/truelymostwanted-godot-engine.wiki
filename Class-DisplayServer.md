@@ -16,7 +16,7 @@ A server interface for low-level window management.
 
 ## Planned changes
 
-> **Status:** 🟡 Planned · Contract: [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1047](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1047) · Version: 0.4.0
 
 ### Responsibility
 
