@@ -91,7 +91,7 @@ Direction from the comments of [#791](https://github.com/TruelyMostWanted/truely
 
 Idea, concept open. A `Stopwatch` for timing code, the counterpart of C#'s `System.Diagnostics.Stopwatch`, usable from GDScript, C# and C++. Name: `Stopwatch` (decided in [#791](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/791)); the clash with `System.Diagnostics.Stopwatch` is accepted, the namespace resolves it.
 
-- Issue: [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920)
+- Issue: [#942](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942)
 
 ### Add an event bus for broadcast events
 
@@ -121,13 +121,13 @@ Idea, concept open. Node groups stay strings (global groups exist). An optional 
 
 One signal for "app goes to background" on all platforms, including the web (`visibilitychange`). [Statistics](Statistics) and [Achievements](Achievements) use it for auto-save.
 
-- Issue: [#921](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/921)
+- Issue: [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944)
 
 ### Fix the crash at quit caused by static `Callable`s bound to nodes
 
 A static `Callable` bound to a node corrupts the heap at quit (exit code 134). Test runs turn red although every test passed, and statics have to be cleaned up by hand. Fix: the engine releases such statics safely at quit.
 
-- Issue: [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923)
+- Issue: [#947](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/947)
 
 ## File formats
 
@@ -156,7 +156,7 @@ Today a [`BinaryLayout`](Class-BinaryLayout) file holds one record after the oth
 **Open questions:**
 
 - Is this true? To check first, per class and per platform.
-- Issue: [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923)
+- Issue: [#948](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948)
 
 ## Network
 
@@ -193,7 +193,7 @@ It is an alternative to `AudioStreamInteractive`, which already has the base: cl
 - How are the transitions shown and edited?
 - Can it reuse the fade code of `AudioStreamInteractive`?
 - Is there also a resource with rules for "from this stream to that stream" and a default?
-- Issue: [#927](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/927)
+- Issue: [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952)
 
 ### Let one `AudioStreamPlayer` play through many speakers
 
@@ -219,7 +219,7 @@ Idea, concept open. Counterpart of `AudioWaveformTexture`: a live data texture 1
 
 The "Mute Game" toggle of the Godot 4.5 editor as a `Control` node for games: one button that mutes and unmutes an audio bus (default: Master) and shows its state, next to the existing audio bus slider.
 
-- Issue: [#927](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/927)
+- Issue: [#953](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953)
 
 ### Add a `Pad` base class and `AudioStreamPad` for soundboards
 
@@ -231,7 +231,7 @@ Idea, concept open. A `Pad` is a button that maps a press to something. `AudioSt
 
 Idea, concept open. A `CallablePad` triggers functions when pressed, like a Stream Deck inside the engine.
 
-- Issue: [#929](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/929)
+- Issue: [#955](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/955)
 
 ### Add playback of `.mid` files
 
@@ -243,7 +243,7 @@ Idea, concept open. Play `.mid` files. Priority: high. Needs a SoundFont synthes
 
 Idea, concept open. Send MIDI to devices. Priority: medium. MIDI input exists as `InputEventMIDI`; output to devices is missing.
 
-- Issue: [#930](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/930)
+- Issue: [#956](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/956)
 
 ## Images and video
 
@@ -259,7 +259,7 @@ The video frame in the `DrawableTexture2D` can be used on:
 
 Notes and diagrams: [Audio speakers and video textures](Planned-Version-0.4.0-Speakers-And-Video-Textures)
 
-- Issue: [#926](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/926)
+- Issue: [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951)
 
 ### Add support for animated PNG (APNG) and GIF
 
@@ -271,13 +271,13 @@ Import APNG and GIF files and play them on `Control`, 2D and 3D nodes, for examp
 
 Idea, concept open. Record the viewport as GIF and as WebM. WebM can use libvpx with the encoder and `modules/webm`, which the fork already has; GIF needs a small MIT encoder.
 
-- Issue: [#931](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/931)
+- Issue: [#958](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/958)
 
 ### Add info overlays to screenshots (version, date, system info)
 
 Extend the [screenshot server](Screenshots) with "ScreenshotOptions" in the project settings: engine version, date, time, system info, tick, monitoring info and more. A setting decides where it is drawn (corner, anchor preset). This is the base of a "Report a problem" feature.
 
-- Issue: [#931](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/931)
+- Issue: [#959](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/959)
 
 ## 2D
 
@@ -313,12 +313,16 @@ Thousands of units drawn like tiles: one node that draws many sprites from atlas
 
 ## TileMaps
 
-### Share `TileMapLayer` cells and path graphs as resources
+### Share painted tile cells between `TileMapLayer` nodes
 
-Split data from the node that renders it:
+Painted tile cells live in a resource that several `TileMapLayer` nodes share.
 
-- Painted tile cells in a resource that several `TileMapLayer` nodes share ([#786](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/786), concept [#787](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/787)).
-- A free path graph: a node with points and edges edited in the 2D view, its data in a resource, built on `AStar2D`, with the same debug overlay as the [tile path graph](Tile-Map-Pathfinding).
+- Issue: [#786](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/786), concept [#787](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/787)
+
+### Add a path graph node for free paths in 2D
+
+A node with points and edges edited in the 2D view, its data in a resource, built on `AStar2D`, with the same debug overlay as the [tile path graph](Tile-Map-Pathfinding).
+
 - Issue: [#933](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/933)
 
 ## Navigation
@@ -334,8 +338,7 @@ Two classes:
 
 **Open question:** `AStar2D` and `AStar3D` already do much of this. Does `NavigationGraph` use them inside, or what does it do better?
 
-- Issue: [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797), concept [#798](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/798)
-- Issue: [#933](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/933)
+- Issue: [#960](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/960)
 
 ## Physics (2D and 3D)
 
@@ -349,13 +352,13 @@ Two classes:
 
 Collision layers and masks with 64 bits instead of 32, with 64 named physics layers and a 64-button grid in the Inspector. The concept measures the cost first: the layer test is one bitwise AND either way, but the value type changes in the physics servers, in both physics engines, in saved scenes and in the C# and GDExtension bindings. Expected | Measured goes into the concept before any change.
 
-- Issue: [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922)
+- Issue: [#945](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/945)
 
 ### Add `CollisionRegion2D` and `CollisionRegion3D` for merged static colliders
 
 Idea, concept open. A region node that merges the static colliders inside it into one collider, as an explicit node next to the automatic chunks of [`CollisionChunk2D`](#merge-static-2d-colliders-into-chunks-for-faster-physics).
 
-- Issue: [#934](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/934)
+- Issue: [#961](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/961)
 
 ## Rendering (2D and 3D)
 
@@ -373,7 +376,7 @@ Prepare many draw commands (`draw_rect`, `draw_line`, ...) like a database trans
 
 Idea, concept open. A band along a `Curve2D` or `Curve3D` (`Path2D` / `Path3D`): U runs 0..1 along the path, V 0..1 across it, with texture, height and material. In 3D: an up vector or facing the camera; reuse the band code of `Trail3D` where possible. This closes the gap that `Line2D` with `texture_mode` Stretch takes only points, not a `Curve`. Also for use outside audio: conveyor belts, energy streams, rails, progress along a way.
 
-- Issue: [#928](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/928)
+- Issue: [#954](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/954)
 
 ## Maps
 
@@ -394,7 +397,7 @@ Support for OpenStreetMap data ([data usage](https://www.openstreetmap.de/nutzen
 
 A calendar and clock control (and a dialog), like `ColorPicker` and `ColorPickerButton`, for `DateTime` values, also usable in the Inspector.
 
-- Issue: [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920)
+- Issue: [#943](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/943)
 
 ### Add a chart control that draws data points as a graph
 
@@ -436,13 +439,13 @@ An idea: a `ResponsiveContainer` with rules by width, aspect ratio and safe area
 
 - Which rules and which actions (layout, visibility, theme)?
 - How does it relate to the existing containers and anchors?
-- Issue: [#938](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/938)
+- Issue: [#962](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/962)
 
 ### Use transition screens from tweens
 
 [Transition screens](Scene-Transitions) are bound to `change_scene_with_transition` today. Extend the concept so they can also be used from a `Tween`.
 
-- Issue: [#939](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/939)
+- Issue: [#963](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963)
 
 ### Add toast notifications
 
@@ -457,7 +460,7 @@ A toast queue: a stack of short messages with icon, color, lifetime, deduplicati
 
 Idea, concept open. A runtime control to edit bit masks with 8 to 128 bits. Bit names come from the project settings.
 
-- Issue: [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922)
+- Issue: [#946](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/946)
 
 ## Editor
 
@@ -471,7 +474,7 @@ A small paint window for `DrawableTexture2D` (Godot 4.7), opened with "Edit" in 
 
 Idea, concept open. A `PianoRoll` control and a read-only MIDI dock in the editor. Nice to have.
 
-- Issue: [#930](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/930)
+- Issue: [#957](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/957)
 
 ## Parameters
 
@@ -479,7 +482,7 @@ Idea, concept open. A `PianoRoll` control and a read-only MIDI dock in the edito
 
 A start parameter `--user-dir <path>` sets the `user://` folder. Tests, also headless ones, can then use a custom user path and never write into the real data of a player.
 
-- Issue: [#924](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/924)
+- Issue: [#949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949)
 
 ## Tests
 
@@ -497,4 +500,4 @@ Unit tests directly in code: a GDScript `@test` annotation and a C# `[Test("Test
 
 The `class_name` cache is not refreshed in `--headless --script` and `--check-only` runs. The parse errors are misleading. Fix: an import step before every such run.
 
-- Issue: [#924](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/924)
+- Issue: [#950](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950)
