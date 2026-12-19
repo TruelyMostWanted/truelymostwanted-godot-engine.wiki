@@ -109,7 +109,7 @@ Godot notifications (`_notification(what)`) are integer messages an object sends
 
 ### Add more specific values to the `Error` enum
 
-The `Error` enum looks as if it could hold many more, more specific states. The existing values keep their numbers so old projects do not break.
+`Error` gets 35 new values. 31 are general words for every situation, such as `ERR_NOT_READY`, `ERR_CANCELED`, `ERR_BROKEN`, `ERR_NOT_ENOUGH`, `ERR_FULL` or `ERR_FORBIDDEN`, so your own functions find a fitting error without own codes. Four name an exact cause: disk full, path is a folder, folder not empty, port in use. Engine functions return exact causes only if the project setting `application/run/specific_errors` is on. The existing values keep their numbers, so old projects do not break. Guide: [Specific errors](Specific-Errors).
 
 - Issue: [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923)
 
