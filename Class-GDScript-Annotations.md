@@ -1,6 +1,6 @@
 # GDScript-Annotations
 
-> **Status:** 🟡 Planned · Contract: [#924](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/924) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1134](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1134) · Version: 0.4.0
 
 **Inherits:** none, annotations are part of the language, see [Godot's page](https://docs.godotengine.org/en/stable/classes/class_@gdscript.html)
 

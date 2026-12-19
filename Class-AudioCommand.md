@@ -79,7 +79,7 @@ forest.Command = AudioCommand.CommandEnum.FadeIn;
 forest.StreamPath = "res://ambience/birds.ogg";
 forest.FadeTime = 3.0f;
 forest.LoopMode = AudioCommand.LoopModeEnum.On;
-AudioMixerServer.Execute(forest);
+AudioMixerServer.Execute(command: forest);
 ```
 
 **C++ (GDExtension)**
@@ -101,7 +101,7 @@ AudioMixerServer::get_singleton()->execute(forest);
 
 ## Planned changes
 
-> **Status:** 🟡 Planned · Contract: [#1145](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/927) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1145](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1145) · Version: 0.4.0
 
 No new member, and saved files stay as they are. A command can also run on audio players, with [`AudioStreamPlayerServer.execute()`](Class-AudioStreamPlayerServer#execute). `AudioMixerServer.execute()` does the same as before.
 

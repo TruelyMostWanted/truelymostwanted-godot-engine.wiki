@@ -15,7 +15,7 @@ The settings of a project. This page lists only what this engine adds for unit t
 
 ## Planned changes
 
-> **Status:** 🟡 Planned · Contract: [#924](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/924) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1134](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1134) · Version: 0.4.0
 
 One setting for the time limit of tests, and two start parameters that run them.
 

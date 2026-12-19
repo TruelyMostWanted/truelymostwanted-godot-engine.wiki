@@ -1,6 +1,6 @@
 # Bit-Flags
 
-> **Status:** 🟡 Planned · Docs: [#946](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/946) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Docs: [#1082](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1082) · Version: 0.4.0
 
 A `BitmaskEdit` lets the player switch several things on and off that your game keeps as one number. This page builds the menu of a tower: the player chooses whether it attacks walkers, flyers, swimmers or bosses. Every name is explained in [[Class-BitmaskEdit]].
 
@@ -445,7 +445,7 @@ Add the row with an `EditorInspectorPlugin`, as for every own property editor.
 - Works the same on Windows, Linux, macOS, Android, iOS and the web.
 - Names go through the translations of your game. In languages written from right to left, the cells run that way too.
 - A screen reader reads the name or number of a cell and "on", "off" or "mixed".
-- For tags on nodes, see [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922). For more collision layers, see [#945](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/945). Both are planned.
+- For tags on nodes, see [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922). Godot keeps its 32 collision layers: [#945](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/945) (more layers) is on hold, and this control does not depend on it. Tags are planned.
 - Issue: [#946](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/946)
 
 ## Measurements

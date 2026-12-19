@@ -1,6 +1,6 @@
 # TestAttribute
 
-> **Status:** 🟡 Planned · Contract: [#924](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/924) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1134](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1134) · Version: 0.4.0
 
 **Inherits:** [Attribute](https://learn.microsoft.com/en-us/dotnet/api/system.attribute)
 

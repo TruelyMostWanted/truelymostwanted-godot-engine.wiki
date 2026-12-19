@@ -85,7 +85,7 @@ void MyNode::_on_response_received(const Ref<HTTPResponse> &p_response) {
 
 ## Planned changes
 
-> **Status:** 🟡 Planned · Contract: [#925](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/925) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1121](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1121) · Version: 0.4.0
 
 `HTTPResponse` becomes a [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html), so an answer can be saved, loaded and written by hand. See the guide [Saved HTTP Responses](Saved-HTTP-Responses).
 

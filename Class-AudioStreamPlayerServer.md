@@ -1,6 +1,6 @@
 # AudioStreamPlayerServer
 
-> **Status:** 🟡 Planned · Contract: [#1145](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/927) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1145](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1145) · Version: 0.4.0
 
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
@@ -28,8 +28,7 @@ Singleton that finds and controls all audio players of the running game.
 &emsp;6.9\. [play](#play)<br>
 &emsp;6.10\. [resume](#resume)<br>
 &emsp;6.11\. [stop](#stop)<br>
-7\. [Open Names](#open-names)<br>
-8\. [Decisions](#decisions)
+7\. [Decisions](#decisions)
 <!-- /toc -->
 
 ## Responsibility
@@ -37,7 +36,7 @@ Singleton that finds and controls all audio players of the running game.
 - **Does:** knows every [AudioStreamPlayer](Class-AudioStreamPlayer), [AudioStreamPlayer2D](Class-AudioStreamPlayer2D) and [AudioStreamPlayer3D](Class-AudioStreamPlayer3D) in the scene tree, finds them by name or path and controls them.
 - **Does not:** play sounds on channels with a queue and ducking (that is [AudioMixerServer](Class-AudioMixerServer)), or change buses (that is [AudioServer](https://docs.godotengine.org/en/stable/classes/class_audioserver.html)).
 - **Used by:** the user's scripts, extensions and the "Audio Players" tab of the debugger.
-- **Data model:** [#1146](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/927), `PlayerEntry`.
+- **Data model:** [#1146](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1146), `PlayerEntry`.
 
 ## Description
 
@@ -87,6 +86,7 @@ A pattern says which players you mean. Upper and lower case matter, and the whol
 | `*` | Every player |
 
 - `*` stands for any text, also for none. `?` stands for one character.
+- `*` also fits players that are internal children of another node, as `Node.find_children()` does, so `stop("*")` also stops the sound of a pad.
 - With a `/`, the pattern is compared with the whole path. Such a pattern starts with `/`, `*` or `?`. `House/Radio` can never fit and gives an error. Write `*/House/Radio`.
 - A `NodePath` works too, if it is absolute: `find_player(radio.get_path())`.
 
@@ -195,11 +195,6 @@ Stops every playing or paused player that fits, and returns how many. With a `fa
 
 On invalid input: an empty pattern or one that can never fit gives an error and 0.
 
-## Open Names
-
-- `get_or_add_global_player()`: as `Dictionary.get_or_add()`. One alternative: `get_global_player()`, shorter, but it hides that a player is created.
-- `GlobalPlayers`, the node above the global players. One alternative: `GlobalAudioPlayers`.
-
 ## Decisions
 
 | Question | Decision | Example |
@@ -211,3 +206,5 @@ On invalid input: an empty pattern or one that can never fit gives an error and 
 | Why does "nothing found" give 0 and no error? | All enemies may be dead. (decided by the agent, 2026-12-19) | `if AudioStreamPlayerServer.stop("Steps") == 0:` |
 | Why get or add, not only add? | Back in the first level, the music would exist twice. (decided by the agent, 2026-12-19) | `get_or_add_global_player(&"Music")` |
 | Where are commands by name and by group? | `AudioMixerServer` registers them for its channels. Here, take the command from the list. (decided by the agent, 2026-12-19) | `execute(sounds.find_command(&"radio_off"))` |
+| Why `get_or_add_global_player()`? | As `Dictionary.get_or_add()`: it creates the player at first use and returns the same one later. (decided by the agent, 2026-12-19) | `AudioStreamPlayerServer.get_or_add_global_player("Music")` |
+| What is the node above the global players called? | `GlobalPlayers`. (decided by the agent, 2026-12-19) | `/root/GlobalPlayers/Music` |

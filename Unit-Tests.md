@@ -1,6 +1,6 @@
 # Unit-Tests
 
-> **Status:** 🟡 Planned · Docs: [#924](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/924) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Docs: [#1135](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1135) · Version: 0.4.0
 
 A unit test is a small function that checks one rule of your game. You mark it with `@test` in GDScript or `[Test]` in C#, and the **Tests** tab of the debugger runs it. This page tests the armor, the shield and the bag of a player. Every rule is explained in [[Class-GDScript-Annotations]], [[Class-TestAttribute]] and [[Class-ProjectSettings]].
 

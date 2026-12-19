@@ -1,6 +1,6 @@
 # BitmaskEdit
 
-> **Status:** 🟡 Planned · Contract: [#946](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/946) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1081](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1081) · Version: 0.4.0
 
 **Inherits:** [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)
 
@@ -41,7 +41,7 @@ A control with one cell per bit, for the player to switch bit flags.
 ## Responsibility
 
 - **Does:** shows up to 128 bits as cells, lets a player switch them, and reports each change.
-- **Does not:** store the names of layers (that is [ProjectSettings](https://docs.godotengine.org/en/stable/classes/class_projectsettings.html)), give nodes tags ([#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922)), add collision layers ([#945](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/945)), or open itself in a menu ([MenuButton](https://docs.godotengine.org/en/stable/classes/class_menubutton.html) has check items for that).
+- **Does not:** store the names of layers (that is [ProjectSettings](https://docs.godotengine.org/en/stable/classes/class_projectsettings.html)), give nodes tags ([#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922)), add collision layers ([#945](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/945), on hold), or open itself in a menu ([MenuButton](https://docs.godotengine.org/en/stable/classes/class_menubutton.html) has check items for that).
 - **Used by:** game menus, the user's scripts, editor plugins.
 - **Data model:** [#946](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/946), model `BitmaskEdit`
 

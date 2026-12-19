@@ -1,6 +1,6 @@
 # Controlling All Audio Players
 
-> **Status:** 🟡 Planned · Docs: [#1148](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/927) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Docs: [#1148](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1148) · Version: 0.4.0
 
 `AudioStreamPlayerServer` finds every audio player of the running game by name or path and controls it. This page builds a forest and a cave: a cutscene silences all steps, and the music goes on from scene to scene. Every name is explained in [[Class-AudioStreamPlayerServer]]. For music with a queue and ducking, see [[Audio-Mixer]].
 
