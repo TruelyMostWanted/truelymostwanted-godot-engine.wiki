@@ -1,6 +1,6 @@
 # @GlobalScope
 
-> **Status:** 🟡 Planned · Contract: [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1159](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1159) · Version: 0.4.0
 
 **Inherits:** none, global names of the engine
 
@@ -34,7 +34,7 @@ Values and functions that every script can use without a class name.
 - **Does:** has a fitting error for every situation, names the exact cause, and leads from it to its general error.
 - **Does not:** carry a message, a line or a path. That is [DataResult](Class-DataResult), [ResourceLoadResult](Class-ResourceLoadResult) and [ResourceSaveResult](Class-ResourceSaveResult).
 - **Used by:** every function that returns an `Error`, your script.
-- **Data model:** the table of numbers in [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923).
+- **Data model:** the table of numbers in [#1158](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1158).
 
 ## Description
 

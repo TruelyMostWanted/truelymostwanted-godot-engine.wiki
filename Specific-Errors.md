@@ -1,6 +1,6 @@
 # Specific errors
 
-> **Status:** 🟡 Planned · Docs: [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Docs: [#1161](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1161) · Version: 0.4.0
 
 Your functions can fail for many reasons, and `Error` has a fitting value for each. This page starts with a crafting function of your own. Then it builds a save menu that tells the player why saving failed and what to do about it. Every name is explained in [[Class-GlobalScope]].
 
