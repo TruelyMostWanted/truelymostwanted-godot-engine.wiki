@@ -49,6 +49,7 @@ After [Version 0.3.4](Planned-Version-0.3.4)
 &emsp;7.6\. [Add `AudioSpectrumTexture` for live spectrum and waveform textures](#add-audiospectrumtexture-for-live-spectrum-and-waveform-textures)<br>
 &emsp;7.7\. [Let one `AudioStreamPlayer` play through many speakers](#let-one-audiostreamplayer-play-through-many-speakers)<br>
 &emsp;7.8\. [Add an `AudioStreamPlayerServer` to manage all players](#add-an-audiostreamplayerserver-to-manage-all-players)<br>
+&emsp;7.9\. [Add `AudioStreamTransition` for changes between streams](#add-audiostreamtransition-for-changes-between-streams)<br>
 8\. [Video](#video)<br>
 &emsp;8.1\. [Stream a video into a `DrawableTexture2D`](#stream-a-video-into-a-drawabletexture2d)<br>
 9\. [GUI](#gui)<br>
@@ -264,6 +265,18 @@ One singleton to find and control every `AudioStreamPlayer`, `AudioStreamPlayer2
 **Open question:**
 
 - Own singleton, or part of `AudioMixerServer`, which already runs `AudioCommand`s on its global channels?
+
+### Add `AudioStreamTransition` for changes between streams
+
+Idea, concept open. A resource that describes how an `AudioStreamPlayer` changes from one stream to the next: cut, crossfade, or fade out and then fade in, with a duration.
+
+It is an alternative to `AudioStreamInteractive`, which already has the base: clips inside one stream and a table of transitions between them, with fades counted in beats. Its presentation is hard to work with, so the new one should be easier to read and set up.
+
+**Open questions:**
+
+- How are the transitions shown and edited?
+- Can it reuse the fade code of `AudioStreamInteractive`?
+- Is there also a resource with rules for "from this stream to that stream" and a default?
 
 ## Video
 
