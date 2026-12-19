@@ -85,18 +85,25 @@ Direction from the comments of [#791](https://github.com/TruelyMostWanted/truely
 - Display and date parts default to local time, as with `Time`; UTC is one parameter away.
 - Time zones: fixed offsets in minutes (e.g. +60) and the system zone from `Time.get_time_zone_from_system()`. No IANA zone database.
 - Not based on `ClockCalendar`; it is based on the system time.
+- Issue: [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920)
 
 ### Add a `Stopwatch` class for performance measurement
 
 Idea, concept open. A `Stopwatch` for timing code, the counterpart of C#'s `System.Diagnostics.Stopwatch`, usable from GDScript, C# and C++. Name: `Stopwatch` (decided in [#791](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/791)); the clash with `System.Diagnostics.Stopwatch` is accepted, the namespace resolves it.
 
+- Issue: [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920)
+
 ### Add an event bus for broadcast events
 
 Godot notifications (`_notification(what)`) are integer messages an object sends to itself or down the scene tree, not a broadcast. An event bus adds the broadcast: `emit(sender, event, payload)`, a signal `event_emitted(sender, event, payload)`, and filters by event name or sender, from GDScript, C# and C++.
 
+- Issue: [#921](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/921)
+
 ### Add more specific values to the `Error` enum
 
 The `Error` enum looks as if it could hold many more, more specific states. The existing values keep their numbers so old projects do not break.
+
+- Issue: [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923)
 
 ### Add queue and heap methods to `Array`
 
@@ -108,13 +115,19 @@ The `Error` enum looks as if it could hold many more, more specific states. The 
 
 Idea, concept open. Node groups stay strings (global groups exist). An optional extra tag bitmask on `Node` can be used for fast checks, for example in physics or queries, instead of or next to the string groups.
 
+- Issue: [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922)
+
 ### Add one "app went to background" signal for all platforms
 
 One signal for "app goes to background" on all platforms, including the web (`visibilitychange`). [Statistics](Statistics) and [Achievements](Achievements) use it for auto-save.
 
+- Issue: [#921](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/921)
+
 ### Fix the crash at quit caused by static `Callable`s bound to nodes
 
 A static `Callable` bound to a node corrupts the heap at quit (exit code 134). Test runs turn red although every test passed, and statics have to be cleaned up by hand. Fix: the engine releases such statics safely at quit.
+
+- Issue: [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923)
 
 ## File formats
 
@@ -143,6 +156,7 @@ Today a [`BinaryLayout`](Class-BinaryLayout) file holds one record after the oth
 **Open questions:**
 
 - Is this true? To check first, per class and per platform.
+- Issue: [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923)
 
 ## Network
 
@@ -154,6 +168,7 @@ Maybe make [`HTTPRequest`](Class-HTTPRequest) and [`HTTPResponse`](Class-HTTPRes
 
 - Is it worth it? (The idea is tentative.)
 - What would the resource hold: only the data, or also the sending?
+- Issue: [#925](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/925)
 
 ## Audio
 
@@ -165,6 +180,7 @@ A singleton to find and control every `AudioStreamPlayer`, `AudioStreamPlayer2D`
 - **Key:** inside, the server uses the object ID. It stays the same when a player is renamed or moved.
 - **Find:** by name or by `NodePath`. A name can match many players, for example the "Steps" of all enemies, and all of them are returned.
 - **Music without a node:** before it can replace `AudioMixerServer`, it also has to play music that goes on when the scene changes, with a queue, crossfades and ducking.
+- Issue: [#927](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/927)
 
 ### Add `AudioStreamTransition` for changes between streams
 
@@ -177,12 +193,15 @@ It is an alternative to `AudioStreamInteractive`, which already has the base: cl
 - How are the transitions shown and edited?
 - Can it reuse the fade code of `AudioStreamInteractive`?
 - Is there also a resource with rules for "from this stream to that stream" and a default?
+- Issue: [#927](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/927)
 
 ### Let one `AudioStreamPlayer` play through many speakers
 
 An `AudioStreamPlayer` can have N speakers that deliver positional audio in 2D and 3D: 1 decoder, N outputs.
 
 Notes and diagrams: [Audio speakers and video textures](Planned-Version-0.4.0-Speakers-And-Video-Textures)
+
+- Issue: [#926](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/926)
 
 ### Add `AudioSpectrumTexture` for live spectrum and waveform textures
 
@@ -194,26 +213,37 @@ Idea, concept open. Counterpart of `AudioWaveformTexture`: a live data texture 1
 - Settings: band count, frequency range, smoothing on rise and fall.
 - Shader templates: bars (fill where `UV.y` is below the loudness) and an electric line (a bright band around 0.5 plus loudness, with glow and noise). Mirror and colour by frequency in the shader.
 - Platforms: the web export plays audio as samples by default and bus effects may not run there; the concept checks this first.
+- Issue: [#928](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/928)
 
 ### Add a mute button node for games
 
 The "Mute Game" toggle of the Godot 4.5 editor as a `Control` node for games: one button that mutes and unmutes an audio bus (default: Master) and shows its state, next to the existing audio bus slider.
 
+- Issue: [#927](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/927)
+
 ### Add a `Pad` base class and `AudioStreamPad` for soundboards
 
 Idea, concept open. A `Pad` is a button that maps a press to something. `AudioStreamPad` (working name `SoundPad`) is a soundboard: it maps names such as `"drum_1"` to `AudioStream`s, and a server plays them by name with `play("drum_1")`. A pad button lists one or more names and has a color, as in music software. Pads can be triggered by keyboard and by MIDI notes.
+
+- Issue: [#929](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/929)
 
 ### Add a `CallablePad` that calls functions
 
 Idea, concept open. A `CallablePad` triggers functions when pressed, like a Stream Deck inside the engine.
 
+- Issue: [#929](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/929)
+
 ### Add playback of `.mid` files
 
 Idea, concept open. Play `.mid` files. Priority: high. Needs a SoundFont synthesizer.
 
+- Issue: [#930](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/930)
+
 ### Add MIDI output to devices
 
 Idea, concept open. Send MIDI to devices. Priority: medium. MIDI input exists as `InputEventMIDI`; output to devices is missing.
+
+- Issue: [#930](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/930)
 
 ## Images and video
 
@@ -229,17 +259,25 @@ The video frame in the `DrawableTexture2D` can be used on:
 
 Notes and diagrams: [Audio speakers and video textures](Planned-Version-0.4.0-Speakers-And-Video-Textures)
 
+- Issue: [#926](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/926)
+
 ### Add support for animated PNG (APNG) and GIF
 
 Import APNG and GIF files and play them on `Control`, 2D and 3D nodes, for example as a streamed texture that advances its frames by itself. The concept decides the form: a `Texture2D` that changes its frame, `SpriteFrames` made by the importer, or a `VideoStream`. It also covers memory (all frames decoded or streamed) and the web export.
+
+- Issue: [#931](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/931)
 
 ### Add recording of GIF and WebM in the editor and at runtime
 
 Idea, concept open. Record the viewport as GIF and as WebM. WebM can use libvpx with the encoder and `modules/webm`, which the fork already has; GIF needs a small MIT encoder.
 
+- Issue: [#931](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/931)
+
 ### Add info overlays to screenshots (version, date, system info)
 
 Extend the [screenshot server](Screenshots) with "ScreenshotOptions" in the project settings: engine version, date, time, system info, tick, monitoring info and more. A setting decides where it is drawn (corner, anchor preset). This is the base of a "Report a problem" feature.
+
+- Issue: [#931](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/931)
 
 ## 2D
 
@@ -271,6 +309,7 @@ Thousands of units drawn like tiles: one node that draws many sprites from atlas
 - I select an entry and place it at any position in the 2D view, with an optional snap to a grid.
 - Select, move and delete sprites; a brush scatters several entries at random, for example trees and stones.
 - The same works in code while the game runs.
+- Issue: [#932](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/932)
 
 ## TileMaps
 
@@ -280,6 +319,7 @@ Split data from the node that renders it:
 
 - Painted tile cells in a resource that several `TileMapLayer` nodes share ([#786](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/786), concept [#787](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/787)).
 - A free path graph: a node with points and edges edited in the 2D view, its data in a resource, built on `AStar2D`, with the same debug overlay as the [tile path graph](Tile-Map-Pathfinding).
+- Issue: [#933](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/933)
 
 ## Navigation
 
@@ -295,6 +335,7 @@ Two classes:
 **Open question:** `AStar2D` and `AStar3D` already do much of this. Does `NavigationGraph` use them inside, or what does it do better?
 
 - Issue: [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797), concept [#798](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/798)
+- Issue: [#933](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/933)
 
 ## Physics (2D and 3D)
 
@@ -302,13 +343,19 @@ Two classes:
 
 `TileMapLayer` merges the collision shapes of neighboring cells into chunks since [Godot 4.5](https://godotengine.org/article/dev-snapshot-godot-4-5-dev-1/#chunk-tilemap-physics). The same for free 2D nodes: a `CollisionChunk2D` area bakes the `CollisionPolygon2D`, `CollisionShape2D` and `Polygon2D` outlines of the static bodies inside it into one merged polygon collider (one body, fewer shapes), rebuilt on change in the editor.
 
+- Issue: [#934](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/934)
+
 ### Increase collision layers from 32 to 64
 
 Collision layers and masks with 64 bits instead of 32, with 64 named physics layers and a 64-button grid in the Inspector. The concept measures the cost first: the layer test is one bitwise AND either way, but the value type changes in the physics servers, in both physics engines, in saved scenes and in the C# and GDExtension bindings. Expected | Measured goes into the concept before any change.
 
+- Issue: [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922)
+
 ### Add `CollisionRegion2D` and `CollisionRegion3D` for merged static colliders
 
 Idea, concept open. A region node that merges the static colliders inside it into one collider, as an explicit node next to the automatic chunks of [`CollisionChunk2D`](#merge-static-2d-colliders-into-chunks-for-faster-physics).
+
+- Issue: [#934](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/934)
 
 ## Rendering (2D and 3D)
 
@@ -320,10 +367,13 @@ Prepare many draw commands (`draw_rect`, `draw_line`, ...) like a database trans
 
 - Is it possible? It needs a deep analysis of the code and the rendering options.
 - What follows from it for 2D, 3D, `Control` and the other node families?
+- Issue: [#935](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/935)
 
 ### Add `TexturePath2D` and `TexturePath3D` for a texture band along a path
 
 Idea, concept open. A band along a `Curve2D` or `Curve3D` (`Path2D` / `Path3D`): U runs 0..1 along the path, V 0..1 across it, with texture, height and material. In 3D: an up vector or facing the camera; reuse the band code of `Trail3D` where possible. This closes the gap that `Line2D` with `texture_mode` Stretch takes only points, not a `Curve`. Also for use outside audio: conveyor belts, energy streams, rails, progress along a way.
+
+- Issue: [#928](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/928)
 
 ## Maps
 
@@ -336,12 +386,15 @@ Support for OpenStreetMap data ([data usage](https://www.openstreetmap.de/nutzen
 - Which data to read (PBF, other formats) and how much of it fits in memory, also on the web?
 - Which nodes: `Control`, 2D, 3D?
 - How is the map styled: theme items, or something else?
+- Issue: [#936](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/936)
 
 ## GUI
 
 ### Add a date and time picker control
 
 A calendar and clock control (and a dialog), like `ColorPicker` and `ColorPickerButton`, for `DateTime` values, also usable in the Inspector.
+
+- Issue: [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920)
 
 ### Add a chart control that draws data points as a graph
 
@@ -356,6 +409,7 @@ A `Control` that draws data points as a line with a grid, for data in a running 
 
 - Several lines in one chart, with a legend?
 - Other kinds such as bars or areas?
+- Issue: [#937](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/937)
 
 ### Add named color tokens with light, dark and high-contrast variants
 
@@ -372,6 +426,7 @@ Variants and live switching, for games that draw a lot themselves (dark mode is 
 - A `tokens_changed` signal.
 - Usable from `Theme`, from `_draw` (`get_token(&"ink")`) and from shaders (global shader parameters).
 - Coupled to [Accessibility settings](Accessibility-Settings) (high contrast, color-blind palettes) and to the system theme (`DisplayServer.is_dark_mode()`).
+- Issue: [#938](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/938)
 
 ### Add a container that adapts its layout to the screen size
 
@@ -381,10 +436,13 @@ An idea: a `ResponsiveContainer` with rules by width, aspect ratio and safe area
 
 - Which rules and which actions (layout, visibility, theme)?
 - How does it relate to the existing containers and anchors?
+- Issue: [#938](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/938)
 
 ### Use transition screens from tweens
 
 [Transition screens](Scene-Transitions) are bound to `change_scene_with_transition` today. Extend the concept so they can also be used from a `Tween`.
+
+- Issue: [#939](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/939)
 
 ### Add toast notifications
 
@@ -393,10 +451,13 @@ A toast queue: a stack of short messages with icon, color, lifetime, deduplicati
 - A `NotificationServer` and a `NotificationStack` control: queue, priorities, rate limit.
 - Accessibility: optionally read out via TTS, compatible with subtitles.
 - `AchievementPopup` ([Achievements](Achievements)) uses the same queue, so popups and toasts do not overlap.
+- Issue: [#939](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/939)
 
 ### Add a `BitmaskEdit` control for bit flags
 
 Idea, concept open. A runtime control to edit bit masks with 8 to 128 bits. Bit names come from the project settings.
+
+- Issue: [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922)
 
 ## Editor
 
@@ -404,15 +465,21 @@ Idea, concept open. A runtime control to edit bit masks with 8 to 128 bits. Bit 
 
 A small paint window for `DrawableTexture2D` (Godot 4.7), opened with "Edit" in the Inspector: brushes, texture brushes, shapes, fill, eraser, layers and undo, inspired by common paint programs. The same UI is a set of nodes that a running game can use too, for example for drawing or decals.
 
+- Issue: [#940](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/940)
+
 ### Add a `PianoRoll` control and a read-only MIDI dock
 
 Idea, concept open. A `PianoRoll` control and a read-only MIDI dock in the editor. Nice to have.
+
+- Issue: [#930](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/930)
 
 ## Parameters
 
 ### Add a `--user-dir` start parameter to choose the `user://` folder
 
 A start parameter `--user-dir <path>` sets the `user://` folder. Tests, also headless ones, can then use a custom user path and never write into the real data of a player.
+
+- Issue: [#924](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/924)
 
 ## Tests
 
@@ -424,7 +491,10 @@ Unit tests directly in code: a GDScript `@test` annotation and a C# `[Test("Test
 
 - Do the tests run only as `@tool` scripts, or also at runtime?
 - Return `bool` or `Error`?
+- Issue: [#924](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/924)
 
 ### Fix misleading `class_name` errors in headless and check-only runs
 
 The `class_name` cache is not refreshed in `--headless --script` and `--check-only` runs. The parse errors are misleading. Fix: an import step before every such run.
+
+- Issue: [#924](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/924)
