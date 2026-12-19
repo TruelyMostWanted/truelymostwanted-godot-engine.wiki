@@ -1,6 +1,6 @@
 # AnimatedImageTexture
 
-> **Status:** 🟡 Planned · Contract: [#931](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/931) · Version: 0.4.0
+> **Status:** 🟡 Planned · Contract: [#1218](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1218) · Version: 0.4.0
 
 **Inherits:** [Texture2D](https://docs.godotengine.org/en/stable/classes/class_texture2d.html)
 
