@@ -2,7 +2,7 @@
 
 > **Status:** 🟡 Planned · Docs: [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944) · Version: 0.4.0
 
-A player gets a call, switches the browser tab or minimizes the window. Your game hears about it once, in time to save. This page adds it to a small platformer. Related: [[Class-SceneTree]], [[Statistics]], [[Achievements]].
+A player gets a call, switches the browser tab or minimizes the window. Your game hears about it once, in time to save. This page adds it to a small platformer. Related: [[Class-ApplicationServer]], [[Class-Window]], [[Statistics]], [[Achievements]].
 
 <!-- toc -->
 **Contents**
@@ -14,11 +14,13 @@ A player gets a call, switches the browser tab or minimizes the window. Your gam
 &emsp;3.2\. [2. Save when the player closes the window too](#2-save-when-the-player-closes-the-window-too)<br>
 &emsp;3.3\. [3. Show the pause menu when the player is back](#3-show-the-pause-menu-when-the-player-is-back)<br>
 &emsp;3.4\. [4. Mute the music of a minimized game](#4-mute-the-music-of-a-minimized-game)<br>
-&emsp;3.5\. [5. How long was the player away?](#5-how-long-was-the-player-away)<br>
-&emsp;3.6\. [6. Ask at any time](#6-ask-at-any-time)<br>
-&emsp;3.7\. [7. Test it without a phone](#7-test-it-without-a-phone)<br>
-&emsp;3.8\. [When something goes wrong](#when-something-goes-wrong)<br>
-&emsp;3.9\. [C++ (GDExtension)](#c-gdextension)<br>
+&emsp;3.5\. [5. Turn the music down when the player clicks away](#5-turn-the-music-down-when-the-player-clicks-away)<br>
+&emsp;3.6\. [6. Follow the window on the desktop](#6-follow-the-window-on-the-desktop)<br>
+&emsp;3.7\. [7. How long was the player away?](#7-how-long-was-the-player-away)<br>
+&emsp;3.8\. [8. Ask at any time](#8-ask-at-any-time)<br>
+&emsp;3.9\. [9. Test it without a phone](#9-test-it-without-a-phone)<br>
+&emsp;3.10\. [When something goes wrong](#when-something-goes-wrong)<br>
+&emsp;3.11\. [C++ (GDExtension)](#c-gdextension)<br>
 4\. [Example](#example)<br>
 5\. [Further](#further)<br>
 6\. [Measurements](#measurements)
@@ -29,6 +31,10 @@ A player gets a call, switches the browser tab or minimizes the window. Your gam
 In the game: the player comes back and finds the pause menu.
 
 ![Phone with the running level, the home screen and the pause menu after the return](images/App-In-Background/game-phone.png)
+
+On the desktop: what comes when the player minimizes, maximizes or clicks away.
+
+![Four desktops with the game minimized, back, maximized and behind another window, each with its signals](images/App-In-Background/desktop-windows.png)
 
 In the editor: the button **Simulate Background** in the Game workspace.
 
@@ -60,7 +66,7 @@ var level := 3
 var coins := 42
 
 func _ready() -> void:
-	get_tree().application_background_entered.connect(save_game)
+	ApplicationServer.background_entered.connect(save_game)
 
 func save_game() -> void:
 	var file := ConfigFile.new()
@@ -80,20 +86,20 @@ public partial class SaveGame : Node
 
     public override void _Ready()
     {
-        GetTree().ApplicationBackgroundEntered += Save;
+        ApplicationServer.BackgroundEntered += Save;
     }
 
     public override void _ExitTree()
     {
-        GetTree().ApplicationBackgroundEntered -= Save;
+        ApplicationServer.BackgroundEntered -= Save;
     }
 
     private void Save()
     {
         var file = new ConfigFile();
-        file.SetValue("player", "level", _level);
-        file.SetValue("player", "coins", _coins);
-        file.Save("user://savegame.cfg");
+        file.SetValue(section: "player", key: "level", value: _level);
+        file.SetValue(section: "player", key: "coins", value: _coins);
+        file.Save(path: "user://savegame.cfg");
     }
 }
 ```
@@ -124,47 +130,139 @@ public override void _Notification(int what)
 
 ```gdscript
 func _ready() -> void:
-	get_tree().application_background_entered.connect(func(): get_tree().paused = true)
-	get_tree().application_background_exited.connect($PauseMenu.show)
+	ApplicationServer.background_entered.connect(on_left)
+	ApplicationServer.background_exited.connect(on_returned)
+
+func on_left() -> void:
+	get_tree().paused = true
+
+func on_returned() -> void:
+	$PauseMenu.show()
 ```
 
 ```csharp
 public override void _Ready()
 {
-    GetTree().ApplicationBackgroundEntered += OnLeft;
-    GetTree().ApplicationBackgroundExited += OnReturned;
+    ApplicationServer.BackgroundEntered += OnLeft;
+    ApplicationServer.BackgroundExited += OnReturned;
 }
 
 public override void _ExitTree()
 {
-    GetTree().ApplicationBackgroundEntered -= OnLeft;
-    GetTree().ApplicationBackgroundExited -= OnReturned;
+    ApplicationServer.BackgroundEntered -= OnLeft;
+    ApplicationServer.BackgroundExited -= OnReturned;
 }
 
 private void OnLeft() => GetTree().Paused = true;
 
-private void OnReturned() => GetNode<Control>("PauseMenu").Show();
+private void OnReturned() => GetNode<Control>(path: "PauseMenu").Show();
 ```
 
 A multiplayer game does not pause. Leave that line out.
 
+`ApplicationServer` lives longer than a scene. Connect a function of the node, as here. A lambda can stay connected when the scene is gone.
+
 ### 4. Mute the music of a minimized game
 
-A desktop game runs on, so its music does too.
+A desktop game runs on, so its music does too. Add one line to each of the two functions of step 3.
 
 ```gdscript
-func _ready() -> void:
-	get_tree().application_background_entered.connect(func(): AudioServer.set_bus_mute(0, true))
-	get_tree().application_background_exited.connect(func(): AudioServer.set_bus_mute(0, false))
+func on_left() -> void:
+	get_tree().paused = true
+	AudioServer.set_bus_mute(0, true)
+
+func on_returned() -> void:
+	$PauseMenu.show()
+	AudioServer.set_bus_mute(0, false)
 ```
 
 ```csharp
-private void OnLeft() => AudioServer.SetBusMute(0, true);
+private void OnLeft()
+{
+    GetTree().Paused = true;
+    AudioServer.SetBusMute(busIdx: 0, enable: true);
+}
 
-private void OnReturned() => AudioServer.SetBusMute(0, false);
+private void OnReturned()
+{
+    GetNode<Control>(path: "PauseMenu").Show();
+    AudioServer.SetBusMute(busIdx: 0, enable: false);
+}
 ```
 
-### 5. How long was the player away?
+### 5. Turn the music down when the player clicks away
+
+The game is still visible, but the player types in a chat window. That is the focus, not the background.
+
+```gdscript
+func _ready() -> void:
+	ApplicationServer.focus_exited.connect(on_focus_lost)
+	ApplicationServer.focus_entered.connect(on_focus_back)
+
+func on_focus_lost() -> void:
+	AudioServer.set_bus_volume_db(0, -12.0)
+
+func on_focus_back() -> void:
+	AudioServer.set_bus_volume_db(0, 0.0)
+```
+
+```csharp
+public override void _Ready()
+{
+    ApplicationServer.FocusExited += OnFocusLost;
+    ApplicationServer.FocusEntered += OnFocusBack;
+}
+
+public override void _ExitTree()
+{
+    ApplicationServer.FocusExited -= OnFocusLost;
+    ApplicationServer.FocusEntered -= OnFocusBack;
+}
+
+private void OnFocusLost() => AudioServer.SetBusVolumeDb(busIdx: 0, volumeDb: -12.0f);
+
+private void OnFocusBack() => AudioServer.SetBusVolumeDb(busIdx: 0, volumeDb: 0.0f);
+```
+
+When the player leaves for good, both come: first `focus_exited`, then `background_entered`. On the way back it is the other way round.
+
+### 6. Follow the window on the desktop
+
+A game with its own title bar changes the icon of its button. The player can also maximize with a double click or a shortcut, so listen to the window.
+
+```gdscript
+func _ready() -> void:
+	get_window().maximized.connect(on_maximized)
+	get_window().restored.connect(on_restored)
+
+func on_maximized() -> void:
+	$TitleBar/Maximize.icon = preload("res://ui/restore.svg")
+
+func on_restored() -> void:
+	$TitleBar/Maximize.icon = preload("res://ui/maximize.svg")
+```
+
+```csharp
+public override void _Ready()
+{
+    GetWindow().Maximized += OnMaximized;
+    GetWindow().Restored += OnRestored;
+}
+
+public override void _ExitTree()
+{
+    GetWindow().Maximized -= OnMaximized;
+    GetWindow().Restored -= OnRestored;
+}
+
+private void OnMaximized() => GetNode<Button>(path: "TitleBar/Maximize").Icon = GD.Load<Texture2D>(path: "res://ui/restore.svg");
+
+private void OnRestored() => GetNode<Button>(path: "TitleBar/Maximize").Icon = GD.Load<Texture2D>(path: "res://ui/maximize.svg");
+```
+
+`minimized` is the third signal. Use it for one window, for example to stop a preview in a second window. To save, use `background_entered`: it works on every platform.
+
+### 7. How long was the player away?
 
 ```gdscript
 var left_at := 0.0
@@ -186,33 +284,37 @@ private void OnReturned() => GD.Print($"Away for {(int)(Time.GetUnixTimeFromSyst
 
 A player can change the clock of the device. Do not give rewards for this number alone.
 
-### 6. Ask at any time
+### 8. Ask at any time
 
 ```gdscript
-if not get_tree().is_application_in_background():
+if not ApplicationServer.is_application_in_background():
 	show_hint("A friend is online")
 ```
 
 ```csharp
-if (!GetTree().IsApplicationInBackground())
+if (!ApplicationServer.IsApplicationInBackground())
 {
-    ShowHint("A friend is online");
+    ShowHint(text: "A friend is online");
 }
 ```
 
-### 7. Test it without a phone
+### 9. Test it without a phone
 
 1. Start the game and open the Game workspace.
-2. Press **Simulate Background**. The game gets the signal and saves.
-3. Press it again. The pause menu opens.
+2. Press **Simulate Background**. The game gets `focus_exited` and `background_entered`, and saves.
+3. Press it again. The game gets `background_exited` and `focus_entered`. The pause menu opens.
 
 The game runs on while the button is pressed. A phone would stop it: press **Suspend** as well to see that.
+
+The game inside the editor cannot be minimized. To test step 6, run it in its own window.
 
 ### When something goes wrong
 
 | What you see | Why | What to do |
 |---|---|---|
-| The signal does not come on a click into another window | The game is still visible. | Use `NOTIFICATION_APPLICATION_FOCUS_OUT`. |
+| `background_entered` does not come on a click into another window | The game is still visible. | Use `focus_exited`. |
+| `focus_entered` does not come at the start | The game starts in focus. | Call your function once in `_ready()`. |
+| `minimized` does not come | On phones, on the web and inside the editor there is no such window. On Linux with Wayland the desktop does not tell. | Use `background_entered`. |
 | The save is missing after closing the browser tab at once | The browser ended the page too early. | Save important things when they happen, not only here. |
 | The save is missing on a phone | The code waited with `await`. | Save directly in the function. |
 | The signal comes behind a permission dialog | Android pauses the game there. | Nothing, the player is back right after it. |
@@ -227,7 +329,7 @@ The game runs on while the button is pressed. A phone would stop it: press **Sus
 
 ## Further
 
-- What counts as background on each platform: [[Class-SceneTree]].
+- What counts as background on each platform: [[Class-ApplicationServer]].
 - Web: files must be in `user://`. The engine writes them to the browser right after the signal.
 - Web, export with the game on its own thread (`proxy_to_pthread`): the signal comes one frame later, a save can be lost.
 - Issue: [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944)

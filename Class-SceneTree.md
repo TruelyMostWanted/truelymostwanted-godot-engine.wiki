@@ -12,117 +12,17 @@ Manages the game loop via a hierarchy of nodes.
 1\. [Description](#description)<br>
 2\. [Planned changes](#planned-changes)<br>
 &emsp;2.1\. [Responsibility](#responsibility)<br>
-&emsp;2.2\. [Decisions](#decisions)<br>
-3\. [Planned changes](#planned-changes-1)<br>
-&emsp;3.1\. [Responsibility](#responsibility-1)<br>
-&emsp;3.2\. [get_nodes_with_all_tags](#get_nodes_with_all_tags)<br>
-&emsp;3.3\. [get_nodes_with_any_tag](#get_nodes_with_any_tag)<br>
-&emsp;3.4\. [When is a group faster?](#when-is-a-group-faster)<br>
-4\. [Methods](#methods)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [change_scene_with_transition](#change_scene_with_transition)
+&emsp;2.2\. [get_nodes_with_all_tags](#get_nodes_with_all_tags)<br>
+&emsp;2.3\. [get_nodes_with_any_tag](#get_nodes_with_any_tag)<br>
+&emsp;2.4\. [When is a group faster?](#when-is-a-group-faster)<br>
+3\. [Methods](#methods)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [change_scene_with_transition](#change_scene_with_transition)
 <!-- /toc -->
 
 ## Description
 
 This engine adds [`change_scene_with_transition()`](#change_scene_with_transition). See the guide [Scene Transitions](Scene-Transitions).
-
-## Planned changes
-
-> **Status:** 🟡 Planned · Contract: [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944) · Version: 0.4.0
-
-### Responsibility
-
-- **Does:** says when the game goes to the background and when it is back, the same on every platform.
-- **Does not:** pause the game, stop the sound or save my data. The script that listens does that.
-- **Used by:** scripts, [StatisticsServer](Class-StatisticsServer) and [AchievementsServer](Class-AchievementsServer) for their auto-save.
-- **Guide:** [App in the background](App-In-Background)
-
-In the background means: the system has paused the game, or no window of it can be seen.
-
-| Platform | In the background |
-|---|---|
-| Android | another app, home screen, locked screen, also behind a permission dialog |
-| iOS | another app, home screen, locked screen |
-| Web | another tab, minimized browser, closed tab |
-| Windows, Linux (X11) | all windows minimized |
-| macOS | all windows minimized, hidden or fully covered |
-| Linux (Wayland) | the desktop reports that the window is not shown; not every desktop does |
-
-A click into another window is not the background. Picture-in-picture is not either, the game is still visible. The editor and a server without a window never report it.
-
-**GDScript**
-```gdscript
-func _ready() -> void:
-	get_tree().application_background_entered.connect(save_game)
-	get_tree().application_background_exited.connect(show_pause_menu)
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    GetTree().ApplicationBackgroundEntered += SaveGame;
-    GetTree().ApplicationBackgroundExited += ShowPauseMenu;
-}
-
-public override void _ExitTree()
-{
-    GetTree().ApplicationBackgroundEntered -= SaveGame;
-    GetTree().ApplicationBackgroundExited -= ShowPauseMenu;
-}
-```
-
-| Signal | Parameters |
-|---|---|
-| `application_background_entered` | none |
-| `application_background_exited` | none |
-
-| Return | Method |
-|---|---|
-| `bool` | `is_application_in_background()` const |
-
-**`application_background_entered`**: emitted once when the game goes to the background.
-
-- Save here, directly in the function. Deferred calls still run. Code after an `await` runs when the player is back, or never.
-- Be quick. iOS ends a game that needs more than about 5 seconds.
-- Statistics and achievements save right after the signal, unless their auto-save is `Never`.
-- Not emitted when the game closes. Use `NOTIFICATION_WM_CLOSE_REQUEST` for that.
-- An error in one connected function does not stop the others.
-
-**`application_background_exited`**: emitted once when the player is back. It never comes without `application_background_entered` before it. If the system ended the game, the game starts anew and the signal does not come.
-
-**`is_application_in_background()`**: `true` from just before the first signal until just before the second one. `false` at the start, in the editor and on a server without a window.
-
-All signals come on the main thread.
-
-**Changed notifications:** the web also sends `NOTIFICATION_APPLICATION_PAUSED` and `NOTIFICATION_APPLICATION_RESUMED`. The desktop does not, because a minimized game runs on.
-
-### Decisions
-
-#### Why not only Godot's notification?
-
-A minimized desktop game is not paused. `PAUSED` would be wrong there and would stop old scripts.
-
-```gdscript
-func _notification(what: int) -> void:
-	if what == NOTIFICATION_APPLICATION_PAUSED:
-		print("Phone or web")  # never on the desktop
-```
-
-#### Why `application_background_entered`?
-
-Godot says "application" for the whole program, as in `NOTIFICATION_APPLICATION_PAUSED`, and "entered" and "exited" for pairs, as in `mouse_entered`.
-
-#### How does a script play it without a phone?
-
-With the button **Simulate Background** in the Game workspace, or by sending the notification:
-
-```gdscript
-get_tree().notification(NOTIFICATION_APPLICATION_PAUSED)
-print(get_tree().is_application_in_background())  # true
-get_tree().notification(NOTIFICATION_APPLICATION_RESUMED)
-```
 
 ## Planned changes
 

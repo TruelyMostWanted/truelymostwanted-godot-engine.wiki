@@ -1,0 +1,44 @@
+# DisplayServer
+
+**Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
+
+A server interface for low-level window management.
+
+> This page lists only what this engine adds to `DisplayServer`. Everything else is described in the official [DisplayServer](https://docs.godotengine.org/en/stable/classes/class_displayserver.html) class reference.
+
+<!-- toc -->
+**Contents**
+
+1\. [Planned changes](#planned-changes)<br>
+&emsp;1.1\. [Responsibility](#responsibility)<br>
+&emsp;1.2\. [Decisions](#decisions)
+<!-- /toc -->
+
+## Planned changes
+
+> **Status:** 🟡 Planned · Contract: [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944) · Version: 0.4.0
+
+### Responsibility
+
+- **Does:** tells a window that the system has changed its mode.
+- **Does not:** say what changed (that is [Window](Class-Window), with `minimized`, `maximized` and `restored`).
+- **Used by:** `Window`. A script needs it only with `window_set_window_event_callback()`.
+
+| Constant of `WindowEvent` | Value | Meaning |
+|---|---|---|
+| `WINDOW_EVENT_MODE_CHANGED` | 10 | The mode of the window may have changed. Ask `window_get_mode()`. |
+
+- Sent on Windows, macOS and Linux. Android, iOS and the web never send it.
+- It can come when the mode is the same as before. `Window` compares, a callback of my own has to do that too.
+
+### Decisions
+
+#### Why a new event?
+
+Windows, macOS and Linux tell the engine today that a window was minimized, but the engine does not pass it on. Asking every window in every frame would cost time on Linux.
+
+```gdscript
+func on_window_event(event: int) -> void:
+	if event == DisplayServer.WINDOW_EVENT_MODE_CHANGED:
+		print(DisplayServer.window_get_mode())
+```
