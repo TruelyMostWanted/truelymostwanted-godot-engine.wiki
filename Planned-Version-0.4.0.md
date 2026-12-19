@@ -64,10 +64,11 @@ After [Version 0.3.4](Planned-Version-0.3.4)
 13\. [Editor](#editor)<br>
 &emsp;13.1\. [Add a paint tool for `DrawableTexture2D`](#add-a-paint-tool-for-drawabletexture2d)<br>
 &emsp;13.2\. [Add a `PianoRoll` control and a read-only MIDI dock](#add-a-pianoroll-control-and-a-read-only-midi-dock)<br>
-14\. [Tests](#tests)<br>
-&emsp;14.1\. [Add unit tests in code with `@test` and `[Test]`](#add-unit-tests-in-code-with-test-and-test)<br>
-&emsp;14.2\. [Add a `--user-dir` start parameter to choose the `user://` folder](#add-a---user-dir-start-parameter-to-choose-the-user-folder)<br>
-&emsp;14.3\. [Fix misleading `class_name` errors in headless and check-only runs](#fix-misleading-class_name-errors-in-headless-and-check-only-runs)
+14\. [Parameters](#parameters)<br>
+&emsp;14.1\. [Add a `--user-dir` start parameter to choose the `user://` folder](#add-a---user-dir-start-parameter-to-choose-the-user-folder)<br>
+15\. [Tests](#tests)<br>
+&emsp;15.1\. [Add unit tests in code with `@test` and `[Test]`](#add-unit-tests-in-code-with-test-and-test)<br>
+&emsp;15.2\. [Fix misleading `class_name` errors in headless and check-only runs](#fix-misleading-class_name-errors-in-headless-and-check-only-runs)
 <!-- /toc -->
 
 ## Core
@@ -360,6 +361,12 @@ A small paint window for `DrawableTexture2D` (Godot 4.7), opened with "Edit" in 
 
 Idea, concept open. A `PianoRoll` control and a read-only MIDI dock in the editor. Nice to have.
 
+## Parameters
+
+### Add a `--user-dir` start parameter to choose the `user://` folder
+
+A start parameter `--user-dir <path>` sets the `user://` folder. Tests, also headless ones, can then use a custom user path and never write into the real data of a player.
+
 ## Tests
 
 ### Add unit tests in code with `@test` and `[Test]`
@@ -370,10 +377,6 @@ Unit tests directly in code: a GDScript `@test` annotation and a C# `[Test("Test
 
 - Do the tests run only as `@tool` scripts, or also at runtime?
 - Return `bool` or `Error`?
-
-### Add a `--user-dir` start parameter to choose the `user://` folder
-
-A start parameter `--user-dir <path>` sets the `user://` folder. Tests, also headless ones, can then use a custom user path and never write into the real data of a player.
 
 ### Fix misleading `class_name` errors in headless and check-only runs
 
