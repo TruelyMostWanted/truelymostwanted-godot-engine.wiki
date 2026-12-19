@@ -76,10 +76,10 @@ func _on_picker_value_changed(value: TimeSpan) -> void:
 ```csharp
 public override void _Ready()
 {
-    var picker = GetNode<TimeSpanPicker>("TimeSpanPicker");
-    picker.MinValue = Godot.TimeSpan.FromMinutes(1);
-    picker.MaxValue = Godot.TimeSpan.FromHours(2);
-    picker.Value = Godot.TimeSpan.FromMinutes(25);
+    var picker = GetNode<TimeSpanPicker>(path: "TimeSpanPicker");
+    picker.MinValue = Godot.TimeSpan.FromMinutes(minutes: 1);
+    picker.MaxValue = Godot.TimeSpan.FromHours(hours: 2);
+    picker.Value = Godot.TimeSpan.FromMinutes(minutes: 25);
     picker.DaysVisible = false;
     picker.MillisecondsVisible = false;
     picker.ValueChanged += OnPickerValueChanged;

@@ -136,6 +136,7 @@ git clone https://github.com/TruelyMostWanted/truelymostwanted-godot-engine.wiki
 ```
 - **Class page:** copy `Template-Class-Reference.md` to `Class-<Class>.md`. Same order as the XML: Description, Tutorials, Properties, Methods, Signals, Enumerations, Constants, then the descriptions.
 - **Guide page:** copy `Template-Guide.md`. What it is for, how it works, then one heading per task, each with **GDScript**, **C#** and **C++ (GDExtension)** code. No method tables: they belong on the class page.
+- **C# examples use named arguments**, so the code explains itself: `cells.SetCell(coords: new Vector2I(x: 2, y: 3))`, not `cells.SetCell(new Vector2I(2, 3))`. The only exception is a call where a name is not possible or says nothing, such as `GD.Print(text)`.
 - Hot paths get a `## Measurements` section at the bottom (time, memory, platforms), the same numbers as in the issue.
 - Add the guide to the topic table in `Home.md` and to `_Sidebar.md`; class pages go in `_Sidebar.md` too.
 - Screenshots go to `images/<Page>/`.
@@ -185,6 +186,7 @@ git add -A; git commit -m "Data grid: guide and class reference (#479)"; git pus
 - [ ] `>` written as `&gt;`, deprecated API has `deprecated="..."` pointing to the new API.
 - [ ] `doc-status` and `make-rst` pass.
 - [ ] `Class-<Class>` page per new or changed class, guide page per feature, both with GDScript, C# and C++.
+- [ ] C# examples use named arguments.
 - [ ] `Home` and `_Sidebar` updated, images in `images/<Page>/`.
 - [ ] `wiki-embed.py` and `wiki-toc.py` run without errors; wiki pushed to `master`.
 - [ ] `GLOSSARY.md` entry and file-index row.

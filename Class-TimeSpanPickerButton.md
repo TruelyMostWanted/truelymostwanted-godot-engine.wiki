@@ -71,9 +71,9 @@ func _on_button_value_changed(value: TimeSpan) -> void:
 ```csharp
 public override void _Ready()
 {
-    var button = GetNode<TimeSpanPickerButton>("TimeSpanPickerButton");
-    button.MaxValue = Godot.TimeSpan.FromHours(2);
-    button.Value = Godot.TimeSpan.FromMinutes(25);
+    var button = GetNode<TimeSpanPickerButton>(path: "TimeSpanPickerButton");
+    button.MaxValue = Godot.TimeSpan.FromHours(hours: 2);
+    button.Value = Godot.TimeSpan.FromMinutes(minutes: 25);
     button.DaysVisible = false;
     button.MillisecondsVisible = false;
     button.ValueChanged += OnButtonValueChanged;

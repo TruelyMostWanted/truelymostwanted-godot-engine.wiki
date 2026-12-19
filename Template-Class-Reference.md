@@ -38,7 +38,7 @@ ClassName.do_something("value")
 
 **C#**
 ```csharp
-ClassName.DoSomething("value");
+ClassName.DoSomething(value: "value");
 ```
 
 **C++ (GDExtension)**

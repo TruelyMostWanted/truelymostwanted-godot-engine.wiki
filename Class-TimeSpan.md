@@ -100,11 +100,11 @@ func _ready() -> void:
 
 **C#**
 ```csharp
-[Export] public Godot.TimeSpan WaitTime { get; set; } = Godot.TimeSpan.FromHours(4);
+[Export] public Godot.TimeSpan WaitTime { get; set; } = Godot.TimeSpan.FromHours(hours: 4);
 
 public override void _Ready()
 {
-    Godot.TimeSpan longer = WaitTime + new Godot.TimeSpan(0, 1, 30, 0, 0);
+    Godot.TimeSpan longer = WaitTime + new Godot.TimeSpan(days: 0, hours: 1, minutes: 30, seconds: 0, milliseconds: 0);
     GD.Print(longer);               // 05:30:00
     GD.Print(longer.Minutes);       // 30
     GD.Print(longer.TotalMinutes);  // 330
@@ -302,7 +302,7 @@ A unit without its letter is left out: 2 days and 4 hours with `"hh:mm"` give `0
 
 On invalid input, which is another letter (`"hh:xx"`), too many of one letter (`"hhh"`) or an open quote: an error in the console, returns the fixed text of `to_text()`.
 
-In C#: `ToString("hh:mm")`. Unlike `System.TimeSpan`, it keeps the minus.
+In C#: `ToString(format: "hh:mm")`. Unlike `System.TimeSpan`, it keeps the minus.
 
 ### from_days
 `TimeSpan` **from_days**(days: `float`) static
@@ -339,7 +339,7 @@ Creates a duration from seconds. `from_seconds(0.5)` gives 500 ms. On invalid in
 
 Creates a duration from the fixed text that `to_text()` gives: `"04:00:00"`, `"2.03:30:00"`, `"-02:00:00"` or `"00:00:00.002400"`. Use it for JSON files, tables and input fields. The form is `[-][days.]hours:minutes:seconds[.fraction]`. Hours go from 0 to 23, minutes and seconds from 0 to 59, with one or two digits. The fraction has one to seven digits: `.5` is half a second, the seventh digit (from .NET) is dropped. Spaces around the text are ignored. On invalid input such as `"4 hours"`, `"04:00"`, `"24:00:00"` or an empty text: an error in the console, returns zero. A text out of range gives the largest or smallest value, with an error.
 
-In C#: `Parse("04:00:00")`.
+In C#: `Parse(text: "04:00:00")`.
 
 ### subtract_days
 `void` **subtract_days**(days: `float`)
@@ -418,7 +418,7 @@ print(span.format("hh:mm"))  # 04:00
 ```
 
 ```csharp
-GD.Print(span.ToString("hh:mm"));  // 04:00
+GD.Print(span.ToString(format: "hh:mm"));  // 04:00
 ```
 
 ### What does my own format show for a negative duration?

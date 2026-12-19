@@ -71,7 +71,7 @@ using Godot;
 
 public partial class Chest : Node
 {
-    [Export] public Godot.TimeSpan WaitTime { get; set; } = Godot.TimeSpan.FromHours(4);
+    [Export] public Godot.TimeSpan WaitTime { get; set; } = Godot.TimeSpan.FromHours(hours: 4);
 }
 ```
 
@@ -82,7 +82,7 @@ var big_chest := TimeSpan(0, 1, 30, 0, 0)
 ```
 
 ```csharp
-var bigChest = new Godot.TimeSpan(0, 1, 30, 0, 0);
+var bigChest = new Godot.TimeSpan(days: 0, hours: 1, minutes: 30, seconds: 0, milliseconds: 0);
 ```
 
 ### 2. Count down and compare
@@ -97,7 +97,7 @@ func _process(delta: float) -> void:
 ```
 
 ```csharp
-private Godot.TimeSpan _left = Godot.TimeSpan.FromHours(4);
+private Godot.TimeSpan _left = Godot.TimeSpan.FromHours(hours: 4);
 
 public override void _Process(double delta)
 {
@@ -105,7 +105,7 @@ public override void _Process(double delta)
     {
         return;  // The chest is open.
     }
-    _left.SubtractSeconds(delta);
+    _left.SubtractSeconds(seconds: delta);
 }
 ```
 
@@ -120,7 +120,7 @@ left.hours += 1                       # 03:30:00
 ```
 
 ```csharp
-var left = new Godot.TimeSpan(0, 1, 10, 0, 0);  // 01:10:00
+var left = new Godot.TimeSpan(days: 0, hours: 1, minutes: 10, seconds: 0, milliseconds: 0);  // 01:10:00
 left.Minutes = 90;                              // 02:30:00
 left.Hours += 1;                                // 03:30:00
 ```
@@ -142,7 +142,7 @@ An `add_` or `subtract_` method changes only a copy here, because `chest.wait_ti
 In C#, set a part on an own variable and assign it back:
 
 ```csharp
-chest.WaitTime -= Godot.TimeSpan.FromMinutes(10);  // works
+chest.WaitTime -= Godot.TimeSpan.FromMinutes(minutes: 10);  // works
 
 Godot.TimeSpan waitTime = chest.WaitTime;
 waitTime.Hours = 4;
@@ -163,12 +163,12 @@ print(TimeSpan(0, 0, 1, 23, 456).format("mm:ss.fff"))  # 01:23.456
 ```
 
 ```csharp
-var left = Godot.TimeSpan.FromMinutes(90);
+var left = Godot.TimeSpan.FromMinutes(minutes: 90);
 GD.Print(left);                                    // 01:30:00
 GD.Print($"{left.Hours} h {left.Minutes} min");    // 1 h 30 min
 GD.Print(left.TotalMinutes);                       // 90
-GD.Print(left.ToString("hh:mm"));                  // 01:30
-GD.Print(new Godot.TimeSpan(0, 0, 1, 23, 456).ToString("mm:ss.fff"));  // 01:23.456
+GD.Print(left.ToString(format: "hh:mm"));                  // 01:30
+GD.Print(new Godot.TimeSpan(days: 0, hours: 0, minutes: 1, seconds: 23, milliseconds: 456).ToString(format: "mm:ss.fff"));  // 01:23.456
 ```
 
 The letters are the ones of C#. A backslash before `:` and `.` is allowed, so a format copied from C# works. A negative duration gets a minus in front: 2 hours late with `"hh:mm"` gives `-02:00`.
@@ -194,7 +194,7 @@ chest.wait_time = TimeSpan.from_text(data["wait_time"])
 
 ```csharp
 string text = chest.WaitTime.ToString();          // 04:00:00
-chest.WaitTime = Godot.TimeSpan.Parse(text);
+chest.WaitTime = Godot.TimeSpan.Parse(text: text);
 ```
 
 ### 6. Measure a function
@@ -209,7 +209,7 @@ print(took.total_milliseconds)  # 2.4
 ```csharp
 ulong start = Time.GetTicksUsec();
 LoadLevel();
-var took = Godot.TimeSpan.FromMicroseconds((long)(Time.GetTicksUsec() - start));
+var took = Godot.TimeSpan.FromMicroseconds(microseconds: (long)(Time.GetTicksUsec() - start));
 GD.Print(took.TotalMilliseconds);  // 2.4
 ```
 
@@ -243,9 +243,9 @@ func _ready() -> void:
 ```csharp
 public override void _Ready()
 {
-    var picker = GetNode<TimeSpanPicker>("TimeSpanPicker");
-    picker.MinValue = Godot.TimeSpan.FromMinutes(1);
-    picker.MaxValue = Godot.TimeSpan.FromHours(8);
+    var picker = GetNode<TimeSpanPicker>(path: "TimeSpanPicker");
+    picker.MinValue = Godot.TimeSpan.FromMinutes(minutes: 1);
+    picker.MaxValue = Godot.TimeSpan.FromHours(hours: 8);
     picker.Value = chest.WaitTime;
     picker.DaysVisible = false;
     picker.SecondsVisible = false;

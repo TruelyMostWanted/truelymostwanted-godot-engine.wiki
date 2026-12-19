@@ -62,10 +62,10 @@ dialog.popup_centered()
 **C#**
 ```csharp
 var dialog = new TimeSpanDialog();
-dialog.MaxValue = Godot.TimeSpan.FromHours(2);
-dialog.Value = Godot.TimeSpan.FromMinutes(25);
+dialog.MaxValue = Godot.TimeSpan.FromHours(hours: 2);
+dialog.Value = Godot.TimeSpan.FromMinutes(minutes: 25);
 dialog.ValueSelected += (value) => GD.Print(value);  // 00:25:00
-AddChild(dialog);
+AddChild(node: dialog);
 dialog.PopupCentered();
 ```
 
