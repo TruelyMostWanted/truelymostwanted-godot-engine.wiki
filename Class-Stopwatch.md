@@ -1,6 +1,6 @@
 # Stopwatch
 
-> **Status:** 🟡 Planned · Contract: [#942](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942) · Version: 0.4.0
+> **Status:** 🟡 Planned · Contract: [#1028](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1028) · Version: 0.4.0
 
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
 

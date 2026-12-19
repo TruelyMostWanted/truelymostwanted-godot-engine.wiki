@@ -1,6 +1,6 @@
 # Measuring code
 
-> **Status:** 🟡 Planned · Docs: [#942](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942) · Version: 0.4.0
+> **Status:** 🟡 Planned · Docs: [#1031](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1031) · Version: 0.4.0
 
 A `Stopwatch` tells you how long your code takes. On this page a level loads slowly, and you find out why. Every name is explained in [[Class-Stopwatch]], the result in [[Class-TimeSpan]].
 
