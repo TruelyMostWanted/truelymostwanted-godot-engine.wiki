@@ -1,6 +1,6 @@
 # PathGraph2D
 
-> **Status:** 🟡 Planned · Contract: [##1231](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/#1231) · Version: 0.4.0
+> **Status:** 🟡 Planned · Contract: [#1231](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1231) · Version: 0.4.0
 
 **Inherits:** [Node2D](https://docs.godotengine.org/en/stable/classes/class_node2d.html) < [CanvasItem](https://docs.godotengine.org/en/stable/classes/class_canvasitem.html) < [Node](https://docs.godotengine.org/en/stable/classes/class_node.html)
 
