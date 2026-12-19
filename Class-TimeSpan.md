@@ -237,7 +237,7 @@ Creates a duration from seconds. `from_seconds(0.5)` gives 500 ms. On invalid in
 
 ## Open Names
 
-- `add_` methods on a property of another object, such as `chest.wait_time.add_minutes(-10)`: they change only a copy, the chest keeps its value. Proposal: a warning in the script editor.
+- Subtracting with a method: `add_minutes(-10)` (proposal), extra `subtract_` methods, or `update_minutes(mode, amount)` with an enum.
 - `NAN` as input: `from_` methods give zero, `add_` methods add nothing, both with an error.
 
 ## Decisions
@@ -300,4 +300,13 @@ Parts and totals are read-only. The `add_` methods, one per unit, change the dur
 var wait_time := TimeSpan.from_minutes(90)
 wait_time.add_minutes(-10)                            # wait_time is 01:20:00
 var shorter := wait_time - TimeSpan.from_minutes(10)  # 01:10:00, wait_time stays 01:20:00
+```
+
+### What happens with a duration of another object?
+
+`chest.wait_time` gives a copy, as with `Vector2`. An `add_` method would change only this copy, so the script editor shows a warning. Use `+=` or `-=` instead. C# behaves the same, without the warning.
+
+```gdscript
+chest.wait_time.add_minutes(-10)              # warning: the chest keeps its value
+chest.wait_time -= TimeSpan.from_minutes(10)  # works
 ```
