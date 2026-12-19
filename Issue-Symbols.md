@@ -24,7 +24,7 @@ Every issue title starts with a role word and its symbol, then the title: `CODE 
 | `DATAMODEL 🔢` | Data model | chapter 1: data structures with fields, C++ types, bytes and example records | `DATAMODEL 🔢 Define DataOperation for undo and redo of table edits` |
 | `CONTRACT 🤝` | Contract | chapter 1: links one wiki class page per class with its job and every public name | `CONTRACT 🤝 Name the API of DataTableReader` |
 | `DOCS 📚` | Docs | chapter 1: the guide, written before the code and checked in chapter 3 | `DOCS 📚 Document data tables in the wiki` |
-| `REVIEW PLAN 📝` | Plan review | last issue of chapter 1: does the human approve the plan? Done starts chapter 2 | `REVIEW PLAN 📝 Approve the plan of TimeSpan` |
+| `REVIEW PLAN 📝` | Plan review | last issue of chapter 1: does the human approve the plan? Marking it as Done is enough, then chapter 2 starts | `REVIEW PLAN 📝 Approve the plan of TimeSpan` |
 | `CODE 💻` | Code task | chapter 2: one module of code with its unit tests | `CODE 💻 Load tables in the background in the Data Table dock` |
 | `ASSET 🧱` | Asset task | chapter 2: images, music, sound, 3D models with their license | `ASSET 🧱 Create the editor icons of the data docks` |
 | `UI 🎨` | UI task | chapter 2: one UI module, a Control scene as PackedScene | `UI 🎨 Build the row header bar of the Data Table dock` |

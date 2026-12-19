@@ -138,7 +138,7 @@ No code is written here. Each issue answers one question and builds on the resul
 | DATAMODEL 🔢 | What data does it need? | The variables with their C++ types as JSON or INI, a byte layout from top to bottom, one example record. | Person |
 | CONTRACT 🤝 | What class declarations are needed? | One wiki page per class: its job, and every method, signal, property and parameter. | Person |
 | DOCS 📚 | How do you use it? | The guide in the wiki, written before the code. | Person |
-| REVIEW PLAN 📝 | Does the human approve it? | Yes or no to the whole plan. Yes: chapter 2 starts. | Person |
+| REVIEW PLAN 📝 | Does the human approve it? | Yes or no to the whole plan. Marking the issue as Done is enough, then chapter 2 starts. | Person |
 
 **After the research there are two ways:**
 
@@ -167,7 +167,7 @@ A later part may change an earlier one. So the three are finished together, once
 **The plan ends with a review by a person.** REVIEW PLAN is the last issue of the chapter:
 
 - It holds only two lists of links: the issues of the chapter and the wiki pages. No summary, so every reviewer opens them and looks at the work itself.
-- The person sets it to Done: the whole plan is approved, and the AI starts to build without asking again.
+- **Marking the issue as Done is enough.** No comment, no tick and no message in the chat is needed. The whole plan is approved then, and the AI starts to build without asking again.
 - The person wants a change: the issue it belongs to is changed, REVIEW PLAN stays open.
 - In a fully automatic run the AI accepts it itself and leaves a note: "Automatically accepted by the AI agent in autonomous mode."
 
