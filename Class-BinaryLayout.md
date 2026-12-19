@@ -81,7 +81,7 @@ GD.Print(layout.GetRecordSize()); // 16 + 4 = 20
 
 ## Planned changes
 
-> **Status:** 🟡 Planned · Contract: [#1106](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1106) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1106](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1106) · Version: 0.4.0
 
 - **Does:** describes the bytes of one record, and now also the order of the values in the file.
 - **Does not:** make the file smaller. Both orders have the same size. For small files take [ParquetSerializer](Class-ParquetSerializer).

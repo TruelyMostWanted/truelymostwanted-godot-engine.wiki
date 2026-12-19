@@ -66,7 +66,7 @@ See the guide [Record readers and writers](Text-Serialization).
 
 ## Planned changes
 
-> **Status:** 🟡 Planned · Contract: [#1106](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1106) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1106](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1106) · Version: 0.4.0
 
 - **Does:** also opens `.parquet` files, row by row or page by page, with the types of the file.
 - **Does not:** read one column alone. That is `read_column_values()` of [ParquetReader](Class-ParquetReader#read_column_values).

@@ -1,6 +1,6 @@
 # Compact table files
 
-> **Status:** 🟡 Planned · Docs: [#1108](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1108) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Docs: [#1108](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1108) · Version: 0.4.0
 
 Large tables become small [Apache Parquet](https://parquet.apache.org/) files, one field of a large file loads alone, and you change single values without a script or without writing the file again. Related: [Binary Layout](Binary-Layout), [Data Tables](Data-Tables), [ParquetSerializer](Class-ParquetSerializer), [ParquetReader](Class-ParquetReader), [BinaryLayout](Class-BinaryLayout#planned-changes).
 
@@ -109,7 +109,7 @@ private void SaveDrops()
 }
 ```
 
-The file knows its names and types, so there is no layout to keep. A `DataTable` works the same way: pass the table instead of the list.
+The file knows its names and types, so there is no layout to keep. A `DataTable` works the same way: pass the table instead of the list. The file is packed with zstd; `compression` of [ParquetOptions](Class-ParquetOptions#compression) also offers gzip or none.
 
 ### 2. Load it
 
@@ -356,7 +356,7 @@ private void SetPrice(BinaryLayout layout, int index, int price)
 | `column "price" uses the compression LZ4` | The same. The engine reads none, zstd and gzip. |
 | A banner in the Tables dock, Edit Mode is off | One column cannot be read. You can look at the others. |
 | `drops.parquet changed on disk` when you save | The file was written elsewhere. Undo your changes to read it again. |
-| `the text has 40 bytes, the field "item_name" has 32` | Use a shorter text, or a larger field and a new file. |
+| `"item_name" in record 1: the text has 40 bytes, the field has 32` | Use a shorter text, or a larger field and a new file. |
 | `The file has 1003 bytes, records of 48 bytes do not fit` | It is the wrong layout, or the file is cut. Nothing was overwritten. |
 | `the end of the file is missing` | The file was copied only in part, or it is no Parquet file. |
 | `record 70000 has a new column` | Name all columns in `ParquetOptions.layout`, see step 6. |

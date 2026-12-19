@@ -44,7 +44,7 @@ writer.Close();
 
 ## Planned changes
 
-> **Status:** 🟡 Planned · Contract: [#1106](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1106) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1106](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1106) · Version: 0.4.0
 
 - **Does:** writes records step by step, in the order the layout names. Overwrites single values of a file that exists.
 - **Does not:** choose the order. That is `order` of [BinaryLayout](Class-BinaryLayout#planned-changes).

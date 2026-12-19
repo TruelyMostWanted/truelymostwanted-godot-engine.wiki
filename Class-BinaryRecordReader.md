@@ -46,7 +46,7 @@ var record = reader.ReadRecord();
 
 ## Planned changes
 
-> **Status:** 🟡 Planned · Contract: [#1106](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1106) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1106](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1106) · Version: 0.4.0
 
 - **Does:** reads records in both orders, and one field alone.
 - **Does not:** build objects. That is [BinaryRecordDeserializer](Class-BinaryRecordDeserializer).
