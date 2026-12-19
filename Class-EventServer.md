@@ -1,6 +1,6 @@
 # EventServer
 
-> **Status:** 🟡 Planned · Contract: [#1023](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1023) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1023](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1023) · Version: 0.4.0
 
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
@@ -26,8 +26,7 @@ Singleton that tells everyone who listens about an event.
 &emsp;7.6\. [remove_all_listeners](#remove_all_listeners)<br>
 &emsp;7.7\. [remove_listener](#remove_listener)<br>
 &emsp;7.8\. [remove_sender_listener](#remove_sender_listener)<br>
-8\. [Open Names](#open-names)<br>
-9\. [Decisions](#decisions)
+8\. [Decisions](#decisions)
 <!-- /toc -->
 
 ## Responsibility
@@ -35,7 +34,7 @@ Singleton that tells everyone who listens about an event.
 - **Does:** takes an event from a sender and passes it to every listener that wants it.
 - **Does not:** give orders and collect answers (that is [CallableServer](Class-CallableServer)) or run typed lines (that is [CommandServer](Class-CommandServer)).
 - **Used by:** the user's scripts, extensions and the "Events" tab of the debugger.
-- **Data model:** #1024, `EventListener`.
+- **Data model:** [#1024](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1024), `EventListener`.
 
 ## Description
 
@@ -75,7 +74,7 @@ func _on_enemy_defeated(sender: Object, event: StringName, payload: int) -> void
 // Enemy.cs
 public void Die()
 {
-    EventServer.Emit(this, "enemy/defeated", 10);
+    EventServer.Emit(sender: this, @event: "enemy/defeated", payload: 10);
     QueueFree();
 }
 ```
@@ -85,7 +84,8 @@ private int _points;
 
 public override void _Ready()
 {
-    EventServer.AddListener("enemy/defeated", Callable.From<GodotObject, StringName, int>(OnEnemyDefeated));
+    var listener = Callable.From<GodotObject, StringName, int>(action: OnEnemyDefeated);
+    EventServer.AddListener(@event: "enemy/defeated", listener: listener);
 }
 
 private void OnEnemyDefeated(GodotObject sender, StringName eventName, int payload)
@@ -186,20 +186,14 @@ Removes a listener of `add_listener()`. Use the same `event`, `listener` and `se
 
 Removes a listener of `add_sender_listener()`. Returns `true` if it was there. On invalid input, or if it was not there: `false`, without an error.
 
-## Open Names
-
-- `EventServer`, the alternative is `EventBus`
-- `add_listener()` and `remove_listener()`, the alternative is `register_callable()` as in `CallableServer`
-- `add_sender_listener()`, the alternative is an empty name in `add_listener()`
-- `application/events/declared_names`, as `application/callables/declared_names`
-
 ## Decisions
 
 | Question | Decision | Example |
 |---|---|---|
 | Why not `EventBus`? | Many projects have an autoload or a class of that name. An engine class would stop them from opening without errors. (decided by the agent, 2026-12-19) | `class_name EventBus` goes on working. |
 | Why do listeners always get three values? | One form for all, the same as the signal. A function can serve several events. (decided by the agent, 2026-12-19) | `func _on_event(sender, event, payload)` |
-| What if I need more than one value? | Send a `Dictionary` or an object of your own. (decided by the agent, 2026-12-19) | `emit(self, &"item/sold", {"id": 7, "gold": 30})` |
+| What if I need more than one value? | Send a `Dictionary` or an object of your own. The payload stays one value of type `Variant`, `null` if you send none. (decided by me, 2026-12-19) | `emit(self, &"item/sold", {"id": 7, "gold": 30})` |
+| Are the names final? | Yes: `EventServer`, `add_listener()`, `remove_listener()`, `add_sender_listener()` and `application/events/declared_names`. Approved with the plan in [#1074](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1074). (decided by me, 2026-12-19) | `EventServer.add_listener(&"enemy/defeated", _on_enemy_defeated)` |
 | How do I hear an event only once? | The listener removes itself. (decided by the agent, 2026-12-19) | `EventServer.remove_listener(event, _on_first_win)` |
 | Is removing a missing listener an error? | No, `false` is enough, as in `CallableServer`. (decided by the agent, 2026-12-19) | Cleaning up twice does no harm. |
 | Does an empty name mean all events? | No, that is an error. An empty variable would then hear everything. (decided by the agent, 2026-12-19) | `event_emitted.connect(_log)` |

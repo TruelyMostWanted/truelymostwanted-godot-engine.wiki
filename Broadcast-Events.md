@@ -1,6 +1,6 @@
 # Broadcast Events
 
-> **Status:** 🟡 Planned · Docs: [##1073](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/#1073) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Docs: [#1073](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1073) · Version: 0.4.0
 
 `EventServer` tells everyone who listens that something happened, without sender and listener knowing each other. This page builds an arena: enemies give points, a bar shows the health of the boss, and a quest from a file counts. Every name is explained in [[Class-EventServer]]. To call a function by name and get an answer, see [[Callable-Server]].
 
@@ -83,7 +83,7 @@ public partial class Enemy : CharacterBody2D
 {
     public void Die()
     {
-        EventServer.Emit(this, "enemy/defeated", 10);
+        EventServer.Emit(sender: this, @event: "enemy/defeated", payload: 10);
         QueueFree();
     }
 }
@@ -117,7 +117,8 @@ public partial class Score : Label
 
     public override void _Ready()
     {
-        EventServer.AddListener("enemy/defeated", Callable.From<GodotObject, StringName, int>(OnEnemyDefeated));
+        var listener = Callable.From<GodotObject, StringName, int>(action: OnEnemyDefeated);
+        EventServer.AddListener(@event: "enemy/defeated", listener: listener);
     }
 
     private void OnEnemyDefeated(GodotObject sender, StringName eventName, int payload)
@@ -157,7 +158,8 @@ public partial class BossBar : ProgressBar
 
     public override void _Ready()
     {
-        EventServer.AddListener("boss/health_changed", Callable.From<GodotObject, StringName, int>(OnHealthChanged), Boss);
+        var listener = Callable.From<GodotObject, StringName, int>(action: OnHealthChanged);
+        EventServer.AddListener(@event: "boss/health_changed", listener: listener, sender: Boss);
     }
 
     private void OnHealthChanged(GodotObject sender, StringName eventName, int payload)
@@ -174,7 +176,8 @@ EventServer.add_sender_listener(boss, _on_boss_event)
 ```
 
 ```csharp
-EventServer.AddSenderListener(Boss, Callable.From<GodotObject, StringName, Variant>(OnBossEvent));
+var listener = Callable.From<GodotObject, StringName, Variant>(action: OnBossEvent);
+EventServer.AddSenderListener(sender: Boss, listener: listener);
 ```
 
 ### 4. Hear everything
@@ -242,7 +245,8 @@ public partial class Quest : Node
     {
         _eventName = data["event"].AsStringName();
         _left = data["count"].AsInt32();
-        EventServer.AddListener(_eventName, Callable.From<GodotObject, StringName, Variant>(OnEvent));
+        var listener = Callable.From<GodotObject, StringName, Variant>(action: OnEvent);
+        EventServer.AddListener(@event: _eventName, listener: listener);
     }
 
     private void OnEvent(GodotObject sender, StringName eventName, Variant payload)
@@ -250,8 +254,9 @@ public partial class Quest : Node
         _left--;
         if (_left == 0)
         {
-            EventServer.RemoveListener(_eventName, Callable.From<GodotObject, StringName, Variant>(OnEvent));
-            EventServer.Emit(this, "quest/advanced");
+            var listener = Callable.From<GodotObject, StringName, Variant>(action: OnEvent);
+            EventServer.RemoveListener(@event: _eventName, listener: listener);
+            EventServer.Emit(sender: this, @event: "quest/advanced");
         }
     }
 }
@@ -276,6 +281,7 @@ A name that is not in the list gives one warning with the closest name. The even
 1. Run the game and open the tab "Events" of the debugger.
 2. Press Record.
 3. Type a part of an event or a sender into the filter.
+4. Press Record again to stop. Clear empties the list.
 
 | You see | It means |
 |---|---|
@@ -283,7 +289,7 @@ A name that is not in the list gives one warning with the closest name. The even
 | A grey row with 0 listeners | Nobody listened in time. |
 | A yellow name | The name is not in your list. |
 
-Listeners of the signal from step 4 are not counted.
+Listeners of the signal from step 4 are not counted. With very many events, a line tells how many were left out.
 
 ### 8. Send from a thread
 
@@ -296,10 +302,10 @@ WorkerThreadPool.add_task(func() -> void:
 ```
 
 ```csharp
-WorkerThreadPool.AddTask(Callable.From(() =>
+WorkerThreadPool.AddTask(action: Callable.From(action: () =>
 {
-    var level = GD.Load("res://level_2.tscn");
-    EventServer.Emit(null, "level/loaded", level);
+    var level = GD.Load(path: "res://level_2.tscn");
+    EventServer.Emit(sender: null, @event: "level/loaded", payload: level);
 }));
 ```
 
@@ -312,7 +318,7 @@ EventServer.remove_all_listeners(enemy)
 ```
 
 ```csharp
-EventServer.RemoveAllListeners(enemy);
+EventServer.RemoveAllListeners(@object: enemy);
 ```
 
 ### When something goes wrong
@@ -343,7 +349,7 @@ The game goes on in each case.
 - An `Array`, `Dictionary` or object as payload is not copied: what one listener changes, the next one sees.
 - Several values: send a `Dictionary`, such as `{"id": 7, "gold": 30}`.
 - Related: [[Callable-Server]], [[Commands]]
-- Issue: #921
+- Issue: [#921](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/921)
 
 ## Measurements
 
