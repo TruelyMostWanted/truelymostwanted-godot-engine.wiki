@@ -201,7 +201,6 @@ Creates a duration from seconds. `from_seconds(0.5)` gives 500 ms. On invalid in
 
 ## Open Names
 
-- C#: how a `System.TimeSpan` becomes a `Godot.TimeSpan` and back. Proposal: assign it directly, both ways.
 - Parts and totals are read-only, as in C#.
 - `NAN` as input gives zero and an error.
 
@@ -246,4 +245,13 @@ print(span.format("hh:mm"))  # 04:00
 
 ```csharp
 GD.Print(span.ToString("hh:mm"));  // 04:00
+```
+
+### How do I use a TimeSpan of .NET in C#?
+
+Assign it directly, in both directions (implicit conversion). .NET counts in 100 ns, so a rest below 1 microsecond is lost on the way to Godot. A duration too long for .NET (about 29,000 years) stays at its largest or smallest value, with an error.
+
+```csharp
+Godot.TimeSpan levelTime = stopwatch.Elapsed;  // from System.TimeSpan
+System.TimeSpan netTime = levelTime;           // and back
 ```
