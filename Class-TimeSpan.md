@@ -271,10 +271,6 @@ Subtracts minutes from this duration itself, only positive numbers. 90 minutes a
 
 Subtracts seconds from this duration itself, only positive numbers. 90 seconds and `subtract_seconds(30)` give 1 minute. On invalid input: a negative number or `NAN` changes nothing, a result out of range stays at the smallest value, both with an error.
 
-## Open Names
-
-- Invalid numbers. Proposal: a negative number or `NAN` in `add_` and `subtract_` changes nothing, `NAN` in `from_` and the constructor gives zero, all with an error in the console.
-
 ## Decisions
 
 ### How do I create a duration?
@@ -345,4 +341,15 @@ var shorter := wait_time - TimeSpan.from_minutes(10)  # 01:15:00, wait_time stay
 ```gdscript
 chest.wait_time.subtract_minutes(10)          # warning: the chest keeps its value
 chest.wait_time -= TimeSpan.from_minutes(10)  # works
+```
+
+### What happens with an invalid number?
+
+An error in the console, the game goes on. `add_` and `subtract_` change nothing on a negative number or `NAN`. `from_` methods and the constructor give zero on `NAN`. A negative number is fine there, because a duration can be negative.
+
+```gdscript
+var wait_time := TimeSpan.from_minutes(90)
+wait_time.add_minutes(-10)                 # error, stays 01:30:00
+print(TimeSpan.from_minutes(NAN))          # error, 00:00:00
+print(TimeSpan.from_minutes(-10))          # -00:10:00
 ```
