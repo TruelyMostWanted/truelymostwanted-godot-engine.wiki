@@ -1,0 +1,300 @@
+# Measuring code
+
+> **Status:** 🟡 Planned · Docs: [#942](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942) · Version: 0.4.0
+
+A `Stopwatch` tells you how long your code takes. On this page a level loads slowly, and you find out why. Every name is explained in [[Class-Stopwatch]], the result in [[Class-TimeSpan]].
+
+<!-- toc -->
+**Contents**
+
+1\. [Where you see it](#where-you-see-it)<br>
+2\. [Data model and files](#data-model-and-files)<br>
+3\. [Use it](#use-it)<br>
+&emsp;3.1\. [1. How long does the level take?](#1-how-long-does-the-level-take)<br>
+&emsp;3.2\. [2. Which part is slow?](#2-which-part-is-slow)<br>
+&emsp;3.3\. [3. Measure only one call in a loop](#3-measure-only-one-call-in-a-loop)<br>
+&emsp;3.4\. [4. Measure very short code](#4-measure-very-short-code)<br>
+&emsp;3.5\. [5. Compare two ways](#5-compare-two-ways)<br>
+&emsp;3.6\. [6. Measure only when asked](#6-measure-only-when-asked)<br>
+&emsp;3.7\. [7. Show it in the game](#7-show-it-in-the-game)<br>
+&emsp;3.8\. [8. Work next to .NET in C#](#8-work-next-to-net-in-c)<br>
+&emsp;3.9\. [When something goes wrong](#when-something-goes-wrong)<br>
+&emsp;3.10\. [C++ (GDExtension)](#c-gdextension)<br>
+4\. [Example](#example)<br>
+5\. [Further](#further)<br>
+6\. [Measurements](#measurements)
+<!-- /toc -->
+
+## Where you see it
+
+Write it in a script and read the time in the Output panel:
+
+![Sketch of the Output panel: the time of build_map and place_enemies, a stopwatch that never started and one printed in a loop](images/Measuring-Code/output-panel.png)
+
+At a breakpoint, the inspector shows the time of a stopwatch:
+
+![Sketch of the inspector at a breakpoint: a stopwatch that was stopped, one that runs and one that never started](images/Measuring-Code/inspector-breakpoint.png)
+
+<!-- chapter 3: screenshot images/Measuring-Code/output.png -->
+
+## Data model and files
+
+A `Stopwatch` lives in memory only. It is not saved in scenes or files. The result is a `TimeSpan`, and you can save that.
+
+## Use it
+
+### 1. How long does the level take?
+
+**GDScript**
+```gdscript
+# level.gd
+func _ready() -> void:
+	var stopwatch := Stopwatch.start_new()
+	build_map()
+	place_enemies()
+	stopwatch.stop()
+	print("Level: ", stopwatch)  # Level: 00:00:00.223400
+```
+
+**C#**
+```csharp
+// Level.cs
+public override void _Ready()
+{
+    Godot.Stopwatch stopwatch = Godot.Stopwatch.StartNew();
+    BuildMap();
+    PlaceEnemies();
+    stopwatch.Stop();
+    GD.Print("Level: ", stopwatch);  // Level: 00:00:00.223400
+}
+```
+
+### 2. Which part is slow?
+
+Read `elapsed` in between. The stopwatch runs on.
+
+**GDScript**
+```gdscript
+var stopwatch := Stopwatch.start_new()
+build_map()
+var map_time := stopwatch.elapsed
+place_enemies()
+var enemy_time := stopwatch.elapsed - map_time
+print("Map: %.1f ms" % map_time.total_milliseconds)        # Map: 182.4 ms
+print("Enemies: %.1f ms" % enemy_time.total_milliseconds)  # Enemies: 41.0 ms
+```
+
+**C#**
+```csharp
+Godot.Stopwatch stopwatch = Godot.Stopwatch.StartNew();
+BuildMap();
+Godot.TimeSpan mapTime = stopwatch.Elapsed;
+PlaceEnemies();
+Godot.TimeSpan enemyTime = stopwatch.Elapsed - mapTime;
+GD.Print($"Map: {mapTime.TotalMilliseconds:F1} ms");        // Map: 182.4 ms
+GD.Print($"Enemies: {enemyTime.TotalMilliseconds:F1} ms");  // Enemies: 41.0 ms
+```
+
+### 3. Measure only one call in a loop
+
+Start and stop around the call. The intervals add up.
+
+**GDScript**
+```gdscript
+var stopwatch := Stopwatch.new()
+for enemy in enemies:
+	stopwatch.start()
+	enemy.find_path()
+	stopwatch.stop()
+	enemy.draw_path()  # not measured
+print("All paths: ", stopwatch)
+```
+
+**C#**
+```csharp
+var stopwatch = new Godot.Stopwatch();
+foreach (Enemy enemy in _enemies)
+{
+    stopwatch.Start();
+    enemy.FindPath();
+    stopwatch.Stop();
+    enemy.DrawPath();  // not measured
+}
+GD.Print("All paths: ", stopwatch);
+```
+
+### 4. Measure very short code
+
+One microsecond is the smallest step, in a browser up to 0.1 ms. Run the code many times and divide.
+
+**GDScript**
+```gdscript
+const RUNS = 10000
+
+var stopwatch := Stopwatch.start_new()
+for i in RUNS:
+	get_damage()
+stopwatch.stop()
+print(stopwatch.elapsed.total_microseconds / float(RUNS), " microseconds per call")
+```
+
+**C#**
+```csharp
+const int Runs = 10000;
+
+Godot.Stopwatch stopwatch = Godot.Stopwatch.StartNew();
+for (int i = 0; i < Runs; i++)
+{
+    GetDamage();
+}
+stopwatch.Stop();
+GD.Print(stopwatch.Elapsed.TotalMicroseconds / (double)Runs, " microseconds per call");
+```
+
+The loop itself is part of the time.
+
+### 5. Compare two ways
+
+`restart()` sets the time to zero and runs on.
+
+**GDScript**
+```gdscript
+var stopwatch := Stopwatch.start_new()
+find_path_old()
+var old_time := stopwatch.elapsed
+stopwatch.restart()
+find_path_new()
+var new_time := stopwatch.elapsed
+if new_time < old_time:
+	print("Faster by ", old_time - new_time)
+```
+
+**C#**
+```csharp
+Godot.Stopwatch stopwatch = Godot.Stopwatch.StartNew();
+FindPathOld();
+Godot.TimeSpan oldTime = stopwatch.Elapsed;
+stopwatch.Restart();
+FindPathNew();
+Godot.TimeSpan newTime = stopwatch.Elapsed;
+if (newTime < oldTime)
+{
+    GD.Print("Faster by ", oldTime - newTime);
+}
+```
+
+The first run is often slower, because files and memory are not ready yet. Run both ways once before you measure.
+
+### 6. Measure only when asked
+
+`is_running()` tells you whether a measurement is open. Here a key starts and ends it, and `reset()` cancels it.
+
+**GDScript**
+```gdscript
+var stopwatch := Stopwatch.new()
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event.is_action_pressed("measure"):
+		if stopwatch.is_running():
+			stopwatch.stop()
+			print("Measured: ", stopwatch)
+		else:
+			stopwatch.restart()
+	elif event.is_action_pressed("ui_cancel"):
+		stopwatch.reset()  # stopped, 00:00:00
+```
+
+**C#**
+```csharp
+private readonly Godot.Stopwatch _stopwatch = new();
+
+public override void _UnhandledKeyInput(InputEvent @event)
+{
+    if (@event.IsActionPressed("measure"))
+    {
+        if (_stopwatch.IsRunning())
+        {
+            _stopwatch.Stop();
+            GD.Print("Measured: ", _stopwatch);
+        }
+        else
+        {
+            _stopwatch.Restart();
+        }
+    }
+    else if (@event.IsActionPressed("ui_cancel"))
+    {
+        _stopwatch.Reset();  // stopped, 00:00:00
+    }
+}
+```
+
+A paused game does not stop the stopwatch, and slow motion does not change it.
+
+### 7. Show it in the game
+
+Give the player or a tester a line of text:
+
+![Sketch of a game with a small overlay: the time of the path search, with a good and a slow value](images/Measuring-Code/game-overlay.png)
+
+**GDScript**
+```gdscript
+func _process(_delta: float) -> void:
+	stopwatch.restart()
+	find_paths()
+	stopwatch.stop()
+	label.text = "Path search: %.1f ms" % stopwatch.elapsed.total_milliseconds
+```
+
+**C#**
+```csharp
+public override void _Process(double delta)
+{
+    _stopwatch.Restart();
+    FindPaths();
+    _stopwatch.Stop();
+    _label.Text = $"Path search: {_stopwatch.Elapsed.TotalMilliseconds:F1} ms";
+}
+```
+
+### 8. Work next to .NET in C#
+
+`System.Diagnostics` has a `Stopwatch` too. If a file uses both namespaces, say once which one you mean:
+
+```csharp
+using Godot;
+using System.Diagnostics;
+using Stopwatch = Godot.Stopwatch;
+```
+
+The other one stays reachable with its full name, `System.Diagnostics.Stopwatch`.
+
+### When something goes wrong
+
+| You see | Why | What to do |
+|---|---|---|
+| `00:00:00` | `start()` was never called, or the code is shorter than one step of the clock. | Use `Stopwatch.start_new()`, or run the code many times (step 4). |
+| The time gets larger with every measurement | `start()` goes on from the old time. | Use `restart()`. |
+| `Class "Stopwatch" hides a native class.` | Your project has its own class with this name. | Rename your class. |
+| `Cannot assign a new value to a read-only property.` | Nobody can set `elapsed`. | Copy it into a variable first. |
+| The time at a breakpoint is far too long | The stopwatch runs on while the game stands still. | Set the breakpoint after `stop()`. |
+
+### C++ (GDExtension)
+
+<!-- chapter 3: example from the test project -->
+
+## Example
+
+<!-- chapter 3: embed of the test project, folder res://measuring-code/ -->
+
+## Further
+
+- Measure in an exported release build. The editor and debug builds are slower.
+- For a countdown or a race time that pauses with the game, see [[Class-Timer]] and [[Class-TimerInfo]].
+- For a graph over time, hand the number to `Performance.add_custom_monitor()`.
+- Platforms: all, also the web. If the device sleeps meanwhile, the sleep counts on Windows, but not on Linux and Android.
+- Issue: [#942](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942)
+
+## Measurements
+
+<!-- chapter 3: start() and stop() against Time.get_ticks_usec(), GDScript and C# -->
