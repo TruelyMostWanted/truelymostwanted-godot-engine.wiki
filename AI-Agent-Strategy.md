@@ -97,7 +97,7 @@ No code is written here. Each issue answers one question and is frozen before th
 | REQUIREMENTS ✅ | What does it need to pass? | Numbered sentences in user words, each with its proof. No solution yet. | Person |
 | CONCEPT 💡 | What does it consist of? | How it works, step by step. Bundles the next three. | Person |
 | MOCKUP 📐 | How does the design look? | A sketch of every screen in every state. | Person |
-| DATAMODEL 🔢 | What data does it need? | Per struct a table (name, C++ type, bytes, description) and an example with real values. | Person |
+| DATAMODEL 🔢 | What data does it need? | The variables with their C++ types as JSON or INI, a byte layout from top to bottom, one example record. | Person |
 | CONTRACT 🤝 | What class declarations are needed? | One wiki page per class: its job, and every method, signal, property and parameter. | Person |
 | DOCS 📚 | How do you use it? | The guide in the wiki, written before the code. | Person |
 
@@ -155,7 +155,8 @@ Rules of this chapter:
 - The code tasks come from the contract: one task per class page, a class before the classes that use it.
 - The unit tests come first: they fail, then the class is built until they pass. Both are in one pull request.
 - One task, one branch, one pull request.
-- A gap in the plan is not filled by guessing. It goes back to the chapter 1 issue as a question.
+- Everything is clear before this chapter starts. No questions, no decisions, no changes while building.
+- Only exception: a problem that the research and the concept could not show. The task stops, the chapter 1 issue is changed and frozen again, then the task goes on.
 
 ### Chapter 3 · Validation: prove it and polish it
 
@@ -249,6 +250,9 @@ Sometimes the person is away for a few hours or a night, or a run is meant to be
 - Thinks like a careless user: every test case must work, nothing may behave unpredictably.
 - Writes each answer into the issue it belongs to, marked "Decided by the human agent".
 - Asks back when the question is unclear, instead of guessing.
+- Walks the same chain, issue by issue. Nothing is skipped because nobody watches.
+- Looks ahead before each freeze: what is usual in other engines and C#, what is practical, what a careless user does, what is missing. Every gap is the next question.
+- Turns a neighbour idea into its own feature. Example: the duration `TimeSpan` ([#966](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/966)) led to the control `TimeSpanPicker` ([#971](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/971)).
 
 **What it never does**
 
