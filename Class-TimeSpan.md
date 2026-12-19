@@ -77,12 +77,12 @@ public override void _Ready()
 
 | Return | Signature |
 |---|---|
-| `TimeSpan` | [add_days](#add_days)(days: `float`) const |
-| `TimeSpan` | [add_hours](#add_hours)(hours: `float`) const |
-| `TimeSpan` | [add_microseconds](#add_microseconds)(microseconds: `int`) const |
-| `TimeSpan` | [add_milliseconds](#add_milliseconds)(milliseconds: `float`) const |
-| `TimeSpan` | [add_minutes](#add_minutes)(minutes: `float`) const |
-| `TimeSpan` | [add_seconds](#add_seconds)(seconds: `float`) const |
+| `void` | [add_days](#add_days)(days: `float`) |
+| `void` | [add_hours](#add_hours)(hours: `float`) |
+| `void` | [add_microseconds](#add_microseconds)(microseconds: `int`) |
+| `void` | [add_milliseconds](#add_milliseconds)(milliseconds: `float`) |
+| `void` | [add_minutes](#add_minutes)(minutes: `float`) |
+| `void` | [add_seconds](#add_seconds)(seconds: `float`) |
 | `String` | [format](#format)(format: `String`) const |
 | `TimeSpan` | [from_days](#from_days)(days: `float`) static |
 | `TimeSpan` | [from_hours](#from_hours)(hours: `float`) static |
@@ -169,34 +169,34 @@ The whole duration in seconds, with fractions. 90 minutes give `5400.0`. Read-on
 ## Method Descriptions
 
 ### add_days
-`TimeSpan` **add_days**(days: `float`) const
+`void` **add_days**(days: `float`)
 
-Returns this duration with days added, a negative number subtracts. 1 day plus `add_days(2)` gives 3 days. On invalid input: a result out of range stays at the largest or smallest value, with an error. `NAN` adds nothing, with an error.
+Adds days to this duration itself, a negative number subtracts. 1 day plus `add_days(2)` gives 3 days. On invalid input: a result out of range stays at the largest or smallest value, with an error. `NAN` adds nothing, with an error.
 
 ### add_hours
-`TimeSpan` **add_hours**(hours: `float`) const
+`void` **add_hours**(hours: `float`)
 
-Returns this duration with hours added, a negative number subtracts. 30 minutes plus `add_hours(1)` gives 1 hour and 30 minutes. On invalid input: a result out of range stays at the largest or smallest value, with an error. `NAN` adds nothing, with an error.
+Adds hours to this duration itself, a negative number subtracts. 30 minutes plus `add_hours(1)` gives 1 hour and 30 minutes. On invalid input: a result out of range stays at the largest or smallest value, with an error. `NAN` adds nothing, with an error.
 
 ### add_microseconds
-`TimeSpan` **add_microseconds**(microseconds: `int`) const
+`void` **add_microseconds**(microseconds: `int`)
 
-Returns this duration with microseconds added, a negative number subtracts. 2 ms plus `add_microseconds(400)` gives 2.4 ms. On invalid input: a result out of range stays at the largest or smallest value, with an error.
+Adds microseconds to this duration itself, a negative number subtracts. 2 ms plus `add_microseconds(400)` gives 2.4 ms. On invalid input: a result out of range stays at the largest or smallest value, with an error.
 
 ### add_milliseconds
-`TimeSpan` **add_milliseconds**(milliseconds: `float`) const
+`void` **add_milliseconds**(milliseconds: `float`)
 
-Returns this duration with milliseconds added, a negative number subtracts. 1 second plus `add_milliseconds(500)` gives 1.5 seconds. On invalid input: a result out of range stays at the largest or smallest value, with an error. `NAN` adds nothing, with an error.
+Adds milliseconds to this duration itself, a negative number subtracts. 1 second plus `add_milliseconds(500)` gives 1.5 seconds. On invalid input: a result out of range stays at the largest or smallest value, with an error. `NAN` adds nothing, with an error.
 
 ### add_minutes
-`TimeSpan` **add_minutes**(minutes: `float`) const
+`void` **add_minutes**(minutes: `float`)
 
-Returns this duration with minutes added, a negative number subtracts. 90 minutes plus `add_minutes(-10)` gives 1 hour and 20 minutes. On invalid input: a result out of range stays at the largest or smallest value, with an error. `NAN` adds nothing, with an error.
+Adds minutes to this duration itself, a negative number subtracts. 90 minutes plus `add_minutes(-10)` gives 1 hour and 20 minutes. On invalid input: a result out of range stays at the largest or smallest value, with an error. `NAN` adds nothing, with an error.
 
 ### add_seconds
-`TimeSpan` **add_seconds**(seconds: `float`) const
+`void` **add_seconds**(seconds: `float`)
 
-Returns this duration with seconds added, a negative number subtracts. 1 minute plus `add_seconds(30)` gives 90 seconds. On invalid input: a result out of range stays at the largest or smallest value, with an error. `NAN` adds nothing, with an error.
+Adds seconds to this duration itself, a negative number subtracts. 1 minute plus `add_seconds(30)` gives 90 seconds. On invalid input: a result out of range stays at the largest or smallest value, with an error. `NAN` adds nothing, with an error.
 
 ### format
 `String` **format**(format: `String`) const
@@ -237,7 +237,7 @@ Creates a duration from seconds. `from_seconds(0.5)` gives 500 ms. On invalid in
 
 ## Open Names
 
-- `add_minutes()` and the other `add_` methods: return a new duration (proposal) or change the variable itself.
+- `add_` methods on a property of another object, such as `chest.wait_time.add_minutes(-10)`: they change only a copy, the chest keeps its value. Proposal: a warning in the script editor.
 - `NAN` as input: `from_` methods give zero, `add_` methods add nothing, both with an error.
 
 ## Decisions
@@ -294,10 +294,10 @@ System.TimeSpan netTime = levelTime;           // and back
 
 ### How do I change a duration?
 
-Parts and totals are read-only. A duration changes with the `add_` methods, one per unit, or with `+` and `-` between two durations.
+Parts and totals are read-only. The `add_` methods, one per unit, change the duration itself. The operators `+` and `-` always give a new one.
 
 ```gdscript
 var wait_time := TimeSpan.from_minutes(90)
-wait_time = wait_time.add_minutes(-10)      # 01:20:00
-wait_time -= TimeSpan.from_minutes(10)      # 01:10:00
+wait_time.add_minutes(-10)                            # wait_time is 01:20:00
+var shorter := wait_time - TimeSpan.from_minutes(10)  # 01:10:00, wait_time stays 01:20:00
 ```
