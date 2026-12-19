@@ -1,6 +1,6 @@
 # TimeSpan
 
-> **Status:** 🔵 Frozen · Contract: [#973](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/973) · Version: 0.4.0
+> **Status:** 🟡 Planned · Contract: [#973](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/973) · Version: 0.4.0
 
 **Inherits:** none, `TimeSpan` is a Variant type like [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html)
 
@@ -58,14 +58,15 @@ One duration, such as 4 hours or 2.4 ms.
 &emsp;9.5\. [What does my own format show for a negative duration?](#what-does-my-own-format-show-for-a-negative-duration)<br>
 &emsp;9.6\. [How do I use a TimeSpan of .NET in C#?](#how-do-i-use-a-timespan-of-net-in-c)<br>
 &emsp;9.7\. [How do I change a duration?](#how-do-i-change-a-duration)<br>
-&emsp;9.8\. [What happens with a duration of another object?](#what-happens-with-a-duration-of-another-object)<br>
-&emsp;9.9\. [What happens with an invalid number?](#what-happens-with-an-invalid-number)<br>
-&emsp;9.10\. [How does a text become a duration again?](#how-does-a-text-become-a-duration-again)
+&emsp;9.8\. [Can I set a part to a negative number?](#can-i-set-a-part-to-a-negative-number)<br>
+&emsp;9.9\. [What happens with a duration of another object?](#what-happens-with-a-duration-of-another-object)<br>
+&emsp;9.10\. [What happens with an invalid number?](#what-happens-with-an-invalid-number)<br>
+&emsp;9.11\. [How does a text become a duration again?](#how-does-a-text-become-a-duration-again)
 <!-- /toc -->
 
 ## Responsibility
 
-- **Does:** holds one duration: create, calculate, compare, read, show as text.
+- **Does:** holds one duration: create, calculate, compare, read, change, show as text.
 - **Does not:** hold a point in time (that is `DateTime`, [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920)), measure (`Stopwatch`, [#942](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942)) or let a player pick a duration (`TimeSpanPicker`, [#966](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/966)).
 - **Used by:** scripts, the inspector, `DateTime`, `Stopwatch`.
 - **Data model:** [#972](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/972), one `int64_t` with microseconds.
@@ -73,6 +74,8 @@ One duration, such as 4 hours or 2.4 ms.
 ## Description
 
 Use `TimeSpan` instead of a loose number, so the unit is always clear: a chest opens after 4 hours, a function took 2.4 ms. It is a value like `Vector2`: every variable has its own copy. It can be negative and is exact to one microsecond. It works the same on all platforms and on the web.
+
+Every part can be read and set: `wait_time.hours = 4`. The `total_` properties are read-only.
 
 `to_text()` gives a fixed text, and `print()` shows the same: `01:30:00`, with days `2.03:30:00`, with fractions of a second `00:00:00.002400`, negative `-02:00:00`.
 
@@ -171,32 +174,44 @@ public override void _Ready()
 ### days
 `int` **days** = `0`
 
-The days part of the duration. 2 days, 3 hours and 30 minutes give `2`. Range: any number in the range of the type, negative for a negative duration. Read-only. For the whole duration, use `total_days`.
+The days part of the duration. 2 days, 3 hours and 30 minutes give `2`. Range: any number in the range of the type, negative for a negative duration. For the whole duration, use `total_days`.
+
+Setting it replaces only this part: `days = 4` makes 4 days, 3 hours and 30 minutes of it. On invalid input: a result out of range stays at the largest or smallest value, `NAN` changes nothing, both with an error.
 
 ### hours
 `int` **hours** = `0`
 
-The hours part of the duration. 2 days, 3 hours and 30 minutes give `3`. Range: -23 to 23, negative for a negative duration. Read-only. For the whole duration, use `total_hours`.
+The hours part of the duration. 2 days, 3 hours and 30 minutes give `3`. Range: -23 to 23, negative for a negative duration. For the whole duration, use `total_hours`.
+
+Setting it replaces only this part, and too large a number carries over: `hours = 30` makes 3 days, 6 hours and 30 minutes of it. On invalid input: a result out of range stays at the largest or smallest value, `NAN` changes nothing, both with an error.
 
 ### microseconds
 `int` **microseconds** = `0`
 
-The microseconds part of the duration. 2.4 ms give `400`. Range: -999 to 999, negative for a negative duration. Read-only. For the whole duration, use `total_microseconds`.
+The microseconds part of the duration. 2.4 ms give `400`. Range: -999 to 999, negative for a negative duration. For the whole duration, use `total_microseconds`.
+
+Setting it replaces only this part, and too large a number carries over: `microseconds = 1500` makes 3.5 ms of it. On invalid input: a result out of range stays at the largest or smallest value, `NAN` changes nothing, both with an error.
 
 ### milliseconds
 `int` **milliseconds** = `0`
 
-The milliseconds part of the duration. 2.4 ms give `2`. Range: -999 to 999, negative for a negative duration. Read-only. For the whole duration, use `total_milliseconds`.
+The milliseconds part of the duration. 2.4 ms give `2`. Range: -999 to 999, negative for a negative duration. For the whole duration, use `total_milliseconds`.
+
+Setting it replaces only this part, and too large a number carries over: `milliseconds = 1500` makes 1.5004 seconds of it. On invalid input: a result out of range stays at the largest or smallest value, `NAN` changes nothing, both with an error.
 
 ### minutes
 `int` **minutes** = `0`
 
-The minutes part of the duration. 90 minutes give `30`. Range: -59 to 59, negative for a negative duration. Read-only. For the whole duration, use `total_minutes`.
+The minutes part of the duration. 90 minutes give `30`. Range: -59 to 59, negative for a negative duration. For the whole duration, use `total_minutes`.
+
+Setting it replaces only this part, and too large a number carries over: 1 hour and 10 minutes with `minutes = 90` give 2 hours and 30 minutes. On invalid input: a result out of range stays at the largest or smallest value, `NAN` changes nothing, both with an error.
 
 ### seconds
 `int` **seconds** = `0`
 
-The seconds part of the duration. 90 seconds give `30`. Range: -59 to 59, negative for a negative duration. Read-only. For the whole duration, use `total_seconds`.
+The seconds part of the duration. 90 seconds give `30`. Range: -59 to 59, negative for a negative duration. For the whole duration, use `total_seconds`.
+
+Setting it replaces only this part, and too large a number carries over: 1 minute and 10 seconds with `seconds = 90` give 2 minutes and 30 seconds. On invalid input: a result out of range stays at the largest or smallest value, `NAN` changes nothing, both with an error.
 
 ### total_days
 `float` **total_days** = `0.0`
@@ -404,27 +419,58 @@ System.TimeSpan netTime = levelTime;           // and back
 
 ### How do I change a duration?
 
-Parts and totals are read-only. `add_` and `subtract_` methods, one pair per unit, change the duration itself and take only positive numbers. The operators `+` and `-` always give a new one.
+Set a part, or use the `add_` and `subtract_` methods, one pair per unit. Both change the duration itself. The methods take only positive numbers. The operators `+` and `-` always give a new one.
+
+Setting a part replaces it, the other parts stay. Too large a number carries over. The `total_` properties are read-only.
 
 ```gdscript
+var lunch := TimeSpan(0, 1, 10, 0, 0)
+lunch.minutes = 90                                    # lunch is 02:30:00
+
 var wait_time := TimeSpan.from_minutes(90)
 wait_time.subtract_minutes(10)                        # wait_time is 01:20:00
 wait_time.add_minutes(5)                              # wait_time is 01:25:00
 var shorter := wait_time - TimeSpan.from_minutes(10)  # 01:15:00, wait_time stays 01:25:00
 ```
 
-### What happens with a duration of another object?
+### Can I set a part to a negative number?
 
-`chest.wait_time` gives a copy, as with `Vector2`. An `add_` or `subtract_` method would change only this copy, so the script editor shows a warning. Use `+=` or `-=` instead. C# behaves the same, without the warning.
+Yes. The duration is the sum of its parts, as in the constructor, so a negative part counts backwards. The parts of a negative duration are negative too. Setting a part to the number it already has changes nothing. (decided by the agent, 2026-12-19)
 
 ```gdscript
+var left := TimeSpan(0, 1, 10, 0, 0)
+left.minutes -= 20  # 10 - 20 = -10, left is 00:50:00
+
+var late := TimeSpan.from_minutes(-150)  # hours is -2, minutes is -30
+late.hours = -3                          # -03:30:00
+late.hours = 3                           # 02:30:00, 3 hours minus 30 minutes
+```
+
+### What happens with a duration of another object?
+
+In GDScript, setting a part changes the chest, as with `position.x = 5`.
+
+Otherwise `chest.wait_time` gives a copy, as with `Vector2`. An `add_` or `subtract_` method would change only this copy, so the script editor shows a warning. Use `+=` or `-=` instead.
+
+```gdscript
+chest.wait_time.hours = 4                     # works
 chest.wait_time.subtract_minutes(10)          # warning: the chest keeps its value
 chest.wait_time -= TimeSpan.from_minutes(10)  # works
+```
+
+In C#, a part can be set only on an own variable. `chest.WaitTime.Hours = 4` does not compile, as with `Position.X`. The methods change only the copy too, without the warning.
+
+```csharp
+Godot.TimeSpan waitTime = chest.WaitTime;
+waitTime.Hours = 4;
+chest.WaitTime = waitTime;
 ```
 
 ### What happens with an invalid number?
 
 An error in the console, the game goes on. `add_` and `subtract_` change nothing on a negative number or `NAN`. `from_` methods and the constructor give zero on `NAN`. A negative number is fine there, because a duration can be negative.
+
+Setting a part to `NAN` changes nothing, with an error. A fraction is cut off, as with `Vector2i`: `hours = 1.5` gives 1. For 1.5 hours, use `from_hours(1.5)` or `add_hours(1.5)`. Setting a `total_` property gives an error and changes nothing. (decided by the agent, 2026-12-19)
 
 ```gdscript
 var wait_time := TimeSpan.from_minutes(90)
