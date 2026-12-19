@@ -21,43 +21,47 @@ One request for everything that loads: resources, the files of a [FilesManifest]
 &emsp;5.1\. [enum Kind](#enum-kind)<br>
 &emsp;5.2\. [enum State](#enum-state)<br>
 &emsp;5.3\. [enum WeightMode](#enum-weightmode)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [indeterminate](#indeterminate)<br>
-&emsp;6.2\. [keep_finished_steps](#keep_finished_steps)<br>
-&emsp;6.3\. [status_text](#status_text)<br>
-&emsp;6.4\. [timing_profile](#timing_profile)<br>
-&emsp;6.5\. [weigh_files_by_size](#weigh_files_by_size)<br>
-&emsp;6.6\. [weight](#weight)<br>
-&emsp;6.7\. [weight_mode](#weight_mode)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [add_custom](#add_custom)<br>
-&emsp;7.2\. [add_manifest](#add_manifest)<br>
-&emsp;7.3\. [add_preloads](#add_preloads)<br>
-&emsp;7.4\. [add_request](#add_request)<br>
-&emsp;7.5\. [add_resource](#add_resource)<br>
-&emsp;7.6\. [add_scene](#add_scene)<br>
-&emsp;7.7\. [add_spawn](#add_spawn)<br>
-&emsp;7.8\. [cancel](#cancel)<br>
-&emsp;7.9\. [complete_unit](#complete_unit)<br>
-&emsp;7.10\. [get_completed_count](#get_completed_count)<br>
-&emsp;7.11\. [get_current_status_text](#get_current_status_text)<br>
-&emsp;7.12\. [get_current_step](#get_current_step)<br>
-&emsp;7.13\. [get_error](#get_error)<br>
-&emsp;7.14\. [get_kind](#get_kind)<br>
-&emsp;7.15\. [get_name](#get_name)<br>
-&emsp;7.16\. [get_node](#get_node)<br>
-&emsp;7.17\. [get_ratio](#get_ratio)<br>
-&emsp;7.18\. [get_resource](#get_resource)<br>
-&emsp;7.19\. [get_resources](#get_resources)<br>
-&emsp;7.20\. [get_state](#get_state)<br>
-&emsp;7.21\. [get_step](#get_step)<br>
-&emsp;7.22\. [get_steps](#get_steps)<br>
-&emsp;7.23\. [get_total_count](#get_total_count)<br>
-&emsp;7.24\. [is_finished](#is_finished)<br>
-&emsp;7.25\. [is_running](#is_running)<br>
-&emsp;7.26\. [set_completed_count](#set_completed_count)<br>
-&emsp;7.27\. [set_total_count](#set_total_count)<br>
-&emsp;7.28\. [start](#start)
+6\. [Planned changes](#planned-changes)<br>
+&emsp;6.1\. [What holds for every format](#what-holds-for-every-format)<br>
+&emsp;6.2\. [On invalid input](#on-invalid-input)<br>
+&emsp;6.3\. [Decisions](#decisions)<br>
+7\. [Property Descriptions](#property-descriptions)<br>
+&emsp;7.1\. [indeterminate](#indeterminate)<br>
+&emsp;7.2\. [keep_finished_steps](#keep_finished_steps)<br>
+&emsp;7.3\. [status_text](#status_text)<br>
+&emsp;7.4\. [timing_profile](#timing_profile)<br>
+&emsp;7.5\. [weigh_files_by_size](#weigh_files_by_size)<br>
+&emsp;7.6\. [weight](#weight)<br>
+&emsp;7.7\. [weight_mode](#weight_mode)<br>
+8\. [Method Descriptions](#method-descriptions)<br>
+&emsp;8.1\. [add_custom](#add_custom)<br>
+&emsp;8.2\. [add_manifest](#add_manifest)<br>
+&emsp;8.3\. [add_preloads](#add_preloads)<br>
+&emsp;8.4\. [add_request](#add_request)<br>
+&emsp;8.5\. [add_resource](#add_resource)<br>
+&emsp;8.6\. [add_scene](#add_scene)<br>
+&emsp;8.7\. [add_spawn](#add_spawn)<br>
+&emsp;8.8\. [cancel](#cancel)<br>
+&emsp;8.9\. [complete_unit](#complete_unit)<br>
+&emsp;8.10\. [get_completed_count](#get_completed_count)<br>
+&emsp;8.11\. [get_current_status_text](#get_current_status_text)<br>
+&emsp;8.12\. [get_current_step](#get_current_step)<br>
+&emsp;8.13\. [get_error](#get_error)<br>
+&emsp;8.14\. [get_kind](#get_kind)<br>
+&emsp;8.15\. [get_name](#get_name)<br>
+&emsp;8.16\. [get_node](#get_node)<br>
+&emsp;8.17\. [get_ratio](#get_ratio)<br>
+&emsp;8.18\. [get_resource](#get_resource)<br>
+&emsp;8.19\. [get_resources](#get_resources)<br>
+&emsp;8.20\. [get_state](#get_state)<br>
+&emsp;8.21\. [get_step](#get_step)<br>
+&emsp;8.22\. [get_steps](#get_steps)<br>
+&emsp;8.23\. [get_total_count](#get_total_count)<br>
+&emsp;8.24\. [is_finished](#is_finished)<br>
+&emsp;8.25\. [is_running](#is_running)<br>
+&emsp;8.26\. [set_completed_count](#set_completed_count)<br>
+&emsp;8.27\. [set_total_count](#set_total_count)<br>
+&emsp;8.28\. [start](#start)
 <!-- /toc -->
 
 ## Description
@@ -88,11 +92,11 @@ var menu: PackedScene = request.get_resource("res://menus/main_menu.tscn")
 **C#**
 ```csharp
 var request = new LoadRequest();
-request.AddManifest(GD.Load<FilesManifest>("res://boot.manifest.tres"), "assets").StatusText = "Loading assets";
-request.AddResource("res://menus/main_menu.tscn", "", "menu");
-LoadRequest server = request.AddCustom("server");
+request.AddManifest(manifest: GD.Load<FilesManifest>(path: "res://boot.manifest.tres"), name: "assets").StatusText = "Loading assets";
+request.AddResource(path: "res://menus/main_menu.tscn", typeHint: "", name: "menu");
+LoadRequest server = request.AddCustom(name: "server");
 server.StatusText = "Asking the server";
-request.Changed += () => GetNode<ProgressBar>("Bar").Value = request.GetRatio() * 100.0;
+request.Changed += () => GetNode<ProgressBar>(path: "Bar").Value = request.GetRatio() * 100.0;
 request.Finished += () => GD.Print("Loaded: ", request.GetResources().Count);
 request.Start();
 // Later, when the server answered:
@@ -201,6 +205,93 @@ Emitted when `start()` moves the request from idle or finished to running.
 | `WEIGHT_MODE_CUSTOM` | 2 | Each step weighs its `weight`. |
 | `WEIGHT_MODE_MAX` | 3 | Represents the size of the `WeightMode` enum. |
 
+## Planned changes
+
+> **Status:** 🟡 Planned · Contract: [#904](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/904) · Version: 0.4.0
+
+- **Does:** runs one load or save in the background, shows its progress, cancels it.
+- **Does not:** read or write a format (the serializers and deserializers do) or show a bar ([LoadRequestObserver](Class-LoadRequestObserver) does).
+
+| Type | Name | Default |
+|---|---|---|
+| `int` | `frame_budget_msec` | `0` |
+
+| Constant | Value | Description |
+|---|---|---|
+| `KIND_DATA_READ` | 7 | A data file that is loaded into a target. |
+| `KIND_DATA_WRITE` | 8 | Values that are saved into a data file. |
+| `KIND_MAX` | 9 | Was 7. The values 0 to 6 stay. |
+
+**`frame_budget_msec`**: milliseconds per frame this request may use to build objects. 0 uses the project setting `application/run/load_request_frame_budget_msec` (8 ms). It can change while the request runs and counts from the next frame. When several requests build in the same frame, they share the largest of their budgets. On a group it counts for all steps that have 0. On invalid input: a negative number is an error and changes nothing.
+
+**`get_result()`**: the [DataResult](Class-DataResult) of a data request, with error, text and line. `null` while it runs, after `cancel()` and for other kinds.
+
+These calls keep their names and return such a request, already running:
+
+| Formats | Load | Save |
+|---|---|---|
+| JSON, CSV, INI, XML, YAML, TOML, binary, Parquet | `request_deserialize_from_file_into()` | `request_serialize_to_file()` |
+| SQLite | `request_deserialize_table_into()` | `request_serialize_to_table()` |
+
+### What holds for every format
+
+| Topic | Load | Save |
+|---|---|---|
+| Progress | `get_ratio()`: bytes used, below 1.0 until `finished` | records written |
+| `get_completed_count()` | records built | records written |
+| `get_total_count()` | 0 until the file is read | all records |
+| In a group | counts as one unit, like one file | the same |
+| When | the target is filled in the last step, then `finished` comes | values are copied inside the call, later changes are not in the file |
+| `cancel()` | the target stays as it was | the old file stays, `<path>.tmp` is deleted |
+| Same file | reads the old file while a save runs | waits for the running save, then starts by itself |
+| Scene change | goes on, also without a variable that holds it | goes on |
+| Game quits | stops | the engine waits until the file is written |
+
+YAML, TOML, INI and XML files are read in one piece. Their progress moves only while objects are built, and on the web the frame may stop for a moment. JSON, CSV and binary files load in small steps there.
+
+`build_on_worker` of the options works in every format: objects are built on the worker, except nodes and classes with an own converter.
+
+### On invalid input
+
+| Case | What happens |
+|---|---|
+| File missing, no permission, broken text | `failed(error)`, `get_result()` has the text and the line, the target stays as it was |
+| A value does not fit the target | the same, with the name of the variable |
+| Target is no list, dictionary or object | `failed(ERR_INVALID_PARAMETER)` |
+| Target object or node was freed | `failed(ERR_DOES_NOT_EXIST)` |
+| Save to `res://` in an exported game, disk full | `failed(error)`, the old file stays |
+| Direct save, such as `serialize_to_file()`, while a request writes the same file | the direct call returns `ERR_BUSY`, the request goes on |
+| Other calls on a SQLite database during a request | `ERR_BUSY` until it is done or rolled back |
+| `cancel()` after the end | nothing |
+
+`finished` and `failed` never come inside the call itself, so there is time to connect them. If nothing is connected to `failed`, the error is printed in the console. `cancel()` sends neither of them.
+
+**GDScript**
+```gdscript
+var items: Array[Item] = []
+var request := JSONDeserializer.request_deserialize_from_file_into("user://items.json", items)
+request.frame_budget_msec = 14  # behind a loading screen
+request.changed.connect(func(): $Bar.value = request.get_ratio())
+request.finished.connect(func(): print(items.size()))
+request.failed.connect(func(_error): print(request.get_result().get_error_message()))
+```
+
+**C#**
+```csharp
+var items = new Godot.Collections.Array<Item>();
+LoadRequest request = JsonDeserializer.RequestDeserializeFromFileInto(path: "user://items.json", target: items);
+request.FrameBudgetMsec = 14;  // behind a loading screen
+request.Changed += () => GetNode<ProgressBar>(path: "Bar").Value = request.GetRatio();
+request.Finished += () => GD.Print(items.Count);
+request.Failed += error => GD.Print(request.GetResult().GetErrorMessage());
+```
+
+### Decisions
+
+- **How does one load get more time?** A property of the request, so every format has it without a new option. (decided by the agent, 2026-12-19)
+- **Is there a limit for the pause at the start of a save?** Not yet: the baseline is measured first (REQ-24 of [#866](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/866)). (decided by the agent, 2026-12-19)
+- **May a third save replace the second?** No, all run in order. A game that saves faster than the disk writes gets a warning at 8 waiting saves. (decided by the agent, 2026-12-19)
+
 ## Property Descriptions
 
 ### indeterminate
@@ -299,7 +390,7 @@ var root: Node = arena.get_node()
 **C#**
 ```csharp
 var request = new LoadRequest();
-LoadRequest arena = request.AddScene("res://battle/arena.tscn", GetNode("World"), "arena");
+LoadRequest arena = request.AddScene(path: "res://battle/arena.tscn", parent: GetNode(path: "World"), name: "arena");
 arena.StatusText = "Building the arena";
 request.Finished += () => GD.Print("Built: ", arena.GetNode().Name);
 request.Start();
@@ -328,14 +419,14 @@ func _deploy() -> void:
 ```csharp
 private void Place(Node3D node, int index)
 {
-	node.Position = new Vector3(index % 100, 0, index / 100);
+	node.Position = new Vector3(x: index % 100, y: 0, z: index / 100);
 }
 
 private void Deploy()
 {
 	var request = new LoadRequest();
-	var soldier = GD.Load<PackedScene>("res://units/soldier.tscn");
-	request.AddSpawn(soldier, 5000, GetNode("World/Units"), Callable.From<Node3D, int>(Place)).StatusText = "Deploying units";
+	var soldier = GD.Load<PackedScene>(path: "res://units/soldier.tscn");
+	request.AddSpawn(scene: soldier, count: 5000, parent: GetNode(path: "World/Units"), setup: Callable.From<Node3D, int>(Place)).StatusText = "Deploying units";
 	request.Start();
 }
 ```
