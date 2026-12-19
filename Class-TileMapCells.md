@@ -1,6 +1,6 @@
 # TileMapCells
 
-> **Status:** 🟡 Planned · Contract: [#786](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/786) · Version: 0.4.0
+> **Status:** 🟡 Planned · Contract: [#1012](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1012) · Version: 0.4.0
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
@@ -42,7 +42,7 @@ Painted cells that several [TileMapLayer](Class-TileMapLayer) nodes share.
 - **Does:** holds one list of painted cells and painted path exits, and tells its layers when one changes.
 - **Does not:** draw, collide or know a TileSet (that is [TileMapLayer](Class-TileMapLayer)), find paths ([TileMapPathGraph](Class-TileMapPathGraph)) or work as a stamp ([TileMapPattern](https://docs.godotengine.org/en/stable/classes/class_tilemappattern.html)).
 - **Used by:** [TileMapLayer.shared_cells](Class-TileMapLayer#planned-changes), the TileMap editor, scripts.
-- **Data model:** [#786](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/786), `TileMapCells`.
+- **Data model:** [#1011](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1011), `TileMapCells`.
 
 ## Description
 

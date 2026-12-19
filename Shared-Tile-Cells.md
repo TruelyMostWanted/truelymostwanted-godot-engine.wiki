@@ -1,6 +1,6 @@
 # Shared Tile Cells
 
-> **Status:** 🟡 Planned · Docs: [#786](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/786) · Version: 0.4.0
+> **Status:** 🟡 Planned · Docs: [#1013](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1013) · Version: 0.4.0
 
 Several `TileMapLayer` nodes can show the same painted cells. This page builds a level whose walls, shadow and minimap share one list: paint or break a wall once, and all three follow. Every name is explained in [[Class-TileMapCells]] and [[Class-TileMapLayer]].
 
@@ -239,7 +239,7 @@ The console shows an error and the game goes on.
 - Cells go from -32,768 to 32,767 in both directions.
 - The old `TileMap` node cannot share cells.
 - Related: [[Class-TileMapPathGraph]], [[Tile-Map-Quadrants]], [[TileSet-Coordinate-Axes]]
-- Issue: [#786](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/786)
+- Issue: [#1013](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1013)
 
 ## Measurements
 

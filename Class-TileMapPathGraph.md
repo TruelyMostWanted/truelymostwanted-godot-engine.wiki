@@ -9,39 +9,40 @@ A pathfinding graph built from a [TileMapLayer](Class-TileMapLayer).
 
 1\. [Description](#description)<br>
 2\. [Planned changes](#planned-changes)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Signals](#signals)<br>
-&emsp;6.1\. [updated()](#updated)<br>
-7\. [Enumerations](#enumerations)<br>
-&emsp;7.1\. [enum Backend](#enum-backend)<br>
-&emsp;7.2\. [enum Neighbors](#enum-neighbors)<br>
-8\. [Property Descriptions](#property-descriptions)<br>
-&emsp;8.1\. [options](#options)<br>
-9\. [Method Descriptions](#method-descriptions)<br>
-&emsp;9.1\. [_get_cell_cost](#_get_cell_cost)<br>
-&emsp;9.2\. [_is_cell_blocked](#_is_cell_blocked)<br>
-&emsp;9.3\. [cell_to_point_id](#cell_to_point_id)<br>
-&emsp;9.4\. [create](#create)<br>
-&emsp;9.5\. [draw_debug](#draw_debug)<br>
-&emsp;9.6\. [get_astar](#get_astar)<br>
-&emsp;9.7\. [get_astar_grid](#get_astar_grid)<br>
-&emsp;9.8\. [get_backend](#get_backend)<br>
-&emsp;9.9\. [get_bit_neighbor](#get_bit_neighbor)<br>
-&emsp;9.10\. [get_cell_cost](#get_cell_cost)<br>
-&emsp;9.11\. [get_cell_neighbors](#get_cell_neighbors)<br>
-&emsp;9.12\. [get_cell_path](#get_cell_path)<br>
-&emsp;9.13\. [get_layer](#get_layer)<br>
-&emsp;9.14\. [get_neighbor_bit](#get_neighbor_bit)<br>
-&emsp;9.15\. [get_point_path](#get_point_path)<br>
-&emsp;9.16\. [get_region](#get_region)<br>
-&emsp;9.17\. [is_cell_blocked](#is_cell_blocked)<br>
-&emsp;9.18\. [point_id_to_cell](#point_id_to_cell)<br>
-&emsp;9.19\. [set_cell_neighbors](#set_cell_neighbors)<br>
-&emsp;9.20\. [set_layer](#set_layer)<br>
-&emsp;9.21\. [update_all](#update_all)<br>
-&emsp;9.22\. [update_cells](#update_cells)
+3\. [Planned changes](#planned-changes-1)<br>
+4\. [Tutorials](#tutorials)<br>
+5\. [Properties](#properties)<br>
+6\. [Methods](#methods)<br>
+7\. [Signals](#signals)<br>
+&emsp;7.1\. [updated()](#updated)<br>
+8\. [Enumerations](#enumerations)<br>
+&emsp;8.1\. [enum Backend](#enum-backend)<br>
+&emsp;8.2\. [enum Neighbors](#enum-neighbors)<br>
+9\. [Property Descriptions](#property-descriptions)<br>
+&emsp;9.1\. [options](#options)<br>
+10\. [Method Descriptions](#method-descriptions)<br>
+&emsp;10.1\. [_get_cell_cost](#_get_cell_cost)<br>
+&emsp;10.2\. [_is_cell_blocked](#_is_cell_blocked)<br>
+&emsp;10.3\. [cell_to_point_id](#cell_to_point_id)<br>
+&emsp;10.4\. [create](#create)<br>
+&emsp;10.5\. [draw_debug](#draw_debug)<br>
+&emsp;10.6\. [get_astar](#get_astar)<br>
+&emsp;10.7\. [get_astar_grid](#get_astar_grid)<br>
+&emsp;10.8\. [get_backend](#get_backend)<br>
+&emsp;10.9\. [get_bit_neighbor](#get_bit_neighbor)<br>
+&emsp;10.10\. [get_cell_cost](#get_cell_cost)<br>
+&emsp;10.11\. [get_cell_neighbors](#get_cell_neighbors)<br>
+&emsp;10.12\. [get_cell_path](#get_cell_path)<br>
+&emsp;10.13\. [get_layer](#get_layer)<br>
+&emsp;10.14\. [get_neighbor_bit](#get_neighbor_bit)<br>
+&emsp;10.15\. [get_point_path](#get_point_path)<br>
+&emsp;10.16\. [get_region](#get_region)<br>
+&emsp;10.17\. [is_cell_blocked](#is_cell_blocked)<br>
+&emsp;10.18\. [point_id_to_cell](#point_id_to_cell)<br>
+&emsp;10.19\. [set_cell_neighbors](#set_cell_neighbors)<br>
+&emsp;10.20\. [set_layer](#set_layer)<br>
+&emsp;10.21\. [update_all](#update_all)<br>
+&emsp;10.22\. [update_cells](#update_cells)
 <!-- /toc -->
 
 ## Description
@@ -100,6 +101,32 @@ graph->update_cells(changed);
 ## Planned changes
 
 > **Status:** 🟡 Planned · Contract: [#786](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/786) · Version: 0.4.0
+
+No new names. Only the place of the painted exits changes.
+
+- A layer with [shared_cells](Class-TileMapLayer#planned-changes): the graph reads [TileMapCells.path_graph_neighbors](Class-TileMapCells#path_graph_neighbors). The metadata of the layer is not used.
+- A layer with its own cells: the metadata `path_graph_neighbors`, as before.
+- Graphs with `auto_update` follow a change of the shared cells and of their exits, on every layer that shows them. Other graphs need `update_cells()` or `update_all()`, as before.
+- `set_cell_neighbors()` still changes only this one graph, not the shared exits.
+- On invalid input: nothing changes. A mask for a cell outside the graph is ignored.
+
+**GDScript**
+```gdscript
+var exits := cells.path_graph_neighbors
+exits[Vector2i(1, 0)] = 11  # close the exit with the value 4
+cells.path_graph_neighbors = exits
+```
+
+**C#**
+```csharp
+var exits = cells.PathGraphNeighbors;
+exits[new Vector2I(1, 0)] = 11;  // close the exit with the value 4
+cells.PathGraphNeighbors = exits;
+```
+
+## Planned changes
+
+> **Status:** 🟡 Planned · Contract: [#1012](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1012) · Version: 0.4.0
 
 No new names. Only the place of the painted exits changes.
 
