@@ -206,6 +206,7 @@ Gives the keyboard and gamepad focus to the first visible number field. Call it 
 | Question | Decision | Example |
 |---|---|---|
 | Can a player set a negative duration? (question 1, 2026-12-19) | Only if `min_value` is below zero. | `min_value = TimeSpan.from_hours(-2)` shows the minus button. |
+| Can a field be hidden? (question 2, 2026-12-19) | Yes, each on its own: `days_visible`, `hours_visible`, `minutes_visible`, `seconds_visible`, `milliseconds_visible`. The largest visible field takes the rest. | Minutes and seconds visible: 1 hour and 30 minutes show as 90 minutes. |
 
 ## Open Names
 
@@ -220,11 +221,6 @@ Every name and behaviour below waits for my confirmation.
 | `min_value` | `min_time_span` | As in `Range`. Questions 1 and 4. |
 | `max_value` | `max_time_span` | As in `Range`. Question 4. |
 | `editable` | `disabled`, as in `BaseButton` | As in `SpinBox` and `LineEdit`. |
-| `days_visible` | one property `visible_fields` with flags | As `sliders_visible` in `ColorPicker`: one checkbox per field in the inspector. Question 2. |
-| `hours_visible` | as above | Question 2. |
-| `minutes_visible` | as above | Question 2. |
-| `seconds_visible` | as above | Question 2. |
-| `milliseconds_visible` | as above | Question 2. |
 | `focus_first_field()` | no method, `grab_focus()` passes the focus on | As `focus_language_list()` in `LocalePicker`. Not in the mockup yet. |
 | `buttons_height` | `button_size` | Fits `buttons_width` in `SpinBox`. Question 6. |
 
@@ -233,7 +229,7 @@ Every name and behaviour below waits for my confirmation.
 | Question | Recommendation | Example |
 |---|---|---|
 | What does the up arrow do on a negative duration? (not in the mockup) | It raises the number the player sees. | -2 hours become -3 hours, not -1 hour. |
-| What happens to a hidden unit? (question 2) | It counts in the next smaller visible field. For the largest visible field, this is the answer of the mockup. | Hours and seconds visible: 90 minutes show as 1 h 1800 s. |
+| What happens to a hidden unit between two visible ones? (not in the mockup) | It counts in the next smaller visible field. | Hours and seconds visible: 90 minutes show as 1 h 1800 s. |
 | What happens to a rest the player cannot see? (not in the mockup) | Kept until the player changes a field, then zero. The player gets what the fields show. | Seconds and milliseconds hidden, 00:25:30: one step up gives 00:26:00. |
 | What happens with 90 in the minutes field? (question 3) | It carries over. | 1 hour and 30 minutes. |
 | What happens outside the limits? (question 4) | Jump to the limit. The player sees the line "Longest", or "Shortest" at the lower limit. "Shortest" is not in the mockup yet. | 3 hours with a limit of 2 hours give 2 hours. |
