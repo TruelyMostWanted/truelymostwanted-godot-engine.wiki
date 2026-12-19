@@ -9,41 +9,39 @@ A pathfinding graph built from a [TileMapLayer](Class-TileMapLayer).
 
 1\. [Description](#description)<br>
 2\. [Planned changes](#planned-changes)<br>
-3\. [Planned changes](#planned-changes-1)<br>
-4\. [Planned changes](#planned-changes-2)<br>
-5\. [Tutorials](#tutorials)<br>
-6\. [Properties](#properties)<br>
-7\. [Methods](#methods)<br>
-8\. [Signals](#signals)<br>
-&emsp;8.1\. [updated()](#updated)<br>
-9\. [Enumerations](#enumerations)<br>
-&emsp;9.1\. [enum Backend](#enum-backend)<br>
-&emsp;9.2\. [enum Neighbors](#enum-neighbors)<br>
-10\. [Property Descriptions](#property-descriptions)<br>
-&emsp;10.1\. [options](#options)<br>
-11\. [Method Descriptions](#method-descriptions)<br>
-&emsp;11.1\. [_get_cell_cost](#_get_cell_cost)<br>
-&emsp;11.2\. [_is_cell_blocked](#_is_cell_blocked)<br>
-&emsp;11.3\. [cell_to_point_id](#cell_to_point_id)<br>
-&emsp;11.4\. [create](#create)<br>
-&emsp;11.5\. [draw_debug](#draw_debug)<br>
-&emsp;11.6\. [get_astar](#get_astar)<br>
-&emsp;11.7\. [get_astar_grid](#get_astar_grid)<br>
-&emsp;11.8\. [get_backend](#get_backend)<br>
-&emsp;11.9\. [get_bit_neighbor](#get_bit_neighbor)<br>
-&emsp;11.10\. [get_cell_cost](#get_cell_cost)<br>
-&emsp;11.11\. [get_cell_neighbors](#get_cell_neighbors)<br>
-&emsp;11.12\. [get_cell_path](#get_cell_path)<br>
-&emsp;11.13\. [get_layer](#get_layer)<br>
-&emsp;11.14\. [get_neighbor_bit](#get_neighbor_bit)<br>
-&emsp;11.15\. [get_point_path](#get_point_path)<br>
-&emsp;11.16\. [get_region](#get_region)<br>
-&emsp;11.17\. [is_cell_blocked](#is_cell_blocked)<br>
-&emsp;11.18\. [point_id_to_cell](#point_id_to_cell)<br>
-&emsp;11.19\. [set_cell_neighbors](#set_cell_neighbors)<br>
-&emsp;11.20\. [set_layer](#set_layer)<br>
-&emsp;11.21\. [update_all](#update_all)<br>
-&emsp;11.22\. [update_cells](#update_cells)
+3\. [Tutorials](#tutorials)<br>
+4\. [Properties](#properties)<br>
+5\. [Methods](#methods)<br>
+6\. [Signals](#signals)<br>
+&emsp;6.1\. [updated()](#updated)<br>
+7\. [Enumerations](#enumerations)<br>
+&emsp;7.1\. [enum Backend](#enum-backend)<br>
+&emsp;7.2\. [enum Neighbors](#enum-neighbors)<br>
+8\. [Property Descriptions](#property-descriptions)<br>
+&emsp;8.1\. [options](#options)<br>
+9\. [Method Descriptions](#method-descriptions)<br>
+&emsp;9.1\. [_get_cell_cost](#_get_cell_cost)<br>
+&emsp;9.2\. [_is_cell_blocked](#_is_cell_blocked)<br>
+&emsp;9.3\. [cell_to_point_id](#cell_to_point_id)<br>
+&emsp;9.4\. [create](#create)<br>
+&emsp;9.5\. [draw_debug](#draw_debug)<br>
+&emsp;9.6\. [get_astar](#get_astar)<br>
+&emsp;9.7\. [get_astar_grid](#get_astar_grid)<br>
+&emsp;9.8\. [get_backend](#get_backend)<br>
+&emsp;9.9\. [get_bit_neighbor](#get_bit_neighbor)<br>
+&emsp;9.10\. [get_cell_cost](#get_cell_cost)<br>
+&emsp;9.11\. [get_cell_neighbors](#get_cell_neighbors)<br>
+&emsp;9.12\. [get_cell_path](#get_cell_path)<br>
+&emsp;9.13\. [get_layer](#get_layer)<br>
+&emsp;9.14\. [get_neighbor_bit](#get_neighbor_bit)<br>
+&emsp;9.15\. [get_point_path](#get_point_path)<br>
+&emsp;9.16\. [get_region](#get_region)<br>
+&emsp;9.17\. [is_cell_blocked](#is_cell_blocked)<br>
+&emsp;9.18\. [point_id_to_cell](#point_id_to_cell)<br>
+&emsp;9.19\. [set_cell_neighbors](#set_cell_neighbors)<br>
+&emsp;9.20\. [set_layer](#set_layer)<br>
+&emsp;9.21\. [update_all](#update_all)<br>
+&emsp;9.22\. [update_cells](#update_cells)
 <!-- /toc -->
 
 ## Description
@@ -76,13 +74,13 @@ graph.update_cells([Vector2i(5, 2)])
 
 **C#**
 ```csharp
-var ground = GetNode<TileMapLayer>("Ground");
-var graph = TileMapPathGraph.Create(ground);
-var cells = graph.GetCellPath(new Vector2I(0, 0), new Vector2I(10, 4));
-var points = graph.GetPointPath(new Vector2I(0, 0), new Vector2I(10, 4));
+var ground = GetNode<TileMapLayer>(path: "Ground");
+var graph = TileMapPathGraph.Create(layer: ground);
+var cells = graph.GetCellPath(from: new Vector2I(x: 0, y: 0), to: new Vector2I(x: 10, y: 4));
+var points = graph.GetPointPath(from: new Vector2I(x: 0, y: 0), to: new Vector2I(x: 10, y: 4));
 
-ground.SetCell(new Vector2I(5, 2), 0, new Vector2I(1, 0));
-graph.UpdateCells([new Vector2I(5, 2)]);
+ground.SetCell(coords: new Vector2I(x: 5, y: 2), sourceId: 0, atlasCoords: new Vector2I(x: 1, y: 0));
+graph.UpdateCells(cells: [new Vector2I(x: 5, y: 2)]);
 ```
 
 **C++ (GDExtension)**
@@ -101,7 +99,7 @@ graph->update_cells(changed);
 
 ## Planned changes
 
-> **Status:** 🟡 Planned · Contract: [#786](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/786) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1012](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1012) · Version: 0.4.0
 
 No new names. Only the place of the painted exits changes.
 
@@ -121,59 +119,7 @@ cells.path_graph_neighbors = exits
 **C#**
 ```csharp
 var exits = cells.PathGraphNeighbors;
-exits[new Vector2I(1, 0)] = 11;  // close the exit with the value 4
-cells.PathGraphNeighbors = exits;
-```
-
-## Planned changes
-
-> **Status:** 🟡 Planned · Contract: [#1012](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1012) · Version: 0.4.0
-
-No new names. Only the place of the painted exits changes.
-
-- A layer with [shared_cells](Class-TileMapLayer#planned-changes): the graph reads [TileMapCells.path_graph_neighbors](Class-TileMapCells#path_graph_neighbors). The metadata of the layer is not used.
-- A layer with its own cells: the metadata `path_graph_neighbors`, as before.
-- Graphs with `auto_update` follow a change of the shared cells and of their exits, on every layer that shows them. Other graphs need `update_cells()` or `update_all()`, as before.
-- `set_cell_neighbors()` still changes only this one graph, not the shared exits.
-- On invalid input: nothing changes. A mask for a cell outside the graph is ignored.
-
-**GDScript**
-```gdscript
-var exits := cells.path_graph_neighbors
-exits[Vector2i(1, 0)] = 11  # close the exit with the value 4
-cells.path_graph_neighbors = exits
-```
-
-**C#**
-```csharp
-var exits = cells.PathGraphNeighbors;
-exits[new Vector2I(1, 0)] = 11;  // close the exit with the value 4
-cells.PathGraphNeighbors = exits;
-```
-
-## Planned changes
-
-> **Status:** 🟡 Planned · Contract: [#1012](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1012) · Version: 0.4.0
-
-No new names. Only the place of the painted exits changes.
-
-- A layer with [shared_cells](Class-TileMapLayer#planned-changes): the graph reads [TileMapCells.path_graph_neighbors](Class-TileMapCells#path_graph_neighbors). The metadata of the layer is not used.
-- A layer with its own cells: the metadata `path_graph_neighbors`, as before.
-- Graphs with `auto_update` follow a change of the shared cells and of their exits, on every layer that shows them. Other graphs need `update_cells()` or `update_all()`, as before.
-- `set_cell_neighbors()` still changes only this one graph, not the shared exits.
-- On invalid input: nothing changes. A mask for a cell outside the graph is ignored.
-
-**GDScript**
-```gdscript
-var exits := cells.path_graph_neighbors
-exits[Vector2i(1, 0)] = 11  # close the exit with the value 4
-cells.path_graph_neighbors = exits
-```
-
-**C#**
-```csharp
-var exits = cells.PathGraphNeighbors;
-exits[new Vector2I(1, 0)] = 11;  // close the exit with the value 4
+exits[new Vector2I(x: 1, y: 0)] = 11;  // close the exit with the value 4
 cells.PathGraphNeighbors = exits;
 ```
 
@@ -322,14 +268,14 @@ public partial class PathGraphDebug : Node2D
 		{
 			return;
 		}
-		_graph = TileMapPathGraph.Create(GetParent<TileMapLayer>());
+		_graph = TileMapPathGraph.Create(layer: GetParent<TileMapLayer>());
 		_graph.Updated += QueueRedraw;
 		QueueRedraw();
 	}
 
 	public override void _Draw()
 	{
-		_graph?.DrawDebug(GetCanvasItem());
+		_graph?.DrawDebug(canvasItem: GetCanvasItem());
 	}
 }
 ```
@@ -415,9 +361,9 @@ graph.set_cell_neighbors(door_cell, TileMapPathGraph.NEIGHBORS_ALL) # Open.
 
 **C#**
 ```csharp
-var north = graph.GetNeighborBit(TileSet.CellNeighbor.TopSide);
-graph.SetCellNeighbors(doorCell, graph.GetCellNeighbors(doorCell) & ~north); // Close north.
-graph.SetCellNeighbors(doorCell, TileMapPathGraph.Neighbors.NeighborsAll); // Open.
+var north = graph.GetNeighborBit(neighbor: TileSet.CellNeighbor.TopSide);
+graph.SetCellNeighbors(cell: doorCell, neighbors: graph.GetCellNeighbors(cell: doorCell) & ~north); // Close north.
+graph.SetCellNeighbors(cell: doorCell, neighbors: TileMapPathGraph.Neighbors.NeighborsAll); // Open.
 ```
 
 **C++ (GDExtension)**

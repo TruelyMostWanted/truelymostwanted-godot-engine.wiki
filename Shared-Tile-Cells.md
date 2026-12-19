@@ -1,6 +1,6 @@
 # Shared Tile Cells
 
-> **Status:** 🟡 Planned · Docs: [#1013](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1013) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Docs: [#1013](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1013) · Version: 0.4.0
 
 Several `TileMapLayer` nodes can show the same painted cells. This page builds a level whose walls, shadow and minimap share one list: paint or break a wall once, and all three follow. Every name is explained in [[Class-TileMapCells]] and [[Class-TileMapLayer]].
 
@@ -99,9 +99,9 @@ func explode(cell: Vector2i) -> void:
 ```csharp
 private void Explode(Vector2I cell)
 {
-    _walls.EraseCell(cell);
-    _walls.EraseCell(cell + Vector2I.Down);
-    GD.Print(_shadow.GetCellSourceId(cell));  // -1
+    _walls.EraseCell(coords: cell);
+    _walls.EraseCell(coords: cell + Vector2I.Down);
+    GD.Print(_shadow.GetCellSourceId(coords: cell));  // -1
 }
 ```
 
@@ -155,9 +155,9 @@ $Walls.shared_cells = ResourceLoader.load("user://my_map.tres", "", ResourceLoad
 ```
 
 ```csharp
-ResourceSaver.Save(walls.SharedCells, "user://my_map.tres");
+ResourceSaver.Save(resource: walls.SharedCells, path: "user://my_map.tres");
 
-walls.SharedCells = ResourceLoader.Load<TileMapCells>("user://my_map.tres", "", ResourceLoader.CacheMode.Ignore);
+walls.SharedCells = ResourceLoader.Load<TileMapCells>(path: "user://my_map.tres", typeHint: "", cacheMode: ResourceLoader.CacheMode.Ignore);
 ```
 
 Load only files you trust: a `.tres` file can contain scripts. For maps from other players, send `tile_map_data`, which is only bytes.
@@ -174,7 +174,7 @@ var graph := TileMapPathGraph.create($Walls, options)
 
 ```csharp
 var options = new TileMapPathGraphOptions { AutoUpdate = true };
-var graph = TileMapPathGraph.Create(walls, options);
+var graph = TileMapPathGraph.Create(layer: walls, options: options);
 ```
 
 ### 9. Build a map on a loading screen
@@ -199,7 +199,7 @@ private TileMapCells BuildMap()  // runs in a thread
     var cells = new TileMapCells();
     for (int x = 0; x < 100; x++)
     {
-        cells.SetCell(new Vector2I(x, 0), 0, new Vector2I(1, 0));
+        cells.SetCell(coords: new Vector2I(x: x, y: 0), sourceId: 0, atlasCoords: new Vector2I(x: 1, y: 0));
     }
     return cells;
 }

@@ -1,6 +1,6 @@
 # TileMapCells
 
-> **Status:** 🟡 Planned · Contract: [#1012](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1012) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1012](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1012) · Version: 0.4.0
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
@@ -71,19 +71,19 @@ func _ready() -> void:
 ```csharp
 public override void _Ready()
 {
-    var walls = GetNode<TileMapLayer>("Walls");
-    var shadow = GetNode<TileMapLayer>("WallShadow");
+    var walls = GetNode<TileMapLayer>(path: "Walls");
+    var shadow = GetNode<TileMapLayer>(path: "WallShadow");
 
     var cells = new TileMapCells();
     for (int x = 0; x < 10; x++)
     {
-        cells.SetCell(new Vector2I(x, 0), 0, new Vector2I(1, 0));
+        cells.SetCell(coords: new Vector2I(x: x, y: 0), sourceId: 0, atlasCoords: new Vector2I(x: 1, y: 0));
     }
     walls.SharedCells = cells;
     shadow.SharedCells = cells;
 
-    walls.EraseCell(new Vector2I(7, 0));
-    GD.Print(shadow.GetCellSourceId(new Vector2I(7, 0)));  // -1
+    walls.EraseCell(coords: new Vector2I(x: 7, y: 0));
+    GD.Print(shadow.GetCellSourceId(coords: new Vector2I(x: 7, y: 0)));  // -1
 }
 ```
 
