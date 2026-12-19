@@ -244,7 +244,7 @@ Extend the [screenshot server](Screenshots) with "ScreenshotOptions" in the proj
 
 ### Add a node that draws thousands of Y-sorted sprites
 
-Thousands of units drawn like tiles: one node that draws many sprites from atlases at free positions (one canvas item, batched), with per-instance Y-sort that interleaves with `TileMapLayer` cells and other Y-sorted nodes. `MultiMeshInstance2D` batches but sorts only as a whole; this closes that gap.
+Thousands of units drawn like tiles: one node that draws many sprites from atlases at free positions (one canvas item, batched), with per-instance Y-sort that interleaves with `TileMapLayer` cells and other Y-sorted nodes. `MultiMeshInstance2D` batches but sorts only as a whole; this closes that gap. Working name: `SpriteLayer`, the counterpart to `TileMapLayer`.
 
 **Rendering quadrants:** like `TileMapLayer`, the node can turn the drawing of single quadrants on and off ([Tile map quadrants](Tile-Map-Quadrants)).
 
@@ -258,8 +258,12 @@ Thousands of units drawn like tiles: one node that draws many sprites from atlas
 
 - An entry has a fixed id and a name. It is a single image, a region of a sheet, or animated with the existing `SpriteFrames` (several named animations such as `idle` and `walk`).
 - Each entry has its own size, origin, Y-sort point and an optional material. The origin is where the figure stands (its feet), so figures of different sizes stand on the same ground line and sort correctly.
-- The node stores only a few values per sprite: position, entry, animation, start time, flip and color.
 - Images of different sizes can be packed into one shared atlas. Y-sort mixes the textures, and every texture change costs a draw call. The gain has to be measured.
+
+**Drawn sprites in a resource:** the placed sprites are saved in their own resource, not in the node, as planned for the [cells of `TileMapLayer`](#share-tilemaplayer-cells-and-path-graphs-as-resources).
+
+- The `SpriteSet` says what can be drawn; this resource says what stands where. Several `SpriteLayer` nodes can share it.
+- It stores only a few values per sprite: position, entry, animation, start time, flip and color.
 
 **Drawing in the editor:** a dock like the one for tile maps shows the entries with a preview, animated ones play.
 
