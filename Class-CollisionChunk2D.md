@@ -1,6 +1,6 @@
 # CollisionChunk2D
 
-> **Status:** 🟡 Planned · Contract: [#1204](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1204) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1204](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1204) · Version: 0.4.0
 
 **Inherits:** [Node2D](https://docs.godotengine.org/en/stable/classes/class_node2d.html)
 
@@ -28,8 +28,7 @@ Merges the static walls inside its area into one collider.
 &emsp;9.3\. [get_shape_count](#get_shape_count)<br>
 &emsp;9.4\. [get_skip_reason](#get_skip_reason)<br>
 &emsp;9.5\. [get_skipped_bodies](#get_skipped_bodies)<br>
-10\. [Open Names](#open-names)<br>
-11\. [Decisions](#decisions)
+10\. [Decisions](#decisions)
 <!-- /toc -->
 
 ## Responsibility
@@ -37,7 +36,7 @@ Merges the static walls inside its area into one collider.
 - **Does:** finds the `StaticBody2D` nodes in its area, merges their shapes and replaces them in the physics engine.
 - **Does not:** merge tiles (that is [TileMapLayer](https://docs.godotengine.org/en/stable/classes/class_tilemaplayer.html)), move, or detect bodies (that is [Area2D](https://docs.godotengine.org/en/stable/classes/class_area2d.html)).
 - **Used by:** scenes with many single walls.
-- **Data model:** [##1205](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/#1205), `CollisionChunk2D`.
+- **Data model:** [#1205](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1205), `CollisionChunk2D`.
 
 ## Description
 
@@ -169,12 +168,6 @@ Returns why `body` keeps its own collider. The first reason that fits counts, in
 `Array[StaticBody2D]` **get_skipped_bodies**() const
 
 Returns the bodies in the area that keep their own collider. Freed bodies are not in it. There is no invalid input.
-
-## Open Names
-
-- `CollisionChunk2D`: the name from #934. One alternative: `CollisionRegion2D` from #961, closer to `NavigationRegion2D`.
-- `bake()`: as in `NavigationRegion2D`. One alternative: `rebuild()`, because nothing is saved.
-- `get_skipped_bodies()`: one alternative is `get_single_bodies()`.
 
 ## Decisions
 
