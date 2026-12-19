@@ -209,9 +209,9 @@ Adds seconds to this duration itself, only positive numbers. 1 minute plus `add_
 ### format
 `String` **format**(format: `String`) const
 
-The duration as text in your own format, with the letters of C#: 4 hours with `"hh:mm"` give `04:00`, a lap time with `"mm:ss.fff"` gives `01:23.456`. A backslash before `:` and `.` is allowed and changes nothing. On invalid input such as `"hh:xx"`: an error in the console, returns the fixed text of `to_text()`.
+The duration as text in your own format, with the letters of C#: 4 hours with `"hh:mm"` give `04:00`, a lap time with `"mm:ss.fff"` gives `01:23.456`. A backslash before `:` and `.` is allowed and changes nothing. A negative duration gets a minus in front: -2 hours with `"hh:mm"` give `-02:00`. On invalid input such as `"hh:xx"`: an error in the console, returns the fixed text of `to_text()`.
 
-In C#: `ToString("hh:mm")`.
+In C#: `ToString("hh:mm")`. Unlike `System.TimeSpan`, it keeps the minus.
 
 ### from_days
 `TimeSpan` **from_days**(days: `float`) static
@@ -328,6 +328,15 @@ print(span.format("hh:mm"))  # 04:00
 
 ```csharp
 GD.Print(span.ToString("hh:mm"));  // 04:00
+```
+
+### What does my own format show for a negative duration?
+
+A minus in front, as in `to_text()`. `System.TimeSpan` leaves it out, so "2 hours late" would look like "2 hours left".
+
+```gdscript
+var late := TimeSpan.from_hours(-2)
+print(late.format("hh:mm"))  # -02:00
 ```
 
 ### How do I use a TimeSpan of .NET in C#?

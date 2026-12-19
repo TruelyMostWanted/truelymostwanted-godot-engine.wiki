@@ -139,7 +139,7 @@ GD.Print(left.ToString("hh:mm"));                  // 01:30
 GD.Print(new Godot.TimeSpan(0, 0, 1, 23, 456).ToString("mm:ss.fff"));  // 01:23.456
 ```
 
-The letters are the ones of C#. A backslash before `:` and `.` is allowed, so a format copied from C# works.
+The letters are the ones of C#. A backslash before `:` and `.` is allowed, so a format copied from C# works. A negative duration gets a minus in front: 2 hours late with `"hh:mm"` gives `-02:00`.
 
 The fixed text of `print()` looks like this:
 
