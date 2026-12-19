@@ -20,7 +20,7 @@ One duration, such as 4 hours or 2.4 ms.
 
 Use `TimeSpan` instead of a loose number, so the unit is always clear: a chest opens after 4 hours, a function took 2.4 ms. It is a value like `Vector2`: every variable has its own copy. It can be negative and is exact to one microsecond. It works the same on all platforms and on the web.
 
-`str()` gives a fixed text: `01:30:00`, with days `2.03:30:00`, with fractions of a second `00:00:00.002400`, negative `-02:00:00`.
+`to_text()` gives a fixed text, and `print()` shows the same: `01:30:00`, with days `2.03:30:00`, with fractions of a second `00:00:00.002400`, negative `-02:00:00`.
 
 A duration that gets too large or too small stays at the largest or smallest value, about 292,000 years. The console shows an error and the game goes on.
 
@@ -97,6 +97,7 @@ public override void _Ready()
 | `void` | [subtract_milliseconds](#subtract_milliseconds)(milliseconds: `float`) |
 | `void` | [subtract_minutes](#subtract_minutes)(minutes: `float`) |
 | `void` | [subtract_seconds](#subtract_seconds)(seconds: `float`) |
+| `String` | [to_text](#to_text)() const |
 
 ## Operators
 
@@ -208,7 +209,7 @@ Adds seconds to this duration itself, only positive numbers. 1 minute plus `add_
 ### format
 `String` **format**(format: `String`) const
 
-The duration as text in your own format, with the letters of C#: 4 hours with `"hh:mm"` give `04:00`, a lap time with `"mm:ss.fff"` gives `01:23.456`. A backslash before `:` and `.` is allowed and changes nothing. On invalid input such as `"hh:xx"`: an error in the console, returns the fixed text of `str()`.
+The duration as text in your own format, with the letters of C#: 4 hours with `"hh:mm"` give `04:00`, a lap time with `"mm:ss.fff"` gives `01:23.456`. A backslash before `:` and `.` is allowed and changes nothing. On invalid input such as `"hh:xx"`: an error in the console, returns the fixed text of `to_text()`.
 
 In C#: `ToString("hh:mm")`.
 
@@ -245,7 +246,7 @@ Creates a duration from seconds. `from_seconds(0.5)` gives 500 ms. On invalid in
 ### from_text
 `TimeSpan` **from_text**(text: `String`) static
 
-Creates a duration from the fixed text that `str()` gives: `"04:00:00"`, `"2.03:30:00"`, `"-02:00:00"` or `"00:00:00.002400"`. Use it for JSON files, tables and input fields. On invalid input such as `"4 hours"`: an error in the console, returns zero. A text out of range gives the largest or smallest value, with an error.
+Creates a duration from the fixed text that `to_text()` gives: `"04:00:00"`, `"2.03:30:00"`, `"-02:00:00"` or `"00:00:00.002400"`. Use it for JSON files, tables and input fields. On invalid input such as `"4 hours"`: an error in the console, returns zero. A text out of range gives the largest or smallest value, with an error.
 
 In C#: `Parse("04:00:00")`.
 
@@ -278,6 +279,13 @@ Subtracts minutes from this duration itself, only positive numbers. 90 minutes a
 `void` **subtract_seconds**(seconds: `float`)
 
 Subtracts seconds from this duration itself, only positive numbers. 90 seconds and `subtract_seconds(30)` give 1 minute. On invalid input: a negative number or `NAN` changes nothing, a result out of range stays at the smallest value, both with an error.
+
+### to_text
+`String` **to_text**() const
+
+Returns the duration in the fixed format: `01:30:00`, with days `2.03:30:00`, with fractions of a second `00:00:00.002400`, negative `-02:00:00`. `from_text()` reads it back. Takes no input, so nothing can be invalid. For your own format, use `format()`.
+
+In C#: `ToString()`.
 
 ## Decisions
 
@@ -364,9 +372,9 @@ print(TimeSpan.from_minutes(-10))          # -00:10:00
 
 ### How does a text become a duration again?
 
-With `from_text()`, the way back from `str()`. Scene files do not need it: they store `TimeSpan(0, 4, 0, 0, 0)`, like the constructor.
+With `from_text()`, the way back from `to_text()`. Scene files do not need it: they store `TimeSpan(0, 4, 0, 0, 0)`, like the constructor.
 
 ```gdscript
-var text := str(chest.wait_time)  # "04:00:00"
+var text := chest.wait_time.to_text()  # "04:00:00"
 chest.wait_time = TimeSpan.from_text(text)
 ```
