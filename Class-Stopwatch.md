@@ -1,6 +1,6 @@
 # Stopwatch
 
-> **Status:** 🟡 Planned · Contract: [#1028](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1028) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1028](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1028) · Version: 0.4.0
 
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
 
@@ -38,7 +38,7 @@ Measures how long code takes.
 - **Does:** measures real time between `start()` and `stop()` and adds the intervals up.
 - **Does not:** hold or format a duration (that is [TimeSpan](Class-TimeSpan)), or count time in a game with pause and alerts (that is [Timer](Class-Timer) with [TimerInfo](Class-TimerInfo)).
 - **Used by:** scripts, the debugger.
-- **Data model:** [#942](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942), two numbers and a flag.
+- **Data model:** [#1029](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1029), two numbers and a flag.
 
 ## Description
 

@@ -1,6 +1,6 @@
 # Measuring code
 
-> **Status:** 🟡 Planned · Docs: [#1031](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1031) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Docs: [#1031](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1031) · Version: 0.4.0
 
 A `Stopwatch` tells you how long your code takes. On this page a level loads slowly, and you find out why. Every name is explained in [[Class-Stopwatch]], the result in [[Class-TimeSpan]].
 
@@ -27,7 +27,11 @@ A `Stopwatch` tells you how long your code takes. On this page a level loads slo
 
 ## Where you see it
 
-Write it in a script and read the time in the Output panel:
+The script editor suggests the calls and explains each one in its tooltip:
+
+![Sketch of the script editor: the list of calls, the tooltip of elapsed, the error for a time set by mistake and for a name already taken](images/Measuring-Code/script-editor.png)
+
+Read the time in the Output panel:
 
 ![Sketch of the Output panel: the time of build_map and place_enemies, a stopwatch that never started and one printed in a loop](images/Measuring-Code/output-panel.png)
 
@@ -123,6 +127,8 @@ foreach (Enemy enemy in _enemies)
 GD.Print("All paths: ", stopwatch);
 ```
 
+A call too many, such as a second `stop()`, changes nothing and gives no error. Several stopwatches can run at the same time.
+
 ### 4. Measure very short code
 
 One microsecond is the smallest step, in a browser up to 0.1 ms. Run the code many times and divide.
@@ -210,7 +216,7 @@ private readonly Godot.Stopwatch _stopwatch = new();
 
 public override void _UnhandledKeyInput(InputEvent @event)
 {
-    if (@event.IsActionPressed("measure"))
+    if (@event.IsActionPressed(action: "measure"))
     {
         if (_stopwatch.IsRunning())
         {
@@ -222,14 +228,14 @@ public override void _UnhandledKeyInput(InputEvent @event)
             _stopwatch.Restart();
         }
     }
-    else if (@event.IsActionPressed("ui_cancel"))
+    else if (@event.IsActionPressed(action: "ui_cancel"))
     {
         _stopwatch.Reset();  // stopped, 00:00:00
     }
 }
 ```
 
-A paused game does not stop the stopwatch, and slow motion does not change it.
+A paused game does not stop the stopwatch. Slow motion or a new clock time on the computer does not change it.
 
 ### 7. Show it in the game
 
