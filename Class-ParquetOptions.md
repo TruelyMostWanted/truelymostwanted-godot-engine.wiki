@@ -40,7 +40,7 @@ How a Parquet file is written and read.
 
 ## Description
 
-Most calls need no options. The defaults give a small file that pandas and DuckDB open. Take options to read only some columns, to choose the compression, or to name the key of a `Dictionary`.
+Most calls need no options. The defaults give a small file. Take options to read only some columns, to choose the compression, or to name the key of a `Dictionary`.
 
 **GDScript**
 ```gdscript
@@ -87,7 +87,7 @@ ParquetDeserializer.DeserializeFromFileInto(path: "user://drops.parquet", target
 |---|---|---|
 | `COMPRESSION_NONE` | 0 | The values are stored as they are. |
 | `COMPRESSION_ZSTD` | 1 | Small and fast. |
-| `COMPRESSION_GZIP` | 2 | For old tools that do not know zstd. |
+| `COMPRESSION_GZIP` | 2 | Can be a little smaller than zstd. |
 
 ## Property Descriptions
 
@@ -104,7 +104,7 @@ The columns to read. Empty: all. The others are not unpacked, so reading gets fa
 ### compression
 `CompressionKind` **compression** = `COMPRESSION_ZSTD`
 
-How the values are packed when writing. Reading finds it out by itself and also knows Snappy. On invalid input: a number that is no `CompressionKind` is an error and changes nothing.
+How the values are packed when writing. Reading finds it out by itself. On invalid input: a number that is no `CompressionKind` is an error and changes nothing.
 
 ### key
 `String` **key** = `""`
@@ -145,4 +145,4 @@ options.compression = ParquetOptions.COMPRESSION_GZIP
 
 ### Are there Project Settings for Parquet?
 
-No. The defaults fit, and other tools read every compression we write. (decided by the agent, 2026-12-19)
+No. The defaults fit, and a file says itself how it is packed. (decided by the agent, 2026-12-19)

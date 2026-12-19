@@ -125,4 +125,4 @@ var writer := ParquetWriter.open("user://drops.parquet", options)
 
 ### Can I add records to a file that exists?
 
-No. The list of groups is at the end of the file, so it has to be written again. Write one file per day or match. (decided by the agent, 2026-12-19)
+No. The list of groups is at the end of the file, so it has to be written again. Write one file per day or match. In the editor, Edit Mode of the Tables dock adds rows and writes the file again. (decided by the agent, 2026-12-19)

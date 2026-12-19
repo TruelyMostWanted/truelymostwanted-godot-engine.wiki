@@ -2,7 +2,7 @@
 
 > **Status:** 🟡 Planned · Docs: [#1108](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1108) · Version: 0.4.0
 
-Large tables become small [Apache Parquet](https://parquet.apache.org/) files that pandas and DuckDB read too, and one field of a large file loads alone. Related: [Binary Layout](Binary-Layout), [Data Tables](Data-Tables), [ParquetSerializer](Class-ParquetSerializer), [ParquetReader](Class-ParquetReader), [BinaryLayout](Class-BinaryLayout#planned-changes).
+Large tables become small [Apache Parquet](https://parquet.apache.org/) files, one field of a large file loads alone, and you change single values without a script or without writing the file again. Related: [Binary Layout](Binary-Layout), [Data Tables](Data-Tables), [ParquetSerializer](Class-ParquetSerializer), [ParquetReader](Class-ParquetReader), [BinaryLayout](Class-BinaryLayout#planned-changes).
 
 <!-- toc -->
 **Contents**
@@ -15,13 +15,14 @@ Large tables become small [Apache Parquet](https://parquet.apache.org/) files th
 &emsp;4.2\. [2. Load it](#2-load-it)<br>
 &emsp;4.3\. [3. Draw a chart from one column](#3-draw-a-chart-from-one-column)<br>
 &emsp;4.4\. [4. Read some columns of all records](#4-read-some-columns-of-all-records)<br>
-&emsp;4.5\. [5. Open the file in pandas or DuckDB](#5-open-the-file-in-pandas-or-duckdb)<br>
+&emsp;4.5\. [5. Change a Parquet file in the editor](#5-change-a-parquet-file-in-the-editor)<br>
 &emsp;4.6\. [6. Write a log that does not fit into memory](#6-write-a-log-that-does-not-fit-into-memory)<br>
 &emsp;4.7\. [7. Save in the background](#7-save-in-the-background)<br>
 &emsp;4.8\. [8. Keep the binary file and read one field fast](#8-keep-the-binary-file-and-read-one-field-fast)<br>
-&emsp;4.9\. [9. Use Parquet in the editor](#9-use-parquet-in-the-editor)<br>
-&emsp;4.10\. [When something goes wrong](#when-something-goes-wrong)<br>
-&emsp;4.11\. [C++ (GDExtension)](#c-gdextension)<br>
+&emsp;4.9\. [9. Overwrite one value of a binary file](#9-overwrite-one-value-of-a-binary-file)<br>
+&emsp;4.10\. [10. Write and read Parquet in the editor](#10-write-and-read-parquet-in-the-editor)<br>
+&emsp;4.11\. [When something goes wrong](#when-something-goes-wrong)<br>
+&emsp;4.12\. [C++ (GDExtension)](#c-gdextension)<br>
 5\. [Example](#example)<br>
 6\. [Further](#further)<br>
 7\. [Measurements](#measurements)
@@ -31,10 +32,12 @@ Large tables become small [Apache Parquet](https://parquet.apache.org/) files th
 
 | I want | Format |
 |---|---|
-| a small file, or a file for other tools | Parquet |
+| a small file that knows its columns and types | Parquet |
 | one field fast, with bytes I control | binary, field after field |
 | whole records or single ones fast | binary, record after record |
-| to change single cells | [SQLite](SQLite) |
+| to overwrite one number while the game runs | binary, both orders |
+| to add, remove and change records while the game runs | [SQLite](SQLite) |
+| to change a table in the editor | Parquet, SQLite, CSV, JSON |
 | to edit by hand | [CSV](CSV), [JSON](JSON) |
 
 The same log of 100,000 items with 9 fields, measured in [#917](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/917):
@@ -48,7 +51,7 @@ The same log of 100,000 items with 9 fields, measured in [#917](https://github.c
 
 ## Where you see it
 
-The Tables dock opens `.parquet` files. You can look, filter and sort, but not edit.
+The Tables dock opens `.parquet` files. You can look, filter and sort, and change the file with **Edit Mode**, see [step 5](#5-change-a-parquet-file-in-the-editor).
 
 ![Tables dock with a Parquet file](images/Compact-Table-Files/tables-dock-parquet.png)
 
@@ -189,41 +192,25 @@ var options = new ParquetOptions { Columns = ["item_name", "price"] };
 ParquetDeserializer.DeserializeFromFileInto(path: "user://drops.parquet", target: Variant.From(from: _drops), options: options);
 ```
 
-### 5. Open the file in pandas or DuckDB
+### 5. Change a Parquet file in the editor
 
-```python
-import pandas
-drops = pandas.read_parquet("drops.parquet")
-drops[drops.price > 50].to_parquet("expensive.parquet")
-```
+A price in the log is wrong, or you want a new column.
 
-```sql
-SELECT item_name, count(*) FROM 'drops.parquet' GROUP BY item_name;
-```
+1. Click `drops.parquet` in the FileSystem dock. The Tables dock shows it in pages.
+2. Press **Edit Mode**.
+3. Change cells. Add, duplicate or delete rows. Right-click a column title to rename the column, delete it or give it another type. **+ Column** adds one.
+4. Ctrl+Z takes a step back, also on another page.
+5. Press Ctrl+S.
 
-`expensive.parquet` opens in the game like your own file. Without a class you get one `Dictionary` per record. A date of pandas is text, and a missing value is not in the `Dictionary`:
+![Edit Mode of a Parquet file](images/Compact-Table-Files/tables-dock-parquet-edit.png)
 
-**GDScript**
-```gdscript
-var rows: Array = ParquetDeserializer.deserialize_from_file("user://expensive.parquet")
-for row in rows:
-    if row.has("found_at"):
-        print(row["item_name"], " ", DateTime.from_text(row["found_at"]))
-```
-
-**C#**
-```csharp
-var rows = ParquetDeserializer.DeserializeFromFile(path: "user://expensive.parquet").AsGodotArray<Godot.Collections.Dictionary>();
-foreach (var row in rows)
-{
-    if (row.ContainsKey(key: "found_at"))
-    {
-        GD.Print(row["item_name"], " ", Godot.DateTime.Parse(text: row["found_at"].AsString()));
-    }
-}
-```
-
-An old tool that does not know zstd needs `options.compression = ParquetOptions.COMPRESSION_GZIP` when you write.
+- **Nothing is written before you save.** The dock keeps your changes of all pages. Changed cells are yellow, new rows green.
+- **Save writes the whole file again**, first as `drops.parquet.tmp`. If it fails or you cancel it, the old file and your changes are still there. The disk needs room for both files.
+- **Memory:** saving holds one group of records (65,536 by default) and your changes, never the whole file.
+- **Another type for a column:** the dock first counts the values that do not fit and asks. If you go on, they become empty.
+- **An empty cell** is a missing value, not 0.
+- After a save, undo starts anew.
+- **View only:** if the engine cannot read one column, a banner names it and Edit Mode stays off. Saving would lose that column.
 
 ### 6. Write a log that does not fit into memory
 
@@ -322,11 +309,41 @@ You can also set **Order** in the inspector of a saved layout.
 
 **Keep layout and file together.** The file does not say which order it has. With the wrong order you get wrong values, often without an error. To change the order, read the file with the old layout and write it with the new one.
 
-### 9. Use Parquet in the editor
+### 9. Overwrite one value of a binary file
+
+The bow costs 20 now. Every field has a fixed size, so the game writes only the bytes of this price.
+
+**GDScript**
+```gdscript
+func set_price(layout: BinaryLayout, index: int, price: int) -> void:
+    var writer := BinaryRecordWriter.open_existing("user://drops.bin", layout)
+    if writer.overwrite_value(index, "price", price) != OK:
+        print("The price stays as it was.")
+    writer.close()
+```
+
+**C#**
+```csharp
+private void SetPrice(BinaryLayout layout, int index, int price)
+{
+    var writer = BinaryRecordWriter.OpenExisting(path: "user://drops.bin", layout: layout);
+    if (writer.OverwriteValue(index: index, field: "price", value: price) != Error.Ok)
+    {
+        GD.Print("The price stays as it was.");
+    }
+    writer.Close();
+}
+```
+
+- Records count from 0, so the bow in the list above is record 1.
+- A value of the wrong type, a text that is too long or a record that is not there gives an error, and no byte changes.
+- There is no temp file. If the game crashes in this moment, this one value can be wrong, all others stay. For a save that must be whole, use `BinaryRecordSerializer`.
+- New or removed records need a new file.
+
+### 10. Write and read Parquet in the editor
 
 - **Serialize As > Parquet** writes a list from the inspector into a file.
 - **Deserialize From** reads it back and shows first which columns fit your variables.
-- Click a `.parquet` file in the FileSystem dock: the Tables dock shows it, without any setup.
 
 ![Serialize As Parquet](images/Compact-Table-Files/serialize-as-parquet.png)
 
@@ -336,7 +353,11 @@ You can also set **Order** in the inspector of a saved layout.
 |---|---|
 | `"effects" is a list of objects` | Leave the variable out with `mapping.selection`, or use JSON or SQLite. |
 | `column "tags" holds nested values` | Name the other columns in `ParquetOptions.columns`. |
-| `column "price" uses the compression LZ4` | The same, or save the file in pandas with `compression="zstd"`. |
+| `column "price" uses the compression LZ4` | The same. The engine reads none, zstd and gzip. |
+| A banner in the Tables dock, Edit Mode is off | One column cannot be read. You can look at the others. |
+| `drops.parquet changed on disk` when you save | The file was written elsewhere. Undo your changes to read it again. |
+| `the text has 40 bytes, the field "item_name" has 32` | Use a shorter text, or a larger field and a new file. |
+| `The file has 1003 bytes, records of 48 bytes do not fit` | It is the wrong layout, or the file is cut. Nothing was overwritten. |
 | `the end of the file is missing` | The file was copied only in part, or it is no Parquet file. |
 | `record 70000 has a new column` | Name all columns in `ParquetOptions.layout`, see step 6. |
 | `a block of ... records takes 117 MiB` | Lower `records_per_block` of the layout. |
@@ -351,10 +372,10 @@ You can also set **Order** in the inspector of a saved layout.
 
 ## Further
 
-- All platforms and web. Write to `user://`: in an exported game `res://` is read-only. Files in `res://` are exported with the game.
+- All platforms and web. Write to `user://`: in an exported game `res://` is read-only, also for a single value. Files in `res://` are exported with the game.
 - Web: the `request_` calls work in small steps on the main thread.
 - Parquet holds one flat table. `Color`, `Vector2` and lists of simple values are stored as text.
-- Classes: [ParquetOptions](Class-ParquetOptions), [ParquetSerializer](Class-ParquetSerializer), [ParquetDeserializer](Class-ParquetDeserializer), [ParquetWriter](Class-ParquetWriter), [ParquetReader](Class-ParquetReader), [BinaryLayout](Class-BinaryLayout#planned-changes), [BinaryRecordReader](Class-BinaryRecordReader#planned-changes), [DataTableReader](Class-DataTableReader#planned-changes)
+- Classes: [ParquetOptions](Class-ParquetOptions), [ParquetSerializer](Class-ParquetSerializer), [ParquetDeserializer](Class-ParquetDeserializer), [ParquetWriter](Class-ParquetWriter), [ParquetReader](Class-ParquetReader), [BinaryLayout](Class-BinaryLayout#planned-changes), [BinaryRecordReader](Class-BinaryRecordReader#planned-changes), [BinaryRecordWriter](Class-BinaryRecordWriter#planned-changes), [DataTableReader](Class-DataTableReader#planned-changes)
 - Issue: [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)
 
 ## Measurements

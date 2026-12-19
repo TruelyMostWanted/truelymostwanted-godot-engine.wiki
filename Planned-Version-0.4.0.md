@@ -147,10 +147,13 @@ Large data files load and save block by block in the background, with progress a
 
 ### Store data field after field, with Apache Parquet as a new format
 
-Today a [`BinaryLayout`](Class-BinaryLayout) file holds one record after the other. A setting lets it hold one field after the other: all ids, then all names, then all prices. Apache Parquet comes as its own format for flat tables: small files that pandas and DuckDB read too. `BinaryLayout` stays.
+Today a [`BinaryLayout`](Class-BinaryLayout) file holds one record after the other. A setting lets it hold one field after the other: all ids, then all names, then all prices. One field then loads alone. Apache Parquet comes as its own format for flat tables: small files that know their columns and types. `BinaryLayout` stays.
 
-- First a comparison with JSON, CSV and SQLite: file size and loading time of 100,000 records. Its numbers decide what gets built.
-- Parquet files are written as a whole. For single changes SQLite stays the better choice.
+- The Tables dock shows Parquet files and changes them with Edit Mode: cells, rows and columns. Save writes the whole file again through a temp file.
+- A Parquet file with a column the engine cannot read is view only, with a banner that says why.
+- One value of a binary file can be overwritten at its place, without writing the file again.
+- The files are for C++, C# and GDScript. Exchange with other programs is no goal.
+- [#917](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/917) compared file size and loading time with JSON, CSV and SQLite. JSON with one list per field is not built: it is as large as CSV.
 - Issues: [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916), research [#917](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/917)
 
 **Open questions:**

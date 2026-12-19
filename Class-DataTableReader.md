@@ -9,6 +9,7 @@ Reads a table file row by row.
 
 1\. [Description](#description)<br>
 2\. [Planned changes](#planned-changes)<br>
+&emsp;2.1\. [Decisions](#decisions)<br>
 3\. [Methods](#methods)<br>
 4\. [Method descriptions](#method-descriptions)<br>
 &emsp;4.1\. [close](#close)<br>
@@ -74,14 +75,15 @@ No new call. For a `.parquet` file the calls behave like this:
 
 | Call | Behaviour |
 |---|---|
-| `open()` | Reads the names and types of the columns. A column that cannot be read fails with an error that names it. |
+| `open()` | Reads the names and types of the columns. A column that cannot be read stays in `get_columns()` with the type `TYPE_NIL`, and a warning names it. |
 | `get_row_count()` | The number of rows, right after `open()`. |
-| `read_row()` | A missing value is left out of the `Dictionary`. |
-| `read_columns()` | A missing value is 0 or empty, `get_absent_cells()` says which ones. |
+| `read_row()` | A missing value is left out of the `Dictionary`, and so is a column that cannot be read. |
+| `read_columns()` | A missing value is 0 or empty, `get_absent_cells()` says which ones. For a column that cannot be read these are all rows. |
 | `seek_row()` | Jumps to the group of the row and reads on from there. |
 
-- A date is text, a decimal is a `float`.
-- [DataTableView](Class-DataTableView) and the Tables dock show `.parquet` files with it. Nobody can change cells there.
+- On invalid input, a file that is no Parquet file or is cut: `open()` returns the error, as for every format.
+- [DataTableView](Class-DataTableView) and the Tables dock show `.parquet` files with it. In the dock you can change them with Edit Mode. The reader itself never writes.
+- A file with a column that cannot be read is view only in the dock, because saving would lose that column.
 
 **GDScript**
 ```gdscript
@@ -98,6 +100,12 @@ if (reader.Open(path: "user://drops.parquet") == Error.Ok)
     GD.Print(reader.GetRowCount());
 }
 ```
+
+### Decisions
+
+| Question | Decision |
+|---|---|
+| One column cannot be read. Why does the file open here, but not in `ParquetDeserializer`? | This reader fills tables to look at, and the column stays visible. A game that loads all data must notice the gap. (decided by the agent, 2026-12-19) |
 
 ## Methods
 

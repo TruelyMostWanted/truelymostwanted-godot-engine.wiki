@@ -33,7 +33,7 @@ Writes a list of objects, records or a table as Apache Parquet.
 
 ## Description
 
-[Apache Parquet](https://parquet.apache.org/) is a file format for flat tables. The file knows its column names and types, and it is small. pandas, DuckDB and many other tools open it. Take it for logs, statistics and large tables that are written once. It cannot change single cells: for that take [SQLite](SQLite).
+[Apache Parquet](https://parquet.apache.org/) is a file format for flat tables. The file knows its column names and types, and it is small. Take it for logs, statistics and large tables that a game writes once and reads often. A script cannot change a single cell in it: for that take [SQLite](SQLite) or a [binary file](Class-BinaryRecordWriter#planned-changes). In the editor you change it in the Tables dock.
 
 All calls are static. The value can be:
 
@@ -116,4 +116,4 @@ ParquetSerializer.serialize_to_file("user://drops.parquet", drops)
 
 ### Why is there no `serialize_tables()` as in CSV?
 
-CSV and the binary records write lists of objects as files next to the main one. Other tools would not know that these Parquet files belong together. (decided by the agent, 2026-12-19)
+CSV and the binary records write lists of objects as files next to the main one. A Parquet file stands for one table. For lists inside a record take one of the other formats. (decided by the agent, 2026-12-19)

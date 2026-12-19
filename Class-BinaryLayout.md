@@ -100,7 +100,7 @@ GD.Print(layout.GetRecordSize()); // 16 + 4 = 20
 
 **`records_per_block`**: only for `ORDER_FIELDS`. The file holds the fields block by block, so a large file never has to be in memory as a whole. The last block is shorter. A larger block reads one field a little faster and takes more memory. On invalid input: a number below 1 or above 1048576 is an error and changes nothing. A block of more than 64 MiB (`records_per_block * get_record_size()`) stops the reader or writer with `ERR_OUT_OF_MEMORY`.
 
-**The layout and the file belong together.** The file has no header, so it cannot say in which order it was written. With the wrong `order` or `records_per_block` you get wrong values, often without an error. To change the order of a file you have, read it with the old layout and write it with the new one. A game built with 0.3.x does not know `order` and reads such a file wrongly.
+**The layout and the file belong together.** The file has no header, so it cannot say in which order it was written. With the wrong `order` or `records_per_block` you get wrong values, often without an error. To change the order of a file you have, read it with the old layout and write it with the new one. To change one value, see [`BinaryRecordWriter.overwrite_value()`](Class-BinaryRecordWriter#planned-changes). A game built with 0.3.x does not know `order` and reads such a file wrongly.
 
 **GDScript**
 ```gdscript
@@ -122,7 +122,7 @@ BinaryRecordSerializer.SerializeToFile(path: "user://drops.bin", value: Variant.
 |---|---|
 | Why not name it "Struct of Arrays"? | `ORDER_FIELDS` says what lies in the file, without a term from C++. (decided by the agent, 2026-12-19) |
 | Do old layouts and files stay valid? | Yes. Without a value the order is `ORDER_RECORDS`. (decided by the agent, 2026-12-19) |
-| Is there a header that names the order? | No. The file stays readable for other programs that know the bytes. (decided by the agent, 2026-12-19) |
+| Is there a header that names the order? | No. The file holds only values, as before, and old files stay valid. (decided by the agent, 2026-12-19) |
 
 ## Properties
 

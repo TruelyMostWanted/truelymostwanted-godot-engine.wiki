@@ -24,8 +24,7 @@ Reads a Parquet file into objects, records or a table.
 &emsp;5.8\. [try_deserialize_from_file_into](#try_deserialize_from_file_into)<br>
 &emsp;5.9\. [try_deserialize_into](#try_deserialize_into)<br>
 6\. [Decisions](#decisions)<br>
-&emsp;6.1\. [One column cannot be read. Do I get the others?](#one-column-cannot-be-read-do-i-get-the-others)<br>
-&emsp;6.2\. [Why is a date no `DateTime`?](#why-is-a-date-no-datetime)
+&emsp;6.1\. [One column cannot be read. Do I get the others?](#one-column-cannot-be-read-do-i-get-the-others)
 <!-- /toc -->
 
 ## Responsibility
@@ -42,8 +41,8 @@ All calls are static. You say what you want to get: a script class, the name of 
 - Columns find their variable in any name case: `item_name`, `itemName` and `ItemName` are the same.
 - A missing value keeps the default of the class. In a `Dictionary` the name is not there, in a `DataTable` the cell is absent.
 - A column without a variable is skipped. A variable without a column keeps its default.
-- It reads what pandas and DuckDB write by default: packed with Snappy, gzip, zstd or not at all.
-- A date becomes text such as `2026-01-03 12:30:00`. [`DateTime.from_text()`](Class-DateTime#from_text) reads it.
+- It reads every file that [ParquetSerializer](Class-ParquetSerializer), [ParquetWriter](Class-ParquetWriter) and the Tables dock write.
+- Another file opens too if it uses only the same types, encodings and compressions.
 
 **When a file cannot be read**, the target stays as it was and the message says why:
 
@@ -52,7 +51,7 @@ All calls are static. You say what you want to get: a script class, the name of 
 | The file does not exist | `ERR_FILE_NOT_FOUND` |
 | It is no Parquet file | `ERR_FILE_UNRECOGNIZED` |
 | It is cut or broken | `ERR_FILE_CORRUPT` |
-| A column is nested, or uses a compression or encoding we do not read | `ERR_UNAVAILABLE`, names the column. Read the others with `columns` of the options. |
+| A column is nested, or uses a type, compression or encoding we do not read | `ERR_UNAVAILABLE`, names the column. Read the others with `columns` of the options. |
 | A value does not fit its variable | `ERR_INVALID_DATA`, names record and column |
 
 **Threads and web:** the `request_` call reads on a worker thread and builds the objects on the main thread. On the web it works in small steps.
@@ -143,13 +142,5 @@ Only when you name them. Otherwise a column would be gone without a word. (decid
 ```gdscript
 var options := ParquetOptions.new()
 options.columns = ["item_name", "price"]
-var rows: Array = ParquetDeserializer.deserialize_from_file("user://from_pandas.parquet", null, options)
-```
-
-### Why is a date no `DateTime`?
-
-The other flat formats give text too, so all of them behave alike. (decided by the agent, 2026-12-19)
-
-```gdscript
-var found_at := DateTime.from_text(row["found_at"])
+var rows: Array = ParquetDeserializer.deserialize_from_file("user://drops.parquet", null, options)
 ```
