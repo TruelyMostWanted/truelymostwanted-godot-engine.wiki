@@ -13,9 +13,14 @@ Manages the game loop via a hierarchy of nodes.
 2\. [Planned changes](#planned-changes)<br>
 &emsp;2.1\. [Responsibility](#responsibility)<br>
 &emsp;2.2\. [Decisions](#decisions)<br>
-3\. [Methods](#methods)<br>
-4\. [Method Descriptions](#method-descriptions)<br>
-&emsp;4.1\. [change_scene_with_transition](#change_scene_with_transition)
+3\. [Planned changes](#planned-changes-1)<br>
+&emsp;3.1\. [Responsibility](#responsibility-1)<br>
+&emsp;3.2\. [get_nodes_with_all_tags](#get_nodes_with_all_tags)<br>
+&emsp;3.3\. [get_nodes_with_any_tag](#get_nodes_with_any_tag)<br>
+&emsp;3.4\. [When is a group faster?](#when-is-a-group-faster)<br>
+4\. [Methods](#methods)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [change_scene_with_transition](#change_scene_with_transition)
 <!-- /toc -->
 
 ## Description
@@ -119,6 +124,64 @@ print(get_tree().is_application_in_background())  # true
 get_tree().notification(NOTIFICATION_APPLICATION_RESUMED)
 ```
 
+## Planned changes
+
+> **Status:** 🟡 Planned · Contract: [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922) · Version: 0.4.0
+
+The tree lists its nodes by tag. The tags themselves are on [Node](Class-Node#node_tags). See the guide [Node Tags](Node-Tags).
+
+### Responsibility
+
+- **Does:** lists the nodes in the tree that have any or all of some tags.
+- **Does not:** set, check or name tags (that is [Node](Class-Node#node_tags)).
+- **Used by:** scripts.
+- **Data model:** [#1059](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1059)
+
+| Return | Signature |
+|---|---|
+| `Array[Node]` | [get_nodes_with_all_tags](#get_nodes_with_all_tags)(mask: `int`) |
+| `Array[Node]` | [get_nodes_with_any_tag](#get_nodes_with_any_tag)(mask: `int`) |
+
+Both return a new list, from top to bottom of the tree. You may change tags and free nodes while you walk through it. Both read every node that has a tag, and no other node. In C# they return `Godot.Collections.Array<Node>`, and `mask` is a `ulong`. Threads: as `get_nodes_in_group()`. The web is the same.
+
+### get_nodes_with_all_tags
+`Array[Node]` **get_nodes_with_all_tags**(mask: `int`)
+
+All nodes in the tree that have every tag in `mask`. Nodes outside the tree are missing.
+
+On invalid input: with `0` the list is empty, without an error. It is also empty if no node fits.
+
+### get_nodes_with_any_tag
+`Array[Node]` **get_nodes_with_any_tag**(mask: `int`)
+
+All nodes in the tree that have at least one tag in `mask`. Nodes outside the tree are missing.
+
+On invalid input: with `0` the list is empty, without an error. It is also empty if no node fits.
+
+**GDScript**
+```gdscript
+var targets := Node.get_node_tag_mask(["flying", "burning"])
+for enemy in get_tree().get_nodes_with_any_tag(targets):
+	print(enemy.name)
+```
+
+**C#**
+```csharp
+ulong targets = Node.GetNodeTagMask(names: new[] { "flying", "burning" });
+foreach (Node enemy in GetTree().GetNodesWithAnyTag(mask: targets))
+{
+    GD.Print(enemy.Name);
+}
+```
+
+### When is a group faster?
+
+When many nodes have tags and I look for a few. With 10,000 tagged bullets and 10 enemies, put the enemies into a group as well. One list per tag would make every change of a tag slower. (decided by the agent, 2026-12-19)
+
+```gdscript
+var enemies := get_tree().get_nodes_in_group("enemies")
+```
+
 ## Methods
 
 | Return | Signature |
@@ -141,5 +204,5 @@ get_tree().change_scene_with_transition("res://levels/level_2.tscn", preload("re
 
 **C#**
 ```csharp
-GetTree().ChangeSceneWithTransition("res://levels/level_2.tscn", GD.Load<PackedScene>("res://ui/loading_screen.tscn"));
+GetTree().ChangeSceneWithTransition(path: "res://levels/level_2.tscn", transitionScene: GD.Load<PackedScene>(path: "res://ui/loading_screen.tscn"));
 ```
