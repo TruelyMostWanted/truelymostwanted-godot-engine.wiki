@@ -1,0 +1,321 @@
+# Queues and heaps with Array
+
+> **Status:** 🟡 Planned · Docs: [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797) · Version: 0.4.0
+
+An `Array` can be a waiting line, a priority queue or a sorted list. This page builds a small battle with all three: enemies wait at the gate, the unit with the smallest time acts next, and the best scores stay in order. Every name is explained in [[Class-Array]].
+
+<!-- toc -->
+**Contents**
+
+1\. [Where you see it](#where-you-see-it)<br>
+2\. [Data model and files](#data-model-and-files)<br>
+3\. [Use it](#use-it)<br>
+&emsp;3.1\. [1. Let enemies wait at the gate](#1-let-enemies-wait-at-the-gate)<br>
+&emsp;3.2\. [2. Who acts next?](#2-who-acts-next)<br>
+&emsp;3.3\. [3. Show the whole turn order](#3-show-the-whole-turn-order)<br>
+&emsp;3.4\. [4. Two units at the same time](#4-two-units-at-the-same-time)<br>
+&emsp;3.5\. [5. Use your own order](#5-use-your-own-order)<br>
+&emsp;3.6\. [6. Change a priority](#6-change-a-priority)<br>
+&emsp;3.7\. [7. Keep the best scores in order](#7-keep-the-best-scores-in-order)<br>
+&emsp;3.8\. [8. Turn an existing array into a heap](#8-turn-an-existing-array-into-a-heap)<br>
+&emsp;3.9\. [When something goes wrong](#when-something-goes-wrong)<br>
+&emsp;3.10\. [C++ (GDExtension)](#c-gdextension)<br>
+4\. [Example](#example)<br>
+5\. [Further](#further)<br>
+6\. [Measurements](#measurements)
+<!-- /toc -->
+
+## Where you see it
+
+The script editor suggests the methods on every array. All heap methods start with `heap_`.
+
+![Script editor with the list of heap methods and the hint for the parameter](images/Array-Queues-And-Heaps/script-editor-completion.png)
+
+The finished battle:
+
+![Battle screen with the next turns, the waiting line at the gate and the best scores](images/Array-Queues-And-Heaps/game-battle.png)
+
+<!-- chapter 3: real screenshots instead of the sketches -->
+
+## Data model and files
+
+It is a normal `Array`. It is saved, duplicated and shown in the inspector as before. The order in the array tells you what it is:
+
+| Use | Order in the array |
+|---|---|
+| Waiting line | first in line at index 0 |
+| Heap | smallest at index 0, the rest looks mixed up |
+| Sorted list | all in order |
+
+Use one array for one purpose. `push_back()` on a heap breaks its order.
+
+## Use it
+
+### 1. Let enemies wait at the gate
+
+`enqueue()` adds at the end, `dequeue()` takes from the front. Both are fast, however long the line is.
+
+**GDScript**
+```gdscript
+var gate: Array[String] = []
+
+func _ready() -> void:
+	gate.enqueue("Troll")
+	gate.enqueue("Goblin")
+	gate.enqueue("Orc")
+
+func let_one_in() -> void:
+	if gate.is_empty():
+		return  # Nobody waits.
+	print(gate.dequeue())  # Troll
+```
+
+**C#**
+```csharp
+private Godot.Collections.Array<string> _gate = new();
+
+public override void _Ready()
+{
+    _gate.Enqueue("Troll");
+    _gate.Enqueue("Goblin");
+    _gate.Enqueue("Orc");
+}
+
+private void LetOneIn()
+{
+    if (_gate.Count == 0)
+    {
+        return;  // Nobody waits.
+    }
+    GD.Print(_gate.Dequeue());  // Troll
+}
+```
+
+### 2. Who acts next?
+
+Units have no order of their own. Put the time in front: arrays compare their first element first.
+
+```gdscript
+var turns: Array[Array] = []
+
+func add_unit(unit: Unit, time: int) -> void:
+	turns.heap_push([time, unit])
+
+func next_turn() -> void:
+	if turns.is_empty():
+		return  # The battle is over.
+	var turn: Array = turns.heap_pop()  # the smallest time
+	var unit: Unit = turn[1]
+	unit.attack()
+	turns.heap_push([turn[0] + unit.delay, unit])  # back with a later time
+```
+
+```csharp
+private Godot.Collections.Array<Godot.Collections.Array> _turns = new();
+
+private void AddUnit(Unit unit, int time)
+{
+    _turns.HeapPush(new Godot.Collections.Array { time, unit });
+}
+
+private void NextTurn()
+{
+    if (_turns.Count == 0)
+    {
+        return;  // The battle is over.
+    }
+    Godot.Collections.Array turn = _turns.HeapPop();  // the smallest time
+    var unit = turn[1].As<Unit>();
+    unit.Attack();
+    _turns.HeapPush(new Godot.Collections.Array { turn[0].AsInt32() + unit.Delay, unit });
+}
+```
+
+`heap_peek()` shows the next one without taking it:
+
+```gdscript
+if not turns.is_empty():
+	print(turns.heap_peek()[0])  # 12
+```
+
+```csharp
+if (_turns.Count > 0)
+{
+    GD.Print(_turns.HeapPeek()[0]);  // 12
+}
+```
+
+### 3. Show the whole turn order
+
+A heap is not in order. Sort it before you draw it, it stays a heap:
+
+```gdscript
+turns.sort()
+for turn in turns:
+	print("%s at %d" % [turn[1].name, turn[0]])
+```
+
+```csharp
+_turns.Sort();
+foreach (Godot.Collections.Array turn in _turns)
+{
+    GD.Print($"{turn[1].As<Unit>().Name} at {turn[0]}");
+}
+```
+
+### 4. Two units at the same time
+
+Equal times come out in no fixed order. A counter in the middle keeps the order in which they came:
+
+```gdscript
+var counter := 0
+
+func add_unit_in_order(unit: Unit, time: int) -> void:
+	counter += 1
+	turns.heap_push([time, counter, unit])  # the unit is turn[2] now
+```
+
+```csharp
+private int _counter;
+
+private void AddUnitInOrder(Unit unit, int time)
+{
+    _counter++;
+    _turns.HeapPush(new Godot.Collections.Array { time, _counter, unit });  // the unit is turn[2] now
+}
+```
+
+### 5. Use your own order
+
+The calls with `_custom` take a function, like `sort_custom()`. It returns `true` if the first one comes out earlier. The fastest unit first:
+
+```gdscript
+var faster := func(a: Unit, b: Unit): return a.speed > b.speed
+var units: Array[Unit] = []
+units.heap_push_custom(goblin, faster)
+units.heap_push_custom(troll, faster)
+var first: Unit = units.heap_pop_custom(faster)
+```
+
+```csharp
+var faster = Callable.From((Unit a, Unit b) => a.Speed > b.Speed);
+var units = new Godot.Collections.Array<Unit>();
+units.HeapPushCustom(goblin, faster);
+units.HeapPushCustom(troll, faster);
+Unit first = units.HeapPopCustom(faster);
+```
+
+Use the same function for every call on that array.
+
+### 6. Change a priority
+
+A unit gets a potion and acts earlier. Add it again and let the unit remember its time. The old entry comes out later and no longer fits, so skip it. A unit that died is skipped the same way. Here `schedule()` takes the place of `add_unit()`, so that every unit knows its time:
+
+```gdscript
+func schedule(unit: Unit, time: int) -> void:
+	unit.next_time = time
+	turns.heap_push([time, unit])
+
+func next_unit() -> Unit:
+	while not turns.is_empty():
+		var turn: Array = turns.heap_pop()
+		if is_instance_valid(turn[1]) and turn[1].next_time == turn[0]:
+			return turn[1]
+	return null
+```
+
+```csharp
+private void Schedule(Unit unit, int time)
+{
+    unit.NextTime = time;
+    _turns.HeapPush(new Godot.Collections.Array { time, unit });
+}
+
+private Unit NextUnit()
+{
+    while (_turns.Count > 0)
+    {
+        Godot.Collections.Array turn = _turns.HeapPop();
+        var unit = turn[1].As<Unit>();
+        if (GodotObject.IsInstanceValid(unit) && unit.NextTime == turn[0].AsInt32())
+        {
+            return unit;
+        }
+    }
+    return null;
+}
+```
+
+### 7. Keep the best scores in order
+
+`insert_sorted()` puts a value at its place and tells you the place. For the best score first, use your own order:
+
+```gdscript
+var better := func(a: int, b: int): return a > b
+var scores: Array[int] = [400, 250]
+var place := scores.insert_sorted_custom(300, better)
+print("You are number %d" % (place + 1))  # You are number 2
+```
+
+```csharp
+var better = Callable.From((int a, int b) => a > b);
+var scores = new Godot.Collections.Array<int> { 400, 250 };
+int place = scores.InsertSortedCustom(300, better);
+GD.Print($"You are number {place + 1}");  // You are number 2
+```
+
+An equal score goes behind the others: whoever was first stays in front.
+
+### 8. Turn an existing array into a heap
+
+Sort it once. Without that, the first element may be wrong:
+
+```gdscript
+var numbers := [5, 1, 3]
+numbers.sort()
+numbers.heap_push(2)
+print(numbers.heap_pop())  # 1
+```
+
+```csharp
+var numbers = new Godot.Collections.Array<int> { 5, 1, 3 };
+numbers.Sort();
+numbers.HeapPush(2);
+GD.Print(numbers.HeapPop());  // 1
+```
+
+### When something goes wrong
+
+The console shows an error and the game goes on.
+
+| Input | Result |
+|---|---|
+| Taking from an empty array | `null`, no error. In C# `default`, for `int` that is 0 |
+| `heap_push(unit)` without a number | from the second unit on an error, the array stays as it is |
+| `[15, unit]` and `[12.5, unit]` in one heap | no error, but whole numbers always come first. Use only `int` or only `float` |
+| `heap_pop()` on an array that is no heap | an error in the editor and in debug builds |
+| A function that does not return `true` or `false` | an error, nothing is added |
+| A read-only array | an error, the array stays as it is. C# throws `InvalidOperationException` |
+| A `String` in an `Array[int]` | an error, the array stays as it is |
+
+![Debugger with three errors and the empty error list](images/Array-Queues-And-Heaps/debugger-errors.png)
+
+### C++ (GDExtension)
+
+<!-- chapter 3: C++ example -->
+
+## Example
+
+<!-- chapter 3: link to the battle scene in the test project -->
+
+## Further
+
+- Works the same on Windows, Linux, macOS, Android, iOS and the web.
+- Packed arrays such as `PackedInt32Array` do not have these methods.
+- A pure C# game that never passes the list to Godot can also use `Queue<T>` and `PriorityQueue<TElement, TPriority>` of .NET.
+- Memory of a long line: [[Array-Capacity]].
+- Issue: [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797)
+
+## Measurements
+
+<!-- chapter 3: measurements -->
