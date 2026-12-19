@@ -54,7 +54,7 @@ public override void _Ready()
 |---|---|
 | TimeSpan() | A duration of zero. Takes no input, so nothing can be invalid. |
 | TimeSpan(from: `TimeSpan`) | A copy of `from`. Every `TimeSpan` is valid, so no input is invalid. |
-| TimeSpan(days: `int`, hours: `int`, minutes: `int`, seconds: `int`, milliseconds: `float`) | The sum of all units. 1 hour and 30 minutes are `TimeSpan(0, 1, 30, 0, 0)`, the same as `TimeSpan(0, 0, 90, 0, 0)`. On invalid input: a sum out of range stays at the largest or smallest value, with an error. |
+| TimeSpan(days: `int`, hours: `int`, minutes: `int`, seconds: `int`, milliseconds: `float`) | The sum of all units. 1 hour and 30 minutes are `TimeSpan(0, 1, 30, 0, 0)`, the same as `TimeSpan(0, 0, 90, 0, 0)`. On invalid input: a sum out of range stays at the largest or smallest value, `NAN` gives zero, both with an error. |
 
 ## Properties
 
@@ -90,6 +90,12 @@ public override void _Ready()
 | `TimeSpan` | [from_milliseconds](#from_milliseconds)(milliseconds: `float`) static |
 | `TimeSpan` | [from_minutes](#from_minutes)(minutes: `float`) static |
 | `TimeSpan` | [from_seconds](#from_seconds)(seconds: `float`) static |
+| `void` | [subtract_days](#subtract_days)(days: `float`) |
+| `void` | [subtract_hours](#subtract_hours)(hours: `float`) |
+| `void` | [subtract_microseconds](#subtract_microseconds)(microseconds: `int`) |
+| `void` | [subtract_milliseconds](#subtract_milliseconds)(milliseconds: `float`) |
+| `void` | [subtract_minutes](#subtract_minutes)(minutes: `float`) |
+| `void` | [subtract_seconds](#subtract_seconds)(seconds: `float`) |
 
 ## Operators
 
@@ -171,32 +177,32 @@ The whole duration in seconds, with fractions. 90 minutes give `5400.0`. Read-on
 ### add_days
 `void` **add_days**(days: `float`)
 
-Adds days to this duration itself, a negative number subtracts. 1 day plus `add_days(2)` gives 3 days. On invalid input: a result out of range stays at the largest or smallest value, with an error. `NAN` adds nothing, with an error.
+Adds days to this duration itself, only positive numbers. 1 day plus `add_days(2)` gives 3 days. On invalid input: a negative number or `NAN` changes nothing, a result out of range stays at the largest value, both with an error.
 
 ### add_hours
 `void` **add_hours**(hours: `float`)
 
-Adds hours to this duration itself, a negative number subtracts. 30 minutes plus `add_hours(1)` gives 1 hour and 30 minutes. On invalid input: a result out of range stays at the largest or smallest value, with an error. `NAN` adds nothing, with an error.
+Adds hours to this duration itself, only positive numbers. 30 minutes plus `add_hours(1)` gives 1 hour and 30 minutes. On invalid input: a negative number or `NAN` changes nothing, a result out of range stays at the largest value, both with an error.
 
 ### add_microseconds
 `void` **add_microseconds**(microseconds: `int`)
 
-Adds microseconds to this duration itself, a negative number subtracts. 2 ms plus `add_microseconds(400)` gives 2.4 ms. On invalid input: a result out of range stays at the largest or smallest value, with an error.
+Adds microseconds to this duration itself, only positive numbers. 2 ms plus `add_microseconds(400)` gives 2.4 ms. On invalid input: a negative number changes nothing, a result out of range stays at the largest value, both with an error.
 
 ### add_milliseconds
 `void` **add_milliseconds**(milliseconds: `float`)
 
-Adds milliseconds to this duration itself, a negative number subtracts. 1 second plus `add_milliseconds(500)` gives 1.5 seconds. On invalid input: a result out of range stays at the largest or smallest value, with an error. `NAN` adds nothing, with an error.
+Adds milliseconds to this duration itself, only positive numbers. 1 second plus `add_milliseconds(500)` gives 1.5 seconds. On invalid input: a negative number or `NAN` changes nothing, a result out of range stays at the largest value, both with an error.
 
 ### add_minutes
 `void` **add_minutes**(minutes: `float`)
 
-Adds minutes to this duration itself, a negative number subtracts. 90 minutes plus `add_minutes(-10)` gives 1 hour and 20 minutes. On invalid input: a result out of range stays at the largest or smallest value, with an error. `NAN` adds nothing, with an error.
+Adds minutes to this duration itself, only positive numbers. 90 minutes plus `add_minutes(10)` gives 1 hour and 40 minutes. On invalid input: a negative number or `NAN` changes nothing, a result out of range stays at the largest value, both with an error.
 
 ### add_seconds
 `void` **add_seconds**(seconds: `float`)
 
-Adds seconds to this duration itself, a negative number subtracts. 1 minute plus `add_seconds(30)` gives 90 seconds. On invalid input: a result out of range stays at the largest or smallest value, with an error. `NAN` adds nothing, with an error.
+Adds seconds to this duration itself, only positive numbers. 1 minute plus `add_seconds(30)` gives 90 seconds. On invalid input: a negative number or `NAN` changes nothing, a result out of range stays at the largest value, both with an error.
 
 ### format
 `String` **format**(format: `String`) const
@@ -235,10 +241,39 @@ Creates a duration from minutes. `from_minutes(90)` gives 1 hour and 30 minutes.
 
 Creates a duration from seconds. `from_seconds(0.5)` gives 500 ms. On invalid input: a value out of range gives the largest or smallest value, `NAN` gives zero, both with an error.
 
+### subtract_days
+`void` **subtract_days**(days: `float`)
+
+Subtracts days from this duration itself, only positive numbers. 3 days and `subtract_days(2)` give 1 day. On invalid input: a negative number or `NAN` changes nothing, a result out of range stays at the smallest value, both with an error.
+
+### subtract_hours
+`void` **subtract_hours**(hours: `float`)
+
+Subtracts hours from this duration itself, only positive numbers. 1 hour and `subtract_hours(3)` give -2 hours. On invalid input: a negative number or `NAN` changes nothing, a result out of range stays at the smallest value, both with an error.
+
+### subtract_microseconds
+`void` **subtract_microseconds**(microseconds: `int`)
+
+Subtracts microseconds from this duration itself, only positive numbers. 2.4 ms and `subtract_microseconds(400)` give 2 ms. On invalid input: a negative number changes nothing, a result out of range stays at the smallest value, both with an error.
+
+### subtract_milliseconds
+`void` **subtract_milliseconds**(milliseconds: `float`)
+
+Subtracts milliseconds from this duration itself, only positive numbers. 1.5 seconds and `subtract_milliseconds(500)` give 1 second. On invalid input: a negative number or `NAN` changes nothing, a result out of range stays at the smallest value, both with an error.
+
+### subtract_minutes
+`void` **subtract_minutes**(minutes: `float`)
+
+Subtracts minutes from this duration itself, only positive numbers. 90 minutes and `subtract_minutes(10)` give 1 hour and 20 minutes. On invalid input: a negative number or `NAN` changes nothing, a result out of range stays at the smallest value, both with an error.
+
+### subtract_seconds
+`void` **subtract_seconds**(seconds: `float`)
+
+Subtracts seconds from this duration itself, only positive numbers. 90 seconds and `subtract_seconds(30)` give 1 minute. On invalid input: a negative number or `NAN` changes nothing, a result out of range stays at the smallest value, both with an error.
+
 ## Open Names
 
-- Subtracting with a method: `add_minutes(-10)` (proposal), extra `subtract_` methods, or `update_minutes(mode, amount)` with an enum.
-- `NAN` as input: `from_` methods give zero, `add_` methods add nothing, both with an error.
+- Invalid numbers. Proposal: a negative number or `NAN` in `add_` and `subtract_` changes nothing, `NAN` in `from_` and the constructor gives zero, all with an error in the console.
 
 ## Decisions
 
@@ -294,19 +329,20 @@ System.TimeSpan netTime = levelTime;           // and back
 
 ### How do I change a duration?
 
-Parts and totals are read-only. The `add_` methods, one per unit, change the duration itself. The operators `+` and `-` always give a new one.
+Parts and totals are read-only. `add_` and `subtract_` methods, one pair per unit, change the duration itself and take only positive numbers. The operators `+` and `-` always give a new one.
 
 ```gdscript
 var wait_time := TimeSpan.from_minutes(90)
-wait_time.add_minutes(-10)                            # wait_time is 01:20:00
-var shorter := wait_time - TimeSpan.from_minutes(10)  # 01:10:00, wait_time stays 01:20:00
+wait_time.subtract_minutes(10)                        # wait_time is 01:20:00
+wait_time.add_minutes(5)                              # wait_time is 01:25:00
+var shorter := wait_time - TimeSpan.from_minutes(10)  # 01:15:00, wait_time stays 01:25:00
 ```
 
 ### What happens with a duration of another object?
 
-`chest.wait_time` gives a copy, as with `Vector2`. An `add_` method would change only this copy, so the script editor shows a warning. Use `+=` or `-=` instead. C# behaves the same, without the warning.
+`chest.wait_time` gives a copy, as with `Vector2`. An `add_` or `subtract_` method would change only this copy, so the script editor shows a warning. Use `+=` or `-=` instead. C# behaves the same, without the warning.
 
 ```gdscript
-chest.wait_time.add_minutes(-10)              # warning: the chest keeps its value
+chest.wait_time.subtract_minutes(10)          # warning: the chest keeps its value
 chest.wait_time -= TimeSpan.from_minutes(10)  # works
 ```
