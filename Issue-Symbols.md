@@ -38,7 +38,7 @@ Every issue title starts with a role word and its symbol, then the title: `CODE 
 
 Every task is a real sub-issue of its feature, and every feature of its tracker. Tasks are done in the order they are listed. Why the issues are split this way: [AI-Agent Strategy](AI-Agent-Strategy).
 
-Older issues may still carry `TESTS ✅` (the test plan, now `REQUIREMENTS ✅`), `MILESTONE 🎯` (a goal that groups features) or `ERROR ❌` (an error message or crash, now `BUGFIX 🔨`).
+Older issues may still carry `TESTS ✅` (the test plan, now `REQUIREMENTS ✅`), `MILESTONE 🎯` (a goal that groups features) or `ERROR ❌` (an error message or crash, now `BUGFIX 🔨`). `REVIEW 📝` without a second word is a code review, now `REVIEW CODE 📝`.
 
 ## In release posts
 

@@ -8,17 +8,18 @@ The idea in one sentence: **split each feature into small issues, decide everyth
 **Contents**
 
 1\. [Why split at all](#why-split-at-all)<br>
-2\. [The three levels](#the-three-levels)<br>
-3\. [The three chapters of a feature](#the-three-chapters-of-a-feature)<br>
-&emsp;3.1\. [Chapter 1 · Planning: what and why, on paper](#chapter-1--planning-what-and-why-on-paper)<br>
-&emsp;3.2\. [Chapter 2 · Implementation: build what was planned](#chapter-2--implementation-build-what-was-planned)<br>
-&emsp;3.3\. [Chapter 3 · Validation: prove it and polish it](#chapter-3--validation-prove-it-and-polish-it)<br>
-4\. [Who leads](#who-leads)<br>
-5\. [Order makes it reviewable](#order-makes-it-reviewable)<br>
-6\. [When no person is there](#when-no-person-is-there)<br>
-7\. [The Action-Decision-Dashboard](#the-action-decision-dashboard)<br>
-8\. [How the texts are written](#how-the-texts-are-written)<br>
-9\. [In short](#in-short)
+2\. [Workflow, pipeline, step, gate](#workflow-pipeline-step-gate)<br>
+3\. [The three levels](#the-three-levels)<br>
+4\. [The three chapters of a feature](#the-three-chapters-of-a-feature)<br>
+&emsp;4.1\. [Chapter 1 · Planning: what and why, on paper](#chapter-1--planning-what-and-why-on-paper)<br>
+&emsp;4.2\. [Chapter 2 · Implementation: build what was planned](#chapter-2--implementation-build-what-was-planned)<br>
+&emsp;4.3\. [Chapter 3 · Validation: prove it and polish it](#chapter-3--validation-prove-it-and-polish-it)<br>
+5\. [Who leads](#who-leads)<br>
+6\. [Order makes it reviewable](#order-makes-it-reviewable)<br>
+7\. [When no person is there](#when-no-person-is-there)<br>
+8\. [The Action-Decision-Dashboard](#the-action-decision-dashboard)<br>
+9\. [How the texts are written](#how-the-texts-are-written)<br>
+10\. [In short](#in-short)
 <!-- /toc -->
 
 ## Why split at all
@@ -32,6 +33,38 @@ So we split:
 - **Reviews** have something to check against: the decisions.
 
 You review ten small things at the right moment instead of one huge thing too late.
+
+## Workflow, pipeline, step, gate
+
+These words mean the same everywhere in this project:
+
+| Word | What it means | Example |
+|---|---|---|
+| **Workflow** | The whole way of one feature, from the idea to the checked result. It runs through three pipelines. | Plan Pipeline → Code Pipeline → Validate Pipeline |
+| **Pipeline** | One chapter, done from the first to the last step by one agent in one session. Several features can run through a pipeline at the same time. | the Plan Pipeline of `TimeSpan` |
+| **Step** | One issue of a pipeline. It takes the result of the step before and has one role. | DATAMODEL 🔢 |
+| **Gate** | A point that opens only with a yes. | REVIEW PLAN 📝 between planning and building |
+| **Orchestrator** | The AI that starts the agents, publishes their texts, builds and merges. It writes no feature itself. | starts 8 Plan Pipelines in parallel |
+| **Role agent** | An AI with one job and fixed rules. In a pipeline one agent takes the roles one after the other. | researcher, code reviewer |
+| **Human in the loop** | A person decides at the gates. This is the normal case. | you set REVIEW PLAN to Done |
+| **Autonomous mode** | Nobody is there and the person allowed it, for example over night. The AI opens the gates itself and leaves a note. | `Mode=Auto` |
+
+```mermaid
+flowchart LR
+    subgraph W["Workflow of one feature"]
+        direction LR
+        PP["Plan Pipeline<br>BRAINSTORM to DOCS"] --> G{"Gate<br>REVIEW PLAN 📝"}
+        G -->|"Done"| CP["Code Pipeline<br>CODE, ASSET, UI"]
+        G -.->|"change it"| PP
+        CP --> VP["Validate Pipeline<br>PLAYTEST to FINALIZE"]
+    end
+    classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
+    classDef build fill:#1a7f37,stroke:#0b4a1e,color:#ffffff
+    classDef check fill:#9a4b00,stroke:#5c2d00,color:#ffffff
+    class PP,G plan
+    class CP build
+    class VP check
+```
 
 ## The three levels
 
@@ -68,6 +101,8 @@ Think of a C++ class: first you **declare** it, then you **define** it, then you
 
 ### Chapter 1 · Planning: what and why, on paper
 
+The **Plan Pipeline**: nine steps, the last one is the gate to chapter 2.
+
 ```mermaid
 flowchart TD
     F["FEATURE 📦<br>What do we want?"] --> B["BRAINSTORM 🧠<br>What comes to mind?"]
@@ -99,7 +134,7 @@ No code is written here. Each issue answers one question and builds on the resul
 | RESEARCH ✒️ | What does already exist? | Classes and APIs that help, here, in Godot and elsewhere. | AI |
 | REQUIREMENTS ✅ | What does it need to pass? | Numbered sentences in user words, each with its proof. No solution yet. | Person |
 | CONCEPT 💡 | What does it consist of? | How it works, step by step. Bundles the next three. | Person |
-| MOCKUP 📐 | How does the design look? | A sketch of every screen in every state. | Person |
+| MOCKUP 📐 | How does the design look? | A finished picture of every screen in every state. A feature without UI shows where a user meets it. | Person |
 | DATAMODEL 🔢 | What data does it need? | The variables with their C++ types as JSON or INI, a byte layout from top to bottom, one example record. | Person |
 | CONTRACT 🤝 | What class declarations are needed? | One wiki page per class: its job, and every method, signal, property and parameter. | Person |
 | DOCS 📚 | How do you use it? | The guide in the wiki, written before the code. | Person |
@@ -147,6 +182,8 @@ These texts are reviewed, by an AI reviewer and by the person. This is the only 
 
 ### Chapter 2 · Implementation: build what was planned
 
+The **Code Pipeline**: it starts when REVIEW PLAN is Done, and ends when every pull request is merged.
+
 ```mermaid
 flowchart LR
     CO["CODE 💻<br>class + unit tests"] --> A["ASSET 🧱<br>icons, sounds, models"] --> U["UI 🎨<br>scenes"]
@@ -154,11 +191,11 @@ flowchart LR
     class CO,A,U build
 ```
 
-| Issue | What is built |
-|---|---|
-| CODE 💻 | One module of code: a server class, an API, logic, a data container. Its unit tests are part of the same task. |
-| ASSET 🧱 | Images, music, sound effects, 3D models, each with its license. |
-| UI 🎨 | One UI module: a Control scene, saved as a PackedScene. |
+| Issue | Question | What comes out | Who leads |
+|---|---|---|---|
+| CODE 💻 | Does the class do what its contract says? | One module of code: a server class, an API, logic or a data container, with its unit tests. | AI |
+| ASSET 🧱 | Which images, sounds and models does it need? | One set of images, music, sound effects or 3D models, each with its license. | AI |
+| UI 🎨 | Does the screen look and work like the mockup? | One UI module: a Control scene, saved as a PackedScene. | AI |
 
 Rules of this chapter:
 
@@ -167,9 +204,11 @@ Rules of this chapter:
 - The unit tests come first: they fail, then the class is built until they pass. Both are in one pull request.
 - One task, one branch, one pull request.
 - Everything is clear before this chapter starts. No questions, no decisions, no changes while building.
-- Only exception: a problem that the research and the concept could not show. The task stops, the chapter 1 issue is changed and frozen again, then the task goes on.
+- Only exception: a problem that the research and the concept could not show. The task stops, the chapter 1 issue is changed, then the task goes on.
 
 ### Chapter 3 · Validation: prove it and polish it
+
+The **Validate Pipeline**: seven steps. It stops where the person plays and looks.
 
 ```mermaid
 flowchart LR
@@ -179,15 +218,15 @@ flowchart LR
     class PT,BF,PF,RV,UX,IT,FN check
 ```
 
-| Issue | What happens | Who leads |
-|---|---|---|
-| PLAYTEST 🎮 | Two rounds, see below. | AI, then person |
-| BUGFIX 🔨 | One issue per thing that is wrong. | AI |
-| PERFORMANCE ⚡ | Measure: expected against measured. | AI |
-| REVIEW CODE 📝 | Code review. | AI, then person |
-| UXREVIEW 👀 | Does the UI match the mockup, and does it feel right? | Person |
-| ITERATE 🔁 | Changes the person wants after seeing it. | Person |
-| FINALIZE 🏁 | Cleanup, glossary, changelog line. The docs of chapter 1 are checked against the result, screenshots and numbers are added. | AI |
+| Issue | Question | What comes out | Who leads |
+|---|---|---|---|
+| PLAYTEST 🎮 | Does it work when somebody uses it? | A report by the AI, then a list by the person. Two rounds, see below. | AI, then person |
+| BUGFIX 🔨 | What is wrong, and why? | One issue per thing that is wrong, with its cause, its fix and a test. | AI |
+| PERFORMANCE ⚡ | Is it fast and small enough? | A table: expected against measured. | AI |
+| REVIEW CODE 📝 | Does the code match chapter 1? | Findings, then one round of fixes. | AI, then person |
+| UXREVIEW 👀 | Does the UI match the mockup, and does it feel right? | Findings per screen: seen, wanted. | Person |
+| ITERATE 🔁 | What does the person want to change after seeing it? | The change, and the updated docs. | Person |
+| FINALIZE 🏁 | Is anything left over? | Cleanup, glossary, changelog line. The docs of chapter 1 checked against the result, with screenshots and numbers. | AI |
 
 An iteration that changes how something works updates the docs in the same task.
 
@@ -307,9 +346,13 @@ A reader who knows Godot should understand any issue without opening the code.
 | | Chapter 1 · Planning | Chapter 2 · Implementation | Chapter 3 · Validation |
 |---|---|---|---|
 | Question | What and why? | Build it. | Is it what we planned? |
-| Output | Frozen issues, planned wiki pages | Merged pull requests | Fixes, reviews, checked docs |
+| Pipeline | Plan Pipeline | Code Pipeline | Validate Pipeline |
+| Steps | BRAINSTORM, RESEARCH, REQUIREMENTS, CONCEPT, MOCKUP, DATAMODEL, CONTRACT, DOCS, REVIEW PLAN | CODE, ASSET, UI | PLAYTEST, BUGFIX, PERFORMANCE, REVIEW CODE, UXREVIEW, ITERATE, FINALIZE |
+| Starts when | The person picks the feature | REVIEW PLAN is Done | All pull requests are merged |
+| Output | Finished issues, planned wiki pages | Merged pull requests | Fixes, reviews, checked docs |
 | Person | Decides in an interview, approves the plan | Watches | Plays, reviews, asks for changes |
-| Away? | Human agent answers | Human agent answers | Two AI playtests instead of one AI + one human |
+| Person is away | Human agent answers, REVIEW PLAN waits | Human agent answers | Two AI playtests instead of one AI + one human |
+| Autonomous mode | AI accepts REVIEW PLAN with a note | Runs on its own | Runs on its own |
 | AI | Asks, researches, writes down | Builds | Tests, measures, reviews, checks the docs |
 | Text review | Yes, also the planned wiki pages | No | Only pull request and wiki |
 | Measured against | The goal of the feature | Chapter 1 | Chapter 1 |
