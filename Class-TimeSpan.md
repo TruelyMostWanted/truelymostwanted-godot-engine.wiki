@@ -198,3 +198,52 @@ Creates a duration from minutes. `from_minutes(90)` gives 1 hour and 30 minutes.
 `TimeSpan` **from_seconds**(seconds: `float`) static
 
 Creates a duration from seconds. `from_seconds(0.5)` gives 500 ms. On invalid input: a value out of range gives the largest or smallest value, `NAN` gives zero, both with an error.
+
+## Open Names
+
+- C#: how a `System.TimeSpan` becomes a `Godot.TimeSpan` and back. Proposal: assign it directly, both ways.
+- Parts and totals are read-only, as in C#.
+- `NAN` as input gives zero and an error.
+
+## Decisions
+
+### How do I create a duration?
+
+Both ways: one call per unit, and a constructor for several units.
+
+```gdscript
+var chest := TimeSpan.from_hours(4)
+var big_chest := TimeSpan(0, 1, 30, 0, 0)  # 1 hour and 30 minutes
+```
+
+### How do I read a duration?
+
+As in C#: `minutes` is the part, `total_minutes` the whole duration. The same for every other unit.
+
+```gdscript
+var left := TimeSpan.from_minutes(90)
+label.text = "%d h %d min" % [left.hours, left.minutes]  # 1 h 30 min
+progress_bar.value = left.total_minutes                  # 90.0
+```
+
+### How is the whole value called?
+
+`total_microseconds`. It fits `total_minutes`, and the name says the unit. A tick is 100 ns in C# and Unreal, so `ticks` would mislead.
+
+```gdscript
+print(TimeSpan.from_milliseconds(2.4).total_microseconds)  # 2400
+```
+
+### How do I get my own text format?
+
+With `format()` and the letters of C#. In C# it is `ToString()`, as usual there.
+
+```gdscript
+var span := TimeSpan.from_hours(4)
+print(span)                  # 04:00:00
+print(span.format("hh:mm"))  # 04:00
+```
+
+```csharp
+GD.Print(span.ToString("hh:mm"));  // 04:00
+```
