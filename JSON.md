@@ -106,6 +106,10 @@ Windows 11, AMD Ryzen 9 9900X, editor build (`target=editor`, mono, no `dev_buil
 |---|---|---|
 | First page | 0.2 ms | 0.7 ms |
 | Jump to the middle page | 11.9 ms | 22.7 to 27.4 ms |
-| Read all 100,000 rows | 78.5 ms | 393 to 415 ms |
+| Read all 100,000 rows, page by page | 78.5 ms | 393 to 415 ms |
 
-The reader builds a `Dictionary` per record; the old code wrote cells straight into the table. Loading into a table is slower by 2 to 5 times. `JSONReader` itself and `JSON.parse_string()` are compared with Godot 4.8 and 0.3.2 in [What's New in 0.3.3](Whats-New-0.3.3#reading-data-files). The serializers and deserializers are not measured.
+These three rows are from the first build of 0.3.3 and were not measured again.
+
+Loading the same kind of file into a `DataTable` in one step takes 47 ms in the current build, 122 ms in 0.3.2 (GDScript, local release editor build with .NET, median of 5 rounds).
+
+`JSONReader` itself and `JSON.parse_string()` are compared with Godot 4.8 and 0.3.2 in [What's New in 0.3.3](Whats-New-0.3.3#reading-data-files). The serializers and deserializers are not measured.
