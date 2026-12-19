@@ -28,9 +28,10 @@ A control with one number field per unit, for the player to set a duration.
 &emsp;7.9\. [value](#value)<br>
 8\. [Method Descriptions](#method-descriptions)<br>
 &emsp;8.1\. [focus_first_field](#focus_first_field)<br>
-9\. [Open Names](#open-names)<br>
-&emsp;9.1\. [Names](#names)<br>
-&emsp;9.2\. [Behaviour](#behaviour)
+9\. [Decisions](#decisions)<br>
+10\. [Open Names](#open-names)<br>
+&emsp;10.1\. [Names](#names)<br>
+&emsp;10.2\. [Behaviour](#behaviour)
 <!-- /toc -->
 
 ## Responsibility
@@ -44,7 +45,7 @@ A control with one number field per unit, for the player to set a duration.
 
 Use `TimeSpanPicker` in a menu where the player sets a duration, such as a timer of 25 minutes or the length of a match. It has fields for days, hours, minutes, seconds and milliseconds, each with an arrow above and below. The sketch is in [#980](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/980).
 
-Everything on this page is a proposal. "Question 3" means question 3 of #980.
+Everything on this page is a proposal, except the answers under [Decisions](#decisions). "Question 2" means question 2 of #980.
 
 - **Carry over:** 90 in the minutes field becomes 1 hour and 30 minutes. The up arrow at 59 minutes goes to the next hour.
 - **Limits:** a typed number outside the limits jumps to the limit, and a line below says so: "Longest: 02:00:00". An arrow that would leave the limits is grey.
@@ -200,6 +201,12 @@ On invalid input: a duration outside `min_value` and `max_value` jumps to the ne
 
 Gives the keyboard and gamepad focus to the first visible number field. Call it when the menu opens, so a player with a gamepad can start at once. Takes no input, so nothing can be invalid. If the picker is hidden, not editable, outside the scene tree or without a visible field, nothing happens.
 
+## Decisions
+
+| Question | Decision | Example |
+|---|---|---|
+| Can a player set a negative duration? (question 1, 2026-12-19) | Only if `min_value` is below zero. | `min_value = TimeSpan.from_hours(-2)` shows the minus button. |
+
 ## Open Names
 
 Every name and behaviour below waits for my confirmation.
@@ -209,30 +216,29 @@ Every name and behaviour below waits for my confirmation.
 | Proposal | Alternative | Why, and what it depends on |
 |---|---|---|
 | `value` | `time_span`, like `color` in `ColorPicker` and `locale` in `LocalePicker` | As in `Range` and `SpinBox`. It fits `min_value` and `max_value`, and the type is not repeated in the name. `DateTimePicker` (#920) should use the same name. |
-| `value_changed` | `time_span_changed`, like `color_changed` | As in `Range`. Follows the name of `value`. Question 9. |
-| `min_value` | `min_time_span` | As in `Range`. Questions 1 and 5. |
-| `max_value` | `max_time_span` | As in `Range`. Question 5. |
+| `value_changed` | `time_span_changed`, like `color_changed` | As in `Range`. Follows the name of `value`. Question 5. |
+| `min_value` | `min_time_span` | As in `Range`. Questions 1 and 4. |
+| `max_value` | `max_time_span` | As in `Range`. Question 4. |
 | `editable` | `disabled`, as in `BaseButton` | As in `SpinBox` and `LineEdit`. |
-| `days_visible` | one property `visible_fields` with flags | As `sliders_visible` in `ColorPicker`: one checkbox per field in the inspector. Question 3. |
-| `hours_visible` | as above | Question 3. |
-| `minutes_visible` | as above | Question 3. |
-| `seconds_visible` | as above | Question 3. |
-| `milliseconds_visible` | as above | Question 3. |
+| `days_visible` | one property `visible_fields` with flags | As `sliders_visible` in `ColorPicker`: one checkbox per field in the inspector. Question 2. |
+| `hours_visible` | as above | Question 2. |
+| `minutes_visible` | as above | Question 2. |
+| `seconds_visible` | as above | Question 2. |
+| `milliseconds_visible` | as above | Question 2. |
 | `focus_first_field()` | no method, `grab_focus()` passes the focus on | As `focus_language_list()` in `LocalePicker`. Not in the mockup yet. |
-| `buttons_height` | `button_size` | Fits `buttons_width` in `SpinBox`. Question 10. |
+| `buttons_height` | `button_size` | Fits `buttons_width` in `SpinBox`. Question 6. |
 
 ### Behaviour
 
 | Question | Recommendation | Example |
 |---|---|---|
-| Can a player set a negative duration? (question 1) | Only if `min_value` is below zero. | `min_value = TimeSpan.from_hours(-2)` shows the minus button. |
 | What does the up arrow do on a negative duration? (not in the mockup) | It raises the number the player sees. | -2 hours become -3 hours, not -1 hour. |
-| What happens to a hidden unit? (question 3) | It counts in the next smaller visible field. For the largest visible field, this is the answer of the mockup. | Hours and seconds visible: 90 minutes show as 1 h 1800 s. |
+| What happens to a hidden unit? (question 2) | It counts in the next smaller visible field. For the largest visible field, this is the answer of the mockup. | Hours and seconds visible: 90 minutes show as 1 h 1800 s. |
 | What happens to a rest the player cannot see? (not in the mockup) | Kept until the player changes a field, then zero. The player gets what the fields show. | Seconds and milliseconds hidden, 00:25:30: one step up gives 00:26:00. |
-| What happens with 90 in the minutes field? (question 4) | It carries over. | 1 hour and 30 minutes. |
-| What happens outside the limits? (question 5) | Jump to the limit. The player sees the line "Longest", or "Shortest" at the lower limit. "Shortest" is not in the mockup yet. | 3 hours with a limit of 2 hours give 2 hours. |
+| What happens with 90 in the minutes field? (question 3) | It carries over. | 1 hour and 30 minutes. |
+| What happens outside the limits? (question 4) | Jump to the limit. The player sees the line "Longest", or "Shortest" at the lower limit. "Shortest" is not in the mockup yet. | 3 hours with a limit of 2 hours give 2 hours. |
 | How large is the default of `max_value`? (not in the mockup) | Just under 1000 days, so the days field needs only 3 digits. Alternative: the largest `TimeSpan`, about 292,000 years. | A cooldown of 1200 days needs a higher `max_value`. |
-| Does the game get every step? (question 9) | Yes. Only changes by the player, as in `ColorPicker`. In `Range`, a script also triggers the signal. | `picker.value = saved_time` while loading does not save again. |
-| Do the fields turn around in Arabic? (question 11) | No. | Days stay on the left. |
-| Are the button and the dialog own classes? (question 12) | Yes, as `ColorPickerButton` and `LocaleDialog` are. They would join this contract: `TimeSpanPickerButton` and `TimeSpanDialog`. No pages until question 12 is answered. | A button shows `00:25:00` and opens this picker. |
+| Does the game get every step? (question 5) | Yes. Only changes by the player, as in `ColorPicker`. In `Range`, a script also triggers the signal. | `picker.value = saved_time` while loading does not save again. |
+| Do the fields turn around in Arabic? (question 7) | No. | Days stay on the left. |
+| Are the button and the dialog own classes? (question 8) | Yes, as `ColorPickerButton` and `LocaleDialog` are. They would join this contract: `TimeSpanPickerButton` and `TimeSpanDialog`. No pages until question 8 is answered. | A button shows `00:25:00` and opens this picker. |
 | Is the number field with its arrows a public class? (not in the mockup) | No, it stays internal. `DateTimePicker` uses the same one. | `PickerNumberField` is not in the list of nodes. |

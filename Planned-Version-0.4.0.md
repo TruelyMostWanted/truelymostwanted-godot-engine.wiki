@@ -78,7 +78,7 @@ After [Version 0.3.3](Whats-New-0.3.3)
 
 ### Add a `TimeSpan` class for durations
 
-Idea, concept open. One value for a duration, like `TimeSpan` in C#, read as days, hours, minutes, seconds, milliseconds and so on. `DateTime` calculates with it and `Stopwatch` gives it back, so it is built first.
+Idea, concept open. One value for a duration, like `TimeSpan` in C#, read as days, hours, minutes, seconds, milliseconds and so on. `DateTime` calculates with it and `Stopwatch` gives it back, so it is built first. The same feature ([#966](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/966)) brings `TimeSpanPicker`, a control with which a player sets a duration.
 
 - Issue: [#966](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/966)
 
