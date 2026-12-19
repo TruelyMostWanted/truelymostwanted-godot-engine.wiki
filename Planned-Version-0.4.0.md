@@ -74,6 +74,12 @@ After [Version 0.3.3](Whats-New-0.3.3)
 
 ## Core
 
+### Add a `TimeSpan` class for durations
+
+Idea, concept open. One value for a duration, like `TimeSpan` in C#, read as days, hours, minutes, seconds, milliseconds and so on. `DateTime` calculates with it and `Stopwatch` gives it back, so it is built first.
+
+- Issue: [#966](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/966)
+
 ### Add a `DateTime` class for dates and times
 
 Idea, concept open. A `DateTime` class for GDScript, C# and C++ with fields for year, month, day, hour, minute, second and millisecond, plus `now()`, arithmetic, formatting and parsing, saved in resources. It is a class, not a new `Variant` type: a new `Variant` type changes every binding and file format of Godot.
