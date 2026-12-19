@@ -225,13 +225,10 @@ Idea, concept open. Record the viewport as GIF and as WebM. WebM can use libvpx 
 
 A singleton to find and control every `AudioStreamPlayer`, `AudioStreamPlayer2D` and `AudioStreamPlayer3D` from one place. It also runs `AudioCommand`s on them. Later it should replace `AudioMixerServer`.
 
-- **Register:** every player registers itself in the server when it is created or ready.
-- **Unregister:** it removes itself when it leaves the tree or is destroyed.
-
-**Open questions:**
-
-- What is the key of a player: its `NodePath` or its `Node.name`?
-- Does it register in the constructor or in `_ready()`? In the constructor it has no name and no path yet.
+- **Register:** a player registers itself when it enters the tree, and removes itself when it leaves the tree.
+- **Key:** inside, the server uses the object ID. It stays the same when a player is renamed or moved.
+- **Find:** by name or by `NodePath`. A name can match many players, for example the "Steps" of all enemies, and all of them are returned.
+- **Music without a node:** before it can replace `AudioMixerServer`, it also has to play music that goes on when the scene changes, with a queue, crossfades and ducking.
 
 ### Add `AudioStreamTransition` for changes between streams
 
