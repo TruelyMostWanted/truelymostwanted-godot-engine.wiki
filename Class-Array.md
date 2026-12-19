@@ -1,6 +1,6 @@
 # Array
 
-> **Status:** 🟡 Planned · Contract: [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#986](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/986) · Version: 0.4.0
 
 **Inherits:** none, `Array` is a Variant type, see [Godot's page](https://docs.godotengine.org/en/stable/classes/class_array.html)
 
@@ -40,7 +40,7 @@ The one linear type: list, stack, waiting line, heap and sorted list.
 - **Does:** holds elements in an order and gives them out from the end, from the front or smallest first.
 - **Does not:** connect elements with each other (that is `Graph`, [#960](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/960)) or look up a value by a key (that is `Dictionary`).
 - **Used by:** scripts in GDScript and C#, extensions.
-- **Data model:** [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797), one number more per array in use.
+- **Data model:** [#987](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/987), one number more per array in use.
 
 ## Description
 
@@ -75,17 +75,17 @@ print(scores.insert_sorted(300))  # 2
 **C#**
 ```csharp
 var line = new Godot.Collections.Array<string>();
-line.Enqueue("Goblin");
-line.Enqueue("Orc");
+line.Enqueue(value: "Goblin");
+line.Enqueue(value: "Orc");
 GD.Print(line.Dequeue());    // Goblin
 
 var turns = new Godot.Collections.Array<Godot.Collections.Array>();
-turns.HeapPush(new Godot.Collections.Array { 15, "Orc" });
-turns.HeapPush(new Godot.Collections.Array { 12, "Goblin" });
+turns.HeapPush(value: new Godot.Collections.Array { 15, "Orc" });
+turns.HeapPush(value: new Godot.Collections.Array { 12, "Goblin" });
 GD.Print(turns.HeapPop());   // [12, "Goblin"]
 
 var scores = new Godot.Collections.Array<int> { 100, 250, 400 };
-GD.Print(scores.InsertSorted(300));  // 2
+GD.Print(scores.InsertSorted(value: 300));  // 2
 ```
 
 In C#, every call that changes a read-only array throws `InvalidOperationException`, as `Add()` does. All other cases are the same as in GDScript.
@@ -238,9 +238,9 @@ numbers.heap_pop_custom(larger)
 ```
 
 ```csharp
-var larger = Callable.From((int a, int b) => a > b);
-numbers.HeapPushCustom(7, larger);
-numbers.HeapPopCustom(larger);
+var larger = Callable.From(func: (int a, int b) => a > b);
+numbers.HeapPushCustom(value: 7, func: larger);
+numbers.HeapPopCustom(func: larger);
 ```
 
 ### How does an existing array become a heap?

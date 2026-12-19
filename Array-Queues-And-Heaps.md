@@ -1,6 +1,6 @@
 # Queues and heaps with Array
 
-> **Status:** 🟡 Planned · Docs: [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Docs: [#989](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/989) · Version: 0.4.0
 
 An `Array` can be a waiting line, a priority queue or a sorted list. This page builds a small battle with all three: enemies wait at the gate, the unit with the smallest time acts next, and the best scores stay in order. Every name is explained in [[Class-Array]].
 
@@ -30,6 +30,10 @@ An `Array` can be a waiting line, a priority queue or a sorted list. This page b
 The script editor suggests the methods on every array. All heap methods start with `heap_`.
 
 ![Script editor with the list of heap methods and the hint for the parameter](images/Array-Queues-And-Heaps/script-editor-completion.png)
+
+The tooltip explains each one:
+
+![Script editor with the tooltip of heap_pop](images/Array-Queues-And-Heaps/script-editor-tooltip.png)
 
 The finished battle:
 
@@ -76,9 +80,9 @@ private Godot.Collections.Array<string> _gate = new();
 
 public override void _Ready()
 {
-    _gate.Enqueue("Troll");
-    _gate.Enqueue("Goblin");
-    _gate.Enqueue("Orc");
+    _gate.Enqueue(value: "Troll");
+    _gate.Enqueue(value: "Goblin");
+    _gate.Enqueue(value: "Orc");
 }
 
 private void LetOneIn()
@@ -90,6 +94,8 @@ private void LetOneIn()
     GD.Print(_gate.Dequeue());  // Troll
 }
 ```
+
+Someone who may go first gets `push_front()`, in C# `Insert(index: 0, item: "King")`. It is just as fast.
 
 ### 2. Who acts next?
 
@@ -115,7 +121,7 @@ private Godot.Collections.Array<Godot.Collections.Array> _turns = new();
 
 private void AddUnit(Unit unit, int time)
 {
-    _turns.HeapPush(new Godot.Collections.Array { time, unit });
+    _turns.HeapPush(value: new Godot.Collections.Array { time, unit });
 }
 
 private void NextTurn()
@@ -127,7 +133,7 @@ private void NextTurn()
     Godot.Collections.Array turn = _turns.HeapPop();  // the smallest time
     var unit = turn[1].As<Unit>();
     unit.Attack();
-    _turns.HeapPush(new Godot.Collections.Array { turn[0].AsInt32() + unit.Delay, unit });
+    _turns.HeapPush(value: new Godot.Collections.Array { turn[0].AsInt32() + unit.Delay, unit });
 }
 ```
 
@@ -181,7 +187,7 @@ private int _counter;
 private void AddUnitInOrder(Unit unit, int time)
 {
     _counter++;
-    _turns.HeapPush(new Godot.Collections.Array { time, _counter, unit });  // the unit is turn[2] now
+    _turns.HeapPush(value: new Godot.Collections.Array { time, _counter, unit });  // the unit is turn[2] now
 }
 ```
 
@@ -198,11 +204,11 @@ var first: Unit = units.heap_pop_custom(faster)
 ```
 
 ```csharp
-var faster = Callable.From((Unit a, Unit b) => a.Speed > b.Speed);
+var faster = Callable.From(func: (Unit a, Unit b) => a.Speed > b.Speed);
 var units = new Godot.Collections.Array<Unit>();
-units.HeapPushCustom(goblin, faster);
-units.HeapPushCustom(troll, faster);
-Unit first = units.HeapPopCustom(faster);
+units.HeapPushCustom(value: goblin, func: faster);
+units.HeapPushCustom(value: troll, func: faster);
+Unit first = units.HeapPopCustom(func: faster);
 ```
 
 Use the same function for every call on that array.
@@ -228,7 +234,7 @@ func next_unit() -> Unit:
 private void Schedule(Unit unit, int time)
 {
     unit.NextTime = time;
-    _turns.HeapPush(new Godot.Collections.Array { time, unit });
+    _turns.HeapPush(value: new Godot.Collections.Array { time, unit });
 }
 
 private Unit NextUnit()
@@ -237,7 +243,7 @@ private Unit NextUnit()
     {
         Godot.Collections.Array turn = _turns.HeapPop();
         var unit = turn[1].As<Unit>();
-        if (GodotObject.IsInstanceValid(unit) && unit.NextTime == turn[0].AsInt32())
+        if (GodotObject.IsInstanceValid(instance: unit) && unit.NextTime == turn[0].AsInt32())
         {
             return unit;
         }
@@ -258,9 +264,9 @@ print("You are number %d" % (place + 1))  # You are number 2
 ```
 
 ```csharp
-var better = Callable.From((int a, int b) => a > b);
+var better = Callable.From(func: (int a, int b) => a > b);
 var scores = new Godot.Collections.Array<int> { 400, 250 };
-int place = scores.InsertSortedCustom(300, better);
+int place = scores.InsertSortedCustom(value: 300, func: better);
 GD.Print($"You are number {place + 1}");  // You are number 2
 ```
 
@@ -280,7 +286,7 @@ print(numbers.heap_pop())  # 1
 ```csharp
 var numbers = new Godot.Collections.Array<int> { 5, 1, 3 };
 numbers.Sort();
-numbers.HeapPush(2);
+numbers.HeapPush(value: 2);
 GD.Print(numbers.HeapPop());  // 1
 ```
 
