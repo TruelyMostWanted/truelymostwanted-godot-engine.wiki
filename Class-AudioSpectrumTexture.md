@@ -1,6 +1,6 @@
 # AudioSpectrumTexture
 
-> **Status:** 🟡 Planned · Contract: [#928](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/928) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1171](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1171) · Version: 0.4.0
 
 **Inherits:** [Texture2D](https://docs.godotengine.org/en/stable/classes/class_texture2d.html)
 
@@ -48,7 +48,7 @@ A live texture with the spectrum or the waveform of an audio bus or of one playe
   - draw bars or lines (that is your shader, two templates are ready)
   - change the sound or the buses (that is `AudioServer`)
 - **Used by:** your shaders, materials and scripts, and the inspector preview.
-- **Data model:** `AudioSpectrumTexture` in [#928](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/928).
+- **Data model:** `AudioSpectrumTexture` in [#1172](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1172).
 
 ## Description
 

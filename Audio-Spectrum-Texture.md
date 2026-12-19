@@ -1,6 +1,6 @@
 # Audio Spectrum Texture
 
-> **Status:** 🟡 Planned · Docs: [#928](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/928) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Docs: [#1174](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1174) · Version: 0.4.0
 
 Let a shader move to the sound that plays right now: bars behind a menu, the display of a radio, an electric line for a voice. Related: [[Class-AudioSpectrumTexture]], [[Audio-Waveform]] for the picture of a whole sound file.
 
