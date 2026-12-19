@@ -1,6 +1,6 @@
 # CollisionChunk2D
 
-> **Status:** 🟡 Planned · Contract: [##1204](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/#1204) · Version: 0.4.0
+> **Status:** 🟡 Planned · Contract: [#1204](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1204) · Version: 0.4.0
 
 **Inherits:** [Node2D](https://docs.godotengine.org/en/stable/classes/class_node2d.html)
 
