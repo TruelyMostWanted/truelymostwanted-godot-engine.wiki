@@ -8,45 +8,47 @@ Describes the bytes of one record of a binary file.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Properties](#properties)<br>
-3\. [Methods](#methods)<br>
-4\. [Constants](#constants)<br>
-&emsp;4.1\. [FIELD_INT8](#field_int8)<br>
-&emsp;4.2\. [FIELD_INT16](#field_int16)<br>
-&emsp;4.3\. [FIELD_INT32](#field_int32)<br>
-&emsp;4.4\. [FIELD_INT64](#field_int64)<br>
-&emsp;4.5\. [FIELD_UINT8](#field_uint8)<br>
-&emsp;4.6\. [FIELD_UINT16](#field_uint16)<br>
-&emsp;4.7\. [FIELD_UINT32](#field_uint32)<br>
-&emsp;4.8\. [FIELD_UINT64](#field_uint64)<br>
-&emsp;4.9\. [FIELD_FLOAT32](#field_float32)<br>
-&emsp;4.10\. [FIELD_FLOAT64](#field_float64)<br>
-&emsp;4.11\. [FIELD_BOOL](#field_bool)<br>
-&emsp;4.12\. [FIELD_TEXT](#field_text)<br>
-&emsp;4.13\. [FIELD_VECTOR2](#field_vector2)<br>
-&emsp;4.14\. [FIELD_VECTOR3](#field_vector3)<br>
-&emsp;4.15\. [FIELD_COLOR](#field_color)<br>
-&emsp;4.16\. [FIELD_OBJECT](#field_object)<br>
-&emsp;4.17\. [DEFAULT_TEXT_SIZE](#default_text_size)<br>
-5\. [Property descriptions](#property-descriptions)<br>
-&emsp;5.1\. [field_count](#field_count)<br>
-&emsp;5.2\. [inner_layouts](#inner_layouts)<br>
-&emsp;5.3\. [truncate](#truncate)<br>
-6\. [Method descriptions](#method-descriptions)<br>
-&emsp;6.1\. [add_field](#add_field)<br>
-&emsp;6.2\. [clear](#clear)<br>
-&emsp;6.3\. [create_from_class](#create_from_class)<br>
-&emsp;6.4\. [create_from_data_layout](#create_from_data_layout)<br>
-&emsp;6.5\. [find_field](#find_field)<br>
-&emsp;6.6\. [get_field_kind](#get_field_kind)<br>
-&emsp;6.7\. [get_field_name](#get_field_name)<br>
-&emsp;6.8\. [get_field_offset](#get_field_offset)<br>
-&emsp;6.9\. [get_field_size](#get_field_size)<br>
-&emsp;6.10\. [get_record_size](#get_record_size)<br>
-&emsp;6.11\. [remove_field](#remove_field)<br>
-&emsp;6.12\. [set_field_kind](#set_field_kind)<br>
-&emsp;6.13\. [set_field_size](#set_field_size)<br>
-&emsp;6.14\. [set_text_size](#set_text_size)
+2\. [Planned changes](#planned-changes)<br>
+&emsp;2.1\. [Decisions](#decisions)<br>
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Constants](#constants)<br>
+&emsp;5.1\. [FIELD_INT8](#field_int8)<br>
+&emsp;5.2\. [FIELD_INT16](#field_int16)<br>
+&emsp;5.3\. [FIELD_INT32](#field_int32)<br>
+&emsp;5.4\. [FIELD_INT64](#field_int64)<br>
+&emsp;5.5\. [FIELD_UINT8](#field_uint8)<br>
+&emsp;5.6\. [FIELD_UINT16](#field_uint16)<br>
+&emsp;5.7\. [FIELD_UINT32](#field_uint32)<br>
+&emsp;5.8\. [FIELD_UINT64](#field_uint64)<br>
+&emsp;5.9\. [FIELD_FLOAT32](#field_float32)<br>
+&emsp;5.10\. [FIELD_FLOAT64](#field_float64)<br>
+&emsp;5.11\. [FIELD_BOOL](#field_bool)<br>
+&emsp;5.12\. [FIELD_TEXT](#field_text)<br>
+&emsp;5.13\. [FIELD_VECTOR2](#field_vector2)<br>
+&emsp;5.14\. [FIELD_VECTOR3](#field_vector3)<br>
+&emsp;5.15\. [FIELD_COLOR](#field_color)<br>
+&emsp;5.16\. [FIELD_OBJECT](#field_object)<br>
+&emsp;5.17\. [DEFAULT_TEXT_SIZE](#default_text_size)<br>
+6\. [Property descriptions](#property-descriptions)<br>
+&emsp;6.1\. [field_count](#field_count)<br>
+&emsp;6.2\. [inner_layouts](#inner_layouts)<br>
+&emsp;6.3\. [truncate](#truncate)<br>
+7\. [Method descriptions](#method-descriptions)<br>
+&emsp;7.1\. [add_field](#add_field)<br>
+&emsp;7.2\. [clear](#clear)<br>
+&emsp;7.3\. [create_from_class](#create_from_class)<br>
+&emsp;7.4\. [create_from_data_layout](#create_from_data_layout)<br>
+&emsp;7.5\. [find_field](#find_field)<br>
+&emsp;7.6\. [get_field_kind](#get_field_kind)<br>
+&emsp;7.7\. [get_field_name](#get_field_name)<br>
+&emsp;7.8\. [get_field_offset](#get_field_offset)<br>
+&emsp;7.9\. [get_field_size](#get_field_size)<br>
+&emsp;7.10\. [get_record_size](#get_record_size)<br>
+&emsp;7.11\. [remove_field](#remove_field)<br>
+&emsp;7.12\. [set_field_kind](#set_field_kind)<br>
+&emsp;7.13\. [set_field_size](#set_field_size)<br>
+&emsp;7.14\. [set_text_size](#set_text_size)
 <!-- /toc -->
 
 ## Description
@@ -70,12 +72,57 @@ print(layout.get_record_size()) # 16 + 4 = 20
 
 **C#**
 ```csharp
-var layout = BinaryLayout.CreateFromClass("Statistic");
-layout.SetTextSize("id", 16); // bytes
-int index = layout.FindField("score");
-layout.SetFieldKind(index, BinaryLayout.FieldKind.Int32);
+var layout = BinaryLayout.CreateFromClass(type: "Statistic");
+layout.SetTextSize(name: "id", bytes: 16); // bytes
+int index = layout.FindField(name: "score");
+layout.SetFieldKind(index: index, kind: BinaryLayout.FieldKind.Int32);
 GD.Print(layout.GetRecordSize()); // 16 + 4 = 20
 ```
+
+## Planned changes
+
+> **Status:** 🟡 Planned · Contract: [#1106](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1106) · Version: 0.4.0
+
+- **Does:** describes the bytes of one record, and now also the order of the values in the file.
+- **Does not:** make the file smaller. Both orders have the same size. For small files take [ParquetSerializer](Class-ParquetSerializer).
+
+| Type | Name | Default |
+|---|---|---|
+| `StorageOrder` | `order` | `ORDER_RECORDS` |
+| `int` | `records_per_block` | `4096` |
+
+| Constant | Value | Description |
+|---|---|---|
+| `ORDER_RECORDS` | 0 | One record after the other, as today: `1 Sword 10`, `2 Bow 15`, `3 Axe 12`. |
+| `ORDER_FIELDS` | 1 | One field after the other: `1 2 3`, `Sword Bow Axe`, `10 15 12`. |
+
+**`order`** (`enum StorageOrder`): take `ORDER_FIELDS` when you often read one field alone with [`BinaryRecordReader.read_field_values()`](Class-BinaryRecordReader#planned-changes). Take `ORDER_RECORDS` when you mostly read whole records or single ones. Every call that takes a layout follows it, and both orders give the same records back. Each entry of `inner_layouts` has its own order. On invalid input: a number that is no order is an error and changes nothing.
+
+**`records_per_block`**: only for `ORDER_FIELDS`. The file holds the fields block by block, so a large file never has to be in memory as a whole. The last block is shorter. A larger block reads one field a little faster and takes more memory. On invalid input: a number below 1 or above 1048576 is an error and changes nothing. A block of more than 64 MiB (`records_per_block * get_record_size()`) stops the reader or writer with `ERR_OUT_OF_MEMORY`.
+
+**The layout and the file belong together.** The file has no header, so it cannot say in which order it was written. With the wrong `order` or `records_per_block` you get wrong values, often without an error. To change the order of a file you have, read it with the old layout and write it with the new one. A game built with 0.3.x does not know `order` and reads such a file wrongly.
+
+**GDScript**
+```gdscript
+var layout := BinaryLayout.create_from_class(DroppedItem)
+layout.order = BinaryLayout.ORDER_FIELDS
+BinaryRecordSerializer.serialize_to_file("user://drops.bin", drops, layout)
+```
+
+**C#**
+```csharp
+var layout = BinaryLayout.CreateFromClass(type: "DroppedItem");
+layout.Order = BinaryLayout.StorageOrder.Fields;
+BinaryRecordSerializer.SerializeToFile(path: "user://drops.bin", value: Variant.From(from: drops), layout: layout);
+```
+
+### Decisions
+
+| Question | Decision |
+|---|---|
+| Why not name it "Struct of Arrays"? | `ORDER_FIELDS` says what lies in the file, without a term from C++. (decided by the agent, 2026-12-19) |
+| Do old layouts and files stay valid? | Yes. Without a value the order is `ORDER_RECORDS`. (decided by the agent, 2026-12-19) |
+| Is there a header that names the order? | No. The file stays readable for other programs that know the bytes. (decided by the agent, 2026-12-19) |
 
 ## Properties
 

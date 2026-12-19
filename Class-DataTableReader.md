@@ -8,24 +8,25 @@ Reads a table file row by row.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Methods](#methods)<br>
-3\. [Method descriptions](#method-descriptions)<br>
-&emsp;3.1\. [close](#close)<br>
-&emsp;3.2\. [get_absent_cells](#get_absent_cells)<br>
-&emsp;3.3\. [get_columns](#get_columns)<br>
-&emsp;3.4\. [get_key_column](#get_key_column)<br>
-&emsp;3.5\. [get_row_count](#get_row_count)<br>
-&emsp;3.6\. [get_row_index](#get_row_index)<br>
-&emsp;3.7\. [is_eof](#is_eof)<br>
-&emsp;3.8\. [is_open](#is_open)<br>
-&emsp;3.9\. [open](#open)<br>
-&emsp;3.10\. [read_columns](#read_columns)<br>
-&emsp;3.11\. [read_each_into](#read_each_into)<br>
-&emsp;3.12\. [read_object](#read_object)<br>
-&emsp;3.13\. [read_row](#read_row)<br>
-&emsp;3.14\. [read_rows](#read_rows)<br>
-&emsp;3.15\. [seek_row](#seek_row)<br>
-4\. [Example](#example)
+2\. [Planned changes](#planned-changes)<br>
+3\. [Methods](#methods)<br>
+4\. [Method descriptions](#method-descriptions)<br>
+&emsp;4.1\. [close](#close)<br>
+&emsp;4.2\. [get_absent_cells](#get_absent_cells)<br>
+&emsp;4.3\. [get_columns](#get_columns)<br>
+&emsp;4.4\. [get_key_column](#get_key_column)<br>
+&emsp;4.5\. [get_row_count](#get_row_count)<br>
+&emsp;4.6\. [get_row_index](#get_row_index)<br>
+&emsp;4.7\. [is_eof](#is_eof)<br>
+&emsp;4.8\. [is_open](#is_open)<br>
+&emsp;4.9\. [open](#open)<br>
+&emsp;4.10\. [read_columns](#read_columns)<br>
+&emsp;4.11\. [read_each_into](#read_each_into)<br>
+&emsp;4.12\. [read_object](#read_object)<br>
+&emsp;4.13\. [read_row](#read_row)<br>
+&emsp;4.14\. [read_rows](#read_rows)<br>
+&emsp;4.15\. [seek_row](#seek_row)<br>
+5\. [Example](#example)
 <!-- /toc -->
 
 ## Description
@@ -50,7 +51,7 @@ if reader.open("user://items.gdtable") == OK:
 **C#**
 ```csharp
 var reader = new DataTableReader();
-if (reader.Open("user://items.gdtable") == Error.Ok)
+if (reader.Open(path: "user://items.gdtable") == Error.Ok)
 {
     while (!reader.IsEof())
     {
@@ -61,6 +62,42 @@ if (reader.Open("user://items.gdtable") == Error.Ok)
 ```
 
 See the guide [Record readers and writers](Text-Serialization).
+
+## Planned changes
+
+> **Status:** 🟡 Planned · Contract: [#1106](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1106) · Version: 0.4.0
+
+- **Does:** also opens `.parquet` files, row by row or page by page, with the types of the file.
+- **Does not:** read one column alone. That is `read_column_values()` of [ParquetReader](Class-ParquetReader#read_column_values).
+
+No new call. For a `.parquet` file the calls behave like this:
+
+| Call | Behaviour |
+|---|---|
+| `open()` | Reads the names and types of the columns. A column that cannot be read fails with an error that names it. |
+| `get_row_count()` | The number of rows, right after `open()`. |
+| `read_row()` | A missing value is left out of the `Dictionary`. |
+| `read_columns()` | A missing value is 0 or empty, `get_absent_cells()` says which ones. |
+| `seek_row()` | Jumps to the group of the row and reads on from there. |
+
+- A date is text, a decimal is a `float`.
+- [DataTableView](Class-DataTableView) and the Tables dock show `.parquet` files with it. Nobody can change cells there.
+
+**GDScript**
+```gdscript
+var reader := DataTableReader.new()
+if reader.open("user://drops.parquet") == OK:
+    print(reader.get_row_count())
+```
+
+**C#**
+```csharp
+var reader = new DataTableReader();
+if (reader.Open(path: "user://drops.parquet") == Error.Ok)
+{
+    GD.Print(reader.GetRowCount());
+}
+```
 
 ## Methods
 
@@ -115,7 +152,7 @@ reader.close()
 
 ```csharp
 var reader = new DataTableReader();
-reader.Open("user://levels.gdtable");
+reader.Open(path: "user://levels.gdtable");
 GD.Print(reader.GetKeyColumn()); // Level
 reader.Close();
 ```
@@ -222,10 +259,10 @@ var itemName = new DataLayoutColumn { Name = "name", ValueType = Variant.Type.St
 var layout = new DataLayout { Columns = new Godot.Collections.Array<DataLayoutColumn> { id, itemName } };
 
 var reader = new DataTableReader();
-if (reader.Open("user://items.csv", layout) == Error.Ok)
+if (reader.Open(path: "user://items.csv", layout: layout) == Error.Ok)
 {
     var table = new DataTable();
-    while (reader.ReadRows(table, 100) == Error.Ok)
+    while (reader.ReadRows(table: table, maxRows: 100) == Error.Ok)
     {
     }
     GD.Print(table.GetRowCount());
@@ -267,19 +304,19 @@ while not reader.is_eof():
 **C#**
 ```csharp
 var reader = new DataTableReader();
-reader.Open("user://items.csv", layout);
+reader.Open(path: "user://items.csv", layout: layout);
 var item = new Item();
 long total = 0;
-reader.ReadEachInto(item, Callable.From((GodotObject row) =>
+reader.ReadEachInto(target: item, callback: Callable.From(func: (GodotObject row) =>
 {
     total += ((Item)row).BuyPrice; // copy the values, do not keep row
     return false;
 }));
 
-reader.Open("user://items.gdtable");
+reader.Open(path: "user://items.gdtable");
 while (!reader.IsEof())
 {
-    var page = reader.ReadColumns(4096);
+    var page = reader.ReadColumns(count: 4096);
     long[] prices = page[3].AsInt64Array();
 }
 ```

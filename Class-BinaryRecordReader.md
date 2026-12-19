@@ -8,18 +8,20 @@ Reads a binary layout file record by record.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Methods](#methods)<br>
-3\. [Method descriptions](#method-descriptions)<br>
-&emsp;3.1\. [close](#close)<br>
-&emsp;3.2\. [get_record_count](#get_record_count)<br>
-&emsp;3.3\. [get_record_index](#get_record_index)<br>
-&emsp;3.4\. [get_result](#get_result)<br>
-&emsp;3.5\. [is_eof](#is_eof)<br>
-&emsp;3.6\. [is_open](#is_open)<br>
-&emsp;3.7\. [open](#open)<br>
-&emsp;3.8\. [read_record](#read_record)<br>
-&emsp;3.9\. [read_records](#read_records)<br>
-&emsp;3.10\. [seek_record](#seek_record)
+2\. [Planned changes](#planned-changes)<br>
+&emsp;2.1\. [Decisions](#decisions)<br>
+3\. [Methods](#methods)<br>
+4\. [Method descriptions](#method-descriptions)<br>
+&emsp;4.1\. [close](#close)<br>
+&emsp;4.2\. [get_record_count](#get_record_count)<br>
+&emsp;4.3\. [get_record_index](#get_record_index)<br>
+&emsp;4.4\. [get_result](#get_result)<br>
+&emsp;4.5\. [is_eof](#is_eof)<br>
+&emsp;4.6\. [is_open](#is_open)<br>
+&emsp;4.7\. [open](#open)<br>
+&emsp;4.8\. [read_record](#read_record)<br>
+&emsp;4.9\. [read_records](#read_records)<br>
+&emsp;4.10\. [seek_record](#seek_record)
 <!-- /toc -->
 
 ## Description
@@ -37,10 +39,67 @@ var record = reader.read_record()
 
 **C#**
 ```csharp
-var reader = BinaryRecordReader.Open("user://statistics.bin", layout);
-reader.SeekRecord(5000);
+var reader = BinaryRecordReader.Open(path: "user://statistics.bin", layout: layout);
+reader.SeekRecord(index: 5000);
 var record = reader.ReadRecord();
 ```
+
+## Planned changes
+
+> **Status:** 🟡 Planned · Contract: [#1106](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1106) · Version: 0.4.0
+
+- **Does:** reads records in both orders, and one field alone.
+- **Does not:** build objects. That is [BinaryRecordDeserializer](Class-BinaryRecordDeserializer).
+
+| Return | Signature |
+|---|---|
+| `Variant` | read_field_values(field: `String`, first: `int` = 0, count: `int` = -1) |
+
+**`read_field_values()`** returns the values of one field, without building a record. `first` is the first record, `count` the number of records, below 0 means all the rest. If fewer records are left, you get fewer values. It does not move the place of `read_record()`.
+
+| Kind of the field | You get |
+|---|---|
+| all `FIELD_INT` and `FIELD_UINT` kinds | `PackedInt64Array` |
+| `FIELD_FLOAT32`, `FIELD_FLOAT64` | `PackedFloat64Array` |
+| `FIELD_BOOL`, `FIELD_OBJECT` | `PackedByteArray` with 0 and 1 |
+| `FIELD_TEXT` | `PackedStringArray` |
+| `FIELD_VECTOR2`, `FIELD_VECTOR3`, `FIELD_COLOR` | `PackedVector2Array`, `PackedVector3Array`, `PackedColorArray` |
+
+- It works in both orders. With `ORDER_FIELDS` only the bytes of this field are read. With `ORDER_RECORDS` the whole file passes by, but nothing is built from it.
+- The field name matches in any of the four cases. A field of an object is `"reward.gold"`. Where the object is missing, its fields are 0 or empty: read `"reward"` to see where it is there.
+- On invalid input: a field the layout does not have, or a `first` below 0 or past the end, prints an error and returns `null`. The reader stays usable. `first` at the end gives an empty array.
+- A broken value in the file, such as a text that is no UTF-8, returns `null` and stops the reader. `get_result()` says the record.
+
+With `ORDER_FIELDS` the old calls read one block at a time:
+
+- `seek_record()` jumps to the block, `read_record()` picks the values from it.
+- `open()` fails with `ERR_OUT_OF_MEMORY` for a block of more than 64 MiB.
+- Thread: one reader belongs to one thread at a time. Web: works the same.
+
+**GDScript**
+```gdscript
+var reader := BinaryRecordReader.open("user://drops.bin", layout)
+if reader.is_open():
+    var levels: PackedInt64Array = reader.read_field_values("level")
+    print(levels.size())
+```
+
+**C#**
+```csharp
+var reader = BinaryRecordReader.Open(path: "user://drops.bin", layout: layout);
+if (reader.IsOpen())
+{
+    long[] levels = reader.ReadFieldValues(field: "level").AsInt64Array();
+    GD.Print(levels.Length);
+}
+```
+
+### Decisions
+
+| Question | Decision |
+|---|---|
+| Why does it return a packed array? | 100,000 numbers are one block of memory, not 100,000 values. (decided by the agent, 2026-12-19) |
+| Does it only work in field order? | No, in both. Only the speed differs. (decided by the agent, 2026-12-19) |
 
 ## Methods
 

@@ -8,14 +8,15 @@ Writes records into a binary layout file.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Methods](#methods)<br>
-3\. [Method descriptions](#method-descriptions)<br>
-&emsp;3.1\. [close](#close)<br>
-&emsp;3.2\. [get_result](#get_result)<br>
-&emsp;3.3\. [is_open](#is_open)<br>
-&emsp;3.4\. [open](#open)<br>
-&emsp;3.5\. [write_record](#write_record)<br>
-&emsp;3.6\. [write_records](#write_records)
+2\. [Planned changes](#planned-changes)<br>
+3\. [Methods](#methods)<br>
+4\. [Method descriptions](#method-descriptions)<br>
+&emsp;4.1\. [close](#close)<br>
+&emsp;4.2\. [get_result](#get_result)<br>
+&emsp;4.3\. [is_open](#is_open)<br>
+&emsp;4.4\. [open](#open)<br>
+&emsp;4.5\. [write_record](#write_record)<br>
+&emsp;4.6\. [write_records](#write_records)
 <!-- /toc -->
 
 ## Description
@@ -33,10 +34,28 @@ writer.close()
 
 **C#**
 ```csharp
-var writer = BinaryRecordWriter.Open("user://statistics.bin", layout);
-writer.WriteRecord(new Godot.Collections.Dictionary { { "id", "kills" }, { "score", 3 } });
+var writer = BinaryRecordWriter.Open(path: "user://statistics.bin", layout: layout);
+writer.WriteRecord(record: new Godot.Collections.Dictionary { { "id", "kills" }, { "score", 3 } });
 writer.Close();
 ```
+
+## Planned changes
+
+> **Status:** 🟡 Planned · Contract: [#1106](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1106) · Version: 0.4.0
+
+- **Does:** writes records step by step, in the order the layout names.
+- **Does not:** choose the order. That is `order` of [BinaryLayout](Class-BinaryLayout#planned-changes).
+
+No new call. With `BinaryLayout.ORDER_FIELDS` the calls behave like this:
+
+| Call | Behaviour |
+|---|---|
+| `open()` | A block of more than 64 MiB fails with `ERR_OUT_OF_MEMORY`. The message names `records_per_block`. |
+| `write_record()` | Collects the record. When `records_per_block` records are there, the block goes to the temp file. |
+| `close()` | Writes the last, shorter block and puts the file in place. |
+
+- Memory: one block. With the default of 4096 records of 117 bytes that is 479 KB.
+- A wrong value stops the writer as before, with the number of the record. The old file stays.
 
 ## Methods
 
