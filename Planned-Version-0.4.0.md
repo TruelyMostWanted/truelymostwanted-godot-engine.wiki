@@ -56,11 +56,12 @@ After [Version 0.3.4](Planned-Version-0.3.4)
 &emsp;11.1\. [Add support for OpenStreetMap data and map nodes](#add-support-for-openstreetmap-data-and-map-nodes)<br>
 12\. [GUI](#gui)<br>
 &emsp;12.1\. [Add a date and time picker control](#add-a-date-and-time-picker-control)<br>
-&emsp;12.2\. [Add named color tokens with light, dark and high-contrast variants](#add-named-color-tokens-with-light-dark-and-high-contrast-variants)<br>
-&emsp;12.3\. [Add a container that adapts its layout to the screen size](#add-a-container-that-adapts-its-layout-to-the-screen-size)<br>
-&emsp;12.4\. [Use transition screens from tweens](#use-transition-screens-from-tweens)<br>
-&emsp;12.5\. [Add toast notifications](#add-toast-notifications)<br>
-&emsp;12.6\. [Add a `BitmaskEdit` control for bit flags](#add-a-bitmaskedit-control-for-bit-flags)<br>
+&emsp;12.2\. [Add a chart control that draws data points as a graph](#add-a-chart-control-that-draws-data-points-as-a-graph)<br>
+&emsp;12.3\. [Add named color tokens with light, dark and high-contrast variants](#add-named-color-tokens-with-light-dark-and-high-contrast-variants)<br>
+&emsp;12.4\. [Add a container that adapts its layout to the screen size](#add-a-container-that-adapts-its-layout-to-the-screen-size)<br>
+&emsp;12.5\. [Use transition screens from tweens](#use-transition-screens-from-tweens)<br>
+&emsp;12.6\. [Add toast notifications](#add-toast-notifications)<br>
+&emsp;12.7\. [Add a `BitmaskEdit` control for bit flags](#add-a-bitmaskedit-control-for-bit-flags)<br>
 13\. [Editor](#editor)<br>
 &emsp;13.1\. [Add a paint tool for `DrawableTexture2D`](#add-a-paint-tool-for-drawabletexture2d)<br>
 &emsp;13.2\. [Add a `PianoRoll` control and a read-only MIDI dock](#add-a-pianoroll-control-and-a-read-only-midi-dock)<br>
@@ -334,6 +335,20 @@ Support for OpenStreetMap data ([data usage](https://www.openstreetmap.de/nutzen
 ### Add a date and time picker control
 
 A calendar and clock control (and a dialog), like `ColorPicker` and `ColorPickerButton`, for `DateTime` values, also usable in the Inspector.
+
+### Add a chart control that draws data points as a graph
+
+A `Control` that draws data points as a line with a grid, for data in a running game: money over time, damage per second, frame times. Today the Inspector shows a `Curve` this way, but only in the editor. Working name: `Chart`, because `Graph` is the planned [data structure](#add-a-data-oriented-graph-with-pathfinding-algorithms) and `GraphEdit` is the node editor.
+
+- I set the data points in the Inspector or in code, or assign an existing `Curve`.
+- The line between two points is selectable: linear, curved, and more kinds such as steps.
+- A grid with axes and labels. The value range is fixed or follows the data.
+- Optional editing in the game: add, move and delete points like in the `Curve` editor of the Inspector.
+
+**Open questions:**
+
+- Several lines in one chart, with a legend?
+- Other kinds such as bars or areas?
 
 ### Add named color tokens with light, dark and high-contrast variants
 
