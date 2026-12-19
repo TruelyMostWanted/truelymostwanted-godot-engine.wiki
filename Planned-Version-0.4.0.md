@@ -246,6 +246,13 @@ Extend the [screenshot server](Screenshots) with "ScreenshotOptions" in the proj
 
 Thousands of units drawn like tiles: one node that draws many sprites from atlases at free positions (one canvas item, batched), with per-instance Y-sort that interleaves with `TileMapLayer` cells and other Y-sorted nodes. `MultiMeshInstance2D` batches but sorts only as a whole; this closes that gap.
 
+**Rendering quadrants:** like `TileMapLayer`, the node can turn the drawing of single quadrants on and off ([Tile map quadrants](Tile-Map-Quadrants)).
+
+- The sprites have free positions, so a quadrant is measured in pixels, not in cells. I set the first quadrant as a `Rect2`: `Rect2(0, 0, 400, 250)` starts at (0, 0), and every quadrant is 400 x 250 in size.
+- All other quadrants follow from it in every direction. One step to the right (+X) raises `x` of the quadrant coordinates by 1, one step down (+Y) raises `y` by 1. The position (450, 100) is in quadrant (1, 0).
+- The coordinate system is configurable as for tile maps: swap X and Y, flip X, flip Y ([Tile set coordinate axes](TileSet-Coordinate-Axes)).
+- Same calls as on `TileMapLayer`: turn one quadrant or a range of quadrants on or off, get the quadrant at a position and the rectangle of a quadrant.
+
 ## TileMaps
 
 ### Share `TileMapLayer` cells and path graphs as resources
