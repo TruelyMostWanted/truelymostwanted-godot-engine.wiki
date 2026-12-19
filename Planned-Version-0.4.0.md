@@ -285,7 +285,14 @@ Split data from the node that renders it:
 
 ### Add a data-oriented `Graph` with pathfinding algorithms
 
-One general graph for scripts, stored in packed arrays and saved as a resource: breadth-first and depth-first search, Dijkstra and A* through one `find_path()`, connected components and topological sort. A tree is a graph where every node has one parent. Your own data sits in a typed array beside it (node id = index). `AStar2D`, `AStar3D` and the tile path graph may build on it later.
+One general graph for scripts, stored in packed arrays and saved as a resource: breadth-first and depth-first search, Dijkstra, connected components and topological sort. A tree is a graph where every node has one parent. Your own data sits in a typed array beside it (node id = index). `AStar2D`, `AStar3D` and the tile path graph may build on it later.
+
+Two classes:
+
+- `Graph` is the general base: nodes and edges without positions, for example for a skill tree, quests or crafting recipes.
+- `NavigationGraph` builds on it for pathfinding: every node also has a position. It adds A*, the nearest node to a position and blocked nodes, for example for the paths of units or a road network.
+
+**Open question:** `AStar2D` and `AStar3D` already do much of this. Does `NavigationGraph` use them inside, or what does it do better?
 
 - Issue: [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797), concept [#798](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/798)
 
