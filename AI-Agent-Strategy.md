@@ -39,7 +39,7 @@ You review ten small things at the right moment instead of one huge thing too la
 flowchart TD
     T["TRACKER ⏱️<br>one version: goal, date"] --> F1["FEATURE 📦 1"] & F2["FEATURE 📦 2"] & F3["EPIC 🧩 3"]
     F1 --> P["Chapter 1 · Planning<br>what and why, on paper"]
-    P -->|"frozen by the person"| I["Chapter 2 · Implementation<br>build it"]
+    P -->|"plan approved by the person"| I["Chapter 2 · Implementation<br>build it"]
     I -->|"merged, PR by PR"| V["Chapter 3 · Validation<br>prove it and polish it"]
     V -.->|"checked against"| P
     classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
@@ -79,15 +79,18 @@ flowchart TD
     C --> D["DATAMODEL 🔢<br>What data does it need?"]
     C --> K["CONTRACT 🤝<br>What class declarations are needed?"]
     M & D & K --> DC["DOCS 📚<br>How do you use it?"]
+    DC --> RP["REVIEW PLAN 📝<br>Does the human approve it?"]
+    RP -->|"Done"| GO["Chapter 2"]
+    RP -.->|"change it"| C
     classDef plan fill:#1f6feb,stroke:#0b3d91,color:#ffffff
     classDef part fill:#0a3069,stroke:#54aeff,color:#ffffff
     classDef top fill:#57606a,stroke:#32383f,color:#ffffff
-    class B,R,RQ,C,DC plan
+    class B,R,RQ,C,DC,RP plan
     class M,D,K part
-    class F,X top
+    class F,X,GO top
 ```
 
-No code is written here. Each issue answers one question and is frozen before the next one starts. It builds on the result of the one before.
+No code is written here. Each issue answers one question and builds on the result of the one before. The AI sets each one to Done when its text is finished. The last one, REVIEW PLAN, belongs to the person.
 
 | Issue | Question | What comes out | Who leads |
 |---|---|---|---|
@@ -100,6 +103,7 @@ No code is written here. Each issue answers one question and is frozen before th
 | DATAMODEL 🔢 | What data does it need? | The variables with their C++ types as JSON or INI, a byte layout from top to bottom, one example record. | Person |
 | CONTRACT 🤝 | What class declarations are needed? | One wiki page per class: its job, and every method, signal, property and parameter. | Person |
 | DOCS 📚 | How do you use it? | The guide in the wiki, written before the code. | Person |
+| REVIEW PLAN 📝 | Does the human approve it? | Yes or no to the whole plan. Yes: chapter 2 starts. | Person |
 
 **After the research there are two ways:**
 
@@ -123,7 +127,14 @@ Each task names the numbers it fulfils. Chapter 3 ticks them off one by one. The
 | an idea of the design | MOCKUP → CONTRACT → DATAMODEL |
 | an idea of the data | DATAMODEL → CONTRACT → MOCKUP |
 
-A later part may change an earlier one. So the three are frozen together, once they fit. Then all of it goes into the wiki through the docs.
+A later part may change an earlier one. So the three are finished together, once they fit. Then all of it goes into the wiki through the docs.
+
+**The plan ends with a review by a person.** REVIEW PLAN is the last issue of the chapter:
+
+- It holds only two lists of links: the issues of the chapter and the wiki pages. No summary, so every reviewer opens them and looks at the work itself.
+- The person sets it to Done: the whole plan is approved, and the AI starts to build without asking again.
+- The person wants a change: the issue it belongs to is changed, REVIEW PLAN stays open.
+- In a fully automatic run the AI accepts it itself and leaves a note: "Automatically accepted by the AI agent in autonomous mode."
 
 **What lives where:**
 
@@ -162,7 +173,7 @@ Rules of this chapter:
 
 ```mermaid
 flowchart LR
-    PT["PLAYTEST 🎮"] --> BF["BUGFIX 🔨"] --> PF["PERFORMANCE ⚡"] --> RV["REVIEW 📝"]
+    PT["PLAYTEST 🎮"] --> BF["BUGFIX 🔨"] --> PF["PERFORMANCE ⚡"] --> RV["REVIEW CODE 📝"]
     RV --> UX["UXREVIEW 👀"] --> IT["ITERATE 🔁"] --> FN["FINALIZE 🏁"]
     classDef check fill:#9a4b00,stroke:#5c2d00,color:#ffffff
     class PT,BF,PF,RV,UX,IT,FN check
@@ -173,7 +184,7 @@ flowchart LR
 | PLAYTEST 🎮 | Two rounds, see below. | AI, then person |
 | BUGFIX 🔨 | One issue per thing that is wrong. | AI |
 | PERFORMANCE ⚡ | Measure: expected against measured. | AI |
-| REVIEW 📝 | Code review. | AI, then person |
+| REVIEW CODE 📝 | Code review. | AI, then person |
 | UXREVIEW 👀 | Does the UI match the mockup, and does it feel right? | Person |
 | ITERATE 🔁 | Changes the person wants after seeing it. | Person |
 | FINALIZE 🏁 | Cleanup, glossary, changelog line. The docs of chapter 1 are checked against the result, screenshots and numbers are added. | AI |
@@ -209,9 +220,10 @@ sequenceDiagram
         O->>P: one question, options, recommendation
         P-->>O: decision
         O->>A: write the draft, review the text
-        O->>P: is this right?
-        P-->>O: frozen
+        O->>O: set the issue to Done
     end
+    O->>P: REVIEW PLAN, links to all issues and wiki pages
+    P-->>O: Done, the plan is approved
     loop chapter 2, task by task
         O->>A: build task, open PR
         A-->>O: done
@@ -250,6 +262,7 @@ Sometimes the person is away for a few hours or a night, or a run is meant to be
 - Thinks like a careless user: every test case must work, nothing may behave unpredictably.
 - Writes each answer into the issue it belongs to, marked "Decided by the human agent".
 - Asks back when the question is unclear, instead of guessing.
+- Accepts REVIEW PLAN with a note, but only in a fully automatic run. While the person is only away, it waits for them.
 - Walks the same chain, issue by issue. Nothing is skipped because nobody watches.
 - Looks ahead before each freeze: what is usual in other engines and C#, what is practical, what a careless user does, what is missing. Every gap is the next question.
 - Keeps an API and its UI in one feature. Example: the duration `TimeSpan` and its control `TimeSpanPicker` ([#966](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/966)).
@@ -295,7 +308,7 @@ A reader who knows Godot should understand any issue without opening the code.
 |---|---|---|---|
 | Question | What and why? | Build it. | Is it what we planned? |
 | Output | Frozen issues, planned wiki pages | Merged pull requests | Fixes, reviews, checked docs |
-| Person | Decides, in an interview | Watches | Plays, reviews, asks for changes |
+| Person | Decides in an interview, approves the plan | Watches | Plays, reviews, asks for changes |
 | Away? | Human agent answers | Human agent answers | Two AI playtests instead of one AI + one human |
 | AI | Asks, researches, writes down | Builds | Tests, measures, reviews, checks the docs |
 | Text review | Yes, also the planned wiki pages | No | Only pull request and wiki |
