@@ -278,7 +278,13 @@ It is an alternative to `AudioStreamInteractive`, which already has the base: cl
 
 ### Stream a video into a `DrawableTexture2D`
 
-A `VideoStreamPlayer` can stream its current frame into a `DrawableTexture2D`. The texture can be used in materials (3D), sprites (2D), controls and more.
+A `VideoStreamPlayer` can stream the current frame of a video into a `DrawableTexture2D`. For every frame it first draws a fully transparent rectangle over the whole texture, then the video on top.
+
+The video frame in the `DrawableTexture2D` can be used on:
+
+- **Control nodes:** the video in the UI.
+- **2D nodes:** the video on 2D sprites and more.
+- **3D nodes:** the video in the 3D world, in shaders, in materials, on top of mesh surfaces and more.
 
 Notes and diagrams: [Audio speakers and video textures](Planned-Version-0.4.0-Speakers-And-Video-Textures)
 
