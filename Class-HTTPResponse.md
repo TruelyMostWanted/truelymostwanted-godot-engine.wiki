@@ -8,21 +8,35 @@ The typed result of a request sent by [HTTPRequest](Class-HTTPRequest).
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [body](#body)<br>
-&emsp;5.2\. [headers](#headers)<br>
-&emsp;5.3\. [raw_headers](#raw_headers)<br>
-&emsp;5.4\. [result](#result)<br>
-&emsp;5.5\. [status_code](#status_code)<br>
-&emsp;5.6\. [target](#target)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [get_header](#get_header)<br>
-&emsp;6.2\. [get_json](#get_json)<br>
-&emsp;6.3\. [get_text](#get_text)<br>
-&emsp;6.4\. [is_success](#is_success)
+2\. [Planned changes](#planned-changes)<br>
+&emsp;2.1\. [Planned: body](#planned-body)<br>
+&emsp;2.2\. [Planned: headers](#planned-headers)<br>
+&emsp;2.3\. [Planned: raw_headers](#planned-raw_headers)<br>
+&emsp;2.4\. [Planned: result](#planned-result)<br>
+&emsp;2.5\. [Planned: status_code](#planned-status_code)<br>
+&emsp;2.6\. [Planned: target](#planned-target)<br>
+&emsp;2.7\. [Planned: text](#planned-text)<br>
+&emsp;2.8\. [Planned: remove_header](#planned-remove_header)<br>
+&emsp;2.9\. [Planned: set_header](#planned-set_header)<br>
+&emsp;2.10\. [Why no second class for the saved answer?](#why-no-second-class-for-the-saved-answer)<br>
+&emsp;2.11\. [Why `text` and not `body_text` as in HTTPRequestTarget?](#why-text-and-not-body_text-as-in-httprequesttarget)<br>
+&emsp;2.12\. [Why is a new answer a success?](#why-is-a-new-answer-a-success)<br>
+&emsp;2.13\. [Why does it not send?](#why-does-it-not-send)<br>
+3\. [Tutorials](#tutorials)<br>
+4\. [Properties](#properties)<br>
+5\. [Methods](#methods)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [body](#body)<br>
+&emsp;6.2\. [headers](#headers)<br>
+&emsp;6.3\. [raw_headers](#raw_headers)<br>
+&emsp;6.4\. [result](#result)<br>
+&emsp;6.5\. [status_code](#status_code)<br>
+&emsp;6.6\. [target](#target)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [get_header](#get_header)<br>
+&emsp;7.2\. [get_json](#get_json)<br>
+&emsp;7.3\. [get_text](#get_text)<br>
+&emsp;7.4\. [is_success](#is_success)
 <!-- /toc -->
 
 ## Description
@@ -67,6 +81,177 @@ void MyNode::_on_response_received(const Ref<HTTPResponse> &p_response) {
         UtilityFunctions::print("Request failed: ", p_response->get_result(), " ", p_response->get_status_code());
     }
 }
+```
+
+## Planned changes
+
+> **Status:** 🟡 Planned · Contract: [#925](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/925) · Version: 0.4.0
+
+`HTTPResponse` becomes a [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html), so an answer can be saved, loaded and written by hand. See the guide [Saved HTTP Responses](Saved-HTTP-Responses).
+
+- **Does:** holds one answer of a server: result, status, headers and body.
+- **Does not:** send anything (that is [HTTPRequest](Class-HTTPRequest)), or describe a request (that is [HTTPRequestTarget](Class-HTTPRequestTarget)).
+- **Used by:** scripts, the inspector, `HTTPRequest.response_received`.
+- **Stays the same:** every name, and every value of an answer that comes from the node. Scripts that only read an answer run unchanged. Only `HTTPResponse.new()` now starts with status 200 instead of 0.
+
+**Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html), until now `RefCounted`.
+
+| Type | Name | Default | Change |
+|---|---|---|---|
+| `PackedByteArray` | [body](#planned-body) | `PackedByteArray()` | can be set |
+| `Dictionary` | [headers](#planned-headers) | `{}` | can be set |
+| `PackedStringArray` | [raw_headers](#planned-raw_headers) | `PackedStringArray()` | can be set |
+| `HTTPRequest.Result` | [result](#planned-result) | `0` | can be set |
+| `int` | [status_code](#planned-status_code) | `200` | can be set |
+| `HTTPRequestTarget` | [target](#planned-target) | `null` | still read-only |
+| `String` | [text](#planned-text) | `""` | new |
+
+| Return | Signature |
+|---|---|
+| `void` | [remove_header](#planned-remove_header)(name: `String`) |
+| `void` | [set_header](#planned-set_header)(name: `String`, value: `String`) |
+
+**GDScript**
+```gdscript
+func _on_response_received(response: HTTPResponse) -> void:
+	if response.is_success():
+		response.remove_header("Set-Cookie")  # a secret of this player
+		ResourceSaver.save(response, "user://leaderboard.tres")
+
+func load_saved() -> HTTPResponse:
+	return load("user://leaderboard.tres") as HTTPResponse
+```
+
+**C#**
+```csharp
+private void OnResponseReceived(HttpResponse response)
+{
+    if (response.IsSuccess())
+    {
+        response.RemoveHeader(name: "Set-Cookie");  // a secret of this player
+        ResourceSaver.Save(resource: response, path: "user://leaderboard.tres");
+    }
+}
+
+private HttpResponse LoadSaved()
+{
+    return GD.Load<HttpResponse>(path: "user://leaderboard.tres");
+}
+```
+
+**Note:** Headers are saved as they came from the server. `Set-Cookie` and others can hold a secret. Remove them before the file goes into a repository or to somebody else.
+
+**Note:** A `.tres` or `.res` file can contain a script. Load only files that your game or your project wrote.
+
+Use one response in one thread at a time. On the web, `user://` is kept by the browser until the player deletes the data of the page.
+
+### Planned: body
+`PackedByteArray` **body** = `PackedByteArray()`
+- `void set_body(value: PackedByteArray)`
+- `PackedByteArray get_body()`
+
+The body as bytes. Every array is valid. `text` shows the same body as text.
+
+- Saved only when the body cannot be saved as `text`.
+- The inspector shows `body` only then, otherwise `text`.
+
+### Planned: headers
+`Dictionary` **headers** = `{}`
+- `void set_headers(value: Dictionary)`
+- `Dictionary get_headers()`
+
+The headers as lower-case names mapped to values. Setting it replaces all headers and writes `raw_headers` anew.
+
+- The dictionary is a copy. `response.headers.erase("set-cookie")` changes nothing, take `remove_header()`.
+- On invalid input: a value that is not a text is turned into one. An entry with an empty name, or with a line break or colon in its name, is left out with an error. So is a value with a line break.
+
+### Planned: raw_headers
+`PackedStringArray` **raw_headers** = `PackedStringArray()`
+- `void set_raw_headers(value: PackedStringArray)`
+- `PackedStringArray get_raw_headers()`
+
+The header lines as received, for example `Content-Type: application/json`. They are saved, `headers` is read from them. The inspector does not show them.
+
+- On invalid input: a line without a colon stays here and is left out of `headers`, as today.
+
+### Planned: result
+`HTTPRequest.Result` **result** = `0`
+- `void set_result(value: HTTPRequest.Result)`
+- `HTTPRequest.Result get_result()`
+
+How the transfer ended. Set it to write an error answer, for example `HTTPRequest.RESULT_TIMEOUT`.
+
+- On invalid input: a number that is no `Result` gives an error and changes nothing.
+
+### Planned: status_code
+`int` **status_code** = `200`
+- `void set_status_code(value: int)`
+- `int get_status_code()`
+
+The HTTP status, for example `404`. Use `0` together with a `result` that is not `RESULT_SUCCESS`: no answer came.
+
+- On invalid input: a number below 0 or above 999 gives an error and changes nothing.
+
+### Planned: target
+`HTTPRequestTarget` **target** = `null`
+- `HTTPRequestTarget get_target()`
+
+The request that belongs to this answer. It is never saved and never copied by `duplicate()`, because it can hold keys and passwords. After loading it is `null`, as it is for a request sent with `HTTPRequest.request()`.
+
+### Planned: text
+`String` **text** = `""`
+- `void set_text(value: String)`
+- `String get_text()`
+
+The body as UTF-8 text. Setting it replaces `body`. `get_text()` stays as it is, the property uses it.
+
+- Saved instead of `body` if the text gives exactly the same bytes back, has no carriage return and at most 64 KiB. So a JSON answer is readable in the `.tres` file.
+- On invalid input: every text is valid. Bytes that are no UTF-8 are shown with replacement characters, `body` keeps them unchanged.
+
+### Planned: remove_header
+`void` **remove_header**(name: `String`)
+
+Removes every header with this name, from `headers` and from `raw_headers`. Upper and lower case do not matter. On invalid input: a name that does not exist changes nothing, without an error.
+
+### Planned: set_header
+`void` **set_header**(name: `String`, value: `String`)
+
+Sets a header and replaces every header with the same name, as `HTTPServerResponse.set_header()` does. On invalid input: an empty name, a colon in the name or a line break gives an error and changes nothing.
+
+### Why no second class for the saved answer?
+
+One class, so one function takes an answer from the server and one from a file. (decided by the agent, 2026-12-19)
+
+```gdscript
+show_board(response)                            # from the server
+show_board(load("res://samples/board.tres"))    # from a file
+```
+
+### Why `text` and not `body_text` as in HTTPRequestTarget?
+
+`get_text()` exists already and must keep its name. (decided by the agent, 2026-12-19)
+
+```gdscript
+response.text = '{"players": []}'
+print(response.get_text())  # the same text
+```
+
+### Why is a new answer a success?
+
+A good test answer then needs only its text. An error needs one line more. (decided by the agent, 2026-12-19)
+
+```gdscript
+var server_down := HTTPResponse.new()
+server_down.result = HTTPRequest.RESULT_CANT_CONNECT
+server_down.status_code = 0
+```
+
+### Why does it not send?
+
+One file is shared by everybody who loads it, so it must not hold a running connection. The node [HTTPRequest](Class-HTTPRequest) sends. (decided by the agent, 2026-12-19)
+
+```gdscript
+$HTTPRequest.request_target(preload("res://api/get_board.tres"))
 ```
 
 ## Tutorials
