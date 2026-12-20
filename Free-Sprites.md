@@ -266,7 +266,7 @@ public:
 };
 ```
 
-The different start times keep the army from walking in step.
+The different start times keep the army from walking in step. How fast the soldiers walk on the spot is set in their `SpriteFrames`, as for an `AnimatedSprite2D`: FPS per animation and a duration per frame.
 
 ### 7. Click on a soldier
 
