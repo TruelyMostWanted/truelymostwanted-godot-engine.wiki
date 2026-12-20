@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#959](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/959)
 
 A player sends you a picture of a bug. With an overlay, the picture itself says which version, level and graphics card it was. The lines are only in the saved file, never on the screen. This page adds them to a farm game, first as a box, then with a scene in the look of the game. Every name is explained in [ScreenshotOverlayServer](Class-ScreenshotOverlayServer).
@@ -459,6 +459,11 @@ The game has to save this choice itself, like every other option.
 ### Every picture
 
 The box is readable on every background. Its size follows the picture.
+
+- Windows, sub viewports and whole screens get the lines, in PNG, JPG and WebP.
+- The time in the picture is the same second as in the file name.
+- `take_screenshot()` returns the path as before, also with a scene. The file is complete then.
+- Box, line and scene also work while the game is paused.
 
 ![Sketch of the box on snow, on many colors, in space, in a web export, in pixel art and on a phone](images/Screenshot-Overlays/readable-everywhere.png)
 
