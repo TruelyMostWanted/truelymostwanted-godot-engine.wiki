@@ -13,9 +13,14 @@ Base class of everything that is drawn in 2D, so of `Node2D` and `Control`. This
 <!-- toc -->
 **Contents**
 
-1\. [Planned Changes](#planned-changes)<br>
-&emsp;1.1\. [Version 0.4.0](#version-040)
+1\. [Guides](#guides)<br>
+2\. [Planned Changes](#planned-changes)<br>
+&emsp;2.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
+
+## Guides
+
+- [Draw Batches](Draw-Batches)
 
 ## Planned Changes
 
@@ -58,7 +63,6 @@ Closes the batch and sends the collected shapes.
 > **FEATURE:** [#935](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/935)
 
 ##### Decisions
-
 
 ###### Why does a batch not start by itself?
 

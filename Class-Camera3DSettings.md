@@ -14,17 +14,17 @@ Settings resource of [Camera3DSettingsServer](Class-Camera3DSettingsServer): fie
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Property Descriptions](#property-descriptions)<br>
-&emsp;4.1\. [enabled](#enabled)<br>
-&emsp;4.2\. [far](#far)<br>
-&emsp;4.3\. [field_of_view](#field_of_view)<br>
-&emsp;4.4\. [head_bob_intensity](#head_bob_intensity)<br>
-&emsp;4.5\. [keep_aspect](#keep_aspect)<br>
-&emsp;4.6\. [motion_blur_intensity](#motion_blur_intensity)<br>
-&emsp;4.7\. [near](#near)<br>
-&emsp;4.8\. [shake_intensity](#shake_intensity)
+2\. [Properties](#properties)<br>
+3\. [Property Descriptions](#property-descriptions)<br>
+&emsp;3.1\. [enabled](#enabled)<br>
+&emsp;3.2\. [far](#far)<br>
+&emsp;3.3\. [field_of_view](#field_of_view)<br>
+&emsp;3.4\. [head_bob_intensity](#head_bob_intensity)<br>
+&emsp;3.5\. [keep_aspect](#keep_aspect)<br>
+&emsp;3.6\. [motion_blur_intensity](#motion_blur_intensity)<br>
+&emsp;3.7\. [near](#near)<br>
+&emsp;3.8\. [shake_intensity](#shake_intensity)<br>
+4\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -48,11 +48,6 @@ It can also be used as the project defaults of the domain: save a `Camera3DSetti
 Ref<Camera3DSettings> applied = Camera3DSettingsServer::get_singleton()->get_applied_settings();
 UtilityFunctions::print("FOV: ", applied->get_field_of_view(), ", far: ", applied->get_far());
 ```
-
-## Tutorials
-
-- [Guide: Camera-3D-Settings](Camera-3D-Settings)
-- [Guide: Settings-Servers](Settings-Servers)
 
 ## Properties
 
@@ -124,3 +119,8 @@ The distance of the near clip plane in meters, pushed to `Camera3D.near`. Valid 
 - `float get_shake_intensity()`
 
 Game-side value: how strongly the camera shakes (hits, explosions), `0` (off) to `1` (full). The game multiplies its shake with it. Never pushed to the engine.
+
+## Guides
+
+- [Guide: Camera-3D-Settings](Camera-3D-Settings)
+- [Guide: Settings-Servers](Settings-Servers)

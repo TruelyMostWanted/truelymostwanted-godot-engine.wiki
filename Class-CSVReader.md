@@ -15,7 +15,7 @@ Reads a CSV file line by line.
 
 1\. [Description](#description)<br>
 2\. [Methods](#methods)<br>
-3\. [Method descriptions](#method-descriptions)<br>
+3\. [Method Descriptions](#method-descriptions)<br>
 &emsp;3.1\. [close](#close)<br>
 &emsp;3.2\. [get_column_names](#get_column_names)<br>
 &emsp;3.3\. [get_line](#get_line)<br>
@@ -25,7 +25,9 @@ Reads a CSV file line by line.
 &emsp;3.7\. [is_open](#is_open)<br>
 &emsp;3.8\. [open](#open)<br>
 &emsp;3.9\. [read_record](#read_record)<br>
-&emsp;3.10\. [read_records](#read_records)
+&emsp;3.10\. [read_records](#read_records)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -35,30 +37,6 @@ Reads a CSV file line by line.
 [`open()`](#open) always returns a reader. After a failed open [`is_open()`](#is_open) is `false` and [`get_result()`](#get_result) holds the error. [`read_record()`](#read_record) returns `null` at the end and after an error.
 
 The cells stay text. [CSVDeserializer](Class-CSVDeserializer) types them. To read a CSV file as a table with typed columns, use [DataTableReader](Class-DataTableReader).
-
-**GDScript**
-```gdscript
-var reader := CSVReader.open("user://items.csv")
-while not reader.is_eof():
-    var record = reader.read_record()
-    if record == null:
-        break
-    print(record)
-```
-
-**C#**
-```csharp
-var reader = CsvReader.Open("user://items.csv");
-while (!reader.IsEof())
-{
-    var record = reader.ReadRecord();
-    if (record.VariantType == Variant.Type.Nil)
-    {
-        break;
-    }
-    GD.Print(record);
-}
-```
 
 ## Methods
 
@@ -75,7 +53,7 @@ while (!reader.IsEof())
 | 0.3.0 | Variant | [read_record](#read_record)() |
 | 0.3.0 | Array | [read_records](#read_records)(count: int) |
 
-## Method descriptions
+## Method Descriptions
 
 ### close
 
@@ -136,3 +114,33 @@ Returns the next line as a [Dictionary](https://docs.godotengine.org/en/stable/c
 `Array read_records(count: int)`
 
 Returns up to `count` records.
+
+## Example
+
+**GDScript**
+```gdscript
+var reader := CSVReader.open("user://items.csv")
+while not reader.is_eof():
+    var record = reader.read_record()
+    if record == null:
+        break
+    print(record)
+```
+
+**C#**
+```csharp
+var reader = CsvReader.Open("user://items.csv");
+while (!reader.IsEof())
+{
+    var record = reader.ReadRecord();
+    if (record.VariantType == Variant.Type.Nil)
+    {
+        break;
+    }
+    GD.Print(record);
+}
+```
+
+## Guides
+
+- [Files, formats and loading](Files-Formats-And-Loading)

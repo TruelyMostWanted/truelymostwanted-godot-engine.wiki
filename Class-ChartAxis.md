@@ -15,21 +15,22 @@ The settings of one axis of a chart: range, grid and labels.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [auto_max](#auto_max)<br>
-&emsp;5.2\. [auto_min](#auto_min)<br>
-&emsp;5.3\. [grid_visible](#grid_visible)<br>
-&emsp;5.4\. [label_callback](#label_callback)<br>
-&emsp;5.5\. [labels_visible](#labels_visible)<br>
-&emsp;5.6\. [max_value](#max_value)<br>
-&emsp;5.7\. [min_value](#min_value)<br>
-&emsp;5.8\. [prefix](#prefix)<br>
-&emsp;5.9\. [suffix](#suffix)<br>
-&emsp;5.10\. [tick_step](#tick_step)<br>
-&emsp;5.11\. [title](#title)<br>
-6\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [auto_max](#auto_max)<br>
+&emsp;4.2\. [auto_min](#auto_min)<br>
+&emsp;4.3\. [grid_visible](#grid_visible)<br>
+&emsp;4.4\. [label_callback](#label_callback)<br>
+&emsp;4.5\. [labels_visible](#labels_visible)<br>
+&emsp;4.6\. [max_value](#max_value)<br>
+&emsp;4.7\. [min_value](#min_value)<br>
+&emsp;4.8\. [prefix](#prefix)<br>
+&emsp;4.9\. [suffix](#suffix)<br>
+&emsp;4.10\. [tick_step](#tick_step)<br>
+&emsp;4.11\. [title](#title)<br>
+5\. [Decisions](#decisions)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -51,30 +52,6 @@ Every [AxisChart](Class-AxisChart) has two of them, `x_axis` and `y_axis`. A [Ra
 - **Shared:** two charts may use the same axis. Each calculates its own range.
 
 You can fill a resource on another thread as long as no chart shows it yet. After that, use the main thread. It works the same on all platforms and on the web.
-
-**GDScript**
-```gdscript
-var axis := chart.y_axis
-axis.title = "Money"
-axis.suffix = " G"
-axis.auto_min = false  # starts at min_value, which is 0
-
-chart.x_axis.label_callback = func(x: float) -> String: return "Day %d" % x
-```
-
-**C#**
-```csharp
-ChartAxis axis = chart.YAxis;
-axis.Title = "Money";
-axis.Suffix = " G";
-axis.AutoMin = false;  // starts at MinValue, which is 0
-
-chart.XAxis.LabelCallback = Callable.From<double, string>((x) => $"Day {x}");
-```
-
-## Tutorials
-
-- [Charts](Charts)
 
 ## Properties
 
@@ -179,3 +156,29 @@ Name of the axis, such as `Money`. Empty shows none and needs no room. A [RadarC
 | Why no error for a wrong range? | While you type the two numbers, the range is wrong for a moment. (decided by the agent, 2026-12-20) | `min_value = 100`, then `max_value = 500` |
 | Why not an own format text? | `SpinBox` has prefix and suffix already. For everything else there is the function. (decided by the agent, 2026-12-20) | `TimeSpan.from_seconds(x).format("mm:ss")` |
 | Why is the function not saved? | Godot cannot save a `Callable`. A script sets it in `_ready()`. (decided by the agent, 2026-12-20) | `chart.x_axis.label_callback = _day_text` |
+
+## Example
+
+**GDScript**
+```gdscript
+var axis := chart.y_axis
+axis.title = "Money"
+axis.suffix = " G"
+axis.auto_min = false  # starts at min_value, which is 0
+
+chart.x_axis.label_callback = func(x: float) -> String: return "Day %d" % x
+```
+
+**C#**
+```csharp
+ChartAxis axis = chart.YAxis;
+axis.Title = "Money";
+axis.Suffix = " G";
+axis.AutoMin = false;  // starts at MinValue, which is 0
+
+chart.XAxis.LabelCallback = Callable.From<double, string>((x) => $"Day {x}");
+```
+
+## Guides
+
+- [Charts](Charts)

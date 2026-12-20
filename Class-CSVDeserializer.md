@@ -15,7 +15,7 @@ Turns CSV text and files into typed values.
 
 1\. [Description](#description)<br>
 2\. [Methods](#methods)<br>
-3\. [Method descriptions](#method-descriptions)<br>
+3\. [Method Descriptions](#method-descriptions)<br>
 &emsp;3.1\. [deserialize](#deserialize)<br>
 &emsp;3.2\. [deserialize_from_file](#deserialize_from_file)<br>
 &emsp;3.3\. [deserialize_from_file_into](#deserialize_from_file_into)<br>
@@ -26,26 +26,15 @@ Turns CSV text and files into typed values.
 &emsp;3.8\. [try_deserialize_from_file](#try_deserialize_from_file)<br>
 &emsp;3.9\. [try_deserialize_from_file_into](#try_deserialize_from_file_into)<br>
 &emsp;3.10\. [try_deserialize_into](#try_deserialize_into)<br>
-&emsp;3.11\. [try_deserialize_tables_into](#try_deserialize_tables_into)
+&emsp;3.11\. [try_deserialize_tables_into](#try_deserialize_tables_into)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
 [CSVDeserializer](Class-CSVDeserializer) reads CSV into the type the call names: a script class, a class name, a typed [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) or [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html), or a typed target that is filled in place. The file never holds the type. Text cells are converted by the type or by `CSVOptions.layout`; an empty cell leaves the class default. Without a type and a layout all cells stay [String](https://docs.godotengine.org/en/stable/classes/class_string.html).
 A type with a list of objects inside a record has inner tables. File calls read `items.effects.csv` next to `items.csv`; a missing file is `@GlobalScope.ERR_FILE_NOT_FOUND`. Text calls refuse such a type: use [deserialize_tables_into](#deserialize_tables_into).
-
-
-**GDScript**
-```gdscript
-var entries: Array[Item] = []
-CSVDeserializer.deserialize_from_file_into("user://items.csv", entries)
-```
-
-**C#**
-```csharp
-var entries = new Godot.Collections.Array<Item>();
-CsvDeserializer.DeserializeFromFileInto("user://items.csv", entries);
-```
 
 See [CSV](CSV).
 
@@ -65,7 +54,7 @@ See [CSV](CSV).
 | 0.3.3 | `DataResult` | [try_deserialize_into](#try_deserialize_into)(text: String, target: Variant, options: CSVOptions = null) static |
 | 0.3.3 | `DataResult` | [try_deserialize_tables_into](#try_deserialize_tables_into)(tables: Dictionary, target: Variant, options: CSVOptions = null) static |
 
-## Method descriptions
+## Method Descriptions
 
 ### deserialize
 Returns the CSV `text` as `type`. A class is one record; a typed [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) or [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) holds all lines. `null` gives an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of plain records.
@@ -99,3 +88,22 @@ Like [deserialize_into](#deserialize_into), but returns a [DataResult](Class-Dat
 
 ### try_deserialize_tables_into
 Like [deserialize_tables_into](#deserialize_tables_into), but returns a [DataResult](Class-DataResult) and prints nothing.
+
+## Example
+
+**GDScript**
+```gdscript
+var entries: Array[Item] = []
+CSVDeserializer.deserialize_from_file_into("user://items.csv", entries)
+```
+
+**C#**
+```csharp
+var entries = new Godot.Collections.Array<Item>();
+CsvDeserializer.DeserializeFromFileInto("user://items.csv", entries);
+```
+
+## Guides
+
+- [Data tables](Data-Tables)
+- [Files, formats and loading](Files-Formats-And-Loading)

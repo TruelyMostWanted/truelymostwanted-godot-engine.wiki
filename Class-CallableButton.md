@@ -17,7 +17,8 @@ A Button that runs its NamedCalls when pressed. No script needed.
 2\. [Properties](#properties)<br>
 3\. [Methods](#methods)<br>
 4\. [Enumerations](#enumerations)<br>
-5\. [Examples](#examples)
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -40,7 +41,7 @@ Inherits all methods of Button, including `press()`, which runs the calls when c
 
 None.
 
-## Examples
+## Example
 
 GDScript:
 
@@ -56,3 +57,7 @@ C#:
 var button = new CallableButton { Calls = ResourceLoader.Load<NamedCalls>("res://resources/buy_calls.tres") };
 AddChild(button);
 ```
+
+## Guides
+
+- No guide yet.

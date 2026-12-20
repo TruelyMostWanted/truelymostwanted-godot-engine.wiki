@@ -17,7 +17,8 @@ Engine singleton that maps names to callables. Names are `StringName` with `/` g
 2\. [Properties](#properties)<br>
 3\. [Methods](#methods)<br>
 4\. [Enumerations](#enumerations)<br>
-5\. [Examples](#examples)
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -50,7 +51,7 @@ None.
 
 None.
 
-## Examples
+## Example
 
 GDScript:
 
@@ -75,3 +76,7 @@ int64_t id = CallableServer::get_singleton()->register_callable(SNAME("shop/buy"
 Variant first = CallableServer::get_singleton()->call_named(SNAME("shop/buy"), Array::make(1001, 2));
 CallableServer::get_singleton()->unregister_callable(SNAME("shop/buy"), id);
 ```
+
+## Guides
+
+- No guide yet.

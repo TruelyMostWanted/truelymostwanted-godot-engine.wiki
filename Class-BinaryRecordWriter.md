@@ -15,15 +15,17 @@ Writes records into a binary layout file.
 
 1\. [Description](#description)<br>
 2\. [Methods](#methods)<br>
-3\. [Method descriptions](#method-descriptions)<br>
+3\. [Method Descriptions](#method-descriptions)<br>
 &emsp;3.1\. [close](#close)<br>
 &emsp;3.2\. [get_result](#get_result)<br>
 &emsp;3.3\. [is_open](#is_open)<br>
 &emsp;3.4\. [open](#open)<br>
 &emsp;3.5\. [write_record](#write_record)<br>
 &emsp;3.6\. [write_records](#write_records)<br>
-4\. [Planned Changes](#planned-changes)<br>
-&emsp;4.1\. [Version 0.4.0](#version-040)
+4\. [Example](#example)<br>
+5\. [Guides](#guides)<br>
+6\. [Planned Changes](#planned-changes)<br>
+&emsp;6.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
 
 ## Description
@@ -31,20 +33,6 @@ Writes records into a binary layout file.
 [BinaryRecordWriter](Class-BinaryRecordWriter) writes flat records as the fixed-size records of a [BinaryLayout](Class-BinaryLayout). It writes `<path>.tmp` and renames it over the file in `close`; a writer that is freed without `close`, or after an error, deletes the temp file and leaves the old file as it was. One buffer of 64 KiB and one record are in memory. The layout is copied when the file is opened.
 
 A record is a `Dictionary` with the names of the fields as keys (any of the four cases). A field the record does not have is written as zero bytes; a key that is no field is skipped; both are counted in the warnings of `get_result`. An integer that does not fit its field and a text that holds U+0000 or is too long (without `BinaryLayout.truncate`) fail with `ERR_INVALID_DATA`; nothing is clamped. Rounding to 32 bits (a `float` in a `BinaryLayout.FIELD_FLOAT32`, the parts of a vector or color) is accepted; a finite value that is too large for 32 bits fails. For a `BinaryLayout.FIELD_OBJECT` field the value is `true` (the object is there) or `false` and `null`; the fields of an object that is not there are written as zero bytes.
-
-**GDScript**
-```gdscript
-var writer = BinaryRecordWriter.open("user://statistics.bin", layout)
-writer.write_record({ "id": "kills", "score": 3 })
-writer.close()
-```
-
-**C#**
-```csharp
-var writer = BinaryRecordWriter.Open(path: "user://statistics.bin", layout: layout);
-writer.WriteRecord(record: new Godot.Collections.Dictionary { { "id", "kills" }, { "score", 3 } });
-writer.Close();
-```
 
 ## Methods
 
@@ -57,7 +45,7 @@ writer.Close();
 | 0.3.3 | `int` | [write_record](#write_record)(record: Variant) |
 | 0.3.3 | `int` | [write_records](#write_records)(records: Array) |
 
-## Method descriptions
+## Method Descriptions
 
 ### close
 Writes what is left and renames the temp file over the file. Returns the first error of the writer, or `OK`.
@@ -76,6 +64,26 @@ Writes one record, a `Dictionary`. Returns the first error of the writer, or `OK
 
 ### write_records
 Writes the records of `records` one after the other. Stops at the first error.
+
+## Example
+
+**GDScript**
+```gdscript
+var writer = BinaryRecordWriter.open("user://statistics.bin", layout)
+writer.write_record({ "id": "kills", "score": 3 })
+writer.close()
+```
+
+**C#**
+```csharp
+var writer = BinaryRecordWriter.Open(path: "user://statistics.bin", layout: layout);
+writer.WriteRecord(record: new Godot.Collections.Dictionary { { "id", "kills" }, { "score", 3 } });
+writer.Close();
+```
+
+## Guides
+
+- [Compact table files](Compact-Table-Files)
 
 ## Planned Changes
 

@@ -15,14 +15,16 @@ Writes objects and values as binary layout bytes or files.
 
 1\. [Description](#description)<br>
 2\. [Methods](#methods)<br>
-3\. [Method descriptions](#method-descriptions)<br>
+3\. [Method Descriptions](#method-descriptions)<br>
 &emsp;3.1\. [request_serialize_to_file](#request_serialize_to_file)<br>
 &emsp;3.2\. [serialize](#serialize)<br>
 &emsp;3.3\. [serialize_tables](#serialize_tables)<br>
 &emsp;3.4\. [serialize_to_file](#serialize_to_file)<br>
 &emsp;3.5\. [try_serialize](#try_serialize)<br>
 &emsp;3.6\. [try_serialize_tables](#try_serialize_tables)<br>
-&emsp;3.7\. [try_serialize_to_file](#try_serialize_to_file)
+&emsp;3.7\. [try_serialize_to_file](#try_serialize_to_file)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -32,20 +34,6 @@ Writes objects and values as binary layout bytes or files.
 A list of objects inside a record is a table of its own: `serialize_tables` returns `data` and `data.effects` as bytes, and `serialize_to_file` writes `items.bin` and `items.effects.bin`, all renamed together. `serialize` fails for such a value or layout with a message that names `serialize_tables`. A crash between two renames leaves files of different saves.
 
 The `try_` calls return a `DataResult` and print nothing. The `request_` call writes the files on a worker thread (in slices of the main thread on the Web) and returns a `LoadRequest`; `LoadRequest.get_result` returns the `DataResult` when the request is finished.
-
-**GDScript**
-```gdscript
-var layout = BinaryLayout.create_from_class(Statistic)
-var bytes = BinaryRecordSerializer.serialize(statistics, layout)
-BinaryRecordSerializer.serialize_to_file("user://statistics.bin", statistics, layout)
-```
-
-**C#**
-```csharp
-var layout = BinaryLayout.CreateFromClass("Statistic");
-var bytes = BinaryRecordSerializer.Serialize(statistics, layout);
-BinaryRecordSerializer.SerializeToFile("user://statistics.bin", statistics, layout);
-```
 
 ## Methods
 
@@ -59,7 +47,7 @@ BinaryRecordSerializer.SerializeToFile("user://statistics.bin", statistics, layo
 | 0.3.3 | `DataResult` | [try_serialize_tables](#try_serialize_tables)(value: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
 | 0.3.3 | `DataResult` | [try_serialize_to_file](#try_serialize_to_file)(path: String, value: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
 
-## Method descriptions
+## Method Descriptions
 
 ### request_serialize_to_file
 Writes the files on a worker thread. Objects are mapped to bytes on the main thread before the request starts.
@@ -81,3 +69,23 @@ Like `serialize_tables`, and returns a `DataResult`. Prints nothing.
 
 ### try_serialize_to_file
 Like `serialize_to_file`, and returns a `DataResult`. Prints nothing.
+
+## Example
+
+**GDScript**
+```gdscript
+var layout = BinaryLayout.create_from_class(Statistic)
+var bytes = BinaryRecordSerializer.serialize(statistics, layout)
+BinaryRecordSerializer.serialize_to_file("user://statistics.bin", statistics, layout)
+```
+
+**C#**
+```csharp
+var layout = BinaryLayout.CreateFromClass("Statistic");
+var bytes = BinaryRecordSerializer.Serialize(statistics, layout);
+BinaryRecordSerializer.SerializeToFile("user://statistics.bin", statistics, layout);
+```
+
+## Guides
+
+- [Binary table format](Binary-Table-Format)

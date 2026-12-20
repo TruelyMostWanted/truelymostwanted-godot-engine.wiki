@@ -15,7 +15,7 @@ Reads a binary layout file record by record.
 
 1\. [Description](#description)<br>
 2\. [Methods](#methods)<br>
-3\. [Method descriptions](#method-descriptions)<br>
+3\. [Method Descriptions](#method-descriptions)<br>
 &emsp;3.1\. [close](#close)<br>
 &emsp;3.2\. [get_record_count](#get_record_count)<br>
 &emsp;3.3\. [get_record_index](#get_record_index)<br>
@@ -26,8 +26,10 @@ Reads a binary layout file record by record.
 &emsp;3.8\. [read_record](#read_record)<br>
 &emsp;3.9\. [read_records](#read_records)<br>
 &emsp;3.10\. [seek_record](#seek_record)<br>
-4\. [Planned Changes](#planned-changes)<br>
-&emsp;4.1\. [Version 0.4.0](#version-040)
+4\. [Example](#example)<br>
+5\. [Guides](#guides)<br>
+6\. [Planned Changes](#planned-changes)<br>
+&emsp;6.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
 
 ## Description
@@ -35,20 +37,6 @@ Reads a binary layout file record by record.
 [BinaryRecordReader](Class-BinaryRecordReader) reads the fixed-size records of a binary file as described by a [BinaryLayout](Class-BinaryLayout). It copies the fields of the layout when the file is opened, so a later change of the layout does not move the offsets of an open file. The record count is the file size divided by the record size; a file with bytes left over fails with `ERR_FILE_CORRUPT`, an empty file has no records. `seek_record` is one seek of the file, so record 5000 is read without the 4999 before it. Memory is one chunk of 64 KiB (or one record, if larger) and one record, also on the Web.
 
 A record is a flat `Dictionary` with one entry per field, in the order of the layout. A `BinaryLayout.FIELD_OBJECT` field is `true` if the object is there and `null` if not; the fields of an object that is not there are left out and not checked. A byte of a bool that is not `0` or `1`, a text that is no valid UTF-8 and a `BinaryLayout.FIELD_UINT64` above the largest `int` fail with `ERR_INVALID_DATA`; the line of the error is the number of the record (1-based) and the column is the offset of the field plus one.
-
-**GDScript**
-```gdscript
-var reader = BinaryRecordReader.open("user://statistics.bin", layout)
-reader.seek_record(5000)
-var record = reader.read_record()
-```
-
-**C#**
-```csharp
-var reader = BinaryRecordReader.Open(path: "user://statistics.bin", layout: layout);
-reader.SeekRecord(index: 5000);
-var record = reader.ReadRecord();
-```
 
 ## Methods
 
@@ -65,7 +53,7 @@ var record = reader.ReadRecord();
 | 0.3.3 | `Array` | [read_records](#read_records)(count: int) |
 | 0.3.3 | `int` | [seek_record](#seek_record)(index: int) |
 
-## Method descriptions
+## Method Descriptions
 
 ### close
 Closes the file. Records already read stay valid.
@@ -96,6 +84,26 @@ Returns up to `count` records.
 
 ### seek_record
 Makes the record at `index` the next one to read. `index` equal to the record count is the end of the file. Returns `ERR_PARAMETER_RANGE_ERROR` past it.
+
+## Example
+
+**GDScript**
+```gdscript
+var reader = BinaryRecordReader.open("user://statistics.bin", layout)
+reader.seek_record(5000)
+var record = reader.read_record()
+```
+
+**C#**
+```csharp
+var reader = BinaryRecordReader.Open(path: "user://statistics.bin", layout: layout);
+reader.SeekRecord(index: 5000);
+var record = reader.ReadRecord();
+```
+
+## Guides
+
+- [Compact table files](Compact-Table-Files)
 
 ## Planned Changes
 

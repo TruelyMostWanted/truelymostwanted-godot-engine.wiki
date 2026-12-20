@@ -15,18 +15,19 @@ Abstract base class for all kinds of charts.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Theme Properties](#theme-properties)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [series](#series)<br>
-8\. [Method Descriptions](#method-descriptions)<br>
-&emsp;8.1\. [add_series](#add_series)<br>
-&emsp;8.2\. [get_series_color](#get_series_color)<br>
-&emsp;8.3\. [get_series_at_position](#get_series_at_position)<br>
-&emsp;8.4\. [remove_series](#remove_series)<br>
-9\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Theme Properties](#theme-properties)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [series](#series)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [add_series](#add_series)<br>
+&emsp;7.2\. [get_series_color](#get_series_color)<br>
+&emsp;7.3\. [get_series_at_position](#get_series_at_position)<br>
+&emsp;7.4\. [remove_series](#remove_series)<br>
+8\. [Decisions](#decisions)<br>
+9\. [Example](#example)<br>
+10\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -61,34 +62,6 @@ The sketches are in the mockup [#1297](https://github.com/TruelyMostWanted/truel
 - **Languages:** all titles go through the translations of the game.
 
 Like every control in the scene tree, use it only on the main thread. From another thread, use `call_deferred()`. It works the same on all platforms and on the web.
-
-**GDScript**
-```gdscript
-# Works with every kind of chart.
-func show_player(chart: Chart, title: String, values: PackedFloat64Array) -> void:
-	var player := ChartSeries.new()
-	player.title = title
-	player.values = values
-	chart.add_series(player)
-	print(chart.get_series_color(player))
-```
-
-**C#**
-```csharp
-// Works with every kind of chart.
-private void ShowPlayer(Chart chart, string title, double[] values)
-{
-    var player = new ChartSeries();
-    player.Title = title;
-    player.Values = values;
-    chart.AddSeries(series: player);
-    GD.Print(chart.GetSeriesColor(series: player));
-}
-```
-
-## Tutorials
-
-- [Charts](Charts)
 
 ## Properties
 
@@ -156,3 +129,33 @@ Removes a series. It keeps its data. The automatic colors of those after it move
 | Where do colors come from? | From normal theme items of `Chart`, so all kinds look alike. A theme can still set them for `BarChart` only. [#938](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/938) can link them to its tokens. (decided by the agent, 2026-12-20) | `chart.add_theme_color_override("series_1_color", Color.GOLD)` |
 | Why no signal for a click? | The chart only shows. Use `gui_input` and `get_series_at_position()`. (decided by the agent, 2026-12-20) | `var series := chart.get_series_at_position(event.position)` |
 | What about an add-on that has a script class `Chart`? | Godot reports that it hides a native class. Rename one of the two. Easy Charts is such an add-on. Its other classes do not clash. (decided by the agent, 2026-12-20) | `class_name EasyChart` |
+
+## Example
+
+**GDScript**
+```gdscript
+# Works with every kind of chart.
+func show_player(chart: Chart, title: String, values: PackedFloat64Array) -> void:
+	var player := ChartSeries.new()
+	player.title = title
+	player.values = values
+	chart.add_series(player)
+	print(chart.get_series_color(player))
+```
+
+**C#**
+```csharp
+// Works with every kind of chart.
+private void ShowPlayer(Chart chart, string title, double[] values)
+{
+    var player = new ChartSeries();
+    player.Title = title;
+    player.Values = values;
+    chart.AddSeries(series: player);
+    GD.Print(chart.GetSeriesColor(series: player));
+}
+```
+
+## Guides
+
+- [Charts](Charts)

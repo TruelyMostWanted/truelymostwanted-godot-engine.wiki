@@ -15,13 +15,15 @@ A CSV file as a resource, with its text and its rows.
 
 1\. [Description](#description)<br>
 2\. [Properties](#properties)<br>
-3\. [Property descriptions](#property-descriptions)<br>
+3\. [Property Descriptions](#property-descriptions)<br>
 &emsp;3.1\. [data](#data)<br>
 &emsp;3.2\. [text](#text)<br>
 4\. [What differs from the other formats](#what-differs-from-the-other-formats)<br>
 5\. [A file that does not load](#a-file-that-does-not-load)<br>
 6\. [Notes](#notes)<br>
-7\. [Measurements](#measurements)
+7\. [Measurements](#measurements)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -29,37 +31,6 @@ A CSV file as a resource, with its text and its rows.
 A `.csv` or `.tsv` file loads as a [CSV](Class-CSV) resource. `data` is an `Array` with one `Dictionary` per line, from the column name to the cell. CSV has no types, so every cell is a `String`; typed values come from [CSVDeserializer](Class-CSVDeserializer).
 
 The file is read when it loads. `load("a.yaml") as CSV` is `null` for a file of another format. A field `@export var x: CSV` accepts only CSV files. The text is the truth and `data` is a view of it: they always match. Typed objects come from [CSVDeserializer](Class-CSVDeserializer); writing comes from [CSVSerializer](Class-CSVSerializer); large files from [CSVReader](Class-CSVReader). The members `get_text()`, `set_text()`, `load()`, `save()`, `get_error_message()`, `get_error_line()` and `get_error_column()` are those of [TextFile](Class-TextFile).
-
-**GDScript**
-```gdscript
-@export var items: CSV # Accepts only CSV files.
-
-func _ready():
-	for row in items.data:
-		print(row["name"], " costs ", row["price"].to_int())
-
-	var rows = items.data.duplicate(true)
-	rows[0]["price"] = 25
-	CSVSerializer.serialize_to_file("user://items.csv", rows)
-```
-
-**C#**
-```csharp
-[Export]
-public Csv Items { get; set; } // Accepts only CSV files.
-
-public override void _Ready()
-{
-	foreach (var row in Items.Data.AsGodotArray())
-	{
-		GD.Print(row.AsGodotDictionary()["name"], " costs ", row.AsGodotDictionary()["price"].AsString().ToInt());
-	}
-
-	var rows = Items.Data.AsGodotArray().Duplicate(true);
-	rows[0].AsGodotDictionary()["price"] = 25;
-	CsvSerializer.SerializeToFile("user://items.csv", rows);
-}
-```
 
 **C++ (GDExtension)**
 ```cpp
@@ -79,7 +50,7 @@ if (file.is_valid()) {
 | 0.3.3 | `Variant` | [data](#data) | read-only |
 | 0.3.3 | `String` | [text](#text) | `""` |
 
-## Property descriptions
+## Property Descriptions
 
 ### data
 The lines of the file as an `Array` with one `Dictionary` per line (column name to `String`). The first line is the header. Every line has every column; an empty or missing cell is an empty `String`. Empty lines are left out. It is read-only at every level and not stored. After a parse error, and without a text, it is `[]`. For a copy that can be changed use `duplicate(true)`.
@@ -124,3 +95,43 @@ Windows 11, AMD Ryzen 9 9900X, editor build (`target=editor`, mono, no `dev_buil
 |---|---|---|
 | `load()` time | 580 ms (0.3.2 baseline) | 369 ms |
 | Memory after `load()` | 102 MB plus the dictionaries (baseline 92 MB plus the 10.5 MB of kept UTF-8 text) | 200 MB |
+
+## Example
+
+**GDScript**
+```gdscript
+@export var items: CSV # Accepts only CSV files.
+
+func _ready():
+	for row in items.data:
+		print(row["name"], " costs ", row["price"].to_int())
+
+	var rows = items.data.duplicate(true)
+	rows[0]["price"] = 25
+	CSVSerializer.serialize_to_file("user://items.csv", rows)
+```
+
+**C#**
+```csharp
+[Export]
+public Csv Items { get; set; } // Accepts only CSV files.
+
+public override void _Ready()
+{
+	foreach (var row in Items.Data.AsGodotArray())
+	{
+		GD.Print(row.AsGodotDictionary()["name"], " costs ", row.AsGodotDictionary()["price"].AsString().ToInt());
+	}
+
+	var rows = Items.Data.AsGodotArray().Duplicate(true);
+	rows[0].AsGodotDictionary()["price"] = 25;
+	CsvSerializer.SerializeToFile("user://items.csv", rows);
+}
+```
+
+## Guides
+
+- [Data File Inspector](Data-File-Inspector)
+- [Files, formats and loading](Files-Formats-And-Loading)
+- [Migrate From 0.3.2 To 0.3.3](Migrate-From-0.3.2-To-0.3.3)
+- [Text Serialization](Text-Serialization)

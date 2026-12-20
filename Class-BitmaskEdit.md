@@ -15,31 +15,32 @@ A control with one cell per bit, for the player to switch bit flags.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Signals](#signals)<br>
-&emsp;6.1\. [bit_toggled(bit_number: `int`, toggled_on: `bool`)](#bit_toggledbit_number-int-toggled_on-bool)<br>
-&emsp;6.2\. [value_changed(value: `int`)](#value_changedvalue-int)<br>
-7\. [Theme Properties](#theme-properties)<br>
-8\. [Property Descriptions](#property-descriptions)<br>
-&emsp;8.1\. [bit_count](#bit_count)<br>
-&emsp;8.2\. [bit_names](#bit_names)<br>
-&emsp;8.3\. [columns](#columns)<br>
-&emsp;8.4\. [editable](#editable)<br>
-&emsp;8.5\. [high_value](#high_value)<br>
-&emsp;8.6\. [names_setting](#names_setting)<br>
-&emsp;8.7\. [names_visible](#names_visible)<br>
-&emsp;8.8\. [unnamed_bits_visible](#unnamed_bits_visible)<br>
-&emsp;8.9\. [value](#value)<br>
-9\. [Method Descriptions](#method-descriptions)<br>
-&emsp;9.1\. [get_bit_name](#get_bit_name)<br>
-&emsp;9.2\. [get_bit_value](#get_bit_value)<br>
-&emsp;9.3\. [is_bit_mixed](#is_bit_mixed)<br>
-&emsp;9.4\. [set_bit_mixed](#set_bit_mixed)<br>
-&emsp;9.5\. [set_bit_value](#set_bit_value)<br>
-&emsp;9.6\. [show_values](#show_values)<br>
-10\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [bit_toggled(bit_number: `int`, toggled_on: `bool`)](#bit_toggledbit_number-int-toggled_on-bool)<br>
+&emsp;5.2\. [value_changed(value: `int`)](#value_changedvalue-int)<br>
+6\. [Theme Properties](#theme-properties)<br>
+7\. [Property Descriptions](#property-descriptions)<br>
+&emsp;7.1\. [bit_count](#bit_count)<br>
+&emsp;7.2\. [bit_names](#bit_names)<br>
+&emsp;7.3\. [columns](#columns)<br>
+&emsp;7.4\. [editable](#editable)<br>
+&emsp;7.5\. [high_value](#high_value)<br>
+&emsp;7.6\. [names_setting](#names_setting)<br>
+&emsp;7.7\. [names_visible](#names_visible)<br>
+&emsp;7.8\. [unnamed_bits_visible](#unnamed_bits_visible)<br>
+&emsp;7.9\. [value](#value)<br>
+8\. [Method Descriptions](#method-descriptions)<br>
+&emsp;8.1\. [get_bit_name](#get_bit_name)<br>
+&emsp;8.2\. [get_bit_value](#get_bit_value)<br>
+&emsp;8.3\. [is_bit_mixed](#is_bit_mixed)<br>
+&emsp;8.4\. [set_bit_mixed](#set_bit_mixed)<br>
+&emsp;8.5\. [set_bit_value](#set_bit_value)<br>
+&emsp;8.6\. [show_values](#show_values)<br>
+9\. [Decisions](#decisions)<br>
+10\. [Example](#example)<br>
+11\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -67,45 +68,6 @@ Use `BitmaskEdit` in a menu where the player switches several things on and off 
 - **Languages:** names go through the translations of the game. In languages written from right to left, the cells run from right to left.
 
 Like every control in the scene tree, use it only on the main thread. From another thread, use `call_deferred()`. It works the same on all platforms and on the web.
-
-**GDScript**
-```gdscript
-@onready var targets: BitmaskEdit = $Targets
-
-func _ready() -> void:
-	targets.bit_names = ["Walkers", "Flyers", "Swimmers", "Bosses"]
-	targets.unnamed_bits_visible = false
-	targets.names_visible = true
-	targets.columns = 2
-	targets.value = 5  # Walkers and Swimmers
-	targets.value_changed.connect(_on_targets_value_changed)
-
-func _on_targets_value_changed(value: int) -> void:
-	print(value)  # 7 after a click on Flyers
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    var targets = GetNode<BitmaskEdit>(path: "Targets");
-    targets.BitNames = new[] { "Walkers", "Flyers", "Swimmers", "Bosses" };
-    targets.UnnamedBitsVisible = false;
-    targets.NamesVisible = true;
-    targets.Columns = 2;
-    targets.Value = 5;  // Walkers and Swimmers
-    targets.ValueChanged += OnTargetsValueChanged;
-}
-
-private void OnTargetsValueChanged(long value)
-{
-    GD.Print(value);  // 7 after a click on Flyers
-}
-```
-
-## Tutorials
-
-- [Bit-Flags](Bit-Flags)
 
 ## Properties
 
@@ -271,3 +233,45 @@ Shows bits 1 to 64 of several numbers at once, one number per unit. A bit that i
 | What does a click on a mixed bit do? | It turns the bit on. The next click turns it off. (decided by the agent, 2026-12-19) | Walkers mixed, one click: all towers attack walkers. |
 | Does the signal carry a long list for 128 bits? | No, only `value`. Most masks fit into 64 bits. (decided by the agent, 2026-12-19) | `targets.high_value` in the same function. |
 | Is the cell size a property? | No, a theme constant, as in `SpinBox`. (decided by the agent, 2026-12-19) | `targets.add_theme_constant_override("cell_height", 44)` |
+
+## Example
+
+**GDScript**
+```gdscript
+@onready var targets: BitmaskEdit = $Targets
+
+func _ready() -> void:
+	targets.bit_names = ["Walkers", "Flyers", "Swimmers", "Bosses"]
+	targets.unnamed_bits_visible = false
+	targets.names_visible = true
+	targets.columns = 2
+	targets.value = 5  # Walkers and Swimmers
+	targets.value_changed.connect(_on_targets_value_changed)
+
+func _on_targets_value_changed(value: int) -> void:
+	print(value)  # 7 after a click on Flyers
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    var targets = GetNode<BitmaskEdit>(path: "Targets");
+    targets.BitNames = new[] { "Walkers", "Flyers", "Swimmers", "Bosses" };
+    targets.UnnamedBitsVisible = false;
+    targets.NamesVisible = true;
+    targets.Columns = 2;
+    targets.Value = 5;  // Walkers and Swimmers
+    targets.ValueChanged += OnTargetsValueChanged;
+}
+
+private void OnTargetsValueChanged(long value)
+{
+    GD.Print(value);  // 7 after a click on Flyers
+}
+```
+
+## Guides
+
+- [Node Tags](Node-Tags)
+- [Bit-Flags](Bit-Flags)

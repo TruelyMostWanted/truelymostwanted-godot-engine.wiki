@@ -15,12 +15,13 @@ A pad that calls functions by name.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [calls](#calls)<br>
-&emsp;5.2\. [calls_when_off](#calls_when_off)<br>
-6\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [calls](#calls)<br>
+&emsp;4.2\. [calls_when_off](#calls_when_off)<br>
+5\. [Decisions](#decisions)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -52,6 +53,51 @@ What happens if something is wrong. The other calls of the pad still run in each
 | A call without a name | An error on each press. |
 
 Nothing is called in the editor, and nothing while the pad is outside the scene tree. So a pad that is lit when the scene starts calls nothing, and neither does one that leaves the scene. A function may give the pad other calls or remove it with `queue_free()`: the calls of this press still run to the end. It works the same on all platforms and on the web. Use it from the main thread.
+
+The inspector shows a warning at the node in these cases:
+
+| Warning | Why |
+|---|---|
+| No calls at all | Pressing the pad does nothing. |
+| A call without a name | Nobody can be called. |
+| A name that is not in `application/callables/declared_names` | Often a typing mistake. Not checked while that list is empty. |
+| `calls_when_off` with `toggle_mode` off | These calls never run. |
+
+## Properties
+
+| Version | Type | Name |
+|---|---|---|
+| 0.4.0 | `NamedCalls` | [calls](#calls) = `null` |
+| 0.4.0 | `NamedCalls` | [calls_when_off](#calls_when_off) = `null` |
+
+## Property Descriptions
+
+### calls
+`NamedCalls` **calls**
+
+What the pad calls when it is pressed, or when it goes on with `toggle_mode`. The calls run in their order. Several pads and buttons can share the file. A change counts from the next press on.
+
+On invalid input: `null`, or a file without calls, calls nothing and gives no error. An empty entry in the file is left out.
+
+### calls_when_off
+`NamedCalls` **calls_when_off**
+
+What the pad calls when it goes off: by a second press, by another pad of its `button_group`, or by a script. Only with `toggle_mode`. If it is `null`, the pad goes off and calls nothing.
+
+On invalid input: the same as for `calls`.
+
+## Decisions
+
+| Question | Decision | Example |
+|---|---|---|
+| Why a class of its own, next to `CallableButton`? | A pad has color, MIDI and its settings in a file. Not every button should carry that. (decided by the agent, 2026-12-20) | `pad.midi_note = 36` |
+| Why is a missing function only a warning? | That is how `CallableServer` does it for everyone. The function may come with the next level. (decided by the agent, 2026-12-20) | `CallableServer.has(&"arena/start_wave")` |
+| Why does the second press not run `calls` again, as in `CallableButton`? | "Fog on" at the second press is never wanted. (decided by the agent, 2026-12-20) | `fog.calls_when_off = fog_off` |
+| What if one function should do both? | It gets the pad and asks whether it is lit. Use the same file twice. (decided by the agent, 2026-12-20) | `set_fog(pad.button_pressed)` |
+| Why nothing for holding? | `Pad` does not know when a key or a MIDI note ends. For mouse and finger, the signals `button_down` and `button_up` work. (decided by the agent, 2026-12-20) | `pad.button_up.connect(stop.run)` |
+| How do I read what a function returns? | Not with a pad. A script asks the server. (decided by the agent, 2026-12-20) | `CallableServer.call_named(&"shop/buy", [7])` |
+
+## Example
 
 **GDScript**
 ```gdscript
@@ -95,49 +141,6 @@ private void AddGold(int amount)
 }
 ```
 
-The inspector shows a warning at the node in these cases:
-
-| Warning | Why |
-|---|---|
-| No calls at all | Pressing the pad does nothing. |
-| A call without a name | Nobody can be called. |
-| A name that is not in `application/callables/declared_names` | Often a typing mistake. Not checked while that list is empty. |
-| `calls_when_off` with `toggle_mode` off | These calls never run. |
-
-## Tutorials
+## Guides
 
 - [Action-Boards](Action-Boards)
-
-## Properties
-
-| Version | Type | Name |
-|---|---|---|
-| 0.4.0 | `NamedCalls` | [calls](#calls) = `null` |
-| 0.4.0 | `NamedCalls` | [calls_when_off](#calls_when_off) = `null` |
-
-## Property Descriptions
-
-### calls
-`NamedCalls` **calls**
-
-What the pad calls when it is pressed, or when it goes on with `toggle_mode`. The calls run in their order. Several pads and buttons can share the file. A change counts from the next press on.
-
-On invalid input: `null`, or a file without calls, calls nothing and gives no error. An empty entry in the file is left out.
-
-### calls_when_off
-`NamedCalls` **calls_when_off**
-
-What the pad calls when it goes off: by a second press, by another pad of its `button_group`, or by a script. Only with `toggle_mode`. If it is `null`, the pad goes off and calls nothing.
-
-On invalid input: the same as for `calls`.
-
-## Decisions
-
-| Question | Decision | Example |
-|---|---|---|
-| Why a class of its own, next to `CallableButton`? | A pad has color, MIDI and its settings in a file. Not every button should carry that. (decided by the agent, 2026-12-20) | `pad.midi_note = 36` |
-| Why is a missing function only a warning? | That is how `CallableServer` does it for everyone. The function may come with the next level. (decided by the agent, 2026-12-20) | `CallableServer.has(&"arena/start_wave")` |
-| Why does the second press not run `calls` again, as in `CallableButton`? | "Fog on" at the second press is never wanted. (decided by the agent, 2026-12-20) | `fog.calls_when_off = fog_off` |
-| What if one function should do both? | It gets the pad and asks whether it is lit. Use the same file twice. (decided by the agent, 2026-12-20) | `set_fog(pad.button_pressed)` |
-| Why nothing for holding? | `Pad` does not know when a key or a MIDI note ends. For mouse and finger, the signals `button_down` and `button_up` work. (decided by the agent, 2026-12-20) | `pad.button_up.connect(stop.run)` |
-| How do I read what a function returns? | Not with a pad. A script asks the server. (decided by the agent, 2026-12-20) | `CallableServer.call_named(&"shop/buy", [7])` |

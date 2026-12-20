@@ -15,13 +15,14 @@ A control that shows which series of a chart is which.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Theme Properties](#theme-properties)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [chart](#chart)<br>
-&emsp;6.2\. [vertical](#vertical)<br>
-7\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Theme Properties](#theme-properties)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [chart](#chart)<br>
+&emsp;5.2\. [vertical](#vertical)<br>
+6\. [Decisions](#decisions)<br>
+7\. [Example](#example)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -43,30 +44,6 @@ Put a `ChartLegend` anywhere in the same menu and set its [chart](#chart). It wo
 - **Languages:** titles go through the translations of the game. In languages written from right to left, the entries run that way too.
 
 Like every control in the scene tree, use it only on the main thread. From another thread, use `call_deferred()`. It works the same on all platforms and on the web.
-
-**GDScript**
-```gdscript
-@onready var chart: Chart = $MoneyChart
-@onready var legend: ChartLegend = $Legend
-
-func _ready() -> void:
-	legend.chart = chart
-	legend.vertical = true
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    var legend = GetNode<ChartLegend>(path: "Legend");
-    legend.Chart = GetNode<Chart>(path: "MoneyChart");
-    legend.Vertical = true;
-}
-```
-
-## Tutorials
-
-- [Charts](Charts)
 
 ## Properties
 
@@ -107,3 +84,29 @@ If `true`, the entries stand below each other, otherwise next to each other. Ent
 |---|---|---|
 | Why an own control? | You place it where the menu has room, or leave it out. (decided by the agent, 2026-12-20) | Below the chart on a phone, beside it on a screen. |
 | What if a series has no title? | It has no entry. A helper line needs none. (decided by the agent, 2026-12-20) | `target.title = ""` |
+
+## Example
+
+**GDScript**
+```gdscript
+@onready var chart: Chart = $MoneyChart
+@onready var legend: ChartLegend = $Legend
+
+func _ready() -> void:
+	legend.chart = chart
+	legend.vertical = true
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    var legend = GetNode<ChartLegend>(path: "Legend");
+    legend.Chart = GetNode<Chart>(path: "MoneyChart");
+    legend.Vertical = true;
+}
+```
+
+## Guides
+
+- [Charts](Charts)
