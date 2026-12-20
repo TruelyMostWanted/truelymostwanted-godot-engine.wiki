@@ -84,18 +84,18 @@ public override void _Ready()
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `AudioStreamTransition` | [default_transition](#default_transition) | `null` |
-| `AudioStreamTransitionRule[]` | [rules](#rules) | `[]` |
+| 0.4.0 | `AudioStreamTransition` | [default_transition](#default_transition) = `null` |
+| 0.4.0 | `AudioStreamTransitionRule[]` | [rules](#rules) = `[]` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [add_rule](#add_rule)(rule: `AudioStreamTransitionRule`) |
-| `AudioStreamTransitionRule` | [find_rule](#find_rule)(from: `AudioStream`, to: `AudioStream`) const |
-| `void` | [remove_rule](#remove_rule)(index: `int`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `void` | [add_rule](#add_rule)(rule: `AudioStreamTransitionRule`) |
+| 0.4.0 | `AudioStreamTransitionRule` | [find_rule](#find_rule)(from: `AudioStream`, to: `AudioStream`) const |
+| 0.4.0 | `void` | [remove_rule](#remove_rule)(index: `int`) |
 
 ## Property Descriptions
 

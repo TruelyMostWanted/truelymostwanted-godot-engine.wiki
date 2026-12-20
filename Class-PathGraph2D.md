@@ -85,18 +85,18 @@ The Scene dock shows a warning at the node in these cases:
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `WaypointGraph2D` | [graph](#graph) | `null` |
+| 0.4.0 | `WaypointGraph2D` | [graph](#graph) = `null` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `AStar2D` | [get_astar](#get_astar)() const |
-| `PackedVector2Array` | [get_global_path](#get_global_path)(from: `Vector2`, to: `Vector2`, allow_partial_path: `bool` = `false`) const |
-| `bool` | [is_point_disabled](#is_point_disabled)(id: `int`) const |
-| `void` | [set_point_disabled](#set_point_disabled)(id: `int`, disabled: `bool` = `true`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `AStar2D` | [get_astar](#get_astar)() const |
+| 0.4.0 | `PackedVector2Array` | [get_global_path](#get_global_path)(from: `Vector2`, to: `Vector2`, allow_partial_path: `bool` = `false`) const |
+| 0.4.0 | `bool` | [is_point_disabled](#is_point_disabled)(id: `int`) const |
+| 0.4.0 | `void` | [set_point_disabled](#set_point_disabled)(id: `int`, disabled: `bool` = `true`) |
 
 ## Property Descriptions
 

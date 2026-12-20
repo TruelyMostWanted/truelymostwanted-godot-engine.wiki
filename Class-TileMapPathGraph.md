@@ -137,36 +137,36 @@ cells.PathGraphNeighbors = exits;
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `TileMapPathGraphOptions` | [options](#options) |  |
+| 0.1.0 | `TileMapPathGraphOptions` | [options](#options) |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `float` | [_get_cell_cost](#_get_cell_cost)(cell: `Vector2i`, tile_data: `TileData`) virtual const |
-| `bool` | [_is_cell_blocked](#_is_cell_blocked)(cell: `Vector2i`, tile_data: `TileData`) virtual const |
-| `int` | [cell_to_point_id](#cell_to_point_id)(cell: `Vector2i`) static |
-| `TileMapPathGraph` | [create](#create)(layer: `TileMapLayer`, options: `TileMapPathGraphOptions` = `null`) static |
-| `void` | [draw_debug](#draw_debug)(canvas_item: `RID`, cells: `Rect2i` = `Rect2i(0, 0, 0, 0)`, blocked_color: `Color` = `Color(1, 0.1, 0.1, 0.6)`, cost_color: `Color` = `Color(1, 0.8, 0, 0.5)`, walkable_color: `Color` = `Color(0.2, 0.9, 0.3, 0.25)`) const |
-| `AStar2D` | [get_astar](#get_astar)() const |
-| `AStarGrid2D` | [get_astar_grid](#get_astar_grid)() const |
-| `Backend` | [get_backend](#get_backend)() const |
-| `TileSet.CellNeighbor` | [get_bit_neighbor](#get_bit_neighbor)(bit: `Neighbors`) const |
-| `float` | [get_cell_cost](#get_cell_cost)(cell: `Vector2i`) const |
-| `Neighbors` | [get_cell_neighbors](#get_cell_neighbors)(cell: `Vector2i`) const |
-| `Vector2i[]` | [get_cell_path](#get_cell_path)(from: `Vector2i`, to: `Vector2i`, allow_partial_path: `bool` = `false`) |
-| `TileMapLayer` | [get_layer](#get_layer)() const |
-| `Neighbors` | [get_neighbor_bit](#get_neighbor_bit)(neighbor: `TileSet.CellNeighbor`) const |
-| `PackedVector2Array` | [get_point_path](#get_point_path)(from: `Vector2i`, to: `Vector2i`, allow_partial_path: `bool` = `false`) |
-| `Rect2i` | [get_region](#get_region)() const |
-| `bool` | [is_cell_blocked](#is_cell_blocked)(cell: `Vector2i`) const |
-| `Vector2i` | [point_id_to_cell](#point_id_to_cell)(id: `int`) static |
-| `void` | [set_cell_neighbors](#set_cell_neighbors)(cell: `Vector2i`, neighbors: `Neighbors`) |
-| `void` | [set_layer](#set_layer)(layer: `TileMapLayer`) |
-| `Error` | [update_all](#update_all)() |
-| `void` | [update_cells](#update_cells)(cells: `Vector2i[]`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `float` | [_get_cell_cost](#_get_cell_cost)(cell: `Vector2i`, tile_data: `TileData`) virtual const |
+| 0.1.0 | `bool` | [_is_cell_blocked](#_is_cell_blocked)(cell: `Vector2i`, tile_data: `TileData`) virtual const |
+| 0.1.0 | `int` | [cell_to_point_id](#cell_to_point_id)(cell: `Vector2i`) static |
+| 0.1.0 | `TileMapPathGraph` | [create](#create)(layer: `TileMapLayer`, options: `TileMapPathGraphOptions` = `null`) static |
+| 0.1.0 | `void` | [draw_debug](#draw_debug)(canvas_item: `RID`, cells: `Rect2i` = `Rect2i(0, 0, 0, 0)`, blocked_color: `Color` = `Color(1, 0.1, 0.1, 0.6)`, cost_color: `Color` = `Color(1, 0.8, 0, 0.5)`, walkable_color: `Color` = `Color(0.2, 0.9, 0.3, 0.25)`) const |
+| 0.1.0 | `AStar2D` | [get_astar](#get_astar)() const |
+| 0.1.0 | `AStarGrid2D` | [get_astar_grid](#get_astar_grid)() const |
+| 0.1.0 | `Backend` | [get_backend](#get_backend)() const |
+| 0.1.0 | `TileSet.CellNeighbor` | [get_bit_neighbor](#get_bit_neighbor)(bit: `Neighbors`) const |
+| 0.1.0 | `float` | [get_cell_cost](#get_cell_cost)(cell: `Vector2i`) const |
+| 0.1.0 | `Neighbors` | [get_cell_neighbors](#get_cell_neighbors)(cell: `Vector2i`) const |
+| 0.1.0 | `Vector2i[]` | [get_cell_path](#get_cell_path)(from: `Vector2i`, to: `Vector2i`, allow_partial_path: `bool` = `false`) |
+| 0.1.0 | `TileMapLayer` | [get_layer](#get_layer)() const |
+| 0.1.0 | `Neighbors` | [get_neighbor_bit](#get_neighbor_bit)(neighbor: `TileSet.CellNeighbor`) const |
+| 0.1.0 | `PackedVector2Array` | [get_point_path](#get_point_path)(from: `Vector2i`, to: `Vector2i`, allow_partial_path: `bool` = `false`) |
+| 0.1.0 | `Rect2i` | [get_region](#get_region)() const |
+| 0.1.0 | `bool` | [is_cell_blocked](#is_cell_blocked)(cell: `Vector2i`) const |
+| 0.1.0 | `Vector2i` | [point_id_to_cell](#point_id_to_cell)(id: `int`) static |
+| 0.1.0 | `void` | [set_cell_neighbors](#set_cell_neighbors)(cell: `Vector2i`, neighbors: `Neighbors`) |
+| 0.1.0 | `void` | [set_layer](#set_layer)(layer: `TileMapLayer`) |
+| 0.1.0 | `Error` | [update_all](#update_all)() |
+| 0.1.0 | `void` | [update_cells](#update_cells)(cells: `Vector2i[]`) |
 
 ## Signals
 
@@ -178,27 +178,27 @@ Emitted after `update_all()`, `update_cells()` and `set_cell_neighbors()`, for e
 
 ### enum Backend
 
-| Constant | Value | Description |
-|---|---|---|
-| `BACKEND_GRID` | 0 | [AStarGrid2D](https://docs.godotengine.org/en/stable/classes/class_astargrid2d.html): square maps and isometric maps with a diamond layout. Compact and contiguous in memory. |
-| `BACKEND_GRAPH` | 1 | [AStar2D](https://docs.godotengine.org/en/stable/classes/class_astar2d.html) with the neighbors of the [TileSet](Class-TileSet) layout: stacked and stairs isometric, half-offset square and hexagon maps. |
-| `BACKEND_MAX` | 2 | Represents the size of the `Backend` enum. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `BACKEND_GRID` | 0 | [AStarGrid2D](https://docs.godotengine.org/en/stable/classes/class_astargrid2d.html): square maps and isometric maps with a diamond layout. Compact and contiguous in memory. |
+| 0.1.0 | `BACKEND_GRAPH` | 1 | [AStar2D](https://docs.godotengine.org/en/stable/classes/class_astar2d.html) with the neighbors of the [TileSet](Class-TileSet) layout: stacked and stairs isometric, half-offset square and hexagon maps. |
+| 0.1.0 | `BACKEND_MAX` | 2 | Represents the size of the `Backend` enum. |
 
 ### enum Neighbors
 
 Flags, a bitfield. A cell mask: the neighbors a cell can be left towards. Bit `i` is the `i`-th existing neighbor of the tile shape in [TileSet](Class-TileSet) `CellNeighbor` order. Square and diamond isometric tiles have 8 neighbors (4 sides, 4 corners), half-offset square and hexagon tiles 6 sides.
 
-| Constant | Value | Description |
-|---|---|---|
-| `NEIGHBOR_0` | 1 | The first existing neighbor of the tile shape in `TileSet.CellNeighbor` order (square tiles: right). |
-| `NEIGHBOR_1` | 2 | The second existing neighbor of the tile shape (square tiles: bottom right corner). |
-| `NEIGHBOR_2` | 4 | The third existing neighbor of the tile shape (square tiles: bottom). |
-| `NEIGHBOR_3` | 8 | The fourth existing neighbor of the tile shape (square tiles: bottom left corner). |
-| `NEIGHBOR_4` | 16 | The fifth existing neighbor of the tile shape (square tiles: left). |
-| `NEIGHBOR_5` | 32 | The sixth existing neighbor of the tile shape (square tiles: top left corner). |
-| `NEIGHBOR_6` | 64 | The seventh existing neighbor of the tile shape (square tiles: top). Unused by half-offset square and hexagon tiles. |
-| `NEIGHBOR_7` | 128 | The eighth existing neighbor of the tile shape (square tiles: top right corner). Unused by half-offset square and hexagon tiles. |
-| `NEIGHBORS_ALL` | 255 | All neighbors, the default of every cell. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `NEIGHBOR_0` | 1 | The first existing neighbor of the tile shape in `TileSet.CellNeighbor` order (square tiles: right). |
+| 0.1.0 | `NEIGHBOR_1` | 2 | The second existing neighbor of the tile shape (square tiles: bottom right corner). |
+| 0.1.0 | `NEIGHBOR_2` | 4 | The third existing neighbor of the tile shape (square tiles: bottom). |
+| 0.1.0 | `NEIGHBOR_3` | 8 | The fourth existing neighbor of the tile shape (square tiles: bottom left corner). |
+| 0.1.0 | `NEIGHBOR_4` | 16 | The fifth existing neighbor of the tile shape (square tiles: left). |
+| 0.1.0 | `NEIGHBOR_5` | 32 | The sixth existing neighbor of the tile shape (square tiles: top left corner). |
+| 0.1.0 | `NEIGHBOR_6` | 64 | The seventh existing neighbor of the tile shape (square tiles: top). Unused by half-offset square and hexagon tiles. |
+| 0.1.0 | `NEIGHBOR_7` | 128 | The eighth existing neighbor of the tile shape (square tiles: top right corner). Unused by half-offset square and hexagon tiles. |
+| 0.1.0 | `NEIGHBORS_ALL` | 255 | All neighbors, the default of every cell. |
 
 In C#: `TileMapPathGraph.Neighbors.Neighbor0` ... `Neighbor7`, `TileMapPathGraph.Neighbors.NeighborsAll`.
 

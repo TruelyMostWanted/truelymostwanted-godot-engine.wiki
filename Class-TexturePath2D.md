@@ -85,10 +85,10 @@ None of them prints an error. Call it from the main thread. It works the same on
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `float` | [autoscroll](#autoscroll) | `0.0` |
-| `float` | [scroll_offset](#scroll_offset) | `0.0` |
+| 0.4.0 | `float` | [autoscroll](#autoscroll) = `0.0` |
+| 0.4.0 | `float` | [scroll_offset](#scroll_offset) = `0.0` |
 
 ## Property Descriptions
 

@@ -11,14 +11,14 @@ Animates values and runs steps one after the other from a script. This page list
 &emsp;1.1\. [Responsibility](#responsibility)<br>
 &emsp;1.2\. [Description](#description)<br>
 &emsp;1.3\. [Tutorials](#tutorials)<br>
-&emsp;1.4\. [Methods](#methods)<br>
-2\. [Method Descriptions](#method-descriptions)<br>
-&emsp;2.1\. [tween_transition_screen](#tween_transition_screen)<br>
-3\. [Decisions](#decisions)<br>
-&emsp;3.1\. [Why a step of the tween, and not only a call?](#why-a-step-of-the-tween-and-not-only-a-call)<br>
-&emsp;3.2\. [Why is it called tween_transition_screen?](#why-is-it-called-tween_transition_screen)<br>
-&emsp;3.3\. [Why is an empty path allowed here?](#why-is-an-empty-path-allowed-here)<br>
-&emsp;3.4\. [Do speed and easing of the tween change the transition?](#do-speed-and-easing-of-the-tween-change-the-transition)
+2\. [Methods](#methods)<br>
+3\. [Method Descriptions](#method-descriptions)<br>
+&emsp;3.1\. [tween_transition_screen](#tween_transition_screen)<br>
+4\. [Decisions](#decisions)<br>
+&emsp;4.1\. [Why a step of the tween, and not only a call?](#why-a-step-of-the-tween-and-not-only-a-call)<br>
+&emsp;4.2\. [Why is it called tween_transition_screen?](#why-is-it-called-tween_transition_screen)<br>
+&emsp;4.3\. [Why is an empty path allowed here?](#why-is-an-empty-path-allowed-here)<br>
+&emsp;4.4\. [Do speed and easing of the tween change the transition?](#do-speed-and-easing-of-the-tween-change-the-transition)
 <!-- /toc -->
 
 ## Planned changes
@@ -61,11 +61,11 @@ Use `get_tree().create_tween()` when steps follow the scene change. A tween made
 
 - [Tween Transitions](Tween-Transitions)
 
-### Methods
+## Methods
 
-| Return | Signature |
-|---|---|
-| [TransitionScreenTweener](Class-TransitionScreenTweener) | [tween_transition_screen](#tween_transition_screen)(path: `String` = "", transition_scene: `PackedScene` = null) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | [TransitionScreenTweener](Class-TransitionScreenTweener) | [tween_transition_screen](#tween_transition_screen)(path: `String` = "", transition_scene: `PackedScene` = null) |
 
 ## Method Descriptions
 

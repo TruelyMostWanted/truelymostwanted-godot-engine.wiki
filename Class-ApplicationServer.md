@@ -103,9 +103,9 @@ The server lives longer than a scene. In C#, disconnect in `_ExitTree()` as abov
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `bool` | [is_application_in_background](#is_application_in_background)() const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `bool` | [is_application_in_background](#is_application_in_background)() const |
 
 ## Signals
 

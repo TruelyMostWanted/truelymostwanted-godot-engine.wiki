@@ -17,26 +17,29 @@ Base class for all scene objects.
 1\. [Description](#description)<br>
 2\. [Planned changes](#planned-changes)<br>
 &emsp;2.1\. [Responsibility](#responsibility)<br>
-&emsp;2.2\. [node_tags](#node_tags)<br>
-&emsp;2.3\. [get_node_tag_mask](#get_node_tag_mask)<br>
-&emsp;2.4\. [get_node_tag_names](#get_node_tag_names)<br>
-&emsp;2.5\. [has_all_node_tags](#has_all_node_tags)<br>
-&emsp;2.6\. [has_any_node_tag](#has_any_node_tag)<br>
-&emsp;2.7\. [has_node_tag](#has_node_tag)<br>
-&emsp;2.8\. [set_node_tag](#set_node_tag)<br>
-&emsp;2.9\. [Why not simply `tags` and `has_tag()`?](#why-not-simply-tags-and-has_tag)<br>
-&emsp;2.10\. [Why does no tag match nothing?](#why-does-no-tag-match-nothing)<br>
-&emsp;2.11\. [Why is there no class for the names?](#why-is-there-no-class-for-the-names)<br>
-&emsp;2.12\. [Why `ulong` in C#?](#why-ulong-in-c)<br>
+&emsp;2.2\. [Why not simply `tags` and `has_tag()`?](#why-not-simply-tags-and-has_tag)<br>
+&emsp;2.3\. [Why does no tag match nothing?](#why-does-no-tag-match-nothing)<br>
+&emsp;2.4\. [Why is there no class for the names?](#why-is-there-no-class-for-the-names)<br>
+&emsp;2.5\. [Why `ulong` in C#?](#why-ulong-in-c)<br>
 3\. [Tutorials](#tutorials)<br>
-4\. [Enumerations](#enumerations)<br>
-&emsp;4.1\. [enum NodeTableMode](#enum-nodetablemode)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [create_node_table](#create_node_table)<br>
-&emsp;5.2\. [apply_node_table](#apply_node_table)<br>
-6\. [C# additions](#c-additions)<br>
-&emsp;6.1\. [GetChildren&lt;T&gt;](#getchildrenlttgt)<br>
-&emsp;6.2\. [FindChildren&lt;T&gt;](#findchildrenlttgt)
+4\. [Properties](#properties)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [node_tags](#node_tags)<br>
+6\. [Methods](#methods)<br>
+7\. [Enumerations](#enumerations)<br>
+&emsp;7.1\. [enum NodeTableMode](#enum-nodetablemode)<br>
+8\. [Method Descriptions](#method-descriptions)<br>
+&emsp;8.1\. [create_node_table](#create_node_table)<br>
+&emsp;8.2\. [apply_node_table](#apply_node_table)<br>
+&emsp;8.3\. [get_node_tag_mask](#get_node_tag_mask)<br>
+&emsp;8.4\. [get_node_tag_names](#get_node_tag_names)<br>
+&emsp;8.5\. [has_all_node_tags](#has_all_node_tags)<br>
+&emsp;8.6\. [has_any_node_tag](#has_any_node_tag)<br>
+&emsp;8.7\. [has_node_tag](#has_node_tag)<br>
+&emsp;8.8\. [set_node_tag](#set_node_tag)<br>
+9\. [C# additions](#c-additions)<br>
+&emsp;9.1\. [GetChildren&lt;T&gt;](#getchildrenlttgt)<br>
+&emsp;9.2\. [FindChildren&lt;T&gt;](#findchildrenlttgt)
 <!-- /toc -->
 
 ## Description
@@ -51,6 +54,8 @@ This engine adds `create_node_table()` and `apply_node_table()` (a table of chil
 > **FEATURE:** [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922)
 
 Every node can carry up to 64 named tags, next to its groups. See the guide [Node Tags](Node-Tags).
+
+Members: [node_tags](#node_tags), [get_node_tag_mask](#get_node_tag_mask), [get_node_tag_names](#get_node_tag_names), [has_all_node_tags](#has_all_node_tags), [has_any_node_tag](#has_any_node_tag), [has_node_tag](#has_node_tag), [set_node_tag](#set_node_tag).
 
 ### Responsibility
 
@@ -86,19 +91,6 @@ public partial class FireTower : Node2D
 }
 ```
 
-| Type | Name | Default |
-|---|---|---|
-| `int` | [node_tags](#node_tags) | `0` |
-
-| Return | Signature |
-|---|---|
-| `int` | [get_node_tag_mask](#get_node_tag_mask)(names: `PackedStringArray`) static |
-| `PackedStringArray` | [get_node_tag_names](#get_node_tag_names)(mask: `int`) static |
-| `bool` | [has_all_node_tags](#has_all_node_tags)(mask: `int`) const |
-| `bool` | [has_any_node_tag](#has_any_node_tag)(mask: `int`) const |
-| `bool` | [has_node_tag](#has_node_tag)(name: `StringName`) const |
-| `void` | [set_node_tag](#set_node_tag)(name: `StringName`, enabled: `bool`) |
-
 | New name for script fields | Language |
 |---|---|
 | `@export_flags_node_tags` | GDScript, for an `int` |
@@ -106,84 +98,6 @@ public partial class FireTower : Node2D
 | `PROPERTY_HINT_LAYERS_NODE_TAGS` | `_get_property_list()` and GDExtension |
 
 As with groups, use these members on the main thread, or on the thread that works on a node outside the tree. The two static methods work on every thread. Everything is the same on the web.
-
-### node_tags
-`int` **node_tags** = `0`
-- `void set_node_tags(value: int)`
-- `int get_node_tags()`
-
-All tags of this node as one number. Tag 1 is the value 1, tag 2 is 2, tag 3 is 4, tag 4 is 8 and so on up to tag 64. In C# it is a `ulong`.
-
-- `0` means no tags. It is not saved, so old scenes stay as they are.
-- Duplicating the node, changing its type and placing its scene keep the tags.
-- A scene that inherits and changes one tag saves the whole number. A tag added to the base scene later does not arrive there.
-- With tag 64 the number is negative in GDScript and in the scene file. All checks still work.
-
-- Children do not get the tags of their parent.
-
-On invalid input: every whole number is valid. A bit without a name is kept.
-
-### get_node_tag_mask
-`int` **get_node_tag_mask**(names: `PackedStringArray`) static
-
-Turns names into one number for `has_any_node_tag()`, `has_all_node_tags()` and the lists of [SceneTree](Class-SceneTree#get_nodes_with_any_tag). An empty list gives `0`.
-
-On invalid input: one unknown name gives an error with that name, and the result is `0`. The other names do not count either, so a tower with a typing mistake waits and does not hit the wrong ones.
-
-```gdscript
-var targets := Node.get_node_tag_mask(["flying", "burning"])  # 2 + 4 = 6
-```
-
-```csharp
-ulong targets = Node.GetNodeTagMask(names: new[] { "flying", "burning" });  // 2 + 4 = 6
-```
-
-### get_node_tag_names
-`PackedStringArray` **get_node_tag_names**(mask: `int`) static
-
-Turns a number back into names, in the order of the project settings. `0` gives an empty list. Use it for save games and debug texts.
-
-On invalid input: a tag without a name is left out, with a warning.
-
-```gdscript
-print(Node.get_node_tag_names(bat.node_tags))  # ["enemy", "flying"]
-```
-
-```csharp
-GD.Print(string.Join(separator: ", ", value: Node.GetNodeTagNames(mask: bat.NodeTags)));  // enemy, flying
-```
-
-### has_all_node_tags
-`bool` **has_all_node_tags**(mask: `int`) const
-
-`true` if the node has every tag in `mask`. It may have more.
-
-On invalid input: with `0` the answer is `false`, without an error.
-
-### has_any_node_tag
-`bool` **has_any_node_tag**(mask: `int`) const
-
-`true` if the node has at least one tag in `mask`.
-
-On invalid input: with `0` the answer is `false`, without an error.
-
-### has_node_tag
-`bool` **has_node_tag**(name: `StringName`) const
-
-`true` if the node has the tag. Upper and lower case count, as in group names. The script editor offers the names.
-
-On invalid input: an unknown or empty name gives `false` and this error:
-
-```
-Node tag "bos" does not exist. Add it in Project Settings > Layer Names > Node Tags.
-```
-
-### set_node_tag
-`void` **set_node_tag**(name: `StringName`, enabled: `bool`)
-
-Adds the tag, or removes it with `enabled = false`. The other tags stay. The next check and the next list know the change.
-
-On invalid input: an unknown or empty name changes nothing, with the same error as `has_node_tag()`. Adding a tag twice, or removing one that is not there, does nothing.
 
 ### Why not simply `tags` and `has_tag()`?
 
@@ -221,16 +135,57 @@ ulong right = 1UL << 39; // tag 40
 - [Guide: Children-of-a-Type](Children-of-a-Type)
 - [Guide: Node-Tables](Node-Tables)
 
+## Properties
+
+| Version | Type | Name |
+|---|---|---|
+| 0.4.0 | `int` | [node_tags](#node_tags) = `0` |
+
+## Property Descriptions
+
+### node_tags
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922)
+
+`int` **node_tags** = `0`
+- `void set_node_tags(value: int)`
+- `int get_node_tags()`
+
+All tags of this node as one number. Tag 1 is the value 1, tag 2 is 2, tag 3 is 4, tag 4 is 8 and so on up to tag 64. In C# it is a `ulong`.
+
+- `0` means no tags. It is not saved, so old scenes stay as they are.
+- Duplicating the node, changing its type and placing its scene keep the tags.
+- A scene that inherits and changes one tag saves the whole number. A tag added to the base scene later does not arrive there.
+- With tag 64 the number is negative in GDScript and in the scene file. All checks still work.
+
+- Children do not get the tags of their parent.
+
+On invalid input: every whole number is valid. A bit without a name is kept.
+
+## Methods
+
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `int` | [get_node_tag_mask](#get_node_tag_mask)(names: `PackedStringArray`) static |
+| 0.4.0 | `PackedStringArray` | [get_node_tag_names](#get_node_tag_names)(mask: `int`) static |
+| 0.4.0 | `bool` | [has_all_node_tags](#has_all_node_tags)(mask: `int`) const |
+| 0.4.0 | `bool` | [has_any_node_tag](#has_any_node_tag)(mask: `int`) const |
+| 0.4.0 | `bool` | [has_node_tag](#has_node_tag)(name: `StringName`) const |
+| 0.4.0 | `void` | [set_node_tag](#set_node_tag)(name: `StringName`, enabled: `bool`) |
+
 ## Enumerations
 
 ### enum NodeTableMode
 
-| Constant | Value | Description |
-|---|---|---|
-| `NODE_TABLE_CHILDREN` | 0 | One row per child of the node. |
-| `NODE_TABLE_DESCENDANTS` | 1 | One row per descendant of the node, in tree order. |
-| `NODE_TABLE_SELF_AND_CHILDREN` | 2 | One row for the node itself, then one per child. |
-| `NODE_TABLE_SELF_AND_DESCENDANTS` | 3 | One row for the node itself, then one per descendant, in tree order. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.4.0 | `NODE_TABLE_CHILDREN` | 0 | One row per child of the node. |
+| 0.4.0 | `NODE_TABLE_DESCENDANTS` | 1 | One row per descendant of the node, in tree order. |
+| 0.4.0 | `NODE_TABLE_SELF_AND_CHILDREN` | 2 | One row for the node itself, then one per child. |
+| 0.4.0 | `NODE_TABLE_SELF_AND_DESCENDANTS` | 3 | One row for the node itself, then one per descendant, in tree order. |
 
 ## Method Descriptions
 
@@ -243,6 +198,104 @@ Creates a table of this node's children or descendants: one row per node, the fi
 `Error` **apply_node_table**(table: `DataTable`)
 
 Writes the changed cells of a node table back to the nodes, finding each row's node by its `node_path` from this node. Same as `table.apply_to_nodes(self)`.
+
+### get_node_tag_mask
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922)
+
+`int` **get_node_tag_mask**(names: `PackedStringArray`) static
+
+Turns names into one number for `has_any_node_tag()`, `has_all_node_tags()` and the lists of [SceneTree](Class-SceneTree#get_nodes_with_any_tag). An empty list gives `0`.
+
+On invalid input: one unknown name gives an error with that name, and the result is `0`. The other names do not count either, so a tower with a typing mistake waits and does not hit the wrong ones.
+
+```gdscript
+var targets := Node.get_node_tag_mask(["flying", "burning"])  # 2 + 4 = 6
+```
+
+```csharp
+ulong targets = Node.GetNodeTagMask(names: new[] { "flying", "burning" });  // 2 + 4 = 6
+```
+
+### get_node_tag_names
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922)
+
+`PackedStringArray` **get_node_tag_names**(mask: `int`) static
+
+Turns a number back into names, in the order of the project settings. `0` gives an empty list. Use it for save games and debug texts.
+
+On invalid input: a tag without a name is left out, with a warning.
+
+```gdscript
+print(Node.get_node_tag_names(bat.node_tags))  # ["enemy", "flying"]
+```
+
+```csharp
+GD.Print(string.Join(separator: ", ", value: Node.GetNodeTagNames(mask: bat.NodeTags)));  // enemy, flying
+```
+
+### has_all_node_tags
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922)
+
+`bool` **has_all_node_tags**(mask: `int`) const
+
+`true` if the node has every tag in `mask`. It may have more.
+
+On invalid input: with `0` the answer is `false`, without an error.
+
+### has_any_node_tag
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922)
+
+`bool` **has_any_node_tag**(mask: `int`) const
+
+`true` if the node has at least one tag in `mask`.
+
+On invalid input: with `0` the answer is `false`, without an error.
+
+### has_node_tag
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922)
+
+`bool` **has_node_tag**(name: `StringName`) const
+
+`true` if the node has the tag. Upper and lower case count, as in group names. The script editor offers the names.
+
+On invalid input: an unknown or empty name gives `false` and this error:
+
+```
+Node tag "bos" does not exist. Add it in Project Settings > Layer Names > Node Tags.
+```
+
+### set_node_tag
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922)
+
+`void` **set_node_tag**(name: `StringName`, enabled: `bool`)
+
+Adds the tag, or removes it with `enabled = false`. The other tags stay. The next check and the next list know the change.
+
+On invalid input: an unknown or empty name changes nothing, with the same error as `has_node_tag()`. Adding a tag twice, or removing one that is not there, does nothing.
 
 ## C# additions
 

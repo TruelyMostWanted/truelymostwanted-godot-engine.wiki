@@ -99,19 +99,19 @@ In C#, every call that changes a read-only array throws `InvalidOperationExcepti
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Variant` | [dequeue](#dequeue)() |
-| `void` | [enqueue](#enqueue)(value: `Variant`) |
-| `Variant` | [heap_peek](#heap_peek)() const |
-| `Variant` | [heap_pop](#heap_pop)() |
-| `Variant` | [heap_pop_custom](#heap_pop_custom)(func: `Callable`) |
-| `void` | [heap_push](#heap_push)(value: `Variant`) |
-| `void` | [heap_push_custom](#heap_push_custom)(value: `Variant`, func: `Callable`) |
-| `int` | [insert_sorted](#insert_sorted)(value: `Variant`) |
-| `int` | [insert_sorted_custom](#insert_sorted_custom)(value: `Variant`, func: `Callable`) |
-| `Variant` | [pop_front](#pop_front)() |
-| `void` | [push_front](#push_front)(value: `Variant`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `Variant` | [dequeue](#dequeue)() |
+| 0.4.0 | `void` | [enqueue](#enqueue)(value: `Variant`) |
+| 0.4.0 | `Variant` | [heap_peek](#heap_peek)() const |
+| 0.4.0 | `Variant` | [heap_pop](#heap_pop)() |
+| 0.4.0 | `Variant` | [heap_pop_custom](#heap_pop_custom)(func: `Callable`) |
+| 0.4.0 | `void` | [heap_push](#heap_push)(value: `Variant`) |
+| 0.4.0 | `void` | [heap_push_custom](#heap_push_custom)(value: `Variant`, func: `Callable`) |
+| 0.4.0 | `int` | [insert_sorted](#insert_sorted)(value: `Variant`) |
+| 0.4.0 | `int` | [insert_sorted_custom](#insert_sorted_custom)(value: `Variant`, func: `Callable`) |
+| 0.4.0 | `Variant` | [pop_front](#pop_front)() |
+| 0.4.0 | `void` | [push_front](#push_front)(value: `Variant`) |
 
 ## Method Descriptions
 

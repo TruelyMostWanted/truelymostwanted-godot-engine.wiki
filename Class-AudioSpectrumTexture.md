@@ -102,36 +102,36 @@ material.SetShaderParameter(param: "audio_texture", value: audioTexture);
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `StringName` | [bus](#bus) | `&"Master"` |
-| `float` | [fall_time](#fall_time) | `0.3` |
-| `AudioEffectSpectrumAnalyzer.FFTSize` | [fft_size](#fft_size) | `FFT_SIZE_1024` |
-| `float` | [max_db](#max_db) | `-6.0` |
-| `float` | [max_frequency](#max_frequency) | `16000.0` |
-| `float` | [min_db](#min_db) | `-60.0` |
-| `float` | [min_frequency](#min_frequency) | `20.0` |
-| `DataMode` | [mode](#mode) | `MODE_SPECTRUM` |
-| `NodePath` | [player_path](#player_path) | `NodePath("")` |
-| `float` | [rise_time](#rise_time) | `0.05` |
-| `float` | [waveform_length](#waveform_length) | `0.02` |
-| `int` | [width](#width) | `64` |
+| 0.4.0 | `StringName` | [bus](#bus) = `&"Master"` |
+| 0.4.0 | `float` | [fall_time](#fall_time) = `0.3` |
+| 0.4.0 | `AudioEffectSpectrumAnalyzer.FFTSize` | [fft_size](#fft_size) = `FFT_SIZE_1024` |
+| 0.4.0 | `float` | [max_db](#max_db) = `-6.0` |
+| 0.4.0 | `float` | [max_frequency](#max_frequency) = `16000.0` |
+| 0.4.0 | `float` | [min_db](#min_db) = `-60.0` |
+| 0.4.0 | `float` | [min_frequency](#min_frequency) = `20.0` |
+| 0.4.0 | `DataMode` | [mode](#mode) = `MODE_SPECTRUM` |
+| 0.4.0 | `NodePath` | [player_path](#player_path) = `NodePath("")` |
+| 0.4.0 | `float` | [rise_time](#rise_time) = `0.05` |
+| 0.4.0 | `float` | [waveform_length](#waveform_length) = `0.02` |
+| 0.4.0 | `int` | [width](#width) = `64` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Node` | [get_player](#get_player)() const |
-| `void` | [set_player](#set_player)(player: `Node`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `Node` | [get_player](#get_player)() const |
+| 0.4.0 | `void` | [set_player](#set_player)(player: `Node`) |
 
 ## Enumerations
 
 ### enum DataMode
 
-| Constant | Value | Description |
-|---|---|---|
-| `MODE_SPECTRUM` | 0 | Each pixel is the loudness of one frequency band, low sounds left. |
-| `MODE_WAVEFORM` | 1 | Each pixel is a sample of the current wave. 0.5 is silence. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.4.0 | `MODE_SPECTRUM` | 0 | Each pixel is the loudness of one frequency band, low sounds left. |
+| 0.4.0 | `MODE_WAVEFORM` | 1 | Each pixel is a sample of the current wave. 0.5 is silence. |
 
 In C#: `AudioSpectrumTexture.DataMode.Spectrum` and `AudioSpectrumTexture.DataMode.Waveform`.
 

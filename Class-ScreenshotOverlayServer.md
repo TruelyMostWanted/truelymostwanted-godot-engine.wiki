@@ -80,37 +80,37 @@ public override void _Ready()
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `Corner` | [corner](#corner) | `CORNER_BOTTOM_LEFT` |
-| `bool` | [enabled](#enabled) | `false` |
-| `Layout` | [layout](#layout) | `LAYOUT_BOX` |
-| `PackedScene` | [scene](#scene) | `null` |
-| `String` | [text](#text) | see [text](#text) |
-| `float` | [text_scale](#text_scale) | `1.0` |
+| 0.4.0 | `Corner` | [corner](#corner) = `CORNER_BOTTOM_LEFT` |
+| 0.4.0 | `bool` | [enabled](#enabled) = `false` |
+| 0.4.0 | `Layout` | [layout](#layout) = `LAYOUT_BOX` |
+| 0.4.0 | `PackedScene` | [scene](#scene) = `null` |
+| 0.4.0 | `String` | [text](#text) = see [text](#text) |
+| 0.4.0 | `float` | [text_scale](#text_scale) = `1.0` |
 
 The project settings `display/screenshots/overlay/corner`, `enabled`, `layout`, `scene`, `text` and `text_scale` are the start values. A script changes only the running game. In the settings, `scene` is the path of a `.tscn` or `.scn` file. It is loaded for the first picture.
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Error` | [draw_overlay](#draw_overlay)(image: `Image`) |
-| `String` | [get_value](#get_value)(name: `String`) const |
-| `void` | [line_remove](#line_remove)(name: `String`) |
-| `void` | [line_remove_all](#line_remove_all)() |
-| `void` | [line_set](#line_set)(name: `String`, value: `Variant`) |
-| `String` | [make_overlay_text](#make_overlay_text)() |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `Error` | [draw_overlay](#draw_overlay)(image: `Image`) |
+| 0.4.0 | `String` | [get_value](#get_value)(name: `String`) const |
+| 0.4.0 | `void` | [line_remove](#line_remove)(name: `String`) |
+| 0.4.0 | `void` | [line_remove_all](#line_remove_all)() |
+| 0.4.0 | `void` | [line_set](#line_set)(name: `String`, value: `Variant`) |
+| 0.4.0 | `String` | [make_overlay_text](#make_overlay_text)() |
 
 ## Enumerations
 
 ### enum Layout
 
-| Constant | Value | Description |
-|---|---|---|
-| `LAYOUT_BOX` | 0 | One value per row. |
-| `LAYOUT_LINE` | 1 | All values from left to right, with ` \| ` between them. |
-| `LAYOUT_MAX` | 2 | Number of values. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.4.0 | `LAYOUT_BOX` | 0 | One value per row. |
+| 0.4.0 | `LAYOUT_LINE` | 1 | All values from left to right, with ` \| ` between them. |
+| 0.4.0 | `LAYOUT_MAX` | 2 | Number of values. |
 
 ## Property Descriptions
 

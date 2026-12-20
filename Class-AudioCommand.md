@@ -114,9 +114,7 @@ AudioMixerServer::get_singleton()->execute(forest);
 
 No new member, and saved files stay as they are. A command can also run on audio players, with [`AudioStreamPlayerServer.execute()`](Class-AudioStreamPlayerServer#execute). `AudioMixerServer.execute()` does the same as before.
 
-| Type | Name | Change |
-|---|---|---|
-| `StringName` | [channel](#channel) | For `AudioStreamPlayerServer`: the name, path or [pattern](Class-AudioStreamPlayerServer#patterns) of the players, such as `Steps`. |
+- **Changed:** [channel](#channel): for `AudioStreamPlayerServer` the name, path or [pattern](Class-AudioStreamPlayerServer#patterns) of the players, such as `Steps`.
 
 What each command does with a player:
 
@@ -140,14 +138,11 @@ A negative `fade_time` acts at once. `loop_mode` is not used, because the stream
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
 > **STATUS:** 🟡 Planned<br>
-> **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/#1589)
+> **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
 
 Two new values, and the three players and three speakers run commands too. Saved files keep their numbers.
 
-| Constant | Value | Description |
-|---|---|---|
-| `COMMAND_RESTART_TRACK` | 20 | Plays the current track again from its start. On a channel: the current queue entry. |
-| `COMMAND_FINISH_TRACK` | 21 | Ends the current track; what comes then is as at its end. On a channel: the next queue entry, as at its end. |
+Constants: `COMMAND_RESTART_TRACK` and `COMMAND_FINISH_TRACK` in [enum Command](#enum-command).
 
 Where each command works. "Error" names the right place in its message, and nothing changes:
 
@@ -172,56 +167,58 @@ Where each command works. "Error" names the right place in its message, and noth
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `StringName` | [channel](#channel) | `&""` |
-| `StringName` | [clip_name](#clip_name) | `&""` |
-| `Command` | [command](#command) | `0` |
-| `StringName` | [command_name](#command_name) | `&""` |
-| `AudioMixerServer.FadeCurve` | [fade_curve](#fade_curve) | `0` |
-| `float` | [fade_time](#fade_time) | `-1.0` |
-| `StringName` | [group](#group) | `&""` |
-| `LoopMode` | [loop_mode](#loop_mode) | `-1` |
-| `float` | [pitch_scale](#pitch_scale) | `1.0` |
-| `float` | [position](#position) | `0.0` |
-| `int` | [queue_index](#queue_index) | `-1` |
-| `String` | [stream_path](#stream_path) | `""` |
-| `float` | [volume_db](#volume_db) | `0.0` |
+| 0.1.0 | `StringName` | [channel](#channel) = `&""` |
+| 0.1.0 | `StringName` | [clip_name](#clip_name) = `&""` |
+| 0.1.0 | `Command` | [command](#command) = `0` |
+| 0.1.0 | `StringName` | [command_name](#command_name) = `&""` |
+| 0.1.0 | `AudioMixerServer.FadeCurve` | [fade_curve](#fade_curve) = `0` |
+| 0.1.0 | `float` | [fade_time](#fade_time) = `-1.0` |
+| 0.1.0 | `StringName` | [group](#group) = `&""` |
+| 0.1.0 | `LoopMode` | [loop_mode](#loop_mode) = `-1` |
+| 0.1.0 | `float` | [pitch_scale](#pitch_scale) = `1.0` |
+| 0.1.0 | `float` | [position](#position) = `0.0` |
+| 0.1.0 | `int` | [queue_index](#queue_index) = `-1` |
+| 0.1.0 | `String` | [stream_path](#stream_path) = `""` |
+| 0.1.0 | `float` | [volume_db](#volume_db) = `0.0` |
 
 ## Enumerations
 
 ### enum Command
 
-| Constant | Value | Description |
-|---|---|---|
-| `COMMAND_PLAY` | 0 | Plays `stream_path` on the channel, or the queue entry at the cursor if `stream_path` is empty. See [`AudioMixerServer.play()`](Class-AudioMixerServer#play). |
-| `COMMAND_STOP` | 1 | Stops the channel. See [`AudioMixerServer.stop()`](Class-AudioMixerServer#stop). |
-| `COMMAND_PAUSE` | 2 | Pauses the channel. See [`AudioMixerServer.pause()`](Class-AudioMixerServer#pause). |
-| `COMMAND_RESUME` | 3 | Resumes a paused channel. See [`AudioMixerServer.resume()`](Class-AudioMixerServer#resume). |
-| `COMMAND_TOGGLE` | 4 | Stops the channel if it is playing, otherwise plays like `COMMAND_PLAY`. Made for soundboard buttons. |
-| `COMMAND_ENQUEUE` | 5 | Adds `stream_path` to the queue of the channel. See [`AudioMixerServer.enqueue()`](Class-AudioMixerServer#enqueue). |
-| `COMMAND_DEQUEUE` | 6 | Removes a queue entry. See [`AudioMixerServer.dequeue()`](Class-AudioMixerServer#dequeue). |
-| `COMMAND_CLEAR` | 7 | Removes all queue entries. See [`AudioMixerServer.clear_queue()`](Class-AudioMixerServer#clear_queue). |
-| `COMMAND_SET_QUEUE_INDEX` | 8 | Moves the queue cursor to `queue_index`. See [`AudioMixerServer.set_queue_index()`](Class-AudioMixerServer#set_queue_index). |
-| `COMMAND_PLAY_NEXT` | 9 | Moves to the next queue entry. See [`AudioMixerServer.play_next()`](Class-AudioMixerServer#play_next). |
-| `COMMAND_PLAY_PREVIOUS` | 10 | Moves to the previous queue entry. See [`AudioMixerServer.play_previous()`](Class-AudioMixerServer#play_previous). |
-| `COMMAND_FADE_IN` | 11 | Fades the channel in. With a `stream_path`, cross-fades to that stream instead (on a silent channel this fades the new stream in). See [`AudioMixerServer.fade_in()`](Class-AudioMixerServer#fade_in). |
-| `COMMAND_FADE_OUT` | 12 | Fades the channel out and stops it. See [`AudioMixerServer.fade_out()`](Class-AudioMixerServer#fade_out). |
-| `COMMAND_CROSS_FADE` | 13 | Cross-fades to `stream_path`. See [`AudioMixerServer.cross_fade()`](Class-AudioMixerServer#cross_fade). |
-| `COMMAND_SET_VOLUME` | 14 | Sets the channel volume to `volume_db`, faded over `fade_time`. See [`AudioMixerServer.set_channel_volume_db()`](Class-AudioMixerServer#set_channel_volume_db). |
-| `COMMAND_SET_PITCH` | 15 | Sets the channel pitch to `pitch_scale`. See [`AudioMixerServer.set_channel_pitch_scale()`](Class-AudioMixerServer#set_channel_pitch_scale). |
-| `COMMAND_SEEK` | 16 | Jumps to `position` in the current stream of the channel. See [`AudioMixerServer.seek()`](Class-AudioMixerServer#seek). |
-| `COMMAND_PLAY_ONE_SHOT` | 17 | Plays `stream_path` once on top of the channel (fire and forget, limited by [`AudioMixerChannel.max_polyphony`](Class-AudioMixerChannel#max_polyphony)). See [`AudioMixerServer.play_one_shot()`](Class-AudioMixerServer#play_one_shot). |
-| `COMMAND_SWITCH_TO_CLIP` | 18 | Switches the [AudioStreamInteractive](https://docs.godotengine.org/en/stable/classes/class_audiostreaminteractive.html) of the channel to `clip_name`. See [`AudioMixerServer.switch_to_clip()`](Class-AudioMixerServer#switch_to_clip). |
-| `COMMAND_STOP_ALL` | 19 | Stops all channels. See [`AudioMixerServer.stop_all()`](Class-AudioMixerServer#stop_all). |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `COMMAND_PLAY` | 0 | Plays `stream_path` on the channel, or the queue entry at the cursor if `stream_path` is empty. See [`AudioMixerServer.play()`](Class-AudioMixerServer#play). |
+| 0.1.0 | `COMMAND_STOP` | 1 | Stops the channel. See [`AudioMixerServer.stop()`](Class-AudioMixerServer#stop). |
+| 0.1.0 | `COMMAND_PAUSE` | 2 | Pauses the channel. See [`AudioMixerServer.pause()`](Class-AudioMixerServer#pause). |
+| 0.1.0 | `COMMAND_RESUME` | 3 | Resumes a paused channel. See [`AudioMixerServer.resume()`](Class-AudioMixerServer#resume). |
+| 0.1.0 | `COMMAND_TOGGLE` | 4 | Stops the channel if it is playing, otherwise plays like `COMMAND_PLAY`. Made for soundboard buttons. |
+| 0.1.0 | `COMMAND_ENQUEUE` | 5 | Adds `stream_path` to the queue of the channel. See [`AudioMixerServer.enqueue()`](Class-AudioMixerServer#enqueue). |
+| 0.1.0 | `COMMAND_DEQUEUE` | 6 | Removes a queue entry. See [`AudioMixerServer.dequeue()`](Class-AudioMixerServer#dequeue). |
+| 0.1.0 | `COMMAND_CLEAR` | 7 | Removes all queue entries. See [`AudioMixerServer.clear_queue()`](Class-AudioMixerServer#clear_queue). |
+| 0.1.0 | `COMMAND_SET_QUEUE_INDEX` | 8 | Moves the queue cursor to `queue_index`. See [`AudioMixerServer.set_queue_index()`](Class-AudioMixerServer#set_queue_index). |
+| 0.1.0 | `COMMAND_PLAY_NEXT` | 9 | Moves to the next queue entry. See [`AudioMixerServer.play_next()`](Class-AudioMixerServer#play_next). |
+| 0.1.0 | `COMMAND_PLAY_PREVIOUS` | 10 | Moves to the previous queue entry. See [`AudioMixerServer.play_previous()`](Class-AudioMixerServer#play_previous). |
+| 0.1.0 | `COMMAND_FADE_IN` | 11 | Fades the channel in. With a `stream_path`, cross-fades to that stream instead (on a silent channel this fades the new stream in). See [`AudioMixerServer.fade_in()`](Class-AudioMixerServer#fade_in). |
+| 0.1.0 | `COMMAND_FADE_OUT` | 12 | Fades the channel out and stops it. See [`AudioMixerServer.fade_out()`](Class-AudioMixerServer#fade_out). |
+| 0.1.0 | `COMMAND_CROSS_FADE` | 13 | Cross-fades to `stream_path`. See [`AudioMixerServer.cross_fade()`](Class-AudioMixerServer#cross_fade). |
+| 0.1.0 | `COMMAND_SET_VOLUME` | 14 | Sets the channel volume to `volume_db`, faded over `fade_time`. See [`AudioMixerServer.set_channel_volume_db()`](Class-AudioMixerServer#set_channel_volume_db). |
+| 0.1.0 | `COMMAND_SET_PITCH` | 15 | Sets the channel pitch to `pitch_scale`. See [`AudioMixerServer.set_channel_pitch_scale()`](Class-AudioMixerServer#set_channel_pitch_scale). |
+| 0.1.0 | `COMMAND_SEEK` | 16 | Jumps to `position` in the current stream of the channel. See [`AudioMixerServer.seek()`](Class-AudioMixerServer#seek). |
+| 0.1.0 | `COMMAND_PLAY_ONE_SHOT` | 17 | Plays `stream_path` once on top of the channel (fire and forget, limited by [`AudioMixerChannel.max_polyphony`](Class-AudioMixerChannel#max_polyphony)). See [`AudioMixerServer.play_one_shot()`](Class-AudioMixerServer#play_one_shot). |
+| 0.1.0 | `COMMAND_SWITCH_TO_CLIP` | 18 | Switches the [AudioStreamInteractive](https://docs.godotengine.org/en/stable/classes/class_audiostreaminteractive.html) of the channel to `clip_name`. See [`AudioMixerServer.switch_to_clip()`](Class-AudioMixerServer#switch_to_clip). |
+| 0.1.0 | `COMMAND_STOP_ALL` | 19 | Stops all channels. See [`AudioMixerServer.stop_all()`](Class-AudioMixerServer#stop_all). |
+| 0.4.0 | `COMMAND_RESTART_TRACK` | 20 | Plays the current track again from its start. On a channel: the current queue entry. |
+| 0.4.0 | `COMMAND_FINISH_TRACK` | 21 | Ends the current track; what comes then is as at its end. On a channel: the next queue entry, as at its end. |
 
 ### enum LoopMode
 
-| Constant | Value | Description |
-|---|---|---|
-| `LOOP_MODE_CHANNEL` | -1 | Keeps the [`AudioMixerChannel.loop_current_entry`](Class-AudioMixerChannel#loop_current_entry) setting of the channel. |
-| `LOOP_MODE_OFF` | 0 | Turns [`AudioMixerChannel.loop_current_entry`](Class-AudioMixerChannel#loop_current_entry) of the channel off. |
-| `LOOP_MODE_ON` | 1 | Turns [`AudioMixerChannel.loop_current_entry`](Class-AudioMixerChannel#loop_current_entry) of the channel on, so the current entry repeats. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `LOOP_MODE_CHANNEL` | -1 | Keeps the [`AudioMixerChannel.loop_current_entry`](Class-AudioMixerChannel#loop_current_entry) setting of the channel. |
+| 0.1.0 | `LOOP_MODE_OFF` | 0 | Turns [`AudioMixerChannel.loop_current_entry`](Class-AudioMixerChannel#loop_current_entry) of the channel off. |
+| 0.1.0 | `LOOP_MODE_ON` | 1 | Turns [`AudioMixerChannel.loop_current_entry`](Class-AudioMixerChannel#loop_current_entry) of the channel on, so the current entry repeats. |
 
 ## Property Descriptions
 

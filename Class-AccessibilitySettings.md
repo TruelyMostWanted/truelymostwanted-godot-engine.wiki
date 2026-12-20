@@ -26,10 +26,11 @@ Settings resource of [AccessibilitySettingsServer](Class-AccessibilitySettingsSe
 &emsp;5.7\. [reduce_motion](#reduce_motion)<br>
 &emsp;5.8\. [reduce_transparency](#reduce_transparency)<br>
 &emsp;5.9\. [speak_focused_controls](#speak_focused_controls)<br>
-&emsp;5.10\. [speech_persona](#speech_persona)<br>
-&emsp;5.11\. [subtitle_scale](#subtitle_scale)<br>
-&emsp;5.12\. [subtitles_enabled](#subtitles_enabled)<br>
-&emsp;5.13\. [ui_scale](#ui_scale)
+&emsp;5.10\. [speak_toasts](#speak_toasts)<br>
+&emsp;5.11\. [speech_persona](#speech_persona)<br>
+&emsp;5.12\. [subtitle_scale](#subtitle_scale)<br>
+&emsp;5.13\. [subtitles_enabled](#subtitles_enabled)<br>
+&emsp;5.14\. [ui_scale](#ui_scale)
 <!-- /toc -->
 
 ## Description
@@ -49,15 +50,8 @@ It can also be used as the project defaults of the domain: save an `Accessibilit
 
 The player can have short messages read aloud.
 
-| Type | Name | Default |
-|---|---|---|
-| `bool` | `speak_toasts` | `false` |
+Members: [speak_toasts](#speak_toasts).
 
-`bool` **speak_toasts** = `false`
-- `void set_speak_toasts(value: bool)`
-- `bool is_speaking_toasts()`
-
-If `true`, [ToastView](Class-ToastView) reads each new toast with [TTSServer](Class-TTSServer) and the persona `speech_persona`: first the title, then the text. It waits until other speech is over, also if the persona interrupts otherwise. A repeated toast is not read again. Nothing is read while a screen reader is active, because that one reads toasts itself. Without a voice on the device nothing happens. No input is invalid.
 
 | Question | Decision |
 |---|---|
@@ -69,21 +63,22 @@ If `true`, [ToastView](Class-ToastView) reads each new toast with [TTSServer](Cl
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `bool` | [captions_enabled](#captions_enabled) | `true` |
-| `int` | [color_scheme](#color_scheme) | `0` |
-| `int` | [colorblind_mode](#colorblind_mode) | `0` |
-| `String` | [custom_color_scheme_path](#custom_color_scheme_path) | `""` |
-| `int` | [focus_outline_width](#focus_outline_width) | `0` |
-| `float` | [font_size_factor](#font_size_factor) | `1.0` |
-| `bool` | [reduce_motion](#reduce_motion) | `false` |
-| `bool` | [reduce_transparency](#reduce_transparency) | `false` |
-| `bool` | [speak_focused_controls](#speak_focused_controls) | `false` |
-| `String` | [speech_persona](#speech_persona) | `""` |
-| `float` | [subtitle_scale](#subtitle_scale) | `1.0` |
-| `bool` | [subtitles_enabled](#subtitles_enabled) | `false` |
-| `float` | [ui_scale](#ui_scale) | `1.0` |
+| 0.1.0 | `bool` | [captions_enabled](#captions_enabled) = `true` |
+| 0.1.0 | `int` | [color_scheme](#color_scheme) = `0` |
+| 0.1.0 | `int` | [colorblind_mode](#colorblind_mode) = `0` |
+| 0.1.0 | `String` | [custom_color_scheme_path](#custom_color_scheme_path) = `""` |
+| 0.1.0 | `int` | [focus_outline_width](#focus_outline_width) = `0` |
+| 0.1.0 | `float` | [font_size_factor](#font_size_factor) = `1.0` |
+| 0.1.0 | `bool` | [reduce_motion](#reduce_motion) = `false` |
+| 0.1.0 | `bool` | [reduce_transparency](#reduce_transparency) = `false` |
+| 0.1.0 | `bool` | [speak_focused_controls](#speak_focused_controls) = `false` |
+| 0.4.0 | `bool` | [speak_toasts](#speak_toasts) = `false` |
+| 0.1.0 | `String` | [speech_persona](#speech_persona) = `""` |
+| 0.1.0 | `float` | [subtitle_scale](#subtitle_scale) = `1.0` |
+| 0.1.0 | `bool` | [subtitles_enabled](#subtitles_enabled) = `false` |
+| 0.1.0 | `float` | [ui_scale](#ui_scale) = `1.0` |
 
 ## Property Descriptions
 
@@ -149,6 +144,19 @@ If `true`, the player wants opaque panels instead of transparent or blurred ones
 - `bool is_speaking_focused_controls()`
 
 If `true`, the control that gets the focus in the root window is spoken with [TTSServer](Class-TTSServer) (see [`AccessibilitySettingsServer.get_control_speech_text()`](Class-AccessibilitySettingsServer#get_control_speech_text)). Skipped while a screen reader is active.
+
+### speak_toasts
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#939](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/939)
+
+`bool` **speak_toasts** = `false`
+- `void set_speak_toasts(value: bool)`
+- `bool is_speaking_toasts()`
+
+If `true`, [ToastView](Class-ToastView) reads each new toast with [TTSServer](Class-TTSServer) and the persona `speech_persona`: first the title, then the text. It waits until other speech is over, also if the persona interrupts otherwise. A repeated toast is not read again. Nothing is read while a screen reader is active, because that one reads toasts itself. Without a voice on the device nothing happens. No input is invalid.
 
 ### speech_persona
 `String` **speech_persona** = `""`

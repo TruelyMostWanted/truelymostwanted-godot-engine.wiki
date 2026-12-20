@@ -109,10 +109,10 @@ The inspector shows a warning at the node in these cases:
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `NamedCalls` | [calls](#calls) | `null` |
-| `NamedCalls` | [calls_when_off](#calls_when_off) | `null` |
+| 0.4.0 | `NamedCalls` | [calls](#calls) = `null` |
+| 0.4.0 | `NamedCalls` | [calls_when_off](#calls_when_off) = `null` |
 
 ## Property Descriptions
 

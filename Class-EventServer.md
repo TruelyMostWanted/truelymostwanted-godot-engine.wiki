@@ -114,16 +114,16 @@ List your names in the project setting `application/events/declared_names`. It i
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Error` | [add_listener](#add_listener)(event: `StringName`, listener: `Callable`, sender: `Object` = null) |
-| `Error` | [add_sender_listener](#add_sender_listener)(sender: `Object`, listener: `Callable`) |
-| `void` | [emit](#emit)(sender: `Object`, event: `StringName`, payload: `Variant` = null) |
-| `bool` | [has_listener](#has_listener)(event: `StringName`, listener: `Callable`, sender: `Object` = null) const |
-| `bool` | [has_sender_listener](#has_sender_listener)(sender: `Object`, listener: `Callable`) const |
-| `int` | [remove_all_listeners](#remove_all_listeners)(object: `Object`) |
-| `bool` | [remove_listener](#remove_listener)(event: `StringName`, listener: `Callable`, sender: `Object` = null) |
-| `bool` | [remove_sender_listener](#remove_sender_listener)(sender: `Object`, listener: `Callable`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `Error` | [add_listener](#add_listener)(event: `StringName`, listener: `Callable`, sender: `Object` = null) |
+| 0.4.0 | `Error` | [add_sender_listener](#add_sender_listener)(sender: `Object`, listener: `Callable`) |
+| 0.4.0 | `void` | [emit](#emit)(sender: `Object`, event: `StringName`, payload: `Variant` = null) |
+| 0.4.0 | `bool` | [has_listener](#has_listener)(event: `StringName`, listener: `Callable`, sender: `Object` = null) const |
+| 0.4.0 | `bool` | [has_sender_listener](#has_sender_listener)(sender: `Object`, listener: `Callable`) const |
+| 0.4.0 | `int` | [remove_all_listeners](#remove_all_listeners)(object: `Object`) |
+| 0.4.0 | `bool` | [remove_listener](#remove_listener)(event: `StringName`, listener: `Callable`, sender: `Object` = null) |
+| 0.4.0 | `bool` | [remove_sender_listener](#remove_sender_listener)(sender: `Object`, listener: `Callable`) |
 
 ## Signals
 
@@ -133,9 +133,9 @@ Emitted for every event, after its listeners. Use it for a log, statistics or ac
 
 ## Constants
 
-| Constant | Value | Description |
-|---|---|---|
-| `MAX_EMIT_DEPTH` | 64 | So many events can run inside each other, when listeners send events themselves. The next one is an error. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.4.0 | `MAX_EMIT_DEPTH` | 64 | So many events can run inside each other, when listeners send events themselves. The next one is an error. |
 
 ## Method Descriptions
 

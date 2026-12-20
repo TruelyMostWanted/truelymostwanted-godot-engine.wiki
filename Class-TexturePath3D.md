@@ -112,20 +112,20 @@ void fragment() {
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `float` | [autoscroll](#autoscroll) | `0.0` |
-| `Color` | [color](#color) | `Color(1, 1, 1, 1)` |
-| `Gradient` | [color_gradient](#color_gradient) | `null` |
-| `Material` | [material](#material) | `null` |
-| `LineBase3D.MeshAlignment` | [mesh_alignment](#mesh_alignment) | `MESH_ALIGNMENT_LOCAL` |
-| `float` | [scroll_offset](#scroll_offset) | `0.0` |
-| `bool` | [shaded](#shaded) | `true` |
-| `Texture2D` | [texture](#texture) | `null` |
-| `float` | [tile_length](#tile_length) | `0.0` |
-| `LineBase3D.TilingMode` | [tiling_mode](#tiling_mode) | `TILING_MODE_STRETCH` |
-| `float` | [width](#width) | `1.0` |
-| `Curve` | [width_curve](#width_curve) | `null` |
+| 0.4.0 | `float` | [autoscroll](#autoscroll) = `0.0` |
+| 0.4.0 | `Color` | [color](#color) = `Color(1, 1, 1, 1)` |
+| 0.4.0 | `Gradient` | [color_gradient](#color_gradient) = `null` |
+| 0.4.0 | `Material` | [material](#material) = `null` |
+| 0.4.0 | `LineBase3D.MeshAlignment` | [mesh_alignment](#mesh_alignment) = `MESH_ALIGNMENT_LOCAL` |
+| 0.4.0 | `float` | [scroll_offset](#scroll_offset) = `0.0` |
+| 0.4.0 | `bool` | [shaded](#shaded) = `true` |
+| 0.4.0 | `Texture2D` | [texture](#texture) = `null` |
+| 0.4.0 | `float` | [tile_length](#tile_length) = `0.0` |
+| 0.4.0 | `LineBase3D.TilingMode` | [tiling_mode](#tiling_mode) = `TILING_MODE_STRETCH` |
+| 0.4.0 | `float` | [width](#width) = `1.0` |
+| 0.4.0 | `Curve` | [width_curve](#width_curve) = `null` |
 
 Every property has a setter `set_<name>()` and a getter `get_<name>()`. The getter of `shaded` is `is_shaded()`.
 

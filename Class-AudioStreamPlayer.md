@@ -192,13 +192,13 @@ music.FinishTrack(); // As at the end of the track.
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
 > **STATUS:** 🟡 Planned<br>
-> **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/#1589)
+> **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
 
 The player runs an [AudioCommand](Class-AudioCommand#commands-on-players-and-speakers) on itself, the same way as [`AudioStreamPlayerServer.execute()`](Class-AudioStreamPlayerServer#execute) does for each player that fits. A radio or a jukebox can then keep its actions as data. Guide: [Audio Commands On Players](Audio-Commands-On-Players).
 
 - **Does:** runs one command, or a list in its order, on this player.
 - **Does not:** find players by a pattern (that is [AudioStreamPlayerServer](Class-AudioStreamPlayerServer)), or run queues and one-shots (that is [AudioMixerServer](Class-AudioMixerServer)).
-- **Data model:** [#1595](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/#1595), `AudioCommand`
+- **Data model:** [#1595](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1595), `AudioCommand`
 
 Members: [execute](#execute), [execute_commands](#execute_commands).
 

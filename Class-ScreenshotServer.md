@@ -59,14 +59,14 @@ public override void _UnhandledInput(InputEvent @event)
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Image` | [capture_screen](#capture_screen)(screen: `int` = `-4`) const |
-| `Image` | [capture_viewport](#capture_viewport)(viewport: `Viewport` = `null`) const |
-| `String` | [make_screenshot_path](#make_screenshot_path)() const |
-| `String` | [save_screenshot](#save_screenshot)(image: `Image`, path: `String` = `""`) |
-| `String` | [take_screen_screenshot](#take_screen_screenshot)(screen: `int` = `-4`) |
-| `String` | [take_screenshot](#take_screenshot)(viewport: `Viewport` = `null`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `Image` | [capture_screen](#capture_screen)(screen: `int` = `-4`) const |
+| 0.1.0 | `Image` | [capture_viewport](#capture_viewport)(viewport: `Viewport` = `null`) const |
+| 0.1.0 | `String` | [make_screenshot_path](#make_screenshot_path)() const |
+| 0.1.0 | `String` | [save_screenshot](#save_screenshot)(image: `Image`, path: `String` = `""`) |
+| 0.1.0 | `String` | [take_screen_screenshot](#take_screen_screenshot)(screen: `int` = `-4`) |
+| 0.1.0 | `String` | [take_screenshot](#take_screenshot)(viewport: `Viewport` = `null`) |
 
 ## Signals
 

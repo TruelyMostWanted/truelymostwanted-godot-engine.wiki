@@ -84,17 +84,17 @@ private void OnMuteToggled(bool muted)
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `StringName` | [bus_name](#bus_name) | `&"Master"` |
-| `bool` | [store](#store) | `true` |
+| 0.4.0 | `StringName` | [bus_name](#bus_name) = `&"Master"` |
+| 0.4.0 | `bool` | [store](#store) = `true` |
 
 ## Theme Properties
 
-| Type | Name | Default | Description |
+| Version | Type | Name | Description |
 |---|---|---|---|
-| `Texture2D` | muted | speaker with a cross | Picture while the bus is muted. |
-| `Texture2D` | unmuted | speaker with waves | Picture while the bus is not muted. |
+| 0.4.0 | `Texture2D` | muted = speaker with a cross | Picture while the bus is muted. |
+| 0.4.0 | `Texture2D` | unmuted = speaker with waves | Picture while the bus is not muted. |
 
 Boxes, colors and the frame of the focus come from `Button`. A disabled button draws the same picture in grey.
 

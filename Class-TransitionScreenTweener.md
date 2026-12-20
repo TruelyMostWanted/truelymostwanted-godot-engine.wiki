@@ -72,10 +72,10 @@ tween.TweenTransitionScreen().SetCoveredCallback(callback: Callable.From(action:
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Error` | [get_error](#get_error)() const |
-| [TransitionScreenTweener](Class-TransitionScreenTweener) | [set_covered_callback](#set_covered_callback)(callback: `Callable`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `Error` | [get_error](#get_error)() const |
+| 0.4.0 | [TransitionScreenTweener](Class-TransitionScreenTweener) | [set_covered_callback](#set_covered_callback)(callback: `Callable`) |
 
 ## Signals
 

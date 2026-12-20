@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
 > **STATUS:** 🟡 Planned<br>
-> **FEATURE:** [#1602](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/#1602)
+> **FEATURE:** [#1602](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1602)
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
@@ -32,7 +32,7 @@ A list of [VideoCommand](Class-VideoCommand)s, savable as one CSV row per comman
 - **Does:** holds film commands in an order and finds one by its name.
 - **Does not:** run them (that is [`VideoStreamPlayer.execute_commands()`](Class-VideoStreamPlayer#video-commands)), or describe one action (that is [VideoCommand](Class-VideoCommand)).
 - **Used by:** a TV remote, a cutscene, a modder's list file.
-- **Data model:** DATAMODEL of [#1608](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/#1608), model `VideoCommands`
+- **Data model:** DATAMODEL of [#1608](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1608), model `VideoCommands`
 
 ## Description
 
@@ -73,16 +73,16 @@ end,Finish Track
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `VideoCommand[]` | [commands](#commands) | `[]` |
+| 0.4.0 | `VideoCommand[]` | [commands](#commands) = `[]` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [add_command](#add_command)(command: `VideoCommand`) |
-| `VideoCommand` | [find_command](#find_command)(name: `StringName`) const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `void` | [add_command](#add_command)(command: `VideoCommand`) |
+| 0.4.0 | `VideoCommand` | [find_command](#find_command)(name: `StringName`) const |
 
 ## Property Descriptions
 

@@ -112,10 +112,10 @@ The inspector shows a warning at the node in these cases:
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `NamedEvents` | [events](#events) | `null` |
-| `NamedEvents` | [events_when_off](#events_when_off) | `null` |
+| 0.4.0 | `NamedEvents` | [events](#events) = `null` |
+| 0.4.0 | `NamedEvents` | [events_when_off](#events_when_off) = `null` |
 
 ## Property Descriptions
 

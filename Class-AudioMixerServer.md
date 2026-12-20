@@ -174,7 +174,7 @@ Channels can also be controlled by data: an [AudioCommand](Class-AudioCommand) d
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
 > **STATUS:** 🟡 Planned<br>
-> **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/#1589)
+> **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
 
 `execute()` runs the two new values of [AudioCommand](Class-AudioCommand#commands-on-players-and-speakers) on a channel: "Restart Track" plays the current queue entry from its start, "Finish Track" goes to the next entry as at the end of the current one, with `loop_mode` and `fade_time` as for "Play Next". No new member.
 
@@ -185,59 +185,59 @@ Channels can also be controlled by data: an [AudioCommand](Class-AudioCommand) d
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [add_channel](#add_channel)(channel: `AudioMixerChannel`) |
-| `void` | [apply_layout](#apply_layout)(layout: `AudioMixerLayout`) |
-| `void` | [clear_queue](#clear_queue)(channel: `StringName`) |
-| `void` | [cross_fade](#cross_fade)(channel: `StringName`, stream: `Variant`, time: `float`, curve: `FadeCurve` = `3`) |
-| `void` | [dequeue](#dequeue)(channel: `StringName`, index: `int` = `-1`) |
-| `void` | [duck](#duck)(channel: `StringName`, volume_db: `float`, fade_time: `float` = `-1.0`) |
-| `void` | [enqueue](#enqueue)(channel: `StringName`, stream: `Variant`, at: `int` = `-1`) |
-| `Error` | [execute](#execute)(command: `AudioCommand`) |
-| `Error` | [execute_commands](#execute_commands)(commands: `AudioCommands`) |
-| `Error` | [execute_group](#execute_group)(group: `StringName`) |
-| `Error` | [execute_named](#execute_named)(command_name: `StringName`) |
-| `void` | [fade_in](#fade_in)(channel: `StringName`, time: `float`, curve: `FadeCurve` = `0`) |
-| `void` | [fade_out](#fade_out)(channel: `StringName`, time: `float`, curve: `FadeCurve` = `0`) |
-| `int` | [get_active_utterance_count](#get_active_utterance_count)() const |
-| `AudioMixerChannel` | [get_channel](#get_channel)(channel: `StringName`) const |
-| `PackedStringArray` | [get_channel_names](#get_channel_names)() const |
-| `float` | [get_channel_pitch_scale](#get_channel_pitch_scale)(channel: `StringName`) const |
-| `AudioStreamPlayback` | [get_channel_playback](#get_channel_playback)(channel: `StringName`) const |
-| `float` | [get_channel_volume_db](#get_channel_volume_db)(channel: `StringName`) const |
-| `PackedStringArray` | [get_command_names](#get_command_names)() const |
-| `float` | [get_duck_volume_db](#get_duck_volume_db)(channel: `StringName`) const |
-| `float` | [get_fade_gain](#get_fade_gain)(channel: `StringName`) const |
-| `float` | [get_playback_position](#get_playback_position)(channel: `StringName`) const |
-| `PackedStringArray` | [get_queue](#get_queue)(channel: `StringName`) const |
-| `int` | [get_queue_index](#get_queue_index)(channel: `StringName`) const |
-| `int` | [get_voice_count](#get_voice_count)(channel: `StringName`) const |
-| `bool` | [has_channel](#has_channel)(channel: `StringName`) const |
-| `bool` | [has_command](#has_command)(command_name: `StringName`) const |
-| `bool` | [is_ducked](#is_ducked)(channel: `StringName`) const |
-| `bool` | [is_ducking_enabled](#is_ducking_enabled)() const |
-| `bool` | [is_fading](#is_fading)(channel: `StringName`) const |
-| `bool` | [is_paused](#is_paused)(channel: `StringName`) const |
-| `bool` | [is_playing](#is_playing)(channel: `StringName`) const |
-| `void` | [pause](#pause)(channel: `StringName`) |
-| `void` | [play](#play)(channel: `StringName`, stream: `Variant` = `null`, from_position: `float` = `0.0`) |
-| `void` | [play_next](#play_next)(channel: `StringName`, fade_time: `float` = `-1.0`) |
-| `void` | [play_one_shot](#play_one_shot)(channel: `StringName`, stream: `Variant`, volume_db: `float` = `0.0`, pitch_scale: `float` = `1.0`) |
-| `void` | [play_previous](#play_previous)(channel: `StringName`, fade_time: `float` = `-1.0`) |
-| `Error` | [register_commands](#register_commands)(commands: `AudioCommands`) |
-| `void` | [remove_channel](#remove_channel)(channel: `StringName`) |
-| `void` | [resume](#resume)(channel: `StringName`) |
-| `void` | [seek](#seek)(channel: `StringName`, position: `float`) |
-| `void` | [set_channel_pitch_scale](#set_channel_pitch_scale)(channel: `StringName`, pitch_scale: `float`) |
-| `void` | [set_channel_volume_db](#set_channel_volume_db)(channel: `StringName`, volume_db: `float`, fade_time: `float` = `0.0`) |
-| `void` | [set_ducking_enabled](#set_ducking_enabled)(enabled: `bool`) |
-| `void` | [set_queue_index](#set_queue_index)(channel: `StringName`, index: `int`, fade_time: `float` = `-1.0`) |
-| `void` | [stop](#stop)(channel: `StringName`, fade_time: `float` = `0.0`) |
-| `void` | [stop_all](#stop_all)(fade_time: `float` = `0.0`) |
-| `void` | [switch_to_clip](#switch_to_clip)(channel: `StringName`, clip: `StringName`) |
-| `void` | [unduck](#unduck)(channel: `StringName`, fade_time: `float` = `-1.0`) |
-| `void` | [unregister_commands](#unregister_commands)(commands: `AudioCommands`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `void` | [add_channel](#add_channel)(channel: `AudioMixerChannel`) |
+| 0.1.0 | `void` | [apply_layout](#apply_layout)(layout: `AudioMixerLayout`) |
+| 0.1.0 | `void` | [clear_queue](#clear_queue)(channel: `StringName`) |
+| 0.1.0 | `void` | [cross_fade](#cross_fade)(channel: `StringName`, stream: `Variant`, time: `float`, curve: `FadeCurve` = `3`) |
+| 0.1.0 | `void` | [dequeue](#dequeue)(channel: `StringName`, index: `int` = `-1`) |
+| 0.1.0 | `void` | [duck](#duck)(channel: `StringName`, volume_db: `float`, fade_time: `float` = `-1.0`) |
+| 0.1.0 | `void` | [enqueue](#enqueue)(channel: `StringName`, stream: `Variant`, at: `int` = `-1`) |
+| 0.1.0 | `Error` | [execute](#execute)(command: `AudioCommand`) |
+| 0.1.0 | `Error` | [execute_commands](#execute_commands)(commands: `AudioCommands`) |
+| 0.1.0 | `Error` | [execute_group](#execute_group)(group: `StringName`) |
+| 0.1.0 | `Error` | [execute_named](#execute_named)(command_name: `StringName`) |
+| 0.1.0 | `void` | [fade_in](#fade_in)(channel: `StringName`, time: `float`, curve: `FadeCurve` = `0`) |
+| 0.1.0 | `void` | [fade_out](#fade_out)(channel: `StringName`, time: `float`, curve: `FadeCurve` = `0`) |
+| 0.1.0 | `int` | [get_active_utterance_count](#get_active_utterance_count)() const |
+| 0.1.0 | `AudioMixerChannel` | [get_channel](#get_channel)(channel: `StringName`) const |
+| 0.1.0 | `PackedStringArray` | [get_channel_names](#get_channel_names)() const |
+| 0.1.0 | `float` | [get_channel_pitch_scale](#get_channel_pitch_scale)(channel: `StringName`) const |
+| 0.1.0 | `AudioStreamPlayback` | [get_channel_playback](#get_channel_playback)(channel: `StringName`) const |
+| 0.1.0 | `float` | [get_channel_volume_db](#get_channel_volume_db)(channel: `StringName`) const |
+| 0.1.0 | `PackedStringArray` | [get_command_names](#get_command_names)() const |
+| 0.1.0 | `float` | [get_duck_volume_db](#get_duck_volume_db)(channel: `StringName`) const |
+| 0.1.0 | `float` | [get_fade_gain](#get_fade_gain)(channel: `StringName`) const |
+| 0.1.0 | `float` | [get_playback_position](#get_playback_position)(channel: `StringName`) const |
+| 0.1.0 | `PackedStringArray` | [get_queue](#get_queue)(channel: `StringName`) const |
+| 0.1.0 | `int` | [get_queue_index](#get_queue_index)(channel: `StringName`) const |
+| 0.1.0 | `int` | [get_voice_count](#get_voice_count)(channel: `StringName`) const |
+| 0.1.0 | `bool` | [has_channel](#has_channel)(channel: `StringName`) const |
+| 0.1.0 | `bool` | [has_command](#has_command)(command_name: `StringName`) const |
+| 0.1.0 | `bool` | [is_ducked](#is_ducked)(channel: `StringName`) const |
+| 0.1.0 | `bool` | [is_ducking_enabled](#is_ducking_enabled)() const |
+| 0.1.0 | `bool` | [is_fading](#is_fading)(channel: `StringName`) const |
+| 0.1.0 | `bool` | [is_paused](#is_paused)(channel: `StringName`) const |
+| 0.1.0 | `bool` | [is_playing](#is_playing)(channel: `StringName`) const |
+| 0.1.0 | `void` | [pause](#pause)(channel: `StringName`) |
+| 0.1.0 | `void` | [play](#play)(channel: `StringName`, stream: `Variant` = `null`, from_position: `float` = `0.0`) |
+| 0.1.0 | `void` | [play_next](#play_next)(channel: `StringName`, fade_time: `float` = `-1.0`) |
+| 0.1.0 | `void` | [play_one_shot](#play_one_shot)(channel: `StringName`, stream: `Variant`, volume_db: `float` = `0.0`, pitch_scale: `float` = `1.0`) |
+| 0.1.0 | `void` | [play_previous](#play_previous)(channel: `StringName`, fade_time: `float` = `-1.0`) |
+| 0.1.0 | `Error` | [register_commands](#register_commands)(commands: `AudioCommands`) |
+| 0.1.0 | `void` | [remove_channel](#remove_channel)(channel: `StringName`) |
+| 0.1.0 | `void` | [resume](#resume)(channel: `StringName`) |
+| 0.1.0 | `void` | [seek](#seek)(channel: `StringName`, position: `float`) |
+| 0.1.0 | `void` | [set_channel_pitch_scale](#set_channel_pitch_scale)(channel: `StringName`, pitch_scale: `float`) |
+| 0.1.0 | `void` | [set_channel_volume_db](#set_channel_volume_db)(channel: `StringName`, volume_db: `float`, fade_time: `float` = `0.0`) |
+| 0.1.0 | `void` | [set_ducking_enabled](#set_ducking_enabled)(enabled: `bool`) |
+| 0.1.0 | `void` | [set_queue_index](#set_queue_index)(channel: `StringName`, index: `int`, fade_time: `float` = `-1.0`) |
+| 0.1.0 | `void` | [stop](#stop)(channel: `StringName`, fade_time: `float` = `0.0`) |
+| 0.1.0 | `void` | [stop_all](#stop_all)(fade_time: `float` = `0.0`) |
+| 0.1.0 | `void` | [switch_to_clip](#switch_to_clip)(channel: `StringName`, clip: `StringName`) |
+| 0.1.0 | `void` | [unduck](#unduck)(channel: `StringName`, fade_time: `float` = `-1.0`) |
+| 0.1.0 | `void` | [unregister_commands](#unregister_commands)(commands: `AudioCommands`) |
 
 ## Signals
 
@@ -269,12 +269,12 @@ Emitted when the last queue entry of `channel` ends in `AudioMixerChannel.QUEUE_
 
 ### enum FadeCurve
 
-| Constant | Value | Description |
-|---|---|---|
-| `FADE_CURVE_LINEAR` | 0 | The volume changes at a constant rate. |
-| `FADE_CURVE_EASE_IN` | 1 | The volume changes slowly at first and fast at the end (quadratic). |
-| `FADE_CURVE_EASE_OUT` | 2 | The volume changes fast at first and slowly at the end (quadratic). |
-| `FADE_CURVE_EQUAL_POWER` | 3 | Rising volumes follow a sine and falling volumes a cosine, so the summed power of a cross-fade stays constant. The default of `cross_fade()`. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `FADE_CURVE_LINEAR` | 0 | The volume changes at a constant rate. |
+| 0.1.0 | `FADE_CURVE_EASE_IN` | 1 | The volume changes slowly at first and fast at the end (quadratic). |
+| 0.1.0 | `FADE_CURVE_EASE_OUT` | 2 | The volume changes fast at first and slowly at the end (quadratic). |
+| 0.1.0 | `FADE_CURVE_EQUAL_POWER` | 3 | Rising volumes follow a sine and falling volumes a cosine, so the summed power of a cross-fade stays constant. The default of `cross_fade()`. |
 
 C#: `AudioMixerServer.FadeCurve`, for example `AudioMixerServer.FadeCurve.EqualPower`.
 

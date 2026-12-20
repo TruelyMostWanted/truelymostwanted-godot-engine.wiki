@@ -96,24 +96,24 @@ public override void _Ready()
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `Dictionary[Vector2i, int]` | [path_graph_neighbors](#path_graph_neighbors) | `{}` |
-| `bool` | [resource_local_to_scene](#resource_local_to_scene) | `true` (overrides `Resource`) |
-| `PackedByteArray` | [tile_map_data](#tile_map_data) | `PackedByteArray()` |
+| 0.4.0 | `Dictionary[Vector2i, int]` | [path_graph_neighbors](#path_graph_neighbors) = `{}` |
+| 0.4.0 | `bool` | [resource_local_to_scene](#resource_local_to_scene) = `true` (overrides `Resource`) |
+| 0.4.0 | `PackedByteArray` | [tile_map_data](#tile_map_data) = `PackedByteArray()` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [clear](#clear)() |
-| `void` | [erase_cell](#erase_cell)(coords: `Vector2i`) |
-| `int` | [get_cell_alternative_tile](#get_cell_alternative_tile)(coords: `Vector2i`) const |
-| `Vector2i` | [get_cell_atlas_coords](#get_cell_atlas_coords)(coords: `Vector2i`) const |
-| `int` | [get_cell_source_id](#get_cell_source_id)(coords: `Vector2i`) const |
-| `Array[Vector2i]` | [get_used_cells](#get_used_cells)() const |
-| `Rect2i` | [get_used_rect](#get_used_rect)() const |
-| `void` | [set_cell](#set_cell)(coords: `Vector2i`, source_id: `int` = -1, atlas_coords: `Vector2i` = Vector2i(-1, -1), alternative_tile: `int` = 0) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `void` | [clear](#clear)() |
+| 0.4.0 | `void` | [erase_cell](#erase_cell)(coords: `Vector2i`) |
+| 0.4.0 | `int` | [get_cell_alternative_tile](#get_cell_alternative_tile)(coords: `Vector2i`) const |
+| 0.4.0 | `Vector2i` | [get_cell_atlas_coords](#get_cell_atlas_coords)(coords: `Vector2i`) const |
+| 0.4.0 | `int` | [get_cell_source_id](#get_cell_source_id)(coords: `Vector2i`) const |
+| 0.4.0 | `Array[Vector2i]` | [get_used_cells](#get_used_cells)() const |
+| 0.4.0 | `Rect2i` | [get_used_rect](#get_used_rect)() const |
+| 0.4.0 | `void` | [set_cell](#set_cell)(coords: `Vector2i`, source_id: `int` = -1, atlas_coords: `Vector2i` = Vector2i(-1, -1), alternative_tile: `int` = 0) |
 
 ## Signals
 

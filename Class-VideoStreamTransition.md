@@ -106,14 +106,14 @@ void blit() {
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `Color` | [color](#color) | `Color(0, 0, 0, 1)` |
-| `float` | [duration](#duration) | `1.0` |
-| `float` | [fade_in_duration](#fade_in_duration) | `1.0` |
-| `float` | [fade_out_duration](#fade_out_duration) | `1.0` |
-| `ShaderMaterial` | [material](#material) | `null` |
-| `Mode` | [mode](#mode) | `1` |
+| 0.4.0 | `Color` | [color](#color) = `Color(0, 0, 0, 1)` |
+| 0.4.0 | `float` | [duration](#duration) = `1.0` |
+| 0.4.0 | `float` | [fade_in_duration](#fade_in_duration) = `1.0` |
+| 0.4.0 | `float` | [fade_out_duration](#fade_out_duration) = `1.0` |
+| 0.4.0 | `ShaderMaterial` | [material](#material) = `null` |
+| 0.4.0 | `Mode` | [mode](#mode) = `1` |
 
 ## Enumerations
 
@@ -121,13 +121,13 @@ void blit() {
 
 In C#: `VideoStreamTransition.ModeEnum`, because the property has the same name.
 
-| Constant | Value | Description |
-|---|---|---|
-| `MODE_CUT` | 0 | The first picture of the new film follows the last one of the old film. |
-| `MODE_CROSSFADE` | 1 | The old picture turns into the new one while both films play. |
-| `MODE_FADE_OUT_IN` | 2 | The old picture turns into `color`. Then the new film starts and comes out of it. |
-| `MODE_SHADER` | 3 | `material` mixes both pictures while both films play. |
-| `MODE_MAX` | 4 | Number of values. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.4.0 | `MODE_CUT` | 0 | The first picture of the new film follows the last one of the old film. |
+| 0.4.0 | `MODE_CROSSFADE` | 1 | The old picture turns into the new one while both films play. |
+| 0.4.0 | `MODE_FADE_OUT_IN` | 2 | The old picture turns into `color`. Then the new film starts and comes out of it. |
+| 0.4.0 | `MODE_SHADER` | 3 | `material` mixes both pictures while both films play. |
+| 0.4.0 | `MODE_MAX` | 4 | Number of values. |
 
 ## Property Descriptions
 

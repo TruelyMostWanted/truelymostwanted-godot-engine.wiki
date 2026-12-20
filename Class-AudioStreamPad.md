@@ -88,21 +88,21 @@ The inspector shows a warning at the node in these cases:
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `StringName` | [bus](#bus) | `&"Master"` |
-| `int` | [max_polyphony](#max_polyphony) | `4` |
-| `SoundBank` | [sound_bank](#sound_bank) | `null` |
-| `PackedStringArray` | [sound_names](#sound_names) | `PackedStringArray()` |
-| `bool` | [velocity_sensitive](#velocity_sensitive) | `true` |
-| `float` | [volume_db](#volume_db) | `0.0` |
+| 0.4.0 | `StringName` | [bus](#bus) = `&"Master"` |
+| 0.4.0 | `int` | [max_polyphony](#max_polyphony) = `4` |
+| 0.4.0 | `SoundBank` | [sound_bank](#sound_bank) = `null` |
+| 0.4.0 | `PackedStringArray` | [sound_names](#sound_names) = `PackedStringArray()` |
+| 0.4.0 | `bool` | [velocity_sensitive](#velocity_sensitive) = `true` |
+| 0.4.0 | `float` | [volume_db](#volume_db) = `0.0` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `bool` | [is_playing](#is_playing)() const |
-| `void` | [stop](#stop)() |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `bool` | [is_playing](#is_playing)() const |
+| 0.4.0 | `void` | [stop](#stop)() |
 
 ## Property Descriptions
 

@@ -11,14 +11,14 @@ Base class of everything that is drawn in 2D, so of `Node2D` and `Control`. This
 &emsp;1.1\. [Responsibility](#responsibility)<br>
 &emsp;1.2\. [Description](#description)<br>
 &emsp;1.3\. [Tutorials](#tutorials)<br>
-&emsp;1.4\. [Methods](#methods)<br>
-2\. [Method Descriptions](#method-descriptions)<br>
-&emsp;2.1\. [draw_batch_start](#draw_batch_start)<br>
-&emsp;2.2\. [draw_batch_end](#draw_batch_end)<br>
-3\. [Decisions](#decisions)<br>
-&emsp;3.1\. [Why does a batch not start by itself?](#why-does-a-batch-not-start-by-itself)<br>
-&emsp;3.2\. [Why are the calls named like this?](#why-are-the-calls-named-like-this)<br>
-&emsp;3.3\. [May a helper function use its own batch?](#may-a-helper-function-use-its-own-batch)
+2\. [Methods](#methods)<br>
+3\. [Method Descriptions](#method-descriptions)<br>
+&emsp;3.1\. [draw_batch_start](#draw_batch_start)<br>
+&emsp;3.2\. [draw_batch_end](#draw_batch_end)<br>
+4\. [Decisions](#decisions)<br>
+&emsp;4.1\. [Why does a batch not start by itself?](#why-does-a-batch-not-start-by-itself)<br>
+&emsp;4.2\. [Why are the calls named like this?](#why-are-the-calls-named-like-this)<br>
+&emsp;4.3\. [May a helper function use its own batch?](#may-a-helper-function-use-its-own-batch)
 <!-- /toc -->
 
 ## Planned changes
@@ -93,12 +93,12 @@ public partial class StarMap : Control
 
 - [Draw Batches](Draw-Batches)
 
-### Methods
+## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [draw_batch_start](#draw_batch_start)() |
-| `void` | [draw_batch_end](#draw_batch_end)() |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `void` | [draw_batch_end](#draw_batch_end)() |
+| 0.4.0 | `void` | [draw_batch_start](#draw_batch_start)() |
 
 ## Method Descriptions
 

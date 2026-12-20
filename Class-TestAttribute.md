@@ -91,9 +91,9 @@ public partial class Armor : RefCounted
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `string` | [Name](#name) | `""` |
+| 0.4.0 | `string` | [Name](#name) = `""` |
 
 ## Property Descriptions
 

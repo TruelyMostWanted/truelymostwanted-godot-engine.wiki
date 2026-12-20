@@ -99,15 +99,15 @@ if (ApplicationParameterServer.HasParameter(name: "headless"))
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| [ApplicationParameter](Class-ApplicationParameter) | [get_parameter](#get_parameter)(name: `String`, kinds: `BitField[ParameterKind]` = 7) const |
-| `Array[ApplicationParameter]` | [get_parameters](#get_parameters)(kinds: `BitField[ParameterKind]` = 7) const |
-| `Variant` | [get_value](#get_value)(name: `String`, default_value: `Variant` = null, kinds: `BitField[ParameterKind]` = 7) const |
-| `PackedStringArray` | [get_values](#get_values)(name: `String`, kinds: `BitField[ParameterKind]` = 7) const |
-| `bool` | [has_parameter](#has_parameter)(name: `String`, kinds: `BitField[ParameterKind]` = 7) const |
-| `PackedStringArray` | [to_arguments](#to_arguments)(kinds: `BitField[ParameterKind]` = 3) const |
-| `String` | [to_command_line](#to_command_line)(kinds: `BitField[ParameterKind]` = 3, hidden_names: `PackedStringArray` = PackedStringArray()) const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | [ApplicationParameter](Class-ApplicationParameter) | [get_parameter](#get_parameter)(name: `String`, kinds: `BitField[ParameterKind]` = 7) const |
+| 0.4.0 | `Array[ApplicationParameter]` | [get_parameters](#get_parameters)(kinds: `BitField[ParameterKind]` = 7) const |
+| 0.4.0 | `Variant` | [get_value](#get_value)(name: `String`, default_value: `Variant` = null, kinds: `BitField[ParameterKind]` = 7) const |
+| 0.4.0 | `PackedStringArray` | [get_values](#get_values)(name: `String`, kinds: `BitField[ParameterKind]` = 7) const |
+| 0.4.0 | `bool` | [has_parameter](#has_parameter)(name: `String`, kinds: `BitField[ParameterKind]` = 7) const |
+| 0.4.0 | `PackedStringArray` | [to_arguments](#to_arguments)(kinds: `BitField[ParameterKind]` = 3) const |
+| 0.4.0 | `String` | [to_command_line](#to_command_line)(kinds: `BitField[ParameterKind]` = 3, hidden_names: `PackedStringArray` = PackedStringArray()) const |
 
 `kinds` is a filter of `ApplicationParameter.ParameterKind`: 7 is `KIND_ALL`, 3 is `KIND_GAME | KIND_ENGINE`. With 0, nothing matches.
 

@@ -74,15 +74,15 @@ soldier.OriginRatio = new Vector2(x: 0.5f, y: 0.9f);  // 10 % shadow below the f
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `StringName` | [animation](#animation) | `&"default"` |
-| `Material` | [material](#material) | `null` |
-| `Vector2` | [origin_ratio](#origin_ratio) | `Vector2(0.5, 1)` |
-| `Vector2` | [size](#size) | `Vector2(0, 0)` |
-| `SpriteFrames` | [sprite_frames](#sprite_frames) | `null` |
-| `Texture2D` | [texture](#texture) | `null` |
-| `int` | [y_sort_origin](#y_sort_origin) | `0` |
+| 0.4.0 | `StringName` | [animation](#animation) = `&"default"` |
+| 0.4.0 | `Material` | [material](#material) = `null` |
+| 0.4.0 | `Vector2` | [origin_ratio](#origin_ratio) = `Vector2(0.5, 1)` |
+| 0.4.0 | `Vector2` | [size](#size) = `Vector2(0, 0)` |
+| 0.4.0 | `SpriteFrames` | [sprite_frames](#sprite_frames) = `null` |
+| 0.4.0 | `Texture2D` | [texture](#texture) = `null` |
+| 0.4.0 | `int` | [y_sort_origin](#y_sort_origin) = `0` |
 
 ## Signals
 

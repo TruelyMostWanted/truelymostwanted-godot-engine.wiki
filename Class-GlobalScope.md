@@ -146,9 +146,9 @@ If the system does not name the cause, the error of the last column comes, also 
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `int` | [error_base](#error_base)(error: `int`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `int` | [error_base](#error_base)(error: `int`) |
 
 ## Enumerations
 
@@ -156,78 +156,78 @@ If the system does not name the cause, the error of the last column comes, also 
 
 **State**
 
-| Constant | Value | When to use it | General error | C# |
-|---|---|---|---|---|
-| `ERR_NOT_READY` | 258 | It will work soon without any help, for example while a level still loads. | `ERR_UNAVAILABLE` | `Error.NotReady` |
-| `ERR_NOT_STARTED` | 514 | It must be started first, for example a quest or a timer. | `ERR_UNAVAILABLE` | `Error.NotStarted` |
-| `ERR_ALREADY_RUNNING` | 300 | The same thing was started before and still runs. | `ERR_BUSY` | `Error.AlreadyRunning` |
-| `ERR_ALREADY_DONE` | 513 | It can happen only once and has happened, for example a reward that was picked up. | `FAILED` | `Error.AlreadyDone` |
-| `ERR_INVALID_STATE` | 769 | The call does not fit to what is going on, for example attacking while dead. | `FAILED` | `Error.InvalidState` |
-| `ERR_DISABLED` | 770 | Somebody switched it off. It can be switched on again. | `ERR_UNAVAILABLE` | `Error.Disabled` |
-| `ERR_CLOSED` | 1026 | It was open and is not any more, for example a shop, a file or a connection. | `ERR_UNAVAILABLE` | `Error.Closed` |
+| Version | Constant | Value | When to use it | General error | C# |
+|---|---|---|---|---|---|
+| 0.4.0 | `ERR_NOT_READY` | 258 | It will work soon without any help, for example while a level still loads. | `ERR_UNAVAILABLE` | `Error.NotReady` |
+| 0.4.0 | `ERR_NOT_STARTED` | 514 | It must be started first, for example a quest or a timer. | `ERR_UNAVAILABLE` | `Error.NotStarted` |
+| 0.4.0 | `ERR_ALREADY_RUNNING` | 300 | The same thing was started before and still runs. | `ERR_BUSY` | `Error.AlreadyRunning` |
+| 0.4.0 | `ERR_ALREADY_DONE` | 513 | It can happen only once and has happened, for example a reward that was picked up. | `FAILED` | `Error.AlreadyDone` |
+| 0.4.0 | `ERR_INVALID_STATE` | 769 | The call does not fit to what is going on, for example attacking while dead. | `FAILED` | `Error.InvalidState` |
+| 0.4.0 | `ERR_DISABLED` | 770 | Somebody switched it off. It can be switched on again. | `ERR_UNAVAILABLE` | `Error.Disabled` |
+| 0.4.0 | `ERR_CLOSED` | 1026 | It was open and is not any more, for example a shop, a file or a connection. | `ERR_UNAVAILABLE` | `Error.Closed` |
 
 **Flow**
 
-| Constant | Value | When to use it | General error | C# |
-|---|---|---|---|---|
-| `ERR_CANCELED` | 301 | The player or the code stopped it on purpose. | `ERR_SKIP` | `Error.Canceled` |
-| `ERR_INTERRUPTED` | 1025 | Something from outside stopped it, for example a hit while casting. | `FAILED` | `Error.Interrupted` |
-| `ERR_REJECTED` | 1281 | The other side said no, for example to a trade. | `FAILED` | `Error.Rejected` |
-| `ERR_CONFLICT` | 1537 | Two things are fine alone, but not together, for example two changes to the same entry. | `FAILED` | `Error.Conflict` |
+| Version | Constant | Value | When to use it | General error | C# |
+|---|---|---|---|---|---|
+| 0.4.0 | `ERR_CANCELED` | 301 | The player or the code stopped it on purpose. | `ERR_SKIP` | `Error.Canceled` |
+| 0.4.0 | `ERR_INTERRUPTED` | 1025 | Something from outside stopped it, for example a hit while casting. | `FAILED` | `Error.Interrupted` |
+| 0.4.0 | `ERR_REJECTED` | 1281 | The other side said no, for example to a trade. | `FAILED` | `Error.Rejected` |
+| 0.4.0 | `ERR_CONFLICT` | 1537 | Two things are fine alone, but not together, for example two changes to the same entry. | `FAILED` | `Error.Conflict` |
 
 **Data and things**
 
-| Constant | Value | When to use it | General error | C# |
-|---|---|---|---|---|
-| `ERR_INCOMPLETE` | 286 | A part is not there yet, for example an empty field in a form. | `ERR_INVALID_DATA` | `Error.Incomplete` |
-| `ERR_BROKEN` | 1793 | A thing does not work any more until it is repaired, for example a sword. | `FAILED` | `Error.Broken` |
-| `ERR_EMPTY` | 2049 | The container is there, but nothing is in it. | `FAILED` | `Error.Empty` |
-| `ERR_MISSING` | 289 | Something that is needed is not there, for example the key for a door. | `ERR_DOES_NOT_EXIST` | `Error.Missing` |
-| `ERR_EXPIRED` | 1282 | Its time is over, for example an offer or a login. | `ERR_UNAVAILABLE` | `Error.Expired` |
-| `ERR_OUTDATED` | 2305 | It is too old, for example a client that needs an update. | `FAILED` | `Error.Outdated` |
-| `ERR_TOO_NEW` | 2561 | It was made with a newer version and cannot be read by this one. It is not broken. | `FAILED` | `Error.TooNew` |
-| `ERR_DUPLICATE` | 288 | The same entry is there twice, for example a card in a deck. | `ERR_ALREADY_EXISTS` | `Error.Duplicate` |
+| Version | Constant | Value | When to use it | General error | C# |
+|---|---|---|---|---|---|
+| 0.4.0 | `ERR_INCOMPLETE` | 286 | A part is not there yet, for example an empty field in a form. | `ERR_INVALID_DATA` | `Error.Incomplete` |
+| 0.4.0 | `ERR_BROKEN` | 1793 | A thing does not work any more until it is repaired, for example a sword. | `FAILED` | `Error.Broken` |
+| 0.4.0 | `ERR_EMPTY` | 2049 | The container is there, but nothing is in it. | `FAILED` | `Error.Empty` |
+| 0.4.0 | `ERR_MISSING` | 289 | Something that is needed is not there, for example the key for a door. | `ERR_DOES_NOT_EXIST` | `Error.Missing` |
+| 0.4.0 | `ERR_EXPIRED` | 1282 | Its time is over, for example an offer or a login. | `ERR_UNAVAILABLE` | `Error.Expired` |
+| 0.4.0 | `ERR_OUTDATED` | 2305 | It is too old, for example a client that needs an update. | `FAILED` | `Error.Outdated` |
+| 0.4.0 | `ERR_TOO_NEW` | 2561 | It was made with a newer version and cannot be read by this one. It is not broken. | `FAILED` | `Error.TooNew` |
+| 0.4.0 | `ERR_DUPLICATE` | 288 | The same entry is there twice, for example a card in a deck. | `ERR_ALREADY_EXISTS` | `Error.Duplicate` |
 
 **Amount and size**
 
-| Constant | Value | When to use it | General error | C# |
-|---|---|---|---|---|
-| `ERR_FULL` | 2817 | There is no room left, for example in the inventory. | `FAILED` | `Error.Full` |
-| `ERR_LIMIT_REACHED` | 3073 | A rule allows no more, for example three towers per player. | `FAILED` | `Error.LimitReached` |
-| `ERR_NOT_ENOUGH` | 3329 | There is too little of it, also if it is zero, for example gold or material. | `FAILED` | `Error.NotEnough` |
-| `ERR_TOO_SMALL` | 261 | A size, number or text is below the minimum. | `ERR_PARAMETER_RANGE_ERROR` | `Error.TooSmall` |
-| `ERR_TOO_LARGE` | 517 | A size, number or text is above the maximum. | `ERR_PARAMETER_RANGE_ERROR` | `Error.TooLarge` |
+| Version | Constant | Value | When to use it | General error | C# |
+|---|---|---|---|---|---|
+| 0.4.0 | `ERR_FULL` | 2817 | There is no room left, for example in the inventory. | `FAILED` | `Error.Full` |
+| 0.4.0 | `ERR_LIMIT_REACHED` | 3073 | A rule allows no more, for example three towers per player. | `FAILED` | `Error.LimitReached` |
+| 0.4.0 | `ERR_NOT_ENOUGH` | 3329 | There is too little of it, also if it is zero, for example gold or material. | `FAILED` | `Error.NotEnough` |
+| 0.4.0 | `ERR_TOO_SMALL` | 261 | A size, number or text is below the minimum. | `ERR_PARAMETER_RANGE_ERROR` | `Error.TooSmall` |
+| 0.4.0 | `ERR_TOO_LARGE` | 517 | A size, number or text is above the maximum. | `ERR_PARAMETER_RANGE_ERROR` | `Error.TooLarge` |
 
 **Permission**
 
-| Constant | Value | When to use it | General error | C# |
-|---|---|---|---|---|
-| `ERR_FORBIDDEN` | 260 | It is known who asks, but this one may not do it. | `ERR_UNAUTHORIZED` | `Error.Forbidden` |
-| `ERR_READ_ONLY` | 279 | It can be read, but not changed. | `ERR_LOCKED` | `Error.ReadOnly` |
+| Version | Constant | Value | When to use it | General error | C# |
+|---|---|---|---|---|---|
+| 0.4.0 | `ERR_FORBIDDEN` | 260 | It is known who asks, but this one may not do it. | `ERR_UNAUTHORIZED` | `Error.Forbidden` |
+| 0.4.0 | `ERR_READ_ONLY` | 279 | It can be read, but not changed. | `ERR_LOCKED` | `Error.ReadOnly` |
 
 **Ability**
 
-| Constant | Value | When to use it | General error | C# |
-|---|---|---|---|---|
-| `ERR_NOT_SUPPORTED` | 1538 | It can never work here, for example on this platform or device. | `ERR_UNAVAILABLE` | `Error.NotSupported` |
-| `ERR_NOT_IMPLEMENTED` | 1794 | The code for it is not written yet. | `ERR_UNAVAILABLE` | `Error.NotImplemented` |
-| `ERR_INCOMPATIBLE` | 3585 | Two things do not fit to each other, for example a mod and the game. | `FAILED` | `Error.Incompatible` |
+| Version | Constant | Value | When to use it | General error | C# |
+|---|---|---|---|---|---|
+| 0.4.0 | `ERR_NOT_SUPPORTED` | 1538 | It can never work here, for example on this platform or device. | `ERR_UNAVAILABLE` | `Error.NotSupported` |
+| 0.4.0 | `ERR_NOT_IMPLEMENTED` | 1794 | The code for it is not written yet. | `ERR_UNAVAILABLE` | `Error.NotImplemented` |
+| 0.4.0 | `ERR_INCOMPATIBLE` | 3585 | Two things do not fit to each other, for example a mod and the game. | `FAILED` | `Error.Incompatible` |
 
 **Input**
 
-| Constant | Value | When to use it | General error | C# |
-|---|---|---|---|---|
-| `ERR_WRONG_TYPE` | 287 | The value is of another type, for example a text in place of a number. | `ERR_INVALID_PARAMETER` | `Error.WrongType` |
-| `ERR_WRONG_FORMAT` | 543 | The type is right, but it is written in another way, for example a date. | `ERR_INVALID_PARAMETER` | `Error.WrongFormat` |
+| Version | Constant | Value | When to use it | General error | C# |
+|---|---|---|---|---|---|
+| 0.4.0 | `ERR_WRONG_TYPE` | 287 | The value is of another type, for example a text in place of a number. | `ERR_INVALID_PARAMETER` | `Error.WrongType` |
+| 0.4.0 | `ERR_WRONG_FORMAT` | 543 | The type is right, but it is written in another way, for example a date. | `ERR_INVALID_PARAMETER` | `Error.WrongFormat` |
 
 **Files and ports**
 
-| Constant | Value | When to use it | General error | C# |
-|---|---|---|---|---|
-| `ERR_DIRECTORY_NOT_EMPTY` | 257 | The folder cannot be deleted because it has content. | `FAILED` | `Error.DirectoryNotEmpty` |
-| `ERR_FILE_IS_DIRECTORY` | 268 | The path leads to a folder, not to a file. | `ERR_FILE_CANT_OPEN` | `Error.FileIsDirectory` |
-| `ERR_FILE_DISK_FULL` | 269 | There is no space left on the disk, or the quota of the user is used up. | `ERR_FILE_CANT_WRITE` | `Error.FileDiskFull` |
-| `ERR_PORT_IN_USE` | 278 | Another program, or another server of this game, uses the port. | `ERR_ALREADY_IN_USE` | `Error.PortInUse` |
+| Version | Constant | Value | When to use it | General error | C# |
+|---|---|---|---|---|---|
+| 0.4.0 | `ERR_DIRECTORY_NOT_EMPTY` | 257 | The folder cannot be deleted because it has content. | `FAILED` | `Error.DirectoryNotEmpty` |
+| 0.4.0 | `ERR_FILE_IS_DIRECTORY` | 268 | The path leads to a folder, not to a file. | `ERR_FILE_CANT_OPEN` | `Error.FileIsDirectory` |
+| 0.4.0 | `ERR_FILE_DISK_FULL` | 269 | There is no space left on the disk, or the quota of the user is used up. | `ERR_FILE_CANT_WRITE` | `Error.FileDiskFull` |
+| 0.4.0 | `ERR_PORT_IN_USE` | 278 | Another program, or another server of this game, uses the port. | `ERR_ALREADY_IN_USE` | `Error.PortInUse` |
 
 Similar errors side by side, with Godot's old ones:
 

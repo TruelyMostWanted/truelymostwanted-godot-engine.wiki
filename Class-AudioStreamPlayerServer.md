@@ -27,13 +27,18 @@ Singleton that finds and controls all audio players of the running game.
 &emsp;7.2\. [execute_commands](#execute_commands)<br>
 &emsp;7.3\. [find_player](#find_player)<br>
 &emsp;7.4\. [find_players](#find_players)<br>
-&emsp;7.5\. [get_or_add_global_player](#get_or_add_global_player)<br>
-&emsp;7.6\. [get_players](#get_players)<br>
-&emsp;7.7\. [get_playing_players](#get_playing_players)<br>
-&emsp;7.8\. [pause](#pause)<br>
-&emsp;7.9\. [play](#play)<br>
-&emsp;7.10\. [resume](#resume)<br>
-&emsp;7.11\. [stop](#stop)<br>
+&emsp;7.5\. [finish_track](#finish_track)<br>
+&emsp;7.6\. [get_or_add_global_player](#get_or_add_global_player)<br>
+&emsp;7.7\. [get_players](#get_players)<br>
+&emsp;7.8\. [get_playing_players](#get_playing_players)<br>
+&emsp;7.9\. [pause](#pause)<br>
+&emsp;7.10\. [play](#play)<br>
+&emsp;7.11\. [play_next_track](#play_next_track)<br>
+&emsp;7.12\. [play_previous_track](#play_previous_track)<br>
+&emsp;7.13\. [play_track](#play_track)<br>
+&emsp;7.14\. [restart_track](#restart_track)<br>
+&emsp;7.15\. [resume](#resume)<br>
+&emsp;7.16\. [stop](#stop)<br>
 8\. [Decisions](#decisions)
 <!-- /toc -->
 
@@ -110,13 +115,7 @@ The five playlist calls of the players, for every player that fits a [pattern](#
 - **Does:** finds the players and passes the call on, as `play()` and `stop()` do.
 - **Does not:** go through a list itself. That is the [player](Class-AudioStreamPlayer#next-and-previous-track), each one at its own place in its own list.
 
-| Return | Signature |
-|---|---|
-| `int` | finish_track(pattern: `String`) |
-| `int` | play_next_track(pattern: `String`, amount: `int` = 1) |
-| `int` | play_previous_track(pattern: `String`, amount: `int` = 1) |
-| `int` | play_track(pattern: `String`, index: `int`) |
-| `int` | restart_track(pattern: `String`) |
+Members: [finish_track](#finish_track), [play_next_track](#play_next_track), [play_previous_track](#play_previous_track), [play_track](#play_track), [restart_track](#restart_track).
 
 Each one calls the method of the same name on every player that fits, in the order of [`get_players()`](#get_players), and returns on how many it worked. A player that plays nothing starts its playlist, as with its own call. A paused one counts, and its change comes when it goes on.
 
@@ -161,7 +160,7 @@ AudioStreamPlayerServer.RestartTrack(pattern: "Music");
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
 > **STATUS:** 🟡 Planned<br>
-> **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/#1589)
+> **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
 
 `execute()` runs the playlist moves on every player that fits: "Play Next", "Play Previous", "Set Queue Index", and the new "Restart Track" and "Finish Track" of [AudioCommand](Class-AudioCommand#commands-on-players-and-speakers). They call the five methods above with one track. Players without a playlist are passed over; if none fits, an error that says "needs a playlist" and `ERR_UNAVAILABLE`. "Enqueue", "Dequeue", "Clear" and "Play One Shot" still give an error that names `AudioMixerServer`. This replaces the error of these three moves in the table above. A single player node runs the same with its own [`execute()`](Class-AudioStreamPlayer#audio-commands).
 
@@ -171,19 +170,24 @@ AudioStreamPlayerServer.RestartTrack(pattern: "Music");
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Error` | [execute](#execute)(command: `AudioCommand`) |
-| `Error` | [execute_commands](#execute_commands)(commands: `AudioCommands`) |
-| `Node` | [find_player](#find_player)(pattern: `String`) const |
-| `Node[]` | [find_players](#find_players)(pattern: `String`) const |
-| `AudioStreamPlayer` | [get_or_add_global_player](#get_or_add_global_player)(name: `StringName`) |
-| `Node[]` | [get_players](#get_players)() const |
-| `Node[]` | [get_playing_players](#get_playing_players)() const |
-| `int` | [pause](#pause)(pattern: `String`) |
-| `int` | [play](#play)(pattern: `String`, from_position: `float` = 0.0) |
-| `int` | [resume](#resume)(pattern: `String`) |
-| `int` | [stop](#stop)(pattern: `String`, fade_time: `float` = 0.0) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `Error` | [execute](#execute)(command: `AudioCommand`) |
+| 0.4.0 | `Error` | [execute_commands](#execute_commands)(commands: `AudioCommands`) |
+| 0.4.0 | `Node` | [find_player](#find_player)(pattern: `String`) const |
+| 0.4.0 | `Node[]` | [find_players](#find_players)(pattern: `String`) const |
+| 0.4.0 | `int` | [finish_track](#finish_track)(pattern: `String`) |
+| 0.4.0 | `AudioStreamPlayer` | [get_or_add_global_player](#get_or_add_global_player)(name: `StringName`) |
+| 0.4.0 | `Node[]` | [get_players](#get_players)() const |
+| 0.4.0 | `Node[]` | [get_playing_players](#get_playing_players)() const |
+| 0.4.0 | `int` | [pause](#pause)(pattern: `String`) |
+| 0.4.0 | `int` | [play](#play)(pattern: `String`, from_position: `float` = 0.0) |
+| 0.4.0 | `int` | [play_next_track](#play_next_track)(pattern: `String`, amount: `int` = 1) |
+| 0.4.0 | `int` | [play_previous_track](#play_previous_track)(pattern: `String`, amount: `int` = 1) |
+| 0.4.0 | `int` | [play_track](#play_track)(pattern: `String`, index: `int`) |
+| 0.4.0 | `int` | [restart_track](#restart_track)(pattern: `String`) |
+| 0.4.0 | `int` | [resume](#resume)(pattern: `String`) |
+| 0.4.0 | `int` | [stop](#stop)(pattern: `String`, fade_time: `float` = 0.0) |
 
 ## Signals
 
@@ -225,6 +229,16 @@ Returns the first player that fits, or `null` without an error if there is none.
 
 Returns every player that fits, or an empty array without an error. The array is a copy. On invalid input: an empty pattern or one that can never fit gives an error and an empty array.
 
+### finish_track
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
+
+`int` **finish_track**(pattern: `String`)
+
+Calls the method of the same name on every player that fits [pattern](#patterns), in the order of [get_players()](#get_players), and returns how many it worked. Rules and invalid input: see [Next and previous track](#next-and-previous-track).
+
 ### get_or_add_global_player
 `AudioStreamPlayer` **get_or_add_global_player**(name: `StringName`)
 
@@ -257,6 +271,46 @@ Pauses every playing player that fits, and returns how many. On invalid input: a
 Plays every player that fits from `from_position` in seconds, and returns how many started. A player without a stream is skipped. One that plays already does the same as with its own `play()`.
 
 On invalid input: an empty pattern, one that can never fit or a negative `from_position` gives an error and 0.
+
+### play_next_track
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
+
+`int` **play_next_track**(pattern: `String`, amount: `int` = 1)
+
+Calls the method of the same name on every player that fits [pattern](#patterns), in the order of [get_players()](#get_players), and returns how many it worked. Rules and invalid input: see [Next and previous track](#next-and-previous-track).
+
+### play_previous_track
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
+
+`int` **play_previous_track**(pattern: `String`, amount: `int` = 1)
+
+Calls the method of the same name on every player that fits [pattern](#patterns), in the order of [get_players()](#get_players), and returns how many it worked. Rules and invalid input: see [Next and previous track](#next-and-previous-track).
+
+### play_track
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
+
+`int` **play_track**(pattern: `String`, index: `int`)
+
+Calls the method of the same name on every player that fits [pattern](#patterns), in the order of [get_players()](#get_players), and returns how many it worked. Rules and invalid input: see [Next and previous track](#next-and-previous-track).
+
+### restart_track
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
+
+`int` **restart_track**(pattern: `String`)
+
+Calls the method of the same name on every player that fits [pattern](#patterns), in the order of [get_players()](#get_players), and returns how many it worked. Rules and invalid input: see [Next and previous track](#next-and-previous-track).
 
 ### resume
 `int` **resume**(pattern: `String`)

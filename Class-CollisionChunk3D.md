@@ -99,21 +99,21 @@ public override async void _Ready()
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `Array[StringName]` | [collider_groups](#collider_groups) | `[]` |
-| `bool` | [enabled](#enabled) | `true` |
-| `Vector3` | [size](#size) | `Vector3(20, 20, 20)` |
+| 0.4.0 | `Array[StringName]` | [collider_groups](#collider_groups) = `[]` |
+| 0.4.0 | `bool` | [enabled](#enabled) = `true` |
+| 0.4.0 | `Vector3` | [size](#size) = `Vector3(20, 20, 20)` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [bake](#bake)() |
-| `Array[StaticBody3D]` | [get_merged_bodies](#get_merged_bodies)() const |
-| `int` | [get_shape_count](#get_shape_count)() const |
-| `SkipReason` | [get_skip_reason](#get_skip_reason)(body: StaticBody3D) const |
-| `Array[StaticBody3D]` | [get_skipped_bodies](#get_skipped_bodies)() const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `void` | [bake](#bake)() |
+| 0.4.0 | `Array[StaticBody3D]` | [get_merged_bodies](#get_merged_bodies)() const |
+| 0.4.0 | `int` | [get_shape_count](#get_shape_count)() const |
+| 0.4.0 | `SkipReason` | [get_skip_reason](#get_skip_reason)(body: StaticBody3D) const |
+| 0.4.0 | `Array[StaticBody3D]` | [get_skipped_bodies](#get_skipped_bodies)() const |
 
 ## Signals
 
@@ -126,18 +126,18 @@ Emitted after the chunk was built: at the start, after [bake](#bake), and after 
 
 ### SkipReason
 
-| Constant | Value | Description |
-|---|---|---|
-| `SKIP_REASON_NONE` | 0 | The body is merged. |
-| `SKIP_REASON_OUTSIDE` | 1 | The body is not in the area, not below the parent, new since the last build, or an `AnimatableBody3D`. |
-| `SKIP_REASON_OTHER_CHUNK` | 2 | Another chunk has the body. |
-| `SKIP_REASON_TAGGED` | 3 | The body or one of its shapes has a script, metadata, a node tag or a connected signal, one of its shapes is in a group, or the body has a collision exception. A joint makes one, unless `exclude_nodes_from_collision` is off. Metadata that starts with `_` does not count, so walls that are locked or grouped in the editor are merged. |
-| `SKIP_REASON_SHAPE` | 4 | A shape is not a box, the box is skewed or flat, or there is no shape. |
-| `SKIP_REASON_DISABLED` | 6 | A shape is switched off, so the game may want to switch it on. |
-| `SKIP_REASON_SURFACE_VELOCITY` | 7 | The body is a conveyor belt: it has a constant velocity. |
-| `SKIP_REASON_CHANGED` | 8 | The body moved or changed in the game, or a script freed the collider of its group. |
-| `SKIP_REASON_NO_GAIN` | 9 | No box of the body can be joined with another one. |
-| `SKIP_REASON_GROUP` | 10 | The body is in a group that is not in [collider_groups](#collider_groups), or in two that are. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.4.0 | `SKIP_REASON_NONE` | 0 | The body is merged. |
+| 0.4.0 | `SKIP_REASON_OUTSIDE` | 1 | The body is not in the area, not below the parent, new since the last build, or an `AnimatableBody3D`. |
+| 0.4.0 | `SKIP_REASON_OTHER_CHUNK` | 2 | Another chunk has the body. |
+| 0.4.0 | `SKIP_REASON_TAGGED` | 3 | The body or one of its shapes has a script, metadata, a node tag or a connected signal, one of its shapes is in a group, or the body has a collision exception. A joint makes one, unless `exclude_nodes_from_collision` is off. Metadata that starts with `_` does not count, so walls that are locked or grouped in the editor are merged. |
+| 0.4.0 | `SKIP_REASON_SHAPE` | 4 | A shape is not a box, the box is skewed or flat, or there is no shape. |
+| 0.4.0 | `SKIP_REASON_DISABLED` | 6 | A shape is switched off, so the game may want to switch it on. |
+| 0.4.0 | `SKIP_REASON_SURFACE_VELOCITY` | 7 | The body is a conveyor belt: it has a constant velocity. |
+| 0.4.0 | `SKIP_REASON_CHANGED` | 8 | The body moved or changed in the game, or a script freed the collider of its group. |
+| 0.4.0 | `SKIP_REASON_NO_GAIN` | 9 | No box of the body can be joined with another one. |
+| 0.4.0 | `SKIP_REASON_GROUP` | 10 | The body is in a group that is not in [collider_groups](#collider_groups), or in two that are. |
 
 ## Property Descriptions
 

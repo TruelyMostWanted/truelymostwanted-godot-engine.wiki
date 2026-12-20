@@ -77,20 +77,20 @@ GD.Print(sprites.FindEntry(name: "tree") == treeId);  // true
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `Dictionary[int, SpriteSetEntry]` | [entries](#entries) | `{}` |
+| 0.4.0 | `Dictionary[int, SpriteSetEntry]` | [entries](#entries) = `{}` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `int` | [add_entry](#add_entry)(entry: `SpriteSetEntry`, id: `int` = -1) |
-| `int` | [find_entry](#find_entry)(name: `String`) const |
-| `SpriteSetEntry` | [get_entry](#get_entry)(id: `int`) const |
-| `PackedInt32Array` | [get_entry_ids](#get_entry_ids)() const |
-| `bool` | [has_entry](#has_entry)(id: `int`) const |
-| `void` | [remove_entry](#remove_entry)(id: `int`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `int` | [add_entry](#add_entry)(entry: `SpriteSetEntry`, id: `int` = -1) |
+| 0.4.0 | `int` | [find_entry](#find_entry)(name: `String`) const |
+| 0.4.0 | `SpriteSetEntry` | [get_entry](#get_entry)(id: `int`) const |
+| 0.4.0 | `PackedInt32Array` | [get_entry_ids](#get_entry_ids)() const |
+| 0.4.0 | `bool` | [has_entry](#has_entry)(id: `int`) const |
+| 0.4.0 | `void` | [remove_entry](#remove_entry)(id: `int`) |
 
 ## Signals
 

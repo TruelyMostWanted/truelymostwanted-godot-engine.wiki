@@ -96,37 +96,37 @@ forest.RemoveSprite(sprite: tree);
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `bool` | [resource_local_to_scene](#resource_local_to_scene) | `true` (overrides `Resource`) |
-| `PackedByteArray` | [sprite_data](#sprite_data) | `PackedByteArray()` |
+| 0.4.0 | `bool` | [resource_local_to_scene](#resource_local_to_scene) = `true` (overrides `Resource`) |
+| 0.4.0 | `PackedByteArray` | [sprite_data](#sprite_data) = `PackedByteArray()` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `int` | [add_sprite](#add_sprite)(position: `Vector2`, entry: `int`, animation: `StringName` = &"", start_time: `float` = 0.0) |
-| `PackedInt32Array` | [add_sprites](#add_sprites)(positions: `PackedVector2Array`, entry: `int`) |
-| `void` | [clear](#clear)() |
-| `StringName` | [get_sprite_animation](#get_sprite_animation)(sprite: `int`) const |
-| `float` | [get_sprite_animation_speed](#get_sprite_animation_speed)(sprite: `int`) const |
-| `int` | [get_sprite_count](#get_sprite_count)() const |
-| `int` | [get_sprite_entry](#get_sprite_entry)(sprite: `int`) const |
-| `PackedInt32Array` | [get_sprite_ids](#get_sprite_ids)() const |
-| `Color` | [get_sprite_modulate](#get_sprite_modulate)(sprite: `int`) const |
-| `Vector2` | [get_sprite_position](#get_sprite_position)(sprite: `int`) const |
-| `float` | [get_sprite_start_time](#get_sprite_start_time)(sprite: `int`) const |
-| `bool` | [has_sprite](#has_sprite)(sprite: `int`) const |
-| `bool` | [is_sprite_flipped_h](#is_sprite_flipped_h)(sprite: `int`) const |
-| `bool` | [is_sprite_flipped_v](#is_sprite_flipped_v)(sprite: `int`) const |
-| `void` | [remove_sprite](#remove_sprite)(sprite: `int`) |
-| `void` | [set_sprite_animation](#set_sprite_animation)(sprite: `int`, animation: `StringName`, start_time: `float` = 0.0) |
-| `void` | [set_sprite_entry](#set_sprite_entry)(sprite: `int`, entry: `int`) |
-| `void` | [set_sprite_flip_h](#set_sprite_flip_h)(sprite: `int`, flip_h: `bool`) |
-| `void` | [set_sprite_flip_v](#set_sprite_flip_v)(sprite: `int`, flip_v: `bool`) |
-| `void` | [set_sprite_modulate](#set_sprite_modulate)(sprite: `int`, modulate: `Color`) |
-| `void` | [set_sprite_position](#set_sprite_position)(sprite: `int`, position: `Vector2`) |
-| `void` | [set_sprite_positions](#set_sprite_positions)(sprites: `PackedInt32Array`, positions: `PackedVector2Array`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `int` | [add_sprite](#add_sprite)(position: `Vector2`, entry: `int`, animation: `StringName` = &"", start_time: `float` = 0.0) |
+| 0.4.0 | `PackedInt32Array` | [add_sprites](#add_sprites)(positions: `PackedVector2Array`, entry: `int`) |
+| 0.4.0 | `void` | [clear](#clear)() |
+| 0.4.0 | `StringName` | [get_sprite_animation](#get_sprite_animation)(sprite: `int`) const |
+| 0.4.0 | `float` | [get_sprite_animation_speed](#get_sprite_animation_speed)(sprite: `int`) const |
+| 0.4.0 | `int` | [get_sprite_count](#get_sprite_count)() const |
+| 0.4.0 | `int` | [get_sprite_entry](#get_sprite_entry)(sprite: `int`) const |
+| 0.4.0 | `PackedInt32Array` | [get_sprite_ids](#get_sprite_ids)() const |
+| 0.4.0 | `Color` | [get_sprite_modulate](#get_sprite_modulate)(sprite: `int`) const |
+| 0.4.0 | `Vector2` | [get_sprite_position](#get_sprite_position)(sprite: `int`) const |
+| 0.4.0 | `float` | [get_sprite_start_time](#get_sprite_start_time)(sprite: `int`) const |
+| 0.4.0 | `bool` | [has_sprite](#has_sprite)(sprite: `int`) const |
+| 0.4.0 | `bool` | [is_sprite_flipped_h](#is_sprite_flipped_h)(sprite: `int`) const |
+| 0.4.0 | `bool` | [is_sprite_flipped_v](#is_sprite_flipped_v)(sprite: `int`) const |
+| 0.4.0 | `void` | [remove_sprite](#remove_sprite)(sprite: `int`) |
+| 0.4.0 | `void` | [set_sprite_animation](#set_sprite_animation)(sprite: `int`, animation: `StringName`, start_time: `float` = 0.0) |
+| 0.4.0 | `void` | [set_sprite_entry](#set_sprite_entry)(sprite: `int`, entry: `int`) |
+| 0.4.0 | `void` | [set_sprite_flip_h](#set_sprite_flip_h)(sprite: `int`, flip_h: `bool`) |
+| 0.4.0 | `void` | [set_sprite_flip_v](#set_sprite_flip_v)(sprite: `int`, flip_v: `bool`) |
+| 0.4.0 | `void` | [set_sprite_modulate](#set_sprite_modulate)(sprite: `int`, modulate: `Color`) |
+| 0.4.0 | `void` | [set_sprite_position](#set_sprite_position)(sprite: `int`, position: `Vector2`) |
+| 0.4.0 | `void` | [set_sprite_positions](#set_sprite_positions)(sprites: `PackedInt32Array`, positions: `PackedVector2Array`) |
 
 ## Signals
 

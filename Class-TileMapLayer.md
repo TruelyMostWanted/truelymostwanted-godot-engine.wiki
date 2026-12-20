@@ -16,11 +16,9 @@ Node for 2D tile-based maps.
 
 1\. [Description](#description)<br>
 2\. [Planned changes](#planned-changes)<br>
-&emsp;2.1\. [shared_cells](#shared_cells)<br>
-&emsp;2.2\. [copy_cells](#copy_cells)<br>
-&emsp;2.3\. [Why not `cells` as the name?](#why-not-cells-as-the-name)<br>
-&emsp;2.4\. [How do I make one layer unique in code?](#how-do-i-make-one-layer-unique-in-code)<br>
-&emsp;2.5\. [A level inherits and painted its own cells earlier. Which cells win?](#a-level-inherits-and-painted-its-own-cells-earlier-which-cells-win)<br>
+&emsp;2.1\. [Why not `cells` as the name?](#why-not-cells-as-the-name)<br>
+&emsp;2.2\. [How do I make one layer unique in code?](#how-do-i-make-one-layer-unique-in-code)<br>
+&emsp;2.3\. [A level inherits and painted its own cells earlier. Which cells win?](#a-level-inherits-and-painted-its-own-cells-earlier-which-cells-win)<br>
 3\. [Tutorials](#tutorials)<br>
 4\. [Methods](#methods)<br>
 5\. [Properties](#properties)<br>
@@ -29,18 +27,20 @@ Node for 2D tile-based maps.
 &emsp;6.2\. [debug_show_path](#debug_show_path)<br>
 &emsp;6.3\. [disabled_physics_quadrants](#disabled_physics_quadrants)<br>
 &emsp;6.4\. [disabled_rendering_quadrants](#disabled_rendering_quadrants)<br>
+&emsp;6.5\. [shared_cells](#shared_cells)<br>
 7\. [Method Descriptions](#method-descriptions)<br>
 &emsp;7.1\. [convert_cell_coordinates](#convert_cell_coordinates)<br>
-&emsp;7.2\. [get_physics_quadrant_at](#get_physics_quadrant_at)<br>
-&emsp;7.3\. [get_physics_quadrant_rect](#get_physics_quadrant_rect)<br>
-&emsp;7.4\. [get_rendering_quadrant_at](#get_rendering_quadrant_at)<br>
-&emsp;7.5\. [get_rendering_quadrant_rect](#get_rendering_quadrant_rect)<br>
-&emsp;7.6\. [is_physics_quadrant_enabled](#is_physics_quadrant_enabled)<br>
-&emsp;7.7\. [is_rendering_quadrant_enabled](#is_rendering_quadrant_enabled)<br>
-&emsp;7.8\. [set_physics_quadrant_enabled](#set_physics_quadrant_enabled)<br>
-&emsp;7.9\. [set_physics_quadrants_enabled](#set_physics_quadrants_enabled)<br>
-&emsp;7.10\. [set_rendering_quadrant_enabled](#set_rendering_quadrant_enabled)<br>
-&emsp;7.11\. [set_rendering_quadrants_enabled](#set_rendering_quadrants_enabled)<br>
+&emsp;7.2\. [copy_cells](#copy_cells)<br>
+&emsp;7.3\. [get_physics_quadrant_at](#get_physics_quadrant_at)<br>
+&emsp;7.4\. [get_physics_quadrant_rect](#get_physics_quadrant_rect)<br>
+&emsp;7.5\. [get_rendering_quadrant_at](#get_rendering_quadrant_at)<br>
+&emsp;7.6\. [get_rendering_quadrant_rect](#get_rendering_quadrant_rect)<br>
+&emsp;7.7\. [is_physics_quadrant_enabled](#is_physics_quadrant_enabled)<br>
+&emsp;7.8\. [is_rendering_quadrant_enabled](#is_rendering_quadrant_enabled)<br>
+&emsp;7.9\. [set_physics_quadrant_enabled](#set_physics_quadrant_enabled)<br>
+&emsp;7.10\. [set_physics_quadrants_enabled](#set_physics_quadrants_enabled)<br>
+&emsp;7.11\. [set_rendering_quadrant_enabled](#set_rendering_quadrant_enabled)<br>
+&emsp;7.12\. [set_rendering_quadrants_enabled](#set_rendering_quadrants_enabled)<br>
 8\. [Measurements](#measurements)
 <!-- /toc -->
 
@@ -61,51 +61,7 @@ On a Y-sorted layer, `rendering_quadrant_size` splits the rows by x into pieces 
 
 Several layers can show the same cells. See the guide [Shared Tile Cells](Shared-Tile-Cells).
 
-| Type | Name | Default |
-|---|---|---|
-| `TileMapCells` | [shared_cells](#shared_cells) | `null` |
-
-| Return | Signature |
-|---|---|
-| `TileMapCells` | [copy_cells](#copy_cells)() const |
-
-### shared_cells
-`TileMapCells` **shared_cells** = `null`
-- `void set_shared_cells(value: TileMapCells)`
-- `TileMapCells get_shared_cells()`
-
-The cells this layer shows together with other layers, see [TileMapCells](Class-TileMapCells). `null` means that the layer has its own cells, as before.
-
-- While cells are shared, every change on this layer changes all layers with the same cells: `set_cell()`, `erase_cell()`, `clear()`, `set_pattern()`, the terrain methods, `fix_invalid_tiles()` and `tile_map_data`.
-- Assigning cells replaces the own cells of the layer. To take them along, assign `copy_cells()`.
-- Assigning `null` ends the sharing. The layer keeps the cells and exits it shows as its own.
-- The scene file then holds `shared_cells` instead of `tile_map_data`.
-- A scene that inherits and has its own `tile_map_data` from before keeps it, and this layer does not share. So before the layer is in the scene tree, assigning `tile_map_data` ends the sharing, with a warning in the console.
-- `convert_cell_coordinates()` converts the shared cells and their exits. Call it on one of the layers only.
-- `fix_invalid_tiles()` removes the cells that the TileSet of this layer does not have, also for layers with another TileSet.
-
-On invalid input: a cell out of range or broken data changes nothing, with an error. A cell whose tile is not in the TileSet stays in the list and shows nothing.
-
-**GDScript**
-```gdscript
-$Walls.shared_cells = $Walls.copy_cells()       # the painted cells move along
-$WallShadow.shared_cells = $Walls.shared_cells  # same cells from now on
-$Walls.erase_cell(Vector2i(7, 2))               # gone in both layers
-$WallShadow.shared_cells = null                 # own cells again, nothing disappears
-```
-
-**C#**
-```csharp
-walls.SharedCells = walls.CopyCells();              // the painted cells move along
-shadow.SharedCells = walls.SharedCells;             // same cells from now on
-walls.EraseCell(coords: new Vector2I(x: 7, y: 2));  // gone in both layers
-shadow.SharedCells = null;                          // own cells again, nothing disappears
-```
-
-### copy_cells
-`TileMapCells` **copy_cells**() const
-
-Returns a new [TileMapCells](Class-TileMapCells) with the cells and painted exits that this layer shows. It is not connected to any layer yet. Use it to start sharing and to make one layer unique. Takes no input, so nothing can be invalid. An empty layer gives empty cells, never `null`.
+Members: [shared_cells](#shared_cells), [copy_cells](#copy_cells).
 
 ### Why not `cells` as the name?
 
@@ -140,28 +96,30 @@ tile_map_data = PackedByteArray("AAAAAAAAAAABAAAAAAA=")
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [convert_cell_coordinates](#convert_cell_coordinates)(from_layout: `TileLayout`, from_swap_x_and_y_axis: `bool` = false, from_flip_x: `bool` = false, from_flip_y: `bool` = false) |
-| `Vector2i` | [get_physics_quadrant_at](#get_physics_quadrant_at)(cell: `Vector2i`) const |
-| `Rect2i` | [get_physics_quadrant_rect](#get_physics_quadrant_rect)(quadrant: `Vector2i`) const |
-| `Vector2i` | [get_rendering_quadrant_at](#get_rendering_quadrant_at)(cell: `Vector2i`) const |
-| `Rect2i` | [get_rendering_quadrant_rect](#get_rendering_quadrant_rect)(quadrant: `Vector2i`) const |
-| `bool` | [is_physics_quadrant_enabled](#is_physics_quadrant_enabled)(quadrant: `Vector2i`) const |
-| `bool` | [is_rendering_quadrant_enabled](#is_rendering_quadrant_enabled)(quadrant: `Vector2i`) const |
-| `void` | [set_physics_quadrant_enabled](#set_physics_quadrant_enabled)(quadrant: `Vector2i`, enabled: `bool`) |
-| `void` | [set_physics_quadrants_enabled](#set_physics_quadrants_enabled)(quadrants: `Rect2i`, enabled: `bool`) |
-| `void` | [set_rendering_quadrant_enabled](#set_rendering_quadrant_enabled)(quadrant: `Vector2i`, enabled: `bool`) |
-| `void` | [set_rendering_quadrants_enabled](#set_rendering_quadrants_enabled)(quadrants: `Rect2i`, enabled: `bool`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `void` | [convert_cell_coordinates](#convert_cell_coordinates)(from_layout: `TileLayout`, from_swap_x_and_y_axis: `bool` = false, from_flip_x: `bool` = false, from_flip_y: `bool` = false) |
+| 0.4.0 | `TileMapCells` | [copy_cells](#copy_cells)() const |
+| 0.4.0 | `Vector2i` | [get_physics_quadrant_at](#get_physics_quadrant_at)(cell: `Vector2i`) const |
+| 0.4.0 | `Rect2i` | [get_physics_quadrant_rect](#get_physics_quadrant_rect)(quadrant: `Vector2i`) const |
+| 0.4.0 | `Vector2i` | [get_rendering_quadrant_at](#get_rendering_quadrant_at)(cell: `Vector2i`) const |
+| 0.4.0 | `Rect2i` | [get_rendering_quadrant_rect](#get_rendering_quadrant_rect)(quadrant: `Vector2i`) const |
+| 0.4.0 | `bool` | [is_physics_quadrant_enabled](#is_physics_quadrant_enabled)(quadrant: `Vector2i`) const |
+| 0.4.0 | `bool` | [is_rendering_quadrant_enabled](#is_rendering_quadrant_enabled)(quadrant: `Vector2i`) const |
+| 0.4.0 | `void` | [set_physics_quadrant_enabled](#set_physics_quadrant_enabled)(quadrant: `Vector2i`, enabled: `bool`) |
+| 0.4.0 | `void` | [set_physics_quadrants_enabled](#set_physics_quadrants_enabled)(quadrants: `Rect2i`, enabled: `bool`) |
+| 0.4.0 | `void` | [set_rendering_quadrant_enabled](#set_rendering_quadrant_enabled)(quadrant: `Vector2i`, enabled: `bool`) |
+| 0.4.0 | `void` | [set_rendering_quadrants_enabled](#set_rendering_quadrants_enabled)(quadrants: `Rect2i`, enabled: `bool`) |
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `bool` | [debug_show_neighbors](#debug_show_neighbors) | `false` |
-| `bool` | [debug_show_path](#debug_show_path) | `false` |
-| `Array[Vector2i]` | [disabled_physics_quadrants](#disabled_physics_quadrants) | `[]` |
-| `Array[Vector2i]` | [disabled_rendering_quadrants](#disabled_rendering_quadrants) | `[]` |
+| 0.4.0 | `bool` | [debug_show_neighbors](#debug_show_neighbors) = `false` |
+| 0.4.0 | `bool` | [debug_show_path](#debug_show_path) = `false` |
+| 0.4.0 | `Array[Vector2i]` | [disabled_physics_quadrants](#disabled_physics_quadrants) = `[]` |
+| 0.4.0 | `Array[Vector2i]` | [disabled_rendering_quadrants](#disabled_rendering_quadrants) = `[]` |
+| 0.4.0 | `TileMapCells` | [shared_cells](#shared_cells) = `null` |
 
 ## Property Descriptions
 
@@ -219,6 +177,44 @@ list.push_back(Vector2i(2, 1));
 ground->set("disabled_rendering_quadrants", list);
 ```
 
+### shared_cells
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#786](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/786)
+`TileMapCells` **shared_cells** = `null`
+- `void set_shared_cells(value: TileMapCells)`
+- `TileMapCells get_shared_cells()`
+
+The cells this layer shows together with other layers, see [TileMapCells](Class-TileMapCells). `null` means that the layer has its own cells, as before.
+
+- While cells are shared, every change on this layer changes all layers with the same cells: `set_cell()`, `erase_cell()`, `clear()`, `set_pattern()`, the terrain methods, `fix_invalid_tiles()` and `tile_map_data`.
+- Assigning cells replaces the own cells of the layer. To take them along, assign `copy_cells()`.
+- Assigning `null` ends the sharing. The layer keeps the cells and exits it shows as its own.
+- The scene file then holds `shared_cells` instead of `tile_map_data`.
+- A scene that inherits and has its own `tile_map_data` from before keeps it, and this layer does not share. So before the layer is in the scene tree, assigning `tile_map_data` ends the sharing, with a warning in the console.
+- `convert_cell_coordinates()` converts the shared cells and their exits. Call it on one of the layers only.
+- `fix_invalid_tiles()` removes the cells that the TileSet of this layer does not have, also for layers with another TileSet.
+
+On invalid input: a cell out of range or broken data changes nothing, with an error. A cell whose tile is not in the TileSet stays in the list and shows nothing.
+
+**GDScript**
+```gdscript
+$Walls.shared_cells = $Walls.copy_cells()       # the painted cells move along
+$WallShadow.shared_cells = $Walls.shared_cells  # same cells from now on
+$Walls.erase_cell(Vector2i(7, 2))               # gone in both layers
+$WallShadow.shared_cells = null                 # own cells again, nothing disappears
+```
+
+**C#**
+```csharp
+walls.SharedCells = walls.CopyCells();              // the painted cells move along
+shadow.SharedCells = walls.SharedCells;             // same cells from now on
+walls.EraseCell(coords: new Vector2I(x: 7, y: 2));  // gone in both layers
+shadow.SharedCells = null;                          // own cells again, nothing disappears
+```
+
 ## Method Descriptions
 
 ### convert_cell_coordinates
@@ -255,6 +251,16 @@ bool old_flip_y = tile_set->is_flip_y();
 tile_set->set_swap_x_and_y_axis(true);
 layer->convert_cell_coordinates(old_layout, old_swap, old_flip_x, old_flip_y);
 ```
+
+### copy_cells
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#786](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/786)
+`TileMapCells` **copy_cells**() const
+
+Returns a new [TileMapCells](Class-TileMapCells) with the cells and painted exits that this layer shows. It is not connected to any layer yet. Use it to start sharing and to make one layer unique. Takes no input, so nothing can be invalid. An empty layer gives empty cells, never `null`.
 
 ### get_physics_quadrant_at
 `Vector2i` **get_physics_quadrant_at**(cell: `Vector2i`) const

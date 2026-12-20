@@ -58,9 +58,9 @@ public void PlayWithoutPad()
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `Dictionary[StringName, AudioStream]` | [sounds](#sounds) | `{}` |
+| 0.4.0 | `Dictionary[StringName, AudioStream]` | [sounds](#sounds) = `{}` |
 
 ## Property Descriptions
 

@@ -67,17 +67,17 @@ foreach (ApplicationParameter parameter in ApplicationParameterServer.GetParamet
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `ParameterKind` | [kind](#kind) | `KIND_GAME` |
-| `String` | [name](#name) | `""` |
-| `String` | [value](#value) | `""` |
+| 0.4.0 | `ParameterKind` | [kind](#kind) = `KIND_GAME` |
+| 0.4.0 | `String` | [name](#name) = `""` |
+| 0.4.0 | `String` | [value](#value) = `""` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `bool` | [has_value](#has_value)() const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `bool` | [has_value](#has_value)() const |
 
 ## Enumerations
 
@@ -85,12 +85,12 @@ foreach (ApplicationParameter parameter in ApplicationParameterServer.GetParamet
 
 A bit field: several kinds can be combined with `|`, for the filters of `ApplicationParameterServer`. In C#, it is a `[Flags]` enum.
 
-| Constant | Value | Description |
-|---|---|---|
-| `KIND_GAME` | 1 | The engine does not use it. Everything after `--` or `++`, and every unknown name before it. |
-| `KIND_ENGINE` | 2 | The engine uses it, such as `--headless` or the scene file to start. |
-| `KIND_EDITOR` | 4 | Connects the game to the editor that started it: `--remote-debug`, `--editor-pid`, `--wid`, `--embedded`. |
-| `KIND_ALL` | 7 | All of them. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.4.0 | `KIND_GAME` | 1 | The engine does not use it. Everything after `--` or `++`, and every unknown name before it. |
+| 0.4.0 | `KIND_ENGINE` | 2 | The engine uses it, such as `--headless` or the scene file to start. |
+| 0.4.0 | `KIND_EDITOR` | 4 | Connects the game to the editor that started it: `--remote-debug`, `--editor-pid`, `--wid`, `--embedded`. |
+| 0.4.0 | `KIND_ALL` | 7 | All of them. |
 
 ## Property Descriptions
 

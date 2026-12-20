@@ -72,16 +72,16 @@ public partial class Chest : Node2D
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `StringName` | [event_name](#event_name) | `&""` |
-| `Variant` | [payload](#payload) | `null` |
+| 0.4.0 | `StringName` | [event_name](#event_name) = `&""` |
+| 0.4.0 | `Variant` | [payload](#payload) = `null` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [emit](#emit)(sender: `Object` = null) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `void` | [emit](#emit)(sender: `Object` = null) |
 
 ## Property Descriptions
 

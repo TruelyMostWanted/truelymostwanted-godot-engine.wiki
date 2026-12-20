@@ -71,10 +71,10 @@ UtilityFunctions::print("Peak: ", String::humanize_size(int64_t(info["peak"])));
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Dictionary` | [get_process_memory_info](#get_process_memory_info)() *const* |
-| `int` | [get_process_memory_usage](#get_process_memory_usage)() *const* |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `Dictionary` | [get_process_memory_info](#get_process_memory_info)() *const* |
+| 0.4.0 | `int` | [get_process_memory_usage](#get_process_memory_usage)() *const* |
 
 ## Method Descriptions
 

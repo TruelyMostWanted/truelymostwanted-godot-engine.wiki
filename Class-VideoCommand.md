@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
 > **STATUS:** 🟡 Planned<br>
-> **FEATURE:** [#1602](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/#1602)
+> **FEATURE:** [#1602](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1602)
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
@@ -41,7 +41,7 @@ One action of a film player as data, such as "next film" or "lower the film soun
 - **Does:** describes one film action with flat values, so it can be saved and edited.
 - **Does not:** run itself (that is [`VideoStreamPlayer.execute()`](Class-VideoStreamPlayer#video-commands)), or hold many actions (that is [VideoCommands](Class-VideoCommands)).
 - **Used by:** a TV remote, a cutscene `AnimationPlayer`, a gallery menu, a modder's list file.
-- **Data model:** DATAMODEL of [#1608](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/#1608), model `VideoCommand`
+- **Data model:** DATAMODEL of [#1608](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1608), model `VideoCommand`
 
 ## Description
 
@@ -101,38 +101,38 @@ tv.Execute(command: voice);
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `Command` | [command](#command) | `0` |
-| `StringName` | [command_name](#command_name) | `&""` |
-| `float` | [fade_time](#fade_time) | `-1.0` |
-| `float` | [position](#position) | `0.0` |
-| `float` | [speed_scale](#speed_scale) | `1.0` |
-| `String` | [stream_path](#stream_path) | `""` |
-| `int` | [track_index](#track_index) | `0` |
-| `String` | [transition_path](#transition_path) | `""` |
-| `float` | [volume_db](#volume_db) | `0.0` |
+| 0.4.0 | `Command` | [command](#command) = `0` |
+| 0.4.0 | `StringName` | [command_name](#command_name) = `&""` |
+| 0.4.0 | `float` | [fade_time](#fade_time) = `-1.0` |
+| 0.4.0 | `float` | [position](#position) = `0.0` |
+| 0.4.0 | `float` | [speed_scale](#speed_scale) = `1.0` |
+| 0.4.0 | `String` | [stream_path](#stream_path) = `""` |
+| 0.4.0 | `int` | [track_index](#track_index) = `0` |
+| 0.4.0 | `String` | [transition_path](#transition_path) = `""` |
+| 0.4.0 | `float` | [volume_db](#volume_db) = `0.0` |
 
 ## Enumerations
 
 ### enum Command
 
-| Constant | Value | Description |
-|---|---|---|
-| `COMMAND_PLAY` | 0 | Sets `stream` to `stream_path` if it is not empty, then plays from `position`. See `VideoStreamPlayer.play()`. |
-| `COMMAND_STOP` | 1 | Stops the player. See `VideoStreamPlayer.stop()`. |
-| `COMMAND_PAUSE` | 2 | Pauses the player, as `paused = true`. |
-| `COMMAND_RESUME` | 3 | Resumes a paused player, as `paused = false`. |
-| `COMMAND_TOGGLE` | 4 | Stops a player that plays or is paused; plays a stopped one like `COMMAND_PLAY`. Made for one button. |
-| `COMMAND_PLAY_TRACK` | 5 | Goes to the film at `track_index` of the playlist. See [`play_track()`](Class-VideoStreamPlayer#playlists). |
-| `COMMAND_PLAY_NEXT` | 6 | Goes one film forward. See [`play_next_track()`](Class-VideoStreamPlayer#playlists). |
-| `COMMAND_PLAY_PREVIOUS` | 7 | Goes one film back. See [`play_previous_track()`](Class-VideoStreamPlayer#playlists). |
-| `COMMAND_SET_VOLUME` | 8 | Moves `volume_db` of the player to `volume_db`, in `fade_time` seconds. |
-| `COMMAND_SET_SPEED` | 9 | Sets `speed_scale` of the player. |
-| `COMMAND_SEEK` | 10 | Jumps to `position` in the film that plays, as `stream_position`. |
-| `COMMAND_RESTART_TRACK` | 11 | Plays the film that plays again from its start. See [`restart_track()`](Class-VideoStreamPlayer#playlists). |
-| `COMMAND_FINISH_TRACK` | 12 | Ends the film that plays; what comes then is as at its end. See [`finish_track()`](Class-VideoStreamPlayer#playlists). |
-| `COMMAND_TRANSITION_TO` | 13 | Changes to `stream_path` with the transition at `transition_path`. See [`transition_to()`](Class-VideoStreamPlayer#transitions). |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.4.0 | `COMMAND_PLAY` | 0 | Sets `stream` to `stream_path` if it is not empty, then plays from `position`. See `VideoStreamPlayer.play()`. |
+| 0.4.0 | `COMMAND_STOP` | 1 | Stops the player. See `VideoStreamPlayer.stop()`. |
+| 0.4.0 | `COMMAND_PAUSE` | 2 | Pauses the player, as `paused = true`. |
+| 0.4.0 | `COMMAND_RESUME` | 3 | Resumes a paused player, as `paused = false`. |
+| 0.4.0 | `COMMAND_TOGGLE` | 4 | Stops a player that plays or is paused; plays a stopped one like `COMMAND_PLAY`. Made for one button. |
+| 0.4.0 | `COMMAND_PLAY_TRACK` | 5 | Goes to the film at `track_index` of the playlist. See [`play_track()`](Class-VideoStreamPlayer#playlists). |
+| 0.4.0 | `COMMAND_PLAY_NEXT` | 6 | Goes one film forward. See [`play_next_track()`](Class-VideoStreamPlayer#playlists). |
+| 0.4.0 | `COMMAND_PLAY_PREVIOUS` | 7 | Goes one film back. See [`play_previous_track()`](Class-VideoStreamPlayer#playlists). |
+| 0.4.0 | `COMMAND_SET_VOLUME` | 8 | Moves `volume_db` of the player to `volume_db`, in `fade_time` seconds. |
+| 0.4.0 | `COMMAND_SET_SPEED` | 9 | Sets `speed_scale` of the player. |
+| 0.4.0 | `COMMAND_SEEK` | 10 | Jumps to `position` in the film that plays, as `stream_position`. |
+| 0.4.0 | `COMMAND_RESTART_TRACK` | 11 | Plays the film that plays again from its start. See [`restart_track()`](Class-VideoStreamPlayer#playlists). |
+| 0.4.0 | `COMMAND_FINISH_TRACK` | 12 | Ends the film that plays; what comes then is as at its end. See [`finish_track()`](Class-VideoStreamPlayer#playlists). |
+| 0.4.0 | `COMMAND_TRANSITION_TO` | 13 | Changes to `stream_path` with the transition at `transition_path`. See [`transition_to()`](Class-VideoStreamPlayer#transitions). |
 
 ## Property Descriptions
 

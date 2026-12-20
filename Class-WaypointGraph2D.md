@@ -80,24 +80,24 @@ roads.ConnectPoints(id: gate, toId: ford);
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `int` | [add_point](#add_point)(position: `Vector2`, weight_scale: `float` = `1.0`) |
-| `bool` | [are_points_connected](#are_points_connected)(id: `int`, to_id: `int`, bidirectional: `bool` = `true`) const |
-| `void` | [clear](#clear)() |
-| `void` | [connect_points](#connect_points)(id: `int`, to_id: `int`, bidirectional: `bool` = `true`) |
-| `void` | [disconnect_points](#disconnect_points)(id: `int`, to_id: `int`, bidirectional: `bool` = `true`) |
-| `PackedInt64Array` | [get_point_connections](#get_point_connections)(id: `int`) const |
-| `int` | [get_point_count](#get_point_count)() const |
-| `PackedInt64Array` | [get_point_ids](#get_point_ids)() const |
-| `Vector2` | [get_point_position](#get_point_position)(id: `int`) const |
-| `float` | [get_point_weight_scale](#get_point_weight_scale)(id: `int`) const |
-| `bool` | [has_point](#has_point)(id: `int`) const |
-| `bool` | [is_point_disabled](#is_point_disabled)(id: `int`) const |
-| `void` | [remove_point](#remove_point)(id: `int`) |
-| `void` | [set_point_disabled](#set_point_disabled)(id: `int`, disabled: `bool` = `true`) |
-| `void` | [set_point_position](#set_point_position)(id: `int`, position: `Vector2`) |
-| `void` | [set_point_weight_scale](#set_point_weight_scale)(id: `int`, weight_scale: `float`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `int` | [add_point](#add_point)(position: `Vector2`, weight_scale: `float` = `1.0`) |
+| 0.4.0 | `bool` | [are_points_connected](#are_points_connected)(id: `int`, to_id: `int`, bidirectional: `bool` = `true`) const |
+| 0.4.0 | `void` | [clear](#clear)() |
+| 0.4.0 | `void` | [connect_points](#connect_points)(id: `int`, to_id: `int`, bidirectional: `bool` = `true`) |
+| 0.4.0 | `void` | [disconnect_points](#disconnect_points)(id: `int`, to_id: `int`, bidirectional: `bool` = `true`) |
+| 0.4.0 | `PackedInt64Array` | [get_point_connections](#get_point_connections)(id: `int`) const |
+| 0.4.0 | `int` | [get_point_count](#get_point_count)() const |
+| 0.4.0 | `PackedInt64Array` | [get_point_ids](#get_point_ids)() const |
+| 0.4.0 | `Vector2` | [get_point_position](#get_point_position)(id: `int`) const |
+| 0.4.0 | `float` | [get_point_weight_scale](#get_point_weight_scale)(id: `int`) const |
+| 0.4.0 | `bool` | [has_point](#has_point)(id: `int`) const |
+| 0.4.0 | `bool` | [is_point_disabled](#is_point_disabled)(id: `int`) const |
+| 0.4.0 | `void` | [remove_point](#remove_point)(id: `int`) |
+| 0.4.0 | `void` | [set_point_disabled](#set_point_disabled)(id: `int`, disabled: `bool` = `true`) |
+| 0.4.0 | `void` | [set_point_position](#set_point_position)(id: `int`, position: `Vector2`) |
+| 0.4.0 | `void` | [set_point_weight_scale](#set_point_weight_scale)(id: `int`, weight_scale: `float`) |
 
 ## Method Descriptions
 

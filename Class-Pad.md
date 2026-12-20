@@ -92,32 +92,32 @@ public partial class LightPad : Pad
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `ActionMode` | [action_mode](#action_mode) | `0` (overrides `BaseButton`) |
-| `Color` | [color](#color) | `Color(0.45, 0.45, 0.5, 1)` |
-| `int` | [midi_channel](#midi_channel) | `-1` |
-| `int` | [midi_note](#midi_note) | `-1` |
-| `PadConfig` | [pad_config](#pad_config) | `null` |
+| 0.4.0 | `ActionMode` | [action_mode](#action_mode) = `0` (overrides `BaseButton`) |
+| 0.4.0 | `Color` | [color](#color) = `Color(0.45, 0.45, 0.5, 1)` |
+| 0.4.0 | `int` | [midi_channel](#midi_channel) = `-1` |
+| 0.4.0 | `int` | [midi_note](#midi_note) = `-1` |
+| 0.4.0 | `PadConfig` | [pad_config](#pad_config) = `null` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `float` | [get_press_velocity](#get_press_velocity)() const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `float` | [get_press_velocity](#get_press_velocity)() const |
 
 ## Constants
 
-| Constant | Value | Description |
-|---|---|---|
-| `MIDI_CHANNEL_ANY` | -1 | The pad listens to all channels. |
-| `MIDI_NOTE_NONE` | -1 | The pad does not listen to MIDI. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.4.0 | `MIDI_CHANNEL_ANY` | -1 | The pad listens to all channels. |
+| 0.4.0 | `MIDI_NOTE_NONE` | -1 | The pad does not listen to MIDI. |
 
 ## Theme Properties
 
-| Type | Name | Default | Description |
+| Version | Type | Name | Description |
 |---|---|---|---|
-| `StyleBox` | panel | white `StyleBoxFlat` with a border of 2 pixels | Box of the pad in every state, tinted with its color. |
+| 0.4.0 | `StyleBox` | panel = white `StyleBoxFlat` with a border of 2 pixels | Box of the pad in every state, tinted with its color. |
 
 Set it in a theme for the type `Pad`, then it holds for every kind of pad. Or set it on one pad, under "Theme Overrides > Styles". The theme properties of `Button` work too. A box for a single state wins over `panel` in this state and is drawn as it is, without tint:
 

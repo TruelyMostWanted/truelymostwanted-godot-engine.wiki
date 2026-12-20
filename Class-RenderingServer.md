@@ -16,12 +16,12 @@ Draws everything that is visible, with or without nodes. This page lists only wh
 &emsp;1.1\. [Responsibility](#responsibility)<br>
 &emsp;1.2\. [Description](#description)<br>
 &emsp;1.3\. [Tutorials](#tutorials)<br>
-&emsp;1.4\. [Methods](#methods)<br>
-2\. [Method Descriptions](#method-descriptions)<br>
-&emsp;2.1\. [canvas_item_batch_start](#canvas_item_batch_start)<br>
-&emsp;2.2\. [canvas_item_batch_end](#canvas_item_batch_end)<br>
-3\. [Decisions](#decisions)<br>
-&emsp;3.1\. [Why does a forgotten end not draw here?](#why-does-a-forgotten-end-not-draw-here)
+2\. [Methods](#methods)<br>
+3\. [Method Descriptions](#method-descriptions)<br>
+&emsp;3.1\. [canvas_item_batch_start](#canvas_item_batch_start)<br>
+&emsp;3.2\. [canvas_item_batch_end](#canvas_item_batch_end)<br>
+4\. [Decisions](#decisions)<br>
+&emsp;4.1\. [Why does a forgotten end not draw here?](#why-does-a-forgotten-end-not-draw-here)
 <!-- /toc -->
 
 ## Planned changes
@@ -92,12 +92,12 @@ public partial class Stars : Node2D
 
 - [Draw Batches](Draw-Batches)
 
-### Methods
+## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [canvas_item_batch_start](#canvas_item_batch_start)(item: `RID`) |
-| `void` | [canvas_item_batch_end](#canvas_item_batch_end)(item: `RID`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `void` | [canvas_item_batch_end](#canvas_item_batch_end)(item: `RID`) |
+| 0.4.0 | `void` | [canvas_item_batch_start](#canvas_item_batch_start)(item: `RID`) |
 
 ## Method Descriptions
 

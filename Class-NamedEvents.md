@@ -61,15 +61,15 @@ public override void _Ready()
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `Array[NamedEvent]` | [events](#events) | `[]` |
+| 0.4.0 | `Array[NamedEvent]` | [events](#events) = `[]` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [emit](#emit)(sender: `Object` = null) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `void` | [emit](#emit)(sender: `Object` = null) |
 
 ## Property Descriptions
 

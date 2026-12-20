@@ -11,16 +11,17 @@ Mixes all sounds through the audio buses and sends them to the device. This page
 &emsp;1.1\. [Responsibility](#responsibility)<br>
 &emsp;1.2\. [Description](#description)<br>
 &emsp;1.3\. [Tutorials](#tutorials)<br>
-&emsp;1.4\. [Methods](#methods)<br>
-&emsp;1.5\. [enum BusOutputMode](#enum-busoutputmode)<br>
-&emsp;1.6\. [enum StereoSide](#enum-stereoside)<br>
-2\. [Method Descriptions](#method-descriptions)<br>
-&emsp;2.1\. [get_bus_output_mode](#get_bus_output_mode)<br>
-&emsp;2.2\. [set_bus_output_mode](#set_bus_output_mode)<br>
-3\. [Decisions](#decisions)<br>
-&emsp;3.1\. [Why a mode of the bus and not a property of the speaker?](#why-a-mode-of-the-bus-and-not-a-property-of-the-speaker)<br>
-&emsp;3.2\. [Why does the Audio panel say "Speaker Nodes Only"?](#why-does-the-audio-panel-say-speaker-nodes-only)<br>
-&emsp;3.3\. [Why does automatic go back to direct?](#why-does-automatic-go-back-to-direct)
+2\. [Methods](#methods)<br>
+3\. [Enumerations](#enumerations)<br>
+&emsp;3.1\. [enum BusOutputMode](#enum-busoutputmode)<br>
+&emsp;3.2\. [enum StereoSide](#enum-stereoside)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [get_bus_output_mode](#get_bus_output_mode)<br>
+&emsp;4.2\. [set_bus_output_mode](#set_bus_output_mode)<br>
+5\. [Decisions](#decisions)<br>
+&emsp;5.1\. [Why a mode of the bus and not a property of the speaker?](#why-a-mode-of-the-bus-and-not-a-property-of-the-speaker)<br>
+&emsp;5.2\. [Why does the Audio panel say "Speaker Nodes Only"?](#why-does-the-audio-panel-say-speaker-nodes-only)<br>
+&emsp;5.3\. [Why does automatic go back to direct?](#why-does-automatic-go-back-to-direct)
 <!-- /toc -->
 
 ## Planned changes
@@ -67,41 +68,69 @@ public override void _Ready()
 
 - [Audio speakers](Audio-Speakers)
 
-### Methods
+Members: [get_bus_output_mode](#get_bus_output_mode), [set_bus_output_mode](#set_bus_output_mode).
 
-| Return | Signature |
-|---|---|
-| `BusOutputMode` | [get_bus_output_mode](#get_bus_output_mode)(bus_idx: `int`) const |
-| `void` | [set_bus_output_mode](#set_bus_output_mode)(bus_idx: `int`, mode: `BusOutputMode`) |
+## Methods
+
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `BusOutputMode` | [get_bus_output_mode](#get_bus_output_mode)(bus_idx: `int`) const |
+| 0.4.0 | `void` | [set_bus_output_mode](#set_bus_output_mode)(bus_idx: `int`, mode: `BusOutputMode`) |
+
+## Enumerations
 
 ### enum BusOutputMode
 
-| Constant | Value | Description |
-|---|---|---|
-| `BUS_OUTPUT_MODE_AUTO` | 0 | Directly, until a speaker of this bus is switched on. Then only through the speakers. |
-| `BUS_OUTPUT_MODE_DIRECT_AND_SPEAKERS` | 1 | Directly and through the speakers. |
-| `BUS_OUTPUT_MODE_SPEAKERS_ONLY` | 2 | Only through speakers. Without one the bus is silent. |
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#926](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/926)
+
+
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.4.0 | `BUS_OUTPUT_MODE_AUTO` | 0 | Directly, until a speaker of this bus is switched on. Then only through the speakers. |
+| 0.4.0 | `BUS_OUTPUT_MODE_DIRECT_AND_SPEAKERS` | 1 | Directly and through the speakers. |
+| 0.4.0 | `BUS_OUTPUT_MODE_SPEAKERS_ONLY` | 2 | Only through speakers. Without one the bus is silent. |
 
 ### enum StereoSide
 
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#926](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/926)
+
+
 Used by `stereo_side` of [AudioSpeaker2D](Class-AudioSpeaker2D#stereo_side) and [AudioSpeaker3D](Class-AudioSpeaker3D#stereo_side).
 
-| Constant | Value | Description |
-|---|---|---|
-| `STEREO_SIDE_BOTH` | 0 | Both sides as one signal: half of left plus half of right. |
-| `STEREO_SIDE_LEFT` | 1 | Only the left side. |
-| `STEREO_SIDE_RIGHT` | 2 | Only the right side. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.4.0 | `STEREO_SIDE_BOTH` | 0 | Both sides as one signal: half of left plus half of right. |
+| 0.4.0 | `STEREO_SIDE_LEFT` | 1 | Only the left side. |
+| 0.4.0 | `STEREO_SIDE_RIGHT` | 2 | Only the right side. |
 
 With surround, center, rear and side are added to left and right with a factor of 0.707 before that. The bass channel is left out, because a speaker feeds it by itself.
 
 ## Method Descriptions
 
 ### get_bus_output_mode
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#926](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/926)
+
 `BusOutputMode` **get_bus_output_mode**(bus_idx: `int`) const
 
 Returns how the bus is heard. On invalid input: if there is no bus with this number, an error and `BUS_OUTPUT_MODE_AUTO`.
 
 ### set_bus_output_mode
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#926](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/926)
+
 `void` **set_bus_output_mode**(bus_idx: `int`, mode: `BusOutputMode`)
 
 Sets how the bus is heard, without a click. `Master` is allowed too. On invalid input: if there is no bus with this number, or the mode is unknown, an error and nothing changes.

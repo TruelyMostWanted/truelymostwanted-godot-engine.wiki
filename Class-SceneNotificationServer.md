@@ -112,15 +112,15 @@ public void Sunset()
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `StringName` | [get_notification_name](#get_notification_name)(notification: `int`) const |
-| `bool` | [has_notification](#has_notification)(name: `StringName`) const |
-| `int` | [register_notification](#register_notification)(name: `StringName`) |
-| `int` | [send_to_all](#send_to_all)(notification: `int`, nodes_per_frame: `int` = 0) |
-| `int` | [send_to_group](#send_to_group)(group: `StringName`, notification: `int`, nodes_per_frame: `int` = 0) |
-| `int` | [send_to_subtree](#send_to_subtree)(root: `Node`, notification: `int`, nodes_per_frame: `int` = 0) |
-| `int` | [send_to_type](#send_to_type)(type: `String`, notification: `int`, nodes_per_frame: `int` = 0) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `StringName` | [get_notification_name](#get_notification_name)(notification: `int`) const |
+| 0.4.0 | `bool` | [has_notification](#has_notification)(name: `StringName`) const |
+| 0.4.0 | `int` | [register_notification](#register_notification)(name: `StringName`) |
+| 0.4.0 | `int` | [send_to_all](#send_to_all)(notification: `int`, nodes_per_frame: `int` = 0) |
+| 0.4.0 | `int` | [send_to_group](#send_to_group)(group: `StringName`, notification: `int`, nodes_per_frame: `int` = 0) |
+| 0.4.0 | `int` | [send_to_subtree](#send_to_subtree)(root: `Node`, notification: `int`, nodes_per_frame: `int` = 0) |
+| 0.4.0 | `int` | [send_to_type](#send_to_type)(type: `String`, notification: `int`, nodes_per_frame: `int` = 0) |
 
 ## Signals
 
@@ -130,10 +130,10 @@ Emitted after the last node was told, for each `send_to_` call that chose nodes 
 
 ## Constants
 
-| Constant | Value | Description |
-|---|---|---|
-| `FIRST_NOTIFICATION` | 1000000000 | The first number that is given out. Godot's own numbers end at 10000. Do not write numbers from here on by hand. |
-| `MAX_SEND_DEPTH` | 64 | So many notifications can run inside each other, when nodes send again in `_notification`. The next one is an error. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.4.0 | `FIRST_NOTIFICATION` | 1000000000 | The first number that is given out. Godot's own numbers end at 10000. Do not write numbers from here on by hand. |
+| 0.4.0 | `MAX_SEND_DEPTH` | 64 | So many notifications can run inside each other, when nodes send again in `_notification`. The next one is an error. |
 
 ## Method Descriptions
 

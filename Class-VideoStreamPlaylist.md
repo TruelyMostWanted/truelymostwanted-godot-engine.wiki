@@ -90,23 +90,23 @@ public override void _Ready()
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `bool` | [loop](#loop) | `true` |
-| `bool` | [loop_track](#loop_track) | `false` |
-| `bool` | [shuffle](#shuffle) | `false` |
-| `VideoStream[]` | [streams](#streams) | `[]` |
+| 0.4.0 | `bool` | [loop](#loop) = `true` |
+| 0.4.0 | `bool` | [loop_track](#loop_track) = `false` |
+| 0.4.0 | `bool` | [shuffle](#shuffle) = `false` |
+| 0.4.0 | `VideoStream[]` | [streams](#streams) = `[]` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [add_stream](#add_stream)(stream: `VideoStream`) |
-| `int` | [find_stream](#find_stream)(stream: `VideoStream`) const |
-| `String` | [get_stream_name](#get_stream_name)(index: `int`) const |
-| `void` | [insert_stream](#insert_stream)(index: `int`, stream: `VideoStream`) |
-| `void` | [move_stream](#move_stream)(from: `int`, to: `int`) |
-| `void` | [remove_stream](#remove_stream)(index: `int`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `void` | [add_stream](#add_stream)(stream: `VideoStream`) |
+| 0.4.0 | `int` | [find_stream](#find_stream)(stream: `VideoStream`) const |
+| 0.4.0 | `String` | [get_stream_name](#get_stream_name)(index: `int`) const |
+| 0.4.0 | `void` | [insert_stream](#insert_stream)(index: `int`, stream: `VideoStream`) |
+| 0.4.0 | `void` | [move_stream](#move_stream)(from: `int`, to: `int`) |
+| 0.4.0 | `void` | [remove_stream](#remove_stream)(index: `int`) |
 
 ## Property Descriptions
 

@@ -123,32 +123,32 @@ public partial class Trees : SpriteLayer
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `float` | [animation_time](#animation_time) | `0.0` |
-| `Array[Vector2i]` | [disabled_quadrants](#disabled_quadrants) | `[]` |
-| `Rect2` | [first_quadrant](#first_quadrant) | `Rect2(0, 0, 1024, 1024)` |
-| `PlacedSprites` | [placed_sprites](#placed_sprites) | `PlacedSprites()` |
-| `bool` | [quadrant_flip_x](#quadrant_flip_x) | `false` |
-| `bool` | [quadrant_flip_y](#quadrant_flip_y) | `false` |
-| `bool` | [quadrant_swap_x_and_y_axis](#quadrant_swap_x_and_y_axis) | `false` |
-| `SpriteSet` | [sprite_set](#sprite_set) | `null` |
-| `bool` | [y_sort_enabled](#y_sort_enabled) | `true` (overrides `CanvasItem`) |
+| 0.4.0 | `float` | [animation_time](#animation_time) = `0.0` |
+| 0.4.0 | `Array[Vector2i]` | [disabled_quadrants](#disabled_quadrants) = `[]` |
+| 0.4.0 | `Rect2` | [first_quadrant](#first_quadrant) = `Rect2(0, 0, 1024, 1024)` |
+| 0.4.0 | `PlacedSprites` | [placed_sprites](#placed_sprites) = `PlacedSprites()` |
+| 0.4.0 | `bool` | [quadrant_flip_x](#quadrant_flip_x) = `false` |
+| 0.4.0 | `bool` | [quadrant_flip_y](#quadrant_flip_y) = `false` |
+| 0.4.0 | `bool` | [quadrant_swap_x_and_y_axis](#quadrant_swap_x_and_y_axis) = `false` |
+| 0.4.0 | `SpriteSet` | [sprite_set](#sprite_set) = `null` |
+| 0.4.0 | `bool` | [y_sort_enabled](#y_sort_enabled) = `true` (overrides `CanvasItem`) |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Vector2i` | [get_quadrant_at](#get_quadrant_at)(position: `Vector2`) const |
-| `Rect2` | [get_quadrant_rect](#get_quadrant_rect)(quadrant: `Vector2i`) const |
-| `int` | [get_sprite_at](#get_sprite_at)(position: `Vector2`) const |
-| `Rect2` | [get_sprite_rect](#get_sprite_rect)(sprite: `int`) const |
-| `PackedInt32Array` | [get_sprites_in_rect](#get_sprites_in_rect)(rect: `Rect2`) const |
-| `bool` | [is_quadrant_enabled](#is_quadrant_enabled)(quadrant: `Vector2i`) const |
-| `void` | [play_sprite](#play_sprite)(sprite: `int`, animation: `StringName`) |
-| `void` | [set_quadrant_enabled](#set_quadrant_enabled)(quadrant: `Vector2i`, enabled: `bool`) |
-| `void` | [set_quadrants_enabled](#set_quadrants_enabled)(quadrants: `Rect2i`, enabled: `bool`) |
-| `void` | [set_sprite_animation_speed](#set_sprite_animation_speed)(sprite: `int`, speed: `float`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `Vector2i` | [get_quadrant_at](#get_quadrant_at)(position: `Vector2`) const |
+| 0.4.0 | `Rect2` | [get_quadrant_rect](#get_quadrant_rect)(quadrant: `Vector2i`) const |
+| 0.4.0 | `int` | [get_sprite_at](#get_sprite_at)(position: `Vector2`) const |
+| 0.4.0 | `Rect2` | [get_sprite_rect](#get_sprite_rect)(sprite: `int`) const |
+| 0.4.0 | `PackedInt32Array` | [get_sprites_in_rect](#get_sprites_in_rect)(rect: `Rect2`) const |
+| 0.4.0 | `bool` | [is_quadrant_enabled](#is_quadrant_enabled)(quadrant: `Vector2i`) const |
+| 0.4.0 | `void` | [play_sprite](#play_sprite)(sprite: `int`, animation: `StringName`) |
+| 0.4.0 | `void` | [set_quadrant_enabled](#set_quadrant_enabled)(quadrant: `Vector2i`, enabled: `bool`) |
+| 0.4.0 | `void` | [set_quadrants_enabled](#set_quadrants_enabled)(quadrants: `Rect2i`, enabled: `bool`) |
+| 0.4.0 | `void` | [set_sprite_animation_speed](#set_sprite_animation_speed)(sprite: `int`, speed: `float`) |
 
 ## Signals
 

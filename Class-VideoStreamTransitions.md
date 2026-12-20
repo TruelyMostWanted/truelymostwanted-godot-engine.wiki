@@ -85,18 +85,18 @@ public override void _Ready()
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `VideoStreamTransition` | [default_transition](#default_transition) | `null` |
-| `VideoStreamTransitionRule[]` | [rules](#rules) | `[]` |
+| 0.4.0 | `VideoStreamTransition` | [default_transition](#default_transition) = `null` |
+| 0.4.0 | `VideoStreamTransitionRule[]` | [rules](#rules) = `[]` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [add_rule](#add_rule)(rule: `VideoStreamTransitionRule`) |
-| `VideoStreamTransitionRule` | [find_rule](#find_rule)(from: `VideoStream`, to: `VideoStream`) const |
-| `void` | [remove_rule](#remove_rule)(index: `int`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `void` | [add_rule](#add_rule)(rule: `VideoStreamTransitionRule`) |
+| 0.4.0 | `VideoStreamTransitionRule` | [find_rule](#find_rule)(from: `VideoStream`, to: `VideoStream`) const |
+| 0.4.0 | `void` | [remove_rule](#remove_rule)(index: `int`) |
 
 ## Property Descriptions
 

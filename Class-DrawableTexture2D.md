@@ -8,12 +8,13 @@ A texture that can be drawn on. The released class is described in the [Godot do
 **Contents**
 
 1\. [Planned changes](#planned-changes)<br>
-&emsp;1.1\. [Properties](#properties)<br>
-&emsp;1.2\. [picture](#picture)<br>
-&emsp;1.3\. [Changed behaviour](#changed-behaviour)<br>
-&emsp;1.4\. [In the editor](#in-the-editor)<br>
-&emsp;1.5\. [Platforms](#platforms)<br>
-&emsp;1.6\. [Decisions](#decisions)
+&emsp;1.1\. [Changed behaviour](#changed-behaviour)<br>
+&emsp;1.2\. [In the editor](#in-the-editor)<br>
+&emsp;1.3\. [Platforms](#platforms)<br>
+&emsp;1.4\. [Decisions](#decisions)<br>
+2\. [Properties](#properties)<br>
+3\. [Property Descriptions](#property-descriptions)<br>
+&emsp;3.1\. [picture](#picture)
 <!-- /toc -->
 
 ## Planned changes
@@ -24,6 +25,8 @@ A texture that can be drawn on. The released class is described in the [Godot do
 > **FEATURE:** [#940](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/940)
 
 The texture can show and save a [PaintPicture](Class-PaintPicture). Today a saved `DrawableTexture2D` is empty after loading.
+
+Members: [picture](#picture).
 
 - **Does:** shows the flat image of a picture, and saves the picture with itself.
 - **Does not:** paint with brushes (that is [PaintLayer](Class-PaintLayer)), or save what code has drawn with `blit_rect()`.
@@ -46,25 +49,6 @@ GetNode<Sprite2D>(path: "Shield").Texture = texture;
 var points = new[] { new Vector2(x: 100, y: 100), new Vector2(x: 400, y: 300) };
 texture.Picture.GetLayer(index: 0).DrawStroke(points: points, color: Colors.Red, brush: new PaintBrush());
 ```
-
-### Properties
-
-| Type | Name | Default |
-|---|---|---|
-| `PaintPicture` | [picture](#picture) | `null` |
-
-### picture
-`PaintPicture` **picture** = `null`
-- `void set_picture(value: PaintPicture)`
-- `PaintPicture get_picture()`
-
-The picture that the texture shows and saves.
-
-- Setting it gives the texture the size of the picture and the format RGBA8. An RGBA8_SRGB texture looks the same after it, because the colors of a picture are sRGB already.
-- Mipmaps stay on if they were on. They are saved with the picture and calculated again after each change.
-- Every change of the picture arrives in the texture before the next frame is drawn. Only the changed part is sent.
-- `null` ends the link. The pixels stay visible, but they are not saved any more.
-- On invalid input: if the texture has a float format, or the picture has no layer, it gives an error in the console and changes nothing.
 
 ### Changed behaviour
 
@@ -96,3 +80,30 @@ Works in Compatibility, Mobile and Forward+, on all platforms and on the web. Wi
 | Is RGBA8_SRGB kept? | No, a painted texture is always RGBA8. One format looks the same everywhere, also after loading. (decided by the agent, 2026-12-20) | `get_format()` gives `Image.FORMAT_RGBA8`. |
 | Are float formats possible? | No. The web reads back only 8 bits per color. (decided by the agent, 2026-12-20) | `DRAWABLE_FORMAT_RGBAH` gives an error. |
 | How do I save the pixels of an effect? | Make a picture from them. (decided by the agent, 2026-12-20) | `texture.picture = PaintPicture.create_from_image(texture.get_image())` |
+
+## Properties
+
+| Version | Type | Name |
+|---|---|---|
+| 0.4.0 | `PaintPicture` | [picture](#picture) = `null` |
+
+## Property Descriptions
+
+### picture
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#940](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/940)
+
+`PaintPicture` **picture** = `null`
+- `void set_picture(value: PaintPicture)`
+- `PaintPicture get_picture()`
+
+The picture that the texture shows and saves.
+
+- Setting it gives the texture the size of the picture and the format RGBA8. An RGBA8_SRGB texture looks the same after it, because the colors of a picture are sRGB already.
+- Mipmaps stay on if they were on. They are saved with the picture and calculated again after each change.
+- Every change of the picture arrives in the texture before the next frame is drawn. Only the changed part is sent.
+- `null` ends the link. The pixels stay visible, but they are not saved any more.
+- On invalid input: if the texture has a float format, or the picture has no layer, it gives an error in the console and changes nothing.

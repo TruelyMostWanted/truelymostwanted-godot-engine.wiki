@@ -15,24 +15,39 @@ A control used for video playback.
 1\. [Description](#description)<br>
 2\. [Tutorials](#tutorials)<br>
 3\. [Properties](#properties)<br>
-4\. [Signals](#signals)<br>
-&emsp;4.1\. [finished()](#finished)<br>
-&emsp;4.2\. [playing_changed(playing: `bool`)](#playing_changedplaying-bool)<br>
-&emsp;4.3\. [stream_changed(stream: `VideoStream`)](#stream_changedstream-videostream)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [subtitle_path](#subtitle_path)<br>
-6\. [Planned changes](#planned-changes)<br>
-&emsp;6.1\. [Properties](#properties-1)<br>
-&emsp;6.2\. [enum OutputMode](#enum-outputmode)<br>
-&emsp;6.3\. [target_texture](#target_texture)<br>
-&emsp;6.4\. [output_mode](#output_mode)<br>
-&emsp;6.5\. [Unchanged](#unchanged)<br>
-&emsp;6.6\. [In the editor](#in-the-editor)<br>
-&emsp;6.7\. [Platforms](#platforms)<br>
-&emsp;6.8\. [Decisions](#decisions)<br>
-&emsp;6.9\. [Transitions](#transitions)<br>
-&emsp;6.10\. [Playlists](#playlists)<br>
-&emsp;6.11\. [Video commands](#video-commands)
+4\. [Methods](#methods)<br>
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [finished()](#finished)<br>
+&emsp;5.2\. [playing_changed(playing: `bool`)](#playing_changedplaying-bool)<br>
+&emsp;5.3\. [stream_changed(stream: `VideoStream`)](#stream_changedstream-videostream)<br>
+6\. [Enumerations](#enumerations)<br>
+&emsp;6.1\. [enum OutputMode](#enum-outputmode)<br>
+7\. [Property Descriptions](#property-descriptions)<br>
+&emsp;7.1\. [output_mode](#output_mode)<br>
+&emsp;7.2\. [subtitle_path](#subtitle_path)<br>
+&emsp;7.3\. [target_texture](#target_texture)<br>
+&emsp;7.4\. [transitions](#transitions)<br>
+8\. [Method Descriptions](#method-descriptions)<br>
+&emsp;8.1\. [execute](#execute)<br>
+&emsp;8.2\. [execute_commands](#execute_commands)<br>
+&emsp;8.3\. [finish_track](#finish_track)<br>
+&emsp;8.4\. [get_current_track_index](#get_current_track_index)<br>
+&emsp;8.5\. [get_current_track_stream](#get_current_track_stream)<br>
+&emsp;8.6\. [is_transitioning](#is_transitioning)<br>
+&emsp;8.7\. [play_next_track](#play_next_track)<br>
+&emsp;8.8\. [play_previous_track](#play_previous_track)<br>
+&emsp;8.9\. [play_track](#play_track)<br>
+&emsp;8.10\. [restart_track](#restart_track)<br>
+&emsp;8.11\. [transition_to](#transition_to)<br>
+9\. [Planned changes](#planned-changes)<br>
+&emsp;9.1\. [Properties](#properties-1)<br>
+&emsp;9.2\. [Unchanged](#unchanged)<br>
+&emsp;9.3\. [In the editor](#in-the-editor)<br>
+&emsp;9.4\. [Platforms](#platforms)<br>
+&emsp;9.5\. [Decisions](#decisions)<br>
+&emsp;9.6\. [Transitions](#transitions-1)<br>
+&emsp;9.7\. [Playlists](#playlists)<br>
+&emsp;9.8\. [Video commands](#video-commands)
 <!-- /toc -->
 
 ## Description
@@ -56,9 +71,28 @@ A GDExtension plugin can add more formats.
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `String` | [subtitle_path](#subtitle_path) | `""` |
+| 0.4.0 | `OutputMode` | [output_mode](#output_mode) = `OUTPUT_MODE_AUTO` (0) |
+| 0.2.0 | `String` | [subtitle_path](#subtitle_path) = `""` |
+| 0.4.0 | `DrawableTexture2D` | [target_texture](#target_texture) = `null` |
+| 0.4.0 | `VideoStreamTransitions` | [transitions](#transitions) = `null` |
+
+## Methods
+
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `Error` | [execute](#execute)(command: `VideoCommand`) |
+| 0.4.0 | `Error` | [execute_commands](#execute_commands)(commands: `VideoCommands`) |
+| 0.4.0 | `void` | [finish_track](#finish_track)() |
+| 0.4.0 | `int` | [get_current_track_index](#get_current_track_index)() const |
+| 0.4.0 | `VideoStream` | [get_current_track_stream](#get_current_track_stream)() const |
+| 0.4.0 | `bool` | [is_transitioning](#is_transitioning)() const |
+| 0.4.0 | `void` | [play_next_track](#play_next_track)(amount: `int` = 1) |
+| 0.4.0 | `void` | [play_previous_track](#play_previous_track)(amount: `int` = 1) |
+| 0.4.0 | `void` | [play_track](#play_track)(index: `int`) |
+| 0.4.0 | `void` | [restart_track](#restart_track)() |
+| 0.4.0 | `void` | [transition_to](#transition_to)(stream: `VideoStream`, transition: `VideoStreamTransition` = null) |
 
 ## Signals
 
@@ -74,7 +108,41 @@ Emitted when the player starts playing (`play()`), stops (`stop()`, or setting a
 
 Emitted when `stream` is replaced by a different stream.
 
+## Enumerations
+
+### enum OutputMode
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951)
+
+In C#, the enum is `VideoStreamPlayer.OutputModeEnum`, because the property has the same name.
+
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.4.0 | `OUTPUT_MODE_AUTO` | 0 | The player draws itself until it has a `target_texture`. Then it draws only into the texture. |
+| 0.4.0 | `OUTPUT_MODE_DIRECT_AND_TEXTURE` | 1 | The player draws itself and into the texture. |
+| 0.4.0 | `OUTPUT_MODE_TEXTURE_ONLY` | 2 | The player never draws itself. Without a `target_texture`, the video is heard but not seen. |
+
 ## Property Descriptions
+
+### output_mode
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951)
+
+`OutputMode` **output_mode** = `OUTPUT_MODE_AUTO`
+- `void set_output_mode(value: OutputMode)`
+- `OutputMode get_output_mode()`
+
+Whether the player also draws itself.
+
+- It can be changed while a video plays.
+- A player that does not draw itself has a minimum size of 0, so it takes no space in a container.
+- The sound does not depend on it. It goes to the `bus` as always.
+- On invalid input: a value outside of the enum gives an error in the console and changes nothing.
 
 ### subtitle_path
 `String` **subtitle_path** = `""`
@@ -82,6 +150,247 @@ Emitted when `stream` is replaced by a different stream.
 - `String get_subtitle_path()`
 
 Overrides [`VideoStream.subtitle_path`](Class-VideoStream#subtitle_path) of the `stream` for a [SubtitlePlayer](Class-SubtitlePlayer) that syncs with this player. If empty, the [SubtitlePlayer](Class-SubtitlePlayer) uses the subtitle of the stream. This is only a path: nothing is loaded until a [SubtitlePlayer](Class-SubtitlePlayer) uses it.
+
+### target_texture
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951)
+
+`DrawableTexture2D` **target_texture** = `null`
+- `void set_target_texture(value: DrawableTexture2D)`
+- `DrawableTexture2D get_target_texture()`
+
+The texture that gets the picture of the video.
+
+- **New picture:** the whole texture becomes fully transparent, then the video is drawn on top. Nothing is blended, so half transparent videos keep their colors. If the texture uses mipmaps, they are calculated again.
+- **When:** only when the video has a new picture. A paused player does no work.
+- **Which picture:** always the one the player itself would show, also after `stop()`, at the end and after a jump. Setting the property in the middle of a film shows the current picture at once.
+- **Size without `setup()`:** the texture becomes as large as the video, also when the next film has another size. Until the first picture it is transparent. If no film was chosen yet, it is transparent with 64 x 64 pixels. This also happens in the editor.
+- **Size after `setup()` by a script:** the texture keeps its size. The video is as large as possible inside it, in the middle, with its own aspect ratio. The rest stays transparent.
+- **Another film:** every surface shows it without any code. With `stream = null`, the last picture stays.
+- **Hidden player:** goes on. A player that leaves the tree stops, and the texture stays as it is then.
+- **Several players with one texture:** the one that was started last with `play()` writes. The others play on without a picture. When the writing player stops, ends or is removed, the next one with a new picture takes over. A paused player keeps the texture.
+- `null` ends the link. The last picture stays in the texture.
+- **Saving:** the scene saves the link and the empty texture, never a picture.
+- **On invalid input:** one error in the console, the texture is not changed, and the player goes on. This happens for a texture with a [picture](Class-DrawableTexture2D#picture) (painted), a format other than `DRAWABLE_FORMAT_RGBA8`, or a video with more than 16383 pixels per side. In Auto mode, the player then draws itself.
+
+### transitions
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417)
+
+`VideoStreamTransitions` **transitions** = `null`
+- `void set_transitions(value: VideoStreamTransitions)`
+- `VideoStreamTransitions get_transitions()`
+
+The own list of this player. It is asked before the list of the project setting [`video/transitions/default_list`](Class-VideoStreamTransitions#description). It counts from the next change on. On invalid input: `null` means that only the list of the project is asked.
+
+## Method Descriptions
+
+### execute
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#1602](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1602)
+
+`Error` **execute**(command: `VideoCommand`)
+
+Runs `command` on this player at once and returns `OK`, or an error; on an error nothing changes, and one message names the reason. Each command is the call of the table:
+
+| Command | Runs | Error when |
+|---|---|---|
+| Play | `stream = load(stream_path)` if not empty, `play()`, then `stream_position = position` | the path is no film: `ERR_FILE_NOT_FOUND`; no stream at all: `ERR_UNCONFIGURED` |
+| Stop, Pause, Resume | `stop()`, `paused = true`, `paused = false` | never |
+| Toggle | `stop()` if it plays or is paused, else as Play | as Play |
+| Play Track | `play_track(track_index)` | no playlist: `ERR_UNAVAILABLE`; index outside: `ERR_INVALID_PARAMETER` |
+| Play Next, Play Previous | `play_next_track()`, `play_previous_track()` | no playlist: `ERR_UNAVAILABLE` |
+| Restart Track, Finish Track | `restart_track()`, `finish_track()` | no playlist: `ERR_UNAVAILABLE` |
+| Set Volume | moves `volume_db` to the value in `fade_time` seconds | never |
+| Set Speed | `speed_scale = speed_scale` of the command | 0 or less: `ERR_INVALID_PARAMETER` |
+| Seek | `stream_position = position` | nothing plays: `ERR_UNCONFIGURED` |
+| Transition To | `transition_to(load(stream_path), load(transition_path) or null)` | empty or bad `stream_path`, bad `transition_path`: `ERR_FILE_NOT_FOUND` |
+
+- **Set Volume:** the move starts where the volume stands now, also during another move, and ends exactly at the value. It steps every frame, without a click. It follows `process_mode`, as a `Tween`: in a pause it waits, unless the player runs in a pause. While no move runs, the player does no work for it. Setting `volume_db` by hand ends the move.
+- **Not in the tree:** every command gives `ERR_UNCONFIGURED` and changes nothing, as `play()`. A player that leaves the tree during a move ends the move.
+- **Paused player:** the playlist commands work as their calls: the new film shows its first picture and stays paused.
+- **Messages,** for example: "'Play Next' needs a VideoStreamPlaylist as stream of the player 'TV'.", "'Transition To' cannot load 'res://films/credit.webm'. The film goes on.", "'Set Speed' needs a speed above 0, got 0."
+
+On invalid input: `null` or a `command` value outside the enum gives `ERR_INVALID_PARAMETER` and changes nothing.
+
+### execute_commands
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#1602](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1602)
+
+`Error` **execute_commands**(commands: `VideoCommands`)
+
+Runs every command of the list in its order, at once, with `execute()`. If one fails, the others still run; it returns the first error, or `OK`. Two playlist commands in a row go two films, as two calls. On invalid input: `null` gives `ERR_INVALID_PARAMETER`; a `null` entry gives an error and is passed over.
+
+### finish_track
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#1564](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1564)
+
+`void` **finish_track**()
+
+Ends the film that plays now. The list then does what it does at the end of a film: the change to the next film, the same film again with `loop_track` of the playlist, a new round with `shuffle`, the first film with `loop` of the playlist, or the end of the list.
+
+- **`loop` of the playlist off, at the last film:** the list is over. The player stops and emits `finished`.
+- **During a change:** the film that comes in counts as over. So two calls in a row go two films forward.
+- **Nothing plays:** the list starts with its first film.
+- **Paused:** the next film shows its first picture at once and stays paused.
+
+On invalid input: an empty list or a `stream` that is no playlist gives an error and changes nothing.
+
+### get_current_track_index
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#1564](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1564)
+
+`int` **get_current_track_index**() const
+
+Returns the index of the current film in the playlist, `0` for other streams, or `-1` if nothing plays. During a change, the new film is the current one. It takes no input.
+
+### get_current_track_stream
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#1564](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1564)
+
+`VideoStream` **get_current_track_stream**() const
+
+Returns the current film: an entry of the playlist, or `stream` itself for other streams. Returns `null` if nothing plays. It takes no input.
+
+### is_transitioning
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417)
+
+`bool` **is_transitioning**() const
+
+Returns `true` from the start of a change until `transition_finished`. It takes no input.
+
+### play_next_track
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#1564](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1564)
+
+`void` **play_next_track**(amount: `int` = 1)
+
+Goes `amount` films forward in the order in which they really play. The change is the same as at the end of a film. It always goes to the next film, also if `loop_track` of the playlist repeats the one that plays. That film then repeats.
+
+- **`loop` of the playlist on:** after the last film comes the first one, also if `amount` is larger than the list. With `shuffle`, a new round starts there.
+- **`loop` of the playlist off:** after the last film the list is over. The player stops and emits `finished`, as at the normal end.
+- **Leads back to the same place in the list:** the film goes on, for example in a list with one film. With `shuffle`, this never happens by chance if there is another film: the call goes one film further.
+- **During a change:** it counts from the film that comes in. So two calls in a row go two films forward.
+- **Nothing plays:** the list starts with its first film, whatever `amount` is.
+- **Film that cannot be opened:** it is passed over in the same direction, with one error.
+
+On invalid input: with 0, the film goes on. A negative `amount`, an empty list, or a `stream` that is no playlist gives an error and changes nothing.
+
+### play_previous_track
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#1564](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1564)
+
+`void` **play_previous_track**(amount: `int` = 1)
+
+Goes `amount` films back. With `shuffle`, these are the films that were shown before, also from the last round. A call to `play_next_track()` then goes forward through the same films again.
+
+- **`loop` of the playlist on:** before the first film comes the last one, also if `amount` is larger than the list.
+- **`loop` of the playlist off:** it stops at the first film. If that one plays already, it goes on.
+- All the rest is as in `play_next_track()`, also on invalid input.
+
+### play_track
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#1564](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1564)
+
+`void` **play_track**(index: `int`)
+
+Goes to the film at `index` of the playlist, as in [`VideoStreamPlaylist.streams`](Class-VideoStreamPlaylist#streams). The change is the same as at the end of a film. If nothing plays, the playlist starts with this film. If the film at this place plays already, it goes on. With `shuffle`, the films of the round that were not shown yet still come. On invalid input: an index outside the list, or a `stream` that is no playlist, gives an error and changes nothing.
+
+### restart_track
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#1564](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1564)
+
+`void` **restart_track**()
+
+Plays the film that plays now again from its start. It cuts, without an empty frame. The order stays, also with `shuffle`, and `track_changed` comes again with the same index.
+
+- **During a change:** the film that comes in starts again. The old one still fades out.
+- **Nothing plays:** the list starts with its first film.
+- **Paused:** the first picture is shown at once, and the film stays paused.
+
+On invalid input: the same as in `finish_track()`.
+
+**Between two films:**
+
+- **Which change:** the transition that [`transition_to()`](#transitions) would find in the lists. If there is none, it cuts without an empty frame.
+- **Rules with a playlist:** the playlist counts with its own file and with its current film. The closer rule is taken.
+- **Start:** a crossfade or a shader starts early and ends exactly with the old film. With `MODE_FADE_OUT_IN`, the fade out ends with the old film.
+- **Short films:** each time of a change is at most half of the shorter film.
+- **Unknown length:** such a film plays to its end. Then it cuts, also if a transition was found.
+- **The same film twice in a row:** it cuts and starts again, also in a list with one film, with `loop_track` of the playlist, and at `restart_track()`.
+- **Early opening:** the next film is opened half a second before it is needed. A pause stops it too.
+- **To another stream:** `transition_to()` changes from the current film to any stream and ends the list. If the new stream is a playlist, it starts with its first film.
+
+**With a playlist as `stream`:**
+
+| Member | Meaning |
+|---|---|
+| `stream_position`, `get_stream_length()` | The current film, not the whole list |
+| `loop` | Does nothing. The node shows a configuration warning while it is on: "Loop does nothing with a playlist. Use Loop or Loop Track of the playlist." Use [`VideoStreamPlaylist.loop`](Class-VideoStreamPlaylist#loop) for the list and [`loop_track`](Class-VideoStreamPlaylist#loop_track) for one film. |
+| `finished` | After the last film, not between the films |
+| `stream_changed` | Does not come between the films. `track_changed` does. |
+| `audio_track` | Counts for each film |
+| `get_video_texture()` | A new texture for every film, so use `target_texture` for surfaces |
+
+### transition_to
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417)
+
+`void` **transition_to**(stream: `VideoStream`, transition: `VideoStreamTransition` = null)
+
+Changes from the film that plays to `stream`. With `null` as `transition`, the first of these is used:
+
+1. the rule for both films in `transitions`
+2. the rule for both films in the list of the project
+3. `default_transition` of `transitions`
+4. `default_transition` of the list of the project
+5. a crossfade of one second
+
+- **The old film in a rule:** the film that plays.
+- **Nothing plays:** only rules without an old film fit. The new film comes in at once, without a fade out.
+- **The same film again:** if `stream` plays already, it goes on and does not start again.
+- **A third film during a change:** the picture of that moment stands still and becomes the old picture. Both films end, and their sound is silent within 0.1 seconds. So never more than two films are decoded.
+- **Back to the old film during a change:** the change runs backwards with the transition it started with. If the call says `MODE_CUT`, it cuts. With `MODE_FADE_OUT_IN`, the old film is closed once only the color is visible. After that it counts as a third film and starts from the beginning.
+- **First picture:** the old picture stays until the new film has its first one.
+- **The old film ends early:** its last picture stays until the change is over. `finished` is not emitted for it.
+- **The new film ends first:** its last picture stays until the change is over. `finished` comes after `transition_finished`.
+- **Two sizes:** from the start of the new film on, its size counts for the player and for the texture. The old picture is stretched to it.
+- **The property `stream`:** it changes when the new film starts, and `stream_changed` is emitted. With `MODE_FADE_OUT_IN`, that is after the fade out.
+- **Subtitles:** a [SubtitlePlayer](Class-SubtitlePlayer) shows those of the new film from its start on.
+- **Surfaces:** `target_texture` gets the mixed picture, once per game frame during a change. `get_video_texture()` gives the own picture of the new film, never the mixed one.
+- **Playing:** `is_playing()` stays `true` during the whole change, and `playing_changed` is not emitted.
+- **Paused:** with `paused` or a paused game, both films, both sounds and the change stand still. Afterwards they go on from the same point, also a film that waits. A change that starts in the pause waits until the player goes on. A player with `process_mode` Always is not paused.
+- **Speed:** the change follows the film. With `speed_scale` 2 it takes half the time, with 0 it stands still.
+- **Other calls:** `play()`, `stop()`, setting `stream` or `stream_position`, and leaving the scene tree end the change. Only the new film counts then.
+
+On invalid input: `null` as `stream`, or a player outside the scene tree, gives an error. Nothing changes, and the old film goes on. The same counts for a film that cannot be opened.
 
 ## Planned changes
 
@@ -120,52 +429,7 @@ player.Play();
 
 Both are in the group "Video Output" of the inspector.
 
-| Type | Name | Default |
-|---|---|---|
-| `DrawableTexture2D` | [target_texture](#target_texture) | `null` |
-| `OutputMode` | [output_mode](#output_mode) | `OUTPUT_MODE_AUTO` (0) |
-
-### enum OutputMode
-
-In C#, the enum is `VideoStreamPlayer.OutputModeEnum`, because the property has the same name.
-
-| Constant | Value | Description |
-|---|---|---|
-| `OUTPUT_MODE_AUTO` | 0 | The player draws itself until it has a `target_texture`. Then it draws only into the texture. |
-| `OUTPUT_MODE_DIRECT_AND_TEXTURE` | 1 | The player draws itself and into the texture. |
-| `OUTPUT_MODE_TEXTURE_ONLY` | 2 | The player never draws itself. Without a `target_texture`, the video is heard but not seen. |
-
-### target_texture
-`DrawableTexture2D` **target_texture** = `null`
-- `void set_target_texture(value: DrawableTexture2D)`
-- `DrawableTexture2D get_target_texture()`
-
-The texture that gets the picture of the video.
-
-- **New picture:** the whole texture becomes fully transparent, then the video is drawn on top. Nothing is blended, so half transparent videos keep their colors. If the texture uses mipmaps, they are calculated again.
-- **When:** only when the video has a new picture. A paused player does no work.
-- **Which picture:** always the one the player itself would show, also after `stop()`, at the end and after a jump. Setting the property in the middle of a film shows the current picture at once.
-- **Size without `setup()`:** the texture becomes as large as the video, also when the next film has another size. Until the first picture it is transparent. If no film was chosen yet, it is transparent with 64 x 64 pixels. This also happens in the editor.
-- **Size after `setup()` by a script:** the texture keeps its size. The video is as large as possible inside it, in the middle, with its own aspect ratio. The rest stays transparent.
-- **Another film:** every surface shows it without any code. With `stream = null`, the last picture stays.
-- **Hidden player:** goes on. A player that leaves the tree stops, and the texture stays as it is then.
-- **Several players with one texture:** the one that was started last with `play()` writes. The others play on without a picture. When the writing player stops, ends or is removed, the next one with a new picture takes over. A paused player keeps the texture.
-- `null` ends the link. The last picture stays in the texture.
-- **Saving:** the scene saves the link and the empty texture, never a picture.
-- **On invalid input:** one error in the console, the texture is not changed, and the player goes on. This happens for a texture with a [picture](Class-DrawableTexture2D#picture) (painted), a format other than `DRAWABLE_FORMAT_RGBA8`, or a video with more than 16383 pixels per side. In Auto mode, the player then draws itself.
-
-### output_mode
-`OutputMode` **output_mode** = `OUTPUT_MODE_AUTO`
-- `void set_output_mode(value: OutputMode)`
-- `OutputMode get_output_mode()`
-
-Whether the player also draws itself.
-
-- It can be changed while a video plays.
-- A player that does not draw itself has a minimum size of 0, so it takes no space in a container.
-- The sound does not depend on it. It goes to the `bus` as always.
-- On invalid input: a value outside of the enum gives an error in the console and changes nothing.
-
+Members: [target_texture](#target_texture), [output_mode](#output_mode).
 ### Unchanged
 
 | Call | Why it is mentioned |
@@ -212,57 +476,10 @@ The player can change from one film to another while both play, as a [VideoStrea
 - **Does not:** say how a change looks (that is [VideoStreamTransition](Class-VideoStreamTransition)), or which films it is for (that is [VideoStreamTransitions](Class-VideoStreamTransitions)).
 - **Data model:** [#1520](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1520), `VideoTrack` and `VideoChange`
 
-| Type | Name | Default |
-|---|---|---|
-| `VideoStreamTransitions` | transitions | `null` |
-
-| Return | Signature |
-|---|---|
-| `bool` | is_transitioning() const |
-| `void` | transition_to(stream: `VideoStream`, transition: `VideoStreamTransition` = null) |
-
+Members: [transitions](#transitions), [is_transitioning](#is_transitioning), [transition_to](#transition_to).
 | Signal | When |
 |---|---|
 | transition_finished() | The new film is fully visible and at full volume, also after a cut. |
-
-`VideoStreamTransitions` **transitions** = `null`
-- `void set_transitions(value: VideoStreamTransitions)`
-- `VideoStreamTransitions get_transitions()`
-
-The own list of this player. It is asked before the list of the project setting [`video/transitions/default_list`](Class-VideoStreamTransitions#description). It counts from the next change on. On invalid input: `null` means that only the list of the project is asked.
-
-`void` **transition_to**(stream: `VideoStream`, transition: `VideoStreamTransition` = null)
-
-Changes from the film that plays to `stream`. With `null` as `transition`, the first of these is used:
-
-1. the rule for both films in `transitions`
-2. the rule for both films in the list of the project
-3. `default_transition` of `transitions`
-4. `default_transition` of the list of the project
-5. a crossfade of one second
-
-- **The old film in a rule:** the film that plays.
-- **Nothing plays:** only rules without an old film fit. The new film comes in at once, without a fade out.
-- **The same film again:** if `stream` plays already, it goes on and does not start again.
-- **A third film during a change:** the picture of that moment stands still and becomes the old picture. Both films end, and their sound is silent within 0.1 seconds. So never more than two films are decoded.
-- **Back to the old film during a change:** the change runs backwards with the transition it started with. If the call says `MODE_CUT`, it cuts. With `MODE_FADE_OUT_IN`, the old film is closed once only the color is visible. After that it counts as a third film and starts from the beginning.
-- **First picture:** the old picture stays until the new film has its first one.
-- **The old film ends early:** its last picture stays until the change is over. `finished` is not emitted for it.
-- **The new film ends first:** its last picture stays until the change is over. `finished` comes after `transition_finished`.
-- **Two sizes:** from the start of the new film on, its size counts for the player and for the texture. The old picture is stretched to it.
-- **The property `stream`:** it changes when the new film starts, and `stream_changed` is emitted. With `MODE_FADE_OUT_IN`, that is after the fade out.
-- **Subtitles:** a [SubtitlePlayer](Class-SubtitlePlayer) shows those of the new film from its start on.
-- **Surfaces:** `target_texture` gets the mixed picture, once per game frame during a change. `get_video_texture()` gives the own picture of the new film, never the mixed one.
-- **Playing:** `is_playing()` stays `true` during the whole change, and `playing_changed` is not emitted.
-- **Paused:** with `paused` or a paused game, both films, both sounds and the change stand still. Afterwards they go on from the same point, also a film that waits. A change that starts in the pause waits until the player goes on. A player with `process_mode` Always is not paused.
-- **Speed:** the change follows the film. With `speed_scale` 2 it takes half the time, with 0 it stands still.
-- **Other calls:** `play()`, `stop()`, setting `stream` or `stream_position`, and leaving the scene tree end the change. Only the new film counts then.
-
-On invalid input: `null` as `stream`, or a player outside the scene tree, gives an error. Nothing changes, and the old film goes on. The same counts for a film that cannot be opened.
-
-`bool` **is_transitioning**() const
-
-Returns `true` from the start of a change until `transition_finished`. It takes no input.
 
 **GDScript**
 ```gdscript
@@ -296,95 +513,10 @@ With a [VideoStreamPlaylist](Class-VideoStreamPlaylist) as `stream`, the player 
 - **Does not:** hold the films and their order (that is [VideoStreamPlaylist](Class-VideoStreamPlaylist)), or say how a change looks (that is [VideoStreamTransition](Class-VideoStreamTransition)).
 - **Data model:** [#1570](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1570), `VideoListRun`
 
-| Return | Signature |
-|---|---|
-| `int` | get_current_track_index() const |
-| `VideoStream` | get_current_track_stream() const |
-| `void` | finish_track() |
-| `void` | play_next_track(amount: `int` = 1) |
-| `void` | play_previous_track(amount: `int` = 1) |
-| `void` | play_track(index: `int`) |
-| `void` | restart_track() |
-
+Members: [get_current_track_index](#get_current_track_index), [get_current_track_stream](#get_current_track_stream), [finish_track](#finish_track), [play_next_track](#play_next_track), [play_previous_track](#play_previous_track), [play_track](#play_track), [restart_track](#restart_track).
 | Signal | When |
 |---|---|
 | track_changed(index: `int`, stream: `VideoStream`) | A film of the playlist starts. At a crossfade, that is when it starts to appear. |
-
-`void` **finish_track**()
-
-Ends the film that plays now. The list then does what it does at the end of a film: the change to the next film, the same film again with `loop_track` of the playlist, a new round with `shuffle`, the first film with `loop` of the playlist, or the end of the list.
-
-- **`loop` of the playlist off, at the last film:** the list is over. The player stops and emits `finished`.
-- **During a change:** the film that comes in counts as over. So two calls in a row go two films forward.
-- **Nothing plays:** the list starts with its first film.
-- **Paused:** the next film shows its first picture at once and stays paused.
-
-On invalid input: an empty list or a `stream` that is no playlist gives an error and changes nothing.
-
-`void` **play_next_track**(amount: `int` = 1)
-
-Goes `amount` films forward in the order in which they really play. The change is the same as at the end of a film. It always goes to the next film, also if `loop_track` of the playlist repeats the one that plays. That film then repeats.
-
-- **`loop` of the playlist on:** after the last film comes the first one, also if `amount` is larger than the list. With `shuffle`, a new round starts there.
-- **`loop` of the playlist off:** after the last film the list is over. The player stops and emits `finished`, as at the normal end.
-- **Leads back to the same place in the list:** the film goes on, for example in a list with one film. With `shuffle`, this never happens by chance if there is another film: the call goes one film further.
-- **During a change:** it counts from the film that comes in. So two calls in a row go two films forward.
-- **Nothing plays:** the list starts with its first film, whatever `amount` is.
-- **Film that cannot be opened:** it is passed over in the same direction, with one error.
-
-On invalid input: with 0, the film goes on. A negative `amount`, an empty list, or a `stream` that is no playlist gives an error and changes nothing.
-
-`void` **play_previous_track**(amount: `int` = 1)
-
-Goes `amount` films back. With `shuffle`, these are the films that were shown before, also from the last round. A call to `play_next_track()` then goes forward through the same films again.
-
-- **`loop` of the playlist on:** before the first film comes the last one, also if `amount` is larger than the list.
-- **`loop` of the playlist off:** it stops at the first film. If that one plays already, it goes on.
-- All the rest is as in `play_next_track()`, also on invalid input.
-
-`void` **play_track**(index: `int`)
-
-Goes to the film at `index` of the playlist, as in [`VideoStreamPlaylist.streams`](Class-VideoStreamPlaylist#streams). The change is the same as at the end of a film. If nothing plays, the playlist starts with this film. If the film at this place plays already, it goes on. With `shuffle`, the films of the round that were not shown yet still come. On invalid input: an index outside the list, or a `stream` that is no playlist, gives an error and changes nothing.
-
-`int` **get_current_track_index**() const
-
-Returns the index of the current film in the playlist, `0` for other streams, or `-1` if nothing plays. During a change, the new film is the current one. It takes no input.
-
-`VideoStream` **get_current_track_stream**() const
-
-Returns the current film: an entry of the playlist, or `stream` itself for other streams. Returns `null` if nothing plays. It takes no input.
-
-`void` **restart_track**()
-
-Plays the film that plays now again from its start. It cuts, without an empty frame. The order stays, also with `shuffle`, and `track_changed` comes again with the same index.
-
-- **During a change:** the film that comes in starts again. The old one still fades out.
-- **Nothing plays:** the list starts with its first film.
-- **Paused:** the first picture is shown at once, and the film stays paused.
-
-On invalid input: the same as in `finish_track()`.
-
-**Between two films:**
-
-- **Which change:** the transition that [`transition_to()`](#transitions) would find in the lists. If there is none, it cuts without an empty frame.
-- **Rules with a playlist:** the playlist counts with its own file and with its current film. The closer rule is taken.
-- **Start:** a crossfade or a shader starts early and ends exactly with the old film. With `MODE_FADE_OUT_IN`, the fade out ends with the old film.
-- **Short films:** each time of a change is at most half of the shorter film.
-- **Unknown length:** such a film plays to its end. Then it cuts, also if a transition was found.
-- **The same film twice in a row:** it cuts and starts again, also in a list with one film, with `loop_track` of the playlist, and at `restart_track()`.
-- **Early opening:** the next film is opened half a second before it is needed. A pause stops it too.
-- **To another stream:** `transition_to()` changes from the current film to any stream and ends the list. If the new stream is a playlist, it starts with its first film.
-
-**With a playlist as `stream`:**
-
-| Member | Meaning |
-|---|---|
-| `stream_position`, `get_stream_length()` | The current film, not the whole list |
-| `loop` | Does nothing. The node shows a configuration warning while it is on: "Loop does nothing with a playlist. Use Loop or Loop Track of the playlist." Use [`VideoStreamPlaylist.loop`](Class-VideoStreamPlaylist#loop) for the list and [`loop_track`](Class-VideoStreamPlaylist#loop_track) for one film. |
-| `finished` | After the last film, not between the films |
-| `stream_changed` | Does not come between the films. `track_changed` does. |
-| `audio_track` | Counts for each film |
-| `get_video_texture()` | A new texture for every film, so use `target_texture` for surfaces |
 
 **GDScript**
 ```gdscript
@@ -430,47 +562,15 @@ introPlayer.FinishTrack(); // As at the end of the film.
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
 > **STATUS:** 🟡 Planned<br>
-> **FEATURE:** [#1602](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/#1602)
+> **FEATURE:** [#1602](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1602)
 
 The player runs a [VideoCommand](Class-VideoCommand), or a whole [VideoCommands](Class-VideoCommands) list, as data. A TV remote, a cutscene track of an `AnimationPlayer` or a modder's file can so play, skip and fade films without a script of their own. The calls are named as on the audio players. Guide: [Video commands](Video-Commands).
 
 - **Does:** runs a command with the calls it stands for, and moves `volume_db` over a time for "Set Volume".
 - **Does not:** describe or store commands (that is [VideoCommand](Class-VideoCommand) and [VideoCommands](Class-VideoCommands)), or go through a playlist (that are the calls of [Playlists](#playlists)).
-- **Data model:** [#1608](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/#1608), `VideoVolumeMove`
+- **Data model:** [#1608](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1608), `VideoVolumeMove`
 
-| Return | Signature |
-|---|---|
-| `Error` | execute(command: `VideoCommand`) |
-| `Error` | execute_commands(commands: `VideoCommands`) |
-
-`Error` **execute**(command: `VideoCommand`)
-
-Runs `command` on this player at once and returns `OK`, or an error; on an error nothing changes, and one message names the reason. Each command is the call of the table:
-
-| Command | Runs | Error when |
-|---|---|---|
-| Play | `stream = load(stream_path)` if not empty, `play()`, then `stream_position = position` | the path is no film: `ERR_FILE_NOT_FOUND`; no stream at all: `ERR_UNCONFIGURED` |
-| Stop, Pause, Resume | `stop()`, `paused = true`, `paused = false` | never |
-| Toggle | `stop()` if it plays or is paused, else as Play | as Play |
-| Play Track | `play_track(track_index)` | no playlist: `ERR_UNAVAILABLE`; index outside: `ERR_INVALID_PARAMETER` |
-| Play Next, Play Previous | `play_next_track()`, `play_previous_track()` | no playlist: `ERR_UNAVAILABLE` |
-| Restart Track, Finish Track | `restart_track()`, `finish_track()` | no playlist: `ERR_UNAVAILABLE` |
-| Set Volume | moves `volume_db` to the value in `fade_time` seconds | never |
-| Set Speed | `speed_scale = speed_scale` of the command | 0 or less: `ERR_INVALID_PARAMETER` |
-| Seek | `stream_position = position` | nothing plays: `ERR_UNCONFIGURED` |
-| Transition To | `transition_to(load(stream_path), load(transition_path) or null)` | empty or bad `stream_path`, bad `transition_path`: `ERR_FILE_NOT_FOUND` |
-
-- **Set Volume:** the move starts where the volume stands now, also during another move, and ends exactly at the value. It steps every frame, without a click. It follows `process_mode`, as a `Tween`: in a pause it waits, unless the player runs in a pause. While no move runs, the player does no work for it. Setting `volume_db` by hand ends the move.
-- **Not in the tree:** every command gives `ERR_UNCONFIGURED` and changes nothing, as `play()`. A player that leaves the tree during a move ends the move.
-- **Paused player:** the playlist commands work as their calls: the new film shows its first picture and stays paused.
-- **Messages,** for example: "'Play Next' needs a VideoStreamPlaylist as stream of the player 'TV'.", "'Transition To' cannot load 'res://films/credit.webm'. The film goes on.", "'Set Speed' needs a speed above 0, got 0."
-
-On invalid input: `null` or a `command` value outside the enum gives `ERR_INVALID_PARAMETER` and changes nothing.
-
-`Error` **execute_commands**(commands: `VideoCommands`)
-
-Runs every command of the list in its order, at once, with `execute()`. If one fails, the others still run; it returns the first error, or `OK`. Two playlist commands in a row go two films, as two calls. On invalid input: `null` gives `ERR_INVALID_PARAMETER`; a `null` entry gives an error and is passed over.
-
+Members: [execute](#execute), [execute_commands](#execute_commands).
 **GDScript**
 ```gdscript
 @export var scene_end: VideoCommands # voice_down, then to_credits
@@ -500,3 +600,4 @@ private void OnEnd()
 | Why no `VideoStreamPlayerServer`? | A game has one to three film players, each with a decoder, and reaches them by node. A server can come later; the calls stay. (decided by the agent, 2026-12-20) |
 | Why does a list run at once and not one after the other in time? | As on the audio players. Timing belongs to the `AnimationPlayer` or a `Timer`. (decided by the agent, 2026-12-20) |
 | Why does Set Volume not fade the picture? | The picture is the job of `modulate` or a [transition](#transitions). (decided by the agent, 2026-12-20) |
+

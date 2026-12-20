@@ -81,20 +81,20 @@ rain.Color = Colors.MidnightBlue; // Both pads change.
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `Color` | [color](#color) | `Color(0, 0, 0, 0)` |
-| `Texture2D` | [icon](#icon) | `null` |
-| `int` | [midi_channel](#midi_channel) | `-1` |
-| `int` | [midi_note](#midi_note) | `-1` |
-| `Shortcut` | [shortcut](#shortcut) | `null` |
-| `String` | [text](#text) | `""` |
+| 0.4.0 | `Color` | [color](#color) = `Color(0, 0, 0, 0)` |
+| 0.4.0 | `Texture2D` | [icon](#icon) = `null` |
+| 0.4.0 | `int` | [midi_channel](#midi_channel) = `-1` |
+| 0.4.0 | `int` | [midi_note](#midi_note) = `-1` |
+| 0.4.0 | `Shortcut` | [shortcut](#shortcut) = `null` |
+| 0.4.0 | `String` | [text](#text) = `""` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `PackedStringArray[]` | [get_translatable_strings](#get_translatable_strings)() const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `PackedStringArray[]` | [get_translatable_strings](#get_translatable_strings)() const |
 
 ## Property Descriptions
 

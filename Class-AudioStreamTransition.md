@@ -76,12 +76,12 @@ public void StartFight()
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `AudioMixerServer.FadeCurve` | [curve](#curve) | `3` |
-| `float` | [fade_in_duration](#fade_in_duration) | `1.0` |
-| `float` | [fade_out_duration](#fade_out_duration) | `1.0` |
-| `Mode` | [mode](#mode) | `1` |
+| 0.4.0 | `AudioMixerServer.FadeCurve` | [curve](#curve) = `3` |
+| 0.4.0 | `float` | [fade_in_duration](#fade_in_duration) = `1.0` |
+| 0.4.0 | `float` | [fade_out_duration](#fade_out_duration) = `1.0` |
+| 0.4.0 | `Mode` | [mode](#mode) = `1` |
 
 ## Enumerations
 
@@ -89,12 +89,12 @@ public void StartFight()
 
 In C#: `AudioStreamTransition.ModeEnum`, because the property has the same name.
 
-| Constant | Value | Description |
-|---|---|---|
-| `MODE_CUT` | 0 | The old stream stops, and the new one starts at full volume. |
-| `MODE_CROSSFADE` | 1 | The new stream starts at once and gets loud while the old one gets quiet. |
-| `MODE_FADE_OUT_IN` | 2 | The old stream gets quiet. The new one starts when it is silent. |
-| `MODE_MAX` | 3 | Number of values. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.4.0 | `MODE_CUT` | 0 | The old stream stops, and the new one starts at full volume. |
+| 0.4.0 | `MODE_CROSSFADE` | 1 | The new stream starts at once and gets loud while the old one gets quiet. |
+| 0.4.0 | `MODE_FADE_OUT_IN` | 2 | The old stream gets quiet. The new one starts when it is silent. |
+| 0.4.0 | `MODE_MAX` | 3 | Number of values. |
 
 ## Property Descriptions
 

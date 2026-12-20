@@ -65,11 +65,11 @@ var rule = new VideoStreamTransitionRule
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `String` | [from_path](#from_path) | `""` |
-| `String` | [to_path](#to_path) | `""` |
-| `VideoStreamTransition` | [transition](#transition) | `null` |
+| 0.4.0 | `String` | [from_path](#from_path) = `""` |
+| 0.4.0 | `String` | [to_path](#to_path) = `""` |
+| 0.4.0 | `VideoStreamTransition` | [transition](#transition) = `null` |
 
 ## Property Descriptions
 

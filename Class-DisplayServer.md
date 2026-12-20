@@ -27,9 +27,9 @@ A server interface for low-level window management.
 - **Does not:** say what changed (that is [Window](Class-Window), with `minimized`, `maximized` and `restored`).
 - **Used by:** `Window`. A script needs it only with `window_set_window_event_callback()`.
 
-| Constant of `WindowEvent` | Value | Meaning |
-|---|---|---|
-| `WINDOW_EVENT_MODE_CHANGED` | 10 | The mode of the window may have changed. Ask `window_get_mode()`. |
+| Version | Constant of `WindowEvent` | Value | Meaning |
+|---|---|---|---|
+| 0.4.0 | `WINDOW_EVENT_MODE_CHANGED` | 10 | The mode of the window may have changed. Ask `window_get_mode()`. |
 
 - Sent on Windows, macOS and Linux. Android, iOS and the web never send it.
 - It can come when the mode is the same as before. `Window` compares, a callback of my own has to do that too.
