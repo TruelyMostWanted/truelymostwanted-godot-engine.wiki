@@ -17,7 +17,8 @@ One command of [CommandServer]: `/domain [name] [subcommand] parameters...` and 
 2\. [Properties](#properties)<br>
 3\. [Methods](#methods)<br>
 4\. [Enumerations](#enumerations)<br>
-5\. [See also](#see-also)
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -25,41 +26,6 @@ One command of [CommandServer]: `/domain [name] [subcommand] parameters...` and 
 A `Command` describes one line a player or the game can run, for example `/item add torch 20 {self}`: `domain` `item`, `name` `add` and three `parameters`. `CommandServer` converts the words to the column types of `parameters` and calls `call_name` through `CallableServer` with one `Dictionary` of the values, keyed by column name.
 
 Put the commands of one part of a game into a `Commands` resource and register it with `CommandServer.add_commands()`. A change of a registered `Command` is picked up on the next run.
-
-GDScript:
-
-```gdscript
-var amount = DataTableColumn.new()
-amount.name = &"ItemAmount"
-amount.type = TYPE_INT
-amount.default_value = 1
-var schema = DataTableSchema.new()
-schema.add_column(amount)
-
-var command = Command.new()
-command.domain = "item"
-command.name = "add"
-command.call_name = &"add_item_to_player_inventory"
-command.parameters = schema
-print(command.get_usage()) # Prints "/item add [ItemAmount: int = 1]".
-```
-
-C#:
-
-```csharp
-var amount = new DataTableColumn { Name = "ItemAmount", Type = Variant.Type.Int, DefaultValue = 1 };
-var schema = new DataTableSchema();
-schema.AddColumn(amount);
-
-var command = new Command
-{
-	Domain = "item",
-	Name = "add",
-	CallName = "add_item_to_player_inventory",
-	Parameters = schema,
-};
-GD.Print(command.GetUsage()); // Prints "/item add [ItemAmount: int = 1]".
-```
 
 ## Properties
 
@@ -108,6 +74,46 @@ GD.Print(command.GetUsage()); // Prints "/item add [ItemAmount: int = 1]".
 - `FLAG_HIDDEN = 1` (`FlagHidden`): not listed by `/help` and not completed by `CommandServer.complete()`. It still runs.
 - `FLAG_SHORT_VALUES = 2` (`FlagShortValues`): each value of the first enum column is also a command of its own: `/dance` runs `/emote dance`. A domain of the same name wins, the first registered command wins over a later one (with a warning), and `/help` is never replaced. The long form always works.
 
-## See also
+## Example
 
-- [Commands](Commands) (guide), [Class-Commands](Class-Commands), [Class-CommandServer](Class-CommandServer), [Class-CommandResult](Class-CommandResult).
+GDScript:
+
+```gdscript
+var amount = DataTableColumn.new()
+amount.name = &"ItemAmount"
+amount.type = TYPE_INT
+amount.default_value = 1
+var schema = DataTableSchema.new()
+schema.add_column(amount)
+
+var command = Command.new()
+command.domain = "item"
+command.name = "add"
+command.call_name = &"add_item_to_player_inventory"
+command.parameters = schema
+print(command.get_usage()) # Prints "/item add [ItemAmount: int = 1]".
+```
+
+C#:
+
+```csharp
+var amount = new DataTableColumn { Name = "ItemAmount", Type = Variant.Type.Int, DefaultValue = 1 };
+var schema = new DataTableSchema();
+schema.AddColumn(amount);
+
+var command = new Command
+{
+	Domain = "item",
+	Name = "add",
+	CallName = "add_item_to_player_inventory",
+	Parameters = schema,
+};
+GD.Print(command.GetUsage()); // Prints "/item add [ItemAmount: int = 1]".
+```
+
+## Guides
+
+- [Commands](Commands) (guide)
+- See also: [Class-Commands](Class-Commands)
+- See also: [Class-CommandServer](Class-CommandServer)
+- See also: [Class-CommandResult](Class-CommandResult)

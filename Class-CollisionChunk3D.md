@@ -15,24 +15,25 @@ Joins the boxes of static bodies inside its area into larger boxes, apart for ea
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Signals](#signals)<br>
-&emsp;6.1\. [baked](#baked)<br>
-7\. [Enumerations](#enumerations)<br>
-&emsp;7.1\. [SkipReason](#skipreason)<br>
-8\. [Property Descriptions](#property-descriptions)<br>
-&emsp;8.1\. [collider_groups](#collider_groups)<br>
-&emsp;8.2\. [enabled](#enabled)<br>
-&emsp;8.3\. [size](#size)<br>
-9\. [Method Descriptions](#method-descriptions)<br>
-&emsp;9.1\. [bake](#bake)<br>
-&emsp;9.2\. [get_merged_bodies](#get_merged_bodies)<br>
-&emsp;9.3\. [get_shape_count](#get_shape_count)<br>
-&emsp;9.4\. [get_skip_reason](#get_skip_reason)<br>
-&emsp;9.5\. [get_skipped_bodies](#get_skipped_bodies)<br>
-10\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [baked](#baked)<br>
+6\. [Enumerations](#enumerations)<br>
+&emsp;6.1\. [SkipReason](#skipreason)<br>
+7\. [Property Descriptions](#property-descriptions)<br>
+&emsp;7.1\. [collider_groups](#collider_groups)<br>
+&emsp;7.2\. [enabled](#enabled)<br>
+&emsp;7.3\. [size](#size)<br>
+8\. [Method Descriptions](#method-descriptions)<br>
+&emsp;8.1\. [bake](#bake)<br>
+&emsp;8.2\. [get_merged_bodies](#get_merged_bodies)<br>
+&emsp;8.3\. [get_shape_count](#get_shape_count)<br>
+&emsp;8.4\. [get_skip_reason](#get_skip_reason)<br>
+&emsp;8.5\. [get_skipped_bodies](#get_skipped_bodies)<br>
+9\. [Decisions](#decisions)<br>
+10\. [Example](#example)<br>
+11\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -68,35 +69,6 @@ For a listed group, a hit returns a hidden child of the chunk:
 - If a script frees it, its walls get their own colliders back before the next physics step.
 
 It works the same in Godot Physics and in Jolt, on all platforms and on the web. Use it from the main thread only.
-
-**GDScript**
-```gdscript
-@onready var chunk: CollisionChunk3D = $CollisionChunk3D
-
-func _ready() -> void:
-	await chunk.baked
-	print(chunk.get_merged_bodies().size(), " walls, ", chunk.get_shape_count(), " shapes")
-	for body in chunk.get_skipped_bodies():
-		print(body.name, " stays single: ", chunk.get_skip_reason(body))
-```
-
-**C#**
-```csharp
-public override async void _Ready()
-{
-    var chunk = GetNode<CollisionChunk3D>(path: "CollisionChunk3D");
-    await ToSignal(source: chunk, signal: CollisionChunk3D.SignalName.Baked);
-    GD.Print($"{chunk.GetMergedBodies().Count} walls, {chunk.GetShapeCount()} shapes");
-    foreach (StaticBody3D body in chunk.GetSkippedBodies())
-    {
-        GD.Print($"{body.Name} stays single: {chunk.GetSkipReason(body: body)}");
-    }
-}
-```
-
-## Tutorials
-
-- [Collision-Chunks-3D](Collision-Chunks-3D)
 
 ## Properties
 
@@ -202,3 +174,34 @@ Returns the bodies in the area that keep their own collider. Freed bodies are no
 | Why is the collider of a group a `StaticBody3D`? | Scripts that ask a hit for its group or layer go on working. An exception with it counts for all walls of the group. (decided by the agent, 2026-12-20) | `collider is StaticBody3D` |
 | Why does a wall in two listed groups stay single? | The collider of one group would hide the other group. (decided by the agent, 2026-12-20) | `SKIP_REASON_GROUP` |
 | Why does a wall with a node tag stay single? | A script may ask for the tag at a hit, see [Node Tags](Node-Tags). (decided by the agent, 2026-12-20) | `collider.has_node_tag("wood")` |
+
+## Example
+
+**GDScript**
+```gdscript
+@onready var chunk: CollisionChunk3D = $CollisionChunk3D
+
+func _ready() -> void:
+	await chunk.baked
+	print(chunk.get_merged_bodies().size(), " walls, ", chunk.get_shape_count(), " shapes")
+	for body in chunk.get_skipped_bodies():
+		print(body.name, " stays single: ", chunk.get_skip_reason(body))
+```
+
+**C#**
+```csharp
+public override async void _Ready()
+{
+    var chunk = GetNode<CollisionChunk3D>(path: "CollisionChunk3D");
+    await ToSignal(source: chunk, signal: CollisionChunk3D.SignalName.Baked);
+    GD.Print($"{chunk.GetMergedBodies().Count} walls, {chunk.GetShapeCount()} shapes");
+    foreach (StaticBody3D body in chunk.GetSkippedBodies())
+    {
+        GD.Print($"{body.Name} stays single: {chunk.GetSkipReason(body: body)}");
+    }
+}
+```
+
+## Guides
+
+- [Collision-Chunks-3D](Collision-Chunks-3D)

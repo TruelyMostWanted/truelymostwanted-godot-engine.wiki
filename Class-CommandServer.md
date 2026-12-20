@@ -18,7 +18,8 @@ Singleton. Runs command lines like `/item add torch 20 {self}`: finds the `Comma
 3\. [Methods](#methods)<br>
 4\. [Signals](#signals)<br>
 5\. [Enumerations](#enumerations)<br>
-6\. [See also](#see-also)
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -40,42 +41,6 @@ The game registers `Commands` resources with `add_commands()` and its functions 
 **Output:** `output_added` reports the line, the result and the engine log, so a console only needs this signal.
 
 **Threads:** `run()` runs on the main thread only. Commands may be added and removed from any thread, and the engine log is collected from any thread.
-
-GDScript:
-
-```gdscript
-func _ready():
-	CallableServer.register_callable(&"add_item_to_player_inventory", add_item)
-	TextInsertionServer.register_provider(&"self", func(): return player_id)
-	CommandServer.add_commands(load("res://commands/items.tres"))
-	var result = CommandServer.run("/item add torch 20 {self}")
-	print(result.value) # Prints "20 x torch".
-
-func add_item(args: Dictionary) -> String:
-	return "%d x %s" % [args.ItemAmount, args.ItemName]
-```
-
-C#:
-
-```csharp
-public override void _Ready()
-{
-	CallableServer.RegisterCallable("add_item_to_player_inventory", Callable.From<Godot.Collections.Dictionary, string>(AddItem));
-	TextInsertionServer.RegisterProvider("self", Callable.From(() => PlayerId));
-	CommandServer.AddCommands(GD.Load<Commands>("res://commands/items.tres"));
-	CommandResult result = CommandServer.Run("/item add torch 20 {self}");
-	GD.Print(result.Value); // Prints "20 x torch".
-}
-
-private string AddItem(Godot.Collections.Dictionary args) => $"{(int)args["ItemAmount"]} x {(string)args["ItemName"]}";
-```
-
-C++ (GDExtension):
-
-```cpp
-CommandServer::get_singleton()->add_commands(ResourceLoader::get_singleton()->load("res://commands/items.tres"));
-Ref<CommandResult> result = CommandServer::get_singleton()->run("/reload");
-```
 
 ## Properties
 
@@ -138,7 +103,51 @@ Emitted for every line a console shows: the line that runs, the result and the e
 - `OUTPUT_ERROR = 2` (`OutputError`): an error of the engine or a script, or the message of a failed command.
 - `OUTPUT_COMMAND = 3` (`OutputCommand`): the line passed to `run()`.
 
-## See also
+## Example
 
-- [Commands](Commands) (guide), [Class-Command](Class-Command), [Class-Commands](Class-Commands), [Class-CommandResult](Class-CommandResult).
-- [Class-CheatCode](Class-CheatCode), [Class-CheatStep](Class-CheatStep), [Class-CommandLine](Class-CommandLine), [Class-CommandConsole](Class-CommandConsole).
+GDScript:
+
+```gdscript
+func _ready():
+	CallableServer.register_callable(&"add_item_to_player_inventory", add_item)
+	TextInsertionServer.register_provider(&"self", func(): return player_id)
+	CommandServer.add_commands(load("res://commands/items.tres"))
+	var result = CommandServer.run("/item add torch 20 {self}")
+	print(result.value) # Prints "20 x torch".
+
+func add_item(args: Dictionary) -> String:
+	return "%d x %s" % [args.ItemAmount, args.ItemName]
+```
+
+C#:
+
+```csharp
+public override void _Ready()
+{
+	CallableServer.RegisterCallable("add_item_to_player_inventory", Callable.From<Godot.Collections.Dictionary, string>(AddItem));
+	TextInsertionServer.RegisterProvider("self", Callable.From(() => PlayerId));
+	CommandServer.AddCommands(GD.Load<Commands>("res://commands/items.tres"));
+	CommandResult result = CommandServer.Run("/item add torch 20 {self}");
+	GD.Print(result.Value); // Prints "20 x torch".
+}
+
+private string AddItem(Godot.Collections.Dictionary args) => $"{(int)args["ItemAmount"]} x {(string)args["ItemName"]}";
+```
+
+C++ (GDExtension):
+
+```cpp
+CommandServer::get_singleton()->add_commands(ResourceLoader::get_singleton()->load("res://commands/items.tres"));
+Ref<CommandResult> result = CommandServer::get_singleton()->run("/reload");
+```
+
+## Guides
+
+- [Commands](Commands) (guide)
+- See also: [Class-Command](Class-Command)
+- See also: [Class-Commands](Class-Commands)
+- See also: [Class-CommandResult](Class-CommandResult)
+- See also: [Class-CheatCode](Class-CheatCode)
+- See also: [Class-CheatStep](Class-CheatStep)
+- See also: [Class-CommandLine](Class-CommandLine)
+- See also: [Class-CommandConsole](Class-CommandConsole)

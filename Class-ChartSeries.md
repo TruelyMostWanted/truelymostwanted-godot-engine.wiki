@@ -15,31 +15,32 @@ The data and the look of one series in a chart: a line, a row of bars, points, a
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Enumerations](#enumerations)<br>
-&emsp;6.1\. [enum LineShape](#enum-lineshape)<br>
-&emsp;6.2\. [enum Marker](#enum-marker)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [automatic_color](#automatic_color)<br>
-&emsp;7.2\. [color](#color)<br>
-&emsp;7.3\. [curve](#curve)<br>
-&emsp;7.4\. [line_shape](#line_shape)<br>
-&emsp;7.5\. [marker](#marker)<br>
-&emsp;7.6\. [max_point_count](#max_point_count)<br>
-&emsp;7.7\. [title](#title)<br>
-&emsp;7.8\. [values](#values)<br>
-&emsp;7.9\. [x_values](#x_values)<br>
-8\. [Method Descriptions](#method-descriptions)<br>
-&emsp;8.1\. [add_point](#add_point)<br>
-&emsp;8.2\. [add_value](#add_value)<br>
-&emsp;8.3\. [clear_points](#clear_points)<br>
-&emsp;8.4\. [get_point_count](#get_point_count)<br>
-&emsp;8.5\. [remove_point](#remove_point)<br>
-&emsp;8.6\. [sample](#sample)<br>
-&emsp;8.7\. [set_point](#set_point)<br>
-9\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Enumerations](#enumerations)<br>
+&emsp;5.1\. [enum LineShape](#enum-lineshape)<br>
+&emsp;5.2\. [enum Marker](#enum-marker)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [automatic_color](#automatic_color)<br>
+&emsp;6.2\. [color](#color)<br>
+&emsp;6.3\. [curve](#curve)<br>
+&emsp;6.4\. [line_shape](#line_shape)<br>
+&emsp;6.5\. [marker](#marker)<br>
+&emsp;6.6\. [max_point_count](#max_point_count)<br>
+&emsp;6.7\. [title](#title)<br>
+&emsp;6.8\. [values](#values)<br>
+&emsp;6.9\. [x_values](#x_values)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [add_point](#add_point)<br>
+&emsp;7.2\. [add_value](#add_value)<br>
+&emsp;7.3\. [clear_points](#clear_points)<br>
+&emsp;7.4\. [get_point_count](#get_point_count)<br>
+&emsp;7.5\. [remove_point](#remove_point)<br>
+&emsp;7.6\. [sample](#sample)<br>
+&emsp;7.7\. [set_point](#set_point)<br>
+8\. [Decisions](#decisions)<br>
+9\. [Example](#example)<br>
+10\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -67,30 +68,6 @@ Make one `ChartSeries` for each line, row of bars, group of points, slice or sha
 - **Only for lines:** [line_shape](#line_shape) and [curve](#curve). If `curve` is set, a [LineChart](Class-LineChart) draws it instead of the points. Other kinds still draw the points, and the scene dock shows a warning.
 
 You can fill a resource on another thread as long as no chart shows it yet. After that, use the main thread. It works the same on all platforms and on the web.
-
-**GDScript**
-```gdscript
-var anna := ChartSeries.new()
-anna.title = "Anna"
-anna.values = [100, 120, 90, 160]
-anna.add_value(150)      # at 4
-anna.add_point(7, 210)   # nothing known for 5 and 6
-print(anna.sample(5.5))  # 180.0
-```
-
-**C#**
-```csharp
-var anna = new ChartSeries();
-anna.Title = "Anna";
-anna.Values = new double[] { 100, 120, 90, 160 };
-anna.AddValue(value: 150);        // at 4
-anna.AddPoint(x: 7, value: 210);  // nothing known for 5 and 6
-GD.Print(anna.Sample(x: 5.5));    // 180
-```
-
-## Tutorials
-
-- [Charts](Charts)
 
 ## Properties
 
@@ -252,3 +229,29 @@ Changes a point by its place in the list. On invalid input: a place that does no
 | Why does the limit not cut a list I set? | A typing mistake in the inspector would delete data. (decided by the agent, 2026-12-20) | `max_point_count = 5`, then `50`: all points are still there. |
 | What does the curved line do at a peak? | It is flat there and does not go higher. (decided by the agent, 2026-12-20) | Money of 0 never looks like -5. |
 | How do series differ for color-blind players? | By their markers, without any setting. (decided by the agent, 2026-12-20) | Anna has circles, Ben squares. |
+
+## Example
+
+**GDScript**
+```gdscript
+var anna := ChartSeries.new()
+anna.title = "Anna"
+anna.values = [100, 120, 90, 160]
+anna.add_value(150)      # at 4
+anna.add_point(7, 210)   # nothing known for 5 and 6
+print(anna.sample(5.5))  # 180.0
+```
+
+**C#**
+```csharp
+var anna = new ChartSeries();
+anna.Title = "Anna";
+anna.Values = new double[] { 100, 120, 90, 160 };
+anna.AddValue(value: 150);        // at 4
+anna.AddPoint(x: 7, value: 210);  // nothing known for 5 and 6
+GD.Print(anna.Sample(x: 5.5));    // 180
+```
+
+## Guides
+
+- [Charts](Charts)

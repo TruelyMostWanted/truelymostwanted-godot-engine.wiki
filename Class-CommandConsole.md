@@ -17,8 +17,9 @@ An in-app console with an input line, a log, history and completion, built on `C
 2\. [Properties](#properties)<br>
 3\. [Methods](#methods)<br>
 4\. [Signals](#signals)<br>
-5\. [Theme properties](#theme-properties)<br>
-6\. [Example](#example)
+5\. [Theme Properties](#theme-properties)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -62,7 +63,7 @@ An in-app console with an input line, a log, history and completion, built on `C
 - `opened()`: the console was opened (by code, the shortcut, the tap or by showing the control).
 - `closed()`: the console was closed.
 
-## Theme properties
+## Theme Properties
 
 Theme type `CommandConsole`.
 
@@ -109,3 +110,7 @@ console->connect("opened", callable_mp(this, &Game::_on_console_opened));
 ```
 
 Back to [Commands](Commands).
+
+## Guides
+
+- [Commands](Commands)

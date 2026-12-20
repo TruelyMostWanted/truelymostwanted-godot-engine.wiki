@@ -15,30 +15,31 @@ The colors of a project by name, each for light, dark and high contrast.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Enumerations](#enumerations)<br>
-&emsp;6.1\. [enum Appearance](#enum-appearance)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [dark](#dark)<br>
-&emsp;7.2\. [high_contrast_dark](#high_contrast_dark)<br>
-&emsp;7.3\. [high_contrast_light](#high_contrast_light)<br>
-&emsp;7.4\. [light](#light)<br>
-8\. [Method Descriptions](#method-descriptions)<br>
-&emsp;8.1\. [clear_color](#clear_color)<br>
-&emsp;8.2\. [create_default](#create_default)<br>
-&emsp;8.3\. [get_color](#get_color)<br>
-&emsp;8.4\. [get_token_names](#get_token_names)<br>
-&emsp;8.5\. [has_color](#has_color)<br>
-&emsp;8.6\. [has_token](#has_token)<br>
-&emsp;8.7\. [remove_token](#remove_token)<br>
-&emsp;8.8\. [rename_token](#rename_token)<br>
-&emsp;8.9\. [set_color](#set_color)<br>
-9\. [Decisions](#decisions)<br>
-&emsp;9.1\. [Why is it called Appearance and not Variant?](#why-is-it-called-appearance-and-not-variant)<br>
-&emsp;9.2\. [Why are the dictionaries read-only?](#why-are-the-dictionaries-read-only)<br>
-&emsp;9.3\. [Why are the messages called ok, caution and problem?](#why-are-the-messages-called-ok-caution-and-problem)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Enumerations](#enumerations)<br>
+&emsp;5.1\. [enum Appearance](#enum-appearance)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [dark](#dark)<br>
+&emsp;6.2\. [high_contrast_dark](#high_contrast_dark)<br>
+&emsp;6.3\. [high_contrast_light](#high_contrast_light)<br>
+&emsp;6.4\. [light](#light)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [clear_color](#clear_color)<br>
+&emsp;7.2\. [create_default](#create_default)<br>
+&emsp;7.3\. [get_color](#get_color)<br>
+&emsp;7.4\. [get_token_names](#get_token_names)<br>
+&emsp;7.5\. [has_color](#has_color)<br>
+&emsp;7.6\. [has_token](#has_token)<br>
+&emsp;7.7\. [remove_token](#remove_token)<br>
+&emsp;7.8\. [rename_token](#rename_token)<br>
+&emsp;7.9\. [set_color](#set_color)<br>
+8\. [Decisions](#decisions)<br>
+&emsp;8.1\. [Why is it called Appearance and not Variant?](#why-is-it-called-appearance-and-not-variant)<br>
+&emsp;8.2\. [Why are the dictionaries read-only?](#why-are-the-dictionaries-read-only)<br>
+&emsp;8.3\. [Why are the messages called ok, caution and problem?](#why-are-the-messages-called-ok-caution-and-problem)<br>
+9\. [Example](#example)<br>
+10\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -88,26 +89,6 @@ A token is a name for a role, such as `ink` or `problem`. It has up to four colo
 The default colors give text a contrast of at least 4.5 : 1, borders and chart lines 3 : 1. Eight chart colors are hard to tell apart for some color-blind players, so a chart should not rely on color alone.
 
 Use it on the main thread. It works the same on all platforms and on the web.
-
-**GDScript**
-```gdscript
-var colors := ColorTokens.create_default()
-colors.set_color(&"ink", ColorTokens.APPEARANCE_LIGHT, Color("3b2f20"))
-colors.set_color(&"ink", ColorTokens.APPEARANCE_DARK, Color("d9cfb8"))
-ResourceSaver.save(colors, "res://theme/color_tokens.tres")
-```
-
-**C#**
-```csharp
-ColorTokens colors = ColorTokens.CreateDefault();
-colors.SetColor(token: "ink", appearance: ColorTokens.Appearance.Light, color: new Color(code: "3b2f20"));
-colors.SetColor(token: "ink", appearance: ColorTokens.Appearance.Dark, color: new Color(code: "d9cfb8"));
-ResourceSaver.Save(resource: colors, path: "res://theme/color_tokens.tres");
-```
-
-## Tutorials
-
-- [Color-Tokens](Color-Tokens)
 
 ## Properties
 
@@ -254,3 +235,25 @@ colors.set_color(&"ink", ColorTokens.APPEARANCE_LIGHT, Color.RED)
 AccessibilitySettingsServer.get_scheme_color(&"problem")
 ColorTokenServer.get_color(&"problem")
 ```
+
+## Example
+
+**GDScript**
+```gdscript
+var colors := ColorTokens.create_default()
+colors.set_color(&"ink", ColorTokens.APPEARANCE_LIGHT, Color("3b2f20"))
+colors.set_color(&"ink", ColorTokens.APPEARANCE_DARK, Color("d9cfb8"))
+ResourceSaver.save(colors, "res://theme/color_tokens.tres")
+```
+
+**C#**
+```csharp
+ColorTokens colors = ColorTokens.CreateDefault();
+colors.SetColor(token: "ink", appearance: ColorTokens.Appearance.Light, color: new Color(code: "3b2f20"));
+colors.SetColor(token: "ink", appearance: ColorTokens.Appearance.Dark, color: new Color(code: "d9cfb8"));
+ResourceSaver.Save(resource: colors, path: "res://theme/color_tokens.tres");
+```
+
+## Guides
+
+- [Color-Tokens](Color-Tokens)

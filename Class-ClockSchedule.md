@@ -18,7 +18,7 @@ A node that is active between two times of day.
 3\. [Methods](#methods)<br>
 4\. [Signals](#signals)<br>
 5\. [Enumerations](#enumerations)<br>
-6\. [Property descriptions](#property-descriptions)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
 &emsp;6.1\. [`clock`](#clock)<br>
 &emsp;6.2\. [`effect`](#effect)<br>
 &emsp;6.3\. [`from_hour`](#from_hour)<br>
@@ -26,8 +26,9 @@ A node that is active between two times of day.
 &emsp;6.5\. [`to_hour`](#to_hour)<br>
 &emsp;6.6\. [`to_minute`](#to_minute)<br>
 &emsp;6.7\. [`weekdays`](#weekdays)<br>
-7\. [Method descriptions](#method-descriptions)<br>
-&emsp;7.1\. [`is_active()` -> bool](#is_active---bool)
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [`is_active()` -> bool](#is_active---bool)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -65,7 +66,7 @@ Use a `ClockSchedule` when something should be on or off by time: a shop open fr
 - `EFFECT_VISIBLE` = 1: The parent is visible while the schedule is active and hidden otherwise. The parent needs a `visible` property, as [CanvasItem] and [Node3D] have.
 - `EFFECT_PROCESS` = 2: The parent keeps its `process_mode` while the schedule is active and gets `PROCESS_MODE_DISABLED` otherwise. The original mode is restored when the effect is changed or the schedule leaves the tree.
 
-## Property descriptions
+## Property Descriptions
 
 ### `clock`
 
@@ -109,8 +110,12 @@ int = `2147483647`
 
 The weekdays on which the schedule can be active, as flags: bit 0 is Sunday, bit 1 Monday and so on (the weekday of `clock_get_datetime`). The default is every day. The week has as many days as the calendar of the clock (`weekday_names`), 7 for the Gregorian calendar; bits beyond the week are ignored.
 
-## Method descriptions
+## Method Descriptions
 
 ### `is_active()` -> bool
 
 Returns `true` while the schedule is active. Use it when a script needs the state at one moment.
+
+## Guides
+
+- No guide yet.

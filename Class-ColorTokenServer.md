@@ -15,26 +15,27 @@ Knows whether the game is light, dark or in high contrast, and gives the color o
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Project Settings](#project-settings)<br>
-5\. [Properties](#properties)<br>
-6\. [Methods](#methods)<br>
-7\. [Signals](#signals)<br>
-&emsp;7.1\. [tokens_changed()](#tokens_changed)<br>
-8\. [Enumerations](#enumerations)<br>
-&emsp;8.1\. [enum Mode](#enum-mode)<br>
-9\. [Property Descriptions](#property-descriptions)<br>
-&emsp;9.1\. [mode](#mode)<br>
-&emsp;9.2\. [tokens](#tokens)<br>
-10\. [Method Descriptions](#method-descriptions)<br>
-&emsp;10.1\. [get_appearance](#get_appearance)<br>
-&emsp;10.2\. [get_color](#get_color)<br>
-&emsp;10.3\. [get_token_names](#get_token_names)<br>
-&emsp;10.4\. [is_dark](#is_dark)<br>
-11\. [Decisions](#decisions)<br>
-&emsp;11.1\. [Why does high contrast win over light and dark?](#why-does-high-contrast-win-over-light-and-dark)<br>
-&emsp;11.2\. [Why one warning and not an error per call?](#why-one-warning-and-not-an-error-per-call)<br>
-&emsp;11.3\. [Why do shader parameters have a prefix?](#why-do-shader-parameters-have-a-prefix)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [tokens_changed()](#tokens_changed)<br>
+6\. [Enumerations](#enumerations)<br>
+&emsp;6.1\. [enum Mode](#enum-mode)<br>
+7\. [Property Descriptions](#property-descriptions)<br>
+&emsp;7.1\. [mode](#mode)<br>
+&emsp;7.2\. [tokens](#tokens)<br>
+8\. [Method Descriptions](#method-descriptions)<br>
+&emsp;8.1\. [get_appearance](#get_appearance)<br>
+&emsp;8.2\. [get_color](#get_color)<br>
+&emsp;8.3\. [get_token_names](#get_token_names)<br>
+&emsp;8.4\. [is_dark](#is_dark)<br>
+9\. [Decisions](#decisions)<br>
+&emsp;9.1\. [Why does high contrast win over light and dark?](#why-does-high-contrast-win-over-light-and-dark)<br>
+&emsp;9.2\. [Why one warning and not an error per call?](#why-one-warning-and-not-an-error-per-call)<br>
+&emsp;9.3\. [Why do shader parameters have a prefix?](#why-do-shader-parameters-have-a-prefix)<br>
+10\. [Project Settings](#project-settings)<br>
+11\. [Example](#example)<br>
+12\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -66,58 +67,6 @@ Call [get_color](#get_color) wherever a game draws something itself, and draw ag
 **Platforms:** all. The system tells its choice on Windows, macOS, Linux (if the desktop does), Android and iOS, the browser on the web. The server asks at the start, when the system reports a change, and when the window gets the focus. [DisplayServer.set_system_theme_change_callback()](https://docs.godotengine.org/en/stable/classes/class_displayserver.html) has room for one callback: if the game sets its own, a change arrives with the next focus.
 
 Use it on the main thread. A server without a screen has colors too, but no shaders.
-
-**GDScript**
-```gdscript
-extends Node2D
-
-func _ready() -> void:
-	ColorTokenServer.tokens_changed.connect(queue_redraw)
-
-func _draw() -> void:
-	draw_rect(Rect2(0, 0, 640, 360), ColorTokenServer.get_color(&"paper"))
-	draw_line(Vector2(40, 300), Vector2(600, 60), ColorTokenServer.get_color(&"ink"), 3.0)
-```
-
-**C#**
-```csharp
-using Godot;
-
-public partial class Map : Node2D
-{
-    public override void _EnterTree() => ColorTokenServer.Singleton.TokensChanged += QueueRedraw;
-
-    public override void _ExitTree() => ColorTokenServer.Singleton.TokensChanged -= QueueRedraw;
-
-    public override void _Draw()
-    {
-        DrawRect(rect: new Rect2(x: 0, y: 0, width: 640, height: 360), color: ColorTokenServer.GetColor(token: "paper"));
-        DrawLine(from: new Vector2(x: 40, y: 300), to: new Vector2(x: 600, y: 60), color: ColorTokenServer.GetColor(token: "ink"), width: 3.0f);
-    }
-}
-```
-
-**Shader**
-```glsl
-shader_type canvas_item;
-
-global uniform vec4 token_water : source_color;
-
-void fragment() {
-	COLOR = token_water;
-}
-```
-
-## Tutorials
-
-- [Color-Tokens](Color-Tokens)
-
-## Project Settings
-
-| Version | Type | Name | Description |
-|---|---|---|---|
-| 0.4.0 | `String` | `gui/colors/tokens` = `""` | Path of the `ColorTokens` resource. If the file is missing or is something else, an error names it and the common names keep their default colors. |
-| 0.4.0 | `int` | `gui/colors/default_mode` = `0` | **System**, **Light** or **Dark**: the [mode](#mode) at the start. |
 
 ## Properties
 
@@ -221,3 +170,57 @@ A project may have its own parameter called `water` or `text`. (decided by the a
 ```glsl
 global uniform vec4 token_water : source_color;
 ```
+
+## Project Settings
+
+| Version | Type | Name | Description |
+|---|---|---|---|
+| 0.4.0 | `String` | `gui/colors/tokens` = `""` | Path of the `ColorTokens` resource. If the file is missing or is something else, an error names it and the common names keep their default colors. |
+| 0.4.0 | `int` | `gui/colors/default_mode` = `0` | **System**, **Light** or **Dark**: the [mode](#mode) at the start. |
+
+## Example
+
+**GDScript**
+```gdscript
+extends Node2D
+
+func _ready() -> void:
+	ColorTokenServer.tokens_changed.connect(queue_redraw)
+
+func _draw() -> void:
+	draw_rect(Rect2(0, 0, 640, 360), ColorTokenServer.get_color(&"paper"))
+	draw_line(Vector2(40, 300), Vector2(600, 60), ColorTokenServer.get_color(&"ink"), 3.0)
+```
+
+**C#**
+```csharp
+using Godot;
+
+public partial class Map : Node2D
+{
+    public override void _EnterTree() => ColorTokenServer.Singleton.TokensChanged += QueueRedraw;
+
+    public override void _ExitTree() => ColorTokenServer.Singleton.TokensChanged -= QueueRedraw;
+
+    public override void _Draw()
+    {
+        DrawRect(rect: new Rect2(x: 0, y: 0, width: 640, height: 360), color: ColorTokenServer.GetColor(token: "paper"));
+        DrawLine(from: new Vector2(x: 40, y: 300), to: new Vector2(x: 600, y: 60), color: ColorTokenServer.GetColor(token: "ink"), width: 3.0f);
+    }
+}
+```
+
+**Shader**
+```glsl
+shader_type canvas_item;
+
+global uniform vec4 token_water : source_color;
+
+void fragment() {
+	COLOR = token_water;
+}
+```
+
+## Guides
+
+- [Color-Tokens](Color-Tokens)

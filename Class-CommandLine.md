@@ -17,7 +17,8 @@ A line edit for chat and console input: lines with the command prefix run as com
 2\. [Properties](#properties)<br>
 3\. [Methods](#methods)<br>
 4\. [Signals](#signals)<br>
-5\. [Example](#example)
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -81,3 +82,7 @@ line->submit("/item add torch 20 {self}");
 ```
 
 Back to [Commands](Commands).
+
+## Guides
+
+- [Commands](Commands)

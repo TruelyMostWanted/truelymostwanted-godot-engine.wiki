@@ -16,14 +16,15 @@ A node that moves an animation with the progress of a clock.
 1\. [Description](#description)<br>
 2\. [Properties](#properties)<br>
 3\. [Methods](#methods)<br>
-4\. [Property descriptions](#property-descriptions)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
 &emsp;4.1\. [`animation`](#animation)<br>
 &emsp;4.2\. [`animation_player`](#animation_player)<br>
 &emsp;4.3\. [`clock`](#clock)<br>
 &emsp;4.4\. [`period`](#period)<br>
 &emsp;4.5\. [`preview_progress`](#preview_progress)<br>
-5\. [Method descriptions](#method-descriptions)<br>
-&emsp;5.1\. [`get_progress()` -> float](#get_progress---float)
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [`get_progress()` -> float](#get_progress---float)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -46,7 +47,7 @@ Use a `ClockCycle` for looks that follow the time of day: the sun, the sky colou
 |---|---|---|
 | 0.3.2 | float | `get_progress()` |
 
-## Property descriptions
+## Property Descriptions
 
 ### `animation`
 
@@ -78,8 +79,12 @@ float = `0.0`
 
 Editor only: the progress through the cycle, from `0.0` to `1.0`, that moves the animation while you edit the scene. It is not stored in the scene and does nothing in the running game.
 
-## Method descriptions
+## Method Descriptions
 
 ### `get_progress()` -> float
 
 Returns the progress through the cycle that the node last read from the clock, from `0.0` to `1.0`. Use it to drive things the animation cannot, such as the volume of a sound.
+
+## Guides
+
+- No guide yet.

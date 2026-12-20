@@ -15,20 +15,21 @@ A theme whose colors come from color tokens and change with light, dark and high
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [built_in_links](#built_in_links)<br>
-&emsp;6.2\. [color_links](#color_links)<br>
-&emsp;6.3\. [source](#source)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [clear_color_link](#clear_color_link)<br>
-&emsp;7.2\. [get_color_link](#get_color_link)<br>
-&emsp;7.3\. [set_color_link](#set_color_link)<br>
-8\. [Decisions](#decisions)<br>
-&emsp;8.1\. [Why is it a theme of its own?](#why-is-it-a-theme-of-its-own)<br>
-&emsp;8.2\. [Why does a color in my theme win over the link of the engine?](#why-does-a-color-in-my-theme-win-over-the-link-of-the-engine)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [built_in_links](#built_in_links)<br>
+&emsp;5.2\. [color_links](#color_links)<br>
+&emsp;5.3\. [source](#source)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [clear_color_link](#clear_color_link)<br>
+&emsp;6.2\. [get_color_link](#get_color_link)<br>
+&emsp;6.3\. [set_color_link](#set_color_link)<br>
+7\. [Decisions](#decisions)<br>
+&emsp;7.1\. [Why is it a theme of its own?](#why-is-it-a-theme-of-its-own)<br>
+&emsp;7.2\. [Why does a color in my theme win over the link of the engine?](#why-does-a-color-in-my-theme-win-over-the-link-of-the-engine)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -64,26 +65,6 @@ A **link** is the path of a theme item and the name of a token:
 - **Other themes** on single nodes keep their fixed colors, unless they are a `ColorTokenTheme` too.
 
 Use it on the main thread. It works the same on all platforms and on the web.
-
-**GDScript**
-```gdscript
-var theme := ColorTokenTheme.new()
-theme.source = preload("res://theme/my_theme.tres")
-theme.set_color_link("DangerButton/styles/normal:bg_color", &"problem")
-get_tree().root.theme = theme
-```
-
-**C#**
-```csharp
-var theme = new ColorTokenTheme();
-theme.Source = GD.Load<Theme>(path: "res://theme/my_theme.tres");
-theme.SetColorLink(path: "DangerButton/styles/normal:bg_color", token: "problem");
-GetTree().Root.Theme = theme;
-```
-
-## Tutorials
-
-- [Color-Tokens](Color-Tokens)
 
 ## Properties
 
@@ -165,3 +146,25 @@ You set it on purpose. To let it follow a token, add your own link. (decided by 
 ```gdscript
 theme.set_color_link("Label/colors/font_color", &"text")
 ```
+
+## Example
+
+**GDScript**
+```gdscript
+var theme := ColorTokenTheme.new()
+theme.source = preload("res://theme/my_theme.tres")
+theme.set_color_link("DangerButton/styles/normal:bg_color", &"problem")
+get_tree().root.theme = theme
+```
+
+**C#**
+```csharp
+var theme = new ColorTokenTheme();
+theme.Source = GD.Load<Theme>(path: "res://theme/my_theme.tres");
+theme.SetColorLink(path: "DangerButton/styles/normal:bg_color", token: "problem");
+GetTree().Root.Theme = theme;
+```
+
+## Guides
+
+- [Color-Tokens](Color-Tokens)

@@ -15,36 +15,14 @@ The outcome of `CommandServer.run()`: the error code, a readable message and the
 
 1\. [Description](#description)<br>
 2\. [Properties](#properties)<br>
-3\. [Error codes](#error-codes)
+3\. [Error codes](#error-codes)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
 `CommandServer.run()` returns a `CommandResult` for every line. On success, `error` is `OK` and `value` holds what the command returned. On failure, `message` explains what went wrong in words a player can read, for example a missing parameter with the usage of the command. The result is read-only.
-
-GDScript:
-
-```gdscript
-var result = CommandServer.run("/item add torch 20")
-if result.ok:
-	print(result.value)
-else:
-	print(error_string(result.error), ": ", result.message)
-```
-
-C#:
-
-```csharp
-CommandResult result = CommandServer.Run("/item add torch 20");
-if (result.Ok)
-{
-	GD.Print(result.Value);
-}
-else
-{
-	GD.Print(result.Error, ": ", result.Message);
-}
-```
 
 ## Properties
 
@@ -74,3 +52,33 @@ else
 | `ERR_INVALID_PARAMETER` | A missing required or an extra word. |
 | `ERR_UNCONFIGURED` | No callable is registered under `Command.call_name`. |
 | `ERR_SCRIPT_FAILED` | The call itself failed. |
+
+## Example
+
+GDScript:
+
+```gdscript
+var result = CommandServer.run("/item add torch 20")
+if result.ok:
+	print(result.value)
+else:
+	print(error_string(result.error), ": ", result.message)
+```
+
+C#:
+
+```csharp
+CommandResult result = CommandServer.Run("/item add torch 20");
+if (result.Ok)
+{
+	GD.Print(result.Value);
+}
+else
+{
+	GD.Print(result.Error, ": ", result.Message);
+}
+```
+
+## Guides
+
+- [Commands](Commands)
