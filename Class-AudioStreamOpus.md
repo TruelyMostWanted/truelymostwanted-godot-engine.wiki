@@ -74,22 +74,22 @@ player->play();
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `int` | [bar_beats](#bar_beats) | `4` |
-| `int` | [beat_count](#beat_count) | `0` |
-| `float` | [bpm](#bpm) | `0.0` |
-| `PackedByteArray` | [data](#data) | `PackedByteArray()` |
-| `bool` | [loop](#loop) | `false` |
-| `float` | [loop_offset](#loop_offset) | `0.0` |
-| `Dictionary` | [tags](#tags) | `{}` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `int` | [bar_beats](#bar_beats) | `4` |
+| 0.1.0 | `int` | [beat_count](#beat_count) | `0` |
+| 0.1.0 | `float` | [bpm](#bpm) | `0.0` |
+| 0.1.0 | `PackedByteArray` | [data](#data) | `PackedByteArray()` |
+| 0.1.0 | `bool` | [loop](#loop) | `false` |
+| 0.1.0 | `float` | [loop_offset](#loop_offset) | `0.0` |
+| 0.1.0 | `Dictionary` | [tags](#tags) | `{}` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `AudioStreamOpus` | [load_from_buffer](#load_from_buffer)(stream_data: `PackedByteArray`) static |
-| `AudioStreamOpus` | [load_from_file](#load_from_file)(path: `String`) static |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `AudioStreamOpus` | [load_from_buffer](#load_from_buffer)(stream_data: `PackedByteArray`) static |
+| 0.1.0 | `AudioStreamOpus` | [load_from_file](#load_from_file)(path: `String`) static |
 
 ## Property Descriptions
 

@@ -60,12 +60,12 @@ UtilityFunctions::print(playback->get_position_in_stream());
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `int` | [get_current_index](#get_current_index)() const |
-| `AudioStream` | [get_current_stream](#get_current_stream)() const |
-| `float` | [get_position_in_playlist](#get_position_in_playlist)() const |
-| `float` | [get_position_in_stream](#get_position_in_stream)() const |
+| Version | Return | Signature |
+|---|---|---|
+| Godot | `int` | [get_current_index](#get_current_index)() const |
+| Godot | `AudioStream` | [get_current_stream](#get_current_stream)() const |
+| Godot | `float` | [get_position_in_playlist](#get_position_in_playlist)() const |
+| Godot | `float` | [get_position_in_stream](#get_position_in_stream)() const |
 
 ## Method Descriptions
 

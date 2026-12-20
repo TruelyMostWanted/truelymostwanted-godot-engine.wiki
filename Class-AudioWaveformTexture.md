@@ -20,17 +20,17 @@ A texture that shows the waveform of an `AudioStream`, like `NoiseTexture2D`. Gu
 
 ## Properties
 
-| Type | Property | Default |
-|---|---|---|
-| AudioStream | `stream` | `null` |
-| int | `width` | `512` |
-| int | `height` | `128` |
-| DrawMode | `mode` | `MODE_WAVEFORM` |
-| ChannelLayout | `channels` | `CHANNELS_MIXED` |
-| Color | `color` | `Color(1, 1, 1, 1)` |
-| Color | `background_color` | `Color(0, 0, 0, 0)` |
-| float | `start_time` | `0.0` |
-| float | `end_time` | `0.0` |
+| Version | Type | Property | Default |
+|---|---|---|---|
+| 0.3.1 | AudioStream | `stream` | `null` |
+| 0.3.1 | int | `width` | `512` |
+| 0.3.1 | int | `height` | `128` |
+| 0.3.1 | DrawMode | `mode` | `MODE_WAVEFORM` |
+| 0.3.1 | ChannelLayout | `channels` | `CHANNELS_MIXED` |
+| 0.3.1 | Color | `color` | `Color(1, 1, 1, 1)` |
+| 0.3.1 | Color | `background_color` | `Color(0, 0, 0, 0)` |
+| 0.3.1 | float | `start_time` | `0.0` |
+| 0.3.1 | float | `end_time` | `0.0` |
 
 ## Enumerations
 

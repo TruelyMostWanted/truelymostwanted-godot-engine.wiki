@@ -21,16 +21,16 @@ A control that draws the waveform of an `AudioStream` or of an audio player. Gui
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| float | `end_time` | `0.0` |
-| int | `frames_per_peak` | `20` |
-| bool | `mirror` | `false` |
-| NodePath | `player` | `NodePath("")` |
-| bool | `seek_on_click` | `true` |
-| bool | `show_playhead` | `true` |
-| float | `start_time` | `0.0` |
-| AudioStream | `stream` | `null` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.1 | float | `end_time` | `0.0` |
+| 0.3.1 | int | `frames_per_peak` | `20` |
+| 0.3.1 | bool | `mirror` | `false` |
+| 0.3.1 | NodePath | `player` | `NodePath("")` |
+| 0.3.1 | bool | `seek_on_click` | `true` |
+| 0.3.1 | bool | `show_playhead` | `true` |
+| 0.3.1 | float | `start_time` | `0.0` |
+| 0.3.1 | AudioStream | `stream` | `null` |
 
 ## Signals
 
@@ -38,12 +38,12 @@ A control that draws the waveform of an `AudioStream` or of an audio player. Gui
 
 ## Theme items
 
-| Type | Name | Default |
-|---|---|---|
-| Color | `played_color` | `Color(0.44, 0.73, 0.98, 1)` |
-| Color | `playhead_color` | `Color(1, 1, 1, 1)` |
-| Color | `waveform_color` | `Color(0.875, 0.875, 0.875, 1)` |
-| StyleBox | `background` | flat, dark |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.1 | Color | `played_color` | `Color(0.44, 0.73, 0.98, 1)` |
+| 0.3.1 | Color | `playhead_color` | `Color(1, 1, 1, 1)` |
+| 0.3.1 | Color | `waveform_color` | `Color(0.875, 0.875, 0.875, 1)` |
+| 0.3.1 | StyleBox | `background` | flat, dark |
 
 ## Descriptions
 

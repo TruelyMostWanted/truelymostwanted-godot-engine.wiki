@@ -51,21 +51,21 @@ See [CSV](CSV).
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `bool` | [build_on_worker](#build_on_worker) | `false` |
-| `bool` | [header](#header) | `true` |
-| `String` | [key](#key) | `""` |
-| `DataLayout` | [layout](#layout) |  |
-| `int` | [line_ending](#line_ending) | `0` |
-| `DataMapperOptions` | [mapping](#mapping) | `null` |
-| `String` | [separator](#separator) | `""` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.3 | `bool` | [build_on_worker](#build_on_worker) | `false` |
+| 0.3.3 | `bool` | [header](#header) | `true` |
+| 0.3.3 | `String` | [key](#key) | `""` |
+| 0.3.3 | `DataLayout` | [layout](#layout) |  |
+| 0.3.3 | `int` | [line_ending](#line_ending) | `0` |
+| 0.3.3 | `DataMapperOptions` | [mapping](#mapping) | `null` |
+| 0.3.3 | `String` | [separator](#separator) | `""` |
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| `CSVOptions` | [create_from_project_settings](#create_from_project_settings)() static |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.3 | `CSVOptions` | [create_from_project_settings](#create_from_project_settings)() static |
 
 ## Property descriptions
 

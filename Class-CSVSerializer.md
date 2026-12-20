@@ -49,15 +49,15 @@ See [CSV](CSV).
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| `LoadRequest` | [request_serialize_to_file](#request_serialize_to_file)(path: String, value: Variant, options: CSVOptions = null) static |
-| `String` | [serialize](#serialize)(value: Variant, options: CSVOptions = null) static |
-| `Dictionary` | [serialize_tables](#serialize_tables)(value: Variant, options: CSVOptions = null) static |
-| `int` | [serialize_to_file](#serialize_to_file)(path: String, value: Variant, options: CSVOptions = null) static |
-| `DataResult` | [try_serialize](#try_serialize)(value: Variant, options: CSVOptions = null) static |
-| `DataResult` | [try_serialize_tables](#try_serialize_tables)(value: Variant, options: CSVOptions = null) static |
-| `DataResult` | [try_serialize_to_file](#try_serialize_to_file)(path: String, value: Variant, options: CSVOptions = null) static |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.3 | `LoadRequest` | [request_serialize_to_file](#request_serialize_to_file)(path: String, value: Variant, options: CSVOptions = null) static |
+| 0.3.3 | `String` | [serialize](#serialize)(value: Variant, options: CSVOptions = null) static |
+| 0.3.3 | `Dictionary` | [serialize_tables](#serialize_tables)(value: Variant, options: CSVOptions = null) static |
+| 0.3.3 | `int` | [serialize_to_file](#serialize_to_file)(path: String, value: Variant, options: CSVOptions = null) static |
+| 0.3.3 | `DataResult` | [try_serialize](#try_serialize)(value: Variant, options: CSVOptions = null) static |
+| 0.3.3 | `DataResult` | [try_serialize_tables](#try_serialize_tables)(value: Variant, options: CSVOptions = null) static |
+| 0.3.3 | `DataResult` | [try_serialize_to_file](#try_serialize_to_file)(path: String, value: Variant, options: CSVOptions = null) static |
 
 ## Method descriptions
 

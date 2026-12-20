@@ -46,10 +46,10 @@ See the guide [Record readers and writers](Text-Serialization).
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| static CSVWriter | [open](#open)(String path, SerializerOptions options = null, CSV format = null) |
-| static CSVWriter | [open_buffer](#open_buffer)(SerializerOptions options = null, CSV format = null) |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.0 | static CSVWriter | [open](#open)(String path, SerializerOptions options = null, CSV format = null) |
+| 0.3.0 | static CSVWriter | [open_buffer](#open_buffer)(SerializerOptions options = null, CSV format = null) |
 
 ## Method descriptions
 

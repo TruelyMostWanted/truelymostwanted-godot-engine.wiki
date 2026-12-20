@@ -49,15 +49,15 @@ BinaryRecordSerializer.SerializeToFile("user://statistics.bin", statistics, layo
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| `LoadRequest` | [request_serialize_to_file](#request_serialize_to_file)(path: String, value: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
-| `PackedByteArray` | [serialize](#serialize)(value: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
-| `Dictionary` | [serialize_tables](#serialize_tables)(value: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
-| `int` | [serialize_to_file](#serialize_to_file)(path: String, value: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
-| `DataResult` | [try_serialize](#try_serialize)(value: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
-| `DataResult` | [try_serialize_tables](#try_serialize_tables)(value: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
-| `DataResult` | [try_serialize_to_file](#try_serialize_to_file)(path: String, value: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.3 | `LoadRequest` | [request_serialize_to_file](#request_serialize_to_file)(path: String, value: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
+| 0.3.3 | `PackedByteArray` | [serialize](#serialize)(value: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
+| 0.3.3 | `Dictionary` | [serialize_tables](#serialize_tables)(value: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
+| 0.3.3 | `int` | [serialize_to_file](#serialize_to_file)(path: String, value: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
+| 0.3.3 | `DataResult` | [try_serialize](#try_serialize)(value: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
+| 0.3.3 | `DataResult` | [try_serialize_tables](#try_serialize_tables)(value: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
+| 0.3.3 | `DataResult` | [try_serialize_to_file](#try_serialize_to_file)(path: String, value: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
 
 ## Method descriptions
 

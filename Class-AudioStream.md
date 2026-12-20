@@ -97,50 +97,50 @@ UtilityFunctions::print(s->get_artist(), " - ", s->get_title(), ", track ", s->g
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `String` | [album](#album) | `""` |
-| `String` | [album_artist](#album_artist) | `""` |
-| `String` | [artist](#artist) | `""` |
-| `String` | [comment](#comment) | `""` |
-| `String` | [composer](#composer) | `""` |
-| `String` | [copyright](#copyright) | `""` |
-| `Texture2D` | [cover](#cover) |  |
-| `PackedByteArray` | [cover_data](#cover_data) | `PackedByteArray()` |
-| `int` | [disc_count](#disc_count) | `0` |
-| `int` | [disc_number](#disc_number) | `0` |
-| `String` | [genre](#genre) | `""` |
-| `String` | [subtitle_path](#subtitle_path) | `""` |
-| `String` | [title](#title) | `""` |
-| `int` | [track_count](#track_count) | `0` |
-| `int` | [track_number](#track_number) | `0` |
-| `int` | [year](#year) | `0` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.2.0 | `String` | [album](#album) | `""` |
+| 0.2.0 | `String` | [album_artist](#album_artist) | `""` |
+| 0.2.0 | `String` | [artist](#artist) | `""` |
+| 0.2.0 | `String` | [comment](#comment) | `""` |
+| 0.2.0 | `String` | [composer](#composer) | `""` |
+| 0.2.0 | `String` | [copyright](#copyright) | `""` |
+| 0.2.0 | `Texture2D` | [cover](#cover) |  |
+| 0.2.0 | `PackedByteArray` | [cover_data](#cover_data) | `PackedByteArray()` |
+| 0.2.0 | `int` | [disc_count](#disc_count) | `0` |
+| 0.2.0 | `int` | [disc_number](#disc_number) | `0` |
+| 0.2.0 | `String` | [genre](#genre) | `""` |
+| 0.2.0 | `String` | [subtitle_path](#subtitle_path) | `""` |
+| 0.2.0 | `String` | [title](#title) | `""` |
+| 0.2.0 | `int` | [track_count](#track_count) | `0` |
+| 0.2.0 | `int` | [track_number](#track_number) | `0` |
+| 0.2.0 | `int` | [year](#year) | `0` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `int` | [_get_bar_beats](#_get_bar_beats)() virtual const |
-| `int` | [_get_beat_count](#_get_beat_count)() virtual const |
-| `float` | [_get_bpm](#_get_bpm)() virtual const |
-| `float` | [_get_length](#_get_length)() virtual const |
-| `Dictionary[]` | [_get_parameter_list](#_get_parameter_list)() virtual const |
-| `String` | [_get_stream_name](#_get_stream_name)() virtual const |
-| `Dictionary` | [_get_tags](#_get_tags)() virtual const |
-| `bool` | [_has_loop](#_has_loop)() virtual const |
-| `AudioStreamPlayback` | [_instantiate_playback](#_instantiate_playback)() virtual required const |
-| `bool` | [_is_monophonic](#_is_monophonic)() virtual const |
-| `bool` | [can_be_sampled](#can_be_sampled)() const |
-| `AudioSample` | [generate_sample](#generate_sample)() const |
-| `int` | [get_bitrate](#get_bitrate)() const |
-| `int` | [get_channel_count](#get_channel_count)() const |
-| `String` | [get_codec](#get_codec)() const |
-| `float` | [get_length](#get_length)() const |
-| `int` | [get_sample_rate](#get_sample_rate)() const |
-| `AudioStreamPlayback` | [instantiate_playback](#instantiate_playback)() |
-| `bool` | [is_meta_stream](#is_meta_stream)() const |
-| `bool` | [is_monophonic](#is_monophonic)() const |
-| `AudioStream` | [load_info](#load_info)(path: `String`) static |
+| Version | Return | Signature |
+|---|---|---|
+| Godot | `int` | [_get_bar_beats](#_get_bar_beats)() virtual const |
+| Godot | `int` | [_get_beat_count](#_get_beat_count)() virtual const |
+| Godot | `float` | [_get_bpm](#_get_bpm)() virtual const |
+| Godot | `float` | [_get_length](#_get_length)() virtual const |
+| Godot | `Dictionary[]` | [_get_parameter_list](#_get_parameter_list)() virtual const |
+| Godot | `String` | [_get_stream_name](#_get_stream_name)() virtual const |
+| 0.2.0 | `Dictionary` | [_get_tags](#_get_tags)() virtual const |
+| Godot | `bool` | [_has_loop](#_has_loop)() virtual const |
+| Godot | `AudioStreamPlayback` | [_instantiate_playback](#_instantiate_playback)() virtual required const |
+| Godot | `bool` | [_is_monophonic](#_is_monophonic)() virtual const |
+| Godot | `bool` | [can_be_sampled](#can_be_sampled)() const |
+| Godot | `AudioSample` | [generate_sample](#generate_sample)() const |
+| 0.2.0 | `int` | [get_bitrate](#get_bitrate)() const |
+| 0.2.0 | `int` | [get_channel_count](#get_channel_count)() const |
+| 0.2.0 | `String` | [get_codec](#get_codec)() const |
+| Godot | `float` | [get_length](#get_length)() const |
+| 0.2.0 | `int` | [get_sample_rate](#get_sample_rate)() const |
+| Godot | `AudioStreamPlayback` | [instantiate_playback](#instantiate_playback)() |
+| Godot | `bool` | [is_meta_stream](#is_meta_stream)() const |
+| Godot | `bool` | [is_monophonic](#is_monophonic)() const |
+| 0.2.0 | `AudioStream` | [load_info](#load_info)(path: `String`) static |
 
 ## Property Descriptions
 

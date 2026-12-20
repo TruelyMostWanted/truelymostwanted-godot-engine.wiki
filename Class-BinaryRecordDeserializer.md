@@ -53,19 +53,19 @@ BinaryRecordDeserializer.DeserializeFromFileInto("user://statistics.bin", Varian
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| `Variant` | [deserialize](#deserialize)(bytes: PackedByteArray, type: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
-| `Variant` | [deserialize_from_file](#deserialize_from_file)(path: String, type: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
-| `int` | [deserialize_from_file_into](#deserialize_from_file_into)(path: String, target: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
-| `int` | [deserialize_into](#deserialize_into)(bytes: PackedByteArray, target: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
-| `int` | [deserialize_tables_into](#deserialize_tables_into)(tables: Dictionary, target: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
-| `LoadRequest` | [request_deserialize_from_file_into](#request_deserialize_from_file_into)(path: String, target: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
-| `DataResult` | [try_deserialize](#try_deserialize)(bytes: PackedByteArray, type: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
-| `DataResult` | [try_deserialize_from_file](#try_deserialize_from_file)(path: String, type: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
-| `DataResult` | [try_deserialize_from_file_into](#try_deserialize_from_file_into)(path: String, target: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
-| `DataResult` | [try_deserialize_into](#try_deserialize_into)(bytes: PackedByteArray, target: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
-| `DataResult` | [try_deserialize_tables_into](#try_deserialize_tables_into)(tables: Dictionary, target: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.3 | `Variant` | [deserialize](#deserialize)(bytes: PackedByteArray, type: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
+| 0.3.3 | `Variant` | [deserialize_from_file](#deserialize_from_file)(path: String, type: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
+| 0.3.3 | `int` | [deserialize_from_file_into](#deserialize_from_file_into)(path: String, target: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
+| 0.3.3 | `int` | [deserialize_into](#deserialize_into)(bytes: PackedByteArray, target: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
+| 0.3.3 | `int` | [deserialize_tables_into](#deserialize_tables_into)(tables: Dictionary, target: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
+| 0.3.3 | `LoadRequest` | [request_deserialize_from_file_into](#request_deserialize_from_file_into)(path: String, target: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
+| 0.3.3 | `DataResult` | [try_deserialize](#try_deserialize)(bytes: PackedByteArray, type: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
+| 0.3.3 | `DataResult` | [try_deserialize_from_file](#try_deserialize_from_file)(path: String, type: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
+| 0.3.3 | `DataResult` | [try_deserialize_from_file_into](#try_deserialize_from_file_into)(path: String, target: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
+| 0.3.3 | `DataResult` | [try_deserialize_into](#try_deserialize_into)(bytes: PackedByteArray, target: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
+| 0.3.3 | `DataResult` | [try_deserialize_tables_into](#try_deserialize_tables_into)(tables: Dictionary, target: Variant, layout: BinaryLayout, options: BinaryRecordOptions = null) static |
 
 ## Method descriptions
 

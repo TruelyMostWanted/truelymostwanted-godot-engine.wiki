@@ -20,13 +20,13 @@ Min/max and RMS peaks of an `AudioStream` per channel, generated in the backgrou
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| AudioWaveformData | `create(stream: AudioStream, frames_per_peak: int = 20)` static |
-| float | `get_length()` const |
-| float | `get_max(from: float, to: float)` const |
-| float | `get_min(from: float, to: float)` const |
-| bool | `is_ready()` const |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.1 | AudioWaveformData | `create(stream: AudioStream, frames_per_peak: int = 20)` static |
+| 0.3.1 | float | `get_length()` const |
+| 0.3.1 | float | `get_max(from: float, to: float)` const |
+| 0.3.1 | float | `get_min(from: float, to: float)` const |
+| 0.3.1 | bool | `is_ready()` const |
 
 ## Signals
 

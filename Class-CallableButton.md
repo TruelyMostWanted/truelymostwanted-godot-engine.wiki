@@ -28,9 +28,9 @@ A Button that runs its NamedCalls when pressed. No script needed.
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `NamedCalls` | `calls` | `null` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.0 | `NamedCalls` | `calls` | `null` |
 
 ## Methods
 
