@@ -65,6 +65,7 @@ After [Version 0.3.3](Whats-New-0.3.3)
 &emsp;12.5\. [Use transition screens from tweens](#use-transition-screens-from-tweens)<br>
 &emsp;12.6\. [Add toast notifications](#add-toast-notifications)<br>
 &emsp;12.7\. [Add a `BitmaskEdit` control for bit flags](#add-a-bitmaskedit-control-for-bit-flags)<br>
+&emsp;12.8\. [Add a range slider with two handles](#add-a-range-slider-with-two-handles)<br>
 13\. [Editor](#editor)<br>
 &emsp;13.1\. [Add a paint tool for `DrawableTexture2D`](#add-a-paint-tool-for-drawabletexture2d)<br>
 &emsp;13.2\. [Add a `PianoRoll` control and a read-only MIDI dock](#add-a-pianoroll-control-and-a-read-only-midi-dock)<br>
@@ -481,6 +482,14 @@ A toast queue: a stack of short messages with icon, color, lifetime, deduplicati
 Idea, concept open. A runtime control to edit bit masks with 8 to 128 bits. Bit names come from the project settings.
 
 - Issue: [#946](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/946)
+
+### Add a range slider with two handles
+
+A slider with a left and a right handle, as shops use it to filter by price. The whole range goes from 0 € to 100,000 €, the handles pick 1,000 € to 25,000 €.
+
+- `HRangeSlider` and `VRangeSlider`, with `lower_value` and `upper_value` for the two handles. `min_value` and `max_value` stay the whole range, as in `Range`.
+- Signals when one handle moves, when either moves, and when dragging starts and ends.
+- Issue: [#1316](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316)
 
 ## Editor
 
