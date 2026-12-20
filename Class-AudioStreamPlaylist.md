@@ -23,9 +23,10 @@
 6\. [Property Descriptions](#property-descriptions)<br>
 &emsp;6.1\. [fade_time](#fade_time)<br>
 &emsp;6.2\. [loop](#loop)<br>
-&emsp;6.3\. [shuffle](#shuffle)<br>
-&emsp;6.4\. [stream_count](#stream_count)<br>
-&emsp;6.5\. [streams](#streams)<br>
+&emsp;6.3\. [loop_track](#loop_track)<br>
+&emsp;6.4\. [shuffle](#shuffle)<br>
+&emsp;6.5\. [stream_count](#stream_count)<br>
+&emsp;6.6\. [streams](#streams)<br>
 7\. [Method Descriptions](#method-descriptions)<br>
 &emsp;7.1\. [add_stream](#add_stream)<br>
 &emsp;7.2\. [find_stream](#find_stream)<br>
@@ -142,9 +143,7 @@ A script can start the track again, go to the previous or next one, end the trac
 | `fade_time` | The old track fades out over it, if no transition is found. With 0, the old track is silent within 0.01 seconds, so nothing clicks. |
 | `streams` | Changing the list still stops the players that play it. The next call starts it again. |
 
-`bool` **loop_track** = `false` (new)
-- `void set_loop_track(value: bool)`
-- `bool has_loop_track()`
+Members: [loop_track](#loop_track).
 
 - **Empty entries and streams without a length:** passed over in both directions. They do not count.
 - **A playlist in a playlist:** counts as one track. The calls go through the outer list.
@@ -183,30 +182,31 @@ radio.PlayPreviousTrack(); // Goes to the last track.
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `float` | [fade_time](#fade_time) | `0.3` |
-| `bool` | [loop](#loop) | `true` |
-| `bool` | [shuffle](#shuffle) | `false` |
-| `int` | [stream_count](#stream_count) |  |
-| `AudioStream[]` | [streams](#streams) | `[]` |
+| Godot | `float` | [fade_time](#fade_time) = `0.3` |
+| Godot | `bool` | [loop](#loop) = `true` |
+| 0.4.0 | `bool` | [loop_track](#loop_track) = `false` |
+| Godot | `bool` | [shuffle](#shuffle) = `false` |
+| Godot | `int` | [stream_count](#stream_count) |
+| 0.2.0 | `AudioStream[]` | [streams](#streams) = `[]` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [add_stream](#add_stream)(stream: `AudioStream`) |
-| `int` | [find_stream](#find_stream)(stream: `AudioStream`) const |
-| `float` | [get_bpm](#get_bpm)() const |
-| `AudioStream` | [get_list_stream](#get_list_stream)(stream_index: `int`) const |
-| `int` | [get_stream_index_at](#get_stream_index_at)(time: `float`) const |
-| `float` | [get_stream_length](#get_stream_length)(index: `int`) const |
-| `String` | [get_stream_name](#get_stream_name)(index: `int`) const |
-| `float` | [get_stream_start_time](#get_stream_start_time)(index: `int`) const |
-| `void` | [insert_stream](#insert_stream)(index: `int`, stream: `AudioStream`) |
-| `void` | [move_stream](#move_stream)(from: `int`, to: `int`) |
-| `void` | [remove_stream](#remove_stream)(index: `int`) |
-| `void` | [set_list_stream](#set_list_stream)(stream_index: `int`, audio_stream: `AudioStream`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.2.0 | `void` | [add_stream](#add_stream)(stream: `AudioStream`) |
+| 0.2.0 | `int` | [find_stream](#find_stream)(stream: `AudioStream`) const |
+| Godot | `float` | [get_bpm](#get_bpm)() const |
+| Godot | `AudioStream` | [get_list_stream](#get_list_stream)(stream_index: `int`) const |
+| 0.2.0 | `int` | [get_stream_index_at](#get_stream_index_at)(time: `float`) const |
+| 0.2.0 | `float` | [get_stream_length](#get_stream_length)(index: `int`) const |
+| 0.2.0 | `String` | [get_stream_name](#get_stream_name)(index: `int`) const |
+| 0.2.0 | `float` | [get_stream_start_time](#get_stream_start_time)(index: `int`) const |
+| 0.2.0 | `void` | [insert_stream](#insert_stream)(index: `int`, stream: `AudioStream`) |
+| 0.2.0 | `void` | [move_stream](#move_stream)(from: `int`, to: `int`) |
+| 0.2.0 | `void` | [remove_stream](#remove_stream)(index: `int`) |
+| Godot | `void` | [set_list_stream](#set_list_stream)(stream_index: `int`, audio_stream: `AudioStream`) |
 
 ## Property Descriptions
 
@@ -225,6 +225,19 @@ The fade does not change the timeline: [`AudioStream.get_length()`](Class-AudioS
 - `bool has_loop()`
 
 If `true`, the playlist will loop, otherwise the playlist will end when the last stream is finished.
+
+### loop_track
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
+
+`bool` **loop_track** = `false`
+- `void set_loop_track(value: bool)`
+- `bool has_loop_track()`
+
+If `true`, the track that plays starts again at its end, and `finish_track()` starts it again at once. Next, previous and `play_track()` still go to another track, which then repeats. It wins over `loop`, and the round of `shuffle` stays. Changed while a track plays: counts at the end of this track.
 
 ### shuffle
 `bool` **shuffle** = `false`
