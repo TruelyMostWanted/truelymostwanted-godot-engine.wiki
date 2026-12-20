@@ -254,7 +254,7 @@ A jukebox with a playlist and a car radio with two speakers, in GDScript and in 
 
 - Works on Windows, Linux, macOS, Android, iOS and the web, also without threads. A speaker move only sets a number, so it costs no mixing.
 - There is no way from a player straight to a speaker: the bus is the cable. Two players on one bus are heard in all its speakers.
-- Films get their own commands in a later feature.
+- Films have their own commands: see [[Video-Commands]].
 - Related: [[Audio-Commands]], [[Audio-Playlist-Navigation]], [[Audio-Speakers]], [[Controlling-All-Audio-Players]]
 - Issue: [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/#1589)
 

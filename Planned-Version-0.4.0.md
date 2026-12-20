@@ -37,14 +37,15 @@ After [Version 0.3.3](Whats-New-0.3.3)
 &emsp;4.1\. [Add an `AudioStreamPlayerServer` to manage all players](#add-an-audiostreamplayerserver-to-manage-all-players)<br>
 &emsp;4.2\. [Add `AudioStreamTransition` for changes between streams](#add-audiostreamtransition-for-changes-between-streams)<br>
 &emsp;4.3\. [Add next, previous and any track to audio playlists](#add-next-previous-and-any-track-to-audio-playlists)<br>
-&emsp;4.4\. [Let one `AudioStreamPlayer` play through many speakers](#let-one-audiostreamplayer-play-through-many-speakers)<br>
-&emsp;4.5\. [Add `AudioSpectrumTexture` for live spectrum and waveform textures](#add-audiospectrumtexture-for-live-spectrum-and-waveform-textures)<br>
-&emsp;4.6\. [Add a mute button node for games](#add-a-mute-button-node-for-games)<br>
-&emsp;4.7\. [Add a `Pad` base class and `AudioStreamPad` for soundboards](#add-a-pad-base-class-and-audiostreampad-for-soundboards)<br>
-&emsp;4.8\. [Add a `CallablePad` that calls functions](#add-a-callablepad-that-calls-functions)<br>
-&emsp;4.9\. [Add an `EventPad` that sends events](#add-an-eventpad-that-sends-events)<br>
-&emsp;4.10\. [Add playback of `.mid` files](#add-playback-of-mid-files)<br>
-&emsp;4.11\. [Add MIDI output to devices](#add-midi-output-to-devices)<br>
+&emsp;4.4\. [Run audio commands on a player or a speaker](#run-audio-commands-on-a-player-or-a-speaker)<br>
+&emsp;4.5\. [Let one `AudioStreamPlayer` play through many speakers](#let-one-audiostreamplayer-play-through-many-speakers)<br>
+&emsp;4.6\. [Add `AudioSpectrumTexture` for live spectrum and waveform textures](#add-audiospectrumtexture-for-live-spectrum-and-waveform-textures)<br>
+&emsp;4.7\. [Add a mute button node for games](#add-a-mute-button-node-for-games)<br>
+&emsp;4.8\. [Add a `Pad` base class and `AudioStreamPad` for soundboards](#add-a-pad-base-class-and-audiostreampad-for-soundboards)<br>
+&emsp;4.9\. [Add a `CallablePad` that calls functions](#add-a-callablepad-that-calls-functions)<br>
+&emsp;4.10\. [Add an `EventPad` that sends events](#add-an-eventpad-that-sends-events)<br>
+&emsp;4.11\. [Add playback of `.mid` files](#add-playback-of-mid-files)<br>
+&emsp;4.12\. [Add MIDI output to devices](#add-midi-output-to-devices)<br>
 5\. [Images and video](#images-and-video)<br>
 &emsp;5.1\. [Stream a video into a `DrawableTexture2D`](#stream-a-video-into-a-drawabletexture2d)<br>
 &emsp;5.2\. [Add support for animated PNG (APNG) and GIF](#add-support-for-animated-png-apng-and-gif)<br>
@@ -52,6 +53,7 @@ After [Version 0.3.3](Whats-New-0.3.3)
 &emsp;5.4\. [Add info overlays to screenshots (version, date, system info)](#add-info-overlays-to-screenshots-version-date-system-info)<br>
 &emsp;5.5\. [Add `VideoStreamTransition` for changes between videos](#add-videostreamtransition-for-changes-between-videos)<br>
 &emsp;5.6\. [Add `VideoStreamPlaylist` for videos one after the other](#add-videostreamplaylist-for-videos-one-after-the-other)<br>
+&emsp;5.7\. [Run video commands on a film player](#run-video-commands-on-a-film-player)<br>
 6\. [2D](#2d)<br>
 &emsp;6.1\. [Add a node that draws thousands of Y-sorted sprites](#add-a-node-that-draws-thousands-of-y-sorted-sprites)<br>
 7\. [TileMaps](#tilemaps)<br>
@@ -244,6 +246,14 @@ The player enters a fight, and the calm music turns into fight music. [`AudioStr
 
 Four buttons as on a music player, `[<] [<<] [>>] [>]`: start the song again, the previous one, the next one, end the song. One more call goes to any song of an [`AudioStreamPlaylist`](Class-AudioStreamPlaylist), and [`AudioStreamPlayerServer`](Class-AudioStreamPlayerServer#planned-changes) has all five for many players. With `loop` of the list, it goes around both ends, and a random order is followed as it was heard. The change sounds as at the end of a song, with the transitions of [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952), which comes first. Films get the same calls in [#1564](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1564).
 
+### Run audio commands on a player or a speaker
+
+**State:** 🟡 In review · **Guide:** [Audio Commands On Players](Audio-Commands-On-Players) · **Issue:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
+
+<a href="Audio-Commands-On-Players"><img src="images/Audio-Commands-On-Players/car-radio-chain.png" alt="Sketch of a car radio: outside, the door closes, the settings menu with buses, and the chain of volumes" width="100%"></a>
+
+An [`AudioCommand`](Class-AudioCommand) runs right on an audio player or a speaker with `execute()`. "Next", "Previous", "Set Queue Index" and the new "Restart Track" and "Finish Track" move the playlist of a player ([#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)). A speaker fades its volume by command; player, bus and speaker volumes add up like a music app, a cable and the knob of a box. The inspector shows only the fields a command uses. Films have their own commands, see [Video Commands](Video-Commands).
+
 ### Let one `AudioStreamPlayer` play through many speakers
 
 **State:** 🔵 Frozen · **Guide:** [Audio Speakers](Audio-Speakers) · **Issue:** [#926](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/926)
@@ -351,6 +361,14 @@ One line of script changes a [`VideoStreamPlayer`](Class-VideoStreamPlayer) from
 <a href="Video-Playlists"><img src="images/Video-Playlists/game-intro.png" alt="Sketch of an intro: the studio film, the change to the next film, and the menu after the last one" width="100%"></a>
 
 A [`VideoStreamPlaylist`](Class-VideoStreamPlaylist) shows several films one after the other in one player, without an empty frame between them. The four buttons of a music player, `[<] [<<] [>>] [>]`, and one call to any film. `loop`, `loop_track` and `shuffle` belong to the list, as for sounds; `loop_track` repeats one film. The films cut, or flow into each other with the transitions of [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417), which comes first.
+
+### Run video commands on a film player
+
+**State:** 🟡 In review · **Guide:** [Video Commands](Video-Commands) · **Issue:** [#1602](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1602)
+
+<a href="Video-Commands"><img src="images/Video-Commands/tv-remote.png" alt="Sketch of a TV with a remote: start again, back, next, end" width="100%"></a>
+
+A [`VideoCommand`](Class-VideoCommand) is one film action as data: play, stop, pause, seek, next film, lower the film sound with a fade, change the speed. `execute()` runs it on a [`VideoStreamPlayer`](Class-VideoStreamPlayer), a [`VideoCommands`](Class-VideoCommands) list runs several. The four buttons of a TV remote need no script of their own, and a cutscene can skip to the next film from an `AnimationPlayer` track. It comes after the playlists ([#1564](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1564)), the changes between films ([#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417)) and the audio commands ([#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)).
 
 ## 2D
 
