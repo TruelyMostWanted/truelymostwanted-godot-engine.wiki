@@ -1,6 +1,6 @@
 # SoundBank
 
-> **Status:** 🟡 Planned · Contract: [##1184](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/#1184) · Version: 0.4.0
+> **Status:** 🟡 Planned · Contract: [#1184](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1184) · Version: 0.4.0
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
@@ -24,7 +24,7 @@ A file that maps names to sounds.
 - **Does:** holds sounds under names, so many pads and scripts share them.
 - **Does not:** play (that is [AudioStreamPad](Class-AudioStreamPad) or [AudioMixerServer](Class-AudioMixerServer)), or describe actions such as fades (that is [AudioCommands](Class-AudioCommands)).
 - **Used by:** [AudioStreamPad](Class-AudioStreamPad) and the user's scripts.
-- **Data model:** [##1185](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/#1185), `SoundBank`.
+- **Data model:** [#1185](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1185), `SoundBank`.
 
 ## Description
 

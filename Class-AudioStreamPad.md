@@ -1,6 +1,6 @@
 # AudioStreamPad
 
-> **Status:** 🟡 Planned · Contract: [##1184](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/#1184) · Version: 0.4.0
+> **Status:** 🟡 Planned · Contract: [#1184](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1184) · Version: 0.4.0
 
 **Inherits:** [Pad](Class-Pad) < [Button](https://docs.godotengine.org/en/stable/classes/class_button.html) < [BaseButton](https://docs.godotengine.org/en/stable/classes/class_basebutton.html) < [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)
 
@@ -31,13 +31,13 @@ A pad that plays sounds by name.
 ## Responsibility
 
 - **Does:** plays one or more sounds of a [SoundBank](Class-SoundBank) when it is pressed, and stays lit while a loop plays.
-- **Does not:** know keys and notes (that is [Pad](Class-Pad)), hold the sounds (that is [SoundBank](Class-SoundBank)), or fade and queue (that is [AudioMixerServer](Class-AudioMixerServer) with [AudioCommand](Class-AudioCommand)).
+- **Does not:** know keys and notes (that is [Pad](Class-Pad)), share the look with other pads (that is [PadConfig](Class-PadConfig)), hold the sounds (that is [SoundBank](Class-SoundBank)), or fade and queue (that is [AudioMixerServer](Class-AudioMixerServer) with [AudioCommand](Class-AudioCommand)).
 - **Used by:** scenes with a soundboard and the user's scripts.
-- **Data model:** [##1185](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/#1185), `AudioStreamPad`.
+- **Data model:** [#1185](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1185), `AudioStreamPad`.
 
 ## Description
 
-Use an `AudioStreamPad` for a drum pad, a jingle or background noise that goes on and off. Give it a `SoundBank` and the names to play. No script is needed.
+Use an `AudioStreamPad` for a drum pad, a jingle or background noise that goes on and off. Give it a `SoundBank` and the names to play. No script is needed. Text, color, key and MIDI note are set on the pad, or in a [PadConfig](Class-PadConfig) that several pads share. The sounds always stay on the pad.
 
 - **One hit (`toggle_mode` off):** every press plays all names from the start. Hits overlap up to `max_polyphony`.
 - **Loop (`toggle_mode` on):** the first press plays, the second stops. The pad goes out when the sound ends and emits `toggled(false)`. A pad with `button_pressed` on plays as soon as it is in the scene.
@@ -160,4 +160,5 @@ Stops all sounds of the pad at once. A lit pad goes out and emits `toggled(false
 | Why do all names play at once? | That needs no setting. Random and "one after the other" are in `AudioStreamRandomizer`. (decided by the agent, 2026-12-19) | `pad.sound_names = ["kick", "clap"]` |
 | Why is there no loop setting? | The sound loops itself, and `toggle_mode` switches it. (decided by the agent, 2026-12-19) | `rain.toggle_mode = true` |
 | Why 4 hits at once? | With 1, quick hits cut each other off. (decided by the agent, 2026-12-19) | `hihat.max_polyphony = 1` |
+| Does it need #927? | No. If #927 comes, the players of pads can be in its list, named after their sounds. (decided by the agent, 2026-12-19) | `kick.is_playing()` |
 | Where does the sound come from? | From the middle, as with `AudioStreamPlayer`. A pad is part of the screen, not of the world. (decided by the agent, 2026-12-19) | `pad.bus = &"Drums"` |

@@ -1,8 +1,8 @@
 # Soundboards
 
-> **Status:** 🟡 Planned · Docs: [##1187](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/#1187) · Version: 0.4.0
+> **Status:** 🟡 Planned · Docs: [#1187](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1187) · Version: 0.4.0
 
-A soundboard is a set of colored pads that play sounds by mouse, finger, key, gamepad or MIDI. This page builds a drum kit and a board with background noise for a game master. Every name is explained in [[Class-AudioStreamPad]], [[Class-Pad]] and [[Class-SoundBank]].
+A soundboard is a set of colored pads that play sounds by mouse, finger, key, gamepad or MIDI. This page builds a drum kit and a board with background noise for a game master. Every name is explained in [[Class-AudioStreamPad]], [[Class-Pad]], [[Class-PadConfig]] and [[Class-SoundBank]].
 
 <!-- toc -->
 **Contents**
@@ -16,11 +16,12 @@ A soundboard is a set of colored pads that play sounds by mouse, finger, key, ga
 &emsp;4.3\. [3. Play it with keys](#3-play-it-with-keys)<br>
 &emsp;4.4\. [4. Play it with MIDI](#4-play-it-with-midi)<br>
 &emsp;4.5\. [5. Switch loops on and off](#5-switch-loops-on-and-off)<br>
-&emsp;4.6\. [6. Build a board from the bank](#6-build-a-board-from-the-bank)<br>
-&emsp;4.7\. [7. Play a sound without a pad](#7-play-a-sound-without-a-pad)<br>
-&emsp;4.8\. [8. Make your own pad](#8-make-your-own-pad)<br>
-&emsp;4.9\. [When something goes wrong](#when-something-goes-wrong)<br>
-&emsp;4.10\. [C++ (GDExtension)](#c-gdextension)<br>
+&emsp;4.6\. [6. Share the settings in a file](#6-share-the-settings-in-a-file)<br>
+&emsp;4.7\. [7. Build a board from the bank](#7-build-a-board-from-the-bank)<br>
+&emsp;4.8\. [8. Play a sound without a pad](#8-play-a-sound-without-a-pad)<br>
+&emsp;4.9\. [9. Make your own pad](#9-make-your-own-pad)<br>
+&emsp;4.10\. [When something goes wrong](#when-something-goes-wrong)<br>
+&emsp;4.11\. [C++ (GDExtension)](#c-gdextension)<br>
 5\. [Example](#example)<br>
 6\. [Further](#further)<br>
 7\. [Measurements](#measurements)
@@ -31,6 +32,7 @@ A soundboard is a set of colored pads that play sounds by mouse, finger, key, ga
 | You want | Take |
 |---|---|
 | Pads that play sounds and loops | `AudioStreamPad` |
+| The same pad on several boards, or one color for many pads | `PadConfig` |
 | A pad that does something else | Your own class that extends `Pad` |
 | Pads with fades and queues, or a board that players write as a file | [[Audio-Commands]] |
 | A click sound for menu buttons | A theme |
@@ -48,6 +50,7 @@ A pad at rest is dark. It gets its full color while it is pressed or while its l
 ## Data model and files
 
 - `drums.tres` is a `SoundBank`: it maps names to sounds.
+- `rain.tres` is a `PadConfig`: the settings of one pad. It is optional, see [step 6](#6-share-the-settings-in-a-file).
 - The scene holds the pads. Each one has the bank and one or more names.
   - `Soundboard` (PanelContainer)
     - `Board` (GridContainer)
@@ -151,7 +154,43 @@ private void OnSilencePressed()
 }
 ```
 
-### 6. Build a board from the bank
+### 6. Share the settings in a file
+
+Rain is on the board for the forest and on the one for the harbor. Its text, color and key should stand in one place:
+
+1. Create a new resource `PadConfig` in the FileSystem dock and save it as `res://pads/rain.tres`.
+2. Set "Text" to "Rain", pick a color, and set "Shortcut" or "Midi Note".
+3. Set "Pad Config" of both pads to `rain.tres`. Sounds and "Toggle Mode" stay on the pad.
+
+![Sketch of a pad config in the inspector, of a pad that uses it, of two boards with the same pad and of three pads with one color](images/Soundboards/inspector-pad-config.png)
+
+Change the color in the file, and both pads follow at once.
+
+A file does not have to set everything. For a drum kit in one color, set only "Color" and "Midi Channel" in `drum_look.tres`, select all pads and give them the file. Each pad keeps its own text, key and note.
+
+- If the file and the pad both set a value, the file wins. The field of the pad is gray then.
+- If a script writes into the text, for example a countdown, leave "Text" of the file empty.
+- To change one pad only, open the menu of "Pad Config" and choose "Make Unique".
+
+A script can change all pads of a file too, here when the night begins:
+
+```gdscript
+var rain: PadConfig = load("res://pads/rain.tres")
+
+func _on_night_started() -> void:
+	rain.color = Color.MIDNIGHT_BLUE
+```
+
+```csharp
+private PadConfig _rain = ResourceLoader.Load<PadConfig>(path: "res://pads/rain.tres");
+
+private void OnNightStarted()
+{
+    _rain.Color = Colors.MidnightBlue;
+}
+```
+
+### 7. Build a board from the bank
 
 A script can make one pad for each name:
 
@@ -195,7 +234,7 @@ public partial class Board : GridContainer
 }
 ```
 
-### 7. Play a sound without a pad
+### 8. Play a sound without a pad
 
 The scripts of the game can use the same bank. `sfx` is a channel of your [mixer](Audio-Mixer):
 
@@ -209,9 +248,9 @@ AudioMixerServer.PlayOneShot(channel: "sfx", stream: Bank.Sounds["drum_1"]);
 
 To press a pad from a script, call `press()`. It lights up and plays.
 
-### 8. Make your own pad
+### 9. Make your own pad
 
-Extend `Pad` and override `_pressed()`. Color, keys and MIDI are there already. This one sets a light, brighter for a harder hit:
+Extend `Pad` and override `_pressed()`. Color, keys, MIDI and the settings in a file are there already. This one sets a light, brighter for a harder hit:
 
 ```gdscript
 class_name LightPad
@@ -248,6 +287,8 @@ The game goes on in each case.
 | The pad is silent, without an error | It has no bank or no name. The Scene dock shows a warning. |
 | MIDI does nothing | `OS.open_midi_inputs()` is missing, or on Windows another program uses the device. |
 | A loop does not stop | "Toggle Mode" is off. Call `stop()`, and turn it on. |
+| A new text or color of the pad does not show | Its `PadConfig` sets the same value. Change it there, or empty it there. |
+| Other pads change too | They share the `PadConfig`. Choose "Make Unique" in the menu of "Pad Config". |
 | The pad plays too late | Lower "Output Latency" in the project settings, under Audio > Driver. |
 
 ![Sketch of the errors in the debugger: a wrong name, a name without a sound, a wrong note and no MIDI on this system](images/Soundboards/debugger-errors.png)
