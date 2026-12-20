@@ -13,6 +13,102 @@ After [Version 0.3.3](Whats-New-0.3.3)
 | ⚪ Idea | Only an idea so far, the plan comes later |
 | ⏸️ On hold | Not planned for now |
 
+<!-- toc -->
+**Contents**
+
+1\. [Tracker](#tracker)<br>
+2\. [Features](#features)<br>
+&emsp;2.1\. [Core](#core)<br>
+&emsp;2.2\. [File formats](#file-formats)<br>
+&emsp;2.3\. [Network](#network)<br>
+&emsp;2.4\. [Audio](#audio)<br>
+&emsp;2.5\. [Images and video](#images-and-video)<br>
+&emsp;2.6\. [2D](#2d)<br>
+&emsp;2.7\. [TileMaps](#tilemaps)<br>
+&emsp;2.8\. [Navigation](#navigation)<br>
+&emsp;2.9\. [Physics (2D and 3D)](#physics-2d-and-3d)<br>
+&emsp;2.10\. [Rendering (2D and 3D)](#rendering-2d-and-3d)<br>
+&emsp;2.11\. [Maps](#maps)<br>
+&emsp;2.12\. [GUI](#gui)<br>
+&emsp;2.13\. [Editor](#editor)<br>
+&emsp;2.14\. [Parameters](#parameters)<br>
+&emsp;2.15\. [Tests](#tests)<br>
+3\. [Feature Descriptions](#feature-descriptions)<br>
+4\. [Core](#core-1)<br>
+&emsp;4.1\. [Add a `TimeSpan` class for durations](#add-a-timespan-class-for-durations)<br>
+&emsp;4.2\. [Add a `DateTime` class for dates and times](#add-a-datetime-class-for-dates-and-times)<br>
+&emsp;4.3\. [Add a `Stopwatch` class for performance measurement](#add-a-stopwatch-class-for-performance-measurement)<br>
+&emsp;4.4\. [Add an event bus for broadcast events](#add-an-event-bus-for-broadcast-events)<br>
+&emsp;4.5\. [Send notifications to nodes of the scene tree](#send-notifications-to-nodes-of-the-scene-tree)<br>
+&emsp;4.6\. [Add more specific values to the `Error` enum](#add-more-specific-values-to-the-error-enum)<br>
+&emsp;4.7\. [Add queue and heap methods to `Array`](#add-queue-and-heap-methods-to-array)<br>
+&emsp;4.8\. [Add a node-group tag bitmask next to string groups](#add-a-node-group-tag-bitmask-next-to-string-groups)<br>
+&emsp;4.9\. [Add one "app went to background" signal for all platforms](#add-one-app-went-to-background-signal-for-all-platforms)<br>
+&emsp;4.10\. [Fix the crash at quit caused by static `Callable`s bound to nodes](#fix-the-crash-at-quit-caused-by-static-callables-bound-to-nodes)<br>
+5\. [File formats](#file-formats-1)<br>
+&emsp;5.1\. [Load and save large data files in the background](#load-and-save-large-data-files-in-the-background)<br>
+&emsp;5.2\. [Store data field after field, with Apache Parquet as a new format](#store-data-field-after-field-with-apache-parquet-as-a-new-format)<br>
+&emsp;5.3\. [Fix silent failures when reading `res://` files missing from the export](#fix-silent-failures-when-reading-res-files-missing-from-the-export)<br>
+6\. [Network](#network-1)<br>
+&emsp;6.1\. [Make `HTTPRequest` and `HTTPResponse` usable as resources](#make-httprequest-and-httpresponse-usable-as-resources)<br>
+7\. [Audio](#audio-1)<br>
+&emsp;7.1\. [Add an `AudioStreamPlayerServer` to manage all players](#add-an-audiostreamplayerserver-to-manage-all-players)<br>
+&emsp;7.2\. [Add `AudioStreamTransition` for changes between streams](#add-audiostreamtransition-for-changes-between-streams)<br>
+&emsp;7.3\. [Add next, previous and any track to audio playlists](#add-next-previous-and-any-track-to-audio-playlists)<br>
+&emsp;7.4\. [Run audio commands on a player or a speaker](#run-audio-commands-on-a-player-or-a-speaker)<br>
+&emsp;7.5\. [Let one `AudioStreamPlayer` play through many speakers](#let-one-audiostreamplayer-play-through-many-speakers)<br>
+&emsp;7.6\. [Add `AudioSpectrumTexture` for live spectrum and waveform textures](#add-audiospectrumtexture-for-live-spectrum-and-waveform-textures)<br>
+&emsp;7.7\. [Add a mute button node for games](#add-a-mute-button-node-for-games)<br>
+&emsp;7.8\. [Add a `Pad` base class and `AudioStreamPad` for soundboards](#add-a-pad-base-class-and-audiostreampad-for-soundboards)<br>
+&emsp;7.9\. [Add a `CallablePad` that calls functions](#add-a-callablepad-that-calls-functions)<br>
+&emsp;7.10\. [Add an `EventPad` that sends events](#add-an-eventpad-that-sends-events)<br>
+&emsp;7.11\. [Add playback of `.mid` files](#add-playback-of-mid-files)<br>
+&emsp;7.12\. [Add MIDI output to devices](#add-midi-output-to-devices)<br>
+8\. [Images and video](#images-and-video-1)<br>
+&emsp;8.1\. [Stream a video into a `DrawableTexture2D`](#stream-a-video-into-a-drawabletexture2d)<br>
+&emsp;8.2\. [Add support for animated PNG (APNG) and GIF](#add-support-for-animated-png-apng-and-gif)<br>
+&emsp;8.3\. [Add recording of GIF and WebM in the editor and at runtime](#add-recording-of-gif-and-webm-in-the-editor-and-at-runtime)<br>
+&emsp;8.4\. [Add info overlays to screenshots (version, date, system info)](#add-info-overlays-to-screenshots-version-date-system-info)<br>
+&emsp;8.5\. [Add `VideoStreamTransition` for changes between videos](#add-videostreamtransition-for-changes-between-videos)<br>
+&emsp;8.6\. [Add `VideoStreamPlaylist` for videos one after the other](#add-videostreamplaylist-for-videos-one-after-the-other)<br>
+&emsp;8.7\. [Run video commands on a film player](#run-video-commands-on-a-film-player)<br>
+9\. [2D](#2d-1)<br>
+&emsp;9.1\. [Add a node that draws thousands of Y-sorted sprites](#add-a-node-that-draws-thousands-of-y-sorted-sprites)<br>
+10\. [TileMaps](#tilemaps-1)<br>
+&emsp;10.1\. [Share painted tile cells between `TileMapLayer` nodes](#share-painted-tile-cells-between-tilemaplayer-nodes)<br>
+&emsp;10.2\. [Add a path graph node for free paths in 2D](#add-a-path-graph-node-for-free-paths-in-2d)<br>
+11\. [Navigation](#navigation-1)<br>
+&emsp;11.1\. [Add a data-oriented `Graph` with pathfinding algorithms](#add-a-data-oriented-graph-with-pathfinding-algorithms)<br>
+12\. [Physics (2D and 3D)](#physics-2d-and-3d-1)<br>
+&emsp;12.1\. [Merge static 2D colliders into chunks for faster physics](#merge-static-2d-colliders-into-chunks-for-faster-physics)<br>
+&emsp;12.2\. [Increase collision layers from 32 to 64](#increase-collision-layers-from-32-to-64)<br>
+&emsp;12.3\. [Add `CollisionChunk3D` for merged static colliders](#add-collisionchunk3d-for-merged-static-colliders)<br>
+13\. [Rendering (2D and 3D)](#rendering-2d-and-3d-1)<br>
+&emsp;13.1\. [Send many draw commands to the GPU as one batch](#send-many-draw-commands-to-the-gpu-as-one-batch)<br>
+&emsp;13.2\. [Add `TexturePath2D` and `TexturePath3D` for a texture band along a path](#add-texturepath2d-and-texturepath3d-for-a-texture-band-along-a-path)<br>
+14\. [Maps](#maps-1)<br>
+&emsp;14.1\. [Add support for OpenStreetMap data and map nodes](#add-support-for-openstreetmap-data-and-map-nodes)<br>
+15\. [GUI](#gui-1)<br>
+&emsp;15.1\. [Add a date and time picker control](#add-a-date-and-time-picker-control)<br>
+&emsp;15.2\. [Add a chart control that draws data points as a graph](#add-a-chart-control-that-draws-data-points-as-a-graph)<br>
+&emsp;15.3\. [Add named color tokens with light, dark and high-contrast variants](#add-named-color-tokens-with-light-dark-and-high-contrast-variants)<br>
+&emsp;15.4\. [Add a container that adapts its layout to the screen size](#add-a-container-that-adapts-its-layout-to-the-screen-size)<br>
+&emsp;15.5\. [Use transition screens from tweens](#use-transition-screens-from-tweens)<br>
+&emsp;15.6\. [Add toast notifications](#add-toast-notifications)<br>
+&emsp;15.7\. [Send notifications of the device](#send-notifications-of-the-device)<br>
+&emsp;15.8\. [Add a `BitmaskEdit` control for bit flags](#add-a-bitmaskedit-control-for-bit-flags)<br>
+&emsp;15.9\. [Add a range slider with two handles](#add-a-range-slider-with-two-handles)<br>
+16\. [Editor](#editor-1)<br>
+&emsp;16.1\. [Add a paint tool for `DrawableTexture2D`](#add-a-paint-tool-for-drawabletexture2d)<br>
+&emsp;16.2\. [Add a `PianoRoll` control and a read-only MIDI dock](#add-a-pianoroll-control-and-a-read-only-midi-dock)<br>
+17\. [Parameters](#parameters-1)<br>
+&emsp;17.1\. [Add a `--user-dir` start parameter to choose the `user://` folder](#add-a---user-dir-start-parameter-to-choose-the-user-folder)<br>
+&emsp;17.2\. [Add an `ApplicationParameterServer` to read the start parameters](#add-an-applicationparameterserver-to-read-the-start-parameters)<br>
+18\. [Tests](#tests-1)<br>
+&emsp;18.1\. [Add unit tests in code with `@test` and `[Test]`](#add-unit-tests-in-code-with-test-and-test)<br>
+&emsp;18.2\. [Fix misleading `class_name` errors in headless and check-only runs](#fix-misleading-class_name-errors-in-headless-and-check-only-runs)
+<!-- /toc -->
+
 ## Tracker
 
 - Milestone: [0.4.0](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/milestone/11)
