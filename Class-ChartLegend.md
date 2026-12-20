@@ -4,7 +4,7 @@
 
 **Inherits:** [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)
 
-A control that shows which line or bar of a chart is which.
+A control that shows which series of a chart is which.
 
 <!-- toc -->
 **Contents**
@@ -32,7 +32,7 @@ A control that shows which line or bar of a chart is which.
 Put a `ChartLegend` anywhere in the same menu and set its [chart](#chart). It works with every kind of chart and follows every change: a new series, another title, another color.
 
 - **Entries:** one per series with a title, in the order of `series`.
-- **Sign:** as in the chart: a line with a marker for a [LineChart](Class-LineChart), a filled square with a marker for a [BarChart](Class-BarChart).
+- **Sign:** as in the chart: a line with a marker for a [LineChart](Class-LineChart) and a [RadarChart](Class-RadarChart), only a marker for a [ScatterChart](Class-ScatterChart), a filled square with a marker for a [BarChart](Class-BarChart) and a [PieChart](Class-PieChart).
 - **Corner:** where the axes of the chart start changes nothing here.
 - **Size:** the control is at least as large as its entries. It takes no focus and no clicks.
 - **Screen reader:** skips it, because the chart already reads the titles.

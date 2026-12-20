@@ -2,7 +2,7 @@
 
 > **Status:** 🟡 Planned · Contract: [#1299](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1299) · Version: 0.4.0
 
-**Inherits:** [Chart](Class-Chart)
+**Inherits:** [AxisChart](Class-AxisChart)
 
 A chart that draws data as bars, side by side or stacked.
 
@@ -25,15 +25,15 @@ A chart that draws data as bars, side by side or stacked.
 ## Responsibility
 
 - **Does:** draws one bar for each value of its series.
-- **Does not:** draw grid and labels (that is [Chart](Class-Chart)), store data ([ChartSeries](Class-ChartSeries)), draw lines ([LineChart](Class-LineChart)), or let a player change values.
+- **Does not:** draw grid and labels (that is [AxisChart](Class-AxisChart)), store data ([ChartSeries](Class-ChartSeries)), draw lines ([LineChart](Class-LineChart)), or let a player change values.
 - **Used by:** game menus, overlays, editor plugins.
 - **Data model:** [#1298](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1298), model `BarChart`
 
 ## Description
 
-Use `BarChart` to compare single things, such as what each item earned. It has everything of [Chart](Class-Chart), and takes the same [ChartSeries](Class-ChartSeries) as a [LineChart](Class-LineChart). The sketches are in the mockup [#1297](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1297).
+Use `BarChart` to compare single things, such as what each item earned. It has everything of [AxisChart](Class-AxisChart), and takes the same [ChartSeries](Class-ChartSeries) as a [LineChart](Class-LineChart). The sketches are in the mockup [#1297](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1297).
 
-- **Direction:** bars always grow along the y axis, away from 0. With a [corner](Class-Chart#coordinate_anchor) at the top, they grow downwards.
+- **Direction:** bars always grow along the y axis, away from 0. With a [corner](Class-AxisChart#coordinate_anchor) at the top, they grow downwards.
 - **Zero:** every bar starts at 0. An automatic range always has 0 in it. A value below 0 goes the other way.
 - **Several series:** at each x, their bars stand side by side, in the order of `series`. With [stacked](#stacked), they stand on top of each other.
 - **Places:** the smallest distance between two x is the room for one place. The x axis gets half a place more at both ends, also with a fixed range. So the first and the last bar are complete.

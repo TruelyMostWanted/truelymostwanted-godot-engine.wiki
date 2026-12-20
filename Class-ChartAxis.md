@@ -31,19 +31,19 @@ The settings of one axis of a chart: range, grid and labels.
 ## Responsibility
 
 - **Does:** holds what one axis shows: its range, its steps and the text of its labels.
-- **Does not:** calculate the range or draw (that is [Chart](Class-Chart)), or hold data ([ChartSeries](Class-ChartSeries)).
-- **Used by:** [Chart](Class-Chart) and its kinds.
+- **Does not:** calculate the range or draw (that is [AxisChart](Class-AxisChart) and [RadarChart](Class-RadarChart)), or hold data ([ChartSeries](Class-ChartSeries)).
+- **Used by:** [AxisChart](Class-AxisChart) and its kinds, [RadarChart](Class-RadarChart).
 - **Data model:** [#1298](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1298), model `ChartAxis`
 
 ## Description
 
-Every [Chart](Class-Chart) has two of them, `x_axis` and `y_axis`. You only change what you need.
+Every [AxisChart](Class-AxisChart) has two of them, `x_axis` and `y_axis`. A [RadarChart](Class-RadarChart) has one, `value_axis`, for the range of all its axes. You only change what you need.
 
 - **Range:** both ends follow the data until you turn [auto_min](#auto_min) or [auto_max](#auto_max) off. For money, a fixed lower end of 0 and an automatic upper end fit well.
 - **Wrong range:** if `min_value` is not below `max_value`, the chart uses the automatic range and the scene dock shows a warning.
 - **Unit:** [prefix](#prefix) and [suffix](#suffix) stand at every label, as in `SpinBox`.
 - **Own text:** [label_callback](#label_callback) writes a time, a date or a name under a bar. Set it in a script, a scene cannot save it.
-- **Direction:** an axis does not know it. Where it starts is the [corner](Class-Chart#coordinate_anchor) of the chart.
+- **Direction:** an axis does not know it. Where it starts is the [corner](Class-AxisChart#coordinate_anchor) of the chart.
 - **Shared:** two charts may use the same axis. Each calculates its own range.
 
 You can fill a resource on another thread as long as no chart shows it yet. After that, use the main thread. It works the same on all platforms and on the web.
@@ -102,7 +102,7 @@ If `true`, the upper end follows the data, and the inspector hides [max_value](#
 - `void set_auto_min(value: bool)`
 - `bool is_auto_min()`
 
-If `true`, the lower end follows the data, and the inspector hides [min_value](#min_value). In a [BarChart](Class-BarChart), 0 is always part of an automatic range. No input is invalid.
+If `true`, the lower end follows the data, and the inspector hides [min_value](#min_value). In a [BarChart](Class-BarChart), a filled [LineChart](Class-LineChart) and a [RadarChart](Class-RadarChart), 0 is always part of an automatic range. No input is invalid.
 
 ### grid_visible
 `bool` **grid_visible** = `true`
@@ -165,7 +165,7 @@ Distance between two labels, such as `30` for half minutes. `0` finds a round st
 - `void set_title(value: String)`
 - `String get_title()`
 
-Name of the axis, such as `Money`. Empty shows none and needs no room. No input is invalid.
+Name of the axis, such as `Money`. Empty shows none and needs no room. A [RadarChart](Class-RadarChart) does not show it. No input is invalid.
 
 ## Decisions
 

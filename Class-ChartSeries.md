@@ -4,7 +4,7 @@
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-The data and the look of one line or one row of bars in a chart.
+The data and the look of one series in a chart: a line, a row of bars, points, a slice or a shape.
 
 <!-- toc -->
 **Contents**
@@ -40,21 +40,27 @@ The data and the look of one line or one row of bars in a chart.
 
 ## Responsibility
 
-- **Does:** holds the points of one line or one row of bars, and how they look.
-- **Does not:** draw itself (that is [LineChart](Class-LineChart) and [BarChart](Class-BarChart)), or set the range and the labels ([ChartAxis](Class-ChartAxis)).
+- **Does:** holds the points of one series, and how they look.
+- **Does not:** draw itself (that is each kind of [Chart](Class-Chart)), or set the range and the labels ([ChartAxis](Class-ChartAxis)).
 - **Used by:** [Chart](Class-Chart) and its kinds, [ChartLegend](Class-ChartLegend), your scripts.
 - **Data model:** [#1298](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1298), model `ChartSeries`
 
 ## Description
 
-Make one `ChartSeries` per line or row of bars and add it to a [LineChart](Class-LineChart) or a [BarChart](Class-BarChart). Every chart that shows it follows each change. The same series can be a line in one chart and bars in another.
+Make one `ChartSeries` for each line, row of bars, group of points, slice or shape, and add it to a chart. Every chart that shows it follows each change. The same series can be a line in one chart and bars in another.
+
+| Kind | What it does with the values |
+|---|---|
+| [LineChart](Class-LineChart), [BarChart](Class-BarChart), [ScatterChart](Class-ScatterChart) | each one is a point or a bar at its x |
+| [PieChart](Class-PieChart) | their sum is the size of the one slice |
+| [RadarChart](Class-RadarChart) | the first one is on the first axis, the second one on the second |
 
 - **Points:** [values](#values) is enough for data with even steps. The points are then at 0, 1, 2 and so on. For uneven steps, [x_values](#x_values) says where each one is.
 - **Exact numbers:** 64 bits, as `float` in GDScript. Whole numbers up to 2^53 and times since 1970 stay exact.
-- **Order:** points are drawn in the order of x, also if the list is not sorted. The places you use in a script are always those of the list.
+- **Order:** with an x axis, points are drawn in the order of x, also if the list is not sorted. The places you use in a script are always those of the list.
 - **Same x twice:** a line goes straight up or down there. Of two bars, the later one is drawn over the other.
 - **Gap:** a value that is `NAN` or `INF`.
-- **Only for lines:** [line_shape](#line_shape) and [curve](#curve). A [BarChart](Class-BarChart) does not use them. If `curve` is set, a [LineChart](Class-LineChart) draws it instead of the points.
+- **Only for lines:** [line_shape](#line_shape) and [curve](#curve). If `curve` is set, a [LineChart](Class-LineChart) draws it instead of the points. Other kinds still draw the points, and the scene dock shows a warning.
 
 You can fill a resource on another thread as long as no chart shows it yet. After that, use the main thread. It works the same on all platforms and on the web.
 
@@ -123,8 +129,8 @@ GD.Print(anna.Sample(x: 5.5));    // 180
 
 | Constant | Value | Description |
 |---|---|---|
-| `MARKER_AUTOMATIC` | 0 | No marker if the chart has one series. With several, each one gets its own sign. |
-| `MARKER_NONE` | 1 | No marker. The series then differ only by color. |
+| `MARKER_AUTOMATIC` | 0 | With one series no marker, in a `ScatterChart` a circle. With several, the series get circle, square, triangle and diamond in turn. |
+| `MARKER_NONE` | 1 | No marker, in a `ScatterChart` a dot of 2 pixels. The series then differ only by color. |
 | `MARKER_CIRCLE` | 2 | A circle. |
 | `MARKER_SQUARE` | 3 | A square. |
 | `MARKER_TRIANGLE` | 4 | A triangle. |
@@ -145,7 +151,7 @@ If `true`, the chart gives the series a color of the theme. If you set [color](#
 - `void set_color(value: Color)`
 - `Color get_color()`
 
-Own color of the line or bars. Setting it turns [automatic_color](#automatic_color) off. The inspector shows it only then. No input is invalid.
+Own color of the series. Setting it turns [automatic_color](#automatic_color) off. The inspector shows it only then. No input is invalid.
 
 ### curve
 `Curve` **curve** = `null`
@@ -159,14 +165,14 @@ A [Curve](https://docs.godotengine.org/en/stable/classes/class_curve.html) that 
 - `void set_line_shape(value: LineShape)`
 - `LineShape get_line_shape()`
 
-How a line goes from one point to the next. Not used for a [curve](#curve) and for bars. On invalid input: an unknown number gives an error in the console and changes nothing.
+How the line of a [LineChart](Class-LineChart) goes from one point to the next. Not used for a [curve](#curve) and by other kinds. On invalid input: an unknown number gives an error in the console and changes nothing.
 
 ### marker
 `Marker` **marker** = `0`
 - `void set_marker(value: Marker)`
 - `Marker get_marker()`
 
-The sign at each point, or inside each bar near its end. Where points are closer than a marker, only some of them get one. A bar that is too small has none. On invalid input: an unknown number gives an error in the console and changes nothing.
+The sign at each point, inside each bar near its end, or inside a slice. Where points of a line are closer than a marker, only some of them get one. A bar or slice that is too small has none. A `ScatterChart` draws every point. On invalid input: an unknown number gives an error in the console and changes nothing.
 
 ### max_point_count
 `int` **max_point_count** = `0`
@@ -180,7 +186,7 @@ For live data: if there are more points, [add_value](#add_value) and [add_point]
 - `void set_title(value: String)`
 - `String get_title()`
 
-Name of the series in the legend and the tooltip. Without a title, it is not in the legend. No input is invalid.
+Name of the series in the legend and the tooltip, and beside a slice. Without a title, it is not in the legend. No input is invalid.
 
 ### values
 `PackedFloat64Array` **values** = `PackedFloat64Array()`
@@ -194,7 +200,7 @@ The value of each point. Set the whole list, or use the methods: `anna.values.ap
 - `void set_x_values(value: PackedFloat64Array)`
 - `PackedFloat64Array get_x_values()`
 
-Where each point is. Empty means 0, 1, 2 and so on. If it is shorter than [values](#values), each missing one is the last plus 1. Extra ones are not used. A method that needs the full list fills it up. On invalid input: a point with `NAN` or `INF` here is not drawn, without an error.
+Where each point is, for charts with an x axis. Empty means 0, 1, 2 and so on. If it is shorter than [values](#values), each missing one is the last plus 1. Extra ones are not used. A method that needs the full list fills it up. On invalid input: a point with `NAN` or `INF` here is not drawn, without an error.
 
 ## Method Descriptions
 
