@@ -15,19 +15,20 @@ The settings of a pad in a file: how it looks and what presses it.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [color](#color)<br>
-&emsp;6.2\. [icon](#icon)<br>
-&emsp;6.3\. [midi_channel](#midi_channel)<br>
-&emsp;6.4\. [midi_note](#midi_note)<br>
-&emsp;6.5\. [shortcut](#shortcut)<br>
-&emsp;6.6\. [text](#text)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [get_translatable_strings](#get_translatable_strings)<br>
-8\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [color](#color)<br>
+&emsp;5.2\. [icon](#icon)<br>
+&emsp;5.3\. [midi_channel](#midi_channel)<br>
+&emsp;5.4\. [midi_note](#midi_note)<br>
+&emsp;5.5\. [shortcut](#shortcut)<br>
+&emsp;5.6\. [text](#text)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [get_translatable_strings](#get_translatable_strings)<br>
+7\. [Decisions](#decisions)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -47,38 +48,6 @@ Use a `PadConfig` if the same pad is on several boards, or if many pads share a 
 - **The same key or note twice:** of two visible pads with the same shortcut only one is pressed. With the same MIDI note both are.
 
 It works the same on all platforms and on the web. Change it from the main thread only.
-
-**GDScript**
-```gdscript
-var rain := PadConfig.new()
-rain.text = "Rain"
-rain.color = Color.STEEL_BLUE
-rain.midi_note = 39
-
-$Forest/Rain.pad_config = rain
-$Harbor/Rain.pad_config = rain
-
-rain.color = Color.MIDNIGHT_BLUE # Both pads change.
-```
-
-**C#**
-```csharp
-var rain = new PadConfig
-{
-    Text = "Rain",
-    Color = Colors.SteelBlue,
-    MidiNote = 39,
-};
-
-GetNode<Pad>(path: "Forest/Rain").PadConfig = rain;
-GetNode<Pad>(path: "Harbor/Rain").PadConfig = rain;
-
-rain.Color = Colors.MidnightBlue; // Both pads change.
-```
-
-## Tutorials
-
-- [Soundboards](Soundboards)
 
 ## Properties
 
@@ -149,3 +118,37 @@ Returns the text as one entry for the translation list, or an empty array withou
 | Why are the values not copied into the pad? | Then a change in the file would not reach the pad, and its own values would be lost. (decided by the agent, 2026-12-20) | `rain.color = Color.MIDNIGHT_BLUE` |
 | Why no class for a board or a page? | A board is a scene with pads in a container. Another page is another scene. (decided by the agent, 2026-12-20) | `GridContainer` |
 | Why `get_translatable_strings()`? | The translation list reads `.tres` files only through this method, as for `Subtitle`. Without it, the text would be missing there. (decided by the agent, 2026-12-20) | `rain.get_translatable_strings()` |
+
+## Example
+
+**GDScript**
+```gdscript
+var rain := PadConfig.new()
+rain.text = "Rain"
+rain.color = Color.STEEL_BLUE
+rain.midi_note = 39
+
+$Forest/Rain.pad_config = rain
+$Harbor/Rain.pad_config = rain
+
+rain.color = Color.MIDNIGHT_BLUE # Both pads change.
+```
+
+**C#**
+```csharp
+var rain = new PadConfig
+{
+    Text = "Rain",
+    Color = Colors.SteelBlue,
+    MidiNote = 39,
+};
+
+GetNode<Pad>(path: "Forest/Rain").PadConfig = rain;
+GetNode<Pad>(path: "Harbor/Rain").PadConfig = rain;
+
+rain.Color = Colors.MidnightBlue; // Both pads change.
+```
+
+## Guides
+
+- [Soundboards](Soundboards)

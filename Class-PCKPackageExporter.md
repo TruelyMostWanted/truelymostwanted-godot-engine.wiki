@@ -14,21 +14,22 @@ Builds a [PCKPackage](Class-PCKPackage) description into a pack through the expo
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Method Descriptions](#method-descriptions)<br>
-&emsp;4.1\. [export_description](#export_description)<br>
-&emsp;4.2\. [export_description_with_preset](#export_description_with_preset)<br>
-&emsp;4.3\. [export_target_to_res_path](#export_target_to_res_path)<br>
-&emsp;4.4\. [find_preset](#find_preset)<br>
-&emsp;4.5\. [get_export_target_paths](#get_export_target_paths)<br>
-&emsp;4.6\. [get_preset_names](#get_preset_names)<br>
-&emsp;4.7\. [is_building](#is_building)<br>
-&emsp;4.8\. [is_export_target](#is_export_target)<br>
-&emsp;4.9\. [is_exporting](#is_exporting)<br>
-&emsp;4.10\. [matches_encryption_filters](#matches_encryption_filters)<br>
-&emsp;4.11\. [plan_description](#plan_description)<br>
-&emsp;4.12\. [should_encrypt](#should_encrypt)
+2\. [Methods](#methods)<br>
+3\. [Method Descriptions](#method-descriptions)<br>
+&emsp;3.1\. [export_description](#export_description)<br>
+&emsp;3.2\. [export_description_with_preset](#export_description_with_preset)<br>
+&emsp;3.3\. [export_target_to_res_path](#export_target_to_res_path)<br>
+&emsp;3.4\. [find_preset](#find_preset)<br>
+&emsp;3.5\. [get_export_target_paths](#get_export_target_paths)<br>
+&emsp;3.6\. [get_preset_names](#get_preset_names)<br>
+&emsp;3.7\. [is_building](#is_building)<br>
+&emsp;3.8\. [is_export_target](#is_export_target)<br>
+&emsp;3.9\. [is_exporting](#is_exporting)<br>
+&emsp;3.10\. [matches_encryption_filters](#matches_encryption_filters)<br>
+&emsp;3.11\. [plan_description](#plan_description)<br>
+&emsp;3.12\. [should_encrypt](#should_encrypt)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -42,45 +43,6 @@ Builds a [PCKPackage](Class-PCKPackage) description into a pack through the expo
 - Files are encrypted with the preset's encryption settings and key (see `should_encrypt()`), and entries with their own `encrypt` flag are encrypted too. Without a key in the preset, the key compiled into the engine is used. The directory is encrypted if the preset or [`PCKPackage.encrypted_directory`](Class-PCKPackage#encrypted_directory) asks for it.
 
 The pack is written only if every entry could be built. Errors are printed and returned as an `Error` value.
-
-**GDScript**
-```gdscript
-@tool
-extends EditorScript
-
-func _run():
-	var description := PCKPackage.new()
-	description.add_file("scenes/level_2.tscn", "res://scenes/level_2.tscn")
-	description.add_file("readme.txt", "user://dlc_readme.txt")
-	var plan := PCKPackageExporter.plan_description(description)
-	print(plan.export_sources, plan.raw_files, plan.errors)
-	var err := PCKPackageExporter.export_description(description, "Windows Desktop", "user://dlc.pck")
-	if err != OK:
-		push_error("Build failed: %s" % error_string(err))
-```
-
-**C#**
-```csharp
-using Godot;
-
-[Tool]
-public partial class BuildDlc : EditorScript
-{
-	public override void _Run()
-	{
-		var description = new PckPackage();
-		description.AddFile("scenes/level_2.tscn", "res://scenes/level_2.tscn");
-		description.AddFile("readme.txt", "user://dlc_readme.txt");
-		var plan = PckPackageExporter.PlanDescription(description);
-		GD.Print(plan.ExportSources, plan.RawFiles, plan.Errors);
-		Error err = PckPackageExporter.ExportDescription(description, "Windows Desktop", "user://dlc.pck");
-		if (err != Error.Ok)
-		{
-			GD.PushError($"Build failed: {err}");
-		}
-	}
-}
-```
 
 **C++ (GDExtension)**
 ```cpp
@@ -107,10 +69,6 @@ The command waits for the first scan and import of the project, builds the pack 
 The editor also registers an export plugin for packs. It keeps every file that is the export target of a preset out of new exports (for example `res://build/game.pck`, and the `.pck` next to an executable target), and warns when a preset encrypts a `.pck` file inside the main pack: such a pack is decrypted whole every time one of its files is opened. The export preset option `pck_packages/excluded_descriptions` lists descriptions whose `res://` sources are left out of the preset's normal exports, so content shipped as a separate pack is not in the main pack too.
 
 **Note:** This class is only available in editor builds and runs on the main thread. It cannot be instantiated: all methods are static.
-
-## Tutorials
-
-- [Guide: PCK Packages, Build a pack with the export pipeline](PCK-Packages#build-a-dlc-pack-with-imported-resources)
 
 ## Methods
 
@@ -207,3 +165,48 @@ Returns how the entries of `description` would be built, without building anythi
 `bool` **should_encrypt**(preset: `EditorExportPreset`, path: `String`) static
 
 Returns `true` if `preset` encrypts the file at `path` in its packs: the preset's "Encrypt Exported PCK" option is on and `matches_encryption_filters()` matches its include and exclude filters. Returns `false` for a null preset.
+
+## Example
+
+**GDScript**
+```gdscript
+@tool
+extends EditorScript
+
+func _run():
+	var description := PCKPackage.new()
+	description.add_file("scenes/level_2.tscn", "res://scenes/level_2.tscn")
+	description.add_file("readme.txt", "user://dlc_readme.txt")
+	var plan := PCKPackageExporter.plan_description(description)
+	print(plan.export_sources, plan.raw_files, plan.errors)
+	var err := PCKPackageExporter.export_description(description, "Windows Desktop", "user://dlc.pck")
+	if err != OK:
+		push_error("Build failed: %s" % error_string(err))
+```
+
+**C#**
+```csharp
+using Godot;
+
+[Tool]
+public partial class BuildDlc : EditorScript
+{
+	public override void _Run()
+	{
+		var description = new PckPackage();
+		description.AddFile("scenes/level_2.tscn", "res://scenes/level_2.tscn");
+		description.AddFile("readme.txt", "user://dlc_readme.txt");
+		var plan = PckPackageExporter.PlanDescription(description);
+		GD.Print(plan.ExportSources, plan.RawFiles, plan.Errors);
+		Error err = PckPackageExporter.ExportDescription(description, "Windows Desktop", "user://dlc.pck");
+		if (err != Error.Ok)
+		{
+			GD.PushError($"Build failed: {err}");
+		}
+	}
+}
+```
+
+## Guides
+
+- [Guide: PCK Packages, Build a pack with the export pipeline](PCK-Packages#build-a-dlc-pack-with-imported-resources)

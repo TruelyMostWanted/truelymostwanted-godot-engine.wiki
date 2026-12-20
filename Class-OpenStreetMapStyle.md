@@ -15,15 +15,16 @@ The look of a map: one background and a list of rules.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [background_color](#background_color)<br>
-&emsp;6.2\. [rules](#rules)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [create_default](#create_default)<br>
-8\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [background_color](#background_color)<br>
+&emsp;5.2\. [rules](#rules)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [create_default](#create_default)<br>
+7\. [Decisions](#decisions)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -46,34 +47,6 @@ An [OpenStreetMap2D](Class-OpenStreetMap2D) without a style uses a built-in look
 A style that changes with light and dark is two styles. Swap them when [ColorTokenServer](Class-ColorTokenServer) emits `tokens_changed`.
 
 Change it from the main thread only. It works the same on all platforms and on the web.
-
-**GDScript**
-```gdscript
-var water := OpenStreetMapStyleRule.new()
-water.tag_key = "natural"
-water.tag_values = ["water"]
-water.color = Color.STEEL_BLUE
-var blueprint := OpenStreetMapStyle.new()
-blueprint.background_color = Color.MIDNIGHT_BLUE
-blueprint.rules = [water]
-$City.style = blueprint
-```
-
-**C#**
-```csharp
-var water = new OpenStreetMapStyleRule
-{
-    TagKey = "natural",
-    TagValues = ["water"],
-    Color = Colors.SteelBlue,
-};
-var blueprint = new OpenStreetMapStyle
-{
-    BackgroundColor = Colors.MidnightBlue,
-    Rules = [water],
-};
-GetNode<OpenStreetMap2D>(path: "City").Style = blueprint;
-```
 
 The built-in look has these 18 rules, from bottom to top. The colors can still get better in the playtest, the order and widths stay.
 
@@ -99,10 +72,6 @@ The built-in look has these 18 rules, from bottom to top. The colors can still g
 | Buildings | `building` | all | `#c9b7a6` |  | `#93806f`, 0.8 | 0 |
 
 The first column names the [ColorCategory](Class-OpenStreetMap2D#enum-colorcategory) of these tags, also in a style of your own. A node can change the color of such a category without changing the style.
-
-## Tutorials
-
-- [City maps](City-Maps)
 
 ## Properties
 
@@ -143,3 +112,37 @@ A new style with the rules of the built-in look. The button "Create Style" does 
 | Why is a new style empty? | An empty list that fills itself could never be saved as empty. (decided by the agent, 2026-12-20) | `OpenStreetMapStyle.create_default()` |
 | Why does the last rule win? | It is also the one on top. One order for both. (decided by the agent, 2026-12-20) | `rules.append(exception)` |
 | Why does a style have no simple colors next to its rules? | Then two places of one style would name the color of water. The simple colors are at the node, as `Theme` and theme overrides are two places with a clear order. (decided by the agent, 2026-12-20) | `city.set_color_override(OpenStreetMap2D.COLOR_CATEGORY_WATER, Color.TEAL)` |
+
+## Example
+
+**GDScript**
+```gdscript
+var water := OpenStreetMapStyleRule.new()
+water.tag_key = "natural"
+water.tag_values = ["water"]
+water.color = Color.STEEL_BLUE
+var blueprint := OpenStreetMapStyle.new()
+blueprint.background_color = Color.MIDNIGHT_BLUE
+blueprint.rules = [water]
+$City.style = blueprint
+```
+
+**C#**
+```csharp
+var water = new OpenStreetMapStyleRule
+{
+    TagKey = "natural",
+    TagValues = ["water"],
+    Color = Colors.SteelBlue,
+};
+var blueprint = new OpenStreetMapStyle
+{
+    BackgroundColor = Colors.MidnightBlue,
+    Rules = [water],
+};
+GetNode<OpenStreetMap2D>(path: "City").Style = blueprint;
+```
+
+## Guides
+
+- [City maps](City-Maps)

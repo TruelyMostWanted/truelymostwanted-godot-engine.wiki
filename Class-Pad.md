@@ -15,20 +15,21 @@ A colored button that reacts on press, also to a MIDI note.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Constants](#constants)<br>
-7\. [Theme Properties](#theme-properties)<br>
-8\. [Property Descriptions](#property-descriptions)<br>
-&emsp;8.1\. [action_mode](#action_mode)<br>
-&emsp;8.2\. [color](#color)<br>
-&emsp;8.3\. [midi_channel](#midi_channel)<br>
-&emsp;8.4\. [midi_note](#midi_note)<br>
-&emsp;8.5\. [pad_config](#pad_config)<br>
-9\. [Method Descriptions](#method-descriptions)<br>
-&emsp;9.1\. [get_press_velocity](#get_press_velocity)<br>
-10\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Constants](#constants)<br>
+6\. [Theme Properties](#theme-properties)<br>
+7\. [Property Descriptions](#property-descriptions)<br>
+&emsp;7.1\. [action_mode](#action_mode)<br>
+&emsp;7.2\. [color](#color)<br>
+&emsp;7.3\. [midi_channel](#midi_channel)<br>
+&emsp;7.4\. [midi_note](#midi_note)<br>
+&emsp;7.5\. [pad_config](#pad_config)<br>
+8\. [Method Descriptions](#method-descriptions)<br>
+&emsp;8.1\. [get_press_velocity](#get_press_velocity)<br>
+9\. [Decisions](#decisions)<br>
+10\. [Example](#example)<br>
+11\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -51,45 +52,6 @@ Use a `Pad` for a board of colored buttons, such as a drum machine or a skill ba
 - **Settings in a file:** set `pad_config`, if several pads share a look or the same pad is on several boards. Without it, the pad uses its own values. The table at [pad_config](#pad_config) says which value counts.
 
 In the editor, a pad does not react to MIDI. It works on all platforms and on the web. MIDI works on Windows, Linux, macOS and in browsers with Web MIDI, not on iOS and Android. As every `Control`, use it from the main thread.
-
-**GDScript**
-```gdscript
-class_name LightPad
-extends Pad
-
-@export var light: PointLight2D
-
-func _ready() -> void:
-	color = Color.ORANGE
-	midi_note = 36
-
-func _pressed() -> void:
-	light.energy = get_press_velocity()
-```
-
-**C#**
-```csharp
-[GlobalClass]
-public partial class LightPad : Pad
-{
-    [Export] public PointLight2D Light { get; set; }
-
-    public override void _Ready()
-    {
-        Color = Colors.Orange;
-        MidiNote = 36;
-    }
-
-    public override void _Pressed()
-    {
-        Light.Energy = GetPressVelocity();
-    }
-}
-```
-
-## Tutorials
-
-- [Soundboards](Soundboards)
 
 ## Properties
 
@@ -205,3 +167,44 @@ Returns how hard the last press was, above 0.0 and up to 1.0. Only MIDI has a st
 | Which class draws it? | Only `Pad`, so all kinds of pads look the same. (decided by me, 2026-12-20) | `AudioStreamPad` |
 | Why does `Button/normal` of my theme not count? | Nearly every theme has it. `panel` would never be seen. (decided by the agent, 2026-12-20) | `theme.set_stylebox("normal", "Pad", box)` |
 | Why does the text not turn black or white on an own box? | The pad cannot know how the box looks. The font color is yours then too. (decided by the agent, 2026-12-20) | `font_pressed_color` |
+
+## Example
+
+**GDScript**
+```gdscript
+class_name LightPad
+extends Pad
+
+@export var light: PointLight2D
+
+func _ready() -> void:
+	color = Color.ORANGE
+	midi_note = 36
+
+func _pressed() -> void:
+	light.energy = get_press_velocity()
+```
+
+**C#**
+```csharp
+[GlobalClass]
+public partial class LightPad : Pad
+{
+    [Export] public PointLight2D Light { get; set; }
+
+    public override void _Ready()
+    {
+        Color = Colors.Orange;
+        MidiNote = 36;
+    }
+
+    public override void _Pressed()
+    {
+        Light.Energy = GetPressVelocity();
+    }
+}
+```
+
+## Guides
+
+- [Soundboards](Soundboards)

@@ -15,21 +15,22 @@ The ready paint tool: toolbar, canvas, layers and undo.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Signals](#signals)<br>
-&emsp;6.1\. [step_finished(step: `PaintStep`)](#step_finishedstep-paintstep)<br>
-7\. [Theme Properties](#theme-properties)<br>
-8\. [Property Descriptions](#property-descriptions)<br>
-&emsp;8.1\. [history_enabled](#history_enabled)<br>
-&emsp;8.2\. [layers_visible](#layers_visible)<br>
-&emsp;8.3\. [picture](#picture)<br>
-&emsp;8.4\. [undo_memory_limit](#undo_memory_limit)<br>
-9\. [Method Descriptions](#method-descriptions)<br>
-&emsp;9.1\. [get_canvas](#get_canvas)<br>
-&emsp;9.2\. [get_undo_redo](#get_undo_redo)<br>
-10\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [step_finished(step: `PaintStep`)](#step_finishedstep-paintstep)<br>
+6\. [Theme Properties](#theme-properties)<br>
+7\. [Property Descriptions](#property-descriptions)<br>
+&emsp;7.1\. [history_enabled](#history_enabled)<br>
+&emsp;7.2\. [layers_visible](#layers_visible)<br>
+&emsp;7.3\. [picture](#picture)<br>
+&emsp;7.4\. [undo_memory_limit](#undo_memory_limit)<br>
+8\. [Method Descriptions](#method-descriptions)<br>
+&emsp;8.1\. [get_canvas](#get_canvas)<br>
+&emsp;8.2\. [get_undo_redo](#get_undo_redo)<br>
+9\. [Decisions](#decisions)<br>
+10\. [Example](#example)<br>
+11\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -49,31 +50,6 @@ Add it to a menu, set [picture](#picture), and the player can paint. Buttons suc
 - **Another layout:** use the three controls one by one, as the guide shows.
 
 Use it only on the main thread, like every control in the scene tree. It works the same on all platforms and on the web.
-
-**GDScript**
-```gdscript
-@onready var editor: PaintEditor = $Editor
-
-func open(picture: PaintPicture) -> void:
-	editor.picture = picture.duplicate(true)
-	show()
-	editor.get_canvas().grab_focus()
-```
-
-**C#**
-```csharp
-public void Open(PaintPicture picture)
-{
-    var editor = GetNode<PaintEditor>(path: "Editor");
-    editor.Picture = (PaintPicture)picture.Duplicate(deep: true);
-    Show();
-    editor.GetCanvas().GrabFocus();
-}
-```
-
-## Tutorials
-
-- [Paint-On-Textures](Paint-On-Textures)
 
 ## Properties
 
@@ -154,3 +130,30 @@ Returns the history, for own buttons or to ask `has_undo()`. It belongs to this 
 | Are Save and Cancel part of it? | No. Only the game knows where the drawing goes. (decided by the agent, 2026-12-20) | `ResourceSaver.save(editor.picture, "user://shield.res")` |
 | Why does the editor window not use this history? | The editor has its own undo for everything. (decided by the agent, 2026-12-20) | `history_enabled = false` |
 | Is there a limit for the number of steps? | No, only for the memory. Many short strokes need less than one large fill. (decided by the agent, 2026-12-20) | `editor.undo_memory_limit = 16 * 1024 * 1024` |
+
+## Example
+
+**GDScript**
+```gdscript
+@onready var editor: PaintEditor = $Editor
+
+func open(picture: PaintPicture) -> void:
+	editor.picture = picture.duplicate(true)
+	show()
+	editor.get_canvas().grab_focus()
+```
+
+**C#**
+```csharp
+public void Open(PaintPicture picture)
+{
+    var editor = GetNode<PaintEditor>(path: "Editor");
+    editor.Picture = (PaintPicture)picture.Duplicate(deep: true);
+    Show();
+    editor.GetCanvas().GrabFocus();
+}
+```
+
+## Guides
+
+- [Paint-On-Textures](Paint-On-Textures)

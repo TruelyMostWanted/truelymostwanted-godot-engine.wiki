@@ -14,40 +14,21 @@ The result of [`PCKPackageExporter.plan_description()`](Class-PCKPackageExporter
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Property Descriptions](#property-descriptions)<br>
-&emsp;4.1\. [errors](#errors)<br>
-&emsp;4.2\. [export_sources](#export_sources)<br>
-&emsp;4.3\. [raw_files](#raw_files)<br>
-&emsp;4.4\. [removals](#removals)<br>
-&emsp;4.5\. [skipped](#skipped)<br>
-&emsp;4.6\. [valid](#valid)
+2\. [Properties](#properties)<br>
+3\. [Property Descriptions](#property-descriptions)<br>
+&emsp;3.1\. [errors](#errors)<br>
+&emsp;3.2\. [export_sources](#export_sources)<br>
+&emsp;3.3\. [raw_files](#raw_files)<br>
+&emsp;3.4\. [removals](#removals)<br>
+&emsp;3.5\. [skipped](#skipped)<br>
+&emsp;3.6\. [valid](#valid)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
 A `PCKBuildPlan` is returned by [`PCKPackageExporter.plan_description()`](Class-PCKPackageExporter#plan_description). It tells how [PCKPackageExporter](Class-PCKPackageExporter) builds the entries of one [PCKPackage](Class-PCKPackage) description, without building anything: which `res://` sources go through the export pipeline, which files are copied as they are, which paths are written as removals, which `.import`, `.remap` and `.uid` entries are skipped, and which entries can't be built. It is read-only after creation.
-
-**GDScript**
-```gdscript
-var plan := PCKPackageExporter.plan_description(description)
-if not plan.valid:
-	for message in plan.errors:
-		push_error(message)
-```
-
-**C#**
-```csharp
-PckBuildPlan plan = PckPackageExporter.PlanDescription(description);
-if (!plan.Valid)
-{
-	foreach (string message in plan.Errors)
-	{
-		GD.PushError(message);
-	}
-}
-```
 
 **C++ (GDExtension)**
 ```cpp
@@ -60,10 +41,6 @@ if (!plan->is_valid()) {
 ```
 
 **Note:** This class is only available in editor builds.
-
-## Tutorials
-
-- [Guide: PCK Packages, Build a pack with the export pipeline](PCK-Packages#build-a-dlc-pack-with-imported-resources)
 
 ## Properties
 
@@ -113,3 +90,29 @@ The pack paths of `.import`, `.remap` and `.uid` entries that are not written fr
 - `bool is_valid()`
 
 `true` if `errors` is empty, so the description can be built.
+
+## Example
+
+**GDScript**
+```gdscript
+var plan := PCKPackageExporter.plan_description(description)
+if not plan.valid:
+	for message in plan.errors:
+		push_error(message)
+```
+
+**C#**
+```csharp
+PckBuildPlan plan = PckPackageExporter.PlanDescription(description);
+if (!plan.Valid)
+{
+	foreach (string message in plan.Errors)
+	{
+		GD.PushError(message);
+	}
+}
+```
+
+## Guides
+
+- [Guide: PCK Packages, Build a pack with the export pipeline](PCK-Packages#build-a-dlc-pack-with-imported-resources)

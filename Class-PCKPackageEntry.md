@@ -14,44 +14,25 @@ One file entry of a [PCKPackage](Class-PCKPackage).
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Property Descriptions](#property-descriptions)<br>
-&emsp;4.1\. [delta](#delta)<br>
-&emsp;4.2\. [destination_path](#destination_path)<br>
-&emsp;4.3\. [encrypted](#encrypted)<br>
-&emsp;4.4\. [md5](#md5)<br>
-&emsp;4.5\. [offset](#offset)<br>
-&emsp;4.6\. [pending](#pending)<br>
-&emsp;4.7\. [removal](#removal)<br>
-&emsp;4.8\. [size](#size)<br>
-&emsp;4.9\. [source](#source)<br>
-&emsp;4.10\. [source_type](#source_type)
+2\. [Properties](#properties)<br>
+3\. [Property Descriptions](#property-descriptions)<br>
+&emsp;3.1\. [delta](#delta)<br>
+&emsp;3.2\. [destination_path](#destination_path)<br>
+&emsp;3.3\. [encrypted](#encrypted)<br>
+&emsp;3.4\. [md5](#md5)<br>
+&emsp;3.5\. [offset](#offset)<br>
+&emsp;3.6\. [pending](#pending)<br>
+&emsp;3.7\. [removal](#removal)<br>
+&emsp;3.8\. [size](#size)<br>
+&emsp;3.9\. [source](#source)<br>
+&emsp;3.10\. [source_type](#source_type)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
 Describes one entry of a [PCKPackage](Class-PCKPackage), as returned by [`PCKPackage.get_entries()`](Class-PCKPackage#get_entries): a file of the pack, a file that is added to it in memory or by a description, or a removal entry. All properties are read-only. An entry is a snapshot of the package at the time [`PCKPackage.get_entries()`](Class-PCKPackage#get_entries) was called.
-
-**GDScript**
-```gdscript
-var package := PCKPackageServer.open("user://mods/level_pack.pck")
-for entry in package.get_entries():
-	if not entry.removal:
-		print(entry.destination_path, " ", entry.size, " bytes, MD5 ", entry.md5)
-```
-
-**C#**
-```csharp
-PckPackage package = PckPackageServer.Open("user://mods/level_pack.pck");
-foreach (PckPackageEntry entry in package.GetEntries())
-{
-    if (!entry.Removal)
-    {
-        GD.Print(entry.DestinationPath, " ", entry.Size, " bytes, MD5 ", entry.Md5);
-    }
-}
-```
 
 **C++ (GDExtension)**
 ```cpp
@@ -64,10 +45,6 @@ for (int i = 0; i < entries.size(); i++) {
 	}
 }
 ```
-
-## Tutorials
-
-- [Guide: PCK-Packages](PCK-Packages)
 
 ## Properties
 
@@ -145,3 +122,29 @@ Where the data comes from: the source file for `PCKPackage.SOURCE_FILE`, the pat
 - `PCKPackage.SourceType get_source_type()`
 
 Where the data comes from, one of the `PCKPackage.SourceType` constants.
+
+## Example
+
+**GDScript**
+```gdscript
+var package := PCKPackageServer.open("user://mods/level_pack.pck")
+for entry in package.get_entries():
+	if not entry.removal:
+		print(entry.destination_path, " ", entry.size, " bytes, MD5 ", entry.md5)
+```
+
+**C#**
+```csharp
+PckPackage package = PckPackageServer.Open("user://mods/level_pack.pck");
+foreach (PckPackageEntry entry in package.GetEntries())
+{
+    if (!entry.Removal)
+    {
+        GD.Print(entry.DestinationPath, " ", entry.Size, " bytes, MD5 ", entry.Md5);
+    }
+}
+```
+
+## Guides
+
+- [Guide: PCK-Packages](PCK-Packages)

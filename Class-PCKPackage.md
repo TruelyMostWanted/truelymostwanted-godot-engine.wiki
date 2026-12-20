@@ -14,32 +14,33 @@ A `.pck` file as a resource: an opened pack, or a pack description that can be b
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Enumerations](#enumerations)<br>
-&emsp;5.1\. [enum SourceType](#enum-sourcetype)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [alignment](#alignment)<br>
-&emsp;6.2\. [base_pack](#base_pack)<br>
-&emsp;6.3\. [encrypted_directory](#encrypted_directory)<br>
-&emsp;6.4\. [engine_version](#engine_version)<br>
-&emsp;6.5\. [format_version](#format_version)<br>
-&emsp;6.6\. [pack_path](#pack_path)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [add_file](#add_file)<br>
-&emsp;7.2\. [add_file_from_buffer](#add_file_from_buffer)<br>
-&emsp;7.3\. [add_removal](#add_removal)<br>
-&emsp;7.4\. [get_entries](#get_entries)<br>
-&emsp;7.5\. [get_file_count](#get_file_count)<br>
-&emsp;7.6\. [get_file_paths](#get_file_paths)<br>
-&emsp;7.7\. [has_file](#has_file)<br>
-&emsp;7.8\. [is_description](#is_description)<br>
-&emsp;7.9\. [remove_file](#remove_file)<br>
-&emsp;7.10\. [rename_file](#rename_file)<br>
-&emsp;7.11\. [set_from_data_table](#set_from_data_table)<br>
-&emsp;7.12\. [set_key](#set_key)<br>
-&emsp;7.13\. [to_data_table](#to_data_table)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Enumerations](#enumerations)<br>
+&emsp;4.1\. [enum SourceType](#enum-sourcetype)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [alignment](#alignment)<br>
+&emsp;5.2\. [base_pack](#base_pack)<br>
+&emsp;5.3\. [encrypted_directory](#encrypted_directory)<br>
+&emsp;5.4\. [engine_version](#engine_version)<br>
+&emsp;5.5\. [format_version](#format_version)<br>
+&emsp;5.6\. [pack_path](#pack_path)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [add_file](#add_file)<br>
+&emsp;6.2\. [add_file_from_buffer](#add_file_from_buffer)<br>
+&emsp;6.3\. [add_removal](#add_removal)<br>
+&emsp;6.4\. [get_entries](#get_entries)<br>
+&emsp;6.5\. [get_file_count](#get_file_count)<br>
+&emsp;6.6\. [get_file_paths](#get_file_paths)<br>
+&emsp;6.7\. [has_file](#has_file)<br>
+&emsp;6.8\. [is_description](#is_description)<br>
+&emsp;6.9\. [remove_file](#remove_file)<br>
+&emsp;6.10\. [rename_file](#rename_file)<br>
+&emsp;6.11\. [set_from_data_table](#set_from_data_table)<br>
+&emsp;6.12\. [set_key](#set_key)<br>
+&emsp;6.13\. [to_data_table](#to_data_table)<br>
+7\. [Example](#example)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -54,36 +55,6 @@ Files can be added, removed and renamed in memory in both forms. [`PCKPackageSer
 A description stores `base_pack`, `alignment`, `encrypted_directory` and two storage-only properties: `files`, an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) with the keys `destination_path` and one of `source` (a file path), `data` (a [PackedByteArray](https://docs.godotengine.org/en/stable/classes/class_packedbytearray.html)) or `from_pack` (a path in `base_pack`), plus `encrypt` if the file is encrypted; and `removals`, a [PackedStringArray](https://docs.godotengine.org/en/stable/classes/class_packedstringarray.html) of removal entries. An opened pack saved as `.tres` becomes a description whose files come from the pack. The key set with `set_key()` is never stored.
 
 Paths inside a package can be given with or without `res://`; they are always listed with `res://`.
-
-**GDScript**
-```gdscript
-# Open a pack, edit it and build a new one.
-var package: PCKPackage = load("res://dlc/level_pack.pck")
-package.add_file_from_buffer("res://levels/extra.txt", "Hello".to_utf8_buffer())
-package.remove_file("res://levels/old.tscn")
-ResourceSaver.save(package, "user://mods/level_pack_v2.pck")
-
-# Describe a pack as text and build it later.
-var description := PCKPackage.new()
-description.add_file("res://textures/a.png", "res://art/a.png")
-ResourceSaver.save(description, "res://packs/textures.tres")
-ResourceSaver.save(description, "user://textures.pck")
-```
-
-**C#**
-```csharp
-// Open a pack, edit it and build a new one.
-var package = GD.Load<PckPackage>("res://dlc/level_pack.pck");
-package.AddFileFromBuffer("res://levels/extra.txt", "Hello".ToUtf8Buffer());
-package.RemoveFile("res://levels/old.tscn");
-ResourceSaver.Save(package, "user://mods/level_pack_v2.pck");
-
-// Describe a pack as text and build it later.
-var description = new PckPackage();
-description.AddFile("res://textures/a.png", "res://art/a.png");
-ResourceSaver.Save(description, "res://packs/textures.tres");
-ResourceSaver.Save(description, "user://textures.pck");
-```
 
 **C++ (GDExtension)**
 ```cpp
@@ -104,10 +75,6 @@ ResourceSaver::get_singleton()->save(description, "user://textures.pck");
 **Note:** Loaded packs are cached by path like every resource: a second `load()` returns the same object. Use [`PCKPackageServer.open()`](Class-PCKPackageServer#open) for a fresh object, or `ResourceLoader.CACHE_MODE_REPLACE` to read a changed pack into the cached object.
 
 **Note:** A `PCKPackage` is not thread-safe. Use one package from one thread at a time.
-
-## Tutorials
-
-- [Guide: PCK-Packages](PCK-Packages)
 
 ## Properties
 
@@ -286,3 +253,39 @@ Ref<DataTable> table = package->to_data_table();
 table->set_cell(0, table->find_column("destination_path"), "res://dlc/a.tscn");
 package->set_from_data_table(table);
 ```
+
+## Example
+
+**GDScript**
+```gdscript
+# Open a pack, edit it and build a new one.
+var package: PCKPackage = load("res://dlc/level_pack.pck")
+package.add_file_from_buffer("res://levels/extra.txt", "Hello".to_utf8_buffer())
+package.remove_file("res://levels/old.tscn")
+ResourceSaver.save(package, "user://mods/level_pack_v2.pck")
+
+# Describe a pack as text and build it later.
+var description := PCKPackage.new()
+description.add_file("res://textures/a.png", "res://art/a.png")
+ResourceSaver.save(description, "res://packs/textures.tres")
+ResourceSaver.save(description, "user://textures.pck")
+```
+
+**C#**
+```csharp
+// Open a pack, edit it and build a new one.
+var package = GD.Load<PckPackage>("res://dlc/level_pack.pck");
+package.AddFileFromBuffer("res://levels/extra.txt", "Hello".ToUtf8Buffer());
+package.RemoveFile("res://levels/old.tscn");
+ResourceSaver.Save(package, "user://mods/level_pack_v2.pck");
+
+// Describe a pack as text and build it later.
+var description = new PckPackage();
+description.AddFile("res://textures/a.png", "res://art/a.png");
+ResourceSaver.Save(description, "res://packs/textures.tres");
+ResourceSaver.Save(description, "user://textures.pck");
+```
+
+## Guides
+
+- [Guide: PCK-Packages](PCK-Packages)

@@ -17,27 +17,28 @@ OpenStreetMap and OSM are trademarks of the OpenStreetMap Foundation, used here 
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Enumerations](#enumerations)<br>
-&emsp;6.1\. [enum FeatureType](#enum-featuretype)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [attribution](#attribution)<br>
-8\. [Method Descriptions](#method-descriptions)<br>
-&emsp;8.1\. [find_features](#find_features)<br>
-&emsp;8.2\. [get_bounds](#get_bounds)<br>
-&emsp;8.3\. [get_feature_center](#get_feature_center)<br>
-&emsp;8.4\. [get_feature_count](#get_feature_count)<br>
-&emsp;8.5\. [get_feature_holes](#get_feature_holes)<br>
-&emsp;8.6\. [get_feature_id](#get_feature_id)<br>
-&emsp;8.7\. [get_feature_points](#get_feature_points)<br>
-&emsp;8.8\. [get_feature_tags](#get_feature_tags)<br>
-&emsp;8.9\. [get_feature_type](#get_feature_type)<br>
-&emsp;8.10\. [get_latitude](#get_latitude)<br>
-&emsp;8.11\. [get_longitude](#get_longitude)<br>
-&emsp;8.12\. [get_position](#get_position)<br>
-9\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Enumerations](#enumerations)<br>
+&emsp;5.1\. [enum FeatureType](#enum-featuretype)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [attribution](#attribution)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [find_features](#find_features)<br>
+&emsp;7.2\. [get_bounds](#get_bounds)<br>
+&emsp;7.3\. [get_feature_center](#get_feature_center)<br>
+&emsp;7.4\. [get_feature_count](#get_feature_count)<br>
+&emsp;7.5\. [get_feature_holes](#get_feature_holes)<br>
+&emsp;7.6\. [get_feature_id](#get_feature_id)<br>
+&emsp;7.7\. [get_feature_points](#get_feature_points)<br>
+&emsp;7.8\. [get_feature_tags](#get_feature_tags)<br>
+&emsp;7.9\. [get_feature_type](#get_feature_type)<br>
+&emsp;7.10\. [get_latitude](#get_latitude)<br>
+&emsp;7.11\. [get_longitude](#get_longitude)<br>
+&emsp;7.12\. [get_position](#get_position)<br>
+8\. [Decisions](#decisions)<br>
+9\. [Example](#example)<br>
+10\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -58,29 +59,6 @@ A map file in the project becomes an `OpenStreetMap` by itself. In the running g
 - **Not included:** the sea. The file only has its coastline, a line with `natural` = `coastline`.
 
 Emits `changed` when a file is loaded into it. The methods only read, so they can be called from several threads, as long as the map is not loaded again at the same time. It works the same on all platforms and on the web.
-
-**GDScript**
-```gdscript
-var city: OpenStreetMap = load("res://maps/liechtenstein.osm.pbf")
-for index in city.find_features("amenity", "school"):
-	var tags := city.get_feature_tags(index)
-	print(tags.get("name", "School"), " at ", city.get_feature_center(index))
-```
-
-**C#**
-```csharp
-var city = GD.Load<OpenStreetMap>(path: "res://maps/liechtenstein.osm.pbf");
-foreach (int index in city.FindFeatures(tagKey: "amenity", tagValue: "school"))
-{
-    var tags = city.GetFeatureTags(index: index);
-    string name = tags.TryGetValue(key: "name", value: out Variant value) ? value.AsString() : "School";
-    GD.Print($"{name} at {city.GetFeatureCenter(index: index)}");
-}
-```
-
-## Tutorials
-
-- [City maps](City-Maps)
 
 ## Properties
 
@@ -195,3 +173,28 @@ The position in meters of a place on earth. It can be outside of the map. First 
 | Why are all tags texts? | They are texts in the file, and many are no clean numbers, such as `maxspeed` = `30 mph`. (decided by the agent, 2026-12-20) | `int(tags.get("building:levels", "1"))` |
 | Why no calls to add a street? | A map comes from a file. For an invented town, draw it in a map editor such as [JOSM](https://josm.openstreetmap.de/) and save it as `.osm`. (decided by the agent, 2026-12-20) | `load("res://maps/my_island.osm")` |
 | Why a center for every feature? | A school is sometimes a place and sometimes an area. A marker should not care. (decided by the agent, 2026-12-20) | `city.get_feature_center(index)` |
+
+## Example
+
+**GDScript**
+```gdscript
+var city: OpenStreetMap = load("res://maps/liechtenstein.osm.pbf")
+for index in city.find_features("amenity", "school"):
+	var tags := city.get_feature_tags(index)
+	print(tags.get("name", "School"), " at ", city.get_feature_center(index))
+```
+
+**C#**
+```csharp
+var city = GD.Load<OpenStreetMap>(path: "res://maps/liechtenstein.osm.pbf");
+foreach (int index in city.FindFeatures(tagKey: "amenity", tagValue: "school"))
+{
+    var tags = city.GetFeatureTags(index: index);
+    string name = tags.TryGetValue(key: "name", value: out Variant value) ? value.AsString() : "School";
+    GD.Print($"{name} at {city.GetFeatureCenter(index: index)}");
+}
+```
+
+## Guides
+
+- [City maps](City-Maps)

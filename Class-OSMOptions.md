@@ -15,14 +15,15 @@ Which part of an OpenStreetMap file is read.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [center_latitude](#center_latitude)<br>
-&emsp;5.2\. [center_longitude](#center_longitude)<br>
-&emsp;5.3\. [max_points](#max_points)<br>
-&emsp;5.4\. [size](#size)<br>
-6\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [center_latitude](#center_latitude)<br>
+&emsp;4.2\. [center_longitude](#center_longitude)<br>
+&emsp;4.3\. [max_points](#max_points)<br>
+&emsp;4.4\. [size](#size)<br>
+5\. [Decisions](#decisions)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -39,28 +40,6 @@ Files often hold a whole country. Set a center and a size, and only this square 
 On openstreetmap.org, a right click and "Show address" gives latitude and longitude of a place.
 
 It only holds values. It works the same on all platforms and on the web.
-
-**GDScript**
-```gdscript
-var options := OSMOptions.new()
-options.center_latitude = 47.1392
-options.center_longitude = 9.5215
-options.size = Vector2(2000, 2000)
-```
-
-**C#**
-```csharp
-var options = new OsmOptions
-{
-    CenterLatitude = 47.1392,
-    CenterLongitude = 9.5215,
-    Size = new Vector2(x: 2000, y: 2000),
-};
-```
-
-## Tutorials
-
-- [City maps](City-Maps)
 
 ## Properties
 
@@ -99,3 +78,27 @@ Width and height in meters. `Vector2(0, 0)` reads the whole file. On invalid inp
 |---|---|---|
 | Why a center and a size, and not four edges in degrees? | "2 km around the town hall" is what a game wants. Nobody thinks in four edges. (decided by the agent, 2026-12-20) | `options.size = Vector2(2000, 2000)` |
 | Why is there a limit? | Berlin as a whole needs about 220 MB. An error is better than a crash on a phone. (decided by the agent, 2026-12-20) | `options.max_points = 5000000` |
+
+## Example
+
+**GDScript**
+```gdscript
+var options := OSMOptions.new()
+options.center_latitude = 47.1392
+options.center_longitude = 9.5215
+options.size = Vector2(2000, 2000)
+```
+
+**C#**
+```csharp
+var options = new OsmOptions
+{
+    CenterLatitude = 47.1392,
+    CenterLongitude = 9.5215,
+    Size = new Vector2(x: 2000, y: 2000),
+};
+```
+
+## Guides
+
+- [City maps](City-Maps)

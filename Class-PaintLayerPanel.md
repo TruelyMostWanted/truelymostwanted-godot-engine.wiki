@@ -15,14 +15,15 @@ The list of layers of a picture, with buttons to change it.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [step_finished(step: `PaintStep`)](#step_finishedstep-paintstep)<br>
-6\. [Theme Properties](#theme-properties)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [canvas](#canvas)<br>
-8\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Signals](#signals)<br>
+&emsp;4.1\. [step_finished(step: `PaintStep`)](#step_finishedstep-paintstep)<br>
+5\. [Theme Properties](#theme-properties)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [canvas](#canvas)<br>
+7\. [Decisions](#decisions)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -42,23 +43,6 @@ Put it next to a [PaintCanvas](Class-PaintCanvas) when you want your own layout.
 - **Below the list:** size and memory of the picture.
 
 Use it only on the main thread, like every control in the scene tree. It works the same on all platforms and on the web.
-
-**GDScript**
-```gdscript
-$Layers.canvas = $Canvas
-$Layers.step_finished.connect(_on_step_finished)
-```
-
-**C#**
-```csharp
-var layers = GetNode<PaintLayerPanel>(path: "Layers");
-layers.Canvas = GetNode<PaintCanvas>(path: "Canvas");
-layers.StepFinished += OnStepFinished;
-```
-
-## Tutorials
-
-- [Paint-On-Textures](Paint-On-Textures)
 
 ## Properties
 
@@ -94,3 +78,22 @@ The canvas whose picture is shown, and whose active layer is chosen here. You ca
 | Question | Decision | Example |
 |---|---|---|
 | Why a signal of its own? | A game without layers leaves the panel out, and the canvas knows nothing of it. (decided by the agent, 2026-12-20) | Both signals go to the same function. |
+
+## Example
+
+**GDScript**
+```gdscript
+$Layers.canvas = $Canvas
+$Layers.step_finished.connect(_on_step_finished)
+```
+
+**C#**
+```csharp
+var layers = GetNode<PaintLayerPanel>(path: "Layers");
+layers.Canvas = GetNode<PaintCanvas>(path: "Canvas");
+layers.StepFinished += OnStepFinished;
+```
+
+## Guides
+
+- [Paint-On-Textures](Paint-On-Textures)

@@ -14,64 +14,35 @@ Reads, edits, builds, extracts, mounts and unmounts `.pck` files.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Signals](#signals)<br>
-&emsp;4.1\. [build_progress(path: `String`, done: `int`, total: `int`)](#build_progresspath-string-done-int-total-int)<br>
-&emsp;4.2\. [extract_progress(path: `String`, done: `int`, total: `int`)](#extract_progresspath-string-done-int-total-int)<br>
-&emsp;4.3\. [pack_mounted(path: `String`, result: `PCKMountResult`)](#pack_mountedpath-string-result-pckmountresult)<br>
-&emsp;4.4\. [pack_unmounted(path: `String`, result: `PCKMountResult`)](#pack_unmountedpath-string-result-pckmountresult)<br>
-&emsp;4.5\. [resources_reloaded(paths: `PackedStringArray`)](#resources_reloadedpaths-packedstringarray)<br>
-5\. [Enumerations](#enumerations)<br>
-&emsp;5.1\. [enum ExtractPolicy](#enum-extractpolicy)<br>
-&emsp;5.2\. [enum ReplacedResources](#enum-replacedresources)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [build](#build)<br>
-&emsp;6.2\. [extract](#extract)<br>
-&emsp;6.3\. [get_mounted_packs](#get_mounted_packs)<br>
-&emsp;6.4\. [get_providing_pack](#get_providing_pack)<br>
-&emsp;6.5\. [is_main_pack](#is_main_pack)<br>
-&emsp;6.6\. [is_mounted](#is_mounted)<br>
-&emsp;6.7\. [mount](#mount)<br>
-&emsp;6.8\. [open](#open)<br>
-&emsp;6.9\. [read_file](#read_file)<br>
-&emsp;6.10\. [unmount](#unmount)<br>
-&emsp;6.11\. [verify](#verify)
+2\. [Methods](#methods)<br>
+3\. [Signals](#signals)<br>
+&emsp;3.1\. [build_progress(path: `String`, done: `int`, total: `int`)](#build_progresspath-string-done-int-total-int)<br>
+&emsp;3.2\. [extract_progress(path: `String`, done: `int`, total: `int`)](#extract_progresspath-string-done-int-total-int)<br>
+&emsp;3.3\. [pack_mounted(path: `String`, result: `PCKMountResult`)](#pack_mountedpath-string-result-pckmountresult)<br>
+&emsp;3.4\. [pack_unmounted(path: `String`, result: `PCKMountResult`)](#pack_unmountedpath-string-result-pckmountresult)<br>
+&emsp;3.5\. [resources_reloaded(paths: `PackedStringArray`)](#resources_reloadedpaths-packedstringarray)<br>
+4\. [Enumerations](#enumerations)<br>
+&emsp;4.1\. [enum ExtractPolicy](#enum-extractpolicy)<br>
+&emsp;4.2\. [enum ReplacedResources](#enum-replacedresources)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [build](#build)<br>
+&emsp;5.2\. [extract](#extract)<br>
+&emsp;5.3\. [get_mounted_packs](#get_mounted_packs)<br>
+&emsp;5.4\. [get_providing_pack](#get_providing_pack)<br>
+&emsp;5.5\. [is_main_pack](#is_main_pack)<br>
+&emsp;5.6\. [is_mounted](#is_mounted)<br>
+&emsp;5.7\. [mount](#mount)<br>
+&emsp;5.8\. [open](#open)<br>
+&emsp;5.9\. [read_file](#read_file)<br>
+&emsp;5.10\. [unmount](#unmount)<br>
+&emsp;5.11\. [verify](#verify)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
 `PCKPackageServer` is the one place for everything about `.pck` files. It opens a pack and lists its content without mounting it (`open()`), reads and verifies single files, builds a new pack from a [PCKPackage](Class-PCKPackage) (`build()`), writes the files of a pack into a folder (`extract()`), mounts and unmounts packs, and tells which pack provides a `res://` file (`get_providing_pack()`). Mods, DLC, patches and level editors use it to inspect and change packs at runtime.
-
-**GDScript**
-```gdscript
-# Inspect a pack without mounting it.
-var package := PCKPackageServer.open("user://mods/level_pack.pck")
-for entry in package.get_entries():
-	print(entry.destination_path, " ", entry.size)
-print(PCKPackageServer.read_file(package, "res://levels/readme.txt").get_string_from_utf8())
-
-# Mount it, use it, unmount it.
-PCKPackageServer.mount("user://mods/level_pack.pck")
-print(PCKPackageServer.get_providing_pack("res://levels/readme.txt")) # user://mods/level_pack.pck
-PCKPackageServer.unmount("user://mods/level_pack.pck")
-```
-
-**C#**
-```csharp
-// Inspect a pack without mounting it.
-PckPackage package = PckPackageServer.Open("user://mods/level_pack.pck");
-foreach (PckPackageEntry entry in package.GetEntries())
-{
-    GD.Print(entry.DestinationPath, " ", entry.Size);
-}
-GD.Print(PckPackageServer.ReadFile(package, "res://levels/readme.txt").GetStringFromUtf8());
-
-// Mount it, use it, unmount it.
-PckPackageServer.Mount("user://mods/level_pack.pck");
-GD.Print(PckPackageServer.GetProvidingPack("res://levels/readme.txt")); // user://mods/level_pack.pck
-PckPackageServer.Unmount("user://mods/level_pack.pck");
-```
 
 **C++ (GDExtension)**
 ```cpp
@@ -88,10 +59,6 @@ Pack paths can use any path prefix registered with [PathPrefixServer](Class-Path
 **Encryption keys:** a key is a [String](https://docs.godotengine.org/en/stable/classes/class_string.html) of 64 hexadecimal characters (256 bits), as used by [PCKPacker](https://docs.godotengine.org/en/stable/classes/class_pckpacker.html). An empty key means the script encryption key compiled into the engine.
 
 **Platforms:** all methods work on every platform. On Android, iOS and the Web, packs can only be written to `user://`. On the Web, packs are read from the main pack or from `user://` (IndexedDB); files written there are persisted asynchronously.
-
-## Tutorials
-
-- [Guide: PCK-Packages](PCK-Packages)
 
 ## Methods
 
@@ -253,3 +220,39 @@ Returns `ERR_DOES_NOT_EXIST` if the pack is not mounted and `ERR_UNAVAILABLE` fo
 `Error` **verify**(package: `PCKPackage`)
 
 Reads every file of `package` from its pack and compares it with the MD5 sum stored in the pack. Returns `OK` if all files match, `ERR_FILE_CORRUPT` for the first file that does not match, or the error of a file that can't be read. Removal entries, delta patches and files added in memory are skipped.
+
+## Example
+
+**GDScript**
+```gdscript
+# Inspect a pack without mounting it.
+var package := PCKPackageServer.open("user://mods/level_pack.pck")
+for entry in package.get_entries():
+	print(entry.destination_path, " ", entry.size)
+print(PCKPackageServer.read_file(package, "res://levels/readme.txt").get_string_from_utf8())
+
+# Mount it, use it, unmount it.
+PCKPackageServer.mount("user://mods/level_pack.pck")
+print(PCKPackageServer.get_providing_pack("res://levels/readme.txt")) # user://mods/level_pack.pck
+PCKPackageServer.unmount("user://mods/level_pack.pck")
+```
+
+**C#**
+```csharp
+// Inspect a pack without mounting it.
+PckPackage package = PckPackageServer.Open("user://mods/level_pack.pck");
+foreach (PckPackageEntry entry in package.GetEntries())
+{
+    GD.Print(entry.DestinationPath, " ", entry.Size);
+}
+GD.Print(PckPackageServer.ReadFile(package, "res://levels/readme.txt").GetStringFromUtf8());
+
+// Mount it, use it, unmount it.
+PckPackageServer.Mount("user://mods/level_pack.pck");
+GD.Print(PckPackageServer.GetProvidingPack("res://levels/readme.txt")); // user://mods/level_pack.pck
+PckPackageServer.Unmount("user://mods/level_pack.pck");
+```
+
+## Guides
+
+- [Guide: PCK-Packages](PCK-Packages)

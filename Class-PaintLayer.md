@@ -15,24 +15,25 @@ The pixels of one layer, and the methods that paint on them.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Signals](#signals)<br>
-&emsp;6.1\. [region_changed(region: `Rect2i`)](#region_changedregion-rect2i)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [image](#image)<br>
-&emsp;7.2\. [opacity](#opacity)<br>
-&emsp;7.3\. [visible](#visible)<br>
-8\. [Method Descriptions](#method-descriptions)<br>
-&emsp;8.1\. [draw_ellipse](#draw_ellipse)<br>
-&emsp;8.2\. [draw_rectangle](#draw_rectangle)<br>
-&emsp;8.3\. [draw_stroke](#draw_stroke)<br>
-&emsp;8.4\. [erase_stroke](#erase_stroke)<br>
-&emsp;8.5\. [fill_area](#fill_area)<br>
-&emsp;8.6\. [fill_ellipse](#fill_ellipse)<br>
-&emsp;8.7\. [fill_rectangle](#fill_rectangle)<br>
-9\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [region_changed(region: `Rect2i`)](#region_changedregion-rect2i)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [image](#image)<br>
+&emsp;6.2\. [opacity](#opacity)<br>
+&emsp;6.3\. [visible](#visible)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [draw_ellipse](#draw_ellipse)<br>
+&emsp;7.2\. [draw_rectangle](#draw_rectangle)<br>
+&emsp;7.3\. [draw_stroke](#draw_stroke)<br>
+&emsp;7.4\. [erase_stroke](#erase_stroke)<br>
+&emsp;7.5\. [fill_area](#fill_area)<br>
+&emsp;7.6\. [fill_ellipse](#fill_ellipse)<br>
+&emsp;7.7\. [fill_rectangle](#fill_rectangle)<br>
+8\. [Decisions](#decisions)<br>
+9\. [Example](#example)<br>
+10\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -52,26 +53,6 @@ Get a layer from a [PaintPicture](Class-PaintPicture) and paint on it by script,
 - **No undo:** a change by a script is not a step of the player.
 
 It works without graphics, for example on a server with `--headless`, on all platforms and on the web. Change a layer from one thread at a time.
-
-**GDScript**
-```gdscript
-var layer := picture.get_layer(0)
-layer.fill_rectangle(Rect2i(0, 0, 512, 512), Color.STEEL_BLUE)
-layer.draw_ellipse(Rect2i(156, 156, 200, 200), Color.GOLD, brush)
-layer.fill_area(Vector2i(256, 256), Color.GOLD, 0.1)
-```
-
-**C#**
-```csharp
-PaintLayer layer = picture.GetLayer(index: 0);
-layer.FillRectangle(rect: new Rect2I(x: 0, y: 0, width: 512, height: 512), color: Colors.SteelBlue);
-layer.DrawEllipse(rect: new Rect2I(x: 156, y: 156, width: 200, height: 200), color: Colors.Gold, brush: brush);
-layer.FillArea(position: new Vector2I(x: 256, y: 256), color: Colors.Gold, tolerance: 0.1f);
-```
-
-## Tutorials
-
-- [Paint-On-Textures](Paint-On-Textures)
 
 ## Properties
 
@@ -166,3 +147,25 @@ Fills a rectangle. A half transparent color mixes with the pixels below it. On i
 | Where is the line? | A stroke with two points. (decided by the agent, 2026-12-20) | `layer.draw_stroke([a, b], Color.RED, brush)` |
 | Why `fill_rectangle` and `draw_rectangle`? | One fills, the other needs a brush. A `true` at the end of a call would say nothing. (decided by the agent, 2026-12-20) | `layer.fill_ellipse(rect, Color.GOLD)` |
 | Does fill look at the other layers? | No, only at its own. (decided by the agent, 2026-12-20) | A star on its own layer does not stop the fill of the shield. |
+
+## Example
+
+**GDScript**
+```gdscript
+var layer := picture.get_layer(0)
+layer.fill_rectangle(Rect2i(0, 0, 512, 512), Color.STEEL_BLUE)
+layer.draw_ellipse(Rect2i(156, 156, 200, 200), Color.GOLD, brush)
+layer.fill_area(Vector2i(256, 256), Color.GOLD, 0.1)
+```
+
+**C#**
+```csharp
+PaintLayer layer = picture.GetLayer(index: 0);
+layer.FillRectangle(rect: new Rect2I(x: 0, y: 0, width: 512, height: 512), color: Colors.SteelBlue);
+layer.DrawEllipse(rect: new Rect2I(x: 156, y: 156, width: 200, height: 200), color: Colors.Gold, brush: brush);
+layer.FillArea(position: new Vector2I(x: 256, y: 256), color: Colors.Gold, tolerance: 0.1f);
+```
+
+## Guides
+
+- [Paint-On-Textures](Paint-On-Textures)

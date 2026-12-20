@@ -14,52 +14,25 @@ The result of [`PCKPackageServer.extract()`](Class-PCKPackageServer#extract).
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [dropped_uids](#dropped_uids)<br>
-&emsp;5.2\. [error](#error)<br>
-&emsp;5.3\. [errors](#errors)<br>
-&emsp;5.4\. [not_editable](#not_editable)<br>
-&emsp;5.5\. [renamed](#renamed)<br>
-&emsp;5.6\. [skipped](#skipped)<br>
-&emsp;5.7\. [written](#written)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [is_ok](#is_ok)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [dropped_uids](#dropped_uids)<br>
+&emsp;4.2\. [error](#error)<br>
+&emsp;4.3\. [errors](#errors)<br>
+&emsp;4.4\. [not_editable](#not_editable)<br>
+&emsp;4.5\. [renamed](#renamed)<br>
+&emsp;4.6\. [skipped](#skipped)<br>
+&emsp;4.7\. [written](#written)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [is_ok](#is_ok)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
 Lists what [`PCKPackageServer.extract()`](Class-PCKPackageServer#extract) did with each selected file of a pack: written (in `written`, under a new name also in `renamed`), skipped (`skipped`) or left out because it can't be edited as a source (`not_editable`). `dropped_uids` lists UIDs that were already used by other files, and `errors` the files that could not be read or written. The result is read-only.
-
-**GDScript**
-```gdscript
-var result := PCKPackageServer.extract(PCKPackageServer.open("user://mod.pck"), "user://mods/mod")
-for path in result.written:
-    print("written: ", path)
-for path in result.renamed:
-    print(path, " was written as ", result.renamed[path])
-if not result.is_ok():
-    push_error(error_string(result.error))
-```
-
-**C#**
-```csharp
-PckExtractResult result = PckPackageServer.Extract(PckPackageServer.Open("user://mod.pck"), "user://mods/mod");
-foreach (string path in result.Written)
-{
-    GD.Print("written: ", path);
-}
-foreach (var (path, target) in result.Renamed)
-{
-    GD.Print(path, " was written as ", target);
-}
-if (!result.IsOk())
-{
-    GD.PushError(OS.GetErrorString(result.Error));
-}
-```
 
 **C++ (GDExtension)**
 ```cpp
@@ -72,10 +45,6 @@ if (!result->is_ok()) {
 	UtilityFunctions::push_error(UtilityFunctions::error_string(result->get_error()));
 }
 ```
-
-## Tutorials
-
-- [Guide: PCK-Packages](PCK-Packages#unpack-a-mod-into-user)
 
 ## Properties
 
@@ -145,3 +114,37 @@ The paths of the written files in the target folder, in pack order. Its size is 
 `bool` **is_ok**() const
 
 Returns `true` if no error occurred, the same as `error == OK`. Skipped, not editable files and dropped UIDs are not errors.
+
+## Example
+
+**GDScript**
+```gdscript
+var result := PCKPackageServer.extract(PCKPackageServer.open("user://mod.pck"), "user://mods/mod")
+for path in result.written:
+    print("written: ", path)
+for path in result.renamed:
+    print(path, " was written as ", result.renamed[path])
+if not result.is_ok():
+    push_error(error_string(result.error))
+```
+
+**C#**
+```csharp
+PckExtractResult result = PckPackageServer.Extract(PckPackageServer.Open("user://mod.pck"), "user://mods/mod");
+foreach (string path in result.Written)
+{
+    GD.Print("written: ", path);
+}
+foreach (var (path, target) in result.Renamed)
+{
+    GD.Print(path, " was written as ", target);
+}
+if (!result.IsOk())
+{
+    GD.PushError(OS.GetErrorString(result.Error));
+}
+```
+
+## Guides
+
+- [Guide: PCK-Packages](PCK-Packages#unpack-a-mod-into-user)

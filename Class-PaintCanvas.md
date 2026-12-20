@@ -15,30 +15,31 @@ A control that shows a picture and lets the player paint on it.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Signals](#signals)<br>
-&emsp;6.1\. [settings_changed()](#settings_changed)<br>
-&emsp;6.2\. [step_finished(step: `PaintStep`)](#step_finishedstep-paintstep)<br>
-7\. [Enumerations](#enumerations)<br>
-&emsp;7.1\. [enum Tool](#enum-tool)<br>
-8\. [Theme Properties](#theme-properties)<br>
-9\. [Property Descriptions](#property-descriptions)<br>
-&emsp;9.1\. [active_layer](#active_layer)<br>
-&emsp;9.2\. [brush](#brush)<br>
-&emsp;9.3\. [color](#color)<br>
-&emsp;9.4\. [editable](#editable)<br>
-&emsp;9.5\. [fill_tolerance](#fill_tolerance)<br>
-&emsp;9.6\. [picture](#picture)<br>
-&emsp;9.7\. [shapes_filled](#shapes_filled)<br>
-&emsp;9.8\. [tool](#tool)<br>
-&emsp;9.9\. [zoom](#zoom)<br>
-10\. [Method Descriptions](#method-descriptions)<br>
-&emsp;10.1\. [cancel_stroke](#cancel_stroke)<br>
-&emsp;10.2\. [get_picture_position](#get_picture_position)<br>
-&emsp;10.3\. [show_whole_picture](#show_whole_picture)<br>
-11\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [settings_changed()](#settings_changed)<br>
+&emsp;5.2\. [step_finished(step: `PaintStep`)](#step_finishedstep-paintstep)<br>
+6\. [Enumerations](#enumerations)<br>
+&emsp;6.1\. [enum Tool](#enum-tool)<br>
+7\. [Theme Properties](#theme-properties)<br>
+8\. [Property Descriptions](#property-descriptions)<br>
+&emsp;8.1\. [active_layer](#active_layer)<br>
+&emsp;8.2\. [brush](#brush)<br>
+&emsp;8.3\. [color](#color)<br>
+&emsp;8.4\. [editable](#editable)<br>
+&emsp;8.5\. [fill_tolerance](#fill_tolerance)<br>
+&emsp;8.6\. [picture](#picture)<br>
+&emsp;8.7\. [shapes_filled](#shapes_filled)<br>
+&emsp;8.8\. [tool](#tool)<br>
+&emsp;8.9\. [zoom](#zoom)<br>
+9\. [Method Descriptions](#method-descriptions)<br>
+&emsp;9.1\. [cancel_stroke](#cancel_stroke)<br>
+&emsp;9.2\. [get_picture_position](#get_picture_position)<br>
+&emsp;9.3\. [show_whole_picture](#show_whole_picture)<br>
+10\. [Decisions](#decisions)<br>
+11\. [Example](#example)<br>
+12\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -60,35 +61,6 @@ Use the canvas alone when your game has its own buttons, such as a coloring book
 - **Screen reader:** reads the tool, the position of the crosshair and the color under it.
 
 Use it only on the main thread, like every control in the scene tree. It works the same on all platforms and on the web.
-
-**GDScript**
-```gdscript
-@onready var canvas: PaintCanvas = $Canvas
-
-func _ready() -> void:
-	var dragon: Texture2D = load("res://coloring/dragon.png")
-	canvas.picture = PaintPicture.create_from_image(dragon.get_image())
-	canvas.tool = PaintCanvas.TOOL_FILL
-	canvas.color = Color.RED
-	canvas.step_finished.connect(_on_step_finished)
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    var canvas = GetNode<PaintCanvas>(path: "Canvas");
-    var dragon = GD.Load<Texture2D>(path: "res://coloring/dragon.png");
-    canvas.Picture = PaintPicture.CreateFromImage(image: dragon.GetImage());
-    canvas.Tool = PaintCanvas.ToolEnum.Fill;
-    canvas.Color = Colors.Red;
-    canvas.StepFinished += OnStepFinished;
-}
-```
-
-## Tutorials
-
-- [Paint-On-Textures](Paint-On-Textures)
 
 ## Properties
 
@@ -238,3 +210,34 @@ Zooms and moves so that the whole picture is visible in the middle. Without a pi
 | Does the canvas undo by itself? | No. The editor and a game have different kinds of undo. (decided by the agent, 2026-12-20) | `canvas.step_finished.connect(...)` |
 | Does a change by a script emit `step_finished`? | No, as in `ColorPicker`. (decided by the agent, 2026-12-20) | A scratch by an enemy is not undone by the player. |
 | What is the name of the enum in C#? | `ToolEnum`, because the property already has the name `Tool`. (decided by the agent, 2026-12-20) | `PaintCanvas.ToolEnum.Fill` |
+
+## Example
+
+**GDScript**
+```gdscript
+@onready var canvas: PaintCanvas = $Canvas
+
+func _ready() -> void:
+	var dragon: Texture2D = load("res://coloring/dragon.png")
+	canvas.picture = PaintPicture.create_from_image(dragon.get_image())
+	canvas.tool = PaintCanvas.TOOL_FILL
+	canvas.color = Color.RED
+	canvas.step_finished.connect(_on_step_finished)
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    var canvas = GetNode<PaintCanvas>(path: "Canvas");
+    var dragon = GD.Load<Texture2D>(path: "res://coloring/dragon.png");
+    canvas.Picture = PaintPicture.CreateFromImage(image: dragon.GetImage());
+    canvas.Tool = PaintCanvas.ToolEnum.Fill;
+    canvas.Color = Colors.Red;
+    canvas.StepFinished += OnStepFinished;
+}
+```
+
+## Guides
+
+- [Paint-On-Textures](Paint-On-Textures)

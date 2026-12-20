@@ -14,41 +14,23 @@ The files a pack added, replaced or removed when it was mounted or unmounted.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Property Descriptions](#property-descriptions)<br>
-&emsp;4.1\. [added_files](#added_files)<br>
-&emsp;4.2\. [file_count](#file_count)<br>
-&emsp;4.3\. [offset](#offset)<br>
-&emsp;4.4\. [path](#path)<br>
-&emsp;4.5\. [removed_files](#removed_files)<br>
-&emsp;4.6\. [replace_files](#replace_files)<br>
-&emsp;4.7\. [replaced_files](#replaced_files)<br>
-&emsp;4.8\. [restored_files](#restored_files)
+2\. [Properties](#properties)<br>
+3\. [Property Descriptions](#property-descriptions)<br>
+&emsp;3.1\. [added_files](#added_files)<br>
+&emsp;3.2\. [file_count](#file_count)<br>
+&emsp;3.3\. [offset](#offset)<br>
+&emsp;3.4\. [path](#path)<br>
+&emsp;3.5\. [removed_files](#removed_files)<br>
+&emsp;3.6\. [replace_files](#replace_files)<br>
+&emsp;3.7\. [replaced_files](#replaced_files)<br>
+&emsp;3.8\. [restored_files](#restored_files)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
 Sent with [`PCKPackageServer.pack_mounted`](Class-PCKPackageServer#pack_mountedpath-string-result-pckmountresult) and [`PCKPackageServer.pack_unmounted`](Class-PCKPackageServer#pack_unmountedpath-string-result-pckmountresult). All paths start with `res://`. The lists are collected while the engine reads the pack, so there is no second scan of the pack. The result is read-only.
-
-**GDScript**
-```gdscript
-PCKPackageServer.pack_mounted.connect(func(path, result):
-    print(path, ": ", result.file_count, " files")
-    print("new: ", result.added_files)
-    print("replaced: ", result.replaced_files)
-)
-```
-
-**C#**
-```csharp
-PckPackageServer.Singleton.PackMounted += (path, result) =>
-{
-    GD.Print(path, ": ", result.FileCount, " files");
-    GD.Print("new: ", result.AddedFiles);
-    GD.Print("replaced: ", result.ReplacedFiles);
-};
-```
 
 **C++ (GDExtension)**
 ```cpp
@@ -57,10 +39,6 @@ void MyNode::_on_pack_mounted(const String &p_path, const Ref<PCKMountResult> &p
 	UtilityFunctions::print("new: ", p_result->get_added_files());
 }
 ```
-
-## Tutorials
-
-- [Guide: PCK-Packages](PCK-Packages#see-what-a-pack-brought)
 
 ## Properties
 
@@ -124,3 +102,28 @@ Files that existed before and now come from this pack. Only set when mounting.
 - `PackedStringArray get_restored_files()`
 
 Only set when unmounting: files that are served again by an earlier pack, or that the unmounted pack had removed.
+
+## Example
+
+**GDScript**
+```gdscript
+PCKPackageServer.pack_mounted.connect(func(path, result):
+    print(path, ": ", result.file_count, " files")
+    print("new: ", result.added_files)
+    print("replaced: ", result.replaced_files)
+)
+```
+
+**C#**
+```csharp
+PckPackageServer.Singleton.PackMounted += (path, result) =>
+{
+    GD.Print(path, ": ", result.FileCount, " files");
+    GD.Print("new: ", result.AddedFiles);
+    GD.Print("replaced: ", result.ReplacedFiles);
+};
+```
+
+## Guides
+
+- [Guide: PCK-Packages](PCK-Packages#see-what-a-pack-brought)

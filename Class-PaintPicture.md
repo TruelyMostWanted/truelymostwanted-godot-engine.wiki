@@ -15,25 +15,26 @@ A picture made of layers.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [layers_changed()](#layers_changed)<br>
-&emsp;5.2\. [region_changed(region: `Rect2i`)](#region_changedregion-rect2i)<br>
-6\. [Constants](#constants)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [add_layer](#add_layer)<br>
-&emsp;7.2\. [create](#create)<br>
-&emsp;7.3\. [create_from_image](#create_from_image)<br>
-&emsp;7.4\. [get_image](#get_image)<br>
-&emsp;7.5\. [get_layer](#get_layer)<br>
-&emsp;7.6\. [get_layer_count](#get_layer_count)<br>
-&emsp;7.7\. [get_size](#get_size)<br>
-&emsp;7.8\. [merge_all_layers](#merge_all_layers)<br>
-&emsp;7.9\. [merge_layer_down](#merge_layer_down)<br>
-&emsp;7.10\. [move_layer](#move_layer)<br>
-&emsp;7.11\. [remove_layer](#remove_layer)<br>
-8\. [Decisions](#decisions)
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+&emsp;4.1\. [layers_changed()](#layers_changed)<br>
+&emsp;4.2\. [region_changed(region: `Rect2i`)](#region_changedregion-rect2i)<br>
+5\. [Constants](#constants)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [add_layer](#add_layer)<br>
+&emsp;6.2\. [create](#create)<br>
+&emsp;6.3\. [create_from_image](#create_from_image)<br>
+&emsp;6.4\. [get_image](#get_image)<br>
+&emsp;6.5\. [get_layer](#get_layer)<br>
+&emsp;6.6\. [get_layer_count](#get_layer_count)<br>
+&emsp;6.7\. [get_size](#get_size)<br>
+&emsp;6.8\. [merge_all_layers](#merge_all_layers)<br>
+&emsp;6.9\. [merge_layer_down](#merge_layer_down)<br>
+&emsp;6.10\. [move_layer](#move_layer)<br>
+&emsp;6.11\. [remove_layer](#remove_layer)<br>
+7\. [Decisions](#decisions)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -55,26 +56,6 @@ Create a picture, give it to a [DrawableTexture2D](Class-DrawableTexture2D) or t
 - **Damaged file:** a layer without pixels, of another size than the lowest one, or beyond the 16th is left out, with an error in the console.
 
 It works without graphics, on all platforms and on the web. Change a picture from one thread at a time.
-
-**GDScript**
-```gdscript
-var picture := PaintPicture.create(Vector2i(512, 512), Color.STEEL_BLUE)
-var scratches := picture.add_layer()
-scratches.resource_name = "Scratches"
-picture.get_image().save_png("user://shield.png")
-```
-
-**C#**
-```csharp
-var picture = PaintPicture.Create(size: new Vector2I(x: 512, y: 512), backgroundColor: Colors.SteelBlue);
-PaintLayer scratches = picture.AddLayer();
-scratches.ResourceName = "Scratches";
-picture.GetImage().SavePng(path: "user://shield.png");
-```
-
-## Tutorials
-
-- [Paint-On-Textures](Paint-On-Textures)
 
 ## Methods
 
@@ -173,3 +154,25 @@ Removes a layer. On invalid input: a wrong index, or the last layer that is left
 | Why does `new()` not give a usable picture? | A picture needs a size. `create()` asks for it. (decided by the agent, 2026-12-20) | `PaintPicture.create(Vector2i(64, 64))` |
 | Can the size change later? | Not in this version. Make a new picture from a resized image. (decided by the agent, 2026-12-20) | `PaintPicture.create_from_image(resized_image)` |
 | Which layer is number 0? | The lowest one. Nodes in a scene are drawn in that order too. (decided by the agent, 2026-12-20) | `picture.get_layer(0)` is the background. |
+
+## Example
+
+**GDScript**
+```gdscript
+var picture := PaintPicture.create(Vector2i(512, 512), Color.STEEL_BLUE)
+var scratches := picture.add_layer()
+scratches.resource_name = "Scratches"
+picture.get_image().save_png("user://shield.png")
+```
+
+**C#**
+```csharp
+var picture = PaintPicture.Create(size: new Vector2I(x: 512, y: 512), backgroundColor: Colors.SteelBlue);
+PaintLayer scratches = picture.AddLayer();
+scratches.ResourceName = "Scratches";
+picture.GetImage().SavePng(path: "user://shield.png");
+```
+
+## Guides
+
+- [Paint-On-Textures](Paint-On-Textures)

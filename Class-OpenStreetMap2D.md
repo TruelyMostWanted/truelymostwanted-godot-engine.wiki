@@ -15,24 +15,25 @@ Shows a map of a real place in a 2D scene.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Enumerations](#enumerations)<br>
-&emsp;6.1\. [enum ColorCategory](#enum-colorcategory)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [attribution_visible](#attribution_visible)<br>
-&emsp;7.2\. [map](#map)<br>
-&emsp;7.3\. [pixels_per_meter](#pixels_per_meter)<br>
-&emsp;7.4\. [style](#style)<br>
-8\. [Method Descriptions](#method-descriptions)<br>
-&emsp;8.1\. [clear_color_override](#clear_color_override)<br>
-&emsp;8.2\. [get_category_color](#get_category_color)<br>
-&emsp;8.3\. [global_to_map](#global_to_map)<br>
-&emsp;8.4\. [has_color_override](#has_color_override)<br>
-&emsp;8.5\. [map_to_global](#map_to_global)<br>
-&emsp;8.6\. [set_color_override](#set_color_override)<br>
-9\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Enumerations](#enumerations)<br>
+&emsp;5.1\. [enum ColorCategory](#enum-colorcategory)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [attribution_visible](#attribution_visible)<br>
+&emsp;6.2\. [map](#map)<br>
+&emsp;6.3\. [pixels_per_meter](#pixels_per_meter)<br>
+&emsp;6.4\. [style](#style)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [clear_color_override](#clear_color_override)<br>
+&emsp;7.2\. [get_category_color](#get_category_color)<br>
+&emsp;7.3\. [global_to_map](#global_to_map)<br>
+&emsp;7.4\. [has_color_override](#has_color_override)<br>
+&emsp;7.5\. [map_to_global](#map_to_global)<br>
+&emsp;7.6\. [set_color_override](#set_color_override)<br>
+8\. [Decisions](#decisions)<br>
+9\. [Example](#example)<br>
+10\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -58,40 +59,12 @@ Add the node and drag a map file onto `map`. Use a [Camera2D](https://docs.godot
 
 Set its properties from the main thread only. It works the same on all platforms and on the web, with every renderer. It never uses the internet.
 
-**GDScript**
-```gdscript
-@onready var city: OpenStreetMap2D = $City
-
-func _ready() -> void:
-	city.map = load("res://maps/liechtenstein.osm.pbf")
-	city.pixels_per_meter = 8.0
-	city.set_color_override(OpenStreetMap2D.COLOR_CATEGORY_WATER, Color.TEAL)
-	$Car.global_position = city.map_to_global(city.map.get_position(47.1407, 9.5219))
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    var city = GetNode<OpenStreetMap2D>(path: "City");
-    city.Map = GD.Load<OpenStreetMap>(path: "res://maps/liechtenstein.osm.pbf");
-    city.PixelsPerMeter = 8.0f;
-    city.SetColorOverride(category: OpenStreetMap2D.ColorCategory.Water, color: Colors.Teal);
-    Vector2 townHall = city.Map.GetPosition(latitude: 47.1407, longitude: 9.5219);
-    GetNode<Node2D>(path: "Car").GlobalPosition = city.MapToGlobal(mapPosition: townHall);
-}
-```
-
 The Scene dock shows a warning at the node in these cases:
 
 | Warning | Why |
 |---|---|
 | No `map` | Nothing is drawn. |
 | A map without features | Often the center is in a place the file does not have. |
-
-## Tutorials
-
-- [City maps](City-Maps)
 
 ## Properties
 
@@ -206,3 +179,33 @@ An alpha of 0 hides the fill, but not the edge. To leave something out completel
 | Why is the credit on from the start? | A forgotten credit breaks the license of the data. Nobody should need to know that first. (decided by the agent, 2026-12-20) | `city.attribution_visible = false` |
 | Why no control that the player moves and zooms? | It is a feature of its own. A `Control` with `clip_contents` and a few lines do the same for now. (decided by the agent, 2026-12-20) | `$Panel/City.position += event.relative` |
 | Why are houses not solid? | Not every game needs it, and thousands of shapes cost time. The guide makes them where they are needed. (decided by the agent, 2026-12-20) | `polygon.polygon = city.map.get_feature_points(index)` |
+
+## Example
+
+**GDScript**
+```gdscript
+@onready var city: OpenStreetMap2D = $City
+
+func _ready() -> void:
+	city.map = load("res://maps/liechtenstein.osm.pbf")
+	city.pixels_per_meter = 8.0
+	city.set_color_override(OpenStreetMap2D.COLOR_CATEGORY_WATER, Color.TEAL)
+	$Car.global_position = city.map_to_global(city.map.get_position(47.1407, 9.5219))
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    var city = GetNode<OpenStreetMap2D>(path: "City");
+    city.Map = GD.Load<OpenStreetMap>(path: "res://maps/liechtenstein.osm.pbf");
+    city.PixelsPerMeter = 8.0f;
+    city.SetColorOverride(category: OpenStreetMap2D.ColorCategory.Water, color: Colors.Teal);
+    Vector2 townHall = city.Map.GetPosition(latitude: 47.1407, longitude: 9.5219);
+    GetNode<Node2D>(path: "Car").GlobalPosition = city.MapToGlobal(mapPosition: townHall);
+}
+```
+
+## Guides
+
+- [City maps](City-Maps)

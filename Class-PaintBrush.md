@@ -15,15 +15,16 @@ How a brush looks: size, hardness, opacity and shape.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [hardness](#hardness)<br>
-&emsp;5.2\. [opacity](#opacity)<br>
-&emsp;5.3\. [size](#size)<br>
-&emsp;5.4\. [spacing](#spacing)<br>
-&emsp;5.5\. [tip](#tip)<br>
-6\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [hardness](#hardness)<br>
+&emsp;4.2\. [opacity](#opacity)<br>
+&emsp;4.3\. [size](#size)<br>
+&emsp;4.4\. [spacing](#spacing)<br>
+&emsp;4.5\. [tip](#tip)<br>
+5\. [Decisions](#decisions)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -43,28 +44,6 @@ Create a brush once and use it for many strokes, or save it as a `.tres` file an
 - **Pixel art:** a size of 1 and a hardness of 1 change exactly one pixel per dab.
 
 A brush is only data. It works without graphics, on all platforms and on the web.
-
-**GDScript**
-```gdscript
-var brush := PaintBrush.new()
-brush.size = 12
-brush.hardness = 0.8
-brush.opacity = 0.75
-layer.draw_stroke([Vector2(20, 60), Vector2(80, 40)], Color.RED, brush)
-```
-
-**C#**
-```csharp
-var brush = new PaintBrush();
-brush.Size = 12;
-brush.Hardness = 0.8f;
-brush.Opacity = 0.75f;
-layer.DrawStroke(points: new[] { new Vector2(x: 20, y: 60), new Vector2(x: 80, y: 40) }, color: Colors.Red, brush: brush);
-```
-
-## Tutorials
-
-- [Paint-On-Textures](Paint-On-Textures)
 
 ## Properties
 
@@ -120,3 +99,27 @@ Picture whose transparency is the shape of the brush. It is scaled to `size` and
 | Does a tip keep its own colors? | No, only its shape counts. Stamps in full color may come later. (decided by the agent, 2026-12-20) | `brush.tip = preload("res://grass_tip.png")` |
 | Is the color part of the brush? | No. A player changes the color often and keeps the brush. (decided by the agent, 2026-12-20) | `canvas.color = Color.RED` |
 | Is the eraser a kind of brush? | No, it is a tool and uses the same brush. (decided by the agent, 2026-12-20) | `layer.erase_stroke(points, brush)` |
+
+## Example
+
+**GDScript**
+```gdscript
+var brush := PaintBrush.new()
+brush.size = 12
+brush.hardness = 0.8
+brush.opacity = 0.75
+layer.draw_stroke([Vector2(20, 60), Vector2(80, 40)], Color.RED, brush)
+```
+
+**C#**
+```csharp
+var brush = new PaintBrush();
+brush.Size = 12;
+brush.Hardness = 0.8f;
+brush.Opacity = 0.75f;
+layer.DrawStroke(points: new[] { new Vector2(x: 20, y: 60), new Vector2(x: 80, y: 40) }, color: Colors.Red, brush: brush);
+```
+
+## Guides
+
+- [Paint-On-Textures](Paint-On-Textures)

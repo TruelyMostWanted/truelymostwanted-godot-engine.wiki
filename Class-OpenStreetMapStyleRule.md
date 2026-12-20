@@ -15,17 +15,18 @@ Color and width of one kind of street or area.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [color](#color)<br>
-&emsp;5.2\. [min_pixels_per_meter](#min_pixels_per_meter)<br>
-&emsp;5.3\. [outline_color](#outline_color)<br>
-&emsp;5.4\. [outline_width](#outline_width)<br>
-&emsp;5.5\. [tag_key](#tag_key)<br>
-&emsp;5.6\. [tag_values](#tag_values)<br>
-&emsp;5.7\. [width](#width)<br>
-6\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [color](#color)<br>
+&emsp;4.2\. [min_pixels_per_meter](#min_pixels_per_meter)<br>
+&emsp;4.3\. [outline_color](#outline_color)<br>
+&emsp;4.4\. [outline_width](#outline_width)<br>
+&emsp;4.5\. [tag_key](#tag_key)<br>
+&emsp;4.6\. [tag_values](#tag_values)<br>
+&emsp;4.7\. [width](#width)<br>
+5\. [Decisions](#decisions)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -43,32 +44,6 @@ A rule looks at one tag. `tag_key` = `highway` with `tag_values` = `primary`, `s
 - **Hide something:** remove its rule, or give an exception the color `Color.TRANSPARENT` and no outline.
 
 Change it from the main thread only. It works the same on all platforms and on the web.
-
-**GDScript**
-```gdscript
-var footway := OpenStreetMapStyleRule.new()
-footway.tag_key = "highway"
-footway.tag_values = ["footway", "path", "steps"]
-footway.color = Color.SANDY_BROWN
-footway.width = 1.5
-footway.min_pixels_per_meter = 1.0
-```
-
-**C#**
-```csharp
-var footway = new OpenStreetMapStyleRule
-{
-    TagKey = "highway",
-    TagValues = ["footway", "path", "steps"],
-    Color = Colors.SandyBrown,
-    Width = 1.5f,
-    MinPixelsPerMeter = 1.0f,
-};
-```
-
-## Tutorials
-
-- [City maps](City-Maps)
 
 ## Properties
 
@@ -125,3 +100,31 @@ The width of a line in meters, without its edge. Areas do not use it. On invalid
 |---|---|---|
 | Why meters and not pixels? | Cars, houses and streets keep their proportions. A map that is seen from far away can use a second style with wider streets. (decided by the agent, 2026-12-20) | `rule.width = 9.0` |
 | Why texts for the kinds and no enum? | There are thousands of values, and they change. The list belongs to OpenStreetMap. (decided by the agent, 2026-12-20) | `rule.tag_values = ["residential"]` |
+
+## Example
+
+**GDScript**
+```gdscript
+var footway := OpenStreetMapStyleRule.new()
+footway.tag_key = "highway"
+footway.tag_values = ["footway", "path", "steps"]
+footway.color = Color.SANDY_BROWN
+footway.width = 1.5
+footway.min_pixels_per_meter = 1.0
+```
+
+**C#**
+```csharp
+var footway = new OpenStreetMapStyleRule
+{
+    TagKey = "highway",
+    TagValues = ["footway", "path", "steps"],
+    Color = Colors.SandyBrown,
+    Width = 1.5f,
+    MinPixelsPerMeter = 1.0f,
+};
+```
+
+## Guides
+
+- [City maps](City-Maps)
