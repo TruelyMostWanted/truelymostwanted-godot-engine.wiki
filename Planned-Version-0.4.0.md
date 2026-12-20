@@ -323,7 +323,7 @@ Record the picture of the game as GIF and as WebM. The encoder for WebM is in th
 
 ### Add info overlays to screenshots (version, date, system info)
 
-**State:** ⚪ Idea · **Issue:** [#959](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/959)
+**State:** 🔵 Frozen · **Guide:** [Screenshot Overlays](Screenshot-Overlays) · **Issue:** [#959](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/959)
 
 Extend the [screenshot server](Screenshots) with "ScreenshotOptions" in the project settings: engine version, date, time, system info, tick, monitoring info and more. A setting decides where it is drawn (corner, anchor preset). This is the base of a "Report a problem" feature.
 
