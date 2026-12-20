@@ -67,11 +67,11 @@ public partial class BuildStreamingPack : EditorScript
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Error` | [build](#build)(preset: `EditorExportPreset`, source_folder: `String`, target_path: `String`, debug: `bool` = `false`) static |
-| `String` | [get_pack_path](#get_pack_path)(export_path: `String`, pack_file: `String`) static |
-| `PCKPackage` | [make_description](#make_description)(source_folder: `String`) static |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `Error` | [build](#build)(preset: `EditorExportPreset`, source_folder: `String`, target_path: `String`, debug: `bool` = `false`) static |
+| 0.1.0 | `String` | [get_pack_path](#get_pack_path)(export_path: `String`, pack_file: `String`) static |
+| 0.1.0 | `PCKPackage` | [make_description](#make_description)(source_folder: `String`) static |
 
 ## Method Descriptions
 

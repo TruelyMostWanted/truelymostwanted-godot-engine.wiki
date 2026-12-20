@@ -86,20 +86,20 @@ Times are playback times: the times of the segments plus [`Subtitle.time_offset`
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `Subtitle` | [subtitle](#subtitle) |  |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `Subtitle` | [subtitle](#subtitle) |  |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `SubtitleSegment[]` | [get_active_segments](#get_active_segments)() const |
-| `SubtitleSegment` | [get_current_segment](#get_current_segment)() const |
-| `float` | [get_time](#get_time)() const |
-| `void` | [reset](#reset)() |
-| `void` | [seek](#seek)(time: `float`) |
-| `void` | [update](#update)(time: `float`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `SubtitleSegment[]` | [get_active_segments](#get_active_segments)() const |
+| 0.1.0 | `SubtitleSegment` | [get_current_segment](#get_current_segment)() const |
+| 0.1.0 | `float` | [get_time](#get_time)() const |
+| 0.1.0 | `void` | [reset](#reset)() |
+| 0.1.0 | `void` | [seek](#seek)(time: `float`) |
+| 0.1.0 | `void` | [update](#update)(time: `float`) |
 
 ## Signals
 

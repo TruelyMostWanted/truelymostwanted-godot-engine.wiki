@@ -77,23 +77,23 @@ The player connects to [`AudioStreamPlayer.playing_changed`](Class-AudioStreamPl
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `bool` | [autoplay](#autoplay) | `false` |
-| `Subtitle` | [subtitle](#subtitle) |  |
-| `NodePath` | [sync_node](#sync_node) | `NodePath("")` |
-| `float` | [time_offset](#time_offset) | `0.0` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `bool` | [autoplay](#autoplay) | `false` |
+| 0.1.0 | `Subtitle` | [subtitle](#subtitle) |  |
+| 0.1.0 | `NodePath` | [sync_node](#sync_node) | `NodePath("")` |
+| 0.1.0 | `float` | [time_offset](#time_offset) | `0.0` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `SubtitlePlayback` | [get_playback](#get_playback)() const |
-| `float` | [get_playback_position](#get_playback_position)() const |
-| `bool` | [is_playing](#is_playing)() const |
-| `void` | [play](#play)(from_position: `float` = `0.0`) |
-| `void` | [seek](#seek)(position: `float`) |
-| `void` | [stop](#stop)() |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `SubtitlePlayback` | [get_playback](#get_playback)() const |
+| 0.1.0 | `float` | [get_playback_position](#get_playback_position)() const |
+| 0.1.0 | `bool` | [is_playing](#is_playing)() const |
+| 0.1.0 | `void` | [play](#play)(from_position: `float` = `0.0`) |
+| 0.1.0 | `void` | [seek](#seek)(position: `float`) |
+| 0.1.0 | `void` | [stop](#stop)() |
 
 ## Signals
 

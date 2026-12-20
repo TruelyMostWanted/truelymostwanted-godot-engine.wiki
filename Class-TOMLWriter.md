@@ -42,12 +42,12 @@ writer.Close();
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| `int` (Error) | [close](#close)() |
-| `TOMLWriter` | [open](#open)(path: String, options: TOMLOptions = null) static |
-| `int` (Error) | [write_record](#write_record)(record: Variant) |
-| `int` (Error) | [write_records](#write_records)(records: Array) |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.0 | `int` (Error) | [close](#close)() |
+| 0.3.0 | `TOMLWriter` | [open](#open)(path: String, options: TOMLOptions = null) static |
+| 0.3.0 | `int` (Error) | [write_record](#write_record)(record: Variant) |
+| 0.3.0 | `int` (Error) | [write_records](#write_records)(records: Array) |
 
 ## Method descriptions
 

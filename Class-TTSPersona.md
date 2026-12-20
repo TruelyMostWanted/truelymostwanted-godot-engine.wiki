@@ -57,15 +57,15 @@ TtsServer.Speak("Once upon a time...", narrator);
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `bool` | [interrupt](#interrupt) | `false` |
-| `String` | [language](#language) | `""` |
-| `StringName` | [persona_name](#persona_name) | `&""` |
-| `float` | [pitch](#pitch) | `1.0` |
-| `float` | [rate](#rate) | `1.0` |
-| `String` | [voice](#voice) | `""` |
-| `int` | [volume](#volume) | `50` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `bool` | [interrupt](#interrupt) | `false` |
+| 0.1.0 | `String` | [language](#language) | `""` |
+| 0.1.0 | `StringName` | [persona_name](#persona_name) | `&""` |
+| 0.1.0 | `float` | [pitch](#pitch) | `1.0` |
+| 0.1.0 | `float` | [rate](#rate) | `1.0` |
+| 0.1.0 | `String` | [voice](#voice) | `""` |
+| 0.1.0 | `int` | [volume](#volume) | `50` |
 
 ## Property Descriptions
 

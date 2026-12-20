@@ -56,23 +56,23 @@ TTSPersonaSettingsServer::get_singleton()->add_record(scout);
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `bool` | [default](#default) | `false` |
-| `bool` | [interrupt](#interrupt) | `false` |
-| `String` | [language](#language) | `""` |
-| `StringName` | [persona_name](#persona_name) | `&""` |
-| `float` | [pitch](#pitch) | `1.0` |
-| `float` | [rate](#rate) | `1.0` |
-| `String` | [voice](#voice) | `""` |
-| `int` | [volume](#volume) | `50` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.0 | `bool` | [default](#default) | `false` |
+| 0.3.0 | `bool` | [interrupt](#interrupt) | `false` |
+| 0.3.0 | `String` | [language](#language) | `""` |
+| 0.3.0 | `StringName` | [persona_name](#persona_name) | `&""` |
+| 0.3.0 | `float` | [pitch](#pitch) | `1.0` |
+| 0.3.0 | `float` | [rate](#rate) | `1.0` |
+| 0.3.0 | `String` | [voice](#voice) | `""` |
+| 0.3.0 | `int` | [volume](#volume) | `50` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [copy_from_persona](#copy_from_persona)(persona: `TTSPersona`) |
-| `TTSPersona` | [to_persona](#to_persona)() const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.3.0 | `void` | [copy_from_persona](#copy_from_persona)(persona: `TTSPersona`) |
+| 0.3.0 | `TTSPersona` | [to_persona](#to_persona)() const |
 
 ## Property Descriptions
 

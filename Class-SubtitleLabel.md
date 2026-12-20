@@ -75,27 +75,27 @@ public override void _Ready()
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `Node.AutoTranslateMode` | [auto_translate_mode](#auto_translate_mode) | `2` |
-| `bool` | [bbcode_enabled](#bbcode_enabled) | `true` |
-| `bool` | [fit_content](#fit_content) | `true` |
-| `bool` | [follow_accessibility_settings](#follow_accessibility_settings) | `true` |
-| `int` | [font_size](#font_size) | `32` |
-| `HorizontalAlignment` | [horizontal_alignment](#horizontal_alignment) | `1` |
-| `Control.MouseFilter` | [mouse_filter](#mouse_filter) | `2` |
-| `NodePath` | [player](#player) | `NodePath("")` |
-| `StringName` | [preview_speaker](#preview_speaker) | `&"Speaker"` |
-| `String` | [preview_text](#preview_text) | `"The subtitle line appears here."` |
-| `bool` | [show_speaker_names](#show_speaker_names) | `true` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.2.2 | `Node.AutoTranslateMode` | [auto_translate_mode](#auto_translate_mode) | `2` |
+| 0.2.2 | `bool` | [bbcode_enabled](#bbcode_enabled) | `true` |
+| 0.2.2 | `bool` | [fit_content](#fit_content) | `true` |
+| 0.2.2 | `bool` | [follow_accessibility_settings](#follow_accessibility_settings) | `true` |
+| 0.2.2 | `int` | [font_size](#font_size) | `32` |
+| 0.2.2 | `HorizontalAlignment` | [horizontal_alignment](#horizontal_alignment) | `1` |
+| 0.2.2 | `Control.MouseFilter` | [mouse_filter](#mouse_filter) | `2` |
+| 0.2.2 | `NodePath` | [player](#player) | `NodePath("")` |
+| 0.2.2 | `StringName` | [preview_speaker](#preview_speaker) | `&"Speaker"` |
+| 0.2.2 | `String` | [preview_text](#preview_text) | `"The subtitle line appears here."` |
+| 0.2.2 | `bool` | [show_speaker_names](#show_speaker_names) | `true` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `int` | [get_display_font_size](#get_display_font_size)() const |
-| `String` | [get_subtitle_text](#get_subtitle_text)() const |
-| `void` | [refresh](#refresh)() |
+| Version | Return | Signature |
+|---|---|---|
+| 0.2.2 | `int` | [get_display_font_size](#get_display_font_size)() const |
+| 0.2.2 | `String` | [get_subtitle_text](#get_subtitle_text)() const |
+| 0.2.2 | `void` | [refresh](#refresh)() |
 
 ## Property Descriptions
 

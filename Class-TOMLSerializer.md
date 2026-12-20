@@ -46,13 +46,13 @@ See [TOML](TOML).
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| `LoadRequest` | [request_serialize_to_file](#request_serialize_to_file)(path: String, value: Variant, options: TOMLOptions = null) static |
-| `String` | [serialize](#serialize)(value: Variant, options: TOMLOptions = null) static |
-| `int` | [serialize_to_file](#serialize_to_file)(path: String, value: Variant, options: TOMLOptions = null) static |
-| `DataResult` | [try_serialize](#try_serialize)(value: Variant, options: TOMLOptions = null) static |
-| `DataResult` | [try_serialize_to_file](#try_serialize_to_file)(path: String, value: Variant, options: TOMLOptions = null) static |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.3 | `LoadRequest` | [request_serialize_to_file](#request_serialize_to_file)(path: String, value: Variant, options: TOMLOptions = null) static |
+| 0.3.3 | `String` | [serialize](#serialize)(value: Variant, options: TOMLOptions = null) static |
+| 0.3.3 | `int` | [serialize_to_file](#serialize_to_file)(path: String, value: Variant, options: TOMLOptions = null) static |
+| 0.3.3 | `DataResult` | [try_serialize](#try_serialize)(value: Variant, options: TOMLOptions = null) static |
+| 0.3.3 | `DataResult` | [try_serialize_to_file](#try_serialize_to_file)(path: String, value: Variant, options: TOMLOptions = null) static |
 
 ## Method descriptions
 

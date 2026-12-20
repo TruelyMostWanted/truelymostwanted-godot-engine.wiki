@@ -88,32 +88,32 @@ if (ResourceLoader::get_singleton()->exists("sysfont://Consolas")) {
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `bool` | [allow_system_fallback](#allow_system_fallback) | `true` |
-| `TextServer.FontAntialiasing` | [antialiasing](#antialiasing) | `1` |
-| `bool` | [disable_embedded_bitmaps](#disable_embedded_bitmaps) | `true` |
-| `bool` | [font_italic](#font_italic) | `false` |
-| `PackedStringArray` | [font_names](#font_names) | `PackedStringArray()` |
-| `int` | [font_stretch](#font_stretch) | `100` |
-| `int` | [font_weight](#font_weight) | `400` |
-| `bool` | [force_autohinter](#force_autohinter) | `false` |
-| `bool` | [generate_mipmaps](#generate_mipmaps) | `false` |
-| `TextServer.Hinting` | [hinting](#hinting) | `1` |
-| `bool` | [keep_rounding_remainders](#keep_rounding_remainders) | `true` |
-| `bool` | [modulate_color_glyphs](#modulate_color_glyphs) | `false` |
-| `int` | [msdf_pixel_range](#msdf_pixel_range) | `16` |
-| `int` | [msdf_size](#msdf_size) | `48` |
-| `bool` | [multichannel_signed_distance_field](#multichannel_signed_distance_field) | `false` |
-| `float` | [oversampling](#oversampling) | `0.0` |
-| `TextServer.SubpixelPositioning` | [subpixel_positioning](#subpixel_positioning) | `1` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| Godot | `bool` | [allow_system_fallback](#allow_system_fallback) | `true` |
+| Godot | `TextServer.FontAntialiasing` | [antialiasing](#antialiasing) | `1` |
+| Godot | `bool` | [disable_embedded_bitmaps](#disable_embedded_bitmaps) | `true` |
+| Godot | `bool` | [font_italic](#font_italic) | `false` |
+| Godot | `PackedStringArray` | [font_names](#font_names) | `PackedStringArray()` |
+| Godot | `int` | [font_stretch](#font_stretch) | `100` |
+| Godot | `int` | [font_weight](#font_weight) | `400` |
+| Godot | `bool` | [force_autohinter](#force_autohinter) | `false` |
+| Godot | `bool` | [generate_mipmaps](#generate_mipmaps) | `false` |
+| Godot | `TextServer.Hinting` | [hinting](#hinting) | `1` |
+| Godot | `bool` | [keep_rounding_remainders](#keep_rounding_remainders) | `true` |
+| Godot | `bool` | [modulate_color_glyphs](#modulate_color_glyphs) | `false` |
+| Godot | `int` | [msdf_pixel_range](#msdf_pixel_range) | `16` |
+| Godot | `int` | [msdf_size](#msdf_size) | `48` |
+| Godot | `bool` | [multichannel_signed_distance_field](#multichannel_signed_distance_field) | `false` |
+| Godot | `float` | [oversampling](#oversampling) | `0.0` |
+| Godot | `TextServer.SubpixelPositioning` | [subpixel_positioning](#subpixel_positioning) | `1` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `SystemFont` | [find](#find)(name: `String`, weight: `int` = `400`, italic: `bool` = `false`, stretch: `int` = `100`) static |
-| `SystemFont` | [find_first](#find_first)(names: `PackedStringArray`, weight: `int` = `400`, italic: `bool` = `false`, stretch: `int` = `100`) static |
+| Version | Return | Signature |
+|---|---|---|
+| 0.2.0 | `SystemFont` | [find](#find)(name: `String`, weight: `int` = `400`, italic: `bool` = `false`, stretch: `int` = `100`) static |
+| 0.2.0 | `SystemFont` | [find_first](#find_first)(names: `PackedStringArray`, weight: `int` = `400`, italic: `bool` = `false`, stretch: `int` = `100`) static |
 
 ## Property Descriptions
 

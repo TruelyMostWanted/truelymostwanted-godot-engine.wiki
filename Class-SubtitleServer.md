@@ -97,32 +97,32 @@ public override void _Ready()
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `bool` | [captions_enabled](#captions_enabled) |  |
-| `bool` | [enabled](#enabled) |  |
-| [DialogueSpeakers](Class-DialogueSpeakers) | [speakers](#speakers) |  |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `bool` | [captions_enabled](#captions_enabled) |  |
+| 0.1.0 | `bool` | [enabled](#enabled) |  |
+| 0.1.0 | [DialogueSpeakers](Class-DialogueSpeakers) | [speakers](#speakers) |  |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `SubtitleSegment[]` | [get_active_segments](#get_active_segments)(track_id: `int`) const |
-| `String` | [get_display_speaker](#get_display_speaker)(subtitle: `Subtitle`, segment: `SubtitleSegment`) const |
-| `String` | [get_display_text](#get_display_text)(subtitle: `Subtitle`, segment: `SubtitleSegment`, bbcode: `bool` = `false`) const |
-| `PackedInt32Array` | [get_track_ids](#get_track_ids)() const |
-| `Subtitle` | [get_track_subtitle](#get_track_subtitle)(track_id: `int`) const |
-| `String` | [get_track_text](#get_track_text)(track_id: `int`) const |
-| `float` | [get_track_time](#get_track_time)(track_id: `int`) const |
-| `bool` | [is_paused](#is_paused)(track_id: `int`) const |
-| `bool` | [is_playing](#is_playing)(track_id: `int`) const |
-| `void` | [load_project_speakers](#load_project_speakers)() |
-| `void` | [pause](#pause)(track_id: `int`) |
-| `int` | [play](#play)(subtitle: `Subtitle`, time_source: `Callable` = `Callable()`, from_time: `float` = `0.0`) |
-| `void` | [resume](#resume)(track_id: `int`) |
-| `void` | [seek](#seek)(track_id: `int`, time: `float`) |
-| `void` | [stop](#stop)(track_id: `int`) |
-| `void` | [stop_all](#stop_all)() |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `SubtitleSegment[]` | [get_active_segments](#get_active_segments)(track_id: `int`) const |
+| 0.1.0 | `String` | [get_display_speaker](#get_display_speaker)(subtitle: `Subtitle`, segment: `SubtitleSegment`) const |
+| 0.1.0 | `String` | [get_display_text](#get_display_text)(subtitle: `Subtitle`, segment: `SubtitleSegment`, bbcode: `bool` = `false`) const |
+| 0.1.0 | `PackedInt32Array` | [get_track_ids](#get_track_ids)() const |
+| 0.1.0 | `Subtitle` | [get_track_subtitle](#get_track_subtitle)(track_id: `int`) const |
+| 0.1.0 | `String` | [get_track_text](#get_track_text)(track_id: `int`) const |
+| 0.1.0 | `float` | [get_track_time](#get_track_time)(track_id: `int`) const |
+| 0.1.0 | `bool` | [is_paused](#is_paused)(track_id: `int`) const |
+| 0.1.0 | `bool` | [is_playing](#is_playing)(track_id: `int`) const |
+| 0.1.0 | `void` | [load_project_speakers](#load_project_speakers)() |
+| 0.1.0 | `void` | [pause](#pause)(track_id: `int`) |
+| 0.1.0 | `int` | [play](#play)(subtitle: `Subtitle`, time_source: `Callable` = `Callable()`, from_time: `float` = `0.0`) |
+| 0.1.0 | `void` | [resume](#resume)(track_id: `int`) |
+| 0.1.0 | `void` | [seek](#seek)(track_id: `int`, time: `float`) |
+| 0.1.0 | `void` | [stop](#stop)(track_id: `int`) |
+| 0.1.0 | `void` | [stop_all](#stop_all)() |
 
 ## Signals
 
@@ -176,9 +176,9 @@ Emitted by `play()` for the new track `track_id`, before its first segments.
 
 ## Constants
 
-| Constant | Value | Description |
-|---|---|---|
-| `INVALID_TRACK` | 0 | Returned by `play()` when no track could be started. Track IDs start at `1`. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `INVALID_TRACK` | 0 | Returned by `play()` when no track could be started. Track IDs start at `1`. |
 
 ## Property Descriptions
 

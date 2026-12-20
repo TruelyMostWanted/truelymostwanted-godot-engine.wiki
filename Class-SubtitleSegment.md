@@ -47,50 +47,50 @@ Times are segment times in seconds (`1.5` is 1500 ms). When a [Subtitle](Class-S
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `float` | [end_time](#end_time) | `0.0` |
-| `Kind` | [kind](#kind) | `0` |
-| `bool` | [off_screen](#off_screen) | `false` |
-| `Placement` | [placement](#placement) | `0` |
-| `StringName` | [speaker](#speaker) | `&""` |
-| `float` | [start_time](#start_time) | `0.0` |
-| `String` | [text](#text) | `""` |
-| `StringName` | [translation_context](#translation_context) | `&""` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `float` | [end_time](#end_time) | `0.0` |
+| 0.1.0 | `Kind` | [kind](#kind) | `0` |
+| 0.1.0 | `bool` | [off_screen](#off_screen) | `false` |
+| 0.1.0 | `Placement` | [placement](#placement) | `0` |
+| 0.1.0 | `StringName` | [speaker](#speaker) | `&""` |
+| 0.1.0 | `float` | [start_time](#start_time) | `0.0` |
+| 0.1.0 | `String` | [text](#text) | `""` |
+| 0.1.0 | `StringName` | [translation_context](#translation_context) | `&""` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `bool` | [contains_time](#contains_time)(time: `float`) const |
-| `float` | [get_duration](#get_duration)() const |
-| `bool` | [is_caption](#is_caption)() const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `bool` | [contains_time](#contains_time)(time: `float`) const |
+| 0.1.0 | `float` | [get_duration](#get_duration)() const |
+| 0.1.0 | `bool` | [is_caption](#is_caption)() const |
 
 ## Enumerations
 
 ### enum Kind
 
-| Constant | Value | Description |
-|---|---|---|
-| `KIND_DIALOG` | 0 | Spoken text of a character. |
-| `KIND_NARRATION` | 1 | A narrator. Shown in italics with BBCode. |
-| `KIND_SOUND` | 2 | A sound, for example `Applause` or `Door creaks`. Shown in brackets: `[Applause]`. |
-| `KIND_REACTION` | 3 | A sound a character makes, for example `laughs` or `sighs`. Shown in brackets. |
-| `KIND_MUSIC` | 4 | A description of music, for example `calm music`. Shown between music notes: `♪ calm music ♪`. |
-| `KIND_LYRICS` | 5 | Words of a song. Shown between music notes, line by line. |
-| `KIND_ON_SCREEN_TEXT` | 6 | Text that appears in the picture, for example a sign or a letter. |
-| `KIND_MAX` | 7 | Represents the size of the `Kind` enum. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `KIND_DIALOG` | 0 | Spoken text of a character. |
+| 0.1.0 | `KIND_NARRATION` | 1 | A narrator. Shown in italics with BBCode. |
+| 0.1.0 | `KIND_SOUND` | 2 | A sound, for example `Applause` or `Door creaks`. Shown in brackets: `[Applause]`. |
+| 0.1.0 | `KIND_REACTION` | 3 | A sound a character makes, for example `laughs` or `sighs`. Shown in brackets. |
+| 0.1.0 | `KIND_MUSIC` | 4 | A description of music, for example `calm music`. Shown between music notes: `♪ calm music ♪`. |
+| 0.1.0 | `KIND_LYRICS` | 5 | Words of a song. Shown between music notes, line by line. |
+| 0.1.0 | `KIND_ON_SCREEN_TEXT` | 6 | Text that appears in the picture, for example a sign or a letter. |
+| 0.1.0 | `KIND_MAX` | 7 | Represents the size of the `Kind` enum. |
 
 C#: `SubtitleSegment.KindEnum` (the enum has the suffix `Enum` because the property `Kind` has the same name).
 
 ### enum Placement
 
-| Constant | Value | Description |
-|---|---|---|
-| `PLACEMENT_AUTO` | 0 | The game decides, usually at the bottom. |
-| `PLACEMENT_BOTTOM` | 1 | At the bottom of the screen. |
-| `PLACEMENT_TOP` | 2 | At the top of the screen. |
-| `PLACEMENT_MAX` | 3 | Represents the size of the `Placement` enum. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `PLACEMENT_AUTO` | 0 | The game decides, usually at the bottom. |
+| 0.1.0 | `PLACEMENT_BOTTOM` | 1 | At the bottom of the screen. |
+| 0.1.0 | `PLACEMENT_TOP` | 2 | At the top of the screen. |
+| 0.1.0 | `PLACEMENT_MAX` | 3 | Represents the size of the `Placement` enum. |
 
 C#: `SubtitleSegment.PlacementEnum` (the enum has the suffix `Enum` because the property `Placement` has the same name).
 

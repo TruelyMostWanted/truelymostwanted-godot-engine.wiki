@@ -32,19 +32,19 @@ How a TOML file is written and read.
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `bool` | [blank_line](#blank_line) | `true` |
-| `bool` | [build_on_worker](#build_on_worker) | `false` |
-| `DataLayout` | [layout](#layout) | |
-| `DataMapperOptions` | [mapping](#mapping) | `null` |
-| `String` | [name](#name) | `""` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.3 | `bool` | [blank_line](#blank_line) | `true` |
+| 0.3.3 | `bool` | [build_on_worker](#build_on_worker) | `false` |
+| 0.3.3 | `DataLayout` | [layout](#layout) | |
+| 0.3.3 | `DataMapperOptions` | [mapping](#mapping) | `null` |
+| 0.3.3 | `String` | [name](#name) | `""` |
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| `TOMLOptions` | [create_from_project_settings](#create_from_project_settings)() static |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.3 | `TOMLOptions` | [create_from_project_settings](#create_from_project_settings)() static |
 
 ## Property descriptions
 

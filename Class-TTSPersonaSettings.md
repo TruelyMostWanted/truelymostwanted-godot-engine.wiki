@@ -44,9 +44,9 @@ for (int i = 0; i < personas.size(); i++) {
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `TTSPersonaSetting[]` | [personas](#personas) | `[]` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `TTSPersonaSetting[]` | [personas](#personas) | `[]` |
 
 ## Property Descriptions
 

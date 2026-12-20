@@ -84,52 +84,52 @@ voice.Play();
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `bool` | [auto_translate](#auto_translate) | `false` |
-| `String` | [language](#language) | `""` |
-| `SubtitleSegment[]` | [segments](#segments) | `[]` |
-| `float` | [time_offset](#time_offset) | `0.0` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `bool` | [auto_translate](#auto_translate) | `false` |
+| 0.1.0 | `String` | [language](#language) | `""` |
+| 0.1.0 | `SubtitleSegment[]` | [segments](#segments) | `[]` |
+| 0.1.0 | `float` | [time_offset](#time_offset) | `0.0` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [add_segment](#add_segment)(segment: `SubtitleSegment`) |
-| `void` | [clear_segments](#clear_segments)() |
-| `SubtitleSegment` | [find_segment_at](#find_segment_at)(time: `float`) const |
-| `float` | [get_end_time](#get_end_time)() const |
-| `SubtitleSegment` | [get_segment](#get_segment)(index: `int`) const |
-| `int` | [get_segment_count](#get_segment_count)() const |
-| `SubtitleSegment[]` | [get_segments_at](#get_segments_at)(time: `float`) const |
-| `float` | [get_start_time](#get_start_time)() const |
-| `PackedStringArray[]` | [get_translatable_strings](#get_translatable_strings)() const |
-| `Error` | [load_from_file](#load_from_file)(path: `String`) |
-| `Error` | [load_from_text](#load_from_text)(text: `String`, format: `Format`) |
-| `Error` | [merge_segments](#merge_segments)(index: `int`, count: `int` = `2`) |
-| `void` | [remove_segment](#remove_segment)(index: `int`) |
-| `Error` | [save_to_file](#save_to_file)(path: `String`) const |
-| `Error` | [set_from_data_table](#set_from_data_table)(table: `DataTable`) |
-| `void` | [shift_times](#shift_times)(seconds: `float`) |
-| `void` | [sort_segments](#sort_segments)() |
-| `int` | [split_segment](#split_segment)(index: `int`, time: `float`) |
-| `void` | [sync_times](#sync_times)(first_time: `float`, first_target: `float`, second_time: `float`, second_target: `float`) |
-| `DataTable` | [to_data_table](#to_data_table)() const |
-| `String` | [to_text](#to_text)(format: `Format`) const |
-| `SubtitleValidation` | [validate](#validate)(max_characters_per_second: `float` = `20.0`) const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `void` | [add_segment](#add_segment)(segment: `SubtitleSegment`) |
+| 0.1.0 | `void` | [clear_segments](#clear_segments)() |
+| 0.1.0 | `SubtitleSegment` | [find_segment_at](#find_segment_at)(time: `float`) const |
+| 0.1.0 | `float` | [get_end_time](#get_end_time)() const |
+| 0.1.0 | `SubtitleSegment` | [get_segment](#get_segment)(index: `int`) const |
+| 0.1.0 | `int` | [get_segment_count](#get_segment_count)() const |
+| 0.1.0 | `SubtitleSegment[]` | [get_segments_at](#get_segments_at)(time: `float`) const |
+| 0.1.0 | `float` | [get_start_time](#get_start_time)() const |
+| 0.1.0 | `PackedStringArray[]` | [get_translatable_strings](#get_translatable_strings)() const |
+| 0.1.0 | `Error` | [load_from_file](#load_from_file)(path: `String`) |
+| 0.1.0 | `Error` | [load_from_text](#load_from_text)(text: `String`, format: `Format`) |
+| 0.1.0 | `Error` | [merge_segments](#merge_segments)(index: `int`, count: `int` = `2`) |
+| 0.1.0 | `void` | [remove_segment](#remove_segment)(index: `int`) |
+| 0.1.0 | `Error` | [save_to_file](#save_to_file)(path: `String`) const |
+| 0.1.0 | `Error` | [set_from_data_table](#set_from_data_table)(table: `DataTable`) |
+| 0.1.0 | `void` | [shift_times](#shift_times)(seconds: `float`) |
+| 0.1.0 | `void` | [sort_segments](#sort_segments)() |
+| 0.1.0 | `int` | [split_segment](#split_segment)(index: `int`, time: `float`) |
+| 0.1.0 | `void` | [sync_times](#sync_times)(first_time: `float`, first_target: `float`, second_time: `float`, second_target: `float`) |
+| 0.1.0 | `DataTable` | [to_data_table](#to_data_table)() const |
+| 0.1.0 | `String` | [to_text](#to_text)(format: `Format`) const |
+| 0.1.0 | `SubtitleValidation` | [validate](#validate)(max_characters_per_second: `float` = `20.0`) const |
 
 ## Enumerations
 
 ### enum Format
 
-| Constant | Value | Description |
-|---|---|---|
-| `FORMAT_SRT` | 0 | SubRip (`.srt`) without formatting. |
-| `FORMAT_VTT` | 1 | WebVTT (`.vtt`): the web format (HTML5 video, YouTube, Vimeo). Speakers as `<v Name>`, top placement as the cue setting `line:0`. |
-| `FORMAT_TTML` | 2 | TTML / DFXP (`.ttml`, `.dfxp`): the XML format of broadcasters and streaming services. Reads clock times, frames (`ttp:frameRate`), offsets (`1.5s`, `1500ms`, `90f`, ticks) and `dur`; `xml:lang` becomes `language`. Off-screen as `tts:fontStyle="italic"`. |
-| `FORMAT_ASS` | 3 | Advanced SubStation Alpha (`.ass`; `.ssa` is read too, and written in the `.ass` dialect): the format of subtitle editors such as Aegisub. Speakers in the `Name` field, `{\i1}` for italics, `{\an8}` for the top; styles and other override tags are dropped. |
-| `FORMAT_SBV` | 4 | YouTube SBV (`.sbv`): times and text only. |
-| `FORMAT_MAX` | 5 | Represents the size of the `Format` enum. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `FORMAT_SRT` | 0 | SubRip (`.srt`) without formatting. |
+| 0.1.0 | `FORMAT_VTT` | 1 | WebVTT (`.vtt`): the web format (HTML5 video, YouTube, Vimeo). Speakers as `<v Name>`, top placement as the cue setting `line:0`. |
+| 0.1.0 | `FORMAT_TTML` | 2 | TTML / DFXP (`.ttml`, `.dfxp`): the XML format of broadcasters and streaming services. Reads clock times, frames (`ttp:frameRate`), offsets (`1.5s`, `1500ms`, `90f`, ticks) and `dur`; `xml:lang` becomes `language`. Off-screen as `tts:fontStyle="italic"`. |
+| 0.1.0 | `FORMAT_ASS` | 3 | Advanced SubStation Alpha (`.ass`; `.ssa` is read too, and written in the `.ass` dialect): the format of subtitle editors such as Aegisub. Speakers in the `Name` field, `{\i1}` for italics, `{\an8}` for the top; styles and other override tags are dropped. |
+| 0.1.0 | `FORMAT_SBV` | 4 | YouTube SBV (`.sbv`): times and text only. |
+| 0.1.0 | `FORMAT_MAX` | 5 | Represents the size of the `Format` enum. |
 
 ## Property Descriptions
 

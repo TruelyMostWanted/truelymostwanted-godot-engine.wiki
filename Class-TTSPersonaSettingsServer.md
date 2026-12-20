@@ -104,18 +104,18 @@ TTSServer::get_singleton()->speak_with_persona("Welcome!", "narrator");
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [add_persona](#add_persona)(persona: `TTSPersona`) |
-| `StringName` | [get_default_persona](#get_default_persona)() const |
-| `PackedStringArray` | [get_missing_voice_personas](#get_missing_voice_personas)() const |
-| `TTSPersona` | [get_persona](#get_persona)(name: `StringName`) const |
-| `PackedStringArray` | [get_persona_names](#get_persona_names)() const |
-| `Variant` | [get_persona_value](#get_persona_value)(name: `StringName`, property: `StringName`) const |
-| `bool` | [has_persona](#has_persona)(name: `StringName`) const |
-| `void` | [remove_persona](#remove_persona)(name: `StringName`) |
-| `void` | [set_default_persona](#set_default_persona)(name: `StringName`) |
-| `void` | [set_persona_value](#set_persona_value)(name: `StringName`, property: `StringName`, value: `Variant`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `void` | [add_persona](#add_persona)(persona: `TTSPersona`) |
+| 0.1.0 | `StringName` | [get_default_persona](#get_default_persona)() const |
+| 0.1.0 | `PackedStringArray` | [get_missing_voice_personas](#get_missing_voice_personas)() const |
+| 0.1.0 | `TTSPersona` | [get_persona](#get_persona)(name: `StringName`) const |
+| 0.1.0 | `PackedStringArray` | [get_persona_names](#get_persona_names)() const |
+| 0.1.0 | `Variant` | [get_persona_value](#get_persona_value)(name: `StringName`, property: `StringName`) const |
+| 0.1.0 | `bool` | [has_persona](#has_persona)(name: `StringName`) const |
+| 0.1.0 | `void` | [remove_persona](#remove_persona)(name: `StringName`) |
+| 0.1.0 | `void` | [set_default_persona](#set_default_persona)(name: `StringName`) |
+| 0.1.0 | `void` | [set_persona_value](#set_persona_value)(name: `StringName`, property: `StringName`, value: `Variant`) |
 
 ## Method Descriptions
 

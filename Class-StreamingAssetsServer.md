@@ -96,44 +96,44 @@ The settings need a restart: the location is resolved once. Debug builds and the
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `String` | [expand_template](#expand_template)(template: `String`, exe_name: `String`) static |
-| `String` | [get_exe_name](#get_exe_name)() static |
-| `Fallback` | [get_fallback](#get_fallback)() const |
-| `Location` | [get_location](#get_location)() const |
-| `Mode` | [get_mode](#get_mode)() const |
-| `String` | [get_os_path](#get_os_path)(streaming_path: `String`) const |
-| `String` | [get_root](#get_root)() const |
-| `String` | [get_source_folder](#get_source_folder)() const |
-| `bool` | [is_enabled](#is_enabled)() const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `String` | [expand_template](#expand_template)(template: `String`, exe_name: `String`) static |
+| 0.1.0 | `String` | [get_exe_name](#get_exe_name)() static |
+| 0.1.0 | `Fallback` | [get_fallback](#get_fallback)() const |
+| 0.1.0 | `Location` | [get_location](#get_location)() const |
+| 0.1.0 | `Mode` | [get_mode](#get_mode)() const |
+| 0.1.0 | `String` | [get_os_path](#get_os_path)(streaming_path: `String`) const |
+| 0.1.0 | `String` | [get_root](#get_root)() const |
+| 0.1.0 | `String` | [get_source_folder](#get_source_folder)() const |
+| 0.1.0 | `bool` | [is_enabled](#is_enabled)() const |
 
 ## Enumerations
 
 ### enum Mode
 
-| Constant | Value | Description |
-|---|---|---|
-| `MODE_RAW` | 0 | The files are shipped unchanged in a folder and read through `streaming://`. |
-| `MODE_PACK` | 1 | The folder is shipped as a second pack, mounted at startup. The files keep their `res://` paths. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `MODE_RAW` | 0 | The files are shipped unchanged in a folder and read through `streaming://`. |
+| 0.1.0 | `MODE_PACK` | 1 | The folder is shipped as a second pack, mounted at startup. The files keep their `res://` paths. |
 
 ### enum Fallback
 
-| Constant | Value | Description |
-|---|---|---|
-| `FALLBACK_EMBED` | 0 | Where there is no external folder or pack, the files stay in the main pack. |
-| `FALLBACK_NONE` | 1 | Where there is no external folder or pack, the files are not shipped. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `FALLBACK_EMBED` | 0 | Where there is no external folder or pack, the files stay in the main pack. |
+| 0.1.0 | `FALLBACK_NONE` | 1 | Where there is no external folder or pack, the files are not shipped. |
 
 ### enum Location
 
-| Constant | Value | Description |
-|---|---|---|
-| `LOCATION_SOURCE_FOLDER` | 0 | The editor or a game run from the editor: `streaming://` points to the source folder of the project. |
-| `LOCATION_EXTERNAL_FOLDER` | 1 | A folder next to the executable (Windows, Linux), or the folder given with `--streaming-assets-path=`. |
-| `LOCATION_BUNDLE` | 2 | A folder inside the bundle resources (macOS, iOS). |
-| `LOCATION_EMBEDDED` | 3 | The copy of the source folder inside the main pack (Android, the Web, or a missing folder with the `Embed` fallback). There is no OS path. |
-| `LOCATION_PACK` | 4 | The streaming pack, mounted at startup. Its files are below the source folder in `res://`. There is no OS path. |
-| `LOCATION_NONE` | 5 | The feature is disabled, or the files are not shipped on this platform. `streaming://` is not available. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `LOCATION_SOURCE_FOLDER` | 0 | The editor or a game run from the editor: `streaming://` points to the source folder of the project. |
+| 0.1.0 | `LOCATION_EXTERNAL_FOLDER` | 1 | A folder next to the executable (Windows, Linux), or the folder given with `--streaming-assets-path=`. |
+| 0.1.0 | `LOCATION_BUNDLE` | 2 | A folder inside the bundle resources (macOS, iOS). |
+| 0.1.0 | `LOCATION_EMBEDDED` | 3 | The copy of the source folder inside the main pack (Android, the Web, or a missing folder with the `Embed` fallback). There is no OS path. |
+| 0.1.0 | `LOCATION_PACK` | 4 | The streaming pack, mounted at startup. Its files are below the source folder in `res://`. There is no OS path. |
+| 0.1.0 | `LOCATION_NONE` | 5 | The feature is disabled, or the files are not shipped on this platform. `streaming://` is not available. |
 
 ## Method Descriptions
 

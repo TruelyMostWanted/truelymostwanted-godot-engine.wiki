@@ -38,20 +38,20 @@ Each list holds indices into [`Subtitle.segments`](Class-Subtitle#segments). A s
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `PackedInt32Array` | [empty_text_segments](#empty_text_segments) | `PackedInt32Array()` |
-| `PackedInt32Array` | [fast_reading_segments](#fast_reading_segments) | `PackedInt32Array()` |
-| `PackedInt32Array` | [invalid_time_segments](#invalid_time_segments) | `PackedInt32Array()` |
-| `PackedInt32Array` | [overlapping_segments](#overlapping_segments) | `PackedInt32Array()` |
-| `PackedInt32Array` | [unknown_speaker_segments](#unknown_speaker_segments) | `PackedInt32Array()` |
-| `bool` | [valid](#valid) | `true` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `PackedInt32Array` | [empty_text_segments](#empty_text_segments) | `PackedInt32Array()` |
+| 0.1.0 | `PackedInt32Array` | [fast_reading_segments](#fast_reading_segments) | `PackedInt32Array()` |
+| 0.1.0 | `PackedInt32Array` | [invalid_time_segments](#invalid_time_segments) | `PackedInt32Array()` |
+| 0.1.0 | `PackedInt32Array` | [overlapping_segments](#overlapping_segments) | `PackedInt32Array()` |
+| 0.1.0 | `PackedInt32Array` | [unknown_speaker_segments](#unknown_speaker_segments) | `PackedInt32Array()` |
+| 0.1.0 | `bool` | [valid](#valid) | `true` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `int` | [get_problem_count](#get_problem_count)() const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `int` | [get_problem_count](#get_problem_count)() const |
 
 ## Property Descriptions
 
