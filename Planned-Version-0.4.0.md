@@ -382,7 +382,7 @@ One general graph for scripts, stored in packed arrays and saved as a resource: 
 
 <a href="Collision-Chunks"><img src="images/Collision-Chunks/viewport-states.png" alt="Sketch of the 2D view: walls without a chunk, merged, with a door that stays single, an empty area and a chunk that is switched off" width="100%"></a>
 
-[`CollisionChunk2D`](Class-CollisionChunk2D) is a node with an area. It merges the static walls inside into one collider, as `TileMapLayer` does with its cells since [Godot 4.5](https://godotengine.org/article/dev-snapshot-godot-4-5-dev-1/#chunk-tilemap-physics). The editor shows a preview. Walls that move or break leave the chunk by themselves.
+[`CollisionChunk2D`](Class-CollisionChunk2D) is a node with an area. It merges the static walls inside into one collider, as `TileMapLayer` does with its cells since [Godot 4.5](https://godotengine.org/article/dev-snapshot-godot-4-5-dev-1/#chunk-tilemap-physics). The editor shows a preview. Walls that move or break leave the chunk by themselves. A list of groups, such as wood and stone, gives each group its own collider, and a hit tells the group.
 
 ### Increase collision layers from 32 to 64
 
@@ -394,7 +394,7 @@ One general graph for scripts, stored in packed arrays and saved as a resource: 
 
 **State:** 🟡 In review · **Guide:** [Collision Chunks 3D](Collision-Chunks-3D) · **Issue:** [#961](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/961)
 
-[`CollisionChunk3D`](Class-CollisionChunk3D) is a node with an area. It joins the boxes of the static bodies inside into larger boxes, other shapes stay single. That pays off on floors and walls made of many boxes, and balls bump less at the seams. In 2D, [`CollisionChunk2D`](#merge-static-2d-colliders-into-chunks-for-faster-physics) does the same job.
+[`CollisionChunk3D`](Class-CollisionChunk3D) is a node with an area. It joins the boxes of the static bodies inside into larger boxes, other shapes stay single. That pays off on floors and walls made of many boxes, and balls bump less at the seams. A list of groups gives each group its own collider, as in 2D. In 2D, [`CollisionChunk2D`](#merge-static-2d-colliders-into-chunks-for-faster-physics) does the same job.
 
 ## Rendering (2D and 3D)
 
