@@ -1,6 +1,6 @@
 # PathGraph2D
 
-> **Status:** 🟡 Planned · Contract: [#1231](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1231) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1231](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1231) · Version: 0.4.0
 
 **Inherits:** [Node2D](https://docs.godotengine.org/en/stable/classes/class_node2d.html) < [CanvasItem](https://docs.godotengine.org/en/stable/classes/class_canvasitem.html) < [Node](https://docs.godotengine.org/en/stable/classes/class_node.html)
 
@@ -21,8 +21,7 @@ Roads and other free paths in a 2D scene, drawn by hand, with the shortest way b
 &emsp;7.2\. [get_global_path](#get_global_path)<br>
 &emsp;7.3\. [is_point_disabled](#is_point_disabled)<br>
 &emsp;7.4\. [set_point_disabled](#set_point_disabled)<br>
-8\. [Open Names](#open-names)<br>
-9\. [Decisions](#decisions)
+8\. [Decisions](#decisions)
 <!-- /toc -->
 
 ## Responsibility
@@ -30,7 +29,7 @@ Roads and other free paths in a 2D scene, drawn by hand, with the shortest way b
 - **Does:** places a [WaypointGraph2D](Class-WaypointGraph2D) in the scene and finds ways on it.
 - **Does not:** hold points and connections (that is [WaypointGraph2D](Class-WaypointGraph2D)), search on tiles (that is [TileMapPathGraph](Class-TileMapPathGraph)), follow one single line (that is [Path2D](https://docs.godotengine.org/en/stable/classes/class_path2d.html)) or walk on free areas (that is [NavigationRegion2D](https://docs.godotengine.org/en/stable/classes/class_navigationregion2d.html)).
 - **Used by:** the user's scripts and the 2D view of the editor.
-- **Data model:** [##1232](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/#1232), `PathGraph2D`.
+- **Data model:** [#1232](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1232), `PathGraph2D`.
 
 ## Description
 
@@ -136,10 +135,6 @@ Returns `true` if the point is closed now, either as drawn or by `set_point_disa
 Closes or opens a point for this node, until the node is freed. It is not saved, and other nodes with the same graph do not notice. Ways that were asked for before stay as they are, so ask again.
 
 On invalid input: no graph, or a number that is not in the graph, gives an error and changes nothing.
-
-## Open Names
-
-- `PathGraph2D`: next to `Path2D` and `TileMapPathGraph`. One alternative: `WaypointPath2D`.
 
 ## Decisions
 

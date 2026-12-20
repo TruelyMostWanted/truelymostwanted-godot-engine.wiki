@@ -1,6 +1,6 @@
 # WaypointGraph2D
 
-> **Status:** 🟡 Planned · Contract: [#1231](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1231) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1231](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1231) · Version: 0.4.0
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
 
@@ -30,8 +30,7 @@ Points and the connections between them, as drawn for a [PathGraph2D](Class-Path
 &emsp;5.14\. [set_point_disabled](#set_point_disabled)<br>
 &emsp;5.15\. [set_point_position](#set_point_position)<br>
 &emsp;5.16\. [set_point_weight_scale](#set_point_weight_scale)<br>
-6\. [Open Names](#open-names)<br>
-7\. [Decisions](#decisions)
+6\. [Decisions](#decisions)
 <!-- /toc -->
 
 ## Responsibility
@@ -39,7 +38,7 @@ Points and the connections between them, as drawn for a [PathGraph2D](Class-Path
 - **Does:** holds points with position, weight and closed state, and their connections.
 - **Does not:** find ways (that is [PathGraph2D](Class-PathGraph2D)), keep what a running game closes (also [PathGraph2D](Class-PathGraph2D)), or hold a graph without positions (that is `Graph`, [#960](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/960)).
 - **Used by:** [PathGraph2D](Class-PathGraph2D) and the user's scripts.
-- **Data model:** [##1232](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/#1232), `WaypointGraph2D`.
+- **Data model:** [#1232](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1232), `WaypointGraph2D`.
 
 ## Description
 
@@ -180,10 +179,6 @@ Moves the point. On invalid input: an unknown number, or a position that is not 
 Sets how slow the way to this point is. 1.0 is normal, 3.0 counts as three times the length. On invalid input: an unknown number, a value below 0, or one that is not a finite number, gives an error and changes nothing.
 
 Keep weights at 1.0 or more. With less, the search may miss the cheapest way, as in `AStar2D`.
-
-## Open Names
-
-- `WaypointGraph2D`: waypoint is the usual word in games. One alternative: `PathPoints2D`.
 
 ## Decisions
 
