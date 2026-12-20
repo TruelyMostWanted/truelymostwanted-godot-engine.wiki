@@ -21,7 +21,7 @@ Draws everything that is visible, with or without nodes. This page lists only wh
 
 ## Planned changes
 
-> **Status:** 🟡 Planned · Contract: [#1257](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1257) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1257](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1257) · Version: 0.4.0
 
 ### Responsibility
 

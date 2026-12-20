@@ -23,7 +23,7 @@ Base class of everything that is drawn in 2D, so of `Node2D` and `Control`. This
 
 ## Planned changes
 
-> **Status:** 🟡 Planned · Contract: [#1257](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1257) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1257](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1257) · Version: 0.4.0
 
 ### Responsibility
 
@@ -125,7 +125,7 @@ Every game would change, also one with its own shaders. With two calls I decide 
 
 ### Why are the calls named like this?
 
-`draw_animation_slice()` and `draw_end_animation()` are the model in the same class. "Batch" is the word Godot uses in its project settings ("rendering/2d/batching").
+Both begin with `draw_batch_`, so the script editor lists them next to each other. "Batch" is the word Godot uses in its project settings ("rendering/2d/batching").
 
 ### May a helper function use its own batch?
 
