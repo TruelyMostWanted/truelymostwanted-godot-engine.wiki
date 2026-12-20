@@ -4,7 +4,7 @@
 
 **[Planned: Version 0.4.0](Planned-Version-0.4.0)**
 
-# Guides
+# Versions
 
 <details>
 <summary><b>What's New?</b> (8)</summary>
@@ -19,6 +19,8 @@
 - [Version 0.1.0](Whats-New-0.1.0)
 
 </details>
+
+# Guides
 
 <details>
 <summary><b>Paths and files</b> (7)</summary>
