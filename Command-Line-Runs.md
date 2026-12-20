@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#950](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950)
 
 Run and check the scripts of a game without opening the editor, for example on a build server. Every class with a `class_name` is known, also in a fresh copy without an import. This page uses one class `Enemy` and one small tool script. The details are in [[Class-ProjectSettings]].
@@ -28,7 +28,7 @@ Run and check the scripts of a game without opening the editor, for example on a
 
 ## Where you see it
 
-Only on the command line. There is nothing to switch on.
+Only on the command line. There is nothing to switch on or off.
 
 ![Sketch of the command line: today a fresh copy does not know the class Enemy, planned it does](images/Command-Line-Runs/fresh-copy.png)
 
@@ -38,6 +38,10 @@ Only on the command line. There is nothing to switch on.
 - `tools/print_enemy.gd`: a script that uses it
 
 A run reads the class names from the scripts and saves nothing. The editor keeps its own list in `.godot/global_script_class_cache.cfg`. You never have to delete or copy that file.
+
+- It is the same for a script, a check, a scene and the whole game, with and without `--headless`.
+- It works in a read-only folder, and several runs at once do not disturb each other.
+- Classes of addons count too. In a folder without `project.godot`, nothing is searched.
 
 ## Use it
 

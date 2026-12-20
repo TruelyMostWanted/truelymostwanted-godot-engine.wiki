@@ -85,7 +85,7 @@ On invalid input:
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#950](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950)
 
 `Array[Dictionary]` **get_global_class_list()**
@@ -125,6 +125,8 @@ More:
 - Nothing is saved. A read-only project folder works, and several runs at once do not disturb each other.
 - Folders with a `.gdignore` file or a project of their own are left out.
 - `icon` is empty for classes that the cache file does not know.
+- There is no switch that turns the reading off.
+- Names of autoloads in a checked script and `uid://` paths are not part of this. They work as before.
 - With `--verbose`, one line says how many classes were found: `Global classes: 214 in 1000 scripts, read in 155 ms.`
 
 **Why is the list not saved?** Two runs could overwrite each other's file, and a build server may not write at all.
