@@ -15,17 +15,18 @@ All transitions between the films of a game or of one player, in one file.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [default_transition](#default_transition)<br>
-&emsp;6.2\. [rules](#rules)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [add_rule](#add_rule)<br>
-&emsp;7.2\. [find_rule](#find_rule)<br>
-&emsp;7.3\. [remove_rule](#remove_rule)<br>
-8\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [default_transition](#default_transition)<br>
+&emsp;5.2\. [rules](#rules)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [add_rule](#add_rule)<br>
+&emsp;6.2\. [find_rule](#find_rule)<br>
+&emsp;6.3\. [remove_rule](#remove_rule)<br>
+7\. [Decisions](#decisions)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -47,42 +48,6 @@ Make one list for your game and name it in the project setting `video/transition
 - **Another list for weak devices:** add an override with a feature tag, such as `video/transitions/default_list.web` or `.mobile`. A list that uses only `MODE_CUT` and `MODE_FADE_OUT_IN` never plays two films at once.
 
 Use it on the main thread. It works the same on all platforms.
-
-**GDScript**
-```gdscript
-func _ready() -> void:
-	var rule := VideoStreamTransitionRule.new()
-	rule.to_path = "res://films/news.webm"
-	rule.transition = preload("res://films/cut.tres")
-
-	var tv_channels := VideoStreamTransitions.new()
-	tv_channels.default_transition = preload("res://films/wipe.tres")
-	tv_channels.add_rule(rule)
-	$Player.transitions = tv_channels
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    var rule = new VideoStreamTransitionRule
-    {
-        ToPath = "res://films/news.webm",
-        Transition = GD.Load<VideoStreamTransition>(path: "res://films/cut.tres"),
-    };
-
-    var tvChannels = new VideoStreamTransitions
-    {
-        DefaultTransition = GD.Load<VideoStreamTransition>(path: "res://films/wipe.tres"),
-    };
-    tvChannels.AddRule(rule: rule);
-    GetNode<VideoStreamPlayer>(path: "Player").Transitions = tvChannels;
-}
-```
-
-## Tutorials
-
-- [Video transitions](Video-Transitions)
 
 ## Properties
 
@@ -140,3 +105,39 @@ Removes the rule at `index`. On invalid input: an index outside the list gives a
 | Why the same order as for sounds? | One order to learn. It was decided in #952. (decided by the agent, 2026-12-20) | `video/transitions/default_list` |
 | When does an edit count? | From the next change on. The player reads the list each time and keeps no copy. (decided by the agent, 2026-12-20) | `tv_channels.add_rule(rule)` |
 | Does the player switch to a cut by itself on a slow device? | No. The game would look different there, and nobody would know why. (decided by the agent, 2026-12-20) | `default_list.web` |
+
+## Example
+**GDScript**
+```gdscript
+func _ready() -> void:
+	var rule := VideoStreamTransitionRule.new()
+	rule.to_path = "res://films/news.webm"
+	rule.transition = preload("res://films/cut.tres")
+
+	var tv_channels := VideoStreamTransitions.new()
+	tv_channels.default_transition = preload("res://films/wipe.tres")
+	tv_channels.add_rule(rule)
+	$Player.transitions = tv_channels
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    var rule = new VideoStreamTransitionRule
+    {
+        ToPath = "res://films/news.webm",
+        Transition = GD.Load<VideoStreamTransition>(path: "res://films/cut.tres"),
+    };
+
+    var tvChannels = new VideoStreamTransitions
+    {
+        DefaultTransition = GD.Load<VideoStreamTransition>(path: "res://films/wipe.tres"),
+    };
+    tvChannels.AddRule(rule: rule);
+    GetNode<VideoStreamPlayer>(path: "Player").Transitions = tvChannels;
+}
+```
+
+## Guides
+- [Video transitions](Video-Transitions)

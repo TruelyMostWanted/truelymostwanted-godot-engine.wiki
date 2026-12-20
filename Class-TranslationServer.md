@@ -14,53 +14,54 @@ The server responsible for language translations.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [fallback_locale_changed(locale: `String`)](#fallback_locale_changedlocale-string)<br>
-&emsp;5.2\. [locale_changed(channel: `StringName`, locale: `String`, previous_locale: `String`)](#locale_changedchannel-stringname-locale-string-previous_locale-string)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [pseudolocalization_enabled](#pseudolocalization_enabled)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [add_translation](#add_translation)<br>
-&emsp;7.2\. [clear](#clear)<br>
-&emsp;7.3\. [clear_locale_for](#clear_locale_for)<br>
-&emsp;7.4\. [compare_locales](#compare_locales)<br>
-&emsp;7.5\. [find_translations](#find_translations)<br>
-&emsp;7.6\. [format_number](#format_number)<br>
-&emsp;7.7\. [get_all_countries](#get_all_countries)<br>
-&emsp;7.8\. [get_all_languages](#get_all_languages)<br>
-&emsp;7.9\. [get_all_scripts](#get_all_scripts)<br>
-&emsp;7.10\. [get_country_name](#get_country_name)<br>
-&emsp;7.11\. [get_fallback_locale](#get_fallback_locale)<br>
-&emsp;7.12\. [get_language_name](#get_language_name)<br>
-&emsp;7.13\. [get_loaded_locales](#get_loaded_locales)<br>
-&emsp;7.14\. [get_locale](#get_locale)<br>
-&emsp;7.15\. [get_locale_channels](#get_locale_channels)<br>
-&emsp;7.16\. [get_locale_for](#get_locale_for)<br>
-&emsp;7.17\. [get_locale_name](#get_locale_name)<br>
-&emsp;7.18\. [get_or_add_domain](#get_or_add_domain)<br>
-&emsp;7.19\. [get_percent_sign](#get_percent_sign)<br>
-&emsp;7.20\. [get_plural_rules](#get_plural_rules)<br>
-&emsp;7.21\. [get_script_name](#get_script_name)<br>
-&emsp;7.22\. [get_tool_locale](#get_tool_locale)<br>
-&emsp;7.23\. [get_translation_object](#get_translation_object)<br>
-&emsp;7.24\. [get_translations](#get_translations)<br>
-&emsp;7.25\. [has_domain](#has_domain)<br>
-&emsp;7.26\. [has_translation](#has_translation)<br>
-&emsp;7.27\. [has_translation_for_locale](#has_translation_for_locale)<br>
-&emsp;7.28\. [parse_number](#parse_number)<br>
-&emsp;7.29\. [pseudolocalize](#pseudolocalize)<br>
-&emsp;7.30\. [reload_pseudolocalization](#reload_pseudolocalization)<br>
-&emsp;7.31\. [remove_domain](#remove_domain)<br>
-&emsp;7.32\. [remove_translation](#remove_translation)<br>
-&emsp;7.33\. [set_fallback_locale](#set_fallback_locale)<br>
-&emsp;7.34\. [set_locale](#set_locale)<br>
-&emsp;7.35\. [set_locale_for](#set_locale_for)<br>
-&emsp;7.36\. [standardize_locale](#standardize_locale)<br>
-&emsp;7.37\. [translate](#translate)<br>
-&emsp;7.38\. [translate_plural](#translate_plural)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+&emsp;4.1\. [fallback_locale_changed(locale: `String`)](#fallback_locale_changedlocale-string)<br>
+&emsp;4.2\. [locale_changed(channel: `StringName`, locale: `String`, previous_locale: `String`)](#locale_changedchannel-stringname-locale-string-previous_locale-string)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [pseudolocalization_enabled](#pseudolocalization_enabled)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [add_translation](#add_translation)<br>
+&emsp;6.2\. [clear](#clear)<br>
+&emsp;6.3\. [clear_locale_for](#clear_locale_for)<br>
+&emsp;6.4\. [compare_locales](#compare_locales)<br>
+&emsp;6.5\. [find_translations](#find_translations)<br>
+&emsp;6.6\. [format_number](#format_number)<br>
+&emsp;6.7\. [get_all_countries](#get_all_countries)<br>
+&emsp;6.8\. [get_all_languages](#get_all_languages)<br>
+&emsp;6.9\. [get_all_scripts](#get_all_scripts)<br>
+&emsp;6.10\. [get_country_name](#get_country_name)<br>
+&emsp;6.11\. [get_fallback_locale](#get_fallback_locale)<br>
+&emsp;6.12\. [get_language_name](#get_language_name)<br>
+&emsp;6.13\. [get_loaded_locales](#get_loaded_locales)<br>
+&emsp;6.14\. [get_locale](#get_locale)<br>
+&emsp;6.15\. [get_locale_channels](#get_locale_channels)<br>
+&emsp;6.16\. [get_locale_for](#get_locale_for)<br>
+&emsp;6.17\. [get_locale_name](#get_locale_name)<br>
+&emsp;6.18\. [get_or_add_domain](#get_or_add_domain)<br>
+&emsp;6.19\. [get_percent_sign](#get_percent_sign)<br>
+&emsp;6.20\. [get_plural_rules](#get_plural_rules)<br>
+&emsp;6.21\. [get_script_name](#get_script_name)<br>
+&emsp;6.22\. [get_tool_locale](#get_tool_locale)<br>
+&emsp;6.23\. [get_translation_object](#get_translation_object)<br>
+&emsp;6.24\. [get_translations](#get_translations)<br>
+&emsp;6.25\. [has_domain](#has_domain)<br>
+&emsp;6.26\. [has_translation](#has_translation)<br>
+&emsp;6.27\. [has_translation_for_locale](#has_translation_for_locale)<br>
+&emsp;6.28\. [parse_number](#parse_number)<br>
+&emsp;6.29\. [pseudolocalize](#pseudolocalize)<br>
+&emsp;6.30\. [reload_pseudolocalization](#reload_pseudolocalization)<br>
+&emsp;6.31\. [remove_domain](#remove_domain)<br>
+&emsp;6.32\. [remove_translation](#remove_translation)<br>
+&emsp;6.33\. [set_fallback_locale](#set_fallback_locale)<br>
+&emsp;6.34\. [set_locale](#set_locale)<br>
+&emsp;6.35\. [set_locale_for](#set_locale_for)<br>
+&emsp;6.36\. [standardize_locale](#standardize_locale)<br>
+&emsp;6.37\. [translate](#translate)<br>
+&emsp;6.38\. [translate_plural](#translate_plural)<br>
+7\. [Example](#example)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -71,30 +72,8 @@ The translation server is the API backend that manages all language translations
 
 **Locale channels:** a channel is a part of the game with its own language, for example English menus with Japanese voices and German subtitles. A channel without its own locale follows the general locale. A channel is a [TranslationDomain](https://docs.godotengine.org/en/stable/classes/class_translationdomain.html): `interface` is the main domain (menus, `Object.tr()`, auto translation, the shaping language of controls), `subtitles` is the domain `"subtitles"`, and custom channels are the domains of their name. Nodes choose a channel with `Object.set_translation_domain()`. `audio` has no domain: it chooses the localized voice files of [ResourceLocalizationServer](https://docs.godotengine.org/en/stable/classes/class_resourcelocalizationserver.html). Every [LocalizationCatalog](https://docs.godotengine.org/en/stable/classes/class_localizationcatalog.html) has a `LocalizationCatalog.channel`.
 
-**GDScript**
-```gdscript
-TranslationServer.set_locale("en")
-TranslationServer.set_locale_for(&"audio", "ja")
-TranslationServer.set_locale_for(&"subtitles", "de")
-$SubtitleBox.translation_domain = &"subtitles" # The labels below follow the subtitles channel.
-print(TranslationServer.get_locale_for(&"interface")) # en
-```
-
-**C#**
-```csharp
-TranslationServer.SetLocale("en");
-TranslationServer.SetLocaleFor("audio", "ja");
-TranslationServer.SetLocaleFor("subtitles", "de");
-GetNode<Control>("SubtitleBox").TranslationDomain = "subtitles"; // The labels below follow the subtitles channel.
-GD.Print(TranslationServer.GetLocaleFor("interface")); // en
-```
 
 Translations are stored in [TranslationDomain](https://docs.godotengine.org/en/stable/classes/class_translationdomain.html)s, which can be accessed by name. The most commonly used translation domain is the main translation domain. It always exists and can be accessed using an empty [StringName](https://docs.godotengine.org/en/stable/classes/class_stringname.html). The translation server provides wrapper methods for accessing the main translation domain directly, without having to fetch the translation domain first. Custom translation domains are mainly for advanced usages like editor plugins. Names starting with `godot.` are reserved for engine internals.
-
-## Tutorials
-
-- [Internationalizing games](https://docs.godotengine.org/en/stable/tutorials/i18n/internationalizing_games.html)
-- [Locales](https://docs.godotengine.org/en/stable/tutorials/i18n/locales.html)
 
 ## Properties
 
@@ -397,3 +376,28 @@ Returns the current locale's translation for the given message, plural message a
 The number `n` is the number or quantity of the plural object. It will be used to guide the translation system to fetch the correct plural form for the selected language.
 
 **Note:** This method always uses the main translation domain.
+
+## Example
+**GDScript**
+```gdscript
+TranslationServer.set_locale("en")
+TranslationServer.set_locale_for(&"audio", "ja")
+TranslationServer.set_locale_for(&"subtitles", "de")
+$SubtitleBox.translation_domain = &"subtitles" # The labels below follow the subtitles channel.
+print(TranslationServer.get_locale_for(&"interface")) # en
+```
+
+**C#**
+```csharp
+TranslationServer.SetLocale("en");
+TranslationServer.SetLocaleFor("audio", "ja");
+TranslationServer.SetLocaleFor("subtitles", "de");
+GetNode<Control>("SubtitleBox").TranslationDomain = "subtitles"; // The labels below follow the subtitles channel.
+GD.Print(TranslationServer.GetLocaleFor("interface")); // en
+```
+
+## Guides
+- [Internationalizing games](https://docs.godotengine.org/en/stable/tutorials/i18n/internationalizing_games.html)
+- [Locales](https://docs.godotengine.org/en/stable/tutorials/i18n/locales.html)
+- [Locale Channels](Locale-Channels)
+- [Localized Text](Localized-Text)

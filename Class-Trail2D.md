@@ -15,7 +15,8 @@ A node that draws a fading line behind a moving object. Guide: [Trail-2D](Trail-
 
 1\. [Properties](#properties)<br>
 2\. [Methods](#methods)<br>
-3\. [Enum LimitMode](#enum-limitmode)
+3\. [Enum LimitMode](#enum-limitmode)<br>
+4\. [Guides](#guides)
 <!-- /toc -->
 
 ## Properties
@@ -41,3 +42,6 @@ A node that draws a fading line behind a moving object. Guide: [Trail-2D](Trail-
 `LIMIT_MODE_LIFETIME` = 0, `LIMIT_MODE_MAX_LENGTH` = 1, `LIMIT_MODE_MAX` = 2 (C#: `Lifetime`, `MaxLength`, `Max`).
 
 Everything else (`width`, `width_curve`, `default_color`, `gradient`, `texture`, joints, caps) comes from `Line2D`. `points` and `closed` are set by the trail and not saved.
+
+## Guides
+- No guide yet.

@@ -15,18 +15,19 @@ Shows the toasts of `ToastServer` as a stack inside its rectangle.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Theme Properties](#theme-properties)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [closable](#closable)<br>
-&emsp;7.2\. [horizontal_alignment](#horizontal_alignment)<br>
-&emsp;7.3\. [max_visible_count](#max_visible_count)<br>
-&emsp;7.4\. [vertical_alignment](#vertical_alignment)<br>
-8\. [Method Descriptions](#method-descriptions)<br>
-&emsp;8.1\. [_create_toast_control](#_create_toast_control)<br>
-9\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Theme Properties](#theme-properties)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [closable](#closable)<br>
+&emsp;6.2\. [horizontal_alignment](#horizontal_alignment)<br>
+&emsp;6.3\. [max_visible_count](#max_visible_count)<br>
+&emsp;6.4\. [vertical_alignment](#vertical_alignment)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [_create_toast_control](#_create_toast_control)<br>
+8\. [Decisions](#decisions)<br>
+9\. [Example](#example)<br>
+10\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -52,29 +53,6 @@ Add it to your HUD, best in a `CanvasLayer`. Set its rectangle with anchors or a
 - **In the editor** it shows sample toasts. They are not saved and never in the game.
 
 Like every control, use it only on the main thread. It works the same on all platforms. On the web the browser does not report a notch, so leave room there.
-
-**GDScript**
-```gdscript
-@onready var toasts: ToastView = $HUD/Toasts
-
-func _ready() -> void:
-	toasts.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	toasts.max_visible_count = 2
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    var toasts = GetNode<ToastView>(path: "HUD/Toasts");
-    toasts.HorizontalAlignment = HorizontalAlignment.Center;
-    toasts.MaxVisibleCount = 2;
-}
-```
-
-## Tutorials
-
-- [Toasts](Toasts)
 
 ## Properties
 
@@ -199,3 +177,26 @@ public partial class FarmToasts : ToastView
 | Why one switch for click and mouse? | Who wants clicks to reach the game wants both off. (decided by the agent, 2026-12-20) | `toasts.closable = false` |
 | How does the player close a toast with a gamepad? | The game decides on a button. A toast that takes the focus would interrupt playing. (decided by the agent, 2026-12-20) | `ToastServer.close_all_toasts()` |
 | Why a method for my own look, not a scene in the inspector? | Often only one kind looks different, and the scene needs its text. (decided by the agent, 2026-12-20) | `return null` keeps the usual look. |
+
+## Example
+**GDScript**
+```gdscript
+@onready var toasts: ToastView = $HUD/Toasts
+
+func _ready() -> void:
+	toasts.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	toasts.max_visible_count = 2
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    var toasts = GetNode<ToastView>(path: "HUD/Toasts");
+    toasts.HorizontalAlignment = HorizontalAlignment.Center;
+    toasts.MaxVisibleCount = 2;
+}
+```
+
+## Guides
+- [Toasts](Toasts)

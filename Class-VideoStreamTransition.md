@@ -15,18 +15,19 @@ Describes how a video player changes from one film to the next.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Enumerations](#enumerations)<br>
-&emsp;5.1\. [enum Mode](#enum-mode)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [color](#color)<br>
-&emsp;6.2\. [duration](#duration)<br>
-&emsp;6.3\. [fade_in_duration](#fade_in_duration)<br>
-&emsp;6.4\. [fade_out_duration](#fade_out_duration)<br>
-&emsp;6.5\. [material](#material)<br>
-&emsp;6.6\. [mode](#mode)<br>
-7\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Enumerations](#enumerations)<br>
+&emsp;4.1\. [enum Mode](#enum-mode)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [color](#color)<br>
+&emsp;5.2\. [duration](#duration)<br>
+&emsp;5.3\. [fade_in_duration](#fade_in_duration)<br>
+&emsp;5.4\. [fade_out_duration](#fade_out_duration)<br>
+&emsp;5.5\. [material](#material)<br>
+&emsp;5.6\. [mode](#mode)<br>
+6\. [Decisions](#decisions)<br>
+7\. [Example](#example)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -48,30 +49,6 @@ Use it if one film follows another, such as the channels of a TV or the films be
 
 Use it on the main thread. It works the same on all platforms.
 
-**GDScript**
-```gdscript
-func show_story() -> void:
-	var through_black := VideoStreamTransition.new()
-	through_black.mode = VideoStreamTransition.MODE_FADE_OUT_IN
-	through_black.fade_out_duration = 0.5
-	through_black.fade_in_duration = 0.5
-	$Player.transition_to(preload("res://films/story.ogv"), through_black)
-```
-
-**C#**
-```csharp
-public void ShowStory()
-{
-    var throughBlack = new VideoStreamTransition
-    {
-        Mode = VideoStreamTransition.ModeEnum.FadeOutIn,
-        FadeOutDuration = 0.5f,
-        FadeInDuration = 0.5f,
-    };
-    var story = GD.Load<VideoStream>(path: "res://films/story.ogv");
-    GetNode<VideoStreamPlayer>(path: "Player").TransitionTo(stream: story, transition: throughBlack);
-}
-```
 
 **Own shader:** it is a shader of the type `texture_blit`. The player gives it these three things. The hints of the pictures and the name `progress` are fixed. The names of the pictures are free.
 
@@ -100,10 +77,6 @@ void blit() {
 - Use `progress` and not `TIME`. `TIME` goes on in a paused game.
 - Other uniforms are set in the material, such as a color or a noise texture.
 - Each player makes its own copy when a change starts. So two players can share one material.
-
-## Tutorials
-
-- [Video transitions](Video-Transitions)
 
 ## Properties
 
@@ -183,3 +156,32 @@ How one film turns into the next. On invalid input: an unknown number gives an e
 | Why a `texture_blit` shader and not a `canvas_item` shader? | It works in the player and in `target_texture`, and it can read two pictures already. (decided by the agent, 2026-12-20) | `hint_blit_source1` |
 | Why is `progress` not written into the material? | Two TVs with one material would disturb each other, and the file would change. The player writes it into its own copy. (decided by the agent, 2026-12-20) | `uniform float progress;` |
 | Why the name `MODE_FADE_OUT_IN`? | `AudioStreamTransition` has the same one. (decided by the agent, 2026-12-20) | `AudioStreamTransition.MODE_FADE_OUT_IN` |
+
+## Example
+**GDScript**
+```gdscript
+func show_story() -> void:
+	var through_black := VideoStreamTransition.new()
+	through_black.mode = VideoStreamTransition.MODE_FADE_OUT_IN
+	through_black.fade_out_duration = 0.5
+	through_black.fade_in_duration = 0.5
+	$Player.transition_to(preload("res://films/story.ogv"), through_black)
+```
+
+**C#**
+```csharp
+public void ShowStory()
+{
+    var throughBlack = new VideoStreamTransition
+    {
+        Mode = VideoStreamTransition.ModeEnum.FadeOutIn,
+        FadeOutDuration = 0.5f,
+        FadeInDuration = 0.5f,
+    };
+    var story = GD.Load<VideoStream>(path: "res://films/story.ogv");
+    GetNode<VideoStreamPlayer>(path: "Player").TransitionTo(stream: story, transition: throughBlack);
+}
+```
+
+## Guides
+- [Video transitions](Video-Transitions)

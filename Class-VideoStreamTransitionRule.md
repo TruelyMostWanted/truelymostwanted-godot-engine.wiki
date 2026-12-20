@@ -15,13 +15,14 @@ Says which transition is used from one film to another.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [from_path](#from_path)<br>
-&emsp;5.2\. [to_path](#to_path)<br>
-&emsp;5.3\. [transition](#transition)<br>
-6\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [from_path](#from_path)<br>
+&emsp;4.2\. [to_path](#to_path)<br>
+&emsp;4.3\. [transition](#transition)<br>
+5\. [Decisions](#decisions)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -41,28 +42,6 @@ A rule is one row in the list of your game: from the studio film to the engine f
 - **Skipped rules:** a rule with two empty sides or without a transition is never used. The inspector marks it.
 
 Use it on the main thread. It works the same on all platforms.
-
-**GDScript**
-```gdscript
-var rule := VideoStreamTransitionRule.new()
-rule.from_path = "res://films/studio.webm"
-rule.to_path = "res://films/engine.webm"
-rule.transition = preload("res://films/crossfade.tres")
-```
-
-**C#**
-```csharp
-var rule = new VideoStreamTransitionRule
-{
-    FromPath = "res://films/studio.webm",
-    ToPath = "res://films/engine.webm",
-    Transition = GD.Load<VideoStreamTransition>(path: "res://films/crossfade.tres"),
-};
-```
-
-## Tutorials
-
-- [Video transitions](Video-Transitions)
 
 ## Properties
 
@@ -102,3 +81,25 @@ How the change looks. Many rules can share one file. On invalid input: with `nul
 | Why paths and not streams? | The same form as in [AudioStreamTransitionRule](Class-AudioStreamTransitionRule), and formats of extensions may load the whole film. (decided by the agent, 2026-12-20) | `from_path = "res://films/studio.webm"` |
 | Why is a rule with two empty sides skipped? | It would win over `default_transition`, and a new row is empty on both sides. (decided by the agent, 2026-12-20) | `default_transition` |
 | What does a rule from a film to itself do? | Nothing, because the same film goes on. (decided by the agent, 2026-12-20) | `transition_to(news)` while the news play |
+
+## Example
+**GDScript**
+```gdscript
+var rule := VideoStreamTransitionRule.new()
+rule.from_path = "res://films/studio.webm"
+rule.to_path = "res://films/engine.webm"
+rule.transition = preload("res://films/crossfade.tres")
+```
+
+**C#**
+```csharp
+var rule = new VideoStreamTransitionRule
+{
+    FromPath = "res://films/studio.webm",
+    ToPath = "res://films/engine.webm",
+    Transition = GD.Load<VideoStreamTransition>(path: "res://films/crossfade.tres"),
+};
+```
+
+## Guides
+- [Video transitions](Video-Transitions)

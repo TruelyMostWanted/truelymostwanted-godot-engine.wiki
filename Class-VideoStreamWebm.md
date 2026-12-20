@@ -14,7 +14,8 @@
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)
+2\. [Example](#example)<br>
+3\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -33,19 +34,6 @@ WebM is more efficient than [VideoStreamTheora](https://docs.godotengine.org/en/
 
 **Note:** [`ResourceSaver.save()`](Class-ResourceSaver#save) cannot write `.webm` files, because the engine has no WebM encoder.
 
-**GDScript**
-```gdscript
-var video = ResourceLoader.load("user://videos/intro.webm") as VideoStreamWebm
-$VideoStreamPlayer.stream = video
-$VideoStreamPlayer.play()
-```
-
-**C#**
-```csharp
-var video = ResourceLoader.Load<VideoStreamWebm>("user://videos/intro.webm");
-GetNode<VideoStreamPlayer>("VideoStreamPlayer").Stream = video;
-GetNode<VideoStreamPlayer>("VideoStreamPlayer").Play();
-```
 
 **C++ (GDExtension)**
 ```cpp
@@ -60,7 +48,22 @@ player->set_stream(stream);
 player->play();
 ```
 
-## Tutorials
+## Example
+**GDScript**
+```gdscript
+var video = ResourceLoader.load("user://videos/intro.webm") as VideoStreamWebm
+$VideoStreamPlayer.stream = video
+$VideoStreamPlayer.play()
+```
 
+**C#**
+```csharp
+var video = ResourceLoader.Load<VideoStreamWebm>("user://videos/intro.webm");
+GetNode<VideoStreamPlayer>("VideoStreamPlayer").Stream = video;
+GetNode<VideoStreamPlayer>("VideoStreamPlayer").Play();
+```
+
+## Guides
 - [Guide: 196-feature-webm-video](WebM-Video)
 - [Guide: WebM Video](WebM-Video#load-at-runtime)
+- [Opus audio](Opus-Audio)

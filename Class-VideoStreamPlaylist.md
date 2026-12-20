@@ -15,22 +15,23 @@ Several films that a video player shows one after the other.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [loop](#loop)<br>
-&emsp;6.2\. [loop_track](#loop_track)<br>
-&emsp;6.3\. [shuffle](#shuffle)<br>
-&emsp;6.4\. [streams](#streams)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [add_stream](#add_stream)<br>
-&emsp;7.2\. [find_stream](#find_stream)<br>
-&emsp;7.3\. [get_stream_name](#get_stream_name)<br>
-&emsp;7.4\. [insert_stream](#insert_stream)<br>
-&emsp;7.5\. [move_stream](#move_stream)<br>
-&emsp;7.6\. [remove_stream](#remove_stream)<br>
-8\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [loop](#loop)<br>
+&emsp;5.2\. [loop_track](#loop_track)<br>
+&emsp;5.3\. [shuffle](#shuffle)<br>
+&emsp;5.4\. [streams](#streams)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [add_stream](#add_stream)<br>
+&emsp;6.2\. [find_stream](#find_stream)<br>
+&emsp;6.3\. [get_stream_name](#get_stream_name)<br>
+&emsp;6.4\. [insert_stream](#insert_stream)<br>
+&emsp;6.5\. [move_stream](#move_stream)<br>
+&emsp;6.6\. [remove_stream](#remove_stream)<br>
+7\. [Decisions](#decisions)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -57,37 +58,6 @@ Use it for the intro of a game, or for a film made of several files. Choose it a
 - **Hidden in the inspector:** `file` and `subtitle_path` of `VideoStream`. They are not used here.
 
 Use it on the main thread. It works the same on all platforms.
-
-**GDScript**
-```gdscript
-func _ready() -> void:
-	var intro := VideoStreamPlaylist.new()
-	intro.add_stream(preload("res://films/studio.webm"))
-	intro.add_stream(preload("res://films/engine.webm"))
-	intro.add_stream(preload("res://films/story.ogv"))
-	intro.loop = false # An intro plays once.
-	$Player.stream = intro
-	$Player.play()
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    var intro = new VideoStreamPlaylist();
-    intro.AddStream(stream: GD.Load<VideoStream>(path: "res://films/studio.webm"));
-    intro.AddStream(stream: GD.Load<VideoStream>(path: "res://films/engine.webm"));
-    intro.AddStream(stream: GD.Load<VideoStream>(path: "res://films/story.ogv"));
-    intro.Loop = false; // An intro plays once.
-    var player = GetNode<VideoStreamPlayer>(path: "Player");
-    player.Stream = intro;
-    player.Play();
-}
-```
-
-## Tutorials
-
-- [Video playlists](Video-Playlists)
 
 ## Properties
 
@@ -182,3 +152,34 @@ Removes the film at `index`. If it plays at the moment, it plays to its end. On 
 | Why are there no start times? | All films would have to be opened first. That took 3 to 20 ms for each one on my computer. (decided by the agent, 2026-12-20) | `track_changed` tells which film starts |
 | Can a playlist be in a playlist? | No. The index of a film would no longer be clear. (decided by the agent, 2026-12-20) | `intro.add_stream(more_films)` gives an error |
 | Why the names of `AudioStreamPlaylist`? | Who knows one class knows the other one. (decided by the agent, 2026-12-20) | `add_stream()`, `streams`, `shuffle`, `loop`, `loop_track` |
+
+## Example
+**GDScript**
+```gdscript
+func _ready() -> void:
+	var intro := VideoStreamPlaylist.new()
+	intro.add_stream(preload("res://films/studio.webm"))
+	intro.add_stream(preload("res://films/engine.webm"))
+	intro.add_stream(preload("res://films/story.ogv"))
+	intro.loop = false # An intro plays once.
+	$Player.stream = intro
+	$Player.play()
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    var intro = new VideoStreamPlaylist();
+    intro.AddStream(stream: GD.Load<VideoStream>(path: "res://films/studio.webm"));
+    intro.AddStream(stream: GD.Load<VideoStream>(path: "res://films/engine.webm"));
+    intro.AddStream(stream: GD.Load<VideoStream>(path: "res://films/story.ogv"));
+    intro.Loop = false; // An intro plays once.
+    var player = GetNode<VideoStreamPlayer>(path: "Player");
+    player.Stream = intro;
+    player.Play();
+}
+```
+
+## Guides
+- [Video playlists](Video-Playlists)

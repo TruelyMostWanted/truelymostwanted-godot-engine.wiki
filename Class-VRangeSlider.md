@@ -14,10 +14,11 @@ A vertical slider with two handles that goes from bottom to top.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Theme Properties](#theme-properties)<br>
-5\. [Decisions](#decisions)<br>
-&emsp;5.1\. [Why two classes and not one with an orientation?](#why-two-classes-and-not-one-with-an-orientation)
+3\. [Theme Properties](#theme-properties)<br>
+4\. [Decisions](#decisions)<br>
+&emsp;4.1\. [Why two classes and not one with an orientation?](#why-two-classes-and-not-one-with-an-orientation)<br>
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -33,6 +34,17 @@ A vertical slider with two handles that goes from bottom to top.
 
 Properties, methods, signals and invalid input are on the pages of [RangeSlider](Class-RangeSlider) (input, look, ticks) and [Interval](Class-Interval) (range and values). Use it only on the main thread. It works the same on all platforms and on the web.
 
+## Theme Properties
+
+The names are on the page of [RangeSlider](Class-RangeSlider#theme-properties). An item that no theme sets for `VRangeSlider` comes from `VSlider`.
+
+## Decisions
+
+### Why two classes and not one with an orientation?
+
+Godot does it the same way with `HSlider` and `VSlider`, so both are found next to each other in the dialog for new nodes.
+
+## Example
 **GDScript**
 ```gdscript
 @onready var level: VRangeSlider = %LevelSlider
@@ -52,16 +64,5 @@ public override void _Ready()
 }
 ```
 
-## Tutorials
-
+## Guides
 - [Range-Sliders](Range-Sliders)
-
-## Theme Properties
-
-The names are on the page of [RangeSlider](Class-RangeSlider#theme-properties). An item that no theme sets for `VRangeSlider` comes from `VSlider`.
-
-## Decisions
-
-### Why two classes and not one with an orientation?
-
-Godot does it the same way with `HSlider` and `VSlider`, so both are found next to each other in the dialog for new nodes.

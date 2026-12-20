@@ -14,21 +14,16 @@ Base resource for video streams.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Property Descriptions](#property-descriptions)<br>
-&emsp;4.1\. [file](#file)<br>
-&emsp;4.2\. [subtitle_path](#subtitle_path)
+2\. [Properties](#properties)<br>
+3\. [Property Descriptions](#property-descriptions)<br>
+&emsp;3.1\. [file](#file)<br>
+&emsp;3.2\. [subtitle_path](#subtitle_path)<br>
+4\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
 Base resource type for all video streams. Classes that derive from `VideoStream` can all be used as resource types to play back videos in [VideoStreamPlayer](Class-VideoStreamPlayer).
-
-## Tutorials
-
-- [Playing videos](https://docs.godotengine.org/en/stable/tutorials/animation/playing_videos.html)
-- [Runtime file loading and saving](https://docs.godotengine.org/en/stable/tutorials/io/runtime_file_loading_and_saving.html)
 
 ## Properties
 
@@ -58,3 +53,9 @@ For [VideoStreamWebm](Class-VideoStreamWebm), this filename should be a WebM vid
 Path of the subtitle file for this video: a `.srt`, `.vtt`, `.ttml`, `.dfxp`, `.ass`, `.ssa` or `.sbv` file, or a saved [Subtitle](Class-Subtitle) resource. The Inspector stores it as a `uid://` path if the file has a UID. This is only a path: a [SubtitlePlayer](Class-SubtitlePlayer) loads it when the video plays.
 
 Changing it does not emit `Resource.changed`.
+
+## Guides
+- [Playing videos](https://docs.godotengine.org/en/stable/tutorials/animation/playing_videos.html)
+- [Runtime file loading and saving](https://docs.godotengine.org/en/stable/tutorials/io/runtime_file_loading_and_saving.html)
+- [Dialogue and cutscenes](Dialogue-And-Cutscenes)
+- [Subtitle Player](Subtitle-Player)

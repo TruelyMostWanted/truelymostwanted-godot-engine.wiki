@@ -15,7 +15,8 @@ A copy of the small values a game keeps between runs. See [User Values](User-Val
 
 1\. [Description](#description)<br>
 2\. [Properties](#properties)<br>
-3\. [Example](#example)
+3\. [Example](#example)<br>
+4\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -56,3 +57,6 @@ for (const Variant &key : values.keys()) {
 	UtilityFunctions::print(key, " = ", values[key]);
 }
 ```
+
+## Guides
+- [User values](User-Values)

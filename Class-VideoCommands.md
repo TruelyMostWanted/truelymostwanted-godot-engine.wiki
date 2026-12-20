@@ -15,17 +15,18 @@ A list of [VideoCommand](Class-VideoCommand)s, savable as one CSV row per comman
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [commands](#commands)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [add_command](#add_command)<br>
-&emsp;7.2\. [find_command](#find_command)<br>
-8\. [Decisions](#decisions)<br>
-&emsp;8.1\. [Why the same file formats as `AudioCommands`?](#why-the-same-file-formats-as-audiocommands)<br>
-&emsp;8.2\. [Why no project setting with a default list, as `audio/mixer/default_commands`?](#why-no-project-setting-with-a-default-list-as-audiomixerdefault_commands)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [commands](#commands)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [add_command](#add_command)<br>
+&emsp;6.2\. [find_command](#find_command)<br>
+7\. [Decisions](#decisions)<br>
+&emsp;7.1\. [Why the same file formats as `AudioCommands`?](#why-the-same-file-formats-as-audiocommands)<br>
+&emsp;7.2\. [Why no project setting with a default list, as `audio/mixer/default_commands`?](#why-no-project-setting-with-a-default-list-as-audiomixerdefault_commands)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -45,18 +46,6 @@ There is no `preload_streams()` as on `AudioCommands`: a film opens only when it
 
 Threads and Web: a list is plain data. Loading it is one file read; nothing runs until a player runs it.
 
-**GDScript**
-```gdscript
-var remote: VideoCommands = ResourceLoader.load("res://tv/remote.csv", "VideoCommands")
-$Remote/Next.pressed.connect($TV.execute.bind(remote.find_command(&"skip")))
-```
-
-**C#**
-```csharp
-var remote = ResourceLoader.Load<VideoCommands>(path: "res://tv/remote.csv", typeHint: "VideoCommands");
-var tv = GetNode<VideoStreamPlayer>(path: "TV");
-GetNode<Button>(path: "Remote/Next").Pressed += () => tv.Execute(command: remote.FindCommand(name: "skip"));
-```
 
 A remote file can look like this:
 
@@ -67,10 +56,6 @@ back,Play Previous
 skip,Play Next
 end,Finish Track
 ```
-
-## Tutorials
-
-- [Video commands](Video-Commands)
 
 ## Properties
 
@@ -115,3 +100,20 @@ A modder who knows a sound list can write a film list. The same loader and saver
 ### Why no project setting with a default list, as `audio/mixer/default_commands`?
 
 That list is for a server. Film lists belong to one player, in its scene. (decided by the agent, 2026-12-20)
+
+## Example
+**GDScript**
+```gdscript
+var remote: VideoCommands = ResourceLoader.load("res://tv/remote.csv", "VideoCommands")
+$Remote/Next.pressed.connect($TV.execute.bind(remote.find_command(&"skip")))
+```
+
+**C#**
+```csharp
+var remote = ResourceLoader.Load<VideoCommands>(path: "res://tv/remote.csv", typeHint: "VideoCommands");
+var tv = GetNode<VideoStreamPlayer>(path: "TV");
+GetNode<Button>(path: "Remote/Next").Pressed += () => tv.Execute(command: remote.FindCommand(name: "skip"));
+```
+
+## Guides
+- [Video commands](Video-Commands)

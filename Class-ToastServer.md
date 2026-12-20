@@ -15,28 +15,29 @@ Queue of the short messages in the running game, such as "Game saved".
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Signals](#signals)<br>
-&emsp;6.1\. [toast_closed(toast: `ToastMessage`, reason: `CloseReason`)](#toast_closedtoast-toastmessage-reason-closereason)<br>
-&emsp;6.2\. [toast_repeated(toast: `ToastMessage`, count: `int`)](#toast_repeatedtoast-toastmessage-count-int)<br>
-&emsp;6.3\. [toast_shown(toast: `ToastMessage`)](#toast_showntoast-toastmessage)<br>
-7\. [Enumerations](#enumerations)<br>
-&emsp;7.1\. [enum CloseReason](#enum-closereason)<br>
-8\. [Property Descriptions](#property-descriptions)<br>
-&emsp;8.1\. [default_duration](#default_duration)<br>
-&emsp;8.2\. [max_waiting_count](#max_waiting_count)<br>
-&emsp;8.3\. [paused](#paused)<br>
-9\. [Method Descriptions](#method-descriptions)<br>
-&emsp;9.1\. [close_all_toasts](#close_all_toasts)<br>
-&emsp;9.2\. [close_toast](#close_toast)<br>
-&emsp;9.3\. [get_repeat_count](#get_repeat_count)<br>
-&emsp;9.4\. [get_shown_toasts](#get_shown_toasts)<br>
-&emsp;9.5\. [get_waiting_toasts](#get_waiting_toasts)<br>
-&emsp;9.6\. [push_text](#push_text)<br>
-&emsp;9.7\. [push_toast](#push_toast)<br>
-10\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [toast_closed(toast: `ToastMessage`, reason: `CloseReason`)](#toast_closedtoast-toastmessage-reason-closereason)<br>
+&emsp;5.2\. [toast_repeated(toast: `ToastMessage`, count: `int`)](#toast_repeatedtoast-toastmessage-count-int)<br>
+&emsp;5.3\. [toast_shown(toast: `ToastMessage`)](#toast_showntoast-toastmessage)<br>
+6\. [Enumerations](#enumerations)<br>
+&emsp;6.1\. [enum CloseReason](#enum-closereason)<br>
+7\. [Property Descriptions](#property-descriptions)<br>
+&emsp;7.1\. [default_duration](#default_duration)<br>
+&emsp;7.2\. [max_waiting_count](#max_waiting_count)<br>
+&emsp;7.3\. [paused](#paused)<br>
+8\. [Method Descriptions](#method-descriptions)<br>
+&emsp;8.1\. [close_all_toasts](#close_all_toasts)<br>
+&emsp;8.2\. [close_toast](#close_toast)<br>
+&emsp;8.3\. [get_repeat_count](#get_repeat_count)<br>
+&emsp;8.4\. [get_shown_toasts](#get_shown_toasts)<br>
+&emsp;8.5\. [get_waiting_toasts](#get_waiting_toasts)<br>
+&emsp;8.6\. [push_text](#push_text)<br>
+&emsp;8.7\. [push_toast](#push_toast)<br>
+9\. [Decisions](#decisions)<br>
+10\. [Example](#example)<br>
+11\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -59,24 +60,6 @@ A toast is a short message that goes away by itself. Send it from any script wit
 - **In the editor** nothing shows. A `@tool` script uses [EditorToaster](https://docs.godotengine.org/en/stable/classes/class_editortoaster.html).
 
 Every method can be called from any thread. Signals always come on the main thread, at the end of the frame. It works the same on all platforms and on the web.
-
-**GDScript**
-```gdscript
-func save() -> void:
-	ToastServer.push_text("Game saved", ToastMessage.KIND_SUCCESS)
-```
-
-**C#**
-```csharp
-public void Save()
-{
-    ToastServer.PushText(text: "Game saved", kind: ToastMessage.KindEnum.Success);
-}
-```
-
-## Tutorials
-
-- [Toasts](Toasts)
 
 ## Properties
 
@@ -198,3 +181,21 @@ On invalid input: `null`, or a toast without text and title, gives an error and 
 | Why does an equal toast give back the first one? | So that `close_toast()` always closes what is on the screen. (decided by the agent, 2026-12-20) | `ToastServer.close_toast(toast)` |
 | Why project settings and properties? | The start value belongs to the project. A player option can change it while the game runs. (decided by the agent, 2026-12-20) | `ToastServer.default_duration = TimeSpan.from_seconds(8)` |
 | Why does the limit of visible toasts not stand here? | It depends on the room on the screen, so it is in `ToastView`. (decided by the agent, 2026-12-20) | `$HUD/Toasts.max_visible_count = 2` |
+
+## Example
+**GDScript**
+```gdscript
+func save() -> void:
+	ToastServer.push_text("Game saved", ToastMessage.KIND_SUCCESS)
+```
+
+**C#**
+```csharp
+public void Save()
+{
+    ToastServer.PushText(text: "Game saved", kind: ToastMessage.KindEnum.Success);
+}
+```
+
+## Guides
+- [Toasts](Toasts)

@@ -15,17 +15,18 @@ The step of a [Tween](Class-Tween) that runs one scene transition.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [finished()](#finished)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [get_error](#get_error)<br>
-&emsp;6.2\. [set_covered_callback](#set_covered_callback)<br>
-7\. [Decisions](#decisions)<br>
-&emsp;7.1\. [What happens if the tween is killed in the middle?](#what-happens-if-the-tween-is-killed-in-the-middle)<br>
-&emsp;7.2\. [Why one callback, and not two steps for out and in?](#why-one-callback-and-not-two-steps-for-out-and-in)<br>
-&emsp;7.3\. [Why is the callback not called after a failed load?](#why-is-the-callback-not-called-after-a-failed-load)
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+&emsp;4.1\. [finished()](#finished)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [get_error](#get_error)<br>
+&emsp;5.2\. [set_covered_callback](#set_covered_callback)<br>
+6\. [Decisions](#decisions)<br>
+&emsp;6.1\. [What happens if the tween is killed in the middle?](#what-happens-if-the-tween-is-killed-in-the-middle)<br>
+&emsp;6.2\. [Why one callback, and not two steps for out and in?](#why-one-callback-and-not-two-steps-for-out-and-in)<br>
+&emsp;6.3\. [Why is the callback not called after a failed load?](#why-is-the-callback-not-called-after-a-failed-load)<br>
+7\. [Example](#example)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -54,22 +55,6 @@ I get this object from [`Tween.tween_transition_screen()`](Class-Tween#tween_tra
 - Until the picture starts to come back, the covered scene gets no input.
 - In a loop, every round starts a new transition.
 - Only on the main thread. Works on the web without threads.
-
-**GDScript**
-```gdscript
-var tween := create_tween()
-tween.tween_transition_screen().set_covered_callback(move_player_upstairs)
-```
-
-**C#**
-```csharp
-Tween tween = CreateTween();
-tween.TweenTransitionScreen().SetCoveredCallback(callback: Callable.From(action: MovePlayerUpstairs));
-```
-
-## Tutorials
-
-- [Tween Transitions](Tween-Transitions)
 
 ## Methods
 
@@ -138,3 +123,19 @@ It often saves or removes things of the old scene, and that scene stays.
 var step := tween.tween_transition_screen("res://garden.tscn")
 tween.tween_callback(func(): PlaceName.show_name("Garden" if step.get_error() == OK else "The door is stuck."))
 ```
+
+## Example
+**GDScript**
+```gdscript
+var tween := create_tween()
+tween.tween_transition_screen().set_covered_callback(move_player_upstairs)
+```
+
+**C#**
+```csharp
+Tween tween = CreateTween();
+tween.TweenTransitionScreen().SetCoveredCallback(callback: Callable.From(action: MovePlayerUpstairs));
+```
+
+## Guides
+- [Tween Transitions](Tween-Transitions)

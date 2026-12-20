@@ -15,26 +15,27 @@ One action of a film player as data, such as "next film" or "lower the film soun
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Enumerations](#enumerations)<br>
-&emsp;5.1\. [enum Command](#enum-command)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [command](#command)<br>
-&emsp;6.2\. [command_name](#command_name)<br>
-&emsp;6.3\. [fade_time](#fade_time)<br>
-&emsp;6.4\. [position](#position)<br>
-&emsp;6.5\. [speed_scale](#speed_scale)<br>
-&emsp;6.6\. [stream_path](#stream_path)<br>
-&emsp;6.7\. [track_index](#track_index)<br>
-&emsp;6.8\. [transition_path](#transition_path)<br>
-&emsp;6.9\. [volume_db](#volume_db)<br>
-7\. [Decisions](#decisions)<br>
-&emsp;7.1\. [Why not `AudioCommand` for films too?](#why-not-audiocommand-for-films-too)<br>
-&emsp;7.2\. [Why "Play Track" and not "Set Queue Index" as on audio?](#why-play-track-and-not-set-queue-index-as-on-audio)<br>
-&emsp;7.3\. [Why are the numbers not those of `AudioCommand`?](#why-are-the-numbers-not-those-of-audiocommand)<br>
-&emsp;7.4\. [Why no command for `loop` or `loop_track`?](#why-no-command-for-loop-or-loop_track)<br>
-&emsp;7.5\. [Why no `channel` or `group`?](#why-no-channel-or-group)
+3\. [Properties](#properties)<br>
+4\. [Enumerations](#enumerations)<br>
+&emsp;4.1\. [enum Command](#enum-command)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [command](#command)<br>
+&emsp;5.2\. [command_name](#command_name)<br>
+&emsp;5.3\. [fade_time](#fade_time)<br>
+&emsp;5.4\. [position](#position)<br>
+&emsp;5.5\. [speed_scale](#speed_scale)<br>
+&emsp;5.6\. [stream_path](#stream_path)<br>
+&emsp;5.7\. [track_index](#track_index)<br>
+&emsp;5.8\. [transition_path](#transition_path)<br>
+&emsp;5.9\. [volume_db](#volume_db)<br>
+6\. [Decisions](#decisions)<br>
+&emsp;6.1\. [Why not `AudioCommand` for films too?](#why-not-audiocommand-for-films-too)<br>
+&emsp;6.2\. [Why "Play Track" and not "Set Queue Index" as on audio?](#why-play-track-and-not-set-queue-index-as-on-audio)<br>
+&emsp;6.3\. [Why are the numbers not those of `AudioCommand`?](#why-are-the-numbers-not-those-of-audiocommand)<br>
+&emsp;6.4\. [Why no command for `loop` or `loop_track`?](#why-no-command-for-loop-or-loop_track)<br>
+&emsp;6.5\. [Why no `channel` or `group`?](#why-no-channel-or-group)<br>
+7\. [Example](#example)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -66,39 +67,6 @@ Each command uses only some fields; the inspector shows only those, and the othe
 A path is loaded when the command runs, not when the list loads. A film opens only when it plays.
 
 Threads and Web: a command is plain data and costs nothing until it runs. It runs on the main thread, as the calls of the player.
-
-**GDScript**
-```gdscript
-var skip := VideoCommand.new()
-skip.command_name = &"skip"
-skip.command = VideoCommand.COMMAND_PLAY_NEXT
-$TV.execute(skip)
-
-var voice := VideoCommand.new()
-voice.command = VideoCommand.COMMAND_SET_VOLUME
-voice.volume_db = -12.0
-voice.fade_time = 0.5
-$TV.execute(voice)
-```
-
-**C#**
-```csharp
-var tv = GetNode<VideoStreamPlayer>(path: "TV");
-var skip = new VideoCommand();
-skip.CommandName = "skip";
-skip.Command = VideoCommand.CommandEnum.PlayNext;
-tv.Execute(command: skip);
-
-var voice = new VideoCommand();
-voice.Command = VideoCommand.CommandEnum.SetVolume;
-voice.VolumeDb = -12.0f;
-voice.FadeTime = 0.5f;
-tv.Execute(command: voice);
-```
-
-## Tutorials
-
-- [Video commands](Video-Commands)
 
 ## Properties
 
@@ -227,3 +195,36 @@ As in #1589: `loop_track` is in the shared playlist file, so one command would c
 ### Why no `channel` or `group`?
 
 There is no server for film players, so nothing to name. The command runs where `execute()` is called. (decided by the agent, 2026-12-20)
+
+## Example
+**GDScript**
+```gdscript
+var skip := VideoCommand.new()
+skip.command_name = &"skip"
+skip.command = VideoCommand.COMMAND_PLAY_NEXT
+$TV.execute(skip)
+
+var voice := VideoCommand.new()
+voice.command = VideoCommand.COMMAND_SET_VOLUME
+voice.volume_db = -12.0
+voice.fade_time = 0.5
+$TV.execute(voice)
+```
+
+**C#**
+```csharp
+var tv = GetNode<VideoStreamPlayer>(path: "TV");
+var skip = new VideoCommand();
+skip.CommandName = "skip";
+skip.Command = VideoCommand.CommandEnum.PlayNext;
+tv.Execute(command: skip);
+
+var voice = new VideoCommand();
+voice.Command = VideoCommand.CommandEnum.SetVolume;
+voice.VolumeDb = -12.0f;
+voice.FadeTime = 0.5f;
+tv.Execute(command: voice);
+```
+
+## Guides
+- [Video commands](Video-Commands)

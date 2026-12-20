@@ -14,14 +14,14 @@ A control used for video playback.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Signals](#signals)<br>
-&emsp;4.1\. [finished()](#finished)<br>
-&emsp;4.2\. [playing_changed(playing: `bool`)](#playing_changedplaying-bool)<br>
-&emsp;4.3\. [stream_changed(stream: `VideoStream`)](#stream_changedstream-videostream)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [subtitle_path](#subtitle_path)<br>
+2\. [Properties](#properties)<br>
+3\. [Signals](#signals)<br>
+&emsp;3.1\. [finished()](#finished)<br>
+&emsp;3.2\. [playing_changed(playing: `bool`)](#playing_changedplaying-bool)<br>
+&emsp;3.3\. [stream_changed(stream: `VideoStream`)](#stream_changedstream-videostream)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [subtitle_path](#subtitle_path)<br>
+5\. [Guides](#guides)<br>
 6\. [Planned Changes](#planned-changes)<br>
 &emsp;6.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
@@ -40,10 +40,6 @@ A control used for playback of [VideoStream](Class-VideoStream) resources.
 A GDExtension plugin can add more formats.
 
 **Warning:** On Web, video playback *will* perform poorly due to missing architecture-specific assembly optimizations.
-
-## Tutorials
-
-- [Playing videos](https://docs.godotengine.org/en/stable/tutorials/animation/playing_videos.html)
 
 ## Properties
 
@@ -73,6 +69,10 @@ Emitted when `stream` is replaced by a different stream.
 - `String get_subtitle_path()`
 
 Overrides [`VideoStream.subtitle_path`](Class-VideoStream#subtitle_path) of the `stream` for a [SubtitlePlayer](Class-SubtitlePlayer) that syncs with this player. If empty, the [SubtitlePlayer](Class-SubtitlePlayer) uses the subtitle of the stream. This is only a path: nothing is loaded until a [SubtitlePlayer](Class-SubtitlePlayer) uses it.
+
+## Guides
+- [Playing videos](https://docs.godotengine.org/en/stable/tutorials/animation/playing_videos.html)
+- [Subtitle Player](Subtitle-Player)
 
 ## Planned Changes
 

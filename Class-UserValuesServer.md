@@ -17,7 +17,8 @@ Engine singleton that keeps small values of a game between runs, like "tutorial 
 2\. [Methods](#methods)<br>
 3\. [Signals](#signals)<br>
 4\. [Project settings](#project-settings)<br>
-5\. [Example](#example)
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -90,3 +91,6 @@ if (!bool(user_values->get_value("tutorial_seen", false))) {
 }
 user_values->connect("value_changed", callable_mp(this, &MyNode::_on_value_changed));
 ```
+
+## Guides
+- [User values](User-Values)

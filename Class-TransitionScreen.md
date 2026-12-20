@@ -46,7 +46,8 @@ Root of a scene that covers the screen while the next scene loads, then changes 
 &emsp;7.4\. [get_fade](#get_fade)<br>
 &emsp;7.5\. [get_load_error](#get_load_error)<br>
 &emsp;7.6\. [get_load_progress](#get_load_progress)<br>
-&emsp;7.7\. [get_state](#get_state)
+&emsp;7.7\. [get_state](#get_state)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -332,3 +333,8 @@ public override void _Ready()
 `State` **get_state**() const
 
 Returns the current step of the transition.
+
+## Guides
+- [Load Requests](Load-Requests)
+- [Scene Transitions](Scene-Transitions)
+- [Startup preloads](Startup-Preloads)
