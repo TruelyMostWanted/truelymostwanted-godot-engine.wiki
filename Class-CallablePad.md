@@ -37,6 +37,7 @@ Use a `CallablePad` for a board of actions, such as "Next wave" or "Fog". The ga
 - **Order with `toggle_mode` off:** `_pressed()` of your own script, the calls, the signal `pressed`.
 - **Order with `toggle_mode` on:** `_toggled()` of your own script, the calls, the signal `toggled`. Then `_pressed()` and the signal `pressed`.
 - **Who was it:** turn on `append_source` of a call. The function then gets the pad as its last value and can ask `get_press_velocity()`.
+- **Look:** box, tint and text color come from [Pad](Class-Pad#theme-properties). A `panel` that a theme sets for `Pad` holds here too.
 - **By script:** `press()` presses the pad. `button_pressed` switches it with its calls, `set_pressed_no_signal()` without them.
 
 What happens if something is wrong. The other calls of the pad still run in each case:
