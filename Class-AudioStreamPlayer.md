@@ -10,46 +10,47 @@ A node for audio playback.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [fade_finished()](#fade_finished)<br>
-&emsp;5.2\. [finished()](#finished)<br>
-&emsp;5.3\. [playing_changed(playing: `bool`)](#playing_changedplaying-bool)<br>
-&emsp;5.4\. [position_changed(position: `float`)](#position_changedposition-float)<br>
-&emsp;5.5\. [stream_changed(stream: `AudioStream`)](#stream_changedstream-audiostream)<br>
-&emsp;5.6\. [track_changed(index: `int`, stream: `AudioStream`)](#track_changedindex-int-stream-audiostream)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [autoplay](#autoplay)<br>
-&emsp;6.2\. [bus](#bus)<br>
-&emsp;6.3\. [max_polyphony](#max_polyphony)<br>
-&emsp;6.4\. [mix_target](#mix_target)<br>
-&emsp;6.5\. [pitch_scale](#pitch_scale)<br>
-&emsp;6.6\. [playback_type](#playback_type)<br>
-&emsp;6.7\. [playing](#playing)<br>
-&emsp;6.8\. [position_signal_interval](#position_signal_interval)<br>
-&emsp;6.9\. [stream](#stream)<br>
-&emsp;6.10\. [stream_paused](#stream_paused)<br>
-&emsp;6.11\. [subtitle_path](#subtitle_path)<br>
-&emsp;6.12\. [volume_db](#volume_db)<br>
-&emsp;6.13\. [volume_linear](#volume_linear)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [crossfade_to](#crossfade_to)<br>
-&emsp;7.2\. [fade_in](#fade_in)<br>
-&emsp;7.3\. [fade_out](#fade_out)<br>
-&emsp;7.4\. [get_current_track_index](#get_current_track_index)<br>
-&emsp;7.5\. [get_current_track_stream](#get_current_track_stream)<br>
-&emsp;7.6\. [get_fade_gain](#get_fade_gain)<br>
-&emsp;7.7\. [get_playback_position](#get_playback_position)<br>
-&emsp;7.8\. [get_position_in_playlist](#get_position_in_playlist)<br>
-&emsp;7.9\. [get_stream_playback](#get_stream_playback)<br>
-&emsp;7.10\. [get_track_position](#get_track_position)<br>
-&emsp;7.11\. [has_stream_playback](#has_stream_playback)<br>
-&emsp;7.12\. [is_fading](#is_fading)<br>
-&emsp;7.13\. [play](#play)<br>
-&emsp;7.14\. [seek](#seek)<br>
-&emsp;7.15\. [stop](#stop)
+2\. [Planned changes](#planned-changes)<br>
+3\. [Tutorials](#tutorials)<br>
+4\. [Properties](#properties)<br>
+5\. [Methods](#methods)<br>
+6\. [Signals](#signals)<br>
+&emsp;6.1\. [fade_finished()](#fade_finished)<br>
+&emsp;6.2\. [finished()](#finished)<br>
+&emsp;6.3\. [playing_changed(playing: `bool`)](#playing_changedplaying-bool)<br>
+&emsp;6.4\. [position_changed(position: `float`)](#position_changedposition-float)<br>
+&emsp;6.5\. [stream_changed(stream: `AudioStream`)](#stream_changedstream-audiostream)<br>
+&emsp;6.6\. [track_changed(index: `int`, stream: `AudioStream`)](#track_changedindex-int-stream-audiostream)<br>
+7\. [Property Descriptions](#property-descriptions)<br>
+&emsp;7.1\. [autoplay](#autoplay)<br>
+&emsp;7.2\. [bus](#bus)<br>
+&emsp;7.3\. [max_polyphony](#max_polyphony)<br>
+&emsp;7.4\. [mix_target](#mix_target)<br>
+&emsp;7.5\. [pitch_scale](#pitch_scale)<br>
+&emsp;7.6\. [playback_type](#playback_type)<br>
+&emsp;7.7\. [playing](#playing)<br>
+&emsp;7.8\. [position_signal_interval](#position_signal_interval)<br>
+&emsp;7.9\. [stream](#stream)<br>
+&emsp;7.10\. [stream_paused](#stream_paused)<br>
+&emsp;7.11\. [subtitle_path](#subtitle_path)<br>
+&emsp;7.12\. [volume_db](#volume_db)<br>
+&emsp;7.13\. [volume_linear](#volume_linear)<br>
+8\. [Method Descriptions](#method-descriptions)<br>
+&emsp;8.1\. [crossfade_to](#crossfade_to)<br>
+&emsp;8.2\. [fade_in](#fade_in)<br>
+&emsp;8.3\. [fade_out](#fade_out)<br>
+&emsp;8.4\. [get_current_track_index](#get_current_track_index)<br>
+&emsp;8.5\. [get_current_track_stream](#get_current_track_stream)<br>
+&emsp;8.6\. [get_fade_gain](#get_fade_gain)<br>
+&emsp;8.7\. [get_playback_position](#get_playback_position)<br>
+&emsp;8.8\. [get_position_in_playlist](#get_position_in_playlist)<br>
+&emsp;8.9\. [get_stream_playback](#get_stream_playback)<br>
+&emsp;8.10\. [get_track_position](#get_track_position)<br>
+&emsp;8.11\. [has_stream_playback](#has_stream_playback)<br>
+&emsp;8.12\. [is_fading](#is_fading)<br>
+&emsp;8.13\. [play](#play)<br>
+&emsp;8.14\. [seek](#seek)<br>
+&emsp;8.15\. [stop](#stop)
 <!-- /toc -->
 
 ## Description
@@ -90,6 +91,47 @@ AudioStreamPlayer *music = get_node<AudioStreamPlayer>("Music");
 music->connect("track_changed", callable_mp(this, &MyNode::_on_track_changed));
 music->fade_in(2.0f);
 ```
+
+## Planned changes
+
+> **Status:** 🟡 Planned · Contract: [#1343](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1343) · Version: 0.4.0
+
+The player can change to another stream as an [AudioStreamTransition](Class-AudioStreamTransition) describes it. `play()`, `crossfade_to()` and all other members stay as they are. Guide: [Stream transitions](Stream-Transitions).
+
+| Return | Signature |
+|---|---|
+| `void` | transition_to(stream: `AudioStream`, transition: `AudioStreamTransition` = null) |
+
+`void` **transition_to**(stream: `AudioStream`, transition: `AudioStreamTransition` = null)
+
+Changes from the stream that plays to `stream`. With `null` as `transition` it is a crossfade of one second.
+
+- **Nothing plays:** the new stream starts at once. It fades in, or starts at full volume with `MODE_CUT`.
+- **The same stream again:** if `stream` plays or waits already, it goes on and does not start again. If it was fading out, it gets loud again.
+- **During another change:** everything that sounds starts from the volume it has and follows the new `transition`. With `MODE_CROSSFADE` and `MODE_CUT`, a stream that still fades out comes back where it is. With `MODE_FADE_OUT_IN`, all others get silent first.
+- **The property `stream`:** it changes when the new stream starts. With `MODE_FADE_OUT_IN`, that is after the fade out.
+- **Playing:** `playing` stays `true` during the whole change, and `playing_changed` is not emitted. It is emitted as usual if nothing played before.
+- **Paused:** while the player is paused, both streams and the change stand still. A change that starts then waits until the player goes on.
+- **Other calls:** `play()`, `stop()`, `fade_in()`, `fade_out()`, `crossfade_to()` and setting `stream` drop a stream that waits. `seek()` keeps the change.
+- **The old stream ends early:** the new one starts at once. `finished` is not emitted for the old one.
+- **Signals:** `stream_changed` when the new stream starts, `fade_finished` when it is at full volume, also after a cut. If nothing has to change, there is no signal. `is_fading()` is `true` until the old stream is silent too.
+
+On invalid input: `null` as `stream`, or a player outside the scene tree, gives an error. Nothing changes, and the old stream goes on.
+
+**GDScript**
+```gdscript
+$Music.transition_to(fight, to_fight)
+```
+
+**C#**
+```csharp
+GetNode<AudioStreamPlayer>(path: "Music").TransitionTo(stream: fight, transition: toFight);
+```
+
+| Question | Decision |
+|---|---|
+| Why does the same stream not start again, as with `crossfade_to()`? | Two enemies enter the arena, and both call it. To start again, call `play()`. (decided by the agent, 2026-12-20) |
+| Why no property for the transition? | Most sounds never change their stream. The place that calls it knows which change fits. (decided by the agent, 2026-12-20) |
 
 ## Tutorials
 

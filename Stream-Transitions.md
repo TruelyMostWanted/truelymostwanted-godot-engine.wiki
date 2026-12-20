@@ -1,0 +1,376 @@
+# Stream Transitions
+
+> **Status:** 🟡 Planned · Docs: [#1345](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1345) · Version: 0.4.0
+
+An `AudioStreamTransition` says how one stream turns into the next: at once, both together, or one after the other. This page uses it for an arena, where calm music turns into fight music. Every name is explained in [[Class-AudioStreamTransition]] and [[Class-AudioStreamPlayer]].
+
+<!-- toc -->
+**Contents**
+
+1\. [When to use it](#when-to-use-it)<br>
+2\. [Where you see it](#where-you-see-it)<br>
+3\. [Data model and files](#data-model-and-files)<br>
+4\. [Use it](#use-it)<br>
+&emsp;4.1\. [1. Make the files](#1-make-the-files)<br>
+&emsp;4.2\. [2. Start the fight music](#2-start-the-fight-music)<br>
+&emsp;4.3\. [3. Let the first drum hit through](#3-let-the-first-drum-hit-through)<br>
+&emsp;4.4\. [4. Change without a file](#4-change-without-a-file)<br>
+&emsp;4.5\. [5. Know when it is done](#5-know-when-it-is-done)<br>
+&emsp;4.6\. [6. Keep the music when the scene changes](#6-keep-the-music-when-the-scene-changes)<br>
+&emsp;4.7\. [7. Change a sound at a place](#7-change-a-sound-at-a-place)<br>
+&emsp;4.8\. [8. Pause and stop](#8-pause-and-stop)<br>
+&emsp;4.9\. [When something goes wrong](#when-something-goes-wrong)<br>
+&emsp;4.10\. [C++ (GDExtension)](#c-gdextension)<br>
+5\. [Example](#example)<br>
+6\. [Further](#further)<br>
+7\. [Measurements](#measurements)
+<!-- /toc -->
+
+## When to use it
+
+| You want | Take |
+|---|---|
+| Calm music that turns into fight music | An `AudioStreamTransition`, as on this page |
+| One crossfade with a fixed time | `crossfade_to()`, see [[Audio-Player-Fades-And-Playlists]] |
+| A change on the next beat or bar, or with a sound in between | `AudioStreamInteractive` |
+| Drums that join the same piece of music | `AudioStreamSynchronized`, because its layers stay exactly together |
+| Songs one after another | `AudioStreamPlaylist` with its `fade_time` |
+| A queue, or music that gets quieter while somebody speaks | [[Audio-Mixer]] |
+
+## Where you see it
+
+The player walks into the arena, and the fight music takes over:
+
+![Sketch of a game: before the arena the calm music plays, in the arena it fades out while the fight music fades in](images/Stream-Transitions/game-arena.png)
+
+The inspector draws each change. The dashed line is the old stream, the solid line is the new one:
+
+![Sketch of the inspector of AudioStreamTransition: crossfade, fade out and in, cut, fade in of 0 seconds, linear curve, two different times](images/Stream-Transitions/inspector-transition.png)
+
+<!-- chapter 3: screenshot images/Stream-Transitions/inspector.png -->
+
+## Data model and files
+
+A transition is a small file. It names no streams, so one file fits all your music. This is `res://music/to_calm.tres`:
+
+```
+[gd_resource type="AudioStreamTransition" format=3]
+
+[resource]
+mode = 2
+fade_in_duration = 2.0
+```
+
+`mode = 2` means fade out, then in. `fade_out_duration` is not in the file, because it has its default of 1 second.
+
+## Use it
+
+### 1. Make the files
+
+1. Right-click the folder `music` in the FileSystem dock and choose **Create New > Resource...**. Pick `AudioStreamTransition` and save it as `to_fight.tres`.
+2. Leave **Mode** at **Crossfade**. Set both times to 0.5 seconds.
+3. Make a second file `to_calm.tres`. Set **Mode** to **Fade Out In** and **Fade In Duration** to 2 seconds. The picture shows 1 second to silence, then 2 seconds to full volume.
+
+### 2. Start the fight music
+
+The arena is an `Area2D`. It knows the player for the music, both streams and both files:
+
+**GDScript**
+```gdscript
+# arena.gd
+extends Area2D
+
+@export var music: AudioStreamPlayer
+@export var calm: AudioStream
+@export var fight: AudioStream
+@export var to_fight: AudioStreamTransition
+@export var to_calm: AudioStreamTransition
+
+func _ready() -> void:
+	body_entered.connect(_on_body_entered)
+	body_exited.connect(_on_body_exited)
+
+func _on_body_entered(_body: Node2D) -> void:
+	music.transition_to(fight, to_fight)
+
+func _on_body_exited(_body: Node2D) -> void:
+	music.transition_to(calm, to_calm)
+```
+
+**C#**
+```csharp
+// Arena.cs
+using Godot;
+
+public partial class Arena : Area2D
+{
+    [Export] public AudioStreamPlayer Music { get; set; }
+    [Export] public AudioStream Calm { get; set; }
+    [Export] public AudioStream Fight { get; set; }
+    [Export] public AudioStreamTransition ToFight { get; set; }
+    [Export] public AudioStreamTransition ToCalm { get; set; }
+
+    public override void _Ready()
+    {
+        BodyEntered += OnBodyEntered;
+        BodyExited += OnBodyExited;
+    }
+
+    private void OnBodyEntered(Node2D body)
+    {
+        Music.TransitionTo(stream: Fight, transition: ToFight);
+    }
+
+    private void OnBodyExited(Node2D body)
+    {
+        Music.TransitionTo(stream: Calm, transition: ToCalm);
+    }
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/area2d.hpp>
+#include <godot_cpp/classes/audio_stream.hpp>
+#include <godot_cpp/classes/audio_stream_player.hpp>
+#include <godot_cpp/classes/resource_loader.hpp>
+
+using namespace godot;
+
+class Arena : public Area2D {
+	GDCLASS(Arena, Area2D)
+
+	AudioStreamPlayer *music = nullptr;
+	Ref<AudioStream> calm;
+	Ref<AudioStream> fight;
+	Ref<Resource> to_fight;
+	Ref<Resource> to_calm;
+
+	void _on_body_entered(Node2D *p_body) { music->call("transition_to", fight, to_fight); }
+	void _on_body_exited(Node2D *p_body) { music->call("transition_to", calm, to_calm); }
+
+protected:
+	static void _bind_methods() {}
+
+public:
+	void _ready() override {
+		ResourceLoader *loader = ResourceLoader::get_singleton();
+		music = get_node<AudioStreamPlayer>("../Music");
+		calm = loader->load("res://music/calm.ogg");
+		fight = loader->load("res://music/fight.ogg");
+		to_fight = loader->load("res://music/to_fight.tres");
+		to_calm = loader->load("res://music/to_calm.tres");
+		connect("body_entered", callable_mp(this, &Arena::_on_body_entered));
+		connect("body_exited", callable_mp(this, &Arena::_on_body_exited));
+	}
+};
+```
+
+Choose the player, the streams and the files in the inspector of the arena:
+
+![Sketch of the script editor with transition_to, the inspector of the arena and two errors in the debugger](images/Stream-Transitions/script-and-messages.png)
+
+You do not have to check what plays at the moment. If two enemies call it, the fight music does not start twice. If the player runs away at once, the change turns around from the volume you hear:
+
+![Sketch of six moments: normal crossfade, turned around, asked for twice, paused, a third stream, the old stream ends early](images/Stream-Transitions/change-moments.png)
+
+### 3. Let the first drum hit through
+
+If the fight music starts with a hit, a fade in swallows it. In `to_fight.tres`, set **Mode** to **Fade Out In** and **Fade In Duration** to 0. The calm music goes away, and the hit comes at full volume.
+
+Two versions of the same piece get louder in the middle of a crossfade. Set **Curve** to **Linear** for them.
+
+### 4. Change without a file
+
+Without a transition it is a crossfade of one second:
+
+**GDScript**
+```gdscript
+music.transition_to(fight)
+```
+
+**C#**
+```csharp
+Music.TransitionTo(stream: Fight);
+```
+
+**C++ (GDExtension)**
+```cpp
+music->call("transition_to", fight);
+```
+
+A cut for the moment when the boss falls:
+
+**GDScript**
+```gdscript
+func _on_boss_defeated() -> void:
+	var cut := AudioStreamTransition.new()
+	cut.mode = AudioStreamTransition.MODE_CUT
+	music.transition_to(victory, cut)
+```
+
+**C#**
+```csharp
+private void OnBossDefeated()
+{
+    var cut = new AudioStreamTransition { Mode = AudioStreamTransition.ModeEnum.Cut };
+    Music.TransitionTo(stream: Victory, transition: cut);
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+// Also needs <godot_cpp/classes/class_db_singleton.hpp>.
+void Arena::_on_boss_defeated() {
+	Ref<Resource> cut = ClassDBSingleton::get_singleton()->instantiate("AudioStreamTransition");
+	cut->set("mode", 0); // MODE_CUT
+	music->call("transition_to", victory, cut);
+}
+```
+
+### 5. Know when it is done
+
+`stream_changed` comes when the new stream starts, `fade_finished` when it is at full volume:
+
+**GDScript**
+```gdscript
+func _ready() -> void:
+	music.stream_changed.connect(_on_stream_changed)
+	music.fade_finished.connect(_on_fade_finished)
+
+func _on_stream_changed(stream: AudioStream) -> void:
+	$NowPlaying.text = stream.resource_path.get_file()
+
+func _on_fade_finished() -> void:
+	$Gate.open()
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    Music.StreamChanged += OnStreamChanged;
+    Music.FadeFinished += OnFadeFinished;
+}
+
+private void OnStreamChanged(AudioStream stream)
+{
+    GetNode<Label>(path: "NowPlaying").Text = stream.ResourcePath.GetFile();
+}
+
+private void OnFadeFinished()
+{
+    GetNode<Gate>(path: "Gate").Open();
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+void Arena::_ready() {
+	music->connect("stream_changed", callable_mp(this, &Arena::_on_stream_changed));
+	music->connect("fade_finished", callable_mp(this, &Arena::_on_fade_finished));
+}
+
+void Arena::_on_stream_changed(const Ref<AudioStream> &p_stream) {
+	get_node<Label>("NowPlaying")->set_text(p_stream->get_path().get_file());
+}
+
+void Arena::_on_fade_finished() {
+	get_node<Node>("Gate")->call("open");
+}
+```
+
+If the stream plays already at full volume, nothing changes and no signal comes. So open the gate in the signal, and do not wait for it with `await`.
+
+### 6. Keep the music when the scene changes
+
+A player in the scene goes away with the scene. A global player stays:
+
+**GDScript**
+```gdscript
+func _ready() -> void:
+	var global_music := AudioStreamPlayerServer.get_or_add_global_player(&"Music")
+	global_music.transition_to(calm, to_calm)
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    AudioStreamPlayer globalMusic = AudioStreamPlayerServer.GetOrAddGlobalPlayer(name: "Music");
+    globalMusic.TransitionTo(stream: Calm, transition: ToCalm);
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+// Also needs <godot_cpp/classes/engine.hpp>.
+void Level::_ready() {
+	Object *server = Engine::get_singleton()->get_singleton("AudioStreamPlayerServer");
+	Object *global_music = server->call("get_or_add_global_player", StringName("Music"));
+	global_music->call("transition_to", calm, to_calm);
+}
+```
+
+Write this in every level. If the next level wants the same music, it simply goes on. See [[Controlling-All-Audio-Players]].
+
+### 7. Change a sound at a place
+
+`AudioStreamPlayer2D` and `AudioStreamPlayer3D` have the same call. A radio in the level turns from music to news, and both come from the radio:
+
+**GDScript**
+```gdscript
+$Radio.transition_to(news, preload("res://music/to_calm.tres"))
+```
+
+**C#**
+```csharp
+var radio = GetNode<AudioStreamPlayer2D>(path: "Radio");
+radio.TransitionTo(stream: News, transition: GD.Load<AudioStreamTransition>(path: "res://music/to_calm.tres"));
+```
+
+**C++ (GDExtension)**
+```cpp
+get_node<AudioStreamPlayer2D>("Radio")->call("transition_to", news, to_calm);
+```
+
+### 8. Pause and stop
+
+In a paused game, both streams and the change stand still. Afterwards they go on where they stopped. A global player goes on in the pause, unless you change its `process_mode`.
+
+`stop()` ends everything at once. `fade_out()` goes to silence, and a stream that was waiting does not start any more.
+
+### When something goes wrong
+
+| What you see or hear | Why |
+|---|---|
+| "Cannot change to a null stream; use fade_out() to fade to silence." | No stream is chosen in the inspector. The old one plays on. |
+| "The fade out cannot take a negative time: -1 s. Nothing changed." | A time below 0. The old value stays. |
+| The new music never comes | Something called `play()` or `stop()` during the fade out. `transition_to()` starts the stream itself. |
+| The music gets louder in the middle | Two versions of the same piece. Take the linear curve. |
+| The music sounds hollow in the middle | The same instruments play twice. Take `AudioStreamSynchronized` or a fade out and in. |
+
+### C++ (GDExtension)
+
+The C++ examples above use `call()` and `set()`. godot-cpp knows `AudioStreamTransition` and `transition_to()` by name only if you regenerate `extension_api.json` with this engine. Register `Arena` in your extension like any other class.
+
+<!-- chapter 3: embed of the C++ example -->
+
+## Example
+
+The arena of this page with calm, fight and boss music, in GDScript and in C#.
+
+<!-- chapter 3: link to the folder stream-transitions in the test project -->
+
+## Further
+
+- Works on Windows, Linux, macOS, Android, iOS and the web, also without threads. On the web, sounds played as samples get one volume step per frame, so times below 0.05 seconds can sound stepped. Sound starts there after the first click.
+- The fades follow the speed of the game, like `fade_in()`. In slow motion they take longer.
+- Equal loudness counts for a change that starts at full volume, with the same time for both fades.
+- `AudioMixerServer` and `AudioStreamPlaylist` have their own fades and do not use these files.
+- Related: [[Audio-Player-Fades-And-Playlists]], [[Controlling-All-Audio-Players]], [[Audio-Mixer]]
+- Issue: [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952)
+
+## Measurements
+
+<!-- chapter 3: players without a change, and running changes against crossfade_to(), Expected | Measured -->
