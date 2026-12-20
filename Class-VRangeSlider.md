@@ -2,7 +2,7 @@
 
 > **Status:** 🟡 Planned · Contract: [#1323](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1323) · Version: 0.4.0
 
-**Inherits:** [RangeSlider](Class-RangeSlider) < [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)
+**Inherits:** [RangeSlider](Class-RangeSlider) < [Interval](Class-Interval) < [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)
 
 A vertical slider with two handles that goes from bottom to top.
 
@@ -22,13 +22,13 @@ A vertical slider with two handles that goes from bottom to top.
 - **Does:** stands the slider along its height. Everything else is [RangeSlider](Class-RangeSlider).
 - **Does not:** lie (that is [HRangeSlider](Class-HRangeSlider)).
 - **Used by:** game menus, such as the levels that may join a match.
-- **Data model:** none of its own, all values are in `RangeSlider`.
+- **Data model:** none of its own, all values are in `Interval` and `RangeSlider`.
 
 ## Description
 
 `lower_value` is at the bottom, also in languages written from right to left. The up and down arrow keys move a handle, left and right leave the slider. Its width stays as small as the handles need it, its height comes from your layout. For that, `size_flags_horizontal` is `SIZE_SHRINK_BEGIN` from the start, as in `VSlider`.
 
-Properties, methods, signals and invalid input are on the page of [RangeSlider](Class-RangeSlider). Use it only on the main thread. It works the same on all platforms and on the web.
+Properties, methods, signals and invalid input are on the pages of [RangeSlider](Class-RangeSlider) (input, look, ticks) and [Interval](Class-Interval) (range and values). Use it only on the main thread. It works the same on all platforms and on the web.
 
 **GDScript**
 ```gdscript

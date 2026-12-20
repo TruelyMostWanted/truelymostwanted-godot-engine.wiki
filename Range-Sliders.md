@@ -2,7 +2,7 @@
 
 > **Status:** 🟡 Planned · Docs: [#1324](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1324) · Version: 0.4.0
 
-Let a player pick a span with one slider and two handles, such as a price from 1,000 € to 25,000 €. This page builds the filter of a shop. Every name is explained on its class page: [[Class-RangeSlider]], [[Class-HRangeSlider]], [[Class-VRangeSlider]].
+Let a player pick a span with one slider and two handles, such as a price from 1,000 € to 25,000 €. This page builds the filter of a shop. Every name is explained on its class page: [[Class-Interval]], [[Class-RangeSlider]], [[Class-HRangeSlider]], [[Class-VRangeSlider]].
 
 <!-- toc -->
 **Contents**
@@ -19,8 +19,9 @@ Let a player pick a span with one slider and two handles, such as a price from 1
 &emsp;3.7\. [7. Let the slider stand](#7-let-the-slider-stand)<br>
 &emsp;3.8\. [8. Make it fit for touch](#8-make-it-fit-for-touch)<br>
 &emsp;3.9\. [9. Change the range later](#9-change-the-range-later)<br>
-&emsp;3.10\. [When something goes wrong](#when-something-goes-wrong)<br>
-&emsp;3.11\. [C++ (GDExtension)](#c-gdextension)<br>
+&emsp;3.10\. [10. Build your own control](#10-build-your-own-control)<br>
+&emsp;3.11\. [When something goes wrong](#when-something-goes-wrong)<br>
+&emsp;3.12\. [C++ (GDExtension)](#c-gdextension)<br>
 4\. [Example](#example)<br>
 5\. [Further](#further)<br>
 6\. [Measurements](#measurements)
@@ -213,9 +214,11 @@ func _ready() -> void:
 
 func _on_from_value_changed(value: float) -> void:
 	price.lower_value = value
+	from.set_value_no_signal(price.lower_value)
 
 func _on_to_value_changed(value: float) -> void:
 	price.upper_value = value
+	to.set_value_no_signal(price.upper_value)
 
 func _on_price_values_changed(lower: float, upper: float) -> void:
 	from.set_value_no_signal(lower)
@@ -247,11 +250,13 @@ public partial class PriceFields : HBoxContainer
     private void OnFromValueChanged(double value)
     {
         _price.LowerValue = value;
+        _from.SetValueNoSignal(value: _price.LowerValue);
     }
 
     private void OnToValueChanged(double value)
     {
         _price.UpperValue = value;
+        _to.SetValueNoSignal(value: _price.UpperValue);
     }
 
     private void OnPriceValuesChanged(double lower, double upper)
@@ -278,10 +283,12 @@ class PriceFields : public HBoxContainer {
 
 	void _on_from_value_changed(double p_value) {
 		price->set("lower_value", p_value);
+		from->set_value_no_signal(price->get("lower_value"));
 	}
 
 	void _on_to_value_changed(double p_value) {
 		price->set("upper_value", p_value);
+		to->set_value_no_signal(price->get("upper_value"));
 	}
 
 	void _on_price_values_changed(double p_lower, double p_upper) {
@@ -305,11 +312,11 @@ public:
 };
 ```
 
-If the player types 30,000 into `From` while `To` says 25,000, `To` becomes 30,000 too. The two prices are never in the wrong order.
+If the player types 30,000 into `From` while `To` says 25,000, the handle stops at 25,000. `From` then shows 25,000 as well, because the last line of `_on_from_value_changed()` takes back what the slider has accepted. `To` never changes by itself.
 
 ### 4. Set both handles by code
 
-A button shows everything again. `set_values()` changes both handles, and the shop hears it once:
+A button shows everything again. `set_values()` changes both handles at once. The shop hears it once, and no handle stops at the old place of the other:
 
 **GDScript**
 ```gdscript
@@ -521,6 +528,67 @@ void Shop::set_highest_price(double p_highest) {
 
 If the range gets smaller, the handles move inside by themselves, and `values_changed` tells you.
 
+### 10. Build your own control
+
+You want to show a span that nobody can drag, such as the damage of a weapon from 5 to 12. Extend `Interval`: it keeps the two values in order and draws your control again when they change. You only draw:
+
+**GDScript**
+```gdscript
+# damage_bar.gd
+class_name DamageBar
+extends Interval
+
+func _draw() -> void:
+	var start := ratio_from_value(lower_value) * size.x
+	var end := ratio_from_value(upper_value) * size.x
+	draw_rect(Rect2(Vector2.ZERO, size), Color.DIM_GRAY)
+	draw_rect(Rect2(start, 0, end - start, size.y), Color.ORANGE)
+```
+
+**C#**
+```csharp
+// DamageBar.cs
+using Godot;
+
+[GlobalClass]
+public partial class DamageBar : Interval
+{
+    public override void _Draw()
+    {
+        float start = (float)RatioFromValue(value: LowerValue) * Size.X;
+        float end = (float)RatioFromValue(value: UpperValue) * Size.X;
+        DrawRect(rect: new Rect2(position: Vector2.Zero, size: Size), color: Colors.DimGray);
+        DrawRect(rect: new Rect2(x: start, y: 0, width: end - start, height: Size.Y), color: Colors.Orange);
+    }
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+// Needs a regenerated extension_api.json, see the end of this section.
+#include <godot_cpp/classes/interval.hpp>
+
+using namespace godot;
+
+class DamageBar : public Interval {
+	GDCLASS(DamageBar, Interval)
+
+protected:
+	static void _bind_methods() {}
+
+public:
+	void _draw() override {
+		const Vector2 size = get_size();
+		const double start = ratio_from_value(get_lower_value()) * size.x;
+		const double end = ratio_from_value(get_upper_value()) * size.x;
+		draw_rect(Rect2(Vector2(), size), Color(0.41, 0.41, 0.41));
+		draw_rect(Rect2(start, 0, end - start, size.y), Color(1.0, 0.65, 0.0));
+	}
+};
+```
+
+Add a `DamageBar` to your scene, give it a size, and set **Max Value** to 20, **Lower Value** to 5 and **Upper Value** to 12. To pick a value with the pointer, `ratio_to_value()` goes the other way. A finished slider with handles is `HRangeSlider`.
+
 ### When something goes wrong
 
 | What you see | Why | What to do |
@@ -528,13 +596,15 @@ If the range gets smaller, the handles move inside by themselves, and `values_ch
 | The goods change only with the mouse, not with the keys | You listen only to `drag_ended` | Add `values_changed` as in step 2 |
 | An error, and both handles stay | `set_values()` got the larger number first | Pass the lower value first |
 | A yellow warning in the scene dock | **Exp Edit** is on and **Min Value** is below 0 | Turn **Exp Edit** off, the scale is even anyway |
-| The upper handle moves when you set the lower one | The new lower value is above the upper one | Set both with `set_values()` |
+| `lower_value` is smaller than the number you set | It stopped at `upper_value`, which is still the old one | Set both with `set_values()`, after the range |
+| An animation moves the two handles to the wrong place | Each value stops at the other one, which has not moved yet | Call `set_values()` from one method track or `tween_method()` |
+| An `Interval` shows nothing | It is only a base, like `Range`, and draws nothing | Use `HRangeSlider`, or extend it as in step 10 |
 | The wheel changes the price while scrolling the page | **Scrollable** is on | Turn it off, step 6 |
 | Both handles lie on one spot | That is allowed | Pull towards the side you want, or set **Min Distance** |
 
 ### C++ (GDExtension)
 
-The C++ examples above reach the slider through its base class `Control`, with `call()`, `get()`, `set()` and `connect()`. godot-cpp knows `HRangeSlider` and `VRangeSlider` by name only if you regenerate `extension_api.json` with this engine. Then you can write `get_node<HRangeSlider>()` and `price->set_values(1000, 25000)`. Functions such as `Shop::restore_filter()` also need a line in their class. Register `Shop`, `PriceFields` and `MatchMenu` in your extension like any other class.
+The C++ examples above reach the slider through its base class `Control`, with `call()`, `get()`, `set()` and `connect()`. godot-cpp knows `HRangeSlider` and `VRangeSlider` by name only if you regenerate `extension_api.json` with this engine. Then you can write `get_node<HRangeSlider>()` and `price->set_values(1000, 25000)`. `DamageBar` of step 10 always needs this, because a C++ class must know its base class. Functions such as `Shop::restore_filter()` also need a line in their class. Register `Shop`, `PriceFields`, `MatchMenu` and `DamageBar` in your extension like any other class.
 
 <!-- chapter 3: embed of the C++ example -->
 
