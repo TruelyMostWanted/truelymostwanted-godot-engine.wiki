@@ -31,19 +31,18 @@ Describes how a video player changes from one film to the next.
 ## Responsibility
 
 - **Does:** holds the kind of the change, its times, its color or its shader.
-- **Does not:** know the films (that is [VideoStreamTransitionRule](Class-VideoStreamTransitionRule)), run the change (that is `transition_to()` of [VideoStreamPlayer](Class-VideoStreamPlayer#transitions-and-playlists)), or change scenes (that is [TransitionScreen](Class-TransitionScreen)).
-- **Used by:** the user's scripts, rules and lists, the player and its playlist.
+- **Does not:** know the films (that is [VideoStreamTransitionRule](Class-VideoStreamTransitionRule)), run the change (that is `transition_to()` of [VideoStreamPlayer](Class-VideoStreamPlayer#transitions)), or change scenes (that is [TransitionScreen](Class-TransitionScreen)).
+- **Used by:** the user's scripts, rules and lists, the player.
 - **Data model:** [#1520](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1520), `VideoStreamTransition`
 
 ## Description
 
-Use it if one film follows another, such as the films of an intro or the channels of a TV. Save it as a file, set it in the inspector, and give it to `transition_to()` or to a rule of a [VideoStreamTransitions](Class-VideoStreamTransitions).
+Use it if one film follows another, such as the channels of a TV or the films behind a menu. Save it as a file, set it in the inspector, and give it to `transition_to()` or to a rule of a [VideoStreamTransitions](Class-VideoStreamTransitions).
 
 - **In the inspector:** five small pictures above the values show the change. Values that the mode does not use are hidden. They stay saved.
 - **Sound:** the sounds change in the same time as the pictures. In a crossfade, both together stay equally loud.
 - **Shared:** it does not know how far a change is. Many players can use the same file at the same time.
 - **During a change:** the player reads the values when the change starts. Later edits count from the next change on.
-- **In a playlist:** the change ends exactly with the old film. A crossfade therefore starts the next film early. With `MODE_FADE_OUT_IN`, the fade out ends with the old film. Each time is at most half of the shorter film.
 - **Work for the device:** `MODE_CROSSFADE` and `MODE_SHADER` decode two films at once. `MODE_CUT` and `MODE_FADE_OUT_IN` play one at a time, so take them for phones and the web.
 
 Use it on the main thread. It works the same on all platforms.
@@ -178,7 +177,7 @@ How one film turns into the next. On invalid input: an unknown number gives an e
 
 | Question | Decision | Example |
 |---|---|---|
-| Why one `duration` for a crossfade, when [AudioStreamTransition](Class-AudioStreamTransition) has two times? | Two pictures are mixed by one value. With two times, one picture would be gone before the other one is there. (decided by the agent, 2026-12-20) | `duration = 1.0` |
+| Why one `duration` for a crossfade, when [AudioStreamTransition](Class-AudioStreamTransition) has two times? | Two pictures are mixed by one value. With two times, one picture would be gone before the other one is there. Two times exist only through a color. (decided by me, 2026-12-20) | `duration = 1.0` |
 | Why is there no curve for the sound? | Two films have different sounds. The curve with equal loudness is right for them. (decided by the agent, 2026-12-20) | `MODE_CROSSFADE` |
 | Why a `texture_blit` shader and not a `canvas_item` shader? | It works in the player and in `target_texture`, and it can read two pictures already. (decided by the agent, 2026-12-20) | `hint_blit_source1` |
 | Why is `progress` not written into the material? | Two TVs with one material would disturb each other, and the file would change. The player writes it into its own copy. (decided by the agent, 2026-12-20) | `uniform float progress;` |

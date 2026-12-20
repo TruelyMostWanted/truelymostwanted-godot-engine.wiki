@@ -30,19 +30,19 @@ All transitions between the films of a game or of one player, in one file.
 ## Responsibility
 
 - **Does:** holds the rules and the general transition, and finds the rule for two films.
-- **Does not:** say which films a rule is for (that is [VideoStreamTransitionRule](Class-VideoStreamTransitionRule)), or run the change (that is [VideoStreamPlayer](Class-VideoStreamPlayer#transitions-and-playlists)).
-- **Used by:** the project setting, the player and its playlist, the user's scripts.
+- **Does not:** say which films a rule is for (that is [VideoStreamTransitionRule](Class-VideoStreamTransitionRule)), or run the change (that is [VideoStreamPlayer](Class-VideoStreamPlayer#transitions)).
+- **Used by:** the project setting, the player, the user's scripts.
 - **Data model:** [#1520](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1520), `VideoStreamTransitions`
 
 ## Description
 
 Make one list for your game and name it in the project setting `video/transitions/default_list`. Every video player then uses it, without a script. A player that needs something else gets its own list in `transitions`.
 
-- **Order:** the rule of the player, the rule of the project, the general transition of the player, the general transition of the project. Without all of them, the films of a playlist cut without an empty frame, and `transition_to()` is a crossfade of one second.
+- **Order:** the rule of the player, the rule of the project, the general transition of the player, the general transition of the project. Without all of them, the change is a crossfade of one second.
 - **Closest rule:** both films, then only the old one, then only the new one. If two fit equally, the upper one is used.
 - **In the inspector:** one row per rule. A yellow line marks a rule that is never used.
-- **Edited while the game runs:** it counts from the next change between two films on.
-- **Project setting:** a `.tres` or `.res` file, empty at first. It is loaded when the first change or playlist needs it. Each export contains it. If the file is missing or is no `VideoStreamTransitions`, there is one error, and everything works as without a list.
+- **Edited while the game runs:** it counts from the next change on.
+- **Project setting:** a `.tres` or `.res` file, empty at first. It is loaded when the first change needs it. Each export contains it. If the file is missing or is no `VideoStreamTransitions`, there is one error, and everything works as without a list.
 - **Another list for weak devices:** add an override with a feature tag, such as `video/transitions/default_list.web` or `.mobile`. A list that uses only `MODE_CUT` and `MODE_FADE_OUT_IN` never plays two films at once.
 
 Use it on the main thread. It works the same on all platforms.
@@ -124,7 +124,7 @@ Adds `rule` at the end. On invalid input: `null` gives an error and changes noth
 ### find_rule
 `VideoStreamTransitionRule` **find_rule**(from: `VideoStream`, to: `VideoStream`) const
 
-Returns the closest rule of this list, or `null` if none fits. It does not look at `default_transition`, the list of the project or the film that plays. While a playlist plays, a player asks for the playlist and for its current film, and takes the closer rule. On invalid input: `null` as a film fits only an empty side.
+Returns the closest rule of this list, or `null` if none fits. It does not look at `default_transition`, the list of the project or the film that plays. On invalid input: `null` as a film fits only an empty side.
 
 ### remove_rule
 `void` **remove_rule**(index: `int`)
@@ -137,5 +137,5 @@ Removes the rule at `index`. On invalid input: an index outside the list gives a
 |---|---|---|
 | Do videos use the list of [AudioStreamTransitions](Class-AudioStreamTransitions)? | No. They get their own classes. (decided by me, 2026-12-20) | `VideoStreamTransitions` names only films |
 | Why the same order as for sounds? | One order to learn. It was decided in #952. (decided by the agent, 2026-12-20) | `video/transitions/default_list` |
-| Why does an edit count for the next film already, and not from the next start of a playlist as for sounds? | Sounds are mixed on another thread and need a copy. Films are not. (decided by the agent, 2026-12-20) | `tv_channels.add_rule(rule)` |
+| When does an edit count? | From the next change on. The player reads the list each time and keeps no copy. (decided by the agent, 2026-12-20) | `tv_channels.add_rule(rule)` |
 | Does the player switch to a cut by itself on a slow device? | No. The game would look different there, and nobody would know why. (decided by the agent, 2026-12-20) | `default_list.web` |

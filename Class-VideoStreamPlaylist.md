@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
 > **STATUS:** 🟡 Planned<br>
-> **FEATURE:** [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417)
+> **FEATURE:** [#1564](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1564)
 
 **Inherits:** [VideoStream](Class-VideoStream) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
@@ -33,17 +33,18 @@ Several films that a video player shows one after the other.
 ## Responsibility
 
 - **Does:** holds the films and says if their order is random.
-- **Does not:** play or repeat them (that is [VideoStreamPlayer](Class-VideoStreamPlayer#transitions-and-playlists)), or say how one turns into the next (that is [VideoStreamTransitions](Class-VideoStreamTransitions)).
+- **Does not:** play or repeat them (that is [VideoStreamPlayer](Class-VideoStreamPlayer#playlists)), or say how one turns into the next (that is [VideoStreamTransition](Class-VideoStreamTransition)).
 - **Used by:** the property `stream` of the player, cutscenes, the user's scripts.
-- **Data model:** [#1520](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1520), `VideoStreamPlaylist`
+- **Data model:** [#1570](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1570), `VideoStreamPlaylist`
 
 ## Description
 
-Use it for the intro of a game, or for a film made of several files. Choose it as `stream` of a [VideoStreamPlayer](Class-VideoStreamPlayer#transitions-and-playlists) and call `play()`, or turn on `autoplay`.
+Use it for the intro of a game, or for a film made of several files. Choose it as `stream` of a [VideoStreamPlayer](Class-VideoStreamPlayer#playlists) and call `play()`, or turn on `autoplay`.
 
 - **No empty frame:** the player opens the next film before it is needed. Every frame has a picture, also from WebM to Ogg Theora.
-- **Between two films:** the player looks for a [VideoStreamTransition](Class-VideoStreamTransition) in the lists, in the order of [`transition_to()`](Class-VideoStreamPlayer#transitions-and-playlists). If there is none, it cuts.
-- **Repeat:** use `loop` of the player. It repeats the whole list. With one film in the list, this film repeats without an empty frame.
+- **Between two films:** the player looks for a [VideoStreamTransition](Class-VideoStreamTransition) in the lists, in the order of [`transition_to()`](Class-VideoStreamPlayer#transitions). If there is none, it cuts.
+- **Repeat:** use `loop` of the player. It repeats the whole list. With one film in the list, this film repeats with a cut, without an empty frame.
+- **Forward and back:** `play_next_track()`, `play_previous_track()` and `play_track()` of the player. With `loop`, they go around the ends of the list.
 - **Subtitles:** each film has its own. A [SubtitlePlayer](Class-SubtitlePlayer) follows the film that is shown.
 - **Cutscenes:** a saved playlist works as `video_path` of a [Cutscene](Class-Cutscene). Skipping ends the whole list.
 - **Films that do not open:** an empty entry, a missing or broken file, and a playlist in the playlist give one error each. The next film comes. If no film is left, the player stops and emits `finished`.
@@ -81,7 +82,7 @@ public override void _Ready()
 
 ## Tutorials
 
-- [Video transitions](Video-Transitions)
+- [Video playlists](Video-Playlists)
 
 ## Properties
 
@@ -108,7 +109,7 @@ public override void _Ready()
 - `void set_shuffle(value: bool)`
 - `bool get_shuffle()`
 
-If `true`, the order is random, and each round has a new one. Each film comes once per round. On invalid input: both values are valid.
+If `true`, the order is random, and each round has a new one. Each film comes once per round. `play_next_track()` and `play_previous_track()` of the player follow this order. On invalid input: both values are valid.
 
 ### streams
 `VideoStream[]` **streams** = `[]`

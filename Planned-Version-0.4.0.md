@@ -49,7 +49,8 @@ After [Version 0.3.3](Whats-New-0.3.3)
 &emsp;5.2\. [Add support for animated PNG (APNG) and GIF](#add-support-for-animated-png-apng-and-gif)<br>
 &emsp;5.3\. [Add recording of GIF and WebM in the editor and at runtime](#add-recording-of-gif-and-webm-in-the-editor-and-at-runtime)<br>
 &emsp;5.4\. [Add info overlays to screenshots (version, date, system info)](#add-info-overlays-to-screenshots-version-date-system-info)<br>
-&emsp;5.5\. [Add `VideoStreamPlaylist` and `VideoStreamTransition`](#add-videostreamplaylist-and-videostreamtransition)<br>
+&emsp;5.5\. [Add `VideoStreamTransition` for changes between videos](#add-videostreamtransition-for-changes-between-videos)<br>
+&emsp;5.6\. [Add `VideoStreamPlaylist` for videos one after the other](#add-videostreamplaylist-for-videos-one-after-the-other)<br>
 6\. [2D](#2d)<br>
 &emsp;6.1\. [Add a node that draws thousands of Y-sorted sprites](#add-a-node-that-draws-thousands-of-y-sorted-sprites)<br>
 7\. [TileMaps](#tilemaps)<br>
@@ -326,11 +327,21 @@ Record the picture of the game as GIF and as WebM. The encoder for WebM is in th
 
 Screenshots of the [screenshot server](Screenshots) can show where they come from: application title, engine version, CPU, GPU, RAM, date and time. You choose a box or one line and one of the four corners, or use your own scene. This is the base of a "Report a problem" feature.
 
-### Add `VideoStreamPlaylist` and `VideoStreamTransition`
+### Add `VideoStreamTransition` for changes between videos
 
 **State:** 🟡 In review · **Guide:** [Video Transitions](Video-Transitions) · **Issue:** [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417)
 
-The same for videos as `AudioStreamPlaylist` and `AudioStreamTransition` for sound: several videos play one after the other, and one changes into the next with a cut, a crossfade, through a color or with your own shader. A list of rules says which change belongs to which two videos. It is planned after the video in a texture ([#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951)) and the changes between sounds ([#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952)).
+<a href="Video-Transitions"><img src="images/Video-Transitions/game-films.png" alt="Sketch of two TVs in a room that change the channel together with a wipe" width="100%"></a>
+
+One line of script changes a [`VideoStreamPlayer`](Class-VideoStreamPlayer) from one film to another, without an empty frame. A [`VideoStreamTransition`](Class-VideoStreamTransition) says how: a cut, a crossfade, through a color or with your own shader. A [list of rules](Class-VideoStreamTransitions) says which change belongs to which two films. It is planned after the video in a texture ([#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951)) and the changes between sounds ([#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952)).
+
+### Add `VideoStreamPlaylist` for videos one after the other
+
+**State:** 🟡 In review · **Guide:** [Video Playlists](Video-Playlists) · **Issue:** [#1564](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1564)
+
+<a href="Video-Playlists"><img src="images/Video-Playlists/game-intro.png" alt="Sketch of an intro: the studio film, the change to the next film, and the menu after the last one" width="100%"></a>
+
+A [`VideoStreamPlaylist`](Class-VideoStreamPlaylist) shows several films one after the other in one player, without an empty frame between them. One call goes to the next film, to the previous one, or to any other. The films cut, or flow into each other with the transitions of [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417), which comes first.
 
 ## 2D
 

@@ -37,7 +37,6 @@ A rule is one row in the list of your game: from the studio film to the engine f
 - **Files:** the rule keeps only the path of a film and never opens it.
 - **Moved files:** the inspector saves a `uid://`. The rule still fits after you move the film in the FileSystem dock. A `res://` path from a script does not move along.
 - **Films made in a script:** [`VideoStream.file`](Class-VideoStream#file) counts. A stream without a file fits only an empty side.
-- **Playlists:** a [VideoStreamPlaylist](Class-VideoStreamPlaylist) counts with its own file. See [`find_rule()`](Class-VideoStreamTransitions#find_rule) for a playlist that plays.
 - **Skipped rules:** a rule with two empty sides or without a transition is never used. The inspector marks it.
 
 Use it on the main thread. It works the same on all platforms.
