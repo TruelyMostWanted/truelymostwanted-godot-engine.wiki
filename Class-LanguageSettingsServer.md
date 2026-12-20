@@ -14,28 +14,29 @@ Settings server for the language: locale, locale channels, pseudolocalization, l
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Signals](#signals)<br>
-&emsp;4.1\. [layout_direction_changed(direction: `Window.LayoutDirection`)](#layout_direction_changeddirection-windowlayoutdirection)<br>
-&emsp;4.2\. [locale_changed(locale: `String`)](#locale_changedlocale-string)<br>
-&emsp;4.3\. [pseudolocalization_enabled_changed(enabled: `bool`)](#pseudolocalization_enabled_changedenabled-bool)<br>
-&emsp;4.4\. [root_auto_translate_mode_changed(mode: `Node.AutoTranslateMode`)](#root_auto_translate_mode_changedmode-nodeautotranslatemode)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [get_available_locales](#get_available_locales)<br>
-&emsp;5.2\. [get_available_locales_for](#get_available_locales_for)<br>
-&emsp;5.3\. [get_command_line_locale](#get_command_line_locale)<br>
-&emsp;5.4\. [get_layout_direction](#get_layout_direction)<br>
-&emsp;5.5\. [get_locale](#get_locale)<br>
-&emsp;5.6\. [get_locale_for](#get_locale_for)<br>
-&emsp;5.7\. [get_project_locale](#get_project_locale)<br>
-&emsp;5.8\. [get_root_auto_translate_mode](#get_root_auto_translate_mode)<br>
-&emsp;5.9\. [is_pseudolocalization_enabled](#is_pseudolocalization_enabled)<br>
-&emsp;5.10\. [set_layout_direction](#set_layout_direction)<br>
-&emsp;5.11\. [set_locale](#set_locale)<br>
-&emsp;5.12\. [set_locale_for](#set_locale_for)<br>
-&emsp;5.13\. [set_pseudolocalization_enabled](#set_pseudolocalization_enabled)<br>
-&emsp;5.14\. [set_root_auto_translate_mode](#set_root_auto_translate_mode)
+2\. [Methods](#methods)<br>
+3\. [Signals](#signals)<br>
+&emsp;3.1\. [layout_direction_changed(direction: `Window.LayoutDirection`)](#layout_direction_changeddirection-windowlayoutdirection)<br>
+&emsp;3.2\. [locale_changed(locale: `String`)](#locale_changedlocale-string)<br>
+&emsp;3.3\. [pseudolocalization_enabled_changed(enabled: `bool`)](#pseudolocalization_enabled_changedenabled-bool)<br>
+&emsp;3.4\. [root_auto_translate_mode_changed(mode: `Node.AutoTranslateMode`)](#root_auto_translate_mode_changedmode-nodeautotranslatemode)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [get_available_locales](#get_available_locales)<br>
+&emsp;4.2\. [get_available_locales_for](#get_available_locales_for)<br>
+&emsp;4.3\. [get_command_line_locale](#get_command_line_locale)<br>
+&emsp;4.4\. [get_layout_direction](#get_layout_direction)<br>
+&emsp;4.5\. [get_locale](#get_locale)<br>
+&emsp;4.6\. [get_locale_for](#get_locale_for)<br>
+&emsp;4.7\. [get_project_locale](#get_project_locale)<br>
+&emsp;4.8\. [get_root_auto_translate_mode](#get_root_auto_translate_mode)<br>
+&emsp;4.9\. [is_pseudolocalization_enabled](#is_pseudolocalization_enabled)<br>
+&emsp;4.10\. [set_layout_direction](#set_layout_direction)<br>
+&emsp;4.11\. [set_locale](#set_locale)<br>
+&emsp;4.12\. [set_locale_for](#set_locale_for)<br>
+&emsp;4.13\. [set_pseudolocalization_enabled](#set_pseudolocalization_enabled)<br>
+&emsp;4.14\. [set_root_auto_translate_mode](#set_root_auto_translate_mode)<br>
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -52,66 +53,11 @@ An empty locale follows the operating system. A stored locale for which no trans
 
 A change of the locale or of pseudolocalization sends `MainLoop.NOTIFICATION_TRANSLATION_CHANGED`, so auto-translated nodes update themselves. Texts that a script translated with `Object.tr()` and stored must be translated again.
 
-**GDScript**
-```gdscript
-func _ready():
-	var language_list = $LanguageList
-	language_list.add_item("System language")
-	language_list.set_item_metadata(0, "")
-	for locale in LanguageSettingsServer.get_available_locales():
-		language_list.add_item(TranslationServer.get_locale_name(locale))
-		language_list.set_item_metadata(language_list.item_count - 1, locale)
-		if locale == LanguageSettingsServer.get_locale():
-			language_list.select(language_list.item_count - 1)
 
-func _on_language_list_item_selected(index):
-	LanguageSettingsServer.set_locale($LanguageList.get_item_metadata(index))
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    var languageList = GetNode<OptionButton>("LanguageList");
-    languageList.AddItem("System language");
-    languageList.SetItemMetadata(0, "");
-    foreach (string locale in LanguageSettingsServer.GetAvailableLocales())
-    {
-        languageList.AddItem(TranslationServer.GetLocaleName(locale));
-        languageList.SetItemMetadata(languageList.ItemCount - 1, locale);
-        if (locale == LanguageSettingsServer.GetLocale())
-        {
-            languageList.Select(languageList.ItemCount - 1);
-        }
-    }
-}
-
-private void OnLanguageListItemSelected(long index)
-{
-    var languageList = GetNode<OptionButton>("LanguageList");
-    LanguageSettingsServer.SetLocale(languageList.GetItemMetadata((int)index).AsString());
-}
-```
 
 **Note:** In C#, the static class `LanguageSettingsServer` only has the methods of this class. The methods of [SettingsServer](https://docs.godotengine.org/en/stable/classes/class_settingsserver.html) are called through `LanguageSettingsServer.Singleton`.
 
 **Note:** The Web export has no command line, so `--language` has no effect there. The locale of the operating system is the browser language.
-
-**C++ (GDExtension)**
-```cpp
-#include <godot_cpp/classes/language_settings_server.hpp>
-
-LanguageSettingsServer *language = LanguageSettingsServer::get_singleton();
-PackedStringArray locales = LanguageSettingsServer::get_available_locales();
-if (locales.has("fr")) {
-	language->set_locale("fr");
-}
-```
-
-## Tutorials
-
-- [Guide: Language-Settings](Language-Settings)
-- [Guide: Settings-Servers](Settings-Servers)
 
 ## Methods
 
@@ -261,3 +207,67 @@ Enables or disables pseudolocalization (`TranslationServer.pseudolocalization_en
 `void` **set_root_auto_translate_mode**(mode: `Node.AutoTranslateMode`)
 
 Sets the auto-translate mode of the root window (`Node.auto_translate_mode`). With `Node.AUTO_TRANSLATE_MODE_DISABLED`, nodes that inherit the mode show their texts untranslated.
+
+## Example
+**GDScript**
+
+```gdscript
+func _ready():
+	var language_list = $LanguageList
+	language_list.add_item("System language")
+	language_list.set_item_metadata(0, "")
+	for locale in LanguageSettingsServer.get_available_locales():
+		language_list.add_item(TranslationServer.get_locale_name(locale))
+		language_list.set_item_metadata(language_list.item_count - 1, locale)
+		if locale == LanguageSettingsServer.get_locale():
+			language_list.select(language_list.item_count - 1)
+
+func _on_language_list_item_selected(index):
+	LanguageSettingsServer.set_locale($LanguageList.get_item_metadata(index))
+```
+
+**C#**
+
+```csharp
+public override void _Ready()
+{
+    var languageList = GetNode<OptionButton>("LanguageList");
+    languageList.AddItem("System language");
+    languageList.SetItemMetadata(0, "");
+    foreach (string locale in LanguageSettingsServer.GetAvailableLocales())
+    {
+        languageList.AddItem(TranslationServer.GetLocaleName(locale));
+        languageList.SetItemMetadata(languageList.ItemCount - 1, locale);
+        if (locale == LanguageSettingsServer.GetLocale())
+        {
+            languageList.Select(languageList.ItemCount - 1);
+        }
+    }
+}
+
+private void OnLanguageListItemSelected(long index)
+{
+    var languageList = GetNode<OptionButton>("LanguageList");
+    LanguageSettingsServer.SetLocale(languageList.GetItemMetadata((int)index).AsString());
+}
+```
+
+**C++ (GDExtension)**
+
+```cpp
+#include <godot_cpp/classes/language_settings_server.hpp>
+
+LanguageSettingsServer *language = LanguageSettingsServer::get_singleton();
+PackedStringArray locales = LanguageSettingsServer::get_available_locales();
+if (locales.has("fr")) {
+	language->set_locale("fr");
+}
+```
+
+## Guides
+
+- [Guide: Language-Settings](Language-Settings)
+- [Guide: Settings-Servers](Settings-Servers)
+- [Locale Channels](Locale-Channels)
+- [Locale Option Button](Locale-Option-Button)
+

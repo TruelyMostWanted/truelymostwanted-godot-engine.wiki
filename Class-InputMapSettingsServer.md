@@ -40,7 +40,9 @@ Settings server for the player's events of the [InputMap](Class-InputMap) action
 &emsp;7.15\. [reset_action](#reset_action)<br>
 &emsp;7.16\. [reset_all](#reset_all)<br>
 &emsp;7.17\. [set_action_deadzone](#set_action_deadzone)<br>
-&emsp;7.18\. [text_to_events](#text_to_events)
+&emsp;7.18\. [text_to_events](#text_to_events)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -56,93 +58,6 @@ When the file is loaded, the saved actions replace the bindings of their action.
 The file is `user://settings/input_map.ini` by default and stores every action as a record and every event as a record with named fields, not as [InputEvent](https://docs.godotengine.org/en/stable/classes/class_inputevent.html) sub-resources: [`InputMapSettingsAction.deadzone`](Class-InputMapSettingsAction#deadzone) and [`InputMapSettingsAction.input_events`](Class-InputMapSettingsAction#input_events) per action; [`InputMapSettingsEvent.device`](Class-InputMapSettingsEvent#device) (`Keyboard`, `Mouse`, `Gamepad`), [`InputMapSettingsEvent.input`](Class-InputMapSettingsEvent#input) (`W`, `Space`, `Left`, `WheelUp`, `A`, `LeftStickLeft`, `RightTrigger`, ...; a gamepad axis has its direction in the name), [`InputMapSettingsEvent.modifiers`](Class-InputMapSettingsEvent#modifiers) (`Ctrl+Shift`), [`InputMapSettingsEvent.key_mode`](Class-InputMapSettingsEvent#key_mode) (`Physical`, `Label` or `Printed`, keyboard only) and [`InputMapSettingsEvent.device_id`](Class-InputMapSettingsEvent#device_id) (`Any` or a joypad number) per event. JSON, YAML, TOML and XML nest the events in their action; INI writes a section per action and per event; CSV has one row per event with the columns `action`, `index`, `device`, `input`, `modifiers`, `key_mode`, `device_id` and `deadzone` (an action without events is one row with an empty `input`). The events of the settings are always in a canonical form (one key code, all devices or one joypad), so an action read back from the file equals the action that was saved. Files of version 2 (one text cell `bindings` per action, such as `Key:Ctrl+S; JoypadButton:A`) and of version 1 are still read; version 1 files in XML, TOML and YAML give their actions the project bindings until the next save.
 
 All methods below change the pending settings: in `SettingsServer.APPLY_MODE_IMMEDIATE` a change reaches [InputMap](Class-InputMap) at once and is saved at the end of the frame; in `SettingsServer.APPLY_MODE_MANUAL` it waits for [`SettingsServer.apply()`](Class-SettingsServer#apply).
-
-**GDScript**
-```gdscript
-var waiting_action = &""
-var waiting_slot = 0
-
-func _on_jump_key_button_pressed():
-	waiting_action = &"jump"
-	waiting_slot = 0
-
-func _input(event):
-	if waiting_action.is_empty() or not event.is_pressed():
-		return
-	if InputAction.get_event_device(event) == InputAction.INPUT_DEVICE_MAX:
-		return # Mouse motion, touch, ...
-	get_viewport().set_input_as_handled()
-	for other in InputMapSettingsServer.find_conflicts(event, waiting_action):
-		InputMapSettingsServer.remove_event(other, event)
-	InputMapSettingsServer.rebind(waiting_action, event, waiting_slot)
-	$JumpKeyButton.text = InputMapSettingsServer.get_event_label(event)
-	waiting_action = &""
-```
-
-**C#**
-```csharp
-private StringName _waitingAction = "";
-private int _waitingSlot = 0;
-
-private void OnJumpKeyButtonPressed()
-{
-    _waitingAction = "jump";
-    _waitingSlot = 0;
-}
-
-public override void _Input(InputEvent @event)
-{
-    if (_waitingAction.IsEmpty || !@event.IsPressed())
-    {
-        return;
-    }
-    if (InputAction.GetEventDevice(@event) == InputAction.InputDevice.Max)
-    {
-        return; // Mouse motion, touch, ...
-    }
-    GetViewport().SetInputAsHandled();
-    foreach (string other in InputMapSettingsServer.FindConflicts(@event, _waitingAction))
-    {
-        InputMapSettingsServer.RemoveEvent(other, @event);
-    }
-    InputMapSettingsServer.Rebind(_waitingAction, @event, _waitingSlot);
-    GetNode<Button>("JumpKeyButton").Text = InputMapSettingsServer.GetEventLabel(@event);
-    _waitingAction = "";
-}
-```
-
-**C#**
-```csharp
-private StringName _waitingAction = "";
-private int _waitingSlot = 0;
-
-private void OnJumpKeyButtonPressed()
-{
-    _waitingAction = "jump";
-    _waitingSlot = 0;
-}
-
-public override void _Input(InputEvent @event)
-{
-    if (_waitingAction.IsEmpty || !@event.IsPressed())
-    {
-        return;
-    }
-    if (InputAction.GetEventDevice(@event) == InputAction.InputDevice.Max)
-    {
-        return; // Mouse motion, touch, ...
-    }
-    GetViewport().SetInputAsHandled();
-    foreach (string other in InputMapSettingsServer.FindConflicts(@event, _waitingAction))
-    {
-        InputMapSettingsServer.RemoveEvent(other, @event);
-    }
-    InputMapSettingsServer.Rebind(_waitingAction, @event, _waitingSlot);
-    GetNode<Button>("JumpKeyButton").Text = InputMapSettingsServer.GetEventLabel(@event);
-    _waitingAction = "";
-}
-
-```
 
 ## Properties
 
@@ -296,3 +211,99 @@ Sets the deadzone of `action`, from `0.0` to `1.0` (see [`InputMap.action_set_de
 `InputEvent[]` **text_to_events**(text: `String`) static
 
 Returns new events of the text form `text` written by `events_to_text()`: items `[Device<N>:]<Type>:[<Modifiers>+]<Input>` separated by `;`, read like [`InputAction.text_to_event()`](Class-InputAction#text_to_event) (the older names and the `@N` suffix too). Examples: `Keyboard:W`, `Keyboard:Ctrl+Shift+S`, `Keyboard:CmdOrCtrl+Z`, `Keyboard:Colon`, `Keyboard:Shift+Semicolon`, `Keyboard:Ctrl+Plus`, `Keyboard:Shift`, `KeyboardLabel:W`, `Mouse:Ctrl+Left`, `Gamepad:LeftShoulder`, `GamepadAxis:LeftStickLeft`, `Device3:Gamepad:A`, `Device3:GamepadAxis:RightTrigger`. Items that are not valid are skipped. The events react to all devices (`InputEvent.device` `-1`), gamepad events with a `Device<N>:` prefix only to that pad.
+
+## Example
+**GDScript**
+
+```gdscript
+var waiting_action = &""
+var waiting_slot = 0
+
+func _on_jump_key_button_pressed():
+	waiting_action = &"jump"
+	waiting_slot = 0
+
+func _input(event):
+	if waiting_action.is_empty() or not event.is_pressed():
+		return
+	if InputAction.get_event_device(event) == InputAction.INPUT_DEVICE_MAX:
+		return # Mouse motion, touch, ...
+	get_viewport().set_input_as_handled()
+	for other in InputMapSettingsServer.find_conflicts(event, waiting_action):
+		InputMapSettingsServer.remove_event(other, event)
+	InputMapSettingsServer.rebind(waiting_action, event, waiting_slot)
+	$JumpKeyButton.text = InputMapSettingsServer.get_event_label(event)
+	waiting_action = &""
+```
+
+**C#**
+
+```csharp
+private StringName _waitingAction = "";
+private int _waitingSlot = 0;
+
+private void OnJumpKeyButtonPressed()
+{
+    _waitingAction = "jump";
+    _waitingSlot = 0;
+}
+
+public override void _Input(InputEvent @event)
+{
+    if (_waitingAction.IsEmpty || !@event.IsPressed())
+    {
+        return;
+    }
+    if (InputAction.GetEventDevice(@event) == InputAction.InputDevice.Max)
+    {
+        return; // Mouse motion, touch, ...
+    }
+    GetViewport().SetInputAsHandled();
+    foreach (string other in InputMapSettingsServer.FindConflicts(@event, _waitingAction))
+    {
+        InputMapSettingsServer.RemoveEvent(other, @event);
+    }
+    InputMapSettingsServer.Rebind(_waitingAction, @event, _waitingSlot);
+    GetNode<Button>("JumpKeyButton").Text = InputMapSettingsServer.GetEventLabel(@event);
+    _waitingAction = "";
+}
+```
+
+**C#**
+
+```csharp
+private StringName _waitingAction = "";
+private int _waitingSlot = 0;
+
+private void OnJumpKeyButtonPressed()
+{
+    _waitingAction = "jump";
+    _waitingSlot = 0;
+}
+
+public override void _Input(InputEvent @event)
+{
+    if (_waitingAction.IsEmpty || !@event.IsPressed())
+    {
+        return;
+    }
+    if (InputAction.GetEventDevice(@event) == InputAction.InputDevice.Max)
+    {
+        return; // Mouse motion, touch, ...
+    }
+    GetViewport().SetInputAsHandled();
+    foreach (string other in InputMapSettingsServer.FindConflicts(@event, _waitingAction))
+    {
+        InputMapSettingsServer.RemoveEvent(other, @event);
+    }
+    InputMapSettingsServer.Rebind(_waitingAction, @event, _waitingSlot);
+    GetNode<Button>("JumpKeyButton").Text = InputMapSettingsServer.GetEventLabel(@event);
+    _waitingAction = "";
+}
+
+```
+
+## Guides
+
+- [Input Map Settings](Input-Map-Settings)
+

@@ -29,7 +29,8 @@ One event as stored in the file of [InputMapSettingsServer](Class-InputMapSettin
 &emsp;6.1\. [from_event](#from_event)<br>
 &emsp;6.2\. [from_text](#from_text)<br>
 &emsp;6.3\. [to_event](#to_event)<br>
-&emsp;6.4\. [to_text](#to_text)
+&emsp;6.4\. [to_text](#to_text)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -131,3 +132,8 @@ Returns a new event of this record, or `null` if it is not valid (no `input`, an
 `String` **to_text**() const
 
 Returns the text form `[Device<N>:]<Type>:[<Modifiers>+]<Input>` of this record, as [`InputAction.event_to_text()`](Class-InputAction#event_to_text) writes it: `Keyboard:Ctrl+S`, `KeyboardLabel:E`, `Mouse:Left`, `Gamepad:A`, `GamepadAxis:LeftStickLeft`, `Device1:Gamepad:A` (the prefix only for one pad).
+
+## Guides
+
+- No guide yet.
+

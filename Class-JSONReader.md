@@ -15,9 +15,11 @@ Reads a JSON table file record by record.
 
 1\. [Description](#description)<br>
 2\. [Methods](#methods)<br>
-3\. [Method descriptions](#method-descriptions)<br>
+3\. [Method Descriptions](#method-descriptions)<br>
 &emsp;3.1\. [open](#open)<br>
-&emsp;3.2\. [open_buffer](#open_buffer)
+&emsp;3.2\. [open_buffer](#open_buffer)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -26,19 +28,7 @@ Reads a JSON table file record by record.
 
 On open the reader scans the root entries once (bytes only) to choose the table the same way [`DataTable.load()`](Class-DataTable#load) does; then it cuts one object at a time out of the file and parses only that object with [JSON](Class-JSON). A document that holds no list of records is an error (`ERR_INVALID_DATA`).
 
-**GDScript**
-```gdscript
-var reader = JSONReader.open("user://items.json")
-print(reader.get_table_name()) # "Items" for {"Items": [ ... ]}.
-var records = reader.read_records(100)
-```
 
-**C#**
-```csharp
-var reader = JsonReader.Open("user://items.json");
-GD.Print(reader.GetTableName()); // "Items" for {"Items": [ ... ]}.
-var records = reader.ReadRecords(100);
-```
 
 See RecordReader for reading, seeking, errors and the whole file fallback.
 
@@ -51,7 +41,7 @@ See the guide [Record readers and writers](Text-Serialization).
 | 0.3.0 | static JSONReader | [open](#open)(String path, SerializerOptions options = null) |
 | 0.3.0 | static JSONReader | [open_buffer](#open_buffer)(PackedByteArray bytes, SerializerOptions options = null) |
 
-## Method descriptions
+## Method Descriptions
 
 ### open
 
@@ -64,3 +54,25 @@ Opens the file at `path` and reads what comes before the first record. `options`
 `static JSONReader open_buffer(PackedByteArray bytes, SerializerOptions options = null)`
 
 Like [`open()`](#open), for a document that is already in memory, for example from a download. The bytes are kept until the reader is closed.
+
+## Example
+**GDScript**
+
+```gdscript
+var reader = JSONReader.open("user://items.json")
+print(reader.get_table_name()) # "Items" for {"Items": [ ... ]}.
+var records = reader.read_records(100)
+```
+
+**C#**
+
+```csharp
+var reader = JsonReader.Open("user://items.json");
+GD.Print(reader.GetTableName()); // "Items" for {"Items": [ ... ]}.
+var records = reader.ReadRecords(100);
+```
+
+## Guides
+
+- No guide yet.
+

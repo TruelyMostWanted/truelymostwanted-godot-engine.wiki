@@ -15,28 +15,29 @@ A line chart in which the player adds, moves and deletes points.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Signals](#signals)<br>
-&emsp;6.1\. [edit_ended(changed: `bool`)](#edit_endedchanged-bool)<br>
-&emsp;6.2\. [edit_started()](#edit_started)<br>
-&emsp;6.3\. [point_selected(index: `int`)](#point_selectedindex-int)<br>
-&emsp;6.4\. [points_edited()](#points_edited)<br>
-7\. [Constants](#constants)<br>
-8\. [Theme Properties](#theme-properties)<br>
-9\. [Property Descriptions](#property-descriptions)<br>
-&emsp;9.1\. [editable](#editable)<br>
-&emsp;9.2\. [edited_series](#edited_series)<br>
-&emsp;9.3\. [value_snap](#value_snap)<br>
-&emsp;9.4\. [values_only](#values_only)<br>
-&emsp;9.5\. [x_snap](#x_snap)<br>
-10\. [Method Descriptions](#method-descriptions)<br>
-&emsp;10.1\. [add_point_after_selected](#add_point_after_selected)<br>
-&emsp;10.2\. [get_selected_point](#get_selected_point)<br>
-&emsp;10.3\. [remove_selected_point](#remove_selected_point)<br>
-&emsp;10.4\. [select_point](#select_point)<br>
-11\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [edit_ended(changed: `bool`)](#edit_endedchanged-bool)<br>
+&emsp;5.2\. [edit_started()](#edit_started)<br>
+&emsp;5.3\. [point_selected(index: `int`)](#point_selectedindex-int)<br>
+&emsp;5.4\. [points_edited()](#points_edited)<br>
+6\. [Constants](#constants)<br>
+7\. [Theme Properties](#theme-properties)<br>
+8\. [Property Descriptions](#property-descriptions)<br>
+&emsp;8.1\. [editable](#editable)<br>
+&emsp;8.2\. [edited_series](#edited_series)<br>
+&emsp;8.3\. [value_snap](#value_snap)<br>
+&emsp;8.4\. [values_only](#values_only)<br>
+&emsp;8.5\. [x_snap](#x_snap)<br>
+9\. [Method Descriptions](#method-descriptions)<br>
+&emsp;9.1\. [add_point_after_selected](#add_point_after_selected)<br>
+&emsp;9.2\. [get_selected_point](#get_selected_point)<br>
+&emsp;9.3\. [remove_selected_point](#remove_selected_point)<br>
+&emsp;9.4\. [select_point](#select_point)<br>
+10\. [Decisions](#decisions)<br>
+11\. [Example](#example)<br>
+12\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -62,47 +63,6 @@ Use `LineChartEdit` where a player shapes data, such as the number of enemies pe
 - **Script changes** are silent. If a script changes the points during a move, the move ends and the new points stay.
 
 Like every control in the scene tree, use it only on the main thread. From another thread, use `call_deferred()`. It works the same on all platforms and on the web.
-
-**GDScript**
-```gdscript
-@onready var chart: LineChartEdit = $WaveChart
-
-func _ready() -> void:
-	var enemies := ChartSeries.new()
-	enemies.values = [5, 8, 12, 9]
-	chart.add_series(enemies)
-	chart.value_snap = 1
-	chart.edit_ended.connect(_on_chart_edit_ended)
-
-func _on_chart_edit_ended(changed: bool) -> void:
-	if changed:
-		print(chart.series[0].values)  # [5.0, 8.0, 14.0, 9.0]
-```
-
-**C#**
-```csharp
-private LineChartEdit _chart;
-
-public override void _Ready()
-{
-    _chart = GetNode<LineChartEdit>(path: "WaveChart");
-    var enemies = new ChartSeries();
-    enemies.Values = new double[] { 5, 8, 12, 9 };
-    _chart.AddSeries(series: enemies);
-    _chart.ValueSnap = 1;
-    _chart.EditEnded += OnChartEditEnded;
-}
-
-private void OnChartEditEnded(bool changed)
-{
-    if (changed)
-        GD.Print(string.Join(separator: ", ", values: _chart.Series[0].Values));  // 5, 8, 14, 9
-}
-```
-
-## Tutorials
-
-- [Charts](Charts)
 
 ## Properties
 
@@ -223,3 +183,48 @@ Selects a point of the edited series. `NO_POINT` ends the selection. Emits no si
 | Do the two methods for buttons emit signals? | Yes. The player has pressed the button, and one function handles every change. (decided by the agent, 2026-12-20) | `add_button.pressed.connect(chart.add_point_after_selected)` |
 | Why do arrow keys not follow the value? | A player looks at the screen, not at the axis. (decided by the agent, 2026-12-20) | Corner at the top: the up key moves the point up, 8 becomes 7. |
 | Can a point pass its neighbour? | No. Its place in the list stays the same during a move. (decided by the agent, 2026-12-20) | Wave 5 never becomes wave 6. |
+
+## Example
+**GDScript**
+
+```gdscript
+@onready var chart: LineChartEdit = $WaveChart
+
+func _ready() -> void:
+	var enemies := ChartSeries.new()
+	enemies.values = [5, 8, 12, 9]
+	chart.add_series(enemies)
+	chart.value_snap = 1
+	chart.edit_ended.connect(_on_chart_edit_ended)
+
+func _on_chart_edit_ended(changed: bool) -> void:
+	if changed:
+		print(chart.series[0].values)  # [5.0, 8.0, 14.0, 9.0]
+```
+
+**C#**
+
+```csharp
+private LineChartEdit _chart;
+
+public override void _Ready()
+{
+    _chart = GetNode<LineChartEdit>(path: "WaveChart");
+    var enemies = new ChartSeries();
+    enemies.Values = new double[] { 5, 8, 12, 9 };
+    _chart.AddSeries(series: enemies);
+    _chart.ValueSnap = 1;
+    _chart.EditEnded += OnChartEditEnded;
+}
+
+private void OnChartEditEnded(bool changed)
+{
+    if (changed)
+        GD.Print(string.Join(separator: ", ", values: _chart.Series[0].Values));  // 5, 8, 14, 9
+}
+```
+
+## Guides
+
+- [Charts](Charts)
+

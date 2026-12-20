@@ -17,35 +17,36 @@ Abstract base class for controls that show or pick a lower and an upper value in
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Signals](#signals)<br>
-&emsp;6.1\. [lower_value_changed(value: `float`)](#lower_value_changedvalue-float)<br>
-&emsp;6.2\. [upper_value_changed(value: `float`)](#upper_value_changedvalue-float)<br>
-&emsp;6.3\. [values_changed(lower: `float`, upper: `float`)](#values_changedlower-float-upper-float)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [exp_edit](#exp_edit)<br>
-&emsp;7.2\. [lower_value](#lower_value)<br>
-&emsp;7.3\. [max_value](#max_value)<br>
-&emsp;7.4\. [min_distance](#min_distance)<br>
-&emsp;7.5\. [min_value](#min_value)<br>
-&emsp;7.6\. [step](#step)<br>
-&emsp;7.7\. [upper_value](#upper_value)<br>
-8\. [Method Descriptions](#method-descriptions)<br>
-&emsp;8.1\. [_values_changed](#_values_changed)<br>
-&emsp;8.2\. [ratio_from_value](#ratio_from_value)<br>
-&emsp;8.3\. [ratio_to_value](#ratio_to_value)<br>
-&emsp;8.4\. [set_values](#set_values)<br>
-&emsp;8.5\. [set_values_no_signal](#set_values_no_signal)<br>
-9\. [Decisions](#decisions)<br>
-&emsp;9.1\. [Why is it not a Range?](#why-is-it-not-a-range)<br>
-&emsp;9.2\. [Why lower and upper, not left and right or min and max?](#why-lower-and-upper-not-left-and-right-or-min-and-max)<br>
-&emsp;9.3\. [What happens if code sets the lower value above the upper one?](#what-happens-if-code-sets-the-lower-value-above-the-upper-one)<br>
-&emsp;9.4\. [Why does the order not matter before the scene tree?](#why-does-the-order-not-matter-before-the-scene-tree)<br>
-&emsp;9.5\. [Does undo in the inspector bring both values back?](#does-undo-in-the-inspector-bring-both-values-back)<br>
-&emsp;9.6\. [Why do changes by code emit the signals?](#why-do-changes-by-code-emit-the-signals)<br>
-&emsp;9.7\. [Why can the end always be reached?](#why-can-the-end-always-be-reached)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [lower_value_changed(value: `float`)](#lower_value_changedvalue-float)<br>
+&emsp;5.2\. [upper_value_changed(value: `float`)](#upper_value_changedvalue-float)<br>
+&emsp;5.3\. [values_changed(lower: `float`, upper: `float`)](#values_changedlower-float-upper-float)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [exp_edit](#exp_edit)<br>
+&emsp;6.2\. [lower_value](#lower_value)<br>
+&emsp;6.3\. [max_value](#max_value)<br>
+&emsp;6.4\. [min_distance](#min_distance)<br>
+&emsp;6.5\. [min_value](#min_value)<br>
+&emsp;6.6\. [step](#step)<br>
+&emsp;6.7\. [upper_value](#upper_value)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [_values_changed](#_values_changed)<br>
+&emsp;7.2\. [ratio_from_value](#ratio_from_value)<br>
+&emsp;7.3\. [ratio_to_value](#ratio_to_value)<br>
+&emsp;7.4\. [set_values](#set_values)<br>
+&emsp;7.5\. [set_values_no_signal](#set_values_no_signal)<br>
+8\. [Decisions](#decisions)<br>
+&emsp;8.1\. [Why is it not a Range?](#why-is-it-not-a-range)<br>
+&emsp;8.2\. [Why lower and upper, not left and right or min and max?](#why-lower-and-upper-not-left-and-right-or-min-and-max)<br>
+&emsp;8.3\. [What happens if code sets the lower value above the upper one?](#what-happens-if-code-sets-the-lower-value-above-the-upper-one)<br>
+&emsp;8.4\. [Why does the order not matter before the scene tree?](#why-does-the-order-not-matter-before-the-scene-tree)<br>
+&emsp;8.5\. [Does undo in the inspector bring both values back?](#does-undo-in-the-inspector-bring-both-values-back)<br>
+&emsp;8.6\. [Why do changes by code emit the signals?](#why-do-changes-by-code-emit-the-signals)<br>
+&emsp;8.7\. [Why can the end always be reached?](#why-can-the-end-always-be-reached)<br>
+9\. [Example](#example)<br>
+10\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -67,41 +68,6 @@ Abstract base class for controls that show or pick a lower and an upper value in
 - **Drawing:** each change of a value, the range or the scale draws the control again, so `_draw()` is enough to keep it up to date. [ratio_from_value](#ratio_from_value) says where a value belongs.
 
 Like every control in the scene tree, use it only on the main thread. From another thread, use `call_deferred()`. It works the same on all platforms and on the web.
-
-**GDScript**
-```gdscript
-# damage_bar.gd
-class_name DamageBar
-extends Interval
-
-func _draw() -> void:
-	var start := ratio_from_value(lower_value) * size.x
-	var end := ratio_from_value(upper_value) * size.x
-	draw_rect(Rect2(Vector2.ZERO, size), Color.DIM_GRAY)
-	draw_rect(Rect2(start, 0, end - start, size.y), Color.ORANGE)
-```
-
-**C#**
-```csharp
-// DamageBar.cs
-using Godot;
-
-[GlobalClass]
-public partial class DamageBar : Interval
-{
-    public override void _Draw()
-    {
-        float start = (float)RatioFromValue(value: LowerValue) * Size.X;
-        float end = (float)RatioFromValue(value: UpperValue) * Size.X;
-        DrawRect(rect: new Rect2(position: Vector2.Zero, size: Size), color: Colors.DimGray);
-        DrawRect(rect: new Rect2(x: start, y: 0, width: end - start, height: Size.Y), color: Colors.Orange);
-    }
-}
-```
-
-## Tutorials
-
-- [Range-Sliders](Range-Sliders), step 10
 
 ## Properties
 
@@ -271,3 +237,42 @@ Yes, with one step. If a smaller `max_value` has moved both values, undo restore
 ### Why can the end always be reached?
 
 In `Range`, 0 to 100 in steps of 30 ends at 90. In a filter the player must be able to say "no upper limit".
+
+## Example
+**GDScript**
+
+```gdscript
+# damage_bar.gd
+class_name DamageBar
+extends Interval
+
+func _draw() -> void:
+	var start := ratio_from_value(lower_value) * size.x
+	var end := ratio_from_value(upper_value) * size.x
+	draw_rect(Rect2(Vector2.ZERO, size), Color.DIM_GRAY)
+	draw_rect(Rect2(start, 0, end - start, size.y), Color.ORANGE)
+```
+
+**C#**
+
+```csharp
+// DamageBar.cs
+using Godot;
+
+[GlobalClass]
+public partial class DamageBar : Interval
+{
+    public override void _Draw()
+    {
+        float start = (float)RatioFromValue(value: LowerValue) * Size.X;
+        float end = (float)RatioFromValue(value: UpperValue) * Size.X;
+        DrawRect(rect: new Rect2(position: Vector2.Zero, size: Size), color: Colors.DimGray);
+        DrawRect(rect: new Rect2(x: start, y: 0, width: end - start, height: Size.Y), color: Colors.Orange);
+    }
+}
+```
+
+## Guides
+
+- [Range-Sliders](Range-Sliders), step 10
+

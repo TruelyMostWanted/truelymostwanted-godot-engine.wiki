@@ -14,29 +14,30 @@ Settings resource of [InputSettingsServer](Class-InputSettingsServer): sensitivi
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Property Descriptions](#property-descriptions)<br>
-&emsp;4.1\. [allow_keyboard_for_current_player](#allow_keyboard_for_current_player)<br>
-&emsp;4.2\. [emulate_mouse_from_touch](#emulate_mouse_from_touch)<br>
-&emsp;4.3\. [emulate_touch_from_mouse](#emulate_touch_from_mouse)<br>
-&emsp;4.4\. [first_player_device_id](#first_player_device_id)<br>
-&emsp;4.5\. [gamepad_deadzone](#gamepad_deadzone)<br>
-&emsp;4.6\. [gamepad_sensitivity](#gamepad_sensitivity)<br>
-&emsp;4.7\. [gamepad_x_inverted](#gamepad_x_inverted)<br>
-&emsp;4.8\. [gamepad_y_inverted](#gamepad_y_inverted)<br>
-&emsp;4.9\. [keyboard_sensitivity](#keyboard_sensitivity)<br>
-&emsp;4.10\. [keyboard_x_inverted](#keyboard_x_inverted)<br>
-&emsp;4.11\. [keyboard_y_inverted](#keyboard_y_inverted)<br>
-&emsp;4.12\. [mouse_confined](#mouse_confined)<br>
-&emsp;4.13\. [mouse_sensitivity](#mouse_sensitivity)<br>
-&emsp;4.14\. [mouse_smoothing](#mouse_smoothing)<br>
-&emsp;4.15\. [mouse_x_inverted](#mouse_x_inverted)<br>
-&emsp;4.16\. [mouse_y_inverted](#mouse_y_inverted)<br>
-&emsp;4.17\. [toggle_actions](#toggle_actions)<br>
-&emsp;4.18\. [use_accumulated_input](#use_accumulated_input)<br>
-&emsp;4.19\. [vibration_enabled](#vibration_enabled)<br>
-&emsp;4.20\. [vibration_strength](#vibration_strength)
+2\. [Properties](#properties)<br>
+3\. [Property Descriptions](#property-descriptions)<br>
+&emsp;3.1\. [allow_keyboard_for_current_player](#allow_keyboard_for_current_player)<br>
+&emsp;3.2\. [emulate_mouse_from_touch](#emulate_mouse_from_touch)<br>
+&emsp;3.3\. [emulate_touch_from_mouse](#emulate_touch_from_mouse)<br>
+&emsp;3.4\. [first_player_device_id](#first_player_device_id)<br>
+&emsp;3.5\. [gamepad_deadzone](#gamepad_deadzone)<br>
+&emsp;3.6\. [gamepad_sensitivity](#gamepad_sensitivity)<br>
+&emsp;3.7\. [gamepad_x_inverted](#gamepad_x_inverted)<br>
+&emsp;3.8\. [gamepad_y_inverted](#gamepad_y_inverted)<br>
+&emsp;3.9\. [keyboard_sensitivity](#keyboard_sensitivity)<br>
+&emsp;3.10\. [keyboard_x_inverted](#keyboard_x_inverted)<br>
+&emsp;3.11\. [keyboard_y_inverted](#keyboard_y_inverted)<br>
+&emsp;3.12\. [mouse_confined](#mouse_confined)<br>
+&emsp;3.13\. [mouse_sensitivity](#mouse_sensitivity)<br>
+&emsp;3.14\. [mouse_smoothing](#mouse_smoothing)<br>
+&emsp;3.15\. [mouse_x_inverted](#mouse_x_inverted)<br>
+&emsp;3.16\. [mouse_y_inverted](#mouse_y_inverted)<br>
+&emsp;3.17\. [toggle_actions](#toggle_actions)<br>
+&emsp;3.18\. [use_accumulated_input](#use_accumulated_input)<br>
+&emsp;3.19\. [vibration_enabled](#vibration_enabled)<br>
+&emsp;3.20\. [vibration_strength](#vibration_strength)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -46,32 +47,6 @@ The data of the settings domain `"input"`. [InputSettingsServer](Class-InputSett
 Only `emulate_mouse_from_touch`, `emulate_touch_from_mouse` and `use_accumulated_input` reach the engine ([Input](https://docs.godotengine.org/en/stable/classes/class_input.html)). All other values are game-side values: the engine stores them, and the game applies them through the helpers of [InputSettingsServer](Class-InputSettingsServer), for example [`InputSettingsServer.apply_to_mouse_motion()`](Class-InputSettingsServer#apply_to_mouse_motion).
 
 It can also be used as the project defaults of the domain: save an `InputSettings` as a `.tres` file and name it in the project setting `settings/input/defaults`.
-
-**GDScript**
-```gdscript
-var applied: InputSettings = InputSettingsServer.get_applied_settings()
-print("Mouse sensitivity: ", applied.mouse_sensitivity, ", invert Y: ", applied.mouse_y_inverted)
-```
-
-**C#**
-```csharp
-var applied = (InputSettings)InputSettingsServer.Singleton.GetAppliedSettings();
-GD.Print("Mouse sensitivity: ", applied.MouseSensitivity, ", invert Y: ", applied.MouseYInverted);
-```
-
-**C++ (GDExtension)**
-```cpp
-#include <godot_cpp/classes/input_settings.hpp>
-#include <godot_cpp/classes/input_settings_server.hpp>
-
-Ref<InputSettings> applied = InputSettingsServer::get_singleton()->get_applied_settings();
-UtilityFunctions::print("Mouse sensitivity: ", applied->get_mouse_sensitivity(), ", invert Y: ", applied->is_mouse_y_inverted());
-```
-
-## Tutorials
-
-- [Guide: Input-Settings](Input-Settings)
-- [Guide: Settings-Servers](Settings-Servers)
 
 ## Properties
 
@@ -239,3 +214,34 @@ If `false`, [`InputSettingsServer.vibrate()`](Class-InputSettingsServer#vibrate)
 - `float get_vibration_strength()`
 
 The factor for the magnitudes passed to [`InputSettingsServer.vibrate()`](Class-InputSettingsServer#vibrate), from `0.0` to `1.0`.
+
+## Example
+**GDScript**
+
+```gdscript
+var applied: InputSettings = InputSettingsServer.get_applied_settings()
+print("Mouse sensitivity: ", applied.mouse_sensitivity, ", invert Y: ", applied.mouse_y_inverted)
+```
+
+**C#**
+
+```csharp
+var applied = (InputSettings)InputSettingsServer.Singleton.GetAppliedSettings();
+GD.Print("Mouse sensitivity: ", applied.MouseSensitivity, ", invert Y: ", applied.MouseYInverted);
+```
+
+**C++ (GDExtension)**
+
+```cpp
+#include <godot_cpp/classes/input_settings.hpp>
+#include <godot_cpp/classes/input_settings_server.hpp>
+
+Ref<InputSettings> applied = InputSettingsServer::get_singleton()->get_applied_settings();
+UtilityFunctions::print("Mouse sensitivity: ", applied->get_mouse_sensitivity(), ", invert Y: ", applied->is_mouse_y_inverted());
+```
+
+## Guides
+
+- [Guide: Input-Settings](Input-Settings)
+- [Guide: Settings-Servers](Settings-Servers)
+

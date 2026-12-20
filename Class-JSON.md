@@ -16,46 +16,14 @@ Godot's own helper class to create and parse JSON data. In 0.3.3 it is the class
 1\. [Description](#description)<br>
 2\. [The way to our serializers](#the-way-to-our-serializers)<br>
 3\. [Notes](#notes)<br>
-4\. [Measurements](#measurements)
+4\. [Measurements](#measurements)<br>
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
 `JSON` is a `Resource` and no `TextFile`. A `.json` file loads as a `JSON` with `data` already parsed, as in Godot. `JSON.parse(text, true)` parses a text and keeps it for `get_parsed_text()`; `JSON.stringify(data, indent)` writes one. The full reference is in the [Godot documentation](https://docs.godotengine.org/en/stable/classes/class_json.html).
-
-**GDScript**
-```gdscript
-var json := JSON.new()
-if json.parse('{"hp": 120}', true) == OK:
-	print(json.data["hp"]) # Prints 120.0
-else:
-	print("Line %d: %s" % [json.get_error_line(), json.get_error_message()])
-var text := JSON.stringify({"hp": 120}, "\t")
-```
-
-**C#**
-```csharp
-var json = new Json();
-if (json.Parse("{\"hp\": 120}", true) == Error.Ok)
-{
-    GD.Print(json.Data.AsGodotDictionary()["hp"]); // Prints 120
-}
-else
-{
-    GD.Print($"Line {json.GetErrorLine()}: {json.GetErrorMessage()}");
-}
-string text = Json.Stringify(new Godot.Collections.Dictionary { ["hp"] = 120 }, "\t");
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<JSON> json;
-json.instantiate();
-if (json->parse("{\"hp\": 120}", true) == OK) {
-	UtilityFunctions::print(Dictionary(json->get_data())["hp"]); // Prints 120
-}
-String text = JSON::stringify(Dictionary(), "\t");
-```
 
 ## The way to our serializers
 
@@ -84,3 +52,48 @@ See [Migrate From 0.3.2 To 0.3.3](Migrate-From-0.3.2-To-0.3.3).
 ## Measurements
 
 No measurement: the class is Godot's. The numbers of the json module are on the pages of its classes.
+
+## Example
+**GDScript**
+
+```gdscript
+var json := JSON.new()
+if json.parse('{"hp": 120}', true) == OK:
+	print(json.data["hp"]) # Prints 120.0
+else:
+	print("Line %d: %s" % [json.get_error_line(), json.get_error_message()])
+var text := JSON.stringify({"hp": 120}, "\t")
+```
+
+**C#**
+
+```csharp
+var json = new Json();
+if (json.Parse("{\"hp\": 120}", true) == Error.Ok)
+{
+    GD.Print(json.Data.AsGodotDictionary()["hp"]); // Prints 120
+}
+else
+{
+    GD.Print($"Line {json.GetErrorLine()}: {json.GetErrorMessage()}");
+}
+string text = Json.Stringify(new Godot.Collections.Dictionary { ["hp"] = 120 }, "\t");
+```
+
+**C++ (GDExtension)**
+
+```cpp
+Ref<JSON> json;
+json.instantiate();
+if (json->parse("{\"hp\": 120}", true) == OK) {
+	UtilityFunctions::print(Dictionary(json->get_data())["hp"]); // Prints 120
+}
+String text = JSON::stringify(Dictionary(), "\t");
+```
+
+## Guides
+
+- [Data File Inspector](Data-File-Inspector)
+- [Files, formats and loading](Files-Formats-And-Loading)
+- [Migrate From 0.3.2 To 0.3.3](Migrate-From-0.3.2-To-0.3.3)
+

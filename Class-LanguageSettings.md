@@ -14,16 +14,17 @@ Settings resource of [LanguageSettingsServer](https://docs.godotengine.org/en/st
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Property Descriptions](#property-descriptions)<br>
-&emsp;4.1\. [audio_locale](#audio_locale)<br>
-&emsp;4.2\. [interface_locale](#interface_locale)<br>
-&emsp;4.3\. [layout_direction](#layout_direction)<br>
-&emsp;4.4\. [locale](#locale)<br>
-&emsp;4.5\. [pseudolocalization_enabled](#pseudolocalization_enabled)<br>
-&emsp;4.6\. [root_auto_translate_mode](#root_auto_translate_mode)<br>
-&emsp;4.7\. [subtitles_locale](#subtitles_locale)
+2\. [Properties](#properties)<br>
+3\. [Property Descriptions](#property-descriptions)<br>
+&emsp;3.1\. [audio_locale](#audio_locale)<br>
+&emsp;3.2\. [interface_locale](#interface_locale)<br>
+&emsp;3.3\. [layout_direction](#layout_direction)<br>
+&emsp;3.4\. [locale](#locale)<br>
+&emsp;3.5\. [pseudolocalization_enabled](#pseudolocalization_enabled)<br>
+&emsp;3.6\. [root_auto_translate_mode](#root_auto_translate_mode)<br>
+&emsp;3.7\. [subtitles_locale](#subtitles_locale)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -31,31 +32,6 @@ Settings resource of [LanguageSettingsServer](https://docs.godotengine.org/en/st
 The data of the settings domain `"language"`. [LanguageSettingsServer](https://docs.godotengine.org/en/stable/classes/class_languagesettingsserver.html) keeps three copies of it (defaults, applied and pending values, see `SettingsServer.get_settings()`) and stores it in `user://settings/language.ini`. Change the values through `LanguageSettingsServer.set_locale()` or `SettingsServer.set_value()`, not on the resource, so that they are validated and applied.
 
 It can also be used as the project defaults of the domain: save a `LanguageSettings` as a `.tres` file and name it in the project setting `settings/language/defaults`.
-
-**GDScript**
-```gdscript
-var applied: LanguageSettings = LanguageSettingsServer.get_applied_settings()
-print("Locale: '", applied.locale, "', pseudolocalization: ", applied.pseudolocalization_enabled)
-```
-
-**C#**
-```csharp
-var applied = (LanguageSettings)LanguageSettingsServer.Singleton.GetAppliedSettings();
-GD.Print("Locale: '", applied.Locale, "', pseudolocalization: ", applied.PseudolocalizationEnabled);
-```
-
-**C++ (GDExtension)**
-```cpp
-#include <godot_cpp/classes/language_settings.hpp>
-#include <godot_cpp/classes/language_settings_server.hpp>
-
-Ref<LanguageSettings> applied = LanguageSettingsServer::get_singleton()->get_applied_settings();
-UtilityFunctions::print("Locale: '", applied->get_locale(), "', pseudolocalization: ", applied->is_pseudolocalization_enabled());
-```
-
-## Tutorials
-
-- [Guide: Language-Settings](Language-Settings)
 
 ## Properties
 
@@ -119,3 +95,35 @@ The auto-translate mode of the root window, one of the values of `Node.AutoTrans
 - `String get_subtitles_locale()`
 
 The locale of the `"subtitles"` channel (subtitle texts and subtitle files). An empty string is the same as `locale`. Leading and trailing spaces are removed.
+
+## Example
+**GDScript**
+
+```gdscript
+var applied: LanguageSettings = LanguageSettingsServer.get_applied_settings()
+print("Locale: '", applied.locale, "', pseudolocalization: ", applied.pseudolocalization_enabled)
+```
+
+**C#**
+
+```csharp
+var applied = (LanguageSettings)LanguageSettingsServer.Singleton.GetAppliedSettings();
+GD.Print("Locale: '", applied.Locale, "', pseudolocalization: ", applied.PseudolocalizationEnabled);
+```
+
+**C++ (GDExtension)**
+
+```cpp
+#include <godot_cpp/classes/language_settings.hpp>
+#include <godot_cpp/classes/language_settings_server.hpp>
+
+Ref<LanguageSettings> applied = LanguageSettingsServer::get_singleton()->get_applied_settings();
+UtilityFunctions::print("Locale: '", applied->get_locale(), "', pseudolocalization: ", applied->is_pseudolocalization_enabled());
+```
+
+## Guides
+
+- [Guide: Language-Settings](Language-Settings)
+- [Locale Channels](Locale-Channels)
+- [Subtitles](Subtitles)
+

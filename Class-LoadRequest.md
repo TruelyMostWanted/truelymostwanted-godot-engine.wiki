@@ -64,8 +64,10 @@ One request for everything that loads: resources, the files of a [FilesManifest]
 &emsp;7.26\. [set_completed_count](#set_completed_count)<br>
 &emsp;7.27\. [set_total_count](#set_total_count)<br>
 &emsp;7.28\. [start](#start)<br>
-8\. [Planned Changes](#planned-changes)<br>
-&emsp;8.1\. [Version 0.4.0](#version-040)
+8\. [Example](#example)<br>
+9\. [Guides](#guides)<br>
+10\. [Planned Changes](#planned-changes)<br>
+&emsp;10.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
 
 ## Description
@@ -78,34 +80,7 @@ The progress is event-driven: `changed` is emitted only after a file finished, a
 
 **Dependencies:** a resource step lists the external resources of the file (recursively, from the file headers) when it starts and counts each one that is not cached yet as one more file. They load with the main file as their own load tasks and carry progress only: whether a broken dependency fails the main file is decided by the main load, the same on every platform. The files are collected on a worker task (with threads) or in the first frame slice of the step (without threads), never blocking `start()`.
 
-**GDScript**
-```gdscript
-var request := LoadRequest.new()
-request.add_manifest(preload("res://boot.manifest.tres"), &"assets").status_text = "Loading assets"
-request.add_resource("res://menus/main_menu.tscn", "", &"menu")
-var server := request.add_custom(&"server")
-server.status_text = "Asking the server"
-request.changed.connect(func(): $Bar.value = request.get_ratio() * 100.0)
-request.start()
-# Later, when the server answered:
-server.complete_unit()
-await request.finished
-var menu: PackedScene = request.get_resource("res://menus/main_menu.tscn")
-```
 
-**C#**
-```csharp
-var request = new LoadRequest();
-request.AddManifest(manifest: GD.Load<FilesManifest>(path: "res://boot.manifest.tres"), name: "assets").StatusText = "Loading assets";
-request.AddResource(path: "res://menus/main_menu.tscn", typeHint: "", name: "menu");
-LoadRequest server = request.AddCustom(name: "server");
-server.StatusText = "Asking the server";
-request.Changed += () => GetNode<ProgressBar>(path: "Bar").Value = request.GetRatio() * 100.0;
-request.Finished += () => GD.Print("Loaded: ", request.GetResources().Count);
-request.Start();
-// Later, when the server answered:
-server.CompleteUnit();
-```
 
 **Note:** Without thread support (the default Web export) the files load on the main thread, one file per frame, so the progress moves per file and the page keeps drawing. A single large file is still one blocking step.
 
@@ -454,6 +429,45 @@ Sets the total units of a custom step, for example once the server told how many
 `void` **start**()
 
 Starts this request and its steps: `get_state()` is `STATE_RUNNING` when it returns. Does nothing while it runs. A finished group runs again for the steps added since, and emits `started` again (background streaming, see `keep_finished_steps`): its `get_ratio()` starts over from `0.0`, while `get_completed_count()` and `get_total_count()` keep the steps that left in earlier runs. A finished file or custom step does not run again. `finished` follows with the next flush, also when there is nothing to load.
+
+## Example
+**GDScript**
+
+```gdscript
+var request := LoadRequest.new()
+request.add_manifest(preload("res://boot.manifest.tres"), &"assets").status_text = "Loading assets"
+request.add_resource("res://menus/main_menu.tscn", "", &"menu")
+var server := request.add_custom(&"server")
+server.status_text = "Asking the server"
+request.changed.connect(func(): $Bar.value = request.get_ratio() * 100.0)
+request.start()
+# Later, when the server answered:
+server.complete_unit()
+await request.finished
+var menu: PackedScene = request.get_resource("res://menus/main_menu.tscn")
+```
+
+**C#**
+
+```csharp
+var request = new LoadRequest();
+request.AddManifest(manifest: GD.Load<FilesManifest>(path: "res://boot.manifest.tres"), name: "assets").StatusText = "Loading assets";
+request.AddResource(path: "res://menus/main_menu.tscn", typeHint: "", name: "menu");
+LoadRequest server = request.AddCustom(name: "server");
+server.StatusText = "Asking the server";
+request.Changed += () => GetNode<ProgressBar>(path: "Bar").Value = request.GetRatio() * 100.0;
+request.Finished += () => GD.Print("Loaded: ", request.GetResources().Count);
+request.Start();
+// Later, when the server answered:
+server.CompleteUnit();
+```
+
+## Guides
+
+- [Dialogue and cutscenes](Dialogue-And-Cutscenes)
+- [Load Requests](Load-Requests)
+- [Scene Transitions](Scene-Transitions)
+- [Startup preloads](Startup-Preloads)
 
 ## Planned Changes
 

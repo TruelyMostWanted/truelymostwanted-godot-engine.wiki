@@ -15,12 +15,13 @@ A chart that draws data as lines, with or without a filled area.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Theme Properties](#theme-properties)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [filled](#filled)<br>
-7\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Theme Properties](#theme-properties)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [filled](#filled)<br>
+6\. [Decisions](#decisions)<br>
+7\. [Example](#example)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -43,41 +44,6 @@ Use `LineChart` to show data that goes on, such as money over time or damage per
 - **Many points** cost little: one column of pixels draws only its lowest and highest point.
 
 Like every control in the scene tree, use it only on the main thread. From another thread, use `call_deferred()`. It works the same on all platforms and on the web.
-
-**GDScript**
-```gdscript
-@onready var chart: LineChart = $MoneyChart
-
-func _ready() -> void:
-	var anna := ChartSeries.new()
-	anna.title = "Anna"
-	anna.values = [100, 120, 90, 160]
-	chart.add_series(anna)
-
-	chart.x_axis.title = "Day"
-	chart.y_axis.title = "Money"
-	chart.y_axis.suffix = " G"
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    var chart = GetNode<LineChart>(path: "MoneyChart");
-    var anna = new ChartSeries();
-    anna.Title = "Anna";
-    anna.Values = new double[] { 100, 120, 90, 160 };
-    chart.AddSeries(series: anna);
-
-    chart.XAxis.Title = "Day";
-    chart.YAxis.Title = "Money";
-    chart.YAxis.Suffix = " G";
-}
-```
-
-## Tutorials
-
-- [Charts](Charts)
 
 ## Properties
 
@@ -108,3 +74,42 @@ If `true`, the area between each line and 0 is filled, also below 0. From a [cor
 | Why is the shape of a line not set here? | How a line looks belongs to its series. (decided by the agent, 2026-12-20) | `anna.line_shape = ChartSeries.LINE_SHAPE_STEPS` |
 | Why is the area no kind of its own? | It is the same line, only filled. One switch is enough. (decided by the agent, 2026-12-20) | `chart.filled = true` |
 | Does the value axis start at 0? | Only with `filled`, or if you set it. A line shows how something changes. (decided by the agent, 2026-12-20) | `chart.y_axis.auto_min = false` |
+
+## Example
+**GDScript**
+
+```gdscript
+@onready var chart: LineChart = $MoneyChart
+
+func _ready() -> void:
+	var anna := ChartSeries.new()
+	anna.title = "Anna"
+	anna.values = [100, 120, 90, 160]
+	chart.add_series(anna)
+
+	chart.x_axis.title = "Day"
+	chart.y_axis.title = "Money"
+	chart.y_axis.suffix = " G"
+```
+
+**C#**
+
+```csharp
+public override void _Ready()
+{
+    var chart = GetNode<LineChart>(path: "MoneyChart");
+    var anna = new ChartSeries();
+    anna.Title = "Anna";
+    anna.Values = new double[] { 100, 120, 90, 160 };
+    chart.AddSeries(series: anna);
+
+    chart.XAxis.Title = "Day";
+    chart.YAxis.Title = "Money";
+    chart.YAxis.Suffix = " G";
+}
+```
+
+## Guides
+
+- [Charts](Charts)
+

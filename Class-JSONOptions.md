@@ -16,14 +16,16 @@ How a JSON file is written and read: indent, entry name, layout, mapping.
 1\. [Description](#description)<br>
 2\. [Properties](#properties)<br>
 3\. [Methods](#methods)<br>
-4\. [Property descriptions](#property-descriptions)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
 &emsp;4.1\. [build_on_worker](#build_on_worker)<br>
 &emsp;4.2\. [indent](#indent)<br>
 &emsp;4.3\. [layout](#layout)<br>
 &emsp;4.4\. [mapping](#mapping)<br>
 &emsp;4.5\. [name](#name)<br>
-5\. [Method descriptions](#method-descriptions)<br>
-&emsp;5.1\. [create_from_project_settings](#create_from_project_settings)
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [create_from_project_settings](#create_from_project_settings)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -31,18 +33,7 @@ How a JSON file is written and read: indent, entry name, layout, mapping.
 [JSONOptions](Class-JSONOptions) holds what the JSON calls need beyond the value: the [indent](#indent), the entry [name](#name), a [layout](#layout) that types plain values, and the [mapping](#mapping) of objects to values. `JSONOptions.new()` has the engine defaults. A call without options uses the Project Settings `data_files/json/*` and `data_files/mapping/*`; [create_from_project_settings](#create_from_project_settings) fills a new object with them.
 
 
-**GDScript**
-```gdscript
-var options := JSONOptions.new()
-options.name = "items"
-JSONSerializer.serialize_to_file("user://items.json", items, options)
-```
 
-**C#**
-```csharp
-var options = new JsonOptions { Name = "items" };
-JsonSerializer.SerializeToFile("user://items.json", items, options);
-```
 
 See [JSON](JSON).
 
@@ -62,7 +53,7 @@ See [JSON](JSON).
 |---|---|---|
 | 0.3.3 | `JSONOptions` | [create_from_project_settings](#create_from_project_settings)() static |
 
-## Property descriptions
+## Property Descriptions
 
 ### build_on_worker
 Reserved for `request_` calls that build resources of classes without a converter on a worker thread. Ignored without threads (Web).
@@ -79,8 +70,28 @@ How objects become plain values: enum form, color form, name case, selection. Se
 ### name
 The entry of the top object that holds the list. Empty: the top of the file is the list `[ ... ]`. With `items`: `{ "items": [ ... ] }`. The reader takes exactly that entry or fails with `ERR_DOES_NOT_EXIST`; the writer replaces it and copies the other entries.
 
-
-## Method descriptions
+## Method Descriptions
 
 ### create_from_project_settings
 Returns new options filled from the Project Settings `data_files/json/indent` and `data_files/mapping/*`.
+
+## Example
+**GDScript**
+
+```gdscript
+var options := JSONOptions.new()
+options.name = "items"
+JSONSerializer.serialize_to_file("user://items.json", items, options)
+```
+
+**C#**
+
+```csharp
+var options = new JsonOptions { Name = "items" };
+JsonSerializer.SerializeToFile("user://items.json", items, options);
+```
+
+## Guides
+
+- No guide yet.
+

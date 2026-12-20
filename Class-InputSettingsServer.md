@@ -14,66 +14,67 @@ Settings server for input: sensitivity and inversion per device, deadzone, vibra
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Signals](#signals)<br>
-&emsp;4.1\. [first_player_device_id_changed(device: `int`)](#first_player_device_id_changeddevice-int)<br>
-&emsp;4.2\. [gamepad_deadzone_changed(deadzone: `float`)](#gamepad_deadzone_changeddeadzone-float)<br>
-&emsp;4.3\. [gamepad_sensitivity_changed(sensitivity: `float`)](#gamepad_sensitivity_changedsensitivity-float)<br>
-&emsp;4.4\. [gamepad_x_inverted_changed(inverted: `bool`)](#gamepad_x_inverted_changedinverted-bool)<br>
-&emsp;4.5\. [gamepad_y_inverted_changed(inverted: `bool`)](#gamepad_y_inverted_changedinverted-bool)<br>
-&emsp;4.6\. [keyboard_sensitivity_changed(sensitivity: `float`)](#keyboard_sensitivity_changedsensitivity-float)<br>
-&emsp;4.7\. [keyboard_x_inverted_changed(inverted: `bool`)](#keyboard_x_inverted_changedinverted-bool)<br>
-&emsp;4.8\. [keyboard_y_inverted_changed(inverted: `bool`)](#keyboard_y_inverted_changedinverted-bool)<br>
-&emsp;4.9\. [mouse_sensitivity_changed(sensitivity: `float`)](#mouse_sensitivity_changedsensitivity-float)<br>
-&emsp;4.10\. [mouse_smoothing_changed(smoothing: `float`)](#mouse_smoothing_changedsmoothing-float)<br>
-&emsp;4.11\. [mouse_x_inverted_changed(inverted: `bool`)](#mouse_x_inverted_changedinverted-bool)<br>
-&emsp;4.12\. [mouse_y_inverted_changed(inverted: `bool`)](#mouse_y_inverted_changedinverted-bool)<br>
-&emsp;4.13\. [toggle_actions_changed(actions: `PackedStringArray`)](#toggle_actions_changedactions-packedstringarray)<br>
-&emsp;4.14\. [vibration_enabled_changed(enabled: `bool`)](#vibration_enabled_changedenabled-bool)<br>
-&emsp;4.15\. [vibration_strength_changed(strength: `float`)](#vibration_strength_changedstrength-float)<br>
-5\. [Enumerations](#enumerations)<br>
-&emsp;5.1\. [enum Device](#enum-device)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [apply_to_mouse_motion](#apply_to_mouse_motion)<br>
-&emsp;6.2\. [apply_to_stick](#apply_to_stick)<br>
-&emsp;6.3\. [apply_to_direction](#apply_to_direction)<br>
-&emsp;6.4\. [get_first_player_device_id](#get_first_player_device_id)<br>
-&emsp;6.5\. [get_gamepad_deadzone](#get_gamepad_deadzone)<br>
-&emsp;6.6\. [get_look_direction](#get_look_direction)<br>
-&emsp;6.7\. [get_mouse_smoothing](#get_mouse_smoothing)<br>
-&emsp;6.8\. [get_sensitivity](#get_sensitivity)<br>
-&emsp;6.9\. [get_toggle_actions](#get_toggle_actions)<br>
-&emsp;6.10\. [get_vibration_strength](#get_vibration_strength)<br>
-&emsp;6.11\. [is_action_active](#is_action_active)<br>
-&emsp;6.12\. [is_emulating_mouse_from_touch](#is_emulating_mouse_from_touch)<br>
-&emsp;6.13\. [is_emulating_touch_from_mouse](#is_emulating_touch_from_mouse)<br>
-&emsp;6.14\. [is_keyboard_allowed_for_current_player](#is_keyboard_allowed_for_current_player)<br>
-&emsp;6.15\. [is_mouse_confined](#is_mouse_confined)<br>
-&emsp;6.16\. [is_player_event](#is_player_event)<br>
-&emsp;6.17\. [is_toggle_action](#is_toggle_action)<br>
-&emsp;6.18\. [is_using_accumulated_input](#is_using_accumulated_input)<br>
-&emsp;6.19\. [is_vibration_enabled](#is_vibration_enabled)<br>
-&emsp;6.20\. [is_x_inverted](#is_x_inverted)<br>
-&emsp;6.21\. [is_y_inverted](#is_y_inverted)<br>
-&emsp;6.22\. [reset_action_states](#reset_action_states)<br>
-&emsp;6.23\. [reset_mouse_smoothing](#reset_mouse_smoothing)<br>
-&emsp;6.24\. [set_allow_keyboard_for_current_player](#set_allow_keyboard_for_current_player)<br>
-&emsp;6.25\. [set_emulate_mouse_from_touch](#set_emulate_mouse_from_touch)<br>
-&emsp;6.26\. [set_emulate_touch_from_mouse](#set_emulate_touch_from_mouse)<br>
-&emsp;6.27\. [set_first_player_device_id](#set_first_player_device_id)<br>
-&emsp;6.28\. [set_gamepad_deadzone](#set_gamepad_deadzone)<br>
-&emsp;6.29\. [set_mouse_captured](#set_mouse_captured)<br>
-&emsp;6.30\. [set_mouse_confined](#set_mouse_confined)<br>
-&emsp;6.31\. [set_mouse_smoothing](#set_mouse_smoothing)<br>
-&emsp;6.32\. [set_sensitivity](#set_sensitivity)<br>
-&emsp;6.33\. [set_toggle_actions](#set_toggle_actions)<br>
-&emsp;6.34\. [set_use_accumulated_input](#set_use_accumulated_input)<br>
-&emsp;6.35\. [set_vibration_enabled](#set_vibration_enabled)<br>
-&emsp;6.36\. [set_vibration_strength](#set_vibration_strength)<br>
-&emsp;6.37\. [set_x_inverted](#set_x_inverted)<br>
-&emsp;6.38\. [set_y_inverted](#set_y_inverted)<br>
-&emsp;6.39\. [vibrate](#vibrate)
+2\. [Methods](#methods)<br>
+3\. [Signals](#signals)<br>
+&emsp;3.1\. [first_player_device_id_changed(device: `int`)](#first_player_device_id_changeddevice-int)<br>
+&emsp;3.2\. [gamepad_deadzone_changed(deadzone: `float`)](#gamepad_deadzone_changeddeadzone-float)<br>
+&emsp;3.3\. [gamepad_sensitivity_changed(sensitivity: `float`)](#gamepad_sensitivity_changedsensitivity-float)<br>
+&emsp;3.4\. [gamepad_x_inverted_changed(inverted: `bool`)](#gamepad_x_inverted_changedinverted-bool)<br>
+&emsp;3.5\. [gamepad_y_inverted_changed(inverted: `bool`)](#gamepad_y_inverted_changedinverted-bool)<br>
+&emsp;3.6\. [keyboard_sensitivity_changed(sensitivity: `float`)](#keyboard_sensitivity_changedsensitivity-float)<br>
+&emsp;3.7\. [keyboard_x_inverted_changed(inverted: `bool`)](#keyboard_x_inverted_changedinverted-bool)<br>
+&emsp;3.8\. [keyboard_y_inverted_changed(inverted: `bool`)](#keyboard_y_inverted_changedinverted-bool)<br>
+&emsp;3.9\. [mouse_sensitivity_changed(sensitivity: `float`)](#mouse_sensitivity_changedsensitivity-float)<br>
+&emsp;3.10\. [mouse_smoothing_changed(smoothing: `float`)](#mouse_smoothing_changedsmoothing-float)<br>
+&emsp;3.11\. [mouse_x_inverted_changed(inverted: `bool`)](#mouse_x_inverted_changedinverted-bool)<br>
+&emsp;3.12\. [mouse_y_inverted_changed(inverted: `bool`)](#mouse_y_inverted_changedinverted-bool)<br>
+&emsp;3.13\. [toggle_actions_changed(actions: `PackedStringArray`)](#toggle_actions_changedactions-packedstringarray)<br>
+&emsp;3.14\. [vibration_enabled_changed(enabled: `bool`)](#vibration_enabled_changedenabled-bool)<br>
+&emsp;3.15\. [vibration_strength_changed(strength: `float`)](#vibration_strength_changedstrength-float)<br>
+4\. [Enumerations](#enumerations)<br>
+&emsp;4.1\. [enum Device](#enum-device)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [apply_to_mouse_motion](#apply_to_mouse_motion)<br>
+&emsp;5.2\. [apply_to_stick](#apply_to_stick)<br>
+&emsp;5.3\. [apply_to_direction](#apply_to_direction)<br>
+&emsp;5.4\. [get_first_player_device_id](#get_first_player_device_id)<br>
+&emsp;5.5\. [get_gamepad_deadzone](#get_gamepad_deadzone)<br>
+&emsp;5.6\. [get_look_direction](#get_look_direction)<br>
+&emsp;5.7\. [get_mouse_smoothing](#get_mouse_smoothing)<br>
+&emsp;5.8\. [get_sensitivity](#get_sensitivity)<br>
+&emsp;5.9\. [get_toggle_actions](#get_toggle_actions)<br>
+&emsp;5.10\. [get_vibration_strength](#get_vibration_strength)<br>
+&emsp;5.11\. [is_action_active](#is_action_active)<br>
+&emsp;5.12\. [is_emulating_mouse_from_touch](#is_emulating_mouse_from_touch)<br>
+&emsp;5.13\. [is_emulating_touch_from_mouse](#is_emulating_touch_from_mouse)<br>
+&emsp;5.14\. [is_keyboard_allowed_for_current_player](#is_keyboard_allowed_for_current_player)<br>
+&emsp;5.15\. [is_mouse_confined](#is_mouse_confined)<br>
+&emsp;5.16\. [is_player_event](#is_player_event)<br>
+&emsp;5.17\. [is_toggle_action](#is_toggle_action)<br>
+&emsp;5.18\. [is_using_accumulated_input](#is_using_accumulated_input)<br>
+&emsp;5.19\. [is_vibration_enabled](#is_vibration_enabled)<br>
+&emsp;5.20\. [is_x_inverted](#is_x_inverted)<br>
+&emsp;5.21\. [is_y_inverted](#is_y_inverted)<br>
+&emsp;5.22\. [reset_action_states](#reset_action_states)<br>
+&emsp;5.23\. [reset_mouse_smoothing](#reset_mouse_smoothing)<br>
+&emsp;5.24\. [set_allow_keyboard_for_current_player](#set_allow_keyboard_for_current_player)<br>
+&emsp;5.25\. [set_emulate_mouse_from_touch](#set_emulate_mouse_from_touch)<br>
+&emsp;5.26\. [set_emulate_touch_from_mouse](#set_emulate_touch_from_mouse)<br>
+&emsp;5.27\. [set_first_player_device_id](#set_first_player_device_id)<br>
+&emsp;5.28\. [set_gamepad_deadzone](#set_gamepad_deadzone)<br>
+&emsp;5.29\. [set_mouse_captured](#set_mouse_captured)<br>
+&emsp;5.30\. [set_mouse_confined](#set_mouse_confined)<br>
+&emsp;5.31\. [set_mouse_smoothing](#set_mouse_smoothing)<br>
+&emsp;5.32\. [set_sensitivity](#set_sensitivity)<br>
+&emsp;5.33\. [set_toggle_actions](#set_toggle_actions)<br>
+&emsp;5.34\. [set_use_accumulated_input](#set_use_accumulated_input)<br>
+&emsp;5.35\. [set_vibration_enabled](#set_vibration_enabled)<br>
+&emsp;5.36\. [set_vibration_strength](#set_vibration_strength)<br>
+&emsp;5.37\. [set_x_inverted](#set_x_inverted)<br>
+&emsp;5.38\. [set_y_inverted](#set_y_inverted)<br>
+&emsp;5.39\. [vibrate](#vibrate)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -84,89 +85,11 @@ Three values have an engine target and take effect at once: [`InputSettings.emul
 
 All other values (sensitivity, inversion, deadzone, smoothing, vibration, toggle actions, first player) have no engine target (`SettingsServer.SETTING_FLAG_NO_ENGINE_TARGET`): no engine API reads them, and [Input](https://docs.godotengine.org/en/stable/classes/class_input.html) is never changed, so the GUI and games that scale on their own are not affected. The game applies them through the helpers of this class, which read the pending values, so a slider in an options menu takes effect while it is dragged. Connect to [`SettingsServer.value_changed`](Class-SettingsServer#value_changedname-stringname-value-variant) to react to a change.
 
-**GDScript**
-```gdscript
-extends CharacterBody3D
 
-func _ready():
-	InputSettingsServer.set_mouse_captured(true)
-
-func _unhandled_input(event):
-	if event is InputEventMouseMotion:
-		var look = InputSettingsServer.apply_to_mouse_motion(event.screen_relative)
-		rotate_y(-look.x * 0.002)
-		$Camera3D.rotate_x(-look.y * 0.002)
-
-func _physics_process(delta):
-	var stick = Input.get_vector("look_left", "look_right", "look_up", "look_down", 0.0)
-	var look = InputSettingsServer.apply_to_stick(stick)
-	rotate_y(-look.x * 3.0 * delta)
-	var crouching = InputSettingsServer.is_action_active("crouch")
-```
-
-**C#**
-```csharp
-public partial class Player : CharacterBody3D
-{
-    public override void _Ready()
-    {
-        InputSettingsServer.SetMouseCaptured(true);
-    }
-
-    public override void _UnhandledInput(InputEvent @event)
-    {
-        if (@event is InputEventMouseMotion motion)
-        {
-            Vector2 look = InputSettingsServer.ApplyToMouseMotion(motion.ScreenRelative);
-            RotateY(-look.X * 0.002f);
-            GetNode<Camera3D>("Camera3D").RotateX(-look.Y * 0.002f);
-        }
-    }
-
-    public override void _PhysicsProcess(double delta)
-    {
-        Vector2 stick = Input.GetVector("look_left", "look_right", "look_up", "look_down", 0.0f);
-        Vector2 look = InputSettingsServer.ApplyToStick(stick);
-        RotateY(-look.X * 3.0f * (float)delta);
-        bool crouching = InputSettingsServer.IsActionActive("crouch");
-    }
-}
-```
 
 **Note:** In C#, the static class `InputSettingsServer` only has the methods of this class. The methods of [SettingsServer](Class-SettingsServer) are called through `InputSettingsServer.Singleton`.
 
 **Note:** The events of the [InputMap](Class-InputMap) actions are not part of this domain, see [InputMapSettingsServer](Class-InputMapSettingsServer).
-
-**C++ (GDExtension)**
-```cpp
-#include <godot_cpp/classes/input.hpp>
-#include <godot_cpp/classes/input_event_mouse_motion.hpp>
-#include <godot_cpp/classes/input_settings_server.hpp>
-
-using namespace godot;
-
-void Player::_ready() {
-	InputSettingsServer::get_singleton()->set_mouse_captured(true);
-}
-
-void Player::_unhandled_input(const Ref<InputEvent> &p_event) {
-	Vector2 look = InputSettingsServer::get_singleton()->get_look_direction(p_event);
-	rotate_y(-look.x * 0.002f);
-}
-
-void Player::_physics_process(double p_delta) {
-	InputSettingsServer *input_settings = InputSettingsServer::get_singleton();
-	Vector2 stick = Input::get_singleton()->get_vector("look_left", "look_right", "look_up", "look_down", 0.0f);
-	Vector2 look = input_settings->apply_to_stick(stick);
-	rotate_y(-look.x * 3.0f * p_delta);
-	bool crouching = input_settings->is_action_active("crouch");
-}
-```
-
-## Tutorials
-
-- [Guide: Input-Settings](Input-Settings)
-- [Guide: Settings-Servers](Settings-Servers)
 
 ## Methods
 
@@ -523,3 +446,88 @@ Sets whether the vertical axis of `device` is inverted.
 Starts a vibration of the joypad `device` with `Input.start_joy_vibration()`, with both magnitudes multiplied by [`InputSettings.vibration_strength`](Class-InputSettings#vibration_strength). Does nothing if [`InputSettings.vibration_enabled`](Class-InputSettings#vibration_enabled) is `false` or the strength is `0.0`.
 
 **Note:** On the Web, joypad vibration depends on the browser.
+
+## Example
+**GDScript**
+
+```gdscript
+extends CharacterBody3D
+
+func _ready():
+	InputSettingsServer.set_mouse_captured(true)
+
+func _unhandled_input(event):
+	if event is InputEventMouseMotion:
+		var look = InputSettingsServer.apply_to_mouse_motion(event.screen_relative)
+		rotate_y(-look.x * 0.002)
+		$Camera3D.rotate_x(-look.y * 0.002)
+
+func _physics_process(delta):
+	var stick = Input.get_vector("look_left", "look_right", "look_up", "look_down", 0.0)
+	var look = InputSettingsServer.apply_to_stick(stick)
+	rotate_y(-look.x * 3.0 * delta)
+	var crouching = InputSettingsServer.is_action_active("crouch")
+```
+
+**C#**
+
+```csharp
+public partial class Player : CharacterBody3D
+{
+    public override void _Ready()
+    {
+        InputSettingsServer.SetMouseCaptured(true);
+    }
+
+    public override void _UnhandledInput(InputEvent @event)
+    {
+        if (@event is InputEventMouseMotion motion)
+        {
+            Vector2 look = InputSettingsServer.ApplyToMouseMotion(motion.ScreenRelative);
+            RotateY(-look.X * 0.002f);
+            GetNode<Camera3D>("Camera3D").RotateX(-look.Y * 0.002f);
+        }
+    }
+
+    public override void _PhysicsProcess(double delta)
+    {
+        Vector2 stick = Input.GetVector("look_left", "look_right", "look_up", "look_down", 0.0f);
+        Vector2 look = InputSettingsServer.ApplyToStick(stick);
+        RotateY(-look.X * 3.0f * (float)delta);
+        bool crouching = InputSettingsServer.IsActionActive("crouch");
+    }
+}
+```
+
+**C++ (GDExtension)**
+
+```cpp
+#include <godot_cpp/classes/input.hpp>
+#include <godot_cpp/classes/input_event_mouse_motion.hpp>
+#include <godot_cpp/classes/input_settings_server.hpp>
+
+using namespace godot;
+
+void Player::_ready() {
+	InputSettingsServer::get_singleton()->set_mouse_captured(true);
+}
+
+void Player::_unhandled_input(const Ref<InputEvent> &p_event) {
+	Vector2 look = InputSettingsServer::get_singleton()->get_look_direction(p_event);
+	rotate_y(-look.x * 0.002f);
+}
+
+void Player::_physics_process(double p_delta) {
+	InputSettingsServer *input_settings = InputSettingsServer::get_singleton();
+	Vector2 stick = Input::get_singleton()->get_vector("look_left", "look_right", "look_up", "look_down", 0.0f);
+	Vector2 look = input_settings->apply_to_stick(stick);
+	rotate_y(-look.x * 3.0f * p_delta);
+	bool crouching = input_settings->is_action_active("crouch");
+}
+```
+
+## Guides
+
+- [Guide: Input-Settings](Input-Settings)
+- [Guide: Settings-Servers](Settings-Servers)
+
