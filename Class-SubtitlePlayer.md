@@ -14,28 +14,30 @@ Plays a [Subtitle](Class-Subtitle) in sync with an audio, video or animation pla
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [segment_changed(segment: `SubtitleSegment`)](#segment_changedsegment-subtitlesegment)<br>
-&emsp;5.2\. [segment_ended(segment: `SubtitleSegment`)](#segment_endedsegment-subtitlesegment)<br>
-&emsp;5.3\. [segment_started(segment: `SubtitleSegment`)](#segment_startedsegment-subtitlesegment)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [autoplay](#autoplay)<br>
-&emsp;6.2\. [subtitle](#subtitle)<br>
-&emsp;6.3\. [sync_node](#sync_node)<br>
-&emsp;6.4\. [time_offset](#time_offset)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [get_playback](#get_playback)<br>
-&emsp;7.2\. [get_playback_position](#get_playback_position)<br>
-&emsp;7.3\. [is_playing](#is_playing)<br>
-&emsp;7.4\. [play](#play)<br>
-&emsp;7.5\. [seek](#seek)<br>
-&emsp;7.6\. [stop](#stop)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+&emsp;4.1\. [segment_changed(segment: `SubtitleSegment`)](#segment_changedsegment-subtitlesegment)<br>
+&emsp;4.2\. [segment_ended(segment: `SubtitleSegment`)](#segment_endedsegment-subtitlesegment)<br>
+&emsp;4.3\. [segment_started(segment: `SubtitleSegment`)](#segment_startedsegment-subtitlesegment)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [autoplay](#autoplay)<br>
+&emsp;5.2\. [subtitle](#subtitle)<br>
+&emsp;5.3\. [sync_node](#sync_node)<br>
+&emsp;5.4\. [time_offset](#time_offset)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [get_playback](#get_playback)<br>
+&emsp;6.2\. [get_playback_position](#get_playback_position)<br>
+&emsp;6.3\. [is_playing](#is_playing)<br>
+&emsp;6.4\. [play](#play)<br>
+&emsp;6.5\. [seek](#seek)<br>
+&emsp;6.6\. [stop](#stop)<br>
+7\. [Example](#example)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
+
 
 Assign a `subtitle` and a `sync_node` in the Inspector, then connect `segment_changed` to a [Label](https://docs.godotengine.org/en/stable/classes/class_label.html) or any other node that shows text. The player then follows the time of the sync node while it plays. The sync node can be an [AudioStreamPlayer](Class-AudioStreamPlayer), [AudioStreamPlayer2D](Class-AudioStreamPlayer2D), [AudioStreamPlayer3D](Class-AudioStreamPlayer3D), [VideoStreamPlayer](Class-VideoStreamPlayer) or [AnimationPlayer](https://docs.godotengine.org/en/stable/classes/class_animationplayer.html). Playing, pausing, seeking and stopping the sync node is all the control you need.
 
@@ -45,37 +47,14 @@ If `subtitle` is empty and the sync node is an [AnimationPlayer](https://docs.go
 
 Without a sync node, the player has a clock of its own: control it with `play()`, `seek()` and `stop()`, or start it with `autoplay`.
 
-**GDScript**
-```gdscript
-func _ready():
-    $SubtitlePlayer.segment_changed.connect(_on_segment_changed)
-    $Voice.play()
 
-func _on_segment_changed(segment):
-    $SubtitleLabel.text = SubtitleServer.get_display_text($SubtitlePlayer.subtitle, segment) if segment else ""
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    var player = GetNode<SubtitlePlayer>("SubtitlePlayer");
-    var label = GetNode<Label>("SubtitleLabel");
-    player.SegmentChanged += segment => label.Text = segment != null ? SubtitleServer.GetDisplayText(player.Subtitle, segment) : "";
-    GetNode<AudioStreamPlayer>("Voice").Play();
-}
-```
 
 The player connects to [`AudioStreamPlayer.playing_changed`](Class-AudioStreamPlayer#playing_changedplaying-bool), [`AudioStreamPlayer.stream_changed`](Class-AudioStreamPlayer#stream_changedstream-audiostream) and [`AudioStreamPlayer.track_changed`](Class-AudioStreamPlayer#track_changedindex-int-stream-audiostream) of the sync node and reads its position every frame only while it plays (audio players: [`AudioStreamPlayer.get_track_position()`](Class-AudioStreamPlayer#get_track_position), so the time of the current playlist track). An [AnimationPlayer](https://docs.godotengine.org/en/stable/classes/class_animationplayer.html) is polled every frame for its position; for its audio keys the player connects to `AnimationPlayer.current_animation_changed` and `AnimationMixer.animation_libraries_updated`. The player updates in the process step, so it follows [`Node.process_mode`](https://docs.godotengine.org/en/latest/classes/class_node.html#class-node-property-process-mode) and stops while the tree is paused. It does not run in the editor. All of its logic is in a [SubtitlePlayback](Class-SubtitlePlayback), which `get_playback()` returns.
 
 **Note:** When the sync node stops or finishes, the shown text is hidden. When it is paused ([`AudioStreamPlayer.stream_paused`](Class-AudioStreamPlayer#stream_paused), [`VideoStreamPlayer.paused`](https://docs.godotengine.org/en/latest/classes/class_videostreamplayer.html#class-videostreamplayer-property-paused), or a paused scene tree), the text stays visible and the player stops advancing until it resumes; a stop while paused hides the text in the next frame.
 
-## Tutorials
-
-- [Guide: Subtitle player](Subtitle-Player)
-- [Guide: Subtitles](Subtitles)
-
 ## Properties
+
 
 | Version | Type | Name | Default |
 |---|---|---|---|
@@ -85,6 +64,7 @@ The player connects to [`AudioStreamPlayer.playing_changed`](Class-AudioStreamPl
 | 0.1.0 | `float` | [time_offset](#time_offset) | `0.0` |
 
 ## Methods
+
 
 | Version | Return | Signature |
 |---|---|---|
@@ -96,6 +76,7 @@ The player connects to [`AudioStreamPlayer.playing_changed`](Class-AudioStreamPl
 | 0.1.0 | `void` | [stop](#stop)() |
 
 ## Signals
+
 
 ### segment_changed(segment: `SubtitleSegment`)
 
@@ -110,6 +91,7 @@ Emitted when `segment` stops being active. See [`SubtitlePlayback.segment_ended`
 Emitted when `segment` becomes active. See [`SubtitlePlayback.segment_started`](Class-SubtitlePlayback#segment_startedsegment-subtitlesegment).
 
 ## Property Descriptions
+
 
 ### autoplay
 `bool` **autoplay** = `false`
@@ -141,6 +123,7 @@ Seconds added to the position before looking up segments. Positive values show s
 
 ## Method Descriptions
 
+
 ### get_playback
 `SubtitlePlayback` **get_playback**() const
 
@@ -170,3 +153,36 @@ Moves the own clock to `position` seconds. While playing, the segments change at
 `void` **stop**()
 
 Stops the own clock, sets the position to `0.0` and ends all active segments. Not allowed with a `sync_node`.
+
+## Example
+
+**GDScript**
+
+```gdscript
+func _ready():
+    $SubtitlePlayer.segment_changed.connect(_on_segment_changed)
+    $Voice.play()
+
+func _on_segment_changed(segment):
+    $SubtitleLabel.text = SubtitleServer.get_display_text($SubtitlePlayer.subtitle, segment) if segment else ""
+```
+
+**C#**
+
+```csharp
+public override void _Ready()
+{
+    var player = GetNode<SubtitlePlayer>("SubtitlePlayer");
+    var label = GetNode<Label>("SubtitleLabel");
+    player.SegmentChanged += segment => label.Text = segment != null ? SubtitleServer.GetDisplayText(player.Subtitle, segment) : "";
+    GetNode<AudioStreamPlayer>("Voice").Play();
+}
+```
+
+## Guides
+
+
+- [Guide: Subtitle player](Subtitle-Player)
+- [Guide: Subtitles](Subtitles)
+- [Dialogue and cutscenes](Dialogue-And-Cutscenes)
+- [Subtitle display](Subtitle-Display)

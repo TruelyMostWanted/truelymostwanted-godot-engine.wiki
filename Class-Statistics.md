@@ -17,7 +17,7 @@ A set of `Statistic` definitions of a game, loaded into `StatisticsServer`. See 
 2\. [Properties](#properties)<br>
 3\. [Methods](#methods)<br>
 4\. [Example](#example)<br>
-5\. [See also](#see-also)
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -76,7 +76,8 @@ statistics->set_entries(entries);
 UtilityFunctions::print(statistics->get_prefixed_id("kills"));
 ```
 
-## See also
+## Guides
 
 - [Statistics](Statistics)
-- [Class-Statistic](Class-Statistic), [Class-StatisticsServer](Class-StatisticsServer)
+- See also: [Class-Statistic](Class-Statistic)
+- See also: [Class-StatisticsServer](Class-StatisticsServer)

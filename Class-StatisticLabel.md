@@ -16,7 +16,8 @@ Label that shows one statistic from `StatisticsServer`. See [Statistics](Statist
 1\. [Description](#description)<br>
 2\. [Properties](#properties)<br>
 3\. [Format placeholders](#format-placeholders)<br>
-4\. [Example](#example)
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -61,3 +62,7 @@ add_child(label);
 ```
 
 Back to [Statistics](Statistics).
+
+## Guides
+
+- [Statistics](Statistics)

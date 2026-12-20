@@ -15,29 +15,31 @@ Measures how long code takes.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Constructors](#constructors)<br>
-5\. [Properties](#properties)<br>
-6\. [Methods](#methods)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [elapsed](#elapsed)<br>
-8\. [Method Descriptions](#method-descriptions)<br>
-&emsp;8.1\. [is_running](#is_running)<br>
-&emsp;8.2\. [reset](#reset)<br>
-&emsp;8.3\. [restart](#restart)<br>
-&emsp;8.4\. [start](#start)<br>
-&emsp;8.5\. [start_new](#start_new)<br>
-&emsp;8.6\. [stop](#stop)<br>
-9\. [Decisions](#decisions)<br>
-&emsp;9.1\. [Why these names?](#why-these-names)<br>
-&emsp;9.2\. [Where are the milliseconds and ticks of C#?](#where-are-the-milliseconds-and-ticks-of-c)<br>
-&emsp;9.3\. [What happens when I start it again?](#what-happens-when-i-start-it-again)<br>
-&emsp;9.4\. [What happens on a call too many?](#what-happens-on-a-call-too-many)<br>
-&emsp;9.5\. [How do I take a lap?](#how-do-i-take-a-lap)<br>
-&emsp;9.6\. [How do I use it next to the one of .NET?](#how-do-i-use-it-next-to-the-one-of-net)
+3\. [Constructors](#constructors)<br>
+4\. [Properties](#properties)<br>
+5\. [Methods](#methods)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [elapsed](#elapsed)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [is_running](#is_running)<br>
+&emsp;7.2\. [reset](#reset)<br>
+&emsp;7.3\. [restart](#restart)<br>
+&emsp;7.4\. [start](#start)<br>
+&emsp;7.5\. [start_new](#start_new)<br>
+&emsp;7.6\. [stop](#stop)<br>
+8\. [Decisions](#decisions)<br>
+&emsp;8.1\. [Why these names?](#why-these-names)<br>
+&emsp;8.2\. [Where are the milliseconds and ticks of C#?](#where-are-the-milliseconds-and-ticks-of-c)<br>
+&emsp;8.3\. [What happens when I start it again?](#what-happens-when-i-start-it-again)<br>
+&emsp;8.4\. [What happens on a call too many?](#what-happens-on-a-call-too-many)<br>
+&emsp;8.5\. [How do I take a lap?](#how-do-i-take-a-lap)<br>
+&emsp;8.6\. [How do I use it next to the one of .NET?](#how-do-i-use-it-next-to-the-one-of-net)<br>
+9\. [Example](#example)<br>
+10\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
+
 
 - **Does:** measures real time between `start()` and `stop()` and adds the intervals up.
 - **Does not:** hold or format a duration (that is [TimeSpan](Class-TimeSpan)), or count time in a game with pause and alerts (that is [Timer](Class-Timer) with [TimerInfo](Class-TimerInfo)).
@@ -45,6 +47,7 @@ Measures how long code takes.
 - **Data model:** [#1029](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1029), two numbers and a flag.
 
 ## Description
+
 
 Use `Stopwatch` to find out which part of your code is slow. Start it, run your code, stop it and read `elapsed`. The result is a `TimeSpan`, so the unit is always clear.
 
@@ -58,31 +61,10 @@ Every thread can use its own stopwatch. Do not share one between threads.
 
 In C#, `System.Diagnostics` has a class with the same name. If a file uses both namespaces, add `using Stopwatch = Godot.Stopwatch;`. A script of your project with `class_name Stopwatch` needs another name, the editor shows an error.
 
-**GDScript**
-```gdscript
-func _ready() -> void:
-	var stopwatch := Stopwatch.start_new()
-	build_map()
-	stopwatch.stop()
-	print(stopwatch.elapsed.total_milliseconds)  # 182.4
-```
 
-**C#**
-```csharp
-public override void _Ready()
-{
-    Godot.Stopwatch stopwatch = Godot.Stopwatch.StartNew();
-    BuildMap();
-    stopwatch.Stop();
-    GD.Print(stopwatch.Elapsed.TotalMilliseconds);  // 182.4
-}
-```
-
-## Tutorials
-
-- [Measuring code](Measuring-Code)
 
 ## Constructors
+
 
 | Signature | Description |
 |---|---|
@@ -90,11 +72,13 @@ public override void _Ready()
 
 ## Properties
 
+
 | Version | Type | Name |
 |---|---|---|
 | 0.4.0 | `TimeSpan` | [elapsed](#elapsed) = `TimeSpan(0, 0, 0, 0, 0)` |
 
 ## Methods
+
 
 | Version | Return | Signature |
 |---|---|---|
@@ -107,6 +91,7 @@ public override void _Ready()
 
 ## Property Descriptions
 
+
 ### elapsed
 `TimeSpan` **elapsed** = `TimeSpan(0, 0, 0, 0, 0)`
 - `TimeSpan get_elapsed()`
@@ -116,6 +101,7 @@ The measured time of all intervals together. While the stopwatch runs, every rea
 Read-only. `stopwatch.elapsed = ...` and `stopwatch.elapsed.hours = 4` are errors in the script editor. You get a copy: it stays as it is while the stopwatch runs on. The debugger shows this property, scene files do not store it.
 
 ## Method Descriptions
+
 
 ### is_running
 `bool` **is_running**() const
@@ -150,6 +136,7 @@ In C#: `Stopwatch.StartNew()`.
 Stops the stopwatch. `elapsed` keeps its value until the next `start()`, `restart()` or `reset()`. Invalid input is not possible: if it does not run, nothing changes and there is no error.
 
 ## Decisions
+
 
 ### Why these names?
 
@@ -215,3 +202,32 @@ using Godot;
 using System.Diagnostics;
 using Stopwatch = Godot.Stopwatch;
 ```
+
+## Example
+
+**GDScript**
+
+```gdscript
+func _ready() -> void:
+	var stopwatch := Stopwatch.start_new()
+	build_map()
+	stopwatch.stop()
+	print(stopwatch.elapsed.total_milliseconds)  # 182.4
+```
+
+**C#**
+
+```csharp
+public override void _Ready()
+{
+    Godot.Stopwatch stopwatch = Godot.Stopwatch.StartNew();
+    BuildMap();
+    stopwatch.Stop();
+    GD.Print(stopwatch.Elapsed.TotalMilliseconds);  // 182.4
+}
+```
+
+## Guides
+
+
+- [Measuring code](Measuring-Code)

@@ -17,7 +17,8 @@ A named number with a type, a default and limits. See [Statistics](Statistics) f
 2\. [Properties](#properties)<br>
 3\. [Methods](#methods)<br>
 4\. [Enumerations](#enumerations)<br>
-5\. [Example](#example)
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -94,3 +95,7 @@ StatisticsServer::get_singleton()->add_statistics(statistics);
 ```
 
 Back to [Statistics](Statistics).
+
+## Guides
+
+- [Statistics](Statistics)

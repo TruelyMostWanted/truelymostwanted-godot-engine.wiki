@@ -14,25 +14,25 @@ One timed text of a [Subtitle](Class-Subtitle): a time range, the text and what 
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Enumerations](#enumerations)<br>
-&emsp;5.1\. [enum Kind](#enum-kind)<br>
-&emsp;5.2\. [enum Placement](#enum-placement)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [end_time](#end_time)<br>
-&emsp;6.2\. [kind](#kind)<br>
-&emsp;6.3\. [off_screen](#off_screen)<br>
-&emsp;6.4\. [placement](#placement)<br>
-&emsp;6.5\. [speaker](#speaker)<br>
-&emsp;6.6\. [start_time](#start_time)<br>
-&emsp;6.7\. [text](#text)<br>
-&emsp;6.8\. [translation_context](#translation_context)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [contains_time](#contains_time)<br>
-&emsp;7.2\. [get_duration](#get_duration)<br>
-&emsp;7.3\. [is_caption](#is_caption)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Enumerations](#enumerations)<br>
+&emsp;4.1\. [enum Kind](#enum-kind)<br>
+&emsp;4.2\. [enum Placement](#enum-placement)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [end_time](#end_time)<br>
+&emsp;5.2\. [kind](#kind)<br>
+&emsp;5.3\. [off_screen](#off_screen)<br>
+&emsp;5.4\. [placement](#placement)<br>
+&emsp;5.5\. [speaker](#speaker)<br>
+&emsp;5.6\. [start_time](#start_time)<br>
+&emsp;5.7\. [text](#text)<br>
+&emsp;5.8\. [translation_context](#translation_context)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [contains_time](#contains_time)<br>
+&emsp;6.2\. [get_duration](#get_duration)<br>
+&emsp;6.3\. [is_caption](#is_caption)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -40,10 +40,6 @@ One timed text of a [Subtitle](Class-Subtitle): a time range, the text and what 
 A `SubtitleSegment` is shown from `start_time` until `end_time`. `text` holds the text without decoration: a sound is stored as `Applause`, and [SubtitleServer](Class-SubtitleServer) shows it as `[Applause]` (see [`SubtitleServer.get_display_text()`](Class-SubtitleServer#get_display_text)). This keeps translations clean and lets players turn closed captions off separately from speech ([`SubtitleServer.captions_enabled`](Class-SubtitleServer#captions_enabled)).
 
 Times are segment times in seconds (`1.5` is 1500 ms). When a [Subtitle](Class-Subtitle) is played, its [`Subtitle.time_offset`](Class-Subtitle#time_offset) is added.
-
-## Tutorials
-
-- [Guide: Subtitles](Subtitles)
 
 ## Properties
 
@@ -168,3 +164,8 @@ Returns `end_time` minus `start_time`, at least `0.0`.
 `bool` **is_caption**() const
 
 Returns `true` for closed captions rather than speech: `KIND_SOUND`, `KIND_REACTION`, `KIND_MUSIC` and `KIND_LYRICS`.
+
+## Guides
+
+- [Guide: Subtitles](Subtitles)
+- [Subtitle Player](Subtitle-Player)

@@ -16,33 +16,35 @@ A font loaded from a system font. Falls back to a default theme font if not impl
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [allow_system_fallback](#allow_system_fallback)<br>
-&emsp;5.2\. [antialiasing](#antialiasing)<br>
-&emsp;5.3\. [disable_embedded_bitmaps](#disable_embedded_bitmaps)<br>
-&emsp;5.4\. [font_italic](#font_italic)<br>
-&emsp;5.5\. [font_names](#font_names)<br>
-&emsp;5.6\. [font_stretch](#font_stretch)<br>
-&emsp;5.7\. [font_weight](#font_weight)<br>
-&emsp;5.8\. [force_autohinter](#force_autohinter)<br>
-&emsp;5.9\. [generate_mipmaps](#generate_mipmaps)<br>
-&emsp;5.10\. [hinting](#hinting)<br>
-&emsp;5.11\. [keep_rounding_remainders](#keep_rounding_remainders)<br>
-&emsp;5.12\. [modulate_color_glyphs](#modulate_color_glyphs)<br>
-&emsp;5.13\. [msdf_pixel_range](#msdf_pixel_range)<br>
-&emsp;5.14\. [msdf_size](#msdf_size)<br>
-&emsp;5.15\. [multichannel_signed_distance_field](#multichannel_signed_distance_field)<br>
-&emsp;5.16\. [oversampling](#oversampling)<br>
-&emsp;5.17\. [subpixel_positioning](#subpixel_positioning)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [find](#find)<br>
-&emsp;6.2\. [find_first](#find_first)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [allow_system_fallback](#allow_system_fallback)<br>
+&emsp;4.2\. [antialiasing](#antialiasing)<br>
+&emsp;4.3\. [disable_embedded_bitmaps](#disable_embedded_bitmaps)<br>
+&emsp;4.4\. [font_italic](#font_italic)<br>
+&emsp;4.5\. [font_names](#font_names)<br>
+&emsp;4.6\. [font_stretch](#font_stretch)<br>
+&emsp;4.7\. [font_weight](#font_weight)<br>
+&emsp;4.8\. [force_autohinter](#force_autohinter)<br>
+&emsp;4.9\. [generate_mipmaps](#generate_mipmaps)<br>
+&emsp;4.10\. [hinting](#hinting)<br>
+&emsp;4.11\. [keep_rounding_remainders](#keep_rounding_remainders)<br>
+&emsp;4.12\. [modulate_color_glyphs](#modulate_color_glyphs)<br>
+&emsp;4.13\. [msdf_pixel_range](#msdf_pixel_range)<br>
+&emsp;4.14\. [msdf_size](#msdf_size)<br>
+&emsp;4.15\. [multichannel_signed_distance_field](#multichannel_signed_distance_field)<br>
+&emsp;4.16\. [oversampling](#oversampling)<br>
+&emsp;4.17\. [subpixel_positioning](#subpixel_positioning)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [find](#find)<br>
+&emsp;5.2\. [find_first](#find_first)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
+
 
 `SystemFont` loads a font from a system font with the first matching name from `font_names`.
 
@@ -58,35 +60,12 @@ To get a font only if it is installed, use `find()` or `find_first()`: they retu
 
 A system font can also be loaded from a `sysfont://` path, for example in a [Theme](https://docs.godotengine.org/en/stable/classes/class_theme.html), a setting or a mod. The path holds one or more comma-separated family names (percent-encoded, `%20` or `+` for spaces) and the optional query options `weight` (100-999), `italic` (`true`/`false`) and `stretch` (50-200). The result is the same as `find_first()`; [`ResourceLoader.exists()`](https://docs.godotengine.org/en/latest/classes/class_resourceloader.html#class-resourceloader-method-exists) tells whether the font is installed. Loaded fonts are cached by their exact path.
 
-**GDScript**
-```gdscript
-var title_font = load("sysfont://Segoe%20UI,Noto%20Sans?weight=700")
-if ResourceLoader.exists("sysfont://Consolas"):
-	$Code.add_theme_font_override("font", load("sysfont://Consolas"))
-```
 
-**C#**
-```csharp
-var titleFont = GD.Load<SystemFont>("sysfont://Segoe%20UI,Noto%20Sans?weight=700");
-if (ResourceLoader.Exists("sysfont://Consolas"))
-{
-	GetNode<Label>("Code").AddThemeFontOverride("font", GD.Load<Font>("sysfont://Consolas"));
-}
-```
 
 **C++ (GDExtension)**
-```cpp
-Ref<SystemFont> title_font = ResourceLoader::get_singleton()->load("sysfont://Segoe%20UI,Noto%20Sans?weight=700");
-if (ResourceLoader::get_singleton()->exists("sysfont://Consolas")) {
-	code_label->add_theme_font_override("font", ResourceLoader::get_singleton()->load("sysfont://Consolas"));
-}
-```
-
-## Tutorials
-
-- [Guide: Font Files, System fonts](Font-Files#system-fonts)
 
 ## Properties
+
 
 | Version | Type | Name | Default |
 |---|---|---|---|
@@ -110,12 +89,14 @@ if (ResourceLoader::get_singleton()->exists("sysfont://Consolas")) {
 
 ## Methods
 
+
 | Version | Return | Signature |
 |---|---|---|
 | 0.2.0 | `SystemFont` | [find](#find)(name: `String`, weight: `int` = `400`, italic: `bool` = `false`, stretch: `int` = `100`) static |
 | 0.2.0 | `SystemFont` | [find_first](#find_first)(names: `PackedStringArray`, weight: `int` = `400`, italic: `bool` = `false`, stretch: `int` = `100`) static |
 
 ## Property Descriptions
+
 
 ### allow_system_fallback
 `bool` **allow_system_fallback** = `true`
@@ -238,6 +219,7 @@ Font glyph subpixel positioning mode. Subpixel positioning provides shaper text 
 
 ## Method Descriptions
 
+
 ### find
 `SystemFont` **find**(name: `String`, weight: `int` = `400`, italic: `bool` = `false`, stretch: `int` = `100`) static
 
@@ -267,3 +249,38 @@ if (font != null)
 `SystemFont` **find_first**(names: `PackedStringArray`, weight: `int` = `400`, italic: `bool` = `false`, stretch: `int` = `100`) static
 
 Returns the `find()` result of the first family in `names` that is installed, or `null` if none is. Empty names are skipped. Use it for a list of preferred fonts across platforms, for example `["Segoe UI", "SF Pro Text", "Noto Sans"]`.
+
+## Example
+
+**GDScript**
+
+```gdscript
+var title_font = load("sysfont://Segoe%20UI,Noto%20Sans?weight=700")
+if ResourceLoader.exists("sysfont://Consolas"):
+	$Code.add_theme_font_override("font", load("sysfont://Consolas"))
+```
+
+**C#**
+
+```csharp
+var titleFont = GD.Load<SystemFont>("sysfont://Segoe%20UI,Noto%20Sans?weight=700");
+if (ResourceLoader.Exists("sysfont://Consolas"))
+{
+	GetNode<Label>("Code").AddThemeFontOverride("font", GD.Load<Font>("sysfont://Consolas"));
+}
+```
+
+**C++**
+
+```cpp
+Ref<SystemFont> title_font = ResourceLoader::get_singleton()->load("sysfont://Segoe%20UI,Noto%20Sans?weight=700");
+if (ResourceLoader::get_singleton()->exists("sysfont://Consolas")) {
+	code_label->add_theme_font_override("font", ResourceLoader::get_singleton()->load("sysfont://Consolas"));
+}
+```
+
+## Guides
+
+
+- [Guide: Font Files, System fonts](Font-Files#system-fonts)
+- [Font files](Font-Files)

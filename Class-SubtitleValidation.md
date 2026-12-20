@@ -14,27 +14,23 @@ The result of [`Subtitle.validate()`](Class-Subtitle#validate): the segments wit
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [empty_text_segments](#empty_text_segments)<br>
-&emsp;5.2\. [fast_reading_segments](#fast_reading_segments)<br>
-&emsp;5.3\. [invalid_time_segments](#invalid_time_segments)<br>
-&emsp;5.4\. [overlapping_segments](#overlapping_segments)<br>
-&emsp;5.5\. [unknown_speaker_segments](#unknown_speaker_segments)<br>
-&emsp;5.6\. [valid](#valid)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [get_problem_count](#get_problem_count)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [empty_text_segments](#empty_text_segments)<br>
+&emsp;4.2\. [fast_reading_segments](#fast_reading_segments)<br>
+&emsp;4.3\. [invalid_time_segments](#invalid_time_segments)<br>
+&emsp;4.4\. [overlapping_segments](#overlapping_segments)<br>
+&emsp;4.5\. [unknown_speaker_segments](#unknown_speaker_segments)<br>
+&emsp;4.6\. [valid](#valid)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [get_problem_count](#get_problem_count)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
 Each list holds indices into [`Subtitle.segments`](Class-Subtitle#segments). A segment can be in more than one list.
-
-## Tutorials
-
-- [Guide: Subtitles](Subtitles)
 
 ## Properties
 
@@ -96,3 +92,7 @@ Dialog segments (not closed captions) whose [`SubtitleSegment.speaker`](Class-Su
 `int` **get_problem_count**() const
 
 Returns the number of entries in all lists together.
+
+## Guides
+
+- [Guide: Subtitles](Subtitles)

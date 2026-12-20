@@ -19,7 +19,8 @@ Engine singleton that holds, changes and saves the values of the statistics of t
 4\. [Signals](#signals)<br>
 5\. [Enumerations](#enumerations)<br>
 6\. [Project settings](#project-settings)<br>
-7\. [Example](#example)
+7\. [Example](#example)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -158,3 +159,7 @@ stats->connect("statistic_changed", callable_mp(this, &Game::on_statistic_change
 ```
 
 Back to [Statistics](Statistics).
+
+## Guides
+
+- [Statistics](Statistics)

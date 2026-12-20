@@ -15,7 +15,8 @@ Read-only table of all loaded statistics. See [Statistics](Statistics) for the g
 
 1\. [Description](#description)<br>
 2\. [Properties](#properties)<br>
-3\. [Example](#example)
+3\. [Example](#example)<br>
+4\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -48,3 +49,7 @@ add_child(view);
 ```
 
 Back to [Statistics](Statistics).
+
+## Guides
+
+- [Statistics](Statistics)

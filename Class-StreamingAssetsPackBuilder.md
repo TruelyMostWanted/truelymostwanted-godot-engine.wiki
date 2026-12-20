@@ -14,58 +14,28 @@ Builds the streaming assets folder into the streaming pack.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Method Descriptions](#method-descriptions)<br>
-&emsp;4.1\. [build](#build)<br>
-&emsp;4.2\. [get_pack_path](#get_pack_path)<br>
-&emsp;4.3\. [make_description](#make_description)
+2\. [Methods](#methods)<br>
+3\. [Method Descriptions](#method-descriptions)<br>
+&emsp;3.1\. [build](#build)<br>
+&emsp;3.2\. [get_pack_path](#get_pack_path)<br>
+&emsp;3.3\. [make_description](#make_description)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
+
 
 In the streaming assets mode `pack` (`filesystem/streaming_assets/mode`), [StreamingAssetsExportPlugin](Class-StreamingAssetsExportPlugin) uses this class at the end of a Windows or Linux/BSD export: it builds the folder `filesystem/streaming_assets/source_folder` into a second pack, `filesystem/streaming_assets/pack_file` (default `"{exe_name}.streaming.pck"`), next to the main pack or the executable. At startup, [StreamingAssetsServer](Class-StreamingAssetsServer) mounts that pack, so the files load with their `res://` and `uid://` paths, and `streaming://` points to the folder.
 
 The folder goes through the export pipeline of the preset with [`PCKPackageExporter.export_description_with_preset()`](Class-PCKPackageExporter#export_description_with_preset): imported resources (their `.import` files and imported artifacts for the platform), `.remap` files, converted scenes and resources, and tokenized scripts are packed like in the main pack, and the preset's encryption settings and key apply. Files outside the folder that the streaming files depend on are not packed: the main pack ships them. The UIDs of the streaming files stay in the main pack's UID cache, because the main export only skips the files.
 
-**GDScript**
-```gdscript
-@tool
-extends EditorScript
 
-func _run():
-	var description := StreamingAssetsPackBuilder.make_description("res://streaming_assets")
-	print(description.get_file_paths())
-	var preset := PCKPackageExporter.find_preset("Windows Desktop")
-	var err := StreamingAssetsPackBuilder.build(preset, "res://streaming_assets", "C:/Builds/Game.streaming.pck")
-	print(error_string(err))
-```
-
-**C#**
-```csharp
-using Godot;
-
-[Tool]
-public partial class BuildStreamingPack : EditorScript
-{
-	public override void _Run()
-	{
-		PckPackage description = StreamingAssetsPackBuilder.MakeDescription("res://streaming_assets");
-		GD.Print(description.GetFilePaths());
-		EditorExportPreset preset = PckPackageExporter.FindPreset("Windows Desktop");
-		Error err = StreamingAssetsPackBuilder.Build(preset, "res://streaming_assets", "C:/Builds/Game.streaming.pck");
-		GD.Print(err);
-	}
-}
-```
 
 **Note:** This class is only available in editor builds and runs on the main thread. It cannot be instantiated: all methods are static.
 
-## Tutorials
-
-- [Guide: Streaming Assets, Pack mode](Streaming-Assets#ship-the-folder-as-a-second-pack)
-
 ## Methods
+
 
 | Version | Return | Signature |
 |---|---|---|
@@ -74,6 +44,7 @@ public partial class BuildStreamingPack : EditorScript
 | 0.1.0 | `PCKPackage` | [make_description](#make_description)(source_folder: `String`) static |
 
 ## Method Descriptions
+
 
 ### build
 `Error` **build**(preset: `EditorExportPreset`, source_folder: `String`, target_path: `String`, debug: `bool` = `false`) static
@@ -94,3 +65,44 @@ StreamingAssetsPackBuilder.get_pack_path("C:/Builds/Game.exe", "Game.streaming.p
 `PCKPackage` **make_description**(source_folder: `String`) static
 
 Returns a [PCKPackage](Class-PCKPackage) description with one entry per file below `source_folder`, whose target is the `res://` path of the file without `res://`. The files are those of [`StreamingAssetsExportPlugin.collect_files()`](Class-StreamingAssetsExportPlugin#collect_files), without files imported as "Skip File" (`importer="skip"` in their `.import` file), which the export never writes. Returns `null` if `source_folder` is not a folder below `res://`.
+
+## Example
+
+**GDScript**
+
+```gdscript
+@tool
+extends EditorScript
+
+func _run():
+	var description := StreamingAssetsPackBuilder.make_description("res://streaming_assets")
+	print(description.get_file_paths())
+	var preset := PCKPackageExporter.find_preset("Windows Desktop")
+	var err := StreamingAssetsPackBuilder.build(preset, "res://streaming_assets", "C:/Builds/Game.streaming.pck")
+	print(error_string(err))
+```
+
+**C#**
+
+```csharp
+using Godot;
+
+[Tool]
+public partial class BuildStreamingPack : EditorScript
+{
+	public override void _Run()
+	{
+		PckPackage description = StreamingAssetsPackBuilder.MakeDescription("res://streaming_assets");
+		GD.Print(description.GetFilePaths());
+		EditorExportPreset preset = PckPackageExporter.FindPreset("Windows Desktop");
+		Error err = StreamingAssetsPackBuilder.Build(preset, "res://streaming_assets", "C:/Builds/Game.streaming.pck");
+		GD.Print(err);
+	}
+}
+```
+
+## Guides
+
+
+- [Guide: Streaming Assets, Pack mode](Streaming-Assets#ship-the-folder-as-a-second-pack)
+- [Streaming assets](Streaming-Assets)

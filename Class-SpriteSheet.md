@@ -14,68 +14,53 @@ A sprite sheet with named regions of any size.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Enumerations](#enumerations)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [filter_clip](#filter_clip)<br>
-&emsp;6.2\. [margins](#margins)<br>
-&emsp;6.3\. [region_order](#region_order)<br>
-&emsp;6.4\. [regions](#regions)<br>
-&emsp;6.5\. [texture](#texture)<br>
-&emsp;6.6\. [texture_path](#texture_path)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [add_regions](#add_regions)<br>
-&emsp;7.2\. [auto_slice](#auto_slice)<br>
-&emsp;7.3\. [clear_regions](#clear_regions)<br>
-&emsp;7.4\. [create_sprite_frames](#create_sprite_frames)<br>
-&emsp;7.5\. [detect_sprite_rects](#detect_sprite_rects)<br>
-&emsp;7.6\. [get_region](#get_region)<br>
-&emsp;7.7\. [get_region_count](#get_region_count)<br>
-&emsp;7.8\. [get_region_margin](#get_region_margin)<br>
-&emsp;7.9\. [get_region_names](#get_region_names)<br>
-&emsp;7.10\. [get_region_texture](#get_region_texture)<br>
-&emsp;7.11\. [has_region](#has_region)<br>
-&emsp;7.12\. [import_texture_packer_json](#import_texture_packer_json)<br>
-&emsp;7.13\. [is_valid_region_name](#is_valid_region_name)<br>
-&emsp;7.14\. [load_from_file](#load_from_file)<br>
-&emsp;7.15\. [load_from_text](#load_from_text)<br>
-&emsp;7.16\. [make_grid_rects](#make_grid_rects)<br>
-&emsp;7.17\. [make_unique_region_name](#make_unique_region_name)<br>
-&emsp;7.18\. [remove_region](#remove_region)<br>
-&emsp;7.19\. [rename_region](#rename_region)<br>
-&emsp;7.20\. [save_to_file](#save_to_file)<br>
-&emsp;7.21\. [set_region](#set_region)<br>
-&emsp;7.22\. [set_region_margin](#set_region_margin)<br>
-&emsp;7.23\. [texture_packer_name_to_region_name](#texture_packer_name_to_region_name)<br>
-&emsp;7.24\. [to_text](#to_text)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Enumerations](#enumerations)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [filter_clip](#filter_clip)<br>
+&emsp;5.2\. [margins](#margins)<br>
+&emsp;5.3\. [region_order](#region_order)<br>
+&emsp;5.4\. [regions](#regions)<br>
+&emsp;5.5\. [texture](#texture)<br>
+&emsp;5.6\. [texture_path](#texture_path)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [add_regions](#add_regions)<br>
+&emsp;6.2\. [auto_slice](#auto_slice)<br>
+&emsp;6.3\. [clear_regions](#clear_regions)<br>
+&emsp;6.4\. [create_sprite_frames](#create_sprite_frames)<br>
+&emsp;6.5\. [detect_sprite_rects](#detect_sprite_rects)<br>
+&emsp;6.6\. [get_region](#get_region)<br>
+&emsp;6.7\. [get_region_count](#get_region_count)<br>
+&emsp;6.8\. [get_region_margin](#get_region_margin)<br>
+&emsp;6.9\. [get_region_names](#get_region_names)<br>
+&emsp;6.10\. [get_region_texture](#get_region_texture)<br>
+&emsp;6.11\. [has_region](#has_region)<br>
+&emsp;6.12\. [import_texture_packer_json](#import_texture_packer_json)<br>
+&emsp;6.13\. [is_valid_region_name](#is_valid_region_name)<br>
+&emsp;6.14\. [load_from_file](#load_from_file)<br>
+&emsp;6.15\. [load_from_text](#load_from_text)<br>
+&emsp;6.16\. [make_grid_rects](#make_grid_rects)<br>
+&emsp;6.17\. [make_unique_region_name](#make_unique_region_name)<br>
+&emsp;6.18\. [remove_region](#remove_region)<br>
+&emsp;6.19\. [rename_region](#rename_region)<br>
+&emsp;6.20\. [save_to_file](#save_to_file)<br>
+&emsp;6.21\. [set_region](#set_region)<br>
+&emsp;6.22\. [set_region_margin](#set_region_margin)<br>
+&emsp;6.23\. [texture_packer_name_to_region_name](#texture_packer_name_to_region_name)<br>
+&emsp;6.24\. [to_text](#to_text)<br>
+7\. [Example](#example)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
+
 A `SpriteSheet` references exactly one [Texture2D](https://docs.godotengine.org/en/stable/classes/class_texture2d.html) (the sprite sheet, see `texture`) and maps sprite names to rectangles in pixels of that texture (see `regions`). The regions may have any size. Each region is available by name as an [AtlasTexture](https://docs.godotengine.org/en/stable/classes/class_atlastexture.html) through `get_region_texture()`; these textures always reference the atlas texture and are updated when the atlas changes.
 
-**GDScript**
-```gdscript
-var atlas: SpriteSheet = load("res://ui/icons.atlas.tres")
-$Icon.texture = atlas.get_region_texture("coin")
-$Player.sprite_frames = atlas.create_sprite_frames("walk_")
-```
 
-**C#**
-```csharp
-var atlas = GD.Load<SpriteSheet>("res://ui/icons.atlas.tres");
-GetNode<Sprite2D>("Icon").Texture = atlas.GetRegionTexture("coin");
-GetNode<AnimatedSprite2D>("Player").SpriteFrames = atlas.CreateSpriteFrames("walk_");
-```
 
 **C++ (GDExtension)**
-```cpp
-Ref<SpriteSheet> atlas = ResourceLoader::get_singleton()->load("res://ui/icons.atlas.tres");
-Ref<AtlasTexture> coin = atlas->get_region_texture("coin");
-Ref<SpriteFrames> frames = atlas->create_sprite_frames("walk_");
-```
 
 Besides `.tres`, a sheet is read from and written to three fixed text layouts with `load_from_text()` and `to_text()` (or `load_from_file()` and `save_to_file()`) and can import TexturePacker JSON files (Hash and Array), the sprite sheet format used by Phaser and PixiJS:
 
@@ -101,11 +86,8 @@ Loading is all-or-nothing: the text is parsed and every region is validated firs
 
 **Note:** Like other resources, a `SpriteSheet` is not thread-safe. Use it from one thread at a time.
 
-## Tutorials
-
-- [Guide: Sprite-Sheet](Sprite-Sheet)
-
 ## Properties
+
 
 | Version | Type | Name | Default |
 |---|---|---|---|
@@ -117,6 +99,7 @@ Loading is all-or-nothing: the text is parsed and every region is validated firs
 | 0.1.0 | `String` | [texture_path](#texture_path) | `""` |
 
 ## Methods
+
 
 | Version | Return | Signature |
 |---|---|---|
@@ -147,12 +130,14 @@ Loading is all-or-nothing: the text is parsed and every region is validated firs
 
 ## Enumerations
 
+
 - `enum TextFormat`: the layout of `load_from_text()` and `to_text()`.
   - `TEXT_FORMAT_JSON = 0`: the keys `TexturePath` and `AtlasImages`.
   - `TEXT_FORMAT_INI = 1`: a section `[Atlas]` and one section per sprite.
   - `TEXT_FORMAT_CSV = 2`: the row `TexturePath,<path>`, a row of column names and one row per sprite.
 
 ## Property Descriptions
+
 
 ### filter_clip
 `bool` **filter_clip** = `false`
@@ -199,6 +184,7 @@ The sprite sheet of this atlas. Any [Texture2D](https://docs.godotengine.org/en/
 The texture path read from the last loaded text file, written back unchanged by `to_text()`, so paths with a prefix such as `mods://` or `uid://` round-trip as text. Empty if `texture` was set from code.
 
 ## Method Descriptions
+
 
 ### add_regions
 `PackedStringArray` **add_regions**(rects: `Rect2i[]`, prefix: `String` = `"sprite_"`)
@@ -407,3 +393,34 @@ var json = sheet.to_text(SpriteSheet.TEXT_FORMAT_JSON)
 ```csharp
 string json = sheet.ToText(SpriteSheet.TextFormat.Json);
 ```
+
+## Example
+
+**GDScript**
+
+```gdscript
+var atlas: SpriteSheet = load("res://ui/icons.atlas.tres")
+$Icon.texture = atlas.get_region_texture("coin")
+$Player.sprite_frames = atlas.create_sprite_frames("walk_")
+```
+
+**C#**
+
+```csharp
+var atlas = GD.Load<SpriteSheet>("res://ui/icons.atlas.tres");
+GetNode<Sprite2D>("Icon").Texture = atlas.GetRegionTexture("coin");
+GetNode<AnimatedSprite2D>("Player").SpriteFrames = atlas.CreateSpriteFrames("walk_");
+```
+
+**C++**
+
+```cpp
+Ref<SpriteSheet> atlas = ResourceLoader::get_singleton()->load("res://ui/icons.atlas.tres");
+Ref<AtlasTexture> coin = atlas->get_region_texture("coin");
+Ref<SpriteFrames> frames = atlas->create_sprite_frames("walk_");
+```
+
+## Guides
+
+
+- [Guide: Sprite-Sheet](Sprite-Sheet)

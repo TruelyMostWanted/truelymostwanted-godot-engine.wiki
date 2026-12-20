@@ -14,25 +14,27 @@ Finds the streaming assets of the running game and serves them through the `stre
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Enumerations](#enumerations)<br>
-&emsp;4.1\. [enum Mode](#enum-mode)<br>
-&emsp;4.2\. [enum Fallback](#enum-fallback)<br>
-&emsp;4.3\. [enum Location](#enum-location)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [expand_template](#expand_template)<br>
-&emsp;5.2\. [get_exe_name](#get_exe_name)<br>
-&emsp;5.3\. [get_fallback](#get_fallback)<br>
-&emsp;5.4\. [get_location](#get_location)<br>
-&emsp;5.5\. [get_mode](#get_mode)<br>
-&emsp;5.6\. [get_os_path](#get_os_path)<br>
-&emsp;5.7\. [get_root](#get_root)<br>
-&emsp;5.8\. [get_source_folder](#get_source_folder)<br>
-&emsp;5.9\. [is_enabled](#is_enabled)
+2\. [Methods](#methods)<br>
+3\. [Enumerations](#enumerations)<br>
+&emsp;3.1\. [enum Mode](#enum-mode)<br>
+&emsp;3.2\. [enum Fallback](#enum-fallback)<br>
+&emsp;3.3\. [enum Location](#enum-location)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [expand_template](#expand_template)<br>
+&emsp;4.2\. [get_exe_name](#get_exe_name)<br>
+&emsp;4.3\. [get_fallback](#get_fallback)<br>
+&emsp;4.4\. [get_location](#get_location)<br>
+&emsp;4.5\. [get_mode](#get_mode)<br>
+&emsp;4.6\. [get_os_path](#get_os_path)<br>
+&emsp;4.7\. [get_root](#get_root)<br>
+&emsp;4.8\. [get_source_folder](#get_source_folder)<br>
+&emsp;4.9\. [is_enabled](#is_enabled)<br>
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
+
 
 Streaming assets are files that ship with a game unchanged, outside the import pipeline: videos, large audio files, configuration files, data for native libraries or files that players may replace (mods). They live in one folder of the project, `ProjectSettings.filesystem/streaming_assets/source_folder`, and are turned on with `ProjectSettings.filesystem/streaming_assets/enabled`.
 
@@ -46,43 +48,9 @@ Streaming assets are files that ship with a game unchanged, outside the import p
 
 Games read the files the same way on every platform, with [FileAccess](https://docs.godotengine.org/en/stable/classes/class_fileaccess.html), [DirAccess](Class-DirAccess) and the runtime loaders:
 
-**GDScript**
-```gdscript
-var file = FileAccess.open("streaming://config/levels.json", FileAccess.READ)
-var levels = JSON.parse_string(file.get_as_text())
-var image = Image.load_from_file("streaming://textures/skybox.png")
-print(StreamingAssetsServer.get_location())
-# An OS path for native libraries, or "" if the files are inside a pack.
-print(StreamingAssetsServer.get_os_path("streaming://video/intro.ogv"))
-```
 
-**C#**
-```csharp
-using var file = FileAccess.Open("streaming://config/levels.json", FileAccess.ModeFlags.Read);
-var levels = Json.ParseString(file.GetAsText());
-var image = Image.LoadFromFile("streaming://textures/skybox.png");
-GD.Print(StreamingAssetsServer.GetLocation());
-// An OS path for native libraries, or "" if the files are inside a pack.
-GD.Print(StreamingAssetsServer.GetOsPath("streaming://video/intro.ogv"));
-```
 
 **C++ (GDExtension)**
-```cpp
-#include <godot_cpp/classes/file_access.hpp>
-#include <godot_cpp/classes/streaming_assets_server.hpp>
-#include <godot_cpp/variant/utility_functions.hpp>
-
-using namespace godot;
-
-void read_levels() {
-	Ref<FileAccess> file = FileAccess::open("streaming://config/levels.json", FileAccess::READ);
-	if (file.is_valid()) {
-		UtilityFunctions::print(file->get_as_text());
-	}
-	StreamingAssetsServer *streaming = StreamingAssetsServer::get_singleton();
-	UtilityFunctions::print(streaming->get_location(), " ", streaming->get_os_path("streaming://video/intro.ogv"));
-}
-```
 
 The settings need a restart: the location is resolved once. Debug builds and the editor accept the command line argument `--streaming-assets-path=<folder>`, which forces `LOCATION_EXTERNAL_FOLDER` with that folder, for example to test the layout of an export.
 
@@ -90,11 +58,8 @@ The settings need a restart: the location is resolved once. Debug builds and the
 
 **Note:** With `LOCATION_SOURCE_FOLDER` (the editor and games run from it), [DirAccess](Class-DirAccess) lists the source folder as it is, including the `.import` and `.uid` files that exports leave out. Skip them when you list files.
 
-## Tutorials
-
-- [Guide: Streaming assets](Streaming-Assets)
-
 ## Methods
+
 
 | Version | Return | Signature |
 |---|---|---|
@@ -109,6 +74,7 @@ The settings need a restart: the location is resolved once. Debug builds and the
 | 0.1.0 | `bool` | [is_enabled](#is_enabled)() const |
 
 ## Enumerations
+
 
 ### enum Mode
 
@@ -136,6 +102,7 @@ The settings need a restart: the location is resolved once. Debug builds and the
 | 0.1.0 | `LOCATION_NONE` | 5 | The feature is disabled, or the files are not shipped on this platform. `streaming://` is not available. |
 
 ## Method Descriptions
+
 
 ### expand_template
 `String` **expand_template**(template: `String`, exe_name: `String`) static
@@ -194,3 +161,51 @@ Returns the `res://` folder of the project that holds the streaming assets, with
 `bool` **is_enabled**() const
 
 Returns `true` if `ProjectSettings.filesystem/streaming_assets/enabled` was on at startup.
+
+## Example
+
+**GDScript**
+
+```gdscript
+var file = FileAccess.open("streaming://config/levels.json", FileAccess.READ)
+var levels = JSON.parse_string(file.get_as_text())
+var image = Image.load_from_file("streaming://textures/skybox.png")
+print(StreamingAssetsServer.get_location())
+# An OS path for native libraries, or "" if the files are inside a pack.
+print(StreamingAssetsServer.get_os_path("streaming://video/intro.ogv"))
+```
+
+**C#**
+
+```csharp
+using var file = FileAccess.Open("streaming://config/levels.json", FileAccess.ModeFlags.Read);
+var levels = Json.ParseString(file.GetAsText());
+var image = Image.LoadFromFile("streaming://textures/skybox.png");
+GD.Print(StreamingAssetsServer.GetLocation());
+// An OS path for native libraries, or "" if the files are inside a pack.
+GD.Print(StreamingAssetsServer.GetOsPath("streaming://video/intro.ogv"));
+```
+
+**C++**
+
+```cpp
+#include <godot_cpp/classes/file_access.hpp>
+#include <godot_cpp/classes/streaming_assets_server.hpp>
+#include <godot_cpp/variant/utility_functions.hpp>
+
+using namespace godot;
+
+void read_levels() {
+	Ref<FileAccess> file = FileAccess::open("streaming://config/levels.json", FileAccess::READ);
+	if (file.is_valid()) {
+		UtilityFunctions::print(file->get_as_text());
+	}
+	StreamingAssetsServer *streaming = StreamingAssetsServer::get_singleton();
+	UtilityFunctions::print(streaming->get_location(), " ", streaming->get_os_path("streaming://video/intro.ogv"));
+}
+```
+
+## Guides
+
+
+- [Guide: Streaming assets](Streaming-Assets)

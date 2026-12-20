@@ -14,22 +14,24 @@ Built-in export plugin that ships the streaming assets folder with an export.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Enumerations](#enumerations)<br>
-&emsp;4.1\. [enum Mode](#enum-mode)<br>
-&emsp;4.2\. [enum Fallback](#enum-fallback)<br>
-&emsp;4.3\. [enum Placement](#enum-placement)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [collect_files](#collect_files)<br>
-&emsp;5.2\. [expand_template](#expand_template)<br>
-&emsp;5.3\. [is_file_excluded](#is_file_excluded)<br>
-&emsp;5.4\. [is_path_in_folder](#is_path_in_folder)<br>
-&emsp;5.5\. [is_valid_target_folder](#is_valid_target_folder)<br>
-&emsp;5.6\. [resolve_placement](#resolve_placement)
+2\. [Methods](#methods)<br>
+3\. [Enumerations](#enumerations)<br>
+&emsp;3.1\. [enum Mode](#enum-mode)<br>
+&emsp;3.2\. [enum Fallback](#enum-fallback)<br>
+&emsp;3.3\. [enum Placement](#enum-placement)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [collect_files](#collect_files)<br>
+&emsp;4.2\. [expand_template](#expand_template)<br>
+&emsp;4.3\. [is_file_excluded](#is_file_excluded)<br>
+&emsp;4.4\. [is_path_in_folder](#is_path_in_folder)<br>
+&emsp;4.5\. [is_valid_target_folder](#is_valid_target_folder)<br>
+&emsp;4.6\. [resolve_placement](#resolve_placement)<br>
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
+
 
 The editor registers one instance of this export plugin. It is active when the project setting `filesystem/streaming_assets/enabled` is `true`, and handles the folder set in `filesystem/streaming_assets/source_folder` (default `"res://streaming_assets"`):
 
@@ -48,33 +50,14 @@ A pack built from a [PCKPackage](Class-PCKPackage) description with [PCKPackageE
 
 The export log lists the number of files and their total size, and the chosen placement. The static helpers below expose the rules the plugin uses, for example to check a project before exporting it:
 
-**GDScript**
-```gdscript
-var files = StreamingAssetsExportPlugin.collect_files("res://streaming_assets")
-var target = StreamingAssetsExportPlugin.expand_template("{exe_name}_Data/StreamingAssets", "MyGame")
-print(files.size(), " files go to ", target) # MyGame_Data/StreamingAssets
-```
 
-**C#**
-```csharp
-string[] files = StreamingAssetsExportPlugin.CollectFiles("res://streaming_assets");
-string target = StreamingAssetsExportPlugin.ExpandTemplate("{exe_name}_Data/StreamingAssets", "MyGame");
-GD.Print(files.Length, " files go to ", target); // MyGame_Data/StreamingAssets
-```
 
 **C++ (GDExtension)**
-```cpp
-PackedStringArray files = StreamingAssetsExportPlugin::collect_files("res://streaming_assets");
-String target = StreamingAssetsExportPlugin::expand_template("{exe_name}_Data/StreamingAssets", "MyGame");
-```
 
 **Note:** This class is only available in editor builds. It cannot be instantiated from scripts.
 
-## Tutorials
-
-- [Guide: Streaming-Assets](Streaming-Assets)
-
 ## Methods
+
 
 | Version | Return | Signature |
 |---|---|---|
@@ -86,6 +69,7 @@ String target = StreamingAssetsExportPlugin::expand_template("{exe_name}_Data/St
 | 0.1.0 | `Placement` | [resolve_placement](#resolve_placement)(features: `PackedStringArray`, export_path: `String`, fallback: `Fallback`, mode: `Mode` = `0`) static |
 
 ## Enumerations
+
 
 ### enum Mode
 
@@ -112,6 +96,7 @@ String target = StreamingAssetsExportPlugin::expand_template("{exe_name}_Data/St
 | 0.1.0 | `PLACEMENT_PACK` | 4 | The folder is built into the streaming pack next to the main pack after the export was written (see [StreamingAssetsPackBuilder](Class-StreamingAssetsPackBuilder)). |
 
 ## Method Descriptions
+
 
 ### collect_files
 `PackedStringArray` **collect_files**(folder: `String`) static
@@ -142,3 +127,33 @@ Returns `true` if `folder` can be used as the expanded target folder: it must be
 `Placement` **resolve_placement**(features: `PackedStringArray`, export_path: `String`, fallback: `Fallback`, mode: `Mode` = `0`) static
 
 Returns where the plugin puts the streaming assets for an export with the given `features` (the export features of the preset) to `export_path` in `mode`. In `MODE_RAW`, returns `PLACEMENT_BUNDLE` if `features` contains `"macos"`, `"ios"` or `"visionos"`, and `PLACEMENT_EXTERNAL` if `features` contains `"pc"` and `export_path` does not end with `.zip`. In `MODE_PACK`, returns `PLACEMENT_PACK` if `features` contains `"pc"` but none of `"macos"`, `"ios"` and `"visionos"`, and `export_path` does not end with `.zip`. Otherwise returns `PLACEMENT_NONE` if `fallback` is `FALLBACK_NONE`, and `PLACEMENT_EMBED` if not.
+
+## Example
+
+**GDScript**
+
+```gdscript
+var files = StreamingAssetsExportPlugin.collect_files("res://streaming_assets")
+var target = StreamingAssetsExportPlugin.expand_template("{exe_name}_Data/StreamingAssets", "MyGame")
+print(files.size(), " files go to ", target) # MyGame_Data/StreamingAssets
+```
+
+**C#**
+
+```csharp
+string[] files = StreamingAssetsExportPlugin.CollectFiles("res://streaming_assets");
+string target = StreamingAssetsExportPlugin.ExpandTemplate("{exe_name}_Data/StreamingAssets", "MyGame");
+GD.Print(files.Length, " files go to ", target); // MyGame_Data/StreamingAssets
+```
+
+**C++**
+
+```cpp
+PackedStringArray files = StreamingAssetsExportPlugin::collect_files("res://streaming_assets");
+String target = StreamingAssetsExportPlugin::expand_template("{exe_name}_Data/StreamingAssets", "MyGame");
+```
+
+## Guides
+
+
+- [Guide: Streaming-Assets](Streaming-Assets)

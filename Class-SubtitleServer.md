@@ -14,88 +14,62 @@ Plays [Subtitle](Class-Subtitle)s on tracks and reports which texts are visible.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [captions_enabled_changed(enabled: `bool`)](#captions_enabled_changedenabled-bool)<br>
-&emsp;5.2\. [enabled_changed(enabled: `bool`)](#enabled_changedenabled-bool)<br>
-&emsp;5.3\. [segment_ended(track_id: `int`, segment: `SubtitleSegment`)](#segment_endedtrack_id-int-segment-subtitlesegment)<br>
-&emsp;5.4\. [segment_started(track_id: `int`, segment: `SubtitleSegment`, text: `String`)](#segment_startedtrack_id-int-segment-subtitlesegment-text-string)<br>
-&emsp;5.5\. [speakers_changed(speakers: `DialogueSpeakers`)](#speakers_changedspeakers-dialoguespeakers)<br>
-&emsp;5.6\. [text_changed(track_id: `int`, text: `String`)](#text_changedtrack_id-int-text-string)<br>
-&emsp;5.7\. [track_canceled(track_id: `int`)](#track_canceledtrack_id-int)<br>
-&emsp;5.8\. [track_finished(track_id: `int`)](#track_finishedtrack_id-int)<br>
-&emsp;5.9\. [track_paused(track_id: `int`)](#track_pausedtrack_id-int)<br>
-&emsp;5.10\. [track_resumed(track_id: `int`)](#track_resumedtrack_id-int)<br>
-&emsp;5.11\. [track_seeked(track_id: `int`, time: `float`)](#track_seekedtrack_id-int-time-float)<br>
-&emsp;5.12\. [track_started(track_id: `int`, subtitle: `Subtitle`)](#track_startedtrack_id-int-subtitle-subtitle)<br>
-6\. [Constants](#constants)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [captions_enabled](#captions_enabled)<br>
-&emsp;7.2\. [enabled](#enabled)<br>
-&emsp;7.3\. [speakers](#speakers)<br>
-8\. [Method Descriptions](#method-descriptions)<br>
-&emsp;8.1\. [get_active_segments](#get_active_segments)<br>
-&emsp;8.2\. [get_display_speaker](#get_display_speaker)<br>
-&emsp;8.3\. [get_display_text](#get_display_text)<br>
-&emsp;8.4\. [get_track_ids](#get_track_ids)<br>
-&emsp;8.5\. [get_track_subtitle](#get_track_subtitle)<br>
-&emsp;8.6\. [get_track_text](#get_track_text)<br>
-&emsp;8.7\. [get_track_time](#get_track_time)<br>
-&emsp;8.8\. [is_paused](#is_paused)<br>
-&emsp;8.9\. [is_playing](#is_playing)<br>
-&emsp;8.10\. [load_project_speakers](#load_project_speakers)<br>
-&emsp;8.11\. [pause](#pause)<br>
-&emsp;8.12\. [play](#play)<br>
-&emsp;8.13\. [resume](#resume)<br>
-&emsp;8.14\. [seek](#seek)<br>
-&emsp;8.15\. [stop](#stop)<br>
-&emsp;8.16\. [stop_all](#stop_all)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+&emsp;4.1\. [captions_enabled_changed(enabled: `bool`)](#captions_enabled_changedenabled-bool)<br>
+&emsp;4.2\. [enabled_changed(enabled: `bool`)](#enabled_changedenabled-bool)<br>
+&emsp;4.3\. [segment_ended(track_id: `int`, segment: `SubtitleSegment`)](#segment_endedtrack_id-int-segment-subtitlesegment)<br>
+&emsp;4.4\. [segment_started(track_id: `int`, segment: `SubtitleSegment`, text: `String`)](#segment_startedtrack_id-int-segment-subtitlesegment-text-string)<br>
+&emsp;4.5\. [speakers_changed(speakers: `DialogueSpeakers`)](#speakers_changedspeakers-dialoguespeakers)<br>
+&emsp;4.6\. [text_changed(track_id: `int`, text: `String`)](#text_changedtrack_id-int-text-string)<br>
+&emsp;4.7\. [track_canceled(track_id: `int`)](#track_canceledtrack_id-int)<br>
+&emsp;4.8\. [track_finished(track_id: `int`)](#track_finishedtrack_id-int)<br>
+&emsp;4.9\. [track_paused(track_id: `int`)](#track_pausedtrack_id-int)<br>
+&emsp;4.10\. [track_resumed(track_id: `int`)](#track_resumedtrack_id-int)<br>
+&emsp;4.11\. [track_seeked(track_id: `int`, time: `float`)](#track_seekedtrack_id-int-time-float)<br>
+&emsp;4.12\. [track_started(track_id: `int`, subtitle: `Subtitle`)](#track_startedtrack_id-int-subtitle-subtitle)<br>
+5\. [Constants](#constants)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [captions_enabled](#captions_enabled)<br>
+&emsp;6.2\. [enabled](#enabled)<br>
+&emsp;6.3\. [speakers](#speakers)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [get_active_segments](#get_active_segments)<br>
+&emsp;7.2\. [get_display_speaker](#get_display_speaker)<br>
+&emsp;7.3\. [get_display_text](#get_display_text)<br>
+&emsp;7.4\. [get_track_ids](#get_track_ids)<br>
+&emsp;7.5\. [get_track_subtitle](#get_track_subtitle)<br>
+&emsp;7.6\. [get_track_text](#get_track_text)<br>
+&emsp;7.7\. [get_track_time](#get_track_time)<br>
+&emsp;7.8\. [is_paused](#is_paused)<br>
+&emsp;7.9\. [is_playing](#is_playing)<br>
+&emsp;7.10\. [load_project_speakers](#load_project_speakers)<br>
+&emsp;7.11\. [pause](#pause)<br>
+&emsp;7.12\. [play](#play)<br>
+&emsp;7.13\. [resume](#resume)<br>
+&emsp;7.14\. [seek](#seek)<br>
+&emsp;7.15\. [stop](#stop)<br>
+&emsp;7.16\. [stop_all](#stop_all)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
+
 
 `play()` starts a track for a [Subtitle](Class-Subtitle) and returns its ID. Each frame, the server reads the time of every track and reports which [SubtitleSegment](Class-SubtitleSegment)s start and end. The time comes from a time source, a [Callable](https://docs.godotengine.org/en/stable/classes/class_callable.html) that returns seconds (for example `AudioStreamPlayer.get_playback_position()` or `VideoStreamPlayer.stream_position`), or from the track's own clock, which runs in real time and can be paused and moved.
 
 Signals are emitted on the main thread, from `play()`, `seek()`, `stop()` and once per frame, in this order: `segment_ended`, `segment_started`, `text_changed`, then `track_finished`. To show subtitles, connect `text_changed` to a [Label](https://docs.godotengine.org/en/stable/classes/class_label.html) or [RichTextLabel](https://docs.godotengine.org/en/stable/classes/class_richtextlabel.html): it carries the text of all visible segments of a track.
 
-**GDScript**
-```gdscript
-func _ready():
-    SubtitleServer.text_changed.connect(_on_text_changed)
-    SubtitleServer.track_finished.connect(_on_track_finished)
-    var track_id = SubtitleServer.play(load("res://intro.srt"), $Voice.get_playback_position)
-    $Voice.play()
 
-func _on_text_changed(_track_id, text):
-    $SubtitleLabel.text = text
-
-func _on_track_finished(_track_id):
-    $SubtitleLabel.text = ""
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    SubtitleServer.Singleton.TextChanged += (trackId, text) => GetNode<Label>("SubtitleLabel").Text = text;
-    SubtitleServer.Singleton.TrackFinished += trackId => GetNode<Label>("SubtitleLabel").Text = "";
-    var voice = GetNode<AudioStreamPlayer>("Voice");
-    SubtitleServer.Play(GD.Load<Subtitle>("res://intro.srt"), new Callable(voice, AudioStreamPlayer.MethodName.GetPlaybackPosition));
-    voice.Play();
-}
-```
 
 **Note:** A track with a time source follows it: `seek()` is not allowed, and the track finishes when the time passes [`Subtitle.get_end_time()`](Class-Subtitle#get_end_time). If the source stops early (a player that is stopped returns `0.0`), call `stop()`. If the object of the time source is freed, the track is canceled.
 
 **Note:** Segments shorter than one frame can be missed.
 
-## Tutorials
-
-- [Guide: Subtitles](Subtitles)
-
 ## Properties
+
 
 | Version | Type | Name | Default |
 |---|---|---|---|
@@ -104,6 +78,7 @@ public override void _Ready()
 | 0.1.0 | [DialogueSpeakers](Class-DialogueSpeakers) | [speakers](#speakers) |  |
 
 ## Methods
+
 
 | Version | Return | Signature |
 |---|---|---|
@@ -125,6 +100,7 @@ public override void _Ready()
 | 0.1.0 | `void` | [stop_all](#stop_all)() |
 
 ## Signals
+
 
 ### captions_enabled_changed(enabled: `bool`)
 
@@ -176,11 +152,13 @@ Emitted by `play()` for the new track `track_id`, before its first segments.
 
 ## Constants
 
+
 | Version | Constant | Value | Description |
 |---|---|---|---|
 | 0.1.0 | `INVALID_TRACK` | 0 | Returned by `play()` when no track could be started. Track IDs start at `1`. |
 
 ## Property Descriptions
+
 
 ### captions_enabled
 `bool` **captions_enabled**
@@ -208,6 +186,7 @@ The `DialogueSpeaker.tts_persona` of every speaker is registered at [TTSServer](
 Changing the list or one of its speakers emits `speakers_changed`. The speakers API is for the main thread: setting `speakers` or calling `load_project_speakers()` elsewhere fails, and a speaker changed on another thread is handled on the main thread (deferred). Guide: [Dialogue speakers](Dialogue-Speakers).
 
 ## Method Descriptions
+
 
 ### get_active_segments
 `SubtitleSegment[]` **get_active_segments**(track_id: `int`) const
@@ -290,3 +269,42 @@ Ends track `track_id`: `segment_ended` for its visible segments, `text_changed` 
 `void` **stop_all**()
 
 Stops every track, like `stop()`.
+
+## Example
+
+**GDScript**
+
+```gdscript
+func _ready():
+    SubtitleServer.text_changed.connect(_on_text_changed)
+    SubtitleServer.track_finished.connect(_on_track_finished)
+    var track_id = SubtitleServer.play(load("res://intro.srt"), $Voice.get_playback_position)
+    $Voice.play()
+
+func _on_text_changed(_track_id, text):
+    $SubtitleLabel.text = text
+
+func _on_track_finished(_track_id):
+    $SubtitleLabel.text = ""
+```
+
+**C#**
+
+```csharp
+public override void _Ready()
+{
+    SubtitleServer.Singleton.TextChanged += (trackId, text) => GetNode<Label>("SubtitleLabel").Text = text;
+    SubtitleServer.Singleton.TrackFinished += trackId => GetNode<Label>("SubtitleLabel").Text = "";
+    var voice = GetNode<AudioStreamPlayer>("Voice");
+    SubtitleServer.Play(GD.Load<Subtitle>("res://intro.srt"), new Callable(voice, AudioStreamPlayer.MethodName.GetPlaybackPosition));
+    voice.Play();
+}
+```
+
+## Guides
+
+
+- [Guide: Subtitles](Subtitles)
+- [Dialogue speakers](Dialogue-Speakers)
+- [Subtitle display](Subtitle-Display)
+- [Subtitle Player](Subtitle-Player)

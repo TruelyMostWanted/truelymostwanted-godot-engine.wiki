@@ -14,64 +14,33 @@ Plays a [Subtitle](Class-Subtitle) against a time you provide and signals when s
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [segment_changed(segment: `SubtitleSegment`)](#segment_changedsegment-subtitlesegment)<br>
-&emsp;5.2\. [segment_ended(segment: `SubtitleSegment`)](#segment_endedsegment-subtitlesegment)<br>
-&emsp;5.3\. [segment_started(segment: `SubtitleSegment`)](#segment_startedsegment-subtitlesegment)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [subtitle](#subtitle)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [get_active_segments](#get_active_segments)<br>
-&emsp;7.2\. [get_current_segment](#get_current_segment)<br>
-&emsp;7.3\. [get_time](#get_time)<br>
-&emsp;7.4\. [reset](#reset)<br>
-&emsp;7.5\. [seek](#seek)<br>
-&emsp;7.6\. [update](#update)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+&emsp;4.1\. [segment_changed(segment: `SubtitleSegment`)](#segment_changedsegment-subtitlesegment)<br>
+&emsp;4.2\. [segment_ended(segment: `SubtitleSegment`)](#segment_endedsegment-subtitlesegment)<br>
+&emsp;4.3\. [segment_started(segment: `SubtitleSegment`)](#segment_startedsegment-subtitlesegment)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [subtitle](#subtitle)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [get_active_segments](#get_active_segments)<br>
+&emsp;6.2\. [get_current_segment](#get_current_segment)<br>
+&emsp;6.3\. [get_time](#get_time)<br>
+&emsp;6.4\. [reset](#reset)<br>
+&emsp;6.5\. [seek](#seek)<br>
+&emsp;6.6\. [update](#update)<br>
+7\. [Example](#example)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
+
 
 A playback keeps track of the [SubtitleSegment](Class-SubtitleSegment)s that are active at a time. Pass it a time with `update()` (every frame) or `seek()` (a jump). It emits `segment_ended`, `segment_started` and `segment_changed`, in this order, whenever the active segments change. While nothing changes, it emits nothing and does not allocate memory.
 
 [SubtitlePlayer](Class-SubtitlePlayer) drives a playback from a scene. A playback also works on its own, without a scene and without threads, for example in tools, in tests or with a clock of your own:
 
-**GDScript**
-```gdscript
-var playback = SubtitlePlayback.new()
-var time = 0.0
 
-func _ready():
-    playback.subtitle = load("res://intro.srt")
-    playback.segment_changed.connect(_on_segment_changed)
-
-func _process(delta):
-    time += delta
-    playback.update(time)
-
-func _on_segment_changed(segment):
-    $SubtitleLabel.text = segment.text if segment else ""
-```
-
-**C#**
-```csharp
-private readonly SubtitlePlayback _playback = new SubtitlePlayback();
-private double _time;
-
-public override void _Ready()
-{
-    _playback.Subtitle = GD.Load<Subtitle>("res://intro.srt");
-    _playback.SegmentChanged += segment => GetNode<Label>("SubtitleLabel").Text = segment?.Text ?? "";
-}
-
-public override void _Process(double delta)
-{
-    _time += delta;
-    _playback.Update(_time);
-}
-```
 
 Times are playback times: the times of the segments plus [`Subtitle.time_offset`](Class-Subtitle#time_offset), as in [`Subtitle.get_segments_at()`](Class-Subtitle#get_segments_at). Finding the active segments costs a binary search over the segments sorted by start time. The segments need not be sorted in the [Subtitle](Class-Subtitle).
 
@@ -79,18 +48,15 @@ Times are playback times: the times of the segments plus [`Subtitle.time_offset`
 
 **Note:** The playback reads the segment times again whenever the [Subtitle](Class-Subtitle) emits `Resource.changed`. Changing the times of a single [SubtitleSegment](Class-SubtitleSegment) does not emit this signal on the [Subtitle](Class-Subtitle). Call [`Subtitle.sort_segments()`](Class-Subtitle#sort_segments) or assign `subtitle` again after such a change.
 
-## Tutorials
-
-- [Guide: Subtitle player](Subtitle-Player)
-- [Guide: Subtitles](Subtitles)
-
 ## Properties
+
 
 | Version | Type | Name | Default |
 |---|---|---|---|
 | 0.1.0 | `Subtitle` | [subtitle](#subtitle) |  |
 
 ## Methods
+
 
 | Version | Return | Signature |
 |---|---|---|
@@ -102,6 +68,7 @@ Times are playback times: the times of the segments plus [`Subtitle.time_offset`
 | 0.1.0 | `void` | [update](#update)(time: `float`) |
 
 ## Signals
+
 
 ### segment_changed(segment: `SubtitleSegment`)
 
@@ -117,6 +84,7 @@ Emitted when `segment` becomes active. Connect this signal and `segment_ended` t
 
 ## Property Descriptions
 
+
 ### subtitle
 `Subtitle` **subtitle**
 - `void set_subtitle(value: Subtitle)`
@@ -125,6 +93,7 @@ Emitted when `segment` becomes active. Connect this signal and `segment_ended` t
 The subtitle to play. Assigning another subtitle first calls `reset()`.
 
 ## Method Descriptions
+
 
 ### get_active_segments
 `SubtitleSegment[]` **get_active_segments**() const
@@ -155,3 +124,48 @@ Jumps to `time`, forward or backward. Only the segments that are active before o
 `void` **update**(time: `float`)
 
 Moves to `time`, usually once per frame. If `time` is later than the previous time, segments that started and ended in between (after a long frame, or while a browser tab was hidden) still emit `segment_started` and `segment_ended`, but no `segment_changed`. If `time` is earlier, this works like `seek()`.
+
+## Example
+
+**GDScript**
+
+```gdscript
+var playback = SubtitlePlayback.new()
+var time = 0.0
+
+func _ready():
+    playback.subtitle = load("res://intro.srt")
+    playback.segment_changed.connect(_on_segment_changed)
+
+func _process(delta):
+    time += delta
+    playback.update(time)
+
+func _on_segment_changed(segment):
+    $SubtitleLabel.text = segment.text if segment else ""
+```
+
+**C#**
+
+```csharp
+private readonly SubtitlePlayback _playback = new SubtitlePlayback();
+private double _time;
+
+public override void _Ready()
+{
+    _playback.Subtitle = GD.Load<Subtitle>("res://intro.srt");
+    _playback.SegmentChanged += segment => GetNode<Label>("SubtitleLabel").Text = segment?.Text ?? "";
+}
+
+public override void _Process(double delta)
+{
+    _time += delta;
+    _playback.Update(_time);
+}
+```
+
+## Guides
+
+
+- [Guide: Subtitle player](Subtitle-Player)
+- [Guide: Subtitles](Subtitles)

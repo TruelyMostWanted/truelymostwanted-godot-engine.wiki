@@ -15,7 +15,8 @@ Read-only copy of the state of one `Statistic`. See [Statistics](Statistics) for
 
 1\. [Description](#description)<br>
 2\. [Properties](#properties)<br>
-3\. [Example](#example)
+3\. [Example](#example)<br>
+4\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -48,3 +49,7 @@ GD.Print(state.Value, " at ", Time.GetDatetimeStringFromUnixTime(state.ChangedTi
 Ref<StatisticState> state = StatisticsServer::get_singleton()->get_state("enemies_killed");
 UtilityFunctions::print(state->get_value(), " at ", state->get_changed_time());
 ```
+
+## Guides
+
+- No guide yet.

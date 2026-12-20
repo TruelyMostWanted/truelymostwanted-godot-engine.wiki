@@ -14,42 +14,44 @@ A timed list of texts: subtitles and closed captions.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Enumerations](#enumerations)<br>
-&emsp;5.1\. [enum Format](#enum-format)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [auto_translate](#auto_translate)<br>
-&emsp;6.2\. [language](#language)<br>
-&emsp;6.3\. [segments](#segments)<br>
-&emsp;6.4\. [time_offset](#time_offset)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [add_segment](#add_segment)<br>
-&emsp;7.2\. [clear_segments](#clear_segments)<br>
-&emsp;7.3\. [find_segment_at](#find_segment_at)<br>
-&emsp;7.4\. [get_end_time](#get_end_time)<br>
-&emsp;7.5\. [get_segment](#get_segment)<br>
-&emsp;7.6\. [get_segment_count](#get_segment_count)<br>
-&emsp;7.7\. [get_segments_at](#get_segments_at)<br>
-&emsp;7.8\. [get_start_time](#get_start_time)<br>
-&emsp;7.9\. [get_translatable_strings](#get_translatable_strings)<br>
-&emsp;7.10\. [load_from_file](#load_from_file)<br>
-&emsp;7.11\. [load_from_text](#load_from_text)<br>
-&emsp;7.12\. [merge_segments](#merge_segments)<br>
-&emsp;7.13\. [remove_segment](#remove_segment)<br>
-&emsp;7.14\. [save_to_file](#save_to_file)<br>
-&emsp;7.15\. [set_from_data_table](#set_from_data_table)<br>
-&emsp;7.16\. [shift_times](#shift_times)<br>
-&emsp;7.17\. [sort_segments](#sort_segments)<br>
-&emsp;7.18\. [split_segment](#split_segment)<br>
-&emsp;7.19\. [sync_times](#sync_times)<br>
-&emsp;7.20\. [to_data_table](#to_data_table)<br>
-&emsp;7.21\. [to_text](#to_text)<br>
-&emsp;7.22\. [validate](#validate)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Enumerations](#enumerations)<br>
+&emsp;4.1\. [enum Format](#enum-format)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [auto_translate](#auto_translate)<br>
+&emsp;5.2\. [language](#language)<br>
+&emsp;5.3\. [segments](#segments)<br>
+&emsp;5.4\. [time_offset](#time_offset)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [add_segment](#add_segment)<br>
+&emsp;6.2\. [clear_segments](#clear_segments)<br>
+&emsp;6.3\. [find_segment_at](#find_segment_at)<br>
+&emsp;6.4\. [get_end_time](#get_end_time)<br>
+&emsp;6.5\. [get_segment](#get_segment)<br>
+&emsp;6.6\. [get_segment_count](#get_segment_count)<br>
+&emsp;6.7\. [get_segments_at](#get_segments_at)<br>
+&emsp;6.8\. [get_start_time](#get_start_time)<br>
+&emsp;6.9\. [get_translatable_strings](#get_translatable_strings)<br>
+&emsp;6.10\. [load_from_file](#load_from_file)<br>
+&emsp;6.11\. [load_from_text](#load_from_text)<br>
+&emsp;6.12\. [merge_segments](#merge_segments)<br>
+&emsp;6.13\. [remove_segment](#remove_segment)<br>
+&emsp;6.14\. [save_to_file](#save_to_file)<br>
+&emsp;6.15\. [set_from_data_table](#set_from_data_table)<br>
+&emsp;6.16\. [shift_times](#shift_times)<br>
+&emsp;6.17\. [sort_segments](#sort_segments)<br>
+&emsp;6.18\. [split_segment](#split_segment)<br>
+&emsp;6.19\. [sync_times](#sync_times)<br>
+&emsp;6.20\. [to_data_table](#to_data_table)<br>
+&emsp;6.21\. [to_text](#to_text)<br>
+&emsp;6.22\. [validate](#validate)<br>
+7\. [Example](#example)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
+
 
 A `Subtitle` holds [SubtitleSegment](Class-SubtitleSegment)s, each with a time range and a text. It knows nothing about audio or video: [SubtitleServer](Class-SubtitleServer) plays it on a track, driven by any clock, for example the position of an [AudioStreamPlayer](https://docs.godotengine.org/en/stable/classes/class_audiostreamplayer.html), a [VideoStreamPlayer](https://docs.godotengine.org/en/stable/classes/class_videostreamplayer.html) or an [AnimationPlayer](https://docs.godotengine.org/en/stable/classes/class_animationplayer.html), or its own clock.
 
@@ -57,32 +59,10 @@ The subtitle emits `Resource.changed` when one of its segments emits it, so an e
 
 Subtitle files load as `Subtitle` through [ResourceLoader](Class-ResourceLoader), also from `user://` and packs, and [ResourceSaver](Class-ResourceSaver) writes them, in every format of `Format`: SubRip (`.srt`), WebVTT (`.vtt`), TTML/DFXP (`.ttml`, `.dfxp`), SubStation Alpha (`.ass`, `.ssa`) and YouTube SBV (`.sbv`). The extension picks the format. The rules below are those of SubRip; the other formats map their own speaker, italics and top placement (see `Format`). Styling is not read. Formatting is removed on loading: `<i>`, `<b>`, `<u>`, `<font>` and `{\an8}`-style tags. Kinds and speakers are recognized: a text fully in brackets (`[Applause]` or `(Applause)`) becomes `SubtitleSegment.KIND_SOUND`, a text between music notes becomes `SubtitleSegment.KIND_MUSIC`, a leading name in capitals (`JOHN: Hello`) becomes [`SubtitleSegment.speaker`](Class-SubtitleSegment#speaker), and a text fully in `<i>` sets [`SubtitleSegment.off_screen`](Class-SubtitleSegment#off_screen). Saving writes these decorations back, so the file works in any video player. Saved as `.tres`, every property is kept.
 
-**GDScript**
-```gdscript
-var subtitle: Subtitle = load("res://dialog/intro.srt")
-subtitle.time_offset = -3600.0 # The file was exported from a timeline starting at 01:00:00.
 
-SubtitleServer.text_changed.connect(func(_track_id, text): $SubtitleLabel.text = text)
-SubtitleServer.play(subtitle, $Voice.get_playback_position)
-$Voice.play()
-```
-
-**C#**
-```csharp
-var subtitle = GD.Load<Subtitle>("res://dialog/intro.srt");
-subtitle.TimeOffset = -3600.0; // The file was exported from a timeline starting at 01:00:00.
-
-SubtitleServer.Singleton.TextChanged += (trackId, text) => GetNode<Label>("SubtitleLabel").Text = text;
-var voice = GetNode<AudioStreamPlayer>("Voice");
-SubtitleServer.Play(subtitle, new Callable(voice, AudioStreamPlayer.MethodName.GetPlaybackPosition));
-voice.Play();
-```
-
-## Tutorials
-
-- [Guide: Subtitles](Subtitles)
 
 ## Properties
+
 
 | Version | Type | Name | Default |
 |---|---|---|---|
@@ -92,6 +72,7 @@ voice.Play();
 | 0.1.0 | `float` | [time_offset](#time_offset) | `0.0` |
 
 ## Methods
+
 
 | Version | Return | Signature |
 |---|---|---|
@@ -120,6 +101,7 @@ voice.Play();
 
 ## Enumerations
 
+
 ### enum Format
 
 | Version | Constant | Value | Description |
@@ -132,6 +114,7 @@ voice.Play();
 | 0.1.0 | `FORMAT_MAX` | 5 | Represents the size of the `Format` enum. |
 
 ## Property Descriptions
+
 
 ### auto_translate
 `bool` **auto_translate** = `false`
@@ -162,6 +145,7 @@ The segments. Keep them sorted by start time (`sort_segments()`); `validate()` a
 Added to every segment time when the subtitle is played or queried. Video editors often start their timeline at `01:00:00`; a SubRip file exported from them needs `-3600.0`. The Inspector suggests the value.
 
 ## Method Descriptions
+
 
 ### add_segment
 `void` **add_segment**(segment: `SubtitleSegment`)
@@ -308,3 +292,36 @@ Returns the subtitle as text in `format`. Every format adds `time_offset` to the
 `SubtitleValidation` **validate**(max_characters_per_second: `float` = `20.0`) const
 
 Checks the segments for invalid times, empty texts, overlaps and text that is too long to read in time. A reading speed above `max_characters_per_second` counts as too fast; `0.0` skips this check. The Inspector shows the result.
+
+## Example
+
+**GDScript**
+
+```gdscript
+var subtitle: Subtitle = load("res://dialog/intro.srt")
+subtitle.time_offset = -3600.0 # The file was exported from a timeline starting at 01:00:00.
+
+SubtitleServer.text_changed.connect(func(_track_id, text): $SubtitleLabel.text = text)
+SubtitleServer.play(subtitle, $Voice.get_playback_position)
+$Voice.play()
+```
+
+**C#**
+
+```csharp
+var subtitle = GD.Load<Subtitle>("res://dialog/intro.srt");
+subtitle.TimeOffset = -3600.0; // The file was exported from a timeline starting at 01:00:00.
+
+SubtitleServer.Singleton.TextChanged += (trackId, text) => GetNode<Label>("SubtitleLabel").Text = text;
+var voice = GetNode<AudioStreamPlayer>("Voice");
+SubtitleServer.Play(subtitle, new Callable(voice, AudioStreamPlayer.MethodName.GetPlaybackPosition));
+voice.Play();
+```
+
+## Guides
+
+
+- [Guide: Subtitles](Subtitles)
+- [Dialogue graphs](Dialogue-Graphs)
+- [Subtitle Player](Subtitle-Player)
+- [Subtitles dock](Subtitles-Dock)
