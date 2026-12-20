@@ -173,6 +173,8 @@ After [Version 0.3.3](Whats-New-0.3.3)
 
 [`TimeSpan`](Class-TimeSpan) is one value for a duration, read as days, hours, minutes, seconds or milliseconds. [`DateTime`](Class-DateTime) calculates with it and [`Stopwatch`](Class-Stopwatch) gives it back, so it is built first. With [`TimeSpanPicker`](Class-TimeSpanPicker) a player sets a duration.
 
+---
+
 #### Add a `DateTime` class for dates and times
 
 **State:** 🔵 Frozen · **Guide:** [Dates and Times](Dates-And-Times) · **Issue:** [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920)
@@ -184,6 +186,8 @@ After [Version 0.3.3](Whats-New-0.3.3)
 - In C# it is `Godot.DateTime`, next to `System.DateTime`.
 - There is no database of time zone names, only fixed offsets and the zone of the system.
 
+---
+
 #### Add a `Stopwatch` class for performance measurement
 
 **State:** 🔵 Frozen · **Guide:** [Measuring code](Measuring-Code) · **Issue:** [#942](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942)
@@ -191,6 +195,8 @@ After [Version 0.3.3](Whats-New-0.3.3)
 <a href="Measuring-Code"><img src="images/Measuring-Code/script-editor.png" alt="Sketch of the script editor: the list of calls, the tooltip of elapsed, the error for a time set by mistake and for a name already taken" width="100%"></a>
 
 [`Stopwatch`](Class-Stopwatch) measures how long your code takes: start, stop, reset, restart, read. The result is a [`TimeSpan`](Class-TimeSpan), so the unit is always clear.
+
+---
 
 #### Add an event bus for broadcast events
 
@@ -203,11 +209,15 @@ After [Version 0.3.3](Whats-New-0.3.3)
 - A list of event names protects against typos, with suggestions in the script editor.
 - A tab "Events" in the debugger shows what was sent.
 
+---
+
 #### Send notifications to nodes of the scene tree
 
 **State:** 🔵 Frozen · **Guide:** [Scene Notifications](Scene-Notifications) · **Issue:** [#1116](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1116)
 
 Night falls, and lamps, shops and animals react in their `_notification(what)`. A `SceneNotificationServer` gives the name `village/night` a number that nobody else has and sends it to all nodes, a subtree, a group or a class. A large sending can be spread over several frames. A tab in the debugger shows which nodes got it.
+
+---
 
 #### Add more specific values to the `Error` enum
 
@@ -217,6 +227,8 @@ Night falls, and lamps, shops and animals react in their `_notification(what)`. 
 
 `Error` gets 35 new values. 31 are general words for every situation, such as `ERR_NOT_READY`, `ERR_CANCELED`, `ERR_BROKEN`, `ERR_NOT_ENOUGH`, `ERR_FULL` or `ERR_FORBIDDEN`, so your own functions find a fitting error without own codes. Four name an exact cause: disk full, path is a folder, folder not empty, port in use. Engine functions return exact causes only if the project setting `application/run/specific_errors` is on. The existing values keep their numbers, so old projects do not break.
 
+---
+
 #### Add queue and heap methods to `Array`
 
 **State:** 🔵 Frozen · **Guide:** [Queues and heaps with Array](Array-Queues-And-Heaps) · **Issue:** [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797)
@@ -224,6 +236,8 @@ Night falls, and lamps, shops and animals react in their `_notification(what)`. 
 <a href="Array-Queues-And-Heaps"><img src="images/Array-Queues-And-Heaps/game-battle.png" alt="Battle screen with the next turns, the waiting line at the gate and the best scores" width="100%"></a>
 
 `Array` stays the one type for lists, stacks and queues. `pop_front()` and the new `enqueue()` / `dequeue()` become fast (today every call moves all elements), and `heap_push()`, `heap_pop()` and `heap_peek()` turn any array into a priority queue. `insert_sorted()` keeps an array sorted next to `bsearch()`. Works in GDScript, C# and C++, typed and untyped.
+
+---
 
 #### Add a node-group tag bitmask next to string groups
 
@@ -233,6 +247,8 @@ Night falls, and lamps, shops and animals react in their `_notification(what)`. 
 
 Every `Node` can carry up to 64 named tags, next to its string groups. One check answers for several tags at once, and one call lists all nodes that have them. You set the tags in the inspector.
 
+---
+
 #### Add one "app went to background" signal for all platforms
 
 **State:** 🔵 Frozen · **Guide:** [App in the background](App-In-Background) · **Issue:** [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944)
@@ -240,6 +256,8 @@ Every `Node` can carry up to 64 named tags, next to its string groups. One check
 <a href="App-In-Background"><img src="images/App-In-Background/game-phone.png" alt="Phone with the running level, the home screen and the pause menu after the return" width="100%"></a>
 
 [`ApplicationServer`](Class-ApplicationServer) tells your game once that the player left it, the same on all platforms and on the web. [Statistics](Statistics) and [Achievements](Achievements) save at that moment. `Window` also gets signals for minimized, maximized and restored.
+
+---
 
 #### Fix the crash at quit caused by static `Callable`s bound to nodes
 
@@ -259,6 +277,8 @@ A static `Callable` bound to a node crashed the game while it closed (exit code 
 
 Data files load and save in the background in every format, with progress and cancel, so the game does not stall. After a failure or a cancel, your data and the old file are as before. The Tables dock opens large CSV, JSON and Parquet files page by page.
 
+---
+
 #### Store data field after field, with Apache Parquet as a new format
 
 **State:** 🔵 Frozen · **Guide:** [Compact table files](Compact-Table-Files) · **Issue:** [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)
@@ -271,6 +291,8 @@ Today a [`BinaryLayout`](Class-BinaryLayout) file holds one record after the oth
 - A Parquet file with a column the engine cannot read is view only, with a banner that says why.
 - One value of a binary file can be overwritten at its place.
 - JSON with one list per field is not built: it is as large as CSV ([#917](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/917)).
+
+---
 
 #### Fix silent failures when reading `res://` files missing from the export
 
@@ -305,6 +327,8 @@ One server finds and controls every `AudioStreamPlayer`, `AudioStreamPlayer2D` a
 - A tab "Audio Players" in the debugger lists them.
 - `AudioMixerServer` stays, for music with a queue and ducking.
 
+---
+
 #### Add `AudioStreamTransition` for changes between streams
 
 **State:** 🔵 Frozen · **Guide:** [Stream Transitions](Stream-Transitions) · **Issue:** [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952)
@@ -316,6 +340,8 @@ The player enters a fight, and the calm music turns into fight music. [`AudioStr
 - One [`AudioStreamTransitions`](Class-AudioStreamTransitions) for the whole game holds the rules "from this song to that song".
 - Changes on the beat stay the job of `AudioStreamInteractive`.
 
+---
+
 #### Add next, previous and any track to audio playlists
 
 **State:** 🟡 In review · **Guide:** [Audio Playlist Navigation](Audio-Playlist-Navigation) · **Issue:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
@@ -323,6 +349,8 @@ The player enters a fight, and the calm music turns into fight music. [`AudioStr
 <a href="Audio-Playlist-Navigation"><img src="images/Audio-Playlist-Navigation/game-radio.png" alt="Sketch of a radio in a game: a song plays, the next one after a press on Next, and a random order" width="100%"></a>
 
 Four buttons as on a music player, `[<] [<<] [>>] [>]`: start the song again, the previous one, the next one, end the song. One more call goes to any song of an [`AudioStreamPlaylist`](Class-AudioStreamPlaylist), and [`AudioStreamPlayerServer`](Class-AudioStreamPlayerServer#planned-changes) has all five for many players. With `loop` of the list, it goes around both ends, and a random order is followed as it was heard. The change sounds as at the end of a song, with the transitions of [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952), which comes first. Films get the same calls in [#1564](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1564).
+
+---
 
 #### Run audio commands on a player or a speaker
 
@@ -332,6 +360,8 @@ Four buttons as on a music player, `[<] [<<] [>>] [>]`: start the song again, th
 
 An [`AudioCommand`](Class-AudioCommand) runs right on an audio player or a speaker with `execute()`. "Next", "Previous", "Set Queue Index" and the new "Restart Track" and "Finish Track" move the playlist of a player ([#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)). A speaker fades its volume by command; player, bus and speaker volumes add up like a music app, a cable and the knob of a box. The inspector shows only the fields a command uses. Films have their own commands, see [Video Commands](Video-Commands).
 
+---
+
 #### Let one `AudioStreamPlayer` play through many speakers
 
 **State:** 🔵 Frozen · **Guide:** [Audio Speakers](Audio-Speakers) · **Issue:** [#926](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/926)
@@ -339,6 +369,8 @@ An [`AudioCommand`](Class-AudioCommand) runs right on an audio player or a speak
 A song plays once on an audio bus and comes out of as many speakers as you place, all exactly together. `AudioSpeaker2D` and `AudioSpeaker3D` have a place, `AudioSpeaker` is equally loud everywhere. While a speaker plays a bus, the bus is heard only through its speakers, and each bus can change that.
 
 Notes and diagrams: [Audio speakers and video textures](Planned-Version-0.4.0-Speakers-And-Video-Textures)
+
+---
 
 #### Add `AudioSpectrumTexture` for live spectrum and waveform textures
 
@@ -348,6 +380,8 @@ Notes and diagrams: [Audio speakers and video textures](Planned-Version-0.4.0-Sp
 
 [`AudioSpectrumTexture`](Class-AudioSpectrumTexture) is a live texture with the spectrum or the waveform of an audio bus or of one player, for example a radio in the level. The inspector shows it live. Two shaders are ready in the "Create Shader" dialog: bars and an electric line.
 
+---
+
 #### Add a mute button node for games
 
 **State:** 🔵 Frozen · **Guide:** [Audio Bus Mute Button](Audio-Bus-Mute-Button) · **Issue:** [#953](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953)
@@ -355,6 +389,8 @@ Notes and diagrams: [Audio speakers and video textures](Planned-Version-0.4.0-Sp
 <a href="Audio-Bus-Mute-Button"><img src="images/Audio-Bus-Mute-Button/game-audio-menu.png" alt="Sketch of an audio menu with sliders and mute buttons, and of one mute button alone in a game" width="100%"></a>
 
 [`AudioBusMuteButton`](Class-AudioBusMuteButton) mutes and unmutes one audio bus ("Master" by default) and shows its state. It follows sliders and scripts, and it saves the choice like `AudioBusHSlider`.
+
+---
 
 #### Add a `Pad` base class and `AudioStreamPad` for soundboards
 
@@ -364,6 +400,8 @@ Notes and diagrams: [Audio speakers and video textures](Planned-Version-0.4.0-Sp
 
 [`Pad`](Class-Pad) is a colored button that reacts to mouse, finger, key, gamepad or MIDI note. [`AudioStreamPad`](Class-AudioStreamPad) plays sounds by name, also as loops. The names and sounds are in a [`SoundBank`](Class-SoundBank). Several pads can share their settings with a [`PadConfig`](Class-PadConfig).
 
+---
+
 #### Add a `CallablePad` that calls functions
 
 **State:** 🔵 Frozen · **Guide:** [Action Boards](Action-Boards) · **Issue:** [#955](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/955)
@@ -371,6 +409,8 @@ Notes and diagrams: [Audio speakers and video textures](Planned-Version-0.4.0-Sp
 <a href="Action-Boards"><img src="images/Action-Boards/game-action-board.png" alt="Sketch of an action board beside an arena: at the start, after the next wave, and with fog and rain on" width="100%"></a>
 
 [`CallablePad`](Class-CallablePad) calls functions by name when it is pressed, like a Stream Deck in your game. It can run other calls when it goes off. The calls come from a [`NamedCalls`](Class-NamedCalls) file, which exists already.
+
+---
 
 #### Add an `EventPad` that sends events
 
@@ -380,11 +420,15 @@ Notes and diagrams: [Audio speakers and video textures](Planned-Version-0.4.0-Sp
 
 [`EventPad`](Class-EventPad) sends one or more events through [`EventServer`](Class-EventServer) when it is pressed. The pad "Dragon" sends `dragon/appears`. The roar and the spawner listen, and the pad knows neither. [`NamedEvents`](Class-NamedEvents) keeps events with their values in a file.
 
+---
+
 #### Add playback of `.mid` files
 
 **State:** ⚪ Idea · **Issue:** [#930](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/930)
 
 Play `.mid` files. It needs a SoundFont synthesizer.
+
+---
 
 #### Add MIDI output to devices
 
@@ -406,6 +450,8 @@ Send MIDI to devices. MIDI input exists as `InputEventMIDI`, the output is missi
 
 First notes and diagrams: [Audio speakers and video textures](Planned-Version-0.4.0-Speakers-And-Video-Textures)
 
+---
+
 #### Add support for animated PNG (APNG) and GIF
 
 **State:** 🔵 Frozen · **Guide:** [Animated images](Animated-Images) · **Issue:** [#931](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/931)
@@ -414,17 +460,23 @@ First notes and diagrams: [Audio speakers and video textures](Planned-Version-0.
 
 Put a GIF or an animated PNG into your project and it moves: in menus, on sprites and in 3D. [`AnimatedImageTexture`](Class-AnimatedImageTexture) plays it. The same files load while the game runs, for example from a download. `SpriteFrames` can be made from the same file.
 
+---
+
 #### Add recording of GIF and WebM in the editor and at runtime
 
 **State:** ⚪ Idea · **Issue:** [#958](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/958)
 
 Record the picture of the game as GIF and as WebM. The encoder for WebM is in the engine already, GIF needs a small one.
 
+---
+
 #### Add info overlays to screenshots (version, date, system info)
 
 **State:** 🔵 Frozen · **Guide:** [Screenshot Overlays](Screenshot-Overlays) · **Issue:** [#959](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/959)
 
 Screenshots of the [screenshot server](Screenshots) can show where they come from: application title, engine version, CPU, GPU, RAM, date and time. You choose a box or one line and one of the four corners, or use your own scene. This is the base of a "Report a problem" feature.
+
+---
 
 #### Add `VideoStreamTransition` for changes between videos
 
@@ -434,6 +486,8 @@ Screenshots of the [screenshot server](Screenshots) can show where they come fro
 
 One line of script changes a [`VideoStreamPlayer`](Class-VideoStreamPlayer) from one film to another, without an empty frame. A [`VideoStreamTransition`](Class-VideoStreamTransition) says how: a cut, a crossfade, through a color or with your own shader. A [list of rules](Class-VideoStreamTransitions) says which change belongs to which two films. It is planned after the video in a texture ([#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951)) and the changes between sounds ([#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952)).
 
+---
+
 #### Add `VideoStreamPlaylist` for videos one after the other
 
 **State:** 🟡 In review · **Guide:** [Video Playlists](Video-Playlists) · **Issue:** [#1564](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1564)
@@ -441,6 +495,8 @@ One line of script changes a [`VideoStreamPlayer`](Class-VideoStreamPlayer) from
 <a href="Video-Playlists"><img src="images/Video-Playlists/game-intro.png" alt="Sketch of an intro: the studio film, the change to the next film, and the menu after the last one" width="100%"></a>
 
 A [`VideoStreamPlaylist`](Class-VideoStreamPlaylist) shows several films one after the other in one player, without an empty frame between them. The four buttons of a music player, `[<] [<<] [>>] [>]`, and one call to any film. `loop`, `loop_track` and `shuffle` belong to the list, as for sounds; `loop_track` repeats one film. The films cut, or flow into each other with the transitions of [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417), which comes first.
+
+---
 
 #### Run video commands on a film player
 
@@ -471,6 +527,8 @@ A `SpriteLayer` draws thousands of sprites at free positions, for example a fore
 <a href="Shared-Tile-Cells"><img src="images/Shared-Tile-Cells/shared-cells-viewport.png" alt="Walls painted in one layer get their shadow at once, until the layer is made unique" width="100%"></a>
 
 Painted cells and their path data live in a resource, [`TileMapCells`](Class-TileMapCells), that several `TileMapLayer` nodes share. Before you paint, the editor shows that the cells are shared. "Make Unique" gives one layer its own copy.
+
+---
 
 #### Add a path graph node for free paths in 2D
 
@@ -508,11 +566,15 @@ One general graph for scripts, stored in packed arrays and saved as a resource: 
 
 [`CollisionChunk2D`](Class-CollisionChunk2D) is a node with an area. It merges the static walls inside into one collider, as `TileMapLayer` does with its cells since [Godot 4.5](https://godotengine.org/article/dev-snapshot-godot-4-5-dev-1/#chunk-tilemap-physics). The editor shows a preview. Walls that move or break leave the chunk by themselves. A list of groups, such as wood and stone, gives each group its own collider, and a hit tells the group.
 
+---
+
 #### Increase collision layers from 32 to 64
 
 **State:** ⏸️ On hold · **Issue:** [#945](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/945)
 
 32 layers stay. No game of mine is full, about 72 files would have to follow every Godot update, and C# code with `uint` masks would no longer build. The guide [Collision Layers](Collision-Layers) shows how to get by with 32.
+
+---
 
 #### Add `CollisionChunk3D` for merged static colliders
 
@@ -534,6 +596,8 @@ Put your shapes between `draw_batch_start()` and `draw_batch_end()`, and they go
 
 - It helps with circles, outlines, style boxes and mixed shapes. Filled rectangles alone, lines alone and text gain nothing.
 - 3D is not part of it: `ImmediateMesh` and `MultiMesh` do this already.
+
+---
 
 #### Add `TexturePath2D` and `TexturePath3D` for a texture band along a path
 
@@ -568,6 +632,8 @@ The engine reads `.osm` and `.osm.pbf` files, and `OpenStreetMap2D` shows a part
 
 [`DateTimePicker`](Class-DateTimePicker) is a calendar with a clock for [`DateTime`](Class-DateTime) values. It also comes as a button ([`DateTimePickerButton`](Class-DateTimePickerButton)) and a dialog ([`DateTimeDialog`](Class-DateTimeDialog)), and the inspector uses it. It is part of the [`DateTime`](#add-a-datetime-class-for-dates-and-times) feature.
 
+---
+
 #### Add a chart control that draws data points as a graph
 
 **State:** 🔵 Frozen · **Guide:** [Charts](Charts) · **Issue:** [#937](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/937)
@@ -578,6 +644,8 @@ Charts for data in a running game, for example money over time: lines and filled
 
 - [`LineChart`](Class-LineChart), [`BarChart`](Class-BarChart), [`ScatterChart`](Class-ScatterChart), [`PieChart`](Class-PieChart) and [`RadarChart`](Class-RadarChart) share one [`ChartLegend`](Class-ChartLegend).
 - In a [`LineChartEdit`](Class-LineChartEdit) a player moves the points.
+
+---
 
 #### Add named color tokens with light, dark and high-contrast variants
 
@@ -591,6 +659,8 @@ Give a color a name such as `ink`, with one color for light, one for dark and on
 - The player's choice, the system and the [accessibility settings](Accessibility-Settings) decide the look.
 - The `Colors` class stays.
 
+---
+
 #### Add a container that adapts its layout to the screen size
 
 **State:** 🔵 Frozen · **Guide:** [Responsive Layouts](Responsive-Layouts) · **Issue:** [#962](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/962)
@@ -599,6 +669,8 @@ Give a color a name such as `ink`, with one color for light, one for dark and on
 
 [`ResponsiveContainer`](Class-ResponsiveContainer) puts the same children in a row, a column or several lines. Each [`ResponsiveRule`](Class-ResponsiveRule) says from which width or aspect ratio a layout counts. [`SafeAreaContainer`](Class-SafeAreaContainer) keeps its content away from the notch of a phone. The editor shows a preview of all layouts.
 
+---
+
 #### Use transition screens from tweens
 
 **State:** 🔵 Frozen · **Guide:** [Tween Transitions](Tween-Transitions) · **Issue:** [#963](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963)
@@ -606,6 +678,8 @@ Give a color a name such as `ink`, with one color for light, one for dark and on
 <a href="Tween-Transitions"><img src="images/Tween-Transitions/game-leave-house.png" alt="Sketch of the player leaving the house: wipe to black, loading, the garden appears, and the steps of the tween below" width="100%"></a>
 
 `tween_transition_screen()` is one step of a `Tween`: it covers the picture, changes the scene and shows the picture again. The next step waits. It also works without a new scene, for example when a player takes the stairs. Today [transition screens](Scene-Transitions) only work with `change_scene_with_transition`.
+
+---
 
 #### Add toast notifications
 
@@ -619,11 +693,15 @@ Short messages in your game with icon, color, lifetime and priority. Equal messa
 - Messages are read aloud, if the player wants it.
 - Notifications of the device are [another feature](#send-notifications-of-the-device).
 
+---
+
 #### Send notifications of the device
 
 **State:** ⚪ Idea · **Issue:** [#1115](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1115)
 
 A `NotificationServer` shows a notification of the phone or the desktop, now or at a later time, also while the game is closed where the platform allows it. The name is not decided. Messages inside the running game are [toasts](#add-toast-notifications).
+
+---
 
 #### Add a `BitmaskEdit` control for bit flags
 
@@ -632,6 +710,8 @@ A `NotificationServer` shows a notification of the phone or the desktop, now or 
 <a href="Bit-Flags"><img src="images/Bit-Flags/game-tower-targets.png" alt="Sketch of the tower menu: one tower with Walkers and Swimmers on, and three towers where Walkers is mixed" width="100%"></a>
 
 [`BitmaskEdit`](Class-BitmaskEdit) is a control in which a player switches 8 to 128 bits, for example the targets of a tower. The names come from the project settings or from a script. It shows number cells or readable names.
+
+---
 
 #### Add a range slider with two handles
 
@@ -653,6 +733,8 @@ A slider with two handles, as shops use it to filter by price: the range goes fr
 
 "Edit" in the inspector opens a small paint window for a [`DrawableTexture2D`](Class-DrawableTexture2D): brush, shapes, fill, eraser, layers and undo. The same parts are controls for a running game, and a script can paint too. A painted texture is saved with its layers.
 
+---
+
 #### Add a `PianoRoll` control and a read-only MIDI dock
 
 **State:** ⚪ Idea · **Issue:** [#957](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/957)
@@ -668,6 +750,8 @@ A `PianoRoll` control and a read-only MIDI dock in the editor. Nice to have.
 **State:** 🔵 Frozen · **Guide:** [User Data Folder](User-Data-Folder) · **Issue:** [#949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949)
 
 A start parameter `--user-dir <path>` sets the `user://` folder. Tests, also headless ones, can then use a custom user path and never write into the real data of a player.
+
+---
 
 #### Add an `ApplicationParameterServer` to read the start parameters
 
@@ -689,6 +773,8 @@ The engine forgets the start parameters it used itself, such as `--headless`. Th
 <a href="Unit-Tests"><img src="images/Unit-Tests/tests-tab.png" alt="Sketch of the Tests tab: three scripts with six tests, one of them failed with its message and line" width="100%"></a>
 
 Mark a function as a test: `@test` in GDScript, `[Test("Test Name")]` in C#. It returns a `bool` or an `Error`. A tab "Tests" in the debugger lists, runs and opens the tests of both languages. They run in a process of their own beside the editor, no `@tool` needed. The same run works from the command line.
+
+---
 
 #### Fix misleading `class_name` errors in headless and check-only runs
 
