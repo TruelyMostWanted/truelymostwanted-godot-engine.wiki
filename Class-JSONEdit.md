@@ -1,5 +1,10 @@
 # JSONEdit
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.3](Whats-New-0.3.3)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#810](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/810) [!884](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/884)
+
 **Inherits:** [CodeEdit](https://docs.godotengine.org/en/stable/classes/class_codeedit.html) < [TextEdit](https://docs.godotengine.org/en/stable/classes/class_textedit.html) < [Control](https://docs.godotengine.org/en/stable/classes/class_control.html) < [CanvasItem](https://docs.godotengine.org/en/stable/classes/class_canvasitem.html) < [Node](https://docs.godotengine.org/en/stable/classes/class_node.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 A code editor for JSON text that marks the first error.

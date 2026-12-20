@@ -1,5 +1,10 @@
 # TileMapPathGraph
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#282](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/282)
+
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 A pathfinding graph built from a [TileMapLayer](Class-TileMapLayer).
@@ -99,7 +104,10 @@ graph->update_cells(changed);
 
 ## Planned changes
 
-> **Status:** 🔵 Frozen · Contract: [#1012](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1012) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#786](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/786)
 
 No new names. Only the place of the painted exits changes.
 

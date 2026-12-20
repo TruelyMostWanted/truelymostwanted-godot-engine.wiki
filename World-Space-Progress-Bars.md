@@ -1,5 +1,10 @@
 # World-space progress bars
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#285](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/285) [!308](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/308)
+
 Health bars over hundreds of RTS units should not need a `Control` per unit. `ProgressBarServer` draws many bars as plain canvas items attached to the units, styled by a shared `ProgressBarStyle` resource. Static bars cost nothing per frame, and thousands of values can be set in one call. For a single bar in a UI, use the stock `ProgressBar` (see [Single bars with the stock ProgressBar](#single-bars-with-the-stock-progressbar)).
 
 To follow along, open the folder `world-space-progress-bars/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/world-space-progress-bars): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`health_bar.tres`).

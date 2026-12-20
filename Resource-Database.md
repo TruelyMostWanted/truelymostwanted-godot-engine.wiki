@@ -1,5 +1,10 @@
 # Resource database
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#9](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/9) [!62](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/62)
+
 Load items, enemies or level data once and find them later by a short key, a type or a pattern, without keeping them alive in a scene. `ResourceDatabase` is a singleton that holds strong references to the resources it loaded; a `Preloads` resource names what to load.
 
 <!-- toc -->

@@ -1,5 +1,10 @@
 # PhysicsDirectSpaceState3D
 
+> [!IMPORTANT]
+> **EXTENDED IN:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#669](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/669) [!697](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/697) [!707](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/707)
+
 **Inherits:** Object
 
 Direct access to a physics space. This page lists only what this fork adds: `intersect_rays_into()`. For the other members, see the Godot class reference.

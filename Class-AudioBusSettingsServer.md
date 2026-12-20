@@ -1,5 +1,10 @@
 # AudioBusSettingsServer
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#16](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/16)
+
 **Inherits:** [RecordSettingsServer](Class-RecordSettingsServer) < [SettingsServer](Class-SettingsServer) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Settings server for the volume, mute and solo values that the player may change on the audio buses.

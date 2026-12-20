@@ -1,5 +1,10 @@
 # BinaryRecordReader
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.3](Whats-New-0.3.3)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#810](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/810) [!890](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/890)
+
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Reads a binary layout file record by record.
@@ -46,7 +51,10 @@ var record = reader.ReadRecord();
 
 ## Planned changes
 
-> **Status:** 🔵 Frozen · Contract: [#1106](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1106) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)
 
 - **Does:** reads records in both orders, and one field alone.
 - **Does not:** build objects. That is [BinaryRecordDeserializer](Class-BinaryRecordDeserializer).

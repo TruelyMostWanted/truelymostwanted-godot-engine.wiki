@@ -1,5 +1,10 @@
 # SQLite Database Dock
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.3](Whats-New-0.3.3)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#810](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/810) [!906](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/906)
+
 You have a `game.db` with items and players and want to look into it, fix a row, or run a query, without leaving the editor. Version 0.3.3, issue [#877](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/877).
 
 <!-- toc -->

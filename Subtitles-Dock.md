@@ -1,5 +1,10 @@
 # Subtitles dock
 
+> [!IMPORTANT]
+> **VERSION:** [0.2.2](Whats-New-0.2.2)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#325](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/325) [!431](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/431)
+
 Edit subtitles where you can see and hear them. The **Subtitles** dock at the bottom of the editor shows the segments of a subtitle file as a table and on a timeline with the waveform of the voice line. Move and trim segments with the mouse, or play the audio and set the segment times with the keyboard while it plays ("spotting"). Edges snap to where speech starts and stops. Timing tools shift and sync all segments, split and merge them, a side panel shows the selected segment with all its fields and every problem, and a video stream plays right in the dock.
 
 The Inspector of a `Subtitle` is a read-only preview (summary, problems, the segment table); the dock is where you edit.

@@ -1,5 +1,10 @@
 # Load Requests
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#488](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/488) [!515](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/515)
+
 Load everything a screen waits for with one object and show its progress without polling: resources, the files of a manifest, preloads, scenes built over several frames, thousands of spawned nodes and steps of your own. A `LoadRequest` counts the real units (files, load steps inside a file, nodes, your own units) and reports them with signals; a `LoadRequestObserver` puts them on a bar, a label or a corner indicator.
 
 To follow along, open the folder `load-requests/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/load-requests): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, `resources/` holds the files of the loading cases.

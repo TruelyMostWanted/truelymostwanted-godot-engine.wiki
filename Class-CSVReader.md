@@ -1,5 +1,10 @@
 # CSVReader
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#439](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/439) [!454](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/454)
+
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Reads a CSV file line by line.

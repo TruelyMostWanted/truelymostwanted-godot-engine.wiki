@@ -1,5 +1,10 @@
 # Text to speech
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#12](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/12) [!56](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/56)
+
 Read dialog, menus and tutorials aloud, for accessibility or as narration, with a different voice per character. `TTSServer` speaks through the voices of the operating system, and a `TTSPersona` resource stores one character's voice, language, volume, pitch and rate.
 
 A ready-made voice menu: `TTSVoiceOptionButton` in [Device Option Buttons](Device-Option-Buttons).

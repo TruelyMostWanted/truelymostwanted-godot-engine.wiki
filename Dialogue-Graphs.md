@@ -1,5 +1,10 @@
 # Dialogue graphs
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#259](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/259) [!317](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/317)
+
 Write dialogue as a [FlowGraph](Class-FlowGraph): [DialogueLineNode](Class-DialogueLineNode) says a line, [DialogueChoiceNode](Class-DialogueChoiceNode) offers [DialogueOption](Class-DialogueOption)s. [FlowGraphPlayback](Class-FlowGraphPlayback) and [FlowGraphPlayer](Class-FlowGraphPlayer) from [Flow Graph Playback](Flow-Graph-Playback) run them. Conditions, events, variables, save and restore, and translation are covered. The engine has no dialogue UI; your game builds one from signals.
 
 *Flow graph series:* [Flow Graphs](Flow-Graphs) > [Flow Graph Editor](Flow-Graph-Editor) > [Flow Graph Playback](Flow-Graph-Playback) > **Dialogue Graphs** > [Flow Graph Formats](Flow-Graph-Formats) > [Flow Graph Debugger](Flow-Graph-Debugger)

@@ -1,5 +1,10 @@
 # TextInsertionValues
 
+> [!IMPORTANT]
+> **VERSION:** [0.2.0](Whats-New-0.2.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#342](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/342)
+
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 A set of named values for the placeholders of [TextInsertionServer](Class-TextInsertionServer).

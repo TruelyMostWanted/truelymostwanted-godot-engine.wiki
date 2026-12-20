@@ -1,5 +1,10 @@
 # INI
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#73](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/73)
+
 **Inherits:** [TextFile](Class-TextFile) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 An INI file as a resource, with its text and its sections.

@@ -1,5 +1,10 @@
 # ProjectSettings
 
+> [!IMPORTANT]
+> **EXTENDED IN:** [0.1.0](Whats-New-0.1.0), [0.2.0](Whats-New-0.2.0), [0.2.1](Whats-New-0.2.1), [0.2.2](Whats-New-0.2.2), [0.3.0](Whats-New-0.3.0), [0.3.1](Whats-New-0.3.1), [0.3.2](Whats-New-0.3.2), [0.3.3](Whats-New-0.3.3)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#3](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3) [#5](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/5) [#8](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/8) and 38 more [!238](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/238) [!417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/417) [!426](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/426) and 33 more
+
 **Inherits:** Object, see [Godot's page](https://docs.godotengine.org/en/stable/classes/class_projectsettings.html)
 
 The settings of a project. This page lists only what this engine adds for unit tests.
@@ -15,7 +20,10 @@ The settings of a project. This page lists only what this engine adds for unit t
 
 ## Planned changes
 
-> **Status:** 🔵 Frozen · Contract: [#1134](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1134) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#924](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/924)
 
 One setting for the time limit of tests, and two start parameters that run them.
 

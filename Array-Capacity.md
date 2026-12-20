@@ -1,5 +1,10 @@
 # Array capacity
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#640](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/640) [!663](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/663) [!725](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/725)
+
 Reserve the memory of an `Array` or a packed array before you fill it, so that appends do not reallocate again and again. Trim the memory again when the array is final.
 
 <!-- toc -->

@@ -1,5 +1,10 @@
 # XML
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#73](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/73)
+
 *Related: [Data Mapper](Data-Mapper), [Data Layout](Data-Layout), [JSON](JSON), [INI](INI), [Errors and platforms](#errors).*
 
 The XML module (`modules/xml`) reads and writes records as XML elements without a type marker. The caller names the type. An `.xml` file loads as an [XML](Class-XML) resource with its text and its element tree as `data` ([Text Files](Text-Files)); `XMLReader` and `XMLWriter` are the reader and writer classes of this module.

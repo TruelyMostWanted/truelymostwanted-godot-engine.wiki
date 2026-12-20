@@ -1,6 +1,9 @@
 # Animated images
 
-> **Status:** 🔵 Frozen · Docs: [#1219](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1219) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#931](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/931)
 
 Put a GIF or an animated PNG into your project and it moves: in menus, on sprites and in 3D. Related: [AnimatedImageTexture](Class-AnimatedImageTexture), [AnimatedImage](Class-AnimatedImage), [WebM video](WebM-Video).
 

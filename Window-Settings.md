@@ -1,5 +1,10 @@
 # Window Settings
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#20](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/20) [!142](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/142) [!286](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/286) [!287](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/287) and 4 more
+
 Fullscreen or windowed, the resolution, the monitor and V-Sync: `WindowSettingsServer` stores the player's choice in `user://` and opens the main window with it, before the first frame, so it never jumps. It is one of the [settings servers](Settings-Servers).
 
 Ready-made menus for the screen, the resolution and the GPU (`gpu_index`, used from the next start): `ScreenOptionButton`, `ResolutionOptionButton` and `GPUOptionButton` in [Device Option Buttons](Device-Option-Buttons).

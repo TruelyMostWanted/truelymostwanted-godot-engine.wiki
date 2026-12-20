@@ -1,5 +1,10 @@
 # AudioDeviceOptionButton
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#500](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/500) [!564](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/564)
+
 Inherits: `OptionButton`
 
 A menu that lists the output or input audio devices of the system. Guide: [Audio Device Option Button](Audio-Device-Option-Button).

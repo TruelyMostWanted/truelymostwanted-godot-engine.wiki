@@ -1,5 +1,10 @@
 # SubtitleSegment
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#227](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/227) [!231](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/231)
+
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 One timed text of a [Subtitle](Class-Subtitle): a time range, the text and what kind of text it is.

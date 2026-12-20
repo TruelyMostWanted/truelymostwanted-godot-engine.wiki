@@ -1,5 +1,10 @@
 # Graphics Presets
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#25](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/25) [!177](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/177) [!286](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/286) [!287](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/287) and 4 more
+
 Low, Medium, High, Ultra, your own presets and "Custom": `GraphicsPresetSettingsServer` sets the values of the four graphics domains in one call and remembers which preset the player picked. It is one of the [settings servers](Settings-Servers).
 
 <!-- toc -->

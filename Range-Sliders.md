@@ -1,6 +1,9 @@
 # Range-Sliders
 
-> **Status:** 🟡 Planned · Docs: [#1324](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1324) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#1316](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316)
 
 Let a player pick a span with one slider and two handles, such as a price from 1,000 € to 25,000 €. This page builds the filter of a shop. Every name is explained on its class page: [[Class-Interval]], [[Class-RangeSlider]], [[Class-HRangeSlider]], [[Class-VRangeSlider]].
 

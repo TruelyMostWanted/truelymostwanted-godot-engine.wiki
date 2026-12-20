@@ -1,5 +1,10 @@
 # Subtitles
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#227](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/227) [#233](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/233) [!231](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/231) [!234](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/234)
+
 Show subtitles and closed captions for voice lines, cutscenes and videos. A `Subtitle` resource is a timed list of texts, loaded from SubRip (`.srt`) files or edited in the [Subtitles Dock](Subtitles-Dock), and `SubtitleServer` plays it on a track and tells you which text is visible, frame by frame.
 
 To follow along, open the folder `subtitles/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/subtitles): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`broadcast.ttml`, `fansub.ass`, `interview.vtt`, `video_editor_export.srt`, `village_story.tres`, `voice.tres`, `youtube.sbv`).

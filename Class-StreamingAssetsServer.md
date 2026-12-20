@@ -1,5 +1,10 @@
 # StreamingAssetsServer
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#88](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/88)
+
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Finds the streaming assets of the running game and serves them through the `streaming://` path prefix.

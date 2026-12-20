@@ -1,5 +1,10 @@
 # YAML
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#36](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/36) [#155](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/155) [!64](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/64) [!162](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/162) [!302](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/302) and 1 more
+
 *Related: [Data Mapper](Data-Mapper), [Data Layout](Data-Layout), [JSON](JSON), [CSV](CSV), [INI](INI), [Platforms](#platforms).*
 
 The YAML module reads and writes a list of records as YAML text, without a type marker. A whole number stays an `int`; the type comes from the call. A `.yaml` file also loads as a [YAML](Class-YAML) resource with its text and its first document as `data` ([Text Files](Text-Files)); the reader, the writer, the serializer and the deserializer below read and write records.

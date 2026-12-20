@@ -1,5 +1,10 @@
 # CheatStep
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#639](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/639) [!658](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/658)
+
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
 One step of a `CheatCode`: at most one input event per kind.

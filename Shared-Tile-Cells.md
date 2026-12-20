@@ -1,6 +1,9 @@
 # Shared Tile Cells
 
-> **Status:** 🔵 Frozen · Docs: [#1013](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1013) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#786](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/786)
 
 Several `TileMapLayer` nodes can show the same painted cells. This page builds a level whose walls, shadow and minimap share one list: paint or break a wall once, and all three follow. Every name is explained in [[Class-TileMapCells]] and [[Class-TileMapLayer]].
 

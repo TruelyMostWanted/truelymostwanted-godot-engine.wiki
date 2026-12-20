@@ -1,5 +1,10 @@
 # Text Insertion
 
+> [!IMPORTANT]
+> **VERSION:** [0.2.0](Whats-New-0.2.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#342](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/342) [#345](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/345) [!358](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/358) [!359](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/359) [!349](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/349) and 1 more
+
 Texts in a game contain values that change: the player's name, the gold in the inventory, a translated item name. `TextInsertionServer` fills placeholders like `{player_name}` or `{gold:number}` in any text, from call arguments, providers, values and resources you edit in the Inspector, and tells your labels when a value changed. It works with or without [Text Localization](Text-Localization); how the pieces fit: [Localization](Localization).
 
 <!-- toc -->

@@ -1,5 +1,10 @@
 # Data formats: tree model
 
+> [!IMPORTANT]
+> **VERSION:** [0.2.2](Whats-New-0.2.2)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#476](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/476)
+
 Every data format of the engine (JSON, YAML, TOML, INI, XML and CSV in path form) is shown and edited in the editor as the same tree: the same node kinds, the same paths and the same edit operations. The data stays the `Variant` tree inside each format resource; the editor reads and edits it through one adapter per format (`DataTreeAdapter`, editor only). The Inspector preview of every data file shows this tree, and the Data Explorer dock (#456) builds on it.
 
 Issues: #476 (this feature), concept #463.

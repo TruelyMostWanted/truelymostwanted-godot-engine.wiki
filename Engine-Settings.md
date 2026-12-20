@@ -1,5 +1,10 @@
 # Engine Settings
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#26](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/26) [!151](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/151) [!153](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/153)
+
 The player's frame rate limit, battery saver and physics interpolation, stored in `user://` and applied to `Engine` and `OS` by the `EngineSettingsServer` ([settings server](Settings-Servers)). If your game allows it, also the game speed and the physics rate.
 
 To follow along, open the folder `engine-settings/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/engine-settings): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`capped_60_fps.tres`).

@@ -1,5 +1,10 @@
 # Input Settings
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#19](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/19) [!124](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/124)
+
 How input feels for the player: sensitivity and inversion per device, the gamepad deadzone, vibration, and actions that are toggled instead of held. `InputSettingsServer` is the [settings server](Settings-Servers) for them; which key does what is [Input Map Settings](Input-Map-Settings).
 
 A ready-made menu for the first player's device: `InputDeviceOptionButton` in [Device Option Buttons](Device-Option-Buttons).

@@ -1,5 +1,10 @@
 # Physics intersect rays
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#669](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/669) [!697](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/697) [!707](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/707)
+
 Cast many rays with one call to `intersect_rays_into()` on `PhysicsDirectSpaceState3D` or `PhysicsDirectSpaceState2D`. Related: [[Class-PhysicsIntersectRaysResult3D]], [[Class-PhysicsIntersectRaysResult2D]]; [[Class-PhysicsDirectSpaceState3D]], [[Class-PhysicsDirectSpaceState2D]], [[Class-PhysicsRayQueryParameters3D]], [[Class-PhysicsRayQueryParameters2D]].
 
 <!-- toc -->

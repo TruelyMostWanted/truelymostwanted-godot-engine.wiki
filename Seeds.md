@@ -1,5 +1,10 @@
 # Seeds
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#11](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/11) [!45](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/45)
+
 Procedural worlds, replays, daily challenges and tests need "same seed, same result". `SeedServer` holds one global seed and gives every system its own named random stream, so the loot never changes the weather, and the same seed gives the same numbers on every platform.
 
 <!-- toc -->

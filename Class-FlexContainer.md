@@ -1,5 +1,10 @@
 # FlexContainer
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#473](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/473) [!565](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/565)
+
 **Inherits:** [Container](https://docs.godotengine.org/en/stable/classes/class_container.html)
 
 A container that lays out its children on lines like a CSS flexbox: wrap, distributed spacing, grow and shrink. Guide: [Flex container](Flex-Container).

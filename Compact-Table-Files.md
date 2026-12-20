@@ -1,6 +1,9 @@
 # Compact table files
 
-> **Status:** 🔵 Frozen · Docs: [#1108](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1108) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)
 
 Large tables become small [Apache Parquet](https://parquet.apache.org/) files, one field of a large file loads alone, and you change single values without a script or without writing the file again. Related: [Binary Layout](Binary-Layout), [Data Tables](Data-Tables), [ParquetSerializer](Class-ParquetSerializer), [ParquetReader](Class-ParquetReader), [BinaryLayout](Class-BinaryLayout#planned-changes).
 

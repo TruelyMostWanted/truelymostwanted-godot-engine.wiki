@@ -1,5 +1,10 @@
 # Property Filter
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.3](Whats-New-0.3.3)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#810](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/810) [!882](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/882)
+
 *Related: [Data Mapper](Data-Mapper), [Data Tables](Data-Tables), [Node Records](Node-Records), [Platforms](#platforms).*
 
 Choose which variables of a class become columns of a table or keys of a file. A `PropertySelection` lists the names, a `DataMapperOptions` carries it into a call.

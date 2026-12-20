@@ -1,6 +1,9 @@
 # Draw Batches
 
-> **Status:** 🔵 Frozen · Docs: [#1260](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1260) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#935](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/935)
 
 A draw batch sends many shapes to the GPU together. Your drawing code stays the same, you only add one line before and one after it. This page does it for a star map. Every name is explained in [[Class-CanvasItem]].
 

@@ -1,5 +1,10 @@
 # PCKMountResult
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#638](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/638) [!656](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/656)
+
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 The files a pack added, replaced or removed when it was mounted or unmounted.

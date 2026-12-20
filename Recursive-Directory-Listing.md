@@ -1,5 +1,10 @@
 # Recursive directory listing
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#39](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/39) [!44](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/44)
+
 List every file below a folder with one call, for example all save games, all images of a mod or all subfolders of a level pack. `DirAccess` walks the tree in C++ and returns full paths, optionally filtered by extension.
 
 <!-- toc -->

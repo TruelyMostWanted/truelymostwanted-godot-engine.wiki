@@ -1,5 +1,10 @@
 # TextureSettingsServer
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#243](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/243)
+
 **Inherits:** [SettingsServer](Class-SettingsServer) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Settings server for texture filtering (anisotropic filtering, mipmap bias, projector and decal filter) and Canvas2D (texture filter, pixel snap, SDF, 2D shadow atlas).

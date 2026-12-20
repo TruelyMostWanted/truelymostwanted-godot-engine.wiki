@@ -1,5 +1,10 @@
 # Locale Option Button
 
+> [!IMPORTANT]
+> **VERSION:** [0.2.2](Whats-New-0.2.2)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#414](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/414) [!429](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/429)
+
 `LocaleOptionButton` is a ready-made language menu: an `OptionButton` that lists the locales of your project under their own names (`Deutsch`, `Français`, `日本語`) and sets the language when the player picks one.
 
 To follow along, open the folder `locale-option-button/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/locale-option-button): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order.

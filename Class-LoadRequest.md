@@ -1,5 +1,10 @@
 # LoadRequest
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#488](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/488) [!504](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/504)
+
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Guide: [Load Requests](Load-Requests).
@@ -207,7 +212,10 @@ Emitted when `start()` moves the request from idle or finished to running.
 
 ## Planned changes
 
-> **Status:** 🔵 Frozen · Contract: [#904](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/904) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#919](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/919)
 
 - **Does:** runs one load or save in the background, shows its progress, cancels it.
 - **Does not:** read or write a format (the serializers and deserializers do) or show a bar ([LoadRequestObserver](Class-LoadRequestObserver) does).

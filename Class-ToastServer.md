@@ -1,6 +1,9 @@
 # ToastServer
 
-> **Status:** 🔵 Frozen · Contract: [#1246](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1246) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#939](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/939)
 
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 

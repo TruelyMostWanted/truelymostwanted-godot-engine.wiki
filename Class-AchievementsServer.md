@@ -1,5 +1,10 @@
 # AchievementsServer
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#638](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/638) [!657](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/657)
+
 Inherits: Object
 
 Engine singleton that holds the achievements of the loaded `Achievements` resources and their unlock state. See [Achievements](Achievements) for the guide.

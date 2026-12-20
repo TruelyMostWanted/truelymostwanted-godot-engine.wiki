@@ -1,5 +1,10 @@
 # Timer
 
+> [!IMPORTANT]
+> **EXTENDED IN:** [0.2.2](Whats-New-0.2.2), [0.3.2](Whats-New-0.3.2)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#790](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/790) [!447](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/447) [!799](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/799)
+
 **Inherits:** Node
 
 A countdown timer.

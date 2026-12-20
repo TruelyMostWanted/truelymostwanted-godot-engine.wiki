@@ -1,5 +1,10 @@
 # Audio Device Option Button
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#500](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/500) [!564](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/564)
+
 Let the player pick the audio output or the microphone in an options menu.
 
 - `AudioDeviceOptionButton` is an `OptionButton` that lists `Default` and the devices of the system.

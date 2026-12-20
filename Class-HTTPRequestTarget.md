@@ -1,5 +1,10 @@
 # HTTPRequestTarget
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#100](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/100)
+
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 A reusable description of one HTTP request, sent by [HTTPRequest](Class-HTTPRequest).

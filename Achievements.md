@@ -1,5 +1,10 @@
 # Achievements
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#638](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/638) [!660](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/660)
+
 Games reward goals: the first kill, 100 kills, a level without dying.
 An achievement unlocks when statistics reach a value, or when the game says so.
 `AchievementsServer` holds the achievements of the game and of community packs, checks them when a statistic changes, saves the unlock state and reports every change, so a menu, a popup and a store backend all follow the same data.

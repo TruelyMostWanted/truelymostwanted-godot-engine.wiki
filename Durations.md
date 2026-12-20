@@ -1,6 +1,9 @@
 # Durations
 
-> **Status:** 🔵 Frozen · Docs: [#974](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/974) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#966](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/966)
 
 A `TimeSpan` holds one duration, such as 4 hours or 2.4 ms. This page builds a chest that opens after 4 hours, and a menu where the player changes that time. Every name is explained in [[Class-TimeSpan]], [[Class-TimeSpanPicker]], [[Class-TimeSpanPickerButton]] and [[Class-TimeSpanDialog]].
 

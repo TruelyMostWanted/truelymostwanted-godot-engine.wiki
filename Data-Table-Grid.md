@@ -1,5 +1,10 @@
 # Data grid
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#479](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/479)
+
 ![A DataTableGrid showing a sorted table with column titles and row numbers](images/Data-Table-Grid/sorted-grid.png)
 
 The grid above shows a sorted table: look at the arrow in the sorted column title and the row numbers on the left.

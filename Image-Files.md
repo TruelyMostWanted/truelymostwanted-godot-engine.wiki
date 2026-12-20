@@ -1,5 +1,10 @@
 # Image files
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#101](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/101) [!115](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/115) [!128](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/128)
+
 Load screenshots, mod textures and downloaded pictures with `load()`, and save images with `ResourceSaver.save()`. Files that the editor doesn't import (in `user://`, a mod folder, an absolute path, raw files in a PCK) load as an `ImageTexture`, ready for a `Sprite2D` or a material.
 
 To follow along, open the folder `image-files/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/image-files): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`high_quality_save_options.tres`).

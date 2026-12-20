@@ -1,5 +1,10 @@
 # HTTPResponse
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#100](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/100)
+
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 The typed result of a request sent by [HTTPRequest](Class-HTTPRequest).
@@ -85,7 +90,10 @@ void MyNode::_on_response_received(const Ref<HTTPResponse> &p_response) {
 
 ## Planned changes
 
-> **Status:** 🔵 Frozen · Contract: [#1121](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1121) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#925](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/925)
 
 `HTTPResponse` becomes a [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html), so an answer can be saved, loaded and written by hand. See the guide [Saved HTTP Responses](Saved-HTTP-Responses).
 

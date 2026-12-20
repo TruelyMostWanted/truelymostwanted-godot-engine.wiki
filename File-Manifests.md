@@ -1,5 +1,10 @@
 # File manifests
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#7](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/7) [#8](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/8) [!55](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/55) [!59](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/59)
+
 Load all item definitions of a folder, all icons of a mod or all save slots with one call. A `FilesManifest` describes a set of files as data (folders, extensions, single files, a type), and `ResourceLoader` lists or loads everything it describes, in the editor and in an exported game alike. `FilesManifestServer` keeps manifests under names and reports when files appear or disappear.
 
 <!-- toc -->

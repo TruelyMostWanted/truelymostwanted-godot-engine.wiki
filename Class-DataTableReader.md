@@ -1,5 +1,10 @@
 # DataTableReader
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#528](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/528) [!547](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/547)
+
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Reads a table file row by row.
@@ -66,7 +71,10 @@ See the guide [Record readers and writers](Text-Serialization).
 
 ## Planned changes
 
-> **Status:** 🔵 Frozen · Contract: [#1106](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1106) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)
 
 - **Does:** also opens `.parquet` files, row by row or page by page, with the types of the file.
 - **Does not:** read one column alone. That is `read_column_values()` of [ParquetReader](Class-ParquetReader#read_column_values).

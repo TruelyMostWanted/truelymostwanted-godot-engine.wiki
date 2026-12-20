@@ -1,5 +1,10 @@
 # Mask2D
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#405](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/405) [!628](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/628)
+
 **Inherits:** CanvasGroup < Node2D < CanvasItem < Node < Object
 
 A `CanvasGroup` that masks its children with a texture.

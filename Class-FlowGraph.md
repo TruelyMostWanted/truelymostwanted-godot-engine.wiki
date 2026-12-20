@@ -1,5 +1,10 @@
 # FlowGraph
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#255](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/255)
+
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 A graph of [FlowNode](Class-FlowNode)s with typed ports and connections.

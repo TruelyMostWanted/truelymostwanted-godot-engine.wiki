@@ -1,5 +1,10 @@
 # SettingsServerManager
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#15](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/15)
+
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Registry of all [SettingsServer](Class-SettingsServer)s and entry point for starting them with the game.

@@ -1,5 +1,10 @@
 # BinaryLayout
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.3](Whats-New-0.3.3)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#810](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/810) [!890](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/890)
+
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Describes the bytes of one record of a binary file.
@@ -81,7 +86,10 @@ GD.Print(layout.GetRecordSize()); // 16 + 4 = 20
 
 ## Planned changes
 
-> **Status:** 🔵 Frozen · Contract: [#1106](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1106) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)
 
 - **Does:** describes the bytes of one record, and now also the order of the values in the file.
 - **Does not:** make the file smaller. Both orders have the same size. For small files take [ParquetSerializer](Class-ParquetSerializer).

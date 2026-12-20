@@ -1,5 +1,10 @@
 # Device Option Buttons
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.1](Whats-New-0.3.1)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#500](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/500) [!774](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/774)
+
 Ready-made menus for an options screen and for tools: the input device of the first player, the screen, the window resolution, the GPU, a window, an input action and a text-to-speech voice.
 
 - Seven `OptionButton` classes, built like the [Audio Device Option Button](Audio-Device-Option-Button): a typed value, a `*_selected` signal and `apply_to_settings`.

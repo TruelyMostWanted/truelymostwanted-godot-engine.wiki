@@ -1,5 +1,10 @@
 # CallableButton
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#598](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/598) [!603](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/603)
+
 **Inherits:** Button
 
 A Button that runs its NamedCalls when pressed. No script needed.

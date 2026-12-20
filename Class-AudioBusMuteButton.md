@@ -1,6 +1,9 @@
 # AudioBusMuteButton
 
-> **Status:** 🔵 Frozen · Contract: [#1359](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1359) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#953](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/953)
 
 **Inherits:** [Button](https://docs.godotengine.org/en/stable/classes/class_button.html)
 

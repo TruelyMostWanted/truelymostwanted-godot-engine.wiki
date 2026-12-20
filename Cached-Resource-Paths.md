@@ -1,5 +1,10 @@
 # Cached resource paths
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#1](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1) [#37](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/37) [#235](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/235) [!41](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/41) [!52](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/52) [!236](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/236) and 2 more
+
 See which resources are loaded right now: for a debug overlay, a check that a level's textures were preloaded, or a memory report. `ResourceLoader` lists the paths of all cached resources and filters them by type, extension or folder.
 
 <!-- toc -->

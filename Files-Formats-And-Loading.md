@@ -1,5 +1,10 @@
 # Files, formats and loading
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#526](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/526)
+
 Where the code for reading and writing a data file lives, and which call to use. Short version: **the logic sits in the format layer, the objects and the loaders only call it.**
 
 Layers, from the disk up: file access, format layer, objects, entry points. See the guides [Data Tables](Data-Tables), [Text Serialization](Text-Serialization), [Binary Table Format](Binary-Table-Format) and [Data Docks](Data-Docks).

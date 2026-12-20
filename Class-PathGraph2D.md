@@ -1,6 +1,9 @@
 # PathGraph2D
 
-> **Status:** 🔵 Frozen · Contract: [#1231](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1231) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#933](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/933)
 
 **Inherits:** [Node2D](https://docs.godotengine.org/en/stable/classes/class_node2d.html) < [CanvasItem](https://docs.godotengine.org/en/stable/classes/class_canvasitem.html) < [Node](https://docs.godotengine.org/en/stable/classes/class_node.html)
 

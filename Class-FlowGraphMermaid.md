@@ -1,5 +1,10 @@
 # FlowGraphMermaid
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#258](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/258)
+
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Reads and writes a [FlowGraph](Class-FlowGraph) as a Mermaid flowchart (`.mmd`).

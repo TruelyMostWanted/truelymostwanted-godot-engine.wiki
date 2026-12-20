@@ -1,5 +1,10 @@
 # Commands
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#639](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/639) [!658](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/658)
+
 - Players and testers call game functions by typed text: chat commands, cheats, debug commands.
 - `CommandServer` parses a line, converts the words to typed values and calls your callable.
 - You define commands as `Command` resources in a `Commands` resource, not in code.

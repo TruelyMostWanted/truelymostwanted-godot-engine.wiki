@@ -1,5 +1,10 @@
 # Editing Catalogs
 
+> [!IMPORTANT]
+> **VERSION:** [0.2.0](Whats-New-0.2.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#346](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/346) [!369](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/369)
+
 A localization catalog is a table, and you edit it like one. Open a `TextLocalizationCatalog` or `ResourceLocalizationCatalog` and the **Tables** dock shows one row per key and one column per locale; the Inspector tells you what is still missing. The same data is available from scripts: `get_entry()`, `set_entry()`, `get_note()`, `set_note()`, `validate()` and `to_po()`. The catalogs themselves: [Localization Catalogs](Localization-Catalogs); the files they come from are listed in a [FilesManifest](File-Manifests) in the project settings.
 
 <!-- toc -->

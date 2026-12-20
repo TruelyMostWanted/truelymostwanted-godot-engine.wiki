@@ -1,5 +1,10 @@
 # AccessibilitySettings
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#27](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/27)
+
 **Inherits:** [Settings](Class-Settings) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Settings resource of [AccessibilitySettingsServer](Class-AccessibilitySettingsServer): UI scale, font size, color scheme, focus outline, spoken focus, reduced motion, colorblind mode and subtitles.
@@ -37,7 +42,10 @@ It can also be used as the project defaults of the domain: save an `Accessibilit
 
 ## Planned changes
 
-> **Status:** 🔵 Frozen · Contract: [#1246](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1246) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#939](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/939)
 
 The player can have short messages read aloud.
 

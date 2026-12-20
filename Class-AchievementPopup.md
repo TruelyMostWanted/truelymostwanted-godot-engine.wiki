@@ -1,5 +1,10 @@
 # AchievementPopup
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#638](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/638) [!657](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/657)
+
 Inherits: PanelContainer
 
 Shows unlocked achievements one after another. See [Achievements](Achievements) for the guide.
@@ -25,7 +30,10 @@ Shows unlocked achievements one after another. See [Achievements](Achievements) 
 
 ## Planned changes
 
-> **Status:** 🔵 Frozen · Contract: [#1246](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1246) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#939](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/939)
 
 Achievements can come through the queue of [ToastServer](Class-ToastServer), so they never cover other messages.
 

@@ -1,5 +1,10 @@
 # ResourceFormatLoader
 
+> [!IMPORTANT]
+> **EXTENDED IN:** [0.1.0](Whats-New-0.1.0), [0.2.0](Whats-New-0.2.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#34](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/34) [#53](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/53) [#70](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/70)
+
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Loads a specific resource type from a file.

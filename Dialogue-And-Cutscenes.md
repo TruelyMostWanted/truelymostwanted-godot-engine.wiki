@@ -1,5 +1,10 @@
 # Dialogue and cutscenes
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#486](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/486) [#483](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/483)
+
 Voiced dialogue and cutscenes in one flow graph: a line with a recorded voice, a line spoken by text to speech, a scene cutscene, a choice and a video cutscene. [Cutscene](Class-Cutscene) describes what to play, [CutscenePlayer](Class-CutscenePlayer) plays and skips it, [FlowCutsceneNode](Class-FlowCutsceneNode) and [FlowAnimationNode](Class-FlowAnimationNode) put it into the graph. The timeline stays in an [AnimationPlayer](https://docs.godotengine.org/en/stable/classes/class_animationplayer.html) or a [VideoStream](Class-VideoStream); subtitles come from [SubtitlePlayer](Class-SubtitlePlayer).
 
 *Flow graph series:* [Dialogue Graphs](Dialogue-Graphs) > **Dialogue and Cutscenes**. Related: [Dialogue Speakers](Dialogue-Speakers), [Subtitle Player](Subtitle-Player), [LoadRequest](Class-LoadRequest).

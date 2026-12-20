@@ -1,5 +1,10 @@
 # Localized Text
 
+> [!IMPORTANT]
+> **VERSION:** [0.2.0](Whats-New-0.2.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#342](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/342) [#345](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/345) [!358](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/358) [!359](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/359) [!349](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/349) and 1 more
+
 A label that says "Hello Ada!" in English and "Hallo Ada!" in German, or "3 enemies left" with the right plural, needs a translation, a value and a refresh whenever either changes. `LocalizedText` is a resource that does all three and keeps a property of a node (`Label.text`, `Button.text`, `tooltip_text`, ...) up to date. It reads the [catalogs](Localization-Catalogs) of [Text Localization](Text-Localization), fills `{placeholders}` through [Text Insertion](Text-Insertion) and follows the language of a [locale channel](Locale-Channels).
 
 <!-- toc -->

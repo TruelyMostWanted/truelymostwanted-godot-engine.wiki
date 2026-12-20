@@ -1,5 +1,10 @@
 # AudioStreamPlaybackPlaylist
 
+> [!IMPORTANT]
+> **EXTENDED IN:** [0.2.0](Whats-New-0.2.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#362](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/362)
+
 **Inherits:** [AudioStreamPlayback](https://docs.godotengine.org/en/stable/classes/class_audiostreamplayback.html)
 
 Playback class used for [AudioStreamPlaylist](Class-AudioStreamPlaylist).

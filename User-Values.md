@@ -1,5 +1,10 @@
 # User values
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.1](Whats-New-0.3.1)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#759](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/759) [!776](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/776)
+
 Keep small values of a game between runs: "tutorial seen", the last save slot, a high score, the last chosen character. `UserValuesServer` stores them in one small file in `user://` and saves on its own, like Unity's PlayerPrefs.
 
 <!-- toc -->

@@ -1,5 +1,10 @@
 # GPUOptionButton
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.1](Whats-New-0.3.1)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#500](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/500) [!774](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/774)
+
 Inherits: `OptionButton`
 
 A menu that lists the GPUs of the system for the next start. Guide: [Device Option Buttons](Device-Option-Buttons).

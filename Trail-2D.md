@@ -1,5 +1,10 @@
 # Trail 2D
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.2](Whats-New-0.3.2)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#788](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/788) [!795](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/795)
+
 `Trail2D` draws a fading line behind a moving 2D node: a sword swing, a projectile, a dash. It is a `Line2D` that records its own position, so width, color and texture work as you know them from `Line2D`. It is the 2D counterpart of `Trail3D`.
 
 It draws on the CPU, needs no shader and works on all platforms, including the single-threaded Web export, in the editor and in the game.

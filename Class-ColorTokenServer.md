@@ -1,6 +1,9 @@
 # ColorTokenServer
 
-> **Status:** 🔵 Frozen · Contract: [#1270](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1270) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#938](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/938)
 
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 

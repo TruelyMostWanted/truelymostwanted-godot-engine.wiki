@@ -1,5 +1,10 @@
 # Threaded Saving
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#668](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/668) [!701](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/701) [!700](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/700)
+
 `ResourceSaver.save_threaded_request()` saves a resource to a file without blocking the frame on the file write. It returns a `SaveRequest` that is already running. Related: [[Class-SaveRequest]], [[Class-ResourceSaver]].
 
 <!-- toc -->

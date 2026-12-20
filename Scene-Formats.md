@@ -1,5 +1,10 @@
 # Scene formats
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#95](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/95) [!120](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/120)
+
 Load 3D models that a player or a mod brings along, and export scenes from an in-game level editor. `load()` reads `.gltf`, `.glb` and `.fbx` files at runtime as a `PackedScene`, and `ResourceSaver.save()` writes a `PackedScene` as `.gltf` or `.glb`.
 
 <!-- toc -->

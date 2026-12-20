@@ -1,5 +1,10 @@
 # Binary table format
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#526](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/526)
+
 A `DataTable` can be saved as a binary file with the extension `.gdtable`. The file keeps the rows, the columns and their types, and reads back as the same table. Use it for tools, networking, modding and large tables where text formats are too big or too slow to load.
 
 The snippets below are in the test-project folder `binary-table-format` (see [Data tables](Data-Tables) for the other formats).

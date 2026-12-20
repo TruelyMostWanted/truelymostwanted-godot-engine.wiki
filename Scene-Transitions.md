@@ -1,5 +1,10 @@
 # Scene Transitions
 
+> [!IMPORTANT]
+> **VERSION:** [0.2.2](Whats-New-0.2.2)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#399](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/399) [!432](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/432)
+
 Change scenes behind a screen that fades in, loads the next scene in the background, shows progress and tips, and fades out over the new scene. Design the screen like any scene (background, logo, progress bar), then call `SceneTree.change_scene_with_transition()`. The same screens work as a boot splash after the engine image.
 
 To follow along, open the folder `scene-transitions/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/scene-transitions): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order: `resources/loading_screen.tscn` is the loading screen of this page.

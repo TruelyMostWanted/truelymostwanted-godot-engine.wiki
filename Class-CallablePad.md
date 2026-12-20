@@ -1,6 +1,9 @@
 # CallablePad
 
-> **Status:** 🟡 Planned · Contract: [#1368](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1368) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#955](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/955)
 
 **Inherits:** [Pad](Class-Pad) < [Button](https://docs.godotengine.org/en/stable/classes/class_button.html) < [BaseButton](https://docs.godotengine.org/en/stable/classes/class_basebutton.html) < [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)
 

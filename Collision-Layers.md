@@ -1,5 +1,7 @@
 # Collision Layers
 
+<!-- no version box -->
+
 Collision layers say what meets what. This page puts a trap on layer 4, lets the player find it, and shows what to do when your layers are full. Everything here is part of Godot. For rays, see also [[Class-PhysicsRayQueryParameters3D]] and [[Class-PhysicsRayQueryParameters2D]].
 
 <!-- toc -->

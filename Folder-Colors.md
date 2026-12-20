@@ -1,5 +1,10 @@
 # Folder Colors
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#272](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/272) [!298](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/298)
+
 Mark folders in the FileSystem dock with any color, not only the nine named ones. The color is stored in the project and shown in the dock for you and your team.
 
 The FileSystem dock context menu **Set Folder Color...** offers nine named colors, up to eight recent custom colors of the project, and **Custom...**.

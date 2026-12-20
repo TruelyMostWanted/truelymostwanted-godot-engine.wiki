@@ -1,5 +1,10 @@
 # InputMapSettingsServer
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#18](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/18)
+
 **Inherits:** [RecordSettingsServer](Class-RecordSettingsServer) < [SettingsServer](Class-SettingsServer) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Settings server for the player's events of the [InputMap](Class-InputMap) actions, mirrored as [InputActions](Class-InputActions).

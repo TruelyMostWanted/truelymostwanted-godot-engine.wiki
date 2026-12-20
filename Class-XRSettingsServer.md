@@ -1,5 +1,10 @@
 # XRSettingsServer
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#30](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/30)
+
 **Inherits:** [SettingsServer](Class-SettingsServer) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Settings server for OpenXR: foveation, render scale, refresh rate, performance levels and hand tracking.

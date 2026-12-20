@@ -16,7 +16,10 @@ Base class for all windows, dialogs, and popups.
 
 ## Planned changes
 
-> **Status:** 🔵 Frozen · Contract: [#1047](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1047) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944)
 
 ### Responsibility
 

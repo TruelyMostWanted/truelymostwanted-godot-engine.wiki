@@ -1,5 +1,10 @@
 # Locale Channels
 
+> [!IMPORTANT]
+> **VERSION:** [0.2.0](Whats-New-0.2.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#342](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/342) [#345](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/345) [!358](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/358) [!359](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/359) [!349](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/349) and 1 more
+
 A game can speak more than one language at a time: German menus, Japanese voices and French subtitles. A locale channel is a part of the game with its own locale. `TranslationServer` keeps the general locale and one optional locale per channel; a channel without its own locale follows the general one. The player's choice is stored by [Language Settings](Language-Settings); texts and voice files follow it through [Text Localization](Text-Localization), [Localized Text](Localized-Text) and [localized resources](Class-ResourceLocalizationServer).
 
 <!-- toc -->

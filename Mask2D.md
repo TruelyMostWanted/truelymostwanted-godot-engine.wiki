@@ -1,5 +1,10 @@
 # Mask2D
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#405](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/405)
+
 Cut 2D children with a texture: alpha or luminance, inverted, movable.
 
 ![The four mask modes: alpha, inverted alpha, luminance, inverted luminance](images/Mask2D/modes_fwd.png)

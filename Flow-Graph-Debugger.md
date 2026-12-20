@@ -1,5 +1,10 @@
 # Flow graph debugger
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#276](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/276) [!316](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/316)
+
 While the game runs from the editor, the **FlowGraph** dock highlights the node each [FlowGraphPlayback](Class-FlowGraphPlayback) is on. Follow a dialogue or quest live, see where it waits, and find out why it took the wrong branch.
 
 *Flow graph series:* [Flow Graphs](Flow-Graphs) > [Flow Graph Editor](Flow-Graph-Editor) > [Flow Graph Playback](Flow-Graph-Playback) > [Dialogue Graphs](Dialogue-Graphs) > [Flow Graph Formats](Flow-Graph-Formats) > **Flow Graph Debugger**

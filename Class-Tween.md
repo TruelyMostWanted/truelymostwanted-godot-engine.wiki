@@ -23,7 +23,10 @@ Animates values and runs steps one after the other from a script. This page list
 
 ## Planned changes
 
-> **Status:** 🟡 Planned · Contract: [#1391](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1391) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#963](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963)
 
 ### Responsibility
 

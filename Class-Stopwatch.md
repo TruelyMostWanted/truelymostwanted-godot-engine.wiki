@@ -1,6 +1,9 @@
 # Stopwatch
 
-> **Status:** 🔵 Frozen · Contract: [#1028](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1028) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#942](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/942)
 
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
 

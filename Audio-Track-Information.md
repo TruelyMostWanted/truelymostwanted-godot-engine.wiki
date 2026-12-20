@@ -1,5 +1,10 @@
 # Audio Stream Track Info
 
+> [!IMPORTANT]
+> **VERSION:** [0.2.0](Whats-New-0.2.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#363](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/363) [!372](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/372) [!377](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/377) [!382](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/382)
+
 Every `AudioStream` now carries the track information of its file: title, artist, album, track number, year, genre, a cover image and more, plus the format (sample rate, channels, bitrate, codec). The values come from the tags inside MP3, WAV, Ogg Vorbis and Opus files. With `AudioStream.load_info(path)` you read them without loading the audio, which is what a music library list needs.
 
 To follow along, open the folder `audio-track-information/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/audio-track-information): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`night_drive.png`, `night_drive.wav`, `test/`).

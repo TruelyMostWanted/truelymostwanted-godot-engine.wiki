@@ -1,5 +1,10 @@
 # Packed Array Views
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#670](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/670) [!693](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/693) [!703](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/703) [!705](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/705)
+
 Read a packed array from C# without copying it. `Variant.AsPackedArray<T>()` and 14 engine getters such as `Image.GetDataPacked()` return a `Godot.Collections.PackedArray<T>`, and its `AsReadOnlySpan()` reads the buffer the engine holds. Related: [Data Tables](Data-Tables), [Array Capacity](Array-Capacity).
 
 - C# only. GDScript and GDExtension work on the packed array itself and need no view.

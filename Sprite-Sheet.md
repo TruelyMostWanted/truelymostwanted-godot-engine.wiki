@@ -1,5 +1,10 @@
 # Sprite sheet
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#50](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/50) [#51](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/51) [#211](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/211) [!69](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/69) [!112](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/112) [!113](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/113) and 1 more
+
 `SpriteSheet` is a `Resource` that references one `Texture2D` (the sprite sheet) and maps sprite names to pixel rectangles of any size, instead of one `AtlasTexture` per sprite. `get_region_texture(name)` returns an `AtlasTexture` that stays linked to the atlas: a new texture, a moved region or a renamed region reaches every node that uses it. Sprite sheets are stored as `.tres`, read from and written to JSON, CSV and INI, and TexturePacker JSON sheets (Phaser, PixiJS) can be imported.
 
 Full API: [SpriteSheet](Class-SpriteSheet).

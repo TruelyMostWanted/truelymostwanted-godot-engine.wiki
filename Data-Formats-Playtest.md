@@ -1,5 +1,7 @@
 # Data Formats Playtest
 
+<!-- no version box -->
+
 Playtest of the data formats and their editor docks (tracker #881).
 
 - Date: 2026-12-11. Build `truely-godot-engine` at aabaee26f9 (runs A, B and D used the build just before it, without the SQLite fix pass).

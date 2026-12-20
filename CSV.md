@@ -1,5 +1,10 @@
 # CSV
 
+> [!IMPORTANT]
+> **VERSION:** [0.2.1](Whats-New-0.2.1)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#278](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/278) [#279](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/279) [#346](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/346) and 2 more [!417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/417) [!418](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/418)
+
 *Related: [Data Mapper](Data-Mapper), [Data Layout](Data-Layout), [JSON](JSON), [INI](INI), [Platforms](#platforms).*
 
 The CSV module reads and writes a table: one line is one record. Everything in the file is text; the type comes from the call, never from the file.

@@ -1,5 +1,10 @@
 # WindowSettingsServer
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#243](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/243)
+
 **Inherits:** [SettingsServer](Class-SettingsServer) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Settings server for windows and display: mode, size, screen, V-Sync, content scale and HDR.

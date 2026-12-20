@@ -1,5 +1,10 @@
 # Simple resource formats
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#35](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/35) [!67](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/67)
+
 Teach the engine a new file format with two functions instead of a `ResourceFormatLoader` and a `ResourceFormatSaver` class. After one call per function, `load()`, `ResourceSaver.save()`, the resource cache, `exists()` and background loading work for the new extension like for any built-in format.
 
 <!-- toc -->

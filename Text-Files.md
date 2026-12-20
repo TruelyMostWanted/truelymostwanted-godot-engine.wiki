@@ -1,5 +1,10 @@
 # Text Files
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#609](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/609) [!622](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/622)
+
 *Related: [Text Serialization](Text-Serialization), [JSON](JSON), [INI](INI), [CSV](CSV), [XML](XML), [TOML](TOML), [YAML](YAML), [Platforms](#platforms).*
 
 Read and write plain text files such as `.txt`, `.log` and `.cfg` as resources, and load a data file as a resource with its text and its values.

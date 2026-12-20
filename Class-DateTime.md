@@ -1,6 +1,9 @@
 # DateTime
 
-> **Status:** 🔵 Frozen · Contract: [#997](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/997) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920)
 
 **Inherits:** none, `DateTime` is a Variant type like [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html)
 

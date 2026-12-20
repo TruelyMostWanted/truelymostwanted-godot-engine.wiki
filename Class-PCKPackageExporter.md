@@ -1,5 +1,10 @@
 # PCKPackageExporter
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#86](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/86)
+
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Builds a [PCKPackage](Class-PCKPackage) description into a pack through the export pipeline of an export preset.

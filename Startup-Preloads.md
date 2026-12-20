@@ -1,5 +1,10 @@
 # Startup preloads
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.1](Whats-New-0.3.1)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#9](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/9)
+
 The menu music, the UI font and the icons of the first screen must be in memory before the first scene shows. Put them into a `Preloads` file and list that file in the project setting `filesystem/resources/preloads`: `ResourceDatabase` loads it at game start, before the autoloads, so every script and autoload can call `get_resource()` from its first frame on. Named `FilesManifest`s go into `filesystem/manifests/autoload`; `FilesManifestServer` registers them by name on first use.
 
 You set this up in the **Preloads** tab of the Project Settings. The editor does not preload anything, so a setup that works in the editor is only checked by a run of the game.

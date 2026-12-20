@@ -1,5 +1,10 @@
 # INISerializer
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.3](Whats-New-0.3.3)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#810](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/810) [!886](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/886)
+
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Writes objects and values as INI text or files.

@@ -1,5 +1,10 @@
 # Resource format limits
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#2](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/2) [!42](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/42)
+
 Upstream Godot holds at most 64 resource format loaders and 64 savers; a plugin that adds one more fails, and its file format is silently missing. This engine has no such limit, so projects with many plugins and custom formats keep working.
 
 <!-- toc -->

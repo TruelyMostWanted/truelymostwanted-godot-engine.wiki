@@ -39,9 +39,9 @@ After [Version 0.3.3](Whats-New-0.3.3)
 5\. [Images and video](#images-and-video)<br>
 &emsp;5.1\. [Stream a video into a `DrawableTexture2D`](#stream-a-video-into-a-drawabletexture2d)<br>
 &emsp;5.2\. [Add support for animated PNG (APNG) and GIF](#add-support-for-animated-png-apng-and-gif)<br>
-&emsp;5.3\. [Add `VideoStreamPlaylist` and `VideoStreamTransition`](#add-videostreamplaylist-and-videostreamtransition)<br>
 &emsp;5.3\. [Add recording of GIF and WebM in the editor and at runtime](#add-recording-of-gif-and-webm-in-the-editor-and-at-runtime)<br>
 &emsp;5.4\. [Add info overlays to screenshots (version, date, system info)](#add-info-overlays-to-screenshots-version-date-system-info)<br>
+&emsp;5.5\. [Add `VideoStreamPlaylist` and `VideoStreamTransition`](#add-videostreamplaylist-and-videostreamtransition)<br>
 6\. [2D](#2d)<br>
 &emsp;6.1\. [Add a node that draws thousands of Y-sorted sprites](#add-a-node-that-draws-thousands-of-y-sorted-sprites)<br>
 7\. [TileMaps](#tilemaps)<br>

@@ -1,6 +1,9 @@
 # Dates and Times
 
-> **Status:** 🔵 Frozen · Docs: [#998](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/998) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920)
 
 A `DateTime` holds one moment, such as 24 December 2026 at 18:30. This page builds a guild event: it has a start, a countdown and a menu where the player picks the date. Every name is explained in [[Class-DateTime]], [[Class-DateTimePicker]], [[Class-DateTimePickerButton]] and [[Class-DateTimeDialog]]. For durations, see [[Durations]].
 

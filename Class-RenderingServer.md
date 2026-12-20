@@ -1,5 +1,10 @@
 # RenderingServer
 
+> [!IMPORTANT]
+> **EXTENDED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#24](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/24)
+
 **Inherits:** Object
 
 Draws everything that is visible, with or without nodes. This page lists only what this fork adds for batches. For the other members, see the [Godot class reference](https://docs.godotengine.org/en/stable/classes/class_renderingserver.html).
@@ -21,7 +26,10 @@ Draws everything that is visible, with or without nodes. This page lists only wh
 
 ## Planned changes
 
-> **Status:** 🔵 Frozen · Contract: [#1257](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1257) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#935](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/935)
 
 ### Responsibility
 

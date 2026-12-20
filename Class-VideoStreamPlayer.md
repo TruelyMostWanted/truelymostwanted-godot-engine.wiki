@@ -1,5 +1,10 @@
 # VideoStreamPlayer
 
+> [!IMPORTANT]
+> **EXTENDED IN:** [0.2.0](Whats-New-0.2.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#322](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/322)
+
 **Inherits:** [Control](https://docs.godotengine.org/en/stable/classes/class_control.html) < [CanvasItem](https://docs.godotengine.org/en/stable/classes/class_canvasitem.html) < [Node](Class-Node) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 A control used for video playback.
@@ -77,7 +82,10 @@ Overrides [`VideoStream.subtitle_path`](Class-VideoStream#subtitle_path) of the 
 
 ## Planned changes
 
-> **Status:** 🟡 Planned · Contract: [#1401](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1401) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951)
 
 The player can write its picture into a [DrawableTexture2D](Class-DrawableTexture2D). Controls, sprites and 3D materials that use this texture all show the film. It is decoded once.
 

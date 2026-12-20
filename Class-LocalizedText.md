@@ -1,5 +1,10 @@
 # LocalizedText
 
+> [!IMPORTANT]
+> **VERSION:** [0.2.0](Whats-New-0.2.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#345](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/345)
+
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
 A translated text with inserted values that keeps bound control properties up to date.

@@ -1,5 +1,10 @@
 # TimeServer
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.2](Whats-New-0.3.2)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#790](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/790) [!799](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/799)
+
 **Inherits:** Object
 
 Owns every timer (`Timer` nodes and `TimerInstance`s) and the named clocks they run on.

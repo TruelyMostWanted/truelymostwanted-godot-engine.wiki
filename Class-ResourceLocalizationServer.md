@@ -1,5 +1,10 @@
 # ResourceLocalizationServer
 
+> [!IMPORTANT]
+> **VERSION:** [0.2.0](Whats-New-0.2.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#344](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/344)
+
 **Inherits:** [LocalizationServer](https://docs.godotengine.org/en/stable/classes/class_localizationserver.html)
 
 Loads localized resources (voice, textures, fonts) through `load()` from [ResourceLocalizationCatalog](https://docs.godotengine.org/en/stable/classes/class_resourcelocalizationcatalog.html)s.

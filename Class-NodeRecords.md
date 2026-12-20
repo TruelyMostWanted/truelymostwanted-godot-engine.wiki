@@ -1,5 +1,10 @@
 # NodeRecords
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.3](Whats-New-0.3.3)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#810](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/810) [!883](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/883)
+
 **Inherits:** Object
 
 Saves the nodes of a scene as records and applies records back to them.

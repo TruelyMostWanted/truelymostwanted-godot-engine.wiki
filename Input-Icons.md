@@ -1,5 +1,10 @@
 # Input Icons
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#198](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/198) [!209](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/209)
+
 Button prompts ("Press A to jump") need one icon per key, mouse button, gamepad button and stick direction, and the right gamepad family (Xbox, PlayStation, Nintendo). `InputIconTheme` holds the icons, `InputIconServer` picks the theme for the player's device. The editor's Input Map shows the same icons.
 
 To follow along, open the folder `input-icons/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/input-icons): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`example_icons.tres`).

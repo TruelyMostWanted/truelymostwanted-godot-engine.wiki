@@ -1,5 +1,10 @@
 # AudioCommand
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#75](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/75)
+
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 One action on an [AudioMixerServer](Class-AudioMixerServer) channel, stored as data.
@@ -101,7 +106,10 @@ AudioMixerServer::get_singleton()->execute(forest);
 
 ## Planned changes
 
-> **Status:** 🔵 Frozen · Contract: [#1145](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1145) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#927](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/927)
 
 No new member, and saved files stay as they are. A command can also run on audio players, with [`AudioStreamPlayerServer.execute()`](Class-AudioStreamPlayerServer#execute). `AudioMixerServer.execute()` does the same as before.
 

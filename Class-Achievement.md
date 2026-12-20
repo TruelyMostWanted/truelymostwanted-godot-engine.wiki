@@ -1,5 +1,10 @@
 # Achievement
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#638](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/638) [!657](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/657)
+
 Inherits: Resource
 
 Definition of one achievement: text, icons and the conditions that unlock it. See [Achievements](Achievements) for the guide.

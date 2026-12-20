@@ -1,5 +1,10 @@
 # ShadowSettingsServer
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#243](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/243)
+
 **Inherits:** [SettingsServer](Class-SettingsServer) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Settings server for the shadow atlases (size, bit depth, quadrant subdivisions) and the soft shadow filter quality.

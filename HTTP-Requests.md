@@ -1,5 +1,10 @@
 # HTTP requests
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#100](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/100) [!114](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/114)
+
 Describe a web request once, as a resource, and send it from anywhere with different values: a leaderboard upload, a login, a news feed. An `HTTPRequestTarget` holds the URL, method, query, headers and a typed body with `{name}` placeholders; `HTTPRequest.request_target()` fills them in and sends it, and the answer arrives as an `HTTPResponse`.
 
 <!-- toc -->

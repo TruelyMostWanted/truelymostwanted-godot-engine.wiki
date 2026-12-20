@@ -1,5 +1,10 @@
 # INI
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#73](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/73)
+
 *Related: [Data Mapper](Data-Mapper), [Data Layout](Data-Layout), [JSON](JSON), [CSV](CSV), [Platforms](#errors).*
 
 The INI module (`modules/ini`) reads and writes INI files without a type marker. The caller names the type. An `.ini` file also loads as an [INI](Class-INI) resource ([Text Files](Text-Files)). Every value of it is text; Godot values (`Vector2(1, 2)`) and encrypted files stay with `ConfigFile`.

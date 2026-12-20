@@ -23,7 +23,10 @@ Base class of everything that is drawn in 2D, so of `Node2D` and `Control`. This
 
 ## Planned changes
 
-> **Status:** 🔵 Frozen · Contract: [#1257](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1257) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#935](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/935)
 
 ### Responsibility
 

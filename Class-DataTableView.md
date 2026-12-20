@@ -1,5 +1,10 @@
 # DataTableView
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#551](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/551) [!605](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/605)
+
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 A page of a table file that is too large to load whole.
@@ -113,7 +118,10 @@ The id that a row id of an older generation has now, or `-1` if the row is not i
 
 ## Planned changes
 
-> **Status:** 🔵 Frozen · Contract: [#904](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/904) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#919](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/919)
 
 - **Does:** reads one page of a large CSV, JSON or Parquet file, sorts and filters the whole file.
 - **Does not:** change or save the file. The Tables dock keeps unsaved rows itself, a game uses the serializer.

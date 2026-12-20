@@ -1,6 +1,9 @@
 # AudioStreamTransitionList
 
-> **Status:** 🟡 Planned · Contract: [#1343](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1343) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952)
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 

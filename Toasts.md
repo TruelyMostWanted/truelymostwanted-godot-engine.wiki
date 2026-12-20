@@ -1,6 +1,9 @@
 # Toasts
 
-> **Status:** 🔵 Frozen · Docs: [#1247](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1247) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#939](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/939)
 
 A toast is a short message that goes away by itself, such as "Game saved". `ToastServer` keeps the messages in order, and a `ToastView` in your HUD shows them. This page adds them to a farm game. Every name is explained in [[Class-ToastServer]], [[Class-ToastMessage]] and [[Class-ToastView]].
 

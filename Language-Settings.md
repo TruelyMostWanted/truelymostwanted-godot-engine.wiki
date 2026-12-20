@@ -1,5 +1,10 @@
 # Language Settings
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#17](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/17) [!107](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/107)
+
 The player's language, stored in `user://` and applied to `TranslationServer` before the first frame is drawn. `LanguageSettingsServer` is the [settings server](Settings-Servers) for it.
 
 To follow along, open the folder `language-settings/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/language-settings): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`german_settings.tres`, `hello_de.translation`, `hello_fr.translation`).

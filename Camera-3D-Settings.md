@@ -1,5 +1,10 @@
 # Camera 3D Settings
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#28](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/28) [!167](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/167) [!180](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/180)
+
 The player's field of view, clip planes and the strength of camera shake, head bob and motion blur, stored in `user://` and applied to your player cameras by the `Camera3DSettingsServer` ([settings server](Settings-Servers)).
 
 To follow along, open the folder `camera-3d-settings/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/camera-3d-settings): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`wide_fov_no_bob.tres`).

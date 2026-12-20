@@ -1,5 +1,10 @@
 # Audio files
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#102](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/102) [#103](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/103) [#104](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/104) and 1 more [!116](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/116) [!117](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/117) [!118](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/118) and 1 more
+
 Play music and sounds that the editor never imported: a player's own music folder, sounds of a mod, recordings in `user://`. `load()` reads `.wav`, `.ogg`, `.mp3` and `.opus` files at runtime, and `ResourceSaver.save()` writes WAV files.
 
 To follow along, open the folder `audio-files/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/audio-files): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`imported_tone.mp3`, `imported_tone.ogg`, `imported_tone.wav`, `kept_tone.mp3`, `kept_tone.ogg`, `kept_tone.opus`, `kept_tone.wav`).

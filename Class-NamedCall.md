@@ -1,5 +1,10 @@
 # NamedCall
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#598](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/598) [!603](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/603)
+
 **Inherits:** Resource
 
 One call to a name of the CallableServer, editable in the Inspector.

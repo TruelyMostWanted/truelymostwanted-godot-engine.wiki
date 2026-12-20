@@ -1,5 +1,10 @@
 # DataOperation
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#551](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/551) [!602](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/602)
+
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
 
 One edit of a [DataTable](Class-DataTable) that can be applied, reverted and applied again (undo and redo).

@@ -1,5 +1,10 @@
 # Callable Server
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#598](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/598)
+
 The Callable Server is a singleton (`CallableServer`) that maps names to callables. Code registers a callable under a name, and any other code calls the name without knowing who listens.
 
 <!-- toc -->

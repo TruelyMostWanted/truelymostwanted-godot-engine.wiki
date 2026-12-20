@@ -1,6 +1,9 @@
 # Array
 
-> **Status:** 🔵 Frozen · Contract: [#986](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/986) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797)
 
 **Inherits:** none, `Array` is a Variant type, see [Godot's page](https://docs.godotengine.org/en/stable/classes/class_array.html)
 

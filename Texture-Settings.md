@@ -1,5 +1,10 @@
 # Texture Settings
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#22](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/22) [!166](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/166) [!286](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/286) [!287](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/287) and 4 more
+
 Anisotropic filtering, mipmap bias, decal and projector filters and the 2D texture options: `TextureSettingsServer` stores the player's choice in `user://` and pushes it to the root viewport before the main scene loads. It is one of the [settings servers](Settings-Servers); texture streaming has its own: [Texture Streaming Settings](Texture-Streaming-Settings).
 
 To follow along, open the folder `texture-settings/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/texture-settings): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`pixel_art_textures.tres`).

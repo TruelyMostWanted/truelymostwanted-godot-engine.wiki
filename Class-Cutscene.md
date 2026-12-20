@@ -1,5 +1,10 @@
 # Cutscene
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#486](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/486) [!516](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/516)
+
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Describes a linear, skippable sequence: an animation of the current scene, an animation of a scene instanced for it, or a pre-rendered video.

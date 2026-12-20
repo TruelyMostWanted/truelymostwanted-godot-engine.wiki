@@ -1,5 +1,10 @@
 # WebM video
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#196](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/196) [#200](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/200) [#201](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/201) [!204](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/204) [!205](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/205)
+
 Play `.webm` videos with VP9 or VP8 video and Opus or Vorbis audio, including videos with an alpha channel (transparency). Carried from the upstream Godot pull request [#119299](https://github.com/godotengine/godot/pull/119299). **Experimental** (as upstream).
 
 To follow along, open the folder `webm-video/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/webm-video): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`testsrc.webm`, `testsrc_alpha.webm`, `vp8_alpha.webm`, `vp8_vorbis.webm`).

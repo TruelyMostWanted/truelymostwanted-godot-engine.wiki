@@ -1,5 +1,10 @@
 # TileMapLayer
 
+> [!IMPORTANT]
+> **EXTENDED IN:** [0.1.0](Whats-New-0.1.0), [0.3.0](Whats-New-0.3.0), [0.3.2](Whats-New-0.3.2)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#228](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/228) [#785](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/785) [!232](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/232) [!618](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/618) [!793](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/793)
+
 **Inherits:** [Node2D](https://docs.godotengine.org/en/stable/classes/class_node2d.html) < [CanvasItem](https://docs.godotengine.org/en/stable/classes/class_canvasitem.html) < [Node](https://docs.godotengine.org/en/stable/classes/class_node.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Node for 2D tile-based maps.
@@ -49,7 +54,10 @@ On a Y-sorted layer, `rendering_quadrant_size` splits the rows by x into pieces 
 
 ## Planned changes
 
-> **Status:** 🔵 Frozen · Contract: [#1012](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1012) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#786](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/786)
 
 Several layers can show the same cells. See the guide [Shared Tile Cells](Shared-Tile-Cells).
 

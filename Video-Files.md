@@ -1,5 +1,10 @@
 # Video files
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#105](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/105) [!119](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/119) [!210](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/210)
+
 Play Ogg Theora videos (`.ogv`) from any folder: intro videos in `res://`, cutscenes a mod ships, or videos downloaded to `user://`. `load()` returns a `VideoStreamTheora` for every path.
 
 WebM videos (`.webm`, VP9 with Opus or Vorbis audio, transparent video) load the same way as `VideoStreamWebm`; see [WebM Video](WebM-Video#load-at-runtime).

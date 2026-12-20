@@ -1,5 +1,10 @@
 # ImageSaveOptions
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#101](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/101)
+
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Encoder options for saving an [ImageTexture](https://docs.godotengine.org/en/stable/classes/class_imagetexture.html) or an [Image](https://docs.godotengine.org/en/stable/classes/class_image.html) to an image file with [`ResourceSaver.save()`](Class-ResourceSaver#save).

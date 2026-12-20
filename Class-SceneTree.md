@@ -1,5 +1,10 @@
 # SceneTree
 
+> [!IMPORTANT]
+> **EXTENDED IN:** [0.2.2](Whats-New-0.2.2)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#399](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/399) [!432](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/432)
+
 **Inherits:** [MainLoop](https://docs.godotengine.org/en/stable/classes/class_mainloop.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Manages the game loop via a hierarchy of nodes.
@@ -26,7 +31,10 @@ This engine adds [`change_scene_with_transition()`](#change_scene_with_transitio
 
 ## Planned changes
 
-> **Status:** 🔵 Frozen · Contract: [#1087](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1087) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922)
 
 The tree lists its nodes by tag. The tags themselves are on [Node](Class-Node#node_tags). See the guide [Node Tags](Node-Tags).
 

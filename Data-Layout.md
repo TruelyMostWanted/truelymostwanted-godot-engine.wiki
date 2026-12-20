@@ -1,5 +1,10 @@
 # Data Layout
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.3](Whats-New-0.3.3)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#810](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/810) [!882](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/882) [!891](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/891)
+
 A `DataLayout` holds the names and types of one record: no defaults, no rules. Formats without types (CSV, INI, XML) and the data docks use it. Replaces `DataTableSchema`. Related: [[Data-Mapper]], [[Class-DataLayout]], [[Class-DataLayoutColumn]].
 
 <!-- toc -->

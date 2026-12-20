@@ -1,6 +1,9 @@
 # NamedEvent
 
-> **Status:** 🟡 Planned · Contract: [#1379](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1379) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#1239](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1239)
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 

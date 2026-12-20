@@ -1,5 +1,10 @@
 # TextureStreamingSettings
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#243](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/243)
+
 **Inherits:** [Settings](Class-Settings) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Settings resource of [TextureStreamingSettingsServer](Class-TextureStreamingSettingsServer): texture streaming and its VRAM budget.

@@ -1,5 +1,10 @@
 # HTTP Server
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#671](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/671) [!698](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/698) [!726](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/726)
+
 What it is in one or two sentences. [HTTPServer] answers HTTP/1.0 and HTTP/1.1 requests, plain or over TLS (HTTPS), on one port, polled by the engine every frame, so a game can receive an OAuth callback or serve a small local tool API without a poll loop. Related: [[Class-HTTPServer]], [[Class-HTTPServerRequest]], [[Class-HTTPServerResponse]].
 
 <!-- toc -->

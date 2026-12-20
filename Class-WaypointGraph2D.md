@@ -1,6 +1,9 @@
 # WaypointGraph2D
 
-> **Status:** 🔵 Frozen · Contract: [#1231](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1231) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#933](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/933)
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
 

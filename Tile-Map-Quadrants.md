@@ -1,5 +1,10 @@
 # Tile map quadrants
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#613](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/613)
+
 A large `TileMapLayer` groups its cells into quadrants: one set of canvas items per rendering quadrant (`rendering_quadrant_size`, 16 cells) and one set of physics bodies per physics quadrant (`physics_quadrant_size`, 16 cells). You can turn a single quadrant off. A rendering quadrant that is off is not drawn and the 2D renderer skips it at once. A physics quadrant that is off does not collide. The cells stay, and so do navigation and `TileMapPathGraph`, so pathfinding and simulation keep running outside the screen.
 
 ![Disabled quadrants tinted in the TileMap editor](images/Tile-Map-Quadrants/2_tilemap_editor.png)

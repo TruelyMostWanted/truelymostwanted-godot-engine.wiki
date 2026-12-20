@@ -1,6 +1,9 @@
 # Responsive Layouts
 
-> **Status:** 🟡 Planned · Docs: [#1344](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1344) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#962](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/962)
 
 One menu for every screen: a row on a desktop, a column on a phone, and nothing under the notch. This page builds a title screen with four buttons, and an inventory with one container inside another. Every name is explained in [[Class-ResponsiveContainer]], [[Class-ResponsiveRule]] and [[Class-SafeAreaContainer]].
 

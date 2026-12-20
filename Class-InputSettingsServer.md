@@ -1,5 +1,10 @@
 # InputSettingsServer
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#19](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/19)
+
 **Inherits:** [SettingsServer](Class-SettingsServer) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Settings server for input: sensitivity and inversion per device, deadzone, vibration, toggle actions and the input options of the engine.

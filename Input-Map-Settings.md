@@ -1,5 +1,10 @@
 # Input Map Settings
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#18](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/18) [#172](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/172) [#191](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/191) [!131](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/131) [!175](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/175) [!179](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/179) and 2 more
+
 The player's key, mouse and gamepad bindings, stored in `user://` and applied to the `InputMap` before the first scene runs. `InputMapSettingsServer` is the [settings server](Settings-Servers) for them; sensitivity, inversion and vibration are [Input Settings](Input-Settings).
 
 A ready-made action menu: `InputActionOptionButton` in [Device Option Buttons](Device-Option-Buttons).

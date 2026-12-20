@@ -1,5 +1,10 @@
 # StreamingAssetsExportPlugin
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#89](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/89)
+
 **Inherits:** [EditorExportPlugin](https://docs.godotengine.org/en/stable/classes/class_editorexportplugin.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Built-in export plugin that ships the streaming assets folder with an export.

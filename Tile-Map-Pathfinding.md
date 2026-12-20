@@ -1,5 +1,10 @@
 # Tile Map Pathfinding
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#282](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/282) [#283](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/283) [!309](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/309) [!310](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/310) [!326](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/326)
+
 Find paths on a `TileMapLayer` without writing a graph yourself. `TileMapPathGraph` builds the pathfinding graph from the painted cells: neighbors follow the tile shape, walls and costs come from custom data that you paint in the TileSet editor, and a changed cell is updated on its own instead of rebuilding the whole map. It works on square, isometric, half-offset and hexagon maps.
 
 <!-- toc -->

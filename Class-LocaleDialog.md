@@ -1,5 +1,10 @@
 # LocaleDialog
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.2](Whats-New-0.3.2)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#789](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/789) [!796](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/796)
+
 **Inherits:** [ConfirmationDialog](https://docs.godotengine.org/en/stable/classes/class_confirmationdialog.html) < [AcceptDialog](https://docs.godotengine.org/en/stable/classes/class_acceptdialog.html) < [Window](https://docs.godotengine.org/en/stable/classes/class_window.html) < [Viewport](https://docs.godotengine.org/en/stable/classes/class_viewport.html) < [Node](Class-Node) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 A dialog with a [LocalePicker](Class-LocalePicker) to pick a locale.

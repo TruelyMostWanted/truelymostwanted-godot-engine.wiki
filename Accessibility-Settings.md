@@ -1,5 +1,10 @@
 # Accessibility Settings
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#27](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/27) [!170](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/170)
+
 Larger UI and text, high contrast, spoken menus and less motion, stored in `user://` and applied before the first menu is shown. `AccessibilitySettingsServer` is the [settings server](Settings-Servers) for them.
 
 To follow along, open the folder `accessibility-settings/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/accessibility-settings): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`large_text_settings.tres`, `yellow_on_dark_scheme.tres`).

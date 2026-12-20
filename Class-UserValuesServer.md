@@ -1,5 +1,10 @@
 # UserValuesServer
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.1](Whats-New-0.3.1)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#759](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/759) [!776](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/776)
+
 Inherits: Object
 
 Engine singleton that keeps small values of a game between runs, like "tutorial seen" or the last save slot. See [User Values](User-Values) for the guide.

@@ -1,5 +1,10 @@
 # Path prefixes
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#3](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/3) [#87](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/87) [#33](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/33) [!43](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/43) [!61](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/61) [!106](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/106)
+
 Use short prefixes such as `mods://`, `exec://` or `appdata://` in every file path, the way you use `res://` and `user://`. A prefix stands for a folder (or your own logic) and can point somewhere else on each platform, so the game code stays the same everywhere. Paths that come from mods or players can be checked against path traversal before they are opened.
 
 <!-- toc -->

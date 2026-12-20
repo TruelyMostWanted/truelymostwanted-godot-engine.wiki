@@ -1,6 +1,9 @@
 # Tween Transitions
 
-> **Status:** 🟡 Planned · Docs: [#1392](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1392) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#963](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963)
 
 A tween can run a whole transition as one of its steps: the picture goes dark, the next scene loads, the picture comes back, and then the next step starts. This page does it for a player who leaves a house and for stairs inside of it. Every name is explained in [[Class-Tween]] and [[Class-TransitionScreenTweener]].
 

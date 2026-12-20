@@ -1,5 +1,10 @@
 # Markdown Files
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#617](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/617)
+
 Read and write `.md` files as resources, with an outline of the headings, live checks and a BBCode view.
 
 **Red thread:** load the `.md` with `load()`, read `get_sections()`, edit the outline with the section methods, `validate()` it, and show it with `to_bbcode()`.

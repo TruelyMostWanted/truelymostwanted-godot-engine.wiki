@@ -1,5 +1,10 @@
 # ViewportServer
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#251](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/251)
+
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 A registry of every [Viewport](https://docs.godotengine.org/en/stable/classes/class_viewport.html) and [Window](https://docs.godotengine.org/en/stable/classes/class_window.html) in the scene tree.

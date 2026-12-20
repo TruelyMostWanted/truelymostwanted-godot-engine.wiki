@@ -1,5 +1,10 @@
 # CommandConsole
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#639](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/639) [!655](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/655)
+
 Inherits: Control
 
 An in-app console with an input line, a log, history and completion, built on `CommandServer`. See [Commands](Commands) for the guide.

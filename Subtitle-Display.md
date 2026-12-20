@@ -1,5 +1,10 @@
 # Subtitle display
 
+> [!IMPORTANT]
+> **VERSION:** [0.2.2](Whats-New-0.2.2)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#323](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/323) [#324](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/324) [!430](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/430)
+
 Show subtitles on screen with one node. `SubtitleLabel` shows the lines of a `SubtitlePlayer`, with speaker names and colors, and follows the player's accessibility settings (on or off, text size) by itself.
 
 To follow along, open the folder `subtitle-display/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/subtitle-display): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order.

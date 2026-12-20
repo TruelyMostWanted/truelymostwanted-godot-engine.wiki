@@ -1,5 +1,10 @@
 # BinaryRecordWriter
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.3](Whats-New-0.3.3)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#810](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/810) [!890](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/890)
+
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Writes records into a binary layout file.
@@ -44,7 +49,10 @@ writer.Close();
 
 ## Planned changes
 
-> **Status:** 🔵 Frozen · Contract: [#1106](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1106) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)
 
 - **Does:** writes records step by step, in the order the layout names. Overwrites single values of a file that exists.
 - **Does not:** choose the order. That is `order` of [BinaryLayout](Class-BinaryLayout#planned-changes).

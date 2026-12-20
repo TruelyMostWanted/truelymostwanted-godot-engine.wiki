@@ -1,5 +1,10 @@
 # ProgressBarServer
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#285](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/285)
+
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 A server for many world-space progress bars, such as health bars over units.

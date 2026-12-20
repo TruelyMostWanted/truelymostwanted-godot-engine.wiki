@@ -1,5 +1,10 @@
 # SettingsServer
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#15](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/15)
+
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Base class of the settings servers: one domain of player settings (audio, video, language, game options, ...) that is loaded, applied and saved.

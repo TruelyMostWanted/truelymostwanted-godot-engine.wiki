@@ -1,5 +1,10 @@
 # SystemFont
 
+> [!IMPORTANT]
+> **EXTENDED IN:** [0.2.0](Whats-New-0.2.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#365](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/365)
+
 **Inherits:** [Font](https://docs.godotengine.org/en/stable/classes/class_font.html)
 
 A font loaded from a system font. Falls back to a default theme font if not implemented on the host OS.

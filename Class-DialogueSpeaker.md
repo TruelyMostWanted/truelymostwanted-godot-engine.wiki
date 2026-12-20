@@ -1,5 +1,10 @@
 # DialogueSpeaker
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#483](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/483) [!496](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/496)
+
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Who speaks a dialogue line or a subtitle: name, portrait, color and text-to-speech voice.

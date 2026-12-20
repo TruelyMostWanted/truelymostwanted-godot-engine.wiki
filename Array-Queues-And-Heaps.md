@@ -1,6 +1,9 @@
 # Queues and heaps with Array
 
-> **Status:** 🔵 Frozen · Docs: [#989](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/989) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797)
 
 An `Array` can be a waiting line, a priority queue or a sorted list. This page builds a small battle with all three: enemies wait at the gate, the unit with the smallest time acts next, and the best scores stay in order. Every name is explained in [[Class-Array]].
 

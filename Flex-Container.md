@@ -1,5 +1,10 @@
 # Flex container
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#473](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/473)
+
 Lay out buttons, cards or panels in a row or column that wraps, distributes its spacing, and grows and shrinks its children, like a CSS flexbox. `FlexContainer` puts the parts that Godot spreads over `HBoxContainer`, `HFlowContainer` and size flags into one container.
 
 ```

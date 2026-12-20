@@ -1,5 +1,10 @@
 # AudioMixerServer
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#74](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/74)
+
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Server for global audio channels with queues, fades and cross-fades.

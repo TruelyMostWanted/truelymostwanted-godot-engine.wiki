@@ -1,5 +1,10 @@
 # TileSet Coordinate Axes
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#228](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/228) [!232](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/232) [!246](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/246) [!294](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/294)
+
 Choose in which direction the cell coordinates of a tile map count: swap X and Y, or reverse X or Y. The tiles stay where they are; only the numbering changes. An isometric map can count X towards the bottom right and Y towards the top right, a square map can count Y upwards. It works for every tile shape and layout.
 
 To follow along, open the folder `tileset-coordinate-axes/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/tileset-coordinate-axes): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`axis_tiles_isometric.png`, `axis_tiles_square.png`, `isometric_diagonal_axes.tres`, `legacy_coordinate_axes.tres`, `square_y_up.tres`). The scenes `scenes/isometric_axes_demo.tscn` and `scenes/square_y_up_demo.tscn` belong to the examples too.

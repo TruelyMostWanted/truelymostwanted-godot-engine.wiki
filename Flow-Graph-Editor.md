@@ -1,5 +1,10 @@
 # Flow graph editor
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#257](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/257) [!315](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/315) [!328](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/328)
+
 Edit a [FlowGraph](Class-FlowGraph) visually in the **FlowGraph** dock at the bottom of the editor, the way you edit a VisualShader or an AnimationTree: add nodes, drag connections between typed ports, group nodes in frames and type node properties right in the graph. Every change can be undone. What a graph is and how it runs is in [Flow Graphs](Flow-Graphs) and [Flow Graph Playback](Flow-Graph-Playback).
 
 *Flow graph series:* [Flow Graphs](Flow-Graphs) > **Flow Graph Editor** > [Flow Graph Playback](Flow-Graph-Playback) > [Dialogue Graphs](Dialogue-Graphs) > [Flow Graph Formats](Flow-Graph-Formats) > [Flow Graph Debugger](Flow-Graph-Debugger)

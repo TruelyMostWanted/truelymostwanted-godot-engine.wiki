@@ -1,5 +1,10 @@
 # Audio Waveform
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.1](Whats-New-0.3.1)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#749](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/749) [!773](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/773)
+
 Show the waveform of a sound in a game or a tool: a music player, a voice-line review tool, a rhythm game seek bar.
 
 - `AudioWaveform` is a `Control` that draws the waveform of an `AudioStream` or of the stream of an `AudioStreamPlayer` (2D, 3D).

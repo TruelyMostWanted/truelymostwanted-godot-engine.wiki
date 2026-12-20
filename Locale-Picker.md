@@ -1,5 +1,10 @@
 # Locale Picker
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.2](Whats-New-0.3.2)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#789](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/789) [!796](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/796)
+
 `LocalePicker` lets the player choose a language and a country: a filter field above a list of languages and a list of countries. `LocaleDialog` puts the same picker into a window. The picker only reports the choice; you decide what to do with it (see [Locale-Channels](Locale-Channels) and [Locale-Option-Button](Locale-Option-Button) for setting the language).
 
 > Screenshot 1: `LocalePicker` in a game scene, with a language selected and the country list showing its countries.

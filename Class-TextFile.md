@@ -1,5 +1,10 @@
 # TextFile
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#609](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/609) [!622](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/622)
+
 **Inherits:** `Resource`
 
 **Inherited By:** TextDataFile

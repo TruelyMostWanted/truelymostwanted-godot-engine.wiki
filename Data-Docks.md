@@ -1,5 +1,10 @@
 # Data docks
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#437](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/437) [#436](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/436) [!518](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/518)
+
 *Related: [Data Files: View Mode And Edit Mode](Data-Files-View-And-Edit-Mode), [SQLite Database Dock](SQLite-Database-Dock), [Serialize As And Deserialize From](Serialize-As-And-Deserialize-From), [Data Layout](Data-Layout), [Platforms](#platforms).*
 
 You keep your units in `units.csv` and your levels in `levels.json`. Two docks show these files as tables and as trees, and edit them. A third dock opens SQLite databases. Version label of this build: `Truely 0.3.3 (Godot 4.8.0-stable-dotnet)`.

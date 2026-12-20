@@ -1,5 +1,10 @@
 # HTTPServer
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#671](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/671) [!698](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/698)
+
 **Inherits:** RefCounted < Object
 
 A small HTTP server for HTTP and HTTPS, polled by the engine every frame.

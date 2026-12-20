@@ -1,5 +1,10 @@
 # Container Separation
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#472](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/472)
+
 The space between the children of a container is a theme constant, so in code you had to write `add_theme_constant_override("separation", 12)`. The containers now have properties for it: `separation`, `h_separation`, `v_separation` and, on `MarginContainer`, `margin_left`, `margin_top`, `margin_right` and `margin_bottom`. They show up in the Inspector and work in the editor, in scripts and in animations.
 
 <!-- toc -->

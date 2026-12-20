@@ -1,5 +1,10 @@
 # PCK packages
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#10](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/10) [#83](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/83) [#84](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/84) and 2 more [!63](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/63) [!109](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/109) [!126](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/126) and 4 more
+
 Mods, DLC, patches and level editors all work with `.pck` files. `PCKPackageServer` opens a pack and lists its files without mounting it, reads and verifies single files, builds and extracts packs, and mounts and unmounts them while the game runs. A `PCKPackage` is a resource, so a pack can also be described as a `.tres`, edited in the PCK Package dock and built later.
 
 <!-- toc -->

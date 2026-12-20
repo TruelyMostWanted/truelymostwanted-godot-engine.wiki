@@ -1,5 +1,10 @@
 # Data Files: View Mode and Edit Mode
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.3](Whats-New-0.3.3)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#810](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/810) [!906](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/906)
+
 You have `config.json` open in the script editor and the Tables dock next to it. Who is allowed to change the file now, the text or the dock? A switch decides: **View Mode** or **Edit Mode**. Version 0.3.3, issue [#871](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/871).
 
 <!-- toc -->

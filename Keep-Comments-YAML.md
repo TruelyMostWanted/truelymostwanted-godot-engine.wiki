@@ -1,5 +1,7 @@
 # Keep Comments When Writing YAML
 
+<!-- no version box -->
+
 The `YAML` resource and its editor adapter are removed by #853. Comments are kept by the named write of `YAMLWriter`: the other top entries of the file are copied line by line with their `#` comments, and the entry of that name is replaced in place. Related: [YAML](YAML), [YAMLWriter](Class-YAMLWriter).
 
 <!-- toc -->

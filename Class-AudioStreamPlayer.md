@@ -1,5 +1,10 @@
 # AudioStreamPlayer
 
+> [!IMPORTANT]
+> **EXTENDED IN:** [0.2.0](Whats-New-0.2.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#362](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/362) [#322](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/322)
+
 **Inherits:** [Node](Class-Node)
 
 A node for audio playback.
@@ -94,7 +99,10 @@ music->fade_in(2.0f);
 
 ## Planned changes
 
-> **Status:** 🟡 Planned · Contract: [#1343](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1343) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952)
 
 The player can change to another stream as an [AudioStreamTransition](Class-AudioStreamTransition) describes it. It finds the transition in its own list or in the list of the project. The tracks of an [AudioStreamPlaylist](Class-AudioStreamPlaylist#planned-changes) use the same lists. `play()`, `crossfade_to()` and all other members stay as they are. Guide: [Stream transitions](Stream-Transitions).
 

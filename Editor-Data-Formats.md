@@ -1,5 +1,10 @@
 # Editor Data Formats
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.3](Whats-New-0.3.3)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#810](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/810) [!882](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/882)
+
 `EditorDataFormat` is what a data file module registers in the editor; `EditorDataFormats` is the list. Docks and menus (Serialize As, Deserialize From, the data docks) use only these classes and never name a concrete format. Editor only. Related: [[Data-Mapper]], [[Data-Layout]], [[Class-EditorDataFormat]], [[Class-EditorDataFormats]].
 
 <!-- toc -->

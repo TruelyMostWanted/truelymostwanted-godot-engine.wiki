@@ -1,5 +1,10 @@
 # Flow graph formats
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#258](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/258) [!318](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/318)
+
 Save and load a [FlowGraph](Class-FlowGraph) as readable text: as a Mermaid flowchart (`.mmd`), which renders on GitHub and in many tools, or with the text formats of `ResourceTextSerializer` (JSON, YAML, TOML) for full data. Exported projects get binary `.res` files, so nothing is parsed at load time.
 
 *Flow graph series:* [Flow Graphs](Flow-Graphs) > [Flow Graph Editor](Flow-Graph-Editor) > [Flow Graph Playback](Flow-Graph-Playback) > [Dialogue Graphs](Dialogue-Graphs) > **Flow Graph Formats** > [Flow Graph Debugger](Flow-Graph-Debugger)

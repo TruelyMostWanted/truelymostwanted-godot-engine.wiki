@@ -1,6 +1,9 @@
 # Node Tags
 
-> **Status:** 🔵 Frozen · Docs: [#1088](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1088) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922)
 
 A node can carry up to 64 named tags, such as enemy, flying or boss. One check asks for several tags at once, and you pick them in the inspector. This page builds a fire tower that shoots at flying or burning enemies, but never at a boss. Every name is explained in [[Class-Node]] and [[Class-SceneTree]].
 

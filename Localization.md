@@ -1,5 +1,10 @@
 # Localization
 
+> [!IMPORTANT]
+> **VERSION:** [0.2.0](Whats-New-0.2.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#341](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/341) [#343](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/343) [#344](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/344) [!350](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/350) [!351](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/351) [!355](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/355)
+
 Localization in this engine is split into data and servers: catalogs hold the texts and files per locale, `TextLocalizationServer` picks the text for the player's language, and `TextInsertionServer` fills in values like the player's name. This page shows what each piece does and how to move an existing project over. The guides use one example throughout: a small game UI with `menu.play`, `menu.quit`, an NPC greeting `Greetings, {player_name}!`, a plural `enemy.count` and a mod that adds French.
 
 <!-- toc -->

@@ -1,6 +1,9 @@
 # Color-Tokens
 
-> **Status:** 🔵 Frozen · Docs: [#1271](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1271) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#938](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/938)
 
 A color token is a name such as `ink` with a color for light, dark and high contrast. This page builds a map with a menu: the map is drawn in a script, the trees are a MultiMesh, the river is a shader. One click of the player turns all of it dark. Every name is explained in [[Class-ColorTokens]], [[Class-ColorTokenServer]] and [[Class-ColorTokenTheme]].
 

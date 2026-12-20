@@ -1,5 +1,10 @@
 # SQLite
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#252](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/252) [#292](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/292) [#293](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/293) [!275](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/275) [!304](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/304) [!305](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/305)
+
 `SQLiteDatabase` opens an SQLite 3 database file and runs SQL on it: save games, inventories, caches, search indexes. `SQLiteStatement` is a prepared statement that is bound and run many times. `.db` files are resources: load them, list their tables and columns, see them in the Inspector and edit their rows in the editor. All file access goes through `FileAccess`, so databases work in `user://`, in absolute paths, read-only in `res://` and in PCK files, and on the Web.
 
 <!-- toc -->

@@ -1,5 +1,10 @@
 # 2D rendering performance
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#620](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/620) [!625](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/625)
+
 The 2D renderer skips work for canvas items that are off screen. Nothing has to be turned on; this page explains what is skipped, so you can build scenes that profit from it. Issue: [#620](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/620).
 
 <!-- toc -->

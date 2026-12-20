@@ -1,6 +1,9 @@
 # Bit-Flags
 
-> **Status:** 🔵 Frozen · Docs: [#1082](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1082) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#946](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/946)
 
 A `BitmaskEdit` lets the player switch several things on and off that your game keeps as one number. This page builds the menu of a tower: the player chooses whether it attacks walkers, flyers, swimmers or bosses. Every name is explained in [[Class-BitmaskEdit]].
 

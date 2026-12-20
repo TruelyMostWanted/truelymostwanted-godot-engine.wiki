@@ -1,5 +1,10 @@
 # AudioWaveform
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.1](Whats-New-0.3.1)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#749](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/749) [!773](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/773)
+
 Inherits: `Control`
 
 A control that draws the waveform of an `AudioStream` or of an audio player. Guide: [Audio Waveform](Audio-Waveform).

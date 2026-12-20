@@ -1,5 +1,10 @@
 # StatisticsServer
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#638](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/638) [!654](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/654)
+
 Inherits: Object
 
 Engine singleton that holds, changes and saves the values of the statistics of the loaded `Statistics` resources. See [Statistics](Statistics) for the guide.

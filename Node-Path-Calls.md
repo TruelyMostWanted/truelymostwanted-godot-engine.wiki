@@ -1,5 +1,10 @@
 # Node Path Calls
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.3](Whats-New-0.3.3)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#810](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/810)
+
 *Related: [Node records](Node-Records).*
 
 `Node` has seven new calls for paths. They are the reverse of `get_path_to()`. The anchor is the root of the tree, the nearest `Window` or the nearest `Viewport`. The node itself counts as its own anchor.

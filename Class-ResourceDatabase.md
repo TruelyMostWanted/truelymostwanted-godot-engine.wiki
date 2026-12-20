@@ -1,5 +1,10 @@
 # ResourceDatabase
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#9](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/9)
+
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Keeps resources in memory and finds them by path, key, type or pattern.

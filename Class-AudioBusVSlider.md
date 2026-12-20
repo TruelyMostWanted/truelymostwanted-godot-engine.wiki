@@ -1,5 +1,10 @@
 # AudioBusVSlider
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.1](Whats-New-0.3.1)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#754](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/754) [!778](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/778)
+
 Inherits: `VSlider`
 
 A vertical slider that sets the volume of one audio bus. Guide: [Audio Bus Slider](Audio-Bus-Slider).

@@ -1,5 +1,10 @@
 # Flow graph playback
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#256](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/256) [!314](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/314)
+
 Run a [FlowGraph](Class-FlowGraph): [FlowGraphPlayback](Class-FlowGraphPlayback) walks the graph node by node, [FlowGraphPlayer](Class-FlowGraphPlayer) plays it in the scene tree. Dialogues, quests, tutorials and scripted sequences run, wait for input, offer choices, change variables and can be saved and restored. The data model (building and validating graphs) is in [Flow Graphs](Flow-Graphs), editing in the [Flow Graph Editor](Flow-Graph-Editor).
 
 *Flow graph series:* [Flow Graphs](Flow-Graphs) > [Flow Graph Editor](Flow-Graph-Editor) > **Flow Graph Playback** > [Dialogue Graphs](Dialogue-Graphs) > [Flow Graph Formats](Flow-Graph-Formats) > [Flow Graph Debugger](Flow-Graph-Debugger)

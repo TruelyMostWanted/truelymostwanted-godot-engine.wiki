@@ -1,5 +1,10 @@
 # CSVDeserializer
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.3](Whats-New-0.3.3)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#810](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/810) [!885](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/885)
+
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Turns CSV text and files into typed values.

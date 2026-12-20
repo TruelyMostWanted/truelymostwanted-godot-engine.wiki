@@ -1,5 +1,10 @@
 # Time
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.2](Whats-New-0.3.2)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#790](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/790) [!799](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/799)
+
 Time in your game: real time, session time, play time and an in-game clock, all on one server (`TimeServer`). Timers run on these clocks too. Related: [[Class-TimeServer]], [[Class-Clock]], [[Class-ClockLabel]], [[Class-Timer]], [[Timers]] (moved here).
 
 <!-- toc -->

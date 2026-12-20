@@ -1,6 +1,9 @@
 # @GlobalScope
 
-> **Status:** 🔵 Frozen · Contract: [#1159](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1159) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923)
 
 **Inherits:** none, global names of the engine
 

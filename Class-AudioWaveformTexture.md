@@ -1,5 +1,10 @@
 # AudioWaveformTexture
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.1](Whats-New-0.3.1)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#749](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/749) [!773](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/773)
+
 Inherits: `Texture2D`
 
 A texture that shows the waveform of an `AudioStream`, like `NoiseTexture2D`. Guide: [Audio Waveform](Audio-Waveform#showing-the-waveform-as-a-texture).

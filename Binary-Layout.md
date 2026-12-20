@@ -1,5 +1,10 @@
 # Binary Layout
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.3](Whats-New-0.3.3)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#810](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/810) [!882](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/882) [!891](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/891)
+
 *Related: [Data Mapper](Data-Mapper), [Data Layout](Data-Layout), [CSV](CSV), [Platforms](#platforms).*
 
 The binary layout module reads and writes fixed-size records. The file holds only the values: no header, no names, no types, no type marker. The bytes of one record are described by a `BinaryLayout`, which you pass to every call.

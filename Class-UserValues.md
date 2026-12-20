@@ -1,5 +1,10 @@
 # UserValues
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.1](Whats-New-0.3.1)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#759](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/759) [!776](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/776)
+
 Inherits: Resource
 
 A copy of the small values a game keeps between runs. See [User Values](User-Values) for the guide.

@@ -1,5 +1,10 @@
 # LoadingScreen
 
+> [!IMPORTANT]
+> **VERSION:** [0.2.2](Whats-New-0.2.2)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#399](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/399) [!432](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/432)
+
 **Inherits:** [TransitionScreen](Class-TransitionScreen) < [CanvasLayer](https://docs.godotengine.org/en/stable/classes/class_canvaslayer.html) < [Node](Class-Node) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 A [TransitionScreen](Class-TransitionScreen) that rotates tips while the next scene loads.

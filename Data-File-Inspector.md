@@ -1,5 +1,10 @@
 # Data File Inspector
 
+> [!IMPORTANT]
+> **VERSION:** [0.2.0](Whats-New-0.2.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#361](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/361) [!366](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/366)
+
 Click a data file (`.csv`, `.tsv`, `.json`, `.yaml`, `.yml`, `.toml`, `.ini`, `.cfg`, `.xml`) in the FileSystem dock and the Inspector shows a read-only summary: the format and the row count, such as `JSON: 2 rows`. A file that cannot be parsed shows the parse error instead. The Inspector has no tree, table, search or Validate button; browse and edit the data in the docks ([Data Tree and Data Table](Data-Docks), [Database](Data-Docks#databases)).
 
 The examples use `json/resources/enemies.json` and `csv/resources/units.csv` (under `minimal-test-projects/`) of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/guides), and `broken.json` from its folder [`data-file-inspector`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/data-file-inspector).

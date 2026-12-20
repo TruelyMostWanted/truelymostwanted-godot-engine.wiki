@@ -1,5 +1,10 @@
 # SaveRequest
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#668](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/668) [!701](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/701)
+
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 One resource save that writes its file on a thread.

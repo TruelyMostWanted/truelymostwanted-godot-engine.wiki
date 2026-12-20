@@ -1,5 +1,10 @@
 # Loader index
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#34](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/34) [#53](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/53) [!54](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/54) [!81](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/81)
+
 To load a file, `ResourceLoader` has to find the loader that recognizes the path. Upstream Godot asks every loader in turn; this engine looks the extension up in an index and asks only the loaders registered for it. Loading gets faster as more loaders are registered, and nothing changes for your code.
 
 <!-- toc -->

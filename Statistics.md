@@ -1,5 +1,10 @@
 # Statistics
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#638](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/638) [!660](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/660)
+
 Games count things: kills, play time, distance, coins collected.
 Achievements, save files and HUD labels read these numbers.
 `StatisticsServer` keeps the values, saves them and reports every change, so the game does not need its own counters.

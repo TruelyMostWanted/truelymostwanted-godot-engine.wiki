@@ -1,5 +1,10 @@
 # Serialize As and Deserialize From
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.3](Whats-New-0.3.3)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#810](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/810) [!906](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/906)
+
 You built a list of items in the Inspector and want it as a file for your team, or as a table in a database. Right-click it. Version 0.3.3, issue [#868](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/868).
 
 <!-- toc -->

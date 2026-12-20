@@ -1,6 +1,9 @@
 # Stream Transitions
 
-> **Status:** 🟡 Planned · Docs: [#1345](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1345) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952)
 
 An `AudioStreamTransition` says how one stream turns into the next: at once, both together, or one after the other. This page uses it for an arena, where calm music turns into fight music. Then it puts all transitions of the game into one list, which also works for playlists. Every name is explained in [[Class-AudioStreamTransition]], [[Class-AudioStreamTransitionRule]], [[Class-AudioStreamTransitionList]] and [[Class-AudioStreamPlayer]].
 

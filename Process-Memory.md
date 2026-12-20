@@ -1,5 +1,10 @@
 # Process memory
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#77](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/77) [!82](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/82)
+
 Show how much memory the game uses, in release builds too, and with the same number the platform's own tools show. `OS.get_static_memory_usage()` counts only the engine's own allocations and is `0` in release exports; the two new `OS` methods ask the operating system about the running process.
 
 <!-- toc -->

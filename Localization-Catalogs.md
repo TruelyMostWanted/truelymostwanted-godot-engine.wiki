@@ -1,5 +1,10 @@
 # Localization Catalogs
 
+> [!IMPORTANT]
+> **VERSION:** [0.2.0](Whats-New-0.2.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#341](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/341) [#343](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/343) [#344](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/344) [!350](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/350) [!351](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/351) [!355](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/355)
+
 A catalog is the table behind your translations: one row per key, one column per locale. A `TextLocalizationCatalog` holds texts (with plural forms and contexts), a `ResourceLocalizationCatalog` holds localized file paths. You write a catalog as CSV, JSON, YAML, TOML, INI or XML, and the [Text Localization](Text-Localization) server reads it; a binary `.lcat` loads one locale at a time. How the pieces fit: [Localization](Localization).
 
 <!-- toc -->

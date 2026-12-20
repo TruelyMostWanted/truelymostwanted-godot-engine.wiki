@@ -1,6 +1,9 @@
 # RangeSlider
 
-> **Status:** 🟡 Planned · Contract: [#1323](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1323) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#1316](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316)
 
 **Inherits:** [Interval](Class-Interval) < [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)
 

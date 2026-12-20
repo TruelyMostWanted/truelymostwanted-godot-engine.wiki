@@ -1,5 +1,10 @@
 # OS
 
+> [!IMPORTANT]
+> **EXTENDED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#77](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/77)
+
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Provides access to common operating system functionalities.

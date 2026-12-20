@@ -1,6 +1,9 @@
 # Broadcast Events
 
-> **Status:** 🔵 Frozen · Docs: [#1073](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1073) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#921](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/921)
 
 `EventServer` tells everyone who listens that something happened, without sender and listener knowing each other. This page builds an arena: enemies give points, a bar shows the health of the boss, and a quest from a file counts. Every name is explained in [[Class-EventServer]]. To call a function by name and get an answer, see [[Callable-Server]].
 

@@ -1,5 +1,10 @@
 # LanguageSettingsServer
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#17](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/17)
+
 **Inherits:** [SettingsServer](https://docs.godotengine.org/en/stable/classes/class_settingsserver.html)
 
 Settings server for the language: locale, locale channels, pseudolocalization, layout direction and auto-translate mode.

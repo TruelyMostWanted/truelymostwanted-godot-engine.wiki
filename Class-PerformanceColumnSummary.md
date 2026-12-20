@@ -1,5 +1,10 @@
 # PerformanceColumnSummary
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#80](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/80)
+
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Statistics of one column of a [PerformanceRecorder](Class-PerformanceRecorder) run.

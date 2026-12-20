@@ -1,5 +1,10 @@
 # Node Records
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.3](Whats-New-0.3.3)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#810](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/810) [!882](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/882) [!891](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/891)
+
 *Related: [Node path calls](Node-Path-Calls), [Data Mapper](Data-Mapper).*
 
 A node record is one `Dictionary` per node. It holds the path of the node, its class, its script and the variables I choose. `NodeRecords` makes records from the nodes of a scene and writes records back to the nodes. It does not write any file. Any data format can write the records.

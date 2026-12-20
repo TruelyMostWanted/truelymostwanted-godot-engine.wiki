@@ -1,5 +1,10 @@
 # Text Localization
 
+> [!IMPORTANT]
+> **VERSION:** [0.2.0](Whats-New-0.2.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#341](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/341) [#343](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/343) [#344](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/344) [!350](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/350) [!351](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/351) [!355](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/355)
+
 `TextLocalizationServer` answers one question for your game: what is this text in the player's language? It reads the [catalogs](Localization-Catalogs) of the game, a DLC or a mod, follows the locale (`de_AT` falls back to `de`, then to the fallback locale) and returns texts with context, plural forms and `{placeholders}`. It replaces `TranslationServer` for game code, while `tr()`, auto-translated controls, POT generation and pseudolocalization keep working. How the pieces fit: [Localization](Localization).
 
 <!-- toc -->

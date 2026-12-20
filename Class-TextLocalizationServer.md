@@ -1,5 +1,10 @@
 # TextLocalizationServer
 
+> [!IMPORTANT]
+> **VERSION:** [0.2.0](Whats-New-0.2.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#343](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/343)
+
 **Inherits:** [LocalizationServer](Class-LocalizationServer) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Texts with context, plurals and placeholders from [TextLocalizationCatalog](Class-TextLocalizationCatalog) files.

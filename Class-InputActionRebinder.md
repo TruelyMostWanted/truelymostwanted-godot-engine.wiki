@@ -1,5 +1,10 @@
 # InputActionRebinder
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#191](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/191)
+
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Captures the next input of the player, filters it and binds it to an action through [InputMapSettingsServer](Class-InputMapSettingsServer).

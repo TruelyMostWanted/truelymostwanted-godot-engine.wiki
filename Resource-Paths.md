@@ -1,5 +1,10 @@
 # Resource paths
 
+> [!IMPORTANT]
+> **VERSION:** [0.2.0](Whats-New-0.2.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#367](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/367) [!371](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/371) [!373](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/373)
+
 Every loaded resource knows the file it came from in `resource_path`, and the resource cache maps each path to at most one resource. Which instance you get back from `load()`, whether it keeps its path, and what happens when two resources want the same path depends on the cache mode, on `take_over_path()` and on the saver flags. This page shows the rules in one place. A custom loader and saver follow the same rules; their `_load()` and `_save()` keep Godot's integer arguments.
 
 <!-- toc -->

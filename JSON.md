@@ -1,5 +1,10 @@
 # JSON
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#73](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/73) [!154](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/154)
+
 *Related: [Data Mapper](Data-Mapper), [Data Layout](Data-Layout), [CSV](CSV), [INI](INI), [Platforms](#platforms).*
 
 The JSON module reads and writes a list of records as JSON text, without a type marker. A whole number stays an `int`; the type comes from the call. `JSON` is Godot's own class: `JSON.parse()`, `JSON.stringify()`.

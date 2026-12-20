@@ -1,6 +1,9 @@
 # Action Boards
 
-> **Status:** 🟡 Planned · Docs: [#1371](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1371) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#955](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/955)
 
 An action board is a set of colored pads that call functions of your game, like a Stream Deck. This page builds one for an arena: start the next wave, give gold, and switch fog and weather. Every name is explained in [[Class-CallablePad]], [[Class-Pad]] and [[Class-NamedCalls]]. The functions by name come from the [[Callable-Server]].
 

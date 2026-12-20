@@ -1,5 +1,10 @@
 # AudioStreamWAV
 
+> [!IMPORTANT]
+> **EXTENDED IN:** [0.1.0](Whats-New-0.1.0), [0.2.1](Whats-New-0.2.1), [0.3.1](Whats-New-0.3.1)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#102](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/102) [!417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/417) [!762](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/762)
+
 **Inherits:** [AudioStream](https://docs.godotengine.org/en/stable/classes/class_audiostream.html) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Stores audio data loaded from WAV files.

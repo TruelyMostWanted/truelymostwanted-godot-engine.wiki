@@ -1,5 +1,10 @@
 # CommandServer
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#639](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/639) [!649](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/649)
+
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Singleton. Runs command lines like `/item add torch 20 {self}`: finds the `Command`, converts the words and calls it through `CallableServer`.

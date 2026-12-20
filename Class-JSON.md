@@ -1,5 +1,10 @@
 # JSON
 
+> [!IMPORTANT]
+> **EXTENDED IN:** [0.1.0](Whats-New-0.1.0), [0.3.0](Whats-New-0.3.0), [0.3.3](Whats-New-0.3.3)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#73](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/73) [#456](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/456) [#810](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/810) [!518](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/518) [!616](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/616) [!622](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/622) and 1 more
+
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Godot's own helper class to create and parse JSON data. In 0.3.3 it is the class of Godot 4.8 again, with no changes.

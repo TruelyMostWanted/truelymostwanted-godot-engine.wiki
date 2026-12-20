@@ -1,5 +1,10 @@
 # Large data tables
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#551](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/551)
+
 Open a table file that is too large for memory, one page at a time: [DataTableView](Class-DataTableView).
 
 <!-- toc -->

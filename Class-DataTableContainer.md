@@ -1,5 +1,10 @@
 # DataTableContainer
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#527](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/527)
+
 **Inherits:** [Container](https://docs.godotengine.org/en/stable/classes/class_container.html)
 
 A [DataTableGrid](https://docs.godotengine.org/en/stable/classes/class_datatablegrid.html) with a toolbar, a search field, a status bar and an empty-state text.

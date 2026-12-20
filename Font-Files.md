@@ -1,5 +1,10 @@
 # Font files
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#96](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/96) [!123](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/123)
+
 Let players and mods bring their own fonts. `load()` reads TrueType, OpenType, WOFF, WOFF2, Type 1 and BMFont files at runtime as a `FontFile`, and `ResourceSaver.save()` writes a loaded font back to its file. Fonts installed on the player's system load by name, from code or from a `sysfont://` path. Shader files load and save from any folder the same way.
 
 To follow along, open the folder `font-files/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/font-files): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`bmfont/`, `fonts/`, `imported/`).

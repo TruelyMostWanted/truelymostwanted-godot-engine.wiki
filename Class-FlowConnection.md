@@ -1,5 +1,10 @@
 # FlowConnection
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#255](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/255)
+
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 A read-only view of one connection of a [FlowGraph](Class-FlowGraph).

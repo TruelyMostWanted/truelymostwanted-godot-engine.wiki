@@ -1,5 +1,10 @@
 # Flow graphs
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#255](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/255) [!303](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/303) [!313](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/313)
+
 Describe dialogues, quests, tutorials and scripted sequences as data. A `FlowGraph` is a resource that holds nodes with typed ports and the connections between them. Flow connections carry the execution, data connections carry values. This guide is the data model: building, validating and saving graphs. Editing, running, dialogues, text formats and debugging are separate guides; the links in the series line above lead through them in that order.
 
 *Flow graph series:* **Flow Graphs** > [Flow Graph Editor](Flow-Graph-Editor) > [Flow Graph Playback](Flow-Graph-Playback) > [Dialogue Graphs](Dialogue-Graphs) > [Flow Graph Formats](Flow-Graph-Formats) > [Flow Graph Debugger](Flow-Graph-Debugger)

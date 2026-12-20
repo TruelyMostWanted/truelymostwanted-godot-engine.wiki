@@ -1,5 +1,10 @@
 # Streaming assets
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#88](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/88) [#89](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/89) [#90](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/90) and 1 more [!110](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/110) [!125](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/125) [!127](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/127) and 5 more
+
 Some files should not go into the main pack in imported form: videos a player seeks in, raw data that a native library opens by OS path, files that modders replace. Put them into one folder, `res://streaming_assets`, and the export ships it unchanged next to the game. At runtime, `streaming://` reads the files with the same path on every platform.
 
 To follow along, open the folder [`streaming-assets`](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/streaming-assets) of the test project. Its `project.godot` sets **Source Folder** to `res://streaming-assets/resources/streaming_assets`, which holds the `config/levels.json` of this page, and `scenes/example_gd.tscn` runs the snippets below.

@@ -1,5 +1,10 @@
 # InputIconServer
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#198](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/198)
+
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Returns the icon of an input event from one [InputIconTheme](Class-InputIconTheme) per device family.

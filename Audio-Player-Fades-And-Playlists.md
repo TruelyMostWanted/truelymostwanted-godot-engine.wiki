@@ -1,5 +1,10 @@
 # Audio player and playlist
 
+> [!IMPORTANT]
+> **VERSION:** [0.2.0](Whats-New-0.2.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#362](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/362) [!368](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/368) [!374](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/374)
+
 Fade music in and out, crossfade between two tracks and show what a playlist plays, all on the player node in your scene. `AudioStreamPlayer`, `AudioStreamPlayer2D` and `AudioStreamPlayer3D` get fade methods, track information and signals; `AudioStreamPlaylist` gets a typed list, track names and time helpers.
 
 To follow along, open the folder `audio-player-fades-and-playlists/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/audio-player-fades-and-playlists): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`forest.tres`, `music.tres`, `river.tres`, `title.tres`).

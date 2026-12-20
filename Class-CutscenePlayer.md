@@ -1,5 +1,10 @@
 # CutscenePlayer
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#486](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/486) [!516](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/516)
+
 **Inherits:** [Node](https://docs.godotengine.org/en/stable/classes/class_node.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Plays, skips and subtitles a [Cutscene](Class-Cutscene).

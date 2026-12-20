@@ -1,5 +1,10 @@
 # AudioWaveformData
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.1](Whats-New-0.3.1)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#749](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/749) [!773](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/773)
+
 Inherits: `RefCounted`
 
 Min/max and RMS peaks of an `AudioStream` per channel, generated in the background. `AudioWaveform` and `AudioWaveformTexture` draw them. Guide: [Audio Waveform](Audio-Waveform).

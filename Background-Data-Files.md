@@ -1,6 +1,9 @@
 # Load and save large data files in the background
 
-> **Status:** 🔵 Frozen · Docs: [#1036](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1036) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#919](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/919)
 
 Load 100,000 items behind a progress bar, save without a stall, and open a large table in the editor. Every name is explained in [[Class-LoadRequest]]. Related: [[Load-Requests]], [[Large-Data-Tables]].
 

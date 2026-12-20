@@ -1,5 +1,10 @@
 # ResourceImporterCSVDataset
 
+> [!IMPORTANT]
+> **VERSION:** [0.2.1](Whats-New-0.2.1)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#389](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/389) [!417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/417)
+
 **Inherits:** [ResourceImporter](https://docs.godotengine.org/en/stable/classes/class_resourceimporter.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Keeps comma-separated values files as [CSV](Class-CSV) data resources.

@@ -1,5 +1,10 @@
 # Load rows into your own classes
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#586](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/586)
+
 Load the rows of a table file (CSV, TSV, JSON, INI, XML, YAML, TOML, `.gdtable`, SQLite) straight into objects of a class you write yourself, in GDScript, C# or C++. Your class is the layout: its members are the columns. The `Item` used below is only an example; the engine has no item class.
 
 - GDScript and C++: the deserializer of the format (`CSVDeserializer.deserialize_from_file_into()`) fills a typed `Array[T]`.

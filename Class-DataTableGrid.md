@@ -1,5 +1,10 @@
 # DataTableGrid
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#479](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/479)
+
 **Inherits:** [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)
 
 A control that shows and edits the cells of a [DataTable](https://docs.godotengine.org/en/stable/classes/class_datatable.html).

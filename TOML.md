@@ -1,5 +1,10 @@
 # TOML
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#36](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/36) [#155](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/155) [!64](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/64) [!162](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/162) [!302](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/302) and 1 more
+
 *Related: [Data Mapper](Data-Mapper), [Data Layout](Data-Layout), [INI](INI), [JSON](JSON), [Platforms](#errors).*
 
 The TOML module (`modules/toml`) reads and writes records as TOML 1.0 text, without a type marker. The caller names the type. A `.toml` file also loads as a [TOML](Class-TOML) resource with its text and `data` ([Text Files](Text-Files)); `TOMLReader` and `TOMLWriter` are the reader and writer classes of this module.

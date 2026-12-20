@@ -1,5 +1,10 @@
 # FlowGraphState
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#256](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/256)
+
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Saved state of a [FlowGraphPlayback](Class-FlowGraphPlayback), for savegames.

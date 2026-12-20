@@ -1,5 +1,10 @@
 # Text Serialization
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#5](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/5) [#68](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/68) [#73](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/73) [!57](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/57) [!58](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/58) [!92](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/92) and 4 more
+
 *Related: [Data Mapper](Data-Mapper), [Data Layout](Data-Layout), [Property Filter](Property-Filter), [JSON](JSON), [INI](INI), [CSV](CSV), [XML](XML), [TOML](TOML), [YAML](YAML), [Migrate From 0.3.2 To 0.3.3](Migrate-From-0.3.2-To-0.3.3), [Platforms](#platforms).*
 
 One way to write your data to a text file and read it back, the same for every format. A game has a list of quests in memory; a player edits them as CSV, a modder as YAML. The formats differ in the file only.

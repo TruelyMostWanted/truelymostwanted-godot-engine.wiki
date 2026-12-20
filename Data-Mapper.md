@@ -1,5 +1,10 @@
 # Data Mapper
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.3](Whats-New-0.3.3)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#810](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/810) [!882](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/882) [!891](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/891)
+
 `DataMapper` turns objects, typed arrays, typed dictionaries and resources into plain values and back. The type comes from the call; a file never stores it. Related: [[Data-Layout]], [[Editor-Data-Formats]], [[Class-DataMapper]], [[Class-DataMapperOptions]], [[Class-DataResult]].
 
 <!-- toc -->

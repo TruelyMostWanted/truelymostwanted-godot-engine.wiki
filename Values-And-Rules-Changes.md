@@ -1,5 +1,10 @@
 # Values and Rules: Changes in #836
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.3](Whats-New-0.3.3)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#810](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/810)
+
 *Rules: [Data Mapper](Data-Mapper), [Node records](Node-Records), [Node path calls](Node-Path-Calls).*
 
 Issue #836 changes how `DataMapper` writes values. This page lists what changed for script users.

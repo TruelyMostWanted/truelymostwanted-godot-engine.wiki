@@ -1,5 +1,10 @@
 # Screenshots
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#237](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/237) [!238](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/238) [!248](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/248) [!250](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/250)
+
 Take a screenshot with one call. `ScreenshotServer` captures the main window, any `Window` or `SubViewport`, or a whole screen, and saves the image to a project-wide folder with a file name pattern. No screenshot is overwritten.
 
 To follow along, open the folder `screenshots/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/screenshots): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order. The scene `scenes/screenshot_demo.tscn` belongs to the examples too.

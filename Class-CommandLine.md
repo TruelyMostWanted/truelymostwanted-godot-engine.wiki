@@ -1,5 +1,10 @@
 # CommandLine
 
+> [!IMPORTANT]
+> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#639](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/639) [!655](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/655)
+
 Inherits: LineEdit
 
 A line edit for chat and console input: lines with the command prefix run as commands, other lines are chat text. See [Commands](Commands) for the guide.

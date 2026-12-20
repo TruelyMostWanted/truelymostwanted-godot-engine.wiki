@@ -1,5 +1,10 @@
 # Load results
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#70](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/70) [!108](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/108)
+
 When a file fails to load, `load()` returns `null` and the reason only appears in the log. This engine adds calls that return a small result object with the error code and the message, so a game can tell the player why a save game didn't load, or fall back to a new game when the file is simply missing.
 
 <!-- toc -->

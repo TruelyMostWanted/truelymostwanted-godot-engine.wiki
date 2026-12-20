@@ -1,5 +1,10 @@
 # Performance recorder
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#78](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/78) [#79](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/79) [#80](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/80) [!111](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/111) [!160](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/160) [!181](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/181)
+
 Find out how long each frame took on the player's phone or in the browser, in a release export, and fail a CI run when the game gets slower. `PerformanceRecorder` records one row per frame into a ring buffer and a CSV file, sums up the run (mean, percentiles, hitches) and checks it against a performance budget.
 
 To follow along, open the folder `performance-recorder/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/performance-recorder): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`60_fps_budget.tres`, `dotnet_profile.tres`, `frame_timing_profile.tres`).

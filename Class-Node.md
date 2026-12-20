@@ -1,5 +1,10 @@
 # Node
 
+> [!IMPORTANT]
+> **EXTENDED IN:** [0.3.0](Whats-New-0.3.0), [0.3.3](Whats-New-0.3.3)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#810](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/810) [!632](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/632) [!883](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/883)
+
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Base class for all scene objects.
@@ -40,7 +45,10 @@ This engine adds `create_node_table()` and `apply_node_table()` (a table of chil
 
 ## Planned changes
 
-> **Status:** 🔵 Frozen · Contract: [#1087](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1087) · Version: 0.4.0
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/922)
 
 Every node can carry up to 64 named tags, next to its groups. See the guide [Node Tags](Node-Tags).
 

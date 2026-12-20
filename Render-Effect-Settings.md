@@ -1,5 +1,10 @@
 # Render Effect Settings
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#24](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/24) [!169](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/169) [!286](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/286) [!287](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/287) and 4 more
+
 Turn off SSAO, glow or fog, set the quality of the screen-space effects and adjust brightness, contrast and saturation: `RenderEffectSettingsServer` stores the player's choice in `user://` and applies it to every environment of the game. It is one of the [settings servers](Settings-Servers).
 
 To follow along, open the folder `render-effect-settings/` of the [test project](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine-testing/tree/main/minimal-test-projects/render-effect-settings): `scenes/example_gd.tscn` (and `example_cs.tscn`) runs the snippets of this page in order, and `resources/` holds the example data (`vivid_effects.tres`).

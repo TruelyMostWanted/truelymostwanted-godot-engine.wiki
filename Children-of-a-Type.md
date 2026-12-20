@@ -1,5 +1,10 @@
 # Children of a Type
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#239](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/239) [!240](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/240)
+
 Find all nodes of a type below a node: all enemies of a level, all buttons of a menu, everything that can take damage. GDScript does it with `find_children()`; C# gets typed `GetChildren<T>()` and `FindChildren<T>()` that also work with plain C# classes and interfaces.
 
 <!-- toc -->

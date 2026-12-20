@@ -1,5 +1,10 @@
 # ScreenshotServer
 
+> [!IMPORTANT]
+> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **STATUS:** 🟢 Released<br>
+> **FEATURE:** [#237](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/237) [!238](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/238)
+
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 Takes screenshots of viewports and screens and saves them with the project's folder and file name pattern.
