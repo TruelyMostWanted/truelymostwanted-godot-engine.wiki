@@ -1,6 +1,6 @@
 # Audio Bus Mute Button
 
-> **Status:** 🟡 Planned · Docs: [#1360](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1360) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Docs: [#1360](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1360) · Version: 0.4.0
 
 A button that turns the sound of one audio bus off and on and shows its state. This page builds an audio menu with a slider and a mute button per bus. Related: [[Audio-Bus-Slider]], [[Audio-Bus-Settings]], [[Class-AudioBusMuteButton]].
 
