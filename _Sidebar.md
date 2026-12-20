@@ -1,12 +1,14 @@
 **[Home](Home)**
 
-### Guide: New Features
+**[Features overview](Features-Overview)**
 
+**[Planned: Version 0.4.0](Planned-Version-0.4.0)**
 
-**Planned Versions**
-- [Version 0.4.0](Planned-Version-0.4.0)
+### Guides
 
-**What's New?**
+<details>
+<summary><b>What's New?</b> (8)</summary>
+
 - [Version 0.3.3](Whats-New-0.3.3)
 - [Version 0.3.2](Whats-New-0.3.2)
 - [Version 0.3.1](Whats-New-0.3.1)
@@ -16,10 +18,11 @@
 - [Version 0.2.0](Whats-New-0.2.0)
 - [Version 0.1.0](Whats-New-0.1.0)
 
-**Overview**
-- [Features overview](Features-Overview)
+</details>
 
-**Paths and files**
+<details>
+<summary><b>Paths and files</b> (7)</summary>
+
 - [Path prefixes](Path-Prefixes)
 - [Recursive directory listing](Recursive-Directory-Listing)
 - [File manifests](File-Manifests)
@@ -28,7 +31,11 @@
 - [User values](User-Values)
 - [Process memory](Process-Memory)
 
-**Resource loading and saving**
+</details>
+
+<details>
+<summary><b>Loading and saving resources</b> (9)</summary>
+
 - [Resource format limits](Resource-Format-Limits)
 - [Loader index](Loader-Index)
 - [Simple resource formats](Simple-Resource-Formats)
@@ -39,20 +46,33 @@
 - [Resource database](Resource-Database)
 - [Startup preloads](Startup-Preloads)
 
-**Arrays and C#**
-- [Array capacity](Array-Capacity)
-- [Packed Array Views](Packed-Array-Views)
-- [Children of a Type](Children-of-a-Type)
+</details>
 
-**Text serialization**
+<details>
+<summary><b>Packs and streaming</b> (2)</summary>
+
+- [PCK packages](PCK-Packages)
+- [Streaming assets](Streaming-Assets)
+
+</details>
+
+<details>
+<summary><b>Image, sound, video, font and scene files</b> (7)</summary>
+
+- [Image files](Image-Files)
+- [Audio files](Audio-Files)
+- [Opus audio](Opus-Audio)
+- [Video files](Video-Files)
+- [WebM video](WebM-Video)
+- [Font files](Font-Files)
+- [Scene formats](Scene-Formats)
+
+</details>
+
+<details>
+<summary><b>Data formats</b> (12)</summary>
+
 - [Text serialization: JSON, INI, CSV, XML, TOML and YAML](Text-Serialization)
-- [Data Mapper](Data-Mapper)
-- [Data Layout](Data-Layout)
-- [Node Records](Node-Records)
-- [Property Filter](Property-Filter)
-- [Data files: View Mode and Edit Mode](Data-Files-View-And-Edit-Mode)
-- [Serialize As and Deserialize From](Serialize-As-And-Deserialize-From)
-- [SQLite Database dock](SQLite-Database-Dock)
 - [Migrate from 0.3.2 to 0.3.3](Migrate-From-0.3.2-To-0.3.3)
 - [JSON](JSON)
 - [INI](INI)
@@ -63,54 +83,89 @@
 - [Binary Layout](Binary-Layout)
 - [Keep Comments When Editing YAML](Keep-Comments-YAML)
 - [Markdown Files](Markdown-Files)
-- [Data File Inspector](Data-File-Inspector)
 - [Files, formats and loading](Files-Formats-And-Loading)
 
-**Data tables**
+</details>
+
+<details>
+<summary><b>From data to objects</b> (6)</summary>
+
+- [Data Mapper](Data-Mapper)
+- [Data Layout](Data-Layout)
+- [Node Records](Node-Records)
+- [Property Filter](Property-Filter)
+- [Serialize As and Deserialize From](Serialize-As-And-Deserialize-From)
+- [Load rows into your own classes](Load-Rows-Into-Your-Own-Classes)
+
+</details>
+
+<details>
+<summary><b>Data tables and SQLite</b> (8)</summary>
+
 - [Data tables](Data-Tables)
 - [Binary table format](Binary-Table-Format)
 - [Large data tables](Large-Data-Tables)
-- [Load rows into your own classes](Load-Rows-Into-Your-Own-Classes)
 - [Node Tables](Node-Tables)
 - [Data grid](Data-Table-Grid)
 - [Data formats: tree model](Data-Formats-Tree-Model)
 - [Data formats: playtest](Data-Formats-Playtest)
-- [Data docks](Data-Docks)
-
-**Runtime file loaders**
-- [Image files](Image-Files)
-- [Audio files](Audio-Files)
-- [Opus audio](Opus-Audio)
-- [Video files](Video-Files)
-- [WebM video](WebM-Video)
-- [Font files](Font-Files)
-- [Scene formats](Scene-Formats)
-
-**Packs and streaming**
-- [PCK packages](PCK-Packages)
-- [Streaming assets](Streaming-Assets)
-
-**Databases**
 - [SQLite](SQLite)
 
-**Networking**
+</details>
+
+<details>
+<summary><b>Data in the editor</b> (4)</summary>
+
+- [Data files: View Mode and Edit Mode](Data-Files-View-And-Edit-Mode)
+- [SQLite Database dock](SQLite-Database-Dock)
+- [Data File Inspector](Data-File-Inspector)
+- [Data docks](Data-Docks)
+
+</details>
+
+<details>
+<summary><b>Arrays and C#</b> (3)</summary>
+
+- [Array capacity](Array-Capacity)
+- [Packed Array Views](Packed-Array-Views)
+- [Children of a Type](Children-of-a-Type)
+
+</details>
+
+<details>
+<summary><b>Networking</b> (2)</summary>
+
 - [HTTP requests](HTTP-Requests)
 - [HTTP Server](HTTP-Server)
 
-**Audio**
+</details>
+
+<details>
+<summary><b>Audio</b> (6)</summary>
+
 - [Audio mixer](Audio-Mixer)
 - [Audio commands](Audio-Commands)
 - [Audio player and playlist](Audio-Player-Fades-And-Playlists)
 - [Audio Stream Track Info](Audio-Track-Information)
 - [Audio Waveform](Audio-Waveform)
 - [Audio Bus Slider](Audio-Bus-Slider)
+
+</details>
+
+<details>
+<summary><b>Speech and subtitles</b> (5)</summary>
+
 - [Text to speech](Text-to-Speech)
 - [Subtitles](Subtitles)
 - [Subtitle Player](Subtitle-Player)
 - [Subtitle display](Subtitle-Display)
 - [Subtitles dock](Subtitles-Dock)
 
-**Localization**
+</details>
+
+<details>
+<summary><b>Languages</b> (7)</summary>
+
 - [Localization](Localization)
 - [Localization Catalogs](Localization-Catalogs)
 - [Editing Catalogs](Localization-Editor)
@@ -119,15 +174,34 @@
 - [Localized Text](Localized-Text)
 - [Text Insertion](Text-Insertion)
 
-**Settings**
+</details>
+
+<details>
+<summary><b>Settings: basics</b> (5)</summary>
+
 - [Settings servers](Settings-Servers)
 - [Project Settings of Truely](Project-Settings-Of-Truely)
+- [Language Settings](Language-Settings)
+- [Engine Settings](Engine-Settings)
+- [Accessibility Settings](Accessibility-Settings)
+
+</details>
+
+<details>
+<summary><b>Settings: sound and input</b> (6)</summary>
+
 - [Audio Bus Settings](Audio-Bus-Settings)
 - [Audio Device Settings](Audio-Device-Settings)
 - [TTS Persona Settings](TTS-Persona-Settings)
 - [Input Settings](Input-Settings)
 - [Input Map Settings](Input-Map-Settings)
 - [Input Icons](Input-Icons)
+
+</details>
+
+<details>
+<summary><b>Settings: display and graphics</b> (9)</summary>
+
 - [Window Settings](Window-Settings)
 - [Render Quality Settings](Render-Quality-Settings)
 - [Texture Settings](Texture-Settings)
@@ -135,16 +209,23 @@
 - [Shadow Settings](Shadow-Settings)
 - [Render Effect Settings](Render-Effect-Settings)
 - [Graphics Presets](Graphics-Presets)
-- [Language Settings](Language-Settings)
-- [Engine Settings](Engine-Settings)
 - [Camera 3D Settings](Camera-3D-Settings)
-- [Accessibility Settings](Accessibility-Settings)
 - [XR Settings](XR-Settings)
+
+</details>
+
+<details>
+<summary><b>Settings: ready-made buttons</b> (3)</summary>
+
 - [Device Option Buttons](Device-Option-Buttons)
 - [Audio Device Option Button](Audio-Device-Option-Button)
 - [Locale Option Button](Locale-Option-Button)
 
-**2D**
+</details>
+
+<details>
+<summary><b>2D and tile maps</b> (8)</summary>
+
 - [Sprite sheet](Sprite-Sheet)
 - [TileSet Coordinate Axes](TileSet-Coordinate-Axes)
 - [Tile Map Pathfinding](Tile-Map-Pathfinding)
@@ -154,15 +235,27 @@
 - [2D rendering performance](2D-Rendering-Performance)
 - [World-space progress bars](World-Space-Progress-Bars)
 
-**Physics**
+</details>
+
+<details>
+<summary><b>Physics</b> (1)</summary>
+
 - [Physics intersect rays](Physics-Intersect-Rays)
 
-**GUI**
+</details>
+
+<details>
+<summary><b>User interface</b> (3)</summary>
+
 - [Flex container](Flex-Container)
 - [Container Separation](Container-Separation)
 - [Callable Server](Callable-Server)
 
-**Flow graphs**
+</details>
+
+<details>
+<summary><b>Flow graphs and dialogues</b> (8)</summary>
+
 - [Flow graphs](Flow-Graphs)
 - [Flow graph playback](Flow-Graph-Playback)
 - [Flow graph editor](Flow-Graph-Editor)
@@ -172,7 +265,11 @@
 - [Dialogue speakers](Dialogue-Speakers)
 - [Dialogue and cutscenes](Dialogue-And-Cutscenes)
 
-**Game flow**
+</details>
+
+<details>
+<summary><b>Game flow</b> (6)</summary>
+
 - [Time](Time)
 - [Scene Transitions](Scene-Transitions)
 - [Commands](Commands)
@@ -180,20 +277,48 @@
 - [Achievements](Achievements)
 - [Seeds](Seeds)
 
-**Display and performance**
+</details>
+
+<details>
+<summary><b>Display and performance</b> (3)</summary>
+
 - [Viewport registry](Viewport-Registry)
 - [Screenshots](Screenshots)
 - [Performance recorder](Performance-Recorder)
 
-**Editor**
+</details>
+
+<details>
+<summary><b>Editor</b> (1)</summary>
+
 - [Folder Colors](Folder-Colors)
+
+</details>
 
 ### Class Reference
 
+<details>
+<summary><b>2D and physics</b> (13)</summary>
 
-- [AccessibilityColorScheme](Class-AccessibilityColorScheme)
-- [AccessibilitySettings](Class-AccessibilitySettings)
-- [AccessibilitySettingsServer](Class-AccessibilitySettingsServer)
+- [Mask2D](Class-Mask2D)
+- [PhysicsDirectSpaceState2D](Class-PhysicsDirectSpaceState2D)
+- [PhysicsDirectSpaceState3D](Class-PhysicsDirectSpaceState3D)
+- [PhysicsIntersectRaysResult2D](Class-PhysicsIntersectRaysResult2D)
+- [PhysicsIntersectRaysResult3D](Class-PhysicsIntersectRaysResult3D)
+- [PhysicsRayQueryParameters2D](Class-PhysicsRayQueryParameters2D)
+- [PhysicsRayQueryParameters3D](Class-PhysicsRayQueryParameters3D)
+- [SpriteSheet](Class-SpriteSheet)
+- [TileMapLayer](Class-TileMapLayer)
+- [TileMapPathGraph](Class-TileMapPathGraph)
+- [TileMapPathGraphOptions](Class-TileMapPathGraphOptions)
+- [TileSet](Class-TileSet)
+- [Trail2D](Class-Trail2D)
+
+</details>
+
+<details>
+<summary><b>Achievements and statistics</b> (15)</summary>
+
 - [Achievement](Class-Achievement)
 - [AchievementCondition](Class-AchievementCondition)
 - [AchievementItem](Class-AchievementItem)
@@ -203,16 +328,22 @@
 - [AchievementsServer](Class-AchievementsServer)
 - [AchievementState](Class-AchievementState)
 - [AchievementView](Class-AchievementView)
+- [Statistic](Class-Statistic)
+- [StatisticLabel](Class-StatisticLabel)
+- [Statistics](Class-Statistics)
+- [StatisticsServer](Class-StatisticsServer)
+- [StatisticState](Class-StatisticState)
+- [StatisticsView](Class-StatisticsView)
+
+</details>
+
+<details>
+<summary><b>Audio</b> (21)</summary>
+
 - [AudioBusHSlider](Class-AudioBusHSlider)
-- [AudioBusSetting](Class-AudioBusSetting)
-- [AudioBusSettings](Class-AudioBusSettings)
-- [AudioBusSettingsServer](Class-AudioBusSettingsServer)
 - [AudioBusVSlider](Class-AudioBusVSlider)
 - [AudioCommand](Class-AudioCommand)
 - [AudioCommands](Class-AudioCommands)
-- [AudioDeviceOptionButton](Class-AudioDeviceOptionButton)
-- [AudioDeviceSettings](Class-AudioDeviceSettings)
-- [AudioDeviceSettingsServer](Class-AudioDeviceSettingsServer)
 - [AudioMixerChannel](Class-AudioMixerChannel)
 - [AudioMixerLayout](Class-AudioMixerLayout)
 - [AudioMixerServer](Class-AudioMixerServer)
@@ -230,40 +361,55 @@
 - [AudioWaveform](Class-AudioWaveform)
 - [AudioWaveformData](Class-AudioWaveformData)
 - [AudioWaveformTexture](Class-AudioWaveformTexture)
+
+</details>
+
+<details>
+<summary><b>Binary records</b> (6)</summary>
+
 - [BinaryLayout](Class-BinaryLayout)
 - [BinaryRecordDeserializer](Class-BinaryRecordDeserializer)
 - [BinaryRecordOptions](Class-BinaryRecordOptions)
 - [BinaryRecordReader](Class-BinaryRecordReader)
 - [BinaryRecordSerializer](Class-BinaryRecordSerializer)
 - [BinaryRecordWriter](Class-BinaryRecordWriter)
-- [CallableButton](Class-CallableButton)
-- [CallableServer](Class-CallableServer)
-- [Camera3DSettings](Class-Camera3DSettings)
-- [Camera3DSettingsServer](Class-Camera3DSettingsServer)
-- [CheatCode](Class-CheatCode)
-- [CheatStep](Class-CheatStep)
-- [Clock](Class-Clock)
-- [ClockAlarm](Class-ClockAlarm)
-- [ClockCalendar](Class-ClockCalendar)
-- [ClockCycle](Class-ClockCycle)
-- [ClockLabel](Class-ClockLabel)
-- [ClockSchedule](Class-ClockSchedule)
-- [ClockSet](Class-ClockSet)
-- [Command](Class-Command)
-- [CommandConsole](Class-CommandConsole)
-- [CommandLine](Class-CommandLine)
-- [CommandResult](Class-CommandResult)
-- [Commands](Class-Commands)
-- [CommandServer](Class-CommandServer)
-- [Container separation properties](Class-Container-Separation-Properties)
+
+</details>
+
+<details>
+<summary><b>CSV</b> (7)</summary>
+
 - [CSV](Class-CSV)
 - [CSVDeserializer](Class-CSVDeserializer)
 - [CSVOptions](Class-CSVOptions)
 - [CSVReader](Class-CSVReader)
 - [CSVSerializer](Class-CSVSerializer)
 - [CSVWriter](Class-CSVWriter)
-- [Cutscene](Class-Cutscene)
-- [CutscenePlayer](Class-CutscenePlayer)
+- [ResourceImporterCSVDataset](Class-ResourceImporterCSVDataset)
+
+</details>
+
+<details>
+<summary><b>Commands and cheats</b> (12)</summary>
+
+- [CallableButton](Class-CallableButton)
+- [CallableServer](Class-CallableServer)
+- [CheatCode](Class-CheatCode)
+- [CheatStep](Class-CheatStep)
+- [Command](Class-Command)
+- [CommandConsole](Class-CommandConsole)
+- [CommandLine](Class-CommandLine)
+- [CommandResult](Class-CommandResult)
+- [Commands](Class-Commands)
+- [CommandServer](Class-CommandServer)
+- [NamedCall](Class-NamedCall)
+- [NamedCalls](Class-NamedCalls)
+
+</details>
+
+<details>
+<summary><b>Data tables and mapping</b> (16)</summary>
+
 - [DataLayout](Class-DataLayout)
 - [DataLayoutColumn](Class-DataLayoutColumn)
 - [DataMapper](Class-DataMapper)
@@ -276,21 +422,27 @@
 - [DataTableGrid](Class-DataTableGrid)
 - [DataTableReader](Class-DataTableReader)
 - [DataTableView](Class-DataTableView)
-- [DialogueChoiceNode](Class-DialogueChoiceNode)
-- [DialogueLineNode](Class-DialogueLineNode)
-- [DialogueOption](Class-DialogueOption)
-- [DialogueSpeaker](Class-DialogueSpeaker)
-- [DialogueSpeakers](Class-DialogueSpeakers)
-- [DirAccess](Class-DirAccess)
 - [EditorDataFormat](Class-EditorDataFormat)
 - [EditorDataFormats](Class-EditorDataFormats)
+- [NodeRecords](Class-NodeRecords)
+- [PropertySelection](Class-PropertySelection)
+
+</details>
+
+<details>
+<summary><b>Engine and scene tree</b> (5)</summary>
+
 - [Engine](Class-Engine)
-- [EngineSettings](Class-EngineSettings)
-- [EngineSettingsServer](Class-EngineSettingsServer)
-- [FilesManifest](Class-FilesManifest)
-- [FilesManifestServer](Class-FilesManifestServer)
-- [FilesManifestValidation](Class-FilesManifestValidation)
-- [FlexContainer](Class-FlexContainer)
+- [Node](Class-Node)
+- [OS](Class-OS)
+- [SceneTree](Class-SceneTree)
+- [SeedServer](Class-SeedServer)
+
+</details>
+
+<details>
+<summary><b>Flow graphs</b> (26)</summary>
+
 - [FlowAnimationNode](Class-FlowAnimationNode)
 - [FlowBlackboard](Class-FlowBlackboard)
 - [FlowBranchNode](Class-FlowBranchNode)
@@ -317,24 +469,24 @@
 - [FlowVariable](Class-FlowVariable)
 - [FlowVariableNode](Class-FlowVariableNode)
 - [FlowWaitNode](Class-FlowWaitNode)
-- [FontFile](Class-FontFile)
-- [GPUOptionButton](Class-GPUOptionButton)
-- [GraphicsPreset](Class-GraphicsPreset)
-- [GraphicsPresetSettings](Class-GraphicsPresetSettings)
-- [GraphicsPresetSettingsServer](Class-GraphicsPresetSettingsServer)
-- [HTTPRequest](Class-HTTPRequest)
-- [HTTPRequestTarget](Class-HTTPRequestTarget)
-- [HTTPResponse](Class-HTTPResponse)
-- [HTTPServer](Class-HTTPServer)
-- [HTTPServerRequest](Class-HTTPServerRequest)
-- [HTTPServerResponse](Class-HTTPServerResponse)
-- [ImageSaveOptions](Class-ImageSaveOptions)
+
+</details>
+
+<details>
+<summary><b>INI</b> (6)</summary>
+
 - [INI](Class-INI)
 - [INIDeserializer](Class-INIDeserializer)
 - [INIOptions](Class-INIOptions)
 - [INIReader](Class-INIReader)
 - [INISerializer](Class-INISerializer)
 - [INIWriter](Class-INIWriter)
+
+</details>
+
+<details>
+<summary><b>Input</b> (18)</summary>
+
 - [InputAction](Class-InputAction)
 - [InputActionOptionButton](Class-InputActionOptionButton)
 - [InputActionRebinder](Class-InputActionRebinder)
@@ -353,6 +505,12 @@
 - [InputMapSettingsServer](Class-InputMapSettingsServer)
 - [InputSettings](Class-InputSettings)
 - [InputSettingsServer](Class-InputSettingsServer)
+
+</details>
+
+<details>
+<summary><b>JSON</b> (8)</summary>
+
 - [JSON](Class-JSON)
 - [JSONDeserializer](Class-JSONDeserializer)
 - [JSONEdit](Class-JSONEdit)
@@ -361,29 +519,71 @@
 - [JSONReader](Class-JSONReader)
 - [JSONSerializer](Class-JSONSerializer)
 - [JSONWriter](Class-JSONWriter)
-- [LanguageSettings](Class-LanguageSettings)
-- [LanguageSettingsServer](Class-LanguageSettingsServer)
-- [LoadingScreen](Class-LoadingScreen)
-- [LoadRequest](Class-LoadRequest)
-- [LoadRequestObserver](Class-LoadRequestObserver)
+
+</details>
+
+<details>
+<summary><b>Languages and texts</b> (13)</summary>
+
 - [LocaleDialog](Class-LocaleDialog)
-- [LocaleOptionButton](Class-LocaleOptionButton)
 - [LocalePicker](Class-LocalePicker)
 - [LocalizationCatalog](Class-LocalizationCatalog)
 - [LocalizationServer](Class-LocalizationServer)
 - [LocalizedText](Class-LocalizedText)
+- [ResourceLocalizationCatalog](Class-ResourceLocalizationCatalog)
+- [ResourceLocalizationServer](Class-ResourceLocalizationServer)
+- [TextInsertionServer](Class-TextInsertionServer)
+- [TextInsertionTemplate](Class-TextInsertionTemplate)
+- [TextInsertionValues](Class-TextInsertionValues)
+- [TextLocalizationCatalog](Class-TextLocalizationCatalog)
+- [TextLocalizationServer](Class-TextLocalizationServer)
+- [TranslationServer](Class-TranslationServer)
+
+</details>
+
+<details>
+<summary><b>Loading and saving resources</b> (12)</summary>
+
+- [LoadRequest](Class-LoadRequest)
+- [LoadRequestObserver](Class-LoadRequestObserver)
+- [Preloads](Class-Preloads)
+- [ResourceDatabase](Class-ResourceDatabase)
+- [ResourceFormatLoader](Class-ResourceFormatLoader)
+- [ResourceFormatSaver](Class-ResourceFormatSaver)
+- [ResourceImporterOpus](Class-ResourceImporterOpus)
+- [ResourceLoader](Class-ResourceLoader)
+- [ResourceLoadResult](Class-ResourceLoadResult)
+- [ResourceSaver](Class-ResourceSaver)
+- [ResourceSaveResult](Class-ResourceSaveResult)
+- [SaveRequest](Class-SaveRequest)
+
+</details>
+
+<details>
+<summary><b>Markdown and text files</b> (4)</summary>
+
 - [Markdown](Class-Markdown)
 - [MarkdownEdit](Class-MarkdownEdit)
 - [MarkdownSection](Class-MarkdownSection)
-- [Mask2D](Class-Mask2D)
-- [NamedCall](Class-NamedCall)
-- [NamedCalls](Class-NamedCalls)
-- [NodeRecords](Class-NodeRecords)
-- [Node](Class-Node)
-- [OS](Class-OS)
-- [PathInfo](Class-PathInfo)
-- [PathPrefix](Class-PathPrefix)
-- [PathPrefixServer](Class-PathPrefixServer)
+- [TextFile](Class-TextFile)
+
+</details>
+
+<details>
+<summary><b>Network</b> (6)</summary>
+
+- [HTTPRequest](Class-HTTPRequest)
+- [HTTPRequestTarget](Class-HTTPRequestTarget)
+- [HTTPResponse](Class-HTTPResponse)
+- [HTTPServer](Class-HTTPServer)
+- [HTTPServerRequest](Class-HTTPServerRequest)
+- [HTTPServerResponse](Class-HTTPServerResponse)
+
+</details>
+
+<details>
+<summary><b>Packs and streaming</b> (10)</summary>
+
 - [PCKBuildPlan](Class-PCKBuildPlan)
 - [PCKExtractResult](Class-PCKExtractResult)
 - [PCKMountResult](Class-PCKMountResult)
@@ -391,6 +591,33 @@
 - [PCKPackageEntry](Class-PCKPackageEntry)
 - [PCKPackageExporter](Class-PCKPackageExporter)
 - [PCKPackageServer](Class-PCKPackageServer)
+- [StreamingAssetsExportPlugin](Class-StreamingAssetsExportPlugin)
+- [StreamingAssetsPackBuilder](Class-StreamingAssetsPackBuilder)
+- [StreamingAssetsServer](Class-StreamingAssetsServer)
+
+</details>
+
+<details>
+<summary><b>Paths and files</b> (12)</summary>
+
+- [DirAccess](Class-DirAccess)
+- [FilesManifest](Class-FilesManifest)
+- [FilesManifestServer](Class-FilesManifestServer)
+- [FilesManifestValidation](Class-FilesManifestValidation)
+- [FontFile](Class-FontFile)
+- [ImageSaveOptions](Class-ImageSaveOptions)
+- [PathInfo](Class-PathInfo)
+- [PathPrefix](Class-PathPrefix)
+- [PathPrefixServer](Class-PathPrefixServer)
+- [SystemFont](Class-SystemFont)
+- [UserValues](Class-UserValues)
+- [UserValuesServer](Class-UserValuesServer)
+
+</details>
+
+<details>
+<summary><b>Performance</b> (8)</summary>
+
 - [PerformanceBudget](Class-PerformanceBudget)
 - [PerformanceBudgetFailure](Class-PerformanceBudgetFailure)
 - [PerformanceBudgetResult](Class-PerformanceBudgetResult)
@@ -399,60 +626,113 @@
 - [PerformanceRecorder](Class-PerformanceRecorder)
 - [PerformanceRecordingProfile](Class-PerformanceRecordingProfile)
 - [PerformanceSummary](Class-PerformanceSummary)
-- [PhysicsDirectSpaceState2D](Class-PhysicsDirectSpaceState2D)
-- [PhysicsDirectSpaceState3D](Class-PhysicsDirectSpaceState3D)
-- [PhysicsIntersectRaysResult2D](Class-PhysicsIntersectRaysResult2D)
-- [PhysicsIntersectRaysResult3D](Class-PhysicsIntersectRaysResult3D)
-- [PhysicsRayQueryParameters2D](Class-PhysicsRayQueryParameters2D)
-- [PhysicsRayQueryParameters3D](Class-PhysicsRayQueryParameters3D)
-- [Preloads](Class-Preloads)
-- [PropertySelection](Class-PropertySelection)
-- [ProgressBarServer](Class-ProgressBarServer)
-- [ProgressBarStyle](Class-ProgressBarStyle)
-- [RecordSettingsServer](Class-RecordSettingsServer)
-- [RenderEffectSettings](Class-RenderEffectSettings)
-- [RenderEffectSettingsServer](Class-RenderEffectSettingsServer)
-- [RenderQualitySettings](Class-RenderQualitySettings)
-- [RenderQualitySettingsServer](Class-RenderQualitySettingsServer)
+
+</details>
+
+<details>
+<summary><b>Ready-made buttons</b> (7)</summary>
+
+- [AudioDeviceOptionButton](Class-AudioDeviceOptionButton)
+- [GPUOptionButton](Class-GPUOptionButton)
+- [LocaleOptionButton](Class-LocaleOptionButton)
 - [ResolutionOptionButton](Class-ResolutionOptionButton)
-- [ResourceDatabase](Class-ResourceDatabase)
-- [ResourceFormatLoader](Class-ResourceFormatLoader)
-- [ResourceFormatSaver](Class-ResourceFormatSaver)
-- [ResourceImporterCSVDataset](Class-ResourceImporterCSVDataset)
-- [ResourceImporterOpus](Class-ResourceImporterOpus)
-- [ResourceLoader](Class-ResourceLoader)
-- [ResourceLoadResult](Class-ResourceLoadResult)
-- [ResourceLocalizationCatalog](Class-ResourceLocalizationCatalog)
-- [ResourceLocalizationServer](Class-ResourceLocalizationServer)
-- [ResourceSaver](Class-ResourceSaver)
-- [ResourceSaveResult](Class-ResourceSaveResult)
-- [SaveRequest](Class-SaveRequest)
-- [SceneTree](Class-SceneTree)
 - [ScreenOptionButton](Class-ScreenOptionButton)
-- [ScreenshotServer](Class-ScreenshotServer)
-- [SeedServer](Class-SeedServer)
-- [Settings](Class-Settings)
-- [SettingsServer](Class-SettingsServer)
-- [SettingsServerManager](Class-SettingsServerManager)
-- [ShadowSettings](Class-ShadowSettings)
-- [ShadowSettingsServer](Class-ShadowSettingsServer)
-- [SplashScreen](Class-SplashScreen)
-- [SpriteSheet](Class-SpriteSheet)
+- [TTSVoiceOptionButton](Class-TTSVoiceOptionButton)
+- [WindowOptionButton](Class-WindowOptionButton)
+
+</details>
+
+<details>
+<summary><b>SQLite</b> (6)</summary>
+
 - [SQLiteColumn](Class-SQLiteColumn)
 - [SQLiteDatabase](Class-SQLiteDatabase)
 - [SQLiteDeserializer](Class-SQLiteDeserializer)
 - [SQLiteOptions](Class-SQLiteOptions)
 - [SQLiteSerializer](Class-SQLiteSerializer)
 - [SQLiteStatement](Class-SQLiteStatement)
-- [Statistic](Class-Statistic)
-- [StatisticLabel](Class-StatisticLabel)
-- [Statistics](Class-Statistics)
-- [StatisticsServer](Class-StatisticsServer)
-- [StatisticState](Class-StatisticState)
-- [StatisticsView](Class-StatisticsView)
-- [StreamingAssetsExportPlugin](Class-StreamingAssetsExportPlugin)
-- [StreamingAssetsPackBuilder](Class-StreamingAssetsPackBuilder)
-- [StreamingAssetsServer](Class-StreamingAssetsServer)
+
+</details>
+
+<details>
+<summary><b>Screens and progress</b> (7)</summary>
+
+- [LoadingScreen](Class-LoadingScreen)
+- [ProgressBarServer](Class-ProgressBarServer)
+- [ProgressBarStyle](Class-ProgressBarStyle)
+- [ScreenshotServer](Class-ScreenshotServer)
+- [SplashScreen](Class-SplashScreen)
+- [TransitionScreen](Class-TransitionScreen)
+- [ViewportServer](Class-ViewportServer)
+
+</details>
+
+<details>
+<summary><b>Settings: graphics and display</b> (19)</summary>
+
+- [Camera3DSettings](Class-Camera3DSettings)
+- [Camera3DSettingsServer](Class-Camera3DSettingsServer)
+- [GraphicsPreset](Class-GraphicsPreset)
+- [GraphicsPresetSettings](Class-GraphicsPresetSettings)
+- [GraphicsPresetSettingsServer](Class-GraphicsPresetSettingsServer)
+- [RenderEffectSettings](Class-RenderEffectSettings)
+- [RenderEffectSettingsServer](Class-RenderEffectSettingsServer)
+- [RenderQualitySettings](Class-RenderQualitySettings)
+- [RenderQualitySettingsServer](Class-RenderQualitySettingsServer)
+- [ShadowSettings](Class-ShadowSettings)
+- [ShadowSettingsServer](Class-ShadowSettingsServer)
+- [TextureSettings](Class-TextureSettings)
+- [TextureSettingsServer](Class-TextureSettingsServer)
+- [TextureStreamingSettings](Class-TextureStreamingSettings)
+- [TextureStreamingSettingsServer](Class-TextureStreamingSettingsServer)
+- [WindowSettings](Class-WindowSettings)
+- [WindowSettingsServer](Class-WindowSettingsServer)
+- [XRSettings](Class-XRSettings)
+- [XRSettingsServer](Class-XRSettingsServer)
+
+</details>
+
+<details>
+<summary><b>Settings: servers and base</b> (11)</summary>
+
+- [AccessibilityColorScheme](Class-AccessibilityColorScheme)
+- [AccessibilitySettings](Class-AccessibilitySettings)
+- [AccessibilitySettingsServer](Class-AccessibilitySettingsServer)
+- [EngineSettings](Class-EngineSettings)
+- [EngineSettingsServer](Class-EngineSettingsServer)
+- [LanguageSettings](Class-LanguageSettings)
+- [LanguageSettingsServer](Class-LanguageSettingsServer)
+- [RecordSettingsServer](Class-RecordSettingsServer)
+- [Settings](Class-Settings)
+- [SettingsServer](Class-SettingsServer)
+- [SettingsServerManager](Class-SettingsServerManager)
+
+</details>
+
+<details>
+<summary><b>Settings: sound and voices</b> (8)</summary>
+
+- [AudioBusSetting](Class-AudioBusSetting)
+- [AudioBusSettings](Class-AudioBusSettings)
+- [AudioBusSettingsServer](Class-AudioBusSettingsServer)
+- [AudioDeviceSettings](Class-AudioDeviceSettings)
+- [AudioDeviceSettingsServer](Class-AudioDeviceSettingsServer)
+- [TTSPersonaSetting](Class-TTSPersonaSetting)
+- [TTSPersonaSettings](Class-TTSPersonaSettings)
+- [TTSPersonaSettingsServer](Class-TTSPersonaSettingsServer)
+
+</details>
+
+<details>
+<summary><b>Subtitles, speech and dialogues</b> (16)</summary>
+
+- [Cutscene](Class-Cutscene)
+- [CutscenePlayer](Class-CutscenePlayer)
+- [DialogueChoiceNode](Class-DialogueChoiceNode)
+- [DialogueLineNode](Class-DialogueLineNode)
+- [DialogueOption](Class-DialogueOption)
+- [DialogueSpeaker](Class-DialogueSpeaker)
+- [DialogueSpeakers](Class-DialogueSpeakers)
 - [Subtitle](Class-Subtitle)
 - [SubtitleLabel](Class-SubtitleLabel)
 - [SubtitlePlayback](Class-SubtitlePlayback)
@@ -460,64 +740,81 @@
 - [SubtitleSegment](Class-SubtitleSegment)
 - [SubtitleServer](Class-SubtitleServer)
 - [SubtitleValidation](Class-SubtitleValidation)
-- [SystemFont](Class-SystemFont)
-- [TextFile](Class-TextFile)
-- [TextInsertionServer](Class-TextInsertionServer)
-- [TextInsertionTemplate](Class-TextInsertionTemplate)
-- [TextInsertionValues](Class-TextInsertionValues)
-- [TextLocalizationCatalog](Class-TextLocalizationCatalog)
-- [TextLocalizationServer](Class-TextLocalizationServer)
-- [TextureSettings](Class-TextureSettings)
-- [TextureSettingsServer](Class-TextureSettingsServer)
-- [TextureStreamingSettings](Class-TextureStreamingSettings)
-- [TextureStreamingSettingsServer](Class-TextureStreamingSettingsServer)
-- [TileMapLayer](Class-TileMapLayer)
-- [TileMapPathGraph](Class-TileMapPathGraph)
-- [TileMapPathGraphOptions](Class-TileMapPathGraphOptions)
-- [TileSet](Class-TileSet)
-- [Timer](Class-Timer)
-- [TimerInfo](Class-TimerInfo)
-- [TimerInstance](Class-TimerInstance)
-- [TimerLabel](Class-TimerLabel)
-- [TimeServer](Class-TimeServer)
+- [TTSPersona](Class-TTSPersona)
+- [TTSServer](Class-TTSServer)
+
+</details>
+
+<details>
+<summary><b>TOML</b> (6)</summary>
+
 - [TOML](Class-TOML)
 - [TOMLDeserializer](Class-TOMLDeserializer)
 - [TOMLOptions](Class-TOMLOptions)
 - [TOMLReader](Class-TOMLReader)
 - [TOMLSerializer](Class-TOMLSerializer)
 - [TOMLWriter](Class-TOMLWriter)
-- [Trail2D](Class-Trail2D)
-- [TransitionScreen](Class-TransitionScreen)
-- [TranslationServer](Class-TranslationServer)
-- [TTSPersona](Class-TTSPersona)
-- [TTSPersonaSetting](Class-TTSPersonaSetting)
-- [TTSPersonaSettings](Class-TTSPersonaSettings)
-- [TTSPersonaSettingsServer](Class-TTSPersonaSettingsServer)
-- [TTSServer](Class-TTSServer)
-- [TTSVoiceOptionButton](Class-TTSVoiceOptionButton)
-- [UserValues](Class-UserValues)
-- [UserValuesServer](Class-UserValuesServer)
+
+</details>
+
+<details>
+<summary><b>Time</b> (12)</summary>
+
+- [Clock](Class-Clock)
+- [ClockAlarm](Class-ClockAlarm)
+- [ClockCalendar](Class-ClockCalendar)
+- [ClockCycle](Class-ClockCycle)
+- [ClockLabel](Class-ClockLabel)
+- [ClockSchedule](Class-ClockSchedule)
+- [ClockSet](Class-ClockSet)
+- [Timer](Class-Timer)
+- [TimerInfo](Class-TimerInfo)
+- [TimerInstance](Class-TimerInstance)
+- [TimerLabel](Class-TimerLabel)
+- [TimeServer](Class-TimeServer)
+
+</details>
+
+<details>
+<summary><b>User interface</b> (2)</summary>
+
+- [Container separation properties](Class-Container-Separation-Properties)
+- [FlexContainer](Class-FlexContainer)
+
+</details>
+
+<details>
+<summary><b>Video</b> (3)</summary>
+
 - [VideoStream](Class-VideoStream)
 - [VideoStreamPlayer](Class-VideoStreamPlayer)
 - [VideoStreamWebm](Class-VideoStreamWebm)
-- [ViewportServer](Class-ViewportServer)
-- [WindowOptionButton](Class-WindowOptionButton)
-- [WindowSettings](Class-WindowSettings)
-- [WindowSettingsServer](Class-WindowSettingsServer)
+
+</details>
+
+<details>
+<summary><b>XML</b> (6)</summary>
+
 - [XML](Class-XML)
 - [XMLDeserializer](Class-XMLDeserializer)
 - [XMLOptions](Class-XMLOptions)
 - [XMLReader](Class-XMLReader)
 - [XMLSerializer](Class-XMLSerializer)
 - [XMLWriter](Class-XMLWriter)
-- [XRSettings](Class-XRSettings)
-- [XRSettingsServer](Class-XRSettingsServer)
+
+</details>
+
+<details>
+<summary><b>YAML</b> (6)</summary>
+
 - [YAML](Class-YAML)
 - [YAMLDeserializer](Class-YAMLDeserializer)
 - [YAMLOptions](Class-YAMLOptions)
 - [YAMLReader](Class-YAMLReader)
 - [YAMLSerializer](Class-YAMLSerializer)
 - [YAMLWriter](Class-YAMLWriter)
+
+</details>
 
 ### Dev Guide: How To Develop Features
 
