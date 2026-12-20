@@ -15,19 +15,19 @@
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [get_error_column](#get_error_column)<br>
-&emsp;5.2\. [get_error_line](#get_error_line)<br>
-&emsp;5.3\. [get_error_message](#get_error_message)<br>
-&emsp;5.4\. [get_text](#get_text)<br>
-&emsp;5.5\. [has_text](#has_text)<br>
-&emsp;5.6\. [load](#load)<br>
-&emsp;5.7\. [load_text](#load_text)<br>
-&emsp;5.8\. [save](#save)<br>
-&emsp;5.9\. [set_text](#set_text)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [get_error_column](#get_error_column)<br>
+&emsp;4.2\. [get_error_line](#get_error_line)<br>
+&emsp;4.3\. [get_error_message](#get_error_message)<br>
+&emsp;4.4\. [get_text](#get_text)<br>
+&emsp;4.5\. [has_text](#has_text)<br>
+&emsp;4.6\. [load](#load)<br>
+&emsp;4.7\. [load_text](#load_text)<br>
+&emsp;4.8\. [save](#save)<br>
+&emsp;4.9\. [set_text](#set_text)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -56,13 +56,11 @@ log->set_text("started\n");
 log->save("user://run.log");
 ```
 
-## Tutorials
-
-- [Guide: Text Files](Text-Files)
 
 ## Properties
 
 None.
+
 
 ## Methods
 
@@ -77,6 +75,7 @@ None.
 | 0.3.0 | `String` | [get_error_message](#get_error_message)() const |
 | 0.3.0 | `int` | [get_error_line](#get_error_line)() const |
 | 0.3.0 | `int` | [get_error_column](#get_error_column)() const |
+
 
 ## Method Descriptions
 
@@ -146,3 +145,10 @@ Ref<TextFile> log;
 log.instantiate();
 log->set_text("started\n");
 ```
+
+
+## Guides
+
+- [Guide: Text Files](Text-Files)
+- [Markdown Files](Markdown-Files)
+

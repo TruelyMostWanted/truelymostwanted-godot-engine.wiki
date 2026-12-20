@@ -14,22 +14,22 @@ A catalog of localized texts with context, plural forms and plural rules.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Method Descriptions](#method-descriptions)<br>
-&emsp;4.1\. [add_translation](#add_translation)<br>
-&emsp;4.2\. [get_plural_form](#get_plural_form)<br>
-&emsp;4.3\. [get_plural_key](#get_plural_key)<br>
-&emsp;4.4\. [get_plural_rule](#get_plural_rule)<br>
-&emsp;4.5\. [get_plural_text](#get_plural_text)<br>
-&emsp;4.6\. [get_plural_texts](#get_plural_texts)<br>
-&emsp;4.7\. [get_text](#get_text)<br>
-&emsp;4.8\. [set_plural_key](#set_plural_key)<br>
-&emsp;4.9\. [set_plural_rule](#set_plural_rule)<br>
-&emsp;4.10\. [set_plural_texts](#set_plural_texts)<br>
-&emsp;4.11\. [set_text](#set_text)<br>
-&emsp;4.12\. [to_po](#to_po)<br>
-&emsp;4.13\. [to_translations](#to_translations)
+2\. [Methods](#methods)<br>
+3\. [Method Descriptions](#method-descriptions)<br>
+&emsp;3.1\. [add_translation](#add_translation)<br>
+&emsp;3.2\. [get_plural_form](#get_plural_form)<br>
+&emsp;3.3\. [get_plural_key](#get_plural_key)<br>
+&emsp;3.4\. [get_plural_rule](#get_plural_rule)<br>
+&emsp;3.5\. [get_plural_text](#get_plural_text)<br>
+&emsp;3.6\. [get_plural_texts](#get_plural_texts)<br>
+&emsp;3.7\. [get_text](#get_text)<br>
+&emsp;3.8\. [set_plural_key](#set_plural_key)<br>
+&emsp;3.9\. [set_plural_rule](#set_plural_rule)<br>
+&emsp;3.10\. [set_plural_texts](#set_plural_texts)<br>
+&emsp;3.11\. [set_text](#set_text)<br>
+&emsp;3.12\. [to_po](#to_po)<br>
+&emsp;3.13\. [to_translations](#to_translations)<br>
+4\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -77,9 +77,6 @@ UtilityFunctions::print(catalog->get_plural_text("APPLE", "de", 3)); // %d Äpfe
 UtilityFunctions::print(catalog->to_text(ResourceTextSerializer::FORMAT_JSON));
 ```
 
-## Tutorials
-
-- [Guide: Localization catalogs](Localization-Catalogs)
 
 ## Methods
 
@@ -98,6 +95,7 @@ UtilityFunctions::print(catalog->to_text(ResourceTextSerializer::FORMAT_JSON));
 | 0.2.0 | `void` | [set_text](#set_text)(key: `StringName`, locale: `String`, text: `String`, context: `StringName` = `&""`) |
 | 0.2.0 | `String` | [to_po](#to_po)(locale: `String` = `""`) const |
 | 0.2.0 | `Translation[]` | [to_translations](#to_translations)() |
+
 
 ## Method Descriptions
 
@@ -179,3 +177,12 @@ file.StoreString(catalog.ToPo());
 `Translation[]` **to_translations**()
 
 Returns one [Translation](https://docs.godotengine.org/en/stable/classes/class_translation.html) per locale with all texts, contexts, plural forms and plural rules, for example to add them to the [TranslationServer](Class-TranslationServer). Loads all locales.
+
+
+## Guides
+
+- [Guide: Localization catalogs](Localization-Catalogs)
+- [Editing Catalogs](Localization-Editor)
+- [Localization](Localization)
+- [Text Localization](Text-Localization)
+

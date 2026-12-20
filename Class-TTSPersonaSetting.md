@@ -14,21 +14,21 @@ One stored text-to-speech persona of [TTSPersonaSettingsServer](Class-TTSPersona
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [default](#default)<br>
-&emsp;5.2\. [interrupt](#interrupt)<br>
-&emsp;5.3\. [language](#language)<br>
-&emsp;5.4\. [persona_name](#persona_name)<br>
-&emsp;5.5\. [pitch](#pitch)<br>
-&emsp;5.6\. [rate](#rate)<br>
-&emsp;5.7\. [voice](#voice)<br>
-&emsp;5.8\. [volume](#volume)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [copy_from_persona](#copy_from_persona)<br>
-&emsp;6.2\. [to_persona](#to_persona)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [default](#default)<br>
+&emsp;4.2\. [interrupt](#interrupt)<br>
+&emsp;4.3\. [language](#language)<br>
+&emsp;4.4\. [persona_name](#persona_name)<br>
+&emsp;4.5\. [pitch](#pitch)<br>
+&emsp;4.6\. [rate](#rate)<br>
+&emsp;4.7\. [voice](#voice)<br>
+&emsp;4.8\. [volume](#volume)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [copy_from_persona](#copy_from_persona)<br>
+&emsp;5.2\. [to_persona](#to_persona)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -50,9 +50,6 @@ scout->set_rate(1.4);
 TTSPersonaSettingsServer::get_singleton()->add_record(scout);
 ```
 
-## Tutorials
-
-- [Guide: TTS-Persona-Settings](TTS-Persona-Settings)
 
 ## Properties
 
@@ -67,12 +64,14 @@ TTSPersonaSettingsServer::get_singleton()->add_record(scout);
 | 0.3.0 | `String` | [voice](#voice) | `""` |
 | 0.3.0 | `int` | [volume](#volume) | `50` |
 
+
 ## Methods
 
 | Version | Return | Signature |
 |---|---|---|
 | 0.3.0 | `void` | [copy_from_persona](#copy_from_persona)(persona: `TTSPersona`) |
 | 0.3.0 | `TTSPersona` | [to_persona](#to_persona)() const |
+
 
 ## Property Descriptions
 
@@ -132,6 +131,7 @@ See [`TTSPersona.voice`](Class-TTSPersona#voice). A voice that does not exist on
 
 See [`TTSPersona.volume`](Class-TTSPersona#volume). From `0` to `100`.
 
+
 ## Method Descriptions
 
 ### copy_from_persona
@@ -143,3 +143,9 @@ Takes all values of `persona`. `default` is not changed.
 `TTSPersona` **to_persona**() const
 
 Returns a new [TTSPersona](Class-TTSPersona) with the values of this record. Changing it does not change the record.
+
+
+## Guides
+
+- [Guide: TTS-Persona-Settings](TTS-Persona-Settings)
+

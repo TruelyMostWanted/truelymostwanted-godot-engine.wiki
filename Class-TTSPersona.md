@@ -22,7 +22,8 @@ A text to speech voice with its settings, used by [TTSServer](Class-TTSServer).
 &emsp;3.4\. [pitch](#pitch)<br>
 &emsp;3.5\. [rate](#rate)<br>
 &emsp;3.6\. [voice](#voice)<br>
-&emsp;3.7\. [volume](#volume)
+&emsp;3.7\. [volume](#volume)<br>
+4\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -55,6 +56,7 @@ TtsServer.AddPersona(narrator);
 TtsServer.Speak("Once upon a time...", narrator);
 ```
 
+
 ## Properties
 
 | Version | Type | Name | Default |
@@ -66,6 +68,7 @@ TtsServer.Speak("Once upon a time...", narrator);
 | 0.1.0 | `float` | [rate](#rate) | `1.0` |
 | 0.1.0 | `String` | [voice](#voice) | `""` |
 | 0.1.0 | `int` | [volume](#volume) | `50` |
+
 
 ## Property Descriptions
 
@@ -119,3 +122,11 @@ The voice to speak with: an `"id"` or a `"name"` from [`TTSServer.get_voices()`]
 - `int get_volume()`
 
 The volume, from `0` (silent) to `100` (loudest). Values outside this range are clamped.
+
+
+## Guides
+
+- [Dialogue speakers](Dialogue-Speakers)
+- [Text to speech](Text-to-Speech)
+- [TTS Persona Settings](TTS-Persona-Settings)
+

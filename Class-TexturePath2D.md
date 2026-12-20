@@ -15,12 +15,12 @@ A texture that lies as a band along the [Path2D](https://docs.godotengine.org/en
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [autoscroll](#autoscroll)<br>
-&emsp;5.2\. [scroll_offset](#scroll_offset)<br>
-6\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [autoscroll](#autoscroll)<br>
+&emsp;4.2\. [scroll_offset](#scroll_offset)<br>
+5\. [Decisions](#decisions)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -29,6 +29,7 @@ A texture that lies as a band along the [Path2D](https://docs.godotengine.org/en
 - **Does not:** hold the curve (that is [Path2D](https://docs.godotengine.org/en/stable/classes/class_path2d.html)), move objects along it (that is [PathFollow2D](https://docs.godotengine.org/en/stable/classes/class_pathfollow2d.html)), draw free points (that is [Line2D](https://docs.godotengine.org/en/stable/classes/class_line2d.html)) or leave a trail (that is [Trail2D](Class-Trail2D)).
 - **Used by:** the 2D view of the editor and the user's scripts.
 - **Data model:** [#1485](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1485), `TexturePath2D`.
+
 
 ## Description
 
@@ -80,9 +81,6 @@ The Scene dock shows a warning at the node in these cases:
 
 None of them prints an error. Call it from the main thread. It works the same on all platforms and on the web.
 
-## Tutorials
-
-- [Texture paths](Texture-Paths)
 
 ## Properties
 
@@ -90,6 +88,7 @@ None of them prints an error. Call it from the main thread. It works the same on
 |---|---|---|
 | 0.4.0 | `float` | [autoscroll](#autoscroll) = `0.0` |
 | 0.4.0 | `float` | [scroll_offset](#scroll_offset) = `0.0` |
+
 
 ## Property Descriptions
 
@@ -113,6 +112,7 @@ Moving does not change the shape of the band. With Stretch, what leaves at the e
 
 On invalid input: a number that is not finite gives an error, and the old value stays.
 
+
 ## Decisions
 
 | Question | Decision | Example |
@@ -122,3 +122,9 @@ On invalid input: a number that is not finite gives an error, and the old value 
 | Why is it a `Line2D`? | Width, joints, caps and colors are there already, as in `Trail2D`. (decided by the agent, 2026-12-20) | `band.width = 64.0` |
 | Why two values for moving? | One for a belt that just runs, one for a script or an animation. `Parallax2D` has the same two names. (decided by the agent, 2026-12-20) | `band.scroll_offset = 100.0` |
 | Why does the offset not start again at 0? | A box could not use it as its place. (decided by the agent, 2026-12-20) | `box.progress = band.scroll_offset` |
+
+
+## Guides
+
+- [Texture paths](Texture-Paths)
+

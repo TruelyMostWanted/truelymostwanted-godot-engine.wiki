@@ -16,22 +16,22 @@ A texture that lies as a flat band along the [Path3D](https://docs.godotengine.o
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
 &emsp;2.1\. [A shader that faces the camera](#a-shader-that-faces-the-camera)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [autoscroll](#autoscroll)<br>
-&emsp;5.2\. [color](#color)<br>
-&emsp;5.3\. [color_gradient](#color_gradient)<br>
-&emsp;5.4\. [material](#material)<br>
-&emsp;5.5\. [mesh_alignment](#mesh_alignment)<br>
-&emsp;5.6\. [scroll_offset](#scroll_offset)<br>
-&emsp;5.7\. [shaded](#shaded)<br>
-&emsp;5.8\. [texture](#texture)<br>
-&emsp;5.9\. [tile_length](#tile_length)<br>
-&emsp;5.10\. [tiling_mode](#tiling_mode)<br>
-&emsp;5.11\. [width](#width)<br>
-&emsp;5.12\. [width_curve](#width_curve)<br>
-6\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [autoscroll](#autoscroll)<br>
+&emsp;4.2\. [color](#color)<br>
+&emsp;4.3\. [color_gradient](#color_gradient)<br>
+&emsp;4.4\. [material](#material)<br>
+&emsp;4.5\. [mesh_alignment](#mesh_alignment)<br>
+&emsp;4.6\. [scroll_offset](#scroll_offset)<br>
+&emsp;4.7\. [shaded](#shaded)<br>
+&emsp;4.8\. [texture](#texture)<br>
+&emsp;4.9\. [tile_length](#tile_length)<br>
+&emsp;4.10\. [tiling_mode](#tiling_mode)<br>
+&emsp;4.11\. [width](#width)<br>
+&emsp;4.12\. [width_curve](#width_curve)<br>
+5\. [Decisions](#decisions)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -40,6 +40,7 @@ A texture that lies as a flat band along the [Path3D](https://docs.godotengine.o
 - **Does not:** hold the curve (that is [Path3D](https://docs.godotengine.org/en/stable/classes/class_path3d.html)), move objects along it (that is [PathFollow3D](https://docs.godotengine.org/en/stable/classes/class_pathfollow3d.html)), leave a trail (that is [Trail3D](https://docs.godotengine.org/en/stable/classes/class_trail3d.html)) or build solid shapes and collision (that is [CSGPolygon3D](https://docs.godotengine.org/en/stable/classes/class_csgpolygon3d.html)).
 - **Used by:** the 3D view of the editor and the user's scripts.
 - **Data model:** [#1485](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1485), `TexturePath3D` and `BandVertex`.
+
 
 ## Description
 
@@ -107,9 +108,6 @@ void fragment() {
 }
 ```
 
-## Tutorials
-
-- [Texture paths](Texture-Paths)
 
 ## Properties
 
@@ -129,6 +127,7 @@ void fragment() {
 | 0.4.0 | `Curve` | [width_curve](#width_curve) = `null` |
 
 Every property has a setter `set_<name>()` and a getter `get_<name>()`. The getter of `shaded` is `is_shaded()`.
+
 
 ## Property Descriptions
 
@@ -208,6 +207,7 @@ On invalid input: a negative value counts as 0. A number that is not finite give
 
 Width from the start to the end of the path, multiplied with [width](#width). `null` is allowed.
 
+
 ## Decisions
 
 | Question | Decision | Example |
@@ -219,3 +219,9 @@ Width from the start to the end of the path, multiplied with [width](#width). `n
 | Why `tile_length` and not `tiling_multiplier` as in `Trail3D`? | A length can be measured in the level, and 0 fits most textures. (decided by the agent, 2026-12-20) | `rails.tile_length = 1.5` |
 | Why is it lit by default? | Rails and belts are part of the level. (decided by the agent, 2026-12-20) | `spark.shaded = false` |
 | Why no setting for transparency? | The built-in material can do both, holes and solid parts. (decided by the agent, 2026-12-20) | `rails.texture = preload("res://rails.png")` |
+
+
+## Guides
+
+- [Texture paths](Texture-Paths)
+

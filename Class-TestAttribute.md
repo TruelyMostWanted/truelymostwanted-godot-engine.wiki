@@ -15,14 +15,14 @@ Marks a C# method as a unit test. Written as `[Test]`.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Constructors](#constructors)<br>
-5\. [Properties](#properties)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [Name](#name)<br>
-7\. [Decisions](#decisions)<br>
-&emsp;7.1\. [Why is it called `[Test]` if NUnit has the same name?](#why-is-it-called-test-if-nunit-has-the-same-name)<br>
-&emsp;7.2\. [May a test class have a constructor with parameters?](#may-a-test-class-have-a-constructor-with-parameters)
+3\. [Constructors](#constructors)<br>
+4\. [Properties](#properties)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [Name](#name)<br>
+6\. [Decisions](#decisions)<br>
+&emsp;6.1\. [Why is it called `[Test]` if NUnit has the same name?](#why-is-it-called-test-if-nunit-has-the-same-name)<br>
+&emsp;6.2\. [May a test class have a constructor with parameters?](#may-a-test-class-have-a-constructor-with-parameters)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -31,6 +31,7 @@ Marks a C# method as a unit test. Written as `[Test]`.
 - **Does not:** run the test. The Tests tab and the [start parameters](Class-ProjectSettings#start-parameters) do that.
 - **Used by:** your C# scripts, the Tests tab of the debugger.
 - **Data model:** #924, `TestInfo`
+
 
 ## Description
 
@@ -80,9 +81,6 @@ public partial class Armor : RefCounted
 }
 ```
 
-## Tutorials
-
-- [Unit Tests](Unit-Tests)
 
 ## Constructors
 
@@ -90,11 +88,13 @@ public partial class Armor : RefCounted
 |---|---|
 | TestAttribute(name: `string` = `""`) | Marks the method as a test. An empty `name` or `null` shows the method name. Invalid use on a method is an error of the build, see [Name](#name). |
 
+
 ## Properties
 
 | Version | Type | Name |
 |---|---|---|
 | 0.4.0 | `string` | [Name](#name) = `""` |
+
 
 ## Property Descriptions
 
@@ -113,6 +113,7 @@ Invalid use stops the build:
 | another return type, also `async void` | `A method with [Test] must return bool, Error, Task<bool> or Task<Error>.` |
 | parameters, or a generic method | `A method with [Test] cannot have parameters.` |
 | a class that is no Godot script, or a nested class | `[Test] works only in a Godot script class.` |
+
 
 ## Decisions
 
@@ -138,3 +139,9 @@ private static bool TestEmpty()
     return armor.Reduce(damage: 40, type: DamageType.Sword) == 40;
 }
 ```
+
+
+## Guides
+
+- [Unit Tests](Unit-Tests)
+

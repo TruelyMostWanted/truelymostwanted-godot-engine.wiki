@@ -14,20 +14,20 @@ Texts with context, plurals and placeholders from [TextLocalizationCatalog](Clas
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [key_missing(key: `StringName`, locale: `String`)](#key_missingkey-stringname-locale-string)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [get_key_id](#get_key_id)<br>
-&emsp;6.2\. [get_missing_keys](#get_missing_keys)<br>
-&emsp;6.3\. [get_translation_keys](#get_translation_keys)<br>
-&emsp;6.4\. [has_translation](#has_translation)<br>
-&emsp;6.5\. [translate](#translate)<br>
-&emsp;6.6\. [translate_for_locale](#translate_for_locale)<br>
-&emsp;6.7\. [translate_id](#translate_id)<br>
-7\. [Examples](#examples)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+&emsp;4.1\. [key_missing(key: `StringName`, locale: `String`)](#key_missingkey-stringname-locale-string)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [get_key_id](#get_key_id)<br>
+&emsp;5.2\. [get_missing_keys](#get_missing_keys)<br>
+&emsp;5.3\. [get_translation_keys](#get_translation_keys)<br>
+&emsp;5.4\. [has_translation](#has_translation)<br>
+&emsp;5.5\. [translate](#translate)<br>
+&emsp;5.6\. [translate_for_locale](#translate_for_locale)<br>
+&emsp;5.7\. [translate_id](#translate_id)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -66,14 +66,11 @@ int goldId = TextLocalizationServer.GetKeyId("HUD_GOLD");
 label.Text = TextLocalizationServer.TranslateId(goldId, -1, new Godot.Collections.Dictionary { { "gold", gold } });
 ```
 
-## Tutorials
-
-- [Guide: Text localization](Text-Localization)
-- [Guide: Text insertion](Text-Insertion)
 
 ## Properties
 
 This class has no properties.
+
 
 ## Methods
 
@@ -89,11 +86,13 @@ This class has no properties.
 
 The singleton is `TextLocalizationServer` (C++: `TextLocalizationServer::get_singleton()`). The inherited methods are listed in [LocalizationServer](Class-LocalizationServer); its static methods (`set_locale()`, `get_locale()`, `get_fallback_locale()`, `get_locale_chain()`) are also reachable through this class.
 
+
 ## Signals
 
 ### key_missing(key: `StringName`, locale: `String`)
 
 Emitted in debug builds when `translate()` or `translate_id()` finds no text for `key` in the chain of `locale`. Once per key and locale. Not available in release builds.
+
 
 ## Method Descriptions
 
@@ -132,7 +131,8 @@ Like `translate()`, for another locale and without changing the current one. Col
 
 Like `translate()` for an id from `get_key_id()`: one array read, no hashing. An invalid id returns an empty string. A key without a text returns the key.
 
-## Examples
+
+## Example
 
 **GDScript**
 ```gdscript
@@ -182,3 +182,12 @@ String again = texts->translate_id(id);
 PackedStringArray keys = texts->get_translation_keys("Hallo");
 PackedStringArray missing = texts->get_missing_keys("de");
 ```
+
+
+## Guides
+
+- [Guide: Text localization](Text-Localization)
+- [Guide: Text insertion](Text-Insertion)
+- [Localization](Localization)
+- [Localized Text](Localized-Text)
+

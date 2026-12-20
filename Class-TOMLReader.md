@@ -15,7 +15,7 @@ Reads a TOML file record by record.
 
 1\. [Description](#description)<br>
 2\. [Methods](#methods)<br>
-3\. [Method descriptions](#method-descriptions)<br>
+3\. [Method Descriptions](#method-descriptions)<br>
 &emsp;3.1\. [close](#close)<br>
 &emsp;3.2\. [get_line](#get_line)<br>
 &emsp;3.3\. [get_result](#get_result)<br>
@@ -23,7 +23,8 @@ Reads a TOML file record by record.
 &emsp;3.5\. [is_open](#is_open)<br>
 &emsp;3.6\. [open](#open)<br>
 &emsp;3.7\. [read_record](#read_record)<br>
-&emsp;3.8\. [read_records](#read_records)
+&emsp;3.8\. [read_records](#read_records)<br>
+4\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -48,6 +49,7 @@ while (!reader.IsEof())
 reader.Close();
 ```
 
+
 ## Methods
 
 | Version | Return | Method |
@@ -61,7 +63,8 @@ reader.Close();
 | 0.3.0 | `Variant` | [read_record](#read_record)() |
 | 0.3.0 | `Array` | [read_records](#read_records)(count: int) |
 
-## Method descriptions
+
+## Method Descriptions
 
 ### close
 Closes the file. Records already read stay valid.
@@ -86,3 +89,10 @@ Returns the next record.
 
 ### read_records
 Returns up to `count` records.
+
+
+## Guides
+
+- [Binary table format](Binary-Table-Format)
+- [Large data tables](Large-Data-Tables)
+

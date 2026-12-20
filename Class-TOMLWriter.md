@@ -15,11 +15,12 @@ Writes records as TOML tables.
 
 1\. [Description](#description)<br>
 2\. [Methods](#methods)<br>
-3\. [Method descriptions](#method-descriptions)<br>
+3\. [Method Descriptions](#method-descriptions)<br>
 &emsp;3.1\. [close](#close)<br>
 &emsp;3.2\. [open](#open)<br>
 &emsp;3.3\. [write_record](#write_record)<br>
-&emsp;3.4\. [write_records](#write_records)
+&emsp;3.4\. [write_records](#write_records)<br>
+4\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -40,6 +41,7 @@ writer.WriteRecords(items);
 writer.Close();
 ```
 
+
 ## Methods
 
 | Version | Return | Method |
@@ -49,7 +51,8 @@ writer.Close();
 | 0.3.0 | `int` (Error) | [write_record](#write_record)(record: Variant) |
 | 0.3.0 | `int` (Error) | [write_records](#write_records)(records: Array) |
 
-## Method descriptions
+
+## Method Descriptions
 
 ### close
 Closes the file and renames the temp file to its path. Returns an [Error](https://docs.godotengine.org/en/stable/classes/class_%40globalscope.html#enum-globalscope-error).
@@ -62,3 +65,9 @@ Writes one record as a table.
 
 ### write_records
 Writes an array of records as `[[name]]` tables.
+
+
+## Guides
+
+- No guide yet.
+

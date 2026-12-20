@@ -14,19 +14,19 @@ A set of named values for the placeholders of [TextInsertionServer](Class-TextIn
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [priority](#priority)<br>
-&emsp;5.2\. [values](#values)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [get_value](#get_value)<br>
-&emsp;6.2\. [has_value](#has_value)<br>
-&emsp;6.3\. [remove_value](#remove_value)<br>
-&emsp;6.4\. [set_from_data_table](#set_from_data_table)<br>
-&emsp;6.5\. [set_value](#set_value)<br>
-&emsp;6.6\. [to_data_table](#to_data_table)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [priority](#priority)<br>
+&emsp;4.2\. [values](#values)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [get_value](#get_value)<br>
+&emsp;5.2\. [has_value](#has_value)<br>
+&emsp;5.3\. [remove_value](#remove_value)<br>
+&emsp;5.4\. [set_from_data_table](#set_from_data_table)<br>
+&emsp;5.5\. [set_value](#set_value)<br>
+&emsp;5.6\. [to_data_table](#to_data_table)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -69,9 +69,6 @@ TextInsertionServer::get_singleton()->add_values(values);
 
 **Note:** Resources hold values only, no code. Change them on the main thread.
 
-## Tutorials
-
-- [Guide: Text Insertion](Text-Insertion)
 
 ## Properties
 
@@ -79,6 +76,7 @@ TextInsertionServer::get_singleton()->add_values(values);
 |---|---|---|---|
 | 0.2.0 | `int` | [priority](#priority) | `0` |
 | 0.2.0 | `Dictionary[StringName, Variant]` | [values](#values) | `{}` |
+
 
 ## Methods
 
@@ -90,6 +88,7 @@ TextInsertionServer::get_singleton()->add_values(values);
 | 0.2.0 | `Error` | [set_from_data_table](#set_from_data_table)(table: `DataTable`) |
 | 0.2.0 | `void` | [set_value](#set_value)(name: `StringName`, value: `Variant`) |
 | 0.2.0 | `DataTable` | [to_data_table](#to_data_table)() const |
+
 
 ## Property Descriptions
 
@@ -108,6 +107,7 @@ The order among the resources added to [TextInsertionServer](Class-TextInsertion
 The values by name. `String` keys are converted to `StringName`.
 
 **Note:** The returned dictionary is a copy. Use `set_value()` or assign a whole dictionary to change the values.
+
 
 ## Method Descriptions
 
@@ -154,3 +154,10 @@ DataTable table = values.ToDataTable();
 table.SetCell(0, table.FindColumn("text"), "12");
 values.SetFromDataTable(table);
 ```
+
+
+## Guides
+
+- [Guide: Text Insertion](Text-Insertion)
+- [Localization](Localization)
+

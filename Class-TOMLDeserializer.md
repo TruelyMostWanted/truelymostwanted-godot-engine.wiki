@@ -15,7 +15,7 @@ Reads TOML text or files as objects and values.
 
 1\. [Description](#description)<br>
 2\. [Methods](#methods)<br>
-3\. [Method descriptions](#method-descriptions)<br>
+3\. [Method Descriptions](#method-descriptions)<br>
 &emsp;3.1\. [deserialize](#deserialize)<br>
 &emsp;3.2\. [deserialize_from_file](#deserialize_from_file)<br>
 &emsp;3.3\. [deserialize_from_file_into](#deserialize_from_file_into)<br>
@@ -23,7 +23,8 @@ Reads TOML text or files as objects and values.
 &emsp;3.5\. [request_deserialize_from_file_into](#request_deserialize_from_file_into)<br>
 &emsp;3.6\. [try_deserialize](#try_deserialize)<br>
 &emsp;3.7\. [try_deserialize_from_file_into](#try_deserialize_from_file_into)<br>
-&emsp;3.8\. [try_deserialize_into](#try_deserialize_into)
+&emsp;3.8\. [try_deserialize_into](#try_deserialize_into)<br>
+4\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -44,6 +45,7 @@ var items = TomlDeserializer.DeserializeFromFile("user://items.toml", typeof(Ite
 
 See [TOML](TOML).
 
+
 ## Methods
 
 | Version | Return | Method |
@@ -57,7 +59,8 @@ See [TOML](TOML).
 | 0.3.3 | `DataResult` | [try_deserialize_from_file_into](#try_deserialize_from_file_into)(path: String, target: Variant, options: TOMLOptions = null) static |
 | 0.3.3 | `DataResult` | [try_deserialize_into](#try_deserialize_into)(text: String, target: Variant, options: TOMLOptions = null) static |
 
-## Method descriptions
+
+## Method Descriptions
 
 ### deserialize
 Reads `text` as `type`. Prints the error and returns `null` on failure.
@@ -82,3 +85,9 @@ Like [deserialize_from_file_into](#deserialize_from_file_into), with the details
 
 ### try_deserialize_into
 Like [deserialize_into](#deserialize_into), with the details in the result.
+
+
+## Guides
+
+- [Data tables](Data-Tables)
+

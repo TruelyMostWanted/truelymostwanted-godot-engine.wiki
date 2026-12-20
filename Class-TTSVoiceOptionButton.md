@@ -16,7 +16,8 @@ A menu that lists the text-to-speech voices of the system. Guide: [Device Option
 1\. [Properties](#properties)<br>
 2\. [Methods](#methods)<br>
 3\. [Signals](#signals)<br>
-4\. [Descriptions](#descriptions)
+4\. [Descriptions](#descriptions)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Properties
@@ -26,6 +27,7 @@ A menu that lists the text-to-speech voices of the system. Guide: [Device Option
 | 0.3.1 | String | `voice` | `""` |
 | 0.3.1 | String | `voice_language` | `""` |
 
+
 ## Methods
 
 | Version | Return | Method |
@@ -33,9 +35,11 @@ A menu that lists the text-to-speech voices of the system. Guide: [Device Option
 | 0.3.1 | bool | `is_tts_available()` static |
 | 0.3.1 | void | `refresh()` |
 
+
 ## Signals
 
 - `voice_selected(voice: String)`: the player selected an entry; the voice id.
+
 
 ## Descriptions
 
@@ -45,3 +49,9 @@ A menu that lists the text-to-speech voices of the system. Guide: [Device Option
 - `refresh()`: rebuilds the list; does nothing in the editor.
 
 C++ header: `scene/gui/tts_voice_option_button.h`. C#: `TtsVoiceOptionButton`.
+
+
+## Guides
+
+- [Device Option Buttons](Device-Option-Buttons)
+

@@ -15,12 +15,13 @@ Writes objects and values as TOML text or files.
 
 1\. [Description](#description)<br>
 2\. [Methods](#methods)<br>
-3\. [Method descriptions](#method-descriptions)<br>
+3\. [Method Descriptions](#method-descriptions)<br>
 &emsp;3.1\. [request_serialize_to_file](#request_serialize_to_file)<br>
 &emsp;3.2\. [serialize](#serialize)<br>
 &emsp;3.3\. [serialize_to_file](#serialize_to_file)<br>
 &emsp;3.4\. [try_serialize](#try_serialize)<br>
-&emsp;3.5\. [try_serialize_to_file](#try_serialize_to_file)
+&emsp;3.5\. [try_serialize_to_file](#try_serialize_to_file)<br>
+4\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -44,6 +45,7 @@ TomlSerializer.SerializeToFile("user://items.toml", items);
 
 See [TOML](TOML).
 
+
 ## Methods
 
 | Version | Return | Method |
@@ -54,7 +56,8 @@ See [TOML](TOML).
 | 0.3.3 | `DataResult` | [try_serialize](#try_serialize)(value: Variant, options: TOMLOptions = null) static |
 | 0.3.3 | `DataResult` | [try_serialize_to_file](#try_serialize_to_file)(path: String, value: Variant, options: TOMLOptions = null) static |
 
-## Method descriptions
+
+## Method Descriptions
 
 ### request_serialize_to_file
 Writes the file on a worker thread. Objects are mapped on the main thread before the request starts.
@@ -70,3 +73,9 @@ Like [serialize](#serialize); the value of the result is the text.
 
 ### try_serialize_to_file
 Like [serialize_to_file](#serialize_to_file), with the error and its details in the result.
+
+
+## Guides
+
+- [Data tables](Data-Tables)
+

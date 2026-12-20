@@ -14,12 +14,12 @@ A text with placeholders, parsed once by [TextInsertionServer](Class-TextInserti
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Method Descriptions](#method-descriptions)<br>
-&emsp;4.1\. [get_names](#get_names)<br>
-&emsp;4.2\. [get_source](#get_source)<br>
-&emsp;4.3\. [has_name](#has_name)
+2\. [Methods](#methods)<br>
+3\. [Method Descriptions](#method-descriptions)<br>
+&emsp;3.1\. [get_names](#get_names)<br>
+&emsp;3.2\. [get_source](#get_source)<br>
+&emsp;3.3\. [has_name](#has_name)<br>
+4\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -76,9 +76,6 @@ if (tmpl->has_name("gold")) {
 
 **Note:** A template does not change after parsing and can be used from several threads.
 
-## Tutorials
-
-- [Guide: Text Insertion](Text-Insertion)
 
 ## Methods
 
@@ -87,6 +84,7 @@ if (tmpl->has_name("gold")) {
 | 0.2.0 | `Array[StringName]` | [get_names](#get_names)() const |
 | 0.2.0 | `String` | [get_source](#get_source)() const |
 | 0.2.0 | `bool` | [has_name](#has_name)(name: `StringName`) const |
+
 
 ## Method Descriptions
 
@@ -104,3 +102,10 @@ Returns the text the template was parsed from.
 `bool` **has_name**(name: `StringName`) const
 
 Returns `true` if the text has a placeholder for `name`.
+
+
+## Guides
+
+- [Guide: Text Insertion](Text-Insertion)
+- [Localization](Localization)
+

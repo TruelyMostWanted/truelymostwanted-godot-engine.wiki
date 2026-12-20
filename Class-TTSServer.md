@@ -14,44 +14,44 @@ Server for text to speech with voice personas.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Signals](#signals)<br>
-&emsp;4.1\. [utterance_boundary(id: `int`, char_pos: `int`)](#utterance_boundaryid-int-char_pos-int)<br>
-&emsp;4.2\. [utterance_canceled(id: `int`)](#utterance_canceledid-int)<br>
-&emsp;4.3\. [utterance_ended(id: `int`)](#utterance_endedid-int)<br>
-&emsp;4.4\. [utterance_started(id: `int`)](#utterance_startedid-int)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [add_persona](#add_persona)<br>
-&emsp;5.2\. [clear_persona_overrides](#clear_persona_overrides)<br>
-&emsp;5.3\. [clear_personas](#clear_personas)<br>
-&emsp;5.4\. [get_base_persona](#get_base_persona)<br>
-&emsp;5.5\. [get_default_persona](#get_default_persona)<br>
-&emsp;5.6\. [get_default_persona_name](#get_default_persona_name)<br>
-&emsp;5.7\. [get_default_persona_override](#get_default_persona_override)<br>
-&emsp;5.8\. [get_pending_utterances](#get_pending_utterances)<br>
-&emsp;5.9\. [get_persona](#get_persona)<br>
-&emsp;5.10\. [get_persona_names](#get_persona_names)<br>
-&emsp;5.11\. [get_persona_override](#get_persona_override)<br>
-&emsp;5.12\. [get_persona_overrides](#get_persona_overrides)<br>
-&emsp;5.13\. [get_personas](#get_personas)<br>
-&emsp;5.14\. [get_voices](#get_voices)<br>
-&emsp;5.15\. [has_persona](#has_persona)<br>
-&emsp;5.16\. [has_persona_override](#has_persona_override)<br>
-&emsp;5.17\. [is_available](#is_available)<br>
-&emsp;5.18\. [is_paused](#is_paused)<br>
-&emsp;5.19\. [is_speaking](#is_speaking)<br>
-&emsp;5.20\. [pause](#pause)<br>
-&emsp;5.21\. [remove_persona](#remove_persona)<br>
-&emsp;5.22\. [remove_persona_override](#remove_persona_override)<br>
-&emsp;5.23\. [resolve_voice_id](#resolve_voice_id)<br>
-&emsp;5.24\. [resume](#resume)<br>
-&emsp;5.25\. [set_default_persona](#set_default_persona)<br>
-&emsp;5.26\. [set_default_persona_override](#set_default_persona_override)<br>
-&emsp;5.27\. [set_persona_override](#set_persona_override)<br>
-&emsp;5.28\. [speak](#speak)<br>
-&emsp;5.29\. [speak_with_persona](#speak_with_persona)<br>
-&emsp;5.30\. [stop](#stop)
+2\. [Methods](#methods)<br>
+3\. [Signals](#signals)<br>
+&emsp;3.1\. [utterance_boundary(id: `int`, char_pos: `int`)](#utterance_boundaryid-int-char_pos-int)<br>
+&emsp;3.2\. [utterance_canceled(id: `int`)](#utterance_canceledid-int)<br>
+&emsp;3.3\. [utterance_ended(id: `int`)](#utterance_endedid-int)<br>
+&emsp;3.4\. [utterance_started(id: `int`)](#utterance_startedid-int)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [add_persona](#add_persona)<br>
+&emsp;4.2\. [clear_persona_overrides](#clear_persona_overrides)<br>
+&emsp;4.3\. [clear_personas](#clear_personas)<br>
+&emsp;4.4\. [get_base_persona](#get_base_persona)<br>
+&emsp;4.5\. [get_default_persona](#get_default_persona)<br>
+&emsp;4.6\. [get_default_persona_name](#get_default_persona_name)<br>
+&emsp;4.7\. [get_default_persona_override](#get_default_persona_override)<br>
+&emsp;4.8\. [get_pending_utterances](#get_pending_utterances)<br>
+&emsp;4.9\. [get_persona](#get_persona)<br>
+&emsp;4.10\. [get_persona_names](#get_persona_names)<br>
+&emsp;4.11\. [get_persona_override](#get_persona_override)<br>
+&emsp;4.12\. [get_persona_overrides](#get_persona_overrides)<br>
+&emsp;4.13\. [get_personas](#get_personas)<br>
+&emsp;4.14\. [get_voices](#get_voices)<br>
+&emsp;4.15\. [has_persona](#has_persona)<br>
+&emsp;4.16\. [has_persona_override](#has_persona_override)<br>
+&emsp;4.17\. [is_available](#is_available)<br>
+&emsp;4.18\. [is_paused](#is_paused)<br>
+&emsp;4.19\. [is_speaking](#is_speaking)<br>
+&emsp;4.20\. [pause](#pause)<br>
+&emsp;4.21\. [remove_persona](#remove_persona)<br>
+&emsp;4.22\. [remove_persona_override](#remove_persona_override)<br>
+&emsp;4.23\. [resolve_voice_id](#resolve_voice_id)<br>
+&emsp;4.24\. [resume](#resume)<br>
+&emsp;4.25\. [set_default_persona](#set_default_persona)<br>
+&emsp;4.26\. [set_default_persona_override](#set_default_persona_override)<br>
+&emsp;4.27\. [set_persona_override](#set_persona_override)<br>
+&emsp;4.28\. [speak](#speak)<br>
+&emsp;4.29\. [speak_with_persona](#speak_with_persona)<br>
+&emsp;4.30\. [stop](#stop)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -128,10 +128,6 @@ tts->add_persona(guard);
 int64_t id = tts->speak("Halt! Who goes there?", tts->get_persona("guard"));
 ```
 
-## Tutorials
-
-- [Guide: Text-to-Speech](Text-to-Speech)
-- [Guide: TTS-Persona-Settings](TTS-Persona-Settings)
 
 ## Methods
 
@@ -168,6 +164,7 @@ int64_t id = tts->speak("Halt! Who goes there?", tts->get_persona("guard"));
 | 0.1.0 | `int` | [speak_with_persona](#speak_with_persona)(text: `String`, persona_name: `StringName`) |
 | 0.1.0 | `void` | [stop](#stop)() |
 
+
 ## Signals
 
 ### utterance_boundary(id: `int`, char_pos: `int`)
@@ -187,6 +184,7 @@ Emitted when utterance `id` has been spoken completely.
 ### utterance_started(id: `int`)
 
 Emitted when the synthesizer starts to speak utterance `id`.
+
 
 ## Method Descriptions
 
@@ -363,3 +361,11 @@ Returns the ID of the utterance, or `-1` like `speak()`.
 `void` **stop**()
 
 Stops the current utterance and clears the queue. The platform emits `utterance_canceled` for each canceled utterance. Does nothing if text to speech is not available.
+
+
+## Guides
+
+- [Guide: Text-to-Speech](Text-to-Speech)
+- [Guide: TTS-Persona-Settings](TTS-Persona-Settings)
+- [Dialogue speakers](Dialogue-Speakers)
+

@@ -14,19 +14,19 @@ Settings server for the player's text-to-speech personas and the player's defaul
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Method Descriptions](#method-descriptions)<br>
-&emsp;4.1\. [add_persona](#add_persona)<br>
-&emsp;4.2\. [get_default_persona](#get_default_persona)<br>
-&emsp;4.3\. [get_missing_voice_personas](#get_missing_voice_personas)<br>
-&emsp;4.4\. [get_persona](#get_persona)<br>
-&emsp;4.5\. [get_persona_names](#get_persona_names)<br>
-&emsp;4.6\. [get_persona_value](#get_persona_value)<br>
-&emsp;4.7\. [has_persona](#has_persona)<br>
-&emsp;4.8\. [remove_persona](#remove_persona)<br>
-&emsp;4.9\. [set_default_persona](#set_default_persona)<br>
-&emsp;4.10\. [set_persona_value](#set_persona_value)
+2\. [Methods](#methods)<br>
+3\. [Method Descriptions](#method-descriptions)<br>
+&emsp;3.1\. [add_persona](#add_persona)<br>
+&emsp;3.2\. [get_default_persona](#get_default_persona)<br>
+&emsp;3.3\. [get_missing_voice_personas](#get_missing_voice_personas)<br>
+&emsp;3.4\. [get_persona](#get_persona)<br>
+&emsp;3.5\. [get_persona_names](#get_persona_names)<br>
+&emsp;3.6\. [get_persona_value](#get_persona_value)<br>
+&emsp;3.7\. [has_persona](#has_persona)<br>
+&emsp;3.8\. [remove_persona](#remove_persona)<br>
+&emsp;3.9\. [set_default_persona](#set_default_persona)<br>
+&emsp;3.10\. [set_persona_value](#set_persona_value)<br>
+4\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -96,11 +96,6 @@ personas->set_default_persona("narrator");
 TTSServer::get_singleton()->speak_with_persona("Welcome!", "narrator");
 ```
 
-## Tutorials
-
-- [Guide: TTS-Persona-Settings](TTS-Persona-Settings)
-- [Guide: Text-to-Speech](Text-to-Speech)
-- [Guide: Settings-Servers](Settings-Servers)
 
 ## Methods
 
@@ -116,6 +111,7 @@ TTSServer::get_singleton()->speak_with_persona("Welcome!", "narrator");
 | 0.1.0 | `void` | [remove_persona](#remove_persona)(name: `StringName`) |
 | 0.1.0 | `void` | [set_default_persona](#set_default_persona)(name: `StringName`) |
 | 0.1.0 | `void` | [set_persona_value](#set_persona_value)(name: `StringName`, property: `StringName`, value: `Variant`) |
+
 
 ## Method Descriptions
 
@@ -172,3 +168,11 @@ Makes the persona called `name` the player's default persona: [`TTSServer.speak(
 `void` **set_persona_value**(name: `StringName`, property: `StringName`, value: `Variant`)
 
 Sets the value `property` of the player's persona called `name` (a property of [TTSPersonaSetting](Class-TTSPersonaSetting), for example `"voice"`, `"volume"` or `"rate"`). The value is clamped to the range of the property. If the player has no persona with this name yet but the game has one, the player's entry is created from the values of the game first. Setting `"default"` calls `set_default_persona()`. The name itself can't be changed. Reports an error if there is no such persona or property.
+
+
+## Guides
+
+- [Guide: TTS-Persona-Settings](TTS-Persona-Settings)
+- [Guide: Text-to-Speech](Text-to-Speech)
+- [Guide: Settings-Servers](Settings-Servers)
+

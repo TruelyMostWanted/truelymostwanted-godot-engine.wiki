@@ -14,30 +14,30 @@ Fills `{name}` placeholders in texts from call arguments, providers, values and 
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Signals](#signals)<br>
-&emsp;4.1\. [value_changed(name: `StringName`)](#value_changedname-stringname)<br>
-&emsp;4.2\. [values_changed()](#values_changed)<br>
-5\. [Enumerations](#enumerations)<br>
-&emsp;5.1\. [enum Escape](#enum-escape)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [add_values](#add_values)<br>
-&emsp;6.2\. [get_value](#get_value)<br>
-&emsp;6.3\. [has_modifier](#has_modifier)<br>
-&emsp;6.4\. [has_provider](#has_provider)<br>
-&emsp;6.5\. [has_value](#has_value)<br>
-&emsp;6.6\. [insert](#insert)<br>
-&emsp;6.7\. [insert_template](#insert_template)<br>
-&emsp;6.8\. [notify_changed](#notify_changed)<br>
-&emsp;6.9\. [parse](#parse)<br>
-&emsp;6.10\. [register_modifier](#register_modifier)<br>
-&emsp;6.11\. [register_provider](#register_provider)<br>
-&emsp;6.12\. [remove_value](#remove_value)<br>
-&emsp;6.13\. [remove_values](#remove_values)<br>
-&emsp;6.14\. [set_value](#set_value)<br>
-&emsp;6.15\. [unregister_modifier](#unregister_modifier)<br>
-&emsp;6.16\. [unregister_provider](#unregister_provider)
+2\. [Methods](#methods)<br>
+3\. [Signals](#signals)<br>
+&emsp;3.1\. [value_changed(name: `StringName`)](#value_changedname-stringname)<br>
+&emsp;3.2\. [values_changed()](#values_changed)<br>
+4\. [Enumerations](#enumerations)<br>
+&emsp;4.1\. [enum Escape](#enum-escape)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [add_values](#add_values)<br>
+&emsp;5.2\. [get_value](#get_value)<br>
+&emsp;5.3\. [has_modifier](#has_modifier)<br>
+&emsp;5.4\. [has_provider](#has_provider)<br>
+&emsp;5.5\. [has_value](#has_value)<br>
+&emsp;5.6\. [insert](#insert)<br>
+&emsp;5.7\. [insert_template](#insert_template)<br>
+&emsp;5.8\. [notify_changed](#notify_changed)<br>
+&emsp;5.9\. [parse](#parse)<br>
+&emsp;5.10\. [register_modifier](#register_modifier)<br>
+&emsp;5.11\. [register_provider](#register_provider)<br>
+&emsp;5.12\. [remove_value](#remove_value)<br>
+&emsp;5.13\. [remove_values](#remove_values)<br>
+&emsp;5.14\. [set_value](#set_value)<br>
+&emsp;5.15\. [unregister_modifier](#unregister_modifier)<br>
+&emsp;5.16\. [unregister_provider](#unregister_provider)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -106,9 +106,6 @@ Ref<TextInsertionTemplate> greeting = texts->parse("Hello {player}, the {npc} gr
 
 **Note:** `insert()` parses a text once and keeps up to 256 parsed texts in a cache. For texts that are inserted very often, keep the [TextInsertionTemplate](Class-TextInsertionTemplate) from `parse()` and use `insert_template()`.
 
-## Tutorials
-
-- [Guide: Text Insertion](Text-Insertion)
 
 ## Methods
 
@@ -131,6 +128,7 @@ Ref<TextInsertionTemplate> greeting = texts->parse("Hello {player}, the {npc} gr
 | 0.2.0 | `void` | [unregister_modifier](#unregister_modifier)(name: `StringName`) |
 | 0.2.0 | `void` | [unregister_provider](#unregister_provider)(name: `StringName`) |
 
+
 ## Signals
 
 ### value_changed(name: `StringName`)
@@ -141,6 +139,7 @@ Emitted when the value for `name` is set or removed with `set_value()` or `remov
 
 Emitted when any number of values may have changed: a [TextInsertionValues](Class-TextInsertionValues) resource is added, removed or changed, or a provider or modifier is registered or removed. Always emitted on the main thread.
 
+
 ## Enumerations
 
 ### enum Escape
@@ -150,6 +149,7 @@ Emitted when any number of values may have changed: a [TextInsertionValues](Clas
 | 0.2.0 | `ESCAPE_DEFAULT` | 0 | Uses `ProjectSettings.internationalization/text_insertion/escape_bbcode`. |
 | 0.2.0 | `ESCAPE_NONE` | 1 | Inserts the values as they are. |
 | 0.2.0 | `ESCAPE_BBCODE` | 2 | Escapes the opening brackets of the inserted values for `RichTextLabel`, so that BBCode tags in values (for example in a player name) are shown as text. The text around the placeholders is not escaped. |
+
 
 ## Method Descriptions
 
@@ -238,3 +238,11 @@ Removes the custom modifier `name` and emits `values_changed`.
 `void` **unregister_provider**(name: `StringName`)
 
 Removes the provider for `name` and emits `values_changed`.
+
+
+## Guides
+
+- [Guide: Text Insertion](Text-Insertion)
+- [Localization](Localization)
+- [Localized Text](Localized-Text)
+

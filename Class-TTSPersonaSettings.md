@@ -14,10 +14,10 @@ Settings resource of [TTSPersonaSettingsServer](Class-TTSPersonaSettingsServer):
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Property Descriptions](#property-descriptions)<br>
-&emsp;4.1\. [personas](#personas)
+2\. [Properties](#properties)<br>
+3\. [Property Descriptions](#property-descriptions)<br>
+&emsp;3.1\. [personas](#personas)<br>
+4\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -38,15 +38,13 @@ for (int i = 0; i < personas.size(); i++) {
 }
 ```
 
-## Tutorials
-
-- [Guide: TTS-Persona-Settings](TTS-Persona-Settings)
 
 ## Properties
 
 | Version | Type | Name | Default |
 |---|---|---|---|
 | 0.1.0 | `TTSPersonaSetting[]` | [personas](#personas) | `[]` |
+
 
 ## Property Descriptions
 
@@ -56,3 +54,9 @@ for (int i = 0; i < personas.size(); i++) {
 - `TTSPersonaSetting[] get_personas()`
 
 The entries, one per persona, identified by [`TTSPersonaSetting.persona_name`](Class-TTSPersonaSetting#persona_name).
+
+
+## Guides
+
+- [Guide: TTS-Persona-Settings](TTS-Persona-Settings)
+
