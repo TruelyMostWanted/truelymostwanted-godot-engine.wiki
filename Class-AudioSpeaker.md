@@ -14,16 +14,17 @@ Plays an audio bus equally loud everywhere.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [bus](#bus)<br>
-&emsp;5.2\. [enabled](#enabled)<br>
-&emsp;5.3\. [volume_db](#volume_db)<br>
-&emsp;5.4\. [volume_linear](#volume_linear)<br>
-6\. [Decisions](#decisions)<br>
-&emsp;6.1\. [Why is there no play()?](#why-is-there-no-play)<br>
-&emsp;6.2\. [Why does it have no warning for `Master`?](#why-does-it-have-no-warning-for-master)
+3\. [Planned changes](#planned-changes)<br>
+4\. [Tutorials](#tutorials)<br>
+5\. [Properties](#properties)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [bus](#bus)<br>
+&emsp;6.2\. [enabled](#enabled)<br>
+&emsp;6.3\. [volume_db](#volume_db)<br>
+&emsp;6.4\. [volume_linear](#volume_linear)<br>
+7\. [Decisions](#decisions)<br>
+&emsp;7.1\. [Why is there no play()?](#why-is-there-no-play)<br>
+&emsp;7.2\. [Why does it have no warning for `Master`?](#why-does-it-have-no-warning-for-master)
 <!-- /toc -->
 
 ## Responsibility
@@ -59,6 +60,62 @@ public void EnterCar()
     GetNode<AudioSpeaker3D>(path: "RadioOutside").Enabled = false;
     GetNode<AudioSpeaker>(path: "RadioInside").Enabled = true;
 }
+```
+
+## Planned changes
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/#1589)
+
+The speaker runs "Set Volume" of an [AudioCommand](Class-AudioCommand#commands-on-players-and-speakers): `volume_db` moves to the value of the command over `fade_time`. The knob of a box, as data. Guide: [Audio Commands On Players](Audio-Commands-On-Players).
+
+- **Does:** moves its own `volume_db`, from where it stands.
+- **Does not:** play or stop (that is the player of its bus), or change the bus volume (that is the settings menu, [AudioBusSettings](Class-AudioBusSettings)).
+- **Data model:** [#1595](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/#1595), `SpeakerVolumeMove`
+
+| Return | Signature |
+|---|---|
+| `Error` | execute(command: `AudioCommand`) |
+| `Error` | execute_commands(commands: `AudioCommands`) |
+
+`Error` **execute**(command: `AudioCommand`)
+
+Runs "Set Volume" on this speaker. `AudioCommand.channel` is not read. A negative `fade_time` sets the value at once. A new move starts where the old one stands. The move runs in the process step of the speaker, so it waits in a pause unless `process_mode` says otherwise. The mix ramps the gain from the start to the end of each block, so nothing clicks; this ramp is new for every `volume_db` change of a speaker.
+
+The heard volume adds up in dB: the player, then the bus, then the speaker. A player at +6 dB, a bus at -3 dB and a speaker at +2 dB give +5 dB, before distance.
+
+On invalid input, nothing changes:
+
+| Input | Result |
+|---|---|
+| `null` | error, `ERR_INVALID_PARAMETER` |
+| The speaker is not in the scene tree | error, `ERR_UNCONFIGURED` |
+| Any other command than "Set Volume" | error that names the player of the bus, `ERR_UNAVAILABLE` |
+
+Leaving the tree ends a move; the value stays where it stands. Threads: main thread only. Web: no extra mixing, the move only sets a number.
+
+`Error` **execute_commands**(commands: `AudioCommands`)
+
+Runs all commands in order. If one fails, the others still run. Returns `OK` or the first error. `null` gives an error and `ERR_INVALID_PARAMETER`.
+
+**GDScript**
+```gdscript
+var down := AudioCommand.new()
+down.command = AudioCommand.COMMAND_SET_VOLUME
+down.volume_db = -80.0
+down.fade_time = 0.5
+$AudioSpeaker.execute(down)
+```
+
+**C#**
+```csharp
+var down = new AudioCommand();
+down.Command = AudioCommand.CommandEnum.SetVolume;
+down.VolumeDb = -80.0f;
+down.FadeTime = 0.5f;
+GetNode<AudioSpeaker>(path: "AudioSpeaker").Execute(command: down);
 ```
 
 ## Tutorials

@@ -17,6 +17,7 @@ A node for audio playback.
 1\. [Description](#description)<br>
 2\. [Planned changes](#planned-changes)<br>
 &emsp;2.1\. [Next and previous track](#next-and-previous-track)<br>
+&emsp;2.2\. [Audio commands](#audio-commands)<br>
 3\. [Tutorials](#tutorials)<br>
 4\. [Properties](#properties)<br>
 5\. [Methods](#methods)<br>
@@ -276,6 +277,70 @@ music.FinishTrack(); // As at the end of the track.
 | Does back start the same track again? | No, it goes to the track before. `restart_track()` [<] starts the same one again, `finish_track()` [>] ends it. (decided by me, 2026-12-20) |
 | Why does a restart not fade? | A fade of a track into itself sounds like an echo. 0.01 seconds is enough against a click. (decided by the agent, 2026-12-20) |
 | What does `finish_track()` do during a change? | The track that comes in counts as ended, as two quick calls of `play_next_track()`. (decided by the agent, 2026-12-20) |
+
+### Audio commands
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/#1589)
+
+The player runs an [AudioCommand](Class-AudioCommand#commands-on-players-and-speakers) on itself, the same way as [`AudioStreamPlayerServer.execute()`](Class-AudioStreamPlayerServer#execute) does for each player that fits. A radio or a jukebox can then keep its actions as data. Guide: [Audio Commands On Players](Audio-Commands-On-Players).
+
+- **Does:** runs one command, or a list in its order, on this player.
+- **Does not:** find players by a pattern (that is [AudioStreamPlayerServer](Class-AudioStreamPlayerServer)), or run queues and one-shots (that is [AudioMixerServer](Class-AudioMixerServer)).
+- **Data model:** [#1595](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/#1595), `AudioCommand`
+
+| Return | Signature |
+|---|---|
+| `Error` | execute(command: `AudioCommand`) |
+| `Error` | execute_commands(commands: `AudioCommands`) |
+
+`Error` **execute**(command: `AudioCommand`)
+
+Runs `command` on this player. `AudioCommand.channel` is not read, so the same list works here and on the server. Returns `OK` if the player could do it.
+
+- **Playlist moves:** with an [AudioStreamPlaylist](Class-AudioStreamPlaylist) as `stream`, "Play Next", "Play Previous", "Set Queue Index", "Restart Track" and "Finish Track" call `play_next_track()`, `play_previous_track()`, `play_track(queue_index)`, `restart_track()` and `finish_track()`. `fade_time` and `loop_mode` are not read: the playlist decides.
+- **Everything else:** as the table of [AudioCommand](Class-AudioCommand#planned-changes) for a player.
+- **Threads:** call it from the main thread, as `play()`. Web: nothing differs.
+
+On invalid input, nothing changes:
+
+| Input | Result |
+|---|---|
+| `null`, a missing `stream_path` or `clip_name`, `pitch_scale` not above 0 | error, `ERR_INVALID_PARAMETER` |
+| The player is not in the scene tree | error, `ERR_UNCONFIGURED` |
+| A playlist move, but `stream` is no playlist | error that says "needs a playlist", `ERR_UNAVAILABLE` |
+| "Enqueue", "Dequeue", "Clear", "Play One Shot" | error that names `AudioMixerServer`, `ERR_UNAVAILABLE` |
+| "Stop All" | error that names `AudioStreamPlayerServer`, `ERR_UNAVAILABLE` |
+| The stream file is missing or is no audio | error, `ERR_FILE_NOT_FOUND` or `ERR_FILE_UNRECOGNIZED` |
+
+`Error` **execute_commands**(commands: `AudioCommands`)
+
+Runs all commands in order on this player. If one fails, the others still run. Returns `OK` or the first error. `null` gives an error and `ERR_INVALID_PARAMETER`.
+
+**GDScript**
+```gdscript
+extends AudioStreamPlayer
+
+@export var commands: AudioCommands
+
+func _on_next_pressed() -> void:
+	execute(commands.find_command(&"next"))
+```
+
+**C#**
+```csharp
+public partial class Jukebox : AudioStreamPlayer
+{
+    [Export] public AudioCommands Commands { get; set; }
+
+    public void OnNextPressed()
+    {
+        Execute(command: Commands.FindCommand(name: "next"));
+    }
+}
+```
 
 ## Tutorials
 

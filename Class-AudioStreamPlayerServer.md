@@ -17,6 +17,7 @@ Singleton that finds and controls all audio players of the running game.
 &emsp;2.1\. [Patterns](#patterns)<br>
 3\. [Planned changes](#planned-changes)<br>
 &emsp;3.1\. [Next and previous track](#next-and-previous-track)<br>
+&emsp;3.2\. [Audio commands for playlists](#audio-commands-for-playlists)<br>
 4\. [Tutorials](#tutorials)<br>
 5\. [Methods](#methods)<br>
 6\. [Signals](#signals)<br>
@@ -154,6 +155,15 @@ AudioStreamPlayerServer.RestartTrack(pattern: "Music");
 | A server for speakers, or one for all? | No. Players stay here, speakers have none. (decided by me, 2026-12-20) | `find_players("*")` |
 | Why does "nothing found" give 0 and no error? | As for `play()`: all radios may be gone. (decided by the agent, 2026-12-20) | `if AudioStreamPlayerServer.finish_track("Radio*") == 0:` |
 | Why is a player without a list passed over? | `*` finds every player, also steps without a list. One error each would flood the log. (decided by the agent, 2026-12-20) | `AudioStreamPlayerServer.play_next_track("*")` |
+
+### Audio commands for playlists
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/#1589)
+
+`execute()` runs the playlist moves on every player that fits: "Play Next", "Play Previous", "Set Queue Index", and the new "Restart Track" and "Finish Track" of [AudioCommand](Class-AudioCommand#commands-on-players-and-speakers). They call the five methods above with one track. Players without a playlist are passed over; if none fits, an error that says "needs a playlist" and `ERR_UNAVAILABLE`. "Enqueue", "Dequeue", "Clear" and "Play One Shot" still give an error that names `AudioMixerServer`. This replaces the error of these three moves in the table above. A single player node runs the same with its own [`execute()`](Class-AudioStreamPlayer#audio-commands).
 
 ## Tutorials
 
