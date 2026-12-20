@@ -207,7 +207,7 @@ Emitted when `start()` moves the request from idle or finished to running.
 
 ## Planned changes
 
-> **Status:** 🟡 Planned · Contract: [#904](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/904) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#904](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/904) · Version: 0.4.0
 
 - **Does:** runs one load or save in the background, shows its progress, cancels it.
 - **Does not:** read or write a format (the serializers and deserializers do) or show a bar ([LoadRequestObserver](Class-LoadRequestObserver) does).

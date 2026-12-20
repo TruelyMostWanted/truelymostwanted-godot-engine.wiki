@@ -1,6 +1,6 @@
 # Load and save large data files in the background
 
-> **Status:** 🟡 Planned · Docs: [#1036](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/919) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Docs: [#1036](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1036) · Version: 0.4.0
 
 Load 100,000 items behind a progress bar, save without a stall, and open a large table in the editor. Every name is explained in [[Class-LoadRequest]]. Related: [[Load-Requests]], [[Large-Data-Tables]].
 
@@ -197,7 +197,7 @@ private void SaveItems()
 1. Click a CSV or JSON file above 4 MiB. The Tables dock shows the first 1000 rows at once and counts the rest.
 2. Use the arrows of the page bar, or type a page number.
 3. Click a column title to sort, or type into the filter. Both work on the whole file.
-4. Switch to Edit Mode to change cells, add or remove rows. `Ctrl + S` saves, all other rows keep their text (CSV and JSON). A Parquet file is not paged here: Save writes the whole file again, and a file with a column the engine cannot read stays view only ([#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)).
+4. Switch to Edit Mode to change cells, add or remove rows. `Ctrl + S` saves, all other rows keep their text (CSV and JSON). A Parquet file is paged the same way, at any size. Its Save writes the whole file again, and a file with a column the engine cannot read stays view only ([#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)).
 
 ![Tables dock while it counts, sorts, saves and after an error](images/Background-Data-Files/tables-dock-states.png)
 
@@ -222,6 +222,9 @@ Editor Settings, Data Files: one number per format, see [[Class-EditorSettings]]
 | `items` is empty after the call | the load still runs | use it in `finished` |
 | `ERR_BUSY` from `serialize_to_file()` | a background save writes the same file | use `request_serialize_to_file()`, it waits |
 | The bar stays at 0, then jumps | a YAML, TOML, INI or XML file is read in one piece | use JSON, CSV or binary for large data |
+| `ERR_BUSY` from a call on a SQLite database | a load or save holds the database | wait for `finished` or `failed` |
+| A CSV error names a column | the file has this column name twice | rename one of them |
+| A hint says that the file holds a list | the target is one object | load into a list |
 | A save to `res://` fails | it is read-only in an exported game | save to `user://` |
 
 ![Debugger with the errors of a load and a save](images/Background-Data-Files/debugger-errors.png)
@@ -240,6 +243,7 @@ A loading screen with a bar and a Cancel button, then a shop that saves after ev
 
 - Desktop, Android and iOS read and write on a worker thread. An app that goes into the background still finishes its save.
 - **Web:** no threads, small steps on the main thread, files only in `user://`. A large YAML, TOML, INI or XML file stops the frame for a moment. Use JSON, CSV or binary files there.
+- INI: text with one record, read with a type, gives that object. Without a type you get dictionaries.
 - Several things behind one bar: `add_request()` of [[Class-LoadRequest]].
 - Class pages: [[Class-LoadRequest]], [[Class-DataTableView]], [[Class-EditorSettings]].
 - Issue: [#919](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/919)

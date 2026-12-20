@@ -113,9 +113,9 @@ The id that a row id of an older generation has now, or `-1` if the row is not i
 
 ## Planned changes
 
-> **Status:** 🟡 Planned · Contract: [#904](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/904) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#904](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/904) · Version: 0.4.0
 
-- **Does:** reads one page of a large CSV or JSON file, sorts and filters the whole file.
+- **Does:** reads one page of a large CSV, JSON or Parquet file, sorts and filters the whole file.
 - **Does not:** change or save the file. The Tables dock keeps unsaved rows itself, a game uses the serializer.
 
 No new names. The calls for pages, sorting and filtering exist already.
@@ -123,7 +123,7 @@ No new names. The calls for pages, sorting and filtering exist already.
 - **First page at once:** after `open()` the first page is in `get_table()` as soon as its rows are read. The view is still in `STATE_INDEXING` then.
 - **While it counts:** `get_row_count()` and `get_page_count()` give what was found so far and grow. `page` can go to every page found so far.
 - **Read-only:** the calls that change or save go away with [#915](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/915), before this version.
-- **Tables dock:** it opens CSV and JSON files above their size limit with a view of 1000 rows a page. The limit is in [EditorSettings](Class-EditorSettings).
+- **Tables dock:** it opens CSV and JSON files above their size limit with a view of 1000 rows a page. The limit is in [EditorSettings](Class-EditorSettings). A `.parquet` file ([#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)) has no limit there, the dock always pages it.
 - **JSON:** a view needs a list at the top of the file. A file with several tables is not paged.
 
 On invalid input:
@@ -154,7 +154,8 @@ if (view.Open(path: "user://items.csv") == Error.Ok)
 ### Decisions
 
 - **Does the view get calls for editing CSV and JSON?** No. The view stays a reader, the dock does the rest. (decided by the agent, 2026-12-19)
-- **Are binary files paged too?** Not in this version, they keep their size limit. Parquet (#916) too: the dock edits it in Edit Mode, Save writes the whole file, a file with unreadable columns is view only. (decided by the agent, 2026-12-19)
+- **Are binary files paged too?** Not in this version, they keep their size limit. (decided by the agent, 2026-12-19)
+- **Are Parquet files paged?** Yes, always ([#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)). The dock changes them in Edit Mode, Save writes the whole file group by group, a file with a column that cannot be read is view only. (decided by me, 2026-12-20)
 
 ## Example
 
