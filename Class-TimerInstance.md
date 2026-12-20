@@ -70,28 +70,28 @@ GD.Print("Done");
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `float` | [current_time](#current_time) |  |
-| `bool` | [paused](#paused) |  |
-| `TimerInfo` | [timer_info](#timer_info) |  |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.2.2 | `float` | [current_time](#current_time) |  |
+| 0.2.2 | `bool` | [paused](#paused) |  |
+| 0.2.2 | `TimerInfo` | [timer_info](#timer_info) |  |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [add_time](#add_time)(time_sec: `float`) |
-| `float` | [get_elapsed_time](#get_elapsed_time)() const |
-| `RID` | [get_rid](#get_rid)() const |
-| `float` | [get_time_left](#get_time_left)() const |
-| `String` | [get_time_text](#get_time_text)(format: `String` = `"{mm}:{ss}"`) const |
-| `bool` | [is_running](#is_running)() const |
-| `bool` | [is_stopped](#is_stopped)() const |
-| `void` | [pause](#pause)() |
-| `void` | [restart](#restart)() |
-| `void` | [resume](#resume)() |
-| `void` | [start](#start)() |
-| `void` | [stop](#stop)() |
+| Version | Return | Signature |
+|---|---|---|
+| 0.2.2 | `void` | [add_time](#add_time)(time_sec: `float`) |
+| 0.2.2 | `float` | [get_elapsed_time](#get_elapsed_time)() const |
+| 0.2.2 | `RID` | [get_rid](#get_rid)() const |
+| 0.2.2 | `float` | [get_time_left](#get_time_left)() const |
+| 0.2.2 | `String` | [get_time_text](#get_time_text)(format: `String` = `"{mm}:{ss}"`) const |
+| 0.2.2 | `bool` | [is_running](#is_running)() const |
+| 0.2.2 | `bool` | [is_stopped](#is_stopped)() const |
+| 0.2.2 | `void` | [pause](#pause)() |
+| 0.2.2 | `void` | [restart](#restart)() |
+| 0.2.2 | `void` | [resume](#resume)() |
+| 0.2.2 | `void` | [start](#start)() |
+| 0.2.2 | `void` | [stop](#stop)() |
 
 ## Signals
 

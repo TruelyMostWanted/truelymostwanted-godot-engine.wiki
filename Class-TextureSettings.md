@@ -66,19 +66,19 @@ UtilityFunctions::print("Anisotropy: ", applied->get_anisotropic_filtering_level
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `Viewport.AnisotropicFiltering` | [anisotropic_filtering_level](#anisotropic_filtering_level) | `2` |
-| `Viewport.DefaultCanvasItemTextureFilter` | [canvas_item_default_texture_filter](#canvas_item_default_texture_filter) | `1` |
-| `Viewport.DefaultCanvasItemTextureRepeat` | [canvas_item_default_texture_repeat](#canvas_item_default_texture_repeat) | `0` |
-| `int` | [canvas_shadow_atlas_size](#canvas_shadow_atlas_size) | `2048` |
-| `RenderingServer.DecalFilter` | [decal_filter](#decal_filter) | `3` |
-| `RenderingServer.LightProjectorFilter` | [light_projector_filter](#light_projector_filter) | `3` |
-| `Viewport.SDFOversize` | [sdf_oversize](#sdf_oversize) | `1` |
-| `Viewport.SDFScale` | [sdf_scale](#sdf_scale) | `1` |
-| `bool` | [snap_2d_transforms_to_pixel](#snap_2d_transforms_to_pixel) | `false` |
-| `bool` | [snap_2d_vertices_to_pixel](#snap_2d_vertices_to_pixel) | `false` |
-| `float` | [texture_mipmap_bias](#texture_mipmap_bias) | `0.0` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `Viewport.AnisotropicFiltering` | [anisotropic_filtering_level](#anisotropic_filtering_level) | `2` |
+| 0.1.0 | `Viewport.DefaultCanvasItemTextureFilter` | [canvas_item_default_texture_filter](#canvas_item_default_texture_filter) | `1` |
+| 0.1.0 | `Viewport.DefaultCanvasItemTextureRepeat` | [canvas_item_default_texture_repeat](#canvas_item_default_texture_repeat) | `0` |
+| 0.1.0 | `int` | [canvas_shadow_atlas_size](#canvas_shadow_atlas_size) | `2048` |
+| 0.1.0 | `RenderingServer.DecalFilter` | [decal_filter](#decal_filter) | `3` |
+| 0.1.0 | `RenderingServer.LightProjectorFilter` | [light_projector_filter](#light_projector_filter) | `3` |
+| 0.1.0 | `Viewport.SDFOversize` | [sdf_oversize](#sdf_oversize) | `1` |
+| 0.1.0 | `Viewport.SDFScale` | [sdf_scale](#sdf_scale) | `1` |
+| 0.1.0 | `bool` | [snap_2d_transforms_to_pixel](#snap_2d_transforms_to_pixel) | `false` |
+| 0.1.0 | `bool` | [snap_2d_vertices_to_pixel](#snap_2d_vertices_to_pixel) | `false` |
+| 0.1.0 | `float` | [texture_mipmap_bias](#texture_mipmap_bias) | `0.0` |
 
 ## Property Descriptions
 

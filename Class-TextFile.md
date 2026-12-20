@@ -66,17 +66,17 @@ None.
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `bool` | [has_text](#has_text)() const |
-| `String` | [get_text](#get_text)() const |
-| `Error` | [load](#load)(path: `String`) |
-| `Error` | [load_text](#load_text)(path: `String`) |
-| `Error` | [save](#save)(path: `String`) |
-| `void` | [set_text](#set_text)(text: `String`) |
-| `String` | [get_error_message](#get_error_message)() const |
-| `int` | [get_error_line](#get_error_line)() const |
-| `int` | [get_error_column](#get_error_column)() const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.3.0 | `bool` | [has_text](#has_text)() const |
+| 0.3.0 | `String` | [get_text](#get_text)() const |
+| 0.3.0 | `Error` | [load](#load)(path: `String`) |
+| 0.3.0 | `Error` | [load_text](#load_text)(path: `String`) |
+| 0.3.0 | `Error` | [save](#save)(path: `String`) |
+| 0.3.0 | `void` | [set_text](#set_text)(text: `String`) |
+| 0.3.0 | `String` | [get_error_message](#get_error_message)() const |
+| 0.3.0 | `int` | [get_error_line](#get_error_line)() const |
+| 0.3.0 | `int` | [get_error_column](#get_error_column)() const |
 
 ## Method Descriptions
 

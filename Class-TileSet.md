@@ -39,19 +39,19 @@ This engine adds the coordinate system: `swap_x_and_y_axis`, `flip_x` and `flip_
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `bool` | [flip_x](#flip_x) | `false` |
-| `bool` | [flip_y](#flip_y) | `false` |
-| `bool` | [swap_x_and_y_axis](#swap_x_and_y_axis) | `false` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `bool` | [flip_x](#flip_x) | `false` |
+| 0.1.0 | `bool` | [flip_y](#flip_y) | `false` |
+| 0.1.0 | `bool` | [swap_x_and_y_axis](#swap_x_and_y_axis) | `false` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Vector2i` | [convert_map_coords](#convert_map_coords)(coords: `Vector2i`, from_layout: `TileLayout`, from_swap_x_and_y_axis: `bool` = false, from_flip_x: `bool` = false, from_flip_y: `bool` = false) const |
-| `Vector2i` | [layout_to_map_coords](#layout_to_map_coords)(layout_coords: `Vector2i`) const |
-| `Vector2i` | [map_to_layout_coords](#map_to_layout_coords)(map_coords: `Vector2i`) const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `Vector2i` | [convert_map_coords](#convert_map_coords)(coords: `Vector2i`, from_layout: `TileLayout`, from_swap_x_and_y_axis: `bool` = false, from_flip_x: `bool` = false, from_flip_y: `bool` = false) const |
+| 0.1.0 | `Vector2i` | [layout_to_map_coords](#layout_to_map_coords)(layout_coords: `Vector2i`) const |
+| 0.1.0 | `Vector2i` | [map_to_layout_coords](#map_to_layout_coords)(map_coords: `Vector2i`) const |
 
 ## Property Descriptions
 

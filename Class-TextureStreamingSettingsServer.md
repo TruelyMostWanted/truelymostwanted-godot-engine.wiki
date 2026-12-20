@@ -93,21 +93,21 @@ if (engine->has_singleton("TextureStreamingSettingsServer")) {
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `int` | [get_max_lod](#get_max_lod)() const |
-| `int` | [get_memory_budget_bytes_used](#get_memory_budget_bytes_used)() const |
-| `int` | [get_memory_budget_mb](#get_memory_budget_mb)() const |
-| `int` | [get_min_lod](#get_min_lod)() const |
-| `PackedStringArray` | [get_unsupported_setting_names](#get_unsupported_setting_names)() const |
-| `bool` | [is_enabled](#is_enabled)() const |
-| `bool` | [is_memory_budget_enabled](#is_memory_budget_enabled)() const |
-| `bool` | [is_renderer_supported](#is_renderer_supported)() static |
-| `void` | [set_enabled](#set_enabled)(enabled: `bool`) |
-| `void` | [set_max_lod](#set_max_lod)(lod: `int`) |
-| `void` | [set_memory_budget_enabled](#set_memory_budget_enabled)(enabled: `bool`) |
-| `void` | [set_memory_budget_mb](#set_memory_budget_mb)(mb: `int`) |
-| `void` | [set_min_lod](#set_min_lod)(lod: `int`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `int` | [get_max_lod](#get_max_lod)() const |
+| 0.1.0 | `int` | [get_memory_budget_bytes_used](#get_memory_budget_bytes_used)() const |
+| 0.1.0 | `int` | [get_memory_budget_mb](#get_memory_budget_mb)() const |
+| 0.1.0 | `int` | [get_min_lod](#get_min_lod)() const |
+| 0.1.0 | `PackedStringArray` | [get_unsupported_setting_names](#get_unsupported_setting_names)() const |
+| 0.1.0 | `bool` | [is_enabled](#is_enabled)() const |
+| 0.1.0 | `bool` | [is_memory_budget_enabled](#is_memory_budget_enabled)() const |
+| 0.1.0 | `bool` | [is_renderer_supported](#is_renderer_supported)() static |
+| 0.1.0 | `void` | [set_enabled](#set_enabled)(enabled: `bool`) |
+| 0.1.0 | `void` | [set_max_lod](#set_max_lod)(lod: `int`) |
+| 0.1.0 | `void` | [set_memory_budget_enabled](#set_memory_budget_enabled)(enabled: `bool`) |
+| 0.1.0 | `void` | [set_memory_budget_mb](#set_memory_budget_mb)(mb: `int`) |
+| 0.1.0 | `void` | [set_min_lod](#set_min_lod)(lod: `int`) |
 
 ## Method Descriptions
 

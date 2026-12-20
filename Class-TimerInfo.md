@@ -38,20 +38,20 @@ A shareable description of a timer.
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| PackedFloat64Array | `alerts` | `PackedFloat64Array()` |
-| StringName | `clock` | `&""` |
-| String | `description` | `""` |
-| bool | `ignore_time_scale` | `false` |
-| bool | `loop` | `false` |
-| int | `process_callback` | `0` |
-| int | `process_mode` | `0` |
-| float | `tick_interval` | `0.0` |
-| int | `tick_mode` | `0` |
-| float | `time_scale` | `1.0` |
-| StringName | `timer_name` | `&""` |
-| float | `total_time` | `1.0` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.2.2 | PackedFloat64Array | `alerts` | `PackedFloat64Array()` |
+| 0.2.2 | StringName | `clock` | `&""` |
+| 0.2.2 | String | `description` | `""` |
+| 0.2.2 | bool | `ignore_time_scale` | `false` |
+| 0.2.2 | bool | `loop` | `false` |
+| 0.2.2 | int | `process_callback` | `0` |
+| 0.2.2 | int | `process_mode` | `0` |
+| 0.2.2 | float | `tick_interval` | `0.0` |
+| 0.2.2 | int | `tick_mode` | `0` |
+| 0.2.2 | float | `time_scale` | `1.0` |
+| 0.2.2 | StringName | `timer_name` | `&""` |
+| 0.2.2 | float | `total_time` | `1.0` |
 
 ## Enumerations
 

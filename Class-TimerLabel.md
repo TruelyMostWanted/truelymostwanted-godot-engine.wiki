@@ -28,11 +28,11 @@ Use a `TimerLabel` when you want to show a countdown such as "Bomb in 00:42" or 
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| String | `format` | `"{mm}:{ss}"` |
-| bool | `round_up` | `false` |
-| NodePath | `timer` | `NodePath("")` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.2 | String | `format` | `"{mm}:{ss}"` |
+| 0.3.2 | bool | `round_up` | `false` |
+| 0.3.2 | NodePath | `timer` | `NodePath("")` |
 
 ## Property descriptions
 

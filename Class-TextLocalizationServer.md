@@ -77,15 +77,15 @@ This class has no properties.
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `int` | [get_key_id](#get_key_id)(key: `StringName`, context: `StringName` = &"") const |
-| `PackedStringArray` | [get_missing_keys](#get_missing_keys)(locale: `String` = "") const |
-| `PackedStringArray` | [get_translation_keys](#get_translation_keys)(text: `String`) const |
-| `bool` | [has_translation](#has_translation)(key: `StringName`, context: `StringName` = &"") const |
-| `String` | [translate](#translate)(key: `StringName`, context: `StringName` = &"", count: `int` = -1, args: `Dictionary` = {}) const |
-| `String` | [translate_for_locale](#translate_for_locale)(locale: `String`, key: `StringName`, context: `StringName` = &"", count: `int` = -1, args: `Dictionary` = {}) const |
-| `String` | [translate_id](#translate_id)(id: `int`, count: `int` = -1, args: `Dictionary` = {}) const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.2.0 | `int` | [get_key_id](#get_key_id)(key: `StringName`, context: `StringName` = &"") const |
+| 0.2.0 | `PackedStringArray` | [get_missing_keys](#get_missing_keys)(locale: `String` = "") const |
+| 0.2.0 | `PackedStringArray` | [get_translation_keys](#get_translation_keys)(text: `String`) const |
+| 0.2.0 | `bool` | [has_translation](#has_translation)(key: `StringName`, context: `StringName` = &"") const |
+| 0.2.0 | `String` | [translate](#translate)(key: `StringName`, context: `StringName` = &"", count: `int` = -1, args: `Dictionary` = {}) const |
+| 0.2.0 | `String` | [translate_for_locale](#translate_for_locale)(locale: `String`, key: `StringName`, context: `StringName` = &"", count: `int` = -1, args: `Dictionary` = {}) const |
+| 0.2.0 | `String` | [translate_id](#translate_id)(id: `int`, count: `int` = -1, args: `Dictionary` = {}) const |
 
 The singleton is `TextLocalizationServer` (C++: `TextLocalizationServer::get_singleton()`). The inherited methods are listed in [LocalizationServer](Class-LocalizationServer); its static methods (`set_locale()`, `get_locale()`, `get_fallback_locale()`, `get_locale_chain()`) are also reachable through this class.
 

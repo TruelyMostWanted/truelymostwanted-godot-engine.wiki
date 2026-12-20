@@ -112,24 +112,24 @@ Ref<TextInsertionTemplate> greeting = texts->parse("Hello {player}, the {npc} gr
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [add_values](#add_values)(values: `TextInsertionValues`) |
-| `Variant` | [get_value](#get_value)(name: `StringName`, default: `Variant` = null) const |
-| `bool` | [has_modifier](#has_modifier)(name: `StringName`) const |
-| `bool` | [has_provider](#has_provider)(name: `StringName`) const |
-| `bool` | [has_value](#has_value)(name: `StringName`) const |
-| `String` | [insert](#insert)(text: `String`, args: `Dictionary` = {}, escape: `Escape` = 0) |
-| `String` | [insert_template](#insert_template)(template: `TextInsertionTemplate`, args: `Dictionary` = {}, escape: `Escape` = 0) |
-| `void` | [notify_changed](#notify_changed)(name: `StringName`) |
-| `TextInsertionTemplate` | [parse](#parse)(text: `String`) const |
-| `void` | [register_modifier](#register_modifier)(name: `StringName`, modifier: `Callable`) |
-| `void` | [register_provider](#register_provider)(name: `StringName`, provider: `Callable`) |
-| `void` | [remove_value](#remove_value)(name: `StringName`) |
-| `void` | [remove_values](#remove_values)(values: `TextInsertionValues`) |
-| `void` | [set_value](#set_value)(name: `StringName`, value: `Variant`) |
-| `void` | [unregister_modifier](#unregister_modifier)(name: `StringName`) |
-| `void` | [unregister_provider](#unregister_provider)(name: `StringName`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.2.0 | `void` | [add_values](#add_values)(values: `TextInsertionValues`) |
+| 0.2.0 | `Variant` | [get_value](#get_value)(name: `StringName`, default: `Variant` = null) const |
+| 0.2.0 | `bool` | [has_modifier](#has_modifier)(name: `StringName`) const |
+| 0.2.0 | `bool` | [has_provider](#has_provider)(name: `StringName`) const |
+| 0.2.0 | `bool` | [has_value](#has_value)(name: `StringName`) const |
+| 0.2.0 | `String` | [insert](#insert)(text: `String`, args: `Dictionary` = {}, escape: `Escape` = 0) |
+| 0.2.0 | `String` | [insert_template](#insert_template)(template: `TextInsertionTemplate`, args: `Dictionary` = {}, escape: `Escape` = 0) |
+| 0.2.0 | `void` | [notify_changed](#notify_changed)(name: `StringName`) |
+| 0.2.0 | `TextInsertionTemplate` | [parse](#parse)(text: `String`) const |
+| 0.2.0 | `void` | [register_modifier](#register_modifier)(name: `StringName`, modifier: `Callable`) |
+| 0.2.0 | `void` | [register_provider](#register_provider)(name: `StringName`, provider: `Callable`) |
+| 0.2.0 | `void` | [remove_value](#remove_value)(name: `StringName`) |
+| 0.2.0 | `void` | [remove_values](#remove_values)(values: `TextInsertionValues`) |
+| 0.2.0 | `void` | [set_value](#set_value)(name: `StringName`, value: `Variant`) |
+| 0.2.0 | `void` | [unregister_modifier](#unregister_modifier)(name: `StringName`) |
+| 0.2.0 | `void` | [unregister_provider](#unregister_provider)(name: `StringName`) |
 
 ## Signals
 
@@ -145,11 +145,11 @@ Emitted when any number of values may have changed: a [TextInsertionValues](Clas
 
 ### enum Escape
 
-| Constant | Value | Description |
-|---|---|---|
-| `ESCAPE_DEFAULT` | 0 | Uses `ProjectSettings.internationalization/text_insertion/escape_bbcode`. |
-| `ESCAPE_NONE` | 1 | Inserts the values as they are. |
-| `ESCAPE_BBCODE` | 2 | Escapes the opening brackets of the inserted values for `RichTextLabel`, so that BBCode tags in values (for example in a player name) are shown as text. The text around the placeholders is not escaped. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.2.0 | `ESCAPE_DEFAULT` | 0 | Uses `ProjectSettings.internationalization/text_insertion/escape_bbcode`. |
+| 0.2.0 | `ESCAPE_NONE` | 1 | Inserts the values as they are. |
+| 0.2.0 | `ESCAPE_BBCODE` | 2 | Escapes the opening brackets of the inserted values for `RichTextLabel`, so that BBCode tags in values (for example in a player name) are shown as text. The text around the placeholders is not escaped. |
 
 ## Method Descriptions
 

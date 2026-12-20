@@ -135,38 +135,38 @@ int64_t id = tts->speak("Halt! Who goes there?", tts->get_persona("guard"));
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [add_persona](#add_persona)(persona: `TTSPersona`) |
-| `void` | [clear_persona_overrides](#clear_persona_overrides)() |
-| `void` | [clear_personas](#clear_personas)() |
-| `TTSPersona` | [get_base_persona](#get_base_persona)(name: `StringName`) const |
-| `TTSPersona` | [get_default_persona](#get_default_persona)() const |
-| `StringName` | [get_default_persona_name](#get_default_persona_name)() const |
-| `StringName` | [get_default_persona_override](#get_default_persona_override)() const |
-| `PackedInt64Array` | [get_pending_utterances](#get_pending_utterances)() const |
-| `TTSPersona` | [get_persona](#get_persona)(name: `StringName`) const |
-| `PackedStringArray` | [get_persona_names](#get_persona_names)() const |
-| `TTSPersona` | [get_persona_override](#get_persona_override)(name: `StringName`) const |
-| `TTSPersona[]` | [get_persona_overrides](#get_persona_overrides)() const |
-| `TTSPersona[]` | [get_personas](#get_personas)() const |
-| `Dictionary[]` | [get_voices](#get_voices)(language: `String` = `""`) const |
-| `bool` | [has_persona](#has_persona)(name: `StringName`) const |
-| `bool` | [has_persona_override](#has_persona_override)(name: `StringName`) const |
-| `bool` | [is_available](#is_available)() const |
-| `bool` | [is_paused](#is_paused)() const |
-| `bool` | [is_speaking](#is_speaking)() const |
-| `void` | [pause](#pause)() |
-| `void` | [remove_persona](#remove_persona)(name: `StringName`) |
-| `void` | [remove_persona_override](#remove_persona_override)(name: `StringName`) |
-| `String` | [resolve_voice_id](#resolve_voice_id)(persona: `TTSPersona` = `null`) const |
-| `void` | [resume](#resume)() |
-| `void` | [set_default_persona](#set_default_persona)(name: `StringName`) |
-| `void` | [set_default_persona_override](#set_default_persona_override)(name: `StringName`) |
-| `void` | [set_persona_override](#set_persona_override)(persona: `TTSPersona`) |
-| `int` | [speak](#speak)(text: `String`, persona: `TTSPersona` = `null`) |
-| `int` | [speak_with_persona](#speak_with_persona)(text: `String`, persona_name: `StringName`) |
-| `void` | [stop](#stop)() |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `void` | [add_persona](#add_persona)(persona: `TTSPersona`) |
+| 0.1.0 | `void` | [clear_persona_overrides](#clear_persona_overrides)() |
+| 0.1.0 | `void` | [clear_personas](#clear_personas)() |
+| 0.1.0 | `TTSPersona` | [get_base_persona](#get_base_persona)(name: `StringName`) const |
+| 0.1.0 | `TTSPersona` | [get_default_persona](#get_default_persona)() const |
+| 0.1.0 | `StringName` | [get_default_persona_name](#get_default_persona_name)() const |
+| 0.1.0 | `StringName` | [get_default_persona_override](#get_default_persona_override)() const |
+| 0.1.0 | `PackedInt64Array` | [get_pending_utterances](#get_pending_utterances)() const |
+| 0.1.0 | `TTSPersona` | [get_persona](#get_persona)(name: `StringName`) const |
+| 0.1.0 | `PackedStringArray` | [get_persona_names](#get_persona_names)() const |
+| 0.1.0 | `TTSPersona` | [get_persona_override](#get_persona_override)(name: `StringName`) const |
+| 0.1.0 | `TTSPersona[]` | [get_persona_overrides](#get_persona_overrides)() const |
+| 0.1.0 | `TTSPersona[]` | [get_personas](#get_personas)() const |
+| 0.1.0 | `Dictionary[]` | [get_voices](#get_voices)(language: `String` = `""`) const |
+| 0.1.0 | `bool` | [has_persona](#has_persona)(name: `StringName`) const |
+| 0.1.0 | `bool` | [has_persona_override](#has_persona_override)(name: `StringName`) const |
+| 0.1.0 | `bool` | [is_available](#is_available)() const |
+| 0.1.0 | `bool` | [is_paused](#is_paused)() const |
+| 0.1.0 | `bool` | [is_speaking](#is_speaking)() const |
+| 0.1.0 | `void` | [pause](#pause)() |
+| 0.1.0 | `void` | [remove_persona](#remove_persona)(name: `StringName`) |
+| 0.1.0 | `void` | [remove_persona_override](#remove_persona_override)(name: `StringName`) |
+| 0.1.0 | `String` | [resolve_voice_id](#resolve_voice_id)(persona: `TTSPersona` = `null`) const |
+| 0.1.0 | `void` | [resume](#resume)() |
+| 0.1.0 | `void` | [set_default_persona](#set_default_persona)(name: `StringName`) |
+| 0.1.0 | `void` | [set_default_persona_override](#set_default_persona_override)(name: `StringName`) |
+| 0.1.0 | `void` | [set_persona_override](#set_persona_override)(persona: `TTSPersona`) |
+| 0.1.0 | `int` | [speak](#speak)(text: `String`, persona: `TTSPersona` = `null`) |
+| 0.1.0 | `int` | [speak_with_persona](#speak_with_persona)(text: `String`, persona_name: `StringName`) |
+| 0.1.0 | `void` | [stop](#stop)() |
 
 ## Signals
 

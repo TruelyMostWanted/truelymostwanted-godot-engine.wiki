@@ -66,13 +66,13 @@ if (streaming) {
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `bool` | [enabled](#enabled) | `false` |
-| `int` | [max_lod](#max_lod) | `3` |
-| `bool` | [memory_budget_enabled](#memory_budget_enabled) | `false` |
-| `int` | [memory_budget_mb](#memory_budget_mb) | `512` |
-| `int` | [min_lod](#min_lod) | `0` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `bool` | [enabled](#enabled) | `false` |
+| 0.1.0 | `int` | [max_lod](#max_lod) | `3` |
+| 0.1.0 | `bool` | [memory_budget_enabled](#memory_budget_enabled) | `false` |
+| 0.1.0 | `int` | [memory_budget_mb](#memory_budget_mb) | `512` |
+| 0.1.0 | `int` | [min_lod](#min_lod) | `0` |
 
 ## Property Descriptions
 

@@ -75,21 +75,21 @@ TextInsertionServer::get_singleton()->add_values(values);
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `int` | [priority](#priority) | `0` |
-| `Dictionary[StringName, Variant]` | [values](#values) | `{}` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.2.0 | `int` | [priority](#priority) | `0` |
+| 0.2.0 | `Dictionary[StringName, Variant]` | [values](#values) | `{}` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Variant` | [get_value](#get_value)(name: `StringName`, default: `Variant` = null) const |
-| `bool` | [has_value](#has_value)(name: `StringName`) const |
-| `void` | [remove_value](#remove_value)(name: `StringName`) |
-| `Error` | [set_from_data_table](#set_from_data_table)(table: `DataTable`) |
-| `void` | [set_value](#set_value)(name: `StringName`, value: `Variant`) |
-| `DataTable` | [to_data_table](#to_data_table)() const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.2.0 | `Variant` | [get_value](#get_value)(name: `StringName`, default: `Variant` = null) const |
+| 0.2.0 | `bool` | [has_value](#has_value)(name: `StringName`) const |
+| 0.2.0 | `void` | [remove_value](#remove_value)(name: `StringName`) |
+| 0.2.0 | `Error` | [set_from_data_table](#set_from_data_table)(table: `DataTable`) |
+| 0.2.0 | `void` | [set_value](#set_value)(name: `StringName`, value: `Variant`) |
+| 0.2.0 | `DataTable` | [to_data_table](#to_data_table)() const |
 
 ## Property Descriptions
 

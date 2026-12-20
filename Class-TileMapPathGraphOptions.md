@@ -71,26 +71,26 @@ Changes take effect at the next [`TileMapPathGraph.update_all()`](Class-TileMapP
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `bool` | [auto_update](#auto_update) | `false` |
-| `String` | [blocked_data_layer](#blocked_data_layer) | `""` |
-| `String` | [cost_data_layer](#cost_data_layer) | `""` |
-| `float` | [default_cost](#default_cost) | `1.0` |
-| `AStarGrid2D.DiagonalMode` | [diagonal_mode](#diagonal_mode) | `3` |
-| `bool` | [empty_cells_blocked](#empty_cells_blocked) | `true` |
-| `NeighborMode` | [neighbor_mode](#neighbor_mode) | `0` |
-| `String` | [neighbors_data_layer](#neighbors_data_layer) | `"path_neighbors"` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `bool` | [auto_update](#auto_update) | `false` |
+| 0.1.0 | `String` | [blocked_data_layer](#blocked_data_layer) | `""` |
+| 0.1.0 | `String` | [cost_data_layer](#cost_data_layer) | `""` |
+| 0.1.0 | `float` | [default_cost](#default_cost) | `1.0` |
+| 0.1.0 | `AStarGrid2D.DiagonalMode` | [diagonal_mode](#diagonal_mode) | `3` |
+| 0.1.0 | `bool` | [empty_cells_blocked](#empty_cells_blocked) | `true` |
+| 0.1.0 | `NeighborMode` | [neighbor_mode](#neighbor_mode) | `0` |
+| 0.1.0 | `String` | [neighbors_data_layer](#neighbors_data_layer) | `"path_neighbors"` |
 
 ## Enumerations
 
 ### enum NeighborMode
 
-| Constant | Value | Description |
-|---|---|---|
-| `NEIGHBOR_MODE_SIDES` | 0 | Steps only across the sides of a cell: 4 neighbors on square and isometric maps, 6 on half-offset and hexagon maps. |
-| `NEIGHBOR_MODE_SIDES_AND_CORNERS` | 1 | Steps across sides and corners: 8 neighbors on square and isometric maps, controlled by `diagonal_mode`. Half-offset and hexagon maps have no corner neighbors and keep 6. |
-| `NEIGHBOR_MODE_MAX` | 2 | Represents the size of the `NeighborMode` enum. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `NEIGHBOR_MODE_SIDES` | 0 | Steps only across the sides of a cell: 4 neighbors on square and isometric maps, 6 on half-offset and hexagon maps. |
+| 0.1.0 | `NEIGHBOR_MODE_SIDES_AND_CORNERS` | 1 | Steps across sides and corners: 8 neighbors on square and isometric maps, controlled by `diagonal_mode`. Half-offset and hexagon maps have no corner neighbors and keep 6. |
+| 0.1.0 | `NEIGHBOR_MODE_MAX` | 2 | Represents the size of the `NeighborMode` enum. |
 
 ## Property Descriptions
 

@@ -83,64 +83,64 @@ Owns every timer (`Timer` nodes and `TimerInstance`s) and the named clocks they 
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| void | `add_clock(Clock clock)` |
-| String | `clock_format(StringName name, String format = "{dd}:{hh}:{mm}:{ss}")` |
-| Dictionary | `clock_get_datetime(StringName name)` |
-| Dictionary | `clock_get_datetime_at(StringName name, float time)` |
-| int | `clock_get_kind(StringName name)` |
-| float | `clock_get_progress(StringName name, int unit)` |
-| float | `clock_get_time(StringName name)` |
-| float | `clock_get_time_scale(StringName name)` |
-| bool | `clock_is_paused(StringName name)` |
-| void | `clock_set_paused(StringName name, bool paused)` |
-| void | `clock_set_time(StringName name, float time_sec)` |
-| void | `clock_set_time_scale(StringName name, float scale)` |
-| TimerInstance | `create_timer(TimerInfo info = null)` |
-| String | `format_time(float seconds, String format = "{mm}:{ss}", bool round_up = false)` |
-| void | `free_rid(RID timer)` |
-| StringName[] | `get_clocks()` |
-| Dictionary | `get_state()` |
-| RID | `get_timer(StringName name)` |
-| int | `get_timer_count()` |
-| RID[] | `get_timers()` |
-| bool | `has_clock(StringName name)` |
-| void | `pause_all_timers()` |
-| void | `remove_clock(StringName name)` |
-| void | `resume_all_timers()` |
-| void | `set_state(Dictionary state)` |
-| void | `stop_all_timers()` |
-| void | `timer_add_time(RID timer, float time_sec)` |
-| RID | `timer_create()` |
-| StringName | `timer_get_clock(RID timer)` |
-| float | `timer_get_current_time(RID timer)` |
-| float | `timer_get_elapsed_time(RID timer)` |
-| StringName | `timer_get_name(RID timer)` |
-| Object | `timer_get_object(RID timer)` |
-| int | `timer_get_tick_mode(RID timer)` |
-| float | `timer_get_time_left(RID timer)` |
-| float | `timer_get_total_time(RID timer)` |
-| bool | `timer_is_loop(RID timer)` |
-| bool | `timer_is_paused(RID timer)` |
-| bool | `timer_is_running(RID timer)` |
-| bool | `timer_is_valid(RID timer)` |
-| void | `timer_set_alerts(RID timer, PackedFloat64Array alerts)` |
-| void | `timer_set_callback(RID timer, Callable callback)` |
-| void | `timer_set_clock(RID timer, StringName clock)` |
-| void | `timer_set_current_time(RID timer, float time_sec)` |
-| void | `timer_set_info(RID timer, TimerInfo info, bool include_clock = true)` |
-| void | `timer_set_loop(RID timer, bool enable)` |
-| void | `timer_set_name(RID timer, StringName name)` |
-| void | `timer_set_object(RID timer, Object object)` |
-| void | `timer_set_paused(RID timer, bool paused)` |
-| void | `timer_set_suspended(RID timer, bool suspended)` |
-| void | `timer_set_tick_interval(RID timer, float interval_sec)` |
-| void | `timer_set_tick_mode(RID timer, int mode)` |
-| void | `timer_set_time_scale(RID timer, float scale)` |
-| void | `timer_set_total_time(RID timer, float time_sec)` |
-| void | `timer_start(RID timer)` |
-| void | `timer_stop(RID timer)` |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.2 | void | `add_clock(Clock clock)` |
+| 0.3.2 | String | `clock_format(StringName name, String format = "{dd}:{hh}:{mm}:{ss}")` |
+| 0.3.2 | Dictionary | `clock_get_datetime(StringName name)` |
+| 0.3.2 | Dictionary | `clock_get_datetime_at(StringName name, float time)` |
+| 0.3.2 | int | `clock_get_kind(StringName name)` |
+| 0.3.2 | float | `clock_get_progress(StringName name, int unit)` |
+| 0.3.2 | float | `clock_get_time(StringName name)` |
+| 0.3.2 | float | `clock_get_time_scale(StringName name)` |
+| 0.3.2 | bool | `clock_is_paused(StringName name)` |
+| 0.3.2 | void | `clock_set_paused(StringName name, bool paused)` |
+| 0.3.2 | void | `clock_set_time(StringName name, float time_sec)` |
+| 0.3.2 | void | `clock_set_time_scale(StringName name, float scale)` |
+| 0.3.2 | TimerInstance | `create_timer(TimerInfo info = null)` |
+| 0.3.2 | String | `format_time(float seconds, String format = "{mm}:{ss}", bool round_up = false)` |
+| 0.3.2 | void | `free_rid(RID timer)` |
+| 0.3.2 | StringName[] | `get_clocks()` |
+| 0.3.2 | Dictionary | `get_state()` |
+| 0.3.2 | RID | `get_timer(StringName name)` |
+| 0.3.2 | int | `get_timer_count()` |
+| 0.3.2 | RID[] | `get_timers()` |
+| 0.3.2 | bool | `has_clock(StringName name)` |
+| 0.3.2 | void | `pause_all_timers()` |
+| 0.3.2 | void | `remove_clock(StringName name)` |
+| 0.3.2 | void | `resume_all_timers()` |
+| 0.3.2 | void | `set_state(Dictionary state)` |
+| 0.3.2 | void | `stop_all_timers()` |
+| 0.3.2 | void | `timer_add_time(RID timer, float time_sec)` |
+| 0.3.2 | RID | `timer_create()` |
+| 0.3.2 | StringName | `timer_get_clock(RID timer)` |
+| 0.3.2 | float | `timer_get_current_time(RID timer)` |
+| 0.3.2 | float | `timer_get_elapsed_time(RID timer)` |
+| 0.3.2 | StringName | `timer_get_name(RID timer)` |
+| 0.3.2 | Object | `timer_get_object(RID timer)` |
+| 0.3.2 | int | `timer_get_tick_mode(RID timer)` |
+| 0.3.2 | float | `timer_get_time_left(RID timer)` |
+| 0.3.2 | float | `timer_get_total_time(RID timer)` |
+| 0.3.2 | bool | `timer_is_loop(RID timer)` |
+| 0.3.2 | bool | `timer_is_paused(RID timer)` |
+| 0.3.2 | bool | `timer_is_running(RID timer)` |
+| 0.3.2 | bool | `timer_is_valid(RID timer)` |
+| 0.3.2 | void | `timer_set_alerts(RID timer, PackedFloat64Array alerts)` |
+| 0.3.2 | void | `timer_set_callback(RID timer, Callable callback)` |
+| 0.3.2 | void | `timer_set_clock(RID timer, StringName clock)` |
+| 0.3.2 | void | `timer_set_current_time(RID timer, float time_sec)` |
+| 0.3.2 | void | `timer_set_info(RID timer, TimerInfo info, bool include_clock = true)` |
+| 0.3.2 | void | `timer_set_loop(RID timer, bool enable)` |
+| 0.3.2 | void | `timer_set_name(RID timer, StringName name)` |
+| 0.3.2 | void | `timer_set_object(RID timer, Object object)` |
+| 0.3.2 | void | `timer_set_paused(RID timer, bool paused)` |
+| 0.3.2 | void | `timer_set_suspended(RID timer, bool suspended)` |
+| 0.3.2 | void | `timer_set_tick_interval(RID timer, float interval_sec)` |
+| 0.3.2 | void | `timer_set_tick_mode(RID timer, int mode)` |
+| 0.3.2 | void | `timer_set_time_scale(RID timer, float scale)` |
+| 0.3.2 | void | `timer_set_total_time(RID timer, float time_sec)` |
+| 0.3.2 | void | `timer_start(RID timer)` |
+| 0.3.2 | void | `timer_stop(RID timer)` |
 
 ## Signals
 

@@ -122,42 +122,42 @@ if (TextureSettingsServer::is_renderer_supported("decal_filter")) {
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `SettingsServer.ViewportTargetMode` | [viewport_target](#viewport_target) |  |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `SettingsServer.ViewportTargetMode` | [viewport_target](#viewport_target) |  |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [add_viewport](#add_viewport)(viewport: `Viewport`) |
-| `Viewport.AnisotropicFiltering` | [get_anisotropic_filtering_level](#get_anisotropic_filtering_level)() const |
-| `Viewport.DefaultCanvasItemTextureFilter` | [get_canvas_item_default_texture_filter](#get_canvas_item_default_texture_filter)() const |
-| `Viewport.DefaultCanvasItemTextureRepeat` | [get_canvas_item_default_texture_repeat](#get_canvas_item_default_texture_repeat)() const |
-| `int` | [get_canvas_shadow_atlas_size](#get_canvas_shadow_atlas_size)() const |
-| `RenderingServer.DecalFilter` | [get_decal_filter](#get_decal_filter)() const |
-| `RenderingServer.LightProjectorFilter` | [get_light_projector_filter](#get_light_projector_filter)() const |
-| `Viewport.SDFOversize` | [get_sdf_oversize](#get_sdf_oversize)() const |
-| `Viewport.SDFScale` | [get_sdf_scale](#get_sdf_scale)() const |
-| `float` | [get_texture_mipmap_bias](#get_texture_mipmap_bias)() const |
-| `PackedStringArray` | [get_unsupported_setting_names](#get_unsupported_setting_names)() const |
-| `StringName` | [get_viewport_group](#get_viewport_group)() static |
-| `bool` | [has_viewport](#has_viewport)(viewport: `Viewport`) const |
-| `bool` | [is_renderer_supported](#is_renderer_supported)(name: `StringName`) static |
-| `bool` | [is_snap_2d_transforms_to_pixel_enabled](#is_snap_2d_transforms_to_pixel_enabled)() const |
-| `bool` | [is_snap_2d_vertices_to_pixel_enabled](#is_snap_2d_vertices_to_pixel_enabled)() const |
-| `void` | [remove_viewport](#remove_viewport)(viewport: `Viewport`) |
-| `void` | [set_anisotropic_filtering_level](#set_anisotropic_filtering_level)(level: `Viewport.AnisotropicFiltering`) |
-| `void` | [set_canvas_item_default_texture_filter](#set_canvas_item_default_texture_filter)(filter: `Viewport.DefaultCanvasItemTextureFilter`) |
-| `void` | [set_canvas_item_default_texture_repeat](#set_canvas_item_default_texture_repeat)(repeat: `Viewport.DefaultCanvasItemTextureRepeat`) |
-| `void` | [set_canvas_shadow_atlas_size](#set_canvas_shadow_atlas_size)(size: `int`) |
-| `void` | [set_decal_filter](#set_decal_filter)(filter: `RenderingServer.DecalFilter`) |
-| `void` | [set_light_projector_filter](#set_light_projector_filter)(filter: `RenderingServer.LightProjectorFilter`) |
-| `void` | [set_sdf_oversize](#set_sdf_oversize)(oversize: `Viewport.SDFOversize`) |
-| `void` | [set_sdf_scale](#set_sdf_scale)(scale: `Viewport.SDFScale`) |
-| `void` | [set_snap_2d_transforms_to_pixel](#set_snap_2d_transforms_to_pixel)(enabled: `bool`) |
-| `void` | [set_snap_2d_vertices_to_pixel](#set_snap_2d_vertices_to_pixel)(enabled: `bool`) |
-| `void` | [set_texture_mipmap_bias](#set_texture_mipmap_bias)(bias: `float`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `void` | [add_viewport](#add_viewport)(viewport: `Viewport`) |
+| 0.1.0 | `Viewport.AnisotropicFiltering` | [get_anisotropic_filtering_level](#get_anisotropic_filtering_level)() const |
+| 0.1.0 | `Viewport.DefaultCanvasItemTextureFilter` | [get_canvas_item_default_texture_filter](#get_canvas_item_default_texture_filter)() const |
+| 0.1.0 | `Viewport.DefaultCanvasItemTextureRepeat` | [get_canvas_item_default_texture_repeat](#get_canvas_item_default_texture_repeat)() const |
+| 0.1.0 | `int` | [get_canvas_shadow_atlas_size](#get_canvas_shadow_atlas_size)() const |
+| 0.1.0 | `RenderingServer.DecalFilter` | [get_decal_filter](#get_decal_filter)() const |
+| 0.1.0 | `RenderingServer.LightProjectorFilter` | [get_light_projector_filter](#get_light_projector_filter)() const |
+| 0.1.0 | `Viewport.SDFOversize` | [get_sdf_oversize](#get_sdf_oversize)() const |
+| 0.1.0 | `Viewport.SDFScale` | [get_sdf_scale](#get_sdf_scale)() const |
+| 0.1.0 | `float` | [get_texture_mipmap_bias](#get_texture_mipmap_bias)() const |
+| 0.1.0 | `PackedStringArray` | [get_unsupported_setting_names](#get_unsupported_setting_names)() const |
+| 0.1.0 | `StringName` | [get_viewport_group](#get_viewport_group)() static |
+| 0.1.0 | `bool` | [has_viewport](#has_viewport)(viewport: `Viewport`) const |
+| 0.1.0 | `bool` | [is_renderer_supported](#is_renderer_supported)(name: `StringName`) static |
+| 0.1.0 | `bool` | [is_snap_2d_transforms_to_pixel_enabled](#is_snap_2d_transforms_to_pixel_enabled)() const |
+| 0.1.0 | `bool` | [is_snap_2d_vertices_to_pixel_enabled](#is_snap_2d_vertices_to_pixel_enabled)() const |
+| 0.1.0 | `void` | [remove_viewport](#remove_viewport)(viewport: `Viewport`) |
+| 0.1.0 | `void` | [set_anisotropic_filtering_level](#set_anisotropic_filtering_level)(level: `Viewport.AnisotropicFiltering`) |
+| 0.1.0 | `void` | [set_canvas_item_default_texture_filter](#set_canvas_item_default_texture_filter)(filter: `Viewport.DefaultCanvasItemTextureFilter`) |
+| 0.1.0 | `void` | [set_canvas_item_default_texture_repeat](#set_canvas_item_default_texture_repeat)(repeat: `Viewport.DefaultCanvasItemTextureRepeat`) |
+| 0.1.0 | `void` | [set_canvas_shadow_atlas_size](#set_canvas_shadow_atlas_size)(size: `int`) |
+| 0.1.0 | `void` | [set_decal_filter](#set_decal_filter)(filter: `RenderingServer.DecalFilter`) |
+| 0.1.0 | `void` | [set_light_projector_filter](#set_light_projector_filter)(filter: `RenderingServer.LightProjectorFilter`) |
+| 0.1.0 | `void` | [set_sdf_oversize](#set_sdf_oversize)(oversize: `Viewport.SDFOversize`) |
+| 0.1.0 | `void` | [set_sdf_scale](#set_sdf_scale)(scale: `Viewport.SDFScale`) |
+| 0.1.0 | `void` | [set_snap_2d_transforms_to_pixel](#set_snap_2d_transforms_to_pixel)(enabled: `bool`) |
+| 0.1.0 | `void` | [set_snap_2d_vertices_to_pixel](#set_snap_2d_vertices_to_pixel)(enabled: `bool`) |
+| 0.1.0 | `void` | [set_texture_mipmap_bias](#set_texture_mipmap_bias)(bias: `float`) |
 
 ## Signals
 

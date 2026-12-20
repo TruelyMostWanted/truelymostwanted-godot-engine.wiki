@@ -83,21 +83,21 @@ UtilityFunctions::print(catalog->to_text(ResourceTextSerializer::FORMAT_JSON));
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [add_translation](#add_translation)(translation: `Translation`) |
-| `int` | [get_plural_form](#get_plural_form)(locale: `String`, n: `int`) const |
-| `String` | [get_plural_key](#get_plural_key)(key: `StringName`, context: `StringName` = `&""`) const |
-| `String` | [get_plural_rule](#get_plural_rule)(locale: `String`) const |
-| `String` | [get_plural_text](#get_plural_text)(key: `StringName`, locale: `String`, n: `int`, context: `StringName` = `&""`) const |
-| `PackedStringArray` | [get_plural_texts](#get_plural_texts)(key: `StringName`, locale: `String`, context: `StringName` = `&""`) const |
-| `String` | [get_text](#get_text)(key: `StringName`, locale: `String`, context: `StringName` = `&""`) const |
-| `void` | [set_plural_key](#set_plural_key)(key: `StringName`, plural_key: `String`, context: `StringName` = `&""`) |
-| `void` | [set_plural_rule](#set_plural_rule)(locale: `String`, rule: `String`) |
-| `void` | [set_plural_texts](#set_plural_texts)(key: `StringName`, locale: `String`, texts: `PackedStringArray`, context: `StringName` = `&""`) |
-| `void` | [set_text](#set_text)(key: `StringName`, locale: `String`, text: `String`, context: `StringName` = `&""`) |
-| `String` | [to_po](#to_po)(locale: `String` = `""`) const |
-| `Translation[]` | [to_translations](#to_translations)() |
+| Version | Return | Signature |
+|---|---|---|
+| 0.2.0 | `void` | [add_translation](#add_translation)(translation: `Translation`) |
+| 0.2.0 | `int` | [get_plural_form](#get_plural_form)(locale: `String`, n: `int`) const |
+| 0.2.0 | `String` | [get_plural_key](#get_plural_key)(key: `StringName`, context: `StringName` = `&""`) const |
+| 0.2.0 | `String` | [get_plural_rule](#get_plural_rule)(locale: `String`) const |
+| 0.2.0 | `String` | [get_plural_text](#get_plural_text)(key: `StringName`, locale: `String`, n: `int`, context: `StringName` = `&""`) const |
+| 0.2.0 | `PackedStringArray` | [get_plural_texts](#get_plural_texts)(key: `StringName`, locale: `String`, context: `StringName` = `&""`) const |
+| 0.2.0 | `String` | [get_text](#get_text)(key: `StringName`, locale: `String`, context: `StringName` = `&""`) const |
+| 0.2.0 | `void` | [set_plural_key](#set_plural_key)(key: `StringName`, plural_key: `String`, context: `StringName` = `&""`) |
+| 0.2.0 | `void` | [set_plural_rule](#set_plural_rule)(locale: `String`, rule: `String`) |
+| 0.2.0 | `void` | [set_plural_texts](#set_plural_texts)(key: `StringName`, locale: `String`, texts: `PackedStringArray`, context: `StringName` = `&""`) |
+| 0.2.0 | `void` | [set_text](#set_text)(key: `StringName`, locale: `String`, text: `String`, context: `StringName` = `&""`) |
+| 0.2.0 | `String` | [to_po](#to_po)(locale: `String` = `""`) const |
+| 0.2.0 | `Translation[]` | [to_translations](#to_translations)() |
 
 ## Method Descriptions
 

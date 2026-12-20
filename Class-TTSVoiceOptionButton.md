@@ -21,17 +21,17 @@ A menu that lists the text-to-speech voices of the system. Guide: [Device Option
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| String | `voice` | `""` |
-| String | `voice_language` | `""` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.1 | String | `voice` | `""` |
+| 0.3.1 | String | `voice_language` | `""` |
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| bool | `is_tts_available()` static |
-| void | `refresh()` |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.1 | bool | `is_tts_available()` static |
+| 0.3.1 | void | `refresh()` |
 
 ## Signals
 

@@ -52,32 +52,32 @@ The `Timer` node is a countdown timer and is the simplest way to handle time-bas
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| bool | `autostart` | `false` |
-| float | `current_time` | `` |
-| bool | `ignore_time_scale` | `false` |
-| bool | `one_shot` | `false` |
-| bool | `paused` | `` |
-| int | `process_callback` | `1` |
-| int | `tick_mode` | `0` |
-| float | `time_left` | `` |
-| TimerInfo | `timer_info` | `` |
-| float | `wait_time` | `1.0` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| Godot | bool | `autostart` | `false` |
+| 0.2.2 | float | `current_time` | `` |
+| Godot | bool | `ignore_time_scale` | `false` |
+| Godot | bool | `one_shot` | `false` |
+| Godot | bool | `paused` | `` |
+| Godot | int | `process_callback` | `1` |
+| 0.2.2 | int | `tick_mode` | `0` |
+| Godot | float | `time_left` | `` |
+| 0.2.2 | TimerInfo | `timer_info` | `` |
+| Godot | float | `wait_time` | `1.0` |
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| void | `add_time(float time_sec)` |
-| String | `get_time_text(String format = "{mm}:{ss}")` |
-| RID | `get_timer_rid()` |
-| bool | `is_stopped()` |
-| void | `pause()` |
-| void | `restart()` |
-| void | `resume()` |
-| void | `start(float time_sec = -1)` |
-| void | `stop()` |
+| Version | Return | Method |
+|---|---|---|
+| 0.2.2 | void | `add_time(float time_sec)` |
+| 0.2.2 | String | `get_time_text(String format = "{mm}:{ss}")` |
+| 0.2.2 | RID | `get_timer_rid()` |
+| Godot | bool | `is_stopped()` |
+| 0.2.2 | void | `pause()` |
+| 0.2.2 | void | `restart()` |
+| 0.2.2 | void | `resume()` |
+| Godot | void | `start(float time_sec = -1)` |
+| Godot | void | `stop()` |
 
 ## Signals
 

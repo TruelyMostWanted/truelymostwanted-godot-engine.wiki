@@ -82,11 +82,11 @@ if (tmpl->has_name("gold")) {
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Array[StringName]` | [get_names](#get_names)() const |
-| `String` | [get_source](#get_source)() const |
-| `bool` | [has_name](#has_name)(name: `StringName`) const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.2.0 | `Array[StringName]` | [get_names](#get_names)() const |
+| 0.2.0 | `String` | [get_source](#get_source)() const |
+| 0.2.0 | `bool` | [has_name](#has_name)(name: `StringName`) const |
 
 ## Method Descriptions
 
