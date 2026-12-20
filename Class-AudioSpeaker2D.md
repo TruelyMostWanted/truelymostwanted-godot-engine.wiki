@@ -15,25 +15,26 @@ Plays an audio bus at a place in 2D.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Planned changes](#planned-changes)<br>
-4\. [Tutorials](#tutorials)<br>
-5\. [Properties](#properties)<br>
-6\. [Methods](#methods)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [attenuation](#attenuation)<br>
-&emsp;7.2\. [bus](#bus)<br>
-&emsp;7.3\. [enabled](#enabled)<br>
-&emsp;7.4\. [max_distance](#max_distance)<br>
-&emsp;7.5\. [panning_strength](#panning_strength)<br>
-&emsp;7.6\. [stereo_side](#stereo_side)<br>
-&emsp;7.7\. [volume_db](#volume_db)<br>
-&emsp;7.8\. [volume_linear](#volume_linear)<br>
-8\. [Method Descriptions](#method-descriptions)<br>
-&emsp;8.1\. [execute](#execute)<br>
-&emsp;8.2\. [execute_commands](#execute_commands)<br>
-9\. [Decisions](#decisions)<br>
-&emsp;9.1\. [Why is there no play()?](#why-is-there-no-play)<br>
-&emsp;9.2\. [Why does a speaker play both sides as one?](#why-does-a-speaker-play-both-sides-as-one)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [attenuation](#attenuation)<br>
+&emsp;5.2\. [bus](#bus)<br>
+&emsp;5.3\. [enabled](#enabled)<br>
+&emsp;5.4\. [max_distance](#max_distance)<br>
+&emsp;5.5\. [panning_strength](#panning_strength)<br>
+&emsp;5.6\. [stereo_side](#stereo_side)<br>
+&emsp;5.7\. [volume_db](#volume_db)<br>
+&emsp;5.8\. [volume_linear](#volume_linear)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [execute](#execute)<br>
+&emsp;6.2\. [execute_commands](#execute_commands)<br>
+7\. [Decisions](#decisions)<br>
+&emsp;7.1\. [Why is there no play()?](#why-is-there-no-play)<br>
+&emsp;7.2\. [Why does a speaker play both sides as one?](#why-does-a-speaker-play-both-sides-as-one)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)<br>
+10\. [Planned Changes](#planned-changes)
 <!-- /toc -->
 
 ## Responsibility
@@ -54,67 +55,6 @@ Put one node at every place where the sound of a bus is heard, such as a jukebox
 - **Web:** sounds with the playback type "Default" are mixed as streams if a speaker plays their bus. Without threads each speaker takes time from the game.
 - **Warnings at the node:** the bus does not exist, or it is `Master` with the output mode automatic. Then the whole game comes from this place, also menu clicks.
 - **Not used:** the audio bus of an `Area2D`. It works for players only.
-
-**GDScript**
-```gdscript
-func add_loudspeaker(place: Vector2) -> void:
-	var speaker := AudioSpeaker2D.new()
-	speaker.bus = &"Station"
-	speaker.max_distance = 600.0
-	speaker.position = place
-	add_child(speaker)
-```
-
-**C#**
-```csharp
-public void AddLoudspeaker(Vector2 place)
-{
-    var speaker = new AudioSpeaker2D
-    {
-        Bus = "Station",
-        MaxDistance = 600.0f,
-        Position = place,
-    };
-    AddChild(node: speaker);
-}
-```
-
-## Planned changes
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
-> **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
-
-The speaker runs "Set Volume" of an [AudioCommand](Class-AudioCommand#commands-on-players-and-speakers): `volume_db` moves to the value of the command over `fade_time`. The knob of a box, as data. Guide: [Audio Commands On Players](Audio-Commands-On-Players).
-
-- **Does:** moves its own `volume_db`, from where it stands.
-- **Does not:** play or stop (that is the player of its bus), or change the bus volume (that is the settings menu, [AudioBusSettings](Class-AudioBusSettings)).
-- **Data model:** [#1595](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1595), `SpeakerVolumeMove`
-
-Members: [execute](#execute), [execute_commands](#execute_commands).
-
-**GDScript**
-```gdscript
-var down := AudioCommand.new()
-down.command = AudioCommand.COMMAND_SET_VOLUME
-down.volume_db = -80.0
-down.fade_time = 0.5
-$AudioSpeaker2D.execute(down)
-```
-
-**C#**
-```csharp
-var down = new AudioCommand();
-down.Command = AudioCommand.CommandEnum.SetVolume;
-down.VolumeDb = -80.0f;
-down.FadeTime = 0.5f;
-GetNode<AudioSpeaker2D>(path: "AudioSpeaker2D").Execute(command: down);
-```
-
-## Tutorials
-
-- [Audio speakers](Audio-Speakers)
 
 ## Properties
 
@@ -245,4 +185,67 @@ A player keeps left and right apart. With the speaker on the right of the listen
 
 ```gdscript
 $Jukebox.stereo_side = AudioServer.STEREO_SIDE_BOTH # Default: the whole song from this box.
+```
+
+## Example
+
+**GDScript**
+```gdscript
+func add_loudspeaker(place: Vector2) -> void:
+	var speaker := AudioSpeaker2D.new()
+	speaker.bus = &"Station"
+	speaker.max_distance = 600.0
+	speaker.position = place
+	add_child(speaker)
+```
+
+**C#**
+```csharp
+public void AddLoudspeaker(Vector2 place)
+{
+    var speaker = new AudioSpeaker2D
+    {
+        Bus = "Station",
+        MaxDistance = 600.0f,
+        Position = place,
+    };
+    AddChild(node: speaker);
+}
+```
+
+## Guides
+
+- [Audio speakers](Audio-Speakers)
+
+## Planned Changes
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
+
+The speaker runs "Set Volume" of an [AudioCommand](Class-AudioCommand#commands-on-players-and-speakers): `volume_db` moves to the value of the command over `fade_time`. The knob of a box, as data. Guide: [Audio Commands On Players](Audio-Commands-On-Players).
+
+- **Does:** moves its own `volume_db`, from where it stands.
+- **Does not:** play or stop (that is the player of its bus), or change the bus volume (that is the settings menu, [AudioBusSettings](Class-AudioBusSettings)).
+- **Data model:** [#1595](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1595), `SpeakerVolumeMove`
+
+Members: [execute](#execute), [execute_commands](#execute_commands).
+
+**GDScript**
+```gdscript
+var down := AudioCommand.new()
+down.command = AudioCommand.COMMAND_SET_VOLUME
+down.volume_db = -80.0
+down.fade_time = 0.5
+$AudioSpeaker2D.execute(down)
+```
+
+**C#**
+```csharp
+var down = new AudioCommand();
+down.Command = AudioCommand.CommandEnum.SetVolume;
+down.VolumeDb = -80.0f;
+down.FadeTime = 0.5f;
+GetNode<AudioSpeaker2D>(path: "AudioSpeaker2D").Execute(command: down);
 ```

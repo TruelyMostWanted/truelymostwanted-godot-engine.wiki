@@ -14,17 +14,18 @@ A collection of [AudioCommand](Class-AudioCommand)s, savable as one CSV row per 
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [commands](#commands)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [add_command](#add_command)<br>
-&emsp;6.2\. [clear_preloaded_streams](#clear_preloaded_streams)<br>
-&emsp;6.3\. [find_command](#find_command)<br>
-&emsp;6.4\. [get_preloaded_stream_count](#get_preloaded_stream_count)<br>
-&emsp;6.5\. [preload_streams](#preload_streams)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [commands](#commands)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [add_command](#add_command)<br>
+&emsp;5.2\. [clear_preloaded_streams](#clear_preloaded_streams)<br>
+&emsp;5.3\. [find_command](#find_command)<br>
+&emsp;5.4\. [get_preloaded_stream_count](#get_preloaded_stream_count)<br>
+&emsp;5.5\. [preload_streams](#preload_streams)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -35,42 +36,10 @@ An `AudioCommands` holds the audio commands of a soundboard, a level's ambience 
 
 As CSV, the header row names the [AudioCommand](Class-AudioCommand) properties and each further row is one command; columns that all commands leave at the default are omitted, and missing cells keep the default. A CSV has no type of its own, so load it with a type hint:
 
-**GDScript**
-```gdscript
-var board = ResourceLoader.load("res://audio/soundboard.csv", "AudioCommands")
-board.preload_streams() # No loading hitch on the first button press.
-AudioMixerServer.register_commands(board)
-```
 
-**C#**
-```csharp
-var board = ResourceLoader.Load<AudioCommands>("res://audio/soundboard.csv", "AudioCommands");
-board.PreloadStreams(); // No loading hitch on the first button press.
-AudioMixerServer.RegisterCommands(board);
-```
 
-**C++ (GDExtension)**
-```cpp
-#include <godot_cpp/classes/audio_command_list.hpp>
-#include <godot_cpp/classes/audio_mixer_server.hpp>
-#include <godot_cpp/classes/resource_loader.hpp>
-
-Ref<AudioCommands> board = ResourceLoader::get_singleton()->load("res://audio/soundboard.csv", "AudioCommands");
-board->preload_streams(); // No loading hitch on the first button press.
-AudioMixerServer::get_singleton()->register_commands(board);
-```
 
 A soundboard file can look like this:
-
-```text
-command_name,channel,command,stream_path
-horn,pad_1,Toggle,res://sounds/horn.wav
-drums,pad_2,Toggle,res://sounds/drums.ogg
-```
-
-## Tutorials
-
-- [Guide: Audio-Commands](Audio-Commands)
 
 ## Properties
 
@@ -125,3 +94,40 @@ Returns the number of different streams kept by `preload_streams()`.
 Loads the [`AudioCommand.stream_path`](Class-AudioCommand#stream_path) of every command now and keeps the streams in memory while this resource exists (or until `clear_preloaded_streams()`), so the first [`AudioMixerServer.execute()`](Class-AudioMixerServer#execute) of a command does not load from disk. Streams already in the resource cache are shared, not loaded twice. Loads all streams it can; returns the first error and prints one message if a file is missing or not an [AudioStream](https://docs.godotengine.org/en/stable/classes/class_audiostream.html).
 
 **Note:** On the Web (single-threaded), loading blocks the frame; call this method behind a loading screen.
+
+## Example
+
+**GDScript**
+```gdscript
+var board = ResourceLoader.load("res://audio/soundboard.csv", "AudioCommands")
+board.preload_streams() # No loading hitch on the first button press.
+AudioMixerServer.register_commands(board)
+```
+
+**C#**
+```csharp
+var board = ResourceLoader.Load<AudioCommands>("res://audio/soundboard.csv", "AudioCommands");
+board.PreloadStreams(); // No loading hitch on the first button press.
+AudioMixerServer.RegisterCommands(board);
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/audio_command_list.hpp>
+#include <godot_cpp/classes/audio_mixer_server.hpp>
+#include <godot_cpp/classes/resource_loader.hpp>
+
+Ref<AudioCommands> board = ResourceLoader::get_singleton()->load("res://audio/soundboard.csv", "AudioCommands");
+board->preload_streams(); // No loading hitch on the first button press.
+AudioMixerServer::get_singleton()->register_commands(board);
+```
+
+```text
+command_name,channel,command,stream_path
+horn,pad_1,Toggle,res://sounds/horn.wav
+drums,pad_2,Toggle,res://sounds/drums.ogg
+```
+
+## Guides
+
+- [Guide: Audio-Commands](Audio-Commands)

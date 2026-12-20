@@ -15,21 +15,22 @@ Plays an audio bus equally loud everywhere.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Planned changes](#planned-changes)<br>
-4\. [Tutorials](#tutorials)<br>
-5\. [Properties](#properties)<br>
-6\. [Methods](#methods)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [bus](#bus)<br>
-&emsp;7.2\. [enabled](#enabled)<br>
-&emsp;7.3\. [volume_db](#volume_db)<br>
-&emsp;7.4\. [volume_linear](#volume_linear)<br>
-8\. [Method Descriptions](#method-descriptions)<br>
-&emsp;8.1\. [execute](#execute)<br>
-&emsp;8.2\. [execute_commands](#execute_commands)<br>
-9\. [Decisions](#decisions)<br>
-&emsp;9.1\. [Why is there no play()?](#why-is-there-no-play)<br>
-&emsp;9.2\. [Why does it have no warning for `Master`?](#why-does-it-have-no-warning-for-master)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [bus](#bus)<br>
+&emsp;5.2\. [enabled](#enabled)<br>
+&emsp;5.3\. [volume_db](#volume_db)<br>
+&emsp;5.4\. [volume_linear](#volume_linear)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [execute](#execute)<br>
+&emsp;6.2\. [execute_commands](#execute_commands)<br>
+7\. [Decisions](#decisions)<br>
+&emsp;7.1\. [Why is there no play()?](#why-is-there-no-play)<br>
+&emsp;7.2\. [Why does it have no warning for `Master`?](#why-does-it-have-no-warning-for-master)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)<br>
+10\. [Planned Changes](#planned-changes)
 <!-- /toc -->
 
 ## Responsibility
@@ -49,60 +50,6 @@ Use it together with speakers that have a place, for a sound that is sometimes a
 - **In the editor:** speakers are silent, so that previews sound as always.
 - **Web:** sounds with the playback type "Default" are mixed as streams if a speaker plays their bus. Without threads each speaker takes time from the game.
 - **Sides:** left, right and all other channels of the bus stay as they are.
-
-**GDScript**
-```gdscript
-# RadioOutside is an AudioSpeaker3D, RadioInside an AudioSpeaker. Both play the bus "Radio".
-func enter_car() -> void:
-	$RadioOutside.enabled = false
-	$RadioInside.enabled = true
-```
-
-**C#**
-```csharp
-public void EnterCar()
-{
-    GetNode<AudioSpeaker3D>(path: "RadioOutside").Enabled = false;
-    GetNode<AudioSpeaker>(path: "RadioInside").Enabled = true;
-}
-```
-
-## Planned changes
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
-> **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
-
-The speaker runs "Set Volume" of an [AudioCommand](Class-AudioCommand#commands-on-players-and-speakers): `volume_db` moves to the value of the command over `fade_time`. The knob of a box, as data. Guide: [Audio Commands On Players](Audio-Commands-On-Players).
-
-- **Does:** moves its own `volume_db`, from where it stands.
-- **Does not:** play or stop (that is the player of its bus), or change the bus volume (that is the settings menu, [AudioBusSettings](Class-AudioBusSettings)).
-- **Data model:** [#1595](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1595), `SpeakerVolumeMove`
-
-Members: [execute](#execute), [execute_commands](#execute_commands).
-
-**GDScript**
-```gdscript
-var down := AudioCommand.new()
-down.command = AudioCommand.COMMAND_SET_VOLUME
-down.volume_db = -80.0
-down.fade_time = 0.5
-$AudioSpeaker.execute(down)
-```
-
-**C#**
-```csharp
-var down = new AudioCommand();
-down.Command = AudioCommand.CommandEnum.SetVolume;
-down.VolumeDb = -80.0f;
-down.FadeTime = 0.5f;
-GetNode<AudioSpeaker>(path: "AudioSpeaker").Execute(command: down);
-```
-
-## Tutorials
-
-- [Audio speakers](Audio-Speakers)
 
 ## Properties
 
@@ -198,3 +145,59 @@ $RadioInside.enabled = true # Where it is heard.
 ### Why does it have no warning for `Master`?
 
 It changes nothing for the rest of the game: everything is still heard everywhere. Only speakers with a place move the whole game to one spot.
+
+## Example
+
+**GDScript**
+```gdscript
+# RadioOutside is an AudioSpeaker3D, RadioInside an AudioSpeaker. Both play the bus "Radio".
+func enter_car() -> void:
+	$RadioOutside.enabled = false
+	$RadioInside.enabled = true
+```
+
+**C#**
+```csharp
+public void EnterCar()
+{
+    GetNode<AudioSpeaker3D>(path: "RadioOutside").Enabled = false;
+    GetNode<AudioSpeaker>(path: "RadioInside").Enabled = true;
+}
+```
+
+## Guides
+
+- [Audio speakers](Audio-Speakers)
+
+## Planned Changes
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
+
+The speaker runs "Set Volume" of an [AudioCommand](Class-AudioCommand#commands-on-players-and-speakers): `volume_db` moves to the value of the command over `fade_time`. The knob of a box, as data. Guide: [Audio Commands On Players](Audio-Commands-On-Players).
+
+- **Does:** moves its own `volume_db`, from where it stands.
+- **Does not:** play or stop (that is the player of its bus), or change the bus volume (that is the settings menu, [AudioBusSettings](Class-AudioBusSettings)).
+- **Data model:** [#1595](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1595), `SpeakerVolumeMove`
+
+Members: [execute](#execute), [execute_commands](#execute_commands).
+
+**GDScript**
+```gdscript
+var down := AudioCommand.new()
+down.command = AudioCommand.COMMAND_SET_VOLUME
+down.volume_db = -80.0
+down.fade_time = 0.5
+$AudioSpeaker.execute(down)
+```
+
+**C#**
+```csharp
+var down = new AudioCommand();
+down.Command = AudioCommand.CommandEnum.SetVolume;
+down.VolumeDb = -80.0f;
+down.FadeTime = 0.5f;
+GetNode<AudioSpeaker>(path: "AudioSpeaker").Execute(command: down);
+```

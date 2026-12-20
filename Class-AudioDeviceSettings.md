@@ -14,11 +14,12 @@ Settings resource of [AudioDeviceSettingsServer](Class-AudioDeviceSettingsServer
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Property Descriptions](#property-descriptions)<br>
-&emsp;4.1\. [input_device](#input_device)<br>
-&emsp;4.2\. [output_device](#output_device)
+2\. [Properties](#properties)<br>
+3\. [Property Descriptions](#property-descriptions)<br>
+&emsp;3.1\. [input_device](#input_device)<br>
+&emsp;3.2\. [output_device](#output_device)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -26,19 +27,6 @@ Settings resource of [AudioDeviceSettingsServer](Class-AudioDeviceSettingsServer
 The data of the settings domain `"audio_device"`. [AudioDeviceSettingsServer](Class-AudioDeviceSettingsServer) keeps three copies of it (defaults, applied and pending values, see [`SettingsServer.get_settings()`](Class-SettingsServer#get_settings)) and stores it in `user://settings/audio_device.ini`. Change the values through [`AudioDeviceSettingsServer.set_output_device()`](Class-AudioDeviceSettingsServer#set_output_device) or [`SettingsServer.set_value()`](Class-SettingsServer#set_value), not on the resource, so that they are validated and applied.
 
 It can also be used as the project defaults of the domain: save an `AudioDeviceSettings` as a `.tres` file and name it in the project setting `settings/audio_device/defaults`.
-
-**C++ (GDExtension)**
-```cpp
-#include <godot_cpp/classes/audio_settings.hpp>
-#include <godot_cpp/classes/audio_settings_server.hpp>
-
-Ref<AudioDeviceSettings> applied = AudioDeviceSettingsServer::get_singleton()->get_applied_settings();
-UtilityFunctions::print("Output: ", applied->get_output_device(), ", input: ", applied->get_input_device());
-```
-
-## Tutorials
-
-- [Guide: Audio-Device-Settings](Audio-Device-Settings)
 
 ## Properties
 
@@ -62,3 +50,18 @@ The name of the input device, as listed by `AudioServer.get_input_device_list()`
 - `String get_output_device()`
 
 The name of the output device, as listed by `AudioServer.get_output_device_list()`. `"Default"` is the default device of the system. An empty string is stored as `"Default"`.
+
+## Example
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/audio_settings.hpp>
+#include <godot_cpp/classes/audio_settings_server.hpp>
+
+Ref<AudioDeviceSettings> applied = AudioDeviceSettingsServer::get_singleton()->get_applied_settings();
+UtilityFunctions::print("Output: ", applied->get_output_device(), ", input: ", applied->get_input_device());
+```
+
+## Guides
+
+- [Guide: Audio-Device-Settings](Audio-Device-Settings)

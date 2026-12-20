@@ -14,19 +14,56 @@ A list of [AudioMixerChannel](Class-AudioMixerChannel) definitions for the [Audi
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [channels](#channels)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [add_channel](#add_channel)<br>
-&emsp;6.2\. [find_channel](#find_channel)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [channels](#channels)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [add_channel](#add_channel)<br>
+&emsp;5.2\. [find_channel](#find_channel)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
 An `AudioMixerLayout` holds the channel definitions of a project. Edit it in the Inspector, save it as a `.tres` file and set its path in the project setting `audio/mixer/default_layout`; the [AudioMixerServer](Class-AudioMixerServer) loads it on its first use. A layout can also be loaded at any time with [`AudioMixerServer.apply_layout()`](Class-AudioMixerServer#apply_layout).
+
+## Properties
+
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `AudioMixerChannel[]` | [channels](#channels) | `[]` |
+
+## Methods
+
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `void` | [add_channel](#add_channel)(channel: `AudioMixerChannel`) |
+| 0.1.0 | `AudioMixerChannel` | [find_channel](#find_channel)(name: `StringName`) const |
+
+## Property Descriptions
+
+### channels
+`AudioMixerChannel[]` **channels** = `[]`
+- `void set_channels(value: AudioMixerChannel[])`
+- `AudioMixerChannel[] get_channels()`
+
+The channel definitions. If two channels have the same name, the later one replaces the earlier one when the layout is loaded.
+
+## Method Descriptions
+
+### add_channel
+`void` **add_channel**(channel: `AudioMixerChannel`)
+
+Appends `channel` to `channels`.
+
+### find_channel
+`AudioMixerChannel` **find_channel**(name: `StringName`) const
+
+Returns the first channel whose [`AudioMixerChannel.channel_name`](Class-AudioMixerChannel#channel_name) is `name`, or `null` if there is none.
+
+## Example
 
 **GDScript**
 ```gdscript
@@ -75,40 +112,6 @@ ResourceSaver::get_singleton()->save(layout, "res://audio/mixer_layout.tres");
 AudioMixerServer::get_singleton()->apply_layout(layout);
 ```
 
-## Tutorials
+## Guides
 
 - [Guide: Audio-Mixer](Audio-Mixer)
-
-## Properties
-
-| Version | Type | Name | Default |
-|---|---|---|---|
-| 0.1.0 | `AudioMixerChannel[]` | [channels](#channels) | `[]` |
-
-## Methods
-
-| Version | Return | Signature |
-|---|---|---|
-| 0.1.0 | `void` | [add_channel](#add_channel)(channel: `AudioMixerChannel`) |
-| 0.1.0 | `AudioMixerChannel` | [find_channel](#find_channel)(name: `StringName`) const |
-
-## Property Descriptions
-
-### channels
-`AudioMixerChannel[]` **channels** = `[]`
-- `void set_channels(value: AudioMixerChannel[])`
-- `AudioMixerChannel[] get_channels()`
-
-The channel definitions. If two channels have the same name, the later one replaces the earlier one when the layout is loaded.
-
-## Method Descriptions
-
-### add_channel
-`void` **add_channel**(channel: `AudioMixerChannel`)
-
-Appends `channel` to `channels`.
-
-### find_channel
-`AudioMixerChannel` **find_channel**(name: `StringName`) const
-
-Returns the first channel whose [`AudioMixerChannel.channel_name`](Class-AudioMixerChannel#channel_name) is `name`, or `null` if there is none.

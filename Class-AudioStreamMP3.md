@@ -16,13 +16,22 @@ MP3 audio stream driver.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Runtime loading](#runtime-loading)
+2\. [Runtime loading](#runtime-loading)<br>
+3\. [Example](#example)<br>
+4\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
 This engine adds no new methods or properties. It registers a runtime `ResourceFormatLoader` for `.mp3` files, so that `ResourceLoader` handles MP3 files that are not imported, with the resource cache, `load_threaded_request()` and `exists()`.
+
+## Runtime loading
+
+- **Loading:** `.mp3` files without an import (in `user://`, a mod folder, at an absolute path or in a PCK as raw files) load as `AudioStreamMP3` with the default import options (`loop` off, no `bpm`). The data stays compressed and is decoded while playing. With `mp3_extra_formats=yes` (off by default), `.mp1` and `.mp2` files load the same way.
+- **Importer precedence:** `.mp3` files under `res://` with a `.import` file still load through the importer, unless the import mode is "Keep File" or "Skip File".
+- **Saving:** not possible; the engine has no MP3 encoder. Save as `.tres` or `.res` instead.
+
+## Example
 
 **GDScript**
 ```gdscript
@@ -47,12 +56,7 @@ Ref<AudioStreamMP3> music = ResourceLoader::get_singleton()->load("user://music/
 music->set_loop(true);
 ```
 
-## Tutorials
+## Guides
 
 - [Guide: Audio-Files](Audio-Files)
-
-## Runtime loading
-
-- **Loading:** `.mp3` files without an import (in `user://`, a mod folder, at an absolute path or in a PCK as raw files) load as `AudioStreamMP3` with the default import options (`loop` off, no `bpm`). The data stays compressed and is decoded while playing. With `mp3_extra_formats=yes` (off by default), `.mp1` and `.mp2` files load the same way.
-- **Importer precedence:** `.mp3` files under `res://` with a `.import` file still load through the importer, unless the import mode is "Keep File" or "Skip File".
-- **Saving:** not possible; the engine has no MP3 encoder. Save as `.tres` or `.res` instead.
+- [Audio Stream Track Info](Audio-Track-Information)

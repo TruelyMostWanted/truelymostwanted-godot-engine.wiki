@@ -14,25 +14,26 @@ The definition of one [AudioMixerServer](Class-AudioMixerServer) channel.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Enumerations](#enumerations)<br>
-&emsp;4.1\. [enum QueueMode](#enum-queuemode)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [bus](#bus)<br>
-&emsp;5.2\. [channel_name](#channel_name)<br>
-&emsp;5.3\. [default_fade_time](#default_fade_time)<br>
-&emsp;5.4\. [duck_fade_time](#duck_fade_time)<br>
-&emsp;5.5\. [duck_on_tts](#duck_on_tts)<br>
-&emsp;5.6\. [duck_volume_db](#duck_volume_db)<br>
-&emsp;5.7\. [loop_current_entry](#loop_current_entry)<br>
-&emsp;5.8\. [max_polyphony](#max_polyphony)<br>
-&emsp;5.9\. [pause_with_tree](#pause_with_tree)<br>
-&emsp;5.10\. [pitch_scale](#pitch_scale)<br>
-&emsp;5.11\. [preload_next](#preload_next)<br>
-&emsp;5.12\. [queue_mode](#queue_mode)<br>
-&emsp;5.13\. [stop_on_scene_change](#stop_on_scene_change)<br>
-&emsp;5.14\. [volume_db](#volume_db)
+2\. [Properties](#properties)<br>
+3\. [Enumerations](#enumerations)<br>
+&emsp;3.1\. [enum QueueMode](#enum-queuemode)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [bus](#bus)<br>
+&emsp;4.2\. [channel_name](#channel_name)<br>
+&emsp;4.3\. [default_fade_time](#default_fade_time)<br>
+&emsp;4.4\. [duck_fade_time](#duck_fade_time)<br>
+&emsp;4.5\. [duck_on_tts](#duck_on_tts)<br>
+&emsp;4.6\. [duck_volume_db](#duck_volume_db)<br>
+&emsp;4.7\. [loop_current_entry](#loop_current_entry)<br>
+&emsp;4.8\. [max_polyphony](#max_polyphony)<br>
+&emsp;4.9\. [pause_with_tree](#pause_with_tree)<br>
+&emsp;4.10\. [pitch_scale](#pitch_scale)<br>
+&emsp;4.11\. [preload_next](#preload_next)<br>
+&emsp;4.12\. [queue_mode](#queue_mode)<br>
+&emsp;4.13\. [stop_on_scene_change](#stop_on_scene_change)<br>
+&emsp;4.14\. [volume_db](#volume_db)<br>
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -44,56 +45,6 @@ Channels are usually collected in an [AudioMixerLayout](Class-AudioMixerLayout) 
 The channel plays on an existing bus of the [AudioServer](https://docs.godotengine.org/en/stable/classes/class_audioserver.html). The mixer never creates, removes or changes buses; the bus volume (for example a player's music volume) multiplies with the channel volume.
 
 **Note:** Changing a property of a channel that is already added to the [AudioMixerServer](Class-AudioMixerServer) does not change running voices. Call [`AudioMixerServer.add_channel()`](Class-AudioMixerServer#add_channel) again with the changed channel to apply it.
-
-**GDScript**
-```gdscript
-var ambience = AudioMixerChannel.new()
-ambience.channel_name = &"ambience"
-ambience.bus = &"Ambience"
-ambience.volume_db = -6.0
-ambience.queue_mode = AudioMixerChannel.QUEUE_MODE_SHUFFLE
-ambience.default_fade_time = 3.0
-ResourceSaver.save(ambience, "user://ambience.tres")
-
-AudioMixerServer.add_channel(ambience)
-```
-
-**C#**
-```csharp
-var ambience = new AudioMixerChannel
-{
-    ChannelName = "ambience",
-    Bus = "Ambience",
-    VolumeDb = -6.0f,
-    QueueMode = AudioMixerChannel.QueueModeEnum.Shuffle,
-    DefaultFadeTime = 3.0f,
-};
-ResourceSaver.Save(ambience, "user://ambience.tres");
-
-AudioMixerServer.AddChannel(ambience);
-```
-
-**C++ (GDExtension)**
-```cpp
-#include <godot_cpp/classes/audio_mixer_channel.hpp>
-#include <godot_cpp/classes/audio_mixer_server.hpp>
-#include <godot_cpp/classes/resource_saver.hpp>
-
-Ref<AudioMixerChannel> ambience;
-ambience.instantiate();
-ambience->set_channel_name("ambience");
-ambience->set_bus("Ambience");
-ambience->set_volume_db(-6.0f);
-ambience->set_queue_mode(AudioMixerChannel::QUEUE_MODE_SHUFFLE);
-ambience->set_default_fade_time(3.0f);
-ResourceSaver::get_singleton()->save(ambience, "user://ambience.tres");
-
-AudioMixerServer::get_singleton()->add_channel(ambience);
-```
-
-## Tutorials
-
-- [Guide: Audio-Mixer](Audio-Mixer)
 
 ## Properties
 
@@ -225,3 +176,55 @@ If `true`, voices that were started in another scene than the current one are st
 - `float get_volume_db()`
 
 The initial volume of the channel in decibels. Change the volume at runtime with [`AudioMixerServer.set_channel_volume_db()`](Class-AudioMixerServer#set_channel_volume_db).
+
+## Example
+
+**GDScript**
+```gdscript
+var ambience = AudioMixerChannel.new()
+ambience.channel_name = &"ambience"
+ambience.bus = &"Ambience"
+ambience.volume_db = -6.0
+ambience.queue_mode = AudioMixerChannel.QUEUE_MODE_SHUFFLE
+ambience.default_fade_time = 3.0
+ResourceSaver.save(ambience, "user://ambience.tres")
+
+AudioMixerServer.add_channel(ambience)
+```
+
+**C#**
+```csharp
+var ambience = new AudioMixerChannel
+{
+    ChannelName = "ambience",
+    Bus = "Ambience",
+    VolumeDb = -6.0f,
+    QueueMode = AudioMixerChannel.QueueModeEnum.Shuffle,
+    DefaultFadeTime = 3.0f,
+};
+ResourceSaver.Save(ambience, "user://ambience.tres");
+
+AudioMixerServer.AddChannel(ambience);
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/audio_mixer_channel.hpp>
+#include <godot_cpp/classes/audio_mixer_server.hpp>
+#include <godot_cpp/classes/resource_saver.hpp>
+
+Ref<AudioMixerChannel> ambience;
+ambience.instantiate();
+ambience->set_channel_name("ambience");
+ambience->set_bus("Ambience");
+ambience->set_volume_db(-6.0f);
+ambience->set_queue_mode(AudioMixerChannel::QUEUE_MODE_SHUFFLE);
+ambience->set_default_fade_time(3.0f);
+ResourceSaver::get_singleton()->save(ambience, "user://ambience.tres");
+
+AudioMixerServer::get_singleton()->add_channel(ambience);
+```
+
+## Guides
+
+- [Guide: Audio-Mixer](Audio-Mixer)

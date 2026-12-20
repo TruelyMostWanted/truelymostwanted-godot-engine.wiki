@@ -16,48 +16,49 @@ Base class for audio streams.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [album](#album)<br>
-&emsp;5.2\. [album_artist](#album_artist)<br>
-&emsp;5.3\. [artist](#artist)<br>
-&emsp;5.4\. [comment](#comment)<br>
-&emsp;5.5\. [composer](#composer)<br>
-&emsp;5.6\. [copyright](#copyright)<br>
-&emsp;5.7\. [cover](#cover)<br>
-&emsp;5.8\. [cover_data](#cover_data)<br>
-&emsp;5.9\. [disc_count](#disc_count)<br>
-&emsp;5.10\. [disc_number](#disc_number)<br>
-&emsp;5.11\. [genre](#genre)<br>
-&emsp;5.12\. [subtitle_path](#subtitle_path)<br>
-&emsp;5.13\. [title](#title)<br>
-&emsp;5.14\. [track_count](#track_count)<br>
-&emsp;5.15\. [track_number](#track_number)<br>
-&emsp;5.16\. [year](#year)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [_get_bar_beats](#_get_bar_beats)<br>
-&emsp;6.2\. [_get_beat_count](#_get_beat_count)<br>
-&emsp;6.3\. [_get_bpm](#_get_bpm)<br>
-&emsp;6.4\. [_get_length](#_get_length)<br>
-&emsp;6.5\. [_get_parameter_list](#_get_parameter_list)<br>
-&emsp;6.6\. [_get_stream_name](#_get_stream_name)<br>
-&emsp;6.7\. [_get_tags](#_get_tags)<br>
-&emsp;6.8\. [_has_loop](#_has_loop)<br>
-&emsp;6.9\. [_instantiate_playback](#_instantiate_playback)<br>
-&emsp;6.10\. [_is_monophonic](#_is_monophonic)<br>
-&emsp;6.11\. [can_be_sampled](#can_be_sampled)<br>
-&emsp;6.12\. [generate_sample](#generate_sample)<br>
-&emsp;6.13\. [get_bitrate](#get_bitrate)<br>
-&emsp;6.14\. [get_channel_count](#get_channel_count)<br>
-&emsp;6.15\. [get_codec](#get_codec)<br>
-&emsp;6.16\. [get_length](#get_length)<br>
-&emsp;6.17\. [get_sample_rate](#get_sample_rate)<br>
-&emsp;6.18\. [instantiate_playback](#instantiate_playback)<br>
-&emsp;6.19\. [is_meta_stream](#is_meta_stream)<br>
-&emsp;6.20\. [is_monophonic](#is_monophonic)<br>
-&emsp;6.21\. [load_info](#load_info)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [album](#album)<br>
+&emsp;4.2\. [album_artist](#album_artist)<br>
+&emsp;4.3\. [artist](#artist)<br>
+&emsp;4.4\. [comment](#comment)<br>
+&emsp;4.5\. [composer](#composer)<br>
+&emsp;4.6\. [copyright](#copyright)<br>
+&emsp;4.7\. [cover](#cover)<br>
+&emsp;4.8\. [cover_data](#cover_data)<br>
+&emsp;4.9\. [disc_count](#disc_count)<br>
+&emsp;4.10\. [disc_number](#disc_number)<br>
+&emsp;4.11\. [genre](#genre)<br>
+&emsp;4.12\. [subtitle_path](#subtitle_path)<br>
+&emsp;4.13\. [title](#title)<br>
+&emsp;4.14\. [track_count](#track_count)<br>
+&emsp;4.15\. [track_number](#track_number)<br>
+&emsp;4.16\. [year](#year)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [_get_bar_beats](#_get_bar_beats)<br>
+&emsp;5.2\. [_get_beat_count](#_get_beat_count)<br>
+&emsp;5.3\. [_get_bpm](#_get_bpm)<br>
+&emsp;5.4\. [_get_length](#_get_length)<br>
+&emsp;5.5\. [_get_parameter_list](#_get_parameter_list)<br>
+&emsp;5.6\. [_get_stream_name](#_get_stream_name)<br>
+&emsp;5.7\. [_get_tags](#_get_tags)<br>
+&emsp;5.8\. [_has_loop](#_has_loop)<br>
+&emsp;5.9\. [_instantiate_playback](#_instantiate_playback)<br>
+&emsp;5.10\. [_is_monophonic](#_is_monophonic)<br>
+&emsp;5.11\. [can_be_sampled](#can_be_sampled)<br>
+&emsp;5.12\. [generate_sample](#generate_sample)<br>
+&emsp;5.13\. [get_bitrate](#get_bitrate)<br>
+&emsp;5.14\. [get_channel_count](#get_channel_count)<br>
+&emsp;5.15\. [get_codec](#get_codec)<br>
+&emsp;5.16\. [get_length](#get_length)<br>
+&emsp;5.17\. [get_sample_rate](#get_sample_rate)<br>
+&emsp;5.18\. [instantiate_playback](#instantiate_playback)<br>
+&emsp;5.19\. [is_meta_stream](#is_meta_stream)<br>
+&emsp;5.20\. [is_monophonic](#is_monophonic)<br>
+&emsp;5.21\. [load_info](#load_info)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -65,35 +66,6 @@ Base class for audio streams.
 Base class for audio streams. Audio streams are used for sound effects and music playback, and support WAV (via [AudioStreamWAV](Class-AudioStreamWAV)), Ogg (via [AudioStreamOggVorbis](Class-AudioStreamOggVorbis)), and MP3 (via [AudioStreamMP3](Class-AudioStreamMP3)) file formats.
 
 Every stream also carries optional track information such as `title`, `artist`, `album` and `cover`. It is read from the tags of the audio file (ID3, RIFF INFO, Vorbis comments) when the file is loaded or imported, unless `ProjectSettings.audio/general/read_file_tags` is disabled. Use `load_info()` to read only the information of a file without loading its audio data. Empty strings and `0` mean unknown.
-
-**GDScript**
-```gdscript
-var s := AudioStream.load_info("user://music/song.mp3")
-print("%s - %s (%d:%02d)" % [s.artist, s.title, int(s.get_length()) / 60, int(s.get_length()) % 60])
-$TextureRect.texture = s.cover
-```
-
-**C#**
-```csharp
-AudioStream s = AudioStream.LoadInfo("user://music/song.mp3");
-GD.Print($"{s.Artist} - {s.Title}, track {s.TrackNumber}, {s.GetCodec()}");
-GetNode<TextureRect>("TextureRect").Texture = s.Cover;
-```
-
-**C++ (GDExtension)**
-```cpp
-#include <godot_cpp/classes/audio_stream.hpp>
-#include <godot_cpp/variant/utility_functions.hpp>
-
-using namespace godot;
-
-Ref<AudioStream> s = AudioStream::load_info("user://music/song.mp3");
-UtilityFunctions::print(s->get_artist(), " - ", s->get_title(), ", track ", s->get_track_number());
-```
-
-## Tutorials
-
-- [Guide: 363-feature-audio-stream-track-info](Audio-Track-Information)
 
 ## Properties
 
@@ -398,3 +370,35 @@ foreach (string file in DirAccess.GetFilesAt("user://music"))
 	}
 }
 ```
+
+## Example
+
+**GDScript**
+```gdscript
+var s := AudioStream.load_info("user://music/song.mp3")
+print("%s - %s (%d:%02d)" % [s.artist, s.title, int(s.get_length()) / 60, int(s.get_length()) % 60])
+$TextureRect.texture = s.cover
+```
+
+**C#**
+```csharp
+AudioStream s = AudioStream.LoadInfo("user://music/song.mp3");
+GD.Print($"{s.Artist} - {s.Title}, track {s.TrackNumber}, {s.GetCodec()}");
+GetNode<TextureRect>("TextureRect").Texture = s.Cover;
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/audio_stream.hpp>
+#include <godot_cpp/variant/utility_functions.hpp>
+
+using namespace godot;
+
+Ref<AudioStream> s = AudioStream::load_info("user://music/song.mp3");
+UtilityFunctions::print(s->get_artist(), " - ", s->get_title(), ", track ", s->get_track_number());
+```
+
+## Guides
+
+- [Guide: 363-feature-audio-stream-track-info](Audio-Track-Information)
+- [Subtitle Player](Subtitle-Player)

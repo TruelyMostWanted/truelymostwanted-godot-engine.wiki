@@ -14,35 +14,36 @@ Settings server for the volume, mute and solo values that the player may change 
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [bus_layout_changed()](#bus_layout_changed)<br>
-&emsp;5.2\. [bus_mute_changed(bus_name: `StringName`, muted: `bool`)](#bus_mute_changedbus_name-stringname-muted-bool)<br>
-&emsp;5.3\. [bus_solo_changed(bus_name: `StringName`, solo: `bool`)](#bus_solo_changedbus_name-stringname-solo-bool)<br>
-&emsp;5.4\. [bus_volume_changed(bus_name: `StringName`, volume_db: `float`)](#bus_volume_changedbus_name-stringname-volume_db-float)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [player_buses](#player_buses)<br>
-&emsp;6.2\. [store_mute](#store_mute)<br>
-&emsp;6.3\. [store_solo](#store_solo)<br>
-&emsp;6.4\. [store_volume](#store_volume)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [apply_preset](#apply_preset)<br>
-&emsp;7.2\. [get_bus_names](#get_bus_names)<br>
-&emsp;7.3\. [get_bus_volume_db](#get_bus_volume_db)<br>
-&emsp;7.4\. [get_bus_volume_linear](#get_bus_volume_linear)<br>
-&emsp;7.5\. [get_current_preset](#get_current_preset)<br>
-&emsp;7.6\. [has_bus](#has_bus)<br>
-&emsp;7.7\. [is_bus_mute](#is_bus_mute)<br>
-&emsp;7.8\. [is_bus_solo](#is_bus_solo)<br>
-&emsp;7.9\. [is_custom](#is_custom)<br>
-&emsp;7.10\. [is_player_bus](#is_player_bus)<br>
-&emsp;7.11\. [matches_preset](#matches_preset)<br>
-&emsp;7.12\. [set_bus_mute](#set_bus_mute)<br>
-&emsp;7.13\. [set_bus_solo](#set_bus_solo)<br>
-&emsp;7.14\. [set_bus_volume_db](#set_bus_volume_db)<br>
-&emsp;7.15\. [set_bus_volume_linear](#set_bus_volume_linear)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+&emsp;4.1\. [bus_layout_changed()](#bus_layout_changed)<br>
+&emsp;4.2\. [bus_mute_changed(bus_name: `StringName`, muted: `bool`)](#bus_mute_changedbus_name-stringname-muted-bool)<br>
+&emsp;4.3\. [bus_solo_changed(bus_name: `StringName`, solo: `bool`)](#bus_solo_changedbus_name-stringname-solo-bool)<br>
+&emsp;4.4\. [bus_volume_changed(bus_name: `StringName`, volume_db: `float`)](#bus_volume_changedbus_name-stringname-volume_db-float)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [player_buses](#player_buses)<br>
+&emsp;5.2\. [store_mute](#store_mute)<br>
+&emsp;5.3\. [store_solo](#store_solo)<br>
+&emsp;5.4\. [store_volume](#store_volume)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [apply_preset](#apply_preset)<br>
+&emsp;6.2\. [get_bus_names](#get_bus_names)<br>
+&emsp;6.3\. [get_bus_volume_db](#get_bus_volume_db)<br>
+&emsp;6.4\. [get_bus_volume_linear](#get_bus_volume_linear)<br>
+&emsp;6.5\. [get_current_preset](#get_current_preset)<br>
+&emsp;6.6\. [has_bus](#has_bus)<br>
+&emsp;6.7\. [is_bus_mute](#is_bus_mute)<br>
+&emsp;6.8\. [is_bus_solo](#is_bus_solo)<br>
+&emsp;6.9\. [is_custom](#is_custom)<br>
+&emsp;6.10\. [is_player_bus](#is_player_bus)<br>
+&emsp;6.11\. [matches_preset](#matches_preset)<br>
+&emsp;6.12\. [set_bus_mute](#set_bus_mute)<br>
+&emsp;6.13\. [set_bus_solo](#set_bus_solo)<br>
+&emsp;6.14\. [set_bus_volume_db](#set_bus_volume_db)<br>
+&emsp;6.15\. [set_bus_volume_linear](#set_bus_volume_linear)<br>
+7\. [Example](#example)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -64,86 +65,9 @@ A new bus layout at runtime (`AudioServer.set_bus_layout()`, `AudioServer.add_bu
 
 **Presets:** an [AudioBusSettings](Class-AudioBusSettings) saved in `res://` is a preset, edited in the Inspector with a small mixer of the player buses. `apply_preset()` sets the stored values of the buses it lists; buses it does not list keep their values. `get_current_preset()` returns the preset while the values still match it; after a single change it returns `null` and `is_custom()` returns `true` ("Custom").
 
-**GDScript**
-```gdscript
-# A volume slider from 0 to 100 %.
-func _on_music_slider_value_changed(value):
-	AudioBusSettingsServer.set_bus_volume_linear(&"Music", value / 100.0)
 
-func _ready():
-	$MusicSlider.value = AudioBusSettingsServer.get_bus_volume_linear(&"Music") * 100.0
-	$MuteCheck.button_pressed = AudioBusSettingsServer.is_bus_mute(&"Master")
-
-# A preset button and a "Custom" label.
-func _on_night_mode_pressed():
-	AudioBusSettingsServer.apply_preset(load("res://audio/night_mode.tres"))
-	$PresetLabel.text = "Custom" if AudioBusSettingsServer.is_custom() else "Night mode"
-
-# A menu with "Apply" and "Cancel".
-func open_menu():
-	AudioBusSettingsServer.apply_mode = SettingsServer.APPLY_MODE_MANUAL
-
-func _on_apply_pressed():
-	AudioBusSettingsServer.apply()
-
-func _on_cancel_pressed():
-	AudioBusSettingsServer.revert()
-```
-
-**C#**
-```csharp
-// A volume slider from 0 to 100 %.
-private void OnMusicSliderValueChanged(double value)
-{
-    AudioBusSettingsServer.SetBusVolumeLinear("Music", (float)(value / 100.0));
-}
-
-public override void _Ready()
-{
-    GetNode<Slider>("MusicSlider").Value = AudioBusSettingsServer.GetBusVolumeLinear("Music") * 100.0;
-    GetNode<CheckBox>("MuteCheck").ButtonPressed = AudioBusSettingsServer.IsBusMute("Master");
-}
-
-// A preset button and a "Custom" label.
-private void OnNightModePressed()
-{
-    AudioBusSettingsServer.ApplyPreset(GD.Load<AudioBusSettings>("res://audio/night_mode.tres"));
-    GetNode<Label>("PresetLabel").Text = AudioBusSettingsServer.IsCustom() ? "Custom" : "Night mode";
-}
-
-// A menu with "Apply" and "Cancel". Methods of the base classes are called through Singleton.
-private void OpenMenu()
-{
-    AudioBusSettingsServer.Singleton.ApplyMode = SettingsServer.ApplyModeEnum.Manual;
-}
-
-private void OnApplyPressed()
-{
-    AudioBusSettingsServer.Singleton.Apply();
-}
-
-private void OnCancelPressed()
-{
-    AudioBusSettingsServer.Singleton.Revert();
-}
-```
 
 **Note:** In C#, the static class `AudioBusSettingsServer` only has the methods of this class. The methods of [SettingsServer](Class-SettingsServer) and [RecordSettingsServer](Class-RecordSettingsServer) are called through `AudioBusSettingsServer.Singleton`.
-
-**C++ (GDExtension)**
-```cpp
-#include <godot_cpp/classes/audio_bus_settings_server.hpp>
-
-AudioBusSettingsServer *buses = AudioBusSettingsServer::get_singleton();
-buses->set_bus_volume_linear("Music", 0.5);
-buses->set_bus_mute("Master", false);
-buses->apply();
-```
-
-## Tutorials
-
-- [Guide: Audio-Bus-Settings](Audio-Bus-Settings)
-- [Guide: Settings-Servers](Settings-Servers)
 
 ## Properties
 
@@ -300,3 +224,84 @@ Sets the volume of the bus `bus` in decibels, clamped to -80 dB … 24 dB (the r
 `void` **set_bus_volume_linear**(bus: `StringName`, volume_linear: `float`)
 
 Sets the volume of the bus `bus` as a linear value (`1.0` is 0 dB, `0.5` is about -6 dB, `0.0` or less is -80 dB). The value is stored in decibels, see `set_bus_volume_db()`.
+
+## Example
+
+**GDScript**
+```gdscript
+# A volume slider from 0 to 100 %.
+func _on_music_slider_value_changed(value):
+	AudioBusSettingsServer.set_bus_volume_linear(&"Music", value / 100.0)
+
+func _ready():
+	$MusicSlider.value = AudioBusSettingsServer.get_bus_volume_linear(&"Music") * 100.0
+	$MuteCheck.button_pressed = AudioBusSettingsServer.is_bus_mute(&"Master")
+
+# A preset button and a "Custom" label.
+func _on_night_mode_pressed():
+	AudioBusSettingsServer.apply_preset(load("res://audio/night_mode.tres"))
+	$PresetLabel.text = "Custom" if AudioBusSettingsServer.is_custom() else "Night mode"
+
+# A menu with "Apply" and "Cancel".
+func open_menu():
+	AudioBusSettingsServer.apply_mode = SettingsServer.APPLY_MODE_MANUAL
+
+func _on_apply_pressed():
+	AudioBusSettingsServer.apply()
+
+func _on_cancel_pressed():
+	AudioBusSettingsServer.revert()
+```
+
+**C#**
+```csharp
+// A volume slider from 0 to 100 %.
+private void OnMusicSliderValueChanged(double value)
+{
+    AudioBusSettingsServer.SetBusVolumeLinear("Music", (float)(value / 100.0));
+}
+
+public override void _Ready()
+{
+    GetNode<Slider>("MusicSlider").Value = AudioBusSettingsServer.GetBusVolumeLinear("Music") * 100.0;
+    GetNode<CheckBox>("MuteCheck").ButtonPressed = AudioBusSettingsServer.IsBusMute("Master");
+}
+
+// A preset button and a "Custom" label.
+private void OnNightModePressed()
+{
+    AudioBusSettingsServer.ApplyPreset(GD.Load<AudioBusSettings>("res://audio/night_mode.tres"));
+    GetNode<Label>("PresetLabel").Text = AudioBusSettingsServer.IsCustom() ? "Custom" : "Night mode";
+}
+
+// A menu with "Apply" and "Cancel". Methods of the base classes are called through Singleton.
+private void OpenMenu()
+{
+    AudioBusSettingsServer.Singleton.ApplyMode = SettingsServer.ApplyModeEnum.Manual;
+}
+
+private void OnApplyPressed()
+{
+    AudioBusSettingsServer.Singleton.Apply();
+}
+
+private void OnCancelPressed()
+{
+    AudioBusSettingsServer.Singleton.Revert();
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/audio_bus_settings_server.hpp>
+
+AudioBusSettingsServer *buses = AudioBusSettingsServer::get_singleton();
+buses->set_bus_volume_linear("Music", 0.5);
+buses->set_bus_mute("Master", false);
+buses->apply();
+```
+
+## Guides
+
+- [Guide: Audio-Bus-Settings](Audio-Bus-Settings)
+- [Guide: Settings-Servers](Settings-Servers)

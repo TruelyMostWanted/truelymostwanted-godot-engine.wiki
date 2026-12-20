@@ -14,17 +14,18 @@ The stored volume, mute and solo values of one audio bus.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [bus_name](#bus_name)<br>
-&emsp;5.2\. [mute](#mute)<br>
-&emsp;5.3\. [solo](#solo)<br>
-&emsp;5.4\. [volume_db](#volume_db)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [get_volume_linear](#get_volume_linear)<br>
-&emsp;6.2\. [set_volume_linear](#set_volume_linear)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [bus_name](#bus_name)<br>
+&emsp;4.2\. [mute](#mute)<br>
+&emsp;4.3\. [solo](#solo)<br>
+&emsp;4.4\. [volume_db](#volume_db)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [get_volume_linear](#get_volume_linear)<br>
+&emsp;5.2\. [set_volume_linear](#set_volume_linear)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -32,22 +33,6 @@ The stored volume, mute and solo values of one audio bus.
 One record of [AudioBusSettings](Class-AudioBusSettings), the settings resource of [AudioBusSettingsServer](Class-AudioBusSettingsServer). The bus is identified by `bus_name`. In the settings file, a record has only the values that the project stores (`settings/audio_bus/store_*`); the other values of a record are the values of the bus layout.
 
 Change the values through [AudioBusSettingsServer](Class-AudioBusSettingsServer) (for example [`AudioBusSettingsServer.set_bus_volume_db()`](Class-AudioBusSettingsServer#set_bus_volume_db)) or [`RecordSettingsServer.set_record_value()`](Class-RecordSettingsServer#set_record_value), not on the records of [`SettingsServer.get_settings()`](Class-SettingsServer#get_settings) directly, so that the change is applied and saved.
-
-**C++ (GDExtension)**
-```cpp
-#include <godot_cpp/classes/audio_bus_settings.hpp>
-#include <godot_cpp/classes/audio_bus_settings_server.hpp>
-
-Ref<AudioBusSetting> voice;
-voice.instantiate();
-voice->set_bus_name("Voice");
-voice->set_volume_db(-9.0);
-AudioBusSettingsServer::get_singleton()->add_record(voice);
-```
-
-## Tutorials
-
-- [Guide: Audio-Bus-Settings](Audio-Bus-Settings)
 
 ## Properties
 
@@ -106,3 +91,21 @@ Returns `volume_db` as a linear value: `1.0` is 0 dB, `0.0` is -80 dB (silence).
 `void` **set_volume_linear**(volume_linear: `float`)
 
 Sets `volume_db` from a linear value. `0.0` or less is -80 dB. Not a stored property: only `volume_db` is saved.
+
+## Example
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/audio_bus_settings.hpp>
+#include <godot_cpp/classes/audio_bus_settings_server.hpp>
+
+Ref<AudioBusSetting> voice;
+voice.instantiate();
+voice->set_bus_name("Voice");
+voice->set_volume_db(-9.0);
+AudioBusSettingsServer::get_singleton()->add_record(voice);
+```
+
+## Guides
+
+- [Guide: Audio-Bus-Settings](Audio-Bus-Settings)

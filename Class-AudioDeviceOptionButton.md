@@ -17,7 +17,8 @@ A menu that lists the output or input audio devices of the system. Guide: [Audio
 2\. [Methods](#methods)<br>
 3\. [Signals](#signals)<br>
 4\. [Enumerations](#enumerations)<br>
-5\. [Descriptions](#descriptions)
+5\. [Descriptions](#descriptions)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Properties
@@ -53,3 +54,7 @@ A menu that lists the output or input audio devices of the system. Guide: [Audio
 - `refresh()`: rebuilds the list; does nothing in the editor.
 
 C++ header: `scene/gui/audio_device_option_button.h`.
+
+## Guides
+
+- [Audio Device Option Button](Audio-Device-Option-Button)

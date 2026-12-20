@@ -16,13 +16,22 @@ A class representing an Ogg Vorbis audio stream.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Runtime loading](#runtime-loading)
+2\. [Runtime loading](#runtime-loading)<br>
+3\. [Example](#example)<br>
+4\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
 This engine adds no new methods or properties. It registers a runtime `ResourceFormatLoader` for `.ogg` files, so that `ResourceLoader` handles Ogg Vorbis files that are not imported, with the resource cache, `load_threaded_request()` and `exists()`.
+
+## Runtime loading
+
+- **Loading:** `.ogg` files without an import (in `user://`, a mod folder, at an absolute path or in a PCK as raw files) load as `AudioStreamOggVorbis` with the default import options (`loop` off, no `bpm`). The data stays compressed and is decoded while playing.
+- **Importer precedence:** `.ogg` files under `res://` with a `.import` file still load through the importer, unless the import mode is "Keep File" or "Skip File".
+- **Saving:** not possible; the engine has no Ogg Vorbis encoder. Save as `.tres` or `.res` instead.
+
+## Example
 
 **GDScript**
 ```gdscript
@@ -47,12 +56,7 @@ Ref<AudioStreamOggVorbis> music = ResourceLoader::get_singleton()->load("user://
 music->set_loop(true);
 ```
 
-## Tutorials
+## Guides
 
 - [Guide: Audio-Files](Audio-Files)
-
-## Runtime loading
-
-- **Loading:** `.ogg` files without an import (in `user://`, a mod folder, at an absolute path or in a PCK as raw files) load as `AudioStreamOggVorbis` with the default import options (`loop` off, no `bpm`). The data stays compressed and is decoded while playing.
-- **Importer precedence:** `.ogg` files under `res://` with a `.import` file still load through the importer, unless the import mode is "Keep File" or "Skip File".
-- **Saving:** not possible; the engine has no Ogg Vorbis encoder. Save as `.tres` or `.res` instead.
+- [Audio Stream Track Info](Audio-Track-Information)

@@ -13,9 +13,14 @@ Mixes all sounds through the audio buses and sends them to the device. This page
 <!-- toc -->
 **Contents**
 
-1\. [Planned Changes](#planned-changes)<br>
-&emsp;1.1\. [Version 0.4.0](#version-040)
+1\. [Guides](#guides)<br>
+2\. [Planned Changes](#planned-changes)<br>
+&emsp;2.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
+
+## Guides
+
+- No guide yet.
 
 ## Planned Changes
 

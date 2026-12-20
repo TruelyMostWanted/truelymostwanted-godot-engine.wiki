@@ -16,7 +16,8 @@ A vertical slider that sets the volume of one audio bus. Guide: [Audio Bus Slide
 1\. [Properties](#properties)<br>
 2\. [Methods](#methods)<br>
 3\. [Enumerations](#enumerations)<br>
-4\. [Descriptions](#descriptions)
+4\. [Descriptions](#descriptions)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Properties
@@ -47,3 +48,7 @@ A vertical slider that sets the volume of one audio bus. Guide: [Audio Bus Slide
 - `toggle_mute()`: mutes the bus or unmutes it; nothing for an unknown bus.
 
 C++ header: `scene/gui/audio_bus_slider.h`.
+
+## Guides
+
+- [Audio Bus Slider](Audio-Bus-Slider)

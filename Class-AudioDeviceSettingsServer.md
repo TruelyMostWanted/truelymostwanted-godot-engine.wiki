@@ -14,17 +14,18 @@ Settings server for the audio output and input device.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Signals](#signals)<br>
-&emsp;4.1\. [input_device_changed(device: `String`)](#input_device_changeddevice-string)<br>
-&emsp;4.2\. [output_device_changed(device: `String`)](#output_device_changeddevice-string)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [get_input_device](#get_input_device)<br>
-&emsp;5.2\. [get_output_device](#get_output_device)<br>
-&emsp;5.3\. [is_device_selection_supported](#is_device_selection_supported)<br>
-&emsp;5.4\. [set_input_device](#set_input_device)<br>
-&emsp;5.5\. [set_output_device](#set_output_device)
+2\. [Methods](#methods)<br>
+3\. [Signals](#signals)<br>
+&emsp;3.1\. [input_device_changed(device: `String`)](#input_device_changeddevice-string)<br>
+&emsp;3.2\. [output_device_changed(device: `String`)](#output_device_changeddevice-string)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [get_input_device](#get_input_device)<br>
+&emsp;4.2\. [get_output_device](#get_output_device)<br>
+&emsp;4.3\. [is_device_selection_supported](#is_device_selection_supported)<br>
+&emsp;4.4\. [set_input_device](#set_input_device)<br>
+&emsp;4.5\. [set_output_device](#set_output_device)<br>
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -35,62 +36,11 @@ Device names are the names of the active audio driver (see `AudioServer.get_outp
 
 Device selection is supported by the WASAPI driver (Windows), PulseAudio and ALSA (Linux and *BSD) and CoreAudio on macOS. The XAudio2 driver, Android, iOS and the Web only have `"Default"`; use [`SettingsServer.is_value_supported()`](Class-SettingsServer#is_value_supported) or `is_device_selection_supported()` to hide the option there. The input device also needs `ProjectSettings.audio/driver/enable_input`.
 
-**GDScript**
-```gdscript
-func _ready():
-	var output_list = $OutputList
-	output_list.visible = AudioDeviceSettingsServer.is_value_supported(&"output_device")
-	for device in AudioServer.get_output_device_list():
-		output_list.add_item(device)
-		if device == AudioDeviceSettingsServer.get_output_device():
-			output_list.select(output_list.item_count - 1)
 
-func _on_output_list_item_selected(index):
-	AudioDeviceSettingsServer.set_output_device($OutputList.get_item_text(index))
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    var outputList = GetNode<OptionButton>("OutputList");
-    // Methods of the base class are called through Singleton.
-    outputList.Visible = AudioDeviceSettingsServer.Singleton.IsValueSupported("output_device");
-    foreach (string device in AudioServer.GetOutputDeviceList())
-    {
-        outputList.AddItem(device);
-        if (device == AudioDeviceSettingsServer.GetOutputDevice())
-        {
-            outputList.Select(outputList.ItemCount - 1);
-        }
-    }
-}
-
-private void OnOutputListItemSelected(long index)
-{
-    AudioDeviceSettingsServer.SetOutputDevice(GetNode<OptionButton>("OutputList").GetItemText((int)index));
-}
-```
 
 **Note:** In C#, the static class `AudioDeviceSettingsServer` only has the methods of this class. The methods of [SettingsServer](Class-SettingsServer) are called through `AudioDeviceSettingsServer.Singleton`.
 
 **Note:** Most drivers switch the device on their audio thread, so `AudioServer.output_device` may report the old device for a short time after a change.
-
-**C++ (GDExtension)**
-```cpp
-#include <godot_cpp/classes/audio_settings_server.hpp>
-
-AudioDeviceSettingsServer *audio = AudioDeviceSettingsServer::get_singleton();
-if (AudioDeviceSettingsServer::is_device_selection_supported()) {
-	audio->set_output_device("Speakers (Realtek(R) Audio)");
-}
-UtilityFunctions::print(audio->get_output_device()); // "Default" if the device does not exist.
-```
-
-## Tutorials
-
-- [Guide: Audio-Device-Settings](Audio-Device-Settings)
-- [Guide: Settings-Servers](Settings-Servers)
 
 ## Methods
 
@@ -142,3 +92,58 @@ Sets the input device used for audio capture. A name that `AudioServer.get_input
 `void` **set_output_device**(device: `String`)
 
 Sets the output device. A name that `AudioServer.get_output_device_list()` does not contain, or an empty string, becomes `"Default"`.
+
+## Example
+
+**GDScript**
+```gdscript
+func _ready():
+	var output_list = $OutputList
+	output_list.visible = AudioDeviceSettingsServer.is_value_supported(&"output_device")
+	for device in AudioServer.get_output_device_list():
+		output_list.add_item(device)
+		if device == AudioDeviceSettingsServer.get_output_device():
+			output_list.select(output_list.item_count - 1)
+
+func _on_output_list_item_selected(index):
+	AudioDeviceSettingsServer.set_output_device($OutputList.get_item_text(index))
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    var outputList = GetNode<OptionButton>("OutputList");
+    // Methods of the base class are called through Singleton.
+    outputList.Visible = AudioDeviceSettingsServer.Singleton.IsValueSupported("output_device");
+    foreach (string device in AudioServer.GetOutputDeviceList())
+    {
+        outputList.AddItem(device);
+        if (device == AudioDeviceSettingsServer.GetOutputDevice())
+        {
+            outputList.Select(outputList.ItemCount - 1);
+        }
+    }
+}
+
+private void OnOutputListItemSelected(long index)
+{
+    AudioDeviceSettingsServer.SetOutputDevice(GetNode<OptionButton>("OutputList").GetItemText((int)index));
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/audio_settings_server.hpp>
+
+AudioDeviceSettingsServer *audio = AudioDeviceSettingsServer::get_singleton();
+if (AudioDeviceSettingsServer::is_device_selection_supported()) {
+	audio->set_output_device("Speakers (Realtek(R) Audio)");
+}
+UtilityFunctions::print(audio->get_output_device()); // "Default" if the device does not exist.
+```
+
+## Guides
+
+- [Guide: Audio-Device-Settings](Audio-Device-Settings)
+- [Guide: Settings-Servers](Settings-Servers)

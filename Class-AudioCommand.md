@@ -14,28 +14,29 @@ One action on an [AudioMixerServer](Class-AudioMixerServer) channel, stored as d
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Enumerations](#enumerations)<br>
-&emsp;4.1\. [enum Command](#enum-command)<br>
-&emsp;4.2\. [enum LoopMode](#enum-loopmode)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [channel](#channel)<br>
-&emsp;5.2\. [clip_name](#clip_name)<br>
-&emsp;5.3\. [command](#command)<br>
-&emsp;5.4\. [command_name](#command_name)<br>
-&emsp;5.5\. [fade_curve](#fade_curve)<br>
-&emsp;5.6\. [fade_time](#fade_time)<br>
-&emsp;5.7\. [group](#group)<br>
-&emsp;5.8\. [loop_mode](#loop_mode)<br>
-&emsp;5.9\. [pitch_scale](#pitch_scale)<br>
-&emsp;5.10\. [position](#position)<br>
-&emsp;5.11\. [queue_index](#queue_index)<br>
-&emsp;5.12\. [stream_path](#stream_path)<br>
-&emsp;5.13\. [volume_db](#volume_db)<br>
-6\. [Properties per command](#properties-per-command)<br>
-7\. [Planned Changes](#planned-changes)<br>
-&emsp;7.1\. [Version 0.4.0](#version-040)
+2\. [Properties](#properties)<br>
+3\. [Enumerations](#enumerations)<br>
+&emsp;3.1\. [enum Command](#enum-command)<br>
+&emsp;3.2\. [enum LoopMode](#enum-loopmode)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [channel](#channel)<br>
+&emsp;4.2\. [clip_name](#clip_name)<br>
+&emsp;4.3\. [command](#command)<br>
+&emsp;4.4\. [command_name](#command_name)<br>
+&emsp;4.5\. [fade_curve](#fade_curve)<br>
+&emsp;4.6\. [fade_time](#fade_time)<br>
+&emsp;4.7\. [group](#group)<br>
+&emsp;4.8\. [loop_mode](#loop_mode)<br>
+&emsp;4.9\. [pitch_scale](#pitch_scale)<br>
+&emsp;4.10\. [position](#position)<br>
+&emsp;4.11\. [queue_index](#queue_index)<br>
+&emsp;4.12\. [stream_path](#stream_path)<br>
+&emsp;4.13\. [volume_db](#volume_db)<br>
+5\. [Properties per command](#properties-per-command)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)<br>
+8\. [Planned Changes](#planned-changes)<br>
+&emsp;8.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
 
 ## Description
@@ -62,53 +63,6 @@ Each command uses only the properties it needs; the others are ignored:
 - `COMMAND_PLAY_ONE_SHOT`: `stream_path` (required), `volume_db`, `pitch_scale`.
 - `COMMAND_SWITCH_TO_CLIP`: `clip_name`.
 - `COMMAND_STOP_ALL`: `fade_time`; needs no `channel`.
-
-**GDScript**
-```gdscript
-var forest = AudioCommand.new()
-forest.command_name = &"forest_birds"
-forest.group = &"forest"
-forest.channel = &"ambience"
-forest.command = AudioCommand.COMMAND_FADE_IN
-forest.stream_path = "res://ambience/birds.ogg"
-forest.fade_time = 3.0
-forest.loop_mode = AudioCommand.LOOP_MODE_ON
-AudioMixerServer.execute(forest)
-```
-
-**C#**
-```csharp
-var forest = new AudioCommand();
-forest.CommandName = "forest_birds";
-forest.Group = "forest";
-forest.Channel = "ambience";
-forest.Command = AudioCommand.CommandEnum.FadeIn;
-forest.StreamPath = "res://ambience/birds.ogg";
-forest.FadeTime = 3.0f;
-forest.LoopMode = AudioCommand.LoopModeEnum.On;
-AudioMixerServer.Execute(command: forest);
-```
-
-**C++ (GDExtension)**
-```cpp
-#include <godot_cpp/classes/audio_command.hpp>
-#include <godot_cpp/classes/audio_mixer_server.hpp>
-
-Ref<AudioCommand> forest;
-forest.instantiate();
-forest->set_command_name("forest_birds");
-forest->set_group("forest");
-forest->set_channel("ambience");
-forest->set_command(AudioCommand::COMMAND_FADE_IN);
-forest->set_stream_path("res://ambience/birds.ogg");
-forest->set_fade_time(3.0f);
-forest->set_loop_mode(AudioCommand::LOOP_MODE_ON);
-AudioMixerServer::get_singleton()->execute(forest);
-```
-
-## Tutorials
-
-- [Guide: Audio-Commands](Audio-Commands)
 
 ## Properties
 
@@ -279,6 +233,56 @@ Each command uses only these properties; the others are ignored. `channel` is re
 | `Play One Shot` | `stream_path` (required), `volume_db`, `pitch_scale` |
 | `Switch To Clip` | `clip_name` (required) |
 | `Stop All` | `fade_time` |
+
+## Example
+
+**GDScript**
+```gdscript
+var forest = AudioCommand.new()
+forest.command_name = &"forest_birds"
+forest.group = &"forest"
+forest.channel = &"ambience"
+forest.command = AudioCommand.COMMAND_FADE_IN
+forest.stream_path = "res://ambience/birds.ogg"
+forest.fade_time = 3.0
+forest.loop_mode = AudioCommand.LOOP_MODE_ON
+AudioMixerServer.execute(forest)
+```
+
+**C#**
+```csharp
+var forest = new AudioCommand();
+forest.CommandName = "forest_birds";
+forest.Group = "forest";
+forest.Channel = "ambience";
+forest.Command = AudioCommand.CommandEnum.FadeIn;
+forest.StreamPath = "res://ambience/birds.ogg";
+forest.FadeTime = 3.0f;
+forest.LoopMode = AudioCommand.LoopModeEnum.On;
+AudioMixerServer.Execute(command: forest);
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/audio_command.hpp>
+#include <godot_cpp/classes/audio_mixer_server.hpp>
+
+Ref<AudioCommand> forest;
+forest.instantiate();
+forest->set_command_name("forest_birds");
+forest->set_group("forest");
+forest->set_channel("ambience");
+forest->set_command(AudioCommand::COMMAND_FADE_IN);
+forest->set_stream_path("res://ambience/birds.ogg");
+forest->set_fade_time(3.0f);
+forest->set_loop_mode(AudioCommand::LOOP_MODE_ON);
+AudioMixerServer::get_singleton()->execute(forest);
+```
+
+## Guides
+
+- [Guide: Audio-Commands](Audio-Commands)
+- [Controlling All Audio Players](Controlling-All-Audio-Players)
 
 ## Planned Changes
 

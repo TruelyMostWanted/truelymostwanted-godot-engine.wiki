@@ -15,33 +15,34 @@ Plays an audio bus at a place in 3D.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Planned changes](#planned-changes)<br>
-4\. [Tutorials](#tutorials)<br>
-5\. [Properties](#properties)<br>
-6\. [Methods](#methods)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [attenuation_filter_cutoff_hz](#attenuation_filter_cutoff_hz)<br>
-&emsp;7.2\. [attenuation_filter_db](#attenuation_filter_db)<br>
-&emsp;7.3\. [attenuation_model](#attenuation_model)<br>
-&emsp;7.4\. [bus](#bus)<br>
-&emsp;7.5\. [emission_angle_degrees](#emission_angle_degrees)<br>
-&emsp;7.6\. [emission_angle_enabled](#emission_angle_enabled)<br>
-&emsp;7.7\. [emission_angle_filter_attenuation_db](#emission_angle_filter_attenuation_db)<br>
-&emsp;7.8\. [enabled](#enabled)<br>
-&emsp;7.9\. [max_db](#max_db)<br>
-&emsp;7.10\. [max_distance](#max_distance)<br>
-&emsp;7.11\. [panning_strength](#panning_strength)<br>
-&emsp;7.12\. [stereo_side](#stereo_side)<br>
-&emsp;7.13\. [unit_size](#unit_size)<br>
-&emsp;7.14\. [volume_db](#volume_db)<br>
-&emsp;7.15\. [volume_linear](#volume_linear)<br>
-8\. [Method Descriptions](#method-descriptions)<br>
-&emsp;8.1\. [execute](#execute)<br>
-&emsp;8.2\. [execute_commands](#execute_commands)<br>
-9\. [Decisions](#decisions)<br>
-&emsp;9.1\. [Why is there no play()?](#why-is-there-no-play)<br>
-&emsp;9.2\. [Why does a speaker play both sides as one?](#why-does-a-speaker-play-both-sides-as-one)<br>
-&emsp;9.3\. [Does leaving the range switch the bus back?](#does-leaving-the-range-switch-the-bus-back)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [attenuation_filter_cutoff_hz](#attenuation_filter_cutoff_hz)<br>
+&emsp;5.2\. [attenuation_filter_db](#attenuation_filter_db)<br>
+&emsp;5.3\. [attenuation_model](#attenuation_model)<br>
+&emsp;5.4\. [bus](#bus)<br>
+&emsp;5.5\. [emission_angle_degrees](#emission_angle_degrees)<br>
+&emsp;5.6\. [emission_angle_enabled](#emission_angle_enabled)<br>
+&emsp;5.7\. [emission_angle_filter_attenuation_db](#emission_angle_filter_attenuation_db)<br>
+&emsp;5.8\. [enabled](#enabled)<br>
+&emsp;5.9\. [max_db](#max_db)<br>
+&emsp;5.10\. [max_distance](#max_distance)<br>
+&emsp;5.11\. [panning_strength](#panning_strength)<br>
+&emsp;5.12\. [stereo_side](#stereo_side)<br>
+&emsp;5.13\. [unit_size](#unit_size)<br>
+&emsp;5.14\. [volume_db](#volume_db)<br>
+&emsp;5.15\. [volume_linear](#volume_linear)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [execute](#execute)<br>
+&emsp;6.2\. [execute_commands](#execute_commands)<br>
+7\. [Decisions](#decisions)<br>
+&emsp;7.1\. [Why is there no play()?](#why-is-there-no-play)<br>
+&emsp;7.2\. [Why does a speaker play both sides as one?](#why-does-a-speaker-play-both-sides-as-one)<br>
+&emsp;7.3\. [Does leaving the range switch the bus back?](#does-leaving-the-range-switch-the-bus-back)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)<br>
+10\. [Planned Changes](#planned-changes)
 <!-- /toc -->
 
 ## Responsibility
@@ -63,67 +64,6 @@ Put one node at every place where the sound of a bus is heard, such as the boxes
 - **Warnings at the node:** the bus does not exist, or it is `Master` with the output mode automatic. Then the whole game comes from this place, also menu clicks.
 - **In the 3D view:** the range is drawn as for a player. With [emission_angle_enabled](#emission_angle_enabled) the direction is drawn too.
 - **Not used:** Doppler, and the bus and echo of an `Area3D`. They work for players only. For an echo, put a reverb effect on the bus.
-
-**GDScript**
-```gdscript
-func add_box(place: Vector3) -> void:
-	var speaker := AudioSpeaker3D.new()
-	speaker.bus = &"DJ"
-	speaker.max_distance = 40.0
-	speaker.position = place
-	add_child(speaker)
-```
-
-**C#**
-```csharp
-public void AddBox(Vector3 place)
-{
-    var speaker = new AudioSpeaker3D
-    {
-        Bus = "DJ",
-        MaxDistance = 40.0f,
-        Position = place,
-    };
-    AddChild(node: speaker);
-}
-```
-
-## Planned changes
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
-> **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
-
-The speaker runs "Set Volume" of an [AudioCommand](Class-AudioCommand#commands-on-players-and-speakers): `volume_db` moves to the value of the command over `fade_time`. The knob of a box, as data. Guide: [Audio Commands On Players](Audio-Commands-On-Players).
-
-- **Does:** moves its own `volume_db`, from where it stands.
-- **Does not:** play or stop (that is the player of its bus), or change the bus volume (that is the settings menu, [AudioBusSettings](Class-AudioBusSettings)).
-- **Data model:** [#1595](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1595), `SpeakerVolumeMove`
-
-Members: [execute](#execute), [execute_commands](#execute_commands).
-
-**GDScript**
-```gdscript
-var down := AudioCommand.new()
-down.command = AudioCommand.COMMAND_SET_VOLUME
-down.volume_db = -80.0
-down.fade_time = 0.5
-$AudioSpeaker3D.execute(down)
-```
-
-**C#**
-```csharp
-var down = new AudioCommand();
-down.Command = AudioCommand.CommandEnum.SetVolume;
-down.VolumeDb = -80.0f;
-down.FadeTime = 0.5f;
-GetNode<AudioSpeaker3D>(path: "AudioSpeaker3D").Execute(command: down);
-```
-
-## Tutorials
-
-- [Audio speakers](Audio-Speakers)
 
 ## Properties
 
@@ -316,3 +256,66 @@ $BoxRight.stereo_side = AudioServer.STEREO_SIDE_RIGHT
 ### Does leaving the range switch the bus back?
 
 No. It is silent, as in front of the closed door of a club. Only [enabled](#enabled) and the scene tree count.
+
+## Example
+
+**GDScript**
+```gdscript
+func add_box(place: Vector3) -> void:
+	var speaker := AudioSpeaker3D.new()
+	speaker.bus = &"DJ"
+	speaker.max_distance = 40.0
+	speaker.position = place
+	add_child(speaker)
+```
+
+**C#**
+```csharp
+public void AddBox(Vector3 place)
+{
+    var speaker = new AudioSpeaker3D
+    {
+        Bus = "DJ",
+        MaxDistance = 40.0f,
+        Position = place,
+    };
+    AddChild(node: speaker);
+}
+```
+
+## Guides
+
+- [Audio speakers](Audio-Speakers)
+
+## Planned Changes
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
+
+The speaker runs "Set Volume" of an [AudioCommand](Class-AudioCommand#commands-on-players-and-speakers): `volume_db` moves to the value of the command over `fade_time`. The knob of a box, as data. Guide: [Audio Commands On Players](Audio-Commands-On-Players).
+
+- **Does:** moves its own `volume_db`, from where it stands.
+- **Does not:** play or stop (that is the player of its bus), or change the bus volume (that is the settings menu, [AudioBusSettings](Class-AudioBusSettings)).
+- **Data model:** [#1595](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1595), `SpeakerVolumeMove`
+
+Members: [execute](#execute), [execute_commands](#execute_commands).
+
+**GDScript**
+```gdscript
+var down := AudioCommand.new()
+down.command = AudioCommand.COMMAND_SET_VOLUME
+down.volume_db = -80.0
+down.fade_time = 0.5
+$AudioSpeaker3D.execute(down)
+```
+
+**C#**
+```csharp
+var down = new AudioCommand();
+down.Command = AudioCommand.CommandEnum.SetVolume;
+down.VolumeDb = -80.0f;
+down.FadeTime = 0.5f;
+GetNode<AudioSpeaker3D>(path: "AudioSpeaker3D").Execute(command: down);
+```

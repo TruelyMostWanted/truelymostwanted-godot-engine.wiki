@@ -15,33 +15,34 @@ A live texture with the spectrum or the waveform of an audio bus or of one playe
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Enumerations](#enumerations)<br>
-&emsp;6.1\. [enum DataMode](#enum-datamode)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [bus](#bus)<br>
-&emsp;7.2\. [fall_time](#fall_time)<br>
-&emsp;7.3\. [fft_size](#fft_size)<br>
-&emsp;7.4\. [max_db](#max_db)<br>
-&emsp;7.5\. [max_frequency](#max_frequency)<br>
-&emsp;7.6\. [min_db](#min_db)<br>
-&emsp;7.7\. [min_frequency](#min_frequency)<br>
-&emsp;7.8\. [mode](#mode)<br>
-&emsp;7.9\. [player_path](#player_path)<br>
-&emsp;7.10\. [rise_time](#rise_time)<br>
-&emsp;7.11\. [waveform_length](#waveform_length)<br>
-&emsp;7.12\. [width](#width)<br>
-8\. [Method Descriptions](#method-descriptions)<br>
-&emsp;8.1\. [get_player](#get_player)<br>
-&emsp;8.2\. [set_player](#set_player)<br>
-9\. [Decisions](#decisions)<br>
-&emsp;9.1\. [Why does set_player() take a Node?](#why-does-set_player-take-a-node)<br>
-&emsp;9.2\. [Why is there a path and a method?](#why-is-there-a-path-and-a-method)<br>
-&emsp;9.3\. [Why are both ends of the wave 0 and 1 and not -1 and 1?](#why-are-both-ends-of-the-wave-0-and-1-and-not--1-and-1)<br>
-&emsp;9.4\. [Why width and not band_count?](#why-width-and-not-band_count)<br>
-&emsp;9.5\. [Why is there no get_level()?](#why-is-there-no-get_level)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Enumerations](#enumerations)<br>
+&emsp;5.1\. [enum DataMode](#enum-datamode)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [bus](#bus)<br>
+&emsp;6.2\. [fall_time](#fall_time)<br>
+&emsp;6.3\. [fft_size](#fft_size)<br>
+&emsp;6.4\. [max_db](#max_db)<br>
+&emsp;6.5\. [max_frequency](#max_frequency)<br>
+&emsp;6.6\. [min_db](#min_db)<br>
+&emsp;6.7\. [min_frequency](#min_frequency)<br>
+&emsp;6.8\. [mode](#mode)<br>
+&emsp;6.9\. [player_path](#player_path)<br>
+&emsp;6.10\. [rise_time](#rise_time)<br>
+&emsp;6.11\. [waveform_length](#waveform_length)<br>
+&emsp;6.12\. [width](#width)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [get_player](#get_player)<br>
+&emsp;7.2\. [set_player](#set_player)<br>
+8\. [Decisions](#decisions)<br>
+&emsp;8.1\. [Why does set_player() take a Node?](#why-does-set_player-take-a-node)<br>
+&emsp;8.2\. [Why is there a path and a method?](#why-is-there-a-path-and-a-method)<br>
+&emsp;8.3\. [Why are both ends of the wave 0 and 1 and not -1 and 1?](#why-are-both-ends-of-the-wave-0-and-1-and-not--1-and-1)<br>
+&emsp;8.4\. [Why width and not band_count?](#why-width-and-not-band_count)<br>
+&emsp;8.5\. [Why is there no get_level()?](#why-is-there-no-get_level)<br>
+9\. [Example](#example)<br>
+10\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -79,27 +80,6 @@ The texture is 1 pixel high and [width](#width) pixels wide. Every value is betw
 - **Threads:** use it on the main thread. The calculation runs there too, never on the audio thread.
 - **Web:** a sound that plays as a sample is played by the browser and gives no data. The texture warns once. Set `playback_type` of the player to Stream.
 - **Dedicated server:** no frame is drawn, so the picture stays silent.
-
-**GDScript**
-```gdscript
-var audio_texture := AudioSpectrumTexture.new()
-audio_texture.bus = &"Music"
-audio_texture.width = 32
-$Bars.material.set_shader_parameter("audio_texture", audio_texture)
-```
-
-**C#**
-```csharp
-var audioTexture = new AudioSpectrumTexture();
-audioTexture.Bus = "Music";
-audioTexture.Width = 32;
-var material = (ShaderMaterial)GetNode<ColorRect>(path: "Bars").Material;
-material.SetShaderParameter(param: "audio_texture", value: audioTexture);
-```
-
-## Tutorials
-
-- [Audio Spectrum Texture](Audio-Spectrum-Texture)
 
 ## Properties
 
@@ -307,3 +287,26 @@ var wave := audio_texture.get_image().get_pixel(0, 0).r * 2.0 - 1.0
 ```gdscript
 var bass := audio_texture.get_image().get_pixel(8, 0).r
 ```
+
+## Example
+
+**GDScript**
+```gdscript
+var audio_texture := AudioSpectrumTexture.new()
+audio_texture.bus = &"Music"
+audio_texture.width = 32
+$Bars.material.set_shader_parameter("audio_texture", audio_texture)
+```
+
+**C#**
+```csharp
+var audioTexture = new AudioSpectrumTexture();
+audioTexture.Bus = "Music";
+audioTexture.Width = 32;
+var material = (ShaderMaterial)GetNode<ColorRect>(path: "Bars").Material;
+material.SetShaderParameter(param: "audio_texture", value: audioTexture);
+```
+
+## Guides
+
+- [Audio Spectrum Texture](Audio-Spectrum-Texture)
