@@ -1,6 +1,6 @@
 # Paint-On-Textures
 
-> **Status:** 🟡 Planned · Docs: [#1286](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1286) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Docs: [#1286](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1286) · Version: 0.4.0
 
 Paint a texture in the editor, let a player paint one in your game, or paint by script. This page builds a shield: you paint it, the player decorates it, and enemies scratch it. Every name is explained on its class page: [[Class-PaintPicture]], [[Class-PaintLayer]], [[Class-PaintBrush]], [[Class-PaintStep]], [[Class-PaintCanvas]], [[Class-PaintToolbar]], [[Class-PaintLayerPanel]], [[Class-PaintEditor]], [[Class-DrawableTexture2D]].
 

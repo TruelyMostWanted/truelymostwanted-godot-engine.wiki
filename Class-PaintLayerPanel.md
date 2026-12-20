@@ -1,6 +1,6 @@
 # PaintLayerPanel
 
-> **Status:** 🟡 Planned · Contract: [#1285](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1285) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1285](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1285) · Version: 0.4.0
 
 **Inherits:** [VBoxContainer](https://docs.godotengine.org/en/stable/classes/class_vboxcontainer.html)
 

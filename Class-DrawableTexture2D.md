@@ -18,7 +18,7 @@ A texture that can be drawn on. The released class is described in the [Godot do
 
 ## Planned changes
 
-> **Status:** 🟡 Planned · Contract: [#1285](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1285) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1285](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1285) · Version: 0.4.0
 
 The texture can show and save a [PaintPicture](Class-PaintPicture). Today a saved `DrawableTexture2D` is empty after loading.
 
