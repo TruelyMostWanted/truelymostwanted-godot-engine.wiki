@@ -14,7 +14,8 @@ The entry point of a [FlowGraph](Class-FlowGraph).
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)
+2\. [Example](#example)<br>
+3\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -22,6 +23,8 @@ The entry point of a [FlowGraph](Class-FlowGraph).
 The start node is where the execution of a graph begins. It has no input ports and one flow output port, `out`. [`FlowGraph.add_node()`](Class-FlowGraph#add_node) makes the first `FlowStartNode` added to a graph the start node of the graph ([`FlowGraph.start_node_id`](Class-FlowGraph#start_node_id)) if none is set yet. A graph should have exactly one start node that is set as its start.
 
 At runtime the node does nothing and continues at `out`. [`FlowGraphPlayback.start()`](Class-FlowGraphPlayback#start) and [`FlowGraphPlayer.play()`](Class-FlowGraphPlayer#play) begin at [`FlowGraph.start_node_id`](Class-FlowGraph#start_node_id) unless another node id is given.
+
+## Example
 
 **GDScript**
 ```gdscript
@@ -40,6 +43,8 @@ start_node.instantiate();
 int start_id = graph->add_node(start_node);
 ```
 
-## Tutorials
+## Guides
 
 - [Guide: Flow Graphs](Flow-Graphs)
+- [Dialogue graphs](Dialogue-Graphs)
+- [Flow graph formats](Flow-Graph-Formats)

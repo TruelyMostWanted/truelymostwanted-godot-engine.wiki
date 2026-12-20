@@ -14,72 +14,29 @@ The typed result of a request sent by [HTTPRequest](Class-HTTPRequest).
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [body](#body)<br>
-&emsp;5.2\. [headers](#headers)<br>
-&emsp;5.3\. [raw_headers](#raw_headers)<br>
-&emsp;5.4\. [result](#result)<br>
-&emsp;5.5\. [status_code](#status_code)<br>
-&emsp;5.6\. [target](#target)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [get_header](#get_header)<br>
-&emsp;6.2\. [get_json](#get_json)<br>
-&emsp;6.3\. [get_text](#get_text)<br>
-&emsp;6.4\. [is_success](#is_success)<br>
-7\. [Planned Changes](#planned-changes)<br>
-&emsp;7.1\. [Version 0.4.0](#version-040)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [body](#body)<br>
+&emsp;4.2\. [headers](#headers)<br>
+&emsp;4.3\. [raw_headers](#raw_headers)<br>
+&emsp;4.4\. [result](#result)<br>
+&emsp;4.5\. [status_code](#status_code)<br>
+&emsp;4.6\. [target](#target)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [get_header](#get_header)<br>
+&emsp;5.2\. [get_json](#get_json)<br>
+&emsp;5.3\. [get_text](#get_text)<br>
+&emsp;5.4\. [is_success](#is_success)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)<br>
+8\. [Planned Changes](#planned-changes)<br>
+&emsp;8.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
 
 ## Description
 
 `HTTPResponse` holds the result of one request sent by an [HTTPRequest](Class-HTTPRequest) node: the `result` of the transfer, the HTTP `status_code`, the response `headers` and the `body`. It is passed to [`HTTPRequest.response_received`](Class-HTTPRequest#response_receivedresponse-httpresponse) after every completed request, including requests started with [`HTTPRequest.request()`](https://docs.godotengine.org/en/latest/classes/class_httprequest.html#class-httprequest-method-request) and [`HTTPRequest.request_raw()`](https://docs.godotengine.org/en/latest/classes/class_httprequest.html#class-httprequest-method-request-raw). All properties are read-only.
-
-**GDScript**
-```gdscript
-func _on_response_received(response: HTTPResponse):
-	if response.is_success():
-		var data = response.get_json()
-		print(data)
-	else:
-		print("Request failed: ", response.result, " ", response.status_code)
-```
-
-**C#**
-```csharp
-private void OnResponseReceived(HttpResponse response)
-{
-	if (response.IsSuccess())
-	{
-		Variant data = response.GetJson();
-		GD.Print(data);
-	}
-	else
-	{
-		GD.Print("Request failed: ", response.Result, " ", response.StatusCode);
-	}
-}
-```
-
-**C++ (GDExtension)**
-```cpp
-#include <godot_cpp/classes/http_response.hpp>
-#include <godot_cpp/variant/utility_functions.hpp>
-
-void MyNode::_on_response_received(const Ref<HTTPResponse> &p_response) {
-    if (p_response->is_success()) {
-        UtilityFunctions::print(p_response->get_json());
-    } else {
-        UtilityFunctions::print("Request failed: ", p_response->get_result(), " ", p_response->get_status_code());
-    }
-}
-```
-
-## Tutorials
-
-- [Guide: HTTP-Requests](HTTP-Requests)
 
 ## Properties
 
@@ -160,6 +117,53 @@ Returns the `body` decoded as UTF-8 text.
 `bool` **is_success**() const
 
 Returns `true` if `result` is `HTTPRequest.RESULT_SUCCESS` and `status_code` is between `200` and `299`.
+
+## Example
+
+**GDScript**
+```gdscript
+func _on_response_received(response: HTTPResponse):
+	if response.is_success():
+		var data = response.get_json()
+		print(data)
+	else:
+		print("Request failed: ", response.result, " ", response.status_code)
+```
+
+**C#**
+```csharp
+private void OnResponseReceived(HttpResponse response)
+{
+	if (response.IsSuccess())
+	{
+		Variant data = response.GetJson();
+		GD.Print(data);
+	}
+	else
+	{
+		GD.Print("Request failed: ", response.Result, " ", response.StatusCode);
+	}
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/http_response.hpp>
+#include <godot_cpp/variant/utility_functions.hpp>
+
+void MyNode::_on_response_received(const Ref<HTTPResponse> &p_response) {
+    if (p_response->is_success()) {
+        UtilityFunctions::print(p_response->get_json());
+    } else {
+        UtilityFunctions::print("Request failed: ", p_response->get_result(), " ", p_response->get_status_code());
+    }
+}
+```
+
+## Guides
+
+- [Guide: HTTP-Requests](HTTP-Requests)
+- [Saved HTTP responses](Saved-HTTP-Responses)
 
 ## Planned Changes
 

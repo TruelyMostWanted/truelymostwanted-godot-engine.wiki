@@ -14,13 +14,14 @@ The declaration of a variable of a [FlowGraph](Class-FlowGraph): name, type and 
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Property Descriptions](#property-descriptions)<br>
-&emsp;4.1\. [default_value](#default_value)<br>
-&emsp;4.2\. [description](#description-1)<br>
-&emsp;4.3\. [name](#name)<br>
-&emsp;4.4\. [type](#type)
+2\. [Properties](#properties)<br>
+3\. [Property Descriptions](#property-descriptions)<br>
+&emsp;3.1\. [default_value](#default_value)<br>
+&emsp;3.2\. [description](#description-1)<br>
+&emsp;3.3\. [name](#name)<br>
+&emsp;3.4\. [type](#type)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -28,37 +29,6 @@ The declaration of a variable of a [FlowGraph](Class-FlowGraph): name, type and 
 A `FlowVariable` declares a variable that the nodes of a [FlowGraph](Class-FlowGraph) may read and write, for example with [FlowGetVariableNode](Class-FlowGetVariableNode) and [FlowSetVariableNode](Class-FlowSetVariableNode). It only holds the declaration. The values of a running graph live in a [FlowBlackboard](Class-FlowBlackboard), which starts from the default values of these declarations when the playback creates it.
 
 Declare variables in [`FlowGraph.variables`](Class-FlowGraph#variables). [`FlowGraph.validate()`](Class-FlowGraph#validate) reports a variable node whose [`FlowVariableNode.variable_name`](Class-FlowVariableNode#variable_name) is not declared (`FlowGraphValidation.ISSUE_KIND_UNDECLARED_VARIABLE`).
-
-**GDScript**
-```gdscript
-var variable := FlowVariable.new()
-variable.name = &"gold"
-variable.type = TYPE_INT
-variable.default_value = 50
-graph.variables = [variable]
-```
-
-**C#**
-```csharp
-var variable = new FlowVariable { Name = "gold", Type = Variant.Type.Int, DefaultValue = 50 };
-graph.Variables = [variable];
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<FlowVariable> variable;
-variable.instantiate();
-variable->set_variable_name("gold");
-variable->set_variable_type(Variant::INT);
-variable->set_default_value(50);
-TypedArray<FlowVariable> variables;
-variables.push_back(variable);
-graph->set_variables(variables);
-```
-
-## Tutorials
-
-- [Guide: Flow Graphs](Flow-Graphs)
 
 ## Properties
 
@@ -98,3 +68,36 @@ The name of the variable, used by [`FlowVariableNode.variable_name`](Class-FlowV
 - `Variant.Type get_variable_type()`
 
 The `Variant.Type` of the variable. `TYPE_NIL` means any type.
+
+## Example
+
+**GDScript**
+```gdscript
+var variable := FlowVariable.new()
+variable.name = &"gold"
+variable.type = TYPE_INT
+variable.default_value = 50
+graph.variables = [variable]
+```
+
+**C#**
+```csharp
+var variable = new FlowVariable { Name = "gold", Type = Variant.Type.Int, DefaultValue = 50 };
+graph.Variables = [variable];
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<FlowVariable> variable;
+variable.instantiate();
+variable->set_variable_name("gold");
+variable->set_variable_type(Variant::INT);
+variable->set_default_value(50);
+TypedArray<FlowVariable> variables;
+variables.push_back(variable);
+graph->set_variables(variables);
+```
+
+## Guides
+
+- [Guide: Flow Graphs](Flow-Graphs)

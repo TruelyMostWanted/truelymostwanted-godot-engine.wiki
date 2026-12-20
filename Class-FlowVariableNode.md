@@ -14,19 +14,15 @@ Base class of the nodes that access a variable of a [FlowGraph](Class-FlowGraph)
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Property Descriptions](#property-descriptions)<br>
-&emsp;4.1\. [variable_name](#variable_name)
+2\. [Properties](#properties)<br>
+3\. [Property Descriptions](#property-descriptions)<br>
+&emsp;3.1\. [variable_name](#variable_name)<br>
+4\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
 `FlowVariableNode` holds the name of a variable. It is the base class of [FlowGetVariableNode](Class-FlowGetVariableNode) and [FlowSetVariableNode](Class-FlowSetVariableNode) and can't be instantiated itself. The name must be declared in [`FlowGraph.variables`](Class-FlowGraph#variables); otherwise [`FlowGraph.validate()`](Class-FlowGraph#validate) reports `FlowGraphValidation.ISSUE_KIND_UNDECLARED_VARIABLE`. An empty name is a configuration warning of the node.
-
-## Tutorials
-
-- [Guide: Flow Graphs](Flow-Graphs)
 
 ## Properties
 
@@ -42,3 +38,7 @@ Base class of the nodes that access a variable of a [FlowGraph](Class-FlowGraph)
 - `StringName get_variable_name()`
 
 The name of the variable, as declared by a [FlowVariable](Class-FlowVariable) in [`FlowGraph.variables`](Class-FlowGraph#variables).
+
+## Guides
+
+- [Guide: Flow Graphs](Flow-Graphs)

@@ -16,16 +16,17 @@ A node with the ability to send HTTP requests.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [request_completed(result: `int`, response_code: `int`, headers: `PackedStringArray`, body: `PackedByteArray`)](#request_completedresult-int-response_code-int-headers-packedstringarray-body-packedbytearray)<br>
-&emsp;5.2\. [response_received(response: `HTTPResponse`)](#response_receivedresponse-httpresponse)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [target](#target)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [request_target](#request_target)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+&emsp;4.1\. [request_completed(result: `int`, response_code: `int`, headers: `PackedStringArray`, body: `PackedByteArray`)](#request_completedresult-int-response_code-int-headers-packedstringarray-body-packedbytearray)<br>
+&emsp;4.2\. [response_received(response: `HTTPResponse`)](#response_receivedresponse-httpresponse)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [target](#target)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [request_target](#request_target)<br>
+7\. [Example](#example)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -33,34 +34,6 @@ A node with the ability to send HTTP requests.
 This engine adds the method `request_target()`, which sends a request described by an [HTTPRequestTarget](Class-HTTPRequestTarget) resource, and the signal `response_received`, which delivers every result as a typed [HTTPResponse](Class-HTTPResponse). The signal is emitted for all requests, also for `request()` and `request_raw()`. `request_completed` is unchanged.
 
 In C# the class is `HttpRequest`; the method is `RequestTarget()` and the signal is the event `ResponseReceived`.
-
-**GDScript**
-```gdscript
-$HTTPRequest.response_received.connect(func(response): print(response.status_code, " ", response.get_json()))
-$HTTPRequest.request_target(target, { "id": 7, "name": "Ada" })
-```
-
-**C#**
-```csharp
-var request = GetNode<HttpRequest>("HTTPRequest");
-request.ResponseReceived += response => GD.Print(response.StatusCode, " ", response.GetJson());
-request.RequestTarget(target, new Godot.Collections.Dictionary { { "id", 7 }, { "name", "Ada" } });
-```
-
-**C++ (GDExtension)**
-```cpp
-#include <godot_cpp/classes/http_request.hpp>
-
-request->connect("response_received", callable_mp(this, &MyNode::_on_response_received));
-Dictionary variables;
-variables["id"] = 7;
-variables["name"] = "Ada";
-request->request_target(target, variables);
-```
-
-## Tutorials
-
-- [Guide: HTTP-Requests](HTTP-Requests)
 
 ## Properties
 
@@ -106,3 +79,33 @@ When the request is completed, `request_completed` and then `response_received` 
 Returns the same errors as `request()`, and `ERR_INVALID_PARAMETER` if `target` and the `target` property are both `null`.
 
 **Note:** `HTTPClient.METHOD_CONNECT` is refused by `HTTPClient` when sent through `HTTPRequest` (it needs `host:port`, but `HTTPRequest` sends a path). **Web:** the browser sends the request, so CORS applies and `max_redirects` is ignored.
+
+## Example
+
+**GDScript**
+```gdscript
+$HTTPRequest.response_received.connect(func(response): print(response.status_code, " ", response.get_json()))
+$HTTPRequest.request_target(target, { "id": 7, "name": "Ada" })
+```
+
+**C#**
+```csharp
+var request = GetNode<HttpRequest>("HTTPRequest");
+request.ResponseReceived += response => GD.Print(response.StatusCode, " ", response.GetJson());
+request.RequestTarget(target, new Godot.Collections.Dictionary { { "id", 7 }, { "name", "Ada" } });
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/http_request.hpp>
+
+request->connect("response_received", callable_mp(this, &MyNode::_on_response_received));
+Dictionary variables;
+variables["id"] = 7;
+variables["name"] = "Ada";
+request->request_target(target, variables);
+```
+
+## Guides
+
+- [Guide: HTTP-Requests](HTTP-Requests)

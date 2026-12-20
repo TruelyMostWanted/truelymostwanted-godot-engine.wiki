@@ -18,9 +18,10 @@ Guide: [[HTTP-Server]].
 1\. [Description](#description)<br>
 2\. [Properties](#properties)<br>
 3\. [Methods](#methods)<br>
-4\. [Property descriptions](#property-descriptions)<br>
-5\. [Method descriptions](#method-descriptions)<br>
-6\. [Example](#example)
+4\. [Property Descriptions](#property-descriptions)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -66,7 +67,7 @@ private void OnItem(HttpServerRequest request, HttpServerResponse response)
 | 0.3.0 | Variant | `get_json() const` |
 | 0.3.0 | String | `get_text() const` |
 
-## Property descriptions
+## Property Descriptions
 - **body**: the request body, as long as its `Content-Length`. Empty without a body.
 - **headers**: lower-case names mapped to values; repeated headers joined with `", "`.
 - **method**: the request method.
@@ -79,7 +80,7 @@ private void OnItem(HttpServerRequest request, HttpServerResponse response)
 - **remote_port**: client port.
 - **secure**: `true` if the request arrived over TLS, on a server that listens with `TLSOptions`.
 
-## Method descriptions
+## Method Descriptions
 - **get_form**: the body of an `application/x-www-form-urlencoded` request as names mapped to values. Other content types, also `multipart/form-data`, print an error and return an empty dictionary.
 - **get_header**: value of the header, compared without case, or `default`.
 - **get_json**: body parsed as JSON, or `null` if empty or not JSON. No error printed.
@@ -108,3 +109,7 @@ while (client.GetStatus() is HttpClient.Status.Connecting or HttpClient.Status.R
 <!-- /embed -->
 
 Issues: #687, #688
+
+## Guides
+
+- No guide yet.

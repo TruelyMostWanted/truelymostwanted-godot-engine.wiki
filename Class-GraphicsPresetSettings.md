@@ -14,10 +14,10 @@ Settings resource of [GraphicsPresetSettingsServer](Class-GraphicsPresetSettings
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Property Descriptions](#property-descriptions)<br>
-&emsp;4.1\. [preset](#preset)
+2\. [Properties](#properties)<br>
+3\. [Property Descriptions](#property-descriptions)<br>
+&emsp;3.1\. [preset](#preset)<br>
+4\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -35,11 +35,6 @@ Ref<GraphicsPresetSettings> stored = GraphicsPresetSettingsServer::get_singleton
 String chosen = stored->get_preset(); // "" until the player picks a preset or changes a value.
 ```
 
-## Tutorials
-
-- [Guide: Graphics-Presets](Graphics-Presets)
-- [Guide: Settings-Servers](Settings-Servers)
-
 ## Properties
 
 | Version | Type | Name | Default |
@@ -54,3 +49,8 @@ String chosen = stored->get_preset(); // "" until the player picks a preset or c
 - `String get_preset()`
 
 The name of the preset the player picked, `"Custom"` after a change of a single value, or empty if no preset was picked yet (then [`GraphicsPresetSettingsServer.get_current_preset()`](Class-GraphicsPresetSettingsServer#get_current_preset) detects it from the values).
+
+## Guides
+
+- [Guide: Graphics-Presets](Graphics-Presets)
+- [Guide: Settings-Servers](Settings-Servers)

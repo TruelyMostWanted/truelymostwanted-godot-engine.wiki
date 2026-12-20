@@ -17,9 +17,10 @@ Values and functions that every script can use without a class name.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Planned Changes](#planned-changes)<br>
-&emsp;4.1\. [Version 0.4.0](#version-040)
+3\. [Example](#example)<br>
+4\. [Guides](#guides)<br>
+5\. [Planned Changes](#planned-changes)<br>
+&emsp;5.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
 
 ## Responsibility
@@ -32,42 +33,6 @@ Values and functions that every script can use without a class name.
 ## Description
 
 `Error` has a word for every usual situation, so your own functions need no own codes. Return the value that fits, in every project:
-
-**GDScript**
-```gdscript
-func craft_item() -> Error:
-	if not recipe_unlocked:
-		return ERR_LOCKED
-	if wood < 3:
-		return ERR_NOT_ENOUGH
-	if items.size() >= 10:
-		return ERR_FULL
-	wood -= 3
-	items.append("chair")
-	return OK
-```
-
-**C#**
-```csharp
-private Error CraftItem()
-{
-    if (!_recipeUnlocked)
-    {
-        return Error.Locked;
-    }
-    if (_wood < 3)
-    {
-        return Error.NotEnough;
-    }
-    if (_items.Count >= 10)
-    {
-        return Error.Full;
-    }
-    _wood -= 3;
-    _items.Add(item: "chair");
-    return Error.Ok;
-}
-```
 
 It also names exact causes. "Can't write file" can mean a full disk or a broken one, `ERR_FILE_DISK_FULL` says which. Each new value belongs to a general error, one of Godot's old values.
 
@@ -130,7 +95,45 @@ The general error of a value is not always the error of the last column: `DirAcc
 
 If the system does not name the cause, the error of the last column comes, also with the setting on. Writing is buffered: a full disk shows after `flush()`. On the web a full browser storage is not reported. All of this can be used from every thread.
 
-## Tutorials
+## Example
+
+**GDScript**
+```gdscript
+func craft_item() -> Error:
+	if not recipe_unlocked:
+		return ERR_LOCKED
+	if wood < 3:
+		return ERR_NOT_ENOUGH
+	if items.size() >= 10:
+		return ERR_FULL
+	wood -= 3
+	items.append("chair")
+	return OK
+```
+
+**C#**
+```csharp
+private Error CraftItem()
+{
+    if (!_recipeUnlocked)
+    {
+        return Error.Locked;
+    }
+    if (_wood < 3)
+    {
+        return Error.NotEnough;
+    }
+    if (_items.Count >= 10)
+    {
+        return Error.Full;
+    }
+    _wood -= 3;
+    _items.Add(item: "chair");
+    return Error.Ok;
+}
+```
+
+## Guides
 
 - [Specific errors](Specific-Errors)
 

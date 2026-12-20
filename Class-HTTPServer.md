@@ -20,9 +20,10 @@ Guide: [[HTTP-Server]].
 3\. [Methods](#methods)<br>
 4\. [Signals](#signals)<br>
 5\. [Enumerations](#enumerations)<br>
-6\. [Property descriptions](#property-descriptions)<br>
-7\. [Method descriptions](#method-descriptions)<br>
-8\. [Example](#example)
+6\. [Property Descriptions](#property-descriptions)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -69,7 +70,7 @@ Not available on the web: `listen` returns `ERR_UNAVAILABLE`, `is_available` ret
 ## Enumerations
 None.
 
-## Property descriptions
+## Property Descriptions
 - **allowed_hosts**: host names a request's `Host` header may have, compared without case and without the port. Other requests get `403`. An empty array turns the check off.
 - **file_root**: the `res://` or `user://` folder `HTTPServerResponse.send_file` serves from; no path can leave it. Empty turns `send_file` off. A response keeps the root it had when its request arrived.
 - **keep_alive**: if `true`, a connection waits for the next request after an answer (`Connection: keep-alive`). A client's `Connection: close`, an HTTP/1.0 request without `keep-alive`, the last request of `max_requests_per_connection` and every error the server answers itself (except `404` and `405`) close it.
@@ -82,7 +83,7 @@ None.
 - **request_timeout**: seconds from accepting a connection until the request is complete (`408` if slower), and from the first byte of a further request on a kept connection (the TLS handshake counts), and from `send` until the answer is written. Must be above `0`.
 - **response_timeout**: seconds from calling a handler until it sends; then the server answers `500`. `0` turns it off.
 
-## Method descriptions
+## Method Descriptions
 - **add_route**: calls the callable for every request with the method whose path matches the pattern. `{name}` segments match one non-empty segment and go to `HTTPServerRequest.parameters`. A second call with the same method and pattern replaces the handler. HEAD uses the GET route unless a HEAD route exists. Other methods on a matching path get `405` with `Allow`, except OPTIONS, which goes to `request_received`. If the callable fails, the server answers `500`.
 - **get_local_port**: returns the listening port, or `0` if not listening. After `listen(0)` it is the port the system chose.
 - **is_available**: `false` on the web, `true` elsewhere.
@@ -114,3 +115,7 @@ while (client.GetStatus() is HttpClient.Status.Connecting or HttpClient.Status.R
 <!-- /embed -->
 
 Issues: #687, #688, #718, #719
+
+## Guides
+
+- No guide yet.

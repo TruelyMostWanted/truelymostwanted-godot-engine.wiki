@@ -14,15 +14,16 @@ The annotation that this engine adds to GDScript: `@test`.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
+3\. [Decisions](#decisions)<br>
+&emsp;3.1\. [`bool` or `Error`?](#bool-or-error)<br>
+&emsp;3.2\. [Why must the return type be written?](#why-must-the-return-type-be-written)<br>
+&emsp;3.3\. [Must the function name start with `test`?](#must-the-function-name-start-with-test)<br>
+&emsp;3.4\. [Why does a script error win over the return value?](#why-does-a-script-error-win-over-the-return-value)<br>
 4\. [Annotations](#annotations)<br>
 5\. [Annotation Descriptions](#annotation-descriptions)<br>
 &emsp;5.1\. [@test](#test)<br>
-6\. [Decisions](#decisions)<br>
-&emsp;6.1\. [`bool` or `Error`?](#bool-or-error)<br>
-&emsp;6.2\. [Why must the return type be written?](#why-must-the-return-type-be-written)<br>
-&emsp;6.3\. [Must the function name start with `test`?](#must-the-function-name-start-with-test)<br>
-&emsp;6.4\. [Why does a script error win over the return value?](#why-does-a-script-error-win-over-the-return-value)
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -38,53 +39,35 @@ Write `@test` above a function and it appears in the **Tests** tab of the debugg
 
 In the normal game, `@test` does nothing: the function is there, but nobody calls it.
 
-**GDScript**
+## Decisions
+
+### `bool` or `Error`?
+
+Both. `bool` for a check, `Error` for code that already returns one.
+
 ```gdscript
-# player.gd
-class_name Player
-extends CharacterBody2D
-
-var health := 100
-var armor := 0
-
-func take_damage(amount: int) -> void:
-	health -= roundi(amount * (1.0 - armor / 100.0))
-
-@test("Armor halves the damage")
-func _test_armor() -> bool:
-	armor = 50
-	take_damage(40)
-	return health == 80
+@test("The bag is saved")
+func _test_save() -> Error:
+	return Inventory.new().save("user://test_bag.json")
 ```
 
-**C#**
-```csharp
-// Player.cs: the same with [Test], see Class-TestAttribute
-using Godot;
+### Why must the return type be written?
 
-public partial class Player : CharacterBody2D
-{
-    private int _health = 100;
-    private int _armor;
+A forgotten `return` would give `null`. With the type, the script editor finds that mistake.
 
-    public void TakeDamage(int amount)
-    {
-        _health -= Mathf.RoundToInt(s: amount * (1.0 - _armor / 100.0));
-    }
+### Must the function name start with `test`?
 
-    [Test(name: "Armor halves the damage")]
-    private bool TestArmor()
-    {
-        _armor = 50;
-        TakeDamage(amount: 40);
-        return _health == 80;
-    }
-}
+No, the mark is enough.
+
+```gdscript
+@test
+func _armor_halves_damage() -> bool:
+	return true
 ```
 
-## Tutorials
+### Why does a script error win over the return value?
 
-- [Unit Tests](Unit-Tests)
+After a script error, Godot returns the empty value of the type. For `Error` that is `OK`, so the test would pass.
 
 ## Annotations
 
@@ -135,32 +118,52 @@ public partial class Player : CharacterBody2D
 - Tests of a base script run only for the base script, not again for each child.
 - Autoloads and `static` variables are shared. Reset what a test changes.
 
-## Decisions
+## Example
 
-### `bool` or `Error`?
-
-Both. `bool` for a check, `Error` for code that already returns one.
-
+**GDScript**
 ```gdscript
-@test("The bag is saved")
-func _test_save() -> Error:
-	return Inventory.new().save("user://test_bag.json")
+# player.gd
+class_name Player
+extends CharacterBody2D
+
+var health := 100
+var armor := 0
+
+func take_damage(amount: int) -> void:
+	health -= roundi(amount * (1.0 - armor / 100.0))
+
+@test("Armor halves the damage")
+func _test_armor() -> bool:
+	armor = 50
+	take_damage(40)
+	return health == 80
 ```
 
-### Why must the return type be written?
+**C#**
+```csharp
+// Player.cs: the same with [Test], see Class-TestAttribute
+using Godot;
 
-A forgotten `return` would give `null`. With the type, the script editor finds that mistake.
+public partial class Player : CharacterBody2D
+{
+    private int _health = 100;
+    private int _armor;
 
-### Must the function name start with `test`?
+    public void TakeDamage(int amount)
+    {
+        _health -= Mathf.RoundToInt(s: amount * (1.0 - _armor / 100.0));
+    }
 
-No, the mark is enough.
-
-```gdscript
-@test
-func _armor_halves_damage() -> bool:
-	return true
+    [Test(name: "Armor halves the damage")]
+    private bool TestArmor()
+    {
+        _armor = 50;
+        TakeDamage(amount: 40);
+        return _health == 80;
+    }
+}
 ```
 
-### Why does a script error win over the return value?
+## Guides
 
-After a script error, Godot returns the empty value of the type. For `Error` that is `OK`, so the test would pass.
+- [Unit Tests](Unit-Tests)

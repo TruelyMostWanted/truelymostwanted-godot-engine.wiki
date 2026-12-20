@@ -14,20 +14,21 @@ A graphics preset: a name and the settings it sets in the four video settings do
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [preset_name](#preset_name)<br>
-&emsp;5.2\. [render_effect](#render_effect)<br>
-&emsp;5.3\. [render_quality](#render_quality)<br>
-&emsp;5.4\. [shadow](#shadow)<br>
-&emsp;5.5\. [texture](#texture)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [get_domain_settings](#get_domain_settings)<br>
-&emsp;6.2\. [get_domains](#get_domains)<br>
-&emsp;6.3\. [has_domain_settings](#has_domain_settings)<br>
-&emsp;6.4\. [set_domain_settings](#set_domain_settings)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [preset_name](#preset_name)<br>
+&emsp;4.2\. [render_effect](#render_effect)<br>
+&emsp;4.3\. [render_quality](#render_quality)<br>
+&emsp;4.4\. [shadow](#shadow)<br>
+&emsp;4.5\. [texture](#texture)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [get_domain_settings](#get_domain_settings)<br>
+&emsp;5.2\. [get_domains](#get_domains)<br>
+&emsp;5.3\. [has_domain_settings](#has_domain_settings)<br>
+&emsp;5.4\. [set_domain_settings](#set_domain_settings)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -35,24 +36,6 @@ A graphics preset: a name and the settings it sets in the four video settings do
 A `GraphicsPreset` bundles the settings that [`GraphicsPresetSettingsServer.apply_preset()`](Class-GraphicsPresetSettingsServer#apply_preset) sets in the settings domains `"render_quality"` ([RenderQualitySettingsServer](Class-RenderQualitySettingsServer)), `"texture"` ([TextureSettingsServer](Class-TextureSettingsServer)), `"shadow"` ([ShadowSettingsServer](Class-ShadowSettingsServer)) and `"render_effect"` ([RenderEffectSettingsServer](Class-RenderEffectSettingsServer)). Each domain has a typed resource of the class the domain stores ([RenderQualitySettings](Class-RenderQualitySettings), [TextureSettings](Class-TextureSettings), [ShadowSettings](Class-ShadowSettings), [RenderEffectSettings](Class-RenderEffectSettings)), so the Inspector shows its enums and ranges. A domain resource sets *all* values of its domain; a `null` resource leaves the domain as it is, so a preset can cover only some domains.
 
 The four built-in presets are created with [`GraphicsPresetSettingsServer.create_builtin_preset()`](Class-GraphicsPresetSettingsServer#create_builtin_preset). To replace or add presets, save a `GraphicsPreset` as a `.tres` file and add it to `ProjectSettings.settings/graphics_preset/presets`, or call [`GraphicsPresetSettingsServer.add_preset()`](Class-GraphicsPresetSettingsServer#add_preset) at runtime. The window settings ([WindowSettingsServer](Class-WindowSettingsServer)) are not part of a preset.
-
-**GDScript**
-```gdscript
-var preset = GraphicsPresetSettingsServer.create_builtin_preset("High")
-preset.preset_name = "Cinematic"
-preset.render_effect.dof_blur_quality = RenderingServer.DOF_BLUR_QUALITY_HIGH
-preset.render_quality.scaling_3d_scale = 1.5
-GraphicsPresetSettingsServer.add_preset(preset)
-```
-
-**C#**
-```csharp
-GraphicsPreset preset = GraphicsPresetSettingsServer.CreateBuiltinPreset("High");
-preset.PresetName = "Cinematic";
-preset.RenderEffect.DofBlurQuality = RenderingServer.DofBlurQuality.High;
-preset.RenderQuality.Scaling3DScale = 1.5f;
-GraphicsPresetSettingsServer.AddPreset(preset);
-```
 
 **Note:** Use values a domain accepts unchanged (for example powers of two for shadow atlas sizes). A value the domain clamps or rounds no longer matches the preset after it is applied, so the next change of any value of the preset shows `"Custom"`.
 
@@ -68,11 +51,6 @@ preset->get_render_effect()->set_dof_blur_quality(RenderingServer::DOF_BLUR_QUAL
 preset->set_render_quality(Ref<RenderQualitySettings>()); // Keep the player's quality settings.
 GraphicsPresetSettingsServer::get_singleton()->add_preset(preset);
 ```
-
-## Tutorials
-
-- [Guide: Graphics-Presets](Graphics-Presets)
-- [Guide: Settings-Servers](Settings-Servers)
 
 ## Properties
 
@@ -151,3 +129,28 @@ Returns `true` if the preset has a settings resource for the domain `domain`, th
 `void` **set_domain_settings**(domain: `StringName`, settings: `Resource`)
 
 Sets the settings resource of the domain `domain` (one of `get_domains()`). `settings` must be the class of the domain (for example [ShadowSettings](Class-ShadowSettings) for `"shadow"`) or `null`; otherwise an error is printed and the preset doesn't change.
+
+## Example
+
+**GDScript**
+```gdscript
+var preset = GraphicsPresetSettingsServer.create_builtin_preset("High")
+preset.preset_name = "Cinematic"
+preset.render_effect.dof_blur_quality = RenderingServer.DOF_BLUR_QUALITY_HIGH
+preset.render_quality.scaling_3d_scale = 1.5
+GraphicsPresetSettingsServer.add_preset(preset)
+```
+
+**C#**
+```csharp
+GraphicsPreset preset = GraphicsPresetSettingsServer.CreateBuiltinPreset("High");
+preset.PresetName = "Cinematic";
+preset.RenderEffect.DofBlurQuality = RenderingServer.DofBlurQuality.High;
+preset.RenderQuality.Scaling3DScale = 1.5f;
+GraphicsPresetSettingsServer.AddPreset(preset);
+```
+
+## Guides
+
+- [Guide: Graphics-Presets](Graphics-Presets)
+- [Guide: Settings-Servers](Settings-Servers)

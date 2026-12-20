@@ -17,8 +17,9 @@ Guide: [[HTTP-Server]].
 
 1\. [Description](#description)<br>
 2\. [Methods](#methods)<br>
-3\. [Method descriptions](#method-descriptions)<br>
-4\. [Example](#example)
+3\. [Method Descriptions](#method-descriptions)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -52,7 +53,7 @@ private async void OnStatus(HttpServerRequest request, HttpServerResponse respon
 | 0.3.0 | int (Error) | `send_file(status_code: int, path: String, content_type: String = "")` |
 | 0.3.0 | int (Error) | `set_header(name: String, value: String)` |
 
-## Method descriptions
+## Method Descriptions
 - **add_header**: adds a header line, even if one with that name exists (for example a second `Set-Cookie`). Returns `ERR_INVALID_PARAMETER` for an invalid name or a value with a line break or NUL; `ERR_ALREADY_IN_USE` after a send.
 - **is_sent**: `true` once `send` or a variant returned `OK`.
 - **send**: queues the answer with status `200` to `599`, body and content type. An empty content type keeps one set with `set_header`. The server writes `Content-Length` and `Connection` itself; such headers from the game are dropped. For HEAD only headers are written. Returns `ERR_UNAVAILABLE` if the response can no longer be sent (second send, server stopped, `408`/`500` already answered, connection closed while the request was read). A client that leaves while the handler runs is noticed only when the answer is written: `send` returns `OK`, then `request_failed` passes `0`. Returns `ERR_INVALID_PARAMETER` for a status outside `200` to `599` or a content type with a line break.
@@ -84,3 +85,7 @@ while (client.GetStatus() is HttpClient.Status.Connecting or HttpClient.Status.R
 <!-- /embed -->
 
 Issues: #687, #720
+
+## Guides
+
+- No guide yet.

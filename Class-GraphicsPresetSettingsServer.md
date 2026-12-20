@@ -14,27 +14,28 @@ Settings server for graphics presets (Low, Medium, High, Ultra, Custom) over the
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Signals](#signals)<br>
-&emsp;4.1\. [preset_changed(name: `String`)](#preset_changedname-string)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [add_preset](#add_preset)<br>
-&emsp;5.2\. [apply_preset](#apply_preset)<br>
-&emsp;5.3\. [create_builtin_preset](#create_builtin_preset)<br>
-&emsp;5.4\. [detect_preset](#detect_preset)<br>
-&emsp;5.5\. [get_builtin_preset_names](#get_builtin_preset_names)<br>
-&emsp;5.6\. [get_current_preset](#get_current_preset)<br>
-&emsp;5.7\. [get_custom_preset_name](#get_custom_preset_name)<br>
-&emsp;5.8\. [get_preset](#get_preset)<br>
-&emsp;5.9\. [get_preset_names](#get_preset_names)<br>
-&emsp;5.10\. [get_presets](#get_presets)<br>
-&emsp;5.11\. [has_preset](#has_preset)<br>
-&emsp;5.12\. [is_custom](#is_custom)<br>
-&emsp;5.13\. [matches_preset](#matches_preset)<br>
-&emsp;5.14\. [reload_presets](#reload_presets)<br>
-&emsp;5.15\. [remove_preset](#remove_preset)<br>
-&emsp;5.16\. [suggest_preset](#suggest_preset)
+2\. [Methods](#methods)<br>
+3\. [Signals](#signals)<br>
+&emsp;3.1\. [preset_changed(name: `String`)](#preset_changedname-string)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [add_preset](#add_preset)<br>
+&emsp;4.2\. [apply_preset](#apply_preset)<br>
+&emsp;4.3\. [create_builtin_preset](#create_builtin_preset)<br>
+&emsp;4.4\. [detect_preset](#detect_preset)<br>
+&emsp;4.5\. [get_builtin_preset_names](#get_builtin_preset_names)<br>
+&emsp;4.6\. [get_current_preset](#get_current_preset)<br>
+&emsp;4.7\. [get_custom_preset_name](#get_custom_preset_name)<br>
+&emsp;4.8\. [get_preset](#get_preset)<br>
+&emsp;4.9\. [get_preset_names](#get_preset_names)<br>
+&emsp;4.10\. [get_presets](#get_presets)<br>
+&emsp;4.11\. [has_preset](#has_preset)<br>
+&emsp;4.12\. [is_custom](#is_custom)<br>
+&emsp;4.13\. [matches_preset](#matches_preset)<br>
+&emsp;4.14\. [reload_presets](#reload_presets)<br>
+&emsp;4.15\. [remove_preset](#remove_preset)<br>
+&emsp;4.16\. [suggest_preset](#suggest_preset)<br>
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -48,47 +49,6 @@ Settings server for graphics presets (Low, Medium, High, Ultra, Custom) over the
 **Renderers:** values a domain doesn't support on the current renderer, hardware or build ([`SettingsServer.is_value_supported()`](Class-SettingsServer#is_value_supported)) are skipped and keep their value; they don't count when presets are compared either. On the Compatibility renderer (default in the Web export), for example, the presets' screen-space anti-aliasing, TAA, SSAO, SSIL and SDFGI values are skipped.
 
 **Custom:** after a change in a video domain that is not part of `apply_preset()`, the server compares the pending values with the chosen preset. If they no longer match, the first other preset that matches becomes the current one, else `"Custom"`. A [`SettingsServer.revert()`](Class-SettingsServer#revert) or a cancelled confirmation that restores the values gives the preset back. Domains a preset doesn't touch (`null` resource) don't matter. Numbers are compared approximately.
-
-**GDScript**
-```gdscript
-func _ready():
-	for preset_name in GraphicsPresetSettingsServer.get_preset_names():
-		$Preset.add_item(tr(preset_name))
-	GraphicsPresetSettingsServer.preset_changed.connect(_on_preset_changed)
-	_on_preset_changed(GraphicsPresetSettingsServer.get_current_preset())
-
-func _on_preset_item_selected(index):
-	GraphicsPresetSettingsServer.apply_preset(GraphicsPresetSettingsServer.get_preset_names()[index])
-
-func _on_preset_changed(preset_name):
-	$CustomLabel.visible = GraphicsPresetSettingsServer.is_custom()
-	$Preset.selected = GraphicsPresetSettingsServer.get_preset_names().find(preset_name)
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    var presetButton = GetNode<OptionButton>("Preset");
-    foreach (string presetName in GraphicsPresetSettingsServer.GetPresetNames())
-    {
-        presetButton.AddItem(Tr(presetName));
-    }
-    GraphicsPresetSettingsServer.PresetChanged += OnPresetChanged;
-    OnPresetChanged(GraphicsPresetSettingsServer.GetCurrentPreset());
-}
-
-private void OnPresetItemSelected(long index)
-{
-    GraphicsPresetSettingsServer.ApplyPreset(GraphicsPresetSettingsServer.GetPresetNames()[(int)index]);
-}
-
-private void OnPresetChanged(string presetName)
-{
-    GetNode<Label>("CustomLabel").Visible = GraphicsPresetSettingsServer.IsCustom();
-    GetNode<OptionButton>("Preset").Selected = System.Array.IndexOf(GraphicsPresetSettingsServer.GetPresetNames(), presetName);
-}
-```
 
 **First start:** until the player picks a preset or changes a value, the stored name is empty and `get_current_preset()` detects the preset from the values. To start with a preset that fits the hardware, apply `suggest_preset()` when the file [`SettingsServer.file_path`](Class-SettingsServer#file_path) doesn't exist yet.
 
@@ -107,11 +67,6 @@ PackedStringArray names = presets->get_preset_names(); // "Low", "Medium", "High
 Error err = presets->apply_preset("High");
 bool custom = presets->is_custom(); // true after a single change in a graphics domain.
 ```
-
-## Tutorials
-
-- [Guide: Graphics-Presets](Graphics-Presets)
-- [Guide: Settings-Servers](Settings-Servers)
 
 ## Methods
 
@@ -225,3 +180,51 @@ Removes the preset `name` from the list until `reload_presets()` or the end of t
 `String` **suggest_preset**() const
 
 Returns a preset for the current hardware: `"Low"` for the Compatibility renderer or a CPU adapter, `"Medium"` for the Mobile renderer or an integrated GPU, `"High"` for a discrete GPU (`RenderingServer.get_video_adapter_type()`). `"Ultra"` is never suggested. If the preset doesn't exist, the next lower built-in name that exists; an empty [String](https://docs.godotengine.org/en/stable/classes/class_string.html) if none does.
+
+## Example
+
+**GDScript**
+```gdscript
+func _ready():
+	for preset_name in GraphicsPresetSettingsServer.get_preset_names():
+		$Preset.add_item(tr(preset_name))
+	GraphicsPresetSettingsServer.preset_changed.connect(_on_preset_changed)
+	_on_preset_changed(GraphicsPresetSettingsServer.get_current_preset())
+
+func _on_preset_item_selected(index):
+	GraphicsPresetSettingsServer.apply_preset(GraphicsPresetSettingsServer.get_preset_names()[index])
+
+func _on_preset_changed(preset_name):
+	$CustomLabel.visible = GraphicsPresetSettingsServer.is_custom()
+	$Preset.selected = GraphicsPresetSettingsServer.get_preset_names().find(preset_name)
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    var presetButton = GetNode<OptionButton>("Preset");
+    foreach (string presetName in GraphicsPresetSettingsServer.GetPresetNames())
+    {
+        presetButton.AddItem(Tr(presetName));
+    }
+    GraphicsPresetSettingsServer.PresetChanged += OnPresetChanged;
+    OnPresetChanged(GraphicsPresetSettingsServer.GetCurrentPreset());
+}
+
+private void OnPresetItemSelected(long index)
+{
+    GraphicsPresetSettingsServer.ApplyPreset(GraphicsPresetSettingsServer.GetPresetNames()[(int)index]);
+}
+
+private void OnPresetChanged(string presetName)
+{
+    GetNode<Label>("CustomLabel").Visible = GraphicsPresetSettingsServer.IsCustom();
+    GetNode<OptionButton>("Preset").Selected = System.Array.IndexOf(GraphicsPresetSettingsServer.GetPresetNames(), presetName);
+}
+```
+
+## Guides
+
+- [Guide: Graphics-Presets](Graphics-Presets)
+- [Guide: Settings-Servers](Settings-Servers)

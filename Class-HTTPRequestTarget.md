@@ -14,32 +14,33 @@ A reusable description of one HTTP request, sent by [HTTPRequest](Class-HTTPRequ
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Enumerations](#enumerations)<br>
-&emsp;5.1\. [enum BodyType](#enum-bodytype)<br>
-&emsp;5.2\. [enum GzipMode](#enum-gzipmode)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [body_data](#body_data)<br>
-&emsp;6.2\. [body_fields](#body_fields)<br>
-&emsp;6.3\. [body_text](#body_text)<br>
-&emsp;6.4\. [body_type](#body_type)<br>
-&emsp;6.5\. [gzip](#gzip)<br>
-&emsp;6.6\. [headers](#headers)<br>
-&emsp;6.7\. [max_redirects](#max_redirects)<br>
-&emsp;6.8\. [method](#method)<br>
-&emsp;6.9\. [query](#query)<br>
-&emsp;6.10\. [timeout](#timeout)<br>
-&emsp;6.11\. [url](#url)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [build_body](#build_body)<br>
-&emsp;7.2\. [build_headers](#build_headers)<br>
-&emsp;7.3\. [build_url](#build_url)<br>
-&emsp;7.4\. [encode_query](#encode_query)<br>
-&emsp;7.5\. [fill_placeholders](#fill_placeholders)<br>
-&emsp;7.6\. [get_content_type](#get_content_type)<br>
-&emsp;7.7\. [get_content_type_for](#get_content_type_for)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Enumerations](#enumerations)<br>
+&emsp;4.1\. [enum BodyType](#enum-bodytype)<br>
+&emsp;4.2\. [enum GzipMode](#enum-gzipmode)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [body_data](#body_data)<br>
+&emsp;5.2\. [body_fields](#body_fields)<br>
+&emsp;5.3\. [body_text](#body_text)<br>
+&emsp;5.4\. [body_type](#body_type)<br>
+&emsp;5.5\. [gzip](#gzip)<br>
+&emsp;5.6\. [headers](#headers)<br>
+&emsp;5.7\. [max_redirects](#max_redirects)<br>
+&emsp;5.8\. [method](#method)<br>
+&emsp;5.9\. [query](#query)<br>
+&emsp;5.10\. [timeout](#timeout)<br>
+&emsp;5.11\. [url](#url)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [build_body](#build_body)<br>
+&emsp;6.2\. [build_headers](#build_headers)<br>
+&emsp;6.3\. [build_url](#build_url)<br>
+&emsp;6.4\. [encode_query](#encode_query)<br>
+&emsp;6.5\. [fill_placeholders](#fill_placeholders)<br>
+&emsp;6.6\. [get_content_type](#get_content_type)<br>
+&emsp;6.7\. [get_content_type_for](#get_content_type_for)<br>
+7\. [Example](#example)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -48,61 +49,7 @@ A reusable description of one HTTP request, sent by [HTTPRequest](Class-HTTPRequ
 
 Placeholders written as `{name}` in `url`, `headers`, `query`, `body_text` and `body_fields` are replaced with the values of the `variables` dictionary passed to [`HTTPRequest.request_target()`](Class-HTTPRequest#request_target) or to the `build_*` methods. Unknown placeholders stay unchanged.
 
-**GDScript**
-```gdscript
-var target = HTTPRequestTarget.new()
-target.url = "https://example.com/api/players/{id}"
-target.method = HTTPClient.METHOD_POST
-target.body_type = HTTPRequestTarget.BODY_TYPE_JSON
-target.body_fields = { "name": "{name}", "score": 100 }
-
-$HTTPRequest.response_received.connect(func(response): print(response.status_code, " ", response.get_json()))
-$HTTPRequest.request_target(target, { "id": 7, "name": "Ada" })
-```
-
-**C#**
-```csharp
-var target = new HttpRequestTarget();
-target.Url = "https://example.com/api/players/{id}";
-target.Method = HttpClient.Method.Post;
-target.BodyType = HttpRequestTarget.BodyTypeEnum.Json;
-target.BodyFields = new Godot.Collections.Dictionary { { "name", "{name}" }, { "score", 100 } };
-
-var request = GetNode<HttpRequest>("HTTPRequest");
-request.ResponseReceived += response => GD.Print(response.StatusCode, " ", response.GetJson());
-request.RequestTarget(target, new Godot.Collections.Dictionary { { "id", 7 }, { "name", "Ada" } });
-```
-
-**C++ (GDExtension)**
-```cpp
-#include <godot_cpp/classes/http_client.hpp>
-#include <godot_cpp/classes/http_request.hpp>
-#include <godot_cpp/classes/http_request_target.hpp>
-
-using namespace godot;
-
-Ref<HTTPRequestTarget> target;
-target.instantiate();
-target->set_url("https://example.com/api/players/{id}");
-target->set_method(HTTPClient::METHOD_POST);
-target->set_body_type(HTTPRequestTarget::BODY_TYPE_JSON);
-Dictionary fields;
-fields["name"] = "{name}";
-fields["score"] = 100;
-target->set_body_fields(fields);
-
-Dictionary variables;
-variables["id"] = 7;
-variables["name"] = "Ada";
-request->connect("response_received", callable_mp(this, &MyNode::_on_response_received));
-request->request_target(target, variables);
-```
-
 **Note:** Placeholders in `url` are inserted without URI encoding, so a placeholder can hold a host or several path segments. Put values entered by users into `query`, which is encoded.
-
-## Tutorials
-
-- [Guide: HTTP-Requests](HTTP-Requests)
 
 ## Properties
 
@@ -283,3 +230,59 @@ Returns the `Content-Type` for the current `body_type`. See `get_content_type_fo
 `String` **get_content_type_for**(body_type: `BodyType`) static
 
 Returns the `Content-Type` that is sent for `body_type`: `text/plain; charset=utf-8`, `application/json`, `application/x-www-form-urlencoded` or `application/octet-stream`. Returns an empty string for `BODY_TYPE_NONE`.
+
+## Example
+
+**GDScript**
+```gdscript
+var target = HTTPRequestTarget.new()
+target.url = "https://example.com/api/players/{id}"
+target.method = HTTPClient.METHOD_POST
+target.body_type = HTTPRequestTarget.BODY_TYPE_JSON
+target.body_fields = { "name": "{name}", "score": 100 }
+
+$HTTPRequest.response_received.connect(func(response): print(response.status_code, " ", response.get_json()))
+$HTTPRequest.request_target(target, { "id": 7, "name": "Ada" })
+```
+
+**C#**
+```csharp
+var target = new HttpRequestTarget();
+target.Url = "https://example.com/api/players/{id}";
+target.Method = HttpClient.Method.Post;
+target.BodyType = HttpRequestTarget.BodyTypeEnum.Json;
+target.BodyFields = new Godot.Collections.Dictionary { { "name", "{name}" }, { "score", 100 } };
+
+var request = GetNode<HttpRequest>("HTTPRequest");
+request.ResponseReceived += response => GD.Print(response.StatusCode, " ", response.GetJson());
+request.RequestTarget(target, new Godot.Collections.Dictionary { { "id", 7 }, { "name", "Ada" } });
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/http_client.hpp>
+#include <godot_cpp/classes/http_request.hpp>
+#include <godot_cpp/classes/http_request_target.hpp>
+
+using namespace godot;
+
+Ref<HTTPRequestTarget> target;
+target.instantiate();
+target->set_url("https://example.com/api/players/{id}");
+target->set_method(HTTPClient::METHOD_POST);
+target->set_body_type(HTTPRequestTarget::BODY_TYPE_JSON);
+Dictionary fields;
+fields["name"] = "{name}";
+fields["score"] = 100;
+target->set_body_fields(fields);
+
+Dictionary variables;
+variables["id"] = 7;
+variables["name"] = "Ada";
+request->connect("response_received", callable_mp(this, &MyNode::_on_response_received));
+request->request_target(target, variables);
+```
+
+## Guides
+
+- [Guide: HTTP-Requests](HTTP-Requests)
