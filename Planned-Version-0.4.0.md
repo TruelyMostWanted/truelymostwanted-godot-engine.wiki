@@ -572,6 +572,6 @@ Mark a function as a test: `@test` in GDScript, `[Test("Test Name")]` in C#. It 
 
 ### Fix misleading `class_name` errors in headless and check-only runs
 
-**State:** ⚪ Idea · **Issue:** [#950](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950)
+**State:** 🔵 Frozen · **Guide:** [Command-Line Runs](Command-Line-Runs) · **Issue:** [#950](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950)
 
 The `class_name` cache is not refreshed in `--headless --script` and `--check-only` runs. The parse errors are misleading. Fix: an import step before every such run.
