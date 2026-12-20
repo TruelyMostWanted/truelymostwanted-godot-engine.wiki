@@ -53,9 +53,9 @@ graph->add_node(wait);
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `float` | [seconds](#seconds) | `1.0` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `float` | [seconds](#seconds) | `1.0` |
 
 ## Property Descriptions
 

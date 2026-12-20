@@ -21,17 +21,17 @@ A menu that lists the GPUs of the system for the next start. Guide: [Device Opti
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| bool | `apply_to_settings` | `false` |
-| int | `gpu_index` | `-1` (`GPU_INDEX_AUTOMATIC`) |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.1 | bool | `apply_to_settings` | `false` |
+| 0.3.1 | int | `gpu_index` | `-1` (`GPU_INDEX_AUTOMATIC`) |
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| PackedStringArray | `get_adapter_names()` static |
-| void | `refresh()` |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.1 | PackedStringArray | `get_adapter_names()` static |
+| 0.3.1 | void | `refresh()` |
 
 ## Signals
 

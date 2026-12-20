@@ -62,12 +62,12 @@ graph->set_variables(variables);
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `Variant` | [default_value](#default_value) | `null` |
-| `String` | [description](#description) | `""` |
-| `StringName` | [name](#name) | `&""` |
-| `Variant.Type` | [type](#type) | `0` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `Variant` | [default_value](#default_value) | `null` |
+| 0.1.0 | `String` | [description](#description) | `""` |
+| 0.1.0 | `StringName` | [name](#name) | `&""` |
+| 0.1.0 | `Variant.Type` | [type](#type) | `0` |
 
 ## Property Descriptions
 

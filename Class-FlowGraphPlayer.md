@@ -96,25 +96,25 @@ void Dialogue::_on_event(const StringName &p_name, const Array &p_arguments) {
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `bool` | [autostart](#autostart) | `false` |
-| `FlowBlackboard` | [blackboard](#blackboard) |  |
-| `CallbackModeProcess` | [callback_mode_process](#callback_mode_process) | `1` |
-| `FlowGraph` | [graph](#graph) |  |
-| `NodePath` | [subtitle_player](#subtitle_player) | `NodePath("")` |
-| `NodePath` | [voice_player](#voice_player) | `NodePath("")` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `bool` | [autostart](#autostart) | `false` |
+| 0.1.0 | `FlowBlackboard` | [blackboard](#blackboard) |  |
+| 0.1.0 | `CallbackModeProcess` | [callback_mode_process](#callback_mode_process) | `1` |
+| 0.1.0 | `FlowGraph` | [graph](#graph) |  |
+| 0.1.0 | `NodePath` | [subtitle_player](#subtitle_player) | `NodePath("")` |
+| 0.1.0 | `NodePath` | [voice_player](#voice_player) | `NodePath("")` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `FlowGraphPlayback` | [get_playback](#get_playback)() const |
-| `bool` | [is_playing](#is_playing)() const |
-| `bool` | [is_voicing](#is_voicing)() const |
-| `Error` | [play](#play)(from_id: `int` = `-1`) |
-| `void` | [process](#process)(delta: `float`) |
-| `void` | [stop](#stop)() |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `FlowGraphPlayback` | [get_playback](#get_playback)() const |
+| 0.1.0 | `bool` | [is_playing](#is_playing)() const |
+| 0.1.0 | `bool` | [is_voicing](#is_voicing)() const |
+| 0.1.0 | `Error` | [play](#play)(from_id: `int` = `-1`) |
+| 0.1.0 | `void` | [process](#process)(delta: `float`) |
+| 0.1.0 | `void` | [stop](#stop)() |
 
 ## Signals
 
@@ -154,12 +154,12 @@ Repeats `FlowGraphPlayback.variable_changed`.
 
 ### enum CallbackModeProcess
 
-| Constant | Value | Description |
-|---|---|---|
-| `CALLBACK_MODE_PROCESS_PHYSICS` | 0 | Process waiting nodes during physics frames (`Node.NOTIFICATION_INTERNAL_PHYSICS_PROCESS`). |
-| `CALLBACK_MODE_PROCESS_IDLE` | 1 | Process waiting nodes during process frames (`Node.NOTIFICATION_INTERNAL_PROCESS`). |
-| `CALLBACK_MODE_PROCESS_MANUAL` | 2 | Do not process; call `process()` yourself. |
-| `CALLBACK_MODE_PROCESS_MAX` | 3 | Represents the size of the `CallbackModeProcess` enum. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `CALLBACK_MODE_PROCESS_PHYSICS` | 0 | Process waiting nodes during physics frames (`Node.NOTIFICATION_INTERNAL_PHYSICS_PROCESS`). |
+| 0.1.0 | `CALLBACK_MODE_PROCESS_IDLE` | 1 | Process waiting nodes during process frames (`Node.NOTIFICATION_INTERNAL_PROCESS`). |
+| 0.1.0 | `CALLBACK_MODE_PROCESS_MANUAL` | 2 | Do not process; call `process()` yourself. |
+| 0.1.0 | `CALLBACK_MODE_PROCESS_MAX` | 3 | Represents the size of the `CallbackModeProcess` enum. |
 
 ## Property Descriptions
 

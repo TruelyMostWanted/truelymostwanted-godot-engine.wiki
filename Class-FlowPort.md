@@ -63,31 +63,31 @@ UtilityFunctions::print(port->get_kind() == FlowPort::PORT_KIND_DATA); // true
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `StringName` | [class_hint](#class_hint) | `&""` |
-| `Variant` | [default_value](#default_value) | `null` |
-| `PortKind` | [kind](#kind) | `0` |
-| `String` | [label](#label) | `""` |
-| `StringName` | [name](#name) | `&""` |
-| `Variant.Type` | [type](#type) | `0` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `StringName` | [class_hint](#class_hint) | `&""` |
+| 0.1.0 | `Variant` | [default_value](#default_value) | `null` |
+| 0.1.0 | `PortKind` | [kind](#kind) | `0` |
+| 0.1.0 | `String` | [label](#label) | `""` |
+| 0.1.0 | `StringName` | [name](#name) | `&""` |
+| 0.1.0 | `Variant.Type` | [type](#type) | `0` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `FlowPort` | [create_data](#create_data)(name: `StringName`, type: `Variant.Type`, default_value: `Variant` = `null`, label: `String` = `""`) static |
-| `FlowPort` | [create_flow](#create_flow)(name: `StringName`, label: `String` = `""`) static |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `FlowPort` | [create_data](#create_data)(name: `StringName`, type: `Variant.Type`, default_value: `Variant` = `null`, label: `String` = `""`) static |
+| 0.1.0 | `FlowPort` | [create_flow](#create_flow)(name: `StringName`, label: `String` = `""`) static |
 
 ## Enumerations
 
 ### enum PortKind
 
-| Constant | Value | Description |
-|---|---|---|
-| `PORT_KIND_FLOW` | 0 | The port carries the execution. |
-| `PORT_KIND_DATA` | 1 | The port carries a value. |
-| `PORT_KIND_MAX` | 2 | Represents the size of the `PortKind` enum. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `PORT_KIND_FLOW` | 0 | The port carries the execution. |
+| 0.1.0 | `PORT_KIND_DATA` | 1 | The port carries a value. |
+| 0.1.0 | `PORT_KIND_MAX` | 2 | Represents the size of the `PortKind` enum. |
 
 ## Property Descriptions
 

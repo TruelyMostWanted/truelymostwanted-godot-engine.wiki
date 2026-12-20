@@ -30,9 +30,9 @@ Base class of the nodes that access a variable of a [FlowGraph](Class-FlowGraph)
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `StringName` | [variable_name](#variable_name) | `&""` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `StringName` | [variable_name](#variable_name) | `&""` |
 
 ## Property Descriptions
 

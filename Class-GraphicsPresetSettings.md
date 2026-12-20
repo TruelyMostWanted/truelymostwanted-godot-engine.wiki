@@ -42,9 +42,9 @@ String chosen = stored->get_preset(); // "" until the player picks a preset or c
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `String` | [preset](#preset) | `""` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `String` | [preset](#preset) | `""` |
 
 ## Property Descriptions
 

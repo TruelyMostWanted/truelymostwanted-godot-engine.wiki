@@ -57,9 +57,9 @@ ResourceSaver::get_singleton()->save(user_font, "user://fonts/MyFont_copy.ttf");
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `PackedByteArray` | [data](#data) | `PackedByteArray()` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| Godot | `PackedByteArray` | [data](#data) | `PackedByteArray()` |
 
 ## Property Descriptions
 

@@ -115,24 +115,24 @@ bool custom = presets->is_custom(); // true after a single change in a graphics 
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [add_preset](#add_preset)(preset: `GraphicsPreset`) |
-| `Error` | [apply_preset](#apply_preset)(name: `String`) |
-| `GraphicsPreset` | [create_builtin_preset](#create_builtin_preset)(name: `String`) static |
-| `String` | [detect_preset](#detect_preset)() const |
-| `PackedStringArray` | [get_builtin_preset_names](#get_builtin_preset_names)() static |
-| `String` | [get_current_preset](#get_current_preset)() const |
-| `String` | [get_custom_preset_name](#get_custom_preset_name)() static |
-| `GraphicsPreset` | [get_preset](#get_preset)(name: `String`) const |
-| `PackedStringArray` | [get_preset_names](#get_preset_names)() const |
-| `GraphicsPreset[]` | [get_presets](#get_presets)() const |
-| `bool` | [has_preset](#has_preset)(name: `String`) const |
-| `bool` | [is_custom](#is_custom)() const |
-| `bool` | [matches_preset](#matches_preset)(name: `String`) const |
-| `void` | [reload_presets](#reload_presets)() |
-| `void` | [remove_preset](#remove_preset)(name: `String`) |
-| `String` | [suggest_preset](#suggest_preset)() const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `void` | [add_preset](#add_preset)(preset: `GraphicsPreset`) |
+| 0.1.0 | `Error` | [apply_preset](#apply_preset)(name: `String`) |
+| 0.1.0 | `GraphicsPreset` | [create_builtin_preset](#create_builtin_preset)(name: `String`) static |
+| 0.1.0 | `String` | [detect_preset](#detect_preset)() const |
+| 0.1.0 | `PackedStringArray` | [get_builtin_preset_names](#get_builtin_preset_names)() static |
+| 0.1.0 | `String` | [get_current_preset](#get_current_preset)() const |
+| 0.1.0 | `String` | [get_custom_preset_name](#get_custom_preset_name)() static |
+| 0.1.0 | `GraphicsPreset` | [get_preset](#get_preset)(name: `String`) const |
+| 0.1.0 | `PackedStringArray` | [get_preset_names](#get_preset_names)() const |
+| 0.1.0 | `GraphicsPreset[]` | [get_presets](#get_presets)() const |
+| 0.1.0 | `bool` | [has_preset](#has_preset)(name: `String`) const |
+| 0.1.0 | `bool` | [is_custom](#is_custom)() const |
+| 0.1.0 | `bool` | [matches_preset](#matches_preset)(name: `String`) const |
+| 0.1.0 | `void` | [reload_presets](#reload_presets)() |
+| 0.1.0 | `void` | [remove_preset](#remove_preset)(name: `String`) |
+| 0.1.0 | `String` | [suggest_preset](#suggest_preset)() const |
 
 ## Signals
 

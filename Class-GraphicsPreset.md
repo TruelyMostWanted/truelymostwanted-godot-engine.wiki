@@ -76,22 +76,22 @@ GraphicsPresetSettingsServer::get_singleton()->add_preset(preset);
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `String` | [preset_name](#preset_name) | `""` |
-| `RenderEffectSettings` | [render_effect](#render_effect) |  |
-| `RenderQualitySettings` | [render_quality](#render_quality) |  |
-| `ShadowSettings` | [shadow](#shadow) |  |
-| `TextureSettings` | [texture](#texture) |  |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `String` | [preset_name](#preset_name) | `""` |
+| 0.1.0 | `RenderEffectSettings` | [render_effect](#render_effect) |  |
+| 0.1.0 | `RenderQualitySettings` | [render_quality](#render_quality) |  |
+| 0.1.0 | `ShadowSettings` | [shadow](#shadow) |  |
+| 0.1.0 | `TextureSettings` | [texture](#texture) |  |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Resource` | [get_domain_settings](#get_domain_settings)(domain: `StringName`) const |
-| `PackedStringArray` | [get_domains](#get_domains)() static |
-| `bool` | [has_domain_settings](#has_domain_settings)(domain: `StringName`) const |
-| `void` | [set_domain_settings](#set_domain_settings)(domain: `StringName`, settings: `Resource`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `Resource` | [get_domain_settings](#get_domain_settings)(domain: `StringName`) const |
+| 0.1.0 | `PackedStringArray` | [get_domains](#get_domains)() static |
+| 0.1.0 | `bool` | [has_domain_settings](#has_domain_settings)(domain: `StringName`) const |
+| 0.1.0 | `void` | [set_domain_settings](#set_domain_settings)(domain: `StringName`, settings: `Resource`) |
 
 ## Property Descriptions
 

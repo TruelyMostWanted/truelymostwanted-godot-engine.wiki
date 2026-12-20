@@ -65,21 +65,21 @@ player->get_playback()->set_state(loaded);
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `String` | [graph_path](#graph_path) | `""` |
-| `PackedInt32Array` | [history](#history) | `PackedInt32Array()` |
-| `int` | [layout_version](#layout_version) | `1` |
-| `Array` | [node_memory](#node_memory) | `[]` |
-| `PackedInt32Array` | [node_stack](#node_stack) | `PackedInt32Array()` |
-| `Dictionary` | [variables](#variables) | `{}` |
-| `bool` | [waiting](#waiting) | `false` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `String` | [graph_path](#graph_path) | `""` |
+| 0.1.0 | `PackedInt32Array` | [history](#history) | `PackedInt32Array()` |
+| 0.1.0 | `int` | [layout_version](#layout_version) | `1` |
+| 0.1.0 | `Array` | [node_memory](#node_memory) | `[]` |
+| 0.1.0 | `PackedInt32Array` | [node_stack](#node_stack) | `PackedInt32Array()` |
+| 0.1.0 | `Dictionary` | [variables](#variables) | `{}` |
+| 0.1.0 | `bool` | [waiting](#waiting) | `false` |
 
 ## Constants
 
-| Constant | Value | Description |
-|---|---|---|
-| `STATE_LAYOUT_VERSION` | 1 | The layout version this engine writes. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `STATE_LAYOUT_VERSION` | 1 | The layout version this engine writes. |
 
 ## Property Descriptions
 

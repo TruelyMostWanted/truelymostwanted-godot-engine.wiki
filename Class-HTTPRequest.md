@@ -64,15 +64,15 @@ request->request_target(target, variables);
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `HTTPRequestTarget` | [target](#target) | `null` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `HTTPRequestTarget` | [target](#target) | `null` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Error` | [request_target](#request_target)(target: `HTTPRequestTarget`, variables: `Dictionary` = `{}`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `Error` | [request_target](#request_target)(target: `HTTPRequestTarget`, variables: `Dictionary` = `{}`) |
 
 ## Signals
 

@@ -140,40 +140,40 @@ public:
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `String` | [editor_comment](#editor_comment) | `""` |
-| `Vector2` | [editor_position](#editor_position) | `Vector2(0, 0)` |
-| `Vector2` | [editor_size](#editor_size) | `Vector2(0, 0)` |
-| `String` | [title_override](#title_override) | `""` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `String` | [editor_comment](#editor_comment) | `""` |
+| 0.1.0 | `Vector2` | [editor_position](#editor_position) | `Vector2(0, 0)` |
+| 0.1.0 | `Vector2` | [editor_size](#editor_size) | `Vector2(0, 0)` |
+| 0.1.0 | `String` | [title_override](#title_override) | `""` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `StringName` | [_choose_exit](#_choose_exit)(playback: `FlowGraphPlayback`) virtual const |
-| `FlowGraphPlayback.EnterResult` | [_enter](#_enter)(playback: `FlowGraphPlayback`) virtual const |
-| `Variant` | [_evaluate_output](#_evaluate_output)(playback: `FlowGraphPlayback`, port: `StringName`) virtual const |
-| `void` | [_exit](#_exit)(playback: `FlowGraphPlayback`) virtual const |
-| `FlowExit[]` | [_get_available_exits](#_get_available_exits)(playback: `FlowGraphPlayback`) virtual const |
-| `String` | [_get_category](#_get_category)() virtual const |
-| `PackedStringArray` | [_get_configuration_warnings](#_get_configuration_warnings)() virtual const |
-| `PackedStringArray` | [_get_inline_properties](#_get_inline_properties)() virtual const |
-| `FlowPort[]` | [_get_input_ports](#_get_input_ports)() virtual const |
-| `FlowPort[]` | [_get_output_ports](#_get_output_ports)() virtual const |
-| `String` | [_get_title](#_get_title)() virtual const |
-| `PackedStringArray[]` | [_get_translatable_strings](#_get_translatable_strings)() virtual const |
-| `bool` | [_process_waiting](#_process_waiting)(playback: `FlowGraphPlayback`, delta: `float`) virtual const |
-| `FlowPort` | [find_input_port](#find_input_port)(name: `StringName`) const |
-| `FlowPort` | [find_output_port](#find_output_port)(name: `StringName`) const |
-| `String` | [get_category](#get_category)() const |
-| `PackedStringArray` | [get_configuration_warnings](#get_configuration_warnings)() const |
-| `PackedStringArray` | [get_inline_properties](#get_inline_properties)() const |
-| `FlowPort[]` | [get_input_ports](#get_input_ports)() const |
-| `FlowPort[]` | [get_output_ports](#get_output_ports)() const |
-| `String` | [get_title](#get_title)() const |
-| `PackedStringArray[]` | [get_translatable_strings](#get_translatable_strings)() const |
-| `void` | [notify_ports_changed](#notify_ports_changed)() |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `StringName` | [_choose_exit](#_choose_exit)(playback: `FlowGraphPlayback`) virtual const |
+| 0.1.0 | `FlowGraphPlayback.EnterResult` | [_enter](#_enter)(playback: `FlowGraphPlayback`) virtual const |
+| 0.1.0 | `Variant` | [_evaluate_output](#_evaluate_output)(playback: `FlowGraphPlayback`, port: `StringName`) virtual const |
+| 0.1.0 | `void` | [_exit](#_exit)(playback: `FlowGraphPlayback`) virtual const |
+| 0.1.0 | `FlowExit[]` | [_get_available_exits](#_get_available_exits)(playback: `FlowGraphPlayback`) virtual const |
+| 0.1.0 | `String` | [_get_category](#_get_category)() virtual const |
+| 0.1.0 | `PackedStringArray` | [_get_configuration_warnings](#_get_configuration_warnings)() virtual const |
+| 0.1.0 | `PackedStringArray` | [_get_inline_properties](#_get_inline_properties)() virtual const |
+| 0.1.0 | `FlowPort[]` | [_get_input_ports](#_get_input_ports)() virtual const |
+| 0.1.0 | `FlowPort[]` | [_get_output_ports](#_get_output_ports)() virtual const |
+| 0.1.0 | `String` | [_get_title](#_get_title)() virtual const |
+| 0.1.0 | `PackedStringArray[]` | [_get_translatable_strings](#_get_translatable_strings)() virtual const |
+| 0.1.0 | `bool` | [_process_waiting](#_process_waiting)(playback: `FlowGraphPlayback`, delta: `float`) virtual const |
+| 0.1.0 | `FlowPort` | [find_input_port](#find_input_port)(name: `StringName`) const |
+| 0.1.0 | `FlowPort` | [find_output_port](#find_output_port)(name: `StringName`) const |
+| 0.1.0 | `String` | [get_category](#get_category)() const |
+| 0.1.0 | `PackedStringArray` | [get_configuration_warnings](#get_configuration_warnings)() const |
+| 0.1.0 | `PackedStringArray` | [get_inline_properties](#get_inline_properties)() const |
+| 0.1.0 | `FlowPort[]` | [get_input_ports](#get_input_ports)() const |
+| 0.1.0 | `FlowPort[]` | [get_output_ports](#get_output_ports)() const |
+| 0.1.0 | `String` | [get_title](#get_title)() const |
+| 0.1.0 | `PackedStringArray[]` | [get_translatable_strings](#get_translatable_strings)() const |
+| 0.1.0 | `void` | [notify_ports_changed](#notify_ports_changed)() |
 
 ## Property Descriptions
 

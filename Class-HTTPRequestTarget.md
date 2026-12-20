@@ -106,51 +106,51 @@ request->request_target(target, variables);
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `PackedByteArray` | [body_data](#body_data) | `PackedByteArray()` |
-| `Dictionary` | [body_fields](#body_fields) | `{}` |
-| `String` | [body_text](#body_text) | `""` |
-| `BodyType` | [body_type](#body_type) | `0` |
-| `GzipMode` | [gzip](#gzip) | `0` |
-| `Dictionary` | [headers](#headers) | `{}` |
-| `int` | [max_redirects](#max_redirects) | `-2` |
-| `HTTPClient.Method` | [method](#method) | `0` |
-| `Dictionary` | [query](#query) | `{}` |
-| `float` | [timeout](#timeout) | `-1.0` |
-| `String` | [url](#url) | `""` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `PackedByteArray` | [body_data](#body_data) | `PackedByteArray()` |
+| 0.1.0 | `Dictionary` | [body_fields](#body_fields) | `{}` |
+| 0.1.0 | `String` | [body_text](#body_text) | `""` |
+| 0.1.0 | `BodyType` | [body_type](#body_type) | `0` |
+| 0.1.0 | `GzipMode` | [gzip](#gzip) | `0` |
+| 0.1.0 | `Dictionary` | [headers](#headers) | `{}` |
+| 0.1.0 | `int` | [max_redirects](#max_redirects) | `-2` |
+| 0.1.0 | `HTTPClient.Method` | [method](#method) | `0` |
+| 0.1.0 | `Dictionary` | [query](#query) | `{}` |
+| 0.1.0 | `float` | [timeout](#timeout) | `-1.0` |
+| 0.1.0 | `String` | [url](#url) | `""` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `PackedByteArray` | [build_body](#build_body)(variables: `Dictionary` = `{}`) const |
-| `PackedStringArray` | [build_headers](#build_headers)(variables: `Dictionary` = `{}`) const |
-| `String` | [build_url](#build_url)(variables: `Dictionary` = `{}`) const |
-| `String` | [encode_query](#encode_query)(fields: `Dictionary`) static |
-| `String` | [fill_placeholders](#fill_placeholders)(text: `String`, variables: `Dictionary`) static |
-| `String` | [get_content_type](#get_content_type)() const |
-| `String` | [get_content_type_for](#get_content_type_for)(body_type: `BodyType`) static |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `PackedByteArray` | [build_body](#build_body)(variables: `Dictionary` = `{}`) const |
+| 0.1.0 | `PackedStringArray` | [build_headers](#build_headers)(variables: `Dictionary` = `{}`) const |
+| 0.1.0 | `String` | [build_url](#build_url)(variables: `Dictionary` = `{}`) const |
+| 0.1.0 | `String` | [encode_query](#encode_query)(fields: `Dictionary`) static |
+| 0.1.0 | `String` | [fill_placeholders](#fill_placeholders)(text: `String`, variables: `Dictionary`) static |
+| 0.1.0 | `String` | [get_content_type](#get_content_type)() const |
+| 0.1.0 | `String` | [get_content_type_for](#get_content_type_for)(body_type: `BodyType`) static |
 
 ## Enumerations
 
 ### enum BodyType
 
-| Constant | Value | Description |
-|---|---|---|
-| `BODY_TYPE_NONE` | 0 | The request has no body. |
-| `BODY_TYPE_TEXT` | 1 | The body is `body_text`, sent as `text/plain; charset=utf-8`. |
-| `BODY_TYPE_JSON` | 2 | The body is JSON built from `body_fields` (or `body_text`), sent as `application/json`. |
-| `BODY_TYPE_FORM_URLENCODED` | 3 | The body is a URL-encoded form built from `body_fields` (or `body_text`), sent as `application/x-www-form-urlencoded`. |
-| `BODY_TYPE_BINARY` | 4 | The body is `body_data`, sent as `application/octet-stream`. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `BODY_TYPE_NONE` | 0 | The request has no body. |
+| 0.1.0 | `BODY_TYPE_TEXT` | 1 | The body is `body_text`, sent as `text/plain; charset=utf-8`. |
+| 0.1.0 | `BODY_TYPE_JSON` | 2 | The body is JSON built from `body_fields` (or `body_text`), sent as `application/json`. |
+| 0.1.0 | `BODY_TYPE_FORM_URLENCODED` | 3 | The body is a URL-encoded form built from `body_fields` (or `body_text`), sent as `application/x-www-form-urlencoded`. |
+| 0.1.0 | `BODY_TYPE_BINARY` | 4 | The body is `body_data`, sent as `application/octet-stream`. |
 
 ### enum GzipMode
 
-| Constant | Value | Description |
-|---|---|---|
-| `GZIP_MODE_INHERIT` | 0 | The `HTTPRequest.accept_gzip` value of the node that sends the request is used. |
-| `GZIP_MODE_ON` | 1 | The request accepts compressed response bodies, whatever the node says. |
-| `GZIP_MODE_OFF` | 2 | The request does not ask for compressed response bodies, whatever the node says. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `GZIP_MODE_INHERIT` | 0 | The `HTTPRequest.accept_gzip` value of the node that sends the request is used. |
+| 0.1.0 | `GZIP_MODE_ON` | 1 | The request accepts compressed response bodies, whatever the node says. |
+| 0.1.0 | `GZIP_MODE_OFF` | 2 | The request does not ask for compressed response bodies, whatever the node says. |
 
 ## Property Descriptions
 

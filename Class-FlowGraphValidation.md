@@ -69,30 +69,30 @@ if (!validation->is_valid()) {
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `int` | [get_issue_count](#get_issue_count)() const |
-| `IssueKind` | [get_issue_kind](#get_issue_kind)(index: `int`) const |
-| `String` | [get_issue_message](#get_issue_message)(index: `int`) const |
-| `int` | [get_issue_node_id](#get_issue_node_id)(index: `int`) const |
-| `PackedInt32Array` | [get_issues_for_node](#get_issues_for_node)(node_id: `int`) const |
-| `bool` | [is_valid](#is_valid)() const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `int` | [get_issue_count](#get_issue_count)() const |
+| 0.1.0 | `IssueKind` | [get_issue_kind](#get_issue_kind)(index: `int`) const |
+| 0.1.0 | `String` | [get_issue_message](#get_issue_message)(index: `int`) const |
+| 0.1.0 | `int` | [get_issue_node_id](#get_issue_node_id)(index: `int`) const |
+| 0.1.0 | `PackedInt32Array` | [get_issues_for_node](#get_issues_for_node)(node_id: `int`) const |
+| 0.1.0 | `bool` | [is_valid](#is_valid)() const |
 
 ## Enumerations
 
 ### enum IssueKind
 
-| Constant | Value | Description |
-|---|---|---|
-| `ISSUE_KIND_MISSING_START` | 0 | [`FlowGraph.start_node_id`](Class-FlowGraph#start_node_id) is not the id of a node of the graph. The node id of the issue is `FlowGraph.NODE_ID_NONE`. |
-| `ISSUE_KIND_UNREACHABLE_NODE` | 1 | The node can't be reached from the start node: not by flow connections, and not as a data source of a reached node. Not reported when the start node is missing. |
-| `ISSUE_KIND_TYPE_MISMATCH` | 2 | A connection joins a flow port and a data port, or two data ports whose types don't fit. The node id is the target node. [`FlowGraph.connect_nodes()`](Class-FlowGraph#connect_nodes) refuses such connections, so this only appears in hand-edited or damaged files. |
-| `ISSUE_KIND_UNKNOWN_PORT` | 3 | A connection uses a node or port that does not exist, for example after a node type changed its ports. |
-| `ISSUE_KIND_MULTIPLE_FLOW_OUTPUTS` | 4 | A flow output has more than one connection. [`FlowGraph.connect_nodes()`](Class-FlowGraph#connect_nodes) refuses this, so it only appears in hand-edited or damaged files. |
-| `ISSUE_KIND_UNDECLARED_VARIABLE` | 5 | A [FlowVariableNode](Class-FlowVariableNode) names a variable that is not in [`FlowGraph.variables`](Class-FlowGraph#variables). Nodes without a variable name are reported by their own warning instead. |
-| `ISSUE_KIND_DATA_CYCLE` | 6 | The node is part of a cycle of data connections, so its inputs can never be evaluated. Nodes that are only fed by a cycle are not reported. |
-| `ISSUE_KIND_NODE_WARNING` | 7 | A node reports a configuration warning, see [`FlowNode.get_configuration_warnings()`](Class-FlowNode#get_configuration_warnings). |
-| `ISSUE_KIND_MAX` | 8 | Represents the size of the `IssueKind` enum. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `ISSUE_KIND_MISSING_START` | 0 | [`FlowGraph.start_node_id`](Class-FlowGraph#start_node_id) is not the id of a node of the graph. The node id of the issue is `FlowGraph.NODE_ID_NONE`. |
+| 0.1.0 | `ISSUE_KIND_UNREACHABLE_NODE` | 1 | The node can't be reached from the start node: not by flow connections, and not as a data source of a reached node. Not reported when the start node is missing. |
+| 0.1.0 | `ISSUE_KIND_TYPE_MISMATCH` | 2 | A connection joins a flow port and a data port, or two data ports whose types don't fit. The node id is the target node. [`FlowGraph.connect_nodes()`](Class-FlowGraph#connect_nodes) refuses such connections, so this only appears in hand-edited or damaged files. |
+| 0.1.0 | `ISSUE_KIND_UNKNOWN_PORT` | 3 | A connection uses a node or port that does not exist, for example after a node type changed its ports. |
+| 0.1.0 | `ISSUE_KIND_MULTIPLE_FLOW_OUTPUTS` | 4 | A flow output has more than one connection. [`FlowGraph.connect_nodes()`](Class-FlowGraph#connect_nodes) refuses this, so it only appears in hand-edited or damaged files. |
+| 0.1.0 | `ISSUE_KIND_UNDECLARED_VARIABLE` | 5 | A [FlowVariableNode](Class-FlowVariableNode) names a variable that is not in [`FlowGraph.variables`](Class-FlowGraph#variables). Nodes without a variable name are reported by their own warning instead. |
+| 0.1.0 | `ISSUE_KIND_DATA_CYCLE` | 6 | The node is part of a cycle of data connections, so its inputs can never be evaluated. Nodes that are only fed by a cycle are not reported. |
+| 0.1.0 | `ISSUE_KIND_NODE_WARNING` | 7 | A node reports a configuration warning, see [`FlowNode.get_configuration_warnings()`](Class-FlowNode#get_configuration_warnings). |
+| 0.1.0 | `ISSUE_KIND_MAX` | 8 | Represents the size of the `IssueKind` enum. |
 
 ## Method Descriptions
 

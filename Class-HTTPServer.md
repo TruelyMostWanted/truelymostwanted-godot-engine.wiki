@@ -37,30 +37,30 @@ Security: binds to `127.0.0.1` by default and serves only requests whose `Host` 
 Not available on the web: `listen` returns `ERR_UNAVAILABLE`, `is_available` returns `false`.
 
 ## Properties
-| Type | Name | Default |
-|---|---|---|
-| PackedStringArray | allowed_hosts | `PackedStringArray("localhost", "127.0.0.1")` |
-| String | file_root | `""` |
-| bool | keep_alive | `true` |
-| float | keep_alive_timeout | `5.0` |
-| int | max_body_size | `1048576` |
-| int | max_connections | `32` |
-| int | max_connections_per_address | `8` |
-| int | max_header_size | `8192` |
-| int | max_requests_per_connection | `100` |
-| float | request_timeout | `10.0` |
-| float | response_timeout | `30.0` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.0 | PackedStringArray | allowed_hosts | `PackedStringArray("localhost", "127.0.0.1")` |
+| 0.3.0 | String | file_root | `""` |
+| 0.3.0 | bool | keep_alive | `true` |
+| 0.3.0 | float | keep_alive_timeout | `5.0` |
+| 0.3.0 | int | max_body_size | `1048576` |
+| 0.3.0 | int | max_connections | `32` |
+| 0.3.0 | int | max_connections_per_address | `8` |
+| 0.3.0 | int | max_header_size | `8192` |
+| 0.3.0 | int | max_requests_per_connection | `100` |
+| 0.3.0 | float | request_timeout | `10.0` |
+| 0.3.0 | float | response_timeout | `30.0` |
 
 ## Methods
-| Return | Method |
-|---|---|
-| void | `add_route(method: HTTPClient.Method, pattern: String, callable: Callable)` |
-| int (Error) | `listen(port: int, bind_address: String = "127.0.0.1", tls_options: TLSOptions = null)` |
-| void | `poll()` |
-| void | `remove_route(method: HTTPClient.Method, pattern: String)` |
-| void | `stop()` |
-| int | `get_local_port() const` |
-| bool | `is_available() static` |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.0 | void | `add_route(method: HTTPClient.Method, pattern: String, callable: Callable)` |
+| 0.3.0 | int (Error) | `listen(port: int, bind_address: String = "127.0.0.1", tls_options: TLSOptions = null)` |
+| 0.3.0 | void | `poll()` |
+| 0.3.0 | void | `remove_route(method: HTTPClient.Method, pattern: String)` |
+| 0.3.0 | void | `stop()` |
+| 0.3.0 | int | `get_local_port() const` |
+| 0.3.0 | bool | `is_available() static` |
 
 ## Signals
 - `request_failed(remote_address: String, status_code: int)`

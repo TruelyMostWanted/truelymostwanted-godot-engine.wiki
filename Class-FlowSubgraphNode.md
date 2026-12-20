@@ -55,10 +55,10 @@ graph->add_node(subgraph);
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `PackedStringArray` | [exit_names](#exit_names) | `PackedStringArray()` |
-| `FlowGraph` | [graph](#graph) |  |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `PackedStringArray` | [exit_names](#exit_names) | `PackedStringArray()` |
+| 0.1.0 | `FlowGraph` | [graph](#graph) |  |
 
 ## Property Descriptions
 

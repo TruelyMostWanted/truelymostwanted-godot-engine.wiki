@@ -122,44 +122,44 @@ Error err = playback->start(graph); // graph: Ref<FlowGraph>
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `FlowBlackboard` | [blackboard](#blackboard) |  |
-| `int` | [max_data_depth](#max_data_depth) | `256` |
-| `int` | [max_steps_per_advance](#max_steps_per_advance) | `1024` |
-| `int` | [max_subgraph_depth](#max_subgraph_depth) | `64` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `FlowBlackboard` | [blackboard](#blackboard) |  |
+| 0.1.0 | `int` | [max_data_depth](#max_data_depth) | `256` |
+| 0.1.0 | `int` | [max_steps_per_advance](#max_steps_per_advance) | `1024` |
+| 0.1.0 | `int` | [max_subgraph_depth](#max_subgraph_depth) | `64` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Error` | [advance](#advance)() |
-| `Error` | [advance_to_exit](#advance_to_exit)(port: `StringName`) |
-| `Error` | [choose](#choose)(exit_index: `int`) |
-| `void` | [emit_event](#emit_event)(name: `StringName`, arguments: `Array` = `[]`) |
-| `FlowExit[]` | [get_available_exits](#get_available_exits)() |
-| `FlowGraph` | [get_current_graph](#get_current_graph)() const |
-| `FlowNode` | [get_current_node](#get_current_node)() const |
-| `int` | [get_current_node_id](#get_current_node_id)() const |
-| `FlowGraph` | [get_graph](#get_graph)() const |
-| `int` | [get_graph_stack_depth](#get_graph_stack_depth)() const |
-| `PackedInt32Array` | [get_history](#get_history)() const |
-| `Variant` | [get_input_value](#get_input_value)(port: `StringName`) |
-| `Variant` | [get_node_input_value](#get_node_input_value)(node_id: `int`, port: `StringName`) |
-| `Variant` | [get_node_memory](#get_node_memory)() const |
-| `FlowGraphState` | [get_state](#get_state)() const |
-| `PackedInt32Array` | [get_travel_path](#get_travel_path)(to_id: `int`) const |
-| `Variant` | [get_variable](#get_variable)(name: `StringName`) const |
-| `bool` | [has_variable](#has_variable)(name: `StringName`) const |
-| `bool` | [is_playing](#is_playing)() const |
-| `bool` | [is_waiting](#is_waiting)() const |
-| `void` | [process](#process)(delta: `float`) |
-| `void` | [set_node_memory](#set_node_memory)(value: `Variant`) |
-| `Error` | [set_state](#set_state)(state: `FlowGraphState`) |
-| `void` | [set_variable](#set_variable)(name: `StringName`, value: `Variant`) |
-| `Error` | [start](#start)(graph: `FlowGraph`, from_id: `int` = `-1`) |
-| `void` | [stop](#stop)() |
-| `Error` | [travel](#travel)(to_id: `int`, mode: `TravelMode` = `0`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `Error` | [advance](#advance)() |
+| 0.1.0 | `Error` | [advance_to_exit](#advance_to_exit)(port: `StringName`) |
+| 0.1.0 | `Error` | [choose](#choose)(exit_index: `int`) |
+| 0.1.0 | `void` | [emit_event](#emit_event)(name: `StringName`, arguments: `Array` = `[]`) |
+| 0.1.0 | `FlowExit[]` | [get_available_exits](#get_available_exits)() |
+| 0.1.0 | `FlowGraph` | [get_current_graph](#get_current_graph)() const |
+| 0.1.0 | `FlowNode` | [get_current_node](#get_current_node)() const |
+| 0.1.0 | `int` | [get_current_node_id](#get_current_node_id)() const |
+| 0.1.0 | `FlowGraph` | [get_graph](#get_graph)() const |
+| 0.1.0 | `int` | [get_graph_stack_depth](#get_graph_stack_depth)() const |
+| 0.1.0 | `PackedInt32Array` | [get_history](#get_history)() const |
+| 0.1.0 | `Variant` | [get_input_value](#get_input_value)(port: `StringName`) |
+| 0.1.0 | `Variant` | [get_node_input_value](#get_node_input_value)(node_id: `int`, port: `StringName`) |
+| 0.1.0 | `Variant` | [get_node_memory](#get_node_memory)() const |
+| 0.1.0 | `FlowGraphState` | [get_state](#get_state)() const |
+| 0.1.0 | `PackedInt32Array` | [get_travel_path](#get_travel_path)(to_id: `int`) const |
+| 0.1.0 | `Variant` | [get_variable](#get_variable)(name: `StringName`) const |
+| 0.1.0 | `bool` | [has_variable](#has_variable)(name: `StringName`) const |
+| 0.1.0 | `bool` | [is_playing](#is_playing)() const |
+| 0.1.0 | `bool` | [is_waiting](#is_waiting)() const |
+| 0.1.0 | `void` | [process](#process)(delta: `float`) |
+| 0.1.0 | `void` | [set_node_memory](#set_node_memory)(value: `Variant`) |
+| 0.1.0 | `Error` | [set_state](#set_state)(state: `FlowGraphState`) |
+| 0.1.0 | `void` | [set_variable](#set_variable)(name: `StringName`, value: `Variant`) |
+| 0.1.0 | `Error` | [start](#start)(graph: `FlowGraph`, from_id: `int` = `-1`) |
+| 0.1.0 | `void` | [stop](#stop)() |
+| 0.1.0 | `Error` | [travel](#travel)(to_id: `int`, mode: `TravelMode` = `0`) |
 
 ## Signals
 
@@ -199,26 +199,26 @@ Emitted when a variable of the `blackboard` changes, also when another playback 
 
 ### enum EnterResult
 
-| Constant | Value | Description |
-|---|---|---|
-| `ENTER_RESULT_CONTINUE` | 0 | The node is done; the playback leaves it through [`FlowNode._choose_exit()`](Class-FlowNode#_choose_exit). |
-| `ENTER_RESULT_WAIT` | 1 | The node waits until `advance()`, `advance_to_exit()`, `choose()` or its [`FlowNode._process_waiting()`](Class-FlowNode#_process_waiting) continues. |
-| `ENTER_RESULT_END` | 2 | The node ends its graph, like a [FlowEndNode](Class-FlowEndNode). |
-| `ENTER_RESULT_MAX` | 3 | Represents the size of the `EnterResult` enum. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `ENTER_RESULT_CONTINUE` | 0 | The node is done; the playback leaves it through [`FlowNode._choose_exit()`](Class-FlowNode#_choose_exit). |
+| 0.1.0 | `ENTER_RESULT_WAIT` | 1 | The node waits until `advance()`, `advance_to_exit()`, `choose()` or its [`FlowNode._process_waiting()`](Class-FlowNode#_process_waiting) continues. |
+| 0.1.0 | `ENTER_RESULT_END` | 2 | The node ends its graph, like a [FlowEndNode](Class-FlowEndNode). |
+| 0.1.0 | `ENTER_RESULT_MAX` | 3 | Represents the size of the `EnterResult` enum. |
 
 ### enum TravelMode
 
-| Constant | Value | Description |
-|---|---|---|
-| `TRAVEL_MODE_WALK` | 0 | Walk along the shortest flow path and run the nodes on the way. |
-| `TRAVEL_MODE_TELEPORT` | 1 | Jump to the target node directly. |
-| `TRAVEL_MODE_MAX` | 2 | Represents the size of the `TravelMode` enum. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `TRAVEL_MODE_WALK` | 0 | Walk along the shortest flow path and run the nodes on the way. |
+| 0.1.0 | `TRAVEL_MODE_TELEPORT` | 1 | Jump to the target node directly. |
+| 0.1.0 | `TRAVEL_MODE_MAX` | 2 | Represents the size of the `TravelMode` enum. |
 
 ## Constants
 
-| Constant | Value | Description |
-|---|---|---|
-| `START_NODE_DEFAULT` | -1 | Starts at [`FlowGraph.start_node_id`](Class-FlowGraph#start_node_id). |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `START_NODE_DEFAULT` | -1 | Starts at [`FlowGraph.start_node_id`](Class-FlowGraph#start_node_id). |
 
 ## Property Descriptions
 
