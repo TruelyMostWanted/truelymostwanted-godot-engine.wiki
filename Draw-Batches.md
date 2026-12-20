@@ -114,6 +114,40 @@ public partial class StarMap : Control
 }
 ```
 
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/control.hpp>
+#include <godot_cpp/variant/utility_functions.hpp>
+
+using namespace godot;
+
+class StarMap : public Control {
+	GDCLASS(StarMap, Control)
+
+	PackedVector2Array stars;
+
+protected:
+	static void _bind_methods() {}
+
+public:
+	void _ready() override {
+		for (int i = 0; i < 500; i++) {
+			stars.push_back(Vector2(UtilityFunctions::randf() * get_size().x, UtilityFunctions::randf() * get_size().y));
+		}
+	}
+
+	void _draw() override {
+		call("draw_begin_batch");
+		for (const Vector2 &star : stars) {
+			draw_circle(star, 6.0, Color("gold"));
+			draw_circle(star, 9.0, Color("white"), false, 2.0);
+			draw_rect(Rect2(star + Vector2(-10, 12), Vector2(20, 4)), Color("lime_green"));
+		}
+		call("draw_end_batch");
+	}
+};
+```
+
 All shapes of the map now share one draw call.
 
 ### 3. Draw text after the shapes
@@ -141,6 +175,21 @@ public override void _Draw()
     DrawEndBatch();
     for (int i = 0; i < _stars.Length; i++)
         DrawString(font: ThemeDB.FallbackFont, pos: _stars[i] + new Vector2(x: 12, y: 5), text: $"Star {i}");
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+// Also needs <godot_cpp/classes/font.hpp> and <godot_cpp/classes/theme_db.hpp>.
+void StarMap::_draw() {
+	call("draw_begin_batch");
+	for (const Vector2 &star : stars) {
+		draw_circle(star, 6.0, Color("gold"));
+	}
+	call("draw_end_batch");
+	for (int i = 0; i < stars.size(); i++) {
+		draw_string(ThemeDB::get_singleton()->get_fallback_font(), stars[i] + Vector2(12, 5), "Star " + String::num_int64(i));
+	}
 }
 ```
 
@@ -178,6 +227,18 @@ public override void _Draw()
 }
 ```
 
+**C++ (GDExtension)**
+```cpp
+void StarMap::_draw() {
+	call("draw_begin_batch");
+	for (int i = 0; i < stars.size(); i++) {
+		draw_set_transform(stars[i], i * 0.1, Vector2(1.0, 0.5));
+		draw_circle(Vector2(), 6.0, Color("gold"));
+	}
+	call("draw_end_batch");
+}
+```
+
 ### When something goes wrong
 
 | What you see | Why |
@@ -190,6 +251,8 @@ public override void _Draw()
 A forgotten `draw_end_batch()` is no problem. The batch is closed when `_draw()` ends.
 
 ### C++ (GDExtension)
+
+The C++ examples above open and close the batch with `call()`. godot-cpp knows `draw_begin_batch()` and `draw_end_batch()` by name only if you regenerate `extension_api.json` with this engine. Register `StarMap` in your extension like any other class.
 
 <!-- chapter 3: embed of the C++ example -->
 
