@@ -50,12 +50,12 @@ writer->close();
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| `int` (Error) | `close()` |
-| `YAMLWriter` | `open(path: String, options: YAMLOptions = null)` static |
-| `int` (Error) | `write_record(record: Variant)` |
-| `int` (Error) | `write_records(records: Array)` |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.0 | `int` (Error) | `close()` |
+| 0.3.0 | `YAMLWriter` | `open(path: String, options: YAMLOptions = null)` static |
+| 0.3.0 | `int` (Error) | `write_record(record: Variant)` |
+| 0.3.0 | `int` (Error) | `write_records(records: Array)` |
 
 ## Method descriptions
 

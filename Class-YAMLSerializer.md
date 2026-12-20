@@ -49,16 +49,16 @@ See [YAML](YAML).
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| `String` | [get_layout_path](#get_layout_path)(data_path: String, table: String = "") static |
-| `LoadRequest` | [request_serialize_to_file](#request_serialize_to_file)(path: String, value: Variant, options: YAMLOptions = null) static |
-| `int` | [save_layout](#save_layout)(data_path: String, layout: DataLayout, table: String = "") static |
-| `String` | [serialize](#serialize)(value: Variant, options: YAMLOptions = null) static |
-| `int` | [serialize_to_file](#serialize_to_file)(path: String, value: Variant, options: YAMLOptions = null) static |
-| `DataResult` | [try_save_layout](#try_save_layout)(data_path: String, layout: DataLayout, table: String = "") static |
-| `DataResult` | [try_serialize](#try_serialize)(value: Variant, options: YAMLOptions = null) static |
-| `DataResult` | [try_serialize_to_file](#try_serialize_to_file)(path: String, value: Variant, options: YAMLOptions = null) static |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.3 | `String` | [get_layout_path](#get_layout_path)(data_path: String, table: String = "") static |
+| 0.3.3 | `LoadRequest` | [request_serialize_to_file](#request_serialize_to_file)(path: String, value: Variant, options: YAMLOptions = null) static |
+| 0.3.3 | `int` | [save_layout](#save_layout)(data_path: String, layout: DataLayout, table: String = "") static |
+| 0.3.3 | `String` | [serialize](#serialize)(value: Variant, options: YAMLOptions = null) static |
+| 0.3.3 | `int` | [serialize_to_file](#serialize_to_file)(path: String, value: Variant, options: YAMLOptions = null) static |
+| 0.3.3 | `DataResult` | [try_save_layout](#try_save_layout)(data_path: String, layout: DataLayout, table: String = "") static |
+| 0.3.3 | `DataResult` | [try_serialize](#try_serialize)(value: Variant, options: YAMLOptions = null) static |
+| 0.3.3 | `DataResult` | [try_serialize_to_file](#try_serialize_to_file)(path: String, value: Variant, options: YAMLOptions = null) static |
 
 ## Method descriptions
 

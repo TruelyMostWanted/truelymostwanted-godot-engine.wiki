@@ -49,20 +49,20 @@ See [YAML](YAML).
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `bool` | [build_on_worker](#build_on_worker) | `false` |
-| `int` | [indent_width](#indent_width) | `2` |
-| `DataLayout` | [layout](#layout) |  |
-| `DataMapperOptions` | [mapping](#mapping) | `null` |
-| `String` | [name](#name) | `""` |
-| `int` | [quotes](#quotes) | `0` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.3 | `bool` | [build_on_worker](#build_on_worker) | `false` |
+| 0.3.3 | `int` | [indent_width](#indent_width) | `2` |
+| 0.3.3 | `DataLayout` | [layout](#layout) |  |
+| 0.3.3 | `DataMapperOptions` | [mapping](#mapping) | `null` |
+| 0.3.3 | `String` | [name](#name) | `""` |
+| 0.3.3 | `int` | [quotes](#quotes) | `0` |
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| `YAMLOptions` | [create_from_project_settings](#create_from_project_settings)() static |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.3 | `YAMLOptions` | [create_from_project_settings](#create_from_project_settings)() static |
 
 ## Property descriptions
 

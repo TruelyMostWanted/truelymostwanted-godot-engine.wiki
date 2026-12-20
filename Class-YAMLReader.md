@@ -53,17 +53,17 @@ reader->close();
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| `void` | `close()` |
-| `int` | `get_line()` |
-| `DataResult` | `get_result()` |
-| `bool` | `is_eof()` |
-| `bool` | `is_open()` |
-| `YAMLReader` | `open(path: String, options: YAMLOptions = null)` static |
-| `Array` | `read_documents()` |
-| `Variant` | `read_record()` |
-| `Array` | `read_records()` |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.0 | `void` | `close()` |
+| 0.3.0 | `int` | `get_line()` |
+| 0.3.0 | `DataResult` | `get_result()` |
+| 0.3.0 | `bool` | `is_eof()` |
+| 0.3.0 | `bool` | `is_open()` |
+| 0.3.0 | `YAMLReader` | `open(path: String, options: YAMLOptions = null)` static |
+| 0.3.0 | `Array` | `read_documents()` |
+| 0.3.0 | `Variant` | `read_record()` |
+| 0.3.0 | `Array` | `read_records()` |
 
 ## Method descriptions
 
