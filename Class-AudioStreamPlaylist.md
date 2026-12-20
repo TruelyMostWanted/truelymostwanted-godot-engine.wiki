@@ -10,28 +10,29 @@
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [fade_time](#fade_time)<br>
-&emsp;5.2\. [loop](#loop)<br>
-&emsp;5.3\. [shuffle](#shuffle)<br>
-&emsp;5.4\. [stream_count](#stream_count)<br>
-&emsp;5.5\. [streams](#streams)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [add_stream](#add_stream)<br>
-&emsp;6.2\. [find_stream](#find_stream)<br>
-&emsp;6.3\. [get_bpm](#get_bpm)<br>
-&emsp;6.4\. [get_list_stream](#get_list_stream)<br>
-&emsp;6.5\. [get_stream_index_at](#get_stream_index_at)<br>
-&emsp;6.6\. [get_stream_length](#get_stream_length)<br>
-&emsp;6.7\. [get_stream_name](#get_stream_name)<br>
-&emsp;6.8\. [get_stream_start_time](#get_stream_start_time)<br>
-&emsp;6.9\. [insert_stream](#insert_stream)<br>
-&emsp;6.10\. [move_stream](#move_stream)<br>
-&emsp;6.11\. [remove_stream](#remove_stream)<br>
-&emsp;6.12\. [set_list_stream](#set_list_stream)
+2\. [Planned changes](#planned-changes)<br>
+3\. [Tutorials](#tutorials)<br>
+4\. [Properties](#properties)<br>
+5\. [Methods](#methods)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [fade_time](#fade_time)<br>
+&emsp;6.2\. [loop](#loop)<br>
+&emsp;6.3\. [shuffle](#shuffle)<br>
+&emsp;6.4\. [stream_count](#stream_count)<br>
+&emsp;6.5\. [streams](#streams)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [add_stream](#add_stream)<br>
+&emsp;7.2\. [find_stream](#find_stream)<br>
+&emsp;7.3\. [get_bpm](#get_bpm)<br>
+&emsp;7.4\. [get_list_stream](#get_list_stream)<br>
+&emsp;7.5\. [get_stream_index_at](#get_stream_index_at)<br>
+&emsp;7.6\. [get_stream_length](#get_stream_length)<br>
+&emsp;7.7\. [get_stream_name](#get_stream_name)<br>
+&emsp;7.8\. [get_stream_start_time](#get_stream_start_time)<br>
+&emsp;7.9\. [insert_stream](#insert_stream)<br>
+&emsp;7.10\. [move_stream](#move_stream)<br>
+&emsp;7.11\. [remove_stream](#remove_stream)<br>
+&emsp;7.12\. [set_list_stream](#set_list_stream)
 <!-- /toc -->
 
 ## Description
@@ -80,6 +81,36 @@ UtilityFunctions::print(playlist->get_stream_name(0)); // Prints "title"
 player->set_stream(playlist);
 player->play();
 ```
+
+## Planned changes
+
+> **Status:** 🟡 Planned · Contract: [#1343](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1343) · Version: 0.4.0
+
+The tracks of a playlist can flow into each other. The player looks for an [AudioStreamTransition](Class-AudioStreamTransition) between two tracks, in its own list and in the list of the project, in the order of [`transition_to()`](Class-AudioStreamPlayer#planned-changes). No name is new. Guide: [Stream transitions](Stream-Transitions).
+
+| Transition found | Old track | Next track |
+|---|---|---|
+| `MODE_CROSSFADE` | fades out in its last `fade_out_duration` seconds | starts at the beginning of that fade |
+| `MODE_FADE_OUT_IN` | fades out in its last `fade_out_duration` seconds | starts when the old one ends, and fades in |
+| `MODE_CUT` | plays to its end, without `fade_time` | starts then, at full volume |
+| none | as before, with `fade_time` | as before |
+
+- **Short tracks:** each fade takes at most half of the shorter of the two tracks. So at most two tracks sound together.
+- **Length:** the end of a track is `get_stream_length()`. A track with a loop of its own is played once, as before. A track without a known length, such as an `AudioStreamInteractive`, has no transition.
+- **Shuffle and loop:** the change from the last to the first track works like every other. Without `loop`, the last track just ends.
+- **The same track again:** it goes on as before, without a transition.
+- **`track_changed`:** comes when the next track starts to sound. The track information of the player then belongs to the next track.
+- **Other signals:** `stream_changed` and `fade_finished` do not come between tracks, and `is_fading()` stays `false`.
+- **Times:** `get_length()`, `get_stream_start_time()` and `get_stream_index_at()` stay as they are, without overlap. At a crossfade, the position in the playlist jumps forward by the overlap.
+- **Seek:** it ends a running change. In the last seconds of a track, the fade takes the time that is left.
+- **Edited while it plays:** transitions and lists are read when the playlist starts. Later edits count from its next start on.
+- **Other players of a playlist:** `AudioMixerServer` and playlists inside another stream use `fade_time`, as before.
+
+| Question | Decision |
+|---|---|
+| May the next song start before the old one ends? | Yes, but only if a transition was found. (decided by me, 2026-12-20) |
+| Why do the start times not get shorter? | The playlist does not know the list of its player. And `seek()` would mean another place for each player. (decided by the agent, 2026-12-20) |
+| Why is a fade cut to half of the shorter track? | Otherwise a third song could start while two still sound. (decided by the agent, 2026-12-20) |
 
 ## Tutorials
 

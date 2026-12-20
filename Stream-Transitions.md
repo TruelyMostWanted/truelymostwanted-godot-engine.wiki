@@ -2,7 +2,7 @@
 
 > **Status:** 🟡 Planned · Docs: [#1345](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1345) · Version: 0.4.0
 
-An `AudioStreamTransition` says how one stream turns into the next: at once, both together, or one after the other. This page uses it for an arena, where calm music turns into fight music. Every name is explained in [[Class-AudioStreamTransition]] and [[Class-AudioStreamPlayer]].
+An `AudioStreamTransition` says how one stream turns into the next: at once, both together, or one after the other. This page uses it for an arena, where calm music turns into fight music. Then it puts all transitions of the game into one list, which also works for playlists. Every name is explained in [[Class-AudioStreamTransition]], [[Class-AudioStreamTransitionRule]], [[Class-AudioStreamTransitionList]] and [[Class-AudioStreamPlayer]].
 
 <!-- toc -->
 **Contents**
@@ -15,12 +15,14 @@ An `AudioStreamTransition` says how one stream turns into the next: at once, bot
 &emsp;4.2\. [2. Start the fight music](#2-start-the-fight-music)<br>
 &emsp;4.3\. [3. Let the first drum hit through](#3-let-the-first-drum-hit-through)<br>
 &emsp;4.4\. [4. Change without a file](#4-change-without-a-file)<br>
-&emsp;4.5\. [5. Know when it is done](#5-know-when-it-is-done)<br>
-&emsp;4.6\. [6. Keep the music when the scene changes](#6-keep-the-music-when-the-scene-changes)<br>
-&emsp;4.7\. [7. Change a sound at a place](#7-change-a-sound-at-a-place)<br>
-&emsp;4.8\. [8. Pause and stop](#8-pause-and-stop)<br>
-&emsp;4.9\. [When something goes wrong](#when-something-goes-wrong)<br>
-&emsp;4.10\. [C++ (GDExtension)](#c-gdextension)<br>
+&emsp;4.5\. [5. One list for the whole game](#5-one-list-for-the-whole-game)<br>
+&emsp;4.6\. [6. Let the songs of a playlist flow into each other](#6-let-the-songs-of-a-playlist-flow-into-each-other)<br>
+&emsp;4.7\. [7. Know when it is done](#7-know-when-it-is-done)<br>
+&emsp;4.8\. [8. Keep the music when the scene changes](#8-keep-the-music-when-the-scene-changes)<br>
+&emsp;4.9\. [9. Change a sound at a place](#9-change-a-sound-at-a-place)<br>
+&emsp;4.10\. [10. Pause and stop](#10-pause-and-stop)<br>
+&emsp;4.11\. [When something goes wrong](#when-something-goes-wrong)<br>
+&emsp;4.12\. [C++ (GDExtension)](#c-gdextension)<br>
 5\. [Example](#example)<br>
 6\. [Further](#further)<br>
 7\. [Measurements](#measurements)
@@ -34,7 +36,8 @@ An `AudioStreamTransition` says how one stream turns into the next: at once, bot
 | One crossfade with a fixed time | `crossfade_to()`, see [[Audio-Player-Fades-And-Playlists]] |
 | A change on the next beat or bar, or with a sound in between | `AudioStreamInteractive` |
 | Drums that join the same piece of music | `AudioStreamSynchronized`, because its layers stay exactly together |
-| Songs one after another | `AudioStreamPlaylist` with its `fade_time` |
+| The same changes everywhere in the game | One `AudioStreamTransitionList` in the project settings |
+| Songs one after another | `AudioStreamPlaylist`. It uses the same list, or its `fade_time` |
 | A queue, or music that gets quieter while somebody speaks | [[Audio-Mixer]] |
 
 ## Where you see it
@@ -62,6 +65,24 @@ fade_in_duration = 2.0
 ```
 
 `mode = 2` means fade out, then in. `fade_out_duration` is not in the file, because it has its default of 1 second.
+
+A list names the songs and their transitions. It keeps only the files of the songs, so it loads no music:
+
+```
+[gd_resource type="AudioStreamTransitionList" format=3]
+
+[ext_resource type="AudioStreamTransition" path="res://music/to_fight.tres" id="1"]
+[ext_resource type="AudioStreamTransition" path="res://music/gentle.tres" id="2"]
+
+[sub_resource type="AudioStreamTransitionRule" id="rule_1"]
+from_path = "uid://bq2c4calm0x1"
+to_path = "uid://dk7w3fight0y"
+transition = ExtResource("1")
+
+[resource]
+rules = Array[AudioStreamTransitionRule]([SubResource("rule_1")])
+default_transition = ExtResource("2")
+```
 
 ## Use it
 
@@ -182,7 +203,7 @@ Two versions of the same piece get louder in the middle of a crossfade. Set **Cu
 
 ### 4. Change without a file
 
-Without a transition it is a crossfade of one second:
+If your game has no list yet (step 5), a call without a transition is a crossfade of one second:
 
 **GDScript**
 ```gdscript
@@ -228,7 +249,135 @@ void Arena::_on_boss_defeated() {
 }
 ```
 
-### 5. Know when it is done
+### 5. One list for the whole game
+
+Until now, the arena chose the transition itself. With one list, the game knows how every two songs change, and the scripts only say which music comes next.
+
+1. Create a resource `AudioStreamTransitionList` and save it as `res://music/transitions.tres`.
+2. Choose a **Default Transition**, for example a slow crossfade `gentle.tres`. It is used for all songs without a rule.
+3. Press **Add Rule**. Drop `calm.ogg` on the left side, `fight.ogg` on the right side and `to_fight.tres` below them.
+4. Press **Add Rule** again for the end of a fight. Leave the left side at **Any stream**, and drop `victory.ogg` on the right side and `cut.tres` below.
+
+![Sketch of the inspector of AudioStreamTransitionList: a list with three rules, a list with marked rules, an empty list](images/Stream-Transitions/inspector-list.png)
+
+5. Open **Project > Project Settings > Audio > Transitions** and choose the file as **Default List**.
+
+![Sketch of the project setting and of an audio player, each with and without a list](images/Stream-Transitions/setting-and-player.png)
+
+Now every player uses the list, and the arena needs no transition of its own:
+
+**GDScript**
+```gdscript
+music.transition_to(fight) # Finds the rule from calm to fight.
+music.transition_to(victory) # Finds the rule from any stream to victory.
+```
+
+**C#**
+```csharp
+Music.TransitionTo(stream: Fight); // Finds the rule from calm to fight.
+Music.TransitionTo(stream: Victory); // Finds the rule from any stream to victory.
+```
+
+**C++ (GDExtension)**
+```cpp
+music->call("transition_to", fight); // Finds the rule from calm to fight.
+music->call("transition_to", victory); // Finds the rule from any stream to victory.
+```
+
+The first one found is used:
+
+| Step | Where |
+|---|---|
+| 1 | The transition in the call |
+| 2 | A rule in the list of the player |
+| 3 | A rule in the list of the project |
+| 4 | **Default Transition** of the player's list |
+| 5 | **Default Transition** of the project's list |
+| 6 | A crossfade of one second, or the `fade_time` of a playlist |
+
+A radio in the game can have a list of its own. Choose it at the player as **Transitions**, or set it in a script:
+
+**GDScript**
+```gdscript
+$Radio.transitions = preload("res://music/radio_transitions.tres")
+```
+
+**C#**
+```csharp
+var radioTransitions = GD.Load<AudioStreamTransitionList>(path: "res://music/radio_transitions.tres");
+GetNode<AudioStreamPlayer2D>(path: "Radio").Transitions = radioTransitions;
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<Resource> radio_transitions = ResourceLoader::get_singleton()->load("res://music/radio_transitions.tres");
+get_node<AudioStreamPlayer2D>("Radio")->set("transitions", radio_transitions);
+```
+
+### 6. Let the songs of a playlist flow into each other
+
+A playlist needs nothing new. Its player looks into the same lists for every two songs that follow each other:
+
+**GDScript**
+```gdscript
+func _ready() -> void:
+	var playlist := AudioStreamPlaylist.new()
+	playlist.add_stream(preload("res://music/forest.ogg"))
+	playlist.add_stream(preload("res://music/river.ogg"))
+	music.track_changed.connect(_on_track_changed)
+	music.stream = playlist
+	music.play()
+
+func _on_track_changed(_index: int, stream: AudioStream) -> void:
+	$NowPlaying.text = stream.resource_path.get_file()
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    var playlist = new AudioStreamPlaylist();
+    playlist.AddStream(stream: GD.Load<AudioStream>(path: "res://music/forest.ogg"));
+    playlist.AddStream(stream: GD.Load<AudioStream>(path: "res://music/river.ogg"));
+    Music.TrackChanged += OnTrackChanged;
+    Music.Stream = playlist;
+    Music.Play();
+}
+
+private void OnTrackChanged(long index, AudioStream stream)
+{
+    GetNode<Label>(path: "NowPlaying").Text = stream.ResourcePath.GetFile();
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+// Also needs <godot_cpp/classes/audio_stream_playlist.hpp> and <godot_cpp/classes/label.hpp>.
+void Level::_ready() {
+	ResourceLoader *loader = ResourceLoader::get_singleton();
+	Ref<AudioStreamPlaylist> playlist;
+	playlist.instantiate();
+	playlist->call("add_stream", loader->load("res://music/forest.ogg"));
+	playlist->call("add_stream", loader->load("res://music/river.ogg"));
+	music->connect("track_changed", callable_mp(this, &Level::_on_track_changed));
+	music->set_stream(playlist);
+	music->play();
+}
+
+void Level::_on_track_changed(int p_index, const Ref<AudioStream> &p_stream) {
+	get_node<Label>("NowPlaying")->set_text(p_stream->get_path().get_file());
+}
+```
+
+With a crossfade, the next song starts before the old one ends. The old one is silent exactly at its end:
+
+![Sketch of six cases at the end of a song: crossfade, fade out and in, cut, no transition found, a very short song, a paused game](images/Stream-Transitions/playlist-tracks.png)
+
+- `track_changed` comes when the next song starts to sound, not when the old one ends.
+- A fade takes at most half of the shorter song.
+- If you change the list while the playlist plays, the change counts from its next start on.
+
+### 7. Know when it is done
 
 `stream_changed` comes when the new stream starts, `fade_finished` when it is at full volume:
 
@@ -282,7 +431,7 @@ void Arena::_on_fade_finished() {
 
 If the stream plays already at full volume, nothing changes and no signal comes. So open the gate in the signal, and do not wait for it with `await`.
 
-### 6. Keep the music when the scene changes
+### 8. Keep the music when the scene changes
 
 A player in the scene goes away with the scene. A global player stays:
 
@@ -314,7 +463,7 @@ void Level::_ready() {
 
 Write this in every level. If the next level wants the same music, it simply goes on. See [[Controlling-All-Audio-Players]].
 
-### 7. Change a sound at a place
+### 9. Change a sound at a place
 
 `AudioStreamPlayer2D` and `AudioStreamPlayer3D` have the same call. A radio in the level turns from music to news, and both come from the radio:
 
@@ -334,9 +483,9 @@ radio.TransitionTo(stream: News, transition: GD.Load<AudioStreamTransition>(path
 get_node<AudioStreamPlayer2D>("Radio")->call("transition_to", news, to_calm);
 ```
 
-### 8. Pause and stop
+### 10. Pause and stop
 
-In a paused game, both streams and the change stand still. Afterwards they go on where they stopped. A global player goes on in the pause, unless you change its `process_mode`.
+With `get_tree().paused = true`, both streams and the change stand still. Afterwards they go on from the same point: position, volume and a stream that waits. The same counts for `stream_paused` and for the songs of a playlist. A player with `process_mode` **Always** is not paused, and neither is a global player, unless you change its `process_mode`.
 
 `stop()` ends everything at once. `fade_out()` goes to silence, and a stream that was waiting does not start any more.
 
@@ -346,13 +495,17 @@ In a paused game, both streams and the change stand still. Afterwards they go on
 |---|---|
 | "Cannot change to a null stream; use fade_out() to fade to silence." | No stream is chosen in the inspector. The old one plays on. |
 | "The fade out cannot take a negative time: -1 s. Nothing changed." | A time below 0. The old value stays. |
+| The wrong transition is used | A closer rule fits, or the list of the player comes first. A rule for both songs always wins over **Any stream**. |
+| A yellow line at a rule | The rule is never used. The line says why, for example a missing file. |
+| One error about the list of the project | The file in the project settings is missing or is no list. Everything sounds as without a list. |
+| The next song of a playlist starts too early | A crossfade overlaps. Take **Fade Out In** for these songs. |
 | The new music never comes | Something called `play()` or `stop()` during the fade out. `transition_to()` starts the stream itself. |
 | The music gets louder in the middle | Two versions of the same piece. Take the linear curve. |
 | The music sounds hollow in the middle | The same instruments play twice. Take `AudioStreamSynchronized` or a fade out and in. |
 
 ### C++ (GDExtension)
 
-The C++ examples above use `call()` and `set()`. godot-cpp knows `AudioStreamTransition` and `transition_to()` by name only if you regenerate `extension_api.json` with this engine. Register `Arena` in your extension like any other class.
+The C++ examples above use `call()` and `set()`. godot-cpp knows `AudioStreamTransition`, `AudioStreamTransitionList`, `add_stream()` and `transition_to()` by name only if you regenerate `extension_api.json` with this engine. Register `Arena` in your extension like any other class.
 
 <!-- chapter 3: embed of the C++ example -->
 
@@ -367,7 +520,8 @@ The arena of this page with calm, fight and boss music, in GDScript and in C#.
 - Works on Windows, Linux, macOS, Android, iOS and the web, also without threads. On the web, sounds played as samples get one volume step per frame, so times below 0.05 seconds can sound stepped. Sound starts there after the first click.
 - The fades follow the speed of the game, like `fade_in()`. In slow motion they take longer.
 - Equal loudness counts for a change that starts at full volume, with the same time for both fades.
-- `AudioMixerServer` and `AudioStreamPlaylist` have their own fades and do not use these files.
+- `AudioMixerServer` has its own fades and does not use these files, also for a playlist that it plays.
+- A stream that a script makes has no file. Only **Any stream** and **Default Transition** fit it.
 - Related: [[Audio-Player-Fades-And-Playlists]], [[Controlling-All-Audio-Players]], [[Audio-Mixer]]
 - Issue: [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952)
 

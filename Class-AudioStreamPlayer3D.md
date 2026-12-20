@@ -109,22 +109,41 @@ music->fade_in(2.0f);
 
 > **Status:** 🟡 Planned · Contract: [#1343](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1343) · Version: 0.4.0
 
-The player can change to another stream as an [AudioStreamTransition](Class-AudioStreamTransition) describes it. `play()`, `crossfade_to()` and all other members stay as they are. Guide: [Stream transitions](Stream-Transitions).
+The player can change to another stream as an [AudioStreamTransition](Class-AudioStreamTransition) describes it. It finds the transition in its own list or in the list of the project. The tracks of an [AudioStreamPlaylist](Class-AudioStreamPlaylist#planned-changes) use the same lists. `play()`, `crossfade_to()` and all other members stay as they are. Guide: [Stream transitions](Stream-Transitions).
+
+| Type | Name | Default |
+|---|---|---|
+| `AudioStreamTransitionList` | transitions | `null` |
 
 | Return | Signature |
 |---|---|
 | `void` | transition_to(stream: `AudioStream`, transition: `AudioStreamTransition` = null) |
 
+`AudioStreamTransitionList` **transitions** = `null`
+- `void set_transitions(value: AudioStreamTransitionList)`
+- `AudioStreamTransitionList get_transitions()`
+
+The own list of this player. It is asked before the list of the project setting [`audio/transitions/default_list`](Class-AudioStreamTransitionList#description). A new list counts for the next change. A playlist that already plays uses it from its next start on. On invalid input: `null` means that only the list of the project is asked.
+
 `void` **transition_to**(stream: `AudioStream`, transition: `AudioStreamTransition` = null)
 
-Changes from the stream that plays to `stream`. With `null` as `transition` it is a crossfade of one second. Both streams keep the place, the distance and the bus of the area.
+Changes from the stream that plays to `stream`. With `null` as `transition`, the first of these is used:
 
-- **Nothing plays:** the new stream starts at once. It fades in, or starts at full volume with `MODE_CUT`.
+1. the rule for both streams in `transitions`
+2. the rule for both streams in the list of the project
+3. `default_transition` of `transitions`
+4. `default_transition` of the list of the project
+5. a crossfade of one second
+
+Both streams keep the place, the distance and the bus of the area.
+
+- **The old stream in a rule:** the stream that plays. If a fade out still waits for the next stream, it is the one that fades out. A playlist counts with its own file and with the track that plays.
+- **Nothing plays:** only rules without an old stream fit. The new stream starts at once. It fades in, or starts at full volume with `MODE_CUT`.
 - **The same stream again:** if `stream` plays or waits already, it goes on and does not start again. If it was fading out, it gets loud again.
 - **During another change:** everything that sounds starts from the volume it has and follows the new `transition`. With `MODE_CROSSFADE` and `MODE_CUT`, a stream that still fades out comes back where it is. With `MODE_FADE_OUT_IN`, all others get silent first.
 - **The property `stream`:** it changes when the new stream starts. With `MODE_FADE_OUT_IN`, that is after the fade out.
 - **Playing:** `playing` stays `true` during the whole change, and `playing_changed` is not emitted. It is emitted as usual if nothing played before.
-- **Paused:** while the player is paused, both streams and the change stand still. A change that starts then waits until the player goes on.
+- **Paused:** with `stream_paused` or a paused game, both streams and the change stand still. Afterwards position, volume and a waiting stream go on from the same point. A change that starts in the pause waits until the player goes on. A player with `process_mode` Always is not paused.
 - **Other calls:** `play()`, `stop()`, `fade_in()`, `fade_out()`, `crossfade_to()` and setting `stream` drop a stream that waits. `seek()` keeps the change.
 - **The old stream ends early:** the new one starts at once. `finished` is not emitted for the old one.
 - **Signals:** `stream_changed` when the new stream starts, `fade_finished` when it is at full volume, also after a cut. If nothing has to change, there is no signal. `is_fading()` is `true` until the old stream is silent too.
@@ -133,18 +152,23 @@ On invalid input: `null` as `stream`, or a player outside the scene tree, gives 
 
 **GDScript**
 ```gdscript
-$Waterfall.transition_to(frozen, to_frozen)
+$Waterfall.transition_to(frozen) # Asks the lists.
+$Waterfall.transition_to(frozen, to_frozen) # Uses to_frozen.
 ```
 
 **C#**
 ```csharp
-GetNode<AudioStreamPlayer3D>(path: "Waterfall").TransitionTo(stream: frozen, transition: toFrozen);
+var player = GetNode<AudioStreamPlayer3D>(path: "Waterfall");
+player.TransitionTo(stream: frozen); // Asks the lists.
+player.TransitionTo(stream: frozen, transition: toFrozen); // Uses toFrozen.
 ```
 
 | Question | Decision |
 |---|---|
 | Why does the same stream not start again, as with `crossfade_to()`? | Two enemies enter the arena, and both call it. To start again, call `play()`. (decided by the agent, 2026-12-20) |
-| Why no property for the transition? | Most sounds never change their stream. The place that calls it knows which change fits. (decided by the agent, 2026-12-20) |
+| Why does the rule of the project win over `default_transition` of the player? | A rule was written for these two songs, the other one for all. (decided by me, 2026-12-20) |
+| Does `play()` use a list? | No. It starts at once, as before. (decided by me, 2026-12-20) |
+| Why `transitions` and not `transition_list`? | The type says already that it is a list. (decided by the agent, 2026-12-20) |
 
 ## Tutorials
 

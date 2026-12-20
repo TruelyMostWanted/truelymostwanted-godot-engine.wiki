@@ -26,17 +26,18 @@ Describes how an audio player changes from one stream to the next.
 ## Responsibility
 
 - **Does:** holds the kind of the change, its two times and its curve.
-- **Does not:** know the streams or run the change (that is `transition_to()` of [AudioStreamPlayer](Class-AudioStreamPlayer#planned-changes), [AudioStreamPlayer2D](Class-AudioStreamPlayer2D#planned-changes) and [AudioStreamPlayer3D](Class-AudioStreamPlayer3D#planned-changes)), or change clips on the beat (that is [AudioStreamInteractive](https://docs.godotengine.org/en/stable/classes/class_audiostreaminteractive.html)).
-- **Used by:** the user's scripts and the three players.
+- **Does not:** know the streams (that is [AudioStreamTransitionRule](Class-AudioStreamTransitionRule)), run the change (that is `transition_to()` of [AudioStreamPlayer](Class-AudioStreamPlayer#planned-changes), [AudioStreamPlayer2D](Class-AudioStreamPlayer2D#planned-changes) and [AudioStreamPlayer3D](Class-AudioStreamPlayer3D#planned-changes)), or change clips on the beat (that is [AudioStreamInteractive](https://docs.godotengine.org/en/stable/classes/class_audiostreaminteractive.html)).
+- **Used by:** the user's scripts, rules and lists, the three players and their playlists.
 - **Data model:** [#1341](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1341), `AudioStreamTransition`
 
 ## Description
 
-Use it if music or ambience changes with the game, such as calm music that turns into fight music. Save it as a file, set it in the inspector and give it to `transition_to()`. For one crossfade with a fixed time, `crossfade_to()` of the player is enough.
+Use it if music or ambience changes with the game, such as calm music that turns into fight music. Save it as a file, set it in the inspector, and give it to `transition_to()` or to a rule of an [AudioStreamTransitionList](Class-AudioStreamTransitionList). For one crossfade with a fixed time, `crossfade_to()` of the player is enough.
 
 - **In the inspector:** a picture above the values shows the volume of both streams over time. Values that the mode does not use are hidden. They stay saved.
 - **Shared:** it does not know how far a change is. Many players can use the same file at the same time.
 - **During a change:** the player reads the values when the change starts. Later edits count from the next change on.
+- **In a playlist:** the fade out ends exactly with the old track. A crossfade therefore starts the next track early. Each fade takes at most half of the shorter track.
 - **Loudness:** two different pieces stay equally loud in the middle of a crossfade with equal power, if both times are the same.
 
 Use it on the main thread. It works the same on all platforms. On the web, sounds played as samples get one volume step per frame, so times below 0.05 seconds can sound stepped.

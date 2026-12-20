@@ -1,0 +1,137 @@
+# AudioStreamTransitionList
+
+> **Status:** 🟡 Planned · Contract: [#1343](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1343) · Version: 0.4.0
+
+**Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
+
+All transitions of a game or of one player, in one file.
+
+<!-- toc -->
+**Contents**
+
+1\. [Responsibility](#responsibility)<br>
+2\. [Description](#description)<br>
+3\. [Tutorials](#tutorials)<br>
+4\. [Properties](#properties)<br>
+5\. [Methods](#methods)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [default_transition](#default_transition)<br>
+&emsp;6.2\. [rules](#rules)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [add_rule](#add_rule)<br>
+&emsp;7.2\. [find_rule](#find_rule)<br>
+&emsp;7.3\. [remove_rule](#remove_rule)<br>
+8\. [Decisions](#decisions)
+<!-- /toc -->
+
+## Responsibility
+
+- **Does:** holds the rules and the general transition, and finds the rule for two streams.
+- **Does not:** say which streams a rule is for (that is [AudioStreamTransitionRule](Class-AudioStreamTransitionRule)), or run the change (that is `transition_to()` of [AudioStreamPlayer](Class-AudioStreamPlayer#planned-changes), [AudioStreamPlayer2D](Class-AudioStreamPlayer2D#planned-changes) and [AudioStreamPlayer3D](Class-AudioStreamPlayer3D#planned-changes)).
+- **Used by:** the project setting, the three players and their playlists, the user's scripts.
+- **Data model:** [#1341](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1341), `AudioStreamTransitionList`
+
+## Description
+
+Make one list for your game and name it in the project setting `audio/transitions/default_list`. Every player then uses it, without a script. A player that needs something else gets its own list in `transitions`.
+
+- **Order:** the rule of the player, the rule of the project, the general transition of the player, the general transition of the project. Without all of them, it sounds as without a list.
+- **Closest rule:** both streams, then only the old one, then only the new one. If two fit equally, the upper one is used.
+- **In the inspector:** one row per rule. A yellow line marks a rule that is never used.
+- **Edited while the game runs:** it counts for the next `transition_to()`. A playlist that plays reads the list at its next start.
+- **Project setting:** a `.tres` or `.res` file, empty at first. The list is loaded when the first change or playlist needs it, without the music that it names. Each export contains it. If the file is missing or is no `AudioStreamTransitionList`, there is one error, and everything works as without a list.
+
+Use it on the main thread. It works the same on all platforms.
+
+**GDScript**
+```gdscript
+func _ready() -> void:
+	var rule := AudioStreamTransitionRule.new()
+	rule.to_path = "res://music/victory.ogg"
+	rule.transition = preload("res://music/cut.tres")
+
+	var radio_transitions := AudioStreamTransitionList.new()
+	radio_transitions.default_transition = preload("res://music/gentle.tres")
+	radio_transitions.add_rule(rule)
+	$Radio.transitions = radio_transitions
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    var rule = new AudioStreamTransitionRule
+    {
+        ToPath = "res://music/victory.ogg",
+        Transition = GD.Load<AudioStreamTransition>(path: "res://music/cut.tres"),
+    };
+
+    var radioTransitions = new AudioStreamTransitionList
+    {
+        DefaultTransition = GD.Load<AudioStreamTransition>(path: "res://music/gentle.tres"),
+    };
+    radioTransitions.AddRule(rule: rule);
+    GetNode<AudioStreamPlayer>(path: "Radio").Transitions = radioTransitions;
+}
+```
+
+## Tutorials
+
+- [Stream transitions](Stream-Transitions)
+
+## Properties
+
+| Type | Name | Default |
+|---|---|---|
+| `AudioStreamTransition` | [default_transition](#default_transition) | `null` |
+| `AudioStreamTransitionRule[]` | [rules](#rules) | `[]` |
+
+## Methods
+
+| Return | Signature |
+|---|---|
+| `void` | [add_rule](#add_rule)(rule: `AudioStreamTransitionRule`) |
+| `AudioStreamTransitionRule` | [find_rule](#find_rule)(from: `AudioStream`, to: `AudioStream`) const |
+| `void` | [remove_rule](#remove_rule)(index: `int`) |
+
+## Property Descriptions
+
+### default_transition
+`AudioStreamTransition` **default_transition** = `null`
+- `void set_default_transition(value: AudioStreamTransition)`
+- `AudioStreamTransition get_default_transition()`
+
+The general transition, for two streams without a rule. On invalid input: `null` means that this list has none.
+
+### rules
+`AudioStreamTransitionRule[]` **rules** = `[]`
+- `void set_rules(value: AudioStreamTransitionRule[])`
+- `AudioStreamTransitionRule[] get_rules()`
+
+All rules. The order counts only if two rules fit equally. In a script you get a copy, so use `add_rule()` and `remove_rule()` to change the list. On invalid input: a `null` entry is kept and skipped.
+
+## Method Descriptions
+
+### add_rule
+`void` **add_rule**(rule: `AudioStreamTransitionRule`)
+
+Adds `rule` at the end. On invalid input: `null` gives an error and changes nothing.
+
+### find_rule
+`AudioStreamTransitionRule` **find_rule**(from: `AudioStream`, to: `AudioStream`) const
+
+Returns the closest rule of this list, or `null` if none fits. It does not look at `default_transition`, the list of the project or the stream that plays. While a playlist plays, a player asks for the playlist and for its current track, and takes the closer rule. On invalid input: `null` as a stream fits only an empty side.
+
+### remove_rule
+`void` **remove_rule**(index: `int`)
+
+Removes the rule at `index`. On invalid input: an index outside the list gives an error and changes nothing.
+
+## Decisions
+
+| Question | Decision | Example |
+|---|---|---|
+| Is there one list for the game or one per player? | Both. The one of the player is asked first. (decided by me, 2026-12-20) | `audio/transitions/default_list` |
+| Two songs have no rule. What is used? | The general transition. (decided by me, 2026-12-20) | `default_transition` |
+| Why does "from boss to any" win over "from any to victory"? | `AudioStreamInteractive` has the same order. For another result, add the rule from boss to victory. (decided by the agent, 2026-12-20) | `from_path = "res://music/boss.ogg"` |
+| Do videos use the same list? | No. They get their own classes. (decided by me, 2026-12-20) | `AudioStreamTransitionList` names only sounds |
