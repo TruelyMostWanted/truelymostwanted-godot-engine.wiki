@@ -421,13 +421,12 @@ A texture lies as a band along a path: an audio line, a conveyor belt or rails. 
 
 **State:** 🟡 In review · **Guide:** [City Maps](City-Maps) · **Issue:** [#936](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/936)
 
-Support for OpenStreetMap data ([data usage](https://www.openstreetmap.de/nutzen/daten/), [PBF format](https://wiki.openstreetmap.org/wiki/PBF_Format)). Also nodes (`Control`, 2D, 3D) that render a section of a map, and a way to style it (themes).
+The engine reads `.osm` and `.osm.pbf` files, and `OpenStreetMap2D` shows a part of the map in the game. A car can drive through a real town without a script for the map. The source of the data stands on the map from the start, as its license asks.
 
-**Open questions:**
-
-- Which data to read (PBF, other formats) and how much of it fits in memory, also on the web?
-- Which nodes: `Control`, 2D, 3D?
-- How is the map styled: theme items, or something else?
+- Classes: [OpenStreetMap](Class-OpenStreetMap), [OpenStreetMap2D](Class-OpenStreetMap2D), [OpenStreetMapStyle](Class-OpenStreetMapStyle), [OpenStreetMapStyleRule](Class-OpenStreetMapStyleRule)
+- Colors of roads, buildings, grass and lakes are set at the node, like theme overrides. A style changes everything else.
+- Latitude and longitude become positions in the game, and back.
+- Not part of it: 3D (later), a control to move and zoom, maps from the internet.
 
 ## GUI
 
