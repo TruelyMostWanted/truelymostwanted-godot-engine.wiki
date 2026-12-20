@@ -1,6 +1,6 @@
 # ColorTokens
 
-> **Status:** 🟡 Planned · Contract: [#1270](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1270) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1270](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1270) · Version: 0.4.0
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 

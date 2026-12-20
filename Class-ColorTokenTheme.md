@@ -1,6 +1,6 @@
 # ColorTokenTheme
 
-> **Status:** 🟡 Planned · Contract: [#1270](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1270) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1270](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1270) · Version: 0.4.0
 
 **Inherits:** [Theme](https://docs.godotengine.org/en/stable/classes/class_theme.html) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
@@ -104,7 +104,7 @@ GetTree().Root.Theme = theme;
 - `void set_built_in_links(value: bool)`
 - `bool is_built_in_links()`
 
-If `true`, the controls of the engine use the [common names](Class-ColorTokens#description): panels `surface`, text `text`, pressed buttons `accent` and so on. Items that `source` sets are left alone. If `false`, only [color_links](#color_links) are used.
+If `true`, the controls of the engine use the [common names](Class-ColorTokens#description): panels `surface`, text `text`, pressed buttons `accent` and so on. The tokens of [ToastView](Class-ToastView#theme-properties) are in its table. Items that `source` sets are left alone. If `false`, only [color_links](#color_links) are used.
 
 ### color_links
 `Dictionary[String, StringName]` **color_links** = `{}`

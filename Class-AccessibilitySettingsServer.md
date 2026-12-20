@@ -153,7 +153,7 @@ GetNode<CheckButton>(path: "Options/SpeakToasts").Toggled += on => Accessibility
 
 ### Colors of the project in high contrast
 
-> **Status:** 🟡 Planned · Contract: [#1270](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1270) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1270](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1270) · Version: 0.4.0
 
 The high contrast colors can come from the project, and the accessibility theme follows light and dark. No new names.
 

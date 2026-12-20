@@ -1,6 +1,6 @@
 # ColorTokenServer
 
-> **Status:** 🟡 Planned · Contract: [#1270](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1270) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1270](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1270) · Version: 0.4.0
 
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
@@ -140,6 +140,8 @@ Emitted at the end of a frame in which at least one color changed: by [mode](#mo
 ## Enumerations
 
 ### enum Mode
+
+In C#: `ColorTokenServer.ModeEnum`, because the property has the same name.
 
 | Constant | Value | Description |
 |---|---|---|
