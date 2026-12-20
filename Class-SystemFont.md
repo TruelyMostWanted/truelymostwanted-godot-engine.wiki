@@ -1,9 +1,10 @@
 # SystemFont
 
 > [!IMPORTANT]
-> **EXTENDED IN:** [0.2.0](Whats-New-0.2.0)<br>
+> **CREATED IN:** Godot<br>
+> **LAST UPDATED IN:** [0.2.0](Whats-New-0.2.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#365](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/365)
+> **FEATURES:** [#365](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/365)
 
 **Inherits:** [Font](https://docs.godotengine.org/en/stable/classes/class_font.html)
 

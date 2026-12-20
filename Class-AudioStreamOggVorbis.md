@@ -1,9 +1,10 @@
 # AudioStreamOggVorbis
 
 > [!IMPORTANT]
-> **EXTENDED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **CREATED IN:** Godot<br>
+> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#103](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/103)
+> **FEATURES:** [#103](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/103)
 
 **Inherits:** [AudioStream](https://docs.godotengine.org/en/stable/classes/class_audiostream.html) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 

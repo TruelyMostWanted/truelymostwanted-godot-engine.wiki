@@ -1,9 +1,10 @@
 # SubtitleLabel
 
 > [!IMPORTANT]
-> **VERSION:** [0.2.2](Whats-New-0.2.2)<br>
+> **CREATED IN:** [0.2.2](Whats-New-0.2.2)<br>
+> **LAST UPDATED IN:** [0.2.2](Whats-New-0.2.2)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#323](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/323) [#324](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/324) [!430](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/430)
+> **FEATURES:** [#323](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/323) [#324](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/324) [!430](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/430)
 
 **Inherits:** [RichTextLabel](https://docs.godotengine.org/en/stable/classes/class_richtextlabel.html) < [Control](https://docs.godotengine.org/en/stable/classes/class_control.html) < [CanvasItem](https://docs.godotengine.org/en/stable/classes/class_canvasitem.html) < [Node](Class-Node) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 

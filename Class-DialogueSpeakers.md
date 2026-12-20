@@ -1,9 +1,10 @@
 # DialogueSpeakers
 
 > [!IMPORTANT]
-> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **CREATED IN:** [0.3.0](Whats-New-0.3.0)<br>
+> **LAST UPDATED IN:** [0.3.0](Whats-New-0.3.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#483](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/483) [!496](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/496)
+> **FEATURES:** [#483](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/483) [!501](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/501) [!496](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/496)
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 

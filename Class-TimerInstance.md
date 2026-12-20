@@ -1,9 +1,10 @@
 # TimerInstance
 
 > [!IMPORTANT]
-> **VERSION:** [0.2.2](Whats-New-0.2.2)<br>
+> **CREATED IN:** [0.2.2](Whats-New-0.2.2)<br>
+> **LAST UPDATED IN:** [0.2.2](Whats-New-0.2.2)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#379](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/379) [!447](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/447)
+> **FEATURES:** [#379](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/379)
 
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 

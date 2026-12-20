@@ -1,9 +1,10 @@
 # WindowOptionButton
 
 > [!IMPORTANT]
-> **VERSION:** [0.3.1](Whats-New-0.3.1)<br>
+> **CREATED IN:** [0.3.1](Whats-New-0.3.1)<br>
+> **LAST UPDATED IN:** [0.3.1](Whats-New-0.3.1)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#500](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/500) [!774](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/774)
+> **FEATURES:** [#500](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/500) [!672](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/672) [!564](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/564)
 
 Inherits: `OptionButton`
 

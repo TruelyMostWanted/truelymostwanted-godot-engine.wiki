@@ -1,9 +1,10 @@
 # AudioStream
 
 > [!IMPORTANT]
-> **EXTENDED IN:** [0.2.0](Whats-New-0.2.0), [0.3.0](Whats-New-0.3.0), [0.3.1](Whats-New-0.3.1)<br>
+> **CREATED IN:** Godot<br>
+> **LAST UPDATED IN:** [0.2.0](Whats-New-0.2.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#363](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/363) [#322](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/322) [#505](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/505) [!506](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/506) [!778](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/778)
+> **FEATURES:** [#363](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/363) [#322](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/322) [#505](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/505) [!761](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/761) [!510](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/510) [!506](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/506)
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 

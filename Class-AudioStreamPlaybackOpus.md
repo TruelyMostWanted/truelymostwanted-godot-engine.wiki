@@ -1,9 +1,10 @@
 # AudioStreamPlaybackOpus
 
 > [!IMPORTANT]
-> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **CREATED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#195](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/195)
+> **FEATURES:** [#195](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/195)
 
 **Inherits:** [AudioStreamPlaybackResampled](https://docs.godotengine.org/en/stable/classes/class_audiostreamplaybackresampled.html) < [AudioStreamPlayback](https://docs.godotengine.org/en/stable/classes/class_audiostreamplayback.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 

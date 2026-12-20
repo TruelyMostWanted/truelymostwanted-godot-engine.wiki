@@ -1,9 +1,10 @@
 # AudioCommands
 
 > [!IMPORTANT]
-> **VERSION:** [0.2.2](Whats-New-0.2.2)<br>
+> **CREATED IN:** [0.2.2](Whats-New-0.2.2)<br>
+> **LAST UPDATED IN:** [0.2.2](Whats-New-0.2.2)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#75](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/75) [!130](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/130)
+> **FEATURES:** [#75](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/75)
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 

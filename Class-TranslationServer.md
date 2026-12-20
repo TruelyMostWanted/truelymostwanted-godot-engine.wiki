@@ -1,9 +1,10 @@
 # TranslationServer
 
 > [!IMPORTANT]
-> **EXTENDED IN:** [0.2.0](Whats-New-0.2.0)<br>
+> **CREATED IN:** Godot<br>
+> **LAST UPDATED IN:** [0.2.0](Whats-New-0.2.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#343](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/343)
+> **FEATURES:** [#343](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/343)
 
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 

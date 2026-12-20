@@ -1,9 +1,10 @@
 # AchievementsServer
 
 > [!IMPORTANT]
-> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **CREATED IN:** [0.3.0](Whats-New-0.3.0)<br>
+> **LAST UPDATED IN:** [0.3.0](Whats-New-0.3.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#638](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/638) [!657](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/657)
+> **FEATURES:** [#638](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/638) [!763](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/763)
 
 Inherits: Object
 

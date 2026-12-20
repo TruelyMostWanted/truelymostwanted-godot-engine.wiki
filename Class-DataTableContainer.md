@@ -1,9 +1,10 @@
 # DataTableContainer
 
 > [!IMPORTANT]
-> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **CREATED IN:** [0.3.0](Whats-New-0.3.0)<br>
+> **LAST UPDATED IN:** [0.3.0](Whats-New-0.3.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#527](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/527)
+> **FEATURES:** [#527](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/527)
 
 **Inherits:** [Container](https://docs.godotengine.org/en/stable/classes/class_container.html)
 

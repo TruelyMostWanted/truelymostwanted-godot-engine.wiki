@@ -1,9 +1,10 @@
 # ResourceFormatSaver
 
 > [!IMPORTANT]
-> **EXTENDED IN:** [0.2.0](Whats-New-0.2.0)<br>
+> **CREATED IN:** Godot<br>
+> **LAST UPDATED IN:** [0.2.0](Whats-New-0.2.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#367](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/367)
+> **FEATURES:** [#367](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/367)
 
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)
 

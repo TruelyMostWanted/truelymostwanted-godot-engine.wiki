@@ -1,9 +1,10 @@
 # Container separation properties
 
 > [!IMPORTANT]
-> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **CREATED IN:** [0.3.0](Whats-New-0.3.0)<br>
+> **LAST UPDATED IN:** [0.3.0](Whats-New-0.3.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#472](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/472)
+> **FEATURES:** [#472](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/472)
 
 Properties added to existing Godot containers. Each is a shortcut for the theme constant override of the same name (`Control.add_theme_constant_override`). Not saved in scenes; the override is. Guide: [Container Separation](Container-Separation).
 

@@ -1,9 +1,10 @@
 # HTTPRequest
 
 > [!IMPORTANT]
-> **EXTENDED IN:** [0.1.0](Whats-New-0.1.0), [0.3.1](Whats-New-0.3.1)<br>
+> **CREATED IN:** Godot<br>
+> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#100](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/100) [!767](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/767)
+> **FEATURES:** [#100](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/100) [!767](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/767)
 
 **Inherits:** [Node](https://docs.godotengine.org/en/stable/classes/class_node.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 

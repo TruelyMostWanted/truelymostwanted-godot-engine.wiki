@@ -1,9 +1,10 @@
 # TileSet
 
 > [!IMPORTANT]
-> **EXTENDED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **CREATED IN:** Godot<br>
+> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#228](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/228) [!232](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/232)
+> **FEATURES:** [#228](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/228) [!246](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/246) [!232](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/232)
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 

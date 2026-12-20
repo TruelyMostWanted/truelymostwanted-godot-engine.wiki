@@ -1,9 +1,10 @@
 # ResourceSaver
 
 > [!IMPORTANT]
-> **EXTENDED IN:** [0.1.0](Whats-New-0.1.0), [0.2.0](Whats-New-0.2.0), [0.3.0](Whats-New-0.3.0)<br>
+> **CREATED IN:** Godot<br>
+> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#35](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/35) [#70](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/70) [#95](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/95) and 1 more [!701](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/701)
+> **FEATURES:** [#35](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/35) [#70](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/70) [#95](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/95)
 
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 

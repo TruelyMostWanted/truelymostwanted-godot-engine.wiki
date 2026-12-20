@@ -1,9 +1,10 @@
 # AudioBusVSlider
 
 > [!IMPORTANT]
-> **VERSION:** [0.3.1](Whats-New-0.3.1)<br>
+> **CREATED IN:** [0.3.1](Whats-New-0.3.1)<br>
+> **LAST UPDATED IN:** [0.3.1](Whats-New-0.3.1)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#754](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/754) [!778](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/778)
+> **FEATURES:** [#754](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/754) [!778](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/778)
 
 Inherits: `VSlider`
 

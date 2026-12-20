@@ -1,9 +1,10 @@
 # LoadRequestObserver
 
 > [!IMPORTANT]
-> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **CREATED IN:** [0.3.0](Whats-New-0.3.0)<br>
+> **LAST UPDATED IN:** [0.3.0](Whats-New-0.3.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#490](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/490) [!511](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/511)
+> **FEATURES:** [#490](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/490) [!511](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/511)
 
 **Inherits:** [Node](https://docs.godotengine.org/en/stable/classes/class_node.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 

@@ -1,9 +1,10 @@
 # TextInsertionServer
 
 > [!IMPORTANT]
-> **VERSION:** [0.2.0](Whats-New-0.2.0)<br>
+> **CREATED IN:** [0.2.0](Whats-New-0.2.0)<br>
+> **LAST UPDATED IN:** [0.2.0](Whats-New-0.2.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#342](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/342)
+> **FEATURES:** [#342](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/342)
 
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 

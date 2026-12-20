@@ -1,9 +1,10 @@
 # LocaleOptionButton
 
 > [!IMPORTANT]
-> **VERSION:** [0.2.2](Whats-New-0.2.2)<br>
+> **CREATED IN:** [0.2.2](Whats-New-0.2.2)<br>
+> **LAST UPDATED IN:** [0.2.2](Whats-New-0.2.2)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#414](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/414) [!429](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/429)
+> **FEATURES:** [#414](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/414)
 
 **Inherits:** [OptionButton](https://docs.godotengine.org/en/stable/classes/class_optionbutton.html) < [Button](https://docs.godotengine.org/en/stable/classes/class_button.html) < [BaseButton](https://docs.godotengine.org/en/stable/classes/class_basebutton.html) < [Control](https://docs.godotengine.org/en/stable/classes/class_control.html) < [CanvasItem](https://docs.godotengine.org/en/stable/classes/class_canvasitem.html) < [Node](Class-Node) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 

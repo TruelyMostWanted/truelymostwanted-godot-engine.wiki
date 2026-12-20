@@ -1,9 +1,10 @@
 # ResourceLocalizationCatalog
 
 > [!IMPORTANT]
-> **VERSION:** [0.2.0](Whats-New-0.2.0)<br>
+> **CREATED IN:** [0.2.0](Whats-New-0.2.0)<br>
+> **LAST UPDATED IN:** [0.2.0](Whats-New-0.2.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#341](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/341)
+> **FEATURES:** [#341](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/341)
 
 **Inherits:** [LocalizationCatalog](Class-LocalizationCatalog) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 

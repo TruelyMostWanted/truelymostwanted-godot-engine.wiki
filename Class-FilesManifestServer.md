@@ -1,9 +1,10 @@
 # FilesManifestServer
 
 > [!IMPORTANT]
-> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **CREATED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#8](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/8)
+> **FEATURES:** [#8](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/8)
 
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
@@ -51,7 +52,8 @@ Registers, edits, validates, saves and watches file manifests by name.
 
 Watching (`set_watching()`) polls the folders of a manifest on the main thread every `watch_interval` seconds and emits `file_added` and `file_removed`. It needs no threads and no OS file watchers, so it works the same on all platforms, including the Web export. With a [SceneTree](https://docs.godotengine.org/en/stable/classes/class_scenetree.html), polling runs automatically; with another [MainLoop](https://docs.godotengine.org/en/stable/classes/class_mainloop.html), call `poll()` yourself.
 
-Manifests listed in `ProjectSettings.filesystem/manifests/autoload` are registered on first use of the server. All paths can use the prefixes of [PathPrefixServer](Class-PathPrefixServer). Use the server from the main thread. They are listed in the **Preloads** tab of the Project Settings; see [Startup Preloads](Startup-Preloads).
+Manifests listed in `ProjectSettings.filesystem/manifests/autoload` are registered on first use of the server. All paths can use the prefixes of [PathPrefixServer](Class-PathPrefixServer). Use the server from the main thread.
+ They are listed in the **Preloads** tab of the Project Settings; see [Startup Preloads](Startup-Preloads).
 
 **GDScript**
 ```gdscript

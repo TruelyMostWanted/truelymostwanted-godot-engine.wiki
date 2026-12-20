@@ -1,9 +1,10 @@
 # DataTable
 
 > [!IMPORTANT]
-> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **CREATED IN:** [0.3.0](Whats-New-0.3.0)<br>
+> **LAST UPDATED IN:** [0.3.0](Whats-New-0.3.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#478](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/478) [!494](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/494)
+> **FEATURES:** [#478](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/478) [!494](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/494)
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 

@@ -1,9 +1,10 @@
 # AudioStreamPlaybackPlaylist
 
 > [!IMPORTANT]
-> **EXTENDED IN:** [0.2.0](Whats-New-0.2.0)<br>
+> **CREATED IN:** Godot<br>
+> **LAST UPDATED IN:** [0.2.0](Whats-New-0.2.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#362](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/362)
+> **FEATURES:** [#362](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/362) [!730](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/730)
 
 **Inherits:** [AudioStreamPlayback](https://docs.godotengine.org/en/stable/classes/class_audiostreamplayback.html)
 

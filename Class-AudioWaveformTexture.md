@@ -1,9 +1,10 @@
 # AudioWaveformTexture
 
 > [!IMPORTANT]
-> **VERSION:** [0.3.1](Whats-New-0.3.1)<br>
+> **CREATED IN:** [0.3.1](Whats-New-0.3.1)<br>
+> **LAST UPDATED IN:** [0.3.1](Whats-New-0.3.1)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#749](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/749) [!773](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/773)
+> **FEATURES:** [#749](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/749) [!773](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/773)
 
 Inherits: `Texture2D`
 

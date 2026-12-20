@@ -1,9 +1,10 @@
 # DataTableGrid
 
 > [!IMPORTANT]
-> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **CREATED IN:** [0.3.0](Whats-New-0.3.0)<br>
+> **LAST UPDATED IN:** [0.3.0](Whats-New-0.3.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#479](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/479)
+> **FEATURES:** [#479](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/479) [!503](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/503)
 
 **Inherits:** [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)
 

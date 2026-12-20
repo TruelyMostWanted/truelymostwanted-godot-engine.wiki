@@ -1,9 +1,10 @@
 # Class Trail2D
 
 > [!IMPORTANT]
-> **VERSION:** [0.3.2](Whats-New-0.3.2)<br>
+> **CREATED IN:** [0.3.2](Whats-New-0.3.2)<br>
+> **LAST UPDATED IN:** [0.3.2](Whats-New-0.3.2)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#788](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/788) [!795](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/795)
+> **FEATURES:** [#788](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/788) [!795](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/795)
 
 Inherits: `Line2D` < `Node2D` < `CanvasItem` < `Node` < `Object`
 

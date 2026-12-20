@@ -1,9 +1,10 @@
 # FlowGraphPlayer
 
 > [!IMPORTANT]
-> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **CREATED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#256](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/256)
+> **FEATURES:** [#256](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/256)
 
 **Inherits:** [Node](https://docs.godotengine.org/en/stable/classes/class_node.html)
 

@@ -1,9 +1,10 @@
 # VideoStream
 
 > [!IMPORTANT]
-> **EXTENDED IN:** [0.2.0](Whats-New-0.2.0)<br>
+> **CREATED IN:** Godot<br>
+> **LAST UPDATED IN:** [0.2.0](Whats-New-0.2.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#322](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/322)
+> **FEATURES:** [#322](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/322)
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 

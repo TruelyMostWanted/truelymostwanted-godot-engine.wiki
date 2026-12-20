@@ -1,9 +1,10 @@
 # InputMapSettings
 
 > [!IMPORTANT]
-> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **CREATED IN:** [0.3.0](Whats-New-0.3.0)<br>
+> **LAST UPDATED IN:** [0.3.0](Whats-New-0.3.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#18](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/18)
+> **FEATURES:** [#18](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/18)
 
 **Inherits:** [Settings](Class-Settings) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
