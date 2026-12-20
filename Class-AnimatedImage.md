@@ -1,6 +1,6 @@
 # AnimatedImage
 
-> **Status:** 🟡 Planned · Contract: [#1218](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1218) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1218](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1218) · Version: 0.4.0
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
@@ -38,7 +38,7 @@ A GIF or an animated PNG with all its frames.
 - **Does:** reads a GIF or an animated PNG and gives its frames and their times.
 - **Does not:** play or show anything (that is [AnimatedImageTexture](Class-AnimatedImageTexture)), hold a single picture (that is [Image](https://docs.godotengine.org/en/stable/classes/class_image.html)), or write files.
 - **Used by:** `AnimatedImageTexture`, the importers, scripts.
-- **Data model:** [#931](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/931), the packed file and a list of frames.
+- **Data model:** [#1217](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1217), the packed file and a list of frames.
 
 ## Description
 

@@ -1,6 +1,6 @@
 # AnimatedImageTexture
 
-> **Status:** 🟡 Planned · Contract: [#1218](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1218) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Contract: [#1218](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1218) · Version: 0.4.0
 
 **Inherits:** [Texture2D](https://docs.godotengine.org/en/stable/classes/class_texture2d.html)
 
@@ -44,7 +44,7 @@ A texture that plays a GIF or an animated PNG.
 - **Does:** plays an [AnimatedImage](Class-AnimatedImage) on one texture.
 - **Does not:** read files (that is [AnimatedImage](Class-AnimatedImage)), play several named animations (that is `SpriteFrames` with `AnimatedSprite2D`), or play sound and long clips (that is [VideoStreamPlayer](Class-VideoStreamPlayer)).
 - **Used by:** every node, theme and material with a `Texture2D`, the Inspector.
-- **Data model:** [#931](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/931), the state of one player.
+- **Data model:** [#1217](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1217), the state of one player.
 
 ## Description
 

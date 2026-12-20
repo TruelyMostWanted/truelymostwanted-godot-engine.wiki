@@ -1,6 +1,6 @@
 # Animated images
 
-> **Status:** 🟡 Planned · Docs: [#1219](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1219) · Version: 0.4.0
+> **Status:** 🔵 Frozen · Docs: [#1219](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1219) · Version: 0.4.0
 
 Put a GIF or an animated PNG into your project and it moves: in menus, on sprites and in 3D. Related: [AnimatedImageTexture](Class-AnimatedImageTexture), [AnimatedImage](Class-AnimatedImage), [WebM video](WebM-Video).
 
@@ -219,7 +219,7 @@ A file on disk works the same way with `AnimatedImage.load_from_file("user://emo
 - Windows, Linux, macOS, Android, iOS and web work the same. On the web the main thread reads the frames, so keep pictures below about 480 x 270 px.
 - At most 4096 x 4096 px.
 - Lights, decals and the mouse cursor show a still frame.
-- Writing a GIF is not part of this. Issue: [#931](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/931)
+- Writing a GIF is not part of this, see [#958](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/958). Issue: [#931](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/931)
 
 ## Measurements
 
