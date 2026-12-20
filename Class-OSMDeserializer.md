@@ -7,7 +7,7 @@
 
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
-Reads OpenStreetMap files into a [GeoMap](Class-GeoMap).
+Reads OpenStreetMap files into an [OpenStreetMap](Class-OpenStreetMap).
 
 <!-- toc -->
 **Contents**
@@ -27,9 +27,9 @@ Reads OpenStreetMap files into a [GeoMap](Class-GeoMap).
 ## Responsibility
 
 - **Does:** reads `.osm` and `.osm.pbf` files, at once or in the background.
-- **Does not:** load anything from the internet, import files of the project (that is [ResourceImporterOSM](Class-ResourceImporterOSM)), or hold the result (that is [GeoMap](Class-GeoMap)).
+- **Does not:** load anything from the internet, import files of the project (that is [ResourceImporterOSM](Class-ResourceImporterOSM)), or hold the result (that is [OpenStreetMap](Class-OpenStreetMap)).
 - **Used by:** [ResourceImporterOSM](Class-ResourceImporterOSM) and the user's scripts.
-- **Data model:** no data of its own. It fills the one of [#1512](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1512), `GeoMap`.
+- **Data model:** no data of its own. It fills the one of [#1512](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1512), `OpenStreetMap`.
 
 ## Description
 
@@ -62,10 +62,10 @@ var options = new OsmOptions
     CenterLongitude = 9.5215,
     Size = new Vector2(x: 2000, y: 2000),
 };
-GeoMap city = OsmDeserializer.DeserializeFromFile(path: "user://liechtenstein.osm.pbf", options: options);
+OpenStreetMap city = OsmDeserializer.DeserializeFromFile(path: "user://liechtenstein.osm.pbf", options: options);
 if (city != null)
 {
-    GetNode<GeoMap2D>(path: "City").Map = city;
+    GetNode<OpenStreetMap2D>(path: "City").Map = city;
 }
 ```
 
@@ -91,21 +91,21 @@ Parts that are missing in the file are no error. Every file cuts through a borde
 
 | Return | Signature |
 |---|---|
-| `GeoMap` | [deserialize_from_file](#deserialize_from_file)(path: `String`, options: `OSMOptions` = `null`) static |
-| `LoadRequest` | [request_deserialize_from_file_into](#request_deserialize_from_file_into)(path: `String`, target: `GeoMap`, options: `OSMOptions` = `null`) static |
+| `OpenStreetMap` | [deserialize_from_file](#deserialize_from_file)(path: `String`, options: `OSMOptions` = `null`) static |
+| `LoadRequest` | [request_deserialize_from_file_into](#request_deserialize_from_file_into)(path: `String`, target: `OpenStreetMap`, options: `OSMOptions` = `null`) static |
 | `DataResult` | [try_deserialize_from_file](#try_deserialize_from_file)(path: `String`, options: `OSMOptions` = `null`) static |
 
 ## Method Descriptions
 
 ### deserialize_from_file
-`GeoMap` **deserialize_from_file**(path: `String`, options: `OSMOptions` = `null`) static
+`OpenStreetMap` **deserialize_from_file**(path: `String`, options: `OSMOptions` = `null`) static
 
 Reads a file and returns the map. The game waits until it is done. Without `options`, the whole file is read. On invalid input: prints the error and returns `null`.
 
 ### request_deserialize_from_file_into
-`LoadRequest` **request_deserialize_from_file_into**(path: `String`, target: `GeoMap`, options: `OSMOptions` = `null`) static
+`LoadRequest` **request_deserialize_from_file_into**(path: `String`, target: `OpenStreetMap`, options: `OSMOptions` = `null`) static
 
-Reads a file in the background and returns a running [LoadRequest](Class-LoadRequest#planned-changes), with progress and `cancel()`. `target` is filled in the last step, then `finished` comes. A [GeoMap2D](Class-GeoMap2D) that shows `target` changes by itself. On invalid input: the request fails, `get_result()` has the reason, and `target` stays as it was. Without a `target`, it fails with `ERR_INVALID_PARAMETER`.
+Reads a file in the background and returns a running [LoadRequest](Class-LoadRequest#planned-changes), with progress and `cancel()`. `target` is filled in the last step, then `finished` comes. An [OpenStreetMap2D](Class-OpenStreetMap2D) that shows `target` changes by itself. On invalid input: the request fails, `get_result()` has the reason, and `target` stays as it was. Without a `target`, it fails with `ERR_INVALID_PARAMETER`.
 
 ### try_deserialize_from_file
 `DataResult` **try_deserialize_from_file**(path: `String`, options: `OSMOptions` = `null`) static

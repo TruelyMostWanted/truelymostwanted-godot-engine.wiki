@@ -28,7 +28,7 @@ Which part of an OpenStreetMap file is read.
 ## Responsibility
 
 - **Does:** holds the center, the size and the limit for one map.
-- **Does not:** read the file (that is [OSMDeserializer](Class-OSMDeserializer)) or choose colors (that is [GeoMapStyle](Class-GeoMapStyle)).
+- **Does not:** read the file (that is [OSMDeserializer](Class-OSMDeserializer)) or choose colors (that is [OpenStreetMapStyle](Class-OpenStreetMapStyle)).
 - **Used by:** [OSMDeserializer](Class-OSMDeserializer). The import dock has the same four options.
 - **Data model:** [#1512](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1512), `OSMOptions`.
 

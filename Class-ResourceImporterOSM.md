@@ -7,7 +7,7 @@
 
 **Inherits:** [ResourceImporter](https://docs.godotengine.org/en/stable/classes/class_resourceimporter.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
-Imports an OpenStreetMap file of the project as a [GeoMap](Class-GeoMap).
+Imports an OpenStreetMap file of the project as an [OpenStreetMap](Class-OpenStreetMap).
 
 <!-- toc -->
 **Contents**
