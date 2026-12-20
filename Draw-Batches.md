@@ -30,6 +30,7 @@ A draw batch sends many shapes to the GPU together. Your drawing code stays the 
 | Many circles, rings, outlines or style boxes, or different shapes in turn | A draw batch |
 | Only filled rectangles, or only lines | Nothing, Godot joins them already |
 | Thousands of equal shapes | `MultiMesh` with `draw_multimesh()` |
+| Tens of thousands of shapes | One batch. If it gets too large, the engine splits it by itself, and the picture stays the same |
 | Shapes on a map much larger than the screen | Draw only what is visible, then a batch |
 | Many small nodes with one shape each | One node that draws them all in a batch |
 | Shapes in 3D | `ImmediateMesh` or `MultiMesh` |
