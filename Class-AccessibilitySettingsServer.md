@@ -9,6 +9,8 @@ Settings server for accessibility: UI scale, font size, color scheme, focus outl
 
 1\. [Description](#description)<br>
 2\. [Planned changes](#planned-changes)<br>
+&emsp;2.1\. [Messages read aloud](#messages-read-aloud)<br>
+&emsp;2.2\. [Colors of the project in high contrast](#colors-of-the-project-in-high-contrast)<br>
 3\. [Tutorials](#tutorials)<br>
 4\. [Methods](#methods)<br>
 5\. [Signals](#signals)<br>
@@ -124,6 +126,8 @@ public void OpenPanel()
 
 ## Planned changes
 
+### Messages read aloud
+
 > **Status:** 🟡 Planned · Contract: [#1246](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1246) · Version: 0.4.0
 
 The new value [`AccessibilitySettings.speak_toasts`](Class-AccessibilitySettings#planned-changes) gets its methods and its signal, like the other values.
@@ -145,6 +149,36 @@ $Options/SpeakToasts.toggled.connect(AccessibilitySettingsServer.set_speak_toast
 
 ```csharp
 GetNode<CheckButton>(path: "Options/SpeakToasts").Toggled += on => AccessibilitySettingsServer.SetSpeakToasts(enabled: on);
+```
+
+### Colors of the project in high contrast
+
+> **Status:** 🟡 Planned · Contract: [#1270](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1270) · Version: 0.4.0
+
+The high contrast colors can come from the project, and the accessibility theme follows light and dark. No new names.
+
+| Member | Change |
+|---|---|
+| `get_active_color_scheme()` | For `COLOR_SCHEME_HIGH_CONTRAST_DARK` and `COLOR_SCHEME_HIGH_CONTRAST_LIGHT`, a color of the same name in [ColorTokens.high_contrast_dark](Class-ColorTokens#high_contrast_dark) or [high_contrast_light](Class-ColorTokens#high_contrast_light) replaces the built-in one. `border_width` stays. A custom scheme is not changed. |
+| `get_scheme_color()` | Gives the same colors. |
+| `color_scheme_changed` | Also emitted when one of these colors changes while such a scheme is on. |
+| `get_overlay_theme()` | Is built again when the theme below it changes, for example from light to dark. Without a color scheme, a wider focus outline keeps the color of the project theme, not that of Godot's default theme. |
+
+- Without a [ColorTokens](Class-ColorTokens) resource in the project, everything is as before.
+- Outside of high contrast, use [ColorTokenServer.get_color()](Class-ColorTokenServer#get_color). It also gives the scheme colors while a scheme is on.
+
+**GDScript**
+```gdscript
+ColorTokenServer.tokens.set_color(&"surface", ColorTokens.APPEARANCE_HIGH_CONTRAST_DARK, Color("101010"))
+AccessibilitySettingsServer.set_color_scheme(AccessibilitySettingsServer.COLOR_SCHEME_HIGH_CONTRAST_DARK)
+print(AccessibilitySettingsServer.get_scheme_color(&"surface") == ColorTokenServer.get_color(&"surface"))  # true
+```
+
+**C#**
+```csharp
+ColorTokenServer.Tokens.SetColor(token: "surface", appearance: ColorTokens.Appearance.HighContrastDark, color: new Color(code: "101010"));
+AccessibilitySettingsServer.SetColorScheme(scheme: AccessibilitySettingsServer.ColorScheme.HighContrastDark);
+GD.Print(AccessibilitySettingsServer.GetSchemeColor(role: "surface") == ColorTokenServer.GetColor(token: "surface"));  // True
 ```
 
 ## Tutorials
