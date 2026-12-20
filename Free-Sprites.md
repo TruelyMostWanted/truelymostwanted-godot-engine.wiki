@@ -268,6 +268,58 @@ public:
 
 The different start times keep the army from walking in step. How fast the soldiers walk on the spot is set in their `SpriteFrames`, as for an `AnimatedSprite2D`: FPS per animation and a duration per frame.
 
+A poisoned soldier walks half as fast, and his legs move half as fast too. Call `poison()` with his place in the list, and let `_process()` use his speed:
+
+**GDScript**
+```gdscript
+# Army.gd, _process() replaces the one above
+func poison(index: int) -> void:
+	set_sprite_animation_speed(soldiers[index], 0.5)
+
+func _process(delta: float) -> void:
+	for i in positions.size():
+		positions[i].x += 40.0 * delta * placed_sprites.get_sprite_animation_speed(soldiers[i])
+	placed_sprites.set_sprite_positions(soldiers, positions)
+```
+
+**C#**
+```csharp
+// Army.cs, _Process() replaces the one above
+public void Poison(int index)
+{
+    SetSpriteAnimationSpeed(sprite: _soldiers[index], speed: 0.5);
+}
+
+public override void _Process(double delta)
+{
+    for (int i = 0; i < _positions.Length; i++)
+    {
+        double speed = PlacedSprites.GetSpriteAnimationSpeed(sprite: _soldiers[i]);
+        _positions[i].X += (float)(40.0 * delta * speed);
+    }
+    PlacedSprites.SetSpritePositions(sprites: _soldiers, positions: _positions);
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+// ArmyWalk, _process() replaces the one above
+void ArmyWalk::poison(int p_index) {
+	get_node<Node>("Army")->call("set_sprite_animation_speed", soldiers[p_index], 0.5);
+}
+
+void ArmyWalk::_process(double delta) {
+	Vector2 *write = positions.ptrw();
+	for (int i = 0; i < positions.size(); i++) {
+		double speed = army->call("get_sprite_animation_speed", soldiers[i]);
+		write[i].x += 40.0 * delta * speed;
+	}
+	army->call("set_sprite_positions", soldiers, positions);
+}
+```
+
+With `1.0` he is healthy again, with `0.0` he stands still. The picture never jumps.
+
 ### 7. Click on a soldier
 
 The front soldier under the mouse attacks. When the animation is over, he walks on:

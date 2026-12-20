@@ -39,13 +39,16 @@ Draws thousands of sprites at free positions, each sorted by Y with tiles and ot
 &emsp;8.7\. [play_sprite](#play_sprite)<br>
 &emsp;8.8\. [set_quadrant_enabled](#set_quadrant_enabled)<br>
 &emsp;8.9\. [set_quadrants_enabled](#set_quadrants_enabled)<br>
+&emsp;8.10\. [set_sprite_animation_speed](#set_sprite_animation_speed)<br>
 9\. [Decisions](#decisions)<br>
 &emsp;9.1\. [Why does the order have a limit of 1 pixel?](#why-does-the-order-have-a-limit-of-1-pixel)<br>
 &emsp;9.2\. [Is Y-sorting on at first?](#is-y-sorting-on-at-first)<br>
 &emsp;9.3\. [Who starts an animation in the game?](#who-starts-an-animation-in-the-game)<br>
-&emsp;9.4\. [What are the calls for quadrants named?](#what-are-the-calls-for-quadrants-named)<br>
-&emsp;9.5\. [Two layers show the same sprites. Do they move in step?](#two-layers-show-the-same-sprites-do-they-move-in-step)<br>
-&emsp;9.6\. [Does a large elephant get cut at the edge of a quadrant?](#does-a-large-elephant-get-cut-at-the-edge-of-a-quadrant)
+&emsp;9.4\. [Can one soldier walk slower than the others?](#can-one-soldier-walk-slower-than-the-others)<br>
+&emsp;9.5\. [Why can the speed not be negative?](#why-can-the-speed-not-be-negative)<br>
+&emsp;9.6\. [What are the calls for quadrants named?](#what-are-the-calls-for-quadrants-named)<br>
+&emsp;9.7\. [Two layers show the same sprites. Do they move in step?](#two-layers-show-the-same-sprites-do-they-move-in-step)<br>
+&emsp;9.8\. [Does a large elephant get cut at the edge of a quadrant?](#does-a-large-elephant-get-cut-at-the-edge-of-a-quadrant)
 <!-- /toc -->
 
 ## Responsibility
@@ -145,12 +148,13 @@ public partial class Trees : SpriteLayer
 | `void` | [play_sprite](#play_sprite)(sprite: `int`, animation: `StringName`) |
 | `void` | [set_quadrant_enabled](#set_quadrant_enabled)(quadrant: `Vector2i`, enabled: `bool`) |
 | `void` | [set_quadrants_enabled](#set_quadrants_enabled)(quadrants: `Rect2i`, enabled: `bool`) |
+| `void` | [set_sprite_animation_speed](#set_sprite_animation_speed)(sprite: `int`, speed: `float`) |
 
 ## Signals
 
 ### animation_finished(sprite: `int`)
 
-Emitted when an animation that plays once shows its last frame to the end. The sprite keeps this frame. Looping animations do not emit it. If several layers share the sprites, each one emits it.
+Emitted when an animation that plays once shows its last frame to the end. The sprite keeps this frame. Looping animations do not emit it. At half speed it comes after twice the time, at speed 0 not at all. If several layers share the sprites, each one emits it.
 
 ## Property Descriptions
 
@@ -252,7 +256,7 @@ Returns `true` if the quadrant is on. All are on at first. On invalid input: the
 ### play_sprite
 `void` **play_sprite**(sprite: `int`, animation: `StringName`)
 
-Starts an animation from its first frame now, on the clock of this layer. If several layers share the sprites, all show it. On invalid input: an unknown sprite or an animation that its entry does not have changes nothing, with an error.
+Starts an animation from its first frame now, on the clock of this layer. The speed of the sprite stays as it is. If several layers share the sprites, all show it. On invalid input: an unknown sprite or an animation that its entry does not have changes nothing, with an error.
 
 ### set_quadrant_enabled
 `void` **set_quadrant_enabled**(quadrant: `Vector2i`, enabled: `bool`)
@@ -263,6 +267,11 @@ Turns one quadrant on or off. On invalid input: there is none, every number may 
 `void` **set_quadrants_enabled**(quadrants: `Rect2i`, enabled: `bool`)
 
 Turns a block of quadrants on or off. `Rect2i(0, 0, 4, 4)` are 16 quadrants. On invalid input: a block without a size changes nothing. A negative size changes nothing, with an error.
+
+### set_sprite_animation_speed
+`void` **set_sprite_animation_speed**(sprite: `int`, speed: `float`)
+
+Sets how fast one sprite plays its animations, as a factor on the speed in `SpriteFrames`, like `speed_scale` of `AnimatedSprite2D`. `0.5` is half as fast. `0` lets it stand still, and it goes on from there with the next speed. The picture does not jump. If several layers share the sprites, the speed counts in all of them, but the picture can jump in a layer with another [animation_time](#animation_time). Read it with [PlacedSprites.get_sprite_animation_speed](Class-PlacedSprites#get_sprite_animation_speed). On invalid input: an unknown sprite, a negative speed, `NAN` or infinity changes nothing, with an error.
 
 ## Decisions
 
@@ -288,6 +297,22 @@ The layer, because it has the clock. `PlacedSprites` only stores when it began. 
 
 ```gdscript
 $Army.play_sprite(soldier, &"attack")
+```
+
+### Can one soldier walk slower than the others?
+
+Yes, with a factor per sprite on top of the speed in `SpriteFrames`. The layer sets it, because it needs its clock to keep the picture from jumping. (decided by me, 2026-12-20)
+
+```gdscript
+$Army.set_sprite_animation_speed(soldier, 0.5)  # poisoned
+```
+
+### Why can the speed not be negative?
+
+A sprite only stores when its animation began. Backwards, an animation that plays once would have to begin at its end, which needs a rule of its own. (decided by the agent, 2026-12-20)
+
+```gdscript
+$Army.set_sprite_animation_speed(soldier, -1.0)  # error, nothing changes
 ```
 
 ### What are the calls for quadrants named?

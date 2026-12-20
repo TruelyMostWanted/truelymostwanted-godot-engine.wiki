@@ -125,7 +125,7 @@ The size in pixels. If `x` or `y` is 0, the size of the image is used. On invali
 - `void set_sprite_frames(value: SpriteFrames)`
 - `SpriteFrames get_sprite_frames()`
 
-The animations. If it is set, `texture` is not drawn. The speed of each animation (`get_animation_speed()`, in frames per second), the duration of each frame (`get_frame_duration()`) and the loop mode (`get_animation_loop_mode()`) come from here. So it looks the same as an `AnimatedSprite2D` with `speed_scale` 1. Every value is valid.
+The animations. If it is set, `texture` is not drawn. The speed of each animation (`get_animation_speed()`, in frames per second), the duration of each frame (`get_frame_duration()`) and the loop mode (`get_animation_loop_mode()`) come from here. So it looks the same as an `AnimatedSprite2D` with `speed_scale` 1. A single sprite plays faster or slower with [SpriteLayer.set_sprite_animation_speed](Class-SpriteLayer#set_sprite_animation_speed). Every value is valid.
 
 ### texture
 `Texture2D` **texture** = `null`

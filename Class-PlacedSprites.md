@@ -27,23 +27,24 @@ The list of what stands where, for one or more [SpriteLayer](Class-SpriteLayer) 
 &emsp;8.2\. [add_sprites](#add_sprites)<br>
 &emsp;8.3\. [clear](#clear)<br>
 &emsp;8.4\. [get_sprite_animation](#get_sprite_animation)<br>
-&emsp;8.5\. [get_sprite_count](#get_sprite_count)<br>
-&emsp;8.6\. [get_sprite_entry](#get_sprite_entry)<br>
-&emsp;8.7\. [get_sprite_ids](#get_sprite_ids)<br>
-&emsp;8.8\. [get_sprite_modulate](#get_sprite_modulate)<br>
-&emsp;8.9\. [get_sprite_position](#get_sprite_position)<br>
-&emsp;8.10\. [get_sprite_start_time](#get_sprite_start_time)<br>
-&emsp;8.11\. [has_sprite](#has_sprite)<br>
-&emsp;8.12\. [is_sprite_flipped_h](#is_sprite_flipped_h)<br>
-&emsp;8.13\. [is_sprite_flipped_v](#is_sprite_flipped_v)<br>
-&emsp;8.14\. [remove_sprite](#remove_sprite)<br>
-&emsp;8.15\. [set_sprite_animation](#set_sprite_animation)<br>
-&emsp;8.16\. [set_sprite_entry](#set_sprite_entry)<br>
-&emsp;8.17\. [set_sprite_flip_h](#set_sprite_flip_h)<br>
-&emsp;8.18\. [set_sprite_flip_v](#set_sprite_flip_v)<br>
-&emsp;8.19\. [set_sprite_modulate](#set_sprite_modulate)<br>
-&emsp;8.20\. [set_sprite_position](#set_sprite_position)<br>
-&emsp;8.21\. [set_sprite_positions](#set_sprite_positions)<br>
+&emsp;8.5\. [get_sprite_animation_speed](#get_sprite_animation_speed)<br>
+&emsp;8.6\. [get_sprite_count](#get_sprite_count)<br>
+&emsp;8.7\. [get_sprite_entry](#get_sprite_entry)<br>
+&emsp;8.8\. [get_sprite_ids](#get_sprite_ids)<br>
+&emsp;8.9\. [get_sprite_modulate](#get_sprite_modulate)<br>
+&emsp;8.10\. [get_sprite_position](#get_sprite_position)<br>
+&emsp;8.11\. [get_sprite_start_time](#get_sprite_start_time)<br>
+&emsp;8.12\. [has_sprite](#has_sprite)<br>
+&emsp;8.13\. [is_sprite_flipped_h](#is_sprite_flipped_h)<br>
+&emsp;8.14\. [is_sprite_flipped_v](#is_sprite_flipped_v)<br>
+&emsp;8.15\. [remove_sprite](#remove_sprite)<br>
+&emsp;8.16\. [set_sprite_animation](#set_sprite_animation)<br>
+&emsp;8.17\. [set_sprite_entry](#set_sprite_entry)<br>
+&emsp;8.18\. [set_sprite_flip_h](#set_sprite_flip_h)<br>
+&emsp;8.19\. [set_sprite_flip_v](#set_sprite_flip_v)<br>
+&emsp;8.20\. [set_sprite_modulate](#set_sprite_modulate)<br>
+&emsp;8.21\. [set_sprite_position](#set_sprite_position)<br>
+&emsp;8.22\. [set_sprite_positions](#set_sprite_positions)<br>
 9\. [Decisions](#decisions)<br>
 &emsp;9.1\. [What is the class called?](#what-is-the-class-called)<br>
 &emsp;9.2\. [Is a number used again?](#is-a-number-used-again)<br>
@@ -53,7 +54,7 @@ The list of what stands where, for one or more [SpriteLayer](Class-SpriteLayer) 
 
 ## Responsibility
 
-- **Does:** holds each sprite with its position, entry, animation, flip and color, and tells its layers about changes.
+- **Does:** holds each sprite with its position, entry, animation, speed, flip and color, and tells its layers about changes.
 - **Does not:** know how an entry looks (that is [SpriteSet](Class-SpriteSet)), and does not draw, keep the time or hide quadrants (that is [SpriteLayer](Class-SpriteLayer)).
 - **Used by:** `SpriteLayer.placed_sprites`, the Sprite Layer dock, scripts, save games.
 - **Data model:** [#1508](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1508), `PlacedSprites`.
@@ -108,6 +109,7 @@ forest.RemoveSprite(sprite: tree);
 | `PackedInt32Array` | [add_sprites](#add_sprites)(positions: `PackedVector2Array`, entry: `int`) |
 | `void` | [clear](#clear)() |
 | `StringName` | [get_sprite_animation](#get_sprite_animation)(sprite: `int`) const |
+| `float` | [get_sprite_animation_speed](#get_sprite_animation_speed)(sprite: `int`) const |
 | `int` | [get_sprite_count](#get_sprite_count)() const |
 | `int` | [get_sprite_entry](#get_sprite_entry)(sprite: `int`) const |
 | `PackedInt32Array` | [get_sprite_ids](#get_sprite_ids)() const |
@@ -170,6 +172,11 @@ Removes all sprites. Takes no input, so nothing can be invalid.
 
 Returns the animation of a sprite, empty if it uses the one of its entry. On invalid input: an unknown sprite returns an empty name, with an error.
 
+### get_sprite_animation_speed
+`float` **get_sprite_animation_speed**(sprite: `int`) const
+
+Returns how fast the sprite plays its animation, as a factor on the speed in `SpriteFrames`. It is `1.0` for a new sprite and is set with [SpriteLayer.set_sprite_animation_speed](Class-SpriteLayer#set_sprite_animation_speed). On invalid input: an unknown sprite returns `1.0`, with an error.
+
 ### get_sprite_count
 `int` **get_sprite_count**() const
 
@@ -198,7 +205,7 @@ Returns where the sprite stands. On invalid input: an unknown sprite returns `Ve
 ### get_sprite_start_time
 `float` **get_sprite_start_time**(sprite: `int`) const
 
-Returns the time at which its animation began, see [set_sprite_animation](#set_sprite_animation). On invalid input: an unknown sprite returns `0.0`, with an error.
+Returns the time at which its animation began, see [set_sprite_animation](#set_sprite_animation). A change of the speed moves it. At speed 0 it is the time that the animation has already played. On invalid input: an unknown sprite returns `0.0`, with an error.
 
 ### has_sprite
 `bool` **has_sprite**(sprite: `int`) const
@@ -223,7 +230,7 @@ Removes a sprite. On invalid input: an unknown sprite changes nothing, with an e
 ### set_sprite_animation
 `void` **set_sprite_animation**(sprite: `int`, animation: `StringName`, start_time: `float` = 0.0)
 
-Sets the animation and the time at which it began, in seconds of [SpriteLayer.animation_time](Class-SpriteLayer#animation_time). Different times keep a forest from moving in step, negative ones are fine. In a running game, [SpriteLayer.play_sprite](Class-SpriteLayer#play_sprite) is easier. An animation that the entry does not have is stored, and the sprite plays the one of its entry. On invalid input: an unknown sprite, `NAN` or infinity changes nothing, with an error.
+Sets the animation and the time at which it began, in seconds of [SpriteLayer.animation_time](Class-SpriteLayer#animation_time). Different times keep a forest from moving in step, negative ones are fine. The speed of the sprite stays as it is. At speed 0, `start_time` is the place in the animation where the sprite stands still. In a running game, [SpriteLayer.play_sprite](Class-SpriteLayer#play_sprite) is easier. An animation that the entry does not have is stored, and the sprite plays the one of its entry. On invalid input: an unknown sprite, `NAN` or infinity changes nothing, with an error.
 
 ### set_sprite_entry
 `void` **set_sprite_entry**(sprite: `int`, entry: `int`)
