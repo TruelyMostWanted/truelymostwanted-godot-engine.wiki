@@ -432,7 +432,6 @@ A `Control` that draws data points as a line with a grid, for data in a running 
 **Open questions:**
 
 - Several lines in one chart, with a legend?
-- Other kinds such as bars or areas?
 - Issue: [#937](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/937)
 
 ### Add named color tokens with light, dark and high-contrast variants
