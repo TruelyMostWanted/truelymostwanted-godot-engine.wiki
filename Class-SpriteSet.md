@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#932](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/932)
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
@@ -28,10 +28,9 @@ The list of what a [SpriteLayer](Class-SpriteLayer) can draw.
 &emsp;8.4\. [get_entry_ids](#get_entry_ids)<br>
 &emsp;8.5\. [has_entry](#has_entry)<br>
 &emsp;8.6\. [remove_entry](#remove_entry)<br>
-9\. [Open Names](#open-names)<br>
-10\. [Decisions](#decisions)<br>
-&emsp;10.1\. [What is the class called?](#what-is-the-class-called)<br>
-&emsp;10.2\. [What happens to 300 trees when their entry is deleted?](#what-happens-to-300-trees-when-their-entry-is-deleted)
+9\. [Decisions](#decisions)<br>
+&emsp;9.1\. [What is the class called?](#what-is-the-class-called)<br>
+&emsp;9.2\. [What happens to 300 trees when their entry is deleted?](#what-happens-to-300-trees-when-their-entry-is-deleted)
 <!-- /toc -->
 
 ## Responsibility
@@ -139,15 +138,11 @@ Returns `true` if there is an entry with this number. On invalid input: there is
 
 Removes an entry. Sprites that use it stay in their list and are not drawn. On invalid input: an unknown number changes nothing, with an error.
 
-## Open Names
-
-- `SpriteSet`, the working name from my notes. Alternative: `SpriteLibrary`, like `MeshLibrary`.
-
 ## Decisions
 
 ### What is the class called?
 
-`SpriteSet`, next to `TileSet`. Both are a list of what can be drawn. (decided by the agent, 2026-12-20)
+`SpriteSet`, next to `TileSet`. Both are a list of what can be drawn. (decided by me, 2026-12-20)
 
 ```gdscript
 $Ground.tile_set = preload("res://ground.tres")

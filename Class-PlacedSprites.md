@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#932](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/932)
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
@@ -44,12 +44,11 @@ The list of what stands where, for one or more [SpriteLayer](Class-SpriteLayer) 
 &emsp;8.19\. [set_sprite_modulate](#set_sprite_modulate)<br>
 &emsp;8.20\. [set_sprite_position](#set_sprite_position)<br>
 &emsp;8.21\. [set_sprite_positions](#set_sprite_positions)<br>
-9\. [Open Names](#open-names)<br>
-10\. [Decisions](#decisions)<br>
-&emsp;10.1\. [What is the class called?](#what-is-the-class-called)<br>
-&emsp;10.2\. [Is a number used again?](#is-a-number-used-again)<br>
-&emsp;10.3\. [How do I move 5,000 soldiers?](#how-do-i-move-5000-soldiers)<br>
-&emsp;10.4\. [Can a sprite be turned or scaled?](#can-a-sprite-be-turned-or-scaled)
+9\. [Decisions](#decisions)<br>
+&emsp;9.1\. [What is the class called?](#what-is-the-class-called)<br>
+&emsp;9.2\. [Is a number used again?](#is-a-number-used-again)<br>
+&emsp;9.3\. [How do I move 5,000 soldiers?](#how-do-i-move-5000-soldiers)<br>
+&emsp;9.4\. [Can a sprite be turned or scaled?](#can-a-sprite-be-turned-or-scaled)
 <!-- /toc -->
 
 ## Responsibility
@@ -71,8 +70,8 @@ Without a layer, you can fill the list in a background thread. Once a layer in t
 
 **GDScript**
 ```gdscript
-var forest := $Trees.placed_sprites
-var oak := $Trees.sprite_set.find_entry("oak")
+var forest: PlacedSprites = $Trees.placed_sprites
+var oak: int = $Trees.sprite_set.find_entry("oak")
 
 var tree := forest.add_sprite(Vector2(320, 200), oak)
 forest.set_sprite_modulate(tree, Color.LIGHT_GREEN)
@@ -256,15 +255,11 @@ Moves a sprite. On invalid input: an unknown sprite, `NAN` or infinity changes n
 
 Moves many sprites in one call, the first sprite to the first position and so on. On invalid input: lists of different length, an unknown sprite or a wrong position moves nothing, with an error.
 
-## Open Names
-
-- `PlacedSprites`. Alternative: `SpriteLayerSprites`, closer to `TileMapCells`.
-
 ## Decisions
 
 ### What is the class called?
 
-`PlacedSprites`, because it holds the sprites that are placed. It is the counterpart of `TileMapCells`. (decided by the agent, 2026-12-20)
+`PlacedSprites`, because it holds the sprites that are placed. It is the counterpart of `TileMapCells`. (decided by me, 2026-12-20)
 
 ```gdscript
 $Trees.placed_sprites = preload("res://forest.tres")

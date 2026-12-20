@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#932](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/932)
 
 A `SpriteLayer` draws thousands of sprites at free positions. Each one stands in front of or behind tiles, nodes and other sprites, as its feet say. This page builds a forest with an army that walks through it. Every name is explained in [[Class-SpriteLayer]], [[Class-PlacedSprites]], [[Class-SpriteSet]] and [[Class-SpriteSetEntry]].
@@ -80,6 +80,7 @@ A finished sheet works too: cut it with a [`SpriteSheet`](Sprite-Sheet). This st
 2. Turn on "Y Sort Enabled" in `World` and in `Ground`. The new layer has it already.
 3. Select the layer. In the Inspector, choose "New SpriteSet" in the field "Sprite Set".
 4. Drag the images into the Sprite Layer dock. Each one becomes an entry.
+5. For the soldier, drag his `SpriteFrames` with the animations `walk` and `attack`. His entry plays in the dock.
 
 ![Sketch of the Sprite Layer dock in all states](images/Free-Sprites/dock.png)
 
@@ -92,12 +93,15 @@ Click on an entry. The Inspector shows its values, and a cross shows the point w
 - "Origin Ratio" `(0.5, 1)` is the middle of the lower edge. Most images need no change.
 - Is there a shadow below the feet? Then take `(0.5, 0.9)`.
 - For something flat that everyone walks on, such as a carpet, set "Y Sort Origin" to a negative number.
+- "Size" draws the figure larger or smaller than its image, "Material" gives it a shader.
+- "Name" is the name that `find_entry()` looks for, such as `oak`.
 
 ### 4. Place and scatter
 
-- **Place:** choose an entry and click into the 2D view. With snap, the feet jump to the grid.
+- **Place:** choose an entry and click into the 2D view. With snap, the feet jump to the grid. X and Y flip the figure.
 - **Scatter:** choose several entries with Ctrl+click, take the brush and draw. Trees and stones appear at random.
 - **Select:** drag a rectangle, then move, copy or delete.
+- **Undo:** works for every step. One stroke of the brush is one step.
 
 ![Sketch of the 2D view while placing, selecting and scattering, and with a quadrant that is off](images/Free-Sprites/viewport.png)
 
@@ -339,7 +343,7 @@ void ArmyWalk::_on_animation_finished(int p_soldier) {
 }
 ```
 
-For a selection box, take `get_sprites_in_rect()`. For "attack", turn the loop off in `SpriteFrames`, otherwise it never ends.
+`remove_sprite()` removes a soldier who has fallen, and his number is not used again. For a selection box, take `get_sprites_in_rect()`. For "attack", turn the loop off in `SpriteFrames`, otherwise it never ends.
 
 ### 8. Turn a part of the map off
 
@@ -451,7 +455,7 @@ void ArmyWalk::load_army(const Dictionary &p_data) {
 | Sprites are missing, "12 sprites use entry 2" | The entry was deleted. Add it again with the same number. |
 | Two sprites change places while one walks past the other | They stand between two pixels. Round the positions. |
 | Thousands of draw calls | The entries use different image files, see step 1. |
-| Painting in one layer changes another | They share their `PlacedSprites`. Choose "Make Unique" in the Inspector. |
+| Painting in one layer changes another | They share their `PlacedSprites`, and the dock says "Shared by 2 layers". Choose "Make Unique" in the Inspector. |
 | The whole forest is slow since soldiers walk in it | Trees and soldiers are in one layer. Give the soldiers their own. |
 | The game changed the sprites, and after a new start all is as before | That is meant. Use step 9 for a save game. |
 

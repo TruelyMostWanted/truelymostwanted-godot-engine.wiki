@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#932](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/932)
 
 **Inherits:** [Node2D](https://docs.godotengine.org/en/stable/classes/class_node2d.html) < [CanvasItem](https://docs.godotengine.org/en/stable/classes/class_canvasitem.html) < [Node](https://docs.godotengine.org/en/stable/classes/class_node.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
@@ -39,14 +39,13 @@ Draws thousands of sprites at free positions, each sorted by Y with tiles and ot
 &emsp;8.7\. [play_sprite](#play_sprite)<br>
 &emsp;8.8\. [set_quadrant_enabled](#set_quadrant_enabled)<br>
 &emsp;8.9\. [set_quadrants_enabled](#set_quadrants_enabled)<br>
-9\. [Open Names](#open-names)<br>
-10\. [Decisions](#decisions)<br>
-&emsp;10.1\. [Why does the order have a limit of 1 pixel?](#why-does-the-order-have-a-limit-of-1-pixel)<br>
-&emsp;10.2\. [Is Y-sorting on at first?](#is-y-sorting-on-at-first)<br>
-&emsp;10.3\. [Who starts an animation in the game?](#who-starts-an-animation-in-the-game)<br>
-&emsp;10.4\. [What are the calls for quadrants named?](#what-are-the-calls-for-quadrants-named)<br>
-&emsp;10.5\. [Two layers show the same sprites. Do they move in step?](#two-layers-show-the-same-sprites-do-they-move-in-step)<br>
-&emsp;10.6\. [Does a large elephant get cut at the edge of a quadrant?](#does-a-large-elephant-get-cut-at-the-edge-of-a-quadrant)
+9\. [Decisions](#decisions)<br>
+&emsp;9.1\. [Why does the order have a limit of 1 pixel?](#why-does-the-order-have-a-limit-of-1-pixel)<br>
+&emsp;9.2\. [Is Y-sorting on at first?](#is-y-sorting-on-at-first)<br>
+&emsp;9.3\. [Who starts an animation in the game?](#who-starts-an-animation-in-the-game)<br>
+&emsp;9.4\. [What are the calls for quadrants named?](#what-are-the-calls-for-quadrants-named)<br>
+&emsp;9.5\. [Two layers show the same sprites. Do they move in step?](#two-layers-show-the-same-sprites-do-they-move-in-step)<br>
+&emsp;9.6\. [Does a large elephant get cut at the edge of a quadrant?](#does-a-large-elephant-get-cut-at-the-edge-of-a-quadrant)
 <!-- /toc -->
 
 ## Responsibility
@@ -265,17 +264,11 @@ Turns one quadrant on or off. On invalid input: there is none, every number may 
 
 Turns a block of quadrants on or off. `Rect2i(0, 0, 4, 4)` are 16 quadrants. On invalid input: a block without a size changes nothing. A negative size changes nothing, with an error.
 
-## Open Names
-
-- `SpriteLayer`, the working name from my notes, next to `TileMapLayer`. Alternative: `SpriteLayer2D`.
-- `first_quadrant`. Alternative: `quadrant_rect`.
-- `set_quadrant_enabled` and the other quadrant calls. Alternative: `set_rendering_quadrant_enabled`, exactly as on `TileMapLayer`.
-
 ## Decisions
 
 ### Why does the order have a limit of 1 pixel?
 
-Sprites of one pixel row are drawn together. That makes a standing crowd of 10,000 about 10 times faster. On whole pixels the picture is the same as with nodes. (decided by the agent, 2026-12-20)
+Sprites of one pixel row are drawn together. That makes a standing crowd of 10,000 about 10 times faster. On whole pixels the picture is the same as with nodes. (decided by me, 2026-12-20)
 
 ```gdscript
 army.set_sprite_position(soldier, position.round())  # exact order
@@ -299,7 +292,7 @@ $Army.play_sprite(soldier, &"attack")
 
 ### What are the calls for quadrants named?
 
-As on `TileMapLayer`, without the word `rendering`. Tiles have quadrants for the picture and for physics, sprites only for the picture. (decided by the agent, 2026-12-20)
+As on `TileMapLayer`, without the word `rendering`. Tiles have quadrants for the picture and for physics, sprites only for the picture. (decided by me, 2026-12-20)
 
 ```gdscript
 $Ground.set_rendering_quadrant_enabled(Vector2i(1, 0), false)
