@@ -1,9 +1,10 @@
 # TileMapLayer
 
 > [!IMPORTANT]
-> **EXTENDED IN:** [0.1.0](Whats-New-0.1.0), [0.3.0](Whats-New-0.3.0), [0.3.2](Whats-New-0.3.2)<br>
+> **CREATED IN:** Godot<br>
+> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#228](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/228) [#785](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/785) [!232](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/232) [!618](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/618) [!793](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/793)
+> **FEATURES:** [#228](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/228) [#785](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/785) [!246](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/246) [!232](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/232) [!793](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/793)
 
 **Inherits:** [Node2D](https://docs.godotengine.org/en/stable/classes/class_node2d.html) < [CanvasItem](https://docs.godotengine.org/en/stable/classes/class_canvasitem.html) < [Node](https://docs.godotengine.org/en/stable/classes/class_node.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
@@ -15,33 +16,10 @@ Node for 2D tile-based maps.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Planned changes](#planned-changes)<br>
-&emsp;2.1\. [Why not `cells` as the name?](#why-not-cells-as-the-name)<br>
-&emsp;2.2\. [How do I make one layer unique in code?](#how-do-i-make-one-layer-unique-in-code)<br>
-&emsp;2.3\. [A level inherits and painted its own cells earlier. Which cells win?](#a-level-inherits-and-painted-its-own-cells-earlier-which-cells-win)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Methods](#methods)<br>
-5\. [Properties](#properties)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [debug_show_neighbors](#debug_show_neighbors)<br>
-&emsp;6.2\. [debug_show_path](#debug_show_path)<br>
-&emsp;6.3\. [disabled_physics_quadrants](#disabled_physics_quadrants)<br>
-&emsp;6.4\. [disabled_rendering_quadrants](#disabled_rendering_quadrants)<br>
-&emsp;6.5\. [shared_cells](#shared_cells)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [convert_cell_coordinates](#convert_cell_coordinates)<br>
-&emsp;7.2\. [copy_cells](#copy_cells)<br>
-&emsp;7.3\. [get_physics_quadrant_at](#get_physics_quadrant_at)<br>
-&emsp;7.4\. [get_physics_quadrant_rect](#get_physics_quadrant_rect)<br>
-&emsp;7.5\. [get_rendering_quadrant_at](#get_rendering_quadrant_at)<br>
-&emsp;7.6\. [get_rendering_quadrant_rect](#get_rendering_quadrant_rect)<br>
-&emsp;7.7\. [is_physics_quadrant_enabled](#is_physics_quadrant_enabled)<br>
-&emsp;7.8\. [is_rendering_quadrant_enabled](#is_rendering_quadrant_enabled)<br>
-&emsp;7.9\. [set_physics_quadrant_enabled](#set_physics_quadrant_enabled)<br>
-&emsp;7.10\. [set_physics_quadrants_enabled](#set_physics_quadrants_enabled)<br>
-&emsp;7.11\. [set_rendering_quadrant_enabled](#set_rendering_quadrant_enabled)<br>
-&emsp;7.12\. [set_rendering_quadrants_enabled](#set_rendering_quadrants_enabled)<br>
-8\. [Measurements](#measurements)
+2\. [Tutorials](#tutorials)<br>
+3\. [Measurements](#measurements)<br>
+4\. [Planned Changes](#planned-changes)<br>
+&emsp;4.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
 
 ## Description
@@ -52,49 +30,37 @@ It also lets you turn single rendering or physics quadrants off without touching
 
 On a Y-sorted layer, `rendering_quadrant_size` splits the rows by x into pieces of that many cells, but only while at least one rendering quadrant is disabled. Without a disabled quadrant the rows are not split, as in Godot.
 
-## Planned changes
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#786](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/786)
-
-Several layers can show the same cells. See the guide [Shared Tile Cells](Shared-Tile-Cells).
-
-Members: [shared_cells](#shared_cells), [copy_cells](#copy_cells).
-
-### Why not `cells` as the name?
-
-Scripts that extend `TileMapLayer` often have their own `cells`. They would no longer load. `shared_cells` also says what it is for. (decided by the agent, 2026-12-19)
-
-```gdscript
-extends TileMapLayer
-var cells: Array[Vector2i] = []  # still works
-```
-
-### How do I make one layer unique in code?
-
-With the same call that starts the sharing. (decided by the agent, 2026-12-19)
-
-```gdscript
-$Walls.shared_cells = $Walls.copy_cells()
-```
-
-### A level inherits and painted its own cells earlier. Which cells win?
-
-Its own. Nobody loses a map because the base level starts sharing. (decided by the agent, 2026-12-19)
-
-```
-[node name="Walls" parent="." index="1"]
-tile_map_data = PackedByteArray("AAAAAAAAAAABAAAAAAA=")
-```
-
 ## Tutorials
 
 - [Guide: TileSet-Coordinate-Axes](TileSet-Coordinate-Axes)
 - [Guide: Tile-Map-Quadrants](Tile-Map-Quadrants)
 
-## Methods
+## Measurements
+
+2000 x 2000 cells, one layer, camera on about 1 % of the map, 800 x 450 window, Windows, editor build with the Mono module, Forward+ on an NVIDIA GeForce RTX 3080, AMD Ryzen 9 9900X. Mean of 120 frames, render CPU time of the viewport. Base branch = `truely-godot-engine` at 36aefadc09, same build type.
+
+| Case | Expected | Measured |
+|---|---|---|
+| base branch (no quadrants), not Y-sorted | baseline | 3.82 ms, 4 draw calls |
+| base branch, Y-sorted | baseline | 9.22 ms, 20 draw calls |
+| not Y-sorted, all on | same as base (no overhead) | 3.96 ms |
+| not Y-sorted, off-screen off | < all on | 2.67 ms |
+| Y-sorted, size 16, all on (rows not split) | same as base | 9.08 ms, 20 draw calls |
+| Y-sorted, size 16, off-screen off (rows split) | < all on | 8.60 ms, 3 draw calls |
+| Y-sorted, size 2000, all on | same as base | 9.31 ms |
+| Y-sorted, size 2000, off-screen off | < 2 ms | 1.96 ms, 0 draw calls |
+
+Before the split was limited to layers with a disabled quadrant, a Y-sorted layer with size 16 took 50.3 ms with all quadrants on. Differences of about 1 ms between runs are noise. The expected values of my earlier runs (> 1 ms, < 0.3 ms, 9.1 ms) were estimates without a measurement of the base branch; this run measures the base branch first (same machine, same session, base build of `truely-godot-engine` without the feature). With the feature unused the cost equals the base branch. Turning quadrants off helps much less than I estimated: without Y-sort 3.96 to 2.67 ms, with Y-sort and size 16 only 9.08 to 8.60 ms (size 2000: 9.31 to 1.96 ms). The remaining time is not in the quadrants; I have not profiled it, #620 covers 2D canvas culling and Y-sorting.
+
+See the guide [Tile Map Quadrants](Tile-Map-Quadrants).
+
+## Planned Changes
+
+### Version 0.4.0
+
+Features: [#786](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/786) (Frozen). When a feature is released, its rows and texts move into the sections above.
+
+#### Methods
 
 | Version | Return | Signature |
 |---|---|---|
@@ -111,7 +77,7 @@ tile_map_data = PackedByteArray("AAAAAAAAAAABAAAAAAA=")
 | 0.4.0 | `void` | [set_rendering_quadrant_enabled](#set_rendering_quadrant_enabled)(quadrant: `Vector2i`, enabled: `bool`) |
 | 0.4.0 | `void` | [set_rendering_quadrants_enabled](#set_rendering_quadrants_enabled)(quadrants: `Rect2i`, enabled: `bool`) |
 
-## Properties
+#### Properties
 
 | Version | Type | Name |
 |---|---|---|
@@ -121,19 +87,19 @@ tile_map_data = PackedByteArray("AAAAAAAAAAABAAAAAAA=")
 | 0.4.0 | `Array[Vector2i]` | [disabled_rendering_quadrants](#disabled_rendering_quadrants) = `[]` |
 | 0.4.0 | `TileMapCells` | [shared_cells](#shared_cells) = `null` |
 
-## Property Descriptions
+#### Property Descriptions
 
-### debug_show_neighbors
+##### debug_show_neighbors
 `bool` **debug_show_neighbors** = `false` (setter `set_debug_show_neighbors`, getter `is_debug_show_neighbors`)
 
 If `true`, the TileMap editor draws the exits of each cell of this layer as arrows (open exits, green) and bars (closed exits, red) while the layer is edited, even when the Neighbors button of the path graph toolbar is off. Saved with the scene and only used in the editor. Inspector group **Debug**.
 
-### debug_show_path
+##### debug_show_path
 `bool` **debug_show_path** = `false` (setter `set_debug_show_path`, getter `is_debug_show_path`)
 
 If `true`, the TileMap editor shades the cells of this layer as a [TileMapPathGraph](Class-TileMapPathGraph) while the layer is edited, even when the path graph button of the toolbar is off: blocked cells in red, walkable cells in light green that gets deeper with the cost. Without picked options in the toolbar, the custom data layers named `blocked` (`bool`) and `cost` (`float` or `int`) of the [TileSet](Class-TileSet) are used if it has them. Saved with the scene and only used in the editor. Inspector group **Debug**.
 
-### disabled_physics_quadrants
+##### disabled_physics_quadrants
 `Array[Vector2i]` **disabled_physics_quadrants** = `[]` (setter `set_disabled_physics_quadrants`, getter `get_disabled_physics_quadrants`)
 
 The physics quadrants that are turned off, as integer quadrant coordinates, sorted. Saved in the scene and editable in the Inspector (group **Quadrants**). Changing `physics_quadrant_size` clears the list. See `set_physics_quadrant_enabled()`.
@@ -155,7 +121,7 @@ list.push_back(Vector2i(7, 7));
 ground->set("disabled_physics_quadrants", list);
 ```
 
-### disabled_rendering_quadrants
+##### disabled_rendering_quadrants
 `Array[Vector2i]` **disabled_rendering_quadrants** = `[]` (setter `set_disabled_rendering_quadrants`, getter `get_disabled_rendering_quadrants`)
 
 The rendering quadrants that are turned off, as integer quadrant coordinates, sorted. Saved in the scene and editable in the Inspector (group **Quadrants**). Changing `rendering_quadrant_size` clears the list. See `set_rendering_quadrant_enabled()`.
@@ -177,7 +143,7 @@ list.push_back(Vector2i(2, 1));
 ground->set("disabled_rendering_quadrants", list);
 ```
 
-### shared_cells
+##### shared_cells
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
@@ -215,9 +181,9 @@ walls.EraseCell(coords: new Vector2I(x: 7, y: 2));  // gone in both layers
 shadow.SharedCells = null;                          // own cells again, nothing disappears
 ```
 
-## Method Descriptions
+#### Method Descriptions
 
-### convert_cell_coordinates
+##### convert_cell_coordinates
 `void` **convert_cell_coordinates**(from_layout: `TileLayout`, from_swap_x_and_y_axis: `bool` = false, from_flip_x: `bool` = false, from_flip_y: `bool` = false)
 
 Moves every cell so the map keeps its look after `TileSet.tile_layout` or the coordinate system (`TileSet.swap_x_and_y_axis`, `TileSet.flip_x`, `TileSet.flip_y`) of `tile_set` changed. `from_layout`, `from_swap_x_and_y_axis`, `from_flip_x` and `from_flip_y` are the values the cells were painted with. See `TileSet.convert_map_coords()`.
@@ -252,7 +218,7 @@ tile_set->set_swap_x_and_y_axis(true);
 layer->convert_cell_coordinates(old_layout, old_swap, old_flip_x, old_flip_y);
 ```
 
-### copy_cells
+##### copy_cells
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
@@ -262,7 +228,7 @@ layer->convert_cell_coordinates(old_layout, old_swap, old_flip_x, old_flip_y);
 
 Returns a new [TileMapCells](Class-TileMapCells) with the cells and painted exits that this layer shows. It is not connected to any layer yet. Use it to start sharing and to make one layer unique. Takes no input, so nothing can be invalid. An empty layer gives empty cells, never `null`.
 
-### get_physics_quadrant_at
+##### get_physics_quadrant_at
 `Vector2i` **get_physics_quadrant_at**(cell: `Vector2i`) const
 
 Returns the physics quadrant that contains `cell`, using `physics_quadrant_size`. Negative cells round down.
@@ -282,7 +248,7 @@ Vector2I q = Ground.GetPhysicsQuadrantAt(cell: new Vector2I(x: 40, y: 5));
 Vector2i q = ground->call("get_physics_quadrant_at", Vector2i(40, 5));
 ```
 
-### get_physics_quadrant_rect
+##### get_physics_quadrant_rect
 `Rect2i` **get_physics_quadrant_rect**(quadrant: `Vector2i`) const
 
 Returns the cells of the physics quadrant `quadrant` as a `Rect2i`.
@@ -302,7 +268,7 @@ GD.Print(Ground.GetPhysicsQuadrantRect(quadrant: new Vector2I(x: 2, y: 0)));
 Rect2i r = ground->call("get_physics_quadrant_rect", Vector2i(2, 0));
 ```
 
-### get_rendering_quadrant_at
+##### get_rendering_quadrant_at
 `Vector2i` **get_rendering_quadrant_at**(cell: `Vector2i`) const
 
 Returns the rendering quadrant that contains `cell`, using `rendering_quadrant_size`. Negative cells round down.
@@ -322,7 +288,7 @@ Vector2I q = Ground.GetRenderingQuadrantAt(cell: new Vector2I(x: 40, y: 5));
 Vector2i q = ground->call("get_rendering_quadrant_at", Vector2i(40, 5));
 ```
 
-### get_rendering_quadrant_rect
+##### get_rendering_quadrant_rect
 `Rect2i` **get_rendering_quadrant_rect**(quadrant: `Vector2i`) const
 
 Returns the cells of the rendering quadrant `quadrant` as a `Rect2i`.
@@ -342,7 +308,7 @@ GD.Print(Ground.GetRenderingQuadrantRect(quadrant: new Vector2I(x: 2, y: 0)));
 Rect2i r = ground->call("get_rendering_quadrant_rect", Vector2i(2, 0));
 ```
 
-### is_physics_quadrant_enabled
+##### is_physics_quadrant_enabled
 `bool` **is_physics_quadrant_enabled**(quadrant: `Vector2i`) const
 
 Returns `false` if the physics quadrant `quadrant` is turned off.
@@ -362,7 +328,7 @@ GD.Print(Ground.IsPhysicsQuadrantEnabled(quadrant: new Vector2I(x: 3, y: 2)));
 bool on = ground->call("is_physics_quadrant_enabled", Vector2i(3, 2));
 ```
 
-### is_rendering_quadrant_enabled
+##### is_rendering_quadrant_enabled
 `bool` **is_rendering_quadrant_enabled**(quadrant: `Vector2i`) const
 
 Returns `false` if the rendering quadrant `quadrant` is turned off.
@@ -382,7 +348,7 @@ GD.Print(Ground.IsRenderingQuadrantEnabled(quadrant: new Vector2I(x: 3, y: 2)));
 bool on = ground->call("is_rendering_quadrant_enabled", Vector2i(3, 2));
 ```
 
-### set_physics_quadrant_enabled
+##### set_physics_quadrant_enabled
 `void` **set_physics_quadrant_enabled**(quadrant: `Vector2i`, enabled: `bool`)
 
 Turns the collision of the physics quadrant `quadrant` on or off. The bodies leave the physics space and come back without a rebuild. Cells painted into a disabled quadrant take its state. Navigation and `TileMapPathGraph` are not affected.
@@ -402,7 +368,7 @@ Ground.SetPhysicsQuadrantEnabled(quadrant: new Vector2I(x: 3, y: 2), enabled: fa
 ground->call("set_physics_quadrant_enabled", Vector2i(3, 2), false);
 ```
 
-### set_physics_quadrants_enabled
+##### set_physics_quadrants_enabled
 `void` **set_physics_quadrants_enabled**(quadrants: `Rect2i`, enabled: `bool`)
 
 Turns the physics of all quadrants inside `quadrants` (in quadrant coordinates) on or off.
@@ -422,7 +388,7 @@ Ground.SetPhysicsQuadrantsEnabled(quadrants: new Rect2I(x: 0, y: 0, width: 4, he
 ground->call("set_physics_quadrants_enabled", Rect2i(0, 0, 4, 4), false);
 ```
 
-### set_rendering_quadrant_enabled
+##### set_rendering_quadrant_enabled
 `void` **set_rendering_quadrant_enabled**(quadrant: `Vector2i`, enabled: `bool`)
 
 Turns the drawing of the rendering quadrant `quadrant` on or off. The canvas items are hidden, so the 2D renderer skips them. Cells, collision, navigation and scenes keep working. Cells painted into a disabled quadrant take its state. On a Y-sorted layer, disabling the first quadrant rebuilds the layer with rows split by x, and enabling the last one rebuilds it unsplit.
@@ -442,7 +408,7 @@ Ground.SetRenderingQuadrantEnabled(quadrant: new Vector2I(x: 3, y: 2), enabled: 
 ground->call("set_rendering_quadrant_enabled", Vector2i(3, 2), false);
 ```
 
-### set_rendering_quadrants_enabled
+##### set_rendering_quadrants_enabled
 `void` **set_rendering_quadrants_enabled**(quadrants: `Rect2i`, enabled: `bool`)
 
 Turns the drawing of all quadrants inside `quadrants` (in quadrant coordinates) on or off.
@@ -462,21 +428,36 @@ Ground.SetRenderingQuadrantsEnabled(quadrants: new Rect2I(x: 0, y: 0, width: 4, 
 ground->call("set_rendering_quadrants_enabled", Rect2i(0, 0, 4, 4), false);
 ```
 
-## Measurements
+#### Feature #786
 
-2000 x 2000 cells, one layer, camera on about 1 % of the map, 800 x 450 window, Windows, editor build with the Mono module, Forward+ on an NVIDIA GeForce RTX 3080, AMD Ryzen 9 9900X. Mean of 120 frames, render CPU time of the viewport. Base branch = `truely-godot-engine` at 36aefadc09, same build type.
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#786](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/786)
 
-| Case | Expected | Measured |
-|---|---|---|
-| base branch (no quadrants), not Y-sorted | baseline | 3.82 ms, 4 draw calls |
-| base branch, Y-sorted | baseline | 9.22 ms, 20 draw calls |
-| not Y-sorted, all on | same as base (no overhead) | 3.96 ms |
-| not Y-sorted, off-screen off | < all on | 2.67 ms |
-| Y-sorted, size 16, all on (rows not split) | same as base | 9.08 ms, 20 draw calls |
-| Y-sorted, size 16, off-screen off (rows split) | < all on | 8.60 ms, 3 draw calls |
-| Y-sorted, size 2000, all on | same as base | 9.31 ms |
-| Y-sorted, size 2000, off-screen off | < 2 ms | 1.96 ms, 0 draw calls |
+Several layers can show the same cells. See the guide [Shared Tile Cells](Shared-Tile-Cells).
 
-Before the split was limited to layers with a disabled quadrant, a Y-sorted layer with size 16 took 50.3 ms with all quadrants on. Differences of about 1 ms between runs are noise. The expected values of my earlier runs (> 1 ms, < 0.3 ms, 9.1 ms) were estimates without a measurement of the base branch; this run measures the base branch first (same machine, same session, base build of `truely-godot-engine` without the feature). With the feature unused the cost equals the base branch. Turning quadrants off helps much less than I estimated: without Y-sort 3.96 to 2.67 ms, with Y-sort and size 16 only 9.08 to 8.60 ms (size 2000: 9.31 to 1.96 ms). The remaining time is not in the quadrants; I have not profiled it, #620 covers 2D canvas culling and Y-sorting.
+Members: [shared_cells](#shared_cells), [copy_cells](#copy_cells).
 
-See the guide [Tile Map Quadrants](Tile-Map-Quadrants).
+##### Why not `cells` as the name?
+Scripts that extend `TileMapLayer` often have their own `cells`. They would no longer load. `shared_cells` also says what it is for. (decided by the agent, 2026-12-19)
+
+```gdscript
+extends TileMapLayer
+var cells: Array[Vector2i] = []  # still works
+```
+
+##### How do I make one layer unique in code?
+With the same call that starts the sharing. (decided by the agent, 2026-12-19)
+
+```gdscript
+$Walls.shared_cells = $Walls.copy_cells()
+```
+
+##### A level inherits and painted its own cells earlier. Which cells win?
+Its own. Nobody loses a map because the base level starts sharing. (decided by the agent, 2026-12-19)
+
+```
+[node name="Walls" parent="." index="1"]
+tile_map_data = PackedByteArray("AAAAAAAAAAABAAAAAAA=")
+```

@@ -57,13 +57,7 @@ A node for audio playback.
 &emsp;7.14\. [seek](#seek)<br>
 &emsp;7.15\. [stop](#stop)<br>
 8\. [Planned Changes](#planned-changes)<br>
-&emsp;8.1\. [Planned Properties](#planned-properties)<br>
-&emsp;8.2\. [Planned Methods](#planned-methods)<br>
-&emsp;8.3\. [Planned Property Descriptions](#planned-property-descriptions)<br>
-&emsp;8.4\. [Planned Method Descriptions](#planned-method-descriptions)<br>
-&emsp;8.5\. [Stream transitions](#stream-transitions)<br>
-&emsp;8.6\. [Next and previous track](#next-and-previous-track)<br>
-&emsp;8.7\. [Audio commands](#audio-commands)
+&emsp;8.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
 
 ## Description
@@ -393,15 +387,17 @@ Stops all sounds from this node.
 
 ## Planned Changes
 
-Planned for [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952) (Frozen), [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577) (Planned), [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589) (Planned). When a feature is released, its rows and texts move into the sections above.
+### Version 0.4.0
 
-### Planned Properties
+Features: [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952) (Frozen), [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577) (Planned), [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589) (Planned). When a feature is released, its rows and texts move into the sections above.
+
+#### Properties
 
 | Version | Type | Name |
 |---|---|---|
 | 0.4.0 | `AudioStreamTransitions` | [transitions](#transitions) = `null` |
 
-### Planned Methods
+#### Methods
 
 | Version | Return | Signature |
 |---|---|---|
@@ -414,9 +410,9 @@ Planned for [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-en
 | 0.4.0 | `void` | [restart_track](#restart_track)() |
 | 0.4.0 | `void` | [transition_to](#transition_to)(stream: `AudioStream`, transition: `AudioStreamTransition` = null) |
 
-### Planned Property Descriptions
+#### Property Descriptions
 
-#### transitions
+##### transitions
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
@@ -429,9 +425,9 @@ Planned for [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-en
 
 The own list of this player. It is asked before the list of the project setting [`audio/transitions/default_list`](Class-AudioStreamTransitions#description). A new list counts for the next change. A playlist that already plays uses it from its next start on. On invalid input: `null` means that only the list of the project is asked.
 
-### Planned Method Descriptions
+#### Method Descriptions
 
-#### execute
+##### execute
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
@@ -457,7 +453,7 @@ On invalid input, nothing changes:
 | "Stop All" | error that names `AudioStreamPlayerServer`, `ERR_UNAVAILABLE` |
 | The stream file is missing or is no audio | error, `ERR_FILE_NOT_FOUND` or `ERR_FILE_UNRECOGNIZED` |
 
-#### execute_commands
+##### execute_commands
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
@@ -468,7 +464,7 @@ On invalid input, nothing changes:
 
 Runs all commands in order on this player. If one fails, the others still run. Returns `OK` or the first error. `null` gives an error and `ERR_INVALID_PARAMETER`.
 
-#### finish_track
+##### finish_track
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
@@ -487,7 +483,7 @@ Ends the track that plays now. The playlist then does what it does at the end of
 
 On invalid input: a `stream` that is no playlist, a playlist without a track that can play, or a player outside the scene tree gives an error and changes nothing.
 
-#### play_next_track
+##### play_next_track
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
@@ -508,7 +504,7 @@ Goes `amount` tracks forward in the order in which they really play.
 
 On invalid input: with 0, nothing changes. A negative `amount`, a playlist without a track that can play, a `stream` that is no playlist, or a player outside the scene tree gives an error and changes nothing.
 
-#### play_previous_track
+##### play_previous_track
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
@@ -524,7 +520,7 @@ Goes `amount` tracks back. With `shuffle`, these are the tracks that were heard 
 - **While the last track fades out at the end of the list:** it gets loud again.
 - All the rest is as in `play_next_track()`, also on invalid input.
 
-#### play_track
+##### play_track
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
@@ -535,7 +531,7 @@ Goes `amount` tracks back. With `shuffle`, these are the tracks that were heard 
 
 Goes to the track at `index` of the playlist, as in [`AudioStreamPlaylist.streams`](Class-AudioStreamPlaylist#streams). If nothing plays, the playlist starts with this track. If the track at this place plays already, it goes on. With `shuffle`, the tracks of the round that were not heard yet still come. On invalid input: an index outside the list, a `stream` that is no playlist, or a player outside the scene tree gives an error and changes nothing. If the track at `index` cannot play, there is one error, and the next track comes.
 
-#### restart_track
+##### restart_track
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
@@ -552,7 +548,7 @@ Plays the track that plays now again from its start. The old sound is silent wit
 
 On invalid input: the same as in `finish_track()`.
 
-#### transition_to
+##### transition_to
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
@@ -595,7 +591,8 @@ music.TransitionTo(stream: fight); // Asks the lists.
 music.TransitionTo(stream: fight, transition: toFight); // Uses toFight.
 ```
 
-### Stream transitions
+#### Stream transitions
+
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
 > **STATUS:** 🔵 Frozen<br>
@@ -612,7 +609,7 @@ Members: [transitions](#transitions), [transition_to](#transition_to).
 | Does `play()` use a list? | No. It starts at once, as before. (decided by me, 2026-12-20) |
 | Why `transitions` and not `transition_list`? | Short, and the same word as in the type. (decided by the agent, 2026-12-20) |
 
-### Next and previous track
+#### Next and previous track
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
 > **STATUS:** 🟡 Planned<br>
@@ -672,7 +669,7 @@ music.FinishTrack(); // As at the end of the track.
 | Why does a restart not fade? | A fade of a track into itself sounds like an echo. 0.01 seconds is enough against a click. (decided by the agent, 2026-12-20) |
 | What does `finish_track()` do during a change? | The track that comes in counts as ended, as two quick calls of `play_next_track()`. (decided by the agent, 2026-12-20) |
 
-### Audio commands
+#### Audio commands
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
 > **STATUS:** 🟡 Planned<br>

@@ -1,9 +1,10 @@
 # OS
 
 > [!IMPORTANT]
-> **EXTENDED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **CREATED IN:** Godot<br>
+> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#77](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/77)
+> **FEATURES:** [#77](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/77)
 
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
@@ -16,14 +17,8 @@ Provides access to common operating system functionalities.
 
 1\. [Description](#description)<br>
 2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Method Descriptions](#method-descriptions)<br>
-&emsp;4.1\. [get_process_memory_info](#get_process_memory_info)<br>
-&emsp;4.2\. [get_process_memory_usage](#get_process_memory_usage)<br>
-5\. [Planned changes](#planned-changes)<br>
-&emsp;5.1\. [--user-dir](#--user-dir)<br>
-&emsp;5.2\. [Changed methods](#changed-methods)<br>
-&emsp;5.3\. [Decisions](#decisions)
+3\. [Planned Changes](#planned-changes)<br>
+&emsp;3.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
 
 ## Description
@@ -69,16 +64,22 @@ UtilityFunctions::print("Peak: ", String::humanize_size(int64_t(info["peak"])));
 
 - [Guide: Process-Memory](Process-Memory)
 
-## Methods
+## Planned Changes
+
+### Version 0.4.0
+
+Features: [#949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949) (Frozen). When a feature is released, its rows and texts move into the sections above.
+
+#### Methods
 
 | Version | Return | Signature |
 |---|---|---|
 | 0.4.0 | `Dictionary` | [get_process_memory_info](#get_process_memory_info)() *const* |
 | 0.4.0 | `int` | [get_process_memory_usage](#get_process_memory_usage)() *const* |
 
-## Method Descriptions
+#### Method Descriptions
 
-### get_process_memory_info
+##### get_process_memory_info
 
 `Dictionary` **get_process_memory_info**() *const*
 
@@ -95,7 +96,7 @@ Each value is `-1` if it is unknown on the current platform: `heap` on Windows a
 
 This method is slower than [get_process_memory_usage](#get_process_memory_usage) (on Linux and Android, `mallinfo()` walks the allocator arenas), so don't call it every frame.
 
-### get_process_memory_usage
+##### get_process_memory_usage
 
 `int` **get_process_memory_usage**() *const*
 
@@ -110,7 +111,7 @@ Returns the memory used by the running process in bytes, or `0` if it is unknown
 
 Unlike `get_static_memory_usage()`, it works in release builds and includes memory that the engine does not allocate itself (graphics drivers, libraries, the .NET runtime). It does not allocate, is thread-safe and takes a few microseconds.
 
-## Planned changes
+#### User-Data-Folder
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
@@ -133,8 +134,7 @@ print(OS.get_user_data_dir()) # /tmp/run_1
 GD.Print(OS.GetUserDataDir()); // /tmp/run_1
 ```
 
-### --user-dir
-
+##### --user-dir
 `--user-dir <path>`
 
 Uses this folder for everything in `user://`: files of the game, logs, shader and pipeline caches.
@@ -169,8 +169,7 @@ On invalid input, the game does not start and nothing is written. The exit code 
 
 If the folder is wrong in "Run Instances" or "Main Run Args", the editor shows the error and starts no game.
 
-### Changed methods
-
+##### Changed methods
 | Method | With `--user-dir` |
 |---|---|
 | `get_user_data_dir()` | Returns the full path of the chosen folder. |
@@ -181,8 +180,7 @@ If the folder is wrong in "Run Instances" or "Main Run Args", the editor shows t
 - `get_cmdline_args()` does not contain `--user-dir`, as with `--path` and other parameters that the engine reads at the start. [ApplicationParameterServer](Class-ApplicationParameterServer) ([#1551](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551)) contains it.
 - Without `--user-dir`, all methods work as before.
 
-### Decisions
-
+##### Decisions
 **Why does a wrong folder stop the game?** A run in the normal folder could overwrite a real save game.
 
 **Why is there no method to change the folder later?** The log and the caches are already open by then.

@@ -1,9 +1,10 @@
 # Array
 
 > [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **CREATED IN:** Godot<br>
+> **LAST UPDATED IN:** -<br>
 > **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797)
+> **FEATURES:** [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797)
 
 **Inherits:** none, `Array` is a Variant type, see [Godot's page](https://docs.godotengine.org/en/stable/classes/class_array.html)
 
@@ -15,27 +16,8 @@ The one linear type: list, stack, waiting line, heap and sorted list.
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
 3\. [Tutorials](#tutorials)<br>
-4\. [Methods](#methods)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [dequeue](#dequeue)<br>
-&emsp;5.2\. [enqueue](#enqueue)<br>
-&emsp;5.3\. [heap_peek](#heap_peek)<br>
-&emsp;5.4\. [heap_pop](#heap_pop)<br>
-&emsp;5.5\. [heap_pop_custom](#heap_pop_custom)<br>
-&emsp;5.6\. [heap_push](#heap_push)<br>
-&emsp;5.7\. [heap_push_custom](#heap_push_custom)<br>
-&emsp;5.8\. [insert_sorted](#insert_sorted)<br>
-&emsp;5.9\. [insert_sorted_custom](#insert_sorted_custom)<br>
-&emsp;5.10\. [pop_front](#pop_front)<br>
-&emsp;5.11\. [push_front](#push_front)<br>
-6\. [Decisions](#decisions)<br>
-&emsp;6.1\. [Why both `dequeue()` and `pop_front()`?](#why-both-dequeue-and-pop_front)<br>
-&emsp;6.2\. [How do I get the largest first?](#how-do-i-get-the-largest-first)<br>
-&emsp;6.3\. [How does an existing array become a heap?](#how-does-an-existing-array-become-a-heap)<br>
-&emsp;6.4\. [What happens with units that have no order?](#what-happens-with-units-that-have-no-order)<br>
-&emsp;6.5\. [Why does an empty array give `null` without an error?](#why-does-an-empty-array-give-null-without-an-error)<br>
-&emsp;6.6\. [Where does an equal value go?](#where-does-an-equal-value-go)<br>
-&emsp;6.7\. [What do the errors say?](#what-do-the-errors-say)
+4\. [Planned Changes](#planned-changes)<br>
+&emsp;4.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
 
 ## Responsibility
@@ -97,7 +79,13 @@ In C#, every call that changes a read-only array throws `InvalidOperationExcepti
 
 - [Queues and heaps with Array](Array-Queues-And-Heaps)
 
-## Methods
+## Planned Changes
+
+### Version 0.4.0
+
+Features: [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797) (Frozen). When a feature is released, its rows and texts move into the sections above.
+
+#### Methods
 
 | Version | Return | Signature |
 |---|---|---|
@@ -113,30 +101,54 @@ In C#, every call that changes a read-only array throws `InvalidOperationExcepti
 | 0.4.0 | `Variant` | [pop_front](#pop_front)() |
 | 0.4.0 | `void` | [push_front](#push_front)(value: `Variant`) |
 
-## Method Descriptions
+#### Method Descriptions
 
-### dequeue
+##### dequeue
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797)
+
 `Variant` **dequeue**()
 
 Removes the first element and returns it. The others are not moved, so a long line is as fast as a short one. The same as `pop_front()`, with the name that fits [enqueue](#enqueue). Returns `null` without an error if the array is empty. On invalid input: a read-only array shows an error, stays as it is and returns `null`.
 
 In C#: `Dequeue()`. `Array<T>` gives `default` if it is empty, for `int` that is 0, so check `Count` first.
 
-### enqueue
+##### enqueue
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797)
+
 `void` **enqueue**(value: `Variant`)
 
 Adds `value` at the end of the line. The same as `push_back()`, with the name that fits [dequeue](#dequeue). On invalid input: an error and no change if the array is read-only or `value` has the wrong type for a typed array.
 
 In C#: `Enqueue(value)`.
 
-### heap_peek
+##### heap_peek
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797)
+
 `Variant` **heap_peek**() const
 
 Returns the first element of the heap, which is the smallest, and leaves it there. Returns `null` without an error if the array is empty. It also works on a read-only array. On invalid input: an array that is no heap gives its first element, whatever that is.
 
 In C#: `HeapPeek()`. An empty `Array<T>` gives `default`.
 
-### heap_pop
+##### heap_pop
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797)
+
 `Variant` **heap_pop**()
 
 Removes the smallest element and returns it. Returns `null` without an error if the array is empty. Needs at most about 2 x log2(size) comparisons: 34 with 100,000 elements. Equal elements come out in no fixed order.
@@ -149,7 +161,13 @@ On invalid input:
 
 In C#: `HeapPop()`.
 
-### heap_pop_custom
+##### heap_pop_custom
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797)
+
 `Variant` **heap_pop_custom**(func: `Callable`)
 
 As [heap_pop](#heap_pop), but `func` decides the order. It gets two elements and returns `true` if the first one comes out earlier, the same as with `sort_custom()`. Use the same function as in [heap_push_custom](#heap_push_custom).
@@ -163,7 +181,13 @@ On invalid input:
 
 In C#: `HeapPopCustom(func)`.
 
-### heap_push
+##### heap_push
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797)
+
 `void` **heap_push**(value: `Variant`)
 
 Adds `value` to the heap, so that the smallest element stays in front. Only the first element is sure to be the smallest, the rest looks mixed up. To show all in order, call `sort()`: the array stays a heap. Needs at most log2(size) comparisons: 17 with 100,000 elements. It compares with `<`, like `sort()`. For things without an order, put a number in front: `[time, unit]`.
@@ -178,7 +202,13 @@ On invalid input:
 
 In C#: `HeapPush(value)`.
 
-### heap_push_custom
+##### heap_push_custom
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797)
+
 `void` **heap_push_custom**(value: `Variant`, func: `Callable`)
 
 As [heap_push](#heap_push), but `func` decides the order: it returns `true` if the first of its two elements comes out earlier. For the largest first: `func(a, b): return a > b`. Use `>` or `<`, not `>=`: equal elements must give `false`.
@@ -191,7 +221,13 @@ On invalid input:
 
 In C#: `HeapPushCustom(value, func)`.
 
-### insert_sorted
+##### insert_sorted
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797)
+
 `int` **insert_sorted**(value: `Variant`)
 
 Puts `value` at its place in a sorted array and returns that place. It goes behind equal values. Finds the place like `bsearch()`, so the array has to be sorted: on any other array the place is of no use, without an error.
@@ -200,7 +236,13 @@ On invalid input: an error, no change and `-1` if the array is read-only, if `va
 
 In C#: `InsertSorted(value)`.
 
-### insert_sorted_custom
+##### insert_sorted_custom
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797)
+
 `int` **insert_sorted_custom**(value: `Variant`, func: `Callable`)
 
 As [insert_sorted](#insert_sorted), but `func` decides the order, the same one as in `sort_custom()`. For the best score first: `func(a, b): return a > b`.
@@ -209,19 +251,41 @@ On invalid input: an error, no change and `-1` in the cases of `insert_sorted()`
 
 In C#: `InsertSortedCustom(value, func)`.
 
-### pop_front
+##### pop_front
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797)
+
 `Variant` **pop_front**()
 
 Godot's method, now fast: it no longer moves the other elements. `pop_at(0)`, `remove_at(0)` and in C# `RemoveAt(0)` are fast as well. Everything else stays: `null` without an error if the array is empty. On invalid input: a read-only array shows an error and returns `null`.
 
-### push_front
+##### push_front
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797)
+
 `void` **push_front**(value: `Variant`)
 
 Godot's method, now fast: it uses the free places at the front, and makes room for many calls at once if there are none. `insert(0, value)` is fast as well. On invalid input: an error and no change if the array is read-only or `value` has the wrong type for a typed array.
 
-## Decisions
+#### Feature #797
 
-### Why both `dequeue()` and `pop_front()`?
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#797](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/797)
+
+The members above, as the feature plans them.
+
+##### Decisions
+
+
+###### Why both `dequeue()` and `pop_front()`?
 
 They do the same. `enqueue()` and `dequeue()` say that the array is a waiting line, and C# programmers look for them.
 
@@ -230,7 +294,7 @@ line.enqueue("Orc")    # the same as push_back
 line.dequeue()         # the same as pop_front
 ```
 
-### How do I get the largest first?
+###### How do I get the largest first?
 
 With a function, as in `sort_custom()`. There is no second set of methods.
 
@@ -246,7 +310,7 @@ numbers.HeapPushCustom(value: 7, func: larger);
 numbers.HeapPopCustom(func: larger);
 ```
 
-### How does an existing array become a heap?
+###### How does an existing array become a heap?
 
 Sort it once. A sorted array is a heap, so there is no `heapify()`.
 
@@ -257,7 +321,7 @@ numbers.heap_push(2)
 print(numbers.heap_pop())  # 1
 ```
 
-### What happens with units that have no order?
+###### What happens with units that have no order?
 
 Adding fails with an error and changes nothing. Put a number in front or use your own function.
 
@@ -266,7 +330,7 @@ heap.heap_push(goblin)        # error from the second unit on
 heap.heap_push([12, goblin])  # works
 ```
 
-### Why does an empty array give `null` without an error?
+###### Why does an empty array give `null` without an error?
 
 `pop_front()` and `pop_back()` do that today. All taking methods follow one rule.
 
@@ -275,7 +339,7 @@ print([].dequeue())    # <null>
 print([].heap_peek())  # <null>
 ```
 
-### Where does an equal value go?
+###### Where does an equal value go?
 
 Behind the others. Whoever reached the score first stays in front.
 
@@ -283,7 +347,7 @@ Behind the others. Whoever reached the score first stays in front.
 print([100, 250, 250].insert_sorted(250))  # 3
 ```
 
-### What do the errors say?
+###### What do the errors say?
 
 | Case | Text |
 |---|---|

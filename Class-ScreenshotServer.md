@@ -1,9 +1,10 @@
 # ScreenshotServer
 
 > [!IMPORTANT]
-> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **CREATED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#237](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/237) [!238](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/238)
+> **FEATURES:** [#237](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/237) [!248](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/248) [!238](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/238)
 
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
@@ -24,7 +25,8 @@ Takes screenshots of viewports and screens and saves them with the project's fol
 &emsp;5.4\. [save_screenshot](#save_screenshot)<br>
 &emsp;5.5\. [take_screen_screenshot](#take_screen_screenshot)<br>
 &emsp;5.6\. [take_screenshot](#take_screenshot)<br>
-6\. [Planned changes](#planned-changes)
+6\. [Planned Changes](#planned-changes)<br>
+&emsp;6.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
 
 ## Description
@@ -106,7 +108,13 @@ Captures the screen `screen` with `capture_screen()` and saves it with `save_scr
 
 Captures `viewport` (the main window if `null`) with `capture_viewport()` and saves it with `save_screenshot()`. Returns the path, or an empty string.
 
-## Planned changes
+## Planned Changes
+
+### Version 0.4.0
+
+Features: [#959](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/959) (Frozen). When a feature is released, its rows and texts move into the sections above.
+
+#### Screenshot Overlays
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>

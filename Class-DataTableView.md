@@ -1,9 +1,10 @@
 # DataTableView
 
 > [!IMPORTANT]
-> **VERSION:** [0.3.0](Whats-New-0.3.0)<br>
+> **CREATED IN:** [0.3.0](Whats-New-0.3.0)<br>
+> **LAST UPDATED IN:** [0.3.0](Whats-New-0.3.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#551](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/551) [!605](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/pull/605)
+> **FEATURES:** [#551](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/551)
 
 **Inherits:** [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
@@ -23,10 +24,10 @@ A page of a table file that is too large to load whole.
 &emsp;6.3\. [set_cell / insert_row / remove_rows](#set_cell--insert_row--remove_rows)<br>
 &emsp;6.4\. [save](#save)<br>
 &emsp;6.5\. [translate_row_id](#translate_row_id)<br>
-7\. [Planned changes](#planned-changes)<br>
-&emsp;7.1\. [Decisions](#decisions)<br>
-8\. [Example](#example)<br>
-9\. [Measurements](#measurements)
+7\. [Example](#example)<br>
+8\. [Measurements](#measurements)<br>
+9\. [Planned Changes](#planned-changes)<br>
+&emsp;9.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
 
 ## Description
@@ -116,55 +117,6 @@ Streams the file and the edits row by row (the binary format too: no whole file 
 
 The id that a row id of an older generation has now, or `-1` if the row is not in the file. `register_row_alias()` connects the old id of a row that was removed and saved to the id it got when an undo brought it back.
 
-## Planned changes
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#919](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/919)
-
-- **Does:** reads one page of a large CSV, JSON or Parquet file, sorts and filters the whole file.
-- **Does not:** change or save the file. The Tables dock keeps unsaved rows itself, a game uses the serializer.
-
-No new names. The calls for pages, sorting and filtering exist already.
-
-- **First page at once:** after `open()` the first page is in `get_table()` as soon as its rows are read. The view is still in `STATE_INDEXING` then.
-- **While it counts:** `get_row_count()` and `get_page_count()` give what was found so far and grow. `page` can go to every page found so far.
-- **Read-only:** the calls that change or save go away with [#915](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/915), before this version.
-- **Tables dock:** it opens CSV and JSON files above their size limit with a view of 1000 rows a page. The limit is in [EditorSettings](Class-EditorSettings). A `.parquet` file ([#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)) has no limit there, the dock always pages it.
-- **JSON:** a view needs a list at the top of the file. A file with several tables is not paged.
-
-On invalid input:
-
-- `page` beyond the rows found so far: an error, the page stays.
-- A broken row: `STATE_ERROR`, the error names the line. The rows read before stay in `get_table()`.
-- `sort()` or `filter()` while the file is counted: `ERR_BUSY`, as today.
-- YAML, TOML, INI, XML or a JSON file without a list at the top: `open()` returns `ERR_UNAVAILABLE`, as today.
-
-**GDScript**
-```gdscript
-var view := DataTableView.new()
-view.state_changed.connect(func(_state): $Pages.text = "%d pages" % view.get_page_count())
-if view.open("user://items.csv") == OK:
-	$Grid.table = view.get_table()  # fills itself
-```
-
-**C#**
-```csharp
-var view = new DataTableView();
-view.StateChanged += _ => GetNode<Label>(path: "Pages").Text = $"{view.GetPageCount()} pages";
-if (view.Open(path: "user://items.csv") == Error.Ok)
-{
-    GetNode<DataTableGrid>(path: "Grid").Table = view.GetTable();  // fills itself
-}
-```
-
-### Decisions
-
-- **Does the view get calls for editing CSV and JSON?** No. The view stays a reader, the dock does the rest. (decided by the agent, 2026-12-19)
-- **Are binary files paged too?** Not in this version, they keep their size limit. (decided by the agent, 2026-12-19)
-- **Are Parquet files paged?** Yes, always ([#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)). The dock changes them in Edit Mode, Save writes the whole file group by group, a file with a column that cannot be read is view only. (decided by me, 2026-12-20)
-
 ## Example
 
 GDScript:
@@ -214,3 +166,57 @@ Machine: AMD Ryzen 9 9900X, Windows 11. Build: editor (`module_mono_enabled=yes 
 | Sort by a String column | < 2 s | 4152 ms (accepted deviation) |
 
 Web export: not measured (no web build).
+
+## Planned Changes
+
+### Version 0.4.0
+
+Features: [#919](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/919) (Frozen). When a feature is released, its rows and texts move into the sections above.
+
+#### Feature #919
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#919](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/919)
+
+- **Does:** reads one page of a large CSV, JSON or Parquet file, sorts and filters the whole file.
+- **Does not:** change or save the file. The Tables dock keeps unsaved rows itself, a game uses the serializer.
+
+No new names. The calls for pages, sorting and filtering exist already.
+
+- **First page at once:** after `open()` the first page is in `get_table()` as soon as its rows are read. The view is still in `STATE_INDEXING` then.
+- **While it counts:** `get_row_count()` and `get_page_count()` give what was found so far and grow. `page` can go to every page found so far.
+- **Read-only:** the calls that change or save go away with [#915](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/915), before this version.
+- **Tables dock:** it opens CSV and JSON files above their size limit with a view of 1000 rows a page. The limit is in [EditorSettings](Class-EditorSettings). A `.parquet` file ([#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)) has no limit there, the dock always pages it.
+- **JSON:** a view needs a list at the top of the file. A file with several tables is not paged.
+
+On invalid input:
+
+- `page` beyond the rows found so far: an error, the page stays.
+- A broken row: `STATE_ERROR`, the error names the line. The rows read before stay in `get_table()`.
+- `sort()` or `filter()` while the file is counted: `ERR_BUSY`, as today.
+- YAML, TOML, INI, XML or a JSON file without a list at the top: `open()` returns `ERR_UNAVAILABLE`, as today.
+
+**GDScript**
+```gdscript
+var view := DataTableView.new()
+view.state_changed.connect(func(_state): $Pages.text = "%d pages" % view.get_page_count())
+if view.open("user://items.csv") == OK:
+	$Grid.table = view.get_table()  # fills itself
+```
+
+**C#**
+```csharp
+var view = new DataTableView();
+view.StateChanged += _ => GetNode<Label>(path: "Pages").Text = $"{view.GetPageCount()} pages";
+if (view.Open(path: "user://items.csv") == Error.Ok)
+{
+    GetNode<DataTableGrid>(path: "Grid").Table = view.GetTable();  // fills itself
+}
+```
+
+##### Decisions
+- **Does the view get calls for editing CSV and JSON?** No. The view stays a reader, the dock does the rest. (decided by the agent, 2026-12-19)
+- **Are binary files paged too?** Not in this version, they keep their size limit. (decided by the agent, 2026-12-19)
+- **Are Parquet files paged?** Yes, always ([#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)). The dock changes them in Edit Mode, Save writes the whole file group by group, a file with a column that cannot be read is view only. (decided by me, 2026-12-20)

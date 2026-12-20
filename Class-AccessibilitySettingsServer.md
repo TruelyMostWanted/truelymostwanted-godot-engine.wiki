@@ -1,9 +1,10 @@
 # AccessibilitySettingsServer
 
 > [!IMPORTANT]
-> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **CREATED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#27](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/27)
+> **FEATURES:** [#27](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/27)
 
 **Inherits:** [SettingsServer](Class-SettingsServer) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
@@ -13,66 +14,62 @@ Settings server for accessibility: UI scale, font size, color scheme, focus outl
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Planned changes](#planned-changes)<br>
-&emsp;2.1\. [Messages read aloud](#messages-read-aloud)<br>
-&emsp;2.2\. [Colors of the project in high contrast](#colors-of-the-project-in-high-contrast)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [captions_enabled_changed(enabled: `bool`)](#captions_enabled_changedenabled-bool)<br>
-&emsp;5.2\. [color_scheme_changed(scheme: `AccessibilityColorScheme`)](#color_scheme_changedscheme-accessibilitycolorscheme)<br>
-&emsp;5.3\. [colorblind_mode_changed(mode: `ColorblindMode`)](#colorblind_mode_changedmode-colorblindmode)<br>
-&emsp;5.4\. [focus_outline_width_changed(width: `int`)](#focus_outline_width_changedwidth-int)<br>
-&emsp;5.5\. [font_size_factor_changed(factor: `float`)](#font_size_factor_changedfactor-float)<br>
-&emsp;5.6\. [reduce_motion_changed(enabled: `bool`)](#reduce_motion_changedenabled-bool)<br>
-&emsp;5.7\. [reduce_transparency_changed(enabled: `bool`)](#reduce_transparency_changedenabled-bool)<br>
-&emsp;5.8\. [speak_focused_controls_changed(enabled: `bool`)](#speak_focused_controls_changedenabled-bool)<br>
-&emsp;5.9\. [speak_toasts_changed(enabled: `bool`)](#speak_toasts_changedenabled-bool)<br>
-&emsp;5.10\. [subtitle_scale_changed(scale: `float`)](#subtitle_scale_changedscale-float)<br>
-&emsp;5.11\. [subtitles_enabled_changed(enabled: `bool`)](#subtitles_enabled_changedenabled-bool)<br>
-&emsp;5.12\. [ui_scale_changed(scale: `float`)](#ui_scale_changedscale-float)<br>
-6\. [Enumerations](#enumerations)<br>
-&emsp;6.1\. [enum ColorScheme](#enum-colorscheme)<br>
-&emsp;6.2\. [enum ColorblindMode](#enum-colorblindmode)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [get_active_color_scheme](#get_active_color_scheme)<br>
-&emsp;7.2\. [get_animation_duration](#get_animation_duration)<br>
-&emsp;7.3\. [get_color_scheme](#get_color_scheme)<br>
-&emsp;7.4\. [get_colorblind_mode](#get_colorblind_mode)<br>
-&emsp;7.5\. [get_control_speech_text](#get_control_speech_text)<br>
-&emsp;7.6\. [get_custom_color_scheme_path](#get_custom_color_scheme_path)<br>
-&emsp;7.7\. [get_focus_outline_width](#get_focus_outline_width)<br>
-&emsp;7.8\. [get_font_size_factor](#get_font_size_factor)<br>
-&emsp;7.9\. [get_motion_scale](#get_motion_scale)<br>
-&emsp;7.10\. [get_overlay_theme](#get_overlay_theme)<br>
-&emsp;7.11\. [get_scheme_color](#get_scheme_color)<br>
-&emsp;7.12\. [get_speech_persona](#get_speech_persona)<br>
-&emsp;7.13\. [get_subtitle_scale](#get_subtitle_scale)<br>
-&emsp;7.14\. [get_ui_scale](#get_ui_scale)<br>
-&emsp;7.15\. [is_captions_enabled](#is_captions_enabled)<br>
-&emsp;7.16\. [is_reducing_motion](#is_reducing_motion)<br>
-&emsp;7.17\. [is_reducing_transparency](#is_reducing_transparency)<br>
-&emsp;7.18\. [is_screen_reader_active](#is_screen_reader_active)<br>
-&emsp;7.19\. [is_speaking_focused_controls](#is_speaking_focused_controls)<br>
-&emsp;7.20\. [is_speaking_toasts](#is_speaking_toasts)<br>
-&emsp;7.21\. [is_subtitles_enabled](#is_subtitles_enabled)<br>
-&emsp;7.22\. [scale_font_size](#scale_font_size)<br>
-&emsp;7.23\. [scale_subtitle_font_size](#scale_subtitle_font_size)<br>
-&emsp;7.24\. [set_captions_enabled](#set_captions_enabled)<br>
-&emsp;7.25\. [set_color_scheme](#set_color_scheme)<br>
-&emsp;7.26\. [set_colorblind_mode](#set_colorblind_mode)<br>
-&emsp;7.27\. [set_custom_color_scheme_path](#set_custom_color_scheme_path)<br>
-&emsp;7.28\. [set_focus_outline_width](#set_focus_outline_width)<br>
-&emsp;7.29\. [set_font_size_factor](#set_font_size_factor)<br>
-&emsp;7.30\. [set_reduce_motion](#set_reduce_motion)<br>
-&emsp;7.31\. [set_reduce_transparency](#set_reduce_transparency)<br>
-&emsp;7.32\. [set_speak_focused_controls](#set_speak_focused_controls)<br>
-&emsp;7.33\. [set_speak_toasts](#set_speak_toasts)<br>
-&emsp;7.34\. [set_speech_persona](#set_speech_persona)<br>
-&emsp;7.35\. [set_subtitle_scale](#set_subtitle_scale)<br>
-&emsp;7.36\. [set_subtitles_enabled](#set_subtitles_enabled)<br>
-&emsp;7.37\. [set_ui_scale](#set_ui_scale)<br>
-&emsp;7.38\. [speak_control](#speak_control)
+2\. [Tutorials](#tutorials)<br>
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+&emsp;4.1\. [captions_enabled_changed(enabled: `bool`)](#captions_enabled_changedenabled-bool)<br>
+&emsp;4.2\. [color_scheme_changed(scheme: `AccessibilityColorScheme`)](#color_scheme_changedscheme-accessibilitycolorscheme)<br>
+&emsp;4.3\. [colorblind_mode_changed(mode: `ColorblindMode`)](#colorblind_mode_changedmode-colorblindmode)<br>
+&emsp;4.4\. [focus_outline_width_changed(width: `int`)](#focus_outline_width_changedwidth-int)<br>
+&emsp;4.5\. [font_size_factor_changed(factor: `float`)](#font_size_factor_changedfactor-float)<br>
+&emsp;4.6\. [reduce_motion_changed(enabled: `bool`)](#reduce_motion_changedenabled-bool)<br>
+&emsp;4.7\. [reduce_transparency_changed(enabled: `bool`)](#reduce_transparency_changedenabled-bool)<br>
+&emsp;4.8\. [speak_focused_controls_changed(enabled: `bool`)](#speak_focused_controls_changedenabled-bool)<br>
+&emsp;4.9\. [subtitle_scale_changed(scale: `float`)](#subtitle_scale_changedscale-float)<br>
+&emsp;4.10\. [subtitles_enabled_changed(enabled: `bool`)](#subtitles_enabled_changedenabled-bool)<br>
+&emsp;4.11\. [ui_scale_changed(scale: `float`)](#ui_scale_changedscale-float)<br>
+5\. [Enumerations](#enumerations)<br>
+&emsp;5.1\. [enum ColorScheme](#enum-colorscheme)<br>
+&emsp;5.2\. [enum ColorblindMode](#enum-colorblindmode)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [get_active_color_scheme](#get_active_color_scheme)<br>
+&emsp;6.2\. [get_animation_duration](#get_animation_duration)<br>
+&emsp;6.3\. [get_color_scheme](#get_color_scheme)<br>
+&emsp;6.4\. [get_colorblind_mode](#get_colorblind_mode)<br>
+&emsp;6.5\. [get_control_speech_text](#get_control_speech_text)<br>
+&emsp;6.6\. [get_custom_color_scheme_path](#get_custom_color_scheme_path)<br>
+&emsp;6.7\. [get_focus_outline_width](#get_focus_outline_width)<br>
+&emsp;6.8\. [get_font_size_factor](#get_font_size_factor)<br>
+&emsp;6.9\. [get_motion_scale](#get_motion_scale)<br>
+&emsp;6.10\. [get_overlay_theme](#get_overlay_theme)<br>
+&emsp;6.11\. [get_scheme_color](#get_scheme_color)<br>
+&emsp;6.12\. [get_speech_persona](#get_speech_persona)<br>
+&emsp;6.13\. [get_subtitle_scale](#get_subtitle_scale)<br>
+&emsp;6.14\. [get_ui_scale](#get_ui_scale)<br>
+&emsp;6.15\. [is_captions_enabled](#is_captions_enabled)<br>
+&emsp;6.16\. [is_reducing_motion](#is_reducing_motion)<br>
+&emsp;6.17\. [is_reducing_transparency](#is_reducing_transparency)<br>
+&emsp;6.18\. [is_screen_reader_active](#is_screen_reader_active)<br>
+&emsp;6.19\. [is_speaking_focused_controls](#is_speaking_focused_controls)<br>
+&emsp;6.20\. [is_subtitles_enabled](#is_subtitles_enabled)<br>
+&emsp;6.21\. [scale_font_size](#scale_font_size)<br>
+&emsp;6.22\. [scale_subtitle_font_size](#scale_subtitle_font_size)<br>
+&emsp;6.23\. [set_captions_enabled](#set_captions_enabled)<br>
+&emsp;6.24\. [set_color_scheme](#set_color_scheme)<br>
+&emsp;6.25\. [set_colorblind_mode](#set_colorblind_mode)<br>
+&emsp;6.26\. [set_custom_color_scheme_path](#set_custom_color_scheme_path)<br>
+&emsp;6.27\. [set_focus_outline_width](#set_focus_outline_width)<br>
+&emsp;6.28\. [set_font_size_factor](#set_font_size_factor)<br>
+&emsp;6.29\. [set_reduce_motion](#set_reduce_motion)<br>
+&emsp;6.30\. [set_reduce_transparency](#set_reduce_transparency)<br>
+&emsp;6.31\. [set_speak_focused_controls](#set_speak_focused_controls)<br>
+&emsp;6.32\. [set_speech_persona](#set_speech_persona)<br>
+&emsp;6.33\. [set_subtitle_scale](#set_subtitle_scale)<br>
+&emsp;6.34\. [set_subtitles_enabled](#set_subtitles_enabled)<br>
+&emsp;6.35\. [set_ui_scale](#set_ui_scale)<br>
+&emsp;6.36\. [speak_control](#speak_control)<br>
+7\. [Planned Changes](#planned-changes)<br>
+&emsp;7.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
 
 ## Description
@@ -132,59 +129,6 @@ public void OpenPanel()
 
 **Note:** Call the methods from the main thread only. Only the root window is covered: embedded sub-windows have their own focus and theme.
 
-## Planned changes
-
-### Messages read aloud
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#939](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/939)
-
-The new value [`AccessibilitySettings.speak_toasts`](Class-AccessibilitySettings#planned-changes) gets its methods and its signal, like the other values.
-
-Members: [is_speaking_toasts](#is_speaking_toasts), [set_speak_toasts](#set_speak_toasts), [speak_toasts_changed](#speak_toasts_changed).
-
-The overlay theme for high contrast also sets the colors and the background of [ToastView](Class-ToastView#theme-properties).
-
-```gdscript
-$Options/SpeakToasts.toggled.connect(AccessibilitySettingsServer.set_speak_toasts)
-```
-
-```csharp
-GetNode<CheckButton>(path: "Options/SpeakToasts").Toggled += on => AccessibilitySettingsServer.SetSpeakToasts(enabled: on);
-```
-
-### Colors of the project in high contrast
-
-> **Status:** 🔵 Frozen · Contract: [#1270](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1270) · Version: 0.4.0
-
-The high contrast colors can come from the project, and the accessibility theme follows light and dark. No new names.
-
-| Member | Change |
-|---|---|
-| `get_active_color_scheme()` | For `COLOR_SCHEME_HIGH_CONTRAST_DARK` and `COLOR_SCHEME_HIGH_CONTRAST_LIGHT`, a color of the same name in [ColorTokens.high_contrast_dark](Class-ColorTokens#high_contrast_dark) or [high_contrast_light](Class-ColorTokens#high_contrast_light) replaces the built-in one. `border_width` stays. A custom scheme is not changed. |
-| `get_scheme_color()` | Gives the same colors. |
-| `color_scheme_changed` | Also emitted when one of these colors changes while such a scheme is on. |
-| `get_overlay_theme()` | Is built again when the theme below it changes, for example from light to dark. Without a color scheme, a wider focus outline keeps the color of the project theme, not that of Godot's default theme. |
-
-- Without a [ColorTokens](Class-ColorTokens) resource in the project, everything is as before.
-- Outside of high contrast, use [ColorTokenServer.get_color()](Class-ColorTokenServer#get_color). It also gives the scheme colors while a scheme is on.
-
-**GDScript**
-```gdscript
-ColorTokenServer.tokens.set_color(&"surface", ColorTokens.APPEARANCE_HIGH_CONTRAST_DARK, Color("101010"))
-AccessibilitySettingsServer.set_color_scheme(AccessibilitySettingsServer.COLOR_SCHEME_HIGH_CONTRAST_DARK)
-print(AccessibilitySettingsServer.get_scheme_color(&"surface") == ColorTokenServer.get_color(&"surface"))  # true
-```
-
-**C#**
-```csharp
-ColorTokenServer.Tokens.SetColor(token: "surface", appearance: ColorTokens.Appearance.HighContrastDark, color: new Color(code: "101010"));
-AccessibilitySettingsServer.SetColorScheme(scheme: AccessibilitySettingsServer.ColorScheme.HighContrastDark);
-GD.Print(AccessibilitySettingsServer.GetSchemeColor(role: "surface") == ColorTokenServer.GetColor(token: "surface"));  // True
-```
-
 ## Tutorials
 
 - [Guide: Accessibility-Settings](Accessibility-Settings)
@@ -213,7 +157,6 @@ GD.Print(AccessibilitySettingsServer.GetSchemeColor(role: "surface") == ColorTok
 | 0.1.0 | `bool` | [is_reducing_transparency](#is_reducing_transparency)() const |
 | 0.1.0 | `bool` | [is_screen_reader_active](#is_screen_reader_active)() const |
 | 0.1.0 | `bool` | [is_speaking_focused_controls](#is_speaking_focused_controls)() const |
-| 0.4.0 | `bool` | [is_speaking_toasts](#is_speaking_toasts)() const |
 | 0.1.0 | `bool` | [is_subtitles_enabled](#is_subtitles_enabled)() const |
 | 0.1.0 | `int` | [scale_font_size](#scale_font_size)(size: `int`) const |
 | 0.1.0 | `int` | [scale_subtitle_font_size](#scale_subtitle_font_size)(size: `int`) const |
@@ -226,7 +169,6 @@ GD.Print(AccessibilitySettingsServer.GetSchemeColor(role: "surface") == ColorTok
 | 0.1.0 | `void` | [set_reduce_motion](#set_reduce_motion)(enabled: `bool`) |
 | 0.1.0 | `void` | [set_reduce_transparency](#set_reduce_transparency)(enabled: `bool`) |
 | 0.1.0 | `void` | [set_speak_focused_controls](#set_speak_focused_controls)(enabled: `bool`) |
-| 0.4.0 | `void` | [set_speak_toasts](#set_speak_toasts)(enabled: `bool`) |
 | 0.1.0 | `void` | [set_speech_persona](#set_speech_persona)(persona: `String`) |
 | 0.1.0 | `void` | [set_subtitle_scale](#set_subtitle_scale)(scale: `float`) |
 | 0.1.0 | `void` | [set_subtitles_enabled](#set_subtitles_enabled)(enabled: `bool`) |
@@ -276,15 +218,6 @@ Use it to make translucent panels opaque.
 ### speak_focused_controls_changed(enabled: `bool`)
 
 Emitted once when a changed [`AccessibilitySettings.speak_focused_controls`](Class-AccessibilitySettings#speak_focused_controls) reached the engine: by [`SettingsServer.apply()`](Class-SettingsServer#apply) (also at startup after the settings file is loaded, and after [`SettingsServer.reset_to_defaults()`](Class-SettingsServer#reset_to_defaults) in `SettingsServer.APPLY_MODE_IMMEDIATE`), [`SettingsServer.apply_with_confirmation()`](Class-SettingsServer#apply_with_confirmation), [`SettingsServer.cancel_confirmation()`](Class-SettingsServer#cancel_confirmation) (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; [`SettingsServer.value_changed`](Class-SettingsServer#value_changedname-stringname-value-variant) reports those.
-
-### speak_toasts_changed(enabled: `bool`)
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#939](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/939)
-
-Emitted once when a changed value was applied.
 
 ### subtitle_scale_changed(scale: `float`)
 
@@ -429,17 +362,6 @@ Returns `true` if `DisplayServer.accessibility_screen_reader_active()` reports a
 
 Returns the pending value of [`AccessibilitySettings.speak_focused_controls`](Class-AccessibilitySettings#speak_focused_controls).
 
-### is_speaking_toasts
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#939](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/939)
-
-`bool` **is_speaking_toasts**() const
-
-Returns the pending value.
-
 ### is_subtitles_enabled
 `bool` **is_subtitles_enabled**() const
 
@@ -500,17 +422,6 @@ Sets [`AccessibilitySettings.reduce_transparency`](Class-AccessibilitySettings#r
 
 Sets [`AccessibilitySettings.speak_focused_controls`](Class-AccessibilitySettings#speak_focused_controls). When it is applied, the domain connects to `Viewport.gui_focus_changed` of the root window (or disconnects).
 
-### set_speak_toasts
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#939](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/939)
-
-`void` **set_speak_toasts**(enabled: `bool`)
-
-Sets the value. It counts after `apply()` and is stored by `save()`. No input is invalid.
-
 ### set_speech_persona
 `void` **set_speech_persona**(persona: `String`)
 
@@ -535,3 +446,100 @@ Sets [`AccessibilitySettings.ui_scale`](Class-AccessibilitySettings#ui_scale). W
 `int` **speak_control**(control: `Control`)
 
 Speaks the text of `control` (see `get_control_speech_text()`) with [TTSServer](Class-TTSServer) and the persona [`AccessibilitySettings.speech_persona`](Class-AccessibilitySettings#speech_persona) (the default persona if it is empty or unknown). Stops what is still spoken first. Works whether [`AccessibilitySettings.speak_focused_controls`](Class-AccessibilitySettings#speak_focused_controls) is on or not, for example for a "read aloud" button. Returns the utterance ID, or `-1` if there is no text or no voice.
+
+## Planned Changes
+
+### Version 0.4.0
+
+Features: [#939](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/939) (Frozen). When a feature is released, its rows and texts move into the sections above.
+
+#### Methods
+
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `bool` | [is_speaking_toasts](#is_speaking_toasts)() const |
+| 0.4.0 | `void` | [set_speak_toasts](#set_speak_toasts)(enabled: `bool`) |
+
+#### Signal Descriptions
+
+##### speak_toasts_changed(enabled: `bool`)
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#939](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/939)
+
+Emitted once when a changed value was applied.
+
+#### Method Descriptions
+
+##### is_speaking_toasts
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#939](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/939)
+
+`bool` **is_speaking_toasts**() const
+
+Returns the pending value.
+
+##### set_speak_toasts
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#939](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/939)
+
+`void` **set_speak_toasts**(enabled: `bool`)
+
+Sets the value. It counts after `apply()` and is stored by `save()`. No input is invalid.
+
+#### Messages read aloud
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#939](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/939)
+
+The new value [`AccessibilitySettings.speak_toasts`](Class-AccessibilitySettings#planned-changes) gets its methods and its signal, like the other values.
+
+Members: [is_speaking_toasts](#is_speaking_toasts), [set_speak_toasts](#set_speak_toasts), [speak_toasts_changed](#speak_toasts_changed).
+
+The overlay theme for high contrast also sets the colors and the background of [ToastView](Class-ToastView#theme-properties).
+
+```gdscript
+$Options/SpeakToasts.toggled.connect(AccessibilitySettingsServer.set_speak_toasts)
+```
+
+```csharp
+GetNode<CheckButton>(path: "Options/SpeakToasts").Toggled += on => AccessibilitySettingsServer.SetSpeakToasts(enabled: on);
+```
+
+##### Colors of the project in high contrast
+> **Status:** 🔵 Frozen · Contract: [#1270](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1270) · Version: 0.4.0
+
+The high contrast colors can come from the project, and the accessibility theme follows light and dark. No new names.
+
+| Member | Change |
+|---|---|
+| `get_active_color_scheme()` | For `COLOR_SCHEME_HIGH_CONTRAST_DARK` and `COLOR_SCHEME_HIGH_CONTRAST_LIGHT`, a color of the same name in [ColorTokens.high_contrast_dark](Class-ColorTokens#high_contrast_dark) or [high_contrast_light](Class-ColorTokens#high_contrast_light) replaces the built-in one. `border_width` stays. A custom scheme is not changed. |
+| `get_scheme_color()` | Gives the same colors. |
+| `color_scheme_changed` | Also emitted when one of these colors changes while such a scheme is on. |
+| `get_overlay_theme()` | Is built again when the theme below it changes, for example from light to dark. Without a color scheme, a wider focus outline keeps the color of the project theme, not that of Godot's default theme. |
+
+- Without a [ColorTokens](Class-ColorTokens) resource in the project, everything is as before.
+- Outside of high contrast, use [ColorTokenServer.get_color()](Class-ColorTokenServer#get_color). It also gives the scheme colors while a scheme is on.
+
+**GDScript**
+```gdscript
+ColorTokenServer.tokens.set_color(&"surface", ColorTokens.APPEARANCE_HIGH_CONTRAST_DARK, Color("101010"))
+AccessibilitySettingsServer.set_color_scheme(AccessibilitySettingsServer.COLOR_SCHEME_HIGH_CONTRAST_DARK)
+print(AccessibilitySettingsServer.get_scheme_color(&"surface") == ColorTokenServer.get_color(&"surface"))  # true
+```
+
+**C#**
+```csharp
+ColorTokenServer.Tokens.SetColor(token: "surface", appearance: ColorTokens.Appearance.HighContrastDark, color: new Color(code: "101010"));
+AccessibilitySettingsServer.SetColorScheme(scheme: AccessibilitySettingsServer.ColorScheme.HighContrastDark);
+GD.Print(AccessibilitySettingsServer.GetSchemeColor(role: "surface") == ColorTokenServer.GetColor(token: "surface"));  // True
+```

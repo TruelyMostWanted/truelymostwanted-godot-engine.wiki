@@ -1,9 +1,10 @@
 # @GlobalScope
 
 > [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **CREATED IN:** Godot<br>
+> **LAST UPDATED IN:** -<br>
 > **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923)
+> **FEATURES:** [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923)
 
 **Inherits:** none, global names of the engine
 
@@ -17,19 +18,8 @@ Values and functions that every script can use without a class name.
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
 3\. [Tutorials](#tutorials)<br>
-4\. [Methods](#methods)<br>
-5\. [Enumerations](#enumerations)<br>
-&emsp;5.1\. [enum Error](#enum-error)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [error_base](#error_base)<br>
-7\. [Decisions](#decisions)<br>
-&emsp;7.1\. [How do I handle all write errors in one branch?](#how-do-i-handle-all-write-errors-in-one-branch)<br>
-&emsp;7.2\. [Why does `ERR_FILE_NO_PERMISSION` have no general error?](#why-does-err_file_no_permission-have-no-general-error)<br>
-&emsp;7.3\. [What does an extension get that was built for an older engine?](#what-does-an-extension-get-that-was-built-for-an-older-engine)<br>
-&emsp;7.4\. [May I use my own numbers as an Error?](#may-i-use-my-own-numbers-as-an-error)<br>
-&emsp;7.5\. [My script already has an own `ERR_FULL`. What now?](#my-script-already-has-an-own-err_full-what-now)<br>
-&emsp;7.6\. [Does `ERR_FILE_DISK_FULL` belong to `ERR_FULL`?](#does-err_file_disk_full-belong-to-err_full)<br>
-&emsp;7.7\. [Why is there no `SUCCESS` beside `OK`?](#why-is-there-no-success-beside-ok)
+4\. [Planned Changes](#planned-changes)<br>
+&emsp;4.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
 
 ## Responsibility
@@ -144,15 +134,21 @@ If the system does not name the cause, the error of the last column comes, also 
 
 - [Specific errors](Specific-Errors)
 
-## Methods
+## Planned Changes
+
+### Version 0.4.0
+
+Features: [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923) (Frozen). When a feature is released, its rows and texts move into the sections above.
+
+#### Methods
 
 | Version | Return | Signature |
 |---|---|---|
 | 0.4.0 | `int` | [error_base](#error_base)(error: `int`) |
 
-## Enumerations
+#### Enumerations
 
-### enum Error
+##### enum Error
 
 **State**
 
@@ -246,9 +242,15 @@ Similar errors side by side, with Godot's old ones:
 
 `error_string()` gives a text for each of them: the name in plain words, for example "Not enough" or "File: Disk full".
 
-## Method Descriptions
+#### Method Descriptions
 
-### error_base
+##### error_base
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923)
+
 `int` **error_base**(error: `int`)
 
 Returns the general error of `error`. A general error returns itself, `OK` returns `OK`. It works the same with the setting on and off. It tells what kind of error it is, not what a function returned before. C#: `GD.ErrorBase(error)`, which takes and returns an `Error`.
@@ -263,9 +265,19 @@ print(error_base(ERR_BUSY) == ERR_BUSY)                      # Prints true
 print(error_base(-5) == FAILED)                              # Prints true
 ```
 
-## Decisions
+#### Feature #923
 
-### How do I handle all write errors in one branch?
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#923](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/923)
+
+The members above, as the feature plans them.
+
+##### Decisions
+
+
+###### How do I handle all write errors in one branch?
 
 With `error_base()`. The branch also catches causes that are added later.
 
@@ -275,7 +287,7 @@ match error_base(file.get_error()):
 		print("Writing failed.")
 ```
 
-### Why does `ERR_FILE_NO_PERMISSION` have no general error?
+###### Why does `ERR_FILE_NO_PERMISSION` have no general error?
 
 It is one of Godot's own values and keeps its meaning. List it next to the general error.
 
@@ -285,7 +297,7 @@ match error_base(FileAccess.get_open_error()):
 		print("The file cannot be opened.")
 ```
 
-### What does an extension get that was built for an older engine?
+###### What does an extension get that was built for an older engine?
 
 The same numbers. It can take the general error from the low 8 bits.
 
@@ -293,11 +305,11 @@ The same numbers. It can take the general error from the low 8 bits.
 int general = error & 255; // 269 becomes 13, ERR_FILE_CANT_WRITE.
 ```
 
-### May I use my own numbers as an Error?
+###### May I use my own numbers as an Error?
 
 You rarely need them, there is a value for every usual situation. If none fits, use an own enum as the return type: `error_base()` gives `FAILED` for numbers it does not know.
 
-### My script already has an own `ERR_FULL`. What now?
+###### My script already has an own `ERR_FULL`. What now?
 
 Nothing changes, your own name wins in your script. It is a different number than the global one.
 
@@ -308,7 +320,7 @@ func _ready() -> void:
 	print(ERR_FULL) # Prints 100
 ```
 
-### Does `ERR_FILE_DISK_FULL` belong to `ERR_FULL`?
+###### Does `ERR_FILE_DISK_FULL` belong to `ERR_FULL`?
 
 No. The general error is always one of Godot's old values. The same is true for `ERR_DIRECTORY_NOT_EMPTY` and `ERR_EMPTY`.
 
@@ -316,7 +328,7 @@ No. The general error is always one of Godot's old values. The same is true for 
 print(error_base(ERR_FILE_DISK_FULL) == ERR_FILE_CANT_WRITE) # Prints true
 ```
 
-### Why is there no `SUCCESS` beside `OK`?
+###### Why is there no `SUCCESS` beside `OK`?
 
 Two words for one thing. A second success that is not 0 would also count as an error here:
 

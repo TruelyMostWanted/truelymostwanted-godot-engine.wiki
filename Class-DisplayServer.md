@@ -1,5 +1,11 @@
 # DisplayServer
 
+> [!IMPORTANT]
+> **CREATED IN:** Godot<br>
+> **LAST UPDATED IN:** -<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURES:** [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944)
+
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
 A server interface for low-level window management.
@@ -9,20 +15,24 @@ A server interface for low-level window management.
 <!-- toc -->
 **Contents**
 
-1\. [Planned changes](#planned-changes)<br>
-&emsp;1.1\. [Responsibility](#responsibility)<br>
-&emsp;1.2\. [Decisions](#decisions)
+1\. [Planned Changes](#planned-changes)<br>
+&emsp;1.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
 
-## Planned changes
+## Planned Changes
+
+### Version 0.4.0
+
+Features: [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944) (Frozen). When a feature is released, its rows and texts move into the sections above.
+
+#### Feature #944
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
 > **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#944](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/944)
 
-### Responsibility
-
+##### Responsibility
 - **Does:** tells a window that the system has changed its mode.
 - **Does not:** say what changed (that is [Window](Class-Window), with `minimized`, `maximized` and `restored`).
 - **Used by:** `Window`. A script needs it only with `window_set_window_event_callback()`.
@@ -34,9 +44,8 @@ A server interface for low-level window management.
 - Sent on Windows, macOS and Linux. Android, iOS and the web never send it.
 - It can come when the mode is the same as before. `Window` compares, a callback of my own has to do that too.
 
-### Decisions
-
-#### Why a new event?
+##### Decisions
+###### Why a new event?
 
 Windows, macOS and Linux tell the engine today that a window was minimized, but the engine does not pass it on. Asking every window in every frame would cost time on Linux.
 

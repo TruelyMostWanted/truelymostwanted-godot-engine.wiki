@@ -39,10 +39,7 @@
 &emsp;6.11\. [remove_stream](#remove_stream)<br>
 &emsp;6.12\. [set_list_stream](#set_list_stream)<br>
 7\. [Planned Changes](#planned-changes)<br>
-&emsp;7.1\. [Planned Properties](#planned-properties)<br>
-&emsp;7.2\. [Planned Property Descriptions](#planned-property-descriptions)<br>
-&emsp;7.3\. [Stream transitions](#stream-transitions)<br>
-&emsp;7.4\. [Next and previous track](#next-and-previous-track)
+&emsp;7.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
 
 ## Description
@@ -228,17 +225,19 @@ Sets the stream at playback position index.
 
 ## Planned Changes
 
-Planned for [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952) (Frozen), [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577) (Planned). When a feature is released, its rows and texts move into the sections above.
+### Version 0.4.0
 
-### Planned Properties
+Features: [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952) (Frozen), [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577) (Planned). When a feature is released, its rows and texts move into the sections above.
+
+#### Properties
 
 | Version | Type | Name |
 |---|---|---|
 | 0.4.0 | `bool` | [loop_track](#loop_track) = `false` |
 
-### Planned Property Descriptions
+#### Property Descriptions
 
-#### loop_track
+##### loop_track
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
@@ -251,7 +250,8 @@ Planned for [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-en
 
 If `true`, the track that plays starts again at its end, and `finish_track()` starts it again at once. Next, previous and `play_track()` still go to another track, which then repeats. It wins over `loop`, and the round of `shuffle` stays. Changed while a track plays: counts at the end of this track.
 
-### Stream transitions
+#### Stream transitions
+
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
 > **STATUS:** 🔵 Frozen<br>
@@ -284,7 +284,7 @@ The tracks of a playlist can flow into each other. The player looks for an [Audi
 | Why do the start times not get shorter? | The playlist does not know the list of its player. And `seek()` would mean another place for each player. (decided by the agent, 2026-12-20) |
 | Why is a fade cut to half of the shorter track? | Otherwise a third song could start while two still sound. (decided by the agent, 2026-12-20) |
 
-### Next and previous track
+#### Next and previous track
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
 > **STATUS:** 🟡 Planned<br>

@@ -1,9 +1,10 @@
 # AudioCommand
 
 > [!IMPORTANT]
-> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **CREATED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#75](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/75)
+> **FEATURES:** [#75](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/75)
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
@@ -13,28 +14,28 @@ One action on an [AudioMixerServer](Class-AudioMixerServer) channel, stored as d
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Planned changes](#planned-changes)<br>
-&emsp;2.1\. [Commands on players and speakers](#commands-on-players-and-speakers)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Enumerations](#enumerations)<br>
-&emsp;5.1\. [enum Command](#enum-command)<br>
-&emsp;5.2\. [enum LoopMode](#enum-loopmode)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [channel](#channel)<br>
-&emsp;6.2\. [clip_name](#clip_name)<br>
-&emsp;6.3\. [command](#command)<br>
-&emsp;6.4\. [command_name](#command_name)<br>
-&emsp;6.5\. [fade_curve](#fade_curve)<br>
-&emsp;6.6\. [fade_time](#fade_time)<br>
-&emsp;6.7\. [group](#group)<br>
-&emsp;6.8\. [loop_mode](#loop_mode)<br>
-&emsp;6.9\. [pitch_scale](#pitch_scale)<br>
-&emsp;6.10\. [position](#position)<br>
-&emsp;6.11\. [queue_index](#queue_index)<br>
-&emsp;6.12\. [stream_path](#stream_path)<br>
-&emsp;6.13\. [volume_db](#volume_db)<br>
-7\. [Properties per command](#properties-per-command)
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Enumerations](#enumerations)<br>
+&emsp;4.1\. [enum Command](#enum-command)<br>
+&emsp;4.2\. [enum LoopMode](#enum-loopmode)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [channel](#channel)<br>
+&emsp;5.2\. [clip_name](#clip_name)<br>
+&emsp;5.3\. [command](#command)<br>
+&emsp;5.4\. [command_name](#command_name)<br>
+&emsp;5.5\. [fade_curve](#fade_curve)<br>
+&emsp;5.6\. [fade_time](#fade_time)<br>
+&emsp;5.7\. [group](#group)<br>
+&emsp;5.8\. [loop_mode](#loop_mode)<br>
+&emsp;5.9\. [pitch_scale](#pitch_scale)<br>
+&emsp;5.10\. [position](#position)<br>
+&emsp;5.11\. [queue_index](#queue_index)<br>
+&emsp;5.12\. [stream_path](#stream_path)<br>
+&emsp;5.13\. [volume_db](#volume_db)<br>
+6\. [Properties per command](#properties-per-command)<br>
+7\. [Planned Changes](#planned-changes)<br>
+&emsp;7.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
 
 ## Description
@@ -105,62 +106,6 @@ forest->set_loop_mode(AudioCommand::LOOP_MODE_ON);
 AudioMixerServer::get_singleton()->execute(forest);
 ```
 
-## Planned changes
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#927](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/927)
-
-No new member, and saved files stay as they are. A command can also run on audio players, with [`AudioStreamPlayerServer.execute()`](Class-AudioStreamPlayerServer#execute). `AudioMixerServer.execute()` does the same as before.
-
-- **Changed:** [channel](#channel): for `AudioStreamPlayerServer` the name, path or [pattern](Class-AudioStreamPlayerServer#patterns) of the players, such as `Steps`.
-
-What each command does with a player:
-
-| Command | On a player |
-|---|---|
-| `Play`, `Toggle` | Sets `stream_path` if it is not empty, then plays from `position`. `Toggle` stops a player that plays or is paused. |
-| `Stop` | Stops, after `fade_time`. |
-| `Pause`, `Resume` | As `pause()` and `resume()` of the server. |
-| `Fade In` | Fades in. With a `stream_path`, cross-fades to it. |
-| `Fade Out`, `Cross Fade` | As `fade_out()` and `crossfade_to()` of the player. |
-| `Set Volume` | Moves `volume_db` of the player to the value, in `fade_time` seconds. |
-| `Set Pitch`, `Seek` | Sets `pitch_scale`, jumps to `position`. |
-| `Switch To Clip` | Switches the clip of an `AudioStreamInteractive`. |
-| `Stop All` | Stops all players. |
-| `Enqueue`, `Dequeue`, `Clear`, `Set Queue Index`, `Play Next`, `Play Previous`, `Play One Shot` | Error and `ERR_UNAVAILABLE`. Only `AudioMixerServer` has a queue and one-shots. |
-
-A negative `fade_time` acts at once. `loop_mode` is not used, because the stream of the player decides. Any other value than `LOOP_MODE_CHANNEL` gives one warning.
-
-### Commands on players and speakers
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
-> **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
-
-Two new values, and the three players and three speakers run commands too. Saved files keep their numbers.
-
-Constants: `COMMAND_RESTART_TRACK` and `COMMAND_FINISH_TRACK` in [enum Command](#enum-command).
-
-Where each command works. "Error" names the right place in its message, and nothing changes:
-
-| Command | Channel | Player node | Player server | Speaker |
-|---|---|---|---|---|
-| Play, Stop, Pause, Resume, Toggle, Fade In, Fade Out, Cross Fade, Set Pitch, Seek, Switch To Clip | yes | yes | yes | error |
-| Set Volume | yes | yes | yes | yes |
-| Play Next, Play Previous, Set Queue Index, Restart Track, Finish Track | queue | playlist | playlist | error |
-| Enqueue, Dequeue, Clear, Play One Shot | yes | error | error | error |
-| Stop All | all channels | error | all players | error |
-
-- **Playlist:** on a player with an [AudioStreamPlaylist](Class-AudioStreamPlaylist), the moves of [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577) with one track; `queue_index` is the track number. Without a playlist: error.
-- **Inspector:** shows the fields the chosen command uses at any place; a player's playlist ignores `fade_time` and `loop_mode` (its own `loop` and `loop_track` decide), a channel reads them. Hidden values stay in the file.
-- **Fields of the new values:** "Restart Track": none on a player; `loop_mode` on a channel. "Finish Track": none on a player; `fade_time`, `loop_mode` on a channel. The tooltip of each command says where it works.
-- **`channel`:** read by the two servers, not by a node.
-- **After #927:** its table above gives an error for "Play Next", "Play Previous" and "Set Queue Index" on a player. With this feature, a player with a playlist moves it instead.
-- **Old engines:** a `.tres` with 20 or 21 loads there, but `execute()` refuses it.
-
 ## Tutorials
 
 - [Guide: Audio-Commands](Audio-Commands)
@@ -209,8 +154,6 @@ Where each command works. "Error" names the right place in its message, and noth
 | 0.1.0 | `COMMAND_PLAY_ONE_SHOT` | 17 | Plays `stream_path` once on top of the channel (fire and forget, limited by [`AudioMixerChannel.max_polyphony`](Class-AudioMixerChannel#max_polyphony)). See [`AudioMixerServer.play_one_shot()`](Class-AudioMixerServer#play_one_shot). |
 | 0.1.0 | `COMMAND_SWITCH_TO_CLIP` | 18 | Switches the [AudioStreamInteractive](https://docs.godotengine.org/en/stable/classes/class_audiostreaminteractive.html) of the channel to `clip_name`. See [`AudioMixerServer.switch_to_clip()`](Class-AudioMixerServer#switch_to_clip). |
 | 0.1.0 | `COMMAND_STOP_ALL` | 19 | Stops all channels. See [`AudioMixerServer.stop_all()`](Class-AudioMixerServer#stop_all). |
-| 0.4.0 | `COMMAND_RESTART_TRACK` | 20 | Plays the current track again from its start. On a channel: the current queue entry. |
-| 0.4.0 | `COMMAND_FINISH_TRACK` | 21 | Ends the current track; what comes then is as at its end. On a channel: the next queue entry, as at its end. |
 
 ### enum LoopMode
 
@@ -336,3 +279,73 @@ Each command uses only these properties; the others are ignored. `channel` is re
 | `Play One Shot` | `stream_path` (required), `volume_db`, `pitch_scale` |
 | `Switch To Clip` | `clip_name` (required) |
 | `Stop All` | `fade_time` |
+
+## Planned Changes
+
+### Version 0.4.0
+
+Features: [#927](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/927) (Frozen), [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589) (Planned). When a feature is released, its rows and texts move into the sections above.
+
+#### Enumerations
+
+##### enum Command
+
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.4.0 | `COMMAND_RESTART_TRACK` | 20 | Plays the current track again from its start. On a channel: the current queue entry. |
+| 0.4.0 | `COMMAND_FINISH_TRACK` | 21 | Ends the current track; what comes then is as at its end. On a channel: the next queue entry, as at its end. |
+
+#### Feature #927
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#927](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/927)
+
+No new member, and saved files stay as they are. A command can also run on audio players, with [`AudioStreamPlayerServer.execute()`](Class-AudioStreamPlayerServer#execute). `AudioMixerServer.execute()` does the same as before.
+
+- **Changed:** [channel](#channel): for `AudioStreamPlayerServer` the name, path or [pattern](Class-AudioStreamPlayerServer#patterns) of the players, such as `Steps`.
+
+What each command does with a player:
+
+| Command | On a player |
+|---|---|
+| `Play`, `Toggle` | Sets `stream_path` if it is not empty, then plays from `position`. `Toggle` stops a player that plays or is paused. |
+| `Stop` | Stops, after `fade_time`. |
+| `Pause`, `Resume` | As `pause()` and `resume()` of the server. |
+| `Fade In` | Fades in. With a `stream_path`, cross-fades to it. |
+| `Fade Out`, `Cross Fade` | As `fade_out()` and `crossfade_to()` of the player. |
+| `Set Volume` | Moves `volume_db` of the player to the value, in `fade_time` seconds. |
+| `Set Pitch`, `Seek` | Sets `pitch_scale`, jumps to `position`. |
+| `Switch To Clip` | Switches the clip of an `AudioStreamInteractive`. |
+| `Stop All` | Stops all players. |
+| `Enqueue`, `Dequeue`, `Clear`, `Set Queue Index`, `Play Next`, `Play Previous`, `Play One Shot` | Error and `ERR_UNAVAILABLE`. Only `AudioMixerServer` has a queue and one-shots. |
+
+A negative `fade_time` acts at once. `loop_mode` is not used, because the stream of the player decides. Any other value than `LOOP_MODE_CHANNEL` gives one warning.
+
+#### Commands on players and speakers
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
+
+Two new values, and the three players and three speakers run commands too. Saved files keep their numbers.
+
+Constants: `COMMAND_RESTART_TRACK` and `COMMAND_FINISH_TRACK` in [enum Command](#enum-command).
+
+Where each command works. "Error" names the right place in its message, and nothing changes:
+
+| Command | Channel | Player node | Player server | Speaker |
+|---|---|---|---|---|
+| Play, Stop, Pause, Resume, Toggle, Fade In, Fade Out, Cross Fade, Set Pitch, Seek, Switch To Clip | yes | yes | yes | error |
+| Set Volume | yes | yes | yes | yes |
+| Play Next, Play Previous, Set Queue Index, Restart Track, Finish Track | queue | playlist | playlist | error |
+| Enqueue, Dequeue, Clear, Play One Shot | yes | error | error | error |
+| Stop All | all channels | error | all players | error |
+
+- **Playlist:** on a player with an [AudioStreamPlaylist](Class-AudioStreamPlaylist), the moves of [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577) with one track; `queue_index` is the track number. Without a playlist: error.
+- **Inspector:** shows the fields the chosen command uses at any place; a player's playlist ignores `fade_time` and `loop_mode` (its own `loop` and `loop_track` decide), a channel reads them. Hidden values stay in the file.
+- **Fields of the new values:** "Restart Track": none on a player; `loop_mode` on a channel. "Finish Track": none on a player; `fade_time`, `loop_mode` on a channel. The tooltip of each command says where it works.
+- **`channel`:** read by the two servers, not by a node.
+- **After #927:** its table above gives an error for "Play Next", "Play Previous" and "Set Queue Index" on a player. With this feature, a player with a playlist moves it instead.
+- **Old engines:** a `.tres` with 20 or 21 loads there, but `execute()` refuses it.

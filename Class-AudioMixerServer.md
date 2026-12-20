@@ -1,9 +1,10 @@
 # AudioMixerServer
 
 > [!IMPORTANT]
-> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **CREATED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#74](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/74)
+> **FEATURES:** [#74](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/74)
 
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
@@ -13,70 +14,71 @@ Server for global audio channels with queues, fades and cross-fades.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Planned changes](#planned-changes)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [channel_finished(channel: `StringName`, index: `int`)](#channel_finishedchannel-stringname-index-int)<br>
-&emsp;5.2\. [channel_started(channel: `StringName`, index: `int`, stream_path: `String`)](#channel_startedchannel-stringname-index-int-stream_path-string)<br>
-&emsp;5.3\. [command_executed(command_name: `StringName`, command: `AudioCommand`)](#command_executedcommand_name-stringname-command-audiocommand)<br>
-&emsp;5.4\. [ducking_changed(channel: `StringName`, ducked: `bool`)](#ducking_changedchannel-stringname-ducked-bool)<br>
-&emsp;5.5\. [fade_finished(channel: `StringName`)](#fade_finishedchannel-stringname)<br>
-&emsp;5.6\. [queue_finished(channel: `StringName`)](#queue_finishedchannel-stringname)<br>
-6\. [Enumerations](#enumerations)<br>
-&emsp;6.1\. [enum FadeCurve](#enum-fadecurve)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [add_channel](#add_channel)<br>
-&emsp;7.2\. [apply_layout](#apply_layout)<br>
-&emsp;7.3\. [clear_queue](#clear_queue)<br>
-&emsp;7.4\. [cross_fade](#cross_fade)<br>
-&emsp;7.5\. [dequeue](#dequeue)<br>
-&emsp;7.6\. [duck](#duck)<br>
-&emsp;7.7\. [enqueue](#enqueue)<br>
-&emsp;7.8\. [execute](#execute)<br>
-&emsp;7.9\. [execute_commands](#execute_commands)<br>
-&emsp;7.10\. [execute_group](#execute_group)<br>
-&emsp;7.11\. [execute_named](#execute_named)<br>
-&emsp;7.12\. [fade_in](#fade_in)<br>
-&emsp;7.13\. [fade_out](#fade_out)<br>
-&emsp;7.14\. [get_active_utterance_count](#get_active_utterance_count)<br>
-&emsp;7.15\. [get_channel](#get_channel)<br>
-&emsp;7.16\. [get_channel_names](#get_channel_names)<br>
-&emsp;7.17\. [get_channel_pitch_scale](#get_channel_pitch_scale)<br>
-&emsp;7.18\. [get_channel_playback](#get_channel_playback)<br>
-&emsp;7.19\. [get_channel_volume_db](#get_channel_volume_db)<br>
-&emsp;7.20\. [get_command_names](#get_command_names)<br>
-&emsp;7.21\. [get_duck_volume_db](#get_duck_volume_db)<br>
-&emsp;7.22\. [get_fade_gain](#get_fade_gain)<br>
-&emsp;7.23\. [get_playback_position](#get_playback_position)<br>
-&emsp;7.24\. [get_queue](#get_queue)<br>
-&emsp;7.25\. [get_queue_index](#get_queue_index)<br>
-&emsp;7.26\. [get_voice_count](#get_voice_count)<br>
-&emsp;7.27\. [has_channel](#has_channel)<br>
-&emsp;7.28\. [has_command](#has_command)<br>
-&emsp;7.29\. [is_ducked](#is_ducked)<br>
-&emsp;7.30\. [is_ducking_enabled](#is_ducking_enabled)<br>
-&emsp;7.31\. [is_fading](#is_fading)<br>
-&emsp;7.32\. [is_paused](#is_paused)<br>
-&emsp;7.33\. [is_playing](#is_playing)<br>
-&emsp;7.34\. [pause](#pause)<br>
-&emsp;7.35\. [play](#play)<br>
-&emsp;7.36\. [play_next](#play_next)<br>
-&emsp;7.37\. [play_one_shot](#play_one_shot)<br>
-&emsp;7.38\. [play_previous](#play_previous)<br>
-&emsp;7.39\. [register_commands](#register_commands)<br>
-&emsp;7.40\. [remove_channel](#remove_channel)<br>
-&emsp;7.41\. [resume](#resume)<br>
-&emsp;7.42\. [seek](#seek)<br>
-&emsp;7.43\. [set_channel_pitch_scale](#set_channel_pitch_scale)<br>
-&emsp;7.44\. [set_channel_volume_db](#set_channel_volume_db)<br>
-&emsp;7.45\. [set_ducking_enabled](#set_ducking_enabled)<br>
-&emsp;7.46\. [set_queue_index](#set_queue_index)<br>
-&emsp;7.47\. [stop](#stop)<br>
-&emsp;7.48\. [stop_all](#stop_all)<br>
-&emsp;7.49\. [switch_to_clip](#switch_to_clip)<br>
-&emsp;7.50\. [unduck](#unduck)<br>
-&emsp;7.51\. [unregister_commands](#unregister_commands)
+2\. [Tutorials](#tutorials)<br>
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+&emsp;4.1\. [channel_finished(channel: `StringName`, index: `int`)](#channel_finishedchannel-stringname-index-int)<br>
+&emsp;4.2\. [channel_started(channel: `StringName`, index: `int`, stream_path: `String`)](#channel_startedchannel-stringname-index-int-stream_path-string)<br>
+&emsp;4.3\. [command_executed(command_name: `StringName`, command: `AudioCommand`)](#command_executedcommand_name-stringname-command-audiocommand)<br>
+&emsp;4.4\. [ducking_changed(channel: `StringName`, ducked: `bool`)](#ducking_changedchannel-stringname-ducked-bool)<br>
+&emsp;4.5\. [fade_finished(channel: `StringName`)](#fade_finishedchannel-stringname)<br>
+&emsp;4.6\. [queue_finished(channel: `StringName`)](#queue_finishedchannel-stringname)<br>
+5\. [Enumerations](#enumerations)<br>
+&emsp;5.1\. [enum FadeCurve](#enum-fadecurve)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [add_channel](#add_channel)<br>
+&emsp;6.2\. [apply_layout](#apply_layout)<br>
+&emsp;6.3\. [clear_queue](#clear_queue)<br>
+&emsp;6.4\. [cross_fade](#cross_fade)<br>
+&emsp;6.5\. [dequeue](#dequeue)<br>
+&emsp;6.6\. [duck](#duck)<br>
+&emsp;6.7\. [enqueue](#enqueue)<br>
+&emsp;6.8\. [execute](#execute)<br>
+&emsp;6.9\. [execute_commands](#execute_commands)<br>
+&emsp;6.10\. [execute_group](#execute_group)<br>
+&emsp;6.11\. [execute_named](#execute_named)<br>
+&emsp;6.12\. [fade_in](#fade_in)<br>
+&emsp;6.13\. [fade_out](#fade_out)<br>
+&emsp;6.14\. [get_active_utterance_count](#get_active_utterance_count)<br>
+&emsp;6.15\. [get_channel](#get_channel)<br>
+&emsp;6.16\. [get_channel_names](#get_channel_names)<br>
+&emsp;6.17\. [get_channel_pitch_scale](#get_channel_pitch_scale)<br>
+&emsp;6.18\. [get_channel_playback](#get_channel_playback)<br>
+&emsp;6.19\. [get_channel_volume_db](#get_channel_volume_db)<br>
+&emsp;6.20\. [get_command_names](#get_command_names)<br>
+&emsp;6.21\. [get_duck_volume_db](#get_duck_volume_db)<br>
+&emsp;6.22\. [get_fade_gain](#get_fade_gain)<br>
+&emsp;6.23\. [get_playback_position](#get_playback_position)<br>
+&emsp;6.24\. [get_queue](#get_queue)<br>
+&emsp;6.25\. [get_queue_index](#get_queue_index)<br>
+&emsp;6.26\. [get_voice_count](#get_voice_count)<br>
+&emsp;6.27\. [has_channel](#has_channel)<br>
+&emsp;6.28\. [has_command](#has_command)<br>
+&emsp;6.29\. [is_ducked](#is_ducked)<br>
+&emsp;6.30\. [is_ducking_enabled](#is_ducking_enabled)<br>
+&emsp;6.31\. [is_fading](#is_fading)<br>
+&emsp;6.32\. [is_paused](#is_paused)<br>
+&emsp;6.33\. [is_playing](#is_playing)<br>
+&emsp;6.34\. [pause](#pause)<br>
+&emsp;6.35\. [play](#play)<br>
+&emsp;6.36\. [play_next](#play_next)<br>
+&emsp;6.37\. [play_one_shot](#play_one_shot)<br>
+&emsp;6.38\. [play_previous](#play_previous)<br>
+&emsp;6.39\. [register_commands](#register_commands)<br>
+&emsp;6.40\. [remove_channel](#remove_channel)<br>
+&emsp;6.41\. [resume](#resume)<br>
+&emsp;6.42\. [seek](#seek)<br>
+&emsp;6.43\. [set_channel_pitch_scale](#set_channel_pitch_scale)<br>
+&emsp;6.44\. [set_channel_volume_db](#set_channel_volume_db)<br>
+&emsp;6.45\. [set_ducking_enabled](#set_ducking_enabled)<br>
+&emsp;6.46\. [set_queue_index](#set_queue_index)<br>
+&emsp;6.47\. [stop](#stop)<br>
+&emsp;6.48\. [stop_all](#stop_all)<br>
+&emsp;6.49\. [switch_to_clip](#switch_to_clip)<br>
+&emsp;6.50\. [unduck](#unduck)<br>
+&emsp;6.51\. [unregister_commands](#unregister_commands)<br>
+7\. [Planned Changes](#planned-changes)<br>
+&emsp;7.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
 
 ## Description
@@ -168,15 +170,6 @@ Channels can also be controlled by data: an [AudioCommand](Class-AudioCommand) d
 **Note:** The mixer updates fades, detects the end of streams and advances queues once per frame, when the [AudioServer](https://docs.godotengine.org/en/stable/classes/class_audioserver.html) updates on the main thread (also while the [SceneTree](Class-SceneTree) is paused). The next queue entry therefore starts up to one frame after the previous one ended. For gapless sequences, put an [AudioStreamPlaylist](https://docs.godotengine.org/en/stable/classes/class_audiostreamplaylist.html) into one queue entry.
 
 **Note:** On the Web, streams play as samples by default (project setting `audio/general/default_playback_type.web`). Fades work for samples too; browsers start audio only after the first user input.
-
-## Planned changes
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
-> **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
-
-`execute()` runs the two new values of [AudioCommand](Class-AudioCommand#commands-on-players-and-speakers) on a channel: "Restart Track" plays the current queue entry from its start, "Finish Track" goes to the next entry as at the end of the current one, with `loop_mode` and `fade_time` as for "Play Next". No new member.
 
 ## Tutorials
 
@@ -591,3 +584,18 @@ A voice that was faded out with `fade_out()` while ducked stays silent: ducking 
 `void` **unregister_commands**(commands: `AudioCommands`)
 
 Removes the commands of `commands` from the registered commands. A name that another set of commands registered later stays registered; a name that this set had replaced is not restored.
+
+## Planned Changes
+
+### Version 0.4.0
+
+Features: [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589) (Planned). When a feature is released, its rows and texts move into the sections above.
+
+#### Feature #1589
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
+
+`execute()` runs the two new values of [AudioCommand](Class-AudioCommand#commands-on-players-and-speakers) on a channel: "Restart Track" plays the current queue entry from its start, "Finish Track" goes to the next entry as at the end of the current one, with `loop_mode` and `fade_time` as for "Play Next". No new member.

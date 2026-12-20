@@ -1,9 +1,10 @@
 # AccessibilitySettings
 
 > [!IMPORTANT]
-> **VERSION:** [0.1.0](Whats-New-0.1.0)<br>
+> **CREATED IN:** [0.1.0](Whats-New-0.1.0)<br>
+> **LAST UPDATED IN:** [0.1.0](Whats-New-0.1.0)<br>
 > **STATUS:** 🟢 Released<br>
-> **FEATURE:** [#27](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/27)
+> **FEATURES:** [#27](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/27)
 
 **Inherits:** [Settings](Class-Settings) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 
@@ -13,24 +14,24 @@ Settings resource of [AccessibilitySettingsServer](Class-AccessibilitySettingsSe
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Planned changes](#planned-changes)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [captions_enabled](#captions_enabled)<br>
-&emsp;5.2\. [color_scheme](#color_scheme)<br>
-&emsp;5.3\. [colorblind_mode](#colorblind_mode)<br>
-&emsp;5.4\. [custom_color_scheme_path](#custom_color_scheme_path)<br>
-&emsp;5.5\. [focus_outline_width](#focus_outline_width)<br>
-&emsp;5.6\. [font_size_factor](#font_size_factor)<br>
-&emsp;5.7\. [reduce_motion](#reduce_motion)<br>
-&emsp;5.8\. [reduce_transparency](#reduce_transparency)<br>
-&emsp;5.9\. [speak_focused_controls](#speak_focused_controls)<br>
-&emsp;5.10\. [speak_toasts](#speak_toasts)<br>
-&emsp;5.11\. [speech_persona](#speech_persona)<br>
-&emsp;5.12\. [subtitle_scale](#subtitle_scale)<br>
-&emsp;5.13\. [subtitles_enabled](#subtitles_enabled)<br>
-&emsp;5.14\. [ui_scale](#ui_scale)
+2\. [Tutorials](#tutorials)<br>
+3\. [Properties](#properties)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [captions_enabled](#captions_enabled)<br>
+&emsp;4.2\. [color_scheme](#color_scheme)<br>
+&emsp;4.3\. [colorblind_mode](#colorblind_mode)<br>
+&emsp;4.4\. [custom_color_scheme_path](#custom_color_scheme_path)<br>
+&emsp;4.5\. [focus_outline_width](#focus_outline_width)<br>
+&emsp;4.6\. [font_size_factor](#font_size_factor)<br>
+&emsp;4.7\. [reduce_motion](#reduce_motion)<br>
+&emsp;4.8\. [reduce_transparency](#reduce_transparency)<br>
+&emsp;4.9\. [speak_focused_controls](#speak_focused_controls)<br>
+&emsp;4.10\. [speech_persona](#speech_persona)<br>
+&emsp;4.11\. [subtitle_scale](#subtitle_scale)<br>
+&emsp;4.12\. [subtitles_enabled](#subtitles_enabled)<br>
+&emsp;4.13\. [ui_scale](#ui_scale)<br>
+5\. [Planned Changes](#planned-changes)<br>
+&emsp;5.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
 
 ## Description
@@ -40,22 +41,6 @@ The data of the settings domain `"accessibility"`. [AccessibilitySettingsServer]
 `ui_scale`, `font_size_factor`, `color_scheme`, `custom_color_scheme_path`, `focus_outline_width`, `speak_focused_controls` and `speech_persona` reach the engine (root window, its theme, [TTSServer](Class-TTSServer)). `reduce_motion`, `reduce_transparency`, `colorblind_mode`, `subtitles_enabled`, `captions_enabled` and `subtitle_scale` are game-side values: the engine stores them, and the game applies them.
 
 It can also be used as the project defaults of the domain: save an `AccessibilitySettings` as a `.tres` file and name it in the project setting `settings/accessibility/defaults`.
-
-## Planned changes
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#939](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/939)
-
-The player can have short messages read aloud.
-
-Members: [speak_toasts](#speak_toasts).
-
-
-| Question | Decision |
-|---|---|
-| Why not together with `speak_focused_controls`? | Someone may want messages read during play, but not every button of a menu. (decided by the agent, 2026-12-20) |
 
 ## Tutorials
 
@@ -74,7 +59,6 @@ Members: [speak_toasts](#speak_toasts).
 | 0.1.0 | `bool` | [reduce_motion](#reduce_motion) = `false` |
 | 0.1.0 | `bool` | [reduce_transparency](#reduce_transparency) = `false` |
 | 0.1.0 | `bool` | [speak_focused_controls](#speak_focused_controls) = `false` |
-| 0.4.0 | `bool` | [speak_toasts](#speak_toasts) = `false` |
 | 0.1.0 | `String` | [speech_persona](#speech_persona) = `""` |
 | 0.1.0 | `float` | [subtitle_scale](#subtitle_scale) = `1.0` |
 | 0.1.0 | `bool` | [subtitles_enabled](#subtitles_enabled) = `false` |
@@ -145,19 +129,6 @@ If `true`, the player wants opaque panels instead of transparent or blurred ones
 
 If `true`, the control that gets the focus in the root window is spoken with [TTSServer](Class-TTSServer) (see [`AccessibilitySettingsServer.get_control_speech_text()`](Class-AccessibilitySettingsServer#get_control_speech_text)). Skipped while a screen reader is active.
 
-### speak_toasts
-
-> [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#939](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/939)
-
-`bool` **speak_toasts** = `false`
-- `void set_speak_toasts(value: bool)`
-- `bool is_speaking_toasts()`
-
-If `true`, [ToastView](Class-ToastView) reads each new toast with [TTSServer](Class-TTSServer) and the persona `speech_persona`: first the title, then the text. It waits until other speech is over, also if the persona interrupts otherwise. A repeated toast is not read again. Nothing is read while a screen reader is active, because that one reads toasts itself. Without a voice on the device nothing happens. No input is invalid.
-
 ### speech_persona
 `String` **speech_persona** = `""`
 - `void set_speech_persona(value: String)`
@@ -185,3 +156,46 @@ If `true`, the game shows subtitles. Game-side.
 - `float get_ui_scale()`
 
 The scale of the whole GUI. Multiplies `Window.content_scale_factor` of the root window, together with the factor of [WindowSettingsServer](Class-WindowSettingsServer).
+
+## Planned Changes
+
+### Version 0.4.0
+
+Features: [#939](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/939) (Frozen). When a feature is released, its rows and texts move into the sections above.
+
+#### Properties
+
+| Version | Type | Name |
+|---|---|---|
+| 0.4.0 | `bool` | [speak_toasts](#speak_toasts) = `false` |
+
+#### Property Descriptions
+
+##### speak_toasts
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#939](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/939)
+
+`bool` **speak_toasts** = `false`
+- `void set_speak_toasts(value: bool)`
+- `bool is_speaking_toasts()`
+
+If `true`, [ToastView](Class-ToastView) reads each new toast with [TTSServer](Class-TTSServer) and the persona `speech_persona`: first the title, then the text. It waits until other speech is over, also if the persona interrupts otherwise. A repeated toast is not read again. Nothing is read while a screen reader is active, because that one reads toasts itself. Without a voice on the device nothing happens. No input is invalid.
+
+#### Feature #939
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#939](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/939)
+
+The player can have short messages read aloud.
+
+Members: [speak_toasts](#speak_toasts).
+
+
+| Question | Decision |
+|---|---|
+| Why not together with `speak_focused_controls`? | Someone may want messages read during play, but not every button of a menu. (decided by the agent, 2026-12-20) |
