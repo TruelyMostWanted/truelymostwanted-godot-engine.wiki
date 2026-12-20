@@ -107,7 +107,7 @@ Features: [#922](https://github.com/TruelyMostWanted/truelymostwanted-godot-engi
 - `void set_node_tags(value: int)`
 - `int get_node_tags()`
 
-All tags of this node as one number. Tag 1 is the value 1, tag 2 is 2, tag 3 is 4, tag 4 is 8 and so on up to tag 64. In C# it is a `ulong`.
+All tags of this node as one number. Tag 1 is the value 1, tag 2 is 2, tag 3 is 4, tag 4 is 8 and so on up to tag 64. In C# it is a `ulong`. In the inspector it is the first field of the group **Tags**.
 
 - `0` means no tags. It is not saved, so old scenes stay as they are.
 - Duplicating the node, changing its type and placing its scene keep the tags.

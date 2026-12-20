@@ -40,7 +40,7 @@ Groups work as before. A node can have both.
 
 ## Where you see it
 
-Every node has the row **Node Tags** in the inspector, above Process. It is the grid you know from collision layers.
+Every node has the group **Tags** in the inspector, above Process. Its first field is **Node Tags**. It is the grid you know from collision layers.
 
 ![Sketch of the inspector: the Node Tags grid without tags, with tags, with its menu, without names, with all 64 squares, as a field of a script and read-only](images/Node-Tags/node-tags-inspector.png)
 
