@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#954](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/954)
 
 **Inherits:** [GeometryInstance3D](https://docs.godotengine.org/en/stable/classes/class_geometryinstance3d.html) < [VisualInstance3D](https://docs.godotengine.org/en/stable/classes/class_visualinstance3d.html) < [Node3D](https://docs.godotengine.org/en/stable/classes/class_node3d.html) < [Node](https://docs.godotengine.org/en/stable/classes/class_node.html)
@@ -143,6 +143,8 @@ On invalid input: a number that is not finite gives an error, and the old value 
 
 Multiplied with the texture. A shader gets it as `COLOR`. A `StandardMaterial3D` uses it only with "Use as Albedo" under "Vertex Color".
 
+On invalid input: a color with a number that is not finite gives an error, and the old value stays.
+
 ### color_gradient
 `Gradient` **color_gradient**
 
@@ -209,6 +211,7 @@ Width from the start to the end of the path, multiplied with [width](#width). `n
 
 | Question | Decision | Example |
 |---|---|---|
+| Why this name? | It is the picture along a path. `SpriteSheet.texture_path` is something else, the file of a texture. (decided by me, 2026-12-20) | `TexturePath3D.new()` |
 | Why a child of the path? | Rails and train use the same curve. (decided by the agent, 2026-12-20) | `$Track.add_child(rails)` |
 | Why is it not a `LineBase3D`, as `Trail3D` is? | That class is experimental, and Godot still changes it. Only its two enums are used. (decided by the agent, 2026-12-20) | `LineBase3D.TILING_MODE_TILE` |
 | Why other names than in `TexturePath2D`? | Each has the names of its neighbors: `Line2D` in 2D, `Trail3D` in 3D. (decided by the agent, 2026-12-20) | `rails.color`, `band.default_color` |

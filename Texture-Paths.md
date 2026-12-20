@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#954](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/954)
 
 A texture path is a picture that follows a path: a conveyor belt, rails, an electric line. You draw the path once, and everything on it stays together. Related: [[Class-TexturePath2D]], [[Class-TexturePath3D]], [[Audio-Spectrum-Texture]].
@@ -70,7 +70,7 @@ Draw the path with its own toolbar. The band is a child of the path and moves wi
 
 ![Sketch of the shapes: once, repeated, width and color, closed, bends](images/Texture-Paths/band-shapes.png)
 
-Drag a point of the path, and the belt follows. For a ring, put the last point on the first one. The plates then fit without a seam.
+Drag a point of the path, and the belt follows. For a ring, put the last point on the first one. The plates then fit without a seam. A click on the belt selects it in the 2D view, and one path can have several bands.
 
 The same by script:
 
@@ -124,7 +124,7 @@ Line2D *Factory::add_band(Path2D *belt) {
 
 ### 2. Let the belt run
 
-Set "Autoscroll" to 64. The belt runs with 64 pixels per second when the game starts, in the editor it stands still. A negative value runs backwards.
+Set "Autoscroll" to 64. The belt runs with 64 pixels per second when the game starts, in the editor and in a paused game it stands still. A negative value runs backwards. It runs as evenly after many hours as at the start.
 
 The boxes should move with it. The offset of the belt has the same unit as the progress of a box:
 
@@ -246,9 +246,13 @@ Node3D *Valley::add_rails(Path3D *track) {
 
 The texture repeats every 2 m, because it is square and the band is 2 m wide. For another length, set "Tile Length".
 
+- Lamps and the sun light the rails. For something that has its own brightness, such as a display, turn off "Shaded".
+- Transparent parts of the texture are see-through.
+- A click on the rails selects them in the 3D view.
+
 ### 5. Draw an electric line for a voice
 
-[[Audio-Spectrum-Texture]] gives a live texture of a sound. A band shows it along a path.
+[[Audio-Spectrum-Texture]] gives a live texture of a sound. A band shows it along a path. The shader gets the place on the band as `UV`, so the band itself needs no texture.
 
 **In 2D:** leave "Texture Mode" on Stretch and give the band the `ShaderMaterial` with the template `Audio Line` from that page. Nothing else changes.
 
@@ -348,6 +352,8 @@ The Scene dock shows a yellow sign at the band:
 | The inside of a bend covers itself | The bend is tighter than half the width. Make the bend wider or the band thinner. |
 | The whole atlas on the band | A part of an atlas cannot repeat. Save the part as a picture of its own. |
 | A flat or thin line in 3D, with a material of your own | With Billboard the material needs the `vertex()` from [[Class-TexturePath3D]]. |
+| Rails are drawn, but with a yellow sign | "Up Vector" is off in the curve. The band uses the Y axis of the path instead. |
+| An error in the debugger, and the value stays the old one | The number is not finite, for example after a division by 0. |
 | Corners in 3D look rough | Make "Bake Interval" of the curve smaller. |
 
 ![Sketch of the script editor and of the errors in the debugger](images/Texture-Paths/script-and-errors.png)

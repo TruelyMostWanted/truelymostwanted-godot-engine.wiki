@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#954](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/954)
 
 **Inherits:** [Line2D](https://docs.godotengine.org/en/stable/classes/class_line2d.html) < [Node2D](https://docs.godotengine.org/en/stable/classes/class_node2d.html) < [CanvasItem](https://docs.godotengine.org/en/stable/classes/class_canvasitem.html) < [Node](https://docs.godotengine.org/en/stable/classes/class_node.html)
@@ -116,6 +116,7 @@ On invalid input: a number that is not finite gives an error, and the old value 
 
 | Question | Decision | Example |
 |---|---|---|
+| Why this name? | It is the picture along a path. `SpriteSheet.texture_path` is something else, the file of a texture. (decided by me, 2026-12-20) | `TexturePath2D.new()` |
 | Why a child of the path? | Band and boxes use the same curve. They cannot drift apart. (decided by the agent, 2026-12-20) | `$Belt.add_child(band)` |
 | Why is it a `Line2D`? | Width, joints, caps and colors are there already, as in `Trail2D`. (decided by the agent, 2026-12-20) | `band.width = 64.0` |
 | Why two values for moving? | One for a belt that just runs, one for a script or an animation. `Parallax2D` has the same two names. (decided by the agent, 2026-12-20) | `band.scroll_offset = 100.0` |
