@@ -1,0 +1,152 @@
+# PaintEditor
+
+> **Status:** 🟡 Planned · Contract: [#1285](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1285) · Version: 0.4.0
+
+**Inherits:** [PanelContainer](https://docs.godotengine.org/en/stable/classes/class_panelcontainer.html)
+
+The ready paint tool: toolbar, canvas, layers and undo.
+
+<!-- toc -->
+**Contents**
+
+1\. [Responsibility](#responsibility)<br>
+2\. [Description](#description)<br>
+3\. [Tutorials](#tutorials)<br>
+4\. [Properties](#properties)<br>
+5\. [Methods](#methods)<br>
+6\. [Signals](#signals)<br>
+&emsp;6.1\. [step_finished(step: `PaintStep`)](#step_finishedstep-paintstep)<br>
+7\. [Theme Properties](#theme-properties)<br>
+8\. [Property Descriptions](#property-descriptions)<br>
+&emsp;8.1\. [history_enabled](#history_enabled)<br>
+&emsp;8.2\. [layers_visible](#layers_visible)<br>
+&emsp;8.3\. [picture](#picture)<br>
+&emsp;8.4\. [undo_memory_limit](#undo_memory_limit)<br>
+9\. [Method Descriptions](#method-descriptions)<br>
+&emsp;9.1\. [get_canvas](#get_canvas)<br>
+&emsp;9.2\. [get_undo_redo](#get_undo_redo)<br>
+10\. [Decisions](#decisions)
+<!-- /toc -->
+
+## Responsibility
+
+- **Does:** puts the three paint controls together and keeps the undo of a game.
+- **Does not:** paint (that is [PaintCanvas](Class-PaintCanvas)), save files, or close itself (that is your scene).
+- **Used by:** game menus, the paint window of the editor.
+- **Data model:** [#1284](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1284), model `PaintEditor`
+
+## Description
+
+Add it to a menu, set [picture](#picture), and the player can paint. Buttons such as Save and Cancel are yours.
+
+- **Parts:** [PaintToolbar](Class-PaintToolbar), [PaintCanvas](Class-PaintCanvas) and [PaintLayerPanel](Class-PaintLayerPanel) are built inside. Reach the canvas with [get_canvas](#get_canvas).
+- **Undo:** buttons, Ctrl+Z and Ctrl+Shift+Z. It is a normal `UndoRedo`, see [get_undo_redo](#get_undo_redo).
+- **Memory:** the oldest steps go when all steps together need more than [undo_memory_limit](#undo_memory_limit).
+- **Another layout:** use the three controls one by one, as the guide shows.
+
+Use it only on the main thread, like every control in the scene tree. It works the same on all platforms and on the web.
+
+**GDScript**
+```gdscript
+@onready var editor: PaintEditor = $Editor
+
+func open(picture: PaintPicture) -> void:
+	editor.picture = picture.duplicate(true)
+	show()
+	editor.get_canvas().grab_focus()
+```
+
+**C#**
+```csharp
+public void Open(PaintPicture picture)
+{
+    var editor = GetNode<PaintEditor>(path: "Editor");
+    editor.Picture = (PaintPicture)picture.Duplicate(deep: true);
+    Show();
+    editor.GetCanvas().GrabFocus();
+}
+```
+
+## Tutorials
+
+- [Paint-On-Textures](Paint-On-Textures)
+
+## Properties
+
+| Type | Name | Default |
+|---|---|---|
+| `bool` | [history_enabled](#history_enabled) | `true` |
+| `bool` | [layers_visible](#layers_visible) | `true` |
+| `PaintPicture` | [picture](#picture) | `null` |
+| `int` | [undo_memory_limit](#undo_memory_limit) | `67108864` |
+
+## Methods
+
+| Return | Signature |
+|---|---|
+| `PaintCanvas` | [get_canvas](#get_canvas)() const |
+| `UndoRedo` | [get_undo_redo](#get_undo_redo)() const |
+
+## Signals
+
+### step_finished(step: `PaintStep`)
+
+Emitted after every finished change of the player, in the picture or in the layers. With `history_enabled`, the step is already in the history. Not emitted by undo and redo.
+
+## Theme Properties
+
+| Type | Name | Default | Description |
+|---|---|---|---|
+| `StyleBox` | panel | as in `PanelContainer` | Background. |
+| `Texture2D` | undo, redo | icons of the editor | Icons of the two buttons. |
+| `int` | separation | 8 | Space between the parts. A negative number counts as 0. |
+
+## Property Descriptions
+
+### history_enabled
+`bool` **history_enabled** = `true`
+- `void set_history_enabled(value: bool)`
+- `bool is_history_enabled()`
+
+If `false`, there are no undo buttons and no history. `step_finished` still arrives, so you can keep your own. The paint window of the editor uses it that way. No input is invalid.
+
+### layers_visible
+`bool` **layers_visible** = `true`
+- `void set_layers_visible(value: bool)`
+- `bool are_layers_visible()`
+
+If `false`, the list of layers is hidden. No input is invalid.
+
+### picture
+`PaintPicture` **picture** = `null`
+- `void set_picture(value: PaintPicture)`
+- `PaintPicture get_picture()`
+
+The picture to paint on. Setting it clears the undo. On invalid input: a picture without a layer counts as `null`, with an error in the console.
+
+### undo_memory_limit
+`int` **undo_memory_limit** = `67108864`
+- `void set_undo_memory_limit(value: int)`
+- `int get_undo_memory_limit()`
+
+Bytes that all undo steps together may need, 64 MiB at first. The last step is always kept. On invalid input: a negative number gives an error in the console and changes nothing.
+
+## Method Descriptions
+
+### get_canvas
+`PaintCanvas` **get_canvas**() const
+
+Returns the canvas inside, to set tool, brush or color. Do not free it. On invalid input: it takes none.
+
+### get_undo_redo
+`UndoRedo` **get_undo_redo**() const
+
+Returns the history, for own buttons or to ask `has_undo()`. It belongs to this control, do not free it. It is empty if `history_enabled` is `false`. On invalid input: it takes none.
+
+## Decisions
+
+| Question | Decision | Example |
+|---|---|---|
+| Are Save and Cancel part of it? | No. Only the game knows where the drawing goes. (decided by the agent, 2026-12-20) | `ResourceSaver.save(editor.picture, "user://shield.res")` |
+| Why does the editor window not use this history? | The editor has its own undo for everything. (decided by the agent, 2026-12-20) | `history_enabled = false` |
+| Is there a limit for the number of steps? | No, only for the memory. Many short strokes need less than one large fill. (decided by the agent, 2026-12-20) | `editor.undo_memory_limit = 16 * 1024 * 1024` |

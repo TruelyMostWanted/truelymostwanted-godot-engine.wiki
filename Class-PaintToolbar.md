@@ -1,0 +1,80 @@
+# PaintToolbar
+
+> **Status:** 🟡 Planned · Contract: [#1285](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1285) · Version: 0.4.0
+
+**Inherits:** [HFlowContainer](https://docs.godotengine.org/en/stable/classes/class_hflowcontainer.html)
+
+Buttons and sliders for tool, brush and color of a canvas.
+
+<!-- toc -->
+**Contents**
+
+1\. [Responsibility](#responsibility)<br>
+2\. [Description](#description)<br>
+3\. [Tutorials](#tutorials)<br>
+4\. [Properties](#properties)<br>
+5\. [Theme Properties](#theme-properties)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [canvas](#canvas)<br>
+7\. [Decisions](#decisions)
+<!-- /toc -->
+
+## Responsibility
+
+- **Does:** shows and changes the settings of one [PaintCanvas](Class-PaintCanvas).
+- **Does not:** paint (that is [PaintCanvas](Class-PaintCanvas)), list layers (that is [PaintLayerPanel](Class-PaintLayerPanel)), or have undo buttons (that is [PaintEditor](Class-PaintEditor)).
+- **Used by:** [PaintEditor](Class-PaintEditor), the scenes of the user.
+- **Data model:** [#1284](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1284), none, it keeps only its canvas
+
+## Description
+
+Put it next to a [PaintCanvas](Class-PaintCanvas) when you want your own layout, for example on a phone. It wraps into the width it gets.
+
+- It shows only what the tool needs: hardness for a round brush, "Filled" for shapes, "Tolerance" for fill.
+- The color button opens a `ColorPicker`.
+- If a script changes the canvas, the buttons follow.
+
+Use it only on the main thread, like every control in the scene tree. It works the same on all platforms and on the web.
+
+**GDScript**
+```gdscript
+$Toolbar.canvas = $Canvas
+```
+
+**C#**
+```csharp
+GetNode<PaintToolbar>(path: "Toolbar").Canvas = GetNode<PaintCanvas>(path: "Canvas");
+```
+
+## Tutorials
+
+- [Paint-On-Textures](Paint-On-Textures)
+
+## Properties
+
+| Type | Name | Default |
+|---|---|---|
+| `PaintCanvas` | [canvas](#canvas) | `null` |
+
+## Theme Properties
+
+| Type | Name | Default | Description |
+|---|---|---|---|
+| `int` | button_size | 34 | Smallest width and height of a button in pixels. Use 44 for touch. A negative number counts as 0. |
+| `Texture2D` | brush, eraser, line, rectangle, ellipse, fill, pick_color | icons of the 2D editor | Icons of the tools. |
+
+## Property Descriptions
+
+### canvas
+`PaintCanvas` **canvas** = `null`
+- `void set_canvas(value: PaintCanvas)`
+- `PaintCanvas get_canvas()`
+
+The canvas whose settings are shown. You can choose it in the inspector. `null` turns all buttons grey, also after the canvas was freed. No input is invalid.
+
+## Decisions
+
+| Question | Decision | Example |
+|---|---|---|
+| Can I hide single tools? | Not in this version. A game with few tools builds its own buttons. (decided by the agent, 2026-12-20) | `canvas.tool = PaintCanvas.TOOL_FILL` in your button. |
+| Does the toolbar emit signals? | No. The canvas does, so there is one place to listen to. (decided by the agent, 2026-12-20) | `canvas.settings_changed` |
