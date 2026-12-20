@@ -14,19 +14,20 @@ A collection of [InputAction](Class-InputAction)s with lookup by action name.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [actions](#actions)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [add_action](#add_action)<br>
-&emsp;6.2\. [clear](#clear)<br>
-&emsp;6.3\. [get_action](#get_action)<br>
-&emsp;6.4\. [get_action_count](#get_action_count)<br>
-&emsp;6.5\. [get_action_names](#get_action_names)<br>
-&emsp;6.6\. [has_action](#has_action)<br>
-&emsp;6.7\. [remove_action](#remove_action)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [actions](#actions)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [add_action](#add_action)<br>
+&emsp;5.2\. [clear](#clear)<br>
+&emsp;5.3\. [get_action](#get_action)<br>
+&emsp;5.4\. [get_action_count](#get_action_count)<br>
+&emsp;5.5\. [get_action_names](#get_action_names)<br>
+&emsp;5.6\. [has_action](#has_action)<br>
+&emsp;5.7\. [remove_action](#remove_action)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -34,33 +35,6 @@ A collection of [InputAction](Class-InputAction)s with lookup by action name.
 An `InputActions` resource holds a list of [InputAction](Class-InputAction)s whose names are unique. The [InputMap](Class-InputMap) references two of them as its layers ([`InputMap.get_input_actions()`](Class-InputMap#get_input_actions)), and it is the settings resource of [InputMapSettingsServer](Class-InputMapSettingsServer). It emits `Resource.changed` when its list or one of its actions changes. Adding an action with a name that is already in the list replaces the old one in its place. Looking up an action by name is fast, also for hundreds of actions.
 
 The list is the typed array `actions`, so it can be edited in the Inspector and saved as `.tres` or `.res` with the events as sub-resources. [InputMapSettingsServer](Class-InputMapSettingsServer) writes it to its settings file as records with named fields, one per action and one per event.
-
-**GDScript**
-```gdscript
-var actions = InputActions.new()
-var jump = InputAction.new()
-jump.action = &"jump"
-jump.events = InputMapSettingsServer.text_to_events("KeyboardLabel:Space; Gamepad:A")
-actions.add_action(jump)
-InputMap.set_input_actions(actions)
-print(actions.has_action(&"jump")) # Prints true
-```
-
-**C#**
-```csharp
-var actions = new InputActions();
-var jump = new InputAction();
-jump.Action = "jump";
-jump.Events = InputMapSettingsServer.TextToEvents("KeyboardLabel:Space; Gamepad:A");
-actions.AddAction(jump);
-InputMap.Singleton.SetInputActions(actions);
-GD.Print(actions.HasAction("jump")); // Prints True
-```
-
-## Tutorials
-
-- [Guide: Input-Map-Settings](Input-Map-Settings)
-- [Guide: Settings-Servers](Settings-Servers)
 
 ## Properties
 
@@ -125,3 +99,32 @@ Returns `true` if the list has an action named `action`.
 `bool` **remove_action**(action: `StringName`)
 
 Removes the action named `action`. Returns `true` if an action was removed, `false` if the list has none with that name.
+
+## Example
+
+**GDScript**
+```gdscript
+var actions = InputActions.new()
+var jump = InputAction.new()
+jump.action = &"jump"
+jump.events = InputMapSettingsServer.text_to_events("KeyboardLabel:Space; Gamepad:A")
+actions.add_action(jump)
+InputMap.set_input_actions(actions)
+print(actions.has_action(&"jump")) # Prints true
+```
+
+**C#**
+```csharp
+var actions = new InputActions();
+var jump = new InputAction();
+jump.Action = "jump";
+jump.Events = InputMapSettingsServer.TextToEvents("KeyboardLabel:Space; Gamepad:A");
+actions.AddAction(jump);
+InputMap.Singleton.SetInputActions(actions);
+GD.Print(actions.HasAction("jump")); // Prints True
+```
+
+## Guides
+
+- [Guide: Input-Map-Settings](Input-Map-Settings)
+- [Guide: Settings-Servers](Settings-Servers)

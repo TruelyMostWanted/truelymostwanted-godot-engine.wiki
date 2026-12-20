@@ -16,7 +16,8 @@ A menu that lists the actions of the InputMap. Guide: [Device Option Buttons](De
 1\. [Properties](#properties)<br>
 2\. [Methods](#methods)<br>
 3\. [Signals](#signals)<br>
-4\. [Descriptions](#descriptions)
+4\. [Descriptions](#descriptions)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Properties
@@ -45,3 +46,7 @@ A menu that lists the actions of the InputMap. Guide: [Device Option Buttons](De
 - `refresh()`: rebuilds the list; does nothing in the editor.
 
 C++ header: `scene/gui/input_action_option_button.h`. C#: `InputActionOptionButton`.
+
+## Guides
+
+- [Device Option Buttons](Device-Option-Buttons)

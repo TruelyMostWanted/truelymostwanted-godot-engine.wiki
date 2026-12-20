@@ -40,7 +40,9 @@ Captures the next input of the player, filters it and binds it to an action thro
 &emsp;7.7\. [is_conflict_pending](#is_conflict_pending)<br>
 &emsp;7.8\. [resolve_conflict_allow](#resolve_conflict_allow)<br>
 &emsp;7.9\. [resolve_conflict_swap](#resolve_conflict_swap)<br>
-&emsp;7.10\. [update](#update)
+&emsp;7.10\. [update](#update)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -52,71 +54,6 @@ If another action already uses the event, `conflict_mode` decides: ask the menu 
 The signals of this class describe the flow (`started`, `conflict`, `completed`, `canceled`). The new events themselves are announced by the server: [`InputMapSettingsServer.action_events_changed`](Class-InputMapSettingsServer#action_events_changedaction-stringname) is emitted for every action that changed (both actions on a swap) after the change is applied to the [InputMap](Class-InputMap) and before `completed`. There is no built-in cancel key, because Escape can be a binding; the menu calls `cancel()`.
 
 Several rebinders can run at the same time, for example one per player in local co-op with `device_filter` `DEVICE_GAMEPAD` and their own `gamepad_device`. Use it from the main thread.
-
-**GDScript**
-```gdscript
-var rebinder := InputActionRebinder.new()
-
-func _ready():
-	rebinder.device_filter = InputActionRebinder.DEVICE_KEYBOARD_MOUSE
-	rebinder.completed.connect(func(action, index, event): print("%s: %s" % [action, InputMapSettingsServer.get_event_label(event)]))
-
-func _on_jump_button_pressed():
-	rebinder.begin(&"jump", 0)
-
-func _input(event):
-	if rebinder.update(event):
-		get_viewport().set_input_as_handled()
-```
-
-**C#**
-```csharp
-private InputActionRebinder _rebinder = new InputActionRebinder();
-
-public override void _Ready()
-{
-	_rebinder.DeviceFilter = InputActionRebinder.DeviceFilterEnum.KeyboardMouse;
-	_rebinder.Completed += (action, index, @event) => GD.Print($"{action}: {InputMapSettingsServer.GetEventLabel(@event)}");
-}
-
-private void OnJumpButtonPressed()
-{
-	_rebinder.Begin("jump", 0);
-}
-
-public override void _Input(InputEvent @event)
-{
-	if (_rebinder.Update(@event))
-	{
-		GetViewport().SetInputAsHandled();
-	}
-}
-```
-
-**C#**
-```csharp
-private InputActionRebinder _rebinder = new InputActionRebinder();
-
-public override void _Ready()
-{
-    _rebinder.DeviceFilter = InputActionRebinder.DeviceFilterEnum.KeyboardMouse;
-    _rebinder.Completed += (action, index, @event) => GD.Print($"{action}: {InputMapSettingsServer.GetEventLabel(@event)}");
-}
-
-private void OnJumpButtonPressed()
-{
-    _rebinder.Begin("jump", 0);
-}
-
-public override void _Input(InputEvent @event)
-{
-    if (_rebinder.Update(@event))
-    {
-        GetViewport().SetInputAsHandled();
-    }
-}
-
-```
 
 ## Properties
 
@@ -282,3 +219,75 @@ Not used: events while no session is active or a conflict of `CONFLICT_ASK` is o
 A modifier key (`Shift`, `Ctrl`, `Alt`, `Meta`) pressed on its own is used but not bound yet: if another key follows, the combination is bound (`Keyboard:Ctrl+S`); if the modifier is released first, the modifier alone is bound.
 
 A usable event without conflict is bound at once and `completed` is emitted. With a conflict, `conflict_mode` decides.
+
+## Example
+
+**GDScript**
+```gdscript
+var rebinder := InputActionRebinder.new()
+
+func _ready():
+	rebinder.device_filter = InputActionRebinder.DEVICE_KEYBOARD_MOUSE
+	rebinder.completed.connect(func(action, index, event): print("%s: %s" % [action, InputMapSettingsServer.get_event_label(event)]))
+
+func _on_jump_button_pressed():
+	rebinder.begin(&"jump", 0)
+
+func _input(event):
+	if rebinder.update(event):
+		get_viewport().set_input_as_handled()
+```
+
+**C#**
+```csharp
+private InputActionRebinder _rebinder = new InputActionRebinder();
+
+public override void _Ready()
+{
+	_rebinder.DeviceFilter = InputActionRebinder.DeviceFilterEnum.KeyboardMouse;
+	_rebinder.Completed += (action, index, @event) => GD.Print($"{action}: {InputMapSettingsServer.GetEventLabel(@event)}");
+}
+
+private void OnJumpButtonPressed()
+{
+	_rebinder.Begin("jump", 0);
+}
+
+public override void _Input(InputEvent @event)
+{
+	if (_rebinder.Update(@event))
+	{
+		GetViewport().SetInputAsHandled();
+	}
+}
+```
+
+**C#**
+```csharp
+private InputActionRebinder _rebinder = new InputActionRebinder();
+
+public override void _Ready()
+{
+    _rebinder.DeviceFilter = InputActionRebinder.DeviceFilterEnum.KeyboardMouse;
+    _rebinder.Completed += (action, index, @event) => GD.Print($"{action}: {InputMapSettingsServer.GetEventLabel(@event)}");
+}
+
+private void OnJumpButtonPressed()
+{
+    _rebinder.Begin("jump", 0);
+}
+
+public override void _Input(InputEvent @event)
+{
+    if (_rebinder.Update(@event))
+    {
+        GetViewport().SetInputAsHandled();
+    }
+}
+
+```
+
+## Guides
+
+- [Input Icons](Input-Icons)
+- [Input Map Settings](Input-Map-Settings)

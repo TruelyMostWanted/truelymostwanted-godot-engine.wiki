@@ -16,7 +16,8 @@ The content of a version 2 settings file of [InputMapSettingsServer](Class-Input
 1\. [Description](#description)<br>
 2\. [Properties](#properties)<br>
 3\. [Property Descriptions](#property-descriptions)<br>
-&emsp;3.1\. [actions](#actions)
+&emsp;3.1\. [actions](#actions)<br>
+4\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -37,3 +38,7 @@ The file form of [InputActions](Class-InputActions) in the settings files of [In
 - `InputMapSetting[] get_actions()`
 
 The actions, one row each.
+
+## Guides
+
+- No guide yet.

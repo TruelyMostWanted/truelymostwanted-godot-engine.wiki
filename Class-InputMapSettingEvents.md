@@ -16,7 +16,8 @@ The content of the CSV settings file of [InputMapSettingsServer](Class-InputMapS
 1\. [Description](#description)<br>
 2\. [Properties](#properties)<br>
 3\. [Property Descriptions](#property-descriptions)<br>
-&emsp;3.1\. [actions](#actions)
+&emsp;3.1\. [actions](#actions)<br>
+4\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -37,3 +38,7 @@ The CSV form of [InputActions](Class-InputActions): one [InputMapSettingEvent](C
 - `InputMapSettingEvent[] get_actions()`
 
 The rows, one per event. The list is called `actions` like the list of the settings.
+
+## Guides
+
+- No guide yet.

@@ -15,7 +15,7 @@ Reads INI text or files as objects and values.
 
 1\. [Description](#description)<br>
 2\. [Methods](#methods)<br>
-3\. [Method descriptions](#method-descriptions)<br>
+3\. [Method Descriptions](#method-descriptions)<br>
 &emsp;3.1\. [deserialize](#deserialize)<br>
 &emsp;3.2\. [deserialize_from_file](#deserialize_from_file)<br>
 &emsp;3.3\. [deserialize_from_file_into](#deserialize_from_file_into)<br>
@@ -24,24 +24,15 @@ Reads INI text or files as objects and values.
 &emsp;3.6\. [try_deserialize](#try_deserialize)<br>
 &emsp;3.7\. [try_deserialize_from_file](#try_deserialize_from_file)<br>
 &emsp;3.8\. [try_deserialize_from_file_into](#try_deserialize_from_file_into)<br>
-&emsp;3.9\. [try_deserialize_into](#try_deserialize_into)
+&emsp;3.9\. [try_deserialize_into](#try_deserialize_into)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
 [INIDeserializer](Class-INIDeserializer) reads INI text. It is static; the caller names the type (a class, a script, a typed array such as `Array[Item]`). Without a type (`null`) every value is text, or typed by `INIOptions.layout`; a layout file `<name>_data_layout.ini` next to the file is used before it. A file without sections is one record: a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html), else an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of records.
 Values come from text: `3` reads as an [int] into an [int] variable, `melee,metal` as a list into an array variable. An empty value keeps the default of the variable. Names of 0.3.2 files (`$type`) are unknown names.
-
-
-**GDScript**
-```gdscript
-var items = INIDeserializer.deserialize_from_file("user://items.ini", Array[Item])
-```
-
-**C#**
-```csharp
-var items = IniDeserializer.DeserializeFromFile("user://items.ini", typeof(Item[]));
-```
 
 See [INI](INI).
 
@@ -59,7 +50,7 @@ See [INI](INI).
 | 0.3.3 | `DataResult` | [try_deserialize_from_file_into](#try_deserialize_from_file_into)(path: String, target: Variant, options: INIOptions = null) static |
 | 0.3.3 | `DataResult` | [try_deserialize_into](#try_deserialize_into)(text: String, target: Variant, options: INIOptions = null) static |
 
-## Method descriptions
+## Method Descriptions
 
 ### deserialize
 Reads `text` as `type`. Prints the error and returns `null` on failure.
@@ -87,3 +78,19 @@ Like [deserialize_from_file_into](#deserialize_from_file_into), with the details
 
 ### try_deserialize_into
 Like [deserialize_into](#deserialize_into), with the details in the result.
+
+## Example
+
+**GDScript**
+```gdscript
+var items = INIDeserializer.deserialize_from_file("user://items.ini", Array[Item])
+```
+
+**C#**
+```csharp
+var items = IniDeserializer.DeserializeFromFile("user://items.ini", typeof(Item[]));
+```
+
+## Guides
+
+- [Data tables](Data-Tables)

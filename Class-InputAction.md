@@ -31,7 +31,9 @@ One action of the [InputMap](Class-InputMap) as a resource: its name, deadzone a
 &emsp;6.6\. [get_event_device](#get_event_device)<br>
 &emsp;6.7\. [has_event](#has_event)<br>
 &emsp;6.8\. [remove_event](#remove_event)<br>
-&emsp;6.9\. [text_to_event](#text_to_event)
+&emsp;6.9\. [text_to_event](#text_to_event)<br>
+7\. [Example](#example)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -51,40 +53,6 @@ An `InputAction` describes one action of the [InputMap](Class-InputMap) (`"jump"
 - Input of a gamepad axis, with the direction in the name: `LeftStickLeft`, `LeftStickRight`, `LeftStickUp`, `LeftStickDown`, the same for `RightStick`, `LeftTrigger` and `RightTrigger`. Other axes are written as the index with `+` or `-`. The older names with a sign (`LeftX-`, `LeftY+`, `TriggerRight+`) are still read; `GamepadAxis:LeftStickX-` is not valid.
 
 Not valid are, for example, `Gamepad:Ctrl+A` (a gamepad has no modifiers), `Device:Gamepad:A`, `DeviceX:Gamepad:A`, `Keyboard:`, `Keyboard:Ctrl+`, an unknown type and an unknown key.
-
-**GDScript**
-```gdscript
-var action = InputAction.new()
-action.action = &"jump"
-action.deadzone = 0.3
-action.add_event(InputAction.text_to_event("Keyboard:Space"))
-action.add_event(InputAction.text_to_event("Gamepad:A"))
-InputMap.set_input_action(action)
-ResourceSaver.save(action, "user://jump.tres") # The events are sub-resources of the file.
-```
-
-**C#**
-```csharp
-var action = new InputAction();
-action.Action = "jump";
-action.Deadzone = 0.3f;
-action.AddEvent(InputAction.TextToEvent("Keyboard:Space"));
-action.AddEvent(InputAction.TextToEvent("Gamepad:A"));
-InputMap.Singleton.SetInputAction(action);
-ResourceSaver.Save(action, "user://jump.tres"); // The events are sub-resources of the file.
-```
-
-**C#**
-```csharp
-var action = new InputAction();
-action.Action = "jump";
-action.Deadzone = 0.3f;
-action.AddEvent(InputAction.TextToEvent("Keyboard:Space"));
-action.AddEvent(InputAction.TextToEvent("Gamepad:A"));
-InputMap.Singleton.SetInputAction(action);
-ResourceSaver.Save(action, "user://jump.tres"); // The events are sub-resources of the file.
-
-```
 
 ## Properties
 
@@ -188,3 +156,44 @@ Removes `event` or the first event that matches it exactly (see `has_event()`) f
 `InputEvent` **text_to_event**(text: `String`) static
 
 Returns a new event of the text form `text` (`[Device<N>:]<Type>:[<Modifiers>+]<Input>`, see the class description), or `null` if the text is not valid. Examples: `Keyboard:W`, `Keyboard:Ctrl+Shift+S`, `Keyboard:CmdOrCtrl+Z`, `Keyboard:Colon`, `Keyboard:Shift+Semicolon`, `Keyboard:Ctrl+Plus`, `Keyboard:Shift`, `KeyboardLabel:W`, `Mouse:Ctrl+Left`, `Gamepad:LeftShoulder`, `GamepadAxis:LeftStickLeft`, `Device3:Gamepad:A`, `Device3:GamepadAxis:RightTrigger`. Its `InputEvent.device` is the number of the `Device<N>:` prefix for a gamepad event, otherwise `-1` (all devices). `CmdOrCtrl` is resolved here: the event uses `InputEventWithModifiers.command_or_control_autoremap`.
+
+## Example
+
+**GDScript**
+```gdscript
+var action = InputAction.new()
+action.action = &"jump"
+action.deadzone = 0.3
+action.add_event(InputAction.text_to_event("Keyboard:Space"))
+action.add_event(InputAction.text_to_event("Gamepad:A"))
+InputMap.set_input_action(action)
+ResourceSaver.save(action, "user://jump.tres") # The events are sub-resources of the file.
+```
+
+**C#**
+```csharp
+var action = new InputAction();
+action.Action = "jump";
+action.Deadzone = 0.3f;
+action.AddEvent(InputAction.TextToEvent("Keyboard:Space"));
+action.AddEvent(InputAction.TextToEvent("Gamepad:A"));
+InputMap.Singleton.SetInputAction(action);
+ResourceSaver.Save(action, "user://jump.tres"); // The events are sub-resources of the file.
+```
+
+**C#**
+```csharp
+var action = new InputAction();
+action.Action = "jump";
+action.Deadzone = 0.3f;
+action.AddEvent(InputAction.TextToEvent("Keyboard:Space"));
+action.AddEvent(InputAction.TextToEvent("Gamepad:A"));
+InputMap.Singleton.SetInputAction(action);
+ResourceSaver.Save(action, "user://jump.tres"); // The events are sub-resources of the file.
+
+```
+
+## Guides
+
+- [Input Icons](Input-Icons)
+- [Input Map Settings](Input-Map-Settings)

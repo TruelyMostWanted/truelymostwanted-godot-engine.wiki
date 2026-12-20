@@ -16,7 +16,8 @@ A menu that lists the input devices: any device, keyboard, mouse and the connect
 1\. [Properties](#properties)<br>
 2\. [Methods](#methods)<br>
 3\. [Signals](#signals)<br>
-4\. [Descriptions](#descriptions)
+4\. [Descriptions](#descriptions)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Properties
@@ -49,3 +50,7 @@ A menu that lists the input devices: any device, keyboard, mouse and the connect
 - `refresh()`: rebuilds the list; does nothing in the editor.
 
 C++ header: `scene/gui/input_device_option_button.h`.
+
+## Guides
+
+- [Device Option Buttons](Device-Option-Buttons)

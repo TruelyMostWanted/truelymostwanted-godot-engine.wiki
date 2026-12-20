@@ -15,13 +15,15 @@ An INI file as a resource, with its text and its sections.
 
 1\. [Description](#description)<br>
 2\. [Properties](#properties)<br>
-3\. [Property descriptions](#property-descriptions)<br>
+3\. [Property Descriptions](#property-descriptions)<br>
 &emsp;3.1\. [data](#data)<br>
 &emsp;3.2\. [text](#text)<br>
 4\. [What differs from the other formats](#what-differs-from-the-other-formats)<br>
 5\. [A file that does not load](#a-file-that-does-not-load)<br>
 6\. [Notes](#notes)<br>
-7\. [Measurements](#measurements)
+7\. [Measurements](#measurements)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -30,45 +32,6 @@ An `.ini` file loads as an [INI](Class-INI) resource. `data` is the whole file a
 
 The file is read when it loads. `load("a.yaml") as INI` is `null` for a file of another format. A field `@export var x: INI` accepts only INI files. The text is the truth and `data` is a view of it: they always match. Typed objects come from [INIDeserializer](Class-INIDeserializer); writing comes from [INISerializer](Class-INISerializer); large files from [INIReader](Class-INIReader). The members `get_text()`, `set_text()`, `load()`, `save()`, `get_error_message()`, `get_error_line()` and `get_error_column()` are those of [TextFile](Class-TextFile).
 
-**GDScript**
-```gdscript
-@export var config: INI # Accepts only INI files.
-
-func _ready():
-	print(config.data["video"]["width"].to_int()) # Prints 800
-
-	var values = config.data.duplicate(true)
-	values["video"]["width"] = 1280
-	INISerializer.serialize_to_file("user://config.ini", values)
-```
-
-**C#**
-```csharp
-[Export]
-public Ini Config { get; set; } // Accepts only INI files.
-
-public override void _Ready()
-{
-	var video = Config.Data.AsGodotDictionary()["video"].AsGodotDictionary();
-	GD.Print(video["width"].AsString().ToInt()); // Prints 800
-
-	var values = Config.Data.AsGodotDictionary().Duplicate(true);
-	values["video"].AsGodotDictionary()["width"] = 1280;
-	IniSerializer.SerializeToFile("user://config.ini", values);
-}
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<INI> file = ResourceLoader::get_singleton()->load("res://data/file.ini");
-if (file.is_valid()) {
-	Variant data = file->get_data(); // read-only
-	UtilityFunctions::print(file->get_text());
-} else {
-	// Not a valid INI file: load() gave null and printed the error with its line.
-}
-```
-
 ## Properties
 
 | Version | Type | Name | Default |
@@ -76,7 +39,7 @@ if (file.is_valid()) {
 | 0.1.0 | `Variant` | [data](#data) | read-only |
 | 0.1.0 | `String` | [text](#text) | `""` |
 
-## Property descriptions
+## Property Descriptions
 
 ### data
 The whole file as a `Dictionary` in the order of the file. Keys before the first section are at the top. It is read-only at every level and not stored. After a parse error, and without a text, it is `{}`. For a copy that can be changed use `duplicate(true)`.
@@ -121,3 +84,52 @@ Windows 11, AMD Ryzen 9 9900X, editor build (`target=editor`, mono, no `dev_buil
 |---|---|---|
 | `load()` time | 1162 ms (0.3.2 baseline) | 731 ms |
 | Memory after `load()` | 188 MB (baseline 177 MB plus the 10.5 MB of kept UTF-8 text) | 212 MB |
+
+## Example
+
+**GDScript**
+```gdscript
+@export var config: INI # Accepts only INI files.
+
+func _ready():
+	print(config.data["video"]["width"].to_int()) # Prints 800
+
+	var values = config.data.duplicate(true)
+	values["video"]["width"] = 1280
+	INISerializer.serialize_to_file("user://config.ini", values)
+```
+
+**C#**
+```csharp
+[Export]
+public Ini Config { get; set; } // Accepts only INI files.
+
+public override void _Ready()
+{
+	var video = Config.Data.AsGodotDictionary()["video"].AsGodotDictionary();
+	GD.Print(video["width"].AsString().ToInt()); // Prints 800
+
+	var values = Config.Data.AsGodotDictionary().Duplicate(true);
+	values["video"].AsGodotDictionary()["width"] = 1280;
+	IniSerializer.SerializeToFile("user://config.ini", values);
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<INI> file = ResourceLoader::get_singleton()->load("res://data/file.ini");
+if (file.is_valid()) {
+	Variant data = file->get_data(); // read-only
+	UtilityFunctions::print(file->get_text());
+} else {
+	// Not a valid INI file: load() gave null and printed the error with its line.
+}
+```
+
+## Guides
+
+- [Data File Inspector](Data-File-Inspector)
+- [Files, formats and loading](Files-Formats-And-Loading)
+- [INI](INI)
+- [Migrate From 0.3.2 To 0.3.3](Migrate-From-0.3.2-To-0.3.3)
+- [Text Serialization](Text-Serialization)

@@ -14,32 +14,33 @@ Custom icons per key, mouse button, gamepad button and gamepad axis direction.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [fallback_joy_axis_icon](#fallback_joy_axis_icon)<br>
-&emsp;5.2\. [fallback_joy_button_icon](#fallback_joy_button_icon)<br>
-&emsp;5.3\. [fallback_key_icon](#fallback_key_icon)<br>
-&emsp;5.4\. [fallback_mouse_button_icon](#fallback_mouse_button_icon)<br>
-&emsp;5.5\. [joy_axis_icons](#joy_axis_icons)<br>
-&emsp;5.6\. [joy_button_icons](#joy_button_icons)<br>
-&emsp;5.7\. [key_icons](#key_icons)<br>
-&emsp;5.8\. [mouse_button_icons](#mouse_button_icons)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [clear](#clear)<br>
-&emsp;6.2\. [get_fallback_icon](#get_fallback_icon)<br>
-&emsp;6.3\. [get_icon](#get_icon)<br>
-&emsp;6.4\. [get_icon_for_text](#get_icon_for_text)<br>
-&emsp;6.5\. [get_joy_axis_icon](#get_joy_axis_icon)<br>
-&emsp;6.6\. [get_joy_button_icon](#get_joy_button_icon)<br>
-&emsp;6.7\. [get_key_icon](#get_key_icon)<br>
-&emsp;6.8\. [get_mouse_button_icon](#get_mouse_button_icon)<br>
-&emsp;6.9\. [has_icon](#has_icon)<br>
-&emsp;6.10\. [set_joy_axis_icon](#set_joy_axis_icon)<br>
-&emsp;6.11\. [set_joy_button_icon](#set_joy_button_icon)<br>
-&emsp;6.12\. [set_key_icon](#set_key_icon)<br>
-&emsp;6.13\. [set_mouse_button_icon](#set_mouse_button_icon)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [fallback_joy_axis_icon](#fallback_joy_axis_icon)<br>
+&emsp;4.2\. [fallback_joy_button_icon](#fallback_joy_button_icon)<br>
+&emsp;4.3\. [fallback_key_icon](#fallback_key_icon)<br>
+&emsp;4.4\. [fallback_mouse_button_icon](#fallback_mouse_button_icon)<br>
+&emsp;4.5\. [joy_axis_icons](#joy_axis_icons)<br>
+&emsp;4.6\. [joy_button_icons](#joy_button_icons)<br>
+&emsp;4.7\. [key_icons](#key_icons)<br>
+&emsp;4.8\. [mouse_button_icons](#mouse_button_icons)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [clear](#clear)<br>
+&emsp;5.2\. [get_fallback_icon](#get_fallback_icon)<br>
+&emsp;5.3\. [get_icon](#get_icon)<br>
+&emsp;5.4\. [get_icon_for_text](#get_icon_for_text)<br>
+&emsp;5.5\. [get_joy_axis_icon](#get_joy_axis_icon)<br>
+&emsp;5.6\. [get_joy_button_icon](#get_joy_button_icon)<br>
+&emsp;5.7\. [get_key_icon](#get_key_icon)<br>
+&emsp;5.8\. [get_mouse_button_icon](#get_mouse_button_icon)<br>
+&emsp;5.9\. [has_icon](#has_icon)<br>
+&emsp;5.10\. [set_joy_axis_icon](#set_joy_axis_icon)<br>
+&emsp;5.11\. [set_joy_button_icon](#set_joy_button_icon)<br>
+&emsp;5.12\. [set_key_icon](#set_key_icon)<br>
+&emsp;5.13\. [set_mouse_button_icon](#set_mouse_button_icon)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -49,39 +50,6 @@ An `InputIconTheme` assigns a [Texture2D](https://docs.godotengine.org/en/stable
 A new theme made in the editor (FileSystem dock, resource picker or the Inspector toolbar's **New Resource**) starts with the icons of the Input Map: the four fallback icons and the 9 mouse button icons, as [DPITexture](https://docs.godotengine.org/en/stable/classes/class_dpitexture.html)s that keep their SVG text, so they are saved with the theme and can be replaced or extracted with **Make Unique**. A theme made in code starts empty.
 
 In the Inspector, every value has its own property, grouped as **Keyboard**, **Mouse**, **Gamepad Buttons** and **Gamepad Axes**. The icons are saved in `key_icons`, `mouse_button_icons`, `joy_button_icons` and `joy_axis_icons`, keyed by the text names of [`InputAction.event_to_text()`](Class-InputAction#event_to_text) (`"Space"`, `"Left"`, `"LeftStickPress"`, `"LeftStickLeft"`).
-
-**GDScript**
-```gdscript
-var icons = InputIconTheme.new()
-icons.set_key_icon(KEY_SPACE, preload("res://prompts/space.png"))
-icons.set_joy_button_icon(JOY_BUTTON_A, preload("res://prompts/a.png"))
-icons.set_joy_axis_icon(JOY_AXIS_LEFT_X, -1.0, preload("res://prompts/left_stick_left.png"))
-var icon = icons.get_icon_for_text("Gamepad:A")
-```
-
-**C#**
-```csharp
-var icons = new InputIconTheme();
-icons.SetKeyIcon(Key.Space, GD.Load<Texture2D>("res://prompts/space.png"));
-icons.SetJoyButtonIcon(JoyButton.A, GD.Load<Texture2D>("res://prompts/a.png"));
-icons.SetJoyAxisIcon(JoyAxis.LeftX, -1.0f, GD.Load<Texture2D>("res://prompts/left_stick_left.png"));
-Texture2D icon = icons.GetIconForText("Gamepad:A");
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<InputIconTheme> icons;
-icons.instantiate();
-ResourceLoader *loader = ResourceLoader::get_singleton();
-icons->set_key_icon(KEY_SPACE, loader->load("res://prompts/space.png"));
-icons->set_joy_button_icon(JOY_BUTTON_A, loader->load("res://prompts/a.png"));
-icons->set_joy_axis_icon(JOY_AXIS_LEFT_X, -1.0, loader->load("res://prompts/left_stick_left.png"));
-Ref<Texture2D> icon = icons->get_icon_for_text("Gamepad:A");
-```
-
-## Tutorials
-
-- [Guide: Input Icons](Input-Icons)
 
 ## Properties
 
@@ -240,3 +208,38 @@ Sets the icon of a key; `null` removes it. Modifier masks in `key` are ignored.
 `void` **set_mouse_button_icon**(button: `MouseButton`, icon: `Texture2D`)
 
 Sets the icon of a mouse button; `null` removes it.
+
+## Example
+
+**GDScript**
+```gdscript
+var icons = InputIconTheme.new()
+icons.set_key_icon(KEY_SPACE, preload("res://prompts/space.png"))
+icons.set_joy_button_icon(JOY_BUTTON_A, preload("res://prompts/a.png"))
+icons.set_joy_axis_icon(JOY_AXIS_LEFT_X, -1.0, preload("res://prompts/left_stick_left.png"))
+var icon = icons.get_icon_for_text("Gamepad:A")
+```
+
+**C#**
+```csharp
+var icons = new InputIconTheme();
+icons.SetKeyIcon(Key.Space, GD.Load<Texture2D>("res://prompts/space.png"));
+icons.SetJoyButtonIcon(JoyButton.A, GD.Load<Texture2D>("res://prompts/a.png"));
+icons.SetJoyAxisIcon(JoyAxis.LeftX, -1.0f, GD.Load<Texture2D>("res://prompts/left_stick_left.png"));
+Texture2D icon = icons.GetIconForText("Gamepad:A");
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<InputIconTheme> icons;
+icons.instantiate();
+ResourceLoader *loader = ResourceLoader::get_singleton();
+icons->set_key_icon(KEY_SPACE, loader->load("res://prompts/space.png"));
+icons->set_joy_button_icon(JOY_BUTTON_A, loader->load("res://prompts/a.png"));
+icons->set_joy_axis_icon(JOY_AXIS_LEFT_X, -1.0, loader->load("res://prompts/left_stick_left.png"));
+Ref<Texture2D> icon = icons->get_icon_for_text("Gamepad:A");
+```
+
+## Guides
+
+- [Guide: Input Icons](Input-Icons)

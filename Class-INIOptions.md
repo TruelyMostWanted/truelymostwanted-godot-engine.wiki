@@ -16,14 +16,16 @@ How an INI file is written and read.
 1\. [Description](#description)<br>
 2\. [Properties](#properties)<br>
 3\. [Methods](#methods)<br>
-4\. [Property descriptions](#property-descriptions)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
 &emsp;4.1\. [blank_line](#blank_line)<br>
 &emsp;4.2\. [build_on_worker](#build_on_worker)<br>
 &emsp;4.3\. [layout](#layout)<br>
 &emsp;4.4\. [mapping](#mapping)<br>
 &emsp;4.5\. [name](#name)<br>
-5\. [Method descriptions](#method-descriptions)<br>
-&emsp;5.1\. [create_from_project_settings](#create_from_project_settings)
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [create_from_project_settings](#create_from_project_settings)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -44,21 +46,6 @@ gold=50
 id=survivor
 [/codeblock]
 
-
-**GDScript**
-```gdscript
-var options = INIOptions.new()
-options.name = "items"
-INISerializer.serialize_to_file("user://items.ini", items, options)
-```
-
-**C#**
-```csharp
-var options = new IniOptions();
-options.Name = "items";
-IniSerializer.SerializeToFile("user://items.ini", items, options);
-```
-
 See [INI](INI).
 
 ## Properties
@@ -77,7 +64,7 @@ See [INI](INI).
 |---|---|---|
 | 0.3.3 | `INIOptions` | [create_from_project_settings](#create_from_project_settings)() static |
 
-## Property descriptions
+## Property Descriptions
 
 ### blank_line
 If `true`, an empty line is written before every section except the first. Reading ignores empty lines either way.
@@ -94,8 +81,27 @@ How objects become plain values. Setting `null` gives a new [DataMapperOptions](
 ### name
 The name of the list in the file. Empty: the records are `[0]`, `[1]`; one record alone is the keys without a section. `items`: `[items/0]`, `[items/0/reward]`. A read takes exactly the sections below this name or fails with `@GlobalScope.ERR_DOES_NOT_EXIST`. A write replaces only that block and copies the other sections of the file as they are.
 
-
-## Method descriptions
+## Method Descriptions
 
 ### create_from_project_settings
 Returns options with the values of the Project Settings under [code skip-lint]data_files/ini/[/code] and [code skip-lint]data_files/mapping/[/code].
+
+## Example
+
+**GDScript**
+```gdscript
+var options = INIOptions.new()
+options.name = "items"
+INISerializer.serialize_to_file("user://items.ini", items, options)
+```
+
+**C#**
+```csharp
+var options = new IniOptions();
+options.Name = "items";
+IniSerializer.SerializeToFile("user://items.ini", items, options);
+```
+
+## Guides
+
+- No guide yet.

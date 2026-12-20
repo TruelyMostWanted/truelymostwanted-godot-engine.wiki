@@ -18,7 +18,8 @@ One action as stored in a version 2 file of [InputMapSettingsServer](Class-Input
 3\. [Property Descriptions](#property-descriptions)<br>
 &emsp;3.1\. [action](#action)<br>
 &emsp;3.2\. [bindings](#bindings)<br>
-&emsp;3.3\. [deadzone](#deadzone)
+&emsp;3.3\. [deadzone](#deadzone)<br>
+4\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -55,3 +56,7 @@ The events of the action as text, as written by [`InputMapSettingsServer.events_
 - `float get_deadzone()`
 
 The deadzone of the action.
+
+## Guides
+
+- No guide yet.

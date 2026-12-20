@@ -14,18 +14,19 @@ Encoder options for saving an [ImageTexture](https://docs.godotengine.org/en/sta
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [exr_grayscale](#exr_grayscale)<br>
-&emsp;5.2\. [jpg_quality](#jpg_quality)<br>
-&emsp;5.3\. [webp_lossy](#webp_lossy)<br>
-&emsp;5.4\. [webp_quality](#webp_quality)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [attach_to](#attach_to)<br>
-&emsp;6.2\. [detach_from](#detach_from)<br>
-&emsp;6.3\. [get_attached](#get_attached)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [exr_grayscale](#exr_grayscale)<br>
+&emsp;4.2\. [jpg_quality](#jpg_quality)<br>
+&emsp;4.3\. [webp_lossy](#webp_lossy)<br>
+&emsp;4.4\. [webp_quality](#webp_quality)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [attach_to](#attach_to)<br>
+&emsp;5.2\. [detach_from](#detach_from)<br>
+&emsp;5.3\. [get_attached](#get_attached)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -34,59 +35,7 @@ Encoder options for saving an [ImageTexture](https://docs.godotengine.org/en/sta
 
 The options are stored as metadata on the resource (key `image_save_options`). They are not shared between resources and not global, so saving from several threads at once is safe. If the resource itself is saved as `.tres` or `.res`, the attached options are saved with it.
 
-**GDScript**
-```gdscript
-var image = Image.create_empty(64, 64, false, Image.FORMAT_RGBA8)
-image.fill(Color.CORNFLOWER_BLUE)
-var texture = ImageTexture.create_from_image(image)
-
-var options = ImageSaveOptions.new()
-options.webp_lossy = true
-options.webp_quality = 0.8
-options.attach_to(texture)
-ResourceSaver.save(texture, "user://textures/blue.webp")
-
-# Back to the defaults.
-ImageSaveOptions.detach_from(texture)
-```
-
-**C#**
-```csharp
-var image = Image.CreateEmpty(64, 64, false, Image.Format.Rgba8);
-image.Fill(Colors.CornflowerBlue);
-var texture = ImageTexture.CreateFromImage(image);
-
-var options = new ImageSaveOptions();
-options.WebpLossy = true;
-options.WebpQuality = 0.8f;
-options.AttachTo(texture);
-ResourceSaver.Save(texture, "user://textures/blue.webp");
-
-// Back to the defaults.
-ImageSaveOptions.DetachFrom(texture);
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<Image> image = Image::create_empty(64, 64, false, Image::FORMAT_RGBA8);
-image->fill(Color(0.39, 0.58, 0.93));
-Ref<ImageTexture> texture = ImageTexture::create_from_image(image);
-
-Ref<ImageSaveOptions> options;
-options.instantiate();
-options->set_webp_lossy(true);
-options->set_webp_quality(0.8);
-options->attach_to(texture);
-ResourceSaver::get_singleton()->save(texture, "user://textures/blue.webp");
-
-ImageSaveOptions::detach_from(texture); // Back to the defaults.
-```
-
 **Note:** Encoders that are disabled in a custom build (for example `module_webp_enabled=no`) are not available; saving to their extension then fails with `ERR_FILE_UNRECOGNIZED`.
-
-## Tutorials
-
-- [Guide: Image-Files](Image-Files)
 
 ## Properties
 
@@ -151,3 +100,57 @@ Removes the options attached to `resource`, if any. Its next save uses the defau
 `ImageSaveOptions` **get_attached**(resource: `Resource`) static
 
 Returns the options attached to `resource` with `attach_to()`, or `null` if there are none.
+
+## Example
+
+**GDScript**
+```gdscript
+var image = Image.create_empty(64, 64, false, Image.FORMAT_RGBA8)
+image.fill(Color.CORNFLOWER_BLUE)
+var texture = ImageTexture.create_from_image(image)
+
+var options = ImageSaveOptions.new()
+options.webp_lossy = true
+options.webp_quality = 0.8
+options.attach_to(texture)
+ResourceSaver.save(texture, "user://textures/blue.webp")
+
+# Back to the defaults.
+ImageSaveOptions.detach_from(texture)
+```
+
+**C#**
+```csharp
+var image = Image.CreateEmpty(64, 64, false, Image.Format.Rgba8);
+image.Fill(Colors.CornflowerBlue);
+var texture = ImageTexture.CreateFromImage(image);
+
+var options = new ImageSaveOptions();
+options.WebpLossy = true;
+options.WebpQuality = 0.8f;
+options.AttachTo(texture);
+ResourceSaver.Save(texture, "user://textures/blue.webp");
+
+// Back to the defaults.
+ImageSaveOptions.DetachFrom(texture);
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<Image> image = Image::create_empty(64, 64, false, Image::FORMAT_RGBA8);
+image->fill(Color(0.39, 0.58, 0.93));
+Ref<ImageTexture> texture = ImageTexture::create_from_image(image);
+
+Ref<ImageSaveOptions> options;
+options.instantiate();
+options->set_webp_lossy(true);
+options->set_webp_quality(0.8);
+options->attach_to(texture);
+ResourceSaver::get_singleton()->save(texture, "user://textures/blue.webp");
+
+ImageSaveOptions::detach_from(texture); // Back to the defaults.
+```
+
+## Guides
+
+- [Guide: Image-Files](Image-Files)

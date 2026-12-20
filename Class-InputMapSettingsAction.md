@@ -21,7 +21,8 @@ One action as stored in the file of [InputMapSettingsServer](Class-InputMapSetti
 &emsp;4.1\. [action](#action)<br>
 &emsp;4.2\. [deadzone](#deadzone)<br>
 &emsp;4.3\. [input_events](#input_events)<br>
-&emsp;4.4\. [layer](#layer)
+&emsp;4.4\. [layer](#layer)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -75,3 +76,7 @@ The events of the action, in the order of the action.
 - `Layer get_layer()`
 
 The layer of the action in [InputMap](Class-InputMap): `LAYER_BUILT_IN` for the `ui_*` actions, `LAYER_CUSTOM` for the actions of the project. It is written for information; the project decides the layer when the file is loaded.
+
+## Guides
+
+- No guide yet.

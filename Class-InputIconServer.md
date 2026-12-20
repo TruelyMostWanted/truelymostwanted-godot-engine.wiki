@@ -14,25 +14,26 @@ Returns the icon of an input event from one [InputIconTheme](Class-InputIconThem
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [icon_theme_changed(family: `InputIconFamily`)](#icon_theme_changedfamily-inputiconfamily)<br>
-6\. [Enumerations](#enumerations)<br>
-&emsp;6.1\. [enum InputIconFamily](#enum-inputiconfamily)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [gamepad_family](#gamepad_family)<br>
-8\. [Method Descriptions](#method-descriptions)<br>
-&emsp;8.1\. [get_device_family](#get_device_family)<br>
-&emsp;8.2\. [get_event_family](#get_event_family)<br>
-&emsp;8.3\. [get_family_for_joy_name](#get_family_for_joy_name)<br>
-&emsp;8.4\. [get_icon](#get_icon)<br>
-&emsp;8.5\. [get_icon_for_text](#get_icon_for_text)<br>
-&emsp;8.6\. [get_icon_theme](#get_icon_theme)<br>
-&emsp;8.7\. [has_icon_theme_override](#has_icon_theme_override)<br>
-&emsp;8.8\. [reset_icon_theme](#reset_icon_theme)<br>
-&emsp;8.9\. [set_icon_theme](#set_icon_theme)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+&emsp;4.1\. [icon_theme_changed(family: `InputIconFamily`)](#icon_theme_changedfamily-inputiconfamily)<br>
+5\. [Enumerations](#enumerations)<br>
+&emsp;5.1\. [enum InputIconFamily](#enum-inputiconfamily)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [gamepad_family](#gamepad_family)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [get_device_family](#get_device_family)<br>
+&emsp;7.2\. [get_event_family](#get_event_family)<br>
+&emsp;7.3\. [get_family_for_joy_name](#get_family_for_joy_name)<br>
+&emsp;7.4\. [get_icon](#get_icon)<br>
+&emsp;7.5\. [get_icon_for_text](#get_icon_for_text)<br>
+&emsp;7.6\. [get_icon_theme](#get_icon_theme)<br>
+&emsp;7.7\. [has_icon_theme_override](#has_icon_theme_override)<br>
+&emsp;7.8\. [reset_icon_theme](#reset_icon_theme)<br>
+&emsp;7.9\. [set_icon_theme](#set_icon_theme)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -43,58 +44,7 @@ Returns the icon of an input event from one [InputIconTheme](Class-InputIconThem
 
 The editor's Input Map uses the same icons when they are set and the theme icons otherwise.
 
-**GDScript**
-```gdscript
-func _ready():
-    InputIconServer.icon_theme_changed.connect(_update_prompt)
-    _update_prompt(InputIconServer.INPUT_ICON_FAMILY_AUTO)
-
-func _update_prompt(_family):
-    var events = InputMap.action_get_events("jump")
-    if not events.is_empty():
-        $Prompt.texture = InputIconServer.get_icon(events[0])
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    InputIconServer.IconThemeChanged += family => UpdatePrompt();
-    UpdatePrompt();
-}
-
-private void UpdatePrompt()
-{
-    var events = InputMap.ActionGetEvents("jump");
-    if (events.Count > 0)
-    {
-        GetNode<TextureRect>("Prompt").Texture = InputIconServer.GetIcon(events[0]);
-    }
-}
-```
-
-**C++ (GDExtension)**
-```cpp
-InputIconServer *server = InputIconServer::get_singleton();
-
-Ref<InputIconTheme> icons;
-icons.instantiate();
-icons->set_key_icon(KEY_SPACE, ResourceLoader::get_singleton()->load("res://prompts/space.png"));
-icons->set_joy_button_icon(JOY_BUTTON_A, ResourceLoader::get_singleton()->load("res://prompts/a.png"));
-icons->set_joy_axis_icon(JOY_AXIS_LEFT_X, -1.0, ResourceLoader::get_singleton()->load("res://prompts/left_stick_left.png"));
-server->set_icon_theme(InputIconServer::INPUT_ICON_FAMILY_XBOX, icons);
-
-TypedArray<InputEvent> events = InputMap::get_singleton()->action_get_events("jump");
-if (!events.is_empty()) {
-    Ref<Texture2D> icon = server->get_icon(events[0]);
-}
-```
-
 **Note:** No icon images are shipped with the engine; a project brings its own.
-
-## Tutorials
-
-- [Guide: Input Icons](Input-Icons)
 
 ## Properties
 
@@ -191,3 +141,56 @@ Drops the theme of `set_icon_theme()`; the project setting applies again. Emits 
 `void` **set_icon_theme**(family: `InputIconFamily`, theme: `InputIconTheme`)
 
 Sets the theme of a family at runtime, in place of the project setting. `null` means no theme for this family; use `reset_icon_theme()` to return to the project setting. Emits `icon_theme_changed`.
+
+## Example
+
+**GDScript**
+```gdscript
+func _ready():
+    InputIconServer.icon_theme_changed.connect(_update_prompt)
+    _update_prompt(InputIconServer.INPUT_ICON_FAMILY_AUTO)
+
+func _update_prompt(_family):
+    var events = InputMap.action_get_events("jump")
+    if not events.is_empty():
+        $Prompt.texture = InputIconServer.get_icon(events[0])
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    InputIconServer.IconThemeChanged += family => UpdatePrompt();
+    UpdatePrompt();
+}
+
+private void UpdatePrompt()
+{
+    var events = InputMap.ActionGetEvents("jump");
+    if (events.Count > 0)
+    {
+        GetNode<TextureRect>("Prompt").Texture = InputIconServer.GetIcon(events[0]);
+    }
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+InputIconServer *server = InputIconServer::get_singleton();
+
+Ref<InputIconTheme> icons;
+icons.instantiate();
+icons->set_key_icon(KEY_SPACE, ResourceLoader::get_singleton()->load("res://prompts/space.png"));
+icons->set_joy_button_icon(JOY_BUTTON_A, ResourceLoader::get_singleton()->load("res://prompts/a.png"));
+icons->set_joy_axis_icon(JOY_AXIS_LEFT_X, -1.0, ResourceLoader::get_singleton()->load("res://prompts/left_stick_left.png"));
+server->set_icon_theme(InputIconServer::INPUT_ICON_FAMILY_XBOX, icons);
+
+TypedArray<InputEvent> events = InputMap::get_singleton()->action_get_events("jump");
+if (!events.is_empty()) {
+    Ref<Texture2D> icon = server->get_icon(events[0]);
+}
+```
+
+## Guides
+
+- [Guide: Input Icons](Input-Icons)

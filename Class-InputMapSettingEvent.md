@@ -23,7 +23,8 @@ One event as a row of the CSV file of [InputMapSettingsServer](Class-InputMapSet
 &emsp;3.5\. [index](#index)<br>
 &emsp;3.6\. [input](#input)<br>
 &emsp;3.7\. [key_mode](#key_mode)<br>
-&emsp;3.8\. [modifiers](#modifiers)
+&emsp;3.8\. [modifiers](#modifiers)<br>
+4\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -100,3 +101,7 @@ See [`InputMapSettingsEvent.key_mode`](Class-InputMapSettingsEvent#key_mode). Co
 - `String get_modifiers()`
 
 See [`InputMapSettingsEvent.modifiers`](Class-InputMapSettingsEvent#modifiers). Column `modifiers`.
+
+## Guides
+
+- No guide yet.
