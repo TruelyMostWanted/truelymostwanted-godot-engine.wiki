@@ -325,7 +325,7 @@ Record the picture of the game as GIF and as WebM. The encoder for WebM is in th
 
 **State:** 🔵 Frozen · **Guide:** [Screenshot Overlays](Screenshot-Overlays) · **Issue:** [#959](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/959)
 
-Extend the [screenshot server](Screenshots) with "ScreenshotOptions" in the project settings: engine version, date, time, system info, tick, monitoring info and more. A setting decides where it is drawn (corner, anchor preset). This is the base of a "Report a problem" feature.
+Screenshots of the [screenshot server](Screenshots) can show where they come from: application title, engine version, CPU, GPU, RAM, date and time. You choose a box or one line and one of the four corners, or use your own scene. This is the base of a "Report a problem" feature.
 
 ### Add `VideoStreamPlaylist` and `VideoStreamTransition`
 
@@ -574,4 +574,4 @@ Mark a function as a test: `@test` in GDScript, `[Test("Test Name")]` in C#. It 
 
 **State:** 🔵 Frozen · **Guide:** [Command-Line Runs](Command-Line-Runs) · **Issue:** [#950](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950)
 
-The `class_name` cache is not refreshed in `--headless --script` and `--check-only` runs. The parse errors are misleading. Fix: an import step before every such run.
+Without the editor, nobody refreshes the list of `class_name` classes. A `--headless --script` run then reports misleading errors, and `--check-only` can miss a real one. Fix: every start without the editor reads the class names from all scripts first. An import is not needed for that.
