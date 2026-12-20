@@ -350,7 +350,7 @@ One line of script changes a [`VideoStreamPlayer`](Class-VideoStreamPlayer) from
 
 <a href="Video-Playlists"><img src="images/Video-Playlists/game-intro.png" alt="Sketch of an intro: the studio film, the change to the next film, and the menu after the last one" width="100%"></a>
 
-A [`VideoStreamPlaylist`](Class-VideoStreamPlaylist) shows several films one after the other in one player, without an empty frame between them. The four buttons of a music player, `[<] [<<] [>>] [>]`, and one call to any film. `loop` and `shuffle` belong to the list, `loop` of the player repeats one film. The films cut, or flow into each other with the transitions of [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417), which comes first.
+A [`VideoStreamPlaylist`](Class-VideoStreamPlaylist) shows several films one after the other in one player, without an empty frame between them. The four buttons of a music player, `[<] [<<] [>>] [>]`, and one call to any film. `loop`, `loop_track` and `shuffle` belong to the list, as for sounds; `loop_track` repeats one film. The films cut, or flow into each other with the transitions of [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417), which comes first.
 
 ## 2D
 

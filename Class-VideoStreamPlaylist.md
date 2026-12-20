@@ -19,8 +19,9 @@ Several films that a video player shows one after the other.
 5\. [Methods](#methods)<br>
 6\. [Property Descriptions](#property-descriptions)<br>
 &emsp;6.1\. [loop](#loop)<br>
-&emsp;6.2\. [shuffle](#shuffle)<br>
-&emsp;6.3\. [streams](#streams)<br>
+&emsp;6.2\. [loop_track](#loop_track)<br>
+&emsp;6.3\. [shuffle](#shuffle)<br>
+&emsp;6.4\. [streams](#streams)<br>
 7\. [Method Descriptions](#method-descriptions)<br>
 &emsp;7.1\. [add_stream](#add_stream)<br>
 &emsp;7.2\. [find_stream](#find_stream)<br>
@@ -33,8 +34,8 @@ Several films that a video player shows one after the other.
 
 ## Responsibility
 
-- **Does:** holds the films and says if their order is random.
-- **Does not:** play or repeat them (that is [VideoStreamPlayer](Class-VideoStreamPlayer#playlists)), or say how one turns into the next (that is [VideoStreamTransition](Class-VideoStreamTransition)).
+- **Does:** holds the films, and says if their order is random, if the list repeats and if one film repeats.
+- **Does not:** play them (that is [VideoStreamPlayer](Class-VideoStreamPlayer#playlists)), or say how one turns into the next (that is [VideoStreamTransition](Class-VideoStreamTransition)).
 - **Used by:** the property `stream` of the player, cutscenes, the user's scripts.
 - **Data model:** [#1570](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1570), `VideoStreamPlaylist`
 
@@ -44,7 +45,7 @@ Use it for the intro of a game, or for a film made of several files. Choose it a
 
 - **No empty frame:** the player opens the next film before it is needed. Every frame has a picture, also from WebM to Ogg Theora.
 - **Between two films:** the player looks for a [VideoStreamTransition](Class-VideoStreamTransition) in the lists, in the order of [`transition_to()`](Class-VideoStreamPlayer#transitions). If there is none, it cuts.
-- **Repeat:** `loop` of the list repeats the whole list. `loop` of the player repeats only the film that plays. With one film in the list, this film repeats with a cut, without an empty frame.
+- **Repeat:** `loop` repeats the whole list, `loop_track` the film that plays; `loop_track` wins. A film repeats with a cut, without an empty frame. `loop` of the player is only for a single film: with a list it does nothing, and the node shows a configuration warning.
 - **Forward and back:** `restart_track()`, `play_previous_track()`, `play_next_track()`, `finish_track()` and `play_track()` of the [player](Class-VideoStreamPlayer#playlists). With `loop` of the list, they go around its ends.
 - **Subtitles:** each film has its own. A [SubtitlePlayer](Class-SubtitlePlayer) follows the film that is shown.
 - **Cutscenes:** a saved playlist works as `video_path` of a [Cutscene](Class-Cutscene). Skipping ends the whole list.
@@ -63,6 +64,7 @@ func _ready() -> void:
 	intro.add_stream(preload("res://films/studio.webm"))
 	intro.add_stream(preload("res://films/engine.webm"))
 	intro.add_stream(preload("res://films/story.ogv"))
+	intro.loop = false # An intro plays once.
 	$Player.stream = intro
 	$Player.play()
 ```
@@ -75,6 +77,7 @@ public override void _Ready()
     intro.AddStream(stream: GD.Load<VideoStream>(path: "res://films/studio.webm"));
     intro.AddStream(stream: GD.Load<VideoStream>(path: "res://films/engine.webm"));
     intro.AddStream(stream: GD.Load<VideoStream>(path: "res://films/story.ogv"));
+    intro.Loop = false; // An intro plays once.
     var player = GetNode<VideoStreamPlayer>(path: "Player");
     player.Stream = intro;
     player.Play();
@@ -89,7 +92,8 @@ public override void _Ready()
 
 | Type | Name | Default |
 |---|---|---|
-| `bool` | [loop](#loop) | `false` |
+| `bool` | [loop](#loop) | `true` |
+| `bool` | [loop_track](#loop_track) | `false` |
 | `bool` | [shuffle](#shuffle) | `false` |
 | `VideoStream[]` | [streams](#streams) | `[]` |
 
@@ -107,11 +111,18 @@ public override void _Ready()
 ## Property Descriptions
 
 ### loop
-`bool` **loop** = `false`
+`bool` **loop** = `true`
 - `void set_loop(value: bool)`
 - `bool has_loop()`
 
-If `true`, the list has no end: after the last film comes the first one, also for `play_next_track()` and `finish_track()`, and before the first one the last, for `play_previous_track()`. With `shuffle`, each round has a new order. If `false`, the list ends after its last film, and the player emits `finished`. `loop` of the player repeats only the film that plays. Changing it while the list plays counts from the next change on. On invalid input: both values are valid.
+If `true`, the list has no end: after the last film comes the first one, also for `play_next_track()` and `finish_track()`, and before the first one the last, for `play_previous_track()`. With `shuffle`, each round has a new order. If `false`, the list ends after its last film, and the player emits `finished`. `loop_track` wins over it. Changing it while the list plays counts from the next change on. On invalid input: both values are valid.
+
+### loop_track
+`bool` **loop_track** = `false`
+- `void set_loop_track(value: bool)`
+- `bool has_loop_track()`
+
+If `true`, the film that plays starts again at its end, with a cut and without an empty frame, and `track_changed` of the player comes again. `finish_track()` starts it again at once. `play_next_track()`, `play_previous_track()` and `play_track()` still go to another film, which then repeats. It wins over `loop`, so the list never ends; the round of `shuffle` stays. Changing it while a film plays counts at the end of this film. On invalid input: both values are valid.
 
 ### shuffle
 `bool` **shuffle** = `false`
@@ -163,9 +174,10 @@ Removes the film at `index`. If it plays at the moment, it plays to its end. On 
 
 | Question | Decision | Example |
 |---|---|---|
-| Why a `loop` here, next to the one of the player? | Random order and going around belong to the list, as in `AudioStreamPlaylist`. `loop` of the player repeats one film. (decided by me, 2026-12-20) | `intro.loop = true` |
-| Why is `loop` off at first? | An intro plays once and then opens the menu. `AudioStreamPlaylist` starts with it on, because music mostly repeats. (decided by the agent, 2026-12-20) | `gallery.loop = true` |
+| Why a `loop` here, next to the one of the player? | Random order and repeat belong to the list, as in `AudioStreamPlaylist`. `loop` of the player is for a single film. (decided by me, 2026-12-20) | `gallery.loop = true` |
+| Repeat one film? | `loop_track` of the list, as the repeat-one button of a music player. Both on: `loop_track` wins. (decided by me, 2026-12-20) | `gallery.loop_track = true` |
+| Why is `loop` on at first? | As in `AudioStreamPlaylist`, so both lists start alike. An intro plays once and turns it off. (decided by the agent, 2026-12-20) | `intro.loop = false` |
 | Can the next film be the same one by chance? | No, if there is another one. Otherwise "next" seems to do nothing. (decided by me, 2026-12-20) | `films.shuffle = true` |
 | Why are there no start times? | All films would have to be opened first. That took 3 to 20 ms for each one on my computer. (decided by the agent, 2026-12-20) | `track_changed` tells which film starts |
 | Can a playlist be in a playlist? | No. The index of a film would no longer be clear. (decided by the agent, 2026-12-20) | `intro.add_stream(more_films)` gives an error |
-| Why the names of `AudioStreamPlaylist`? | Who knows one class knows the other one. (decided by the agent, 2026-12-20) | `add_stream()`, `streams`, `shuffle`, `loop` |
+| Why the names of `AudioStreamPlaylist`? | Who knows one class knows the other one. (decided by the agent, 2026-12-20) | `add_stream()`, `streams`, `shuffle`, `loop`, `loop_track` |

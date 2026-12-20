@@ -289,7 +289,7 @@ tvPlayer.TransitionTo(stream: news, transition: wipe); // Uses wipe.
 > **STATUS:** 🟡 Planned<br>
 > **FEATURE:** [#1564](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1564)
 
-With a [VideoStreamPlaylist](Class-VideoStreamPlaylist) as `stream`, the player shows several films one after the other. Every frame has a picture, also between two films. `play()` and `autoplay` start the list as they do for one film. `loop` of the player repeats the film that plays, `loop` of the playlist repeats the list. Four calls work as the buttons of a music player: `[<]` `restart_track()`, `[<<]` `play_previous_track()`, `[>>]` `play_next_track()`, `[>]` `finish_track()`. Guide: [Video playlists](Video-Playlists).
+With a [VideoStreamPlaylist](Class-VideoStreamPlaylist) as `stream`, the player shows several films one after the other. Every frame has a picture, also between two films. `play()` and `autoplay` start the list as they do for one film. `loop` of the playlist repeats the list, its `loop_track` the film that plays. `loop` of the player does nothing with a list, and the node shows a configuration warning. Four calls work as the buttons of a music player: `[<]` `restart_track()`, `[<<]` `play_previous_track()`, `[>>]` `play_next_track()`, `[>]` `finish_track()`. Guide: [Video playlists](Video-Playlists).
 
 - **Does:** goes through the list, opens the next film early, starts each change in time.
 - **Does not:** hold the films and their order (that is [VideoStreamPlaylist](Class-VideoStreamPlaylist)), or say how a change looks (that is [VideoStreamTransition](Class-VideoStreamTransition)).
@@ -311,7 +311,7 @@ With a [VideoStreamPlaylist](Class-VideoStreamPlaylist) as `stream`, the player 
 
 `void` **finish_track**()
 
-Ends the film that plays now. The list then does what it does at the end of a film: the change to the next film, the same film again with `loop` of the player, a new round with `shuffle`, the first film with `loop` of the playlist, or the end of the list.
+Ends the film that plays now. The list then does what it does at the end of a film: the change to the next film, the same film again with `loop_track` of the playlist, a new round with `shuffle`, the first film with `loop` of the playlist, or the end of the list.
 
 - **`loop` of the playlist off, at the last film:** the list is over. The player stops and emits `finished`.
 - **During a change:** the film that comes in counts as over. So two calls in a row go two films forward.
@@ -322,7 +322,7 @@ On invalid input: an empty list or a `stream` that is no playlist gives an error
 
 `void` **play_next_track**(amount: `int` = 1)
 
-Goes `amount` films forward in the order in which they really play. The change is the same as at the end of a film. It always goes to the next film, also if `loop` of the player repeats the one that plays.
+Goes `amount` films forward in the order in which they really play. The change is the same as at the end of a film. It always goes to the next film, also if `loop_track` of the playlist repeats the one that plays. That film then repeats.
 
 - **`loop` of the playlist on:** after the last film comes the first one, also if `amount` is larger than the list. With `shuffle`, a new round starts there.
 - **`loop` of the playlist off:** after the last film the list is over. The player stops and emits `finished`, as at the normal end.
@@ -370,7 +370,7 @@ On invalid input: the same as in `finish_track()`.
 - **Start:** a crossfade or a shader starts early and ends exactly with the old film. With `MODE_FADE_OUT_IN`, the fade out ends with the old film.
 - **Short films:** each time of a change is at most half of the shorter film.
 - **Unknown length:** such a film plays to its end. Then it cuts, also if a transition was found.
-- **The same film twice in a row:** it cuts and starts again, also in a list with one film, with `loop` of the player, and at `restart_track()`.
+- **The same film twice in a row:** it cuts and starts again, also in a list with one film, with `loop_track` of the playlist, and at `restart_track()`.
 - **Early opening:** the next film is opened half a second before it is needed. A pause stops it too.
 - **To another stream:** `transition_to()` changes from the current film to any stream and ends the list. If the new stream is a playlist, it starts with its first film.
 
@@ -379,7 +379,7 @@ On invalid input: the same as in `finish_track()`.
 | Member | Meaning |
 |---|---|
 | `stream_position`, `get_stream_length()` | The current film, not the whole list |
-| `loop` | Repeats the film that plays, with a cut. `finish_track()` and the end of the film start it again. `play_next_track()` still goes to the next film. To repeat the whole list, use [`VideoStreamPlaylist.loop`](Class-VideoStreamPlaylist#loop). |
+| `loop` | Does nothing. The node shows a configuration warning while it is on: "Loop does nothing with a playlist. Use Loop or Loop Track of the playlist." Use [`VideoStreamPlaylist.loop`](Class-VideoStreamPlaylist#loop) for the list and [`loop_track`](Class-VideoStreamPlaylist#loop_track) for one film. |
 | `finished` | After the last film, not between the films |
 | `stream_changed` | Does not come between the films. `track_changed` does. |
 | `audio_track` | Counts for each film |
@@ -413,9 +413,9 @@ introPlayer.FinishTrack(); // As at the end of the film.
 | Why does the position belong to the film and not to the whole list? | Subtitles need it, and the length of the list is not known. (decided by the agent, 2026-12-20) |
 | Can a script go forward, back and to any film? | Yes, with an amount for forward and back. (decided by me, 2026-12-20) |
 | What happens at the ends of the list? | With `loop` of the playlist, it goes around in both directions. (decided by me, 2026-12-20) |
-| Where are random order and going around? | In the playlist: `shuffle` and `loop`, as in `AudioStreamPlaylist`. `loop` of the player again repeats one film. (decided by me, 2026-12-20) |
+| Where are random order and repeat? | In the playlist: `shuffle`, `loop` and `loop_track`, as in `AudioStreamPlaylist`. `loop_track` wins. (decided by me, 2026-12-20) |
 | Start again and end, next to previous and next? | Yes: `restart_track()` [<], `play_previous_track()` [<<], `play_next_track()` [>>], `finish_track()` [>]. (decided by me, 2026-12-20) |
-| What does `loop` of the player do with a playlist? | It repeats the film that plays, as the repeat-one button of a music player. Only `play_next_track()`, `play_previous_track()` and `play_track()` leave it. (decided by the agent, 2026-12-20) |
+| What does `loop` of the player do with a playlist? | Nothing; it is for a single film. The node shows a configuration warning, so nobody wonders why it does not repeat. (decided by me, 2026-12-20) |
 | What does a call do on a paused player? | The chosen film shows its first picture at once and stays paused. A gallery must not show the old film. (decided by the agent, 2026-12-20) |
 | Why are these calls at the player and not at the list? | The list is a file, and several players can play it at different places. (decided by the agent, 2026-12-20) |
 | Why is a negative `amount` an error? | There is a call for each direction. A negative number is mostly a mistake in a script. (decided by the agent, 2026-12-20) |

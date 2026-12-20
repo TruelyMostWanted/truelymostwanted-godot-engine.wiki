@@ -107,6 +107,7 @@ The tracks of a playlist can flow into each other. The player looks for an [Audi
 - **Short tracks:** each fade takes at most half of the shorter of the two tracks. So at most two tracks sound together.
 - **Length:** the end of a track is `get_stream_length()`. A track with a loop of its own is played once, as before. A track without a known length, such as an `AudioStreamInteractive`, has no transition.
 - **Shuffle and loop:** the change from the last to the first track works like every other. Without `loop`, the last track just ends.
+- **Repeat one track:** with `loop_track`, a track starts again at its end, from its start and without a fade, as a stream with a loop of its own. No transition runs.
 - **The same track again:** it goes on as before, without a transition.
 - **`track_changed`:** comes when the next track starts to sound. The track information of the player then belongs to the next track.
 - **Other signals:** `stream_changed` and `fade_finished` do not come between tracks, and `is_fading()` stays `false`.
@@ -130,15 +131,20 @@ The tracks of a playlist can flow into each other. The player looks for an [Audi
 
 A script can start the track again, go to the previous or next one, end the track, or go to any other. The calls are at the players, because one playlist can play in several of them: [`restart_track()`, `play_previous_track()`, `play_next_track()`, `finish_track()` and `play_track()`](Class-AudioStreamPlayer#next-and-previous-track). [`AudioStreamPlayerServer`](Class-AudioStreamPlayerServer#planned-changes) has them for many players. No name is new here. Guide: [Audio Playlist Navigation](Audio-Playlist-Navigation).
 
-- **Does:** holds the tracks, and says if their order is random and if the list repeats.
+- **Does:** holds the tracks, and says if their order is random, if the list repeats and if one track repeats.
 - **Does not:** know which track plays. Each player has its own place in the list.
 
 | Property | Meaning for these calls |
 |---|---|
 | `loop` | On: next goes from the last track to the first one, and previous from the first to the last. Off: next and `finish_track()` end the list after its last track, and previous stops at the first one. |
+| `loop_track` (new) | On: the track that plays starts again at its end, and `finish_track()` starts it again at once. Next, previous and `play_track()` still go to another track, which then repeats. It wins over `loop`, and the round of `shuffle` stays. Changed while a track plays: counts at the end of this track. |
 | `shuffle` | Next and previous follow the order that is heard. The round before is remembered, so previous leads back into it. A restart keeps the order. |
 | `fade_time` | The old track fades out over it, if no transition is found. With 0, the old track is silent within 0.01 seconds, so nothing clicks. |
 | `streams` | Changing the list still stops the players that play it. The next call starts it again. |
+
+`bool` **loop_track** = `false` (new)
+- `void set_loop_track(value: bool)`
+- `bool has_loop_track()`
 
 - **Empty entries and streams without a length:** passed over in both directions. They do not count.
 - **A playlist in a playlist:** counts as one track. The calls go through the outer list.
@@ -165,8 +171,10 @@ radio.PlayPreviousTrack(); // Goes to the last track.
 
 | Question | Decision |
 |---|---|
-| Is there a new setting for going around? | No. `loop` says already that the list has no end, and `shuffle` the random order. Films use the same two names. (decided by me, 2026-12-20) |
-| Is there a setting to repeat one track? | No. The list has none, so `finish_track()` never repeats a track. (decided by the agent, 2026-12-20) |
+| Is there a new setting for going around? | No. `loop` says already that the list has no end, and `shuffle` the random order. Films use the same names, with `loop_track` too. (decided by me, 2026-12-20) |
+| Is there a setting to repeat one track? | Yes, `loop_track`, default `false`, as for films. Both on: `loop_track` wins. (decided by me, 2026-12-20) |
+| How does one track repeat? | From its start without a fade. A fade of a track into itself sounds like an echo. (decided by the agent, 2026-12-20) |
+| Why `has_loop_track()`? | The getter of `loop` is `has_loop()`, so both read alike. (decided by the agent, 2026-12-20) |
 | Can a new random round begin with the track that plays? | Not after a call. Otherwise "next" would seem to do nothing. At the normal end of a track it stays as before. (decided by the agent, 2026-12-20) |
 
 ## Tutorials

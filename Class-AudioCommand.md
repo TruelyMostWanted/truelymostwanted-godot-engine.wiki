@@ -160,7 +160,7 @@ Where each command works. "Error" names the right place in its message, and noth
 | Stop All | all channels | error | all players | error |
 
 - **Playlist:** on a player with an [AudioStreamPlaylist](Class-AudioStreamPlaylist), the moves of [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577) with one track; `queue_index` is the track number. Without a playlist: error.
-- **Inspector:** shows the fields the chosen command uses at any place; a player's playlist ignores `fade_time` and `loop_mode`, a channel reads them. Hidden values stay in the file.
+- **Inspector:** shows the fields the chosen command uses at any place; a player's playlist ignores `fade_time` and `loop_mode` (its own `loop` and `loop_track` decide), a channel reads them. Hidden values stay in the file.
 - **Fields of the new values:** "Restart Track": none on a player; `loop_mode` on a channel. "Finish Track": none on a player; `fade_time`, `loop_mode` on a channel. The tooltip of each command says where it works.
 - **`channel`:** read by the two servers, not by a node.
 - **After #927:** its table above gives an error for "Play Next", "Play Previous" and "Set Queue Index" on a player. With this feature, a player with a playlist moves it instead.

@@ -31,8 +31,9 @@ A `VideoStreamPlaylist` shows several films one after the other in one player, w
 | You want | Take |
 |---|---|
 | The films of an intro, one after the other | A `VideoStreamPlaylist`, as on this page |
-| Films behind a menu that repeat | The same, with **Loop** of the list |
-| One film that repeats until a key | **Loop** of the player |
+| Films behind a menu that repeat | The same; **Loop** of the list is on at first |
+| One film of a list that repeats until a key | **Loop Track** of the list |
+| A single film that repeats, without a list | **Loop** of the player |
 | A gallery with forward and back | `restart_track()`, `play_previous_track()`, `play_next_track()`, `finish_track()`, step 3 |
 | Another film at any moment, such as a TV channel | [[Video-Transitions]] |
 | Several sounds one after the other | [[Audio-Player-Fades-And-Playlists]] |
@@ -66,13 +67,14 @@ streams = Array[VideoStream]([ExtResource("1"), ExtResource("2"), ExtResource("3
 
 1. Right-click the folder `films` in the FileSystem dock and choose **Create New > Resource...**. Pick `VideoStreamPlaylist` and save it as `intro.tres`.
 2. Drop `studio.webm`, `engine.webm` and `story.ogv` on **Streams**. The arrows change the order.
-3. Add a `VideoStreamPlayer` to the scene of your intro. Choose `intro.tres` as **Stream** and turn on **Autoplay**.
+3. Turn **Loop** of the list off: the intro plays once.
+4. Add a `VideoStreamPlayer` to the scene of your intro. Choose `intro.tres` as **Stream** and turn on **Autoplay**.
 
 ![Sketch of the inspector of VideoStreamPlaylist: three films, marked films, an empty list](images/Video-Playlists/inspector-playlist.png)
 
-Start the scene. The films follow each other, and the first picture of a film comes directly after the last one before it. With **Loop** of the list, the list repeats. With **Shuffle** of the list, each round has a new order. **Loop** of the player repeats only the film that plays.
+Start the scene. The films follow each other, and the first picture of a film comes directly after the last one before it. With **Loop** of the list, the list repeats; with **Loop Track**, the film that plays. With **Shuffle** of the list, each round has a new order. **Loop** of the player is only for a single film: with a list it does nothing, and the node shows a warning.
 
-![Sketch of the inspector of two video players with a playlist: an intro that plays once, and films behind a menu that repeat](images/Video-Playlists/player-with-playlist.png)
+![Sketch of the inspector of two video players with a playlist: an intro that plays once, and Loop of the player with a warning](images/Video-Playlists/player-with-playlist.png)
 
 A list in a script:
 
@@ -82,6 +84,7 @@ func play_extras() -> void:
 	var extras := VideoStreamPlaylist.new()
 	extras.add_stream(load("user://extras/making_of.webm"))
 	extras.add_stream(load("user://extras/outtakes.webm"))
+	extras.loop = false # Play them once.
 	$Player.stream = extras
 	$Player.play()
 ```
@@ -93,6 +96,7 @@ public void PlayExtras()
     var extras = new VideoStreamPlaylist();
     extras.AddStream(stream: GD.Load<VideoStream>(path: "user://extras/making_of.webm"));
     extras.AddStream(stream: GD.Load<VideoStream>(path: "user://extras/outtakes.webm"));
+    extras.Loop = false; // Play them once.
     var player = GetNode<VideoStreamPlayer>(path: "Player");
     player.Stream = extras;
     player.Play();
@@ -211,7 +215,7 @@ void Intro::_open_menu() {
 
 ### 3. Go forward, back, or to any film
 
-A gallery shows all story films. Four buttons `Restart` (`<`), `Previous` (`<<`), `Next` (`>>`) and `Finish` (`>`) work as on a music player, and a click on a title opens its film. Turn on **Loop** of the list: then the last film leads to the first one, and the first one back to the last:
+A gallery shows all story films. Four buttons `Restart` (`<`), `Previous` (`<<`), `Next` (`>>`) and `Finish` (`>`) work as on a music player, and a click on a title opens its film. Leave **Loop** of the list on: then the last film leads to the first one, and the first one back to the last:
 
 **GDScript**
 ```gdscript
@@ -278,7 +282,7 @@ Both calls take a number. `play_next_track(2)` goes two films forward:
 | `finish_track()` at the last film | The first film comes | The list is over, `finished` comes |
 | `restart_track()` | The same film from its start | The same film from its start |
 
-With **Loop** of the player, `finish_track()` and the end of a film start the same film again. `play_next_track()` still goes to the next one.
+With **Loop Track** of the list, `finish_track()` and the end of a film start the same film again. `play_next_track()`, `play_previous_track()` and `play_track()` still go to another film, which then repeats.
 
 With **Shuffle**, both follow the order that is shown. So back leads to the film you saw before, and next never shows the same film again by chance.
 
@@ -297,7 +301,7 @@ A rule can also name the list: `intro.tres` on the left side fits every film of 
 
 ### 5. Use a list as a cutscene
 
-Choose `intro.tres` as **Video Path** of a [[Class-Cutscene]]. Skipping the cutscene ends the whole list. A [[Class-SubtitlePlayer]] shows the subtitles of the film that is visible.
+Choose `intro.tres` as **Video Path** of a [[Class-Cutscene]]. Turn **Loop** of the list off, as in step 1, or the cutscene never ends. Skipping the cutscene ends the whole list. A [[Class-SubtitlePlayer]] shows the subtitles of the film that is visible.
 
 ### When something goes wrong
 
@@ -310,6 +314,9 @@ Choose `intro.tres` as **Video Path** of a [[Class-Cutscene]]. Skipping the cuts
 | It cuts, although there is a rule | The length of the old film is not known, as with some films recorded by a browser. Convert the film once with a tool such as ffmpeg. |
 | The change is shorter than its **Duration** | One of the films is very short. A change takes at most half of it. |
 | A surface keeps showing an old film | It uses `get_video_texture()`. Take `target_texture`. |
+| The intro starts again after its last film | **Loop** of the list is on at first. Turn it off. |
+| "Loop does nothing with a playlist." at the player | **Loop** of the player is for a single film. Use **Loop** or **Loop Track** of the playlist. |
+| One film plays again and again | **Loop Track** of the list is on. Next still goes on. |
 
 ### C++ (GDExtension)
 

@@ -67,11 +67,11 @@ streams = Array[AudioStream]([ExtResource("1"), ExtResource("2"), ExtResource("3
 ### 1. Prepare the playlist and the player
 
 1. Create an `AudioStreamPlaylist`, add four songs and save it as `radio.tres`, as in [[Audio-Player-Fades-And-Playlists]].
-2. Leave **Loop** of the playlist on. Then the list has no end: after the last song comes the first one, and before the first one the last.
+2. Leave **Loop** of the playlist on. Then the list has no end: after the last song comes the first one, and before the first one the last. Leave **Loop Track** off, or one song plays again and again.
 3. Add an `AudioStreamPlayer` named `Music`. Choose `radio.tres` as **Stream** and turn on **Autoplay**.
 4. Add a `Label` named `Title`, four `Button` nodes named `Restart` (text `<`), `Previous` (`<<`), `Next` (`>>`) and `Finish` (`>`), and an `ItemList` named `Songs`.
 
-**Loop** and **Shuffle** belong to the playlist. A `VideoStreamPlaylist` has the same two.
+**Loop**, **Loop Track** and **Shuffle** belong to the playlist. **Loop** repeats the list, **Loop Track** the song that plays. A `VideoStreamPlaylist` has the same three.
 
 ### 2. Go forward and back
 
@@ -167,12 +167,12 @@ Both calls take a number. `play_next_track(2)` goes two songs forward. Two quick
 
 ![Sketch of nine cases: one forward, two back, around the end, after the last song, before the first song, random order, start again, end the song, end the last song](images/Audio-Playlist-Navigation/next-and-previous.png)
 
-| You call | **Loop** is on | **Loop** is off |
-|---|---|---|
-| `play_next_track()` at the last song | The first song comes | The song fades out, the list is over, `finished` comes |
-| `play_previous_track()` at the first song | The last song comes | The first song goes on |
-| `finish_track()` at the last song | The first song comes | The song fades out, the list is over, `finished` comes |
-| `restart_track()` | The same song from its start | The same song from its start |
+| You call | **Loop** is on | **Loop** is off | **Loop Track** is on |
+|---|---|---|---|
+| `play_next_track()` at the last song | The first song comes | The song fades out, the list is over, `finished` comes | As **Loop** says, then the new song repeats |
+| `play_previous_track()` at the first song | The last song comes | The first song goes on | As **Loop** says |
+| `finish_track()` at the last song | The first song comes | The song fades out, the list is over, `finished` comes | The same song from its start |
+| `restart_track()` | The same song from its start | The same song from its start | The same song from its start |
 
 ### 3. Let the player choose a song
 
@@ -279,6 +279,7 @@ A player without a playlist is passed over. [[Class-AudioStreamPlayerServer]] li
 | "Track 2 of the playlist cannot play. The next one comes." | The entry is empty, or the stream has no length. |
 | "The stream is no AudioStreamPlaylist." | The player plays a single song. Choose a playlist as **Stream**. |
 | Next ends the music | **Loop** of the playlist is off, and the last song played. |
+| One song plays again and again | **Loop Track** of the playlist is on. Next still goes on. |
 | The title changes only after the pause | In a pause there is no sound, so the song starts after it. |
 | After `seek()`, previous goes to another song | With **Shuffle**, `seek()` mixes the order again, as before. |
 

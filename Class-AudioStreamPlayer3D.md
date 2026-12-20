@@ -190,7 +190,7 @@ player.TransitionTo(stream: frozen, transition: toFrozen); // Uses toFrozen.
 With an [AudioStreamPlaylist](Class-AudioStreamPlaylist) as `stream`, the player can start the track again, go to the previous or the next one, end the track, or go to any other. The buttons of a music player: `[<] [<<] [>>] [>]`. The change sounds as at the end of a track. Guide: [Audio Playlist Navigation](Audio-Playlist-Navigation).
 
 - **Does:** takes the call, checks it, and starts the playlist if nothing plays.
-- **Does not:** hold the tracks, or say if the list repeats (that is [AudioStreamPlaylist](Class-AudioStreamPlaylist#next-and-previous-track)), or say how a change sounds (that is [AudioStreamTransition](Class-AudioStreamTransition)).
+- **Does not:** hold the tracks, or say if the list or one track repeats (that is [AudioStreamPlaylist](Class-AudioStreamPlaylist#next-and-previous-track)), or say how a change sounds (that is [AudioStreamTransition](Class-AudioStreamTransition)).
 - **Data model:** [#1583](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1583), `PlaylistOrder` and `PlaylistChange`
 
 | Return | Signature |
@@ -205,6 +205,7 @@ With an [AudioStreamPlaylist](Class-AudioStreamPlaylist) as `stream`, the player
 
 Ends the track that plays now. The playlist then does what it does at the end of a track: the change of the list to the next track, a new round with `shuffle`, the first track again with `loop`, or the end of the list.
 
+- **`loop_track` of the playlist is on:** the same track starts again from its start. The old sound is silent within 0.01 seconds first, and `track_changed` comes again.
 - **`loop` is off, at the last track:** it fades out over `fade_time`, then the player stops and emits `finished`, as in `play_next_track()`.
 - **During a change:** the track that comes in counts as ended. So two calls in a row go two tracks forward.
 - **Nothing plays:** the playlist starts with its first track. A paused playlist counts as playing.
@@ -218,6 +219,7 @@ Goes `amount` tracks forward in the order in which they really play.
 
 - **`loop` of the playlist is on:** after the last track comes the first one, also if `amount` is larger than the list. With `shuffle`, a new round starts there.
 - **`loop` is off:** after the last track the list is over. The track fades out over `fade_time`, then the player stops and emits `finished`.
+- **`loop_track` is on:** it still goes to the next track, and that one repeats then.
 - **Leads back to the same place in the list:** the track goes on, for example in a list with one track. If this happens only by chance with `shuffle`, the call goes one track further.
 - **During a change:** it counts from the track that comes in. So two calls in a row go two tracks forward.
 - **Nothing plays:** the playlist starts with its first track, whatever `amount` is. A paused playlist counts as playing.
@@ -287,6 +289,7 @@ jukebox.FinishTrack(); // As at the end of the track.
 |---|---|
 | Forward and back by an amount, and to any track? | Yes. (decided by me, 2026-12-20) |
 | What happens at the ends of the list? | With `loop`, it goes around in both directions. (decided by me, 2026-12-20) |
+| Repeat one track? | `loop_track` of the playlist, as the repeat-one button of a music player. It wins over `loop`. Next, previous and `play_track()` still go to another track. (decided by me, 2026-12-20) |
 | Why these names? | [VideoStreamPlayer](Class-VideoStreamPlayer#playlists) has the same ones. They begin the same, so the completion lists them together. (decided by the agent, 2026-12-20) |
 | Why at the player and not at the playlist? | The playlist is a file, and several players can play it at different places. (decided by the agent, 2026-12-20) |
 | Why no cut without a transition, as for films? | A cut in the middle of a song is heard. `fade_time` is there already. (decided by the agent, 2026-12-20) |
@@ -435,7 +438,7 @@ Emitted when `stream` is set to a different stream, also by `crossfade_to()`.
 
 ### track_changed(index: `int`, stream: `AudioStream`)
 
-Emitted when an [AudioStreamPlaylist](Class-AudioStreamPlaylist) starts a track, also when the same track repeats (loop, shuffle). `index` is the index in [`AudioStreamPlaylist.streams`](Class-AudioStreamPlaylist#streams). Not emitted for streams without tracks. The signal is emitted on the main thread, at most once per frame.
+Emitted when an [AudioStreamPlaylist](Class-AudioStreamPlaylist) starts a track, also when the same track repeats (`loop`, `loop_track`, `shuffle`). `index` is the index in [`AudioStreamPlaylist.streams`](Class-AudioStreamPlaylist#streams). Not emitted for streams without tracks. The signal is emitted on the main thread, at most once per frame.
 
 **GDScript**
 ```gdscript
