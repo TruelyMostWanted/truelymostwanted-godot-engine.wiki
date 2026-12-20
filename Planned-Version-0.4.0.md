@@ -537,7 +537,7 @@ A start parameter `--user-dir <path>` sets the `user://` folder. Tests, also hea
 
 ### Add an `ApplicationParameterServer` to read the start parameters
 
-**State:** 🟡 In review · **Guide:** [Start parameters](Application-Parameters) · **Issue:** [#1551](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551)
+**State:** 🔵 Frozen · **Guide:** [Application Parameters](Application-Parameters) · **Issue:** [#1551](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551)
 
 The engine forgets the start parameters it used itself, such as `--headless`. The server keeps all of them. A script asks with `has_parameter("headless")` or `get_value("level", 1)`, filters them, and formats them for a new start. The window "Run Instances" shows which parameters each game will get.
 

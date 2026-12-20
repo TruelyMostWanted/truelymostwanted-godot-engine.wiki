@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1551](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551)
 
 Start your game with parameters, such as a level or a player name, and read them in a script. Related: [[Class-ApplicationParameterServer]], [[Class-ApplicationParameter]], [[Command-Line-Runs]].
@@ -110,7 +110,7 @@ public:
 Red Fox starts in level 2, hardcore: true
 ```
 
-`--level=2` and `--level 2` are the same. Without the parameters, the player starts in level 1.
+`--level=2` and `--level 2` are the same. Without the parameters, the player starts in level 1. If one is given twice, the last value counts. `--name=` gives an empty text, not the default.
 
 ### 2. Ask for a parameter of the engine
 
@@ -227,7 +227,7 @@ Try it in an exported game. A game started from the editor does not restart itse
 4. Click the second row. The lower part shows what this game will get, and the full line below it.
 5. Press Play. The script of step 1 finds the same values.
 
-You do not need `--` here, as long as the engine has no parameter with the same name. With `--`, you are always safe.
+You do not need `--` here, as long as the engine has no parameter with the same name. With `--`, you are always safe. What you typed in an older project stays as it is.
 
 The lower part also shows mistakes:
 
@@ -256,6 +256,7 @@ The game from step 1, with one start per row of "Run Instances".
 
 ## Further
 
+- The parameters are ready for the first script and for extensions, also without a window and in an export.
 - Windows, Linux, macOS: all parameters. Files opened with a macOS app come last.
 - Web: set them in `args` of the [engine configuration](https://docs.godotengine.org/en/stable/tutorials/platform/web/html5_shell_classref.html). A page cannot start the game again.
 - Android: in the export preset under "Command Line", "Extra Args". A few, such as `--background_color`, are used before the engine starts and are missing.

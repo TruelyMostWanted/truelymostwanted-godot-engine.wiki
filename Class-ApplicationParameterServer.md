@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1551](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551)
 
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
@@ -24,14 +24,14 @@ Knows every parameter that the game was started with, also those the engine used
 &emsp;5.5\. [has_parameter](#has_parameter)<br>
 &emsp;5.6\. [to_arguments](#to_arguments)<br>
 &emsp;5.7\. [to_command_line](#to_command_line)<br>
-6\. [Open Names](#open-names)<br>
-7\. [Decisions](#decisions)<br>
-&emsp;7.1\. [Why not two arrays or a dictionary?](#why-not-two-arrays-or-a-dictionary)<br>
-&emsp;7.2\. [Does "has" mean that the engine knows it?](#does-has-mean-that-the-engine-knows-it)<br>
-&emsp;7.3\. [Is `foo` a value in `--custom foo`?](#is-foo-a-value-in---custom-foo)<br>
-&emsp;7.4\. [Why does the default decide the type?](#why-does-the-default-decide-the-type)<br>
-&emsp;7.5\. [Why do the methods of `OS` stay?](#why-do-the-methods-of-os-stay)<br>
-&emsp;7.6\. [Why can I not add a parameter?](#why-can-i-not-add-a-parameter)
+6\. [Decisions](#decisions)<br>
+&emsp;6.1\. [Why not two arrays or a dictionary?](#why-not-two-arrays-or-a-dictionary)<br>
+&emsp;6.2\. [Does "has" mean that the engine knows it?](#does-has-mean-that-the-engine-knows-it)<br>
+&emsp;6.3\. [Is `foo` a value in `--custom foo`?](#is-foo-a-value-in---custom-foo)<br>
+&emsp;6.4\. [Why does the default decide the type?](#why-does-the-default-decide-the-type)<br>
+&emsp;6.5\. [Why do the methods of `OS` stay?](#why-do-the-methods-of-os-stay)<br>
+&emsp;6.6\. [Why can I not add a parameter?](#why-can-i-not-add-a-parameter)<br>
+&emsp;6.7\. [Why `to_arguments()` and not `get_arguments()`?](#why-to_arguments-and-not-get_arguments)
 <!-- /toc -->
 
 ## Responsibility
@@ -178,11 +178,6 @@ Returns the same list as one line of text, without the program. The quotes fit t
 - The password of `--remote-fs-password` is always hidden.
 - To start a game, use `to_arguments()`. The line is for people.
 
-## Open Names
-
-- `to_arguments()` and `to_command_line()`. Alternative: `get_arguments()` and `get_command_line()`.
-- `ApplicationParameter` with `ParameterKind`. Alternative for the kinds: `SOURCE_GAME`, `SOURCE_ENGINE`.
-
 ## Decisions
 
 ### Why not two arrays or a dictionary?
@@ -217,3 +212,7 @@ Existing projects split these lists themselves. They get the same texts as befor
 ### Why can I not add a parameter?
 
 The list says how this game was started. For values that change, use a setting or an autoload.
+
+### Why `to_arguments()` and not `get_arguments()`?
+
+The list is turned into another form: arguments for a new start, or one line of text. `get_...` would sound like the stored list.
