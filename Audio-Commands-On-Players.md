@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
 > **STATUS:** 🟡 Planned<br>
-> **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/#1589)
+> **FEATURE:** [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
 
 An audio command is one action as data: play, next song, fade a speaker down. This page runs commands right where the sound is: on a jukebox player, on its playlist, and on the speakers of a car radio. Every name is explained in [[Class-AudioCommand]], [[Class-AudioStreamPlayer]] and [[Class-AudioSpeaker]].
 
@@ -256,7 +256,7 @@ A jukebox with a playlist and a car radio with two speakers, in GDScript and in 
 - There is no way from a player straight to a speaker: the bus is the cable. Two players on one bus are heard in all its speakers.
 - Films have their own commands: see [[Video-Commands]].
 - Related: [[Audio-Commands]], [[Audio-Playlist-Navigation]], [[Audio-Speakers]], [[Controlling-All-Audio-Players]]
-- Issue: [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/#1589)
+- Issue: [#1589](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1589)
 
 ## Measurements
 
