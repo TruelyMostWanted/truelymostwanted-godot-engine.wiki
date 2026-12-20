@@ -1,6 +1,6 @@
 # Planned: Audio speakers and video textures
 
-*Old notes from before the planning. The plans are frozen now and win over this page: [Audio Speakers](Audio-Speakers) ([#926](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/926)) and [Video On Many Surfaces](Video-On-Many-Surfaces) ([#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951)). The open questions below are answered there.*
+*Old notes from before the planning. The plans are frozen now and win over this page: [Audio Speakers](Audio-Speakers) ([#926](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/926)) and [Video On Many Surfaces](Video-On-Many-Surfaces) ([#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951)). The open questions below are from that time.*
 
 Part of [Version 0.4.0](Planned-Version-0.4.0)
 
