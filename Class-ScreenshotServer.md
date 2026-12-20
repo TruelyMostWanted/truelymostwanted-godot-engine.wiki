@@ -23,7 +23,8 @@ Takes screenshots of viewports and screens and saves them with the project's fol
 &emsp;5.3\. [make_screenshot_path](#make_screenshot_path)<br>
 &emsp;5.4\. [save_screenshot](#save_screenshot)<br>
 &emsp;5.5\. [take_screen_screenshot](#take_screen_screenshot)<br>
-&emsp;5.6\. [take_screenshot](#take_screenshot)
+&emsp;5.6\. [take_screenshot](#take_screenshot)<br>
+6\. [Planned changes](#planned-changes)
 <!-- /toc -->
 
 ## Description
@@ -104,3 +105,35 @@ Captures the screen `screen` with `capture_screen()` and saves it with `save_scr
 `String` **take_screenshot**(viewport: `Viewport` = `null`)
 
 Captures `viewport` (the main window if `null`) with `capture_viewport()` and saves it with `save_screenshot()`. Returns the path, or an empty string.
+
+## Planned changes
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#959](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/959)
+
+Two methods can write info lines into the picture, such as version, date and level. [ScreenshotOverlayServer](Class-ScreenshotOverlayServer) draws them. No name and no parameter changes.
+
+| Method | With `ScreenshotOverlayServer.enabled` |
+|---|---|
+| [take_screenshot](#take_screenshot), [take_screen_screenshot](#take_screen_screenshot) | The saved picture has the lines. The image in [screenshot_saved](#screenshot_savedpath-string-image-image) has them too. |
+| [capture_viewport](#capture_viewport), [capture_screen](#capture_screen), [save_screenshot](#save_screenshot) | No lines, as before. |
+
+- The switch is off at first. Then every file is the same as before.
+- The lines and the file name show the same second.
+- If the lines cannot be drawn, there is an error or a warning, and the picture is saved without them.
+
+**GDScript**
+```gdscript
+ScreenshotOverlayServer.enabled = true
+var path := ScreenshotServer.take_screenshot()
+```
+
+**C#**
+```csharp
+ScreenshotOverlayServer.Enabled = true;
+string path = ScreenshotServer.TakeScreenshot();
+```
+
+Guide: [Screenshot Overlays](Screenshot-Overlays).
