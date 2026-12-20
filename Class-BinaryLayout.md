@@ -35,10 +35,14 @@ Describes the bytes of one record of a binary file.
 &emsp;5.15\. [FIELD_COLOR](#field_color)<br>
 &emsp;5.16\. [FIELD_OBJECT](#field_object)<br>
 &emsp;5.17\. [DEFAULT_TEXT_SIZE](#default_text_size)<br>
+&emsp;5.18\. [ORDER_RECORDS](#order_records)<br>
+&emsp;5.19\. [ORDER_FIELDS](#order_fields)<br>
 6\. [Property descriptions](#property-descriptions)<br>
 &emsp;6.1\. [field_count](#field_count)<br>
 &emsp;6.2\. [inner_layouts](#inner_layouts)<br>
-&emsp;6.3\. [truncate](#truncate)<br>
+&emsp;6.3\. [order](#order)<br>
+&emsp;6.4\. [records_per_block](#records_per_block)<br>
+&emsp;6.5\. [truncate](#truncate)<br>
 7\. [Method descriptions](#method-descriptions)<br>
 &emsp;7.1\. [add_field](#add_field)<br>
 &emsp;7.2\. [clear](#clear)<br>
@@ -94,19 +98,7 @@ GD.Print(layout.GetRecordSize()); // 16 + 4 = 20
 - **Does:** describes the bytes of one record, and now also the order of the values in the file.
 - **Does not:** make the file smaller. Both orders have the same size. For small files take [ParquetSerializer](Class-ParquetSerializer).
 
-| Type | Name | Default |
-|---|---|---|
-| `StorageOrder` | `order` | `ORDER_RECORDS` |
-| `int` | `records_per_block` | `4096` |
-
-| Constant | Value | Description |
-|---|---|---|
-| `ORDER_RECORDS` | 0 | One record after the other, as today: `1 Sword 10`, `2 Bow 15`, `3 Axe 12`. |
-| `ORDER_FIELDS` | 1 | One field after the other: `1 2 3`, `Sword Bow Axe`, `10 15 12`. |
-
-**`order`** (`enum StorageOrder`): take `ORDER_FIELDS` when you often read one field alone with [`BinaryRecordReader.read_field_values()`](Class-BinaryRecordReader#planned-changes). Take `ORDER_RECORDS` when you mostly read whole records or single ones. Every call that takes a layout follows it, and both orders give the same records back. Each entry of `inner_layouts` has its own order. On invalid input: a number that is no order is an error and changes nothing.
-
-**`records_per_block`**: only for `ORDER_FIELDS`. The file holds the fields block by block, so a large file never has to be in memory as a whole. The last block is shorter. A larger block reads one field a little faster and takes more memory. On invalid input: a number below 1 or above 1048576 is an error and changes nothing. A block of more than 64 MiB (`records_per_block * get_record_size()`) stops the reader or writer with `ERR_OUT_OF_MEMORY`.
+Members: [order](#order), [records_per_block](#records_per_block), [ORDER_RECORDS](#order_records), [ORDER_FIELDS](#order_fields).
 
 **The layout and the file belong together.** The file has no header, so it cannot say in which order it was written. With the wrong `order` or `records_per_block` you get wrong values, often without an error. To change the order of a file you have, read it with the old layout and write it with the new one. To change one value, see [`BinaryRecordWriter.overwrite_value()`](Class-BinaryRecordWriter#planned-changes). A game built with 0.3.x does not know `order` and reads such a file wrongly.
 
@@ -134,30 +126,30 @@ BinaryRecordSerializer.SerializeToFile(path: "user://drops.bin", value: Variant.
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `int` | [field_count](#field_count) | `0` |
-| `Dictionary[StringName, BinaryLayout]` | [inner_layouts](#inner_layouts) | `{}` |
-| `bool` | [truncate](#truncate) | `false` |
+| 0.3.3 | `int` | [field_count](#field_count) = `0` |
+| 0.3.3 | `Dictionary[StringName, BinaryLayout]` | [inner_layouts](#inner_layouts) = `{}` |
+| 0.3.3 | `bool` | [truncate](#truncate) = `false` |
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| `int` | [add_field](#add_field)(name: StringName, kind: int, size: int = 0) |
-| `void` | [clear](#clear)() |
-| `BinaryLayout` | [create_from_class](#create_from_class)(type: Variant, options: DataMapperOptions = null) static |
-| `BinaryLayout` | [create_from_data_layout](#create_from_data_layout)(layout: DataLayout) static |
-| `int` | [find_field](#find_field)(name: String) const |
-| `int` | [get_field_kind](#get_field_kind)(index: int) const |
-| `StringName` | [get_field_name](#get_field_name)(index: int) const |
-| `int` | [get_field_offset](#get_field_offset)(index: int) const |
-| `int` | [get_field_size](#get_field_size)(index: int) const |
-| `int` | [get_record_size](#get_record_size)() const |
-| `void` | [remove_field](#remove_field)(index: int) |
-| `int` | [set_field_kind](#set_field_kind)(index: int, kind: int) |
-| `int` | [set_field_size](#set_field_size)(index: int, size: int) |
-| `int` | [set_text_size](#set_text_size)(name: String, bytes: int) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.3.3 | `int` | [add_field](#add_field)(name: StringName, kind: int, size: int = 0) |
+| 0.3.3 | `void` | [clear](#clear)() |
+| 0.3.3 | `BinaryLayout` | [create_from_class](#create_from_class)(type: Variant, options: DataMapperOptions = null) static |
+| 0.3.3 | `BinaryLayout` | [create_from_data_layout](#create_from_data_layout)(layout: DataLayout) static |
+| 0.3.3 | `int` | [find_field](#find_field)(name: String) const |
+| 0.3.3 | `int` | [get_field_kind](#get_field_kind)(index: int) const |
+| 0.3.3 | `StringName` | [get_field_name](#get_field_name)(index: int) const |
+| 0.3.3 | `int` | [get_field_offset](#get_field_offset)(index: int) const |
+| 0.3.3 | `int` | [get_field_size](#get_field_size)(index: int) const |
+| 0.3.3 | `int` | [get_record_size](#get_record_size)() const |
+| 0.3.3 | `void` | [remove_field](#remove_field)(index: int) |
+| 0.3.3 | `int` | [set_field_kind](#set_field_kind)(index: int, kind: int) |
+| 0.3.3 | `int` | [set_field_size](#set_field_size)(index: int, size: int) |
+| 0.3.3 | `int` | [set_text_size](#set_text_size)(name: String, bytes: int) |
 
 ## Constants
 
@@ -263,6 +255,26 @@ The presence byte of one object inside the record (1 byte): `0` for no object, `
 
 The size in bytes of a text that a constructor or `add_field` creates without a size.
 
+### ORDER_RECORDS
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)
+
+`ORDER_RECORDS` = `0`
+
+One record after the other, as today: `1 Sword 10`, `2 Bow 15`, `3 Axe 12`.
+
+### ORDER_FIELDS
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)
+
+`ORDER_FIELDS` = `1`
+
+One field after the other: `1 2 3`, `Sword Bow Axe`, `10 15 12`.
+
 ## Property descriptions
 
 ### field_count
@@ -270,6 +282,26 @@ The number of fields. The inspector shows them as `field_0/name`, `field_0/kind`
 
 ### inner_layouts
 The layouts of the lists of objects, by variable name. A list is its own file, `items.effects.bin` next to `items.bin`; a list inside it is an entry of the inner layout. A layout that holds itself is refused with `ERR_CYCLIC_LINK`.
+
+### order
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)
+
+`StorageOrder` **order** = `ORDER_RECORDS`
+
+take `ORDER_FIELDS` when you often read one field alone with [`BinaryRecordReader.read_field_values()`](Class-BinaryRecordReader#planned-changes). Take `ORDER_RECORDS` when you mostly read whole records or single ones. Every call that takes a layout follows it, and both orders give the same records back. Each entry of `inner_layouts` has its own order. On invalid input: a number that is no order is an error and changes nothing.
+
+### records_per_block
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)
+
+`int` **records_per_block** = `4096`
+
+only for `ORDER_FIELDS`. The file holds the fields block by block, so a large file never has to be in memory as a whole. The last block is shorter. A larger block reads one field a little faster and takes more memory. On invalid input: a number below 1 or above 1048576 is an error and changes nothing. A block of more than 64 MiB (`records_per_block * get_record_size()`) stops the reader or writer with `ERR_OUT_OF_MEMORY`.
 
 ### truncate
 If `false`, a text that is longer than its field stops the call with `ERR_INVALID_DATA`. If `true`, it is cut at the last full UTF-8 character that fits.

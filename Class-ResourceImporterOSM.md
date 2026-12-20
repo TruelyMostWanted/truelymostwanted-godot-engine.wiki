@@ -65,12 +65,12 @@ EditorInterface.Singleton.GetResourceFilesystem().ReimportFiles(files: ["res://m
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `float` | [center_latitude](#center_latitude) | `0.0` |
-| `float` | [center_longitude](#center_longitude) | `0.0` |
-| `int` | [max_points](#max_points) | `2000000` |
-| `Vector2` | [size](#size) | `Vector2(0, 0)` |
+| 0.4.0 | `float` | [center_latitude](#center_latitude) = `0.0` |
+| 0.4.0 | `float` | [center_longitude](#center_longitude) = `0.0` |
+| 0.4.0 | `int` | [max_points](#max_points) = `2000000` |
+| 0.4.0 | `Vector2` | [size](#size) = `Vector2(0, 0)` |
 
 ## Property Descriptions
 

@@ -31,13 +31,14 @@ One request for everything that loads: resources, the files of a [FilesManifest]
 &emsp;6.2\. [On invalid input](#on-invalid-input)<br>
 &emsp;6.3\. [Decisions](#decisions)<br>
 7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [indeterminate](#indeterminate)<br>
-&emsp;7.2\. [keep_finished_steps](#keep_finished_steps)<br>
-&emsp;7.3\. [status_text](#status_text)<br>
-&emsp;7.4\. [timing_profile](#timing_profile)<br>
-&emsp;7.5\. [weigh_files_by_size](#weigh_files_by_size)<br>
-&emsp;7.6\. [weight](#weight)<br>
-&emsp;7.7\. [weight_mode](#weight_mode)<br>
+&emsp;7.1\. [frame_budget_msec](#frame_budget_msec)<br>
+&emsp;7.2\. [indeterminate](#indeterminate)<br>
+&emsp;7.3\. [keep_finished_steps](#keep_finished_steps)<br>
+&emsp;7.4\. [status_text](#status_text)<br>
+&emsp;7.5\. [timing_profile](#timing_profile)<br>
+&emsp;7.6\. [weigh_files_by_size](#weigh_files_by_size)<br>
+&emsp;7.7\. [weight](#weight)<br>
+&emsp;7.8\. [weight_mode](#weight_mode)<br>
 8\. [Method Descriptions](#method-descriptions)<br>
 &emsp;8.1\. [add_custom](#add_custom)<br>
 &emsp;8.2\. [add_manifest](#add_manifest)<br>
@@ -114,48 +115,49 @@ server.CompleteUnit();
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `bool` | [indeterminate](#indeterminate) | `false` |
-| `bool` | [keep_finished_steps](#keep_finished_steps) | `true` |
-| `String` | [status_text](#status_text) | `""` |
-| `String` | [timing_profile](#timing_profile) | `""` |
-| `bool` | [weigh_files_by_size](#weigh_files_by_size) | `false` |
-| `float` | [weight](#weight) | `1.0` |
-| `WeightMode` | [weight_mode](#weight_mode) | `0` |
+| 0.4.0 | `int` | [frame_budget_msec](#frame_budget_msec) = `0` |
+| 0.3.0 | `bool` | [indeterminate](#indeterminate) = `false` |
+| 0.3.0 | `bool` | [keep_finished_steps](#keep_finished_steps) = `true` |
+| 0.3.0 | `String` | [status_text](#status_text) = `""` |
+| 0.3.0 | `String` | [timing_profile](#timing_profile) = `""` |
+| 0.3.0 | `bool` | [weigh_files_by_size](#weigh_files_by_size) = `false` |
+| 0.3.0 | `float` | [weight](#weight) = `1.0` |
+| 0.3.0 | `WeightMode` | [weight_mode](#weight_mode) = `0` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `LoadRequest` | [add_custom](#add_custom)(name: `StringName`, total: `int` = `1`) |
-| `LoadRequest` | [add_manifest](#add_manifest)(manifest: `FilesManifest`, name: `StringName` = `&""`) |
-| `LoadRequest` | [add_preloads](#add_preloads)(preloads: `Preloads`, name: `StringName` = `&""`) |
-| `LoadRequest` | [add_request](#add_request)(request: `LoadRequest`, name: `StringName` = `&""`) |
-| `LoadRequest` | [add_resource](#add_resource)(path: `String`, type_hint: `String` = `""`, name: `StringName` = `&""`) |
-| `LoadRequest` | [add_scene](#add_scene)(path: `String`, parent: `Node` = `null`, name: `StringName` = `&""`) |
-| `LoadRequest` | [add_spawn](#add_spawn)(scene: `PackedScene`, count: `int`, parent: `Node`, setup: `Callable` = `Callable()`, name: `StringName` = `&""`) |
-| `void` | [cancel](#cancel)() |
-| `void` | [complete_unit](#complete_unit)(count: `int` = `1`) |
-| `int` | [get_completed_count](#get_completed_count)() const |
-| `String` | [get_current_status_text](#get_current_status_text)() const |
-| `LoadRequest` | [get_current_step](#get_current_step)() const |
-| `Error` | [get_error](#get_error)() const |
-| `Kind` | [get_kind](#get_kind)() const |
-| `StringName` | [get_name](#get_name)() const |
-| `Node` | [get_node](#get_node)() const |
-| `float` | [get_ratio](#get_ratio)() const |
-| `Resource` | [get_resource](#get_resource)(path: `String`) const |
-| `Dictionary` | [get_resources](#get_resources)() const |
-| `State` | [get_state](#get_state)() const |
-| `LoadRequest` | [get_step](#get_step)(name: `StringName`) const |
-| `LoadRequest[]` | [get_steps](#get_steps)() const |
-| `int` | [get_total_count](#get_total_count)() const |
-| `bool` | [is_finished](#is_finished)() const |
-| `bool` | [is_running](#is_running)() const |
-| `void` | [set_completed_count](#set_completed_count)(count: `int`) |
-| `void` | [set_total_count](#set_total_count)(count: `int`) |
-| `void` | [start](#start)() |
+| Version | Return | Signature |
+|---|---|---|
+| 0.3.0 | `LoadRequest` | [add_custom](#add_custom)(name: `StringName`, total: `int` = `1`) |
+| 0.3.0 | `LoadRequest` | [add_manifest](#add_manifest)(manifest: `FilesManifest`, name: `StringName` = `&""`) |
+| 0.3.0 | `LoadRequest` | [add_preloads](#add_preloads)(preloads: `Preloads`, name: `StringName` = `&""`) |
+| 0.3.0 | `LoadRequest` | [add_request](#add_request)(request: `LoadRequest`, name: `StringName` = `&""`) |
+| 0.3.0 | `LoadRequest` | [add_resource](#add_resource)(path: `String`, type_hint: `String` = `""`, name: `StringName` = `&""`) |
+| 0.3.0 | `LoadRequest` | [add_scene](#add_scene)(path: `String`, parent: `Node` = `null`, name: `StringName` = `&""`) |
+| 0.3.0 | `LoadRequest` | [add_spawn](#add_spawn)(scene: `PackedScene`, count: `int`, parent: `Node`, setup: `Callable` = `Callable()`, name: `StringName` = `&""`) |
+| 0.3.0 | `void` | [cancel](#cancel)() |
+| 0.3.0 | `void` | [complete_unit](#complete_unit)(count: `int` = `1`) |
+| 0.3.0 | `int` | [get_completed_count](#get_completed_count)() const |
+| 0.3.0 | `String` | [get_current_status_text](#get_current_status_text)() const |
+| 0.3.0 | `LoadRequest` | [get_current_step](#get_current_step)() const |
+| 0.3.0 | `Error` | [get_error](#get_error)() const |
+| 0.3.0 | `Kind` | [get_kind](#get_kind)() const |
+| 0.3.0 | `StringName` | [get_name](#get_name)() const |
+| 0.3.0 | `Node` | [get_node](#get_node)() const |
+| 0.3.0 | `float` | [get_ratio](#get_ratio)() const |
+| 0.3.0 | `Resource` | [get_resource](#get_resource)(path: `String`) const |
+| 0.3.0 | `Dictionary` | [get_resources](#get_resources)() const |
+| 0.3.0 | `State` | [get_state](#get_state)() const |
+| 0.3.0 | `LoadRequest` | [get_step](#get_step)(name: `StringName`) const |
+| 0.3.0 | `LoadRequest[]` | [get_steps](#get_steps)() const |
+| 0.3.0 | `int` | [get_total_count](#get_total_count)() const |
+| 0.3.0 | `bool` | [is_finished](#is_finished)() const |
+| 0.3.0 | `bool` | [is_running](#is_running)() const |
+| 0.3.0 | `void` | [set_completed_count](#set_completed_count)(count: `int`) |
+| 0.3.0 | `void` | [set_total_count](#set_total_count)(count: `int`) |
+| 0.3.0 | `void` | [start](#start)() |
 
 ## Signals
 
@@ -179,36 +181,38 @@ Emitted when `start()` moves the request from idle or finished to running.
 
 ### enum Kind
 
-| Constant | Value | Description |
-|---|---|---|
-| `KIND_GROUP` | 0 | A group of steps, made with `LoadRequest.new()`. |
-| `KIND_RESOURCE` | 1 | A resource with its dependencies, see `add_resource()`. |
-| `KIND_MANIFEST` | 2 | The files of a [FilesManifest](Class-FilesManifest), see `add_manifest()`. |
-| `KIND_PRELOADS` | 3 | [Preloads](Class-Preloads) loaded into the [ResourceDatabase](Class-ResourceDatabase), see `add_preloads()`. |
-| `KIND_CUSTOM` | 4 | Units of game code, see `add_custom()`. |
-| `KIND_SCENE` | 5 | A scene loaded and built in slices, see `add_scene()`. |
-| `KIND_SPAWN` | 6 | Instances of a scene added in slices, see `add_spawn()`. |
-| `KIND_MAX` | 7 | Represents the size of the `Kind` enum. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.3.0 | `KIND_GROUP` | 0 | A group of steps, made with `LoadRequest.new()`. |
+| 0.3.0 | `KIND_RESOURCE` | 1 | A resource with its dependencies, see `add_resource()`. |
+| 0.3.0 | `KIND_MANIFEST` | 2 | The files of a [FilesManifest](Class-FilesManifest), see `add_manifest()`. |
+| 0.3.0 | `KIND_PRELOADS` | 3 | [Preloads](Class-Preloads) loaded into the [ResourceDatabase](Class-ResourceDatabase), see `add_preloads()`. |
+| 0.3.0 | `KIND_CUSTOM` | 4 | Units of game code, see `add_custom()`. |
+| 0.3.0 | `KIND_SCENE` | 5 | A scene loaded and built in slices, see `add_scene()`. |
+| 0.3.0 | `KIND_SPAWN` | 6 | Instances of a scene added in slices, see `add_spawn()`. |
+| 0.4.0 | `KIND_DATA_READ` | 7 | A data file that is loaded into a target. |
+| 0.4.0 | `KIND_DATA_WRITE` | 8 | Values that are saved into a data file. |
+| 0.3.0 | `KIND_MAX` | 7 | Represents the size of the `Kind` enum. |
 
 ### enum State
 
-| Constant | Value | Description |
-|---|---|---|
-| `STATE_IDLE` | 0 | Not started yet. |
-| `STATE_RUNNING` | 1 | Started, not all steps are done. |
-| `STATE_FINISHED` | 2 | Every unit and every step is done. |
-| `STATE_FAILED` | 3 | A file of this request or one of its steps failed, see `get_error()`. |
-| `STATE_CANCELED` | 4 | Canceled with `cancel()`. |
-| `STATE_MAX` | 5 | Represents the size of the `State` enum. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.3.0 | `STATE_IDLE` | 0 | Not started yet. |
+| 0.3.0 | `STATE_RUNNING` | 1 | Started, not all steps are done. |
+| 0.3.0 | `STATE_FINISHED` | 2 | Every unit and every step is done. |
+| 0.3.0 | `STATE_FAILED` | 3 | A file of this request or one of its steps failed, see `get_error()`. |
+| 0.3.0 | `STATE_CANCELED` | 4 | Canceled with `cancel()`. |
+| 0.3.0 | `STATE_MAX` | 5 | Represents the size of the `State` enum. |
 
 ### enum WeightMode
 
-| Constant | Value | Description |
-|---|---|---|
-| `WEIGHT_MODE_COUNT` | 0 | The real units of all steps together: 80 files and 20 custom units give the files 80% of the bar. |
-| `WEIGHT_MODE_PROFILE` | 1 | Each step weighs its duration of the last run, read from `timing_profile`. While a step has no measured duration, the counts decide (`WEIGHT_MODE_COUNT`). |
-| `WEIGHT_MODE_CUSTOM` | 2 | Each step weighs its `weight`. |
-| `WEIGHT_MODE_MAX` | 3 | Represents the size of the `WeightMode` enum. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.3.0 | `WEIGHT_MODE_COUNT` | 0 | The real units of all steps together: 80 files and 20 custom units give the files 80% of the bar. |
+| 0.3.0 | `WEIGHT_MODE_PROFILE` | 1 | Each step weighs its duration of the last run, read from `timing_profile`. While a step has no measured duration, the counts decide (`WEIGHT_MODE_COUNT`). |
+| 0.3.0 | `WEIGHT_MODE_CUSTOM` | 2 | Each step weighs its `weight`. |
+| 0.3.0 | `WEIGHT_MODE_MAX` | 3 | Represents the size of the `WeightMode` enum. |
 
 ## Planned changes
 
@@ -220,17 +224,13 @@ Emitted when `start()` moves the request from idle or finished to running.
 - **Does:** runs one load or save in the background, shows its progress, cancels it.
 - **Does not:** read or write a format (the serializers and deserializers do) or show a bar ([LoadRequestObserver](Class-LoadRequestObserver) does).
 
-| Type | Name | Default |
-|---|---|---|
-| `int` | `frame_budget_msec` | `0` |
+Members: [frame_budget_msec](#frame_budget_msec), `KIND_DATA_READ` and `KIND_DATA_WRITE` (in [enum Kind](#enum-kind)).
 
-| Constant | Value | Description |
+| Change | Before | After |
 |---|---|---|
-| `KIND_DATA_READ` | 7 | A data file that is loaded into a target. |
-| `KIND_DATA_WRITE` | 8 | Values that are saved into a data file. |
-| `KIND_MAX` | 9 | Was 7. The values 0 to 6 stay. |
+| `KIND_MAX` | 7 | 9 |
 
-**`frame_budget_msec`**: milliseconds per frame this request may use to build objects. 0 uses the project setting `application/run/load_request_frame_budget_msec` (8 ms). It can change while the request runs and counts from the next frame. When several requests build in the same frame, they share the largest of their budgets. On a group it counts for all steps that have 0. On invalid input: a negative number is an error and changes nothing.
+The values 0 to 6 stay.
 
 **`get_result()`**: the [DataResult](Class-DataResult) of a data request, with error, text and line. `null` while it runs, after `cancel()` and for other kinds.
 
@@ -301,6 +301,16 @@ request.Failed += error => GD.Print(request.GetResult().GetErrorMessage());
 - **May a third save replace the second?** No, all run in order. A game that saves faster than the disk writes gets a warning at 8 waiting saves. (decided by the agent, 2026-12-19)
 
 ## Property Descriptions
+
+### frame_budget_msec
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#919](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/919)
+
+`int` **frame_budget_msec** = `0`
+
+Milliseconds per frame this request may use to build objects. 0 uses the project setting `application/run/load_request_frame_budget_msec` (8 ms). It can change while the request runs and counts from the next frame. When several requests build in the same frame, they share the largest of their budgets. On a group it counts for all steps that have 0. On invalid input: a negative number is an error and changes nothing.
 
 ### indeterminate
 `bool` **indeterminate** = `false`

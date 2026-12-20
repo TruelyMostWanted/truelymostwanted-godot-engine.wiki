@@ -124,60 +124,60 @@ public override void _Ready()
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `int` | [days](#days) | `0` |
-| `int` | [hours](#hours) | `0` |
-| `int` | [microseconds](#microseconds) | `0` |
-| `int` | [milliseconds](#milliseconds) | `0` |
-| `int` | [minutes](#minutes) | `0` |
-| `int` | [seconds](#seconds) | `0` |
-| `float` | [total_days](#total_days) | `0.0` |
-| `float` | [total_hours](#total_hours) | `0.0` |
-| `int` | [total_microseconds](#total_microseconds) | `0` |
-| `float` | [total_milliseconds](#total_milliseconds) | `0.0` |
-| `float` | [total_minutes](#total_minutes) | `0.0` |
-| `float` | [total_seconds](#total_seconds) | `0.0` |
+| 0.4.0 | `int` | [days](#days) = `0` |
+| 0.4.0 | `int` | [hours](#hours) = `0` |
+| 0.4.0 | `int` | [microseconds](#microseconds) = `0` |
+| 0.4.0 | `int` | [milliseconds](#milliseconds) = `0` |
+| 0.4.0 | `int` | [minutes](#minutes) = `0` |
+| 0.4.0 | `int` | [seconds](#seconds) = `0` |
+| 0.4.0 | `float` | [total_days](#total_days) = `0.0` |
+| 0.4.0 | `float` | [total_hours](#total_hours) = `0.0` |
+| 0.4.0 | `int` | [total_microseconds](#total_microseconds) = `0` |
+| 0.4.0 | `float` | [total_milliseconds](#total_milliseconds) = `0.0` |
+| 0.4.0 | `float` | [total_minutes](#total_minutes) = `0.0` |
+| 0.4.0 | `float` | [total_seconds](#total_seconds) = `0.0` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [add_days](#add_days)(days: `float`) |
-| `void` | [add_hours](#add_hours)(hours: `float`) |
-| `void` | [add_microseconds](#add_microseconds)(microseconds: `int`) |
-| `void` | [add_milliseconds](#add_milliseconds)(milliseconds: `float`) |
-| `void` | [add_minutes](#add_minutes)(minutes: `float`) |
-| `void` | [add_seconds](#add_seconds)(seconds: `float`) |
-| `String` | [format](#format)(format: `String`) const |
-| `TimeSpan` | [from_days](#from_days)(days: `float`) static |
-| `TimeSpan` | [from_hours](#from_hours)(hours: `float`) static |
-| `TimeSpan` | [from_microseconds](#from_microseconds)(microseconds: `int`) static |
-| `TimeSpan` | [from_milliseconds](#from_milliseconds)(milliseconds: `float`) static |
-| `TimeSpan` | [from_minutes](#from_minutes)(minutes: `float`) static |
-| `TimeSpan` | [from_seconds](#from_seconds)(seconds: `float`) static |
-| `TimeSpan` | [from_text](#from_text)(text: `String`) static |
-| `void` | [subtract_days](#subtract_days)(days: `float`) |
-| `void` | [subtract_hours](#subtract_hours)(hours: `float`) |
-| `void` | [subtract_microseconds](#subtract_microseconds)(microseconds: `int`) |
-| `void` | [subtract_milliseconds](#subtract_milliseconds)(milliseconds: `float`) |
-| `void` | [subtract_minutes](#subtract_minutes)(minutes: `float`) |
-| `void` | [subtract_seconds](#subtract_seconds)(seconds: `float`) |
-| `String` | [to_text](#to_text)() const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `void` | [add_days](#add_days)(days: `float`) |
+| 0.4.0 | `void` | [add_hours](#add_hours)(hours: `float`) |
+| 0.4.0 | `void` | [add_microseconds](#add_microseconds)(microseconds: `int`) |
+| 0.4.0 | `void` | [add_milliseconds](#add_milliseconds)(milliseconds: `float`) |
+| 0.4.0 | `void` | [add_minutes](#add_minutes)(minutes: `float`) |
+| 0.4.0 | `void` | [add_seconds](#add_seconds)(seconds: `float`) |
+| 0.4.0 | `String` | [format](#format)(format: `String`) const |
+| 0.4.0 | `TimeSpan` | [from_days](#from_days)(days: `float`) static |
+| 0.4.0 | `TimeSpan` | [from_hours](#from_hours)(hours: `float`) static |
+| 0.4.0 | `TimeSpan` | [from_microseconds](#from_microseconds)(microseconds: `int`) static |
+| 0.4.0 | `TimeSpan` | [from_milliseconds](#from_milliseconds)(milliseconds: `float`) static |
+| 0.4.0 | `TimeSpan` | [from_minutes](#from_minutes)(minutes: `float`) static |
+| 0.4.0 | `TimeSpan` | [from_seconds](#from_seconds)(seconds: `float`) static |
+| 0.4.0 | `TimeSpan` | [from_text](#from_text)(text: `String`) static |
+| 0.4.0 | `void` | [subtract_days](#subtract_days)(days: `float`) |
+| 0.4.0 | `void` | [subtract_hours](#subtract_hours)(hours: `float`) |
+| 0.4.0 | `void` | [subtract_microseconds](#subtract_microseconds)(microseconds: `int`) |
+| 0.4.0 | `void` | [subtract_milliseconds](#subtract_milliseconds)(milliseconds: `float`) |
+| 0.4.0 | `void` | [subtract_minutes](#subtract_minutes)(minutes: `float`) |
+| 0.4.0 | `void` | [subtract_seconds](#subtract_seconds)(seconds: `float`) |
+| 0.4.0 | `String` | [to_text](#to_text)() const |
 
 ## Operators
 
-| Return | Signature | Description |
-|---|---|---|
-| `TimeSpan` | operator +(right: `TimeSpan`) | Adds two durations: 1 hour and 30 minutes give 90 minutes. Out of range: stays at the largest or smallest value, with an error. |
-| `TimeSpan` | operator -(right: `TimeSpan`) | Subtracts: 1 hour minus 3 hours gives -2 hours. Out of range: stays at the largest or smallest value, with an error. |
-| `TimeSpan` | operator unary-() | The same length with the other sign: `-wait_time` of 2 hours is -2 hours. The smallest value gives the largest one, with an error. |
-| `bool` | operator ==(right: `TimeSpan`) | `true` if both have the same length. 60 minutes equal 1 hour. |
-| `bool` | operator !=(right: `TimeSpan`) | `true` if the lengths differ. |
-| `bool` | operator <(right: `TimeSpan`) | `true` if this duration is shorter. -2 hours are less than zero. |
-| `bool` | operator <=(right: `TimeSpan`) | `true` if this duration is shorter or equal. |
-| `bool` | operator >(right: `TimeSpan`) | `true` if this duration is longer. |
-| `bool` | operator >=(right: `TimeSpan`) | `true` if this duration is longer or equal. |
+| Version | Return | Signature | Description |
+|---|---|---|---|
+| 0.4.0 | `TimeSpan` | operator +(right: `TimeSpan`) | Adds two durations: 1 hour and 30 minutes give 90 minutes. Out of range: stays at the largest or smallest value, with an error. |
+| 0.4.0 | `TimeSpan` | operator -(right: `TimeSpan`) | Subtracts: 1 hour minus 3 hours gives -2 hours. Out of range: stays at the largest or smallest value, with an error. |
+| 0.4.0 | `TimeSpan` | operator unary-() | The same length with the other sign: `-wait_time` of 2 hours is -2 hours. The smallest value gives the largest one, with an error. |
+| 0.4.0 | `bool` | operator ==(right: `TimeSpan`) | `true` if both have the same length. 60 minutes equal 1 hour. |
+| 0.4.0 | `bool` | operator !=(right: `TimeSpan`) | `true` if the lengths differ. |
+| 0.4.0 | `bool` | operator <(right: `TimeSpan`) | `true` if this duration is shorter. -2 hours are less than zero. |
+| 0.4.0 | `bool` | operator <=(right: `TimeSpan`) | `true` if this duration is shorter or equal. |
+| 0.4.0 | `bool` | operator >(right: `TimeSpan`) | `true` if this duration is longer. |
+| 0.4.0 | `bool` | operator >=(right: `TimeSpan`) | `true` if this duration is longer or equal. |
 
 ## Property Descriptions
 

@@ -91,25 +91,25 @@ public override void _Ready()
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `int` | [active_layer](#active_layer) | `0` |
-| `PaintBrush` | [brush](#brush) | `PaintBrush` |
-| `Color` | [color](#color) | `Color(0, 0, 0, 1)` |
-| `bool` | [editable](#editable) | `true` |
-| `float` | [fill_tolerance](#fill_tolerance) | `0.0` |
-| `PaintPicture` | [picture](#picture) | `null` |
-| `bool` | [shapes_filled](#shapes_filled) | `false` |
-| `Tool` | [tool](#tool) | `TOOL_BRUSH` |
-| `float` | [zoom](#zoom) | `1.0` |
+| 0.4.0 | `int` | [active_layer](#active_layer) = `0` |
+| 0.4.0 | `PaintBrush` | [brush](#brush) = `PaintBrush` |
+| 0.4.0 | `Color` | [color](#color) = `Color(0, 0, 0, 1)` |
+| 0.4.0 | `bool` | [editable](#editable) = `true` |
+| 0.4.0 | `float` | [fill_tolerance](#fill_tolerance) = `0.0` |
+| 0.4.0 | `PaintPicture` | [picture](#picture) = `null` |
+| 0.4.0 | `bool` | [shapes_filled](#shapes_filled) = `false` |
+| 0.4.0 | `Tool` | [tool](#tool) = `TOOL_BRUSH` |
+| 0.4.0 | `float` | [zoom](#zoom) = `1.0` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [cancel_stroke](#cancel_stroke)() |
-| `Vector2i` | [get_picture_position](#get_picture_position)(canvas_position: `Vector2`) const |
-| `void` | [show_whole_picture](#show_whole_picture)() |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `void` | [cancel_stroke](#cancel_stroke)() |
+| 0.4.0 | `Vector2i` | [get_picture_position](#get_picture_position)(canvas_position: `Vector2`) const |
+| 0.4.0 | `void` | [show_whole_picture](#show_whole_picture)() |
 
 ## Signals
 
@@ -125,27 +125,27 @@ Emitted when the player has finished a stroke, a shape or a fill. Not emitted fo
 
 ### enum Tool
 
-| Constant | Value | Description |
-|---|---|---|
-| `TOOL_BRUSH` | 0 | Paints with the brush. |
-| `TOOL_ERASER` | 1 | Makes pixels transparent with the brush. |
-| `TOOL_LINE` | 2 | Draws a straight line. |
-| `TOOL_RECTANGLE` | 3 | Draws a rectangle, see `shapes_filled`. |
-| `TOOL_ELLIPSE` | 4 | Draws an ellipse, see `shapes_filled`. |
-| `TOOL_FILL` | 5 | Fills a connected area, see `fill_tolerance`. |
-| `TOOL_PICK_COLOR` | 6 | Takes the visible color of a pixel as `color`. A transparent pixel changes nothing. |
-| `TOOL_MAX` | 7 | Number of tools. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.4.0 | `TOOL_BRUSH` | 0 | Paints with the brush. |
+| 0.4.0 | `TOOL_ERASER` | 1 | Makes pixels transparent with the brush. |
+| 0.4.0 | `TOOL_LINE` | 2 | Draws a straight line. |
+| 0.4.0 | `TOOL_RECTANGLE` | 3 | Draws a rectangle, see `shapes_filled`. |
+| 0.4.0 | `TOOL_ELLIPSE` | 4 | Draws an ellipse, see `shapes_filled`. |
+| 0.4.0 | `TOOL_FILL` | 5 | Fills a connected area, see `fill_tolerance`. |
+| 0.4.0 | `TOOL_PICK_COLOR` | 6 | Takes the visible color of a pixel as `color`. A transparent pixel changes nothing. |
+| 0.4.0 | `TOOL_MAX` | 7 | Number of tools. |
 
 ## Theme Properties
 
-| Type | Name | Default | Description |
+| Version | Type | Name | Description |
 |---|---|---|---|
-| `StyleBox` | panel | dark area | Background around the picture. |
-| `StyleBox` | focus | as in `Button` | Frame when the canvas has the focus. |
-| `Color` | checker_light_color, checker_dark_color | two grays | Pattern behind transparent pixels. |
-| `Color` | outline_color, outline_shadow_color | white, black | Ring of the brush and crosshair. |
-| `Font` | font | project font | Text of the messages. |
-| `int` | font_size | project size | Size of the messages. |
+| 0.4.0 | `StyleBox` | panel = dark area | Background around the picture. |
+| 0.4.0 | `StyleBox` | focus = as in `Button` | Frame when the canvas has the focus. |
+| 0.4.0 | `Color` | checker_light_color, checker_dark_color = two grays | Pattern behind transparent pixels. |
+| 0.4.0 | `Color` | outline_color, outline_shadow_color = white, black | Ring of the brush and crosshair. |
+| 0.4.0 | `Font` | font = project font | Text of the messages. |
+| 0.4.0 | `int` | font_size = project size | Size of the messages. |
 
 ## Property Descriptions
 

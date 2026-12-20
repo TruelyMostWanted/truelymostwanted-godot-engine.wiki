@@ -105,16 +105,16 @@ The first column names the [ColorCategory](Class-OpenStreetMap2D#enum-colorcateg
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `Color` | [background_color](#background_color) | `Color(0.94, 0.93, 0.89, 1)` |
-| `Array[OpenStreetMapStyleRule]` | [rules](#rules) | `[]` |
+| 0.4.0 | `Color` | [background_color](#background_color) = `Color(0.94, 0.93, 0.89, 1)` |
+| 0.4.0 | `Array[OpenStreetMapStyleRule]` | [rules](#rules) = `[]` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `OpenStreetMapStyle` | [create_default](#create_default)() static |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `OpenStreetMapStyle` | [create_default](#create_default)() static |
 
 ## Property Descriptions
 

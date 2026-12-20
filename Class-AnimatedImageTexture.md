@@ -83,23 +83,23 @@ fire.SpeedScale = 0.5f;  // half as fast
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `AnimatedImage` | [animated_image](#animated_image) | `null` |
-| `StringName` | [clock](#clock) | `&"game"` |
-| `int` | [current_frame](#current_frame) | `0` |
-| `LoopMode` | [loop_mode](#loop_mode) | `LOOP_FROM_FILE` |
-| `bool` | [mipmaps](#mipmaps) | `false` |
-| `bool` | [paused](#paused) | `false` |
-| `float` | [speed_scale](#speed_scale) | `1.0` |
+| 0.4.0 | `AnimatedImage` | [animated_image](#animated_image) = `null` |
+| 0.4.0 | `StringName` | [clock](#clock) = `&"game"` |
+| 0.4.0 | `int` | [current_frame](#current_frame) = `0` |
+| 0.4.0 | `LoopMode` | [loop_mode](#loop_mode) = `LOOP_FROM_FILE` |
+| 0.4.0 | `bool` | [mipmaps](#mipmaps) = `false` |
+| 0.4.0 | `bool` | [paused](#paused) = `false` |
+| 0.4.0 | `float` | [speed_scale](#speed_scale) = `1.0` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `AnimatedImageTexture` | [create_from_animated_image](#create_from_animated_image)(animated_image: `AnimatedImage`) static |
-| `bool` | [is_playing](#is_playing)() const |
-| `void` | [restart](#restart)() |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `AnimatedImageTexture` | [create_from_animated_image](#create_from_animated_image)(animated_image: `AnimatedImage`) static |
+| 0.4.0 | `bool` | [is_playing](#is_playing)() const |
+| 0.4.0 | `void` | [restart](#restart)() |
 
 ## Signals
 
@@ -109,9 +109,9 @@ fire.SpeedScale = 0.5f;  // half as fast
 
 ## Enumerations
 
-| Enum | Values |
-|---|---|
-| [LoopMode](#loopmode) | `LOOP_FROM_FILE`, `LOOP_FOREVER`, `LOOP_ONCE` |
+| Version | Enum | Values |
+|---|---|---|
+| 0.4.0 | [LoopMode](#loopmode) | `LOOP_FROM_FILE`, `LOOP_FOREVER`, `LOOP_ONCE` |
 
 ## Property Descriptions
 

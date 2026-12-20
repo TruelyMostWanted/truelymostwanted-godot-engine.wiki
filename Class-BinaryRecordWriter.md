@@ -22,9 +22,11 @@ Writes records into a binary layout file.
 &emsp;4.1\. [close](#close)<br>
 &emsp;4.2\. [get_result](#get_result)<br>
 &emsp;4.3\. [is_open](#is_open)<br>
-&emsp;4.4\. [open](#open)<br>
-&emsp;4.5\. [write_record](#write_record)<br>
-&emsp;4.6\. [write_records](#write_records)
+&emsp;4.4\. [open_existing](#open_existing)<br>
+&emsp;4.5\. [open](#open)<br>
+&emsp;4.6\. [overwrite_value](#overwrite_value)<br>
+&emsp;4.7\. [write_record](#write_record)<br>
+&emsp;4.8\. [write_records](#write_records)
 <!-- /toc -->
 
 ## Description
@@ -57,10 +59,7 @@ writer.Close();
 - **Does:** writes records step by step, in the order the layout names. Overwrites single values of a file that exists.
 - **Does not:** choose the order. That is `order` of [BinaryLayout](Class-BinaryLayout#planned-changes).
 
-| Return | Signature |
-|---|---|
-| `BinaryRecordWriter` | open_existing(path: `String`, layout: `BinaryLayout`) static |
-| `Error` | overwrite_value(index: `int`, field: `String`, value: `Variant`) |
+Members: [open_existing](#open_existing), [overwrite_value](#overwrite_value).
 
 ### Overwrite one value
 
@@ -84,30 +83,7 @@ if (writer.OverwriteValue(index: 1, field: "price", value: 20) != Error.Ok)
 writer.Close();
 ```
 
-**`open_existing()`** opens a file to overwrite values in it. It makes no temp file. It always returns a writer. On invalid input `is_open()` is `false`, the file is not changed and `get_result()` has the reason:
-
-| Reason | Error |
-|---|---|
-| The file does not exist | `ERR_FILE_NOT_FOUND` |
-| The file is no whole number of records of this layout | `ERR_FILE_CORRUPT` |
-| The file is read-only, such as `res://` in an exported game | `ERR_FILE_CANT_WRITE` |
-| The layout has no fields | `ERR_UNCONFIGURED` |
-| A background save still writes this file | `ERR_BUSY` |
-
 A layout of the same record size but with another `order` cannot be noticed. Then the value lands in the wrong place.
-
-**`overwrite_value()`** writes one value. `index` is the record, counted from 0 as in `seek_record()`. `field` matches in any of the four cases, a field of an object is `"reward.gold"`. It works in both orders. The values follow the rules of `write_record()`. On invalid input it prints and returns the error, no byte changes, and you can go on with the next value. `get_result()` keeps the last error:
-
-| Reason | Error |
-|---|---|
-| The record is outside the file | `ERR_PARAMETER_RANGE_ERROR` |
-| The layout has no such field | `ERR_DOES_NOT_EXIST` |
-| The value has the wrong type, `null` too | `ERR_INVALID_DATA` |
-| The number does not fit the field, such as 300 in a `FIELD_UINT8` | `ERR_INVALID_DATA` |
-| The text has more bytes than the field. With `truncate` it is cut. | `ERR_INVALID_DATA` |
-| The object of `reward.gold` is not there in this record | `ERR_INVALID_DATA` |
-| The field is a `FIELD_OBJECT` itself | `ERR_INVALID_PARAMETER` |
-| The writer comes from `open()` | `ERR_UNAVAILABLE` |
 
 - **Shorter text:** the rest of the field is filled with zero bytes.
 - **The game crashes:** at most the value it was writing is wrong, for example half a text. The file keeps its size, and all other values can be read. Overwrite the value again to repair it.
@@ -142,14 +118,16 @@ With `BinaryLayout.ORDER_FIELDS` a writer from `open()` behaves like this:
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| `int` | [close](#close)() |
-| `DataResult` | [get_result](#get_result)() const |
-| `bool` | [is_open](#is_open)() const |
-| `BinaryRecordWriter` | [open](#open)(path: String, layout: BinaryLayout) static |
-| `int` | [write_record](#write_record)(record: Variant) |
-| `int` | [write_records](#write_records)(records: Array) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.3.3 | `int` | [close](#close)() |
+| 0.3.3 | `DataResult` | [get_result](#get_result)() const |
+| 0.3.3 | `bool` | [is_open](#is_open)() const |
+| 0.3.3 | `BinaryRecordWriter` | [open](#open)(path: String, layout: BinaryLayout) static |
+| 0.4.0 | `BinaryRecordWriter` | [open_existing](#open_existing)(path: `String`, layout: `BinaryLayout`) static |
+| 0.4.0 | `Error` | [overwrite_value](#overwrite_value)(index: `int`, field: `String`, value: `Variant`) |
+| 0.3.3 | `int` | [write_record](#write_record)(record: Variant) |
+| 0.3.3 | `int` | [write_records](#write_records)(records: Array) |
 
 ## Method descriptions
 
@@ -162,8 +140,47 @@ Returns the state of the writer: the first error, or `OK`, and the warnings.
 ### is_open
 Returns `true` if the file is open for writing.
 
+### open_existing
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)
+
+`BinaryRecordWriter` **open_existing**(path: `String`, layout: `BinaryLayout`) static
+
+Opens a file to overwrite values in it. It makes no temp file. It always returns a writer. On invalid input `is_open()` is `false`, the file is not changed and `get_result()` has the reason:
+
+| Reason | Error |
+|---|---|
+| The file does not exist | `ERR_FILE_NOT_FOUND` |
+| The file is no whole number of records of this layout | `ERR_FILE_CORRUPT` |
+| The file is read-only, such as `res://` in an exported game | `ERR_FILE_CANT_WRITE` |
+| The layout has no fields | `ERR_UNCONFIGURED` |
+| A background save still writes this file | `ERR_BUSY` |
+
 ### open
 Opens the temp file of `path` for writing. Always returns a writer; after a failed open `is_open` is `false` and `get_result` holds the error.
+
+### overwrite_value
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)
+
+`Error` **overwrite_value**(index: `int`, field: `String`, value: `Variant`)
+
+Writes one value. `index` is the record, counted from 0 as in `seek_record()`. `field` matches in any of the four cases, a field of an object is `"reward.gold"`. It works in both orders. The values follow the rules of `write_record()`. On invalid input it prints and returns the error, no byte changes, and you can go on with the next value. `get_result()` keeps the last error:
+
+| Reason | Error |
+|---|---|
+| The record is outside the file | `ERR_PARAMETER_RANGE_ERROR` |
+| The layout has no such field | `ERR_DOES_NOT_EXIST` |
+| The value has the wrong type, `null` too | `ERR_INVALID_DATA` |
+| The number does not fit the field, such as 300 in a `FIELD_UINT8` | `ERR_INVALID_DATA` |
+| The text has more bytes than the field. With `truncate` it is cut. | `ERR_INVALID_DATA` |
+| The object of `reward.gold` is not there in this record | `ERR_INVALID_DATA` |
+| The field is a `FIELD_OBJECT` itself | `ERR_INVALID_PARAMETER` |
+| The writer comes from `open()` | `ERR_UNAVAILABLE` |
 
 ### write_record
 Writes one record, a `Dictionary`. Returns the first error of the writer, or `OK`. After an error every call returns it and the file is not changed.

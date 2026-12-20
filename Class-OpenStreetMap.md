@@ -83,36 +83,36 @@ foreach (int index in city.FindFeatures(tagKey: "amenity", tagValue: "school"))
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `String` | [attribution](#attribution) | `""` |
+| 0.4.0 | `String` | [attribution](#attribution) = `""` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `PackedInt32Array` | [find_features](#find_features)(tag_key: `String`, tag_value: `String` = `""`) const |
-| `Rect2` | [get_bounds](#get_bounds)() const |
-| `Vector2` | [get_feature_center](#get_feature_center)(index: `int`) const |
-| `int` | [get_feature_count](#get_feature_count)() const |
-| `Array[PackedVector2Array]` | [get_feature_holes](#get_feature_holes)(index: `int`) const |
-| `String` | [get_feature_id](#get_feature_id)(index: `int`) const |
-| `PackedVector2Array` | [get_feature_points](#get_feature_points)(index: `int`) const |
-| `Dictionary` | [get_feature_tags](#get_feature_tags)(index: `int`) const |
-| `FeatureType` | [get_feature_type](#get_feature_type)(index: `int`) const |
-| `float` | [get_latitude](#get_latitude)(position: `Vector2`) const |
-| `float` | [get_longitude](#get_longitude)(position: `Vector2`) const |
-| `Vector2` | [get_position](#get_position)(latitude: `float`, longitude: `float`) const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `PackedInt32Array` | [find_features](#find_features)(tag_key: `String`, tag_value: `String` = `""`) const |
+| 0.4.0 | `Rect2` | [get_bounds](#get_bounds)() const |
+| 0.4.0 | `Vector2` | [get_feature_center](#get_feature_center)(index: `int`) const |
+| 0.4.0 | `int` | [get_feature_count](#get_feature_count)() const |
+| 0.4.0 | `Array[PackedVector2Array]` | [get_feature_holes](#get_feature_holes)(index: `int`) const |
+| 0.4.0 | `String` | [get_feature_id](#get_feature_id)(index: `int`) const |
+| 0.4.0 | `PackedVector2Array` | [get_feature_points](#get_feature_points)(index: `int`) const |
+| 0.4.0 | `Dictionary` | [get_feature_tags](#get_feature_tags)(index: `int`) const |
+| 0.4.0 | `FeatureType` | [get_feature_type](#get_feature_type)(index: `int`) const |
+| 0.4.0 | `float` | [get_latitude](#get_latitude)(position: `Vector2`) const |
+| 0.4.0 | `float` | [get_longitude](#get_longitude)(position: `Vector2`) const |
+| 0.4.0 | `Vector2` | [get_position](#get_position)(latitude: `float`, longitude: `float`) const |
 
 ## Enumerations
 
 ### enum FeatureType
 
-| Constant | Value | Description |
-|---|---|---|
-| `FEATURE_TYPE_POINT` | 0 | One place, such as a bus stop, a tree or a shop. |
-| `FEATURE_TYPE_LINE` | 1 | A street, a river, a wall. |
-| `FEATURE_TYPE_AREA` | 2 | A house, a lake, a forest. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.4.0 | `FEATURE_TYPE_POINT` | 0 | One place, such as a bus stop, a tree or a shop. |
+| 0.4.0 | `FEATURE_TYPE_LINE` | 1 | A street, a river, a wall. |
+| 0.4.0 | `FEATURE_TYPE_AREA` | 2 | A house, a lake, a forest. |
 
 ## Property Descriptions
 

@@ -145,73 +145,73 @@ public override void _Ready()
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `int` | [day](#day) | `0` |
-| `int` | [hour](#hour) | `0` |
-| `int` | [microsecond](#microsecond) | `0` |
-| `int` | [millisecond](#millisecond) | `0` |
-| `int` | [minute](#minute) | `0` |
-| `int` | [month](#month) | `0` |
-| `int` | [second](#second) | `0` |
-| `int` | [unix_microseconds](#unix_microseconds) | `0` |
-| `float` | [unix_time](#unix_time) | `0.0` |
-| `int` | [weekday](#weekday) | `0` |
-| `int` | [year](#year) | `0` |
+| 0.4.0 | `int` | [day](#day) = `0` |
+| 0.4.0 | `int` | [hour](#hour) = `0` |
+| 0.4.0 | `int` | [microsecond](#microsecond) = `0` |
+| 0.4.0 | `int` | [millisecond](#millisecond) = `0` |
+| 0.4.0 | `int` | [minute](#minute) = `0` |
+| 0.4.0 | `int` | [month](#month) = `0` |
+| 0.4.0 | `int` | [second](#second) = `0` |
+| 0.4.0 | `int` | [unix_microseconds](#unix_microseconds) = `0` |
+| 0.4.0 | `float` | [unix_time](#unix_time) = `0.0` |
+| 0.4.0 | `int` | [weekday](#weekday) = `0` |
+| 0.4.0 | `int` | [year](#year) = `0` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [add_days](#add_days)(days: `int`, offset_minutes: `int` = DateTime.LOCAL_TIME) |
-| `void` | [add_hours](#add_hours)(hours: `float`) |
-| `void` | [add_microseconds](#add_microseconds)(microseconds: `int`) |
-| `void` | [add_milliseconds](#add_milliseconds)(milliseconds: `float`) |
-| `void` | [add_minutes](#add_minutes)(minutes: `float`) |
-| `void` | [add_months](#add_months)(months: `int`, offset_minutes: `int` = DateTime.LOCAL_TIME) |
-| `void` | [add_seconds](#add_seconds)(seconds: `float`) |
-| `void` | [add_years](#add_years)(years: `int`, offset_minutes: `int` = DateTime.LOCAL_TIME) |
-| `void` | [change_date](#change_date)(year: `int`, month: `int`, day: `int`, offset_minutes: `int` = DateTime.LOCAL_TIME) |
-| `int` | [days_in_month](#days_in_month)(year: `int`, month: `int`) static |
-| `String` | [format](#format)(format: `String`, offset_minutes: `int` = DateTime.LOCAL_TIME) const |
-| `DateTime` | [from_parts](#from_parts)(year: `int`, month: `int`, day: `int`, hour: `int` = 0, minute: `int` = 0, second: `int` = 0, offset_minutes: `int` = DateTime.LOCAL_TIME) static |
-| `DateTime` | [from_text](#from_text)(text: `String`, offset_minutes: `int` = DateTime.LOCAL_TIME) static |
-| `DateTime` | [from_unix_microseconds](#from_unix_microseconds)(unix_microseconds: `int`) static |
-| `DateTime` | [from_unix_time](#from_unix_time)(unix_time: `float`) static |
-| `bool` | [is_empty](#is_empty)() const |
-| `DateTime` | [now](#now)() static |
-| `DateTime` | [start_of_day](#start_of_day)(offset_minutes: `int` = DateTime.LOCAL_TIME) const |
-| `void` | [subtract_days](#subtract_days)(days: `int`, offset_minutes: `int` = DateTime.LOCAL_TIME) |
-| `void` | [subtract_hours](#subtract_hours)(hours: `float`) |
-| `void` | [subtract_microseconds](#subtract_microseconds)(microseconds: `int`) |
-| `void` | [subtract_milliseconds](#subtract_milliseconds)(milliseconds: `float`) |
-| `void` | [subtract_minutes](#subtract_minutes)(minutes: `float`) |
-| `void` | [subtract_months](#subtract_months)(months: `int`, offset_minutes: `int` = DateTime.LOCAL_TIME) |
-| `void` | [subtract_seconds](#subtract_seconds)(seconds: `float`) |
-| `void` | [subtract_years](#subtract_years)(years: `int`, offset_minutes: `int` = DateTime.LOCAL_TIME) |
-| `Dictionary` | [to_dictionary](#to_dictionary)(offset_minutes: `int` = DateTime.LOCAL_TIME) const |
-| `String` | [to_text](#to_text)(offset_minutes: `int` = DateTime.LOCAL_TIME) const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `void` | [add_days](#add_days)(days: `int`, offset_minutes: `int` = DateTime.LOCAL_TIME) |
+| 0.4.0 | `void` | [add_hours](#add_hours)(hours: `float`) |
+| 0.4.0 | `void` | [add_microseconds](#add_microseconds)(microseconds: `int`) |
+| 0.4.0 | `void` | [add_milliseconds](#add_milliseconds)(milliseconds: `float`) |
+| 0.4.0 | `void` | [add_minutes](#add_minutes)(minutes: `float`) |
+| 0.4.0 | `void` | [add_months](#add_months)(months: `int`, offset_minutes: `int` = DateTime.LOCAL_TIME) |
+| 0.4.0 | `void` | [add_seconds](#add_seconds)(seconds: `float`) |
+| 0.4.0 | `void` | [add_years](#add_years)(years: `int`, offset_minutes: `int` = DateTime.LOCAL_TIME) |
+| 0.4.0 | `void` | [change_date](#change_date)(year: `int`, month: `int`, day: `int`, offset_minutes: `int` = DateTime.LOCAL_TIME) |
+| 0.4.0 | `int` | [days_in_month](#days_in_month)(year: `int`, month: `int`) static |
+| 0.4.0 | `String` | [format](#format)(format: `String`, offset_minutes: `int` = DateTime.LOCAL_TIME) const |
+| 0.4.0 | `DateTime` | [from_parts](#from_parts)(year: `int`, month: `int`, day: `int`, hour: `int` = 0, minute: `int` = 0, second: `int` = 0, offset_minutes: `int` = DateTime.LOCAL_TIME) static |
+| 0.4.0 | `DateTime` | [from_text](#from_text)(text: `String`, offset_minutes: `int` = DateTime.LOCAL_TIME) static |
+| 0.4.0 | `DateTime` | [from_unix_microseconds](#from_unix_microseconds)(unix_microseconds: `int`) static |
+| 0.4.0 | `DateTime` | [from_unix_time](#from_unix_time)(unix_time: `float`) static |
+| 0.4.0 | `bool` | [is_empty](#is_empty)() const |
+| 0.4.0 | `DateTime` | [now](#now)() static |
+| 0.4.0 | `DateTime` | [start_of_day](#start_of_day)(offset_minutes: `int` = DateTime.LOCAL_TIME) const |
+| 0.4.0 | `void` | [subtract_days](#subtract_days)(days: `int`, offset_minutes: `int` = DateTime.LOCAL_TIME) |
+| 0.4.0 | `void` | [subtract_hours](#subtract_hours)(hours: `float`) |
+| 0.4.0 | `void` | [subtract_microseconds](#subtract_microseconds)(microseconds: `int`) |
+| 0.4.0 | `void` | [subtract_milliseconds](#subtract_milliseconds)(milliseconds: `float`) |
+| 0.4.0 | `void` | [subtract_minutes](#subtract_minutes)(minutes: `float`) |
+| 0.4.0 | `void` | [subtract_months](#subtract_months)(months: `int`, offset_minutes: `int` = DateTime.LOCAL_TIME) |
+| 0.4.0 | `void` | [subtract_seconds](#subtract_seconds)(seconds: `float`) |
+| 0.4.0 | `void` | [subtract_years](#subtract_years)(years: `int`, offset_minutes: `int` = DateTime.LOCAL_TIME) |
+| 0.4.0 | `Dictionary` | [to_dictionary](#to_dictionary)(offset_minutes: `int` = DateTime.LOCAL_TIME) const |
+| 0.4.0 | `String` | [to_text](#to_text)(offset_minutes: `int` = DateTime.LOCAL_TIME) const |
 
 ## Operators
 
-| Return | Signature | Description |
-|---|---|---|
-| `DateTime` | operator +(right: `TimeSpan`) | That much later, exact: 24 hours are 24 hours. Out of range: stays at the latest or earliest date, with an error. An empty date stays empty, with an error. |
-| `DateTime` | operator -(right: `TimeSpan`) | That much earlier, exact. Out of range and empty: as with `+`. |
-| `TimeSpan` | operator -(right: `DateTime`) | The duration between two dates, negative if this one is earlier. If one of them is empty: a duration of zero, with an error. |
-| `bool` | operator ==(right: `DateTime`) | `true` if both are the same moment, or both are empty. |
-| `bool` | operator !=(right: `DateTime`) | `true` if the moments differ, or only one is empty. |
-| `bool` | operator <(right: `DateTime`) | `true` if this date is earlier. An empty date is earlier than every other date, so arrays can be sorted. |
-| `bool` | operator <=(right: `DateTime`) | `true` if this date is earlier or the same. |
-| `bool` | operator >(right: `DateTime`) | `true` if this date is later. |
-| `bool` | operator >=(right: `DateTime`) | `true` if this date is later or the same. |
+| Version | Return | Signature | Description |
+|---|---|---|---|
+| 0.4.0 | `DateTime` | operator +(right: `TimeSpan`) | That much later, exact: 24 hours are 24 hours. Out of range: stays at the latest or earliest date, with an error. An empty date stays empty, with an error. |
+| 0.4.0 | `DateTime` | operator -(right: `TimeSpan`) | That much earlier, exact. Out of range and empty: as with `+`. |
+| 0.4.0 | `TimeSpan` | operator -(right: `DateTime`) | The duration between two dates, negative if this one is earlier. If one of them is empty: a duration of zero, with an error. |
+| 0.4.0 | `bool` | operator ==(right: `DateTime`) | `true` if both are the same moment, or both are empty. |
+| 0.4.0 | `bool` | operator !=(right: `DateTime`) | `true` if the moments differ, or only one is empty. |
+| 0.4.0 | `bool` | operator <(right: `DateTime`) | `true` if this date is earlier. An empty date is earlier than every other date, so arrays can be sorted. |
+| 0.4.0 | `bool` | operator <=(right: `DateTime`) | `true` if this date is earlier or the same. |
+| 0.4.0 | `bool` | operator >(right: `DateTime`) | `true` if this date is later. |
+| 0.4.0 | `bool` | operator >=(right: `DateTime`) | `true` if this date is later or the same. |
 
 ## Constants
 
-| Constant | Value | Description |
-|---|---|---|
-| `LOCAL_TIME` | -2147483648 | For `offset_minutes`: the time zone of the device. In C#: `LocalTime`. |
-| `UTC` | 0 | For `offset_minutes`: UTC. In C#: `Utc`. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.4.0 | `LOCAL_TIME` | -2147483648 | For `offset_minutes`: the time zone of the device. In C#: `LocalTime`. |
+| 0.4.0 | `UTC` | 0 | For `offset_minutes`: UTC. In C#: `Utc`. |
 
 ## Property Descriptions
 

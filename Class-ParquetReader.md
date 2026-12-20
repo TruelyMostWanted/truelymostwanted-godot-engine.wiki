@@ -84,21 +84,21 @@ else
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [close](#close)() |
-| `Array[DataLayoutColumn]` | [get_columns](#get_columns)() const |
-| `PackedInt64Array` | [get_missing_records](#get_missing_records)(column: `String`, first: `int` = 0, count: `int` = -1) |
-| `int` | [get_record_count](#get_record_count)() const |
-| `int` | [get_record_index](#get_record_index)() const |
-| `DataResult` | [get_result](#get_result)() const |
-| `bool` | [is_eof](#is_eof)() const |
-| `bool` | [is_open](#is_open)() const |
-| `ParquetReader` | [open](#open)(path: `String`, options: `ParquetOptions` = null) static |
-| `Variant` | [read_column_values](#read_column_values)(column: `String`, first: `int` = 0, count: `int` = -1) |
-| `Variant` | [read_record](#read_record)() |
-| `Array` | [read_records](#read_records)(count: `int`) |
-| `Error` | [seek_record](#seek_record)(index: `int`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `void` | [close](#close)() |
+| 0.4.0 | `Array[DataLayoutColumn]` | [get_columns](#get_columns)() const |
+| 0.4.0 | `PackedInt64Array` | [get_missing_records](#get_missing_records)(column: `String`, first: `int` = 0, count: `int` = -1) |
+| 0.4.0 | `int` | [get_record_count](#get_record_count)() const |
+| 0.4.0 | `int` | [get_record_index](#get_record_index)() const |
+| 0.4.0 | `DataResult` | [get_result](#get_result)() const |
+| 0.4.0 | `bool` | [is_eof](#is_eof)() const |
+| 0.4.0 | `bool` | [is_open](#is_open)() const |
+| 0.4.0 | `ParquetReader` | [open](#open)(path: `String`, options: `ParquetOptions` = null) static |
+| 0.4.0 | `Variant` | [read_column_values](#read_column_values)(column: `String`, first: `int` = 0, count: `int` = -1) |
+| 0.4.0 | `Variant` | [read_record](#read_record)() |
+| 0.4.0 | `Array` | [read_records](#read_records)(count: `int`) |
+| 0.4.0 | `Error` | [seek_record](#seek_record)(index: `int`) |
 
 ## Method Descriptions
 

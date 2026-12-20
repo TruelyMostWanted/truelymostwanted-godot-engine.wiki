@@ -88,11 +88,11 @@ Parts that are missing in the file are no error. Every file cuts through a borde
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `OpenStreetMap` | [deserialize_from_file](#deserialize_from_file)(path: `String`, options: `OSMOptions` = `null`) static |
-| `LoadRequest` | [request_deserialize_from_file_into](#request_deserialize_from_file_into)(path: `String`, target: `OpenStreetMap`, options: `OSMOptions` = `null`) static |
-| `DataResult` | [try_deserialize_from_file](#try_deserialize_from_file)(path: `String`, options: `OSMOptions` = `null`) static |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `OpenStreetMap` | [deserialize_from_file](#deserialize_from_file)(path: `String`, options: `OSMOptions` = `null`) static |
+| 0.4.0 | `LoadRequest` | [request_deserialize_from_file_into](#request_deserialize_from_file_into)(path: `String`, target: `OpenStreetMap`, options: `OSMOptions` = `null`) static |
+| 0.4.0 | `DataResult` | [try_deserialize_from_file](#try_deserialize_from_file)(path: `String`, options: `OSMOptions` = `null`) static |
 
 ## Method Descriptions
 

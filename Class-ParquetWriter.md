@@ -67,14 +67,14 @@ writer.Close();
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Error` | [close](#close)() |
-| `DataResult` | [get_result](#get_result)() const |
-| `bool` | [is_open](#is_open)() const |
-| `ParquetWriter` | [open](#open)(path: `String`, options: `ParquetOptions` = null) static |
-| `Error` | [write_record](#write_record)(record: `Dictionary`) |
-| `Error` | [write_records](#write_records)(records: `Array`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `Error` | [close](#close)() |
+| 0.4.0 | `DataResult` | [get_result](#get_result)() const |
+| 0.4.0 | `bool` | [is_open](#is_open)() const |
+| 0.4.0 | `ParquetWriter` | [open](#open)(path: `String`, options: `ParquetOptions` = null) static |
+| 0.4.0 | `Error` | [write_record](#write_record)(record: `Dictionary`) |
+| 0.4.0 | `Error` | [write_records](#write_records)(records: `Array`) |
 
 ## Method Descriptions
 

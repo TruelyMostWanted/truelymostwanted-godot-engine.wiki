@@ -74,23 +74,23 @@ layer.FillArea(position: new Vector2I(x: 256, y: 256), color: Colors.Gold, toler
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `Image` | [image](#image) | `null` |
-| `float` | [opacity](#opacity) | `1.0` |
-| `bool` | [visible](#visible) | `true` |
+| 0.4.0 | `Image` | [image](#image) = `null` |
+| 0.4.0 | `float` | [opacity](#opacity) = `1.0` |
+| 0.4.0 | `bool` | [visible](#visible) = `true` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [draw_ellipse](#draw_ellipse)(rect: `Rect2i`, color: `Color`, brush: `PaintBrush`) |
-| `void` | [draw_rectangle](#draw_rectangle)(rect: `Rect2i`, color: `Color`, brush: `PaintBrush`) |
-| `void` | [draw_stroke](#draw_stroke)(points: `PackedVector2Array`, color: `Color`, brush: `PaintBrush`) |
-| `void` | [erase_stroke](#erase_stroke)(points: `PackedVector2Array`, brush: `PaintBrush`) |
-| `void` | [fill_area](#fill_area)(position: `Vector2i`, color: `Color`, tolerance: `float` = 0.0) |
-| `void` | [fill_ellipse](#fill_ellipse)(rect: `Rect2i`, color: `Color`) |
-| `void` | [fill_rectangle](#fill_rectangle)(rect: `Rect2i`, color: `Color`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `void` | [draw_ellipse](#draw_ellipse)(rect: `Rect2i`, color: `Color`, brush: `PaintBrush`) |
+| 0.4.0 | `void` | [draw_rectangle](#draw_rectangle)(rect: `Rect2i`, color: `Color`, brush: `PaintBrush`) |
+| 0.4.0 | `void` | [draw_stroke](#draw_stroke)(points: `PackedVector2Array`, color: `Color`, brush: `PaintBrush`) |
+| 0.4.0 | `void` | [erase_stroke](#erase_stroke)(points: `PackedVector2Array`, brush: `PaintBrush`) |
+| 0.4.0 | `void` | [fill_area](#fill_area)(position: `Vector2i`, color: `Color`, tolerance: `float` = 0.0) |
+| 0.4.0 | `void` | [fill_ellipse](#fill_ellipse)(rect: `Rect2i`, color: `Color`) |
+| 0.4.0 | `void` | [fill_rectangle](#fill_rectangle)(rect: `Rect2i`, color: `Color`) |
 
 ## Signals
 

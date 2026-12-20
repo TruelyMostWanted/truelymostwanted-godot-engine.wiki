@@ -66,31 +66,31 @@ ParquetDeserializer.DeserializeFromFileInto(path: "user://drops.parquet", target
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `bool` | [build_on_worker](#build_on_worker) | `false` |
-| `PackedStringArray` | [columns](#columns) | `PackedStringArray()` |
-| `CompressionKind` | [compression](#compression) | `COMPRESSION_ZSTD` |
-| `String` | [key](#key) | `""` |
-| `DataLayout` | [layout](#layout) | `null` |
-| `DataMapperOptions` | [mapping](#mapping) | `null` |
-| `int` | [records_per_group](#records_per_group) | `65536` |
+| 0.4.0 | `bool` | [build_on_worker](#build_on_worker) = `false` |
+| 0.4.0 | `PackedStringArray` | [columns](#columns) = `PackedStringArray()` |
+| 0.4.0 | `CompressionKind` | [compression](#compression) = `COMPRESSION_ZSTD` |
+| 0.4.0 | `String` | [key](#key) = `""` |
+| 0.4.0 | `DataLayout` | [layout](#layout) = `null` |
+| 0.4.0 | `DataMapperOptions` | [mapping](#mapping) = `null` |
+| 0.4.0 | `int` | [records_per_group](#records_per_group) = `65536` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `ParquetOptions` | [create_from_project_settings](#create_from_project_settings)() static |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `ParquetOptions` | [create_from_project_settings](#create_from_project_settings)() static |
 
 ## Enumerations
 
 ### enum CompressionKind
 
-| Constant | Value | Description |
-|---|---|---|
-| `COMPRESSION_NONE` | 0 | The values are stored as they are. |
-| `COMPRESSION_ZSTD` | 1 | Small and fast. |
-| `COMPRESSION_GZIP` | 2 | Can be a little smaller than zstd. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.4.0 | `COMPRESSION_NONE` | 0 | The values are stored as they are. |
+| 0.4.0 | `COMPRESSION_ZSTD` | 1 | Small and fast. |
+| 0.4.0 | `COMPRESSION_GZIP` | 2 | Can be a little smaller than zstd. |
 
 ## Property Descriptions
 

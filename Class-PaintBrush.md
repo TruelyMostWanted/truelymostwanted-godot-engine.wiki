@@ -67,13 +67,13 @@ layer.DrawStroke(points: new[] { new Vector2(x: 20, y: 60), new Vector2(x: 80, y
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `float` | [hardness](#hardness) | `1.0` |
-| `float` | [opacity](#opacity) | `1.0` |
-| `int` | [size](#size) | `8` |
-| `float` | [spacing](#spacing) | `0.25` |
-| `Texture2D` | [tip](#tip) | `null` |
+| 0.4.0 | `float` | [hardness](#hardness) = `1.0` |
+| 0.4.0 | `float` | [opacity](#opacity) = `1.0` |
+| 0.4.0 | `int` | [size](#size) = `8` |
+| 0.4.0 | `float` | [spacing](#spacing) = `0.25` |
+| 0.4.0 | `Texture2D` | [tip](#tip) = `null` |
 
 ## Property Descriptions
 

@@ -55,16 +55,16 @@ GetNode<PaintToolbar>(path: "Toolbar").Canvas = GetNode<PaintCanvas>(path: "Canv
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `PaintCanvas` | [canvas](#canvas) | `null` |
+| 0.4.0 | `PaintCanvas` | [canvas](#canvas) = `null` |
 
 ## Theme Properties
 
-| Type | Name | Default | Description |
+| Version | Type | Name | Description |
 |---|---|---|---|
-| `int` | button_size | 34 | Smallest width and height of a button in pixels. Use 44 for touch. A negative number counts as 0. |
-| `Texture2D` | brush, eraser, line, rectangle, ellipse, fill, pick_color | icons of the 2D editor | Icons of the tools. |
+| 0.4.0 | `int` | button_size = 34 | Smallest width and height of a button in pixels. Use 44 for touch. A negative number counts as 0. |
+| 0.4.0 | `Texture2D` | brush, eraser, line, rectangle, ellipse, fill, pick_color = icons of the 2D editor | Icons of the tools. |
 
 ## Property Descriptions
 

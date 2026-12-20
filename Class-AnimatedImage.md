@@ -83,23 +83,23 @@ GetNode<TextureRect>(path: "Emote").Texture = AnimatedImageTexture.CreateFromAni
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `PackedByteArray` | [data](#data) | `PackedByteArray()` |
+| 0.4.0 | `PackedByteArray` | [data](#data) = `PackedByteArray()` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `SpriteFrames` | [create_sprite_frames](#create_sprite_frames)() const |
-| `int` | [get_frame_count](#get_frame_count)() const |
-| `float` | [get_frame_duration](#get_frame_duration)(frame: `int`) const |
-| `Image` | [get_frame_image](#get_frame_image)(frame: `int`) const |
-| `float` | [get_length](#get_length)() const |
-| `int` | [get_loop_count](#get_loop_count)() const |
-| `Vector2i` | [get_size](#get_size)() const |
-| `AnimatedImage` | [load_from_buffer](#load_from_buffer)(buffer: `PackedByteArray`) static |
-| `AnimatedImage` | [load_from_file](#load_from_file)(path: `String`) static |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `SpriteFrames` | [create_sprite_frames](#create_sprite_frames)() const |
+| 0.4.0 | `int` | [get_frame_count](#get_frame_count)() const |
+| 0.4.0 | `float` | [get_frame_duration](#get_frame_duration)(frame: `int`) const |
+| 0.4.0 | `Image` | [get_frame_image](#get_frame_image)(frame: `int`) const |
+| 0.4.0 | `float` | [get_length](#get_length)() const |
+| 0.4.0 | `int` | [get_loop_count](#get_loop_count)() const |
+| 0.4.0 | `Vector2i` | [get_size](#get_size)() const |
+| 0.4.0 | `AnimatedImage` | [load_from_buffer](#load_from_buffer)(buffer: `PackedByteArray`) static |
+| 0.4.0 | `AnimatedImage` | [load_from_file](#load_from_file)(path: `String`) static |
 
 ## Property Descriptions
 

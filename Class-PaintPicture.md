@@ -77,19 +77,19 @@ picture.GetImage().SavePng(path: "user://shield.png");
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `PaintLayer` | [add_layer](#add_layer)(layer: `PaintLayer` = null, index: `int` = -1) |
-| `PaintPicture` | [create](#create)(size: `Vector2i`, background_color: `Color` = Color(0, 0, 0, 0)) static |
-| `PaintPicture` | [create_from_image](#create_from_image)(image: `Image`) static |
-| `Image` | [get_image](#get_image)() const |
-| `PaintLayer` | [get_layer](#get_layer)(index: `int`) const |
-| `int` | [get_layer_count](#get_layer_count)() const |
-| `Vector2i` | [get_size](#get_size)() const |
-| `void` | [merge_all_layers](#merge_all_layers)() |
-| `void` | [merge_layer_down](#merge_layer_down)(index: `int`) |
-| `void` | [move_layer](#move_layer)(from_index: `int`, to_index: `int`) |
-| `void` | [remove_layer](#remove_layer)(index: `int`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `PaintLayer` | [add_layer](#add_layer)(layer: `PaintLayer` = null, index: `int` = -1) |
+| 0.4.0 | `PaintPicture` | [create](#create)(size: `Vector2i`, background_color: `Color` = Color(0, 0, 0, 0)) static |
+| 0.4.0 | `PaintPicture` | [create_from_image](#create_from_image)(image: `Image`) static |
+| 0.4.0 | `Image` | [get_image](#get_image)() const |
+| 0.4.0 | `PaintLayer` | [get_layer](#get_layer)(index: `int`) const |
+| 0.4.0 | `int` | [get_layer_count](#get_layer_count)() const |
+| 0.4.0 | `Vector2i` | [get_size](#get_size)() const |
+| 0.4.0 | `void` | [merge_all_layers](#merge_all_layers)() |
+| 0.4.0 | `void` | [merge_layer_down](#merge_layer_down)(index: `int`) |
+| 0.4.0 | `void` | [move_layer](#move_layer)(from_index: `int`, to_index: `int`) |
+| 0.4.0 | `void` | [remove_layer](#remove_layer)(index: `int`) |
 
 ## Signals
 
@@ -103,10 +103,10 @@ Emitted when the picture looks different in this rectangle. Textures and canvase
 
 ## Constants
 
-| Constant | Value | Description |
-|---|---|---|
-| `MAX_SIZE` | 4096 | Largest width and height in pixels. |
-| `MAX_LAYERS` | 16 | Most layers of one picture. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.4.0 | `MAX_SIZE` | 4096 | Largest width and height in pixels. |
+| 0.4.0 | `MAX_LAYERS` | 16 | Most layers of one picture. |
 
 ## Method Descriptions
 

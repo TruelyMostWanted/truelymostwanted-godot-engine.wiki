@@ -117,23 +117,23 @@ if (reader.Open(path: "user://drops.parquet") == Error.Ok)
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| void | [close](#close)() |
-| PackedInt64Array | [get_absent_cells](#get_absent_cells)(column: int) const |
-| DataLayoutColumn[] | [get_columns](#get_columns)() const |
-| StringName | [get_key_column](#get_key_column)() const |
-| int | [get_row_count](#get_row_count)() const |
-| int | [get_row_index](#get_row_index)() const |
-| bool | [is_eof](#is_eof)() const |
-| bool | [is_open](#is_open)() const |
-| int | [open](#open)(path: String, layout: DataLayout = null) |
-| Array | [read_columns](#read_columns)(count: int) |
-| int | [read_each_into](#read_each_into)(Object target, Callable callback, count: int = -1) |
-| int | [read_object](#read_object)(target: Object) |
-| Dictionary | [read_row](#read_row)() |
-| int | [read_rows](#read_rows)(table: DataTable, max_rows: int = 4096, max_usec: int = 0) |
-| int | [seek_row](#seek_row)(int row) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.3.0 | void | [close](#close)() |
+| 0.3.0 | PackedInt64Array | [get_absent_cells](#get_absent_cells)(column: int) const |
+| 0.3.0 | DataLayoutColumn[] | [get_columns](#get_columns)() const |
+| 0.3.0 | StringName | [get_key_column](#get_key_column)() const |
+| 0.3.0 | int | [get_row_count](#get_row_count)() const |
+| 0.3.0 | int | [get_row_index](#get_row_index)() const |
+| 0.3.0 | bool | [is_eof](#is_eof)() const |
+| 0.3.0 | bool | [is_open](#is_open)() const |
+| 0.3.0 | int | [open](#open)(path: String, layout: DataLayout = null) |
+| 0.3.0 | Array | [read_columns](#read_columns)(count: int) |
+| 0.3.0 | int | [read_each_into](#read_each_into)(Object target, Callable callback, count: int = -1) |
+| 0.3.0 | int | [read_object](#read_object)(target: Object) |
+| 0.3.0 | Dictionary | [read_row](#read_row)() |
+| 0.3.0 | int | [read_rows](#read_rows)(table: DataTable, max_rows: int = 4096, max_usec: int = 0) |
+| 0.3.0 | int | [seek_row](#seek_row)(int row) |
 
 ## Method descriptions
 

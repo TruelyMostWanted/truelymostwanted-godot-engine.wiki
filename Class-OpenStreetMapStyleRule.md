@@ -71,15 +71,15 @@ var footway = new OpenStreetMapStyleRule
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `Color` | [color](#color) | `Color(0.7, 0.7, 0.7, 1)` |
-| `float` | [min_pixels_per_meter](#min_pixels_per_meter) | `0.0` |
-| `Color` | [outline_color](#outline_color) | `Color(0.4, 0.4, 0.4, 1)` |
-| `float` | [outline_width](#outline_width) | `0.0` |
-| `String` | [tag_key](#tag_key) | `""` |
-| `PackedStringArray` | [tag_values](#tag_values) | `PackedStringArray()` |
-| `float` | [width](#width) | `4.0` |
+| 0.4.0 | `Color` | [color](#color) = `Color(0.7, 0.7, 0.7, 1)` |
+| 0.4.0 | `float` | [min_pixels_per_meter](#min_pixels_per_meter) = `0.0` |
+| 0.4.0 | `Color` | [outline_color](#outline_color) = `Color(0.4, 0.4, 0.4, 1)` |
+| 0.4.0 | `float` | [outline_width](#outline_width) = `0.0` |
+| 0.4.0 | `String` | [tag_key](#tag_key) = `""` |
+| 0.4.0 | `PackedStringArray` | [tag_values](#tag_values) = `PackedStringArray()` |
+| 0.4.0 | `float` | [width](#width) = `4.0` |
 
 ## Property Descriptions
 

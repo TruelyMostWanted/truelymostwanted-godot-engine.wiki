@@ -94,23 +94,23 @@ The Scene dock shows a warning at the node in these cases:
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `bool` | [attribution_visible](#attribution_visible) | `true` |
-| `OpenStreetMap` | [map](#map) | `null` |
-| `float` | [pixels_per_meter](#pixels_per_meter) | `1.0` |
-| `OpenStreetMapStyle` | [style](#style) | `null` |
+| 0.4.0 | `bool` | [attribution_visible](#attribution_visible) = `true` |
+| 0.4.0 | `OpenStreetMap` | [map](#map) = `null` |
+| 0.4.0 | `float` | [pixels_per_meter](#pixels_per_meter) = `1.0` |
+| 0.4.0 | `OpenStreetMapStyle` | [style](#style) = `null` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [clear_color_override](#clear_color_override)(category: `ColorCategory`) |
-| `Color` | [get_category_color](#get_category_color)(category: `ColorCategory`) const |
-| `Vector2` | [global_to_map](#global_to_map)(global_position: `Vector2`) const |
-| `bool` | [has_color_override](#has_color_override)(category: `ColorCategory`) const |
-| `Vector2` | [map_to_global](#map_to_global)(map_position: `Vector2`) const |
-| `void` | [set_color_override](#set_color_override)(category: `ColorCategory`, color: `Color`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `void` | [clear_color_override](#clear_color_override)(category: `ColorCategory`) |
+| 0.4.0 | `Color` | [get_category_color](#get_category_color)(category: `ColorCategory`) const |
+| 0.4.0 | `Vector2` | [global_to_map](#global_to_map)(global_position: `Vector2`) const |
+| 0.4.0 | `bool` | [has_color_override](#has_color_override)(category: `ColorCategory`) const |
+| 0.4.0 | `Vector2` | [map_to_global](#map_to_global)(map_position: `Vector2`) const |
+| 0.4.0 | `void` | [set_color_override](#set_color_override)(category: `ColorCategory`, color: `Color`) |
 
 ## Enumerations
 
@@ -118,24 +118,24 @@ The Scene dock shows a warning at the node in these cases:
 
 The exact tag values are in the table of the [built-in look](Class-OpenStreetMapStyle#description).
 
-| Constant | Value | Description |
-|---|---|---|
-| `COLOR_CATEGORY_BACKGROUND` | 0 | Everything where the map has nothing else. The `background_color` of the style. |
-| `COLOR_CATEGORY_MAIN_ROADS` | 1 | `highway`: motorways and the larger streets between and through towns. |
-| `COLOR_CATEGORY_SIDE_STREETS` | 2 | `highway`: streets where people live, service roads and pedestrian zones. |
-| `COLOR_CATEGORY_PATHS` | 3 | `highway`: footpaths, steps, cycleways and tracks. |
-| `COLOR_CATEGORY_ROAD_OUTLINES` | 4 | The edges of main roads, side streets and paths, if the style has some. |
-| `COLOR_CATEGORY_BUILDINGS` | 5 | `building`: every house. |
-| `COLOR_CATEGORY_BUILDING_OUTLINES` | 6 | The edges of buildings, if the style has some. |
-| `COLOR_CATEGORY_RAILS` | 7 | `railway`: trains and trams. |
-| `COLOR_CATEGORY_WATER` | 8 | `natural`, `landuse`: lakes, ponds and reservoirs. A wide river is an area in the file, so it belongs here too. |
-| `COLOR_CATEGORY_RIVERS` | 9 | `waterway`: rivers, streams and canals that are lines. |
-| `COLOR_CATEGORY_GRASS` | 10 | `landuse`, `natural`, `leisure`: meadows, parks, gardens, sports fields and cemeteries. |
-| `COLOR_CATEGORY_FOREST` | 11 | `landuse`, `natural`: woods. |
-| `COLOR_CATEGORY_FARMLAND` | 12 | `landuse`: fields, orchards and vineyards. |
-| `COLOR_CATEGORY_SAND` | 13 | `natural`: beaches and sand. |
-| `COLOR_CATEGORY_BUILT_UP_AREA` | 14 | `landuse`: the ground between the houses, also for shops and industry. |
-| `COLOR_CATEGORY_MAX` | 15 | Number of categories |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.4.0 | `COLOR_CATEGORY_BACKGROUND` | 0 | Everything where the map has nothing else. The `background_color` of the style. |
+| 0.4.0 | `COLOR_CATEGORY_MAIN_ROADS` | 1 | `highway`: motorways and the larger streets between and through towns. |
+| 0.4.0 | `COLOR_CATEGORY_SIDE_STREETS` | 2 | `highway`: streets where people live, service roads and pedestrian zones. |
+| 0.4.0 | `COLOR_CATEGORY_PATHS` | 3 | `highway`: footpaths, steps, cycleways and tracks. |
+| 0.4.0 | `COLOR_CATEGORY_ROAD_OUTLINES` | 4 | The edges of main roads, side streets and paths, if the style has some. |
+| 0.4.0 | `COLOR_CATEGORY_BUILDINGS` | 5 | `building`: every house. |
+| 0.4.0 | `COLOR_CATEGORY_BUILDING_OUTLINES` | 6 | The edges of buildings, if the style has some. |
+| 0.4.0 | `COLOR_CATEGORY_RAILS` | 7 | `railway`: trains and trams. |
+| 0.4.0 | `COLOR_CATEGORY_WATER` | 8 | `natural`, `landuse`: lakes, ponds and reservoirs. A wide river is an area in the file, so it belongs here too. |
+| 0.4.0 | `COLOR_CATEGORY_RIVERS` | 9 | `waterway`: rivers, streams and canals that are lines. |
+| 0.4.0 | `COLOR_CATEGORY_GRASS` | 10 | `landuse`, `natural`, `leisure`: meadows, parks, gardens, sports fields and cemeteries. |
+| 0.4.0 | `COLOR_CATEGORY_FOREST` | 11 | `landuse`, `natural`: woods. |
+| 0.4.0 | `COLOR_CATEGORY_FARMLAND` | 12 | `landuse`: fields, orchards and vineyards. |
+| 0.4.0 | `COLOR_CATEGORY_SAND` | 13 | `natural`: beaches and sand. |
+| 0.4.0 | `COLOR_CATEGORY_BUILT_UP_AREA` | 14 | `landuse`: the ground between the houses, also for shops and industry. |
+| 0.4.0 | `COLOR_CATEGORY_MAX` | 15 | Number of categories |
 
 ## Property Descriptions
 

@@ -61,9 +61,9 @@ layers.StepFinished += OnStepFinished;
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `PaintCanvas` | [canvas](#canvas) | `null` |
+| 0.4.0 | `PaintCanvas` | [canvas](#canvas) = `null` |
 
 ## Signals
 
@@ -73,11 +73,11 @@ Emitted when the player has changed the layers: add, remove, duplicate, move, re
 
 ## Theme Properties
 
-| Type | Name | Default | Description |
+| Version | Type | Name | Description |
 |---|---|---|---|
-| `int` | button_size | 34 | Smallest width and height of a button in pixels. Use 44 for touch. A negative number counts as 0. |
-| `int` | row_height | 40 | Height of a layer in pixels. Use 48 for touch. A negative number counts as 0. |
-| `Texture2D` | add, duplicate, remove, move_up, move_down, visible, hidden | icons of the editor | Icons of the buttons and of the eye. |
+| 0.4.0 | `int` | button_size = 34 | Smallest width and height of a button in pixels. Use 44 for touch. A negative number counts as 0. |
+| 0.4.0 | `int` | row_height = 40 | Height of a layer in pixels. Use 48 for touch. A negative number counts as 0. |
+| 0.4.0 | `Texture2D` | add, duplicate, remove, move_up, move_down, visible, hidden = icons of the editor | Icons of the buttons and of the eye. |
 
 ## Property Descriptions
 

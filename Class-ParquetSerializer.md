@@ -71,13 +71,13 @@ ParquetSerializer.SerializeToFile(path: "user://drops.parquet", value: Variant.F
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `LoadRequest` | [request_serialize_to_file](#request_serialize_to_file)(path: `String`, value: `Variant`, options: `ParquetOptions` = null) static |
-| `PackedByteArray` | [serialize](#serialize)(value: `Variant`, options: `ParquetOptions` = null) static |
-| `Error` | [serialize_to_file](#serialize_to_file)(path: `String`, value: `Variant`, options: `ParquetOptions` = null) static |
-| `DataResult` | [try_serialize](#try_serialize)(value: `Variant`, options: `ParquetOptions` = null) static |
-| `DataResult` | [try_serialize_to_file](#try_serialize_to_file)(path: `String`, value: `Variant`, options: `ParquetOptions` = null) static |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `LoadRequest` | [request_serialize_to_file](#request_serialize_to_file)(path: `String`, value: `Variant`, options: `ParquetOptions` = null) static |
+| 0.4.0 | `PackedByteArray` | [serialize](#serialize)(value: `Variant`, options: `ParquetOptions` = null) static |
+| 0.4.0 | `Error` | [serialize_to_file](#serialize_to_file)(path: `String`, value: `Variant`, options: `ParquetOptions` = null) static |
+| 0.4.0 | `DataResult` | [try_serialize](#try_serialize)(value: `Variant`, options: `ParquetOptions` = null) static |
+| 0.4.0 | `DataResult` | [try_serialize_to_file](#try_serialize_to_file)(path: `String`, value: `Variant`, options: `ParquetOptions` = null) static |
 
 ## Method Descriptions
 

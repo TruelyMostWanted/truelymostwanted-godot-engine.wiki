@@ -89,20 +89,20 @@ public override void _Ready()
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `TimeSpan` | [elapsed](#elapsed) | `TimeSpan(0, 0, 0, 0, 0)` |
+| 0.4.0 | `TimeSpan` | [elapsed](#elapsed) = `TimeSpan(0, 0, 0, 0, 0)` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `bool` | [is_running](#is_running)() const |
-| `void` | [reset](#reset)() |
-| `void` | [restart](#restart)() |
-| `void` | [start](#start)() |
-| `Stopwatch` | [start_new](#start_new)() static |
-| `void` | [stop](#stop)() |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `bool` | [is_running](#is_running)() const |
+| 0.4.0 | `void` | [reset](#reset)() |
+| 0.4.0 | `void` | [restart](#restart)() |
+| 0.4.0 | `void` | [start](#start)() |
+| 0.4.0 | `Stopwatch` | [start_new](#start_new)() static |
+| 0.4.0 | `void` | [stop](#stop)() |
 
 ## Property Descriptions
 

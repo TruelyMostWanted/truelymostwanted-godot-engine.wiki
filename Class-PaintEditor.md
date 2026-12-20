@@ -76,19 +76,19 @@ public void Open(PaintPicture picture)
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `bool` | [history_enabled](#history_enabled) | `true` |
-| `bool` | [layers_visible](#layers_visible) | `true` |
-| `PaintPicture` | [picture](#picture) | `null` |
-| `int` | [undo_memory_limit](#undo_memory_limit) | `67108864` |
+| 0.4.0 | `bool` | [history_enabled](#history_enabled) = `true` |
+| 0.4.0 | `bool` | [layers_visible](#layers_visible) = `true` |
+| 0.4.0 | `PaintPicture` | [picture](#picture) = `null` |
+| 0.4.0 | `int` | [undo_memory_limit](#undo_memory_limit) = `67108864` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `PaintCanvas` | [get_canvas](#get_canvas)() const |
-| `UndoRedo` | [get_undo_redo](#get_undo_redo)() const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `PaintCanvas` | [get_canvas](#get_canvas)() const |
+| 0.4.0 | `UndoRedo` | [get_undo_redo](#get_undo_redo)() const |
 
 ## Signals
 
@@ -98,11 +98,11 @@ Emitted after every finished change of the player, in the picture or in the laye
 
 ## Theme Properties
 
-| Type | Name | Default | Description |
+| Version | Type | Name | Description |
 |---|---|---|---|
-| `StyleBox` | panel | as in `PanelContainer` | Background. |
-| `Texture2D` | undo, redo | icons of the editor | Icons of the two buttons. |
-| `int` | separation | 8 | Space between the parts. A negative number counts as 0. |
+| 0.4.0 | `StyleBox` | panel = as in `PanelContainer` | Background. |
+| 0.4.0 | `Texture2D` | undo, redo = icons of the editor | Icons of the two buttons. |
+| 0.4.0 | `int` | separation = 8 | Space between the parts. A negative number counts as 0. |
 
 ## Property Descriptions
 

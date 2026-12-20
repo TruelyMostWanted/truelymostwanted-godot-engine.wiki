@@ -104,25 +104,25 @@ public partial class DamageBar : Interval
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `bool` | [exp_edit](#exp_edit) | `false` |
-| `float` | [lower_value](#lower_value) | `0.0` |
-| `float` | [max_value](#max_value) | `100.0` |
-| `float` | [min_distance](#min_distance) | `0.0` |
-| `float` | [min_value](#min_value) | `0.0` |
-| `float` | [step](#step) | `1.0` |
-| `float` | [upper_value](#upper_value) | `100.0` |
+| 0.4.0 | `bool` | [exp_edit](#exp_edit) = `false` |
+| 0.4.0 | `float` | [lower_value](#lower_value) = `0.0` |
+| 0.4.0 | `float` | [max_value](#max_value) = `100.0` |
+| 0.4.0 | `float` | [min_distance](#min_distance) = `0.0` |
+| 0.4.0 | `float` | [min_value](#min_value) = `0.0` |
+| 0.4.0 | `float` | [step](#step) = `1.0` |
+| 0.4.0 | `float` | [upper_value](#upper_value) = `100.0` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [_values_changed](#_values_changed)(lower: `float`, upper: `float`) virtual |
-| `float` | [ratio_from_value](#ratio_from_value)(value: `float`) const |
-| `float` | [ratio_to_value](#ratio_to_value)(ratio: `float`) const |
-| `void` | [set_values](#set_values)(lower: `float`, upper: `float`) |
-| `void` | [set_values_no_signal](#set_values_no_signal)(lower: `float`, upper: `float`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `void` | [_values_changed](#_values_changed)(lower: `float`, upper: `float`) virtual |
+| 0.4.0 | `float` | [ratio_from_value](#ratio_from_value)(value: `float`) const |
+| 0.4.0 | `float` | [ratio_to_value](#ratio_to_value)(ratio: `float`) const |
+| 0.4.0 | `void` | [set_values](#set_values)(lower: `float`, upper: `float`) |
+| 0.4.0 | `void` | [set_values_no_signal](#set_values_no_signal)(lower: `float`, upper: `float`) |
 
 ## Signals
 

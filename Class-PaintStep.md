@@ -81,12 +81,12 @@ public override void _ExitTree()
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [apply](#apply)() |
-| `String` | [get_action_name](#get_action_name)() const |
-| `int` | [get_memory_usage](#get_memory_usage)() const |
-| `void` | [revert](#revert)() |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `void` | [apply](#apply)() |
+| 0.4.0 | `String` | [get_action_name](#get_action_name)() const |
+| 0.4.0 | `int` | [get_memory_usage](#get_memory_usage)() const |
+| 0.4.0 | `void` | [revert](#revert)() |
 
 ## Method Descriptions
 

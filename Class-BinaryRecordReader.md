@@ -26,7 +26,8 @@ Reads a binary layout file record by record.
 &emsp;4.7\. [open](#open)<br>
 &emsp;4.8\. [read_record](#read_record)<br>
 &emsp;4.9\. [read_records](#read_records)<br>
-&emsp;4.10\. [seek_record](#seek_record)
+&emsp;4.10\. [read_field_values](#read_field_values)<br>
+&emsp;4.11\. [seek_record](#seek_record)
 <!-- /toc -->
 
 ## Description
@@ -59,24 +60,7 @@ var record = reader.ReadRecord();
 - **Does:** reads records in both orders, and one field alone.
 - **Does not:** build objects. That is [BinaryRecordDeserializer](Class-BinaryRecordDeserializer).
 
-| Return | Signature |
-|---|---|
-| `Variant` | read_field_values(field: `String`, first: `int` = 0, count: `int` = -1) |
-
-**`read_field_values()`** returns the values of one field, without building a record. `first` is the first record, `count` the number of records, below 0 means all the rest. If fewer records are left, you get fewer values. It does not move the place of `read_record()`.
-
-| Kind of the field | You get |
-|---|---|
-| all `FIELD_INT` and `FIELD_UINT` kinds | `PackedInt64Array` |
-| `FIELD_FLOAT32`, `FIELD_FLOAT64` | `PackedFloat64Array` |
-| `FIELD_BOOL`, `FIELD_OBJECT` | `PackedByteArray` with 0 and 1 |
-| `FIELD_TEXT` | `PackedStringArray` |
-| `FIELD_VECTOR2`, `FIELD_VECTOR3`, `FIELD_COLOR` | `PackedVector2Array`, `PackedVector3Array`, `PackedColorArray` |
-
-- It works in both orders. With `ORDER_FIELDS` only the bytes of this field are read. With `ORDER_RECORDS` the whole file passes by, but nothing is built from it.
-- The field name matches in any of the four cases. A field of an object is `"reward.gold"`. Where the object is missing, its fields are 0 or empty: read `"reward"` to see where it is there.
-- On invalid input: a field the layout does not have, or a `first` below 0 or past the end, prints an error and returns `null`. The reader stays usable. `first` at the end gives an empty array.
-- A broken value in the file, such as a text that is no UTF-8, returns `null` and stops the reader. `get_result()` says the record.
+Members: [read_field_values](#read_field_values).
 
 With `ORDER_FIELDS` the old calls read one block at a time:
 
@@ -111,18 +95,19 @@ if (reader.IsOpen())
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| `void` | [close](#close)() |
-| `int` | [get_record_count](#get_record_count)() const |
-| `int` | [get_record_index](#get_record_index)() const |
-| `DataResult` | [get_result](#get_result)() const |
-| `bool` | [is_eof](#is_eof)() const |
-| `bool` | [is_open](#is_open)() const |
-| `BinaryRecordReader` | [open](#open)(path: String, layout: BinaryLayout) static |
-| `Variant` | [read_record](#read_record)() |
-| `Array` | [read_records](#read_records)(count: int) |
-| `int` | [seek_record](#seek_record)(index: int) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.3.3 | `void` | [close](#close)() |
+| 0.3.3 | `int` | [get_record_count](#get_record_count)() const |
+| 0.3.3 | `int` | [get_record_index](#get_record_index)() const |
+| 0.3.3 | `DataResult` | [get_result](#get_result)() const |
+| 0.3.3 | `bool` | [is_eof](#is_eof)() const |
+| 0.3.3 | `bool` | [is_open](#is_open)() const |
+| 0.3.3 | `BinaryRecordReader` | [open](#open)(path: String, layout: BinaryLayout) static |
+| 0.4.0 | `Variant` | [read_field_values](#read_field_values)(field: `String`, first: `int` = 0, count: `int` = -1) |
+| 0.3.3 | `Variant` | [read_record](#read_record)() |
+| 0.3.3 | `Array` | [read_records](#read_records)(count: int) |
+| 0.3.3 | `int` | [seek_record](#seek_record)(index: int) |
 
 ## Method descriptions
 
@@ -152,6 +137,29 @@ Returns the next record as a `Dictionary`, or `null` at the end and after an err
 
 ### read_records
 Returns up to `count` records.
+
+### read_field_values
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#916](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/916)
+
+`Variant` **read_field_values**(field: `String`, first: `int` = 0, count: `int` = -1)
+
+Returns the values of one field, without building a record. `first` is the first record, `count` the number of records, below 0 means all the rest. If fewer records are left, you get fewer values. It does not move the place of `read_record()`.
+
+| Kind of the field | You get |
+|---|---|
+| all `FIELD_INT` and `FIELD_UINT` kinds | `PackedInt64Array` |
+| `FIELD_FLOAT32`, `FIELD_FLOAT64` | `PackedFloat64Array` |
+| `FIELD_BOOL`, `FIELD_OBJECT` | `PackedByteArray` with 0 and 1 |
+| `FIELD_TEXT` | `PackedStringArray` |
+| `FIELD_VECTOR2`, `FIELD_VECTOR3`, `FIELD_COLOR` | `PackedVector2Array`, `PackedVector3Array`, `PackedColorArray` |
+
+- It works in both orders. With `ORDER_FIELDS` only the bytes of this field are read. With `ORDER_RECORDS` the whole file passes by, but nothing is built from it.
+- The field name matches in any of the four cases. A field of an object is `"reward.gold"`. Where the object is missing, its fields are 0 or empty: read `"reward"` to see where it is there.
+- On invalid input: a field the layout does not have, or a `first` below 0 or past the end, prints an error and returns `null`. The reader stays usable. `first` at the end gives an empty array.
+- A broken value in the file, such as a text that is no UTF-8, returns `null` and stops the reader. `get_result()` says the record.
 
 ### seek_record
 Makes the record at `index` the next one to read. `index` equal to the record count is the end of the file. Returns `ERR_PARAMETER_RANGE_ERROR` past it.
