@@ -29,7 +29,8 @@ A control used for video playback.
 &emsp;6.5\. [Unchanged](#unchanged)<br>
 &emsp;6.6\. [In the editor](#in-the-editor)<br>
 &emsp;6.7\. [Platforms](#platforms)<br>
-&emsp;6.8\. [Decisions](#decisions)
+&emsp;6.8\. [Decisions](#decisions)<br>
+&emsp;6.9\. [Transitions and playlists](#transitions-and-playlists)
 <!-- /toc -->
 
 ## Description
@@ -195,3 +196,114 @@ Works in Compatibility, Mobile and Forward+, on all platforms and on the web. De
 | Why does the last `play()` win? | Two films in turn would flicker. (decided by the agent, 2026-12-20) | `$News.play()` changes the channel. |
 | Why only RGBA8? | RGBA8_SRGB would make the film too bright, float formats would change its colors in 3D. (decided by the agent, 2026-12-20) | `screen.setup(1024, 1024, DrawableTexture2D.DRAWABLE_FORMAT_RGBA8, Color.TRANSPARENT)` |
 | Why not draw into a painted texture? | The painting would be hidden, although it is still saved. (decided by the agent, 2026-12-20) | `player.target_texture = DrawableTexture2D.new()` |
+
+### Transitions and playlists
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417)
+
+The player can show several films one after the other, and change from one film to another as a [VideoStreamTransition](Class-VideoStreamTransition) describes it. It finds the transition in its own list or in the list of the project. `play()` and all other members stay as they are. Guide: [Video transitions](Video-Transitions).
+
+- **Does:** plays a [VideoStreamPlaylist](Class-VideoStreamPlaylist), opens the next film early, mixes both pictures and both sounds.
+- **Does not:** say how a change looks (that is [VideoStreamTransition](Class-VideoStreamTransition)), or which films it is for (that is [VideoStreamTransitions](Class-VideoStreamTransitions)).
+- **Data model:** [#{{D06}}](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/{{D06}}), `VideoTrack` and `VideoChange`
+
+| Type | Name | Default |
+|---|---|---|
+| `VideoStreamTransitions` | transitions | `null` |
+
+| Return | Signature |
+|---|---|
+| `int` | get_current_track_index() const |
+| `VideoStream` | get_current_track_stream() const |
+| `bool` | is_transitioning() const |
+| `void` | play_track(index: `int`) |
+| `void` | transition_to(stream: `VideoStream`, transition: `VideoStreamTransition` = null) |
+
+| Signal | When |
+|---|---|
+| track_changed(index: `int`, stream: `VideoStream`) | A film of a playlist starts. At a crossfade, that is when it starts to appear. |
+| transition_finished() | The new film is fully visible and at full volume, also after a cut. |
+
+`VideoStreamTransitions` **transitions** = `null`
+- `void set_transitions(value: VideoStreamTransitions)`
+- `VideoStreamTransitions get_transitions()`
+
+The own list of this player. It is asked before the list of the project setting [`video/transitions/default_list`](Class-VideoStreamTransitions#description). It counts from the next change on. On invalid input: `null` means that only the list of the project is asked.
+
+`void` **transition_to**(stream: `VideoStream`, transition: `VideoStreamTransition` = null)
+
+Changes from the film that plays to `stream`. With `null` as `transition`, the first of these is used:
+
+1. the rule for both films in `transitions`
+2. the rule for both films in the list of the project
+3. `default_transition` of `transitions`
+4. `default_transition` of the list of the project
+5. a crossfade of one second, or a cut between the films of a playlist
+
+- **The old film in a rule:** the film that plays. A playlist counts with its own file and with its current film.
+- **Nothing plays:** only rules without an old film fit. The new film comes in at once, without a fade out.
+- **The same film again:** if `stream` plays already, it goes on and does not start again.
+- **A third film during a change:** the picture of that moment stands still and becomes the old picture. Both films end, and their sound is silent within 0.1 seconds. So never more than two films are decoded.
+- **Back to the old film during a change:** the change runs backwards with the transition it started with. If the call says `MODE_CUT`, it cuts. With `MODE_FADE_OUT_IN`, the old film is closed once only the color is visible. After that it counts as a third film and starts from the beginning.
+- **First picture:** the old picture stays until the new film has its first one.
+- **The old film ends early:** its last picture stays until the change is over. `finished` is not emitted for it.
+- **Two sizes:** from the start of the new film on, its size counts for the player and for the texture. The old picture is stretched to it.
+- **The property `stream`:** it changes when the new film starts, and `stream_changed` is emitted. With `MODE_FADE_OUT_IN`, that is after the fade out.
+- **Playing:** `is_playing()` stays `true` during the whole change, and `playing_changed` is not emitted.
+- **Paused:** with `paused` or a paused game, both films, both sounds and the change stand still. Afterwards they go on from the same point, also a film that waits. A change that starts in the pause waits until the player goes on. A player with `process_mode` Always is not paused.
+- **Speed:** the change follows the film. With `speed_scale` 2 it takes half the time, with 0 it stands still.
+- **Other calls:** `play()`, `stop()`, setting `stream` or `stream_position`, and leaving the scene tree end the change. Only the new film counts then.
+
+On invalid input: `null` as `stream`, or a player outside the scene tree, gives an error. Nothing changes, and the old film goes on. The same counts for a film that cannot be opened.
+
+`void` **play_track**(index: `int`)
+
+Goes to the film at `index` of the playlist, as in [`VideoStreamPlaylist.streams`](Class-VideoStreamPlaylist#streams). The transition is found in the lists, as at the end of a film. If nothing plays, the playlist starts with this film. If the film plays already, it goes on. With `shuffle`, the other films of the round still come. On invalid input: an index outside the list, or a `stream` that is no playlist, gives an error and changes nothing.
+
+`int` **get_current_track_index**() const
+
+Returns the index of the current film in the playlist, `0` for other streams, or `-1` if nothing plays. During a change, the new film is the current one. It takes no input.
+
+`VideoStream` **get_current_track_stream**() const
+
+Returns the current film: an entry of the playlist, or `stream` itself for other streams. Returns `null` if nothing plays. It takes no input.
+
+`bool` **is_transitioning**() const
+
+Returns `true` from the start of a change until `transition_finished`. It takes no input.
+
+**With a playlist as `stream`:**
+
+| Member | Meaning |
+|---|---|
+| `stream_position`, `get_stream_length()` | The current film, not the whole list |
+| `loop` | Repeats the whole list. The change from the last to the first film works like every other. |
+| `finished` | After the last film, not between the films |
+| `stream_changed` | Does not come between the films. `track_changed` does. |
+| `audio_track` | Counts for each film |
+| `get_video_texture()` | The own picture of the current film, never the mixed picture. It is a new texture for every film, so use `target_texture` for surfaces. |
+| `target_texture` | Gets the mixed picture, once per game frame during a change |
+
+**GDScript**
+```gdscript
+$Player.transition_to(news) # Asks the lists.
+$Player.transition_to(news, wipe) # Uses wipe.
+```
+
+**C#**
+```csharp
+var tvPlayer = GetNode<VideoStreamPlayer>(path: "Player");
+tvPlayer.TransitionTo(stream: news); // Asks the lists.
+tvPlayer.TransitionTo(stream: news, transition: wipe); // Uses wipe.
+```
+
+| Question | Decision |
+|---|---|
+| Why does a third film not fade together with both others, as sounds do? | Sounds cost almost nothing, films do. (decided by the agent, 2026-12-20) |
+| Why does the position belong to the film and not to the whole list? | Subtitles need it, and the length of the list is not known. (decided by the agent, 2026-12-20) |
+| Why `transition_finished`, when the audio players have `fade_finished`? | A cut and a shader are no fades. (decided by the agent, 2026-12-20) |
+| Does `play()` use a list? | No. It starts at once, as before. (decided by the agent, 2026-12-20) |
+| Why `play_track()` and not `play_next_track()`? | It can go to every film. The next one is the current index plus 1. (decided by the agent, 2026-12-20) |
