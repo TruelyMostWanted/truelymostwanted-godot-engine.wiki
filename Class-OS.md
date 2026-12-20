@@ -174,11 +174,11 @@ If the folder is wrong in "Run Instances" or "Main Run Args", the editor shows t
 | Method | With `--user-dir` |
 |---|---|
 | `get_user_data_dir()` | Returns the full path of the chosen folder. |
-| `create_instance()` | The new game gets the same folder, unless the arguments contain another `--user-dir`. |
+| `create_instance()` | The new game gets the same folder, unless the arguments contain another `--user-dir`. With `ApplicationParameterServer.to_arguments()`, the folder is passed only once. |
 | `set_restart_on_exit()` | The restarted game gets the same folder, in the same way. |
 
 - `create_process()` and `execute()` pass nothing on, because they also start other programs.
-- `get_cmdline_args()` does not contain `--user-dir`, as with `--path` and other parameters that the engine reads at the start.
+- `get_cmdline_args()` does not contain `--user-dir`, as with `--path` and other parameters that the engine reads at the start. [ApplicationParameterServer](Class-ApplicationParameterServer) ([#1551](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551)) contains it.
 - Without `--user-dir`, all methods work as before.
 
 ### Decisions
