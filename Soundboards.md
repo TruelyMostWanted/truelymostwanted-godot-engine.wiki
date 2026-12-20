@@ -1,7 +1,9 @@
 # Soundboards
 
 > [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0) - **STATUS:** 🔵 Frozen - **FEATURE:** [#929](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/929)
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#929](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/929)
 
 A soundboard is a set of colored pads that play sounds by mouse, finger, key, gamepad or MIDI. This page builds a drum kit and a board with background noise for a game master. Every name is explained in [[Class-AudioStreamPad]], [[Class-Pad]], [[Class-PadConfig]] and [[Class-SoundBank]].
 
