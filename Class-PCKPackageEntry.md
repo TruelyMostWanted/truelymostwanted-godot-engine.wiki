@@ -71,18 +71,18 @@ for (int i = 0; i < entries.size(); i++) {
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `bool` | [delta](#delta) | `false` |
-| `String` | [destination_path](#destination_path) | `""` |
-| `bool` | [encrypted](#encrypted) | `false` |
-| `String` | [md5](#md5) | `""` |
-| `int` | [offset](#offset) | `0` |
-| `bool` | [pending](#pending) | `false` |
-| `bool` | [removal](#removal) | `false` |
-| `int` | [size](#size) | `0` |
-| `String` | [source](#source) | `""` |
-| `PCKPackage.SourceType` | [source_type](#source_type) | `0` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `bool` | [delta](#delta) | `false` |
+| 0.1.0 | `String` | [destination_path](#destination_path) | `""` |
+| 0.1.0 | `bool` | [encrypted](#encrypted) | `false` |
+| 0.1.0 | `String` | [md5](#md5) | `""` |
+| 0.1.0 | `int` | [offset](#offset) | `0` |
+| 0.1.0 | `bool` | [pending](#pending) | `false` |
+| 0.1.0 | `bool` | [removal](#removal) | `false` |
+| 0.1.0 | `int` | [size](#size) | `0` |
+| 0.1.0 | `String` | [source](#source) | `""` |
+| 0.1.0 | `PCKPackage.SourceType` | [source_type](#source_type) | `0` |
 
 ## Property Descriptions
 

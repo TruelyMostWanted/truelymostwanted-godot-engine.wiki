@@ -64,19 +64,19 @@ add_child(edit);
 
 ## Properties
 
-| Type | Name |
-|---|---|
-| `float` | [check_delay](#check_delay) = 0.3 |
-| `bool` | [live_checks](#live_checks) = true |
-| [Markdown](Class-Markdown) | [markdown](#markdown) |
+| Version | Type | Name |
+|---|---|---|
+| 0.3.0 | `float` | [check_delay](#check_delay) = 0.3 |
+| 0.3.0 | `bool` | [live_checks](#live_checks) = true |
+| 0.3.0 | [Markdown](Class-Markdown) | [markdown](#markdown) |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [check_now](#check_now)() |
-| `MarkdownSection[]` | [get_sections](#get_sections)() |
-| `DataTableValidation` | [get_validation](#get_validation)() const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.3.0 | `void` | [check_now](#check_now)() |
+| 0.3.0 | `MarkdownSection[]` | [get_sections](#get_sections)() |
+| 0.3.0 | `DataTableValidation` | [get_validation](#get_validation)() const |
 
 ## Signals
 

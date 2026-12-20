@@ -79,21 +79,21 @@ if (!result->is_ok()) {
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `PackedStringArray` | [dropped_uids](#dropped_uids) | `PackedStringArray()` |
-| `Error` | [error](#error) | `0` |
-| `PackedStringArray` | [errors](#errors) | `PackedStringArray()` |
-| `PackedStringArray` | [not_editable](#not_editable) | `PackedStringArray()` |
-| `Dictionary` | [renamed](#renamed) | `{}` |
-| `PackedStringArray` | [skipped](#skipped) | `PackedStringArray()` |
-| `PackedStringArray` | [written](#written) | `PackedStringArray()` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `PackedStringArray` | [dropped_uids](#dropped_uids) | `PackedStringArray()` |
+| 0.1.0 | `Error` | [error](#error) | `0` |
+| 0.1.0 | `PackedStringArray` | [errors](#errors) | `PackedStringArray()` |
+| 0.1.0 | `PackedStringArray` | [not_editable](#not_editable) | `PackedStringArray()` |
+| 0.1.0 | `Dictionary` | [renamed](#renamed) | `{}` |
+| 0.1.0 | `PackedStringArray` | [skipped](#skipped) | `PackedStringArray()` |
+| 0.1.0 | `PackedStringArray` | [written](#written) | `PackedStringArray()` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `bool` | [is_ok](#is_ok)() const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `bool` | [is_ok](#is_ok)() const |
 
 ## Property Descriptions
 

@@ -55,14 +55,14 @@ UtilityFunctions::print(section->get_level(), " ", section->get_title(), " at li
 
 ## Properties
 
-| Type | Name |
-|---|---|
-| `int` | [level](#level) = 1 |
-| `int` | [line_end](#line_end) = 1 |
-| `int` | [line_start](#line_start) = 1 |
-| `int` | [parent](#parent) = -1 |
-| `String` | [text](#text) = "" |
-| `String` | [title](#title) = "" |
+| Version | Type | Name |
+|---|---|---|
+| 0.3.0 | `int` | [level](#level) = 1 |
+| 0.3.0 | `int` | [line_end](#line_end) = 1 |
+| 0.3.0 | `int` | [line_start](#line_start) = 1 |
+| 0.3.0 | `int` | [parent](#parent) = -1 |
+| 0.3.0 | `String` | [text](#text) = "" |
+| 0.3.0 | `String` | [title](#title) = "" |
 
 ## Methods
 

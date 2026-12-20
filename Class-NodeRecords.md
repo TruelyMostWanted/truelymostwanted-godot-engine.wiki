@@ -59,10 +59,10 @@ Ref<DataResult> result = NodeRecords::apply(level, records);
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| DataResult | apply(Node node, Array records, DataMapperOptions options=null) |
-| Dictionary[] | collect(Node node, PropertySelection selection=null, int scope=3, DataMapperOptions options=null) |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.3 | DataResult | apply(Node node, Array records, DataMapperOptions options=null) |
+| 0.3.3 | Dictionary[] | collect(Node node, PropertySelection selection=null, int scope=3, DataMapperOptions options=null) |
 
 ## Enumerations
 

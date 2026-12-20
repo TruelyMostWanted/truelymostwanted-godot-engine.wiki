@@ -111,42 +111,42 @@ ResourceSaver::get_singleton()->save(description, "user://textures.pck");
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `int` | [alignment](#alignment) | `32` |
-| `String` | [base_pack](#base_pack) | `""` |
-| `bool` | [encrypted_directory](#encrypted_directory) | `false` |
-| `String` | [engine_version](#engine_version) | `""` |
-| `int` | [format_version](#format_version) | `0` |
-| `String` | [pack_path](#pack_path) | `""` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `int` | [alignment](#alignment) | `32` |
+| 0.1.0 | `String` | [base_pack](#base_pack) | `""` |
+| 0.1.0 | `bool` | [encrypted_directory](#encrypted_directory) | `false` |
+| 0.1.0 | `String` | [engine_version](#engine_version) | `""` |
+| 0.1.0 | `int` | [format_version](#format_version) | `0` |
+| 0.1.0 | `String` | [pack_path](#pack_path) | `""` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Error` | [add_file](#add_file)(destination_path: `String`, source_path: `String`, encrypt: `bool` = `false`) |
-| `Error` | [add_file_from_buffer](#add_file_from_buffer)(destination_path: `String`, data: `PackedByteArray`, encrypt: `bool` = `false`) |
-| `Error` | [add_removal](#add_removal)(path: `String`) |
-| `PCKPackageEntry[]` | [get_entries](#get_entries)() const |
-| `int` | [get_file_count](#get_file_count)() const |
-| `PackedStringArray` | [get_file_paths](#get_file_paths)() const |
-| `bool` | [has_file](#has_file)(path: `String`) const |
-| `bool` | [is_description](#is_description)() const |
-| `Error` | [remove_file](#remove_file)(path: `String`) |
-| `Error` | [rename_file](#rename_file)(from: `String`, to: `String`) |
-| `Error` | [set_from_data_table](#set_from_data_table)(table: `DataTable`) |
-| `Error` | [set_key](#set_key)(key: `String`) |
-| `DataTable` | [to_data_table](#to_data_table)() const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `Error` | [add_file](#add_file)(destination_path: `String`, source_path: `String`, encrypt: `bool` = `false`) |
+| 0.1.0 | `Error` | [add_file_from_buffer](#add_file_from_buffer)(destination_path: `String`, data: `PackedByteArray`, encrypt: `bool` = `false`) |
+| 0.1.0 | `Error` | [add_removal](#add_removal)(path: `String`) |
+| 0.1.0 | `PCKPackageEntry[]` | [get_entries](#get_entries)() const |
+| 0.1.0 | `int` | [get_file_count](#get_file_count)() const |
+| 0.1.0 | `PackedStringArray` | [get_file_paths](#get_file_paths)() const |
+| 0.1.0 | `bool` | [has_file](#has_file)(path: `String`) const |
+| 0.1.0 | `bool` | [is_description](#is_description)() const |
+| 0.1.0 | `Error` | [remove_file](#remove_file)(path: `String`) |
+| 0.1.0 | `Error` | [rename_file](#rename_file)(from: `String`, to: `String`) |
+| 0.1.0 | `Error` | [set_from_data_table](#set_from_data_table)(table: `DataTable`) |
+| 0.1.0 | `Error` | [set_key](#set_key)(key: `String`) |
+| 0.1.0 | `DataTable` | [to_data_table](#to_data_table)() const |
 
 ## Enumerations
 
 ### enum SourceType
 
-| Constant | Value | Description |
-|---|---|---|
-| `SOURCE_PACK` | 0 | The data is a file of a pack: of `pack_path` if the entry was read from it, otherwise of `base_pack`. |
-| `SOURCE_FILE` | 1 | The data is read from a source file when the pack is built (see `add_file()`). |
-| `SOURCE_DATA` | 2 | The data is held in memory (see `add_file_from_buffer()`). |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `SOURCE_PACK` | 0 | The data is a file of a pack: of `pack_path` if the entry was read from it, otherwise of `base_pack`. |
+| 0.1.0 | `SOURCE_FILE` | 1 | The data is read from a source file when the pack is built (see `add_file()`). |
+| 0.1.0 | `SOURCE_DATA` | 2 | The data is held in memory (see `add_file_from_buffer()`). |
 
 ## Property Descriptions
 

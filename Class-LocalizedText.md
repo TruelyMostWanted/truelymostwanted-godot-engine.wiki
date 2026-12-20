@@ -82,23 +82,23 @@ Keys that no [TextLocalizationCatalog](https://docs.godotengine.org/en/stable/cl
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `Dictionary` | [args](#args) | `{}` |
-| `StringName` | [channel](#channel) | `&""` |
-| `StringName` | [context](#context) | `&""` |
-| `StringName` | [count_argument](#count_argument) | `&""` |
-| `StringName` | [key](#key) | `&""` |
-| `RefreshMode` | [refresh_mode](#refresh_mode) | `0` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.2.0 | `Dictionary` | [args](#args) | `{}` |
+| 0.2.0 | `StringName` | [channel](#channel) | `&""` |
+| 0.2.0 | `StringName` | [context](#context) | `&""` |
+| 0.2.0 | `StringName` | [count_argument](#count_argument) | `&""` |
+| 0.2.0 | `StringName` | [key](#key) | `&""` |
+| 0.2.0 | `RefreshMode` | [refresh_mode](#refresh_mode) | `0` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [bind](#bind)(target: `Object`, property: `StringName` = `&"text"`) |
-| `String` | [get_text](#get_text)() |
-| `bool` | [is_bound](#is_bound)(target: `Object`, property: `StringName` = `&"text"`) const |
-| `void` | [unbind](#unbind)(target: `Object`, property: `StringName` = `&"text"`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.2.0 | `void` | [bind](#bind)(target: `Object`, property: `StringName` = `&"text"`) |
+| 0.2.0 | `String` | [get_text](#get_text)() |
+| 0.2.0 | `bool` | [is_bound](#is_bound)(target: `Object`, property: `StringName` = `&"text"`) const |
+| 0.2.0 | `void` | [unbind](#unbind)(target: `Object`, property: `StringName` = `&"text"`) |
 
 ## Signals
 
@@ -110,10 +110,10 @@ Emitted when the text of the resource's own channel (see `get_text()`) changed a
 
 ### enum RefreshMode
 
-| Constant | Value | Description |
-|---|---|---|
-| `REFRESH_ON_CHANGE` | 0 | Refreshes when the locale of the channel, a used placeholder value, a catalog or the resource changes. The default. |
-| `REFRESH_EVERY_FRAME` | 1 | Also refreshes every frame (`SceneTree.process_frame`); a property is still only set when its text changed. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.2.0 | `REFRESH_ON_CHANGE` | 0 | Refreshes when the locale of the channel, a used placeholder value, a catalog or the resource changes. The default. |
+| 0.2.0 | `REFRESH_EVERY_FRAME` | 1 | Also refreshes every frame (`SceneTree.process_frame`); a property is still only set when its text changed. |
 
 ## Property Descriptions
 

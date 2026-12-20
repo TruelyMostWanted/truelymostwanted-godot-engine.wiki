@@ -114,20 +114,20 @@ The editor also registers an export plugin for packs. It keeps every file that i
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Error` | [export_description](#export_description)(description: `PCKPackage`, preset_name: `String`, destination_path: `String`, debug: `bool` = `false`, include_dependencies: `bool` = `true`) static |
-| `Error` | [export_description_with_preset](#export_description_with_preset)(description: `PCKPackage`, preset: `EditorExportPreset`, destination_path: `String`, debug: `bool` = `false`, include_dependencies: `bool` = `true`) static |
-| `String` | [export_target_to_res_path](#export_target_to_res_path)(export_path: `String`, project_dir: `String`) static |
-| `EditorExportPreset` | [find_preset](#find_preset)(name: `String`) static |
-| `PackedStringArray` | [get_export_target_paths](#get_export_target_paths)() static |
-| `PackedStringArray` | [get_preset_names](#get_preset_names)() static |
-| `bool` | [is_building](#is_building)() static |
-| `bool` | [is_export_target](#is_export_target)(path: `String`) static |
-| `bool` | [is_exporting](#is_exporting)() static |
-| `bool` | [matches_encryption_filters](#matches_encryption_filters)(path: `String`, include_filters: `PackedStringArray`, exclude_filters: `PackedStringArray`) static |
-| `PCKBuildPlan` | [plan_description](#plan_description)(description: `PCKPackage`) static |
-| `bool` | [should_encrypt](#should_encrypt)(preset: `EditorExportPreset`, path: `String`) static |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `Error` | [export_description](#export_description)(description: `PCKPackage`, preset_name: `String`, destination_path: `String`, debug: `bool` = `false`, include_dependencies: `bool` = `true`) static |
+| 0.1.0 | `Error` | [export_description_with_preset](#export_description_with_preset)(description: `PCKPackage`, preset: `EditorExportPreset`, destination_path: `String`, debug: `bool` = `false`, include_dependencies: `bool` = `true`) static |
+| 0.1.0 | `String` | [export_target_to_res_path](#export_target_to_res_path)(export_path: `String`, project_dir: `String`) static |
+| 0.1.0 | `EditorExportPreset` | [find_preset](#find_preset)(name: `String`) static |
+| 0.1.0 | `PackedStringArray` | [get_export_target_paths](#get_export_target_paths)() static |
+| 0.1.0 | `PackedStringArray` | [get_preset_names](#get_preset_names)() static |
+| 0.1.0 | `bool` | [is_building](#is_building)() static |
+| 0.1.0 | `bool` | [is_export_target](#is_export_target)(path: `String`) static |
+| 0.1.0 | `bool` | [is_exporting](#is_exporting)() static |
+| 0.1.0 | `bool` | [matches_encryption_filters](#matches_encryption_filters)(path: `String`, include_filters: `PackedStringArray`, exclude_filters: `PackedStringArray`) static |
+| 0.1.0 | `PCKBuildPlan` | [plan_description](#plan_description)(description: `PCKPackage`) static |
+| 0.1.0 | `bool` | [should_encrypt](#should_encrypt)(preset: `EditorExportPreset`, path: `String`) static |
 
 ## Method Descriptions
 

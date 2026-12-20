@@ -95,19 +95,19 @@ Pack paths can use any path prefix registered with [PathPrefixServer](Class-Path
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Error` | [build](#build)(package: `PCKPackage`, destination_path: `String`, key: `String` = `""`) |
-| `PCKExtractResult` | [extract](#extract)(package: `PCKPackage`, target_dir: `String`, paths: `PackedStringArray` = `PackedStringArray()`, policy: `ExtractPolicy` = `0`, skip_engine_files: `bool` = `true`) |
-| `PackedStringArray` | [get_mounted_packs](#get_mounted_packs)() const |
-| `String` | [get_providing_pack](#get_providing_pack)(res_path: `String`) const |
-| `bool` | [is_main_pack](#is_main_pack)(path: `String`) const |
-| `bool` | [is_mounted](#is_mounted)(path: `String`) const |
-| `Error` | [mount](#mount)(path: `String`, replace_files: `bool` = `true`, offset: `int` = `0`) |
-| `PCKPackage` | [open](#open)(path: `String`, key: `String` = `""`, offset: `int` = `0`) |
-| `PackedByteArray` | [read_file](#read_file)(package: `PCKPackage`, path: `String`) |
-| `Error` | [unmount](#unmount)(path: `String`) |
-| `Error` | [verify](#verify)(package: `PCKPackage`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `Error` | [build](#build)(package: `PCKPackage`, destination_path: `String`, key: `String` = `""`) |
+| 0.1.0 | `PCKExtractResult` | [extract](#extract)(package: `PCKPackage`, target_dir: `String`, paths: `PackedStringArray` = `PackedStringArray()`, policy: `ExtractPolicy` = `0`, skip_engine_files: `bool` = `true`) |
+| 0.1.0 | `PackedStringArray` | [get_mounted_packs](#get_mounted_packs)() const |
+| 0.1.0 | `String` | [get_providing_pack](#get_providing_pack)(res_path: `String`) const |
+| 0.1.0 | `bool` | [is_main_pack](#is_main_pack)(path: `String`) const |
+| 0.1.0 | `bool` | [is_mounted](#is_mounted)(path: `String`) const |
+| 0.1.0 | `Error` | [mount](#mount)(path: `String`, replace_files: `bool` = `true`, offset: `int` = `0`) |
+| 0.1.0 | `PCKPackage` | [open](#open)(path: `String`, key: `String` = `""`, offset: `int` = `0`) |
+| 0.1.0 | `PackedByteArray` | [read_file](#read_file)(package: `PCKPackage`, path: `String`) |
+| 0.1.0 | `Error` | [unmount](#unmount)(path: `String`) |
+| 0.1.0 | `Error` | [verify](#verify)(package: `PCKPackage`) |
 
 ## Signals
 
@@ -135,21 +135,21 @@ Emitted on the main thread, right after `pack_mounted` or `pack_unmounted`, when
 
 ### enum ExtractPolicy
 
-| Constant | Value | Description |
-|---|---|---|
-| `EXTRACT_SKIP` | 0 | `extract()` leaves files that already exist in the target folder unchanged and lists them in [`PCKExtractResult.skipped`](Class-PCKExtractResult#skipped). |
-| `EXTRACT_OVERWRITE` | 1 | `extract()` overwrites files that already exist in the target folder. |
-| `EXTRACT_RENAME` | 2 | `extract()` writes files that already exist in the target folder under a free name (`a_2.txt`, `a_3.txt`, …) and lists them in [`PCKExtractResult.renamed`](Class-PCKExtractResult#renamed). |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `EXTRACT_SKIP` | 0 | `extract()` leaves files that already exist in the target folder unchanged and lists them in [`PCKExtractResult.skipped`](Class-PCKExtractResult#skipped). |
+| 0.1.0 | `EXTRACT_OVERWRITE` | 1 | `extract()` overwrites files that already exist in the target folder. |
+| 0.1.0 | `EXTRACT_RENAME` | 2 | `extract()` writes files that already exist in the target folder under a free name (`a_2.txt`, `a_3.txt`, …) and lists them in [`PCKExtractResult.renamed`](Class-PCKExtractResult#renamed). |
 
 ### enum ReplacedResources
 
 Values of the project setting `application/packs/replaced_resources`.
 
-| Constant | Value | Description |
-|---|---|---|
-| `REPLACED_KEEP` | 0 | Cached resources keep their old content when a pack replaces their file. |
-| `REPLACED_RELOAD` | 1 | Cached resources are reloaded in place with `Resource.reload_from_file()` (default). |
-| `REPLACED_EVICT` | 2 | Cached resources are removed from the cache (their path is cleared), so the next `ResourceLoader.load()` reads the new file. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `REPLACED_KEEP` | 0 | Cached resources keep their old content when a pack replaces their file. |
+| 0.1.0 | `REPLACED_RELOAD` | 1 | Cached resources are reloaded in place with `Resource.reload_from_file()` (default). |
+| 0.1.0 | `REPLACED_EVICT` | 2 | Cached resources are removed from the cache (their path is cleared), so the next `ResourceLoader.load()` reads the new file. |
 
 ## Method Descriptions
 

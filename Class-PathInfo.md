@@ -81,29 +81,29 @@ if (info->is_valid()) {
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `bool` | [available](#available) | `false` |
-| `String` | [base_dir](#base_dir) | `""` |
-| `Error` | [error](#error) | `3` |
-| `String` | [error_message](#error_message) | `""` |
-| `String` | [extension](#extension) | `""` |
-| `String` | [file_name](#file_name) | `""` |
-| `String` | [global_path](#global_path) | `""` |
-| `String` | [local_path](#local_path) | `""` |
-| `bool` | [locked](#locked) | `false` |
-| `String` | [prefix](#prefix) | `""` |
-| `bool` | [read_only](#read_only) | `false` |
-| `String` | [relative_path](#relative_path) | `""` |
-| `String` | [source_path](#source_path) | `""` |
-| `bool` | [valid](#valid) | `false` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `bool` | [available](#available) | `false` |
+| 0.1.0 | `String` | [base_dir](#base_dir) | `""` |
+| 0.1.0 | `Error` | [error](#error) | `3` |
+| 0.1.0 | `String` | [error_message](#error_message) | `""` |
+| 0.1.0 | `String` | [extension](#extension) | `""` |
+| 0.1.0 | `String` | [file_name](#file_name) | `""` |
+| 0.1.0 | `String` | [global_path](#global_path) | `""` |
+| 0.1.0 | `String` | [local_path](#local_path) | `""` |
+| 0.1.0 | `bool` | [locked](#locked) | `false` |
+| 0.1.0 | `String` | [prefix](#prefix) | `""` |
+| 0.1.0 | `bool` | [read_only](#read_only) | `false` |
+| 0.1.0 | `String` | [relative_path](#relative_path) | `""` |
+| 0.1.0 | `String` | [source_path](#source_path) | `""` |
+| 0.1.0 | `bool` | [valid](#valid) | `false` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `bool` | [exists](#exists)() const |
-| `bool` | [is_dir](#is_dir)() const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `bool` | [exists](#exists)() const |
+| 0.1.0 | `bool` | [is_dir](#is_dir)() const |
 
 ## Property Descriptions
 

@@ -30,18 +30,18 @@ One call to a name of the CallableServer, editable in the Inspector.
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `StringName` | `call_name` | `&""` |
-| `Array` | `arguments` | `[]` |
-| `NamedCall.CallMode` | `mode` | `CALL_ALL` (0) |
-| `bool` | `append_source` (getter `is_appending_source()`) | `false` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.0 | `StringName` | `call_name` | `&""` |
+| 0.3.0 | `Array` | `arguments` | `[]` |
+| 0.3.0 | `NamedCall.CallMode` | `mode` | `CALL_ALL` (0) |
+| 0.3.0 | `bool` | `append_source` (getter `is_appending_source()`) | `false` |
 
 ## Methods
 
-| Return type | Method |
-|---|---|
-| `Error` | `run(source: Object = null)` |
+| Version | Return type | Method |
+|---|---|---|
+| 0.3.0 | `Error` | `run(source: Object = null)` |
 
 ## Enumerations
 

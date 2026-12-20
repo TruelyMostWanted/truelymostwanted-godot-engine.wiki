@@ -79,19 +79,19 @@ TextLocalizationServer.Singleton.AddCatalogManifest(mods, 100);
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [add_catalog](#add_catalog)(catalog: `LocalizationCatalog`, priority: `int` = `0`) |
-| `int` | [add_catalog_manifest](#add_catalog_manifest)(manifest: `FilesManifest`, priority: `int` = `0`) |
-| `void` | [clear_catalogs](#clear_catalogs)() |
-| `PackedStringArray` | [get_available_locales](#get_available_locales)() const |
-| `PackedStringArray` | [get_available_locales_for](#get_available_locales_for)(channel: `StringName`) const |
-| `LocalizationCatalog[]` | [get_catalogs](#get_catalogs)() const |
-| `int` | [get_key_count](#get_key_count)() const |
-| `PackedStringArray` | [get_locale_chain](#get_locale_chain)(locale: `String`) const |
-| `bool` | [has_catalog](#has_catalog)(catalog: `LocalizationCatalog`) const |
-| `int` | [load_project_catalogs](#load_project_catalogs)() |
-| `void` | [remove_catalog](#remove_catalog)(catalog: `LocalizationCatalog`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.2.0 | `void` | [add_catalog](#add_catalog)(catalog: `LocalizationCatalog`, priority: `int` = `0`) |
+| 0.2.0 | `int` | [add_catalog_manifest](#add_catalog_manifest)(manifest: `FilesManifest`, priority: `int` = `0`) |
+| 0.2.0 | `void` | [clear_catalogs](#clear_catalogs)() |
+| 0.2.0 | `PackedStringArray` | [get_available_locales](#get_available_locales)() const |
+| 0.2.0 | `PackedStringArray` | [get_available_locales_for](#get_available_locales_for)(channel: `StringName`) const |
+| 0.2.0 | `LocalizationCatalog[]` | [get_catalogs](#get_catalogs)() const |
+| 0.2.0 | `int` | [get_key_count](#get_key_count)() const |
+| 0.2.0 | `PackedStringArray` | [get_locale_chain](#get_locale_chain)(locale: `String`) const |
+| 0.2.0 | `bool` | [has_catalog](#has_catalog)(catalog: `LocalizationCatalog`) const |
+| 0.2.0 | `int` | [load_project_catalogs](#load_project_catalogs)() |
+| 0.2.0 | `void` | [remove_catalog](#remove_catalog)(catalog: `LocalizationCatalog`) |
 
 ## Signals
 

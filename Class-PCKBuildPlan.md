@@ -67,14 +67,14 @@ if (!plan->is_valid()) {
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `PackedStringArray` | [errors](#errors) | `PackedStringArray()` |
-| `PackedStringArray` | [export_sources](#export_sources) | `PackedStringArray()` |
-| `PackedStringArray` | [raw_files](#raw_files) | `PackedStringArray()` |
-| `PackedStringArray` | [removals](#removals) | `PackedStringArray()` |
-| `PackedStringArray` | [skipped](#skipped) | `PackedStringArray()` |
-| `bool` | [valid](#valid) | `true` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `PackedStringArray` | [errors](#errors) | `PackedStringArray()` |
+| 0.1.0 | `PackedStringArray` | [export_sources](#export_sources) | `PackedStringArray()` |
+| 0.1.0 | `PackedStringArray` | [raw_files](#raw_files) | `PackedStringArray()` |
+| 0.1.0 | `PackedStringArray` | [removals](#removals) | `PackedStringArray()` |
+| 0.1.0 | `PackedStringArray` | [skipped](#skipped) | `PackedStringArray()` |
+| 0.1.0 | `bool` | [valid](#valid) | `true` |
 
 ## Property Descriptions
 

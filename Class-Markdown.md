@@ -72,20 +72,20 @@ None.
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `int` | [add_section](#add_section)(title: `String`, parent: `int` = -1, index: `int` = -1) |
-| `int` | [find_section_at_line](#find_section_at_line)(line: `int`) const |
-| `String` | [get_front_matter](#get_front_matter)() const |
-| `MarkdownSection` | [get_section](#get_section)(title_path: `PackedStringArray`) const |
-| `int` | [get_section_count](#get_section_count)() const |
-| `MarkdownSection[]` | [get_sections](#get_sections)() const |
-| `Error` | [move_section](#move_section)(index: `int`, to_parent: `int`, to_index: `int`) |
-| `Error` | [remove_section](#remove_section)(index: `int`) |
-| `Error` | [rename_section](#rename_section)(index: `int`, title: `String`) |
-| `Error` | [set_section_level](#set_section_level)(index: `int`, level: `int`) |
-| `String` | [to_bbcode](#to_bbcode)(base_font_size: `int` = 16) const |
-| `DataTableValidation` | [validate](#validate)(options: `DataTableValidationOptions` = null, disabled_kinds: `int[]` = []) const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.3.0 | `int` | [add_section](#add_section)(title: `String`, parent: `int` = -1, index: `int` = -1) |
+| 0.3.0 | `int` | [find_section_at_line](#find_section_at_line)(line: `int`) const |
+| 0.3.0 | `String` | [get_front_matter](#get_front_matter)() const |
+| 0.3.0 | `MarkdownSection` | [get_section](#get_section)(title_path: `PackedStringArray`) const |
+| 0.3.0 | `int` | [get_section_count](#get_section_count)() const |
+| 0.3.0 | `MarkdownSection[]` | [get_sections](#get_sections)() const |
+| 0.3.0 | `Error` | [move_section](#move_section)(index: `int`, to_parent: `int`, to_index: `int`) |
+| 0.3.0 | `Error` | [remove_section](#remove_section)(index: `int`) |
+| 0.3.0 | `Error` | [rename_section](#rename_section)(index: `int`, title: `String`) |
+| 0.3.0 | `Error` | [set_section_level](#set_section_level)(index: `int`, level: `int`) |
+| 0.3.0 | `String` | [to_bbcode](#to_bbcode)(base_font_size: `int` = 16) const |
+| 0.3.0 | `DataTableValidation` | [validate](#validate)(options: `DataTableValidationOptions` = null, disabled_kinds: `int[]` = []) const |
 
 ## Method Descriptions
 

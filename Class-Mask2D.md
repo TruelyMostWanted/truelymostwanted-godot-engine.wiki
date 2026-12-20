@@ -28,22 +28,22 @@ A `CanvasGroup` that masks its children with a texture.
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `Texture2D` | `mask` | `null` |
-| `MaskMode` | `mode` | `MASK_MODE_ALPHA` |
-| `Transform2D` | `mask_transform` | `Transform2D(1, 0, 0, 1, 0, 0)` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.0 | `Texture2D` | `mask` | `null` |
+| 0.3.0 | `MaskMode` | `mode` | `MASK_MODE_ALPHA` |
+| 0.3.0 | `Transform2D` | `mask_transform` | `Transform2D(1, 0, 0, 1, 0, 0)` |
 
 Inherited from `CanvasGroup`: `fit_margin`, `clear_margin`, `use_mipmaps`.
 
 ## Enumerations
 
-| Constant | Value | Visibility of children |
-|---|---|---|
-| `MASK_MODE_ALPHA` | 0 | alpha of the mask |
-| `MASK_MODE_INVERTED_ALPHA` | 1 | 1 - alpha |
-| `MASK_MODE_LUMINANCE` | 2 | luminance * alpha |
-| `MASK_MODE_INVERTED_LUMINANCE` | 3 | 1 - luminance * alpha |
+| Version | Constant | Value | Visibility of children |
+|---|---|---|---|
+| 0.3.0 | `MASK_MODE_ALPHA` | 0 | alpha of the mask |
+| 0.3.0 | `MASK_MODE_INVERTED_ALPHA` | 1 | 1 - alpha |
+| 0.3.0 | `MASK_MODE_LUMINANCE` | 2 | luminance * alpha |
+| 0.3.0 | `MASK_MODE_INVERTED_LUMINANCE` | 3 | 1 - luminance * alpha |
 
 Outside the texture: non-inverted modes hide, inverted modes show. A `null` mask draws unmasked.
 

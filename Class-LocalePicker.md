@@ -76,23 +76,23 @@ add_child(picker);
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `String` | [filter_text](#filter_text) | `""` |
-| `String` | [locale](#locale) | `""` |
-| `bool` | [project_locales_only](#project_locales_only) | `false` |
-| `bool` | [show_native_names](#show_native_names) | `true` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.2 | `String` | [filter_text](#filter_text) | `""` |
+| 0.3.2 | `String` | [locale](#locale) | `""` |
+| 0.3.2 | `bool` | [project_locales_only](#project_locales_only) | `false` |
+| 0.3.2 | `bool` | [show_native_names](#show_native_names) | `true` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [focus_language_list](#focus_language_list)() |
-| `String` | [get_country](#get_country)() const |
-| `PackedStringArray` | [get_country_codes](#get_country_codes)() const |
-| `String` | [get_language](#get_language)() const |
-| `PackedStringArray` | [get_language_codes](#get_language_codes)() const |
-| `void` | [refresh](#refresh)() |
+| Version | Return | Signature |
+|---|---|---|
+| 0.3.2 | `void` | [focus_language_list](#focus_language_list)() |
+| 0.3.2 | `String` | [get_country](#get_country)() const |
+| 0.3.2 | `PackedStringArray` | [get_country_codes](#get_country_codes)() const |
+| 0.3.2 | `String` | [get_language](#get_language)() const |
+| 0.3.2 | `PackedStringArray` | [get_language_codes](#get_language_codes)() const |
+| 0.3.2 | `void` | [refresh](#refresh)() |
 
 ## Signals
 
@@ -106,10 +106,10 @@ Emitted when the player selects an entry of either list. Not emitted when `local
 
 ## Theme Items
 
-| Type | Name | Default |
-|---|---|---|
-| `int` | `list_minimum_size` | `160` |
-| `int` | `list_separation` | `8` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.2 | `int` | `list_minimum_size` | `160` |
+| 0.3.2 | `int` | `list_separation` | `8` |
 
 - `list_minimum_size`: the minimum width and height of each list.
 - `list_separation`: the space between the language list and the country list.

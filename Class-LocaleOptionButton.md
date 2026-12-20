@@ -60,23 +60,23 @@ AddChild(menu);
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `Node.AutoTranslateMode` | [auto_translate_mode](#auto_translate_mode) | `2` |
-| `bool` | [include_fallback](#include_fallback) | `false` |
-| `bool` | [show_native_names](#show_native_names) | `true` |
-| `bool` | [show_region](#show_region) | `false` |
-| `StringName` | [target](#target) | `&""` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.2.2 | `Node.AutoTranslateMode` | [auto_translate_mode](#auto_translate_mode) | `2` |
+| 0.2.2 | `bool` | [include_fallback](#include_fallback) | `false` |
+| 0.2.2 | `bool` | [show_native_names](#show_native_names) | `true` |
+| 0.2.2 | `bool` | [show_region](#show_region) | `false` |
+| 0.2.2 | `StringName` | [target](#target) | `&""` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `PackedStringArray` | [get_locales](#get_locales)() const |
-| `String` | [get_native_name](#get_native_name)(locale: `String`, include_region: `bool` = `false`) static |
-| `String` | [get_selected_locale](#get_selected_locale)() const |
-| `void` | [refresh](#refresh)() |
-| `void` | [select_locale](#select_locale)(locale: `String`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.2.2 | `PackedStringArray` | [get_locales](#get_locales)() const |
+| 0.2.2 | `String` | [get_native_name](#get_native_name)(locale: `String`, include_region: `bool` = `false`) static |
+| 0.2.2 | `String` | [get_selected_locale](#get_selected_locale)() const |
+| 0.2.2 | `void` | [refresh](#refresh)() |
+| 0.2.2 | `void` | [select_locale](#select_locale)(locale: `String`) |
 
 ## Signals
 

@@ -64,16 +64,16 @@ void MyNode::_on_pack_mounted(const String &p_path, const Ref<PCKMountResult> &p
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `PackedStringArray` | [added_files](#added_files) | `PackedStringArray()` |
-| `int` | [file_count](#file_count) | `0` |
-| `int` | [offset](#offset) | `0` |
-| `String` | [path](#path) | `""` |
-| `PackedStringArray` | [removed_files](#removed_files) | `PackedStringArray()` |
-| `bool` | [replace_files](#replace_files) | `false` |
-| `PackedStringArray` | [replaced_files](#replaced_files) | `PackedStringArray()` |
-| `PackedStringArray` | [restored_files](#restored_files) | `PackedStringArray()` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.0 | `PackedStringArray` | [added_files](#added_files) | `PackedStringArray()` |
+| 0.3.0 | `int` | [file_count](#file_count) | `0` |
+| 0.3.0 | `int` | [offset](#offset) | `0` |
+| 0.3.0 | `String` | [path](#path) | `""` |
+| 0.3.0 | `PackedStringArray` | [removed_files](#removed_files) | `PackedStringArray()` |
+| 0.3.0 | `bool` | [replace_files](#replace_files) | `false` |
+| 0.3.0 | `PackedStringArray` | [replaced_files](#replaced_files) | `PackedStringArray()` |
+| 0.3.0 | `PackedStringArray` | [restored_files](#restored_files) | `PackedStringArray()` |
 
 ## Property Descriptions
 

@@ -124,46 +124,46 @@ UtilityFunctions::print(lazy->get_text("HELLO", "de")); // Loads "de" only.
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `StringName` | [channel](#channel) | `&"interface"` |
-| `int` | [key_count](#key_count) | `0` |
-| `PackedStringArray` | [locales](#locales) | `PackedStringArray()` |
-| `PackedStringArray` | [note_columns](#note_columns) | `PackedStringArray()` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.2.0 | `StringName` | [channel](#channel) | `&"interface"` |
+| 0.2.0 | `int` | [key_count](#key_count) | `0` |
+| 0.2.0 | `PackedStringArray` | [locales](#locales) | `PackedStringArray()` |
+| 0.2.0 | `PackedStringArray` | [note_columns](#note_columns) | `PackedStringArray()` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `int` | [add_key](#add_key)(key: `StringName`, context: `StringName` = `&""`) |
-| `void` | [add_locale](#add_locale)(locale: `String`) |
-| `void` | [clear](#clear)() |
-| `int` | [find_key](#find_key)(key: `StringName`, context: `StringName` = `&""`) const |
-| `Dictionary` | [get_entry](#get_entry)(key: `StringName`, context: `StringName` = `&""`) const |
-| `PackedStringArray` | [get_file_extensions](#get_file_extensions)() static |
-| `StringName` | [get_key](#get_key)(row: `int`) const |
-| `StringName` | [get_key_context](#get_key_context)(row: `int`) const |
-| `PackedInt32Array` | [get_missing_rows](#get_missing_rows)(locale: `String`) const |
-| `String` | [get_note](#get_note)(key: `StringName`, context: `StringName` = `&""`, column: `StringName` = `&"notes"`) const |
-| `int` | [get_translated_count](#get_translated_count)(locale: `String`) const |
-| `bool` | [has_key](#has_key)(key: `StringName`, context: `StringName` = `&""`) const |
-| `bool` | [has_locale](#has_locale)(locale: `String`) const |
-| `bool` | [is_locale_loaded](#is_locale_loaded)(locale: `String`) const |
-| `Error` | [load_from_file](#load_from_file)(path: `String`) |
-| `Error` | [load_from_text](#load_from_text)(text: `String`, format: `LocalizationCatalog.TextFormat`) |
-| `Error` | [load_locale](#load_locale)(locale: `String`) |
-| `void` | [move_key](#move_key)(key: `StringName`, to_row: `int`, context: `StringName` = `&""`) |
-| `void` | [remove_key](#remove_key)(key: `StringName`, context: `StringName` = `&""`) |
-| `void` | [remove_locale](#remove_locale)(locale: `String`) |
-| `void` | [rename_key](#rename_key)(key: `StringName`, new_key: `StringName`, context: `StringName` = `&""`, new_context: `StringName` = `&""`) |
-| `Error` | [save_to_file](#save_to_file)(path: `String`) |
-| `void` | [set_entry](#set_entry)(key: `StringName`, entry: `Dictionary`, context: `StringName` = `&""`) |
-| `Error` | [set_from_data_table](#set_from_data_table)(table: `DataTable`) |
-| `void` | [set_note](#set_note)(key: `StringName`, note: `String`, context: `StringName` = `&""`, column: `StringName` = `&"notes"`) |
-| `DataTable` | [to_data_table](#to_data_table)() const |
-| `String` | [to_text](#to_text)(format: `LocalizationCatalog.TextFormat`) const |
-| `void` | [unload_locale](#unload_locale)(locale: `String`) |
-| `DataResult` | [validate](#validate)(missing_translations: `bool` = `true`) const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.2.0 | `int` | [add_key](#add_key)(key: `StringName`, context: `StringName` = `&""`) |
+| 0.2.0 | `void` | [add_locale](#add_locale)(locale: `String`) |
+| 0.2.0 | `void` | [clear](#clear)() |
+| 0.2.0 | `int` | [find_key](#find_key)(key: `StringName`, context: `StringName` = `&""`) const |
+| 0.2.0 | `Dictionary` | [get_entry](#get_entry)(key: `StringName`, context: `StringName` = `&""`) const |
+| 0.2.0 | `PackedStringArray` | [get_file_extensions](#get_file_extensions)() static |
+| 0.2.0 | `StringName` | [get_key](#get_key)(row: `int`) const |
+| 0.2.0 | `StringName` | [get_key_context](#get_key_context)(row: `int`) const |
+| 0.2.0 | `PackedInt32Array` | [get_missing_rows](#get_missing_rows)(locale: `String`) const |
+| 0.2.0 | `String` | [get_note](#get_note)(key: `StringName`, context: `StringName` = `&""`, column: `StringName` = `&"notes"`) const |
+| 0.2.0 | `int` | [get_translated_count](#get_translated_count)(locale: `String`) const |
+| 0.2.0 | `bool` | [has_key](#has_key)(key: `StringName`, context: `StringName` = `&""`) const |
+| 0.2.0 | `bool` | [has_locale](#has_locale)(locale: `String`) const |
+| 0.2.0 | `bool` | [is_locale_loaded](#is_locale_loaded)(locale: `String`) const |
+| 0.2.0 | `Error` | [load_from_file](#load_from_file)(path: `String`) |
+| 0.2.0 | `Error` | [load_from_text](#load_from_text)(text: `String`, format: `LocalizationCatalog.TextFormat`) |
+| 0.2.0 | `Error` | [load_locale](#load_locale)(locale: `String`) |
+| 0.2.0 | `void` | [move_key](#move_key)(key: `StringName`, to_row: `int`, context: `StringName` = `&""`) |
+| 0.2.0 | `void` | [remove_key](#remove_key)(key: `StringName`, context: `StringName` = `&""`) |
+| 0.2.0 | `void` | [remove_locale](#remove_locale)(locale: `String`) |
+| 0.2.0 | `void` | [rename_key](#rename_key)(key: `StringName`, new_key: `StringName`, context: `StringName` = `&""`, new_context: `StringName` = `&""`) |
+| 0.2.0 | `Error` | [save_to_file](#save_to_file)(path: `String`) |
+| 0.2.0 | `void` | [set_entry](#set_entry)(key: `StringName`, entry: `Dictionary`, context: `StringName` = `&""`) |
+| 0.2.0 | `Error` | [set_from_data_table](#set_from_data_table)(table: `DataTable`) |
+| 0.2.0 | `void` | [set_note](#set_note)(key: `StringName`, note: `String`, context: `StringName` = `&""`, column: `StringName` = `&"notes"`) |
+| 0.2.0 | `DataTable` | [to_data_table](#to_data_table)() const |
+| 0.2.0 | `String` | [to_text](#to_text)(format: `LocalizationCatalog.TextFormat`) const |
+| 0.2.0 | `void` | [unload_locale](#unload_locale)(locale: `String`) |
+| 0.2.0 | `DataResult` | [validate](#validate)(missing_translations: `bool` = `true`) const |
 
 ## Signals
 

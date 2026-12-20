@@ -28,15 +28,15 @@ A list of NamedCall resources, run together. Connect `run` to a signal.
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `Array[NamedCall]` | `calls` | `[]` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.0 | `Array[NamedCall]` | `calls` | `[]` |
 
 ## Methods
 
-| Return type | Method |
-|---|---|
-| `Error` | `run(source: Object = null)` |
+| Version | Return type | Method |
+|---|---|---|
+| 0.3.0 | `Error` | `run(source: Object = null)` |
 
 ## Enumerations
 
