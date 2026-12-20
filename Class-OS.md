@@ -19,7 +19,11 @@ Provides access to common operating system functionalities.
 3\. [Methods](#methods)<br>
 4\. [Method Descriptions](#method-descriptions)<br>
 &emsp;4.1\. [get_process_memory_info](#get_process_memory_info)<br>
-&emsp;4.2\. [get_process_memory_usage](#get_process_memory_usage)
+&emsp;4.2\. [get_process_memory_usage](#get_process_memory_usage)<br>
+5\. [Planned changes](#planned-changes)<br>
+&emsp;5.1\. [--user-dir](#--user-dir)<br>
+&emsp;5.2\. [Changed methods](#changed-methods)<br>
+&emsp;5.3\. [Decisions](#decisions)
 <!-- /toc -->
 
 ## Description
@@ -105,3 +109,82 @@ Returns the memory used by the running process in bytes, or `0` if it is unknown
 | Web | size of the WebAssembly memory |
 
 Unlike `get_static_memory_usage()`, it works in release builds and includes memory that the engine does not allocate itself (graphics drivers, libraries, the .NET runtime). It does not allocate, is thread-safe and takes a few microseconds.
+
+## Planned changes
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949)
+
+A start parameter chooses the `user://` folder for one run. `OS` has no new method, but `get_user_data_dir()` returns the chosen folder. Guide: [User-Data-Folder](User-Data-Folder).
+
+```
+godot --path my_game --user-dir /tmp/run_1
+```
+
+**GDScript**
+```gdscript
+print(OS.get_user_data_dir()) # /tmp/run_1
+```
+
+**C#**
+```csharp
+GD.Print(OS.GetUserDataDir()); // /tmp/run_1
+```
+
+### --user-dir
+
+`--user-dir <path>`
+
+Uses this folder for everything in `user://`: files of the game, logs, shader and pipeline caches.
+
+- The folder is created if it is missing, with the folders above it. Nothing in it is ever deleted.
+- A relative path starts in the project folder, in an export in the folder of the program. On web, Android and iOS, it starts in the storage of the app.
+- Spaces are allowed, in quotes as usual. A slash at the end makes no difference.
+- It wins over `application/config/use_custom_user_dir`. `--log-file` still decides where the log goes.
+- Given twice, the last one counts.
+- At the start, the output shows `user:// folder: <full path>`.
+- The settings of the editor do not move, and neither do `get_data_dir()` and `get_config_dir()`.
+- After a crash of an editor started this way, the project list does not offer the recovery mode.
+
+| Where | Accepted |
+|---|---|
+| Editor, and games started from it | Yes |
+| Debug export | Yes |
+| Release export | No, an error |
+| Project list | No, an error |
+
+On invalid input, the game does not start and nothing is written. The exit code is 1:
+
+| Input | Error |
+|---|---|
+| No path, an empty path, or another parameter follows directly | `Missing folder after --user-dir.` |
+| A file | `Can't use <full path> as the user:// folder: it is a file.` |
+| A folder that cannot be created | `Can't use <full path> as the user:// folder: it cannot be created.` |
+| A folder without write access | `Can't use <full path> as the user:// folder: no write access.` |
+| `user://test`, `res://test` or another prefix | `Can't use user://test as the user:// folder: not a path of the system.` |
+| A release export | `--user-dir is not available in a release export.` |
+| No project, so the project list would open | `--user-dir needs a project. Add --path <folder>.` |
+
+If the folder is wrong in "Run Instances" or "Main Run Args", the editor shows the error and starts no game.
+
+### Changed methods
+
+| Method | With `--user-dir` |
+|---|---|
+| `get_user_data_dir()` | Returns the full path of the chosen folder. |
+| `create_instance()` | The new game gets the same folder, unless the arguments contain another `--user-dir`. |
+| `set_restart_on_exit()` | The restarted game gets the same folder, in the same way. |
+
+- `create_process()` and `execute()` pass nothing on, because they also start other programs.
+- `get_cmdline_args()` does not contain `--user-dir`, as with `--path` and other parameters that the engine reads at the start.
+- Without `--user-dir`, all methods work as before.
+
+### Decisions
+
+**Why does a wrong folder stop the game?** A run in the normal folder could overwrite a real save game.
+
+**Why is there no method to change the folder later?** The log and the caches are already open by then.
+
+**Why `--user-dir`?** It names the folder behind `user://`.
