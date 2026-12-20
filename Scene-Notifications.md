@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1116](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1116)
 
 `SceneNotificationServer` tells the nodes you choose that something happened. They react in `_notification(what)`. On this page night falls in a village: lamps go on, shops close, animals lie down. Every name is explained in [[Class-SceneNotificationServer]].
@@ -55,9 +55,10 @@ The tab "Scene Notifications" of the debugger shows who was told:
 
 - A notification has a name and a number. The number is given out while the game runs.
 - Nothing is saved.
-- The example needs these nodes, each with one of the scripts below:
+- The example needs these nodes. `Sky` gets `sky.gd` and `Lamp1` gets `lamp.gd` from below. `Bakery` reacts in its own script, in the same way as the lamp:
   - `Village` (Node2D)
     - `Sky` (Node2D)
+      - `NightMusic` (AudioStreamPlayer)
     - `Market` (Node2D)
       - `Lamp1` (PointLight2D)
       - `Bakery` (StaticBody2D), in the group `shops`
@@ -202,6 +203,8 @@ Only nodes that have `_notification` count. A tree without a script is not among
 ### 4. Tell only some of them
 
 ![Sketch of the scene dock four times: everyone, a subtree, a group and a type, with the nodes that are told](images/Scene-Notifications/scene-targets.png)
+
+In a script on `Village`:
 
 **GDScript**
 ```gdscript

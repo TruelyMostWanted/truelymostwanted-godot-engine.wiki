@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1116](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1116)
 
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
@@ -192,6 +192,7 @@ On invalid input: an empty or unknown `type` gives an error and 0.
 
 | Question | Decision | Example |
 |---|---|---|
+| Why is `what` an `int` and not an enum? | One number means different things in different classes, and games and addons add names at run time. An enum would also break existing `_Notification(int what)` code. (decided by me, 2026-12-20) | 41 is `NOTIFICATION_MOUSE_ENTER` in `Control` and `NOTIFICATION_ENTER_WORLD` in `Node3D`. |
 | Why do the methods take the number and not the name? | It stands in a variable. The script editor completes it, and a typo is an error while writing. (decided by the agent, 2026-12-20) | `send_to_all(VillageNotifications.NIGHT)` |
 | Is the same name twice an error? | No, it is the way to find the number again. (decided by the agent, 2026-12-20) | Lamp and shop both register `village/night`. |
 | Why four methods and not one with a target? | Each takes exactly what it needs, and completion lists them together. (decided by the agent, 2026-12-20) | `send_to_group(&"shops", NIGHT)` |

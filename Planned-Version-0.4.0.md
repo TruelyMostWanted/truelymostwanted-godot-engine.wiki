@@ -129,11 +129,9 @@ After [Version 0.3.3](Whats-New-0.3.3)
 
 ### Send notifications to nodes of the scene tree
 
-**State:** 🟡 In review · **Guide:** [Scene Notifications](Scene-Notifications) · **Issue:** [#1116](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1116)
+**State:** 🔵 Frozen · **Guide:** [Scene Notifications](Scene-Notifications) · **Issue:** [#1116](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1116)
 
-Night falls, and lamps, shops and animals react in their `_notification(what)`. A `SceneNotificationServer` gives the name `night` a number that nobody else has and sends it to all nodes, a subtree, a group or a class.
-
-**Open question:** what is left to do once [`EventServer`](Class-EventServer) exists?
+Night falls, and lamps, shops and animals react in their `_notification(what)`. A `SceneNotificationServer` gives the name `village/night` a number that nobody else has and sends it to all nodes, a subtree, a group or a class. A large sending can be spread over several frames. A tab in the debugger shows which nodes got it.
 
 ### Add more specific values to the `Error` enum
 
