@@ -15,8 +15,10 @@ Writes a YAML file record by record. Guide: [YAML](YAML).
 
 1\. [Description](#description)<br>
 2\. [Methods](#methods)<br>
-3\. [Method descriptions](#method-descriptions)<br>
-4\. [Measurements](#measurements)
+3\. [Method Descriptions](#method-descriptions)<br>
+4\. [Measurements](#measurements)<br>
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -29,18 +31,6 @@ Writes a YAML file record by record. Guide: [YAML](YAML).
 - With `YAMLOptions.name`, the other top entries of an existing file are copied line by line with their `#` comments; the entry of that name is replaced in place (the comment lines above `name:` stay); a new one is appended.
 - The write fails with `ERR_INVALID_DATA` and the old file stays untouched if the old file is no valid YAML, has more than one document, has a top mapping in inline style or a top that is no mapping, or holds an anchor inside the replaced entry.
 - Writing to `res://` in an exported game fails with `ERR_FILE_CANT_WRITE`.
-
-```gdscript
-var writer := YAMLWriter.open("user://statistics.yaml")
-writer.write_record({"id": "kills", "value": 3})
-writer.close()
-```
-
-```csharp
-var writer = YamlWriter.Open("user://statistics.yaml");
-writer.WriteRecord(new Godot.Collections.Dictionary { { "id", "kills" }, { "value", 3 } });
-writer.Close();
-```
 
 ```cpp
 Ref<YAMLWriter> writer = YAMLWriter::open("user://statistics.yaml");
@@ -57,7 +47,7 @@ writer->close();
 | 0.3.0 | `int` (Error) | `write_record(record: Variant)` |
 | 0.3.0 | `int` (Error) | `write_records(records: Array)` |
 
-## Method descriptions
+## Method Descriptions
 
 - `open(path, options)`: a failed open shows in `close()`. `null` options use the Project Settings.
 - `write_record(record)`: returns `OK` or the first error.
@@ -67,3 +57,23 @@ writer->close();
 ## Measurements
 
 Not measured yet: the baseline comes first.
+
+## Example
+
+**GDScript**
+```gdscript
+var writer := YAMLWriter.open("user://statistics.yaml")
+writer.write_record({"id": "kills", "value": 3})
+writer.close()
+```
+
+**C#**
+```csharp
+var writer = YamlWriter.Open("user://statistics.yaml");
+writer.WriteRecord(new Godot.Collections.Dictionary { { "id", "kills" }, { "value", 3 } });
+writer.Close();
+```
+
+## Guides
+
+- [Keep Comments When Writing YAML](Keep-Comments-YAML)

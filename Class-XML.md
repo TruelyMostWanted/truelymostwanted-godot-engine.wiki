@@ -15,13 +15,15 @@ An XML file as a resource, with its text and its elements.
 
 1\. [Description](#description)<br>
 2\. [Properties](#properties)<br>
-3\. [Property descriptions](#property-descriptions)<br>
+3\. [Property Descriptions](#property-descriptions)<br>
 &emsp;3.1\. [data](#data)<br>
 &emsp;3.2\. [text](#text)<br>
 4\. [What differs from the other formats](#what-differs-from-the-other-formats)<br>
 5\. [A file that does not load](#a-file-that-does-not-load)<br>
 6\. [Notes](#notes)<br>
-7\. [Measurements](#measurements)
+7\. [Measurements](#measurements)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -29,38 +31,6 @@ An XML file as a resource, with its text and its elements.
 An `.xml` file loads as an [XML](Class-XML) resource. `data` is the root element as a `Dictionary`. Typed values come from [XMLDeserializer](Class-XMLDeserializer).
 
 The file is read when it loads. `load("a.yaml") as XML` is `null` for a file of another format. A field `@export var x: XML` accepts only XML files. The text is the truth and `data` is a view of it: they always match. Typed objects come from [XMLDeserializer](Class-XMLDeserializer); writing comes from [XMLSerializer](Class-XMLSerializer); large files from [XMLReader](Class-XMLReader). The members `get_text()`, `set_text()`, `load()`, `save()`, `get_error_message()`, `get_error_line()` and `get_error_column()` are those of [TextFile](Class-TextFile).
-
-**GDScript**
-```gdscript
-@export var level: XML # Accepts only XML files.
-
-func _ready():
-	# <level name="Cave"><spawn x="4"/></level>
-	print(level.data["attributes"]["name"]) # Prints Cave
-	for child in level.data["children"]:
-		if child is Dictionary and child["name"] == "spawn":
-			print(child["attributes"]["x"].to_int()) # Prints 4
-```
-
-**C#**
-```csharp
-[Export]
-public Xml Level { get; set; } // Accepts only XML files.
-
-public override void _Ready()
-{
-	// <level name="Cave"><spawn x="4"/></level>
-	var root = Level.Data.AsGodotDictionary();
-	GD.Print(root["attributes"].AsGodotDictionary()["name"]); // Prints Cave
-	foreach (var child in root["children"].AsGodotArray())
-	{
-		if (child.VariantType == Variant.Type.Dictionary && child.AsGodotDictionary()["name"].AsString() == "spawn")
-		{
-			GD.Print(child.AsGodotDictionary()["attributes"].AsGodotDictionary()["x"].AsString().ToInt()); // Prints 4
-		}
-	}
-}
-```
 
 **C++ (GDExtension)**
 ```cpp
@@ -80,7 +50,7 @@ if (file.is_valid()) {
 | 0.1.0 | `Variant` | [data](#data) | read-only |
 | 0.1.0 | `String` | [text](#text) | `""` |
 
-## Property descriptions
+## Property Descriptions
 
 ### data
 The root element as a `Dictionary` with the keys `name`, `attributes` (name to `String`), `children` (child elements and the texts between them, in the order of the file; a text is a `String`) and `text` (the texts of the element in one `String`). It is read-only at every level and not stored. After a parse error, and without a text, it is `{}`. For a copy that can be changed use `duplicate(true)`.
@@ -120,3 +90,44 @@ Windows 11, AMD Ryzen 9 9900X, editor build (`target=editor`, mono, no `dev_buil
 |---|---|---|
 | `load()` time | 822 ms (0.3.2 baseline) | 833 ms |
 | Memory after `load()` | 509 MB (baseline 499 MB plus the 10.5 MB of kept UTF-8 text) | 534 MB |
+
+## Example
+
+**GDScript**
+```gdscript
+@export var level: XML # Accepts only XML files.
+
+func _ready():
+	# <level name="Cave"><spawn x="4"/></level>
+	print(level.data["attributes"]["name"]) # Prints Cave
+	for child in level.data["children"]:
+		if child is Dictionary and child["name"] == "spawn":
+			print(child["attributes"]["x"].to_int()) # Prints 4
+```
+
+**C#**
+```csharp
+[Export]
+public Xml Level { get; set; } // Accepts only XML files.
+
+public override void _Ready()
+{
+	// <level name="Cave"><spawn x="4"/></level>
+	var root = Level.Data.AsGodotDictionary();
+	GD.Print(root["attributes"].AsGodotDictionary()["name"]); // Prints Cave
+	foreach (var child in root["children"].AsGodotArray())
+	{
+		if (child.VariantType == Variant.Type.Dictionary && child.AsGodotDictionary()["name"].AsString() == "spawn")
+		{
+			GD.Print(child.AsGodotDictionary()["attributes"].AsGodotDictionary()["x"].AsString().ToInt()); // Prints 4
+		}
+	}
+}
+```
+
+## Guides
+
+- [Data File Inspector](Data-File-Inspector)
+- [Migrate From 0.3.2 To 0.3.3](Migrate-From-0.3.2-To-0.3.3)
+- [Text Serialization](Text-Serialization)
+- [XML](XML)

@@ -16,7 +16,8 @@ A menu that lists the windows of the running game. Guide: [Device Option Buttons
 1\. [Properties](#properties)<br>
 2\. [Methods](#methods)<br>
 3\. [Signals](#signals)<br>
-4\. [Descriptions](#descriptions)
+4\. [Descriptions](#descriptions)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Properties
@@ -44,3 +45,7 @@ A menu that lists the windows of the running game. Guide: [Device Option Buttons
 - `refresh()`: rebuilds the list; does nothing in the editor.
 
 C++ header: `scene/gui/window_option_button.h`. C#: `WindowOptionButton`.
+
+## Guides
+
+- [Device Option Buttons](Device-Option-Buttons)

@@ -15,26 +15,27 @@ Points and the connections between them, as drawn for a [PathGraph2D](Class-Path
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Methods](#methods)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [add_point](#add_point)<br>
-&emsp;5.2\. [are_points_connected](#are_points_connected)<br>
-&emsp;5.3\. [clear](#clear)<br>
-&emsp;5.4\. [connect_points](#connect_points)<br>
-&emsp;5.5\. [disconnect_points](#disconnect_points)<br>
-&emsp;5.6\. [get_point_connections](#get_point_connections)<br>
-&emsp;5.7\. [get_point_count](#get_point_count)<br>
-&emsp;5.8\. [get_point_ids](#get_point_ids)<br>
-&emsp;5.9\. [get_point_position](#get_point_position)<br>
-&emsp;5.10\. [get_point_weight_scale](#get_point_weight_scale)<br>
-&emsp;5.11\. [has_point](#has_point)<br>
-&emsp;5.12\. [is_point_disabled](#is_point_disabled)<br>
-&emsp;5.13\. [remove_point](#remove_point)<br>
-&emsp;5.14\. [set_point_disabled](#set_point_disabled)<br>
-&emsp;5.15\. [set_point_position](#set_point_position)<br>
-&emsp;5.16\. [set_point_weight_scale](#set_point_weight_scale)<br>
-6\. [Decisions](#decisions)
+3\. [Methods](#methods)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [add_point](#add_point)<br>
+&emsp;4.2\. [are_points_connected](#are_points_connected)<br>
+&emsp;4.3\. [clear](#clear)<br>
+&emsp;4.4\. [connect_points](#connect_points)<br>
+&emsp;4.5\. [disconnect_points](#disconnect_points)<br>
+&emsp;4.6\. [get_point_connections](#get_point_connections)<br>
+&emsp;4.7\. [get_point_count](#get_point_count)<br>
+&emsp;4.8\. [get_point_ids](#get_point_ids)<br>
+&emsp;4.9\. [get_point_position](#get_point_position)<br>
+&emsp;4.10\. [get_point_weight_scale](#get_point_weight_scale)<br>
+&emsp;4.11\. [has_point](#has_point)<br>
+&emsp;4.12\. [is_point_disabled](#is_point_disabled)<br>
+&emsp;4.13\. [remove_point](#remove_point)<br>
+&emsp;4.14\. [set_point_disabled](#set_point_disabled)<br>
+&emsp;4.15\. [set_point_position](#set_point_position)<br>
+&emsp;4.16\. [set_point_weight_scale](#set_point_weight_scale)<br>
+5\. [Decisions](#decisions)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -54,30 +55,6 @@ You draw it in the 2D view and rarely need its methods. Use them to build a grap
 - **Damaged file:** one error, and what is still valid loads.
 
 Every change emits `changed`. Change it from the main thread only. It works the same on all platforms and on the web.
-
-**GDScript**
-```gdscript
-var roads := WaypointGraph2D.new()
-var gate := roads.add_point(Vector2(96, 320))
-var bridge := roads.add_point(Vector2(480, 320))
-var ford := roads.add_point(Vector2(480, 480), 3.0)
-roads.connect_points(gate, bridge)
-roads.connect_points(gate, ford)
-```
-
-**C#**
-```csharp
-var roads = new WaypointGraph2D();
-long gate = roads.AddPoint(position: new Vector2(x: 96, y: 320));
-long bridge = roads.AddPoint(position: new Vector2(x: 480, y: 320));
-long ford = roads.AddPoint(position: new Vector2(x: 480, y: 480), weightScale: 3.0f);
-roads.ConnectPoints(id: gate, toId: bridge);
-roads.ConnectPoints(id: gate, toId: ford);
-```
-
-## Tutorials
-
-- [Free paths in 2D](Free-Paths-In-2D)
 
 ## Methods
 
@@ -192,3 +169,29 @@ Keep weights at 1.0 or more. With less, the search may miss the cheapest way, as
 | Why does `add_point()` give out the number? | With `AStar2D` you count yourself, and a wrong number replaces a point. (decided by the agent, 2026-12-19) | `var gate := roads.add_point(Vector2(96, 320))` |
 | Why no search here? | A search needs the closed points of the running game, and those belong to a node. (decided by the agent, 2026-12-19) | `$Roads.get_global_path(from, to)` |
 | Why no weight per connection? | `AStar2D` has none. Put a point on the slow road. (decided by the agent, 2026-12-19) | `roads.add_point(Vector2(480, 480), 3.0)` |
+
+## Example
+
+**GDScript**
+```gdscript
+var roads := WaypointGraph2D.new()
+var gate := roads.add_point(Vector2(96, 320))
+var bridge := roads.add_point(Vector2(480, 320))
+var ford := roads.add_point(Vector2(480, 480), 3.0)
+roads.connect_points(gate, bridge)
+roads.connect_points(gate, ford)
+```
+
+**C#**
+```csharp
+var roads = new WaypointGraph2D();
+long gate = roads.AddPoint(position: new Vector2(x: 96, y: 320));
+long bridge = roads.AddPoint(position: new Vector2(x: 480, y: 320));
+long ford = roads.AddPoint(position: new Vector2(x: 480, y: 480), weightScale: 3.0f);
+roads.ConnectPoints(id: gate, toId: bridge);
+roads.ConnectPoints(id: gate, toId: ford);
+```
+
+## Guides
+
+- [Free paths in 2D](Free-Paths-In-2D)

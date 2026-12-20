@@ -15,7 +15,7 @@ Reads YAML into objects, typed arrays and values.
 
 1\. [Description](#description)<br>
 2\. [Methods](#methods)<br>
-3\. [Method descriptions](#method-descriptions)<br>
+3\. [Method Descriptions](#method-descriptions)<br>
 &emsp;3.1\. [deserialize](#deserialize)<br>
 &emsp;3.2\. [deserialize_from_file](#deserialize_from_file)<br>
 &emsp;3.3\. [deserialize_from_file_into](#deserialize_from_file_into)<br>
@@ -26,7 +26,9 @@ Reads YAML into objects, typed arrays and values.
 &emsp;3.8\. [try_deserialize_from_file](#try_deserialize_from_file)<br>
 &emsp;3.9\. [try_deserialize_from_file_into](#try_deserialize_from_file_into)<br>
 &emsp;3.10\. [try_deserialize_into](#try_deserialize_into)<br>
-&emsp;3.11\. [try_load_layout](#try_load_layout)
+&emsp;3.11\. [try_load_layout](#try_load_layout)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -34,19 +36,6 @@ Reads YAML into objects, typed arrays and values.
 [YAMLDeserializer](Class-YAMLDeserializer) reads YAML text or a file with [YAMLReader](Class-YAMLReader) and builds the target with [DataMapper](Class-DataMapper). The file never names its type: the caller passes a class, a script or a typed target. Into a typed [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) of objects the records are built one by one. Only the first document of the file is read. Without a type the plain values come back, typed by `YAMLOptions.layout` or by the layout file next to the data.
 
 The `try_` forms return a [DataResult](Class-DataResult); an error has line and column (YAML syntax) or the variable path (mapping).
-
-
-**GDScript**
-```gdscript
-var entries: Array[Statistic] = []
-YAMLDeserializer.deserialize_from_file_into("user://statistics.yaml", entries)
-```
-
-**C#**
-```csharp
-var entries = new Godot.Collections.Array<Statistic>();
-YamlDeserializer.DeserializeFromFileInto("user://statistics.yaml", entries);
-```
 
 See [YAML](YAML).
 
@@ -66,7 +55,7 @@ See [YAML](YAML).
 | 0.3.3 | `DataResult` | [try_deserialize_into](#try_deserialize_into)(text: String, target: Variant, options: YAMLOptions = null) static |
 | 0.3.3 | `DataResult` | [try_load_layout](#try_load_layout)(data_path: String, table: String = "") static |
 
-## Method descriptions
+## Method Descriptions
 
 ### deserialize
 Reads `text`. `type` is a class name or script for the result, or `null` for plain values.
@@ -100,3 +89,21 @@ Like [deserialize_into](#deserialize_into), returns a [DataResult](Class-DataRes
 
 ### try_load_layout
 Like [load_layout](#load_layout); the value of the result is the [DataLayout](Class-DataLayout). A missing file is `ERR_FILE_NOT_FOUND`.
+
+## Example
+
+**GDScript**
+```gdscript
+var entries: Array[Statistic] = []
+YAMLDeserializer.deserialize_from_file_into("user://statistics.yaml", entries)
+```
+
+**C#**
+```csharp
+var entries = new Godot.Collections.Array<Statistic>();
+YamlDeserializer.DeserializeFromFileInto("user://statistics.yaml", entries);
+```
+
+## Guides
+
+- [Data tables](Data-Tables)

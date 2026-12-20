@@ -15,13 +15,15 @@ A YAML file as a resource, with its text and its first document.
 
 1\. [Description](#description)<br>
 2\. [Properties](#properties)<br>
-3\. [Property descriptions](#property-descriptions)<br>
+3\. [Property Descriptions](#property-descriptions)<br>
 &emsp;3.1\. [data](#data)<br>
 &emsp;3.2\. [text](#text)<br>
 4\. [What differs from the other formats](#what-differs-from-the-other-formats)<br>
 5\. [A file that does not load](#a-file-that-does-not-load)<br>
 6\. [Notes](#notes)<br>
-7\. [Measurements](#measurements)
+7\. [Measurements](#measurements)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -29,34 +31,6 @@ A YAML file as a resource, with its text and its first document.
 A `.yaml` or `.yml` file loads as a [YAML](Class-YAML) resource. `data` is the first document of the file: a `Dictionary`, an `Array` or a plain value.
 
 The file is read when it loads. `load("a.yaml") as YAML` is `null` for a file of another format. A field `@export var x: YAML` accepts only YAML files. The text is the truth and `data` is a view of it: they always match. Typed objects come from [YAMLDeserializer](Class-YAMLDeserializer); writing comes from [YAMLSerializer](Class-YAMLSerializer); large files from [YAMLReader](Class-YAMLReader). The members `get_text()`, `set_text()`, `load()`, `save()`, `get_error_message()`, `get_error_line()` and `get_error_column()` are those of [TextFile](Class-TextFile).
-
-**GDScript**
-```gdscript
-@export var units: YAML # Accepts only YAML files.
-
-func _ready():
-	print(units.data["items"][0]["name"]) # Prints knight
-
-	var values = units.data.duplicate(true)
-	values["items"][0]["hp"] = 120
-	YAMLSerializer.serialize_to_file("user://units.yaml", values)
-```
-
-**C#**
-```csharp
-[Export]
-public Yaml Units { get; set; } // Accepts only YAML files.
-
-public override void _Ready()
-{
-	var items = Units.Data.AsGodotDictionary()["items"].AsGodotArray();
-	GD.Print(items[0].AsGodotDictionary()["name"]); // Prints knight
-
-	var values = Units.Data.AsGodotDictionary().Duplicate(true);
-	values["items"].AsGodotArray()[0].AsGodotDictionary()["hp"] = 120;
-	YamlSerializer.SerializeToFile("user://units.yaml", values);
-}
-```
 
 **C++ (GDExtension)**
 ```cpp
@@ -76,7 +50,7 @@ if (file.is_valid()) {
 | 0.1.0 | `Variant` | [data](#data) | read-only |
 | 0.1.0 | `String` | [text](#text) | `""` |
 
-## Property descriptions
+## Property Descriptions
 
 ### data
 The first document of the file. It is read-only at every level and not stored. After a parse error, and without a text, it is `null`. For a copy that can be changed use `duplicate(true)`.
@@ -117,3 +91,40 @@ Windows 11, AMD Ryzen 9 9900X, editor build (`target=editor`, mono, no `dev_buil
 |---|---|---|
 | `load()` time | 410 ms (0.3.2 baseline) | 346 ms |
 | Memory after `load()` | 175 MB (baseline 164 MB plus the 10.5 MB of kept UTF-8 text) | 179 MB |
+
+## Example
+
+**GDScript**
+```gdscript
+@export var units: YAML # Accepts only YAML files.
+
+func _ready():
+	print(units.data["items"][0]["name"]) # Prints knight
+
+	var values = units.data.duplicate(true)
+	values["items"][0]["hp"] = 120
+	YAMLSerializer.serialize_to_file("user://units.yaml", values)
+```
+
+**C#**
+```csharp
+[Export]
+public Yaml Units { get; set; } // Accepts only YAML files.
+
+public override void _Ready()
+{
+	var items = Units.Data.AsGodotDictionary()["items"].AsGodotArray();
+	GD.Print(items[0].AsGodotDictionary()["name"]); // Prints knight
+
+	var values = Units.Data.AsGodotDictionary().Duplicate(true);
+	values["items"].AsGodotArray()[0].AsGodotDictionary()["hp"] = 120;
+	YamlSerializer.SerializeToFile("user://units.yaml", values);
+}
+```
+
+## Guides
+
+- [Data File Inspector](Data-File-Inspector)
+- [Migrate From 0.3.2 To 0.3.3](Migrate-From-0.3.2-To-0.3.3)
+- [Text Serialization](Text-Serialization)
+- [YAML](YAML)

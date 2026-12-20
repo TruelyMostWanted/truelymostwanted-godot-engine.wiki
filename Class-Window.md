@@ -9,12 +9,17 @@ Base class for all windows, dialogs, and popups.
 <!-- toc -->
 **Contents**
 
-1\. [Planned changes](#planned-changes)<br>
-&emsp;1.1\. [Responsibility](#responsibility)<br>
-&emsp;1.2\. [Decisions](#decisions)
+1\. [Guides](#guides)<br>
+2\. [Planned Changes](#planned-changes)<br>
+&emsp;2.1\. [Responsibility](#responsibility)<br>
+&emsp;2.2\. [Decisions](#decisions)
 <!-- /toc -->
 
-## Planned changes
+## Guides
+
+- No guide yet.
+
+## Planned Changes
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>

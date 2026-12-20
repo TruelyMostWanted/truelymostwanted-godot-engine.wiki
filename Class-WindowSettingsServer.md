@@ -14,63 +14,64 @@ Settings server for windows and display: mode, size, screen, V-Sync, content sca
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Signals](#signals)<br>
-&emsp;4.1\. [borderless_changed(enabled: `bool`)](#borderless_changedenabled-bool)<br>
-&emsp;4.2\. [content_scale_aspect_changed(aspect: `Window.ContentScaleAspect`)](#content_scale_aspect_changedaspect-windowcontentscaleaspect)<br>
-&emsp;4.3\. [content_scale_factor_changed(factor: `float`)](#content_scale_factor_changedfactor-float)<br>
-&emsp;4.4\. [content_scale_mode_changed(mode: `Window.ContentScaleMode`)](#content_scale_mode_changedmode-windowcontentscalemode)<br>
-&emsp;4.5\. [gpu_index_changed(index: `int`)](#gpu_index_changedindex-int)<br>
-&emsp;4.6\. [hdr_output_requested_changed(requested: `bool`)](#hdr_output_requested_changedrequested-bool)<br>
-&emsp;4.7\. [screen_changed(screen: `int`)](#screen_changedscreen-int)<br>
-&emsp;4.8\. [vsync_mode_changed(mode: `DisplayServer.VSyncMode`)](#vsync_mode_changedmode-displayservervsyncmode)<br>
-&emsp;4.9\. [window_mode_changed(mode: `DisplayServer.WindowMode`)](#window_mode_changedmode-displayserverwindowmode)<br>
-&emsp;4.10\. [window_size_changed(size: `Vector2i`)](#window_size_changedsize-vector2i)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [clear_window_state](#clear_window_state)<br>
-&emsp;5.2\. [get_command_line_options](#get_command_line_options)<br>
-&emsp;5.3\. [get_content_scale_aspect](#get_content_scale_aspect)<br>
-&emsp;5.4\. [get_content_scale_factor](#get_content_scale_factor)<br>
-&emsp;5.5\. [get_content_scale_mode](#get_content_scale_mode)<br>
-&emsp;5.6\. [get_content_scale_stretch](#get_content_scale_stretch)<br>
-&emsp;5.7\. [get_gpu_index](#get_gpu_index)<br>
-&emsp;5.8\. [get_gpu_name](#get_gpu_name)<br>
-&emsp;5.9\. [get_hdr_max_luminance](#get_hdr_max_luminance)<br>
-&emsp;5.10\. [get_hdr_reference_luminance](#get_hdr_reference_luminance)<br>
-&emsp;5.11\. [get_screen](#get_screen)<br>
-&emsp;5.12\. [get_vsync_mode](#get_vsync_mode)<br>
-&emsp;5.13\. [get_window_mode](#get_window_mode)<br>
-&emsp;5.14\. [get_window_position](#get_window_position)<br>
-&emsp;5.15\. [get_window_size](#get_window_size)<br>
-&emsp;5.16\. [has_window_state](#has_window_state)<br>
-&emsp;5.17\. [is_always_on_top](#is_always_on_top)<br>
-&emsp;5.18\. [is_borderless](#is_borderless)<br>
-&emsp;5.19\. [is_hdr_output_requested](#is_hdr_output_requested)<br>
-&emsp;5.20\. [is_transparent](#is_transparent)<br>
-&emsp;5.21\. [is_unresizable](#is_unresizable)<br>
-&emsp;5.22\. [is_window_centered](#is_window_centered)<br>
-&emsp;5.23\. [place_main_window](#place_main_window)<br>
-&emsp;5.24\. [restore_window_state](#restore_window_state)<br>
-&emsp;5.25\. [save_window_state](#save_window_state)<br>
-&emsp;5.26\. [set_always_on_top](#set_always_on_top)<br>
-&emsp;5.27\. [set_borderless](#set_borderless)<br>
-&emsp;5.28\. [set_content_scale_aspect](#set_content_scale_aspect)<br>
-&emsp;5.29\. [set_content_scale_factor](#set_content_scale_factor)<br>
-&emsp;5.30\. [set_content_scale_mode](#set_content_scale_mode)<br>
-&emsp;5.31\. [set_content_scale_stretch](#set_content_scale_stretch)<br>
-&emsp;5.32\. [set_gpu_index](#set_gpu_index)<br>
-&emsp;5.33\. [set_hdr_max_luminance](#set_hdr_max_luminance)<br>
-&emsp;5.34\. [set_hdr_output_requested](#set_hdr_output_requested)<br>
-&emsp;5.35\. [set_hdr_reference_luminance](#set_hdr_reference_luminance)<br>
-&emsp;5.36\. [set_screen](#set_screen)<br>
-&emsp;5.37\. [set_transparent](#set_transparent)<br>
-&emsp;5.38\. [set_unresizable](#set_unresizable)<br>
-&emsp;5.39\. [set_vsync_mode](#set_vsync_mode)<br>
-&emsp;5.40\. [set_window_centered](#set_window_centered)<br>
-&emsp;5.41\. [set_window_mode](#set_window_mode)<br>
-&emsp;5.42\. [set_window_position](#set_window_position)<br>
-&emsp;5.43\. [set_window_size](#set_window_size)
+2\. [Methods](#methods)<br>
+3\. [Signals](#signals)<br>
+&emsp;3.1\. [borderless_changed(enabled: `bool`)](#borderless_changedenabled-bool)<br>
+&emsp;3.2\. [content_scale_aspect_changed(aspect: `Window.ContentScaleAspect`)](#content_scale_aspect_changedaspect-windowcontentscaleaspect)<br>
+&emsp;3.3\. [content_scale_factor_changed(factor: `float`)](#content_scale_factor_changedfactor-float)<br>
+&emsp;3.4\. [content_scale_mode_changed(mode: `Window.ContentScaleMode`)](#content_scale_mode_changedmode-windowcontentscalemode)<br>
+&emsp;3.5\. [gpu_index_changed(index: `int`)](#gpu_index_changedindex-int)<br>
+&emsp;3.6\. [hdr_output_requested_changed(requested: `bool`)](#hdr_output_requested_changedrequested-bool)<br>
+&emsp;3.7\. [screen_changed(screen: `int`)](#screen_changedscreen-int)<br>
+&emsp;3.8\. [vsync_mode_changed(mode: `DisplayServer.VSyncMode`)](#vsync_mode_changedmode-displayservervsyncmode)<br>
+&emsp;3.9\. [window_mode_changed(mode: `DisplayServer.WindowMode`)](#window_mode_changedmode-displayserverwindowmode)<br>
+&emsp;3.10\. [window_size_changed(size: `Vector2i`)](#window_size_changedsize-vector2i)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [clear_window_state](#clear_window_state)<br>
+&emsp;4.2\. [get_command_line_options](#get_command_line_options)<br>
+&emsp;4.3\. [get_content_scale_aspect](#get_content_scale_aspect)<br>
+&emsp;4.4\. [get_content_scale_factor](#get_content_scale_factor)<br>
+&emsp;4.5\. [get_content_scale_mode](#get_content_scale_mode)<br>
+&emsp;4.6\. [get_content_scale_stretch](#get_content_scale_stretch)<br>
+&emsp;4.7\. [get_gpu_index](#get_gpu_index)<br>
+&emsp;4.8\. [get_gpu_name](#get_gpu_name)<br>
+&emsp;4.9\. [get_hdr_max_luminance](#get_hdr_max_luminance)<br>
+&emsp;4.10\. [get_hdr_reference_luminance](#get_hdr_reference_luminance)<br>
+&emsp;4.11\. [get_screen](#get_screen)<br>
+&emsp;4.12\. [get_vsync_mode](#get_vsync_mode)<br>
+&emsp;4.13\. [get_window_mode](#get_window_mode)<br>
+&emsp;4.14\. [get_window_position](#get_window_position)<br>
+&emsp;4.15\. [get_window_size](#get_window_size)<br>
+&emsp;4.16\. [has_window_state](#has_window_state)<br>
+&emsp;4.17\. [is_always_on_top](#is_always_on_top)<br>
+&emsp;4.18\. [is_borderless](#is_borderless)<br>
+&emsp;4.19\. [is_hdr_output_requested](#is_hdr_output_requested)<br>
+&emsp;4.20\. [is_transparent](#is_transparent)<br>
+&emsp;4.21\. [is_unresizable](#is_unresizable)<br>
+&emsp;4.22\. [is_window_centered](#is_window_centered)<br>
+&emsp;4.23\. [place_main_window](#place_main_window)<br>
+&emsp;4.24\. [restore_window_state](#restore_window_state)<br>
+&emsp;4.25\. [save_window_state](#save_window_state)<br>
+&emsp;4.26\. [set_always_on_top](#set_always_on_top)<br>
+&emsp;4.27\. [set_borderless](#set_borderless)<br>
+&emsp;4.28\. [set_content_scale_aspect](#set_content_scale_aspect)<br>
+&emsp;4.29\. [set_content_scale_factor](#set_content_scale_factor)<br>
+&emsp;4.30\. [set_content_scale_mode](#set_content_scale_mode)<br>
+&emsp;4.31\. [set_content_scale_stretch](#set_content_scale_stretch)<br>
+&emsp;4.32\. [set_gpu_index](#set_gpu_index)<br>
+&emsp;4.33\. [set_hdr_max_luminance](#set_hdr_max_luminance)<br>
+&emsp;4.34\. [set_hdr_output_requested](#set_hdr_output_requested)<br>
+&emsp;4.35\. [set_hdr_reference_luminance](#set_hdr_reference_luminance)<br>
+&emsp;4.36\. [set_screen](#set_screen)<br>
+&emsp;4.37\. [set_transparent](#set_transparent)<br>
+&emsp;4.38\. [set_unresizable](#set_unresizable)<br>
+&emsp;4.39\. [set_vsync_mode](#set_vsync_mode)<br>
+&emsp;4.40\. [set_window_centered](#set_window_centered)<br>
+&emsp;4.41\. [set_window_mode](#set_window_mode)<br>
+&emsp;4.42\. [set_window_position](#set_window_position)<br>
+&emsp;4.43\. [set_window_size](#set_window_size)<br>
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -87,39 +88,6 @@ Further windows (an inventory window, a second screen) are stored by node path i
 
 Without free windows (Android, iOS, Web, headless) the size, position, screen and window flags are stored but not applied; see [`SettingsServer.is_value_supported()`](Class-SettingsServer#is_value_supported). On the headless display server all values are kept by the domain and returned by [`SettingsServer.read_from_engine()`](Class-SettingsServer#read_from_engine).
 
-**GDScript**
-```gdscript
-func _on_fullscreen_toggled(toggled_on):
-	if toggled_on:
-		WindowSettingsServer.set_window_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
-	else:
-		WindowSettingsServer.set_window_mode(DisplayServer.WINDOW_MODE_WINDOWED)
-
-func _on_resolution_selected(size: Vector2i):
-	WindowSettingsServer.set_window_size(size)
-
-func _on_keep_pressed():
-	WindowSettingsServer.confirm_changes() # Saved now.
-```
-
-**C#**
-```csharp
-private void OnFullscreenToggled(bool toggledOn)
-{
-    WindowSettingsServer.SetWindowMode(toggledOn ? DisplayServer.WindowMode.Fullscreen : DisplayServer.WindowMode.Windowed);
-}
-
-private void OnResolutionSelected(Vector2I size)
-{
-    WindowSettingsServer.SetWindowSize(size);
-}
-
-private void OnKeepPressed()
-{
-    WindowSettingsServer.Singleton.ConfirmChanges(); // Saved now.
-}
-```
-
 **C++ (GDExtension)**
 ```cpp
 #include <godot_cpp/classes/window_settings_server.hpp>
@@ -129,11 +97,6 @@ window->set_window_mode(DisplayServer::WINDOW_MODE_FULLSCREEN);
 window->set_window_size(Vector2i(1920, 1080));
 window->confirm_changes(); // Keep the new mode and size; saved now.
 ```
-
-## Tutorials
-
-- [Guide: Window-Settings](Window-Settings)
-- [Guide: Settings-Servers](Settings-Servers)
 
 ## Methods
 
@@ -444,3 +407,43 @@ Sets [`WindowSettings.window_position`](Class-WindowSettings#window_position). P
 `void` **set_window_size**(size: `Vector2i`)
 
 Sets [`WindowSettings.window_size`](Class-WindowSettings#window_size). Size of the main window in windowed mode, in pixels. The default is `ProjectSettings.display/window/size/viewport_width` and `ProjectSettings.display/window/size/viewport_height` (or the window size overrides). The size is kept while the window is maximized or fullscreen and used again when it is windowed. It is limited to the usable area of the screen. Changes go through the confirmation (see [`SettingsServer.apply_with_confirmation()`](Class-SettingsServer#apply_with_confirmation)). The command line argument `--resolution` overrides it for the session.
+
+## Example
+
+**GDScript**
+```gdscript
+func _on_fullscreen_toggled(toggled_on):
+	if toggled_on:
+		WindowSettingsServer.set_window_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	else:
+		WindowSettingsServer.set_window_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+
+func _on_resolution_selected(size: Vector2i):
+	WindowSettingsServer.set_window_size(size)
+
+func _on_keep_pressed():
+	WindowSettingsServer.confirm_changes() # Saved now.
+```
+
+**C#**
+```csharp
+private void OnFullscreenToggled(bool toggledOn)
+{
+    WindowSettingsServer.SetWindowMode(toggledOn ? DisplayServer.WindowMode.Fullscreen : DisplayServer.WindowMode.Windowed);
+}
+
+private void OnResolutionSelected(Vector2I size)
+{
+    WindowSettingsServer.SetWindowSize(size);
+}
+
+private void OnKeepPressed()
+{
+    WindowSettingsServer.Singleton.ConfirmChanges(); // Saved now.
+}
+```
+
+## Guides
+
+- [Guide: Window-Settings](Window-Settings)
+- [Guide: Settings-Servers](Settings-Servers)

@@ -14,55 +14,56 @@ Settings server for OpenXR: foveation, render scale, refresh rate, performance l
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Signals](#signals)<br>
-&emsp;4.1\. [cpu_level_changed(level: `XRSettings.PerformanceLevel`)](#cpu_level_changedlevel-xrsettingsperformancelevel)<br>
-&emsp;4.2\. [display_refresh_rate_changed(rate: `float`)](#display_refresh_rate_changedrate-float)<br>
-&emsp;4.3\. [foveation_dynamic_changed(enabled: `bool`)](#foveation_dynamic_changedenabled-bool)<br>
-&emsp;4.4\. [foveation_level_changed(level: `XRSettings.FoveationLevel`)](#foveation_level_changedlevel-xrsettingsfoveationlevel)<br>
-&emsp;4.5\. [foveation_with_subsampled_images_changed(enabled: `bool`)](#foveation_with_subsampled_images_changedenabled-bool)<br>
-&emsp;4.6\. [gpu_level_changed(level: `XRSettings.PerformanceLevel`)](#gpu_level_changedlevel-xrsettingsperformancelevel)<br>
-&emsp;4.7\. [hand_tracking_enabled_changed(enabled: `bool`)](#hand_tracking_enabled_changedenabled-bool)<br>
-&emsp;4.8\. [left_hand_motion_range_changed(range: `XRSettings.HandMotionRange`)](#left_hand_motion_range_changedrange-xrsettingshandmotionrange)<br>
-&emsp;4.9\. [render_target_size_multiplier_changed(multiplier: `float`)](#render_target_size_multiplier_changedmultiplier-float)<br>
-&emsp;4.10\. [right_hand_motion_range_changed(range: `XRSettings.HandMotionRange`)](#right_hand_motion_range_changedrange-xrsettingshandmotionrange)<br>
-&emsp;4.11\. [vrs_min_radius_changed(radius: `float`)](#vrs_min_radius_changedradius-float)<br>
-&emsp;4.12\. [vrs_strength_changed(strength: `float`)](#vrs_strength_changedstrength-float)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [clear_interface_override](#clear_interface_override)<br>
-&emsp;5.2\. [get_available_display_refresh_rates](#get_available_display_refresh_rates)<br>
-&emsp;5.3\. [get_cpu_level](#get_cpu_level)<br>
-&emsp;5.4\. [get_deferred_setting_names](#get_deferred_setting_names)<br>
-&emsp;5.5\. [get_display_refresh_rate](#get_display_refresh_rate)<br>
-&emsp;5.6\. [get_foveation_level](#get_foveation_level)<br>
-&emsp;5.7\. [get_gpu_level](#get_gpu_level)<br>
-&emsp;5.8\. [get_interface](#get_interface)<br>
-&emsp;5.9\. [get_interface_name](#get_interface_name)<br>
-&emsp;5.10\. [get_left_hand_motion_range](#get_left_hand_motion_range)<br>
-&emsp;5.11\. [get_render_target_size_multiplier](#get_render_target_size_multiplier)<br>
-&emsp;5.12\. [get_right_hand_motion_range](#get_right_hand_motion_range)<br>
-&emsp;5.13\. [get_unsupported_setting_names](#get_unsupported_setting_names)<br>
-&emsp;5.14\. [get_vrs_min_radius](#get_vrs_min_radius)<br>
-&emsp;5.15\. [get_vrs_strength](#get_vrs_strength)<br>
-&emsp;5.16\. [is_foveation_dynamic](#is_foveation_dynamic)<br>
-&emsp;5.17\. [is_foveation_with_subsampled_images](#is_foveation_with_subsampled_images)<br>
-&emsp;5.18\. [is_hand_tracking_enabled](#is_hand_tracking_enabled)<br>
-&emsp;5.19\. [is_interface_ready](#is_interface_ready)<br>
-&emsp;5.20\. [is_session_running](#is_session_running)<br>
-&emsp;5.21\. [set_cpu_level](#set_cpu_level)<br>
-&emsp;5.22\. [set_display_refresh_rate](#set_display_refresh_rate)<br>
-&emsp;5.23\. [set_foveation_dynamic](#set_foveation_dynamic)<br>
-&emsp;5.24\. [set_foveation_level](#set_foveation_level)<br>
-&emsp;5.25\. [set_foveation_with_subsampled_images](#set_foveation_with_subsampled_images)<br>
-&emsp;5.26\. [set_gpu_level](#set_gpu_level)<br>
-&emsp;5.27\. [set_hand_tracking_enabled](#set_hand_tracking_enabled)<br>
-&emsp;5.28\. [set_interface_override](#set_interface_override)<br>
-&emsp;5.29\. [set_left_hand_motion_range](#set_left_hand_motion_range)<br>
-&emsp;5.30\. [set_render_target_size_multiplier](#set_render_target_size_multiplier)<br>
-&emsp;5.31\. [set_right_hand_motion_range](#set_right_hand_motion_range)<br>
-&emsp;5.32\. [set_vrs_min_radius](#set_vrs_min_radius)<br>
-&emsp;5.33\. [set_vrs_strength](#set_vrs_strength)
+2\. [Methods](#methods)<br>
+3\. [Signals](#signals)<br>
+&emsp;3.1\. [cpu_level_changed(level: `XRSettings.PerformanceLevel`)](#cpu_level_changedlevel-xrsettingsperformancelevel)<br>
+&emsp;3.2\. [display_refresh_rate_changed(rate: `float`)](#display_refresh_rate_changedrate-float)<br>
+&emsp;3.3\. [foveation_dynamic_changed(enabled: `bool`)](#foveation_dynamic_changedenabled-bool)<br>
+&emsp;3.4\. [foveation_level_changed(level: `XRSettings.FoveationLevel`)](#foveation_level_changedlevel-xrsettingsfoveationlevel)<br>
+&emsp;3.5\. [foveation_with_subsampled_images_changed(enabled: `bool`)](#foveation_with_subsampled_images_changedenabled-bool)<br>
+&emsp;3.6\. [gpu_level_changed(level: `XRSettings.PerformanceLevel`)](#gpu_level_changedlevel-xrsettingsperformancelevel)<br>
+&emsp;3.7\. [hand_tracking_enabled_changed(enabled: `bool`)](#hand_tracking_enabled_changedenabled-bool)<br>
+&emsp;3.8\. [left_hand_motion_range_changed(range: `XRSettings.HandMotionRange`)](#left_hand_motion_range_changedrange-xrsettingshandmotionrange)<br>
+&emsp;3.9\. [render_target_size_multiplier_changed(multiplier: `float`)](#render_target_size_multiplier_changedmultiplier-float)<br>
+&emsp;3.10\. [right_hand_motion_range_changed(range: `XRSettings.HandMotionRange`)](#right_hand_motion_range_changedrange-xrsettingshandmotionrange)<br>
+&emsp;3.11\. [vrs_min_radius_changed(radius: `float`)](#vrs_min_radius_changedradius-float)<br>
+&emsp;3.12\. [vrs_strength_changed(strength: `float`)](#vrs_strength_changedstrength-float)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [clear_interface_override](#clear_interface_override)<br>
+&emsp;4.2\. [get_available_display_refresh_rates](#get_available_display_refresh_rates)<br>
+&emsp;4.3\. [get_cpu_level](#get_cpu_level)<br>
+&emsp;4.4\. [get_deferred_setting_names](#get_deferred_setting_names)<br>
+&emsp;4.5\. [get_display_refresh_rate](#get_display_refresh_rate)<br>
+&emsp;4.6\. [get_foveation_level](#get_foveation_level)<br>
+&emsp;4.7\. [get_gpu_level](#get_gpu_level)<br>
+&emsp;4.8\. [get_interface](#get_interface)<br>
+&emsp;4.9\. [get_interface_name](#get_interface_name)<br>
+&emsp;4.10\. [get_left_hand_motion_range](#get_left_hand_motion_range)<br>
+&emsp;4.11\. [get_render_target_size_multiplier](#get_render_target_size_multiplier)<br>
+&emsp;4.12\. [get_right_hand_motion_range](#get_right_hand_motion_range)<br>
+&emsp;4.13\. [get_unsupported_setting_names](#get_unsupported_setting_names)<br>
+&emsp;4.14\. [get_vrs_min_radius](#get_vrs_min_radius)<br>
+&emsp;4.15\. [get_vrs_strength](#get_vrs_strength)<br>
+&emsp;4.16\. [is_foveation_dynamic](#is_foveation_dynamic)<br>
+&emsp;4.17\. [is_foveation_with_subsampled_images](#is_foveation_with_subsampled_images)<br>
+&emsp;4.18\. [is_hand_tracking_enabled](#is_hand_tracking_enabled)<br>
+&emsp;4.19\. [is_interface_ready](#is_interface_ready)<br>
+&emsp;4.20\. [is_session_running](#is_session_running)<br>
+&emsp;4.21\. [set_cpu_level](#set_cpu_level)<br>
+&emsp;4.22\. [set_display_refresh_rate](#set_display_refresh_rate)<br>
+&emsp;4.23\. [set_foveation_dynamic](#set_foveation_dynamic)<br>
+&emsp;4.24\. [set_foveation_level](#set_foveation_level)<br>
+&emsp;4.25\. [set_foveation_with_subsampled_images](#set_foveation_with_subsampled_images)<br>
+&emsp;4.26\. [set_gpu_level](#set_gpu_level)<br>
+&emsp;4.27\. [set_hand_tracking_enabled](#set_hand_tracking_enabled)<br>
+&emsp;4.28\. [set_interface_override](#set_interface_override)<br>
+&emsp;4.29\. [set_left_hand_motion_range](#set_left_hand_motion_range)<br>
+&emsp;4.30\. [set_render_target_size_multiplier](#set_render_target_size_multiplier)<br>
+&emsp;4.31\. [set_right_hand_motion_range](#set_right_hand_motion_range)<br>
+&emsp;4.32\. [set_vrs_min_radius](#set_vrs_min_radius)<br>
+&emsp;4.33\. [set_vrs_strength](#set_vrs_strength)<br>
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -76,37 +77,6 @@ Settings server for OpenXR: foveation, render scale, refresh rate, performance l
 **Changes during a session:** foveation level and dynamic foveation, render scale, refresh rate, variable rate shading, performance levels and motion ranges take effect at once. [`XRSettings.foveation_with_subsampled_images`](Class-XRSettings#foveation_with_subsampled_images) takes effect with the next session. [`XRSettings.hand_tracking_enabled`](Class-XRSettings#hand_tracking_enabled) is a game-side value: the hand tracking extension itself is switched by the project setting `xr/openxr/extensions/hand_tracking` at startup.
 
 The defaults are the project settings `xr/openxr/foveation_level`, `xr/openxr/foveation_dynamic` and `xr/openxr/foveation_with_subsampled_images` and the runtime defaults for the other values. The domain is applied in `SettingsServer.APPLY_PHASE_SCENE`. Values out of range are clamped with a warning.
-
-**GDScript**
-```gdscript
-func _ready():
-	var xr_settings = Engine.get_singleton("XRSettingsServer")
-	$Menu/RenderScale.value = xr_settings.get_render_target_size_multiplier()
-	# Hide what the runtime can't do.
-	for setting_name in xr_settings.get_unsupported_setting_names():
-		$Menu.get_node(setting_name.to_pascal_case()).hide()
-
-func _on_foveation_item_selected(index):
-	Engine.get_singleton("XRSettingsServer").set_foveation_level(index)
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    GetNode<HSlider>("Menu/RenderScale").Value = XRSettingsServer.GetRenderTargetSizeMultiplier();
-    // Hide what the runtime can't do.
-    foreach (string settingName in XRSettingsServer.GetUnsupportedSettingNames())
-    {
-        GetNode<Control>("Menu").GetNode<Control>(settingName.ToPascalCase()).Hide();
-    }
-}
-
-private void OnFoveationItemSelected(long index)
-{
-    XRSettingsServer.SetFoveationLevel((XRSettings.FoveationLevel)index);
-}
-```
 
 **Note:** This class only exists when the engine is built with the `openxr` module (Windows, Linux, macOS, Android). It is missing in the Web export (WebXR is a different interface), on iOS and with `disable_xr=yes`: check `Engine.has_singleton("XRSettingsServer")`.
 
@@ -123,11 +93,6 @@ if (Engine::get_singleton()->has_singleton("XRSettingsServer")) {
 	PackedStringArray unsupported = xr_settings->get_unsupported_setting_names();
 }
 ```
-
-## Tutorials
-
-- [Guide: XR-Settings](XR-Settings)
-- [Guide: Settings-Servers](Settings-Servers)
 
 ## Methods
 
@@ -387,3 +352,41 @@ Sets [`XRSettings.vrs_min_radius`](Class-XRSettings#vrs_min_radius) (validated; 
 `void` **set_vrs_strength**(strength: `float`)
 
 Sets [`XRSettings.vrs_strength`](Class-XRSettings#vrs_strength) (validated; applied at once in `SettingsServer.APPLY_MODE_IMMEDIATE`, or by [`SettingsServer.apply()`](Class-SettingsServer#apply)).
+
+## Example
+
+**GDScript**
+```gdscript
+func _ready():
+	var xr_settings = Engine.get_singleton("XRSettingsServer")
+	$Menu/RenderScale.value = xr_settings.get_render_target_size_multiplier()
+	# Hide what the runtime can't do.
+	for setting_name in xr_settings.get_unsupported_setting_names():
+		$Menu.get_node(setting_name.to_pascal_case()).hide()
+
+func _on_foveation_item_selected(index):
+	Engine.get_singleton("XRSettingsServer").set_foveation_level(index)
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    GetNode<HSlider>("Menu/RenderScale").Value = XRSettingsServer.GetRenderTargetSizeMultiplier();
+    // Hide what the runtime can't do.
+    foreach (string settingName in XRSettingsServer.GetUnsupportedSettingNames())
+    {
+        GetNode<Control>("Menu").GetNode<Control>(settingName.ToPascalCase()).Hide();
+    }
+}
+
+private void OnFoveationItemSelected(long index)
+{
+    XRSettingsServer.SetFoveationLevel((XRSettings.FoveationLevel)index);
+}
+```
+
+## Guides
+
+- [Guide: XR-Settings](XR-Settings)
+- [Guide: Settings-Servers](Settings-Servers)

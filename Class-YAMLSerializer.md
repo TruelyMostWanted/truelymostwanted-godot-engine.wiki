@@ -15,7 +15,7 @@ Writes objects, typed arrays and values as YAML.
 
 1\. [Description](#description)<br>
 2\. [Methods](#methods)<br>
-3\. [Method descriptions](#method-descriptions)<br>
+3\. [Method Descriptions](#method-descriptions)<br>
 &emsp;3.1\. [get_layout_path](#get_layout_path)<br>
 &emsp;3.2\. [request_serialize_to_file](#request_serialize_to_file)<br>
 &emsp;3.3\. [save_layout](#save_layout)<br>
@@ -23,7 +23,9 @@ Writes objects, typed arrays and values as YAML.
 &emsp;3.5\. [serialize_to_file](#serialize_to_file)<br>
 &emsp;3.6\. [try_save_layout](#try_save_layout)<br>
 &emsp;3.7\. [try_serialize](#try_serialize)<br>
-&emsp;3.8\. [try_serialize_to_file](#try_serialize_to_file)
+&emsp;3.8\. [try_serialize_to_file](#try_serialize_to_file)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -31,19 +33,6 @@ Writes objects, typed arrays and values as YAML.
 [YAMLSerializer](Class-YAMLSerializer) maps a value to plain values with [DataMapper](Class-DataMapper) and writes them with [YAMLWriter](Class-YAMLWriter). No type marker is written: the caller names the type when reading. Keys keep the order of the variables of the class.
 
 The `try_` forms return a [DataResult](Class-DataResult) with line and variable of an error instead of printing it. The `request_` form returns a started [LoadRequest](Class-LoadRequest) that works in slices of the frame on the main thread; its `LoadRequest.get_result` holds the [DataResult](Class-DataResult).
-
-
-**GDScript**
-```gdscript
-var text := YAMLSerializer.serialize(statistics)
-YAMLSerializer.serialize_to_file("user://statistics.yaml", statistics)
-```
-
-**C#**
-```csharp
-string text = YamlSerializer.Serialize(statistics);
-YamlSerializer.SerializeToFile("user://statistics.yaml", statistics);
-```
 
 See [YAML](YAML).
 
@@ -60,7 +49,7 @@ See [YAML](YAML).
 | 0.3.3 | `DataResult` | [try_serialize](#try_serialize)(value: Variant, options: YAMLOptions = null) static |
 | 0.3.3 | `DataResult` | [try_serialize_to_file](#try_serialize_to_file)(path: String, value: Variant, options: YAMLOptions = null) static |
 
-## Method descriptions
+## Method Descriptions
 
 ### get_layout_path
 Returns the path of the layout file of a data file: `items.yaml` gives `items_data_layout.yaml`; with a table `items.objectives_data_layout.yaml`.
@@ -85,3 +74,21 @@ Like [serialize](#serialize); the value of the result is the text.
 
 ### try_serialize_to_file
 Like [serialize_to_file](#serialize_to_file), returns a [DataResult](Class-DataResult).
+
+## Example
+
+**GDScript**
+```gdscript
+var text := YAMLSerializer.serialize(statistics)
+YAMLSerializer.serialize_to_file("user://statistics.yaml", statistics)
+```
+
+**C#**
+```csharp
+string text = YamlSerializer.Serialize(statistics);
+YamlSerializer.SerializeToFile("user://statistics.yaml", statistics);
+```
+
+## Guides
+
+- [Data tables](Data-Tables)

@@ -14,25 +14,25 @@ Settings resource of [XRSettingsServer](Class-XRSettingsServer): OpenXR foveatio
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Enumerations](#enumerations)<br>
-&emsp;4.1\. [enum FoveationLevel](#enum-foveationlevel)<br>
-&emsp;4.2\. [enum PerformanceLevel](#enum-performancelevel)<br>
-&emsp;4.3\. [enum HandMotionRange](#enum-handmotionrange)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [cpu_level](#cpu_level)<br>
-&emsp;5.2\. [display_refresh_rate](#display_refresh_rate)<br>
-&emsp;5.3\. [foveation_dynamic](#foveation_dynamic)<br>
-&emsp;5.4\. [foveation_level](#foveation_level)<br>
-&emsp;5.5\. [foveation_with_subsampled_images](#foveation_with_subsampled_images)<br>
-&emsp;5.6\. [gpu_level](#gpu_level)<br>
-&emsp;5.7\. [hand_tracking_enabled](#hand_tracking_enabled)<br>
-&emsp;5.8\. [left_hand_motion_range](#left_hand_motion_range)<br>
-&emsp;5.9\. [render_target_size_multiplier](#render_target_size_multiplier)<br>
-&emsp;5.10\. [right_hand_motion_range](#right_hand_motion_range)<br>
-&emsp;5.11\. [vrs_min_radius](#vrs_min_radius)<br>
-&emsp;5.12\. [vrs_strength](#vrs_strength)
+2\. [Properties](#properties)<br>
+3\. [Enumerations](#enumerations)<br>
+&emsp;3.1\. [enum FoveationLevel](#enum-foveationlevel)<br>
+&emsp;3.2\. [enum PerformanceLevel](#enum-performancelevel)<br>
+&emsp;3.3\. [enum HandMotionRange](#enum-handmotionrange)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [cpu_level](#cpu_level)<br>
+&emsp;4.2\. [display_refresh_rate](#display_refresh_rate)<br>
+&emsp;4.3\. [foveation_dynamic](#foveation_dynamic)<br>
+&emsp;4.4\. [foveation_level](#foveation_level)<br>
+&emsp;4.5\. [foveation_with_subsampled_images](#foveation_with_subsampled_images)<br>
+&emsp;4.6\. [gpu_level](#gpu_level)<br>
+&emsp;4.7\. [hand_tracking_enabled](#hand_tracking_enabled)<br>
+&emsp;4.8\. [left_hand_motion_range](#left_hand_motion_range)<br>
+&emsp;4.9\. [render_target_size_multiplier](#render_target_size_multiplier)<br>
+&emsp;4.10\. [right_hand_motion_range](#right_hand_motion_range)<br>
+&emsp;4.11\. [vrs_min_radius](#vrs_min_radius)<br>
+&emsp;4.12\. [vrs_strength](#vrs_strength)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -55,11 +55,6 @@ Ref<XRSettings> applied = XRSettingsServer::get_singleton()->get_applied_setting
 float render_scale = applied->get_render_target_size_multiplier();
 XRSettings::FoveationLevel foveation = applied->get_foveation_level();
 ```
-
-## Tutorials
-
-- [Guide: XR-Settings](XR-Settings)
-- [Guide: Settings-Servers](Settings-Servers)
 
 ## Properties
 
@@ -191,3 +186,8 @@ The radius in percent of the view in which variable rate shading keeps the full 
 - `float get_vrs_strength()`
 
 How fast the shading rate falls off outside `vrs_min_radius`, pushed to `OpenXRInterface.vrs_strength`. Valid range: `0.1` to `10`. Takes effect at once.
+
+## Guides
+
+- [Guide: XR-Settings](XR-Settings)
+- [Guide: Settings-Servers](Settings-Servers)

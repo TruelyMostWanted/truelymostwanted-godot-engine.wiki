@@ -15,8 +15,10 @@ Reads a YAML file record by record. Guide: [YAML](YAML).
 
 1\. [Description](#description)<br>
 2\. [Methods](#methods)<br>
-3\. [Method descriptions](#method-descriptions)<br>
-4\. [Measurements](#measurements)
+3\. [Method Descriptions](#method-descriptions)<br>
+4\. [Measurements](#measurements)<br>
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -26,22 +28,6 @@ Reads a YAML file record by record. Guide: [YAML](YAML).
 - Tags are ignored, one warning per tag. Anchors and aliases are read; an alias is a copy. Merge keys `<<` are read.
 - `open()` always returns a reader. After a failed open, `is_open()` is `false` and `get_result()` holds the error.
 - After an error, `read_record()` returns `null` and `is_eof()` is `true`.
-
-```gdscript
-var reader := YAMLReader.open("user://statistics.yaml")
-while not reader.is_eof():
-	var record: Dictionary = reader.read_record()
-reader.close()
-```
-
-```csharp
-var reader = YamlReader.Open("user://statistics.yaml");
-while (!reader.IsEof())
-{
-    var record = (Godot.Collections.Dictionary)reader.ReadRecord();
-}
-reader.Close();
-```
 
 ```cpp
 Ref<YAMLReader> reader = YAMLReader::open("user://statistics.yaml");
@@ -65,7 +51,7 @@ reader->close();
 | 0.3.0 | `Variant` | `read_record()` |
 | 0.3.0 | `Array` | `read_records()` |
 
-## Method descriptions
+## Method Descriptions
 
 - `open(path, options)`: `null` options use the Project Settings.
 - `get_line()`: 1-based line of the last error, `0` without one.
@@ -77,3 +63,28 @@ reader->close();
 ## Measurements
 
 Not measured yet: the baseline comes first.
+
+## Example
+
+**GDScript**
+```gdscript
+var reader := YAMLReader.open("user://statistics.yaml")
+while not reader.is_eof():
+	var record: Dictionary = reader.read_record()
+reader.close()
+```
+
+**C#**
+```csharp
+var reader = YamlReader.Open("user://statistics.yaml");
+while (!reader.IsEof())
+{
+    var record = (Godot.Collections.Dictionary)reader.ReadRecord();
+}
+reader.Close();
+```
+
+## Guides
+
+- [Binary table format](Binary-Table-Format)
+- [Large data tables](Large-Data-Tables)

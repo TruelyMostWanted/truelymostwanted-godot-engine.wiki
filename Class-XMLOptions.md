@@ -16,34 +16,22 @@ Settings of one XML call.
 1\. [Description](#description)<br>
 2\. [Properties](#properties)<br>
 3\. [Methods](#methods)<br>
-4\. [Property descriptions](#property-descriptions)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
 &emsp;4.1\. [build_on_worker](#build_on_worker)<br>
 &emsp;4.2\. [indent](#indent)<br>
 &emsp;4.3\. [layout](#layout)<br>
 &emsp;4.4\. [mapping](#mapping)<br>
 &emsp;4.5\. [name](#name)<br>
 &emsp;4.6\. [record_name](#record_name)<br>
-5\. [Method descriptions](#method-descriptions)<br>
-&emsp;5.1\. [create_from_project_settings](#create_from_project_settings)
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [create_from_project_settings](#create_from_project_settings)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
 [XMLOptions](Class-XMLOptions) holds the settings of one XML call: the `indent`, the name of the top element (`name`) and of the entries (`record_name`), the `layout` that types plain text and the `mapping` of objects to values. `XMLOptions.new()` has the defaults of the engine, the same in every project. [create_from_project_settings](#create_from_project_settings) gives the values of the Project Settings `data_files/xml/...` and `data_files/mapping/...`; a call without options uses these. See [XML](XML).
-
-**GDScript**
-```gdscript
-var options = XMLOptions.new()
-options.name = "items"
-XMLSerializer.serialize_to_file("user://items.xml", items, options)
-```
-
-**C#**
-```csharp
-var options = new XmlOptions();
-options.Name = "items";
-XmlSerializer.SerializeToFile("user://items.xml", items, options);
-```
 
 ## Properties
 
@@ -62,7 +50,7 @@ XmlSerializer.SerializeToFile("user://items.xml", items, options);
 |---|---|---|
 | 0.3.3 | `XMLOptions` | [create_from_project_settings](#create_from_project_settings)() static |
 
-## Property descriptions
+## Property Descriptions
 
 ### build_on_worker
 If `true`, a `request_` call also builds the objects on the worker thread. `Node` targets are always built on the main thread. Ignored without threads (Web).
@@ -82,7 +70,27 @@ The name of the top element. Empty: the file name when it is an XML name, else `
 ### record_name
 The name of every list entry element, at the top and nested. Empty or no XML name: an error is printed and the value is refused. A read ignores the names of the entries.
 
-## Method descriptions
+## Method Descriptions
 
 ### create_from_project_settings
 Returns options with the values of the Project Settings under `data_files/xml/` and `data_files/mapping/`.
+
+## Example
+
+**GDScript**
+```gdscript
+var options = XMLOptions.new()
+options.name = "items"
+XMLSerializer.serialize_to_file("user://items.xml", items, options)
+```
+
+**C#**
+```csharp
+var options = new XmlOptions();
+options.Name = "items";
+XmlSerializer.SerializeToFile("user://items.xml", items, options);
+```
+
+## Guides
+
+- No guide yet.

@@ -14,29 +14,30 @@ Settings resource for windows and display: mode, size, screen, V-Sync, content s
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Property Descriptions](#property-descriptions)<br>
-&emsp;4.1\. [always_on_top](#always_on_top)<br>
-&emsp;4.2\. [borderless](#borderless)<br>
-&emsp;4.3\. [content_scale_aspect](#content_scale_aspect)<br>
-&emsp;4.4\. [content_scale_factor](#content_scale_factor)<br>
-&emsp;4.5\. [content_scale_mode](#content_scale_mode)<br>
-&emsp;4.6\. [content_scale_stretch](#content_scale_stretch)<br>
-&emsp;4.7\. [gpu_index](#gpu_index)<br>
-&emsp;4.8\. [gpu_name](#gpu_name)<br>
-&emsp;4.9\. [hdr_max_luminance](#hdr_max_luminance)<br>
-&emsp;4.10\. [hdr_output_requested](#hdr_output_requested)<br>
-&emsp;4.11\. [hdr_reference_luminance](#hdr_reference_luminance)<br>
-&emsp;4.12\. [screen](#screen)<br>
-&emsp;4.13\. [transparent](#transparent)<br>
-&emsp;4.14\. [unresizable](#unresizable)<br>
-&emsp;4.15\. [vsync_mode](#vsync_mode)<br>
-&emsp;4.16\. [window_centered](#window_centered)<br>
-&emsp;4.17\. [window_mode](#window_mode)<br>
-&emsp;4.18\. [window_position](#window_position)<br>
-&emsp;4.19\. [window_size](#window_size)<br>
-&emsp;4.20\. [window_states](#window_states)
+2\. [Properties](#properties)<br>
+3\. [Property Descriptions](#property-descriptions)<br>
+&emsp;3.1\. [always_on_top](#always_on_top)<br>
+&emsp;3.2\. [borderless](#borderless)<br>
+&emsp;3.3\. [content_scale_aspect](#content_scale_aspect)<br>
+&emsp;3.4\. [content_scale_factor](#content_scale_factor)<br>
+&emsp;3.5\. [content_scale_mode](#content_scale_mode)<br>
+&emsp;3.6\. [content_scale_stretch](#content_scale_stretch)<br>
+&emsp;3.7\. [gpu_index](#gpu_index)<br>
+&emsp;3.8\. [gpu_name](#gpu_name)<br>
+&emsp;3.9\. [hdr_max_luminance](#hdr_max_luminance)<br>
+&emsp;3.10\. [hdr_output_requested](#hdr_output_requested)<br>
+&emsp;3.11\. [hdr_reference_luminance](#hdr_reference_luminance)<br>
+&emsp;3.12\. [screen](#screen)<br>
+&emsp;3.13\. [transparent](#transparent)<br>
+&emsp;3.14\. [unresizable](#unresizable)<br>
+&emsp;3.15\. [vsync_mode](#vsync_mode)<br>
+&emsp;3.16\. [window_centered](#window_centered)<br>
+&emsp;3.17\. [window_mode](#window_mode)<br>
+&emsp;3.18\. [window_position](#window_position)<br>
+&emsp;3.19\. [window_size](#window_size)<br>
+&emsp;3.20\. [window_states](#window_states)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -47,18 +48,6 @@ Each property is one stored value; its default is the project setting it replace
 
 A `WindowSettings` resource saved in `res://` and named in the project setting `settings/window/defaults` replaces the defaults, so a game can ship its own (for example fullscreen on the first start). Edit it in the Inspector like any resource.
 
-**GDScript**
-```gdscript
-var applied: WindowSettings = WindowSettingsServer.get_applied_settings()
-print("Mode: ", applied.window_mode, ", size: ", applied.window_size)
-```
-
-**C#**
-```csharp
-var applied = (WindowSettings)WindowSettingsServer.Singleton.GetAppliedSettings();
-GD.Print("Mode: ", applied.WindowMode, ", size: ", applied.WindowSize);
-```
-
 **C++ (GDExtension)**
 ```cpp
 #include <godot_cpp/classes/window_settings.hpp>
@@ -67,11 +56,6 @@ GD.Print("Mode: ", applied.WindowMode, ", size: ", applied.WindowSize);
 Ref<WindowSettings> applied = WindowSettingsServer::get_singleton()->get_applied_settings();
 UtilityFunctions::print("Mode: ", applied->get_window_mode(), ", size: ", applied->get_window_size());
 ```
-
-## Tutorials
-
-- [Guide: Window-Settings](Window-Settings)
-- [Guide: Settings-Servers](Settings-Servers)
 
 ## Properties
 
@@ -239,3 +223,22 @@ Size of the main window in windowed mode, in pixels. The default is `ProjectSett
 - `Dictionary get_window_states()`
 
 The stored states of further windows, keyed by node path (or by a key of the game). Each value is a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) with `mode` (`Window.Mode`), `size` and `position` ([Vector2i](https://docs.godotengine.org/en/stable/classes/class_vector2i.html)) and, for windows that are not embedded, `screen` (the position is then relative to that screen). Use [`WindowSettingsServer.save_window_state()`](Class-WindowSettingsServer#save_window_state) and [`WindowSettingsServer.restore_window_state()`](Class-WindowSettingsServer#restore_window_state) instead of changing it directly.
+
+## Example
+
+**GDScript**
+```gdscript
+var applied: WindowSettings = WindowSettingsServer.get_applied_settings()
+print("Mode: ", applied.window_mode, ", size: ", applied.window_size)
+```
+
+**C#**
+```csharp
+var applied = (WindowSettings)WindowSettingsServer.Singleton.GetAppliedSettings();
+GD.Print("Mode: ", applied.WindowMode, ", size: ", applied.WindowSize);
+```
+
+## Guides
+
+- [Guide: Window-Settings](Window-Settings)
+- [Guide: Settings-Servers](Settings-Servers)
