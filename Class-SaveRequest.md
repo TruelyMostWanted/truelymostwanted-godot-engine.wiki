@@ -37,19 +37,19 @@ The resource is serialized on the calling thread. A worker compresses the bytes 
 
 ## Properties
 
-| Type | Name |
-|---|---|
-| `int` | `flags` |
-| `String` | `path` |
-| `float` | `progress` |
-| `ResourceSaveResult` | `result` |
-| `int` | `state` |
+| Version | Type | Name |
+|---|---|---|
+| 0.3.0 | `int` | `flags` |
+| 0.3.0 | `String` | `path` |
+| 0.3.0 | `float` | `progress` |
+| 0.3.0 | `ResourceSaveResult` | `result` |
+| 0.3.0 | `int` | `state` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [cancel](#cancel)() |
+| Version | Return | Signature |
+|---|---|---|
+| 0.3.0 | `void` | [cancel](#cancel)() |
 
 ## Signals
 
@@ -61,12 +61,12 @@ The resource is serialized on the calling thread. A worker compresses the bytes 
 
 ### enum State
 
-| Constant | Value | Description |
-|---|---|---|
-| `STATE_RUNNING` | 0 | The save waits or runs. |
-| `STATE_FINISHED` | 1 | The file was written and replaced the target. |
-| `STATE_FAILED` | 2 | The save failed; see `result`. |
-| `STATE_CANCELED` | 3 | Canceled with `cancel()` or replaced by a newer save to the same path. The target is unchanged. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.3.0 | `STATE_RUNNING` | 0 | The save waits or runs. |
+| 0.3.0 | `STATE_FINISHED` | 1 | The file was written and replaced the target. |
+| 0.3.0 | `STATE_FAILED` | 2 | The save failed; see `result`. |
+| 0.3.0 | `STATE_CANCELED` | 3 | Canceled with `cancel()` or replaced by a newer save to the same path. The target is unchanged. |
 
 ## Property descriptions
 

@@ -21,16 +21,16 @@ A menu that lists the screens with their size and refresh rate. Guide: [Device O
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| bool | `apply_to_settings` | `false` |
-| int | `screen` | `-2` (`DisplayServer.SCREEN_PRIMARY`) |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.1 | bool | `apply_to_settings` | `false` |
+| 0.3.1 | int | `screen` | `-2` (`DisplayServer.SCREEN_PRIMARY`) |
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| void | `refresh()` |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.1 | void | `refresh()` |
 
 ## Signals
 

@@ -30,21 +30,21 @@ A set of `Statistic` definitions of a game, loaded into `StatisticsServer`. See 
 
 ## Properties
 
-| Type | Name | Default | Description |
-|---|---|---|---|
-| `StringName` | `id` | `&""` | The id of the resource, unique among the loaded ones, and the prefix of its entries. Empty: no prefix. |
-| `int` | `priority` | `0` | On the same full id the resource with the higher priority wins; on equal priority the later loaded one. |
-| `Statistic[]` | `entries` | `[]` | The Statistics of this resource. |
+| Version | Type | Name | Default | Description |
+|---|---|---|---|---|
+| 0.3.0 | `StringName` | `id` | `&""` | The id of the resource, unique among the loaded ones, and the prefix of its entries. Empty: no prefix. |
+| 0.3.0 | `int` | `priority` | `0` | On the same full id the resource with the higher priority wins; on equal priority the later loaded one. |
+| 0.3.0 | `Statistic[]` | `entries` | `[]` | The Statistics of this resource. |
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| `StringName` | `get_prefixed_id(local_id: StringName) const` |
-| `Error` | `parse_json(text: String)` |
-| `Error` | `set_from_data_table(table: DataTable)` |
-| `DataTable` | `to_data_table() const` |
-| `String` | `to_json() const` |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.0 | `StringName` | `get_prefixed_id(local_id: StringName) const` |
+| 0.3.0 | `Error` | `parse_json(text: String)` |
+| 0.3.0 | `Error` | `set_from_data_table(table: DataTable)` |
+| 0.3.0 | `DataTable` | `to_data_table() const` |
+| 0.3.0 | `String` | `to_json() const` |
 
 - `get_prefixed_id`: returns `local_id` with the prefix `id`, or `local_id` itself if `id` is empty.
 - `parse_json`: fills the resource from the JSON text of a `statistics.json`: `id`, `priority` and `entries`. Returns `ERR_PARSE_ERROR` for text that is no JSON object.

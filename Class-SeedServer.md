@@ -94,31 +94,31 @@ seeds->set_state(state);
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `int` | [global_seed](#global_seed) |  |
-| `bool` | [seed_global_functions](#seed_global_functions) |  |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `int` | [global_seed](#global_seed) |  |
+| 0.1.0 | `bool` | [seed_global_functions](#seed_global_functions) |  |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [clear](#clear)() |
-| `int` | [get_derived_seed](#get_derived_seed)(name: `String`) const |
-| `Resource` | [get_noise](#get_noise)(name: `String`) |
-| `PackedStringArray` | [get_noise_names](#get_noise_names)() const |
-| `RandomNumberGenerator` | [get_rng](#get_rng)(name: `String`) |
-| `PackedStringArray` | [get_rng_names](#get_rng_names)() const |
-| `int` | [get_seed_from_text](#get_seed_from_text)(text: `String`) const |
-| `Dictionary` | [get_state](#get_state)() const |
-| `bool` | [has_noise](#has_noise)(name: `String`) const |
-| `bool` | [has_rng](#has_rng)(name: `String`) const |
-| `int` | [randomize_seed](#randomize_seed)() |
-| `void` | [register_noise](#register_noise)(name: `String`, noise: `Resource`) |
-| `void` | [remove_rng](#remove_rng)(name: `String`) |
-| `int` | [set_seed_from_text](#set_seed_from_text)(text: `String`) |
-| `void` | [set_state](#set_state)(state: `Dictionary`) |
-| `void` | [unregister_noise](#unregister_noise)(name: `String`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `void` | [clear](#clear)() |
+| 0.1.0 | `int` | [get_derived_seed](#get_derived_seed)(name: `String`) const |
+| 0.1.0 | `Resource` | [get_noise](#get_noise)(name: `String`) |
+| 0.1.0 | `PackedStringArray` | [get_noise_names](#get_noise_names)() const |
+| 0.1.0 | `RandomNumberGenerator` | [get_rng](#get_rng)(name: `String`) |
+| 0.1.0 | `PackedStringArray` | [get_rng_names](#get_rng_names)() const |
+| 0.1.0 | `int` | [get_seed_from_text](#get_seed_from_text)(text: `String`) const |
+| 0.1.0 | `Dictionary` | [get_state](#get_state)() const |
+| 0.1.0 | `bool` | [has_noise](#has_noise)(name: `String`) const |
+| 0.1.0 | `bool` | [has_rng](#has_rng)(name: `String`) const |
+| 0.1.0 | `int` | [randomize_seed](#randomize_seed)() |
+| 0.1.0 | `void` | [register_noise](#register_noise)(name: `String`, noise: `Resource`) |
+| 0.1.0 | `void` | [remove_rng](#remove_rng)(name: `String`) |
+| 0.1.0 | `int` | [set_seed_from_text](#set_seed_from_text)(text: `String`) |
+| 0.1.0 | `void` | [set_state](#set_state)(state: `Dictionary`) |
+| 0.1.0 | `void` | [unregister_noise](#unregister_noise)(name: `String`) |
 
 ## Signals
 

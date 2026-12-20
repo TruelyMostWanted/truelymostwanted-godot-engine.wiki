@@ -34,36 +34,36 @@ Engine singleton that holds, changes and saves the values of the statistics of t
 
 ## Properties
 
-| Type | Name | Default | Description |
-|---|---|---|---|
-| `String` | `save_path` | `""` | Save file. Empty uses `analytics/statistics/values`. Web: must start with `user://`. |
+| Version | Type | Name | Default | Description |
+|---|---|---|---|---|
+| 0.3.0 | `String` | `save_path` | `""` | Save file. Empty uses `analytics/statistics/values`. Web: must start with `user://`. |
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| `Error` | `add_statistics(statistics: Statistics)` |
-| `Error` | `load_statistics(path: String)` |
-| `Error` | `unload_statistics(id: StringName)` |
-| `bool` | `has_statistics(id: StringName) const` |
-| `Statistics` | `get_statistics(id: StringName) const` |
-| `StringName[]` | `get_loaded_ids() const` |
-| `bool` | `has_statistic(id: StringName) const` |
-| `Statistic` | `get_statistic(id: StringName) const` |
-| `StringName[]` | `get_statistic_ids() const` |
-| `StatisticState` | `get_state(id: StringName) const` |
-| `StatisticState[]` | `get_states() const` |
-| `Error` | `set_value(id: StringName, value: Variant)` |
-| `Error` | `add_value(id: StringName, amount: Variant = 1)` |
-| `Error` | `subtract_value(id: StringName, amount: Variant = 1)` |
-| `Error` | `raise_value(id: StringName, value: Variant)` |
-| `Error` | `lower_value(id: StringName, value: Variant)` |
-| `Variant` | `get_value(id: StringName) const` |
-| `Error` | `reset_value(id: StringName)` |
-| `Error` | `sync_value(id: StringName, value: Variant)` |
-| `Error` | `save()` |
-| `Error` | `load()` |
-| `bool` | `is_dirty() const` |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.0 | `Error` | `add_statistics(statistics: Statistics)` |
+| 0.3.0 | `Error` | `load_statistics(path: String)` |
+| 0.3.0 | `Error` | `unload_statistics(id: StringName)` |
+| 0.3.0 | `bool` | `has_statistics(id: StringName) const` |
+| 0.3.0 | `Statistics` | `get_statistics(id: StringName) const` |
+| 0.3.0 | `StringName[]` | `get_loaded_ids() const` |
+| 0.3.0 | `bool` | `has_statistic(id: StringName) const` |
+| 0.3.0 | `Statistic` | `get_statistic(id: StringName) const` |
+| 0.3.0 | `StringName[]` | `get_statistic_ids() const` |
+| 0.3.0 | `StatisticState` | `get_state(id: StringName) const` |
+| 0.3.0 | `StatisticState[]` | `get_states() const` |
+| 0.3.0 | `Error` | `set_value(id: StringName, value: Variant)` |
+| 0.3.0 | `Error` | `add_value(id: StringName, amount: Variant = 1)` |
+| 0.3.0 | `Error` | `subtract_value(id: StringName, amount: Variant = 1)` |
+| 0.3.0 | `Error` | `raise_value(id: StringName, value: Variant)` |
+| 0.3.0 | `Error` | `lower_value(id: StringName, value: Variant)` |
+| 0.3.0 | `Variant` | `get_value(id: StringName) const` |
+| 0.3.0 | `Error` | `reset_value(id: StringName)` |
+| 0.3.0 | `Error` | `sync_value(id: StringName, value: Variant)` |
+| 0.3.0 | `Error` | `save()` |
+| 0.3.0 | `Error` | `load()` |
+| 0.3.0 | `bool` | `is_dirty() const` |
 
 - `add_statistics`: loads a `Statistics` resource and defines its statistics. Values already saved for these ids apply. Returns `ERR_ALREADY_EXISTS` if a resource with the same `id` is loaded, `ERR_INVALID_PARAMETER` for `null`. Emits `statistics_loaded`.
 - `load_statistics`: loads a `Statistics` resource from `path` (`.tres`, `.res` or a `statistics.json`) and calls `add_statistics()`. Returns `ERR_FILE_UNRECOGNIZED` if the file is no `Statistics`.

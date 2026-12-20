@@ -76,40 +76,40 @@ String target = StreamingAssetsExportPlugin::expand_template("{exe_name}_Data/St
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `PackedStringArray` | [collect_files](#collect_files)(folder: `String`) static |
-| `String` | [expand_template](#expand_template)(template: `String`, exe_name: `String`) static |
-| `bool` | [is_file_excluded](#is_file_excluded)(name: `String`) static |
-| `bool` | [is_path_in_folder](#is_path_in_folder)(path: `String`, folder: `String`) static |
-| `bool` | [is_valid_target_folder](#is_valid_target_folder)(folder: `String`) static |
-| `Placement` | [resolve_placement](#resolve_placement)(features: `PackedStringArray`, export_path: `String`, fallback: `Fallback`, mode: `Mode` = `0`) static |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `PackedStringArray` | [collect_files](#collect_files)(folder: `String`) static |
+| 0.1.0 | `String` | [expand_template](#expand_template)(template: `String`, exe_name: `String`) static |
+| 0.1.0 | `bool` | [is_file_excluded](#is_file_excluded)(name: `String`) static |
+| 0.1.0 | `bool` | [is_path_in_folder](#is_path_in_folder)(path: `String`, folder: `String`) static |
+| 0.1.0 | `bool` | [is_valid_target_folder](#is_valid_target_folder)(folder: `String`) static |
+| 0.1.0 | `Placement` | [resolve_placement](#resolve_placement)(features: `PackedStringArray`, export_path: `String`, fallback: `Fallback`, mode: `Mode` = `0`) static |
 
 ## Enumerations
 
 ### enum Mode
 
-| Constant | Value | Description |
-|---|---|---|
-| `MODE_RAW` | 0 | The files are copied unchanged and read at runtime through `streaming://`. Value `raw` of `filesystem/streaming_assets/mode`. |
-| `MODE_PACK` | 1 | The folder is built through the export pipeline into a second pack next to the main pack (see `PLACEMENT_PACK`). Value `pack` of `filesystem/streaming_assets/mode`. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `MODE_RAW` | 0 | The files are copied unchanged and read at runtime through `streaming://`. Value `raw` of `filesystem/streaming_assets/mode`. |
+| 0.1.0 | `MODE_PACK` | 1 | The folder is built through the export pipeline into a second pack next to the main pack (see `PLACEMENT_PACK`). Value `pack` of `filesystem/streaming_assets/mode`. |
 
 ### enum Fallback
 
-| Constant | Value | Description |
-|---|---|---|
-| `FALLBACK_EMBED` | 0 | On platforms without an external folder, the files are embedded unchanged into the main pack. Value `embed` of `filesystem/streaming_assets/fallback`. |
-| `FALLBACK_NONE` | 1 | On platforms without an external folder, the files are not shipped. Value `none` of `filesystem/streaming_assets/fallback`. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `FALLBACK_EMBED` | 0 | On platforms without an external folder, the files are embedded unchanged into the main pack. Value `embed` of `filesystem/streaming_assets/fallback`. |
+| 0.1.0 | `FALLBACK_NONE` | 1 | On platforms without an external folder, the files are not shipped. Value `none` of `filesystem/streaming_assets/fallback`. |
 
 ### enum Placement
 
-| Constant | Value | Description |
-|---|---|---|
-| `PLACEMENT_EXTERNAL` | 0 | The folder is copied next to the export after it was written. |
-| `PLACEMENT_EMBED` | 1 | The files are embedded unchanged into the main pack at their `res://` paths. |
-| `PLACEMENT_NONE` | 2 | The files are left out of the export. |
-| `PLACEMENT_BUNDLE` | 3 | The files are copied into the resources of the app bundle (macOS, iOS, visionOS) before it is signed. |
-| `PLACEMENT_PACK` | 4 | The folder is built into the streaming pack next to the main pack after the export was written (see [StreamingAssetsPackBuilder](Class-StreamingAssetsPackBuilder)). |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `PLACEMENT_EXTERNAL` | 0 | The folder is copied next to the export after it was written. |
+| 0.1.0 | `PLACEMENT_EMBED` | 1 | The files are embedded unchanged into the main pack at their `res://` paths. |
+| 0.1.0 | `PLACEMENT_NONE` | 2 | The files are left out of the export. |
+| 0.1.0 | `PLACEMENT_BUNDLE` | 3 | The files are copied into the resources of the app bundle (macOS, iOS, visionOS) before it is signed. |
+| 0.1.0 | `PLACEMENT_PACK` | 4 | The folder is built into the streaming pack next to the main pack after the export was written (see [StreamingAssetsPackBuilder](Class-StreamingAssetsPackBuilder)). |
 
 ## Method Descriptions
 

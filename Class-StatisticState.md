@@ -25,12 +25,12 @@ Read-only copy of the state of one `Statistic`. See [Statistics](Statistics) for
 
 ## Properties
 
-| Type | Name | Description |
-|---|---|---|
-| `StringName` | `id` | The id of the statistic. |
-| `Variant` | `value` | The value, `int` or `float`. |
-| `int` | `changed_time` | Unix time in seconds of the last change. Saved and restored with the save file. 0 if unknown (older file). |
-| `bool` | `from_sync` | `true` if the last change came from `sync_value()`. |
+| Version | Type | Name | Description |
+|---|---|---|---|
+| 0.3.0 | `StringName` | `id` | The id of the statistic. |
+| 0.3.0 | `Variant` | `value` | The value, `int` or `float`. |
+| 0.3.0 | `int` | `changed_time` | Unix time in seconds of the last change. Saved and restored with the save file. 0 if unknown (older file). |
+| 0.3.0 | `bool` | `from_sync` | `true` if the last change came from `sync_value()`. |
 
 ## Example
 

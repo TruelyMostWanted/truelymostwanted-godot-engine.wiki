@@ -123,23 +123,23 @@ manager->apply_all();
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Error` | [apply_all](#apply_all)() |
-| `PackedStringArray` | [get_domains](#get_domains)() const |
-| `SettingsServer` | [get_server](#get_server)(domain: `StringName`) const |
-| `SettingsServer[]` | [get_servers](#get_servers)() const |
-| `SettingsServer.ApplyPhase` | [get_startup_phase](#get_startup_phase)() const |
-| `String` | [get_storage_folder](#get_storage_folder)() const |
-| `ResourceTextSerializer.Format` | [get_storage_format](#get_storage_format)() const |
-| `bool` | [has_dirty_servers](#has_dirty_servers)() const |
-| `bool` | [has_server](#has_server)(domain: `StringName`) const |
-| `Error` | [load_all](#load_all)() |
-| `Error` | [register_server](#register_server)(server: `SettingsServer`) |
-| `void` | [reset_all_to_defaults](#reset_all_to_defaults)() |
-| `void` | [revert_all](#revert_all)() |
-| `Error` | [save_all](#save_all)() |
-| `void` | [unregister_server](#unregister_server)(domain: `StringName`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `Error` | [apply_all](#apply_all)() |
+| 0.1.0 | `PackedStringArray` | [get_domains](#get_domains)() const |
+| 0.1.0 | `SettingsServer` | [get_server](#get_server)(domain: `StringName`) const |
+| 0.1.0 | `SettingsServer[]` | [get_servers](#get_servers)() const |
+| 0.1.0 | `SettingsServer.ApplyPhase` | [get_startup_phase](#get_startup_phase)() const |
+| 0.1.0 | `String` | [get_storage_folder](#get_storage_folder)() const |
+| 0.1.0 | `ResourceTextSerializer.Format` | [get_storage_format](#get_storage_format)() const |
+| 0.1.0 | `bool` | [has_dirty_servers](#has_dirty_servers)() const |
+| 0.1.0 | `bool` | [has_server](#has_server)(domain: `StringName`) const |
+| 0.1.0 | `Error` | [load_all](#load_all)() |
+| 0.1.0 | `Error` | [register_server](#register_server)(server: `SettingsServer`) |
+| 0.1.0 | `void` | [reset_all_to_defaults](#reset_all_to_defaults)() |
+| 0.1.0 | `void` | [revert_all](#revert_all)() |
+| 0.1.0 | `Error` | [save_all](#save_all)() |
+| 0.1.0 | `void` | [unregister_server](#unregister_server)(domain: `StringName`) |
 
 ## Signals
 

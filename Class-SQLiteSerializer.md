@@ -60,11 +60,11 @@ See [SQLite](SQLite).
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| `LoadRequest` | [request_serialize_to_table](#request_serialize_to_table)(db: SQLiteDatabase, table: String, value: Variant, options: SQLiteOptions = null) static |
-| `int` | [serialize_to_table](#serialize_to_table)(db: SQLiteDatabase, table: String, value: Variant, options: SQLiteOptions = null) static |
-| `DataResult` | [try_serialize_to_table](#try_serialize_to_table)(db: SQLiteDatabase, table: String, value: Variant, options: SQLiteOptions = null) static |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.3 | `LoadRequest` | [request_serialize_to_table](#request_serialize_to_table)(db: SQLiteDatabase, table: String, value: Variant, options: SQLiteOptions = null) static |
+| 0.3.3 | `int` | [serialize_to_table](#serialize_to_table)(db: SQLiteDatabase, table: String, value: Variant, options: SQLiteOptions = null) static |
+| 0.3.3 | `DataResult` | [try_serialize_to_table](#try_serialize_to_table)(db: SQLiteDatabase, table: String, value: Variant, options: SQLiteOptions = null) static |
 
 ## Method descriptions
 

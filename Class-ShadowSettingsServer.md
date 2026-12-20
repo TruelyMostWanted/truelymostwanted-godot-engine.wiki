@@ -113,34 +113,34 @@ shadow->set_positional_shadow_atlas_quadrant_subdiv(0, Viewport::SHADOW_ATLAS_QU
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `SettingsServer.ViewportTargetMode` | [viewport_target](#viewport_target) |  |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `SettingsServer.ViewportTargetMode` | [viewport_target](#viewport_target) |  |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [add_viewport](#add_viewport)(viewport: `Viewport`) |
-| `int` | [get_directional_shadow_atlas_size](#get_directional_shadow_atlas_size)() const |
-| `RenderingServer.ShadowQuality` | [get_directional_soft_shadow_filter_quality](#get_directional_soft_shadow_filter_quality)() const |
-| `Viewport.PositionalShadowAtlasQuadrantSubdiv` | [get_positional_shadow_atlas_quadrant_subdiv](#get_positional_shadow_atlas_quadrant_subdiv)(quadrant: `int`) const |
-| `int` | [get_positional_shadow_atlas_size](#get_positional_shadow_atlas_size)() const |
-| `RenderingServer.ShadowQuality` | [get_positional_soft_shadow_filter_quality](#get_positional_soft_shadow_filter_quality)() const |
-| `PackedStringArray` | [get_unsupported_setting_names](#get_unsupported_setting_names)() const |
-| `StringName` | [get_viewport_group](#get_viewport_group)() static |
-| `bool` | [has_viewport](#has_viewport)(viewport: `Viewport`) const |
-| `bool` | [is_directional_shadow_16_bits_enabled](#is_directional_shadow_16_bits_enabled)() const |
-| `bool` | [is_positional_shadow_atlas_16_bits_enabled](#is_positional_shadow_atlas_16_bits_enabled)() const |
-| `bool` | [is_renderer_supported](#is_renderer_supported)(name: `StringName`) static |
-| `void` | [remove_viewport](#remove_viewport)(viewport: `Viewport`) |
-| `void` | [set_directional_shadow_16_bits](#set_directional_shadow_16_bits)(enabled: `bool`) |
-| `void` | [set_directional_shadow_atlas_size](#set_directional_shadow_atlas_size)(size: `int`) |
-| `void` | [set_directional_soft_shadow_filter_quality](#set_directional_soft_shadow_filter_quality)(quality: `RenderingServer.ShadowQuality`) |
-| `void` | [set_positional_shadow_atlas_16_bits](#set_positional_shadow_atlas_16_bits)(enabled: `bool`) |
-| `void` | [set_positional_shadow_atlas_quadrant_subdiv](#set_positional_shadow_atlas_quadrant_subdiv)(quadrant: `int`, subdiv: `Viewport.PositionalShadowAtlasQuadrantSubdiv`) |
-| `void` | [set_positional_shadow_atlas_size](#set_positional_shadow_atlas_size)(size: `int`) |
-| `void` | [set_positional_soft_shadow_filter_quality](#set_positional_soft_shadow_filter_quality)(quality: `RenderingServer.ShadowQuality`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `void` | [add_viewport](#add_viewport)(viewport: `Viewport`) |
+| 0.1.0 | `int` | [get_directional_shadow_atlas_size](#get_directional_shadow_atlas_size)() const |
+| 0.1.0 | `RenderingServer.ShadowQuality` | [get_directional_soft_shadow_filter_quality](#get_directional_soft_shadow_filter_quality)() const |
+| 0.1.0 | `Viewport.PositionalShadowAtlasQuadrantSubdiv` | [get_positional_shadow_atlas_quadrant_subdiv](#get_positional_shadow_atlas_quadrant_subdiv)(quadrant: `int`) const |
+| 0.1.0 | `int` | [get_positional_shadow_atlas_size](#get_positional_shadow_atlas_size)() const |
+| 0.1.0 | `RenderingServer.ShadowQuality` | [get_positional_soft_shadow_filter_quality](#get_positional_soft_shadow_filter_quality)() const |
+| 0.1.0 | `PackedStringArray` | [get_unsupported_setting_names](#get_unsupported_setting_names)() const |
+| 0.1.0 | `StringName` | [get_viewport_group](#get_viewport_group)() static |
+| 0.1.0 | `bool` | [has_viewport](#has_viewport)(viewport: `Viewport`) const |
+| 0.1.0 | `bool` | [is_directional_shadow_16_bits_enabled](#is_directional_shadow_16_bits_enabled)() const |
+| 0.1.0 | `bool` | [is_positional_shadow_atlas_16_bits_enabled](#is_positional_shadow_atlas_16_bits_enabled)() const |
+| 0.1.0 | `bool` | [is_renderer_supported](#is_renderer_supported)(name: `StringName`) static |
+| 0.1.0 | `void` | [remove_viewport](#remove_viewport)(viewport: `Viewport`) |
+| 0.1.0 | `void` | [set_directional_shadow_16_bits](#set_directional_shadow_16_bits)(enabled: `bool`) |
+| 0.1.0 | `void` | [set_directional_shadow_atlas_size](#set_directional_shadow_atlas_size)(size: `int`) |
+| 0.1.0 | `void` | [set_directional_soft_shadow_filter_quality](#set_directional_soft_shadow_filter_quality)(quality: `RenderingServer.ShadowQuality`) |
+| 0.1.0 | `void` | [set_positional_shadow_atlas_16_bits](#set_positional_shadow_atlas_16_bits)(enabled: `bool`) |
+| 0.1.0 | `void` | [set_positional_shadow_atlas_quadrant_subdiv](#set_positional_shadow_atlas_quadrant_subdiv)(quadrant: `int`, subdiv: `Viewport.PositionalShadowAtlasQuadrantSubdiv`) |
+| 0.1.0 | `void` | [set_positional_shadow_atlas_size](#set_positional_shadow_atlas_size)(size: `int`) |
+| 0.1.0 | `void` | [set_positional_soft_shadow_filter_quality](#set_positional_soft_shadow_filter_quality)(quality: `RenderingServer.ShadowQuality`) |
 
 ## Signals
 

@@ -235,66 +235,66 @@ memdelete(game);
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `ApplyMode` | [apply_mode](#apply_mode) |  |
-| `String` | [file_path](#file_path) |  |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `ApplyMode` | [apply_mode](#apply_mode) |  |
+| 0.1.0 | `String` | [file_path](#file_path) |  |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [_apply](#_apply)(settings: `Resource`, names: `PackedStringArray`) virtual |
-| `Resource` | [_create_settings](#_create_settings)() virtual const |
-| `ApplyPhase` | [_get_apply_phase](#_get_apply_phase)() virtual const |
-| `StringName` | [_get_domain](#_get_domain)() virtual const |
-| `int` | [_get_format_version](#_get_format_version)() virtual const |
-| `bool` | [_is_value_supported](#_is_value_supported)(name: `StringName`) virtual const |
-| `Dictionary` | [_migrate](#_migrate)(from_version: `int`, data: `Dictionary`) virtual |
-| `void` | [_read_from_engine](#_read_from_engine)(settings: `Resource`) virtual |
-| `Variant` | [_validate_value](#_validate_value)(name: `StringName`, value: `Variant`) virtual const |
-| `void` | [_value_applied](#_value_applied)(name: `StringName`, value: `Variant`) virtual |
-| `Error` | [apply](#apply)() |
-| `Error` | [apply_with_confirmation](#apply_with_confirmation)(timeout_sec: `float` = `-1.0`) |
-| `void` | [bind_setting_callbacks](#bind_setting_callbacks)(name: `StringName`, setter: `Callable`, getter: `Callable`, flags: `SettingFlags` = `0`) |
-| `void` | [bind_setting_property](#bind_setting_property)(name: `StringName`, target: `Object`, property: `StringName`, flags: `SettingFlags` = `0`) |
-| `void` | [bind_setting_singleton_property](#bind_setting_singleton_property)(name: `StringName`, singleton: `StringName`, property: `StringName`, flags: `SettingFlags` = `0`) |
-| `void` | [cancel_confirmation](#cancel_confirmation)() |
-| `void` | [clear_session_override](#clear_session_override)(name: `StringName`) |
-| `void` | [confirm_changes](#confirm_changes)() |
-| `Resource` | [get_applied_settings](#get_applied_settings)() const |
-| `Variant` | [get_applied_value](#get_applied_value)(name: `StringName`) const |
-| `ApplyPhase` | [get_apply_phase](#get_apply_phase)() const |
-| `float` | [get_confirmation_time_left](#get_confirmation_time_left)() const |
-| `Resource` | [get_default_settings](#get_default_settings)() const |
-| `Variant` | [get_default_value](#get_default_value)(name: `StringName`) const |
-| `PackedStringArray` | [get_dirty_setting_names](#get_dirty_setting_names)() const |
-| `StringName` | [get_domain](#get_domain)() const |
-| `int` | [get_format_version](#get_format_version)() const |
-| `PackedStringArray` | [get_restart_required_names](#get_restart_required_names)() const |
-| `SettingFlags` | [get_setting_flags](#get_setting_flags)(name: `StringName`) const |
-| `PackedStringArray` | [get_setting_names](#get_setting_names)() const |
-| `Resource` | [get_settings](#get_settings)() const |
-| `Variant` | [get_value](#get_value)(name: `StringName`) const |
-| `bool` | [has_session_override](#has_session_override)(name: `StringName`) const |
-| `bool` | [has_setting](#has_setting)(name: `StringName`) const |
-| `bool` | [has_unsaved_changes](#has_unsaved_changes)() const |
-| `bool` | [is_confirmation_pending](#is_confirmation_pending)() const |
-| `bool` | [is_dirty](#is_dirty)() const |
-| `bool` | [is_setting_bound](#is_setting_bound)(name: `StringName`) const |
-| `bool` | [is_started](#is_started)() const |
-| `bool` | [is_value_supported](#is_value_supported)(name: `StringName`) const |
-| `Error` | [load](#load)() |
-| `void` | [read_from_engine](#read_from_engine)() |
-| `void` | [reset_to_defaults](#reset_to_defaults)() |
-| `void` | [reset_value](#reset_value)(name: `StringName`) |
-| `void` | [revert](#revert)() |
-| `Error` | [save](#save)() |
-| `void` | [set_session_override](#set_session_override)(name: `StringName`, value: `Variant`) |
-| `void` | [set_setting_flags](#set_setting_flags)(name: `StringName`, flags: `SettingFlags`) |
-| `void` | [set_value](#set_value)(name: `StringName`, value: `Variant`) |
-| `float` | [snap_float](#snap_float)(value: `float`, step: `float` = `0.001`, offset: `float` = `0.0`) static |
-| `void` | [unbind_setting](#unbind_setting)(name: `StringName`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `void` | [_apply](#_apply)(settings: `Resource`, names: `PackedStringArray`) virtual |
+| 0.1.0 | `Resource` | [_create_settings](#_create_settings)() virtual const |
+| 0.1.0 | `ApplyPhase` | [_get_apply_phase](#_get_apply_phase)() virtual const |
+| 0.1.0 | `StringName` | [_get_domain](#_get_domain)() virtual const |
+| 0.1.0 | `int` | [_get_format_version](#_get_format_version)() virtual const |
+| 0.1.0 | `bool` | [_is_value_supported](#_is_value_supported)(name: `StringName`) virtual const |
+| 0.1.0 | `Dictionary` | [_migrate](#_migrate)(from_version: `int`, data: `Dictionary`) virtual |
+| 0.1.0 | `void` | [_read_from_engine](#_read_from_engine)(settings: `Resource`) virtual |
+| 0.1.0 | `Variant` | [_validate_value](#_validate_value)(name: `StringName`, value: `Variant`) virtual const |
+| 0.1.0 | `void` | [_value_applied](#_value_applied)(name: `StringName`, value: `Variant`) virtual |
+| 0.1.0 | `Error` | [apply](#apply)() |
+| 0.1.0 | `Error` | [apply_with_confirmation](#apply_with_confirmation)(timeout_sec: `float` = `-1.0`) |
+| 0.1.0 | `void` | [bind_setting_callbacks](#bind_setting_callbacks)(name: `StringName`, setter: `Callable`, getter: `Callable`, flags: `SettingFlags` = `0`) |
+| 0.1.0 | `void` | [bind_setting_property](#bind_setting_property)(name: `StringName`, target: `Object`, property: `StringName`, flags: `SettingFlags` = `0`) |
+| 0.1.0 | `void` | [bind_setting_singleton_property](#bind_setting_singleton_property)(name: `StringName`, singleton: `StringName`, property: `StringName`, flags: `SettingFlags` = `0`) |
+| 0.1.0 | `void` | [cancel_confirmation](#cancel_confirmation)() |
+| 0.1.0 | `void` | [clear_session_override](#clear_session_override)(name: `StringName`) |
+| 0.1.0 | `void` | [confirm_changes](#confirm_changes)() |
+| 0.1.0 | `Resource` | [get_applied_settings](#get_applied_settings)() const |
+| 0.1.0 | `Variant` | [get_applied_value](#get_applied_value)(name: `StringName`) const |
+| 0.1.0 | `ApplyPhase` | [get_apply_phase](#get_apply_phase)() const |
+| 0.1.0 | `float` | [get_confirmation_time_left](#get_confirmation_time_left)() const |
+| 0.1.0 | `Resource` | [get_default_settings](#get_default_settings)() const |
+| 0.1.0 | `Variant` | [get_default_value](#get_default_value)(name: `StringName`) const |
+| 0.1.0 | `PackedStringArray` | [get_dirty_setting_names](#get_dirty_setting_names)() const |
+| 0.1.0 | `StringName` | [get_domain](#get_domain)() const |
+| 0.1.0 | `int` | [get_format_version](#get_format_version)() const |
+| 0.1.0 | `PackedStringArray` | [get_restart_required_names](#get_restart_required_names)() const |
+| 0.1.0 | `SettingFlags` | [get_setting_flags](#get_setting_flags)(name: `StringName`) const |
+| 0.1.0 | `PackedStringArray` | [get_setting_names](#get_setting_names)() const |
+| 0.1.0 | `Resource` | [get_settings](#get_settings)() const |
+| 0.1.0 | `Variant` | [get_value](#get_value)(name: `StringName`) const |
+| 0.1.0 | `bool` | [has_session_override](#has_session_override)(name: `StringName`) const |
+| 0.1.0 | `bool` | [has_setting](#has_setting)(name: `StringName`) const |
+| 0.1.0 | `bool` | [has_unsaved_changes](#has_unsaved_changes)() const |
+| 0.1.0 | `bool` | [is_confirmation_pending](#is_confirmation_pending)() const |
+| 0.1.0 | `bool` | [is_dirty](#is_dirty)() const |
+| 0.1.0 | `bool` | [is_setting_bound](#is_setting_bound)(name: `StringName`) const |
+| 0.1.0 | `bool` | [is_started](#is_started)() const |
+| 0.1.0 | `bool` | [is_value_supported](#is_value_supported)(name: `StringName`) const |
+| 0.1.0 | `Error` | [load](#load)() |
+| 0.1.0 | `void` | [read_from_engine](#read_from_engine)() |
+| 0.1.0 | `void` | [reset_to_defaults](#reset_to_defaults)() |
+| 0.1.0 | `void` | [reset_value](#reset_value)(name: `StringName`) |
+| 0.1.0 | `void` | [revert](#revert)() |
+| 0.1.0 | `Error` | [save](#save)() |
+| 0.1.0 | `void` | [set_session_override](#set_session_override)(name: `StringName`, value: `Variant`) |
+| 0.1.0 | `void` | [set_setting_flags](#set_setting_flags)(name: `StringName`, flags: `SettingFlags`) |
+| 0.1.0 | `void` | [set_value](#set_value)(name: `StringName`, value: `Variant`) |
+| 0.1.0 | `float` | [snap_float](#snap_float)(value: `float`, step: `float` = `0.001`, offset: `float` = `0.0`) static |
+| 0.1.0 | `void` | [unbind_setting](#unbind_setting)(name: `StringName`) |
 
 ## Signals
 
@@ -350,37 +350,37 @@ Emitted when the pending value of a setting changed, with the new value: by `set
 
 ### enum ApplyMode
 
-| Constant | Value | Description |
-|---|---|---|
-| `APPLY_MODE_IMMEDIATE` | 0 | `set_value()` and the other changes are applied at once. |
-| `APPLY_MODE_MANUAL` | 1 | Changes stay pending until `apply()` is called, and can be dropped with `revert()`. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `APPLY_MODE_IMMEDIATE` | 0 | `set_value()` and the other changes are applied at once. |
+| 0.1.0 | `APPLY_MODE_MANUAL` | 1 | Changes stay pending until `apply()` is called, and can be dropped with `revert()`. |
 
 ### enum ApplyPhase
 
-| Constant | Value | Description |
-|---|---|---|
-| `APPLY_PHASE_NONE` | -1 | No phase: [SettingsServerManager](Class-SettingsServerManager) has not started any phase yet (see [`SettingsServerManager.get_startup_phase()`](Class-SettingsServerManager#get_startup_phase)). |
-| `APPLY_PHASE_PRE_DISPLAY` | 0 | Started right after the servers and modules are registered, before the [DisplayServer](https://docs.godotengine.org/en/stable/classes/class_displayserver.html) is created. Use it for values that the window needs at creation, such as the window mode or the rendering driver. |
-| `APPLY_PHASE_SERVERS` | 1 | Started after all servers and the script languages are initialized and the default bus layout is loaded. This is the default phase. |
-| `APPLY_PHASE_SCENE` | 2 | Started after the [SceneTree](https://docs.godotengine.org/en/stable/classes/class_scenetree.html) and the root window exist, before the main scene is loaded and before the `_ready()` of the autoloads. Script domains from `ProjectSettings.settings/general/custom_servers` are started in this phase. |
-| `APPLY_PHASE_MAX` | 3 | Represents the size of the `ApplyPhase` enum. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `APPLY_PHASE_NONE` | -1 | No phase: [SettingsServerManager](Class-SettingsServerManager) has not started any phase yet (see [`SettingsServerManager.get_startup_phase()`](Class-SettingsServerManager#get_startup_phase)). |
+| 0.1.0 | `APPLY_PHASE_PRE_DISPLAY` | 0 | Started right after the servers and modules are registered, before the [DisplayServer](https://docs.godotengine.org/en/stable/classes/class_displayserver.html) is created. Use it for values that the window needs at creation, such as the window mode or the rendering driver. |
+| 0.1.0 | `APPLY_PHASE_SERVERS` | 1 | Started after all servers and the script languages are initialized and the default bus layout is loaded. This is the default phase. |
+| 0.1.0 | `APPLY_PHASE_SCENE` | 2 | Started after the [SceneTree](https://docs.godotengine.org/en/stable/classes/class_scenetree.html) and the root window exist, before the main scene is loaded and before the `_ready()` of the autoloads. Script domains from `ProjectSettings.settings/general/custom_servers` are started in this phase. |
+| 0.1.0 | `APPLY_PHASE_MAX` | 3 | Represents the size of the `ApplyPhase` enum. |
 
 ### enum ViewportTargetMode
 
-| Constant | Value | Description |
-|---|---|---|
-| `VIEWPORT_TARGET_ROOT_ONLY` | 0 | The per-viewport values of a graphics settings server ([RenderQualitySettingsServer](Class-RenderQualitySettingsServer), [ShadowSettingsServer](Class-ShadowSettingsServer), [TextureSettingsServer](Class-TextureSettingsServer)) go to the root viewport and to the viewports added with the server's `add_viewport()` only. |
-| `VIEWPORT_TARGET_GROUP` | 1 | The per-viewport values also go to every [Viewport](https://docs.godotengine.org/en/stable/classes/class_viewport.html) in the server's group (`get_viewport_group()`), also when it enters the tree later. The default. |
-| `VIEWPORT_TARGET_ALL_VIEWPORTS` | 2 | The per-viewport values also go to every viewport in [ViewportServer](Class-ViewportServer) ([SubViewport](https://docs.godotengine.org/en/stable/classes/class_subviewport.html)s, embedded and native [Window](https://docs.godotengine.org/en/stable/classes/class_window.html)s), also when it enters the tree later. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `VIEWPORT_TARGET_ROOT_ONLY` | 0 | The per-viewport values of a graphics settings server ([RenderQualitySettingsServer](Class-RenderQualitySettingsServer), [ShadowSettingsServer](Class-ShadowSettingsServer), [TextureSettingsServer](Class-TextureSettingsServer)) go to the root viewport and to the viewports added with the server's `add_viewport()` only. |
+| 0.1.0 | `VIEWPORT_TARGET_GROUP` | 1 | The per-viewport values also go to every [Viewport](https://docs.godotengine.org/en/stable/classes/class_viewport.html) in the server's group (`get_viewport_group()`), also when it enters the tree later. The default. |
+| 0.1.0 | `VIEWPORT_TARGET_ALL_VIEWPORTS` | 2 | The per-viewport values also go to every viewport in [ViewportServer](Class-ViewportServer) ([SubViewport](https://docs.godotengine.org/en/stable/classes/class_subviewport.html)s, embedded and native [Window](https://docs.godotengine.org/en/stable/classes/class_window.html)s), also when it enters the tree later. |
 
 ### enum SettingFlags (bitfield)
 
-| Constant | Value | Description |
-|---|---|---|
-| `SETTING_FLAG_NONE` | 0 | No flags. |
-| `SETTING_FLAG_RESTART_REQUIRED` | 1 | The engine reads the value only at startup. After it was applied, the setting is listed in `get_restart_required_names()` and `restart_required` is emitted. |
-| `SETTING_FLAG_CONFIRM` | 2 | Changes of the value go through `apply_with_confirmation()`, also in `APPLY_MODE_IMMEDIATE`. Use it for values that can make the game unusable, such as the video mode. |
-| `SETTING_FLAG_NO_ENGINE_TARGET` | 4 | The value is only stored for the game and never pushed to the engine, even if a binding exists. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `SETTING_FLAG_NONE` | 0 | No flags. |
+| 0.1.0 | `SETTING_FLAG_RESTART_REQUIRED` | 1 | The engine reads the value only at startup. After it was applied, the setting is listed in `get_restart_required_names()` and `restart_required` is emitted. |
+| 0.1.0 | `SETTING_FLAG_CONFIRM` | 2 | Changes of the value go through `apply_with_confirmation()`, also in `APPLY_MODE_IMMEDIATE`. Use it for values that can make the game unusable, such as the video mode. |
+| 0.1.0 | `SETTING_FLAG_NO_ENGINE_TARGET` | 4 | The value is only stored for the game and never pushed to the engine, even if a binding exists. |
 
 ## Property Descriptions
 

@@ -94,52 +94,52 @@ Parameter indices start at `1` (as in SQL's `?1`), column indices start at `0`. 
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Error` | [bind_blob](#bind_blob)(index: `int`, value: `PackedByteArray`) |
-| `Error` | [bind_float](#bind_float)(index: `int`, value: `float`) |
-| `Error` | [bind_int](#bind_int)(index: `int`, value: `int`) |
-| `Error` | [bind_null](#bind_null)(index: `int`) |
-| `Error` | [bind_text](#bind_text)(index: `int`, value: `String`) |
-| `Error` | [bind_value](#bind_value)(index: `int`, value: `Variant`) |
-| `Error` | [bind_values](#bind_values)(params: `Variant`) |
-| `Error` | [clear_bindings](#clear_bindings)() |
-| `int` | [get_bind_parameter_count](#get_bind_parameter_count)() const |
-| `int` | [get_bind_parameter_index](#get_bind_parameter_index)(name: `String`) const |
-| `PackedByteArray` | [get_column_blob](#get_column_blob)(column: `int`) const |
-| `int` | [get_column_count](#get_column_count)() const |
-| `float` | [get_column_float](#get_column_float)(column: `int`) const |
-| `int` | [get_column_int](#get_column_int)(column: `int`) const |
-| `String` | [get_column_name](#get_column_name)(column: `int`) const |
-| `String` | [get_column_text](#get_column_text)(column: `int`) const |
-| `ColumnType` | [get_column_type](#get_column_type)(column: `int`) const |
-| `Variant` | [get_column_value](#get_column_value)(column: `int`) const |
-| `Dictionary` | [get_row](#get_row)() const |
-| `String` | [get_sql](#get_sql)() const |
-| `Error` | [reset](#reset)() |
-| `StepResult` | [step](#step)() |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `Error` | [bind_blob](#bind_blob)(index: `int`, value: `PackedByteArray`) |
+| 0.1.0 | `Error` | [bind_float](#bind_float)(index: `int`, value: `float`) |
+| 0.1.0 | `Error` | [bind_int](#bind_int)(index: `int`, value: `int`) |
+| 0.1.0 | `Error` | [bind_null](#bind_null)(index: `int`) |
+| 0.1.0 | `Error` | [bind_text](#bind_text)(index: `int`, value: `String`) |
+| 0.1.0 | `Error` | [bind_value](#bind_value)(index: `int`, value: `Variant`) |
+| 0.1.0 | `Error` | [bind_values](#bind_values)(params: `Variant`) |
+| 0.1.0 | `Error` | [clear_bindings](#clear_bindings)() |
+| 0.1.0 | `int` | [get_bind_parameter_count](#get_bind_parameter_count)() const |
+| 0.1.0 | `int` | [get_bind_parameter_index](#get_bind_parameter_index)(name: `String`) const |
+| 0.1.0 | `PackedByteArray` | [get_column_blob](#get_column_blob)(column: `int`) const |
+| 0.1.0 | `int` | [get_column_count](#get_column_count)() const |
+| 0.1.0 | `float` | [get_column_float](#get_column_float)(column: `int`) const |
+| 0.1.0 | `int` | [get_column_int](#get_column_int)(column: `int`) const |
+| 0.1.0 | `String` | [get_column_name](#get_column_name)(column: `int`) const |
+| 0.1.0 | `String` | [get_column_text](#get_column_text)(column: `int`) const |
+| 0.1.0 | `ColumnType` | [get_column_type](#get_column_type)(column: `int`) const |
+| 0.1.0 | `Variant` | [get_column_value](#get_column_value)(column: `int`) const |
+| 0.1.0 | `Dictionary` | [get_row](#get_row)() const |
+| 0.1.0 | `String` | [get_sql](#get_sql)() const |
+| 0.1.0 | `Error` | [reset](#reset)() |
+| 0.1.0 | `StepResult` | [step](#step)() |
 
 ## Enumerations
 
 ### enum StepResult
 
-| Constant | Value | Description |
-|---|---|---|
-| `STEP_RESULT_ROW` | 0 | A result row is available. |
-| `STEP_RESULT_DONE` | 1 | The statement has finished. |
-| `STEP_RESULT_ERROR` | 2 | The statement failed. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `STEP_RESULT_ROW` | 0 | A result row is available. |
+| 0.1.0 | `STEP_RESULT_DONE` | 1 | The statement has finished. |
+| 0.1.0 | `STEP_RESULT_ERROR` | 2 | The statement failed. |
 
 C#: `SQLiteStatement.StepResult`, for example `SQLiteStatement.StepResult.Row`.
 
 ### enum ColumnType
 
-| Constant | Value | Description |
-|---|---|---|
-| `COLUMN_TYPE_INTEGER` | 0 | A 64-bit signed integer. |
-| `COLUMN_TYPE_FLOAT` | 1 | A 64-bit floating-point number. |
-| `COLUMN_TYPE_TEXT` | 2 | A UTF-8 string. |
-| `COLUMN_TYPE_BLOB` | 3 | Raw bytes. |
-| `COLUMN_TYPE_NULL` | 4 | NULL. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `COLUMN_TYPE_INTEGER` | 0 | A 64-bit signed integer. |
+| 0.1.0 | `COLUMN_TYPE_FLOAT` | 1 | A 64-bit floating-point number. |
+| 0.1.0 | `COLUMN_TYPE_TEXT` | 2 | A UTF-8 string. |
+| 0.1.0 | `COLUMN_TYPE_BLOB` | 3 | Raw bytes. |
+| 0.1.0 | `COLUMN_TYPE_NULL` | 4 | NULL. |
 
 C#: `SQLiteStatement.ColumnType`, for example `SQLiteStatement.ColumnType.Integer`.
 

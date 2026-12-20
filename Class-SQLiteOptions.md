@@ -44,17 +44,17 @@ SQLiteSerializer.SerializeToTable(db, "items", items, options);
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `bool` | [build_on_worker](#build_on_worker) | `false` |
-| `String` | [key](#key) | `""` |
-| `DataMapperOptions` | [mapping](#mapping) | `null` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.3 | `bool` | [build_on_worker](#build_on_worker) | `false` |
+| 0.3.3 | `String` | [key](#key) | `""` |
+| 0.3.3 | `DataMapperOptions` | [mapping](#mapping) | `null` |
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| `SQLiteOptions` | [create_from_project_settings](#create_from_project_settings)() static |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.3 | `SQLiteOptions` | [create_from_project_settings](#create_from_project_settings)() static |
 
 ## Property descriptions
 

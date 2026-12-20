@@ -27,10 +27,10 @@ Label that shows one statistic from `StatisticsServer`. See [Statistics](Statist
 
 ## Properties
 
-| Type | Name | Default | Description |
-|---|---|---|---|
-| `StringName` | `statistic` | `&""` | The `Statistic.id` of the statistic to show. |
-| `String` | `format` | `"{name}: {value}"` | Text template. |
+| Version | Type | Name | Default | Description |
+|---|---|---|---|---|
+| 0.3.0 | `StringName` | `statistic` | `&""` | The `Statistic.id` of the statistic to show. |
+| 0.3.0 | `String` | `format` | `"{name}: {value}"` | Text template. |
 
 ## Format placeholders
 

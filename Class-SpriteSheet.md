@@ -107,43 +107,43 @@ Loading is all-or-nothing: the text is parsed and every region is validated firs
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `bool` | [filter_clip](#filter_clip) | `false` |
-| `Dictionary[StringName, Rect2i]` | [margins](#margins) | `{}` |
-| `PackedStringArray` | [region_order](#region_order) | `PackedStringArray()` |
-| `Dictionary[StringName, Rect2i]` | [regions](#regions) | `{}` |
-| `Texture2D` | [texture](#texture) |  |
-| `String` | [texture_path](#texture_path) | `""` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `bool` | [filter_clip](#filter_clip) | `false` |
+| 0.1.0 | `Dictionary[StringName, Rect2i]` | [margins](#margins) | `{}` |
+| 0.1.0 | `PackedStringArray` | [region_order](#region_order) | `PackedStringArray()` |
+| 0.1.0 | `Dictionary[StringName, Rect2i]` | [regions](#regions) | `{}` |
+| 0.1.0 | `Texture2D` | [texture](#texture) |  |
+| 0.1.0 | `String` | [texture_path](#texture_path) | `""` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `PackedStringArray` | [add_regions](#add_regions)(rects: `Rect2i[]`, prefix: `String` = `"sprite_"`) |
-| `PackedStringArray` | [auto_slice](#auto_slice)(prefix: `String` = `"sprite_"`, alpha_threshold: `float` = `0.1`) |
-| `void` | [clear_regions](#clear_regions)() |
-| `SpriteFrames` | [create_sprite_frames](#create_sprite_frames)(prefix: `String` = `""`, fps: `float` = `5.0`) |
-| `Rect2i[]` | [detect_sprite_rects](#detect_sprite_rects)(image: `Image`, alpha_threshold: `float` = `0.1`) static |
-| `Rect2i` | [get_region](#get_region)(name: `StringName`) const |
-| `int` | [get_region_count](#get_region_count)() const |
-| `Rect2i` | [get_region_margin](#get_region_margin)(name: `StringName`) const |
-| `PackedStringArray` | [get_region_names](#get_region_names)() const |
-| `AtlasTexture` | [get_region_texture](#get_region_texture)(name: `StringName`) |
-| `bool` | [has_region](#has_region)(name: `StringName`) const |
-| `Error` | [import_texture_packer_json](#import_texture_packer_json)(json: `String`, base_dir: `String` = `""`) |
-| `bool` | [is_valid_region_name](#is_valid_region_name)(name: `String`) static |
-| `Error` | [load_from_file](#load_from_file)(path: `String`) |
-| `Error` | [load_from_text](#load_from_text)(text: `String`, format: `SpriteSheet.TextFormat`) |
-| `Rect2i[]` | [make_grid_rects](#make_grid_rects)(area_size: `Vector2i`, cell_size: `Vector2i`, separation: `Vector2i` = `Vector2i(0, 0)`, offset: `Vector2i` = `Vector2i(0, 0)`) static |
-| `String` | [make_unique_region_name](#make_unique_region_name)(prefix: `String`) const |
-| `void` | [remove_region](#remove_region)(name: `StringName`) |
-| `Error` | [rename_region](#rename_region)(from: `StringName`, to: `StringName`) |
-| `Error` | [save_to_file](#save_to_file)(path: `String`) const |
-| `Error` | [set_region](#set_region)(name: `StringName`, rect: `Rect2i`) |
-| `Error` | [set_region_margin](#set_region_margin)(name: `StringName`, margin: `Rect2i`) |
-| `String` | [texture_packer_name_to_region_name](#texture_packer_name_to_region_name)(file_name: `String`) static |
-| `String` | [to_text](#to_text)(format: `SpriteSheet.TextFormat`) const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `PackedStringArray` | [add_regions](#add_regions)(rects: `Rect2i[]`, prefix: `String` = `"sprite_"`) |
+| 0.1.0 | `PackedStringArray` | [auto_slice](#auto_slice)(prefix: `String` = `"sprite_"`, alpha_threshold: `float` = `0.1`) |
+| 0.1.0 | `void` | [clear_regions](#clear_regions)() |
+| 0.1.0 | `SpriteFrames` | [create_sprite_frames](#create_sprite_frames)(prefix: `String` = `""`, fps: `float` = `5.0`) |
+| 0.1.0 | `Rect2i[]` | [detect_sprite_rects](#detect_sprite_rects)(image: `Image`, alpha_threshold: `float` = `0.1`) static |
+| 0.1.0 | `Rect2i` | [get_region](#get_region)(name: `StringName`) const |
+| 0.1.0 | `int` | [get_region_count](#get_region_count)() const |
+| 0.1.0 | `Rect2i` | [get_region_margin](#get_region_margin)(name: `StringName`) const |
+| 0.1.0 | `PackedStringArray` | [get_region_names](#get_region_names)() const |
+| 0.1.0 | `AtlasTexture` | [get_region_texture](#get_region_texture)(name: `StringName`) |
+| 0.1.0 | `bool` | [has_region](#has_region)(name: `StringName`) const |
+| 0.1.0 | `Error` | [import_texture_packer_json](#import_texture_packer_json)(json: `String`, base_dir: `String` = `""`) |
+| 0.1.0 | `bool` | [is_valid_region_name](#is_valid_region_name)(name: `String`) static |
+| 0.1.0 | `Error` | [load_from_file](#load_from_file)(path: `String`) |
+| 0.1.0 | `Error` | [load_from_text](#load_from_text)(text: `String`, format: `SpriteSheet.TextFormat`) |
+| 0.1.0 | `Rect2i[]` | [make_grid_rects](#make_grid_rects)(area_size: `Vector2i`, cell_size: `Vector2i`, separation: `Vector2i` = `Vector2i(0, 0)`, offset: `Vector2i` = `Vector2i(0, 0)`) static |
+| 0.1.0 | `String` | [make_unique_region_name](#make_unique_region_name)(prefix: `String`) const |
+| 0.1.0 | `void` | [remove_region](#remove_region)(name: `StringName`) |
+| 0.1.0 | `Error` | [rename_region](#rename_region)(from: `StringName`, to: `StringName`) |
+| 0.1.0 | `Error` | [save_to_file](#save_to_file)(path: `String`) const |
+| 0.1.0 | `Error` | [set_region](#set_region)(name: `StringName`, rect: `Rect2i`) |
+| 0.1.0 | `Error` | [set_region_margin](#set_region_margin)(name: `StringName`, margin: `Rect2i`) |
+| 0.1.0 | `String` | [texture_packer_name_to_region_name](#texture_packer_name_to_region_name)(file_name: `String`) static |
+| 0.1.0 | `String` | [to_text](#to_text)(format: `SpriteSheet.TextFormat`) const |
 
 ## Enumerations
 

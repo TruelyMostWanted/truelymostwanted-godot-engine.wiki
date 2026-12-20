@@ -69,25 +69,25 @@ UtilityFunctions::print("Sun shadow: ", applied->get_directional_shadow_atlas_si
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `bool` | [directional_shadow_16_bits](#directional_shadow_16_bits) | `true` |
-| `int` | [directional_shadow_atlas_size](#directional_shadow_atlas_size) | `4096` |
-| `RenderingServer.ShadowQuality` | [directional_soft_shadow_filter_quality](#directional_soft_shadow_filter_quality) | `2` |
-| `bool` | [positional_shadow_atlas_16_bits](#positional_shadow_atlas_16_bits) | `true` |
-| `Viewport.PositionalShadowAtlasQuadrantSubdiv` | [positional_shadow_atlas_quad_0](#positional_shadow_atlas_quad_0) | `2` |
-| `Viewport.PositionalShadowAtlasQuadrantSubdiv` | [positional_shadow_atlas_quad_1](#positional_shadow_atlas_quad_1) | `2` |
-| `Viewport.PositionalShadowAtlasQuadrantSubdiv` | [positional_shadow_atlas_quad_2](#positional_shadow_atlas_quad_2) | `3` |
-| `Viewport.PositionalShadowAtlasQuadrantSubdiv` | [positional_shadow_atlas_quad_3](#positional_shadow_atlas_quad_3) | `4` |
-| `int` | [positional_shadow_atlas_size](#positional_shadow_atlas_size) | `4096` |
-| `RenderingServer.ShadowQuality` | [positional_soft_shadow_filter_quality](#positional_soft_shadow_filter_quality) | `2` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `bool` | [directional_shadow_16_bits](#directional_shadow_16_bits) | `true` |
+| 0.1.0 | `int` | [directional_shadow_atlas_size](#directional_shadow_atlas_size) | `4096` |
+| 0.1.0 | `RenderingServer.ShadowQuality` | [directional_soft_shadow_filter_quality](#directional_soft_shadow_filter_quality) | `2` |
+| 0.1.0 | `bool` | [positional_shadow_atlas_16_bits](#positional_shadow_atlas_16_bits) | `true` |
+| 0.1.0 | `Viewport.PositionalShadowAtlasQuadrantSubdiv` | [positional_shadow_atlas_quad_0](#positional_shadow_atlas_quad_0) | `2` |
+| 0.1.0 | `Viewport.PositionalShadowAtlasQuadrantSubdiv` | [positional_shadow_atlas_quad_1](#positional_shadow_atlas_quad_1) | `2` |
+| 0.1.0 | `Viewport.PositionalShadowAtlasQuadrantSubdiv` | [positional_shadow_atlas_quad_2](#positional_shadow_atlas_quad_2) | `3` |
+| 0.1.0 | `Viewport.PositionalShadowAtlasQuadrantSubdiv` | [positional_shadow_atlas_quad_3](#positional_shadow_atlas_quad_3) | `4` |
+| 0.1.0 | `int` | [positional_shadow_atlas_size](#positional_shadow_atlas_size) | `4096` |
+| 0.1.0 | `RenderingServer.ShadowQuality` | [positional_soft_shadow_filter_quality](#positional_soft_shadow_filter_quality) | `2` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Viewport.PositionalShadowAtlasQuadrantSubdiv` | [get_positional_shadow_atlas_quadrant_subdiv](#get_positional_shadow_atlas_quadrant_subdiv)(quadrant: `int`) const |
-| `void` | [set_positional_shadow_atlas_quadrant_subdiv](#set_positional_shadow_atlas_quadrant_subdiv)(quadrant: `int`, subdiv: `Viewport.PositionalShadowAtlasQuadrantSubdiv`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `Viewport.PositionalShadowAtlasQuadrantSubdiv` | [get_positional_shadow_atlas_quadrant_subdiv](#get_positional_shadow_atlas_quadrant_subdiv)(quadrant: `int`) const |
+| 0.1.0 | `void` | [set_positional_shadow_atlas_quadrant_subdiv](#set_positional_shadow_atlas_quadrant_subdiv)(quadrant: `int`, subdiv: `Viewport.PositionalShadowAtlasQuadrantSubdiv`) |
 
 ## Property Descriptions
 

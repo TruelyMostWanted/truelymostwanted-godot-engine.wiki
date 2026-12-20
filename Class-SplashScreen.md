@@ -33,11 +33,11 @@ The splash does not run in headless runs, dedicated server exports or with `--qu
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `float` | [fade_in_duration](#fade_in_duration) | `0.0` |
-| `float` | [min_duration](#min_duration) | `2.0` |
-| `bool` | [skippable](#skippable) | `true` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.2.2 | `float` | [fade_in_duration](#fade_in_duration) | `0.0` |
+| 0.2.2 | `float` | [min_duration](#min_duration) | `2.0` |
+| 0.2.2 | `bool` | [skippable](#skippable) | `true` |
 
 ## Property Descriptions
 

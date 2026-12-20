@@ -28,23 +28,23 @@ A named number with a type, a default and limits. See [Statistics](Statistics) f
 
 ## Properties
 
-| Type | Name | Default | Description |
-|---|---|---|---|
-| `StringName` | `id` | `&""` | Unique, case-sensitive identifier. Required. A `Statistics.id` adds a prefix: `resource_id/id`. |
-| `String` | `display_name` | `""` | Name shown by the Controls. Translated by the Controls. |
-| `String` | `description` | `""` | Text for the game or the editor. |
-| `Statistic.Type` | `value_type` | `TYPE_INT` | `INT` or `FLOAT`. |
-| `float` | `default_value` | `0.0` | Value after loading, after `reset_value()`, in the value type, clamped. |
-| `float` | `min_value` | `-INF` | Lowest allowed value. |
-| `float` | `max_value` | `INF` | Highest allowed value. |
-| `float` | `step` | `0.0` | Rounds every new value to a multiple of `step`. `0`: no rounding (`INT` uses 1). Also the Inspector step. |
-| `bool` | `increment_only` | `false` | Refuses lower values from `set_value()`. |
+| Version | Type | Name | Default | Description |
+|---|---|---|---|---|
+| 0.3.0 | `StringName` | `id` | `&""` | Unique, case-sensitive identifier. Required. A `Statistics.id` adds a prefix: `resource_id/id`. |
+| 0.3.0 | `String` | `display_name` | `""` | Name shown by the Controls. Translated by the Controls. |
+| 0.3.0 | `String` | `description` | `""` | Text for the game or the editor. |
+| 0.3.0 | `Statistic.Type` | `value_type` | `TYPE_INT` | `INT` or `FLOAT`. |
+| 0.3.0 | `float` | `default_value` | `0.0` | Value after loading, after `reset_value()`, in the value type, clamped. |
+| 0.3.0 | `float` | `min_value` | `-INF` | Lowest allowed value. |
+| 0.3.0 | `float` | `max_value` | `INF` | Highest allowed value. |
+| 0.3.0 | `float` | `step` | `0.0` | Rounds every new value to a multiple of `step`. `0`: no rounding (`INT` uses 1). Also the Inspector step. |
+| 0.3.0 | `bool` | `increment_only` | `false` | Refuses lower values from `set_value()`. |
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| `Variant` | `get_typed_default()` |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.0 | `Variant` | `get_typed_default()` |
 
 - `get_typed_default()`: returns `default_value` in the type of `value_type`, clamped to the limits.
 
