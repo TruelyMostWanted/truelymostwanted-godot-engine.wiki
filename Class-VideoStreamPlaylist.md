@@ -18,8 +18,9 @@ Several films that a video player shows one after the other.
 4\. [Properties](#properties)<br>
 5\. [Methods](#methods)<br>
 6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [shuffle](#shuffle)<br>
-&emsp;6.2\. [streams](#streams)<br>
+&emsp;6.1\. [loop](#loop)<br>
+&emsp;6.2\. [shuffle](#shuffle)<br>
+&emsp;6.3\. [streams](#streams)<br>
 7\. [Method Descriptions](#method-descriptions)<br>
 &emsp;7.1\. [add_stream](#add_stream)<br>
 &emsp;7.2\. [find_stream](#find_stream)<br>
@@ -43,8 +44,8 @@ Use it for the intro of a game, or for a film made of several files. Choose it a
 
 - **No empty frame:** the player opens the next film before it is needed. Every frame has a picture, also from WebM to Ogg Theora.
 - **Between two films:** the player looks for a [VideoStreamTransition](Class-VideoStreamTransition) in the lists, in the order of [`transition_to()`](Class-VideoStreamPlayer#transitions). If there is none, it cuts.
-- **Repeat:** use `loop` of the player. It repeats the whole list. With one film in the list, this film repeats with a cut, without an empty frame.
-- **Forward and back:** `play_next_track()`, `play_previous_track()` and `play_track()` of the player. With `loop`, they go around the ends of the list.
+- **Repeat:** `loop` of the list repeats the whole list. `loop` of the player repeats only the film that plays. With one film in the list, this film repeats with a cut, without an empty frame.
+- **Forward and back:** `restart_track()`, `play_previous_track()`, `play_next_track()`, `finish_track()` and `play_track()` of the [player](Class-VideoStreamPlayer#playlists). With `loop` of the list, they go around its ends.
 - **Subtitles:** each film has its own. A [SubtitlePlayer](Class-SubtitlePlayer) follows the film that is shown.
 - **Cutscenes:** a saved playlist works as `video_path` of a [Cutscene](Class-Cutscene). Skipping ends the whole list.
 - **Films that do not open:** an empty entry, a missing or broken file, and a playlist in the playlist give one error each. The next film comes. If no film is left, the player stops and emits `finished`.
@@ -88,6 +89,7 @@ public override void _Ready()
 
 | Type | Name | Default |
 |---|---|---|
+| `bool` | [loop](#loop) | `false` |
 | `bool` | [shuffle](#shuffle) | `false` |
 | `VideoStream[]` | [streams](#streams) | `[]` |
 
@@ -104,12 +106,19 @@ public override void _Ready()
 
 ## Property Descriptions
 
+### loop
+`bool` **loop** = `false`
+- `void set_loop(value: bool)`
+- `bool has_loop()`
+
+If `true`, the list has no end: after the last film comes the first one, also for `play_next_track()` and `finish_track()`, and before the first one the last, for `play_previous_track()`. With `shuffle`, each round has a new order. If `false`, the list ends after its last film, and the player emits `finished`. `loop` of the player repeats only the film that plays. Changing it while the list plays counts from the next change on. On invalid input: both values are valid.
+
 ### shuffle
 `bool` **shuffle** = `false`
 - `void set_shuffle(value: bool)`
 - `bool get_shuffle()`
 
-If `true`, the order is random, and each round has a new one. Each film comes once per round. `play_next_track()` and `play_previous_track()` of the player follow this order. On invalid input: both values are valid.
+If `true`, the order is random, and each round has a new one. Each film comes once per round. `play_next_track()` and `play_previous_track()` of the player follow this order. The next film is never the same one by chance, also from one round to the next, if there is another film. On invalid input: both values are valid.
 
 ### streams
 `VideoStream[]` **streams** = `[]`
@@ -154,7 +163,9 @@ Removes the film at `index`. If it plays at the moment, it plays to its end. On 
 
 | Question | Decision | Example |
 |---|---|---|
-| Why is there no `loop`, as in `AudioStreamPlaylist`? | The player has one already. Two settings for the same thing would be confusing. (decided by the agent, 2026-12-20) | `$Player.loop = true` |
+| Why a `loop` here, next to the one of the player? | Random order and going around belong to the list, as in `AudioStreamPlaylist`. `loop` of the player repeats one film. (decided by me, 2026-12-20) | `intro.loop = true` |
+| Why is `loop` off at first? | An intro plays once and then opens the menu. `AudioStreamPlaylist` starts with it on, because music mostly repeats. (decided by the agent, 2026-12-20) | `gallery.loop = true` |
+| Can the next film be the same one by chance? | No, if there is another one. Otherwise "next" seems to do nothing. (decided by me, 2026-12-20) | `films.shuffle = true` |
 | Why are there no start times? | All films would have to be opened first. That took 3 to 20 ms for each one on my computer. (decided by the agent, 2026-12-20) | `track_changed` tells which film starts |
 | Can a playlist be in a playlist? | No. The index of a film would no longer be clear. (decided by the agent, 2026-12-20) | `intro.add_stream(more_films)` gives an error |
-| Why the names of `AudioStreamPlaylist`? | Who knows one class knows the other one. (decided by the agent, 2026-12-20) | `add_stream()`, `streams`, `shuffle` |
+| Why the names of `AudioStreamPlaylist`? | Who knows one class knows the other one. (decided by the agent, 2026-12-20) | `add_stream()`, `streams`, `shuffle`, `loop` |

@@ -5,7 +5,7 @@
 > **STATUS:** 🟡 Planned<br>
 > **FEATURE:** [#1564](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1564)
 
-A `VideoStreamPlaylist` shows several films one after the other in one player, without an empty frame between them. This page builds the intro of a game that a key skips film by film, then a gallery with two buttons. Every name is explained in [[Class-VideoStreamPlaylist]] and [[Class-VideoStreamPlayer]].
+A `VideoStreamPlaylist` shows several films one after the other in one player, without an empty frame between them. This page builds the intro of a game that a key skips film by film, then a gallery with the four buttons of a music player `[<] [<<] [>>] [>]`. Every name is explained in [[Class-VideoStreamPlaylist]] and [[Class-VideoStreamPlayer]].
 
 <!-- toc -->
 **Contents**
@@ -31,8 +31,9 @@ A `VideoStreamPlaylist` shows several films one after the other in one player, w
 | You want | Take |
 |---|---|
 | The films of an intro, one after the other | A `VideoStreamPlaylist`, as on this page |
-| Films behind a menu that repeat | The same, with **Loop** of the player |
-| A gallery with forward and back | `play_next_track()` and `play_previous_track()`, step 3 |
+| Films behind a menu that repeat | The same, with **Loop** of the list |
+| One film that repeats until a key | **Loop** of the player |
+| A gallery with forward and back | `restart_track()`, `play_previous_track()`, `play_next_track()`, `finish_track()`, step 3 |
 | Another film at any moment, such as a TV channel | [[Video-Transitions]] |
 | Several sounds one after the other | [[Audio-Player-Fades-And-Playlists]] |
 
@@ -69,7 +70,7 @@ streams = Array[VideoStream]([ExtResource("1"), ExtResource("2"), ExtResource("3
 
 ![Sketch of the inspector of VideoStreamPlaylist: three films, marked films, an empty list](images/Video-Playlists/inspector-playlist.png)
 
-Start the scene. The films follow each other, and the first picture of a film comes directly after the last one before it. With **Loop** of the player, the list repeats. With **Shuffle** of the list, each round has a new order.
+Start the scene. The films follow each other, and the first picture of a film comes directly after the last one before it. With **Loop** of the list, the list repeats. With **Shuffle** of the list, each round has a new order. **Loop** of the player repeats only the film that plays.
 
 ![Sketch of the inspector of two video players with a playlist: an intro that plays once, and films behind a menu that repeat](images/Video-Playlists/player-with-playlist.png)
 
@@ -210,7 +211,7 @@ void Intro::_open_menu() {
 
 ### 3. Go forward, back, or to any film
 
-A gallery shows all story films. Two buttons go forward and back, and a click on a title opens its film. Turn on **Loop** of the player: then the last film leads to the first one, and the first one back to the last:
+A gallery shows all story films. Four buttons `Restart` (`<`), `Previous` (`<<`), `Next` (`>>`) and `Finish` (`>`) work as on a music player, and a click on a title opens its film. Turn on **Loop** of the list: then the last film leads to the first one, and the first one back to the last:
 
 **GDScript**
 ```gdscript
@@ -219,6 +220,12 @@ func _on_next_pressed() -> void:
 
 func _on_previous_pressed() -> void:
 	player.play_previous_track()
+
+func _on_restart_pressed() -> void:
+	player.restart_track()
+
+func _on_finish_pressed() -> void:
+	player.finish_track()
 
 func _on_title_selected(index: int) -> void:
 	player.play_track(index)
@@ -229,6 +236,10 @@ func _on_title_selected(index: int) -> void:
 private void OnNextPressed() => _player.PlayNextTrack();
 
 private void OnPreviousPressed() => _player.PlayPreviousTrack();
+
+private void OnRestartPressed() => _player.RestartTrack();
+
+private void OnFinishPressed() => _player.FinishTrack();
 
 private void OnTitleSelected(long index) => _player.PlayTrack(index: (int)index);
 ```
@@ -243,6 +254,14 @@ void Gallery::_on_previous_pressed() {
 	player->call("play_previous_track");
 }
 
+void Gallery::_on_restart_pressed() {
+	player->call("restart_track");
+}
+
+void Gallery::_on_finish_pressed() {
+	player->call("finish_track");
+}
+
 void Gallery::_on_title_selected(int p_index) {
 	player->call("play_track", p_index);
 }
@@ -250,14 +269,18 @@ void Gallery::_on_title_selected(int p_index) {
 
 Both calls take a number. `play_next_track(2)` goes two films forward:
 
-![Sketch of six cases: one forward, two back, around the end, after the last film, before the first film, random order](images/Video-Playlists/next-and-previous.png)
+![Sketch of nine cases: one forward, two back, around the end, after the last film, before the first film, random order, start again, end the film, end while the film repeats](images/Video-Playlists/next-and-previous.png)
 
-| You call | **Loop** is on | **Loop** is off |
+| You call | **Loop** of the list is on | **Loop** of the list is off |
 |---|---|---|
 | `play_next_track()` at the last film | The first film comes | The list is over, `finished` comes |
 | `play_previous_track()` at the first film | The last film comes | The first film goes on |
+| `finish_track()` at the last film | The first film comes | The list is over, `finished` comes |
+| `restart_track()` | The same film from its start | The same film from its start |
 
-With **Shuffle**, both follow the order that is shown. So back leads to the film you saw before.
+With **Loop** of the player, `finish_track()` and the end of a film start the same film again. `play_next_track()` still goes to the next one.
+
+With **Shuffle**, both follow the order that is shown. So back leads to the film you saw before, and next never shows the same film again by chance.
 
 ### 4. Let the films flow into each other
 
@@ -290,13 +313,13 @@ Choose `intro.tres` as **Video Path** of a [[Class-Cutscene]]. Skipping the cuts
 
 ### C++ (GDExtension)
 
-The C++ examples above use `call()` and `connect()`. godot-cpp knows `VideoStreamPlaylist`, `play_next_track()`, `play_previous_track()` and `play_track()` by name only if you regenerate `extension_api.json` with this engine. `Intro` and `Gallery` are classes of your extension. `player` is their member.
+The C++ examples above use `call()` and `connect()`. godot-cpp knows `VideoStreamPlaylist`, `restart_track()`, `play_next_track()`, `play_previous_track()`, `finish_track()` and `play_track()` by name only if you regenerate `extension_api.json` with this engine. `Intro` and `Gallery` are classes of your extension. `player` is their member.
 
 <!-- chapter 3: embed of the C++ example -->
 
 ## Example
 
-The intro with three films and the gallery with two buttons, in GDScript and in C#.
+The intro with three films and the gallery with four buttons, in GDScript and in C#.
 
 <!-- chapter 3: link to the folder video-playlists in the test project -->
 
