@@ -31,7 +31,14 @@ A control used for video playback.
 
 A control used for playback of [VideoStream](Class-VideoStream) resources.
 
-Supported video formats are [Ogg Theora](https://www.theora.org/) (`.ogv`, [VideoStreamTheora](https://docs.godotengine.org/en/stable/classes/class_videostreamtheora.html)) and any format exposed via a GDExtension plugin.
+**Supported video formats:**
+
+| File | Class | Picture | Sound |
+|---|---|---|---|
+| `.webm` | [VideoStreamWebm](Class-VideoStreamWebm) | VP9 or VP8, can be see-through | Opus or Vorbis |
+| `.ogv` | [VideoStreamTheora](https://docs.godotengine.org/en/stable/classes/class_videostreamtheora.html) | Theora | Vorbis |
+
+A GDExtension plugin can add more formats.
 
 **Warning:** On Web, video playback *will* perform poorly due to missing architecture-specific assembly optimizations.
 
@@ -157,6 +164,8 @@ Whether the player also draws itself.
 | Scenes without `target_texture` | Nothing changes, neither the look nor the saved file. |
 
 ### In the editor
+
+![Sketch of the inspector of VideoStreamPlayer: without a texture, with a texture, and with both](images/Video-On-Many-Surfaces/inspector-player.png)
 
 The film does not play in the editor, as today. The surfaces have the right size and are transparent.
 

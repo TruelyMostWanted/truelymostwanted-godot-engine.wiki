@@ -15,11 +15,11 @@
 
 [VideoStream](https://docs.godotengine.org/en/stable/classes/class_videostream.html) resource handling the [WebM](https://www.webmproject.org/) video format with `.webm` extension. WebM is currently decoded on the CPU, but decoding its video may be hardware-accelerated in the future.
 
-The supported video codec is VP9, and the supported audio codecs are Opus and Vorbis.
+The supported video codecs are VP9 and VP8, and the supported audio codecs are Opus and Vorbis.
 
 WebM is more efficient than [VideoStreamTheora](https://docs.godotengine.org/en/stable/classes/class_videostreamtheora.html), but is more intensive to decode on the CPU.
 
-**Note:** The VP8, AV1 and AV2 video codecs are not supported, and will result in a blank video.
+**Note:** The AV1 and AV2 video codecs are not supported, and will result in a blank video. VP8 is missing too if the engine was built with `webm_vp8=no`.
 
 **Note:** Unlike [VideoStreamTheora](https://docs.godotengine.org/en/stable/classes/class_videostreamtheora.html), an alpha channel (also known as transparency) is supported. This means WebM videos may contain transparent areas.
 
