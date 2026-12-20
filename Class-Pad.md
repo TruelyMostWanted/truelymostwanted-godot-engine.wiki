@@ -15,20 +15,21 @@ A colored button that reacts on press, also to a MIDI note.
 4\. [Properties](#properties)<br>
 5\. [Methods](#methods)<br>
 6\. [Constants](#constants)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [action_mode](#action_mode)<br>
-&emsp;7.2\. [color](#color)<br>
-&emsp;7.3\. [midi_channel](#midi_channel)<br>
-&emsp;7.4\. [midi_note](#midi_note)<br>
-&emsp;7.5\. [pad_config](#pad_config)<br>
-8\. [Method Descriptions](#method-descriptions)<br>
-&emsp;8.1\. [get_press_velocity](#get_press_velocity)<br>
-9\. [Decisions](#decisions)
+7\. [Theme Properties](#theme-properties)<br>
+8\. [Property Descriptions](#property-descriptions)<br>
+&emsp;8.1\. [action_mode](#action_mode)<br>
+&emsp;8.2\. [color](#color)<br>
+&emsp;8.3\. [midi_channel](#midi_channel)<br>
+&emsp;8.4\. [midi_note](#midi_note)<br>
+&emsp;8.5\. [pad_config](#pad_config)<br>
+9\. [Method Descriptions](#method-descriptions)<br>
+&emsp;9.1\. [get_press_velocity](#get_press_velocity)<br>
+10\. [Decisions](#decisions)
 <!-- /toc -->
 
 ## Responsibility
 
-- **Does:** turns a press by mouse, finger, key, gamepad or MIDI note into one press with a strength, and shows a color.
+- **Does:** turns a press by mouse, finger, key, gamepad or MIDI note into one press with a strength, and draws the look of every pad.
 - **Does not:** hold settings for several pads (that is [PadConfig](Class-PadConfig)), play sounds (that is [AudioStreamPad](Class-AudioStreamPad)) or run calls from a resource (that is [CallableButton](Class-CallableButton)).
 - **Used by:** [AudioStreamPad](Class-AudioStreamPad), the user's scripts and own pads. Planned: `CallablePad` (#955) and `EventPad` (#1239).
 - **Data model:** [#1185](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1185), `Pad`.
@@ -41,6 +42,7 @@ Use a `Pad` for a board of colored buttons, such as a drum machine or a skill ba
 - **Key and gamepad:** set `shortcut`, as for every button. A held key presses once. If two pads have the same key, only one is pressed.
 - **MIDI:** set `midi_note` and call `OS.open_midi_inputs()` once when the game starts. A pad never opens MIDI itself. All pads with the note are pressed. A note that ends does nothing.
 - **Light:** a key, a gamepad button, a MIDI note or `press()` lights the pad for a moment, if `shortcut_feedback` is on. The time is the project setting `gui/timers/button_shortcut_feedback_highlight_time`.
+- **Look:** one box, `panel`, for all states, tinted with `color`. Set it in the theme for all pads or on one pad, see [Theme Properties](#theme-properties). Classes that extend `Pad` draw nothing themselves.
 - **Hidden or disabled:** the pad does not react to keys and notes. Pages of pads can share them.
 - **Settings in a file:** set `pad_config`, if several pads share a look or the same pad is on several boards. Without it, the pad uses its own values. The table at [pad_config](#pad_config) says which value counts.
 
@@ -108,6 +110,32 @@ public partial class LightPad : Pad
 | `MIDI_CHANNEL_ANY` | -1 | The pad listens to all channels. |
 | `MIDI_NOTE_NONE` | -1 | The pad does not listen to MIDI. |
 
+## Theme Properties
+
+| Type | Name | Default | Description |
+|---|---|---|---|
+| `StyleBox` | panel | white `StyleBoxFlat` with a border of 2 pixels | Box of the pad in every state, tinted with its color. |
+
+Set it in a theme for the type `Pad`, then it holds for every kind of pad. Or set it on one pad, under "Theme Overrides > Styles". The theme properties of `Button` work too. A box for a single state wins over `panel` in this state and is drawn as it is, without tint:
+
+| State | Tint of `panel` | Box that wins |
+|---|---|---|
+| At rest | 55 % of the color | `normal` |
+| Mouse over | 72 % of the color | `hover` |
+| Pressed or on | the full color, for the border 55 % closer to white | `pressed` |
+| Pressed or on, mouse over | as pressed | `hover_pressed`, then `pressed` |
+| Disabled | as at rest, but only 40 % opaque | `disabled` |
+
+- **Which boxes win:** those set on the pad, or in a theme for `Pad`, for a class that extends it, or for the `theme_type_variation` of the pad. A box that a theme sets for `Button` does not count, it is for normal buttons.
+- **Right-to-left text:** a `_mirrored` box, such as `normal_mirrored`, goes before the one without. There is no mirrored `panel`.
+- **Focus:** the box `focus` is drawn on top, without tint, as on every button. It does not take the corners of `panel`. For a round pad, set a round `focus` for `Pad` too.
+- **Kinds of boxes:** the tint multiplies the colors of the box. So take white or light gray for a `StyleBoxFlat`, and a light picture for a `StyleBoxTexture`. Only `StyleBoxFlat` has the lighter border. A `StyleBoxLine` is a tinted line. A `StyleBoxEmpty` shows only text and icon. A `StyleBox` with an own `_draw()` is drawn without tint.
+- **Text and icon on `panel`:** black or white, whichever reads better. A picture counts as white. A font or icon color wins if it is set in the same places as a box that wins.
+- **Text and icon elsewhere:** on the box of a single state, on a `StyleBoxEmpty` and with `flat` on, they have the colors of the theme, as on a button.
+- **Size:** the content margins of the box that is drawn count. If the boxes have different margins, turn on `align_to_largest_stylebox`, as for a button.
+
+On invalid input: there is none. If a theme has no `panel`, the default one is used.
+
 ## Property Descriptions
 
 ### action_mode
@@ -118,7 +146,7 @@ The property of `BaseButton`, with another default: a pad reacts on press, a but
 ### color
 `Color` **color**
 
-Color of the pad. The boxes of the theme type `Pad` are gray and take this color: darker at rest, full while pressed or switched on. Text and icon are black or white, whichever reads better. A font color set on the pad itself wins. A color in `pad_config` counts instead of this one.
+Color of the pad. It tints the box `panel` of the theme: darker at rest, full while pressed or switched on. Text and icon are black or white, whichever reads better. [Theme Properties](#theme-properties) says what else can be set. A color in `pad_config` counts instead of this one.
 
 On invalid input: there is none. With an alpha below 1, the pad is see-through.
 
@@ -168,3 +196,8 @@ Returns how hard the last press was, above 0.0 and up to 1.0. Only MIDI has a st
 | Why no field for a key? | `shortcut` of the button does it, also for gamepads. (decided by the agent, 2026-12-19) | `pad.shortcut = kick_key` |
 | Why are the settings on the pad too? | One pad alone needs no second file. (decided by the agent, 2026-12-20) | `pad.color = Color.TOMATO` |
 | Why does `text` not return the text of the file? | It would be saved into the scene and stay there when the file changes. (decided by the agent, 2026-12-20) | `pad.pad_config.text` |
+| How do I style a pad? | With one box `panel` for all states, tinted with `color`. (decided by me, 2026-12-20) | `theme.set_stylebox("panel", "Pad", box)` |
+| Do the boxes of `Button` still work? | Yes. A box for a single state wins there, without tint. (decided by me, 2026-12-20) | `add_theme_stylebox_override("pressed", box)` |
+| Which class draws it? | Only `Pad`, so all kinds of pads look the same. (decided by me, 2026-12-20) | `AudioStreamPad` |
+| Why does `Button/normal` of my theme not count? | Nearly every theme has it. `panel` would never be seen. (decided by the agent, 2026-12-20) | `theme.set_stylebox("normal", "Pad", box)` |
+| Why does the text not turn black or white on an own box? | The pad cannot know how the box looks. The font color is yours then too. (decided by the agent, 2026-12-20) | `font_pressed_color` |

@@ -139,7 +139,7 @@ Returns the text as one entry for the translation list, or an empty array withou
 | Why is there no action in it? | One job per class. Every kind of pad can use the same file. (decided by the agent, 2026-12-20) | `pad.sound_names = ["rain"]` |
 | Why text, icon and shortcut, when `Button` has them? | The same pad on two boards would be written twice. (decided by the agent, 2026-12-20) | `harbor_rain.pad_config = rain` |
 | Why no `toggle_mode`? | It says what a press does. That stays on the pad. (decided by the agent, 2026-12-20) | `pad.toggle_mode = true` |
-| Why no font and no size? | The theme has them, for all pads at once. (decided by the agent, 2026-12-20) | `theme_type_variation` |
+| Why no font, no size and no box? | The theme has them, for all pads at once. `color` tints the box of the theme. (decided by the agent, 2026-12-20) | `theme_type_variation` |
 | Why can a value be empty? | So many pads share one color and keep their own texts. (decided by the agent, 2026-12-20) | `look.color = Color.TOMATO` |
 | Why does alpha 0 mean "no color"? | A pad that nobody can see is no use. `ItemList` does the same with its background color. (decided by the agent, 2026-12-20) | `Color(0, 0, 0, 0)` |
 | Why are the values not copied into the pad? | Then a change in the file would not reach the pad, and its own values would be lost. (decided by the agent, 2026-12-20) | `rain.color = Color.MIDNIGHT_BLUE` |

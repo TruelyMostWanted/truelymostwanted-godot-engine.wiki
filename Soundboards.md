@@ -20,8 +20,9 @@ A soundboard is a set of colored pads that play sounds by mouse, finger, key, ga
 &emsp;4.7\. [7. Build a board from the bank](#7-build-a-board-from-the-bank)<br>
 &emsp;4.8\. [8. Play a sound without a pad](#8-play-a-sound-without-a-pad)<br>
 &emsp;4.9\. [9. Make your own pad](#9-make-your-own-pad)<br>
-&emsp;4.10\. [When something goes wrong](#when-something-goes-wrong)<br>
-&emsp;4.11\. [C++ (GDExtension)](#c-gdextension)<br>
+&emsp;4.10\. [10. Give all pads your own look](#10-give-all-pads-your-own-look)<br>
+&emsp;4.11\. [When something goes wrong](#when-something-goes-wrong)<br>
+&emsp;4.12\. [C++ (GDExtension)](#c-gdextension)<br>
 5\. [Example](#example)<br>
 6\. [Further](#further)<br>
 7\. [Measurements](#measurements)
@@ -278,6 +279,112 @@ public partial class LightPad : Pad
 }
 ```
 
+### 10. Give all pads your own look
+
+All pads should be round. Each one keeps its own color:
+
+1. Open the theme of your project and add the type `Pad`. If you have none, create a `Theme` and set it on the node "Soundboard".
+2. Add a `StyleBoxFlat` as "panel". Make its background and its border white, the border 2 pixels wide, and set the corners to 20.
+3. Run the scene. Every pad has the round box, tinted with its color: darker at rest, full while it plays.
+
+![Sketch of the box panel in the theme editor, of the same box on one pad in the inspector, and of the boards in the game](images/Soundboards/inspector-pad-panel.png)
+
+For one pad only, set "Panel" under "Theme Overrides > Styles" of that pad. With a picture, take a light one in a `StyleBoxTexture`, because the color can only make it darker. The frame of the focus is a box of its own, "focus". Make it round too if your pads are round.
+
+![Sketch of pads with the default box, a round box, a picture, an own box for pressed and no box, each in all states](images/Soundboards/pad-boxes.png)
+
+A script can do it too. This one makes all pads below the node "Soundboard" round, and gives the pad "Kick" a black box while it is pressed:
+
+**GDScript**
+```gdscript
+# round_pads.gd
+extends PanelContainer
+
+@export var kick: Pad
+
+func _ready() -> void:
+	theme = Theme.new()
+	theme.set_stylebox("panel", "Pad", _make_box(Color.WHITE))
+	kick.add_theme_stylebox_override("pressed", _make_box(Color.BLACK))
+
+func _make_box(background: Color) -> StyleBoxFlat:
+	var box := StyleBoxFlat.new()
+	box.bg_color = background
+	box.border_color = Color.WHITE
+	box.set_border_width_all(2)
+	box.set_corner_radius_all(20)
+	box.set_content_margin_all(12)
+	return box
+```
+
+**C#**
+```csharp
+// RoundPads.cs
+using Godot;
+
+public partial class RoundPads : PanelContainer
+{
+    [Export] public Pad Kick { get; set; }
+
+    public override void _Ready()
+    {
+        Theme = new Theme();
+        Theme.SetStylebox(name: "panel", themeType: "Pad", texture: MakeBox(background: Colors.White));
+        Kick.AddThemeStyleboxOverride(name: "pressed", stylebox: MakeBox(background: Colors.Black));
+    }
+
+    private static StyleBoxFlat MakeBox(Color background)
+    {
+        var box = new StyleBoxFlat { BgColor = background, BorderColor = Colors.White };
+        box.SetBorderWidthAll(width: 2);
+        box.SetCornerRadiusAll(radius: 20);
+        box.SetContentMarginAll(offset: 12);
+        return box;
+    }
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/button.hpp>
+#include <godot_cpp/classes/panel_container.hpp>
+#include <godot_cpp/classes/style_box_flat.hpp>
+#include <godot_cpp/classes/theme.hpp>
+
+using namespace godot;
+
+class RoundPads : public PanelContainer {
+	GDCLASS(RoundPads, PanelContainer)
+
+	static Ref<StyleBoxFlat> make_box(const Color &background) {
+		Ref<StyleBoxFlat> box;
+		box.instantiate();
+		box->set_bg_color(background);
+		box->set_border_color(Color("white"));
+		box->set_border_width_all(2);
+		box->set_corner_radius_all(20);
+		box->set_content_margin_all(12);
+		return box;
+	}
+
+protected:
+	static void _bind_methods() {}
+
+public:
+	void _ready() override {
+		Ref<Theme> look;
+		look.instantiate();
+		look->set_stylebox("panel", "Pad", make_box(Color("white")));
+		set_theme(look);
+
+		Button *kick = get_node<Button>("Board/Kick");
+		kick->add_theme_stylebox_override("pressed", make_box(Color("black")));
+	}
+};
+```
+
+The black box is not tinted, because it is for one state only. The other states of "Kick" still show the round box in its color. Text on the black box has the font color of the theme, which is light. For a light box, set "font_pressed_color" too.
+
 ### When something goes wrong
 
 The game goes on in each case.
@@ -289,12 +396,16 @@ The game goes on in each case.
 | MIDI does nothing | `OS.open_midi_inputs()` is missing, or on Windows another program uses the device. |
 | A loop does not stop | "Toggle Mode" is off. Call `stop()`, and turn it on. |
 | A new text or color of the pad does not show | Its `PadConfig` sets the same value. Change it there, or empty it there. |
+| Boxes that the theme sets for `Button` do not show on pads | They are for normal buttons. Set them for the type `Pad`. |
+| A pad with an own box stays dark | The box or its picture is dark. Take a white or light one, the color makes it darker. |
 | Other pads change too | They share the `PadConfig`. Choose "Make Unique" in the menu of "Pad Config". |
 | The pad plays too late | Lower "Output Latency" in the project settings, under Audio > Driver. |
 
 ![Sketch of the errors in the debugger: a wrong name, a name without a sound, a wrong note and no MIDI on this system](images/Soundboards/debugger-errors.png)
 
 ### C++ (GDExtension)
+
+The C++ example of step 10 needs only classes of Godot, because a pad is a `Button` and `Pad` is the name of a type in the theme. Register `RoundPads` in your extension like any other class.
 
 <!-- chapter 3: example with a class that extends Pad -->
 
