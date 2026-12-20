@@ -2,7 +2,7 @@
 
 > **Status:** 🟡 Planned · Docs: [#1344](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1344) · Version: 0.4.0
 
-One menu for every screen: a row on a desktop, a column on a phone, and nothing under the notch. This page builds a title screen with four buttons. Every name is explained in [[Class-ResponsiveContainer]], [[Class-ResponsiveRule]] and [[Class-SafeAreaContainer]].
+One menu for every screen: a row on a desktop, a column on a phone, and nothing under the notch. This page builds a title screen with four buttons, and an inventory with one container inside another. Every name is explained in [[Class-ResponsiveContainer]], [[Class-ResponsiveRule]] and [[Class-SafeAreaContainer]].
 
 <!-- toc -->
 **Contents**
@@ -19,9 +19,10 @@ One menu for every screen: a row on a desktop, a column on a phone, and nothing 
 &emsp;4.6\. [6. Use one rule in several menus](#6-use-one-rule-in-several-menus)<br>
 &emsp;4.7\. [7. Do more when the layout changes](#7-do-more-when-the-layout-changes)<br>
 &emsp;4.8\. [8. Use it in a small place](#8-use-it-in-a-small-place)<br>
-&emsp;4.9\. [9. Test sizes you do not have](#9-test-sizes-you-do-not-have)<br>
-&emsp;4.10\. [When something goes wrong](#when-something-goes-wrong)<br>
-&emsp;4.11\. [C++ (GDExtension)](#c-gdextension)<br>
+&emsp;4.9\. [9. Put one inside another](#9-put-one-inside-another)<br>
+&emsp;4.10\. [10. Test sizes you do not have](#10-test-sizes-you-do-not-have)<br>
+&emsp;4.11\. [When something goes wrong](#when-something-goes-wrong)<br>
+&emsp;4.12\. [C++ (GDExtension)](#c-gdextension)<br>
 5\. [Example](#example)<br>
 6\. [Further](#further)<br>
 7\. [Measurements](#measurements)
@@ -32,6 +33,7 @@ One menu for every screen: a row on a desktop, a column on a phone, and nothing 
 | You want | Take |
 |---|---|
 | A row on wide screens, a column on narrow ones | `ResponsiveContainer` |
+| Two areas that each adapt to their own room | One `ResponsiveContainer` inside another, see step 9 |
 | Cards of the same size that fill the lines | [[Class-FlexContainer]] with `wrap`, no rules needed |
 | Content away from the notch | `SafeAreaContainer` |
 | Larger text and buttons on a phone | `Window.content_scale_factor` |
@@ -52,6 +54,13 @@ One menu for every screen: a row on a desktop, a column on a phone, and nothing 
       - `Column` (VBoxContainer)
         - `Logo` (TextureRect)
         - `Menu` (ResponsiveContainer) with the buttons `NewGame`, `Continue`, `Settings`, `Quit`
+- `inventory.tscn`, for step 9:
+  - `Inventory` (Control)
+    - `Layout` (ResponsiveContainer)
+      - `Cards` (FlexContainer) with one button per item
+      - `Details` (ResponsiveContainer)
+        - `Picture` (TextureRect)
+        - `Text` (Label)
 - `wide.tres`: a `ResponsiveRule` that several menus share.
 
 ## Use it
@@ -251,7 +260,94 @@ On an upright phone no rule applies at the start, so no signal comes. Hide the l
 
 `min_width` looks at the container, not at the window. Put the list of tools into a sidebar with 160 pixels and give it a rule from 400. It stays a column, also on a large screen. If the player drags the sidebar wider, it becomes a row.
 
-### 9. Test sizes you do not have
+### 9. Put one inside another
+
+An inventory has cards and the details of one item. On a desktop the details stand next to the cards, on a phone below them. Each container decides for itself, so you can nest them in any order.
+
+![Sketch of the inventory, wide, in between and narrow, and without Expand](images/Responsive-Layouts/inventory-nested.png)
+
+1. Add the nodes of `inventory.tscn` from above. Set `Layout` to "Full Rect", with a distance of 16 on each side.
+2. `Layout`: set `direction` to Column, `gap` to 16, and load `wide.tres` into its rules.
+3. `Cards`: set `wrap` to Wrap and `gap` and `line_gap` to 8. Each card has a `custom_minimum_size` of 96 x 96.
+4. `Details`: set `direction` to Column and `gap` to 8, and add a rule with a `min_width` of 420, `align_items` on Start and `gap` 8. Start keeps the picture from growing as high as the window. The picture is 128 x 128, the text has `autowrap_mode` on Word.
+5. Switch on "Expand" in the horizontal size of `Cards`, `Details` and `Text`. In a row, a child without it gets no more than the width it needs. The cards would stand one below the other, and the details would stay narrow.
+
+The main part in code:
+
+**GDScript**
+```gdscript
+$Layout.rules = [preload("res://wide.tres")] as Array[ResponsiveRule]
+$Layout/Cards.wrap = FlexContainer.WRAP_WRAP
+$Layout/Cards.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+
+var beside := ResponsiveRule.new()
+beside.resource_name = "Beside"
+beside.min_width = 420
+beside.align_items = FlexContainer.ALIGN_START
+beside.gap = 8
+$Layout/Details.rules = [beside] as Array[ResponsiveRule]
+$Layout/Details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+```
+
+**C#**
+```csharp
+var wide = GD.Load<ResponsiveRule>(path: "res://wide.tres");
+GetNode<ResponsiveContainer>(path: "Layout").Rules = new Godot.Collections.Array<ResponsiveRule> { wide };
+
+var cards = GetNode<FlexContainer>(path: "Layout/Cards");
+cards.Wrap = FlexContainer.WrapMode.Wrap;
+cards.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
+
+var beside = new ResponsiveRule();
+beside.ResourceName = "Beside";
+beside.MinWidth = 420;
+beside.AlignItems = FlexContainer.AlignMode.Start;
+beside.Gap = 8;
+
+var details = GetNode<ResponsiveContainer>(path: "Layout/Details");
+details.Rules = new Godot.Collections.Array<ResponsiveRule> { beside };
+details.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
+```
+
+**C++ (GDExtension)**
+```cpp
+// Needs <godot_cpp/classes/class_db_singleton.hpp>, <godot_cpp/classes/control.hpp>,
+// <godot_cpp/classes/resource.hpp> and <godot_cpp/classes/resource_loader.hpp>.
+Control *layout = get_node<Control>("Layout");
+Array outer_rules = layout->get("rules"); // Already has the type of the list.
+outer_rules.push_back(ResourceLoader::get_singleton()->load("res://wide.tres"));
+layout->set("rules", outer_rules);
+
+Control *cards = get_node<Control>("Layout/Cards");
+cards->set("wrap", 1); // FlexContainer.WRAP_WRAP
+cards->set_h_size_flags(Control::SIZE_EXPAND_FILL);
+
+Ref<Resource> beside(ClassDBSingleton::get_singleton()->instantiate("ResponsiveRule"));
+beside->set_name("Beside");
+beside->set("min_width", 420);
+beside->set("align_items", 0); // FlexContainer.ALIGN_START
+beside->set("gap", 8);
+
+Control *details = get_node<Control>("Layout/Details");
+Array inner_rules = details->get("rules");
+inner_rules.push_back(beside);
+details->set("rules", inner_rules);
+details->set_h_size_flags(Control::SIZE_EXPAND_FILL);
+```
+
+This is what you get, on the phone with the scale from step 1:
+
+| Window | Cards and details | Width of `Details` | Picture and text |
+|---|---|---|---|
+| 1152 x 648 | side by side | 568 | side by side |
+| 800 x 600 | side by side | 392 | below each other |
+| 411 x 914 | below each other | 379 | below each other |
+
+Use `min_width` for the inner container. An aspect ratio looks at the window, so it is the same inside and outside. With the same limit both would change together, even if the details are still narrow.
+
+In a project with the stretch mode `canvas_items`, an upright phone is 1152 wide. There the details get the whole width, and picture and text stand side by side.
+
+### 10. Test sizes you do not have
 
 `find_rule()` answers for any size, without changing the screen:
 
@@ -284,6 +380,7 @@ UtilityFunctions::print(wide->get_name()); // Wide
 | On the phone it is still a row | The stretch mode keeps the width. Use `min_aspect_ratio`, see step 1. |
 | It is always a column | The content needs more room than there is. The inspector shows how much. |
 | Always a column, with a warning in the scene dock | The container is only as wide as its content. Set its horizontal size to Fill. |
+| Inside a row it keeps the narrow layout, without a warning | It gets only the width it needs. Switch on "Expand" too, see step 9. |
 | "The smallest width of a rule cannot be negative: -600. Nothing changed." | A typo. The old value stays. |
 | Buttons are very high in the column | `flex_basis` is a height there. Use `custom_minimum_size`. |
 | No distance to the notch in the browser | The browser does not report it. |
@@ -300,7 +397,7 @@ godot-cpp knows the three classes by name only if you regenerate `extension_api.
 
 <!-- chapter 3: embed of the title screen from the test project, GDScript and C# -->
 
-The title screen from above, with buttons that give the window the shape of a desktop, a tablet and a phone.
+The title screen from above, with buttons that give the window the shape of a desktop, a tablet and a phone. The inventory is the second scene.
 
 ## Further
 

@@ -45,9 +45,14 @@ Set its own values, such as `direction`, for the smallest screen. Then add rules
 - **At a limit:** the layout changes at most once per new size. If a scroll bar makes the width swing around a limit, the narrower layout stays until the container gets a third width.
 - **Change:** at once and without animation, at the end of the frame. The children stay the same nodes and keep the focus.
 - **Own children:** "Expand" and `flex_basis` work along the direction. So `flex_basis` is a width in a row and a height in a column. The inspector offers Expand for every direction that the container or one of its rules uses.
+- **One inside another:** works, also together with [FlexContainer](Class-FlexContainer), in both orders. The outer container decides first, then the inner one by the width it got, both in the same frame.
 - **In the editor:** the inspector shows every layout below the rules. It is only a picture.
 
-The container needs room to grow. In another container, leave its horizontal size on "Fill". Otherwise it stays as narrow as its content, and the scene dock shows a warning. Two rules with the same limits and an empty rule give a warning too.
+The container needs room to grow. In another container, leave its horizontal size on "Fill". Otherwise it stays as narrow as its content, and the scene dock shows a warning. In a row it needs "Expand" too, or it only gets the width of its narrowest layout. There is no warning for that.
+
+The aspect ratio is the same for an outer and an inner container. With the same limit they change together, if both have room for their content. Take `min_width` if the inner one shall decide for itself.
+
+Two rules with the same limits and an empty rule give a warning too.
 
 Like every control, use it only on the main thread. It works the same on all platforms.
 
@@ -157,5 +162,6 @@ Returns the rule that applies now, and `null` if the own values of the container
 | Why does it inherit from `FlexContainer`? | All layouts are there already, and its own values are the layout without a rule. (decided by the agent, 2026-12-20) | `direction = DIRECTION_COLUMN` for the phone |
 | Why the largest limit and not the first in the list? | A wrong order cannot break a menu. (decided by the agent, 2026-12-20) | a rule from 600 above one from 1000 |
 | Why skip a layout that does not fit? | A longer translation would cut off a button. (decided by the agent, 2026-12-20) | "Einstellungen" for "Settings" |
+| Can it stand inside another one? | Yes, and each one measures its own width. (decided by me, 2026-12-20) | cards and details of an inventory |
 | Can a rule hide a child? | Not yet. A signal and one line do it. (decided by the agent, 2026-12-20) | `logo.visible = rule != null` |
 | Why no animation? | It would run on every step while a window is resized. (decided by the agent, 2026-12-20) | start a `Tween` in `rule_changed` |
