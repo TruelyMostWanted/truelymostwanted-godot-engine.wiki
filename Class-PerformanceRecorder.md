@@ -117,23 +117,23 @@ Missing values are written as empty CSV cells and returned as `NAN` by `get_colu
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [add_metric](#add_metric)(id: `int`, delta: `float`) |
-| `PerformanceBudgetResult` | [check_budget](#check_budget)(budget: `PerformanceBudget`) const |
-| `Error` | [flush](#flush)() |
-| `PackedFloat64Array` | [get_column](#get_column)(name: `StringName`) const |
-| `PackedStringArray` | [get_column_names](#get_column_names)() const |
-| `int` | [get_metric_id](#get_metric_id)(name: `StringName`) const |
-| `String` | [get_output_path](#get_output_path)() const |
-| `int` | [get_recorded_frame_count](#get_recorded_frame_count)() const |
-| `PerformanceSummary` | [get_summary](#get_summary)() const |
-| `bool` | [has_metric_source](#has_metric_source)(name: `StringName`) const |
-| `bool` | [is_recording](#is_recording)() const |
-| `int` | [register_metric](#register_metric)(name: `StringName`, kind: `MetricKind` = `0`) |
-| `void` | [set_metric](#set_metric)(id: `int`, value: `float`) |
-| `Error` | [start](#start)(profile: `PerformanceRecordingProfile` = `null`) |
-| `void` | [stop](#stop)() |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `void` | [add_metric](#add_metric)(id: `int`, delta: `float`) |
+| 0.1.0 | `PerformanceBudgetResult` | [check_budget](#check_budget)(budget: `PerformanceBudget`) const |
+| 0.1.0 | `Error` | [flush](#flush)() |
+| 0.1.0 | `PackedFloat64Array` | [get_column](#get_column)(name: `StringName`) const |
+| 0.1.0 | `PackedStringArray` | [get_column_names](#get_column_names)() const |
+| 0.1.0 | `int` | [get_metric_id](#get_metric_id)(name: `StringName`) const |
+| 0.1.0 | `String` | [get_output_path](#get_output_path)() const |
+| 0.1.0 | `int` | [get_recorded_frame_count](#get_recorded_frame_count)() const |
+| 0.1.0 | `PerformanceSummary` | [get_summary](#get_summary)() const |
+| 0.1.0 | `bool` | [has_metric_source](#has_metric_source)(name: `StringName`) const |
+| 0.1.0 | `bool` | [is_recording](#is_recording)() const |
+| 0.1.0 | `int` | [register_metric](#register_metric)(name: `StringName`, kind: `MetricKind` = `0`) |
+| 0.1.0 | `void` | [set_metric](#set_metric)(id: `int`, value: `float`) |
+| 0.1.0 | `Error` | [start](#start)(profile: `PerformanceRecordingProfile` = `null`) |
+| 0.1.0 | `void` | [stop](#stop)() |
 
 ## Signals
 
@@ -153,28 +153,28 @@ Emitted by `stop()` after the remaining rows are written. `path` is the CSV file
 
 ### enum Builtin
 
-| Constant | Value | Description |
-|---|---|---|
-| `BUILTIN_FRAME` | 0 | Column `frame`: the frame number ([`Engine.get_process_frames()`](https://docs.godotengine.org/en/latest/classes/class_engine.html#class-engine-method-get-process-frames)). |
-| `BUILTIN_TIME_USEC` | 1 | Column `time_usec`: microseconds since recording started. |
-| `BUILTIN_FRAME_TIME` | 2 | Column `frame_time`: microseconds the engine spent on this frame (physics, process and rendering), without the wait for the next frame. |
-| `BUILTIN_PROCESS_TIME` | 3 | Column `process_time`: microseconds spent in process and rendering this frame. |
-| `BUILTIN_PHYSICS_TIME` | 4 | Column `physics_time`: microseconds of the longest physics step of this frame (`0` if no step ran). |
-| `BUILTIN_PHYSICS_STEPS` | 5 | Column `physics_steps`: number of physics steps in this frame. |
-| `BUILTIN_PROCESS_MEMORY` | 6 | Column `process_memory`: memory used by the process in bytes ([`OS.get_process_memory_usage()`](Class-OS#get_process_memory_usage)), read every [`PerformanceRecordingProfile.process_memory_interval_frames`](Class-PerformanceRecordingProfile#process_memory_interval_frames) frames. Empty if the platform cannot report it. |
-| `BUILTIN_PROCESS_MEMORY_PEAK` | 7 | Column `process_memory_peak`: highest `process_memory` value read since recording started. For the peak of the whole process, see [`OS.get_process_memory_info()`](Class-OS#get_process_memory_info). |
-| `BUILTIN_GPU_TIME` | 8 | Column `gpu_time`: GPU time of the root viewport in milliseconds (`RenderingServer.viewport_get_measured_render_time_gpu()`). The measurement is enabled on the root viewport while recording and disabled by `stop()`. The value is from the latest frame whose GPU results are available, usually a few frames earlier. `0` with the Compatibility renderer and on Web. |
-| `BUILTIN_RECORDER_TIME` | 9 | Column `recorder_time`: microseconds the recorder spent on this row, including the CSV writes done since the previous row. Use it to check the cost of a recording. |
-| `BUILTIN_MAX` | 10 | Represents the size of the `Builtin` enum. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `BUILTIN_FRAME` | 0 | Column `frame`: the frame number ([`Engine.get_process_frames()`](https://docs.godotengine.org/en/latest/classes/class_engine.html#class-engine-method-get-process-frames)). |
+| 0.1.0 | `BUILTIN_TIME_USEC` | 1 | Column `time_usec`: microseconds since recording started. |
+| 0.1.0 | `BUILTIN_FRAME_TIME` | 2 | Column `frame_time`: microseconds the engine spent on this frame (physics, process and rendering), without the wait for the next frame. |
+| 0.1.0 | `BUILTIN_PROCESS_TIME` | 3 | Column `process_time`: microseconds spent in process and rendering this frame. |
+| 0.1.0 | `BUILTIN_PHYSICS_TIME` | 4 | Column `physics_time`: microseconds of the longest physics step of this frame (`0` if no step ran). |
+| 0.1.0 | `BUILTIN_PHYSICS_STEPS` | 5 | Column `physics_steps`: number of physics steps in this frame. |
+| 0.1.0 | `BUILTIN_PROCESS_MEMORY` | 6 | Column `process_memory`: memory used by the process in bytes ([`OS.get_process_memory_usage()`](Class-OS#get_process_memory_usage)), read every [`PerformanceRecordingProfile.process_memory_interval_frames`](Class-PerformanceRecordingProfile#process_memory_interval_frames) frames. Empty if the platform cannot report it. |
+| 0.1.0 | `BUILTIN_PROCESS_MEMORY_PEAK` | 7 | Column `process_memory_peak`: highest `process_memory` value read since recording started. For the peak of the whole process, see [`OS.get_process_memory_info()`](Class-OS#get_process_memory_info). |
+| 0.1.0 | `BUILTIN_GPU_TIME` | 8 | Column `gpu_time`: GPU time of the root viewport in milliseconds (`RenderingServer.viewport_get_measured_render_time_gpu()`). The measurement is enabled on the root viewport while recording and disabled by `stop()`. The value is from the latest frame whose GPU results are available, usually a few frames earlier. `0` with the Compatibility renderer and on Web. |
+| 0.1.0 | `BUILTIN_RECORDER_TIME` | 9 | Column `recorder_time`: microseconds the recorder spent on this row, including the CSV writes done since the previous row. Use it to check the cost of a recording. |
+| 0.1.0 | `BUILTIN_MAX` | 10 | Represents the size of the `Builtin` enum. |
 
 C#: `PerformanceRecorder.Builtin.Frame`, `.TimeUsec`, `.FrameTime`, `.ProcessTime`, `.PhysicsTime`, `.PhysicsSteps`, `.ProcessMemory`, `.ProcessMemoryPeak`, `.GpuTime`, `.RecorderTime`, `.Max`. Profiles store them as `int`: `(int)PerformanceRecorder.Builtin.FrameTime`.
 
 ### enum MetricKind
 
-| Constant | Value | Description |
-|---|---|---|
-| `METRIC_GAUGE` | 0 | The metric keeps its value until it is set again, for example a number of enemies. |
-| `METRIC_COUNTER` | 1 | The metric is reset to `0` after each recorded row, so a row holds what was added since the previous row, for example spawned enemies. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `METRIC_GAUGE` | 0 | The metric keeps its value until it is set again, for example a number of enemies. |
+| 0.1.0 | `METRIC_COUNTER` | 1 | The metric is reset to `0` after each recorded row, so a row holds what was added since the previous row, for example spawned enemies. |
 
 C#: `PerformanceRecorder.MetricKind.Gauge`, `.Counter`.
 

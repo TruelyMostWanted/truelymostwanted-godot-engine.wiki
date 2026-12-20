@@ -96,25 +96,25 @@ if (!info->is_valid()) {
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `PathPrefix` | [create_folder_prefix](#create_folder_prefix)(folder: `String`) const |
-| `PathPrefix` | [create_os_path_prefix](#create_os_path_prefix)(path: `OSPath`) const |
-| `PathPrefix` | [create_system_dir_prefix](#create_system_dir_prefix)(dir: `OS.SystemDir`, shared_storage: `bool` = `true`) const |
-| `PackedStringArray` | [get_prefixes](#get_prefixes)() const |
-| `String` | [globalize](#globalize)(path: `String`) const |
-| `bool` | [has_prefix](#has_prefix)(prefix: `String`) const |
-| `bool` | [is_prefix_available](#is_prefix_available)(prefix: `String`) const |
-| `bool` | [is_prefix_locked](#is_prefix_locked)(prefix: `String`) const |
-| `bool` | [is_prefix_read_only](#is_prefix_read_only)(prefix: `String`) const |
-| `String` | [localize](#localize)(global_path: `String`) const |
-| `Error` | [register_prefix](#register_prefix)(prefix: `String`, path_prefix: `PathPrefix`, platforms: `PackedStringArray` = `PackedStringArray()`) |
-| `Error` | [register_prefix_callable](#register_prefix_callable)(prefix: `String`, globalize: `Callable`, platforms: `PackedStringArray` = `PackedStringArray()`, localize: `Callable` = `Callable()`, is_available: `Callable` = `Callable()`) |
-| `Error` | [register_prefix_folder](#register_prefix_folder)(prefix: `String`, folder: `String`, platforms: `PackedStringArray` = `PackedStringArray()`) |
-| `PathInfo` | [resolve](#resolve)(path: `String`) const |
-| `String` | [resolve_engine_path](#resolve_engine_path)(path: `String`) const |
-| `PathInfo` | [resolve_safe](#resolve_safe)(path: `String`, access: `AccessMode`, allowed_roots: `PackedStringArray` = `PackedStringArray()`) const |
-| `Error` | [unregister_prefix](#unregister_prefix)(prefix: `String`, platforms: `PackedStringArray` = `PackedStringArray()`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `PathPrefix` | [create_folder_prefix](#create_folder_prefix)(folder: `String`) const |
+| 0.1.0 | `PathPrefix` | [create_os_path_prefix](#create_os_path_prefix)(path: `OSPath`) const |
+| 0.1.0 | `PathPrefix` | [create_system_dir_prefix](#create_system_dir_prefix)(dir: `OS.SystemDir`, shared_storage: `bool` = `true`) const |
+| 0.1.0 | `PackedStringArray` | [get_prefixes](#get_prefixes)() const |
+| 0.1.0 | `String` | [globalize](#globalize)(path: `String`) const |
+| 0.1.0 | `bool` | [has_prefix](#has_prefix)(prefix: `String`) const |
+| 0.1.0 | `bool` | [is_prefix_available](#is_prefix_available)(prefix: `String`) const |
+| 0.1.0 | `bool` | [is_prefix_locked](#is_prefix_locked)(prefix: `String`) const |
+| 0.1.0 | `bool` | [is_prefix_read_only](#is_prefix_read_only)(prefix: `String`) const |
+| 0.1.0 | `String` | [localize](#localize)(global_path: `String`) const |
+| 0.1.0 | `Error` | [register_prefix](#register_prefix)(prefix: `String`, path_prefix: `PathPrefix`, platforms: `PackedStringArray` = `PackedStringArray()`) |
+| 0.1.0 | `Error` | [register_prefix_callable](#register_prefix_callable)(prefix: `String`, globalize: `Callable`, platforms: `PackedStringArray` = `PackedStringArray()`, localize: `Callable` = `Callable()`, is_available: `Callable` = `Callable()`) |
+| 0.1.0 | `Error` | [register_prefix_folder](#register_prefix_folder)(prefix: `String`, folder: `String`, platforms: `PackedStringArray` = `PackedStringArray()`) |
+| 0.1.0 | `PathInfo` | [resolve](#resolve)(path: `String`) const |
+| 0.1.0 | `String` | [resolve_engine_path](#resolve_engine_path)(path: `String`) const |
+| 0.1.0 | `PathInfo` | [resolve_safe](#resolve_safe)(path: `String`, access: `AccessMode`, allowed_roots: `PackedStringArray` = `PackedStringArray()`) const |
+| 0.1.0 | `Error` | [unregister_prefix](#unregister_prefix)(prefix: `String`, platforms: `PackedStringArray` = `PackedStringArray()`) |
 
 ## Signals
 
@@ -130,21 +130,21 @@ Emitted on the main thread after a registration of `prefix` was removed.
 
 ### enum OSPath
 
-| Constant | Value | Description |
-|---|---|---|
-| `OS_PATH_DATA` | 0 | The folder of [`OS.get_data_dir()`](https://docs.godotengine.org/en/latest/classes/class_os.html#class-os-method-get-data-dir). |
-| `OS_PATH_CONFIG` | 1 | The folder of [`OS.get_config_dir()`](https://docs.godotengine.org/en/latest/classes/class_os.html#class-os-method-get-config-dir). |
-| `OS_PATH_CACHE` | 2 | The folder of [`OS.get_cache_dir()`](https://docs.godotengine.org/en/latest/classes/class_os.html#class-os-method-get-cache-dir). |
-| `OS_PATH_TEMP` | 3 | The folder of [`OS.get_temp_dir()`](https://docs.godotengine.org/en/latest/classes/class_os.html#class-os-method-get-temp-dir). |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `OS_PATH_DATA` | 0 | The folder of [`OS.get_data_dir()`](https://docs.godotengine.org/en/latest/classes/class_os.html#class-os-method-get-data-dir). |
+| 0.1.0 | `OS_PATH_CONFIG` | 1 | The folder of [`OS.get_config_dir()`](https://docs.godotengine.org/en/latest/classes/class_os.html#class-os-method-get-config-dir). |
+| 0.1.0 | `OS_PATH_CACHE` | 2 | The folder of [`OS.get_cache_dir()`](https://docs.godotengine.org/en/latest/classes/class_os.html#class-os-method-get-cache-dir). |
+| 0.1.0 | `OS_PATH_TEMP` | 3 | The folder of [`OS.get_temp_dir()`](https://docs.godotengine.org/en/latest/classes/class_os.html#class-os-method-get-temp-dir). |
 
 C#: `PathPrefixServer.OSPath.Data`, `.Config`, `.Cache`, `.Temp`.
 
 ### enum AccessMode
 
-| Constant | Value | Description |
-|---|---|---|
-| `ACCESS_READ` | 0 | The path is only read. `resolve_safe()` accepts read-only prefixes. |
-| `ACCESS_WRITE` | 1 | The path is written. `resolve_safe()` rejects read-only prefixes with `ERR_FILE_NO_PERMISSION`. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `ACCESS_READ` | 0 | The path is only read. `resolve_safe()` accepts read-only prefixes. |
+| 0.1.0 | `ACCESS_WRITE` | 1 | The path is written. `resolve_safe()` rejects read-only prefixes with `ERR_FILE_NO_PERMISSION`. |
 
 C#: `PathPrefixServer.AccessMode.Read`, `.Write`.
 

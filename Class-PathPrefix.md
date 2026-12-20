@@ -72,12 +72,12 @@ public:
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `String` | [_globalize](#_globalize)(path: `String`) virtual const |
-| `bool` | [_is_available](#_is_available)() virtual const |
-| `bool` | [_is_read_only](#_is_read_only)() virtual const |
-| `String` | [_localize](#_localize)(global_path: `String`) virtual const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `String` | [_globalize](#_globalize)(path: `String`) virtual const |
+| 0.1.0 | `bool` | [_is_available](#_is_available)() virtual const |
+| 0.1.0 | `bool` | [_is_read_only](#_is_read_only)() virtual const |
+| 0.1.0 | `String` | [_localize](#_localize)(global_path: `String`) virtual const |
 
 ## Method Descriptions
 

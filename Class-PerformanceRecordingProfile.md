@@ -77,22 +77,22 @@ PerformanceRecorder::get_singleton()->start(profile);
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `int` | [buffer_frames](#buffer_frames) | `3600` |
-| `PackedInt32Array` | [builtins](#builtins) | `PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 9)` |
-| `String` | [delimiter](#delimiter) | `","` |
-| `int` | [flush_budget_usec](#flush_budget_usec) | `2000` |
-| `int` | [flush_interval_frames](#flush_interval_frames) | `300` |
-| `int` | [hitch_threshold_usec](#hitch_threshold_usec) | `50000` |
-| `bool` | [include_custom_monitors](#include_custom_monitors) | `false` |
-| `PackedStringArray` | [metric_sources](#metric_sources) | `PackedStringArray()` |
-| `PackedStringArray` | [metrics](#metrics) | `PackedStringArray()` |
-| `PackedInt32Array` | [monitors](#monitors) | `PackedInt32Array(0, 4, 7, 9, 11, 12, 13, 14)` |
-| `String` | [output_path](#output_path) | `"user://performance/{date}_{time}.csv"` |
-| `int` | [process_memory_interval_frames](#process_memory_interval_frames) | `30` |
-| `int` | [sample_interval_frames](#sample_interval_frames) | `1` |
-| `bool` | [write_summary_json](#write_summary_json) | `false` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `int` | [buffer_frames](#buffer_frames) | `3600` |
+| 0.1.0 | `PackedInt32Array` | [builtins](#builtins) | `PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 9)` |
+| 0.1.0 | `String` | [delimiter](#delimiter) | `","` |
+| 0.1.0 | `int` | [flush_budget_usec](#flush_budget_usec) | `2000` |
+| 0.1.0 | `int` | [flush_interval_frames](#flush_interval_frames) | `300` |
+| 0.1.0 | `int` | [hitch_threshold_usec](#hitch_threshold_usec) | `50000` |
+| 0.1.0 | `bool` | [include_custom_monitors](#include_custom_monitors) | `false` |
+| 0.1.0 | `PackedStringArray` | [metric_sources](#metric_sources) | `PackedStringArray()` |
+| 0.1.0 | `PackedStringArray` | [metrics](#metrics) | `PackedStringArray()` |
+| 0.1.0 | `PackedInt32Array` | [monitors](#monitors) | `PackedInt32Array(0, 4, 7, 9, 11, 12, 13, 14)` |
+| 0.1.0 | `String` | [output_path](#output_path) | `"user://performance/{date}_{time}.csv"` |
+| 0.1.0 | `int` | [process_memory_interval_frames](#process_memory_interval_frames) | `30` |
+| 0.1.0 | `int` | [sample_interval_frames](#sample_interval_frames) | `1` |
+| 0.1.0 | `bool` | [write_summary_json](#write_summary_json) | `false` |
 
 ## Property Descriptions
 

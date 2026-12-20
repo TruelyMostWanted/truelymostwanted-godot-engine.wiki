@@ -60,14 +60,14 @@ get_tree()->quit(result->get_exit_code());
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `int` | [get_checked_rule_count](#get_checked_rule_count)() const |
-| `int` | [get_exit_code](#get_exit_code)() const |
-| `int` | [get_failure_count](#get_failure_count)() const |
-| `PerformanceBudgetFailure[]` | [get_failures](#get_failures)() const |
-| `bool` | [is_passed](#is_passed)() const |
-| `String` | [to_text](#to_text)() const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `int` | [get_checked_rule_count](#get_checked_rule_count)() const |
+| 0.1.0 | `int` | [get_exit_code](#get_exit_code)() const |
+| 0.1.0 | `int` | [get_failure_count](#get_failure_count)() const |
+| 0.1.0 | `PerformanceBudgetFailure[]` | [get_failures](#get_failures)() const |
+| 0.1.0 | `bool` | [is_passed](#is_passed)() const |
+| 0.1.0 | `String` | [to_text](#to_text)() const |
 
 ## Method Descriptions
 

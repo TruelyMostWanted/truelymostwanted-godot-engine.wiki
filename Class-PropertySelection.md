@@ -56,16 +56,16 @@ options->set_selection(selection);
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| PackedStringArray | classes | `PackedStringArray()` |
-| PackedStringArray | properties | `PackedStringArray()` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.3 | PackedStringArray | classes | `PackedStringArray()` |
+| 0.3.3 | PackedStringArray | properties | `PackedStringArray()` |
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| bool | is_empty() |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.3 | bool | is_empty() |
 
 ## Property descriptions
 

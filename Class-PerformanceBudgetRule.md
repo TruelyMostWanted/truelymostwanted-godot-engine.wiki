@@ -50,31 +50,31 @@ rule->set_limit(16667.0);
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `String` | [column](#column) | `"frame_time"` |
-| `float` | [limit](#limit) | `16667.0` |
-| `float` | [percentile](#percentile) | `95.0` |
-| `Statistic` | [statistic](#statistic) | `3` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `String` | [column](#column) | `"frame_time"` |
+| 0.1.0 | `float` | [limit](#limit) | `16667.0` |
+| 0.1.0 | `float` | [percentile](#percentile) | `95.0` |
+| 0.1.0 | `Statistic` | [statistic](#statistic) | `3` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `String` | [get_description](#get_description)() const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `String` | [get_description](#get_description)() const |
 
 ## Enumerations
 
 ### enum Statistic
 
-| Constant | Value | Description |
-|---|---|---|
-| `STATISTIC_MINIMUM` | 0 | The smallest value of the column ([`PerformanceColumnSummary.get_minimum()`](Class-PerformanceColumnSummary#get_minimum)). |
-| `STATISTIC_MAXIMUM` | 1 | The largest value of the column ([`PerformanceColumnSummary.get_maximum()`](Class-PerformanceColumnSummary#get_maximum)). |
-| `STATISTIC_MEAN` | 2 | The average value of the column ([`PerformanceColumnSummary.get_mean()`](Class-PerformanceColumnSummary#get_mean)). |
-| `STATISTIC_PERCENTILE` | 3 | The percentile `percentile` of the column ([`PerformanceColumnSummary.get_percentile()`](Class-PerformanceColumnSummary#get_percentile)). |
-| `STATISTIC_HITCH_COUNT` | 4 | The number of hitches of the run ([`PerformanceSummary.get_hitch_count()`](Class-PerformanceSummary#get_hitch_count)). `column` is ignored. |
-| `STATISTIC_MAX` | 5 | Represents the size of the `Statistic` enum. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `STATISTIC_MINIMUM` | 0 | The smallest value of the column ([`PerformanceColumnSummary.get_minimum()`](Class-PerformanceColumnSummary#get_minimum)). |
+| 0.1.0 | `STATISTIC_MAXIMUM` | 1 | The largest value of the column ([`PerformanceColumnSummary.get_maximum()`](Class-PerformanceColumnSummary#get_maximum)). |
+| 0.1.0 | `STATISTIC_MEAN` | 2 | The average value of the column ([`PerformanceColumnSummary.get_mean()`](Class-PerformanceColumnSummary#get_mean)). |
+| 0.1.0 | `STATISTIC_PERCENTILE` | 3 | The percentile `percentile` of the column ([`PerformanceColumnSummary.get_percentile()`](Class-PerformanceColumnSummary#get_percentile)). |
+| 0.1.0 | `STATISTIC_HITCH_COUNT` | 4 | The number of hitches of the run ([`PerformanceSummary.get_hitch_count()`](Class-PerformanceSummary#get_hitch_count)). `column` is ignored. |
+| 0.1.0 | `STATISTIC_MAX` | 5 | Represents the size of the `Statistic` enum. |
 
 ## Property Descriptions
 

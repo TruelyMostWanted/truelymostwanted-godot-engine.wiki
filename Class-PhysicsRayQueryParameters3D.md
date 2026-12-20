@@ -23,10 +23,10 @@ Provides parameters for `PhysicsDirectSpaceState3D.intersect_ray()`. This page l
 `PhysicsDirectSpaceState3D.intersect_rays_into()` takes the mask, the shared `exclude` set and the flags (`collide_with_areas`, `collide_with_bodies`, `hit_from_inside`, `hit_back_faces` where they exist) from this object. Guide: [[Physics-Intersect-Rays]]. Related: [[Class-PhysicsDirectSpaceState3D]].
 
 ## Properties
-| Type | Name | Note |
-|---|---|---|
-| Vector3 | from | Ignored by `intersect_rays_into()` |
-| Vector3 | to | Ignored by `intersect_rays_into()` |
+| Version | Type | Name | Note |
+|---|---|---|---|
+| Godot | Vector3 | from | Ignored by `intersect_rays_into()` |
+| Godot | Vector3 | to | Ignored by `intersect_rays_into()` |
 
 ## Property descriptions
 - **from**: starting point of the ray in global coordinates. Ignored by `PhysicsDirectSpaceState3D.intersect_rays_into()`, which takes its rays from two arrays.

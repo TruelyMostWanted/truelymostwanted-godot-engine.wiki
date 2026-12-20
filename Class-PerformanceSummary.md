@@ -69,20 +69,20 @@ for (int i = 0; i < columns.size(); i++) {
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `PerformanceColumnSummary` | [get_column](#get_column)(name: `String`) const |
-| `PackedStringArray` | [get_column_names](#get_column_names)() const |
-| `PerformanceColumnSummary[]` | [get_columns](#get_columns)() const |
-| `int` | [get_duration_usec](#get_duration_usec)() const |
-| `int` | [get_frame_count](#get_frame_count)() const |
-| `int` | [get_hitch_count](#get_hitch_count)() const |
-| `PackedInt64Array` | [get_hitch_frames](#get_hitch_frames)() const |
-| `int` | [get_hitch_threshold_usec](#get_hitch_threshold_usec)() const |
-| `int` | [get_recorded_frame_count](#get_recorded_frame_count)() const |
-| `bool` | [has_column](#has_column)(name: `String`) const |
-| `bool` | [is_percentiles_exact](#is_percentiles_exact)() const |
-| `String` | [to_text](#to_text)() const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `PerformanceColumnSummary` | [get_column](#get_column)(name: `String`) const |
+| 0.1.0 | `PackedStringArray` | [get_column_names](#get_column_names)() const |
+| 0.1.0 | `PerformanceColumnSummary[]` | [get_columns](#get_columns)() const |
+| 0.1.0 | `int` | [get_duration_usec](#get_duration_usec)() const |
+| 0.1.0 | `int` | [get_frame_count](#get_frame_count)() const |
+| 0.1.0 | `int` | [get_hitch_count](#get_hitch_count)() const |
+| 0.1.0 | `PackedInt64Array` | [get_hitch_frames](#get_hitch_frames)() const |
+| 0.1.0 | `int` | [get_hitch_threshold_usec](#get_hitch_threshold_usec)() const |
+| 0.1.0 | `int` | [get_recorded_frame_count](#get_recorded_frame_count)() const |
+| 0.1.0 | `bool` | [has_column](#has_column)(name: `String`) const |
+| 0.1.0 | `bool` | [is_percentiles_exact](#is_percentiles_exact)() const |
+| 0.1.0 | `String` | [to_text](#to_text)() const |
 
 ## Method Descriptions
 

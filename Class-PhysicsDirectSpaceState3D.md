@@ -24,9 +24,9 @@ Direct access to a physics space. This page lists only what this fork adds: `int
 `intersect_rays_into()` casts many rays with one call and writes the results into a reusable [[Class-PhysicsIntersectRaysResult3D]]. Guide: [[Physics-Intersect-Rays]]. Related: [[Class-PhysicsRayQueryParameters3D]].
 
 ## Methods
-| Return | Method |
-|---|---|
-| int | `intersect_rays_into(parameters: PhysicsRayQueryParameters3D, from: PackedVector3Array, to: PackedVector3Array, result: PhysicsIntersectRaysResult3D, exclude_per_ray: RID[] = [])` |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.0 | int | `intersect_rays_into(parameters: PhysicsRayQueryParameters3D, from: PackedVector3Array, to: PackedVector3Array, result: PhysicsIntersectRaysResult3D, exclude_per_ray: RID[] = [])` |
 
 ## Method descriptions
 - **intersect_rays_into(parameters, from, to, result, exclude_per_ray = [])**: ray `i` goes from entry `i` of `from` to entry `i` of `to`. The mask, the shared exclude set and the flags come from `parameters`; its `from` and `to` are ignored.

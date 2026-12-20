@@ -60,19 +60,19 @@ UtilityFunctions::print("mean ", frame_time->get_mean(), " p95 ", frame_time->ge
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `PackedInt64Array` | [get_histogram](#get_histogram)(limits: `PackedFloat64Array`) const |
-| `float` | [get_maximum](#get_maximum)() const |
-| `float` | [get_mean](#get_mean)() const |
-| `float` | [get_minimum](#get_minimum)() const |
-| `String` | [get_name](#get_name)() const |
-| `float` | [get_p50](#get_p50)() const |
-| `float` | [get_p95](#get_p95)() const |
-| `float` | [get_p99](#get_p99)() const |
-| `float` | [get_percentile](#get_percentile)(percentile: `float`) const |
-| `int` | [get_sample_count](#get_sample_count)() const |
-| `bool` | [is_exact](#is_exact)() const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `PackedInt64Array` | [get_histogram](#get_histogram)(limits: `PackedFloat64Array`) const |
+| 0.1.0 | `float` | [get_maximum](#get_maximum)() const |
+| 0.1.0 | `float` | [get_mean](#get_mean)() const |
+| 0.1.0 | `float` | [get_minimum](#get_minimum)() const |
+| 0.1.0 | `String` | [get_name](#get_name)() const |
+| 0.1.0 | `float` | [get_p50](#get_p50)() const |
+| 0.1.0 | `float` | [get_p95](#get_p95)() const |
+| 0.1.0 | `float` | [get_p99](#get_p99)() const |
+| 0.1.0 | `float` | [get_percentile](#get_percentile)(percentile: `float`) const |
+| 0.1.0 | `int` | [get_sample_count](#get_sample_count)() const |
+| 0.1.0 | `bool` | [is_exact](#is_exact)() const |
 
 ## Method Descriptions
 

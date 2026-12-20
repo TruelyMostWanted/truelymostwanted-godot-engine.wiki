@@ -31,25 +31,25 @@ Guide: [[Physics-Intersect-Rays]]. For a single ray, see `PhysicsIntersectRayRes
 - Only `intersect_rays_into()` writes this object, on the calling thread.
 
 ## Properties
-| Type | Name | Default |
-|---|---|---|
-| PackedInt64Array | collider_ids | `PackedInt64Array()` |
-| PackedInt32Array | collider_shapes | `PackedInt32Array()` |
-| int | hit_count | `0` |
-| PackedByteArray | hits | `PackedByteArray()` |
-| PackedVector2Array | normals | `PackedVector2Array()` |
-| PackedVector2Array | positions | `PackedVector2Array()` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.0 | PackedInt64Array | collider_ids | `PackedInt64Array()` |
+| 0.3.0 | PackedInt32Array | collider_shapes | `PackedInt32Array()` |
+| 0.3.0 | int | hit_count | `0` |
+| 0.3.0 | PackedByteArray | hits | `PackedByteArray()` |
+| 0.3.0 | PackedVector2Array | normals | `PackedVector2Array()` |
+| 0.3.0 | PackedVector2Array | positions | `PackedVector2Array()` |
 
 ## Methods
-| Return | Method |
-|---|---|
-| Object | `get_collider(ray_index: int) const` |
-| int | `get_collider_id(ray_index: int) const` |
-| RID | `get_collider_rid(ray_index: int) const` |
-| int | `get_collider_shape(ray_index: int) const` |
-| Vector2 | `get_normal(ray_index: int) const` |
-| Vector2 | `get_position(ray_index: int) const` |
-| bool | `is_hit(ray_index: int) const` |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.0 | Object | `get_collider(ray_index: int) const` |
+| 0.3.0 | int | `get_collider_id(ray_index: int) const` |
+| 0.3.0 | RID | `get_collider_rid(ray_index: int) const` |
+| 0.3.0 | int | `get_collider_shape(ray_index: int) const` |
+| 0.3.0 | Vector2 | `get_normal(ray_index: int) const` |
+| 0.3.0 | Vector2 | `get_position(ray_index: int) const` |
+| 0.3.0 | bool | `is_hit(ray_index: int) const` |
 
 ## Property descriptions
 - **collider_ids**: ID of the colliding object per ray, `0` for a miss. Bodies that exist only on the physics server also have `0`; use `hits` to tell a miss from a hit.

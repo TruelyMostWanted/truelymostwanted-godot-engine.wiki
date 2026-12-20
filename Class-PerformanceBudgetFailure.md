@@ -49,24 +49,24 @@ for (int i = 0; i < failures.size(); i++) {
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `float` | [get_actual_value](#get_actual_value)() const |
-| `float` | [get_limit](#get_limit)() const |
-| `String` | [get_message](#get_message)() const |
-| `Reason` | [get_reason](#get_reason)() const |
-| `PerformanceBudgetRule` | [get_rule](#get_rule)() const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `float` | [get_actual_value](#get_actual_value)() const |
+| 0.1.0 | `float` | [get_limit](#get_limit)() const |
+| 0.1.0 | `String` | [get_message](#get_message)() const |
+| 0.1.0 | `Reason` | [get_reason](#get_reason)() const |
+| 0.1.0 | `PerformanceBudgetRule` | [get_rule](#get_rule)() const |
 
 ## Enumerations
 
 ### enum Reason
 
-| Constant | Value | Description |
-|---|---|---|
-| `REASON_OVER_LIMIT` | 0 | The statistic is greater than the limit. |
-| `REASON_COLUMN_MISSING` | 1 | The column of the rule was not recorded. Add it to the [PerformanceRecordingProfile](Class-PerformanceRecordingProfile). |
-| `REASON_NO_SAMPLES` | 2 | The column was recorded, but all its cells are empty. |
-| `REASON_MAX` | 3 | Represents the size of the `Reason` enum. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `REASON_OVER_LIMIT` | 0 | The statistic is greater than the limit. |
+| 0.1.0 | `REASON_COLUMN_MISSING` | 1 | The column of the rule was not recorded. Add it to the [PerformanceRecordingProfile](Class-PerformanceRecordingProfile). |
+| 0.1.0 | `REASON_NO_SAMPLES` | 2 | The column was recorded, but all its cells are empty. |
+| 0.1.0 | `REASON_MAX` | 3 | Represents the size of the `Reason` enum. |
 
 ## Method Descriptions
 

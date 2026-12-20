@@ -64,18 +64,18 @@ ResourceSaver::get_singleton()->save(list, "res://preload/items.tres");
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `Dictionary[String, String]` | [keys](#keys) | `{}` |
-| `FilesManifest[]` | [manifests](#manifests) | `[]` |
-| `PackedStringArray` | [paths](#paths) | `PackedStringArray()` |
-| `Resource[]` | [resources](#resources) | `[]` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.2.2 | `Dictionary[String, String]` | [keys](#keys) | `{}` |
+| 0.2.2 | `FilesManifest[]` | [manifests](#manifests) | `[]` |
+| 0.2.2 | `PackedStringArray` | [paths](#paths) | `PackedStringArray()` |
+| 0.2.2 | `Resource[]` | [resources](#resources) | `[]` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `bool` | [is_empty](#is_empty)() const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.2.2 | `bool` | [is_empty](#is_empty)() const |
 
 ## Property Descriptions
 

@@ -95,18 +95,18 @@ void Unit::take_damage(float p_health, float p_max_health) {
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `RID` | [bar_create](#bar_create)(parent: `CanvasItem`, style: `ProgressBarStyle`) |
-| `void` | [bar_free](#bar_free)(bar: `RID`) |
-| `float` | [bar_get_ratio](#bar_get_ratio)(bar: `RID`) const |
-| `void` | [bar_set_modulate](#bar_set_modulate)(bar: `RID`, color: `Color`) |
-| `void` | [bar_set_offset](#bar_set_offset)(bar: `RID`, offset: `Vector2`) |
-| `void` | [bar_set_ratio](#bar_set_ratio)(bar: `RID`, ratio: `float`) |
-| `void` | [bar_set_style](#bar_set_style)(bar: `RID`, style: `ProgressBarStyle`) |
-| `void` | [bar_set_visible](#bar_set_visible)(bar: `RID`, visible: `bool`) |
-| `void` | [bars_set_ratios](#bars_set_ratios)(bars: `RID[]`, ratios: `PackedFloat32Array`) |
-| `int` | [get_bar_count](#get_bar_count)() const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `RID` | [bar_create](#bar_create)(parent: `CanvasItem`, style: `ProgressBarStyle`) |
+| 0.1.0 | `void` | [bar_free](#bar_free)(bar: `RID`) |
+| 0.1.0 | `float` | [bar_get_ratio](#bar_get_ratio)(bar: `RID`) const |
+| 0.1.0 | `void` | [bar_set_modulate](#bar_set_modulate)(bar: `RID`, color: `Color`) |
+| 0.1.0 | `void` | [bar_set_offset](#bar_set_offset)(bar: `RID`, offset: `Vector2`) |
+| 0.1.0 | `void` | [bar_set_ratio](#bar_set_ratio)(bar: `RID`, ratio: `float`) |
+| 0.1.0 | `void` | [bar_set_style](#bar_set_style)(bar: `RID`, style: `ProgressBarStyle`) |
+| 0.1.0 | `void` | [bar_set_visible](#bar_set_visible)(bar: `RID`, visible: `bool`) |
+| 0.1.0 | `void` | [bars_set_ratios](#bars_set_ratios)(bars: `RID[]`, ratios: `PackedFloat32Array`) |
+| 0.1.0 | `int` | [get_bar_count](#get_bar_count)() const |
 
 ## Method Descriptions
 

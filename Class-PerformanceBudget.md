@@ -77,17 +77,17 @@ ResourceSaver::get_singleton()->save(budget, "res://perf/budget.tres");
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `PerformanceBudgetRule[]` | [rules](#rules) | `[]` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `PerformanceBudgetRule[]` | [rules](#rules) | `[]` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [add_rule](#add_rule)(rule: `PerformanceBudgetRule`) |
-| `PerformanceBudgetResult` | [check_summary](#check_summary)(summary: `PerformanceSummary`) const |
-| `int` | [get_rule_count](#get_rule_count)() const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `void` | [add_rule](#add_rule)(rule: `PerformanceBudgetRule`) |
+| 0.1.0 | `PerformanceBudgetResult` | [check_summary](#check_summary)(summary: `PerformanceSummary`) const |
+| 0.1.0 | `int` | [get_rule_count](#get_rule_count)() const |
 
 ## Property Descriptions
 

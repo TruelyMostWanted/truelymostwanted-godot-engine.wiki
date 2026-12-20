@@ -76,26 +76,26 @@ style->set_follow_mode(ProgressBarStyle::FOLLOW_MODE_POSITION_ONLY);
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `StyleBox` | [background](#background) |  |
-| `StyleBox` | [fill](#fill) |  |
-| `ProgressBar.FillMode` | [fill_mode](#fill_mode) | `0` |
-| `FollowMode` | [follow_mode](#follow_mode) | `0` |
-| `bool` | [hide_when_empty](#hide_when_empty) | `false` |
-| `bool` | [hide_when_full](#hide_when_full) | `false` |
-| `Vector2` | [offset](#offset) | `Vector2(0, -20)` |
-| `Vector2` | [size](#size) | `Vector2(32, 4)` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `StyleBox` | [background](#background) |  |
+| 0.1.0 | `StyleBox` | [fill](#fill) |  |
+| 0.1.0 | `ProgressBar.FillMode` | [fill_mode](#fill_mode) | `0` |
+| 0.1.0 | `FollowMode` | [follow_mode](#follow_mode) | `0` |
+| 0.1.0 | `bool` | [hide_when_empty](#hide_when_empty) | `false` |
+| 0.1.0 | `bool` | [hide_when_full](#hide_when_full) | `false` |
+| 0.1.0 | `Vector2` | [offset](#offset) | `Vector2(0, -20)` |
+| 0.1.0 | `Vector2` | [size](#size) | `Vector2(32, 4)` |
 
 ## Enumerations
 
 ### enum FollowMode
 
-| Constant | Value | Description |
-|---|---|---|
-| `FOLLOW_MODE_INHERIT` | 0 | The bar inherits the full transform of its parent: it moves, rotates and scales with the unit. This costs nothing per frame. |
-| `FOLLOW_MODE_POSITION_ONLY` | 1 | The bar follows only the position of its parent and stays upright and unscaled when the unit rotates or scales. The server updates these bars once per frame. |
-| `FOLLOW_MODE_MAX` | 2 | Represents the size of the `FollowMode` enum. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `FOLLOW_MODE_INHERIT` | 0 | The bar inherits the full transform of its parent: it moves, rotates and scales with the unit. This costs nothing per frame. |
+| 0.1.0 | `FOLLOW_MODE_POSITION_ONLY` | 1 | The bar follows only the position of its parent and stays upright and unscaled when the unit rotates or scales. The server updates these bars once per frame. |
+| 0.1.0 | `FOLLOW_MODE_MAX` | 2 | Represents the size of the `FollowMode` enum. |
 
 ## Property Descriptions
 
