@@ -14,29 +14,30 @@ A line of dialogue in a [FlowGraph](https://docs.godotengine.org/en/stable/class
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Enumerations](#enumerations)<br>
-&emsp;5.1\. [enum VoiceSource](#enum-voicesource)<br>
-&emsp;5.2\. [enum AdvanceMode](#enum-advancemode)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [advance_delay](#advance_delay)<br>
-&emsp;6.2\. [advance_mode](#advance_mode)<br>
-&emsp;6.3\. [count_variable](#count_variable)<br>
-&emsp;6.4\. [portrait_path](#portrait_path)<br>
-&emsp;6.5\. [speaker](#speaker)<br>
-&emsp;6.6\. [subtitle_path](#subtitle_path)<br>
-&emsp;6.7\. [text](#text)<br>
-&emsp;6.8\. [translation_context](#translation_context)<br>
-&emsp;6.9\. [voice_path](#voice_path)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [get_translated_speaker_name](#get_translated_speaker_name)<br>
-&emsp;7.2\. [get_translated_text](#get_translated_text)<br>
-&emsp;7.3\. [get_voice_source](#get_voice_source)<br>
-&emsp;7.4\. [load_subtitle](#load_subtitle)<br>
-&emsp;7.5\. [load_voice](#load_voice)<br>
-&emsp;7.6\. [to_subtitle](#to_subtitle)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Enumerations](#enumerations)<br>
+&emsp;4.1\. [enum VoiceSource](#enum-voicesource)<br>
+&emsp;4.2\. [enum AdvanceMode](#enum-advancemode)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [advance_delay](#advance_delay)<br>
+&emsp;5.2\. [advance_mode](#advance_mode)<br>
+&emsp;5.3\. [count_variable](#count_variable)<br>
+&emsp;5.4\. [portrait_path](#portrait_path)<br>
+&emsp;5.5\. [speaker](#speaker)<br>
+&emsp;5.6\. [subtitle_path](#subtitle_path)<br>
+&emsp;5.7\. [text](#text)<br>
+&emsp;5.8\. [translation_context](#translation_context)<br>
+&emsp;5.9\. [voice_path](#voice_path)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [get_translated_speaker_name](#get_translated_speaker_name)<br>
+&emsp;6.2\. [get_translated_text](#get_translated_text)<br>
+&emsp;6.3\. [get_voice_source](#get_voice_source)<br>
+&emsp;6.4\. [load_subtitle](#load_subtitle)<br>
+&emsp;6.5\. [load_voice](#load_voice)<br>
+&emsp;6.6\. [to_subtitle](#to_subtitle)<br>
+7\. [Example](#example)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -48,55 +49,6 @@ At runtime the node waits (`FlowGraphPlayback.ENTER_RESULT_WAIT`). The game's di
 **Voice.** `get_voice_source()` tells how the line is voiced: the recorded [AudioStream](https://docs.godotengine.org/en/stable/classes/class_audiostream.html) of `voice_path`, else the `DialogueSpeaker.tts_persona` of the speaker, else text only. Recorded audio always wins. The voice is a path and is loaded only when the line is shown (`load_voice()`), so a graph with many voiced lines stays small. A [FlowGraphPlayer](https://docs.godotengine.org/en/stable/classes/class_flowgraphplayer.html) voices waiting lines by itself: recorded voices on its `FlowGraphPlayer.voice_player`, text to speech through [TTSServer](https://docs.godotengine.org/en/stable/classes/class_ttsserver.html). Without a [FlowGraphPlayer](https://docs.godotengine.org/en/stable/classes/class_flowgraphplayer.html), the game voices lines on `FlowGraphPlayback.node_waiting`.
 
 **Translation.** `text` is either the sentence itself or a translation key. `get_translated_text()` translates it in the `subtitles` locale channel (see `TranslationServer.set_locale_for()`), picks the plural form by `count_variable` and fills `{name}` placeholders from the blackboard and [TextInsertionServer](https://docs.godotengine.org/en/stable/classes/class_textinsertionserver.html). Project translations (Project Settings > Localization) are used too, for the `subtitles` locale. The texts of a graph saved as `.tres`, `.res` or `.mmd` are collected by the POT generation of the project settings (Localization > POT Generation), with a comment for translators that names the speaker, the voice file and the plural variable; a line with `count_variable` gets its text as plural id, so translators can write plural forms.
-
-**GDScript**
-```gdscript
-func _on_node_waiting(node_id: int, node: FlowNode) -> void:
-	if node is DialogueLineNode:
-		name_label.text = node.get_translated_speaker_name()
-		if not node.portrait_path.is_empty():
-			portrait.texture = load(node.portrait_path)
-		text_label.text = node.get_translated_text(flow_player.get_playback().get_blackboard())
-
-func _on_continue_pressed() -> void:
-	flow_player.get_playback().advance()
-```
-
-**C#**
-```csharp
-private void OnNodeWaiting(long nodeId, FlowNode node)
-{
-	if (node is DialogueLineNode line)
-	{
-		_nameLabel.Text = line.GetTranslatedSpeakerName();
-		_textLabel.Text = line.GetTranslatedText(_flowPlayer.GetPlayback().GetBlackboard());
-	}
-}
-
-private void OnContinuePressed()
-{
-	_flowPlayer.GetPlayback().Advance();
-}
-```
-
-**C++ (GDExtension)**
-```cpp
-void Dialogue::_on_node_waiting(int p_node_id, const Ref<FlowNode> &p_node) {
-	Ref<DialogueLineNode> line = p_node;
-	if (line.is_valid()) {
-		name_label->set_text(line->get_translated_speaker_name());
-		text_label->set_text(line->get_translated_text());
-	}
-}
-
-void Dialogue::_on_continue_pressed() {
-	playback->advance();
-}
-```
-
-## Tutorials
-
-- [Guide: Dialogue Graphs](Dialogue-Graphs)
 
 ## Properties
 
@@ -255,3 +207,54 @@ Loads the [AudioStream](https://docs.godotengine.org/en/stable/classes/class_aud
 `Subtitle` **to_subtitle**(duration: `float` = `-1.0`) const
 
 Returns a new [Subtitle](https://docs.godotengine.org/en/stable/classes/class_subtitle.html) with one `SubtitleSegment.KIND_DIALOG` segment from `0` to `duration` seconds, with `text`, `translation_context` and `speaker`. A negative `duration` is the length of the voice (`load_voice()`), or `0` without one. The text is the raw key or sentence and `Subtitle.auto_translate` is enabled: [SubtitleServer](https://docs.godotengine.org/en/stable/classes/class_subtitleserver.html) translates it in the `subtitles` channel when it is shown, and a saved subtitle file keeps the source text. Placeholders and plural forms are not applied; use `get_translated_text()` for them. Use it to show a text-to-speech line, which has no timed subtitle file, in a [SubtitleLabel](https://docs.godotengine.org/en/stable/classes/class_subtitlelabel.html).
+
+## Example
+
+**GDScript**
+```gdscript
+func _on_node_waiting(node_id: int, node: FlowNode) -> void:
+	if node is DialogueLineNode:
+		name_label.text = node.get_translated_speaker_name()
+		if not node.portrait_path.is_empty():
+			portrait.texture = load(node.portrait_path)
+		text_label.text = node.get_translated_text(flow_player.get_playback().get_blackboard())
+
+func _on_continue_pressed() -> void:
+	flow_player.get_playback().advance()
+```
+
+**C#**
+```csharp
+private void OnNodeWaiting(long nodeId, FlowNode node)
+{
+	if (node is DialogueLineNode line)
+	{
+		_nameLabel.Text = line.GetTranslatedSpeakerName();
+		_textLabel.Text = line.GetTranslatedText(_flowPlayer.GetPlayback().GetBlackboard());
+	}
+}
+
+private void OnContinuePressed()
+{
+	_flowPlayer.GetPlayback().Advance();
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+void Dialogue::_on_node_waiting(int p_node_id, const Ref<FlowNode> &p_node) {
+	Ref<DialogueLineNode> line = p_node;
+	if (line.is_valid()) {
+		name_label->set_text(line->get_translated_speaker_name());
+		text_label->set_text(line->get_translated_text());
+	}
+}
+
+void Dialogue::_on_continue_pressed() {
+	playback->advance();
+}
+```
+
+## Guides
+
+- [Guide: Dialogue Graphs](Dialogue-Graphs)

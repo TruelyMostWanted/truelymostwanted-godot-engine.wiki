@@ -16,21 +16,22 @@ Singleton that tells everyone who listens about an event.
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
 &emsp;2.1\. [Event names](#event-names)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [event_emitted(sender: `Object`, event: `StringName`, payload: `Variant`)](#event_emittedsender-object-event-stringname-payload-variant)<br>
-6\. [Constants](#constants)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [add_listener](#add_listener)<br>
-&emsp;7.2\. [add_sender_listener](#add_sender_listener)<br>
-&emsp;7.3\. [emit](#emit)<br>
-&emsp;7.4\. [has_listener](#has_listener)<br>
-&emsp;7.5\. [has_sender_listener](#has_sender_listener)<br>
-&emsp;7.6\. [remove_all_listeners](#remove_all_listeners)<br>
-&emsp;7.7\. [remove_listener](#remove_listener)<br>
-&emsp;7.8\. [remove_sender_listener](#remove_sender_listener)<br>
-8\. [Decisions](#decisions)
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+&emsp;4.1\. [event_emitted(sender: `Object`, event: `StringName`, payload: `Variant`)](#event_emittedsender-object-event-stringname-payload-variant)<br>
+5\. [Constants](#constants)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [add_listener](#add_listener)<br>
+&emsp;6.2\. [add_sender_listener](#add_sender_listener)<br>
+&emsp;6.3\. [emit](#emit)<br>
+&emsp;6.4\. [has_listener](#has_listener)<br>
+&emsp;6.5\. [has_sender_listener](#has_sender_listener)<br>
+&emsp;6.6\. [remove_all_listeners](#remove_all_listeners)<br>
+&emsp;6.7\. [remove_listener](#remove_listener)<br>
+&emsp;6.8\. [remove_sender_listener](#remove_sender_listener)<br>
+7\. [Decisions](#decisions)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -55,13 +56,6 @@ If your game has a few events that never change, an autoload with signals is the
 
 Every method can be called from any thread. Listeners always run on the main thread. It works the same on all platforms and on the web.
 
-**GDScript**
-```gdscript
-# enemy.gd
-func die() -> void:
-	EventServer.emit(self, &"enemy/defeated", 10)
-	queue_free()
-```
 ```gdscript
 # score.gd
 var points := 0
@@ -73,15 +67,6 @@ func _on_enemy_defeated(sender: Object, event: StringName, payload: int) -> void
 	points += payload
 ```
 
-**C#**
-```csharp
-// Enemy.cs
-public void Die()
-{
-    EventServer.Emit(sender: this, @event: "enemy/defeated", payload: 10);
-    QueueFree();
-}
-```
 ```csharp
 // Score.cs
 private int _points;
@@ -108,10 +93,6 @@ List your names in the project setting `application/events/declared_names`. It i
 - A name that is not in the list gives one warning per name, with the closest name from the list. The event still arrives.
 - Export templates for release do not check names.
 - With an empty list, nothing is checked.
-
-## Tutorials
-
-- [Broadcast-Events](Broadcast-Events)
 
 ## Methods
 
@@ -202,3 +183,27 @@ Removes a listener of `add_sender_listener()`. Returns `true` if it was there. O
 | Is removing a missing listener an error? | No, `false` is enough, as in `CallableServer`. (decided by the agent, 2026-12-19) | Cleaning up twice does no harm. |
 | Does an empty name mean all events? | No, that is an error. An empty variable would then hear everything. (decided by the agent, 2026-12-19) | `event_emitted.connect(_log)` |
 | Is there a method to send at the end of the frame? | No, Godot has it already. (decided by the agent, 2026-12-19) | `EventServer.emit.call_deferred(self, &"enemy/defeated", 10)` |
+
+## Example
+
+**GDScript**
+```gdscript
+# enemy.gd
+func die() -> void:
+	EventServer.emit(self, &"enemy/defeated", 10)
+	queue_free()
+```
+
+**C#**
+```csharp
+// Enemy.cs
+public void Die()
+{
+    EventServer.Emit(sender: this, @event: "enemy/defeated", payload: 10);
+    QueueFree();
+}
+```
+
+## Guides
+
+- [Broadcast-Events](Broadcast-Events)

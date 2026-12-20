@@ -16,10 +16,11 @@ A container that lays out its children on lines like a CSS flexbox: wrap, distri
 1\. [Properties](#properties)<br>
 2\. [Methods](#methods)<br>
 3\. [Enumerations](#enumerations)<br>
-4\. [Theme properties](#theme-properties)<br>
-5\. [Property descriptions](#property-descriptions)<br>
-6\. [Method descriptions](#method-descriptions)<br>
-7\. [Added to Control](#added-to-control)
+4\. [Theme Properties](#theme-properties)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+7\. [Added to Control](#added-to-control)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Properties
@@ -46,14 +47,14 @@ A container that lays out its children on lines like a CSS flexbox: wrap, distri
 - `JustifyMode`: `JUSTIFY_START` 0, `JUSTIFY_CENTER` 1, `JUSTIFY_END` 2, `JUSTIFY_SPACE_BETWEEN` 3, `JUSTIFY_SPACE_AROUND` 4, `JUSTIFY_SPACE_EVENLY` 5
 - `AlignMode`: `ALIGN_START` 0, `ALIGN_CENTER` 1, `ALIGN_END` 2, `ALIGN_STRETCH` 3
 
-## Theme properties
+## Theme Properties
 
 | Version | Type | Name | Default |
 |---|---|---|---|
 | 0.3.0 | `int` | `gap` | 4 |
 | 0.3.0 | `int` | `line_gap` | 4 |
 
-## Property descriptions
+## Property Descriptions
 
 - **align_items**: cross-axis alignment of the children inside their line; a child overrides it with `Control.flex_align_self`.
 - **direction**: main axis and order of the children.
@@ -62,7 +63,7 @@ A container that lays out its children on lines like a CSS flexbox: wrap, distri
 - **line_gap**: space in pixels between two lines, like `gap`.
 - **wrap**: whether children that do not fit move to a new line.
 
-## Method descriptions
+## Method Descriptions
 
 - **get_line_count() const**: the number of lines of the last layout.
 
@@ -75,3 +76,7 @@ A container that lays out its children on lines like a CSS flexbox: wrap, distri
 | 0.3.0 | `float` | `flex_shrink` | `1.0` |
 
 `Control.FlexAlign`: `FLEX_ALIGN_AUTO` 0, `FLEX_ALIGN_START` 1, `FLEX_ALIGN_CENTER` 2, `FLEX_ALIGN_END` 3, `FLEX_ALIGN_STRETCH` 4. The properties only act on a child of a `FlexContainer` and are hidden in the Inspector elsewhere.
+
+## Guides
+
+- [Flex container](Flex-Container)

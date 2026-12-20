@@ -14,19 +14,20 @@ A resource that describes a set of files to load together.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [create_missing_folders](#create_missing_folders)<br>
-&emsp;5.2\. [extensions](#extensions)<br>
-&emsp;5.3\. [file_paths](#file_paths)<br>
-&emsp;5.4\. [folder_paths](#folder_paths)<br>
-&emsp;5.5\. [recursive](#recursive)<br>
-&emsp;5.6\. [type_hint](#type_hint)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [matches_extension](#matches_extension)<br>
-&emsp;6.2\. [normalize_extension](#normalize_extension)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [create_missing_folders](#create_missing_folders)<br>
+&emsp;4.2\. [extensions](#extensions)<br>
+&emsp;4.3\. [file_paths](#file_paths)<br>
+&emsp;4.4\. [folder_paths](#folder_paths)<br>
+&emsp;4.5\. [recursive](#recursive)<br>
+&emsp;4.6\. [type_hint](#type_hint)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [matches_extension](#matches_extension)<br>
+&emsp;5.2\. [normalize_extension](#normalize_extension)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -44,44 +45,7 @@ Paths may use any prefix of [PathPrefixServer](Class-PathPrefixServer), for exam
 
 In the Inspector, both lists can be reordered with the up and down buttons, and the "Preview" section lists the resolved files in this order.
 
-**GDScript**
-```gdscript
-var manifest := FilesManifest.new()
-manifest.type_hint = &"Texture2D"
-manifest.extensions = PackedStringArray(["png", "webp"])
-manifest.folder_paths = PackedStringArray(["res://art/icons", "res://art/portraits"])
-var textures := ResourceLoader.load_manifest(manifest)
-print(textures.size(), " textures loaded")
-```
-
-**C#**
-```csharp
-var manifest = new FilesManifest
-{
-    TypeHint = "Texture2D",
-    Extensions = ["png", "webp"],
-    FolderPaths = ["res://art/icons", "res://art/portraits"],
-};
-Godot.Collections.Dictionary textures = ResourceLoader.LoadManifest(manifest);
-GD.Print(textures.Count, " textures loaded");
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<FilesManifest> manifest;
-manifest.instantiate();
-manifest->set_type_hint("Texture2D");
-manifest->set_extensions(PackedStringArray({ "png", "webp" }));
-manifest->set_folder_paths(PackedStringArray({ "res://art/icons", "res://art/portraits" }));
-Dictionary textures = ResourceLoader::get_singleton()->load_manifest(manifest);
-UtilityFunctions::print(textures.size(), " textures loaded");
-```
-
 **Note:** Folders are listed with [`ResourceLoader.list_directory()`](https://docs.godotengine.org/en/latest/classes/class_resourceloader.html#class-resourceloader-method-list-directory), so imported files are found by their original names in the editor and in exported projects (files inside the PCK).
-
-## Tutorials
-
-- [Guide: File-Manifests](File-Manifests)
 
 ## Properties
 
@@ -158,3 +122,46 @@ Returns `true` if the file name of `path` ends with one of the `extensions` (cas
 `String` **normalize_extension**(extension: `String`) static
 
 Returns `extension` in the form used by `extensions`: lowercase with a leading dot. `"png"`, `"*.PNG"` and `".png"` all become `".png"`. Returns an empty string for an empty extension.
+
+## Example
+
+**GDScript**
+```gdscript
+var manifest := FilesManifest.new()
+manifest.type_hint = &"Texture2D"
+manifest.extensions = PackedStringArray(["png", "webp"])
+manifest.folder_paths = PackedStringArray(["res://art/icons", "res://art/portraits"])
+var textures := ResourceLoader.load_manifest(manifest)
+print(textures.size(), " textures loaded")
+```
+
+**C#**
+```csharp
+var manifest = new FilesManifest
+{
+    TypeHint = "Texture2D",
+    Extensions = ["png", "webp"],
+    FolderPaths = ["res://art/icons", "res://art/portraits"],
+};
+Godot.Collections.Dictionary textures = ResourceLoader.LoadManifest(manifest);
+GD.Print(textures.Count, " textures loaded");
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<FilesManifest> manifest;
+manifest.instantiate();
+manifest->set_type_hint("Texture2D");
+manifest->set_extensions(PackedStringArray({ "png", "webp" }));
+manifest->set_folder_paths(PackedStringArray({ "res://art/icons", "res://art/portraits" }));
+Dictionary textures = ResourceLoader::get_singleton()->load_manifest(manifest);
+UtilityFunctions::print(textures.size(), " textures loaded");
+```
+
+## Guides
+
+- [Guide: File-Manifests](File-Manifests)
+- [Load Requests](Load-Requests)
+- [Localization Catalogs](Localization-Catalogs)
+- [Startup preloads](Startup-Preloads)
+- [Text Localization](Text-Localization)

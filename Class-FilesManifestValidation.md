@@ -14,47 +14,20 @@ The result of [`FilesManifestServer.validate()`](Class-FilesManifestServer#valid
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Property Descriptions](#property-descriptions)<br>
-&emsp;4.1\. [error](#error)<br>
-&emsp;4.2\. [missing_files](#missing_files)<br>
-&emsp;4.3\. [missing_folders](#missing_folders)<br>
-&emsp;4.4\. [unknown_extensions](#unknown_extensions)<br>
-&emsp;4.5\. [valid](#valid)
+2\. [Properties](#properties)<br>
+3\. [Property Descriptions](#property-descriptions)<br>
+&emsp;3.1\. [error](#error)<br>
+&emsp;3.2\. [missing_files](#missing_files)<br>
+&emsp;3.3\. [missing_folders](#missing_folders)<br>
+&emsp;3.4\. [unknown_extensions](#unknown_extensions)<br>
+&emsp;3.5\. [valid](#valid)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
 A `FilesManifestValidation` is returned by [`FilesManifestServer.validate()`](Class-FilesManifestServer#validate). It lists what is missing or unknown in one [FilesManifest](Class-FilesManifest): folders of [`FilesManifest.folder_paths`](Class-FilesManifest#folder_paths) and files of [`FilesManifest.file_paths`](Class-FilesManifest#file_paths) that do not exist, and extensions of [`FilesManifest.extensions`](Class-FilesManifest#extensions) that no resource loader recognizes. It is read-only after creation.
-
-**GDScript**
-```gdscript
-var validation := FilesManifestServer.validate("mods")
-if validation.error == ERR_FILE_NOT_FOUND:
-	FilesManifestServer.create_missing_folders("mods")
-```
-
-**C#**
-```csharp
-FilesManifestValidation validation = FilesManifestServer.Validate("mods");
-if (validation.Error == Error.FileNotFound)
-{
-    FilesManifestServer.CreateMissingFolders("mods");
-}
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<FilesManifestValidation> validation = FilesManifestServer::get_singleton()->validate("mods");
-if (validation->get_error() == ERR_FILE_NOT_FOUND) {
-	FilesManifestServer::get_singleton()->create_missing_folders("mods");
-}
-```
-
-## Tutorials
-
-- [Guide: File-Manifests](File-Manifests)
 
 ## Properties
 
@@ -97,3 +70,33 @@ The entries of [`FilesManifest.extensions`](Class-FilesManifest#extensions) that
 - `bool is_valid()`
 
 `true` if `error` is `OK`.
+
+## Example
+
+**GDScript**
+```gdscript
+var validation := FilesManifestServer.validate("mods")
+if validation.error == ERR_FILE_NOT_FOUND:
+	FilesManifestServer.create_missing_folders("mods")
+```
+
+**C#**
+```csharp
+FilesManifestValidation validation = FilesManifestServer.Validate("mods");
+if (validation.Error == Error.FileNotFound)
+{
+    FilesManifestServer.CreateMissingFolders("mods");
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<FilesManifestValidation> validation = FilesManifestServer::get_singleton()->validate("mods");
+if (validation->get_error() == ERR_FILE_NOT_FOUND) {
+	FilesManifestServer::get_singleton()->create_missing_folders("mods");
+}
+```
+
+## Guides
+
+- [Guide: File-Manifests](File-Manifests)

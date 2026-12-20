@@ -14,14 +14,15 @@ A choice between dialogue options in a [FlowGraph](Class-FlowGraph).
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [options](#options)<br>
-&emsp;5.2\. [translation_context](#translation_context)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [get_option_port](#get_option_port)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [options](#options)<br>
+&emsp;4.2\. [translation_context](#translation_context)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [get_option_port](#get_option_port)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -33,6 +34,44 @@ At runtime the node waits (`FlowGraphPlayback.ENTER_RESULT_WAIT`). The dialogue 
 Taken [`DialogueOption.once`](Class-DialogueOption#once) options are stored in the node memory of the playback, so they are part of [FlowGraphState](Class-FlowGraphState) and are forgotten when the graph is started again. To hide an option for the whole savegame, set a variable when it is taken and test it in the condition.
 
 If every option has a condition or is shown once, the node shows a configuration warning: when none is available, the dialogue can't continue. Add an option without a condition as a fallback.
+
+## Properties
+
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `DialogueOption[]` | [options](#options) | `[]` |
+| 0.1.0 | `StringName` | [translation_context](#translation_context) | `&""` |
+
+## Methods
+
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `StringName` | [get_option_port](#get_option_port)(index: `int`) const |
+
+## Property Descriptions
+
+### options
+`DialogueOption[]` **options** = `[]`
+- `void set_options(value: DialogueOption[])`
+- `DialogueOption[] get_options()`
+
+The options of the choice. Each option is one flow output. Changing an option updates the outputs.
+
+### translation_context
+`StringName` **translation_context** = `&""`
+- `void set_translation_context(value: StringName)`
+- `StringName get_translation_context()`
+
+The translation context of the option texts.
+
+## Method Descriptions
+
+### get_option_port
+`StringName` **get_option_port**(index: `int`) const
+
+Returns the name of the flow output of the option at `index`: its [`DialogueOption.port`](Class-DialogueOption#port), or `option_<index>` if that is empty. Use it to connect the option with [`FlowGraph.connect_nodes()`](Class-FlowGraph#connect_nodes).
+
+## Example
 
 **GDScript**
 ```gdscript
@@ -79,42 +118,7 @@ void Dialogue::show_choices() {
 }
 ```
 
-## Tutorials
+## Guides
 
 - [Guide: Dialogue Graphs](Dialogue-Graphs)
-
-## Properties
-
-| Version | Type | Name | Default |
-|---|---|---|---|
-| 0.1.0 | `DialogueOption[]` | [options](#options) | `[]` |
-| 0.1.0 | `StringName` | [translation_context](#translation_context) | `&""` |
-
-## Methods
-
-| Version | Return | Signature |
-|---|---|---|
-| 0.1.0 | `StringName` | [get_option_port](#get_option_port)(index: `int`) const |
-
-## Property Descriptions
-
-### options
-`DialogueOption[]` **options** = `[]`
-- `void set_options(value: DialogueOption[])`
-- `DialogueOption[] get_options()`
-
-The options of the choice. Each option is one flow output. Changing an option updates the outputs.
-
-### translation_context
-`StringName` **translation_context** = `&""`
-- `void set_translation_context(value: StringName)`
-- `StringName get_translation_context()`
-
-The translation context of the option texts.
-
-## Method Descriptions
-
-### get_option_port
-`StringName` **get_option_port**(index: `int`) const
-
-Returns the name of the flow output of the option at `index`: its [`DialogueOption.port`](Class-DialogueOption#port), or `option_<index>` if that is empty. Use it to connect the option with [`FlowGraph.connect_nodes()`](Class-FlowGraph#connect_nodes).
+- [Flow graph editor](Flow-Graph-Editor)

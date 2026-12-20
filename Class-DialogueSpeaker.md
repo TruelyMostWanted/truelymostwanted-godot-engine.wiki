@@ -24,7 +24,9 @@ Who speaks a dialogue line or a subtitle: name, portrait, color and text-to-spee
 &emsp;4.5\. [tts_persona](#tts_persona)<br>
 5\. [Method Descriptions](#method-descriptions)<br>
 &emsp;5.1\. [get_translated_name](#get_translated_name)<br>
-&emsp;5.2\. [load_portrait](#load_portrait)
+&emsp;5.2\. [load_portrait](#load_portrait)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -32,62 +34,6 @@ Who speaks a dialogue line or a subtitle: name, portrait, color and text-to-spee
 A `DialogueSpeaker` describes one speaker of a game. Lines refer to it by `id`: [`DialogueLineNode.speaker`](Class-DialogueLineNode#speaker), [`SubtitleSegment.speaker`](Class-SubtitleSegment#speaker) (subtitle files carry it as text, for example the SubRip name tag `ANNA: Hello` or the WebVTT voice tag `<v Anna>`) and [SubtitleLabel](Class-SubtitleLabel) all use the same id. Ids compare without case, so `ANNA:`, `<v Anna>` and `anna` name the same speaker.
 
 The speakers of a project are collected in a [DialogueSpeakers](Class-DialogueSpeakers) resource, set in the project setting `audio/subtitles/speakers` and available as [`SubtitleServer.speakers`](Class-SubtitleServer#speakers). A disguised speaker ("???") is a speaker of its own with another id.
-
-**GDScript**
-```gdscript
-var anna = DialogueSpeaker.new()
-anna.id = &"anna"
-anna.display_name = "SPEAKER_ANNA" # A translation key or a plain name.
-anna.portrait_path = "res://portraits/anna.png"
-anna.color = Color.CORAL
-anna.tts_persona = load("res://voices/anna.tres")
-
-var speakers = DialogueSpeakers.new()
-speakers.add_speaker(anna)
-SubtitleServer.speakers = speakers
-
-$Name.text = anna.get_translated_name()
-$Portrait.texture = anna.load_portrait()
-TTSServer.speak_with_persona("Hello!", anna.id)
-```
-
-**C#**
-```csharp
-var anna = new DialogueSpeaker();
-anna.Id = "anna";
-anna.DisplayName = "SPEAKER_ANNA"; // A translation key or a plain name.
-anna.PortraitPath = "res://portraits/anna.png";
-anna.Color = Colors.Coral;
-anna.TtsPersona = GD.Load<TtsPersona>("res://voices/anna.tres");
-
-var speakers = new DialogueSpeakers();
-speakers.AddSpeaker(anna);
-SubtitleServer.Speakers = speakers;
-
-GetNode<Label>("Name").Text = anna.GetTranslatedName();
-GetNode<TextureRect>("Portrait").Texture = anna.LoadPortrait();
-TtsServer.SpeakWithPersona("Hello!", anna.Id);
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<DialogueSpeaker> anna;
-anna.instantiate();
-anna->set_id("anna");
-anna->set_display_name("SPEAKER_ANNA");
-anna->set_portrait_path("res://portraits/anna.png");
-anna->set_color(Color(1, 0.5, 0.31));
-anna->set_tts_persona(ResourceLoader::get_singleton()->load("res://voices/anna.tres"));
-
-Ref<DialogueSpeakers> speakers;
-speakers.instantiate();
-speakers->add_speaker(anna);
-SubtitleServer::get_singleton()->set_speakers(speakers);
-
-String name = anna->get_translated_name();
-Ref<Texture2D> portrait = anna->load_portrait();
-TTSServer::get_singleton()->speak_with_persona("Hello!", anna->get_id());
-```
 
 ## Properties
 
@@ -154,3 +100,66 @@ Returns `display_name` (or `id` if it is empty) translated in the translation do
 `Texture2D` **load_portrait**() const
 
 Loads the texture of `portrait_path` (from the resource cache if it is loaded already) and returns it, or `null` if the path is empty or the file is not a `Texture2D`.
+
+## Example
+
+**GDScript**
+```gdscript
+var anna = DialogueSpeaker.new()
+anna.id = &"anna"
+anna.display_name = "SPEAKER_ANNA" # A translation key or a plain name.
+anna.portrait_path = "res://portraits/anna.png"
+anna.color = Color.CORAL
+anna.tts_persona = load("res://voices/anna.tres")
+
+var speakers = DialogueSpeakers.new()
+speakers.add_speaker(anna)
+SubtitleServer.speakers = speakers
+
+$Name.text = anna.get_translated_name()
+$Portrait.texture = anna.load_portrait()
+TTSServer.speak_with_persona("Hello!", anna.id)
+```
+
+**C#**
+```csharp
+var anna = new DialogueSpeaker();
+anna.Id = "anna";
+anna.DisplayName = "SPEAKER_ANNA"; // A translation key or a plain name.
+anna.PortraitPath = "res://portraits/anna.png";
+anna.Color = Colors.Coral;
+anna.TtsPersona = GD.Load<TtsPersona>("res://voices/anna.tres");
+
+var speakers = new DialogueSpeakers();
+speakers.AddSpeaker(anna);
+SubtitleServer.Speakers = speakers;
+
+GetNode<Label>("Name").Text = anna.GetTranslatedName();
+GetNode<TextureRect>("Portrait").Texture = anna.LoadPortrait();
+TtsServer.SpeakWithPersona("Hello!", anna.Id);
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<DialogueSpeaker> anna;
+anna.instantiate();
+anna->set_id("anna");
+anna->set_display_name("SPEAKER_ANNA");
+anna->set_portrait_path("res://portraits/anna.png");
+anna->set_color(Color(1, 0.5, 0.31));
+anna->set_tts_persona(ResourceLoader::get_singleton()->load("res://voices/anna.tres"));
+
+Ref<DialogueSpeakers> speakers;
+speakers.instantiate();
+speakers->add_speaker(anna);
+SubtitleServer::get_singleton()->set_speakers(speakers);
+
+String name = anna->get_translated_name();
+Ref<Texture2D> portrait = anna->load_portrait();
+TTSServer::get_singleton()->speak_with_persona("Hello!", anna->get_id());
+```
+
+## Guides
+
+- [Dialogue graphs](Dialogue-Graphs)
+- [Dialogue speakers](Dialogue-Speakers)

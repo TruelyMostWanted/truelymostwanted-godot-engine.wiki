@@ -16,15 +16,16 @@ Provides methods for managing directories and their content.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Method Descriptions](#method-descriptions)<br>
-&emsp;4.1\. [get_directory_paths](#get_directory_paths)<br>
-&emsp;4.2\. [get_directory_paths_at](#get_directory_paths_at)<br>
-&emsp;4.3\. [get_file_extensions](#get_file_extensions)<br>
-&emsp;4.4\. [get_file_extensions_at](#get_file_extensions_at)<br>
-&emsp;4.5\. [get_file_paths](#get_file_paths)<br>
-&emsp;4.6\. [get_file_paths_at](#get_file_paths_at)
+2\. [Methods](#methods)<br>
+3\. [Method Descriptions](#method-descriptions)<br>
+&emsp;3.1\. [get_directory_paths](#get_directory_paths)<br>
+&emsp;3.2\. [get_directory_paths_at](#get_directory_paths_at)<br>
+&emsp;3.3\. [get_file_extensions](#get_file_extensions)<br>
+&emsp;3.4\. [get_file_extensions_at](#get_file_extensions_at)<br>
+&emsp;3.5\. [get_file_paths](#get_file_paths)<br>
+&emsp;3.6\. [get_file_paths_at](#get_file_paths_at)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -32,35 +33,6 @@ Provides methods for managing directories and their content.
 The existing `get_files()`, `get_files_at()`, `get_directories()` and `get_directories_at()` return only the **names** in **one** folder. This engine adds methods that return **full paths**, optionally **recursively** through all subfolders, can **filter files by extension**, and can list **which file extensions** exist below a folder. The whole walk runs in C++, so a script makes one call instead of one call per folder.
 
 Every method exists twice: as an instance method that lists the folder the `DirAccess` is currently in (and respects `include_hidden`), and as a static `*_at()` method that takes a path (and skips hidden entries, like `get_files_at()`).
-
-**GDScript**
-```gdscript
-var images := DirAccess.get_file_paths_at("res://textures", true, ["png", "webp"])
-var folders := DirAccess.get_directory_paths_at("user://saves", true)
-var kinds := DirAccess.get_file_extensions_at("user://mods/my_mod", true)  # ["json", "png", "tres"]
-```
-
-**C#**
-```csharp
-string[] images = DirAccess.GetFilePathsAt("res://textures", true, ["png", "webp"]);
-string[] folders = DirAccess.GetDirectoryPathsAt("user://saves", true);
-string[] kinds = DirAccess.GetFileExtensionsAt("user://mods/my_mod", true);
-```
-
-**C++ (GDExtension)**
-```cpp
-#include <godot_cpp/classes/dir_access.hpp>
-
-using namespace godot;
-
-PackedStringArray images = DirAccess::get_file_paths_at("res://textures", true, PackedStringArray({ "png", "webp" }));
-PackedStringArray folders = DirAccess::get_directory_paths_at("user://saves", true);
-PackedStringArray kinds = DirAccess::get_file_extensions_at("user://mods/my_mod", true);
-```
-
-## Tutorials
-
-- [Guide: Recursive-Directory-Listing](Recursive-Directory-Listing)
 
 ## Methods
 
@@ -116,3 +88,34 @@ Hidden files and folders are included only if `include_hidden` is `true`. Symbol
 `PackedStringArray` **get_file_paths_at**(path: `String`, recursive: `bool` = false, extensions: `PackedStringArray` = []) *static*
 
 Like [get_file_paths](#get_file_paths), for the folder at `path`. The returned paths start with `path` as given, so they keep its prefix. Hidden entries are skipped. Returns an empty array and prints an error if `path` can't be opened.
+
+## Example
+
+**GDScript**
+```gdscript
+var images := DirAccess.get_file_paths_at("res://textures", true, ["png", "webp"])
+var folders := DirAccess.get_directory_paths_at("user://saves", true)
+var kinds := DirAccess.get_file_extensions_at("user://mods/my_mod", true)  # ["json", "png", "tres"]
+```
+
+**C#**
+```csharp
+string[] images = DirAccess.GetFilePathsAt("res://textures", true, ["png", "webp"]);
+string[] folders = DirAccess.GetDirectoryPathsAt("user://saves", true);
+string[] kinds = DirAccess.GetFileExtensionsAt("user://mods/my_mod", true);
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/dir_access.hpp>
+
+using namespace godot;
+
+PackedStringArray images = DirAccess::get_file_paths_at("res://textures", true, PackedStringArray({ "png", "webp" }));
+PackedStringArray folders = DirAccess::get_directory_paths_at("user://saves", true);
+PackedStringArray kinds = DirAccess::get_file_extensions_at("user://mods/my_mod", true);
+```
+
+## Guides
+
+- [Guide: Recursive-Directory-Listing](Recursive-Directory-Listing)

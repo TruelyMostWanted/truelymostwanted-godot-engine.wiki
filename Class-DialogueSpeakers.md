@@ -25,7 +25,9 @@ The speakers of a game, found by their id.
 &emsp;5.4\. [get_translatable_strings](#get_translatable_strings)<br>
 &emsp;5.5\. [has_speaker](#has_speaker)<br>
 &emsp;5.6\. [remove_speaker](#remove_speaker)<br>
-&emsp;5.7\. [validate](#validate)
+&emsp;5.7\. [validate](#validate)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -33,39 +35,6 @@ The speakers of a game, found by their id.
 A list of [DialogueSpeaker](Class-DialogueSpeaker)s. Dialogue lines, subtitle segments and subtitle files name their speaker by a text id; this list resolves the id to the speaker's name, portrait, color and voice.
 
 Save it as a `.tres` file and set its path in the project setting `audio/subtitles/speakers`: the engine loads it into [`SubtitleServer.speakers`](Class-SubtitleServer#speakers) at startup and registers the speakers' TTS personas at [TTSServer](Class-TTSServer). Changing a speaker emits `changed` of the list.
-
-**GDScript**
-```gdscript
-var speakers = SubtitleServer.speakers
-if speakers.has_speaker(&"anna"):
-    print(speakers.get_speaker(&"anna").get_translated_name())
-for problem in speakers.validate():
-    push_warning(problem)
-```
-
-**C#**
-```csharp
-DialogueSpeakers speakers = SubtitleServer.Speakers;
-if (speakers.HasSpeaker("anna"))
-{
-    GD.Print(speakers.GetSpeaker("anna").GetTranslatedName());
-}
-foreach (string problem in speakers.Validate())
-{
-    GD.PushWarning(problem);
-}
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<DialogueSpeakers> speakers = SubtitleServer::get_singleton()->get_speakers();
-if (speakers->has_speaker("anna")) {
-    UtilityFunctions::print(speakers->get_speaker("anna")->get_translated_name());
-}
-for (const String &problem : speakers->validate()) {
-    UtilityFunctions::push_warning(problem);
-}
-```
 
 ## Properties
 
@@ -130,3 +99,42 @@ Removes the first speaker with the id `id` (ignoring case). Does nothing if ther
 `PackedStringArray` **validate**() const
 
 Returns one message per problem: an empty slot, a speaker without an id, an id with `,` or `:` (they separate the Inspector's suggestions), or an id used by two speakers (ignoring case). Returns an empty array if the list is valid. Segments with unknown speaker ids are reported by `Subtitle.validate()` (`SubtitleValidation.unknown_speaker_segments`).
+
+## Example
+
+**GDScript**
+```gdscript
+var speakers = SubtitleServer.speakers
+if speakers.has_speaker(&"anna"):
+    print(speakers.get_speaker(&"anna").get_translated_name())
+for problem in speakers.validate():
+    push_warning(problem)
+```
+
+**C#**
+```csharp
+DialogueSpeakers speakers = SubtitleServer.Speakers;
+if (speakers.HasSpeaker("anna"))
+{
+    GD.Print(speakers.GetSpeaker("anna").GetTranslatedName());
+}
+foreach (string problem in speakers.Validate())
+{
+    GD.PushWarning(problem);
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<DialogueSpeakers> speakers = SubtitleServer::get_singleton()->get_speakers();
+if (speakers->has_speaker("anna")) {
+    UtilityFunctions::print(speakers->get_speaker("anna")->get_translated_name());
+}
+for (const String &problem : speakers->validate()) {
+    UtilityFunctions::push_warning(problem);
+}
+```
+
+## Guides
+
+- [Dialogue speakers](Dialogue-Speakers)

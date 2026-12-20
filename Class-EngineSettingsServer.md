@@ -14,36 +14,37 @@ Settings server for the frame rate limit, time scale, physics rate, audio speed 
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Signals](#signals)<br>
-&emsp;4.1\. [low_processor_mode_changed(enabled: `bool`)](#low_processor_mode_changedenabled-bool)<br>
-&emsp;4.2\. [max_fps_changed(fps: `int`)](#max_fps_changedfps-int)<br>
-&emsp;4.3\. [physics_interpolation_changed(enabled: `bool`)](#physics_interpolation_changedenabled-bool)<br>
-&emsp;4.4\. [physics_ticks_per_second_changed(ticks: `int`)](#physics_ticks_per_second_changedticks-int)<br>
-&emsp;4.5\. [time_scale_changed(scale: `float`)](#time_scale_changedscale-float)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [get_audio_playback_speed_scale](#get_audio_playback_speed_scale)<br>
-&emsp;5.2\. [get_low_processor_mode_sleep_usec](#get_low_processor_mode_sleep_usec)<br>
-&emsp;5.3\. [get_max_fps](#get_max_fps)<br>
-&emsp;5.4\. [get_max_physics_steps_per_frame](#get_max_physics_steps_per_frame)<br>
-&emsp;5.5\. [get_physics_jitter_fix](#get_physics_jitter_fix)<br>
-&emsp;5.6\. [get_physics_ticks_per_second](#get_physics_ticks_per_second)<br>
-&emsp;5.7\. [get_simulation_setting_names](#get_simulation_setting_names)<br>
-&emsp;5.8\. [get_time_scale](#get_time_scale)<br>
-&emsp;5.9\. [is_low_processor_mode_enabled](#is_low_processor_mode_enabled)<br>
-&emsp;5.10\. [is_physics_interpolation_enabled](#is_physics_interpolation_enabled)<br>
-&emsp;5.11\. [is_simulation_locked](#is_simulation_locked)<br>
-&emsp;5.12\. [is_simulation_setting](#is_simulation_setting)<br>
-&emsp;5.13\. [set_audio_playback_speed_scale](#set_audio_playback_speed_scale)<br>
-&emsp;5.14\. [set_low_processor_mode_enabled](#set_low_processor_mode_enabled)<br>
-&emsp;5.15\. [set_low_processor_mode_sleep_usec](#set_low_processor_mode_sleep_usec)<br>
-&emsp;5.16\. [set_max_fps](#set_max_fps)<br>
-&emsp;5.17\. [set_max_physics_steps_per_frame](#set_max_physics_steps_per_frame)<br>
-&emsp;5.18\. [set_physics_interpolation_enabled](#set_physics_interpolation_enabled)<br>
-&emsp;5.19\. [set_physics_jitter_fix](#set_physics_jitter_fix)<br>
-&emsp;5.20\. [set_physics_ticks_per_second](#set_physics_ticks_per_second)<br>
-&emsp;5.21\. [set_time_scale](#set_time_scale)
+2\. [Methods](#methods)<br>
+3\. [Signals](#signals)<br>
+&emsp;3.1\. [low_processor_mode_changed(enabled: `bool`)](#low_processor_mode_changedenabled-bool)<br>
+&emsp;3.2\. [max_fps_changed(fps: `int`)](#max_fps_changedfps-int)<br>
+&emsp;3.3\. [physics_interpolation_changed(enabled: `bool`)](#physics_interpolation_changedenabled-bool)<br>
+&emsp;3.4\. [physics_ticks_per_second_changed(ticks: `int`)](#physics_ticks_per_second_changedticks-int)<br>
+&emsp;3.5\. [time_scale_changed(scale: `float`)](#time_scale_changedscale-float)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [get_audio_playback_speed_scale](#get_audio_playback_speed_scale)<br>
+&emsp;4.2\. [get_low_processor_mode_sleep_usec](#get_low_processor_mode_sleep_usec)<br>
+&emsp;4.3\. [get_max_fps](#get_max_fps)<br>
+&emsp;4.4\. [get_max_physics_steps_per_frame](#get_max_physics_steps_per_frame)<br>
+&emsp;4.5\. [get_physics_jitter_fix](#get_physics_jitter_fix)<br>
+&emsp;4.6\. [get_physics_ticks_per_second](#get_physics_ticks_per_second)<br>
+&emsp;4.7\. [get_simulation_setting_names](#get_simulation_setting_names)<br>
+&emsp;4.8\. [get_time_scale](#get_time_scale)<br>
+&emsp;4.9\. [is_low_processor_mode_enabled](#is_low_processor_mode_enabled)<br>
+&emsp;4.10\. [is_physics_interpolation_enabled](#is_physics_interpolation_enabled)<br>
+&emsp;4.11\. [is_simulation_locked](#is_simulation_locked)<br>
+&emsp;4.12\. [is_simulation_setting](#is_simulation_setting)<br>
+&emsp;4.13\. [set_audio_playback_speed_scale](#set_audio_playback_speed_scale)<br>
+&emsp;4.14\. [set_low_processor_mode_enabled](#set_low_processor_mode_enabled)<br>
+&emsp;4.15\. [set_low_processor_mode_sleep_usec](#set_low_processor_mode_sleep_usec)<br>
+&emsp;4.16\. [set_max_fps](#set_max_fps)<br>
+&emsp;4.17\. [set_max_physics_steps_per_frame](#set_max_physics_steps_per_frame)<br>
+&emsp;4.18\. [set_physics_interpolation_enabled](#set_physics_interpolation_enabled)<br>
+&emsp;4.19\. [set_physics_jitter_fix](#set_physics_jitter_fix)<br>
+&emsp;4.20\. [set_physics_ticks_per_second](#set_physics_ticks_per_second)<br>
+&emsp;4.21\. [set_time_scale](#set_time_scale)<br>
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -58,58 +59,11 @@ Values out of range are clamped with a warning, whether they come from the API, 
 
 The command-line options `--max-fps` and `--time-scale` win for the session: they become session overrides (see [`SettingsServer.set_session_override()`](Class-SettingsServer#set_session_override)), are pushed to the engine and are never saved.
 
-**GDScript**
-```gdscript
-func _ready():
-	$MaxFps.value = EngineSettingsServer.get_max_fps()
-	$BatterySaver.button_pressed = EngineSettingsServer.is_low_processor_mode_enabled()
-	$GameSpeed.visible = EngineSettingsServer.is_value_supported(&"time_scale")
-
-func _on_max_fps_value_changed(value):
-	EngineSettingsServer.set_max_fps(int(value))
-
-func _on_battery_saver_toggled(enabled):
-	EngineSettingsServer.set_low_processor_mode_enabled(enabled)
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    GetNode<SpinBox>("MaxFps").Value = EngineSettingsServer.GetMaxFps();
-    GetNode<CheckBox>("BatterySaver").ButtonPressed = EngineSettingsServer.IsLowProcessorModeEnabled();
-    // Methods of the base class are called through Singleton.
-    GetNode<Control>("GameSpeed").Visible = EngineSettingsServer.Singleton.IsValueSupported("time_scale");
-}
-
-private void OnMaxFpsValueChanged(double value)
-{
-    EngineSettingsServer.SetMaxFps((int)value);
-}
-```
-
 **Note:** In C#, the static class `EngineSettingsServer` only has the methods of this class. The methods of [SettingsServer](Class-SettingsServer) are called through `EngineSettingsServer.Singleton`.
 
 **Note:** A game that changes [`Engine.time_scale`](https://docs.godotengine.org/en/latest/classes/class_engine.html#class-engine-property-time-scale) itself (slow motion, pause effects) overwrites the player's value until it is applied again; multiply with `get_time_scale()` instead of setting a fixed value.
 
 **Note:** In the Web export, `low_processor_mode_sleep_usec` has no effect (the browser schedules the frames) and [`SettingsServer.is_value_supported()`](Class-SettingsServer#is_value_supported) returns `false` for it. The domain is never applied to the editor itself.
-
-**C++ (GDExtension)**
-```cpp
-#include <godot_cpp/classes/engine_settings_server.hpp>
-
-EngineSettingsServer *engine_settings = EngineSettingsServer::get_singleton();
-engine_settings->set_max_fps(60);
-engine_settings->set_low_processor_mode_enabled(true);
-if (!EngineSettingsServer::is_simulation_locked()) {
-	engine_settings->set_time_scale(1.5);
-}
-```
-
-## Tutorials
-
-- [Guide: Engine-Settings](Engine-Settings)
-- [Guide: Settings-Servers](Settings-Servers)
 
 ## Methods
 
@@ -269,3 +223,52 @@ Sets the physics rate, clamped to `1`–`1000`. Ignored with a warning while `is
 `void` **set_time_scale**(time_scale: `float`)
 
 Sets the game speed, clamped to `0.01`–`100.0`. Ignored with a warning while `is_simulation_locked()` is `true`. Replaces a `--time-scale` session override.
+
+## Example
+
+**GDScript**
+```gdscript
+func _ready():
+	$MaxFps.value = EngineSettingsServer.get_max_fps()
+	$BatterySaver.button_pressed = EngineSettingsServer.is_low_processor_mode_enabled()
+	$GameSpeed.visible = EngineSettingsServer.is_value_supported(&"time_scale")
+
+func _on_max_fps_value_changed(value):
+	EngineSettingsServer.set_max_fps(int(value))
+
+func _on_battery_saver_toggled(enabled):
+	EngineSettingsServer.set_low_processor_mode_enabled(enabled)
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    GetNode<SpinBox>("MaxFps").Value = EngineSettingsServer.GetMaxFps();
+    GetNode<CheckBox>("BatterySaver").ButtonPressed = EngineSettingsServer.IsLowProcessorModeEnabled();
+    // Methods of the base class are called through Singleton.
+    GetNode<Control>("GameSpeed").Visible = EngineSettingsServer.Singleton.IsValueSupported("time_scale");
+}
+
+private void OnMaxFpsValueChanged(double value)
+{
+    EngineSettingsServer.SetMaxFps((int)value);
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/engine_settings_server.hpp>
+
+EngineSettingsServer *engine_settings = EngineSettingsServer::get_singleton();
+engine_settings->set_max_fps(60);
+engine_settings->set_low_processor_mode_enabled(true);
+if (!EngineSettingsServer::is_simulation_locked()) {
+	engine_settings->set_time_scale(1.5);
+}
+```
+
+## Guides
+
+- [Guide: Engine-Settings](Engine-Settings)
+- [Guide: Settings-Servers](Settings-Servers)

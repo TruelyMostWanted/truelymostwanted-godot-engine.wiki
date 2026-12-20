@@ -15,12 +15,13 @@ A pad that sends events.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [events](#events)<br>
-&emsp;5.2\. [events_when_off](#events_when_off)<br>
-6\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [events](#events)<br>
+&emsp;4.2\. [events_when_off](#events_when_off)<br>
+5\. [Decisions](#decisions)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -54,6 +55,50 @@ What happens if something is wrong. The other events of the pad still go out in 
 | A name that is not in the project's list | One warning per name with the closest name, the event is sent. |
 
 Nothing is sent in the editor, and nothing while the pad is outside the scene tree. So a pad that is lit when the scene starts sends nothing, and neither does one that leaves the scene. A listener may give the pad other events or remove it with `queue_free()`: the events of this press still go out. It works the same on all platforms and on the web. Use it from the main thread.
+
+The inspector shows a warning at the node in these cases:
+
+| Warning | Why |
+|---|---|
+| No events at all | Pressing the pad does nothing. |
+| An event without a name | It cannot be sent. |
+| A name that is not in `application/events/declared_names` | Often a typing mistake. Not checked while that list is empty. |
+| `events_when_off` with `toggle_mode` off | These events are never sent. |
+
+## Properties
+
+| Version | Type | Name |
+|---|---|---|
+| 0.4.0 | `NamedEvents` | [events](#events) = `null` |
+| 0.4.0 | `NamedEvents` | [events_when_off](#events_when_off) = `null` |
+
+## Property Descriptions
+
+### events
+`NamedEvents` **events**
+
+What the pad sends when it is pressed, or when it goes on with `toggle_mode`. Several pads can share the file. A change counts from the next press on.
+
+On invalid input: `null`, or a file without events, sends nothing and gives no error.
+
+### events_when_off
+`NamedEvents` **events_when_off**
+
+What the pad sends when it goes off: by a second press, by another pad of its `button_group`, or by a script. Only with `toggle_mode`. If it is `null`, the pad goes off and sends nothing.
+
+On invalid input: the same as for `events`.
+
+## Decisions
+
+| Question | Decision | Example |
+|---|---|---|
+| Why no warning if nobody listens? | That is normal for an event. The spawner may come with the next level. (decided by the agent, 2026-12-20) | Tab "Events": 0 listeners |
+| Who is the sender? | The pad. So a listener can follow one pad or ask for its strength. (decided by the agent, 2026-12-20) | `EventServer.add_listener(&"dragon/appears", _on_dragon, pad)` |
+| What if the event should come from somebody else? | Connect the press to the file and name the sender there. (decided by the agent, 2026-12-20) | `pad.pressed.connect(events.emit.bind(boss))` |
+| Why does the second press not send `events` again? | A storm that starts twice never ends. `CallablePad` does the same. (decided by the agent, 2026-12-20) | `storm.events_when_off = storm_ended` |
+| Why nothing for holding? | `Pad` does not know when a key or a MIDI note ends. For mouse and finger, the signals `button_down` and `button_up` work. (decided by the agent, 2026-12-20) | `pad.button_up.connect(stop.emit)` |
+
+## Example
 
 **GDScript**
 ```gdscript
@@ -98,48 +143,6 @@ private void OnDragonAppears(GodotObject sender, StringName eventName, int paylo
 }
 ```
 
-The inspector shows a warning at the node in these cases:
-
-| Warning | Why |
-|---|---|
-| No events at all | Pressing the pad does nothing. |
-| An event without a name | It cannot be sent. |
-| A name that is not in `application/events/declared_names` | Often a typing mistake. Not checked while that list is empty. |
-| `events_when_off` with `toggle_mode` off | These events are never sent. |
-
-## Tutorials
+## Guides
 
 - [Event-Boards](Event-Boards)
-
-## Properties
-
-| Version | Type | Name |
-|---|---|---|
-| 0.4.0 | `NamedEvents` | [events](#events) = `null` |
-| 0.4.0 | `NamedEvents` | [events_when_off](#events_when_off) = `null` |
-
-## Property Descriptions
-
-### events
-`NamedEvents` **events**
-
-What the pad sends when it is pressed, or when it goes on with `toggle_mode`. Several pads can share the file. A change counts from the next press on.
-
-On invalid input: `null`, or a file without events, sends nothing and gives no error.
-
-### events_when_off
-`NamedEvents` **events_when_off**
-
-What the pad sends when it goes off: by a second press, by another pad of its `button_group`, or by a script. Only with `toggle_mode`. If it is `null`, the pad goes off and sends nothing.
-
-On invalid input: the same as for `events`.
-
-## Decisions
-
-| Question | Decision | Example |
-|---|---|---|
-| Why no warning if nobody listens? | That is normal for an event. The spawner may come with the next level. (decided by the agent, 2026-12-20) | Tab "Events": 0 listeners |
-| Who is the sender? | The pad. So a listener can follow one pad or ask for its strength. (decided by the agent, 2026-12-20) | `EventServer.add_listener(&"dragon/appears", _on_dragon, pad)` |
-| What if the event should come from somebody else? | Connect the press to the file and name the sender there. (decided by the agent, 2026-12-20) | `pad.pressed.connect(events.emit.bind(boss))` |
-| Why does the second press not send `events` again? | A storm that starts twice never ends. `CallablePad` does the same. (decided by the agent, 2026-12-20) | `storm.events_when_off = storm_ended` |
-| Why nothing for holding? | `Pad` does not know when a key or a MIDI note ends. For mouse and finger, the signals `button_down` and `button_up` work. (decided by the agent, 2026-12-20) | `pad.button_up.connect(stop.emit)` |

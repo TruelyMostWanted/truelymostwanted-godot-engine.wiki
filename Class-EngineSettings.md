@@ -14,18 +14,19 @@ Settings resource of [EngineSettingsServer](Class-EngineSettingsServer): frame r
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Property Descriptions](#property-descriptions)<br>
-&emsp;4.1\. [audio_playback_speed_scale](#audio_playback_speed_scale)<br>
-&emsp;4.2\. [low_processor_mode](#low_processor_mode)<br>
-&emsp;4.3\. [low_processor_mode_sleep_usec](#low_processor_mode_sleep_usec)<br>
-&emsp;4.4\. [max_fps](#max_fps)<br>
-&emsp;4.5\. [max_physics_steps_per_frame](#max_physics_steps_per_frame)<br>
-&emsp;4.6\. [physics_interpolation](#physics_interpolation)<br>
-&emsp;4.7\. [physics_jitter_fix](#physics_jitter_fix)<br>
-&emsp;4.8\. [physics_ticks_per_second](#physics_ticks_per_second)<br>
-&emsp;4.9\. [time_scale](#time_scale)
+2\. [Properties](#properties)<br>
+3\. [Property Descriptions](#property-descriptions)<br>
+&emsp;3.1\. [audio_playback_speed_scale](#audio_playback_speed_scale)<br>
+&emsp;3.2\. [low_processor_mode](#low_processor_mode)<br>
+&emsp;3.3\. [low_processor_mode_sleep_usec](#low_processor_mode_sleep_usec)<br>
+&emsp;3.4\. [max_fps](#max_fps)<br>
+&emsp;3.5\. [max_physics_steps_per_frame](#max_physics_steps_per_frame)<br>
+&emsp;3.6\. [physics_interpolation](#physics_interpolation)<br>
+&emsp;3.7\. [physics_jitter_fix](#physics_jitter_fix)<br>
+&emsp;3.8\. [physics_ticks_per_second](#physics_ticks_per_second)<br>
+&emsp;3.9\. [time_scale](#time_scale)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -35,32 +36,6 @@ The data of the settings domain `"engine"`. [EngineSettingsServer](Class-EngineS
 The setters store values as they are; [EngineSettingsServer](Class-EngineSettingsServer) clamps values out of range with a warning when they are set or loaded. The Inspector shows the usual range of each value.
 
 It can also be used as the project defaults of the domain: save an `EngineSettings` as a `.tres` file and name it in the project setting `settings/engine/defaults`.
-
-**GDScript**
-```gdscript
-var applied: EngineSettings = EngineSettingsServer.get_applied_settings()
-print("Max FPS: ", applied.max_fps, ", battery saver: ", applied.low_processor_mode)
-```
-
-**C#**
-```csharp
-var applied = (EngineSettings)EngineSettingsServer.Singleton.GetAppliedSettings();
-GD.Print("Max FPS: ", applied.MaxFps, ", battery saver: ", applied.LowProcessorMode);
-```
-
-**C++ (GDExtension)**
-```cpp
-#include <godot_cpp/classes/engine_settings.hpp>
-#include <godot_cpp/classes/engine_settings_server.hpp>
-
-Ref<EngineSettings> applied = EngineSettingsServer::get_singleton()->get_applied_settings();
-UtilityFunctions::print("Max FPS: ", applied->get_max_fps(), ", battery saver: ", applied->is_low_processor_mode_enabled());
-```
-
-## Tutorials
-
-- [Guide: Engine-Settings](Engine-Settings)
-- [Guide: Settings-Servers](Settings-Servers)
 
 ## Properties
 
@@ -140,3 +115,31 @@ The physics rate, pushed to [`Engine.physics_ticks_per_second`](https://docs.god
 - `float get_time_scale()`
 
 The game speed, pushed to [`Engine.time_scale`](https://docs.godotengine.org/en/latest/classes/class_engine.html#class-engine-property-time-scale). Valid range: `0.01` to `100.0`; `0` is not allowed as a stored value. A simulation value.
+
+## Example
+
+**GDScript**
+```gdscript
+var applied: EngineSettings = EngineSettingsServer.get_applied_settings()
+print("Max FPS: ", applied.max_fps, ", battery saver: ", applied.low_processor_mode)
+```
+
+**C#**
+```csharp
+var applied = (EngineSettings)EngineSettingsServer.Singleton.GetAppliedSettings();
+GD.Print("Max FPS: ", applied.MaxFps, ", battery saver: ", applied.LowProcessorMode);
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/engine_settings.hpp>
+#include <godot_cpp/classes/engine_settings_server.hpp>
+
+Ref<EngineSettings> applied = EngineSettingsServer::get_singleton()->get_applied_settings();
+UtilityFunctions::print("Max FPS: ", applied->get_max_fps(), ", battery saver: ", applied->is_low_processor_mode_enabled());
+```
+
+## Guides
+
+- [Guide: Engine-Settings](Engine-Settings)
+- [Guide: Settings-Servers](Settings-Servers)

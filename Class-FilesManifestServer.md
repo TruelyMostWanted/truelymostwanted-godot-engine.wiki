@@ -14,36 +14,37 @@ Registers, edits, validates, saves and watches file manifests by name.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [file_added(name: `String`, path: `String`)](#file_addedname-string-path-string)<br>
-&emsp;5.2\. [file_removed(name: `String`, path: `String`)](#file_removedname-string-path-string)<br>
-&emsp;5.3\. [manifest_changed(name: `String`)](#manifest_changedname-string)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [watch_interval](#watch_interval)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [add_extension](#add_extension)<br>
-&emsp;7.2\. [add_file](#add_file)<br>
-&emsp;7.3\. [add_folder](#add_folder)<br>
-&emsp;7.4\. [create_missing_folders](#create_missing_folders)<br>
-&emsp;7.5\. [get_file_paths](#get_file_paths)<br>
-&emsp;7.6\. [get_manifest](#get_manifest)<br>
-&emsp;7.7\. [get_manifest_names](#get_manifest_names)<br>
-&emsp;7.8\. [has_manifest](#has_manifest)<br>
-&emsp;7.9\. [is_watching](#is_watching)<br>
-&emsp;7.10\. [poll](#poll)<br>
-&emsp;7.11\. [refresh](#refresh)<br>
-&emsp;7.12\. [register_manifest](#register_manifest)<br>
-&emsp;7.13\. [register_manifest_file](#register_manifest_file)<br>
-&emsp;7.14\. [remove_extension](#remove_extension)<br>
-&emsp;7.15\. [remove_file](#remove_file)<br>
-&emsp;7.16\. [remove_folder](#remove_folder)<br>
-&emsp;7.17\. [save_manifest](#save_manifest)<br>
-&emsp;7.18\. [set_watching](#set_watching)<br>
-&emsp;7.19\. [unregister_manifest](#unregister_manifest)<br>
-&emsp;7.20\. [validate](#validate)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+&emsp;4.1\. [file_added(name: `String`, path: `String`)](#file_addedname-string-path-string)<br>
+&emsp;4.2\. [file_removed(name: `String`, path: `String`)](#file_removedname-string-path-string)<br>
+&emsp;4.3\. [manifest_changed(name: `String`)](#manifest_changedname-string)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [watch_interval](#watch_interval)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [add_extension](#add_extension)<br>
+&emsp;6.2\. [add_file](#add_file)<br>
+&emsp;6.3\. [add_folder](#add_folder)<br>
+&emsp;6.4\. [create_missing_folders](#create_missing_folders)<br>
+&emsp;6.5\. [get_file_paths](#get_file_paths)<br>
+&emsp;6.6\. [get_manifest](#get_manifest)<br>
+&emsp;6.7\. [get_manifest_names](#get_manifest_names)<br>
+&emsp;6.8\. [has_manifest](#has_manifest)<br>
+&emsp;6.9\. [is_watching](#is_watching)<br>
+&emsp;6.10\. [poll](#poll)<br>
+&emsp;6.11\. [refresh](#refresh)<br>
+&emsp;6.12\. [register_manifest](#register_manifest)<br>
+&emsp;6.13\. [register_manifest_file](#register_manifest_file)<br>
+&emsp;6.14\. [remove_extension](#remove_extension)<br>
+&emsp;6.15\. [remove_file](#remove_file)<br>
+&emsp;6.16\. [remove_folder](#remove_folder)<br>
+&emsp;6.17\. [save_manifest](#save_manifest)<br>
+&emsp;6.18\. [set_watching](#set_watching)<br>
+&emsp;6.19\. [unregister_manifest](#unregister_manifest)<br>
+&emsp;6.20\. [validate](#validate)<br>
+7\. [Example](#example)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -54,32 +55,6 @@ Watching (`set_watching()`) polls the folders of a manifest on the main thread e
 
 Manifests listed in `ProjectSettings.filesystem/manifests/autoload` are registered on first use of the server. All paths can use the prefixes of [PathPrefixServer](Class-PathPrefixServer). Use the server from the main thread.
  They are listed in the **Preloads** tab of the Project Settings; see [Startup Preloads](Startup-Preloads).
-
-**GDScript**
-```gdscript
-var manifest = FilesManifest.new()
-FilesManifestServer.register_manifest("mods", manifest)
-FilesManifestServer.add_folder("mods", "user://mods")
-FilesManifestServer.add_extension("mods", "tres")
-FilesManifestServer.file_added.connect(func(name, path): print("New file: ", path))
-FilesManifestServer.set_watching("mods", true)
-FilesManifestServer.save_manifest("mods", "user://mods.tres")
-```
-
-**C#**
-```csharp
-var manifest = new FilesManifest();
-FilesManifestServer.RegisterManifest("mods", manifest);
-FilesManifestServer.AddFolder("mods", "user://mods");
-FilesManifestServer.AddExtension("mods", "tres");
-FilesManifestServer.Singleton.FileAdded += (name, path) => GD.Print("New file: ", path);
-FilesManifestServer.SetWatching("mods", true);
-FilesManifestServer.SaveManifest("mods", "user://mods.tres");
-```
-
-## Tutorials
-
-- [Guide: File-Manifests](File-Manifests)
 
 ## Properties
 
@@ -252,3 +227,32 @@ if (!validation.Valid)
     GD.Print("Missing folders: ", validation.MissingFolders);
 }
 ```
+
+## Example
+
+**GDScript**
+```gdscript
+var manifest = FilesManifest.new()
+FilesManifestServer.register_manifest("mods", manifest)
+FilesManifestServer.add_folder("mods", "user://mods")
+FilesManifestServer.add_extension("mods", "tres")
+FilesManifestServer.file_added.connect(func(name, path): print("New file: ", path))
+FilesManifestServer.set_watching("mods", true)
+FilesManifestServer.save_manifest("mods", "user://mods.tres")
+```
+
+**C#**
+```csharp
+var manifest = new FilesManifest();
+FilesManifestServer.RegisterManifest("mods", manifest);
+FilesManifestServer.AddFolder("mods", "user://mods");
+FilesManifestServer.AddExtension("mods", "tres");
+FilesManifestServer.Singleton.FileAdded += (name, path) => GD.Print("New file: ", path);
+FilesManifestServer.SetWatching("mods", true);
+FilesManifestServer.SaveManifest("mods", "user://mods.tres");
+```
+
+## Guides
+
+- [Guide: File-Manifests](File-Manifests)
+- [Startup preloads](Startup-Preloads)

@@ -15,7 +15,7 @@ What a data file module registers in the editor.
 
 1\. [Description](#description)<br>
 2\. [Methods](#methods)<br>
-3\. [Method descriptions](#method-descriptions)<br>
+3\. [Method Descriptions](#method-descriptions)<br>
 &emsp;3.1\. [_create_options](#_create_options)<br>
 &emsp;3.2\. [_get_file_endings](#_get_file_endings)<br>
 &emsp;3.3\. [_get_format_name](#_get_format_name)<br>
@@ -36,7 +36,8 @@ What a data file module registers in the editor.
 &emsp;3.18\. [nests](#nests)<br>
 &emsp;3.19\. [read_file](#read_file)<br>
 &emsp;3.20\. [set_value](#set_value)<br>
-&emsp;3.21\. [write_file](#write_file)
+&emsp;3.21\. [write_file](#write_file)<br>
+4\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -71,7 +72,7 @@ Guide: [[Editor-Data-Formats]]
 | 0.3.3 | DataResult | set_value(text: String, variable: String, value: Variant, options: Resource = null) |
 | 0.3.3 | DataResult | write_file(path: String, values: Variant, options: Resource = null, layout: Resource = null) |
 
-## Method descriptions
+## Method Descriptions
 
 ### _create_options
 
@@ -198,3 +199,7 @@ Changes one value in the text of a file.
 `write_file(path: String, values: Variant, options: Resource = null, layout: Resource = null)`
 
 Writes plain values to `path`. Returns a result with `ERR_UNAVAILABLE` if the format does not write files.
+
+## Guides
+
+- No guide yet.

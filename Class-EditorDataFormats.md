@@ -15,7 +15,7 @@ The list of the data file formats registered in the editor.
 
 1\. [Description](#description)<br>
 2\. [Methods](#methods)<br>
-3\. [Method descriptions](#method-descriptions)<br>
+3\. [Method Descriptions](#method-descriptions)<br>
 &emsp;3.1\. [get_file_filters](#get_file_filters)<br>
 &emsp;3.2\. [get_format](#get_format)<br>
 &emsp;3.3\. [get_format_for_file](#get_format_for_file)<br>
@@ -23,7 +23,8 @@ The list of the data file formats registered in the editor.
 &emsp;3.5\. [get_formats](#get_formats)<br>
 &emsp;3.6\. [has_format](#has_format)<br>
 &emsp;3.7\. [register_format](#register_format)<br>
-&emsp;3.8\. [unregister_format](#unregister_format)
+&emsp;3.8\. [unregister_format](#unregister_format)<br>
+4\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -45,7 +46,7 @@ Guide: [[Editor-Data-Formats]]
 | 0.3.3 | int | register_format(format: EditorDataFormat) |
 | 0.3.3 | bool | unregister_format(name: String) |
 
-## Method descriptions
+## Method Descriptions
 
 ### get_file_filters
 
@@ -94,3 +95,7 @@ Registers `format`. Returns `ERR_INVALID_PARAMETER` if it has no name or no file
 `unregister_format(name: String)`
 
 Removes the format with this name. Returns `true` if one was removed.
+
+## Guides
+
+- No guide yet.

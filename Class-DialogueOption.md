@@ -14,49 +14,19 @@ One option of a [DialogueChoiceNode](Class-DialogueChoiceNode).
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Property Descriptions](#property-descriptions)<br>
-&emsp;4.1\. [condition](#condition)<br>
-&emsp;4.2\. [once](#once)<br>
-&emsp;4.3\. [port](#port)<br>
-&emsp;4.4\. [text](#text)
+2\. [Properties](#properties)<br>
+3\. [Property Descriptions](#property-descriptions)<br>
+&emsp;3.1\. [condition](#condition)<br>
+&emsp;3.2\. [once](#once)<br>
+&emsp;3.3\. [port](#port)<br>
+&emsp;3.4\. [text](#text)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
 A dialogue option is one answer the player can choose in a [DialogueChoiceNode](Class-DialogueChoiceNode): its `text`, the flow output it continues through (`port`), an optional `condition` and whether it can be taken only `once`.
-
-**GDScript**
-```gdscript
-var buy := DialogueOption.new()
-buy.port = &"buy"
-buy.text = "Buy a sword (10 gold)"
-buy.condition = "gold >= 10"
-choice.options = [buy]
-```
-
-**C#**
-```csharp
-var buy = new DialogueOption { Port = "buy", Text = "Buy a sword (10 gold)", Condition = "gold >= 10" };
-choice.Options = [buy];
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<DialogueOption> buy;
-buy.instantiate();
-buy->set_port("buy");
-buy->set_text("Buy a sword (10 gold)");
-buy->set_condition("gold >= 10");
-TypedArray<DialogueOption> options;
-options.push_back(buy);
-choice->set_options(options);
-```
-
-## Tutorials
-
-- [Guide: Dialogue Graphs](Dialogue-Graphs)
 
 ## Properties
 
@@ -96,3 +66,36 @@ The name of the flow output of the option. If empty, the output is named `option
 - `String get_text()`
 
 The text of the option, or a translation key. It is translated with the [`DialogueChoiceNode.translation_context`](Class-DialogueChoiceNode#translation_context) and becomes the label of the [FlowExit](Class-FlowExit).
+
+## Example
+
+**GDScript**
+```gdscript
+var buy := DialogueOption.new()
+buy.port = &"buy"
+buy.text = "Buy a sword (10 gold)"
+buy.condition = "gold >= 10"
+choice.options = [buy]
+```
+
+**C#**
+```csharp
+var buy = new DialogueOption { Port = "buy", Text = "Buy a sword (10 gold)", Condition = "gold >= 10" };
+choice.Options = [buy];
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<DialogueOption> buy;
+buy.instantiate();
+buy->set_port("buy");
+buy->set_text("Buy a sword (10 gold)");
+buy->set_condition("gold >= 10");
+TypedArray<DialogueOption> options;
+options.push_back(buy);
+choice->set_options(options);
+```
+
+## Guides
+
+- [Guide: Dialogue Graphs](Dialogue-Graphs)

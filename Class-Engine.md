@@ -16,42 +16,16 @@ Provides access to engine properties.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Method Descriptions](#method-descriptions)<br>
-&emsp;4.1\. [get_version_info](#get_version_info)
+2\. [Methods](#methods)<br>
+3\. [Method Descriptions](#method-descriptions)<br>
+&emsp;3.1\. [get_version_info](#get_version_info)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
 `get_version_info()` returns the Godot version the engine is based on. This engine adds its own version, **Truely v&lt;MAJOR.MINOR.PATCH&gt;** from `truely/version.txt`, as five more keys of the same `Dictionary`. All Godot keys stay as they are.
-
-**GDScript**
-```gdscript
-var info := Engine.get_version_info()
-print("Truely v%s, Godot %d.%d %s" % [info.truely_version, info.major, info.minor, info.status])
-```
-
-**C#**
-```csharp
-Godot.Collections.Dictionary info = Engine.GetVersionInfo();
-GD.Print($"Truely v{(string)info["truely_version"]}, Godot {(int)info["major"]}.{(int)info["minor"]} {(string)info["status"]}");
-```
-
-**C++ (GDExtension)**
-```cpp
-#include <godot_cpp/classes/engine.hpp>
-#include <godot_cpp/variant/utility_functions.hpp>
-
-using namespace godot;
-
-Dictionary info = Engine::get_singleton()->get_version_info();
-UtilityFunctions::print("Truely v", info["truely_version"], ", Godot ", info["major"], ".", info["minor"], " ", info["status"]);
-```
-
-## Tutorials
-
-- [Guide: Releases](Releases)
 
 ## Methods
 
@@ -83,3 +57,32 @@ if Engine.get_version_info().truely_hex >= 0x000200:
 ```
 
 The values are compiled into the engine and are the same in the editor and in exported games on every platform.
+
+## Example
+
+**GDScript**
+```gdscript
+var info := Engine.get_version_info()
+print("Truely v%s, Godot %d.%d %s" % [info.truely_version, info.major, info.minor, info.status])
+```
+
+**C#**
+```csharp
+Godot.Collections.Dictionary info = Engine.GetVersionInfo();
+GD.Print($"Truely v{(string)info["truely_version"]}, Godot {(int)info["major"]}.{(int)info["minor"]} {(string)info["status"]}");
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/engine.hpp>
+#include <godot_cpp/variant/utility_functions.hpp>
+
+using namespace godot;
+
+Dictionary info = Engine::get_singleton()->get_version_info();
+UtilityFunctions::print("Truely v", info["truely_version"], ", Godot ", info["major"], ".", info["minor"], " ", info["status"]);
+```
+
+## Guides
+
+- [Guide: Releases](Releases)
