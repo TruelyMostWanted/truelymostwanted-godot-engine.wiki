@@ -30,7 +30,8 @@ The list of what a [SpriteLayer](Class-SpriteLayer) can draw.
 &emsp;8.6\. [remove_entry](#remove_entry)<br>
 9\. [Decisions](#decisions)<br>
 &emsp;9.1\. [What is the class called?](#what-is-the-class-called)<br>
-&emsp;9.2\. [What happens to 300 trees when their entry is deleted?](#what-happens-to-300-trees-when-their-entry-is-deleted)
+&emsp;9.2\. [What happens to 300 trees when their entry is deleted?](#what-happens-to-300-trees-when-their-entry-is-deleted)<br>
+&emsp;9.3\. [Can a new entry get the number of a removed one?](#can-a-new-entry-get-the-number-of-a-removed-one)
 <!-- /toc -->
 
 ## Responsibility
@@ -111,7 +112,7 @@ All entries by their number. The getter returns a copy, so assign the dictionary
 ### add_entry
 `int` **add_entry**(entry: `SpriteSetEntry`, id: `int` = -1)
 
-Adds an entry and returns its number. With `-1` it gets the next free number, above all that this list has used since it was loaded. On invalid input: `null`, or a number that is taken, returns `-1` with an error.
+Adds an entry and returns its number. With `-1` it gets a new number, above all that this list has ever used, also after saving and loading. To bring a removed entry back, pass its old number as `id`. On invalid input: `null`, or a number that is taken, returns `-1` with an error.
 
 ### find_entry
 `int` **find_entry**(name: `String`) const
@@ -156,4 +157,13 @@ They stay, but nothing is drawn. Adding the entry again with the same number bri
 ```gdscript
 sprites.remove_entry(4)
 sprites.add_entry(tree, 4)  # all trees are back
+```
+
+### Can a new entry get the number of a removed one?
+
+Only if I pass that number. The list saves its next number, so the 300 trees never turn into something else by mistake. (decided by me, 2026-12-20)
+
+```gdscript
+sprites.remove_entry(4)
+sprites.add_entry(house)  # 5 or higher, also after saving and loading
 ```

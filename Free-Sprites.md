@@ -482,4 +482,4 @@ The forest from above, with 5,000 trees, 500 soldiers and a player who walks bet
 
 ## Measurements
 
-<!-- chapter 3: renderer time with nodes and with a layer, standing and moving, 1,000 to 100,000 sprites -->
+<!-- chapter 3: Expected | Measured, with nodes and with a layer: standing, animated and moving (goal for 10,000 moving: 5 ms per frame), 1,000 to 100,000 sprites -->
