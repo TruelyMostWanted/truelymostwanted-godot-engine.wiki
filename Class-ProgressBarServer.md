@@ -14,65 +14,30 @@ A server for many world-space progress bars, such as health bars over units.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Method Descriptions](#method-descriptions)<br>
-&emsp;4.1\. [bar_create](#bar_create)<br>
-&emsp;4.2\. [bar_free](#bar_free)<br>
-&emsp;4.3\. [bar_get_ratio](#bar_get_ratio)<br>
-&emsp;4.4\. [bar_set_modulate](#bar_set_modulate)<br>
-&emsp;4.5\. [bar_set_offset](#bar_set_offset)<br>
-&emsp;4.6\. [bar_set_ratio](#bar_set_ratio)<br>
-&emsp;4.7\. [bar_set_style](#bar_set_style)<br>
-&emsp;4.8\. [bar_set_visible](#bar_set_visible)<br>
-&emsp;4.9\. [bars_set_ratios](#bars_set_ratios)<br>
-&emsp;4.10\. [get_bar_count](#get_bar_count)
+2\. [Methods](#methods)<br>
+3\. [Method Descriptions](#method-descriptions)<br>
+&emsp;3.1\. [bar_create](#bar_create)<br>
+&emsp;3.2\. [bar_free](#bar_free)<br>
+&emsp;3.3\. [bar_get_ratio](#bar_get_ratio)<br>
+&emsp;3.4\. [bar_set_modulate](#bar_set_modulate)<br>
+&emsp;3.5\. [bar_set_offset](#bar_set_offset)<br>
+&emsp;3.6\. [bar_set_ratio](#bar_set_ratio)<br>
+&emsp;3.7\. [bar_set_style](#bar_set_style)<br>
+&emsp;3.8\. [bar_set_visible](#bar_set_visible)<br>
+&emsp;3.9\. [bars_set_ratios](#bars_set_ratios)<br>
+&emsp;3.10\. [get_bar_count](#get_bar_count)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
+
 
 Draws progress bars attached to [CanvasItem](https://docs.godotengine.org/en/stable/classes/class_canvasitem.html)s without one node per bar. Each bar is a canvas item that is a child of its parent's canvas item, so it moves with the parent and is hidden with it at no per-frame cost. A bar is redrawn only when its ratio, visibility, offset or [ProgressBarStyle](Class-ProgressBarStyle) changes; bars that share [StyleBox](https://docs.godotengine.org/en/stable/classes/class_stylebox.html)es are batched by the renderer. Only bars whose style uses `ProgressBarStyle.FOLLOW_MODE_POSITION_ONLY` are updated once per frame.
 
 When a parent is deleted, the server frees its bars on the next frame. Freeing them yourself with `bar_free()` (for example in [`Node._exit_tree()`](https://docs.godotengine.org/en/latest/classes/class_node.html#class-node-private-method-exit-tree)) is still the cleanest way.
 
 The returned bar [RID](https://docs.godotengine.org/en/stable/classes/class_rid.html) is the [RID](https://docs.godotengine.org/en/stable/classes/class_rid.html) of the bar's canvas item: [RenderingServer](https://docs.godotengine.org/en/stable/classes/class_renderingserver.html) calls such as `RenderingServer.canvas_item_set_z_index()` work on it, but never free it with `RenderingServer.free_rid()`. Call the server from the main thread.
-
-**GDScript**
-```gdscript
-@export var bar_style: ProgressBarStyle
-var health_bar: RID
-
-func _ready():
-    health_bar = ProgressBarServer.bar_create(self, bar_style)
-
-func _exit_tree():
-    ProgressBarServer.bar_free(health_bar)
-
-func take_damage(health, max_health):
-    ProgressBarServer.bar_set_ratio(health_bar, health / max_health)
-```
-
-**C#**
-```csharp
-[Export]
-public ProgressBarStyle BarStyle { get; set; }
-private Rid _healthBar;
-
-public override void _Ready()
-{
-    _healthBar = ProgressBarServer.BarCreate(this, BarStyle);
-}
-
-public override void _ExitTree()
-{
-    ProgressBarServer.BarFree(_healthBar);
-}
-
-public void TakeDamage(float health, float maxHealth)
-{
-    ProgressBarServer.BarSetRatio(_healthBar, health / maxHealth);
-}
-```
 
 **C++ (GDExtension)**
 ```cpp
@@ -89,11 +54,8 @@ void Unit::take_damage(float p_health, float p_max_health) {
 }
 ```
 
-## Tutorials
-
-- [Guide: World-Space Progress Bars](World-Space-Progress-Bars)
-
 ## Methods
+
 
 | Version | Return | Signature |
 |---|---|---|
@@ -109,6 +71,7 @@ void Unit::take_damage(float p_health, float p_max_health) {
 | 0.1.0 | `int` | [get_bar_count](#get_bar_count)() const |
 
 ## Method Descriptions
+
 
 ### bar_create
 `RID` **bar_create**(parent: `CanvasItem`, style: `ProgressBarStyle`)
@@ -159,3 +122,46 @@ Sets the ratios of many bars in one call: `bars[i]` gets `ratios[i]`. Both array
 `int` **get_bar_count**() const
 
 Returns the number of bars that exist.
+
+## Example
+
+**GDScript**
+```gdscript
+@export var bar_style: ProgressBarStyle
+var health_bar: RID
+
+func _ready():
+    health_bar = ProgressBarServer.bar_create(self, bar_style)
+
+func _exit_tree():
+    ProgressBarServer.bar_free(health_bar)
+
+func take_damage(health, max_health):
+    ProgressBarServer.bar_set_ratio(health_bar, health / max_health)
+```
+
+**C#**
+```csharp
+[Export]
+public ProgressBarStyle BarStyle { get; set; }
+private Rid _healthBar;
+
+public override void _Ready()
+{
+    _healthBar = ProgressBarServer.BarCreate(this, BarStyle);
+}
+
+public override void _ExitTree()
+{
+    ProgressBarServer.BarFree(_healthBar);
+}
+
+public void TakeDamage(float health, float maxHealth)
+{
+    ProgressBarServer.BarSetRatio(_healthBar, health / maxHealth);
+}
+```
+
+## Guides
+
+- [Guide: World-Space Progress Bars](World-Space-Progress-Bars)

@@ -14,43 +14,33 @@ Settings resource of [RenderQualitySettingsServer](Class-RenderQualitySettingsSe
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Property Descriptions](#property-descriptions)<br>
-&emsp;4.1\. [fsr_sharpness](#fsr_sharpness)<br>
-&emsp;4.2\. [mesh_lod_threshold](#mesh_lod_threshold)<br>
-&emsp;4.3\. [msaa_2d](#msaa_2d)<br>
-&emsp;4.4\. [msaa_3d](#msaa_3d)<br>
-&emsp;4.5\. [occlusion_culling_build_quality](#occlusion_culling_build_quality)<br>
-&emsp;4.6\. [occlusion_rays_per_thread](#occlusion_rays_per_thread)<br>
-&emsp;4.7\. [scaling_3d_mode](#scaling_3d_mode)<br>
-&emsp;4.8\. [scaling_3d_scale](#scaling_3d_scale)<br>
-&emsp;4.9\. [screen_space_aa](#screen_space_aa)<br>
-&emsp;4.10\. [use_debanding](#use_debanding)<br>
-&emsp;4.11\. [use_occlusion_culling](#use_occlusion_culling)<br>
-&emsp;4.12\. [use_taa](#use_taa)<br>
-&emsp;4.13\. [vrs_mode](#vrs_mode)
+2\. [Properties](#properties)<br>
+3\. [Property Descriptions](#property-descriptions)<br>
+&emsp;3.1\. [fsr_sharpness](#fsr_sharpness)<br>
+&emsp;3.2\. [mesh_lod_threshold](#mesh_lod_threshold)<br>
+&emsp;3.3\. [msaa_2d](#msaa_2d)<br>
+&emsp;3.4\. [msaa_3d](#msaa_3d)<br>
+&emsp;3.5\. [occlusion_culling_build_quality](#occlusion_culling_build_quality)<br>
+&emsp;3.6\. [occlusion_rays_per_thread](#occlusion_rays_per_thread)<br>
+&emsp;3.7\. [scaling_3d_mode](#scaling_3d_mode)<br>
+&emsp;3.8\. [scaling_3d_scale](#scaling_3d_scale)<br>
+&emsp;3.9\. [screen_space_aa](#screen_space_aa)<br>
+&emsp;3.10\. [use_debanding](#use_debanding)<br>
+&emsp;3.11\. [use_occlusion_culling](#use_occlusion_culling)<br>
+&emsp;3.12\. [use_taa](#use_taa)<br>
+&emsp;3.13\. [vrs_mode](#vrs_mode)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
+
 
 The data of the settings domain `"render_quality"`. [RenderQualitySettingsServer](Class-RenderQualitySettingsServer) keeps three copies of it (defaults, applied and pending values, see [`SettingsServer.get_settings()`](Class-SettingsServer#get_settings)) and stores it in `user://settings/render_quality.ini`. Change the values through the methods of [RenderQualitySettingsServer](Class-RenderQualitySettingsServer) or [`SettingsServer.set_value()`](Class-SettingsServer#set_value), not on the resource, so that they are validated and applied.
 
 The setters store values as they are; [RenderQualitySettingsServer](Class-RenderQualitySettingsServer) clamps values out of range and replaces invalid enum values with the default, with a warning, when they are set or loaded. Values the current renderer ignores are stored too, so that the same file works with every renderer.
 
 It can also be used as the project defaults of the domain: save a `RenderQualitySettings` as a `.tres` file and name it in the project setting `settings/render_quality/defaults`.
-
-**GDScript**
-```gdscript
-var applied: RenderQualitySettings = RenderQualitySettingsServer.get_applied_settings()
-print("Render scale: ", applied.scaling_3d_scale, ", MSAA 3D: ", applied.msaa_3d)
-```
-
-**C#**
-```csharp
-var applied = (RenderQualitySettings)RenderQualitySettingsServer.Singleton.GetAppliedSettings();
-GD.Print("Render scale: ", applied.Scaling3DScale, ", MSAA 3D: ", applied.Msaa3D);
-```
 
 **C++ (GDExtension)**
 ```cpp
@@ -61,12 +51,8 @@ Ref<RenderQualitySettings> applied = RenderQualitySettingsServer::get_singleton(
 UtilityFunctions::print("Render scale: ", applied->get_scaling_3d_scale(), ", MSAA 3D: ", applied->get_msaa_3d());
 ```
 
-## Tutorials
-
-- [Guide: Render-Quality-Settings](Render-Quality-Settings)
-- [Guide: Settings-Servers](Settings-Servers)
-
 ## Properties
+
 
 | Version | Type | Name | Default |
 |---|---|---|---|
@@ -85,6 +71,7 @@ UtilityFunctions::print("Render scale: ", applied->get_scaling_3d_scale(), ", MS
 | 0.1.0 | `Viewport.VRSMode` | [vrs_mode](#vrs_mode) | `0` |
 
 ## Property Descriptions
+
 
 ### fsr_sharpness
 `float` **fsr_sharpness** = `0.2`
@@ -176,3 +163,22 @@ If `true`, temporal anti-aliasing is used, pushed to `Viewport.use_taa`. Forward
 - `Viewport.VRSMode get_vrs_mode()`
 
 The variable rate shading mode, pushed to `Viewport.vrs_mode`. `Viewport.VRS_TEXTURE` uses `Viewport.vrs_texture` (the root viewport gets it from `ProjectSettings.rendering/vrs/texture`), `Viewport.VRS_XR` the XR interface. Needs a GPU with variable rate shading in the Forward+ or Mobile renderer; not supported in the Compatibility renderer.
+
+## Example
+
+**GDScript**
+```gdscript
+var applied: RenderQualitySettings = RenderQualitySettingsServer.get_applied_settings()
+print("Render scale: ", applied.scaling_3d_scale, ", MSAA 3D: ", applied.msaa_3d)
+```
+
+**C#**
+```csharp
+var applied = (RenderQualitySettings)RenderQualitySettingsServer.Singleton.GetAppliedSettings();
+GD.Print("Render scale: ", applied.Scaling3DScale, ", MSAA 3D: ", applied.Msaa3D);
+```
+
+## Guides
+
+- [Guide: Render-Quality-Settings](Render-Quality-Settings)
+- [Guide: Settings-Servers](Settings-Servers)

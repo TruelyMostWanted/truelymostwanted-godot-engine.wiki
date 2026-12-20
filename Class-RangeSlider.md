@@ -17,28 +17,30 @@ Abstract base class for sliders with two handles, with which a player picks a lo
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Signals](#signals)<br>
-&emsp;6.1\. [drag_ended(value_changed: `bool`)](#drag_endedvalue_changed-bool)<br>
-&emsp;6.2\. [drag_started()](#drag_started)<br>
-7\. [Theme Properties](#theme-properties)<br>
-8\. [Property Descriptions](#property-descriptions)<br>
-&emsp;8.1\. [custom_arrow_step](#custom_arrow_step)<br>
-&emsp;8.2\. [editable](#editable)<br>
-&emsp;8.3\. [scrollable](#scrollable)<br>
-&emsp;8.4\. [tick_count](#tick_count)<br>
-&emsp;8.5\. [ticks_on_borders](#ticks_on_borders)<br>
-&emsp;8.6\. [ticks_position](#ticks_position)<br>
-9\. [Method Descriptions](#method-descriptions)<br>
-&emsp;9.1\. [is_dragging](#is_dragging)<br>
-10\. [Decisions](#decisions)<br>
-&emsp;10.1\. [Why is the range on another page?](#why-is-the-range-on-another-page)<br>
-&emsp;10.2\. [Why does a click between the handles change nothing?](#why-does-a-click-between-the-handles-change-nothing)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [drag_ended(value_changed: `bool`)](#drag_endedvalue_changed-bool)<br>
+&emsp;5.2\. [drag_started()](#drag_started)<br>
+6\. [Theme Properties](#theme-properties)<br>
+7\. [Property Descriptions](#property-descriptions)<br>
+&emsp;7.1\. [custom_arrow_step](#custom_arrow_step)<br>
+&emsp;7.2\. [editable](#editable)<br>
+&emsp;7.3\. [scrollable](#scrollable)<br>
+&emsp;7.4\. [tick_count](#tick_count)<br>
+&emsp;7.5\. [ticks_on_borders](#ticks_on_borders)<br>
+&emsp;7.6\. [ticks_position](#ticks_position)<br>
+8\. [Method Descriptions](#method-descriptions)<br>
+&emsp;8.1\. [is_dragging](#is_dragging)<br>
+9\. [Decisions](#decisions)<br>
+&emsp;9.1\. [Why is the range on another page?](#why-is-the-range-on-another-page)<br>
+&emsp;9.2\. [Why does a click between the handles change nothing?](#why-does-a-click-between-the-handles-change-nothing)<br>
+10\. [Example](#example)<br>
+11\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
+
 
 - **Does:** draws the track, the handles and the ticks, and lets a player move them by mouse, touch, keys, gamepad and screen reader.
 - **Does not:** keep the range and the two values in order (that is [Interval](Class-Interval)), hold a single value (that is [HSlider](https://docs.godotengine.org/en/stable/classes/class_hslider.html)), let a player type a number (that is [SpinBox](https://docs.godotengine.org/en/stable/classes/class_spinbox.html)), show the numbers (that is `Label`) or filter anything (that is your script).
@@ -46,6 +48,7 @@ Abstract base class for sliders with two handles, with which a player picks a lo
 - **Data model:** [#1322](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1322), `RangeSlider`
 
 ## Description
+
 
 Put an [HRangeSlider](Class-HRangeSlider) or a [VRangeSlider](Class-VRangeSlider) into your scene. `RangeSlider` itself is abstract. The range, the two values and their signals come from [Interval](Class-Interval): the whole range goes from [min_value](Class-Interval#min_value) to [max_value](Class-Interval#max_value), the two handles are [lower_value](Class-Interval#lower_value) and [upper_value](Class-Interval#upper_value).
 
@@ -63,41 +66,8 @@ Put an [HRangeSlider](Class-HRangeSlider) or a [VRangeSlider](Class-VRangeSlider
 
 Like every control in the scene tree, use it only on the main thread. From another thread, use `call_deferred()`. It works the same on all platforms and on the web.
 
-**GDScript**
-```gdscript
-func _ready() -> void:
-	var slider := HRangeSlider.new()
-	slider.max_value = 100000
-	slider.set_values(1000, 25000)
-	slider.values_changed.connect(_on_slider_values_changed)
-	add_child(slider)
-
-func _on_slider_values_changed(lower: float, upper: float) -> void:
-	print(lower, " to ", upper)
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    var slider = new HRangeSlider();
-    slider.MaxValue = 100000;
-    slider.SetValues(lower: 1000, upper: 25000);
-    slider.ValuesChanged += OnSliderValuesChanged;
-    AddChild(node: slider);
-}
-
-private void OnSliderValuesChanged(double lower, double upper)
-{
-    GD.Print($"{lower} to {upper}");
-}
-```
-
-## Tutorials
-
-- [Range-Sliders](Range-Sliders)
-
 ## Properties
+
 
 | Version | Type | Name |
 |---|---|---|
@@ -110,11 +80,13 @@ private void OnSliderValuesChanged(double lower, double upper)
 
 ## Methods
 
+
 | Version | Return | Signature |
 |---|---|---|
 | 0.4.0 | `bool` | [is_dragging](#is_dragging)() const |
 
 ## Signals
+
 
 The signals for changed values are on the page of [Interval](Class-Interval#signals). While the player drags, they come with every step of a handle.
 
@@ -127,6 +99,7 @@ Emitted when the player lets go. `value_changed` is `true` if one of the values 
 Emitted when the player presses a handle, the part between them or the track, before any value changes. Not emitted for keys and the wheel.
 
 ## Theme Properties
+
 
 | Version | Type | Name | Description |
 |---|---|---|---|
@@ -149,6 +122,7 @@ Emitted when the player presses a handle, the part between them or the track, be
 If no theme has an item for `HRangeSlider`, the one of `HSlider` is used, and for `VRangeSlider` the one of `VSlider`. So the slider fits a game that has styled only its normal sliders. `focus` and `grab_area_size` have their own defaults.
 
 ## Property Descriptions
+
 
 ### custom_arrow_step
 `float` **custom_arrow_step** = `0.0`
@@ -194,12 +168,14 @@ On which side the ticks are: bottom or right, top or left, both, or in the cente
 
 ## Method Descriptions
 
+
 ### is_dragging
 `bool` **is_dragging**() const
 
 Returns `true` from `drag_started` until just before `drag_ended`. Use it in `values_changed` to tell a drag from a key press, the wheel or code. No input is invalid.
 
 ## Decisions
+
 
 ### Why is the range on another page?
 
@@ -208,3 +184,39 @@ Returns `true` from `drag_started` until just before `drag_ended`. Use it in `va
 ### Why does a click between the handles change nothing?
 
 It starts moving the span. If a handle jumped there, a player who only wants to move the span would lose it.
+
+## Example
+
+**GDScript**
+```gdscript
+func _ready() -> void:
+	var slider := HRangeSlider.new()
+	slider.max_value = 100000
+	slider.set_values(1000, 25000)
+	slider.values_changed.connect(_on_slider_values_changed)
+	add_child(slider)
+
+func _on_slider_values_changed(lower: float, upper: float) -> void:
+	print(lower, " to ", upper)
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    var slider = new HRangeSlider();
+    slider.MaxValue = 100000;
+    slider.SetValues(lower: 1000, upper: 25000);
+    slider.ValuesChanged += OnSliderValuesChanged;
+    AddChild(node: slider);
+}
+
+private void OnSliderValuesChanged(double lower, double upper)
+{
+    GD.Print($"{lower} to {upper}");
+}
+```
+
+## Guides
+
+- [Range-Sliders](Range-Sliders)

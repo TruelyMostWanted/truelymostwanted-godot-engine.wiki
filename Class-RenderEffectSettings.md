@@ -14,64 +14,54 @@ Settings resource of [RenderEffectSettingsServer](Class-RenderEffectSettingsServ
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Property Descriptions](#property-descriptions)<br>
-&emsp;4.1\. [allow_fog](#allow_fog)<br>
-&emsp;4.2\. [allow_glow](#allow_glow)<br>
-&emsp;4.3\. [allow_ssao](#allow_ssao)<br>
-&emsp;4.4\. [allow_ssil](#allow_ssil)<br>
-&emsp;4.5\. [allow_ssr](#allow_ssr)<br>
-&emsp;4.6\. [allow_volumetric_fog](#allow_volumetric_fog)<br>
-&emsp;4.7\. [brightness](#brightness)<br>
-&emsp;4.8\. [contrast](#contrast)<br>
-&emsp;4.9\. [dof_blur_quality](#dof_blur_quality)<br>
-&emsp;4.10\. [dof_bokeh_shape](#dof_bokeh_shape)<br>
-&emsp;4.11\. [dof_use_jitter](#dof_use_jitter)<br>
-&emsp;4.12\. [saturation](#saturation)<br>
-&emsp;4.13\. [sdfgi_frames_to_converge](#sdfgi_frames_to_converge)<br>
-&emsp;4.14\. [sdfgi_frames_to_update_light](#sdfgi_frames_to_update_light)<br>
-&emsp;4.15\. [sdfgi_ray_count](#sdfgi_ray_count)<br>
-&emsp;4.16\. [ssao_adaptive_target](#ssao_adaptive_target)<br>
-&emsp;4.17\. [ssao_blur_passes](#ssao_blur_passes)<br>
-&emsp;4.18\. [ssao_fadeout_from](#ssao_fadeout_from)<br>
-&emsp;4.19\. [ssao_fadeout_to](#ssao_fadeout_to)<br>
-&emsp;4.20\. [ssao_half_size](#ssao_half_size)<br>
-&emsp;4.21\. [ssao_quality](#ssao_quality)<br>
-&emsp;4.22\. [ssil_adaptive_target](#ssil_adaptive_target)<br>
-&emsp;4.23\. [ssil_blur_passes](#ssil_blur_passes)<br>
-&emsp;4.24\. [ssil_fadeout_from](#ssil_fadeout_from)<br>
-&emsp;4.25\. [ssil_fadeout_to](#ssil_fadeout_to)<br>
-&emsp;4.26\. [ssil_half_size](#ssil_half_size)<br>
-&emsp;4.27\. [ssil_quality](#ssil_quality)<br>
-&emsp;4.28\. [sss_depth_scale](#sss_depth_scale)<br>
-&emsp;4.29\. [sss_quality](#sss_quality)<br>
-&emsp;4.30\. [sss_scale](#sss_scale)<br>
-&emsp;4.31\. [volumetric_fog_use_filter](#volumetric_fog_use_filter)<br>
-&emsp;4.32\. [volumetric_fog_volume_depth](#volumetric_fog_volume_depth)<br>
-&emsp;4.33\. [volumetric_fog_volume_size](#volumetric_fog_volume_size)<br>
-&emsp;4.34\. [voxel_gi_quality](#voxel_gi_quality)
+2\. [Properties](#properties)<br>
+3\. [Property Descriptions](#property-descriptions)<br>
+&emsp;3.1\. [allow_fog](#allow_fog)<br>
+&emsp;3.2\. [allow_glow](#allow_glow)<br>
+&emsp;3.3\. [allow_ssao](#allow_ssao)<br>
+&emsp;3.4\. [allow_ssil](#allow_ssil)<br>
+&emsp;3.5\. [allow_ssr](#allow_ssr)<br>
+&emsp;3.6\. [allow_volumetric_fog](#allow_volumetric_fog)<br>
+&emsp;3.7\. [brightness](#brightness)<br>
+&emsp;3.8\. [contrast](#contrast)<br>
+&emsp;3.9\. [dof_blur_quality](#dof_blur_quality)<br>
+&emsp;3.10\. [dof_bokeh_shape](#dof_bokeh_shape)<br>
+&emsp;3.11\. [dof_use_jitter](#dof_use_jitter)<br>
+&emsp;3.12\. [saturation](#saturation)<br>
+&emsp;3.13\. [sdfgi_frames_to_converge](#sdfgi_frames_to_converge)<br>
+&emsp;3.14\. [sdfgi_frames_to_update_light](#sdfgi_frames_to_update_light)<br>
+&emsp;3.15\. [sdfgi_ray_count](#sdfgi_ray_count)<br>
+&emsp;3.16\. [ssao_adaptive_target](#ssao_adaptive_target)<br>
+&emsp;3.17\. [ssao_blur_passes](#ssao_blur_passes)<br>
+&emsp;3.18\. [ssao_fadeout_from](#ssao_fadeout_from)<br>
+&emsp;3.19\. [ssao_fadeout_to](#ssao_fadeout_to)<br>
+&emsp;3.20\. [ssao_half_size](#ssao_half_size)<br>
+&emsp;3.21\. [ssao_quality](#ssao_quality)<br>
+&emsp;3.22\. [ssil_adaptive_target](#ssil_adaptive_target)<br>
+&emsp;3.23\. [ssil_blur_passes](#ssil_blur_passes)<br>
+&emsp;3.24\. [ssil_fadeout_from](#ssil_fadeout_from)<br>
+&emsp;3.25\. [ssil_fadeout_to](#ssil_fadeout_to)<br>
+&emsp;3.26\. [ssil_half_size](#ssil_half_size)<br>
+&emsp;3.27\. [ssil_quality](#ssil_quality)<br>
+&emsp;3.28\. [sss_depth_scale](#sss_depth_scale)<br>
+&emsp;3.29\. [sss_quality](#sss_quality)<br>
+&emsp;3.30\. [sss_scale](#sss_scale)<br>
+&emsp;3.31\. [volumetric_fog_use_filter](#volumetric_fog_use_filter)<br>
+&emsp;3.32\. [volumetric_fog_volume_depth](#volumetric_fog_volume_depth)<br>
+&emsp;3.33\. [volumetric_fog_volume_size](#volumetric_fog_volume_size)<br>
+&emsp;3.34\. [voxel_gi_quality](#voxel_gi_quality)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
+
 
 The data of the settings domain `"render_effect"`. [RenderEffectSettingsServer](Class-RenderEffectSettingsServer) keeps three copies of it (defaults, applied and pending values, see [`SettingsServer.get_settings()`](Class-SettingsServer#get_settings)) and stores it in `user://settings/render_effect.ini`. Change the values through the methods of [RenderEffectSettingsServer](Class-RenderEffectSettingsServer) or [`SettingsServer.set_value()`](Class-SettingsServer#set_value), not on the resource, so that they are validated and applied.
 
 The setters store values as they are; [RenderEffectSettingsServer](Class-RenderEffectSettingsServer) clamps values out of range and replaces invalid enum values with the default, with a warning, when they are set or loaded. Values the current renderer ignores are stored too, so that the same file works with every renderer.
 
 It can also be used as the project defaults of the domain: save a `RenderEffectSettings` as a `.tres` file and name it in the project setting `settings/render_effect/defaults`.
-
-**GDScript**
-```gdscript
-var applied: RenderEffectSettings = RenderEffectSettingsServer.get_applied_settings()
-print("SSAO quality: ", applied.ssao_quality, ", SSR allowed: ", applied.allow_ssr)
-```
-
-**C#**
-```csharp
-var applied = (RenderEffectSettings)RenderEffectSettingsServer.Singleton.GetAppliedSettings();
-GD.Print("SSAO quality: ", applied.SsaoQuality, ", SSR allowed: ", applied.AllowSsr);
-```
 
 **C++ (GDExtension)**
 ```cpp
@@ -82,12 +72,8 @@ Ref<RenderEffectSettings> applied = RenderEffectSettingsServer::get_singleton()-
 UtilityFunctions::print("SSAO quality: ", applied->get_ssao_quality(), ", SSR allowed: ", applied->is_ssr_allowed());
 ```
 
-## Tutorials
-
-- [Guide: Render-Effect-Settings](Render-Effect-Settings)
-- [Guide: Settings-Servers](Settings-Servers)
-
 ## Properties
+
 
 | Version | Type | Name | Default |
 |---|---|---|---|
@@ -127,6 +113,7 @@ UtilityFunctions::print("SSAO quality: ", applied->get_ssao_quality(), ", SSR al
 | 0.1.0 | `RenderingServer.VoxelGIQuality` | [voxel_gi_quality](#voxel_gi_quality) | `0` |
 
 ## Property Descriptions
+
 
 ### allow_fog
 `bool` **allow_fog** = `true`
@@ -365,3 +352,22 @@ The width and height of the volumetric fog froxel buffer (`16` to `512`), pushed
 - `RenderingServer.VoxelGIQuality get_voxel_gi_quality()`
 
 The quality of [VoxelGI](https://docs.godotengine.org/en/stable/classes/class_voxelgi.html) (number of cones), pushed with `RenderingServer.voxel_gi_set_quality()`. Default: `ProjectSettings.rendering/global_illumination/voxel_gi/quality`. Forward+ and Mobile.
+
+## Example
+
+**GDScript**
+```gdscript
+var applied: RenderEffectSettings = RenderEffectSettingsServer.get_applied_settings()
+print("SSAO quality: ", applied.ssao_quality, ", SSR allowed: ", applied.allow_ssr)
+```
+
+**C#**
+```csharp
+var applied = (RenderEffectSettings)RenderEffectSettingsServer.Singleton.GetAppliedSettings();
+GD.Print("SSAO quality: ", applied.SsaoQuality, ", SSR allowed: ", applied.AllowSsr);
+```
+
+## Guides
+
+- [Guide: Render-Effect-Settings](Render-Effect-Settings)
+- [Guide: Settings-Servers](Settings-Servers)

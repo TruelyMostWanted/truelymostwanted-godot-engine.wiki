@@ -14,41 +14,27 @@ A resource that names resources to load once and keep in memory.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [keys](#keys)<br>
-&emsp;5.2\. [manifests](#manifests)<br>
-&emsp;5.3\. [paths](#paths)<br>
-&emsp;5.4\. [resources](#resources)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [is_empty](#is_empty)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [keys](#keys)<br>
+&emsp;4.2\. [manifests](#manifests)<br>
+&emsp;4.3\. [paths](#paths)<br>
+&emsp;4.4\. [resources](#resources)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [is_empty](#is_empty)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
+
 
 A `Preloads` names resources for [ResourceDatabase](Class-ResourceDatabase): direct references (`resources`), paths (`paths`) and file manifests (`manifests`), plus optional keys (`keys`). Hand it to [`ResourceDatabase.preload_from()`](Class-ResourceDatabase#preload_from), or save it as a resource and add its path to `ProjectSettings.filesystem/resources/preloads` to preload it at startup.
 
 Set up the startup list in the **Preloads** tab of the Project Settings: see [Startup Preloads](Startup-Preloads).
 
 **Note:** This class was called `PreloadList` before 0.2.2. The old name is deprecated: saved resources with the old type still load as `Preloads`, but scripts must use the new name.
-
-**GDScript**
-```gdscript
-var preloads := Preloads.new()
-preloads.paths = PackedStringArray(["res://items/sword.tres"])
-preloads.keys = { "hero_sword": "res://items/sword.tres" }
-ResourceSaver.save(preloads, "res://preload/items.tres")
-```
-
-**C#**
-```csharp
-var preloads = new Preloads();
-preloads.Paths = ["res://items/sword.tres"];
-preloads.Keys = new Godot.Collections.Dictionary<string, string> { { "hero_sword", "res://items/sword.tres" } };
-ResourceSaver.Save(preloads, "res://preload/items.tres");
-```
 
 **C++ (GDExtension)**
 ```cpp
@@ -58,11 +44,8 @@ list->set_paths(PackedStringArray({ "res://items/sword.tres" }));
 ResourceSaver::get_singleton()->save(list, "res://preload/items.tres");
 ```
 
-## Tutorials
-
-- [Guide: Resource-Database](Resource-Database)
-
 ## Properties
+
 
 | Version | Type | Name | Default |
 |---|---|---|---|
@@ -73,11 +56,13 @@ ResourceSaver::get_singleton()->save(list, "res://preload/items.tres");
 
 ## Methods
 
+
 | Version | Return | Signature |
 |---|---|---|
 | 0.2.2 | `bool` | [is_empty](#is_empty)() const |
 
 ## Property Descriptions
+
 
 ### keys
 `Dictionary[String, String]` **keys** = `{}`
@@ -109,7 +94,33 @@ Resources to store directly, under their resource path, or under their `Resource
 
 ## Method Descriptions
 
+
 ### is_empty
 `bool` **is_empty**() const
 
 Returns `true` if it names no resource, path or manifest.
+
+## Example
+
+**GDScript**
+```gdscript
+var preloads := Preloads.new()
+preloads.paths = PackedStringArray(["res://items/sword.tres"])
+preloads.keys = { "hero_sword": "res://items/sword.tres" }
+ResourceSaver.save(preloads, "res://preload/items.tres")
+```
+
+**C#**
+```csharp
+var preloads = new Preloads();
+preloads.Paths = ["res://items/sword.tres"];
+preloads.Keys = new Godot.Collections.Dictionary<string, string> { { "hero_sword", "res://items/sword.tres" } };
+ResourceSaver.Save(preloads, "res://preload/items.tres");
+```
+
+## Guides
+
+- [Guide: Resource-Database](Resource-Database)
+- [Load Requests](Load-Requests)
+- [Scene Transitions](Scene-Transitions)
+- [Startup preloads](Startup-Preloads)

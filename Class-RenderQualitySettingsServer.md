@@ -14,58 +14,60 @@ Settings server for 3D scaling (FSR), mesh LOD, anti-aliasing, variable rate sha
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [fsr_sharpness_changed(sharpness: `float`)](#fsr_sharpness_changedsharpness-float)<br>
-&emsp;5.2\. [mesh_lod_threshold_changed(threshold: `float`)](#mesh_lod_threshold_changedthreshold-float)<br>
-&emsp;5.3\. [msaa_2d_changed(msaa: `Viewport.MSAA`)](#msaa_2d_changedmsaa-viewportmsaa)<br>
-&emsp;5.4\. [msaa_3d_changed(msaa: `Viewport.MSAA`)](#msaa_3d_changedmsaa-viewportmsaa)<br>
-&emsp;5.5\. [scaling_3d_mode_changed(mode: `Viewport.Scaling3DMode`)](#scaling_3d_mode_changedmode-viewportscaling3dmode)<br>
-&emsp;5.6\. [scaling_3d_scale_changed(scale: `float`)](#scaling_3d_scale_changedscale-float)<br>
-&emsp;5.7\. [screen_space_aa_changed(mode: `Viewport.ScreenSpaceAA`)](#screen_space_aa_changedmode-viewportscreenspaceaa)<br>
-&emsp;5.8\. [use_debanding_changed(enabled: `bool`)](#use_debanding_changedenabled-bool)<br>
-&emsp;5.9\. [use_taa_changed(enabled: `bool`)](#use_taa_changedenabled-bool)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [viewport_target](#viewport_target)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [add_viewport](#add_viewport)<br>
-&emsp;7.2\. [get_fsr_sharpness](#get_fsr_sharpness)<br>
-&emsp;7.3\. [get_mesh_lod_threshold](#get_mesh_lod_threshold)<br>
-&emsp;7.4\. [get_msaa_2d](#get_msaa_2d)<br>
-&emsp;7.5\. [get_msaa_3d](#get_msaa_3d)<br>
-&emsp;7.6\. [get_occlusion_culling_build_quality](#get_occlusion_culling_build_quality)<br>
-&emsp;7.7\. [get_occlusion_rays_per_thread](#get_occlusion_rays_per_thread)<br>
-&emsp;7.8\. [get_scaling_3d_mode](#get_scaling_3d_mode)<br>
-&emsp;7.9\. [get_scaling_3d_scale](#get_scaling_3d_scale)<br>
-&emsp;7.10\. [get_screen_space_aa](#get_screen_space_aa)<br>
-&emsp;7.11\. [get_unsupported_setting_names](#get_unsupported_setting_names)<br>
-&emsp;7.12\. [get_viewport_group](#get_viewport_group)<br>
-&emsp;7.13\. [get_vrs_mode](#get_vrs_mode)<br>
-&emsp;7.14\. [has_viewport](#has_viewport)<br>
-&emsp;7.15\. [is_renderer_supported](#is_renderer_supported)<br>
-&emsp;7.16\. [is_scaling_3d_mode_supported](#is_scaling_3d_mode_supported)<br>
-&emsp;7.17\. [is_using_debanding](#is_using_debanding)<br>
-&emsp;7.18\. [is_using_occlusion_culling](#is_using_occlusion_culling)<br>
-&emsp;7.19\. [is_using_taa](#is_using_taa)<br>
-&emsp;7.20\. [remove_viewport](#remove_viewport)<br>
-&emsp;7.21\. [set_fsr_sharpness](#set_fsr_sharpness)<br>
-&emsp;7.22\. [set_mesh_lod_threshold](#set_mesh_lod_threshold)<br>
-&emsp;7.23\. [set_msaa_2d](#set_msaa_2d)<br>
-&emsp;7.24\. [set_msaa_3d](#set_msaa_3d)<br>
-&emsp;7.25\. [set_occlusion_culling_build_quality](#set_occlusion_culling_build_quality)<br>
-&emsp;7.26\. [set_occlusion_rays_per_thread](#set_occlusion_rays_per_thread)<br>
-&emsp;7.27\. [set_scaling_3d_mode](#set_scaling_3d_mode)<br>
-&emsp;7.28\. [set_scaling_3d_scale](#set_scaling_3d_scale)<br>
-&emsp;7.29\. [set_screen_space_aa](#set_screen_space_aa)<br>
-&emsp;7.30\. [set_use_debanding](#set_use_debanding)<br>
-&emsp;7.31\. [set_use_occlusion_culling](#set_use_occlusion_culling)<br>
-&emsp;7.32\. [set_use_taa](#set_use_taa)<br>
-&emsp;7.33\. [set_vrs_mode](#set_vrs_mode)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+&emsp;4.1\. [fsr_sharpness_changed(sharpness: `float`)](#fsr_sharpness_changedsharpness-float)<br>
+&emsp;4.2\. [mesh_lod_threshold_changed(threshold: `float`)](#mesh_lod_threshold_changedthreshold-float)<br>
+&emsp;4.3\. [msaa_2d_changed(msaa: `Viewport.MSAA`)](#msaa_2d_changedmsaa-viewportmsaa)<br>
+&emsp;4.4\. [msaa_3d_changed(msaa: `Viewport.MSAA`)](#msaa_3d_changedmsaa-viewportmsaa)<br>
+&emsp;4.5\. [scaling_3d_mode_changed(mode: `Viewport.Scaling3DMode`)](#scaling_3d_mode_changedmode-viewportscaling3dmode)<br>
+&emsp;4.6\. [scaling_3d_scale_changed(scale: `float`)](#scaling_3d_scale_changedscale-float)<br>
+&emsp;4.7\. [screen_space_aa_changed(mode: `Viewport.ScreenSpaceAA`)](#screen_space_aa_changedmode-viewportscreenspaceaa)<br>
+&emsp;4.8\. [use_debanding_changed(enabled: `bool`)](#use_debanding_changedenabled-bool)<br>
+&emsp;4.9\. [use_taa_changed(enabled: `bool`)](#use_taa_changedenabled-bool)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [viewport_target](#viewport_target)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [add_viewport](#add_viewport)<br>
+&emsp;6.2\. [get_fsr_sharpness](#get_fsr_sharpness)<br>
+&emsp;6.3\. [get_mesh_lod_threshold](#get_mesh_lod_threshold)<br>
+&emsp;6.4\. [get_msaa_2d](#get_msaa_2d)<br>
+&emsp;6.5\. [get_msaa_3d](#get_msaa_3d)<br>
+&emsp;6.6\. [get_occlusion_culling_build_quality](#get_occlusion_culling_build_quality)<br>
+&emsp;6.7\. [get_occlusion_rays_per_thread](#get_occlusion_rays_per_thread)<br>
+&emsp;6.8\. [get_scaling_3d_mode](#get_scaling_3d_mode)<br>
+&emsp;6.9\. [get_scaling_3d_scale](#get_scaling_3d_scale)<br>
+&emsp;6.10\. [get_screen_space_aa](#get_screen_space_aa)<br>
+&emsp;6.11\. [get_unsupported_setting_names](#get_unsupported_setting_names)<br>
+&emsp;6.12\. [get_viewport_group](#get_viewport_group)<br>
+&emsp;6.13\. [get_vrs_mode](#get_vrs_mode)<br>
+&emsp;6.14\. [has_viewport](#has_viewport)<br>
+&emsp;6.15\. [is_renderer_supported](#is_renderer_supported)<br>
+&emsp;6.16\. [is_scaling_3d_mode_supported](#is_scaling_3d_mode_supported)<br>
+&emsp;6.17\. [is_using_debanding](#is_using_debanding)<br>
+&emsp;6.18\. [is_using_occlusion_culling](#is_using_occlusion_culling)<br>
+&emsp;6.19\. [is_using_taa](#is_using_taa)<br>
+&emsp;6.20\. [remove_viewport](#remove_viewport)<br>
+&emsp;6.21\. [set_fsr_sharpness](#set_fsr_sharpness)<br>
+&emsp;6.22\. [set_mesh_lod_threshold](#set_mesh_lod_threshold)<br>
+&emsp;6.23\. [set_msaa_2d](#set_msaa_2d)<br>
+&emsp;6.24\. [set_msaa_3d](#set_msaa_3d)<br>
+&emsp;6.25\. [set_occlusion_culling_build_quality](#set_occlusion_culling_build_quality)<br>
+&emsp;6.26\. [set_occlusion_rays_per_thread](#set_occlusion_rays_per_thread)<br>
+&emsp;6.27\. [set_scaling_3d_mode](#set_scaling_3d_mode)<br>
+&emsp;6.28\. [set_scaling_3d_scale](#set_scaling_3d_scale)<br>
+&emsp;6.29\. [set_screen_space_aa](#set_screen_space_aa)<br>
+&emsp;6.30\. [set_use_debanding](#set_use_debanding)<br>
+&emsp;6.31\. [set_use_occlusion_culling](#set_use_occlusion_culling)<br>
+&emsp;6.32\. [set_use_taa](#set_use_taa)<br>
+&emsp;6.33\. [set_vrs_mode](#set_vrs_mode)<br>
+7\. [Example](#example)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
+
 
 `RenderQualitySettingsServer` is the settings domain `"render_quality"`: it stores the 3D scaling (`Viewport.scaling_3d_mode`, `Viewport.scaling_3d_scale`, `Viewport.fsr_sharpness`), the mesh LOD threshold (`Viewport.mesh_lod_threshold`), the anti-aliasing (`Viewport.msaa_2d`, `Viewport.msaa_3d`, `Viewport.screen_space_aa`, `Viewport.use_taa`, `Viewport.use_debanding`), variable rate shading (`Viewport.vrs_mode`) and occlusion culling (`Viewport.use_occlusion_culling`, `RenderingServer.viewport_set_occlusion_rays_per_thread()`, `RenderingServer.viewport_set_occlusion_culling_build_quality()`) for the player. Every value takes effect at once on the root viewport. The settings resource is a [RenderQualitySettings](Class-RenderQualitySettings); the file is `user://settings/render_quality.ini` by default, in the format of `ProjectSettings.settings/general/default_format` (or of its domain group `settings/<domain>/`). If it does not exist yet, the file of the former domain name (`user://settings/video_quality.ini`) is read once at startup and written under the new name; the old file is kept.
 
@@ -76,36 +78,6 @@ When the game starts, the stored values are applied in `SettingsServer.APPLY_PHA
 **Renderers:** the Compatibility renderer (default in the Web export) only scales with Bilinear or Nearest and has no FSR, FXAA/SMAA, TAA, debanding or variable rate shading. The Mobile renderer has no FSR and no TAA. Variable rate shading needs GPU support, MetalFX needs Metal (macOS, iOS), occlusion culling needs the `raycast` module. [`SettingsServer.is_value_supported()`](Class-SettingsServer#is_value_supported) returns `false` for such values and `get_unsupported_setting_names()` lists them, so that a settings menu can gray them out. Such values are still stored, but not pushed; a warning names them once. A 3D scaling mode the renderer can't use is stored, and bilinear scaling is used.
 
 Values out of range are clamped with a warning: `scaling_3d_scale` `0.1` to `2.0`, `fsr_sharpness` `0` to `2`, `mesh_lod_threshold` `0` to `1024`, `occlusion_rays_per_thread` `1` to `2048`. An enum value out of range is replaced by the default.
-
-**GDScript**
-```gdscript
-func _ready():
-	$RenderScale.value = RenderQualitySettingsServer.get_scaling_3d_scale()
-	$Msaa.selected = RenderQualitySettingsServer.get_msaa_3d()
-	$Taa.disabled = not RenderQualitySettingsServer.is_value_supported(&"use_taa")
-
-func _on_render_scale_value_changed(value):
-	RenderQualitySettingsServer.set_scaling_3d_scale(value)
-
-func _on_msaa_item_selected(index):
-	RenderQualitySettingsServer.set_msaa_3d(index as Viewport.MSAA)
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    GetNode<HSlider>("RenderScale").Value = RenderQualitySettingsServer.GetScaling3DScale();
-    GetNode<OptionButton>("Msaa").Selected = (int)RenderQualitySettingsServer.GetMsaa3D();
-    // Methods of the base class are called through Singleton.
-    GetNode<CheckBox>("Taa").Disabled = !RenderQualitySettingsServer.Singleton.IsValueSupported("use_taa");
-}
-
-private void OnMsaaItemSelected(long index)
-{
-    RenderQualitySettingsServer.SetMsaa3D((Viewport.Msaa)index);
-}
-```
 
 **Note:** In C#, the static class `RenderQualitySettingsServer` only has the methods of this class. The methods of [SettingsServer](Class-SettingsServer) are called through `RenderQualitySettingsServer.Singleton`.
 
@@ -123,18 +95,15 @@ if (RenderQualitySettingsServer::is_scaling_3d_mode_supported(Viewport::SCALING_
 }
 ```
 
-## Tutorials
-
-- [Guide: Render-Quality-Settings](Render-Quality-Settings)
-- [Guide: Settings-Servers](Settings-Servers)
-
 ## Properties
+
 
 | Version | Type | Name | Default |
 |---|---|---|---|
 | 0.1.0 | `SettingsServer.ViewportTargetMode` | [viewport_target](#viewport_target) |  |
 
 ## Methods
+
 
 | Version | Return | Signature |
 |---|---|---|
@@ -173,6 +142,7 @@ if (RenderQualitySettingsServer::is_scaling_3d_mode_supported(Viewport::SCALING_
 | 0.1.0 | `void` | [set_vrs_mode](#set_vrs_mode)(mode: `Viewport.VRSMode`) |
 
 ## Signals
+
 
 ### fsr_sharpness_changed(sharpness: `float`)
 
@@ -216,6 +186,7 @@ Emitted once when a changed [`RenderQualitySettings.use_taa`](Class-RenderQualit
 
 ## Property Descriptions
 
+
 ### viewport_target
 `SettingsServer.ViewportTargetMode` **viewport_target**
 - `void set_viewport_target(value: SettingsServer.ViewportTargetMode)`
@@ -226,6 +197,7 @@ Which viewports get the per-viewport values besides the root viewport and the vi
 When the target changes, the viewports that are targets now get the current values at once; viewports that stop being targets keep the values they have. This is a choice of the game, not a player setting: it is not stored in the settings file. Set it in an autoload, for example. In the editor, `SettingsServer.VIEWPORT_TARGET_ALL_VIEWPORTS` also reaches the editor's own viewports.
 
 ## Method Descriptions
+
 
 ### add_viewport
 `void` **add_viewport**(viewport: `Viewport`)
@@ -391,3 +363,41 @@ Sets the temporal anti-aliasing. See [`RenderQualitySettings.use_taa`](Class-Ren
 `void` **set_vrs_mode**(mode: `Viewport.VRSMode`)
 
 Sets the variable rate shading mode. See [`RenderQualitySettings.vrs_mode`](Class-RenderQualitySettings#vrs_mode).
+
+## Example
+
+**GDScript**
+```gdscript
+func _ready():
+	$RenderScale.value = RenderQualitySettingsServer.get_scaling_3d_scale()
+	$Msaa.selected = RenderQualitySettingsServer.get_msaa_3d()
+	$Taa.disabled = not RenderQualitySettingsServer.is_value_supported(&"use_taa")
+
+func _on_render_scale_value_changed(value):
+	RenderQualitySettingsServer.set_scaling_3d_scale(value)
+
+func _on_msaa_item_selected(index):
+	RenderQualitySettingsServer.set_msaa_3d(index as Viewport.MSAA)
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    GetNode<HSlider>("RenderScale").Value = RenderQualitySettingsServer.GetScaling3DScale();
+    GetNode<OptionButton>("Msaa").Selected = (int)RenderQualitySettingsServer.GetMsaa3D();
+    // Methods of the base class are called through Singleton.
+    GetNode<CheckBox>("Taa").Disabled = !RenderQualitySettingsServer.Singleton.IsValueSupported("use_taa");
+}
+
+private void OnMsaaItemSelected(long index)
+{
+    RenderQualitySettingsServer.SetMsaa3D((Viewport.Msaa)index);
+}
+```
+
+## Guides
+
+- [Guide: Render-Quality-Settings](Render-Quality-Settings)
+- [Guide: Settings-Servers](Settings-Servers)
+- [Viewport registry](Viewport-Registry)

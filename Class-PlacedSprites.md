@@ -15,45 +15,47 @@ The list of what stands where, for one or more [SpriteLayer](Class-SpriteLayer) 
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Signals](#signals)<br>
-&emsp;6.1\. [changed()](#changed)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [resource_local_to_scene](#resource_local_to_scene)<br>
-&emsp;7.2\. [sprite_data](#sprite_data)<br>
-8\. [Method Descriptions](#method-descriptions)<br>
-&emsp;8.1\. [add_sprite](#add_sprite)<br>
-&emsp;8.2\. [add_sprites](#add_sprites)<br>
-&emsp;8.3\. [clear](#clear)<br>
-&emsp;8.4\. [get_sprite_animation](#get_sprite_animation)<br>
-&emsp;8.5\. [get_sprite_animation_speed](#get_sprite_animation_speed)<br>
-&emsp;8.6\. [get_sprite_count](#get_sprite_count)<br>
-&emsp;8.7\. [get_sprite_entry](#get_sprite_entry)<br>
-&emsp;8.8\. [get_sprite_ids](#get_sprite_ids)<br>
-&emsp;8.9\. [get_sprite_modulate](#get_sprite_modulate)<br>
-&emsp;8.10\. [get_sprite_position](#get_sprite_position)<br>
-&emsp;8.11\. [get_sprite_start_time](#get_sprite_start_time)<br>
-&emsp;8.12\. [has_sprite](#has_sprite)<br>
-&emsp;8.13\. [is_sprite_flipped_h](#is_sprite_flipped_h)<br>
-&emsp;8.14\. [is_sprite_flipped_v](#is_sprite_flipped_v)<br>
-&emsp;8.15\. [remove_sprite](#remove_sprite)<br>
-&emsp;8.16\. [set_sprite_animation](#set_sprite_animation)<br>
-&emsp;8.17\. [set_sprite_entry](#set_sprite_entry)<br>
-&emsp;8.18\. [set_sprite_flip_h](#set_sprite_flip_h)<br>
-&emsp;8.19\. [set_sprite_flip_v](#set_sprite_flip_v)<br>
-&emsp;8.20\. [set_sprite_modulate](#set_sprite_modulate)<br>
-&emsp;8.21\. [set_sprite_position](#set_sprite_position)<br>
-&emsp;8.22\. [set_sprite_positions](#set_sprite_positions)<br>
-9\. [Decisions](#decisions)<br>
-&emsp;9.1\. [What is the class called?](#what-is-the-class-called)<br>
-&emsp;9.2\. [Is a number used again?](#is-a-number-used-again)<br>
-&emsp;9.3\. [How do I move 5,000 soldiers?](#how-do-i-move-5000-soldiers)<br>
-&emsp;9.4\. [Can a sprite be turned or scaled?](#can-a-sprite-be-turned-or-scaled)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [changed()](#changed)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [resource_local_to_scene](#resource_local_to_scene)<br>
+&emsp;6.2\. [sprite_data](#sprite_data)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [add_sprite](#add_sprite)<br>
+&emsp;7.2\. [add_sprites](#add_sprites)<br>
+&emsp;7.3\. [clear](#clear)<br>
+&emsp;7.4\. [get_sprite_animation](#get_sprite_animation)<br>
+&emsp;7.5\. [get_sprite_animation_speed](#get_sprite_animation_speed)<br>
+&emsp;7.6\. [get_sprite_count](#get_sprite_count)<br>
+&emsp;7.7\. [get_sprite_entry](#get_sprite_entry)<br>
+&emsp;7.8\. [get_sprite_ids](#get_sprite_ids)<br>
+&emsp;7.9\. [get_sprite_modulate](#get_sprite_modulate)<br>
+&emsp;7.10\. [get_sprite_position](#get_sprite_position)<br>
+&emsp;7.11\. [get_sprite_start_time](#get_sprite_start_time)<br>
+&emsp;7.12\. [has_sprite](#has_sprite)<br>
+&emsp;7.13\. [is_sprite_flipped_h](#is_sprite_flipped_h)<br>
+&emsp;7.14\. [is_sprite_flipped_v](#is_sprite_flipped_v)<br>
+&emsp;7.15\. [remove_sprite](#remove_sprite)<br>
+&emsp;7.16\. [set_sprite_animation](#set_sprite_animation)<br>
+&emsp;7.17\. [set_sprite_entry](#set_sprite_entry)<br>
+&emsp;7.18\. [set_sprite_flip_h](#set_sprite_flip_h)<br>
+&emsp;7.19\. [set_sprite_flip_v](#set_sprite_flip_v)<br>
+&emsp;7.20\. [set_sprite_modulate](#set_sprite_modulate)<br>
+&emsp;7.21\. [set_sprite_position](#set_sprite_position)<br>
+&emsp;7.22\. [set_sprite_positions](#set_sprite_positions)<br>
+8\. [Decisions](#decisions)<br>
+&emsp;8.1\. [What is the class called?](#what-is-the-class-called)<br>
+&emsp;8.2\. [Is a number used again?](#is-a-number-used-again)<br>
+&emsp;8.3\. [How do I move 5,000 soldiers?](#how-do-i-move-5000-soldiers)<br>
+&emsp;8.4\. [Can a sprite be turned or scaled?](#can-a-sprite-be-turned-or-scaled)<br>
+9\. [Example](#example)<br>
+10\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
+
 
 - **Does:** holds each sprite with its position, entry, animation, speed, flip and color, and tells its layers about changes.
 - **Does not:** know how an entry looks (that is [SpriteSet](Class-SpriteSet)), and does not draw, keep the time or hide quadrants (that is [SpriteLayer](Class-SpriteLayer)).
@@ -61,6 +63,7 @@ The list of what stands where, for one or more [SpriteLayer](Class-SpriteLayer) 
 - **Data model:** [#1508](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1508), `PlacedSprites`.
 
 ## Description
+
 
 Every sprite has a number, which `add_sprite()` returns. Keep it to move, change or remove the sprite later. A number is never given to a second sprite of the same list.
 
@@ -70,32 +73,8 @@ Each time a scene starts, it gets its own copy, as with [TileMapCells](Class-Til
 
 Without a layer, you can fill the list in a background thread. Once a layer in the scene tree shows it, change it only on the main thread. It works the same on all platforms. The web export does it without threads.
 
-**GDScript**
-```gdscript
-var forest: PlacedSprites = $Trees.placed_sprites
-var oak: int = $Trees.sprite_set.find_entry("oak")
-
-var tree := forest.add_sprite(Vector2(320, 200), oak)
-forest.set_sprite_modulate(tree, Color.LIGHT_GREEN)
-forest.remove_sprite(tree)
-```
-
-**C#**
-```csharp
-var trees = GetNode<SpriteLayer>(path: "Trees");
-PlacedSprites forest = trees.PlacedSprites;
-int oak = trees.SpriteSet.FindEntry(name: "oak");
-
-int tree = forest.AddSprite(position: new Vector2(x: 320, y: 200), entry: oak);
-forest.SetSpriteModulate(sprite: tree, modulate: Colors.LightGreen);
-forest.RemoveSprite(sprite: tree);
-```
-
-## Tutorials
-
-- [Guide: Free Sprites](Free-Sprites)
-
 ## Properties
+
 
 | Version | Type | Name |
 |---|---|---|
@@ -103,6 +82,7 @@ forest.RemoveSprite(sprite: tree);
 | 0.4.0 | `PackedByteArray` | [sprite_data](#sprite_data) = `PackedByteArray()` |
 
 ## Methods
+
 
 | Version | Return | Signature |
 |---|---|---|
@@ -131,11 +111,13 @@ forest.RemoveSprite(sprite: tree);
 
 ## Signals
 
+
 ### changed()
 
 From `Resource`. Emitted once at the end of a frame in which sprites changed, however many they were. Layers do not need it, they follow on their own.
 
 ## Property Descriptions
+
 
 ### resource_local_to_scene
 `bool` **resource_local_to_scene** = `true`
@@ -152,6 +134,7 @@ From `Resource`, where the default is `false`. If `true`, every scene that start
 All sprites as bytes, for files and save games. Assigning it replaces all sprites. An empty array removes them all. On invalid input: cut off data or an unknown format changes nothing, with an error.
 
 ## Method Descriptions
+
 
 ### add_sprite
 `int` **add_sprite**(position: `Vector2`, entry: `int`, animation: `StringName` = &"", start_time: `float` = 0.0)
@@ -265,6 +248,7 @@ Moves many sprites in one call, the first sprite to the first position and so on
 
 ## Decisions
 
+
 ### What is the class called?
 
 `PlacedSprites`, because it holds the sprites that are placed. It is the counterpart of `TileMapCells`. (decided by me, 2026-12-20)
@@ -297,3 +281,30 @@ Not yet. My notes name position, entry, animation, start time, flip and color. A
 ```gdscript
 small_tree.size = Vector2(32, 48)
 ```
+
+## Example
+
+**GDScript**
+```gdscript
+var forest: PlacedSprites = $Trees.placed_sprites
+var oak: int = $Trees.sprite_set.find_entry("oak")
+
+var tree := forest.add_sprite(Vector2(320, 200), oak)
+forest.set_sprite_modulate(tree, Color.LIGHT_GREEN)
+forest.remove_sprite(tree)
+```
+
+**C#**
+```csharp
+var trees = GetNode<SpriteLayer>(path: "Trees");
+PlacedSprites forest = trees.PlacedSprites;
+int oak = trees.SpriteSet.FindEntry(name: "oak");
+
+int tree = forest.AddSprite(position: new Vector2(x: 320, y: 200), entry: oak);
+forest.SetSpriteModulate(sprite: tree, modulate: Colors.LightGreen);
+forest.RemoveSprite(sprite: tree);
+```
+
+## Guides
+
+- [Guide: Free Sprites](Free-Sprites)

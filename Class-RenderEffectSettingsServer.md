@@ -14,95 +14,97 @@ Settings server for the quality of SSAO, SSIL, SDFGI, VoxelGI, volumetric fog, s
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Signals](#signals)<br>
-&emsp;4.1\. [allow_fog_changed(allowed: `bool`)](#allow_fog_changedallowed-bool)<br>
-&emsp;4.2\. [allow_glow_changed(allowed: `bool`)](#allow_glow_changedallowed-bool)<br>
-&emsp;4.3\. [allow_ssao_changed(allowed: `bool`)](#allow_ssao_changedallowed-bool)<br>
-&emsp;4.4\. [allow_ssil_changed(allowed: `bool`)](#allow_ssil_changedallowed-bool)<br>
-&emsp;4.5\. [allow_ssr_changed(allowed: `bool`)](#allow_ssr_changedallowed-bool)<br>
-&emsp;4.6\. [allow_volumetric_fog_changed(allowed: `bool`)](#allow_volumetric_fog_changedallowed-bool)<br>
-&emsp;4.7\. [brightness_changed(brightness: `float`)](#brightness_changedbrightness-float)<br>
-&emsp;4.8\. [contrast_changed(contrast: `float`)](#contrast_changedcontrast-float)<br>
-&emsp;4.9\. [saturation_changed(saturation: `float`)](#saturation_changedsaturation-float)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [get_brightness](#get_brightness)<br>
-&emsp;5.2\. [get_contrast](#get_contrast)<br>
-&emsp;5.3\. [get_dof_blur_quality](#get_dof_blur_quality)<br>
-&emsp;5.4\. [get_dof_bokeh_shape](#get_dof_bokeh_shape)<br>
-&emsp;5.5\. [get_ignore_group](#get_ignore_group)<br>
-&emsp;5.6\. [get_saturation](#get_saturation)<br>
-&emsp;5.7\. [get_sdfgi_frames_to_converge](#get_sdfgi_frames_to_converge)<br>
-&emsp;5.8\. [get_sdfgi_frames_to_update_light](#get_sdfgi_frames_to_update_light)<br>
-&emsp;5.9\. [get_sdfgi_ray_count](#get_sdfgi_ray_count)<br>
-&emsp;5.10\. [get_ssao_adaptive_target](#get_ssao_adaptive_target)<br>
-&emsp;5.11\. [get_ssao_blur_passes](#get_ssao_blur_passes)<br>
-&emsp;5.12\. [get_ssao_fadeout_from](#get_ssao_fadeout_from)<br>
-&emsp;5.13\. [get_ssao_fadeout_to](#get_ssao_fadeout_to)<br>
-&emsp;5.14\. [get_ssao_quality](#get_ssao_quality)<br>
-&emsp;5.15\. [get_ssil_adaptive_target](#get_ssil_adaptive_target)<br>
-&emsp;5.16\. [get_ssil_blur_passes](#get_ssil_blur_passes)<br>
-&emsp;5.17\. [get_ssil_fadeout_from](#get_ssil_fadeout_from)<br>
-&emsp;5.18\. [get_ssil_fadeout_to](#get_ssil_fadeout_to)<br>
-&emsp;5.19\. [get_ssil_quality](#get_ssil_quality)<br>
-&emsp;5.20\. [get_sss_depth_scale](#get_sss_depth_scale)<br>
-&emsp;5.21\. [get_sss_quality](#get_sss_quality)<br>
-&emsp;5.22\. [get_sss_scale](#get_sss_scale)<br>
-&emsp;5.23\. [get_unsupported_setting_names](#get_unsupported_setting_names)<br>
-&emsp;5.24\. [get_volumetric_fog_volume_depth](#get_volumetric_fog_volume_depth)<br>
-&emsp;5.25\. [get_volumetric_fog_volume_size](#get_volumetric_fog_volume_size)<br>
-&emsp;5.26\. [get_voxel_gi_quality](#get_voxel_gi_quality)<br>
-&emsp;5.27\. [is_dof_using_jitter](#is_dof_using_jitter)<br>
-&emsp;5.28\. [is_environment_ignored](#is_environment_ignored)<br>
-&emsp;5.29\. [is_fog_allowed](#is_fog_allowed)<br>
-&emsp;5.30\. [is_glow_allowed](#is_glow_allowed)<br>
-&emsp;5.31\. [is_renderer_supported](#is_renderer_supported)<br>
-&emsp;5.32\. [is_ssao_allowed](#is_ssao_allowed)<br>
-&emsp;5.33\. [is_ssao_half_size_enabled](#is_ssao_half_size_enabled)<br>
-&emsp;5.34\. [is_ssil_allowed](#is_ssil_allowed)<br>
-&emsp;5.35\. [is_ssil_half_size_enabled](#is_ssil_half_size_enabled)<br>
-&emsp;5.36\. [is_ssr_allowed](#is_ssr_allowed)<br>
-&emsp;5.37\. [is_volumetric_fog_allowed](#is_volumetric_fog_allowed)<br>
-&emsp;5.38\. [is_volumetric_fog_using_filter](#is_volumetric_fog_using_filter)<br>
-&emsp;5.39\. [set_allow_fog](#set_allow_fog)<br>
-&emsp;5.40\. [set_allow_glow](#set_allow_glow)<br>
-&emsp;5.41\. [set_allow_ssao](#set_allow_ssao)<br>
-&emsp;5.42\. [set_allow_ssil](#set_allow_ssil)<br>
-&emsp;5.43\. [set_allow_ssr](#set_allow_ssr)<br>
-&emsp;5.44\. [set_allow_volumetric_fog](#set_allow_volumetric_fog)<br>
-&emsp;5.45\. [set_brightness](#set_brightness)<br>
-&emsp;5.46\. [set_contrast](#set_contrast)<br>
-&emsp;5.47\. [set_dof_blur_quality](#set_dof_blur_quality)<br>
-&emsp;5.48\. [set_dof_bokeh_shape](#set_dof_bokeh_shape)<br>
-&emsp;5.49\. [set_dof_use_jitter](#set_dof_use_jitter)<br>
-&emsp;5.50\. [set_environment_ignored](#set_environment_ignored)<br>
-&emsp;5.51\. [set_saturation](#set_saturation)<br>
-&emsp;5.52\. [set_sdfgi_frames_to_converge](#set_sdfgi_frames_to_converge)<br>
-&emsp;5.53\. [set_sdfgi_frames_to_update_light](#set_sdfgi_frames_to_update_light)<br>
-&emsp;5.54\. [set_sdfgi_ray_count](#set_sdfgi_ray_count)<br>
-&emsp;5.55\. [set_ssao_adaptive_target](#set_ssao_adaptive_target)<br>
-&emsp;5.56\. [set_ssao_blur_passes](#set_ssao_blur_passes)<br>
-&emsp;5.57\. [set_ssao_fadeout_from](#set_ssao_fadeout_from)<br>
-&emsp;5.58\. [set_ssao_fadeout_to](#set_ssao_fadeout_to)<br>
-&emsp;5.59\. [set_ssao_half_size](#set_ssao_half_size)<br>
-&emsp;5.60\. [set_ssao_quality](#set_ssao_quality)<br>
-&emsp;5.61\. [set_ssil_adaptive_target](#set_ssil_adaptive_target)<br>
-&emsp;5.62\. [set_ssil_blur_passes](#set_ssil_blur_passes)<br>
-&emsp;5.63\. [set_ssil_fadeout_from](#set_ssil_fadeout_from)<br>
-&emsp;5.64\. [set_ssil_fadeout_to](#set_ssil_fadeout_to)<br>
-&emsp;5.65\. [set_ssil_half_size](#set_ssil_half_size)<br>
-&emsp;5.66\. [set_ssil_quality](#set_ssil_quality)<br>
-&emsp;5.67\. [set_sss_depth_scale](#set_sss_depth_scale)<br>
-&emsp;5.68\. [set_sss_quality](#set_sss_quality)<br>
-&emsp;5.69\. [set_sss_scale](#set_sss_scale)<br>
-&emsp;5.70\. [set_volumetric_fog_use_filter](#set_volumetric_fog_use_filter)<br>
-&emsp;5.71\. [set_volumetric_fog_volume_depth](#set_volumetric_fog_volume_depth)<br>
-&emsp;5.72\. [set_volumetric_fog_volume_size](#set_volumetric_fog_volume_size)<br>
-&emsp;5.73\. [set_voxel_gi_quality](#set_voxel_gi_quality)
+2\. [Methods](#methods)<br>
+3\. [Signals](#signals)<br>
+&emsp;3.1\. [allow_fog_changed(allowed: `bool`)](#allow_fog_changedallowed-bool)<br>
+&emsp;3.2\. [allow_glow_changed(allowed: `bool`)](#allow_glow_changedallowed-bool)<br>
+&emsp;3.3\. [allow_ssao_changed(allowed: `bool`)](#allow_ssao_changedallowed-bool)<br>
+&emsp;3.4\. [allow_ssil_changed(allowed: `bool`)](#allow_ssil_changedallowed-bool)<br>
+&emsp;3.5\. [allow_ssr_changed(allowed: `bool`)](#allow_ssr_changedallowed-bool)<br>
+&emsp;3.6\. [allow_volumetric_fog_changed(allowed: `bool`)](#allow_volumetric_fog_changedallowed-bool)<br>
+&emsp;3.7\. [brightness_changed(brightness: `float`)](#brightness_changedbrightness-float)<br>
+&emsp;3.8\. [contrast_changed(contrast: `float`)](#contrast_changedcontrast-float)<br>
+&emsp;3.9\. [saturation_changed(saturation: `float`)](#saturation_changedsaturation-float)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [get_brightness](#get_brightness)<br>
+&emsp;4.2\. [get_contrast](#get_contrast)<br>
+&emsp;4.3\. [get_dof_blur_quality](#get_dof_blur_quality)<br>
+&emsp;4.4\. [get_dof_bokeh_shape](#get_dof_bokeh_shape)<br>
+&emsp;4.5\. [get_ignore_group](#get_ignore_group)<br>
+&emsp;4.6\. [get_saturation](#get_saturation)<br>
+&emsp;4.7\. [get_sdfgi_frames_to_converge](#get_sdfgi_frames_to_converge)<br>
+&emsp;4.8\. [get_sdfgi_frames_to_update_light](#get_sdfgi_frames_to_update_light)<br>
+&emsp;4.9\. [get_sdfgi_ray_count](#get_sdfgi_ray_count)<br>
+&emsp;4.10\. [get_ssao_adaptive_target](#get_ssao_adaptive_target)<br>
+&emsp;4.11\. [get_ssao_blur_passes](#get_ssao_blur_passes)<br>
+&emsp;4.12\. [get_ssao_fadeout_from](#get_ssao_fadeout_from)<br>
+&emsp;4.13\. [get_ssao_fadeout_to](#get_ssao_fadeout_to)<br>
+&emsp;4.14\. [get_ssao_quality](#get_ssao_quality)<br>
+&emsp;4.15\. [get_ssil_adaptive_target](#get_ssil_adaptive_target)<br>
+&emsp;4.16\. [get_ssil_blur_passes](#get_ssil_blur_passes)<br>
+&emsp;4.17\. [get_ssil_fadeout_from](#get_ssil_fadeout_from)<br>
+&emsp;4.18\. [get_ssil_fadeout_to](#get_ssil_fadeout_to)<br>
+&emsp;4.19\. [get_ssil_quality](#get_ssil_quality)<br>
+&emsp;4.20\. [get_sss_depth_scale](#get_sss_depth_scale)<br>
+&emsp;4.21\. [get_sss_quality](#get_sss_quality)<br>
+&emsp;4.22\. [get_sss_scale](#get_sss_scale)<br>
+&emsp;4.23\. [get_unsupported_setting_names](#get_unsupported_setting_names)<br>
+&emsp;4.24\. [get_volumetric_fog_volume_depth](#get_volumetric_fog_volume_depth)<br>
+&emsp;4.25\. [get_volumetric_fog_volume_size](#get_volumetric_fog_volume_size)<br>
+&emsp;4.26\. [get_voxel_gi_quality](#get_voxel_gi_quality)<br>
+&emsp;4.27\. [is_dof_using_jitter](#is_dof_using_jitter)<br>
+&emsp;4.28\. [is_environment_ignored](#is_environment_ignored)<br>
+&emsp;4.29\. [is_fog_allowed](#is_fog_allowed)<br>
+&emsp;4.30\. [is_glow_allowed](#is_glow_allowed)<br>
+&emsp;4.31\. [is_renderer_supported](#is_renderer_supported)<br>
+&emsp;4.32\. [is_ssao_allowed](#is_ssao_allowed)<br>
+&emsp;4.33\. [is_ssao_half_size_enabled](#is_ssao_half_size_enabled)<br>
+&emsp;4.34\. [is_ssil_allowed](#is_ssil_allowed)<br>
+&emsp;4.35\. [is_ssil_half_size_enabled](#is_ssil_half_size_enabled)<br>
+&emsp;4.36\. [is_ssr_allowed](#is_ssr_allowed)<br>
+&emsp;4.37\. [is_volumetric_fog_allowed](#is_volumetric_fog_allowed)<br>
+&emsp;4.38\. [is_volumetric_fog_using_filter](#is_volumetric_fog_using_filter)<br>
+&emsp;4.39\. [set_allow_fog](#set_allow_fog)<br>
+&emsp;4.40\. [set_allow_glow](#set_allow_glow)<br>
+&emsp;4.41\. [set_allow_ssao](#set_allow_ssao)<br>
+&emsp;4.42\. [set_allow_ssil](#set_allow_ssil)<br>
+&emsp;4.43\. [set_allow_ssr](#set_allow_ssr)<br>
+&emsp;4.44\. [set_allow_volumetric_fog](#set_allow_volumetric_fog)<br>
+&emsp;4.45\. [set_brightness](#set_brightness)<br>
+&emsp;4.46\. [set_contrast](#set_contrast)<br>
+&emsp;4.47\. [set_dof_blur_quality](#set_dof_blur_quality)<br>
+&emsp;4.48\. [set_dof_bokeh_shape](#set_dof_bokeh_shape)<br>
+&emsp;4.49\. [set_dof_use_jitter](#set_dof_use_jitter)<br>
+&emsp;4.50\. [set_environment_ignored](#set_environment_ignored)<br>
+&emsp;4.51\. [set_saturation](#set_saturation)<br>
+&emsp;4.52\. [set_sdfgi_frames_to_converge](#set_sdfgi_frames_to_converge)<br>
+&emsp;4.53\. [set_sdfgi_frames_to_update_light](#set_sdfgi_frames_to_update_light)<br>
+&emsp;4.54\. [set_sdfgi_ray_count](#set_sdfgi_ray_count)<br>
+&emsp;4.55\. [set_ssao_adaptive_target](#set_ssao_adaptive_target)<br>
+&emsp;4.56\. [set_ssao_blur_passes](#set_ssao_blur_passes)<br>
+&emsp;4.57\. [set_ssao_fadeout_from](#set_ssao_fadeout_from)<br>
+&emsp;4.58\. [set_ssao_fadeout_to](#set_ssao_fadeout_to)<br>
+&emsp;4.59\. [set_ssao_half_size](#set_ssao_half_size)<br>
+&emsp;4.60\. [set_ssao_quality](#set_ssao_quality)<br>
+&emsp;4.61\. [set_ssil_adaptive_target](#set_ssil_adaptive_target)<br>
+&emsp;4.62\. [set_ssil_blur_passes](#set_ssil_blur_passes)<br>
+&emsp;4.63\. [set_ssil_fadeout_from](#set_ssil_fadeout_from)<br>
+&emsp;4.64\. [set_ssil_fadeout_to](#set_ssil_fadeout_to)<br>
+&emsp;4.65\. [set_ssil_half_size](#set_ssil_half_size)<br>
+&emsp;4.66\. [set_ssil_quality](#set_ssil_quality)<br>
+&emsp;4.67\. [set_sss_depth_scale](#set_sss_depth_scale)<br>
+&emsp;4.68\. [set_sss_quality](#set_sss_quality)<br>
+&emsp;4.69\. [set_sss_scale](#set_sss_scale)<br>
+&emsp;4.70\. [set_volumetric_fog_use_filter](#set_volumetric_fog_use_filter)<br>
+&emsp;4.71\. [set_volumetric_fog_volume_depth](#set_volumetric_fog_volume_depth)<br>
+&emsp;4.72\. [set_volumetric_fog_volume_size](#set_volumetric_fog_volume_size)<br>
+&emsp;4.73\. [set_voxel_gi_quality](#set_voxel_gi_quality)<br>
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
+
 
 `RenderEffectSettingsServer` is the settings domain `"render_effect"`. It stores two kinds of values for the player, and every value takes effect at once:
 
@@ -117,36 +119,6 @@ The settings resource is a [RenderEffectSettings](Class-RenderEffectSettings); t
 
 Values out of range are clamped with a warning (for example `ssao_adaptive_target` `0` to `1`, `volumetric_fog_volume_size` `16` to `512`, `brightness` `0.01` to `8`). An enum value out of range is replaced by the default.
 
-**GDScript**
-```gdscript
-func _ready():
-	$SsaoQuality.selected = RenderEffectSettingsServer.get_ssao_quality()
-	$Reflections.button_pressed = RenderEffectSettingsServer.is_ssr_allowed()
-	$Reflections.visible = RenderEffectSettingsServer.is_value_supported(&"allow_ssr")
-
-func _on_reflections_toggled(pressed):
-	RenderEffectSettingsServer.set_allow_ssr(pressed)
-
-func _on_brightness_value_changed(value):
-	RenderEffectSettingsServer.set_brightness(value)
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    GetNode<OptionButton>("SsaoQuality").Selected = (int)RenderEffectSettingsServer.GetSsaoQuality();
-    GetNode<CheckBox>("Reflections").ButtonPressed = RenderEffectSettingsServer.IsSsrAllowed();
-    // Methods of the base class are called through Singleton.
-    GetNode<CheckBox>("Reflections").Visible = RenderEffectSettingsServer.Singleton.IsValueSupported("allow_ssr");
-}
-
-private void OnReflectionsToggled(bool pressed)
-{
-    RenderEffectSettingsServer.SetAllowSsr(pressed);
-}
-```
-
 **Note:** In C#, the static class `RenderEffectSettingsServer` only has the methods of this class. The methods of [SettingsServer](Class-SettingsServer) are called through `RenderEffectSettingsServer.Singleton`.
 
 **C++ (GDExtension)**
@@ -159,12 +131,8 @@ effects->set_allow_ssr(false);
 effects->set_brightness(1.1);
 ```
 
-## Tutorials
-
-- [Guide: Render-Effect-Settings](Render-Effect-Settings)
-- [Guide: Settings-Servers](Settings-Servers)
-
 ## Methods
+
 
 | Version | Return | Signature |
 |---|---|---|
@@ -244,6 +212,7 @@ effects->set_brightness(1.1);
 
 ## Signals
 
+
 ### allow_fog_changed(allowed: `bool`)
 
 Emitted once when a changed [`RenderEffectSettings.allow_fog`](Class-RenderEffectSettings#allow_fog) reached the engine: by [`SettingsServer.apply()`](Class-SettingsServer#apply) (also at startup after the settings file is loaded, and after [`SettingsServer.reset_to_defaults()`](Class-SettingsServer#reset_to_defaults) in `SettingsServer.APPLY_MODE_IMMEDIATE`), [`SettingsServer.apply_with_confirmation()`](Class-SettingsServer#apply_with_confirmation), [`SettingsServer.cancel_confirmation()`](Class-SettingsServer#cancel_confirmation) (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; [`SettingsServer.value_changed`](Class-SettingsServer#value_changedname-stringname-value-variant) reports those.
@@ -285,6 +254,7 @@ Emitted once when a changed [`RenderEffectSettings.contrast`](Class-RenderEffect
 Emitted once when a changed [`RenderEffectSettings.saturation`](Class-RenderEffectSettings#saturation) reached the engine: by [`SettingsServer.apply()`](Class-SettingsServer#apply) (also at startup after the settings file is loaded, and after [`SettingsServer.reset_to_defaults()`](Class-SettingsServer#reset_to_defaults) in `SettingsServer.APPLY_MODE_IMMEDIATE`), [`SettingsServer.apply_with_confirmation()`](Class-SettingsServer#apply_with_confirmation), [`SettingsServer.cancel_confirmation()`](Class-SettingsServer#cancel_confirmation) (with the restored value) or a session override. Not emitted for pending changes in `SettingsServer.APPLY_MODE_MANUAL`; [`SettingsServer.value_changed`](Class-SettingsServer#value_changedname-stringname-value-variant) reports those.
 
 ## Method Descriptions
+
 
 ### get_brightness
 `float` **get_brightness**() const
@@ -650,3 +620,40 @@ Sets [`RenderEffectSettings.volumetric_fog_volume_size`](Class-RenderEffectSetti
 `void` **set_voxel_gi_quality**(quality: `RenderingServer.VoxelGIQuality`)
 
 Sets [`RenderEffectSettings.voxel_gi_quality`](Class-RenderEffectSettings#voxel_gi_quality). Takes effect at once in `SettingsServer.APPLY_MODE_IMMEDIATE`.
+
+## Example
+
+**GDScript**
+```gdscript
+func _ready():
+	$SsaoQuality.selected = RenderEffectSettingsServer.get_ssao_quality()
+	$Reflections.button_pressed = RenderEffectSettingsServer.is_ssr_allowed()
+	$Reflections.visible = RenderEffectSettingsServer.is_value_supported(&"allow_ssr")
+
+func _on_reflections_toggled(pressed):
+	RenderEffectSettingsServer.set_allow_ssr(pressed)
+
+func _on_brightness_value_changed(value):
+	RenderEffectSettingsServer.set_brightness(value)
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    GetNode<OptionButton>("SsaoQuality").Selected = (int)RenderEffectSettingsServer.GetSsaoQuality();
+    GetNode<CheckBox>("Reflections").ButtonPressed = RenderEffectSettingsServer.IsSsrAllowed();
+    // Methods of the base class are called through Singleton.
+    GetNode<CheckBox>("Reflections").Visible = RenderEffectSettingsServer.Singleton.IsValueSupported("allow_ssr");
+}
+
+private void OnReflectionsToggled(bool pressed)
+{
+    RenderEffectSettingsServer.SetAllowSsr(pressed);
+}
+```
+
+## Guides
+
+- [Guide: Render-Effect-Settings](Render-Effect-Settings)
+- [Guide: Settings-Servers](Settings-Servers)

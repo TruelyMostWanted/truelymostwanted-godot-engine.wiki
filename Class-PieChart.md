@@ -15,25 +15,27 @@ A chart that shows shares of a whole as a pie or as a ring.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Enumerations](#enumerations)<br>
-&emsp;6.1\. [enum SliceLabel](#enum-slicelabel)<br>
-7\. [Theme Properties](#theme-properties)<br>
-8\. [Property Descriptions](#property-descriptions)<br>
-&emsp;8.1\. [counterclockwise](#counterclockwise)<br>
-&emsp;8.2\. [inner_radius_ratio](#inner_radius_ratio)<br>
-&emsp;8.3\. [prefix](#prefix)<br>
-&emsp;8.4\. [slice_label](#slice_label)<br>
-&emsp;8.5\. [start_angle_degrees](#start_angle_degrees)<br>
-&emsp;8.6\. [suffix](#suffix)<br>
-9\. [Method Descriptions](#method-descriptions)<br>
-&emsp;9.1\. [get_slice_center](#get_slice_center)<br>
-10\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Enumerations](#enumerations)<br>
+&emsp;5.1\. [enum SliceLabel](#enum-slicelabel)<br>
+6\. [Theme Properties](#theme-properties)<br>
+7\. [Property Descriptions](#property-descriptions)<br>
+&emsp;7.1\. [counterclockwise](#counterclockwise)<br>
+&emsp;7.2\. [inner_radius_ratio](#inner_radius_ratio)<br>
+&emsp;7.3\. [prefix](#prefix)<br>
+&emsp;7.4\. [slice_label](#slice_label)<br>
+&emsp;7.5\. [start_angle_degrees](#start_angle_degrees)<br>
+&emsp;7.6\. [suffix](#suffix)<br>
+8\. [Method Descriptions](#method-descriptions)<br>
+&emsp;8.1\. [get_slice_center](#get_slice_center)<br>
+9\. [Decisions](#decisions)<br>
+10\. [Example](#example)<br>
+11\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
+
 
 - **Does:** draws one slice per series, as large as its share.
 - **Does not:** draw axes (that is [AxisChart](Class-AxisChart)), store data ([ChartSeries](Class-ChartSeries)), write something into the middle of a ring, or explain the colors ([ChartLegend](Class-ChartLegend)).
@@ -41,6 +43,7 @@ A chart that shows shares of a whole as a pie or as a ring.
 - **Data model:** [#1298](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1298), model `PieChart`
 
 ## Description
+
 
 Use `PieChart` to show parts of a whole, such as where the income came from. It works best with up to six slices. The sketches are in the mockup [#1297](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1297).
 
@@ -61,43 +64,8 @@ Use `PieChart` to show parts of a whole, such as where the income came from. It 
 
 Like every control in the scene tree, use it only on the main thread. From another thread, use `call_deferred()`. It works the same on all platforms and on the web.
 
-**GDScript**
-```gdscript
-@onready var chart: PieChart = $IncomeChart
-
-func _ready() -> void:
-	var income := {"Iron": 320, "Wood": 180, "Wheat": 90}
-	for item: String in income:
-		var slice := ChartSeries.new()
-		slice.title = item
-		slice.values = [income[item]]
-		chart.add_series(slice)
-	chart.suffix = " G"
-	chart.inner_radius_ratio = 0.6  # a ring
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    var chart = GetNode<PieChart>(path: "IncomeChart");
-    foreach ((string item, double gold) in new[] { ("Iron", 320.0), ("Wood", 180.0), ("Wheat", 90.0) })
-    {
-        var slice = new ChartSeries();
-        slice.Title = item;
-        slice.Values = new double[] { gold };
-        chart.AddSeries(series: slice);
-    }
-    chart.Suffix = " G";
-    chart.InnerRadiusRatio = 0.6;  // a ring
-}
-```
-
-## Tutorials
-
-- [Charts](Charts)
-
 ## Properties
+
 
 | Version | Type | Name |
 |---|---|---|
@@ -110,11 +78,13 @@ public override void _Ready()
 
 ## Methods
 
+
 | Version | Return | Signature |
 |---|---|---|
 | 0.4.0 | `Vector2` | [get_slice_center](#get_slice_center)(series: `ChartSeries`) const |
 
 ## Enumerations
+
 
 ### enum SliceLabel
 
@@ -128,6 +98,7 @@ public override void _Ready()
 
 ## Theme Properties
 
+
 | Version | Type | Name | Description |
 |---|---|---|---|
 | 0.4.0 | `Color` | marker_color = as token `surface` | Markers inside the slices. Token of [#938](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/938): `surface`. |
@@ -135,6 +106,7 @@ public override void _Ready()
 | 0.4.0 | `int` | slice_separation = `2` | Space between two slices in pixels. A negative number counts as 0. |
 
 ## Property Descriptions
+
 
 ### counterclockwise
 `bool` **counterclockwise** = `false`
@@ -180,12 +152,14 @@ Text after every value, such as `" G"`. Write the space yourself. No input is in
 
 ## Method Descriptions
 
+
 ### get_slice_center
 `Vector2` **get_slice_center**(series: `ChartSeries`) const
 
 Returns the middle of a slice in the control, in pixels. In a ring, it is the middle of the band. Use it to draw an icon on it. If the series has no slice, it is the middle of the circle, without an error. On invalid input: `null`, or a series the chart does not have, gives an error in the console and `Vector2(0, 0)`.
 
 ## Decisions
+
 
 | Question | Decision | Example |
 |---|---|---|
@@ -194,3 +168,41 @@ Returns the middle of a slice in the control, in pixels. In a ring, it is the mi
 | Why is a ring no class of its own? | It is a pie with a hole. (decided by the agent, 2026-12-20) | `chart.inner_radius_ratio = 0.6` |
 | Why do the texts stand outside? | They are readable on every color, and fit a thin ring. (decided by the agent, 2026-12-20) | `33%` has the color of all labels. |
 | Why can the shares add up to 99%? | Each one is rounded by itself. The tooltip shows the exact value. (decided by the agent, 2026-12-20) | Three equal slices: 33%, 33%, 33%. |
+
+## Example
+
+**GDScript**
+```gdscript
+@onready var chart: PieChart = $IncomeChart
+
+func _ready() -> void:
+	var income := {"Iron": 320, "Wood": 180, "Wheat": 90}
+	for item: String in income:
+		var slice := ChartSeries.new()
+		slice.title = item
+		slice.values = [income[item]]
+		chart.add_series(slice)
+	chart.suffix = " G"
+	chart.inner_radius_ratio = 0.6  # a ring
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    var chart = GetNode<PieChart>(path: "IncomeChart");
+    foreach ((string item, double gold) in new[] { ("Iron", 320.0), ("Wood", 180.0), ("Wheat", 90.0) })
+    {
+        var slice = new ChartSeries();
+        slice.Title = item;
+        slice.Values = new double[] { gold };
+        chart.AddSeries(series: slice);
+    }
+    chart.Suffix = " G";
+    chart.InnerRadiusRatio = 0.6;  // a ring
+}
+```
+
+## Guides
+
+- [Charts](Charts)

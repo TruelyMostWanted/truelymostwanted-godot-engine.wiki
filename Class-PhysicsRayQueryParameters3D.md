@@ -15,22 +15,31 @@ Provides parameters for `PhysicsDirectSpaceState3D.intersect_ray()`. This page l
 
 1\. [Description](#description)<br>
 2\. [Properties](#properties)<br>
-3\. [Property descriptions](#property-descriptions)<br>
-4\. [Measurements](#measurements)
+3\. [Property Descriptions](#property-descriptions)<br>
+4\. [Measurements](#measurements)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
+
 `PhysicsDirectSpaceState3D.intersect_rays_into()` takes the mask, the shared `exclude` set and the flags (`collide_with_areas`, `collide_with_bodies`, `hit_from_inside`, `hit_back_faces` where they exist) from this object. Guide: [[Physics-Intersect-Rays]]. Related: [[Class-PhysicsDirectSpaceState3D]].
 
 ## Properties
+
 | Version | Type | Name | Note |
 |---|---|---|---|
 | Godot | Vector3 | from | Ignored by `intersect_rays_into()` |
 | Godot | Vector3 | to | Ignored by `intersect_rays_into()` |
 
-## Property descriptions
+## Property Descriptions
+
 - **from**: starting point of the ray in global coordinates. Ignored by `PhysicsDirectSpaceState3D.intersect_rays_into()`, which takes its rays from two arrays.
 - **to**: ending point of the ray in global coordinates. Ignored by `PhysicsDirectSpaceState3D.intersect_rays_into()`, which takes its rays from two arrays.
 
 ## Measurements
+
 No timings of its own; see the [Measurements of Physics-Intersect-Rays](Physics-Intersect-Rays#measurements).
+
+## Guides
+
+- No guide yet.

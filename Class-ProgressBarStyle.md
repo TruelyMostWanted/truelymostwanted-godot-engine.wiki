@@ -14,48 +14,28 @@ The shared look of world-space bars drawn by [ProgressBarServer](Class-ProgressB
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Enumerations](#enumerations)<br>
-&emsp;4.1\. [enum FollowMode](#enum-followmode)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [background](#background)<br>
-&emsp;5.2\. [fill](#fill)<br>
-&emsp;5.3\. [fill_mode](#fill_mode)<br>
-&emsp;5.4\. [follow_mode](#follow_mode)<br>
-&emsp;5.5\. [hide_when_empty](#hide_when_empty)<br>
-&emsp;5.6\. [hide_when_full](#hide_when_full)<br>
-&emsp;5.7\. [offset](#offset)<br>
-&emsp;5.8\. [size](#size)
+2\. [Properties](#properties)<br>
+3\. [Enumerations](#enumerations)<br>
+&emsp;3.1\. [enum FollowMode](#enum-followmode)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [background](#background)<br>
+&emsp;4.2\. [fill](#fill)<br>
+&emsp;4.3\. [fill_mode](#fill_mode)<br>
+&emsp;4.4\. [follow_mode](#follow_mode)<br>
+&emsp;4.5\. [hide_when_empty](#hide_when_empty)<br>
+&emsp;4.6\. [hide_when_full](#hide_when_full)<br>
+&emsp;4.7\. [offset](#offset)<br>
+&emsp;4.8\. [size](#size)<br>
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
+
 Describes size, position, [StyleBox](https://docs.godotengine.org/en/stable/classes/class_stylebox.html)es, fill direction and follow behavior of bars created with [`ProgressBarServer.bar_create()`](Class-ProgressBarServer#bar_create). Many bars share one style; changing the style (or one of its [StyleBox](https://docs.godotengine.org/en/stable/classes/class_stylebox.html)es) emits `Resource.changed` and redraws every bar that uses it.
 
 Save a style as a `.tres` file to edit it in the Inspector and share it between unit types.
-
-**GDScript**
-```gdscript
-var style = ProgressBarStyle.new()
-style.size = Vector2(40, 5)
-style.offset = Vector2(0, -32)
-var fill = StyleBoxFlat.new()
-fill.bg_color = Color.GREEN
-style.fill = fill
-style.follow_mode = ProgressBarStyle.FOLLOW_MODE_POSITION_ONLY
-```
-
-**C#**
-```csharp
-var style = new ProgressBarStyle();
-style.Size = new Vector2(40, 5);
-style.Offset = new Vector2(0, -32);
-var fill = new StyleBoxFlat();
-fill.BgColor = Colors.Green;
-style.Fill = fill;
-style.FollowMode = ProgressBarStyle.FollowModeEnum.PositionOnly;
-```
 
 **C++ (GDExtension)**
 ```cpp
@@ -70,11 +50,8 @@ style->set_fill(fill);
 style->set_follow_mode(ProgressBarStyle::FOLLOW_MODE_POSITION_ONLY);
 ```
 
-## Tutorials
-
-- [Guide: World-Space Progress Bars](World-Space-Progress-Bars)
-
 ## Properties
+
 
 | Version | Type | Name | Default |
 |---|---|---|---|
@@ -89,6 +66,7 @@ style->set_follow_mode(ProgressBarStyle::FOLLOW_MODE_POSITION_ONLY);
 
 ## Enumerations
 
+
 ### enum FollowMode
 
 | Version | Constant | Value | Description |
@@ -98,6 +76,7 @@ style->set_follow_mode(ProgressBarStyle::FOLLOW_MODE_POSITION_ONLY);
 | 0.1.0 | `FOLLOW_MODE_MAX` | 2 | Represents the size of the `FollowMode` enum. |
 
 ## Property Descriptions
+
 
 ### background
 `StyleBox` **background**
@@ -154,3 +133,31 @@ The center of the bar in the parent's local space (for example above the unit). 
 - `Vector2 get_size()`
 
 The size of the bar in pixels, in the parent's local space.
+
+## Example
+
+**GDScript**
+```gdscript
+var style = ProgressBarStyle.new()
+style.size = Vector2(40, 5)
+style.offset = Vector2(0, -32)
+var fill = StyleBoxFlat.new()
+fill.bg_color = Color.GREEN
+style.fill = fill
+style.follow_mode = ProgressBarStyle.FOLLOW_MODE_POSITION_ONLY
+```
+
+**C#**
+```csharp
+var style = new ProgressBarStyle();
+style.Size = new Vector2(40, 5);
+style.Offset = new Vector2(0, -32);
+var fill = new StyleBoxFlat();
+fill.BgColor = Colors.Green;
+style.Fill = fill;
+style.FollowMode = ProgressBarStyle.FollowModeEnum.PositionOnly;
+```
+
+## Guides
+
+- [Guide: World-Space Progress Bars](World-Space-Progress-Bars)

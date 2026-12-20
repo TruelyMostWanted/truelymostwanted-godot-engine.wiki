@@ -15,17 +15,24 @@ Draws everything that is visible, with or without nodes. This page lists only wh
 
 1\. [Decisions](#decisions)<br>
 &emsp;1.1\. [Why does a forgotten end not draw here?](#why-does-a-forgotten-end-not-draw-here)<br>
-2\. [Planned Changes](#planned-changes)<br>
-&emsp;2.1\. [Version 0.4.0](#version-040)
+2\. [Guides](#guides)<br>
+3\. [Planned Changes](#planned-changes)<br>
+&emsp;3.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
 
 ## Decisions
+
 
 ### Why does a forgotten end not draw here?
 
 The server does not know when I am done. A node knows it, because `_draw()` ends.
 
+## Guides
+
+- No guide yet.
+
 ## Planned Changes
+
 
 ### Version 0.4.0
 

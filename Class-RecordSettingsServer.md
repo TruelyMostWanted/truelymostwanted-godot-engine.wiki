@@ -14,79 +14,35 @@ A [SettingsServer](Class-SettingsServer) whose settings are a list of records, s
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Method Descriptions](#method-descriptions)<br>
-&emsp;4.1\. [_get_record_key](#_get_record_key)<br>
-&emsp;4.2\. [_get_records_property](#_get_records_property)<br>
-&emsp;4.3\. [_validate_record_value](#_validate_record_value)<br>
-&emsp;4.4\. [add_record](#add_record)<br>
-&emsp;4.5\. [clear_records](#clear_records)<br>
-&emsp;4.6\. [find_record](#find_record)<br>
-&emsp;4.7\. [get_records](#get_records)<br>
-&emsp;4.8\. [get_record](#get_record)<br>
-&emsp;4.9\. [get_record_count](#get_record_count)<br>
-&emsp;4.10\. [get_record_key](#get_record_key)<br>
-&emsp;4.11\. [get_record_value](#get_record_value)<br>
-&emsp;4.12\. [get_records_property](#get_records_property)<br>
-&emsp;4.13\. [move_record](#move_record)<br>
-&emsp;4.14\. [remove_record](#remove_record)<br>
-&emsp;4.15\. [set_record_value](#set_record_value)
+2\. [Methods](#methods)<br>
+3\. [Method Descriptions](#method-descriptions)<br>
+&emsp;3.1\. [_get_record_key](#_get_record_key)<br>
+&emsp;3.2\. [_get_records_property](#_get_records_property)<br>
+&emsp;3.3\. [_validate_record_value](#_validate_record_value)<br>
+&emsp;3.4\. [add_record](#add_record)<br>
+&emsp;3.5\. [clear_records](#clear_records)<br>
+&emsp;3.6\. [find_record](#find_record)<br>
+&emsp;3.7\. [get_records](#get_records)<br>
+&emsp;3.8\. [get_record](#get_record)<br>
+&emsp;3.9\. [get_record_count](#get_record_count)<br>
+&emsp;3.10\. [get_record_key](#get_record_key)<br>
+&emsp;3.11\. [get_record_value](#get_record_value)<br>
+&emsp;3.12\. [get_records_property](#get_records_property)<br>
+&emsp;3.13\. [move_record](#move_record)<br>
+&emsp;3.14\. [remove_record](#remove_record)<br>
+&emsp;3.15\. [set_record_value](#set_record_value)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
+
 
 A `RecordSettingsServer` is a [SettingsServer](Class-SettingsServer) whose settings resource holds a list of record resources in one typed [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) property, for example the buses of an audio layout or the personas of a game. The records are found by their index or by the value of a key property (see `_get_record_key()`).
 
 Every change of the list or of a record emits [`SettingsServer.value_changed`](Class-SettingsServer#value_changedname-stringname-value-variant) for the list property and, in `SettingsServer.APPLY_MODE_IMMEDIATE`, applies the settings. The list property is the name that [`SettingsServer.get_dirty_setting_names()`](Class-SettingsServer#get_dirty_setting_names) and [`SettingsServer.applied`](Class-SettingsServer#appliednames-packedstringarray) report.
 
 A list domain can be stored as CSV (`ProjectSettings.settings/general/default_format`, or the format of the domain group `settings/<domain>/`, set to `ResourceTextSerializer.FORMAT_CSV`) if its settings resource has exactly one typed array of resources with simple properties (see `ResourceTextSerializer.can_serialize()` with `ResourceTextSerializer.FORMAT_CSV`). The file then has one row per record. If the domain does not fit, INI is used and a warning is printed once.
-
-**GDScript**
-```gdscript
-# voices_settings.gd, listed in settings/general/custom_servers.
-extends RecordSettingsServer
-
-func _get_domain() -> StringName:
-	return &"voices"
-
-func _get_record_key() -> StringName:
-	return &"voice_name"
-
-func _create_settings() -> Resource:
-	return VoiceList.new() # A Resource with "@export var records: Array[VoiceRecord]".
-
-# Anywhere in the game:
-func add_voice():
-	var voices = SettingsServerManager.get_server(&"voices")
-	var record = VoiceRecord.new()
-	record.voice_name = "guard"
-	voices.add_record(record)
-
-	var index = voices.find_record("guard")
-	voices.set_record_value(index, "pitch", 0.8)
-```
-
-**C#**
-```csharp
-// VoicesSettings.cs, listed in settings/general/custom_servers.
-public partial class VoicesSettings : RecordSettingsServer
-{
-    public override StringName _GetDomain() => "voices";
-
-    public override StringName GetRecordKey() => "voice_name";
-
-    public override Resource _CreateSettings() => new VoiceList();
-}
-
-// Anywhere in the game:
-var voices = (RecordSettingsServer)SettingsServerManager.GetServer("voices");
-var record = new VoiceRecord { VoiceName = "guard" };
-voices.AddRecord(record);
-
-int index = voices.FindRecord("guard");
-voices.SetRecordValue(index, "pitch", 0.8f);
-```
 
 **C++ (GDExtension)**
 ```cpp
@@ -120,11 +76,8 @@ voices->add_record(record);
 voices->set_record_value(voices->find_record("guard"), "pitch", 0.8);
 ```
 
-## Tutorials
-
-- [Guide: Settings-Servers](Settings-Servers)
-
 ## Methods
+
 
 | Version | Return | Signature |
 |---|---|---|
@@ -145,6 +98,7 @@ voices->set_record_value(voices->find_record("guard"), "pitch", 0.8);
 | 0.3.0 | `void` | [set_record_value](#set_record_value)(index: `int`, name: `StringName`, value: `Variant`) |
 
 ## Method Descriptions
+
 
 ### _get_record_key
 `StringName` **_get_record_key**() virtual const
@@ -222,3 +176,58 @@ Removes the record at `index`. Reports an error if `index` is out of range.
 Sets the property `name` of the record at `index`. The value is validated like a single value: a `float` is snapped to the step of its range hint or to `0.001` (see [`SettingsServer.snap_float()`](Class-SettingsServer#snap_float)), a number is clamped to the range hint of the record's property (`PROPERTY_HINT_RANGE`), a value that is not one of its enum values (`PROPERTY_HINT_ENUM`) is rejected with an error and the current value is kept, then `_validate_record_value()` is called and a `float` it returns is snapped again. Does nothing if the valid value does not change. Reports an error if `index` is out of range or the record has no such property. Emits [`SettingsServer.value_changed`](Class-SettingsServer#value_changedname-stringname-value-variant) for the list property.
 
 Record values in a hand-edited settings file are validated the same way when it is loaded.
+
+## Example
+
+**GDScript**
+```gdscript
+# voices_settings.gd, listed in settings/general/custom_servers.
+extends RecordSettingsServer
+
+func _get_domain() -> StringName:
+	return &"voices"
+
+func _get_record_key() -> StringName:
+	return &"voice_name"
+
+func _create_settings() -> Resource:
+	return VoiceList.new() # A Resource with "@export var records: Array[VoiceRecord]".
+
+# Anywhere in the game:
+func add_voice():
+	var voices = SettingsServerManager.get_server(&"voices")
+	var record = VoiceRecord.new()
+	record.voice_name = "guard"
+	voices.add_record(record)
+
+	var index = voices.find_record("guard")
+	voices.set_record_value(index, "pitch", 0.8)
+```
+
+**C#**
+```csharp
+// VoicesSettings.cs, listed in settings/general/custom_servers.
+public partial class VoicesSettings : RecordSettingsServer
+{
+    public override StringName _GetDomain() => "voices";
+
+    public override StringName GetRecordKey() => "voice_name";
+
+    public override Resource _CreateSettings() => new VoiceList();
+}
+
+// Anywhere in the game:
+var voices = (RecordSettingsServer)SettingsServerManager.GetServer("voices");
+var record = new VoiceRecord { VoiceName = "guard" };
+voices.AddRecord(record);
+
+int index = voices.FindRecord("guard");
+voices.SetRecordValue(index, "pitch", 0.8f);
+```
+
+## Guides
+
+- [Guide: Settings-Servers](Settings-Servers)
+- [Audio Bus Settings](Audio-Bus-Settings)
+- [Input Map Settings](Input-Map-Settings)
+- [TTS Persona Settings](TTS-Persona-Settings)

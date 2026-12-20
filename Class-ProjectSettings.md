@@ -12,14 +12,20 @@ The settings of a project. This page lists only what this engine adds for unit t
 <!-- toc -->
 **Contents**
 
-1\. [Planned changes](#planned-changes)<br>
-&emsp;1.1\. [debug/tests/timeout](#debugteststimeout)<br>
-&emsp;1.2\. [Start parameters](#start-parameters)<br>
-&emsp;1.3\. [Decisions](#decisions)<br>
-&emsp;1.4\. [Global classes in runs without the editor](#global-classes-in-runs-without-the-editor)
+1\. [Guides](#guides)<br>
+2\. [Planned Changes](#planned-changes)<br>
+&emsp;2.1\. [debug/tests/timeout](#debugteststimeout)<br>
+&emsp;2.2\. [Start parameters](#start-parameters)<br>
+&emsp;2.3\. [Decisions](#decisions)<br>
+&emsp;2.4\. [Global classes in runs without the editor](#global-classes-in-runs-without-the-editor)
 <!-- /toc -->
 
-## Planned changes
+## Guides
+
+- No guide yet.
+
+## Planned Changes
+
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
