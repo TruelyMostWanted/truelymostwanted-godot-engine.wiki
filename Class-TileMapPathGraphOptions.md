@@ -14,19 +14,20 @@ Settings of a [TileMapPathGraph](Class-TileMapPathGraph): neighbors, corner cutt
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Enumerations](#enumerations)<br>
-&emsp;4.1\. [enum NeighborMode](#enum-neighbormode)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [auto_update](#auto_update)<br>
-&emsp;5.2\. [blocked_data_layer](#blocked_data_layer)<br>
-&emsp;5.3\. [cost_data_layer](#cost_data_layer)<br>
-&emsp;5.4\. [default_cost](#default_cost)<br>
-&emsp;5.5\. [diagonal_mode](#diagonal_mode)<br>
-&emsp;5.6\. [empty_cells_blocked](#empty_cells_blocked)<br>
-&emsp;5.7\. [neighbor_mode](#neighbor_mode)<br>
-&emsp;5.8\. [neighbors_data_layer](#neighbors_data_layer)
+2\. [Properties](#properties)<br>
+3\. [Enumerations](#enumerations)<br>
+&emsp;3.1\. [enum NeighborMode](#enum-neighbormode)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [auto_update](#auto_update)<br>
+&emsp;4.2\. [blocked_data_layer](#blocked_data_layer)<br>
+&emsp;4.3\. [cost_data_layer](#cost_data_layer)<br>
+&emsp;4.4\. [default_cost](#default_cost)<br>
+&emsp;4.5\. [diagonal_mode](#diagonal_mode)<br>
+&emsp;4.6\. [empty_cells_blocked](#empty_cells_blocked)<br>
+&emsp;4.7\. [neighbor_mode](#neighbor_mode)<br>
+&emsp;4.8\. [neighbors_data_layer](#neighbors_data_layer)<br>
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -35,39 +36,7 @@ Describes how a [TileMapPathGraph](Class-TileMapPathGraph) turns the cells of a 
 
 Costs and blocked cells come from custom data layers of the [TileSet](Class-TileSet), given by name. Paint them in the TileSet editor: add a custom data layer of type `bool` (for example `"blocked"`) and one of type `float` (for example `"cost"`), then set the values per tile. An `int` custom data layer (`neighbors_data_layer`) holds the exits of a tile as a neighbor mask.
 
-**GDScript**
-```gdscript
-var options = TileMapPathGraphOptions.new()
-options.neighbor_mode = TileMapPathGraphOptions.NEIGHBOR_MODE_SIDES_AND_CORNERS
-options.blocked_data_layer = "blocked"
-options.cost_data_layer = "cost"
-var graph = TileMapPathGraph.create($Ground, options)
-```
-
-**C#**
-```csharp
-var options = new TileMapPathGraphOptions();
-options.NeighborMode = TileMapPathGraphOptions.NeighborModeEnum.SidesAndCorners;
-options.BlockedDataLayer = "blocked";
-options.CostDataLayer = "cost";
-var graph = TileMapPathGraph.Create(GetNode<TileMapLayer>("Ground"), options);
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<TileMapPathGraphOptions> options;
-options.instantiate();
-options->set_neighbor_mode(TileMapPathGraphOptions::NEIGHBOR_MODE_SIDES_AND_CORNERS);
-options->set_blocked_data_layer("blocked");
-options->set_cost_data_layer("cost");
-Ref<TileMapPathGraph> graph = TileMapPathGraph::create(ground, options);
-```
-
 Changes take effect at the next [`TileMapPathGraph.update_all()`](Class-TileMapPathGraph#update_all).
-
-## Tutorials
-
-- [Guide: Tile Map Pathfinding](Tile-Map-Pathfinding)
 
 ## Properties
 
@@ -184,3 +153,37 @@ Ref<TileMapPathGraphOptions> options;
 options.instantiate();
 options->set_neighbors_data_layer("exits");
 ```
+
+## Example
+
+**GDScript**
+```gdscript
+var options = TileMapPathGraphOptions.new()
+options.neighbor_mode = TileMapPathGraphOptions.NEIGHBOR_MODE_SIDES_AND_CORNERS
+options.blocked_data_layer = "blocked"
+options.cost_data_layer = "cost"
+var graph = TileMapPathGraph.create($Ground, options)
+```
+
+**C#**
+```csharp
+var options = new TileMapPathGraphOptions();
+options.NeighborMode = TileMapPathGraphOptions.NeighborModeEnum.SidesAndCorners;
+options.BlockedDataLayer = "blocked";
+options.CostDataLayer = "cost";
+var graph = TileMapPathGraph.Create(GetNode<TileMapLayer>("Ground"), options);
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<TileMapPathGraphOptions> options;
+options.instantiate();
+options->set_neighbor_mode(TileMapPathGraphOptions::NEIGHBOR_MODE_SIDES_AND_CORNERS);
+options->set_blocked_data_layer("blocked");
+options->set_cost_data_layer("cost");
+Ref<TileMapPathGraph> graph = TileMapPathGraph::create(ground, options);
+```
+
+## Guides
+
+- [Guide: Tile Map Pathfinding](Tile-Map-Pathfinding)

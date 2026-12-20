@@ -65,7 +65,9 @@ One duration, such as 4 hours or 2.4 ms.
 &emsp;9.8\. [Can I set a part to a negative number?](#can-i-set-a-part-to-a-negative-number)<br>
 &emsp;9.9\. [What happens with a duration of another object?](#what-happens-with-a-duration-of-another-object)<br>
 &emsp;9.10\. [What happens with an invalid number?](#what-happens-with-an-invalid-number)<br>
-&emsp;9.11\. [How does a text become a duration again?](#how-does-a-text-become-a-duration-again)
+&emsp;9.11\. [How does a text become a duration again?](#how-does-a-text-become-a-duration-again)<br>
+10\. [Example](#example)<br>
+11\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -90,30 +92,6 @@ A `float` is rounded to the nearest microsecond, a half away from zero: `from_mi
 `typeof(wait_time)` gives `TYPE_TIME_SPAN`, in C# `Variant.Type.TimeSpan`. `type_string()` gives `"TimeSpan"`. Use the name, not its number: the number can change with a new Godot version.
 
 Two durations of the same length are the same key in a `Dictionary`, and `in` finds them in an `Array`. `wait_time == null` is `false`, without an error. In an `if`, a duration of zero counts as `false`, every other one as `true`.
-
-**GDScript**
-```gdscript
-@export var wait_time := TimeSpan.from_hours(4)
-
-func _ready() -> void:
-	var longer := wait_time + TimeSpan(0, 1, 30, 0, 0)
-	print(longer)                # 05:30:00
-	print(longer.minutes)        # 30
-	print(longer.total_minutes)  # 330.0
-```
-
-**C#**
-```csharp
-[Export] public Godot.TimeSpan WaitTime { get; set; } = Godot.TimeSpan.FromHours(hours: 4);
-
-public override void _Ready()
-{
-    Godot.TimeSpan longer = WaitTime + new Godot.TimeSpan(days: 0, hours: 1, minutes: 30, seconds: 0, milliseconds: 0);
-    GD.Print(longer);               // 05:30:00
-    GD.Print(longer.Minutes);       // 30
-    GD.Print(longer.TotalMinutes);  // 330
-}
-```
 
 ## Constructors
 
@@ -513,3 +491,33 @@ With `from_text()`, the way back from `to_text()`. Scene files do not need it: t
 var text := chest.wait_time.to_text()  # "04:00:00"
 chest.wait_time = TimeSpan.from_text(text)
 ```
+
+## Example
+
+**GDScript**
+```gdscript
+@export var wait_time := TimeSpan.from_hours(4)
+
+func _ready() -> void:
+	var longer := wait_time + TimeSpan(0, 1, 30, 0, 0)
+	print(longer)                # 05:30:00
+	print(longer.minutes)        # 30
+	print(longer.total_minutes)  # 330.0
+```
+
+**C#**
+```csharp
+[Export] public Godot.TimeSpan WaitTime { get; set; } = Godot.TimeSpan.FromHours(hours: 4);
+
+public override void _Ready()
+{
+    Godot.TimeSpan longer = WaitTime + new Godot.TimeSpan(days: 0, hours: 1, minutes: 30, seconds: 0, milliseconds: 0);
+    GD.Print(longer);               // 05:30:00
+    GD.Print(longer.Minutes);       // 30
+    GD.Print(longer.TotalMinutes);  // 330
+}
+```
+
+## Guides
+
+- No guide yet.

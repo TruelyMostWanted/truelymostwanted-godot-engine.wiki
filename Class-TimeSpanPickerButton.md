@@ -15,25 +15,26 @@ A button that shows a duration and opens a [TimeSpanPicker](Class-TimeSpanPicker
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Signals](#signals)<br>
-&emsp;6.1\. [popup_closed()](#popup_closed)<br>
-&emsp;6.2\. [value_changed(value: `TimeSpan`)](#value_changedvalue-timespan)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [days_visible](#days_visible)<br>
-&emsp;7.2\. [hours_visible](#hours_visible)<br>
-&emsp;7.3\. [max_value](#max_value)<br>
-&emsp;7.4\. [milliseconds_visible](#milliseconds_visible)<br>
-&emsp;7.5\. [min_value](#min_value)<br>
-&emsp;7.6\. [minutes_visible](#minutes_visible)<br>
-&emsp;7.7\. [seconds_visible](#seconds_visible)<br>
-&emsp;7.8\. [value](#value)<br>
-8\. [Method Descriptions](#method-descriptions)<br>
-&emsp;8.1\. [get_picker](#get_picker)<br>
-&emsp;8.2\. [get_popup](#get_popup)<br>
-9\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [popup_closed()](#popup_closed)<br>
+&emsp;5.2\. [value_changed(value: `TimeSpan`)](#value_changedvalue-timespan)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [days_visible](#days_visible)<br>
+&emsp;6.2\. [hours_visible](#hours_visible)<br>
+&emsp;6.3\. [max_value](#max_value)<br>
+&emsp;6.4\. [milliseconds_visible](#milliseconds_visible)<br>
+&emsp;6.5\. [min_value](#min_value)<br>
+&emsp;6.6\. [minutes_visible](#minutes_visible)<br>
+&emsp;6.7\. [seconds_visible](#seconds_visible)<br>
+&emsp;6.8\. [value](#value)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [get_picker](#get_picker)<br>
+&emsp;7.2\. [get_popup](#get_popup)<br>
+8\. [Decisions](#decisions)<br>
+9\. [Example](#example)<br>
+10\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -55,43 +56,6 @@ Use `TimeSpanPickerButton` where five number fields take too much room, such as 
 - **Switch off:** `disabled`, as with every button.
 
 Like every control in the scene tree, use it only on the main thread. From another thread, use `call_deferred()`. It works the same on all platforms and on the web.
-
-**GDScript**
-```gdscript
-@onready var button: TimeSpanPickerButton = $TimeSpanPickerButton
-
-func _ready() -> void:
-	button.max_value = TimeSpan.from_hours(2)
-	button.value = TimeSpan.from_minutes(25)
-	button.days_visible = false
-	button.milliseconds_visible = false
-	button.value_changed.connect(_on_button_value_changed)
-
-func _on_button_value_changed(value: TimeSpan) -> void:
-	print(value)  # 00:26:00 after one click on the up arrow of the minutes
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    var button = GetNode<TimeSpanPickerButton>(path: "TimeSpanPickerButton");
-    button.MaxValue = Godot.TimeSpan.FromHours(hours: 2);
-    button.Value = Godot.TimeSpan.FromMinutes(minutes: 25);
-    button.DaysVisible = false;
-    button.MillisecondsVisible = false;
-    button.ValueChanged += OnButtonValueChanged;
-}
-
-private void OnButtonValueChanged(Godot.TimeSpan value)
-{
-    GD.Print(value);  // 00:26:00 after one click on the up arrow of the minutes
-}
-```
-
-## Tutorials
-
-- [Durations](Durations)
 
 ## Properties
 
@@ -205,3 +169,42 @@ Returns the popup, for example to close it with `get_popup().hide()`, which keep
 | When does the game get the duration? (question 5 of #980) | On every step, as with `ColorPickerButton`. `popup_closed` tells the end. (decided by the agent, 2026-12-19) | Save in `popup_closed`. |
 | How does a player with a gamepad finish? | A closes and keeps, B closes and takes back. So A does not start a change here, the number can be changed at once. (decided by the agent, 2026-12-19) | A, Up, Up, A: two minutes more. |
 | Is there a signal when the picker is created, as `picker_created`? | No. `get_picker()` creates it when you need it. (decided by the agent, 2026-12-19) | `button.get_picker().theme = my_theme` |
+
+## Example
+
+**GDScript**
+```gdscript
+@onready var button: TimeSpanPickerButton = $TimeSpanPickerButton
+
+func _ready() -> void:
+	button.max_value = TimeSpan.from_hours(2)
+	button.value = TimeSpan.from_minutes(25)
+	button.days_visible = false
+	button.milliseconds_visible = false
+	button.value_changed.connect(_on_button_value_changed)
+
+func _on_button_value_changed(value: TimeSpan) -> void:
+	print(value)  # 00:26:00 after one click on the up arrow of the minutes
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    var button = GetNode<TimeSpanPickerButton>(path: "TimeSpanPickerButton");
+    button.MaxValue = Godot.TimeSpan.FromHours(hours: 2);
+    button.Value = Godot.TimeSpan.FromMinutes(minutes: 25);
+    button.DaysVisible = false;
+    button.MillisecondsVisible = false;
+    button.ValueChanged += OnButtonValueChanged;
+}
+
+private void OnButtonValueChanged(Godot.TimeSpan value)
+{
+    GD.Print(value);  // 00:26:00 after one click on the up arrow of the minutes
+}
+```
+
+## Guides
+
+- [Durations](Durations)

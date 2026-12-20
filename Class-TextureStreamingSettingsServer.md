@@ -14,22 +14,23 @@ Settings server for texture streaming: on or off, VRAM budget and mip levels.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Method Descriptions](#method-descriptions)<br>
-&emsp;4.1\. [get_max_lod](#get_max_lod)<br>
-&emsp;4.2\. [get_memory_budget_bytes_used](#get_memory_budget_bytes_used)<br>
-&emsp;4.3\. [get_memory_budget_mb](#get_memory_budget_mb)<br>
-&emsp;4.4\. [get_min_lod](#get_min_lod)<br>
-&emsp;4.5\. [get_unsupported_setting_names](#get_unsupported_setting_names)<br>
-&emsp;4.6\. [is_enabled](#is_enabled)<br>
-&emsp;4.7\. [is_memory_budget_enabled](#is_memory_budget_enabled)<br>
-&emsp;4.8\. [is_renderer_supported](#is_renderer_supported)<br>
-&emsp;4.9\. [set_enabled](#set_enabled)<br>
-&emsp;4.10\. [set_max_lod](#set_max_lod)<br>
-&emsp;4.11\. [set_memory_budget_enabled](#set_memory_budget_enabled)<br>
-&emsp;4.12\. [set_memory_budget_mb](#set_memory_budget_mb)<br>
-&emsp;4.13\. [set_min_lod](#set_min_lod)
+2\. [Methods](#methods)<br>
+3\. [Method Descriptions](#method-descriptions)<br>
+&emsp;3.1\. [get_max_lod](#get_max_lod)<br>
+&emsp;3.2\. [get_memory_budget_bytes_used](#get_memory_budget_bytes_used)<br>
+&emsp;3.3\. [get_memory_budget_mb](#get_memory_budget_mb)<br>
+&emsp;3.4\. [get_min_lod](#get_min_lod)<br>
+&emsp;3.5\. [get_unsupported_setting_names](#get_unsupported_setting_names)<br>
+&emsp;3.6\. [is_enabled](#is_enabled)<br>
+&emsp;3.7\. [is_memory_budget_enabled](#is_memory_budget_enabled)<br>
+&emsp;3.8\. [is_renderer_supported](#is_renderer_supported)<br>
+&emsp;3.9\. [set_enabled](#set_enabled)<br>
+&emsp;3.10\. [set_max_lod](#set_max_lod)<br>
+&emsp;3.11\. [set_memory_budget_enabled](#set_memory_budget_enabled)<br>
+&emsp;3.12\. [set_memory_budget_mb](#set_memory_budget_mb)<br>
+&emsp;3.13\. [set_min_lod](#set_min_lod)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -44,34 +45,6 @@ The defaults are the project settings `rendering/textures/streaming/enabled`, `m
 
 Values out of range are clamped with a warning: `memory_budget_mb` `0` to `65535`, `min_lod` and `max_lod` `0` to `13`.
 
-**GDScript**
-```gdscript
-func _ready():
-	if not Engine.has_singleton("TextureStreamingSettingsServer"):
-		$Streaming.hide() # Built without the texture_streaming module (Web).
-		return
-	var streaming = Engine.get_singleton("TextureStreamingSettingsServer")
-	$Streaming/Budget.value = streaming.get_memory_budget_mb()
-	streaming.restart_required.connect(func(_names): $RestartHint.show())
-
-func _on_budget_value_changed(value):
-	Engine.get_singleton("TextureStreamingSettingsServer").set_memory_budget_mb(int(value))
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    if (!Engine.HasSingleton("TextureStreamingSettingsServer"))
-    {
-        GetNode<Control>("Streaming").Hide(); // Built without the texture_streaming module (Web).
-        return;
-    }
-    GodotObject streaming = Engine.GetSingleton("TextureStreamingSettingsServer");
-    GetNode<SpinBox>("Streaming/Budget").Value = streaming.Call("get_memory_budget_mb").AsInt32();
-}
-```
-
 **Note:** Because the class is missing in some builds, code that must run in every build reaches it through [`Engine.get_singleton()`](https://docs.godotengine.org/en/latest/classes/class_engine.html#class-engine-method-get-singleton) and `Object.call()`, as above. In builds with the module, C# also has the static class `TextureStreamingSettingsServer`.
 
 **C++ (GDExtension)**
@@ -85,11 +58,6 @@ if (engine->has_singleton("TextureStreamingSettingsServer")) {
 	streaming->call("set_memory_budget_mb", 512);
 }
 ```
-
-## Tutorials
-
-- [Guide: Texture-Settings](Texture-Settings)
-- [Guide: Settings-Servers](Settings-Servers)
 
 ## Methods
 
@@ -175,3 +143,39 @@ Sets the memory budget in MiB (setting `"memory_budget_mb"`). See [`TextureStrea
 `void` **set_min_lod**(lod: `int`)
 
 Sets the best mip level (setting `"min_lod"`). See [`TextureStreamingSettings.min_lod`](Class-TextureStreamingSettings#min_lod).
+
+## Example
+
+**GDScript**
+```gdscript
+func _ready():
+	if not Engine.has_singleton("TextureStreamingSettingsServer"):
+		$Streaming.hide() # Built without the texture_streaming module (Web).
+		return
+	var streaming = Engine.get_singleton("TextureStreamingSettingsServer")
+	$Streaming/Budget.value = streaming.get_memory_budget_mb()
+	streaming.restart_required.connect(func(_names): $RestartHint.show())
+
+func _on_budget_value_changed(value):
+	Engine.get_singleton("TextureStreamingSettingsServer").set_memory_budget_mb(int(value))
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    if (!Engine.HasSingleton("TextureStreamingSettingsServer"))
+    {
+        GetNode<Control>("Streaming").Hide(); // Built without the texture_streaming module (Web).
+        return;
+    }
+    GodotObject streaming = Engine.GetSingleton("TextureStreamingSettingsServer");
+    GetNode<SpinBox>("Streaming/Budget").Value = streaming.Call("get_memory_budget_mb").AsInt32();
+}
+```
+
+## Guides
+
+- [Guide: Texture-Settings](Texture-Settings)
+- [Guide: Settings-Servers](Settings-Servers)
+- [Texture Streaming Settings](Texture-Streaming-Settings)

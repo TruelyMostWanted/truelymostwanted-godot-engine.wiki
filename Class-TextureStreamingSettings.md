@@ -14,14 +14,15 @@ Settings resource of [TextureStreamingSettingsServer](Class-TextureStreamingSett
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Property Descriptions](#property-descriptions)<br>
-&emsp;4.1\. [enabled](#enabled)<br>
-&emsp;4.2\. [max_lod](#max_lod)<br>
-&emsp;4.3\. [memory_budget_enabled](#memory_budget_enabled)<br>
-&emsp;4.4\. [memory_budget_mb](#memory_budget_mb)<br>
-&emsp;4.5\. [min_lod](#min_lod)
+2\. [Properties](#properties)<br>
+3\. [Property Descriptions](#property-descriptions)<br>
+&emsp;3.1\. [enabled](#enabled)<br>
+&emsp;3.2\. [max_lod](#max_lod)<br>
+&emsp;3.3\. [memory_budget_enabled](#memory_budget_enabled)<br>
+&emsp;3.4\. [memory_budget_mb](#memory_budget_mb)<br>
+&emsp;3.5\. [min_lod](#min_lod)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -31,38 +32,6 @@ The data of the settings domain `"texture_streaming"`. [TextureStreamingSettings
 The setters store values as they are; [TextureStreamingSettingsServer](Class-TextureStreamingSettingsServer) clamps values out of range with a warning when they are set or loaded.
 
 **Note:** This class only exists when the engine is built with the `texture_streaming` module (not in the Web export, which has no [RenderingDevice](https://docs.godotengine.org/en/stable/classes/class_renderingdevice.html)).
-
-**GDScript**
-```gdscript
-var streaming = Engine.get_singleton("TextureStreamingSettingsServer")
-var applied: TextureStreamingSettings = streaming.get_applied_settings()
-print("Streaming: ", applied.enabled, ", budget: ", applied.memory_budget_mb, " MiB")
-```
-
-**C#**
-```csharp
-GodotObject streaming = Engine.GetSingleton("TextureStreamingSettingsServer");
-var applied = (TextureStreamingSettings)streaming.Call("get_applied_settings").AsGodotObject();
-GD.Print("Streaming: ", applied.Enabled, ", budget: ", applied.MemoryBudgetMb, " MiB");
-```
-
-**C++ (GDExtension)**
-```cpp
-#include <godot_cpp/classes/engine.hpp>
-#include <godot_cpp/classes/resource.hpp>
-#include <godot_cpp/variant/utility_functions.hpp>
-
-Object *streaming = Engine::get_singleton()->get_singleton("TextureStreamingSettingsServer");
-if (streaming) {
-	Ref<Resource> applied = streaming->call("get_applied_settings");
-	UtilityFunctions::print("Streaming: ", applied->get("enabled"), ", budget: ", applied->get("memory_budget_mb"), " MiB");
-}
-```
-
-## Tutorials
-
-- [Guide: Texture-Settings](Texture-Settings)
-- [Guide: Settings-Servers](Settings-Servers)
 
 ## Properties
 
@@ -110,3 +79,38 @@ The VRAM budget of streamed textures in MiB, pushed to `TextureStreaming.memory_
 - `int get_min_lod()`
 
 The best mip level streamed textures may use (`0` = full resolution), pushed to `TextureStreaming.min_lod_override`. `1` halves the largest texture size and saves about three quarters of the VRAM of streamed textures. Valid range: `0` to `13`. Takes effect at once.
+
+## Example
+
+**GDScript**
+```gdscript
+var streaming = Engine.get_singleton("TextureStreamingSettingsServer")
+var applied: TextureStreamingSettings = streaming.get_applied_settings()
+print("Streaming: ", applied.enabled, ", budget: ", applied.memory_budget_mb, " MiB")
+```
+
+**C#**
+```csharp
+GodotObject streaming = Engine.GetSingleton("TextureStreamingSettingsServer");
+var applied = (TextureStreamingSettings)streaming.Call("get_applied_settings").AsGodotObject();
+GD.Print("Streaming: ", applied.Enabled, ", budget: ", applied.MemoryBudgetMb, " MiB");
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/engine.hpp>
+#include <godot_cpp/classes/resource.hpp>
+#include <godot_cpp/variant/utility_functions.hpp>
+
+Object *streaming = Engine::get_singleton()->get_singleton("TextureStreamingSettingsServer");
+if (streaming) {
+	Ref<Resource> applied = streaming->call("get_applied_settings");
+	UtilityFunctions::print("Streaming: ", applied->get("enabled"), ", budget: ", applied->get("memory_budget_mb"), " MiB");
+}
+```
+
+## Guides
+
+- [Guide: Texture-Settings](Texture-Settings)
+- [Guide: Settings-Servers](Settings-Servers)
+- [Texture Streaming Settings](Texture-Streaming-Settings)

@@ -15,21 +15,22 @@ One short message for the player: text, look, time and priority.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Enumerations](#enumerations)<br>
-&emsp;5.1\. [enum Kind](#enum-kind)<br>
-&emsp;5.2\. [enum Priority](#enum-priority)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [color](#color)<br>
-&emsp;6.2\. [duration](#duration)<br>
-&emsp;6.3\. [icon](#icon)<br>
-&emsp;6.4\. [kind](#kind)<br>
-&emsp;6.5\. [persistent](#persistent)<br>
-&emsp;6.6\. [priority](#priority)<br>
-&emsp;6.7\. [text](#text)<br>
-&emsp;6.8\. [title](#title)<br>
-7\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Enumerations](#enumerations)<br>
+&emsp;4.1\. [enum Kind](#enum-kind)<br>
+&emsp;4.2\. [enum Priority](#enum-priority)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [color](#color)<br>
+&emsp;5.2\. [duration](#duration)<br>
+&emsp;5.3\. [icon](#icon)<br>
+&emsp;5.4\. [kind](#kind)<br>
+&emsp;5.5\. [persistent](#persistent)<br>
+&emsp;5.6\. [priority](#priority)<br>
+&emsp;5.7\. [text](#text)<br>
+&emsp;5.8\. [title](#title)<br>
+6\. [Decisions](#decisions)<br>
+7\. [Example](#example)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -49,36 +50,6 @@ Use it if a toast needs more than one line of text. For a plain text, [ToastServ
 - **Plain text:** markup is not read, so a player name with brackets does no harm.
 
 Change a toast that shows on the main thread. From another thread, create a new one and send it. It works the same on all platforms and on the web.
-
-**GDScript**
-```gdscript
-func warn_storage(places: int) -> void:
-	var toast := ToastMessage.new()
-	toast.title = "Storage almost full"
-	toast.text = "Only %d of 100 places are free." % places
-	toast.kind = ToastMessage.KIND_WARNING
-	toast.duration = TimeSpan.from_seconds(6)
-	ToastServer.push_toast(toast)
-```
-
-**C#**
-```csharp
-public void WarnStorage(int places)
-{
-    var toast = new ToastMessage
-    {
-        Title = "Storage almost full",
-        Text = $"Only {places} of 100 places are free.",
-        Kind = ToastMessage.KindEnum.Warning,
-        Duration = Godot.TimeSpan.FromSeconds(seconds: 6),
-    };
-    ToastServer.PushToast(toast: toast);
-}
-```
-
-## Tutorials
-
-- [Toasts](Toasts)
 
 ## Properties
 
@@ -185,3 +156,35 @@ A line above the text, or empty. It does not wrap and ends with dots if it is to
 | Does an error have a high priority by itself? | No. "Seed not found" can wait. (decided by the agent, 2026-12-20) | `toast.priority = ToastMessage.PRIORITY_HIGH` |
 | Why a property `persistent`, when 0 could mean "stays"? | Someone who forgets the time would get a toast that never goes. (decided by the agent, 2026-12-20) | `toast.persistent = true` |
 | Can `text` have BBCode? | No. Names of players come into it. Draw it with a scene of your own. (decided by the agent, 2026-12-20) | `_create_toast_control()` of `ToastView` |
+
+## Example
+
+**GDScript**
+```gdscript
+func warn_storage(places: int) -> void:
+	var toast := ToastMessage.new()
+	toast.title = "Storage almost full"
+	toast.text = "Only %d of 100 places are free." % places
+	toast.kind = ToastMessage.KIND_WARNING
+	toast.duration = TimeSpan.from_seconds(6)
+	ToastServer.push_toast(toast)
+```
+
+**C#**
+```csharp
+public void WarnStorage(int places)
+{
+    var toast = new ToastMessage
+    {
+        Title = "Storage almost full",
+        Text = $"Only {places} of 100 places are free.",
+        Kind = ToastMessage.KindEnum.Warning,
+        Duration = Godot.TimeSpan.FromSeconds(seconds: 6),
+    };
+    ToastServer.PushToast(toast: toast);
+}
+```
+
+## Guides
+
+- [Toasts](Toasts)

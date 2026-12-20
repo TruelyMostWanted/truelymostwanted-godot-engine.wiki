@@ -16,7 +16,7 @@ A shareable description of a timer.
 1\. [Description](#description)<br>
 2\. [Properties](#properties)<br>
 3\. [Enumerations](#enumerations)<br>
-4\. [Property descriptions](#property-descriptions)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
 &emsp;4.1\. [`alerts`](#alerts)<br>
 &emsp;4.2\. [`clock`](#clock)<br>
 &emsp;4.3\. [`description`](#description-1)<br>
@@ -29,7 +29,8 @@ A shareable description of a timer.
 &emsp;4.10\. [`time_scale`](#time_scale)<br>
 &emsp;4.11\. [`timer_name`](#timer_name)<br>
 &emsp;4.12\. [`total_time`](#total_time)<br>
-5\. [Method descriptions](#method-descriptions)
+5\. [Method Descriptions](#method-descriptions)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -70,7 +71,7 @@ A shareable description of a timer.
 - `PROCESS_CALLBACK_IDLE` = 0: Update the timer every process (rendered) frame.
 - `PROCESS_CALLBACK_PHYSICS` = 1: Update the timer every physics process frame.
 
-## Property descriptions
+## Property Descriptions
 
 ### `alerts`
 
@@ -144,4 +145,9 @@ float = `1.0`
 
 The time in seconds the timer takes to end. For a stopwatch, `0` means it has no end. On a `Timer` node a value greater than `0` replaces `wait_time`.
 
-## Method descriptions
+## Method Descriptions
+
+
+## Guides
+
+- No guide yet.

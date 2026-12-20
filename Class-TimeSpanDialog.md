@@ -15,24 +15,25 @@ A dialog with a [TimeSpanPicker](Class-TimeSpanPicker) that reports the duration
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Signals](#signals)<br>
-&emsp;6.1\. [value_selected(value: `TimeSpan`)](#value_selectedvalue-timespan)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [days_visible](#days_visible)<br>
-&emsp;7.2\. [hours_visible](#hours_visible)<br>
-&emsp;7.3\. [max_value](#max_value)<br>
-&emsp;7.4\. [milliseconds_visible](#milliseconds_visible)<br>
-&emsp;7.5\. [min_value](#min_value)<br>
-&emsp;7.6\. [minutes_visible](#minutes_visible)<br>
-&emsp;7.7\. [seconds_visible](#seconds_visible)<br>
-&emsp;7.8\. [title](#title)<br>
-&emsp;7.9\. [value](#value)<br>
-8\. [Method Descriptions](#method-descriptions)<br>
-&emsp;8.1\. [get_picker](#get_picker)<br>
-9\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [value_selected(value: `TimeSpan`)](#value_selectedvalue-timespan)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [days_visible](#days_visible)<br>
+&emsp;6.2\. [hours_visible](#hours_visible)<br>
+&emsp;6.3\. [max_value](#max_value)<br>
+&emsp;6.4\. [milliseconds_visible](#milliseconds_visible)<br>
+&emsp;6.5\. [min_value](#min_value)<br>
+&emsp;6.6\. [minutes_visible](#minutes_visible)<br>
+&emsp;6.7\. [seconds_visible](#seconds_visible)<br>
+&emsp;6.8\. [title](#title)<br>
+&emsp;6.9\. [value](#value)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [get_picker](#get_picker)<br>
+8\. [Decisions](#decisions)<br>
+9\. [Example](#example)<br>
+10\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -52,30 +53,6 @@ Use `TimeSpanDialog` when the game must not react before the player is done, suc
 - **Small windows:** if the window is narrower than the picker, the fields scroll sideways.
 
 Like every window in the scene tree, use it only on the main thread. From another thread, use `call_deferred()`. It works the same on all platforms and on the web.
-
-**GDScript**
-```gdscript
-var dialog := TimeSpanDialog.new()
-dialog.max_value = TimeSpan.from_hours(2)
-dialog.value = TimeSpan.from_minutes(25)
-dialog.value_selected.connect(func(value: TimeSpan) -> void: print(value))  # 00:25:00
-add_child(dialog)
-dialog.popup_centered()
-```
-
-**C#**
-```csharp
-var dialog = new TimeSpanDialog();
-dialog.MaxValue = Godot.TimeSpan.FromHours(hours: 2);
-dialog.Value = Godot.TimeSpan.FromMinutes(minutes: 25);
-dialog.ValueSelected += (value) => GD.Print(value);  // 00:25:00
-AddChild(node: dialog);
-dialog.PopupCentered();
-```
-
-## Tutorials
-
-- [Durations](Durations)
 
 ## Properties
 
@@ -186,3 +163,29 @@ Returns the `TimeSpanPicker` of the dialog, for example to set its theme or to s
 | Are limits and fields on the dialog too? | Yes, so they can be set in the inspector without a script. (decided by the agent, 2026-12-19) | `dialog.days_visible = false` |
 | Is there an own popup method, as `popup_locale_dialog()`? | No. The picker knows its size, so `popup_centered()` is enough. (decided by the agent, 2026-12-19) | `dialog.popup_centered()` |
 | What does `value` hold while the player types? | The old duration. A game that reads it too early gets no half-typed number. (decided by the agent, 2026-12-19) | `dialog.get_picker().value` for a preview. |
+
+## Example
+
+**GDScript**
+```gdscript
+var dialog := TimeSpanDialog.new()
+dialog.max_value = TimeSpan.from_hours(2)
+dialog.value = TimeSpan.from_minutes(25)
+dialog.value_selected.connect(func(value: TimeSpan) -> void: print(value))  # 00:25:00
+add_child(dialog)
+dialog.popup_centered()
+```
+
+**C#**
+```csharp
+var dialog = new TimeSpanDialog();
+dialog.MaxValue = Godot.TimeSpan.FromHours(hours: 2);
+dialog.Value = Godot.TimeSpan.FromMinutes(minutes: 25);
+dialog.ValueSelected += (value) => GD.Print(value);  // 00:25:00
+AddChild(node: dialog);
+dialog.PopupCentered();
+```
+
+## Guides
+
+- [Durations](Durations)

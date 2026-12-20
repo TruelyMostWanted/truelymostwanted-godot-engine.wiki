@@ -16,26 +16,22 @@ Tile library for tilemaps.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [flip_x](#flip_x)<br>
-&emsp;5.2\. [flip_y](#flip_y)<br>
-&emsp;5.3\. [swap_x_and_y_axis](#swap_x_and_y_axis)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [convert_map_coords](#convert_map_coords)<br>
-&emsp;6.2\. [layout_to_map_coords](#layout_to_map_coords)<br>
-&emsp;6.3\. [map_to_layout_coords](#map_to_layout_coords)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [flip_x](#flip_x)<br>
+&emsp;4.2\. [flip_y](#flip_y)<br>
+&emsp;4.3\. [swap_x_and_y_axis](#swap_x_and_y_axis)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [convert_map_coords](#convert_map_coords)<br>
+&emsp;5.2\. [layout_to_map_coords](#layout_to_map_coords)<br>
+&emsp;5.3\. [map_to_layout_coords](#map_to_layout_coords)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
 This engine adds the coordinate system: `swap_x_and_y_axis`, `flip_x` and `flip_y`, in the Inspector group **Coordinate System**. They choose the direction in which cell coordinates count, for every tile shape and layout. `tile_layout` decides along which lines the cells are numbered (rows, stairs or diagonals); the coordinate system decides which way X and Y point along those lines. See the guide [TileSet Coordinate Axes](TileSet-Coordinate-Axes).
-
-## Tutorials
-
-- [Guide: TileSet-Coordinate-Axes](TileSet-Coordinate-Axes)
 
 ## Properties
 
@@ -98,3 +94,8 @@ Returns the map coordinates for the layout coordinates `layout_coords`: the coor
 `Vector2i` **map_to_layout_coords**(map_coords: `Vector2i`) const
 
 Returns the layout coordinates for the map coordinates `map_coords`, the reverse of `layout_to_map_coords()`. When `swap_x_and_y_axis`, `flip_x` and `flip_y` are all `false`, both are the same.
+
+## Guides
+
+- [Guide: TileSet-Coordinate-Axes](TileSet-Coordinate-Axes)
+- [Tile Map Pathfinding](Tile-Map-Pathfinding)

@@ -17,8 +17,8 @@ Owns every timer (`Timer` nodes and `TimerInstance`s) and the named clocks they 
 2\. [Methods](#methods)<br>
 3\. [Signals](#signals)<br>
 4\. [Enumerations](#enumerations)<br>
-5\. [Property descriptions](#property-descriptions)<br>
-6\. [Method descriptions](#method-descriptions)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
 &emsp;6.1\. [`add_clock(Clock clock)` -> void](#add_clockclock-clock---void)<br>
 &emsp;6.2\. [`clock_format(StringName name, String format)` -> String](#clock_formatstringname-name-string-format---string)<br>
 &emsp;6.3\. [`clock_get_datetime(StringName name)` -> Dictionary](#clock_get_datetimestringname-name---dictionary)<br>
@@ -74,7 +74,8 @@ Owns every timer (`Timer` nodes and `TimerInstance`s) and the named clocks they 
 &emsp;6.53\. [`timer_set_time_scale(RID timer, float scale)` -> void](#timer_set_time_scalerid-timer-float-scale---void)<br>
 &emsp;6.54\. [`timer_set_total_time(RID timer, float time_sec)` -> void](#timer_set_total_timerid-timer-float-time_sec---void)<br>
 &emsp;6.55\. [`timer_start(RID timer)` -> void](#timer_startrid-timer---void)<br>
-&emsp;6.56\. [`timer_stop(RID timer)` -> void](#timer_stoprid-timer---void)
+&emsp;6.56\. [`timer_stop(RID timer)` -> void](#timer_stoprid-timer---void)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -162,9 +163,10 @@ Owns every timer (`Timer` nodes and `TimerInstance`s) and the named clocks they 
 - `TIMER_EVENT_ALERT_REACHED` = 5: An alert time was reached. The alert time is passed along.
 - `TIMER_EVENT_TIMEOUT` = 6: The timer reached its end. At most one timeout is emitted per timer and frame.
 
-## Property descriptions
+## Property Descriptions
 
-## Method descriptions
+
+## Method Descriptions
 
 ### `add_clock(Clock clock)` -> void
 
@@ -389,3 +391,7 @@ Starts `timer` from the beginning and emits the started event.
 ### `timer_stop(RID timer)` -> void
 
 Stops `timer` and emits the stopped event. This does not emit a timeout.
+
+## Guides
+
+- [How to add a Server (singleton)](How-To-Add-A-Server)

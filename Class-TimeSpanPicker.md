@@ -15,25 +15,26 @@ A control with one number field per unit, for the player to set a duration.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Signals](#signals)<br>
-&emsp;6.1\. [value_changed(value: `TimeSpan`)](#value_changedvalue-timespan)<br>
-7\. [Theme Properties](#theme-properties)<br>
-8\. [Property Descriptions](#property-descriptions)<br>
-&emsp;8.1\. [days_visible](#days_visible)<br>
-&emsp;8.2\. [editable](#editable)<br>
-&emsp;8.3\. [hours_visible](#hours_visible)<br>
-&emsp;8.4\. [max_value](#max_value)<br>
-&emsp;8.5\. [milliseconds_visible](#milliseconds_visible)<br>
-&emsp;8.6\. [min_value](#min_value)<br>
-&emsp;8.7\. [minutes_visible](#minutes_visible)<br>
-&emsp;8.8\. [seconds_visible](#seconds_visible)<br>
-&emsp;8.9\. [value](#value)<br>
-9\. [Method Descriptions](#method-descriptions)<br>
-&emsp;9.1\. [focus_first_field](#focus_first_field)<br>
-10\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [value_changed(value: `TimeSpan`)](#value_changedvalue-timespan)<br>
+6\. [Theme Properties](#theme-properties)<br>
+7\. [Property Descriptions](#property-descriptions)<br>
+&emsp;7.1\. [days_visible](#days_visible)<br>
+&emsp;7.2\. [editable](#editable)<br>
+&emsp;7.3\. [hours_visible](#hours_visible)<br>
+&emsp;7.4\. [max_value](#max_value)<br>
+&emsp;7.5\. [milliseconds_visible](#milliseconds_visible)<br>
+&emsp;7.6\. [min_value](#min_value)<br>
+&emsp;7.7\. [minutes_visible](#minutes_visible)<br>
+&emsp;7.8\. [seconds_visible](#seconds_visible)<br>
+&emsp;7.9\. [value](#value)<br>
+8\. [Method Descriptions](#method-descriptions)<br>
+&emsp;8.1\. [focus_first_field](#focus_first_field)<br>
+9\. [Decisions](#decisions)<br>
+10\. [Example](#example)<br>
+11\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -59,45 +60,6 @@ To save room, take [TimeSpanPickerButton](Class-TimeSpanPickerButton), which ope
 - **Languages:** unit names, tooltips and the limit line are English and go through the translations of the game. The fields keep their order in languages written from right to left.
 
 Like every control in the scene tree, use it only on the main thread. From another thread, use `call_deferred()`. It works the same on all platforms and on the web.
-
-**GDScript**
-```gdscript
-@onready var picker: TimeSpanPicker = $TimeSpanPicker
-
-func _ready() -> void:
-	picker.min_value = TimeSpan.from_minutes(1)
-	picker.max_value = TimeSpan.from_hours(2)
-	picker.value = TimeSpan.from_minutes(25)
-	picker.days_visible = false
-	picker.milliseconds_visible = false
-	picker.value_changed.connect(_on_picker_value_changed)
-
-func _on_picker_value_changed(value: TimeSpan) -> void:
-	print(value)  # 00:26:00 after one click on the up arrow of the minutes
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    var picker = GetNode<TimeSpanPicker>(path: "TimeSpanPicker");
-    picker.MinValue = Godot.TimeSpan.FromMinutes(minutes: 1);
-    picker.MaxValue = Godot.TimeSpan.FromHours(hours: 2);
-    picker.Value = Godot.TimeSpan.FromMinutes(minutes: 25);
-    picker.DaysVisible = false;
-    picker.MillisecondsVisible = false;
-    picker.ValueChanged += OnPickerValueChanged;
-}
-
-private void OnPickerValueChanged(Godot.TimeSpan value)
-{
-    GD.Print(value);  // 00:26:00 after one click on the up arrow of the minutes
-}
-```
-
-## Tutorials
-
-- [Durations](Durations)
 
 ## Properties
 
@@ -231,3 +193,44 @@ Gives the keyboard and gamepad focus to the first visible number field. Call it 
 | What happens with 1.5 in a field? | The old number comes back. Fields take whole numbers, the next smaller field takes the rest. (decided by the agent, 2026-12-19) | 1 hour and 30 minutes are two fields. |
 | How large is the default of `max_value`? | Just under 1000 days, so the days field needs only 3 digits. (decided by the agent, 2026-12-19) | A cooldown of 1200 days needs a higher `max_value`. |
 | Is the number field with its arrows a public class? | No, it stays internal. `DateTimePicker` ([#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920)) uses the same one. (decided by the agent, 2026-12-19) | `PickerNumberField` is not in the list of nodes. |
+
+## Example
+
+**GDScript**
+```gdscript
+@onready var picker: TimeSpanPicker = $TimeSpanPicker
+
+func _ready() -> void:
+	picker.min_value = TimeSpan.from_minutes(1)
+	picker.max_value = TimeSpan.from_hours(2)
+	picker.value = TimeSpan.from_minutes(25)
+	picker.days_visible = false
+	picker.milliseconds_visible = false
+	picker.value_changed.connect(_on_picker_value_changed)
+
+func _on_picker_value_changed(value: TimeSpan) -> void:
+	print(value)  # 00:26:00 after one click on the up arrow of the minutes
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    var picker = GetNode<TimeSpanPicker>(path: "TimeSpanPicker");
+    picker.MinValue = Godot.TimeSpan.FromMinutes(minutes: 1);
+    picker.MaxValue = Godot.TimeSpan.FromHours(hours: 2);
+    picker.Value = Godot.TimeSpan.FromMinutes(minutes: 25);
+    picker.DaysVisible = false;
+    picker.MillisecondsVisible = false;
+    picker.ValueChanged += OnPickerValueChanged;
+}
+
+private void OnPickerValueChanged(Godot.TimeSpan value)
+{
+    GD.Print(value);  // 00:26:00 after one click on the up arrow of the minutes
+}
+```
+
+## Guides
+
+- [Durations](Durations)

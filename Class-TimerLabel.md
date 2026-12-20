@@ -15,11 +15,12 @@ A [Label] that shows the time of a `Timer`.
 
 1\. [Description](#description)<br>
 2\. [Properties](#properties)<br>
-3\. [Property descriptions](#property-descriptions)<br>
+3\. [Property Descriptions](#property-descriptions)<br>
 &emsp;3.1\. [`format`](#format)<br>
 &emsp;3.2\. [`round_up`](#round_up)<br>
 &emsp;3.3\. [`timer`](#timer)<br>
-4\. [Method descriptions](#method-descriptions)
+4\. [Method Descriptions](#method-descriptions)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -34,7 +35,7 @@ Use a `TimerLabel` when you want to show a countdown such as "Bomb in 00:42" or 
 | 0.3.2 | bool | `round_up` | `false` |
 | 0.3.2 | NodePath | `timer` | `NodePath("")` |
 
-## Property descriptions
+## Property Descriptions
 
 ### `format`
 
@@ -54,4 +55,9 @@ NodePath = `NodePath("")`
 
 The path to the `Timer` to show, relative to this label. If it does not lead to a `Timer`, the text is empty.
 
-## Method descriptions
+## Method Descriptions
+
+
+## Guides
+
+- No guide yet.

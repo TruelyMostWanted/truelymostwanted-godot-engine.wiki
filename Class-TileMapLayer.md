@@ -16,8 +16,8 @@ Node for 2D tile-based maps.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Measurements](#measurements)<br>
+2\. [Measurements](#measurements)<br>
+3\. [Guides](#guides)<br>
 4\. [Planned Changes](#planned-changes)<br>
 &emsp;4.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
@@ -29,11 +29,6 @@ This engine adds `convert_cell_coordinates()`, which keeps the look of a painted
 It also lets you turn single rendering or physics quadrants off without touching the cells (`set_rendering_quadrant_enabled()`, `set_physics_quadrant_enabled()` and the lists `disabled_rendering_quadrants` and `disabled_physics_quadrants`). See the guide [Tile Map Quadrants](Tile-Map-Quadrants).
 
 On a Y-sorted layer, `rendering_quadrant_size` splits the rows by x into pieces of that many cells, but only while at least one rendering quadrant is disabled. Without a disabled quadrant the rows are not split, as in Godot.
-
-## Tutorials
-
-- [Guide: TileSet-Coordinate-Axes](TileSet-Coordinate-Axes)
-- [Guide: Tile-Map-Quadrants](Tile-Map-Quadrants)
 
 ## Measurements
 
@@ -53,6 +48,12 @@ On a Y-sorted layer, `rendering_quadrant_size` splits the rows by x into pieces 
 Before the split was limited to layers with a disabled quadrant, a Y-sorted layer with size 16 took 50.3 ms with all quadrants on. Differences of about 1 ms between runs are noise. The expected values of my earlier runs (> 1 ms, < 0.3 ms, 9.1 ms) were estimates without a measurement of the base branch; this run measures the base branch first (same machine, same session, base build of `truely-godot-engine` without the feature). With the feature unused the cost equals the base branch. Turning quadrants off helps much less than I estimated: without Y-sort 3.96 to 2.67 ms, with Y-sort and size 16 only 9.08 to 8.60 ms (size 2000: 9.31 to 1.96 ms). The remaining time is not in the quadrants; I have not profiled it, #620 covers 2D canvas culling and Y-sorting.
 
 See the guide [Tile Map Quadrants](Tile-Map-Quadrants).
+
+## Guides
+
+- [Guide: TileSet-Coordinate-Axes](TileSet-Coordinate-Axes)
+- [Guide: Tile-Map-Quadrants](Tile-Map-Quadrants)
+- [Tile Map Pathfinding](Tile-Map-Pathfinding)
 
 ## Planned Changes
 

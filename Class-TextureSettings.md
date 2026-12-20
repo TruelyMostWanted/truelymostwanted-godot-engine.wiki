@@ -14,20 +14,21 @@ Settings resource of [TextureSettingsServer](Class-TextureSettingsServer): textu
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Property Descriptions](#property-descriptions)<br>
-&emsp;4.1\. [anisotropic_filtering_level](#anisotropic_filtering_level)<br>
-&emsp;4.2\. [canvas_item_default_texture_filter](#canvas_item_default_texture_filter)<br>
-&emsp;4.3\. [canvas_item_default_texture_repeat](#canvas_item_default_texture_repeat)<br>
-&emsp;4.4\. [canvas_shadow_atlas_size](#canvas_shadow_atlas_size)<br>
-&emsp;4.5\. [decal_filter](#decal_filter)<br>
-&emsp;4.6\. [light_projector_filter](#light_projector_filter)<br>
-&emsp;4.7\. [sdf_oversize](#sdf_oversize)<br>
-&emsp;4.8\. [sdf_scale](#sdf_scale)<br>
-&emsp;4.9\. [snap_2d_transforms_to_pixel](#snap_2d_transforms_to_pixel)<br>
-&emsp;4.10\. [snap_2d_vertices_to_pixel](#snap_2d_vertices_to_pixel)<br>
-&emsp;4.11\. [texture_mipmap_bias](#texture_mipmap_bias)
+2\. [Properties](#properties)<br>
+3\. [Property Descriptions](#property-descriptions)<br>
+&emsp;3.1\. [anisotropic_filtering_level](#anisotropic_filtering_level)<br>
+&emsp;3.2\. [canvas_item_default_texture_filter](#canvas_item_default_texture_filter)<br>
+&emsp;3.3\. [canvas_item_default_texture_repeat](#canvas_item_default_texture_repeat)<br>
+&emsp;3.4\. [canvas_shadow_atlas_size](#canvas_shadow_atlas_size)<br>
+&emsp;3.5\. [decal_filter](#decal_filter)<br>
+&emsp;3.6\. [light_projector_filter](#light_projector_filter)<br>
+&emsp;3.7\. [sdf_oversize](#sdf_oversize)<br>
+&emsp;3.8\. [sdf_scale](#sdf_scale)<br>
+&emsp;3.9\. [snap_2d_transforms_to_pixel](#snap_2d_transforms_to_pixel)<br>
+&emsp;3.10\. [snap_2d_vertices_to_pixel](#snap_2d_vertices_to_pixel)<br>
+&emsp;3.11\. [texture_mipmap_bias](#texture_mipmap_bias)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -37,32 +38,6 @@ The data of the settings domain `"texture"`. [TextureSettingsServer](Class-Textu
 The setters store values as they are; [TextureSettingsServer](Class-TextureSettingsServer) clamps values out of range and replaces invalid enum values with the default, with a warning, when they are set or loaded. Values the current renderer ignores are stored too, so that the same file works with every renderer.
 
 It can also be used as the project defaults of the domain: save a `TextureSettings` as a `.tres` file and name it in the project setting `settings/texture/defaults`.
-
-**GDScript**
-```gdscript
-var applied: TextureSettings = TextureSettingsServer.get_applied_settings()
-print("Anisotropy: ", applied.anisotropic_filtering_level, ", pixel snap: ", applied.snap_2d_transforms_to_pixel)
-```
-
-**C#**
-```csharp
-var applied = (TextureSettings)TextureSettingsServer.Singleton.GetAppliedSettings();
-GD.Print("Anisotropy: ", applied.AnisotropicFilteringLevel, ", pixel snap: ", applied.Snap2DTransformsToPixel);
-```
-
-**C++ (GDExtension)**
-```cpp
-#include <godot_cpp/classes/texture_settings.hpp>
-#include <godot_cpp/classes/texture_settings_server.hpp>
-
-Ref<TextureSettings> applied = TextureSettingsServer::get_singleton()->get_applied_settings();
-UtilityFunctions::print("Anisotropy: ", applied->get_anisotropic_filtering_level(), ", pixel snap: ", applied->is_snap_2d_transforms_to_pixel_enabled());
-```
-
-## Tutorials
-
-- [Guide: Texture-Settings](Texture-Settings)
-- [Guide: Settings-Servers](Settings-Servers)
 
 ## Properties
 
@@ -158,3 +133,31 @@ If `true`, the vertices of 2D polygons and lines are snapped to whole pixels, pu
 - `float get_texture_mipmap_bias()`
 
 The mipmap LOD bias of 3D textures, pushed to `Viewport.texture_mipmap_bias`. Negative values make textures sharper (and more prone to shimmering), positive values blurrier. Valid range: `-2.0` to `2.0`. Works in every renderer.
+
+## Example
+
+**GDScript**
+```gdscript
+var applied: TextureSettings = TextureSettingsServer.get_applied_settings()
+print("Anisotropy: ", applied.anisotropic_filtering_level, ", pixel snap: ", applied.snap_2d_transforms_to_pixel)
+```
+
+**C#**
+```csharp
+var applied = (TextureSettings)TextureSettingsServer.Singleton.GetAppliedSettings();
+GD.Print("Anisotropy: ", applied.AnisotropicFilteringLevel, ", pixel snap: ", applied.Snap2DTransformsToPixel);
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/texture_settings.hpp>
+#include <godot_cpp/classes/texture_settings_server.hpp>
+
+Ref<TextureSettings> applied = TextureSettingsServer::get_singleton()->get_applied_settings();
+UtilityFunctions::print("Anisotropy: ", applied->get_anisotropic_filtering_level(), ", pixel snap: ", applied->is_snap_2d_transforms_to_pixel_enabled());
+```
+
+## Guides
+
+- [Guide: Texture-Settings](Texture-Settings)
+- [Guide: Settings-Servers](Settings-Servers)

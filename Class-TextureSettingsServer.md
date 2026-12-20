@@ -14,45 +14,46 @@ Settings server for texture filtering (anisotropic filtering, mipmap bias, proje
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [anisotropic_filtering_level_changed(level: `Viewport.AnisotropicFiltering`)](#anisotropic_filtering_level_changedlevel-viewportanisotropicfiltering)<br>
-&emsp;5.2\. [canvas_item_default_texture_filter_changed(filter: `Viewport.DefaultCanvasItemTextureFilter`)](#canvas_item_default_texture_filter_changedfilter-viewportdefaultcanvasitemtexturefilter)<br>
-&emsp;5.3\. [canvas_item_default_texture_repeat_changed(repeat: `Viewport.DefaultCanvasItemTextureRepeat`)](#canvas_item_default_texture_repeat_changedrepeat-viewportdefaultcanvasitemtexturerepeat)<br>
-&emsp;5.4\. [texture_mipmap_bias_changed(bias: `float`)](#texture_mipmap_bias_changedbias-float)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [viewport_target](#viewport_target)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [add_viewport](#add_viewport)<br>
-&emsp;7.2\. [get_anisotropic_filtering_level](#get_anisotropic_filtering_level)<br>
-&emsp;7.3\. [get_canvas_item_default_texture_filter](#get_canvas_item_default_texture_filter)<br>
-&emsp;7.4\. [get_canvas_item_default_texture_repeat](#get_canvas_item_default_texture_repeat)<br>
-&emsp;7.5\. [get_canvas_shadow_atlas_size](#get_canvas_shadow_atlas_size)<br>
-&emsp;7.6\. [get_decal_filter](#get_decal_filter)<br>
-&emsp;7.7\. [get_light_projector_filter](#get_light_projector_filter)<br>
-&emsp;7.8\. [get_sdf_oversize](#get_sdf_oversize)<br>
-&emsp;7.9\. [get_sdf_scale](#get_sdf_scale)<br>
-&emsp;7.10\. [get_texture_mipmap_bias](#get_texture_mipmap_bias)<br>
-&emsp;7.11\. [get_unsupported_setting_names](#get_unsupported_setting_names)<br>
-&emsp;7.12\. [get_viewport_group](#get_viewport_group)<br>
-&emsp;7.13\. [has_viewport](#has_viewport)<br>
-&emsp;7.14\. [is_renderer_supported](#is_renderer_supported)<br>
-&emsp;7.15\. [is_snap_2d_transforms_to_pixel_enabled](#is_snap_2d_transforms_to_pixel_enabled)<br>
-&emsp;7.16\. [is_snap_2d_vertices_to_pixel_enabled](#is_snap_2d_vertices_to_pixel_enabled)<br>
-&emsp;7.17\. [remove_viewport](#remove_viewport)<br>
-&emsp;7.18\. [set_anisotropic_filtering_level](#set_anisotropic_filtering_level)<br>
-&emsp;7.19\. [set_canvas_item_default_texture_filter](#set_canvas_item_default_texture_filter)<br>
-&emsp;7.20\. [set_canvas_item_default_texture_repeat](#set_canvas_item_default_texture_repeat)<br>
-&emsp;7.21\. [set_canvas_shadow_atlas_size](#set_canvas_shadow_atlas_size)<br>
-&emsp;7.22\. [set_decal_filter](#set_decal_filter)<br>
-&emsp;7.23\. [set_light_projector_filter](#set_light_projector_filter)<br>
-&emsp;7.24\. [set_sdf_oversize](#set_sdf_oversize)<br>
-&emsp;7.25\. [set_sdf_scale](#set_sdf_scale)<br>
-&emsp;7.26\. [set_snap_2d_transforms_to_pixel](#set_snap_2d_transforms_to_pixel)<br>
-&emsp;7.27\. [set_snap_2d_vertices_to_pixel](#set_snap_2d_vertices_to_pixel)<br>
-&emsp;7.28\. [set_texture_mipmap_bias](#set_texture_mipmap_bias)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+&emsp;4.1\. [anisotropic_filtering_level_changed(level: `Viewport.AnisotropicFiltering`)](#anisotropic_filtering_level_changedlevel-viewportanisotropicfiltering)<br>
+&emsp;4.2\. [canvas_item_default_texture_filter_changed(filter: `Viewport.DefaultCanvasItemTextureFilter`)](#canvas_item_default_texture_filter_changedfilter-viewportdefaultcanvasitemtexturefilter)<br>
+&emsp;4.3\. [canvas_item_default_texture_repeat_changed(repeat: `Viewport.DefaultCanvasItemTextureRepeat`)](#canvas_item_default_texture_repeat_changedrepeat-viewportdefaultcanvasitemtexturerepeat)<br>
+&emsp;4.4\. [texture_mipmap_bias_changed(bias: `float`)](#texture_mipmap_bias_changedbias-float)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [viewport_target](#viewport_target)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [add_viewport](#add_viewport)<br>
+&emsp;6.2\. [get_anisotropic_filtering_level](#get_anisotropic_filtering_level)<br>
+&emsp;6.3\. [get_canvas_item_default_texture_filter](#get_canvas_item_default_texture_filter)<br>
+&emsp;6.4\. [get_canvas_item_default_texture_repeat](#get_canvas_item_default_texture_repeat)<br>
+&emsp;6.5\. [get_canvas_shadow_atlas_size](#get_canvas_shadow_atlas_size)<br>
+&emsp;6.6\. [get_decal_filter](#get_decal_filter)<br>
+&emsp;6.7\. [get_light_projector_filter](#get_light_projector_filter)<br>
+&emsp;6.8\. [get_sdf_oversize](#get_sdf_oversize)<br>
+&emsp;6.9\. [get_sdf_scale](#get_sdf_scale)<br>
+&emsp;6.10\. [get_texture_mipmap_bias](#get_texture_mipmap_bias)<br>
+&emsp;6.11\. [get_unsupported_setting_names](#get_unsupported_setting_names)<br>
+&emsp;6.12\. [get_viewport_group](#get_viewport_group)<br>
+&emsp;6.13\. [has_viewport](#has_viewport)<br>
+&emsp;6.14\. [is_renderer_supported](#is_renderer_supported)<br>
+&emsp;6.15\. [is_snap_2d_transforms_to_pixel_enabled](#is_snap_2d_transforms_to_pixel_enabled)<br>
+&emsp;6.16\. [is_snap_2d_vertices_to_pixel_enabled](#is_snap_2d_vertices_to_pixel_enabled)<br>
+&emsp;6.17\. [remove_viewport](#remove_viewport)<br>
+&emsp;6.18\. [set_anisotropic_filtering_level](#set_anisotropic_filtering_level)<br>
+&emsp;6.19\. [set_canvas_item_default_texture_filter](#set_canvas_item_default_texture_filter)<br>
+&emsp;6.20\. [set_canvas_item_default_texture_repeat](#set_canvas_item_default_texture_repeat)<br>
+&emsp;6.21\. [set_canvas_shadow_atlas_size](#set_canvas_shadow_atlas_size)<br>
+&emsp;6.22\. [set_decal_filter](#set_decal_filter)<br>
+&emsp;6.23\. [set_light_projector_filter](#set_light_projector_filter)<br>
+&emsp;6.24\. [set_sdf_oversize](#set_sdf_oversize)<br>
+&emsp;6.25\. [set_sdf_scale](#set_sdf_scale)<br>
+&emsp;6.26\. [set_snap_2d_transforms_to_pixel](#set_snap_2d_transforms_to_pixel)<br>
+&emsp;6.27\. [set_snap_2d_vertices_to_pixel](#set_snap_2d_vertices_to_pixel)<br>
+&emsp;6.28\. [set_texture_mipmap_bias](#set_texture_mipmap_bias)<br>
+7\. [Example](#example)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -69,36 +70,6 @@ Values out of range are clamped with a warning: `texture_mipmap_bias` `-2.0` to 
 
 Texture streaming has its own domain, [TextureStreamingSettingsServer](Class-TextureStreamingSettingsServer), which exists only when the engine is built with the `texture_streaming` module.
 
-**GDScript**
-```gdscript
-func _ready():
-	$Anisotropy.selected = TextureSettingsServer.get_anisotropic_filtering_level()
-	$PixelSnap.button_pressed = TextureSettingsServer.is_snap_2d_transforms_to_pixel_enabled()
-	$DecalFilter.disabled = not TextureSettingsServer.is_value_supported(&"decal_filter")
-
-func _on_anisotropy_item_selected(index):
-	TextureSettingsServer.set_anisotropic_filtering_level(index as Viewport.AnisotropicFiltering)
-
-func _on_pixel_snap_toggled(toggled_on):
-	TextureSettingsServer.set_snap_2d_transforms_to_pixel(toggled_on)
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    GetNode<OptionButton>("Anisotropy").Selected = (int)TextureSettingsServer.GetAnisotropicFilteringLevel();
-    GetNode<CheckBox>("PixelSnap").ButtonPressed = TextureSettingsServer.IsSnap2DTransformsToPixelEnabled();
-    // Methods of the base class are called through Singleton.
-    GetNode<OptionButton>("DecalFilter").Disabled = !TextureSettingsServer.Singleton.IsValueSupported("decal_filter");
-}
-
-private void OnAnisotropyItemSelected(long index)
-{
-    TextureSettingsServer.SetAnisotropicFilteringLevel((Viewport.AnisotropicFiltering)index);
-}
-```
-
 **Note:** In C#, the static class `TextureSettingsServer` only has the methods of this class. The methods of [SettingsServer](Class-SettingsServer) are called through `TextureSettingsServer.Singleton`.
 
 **Note:** A game that sets these properties on the root viewport itself overwrites the player's values until they are applied again. The domain is never applied to the editor itself.
@@ -114,11 +85,6 @@ if (TextureSettingsServer::is_renderer_supported("decal_filter")) {
 	texture->set_decal_filter(RenderingServer::DECAL_FILTER_LINEAR);
 }
 ```
-
-## Tutorials
-
-- [Guide: Texture-Settings](Texture-Settings)
-- [Guide: Settings-Servers](Settings-Servers)
 
 ## Properties
 
@@ -333,3 +299,42 @@ Sets the snapping of 2D vertices to pixels (setting `"snap_2d_vertices_to_pixel"
 `void` **set_texture_mipmap_bias**(bias: `float`)
 
 Sets the texture mipmap bias (setting `"texture_mipmap_bias"`). See [`TextureSettings.texture_mipmap_bias`](Class-TextureSettings#texture_mipmap_bias).
+
+## Example
+
+**GDScript**
+```gdscript
+func _ready():
+	$Anisotropy.selected = TextureSettingsServer.get_anisotropic_filtering_level()
+	$PixelSnap.button_pressed = TextureSettingsServer.is_snap_2d_transforms_to_pixel_enabled()
+	$DecalFilter.disabled = not TextureSettingsServer.is_value_supported(&"decal_filter")
+
+func _on_anisotropy_item_selected(index):
+	TextureSettingsServer.set_anisotropic_filtering_level(index as Viewport.AnisotropicFiltering)
+
+func _on_pixel_snap_toggled(toggled_on):
+	TextureSettingsServer.set_snap_2d_transforms_to_pixel(toggled_on)
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    GetNode<OptionButton>("Anisotropy").Selected = (int)TextureSettingsServer.GetAnisotropicFilteringLevel();
+    GetNode<CheckBox>("PixelSnap").ButtonPressed = TextureSettingsServer.IsSnap2DTransformsToPixelEnabled();
+    // Methods of the base class are called through Singleton.
+    GetNode<OptionButton>("DecalFilter").Disabled = !TextureSettingsServer.Singleton.IsValueSupported("decal_filter");
+}
+
+private void OnAnisotropyItemSelected(long index)
+{
+    TextureSettingsServer.SetAnisotropicFilteringLevel((Viewport.AnisotropicFiltering)index);
+}
+```
+
+## Guides
+
+- [Guide: Texture-Settings](Texture-Settings)
+- [Guide: Settings-Servers](Settings-Servers)
+- [Render Quality Settings](Render-Quality-Settings)
+- [Viewport registry](Viewport-Registry)

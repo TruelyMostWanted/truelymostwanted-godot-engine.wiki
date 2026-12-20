@@ -39,7 +39,9 @@ A timer created in code, without a scene.
 &emsp;6.9\. [restart](#restart)<br>
 &emsp;6.10\. [resume](#resume)<br>
 &emsp;6.11\. [start](#start)<br>
-&emsp;6.12\. [stop](#stop)
+&emsp;6.12\. [stop](#stop)<br>
+7\. [Example](#example)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -47,26 +49,6 @@ A timer created in code, without a scene.
 A `TimerInstance` is a timer of [TimeServer](Class-TimeServer) that is created in code with [`TimeServer.create_timer()`](Class-TimeServer#create_timer). It has the same methods and signals as the [Timer](Class-Timer) node, but needs no node in the scene tree. It is stopped until `start()` is called.
 
 A running instance is kept alive by [TimeServer](Class-TimeServer), so you do not have to store a reference to it. Its timer is freed when the instance is freed.
-
-**GDScript**
-```gdscript
-var info = TimerInfo.new()
-info.total_time = 2.5
-var timer = TimeServer.create_timer(info)
-timer.start()
-await timer.timeout
-print("Done")
-```
-
-**C#**
-```csharp
-var info = new TimerInfo();
-info.TotalTime = 2.5;
-TimerInstance timer = TimeServer.CreateTimer(info);
-timer.Start();
-await ToSignal(timer, TimerInstance.SignalName.Timeout);
-GD.Print("Done");
-```
 
 ## Properties
 
@@ -203,3 +185,29 @@ Starts the timer from the beginning, or resets it if it was started already. Emi
 `void` **stop**()
 
 Stops the timer. Emits `stopped`, but not `timeout`.
+
+## Example
+
+**GDScript**
+```gdscript
+var info = TimerInfo.new()
+info.total_time = 2.5
+var timer = TimeServer.create_timer(info)
+timer.start()
+await timer.timeout
+print("Done")
+```
+
+**C#**
+```csharp
+var info = new TimerInfo();
+info.TotalTime = 2.5;
+TimerInstance timer = TimeServer.CreateTimer(info);
+timer.Start();
+await ToSignal(timer, TimerInstance.SignalName.Timeout);
+GD.Print("Done");
+```
+
+## Guides
+
+- No guide yet.

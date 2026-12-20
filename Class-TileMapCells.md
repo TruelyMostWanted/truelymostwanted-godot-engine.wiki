@@ -15,30 +15,31 @@ Painted cells that several [TileMapLayer](Class-TileMapLayer) nodes share.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Signals](#signals)<br>
-&emsp;6.1\. [changed()](#changed)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [path_graph_neighbors](#path_graph_neighbors)<br>
-&emsp;7.2\. [resource_local_to_scene](#resource_local_to_scene)<br>
-&emsp;7.3\. [tile_map_data](#tile_map_data)<br>
-8\. [Method Descriptions](#method-descriptions)<br>
-&emsp;8.1\. [clear](#clear)<br>
-&emsp;8.2\. [erase_cell](#erase_cell)<br>
-&emsp;8.3\. [get_cell_alternative_tile](#get_cell_alternative_tile)<br>
-&emsp;8.4\. [get_cell_atlas_coords](#get_cell_atlas_coords)<br>
-&emsp;8.5\. [get_cell_source_id](#get_cell_source_id)<br>
-&emsp;8.6\. [get_used_cells](#get_used_cells)<br>
-&emsp;8.7\. [get_used_rect](#get_used_rect)<br>
-&emsp;8.8\. [set_cell](#set_cell)<br>
-9\. [Decisions](#decisions)<br>
-&emsp;9.1\. [What is the class called?](#what-is-the-class-called)<br>
-&emsp;9.2\. [Does a hole from the last game stay?](#does-a-hole-from-the-last-game-stay)<br>
-&emsp;9.3\. [Two running scenes need the same cells. How?](#two-running-scenes-need-the-same-cells-how)<br>
-&emsp;9.4\. [Is there a signal per cell?](#is-there-a-signal-per-cell)<br>
-&emsp;9.5\. [What happens with a cell too far away?](#what-happens-with-a-cell-too-far-away)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [changed()](#changed)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [path_graph_neighbors](#path_graph_neighbors)<br>
+&emsp;6.2\. [resource_local_to_scene](#resource_local_to_scene)<br>
+&emsp;6.3\. [tile_map_data](#tile_map_data)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [clear](#clear)<br>
+&emsp;7.2\. [erase_cell](#erase_cell)<br>
+&emsp;7.3\. [get_cell_alternative_tile](#get_cell_alternative_tile)<br>
+&emsp;7.4\. [get_cell_atlas_coords](#get_cell_atlas_coords)<br>
+&emsp;7.5\. [get_cell_source_id](#get_cell_source_id)<br>
+&emsp;7.6\. [get_used_cells](#get_used_cells)<br>
+&emsp;7.7\. [get_used_rect](#get_used_rect)<br>
+&emsp;7.8\. [set_cell](#set_cell)<br>
+8\. [Decisions](#decisions)<br>
+&emsp;8.1\. [What is the class called?](#what-is-the-class-called)<br>
+&emsp;8.2\. [Does a hole from the last game stay?](#does-a-hole-from-the-last-game-stay)<br>
+&emsp;8.3\. [Two running scenes need the same cells. How?](#two-running-scenes-need-the-same-cells-how)<br>
+&emsp;8.4\. [Is there a signal per cell?](#is-there-a-signal-per-cell)<br>
+&emsp;8.5\. [What happens with a cell too far away?](#what-happens-with-a-cell-too-far-away)<br>
+9\. [Example](#example)<br>
+10\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -57,43 +58,6 @@ A cell that a TileSet does not have stays in the list. A layer with that TileSet
 Each time a scene starts, it gets its own copy of the cells, shared by its layers. So a hole from the last game is gone when the level starts again. This is `resource_local_to_scene`, which is on by default in this class. Switch it off when two running scenes, such as a level and its HUD, must change the same cells.
 
 Without a layer, you can fill the cells in a background thread. Once a layer in the scene tree shows them, change them only on the main thread. It works the same on all platforms. The web export does it without threads.
-
-**GDScript**
-```gdscript
-func _ready() -> void:
-	var cells := TileMapCells.new()
-	for x in 10:
-		cells.set_cell(Vector2i(x, 0), 0, Vector2i(1, 0))
-	$Walls.shared_cells = cells
-	$WallShadow.shared_cells = cells
-
-	$Walls.erase_cell(Vector2i(7, 0))
-	print($WallShadow.get_cell_source_id(Vector2i(7, 0)))  # -1
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    var walls = GetNode<TileMapLayer>(path: "Walls");
-    var shadow = GetNode<TileMapLayer>(path: "WallShadow");
-
-    var cells = new TileMapCells();
-    for (int x = 0; x < 10; x++)
-    {
-        cells.SetCell(coords: new Vector2I(x: x, y: 0), sourceId: 0, atlasCoords: new Vector2I(x: 1, y: 0));
-    }
-    walls.SharedCells = cells;
-    shadow.SharedCells = cells;
-
-    walls.EraseCell(coords: new Vector2I(x: 7, y: 0));
-    GD.Print(shadow.GetCellSourceId(coords: new Vector2I(x: 7, y: 0)));  // -1
-}
-```
-
-## Tutorials
-
-- [Guide: Shared Tile Cells](Shared-Tile-Cells)
 
 ## Properties
 
@@ -230,3 +194,42 @@ It is refused with an error. The saved form holds -32,768 to 32,767, so the cell
 ```gdscript
 cells.set_cell(Vector2i(40000, 0), 0, Vector2i(1, 0))  # error, nothing changes
 ```
+
+## Example
+
+**GDScript**
+```gdscript
+func _ready() -> void:
+	var cells := TileMapCells.new()
+	for x in 10:
+		cells.set_cell(Vector2i(x, 0), 0, Vector2i(1, 0))
+	$Walls.shared_cells = cells
+	$WallShadow.shared_cells = cells
+
+	$Walls.erase_cell(Vector2i(7, 0))
+	print($WallShadow.get_cell_source_id(Vector2i(7, 0)))  # -1
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    var walls = GetNode<TileMapLayer>(path: "Walls");
+    var shadow = GetNode<TileMapLayer>(path: "WallShadow");
+
+    var cells = new TileMapCells();
+    for (int x = 0; x < 10; x++)
+    {
+        cells.SetCell(coords: new Vector2I(x: x, y: 0), sourceId: 0, atlasCoords: new Vector2I(x: 1, y: 0));
+    }
+    walls.SharedCells = cells;
+    shadow.SharedCells = cells;
+
+    walls.EraseCell(coords: new Vector2I(x: 7, y: 0));
+    GD.Print(shadow.GetCellSourceId(coords: new Vector2I(x: 7, y: 0)));  // -1
+}
+```
+
+## Guides
+
+- [Guide: Shared Tile Cells](Shared-Tile-Cells)

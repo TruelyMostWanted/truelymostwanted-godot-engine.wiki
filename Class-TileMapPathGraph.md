@@ -14,41 +14,42 @@ A pathfinding graph built from a [TileMapLayer](Class-TileMapLayer).
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [updated()](#updated)<br>
-6\. [Enumerations](#enumerations)<br>
-&emsp;6.1\. [enum Backend](#enum-backend)<br>
-&emsp;6.2\. [enum Neighbors](#enum-neighbors)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [options](#options)<br>
-8\. [Method Descriptions](#method-descriptions)<br>
-&emsp;8.1\. [_get_cell_cost](#_get_cell_cost)<br>
-&emsp;8.2\. [_is_cell_blocked](#_is_cell_blocked)<br>
-&emsp;8.3\. [cell_to_point_id](#cell_to_point_id)<br>
-&emsp;8.4\. [create](#create)<br>
-&emsp;8.5\. [draw_debug](#draw_debug)<br>
-&emsp;8.6\. [get_astar](#get_astar)<br>
-&emsp;8.7\. [get_astar_grid](#get_astar_grid)<br>
-&emsp;8.8\. [get_backend](#get_backend)<br>
-&emsp;8.9\. [get_bit_neighbor](#get_bit_neighbor)<br>
-&emsp;8.10\. [get_cell_cost](#get_cell_cost)<br>
-&emsp;8.11\. [get_cell_neighbors](#get_cell_neighbors)<br>
-&emsp;8.12\. [get_cell_path](#get_cell_path)<br>
-&emsp;8.13\. [get_layer](#get_layer)<br>
-&emsp;8.14\. [get_neighbor_bit](#get_neighbor_bit)<br>
-&emsp;8.15\. [get_point_path](#get_point_path)<br>
-&emsp;8.16\. [get_region](#get_region)<br>
-&emsp;8.17\. [is_cell_blocked](#is_cell_blocked)<br>
-&emsp;8.18\. [point_id_to_cell](#point_id_to_cell)<br>
-&emsp;8.19\. [set_cell_neighbors](#set_cell_neighbors)<br>
-&emsp;8.20\. [set_layer](#set_layer)<br>
-&emsp;8.21\. [update_all](#update_all)<br>
-&emsp;8.22\. [update_cells](#update_cells)<br>
-9\. [Planned Changes](#planned-changes)<br>
-&emsp;9.1\. [Version 0.4.0](#version-040)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+&emsp;4.1\. [updated()](#updated)<br>
+5\. [Enumerations](#enumerations)<br>
+&emsp;5.1\. [enum Backend](#enum-backend)<br>
+&emsp;5.2\. [enum Neighbors](#enum-neighbors)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [options](#options)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [_get_cell_cost](#_get_cell_cost)<br>
+&emsp;7.2\. [_is_cell_blocked](#_is_cell_blocked)<br>
+&emsp;7.3\. [cell_to_point_id](#cell_to_point_id)<br>
+&emsp;7.4\. [create](#create)<br>
+&emsp;7.5\. [draw_debug](#draw_debug)<br>
+&emsp;7.6\. [get_astar](#get_astar)<br>
+&emsp;7.7\. [get_astar_grid](#get_astar_grid)<br>
+&emsp;7.8\. [get_backend](#get_backend)<br>
+&emsp;7.9\. [get_bit_neighbor](#get_bit_neighbor)<br>
+&emsp;7.10\. [get_cell_cost](#get_cell_cost)<br>
+&emsp;7.11\. [get_cell_neighbors](#get_cell_neighbors)<br>
+&emsp;7.12\. [get_cell_path](#get_cell_path)<br>
+&emsp;7.13\. [get_layer](#get_layer)<br>
+&emsp;7.14\. [get_neighbor_bit](#get_neighbor_bit)<br>
+&emsp;7.15\. [get_point_path](#get_point_path)<br>
+&emsp;7.16\. [get_region](#get_region)<br>
+&emsp;7.17\. [is_cell_blocked](#is_cell_blocked)<br>
+&emsp;7.18\. [point_id_to_cell](#point_id_to_cell)<br>
+&emsp;7.19\. [set_cell_neighbors](#set_cell_neighbors)<br>
+&emsp;7.20\. [set_layer](#set_layer)<br>
+&emsp;7.21\. [update_all](#update_all)<br>
+&emsp;7.22\. [update_cells](#update_cells)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)<br>
+10\. [Planned Changes](#planned-changes)<br>
+&emsp;10.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
 
 ## Description
@@ -69,44 +70,7 @@ To see the graph, use `draw_debug()` at runtime, or the path graph toggle in the
 
 **Note:** `get_cell_neighbors()` returns `0` before the first build with `update_all()`.
 
-**GDScript**
-```gdscript
-var graph = TileMapPathGraph.create($Ground)
-var cells = graph.get_cell_path(Vector2i(0, 0), Vector2i(10, 4))
-var points = graph.get_point_path(Vector2i(0, 0), Vector2i(10, 4))
-
-$Ground.set_cell(Vector2i(5, 2), 0, Vector2i(1, 0))
-graph.update_cells([Vector2i(5, 2)])
-```
-
-**C#**
-```csharp
-var ground = GetNode<TileMapLayer>(path: "Ground");
-var graph = TileMapPathGraph.Create(layer: ground);
-var cells = graph.GetCellPath(from: new Vector2I(x: 0, y: 0), to: new Vector2I(x: 10, y: 4));
-var points = graph.GetPointPath(from: new Vector2I(x: 0, y: 0), to: new Vector2I(x: 10, y: 4));
-
-ground.SetCell(coords: new Vector2I(x: 5, y: 2), sourceId: 0, atlasCoords: new Vector2I(x: 1, y: 0));
-graph.UpdateCells(cells: [new Vector2I(x: 5, y: 2)]);
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<TileMapPathGraph> graph = TileMapPathGraph::create(ground);
-TypedArray<Vector2i> cells = graph->get_cell_path(Vector2i(0, 0), Vector2i(10, 4));
-PackedVector2Array points = graph->get_point_path(Vector2i(0, 0), Vector2i(10, 4));
-
-ground->set_cell(Vector2i(5, 2), 0, Vector2i(1, 0));
-TypedArray<Vector2i> changed;
-changed.push_back(Vector2i(5, 2));
-graph->update_cells(changed);
-```
-
 **Note:** Not thread-safe, like [AStar2D](https://docs.godotengine.org/en/stable/classes/class_astar2d.html): build and query on one thread. The graph backend uses several times the memory of the grid backend per cell; prefer square or diamond isometric maps for very large maps on the Web and mobile.
-
-## Tutorials
-
-- [Guide: Tile Map Pathfinding](Tile-Map-Pathfinding)
 
 ## Properties
 
@@ -368,6 +332,46 @@ Builds the whole graph from the layer: chooses the backend, takes the used rect,
 `void` **update_cells**(cells: `Vector2i[]`)
 
 Recomputes only `cells` (blocked state, cost and neighbors) after they were changed in the layer. Cells outside `get_region()` that now hold a tile trigger a full `update_all()`. Emits `updated`.
+
+## Example
+
+**GDScript**
+```gdscript
+var graph = TileMapPathGraph.create($Ground)
+var cells = graph.get_cell_path(Vector2i(0, 0), Vector2i(10, 4))
+var points = graph.get_point_path(Vector2i(0, 0), Vector2i(10, 4))
+
+$Ground.set_cell(Vector2i(5, 2), 0, Vector2i(1, 0))
+graph.update_cells([Vector2i(5, 2)])
+```
+
+**C#**
+```csharp
+var ground = GetNode<TileMapLayer>(path: "Ground");
+var graph = TileMapPathGraph.Create(layer: ground);
+var cells = graph.GetCellPath(from: new Vector2I(x: 0, y: 0), to: new Vector2I(x: 10, y: 4));
+var points = graph.GetPointPath(from: new Vector2I(x: 0, y: 0), to: new Vector2I(x: 10, y: 4));
+
+ground.SetCell(coords: new Vector2I(x: 5, y: 2), sourceId: 0, atlasCoords: new Vector2I(x: 1, y: 0));
+graph.UpdateCells(cells: [new Vector2I(x: 5, y: 2)]);
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<TileMapPathGraph> graph = TileMapPathGraph::create(ground);
+TypedArray<Vector2i> cells = graph->get_cell_path(Vector2i(0, 0), Vector2i(10, 4));
+PackedVector2Array points = graph->get_point_path(Vector2i(0, 0), Vector2i(10, 4));
+
+ground->set_cell(Vector2i(5, 2), 0, Vector2i(1, 0));
+TypedArray<Vector2i> changed;
+changed.push_back(Vector2i(5, 2));
+graph->update_cells(changed);
+```
+
+## Guides
+
+- [Guide: Tile Map Pathfinding](Tile-Map-Pathfinding)
+- [Tile Map Path Graph Debug](Tile-Map-Path-Graph-Debug)
 
 ## Planned Changes
 

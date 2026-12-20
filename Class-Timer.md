@@ -14,41 +14,37 @@ A countdown timer.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-6\. [Enumerations](#enumerations)<br>
-7\. [Property descriptions](#property-descriptions)<br>
-&emsp;7.1\. [`autostart`](#autostart)<br>
-&emsp;7.2\. [`current_time`](#current_time)<br>
-&emsp;7.3\. [`ignore_time_scale`](#ignore_time_scale)<br>
-&emsp;7.4\. [`one_shot`](#one_shot)<br>
-&emsp;7.5\. [`paused`](#paused)<br>
-&emsp;7.6\. [`process_callback`](#process_callback)<br>
-&emsp;7.7\. [`tick_mode`](#tick_mode)<br>
-&emsp;7.8\. [`time_left`](#time_left)<br>
-&emsp;7.9\. [`timer_info`](#timer_info)<br>
-&emsp;7.10\. [`wait_time`](#wait_time)<br>
-8\. [Method descriptions](#method-descriptions)<br>
-&emsp;8.1\. [`add_time(float time_sec)` -> void](#add_timefloat-time_sec---void)<br>
-&emsp;8.2\. [`get_time_text(String format)` -> String](#get_time_textstring-format---string)<br>
-&emsp;8.3\. [`get_timer_rid()` -> RID](#get_timer_rid---rid)<br>
-&emsp;8.4\. [`is_stopped()` -> bool](#is_stopped---bool)<br>
-&emsp;8.5\. [`pause()` -> void](#pause---void)<br>
-&emsp;8.6\. [`restart()` -> void](#restart---void)<br>
-&emsp;8.7\. [`resume()` -> void](#resume---void)<br>
-&emsp;8.8\. [`start(float time_sec)` -> void](#startfloat-time_sec---void)<br>
-&emsp;8.9\. [`stop()` -> void](#stop---void)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+5\. [Enumerations](#enumerations)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [`autostart`](#autostart)<br>
+&emsp;6.2\. [`current_time`](#current_time)<br>
+&emsp;6.3\. [`ignore_time_scale`](#ignore_time_scale)<br>
+&emsp;6.4\. [`one_shot`](#one_shot)<br>
+&emsp;6.5\. [`paused`](#paused)<br>
+&emsp;6.6\. [`process_callback`](#process_callback)<br>
+&emsp;6.7\. [`tick_mode`](#tick_mode)<br>
+&emsp;6.8\. [`time_left`](#time_left)<br>
+&emsp;6.9\. [`timer_info`](#timer_info)<br>
+&emsp;6.10\. [`wait_time`](#wait_time)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [`add_time(float time_sec)` -> void](#add_timefloat-time_sec---void)<br>
+&emsp;7.2\. [`get_time_text(String format)` -> String](#get_time_textstring-format---string)<br>
+&emsp;7.3\. [`get_timer_rid()` -> RID](#get_timer_rid---rid)<br>
+&emsp;7.4\. [`is_stopped()` -> bool](#is_stopped---bool)<br>
+&emsp;7.5\. [`pause()` -> void](#pause---void)<br>
+&emsp;7.6\. [`restart()` -> void](#restart---void)<br>
+&emsp;7.7\. [`resume()` -> void](#resume---void)<br>
+&emsp;7.8\. [`start(float time_sec)` -> void](#startfloat-time_sec---void)<br>
+&emsp;7.9\. [`stop()` -> void](#stop---void)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
 The `Timer` node is a countdown timer and is the simplest way to handle time-based logic in the engine. When a timer reaches the end of its `wait_time`, it will emit the `timeout` signal. After a timer enters the scene tree, it can be manually started with `start`. A timer node is also started automatically if `autostart` is `true`. Without requiring much code, a timer node can be added and configured in the editor. The `timeout` signal it emits can also be connected through the Signals dock in the editor:  func _on_timer_timeout(): print("Time to attack!")  **Note:** To create a one-shot timer without instantiating a node, use `create_timer`. **Note:** Timers are affected by `time_scale` unless `ignore_time_scale` is `true`. The higher the time scale, the sooner timers will end. How often a timer processes may depend on the framerate or `physics_ticks_per_second`. In this engine, `Timer` nodes have two code paths, chosen at startup by `application/run/timer_nodes_use_time_server`: - Off (default): the node runs on Godot's own code path (internal processing) and behaves exactly as in Godot. `timeout` is emitted during the node's `_process` or `_physics_process` step once `time_left` drops below `0`. The new members work as well: `started`, `stopped`, `pause_changed`, `pause`, `resume`, `restart`, `current_time`, `add_time`, `get_time_text`, `tick_mode` and the `timer_info` values that the node has itself. `ticked`, `alert_reached`, `tick_interval`, `alerts`, `time_scale` and `timer_name` have no effect, `get_timer_rid` returns an empty [RID], and `TimeServer` does not see the node. - On: the node is ticked by `TimeServer` and is not processed itself (`is_processing_internal` is `false`). `timeout` is emitted after all `_process` callbacks of the frame, at the same point where a [SceneTreeTimer] fires, once the end is reached; timers that end in the same frame fire in the order they were started. `process_priority` and `process_thread_group` do not change when it fires. All new members work, and `pause_all_timers` pauses the node (internal and editor `Timer` nodes are skipped). Calls from another thread run deferred on the main thread. A `Timer` whose `clock` names a clock added with `add_clock` (not a built-in clock) always uses the second path, without the project setting. Set the clock while the node is not running. On both paths, a timer started during the node pass does not count that frame's delta, and changing `wait_time` keeps the time left of the running cycle; the new value applies from the next cycle.
-
-## Tutorials
-
-- https://store.godotengine.org/asset/godot-foundation/dodge-the-creeps-demo/
 
 ## Properties
 
@@ -95,7 +91,7 @@ The `Timer` node is a countdown timer and is the simplest way to handle time-bas
 - `TIMER_PROCESS_PHYSICS` = 0: Update the timer every physics process frame (see `NOTIFICATION_INTERNAL_PHYSICS_PROCESS`).
 - `TIMER_PROCESS_IDLE` = 1: Update the timer every process (rendered) frame (see `NOTIFICATION_INTERNAL_PROCESS`).
 
-## Property descriptions
+## Property Descriptions
 
 ### `autostart`
 
@@ -157,7 +153,7 @@ float = `1.0`
 
 The time required for the timer to end, in seconds. This property can also be set every time `start` is called. A stopwatch (see `tick_mode`) also accepts `0`: it then counts up without an end and never emits `timeout`. Set `tick_mode` before setting `wait_time` to `0`; a countdown requires a time greater than zero. **Note:** Timers can only process once per physics or process frame (depending on the `process_callback`). An unstable framerate may cause the timer to end inconsistently, which is especially noticeable if the wait time is lower than roughly `0.05` seconds. For very short timers, it is recommended to write your own code instead of using a `Timer` node. Timers are also affected by `time_scale`.
 
-## Method descriptions
+## Method Descriptions
 
 ### `add_time(float time_sec)` -> void
 
@@ -194,3 +190,7 @@ Starts the timer, or resets the timer if it was started already. Fails if the ti
 ### `stop()` -> void
 
 Stops the timer. See also `paused`. Unlike `start`, this can safely be called if the timer is not inside the scene tree. **Note:** Calling `stop` does not emit the `timeout` signal, as the timer is not considered to have timed out. If this is desired, use `$Timer.timeout.emit()` after calling `stop` to manually emit the signal.
+
+## Guides
+
+- https://store.godotengine.org/asset/godot-foundation/dodge-the-creeps-demo/
