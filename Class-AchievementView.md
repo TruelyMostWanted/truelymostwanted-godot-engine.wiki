@@ -18,7 +18,7 @@ Lists all achievements, grouped by category. See [Achievements](Achievements) fo
 3\. [Enumerations](#enumerations)<br>
 4\. [Theme Properties](#theme-properties)<br>
 5\. [Example](#example)<br>
-6\. [See also](#see-also)
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -68,7 +68,8 @@ view->set_filter(AchievementView::FILTER_LOCKED);
 add_child(view);
 ```
 
-## See also
+## Guides
 
 - [Achievements](Achievements)
-- [Class-AchievementItem](Class-AchievementItem), [Class-AchievementsServer](Class-AchievementsServer)
+- See also: [Class-AchievementItem](Class-AchievementItem)
+- See also: [Class-AchievementsServer](Class-AchievementsServer)

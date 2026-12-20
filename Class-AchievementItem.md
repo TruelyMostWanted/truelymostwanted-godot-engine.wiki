@@ -17,7 +17,7 @@ Shows one achievement: icon, name, description, progress and unlock date. See [A
 2\. [Properties](#properties)<br>
 3\. [Theme Properties](#theme-properties)<br>
 4\. [Example](#example)<br>
-5\. [See also](#see-also)
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -64,7 +64,9 @@ item->set_achievement("slayer");
 add_child(item);
 ```
 
-## See also
+## Guides
 
 - [Achievements](Achievements)
-- [Class-AchievementView](Class-AchievementView), [Class-AchievementProgressBar](Class-AchievementProgressBar), [Class-AchievementsServer](Class-AchievementsServer)
+- See also: [Class-AchievementView](Class-AchievementView)
+- See also: [Class-AchievementProgressBar](Class-AchievementProgressBar)
+- See also: [Class-AchievementsServer](Class-AchievementsServer)

@@ -18,7 +18,7 @@ Shows unlocked achievements one after another. See [Achievements](Achievements) 
 3\. [Methods](#methods)<br>
 4\. [Theme Properties](#theme-properties)<br>
 5\. [Example](#example)<br>
-6\. [See also](#see-also)<br>
+6\. [Guides](#guides)<br>
 7\. [Planned Changes](#planned-changes)<br>
 &emsp;7.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
@@ -85,10 +85,11 @@ popup->set_duration(6.0);
 layer->add_child(popup);
 ```
 
-## See also
+## Guides
 
 - [Achievements](Achievements)
-- [Class-AchievementItem](Class-AchievementItem), [Class-AchievementsServer](Class-AchievementsServer)
+- See also: [Class-AchievementItem](Class-AchievementItem)
+- See also: [Class-AchievementsServer](Class-AchievementsServer)
 
 ## Planned Changes
 

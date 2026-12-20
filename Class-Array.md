@@ -15,9 +15,10 @@ The one linear type: list, stack, waiting line, heap and sorted list.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Planned Changes](#planned-changes)<br>
-&emsp;4.1\. [Version 0.4.0](#version-040)
+3\. [Example](#example)<br>
+4\. [Guides](#guides)<br>
+5\. [Planned Changes](#planned-changes)<br>
+&emsp;5.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
 
 ## Responsibility
@@ -42,6 +43,11 @@ Change a heap only with the heap methods. `push_back()`, `dequeue()` or `array[3
 It works the same on all platforms and on the web. As with every `Array`, two threads must not change it at the same time.
 
 **GDScript**
+
+In C#, every call that changes a read-only array throws `InvalidOperationException`, as `Add()` does. All other cases are the same as in GDScript.
+
+## Example
+
 ```gdscript
 var line: Array[String] = []
 line.enqueue("Goblin")
@@ -73,9 +79,7 @@ var scores = new Godot.Collections.Array<int> { 100, 250, 400 };
 GD.Print(scores.InsertSorted(value: 300));  // 2
 ```
 
-In C#, every call that changes a read-only array throws `InvalidOperationException`, as `Add()` does. All other cases are the same as in GDScript.
-
-## Tutorials
+## Guides
 
 - [Queues and heaps with Array](Array-Queues-And-Heaps)
 

@@ -15,24 +15,25 @@ Knows every parameter that the game was started with, also those the engine used
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Methods](#methods)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [get_parameter](#get_parameter)<br>
-&emsp;5.2\. [get_parameters](#get_parameters)<br>
-&emsp;5.3\. [get_value](#get_value)<br>
-&emsp;5.4\. [get_values](#get_values)<br>
-&emsp;5.5\. [has_parameter](#has_parameter)<br>
-&emsp;5.6\. [to_arguments](#to_arguments)<br>
-&emsp;5.7\. [to_command_line](#to_command_line)<br>
-6\. [Decisions](#decisions)<br>
-&emsp;6.1\. [Why not two arrays or a dictionary?](#why-not-two-arrays-or-a-dictionary)<br>
-&emsp;6.2\. [Does "has" mean that the engine knows it?](#does-has-mean-that-the-engine-knows-it)<br>
-&emsp;6.3\. [Is `foo` a value in `--custom foo`?](#is-foo-a-value-in---custom-foo)<br>
-&emsp;6.4\. [Why does the default decide the type?](#why-does-the-default-decide-the-type)<br>
-&emsp;6.5\. [Why do the methods of `OS` stay?](#why-do-the-methods-of-os-stay)<br>
-&emsp;6.6\. [Why can I not add a parameter?](#why-can-i-not-add-a-parameter)<br>
-&emsp;6.7\. [Why `to_arguments()` and not `get_arguments()`?](#why-to_arguments-and-not-get_arguments)
+3\. [Methods](#methods)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [get_parameter](#get_parameter)<br>
+&emsp;4.2\. [get_parameters](#get_parameters)<br>
+&emsp;4.3\. [get_value](#get_value)<br>
+&emsp;4.4\. [get_values](#get_values)<br>
+&emsp;4.5\. [has_parameter](#has_parameter)<br>
+&emsp;4.6\. [to_arguments](#to_arguments)<br>
+&emsp;4.7\. [to_command_line](#to_command_line)<br>
+5\. [Decisions](#decisions)<br>
+&emsp;5.1\. [Why not two arrays or a dictionary?](#why-not-two-arrays-or-a-dictionary)<br>
+&emsp;5.2\. [Does "has" mean that the engine knows it?](#does-has-mean-that-the-engine-knows-it)<br>
+&emsp;5.3\. [Is `foo` a value in `--custom foo`?](#is-foo-a-value-in---custom-foo)<br>
+&emsp;5.4\. [Why does the default decide the type?](#why-does-the-default-decide-the-type)<br>
+&emsp;5.5\. [Why do the methods of `OS` stay?](#why-do-the-methods-of-os-stay)<br>
+&emsp;5.6\. [Why can I not add a parameter?](#why-can-i-not-add-a-parameter)<br>
+&emsp;5.7\. [Why `to_arguments()` and not `get_arguments()`?](#why-to_arguments-and-not-get_arguments)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -57,20 +58,6 @@ godot --headless --max-fps 30 -- --level=2 --name "Red Fox" --hardcore
 ```
 
 **GDScript**
-```gdscript
-var level: int = ApplicationParameterServer.get_value("level", 1)            # 2
-var player: String = ApplicationParameterServer.get_value("name", "Player")  # Red Fox
-if ApplicationParameterServer.has_parameter("headless"):
-	print("No window")
-```
-
-**C#**
-```csharp
-int level = (int)ApplicationParameterServer.GetValue(name: "level", defaultValue: 1);                        // 2
-string player = (string)ApplicationParameterServer.GetValue(name: "name", defaultValue: "Player");           // Red Fox
-if (ApplicationParameterServer.HasParameter(name: "headless"))
-    GD.Print("No window");
-```
 
 **Names**
 
@@ -93,10 +80,6 @@ if (ApplicationParameterServer.HasParameter(name: "headless"))
 - The list is complete before the first script runs and never changes. Every thread can ask.
 - Nothing here prints a value on its own. Still, do not pass passwords this way: other programs on the same computer can read the parameters of a game.
 - Web: the parameters come from `args` of the page. Android: `--background_color`, `--debug_opengl`, `--disable_godot_splash`, `--edge_to_edge` and `--xr_mode_...` never reach the engine, so they are missing here. iOS: also `godot_cmdline` of the Info.plist. macOS: files opened with the app come last.
-
-## Tutorials
-
-- [Application Parameters](Application-Parameters)
 
 ## Methods
 
@@ -217,3 +200,24 @@ The list says how this game was started. For values that change, use a setting o
 ### Why `to_arguments()` and not `get_arguments()`?
 
 The list is turned into another form: arguments for a new start, or one line of text. `get_...` would sound like the stored list.
+
+## Example
+
+```gdscript
+var level: int = ApplicationParameterServer.get_value("level", 1)            # 2
+var player: String = ApplicationParameterServer.get_value("name", "Player")  # Red Fox
+if ApplicationParameterServer.has_parameter("headless"):
+	print("No window")
+```
+
+**C#**
+```csharp
+int level = (int)ApplicationParameterServer.GetValue(name: "level", defaultValue: 1);                        // 2
+string player = (string)ApplicationParameterServer.GetValue(name: "name", defaultValue: "Player");           // Red Fox
+if (ApplicationParameterServer.HasParameter(name: "headless"))
+    GD.Print("No window");
+```
+
+## Guides
+
+- [Application Parameters](Application-Parameters)

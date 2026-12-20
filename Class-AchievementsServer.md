@@ -20,7 +20,7 @@ Engine singleton that holds the achievements of the loaded `Achievements` resour
 5\. [Enumerations](#enumerations)<br>
 6\. [Project settings](#project-settings)<br>
 7\. [Example](#example)<br>
-8\. [See also](#see-also)
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -144,8 +144,14 @@ StatisticsServer::get_singleton()->add_value("meatpack/kills", 4);
 PackedFloat64Array progress = achievements->get_condition_progress("meatpack/slayer", 0);
 ```
 
-## See also
+## Guides
 
 - [Achievements](Achievements)
-- [Class-Achievement](Class-Achievement), [Class-Achievements](Class-Achievements), [Class-AchievementCondition](Class-AchievementCondition), [Class-AchievementState](Class-AchievementState)
-- [Class-AchievementItem](Class-AchievementItem), [Class-AchievementView](Class-AchievementView), [Class-AchievementProgressBar](Class-AchievementProgressBar), [Class-AchievementPopup](Class-AchievementPopup)
+- See also: [Class-Achievement](Class-Achievement)
+- See also: [Class-Achievements](Class-Achievements)
+- See also: [Class-AchievementCondition](Class-AchievementCondition)
+- See also: [Class-AchievementState](Class-AchievementState)
+- See also: [Class-AchievementItem](Class-AchievementItem)
+- See also: [Class-AchievementView](Class-AchievementView)
+- See also: [Class-AchievementProgressBar](Class-AchievementProgressBar)
+- See also: [Class-AchievementPopup](Class-AchievementPopup)

@@ -16,7 +16,7 @@ Shows the progress of one achievement. See [Achievements](Achievements) for the 
 1\. [Description](#description)<br>
 2\. [Properties](#properties)<br>
 3\. [Example](#example)<br>
-4\. [See also](#see-also)
+4\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -55,7 +55,8 @@ bar->set_condition_index(0);
 add_child(bar);
 ```
 
-## See also
+## Guides
 
 - [Achievements](Achievements)
-- [Class-AchievementItem](Class-AchievementItem), [Class-AchievementsServer](Class-AchievementsServer)
+- See also: [Class-AchievementItem](Class-AchievementItem)
+- See also: [Class-AchievementsServer](Class-AchievementsServer)

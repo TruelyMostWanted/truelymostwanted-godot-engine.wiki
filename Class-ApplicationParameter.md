@@ -15,20 +15,21 @@ One parameter that the game was started with: its name, its value, and who uses 
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Enumerations](#enumerations)<br>
-&emsp;6.1\. [enum ParameterKind](#enum-parameterkind)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [kind](#kind)<br>
-&emsp;7.2\. [name](#name)<br>
-&emsp;7.3\. [value](#value)<br>
-8\. [Method Descriptions](#method-descriptions)<br>
-&emsp;8.1\. [has_value](#has_value)<br>
-9\. [Decisions](#decisions)<br>
-&emsp;9.1\. [Why a class and not a Dictionary?](#why-a-class-and-not-a-dictionary)<br>
-&emsp;9.2\. [Why is there no property for the dashes?](#why-is-there-no-property-for-the-dashes)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Enumerations](#enumerations)<br>
+&emsp;5.1\. [enum ParameterKind](#enum-parameterkind)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [kind](#kind)<br>
+&emsp;6.2\. [name](#name)<br>
+&emsp;6.3\. [value](#value)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [has_value](#has_value)<br>
+8\. [Decisions](#decisions)<br>
+&emsp;8.1\. [Why a class and not a Dictionary?](#why-a-class-and-not-a-dictionary)<br>
+&emsp;8.2\. [Why is there no property for the dashes?](#why-is-there-no-property-for-the-dashes)<br>
+9\. [Example](#example)<br>
+10\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -47,24 +48,6 @@ You get it from `ApplicationParameterServer.get_parameter()` and `ApplicationPar
 - It never changes, so every thread can read it.
 
 **GDScript**
-```gdscript
-for parameter: ApplicationParameter in ApplicationParameterServer.get_parameters():
-	if parameter.kind == ApplicationParameter.KIND_GAME:
-		print(parameter.name, " = ", parameter.value)
-```
-
-**C#**
-```csharp
-foreach (ApplicationParameter parameter in ApplicationParameterServer.GetParameters())
-{
-    if (parameter.Kind == ApplicationParameter.ParameterKind.Game)
-        GD.Print($"{parameter.Name} = {parameter.Value}");
-}
-```
-
-## Tutorials
-
-- [Application Parameters](Application-Parameters)
 
 ## Properties
 
@@ -134,3 +117,24 @@ Only a formatted line needs them, and `to_command_line()` writes it.
 # Started with: -v --level=2
 parameter.name  # "verbose", then "level"
 ```
+
+## Example
+
+```gdscript
+for parameter: ApplicationParameter in ApplicationParameterServer.get_parameters():
+	if parameter.kind == ApplicationParameter.KIND_GAME:
+		print(parameter.name, " = ", parameter.value)
+```
+
+**C#**
+```csharp
+foreach (ApplicationParameter parameter in ApplicationParameterServer.GetParameters())
+{
+    if (parameter.Kind == ApplicationParameter.ParameterKind.Game)
+        GD.Print($"{parameter.Name} = {parameter.Value}");
+}
+```
+
+## Guides
+
+- [Application Parameters](Application-Parameters)

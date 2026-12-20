@@ -15,13 +15,14 @@ A button that mutes and unmutes one audio bus and shows if it is muted.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Theme Properties](#theme-properties)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [bus_name](#bus_name)<br>
-&emsp;6.2\. [store](#store)<br>
-7\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Theme Properties](#theme-properties)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [bus_name](#bus_name)<br>
+&emsp;5.2\. [store](#store)<br>
+6\. [Decisions](#decisions)<br>
+7\. [Example](#example)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -52,36 +53,6 @@ Put it next to an audio bus slider, or alone into a corner of the game. Without 
 Like every control in the scene tree, use it only on the main thread. From another thread, use `call_deferred()`. It works the same on all platforms and on the web.
 
 **GDScript**
-```gdscript
-func _ready() -> void:
-	var mute := AudioBusMuteButton.new()
-	mute.bus_name = &"Music"
-	mute.toggled.connect(_on_mute_toggled)
-	add_child(mute)
-
-func _on_mute_toggled(muted: bool) -> void:
-	print(muted)  # true after the first click
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    var mute = new AudioBusMuteButton();
-    mute.BusName = "Music";
-    mute.Toggled += OnMuteToggled;
-    AddChild(node: mute);
-}
-
-private void OnMuteToggled(bool muted)
-{
-    GD.Print(muted);  // True after the first click
-}
-```
-
-## Tutorials
-
-- [Audio-Bus-Mute-Button](Audio-Bus-Mute-Button)
 
 ## Properties
 
@@ -125,3 +96,36 @@ If `true`, the choice of the player goes through [AudioBusSettingsServer](Class-
 | Is there a `toggle_mute()` as at the slider? | No. Set `button_pressed`, or give the button a `shortcut`. (decided by the agent, 2026-12-20) | `$Mute.button_pressed = not $Mute.button_pressed` |
 | Why no signal for changes from outside? | A signal that answers the script's own change easily runs in circles. (decided by the agent, 2026-12-20) | `AudioServer.set_bus_mute(0, true)`: new picture, no `toggled`. |
 | What are the theme icons called? | `muted` and `unmuted`, as `checked` and `unchecked`. (decided by the agent, 2026-12-20) | `mute.add_theme_icon_override("muted", my_picture)` |
+
+## Example
+
+```gdscript
+func _ready() -> void:
+	var mute := AudioBusMuteButton.new()
+	mute.bus_name = &"Music"
+	mute.toggled.connect(_on_mute_toggled)
+	add_child(mute)
+
+func _on_mute_toggled(muted: bool) -> void:
+	print(muted)  # true after the first click
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    var mute = new AudioBusMuteButton();
+    mute.BusName = "Music";
+    mute.Toggled += OnMuteToggled;
+    AddChild(node: mute);
+}
+
+private void OnMuteToggled(bool muted)
+{
+    GD.Print(muted);  // True after the first click
+}
+```
+
+## Guides
+
+- [Audio-Bus-Mute-Button](Audio-Bus-Mute-Button)

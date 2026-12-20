@@ -14,62 +14,63 @@ Settings server for accessibility: UI scale, font size, color scheme, focus outl
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Signals](#signals)<br>
-&emsp;4.1\. [captions_enabled_changed(enabled: `bool`)](#captions_enabled_changedenabled-bool)<br>
-&emsp;4.2\. [color_scheme_changed(scheme: `AccessibilityColorScheme`)](#color_scheme_changedscheme-accessibilitycolorscheme)<br>
-&emsp;4.3\. [colorblind_mode_changed(mode: `ColorblindMode`)](#colorblind_mode_changedmode-colorblindmode)<br>
-&emsp;4.4\. [focus_outline_width_changed(width: `int`)](#focus_outline_width_changedwidth-int)<br>
-&emsp;4.5\. [font_size_factor_changed(factor: `float`)](#font_size_factor_changedfactor-float)<br>
-&emsp;4.6\. [reduce_motion_changed(enabled: `bool`)](#reduce_motion_changedenabled-bool)<br>
-&emsp;4.7\. [reduce_transparency_changed(enabled: `bool`)](#reduce_transparency_changedenabled-bool)<br>
-&emsp;4.8\. [speak_focused_controls_changed(enabled: `bool`)](#speak_focused_controls_changedenabled-bool)<br>
-&emsp;4.9\. [subtitle_scale_changed(scale: `float`)](#subtitle_scale_changedscale-float)<br>
-&emsp;4.10\. [subtitles_enabled_changed(enabled: `bool`)](#subtitles_enabled_changedenabled-bool)<br>
-&emsp;4.11\. [ui_scale_changed(scale: `float`)](#ui_scale_changedscale-float)<br>
-5\. [Enumerations](#enumerations)<br>
-&emsp;5.1\. [enum ColorScheme](#enum-colorscheme)<br>
-&emsp;5.2\. [enum ColorblindMode](#enum-colorblindmode)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [get_active_color_scheme](#get_active_color_scheme)<br>
-&emsp;6.2\. [get_animation_duration](#get_animation_duration)<br>
-&emsp;6.3\. [get_color_scheme](#get_color_scheme)<br>
-&emsp;6.4\. [get_colorblind_mode](#get_colorblind_mode)<br>
-&emsp;6.5\. [get_control_speech_text](#get_control_speech_text)<br>
-&emsp;6.6\. [get_custom_color_scheme_path](#get_custom_color_scheme_path)<br>
-&emsp;6.7\. [get_focus_outline_width](#get_focus_outline_width)<br>
-&emsp;6.8\. [get_font_size_factor](#get_font_size_factor)<br>
-&emsp;6.9\. [get_motion_scale](#get_motion_scale)<br>
-&emsp;6.10\. [get_overlay_theme](#get_overlay_theme)<br>
-&emsp;6.11\. [get_scheme_color](#get_scheme_color)<br>
-&emsp;6.12\. [get_speech_persona](#get_speech_persona)<br>
-&emsp;6.13\. [get_subtitle_scale](#get_subtitle_scale)<br>
-&emsp;6.14\. [get_ui_scale](#get_ui_scale)<br>
-&emsp;6.15\. [is_captions_enabled](#is_captions_enabled)<br>
-&emsp;6.16\. [is_reducing_motion](#is_reducing_motion)<br>
-&emsp;6.17\. [is_reducing_transparency](#is_reducing_transparency)<br>
-&emsp;6.18\. [is_screen_reader_active](#is_screen_reader_active)<br>
-&emsp;6.19\. [is_speaking_focused_controls](#is_speaking_focused_controls)<br>
-&emsp;6.20\. [is_subtitles_enabled](#is_subtitles_enabled)<br>
-&emsp;6.21\. [scale_font_size](#scale_font_size)<br>
-&emsp;6.22\. [scale_subtitle_font_size](#scale_subtitle_font_size)<br>
-&emsp;6.23\. [set_captions_enabled](#set_captions_enabled)<br>
-&emsp;6.24\. [set_color_scheme](#set_color_scheme)<br>
-&emsp;6.25\. [set_colorblind_mode](#set_colorblind_mode)<br>
-&emsp;6.26\. [set_custom_color_scheme_path](#set_custom_color_scheme_path)<br>
-&emsp;6.27\. [set_focus_outline_width](#set_focus_outline_width)<br>
-&emsp;6.28\. [set_font_size_factor](#set_font_size_factor)<br>
-&emsp;6.29\. [set_reduce_motion](#set_reduce_motion)<br>
-&emsp;6.30\. [set_reduce_transparency](#set_reduce_transparency)<br>
-&emsp;6.31\. [set_speak_focused_controls](#set_speak_focused_controls)<br>
-&emsp;6.32\. [set_speech_persona](#set_speech_persona)<br>
-&emsp;6.33\. [set_subtitle_scale](#set_subtitle_scale)<br>
-&emsp;6.34\. [set_subtitles_enabled](#set_subtitles_enabled)<br>
-&emsp;6.35\. [set_ui_scale](#set_ui_scale)<br>
-&emsp;6.36\. [speak_control](#speak_control)<br>
-7\. [Planned Changes](#planned-changes)<br>
-&emsp;7.1\. [Version 0.4.0](#version-040)
+2\. [Methods](#methods)<br>
+3\. [Signals](#signals)<br>
+&emsp;3.1\. [captions_enabled_changed(enabled: `bool`)](#captions_enabled_changedenabled-bool)<br>
+&emsp;3.2\. [color_scheme_changed(scheme: `AccessibilityColorScheme`)](#color_scheme_changedscheme-accessibilitycolorscheme)<br>
+&emsp;3.3\. [colorblind_mode_changed(mode: `ColorblindMode`)](#colorblind_mode_changedmode-colorblindmode)<br>
+&emsp;3.4\. [focus_outline_width_changed(width: `int`)](#focus_outline_width_changedwidth-int)<br>
+&emsp;3.5\. [font_size_factor_changed(factor: `float`)](#font_size_factor_changedfactor-float)<br>
+&emsp;3.6\. [reduce_motion_changed(enabled: `bool`)](#reduce_motion_changedenabled-bool)<br>
+&emsp;3.7\. [reduce_transparency_changed(enabled: `bool`)](#reduce_transparency_changedenabled-bool)<br>
+&emsp;3.8\. [speak_focused_controls_changed(enabled: `bool`)](#speak_focused_controls_changedenabled-bool)<br>
+&emsp;3.9\. [subtitle_scale_changed(scale: `float`)](#subtitle_scale_changedscale-float)<br>
+&emsp;3.10\. [subtitles_enabled_changed(enabled: `bool`)](#subtitles_enabled_changedenabled-bool)<br>
+&emsp;3.11\. [ui_scale_changed(scale: `float`)](#ui_scale_changedscale-float)<br>
+4\. [Enumerations](#enumerations)<br>
+&emsp;4.1\. [enum ColorScheme](#enum-colorscheme)<br>
+&emsp;4.2\. [enum ColorblindMode](#enum-colorblindmode)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [get_active_color_scheme](#get_active_color_scheme)<br>
+&emsp;5.2\. [get_animation_duration](#get_animation_duration)<br>
+&emsp;5.3\. [get_color_scheme](#get_color_scheme)<br>
+&emsp;5.4\. [get_colorblind_mode](#get_colorblind_mode)<br>
+&emsp;5.5\. [get_control_speech_text](#get_control_speech_text)<br>
+&emsp;5.6\. [get_custom_color_scheme_path](#get_custom_color_scheme_path)<br>
+&emsp;5.7\. [get_focus_outline_width](#get_focus_outline_width)<br>
+&emsp;5.8\. [get_font_size_factor](#get_font_size_factor)<br>
+&emsp;5.9\. [get_motion_scale](#get_motion_scale)<br>
+&emsp;5.10\. [get_overlay_theme](#get_overlay_theme)<br>
+&emsp;5.11\. [get_scheme_color](#get_scheme_color)<br>
+&emsp;5.12\. [get_speech_persona](#get_speech_persona)<br>
+&emsp;5.13\. [get_subtitle_scale](#get_subtitle_scale)<br>
+&emsp;5.14\. [get_ui_scale](#get_ui_scale)<br>
+&emsp;5.15\. [is_captions_enabled](#is_captions_enabled)<br>
+&emsp;5.16\. [is_reducing_motion](#is_reducing_motion)<br>
+&emsp;5.17\. [is_reducing_transparency](#is_reducing_transparency)<br>
+&emsp;5.18\. [is_screen_reader_active](#is_screen_reader_active)<br>
+&emsp;5.19\. [is_speaking_focused_controls](#is_speaking_focused_controls)<br>
+&emsp;5.20\. [is_subtitles_enabled](#is_subtitles_enabled)<br>
+&emsp;5.21\. [scale_font_size](#scale_font_size)<br>
+&emsp;5.22\. [scale_subtitle_font_size](#scale_subtitle_font_size)<br>
+&emsp;5.23\. [set_captions_enabled](#set_captions_enabled)<br>
+&emsp;5.24\. [set_color_scheme](#set_color_scheme)<br>
+&emsp;5.25\. [set_colorblind_mode](#set_colorblind_mode)<br>
+&emsp;5.26\. [set_custom_color_scheme_path](#set_custom_color_scheme_path)<br>
+&emsp;5.27\. [set_focus_outline_width](#set_focus_outline_width)<br>
+&emsp;5.28\. [set_font_size_factor](#set_font_size_factor)<br>
+&emsp;5.29\. [set_reduce_motion](#set_reduce_motion)<br>
+&emsp;5.30\. [set_reduce_transparency](#set_reduce_transparency)<br>
+&emsp;5.31\. [set_speak_focused_controls](#set_speak_focused_controls)<br>
+&emsp;5.32\. [set_speech_persona](#set_speech_persona)<br>
+&emsp;5.33\. [set_subtitle_scale](#set_subtitle_scale)<br>
+&emsp;5.34\. [set_subtitles_enabled](#set_subtitles_enabled)<br>
+&emsp;5.35\. [set_ui_scale](#set_ui_scale)<br>
+&emsp;5.36\. [speak_control](#speak_control)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)<br>
+8\. [Planned Changes](#planned-changes)<br>
+&emsp;8.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
 
 ## Description
@@ -87,52 +88,10 @@ Settings server for accessibility: UI scale, font size, color scheme, focus outl
 **Defaults from the OS:** when the domain starts, `DisplayServer.accessibility_should_reduce_animation()`, `DisplayServer.accessibility_should_reduce_transparency()` and `DisplayServer.accessibility_should_increase_contrast()` set the defaults of reduced motion, reduced transparency and the color scheme (`COLOR_SCHEME_HIGH_CONTRAST_DARK`). Platforms that don't answer (builds without AccessKit, headless, Android, iOS, Web) keep the off defaults. A value the player has saved always wins.
 
 **GDScript**
-```gdscript
-func _ready():
-	# Options menu.
-	$UIScale.value = AccessibilitySettingsServer.get_ui_scale()
-	$UIScale.value_changed.connect(AccessibilitySettingsServer.set_ui_scale)
-	$HighContrast.toggled.connect(func(on):
-		AccessibilitySettingsServer.set_color_scheme(
-				AccessibilitySettingsServer.COLOR_SCHEME_HIGH_CONTRAST_DARK if on
-				else AccessibilitySettingsServer.COLOR_SCHEME_DEFAULT))
-	$Save.pressed.connect(AccessibilitySettingsServer.save)
-
-func open_panel():
-	# Game-side: no animation when the player asked for reduced motion.
-	var tween = create_tween()
-	tween.tween_property($Panel, "position:y", 0.0, AccessibilitySettingsServer.get_animation_duration(0.3))
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-	// Options menu.
-	GetNode<Slider>(path: "UIScale").Value = AccessibilitySettingsServer.GetUiScale();
-	GetNode<Slider>(path: "UIScale").ValueChanged += value => AccessibilitySettingsServer.SetUiScale(scale: (float)value);
-	GetNode<CheckButton>(path: "HighContrast").Toggled += on => AccessibilitySettingsServer.SetColorScheme(scheme: on
-			? AccessibilitySettingsServer.ColorScheme.HighContrastDark
-			: AccessibilitySettingsServer.ColorScheme.Default);
-	GetNode<Button>(path: "Save").Pressed += () => AccessibilitySettingsServer.Singleton.Save();
-}
-
-public void OpenPanel()
-{
-	// Game-side: no animation when the player asked for reduced motion.
-	Tween tween = CreateTween();
-	tween.TweenProperty(@object: GetNode(path: "Panel"), property: "position:y", finalVal: 0.0, duration: AccessibilitySettingsServer.GetAnimationDuration(duration: 0.3));
-}
-```
 
 **Platforms:** all values work on Windows, Linux, macOS, Android, iOS and Web. Spoken focus needs a voice ([`TTSServer.is_available()`](Class-TTSServer#is_available)).
 
 **Note:** Call the methods from the main thread only. Only the root window is covered: embedded sub-windows have their own focus and theme.
-
-## Tutorials
-
-- [Guide: Accessibility-Settings](Accessibility-Settings)
-- [Guide: Settings-Servers](Settings-Servers)
 
 ## Methods
 
@@ -446,6 +405,53 @@ Sets [`AccessibilitySettings.ui_scale`](Class-AccessibilitySettings#ui_scale). W
 `int` **speak_control**(control: `Control`)
 
 Speaks the text of `control` (see `get_control_speech_text()`) with [TTSServer](Class-TTSServer) and the persona [`AccessibilitySettings.speech_persona`](Class-AccessibilitySettings#speech_persona) (the default persona if it is empty or unknown). Stops what is still spoken first. Works whether [`AccessibilitySettings.speak_focused_controls`](Class-AccessibilitySettings#speak_focused_controls) is on or not, for example for a "read aloud" button. Returns the utterance ID, or `-1` if there is no text or no voice.
+
+## Example
+
+```gdscript
+func _ready():
+	# Options menu.
+	$UIScale.value = AccessibilitySettingsServer.get_ui_scale()
+	$UIScale.value_changed.connect(AccessibilitySettingsServer.set_ui_scale)
+	$HighContrast.toggled.connect(func(on):
+		AccessibilitySettingsServer.set_color_scheme(
+				AccessibilitySettingsServer.COLOR_SCHEME_HIGH_CONTRAST_DARK if on
+				else AccessibilitySettingsServer.COLOR_SCHEME_DEFAULT))
+	$Save.pressed.connect(AccessibilitySettingsServer.save)
+
+func open_panel():
+	# Game-side: no animation when the player asked for reduced motion.
+	var tween = create_tween()
+	tween.tween_property($Panel, "position:y", 0.0, AccessibilitySettingsServer.get_animation_duration(0.3))
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+	// Options menu.
+	GetNode<Slider>(path: "UIScale").Value = AccessibilitySettingsServer.GetUiScale();
+	GetNode<Slider>(path: "UIScale").ValueChanged += value => AccessibilitySettingsServer.SetUiScale(scale: (float)value);
+	GetNode<CheckButton>(path: "HighContrast").Toggled += on => AccessibilitySettingsServer.SetColorScheme(scheme: on
+			? AccessibilitySettingsServer.ColorScheme.HighContrastDark
+			: AccessibilitySettingsServer.ColorScheme.Default);
+	GetNode<Button>(path: "Save").Pressed += () => AccessibilitySettingsServer.Singleton.Save();
+}
+
+public void OpenPanel()
+{
+	// Game-side: no animation when the player asked for reduced motion.
+	Tween tween = CreateTween();
+	tween.TweenProperty(@object: GetNode(path: "Panel"), property: "position:y", finalVal: 0.0, duration: AccessibilitySettingsServer.GetAnimationDuration(duration: 0.3));
+}
+```
+
+## Guides
+
+- [Guide: Accessibility-Settings](Accessibility-Settings)
+- [Guide: Settings-Servers](Settings-Servers)
+- [Color-Tokens](Color-Tokens)
+- [Subtitle display](Subtitle-Display)
 
 ## Planned Changes
 

@@ -18,7 +18,7 @@ A condition of an `Achievement` on the value of a statistic. See [Achievements](
 3\. [Methods](#methods)<br>
 4\. [Enumerations](#enumerations)<br>
 5\. [Example](#example)<br>
-6\. [See also](#see-also)
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -81,7 +81,8 @@ cond->set_value(500.0);
 UtilityFunctions::print(cond->is_met(512.0));
 ```
 
-## See also
+## Guides
 
 - [Achievements](Achievements)
-- [Class-Achievement](Class-Achievement), [Class-AchievementsServer](Class-AchievementsServer)
+- See also: [Class-Achievement](Class-Achievement)
+- See also: [Class-AchievementsServer](Class-AchievementsServer)

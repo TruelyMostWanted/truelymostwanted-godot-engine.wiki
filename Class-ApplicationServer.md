@@ -15,22 +15,23 @@ Says what happens to the whole game: focus lost and back, gone to the background
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [background_entered()](#background_entered)<br>
-&emsp;5.2\. [background_exited()](#background_exited)<br>
-&emsp;5.3\. [focus_entered()](#focus_entered)<br>
-&emsp;5.4\. [focus_exited()](#focus_exited)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [is_application_in_background](#is_application_in_background)<br>
-7\. [Decisions](#decisions)<br>
-&emsp;7.1\. [Why a server and not `SceneTree`?](#why-a-server-and-not-scenetree)<br>
-&emsp;7.2\. [Why not only Godot's notification?](#why-not-only-godots-notification)<br>
-&emsp;7.3\. [Why "entered" and "exited"?](#why-entered-and-exited)<br>
-&emsp;7.4\. [`Window` has `focus_entered` too. What is the difference?](#window-has-focus_entered-too-what-is-the-difference)<br>
-&emsp;7.5\. [Is there a question for the focus?](#is-there-a-question-for-the-focus)<br>
-&emsp;7.6\. [How does a script play it without a phone?](#how-does-a-script-play-it-without-a-phone)
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+&emsp;4.1\. [background_entered()](#background_entered)<br>
+&emsp;4.2\. [background_exited()](#background_exited)<br>
+&emsp;4.3\. [focus_entered()](#focus_entered)<br>
+&emsp;4.4\. [focus_exited()](#focus_exited)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [is_application_in_background](#is_application_in_background)<br>
+6\. [Decisions](#decisions)<br>
+&emsp;6.1\. [Why a server and not `SceneTree`?](#why-a-server-and-not-scenetree)<br>
+&emsp;6.2\. [Why not only Godot's notification?](#why-not-only-godots-notification)<br>
+&emsp;6.3\. [Why "entered" and "exited"?](#why-entered-and-exited)<br>
+&emsp;6.4\. [`Window` has `focus_entered` too. What is the difference?](#window-has-focus_entered-too-what-is-the-difference)<br>
+&emsp;6.5\. [Is there a question for the focus?](#is-there-a-question-for-the-focus)<br>
+&emsp;6.6\. [How does a script play it without a phone?](#how-does-a-script-play-it-without-a-phone)<br>
+7\. [Example](#example)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -75,32 +76,8 @@ A game starts in focus and not in the background. So the first signal is always 
 - **Web:** also sends `NOTIFICATION_APPLICATION_PAUSED` and `NOTIFICATION_APPLICATION_RESUMED` now. The desktop does not, because a minimized game runs on.
 
 **GDScript**
-```gdscript
-func _ready() -> void:
-	ApplicationServer.background_entered.connect(save_game)
-	ApplicationServer.background_exited.connect(show_pause_menu)
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    ApplicationServer.BackgroundEntered += SaveGame;
-    ApplicationServer.BackgroundExited += ShowPauseMenu;
-}
-
-public override void _ExitTree()
-{
-    ApplicationServer.BackgroundEntered -= SaveGame;
-    ApplicationServer.BackgroundExited -= ShowPauseMenu;
-}
-```
 
 The server lives longer than a scene. In C#, disconnect in `_ExitTree()` as above. In GDScript, connect a function of the node instead of a lambda.
-
-## Tutorials
-
-- [App in the background](App-In-Background)
 
 ## Methods
 
@@ -185,3 +162,30 @@ get_tree().notification(NOTIFICATION_APPLICATION_PAUSED)
 print(ApplicationServer.is_application_in_background())  # true
 get_tree().notification(NOTIFICATION_APPLICATION_RESUMED)
 ```
+
+## Example
+
+```gdscript
+func _ready() -> void:
+	ApplicationServer.background_entered.connect(save_game)
+	ApplicationServer.background_exited.connect(show_pause_menu)
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    ApplicationServer.BackgroundEntered += SaveGame;
+    ApplicationServer.BackgroundExited += ShowPauseMenu;
+}
+
+public override void _ExitTree()
+{
+    ApplicationServer.BackgroundEntered -= SaveGame;
+    ApplicationServer.BackgroundExited -= ShowPauseMenu;
+}
+```
+
+## Guides
+
+- [App in the background](App-In-Background)

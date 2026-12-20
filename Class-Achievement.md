@@ -17,7 +17,7 @@ Definition of one achievement: text, icons and the conditions that unlock it. Se
 2\. [Properties](#properties)<br>
 3\. [Enumerations](#enumerations)<br>
 4\. [Example](#example)<br>
-5\. [See also](#see-also)
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -81,7 +81,9 @@ slayer->set_display_name("Slayer");
 slayer->set_match_mode(Achievement::MATCH_ANY);
 ```
 
-## See also
+## Guides
 
 - [Achievements](Achievements)
-- [Class-AchievementCondition](Class-AchievementCondition), [Class-Achievements](Class-Achievements), [Class-AchievementsServer](Class-AchievementsServer)
+- See also: [Class-AchievementCondition](Class-AchievementCondition)
+- See also: [Class-Achievements](Class-Achievements)
+- See also: [Class-AchievementsServer](Class-AchievementsServer)

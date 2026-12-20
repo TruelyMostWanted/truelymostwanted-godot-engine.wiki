@@ -15,32 +15,33 @@ A texture that plays a GIF or an animated PNG.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Signals](#signals)<br>
-7\. [Enumerations](#enumerations)<br>
-8\. [Property Descriptions](#property-descriptions)<br>
-&emsp;8.1\. [animated_image](#animated_image)<br>
-&emsp;8.2\. [clock](#clock)<br>
-&emsp;8.3\. [current_frame](#current_frame)<br>
-&emsp;8.4\. [loop_mode](#loop_mode)<br>
-&emsp;8.5\. [mipmaps](#mipmaps)<br>
-&emsp;8.6\. [paused](#paused)<br>
-&emsp;8.7\. [speed_scale](#speed_scale)<br>
-9\. [Method Descriptions](#method-descriptions)<br>
-&emsp;9.1\. [create_from_animated_image](#create_from_animated_image)<br>
-&emsp;9.2\. [is_playing](#is_playing)<br>
-&emsp;9.3\. [restart](#restart)<br>
-10\. [Signal Descriptions](#signal-descriptions)<br>
-&emsp;10.1\. [finished](#finished)<br>
-11\. [Enumeration Descriptions](#enumeration-descriptions)<br>
-&emsp;11.1\. [LoopMode](#loopmode)<br>
-12\. [Decisions](#decisions)<br>
-&emsp;12.1\. [Why not AnimatedTexture?](#why-not-animatedtexture)<br>
-&emsp;12.2\. [Why a clock and not a process mode?](#why-a-clock-and-not-a-process-mode)<br>
-&emsp;12.3\. [Why is the property not called image?](#why-is-the-property-not-called-image)<br>
-&emsp;12.4\. [When does it start?](#when-does-it-start)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Signals](#signals)<br>
+6\. [Enumerations](#enumerations)<br>
+7\. [Property Descriptions](#property-descriptions)<br>
+&emsp;7.1\. [animated_image](#animated_image)<br>
+&emsp;7.2\. [clock](#clock)<br>
+&emsp;7.3\. [current_frame](#current_frame)<br>
+&emsp;7.4\. [loop_mode](#loop_mode)<br>
+&emsp;7.5\. [mipmaps](#mipmaps)<br>
+&emsp;7.6\. [paused](#paused)<br>
+&emsp;7.7\. [speed_scale](#speed_scale)<br>
+8\. [Method Descriptions](#method-descriptions)<br>
+&emsp;8.1\. [create_from_animated_image](#create_from_animated_image)<br>
+&emsp;8.2\. [is_playing](#is_playing)<br>
+&emsp;8.3\. [restart](#restart)<br>
+9\. [Signal Descriptions](#signal-descriptions)<br>
+&emsp;9.1\. [finished](#finished)<br>
+10\. [Enumeration Descriptions](#enumeration-descriptions)<br>
+&emsp;10.1\. [LoopMode](#loopmode)<br>
+11\. [Decisions](#decisions)<br>
+&emsp;11.1\. [Why not AnimatedTexture?](#why-not-animatedtexture)<br>
+&emsp;11.2\. [Why a clock and not a process mode?](#why-a-clock-and-not-a-process-mode)<br>
+&emsp;11.3\. [Why is the property not called image?](#why-is-the-property-not-called-image)<br>
+&emsp;11.4\. [When does it start?](#when-does-it-start)<br>
+12\. [Example](#example)<br>
+13\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -65,22 +66,6 @@ Only the current and the next frame are unpacked, so a long animation needs as m
 Use it on the main thread. Without threads, as on the web, frames are read on the main thread too.
 
 **GDScript**
-```gdscript
-var fire: AnimatedImageTexture = load("res://fire.gif")
-$Sprite2D.texture = fire
-fire.speed_scale = 0.5  # half as fast
-```
-
-**C#**
-```csharp
-AnimatedImageTexture fire = GD.Load<AnimatedImageTexture>(path: "res://fire.gif");
-GetNode<Sprite2D>(path: "Sprite2D").Texture = fire;
-fire.SpeedScale = 0.5f;  // half as fast
-```
-
-## Tutorials
-
-- [Animated images](Animated-Images)
 
 ## Properties
 
@@ -241,3 +226,22 @@ When it is used for the first time. An explosion that I load early would be over
 var explosion: AnimatedImageTexture = preload("res://explosion.gif")  # waits
 $Sprite2D.texture = explosion                                         # starts when it is drawn
 ```
+
+## Example
+
+```gdscript
+var fire: AnimatedImageTexture = load("res://fire.gif")
+$Sprite2D.texture = fire
+fire.speed_scale = 0.5  # half as fast
+```
+
+**C#**
+```csharp
+AnimatedImageTexture fire = GD.Load<AnimatedImageTexture>(path: "res://fire.gif");
+GetNode<Sprite2D>(path: "Sprite2D").Texture = fire;
+fire.SpeedScale = 0.5f;  // half as fast
+```
+
+## Guides
+
+- [Animated images](Animated-Images)

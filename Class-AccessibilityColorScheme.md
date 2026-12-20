@@ -14,26 +14,26 @@ The colors of an accessibility color scheme for the GUI.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [accent_border_color](#accent_border_color)<br>
-&emsp;5.2\. [accent_color](#accent_color)<br>
-&emsp;5.3\. [border_color](#border_color)<br>
-&emsp;5.4\. [border_width](#border_width)<br>
-&emsp;5.5\. [caution_color](#caution_color)<br>
-&emsp;5.6\. [field_text_color](#field_text_color)<br>
-&emsp;5.7\. [focus_color](#focus_color)<br>
-&emsp;5.8\. [ok_color](#ok_color)<br>
-&emsp;5.9\. [problem_color](#problem_color)<br>
-&emsp;5.10\. [selection_color](#selection_color)<br>
-&emsp;5.11\. [surface_color](#surface_color)<br>
-&emsp;5.12\. [text_color](#text_color)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [create_high_contrast_dark](#create_high_contrast_dark)<br>
-&emsp;6.2\. [create_high_contrast_light](#create_high_contrast_light)<br>
-&emsp;6.3\. [get_role_color](#get_role_color)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [accent_border_color](#accent_border_color)<br>
+&emsp;4.2\. [accent_color](#accent_color)<br>
+&emsp;4.3\. [border_color](#border_color)<br>
+&emsp;4.4\. [border_width](#border_width)<br>
+&emsp;4.5\. [caution_color](#caution_color)<br>
+&emsp;4.6\. [field_text_color](#field_text_color)<br>
+&emsp;4.7\. [focus_color](#focus_color)<br>
+&emsp;4.8\. [ok_color](#ok_color)<br>
+&emsp;4.9\. [problem_color](#problem_color)<br>
+&emsp;4.10\. [selection_color](#selection_color)<br>
+&emsp;4.11\. [surface_color](#surface_color)<br>
+&emsp;4.12\. [text_color](#text_color)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [create_high_contrast_dark](#create_high_contrast_dark)<br>
+&emsp;5.2\. [create_high_contrast_light](#create_high_contrast_light)<br>
+&emsp;5.3\. [get_role_color](#get_role_color)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -43,10 +43,6 @@ A color scheme that [AccessibilitySettingsServer](Class-AccessibilitySettingsSer
 Two schemes are built in (`create_high_contrast_dark()`, `create_high_contrast_light()`). For an own scheme, save an `AccessibilityColorScheme` as a `.tres` file and set its path with [`AccessibilitySettingsServer.set_custom_color_scheme_path()`](Class-AccessibilitySettingsServer#set_custom_color_scheme_path) and `AccessibilitySettingsServer.COLOR_SCHEME_CUSTOM`.
 
 The default values are the dark high-contrast scheme.
-
-## Tutorials
-
-- [Guide: Accessibility-Settings](Accessibility-Settings)
 
 ## Properties
 
@@ -175,3 +171,7 @@ Returns a new scheme with black text on white surfaces, black borders, a blue fo
 `Color` **get_role_color**(role: `StringName`, default: `Color` = `Color(0, 0, 0, 1)`) const
 
 Returns the color of `role`: `text`, `field_text`, `ok`, `problem`, `caution`, `selection`, `focus`, `surface`, `accent`, `border` or `accent_border` (the property name without `_color`). Returns `default` for any other role.
+
+## Guides
+
+- [Guide: Accessibility-Settings](Accessibility-Settings)

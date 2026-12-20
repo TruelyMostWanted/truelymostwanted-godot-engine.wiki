@@ -17,7 +17,7 @@ Read-only copy of the state of one achievement. See [Achievements](Achievements)
 2\. [Properties](#properties)<br>
 3\. [Methods](#methods)<br>
 4\. [Example](#example)<br>
-5\. [See also](#see-also)
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -62,7 +62,7 @@ Ref<AchievementState> state = AchievementsServer::get_singleton()->get_state("sl
 UtilityFunctions::print("unlocked: ", state->is_unlocked(), " at ", state->get_unlock_time());
 ```
 
-## See also
+## Guides
 
 - [Achievements](Achievements)
-- [Class-AchievementsServer](Class-AchievementsServer)
+- See also: [Class-AchievementsServer](Class-AchievementsServer)

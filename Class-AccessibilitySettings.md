@@ -14,22 +14,22 @@ Settings resource of [AccessibilitySettingsServer](Class-AccessibilitySettingsSe
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Property Descriptions](#property-descriptions)<br>
-&emsp;4.1\. [captions_enabled](#captions_enabled)<br>
-&emsp;4.2\. [color_scheme](#color_scheme)<br>
-&emsp;4.3\. [colorblind_mode](#colorblind_mode)<br>
-&emsp;4.4\. [custom_color_scheme_path](#custom_color_scheme_path)<br>
-&emsp;4.5\. [focus_outline_width](#focus_outline_width)<br>
-&emsp;4.6\. [font_size_factor](#font_size_factor)<br>
-&emsp;4.7\. [reduce_motion](#reduce_motion)<br>
-&emsp;4.8\. [reduce_transparency](#reduce_transparency)<br>
-&emsp;4.9\. [speak_focused_controls](#speak_focused_controls)<br>
-&emsp;4.10\. [speech_persona](#speech_persona)<br>
-&emsp;4.11\. [subtitle_scale](#subtitle_scale)<br>
-&emsp;4.12\. [subtitles_enabled](#subtitles_enabled)<br>
-&emsp;4.13\. [ui_scale](#ui_scale)<br>
+2\. [Properties](#properties)<br>
+3\. [Property Descriptions](#property-descriptions)<br>
+&emsp;3.1\. [captions_enabled](#captions_enabled)<br>
+&emsp;3.2\. [color_scheme](#color_scheme)<br>
+&emsp;3.3\. [colorblind_mode](#colorblind_mode)<br>
+&emsp;3.4\. [custom_color_scheme_path](#custom_color_scheme_path)<br>
+&emsp;3.5\. [focus_outline_width](#focus_outline_width)<br>
+&emsp;3.6\. [font_size_factor](#font_size_factor)<br>
+&emsp;3.7\. [reduce_motion](#reduce_motion)<br>
+&emsp;3.8\. [reduce_transparency](#reduce_transparency)<br>
+&emsp;3.9\. [speak_focused_controls](#speak_focused_controls)<br>
+&emsp;3.10\. [speech_persona](#speech_persona)<br>
+&emsp;3.11\. [subtitle_scale](#subtitle_scale)<br>
+&emsp;3.12\. [subtitles_enabled](#subtitles_enabled)<br>
+&emsp;3.13\. [ui_scale](#ui_scale)<br>
+4\. [Guides](#guides)<br>
 5\. [Planned Changes](#planned-changes)<br>
 &emsp;5.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
@@ -41,10 +41,6 @@ The data of the settings domain `"accessibility"`. [AccessibilitySettingsServer]
 `ui_scale`, `font_size_factor`, `color_scheme`, `custom_color_scheme_path`, `focus_outline_width`, `speak_focused_controls` and `speech_persona` reach the engine (root window, its theme, [TTSServer](Class-TTSServer)). `reduce_motion`, `reduce_transparency`, `colorblind_mode`, `subtitles_enabled`, `captions_enabled` and `subtitle_scale` are game-side values: the engine stores them, and the game applies them.
 
 It can also be used as the project defaults of the domain: save an `AccessibilitySettings` as a `.tres` file and name it in the project setting `settings/accessibility/defaults`.
-
-## Tutorials
-
-- [Guide: Accessibility-Settings](Accessibility-Settings)
 
 ## Properties
 
@@ -156,6 +152,10 @@ If `true`, the game shows subtitles. Game-side.
 - `float get_ui_scale()`
 
 The scale of the whole GUI. Multiplies `Window.content_scale_factor` of the root window, together with the factor of [WindowSettingsServer](Class-WindowSettingsServer).
+
+## Guides
+
+- [Guide: Accessibility-Settings](Accessibility-Settings)
 
 ## Planned Changes
 
