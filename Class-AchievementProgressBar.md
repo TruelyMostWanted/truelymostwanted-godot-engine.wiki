@@ -27,10 +27,10 @@ Shows the progress of one achievement. See [Achievements](Achievements) for the 
 
 ## Properties
 
-| Type | Name | Default | Description |
-|---|---|---|---|
-| `StringName` | `achievement` | `&""` | The full id of the achievement. |
-| `int` | `condition_index` | `-1` | The condition to show, or `-1` for the met conditions of all conditions. |
+| Version | Type | Name | Default | Description |
+|---|---|---|---|---|
+| 0.3.0 | `StringName` | `achievement` | `&""` | The full id of the achievement. |
+| 0.3.0 | `int` | `condition_index` | `-1` | The condition to show, or `-1` for the met conditions of all conditions. |
 
 ## Example
 

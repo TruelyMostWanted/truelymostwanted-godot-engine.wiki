@@ -51,19 +51,19 @@ AudioBusSettingsServer::get_singleton()->add_record(voice);
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `String` | [bus_name](#bus_name) | `""` |
-| `bool` | [mute](#mute) | `false` |
-| `bool` | [solo](#solo) | `false` |
-| `float` | [volume_db](#volume_db) | `0.0` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.0 | `String` | [bus_name](#bus_name) | `""` |
+| 0.3.0 | `bool` | [mute](#mute) | `false` |
+| 0.3.0 | `bool` | [solo](#solo) | `false` |
+| 0.3.0 | `float` | [volume_db](#volume_db) | `0.0` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `float` | [get_volume_linear](#get_volume_linear)() const |
-| `void` | [set_volume_linear](#set_volume_linear)(volume_linear: `float`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.3.0 | `float` | [get_volume_linear](#get_volume_linear)() const |
+| 0.3.0 | `void` | [set_volume_linear](#set_volume_linear)(volume_linear: `float`) |
 
 ## Property Descriptions
 

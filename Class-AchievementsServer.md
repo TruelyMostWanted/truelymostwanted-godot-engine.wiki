@@ -36,35 +36,35 @@ Engine singleton that holds the achievements of the loaded `Achievements` resour
 
 ## Properties
 
-| Type | Name | Default | Description |
-|---|---|---|---|
-| `String` | `save_path` | `""` | The file the unlock state is saved to and loaded from. Empty uses `analytics/achievements/states`. |
+| Version | Type | Name | Default | Description |
+|---|---|---|---|---|
+| 0.3.0 | `String` | `save_path` | `""` | The file the unlock state is saved to and loaded from. Empty uses `analytics/achievements/states`. |
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| `Error` | `add_achievements(achievements: Achievements)` |
-| `Error` | `load_achievements(path: String)` |
-| `Error` | `unload_achievements(id: StringName)` |
-| `bool` | `has_achievements(id: StringName) const` |
-| `Achievements` | `get_achievements(id: StringName) const` |
-| `StringName[]` | `get_loaded_ids() const` |
-| `bool` | `has_achievement(id: StringName) const` |
-| `Achievement` | `get_achievement(id: StringName) const` |
-| `StringName[]` | `get_achievement_ids() const` |
-| `Error` | `unlock(id: StringName)` |
-| `Error` | `sync_unlock(id: StringName, time: int = 0)` |
-| `Error` | `reset(id: StringName)` |
-| `bool` | `is_unlocked(id: StringName) const` |
-| `int` | `get_unlock_time(id: StringName) const` |
-| `float` | `get_progress(id: StringName) const` |
-| `PackedFloat64Array` | `get_condition_progress(id: StringName, index: int) const` |
-| `AchievementState` | `get_state(id: StringName) const` |
-| `AchievementState[]` | `get_states() const` |
-| `Error` | `save()` |
-| `Error` | `load()` |
-| `bool` | `is_dirty() const` |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.0 | `Error` | `add_achievements(achievements: Achievements)` |
+| 0.3.0 | `Error` | `load_achievements(path: String)` |
+| 0.3.0 | `Error` | `unload_achievements(id: StringName)` |
+| 0.3.0 | `bool` | `has_achievements(id: StringName) const` |
+| 0.3.0 | `Achievements` | `get_achievements(id: StringName) const` |
+| 0.3.0 | `StringName[]` | `get_loaded_ids() const` |
+| 0.3.0 | `bool` | `has_achievement(id: StringName) const` |
+| 0.3.0 | `Achievement` | `get_achievement(id: StringName) const` |
+| 0.3.0 | `StringName[]` | `get_achievement_ids() const` |
+| 0.3.0 | `Error` | `unlock(id: StringName)` |
+| 0.3.0 | `Error` | `sync_unlock(id: StringName, time: int = 0)` |
+| 0.3.0 | `Error` | `reset(id: StringName)` |
+| 0.3.0 | `bool` | `is_unlocked(id: StringName) const` |
+| 0.3.0 | `int` | `get_unlock_time(id: StringName) const` |
+| 0.3.0 | `float` | `get_progress(id: StringName) const` |
+| 0.3.0 | `PackedFloat64Array` | `get_condition_progress(id: StringName, index: int) const` |
+| 0.3.0 | `AchievementState` | `get_state(id: StringName) const` |
+| 0.3.0 | `AchievementState[]` | `get_states() const` |
+| 0.3.0 | `Error` | `save()` |
+| 0.3.0 | `Error` | `load()` |
+| 0.3.0 | `bool` | `is_dirty() const` |
 
 - `add_achievements`: loads an `Achievements` resource and defines its achievements. Saved unlocks apply and conditions that already hold unlock. Returns `ERR_ALREADY_EXISTS` if a resource with the same `id` is loaded. Emits `achievements_loaded`.
 - `load_achievements`: loads an `Achievements` resource from `path` (`.tres`, `.res` or an `achievements.json`) and calls `add_achievements()`.

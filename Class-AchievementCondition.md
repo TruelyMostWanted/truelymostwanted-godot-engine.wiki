@@ -30,17 +30,17 @@ A condition of an `Achievement` on the value of a statistic. See [Achievements](
 
 ## Properties
 
-| Type | Name | Default | Description |
-|---|---|---|---|
-| `StringName` | `statistic` | `&""` | The full id of the statistic. A statistic that is not loaded never meets the condition. |
-| `int` | `compare` | `5` (`GREATER_EQUAL`) | How the value of the statistic is compared with `value`. Enum `Comparison`. |
-| `float` | `value` | `0.0` | The value to compare with, the goal of the condition. |
+| Version | Type | Name | Default | Description |
+|---|---|---|---|---|
+| 0.3.0 | `StringName` | `statistic` | `&""` | The full id of the statistic. A statistic that is not loaded never meets the condition. |
+| 0.3.0 | `int` | `compare` | `5` (`GREATER_EQUAL`) | How the value of the statistic is compared with `value`. Enum `Comparison`. |
+| 0.3.0 | `float` | `value` | `0.0` | The value to compare with, the goal of the condition. |
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| `bool` | `is_met(current: float)` |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.0 | `bool` | `is_met(current: float)` |
 
 - `is_met`: returns `true` if `current`, compared with `value` by `compare`, holds.
 

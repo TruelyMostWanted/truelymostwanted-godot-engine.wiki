@@ -30,10 +30,10 @@ Lists all achievements, grouped by category. See [Achievements](Achievements) fo
 
 ## Properties
 
-| Type | Name | Default | Description |
-|---|---|---|---|
-| `int` | `filter` | `0` (`FILTER_ALL`) | Which achievements are listed. Enum `FilterMode`. |
-| `int` | `horizontal_scroll_mode` | `0` | Overrides `ScrollContainer.horizontal_scroll_mode`. |
+| Version | Type | Name | Default | Description |
+|---|---|---|---|---|
+| 0.3.0 | `int` | `filter` | `0` (`FILTER_ALL`) | Which achievements are listed. Enum `FilterMode`. |
+| 0.3.0 | `int` | `horizontal_scroll_mode` | `0` | Overrides `ScrollContainer.horizontal_scroll_mode`. |
 
 ## Enumerations
 
@@ -44,9 +44,9 @@ Lists all achievements, grouped by category. See [Achievements](Achievements) fo
 
 ## Theme Properties
 
-| Type | Name | Default | Description |
-|---|---|---|---|
-| `int` | `separation` | `4` | The space between the rows. |
+| Version | Type | Name | Default | Description |
+|---|---|---|---|---|
+| 0.3.0 | `int` | `separation` | `4` | The space between the rows. |
 
 ## Example
 

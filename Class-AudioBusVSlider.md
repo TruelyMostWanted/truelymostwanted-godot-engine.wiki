@@ -21,18 +21,18 @@ A vertical slider that sets the volume of one audio bus. Guide: [Audio Bus Slide
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| StringName | `bus_name` | `&""` |
-| DisplayMode | `display_mode` | `DISPLAY_LINEAR` |
-| bool | `mute_on_zero` | `false` |
-| bool | `store` | `true` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.1 | StringName | `bus_name` | `&""` |
+| 0.3.1 | DisplayMode | `display_mode` | `DISPLAY_LINEAR` |
+| 0.3.1 | bool | `mute_on_zero` | `false` |
+| 0.3.1 | bool | `store` | `true` |
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| void | `toggle_mute()` |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.1 | void | `toggle_mute()` |
 
 ## Enumerations
 

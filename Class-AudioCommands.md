@@ -74,19 +74,19 @@ drums,pad_2,Toggle,res://sounds/drums.ogg
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `AudioCommand[]` | [commands](#commands) | `[]` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.2.2 | `AudioCommand[]` | [commands](#commands) | `[]` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [add_command](#add_command)(command: `AudioCommand`) |
-| `void` | [clear_preloaded_streams](#clear_preloaded_streams)() |
-| `AudioCommand` | [find_command](#find_command)(name: `StringName`) const |
-| `int` | [get_preloaded_stream_count](#get_preloaded_stream_count)() const |
-| `Error` | [preload_streams](#preload_streams)() |
+| Version | Return | Signature |
+|---|---|---|
+| 0.2.2 | `void` | [add_command](#add_command)(command: `AudioCommand`) |
+| 0.2.2 | `void` | [clear_preloaded_streams](#clear_preloaded_streams)() |
+| 0.2.2 | `AudioCommand` | [find_command](#find_command)(name: `StringName`) const |
+| 0.2.2 | `int` | [get_preloaded_stream_count](#get_preloaded_stream_count)() const |
+| 0.2.2 | `Error` | [preload_streams](#preload_streams)() |
 
 ## Property Descriptions
 

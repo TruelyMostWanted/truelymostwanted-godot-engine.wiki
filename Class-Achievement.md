@@ -29,19 +29,19 @@ Definition of one achievement: text, icons and the conditions that unlock it. Se
 
 ## Properties
 
-| Type | Name | Default | Description |
-|---|---|---|---|
-| `StringName` | `id` | `&""` | The id, unique in its `Achievements` resource. A resource with an id adds it as a prefix: `meatpack/meat_master`. |
-| `String` | `display_name` | `""` | The name shown to the player. Empty: the id is shown. |
-| `String` | `description` | `""` | The text that tells the player what to do. |
-| `Texture2D` | `icon` | - | The icon. While locked and without `icon_locked`, it is shown darkened. |
-| `Texture2D` | `icon_locked` | - | The icon while locked. Empty: `icon` is shown darkened. |
-| `AchievementCondition[]` | `conditions` | `[]` | The conditions on statistics. Empty: the achievement unlocks only by code. |
-| `int` | `match_mode` | `0` (`MATCH_ALL`) | Whether all or any of the `conditions` must hold. Enum `Match`. |
-| `bool` | `hidden` | `false` | If `true`, a locked achievement shows `hidden_text` instead of its name and description. |
-| `String` | `hidden_text` | `"???"` | The name of a `hidden` achievement while it is locked. |
-| `String` | `category` | `""` | The group in an `AchievementView`. Empty: no group title. |
-| `int` | `order` | `0` | The position in its `category` in an `AchievementView`. Lower first. |
+| Version | Type | Name | Default | Description |
+|---|---|---|---|---|
+| 0.3.0 | `StringName` | `id` | `&""` | The id, unique in its `Achievements` resource. A resource with an id adds it as a prefix: `meatpack/meat_master`. |
+| 0.3.0 | `String` | `display_name` | `""` | The name shown to the player. Empty: the id is shown. |
+| 0.3.0 | `String` | `description` | `""` | The text that tells the player what to do. |
+| 0.3.0 | `Texture2D` | `icon` | - | The icon. While locked and without `icon_locked`, it is shown darkened. |
+| 0.3.0 | `Texture2D` | `icon_locked` | - | The icon while locked. Empty: `icon` is shown darkened. |
+| 0.3.0 | `AchievementCondition[]` | `conditions` | `[]` | The conditions on statistics. Empty: the achievement unlocks only by code. |
+| 0.3.0 | `int` | `match_mode` | `0` (`MATCH_ALL`) | Whether all or any of the `conditions` must hold. Enum `Match`. |
+| 0.3.0 | `bool` | `hidden` | `false` | If `true`, a locked achievement shows `hidden_text` instead of its name and description. |
+| 0.3.0 | `String` | `hidden_text` | `"???"` | The name of a `hidden` achievement while it is locked. |
+| 0.3.0 | `String` | `category` | `""` | The group in an `AchievementView`. Empty: no group title. |
+| 0.3.0 | `int` | `order` | `0` | The position in its `category` in an `AchievementView`. Lower first. |
 
 ## Enumerations
 

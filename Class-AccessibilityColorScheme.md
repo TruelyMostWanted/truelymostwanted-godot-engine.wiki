@@ -50,28 +50,28 @@ The default values are the dark high-contrast scheme.
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `Color` | [accent_border_color](#accent_border_color) | `Color(1, 0.85, 0, 1)` |
-| `Color` | [accent_color](#accent_color) | `Color(0, 0.25, 0.6, 1)` |
-| `Color` | [border_color](#border_color) | `Color(1, 1, 1, 1)` |
-| `int` | [border_width](#border_width) | `2` |
-| `Color` | [caution_color](#caution_color) | `Color(1, 0.85, 0.2, 1)` |
-| `Color` | [field_text_color](#field_text_color) | `Color(1, 1, 1, 1)` |
-| `Color` | [focus_color](#focus_color) | `Color(1, 0.85, 0, 1)` |
-| `Color` | [ok_color](#ok_color) | `Color(0.3, 1, 0.3, 1)` |
-| `Color` | [problem_color](#problem_color) | `Color(1, 0.35, 0.35, 1)` |
-| `Color` | [selection_color](#selection_color) | `Color(0, 0.35, 0.9, 1)` |
-| `Color` | [surface_color](#surface_color) | `Color(0, 0, 0, 1)` |
-| `Color` | [text_color](#text_color) | `Color(1, 1, 1, 1)` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `Color` | [accent_border_color](#accent_border_color) | `Color(1, 0.85, 0, 1)` |
+| 0.1.0 | `Color` | [accent_color](#accent_color) | `Color(0, 0.25, 0.6, 1)` |
+| 0.1.0 | `Color` | [border_color](#border_color) | `Color(1, 1, 1, 1)` |
+| 0.1.0 | `int` | [border_width](#border_width) | `2` |
+| 0.1.0 | `Color` | [caution_color](#caution_color) | `Color(1, 0.85, 0.2, 1)` |
+| 0.1.0 | `Color` | [field_text_color](#field_text_color) | `Color(1, 1, 1, 1)` |
+| 0.1.0 | `Color` | [focus_color](#focus_color) | `Color(1, 0.85, 0, 1)` |
+| 0.1.0 | `Color` | [ok_color](#ok_color) | `Color(0.3, 1, 0.3, 1)` |
+| 0.1.0 | `Color` | [problem_color](#problem_color) | `Color(1, 0.35, 0.35, 1)` |
+| 0.1.0 | `Color` | [selection_color](#selection_color) | `Color(0, 0.35, 0.9, 1)` |
+| 0.1.0 | `Color` | [surface_color](#surface_color) | `Color(0, 0, 0, 1)` |
+| 0.1.0 | `Color` | [text_color](#text_color) | `Color(1, 1, 1, 1)` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `AccessibilityColorScheme` | [create_high_contrast_dark](#create_high_contrast_dark)() static |
-| `AccessibilityColorScheme` | [create_high_contrast_light](#create_high_contrast_light)() static |
-| `Color` | [get_role_color](#get_role_color)(role: `StringName`, default: `Color` = `Color(0, 0, 0, 1)`) const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `AccessibilityColorScheme` | [create_high_contrast_dark](#create_high_contrast_dark)() static |
+| 0.1.0 | `AccessibilityColorScheme` | [create_high_contrast_light](#create_high_contrast_light)() static |
+| 0.1.0 | `Color` | [get_role_color](#get_role_color)(role: `StringName`, default: `Color` = `Color(0, 0, 0, 1)`) const |
 
 ## Property Descriptions
 

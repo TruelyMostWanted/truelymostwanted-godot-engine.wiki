@@ -42,10 +42,10 @@ UtilityFunctions::print("Output: ", applied->get_output_device(), ", input: ", a
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `String` | [input_device](#input_device) | `"Default"` |
-| `String` | [output_device](#output_device) | `"Default"` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `String` | [input_device](#input_device) | `"Default"` |
+| 0.1.0 | `String` | [output_device](#output_device) | `"Default"` |
 
 ## Property Descriptions
 

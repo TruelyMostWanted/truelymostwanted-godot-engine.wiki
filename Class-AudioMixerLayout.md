@@ -81,16 +81,16 @@ AudioMixerServer::get_singleton()->apply_layout(layout);
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `AudioMixerChannel[]` | [channels](#channels) | `[]` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `AudioMixerChannel[]` | [channels](#channels) | `[]` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [add_channel](#add_channel)(channel: `AudioMixerChannel`) |
-| `AudioMixerChannel` | [find_channel](#find_channel)(name: `StringName`) const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `void` | [add_channel](#add_channel)(channel: `AudioMixerChannel`) |
+| 0.1.0 | `AudioMixerChannel` | [find_channel](#find_channel)(name: `StringName`) const |
 
 ## Property Descriptions
 

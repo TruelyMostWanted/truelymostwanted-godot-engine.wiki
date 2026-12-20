@@ -22,19 +22,19 @@ A menu that lists the output or input audio devices of the system. Guide: [Audio
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| bool | `apply_to_settings` | `false` |
-| String | `device` | `"Default"` |
-| Kind | `device_kind` | `KIND_OUTPUT` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.0 | bool | `apply_to_settings` | `false` |
+| 0.3.0 | String | `device` | `"Default"` |
+| 0.3.0 | Kind | `device_kind` | `KIND_OUTPUT` |
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| PackedStringArray | `get_devices()` const |
-| PackedStringArray | `get_system_devices(kind: Kind)` static |
-| void | `refresh()` |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.0 | PackedStringArray | `get_devices()` const |
+| 0.3.0 | PackedStringArray | `get_system_devices(kind: Kind)` static |
+| 0.3.0 | void | `refresh()` |
 
 ## Signals
 

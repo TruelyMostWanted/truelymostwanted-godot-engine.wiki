@@ -147,32 +147,32 @@ buses->apply();
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `PackedStringArray` | [player_buses](#player_buses) |  |
-| `bool` | [store_mute](#store_mute) |  |
-| `bool` | [store_solo](#store_solo) |  |
-| `bool` | [store_volume](#store_volume) |  |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `PackedStringArray` | [player_buses](#player_buses) |  |
+| 0.1.0 | `bool` | [store_mute](#store_mute) |  |
+| 0.1.0 | `bool` | [store_solo](#store_solo) |  |
+| 0.1.0 | `bool` | [store_volume](#store_volume) |  |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Error` | [apply_preset](#apply_preset)(preset: `AudioBusSettings`) |
-| `PackedStringArray` | [get_bus_names](#get_bus_names)() const |
-| `float` | [get_bus_volume_db](#get_bus_volume_db)(bus: `StringName`) const |
-| `float` | [get_bus_volume_linear](#get_bus_volume_linear)(bus: `StringName`) const |
-| `AudioBusSettings` | [get_current_preset](#get_current_preset)() const |
-| `bool` | [has_bus](#has_bus)(bus: `StringName`) const |
-| `bool` | [is_bus_mute](#is_bus_mute)(bus: `StringName`) const |
-| `bool` | [is_bus_solo](#is_bus_solo)(bus: `StringName`) const |
-| `bool` | [is_custom](#is_custom)() const |
-| `bool` | [is_player_bus](#is_player_bus)(bus: `StringName`) const |
-| `bool` | [matches_preset](#matches_preset)(preset: `AudioBusSettings`) const |
-| `void` | [set_bus_mute](#set_bus_mute)(bus: `StringName`, mute: `bool`) |
-| `void` | [set_bus_solo](#set_bus_solo)(bus: `StringName`, solo: `bool`) |
-| `void` | [set_bus_volume_db](#set_bus_volume_db)(bus: `StringName`, volume_db: `float`) |
-| `void` | [set_bus_volume_linear](#set_bus_volume_linear)(bus: `StringName`, volume_linear: `float`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `Error` | [apply_preset](#apply_preset)(preset: `AudioBusSettings`) |
+| 0.1.0 | `PackedStringArray` | [get_bus_names](#get_bus_names)() const |
+| 0.1.0 | `float` | [get_bus_volume_db](#get_bus_volume_db)(bus: `StringName`) const |
+| 0.1.0 | `float` | [get_bus_volume_linear](#get_bus_volume_linear)(bus: `StringName`) const |
+| 0.1.0 | `AudioBusSettings` | [get_current_preset](#get_current_preset)() const |
+| 0.1.0 | `bool` | [has_bus](#has_bus)(bus: `StringName`) const |
+| 0.1.0 | `bool` | [is_bus_mute](#is_bus_mute)(bus: `StringName`) const |
+| 0.1.0 | `bool` | [is_bus_solo](#is_bus_solo)(bus: `StringName`) const |
+| 0.1.0 | `bool` | [is_custom](#is_custom)() const |
+| 0.1.0 | `bool` | [is_player_bus](#is_player_bus)(bus: `StringName`) const |
+| 0.1.0 | `bool` | [matches_preset](#matches_preset)(preset: `AudioBusSettings`) const |
+| 0.1.0 | `void` | [set_bus_mute](#set_bus_mute)(bus: `StringName`, mute: `bool`) |
+| 0.1.0 | `void` | [set_bus_solo](#set_bus_solo)(bus: `StringName`, solo: `bool`) |
+| 0.1.0 | `void` | [set_bus_volume_db](#set_bus_volume_db)(bus: `StringName`, volume_db: `float`) |
+| 0.1.0 | `void` | [set_bus_volume_linear](#set_bus_volume_linear)(bus: `StringName`, volume_linear: `float`) |
 
 ## Signals
 

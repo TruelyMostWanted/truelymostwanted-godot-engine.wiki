@@ -94,13 +94,13 @@ UtilityFunctions::print(audio->get_output_device()); // "Default" if the device 
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `String` | [get_input_device](#get_input_device)() const |
-| `String` | [get_output_device](#get_output_device)() const |
-| `bool` | [is_device_selection_supported](#is_device_selection_supported)() static |
-| `void` | [set_input_device](#set_input_device)(device: `String`) |
-| `void` | [set_output_device](#set_output_device)(device: `String`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `String` | [get_input_device](#get_input_device)() const |
+| 0.1.0 | `String` | [get_output_device](#get_output_device)() const |
+| 0.1.0 | `bool` | [is_device_selection_supported](#is_device_selection_supported)() static |
+| 0.1.0 | `void` | [set_input_device](#set_input_device)(device: `String`) |
+| 0.1.0 | `void` | [set_output_device](#set_output_device)(device: `String`) |
 
 ## Signals
 

@@ -46,9 +46,9 @@ for (int i = 0; i < buses.size(); i++) {
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `AudioBusSetting[]` | [buses](#buses) | `[]` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `AudioBusSetting[]` | [buses](#buses) | `[]` |
 
 ## Property Descriptions
 

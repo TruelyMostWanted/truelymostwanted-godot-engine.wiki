@@ -97,32 +97,32 @@ AudioMixerServer::get_singleton()->add_channel(ambience);
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `StringName` | [bus](#bus) | `&"Master"` |
-| `StringName` | [channel_name](#channel_name) | `&""` |
-| `float` | [default_fade_time](#default_fade_time) | `0.0` |
-| `float` | [duck_fade_time](#duck_fade_time) | `0.25` |
-| `bool` | [duck_on_tts](#duck_on_tts) | `false` |
-| `float` | [duck_volume_db](#duck_volume_db) | `-12.0` |
-| `bool` | [loop_current_entry](#loop_current_entry) | `false` |
-| `int` | [max_polyphony](#max_polyphony) | `1` |
-| `bool` | [pause_with_tree](#pause_with_tree) | `false` |
-| `float` | [pitch_scale](#pitch_scale) | `1.0` |
-| `bool` | [preload_next](#preload_next) | `false` |
-| `QueueMode` | [queue_mode](#queue_mode) | `0` |
-| `bool` | [stop_on_scene_change](#stop_on_scene_change) | `false` |
-| `float` | [volume_db](#volume_db) | `0.0` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `StringName` | [bus](#bus) | `&"Master"` |
+| 0.1.0 | `StringName` | [channel_name](#channel_name) | `&""` |
+| 0.1.0 | `float` | [default_fade_time](#default_fade_time) | `0.0` |
+| 0.1.0 | `float` | [duck_fade_time](#duck_fade_time) | `0.25` |
+| 0.1.0 | `bool` | [duck_on_tts](#duck_on_tts) | `false` |
+| 0.1.0 | `float` | [duck_volume_db](#duck_volume_db) | `-12.0` |
+| 0.1.0 | `bool` | [loop_current_entry](#loop_current_entry) | `false` |
+| 0.1.0 | `int` | [max_polyphony](#max_polyphony) | `1` |
+| 0.1.0 | `bool` | [pause_with_tree](#pause_with_tree) | `false` |
+| 0.1.0 | `float` | [pitch_scale](#pitch_scale) | `1.0` |
+| 0.1.0 | `bool` | [preload_next](#preload_next) | `false` |
+| 0.1.0 | `QueueMode` | [queue_mode](#queue_mode) | `0` |
+| 0.1.0 | `bool` | [stop_on_scene_change](#stop_on_scene_change) | `false` |
+| 0.1.0 | `float` | [volume_db](#volume_db) | `0.0` |
 
 ## Enumerations
 
 ### enum QueueMode
 
-| Constant | Value | Description |
-|---|---|---|
-| `QUEUE_MODE_STOP` | 0 | After an entry ends, the next entry plays. After the last entry, the channel stops and [`AudioMixerServer.queue_finished`](Class-AudioMixerServer#queue_finishedchannel-stringname) is emitted. |
-| `QUEUE_MODE_LOOP_QUEUE` | 1 | After an entry ends, the next entry plays. After the last entry, the queue starts again at the first entry. |
-| `QUEUE_MODE_SHUFFLE` | 2 | After an entry ends, a random other entry plays. The queue never finishes. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `QUEUE_MODE_STOP` | 0 | After an entry ends, the next entry plays. After the last entry, the channel stops and [`AudioMixerServer.queue_finished`](Class-AudioMixerServer#queue_finishedchannel-stringname) is emitted. |
+| 0.1.0 | `QUEUE_MODE_LOOP_QUEUE` | 1 | After an entry ends, the next entry plays. After the last entry, the queue starts again at the first entry. |
+| 0.1.0 | `QUEUE_MODE_SHUFFLE` | 2 | After an entry ends, a random other entry plays. The queue never finishes. |
 
 ## Property Descriptions
 

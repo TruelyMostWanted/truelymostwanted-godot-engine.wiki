@@ -29,18 +29,18 @@ Shows one achievement: icon, name, description, progress and unlock date. See [A
 
 ## Properties
 
-| Type | Name | Default | Description |
-|---|---|---|---|
-| `StringName` | `achievement` | `&""` | The full id of the achievement. |
+| Version | Type | Name | Default | Description |
+|---|---|---|---|---|
+| 0.3.0 | `StringName` | `achievement` | `&""` | The full id of the achievement. |
 
 ## Theme Properties
 
-| Type | Name | Default | Description |
-|---|---|---|---|
-| `Color` | `description_color` | `Color(0.7, 0.7, 0.7, 1)` | The color of the description and of the unlock date. |
-| `Color` | `icon_locked_modulate` | `Color(0.35, 0.35, 0.35, 1)` | The color the icon is multiplied with while locked and without `Achievement.icon_locked`. |
-| `int` | `icon_size` | `64` | The width and height of the icon. |
-| `int` | `separation` | `8` | The space between the icon and the text. |
+| Version | Type | Name | Default | Description |
+|---|---|---|---|---|
+| 0.3.0 | `Color` | `description_color` | `Color(0.7, 0.7, 0.7, 1)` | The color of the description and of the unlock date. |
+| 0.3.0 | `Color` | `icon_locked_modulate` | `Color(0.35, 0.35, 0.35, 1)` | The color the icon is multiplied with while locked and without `Achievement.icon_locked`. |
+| 0.3.0 | `int` | `icon_size` | `64` | The width and height of the icon. |
+| 0.3.0 | `int` | `separation` | `8` | The space between the icon and the text. |
 
 The `panel` style box is inherited from `PanelContainer`; the default theme sets it.
 

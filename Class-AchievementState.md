@@ -27,20 +27,20 @@ Read-only copy of the state of one achievement. See [Achievements](Achievements)
 
 ## Properties
 
-| Type | Name | Description |
-|---|---|---|
-| `StringName` | `id` | The full id of the achievement. |
-| `bool` | `unlocked` | `true` if the achievement is unlocked. |
-| `int` | `unlock_time` | Unix time in seconds of the unlock. `0` while locked. |
-| `float` | `progress` | The met conditions divided by all conditions, from `0.0` to `1.0`. `1.0` when unlocked. |
-| `bool` | `from_sync` | `true` if the achievement was unlocked by `AchievementsServer.sync_unlock()`. It lasts for the session only: it is not saved, so a loaded achievement reports `false`. |
+| Version | Type | Name | Description |
+|---|---|---|---|
+| 0.3.0 | `StringName` | `id` | The full id of the achievement. |
+| 0.3.0 | `bool` | `unlocked` | `true` if the achievement is unlocked. |
+| 0.3.0 | `int` | `unlock_time` | Unix time in seconds of the unlock. `0` while locked. |
+| 0.3.0 | `float` | `progress` | The met conditions divided by all conditions, from `0.0` to `1.0`. `1.0` when unlocked. |
+| 0.3.0 | `bool` | `from_sync` | `true` if the achievement was unlocked by `AchievementsServer.sync_unlock()`. It lasts for the session only: it is not saved, so a loaded achievement reports `false`. |
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| `int` | `get_condition_count()` |
-| `PackedFloat64Array` | `get_condition_progress(index: int)` |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.0 | `int` | `get_condition_count()` |
+| 0.3.0 | `PackedFloat64Array` | `get_condition_progress(index: int)` |
 
 - `get_condition_count`: returns the number of conditions of the achievement.
 - `get_condition_progress`: returns `[current, goal]` of the condition `index`, as `AchievementsServer.get_condition_progress()`.
