@@ -15,9 +15,10 @@ A chart that draws data as single points.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Theme Properties](#theme-properties)<br>
-5\. [Decisions](#decisions)
+3\. [Theme Properties](#theme-properties)<br>
+4\. [Decisions](#decisions)<br>
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -42,6 +43,22 @@ Use `ScatterChart` to see how two numbers belong together, such as price and dam
 
 Like every control in the scene tree, use it only on the main thread. From another thread, use `call_deferred()`. It works the same on all platforms and on the web.
 
+
+## Theme Properties
+
+| Version | Type | Name | Description |
+|---|---|---|---|
+| 0.4.0 | `int` | marker_opacity = `70` | How strongly a marker is drawn, in percent from 0 to 100. Outside counts as the nearest end. |
+
+## Decisions
+
+| Question | Decision | Example |
+|---|---|---|
+| Why not a `LineChart` without its line? | It would cut off markers at both ends and skip some of them. Here every point counts. (decided by the agent, 2026-12-20) | `ScatterChart` for weapons, `LineChart` for money. |
+| Why has it no properties of its own? | The data says where the points are, the series how they look. (decided by the agent, 2026-12-20) | `swords.marker = ChartSeries.MARKER_SQUARE` |
+| Can the size of a point show a third number? | No, all are equally large. Nobody needs it yet. (decided by the agent, 2026-12-20) | `chart.add_theme_constant_override("marker_size", 12)` |
+
+## Example
 **GDScript**
 ```gdscript
 @onready var chart: ScatterChart = $WeaponChart
@@ -68,21 +85,6 @@ public override void _Ready()
     chart.AddSeries(series: swords);
 }
 ```
-
-## Tutorials
+## Guides
 
 - [Charts](Charts)
-
-## Theme Properties
-
-| Version | Type | Name | Description |
-|---|---|---|---|
-| 0.4.0 | `int` | marker_opacity = `70` | How strongly a marker is drawn, in percent from 0 to 100. Outside counts as the nearest end. |
-
-## Decisions
-
-| Question | Decision | Example |
-|---|---|---|
-| Why not a `LineChart` without its line? | It would cut off markers at both ends and skip some of them. Here every point counts. (decided by the agent, 2026-12-20) | `ScatterChart` for weapons, `LineChart` for money. |
-| Why has it no properties of its own? | The data says where the points are, the series how they look. (decided by the agent, 2026-12-20) | `swords.marker = ChartSeries.MARKER_SQUARE` |
-| Can the size of a point show a third number? | No, all are equally large. Nobody needs it yet. (decided by the agent, 2026-12-20) | `chart.add_theme_constant_override("marker_size", 12)` |

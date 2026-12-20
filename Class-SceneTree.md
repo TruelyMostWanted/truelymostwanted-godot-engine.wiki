@@ -16,13 +16,18 @@ Manages the game loop via a hierarchy of nodes.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Planned Changes](#planned-changes)<br>
-&emsp;2.1\. [Version 0.4.0](#version-040)
+2\. [Guides](#guides)<br>
+3\. [Planned Changes](#planned-changes)<br>
+&emsp;3.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
 
 ## Description
 
 This engine adds [`change_scene_with_transition()`](#change_scene_with_transition). See the guide [Scene Transitions](Scene-Transitions).
+
+## Guides
+
+- No guide yet.
 
 ## Planned Changes
 

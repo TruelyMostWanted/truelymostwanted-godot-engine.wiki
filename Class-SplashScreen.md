@@ -18,7 +18,8 @@ A [TransitionScreen](Class-TransitionScreen) for the boot splash: shows logos or
 3\. [Property Descriptions](#property-descriptions)<br>
 &emsp;3.1\. [fade_in_duration](#fade_in_duration)<br>
 &emsp;3.2\. [min_duration](#min_duration)<br>
-&emsp;3.3\. [skippable](#skippable)
+&emsp;3.3\. [skippable](#skippable)<br>
+4\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -55,3 +56,9 @@ The splash does not run in headless runs, dedicated server exports or with `--qu
 `bool` **skippable** = `true`
 - `void set_skippable(value: bool)`
 - `bool is_skippable()`
+
+## Guides
+
+- [Load Requests](Load-Requests)
+- [Project Settings of Truely](Project-Settings-Of-Truely)
+- [Scene Transitions](Scene-Transitions)

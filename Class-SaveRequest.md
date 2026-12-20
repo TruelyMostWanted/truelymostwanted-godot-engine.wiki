@@ -19,14 +19,15 @@ One resource save that writes its file on a thread.
 4\. [Signals](#signals)<br>
 5\. [Enumerations](#enumerations)<br>
 &emsp;5.1\. [enum State](#enum-state)<br>
-6\. [Property descriptions](#property-descriptions)<br>
-7\. [Method descriptions](#method-descriptions)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
 &emsp;7.1\. [cancel](#cancel)<br>
-8\. [Example](#example)<br>
-&emsp;8.1\. [GDScript](#gdscript)<br>
-&emsp;8.2\. [C#](#c)<br>
-&emsp;8.3\. [C++ (GDExtension)](#c-gdextension)<br>
-9\. [Measurements](#measurements)
+8\. [Measurements](#measurements)<br>
+9\. [Example](#example)<br>
+&emsp;9.1\. [GDScript](#gdscript)<br>
+&emsp;9.2\. [C#](#c)<br>
+&emsp;9.3\. [C++ (GDExtension)](#c-gdextension)<br>
+10\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -68,7 +69,7 @@ The resource is serialized on the calling thread. A worker compresses the bytes 
 | 0.3.0 | `STATE_FAILED` | 2 | The save failed; see `result`. |
 | 0.3.0 | `STATE_CANCELED` | 3 | Canceled with `cancel()` or replaced by a newer save to the same path. The target is unchanged. |
 
-## Property descriptions
+## Property Descriptions
 
 - `flags`: the `ResourceSaver.SaverFlags` the save was requested with.
 - `path`: the target path, as given to `save_threaded_request()` (or `Resource.resource_path` if that was empty).
@@ -76,7 +77,7 @@ The resource is serialized on the calling thread. A worker compresses the bytes 
 - `result`: `null` while `STATE_RUNNING`. A canceled request holds `ERR_SKIP`. If writing succeeded but the target could not be replaced, `error_message` names the kept temporary file.
 - `state`: changes only on the main thread, in the same flush that emits `finished` or `failed`.
 
-## Method descriptions
+## Method Descriptions
 
 ### cancel
 
@@ -85,6 +86,9 @@ The resource is serialized on the calling thread. A worker compresses the bytes 
 Stops the save before the file is written, between two written chunks, or before the target is replaced. The temporary file is deleted and `state` becomes `STATE_CANCELED` in a later frame; no signal is emitted. A request that still waits for another save to the same path ends `STATE_CANCELED` at once.
 
 Once the replace has begun, this method does nothing: the request ends with `finished` or `failed`. Call it on the main thread only.
+
+## Measurements
+Timings of `save_threaded_request()` against `save()` at 1, 8 and 64 MiB, with machine and build type, are in the [Measurements of Threaded-Saving](Threaded-Saving#measurements).
 
 ## Example
 
@@ -128,5 +132,6 @@ request->connect("failed", callable_mp(this, &MyNode::_on_world_failed));
 
 Issue: #692
 
-## Measurements
-Timings of `save_threaded_request()` against `save()` at 1, 8 and 64 MiB, with machine and build type, are in the [Measurements of Threaded-Saving](Threaded-Saving#measurements).
+## Guides
+
+- No guide yet.

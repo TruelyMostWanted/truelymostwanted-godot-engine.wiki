@@ -16,7 +16,8 @@ Base class of the settings domain resources. Guide: [Settings Servers](Settings-
 1\. [Description](#description)<br>
 2\. [Inherited by](#inherited-by)<br>
 3\. [Your own domain](#your-own-domain)<br>
-4\. [Compatibility](#compatibility)
+4\. [Compatibility](#compatibility)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -67,3 +68,7 @@ class MyGameSettings : public Settings {
 - GDScript (migration): a script with `class_name Settings` no longer parses ("hides a native class"). Rename the script class, for example to `GameSettings`, and update its uses.
 
 C++ header: `core/config/settings.h`.
+
+## Guides
+
+- [Settings servers](Settings-Servers)

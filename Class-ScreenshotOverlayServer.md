@@ -15,26 +15,27 @@ Writes info lines, such as version, graphics card and level, into a saved pictur
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Enumerations](#enumerations)<br>
-&emsp;6.1\. [enum Layout](#enum-layout)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [corner](#corner)<br>
-&emsp;7.2\. [enabled](#enabled)<br>
-&emsp;7.3\. [layout](#layout)<br>
-&emsp;7.4\. [scene](#scene)<br>
-&emsp;7.5\. [text](#text)<br>
-&emsp;7.6\. [text_scale](#text_scale)<br>
-8\. [Method Descriptions](#method-descriptions)<br>
-&emsp;8.1\. [draw_overlay](#draw_overlay)<br>
-&emsp;8.2\. [get_value](#get_value)<br>
-&emsp;8.3\. [line_remove](#line_remove)<br>
-&emsp;8.4\. [line_remove_all](#line_remove_all)<br>
-&emsp;8.5\. [line_set](#line_set)<br>
-&emsp;8.6\. [make_overlay_text](#make_overlay_text)<br>
-9\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Enumerations](#enumerations)<br>
+&emsp;5.1\. [enum Layout](#enum-layout)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [corner](#corner)<br>
+&emsp;6.2\. [enabled](#enabled)<br>
+&emsp;6.3\. [layout](#layout)<br>
+&emsp;6.4\. [scene](#scene)<br>
+&emsp;6.5\. [text](#text)<br>
+&emsp;6.6\. [text_scale](#text_scale)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [draw_overlay](#draw_overlay)<br>
+&emsp;7.2\. [get_value](#get_value)<br>
+&emsp;7.3\. [line_remove](#line_remove)<br>
+&emsp;7.4\. [line_remove_all](#line_remove_all)<br>
+&emsp;7.5\. [line_set](#line_set)<br>
+&emsp;7.6\. [make_overlay_text](#make_overlay_text)<br>
+8\. [Decisions](#decisions)<br>
+9\. [Example](#example)<br>
+10\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -58,26 +59,6 @@ Switch it on with [enabled](#enabled) or in the project settings. From then on, 
 
 Call everything on the main thread, because a line can call a method of the game. It works the same on all platforms. [draw_overlay](#draw_overlay) and [make_overlay_text](#make_overlay_text) also work without a window. Only a scene needs one, without it you get the box.
 
-**GDScript**
-```gdscript
-func _ready() -> void:
-	ScreenshotOverlayServer.enabled = true
-	ScreenshotOverlayServer.line_set("Level", "Forest")
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    ScreenshotOverlayServer.Enabled = true;
-    ScreenshotOverlayServer.LineSet(name: "Level", value: "Forest");
-}
-```
-
-## Tutorials
-
-- [Screenshot Overlays](Screenshot-Overlays)
-- [Screenshots](Screenshots)
 
 ## Properties
 
@@ -309,3 +290,24 @@ _info.Text = ScreenshotOverlayServer.MakeOverlayText();
 | What is in the default text? | Title, engine, processor, graphics card, memory, date and time, in this order. The system is only a placeholder. (decided by me, 2026-12-20) | `{os}` |
 | Why is the version of the graphics driver missing? | The first question for it can take seconds, and the game would stand still. (decided by the agent, 2026-12-20) | `line_set("Driver", driver_version)`, asked in a thread |
 | Why is there no placeholder for the device model? | On a computer it is the mainboard. Add it yourself if you need it on phones. (decided by the agent, 2026-12-20) | `line_set("Device", OS.get_model_name())` |
+
+## Example
+**GDScript**
+```gdscript
+func _ready() -> void:
+	ScreenshotOverlayServer.enabled = true
+	ScreenshotOverlayServer.line_set("Level", "Forest")
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    ScreenshotOverlayServer.Enabled = true;
+    ScreenshotOverlayServer.LineSet(name: "Level", value: "Forest");
+}
+```
+## Guides
+
+- [Screenshot Overlays](Screenshot-Overlays)
+- [Screenshots](Screenshots)

@@ -14,69 +14,41 @@ A prepared SQL statement of an [SQLiteDatabase](Class-SQLiteDatabase).
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Enumerations](#enumerations)<br>
-&emsp;4.1\. [enum StepResult](#enum-stepresult)<br>
-&emsp;4.2\. [enum ColumnType](#enum-columntype)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [bind_blob](#bind_blob)<br>
-&emsp;5.2\. [bind_float](#bind_float)<br>
-&emsp;5.3\. [bind_int](#bind_int)<br>
-&emsp;5.4\. [bind_null](#bind_null)<br>
-&emsp;5.5\. [bind_text](#bind_text)<br>
-&emsp;5.6\. [bind_value](#bind_value)<br>
-&emsp;5.7\. [bind_values](#bind_values)<br>
-&emsp;5.8\. [clear_bindings](#clear_bindings)<br>
-&emsp;5.9\. [get_bind_parameter_count](#get_bind_parameter_count)<br>
-&emsp;5.10\. [get_bind_parameter_index](#get_bind_parameter_index)<br>
-&emsp;5.11\. [get_column_blob](#get_column_blob)<br>
-&emsp;5.12\. [get_column_count](#get_column_count)<br>
-&emsp;5.13\. [get_column_float](#get_column_float)<br>
-&emsp;5.14\. [get_column_int](#get_column_int)<br>
-&emsp;5.15\. [get_column_name](#get_column_name)<br>
-&emsp;5.16\. [get_column_text](#get_column_text)<br>
-&emsp;5.17\. [get_column_type](#get_column_type)<br>
-&emsp;5.18\. [get_column_value](#get_column_value)<br>
-&emsp;5.19\. [get_row](#get_row)<br>
-&emsp;5.20\. [get_sql](#get_sql)<br>
-&emsp;5.21\. [reset](#reset)<br>
-&emsp;5.22\. [step](#step)
+2\. [Methods](#methods)<br>
+3\. [Enumerations](#enumerations)<br>
+&emsp;3.1\. [enum StepResult](#enum-stepresult)<br>
+&emsp;3.2\. [enum ColumnType](#enum-columntype)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [bind_blob](#bind_blob)<br>
+&emsp;4.2\. [bind_float](#bind_float)<br>
+&emsp;4.3\. [bind_int](#bind_int)<br>
+&emsp;4.4\. [bind_null](#bind_null)<br>
+&emsp;4.5\. [bind_text](#bind_text)<br>
+&emsp;4.6\. [bind_value](#bind_value)<br>
+&emsp;4.7\. [bind_values](#bind_values)<br>
+&emsp;4.8\. [clear_bindings](#clear_bindings)<br>
+&emsp;4.9\. [get_bind_parameter_count](#get_bind_parameter_count)<br>
+&emsp;4.10\. [get_bind_parameter_index](#get_bind_parameter_index)<br>
+&emsp;4.11\. [get_column_blob](#get_column_blob)<br>
+&emsp;4.12\. [get_column_count](#get_column_count)<br>
+&emsp;4.13\. [get_column_float](#get_column_float)<br>
+&emsp;4.14\. [get_column_int](#get_column_int)<br>
+&emsp;4.15\. [get_column_name](#get_column_name)<br>
+&emsp;4.16\. [get_column_text](#get_column_text)<br>
+&emsp;4.17\. [get_column_type](#get_column_type)<br>
+&emsp;4.18\. [get_column_value](#get_column_value)<br>
+&emsp;4.19\. [get_row](#get_row)<br>
+&emsp;4.20\. [get_sql](#get_sql)<br>
+&emsp;4.21\. [reset](#reset)<br>
+&emsp;4.22\. [step](#step)<br>
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
 An `SQLiteStatement` is compiled once with [`SQLiteDatabase.prepare()`](Class-SQLiteDatabase#prepare) and can then be bound and run many times, which is faster than passing the same SQL to [`SQLiteDatabase.execute()`](Class-SQLiteDatabase#execute) again and again.
 
-**GDScript**
-```gdscript
-var insert = db.prepare("INSERT INTO items (name, weight) VALUES (?1, ?2);")
-for item in items:
-	insert.bind_text(1, item.name)
-	insert.bind_float(2, item.weight)
-	insert.step()
-	insert.reset()
-
-var select = db.prepare("SELECT name, weight FROM items;")
-while select.step() == SQLiteStatement.STEP_RESULT_ROW:
-	print(select.get_column_text(0), " ", select.get_column_float(1))
-```
-
-**C#**
-```csharp
-SQLiteStatement insert = db.Prepare("INSERT INTO items (name, weight) VALUES (?1, ?2);");
-foreach (var item in items)
-{
-    insert.BindText(1, item.Name);
-    insert.BindFloat(2, item.Weight);
-    insert.Step();
-    insert.Reset();
-}
-
-SQLiteStatement select = db.Prepare("SELECT name, weight FROM items;");
-while (select.Step() == SQLiteStatement.StepResult.Row)
-    GD.Print(select.GetColumnText(0), " ", select.GetColumnFloat(1));
-```
 
 **C++ (GDExtension)**
 ```cpp
@@ -87,10 +59,6 @@ while (select->step() == SQLiteStatement::STEP_RESULT_ROW) {
 ```
 
 Parameter indices start at `1` (as in SQL's `?1`), column indices start at `0`. Errors are reported through the `Error` return values and [`SQLiteDatabase.get_last_error_message()`](Class-SQLiteDatabase#get_last_error_message) of the database. A statement keeps its database object alive, but stops working when the database is closed.
-
-## Tutorials
-
-- [Guide: SQLite](SQLite)
 
 ## Methods
 
@@ -254,3 +222,37 @@ Resets the statement so that it can run again from the start with `step()`. The 
 `StepResult` **step**()
 
 Runs the statement until the next result row. Returns `STEP_RESULT_ROW` when a row is available through the `get_column_*` methods, `STEP_RESULT_DONE` when the statement has finished, and `STEP_RESULT_ERROR` on failure (see [`SQLiteDatabase.get_last_error_message()`](Class-SQLiteDatabase#get_last_error_message)). After `STEP_RESULT_DONE`, further calls return `STEP_RESULT_DONE` until `reset()` is called; call `reset()` before running the statement again.
+
+## Example
+**GDScript**
+```gdscript
+var insert = db.prepare("INSERT INTO items (name, weight) VALUES (?1, ?2);")
+for item in items:
+	insert.bind_text(1, item.name)
+	insert.bind_float(2, item.weight)
+	insert.step()
+	insert.reset()
+
+var select = db.prepare("SELECT name, weight FROM items;")
+while select.step() == SQLiteStatement.STEP_RESULT_ROW:
+	print(select.get_column_text(0), " ", select.get_column_float(1))
+```
+
+**C#**
+```csharp
+SQLiteStatement insert = db.Prepare("INSERT INTO items (name, weight) VALUES (?1, ?2);");
+foreach (var item in items)
+{
+    insert.BindText(1, item.Name);
+    insert.BindFloat(2, item.Weight);
+    insert.Step();
+    insert.Reset();
+}
+
+SQLiteStatement select = db.Prepare("SELECT name, weight FROM items;");
+while (select.Step() == SQLiteStatement.StepResult.Row)
+    GD.Print(select.GetColumnText(0), " ", select.GetColumnFloat(1));
+```
+## Guides
+
+- [Guide: SQLite](SQLite)

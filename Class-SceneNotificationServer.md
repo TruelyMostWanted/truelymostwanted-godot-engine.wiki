@@ -15,20 +15,21 @@ Singleton that gives each notification its own number and sends it to the nodes 
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [notification_sent(notification: `int`, node_count: `int`)](#notification_sentnotification-int-node_count-int)<br>
-6\. [Constants](#constants)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [get_notification_name](#get_notification_name)<br>
-&emsp;7.2\. [has_notification](#has_notification)<br>
-&emsp;7.3\. [register_notification](#register_notification)<br>
-&emsp;7.4\. [send_to_all](#send_to_all)<br>
-&emsp;7.5\. [send_to_group](#send_to_group)<br>
-&emsp;7.6\. [send_to_subtree](#send_to_subtree)<br>
-&emsp;7.7\. [send_to_type](#send_to_type)<br>
-8\. [Decisions](#decisions)
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+&emsp;4.1\. [notification_sent(notification: `int`, node_count: `int`)](#notification_sentnotification-int-node_count-int)<br>
+5\. [Constants](#constants)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [get_notification_name](#get_notification_name)<br>
+&emsp;6.2\. [has_notification](#has_notification)<br>
+&emsp;6.3\. [register_notification](#register_notification)<br>
+&emsp;6.4\. [send_to_all](#send_to_all)<br>
+&emsp;6.5\. [send_to_group](#send_to_group)<br>
+&emsp;6.6\. [send_to_subtree](#send_to_subtree)<br>
+&emsp;6.7\. [send_to_type](#send_to_type)<br>
+7\. [Decisions](#decisions)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -55,61 +56,6 @@ The number also works with Godot's own `notify_group()` and `propagate_notificat
 
 Every method can be called from any thread. Nodes are always told on the main thread. It works the same on all platforms and on the web.
 
-**GDScript**
-```gdscript
-# village_notifications.gd
-class_name VillageNotifications
-
-static var NIGHT := SceneNotificationServer.register_notification(&"village/night")
-```
-```gdscript
-# lamp.gd
-extends PointLight2D
-
-func _notification(what: int) -> void:
-	if what == VillageNotifications.NIGHT:
-		enabled = true
-```
-```gdscript
-# sky.gd
-func sunset() -> void:
-	SceneNotificationServer.send_to_all(VillageNotifications.NIGHT)
-```
-
-**C#**
-```csharp
-// VillageNotifications.cs
-using Godot;
-
-public static class VillageNotifications
-{
-    public static readonly int Night = SceneNotificationServer.RegisterNotification(name: "village/night");
-}
-```
-```csharp
-// Lamp.cs
-using Godot;
-
-public partial class Lamp : PointLight2D
-{
-    public override void _Notification(int what)
-    {
-        if (what == VillageNotifications.Night)
-            Enabled = true;
-    }
-}
-```
-```csharp
-// Sky.cs
-public void Sunset()
-{
-    SceneNotificationServer.SendToAll(notification: VillageNotifications.Night);
-}
-```
-
-## Tutorials
-
-- [Scene-Notifications](Scene-Notifications)
 
 ## Methods
 
@@ -202,3 +148,63 @@ On invalid input: an empty or unknown `type` gives an error and 0.
 | What if day comes while night is still being spread? | Each node hears night first and then day. (decided by the agent, 2026-12-20) | No lamp stays on. |
 | Why not `NotificationServer`? | That sounds like messages of the phone or on the screen. This one is about nodes. (decided by the agent, 2026-12-20) | The device gets its own feature, [#1115](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1115). |
 | Can I take a name back? | No. A script could still hold the number. (decided by the agent, 2026-12-20) | Names cost next to nothing. |
+
+## Example
+**GDScript**
+```gdscript
+# village_notifications.gd
+class_name VillageNotifications
+
+static var NIGHT := SceneNotificationServer.register_notification(&"village/night")
+```
+
+```gdscript
+# lamp.gd
+extends PointLight2D
+
+func _notification(what: int) -> void:
+	if what == VillageNotifications.NIGHT:
+		enabled = true
+```
+
+```gdscript
+# sky.gd
+func sunset() -> void:
+	SceneNotificationServer.send_to_all(VillageNotifications.NIGHT)
+```
+
+**C#**
+```csharp
+// VillageNotifications.cs
+using Godot;
+
+public static class VillageNotifications
+{
+    public static readonly int Night = SceneNotificationServer.RegisterNotification(name: "village/night");
+}
+```
+
+```csharp
+// Lamp.cs
+using Godot;
+
+public partial class Lamp : PointLight2D
+{
+    public override void _Notification(int what)
+    {
+        if (what == VillageNotifications.Night)
+            Enabled = true;
+    }
+}
+```
+
+```csharp
+// Sky.cs
+public void Sunset()
+{
+    SceneNotificationServer.SendToAll(notification: VillageNotifications.Night);
+}
+```
+## Guides
+
+- [Scene-Notifications](Scene-Notifications)

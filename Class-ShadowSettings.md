@@ -14,23 +14,24 @@ Settings resource of [ShadowSettingsServer](Class-ShadowSettingsServer): shadow 
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [directional_shadow_16_bits](#directional_shadow_16_bits)<br>
-&emsp;5.2\. [directional_shadow_atlas_size](#directional_shadow_atlas_size)<br>
-&emsp;5.3\. [directional_soft_shadow_filter_quality](#directional_soft_shadow_filter_quality)<br>
-&emsp;5.4\. [positional_shadow_atlas_16_bits](#positional_shadow_atlas_16_bits)<br>
-&emsp;5.5\. [positional_shadow_atlas_quad_0](#positional_shadow_atlas_quad_0)<br>
-&emsp;5.6\. [positional_shadow_atlas_quad_1](#positional_shadow_atlas_quad_1)<br>
-&emsp;5.7\. [positional_shadow_atlas_quad_2](#positional_shadow_atlas_quad_2)<br>
-&emsp;5.8\. [positional_shadow_atlas_quad_3](#positional_shadow_atlas_quad_3)<br>
-&emsp;5.9\. [positional_shadow_atlas_size](#positional_shadow_atlas_size)<br>
-&emsp;5.10\. [positional_soft_shadow_filter_quality](#positional_soft_shadow_filter_quality)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [get_positional_shadow_atlas_quadrant_subdiv](#get_positional_shadow_atlas_quadrant_subdiv)<br>
-&emsp;6.2\. [set_positional_shadow_atlas_quadrant_subdiv](#set_positional_shadow_atlas_quadrant_subdiv)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [directional_shadow_16_bits](#directional_shadow_16_bits)<br>
+&emsp;4.2\. [directional_shadow_atlas_size](#directional_shadow_atlas_size)<br>
+&emsp;4.3\. [directional_soft_shadow_filter_quality](#directional_soft_shadow_filter_quality)<br>
+&emsp;4.4\. [positional_shadow_atlas_16_bits](#positional_shadow_atlas_16_bits)<br>
+&emsp;4.5\. [positional_shadow_atlas_quad_0](#positional_shadow_atlas_quad_0)<br>
+&emsp;4.6\. [positional_shadow_atlas_quad_1](#positional_shadow_atlas_quad_1)<br>
+&emsp;4.7\. [positional_shadow_atlas_quad_2](#positional_shadow_atlas_quad_2)<br>
+&emsp;4.8\. [positional_shadow_atlas_quad_3](#positional_shadow_atlas_quad_3)<br>
+&emsp;4.9\. [positional_shadow_atlas_size](#positional_shadow_atlas_size)<br>
+&emsp;4.10\. [positional_soft_shadow_filter_quality](#positional_soft_shadow_filter_quality)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [get_positional_shadow_atlas_quadrant_subdiv](#get_positional_shadow_atlas_quadrant_subdiv)<br>
+&emsp;5.2\. [set_positional_shadow_atlas_quadrant_subdiv](#set_positional_shadow_atlas_quadrant_subdiv)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -41,17 +42,6 @@ The setters store values as they are; [ShadowSettingsServer](Class-ShadowSetting
 
 It can also be used as the project defaults of the domain: save a `ShadowSettings` as a `.tres` file and name it in the project setting `settings/shadow/defaults`.
 
-**GDScript**
-```gdscript
-var applied: ShadowSettings = ShadowSettingsServer.get_applied_settings()
-print("Sun shadow: ", applied.directional_shadow_atlas_size, " px, quality ", applied.directional_soft_shadow_filter_quality)
-```
-
-**C#**
-```csharp
-var applied = (ShadowSettings)ShadowSettingsServer.Singleton.GetAppliedSettings();
-GD.Print("Sun shadow: ", applied.DirectionalShadowAtlasSize, " px, quality ", applied.DirectionalSoftShadowFilterQuality);
-```
 
 **C++ (GDExtension)**
 ```cpp
@@ -61,11 +51,6 @@ GD.Print("Sun shadow: ", applied.DirectionalShadowAtlasSize, " px, quality ", ap
 Ref<ShadowSettings> applied = ShadowSettingsServer::get_singleton()->get_applied_settings();
 UtilityFunctions::print("Sun shadow: ", applied->get_directional_shadow_atlas_size(), " px, quality ", applied->get_directional_soft_shadow_filter_quality());
 ```
-
-## Tutorials
-
-- [Guide: Shadow-Settings](Shadow-Settings)
-- [Guide: Settings-Servers](Settings-Servers)
 
 ## Properties
 
@@ -174,3 +159,20 @@ Returns the subdivision of the quadrant `quadrant` (`0` to `3`) of the positiona
 `void` **set_positional_shadow_atlas_quadrant_subdiv**(quadrant: `int`, subdiv: `Viewport.PositionalShadowAtlasQuadrantSubdiv`)
 
 Sets the subdivision of the quadrant `quadrant` (`0` to `3`) of the positional shadow atlas. See `positional_shadow_atlas_quad_0`.
+
+## Example
+**GDScript**
+```gdscript
+var applied: ShadowSettings = ShadowSettingsServer.get_applied_settings()
+print("Sun shadow: ", applied.directional_shadow_atlas_size, " px, quality ", applied.directional_soft_shadow_filter_quality)
+```
+
+**C#**
+```csharp
+var applied = (ShadowSettings)ShadowSettingsServer.Singleton.GetAppliedSettings();
+GD.Print("Sun shadow: ", applied.DirectionalShadowAtlasSize, " px, quality ", applied.DirectionalSoftShadowFilterQuality);
+```
+## Guides
+
+- [Guide: Shadow-Settings](Shadow-Settings)
+- [Guide: Settings-Servers](Settings-Servers)

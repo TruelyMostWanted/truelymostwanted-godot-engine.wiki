@@ -14,37 +14,38 @@ Settings server for the shadow atlases (size, bit depth, quadrant subdivisions) 
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [directional_shadow_atlas_size_changed(size: `int`)](#directional_shadow_atlas_size_changedsize-int)<br>
-&emsp;5.2\. [directional_soft_shadow_filter_quality_changed(quality: `RenderingServer.ShadowQuality`)](#directional_soft_shadow_filter_quality_changedquality-renderingservershadowquality)<br>
-&emsp;5.3\. [positional_shadow_atlas_size_changed(size: `int`)](#positional_shadow_atlas_size_changedsize-int)<br>
-&emsp;5.4\. [positional_soft_shadow_filter_quality_changed(quality: `RenderingServer.ShadowQuality`)](#positional_soft_shadow_filter_quality_changedquality-renderingservershadowquality)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [viewport_target](#viewport_target)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [add_viewport](#add_viewport)<br>
-&emsp;7.2\. [get_directional_shadow_atlas_size](#get_directional_shadow_atlas_size)<br>
-&emsp;7.3\. [get_directional_soft_shadow_filter_quality](#get_directional_soft_shadow_filter_quality)<br>
-&emsp;7.4\. [get_positional_shadow_atlas_quadrant_subdiv](#get_positional_shadow_atlas_quadrant_subdiv)<br>
-&emsp;7.5\. [get_positional_shadow_atlas_size](#get_positional_shadow_atlas_size)<br>
-&emsp;7.6\. [get_positional_soft_shadow_filter_quality](#get_positional_soft_shadow_filter_quality)<br>
-&emsp;7.7\. [get_unsupported_setting_names](#get_unsupported_setting_names)<br>
-&emsp;7.8\. [get_viewport_group](#get_viewport_group)<br>
-&emsp;7.9\. [has_viewport](#has_viewport)<br>
-&emsp;7.10\. [is_directional_shadow_16_bits_enabled](#is_directional_shadow_16_bits_enabled)<br>
-&emsp;7.11\. [is_positional_shadow_atlas_16_bits_enabled](#is_positional_shadow_atlas_16_bits_enabled)<br>
-&emsp;7.12\. [is_renderer_supported](#is_renderer_supported)<br>
-&emsp;7.13\. [remove_viewport](#remove_viewport)<br>
-&emsp;7.14\. [set_directional_shadow_16_bits](#set_directional_shadow_16_bits)<br>
-&emsp;7.15\. [set_directional_shadow_atlas_size](#set_directional_shadow_atlas_size)<br>
-&emsp;7.16\. [set_directional_soft_shadow_filter_quality](#set_directional_soft_shadow_filter_quality)<br>
-&emsp;7.17\. [set_positional_shadow_atlas_16_bits](#set_positional_shadow_atlas_16_bits)<br>
-&emsp;7.18\. [set_positional_shadow_atlas_quadrant_subdiv](#set_positional_shadow_atlas_quadrant_subdiv)<br>
-&emsp;7.19\. [set_positional_shadow_atlas_size](#set_positional_shadow_atlas_size)<br>
-&emsp;7.20\. [set_positional_soft_shadow_filter_quality](#set_positional_soft_shadow_filter_quality)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+&emsp;4.1\. [directional_shadow_atlas_size_changed(size: `int`)](#directional_shadow_atlas_size_changedsize-int)<br>
+&emsp;4.2\. [directional_soft_shadow_filter_quality_changed(quality: `RenderingServer.ShadowQuality`)](#directional_soft_shadow_filter_quality_changedquality-renderingservershadowquality)<br>
+&emsp;4.3\. [positional_shadow_atlas_size_changed(size: `int`)](#positional_shadow_atlas_size_changedsize-int)<br>
+&emsp;4.4\. [positional_soft_shadow_filter_quality_changed(quality: `RenderingServer.ShadowQuality`)](#positional_soft_shadow_filter_quality_changedquality-renderingservershadowquality)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [viewport_target](#viewport_target)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [add_viewport](#add_viewport)<br>
+&emsp;6.2\. [get_directional_shadow_atlas_size](#get_directional_shadow_atlas_size)<br>
+&emsp;6.3\. [get_directional_soft_shadow_filter_quality](#get_directional_soft_shadow_filter_quality)<br>
+&emsp;6.4\. [get_positional_shadow_atlas_quadrant_subdiv](#get_positional_shadow_atlas_quadrant_subdiv)<br>
+&emsp;6.5\. [get_positional_shadow_atlas_size](#get_positional_shadow_atlas_size)<br>
+&emsp;6.6\. [get_positional_soft_shadow_filter_quality](#get_positional_soft_shadow_filter_quality)<br>
+&emsp;6.7\. [get_unsupported_setting_names](#get_unsupported_setting_names)<br>
+&emsp;6.8\. [get_viewport_group](#get_viewport_group)<br>
+&emsp;6.9\. [has_viewport](#has_viewport)<br>
+&emsp;6.10\. [is_directional_shadow_16_bits_enabled](#is_directional_shadow_16_bits_enabled)<br>
+&emsp;6.11\. [is_positional_shadow_atlas_16_bits_enabled](#is_positional_shadow_atlas_16_bits_enabled)<br>
+&emsp;6.12\. [is_renderer_supported](#is_renderer_supported)<br>
+&emsp;6.13\. [remove_viewport](#remove_viewport)<br>
+&emsp;6.14\. [set_directional_shadow_16_bits](#set_directional_shadow_16_bits)<br>
+&emsp;6.15\. [set_directional_shadow_atlas_size](#set_directional_shadow_atlas_size)<br>
+&emsp;6.16\. [set_directional_soft_shadow_filter_quality](#set_directional_soft_shadow_filter_quality)<br>
+&emsp;6.17\. [set_positional_shadow_atlas_16_bits](#set_positional_shadow_atlas_16_bits)<br>
+&emsp;6.18\. [set_positional_shadow_atlas_quadrant_subdiv](#set_positional_shadow_atlas_quadrant_subdiv)<br>
+&emsp;6.19\. [set_positional_shadow_atlas_size](#set_positional_shadow_atlas_size)<br>
+&emsp;6.20\. [set_positional_soft_shadow_filter_quality](#set_positional_soft_shadow_filter_quality)<br>
+7\. [Example](#example)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -59,37 +60,6 @@ When the game starts, the stored values are applied in `SettingsServer.APPLY_PHA
 
 **Renderers:** Forward+, Mobile and Compatibility (default in the Web export) use every value, so `get_unsupported_setting_names()` is empty. The Compatibility renderer has three filter levels only (see [`ShadowSettings.directional_soft_shadow_filter_quality`](Class-ShadowSettings#directional_soft_shadow_filter_quality)).
 
-**GDScript**
-```gdscript
-func _ready():
-	$ShadowSize.value = ShadowSettingsServer.get_directional_shadow_atlas_size()
-	$ShadowQuality.selected = ShadowSettingsServer.get_directional_soft_shadow_filter_quality()
-
-func _on_shadow_size_value_changed(value):
-	ShadowSettingsServer.set_directional_shadow_atlas_size(int(value))
-	ShadowSettingsServer.set_positional_shadow_atlas_size(int(value))
-
-func _on_shadow_quality_item_selected(index):
-	ShadowSettingsServer.set_directional_soft_shadow_filter_quality(index as RenderingServer.ShadowQuality)
-	ShadowSettingsServer.set_positional_soft_shadow_filter_quality(index as RenderingServer.ShadowQuality)
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    GetNode<SpinBox>("ShadowSize").Value = ShadowSettingsServer.GetDirectionalShadowAtlasSize();
-    GetNode<OptionButton>("ShadowQuality").Selected = (int)ShadowSettingsServer.GetDirectionalSoftShadowFilterQuality();
-}
-
-private void OnShadowQualityItemSelected(long index)
-{
-    ShadowSettingsServer.SetDirectionalSoftShadowFilterQuality((RenderingServer.ShadowQuality)index);
-    ShadowSettingsServer.SetPositionalSoftShadowFilterQuality((RenderingServer.ShadowQuality)index);
-    // Methods of the base class are called through Singleton.
-    ShadowSettingsServer.Singleton.Save();
-}
-```
 
 **Note:** In C#, the static class `ShadowSettingsServer` only has the methods of this class. The methods of [SettingsServer](Class-SettingsServer) are called through `ShadowSettingsServer.Singleton`.
 
@@ -105,11 +75,6 @@ shadow->set_directional_soft_shadow_filter_quality(RenderingServer::SHADOW_QUALI
 shadow->set_positional_shadow_atlas_size(0); // No omni and spot light shadows.
 shadow->set_positional_shadow_atlas_quadrant_subdiv(0, Viewport::SHADOW_ATLAS_QUADRANT_SUBDIV_4);
 ```
-
-## Tutorials
-
-- [Guide: Shadow-Settings](Shadow-Settings)
-- [Guide: Settings-Servers](Settings-Servers)
 
 ## Properties
 
@@ -274,3 +239,42 @@ Sets the size of the positional shadow atlas (setting `"positional_shadow_atlas_
 `void` **set_positional_soft_shadow_filter_quality**(quality: `RenderingServer.ShadowQuality`)
 
 Sets the soft shadow filter quality of omni and spot lights (setting `"positional_soft_shadow_filter_quality"`). See [`ShadowSettings.positional_soft_shadow_filter_quality`](Class-ShadowSettings#positional_soft_shadow_filter_quality).
+
+## Example
+**GDScript**
+```gdscript
+func _ready():
+	$ShadowSize.value = ShadowSettingsServer.get_directional_shadow_atlas_size()
+	$ShadowQuality.selected = ShadowSettingsServer.get_directional_soft_shadow_filter_quality()
+
+func _on_shadow_size_value_changed(value):
+	ShadowSettingsServer.set_directional_shadow_atlas_size(int(value))
+	ShadowSettingsServer.set_positional_shadow_atlas_size(int(value))
+
+func _on_shadow_quality_item_selected(index):
+	ShadowSettingsServer.set_directional_soft_shadow_filter_quality(index as RenderingServer.ShadowQuality)
+	ShadowSettingsServer.set_positional_soft_shadow_filter_quality(index as RenderingServer.ShadowQuality)
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    GetNode<SpinBox>("ShadowSize").Value = ShadowSettingsServer.GetDirectionalShadowAtlasSize();
+    GetNode<OptionButton>("ShadowQuality").Selected = (int)ShadowSettingsServer.GetDirectionalSoftShadowFilterQuality();
+}
+
+private void OnShadowQualityItemSelected(long index)
+{
+    ShadowSettingsServer.SetDirectionalSoftShadowFilterQuality((RenderingServer.ShadowQuality)index);
+    ShadowSettingsServer.SetPositionalSoftShadowFilterQuality((RenderingServer.ShadowQuality)index);
+    // Methods of the base class are called through Singleton.
+    ShadowSettingsServer.Singleton.Save();
+}
+```
+## Guides
+
+- [Guide: Shadow-Settings](Shadow-Settings)
+- [Guide: Settings-Servers](Settings-Servers)
+- [Render Quality Settings](Render-Quality-Settings)
+- [Viewport registry](Viewport-Registry)

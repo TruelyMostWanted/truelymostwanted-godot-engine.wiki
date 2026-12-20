@@ -15,23 +15,24 @@ One thing that a [SpriteLayer](Class-SpriteLayer) can draw, for example a tree.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [changed()](#changed)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [animation](#animation)<br>
-&emsp;6.2\. [material](#material)<br>
-&emsp;6.3\. [origin_ratio](#origin_ratio)<br>
-&emsp;6.4\. [size](#size)<br>
-&emsp;6.5\. [sprite_frames](#sprite_frames)<br>
-&emsp;6.6\. [texture](#texture)<br>
-&emsp;6.7\. [y_sort_origin](#y_sort_origin)<br>
-7\. [Decisions](#decisions)<br>
-&emsp;7.1\. [Where does a figure stand by default?](#where-does-a-figure-stand-by-default)<br>
-&emsp;7.2\. [Where is the name of an entry?](#where-is-the-name-of-an-entry)<br>
-&emsp;7.3\. [How do I take a part of a sheet?](#how-do-i-take-a-part-of-a-sheet)<br>
-&emsp;7.4\. [Why both `origin_ratio` and `y_sort_origin`?](#why-both-origin_ratio-and-y_sort_origin)
+3\. [Properties](#properties)<br>
+4\. [Signals](#signals)<br>
+&emsp;4.1\. [changed()](#changed)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [animation](#animation)<br>
+&emsp;5.2\. [material](#material)<br>
+&emsp;5.3\. [origin_ratio](#origin_ratio)<br>
+&emsp;5.4\. [size](#size)<br>
+&emsp;5.5\. [sprite_frames](#sprite_frames)<br>
+&emsp;5.6\. [texture](#texture)<br>
+&emsp;5.7\. [y_sort_origin](#y_sort_origin)<br>
+6\. [Decisions](#decisions)<br>
+&emsp;6.1\. [Where does a figure stand by default?](#where-does-a-figure-stand-by-default)<br>
+&emsp;6.2\. [Where is the name of an entry?](#where-is-the-name-of-an-entry)<br>
+&emsp;6.3\. [How do I take a part of a sheet?](#how-do-i-take-a-part-of-a-sheet)<br>
+&emsp;6.4\. [Why both `origin_ratio` and `y_sort_origin`?](#why-both-origin_ratio-and-y_sort_origin)<br>
+7\. [Example](#example)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -51,27 +52,6 @@ By default the figure stands in the middle of its lower edge. So a large and a s
 
 It works the same on all platforms and on the web.
 
-**GDScript**
-```gdscript
-var soldier := SpriteSetEntry.new()
-soldier.resource_name = "soldier"
-soldier.sprite_frames = preload("res://soldier_frames.tres")
-soldier.animation = &"idle"
-soldier.origin_ratio = Vector2(0.5, 0.9)  # 10 % shadow below the feet
-```
-
-**C#**
-```csharp
-var soldier = new SpriteSetEntry();
-soldier.ResourceName = "soldier";
-soldier.SpriteFrames = GD.Load<SpriteFrames>(path: "res://soldier_frames.tres");
-soldier.Animation = "idle";
-soldier.OriginRatio = new Vector2(x: 0.5f, y: 0.9f);  // 10 % shadow below the feet
-```
-
-## Tutorials
-
-- [Guide: Free Sprites](Free-Sprites)
 
 ## Properties
 
@@ -176,3 +156,25 @@ The first says where the image is, the second what is in front. A flat carpet ne
 ```gdscript
 carpet.y_sort_origin = -64  # everyone walks on it
 ```
+
+## Example
+**GDScript**
+```gdscript
+var soldier := SpriteSetEntry.new()
+soldier.resource_name = "soldier"
+soldier.sprite_frames = preload("res://soldier_frames.tres")
+soldier.animation = &"idle"
+soldier.origin_ratio = Vector2(0.5, 0.9)  # 10 % shadow below the feet
+```
+
+**C#**
+```csharp
+var soldier = new SpriteSetEntry();
+soldier.ResourceName = "soldier";
+soldier.SpriteFrames = GD.Load<SpriteFrames>(path: "res://soldier_frames.tres");
+soldier.Animation = "idle";
+soldier.OriginRatio = new Vector2(x: 0.5f, y: 0.9f);  // 10 % shadow below the feet
+```
+## Guides
+
+- [Guide: Free Sprites](Free-Sprites)

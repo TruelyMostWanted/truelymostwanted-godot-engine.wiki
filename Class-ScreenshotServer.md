@@ -14,50 +14,28 @@ Takes screenshots of viewports and screens and saves them with the project's fol
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Signals](#signals)<br>
-&emsp;4.1\. [screenshot_saved(path: `String`, image: `Image`)](#screenshot_savedpath-string-image-image)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [capture_screen](#capture_screen)<br>
-&emsp;5.2\. [capture_viewport](#capture_viewport)<br>
-&emsp;5.3\. [make_screenshot_path](#make_screenshot_path)<br>
-&emsp;5.4\. [save_screenshot](#save_screenshot)<br>
-&emsp;5.5\. [take_screen_screenshot](#take_screen_screenshot)<br>
-&emsp;5.6\. [take_screenshot](#take_screenshot)<br>
-6\. [Planned Changes](#planned-changes)<br>
-&emsp;6.1\. [Version 0.4.0](#version-040)
+2\. [Methods](#methods)<br>
+3\. [Signals](#signals)<br>
+&emsp;3.1\. [screenshot_saved(path: `String`, image: `Image`)](#screenshot_savedpath-string-image-image)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [capture_screen](#capture_screen)<br>
+&emsp;4.2\. [capture_viewport](#capture_viewport)<br>
+&emsp;4.3\. [make_screenshot_path](#make_screenshot_path)<br>
+&emsp;4.4\. [save_screenshot](#save_screenshot)<br>
+&emsp;4.5\. [take_screen_screenshot](#take_screen_screenshot)<br>
+&emsp;4.6\. [take_screenshot](#take_screenshot)<br>
+5\. [Example](#example)<br>
+6\. [Guides](#guides)<br>
+7\. [Planned Changes](#planned-changes)<br>
+&emsp;7.1\. [Version 0.4.0](#version-040)
 <!-- /toc -->
 
 ## Description
 
 One call takes a screenshot of the main window and saves it to `ProjectSettings.display/screenshots/folder` with the file name pattern `ProjectSettings.display/screenshots/file_name` in `ProjectSettings.display/screenshots/format`. No screenshot is overwritten. `capture_viewport()` and `capture_screen()` return the [Image](https://docs.godotengine.org/en/stable/classes/class_image.html) without saving it, for example to show a preview first.
 
-**GDScript**
-```gdscript
-func _unhandled_input(event):
-    if event.is_action_pressed("screenshot"):
-        var path = ScreenshotServer.take_screenshot()
-        print("Saved ", path)
-```
-
-**C#**
-```csharp
-public override void _UnhandledInput(InputEvent @event)
-{
-    if (@event.IsActionPressed("screenshot"))
-    {
-        string path = ScreenshotServer.TakeScreenshot();
-        GD.Print("Saved ", path);
-    }
-}
-```
 
 **Note:** A viewport screenshot is the last rendered frame. The headless display server renders nothing, so there is no viewport screenshot in headless mode.
-
-## Tutorials
-
-- [Guide: Screenshots](Screenshots)
 
 ## Methods
 
@@ -107,6 +85,30 @@ Captures the screen `screen` with `capture_screen()` and saves it with `save_scr
 `String` **take_screenshot**(viewport: `Viewport` = `null`)
 
 Captures `viewport` (the main window if `null`) with `capture_viewport()` and saves it with `save_screenshot()`. Returns the path, or an empty string.
+
+## Example
+**GDScript**
+```gdscript
+func _unhandled_input(event):
+    if event.is_action_pressed("screenshot"):
+        var path = ScreenshotServer.take_screenshot()
+        print("Saved ", path)
+```
+
+**C#**
+```csharp
+public override void _UnhandledInput(InputEvent @event)
+{
+    if (@event.IsActionPressed("screenshot"))
+    {
+        string path = ScreenshotServer.TakeScreenshot();
+        GD.Print("Saved ", path);
+    }
+}
+```
+## Guides
+
+- [Guide: Screenshots](Screenshots)
 
 ## Planned Changes
 

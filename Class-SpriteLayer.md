@@ -15,41 +15,42 @@ Draws thousands of sprites at free positions, each sorted by Y with tiles and ot
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Signals](#signals)<br>
-&emsp;6.1\. [animation_finished(sprite: `int`)](#animation_finishedsprite-int)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [animation_time](#animation_time)<br>
-&emsp;7.2\. [disabled_quadrants](#disabled_quadrants)<br>
-&emsp;7.3\. [first_quadrant](#first_quadrant)<br>
-&emsp;7.4\. [placed_sprites](#placed_sprites)<br>
-&emsp;7.5\. [quadrant_flip_x](#quadrant_flip_x)<br>
-&emsp;7.6\. [quadrant_flip_y](#quadrant_flip_y)<br>
-&emsp;7.7\. [quadrant_swap_x_and_y_axis](#quadrant_swap_x_and_y_axis)<br>
-&emsp;7.8\. [sprite_set](#sprite_set)<br>
-&emsp;7.9\. [y_sort_enabled](#y_sort_enabled)<br>
-8\. [Method Descriptions](#method-descriptions)<br>
-&emsp;8.1\. [get_quadrant_at](#get_quadrant_at)<br>
-&emsp;8.2\. [get_quadrant_rect](#get_quadrant_rect)<br>
-&emsp;8.3\. [get_sprite_at](#get_sprite_at)<br>
-&emsp;8.4\. [get_sprite_rect](#get_sprite_rect)<br>
-&emsp;8.5\. [get_sprites_in_rect](#get_sprites_in_rect)<br>
-&emsp;8.6\. [is_quadrant_enabled](#is_quadrant_enabled)<br>
-&emsp;8.7\. [play_sprite](#play_sprite)<br>
-&emsp;8.8\. [set_quadrant_enabled](#set_quadrant_enabled)<br>
-&emsp;8.9\. [set_quadrants_enabled](#set_quadrants_enabled)<br>
-&emsp;8.10\. [set_sprite_animation_speed](#set_sprite_animation_speed)<br>
-9\. [Decisions](#decisions)<br>
-&emsp;9.1\. [Why does the order have a limit of 1 pixel?](#why-does-the-order-have-a-limit-of-1-pixel)<br>
-&emsp;9.2\. [Is Y-sorting on at first?](#is-y-sorting-on-at-first)<br>
-&emsp;9.3\. [Who starts an animation in the game?](#who-starts-an-animation-in-the-game)<br>
-&emsp;9.4\. [Can one soldier walk slower than the others?](#can-one-soldier-walk-slower-than-the-others)<br>
-&emsp;9.5\. [Why can the speed not be negative?](#why-can-the-speed-not-be-negative)<br>
-&emsp;9.6\. [What are the calls for quadrants named?](#what-are-the-calls-for-quadrants-named)<br>
-&emsp;9.7\. [Two layers show the same sprites. Do they move in step?](#two-layers-show-the-same-sprites-do-they-move-in-step)<br>
-&emsp;9.8\. [Does a large elephant get cut at the edge of a quadrant?](#does-a-large-elephant-get-cut-at-the-edge-of-a-quadrant)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [animation_finished(sprite: `int`)](#animation_finishedsprite-int)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [animation_time](#animation_time)<br>
+&emsp;6.2\. [disabled_quadrants](#disabled_quadrants)<br>
+&emsp;6.3\. [first_quadrant](#first_quadrant)<br>
+&emsp;6.4\. [placed_sprites](#placed_sprites)<br>
+&emsp;6.5\. [quadrant_flip_x](#quadrant_flip_x)<br>
+&emsp;6.6\. [quadrant_flip_y](#quadrant_flip_y)<br>
+&emsp;6.7\. [quadrant_swap_x_and_y_axis](#quadrant_swap_x_and_y_axis)<br>
+&emsp;6.8\. [sprite_set](#sprite_set)<br>
+&emsp;6.9\. [y_sort_enabled](#y_sort_enabled)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [get_quadrant_at](#get_quadrant_at)<br>
+&emsp;7.2\. [get_quadrant_rect](#get_quadrant_rect)<br>
+&emsp;7.3\. [get_sprite_at](#get_sprite_at)<br>
+&emsp;7.4\. [get_sprite_rect](#get_sprite_rect)<br>
+&emsp;7.5\. [get_sprites_in_rect](#get_sprites_in_rect)<br>
+&emsp;7.6\. [is_quadrant_enabled](#is_quadrant_enabled)<br>
+&emsp;7.7\. [play_sprite](#play_sprite)<br>
+&emsp;7.8\. [set_quadrant_enabled](#set_quadrant_enabled)<br>
+&emsp;7.9\. [set_quadrants_enabled](#set_quadrants_enabled)<br>
+&emsp;7.10\. [set_sprite_animation_speed](#set_sprite_animation_speed)<br>
+8\. [Decisions](#decisions)<br>
+&emsp;8.1\. [Why does the order have a limit of 1 pixel?](#why-does-the-order-have-a-limit-of-1-pixel)<br>
+&emsp;8.2\. [Is Y-sorting on at first?](#is-y-sorting-on-at-first)<br>
+&emsp;8.3\. [Who starts an animation in the game?](#who-starts-an-animation-in-the-game)<br>
+&emsp;8.4\. [Can one soldier walk slower than the others?](#can-one-soldier-walk-slower-than-the-others)<br>
+&emsp;8.5\. [Why can the speed not be negative?](#why-can-the-speed-not-be-negative)<br>
+&emsp;8.6\. [What are the calls for quadrants named?](#what-are-the-calls-for-quadrants-named)<br>
+&emsp;8.7\. [Two layers show the same sprites. Do they move in step?](#two-layers-show-the-same-sprites-do-they-move-in-step)<br>
+&emsp;8.8\. [Does a large elephant get cut at the edge of a quadrant?](#does-a-large-elephant-get-cut-at-the-edge-of-a-quadrant)<br>
+9\. [Example](#example)<br>
+10\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -73,54 +74,6 @@ If the project setting `rendering/2d/snap/snap_2d_transforms_to_pixel` is on, ev
 
 It works on all platforms and on the web, without threads. Use the node on the main thread only.
 
-**GDScript**
-```gdscript
-extends SpriteLayer
-
-func _ready() -> void:
-	var oak := sprite_set.find_entry("oak")
-	for i in 5000:
-		placed_sprites.add_sprite(Vector2(randf() * 4000.0, randf() * 4000.0), oak)
-
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"chop"):
-		var tree := get_sprite_at(get_local_mouse_position())
-		if tree != -1:
-			placed_sprites.remove_sprite(tree)
-```
-
-**C#**
-```csharp
-using Godot;
-
-public partial class Trees : SpriteLayer
-{
-    public override void _Ready()
-    {
-        int oak = SpriteSet.FindEntry(name: "oak");
-        for (int i = 0; i < 5000; i++)
-        {
-            PlacedSprites.AddSprite(position: new Vector2(x: GD.Randf() * 4000.0f, y: GD.Randf() * 4000.0f), entry: oak);
-        }
-    }
-
-    public override void _UnhandledInput(InputEvent @event)
-    {
-        if (@event.IsActionPressed(action: "chop"))
-        {
-            int tree = GetSpriteAt(position: GetLocalMousePosition());
-            if (tree != -1)
-            {
-                PlacedSprites.RemoveSprite(sprite: tree);
-            }
-        }
-    }
-}
-```
-
-## Tutorials
-
-- [Guide: Free Sprites](Free-Sprites)
 
 ## Properties
 
@@ -340,3 +293,52 @@ No. It belongs to the quadrant where its feet are and is hidden as a whole. (dec
 ```gdscript
 $Trees.set_quadrant_enabled($Trees.get_quadrant_at(position), false)
 ```
+
+## Example
+**GDScript**
+```gdscript
+extends SpriteLayer
+
+func _ready() -> void:
+	var oak := sprite_set.find_entry("oak")
+	for i in 5000:
+		placed_sprites.add_sprite(Vector2(randf() * 4000.0, randf() * 4000.0), oak)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed(&"chop"):
+		var tree := get_sprite_at(get_local_mouse_position())
+		if tree != -1:
+			placed_sprites.remove_sprite(tree)
+```
+
+**C#**
+```csharp
+using Godot;
+
+public partial class Trees : SpriteLayer
+{
+    public override void _Ready()
+    {
+        int oak = SpriteSet.FindEntry(name: "oak");
+        for (int i = 0; i < 5000; i++)
+        {
+            PlacedSprites.AddSprite(position: new Vector2(x: GD.Randf() * 4000.0f, y: GD.Randf() * 4000.0f), entry: oak);
+        }
+    }
+
+    public override void _UnhandledInput(InputEvent @event)
+    {
+        if (@event.IsActionPressed(action: "chop"))
+        {
+            int tree = GetSpriteAt(position: GetLocalMousePosition());
+            if (tree != -1)
+            {
+                PlacedSprites.RemoveSprite(sprite: tree);
+            }
+        }
+    }
+}
+```
+## Guides
+
+- [Guide: Free Sprites](Free-Sprites)

@@ -14,28 +14,29 @@ Registry of all [SettingsServer](Class-SettingsServer)s and entry point for star
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Signals](#signals)<br>
-&emsp;4.1\. [server_registered(domain: `StringName`)](#server_registereddomain-stringname)<br>
-&emsp;4.2\. [server_unregistered(domain: `StringName`)](#server_unregistereddomain-stringname)<br>
-&emsp;4.3\. [startup_applied(phase: `SettingsServer.ApplyPhase`)](#startup_appliedphase-settingsserverapplyphase)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [apply_all](#apply_all)<br>
-&emsp;5.2\. [get_domains](#get_domains)<br>
-&emsp;5.3\. [get_server](#get_server)<br>
-&emsp;5.4\. [get_servers](#get_servers)<br>
-&emsp;5.5\. [get_startup_phase](#get_startup_phase)<br>
-&emsp;5.6\. [get_storage_folder](#get_storage_folder)<br>
-&emsp;5.7\. [get_storage_format](#get_storage_format)<br>
-&emsp;5.8\. [has_dirty_servers](#has_dirty_servers)<br>
-&emsp;5.9\. [has_server](#has_server)<br>
-&emsp;5.10\. [load_all](#load_all)<br>
-&emsp;5.11\. [register_server](#register_server)<br>
-&emsp;5.12\. [reset_all_to_defaults](#reset_all_to_defaults)<br>
-&emsp;5.13\. [revert_all](#revert_all)<br>
-&emsp;5.14\. [save_all](#save_all)<br>
-&emsp;5.15\. [unregister_server](#unregister_server)
+2\. [Methods](#methods)<br>
+3\. [Signals](#signals)<br>
+&emsp;3.1\. [server_registered(domain: `StringName`)](#server_registereddomain-stringname)<br>
+&emsp;3.2\. [server_unregistered(domain: `StringName`)](#server_unregistereddomain-stringname)<br>
+&emsp;3.3\. [startup_applied(phase: `SettingsServer.ApplyPhase`)](#startup_appliedphase-settingsserverapplyphase)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [apply_all](#apply_all)<br>
+&emsp;4.2\. [get_domains](#get_domains)<br>
+&emsp;4.3\. [get_server](#get_server)<br>
+&emsp;4.4\. [get_servers](#get_servers)<br>
+&emsp;4.5\. [get_startup_phase](#get_startup_phase)<br>
+&emsp;4.6\. [get_storage_folder](#get_storage_folder)<br>
+&emsp;4.7\. [get_storage_format](#get_storage_format)<br>
+&emsp;4.8\. [has_dirty_servers](#has_dirty_servers)<br>
+&emsp;4.9\. [has_server](#has_server)<br>
+&emsp;4.10\. [load_all](#load_all)<br>
+&emsp;4.11\. [register_server](#register_server)<br>
+&emsp;4.12\. [reset_all_to_defaults](#reset_all_to_defaults)<br>
+&emsp;4.13\. [revert_all](#revert_all)<br>
+&emsp;4.14\. [save_all](#save_all)<br>
+&emsp;4.15\. [unregister_server](#unregister_server)<br>
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -52,51 +53,6 @@ After each phase, `startup_applied` is emitted. A server that is registered afte
 
 Startup only happens in games, not in the editor and the project manager, and only if `ProjectSettings.settings/general/apply_on_startup` is `true`. When the game exits, queued autosaves are written and the servers created from `ProjectSettings.settings/general/custom_servers` are freed.
 
-**GDScript**
-```gdscript
-func _ready():
-	print(SettingsServerManager.get_domains()) # For example ["audio", "game"].
-
-	var game = SettingsServerManager.get_server(&"game")
-	if game:
-		game.value_changed.connect(func(name, value): print("%s = %s" % [name, value]))
-
-func _on_reset_all_pressed():
-	SettingsServerManager.reset_all_to_defaults()
-
-func _on_apply_pressed():
-	SettingsServerManager.apply_all()
-	if SettingsServerManager.has_dirty_servers():
-		print("Some values could not be applied.")
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    GD.Print(string.Join(", ", SettingsServerManager.GetDomains()));
-
-    var game = SettingsServerManager.GetServer("game");
-    if (game != null)
-    {
-        game.ValueChanged += (name, value) => GD.Print($"{name} = {value}");
-    }
-}
-
-private void OnResetAllPressed()
-{
-    SettingsServerManager.ResetAllToDefaults();
-}
-
-private void OnApplyPressed()
-{
-    SettingsServerManager.ApplyAll();
-    if (SettingsServerManager.HasDirtyServers())
-    {
-        GD.Print("Some values could not be applied.");
-    }
-}
-```
 
 **Note:** The API is for the main thread. The registry itself can be read from other threads.
 
@@ -116,10 +72,6 @@ if (game) {
 manager->reset_all_to_defaults();
 manager->apply_all();
 ```
-
-## Tutorials
-
-- [Guide: Settings-Servers](Settings-Servers)
 
 ## Methods
 
@@ -233,3 +185,53 @@ Calls [`SettingsServer.save()`](Class-SettingsServer#save) on every server. Retu
 `void` **unregister_server**(domain: `StringName`)
 
 Removes the server of `domain` from the registry and emits `server_unregistered`. The server is not freed. Reports an error if no server is registered for `domain`.
+
+## Example
+**GDScript**
+```gdscript
+func _ready():
+	print(SettingsServerManager.get_domains()) # For example ["audio", "game"].
+
+	var game = SettingsServerManager.get_server(&"game")
+	if game:
+		game.value_changed.connect(func(name, value): print("%s = %s" % [name, value]))
+
+func _on_reset_all_pressed():
+	SettingsServerManager.reset_all_to_defaults()
+
+func _on_apply_pressed():
+	SettingsServerManager.apply_all()
+	if SettingsServerManager.has_dirty_servers():
+		print("Some values could not be applied.")
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    GD.Print(string.Join(", ", SettingsServerManager.GetDomains()));
+
+    var game = SettingsServerManager.GetServer("game");
+    if (game != null)
+    {
+        game.ValueChanged += (name, value) => GD.Print($"{name} = {value}");
+    }
+}
+
+private void OnResetAllPressed()
+{
+    SettingsServerManager.ResetAllToDefaults();
+}
+
+private void OnApplyPressed()
+{
+    SettingsServerManager.ApplyAll();
+    if (SettingsServerManager.HasDirtyServers())
+    {
+        GD.Print("Some values could not be applied.");
+    }
+}
+```
+## Guides
+
+- [Guide: Settings-Servers](Settings-Servers)

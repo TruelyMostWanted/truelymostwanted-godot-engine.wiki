@@ -15,16 +15,17 @@ A container that keeps its children away from the notch, round corners and syste
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Enumerations](#enumerations)<br>
-&emsp;6.1\. [SafeSide](#safeside)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [safe_sides](#safe_sides)<br>
-8\. [Method Descriptions](#method-descriptions)<br>
-&emsp;8.1\. [get_safe_margin](#get_safe_margin)<br>
-9\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Enumerations](#enumerations)<br>
+&emsp;5.1\. [SafeSide](#safeside)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [safe_sides](#safe_sides)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [get_safe_margin](#get_safe_margin)<br>
+8\. [Decisions](#decisions)<br>
+9\. [Example](#example)<br>
+10\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -55,28 +56,6 @@ Like every control, use it only on the main thread.
 
 **Try it without a phone:** set the project setting `debug/safe_area/test_margins`, a `Vector4i` with the pixels of the window at the left, top, right and bottom. The 2D editor shows the strip while the container is selected. It also counts in a game that you start from the editor on a computer, never on a phone and never in an exported game. Negative numbers count as 0.
 
-**GDScript**
-```gdscript
-@onready var safe: SafeAreaContainer = $Safe
-
-func _ready() -> void:
-	# The list may go down to the edge of the screen.
-	safe.safe_sides = SafeAreaContainer.SAFE_SIDE_LEFT | SafeAreaContainer.SAFE_SIDE_TOP | SafeAreaContainer.SAFE_SIDE_RIGHT
-```
-
-**C#**
-```csharp
-public override void _Ready()
-{
-    // The list may go down to the edge of the screen.
-    var safe = GetNode<SafeAreaContainer>(path: "Safe");
-    safe.SafeSides = SafeAreaContainer.SafeSide.Left | SafeAreaContainer.SafeSide.Top | SafeAreaContainer.SafeSide.Right;
-}
-```
-
-## Tutorials
-
-- [Responsive layouts](Responsive-Layouts)
 
 ## Properties
 
@@ -138,3 +117,26 @@ float left = GetNode<SafeAreaContainer>(path: "Safe").GetSafeMargin(side: Side.L
 | Why only the overlap? | It works anywhere on the screen, also twice. (decided by the agent, 2026-12-20) | a dialog in the middle |
 | Why no own margin? | `MarginContainer` does that. Put one inside. (decided by the agent, 2026-12-20) | 16 pixels on every device |
 | Why a setting for the test notch, not a property? | A forgotten property would be saved in the scene and reach the players. (decided by the agent, 2026-12-20) | `debug/safe_area/test_margins` |
+
+## Example
+**GDScript**
+```gdscript
+@onready var safe: SafeAreaContainer = $Safe
+
+func _ready() -> void:
+	# The list may go down to the edge of the screen.
+	safe.safe_sides = SafeAreaContainer.SAFE_SIDE_LEFT | SafeAreaContainer.SAFE_SIDE_TOP | SafeAreaContainer.SAFE_SIDE_RIGHT
+```
+
+**C#**
+```csharp
+public override void _Ready()
+{
+    // The list may go down to the edge of the screen.
+    var safe = GetNode<SafeAreaContainer>(path: "Safe");
+    safe.SafeSides = SafeAreaContainer.SafeSide.Left | SafeAreaContainer.SafeSide.Top | SafeAreaContainer.SafeSide.Right;
+}
+```
+## Guides
+
+- [Responsive layouts](Responsive-Layouts)

@@ -14,31 +14,32 @@ Holds one global seed and derives named random streams and noise generators from
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [seed_changed(global_seed: `int`)](#seed_changedglobal_seed-int)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [global_seed](#global_seed)<br>
-&emsp;6.2\. [seed_global_functions](#seed_global_functions)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [clear](#clear)<br>
-&emsp;7.2\. [get_derived_seed](#get_derived_seed)<br>
-&emsp;7.3\. [get_noise](#get_noise)<br>
-&emsp;7.4\. [get_noise_names](#get_noise_names)<br>
-&emsp;7.5\. [get_rng](#get_rng)<br>
-&emsp;7.6\. [get_rng_names](#get_rng_names)<br>
-&emsp;7.7\. [get_seed_from_text](#get_seed_from_text)<br>
-&emsp;7.8\. [get_state](#get_state)<br>
-&emsp;7.9\. [has_noise](#has_noise)<br>
-&emsp;7.10\. [has_rng](#has_rng)<br>
-&emsp;7.11\. [randomize_seed](#randomize_seed)<br>
-&emsp;7.12\. [register_noise](#register_noise)<br>
-&emsp;7.13\. [remove_rng](#remove_rng)<br>
-&emsp;7.14\. [set_seed_from_text](#set_seed_from_text)<br>
-&emsp;7.15\. [set_state](#set_state)<br>
-&emsp;7.16\. [unregister_noise](#unregister_noise)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+&emsp;4.1\. [seed_changed(global_seed: `int`)](#seed_changedglobal_seed-int)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [global_seed](#global_seed)<br>
+&emsp;5.2\. [seed_global_functions](#seed_global_functions)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [clear](#clear)<br>
+&emsp;6.2\. [get_derived_seed](#get_derived_seed)<br>
+&emsp;6.3\. [get_noise](#get_noise)<br>
+&emsp;6.4\. [get_noise_names](#get_noise_names)<br>
+&emsp;6.5\. [get_rng](#get_rng)<br>
+&emsp;6.6\. [get_rng_names](#get_rng_names)<br>
+&emsp;6.7\. [get_seed_from_text](#get_seed_from_text)<br>
+&emsp;6.8\. [get_state](#get_state)<br>
+&emsp;6.9\. [has_noise](#has_noise)<br>
+&emsp;6.10\. [has_rng](#has_rng)<br>
+&emsp;6.11\. [randomize_seed](#randomize_seed)<br>
+&emsp;6.12\. [register_noise](#register_noise)<br>
+&emsp;6.13\. [remove_rng](#remove_rng)<br>
+&emsp;6.14\. [set_seed_from_text](#set_seed_from_text)<br>
+&emsp;6.15\. [set_state](#set_state)<br>
+&emsp;6.16\. [unregister_noise](#unregister_noise)<br>
+7\. [Example](#example)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -47,31 +48,6 @@ Holds one global seed and derives named random streams and noise generators from
 
 The seed of a stream is derived from `global_seed` and the stream's name with fixed hashes (FNV-1a 64 over the UTF-8 bytes of the name, mixed with SplitMix64). Unlike `String.hash()`, these values do not change between engine versions.
 
-**GDScript**
-```gdscript
-SeedServer.set_seed_from_text("Daily-2026-11-23")
-var loot = SeedServer.get_rng("loot")
-var weather = SeedServer.get_rng("weather")
-print(loot.randi_range(1, 6)) # Always the same number for this text.
-
-# Save the state with the save game ...
-var state = SeedServer.get_state()
-# ... and restore it later: the streams continue exactly where they were.
-SeedServer.set_state(state)
-```
-
-**C#**
-```csharp
-SeedServer.SetSeedFromText("Daily-2026-11-23");
-RandomNumberGenerator loot = SeedServer.GetRng("loot");
-RandomNumberGenerator weather = SeedServer.GetRng("weather");
-GD.Print(loot.RandiRange(1, 6)); // Always the same number for this text.
-
-// Save the state with the save game ...
-Godot.Collections.Dictionary state = SeedServer.GetState();
-// ... and restore it later: the streams continue exactly where they were.
-SeedServer.SetState(state);
-```
 
 **C++ (GDExtension)**
 ```cpp
@@ -87,10 +63,6 @@ seeds->set_state(state);
 **Note:** The methods of `SeedServer` are thread-safe. A single [RandomNumberGenerator](https://docs.godotengine.org/en/stable/classes/class_randomnumbergenerator.html) is not: use each stream from one thread only, or give each thread its own stream (for example `"worker_%d" % index`).
 
 **Note:** The numbers of a stream depend on the algorithm of [RandomNumberGenerator](https://docs.godotengine.org/en/stable/classes/class_randomnumbergenerator.html) (PCG32). If a future engine version changes that algorithm, the derived seeds stay the same, but the drawn numbers may differ.
-
-## Tutorials
-
-- [Guide: Seeds](Seeds)
 
 ## Properties
 
@@ -227,3 +199,33 @@ Restores a state from `get_state()`: sets `global_seed`, reseeds all streams and
 `void` **unregister_noise**(name: `String`)
 
 Removes the noise generator called `name`. A later `get_noise()` with this name creates a new [FastNoiseLite](https://docs.godotengine.org/en/stable/classes/class_fastnoiselite.html).
+
+## Example
+**GDScript**
+```gdscript
+SeedServer.set_seed_from_text("Daily-2026-11-23")
+var loot = SeedServer.get_rng("loot")
+var weather = SeedServer.get_rng("weather")
+print(loot.randi_range(1, 6)) # Always the same number for this text.
+
+# Save the state with the save game ...
+var state = SeedServer.get_state()
+# ... and restore it later: the streams continue exactly where they were.
+SeedServer.set_state(state)
+```
+
+**C#**
+```csharp
+SeedServer.SetSeedFromText("Daily-2026-11-23");
+RandomNumberGenerator loot = SeedServer.GetRng("loot");
+RandomNumberGenerator weather = SeedServer.GetRng("weather");
+GD.Print(loot.RandiRange(1, 6)); // Always the same number for this text.
+
+// Save the state with the save game ...
+Godot.Collections.Dictionary state = SeedServer.GetState();
+// ... and restore it later: the streams continue exactly where they were.
+SeedServer.SetState(state);
+```
+## Guides
+
+- [Guide: Seeds](Seeds)

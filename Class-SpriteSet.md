@@ -15,24 +15,25 @@ The list of what a [SpriteLayer](Class-SpriteLayer) can draw.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Signals](#signals)<br>
-&emsp;6.1\. [changed()](#changed)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [entries](#entries)<br>
-8\. [Method Descriptions](#method-descriptions)<br>
-&emsp;8.1\. [add_entry](#add_entry)<br>
-&emsp;8.2\. [find_entry](#find_entry)<br>
-&emsp;8.3\. [get_entry](#get_entry)<br>
-&emsp;8.4\. [get_entry_ids](#get_entry_ids)<br>
-&emsp;8.5\. [has_entry](#has_entry)<br>
-&emsp;8.6\. [remove_entry](#remove_entry)<br>
-9\. [Decisions](#decisions)<br>
-&emsp;9.1\. [What is the class called?](#what-is-the-class-called)<br>
-&emsp;9.2\. [What happens to 300 trees when their entry is deleted?](#what-happens-to-300-trees-when-their-entry-is-deleted)<br>
-&emsp;9.3\. [Can a new entry get the number of a removed one?](#can-a-new-entry-get-the-number-of-a-removed-one)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Signals](#signals)<br>
+&emsp;5.1\. [changed()](#changed)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [entries](#entries)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [add_entry](#add_entry)<br>
+&emsp;7.2\. [find_entry](#find_entry)<br>
+&emsp;7.3\. [get_entry](#get_entry)<br>
+&emsp;7.4\. [get_entry_ids](#get_entry_ids)<br>
+&emsp;7.5\. [has_entry](#has_entry)<br>
+&emsp;7.6\. [remove_entry](#remove_entry)<br>
+8\. [Decisions](#decisions)<br>
+&emsp;8.1\. [What is the class called?](#what-is-the-class-called)<br>
+&emsp;8.2\. [What happens to 300 trees when their entry is deleted?](#what-happens-to-300-trees-when-their-entry-is-deleted)<br>
+&emsp;8.3\. [Can a new entry get the number of a removed one?](#can-a-new-entry-get-the-number-of-a-removed-one)<br>
+9\. [Example](#example)<br>
+10\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -50,31 +51,6 @@ Placed sprites remember the number of their entry. So an entry can get another i
 
 It works the same on all platforms and on the web. While a layer shows it, change it only on the main thread.
 
-**GDScript**
-```gdscript
-var tree := SpriteSetEntry.new()
-tree.resource_name = "tree"
-tree.texture = preload("res://tree.png")
-
-var sprites := SpriteSet.new()
-var tree_id := sprites.add_entry(tree)
-print(sprites.find_entry("tree") == tree_id)  # true
-```
-
-**C#**
-```csharp
-var tree = new SpriteSetEntry();
-tree.ResourceName = "tree";
-tree.Texture = GD.Load<Texture2D>(path: "res://tree.png");
-
-var sprites = new SpriteSet();
-int treeId = sprites.AddEntry(entry: tree);
-GD.Print(sprites.FindEntry(name: "tree") == treeId);  // true
-```
-
-## Tutorials
-
-- [Guide: Free Sprites](Free-Sprites)
 
 ## Properties
 
@@ -168,3 +144,29 @@ Only if I pass that number. The list saves its next number, so the 300 trees nev
 sprites.remove_entry(4)
 sprites.add_entry(house)  # 5 or higher, also after saving and loading
 ```
+
+## Example
+**GDScript**
+```gdscript
+var tree := SpriteSetEntry.new()
+tree.resource_name = "tree"
+tree.texture = preload("res://tree.png")
+
+var sprites := SpriteSet.new()
+var tree_id := sprites.add_entry(tree)
+print(sprites.find_entry("tree") == tree_id)  # true
+```
+
+**C#**
+```csharp
+var tree = new SpriteSetEntry();
+tree.ResourceName = "tree";
+tree.Texture = GD.Load<Texture2D>(path: "res://tree.png");
+
+var sprites = new SpriteSet();
+int treeId = sprites.AddEntry(entry: tree);
+GD.Print(sprites.FindEntry(name: "tree") == treeId);  // true
+```
+## Guides
+
+- [Guide: Free Sprites](Free-Sprites)

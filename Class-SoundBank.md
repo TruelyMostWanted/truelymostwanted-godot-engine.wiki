@@ -15,11 +15,12 @@ A file that maps names to sounds.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [sounds](#sounds)<br>
-6\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [sounds](#sounds)<br>
+5\. [Decisions](#decisions)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -35,27 +36,6 @@ Use a `SoundBank` for a set of sounds that belong together, such as a drum kit. 
 
 It works the same on all platforms. Change it from the main thread only.
 
-**GDScript**
-```gdscript
-var drums: SoundBank = load("res://audio/drums.tres")
-
-func play_without_pad() -> void:
-	AudioMixerServer.play_one_shot(&"sfx", drums.sounds[&"drum_1"])
-```
-
-**C#**
-```csharp
-private SoundBank _drums = ResourceLoader.Load<SoundBank>(path: "res://audio/drums.tres");
-
-public void PlayWithoutPad()
-{
-    AudioMixerServer.PlayOneShot(channel: "sfx", stream: _drums.Sounds["drum_1"]);
-}
-```
-
-## Tutorials
-
-- [Soundboards](Soundboards)
 
 ## Properties
 
@@ -79,3 +59,25 @@ On invalid input: an entry without a sound, or with an empty name, can be saved,
 | Why a resource and not a list on every pad? | 16 pads share one file. (decided by the agent, 2026-12-19) | `pad.sound_bank = drums` |
 | Why not `AudioCommands`? | It holds paths and actions. A pad needs loaded sounds. (decided by the agent, 2026-12-19) | `drums.sounds[&"drum_1"]` |
 | Why only one property? | A dictionary can add, remove and ask already. (decided by the agent, 2026-12-19) | `drums.sounds.has(&"drum_1")` |
+
+## Example
+**GDScript**
+```gdscript
+var drums: SoundBank = load("res://audio/drums.tres")
+
+func play_without_pad() -> void:
+	AudioMixerServer.play_one_shot(&"sfx", drums.sounds[&"drum_1"])
+```
+
+**C#**
+```csharp
+private SoundBank _drums = ResourceLoader.Load<SoundBank>(path: "res://audio/drums.tres");
+
+public void PlayWithoutPad()
+{
+    AudioMixerServer.PlayOneShot(channel: "sfx", stream: _drums.Sounds["drum_1"]);
+}
+```
+## Guides
+
+- [Soundboards](Soundboards)

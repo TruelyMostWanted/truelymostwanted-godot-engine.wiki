@@ -14,82 +14,83 @@ Base class of the settings servers: one domain of player settings (audio, video,
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [applied(names: `PackedStringArray`)](#appliednames-packedstringarray)<br>
-&emsp;5.2\. [confirmation_finished(kept: `bool`)](#confirmation_finishedkept-bool)<br>
-&emsp;5.3\. [confirmation_requested(timeout_sec: `float`)](#confirmation_requestedtimeout_sec-float)<br>
-&emsp;5.4\. [load_failed(error: `Error`, path: `String`)](#load_failederror-error-path-string)<br>
-&emsp;5.5\. [loaded()](#loaded)<br>
-&emsp;5.6\. [read_from_engine_finished()](#read_from_engine_finished)<br>
-&emsp;5.7\. [reset()](#reset)<br>
-&emsp;5.8\. [restart_required(names: `PackedStringArray`)](#restart_requirednames-packedstringarray)<br>
-&emsp;5.9\. [save_failed(error: `Error`, path: `String`)](#save_failederror-error-path-string)<br>
-&emsp;5.10\. [saved()](#saved)<br>
-&emsp;5.11\. [settings_changed(names: `PackedStringArray`)](#settings_changednames-packedstringarray)<br>
-&emsp;5.12\. [value_changed(name: `StringName`, value: `Variant`)](#value_changedname-stringname-value-variant)<br>
-6\. [Enumerations](#enumerations)<br>
-&emsp;6.1\. [enum ApplyMode](#enum-applymode)<br>
-&emsp;6.2\. [enum ApplyPhase](#enum-applyphase)<br>
-&emsp;6.3\. [enum ViewportTargetMode](#enum-viewporttargetmode)<br>
-&emsp;6.4\. [enum SettingFlags (bitfield)](#enum-settingflags-bitfield)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [apply_mode](#apply_mode)<br>
-&emsp;7.2\. [file_path](#file_path)<br>
-8\. [Method Descriptions](#method-descriptions)<br>
-&emsp;8.1\. [_apply](#_apply)<br>
-&emsp;8.2\. [_create_settings](#_create_settings)<br>
-&emsp;8.3\. [_get_apply_phase](#_get_apply_phase)<br>
-&emsp;8.4\. [_get_domain](#_get_domain)<br>
-&emsp;8.5\. [_get_format_version](#_get_format_version)<br>
-&emsp;8.6\. [_is_value_supported](#_is_value_supported)<br>
-&emsp;8.7\. [_migrate](#_migrate)<br>
-&emsp;8.8\. [_read_from_engine](#_read_from_engine)<br>
-&emsp;8.9\. [_validate_value](#_validate_value)<br>
-&emsp;8.10\. [_value_applied](#_value_applied)<br>
-&emsp;8.11\. [apply](#apply)<br>
-&emsp;8.12\. [apply_with_confirmation](#apply_with_confirmation)<br>
-&emsp;8.13\. [bind_setting_callbacks](#bind_setting_callbacks)<br>
-&emsp;8.14\. [bind_setting_property](#bind_setting_property)<br>
-&emsp;8.15\. [bind_setting_singleton_property](#bind_setting_singleton_property)<br>
-&emsp;8.16\. [cancel_confirmation](#cancel_confirmation)<br>
-&emsp;8.17\. [clear_session_override](#clear_session_override)<br>
-&emsp;8.18\. [confirm_changes](#confirm_changes)<br>
-&emsp;8.19\. [get_applied_settings](#get_applied_settings)<br>
-&emsp;8.20\. [get_applied_value](#get_applied_value)<br>
-&emsp;8.21\. [get_apply_phase](#get_apply_phase)<br>
-&emsp;8.22\. [get_confirmation_time_left](#get_confirmation_time_left)<br>
-&emsp;8.23\. [get_default_settings](#get_default_settings)<br>
-&emsp;8.24\. [get_default_value](#get_default_value)<br>
-&emsp;8.25\. [get_dirty_setting_names](#get_dirty_setting_names)<br>
-&emsp;8.26\. [get_domain](#get_domain)<br>
-&emsp;8.27\. [get_format_version](#get_format_version)<br>
-&emsp;8.28\. [get_restart_required_names](#get_restart_required_names)<br>
-&emsp;8.29\. [get_setting_flags](#get_setting_flags)<br>
-&emsp;8.30\. [get_setting_names](#get_setting_names)<br>
-&emsp;8.31\. [get_settings](#get_settings)<br>
-&emsp;8.32\. [get_value](#get_value)<br>
-&emsp;8.33\. [has_session_override](#has_session_override)<br>
-&emsp;8.34\. [has_setting](#has_setting)<br>
-&emsp;8.35\. [has_unsaved_changes](#has_unsaved_changes)<br>
-&emsp;8.36\. [is_confirmation_pending](#is_confirmation_pending)<br>
-&emsp;8.37\. [is_dirty](#is_dirty)<br>
-&emsp;8.38\. [is_setting_bound](#is_setting_bound)<br>
-&emsp;8.39\. [is_started](#is_started)<br>
-&emsp;8.40\. [is_value_supported](#is_value_supported)<br>
-&emsp;8.41\. [load](#load)<br>
-&emsp;8.42\. [read_from_engine](#read_from_engine)<br>
-&emsp;8.43\. [reset_to_defaults](#reset_to_defaults)<br>
-&emsp;8.44\. [reset_value](#reset_value)<br>
-&emsp;8.45\. [revert](#revert)<br>
-&emsp;8.46\. [save](#save)<br>
-&emsp;8.47\. [set_session_override](#set_session_override)<br>
-&emsp;8.48\. [set_setting_flags](#set_setting_flags)<br>
-&emsp;8.49\. [set_value](#set_value)<br>
-&emsp;8.50\. [snap_float](#snap_float)<br>
-&emsp;8.51\. [unbind_setting](#unbind_setting)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Signals](#signals)<br>
+&emsp;4.1\. [applied(names: `PackedStringArray`)](#appliednames-packedstringarray)<br>
+&emsp;4.2\. [confirmation_finished(kept: `bool`)](#confirmation_finishedkept-bool)<br>
+&emsp;4.3\. [confirmation_requested(timeout_sec: `float`)](#confirmation_requestedtimeout_sec-float)<br>
+&emsp;4.4\. [load_failed(error: `Error`, path: `String`)](#load_failederror-error-path-string)<br>
+&emsp;4.5\. [loaded()](#loaded)<br>
+&emsp;4.6\. [read_from_engine_finished()](#read_from_engine_finished)<br>
+&emsp;4.7\. [reset()](#reset)<br>
+&emsp;4.8\. [restart_required(names: `PackedStringArray`)](#restart_requirednames-packedstringarray)<br>
+&emsp;4.9\. [save_failed(error: `Error`, path: `String`)](#save_failederror-error-path-string)<br>
+&emsp;4.10\. [saved()](#saved)<br>
+&emsp;4.11\. [settings_changed(names: `PackedStringArray`)](#settings_changednames-packedstringarray)<br>
+&emsp;4.12\. [value_changed(name: `StringName`, value: `Variant`)](#value_changedname-stringname-value-variant)<br>
+5\. [Enumerations](#enumerations)<br>
+&emsp;5.1\. [enum ApplyMode](#enum-applymode)<br>
+&emsp;5.2\. [enum ApplyPhase](#enum-applyphase)<br>
+&emsp;5.3\. [enum ViewportTargetMode](#enum-viewporttargetmode)<br>
+&emsp;5.4\. [enum SettingFlags (bitfield)](#enum-settingflags-bitfield)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [apply_mode](#apply_mode)<br>
+&emsp;6.2\. [file_path](#file_path)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [_apply](#_apply)<br>
+&emsp;7.2\. [_create_settings](#_create_settings)<br>
+&emsp;7.3\. [_get_apply_phase](#_get_apply_phase)<br>
+&emsp;7.4\. [_get_domain](#_get_domain)<br>
+&emsp;7.5\. [_get_format_version](#_get_format_version)<br>
+&emsp;7.6\. [_is_value_supported](#_is_value_supported)<br>
+&emsp;7.7\. [_migrate](#_migrate)<br>
+&emsp;7.8\. [_read_from_engine](#_read_from_engine)<br>
+&emsp;7.9\. [_validate_value](#_validate_value)<br>
+&emsp;7.10\. [_value_applied](#_value_applied)<br>
+&emsp;7.11\. [apply](#apply)<br>
+&emsp;7.12\. [apply_with_confirmation](#apply_with_confirmation)<br>
+&emsp;7.13\. [bind_setting_callbacks](#bind_setting_callbacks)<br>
+&emsp;7.14\. [bind_setting_property](#bind_setting_property)<br>
+&emsp;7.15\. [bind_setting_singleton_property](#bind_setting_singleton_property)<br>
+&emsp;7.16\. [cancel_confirmation](#cancel_confirmation)<br>
+&emsp;7.17\. [clear_session_override](#clear_session_override)<br>
+&emsp;7.18\. [confirm_changes](#confirm_changes)<br>
+&emsp;7.19\. [get_applied_settings](#get_applied_settings)<br>
+&emsp;7.20\. [get_applied_value](#get_applied_value)<br>
+&emsp;7.21\. [get_apply_phase](#get_apply_phase)<br>
+&emsp;7.22\. [get_confirmation_time_left](#get_confirmation_time_left)<br>
+&emsp;7.23\. [get_default_settings](#get_default_settings)<br>
+&emsp;7.24\. [get_default_value](#get_default_value)<br>
+&emsp;7.25\. [get_dirty_setting_names](#get_dirty_setting_names)<br>
+&emsp;7.26\. [get_domain](#get_domain)<br>
+&emsp;7.27\. [get_format_version](#get_format_version)<br>
+&emsp;7.28\. [get_restart_required_names](#get_restart_required_names)<br>
+&emsp;7.29\. [get_setting_flags](#get_setting_flags)<br>
+&emsp;7.30\. [get_setting_names](#get_setting_names)<br>
+&emsp;7.31\. [get_settings](#get_settings)<br>
+&emsp;7.32\. [get_value](#get_value)<br>
+&emsp;7.33\. [has_session_override](#has_session_override)<br>
+&emsp;7.34\. [has_setting](#has_setting)<br>
+&emsp;7.35\. [has_unsaved_changes](#has_unsaved_changes)<br>
+&emsp;7.36\. [is_confirmation_pending](#is_confirmation_pending)<br>
+&emsp;7.37\. [is_dirty](#is_dirty)<br>
+&emsp;7.38\. [is_setting_bound](#is_setting_bound)<br>
+&emsp;7.39\. [is_started](#is_started)<br>
+&emsp;7.40\. [is_value_supported](#is_value_supported)<br>
+&emsp;7.41\. [load](#load)<br>
+&emsp;7.42\. [read_from_engine](#read_from_engine)<br>
+&emsp;7.43\. [reset_to_defaults](#reset_to_defaults)<br>
+&emsp;7.44\. [reset_value](#reset_value)<br>
+&emsp;7.45\. [revert](#revert)<br>
+&emsp;7.46\. [save](#save)<br>
+&emsp;7.47\. [set_session_override](#set_session_override)<br>
+&emsp;7.48\. [set_setting_flags](#set_setting_flags)<br>
+&emsp;7.49\. [set_value](#set_value)<br>
+&emsp;7.50\. [snap_float](#snap_float)<br>
+&emsp;7.51\. [unbind_setting](#unbind_setting)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -120,68 +121,6 @@ With `ProjectSettings.settings/general/autosave`, a save is queued after every `
 
 **Writing a domain for your game.** Extend `SettingsServer`, implement `_get_domain()` and `_create_settings()`, and list the script in the project setting `ProjectSettings.settings/general/custom_servers`. [SettingsServerManager](Class-SettingsServerManager) creates and starts it.
 
-**GDScript**
-```gdscript
-# game_settings_resource.gd
-class_name GameSettingsResource
-extends Resource
-
-@export_range(0.0, 1.0, 0.01) var music_volume := 0.8
-@export_enum("Easy", "Normal", "Hard") var difficulty := 1
-@export var show_hints := true
-
-# game_settings.gd, listed in settings/general/custom_servers.
-extends SettingsServer
-
-func _get_domain() -> StringName:
-	return &"game"
-
-func _create_settings() -> Resource:
-	return GameSettingsResource.new()
-
-func _apply(settings: Resource, names: PackedStringArray) -> void:
-	if "music_volume" in names:
-		var bus = AudioServer.get_bus_index("Music")
-		AudioServer.set_bus_volume_db(bus, linear_to_db(settings.music_volume))
-
-# Anywhere in the game:
-func _on_difficulty_selected(index):
-	var game = SettingsServerManager.get_server(&"game")
-	game.set_value("difficulty", index) # Applied and saved to user://settings/game.ini.
-```
-
-**C#**
-```csharp
-// GameSettingsResource.cs
-[GlobalClass]
-public partial class GameSettingsResource : Resource
-{
-    [Export(PropertyHint.Range, "0,1,0.01")] public float MusicVolume { get; set; } = 0.8f;
-    [Export(PropertyHint.Enum, "Easy,Normal,Hard")] public int Difficulty { get; set; } = 1;
-    [Export] public bool ShowHints { get; set; } = true;
-}
-
-// GameSettings.cs, listed in settings/general/custom_servers.
-public partial class GameSettings : SettingsServer
-{
-    public override StringName _GetDomain() => "game";
-
-    public override Resource _CreateSettings() => new GameSettingsResource();
-
-    public override void _Apply(Resource settings, string[] names)
-    {
-        if (Array.IndexOf(names, "music_volume") >= 0)
-        {
-            int bus = AudioServer.GetBusIndex("Music");
-            AudioServer.SetBusVolumeDb(bus, Mathf.LinearToDb(((GameSettingsResource)settings).MusicVolume));
-        }
-    }
-}
-
-// Anywhere in the game:
-var game = SettingsServerManager.GetServer("game");
-game.SetValue("difficulty", 2);
-```
 
 **Note:** In C#, the settings server of a C++ domain that is an engine singleton is reached through its `Singleton` property, for example `AudioDeviceSettingsServer.Singleton.Apply()`. The generator only puts the methods of the class itself into the static class, so the methods of `SettingsServer` are not available as `AudioDeviceSettingsServer.Apply()`.
 
@@ -228,10 +167,6 @@ game->set_value("difficulty", 2);
 // In the termination callback: free the server (it unregisters itself).
 memdelete(game);
 ```
-
-## Tutorials
-
-- [Guide: Settings-Servers](Settings-Servers)
 
 ## Properties
 
@@ -695,3 +630,86 @@ GD.Print(SettingsServer.SnapFloat(-0.0000014)); // 0
 `void` **unbind_setting**(name: `StringName`)
 
 Removes the binding of the setting `name`. The flags of the setting are removed with it.
+
+## Example
+**GDScript**
+```gdscript
+# game_settings_resource.gd
+class_name GameSettingsResource
+extends Resource
+
+@export_range(0.0, 1.0, 0.01) var music_volume := 0.8
+@export_enum("Easy", "Normal", "Hard") var difficulty := 1
+@export var show_hints := true
+
+# game_settings.gd, listed in settings/general/custom_servers.
+extends SettingsServer
+
+func _get_domain() -> StringName:
+	return &"game"
+
+func _create_settings() -> Resource:
+	return GameSettingsResource.new()
+
+func _apply(settings: Resource, names: PackedStringArray) -> void:
+	if "music_volume" in names:
+		var bus = AudioServer.get_bus_index("Music")
+		AudioServer.set_bus_volume_db(bus, linear_to_db(settings.music_volume))
+
+# Anywhere in the game:
+func _on_difficulty_selected(index):
+	var game = SettingsServerManager.get_server(&"game")
+	game.set_value("difficulty", index) # Applied and saved to user://settings/game.ini.
+```
+
+**C#**
+```csharp
+// GameSettingsResource.cs
+[GlobalClass]
+public partial class GameSettingsResource : Resource
+{
+    [Export(PropertyHint.Range, "0,1,0.01")] public float MusicVolume { get; set; } = 0.8f;
+    [Export(PropertyHint.Enum, "Easy,Normal,Hard")] public int Difficulty { get; set; } = 1;
+    [Export] public bool ShowHints { get; set; } = true;
+}
+
+// GameSettings.cs, listed in settings/general/custom_servers.
+public partial class GameSettings : SettingsServer
+{
+    public override StringName _GetDomain() => "game";
+
+    public override Resource _CreateSettings() => new GameSettingsResource();
+
+    public override void _Apply(Resource settings, string[] names)
+    {
+        if (Array.IndexOf(names, "music_volume") >= 0)
+        {
+            int bus = AudioServer.GetBusIndex("Music");
+            AudioServer.SetBusVolumeDb(bus, Mathf.LinearToDb(((GameSettingsResource)settings).MusicVolume));
+        }
+    }
+}
+
+// Anywhere in the game:
+var game = SettingsServerManager.GetServer("game");
+game.SetValue("difficulty", 2);
+```
+## Guides
+
+- [Guide: Settings-Servers](Settings-Servers)
+- [Accessibility Settings](Accessibility-Settings)
+- [Audio Bus Settings](Audio-Bus-Settings)
+- [Audio Device Settings](Audio-Device-Settings)
+- [Camera 3D Settings](Camera-3D-Settings)
+- [Engine Settings](Engine-Settings)
+- [Graphics Presets](Graphics-Presets)
+- [Input Settings](Input-Settings)
+- [Language Settings](Language-Settings)
+- [Render Effect Settings](Render-Effect-Settings)
+- [Render Quality Settings](Render-Quality-Settings)
+- [Shadow Settings](Shadow-Settings)
+- [Texture Settings](Texture-Settings)
+- [Texture Streaming Settings](Texture-Streaming-Settings)
+- [Viewport registry](Viewport-Registry)
+- [Window Settings](Window-Settings)
+- [XR Settings](XR-Settings)
