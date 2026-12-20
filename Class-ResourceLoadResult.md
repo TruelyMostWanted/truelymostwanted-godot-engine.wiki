@@ -79,13 +79,13 @@ In C#, `ResourceLoader.TryLoad<T>(path, out T resource)` and `ResourceLoader.Try
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `Error` | [error](#error) | `3` |
-| `String` | [error_message](#error_message) | `""` |
-| `bool` | [ok](#ok) | `false` |
-| `String` | [path](#path) | `""` |
-| `Resource` | [resource](#resource) |  |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `Error` | [error](#error) | `3` |
+| 0.1.0 | `String` | [error_message](#error_message) | `""` |
+| 0.1.0 | `bool` | [ok](#ok) | `false` |
+| 0.1.0 | `String` | [path](#path) | `""` |
+| 0.1.0 | `Resource` | [resource](#resource) |  |
 
 ## Property Descriptions
 

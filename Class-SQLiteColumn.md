@@ -88,26 +88,26 @@ for (int i = 0; i < columns.size(); i++) {
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `Affinity` | [affinity](#affinity) | `3` |
-| `String` | [declared_type](#declared_type) | `""` |
-| `String` | [default_value](#default_value) | `""` |
-| `String` | [name](#name) | `""` |
-| `bool` | [not_null](#not_null) | `false` |
-| `int` | [primary_key_index](#primary_key_index) | `0` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `Affinity` | [affinity](#affinity) | `3` |
+| 0.1.0 | `String` | [declared_type](#declared_type) | `""` |
+| 0.1.0 | `String` | [default_value](#default_value) | `""` |
+| 0.1.0 | `String` | [name](#name) | `""` |
+| 0.1.0 | `bool` | [not_null](#not_null) | `false` |
+| 0.1.0 | `int` | [primary_key_index](#primary_key_index) | `0` |
 
 ## Enumerations
 
 ### enum Affinity
 
-| Constant | Value | Description |
-|---|---|---|
-| `AFFINITY_INTEGER` | 0 | The column prefers integers (`INTEGER`, `INT`, `BIGINT`, …). |
-| `AFFINITY_REAL` | 1 | The column prefers floating-point numbers (`REAL`, `FLOAT`, `DOUBLE`, …). |
-| `AFFINITY_TEXT` | 2 | The column prefers text (`TEXT`, `VARCHAR`, `CLOB`, …). |
-| `AFFINITY_BLOB` | 3 | The column stores values as they are (`BLOB`, or no declared type). |
-| `AFFINITY_NUMERIC` | 4 | The column prefers numbers but keeps text that is not a number (`NUMERIC`, `DECIMAL`, `BOOLEAN`, `DATE`, `DATETIME`, …). |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `AFFINITY_INTEGER` | 0 | The column prefers integers (`INTEGER`, `INT`, `BIGINT`, …). |
+| 0.1.0 | `AFFINITY_REAL` | 1 | The column prefers floating-point numbers (`REAL`, `FLOAT`, `DOUBLE`, …). |
+| 0.1.0 | `AFFINITY_TEXT` | 2 | The column prefers text (`TEXT`, `VARCHAR`, `CLOB`, …). |
+| 0.1.0 | `AFFINITY_BLOB` | 3 | The column stores values as they are (`BLOB`, or no declared type). |
+| 0.1.0 | `AFFINITY_NUMERIC` | 4 | The column prefers numbers but keeps text that is not a number (`NUMERIC`, `DECIMAL`, `BOOLEAN`, `DATE`, `DATETIME`, …). |
 
 C#: `SQLiteColumn.AffinityEnum` (the enum has a different name there because the property `Affinity` has the same name), for example `SQLiteColumn.AffinityEnum.Integer`. The values are `Integer`, `Real`, `Text`, `Blob` and `Numeric`.
 

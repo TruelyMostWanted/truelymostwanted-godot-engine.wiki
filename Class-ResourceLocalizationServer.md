@@ -75,13 +75,13 @@ await ToSignal(ResourceLocalizationServer.Singleton, "resources_relocalized");
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `String` | [get_localized_path](#get_localized_path)(path: `String`, locale: `String` = `""`) const |
-| `Dictionary[String, String]` | [get_localized_paths](#get_localized_paths)(path: `String`) const |
-| `PackedStringArray` | [get_missing_locales](#get_missing_locales)(path: `String`) const |
-| `bool` | [has_localization](#has_localization)(path: `String`) const |
-| `bool` | [is_relocalizing](#is_relocalizing)() const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.2.0 | `String` | [get_localized_path](#get_localized_path)(path: `String`, locale: `String` = `""`) const |
+| 0.2.0 | `Dictionary[String, String]` | [get_localized_paths](#get_localized_paths)(path: `String`) const |
+| 0.2.0 | `PackedStringArray` | [get_missing_locales](#get_missing_locales)(path: `String`) const |
+| 0.2.0 | `bool` | [has_localization](#has_localization)(path: `String`) const |
+| 0.2.0 | `bool` | [is_relocalizing](#is_relocalizing)() const |
 
 ## Signals
 

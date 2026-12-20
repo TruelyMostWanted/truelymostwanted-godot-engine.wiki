@@ -126,23 +126,23 @@ voices->set_record_value(voices->find_record("guard"), "pitch", 0.8);
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `StringName` | [_get_record_key](#_get_record_key)() virtual const |
-| `StringName` | [_get_records_property](#_get_records_property)() virtual const |
-| `Variant` | [_validate_record_value](#_validate_record_value)(index: `int`, name: `StringName`, value: `Variant`) virtual const |
-| `void` | [add_record](#add_record)(record: `Resource`, at_index: `int` = `-1`) |
-| `void` | [clear_records](#clear_records)() |
-| `int` | [find_record](#find_record)(key: `Variant`) const |
-| `Resource[]` | [get_records](#get_records)() const |
-| `Resource` | [get_record](#get_record)(index: `int`) const |
-| `int` | [get_record_count](#get_record_count)() const |
-| `StringName` | [get_record_key](#get_record_key)() const |
-| `Variant` | [get_record_value](#get_record_value)(index: `int`, name: `StringName`) const |
-| `StringName` | [get_records_property](#get_records_property)() const |
-| `void` | [move_record](#move_record)(from: `int`, to: `int`) |
-| `void` | [remove_record](#remove_record)(index: `int`) |
-| `void` | [set_record_value](#set_record_value)(index: `int`, name: `StringName`, value: `Variant`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.3.0 | `StringName` | [_get_record_key](#_get_record_key)() virtual const |
+| 0.3.0 | `StringName` | [_get_records_property](#_get_records_property)() virtual const |
+| 0.3.0 | `Variant` | [_validate_record_value](#_validate_record_value)(index: `int`, name: `StringName`, value: `Variant`) virtual const |
+| 0.3.0 | `void` | [add_record](#add_record)(record: `Resource`, at_index: `int` = `-1`) |
+| 0.3.0 | `void` | [clear_records](#clear_records)() |
+| 0.3.0 | `int` | [find_record](#find_record)(key: `Variant`) const |
+| 0.3.0 | `Resource[]` | [get_records](#get_records)() const |
+| 0.3.0 | `Resource` | [get_record](#get_record)(index: `int`) const |
+| 0.3.0 | `int` | [get_record_count](#get_record_count)() const |
+| 0.3.0 | `StringName` | [get_record_key](#get_record_key)() const |
+| 0.3.0 | `Variant` | [get_record_value](#get_record_value)(index: `int`, name: `StringName`) const |
+| 0.3.0 | `StringName` | [get_records_property](#get_records_property)() const |
+| 0.3.0 | `void` | [move_record](#move_record)(from: `int`, to: `int`) |
+| 0.3.0 | `void` | [remove_record](#remove_record)(index: `int`) |
+| 0.3.0 | `void` | [set_record_value](#set_record_value)(index: `int`, name: `StringName`, value: `Variant`) |
 
 ## Method Descriptions
 

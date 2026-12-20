@@ -61,12 +61,12 @@ In C#, `ResourceSaver.TrySave(resource, path, out Error error)` offers the usual
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `Error` | [error](#error) | `3` |
-| `String` | [error_message](#error_message) | `""` |
-| `bool` | [ok](#ok) | `false` |
-| `String` | [path](#path) | `""` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `Error` | [error](#error) | `3` |
+| 0.1.0 | `String` | [error_message](#error_message) | `""` |
+| 0.1.0 | `bool` | [ok](#ok) | `false` |
+| 0.1.0 | `String` | [path](#path) | `""` |
 
 ## Property Descriptions
 

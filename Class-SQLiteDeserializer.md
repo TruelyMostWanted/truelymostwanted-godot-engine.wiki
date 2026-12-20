@@ -44,13 +44,13 @@ See [SQLite](SQLite).
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| `Variant` | [deserialize_table](#deserialize_table)(db: SQLiteDatabase, table: String, type: Variant, options: SQLiteOptions = null) static |
-| `int` | [deserialize_table_into](#deserialize_table_into)(db: SQLiteDatabase, table: String, target: Variant, options: SQLiteOptions = null) static |
-| `LoadRequest` | [request_deserialize_table_into](#request_deserialize_table_into)(db: SQLiteDatabase, table: String, target: Variant, options: SQLiteOptions = null) static |
-| `DataResult` | [try_deserialize_table](#try_deserialize_table)(db: SQLiteDatabase, table: String, type: Variant, options: SQLiteOptions = null) static |
-| `DataResult` | [try_deserialize_table_into](#try_deserialize_table_into)(db: SQLiteDatabase, table: String, target: Variant, options: SQLiteOptions = null) static |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.3 | `Variant` | [deserialize_table](#deserialize_table)(db: SQLiteDatabase, table: String, type: Variant, options: SQLiteOptions = null) static |
+| 0.3.3 | `int` | [deserialize_table_into](#deserialize_table_into)(db: SQLiteDatabase, table: String, target: Variant, options: SQLiteOptions = null) static |
+| 0.3.3 | `LoadRequest` | [request_deserialize_table_into](#request_deserialize_table_into)(db: SQLiteDatabase, table: String, target: Variant, options: SQLiteOptions = null) static |
+| 0.3.3 | `DataResult` | [try_deserialize_table](#try_deserialize_table)(db: SQLiteDatabase, table: String, type: Variant, options: SQLiteOptions = null) static |
+| 0.3.3 | `DataResult` | [try_deserialize_table_into](#try_deserialize_table_into)(db: SQLiteDatabase, table: String, target: Variant, options: SQLiteOptions = null) static |
 
 ## Method descriptions
 

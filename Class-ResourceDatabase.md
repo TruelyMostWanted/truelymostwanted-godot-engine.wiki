@@ -92,21 +92,21 @@ TypedArray<Resource> swords = db->find_resources("%sword%", "Item");
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Error` | [add_resource](#add_resource)(key: `String`, resource: `Resource`) |
-| `bool` | [add_resource_if_missing](#add_resource_if_missing)(key: `String`, resource: `Resource`) |
-| `void` | [clear](#clear)() |
-| `PackedStringArray` | [find_keys](#find_keys)(pattern: `String` = `""`, type: `StringName` = `&""`) const |
-| `Resource[]` | [find_resources](#find_resources)(pattern: `String` = `""`, type: `StringName` = `&""`) const |
-| `int` | [get_entry_count](#get_entry_count)() const |
-| `int` | [get_memory_usage](#get_memory_usage)() const |
-| `Resource` | [get_resource](#get_resource)(key_or_path: `String`) const |
-| `bool` | [has_resource](#has_resource)(key_or_path: `String`) const |
-| `bool` | [is_preloading](#is_preloading)() const |
-| `Error` | [preload_from](#preload_from)(preloads: `Preloads`, use_threads: `bool` = `true`) |
-| `Error` | [preload_resource](#preload_resource)(path: `String`, key: `String` = `""`) |
-| `int` | [remove_matching](#remove_matching)(pattern: `String`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `Error` | [add_resource](#add_resource)(key: `String`, resource: `Resource`) |
+| 0.1.0 | `bool` | [add_resource_if_missing](#add_resource_if_missing)(key: `String`, resource: `Resource`) |
+| 0.1.0 | `void` | [clear](#clear)() |
+| 0.1.0 | `PackedStringArray` | [find_keys](#find_keys)(pattern: `String` = `""`, type: `StringName` = `&""`) const |
+| 0.1.0 | `Resource[]` | [find_resources](#find_resources)(pattern: `String` = `""`, type: `StringName` = `&""`) const |
+| 0.1.0 | `int` | [get_entry_count](#get_entry_count)() const |
+| 0.1.0 | `int` | [get_memory_usage](#get_memory_usage)() const |
+| 0.1.0 | `Resource` | [get_resource](#get_resource)(key_or_path: `String`) const |
+| 0.1.0 | `bool` | [has_resource](#has_resource)(key_or_path: `String`) const |
+| 0.1.0 | `bool` | [is_preloading](#is_preloading)() const |
+| 0.2.2 | `Error` | [preload_from](#preload_from)(preloads: `Preloads`, use_threads: `bool` = `true`) |
+| 0.1.0 | `Error` | [preload_resource](#preload_resource)(path: `String`, key: `String` = `""`) |
+| 0.1.0 | `int` | [remove_matching](#remove_matching)(pattern: `String`) |
 
 ## Signals
 

@@ -153,40 +153,40 @@ The schema methods (`get_table_names()`, `has_table()`, `get_columns()`, `get_co
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Error` | [begin_transaction](#begin_transaction)() |
-| `void` | [close](#close)() |
-| `Error` | [commit](#commit)() |
-| `Error` | [execute](#execute)(sql: `String`, params: `Variant` = `null`) |
-| `int` | [get_changes](#get_changes)() const |
-| `int` | [get_column_count](#get_column_count)(table: `String`) |
-| `PackedStringArray` | [get_column_names](#get_column_names)(table: `String`) |
-| `SQLiteColumn[]` | [get_columns](#get_columns)(table: `String`) |
-| `String` | [get_database_path](#get_database_path)() const |
-| `Error` | [get_last_error](#get_last_error)() const |
-| `String` | [get_last_error_message](#get_last_error_message)() const |
-| `int` | [get_last_insert_rowid](#get_last_insert_rowid)() const |
-| `OpenMode` | [get_open_mode](#get_open_mode)() const |
-| `int` | [get_row_count](#get_row_count)(table: `String`) |
-| `PackedStringArray` | [get_table_names](#get_table_names)() |
-| `bool` | [has_table](#has_table)(table: `String`) |
-| `bool` | [is_in_transaction](#is_in_transaction)() const |
-| `bool` | [is_open](#is_open)() const |
-| `Error` | [open](#open)(path: `String` = `""`, mode: `OpenMode` = `2`) |
-| `SQLiteStatement` | [prepare](#prepare)(sql: `String`) |
-| `Dictionary[]` | [query](#query)(sql: `String`, params: `Variant` = `null`) |
-| `Error` | [rollback](#rollback)() |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `Error` | [begin_transaction](#begin_transaction)() |
+| 0.1.0 | `void` | [close](#close)() |
+| 0.1.0 | `Error` | [commit](#commit)() |
+| 0.1.0 | `Error` | [execute](#execute)(sql: `String`, params: `Variant` = `null`) |
+| 0.1.0 | `int` | [get_changes](#get_changes)() const |
+| 0.1.0 | `int` | [get_column_count](#get_column_count)(table: `String`) |
+| 0.1.0 | `PackedStringArray` | [get_column_names](#get_column_names)(table: `String`) |
+| 0.1.0 | `SQLiteColumn[]` | [get_columns](#get_columns)(table: `String`) |
+| 0.1.0 | `String` | [get_database_path](#get_database_path)() const |
+| 0.1.0 | `Error` | [get_last_error](#get_last_error)() const |
+| 0.1.0 | `String` | [get_last_error_message](#get_last_error_message)() const |
+| 0.1.0 | `int` | [get_last_insert_rowid](#get_last_insert_rowid)() const |
+| 0.1.0 | `OpenMode` | [get_open_mode](#get_open_mode)() const |
+| 0.1.0 | `int` | [get_row_count](#get_row_count)(table: `String`) |
+| 0.1.0 | `PackedStringArray` | [get_table_names](#get_table_names)() |
+| 0.1.0 | `bool` | [has_table](#has_table)(table: `String`) |
+| 0.1.0 | `bool` | [is_in_transaction](#is_in_transaction)() const |
+| 0.1.0 | `bool` | [is_open](#is_open)() const |
+| 0.1.0 | `Error` | [open](#open)(path: `String` = `""`, mode: `OpenMode` = `2`) |
+| 0.1.0 | `SQLiteStatement` | [prepare](#prepare)(sql: `String`) |
+| 0.3.3 | `Dictionary[]` | [query](#query)(sql: `String`, params: `Variant` = `null`) |
+| 0.1.0 | `Error` | [rollback](#rollback)() |
 
 ## Enumerations
 
 ### enum OpenMode
 
-| Constant | Value | Description |
-|---|---|---|
-| `OPEN_MODE_READ_ONLY` | 0 | Opens an existing database for reading. Required for databases in `res://`. |
-| `OPEN_MODE_READ_WRITE` | 1 | Opens an existing database for reading and writing. |
-| `OPEN_MODE_CREATE` | 2 | Opens a database for reading and writing and creates the file if it does not exist. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `OPEN_MODE_READ_ONLY` | 0 | Opens an existing database for reading. Required for databases in `res://`. |
+| 0.1.0 | `OPEN_MODE_READ_WRITE` | 1 | Opens an existing database for reading and writing. |
+| 0.1.0 | `OPEN_MODE_CREATE` | 2 | Opens a database for reading and writing and creates the file if it does not exist. |
 
 C#: `SQLiteDatabase.OpenMode`, for example `SQLiteDatabase.OpenMode.Create`.
 

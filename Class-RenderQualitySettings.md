@@ -68,21 +68,21 @@ UtilityFunctions::print("Render scale: ", applied->get_scaling_3d_scale(), ", MS
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `float` | [fsr_sharpness](#fsr_sharpness) | `0.2` |
-| `float` | [mesh_lod_threshold](#mesh_lod_threshold) | `1.0` |
-| `Viewport.MSAA` | [msaa_2d](#msaa_2d) | `0` |
-| `Viewport.MSAA` | [msaa_3d](#msaa_3d) | `0` |
-| `RenderingServer.ViewportOcclusionCullingBuildQuality` | [occlusion_culling_build_quality](#occlusion_culling_build_quality) | `2` |
-| `int` | [occlusion_rays_per_thread](#occlusion_rays_per_thread) | `512` |
-| `Viewport.Scaling3DMode` | [scaling_3d_mode](#scaling_3d_mode) | `0` |
-| `float` | [scaling_3d_scale](#scaling_3d_scale) | `1.0` |
-| `Viewport.ScreenSpaceAA` | [screen_space_aa](#screen_space_aa) | `0` |
-| `bool` | [use_debanding](#use_debanding) | `false` |
-| `bool` | [use_occlusion_culling](#use_occlusion_culling) | `false` |
-| `bool` | [use_taa](#use_taa) | `false` |
-| `Viewport.VRSMode` | [vrs_mode](#vrs_mode) | `0` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `float` | [fsr_sharpness](#fsr_sharpness) | `0.2` |
+| 0.1.0 | `float` | [mesh_lod_threshold](#mesh_lod_threshold) | `1.0` |
+| 0.1.0 | `Viewport.MSAA` | [msaa_2d](#msaa_2d) | `0` |
+| 0.1.0 | `Viewport.MSAA` | [msaa_3d](#msaa_3d) | `0` |
+| 0.1.0 | `RenderingServer.ViewportOcclusionCullingBuildQuality` | [occlusion_culling_build_quality](#occlusion_culling_build_quality) | `2` |
+| 0.1.0 | `int` | [occlusion_rays_per_thread](#occlusion_rays_per_thread) | `512` |
+| 0.1.0 | `Viewport.Scaling3DMode` | [scaling_3d_mode](#scaling_3d_mode) | `0` |
+| 0.1.0 | `float` | [scaling_3d_scale](#scaling_3d_scale) | `1.0` |
+| 0.1.0 | `Viewport.ScreenSpaceAA` | [screen_space_aa](#screen_space_aa) | `0` |
+| 0.1.0 | `bool` | [use_debanding](#use_debanding) | `false` |
+| 0.1.0 | `bool` | [use_occlusion_culling](#use_occlusion_culling) | `false` |
+| 0.1.0 | `bool` | [use_taa](#use_taa) | `false` |
+| 0.1.0 | `Viewport.VRSMode` | [vrs_mode](#vrs_mode) | `0` |
 
 ## Property Descriptions
 

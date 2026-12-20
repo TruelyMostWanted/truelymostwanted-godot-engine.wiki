@@ -83,46 +83,46 @@ PackedStringArray paths = ResourceLoader::get_singleton()->get_cached_paths();
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [add_resource_format_loader](#add_resource_format_loader)(format_loader: `ResourceFormatLoader`, at_front: `bool` = false) *(changed: no limit)* |
-| `int` | [get_cached_count](#get_cached_count)(kinds: `CachedResourceKind` = `7`) |
-| `int` | [get_cached_count_for_type](#get_cached_count_for_type)(type: `StringName`, exact_type: `bool` = `false`, kinds: `CachedResourceKind` = `7`) |
-| `int` | [get_cached_count_in_directory](#get_cached_count_in_directory)(directory: `String`, recursive: `bool` = `true`, kinds: `CachedResourceKind` = `7`) |
-| `int` | [get_cached_count_with_extension](#get_cached_count_with_extension)(extension: `String`, kinds: `CachedResourceKind` = `7`) |
-| `PackedStringArray` | [get_cached_paths](#get_cached_paths)(kinds: `CachedResourceKind` = `7`) |
-| `PackedStringArray` | [get_cached_paths_for_type](#get_cached_paths_for_type)(type: `StringName`, exact_type: `bool` = `false`, kinds: `CachedResourceKind` = `7`) |
-| `PackedStringArray` | [get_cached_paths_in_directory](#get_cached_paths_in_directory)(directory: `String`, recursive: `bool` = `true`, kinds: `CachedResourceKind` = `7`) |
-| `PackedStringArray` | [get_cached_paths_with_extension](#get_cached_paths_with_extension)(extension: `String`, kinds: `CachedResourceKind` = `7`) |
-| `Resource[]` | [get_cached_resources_for_type](#get_cached_resources_for_type)(type: `StringName`, exact_type: `bool` = `false`, kinds: `CachedResourceKind` = `7`) |
-| `Dictionary` | [get_cached_type_counts](#get_cached_type_counts)(kinds: `CachedResourceKind` = `7`) |
-| `PackedStringArray` | [get_manifest_paths](#get_manifest_paths)(manifest: `FilesManifest`) |
-| `String` | [get_resource_type](#get_resource_type)(path: `String`) *(changed: asks only the loaders that may recognize the path)* |
-| `bool` | [has_extension_loader](#has_extension_loader)(extension: `String`) |
-| `Resource` | [load](#load)(path: `String`, type_hint: `String` = `""`, cache_mode: `CacheMode` = `1`) |
-| `Dictionary` | [load_manifest](#load_manifest)(manifest: `FilesManifest`, cache_mode: `CacheMode` = 1) |
-| `ResourceLoadResult` | [load_result](#load_result)(path: `String`, type_hint: `String` = "", cache_mode: `CacheMode` = 1) |
-| `Dictionary` | [load_threaded_get_manifest](#load_threaded_get_manifest)(manifest: `FilesManifest`) |
-| `ResourceLoadResult` | [load_threaded_get_result](#load_threaded_get_result)(path: `String`) |
-| `ThreadLoadStatus` | [load_threaded_get_status](#load_threaded_get_status)(path: `String`, progress: `Array` = `[]`) |
-| `Error` | [load_threaded_request](#load_threaded_request)(path: `String`, type_hint: `String` = `""`, use_sub_threads: `bool` = `false`, cache_mode: `CacheMode` = `1`) |
-| `Error` | [load_threaded_request_manifest](#load_threaded_request_manifest)(manifest: `FilesManifest`, use_sub_threads: `bool` = false, cache_mode: `CacheMode` = 1) |
-| `void` | [rebuild_extension_index](#rebuild_extension_index)() |
-| `Error` | [register_extension_loader](#register_extension_loader)(extension: `String`, load: `Callable`, type: `StringName` = &"Resource", at_front: `bool` = false) |
-| `void` | [remove_resource_format_loader](#remove_resource_format_loader)(format_loader: `ResourceFormatLoader`) *(changed: thread-safe)* |
-| `void` | [set_abort_on_missing_resources](#set_abort_on_missing_resources)(abort: `bool`) |
-| `Error` | [unregister_extension_loader](#unregister_extension_loader)(extension: `String`) |
+| Version | Return | Signature |
+|---|---|---|
+| Godot | `void` | [add_resource_format_loader](#add_resource_format_loader)(format_loader: `ResourceFormatLoader`, at_front: `bool` = false) *(changed: no limit)* |
+| 0.1.0 | `int` | [get_cached_count](#get_cached_count)(kinds: `CachedResourceKind` = `7`) |
+| 0.1.0 | `int` | [get_cached_count_for_type](#get_cached_count_for_type)(type: `StringName`, exact_type: `bool` = `false`, kinds: `CachedResourceKind` = `7`) |
+| 0.1.0 | `int` | [get_cached_count_in_directory](#get_cached_count_in_directory)(directory: `String`, recursive: `bool` = `true`, kinds: `CachedResourceKind` = `7`) |
+| 0.1.0 | `int` | [get_cached_count_with_extension](#get_cached_count_with_extension)(extension: `String`, kinds: `CachedResourceKind` = `7`) |
+| 0.1.0 | `PackedStringArray` | [get_cached_paths](#get_cached_paths)(kinds: `CachedResourceKind` = `7`) |
+| 0.1.0 | `PackedStringArray` | [get_cached_paths_for_type](#get_cached_paths_for_type)(type: `StringName`, exact_type: `bool` = `false`, kinds: `CachedResourceKind` = `7`) |
+| 0.1.0 | `PackedStringArray` | [get_cached_paths_in_directory](#get_cached_paths_in_directory)(directory: `String`, recursive: `bool` = `true`, kinds: `CachedResourceKind` = `7`) |
+| 0.1.0 | `PackedStringArray` | [get_cached_paths_with_extension](#get_cached_paths_with_extension)(extension: `String`, kinds: `CachedResourceKind` = `7`) |
+| 0.1.0 | `Resource[]` | [get_cached_resources_for_type](#get_cached_resources_for_type)(type: `StringName`, exact_type: `bool` = `false`, kinds: `CachedResourceKind` = `7`) |
+| 0.1.0 | `Dictionary` | [get_cached_type_counts](#get_cached_type_counts)(kinds: `CachedResourceKind` = `7`) |
+| 0.1.0 | `PackedStringArray` | [get_manifest_paths](#get_manifest_paths)(manifest: `FilesManifest`) |
+| Godot | `String` | [get_resource_type](#get_resource_type)(path: `String`) *(changed: asks only the loaders that may recognize the path)* |
+| 0.1.0 | `bool` | [has_extension_loader](#has_extension_loader)(extension: `String`) |
+| Godot | `Resource` | [load](#load)(path: `String`, type_hint: `String` = `""`, cache_mode: `CacheMode` = `1`) |
+| 0.1.0 | `Dictionary` | [load_manifest](#load_manifest)(manifest: `FilesManifest`, cache_mode: `CacheMode` = 1) |
+| 0.1.0 | `ResourceLoadResult` | [load_result](#load_result)(path: `String`, type_hint: `String` = "", cache_mode: `CacheMode` = 1) |
+| 0.1.0 | `Dictionary` | [load_threaded_get_manifest](#load_threaded_get_manifest)(manifest: `FilesManifest`) |
+| 0.1.0 | `ResourceLoadResult` | [load_threaded_get_result](#load_threaded_get_result)(path: `String`) |
+| Godot | `ThreadLoadStatus` | [load_threaded_get_status](#load_threaded_get_status)(path: `String`, progress: `Array` = `[]`) |
+| Godot | `Error` | [load_threaded_request](#load_threaded_request)(path: `String`, type_hint: `String` = `""`, use_sub_threads: `bool` = `false`, cache_mode: `CacheMode` = `1`) |
+| 0.1.0 | `Error` | [load_threaded_request_manifest](#load_threaded_request_manifest)(manifest: `FilesManifest`, use_sub_threads: `bool` = false, cache_mode: `CacheMode` = 1) |
+| 0.1.0 | `void` | [rebuild_extension_index](#rebuild_extension_index)() |
+| 0.1.0 | `Error` | [register_extension_loader](#register_extension_loader)(extension: `String`, load: `Callable`, type: `StringName` = &"Resource", at_front: `bool` = false) |
+| Godot | `void` | [remove_resource_format_loader](#remove_resource_format_loader)(format_loader: `ResourceFormatLoader`) *(changed: thread-safe)* |
+| Godot | `void` | [set_abort_on_missing_resources](#set_abort_on_missing_resources)(abort: `bool`) |
+| 0.1.0 | `Error` | [unregister_extension_loader](#unregister_extension_loader)(extension: `String`) |
 
 ## Enumerations
 
 ### enum CachedResourceKind (bitfield)
 
-| Constant | Value | Description |
-|---|---|---|
-| `CACHED_RESOURCE_KIND_FILE` | 1 | Resources saved in their own file and not imported, such as `.tres`, `.tscn` and `.res` files. |
-| `CACHED_RESOURCE_KIND_IMPORTED` | 2 | Resources loaded through an importer, such as textures, sounds and fonts (`Resource.resource_path` is the source file, for example `res://icon.svg`). |
-| `CACHED_RESOURCE_KIND_BUILT_IN` | 4 | Built-in sub-resources that were cached with their owner, such as `res://level.tscn::StyleBoxFlat_abc12`. |
-| `CACHED_RESOURCE_KIND_ALL` | 7 | All of the above. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `CACHED_RESOURCE_KIND_FILE` | 1 | Resources saved in their own file and not imported, such as `.tres`, `.tscn` and `.res` files. |
+| 0.1.0 | `CACHED_RESOURCE_KIND_IMPORTED` | 2 | Resources loaded through an importer, such as textures, sounds and fonts (`Resource.resource_path` is the source file, for example `res://icon.svg`). |
+| 0.1.0 | `CACHED_RESOURCE_KIND_BUILT_IN` | 4 | Built-in sub-resources that were cached with their owner, such as `res://level.tscn::StyleBoxFlat_abc12`. |
+| 0.1.0 | `CACHED_RESOURCE_KIND_ALL` | 7 | All of the above. |
 
 ## Method Descriptions
 

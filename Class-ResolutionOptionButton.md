@@ -21,19 +21,19 @@ A menu that lists window resolutions that fit on a screen. Guide: [Device Option
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| bool | `apply_to_settings` | `false` |
-| bool | `include_current` | `true` |
-| Vector2i | `resolution` | `Vector2i(0, 0)` |
-| PackedVector2Array | `resolutions` | `[]` (built-in list) |
-| int | `screen` | `-2` (`DisplayServer.SCREEN_PRIMARY`) |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.1 | bool | `apply_to_settings` | `false` |
+| 0.3.1 | bool | `include_current` | `true` |
+| 0.3.1 | Vector2i | `resolution` | `Vector2i(0, 0)` |
+| 0.3.1 | PackedVector2Array | `resolutions` | `[]` (built-in list) |
+| 0.3.1 | int | `screen` | `-2` (`DisplayServer.SCREEN_PRIMARY`) |
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| void | `refresh()` |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.1 | void | `refresh()` |
 
 ## Signals
 

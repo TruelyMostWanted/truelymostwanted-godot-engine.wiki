@@ -67,20 +67,20 @@ UtilityFunctions::print(catalog->to_translation_remaps());
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `StringName` | [channel](#channel) | `&""` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.2.0 | `StringName` | [channel](#channel) | `&""` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [add_translation_remaps](#add_translation_remaps)(remaps: `Dictionary`) |
-| `StringName` | [get_expected_type](#get_expected_type)(key: `StringName`) const |
-| `String` | [get_localized_path](#get_localized_path)(key: `StringName`, locale: `String`) const |
-| `void` | [set_expected_type](#set_expected_type)(key: `StringName`, type: `StringName`) |
-| `void` | [set_localized_path](#set_localized_path)(key: `StringName`, locale: `String`, path: `String`) |
-| `Dictionary` | [to_translation_remaps](#to_translation_remaps)() |
+| Version | Return | Signature |
+|---|---|---|
+| 0.2.0 | `void` | [add_translation_remaps](#add_translation_remaps)(remaps: `Dictionary`) |
+| 0.2.0 | `StringName` | [get_expected_type](#get_expected_type)(key: `StringName`) const |
+| 0.2.0 | `String` | [get_localized_path](#get_localized_path)(key: `StringName`, locale: `String`) const |
+| 0.2.0 | `void` | [set_expected_type](#set_expected_type)(key: `StringName`, type: `StringName`) |
+| 0.2.0 | `void` | [set_localized_path](#set_localized_path)(key: `StringName`, locale: `String`, path: `String`) |
+| 0.2.0 | `Dictionary` | [to_translation_remaps](#to_translation_remaps)() |
 
 ## Property Descriptions
 

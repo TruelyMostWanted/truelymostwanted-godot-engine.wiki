@@ -33,13 +33,13 @@ By default, Godot saves resources as `.tres` (text-based), `.res` (binary) or an
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `PackedStringArray` | [_get_recognized_extensions](#_get_recognized_extensions)(resource: `Resource`) virtual const |
-| `bool` | [_recognize](#_recognize)(resource: `Resource`) virtual const |
-| `bool` | [_recognize_path](#_recognize_path)(resource: `Resource`, path: `String`) virtual const |
-| `Error` | [_save](#_save)(resource: `Resource`, path: `String`, flags: `int`) virtual |
-| `Error` | [_set_uid](#_set_uid)(path: `String`, uid: `int`) virtual |
+| Version | Return | Signature |
+|---|---|---|
+| Godot | `PackedStringArray` | [_get_recognized_extensions](#_get_recognized_extensions)(resource: `Resource`) virtual const |
+| Godot | `bool` | [_recognize](#_recognize)(resource: `Resource`) virtual const |
+| Godot | `bool` | [_recognize_path](#_recognize_path)(resource: `Resource`, path: `String`) virtual const |
+| Godot | `Error` | [_save](#_save)(resource: `Resource`, path: `String`, flags: `int`) virtual |
+| Godot | `Error` | [_set_uid](#_set_uid)(path: `String`, uid: `int`) virtual |
 
 ## Method Descriptions
 

@@ -166,81 +166,81 @@ effects->set_brightness(1.1);
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `float` | [get_brightness](#get_brightness)() const |
-| `float` | [get_contrast](#get_contrast)() const |
-| `RenderingServer.DOFBlurQuality` | [get_dof_blur_quality](#get_dof_blur_quality)() const |
-| `RenderingServer.DOFBokehShape` | [get_dof_bokeh_shape](#get_dof_bokeh_shape)() const |
-| `StringName` | [get_ignore_group](#get_ignore_group)() static |
-| `float` | [get_saturation](#get_saturation)() const |
-| `RenderingServer.EnvironmentSDFGIFramesToConverge` | [get_sdfgi_frames_to_converge](#get_sdfgi_frames_to_converge)() const |
-| `RenderingServer.EnvironmentSDFGIFramesToUpdateLight` | [get_sdfgi_frames_to_update_light](#get_sdfgi_frames_to_update_light)() const |
-| `RenderingServer.EnvironmentSDFGIRayCount` | [get_sdfgi_ray_count](#get_sdfgi_ray_count)() const |
-| `float` | [get_ssao_adaptive_target](#get_ssao_adaptive_target)() const |
-| `int` | [get_ssao_blur_passes](#get_ssao_blur_passes)() const |
-| `float` | [get_ssao_fadeout_from](#get_ssao_fadeout_from)() const |
-| `float` | [get_ssao_fadeout_to](#get_ssao_fadeout_to)() const |
-| `RenderingServer.EnvironmentSSAOQuality` | [get_ssao_quality](#get_ssao_quality)() const |
-| `float` | [get_ssil_adaptive_target](#get_ssil_adaptive_target)() const |
-| `int` | [get_ssil_blur_passes](#get_ssil_blur_passes)() const |
-| `float` | [get_ssil_fadeout_from](#get_ssil_fadeout_from)() const |
-| `float` | [get_ssil_fadeout_to](#get_ssil_fadeout_to)() const |
-| `RenderingServer.EnvironmentSSILQuality` | [get_ssil_quality](#get_ssil_quality)() const |
-| `float` | [get_sss_depth_scale](#get_sss_depth_scale)() const |
-| `RenderingServer.SubSurfaceScatteringQuality` | [get_sss_quality](#get_sss_quality)() const |
-| `float` | [get_sss_scale](#get_sss_scale)() const |
-| `PackedStringArray` | [get_unsupported_setting_names](#get_unsupported_setting_names)() const |
-| `int` | [get_volumetric_fog_volume_depth](#get_volumetric_fog_volume_depth)() const |
-| `int` | [get_volumetric_fog_volume_size](#get_volumetric_fog_volume_size)() const |
-| `RenderingServer.VoxelGIQuality` | [get_voxel_gi_quality](#get_voxel_gi_quality)() const |
-| `bool` | [is_dof_using_jitter](#is_dof_using_jitter)() const |
-| `bool` | [is_environment_ignored](#is_environment_ignored)(environment: `Environment`) const |
-| `bool` | [is_fog_allowed](#is_fog_allowed)() const |
-| `bool` | [is_glow_allowed](#is_glow_allowed)() const |
-| `bool` | [is_renderer_supported](#is_renderer_supported)(name: `StringName`) static |
-| `bool` | [is_ssao_allowed](#is_ssao_allowed)() const |
-| `bool` | [is_ssao_half_size_enabled](#is_ssao_half_size_enabled)() const |
-| `bool` | [is_ssil_allowed](#is_ssil_allowed)() const |
-| `bool` | [is_ssil_half_size_enabled](#is_ssil_half_size_enabled)() const |
-| `bool` | [is_ssr_allowed](#is_ssr_allowed)() const |
-| `bool` | [is_volumetric_fog_allowed](#is_volumetric_fog_allowed)() const |
-| `bool` | [is_volumetric_fog_using_filter](#is_volumetric_fog_using_filter)() const |
-| `void` | [set_allow_fog](#set_allow_fog)(allowed: `bool`) |
-| `void` | [set_allow_glow](#set_allow_glow)(allowed: `bool`) |
-| `void` | [set_allow_ssao](#set_allow_ssao)(allowed: `bool`) |
-| `void` | [set_allow_ssil](#set_allow_ssil)(allowed: `bool`) |
-| `void` | [set_allow_ssr](#set_allow_ssr)(allowed: `bool`) |
-| `void` | [set_allow_volumetric_fog](#set_allow_volumetric_fog)(allowed: `bool`) |
-| `void` | [set_brightness](#set_brightness)(brightness: `float`) |
-| `void` | [set_contrast](#set_contrast)(contrast: `float`) |
-| `void` | [set_dof_blur_quality](#set_dof_blur_quality)(quality: `RenderingServer.DOFBlurQuality`) |
-| `void` | [set_dof_bokeh_shape](#set_dof_bokeh_shape)(shape: `RenderingServer.DOFBokehShape`) |
-| `void` | [set_dof_use_jitter](#set_dof_use_jitter)(enabled: `bool`) |
-| `void` | [set_environment_ignored](#set_environment_ignored)(environment: `Environment`, ignored: `bool`) |
-| `void` | [set_saturation](#set_saturation)(saturation: `float`) |
-| `void` | [set_sdfgi_frames_to_converge](#set_sdfgi_frames_to_converge)(frames: `RenderingServer.EnvironmentSDFGIFramesToConverge`) |
-| `void` | [set_sdfgi_frames_to_update_light](#set_sdfgi_frames_to_update_light)(frames: `RenderingServer.EnvironmentSDFGIFramesToUpdateLight`) |
-| `void` | [set_sdfgi_ray_count](#set_sdfgi_ray_count)(ray_count: `RenderingServer.EnvironmentSDFGIRayCount`) |
-| `void` | [set_ssao_adaptive_target](#set_ssao_adaptive_target)(target: `float`) |
-| `void` | [set_ssao_blur_passes](#set_ssao_blur_passes)(passes: `int`) |
-| `void` | [set_ssao_fadeout_from](#set_ssao_fadeout_from)(distance: `float`) |
-| `void` | [set_ssao_fadeout_to](#set_ssao_fadeout_to)(distance: `float`) |
-| `void` | [set_ssao_half_size](#set_ssao_half_size)(enabled: `bool`) |
-| `void` | [set_ssao_quality](#set_ssao_quality)(quality: `RenderingServer.EnvironmentSSAOQuality`) |
-| `void` | [set_ssil_adaptive_target](#set_ssil_adaptive_target)(target: `float`) |
-| `void` | [set_ssil_blur_passes](#set_ssil_blur_passes)(passes: `int`) |
-| `void` | [set_ssil_fadeout_from](#set_ssil_fadeout_from)(distance: `float`) |
-| `void` | [set_ssil_fadeout_to](#set_ssil_fadeout_to)(distance: `float`) |
-| `void` | [set_ssil_half_size](#set_ssil_half_size)(enabled: `bool`) |
-| `void` | [set_ssil_quality](#set_ssil_quality)(quality: `RenderingServer.EnvironmentSSILQuality`) |
-| `void` | [set_sss_depth_scale](#set_sss_depth_scale)(scale: `float`) |
-| `void` | [set_sss_quality](#set_sss_quality)(quality: `RenderingServer.SubSurfaceScatteringQuality`) |
-| `void` | [set_sss_scale](#set_sss_scale)(scale: `float`) |
-| `void` | [set_volumetric_fog_use_filter](#set_volumetric_fog_use_filter)(enabled: `bool`) |
-| `void` | [set_volumetric_fog_volume_depth](#set_volumetric_fog_volume_depth)(depth: `int`) |
-| `void` | [set_volumetric_fog_volume_size](#set_volumetric_fog_volume_size)(size: `int`) |
-| `void` | [set_voxel_gi_quality](#set_voxel_gi_quality)(quality: `RenderingServer.VoxelGIQuality`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `float` | [get_brightness](#get_brightness)() const |
+| 0.1.0 | `float` | [get_contrast](#get_contrast)() const |
+| 0.1.0 | `RenderingServer.DOFBlurQuality` | [get_dof_blur_quality](#get_dof_blur_quality)() const |
+| 0.1.0 | `RenderingServer.DOFBokehShape` | [get_dof_bokeh_shape](#get_dof_bokeh_shape)() const |
+| 0.1.0 | `StringName` | [get_ignore_group](#get_ignore_group)() static |
+| 0.1.0 | `float` | [get_saturation](#get_saturation)() const |
+| 0.1.0 | `RenderingServer.EnvironmentSDFGIFramesToConverge` | [get_sdfgi_frames_to_converge](#get_sdfgi_frames_to_converge)() const |
+| 0.1.0 | `RenderingServer.EnvironmentSDFGIFramesToUpdateLight` | [get_sdfgi_frames_to_update_light](#get_sdfgi_frames_to_update_light)() const |
+| 0.1.0 | `RenderingServer.EnvironmentSDFGIRayCount` | [get_sdfgi_ray_count](#get_sdfgi_ray_count)() const |
+| 0.1.0 | `float` | [get_ssao_adaptive_target](#get_ssao_adaptive_target)() const |
+| 0.1.0 | `int` | [get_ssao_blur_passes](#get_ssao_blur_passes)() const |
+| 0.1.0 | `float` | [get_ssao_fadeout_from](#get_ssao_fadeout_from)() const |
+| 0.1.0 | `float` | [get_ssao_fadeout_to](#get_ssao_fadeout_to)() const |
+| 0.1.0 | `RenderingServer.EnvironmentSSAOQuality` | [get_ssao_quality](#get_ssao_quality)() const |
+| 0.1.0 | `float` | [get_ssil_adaptive_target](#get_ssil_adaptive_target)() const |
+| 0.1.0 | `int` | [get_ssil_blur_passes](#get_ssil_blur_passes)() const |
+| 0.1.0 | `float` | [get_ssil_fadeout_from](#get_ssil_fadeout_from)() const |
+| 0.1.0 | `float` | [get_ssil_fadeout_to](#get_ssil_fadeout_to)() const |
+| 0.1.0 | `RenderingServer.EnvironmentSSILQuality` | [get_ssil_quality](#get_ssil_quality)() const |
+| 0.1.0 | `float` | [get_sss_depth_scale](#get_sss_depth_scale)() const |
+| 0.1.0 | `RenderingServer.SubSurfaceScatteringQuality` | [get_sss_quality](#get_sss_quality)() const |
+| 0.1.0 | `float` | [get_sss_scale](#get_sss_scale)() const |
+| 0.1.0 | `PackedStringArray` | [get_unsupported_setting_names](#get_unsupported_setting_names)() const |
+| 0.1.0 | `int` | [get_volumetric_fog_volume_depth](#get_volumetric_fog_volume_depth)() const |
+| 0.1.0 | `int` | [get_volumetric_fog_volume_size](#get_volumetric_fog_volume_size)() const |
+| 0.1.0 | `RenderingServer.VoxelGIQuality` | [get_voxel_gi_quality](#get_voxel_gi_quality)() const |
+| 0.1.0 | `bool` | [is_dof_using_jitter](#is_dof_using_jitter)() const |
+| 0.1.0 | `bool` | [is_environment_ignored](#is_environment_ignored)(environment: `Environment`) const |
+| 0.1.0 | `bool` | [is_fog_allowed](#is_fog_allowed)() const |
+| 0.1.0 | `bool` | [is_glow_allowed](#is_glow_allowed)() const |
+| 0.1.0 | `bool` | [is_renderer_supported](#is_renderer_supported)(name: `StringName`) static |
+| 0.1.0 | `bool` | [is_ssao_allowed](#is_ssao_allowed)() const |
+| 0.1.0 | `bool` | [is_ssao_half_size_enabled](#is_ssao_half_size_enabled)() const |
+| 0.1.0 | `bool` | [is_ssil_allowed](#is_ssil_allowed)() const |
+| 0.1.0 | `bool` | [is_ssil_half_size_enabled](#is_ssil_half_size_enabled)() const |
+| 0.1.0 | `bool` | [is_ssr_allowed](#is_ssr_allowed)() const |
+| 0.1.0 | `bool` | [is_volumetric_fog_allowed](#is_volumetric_fog_allowed)() const |
+| 0.1.0 | `bool` | [is_volumetric_fog_using_filter](#is_volumetric_fog_using_filter)() const |
+| 0.1.0 | `void` | [set_allow_fog](#set_allow_fog)(allowed: `bool`) |
+| 0.1.0 | `void` | [set_allow_glow](#set_allow_glow)(allowed: `bool`) |
+| 0.1.0 | `void` | [set_allow_ssao](#set_allow_ssao)(allowed: `bool`) |
+| 0.1.0 | `void` | [set_allow_ssil](#set_allow_ssil)(allowed: `bool`) |
+| 0.1.0 | `void` | [set_allow_ssr](#set_allow_ssr)(allowed: `bool`) |
+| 0.1.0 | `void` | [set_allow_volumetric_fog](#set_allow_volumetric_fog)(allowed: `bool`) |
+| 0.1.0 | `void` | [set_brightness](#set_brightness)(brightness: `float`) |
+| 0.1.0 | `void` | [set_contrast](#set_contrast)(contrast: `float`) |
+| 0.1.0 | `void` | [set_dof_blur_quality](#set_dof_blur_quality)(quality: `RenderingServer.DOFBlurQuality`) |
+| 0.1.0 | `void` | [set_dof_bokeh_shape](#set_dof_bokeh_shape)(shape: `RenderingServer.DOFBokehShape`) |
+| 0.1.0 | `void` | [set_dof_use_jitter](#set_dof_use_jitter)(enabled: `bool`) |
+| 0.1.0 | `void` | [set_environment_ignored](#set_environment_ignored)(environment: `Environment`, ignored: `bool`) |
+| 0.1.0 | `void` | [set_saturation](#set_saturation)(saturation: `float`) |
+| 0.1.0 | `void` | [set_sdfgi_frames_to_converge](#set_sdfgi_frames_to_converge)(frames: `RenderingServer.EnvironmentSDFGIFramesToConverge`) |
+| 0.1.0 | `void` | [set_sdfgi_frames_to_update_light](#set_sdfgi_frames_to_update_light)(frames: `RenderingServer.EnvironmentSDFGIFramesToUpdateLight`) |
+| 0.1.0 | `void` | [set_sdfgi_ray_count](#set_sdfgi_ray_count)(ray_count: `RenderingServer.EnvironmentSDFGIRayCount`) |
+| 0.1.0 | `void` | [set_ssao_adaptive_target](#set_ssao_adaptive_target)(target: `float`) |
+| 0.1.0 | `void` | [set_ssao_blur_passes](#set_ssao_blur_passes)(passes: `int`) |
+| 0.1.0 | `void` | [set_ssao_fadeout_from](#set_ssao_fadeout_from)(distance: `float`) |
+| 0.1.0 | `void` | [set_ssao_fadeout_to](#set_ssao_fadeout_to)(distance: `float`) |
+| 0.1.0 | `void` | [set_ssao_half_size](#set_ssao_half_size)(enabled: `bool`) |
+| 0.1.0 | `void` | [set_ssao_quality](#set_ssao_quality)(quality: `RenderingServer.EnvironmentSSAOQuality`) |
+| 0.1.0 | `void` | [set_ssil_adaptive_target](#set_ssil_adaptive_target)(target: `float`) |
+| 0.1.0 | `void` | [set_ssil_blur_passes](#set_ssil_blur_passes)(passes: `int`) |
+| 0.1.0 | `void` | [set_ssil_fadeout_from](#set_ssil_fadeout_from)(distance: `float`) |
+| 0.1.0 | `void` | [set_ssil_fadeout_to](#set_ssil_fadeout_to)(distance: `float`) |
+| 0.1.0 | `void` | [set_ssil_half_size](#set_ssil_half_size)(enabled: `bool`) |
+| 0.1.0 | `void` | [set_ssil_quality](#set_ssil_quality)(quality: `RenderingServer.EnvironmentSSILQuality`) |
+| 0.1.0 | `void` | [set_sss_depth_scale](#set_sss_depth_scale)(scale: `float`) |
+| 0.1.0 | `void` | [set_sss_quality](#set_sss_quality)(quality: `RenderingServer.SubSurfaceScatteringQuality`) |
+| 0.1.0 | `void` | [set_sss_scale](#set_sss_scale)(scale: `float`) |
+| 0.1.0 | `void` | [set_volumetric_fog_use_filter](#set_volumetric_fog_use_filter)(enabled: `bool`) |
+| 0.1.0 | `void` | [set_volumetric_fog_volume_depth](#set_volumetric_fog_volume_depth)(depth: `int`) |
+| 0.1.0 | `void` | [set_volumetric_fog_volume_size](#set_volumetric_fog_volume_size)(size: `int`) |
+| 0.1.0 | `void` | [set_voxel_gi_quality](#set_voxel_gi_quality)(quality: `RenderingServer.VoxelGIQuality`) |
 
 ## Signals
 

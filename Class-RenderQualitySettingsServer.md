@@ -130,47 +130,47 @@ if (RenderQualitySettingsServer::is_scaling_3d_mode_supported(Viewport::SCALING_
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `SettingsServer.ViewportTargetMode` | [viewport_target](#viewport_target) |  |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `SettingsServer.ViewportTargetMode` | [viewport_target](#viewport_target) |  |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [add_viewport](#add_viewport)(viewport: `Viewport`) |
-| `float` | [get_fsr_sharpness](#get_fsr_sharpness)() const |
-| `float` | [get_mesh_lod_threshold](#get_mesh_lod_threshold)() const |
-| `Viewport.MSAA` | [get_msaa_2d](#get_msaa_2d)() const |
-| `Viewport.MSAA` | [get_msaa_3d](#get_msaa_3d)() const |
-| `RenderingServer.ViewportOcclusionCullingBuildQuality` | [get_occlusion_culling_build_quality](#get_occlusion_culling_build_quality)() const |
-| `int` | [get_occlusion_rays_per_thread](#get_occlusion_rays_per_thread)() const |
-| `Viewport.Scaling3DMode` | [get_scaling_3d_mode](#get_scaling_3d_mode)() const |
-| `float` | [get_scaling_3d_scale](#get_scaling_3d_scale)() const |
-| `Viewport.ScreenSpaceAA` | [get_screen_space_aa](#get_screen_space_aa)() const |
-| `PackedStringArray` | [get_unsupported_setting_names](#get_unsupported_setting_names)() const |
-| `StringName` | [get_viewport_group](#get_viewport_group)() static |
-| `Viewport.VRSMode` | [get_vrs_mode](#get_vrs_mode)() const |
-| `bool` | [has_viewport](#has_viewport)(viewport: `Viewport`) const |
-| `bool` | [is_renderer_supported](#is_renderer_supported)(name: `StringName`) static |
-| `bool` | [is_scaling_3d_mode_supported](#is_scaling_3d_mode_supported)(mode: `Viewport.Scaling3DMode`) static |
-| `bool` | [is_using_debanding](#is_using_debanding)() const |
-| `bool` | [is_using_occlusion_culling](#is_using_occlusion_culling)() const |
-| `bool` | [is_using_taa](#is_using_taa)() const |
-| `void` | [remove_viewport](#remove_viewport)(viewport: `Viewport`) |
-| `void` | [set_fsr_sharpness](#set_fsr_sharpness)(sharpness: `float`) |
-| `void` | [set_mesh_lod_threshold](#set_mesh_lod_threshold)(pixels: `float`) |
-| `void` | [set_msaa_2d](#set_msaa_2d)(msaa: `Viewport.MSAA`) |
-| `void` | [set_msaa_3d](#set_msaa_3d)(msaa: `Viewport.MSAA`) |
-| `void` | [set_occlusion_culling_build_quality](#set_occlusion_culling_build_quality)(quality: `RenderingServer.ViewportOcclusionCullingBuildQuality`) |
-| `void` | [set_occlusion_rays_per_thread](#set_occlusion_rays_per_thread)(rays_per_thread: `int`) |
-| `void` | [set_scaling_3d_mode](#set_scaling_3d_mode)(mode: `Viewport.Scaling3DMode`) |
-| `void` | [set_scaling_3d_scale](#set_scaling_3d_scale)(scale: `float`) |
-| `void` | [set_screen_space_aa](#set_screen_space_aa)(screen_space_aa: `Viewport.ScreenSpaceAA`) |
-| `void` | [set_use_debanding](#set_use_debanding)(enable: `bool`) |
-| `void` | [set_use_occlusion_culling](#set_use_occlusion_culling)(enable: `bool`) |
-| `void` | [set_use_taa](#set_use_taa)(enable: `bool`) |
-| `void` | [set_vrs_mode](#set_vrs_mode)(mode: `Viewport.VRSMode`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `void` | [add_viewport](#add_viewport)(viewport: `Viewport`) |
+| 0.1.0 | `float` | [get_fsr_sharpness](#get_fsr_sharpness)() const |
+| 0.1.0 | `float` | [get_mesh_lod_threshold](#get_mesh_lod_threshold)() const |
+| 0.1.0 | `Viewport.MSAA` | [get_msaa_2d](#get_msaa_2d)() const |
+| 0.1.0 | `Viewport.MSAA` | [get_msaa_3d](#get_msaa_3d)() const |
+| 0.1.0 | `RenderingServer.ViewportOcclusionCullingBuildQuality` | [get_occlusion_culling_build_quality](#get_occlusion_culling_build_quality)() const |
+| 0.1.0 | `int` | [get_occlusion_rays_per_thread](#get_occlusion_rays_per_thread)() const |
+| 0.1.0 | `Viewport.Scaling3DMode` | [get_scaling_3d_mode](#get_scaling_3d_mode)() const |
+| 0.1.0 | `float` | [get_scaling_3d_scale](#get_scaling_3d_scale)() const |
+| 0.1.0 | `Viewport.ScreenSpaceAA` | [get_screen_space_aa](#get_screen_space_aa)() const |
+| 0.1.0 | `PackedStringArray` | [get_unsupported_setting_names](#get_unsupported_setting_names)() const |
+| 0.1.0 | `StringName` | [get_viewport_group](#get_viewport_group)() static |
+| 0.1.0 | `Viewport.VRSMode` | [get_vrs_mode](#get_vrs_mode)() const |
+| 0.1.0 | `bool` | [has_viewport](#has_viewport)(viewport: `Viewport`) const |
+| 0.1.0 | `bool` | [is_renderer_supported](#is_renderer_supported)(name: `StringName`) static |
+| 0.1.0 | `bool` | [is_scaling_3d_mode_supported](#is_scaling_3d_mode_supported)(mode: `Viewport.Scaling3DMode`) static |
+| 0.1.0 | `bool` | [is_using_debanding](#is_using_debanding)() const |
+| 0.1.0 | `bool` | [is_using_occlusion_culling](#is_using_occlusion_culling)() const |
+| 0.1.0 | `bool` | [is_using_taa](#is_using_taa)() const |
+| 0.1.0 | `void` | [remove_viewport](#remove_viewport)(viewport: `Viewport`) |
+| 0.1.0 | `void` | [set_fsr_sharpness](#set_fsr_sharpness)(sharpness: `float`) |
+| 0.1.0 | `void` | [set_mesh_lod_threshold](#set_mesh_lod_threshold)(pixels: `float`) |
+| 0.1.0 | `void` | [set_msaa_2d](#set_msaa_2d)(msaa: `Viewport.MSAA`) |
+| 0.1.0 | `void` | [set_msaa_3d](#set_msaa_3d)(msaa: `Viewport.MSAA`) |
+| 0.1.0 | `void` | [set_occlusion_culling_build_quality](#set_occlusion_culling_build_quality)(quality: `RenderingServer.ViewportOcclusionCullingBuildQuality`) |
+| 0.1.0 | `void` | [set_occlusion_rays_per_thread](#set_occlusion_rays_per_thread)(rays_per_thread: `int`) |
+| 0.1.0 | `void` | [set_scaling_3d_mode](#set_scaling_3d_mode)(mode: `Viewport.Scaling3DMode`) |
+| 0.1.0 | `void` | [set_scaling_3d_scale](#set_scaling_3d_scale)(scale: `float`) |
+| 0.1.0 | `void` | [set_screen_space_aa](#set_screen_space_aa)(screen_space_aa: `Viewport.ScreenSpaceAA`) |
+| 0.1.0 | `void` | [set_use_debanding](#set_use_debanding)(enable: `bool`) |
+| 0.1.0 | `void` | [set_use_occlusion_culling](#set_use_occlusion_culling)(enable: `bool`) |
+| 0.1.0 | `void` | [set_use_taa](#set_use_taa)(enable: `bool`) |
+| 0.1.0 | `void` | [set_vrs_mode](#set_vrs_mode)(mode: `Viewport.VRSMode`) |
 
 ## Signals
 

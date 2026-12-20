@@ -65,25 +65,25 @@ ResourceSaver::get_singleton()->add_resource_format_saver(saver);
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [add_resource_format_saver](#add_resource_format_saver)(format_saver: `ResourceFormatSaver`, at_front: `bool` = false) *(changed: no limit)* |
-| `bool` | [has_extension_saver](#has_extension_saver)(extension: `String`) |
-| `Error` | [register_extension_saver](#register_extension_saver)(extension: `String`, save: `Callable`, type: `StringName` = &"Resource", at_front: `bool` = false) |
-| `void` | [remove_resource_format_saver](#remove_resource_format_saver)(format_saver: `ResourceFormatSaver`) *(changed: thread-safe)* |
-| `Error` | [save](#save)(resource: `Resource`, path: `String` = `""`, flags: `SaverFlags` = `0`) |
-| `ResourceSaveResult` | [save_result](#save_result)(resource: `Resource`, path: `String` = "", flags: `BitField[SaverFlags]` = 0) |
-| `SaveRequest` | [save_threaded_request](#save_threaded_request)(resource: `Resource`, path: `String` = `""`, flags: `SaverFlags` = `0`) |
-| `Error` | [set_uid](#set_uid)(resource: `String`, uid: `int`) |
-| `Error` | [unregister_extension_saver](#unregister_extension_saver)(extension: `String`) |
+| Version | Return | Signature |
+|---|---|---|
+| Godot | `void` | [add_resource_format_saver](#add_resource_format_saver)(format_saver: `ResourceFormatSaver`, at_front: `bool` = false) *(changed: no limit)* |
+| 0.1.0 | `bool` | [has_extension_saver](#has_extension_saver)(extension: `String`) |
+| 0.1.0 | `Error` | [register_extension_saver](#register_extension_saver)(extension: `String`, save: `Callable`, type: `StringName` = &"Resource", at_front: `bool` = false) |
+| Godot | `void` | [remove_resource_format_saver](#remove_resource_format_saver)(format_saver: `ResourceFormatSaver`) *(changed: thread-safe)* |
+| Godot | `Error` | [save](#save)(resource: `Resource`, path: `String` = `""`, flags: `SaverFlags` = `0`) |
+| 0.1.0 | `ResourceSaveResult` | [save_result](#save_result)(resource: `Resource`, path: `String` = "", flags: `BitField[SaverFlags]` = 0) |
+| 0.1.0 | `SaveRequest` | [save_threaded_request](#save_threaded_request)(resource: `Resource`, path: `String` = `""`, flags: `SaverFlags` = `0`) |
+| Godot | `Error` | [set_uid](#set_uid)(resource: `String`, uid: `int`) |
+| 0.1.0 | `Error` | [unregister_extension_saver](#unregister_extension_saver)(extension: `String`) |
 
 ## Enumerations
 
 ### enum SaverFlags (bitfield)
 
-| Constant | Value | Description |
-|---|---|---|
-| `FLAG_CHANGE_PATH` | 4 | Sets `Resource.resource_path` of the saved resource to its new location while the [ResourceFormatSaver](Class-ResourceFormatSaver) writes it, so that references to the resource itself are stored relative to that location. After a successful save, the previous path is restored. If another loaded resource holds the new path, the path is not taken over: an error is printed, the resource is saved without a path, and its previous path is restored afterwards. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| Godot | `FLAG_CHANGE_PATH` | 4 | Sets `Resource.resource_path` of the saved resource to its new location while the [ResourceFormatSaver](Class-ResourceFormatSaver) writes it, so that references to the resource itself are stored relative to that location. After a successful save, the previous path is restored. If another loaded resource holds the new path, the path is not taken over: an error is printed, the resource is saved without a path, and its previous path is restored afterwards. |
 
 ## Method Descriptions
 

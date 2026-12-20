@@ -69,13 +69,13 @@ cfg->save("res://music/theme.opus.import");
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `int` | [bar_beats](#bar_beats) | `4` |
-| `int` | [beat_count](#beat_count) | `0` |
-| `float` | [bpm](#bpm) | `0` |
-| `bool` | [loop](#loop) | `false` |
-| `float` | [loop_offset](#loop_offset) | `0` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `int` | [bar_beats](#bar_beats) | `4` |
+| 0.1.0 | `int` | [beat_count](#beat_count) | `0` |
+| 0.1.0 | `float` | [bpm](#bpm) | `0` |
+| 0.1.0 | `bool` | [loop](#loop) | `false` |
+| 0.1.0 | `float` | [loop_offset](#loop_offset) | `0` |
 
 ## Property Descriptions
 
@@ -118,13 +118,13 @@ A more convenient editor for `loop_offset` is provided in the **Advanced Import 
 
 ## Import options
 
-| Type | Name | Default |
-|---|---|---|
-| int | bar_beats | 4 |
-| int | beat_count | 0 |
-| float | bpm | 0 |
-| bool | loop | false |
-| float | loop_offset | 0 |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | int | bar_beats | 4 |
+| 0.1.0 | int | beat_count | 0 |
+| 0.1.0 | float | bpm | 0 |
+| 0.1.0 | bool | loop | false |
+| 0.1.0 | float | loop_offset | 0 |
 
 - **bar_beats**, **beat_count**, **bpm**: only for interactive music; the Advanced Import Settings dialog edits them with a preview.
 - **loop**: after the end (or the last beat), playback restarts at `loop_offset`. `AudioStreamPlayer.finished` is not emitted for looping audio.
