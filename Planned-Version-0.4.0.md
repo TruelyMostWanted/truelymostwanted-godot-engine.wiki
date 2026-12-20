@@ -39,6 +39,7 @@ After [Version 0.3.3](Whats-New-0.3.3)
 5\. [Images and video](#images-and-video)<br>
 &emsp;5.1\. [Stream a video into a `DrawableTexture2D`](#stream-a-video-into-a-drawabletexture2d)<br>
 &emsp;5.2\. [Add support for animated PNG (APNG) and GIF](#add-support-for-animated-png-apng-and-gif)<br>
+&emsp;5.3\. [Add `VideoStreamPlaylist` and `VideoStreamTransition`](#add-videostreamplaylist-and-videostreamtransition)<br>
 &emsp;5.3\. [Add recording of GIF and WebM in the editor and at runtime](#add-recording-of-gif-and-webm-in-the-editor-and-at-runtime)<br>
 &emsp;5.4\. [Add info overlays to screenshots (version, date, system info)](#add-info-overlays-to-screenshots-version-date-system-info)<br>
 6\. [2D](#2d)<br>
@@ -297,6 +298,12 @@ Extend the [screenshot server](Screenshots) with "ScreenshotOptions" in the proj
 
 - Issue: [#959](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/959)
 
+### Add `VideoStreamPlaylist` and `VideoStreamTransition`
+
+The same for videos as `AudioStreamPlaylist` and `AudioStreamTransition` for sound: several videos play one after the other, and one changes into the next with a cut, a crossfade, through a color or with your own shader. A list of rules says which change belongs to which two videos. It is planned after the video in a texture ([#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951)) and the changes between sounds ([#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952)).
+
+- Issue: [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417)
+
 ## 2D
 
 ### Add a node that draws thousands of Y-sorted sprites
@@ -349,12 +356,11 @@ A node with points and edges edited in the 2D view, its data in a resource, buil
 
 One general graph for scripts, stored in packed arrays and saved as a resource: breadth-first and depth-first search, Dijkstra, connected components and topological sort. A tree is a graph where every node has one parent. Your own data sits in a typed array beside it (node id = index). `AStar2D`, `AStar3D` and the tile path graph may build on it later.
 
-Two classes:
+`Graph` has nodes and edges without positions, for example for a skill tree, quests or crafting recipes.
 
-- `Graph` is the general base: nodes and edges without positions, for example for a skill tree, quests or crafting recipes.
-- `NavigationGraph` builds on it for pathfinding: every node also has a position. It adds A*, the nearest node to a position and blocked nodes, for example for the paths of units or a road network.
+**Decided:** there is no `NavigationGraph`. Graphs with positions exist already: `PathGraph2D` and `WaypointGraph2D` ([#933](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/933)) in 2D, `AStar2D` and `AStar3D` in code.
 
-**Open question:** `AStar2D` and `AStar3D` already do much of this. Does `NavigationGraph` use them inside, or what does it do better?
+**Open question:** does `FlowGraph` already cover skill trees and quests?
 
 - Issue: [#960](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/960)
 
