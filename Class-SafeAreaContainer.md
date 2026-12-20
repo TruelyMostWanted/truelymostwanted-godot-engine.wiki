@@ -79,26 +79,26 @@ public override void _Ready()
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `BitField[SafeSide]` | [safe_sides](#safe_sides) | `15` |
+| 0.4.0 | `BitField[SafeSide]` | [safe_sides](#safe_sides) = `15` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `float` | [get_safe_margin](#get_safe_margin)(side: `Side`) const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `float` | [get_safe_margin](#get_safe_margin)(side: `Side`) const |
 
 ## Enumerations
 
 ### SafeSide
 
-| Constant | Value | Description |
-|---|---|---|
-| `SAFE_SIDE_LEFT` | 1 | Keep clear of the left edge. |
-| `SAFE_SIDE_TOP` | 2 | Keep clear of the top edge. |
-| `SAFE_SIDE_RIGHT` | 4 | Keep clear of the right edge. |
-| `SAFE_SIDE_BOTTOM` | 8 | Keep clear of the bottom edge. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.4.0 | `SAFE_SIDE_LEFT` | 1 | Keep clear of the left edge. |
+| 0.4.0 | `SAFE_SIDE_TOP` | 2 | Keep clear of the top edge. |
+| 0.4.0 | `SAFE_SIDE_RIGHT` | 4 | Keep clear of the right edge. |
+| 0.4.0 | `SAFE_SIDE_BOTTOM` | 8 | Keep clear of the bottom edge. |
 
 ## Property Descriptions
 

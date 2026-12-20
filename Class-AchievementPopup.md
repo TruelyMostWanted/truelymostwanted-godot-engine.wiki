@@ -17,8 +17,10 @@ Shows unlocked achievements one after another. See [Achievements](Achievements) 
 3\. [Properties](#properties)<br>
 4\. [Methods](#methods)<br>
 5\. [Theme Properties](#theme-properties)<br>
-6\. [Example](#example)<br>
-7\. [See also](#see-also)
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [show_as_toast](#show_as_toast)<br>
+7\. [Example](#example)<br>
+8\. [See also](#see-also)
 <!-- /toc -->
 
 ## Description
@@ -37,17 +39,7 @@ Shows unlocked achievements one after another. See [Achievements](Achievements) 
 
 Achievements can come through the queue of [ToastServer](Class-ToastServer), so they never cover other messages.
 
-| Type | Name | Default |
-|---|---|---|
-| `bool` | `show_as_toast` | `false` |
-
-`bool` **show_as_toast** = `false`
-- `void set_show_as_toast(value: bool)`
-- `bool is_showing_as_toast()`
-
-If `true`, the popup stays hidden and sends each achievement as a [ToastMessage](Class-ToastMessage): its name as title, its description as text, its icon, `KIND_SUCCESS` and the `duration` of the popup. A [ToastView](Class-ToastView) has to be in the scene tree. `corner` and `margin` are not used, and `get_current_achievement()` and `get_queued_count()` return an empty id and 0.
-
-If you switch it on while achievements are in the queue of the popup, they move to `ToastServer`. If you switch it off, toasts that are already sent stay there. No input is invalid.
+Members: [show_as_toast](#show_as_toast).
 
 ```gdscript
 $AchievementPopup.show_as_toast = true
@@ -63,20 +55,21 @@ GetNode<AchievementPopup>(path: "AchievementPopup").ShowAsToast = true;
 
 ## Properties
 
-| Type | Name | Default | Description |
+| Version | Type | Name | Description |
 |---|---|---|---|
-| `Corner` | `corner` | `2` | The corner of the parent area the popup appears in. Enum `Corner`. |
-| `float` | `duration` | `4.0` | The seconds each achievement is shown. |
-| `Control.MouseFilter` | `mouse_filter` | `2` | Overrides `Control.mouse_filter`. |
-| `bool` | `show_synced` | `false` | If `true`, unlocks from `AchievementsServer.sync_unlock()` are shown too. |
+| 0.3.0 | `Corner` | `corner` = `2` | The corner of the parent area the popup appears in. Enum `Corner`. |
+| 0.3.0 | `float` | `duration` = `4.0` | The seconds each achievement is shown. |
+| 0.3.0 | `Control.MouseFilter` | `mouse_filter` = `2` | Overrides `Control.mouse_filter`. |
+| 0.4.0 | `bool` | `show_as_toast` = `false` | If `true`, achievements go to [ToastServer](Class-ToastServer) as toasts instead of this popup. |
+| 0.3.0 | `bool` | `show_synced` = `false` | If `true`, unlocks from `AchievementsServer.sync_unlock()` are shown too. |
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| `void` | `show_achievement(id: StringName)` |
-| `StringName` | `get_current_achievement()` |
-| `int` | `get_queued_count()` |
+| Version | Return | Signature |
+|---|---|---|
+| 0.3.0 | `void` | `show_achievement(id: StringName)` |
+| 0.3.0 | `StringName` | `get_current_achievement()` |
+| 0.3.0 | `int` | `get_queued_count()` |
 
 - `show_achievement`: queues an achievement. It shows when the ones before it are done.
 - `get_current_achievement`: returns the id of the achievement on screen, or an empty id.
@@ -84,11 +77,28 @@ GetNode<AchievementPopup>(path: "AchievementPopup").ShowAsToast = true;
 
 ## Theme Properties
 
-| Type | Name | Default | Description |
+| Version | Type | Name | Description |
 |---|---|---|---|
-| `int` | `margin` | `16` | The distance to the corner. |
+| 0.3.0 | `int` | `margin` = `16` | The distance to the corner. |
 
 The `panel` style box is inherited from `PanelContainer`; the default theme sets it.
+
+## Property Descriptions
+
+### show_as_toast
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🔵 Frozen<br>
+> **FEATURE:** [#939](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/939)
+
+`bool` **show_as_toast** = `false`
+- `void set_show_as_toast(value: bool)`
+- `bool is_showing_as_toast()`
+
+If `true`, the popup stays hidden and sends each achievement as a [ToastMessage](Class-ToastMessage): its name as title, its description as text, its icon, `KIND_SUCCESS` and the `duration` of the popup. A [ToastView](Class-ToastView) has to be in the scene tree. `corner` and `margin` are not used, and `get_current_achievement()` and `get_queued_count()` return an empty id and 0.
+
+If you switch it on while achievements are in the queue of the popup, they move to `ToastServer`. If you switch it off, toasts that are already sent stay there. No input is invalid.
 
 ## Example
 

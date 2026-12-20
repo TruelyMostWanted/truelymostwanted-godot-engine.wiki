@@ -80,16 +80,16 @@ public override void _Ready()
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `bool` | [filled](#filled) | `false` |
+| 0.4.0 | `bool` | [filled](#filled) = `false` |
 
 ## Theme Properties
 
-| Type | Name | Default | Description |
+| Version | Type | Name | Description |
 |---|---|---|---|
-| `int` | fill_opacity | `25` | How strongly an area is filled, in percent from 0 to 100. Outside counts as the nearest end. |
-| `int` | line_width | `2` | Width of the lines in pixels. Below 1 counts as 1. |
+| 0.4.0 | `int` | fill_opacity = `25` | How strongly an area is filled, in percent from 0 to 100. Outside counts as the nearest end. |
+| 0.4.0 | `int` | line_width = `2` | Width of the lines in pixels. Below 1 counts as 1. |
 
 ## Property Descriptions
 

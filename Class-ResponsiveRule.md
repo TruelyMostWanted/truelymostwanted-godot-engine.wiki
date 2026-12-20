@@ -70,16 +70,16 @@ GetNode<ResponsiveContainer>(path: "Menu").Rules = new Godot.Collections.Array<R
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `AlignMode` | [align_items](#align_items) | `3` |
-| `DirectionMode` | [direction](#direction) | `0` |
-| `int` | [gap](#gap) | `-1` |
-| `JustifyMode` | [justify](#justify) | `0` |
-| `int` | [line_gap](#line_gap) | `-1` |
-| `float` | [min_aspect_ratio](#min_aspect_ratio) | `0.0` |
-| `int` | [min_width](#min_width) | `0` |
-| `WrapMode` | [wrap](#wrap) | `0` |
+| 0.4.0 | `AlignMode` | [align_items](#align_items) = `3` |
+| 0.4.0 | `DirectionMode` | [direction](#direction) = `0` |
+| 0.4.0 | `int` | [gap](#gap) = `-1` |
+| 0.4.0 | `JustifyMode` | [justify](#justify) = `0` |
+| 0.4.0 | `int` | [line_gap](#line_gap) = `-1` |
+| 0.4.0 | `float` | [min_aspect_ratio](#min_aspect_ratio) = `0.0` |
+| 0.4.0 | `int` | [min_width](#min_width) = `0` |
+| 0.4.0 | `WrapMode` | [wrap](#wrap) = `0` |
 
 The four enums are those of [FlexContainer](Class-FlexContainer#enumerations).
 

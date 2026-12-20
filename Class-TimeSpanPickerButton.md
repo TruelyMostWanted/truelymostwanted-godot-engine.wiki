@@ -94,23 +94,23 @@ private void OnButtonValueChanged(Godot.TimeSpan value)
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `bool` | [days_visible](#days_visible) | `true` |
-| `bool` | [hours_visible](#hours_visible) | `true` |
-| `TimeSpan` | [max_value](#max_value) | `TimeSpan(999, 23, 59, 59, 999)` |
-| `bool` | [milliseconds_visible](#milliseconds_visible) | `true` |
-| `TimeSpan` | [min_value](#min_value) | `TimeSpan(0, 0, 0, 0, 0)` |
-| `bool` | [minutes_visible](#minutes_visible) | `true` |
-| `bool` | [seconds_visible](#seconds_visible) | `true` |
-| `TimeSpan` | [value](#value) | `TimeSpan(0, 0, 0, 0, 0)` |
+| 0.4.0 | `bool` | [days_visible](#days_visible) = `true` |
+| 0.4.0 | `bool` | [hours_visible](#hours_visible) = `true` |
+| 0.4.0 | `TimeSpan` | [max_value](#max_value) = `TimeSpan(999, 23, 59, 59, 999)` |
+| 0.4.0 | `bool` | [milliseconds_visible](#milliseconds_visible) = `true` |
+| 0.4.0 | `TimeSpan` | [min_value](#min_value) = `TimeSpan(0, 0, 0, 0, 0)` |
+| 0.4.0 | `bool` | [minutes_visible](#minutes_visible) = `true` |
+| 0.4.0 | `bool` | [seconds_visible](#seconds_visible) = `true` |
+| 0.4.0 | `TimeSpan` | [value](#value) = `TimeSpan(0, 0, 0, 0, 0)` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `TimeSpanPicker` | [get_picker](#get_picker)() |
-| `PopupPanel` | [get_popup](#get_popup)() |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `TimeSpanPicker` | [get_picker](#get_picker)() |
+| 0.4.0 | `PopupPanel` | [get_popup](#get_popup)() |
 
 ## Signals
 

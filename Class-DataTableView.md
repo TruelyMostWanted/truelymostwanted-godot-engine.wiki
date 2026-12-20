@@ -39,50 +39,50 @@ Pageable formats: CSV, JSON and binary tables in the rows layout (`is_pageable()
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| int | `page` | 0 |
-| int | `page_size` | 1000 |
+| 0.3.0 | int | `page` = 0 |
+| 0.3.0 | int | `page_size` = 1000 |
 
 ## Methods
 
-| Returns | Method |
-|---|---|
-| void | `cancel()` |
-| void | `clear_history()` |
-| void | `close()` |
-| Error | `erase_cell(page_row: int, column: int)` |
-| int | `estimate_table_bytes(path: String)` static |
-| Error | `filter(text: String, column: int = -1, case_sensitive: bool = false)` |
-| int | `find_view_row(row_id: int)` const |
-| String | `get_filter_text()` const |
-| int | `get_generation()` const |
-| int | `get_memory_budget()` static |
-| int | `get_page_count()` const |
-| String | `get_path()` const |
-| float | `get_progress()` const |
-| int | `get_row_count()` const |
-| int | `get_row_id(page_row: int)` const |
-| Dictionary | `get_row_values(row_id: int)` |
-| int | `get_sort_column()` const |
-| DataTable.SortOrder | `get_sort_order()` const |
-| State | `get_state()` const |
-| DataTable | `get_table()` const |
-| int | `insert_row(page_row: int, values: Dictionary = {})` |
-| int | `insert_row_at(view_row: int, values: Dictionary)` |
-| bool | `is_loading()` const |
-| bool | `is_modified()` const |
-| bool | `is_pageable(path: String, options: SerializerOptions = null)` static |
-| bool | `needs_view(path: String, options: SerializerOptions = null)` static |
-| Error | `open(path: String, options: SerializerOptions = null, schema: DataTableSchema = null)` |
-| void | `register_row_alias(row_id: int, generation: int, new_id: int)` |
-| PackedInt32Array | `remove_rows(page_rows: PackedInt32Array)` |
-| Error | `restore_rows(row_ids: PackedInt32Array, view_rows: PackedInt32Array)` |
-| Error | `save()` |
-| Error | `set_cell(page_row: int, column: int, value: Variant)` |
-| Error | `set_row_cell(row_id: int, column: int, value: Variant, present: bool = true)` |
-| Error | `sort(column: int, order: DataTable.SortOrder = ASCENDING)` |
-| int | `translate_row_id(row_id: int, generation: int)` const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.3.0 | void | `cancel()` |
+| 0.3.0 | void | `clear_history()` |
+| 0.3.0 | void | `close()` |
+| 0.3.0 | Error | `erase_cell(page_row: int, column: int)` |
+| 0.3.0 | int | `estimate_table_bytes(path: String)` static |
+| 0.3.0 | Error | `filter(text: String, column: int = -1, case_sensitive: bool = false)` |
+| 0.3.0 | int | `find_view_row(row_id: int)` const |
+| 0.3.0 | String | `get_filter_text()` const |
+| 0.3.0 | int | `get_generation()` const |
+| 0.3.0 | int | `get_memory_budget()` static |
+| 0.3.0 | int | `get_page_count()` const |
+| 0.3.0 | String | `get_path()` const |
+| 0.3.0 | float | `get_progress()` const |
+| 0.3.0 | int | `get_row_count()` const |
+| 0.3.0 | int | `get_row_id(page_row: int)` const |
+| 0.3.0 | Dictionary | `get_row_values(row_id: int)` |
+| 0.3.0 | int | `get_sort_column()` const |
+| 0.3.0 | DataTable.SortOrder | `get_sort_order()` const |
+| 0.3.0 | State | `get_state()` const |
+| 0.3.0 | DataTable | `get_table()` const |
+| 0.3.0 | int | `insert_row(page_row: int, values: Dictionary = {})` |
+| 0.3.0 | int | `insert_row_at(view_row: int, values: Dictionary)` |
+| 0.3.0 | bool | `is_loading()` const |
+| 0.3.0 | bool | `is_modified()` const |
+| 0.3.0 | bool | `is_pageable(path: String, options: SerializerOptions = null)` static |
+| 0.3.0 | bool | `needs_view(path: String, options: SerializerOptions = null)` static |
+| 0.3.0 | Error | `open(path: String, options: SerializerOptions = null, schema: DataTableSchema = null)` |
+| 0.3.0 | void | `register_row_alias(row_id: int, generation: int, new_id: int)` |
+| 0.3.0 | PackedInt32Array | `remove_rows(page_rows: PackedInt32Array)` |
+| 0.3.0 | Error | `restore_rows(row_ids: PackedInt32Array, view_rows: PackedInt32Array)` |
+| 0.3.0 | Error | `save()` |
+| 0.3.0 | Error | `set_cell(page_row: int, column: int, value: Variant)` |
+| 0.3.0 | Error | `set_row_cell(row_id: int, column: int, value: Variant, present: bool = true)` |
+| 0.3.0 | Error | `sort(column: int, order: DataTable.SortOrder = ASCENDING)` |
+| 0.3.0 | int | `translate_row_id(row_id: int, generation: int)` const |
 
 ## Signals
 

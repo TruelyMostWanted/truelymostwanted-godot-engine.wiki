@@ -110,38 +110,38 @@ ResourceSaver.Save(resource: colors, path: "res://theme/color_tokens.tres");
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `Dictionary[StringName, Color]` | [dark](#dark) | `{}` |
-| `Dictionary[StringName, Color]` | [high_contrast_dark](#high_contrast_dark) | `{}` |
-| `Dictionary[StringName, Color]` | [high_contrast_light](#high_contrast_light) | `{}` |
-| `Dictionary[StringName, Color]` | [light](#light) | `{}` |
+| 0.4.0 | `Dictionary[StringName, Color]` | [dark](#dark) = `{}` |
+| 0.4.0 | `Dictionary[StringName, Color]` | [high_contrast_dark](#high_contrast_dark) = `{}` |
+| 0.4.0 | `Dictionary[StringName, Color]` | [high_contrast_light](#high_contrast_light) = `{}` |
+| 0.4.0 | `Dictionary[StringName, Color]` | [light](#light) = `{}` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [clear_color](#clear_color)(token: `StringName`, appearance: `Appearance`) |
-| `ColorTokens` | [create_default](#create_default)() static |
-| `Color` | [get_color](#get_color)(token: `StringName`, appearance: `Appearance`) const |
-| `PackedStringArray` | [get_token_names](#get_token_names)() const |
-| `bool` | [has_color](#has_color)(token: `StringName`, appearance: `Appearance`) const |
-| `bool` | [has_token](#has_token)(token: `StringName`) const |
-| `void` | [remove_token](#remove_token)(token: `StringName`) |
-| `void` | [rename_token](#rename_token)(old_name: `StringName`, new_name: `StringName`) |
-| `void` | [set_color](#set_color)(token: `StringName`, appearance: `Appearance`, color: `Color`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `void` | [clear_color](#clear_color)(token: `StringName`, appearance: `Appearance`) |
+| 0.4.0 | `ColorTokens` | [create_default](#create_default)() static |
+| 0.4.0 | `Color` | [get_color](#get_color)(token: `StringName`, appearance: `Appearance`) const |
+| 0.4.0 | `PackedStringArray` | [get_token_names](#get_token_names)() const |
+| 0.4.0 | `bool` | [has_color](#has_color)(token: `StringName`, appearance: `Appearance`) const |
+| 0.4.0 | `bool` | [has_token](#has_token)(token: `StringName`) const |
+| 0.4.0 | `void` | [remove_token](#remove_token)(token: `StringName`) |
+| 0.4.0 | `void` | [rename_token](#rename_token)(old_name: `StringName`, new_name: `StringName`) |
+| 0.4.0 | `void` | [set_color](#set_color)(token: `StringName`, appearance: `Appearance`, color: `Color`) |
 
 ## Enumerations
 
 ### enum Appearance
 
-| Constant | Value | Description |
-|---|---|---|
-| `APPEARANCE_LIGHT` | 0 | Light background, dark text |
-| `APPEARANCE_DARK` | 1 | Dark background, light text |
-| `APPEARANCE_HIGH_CONTRAST_LIGHT` | 2 | High contrast on a light background |
-| `APPEARANCE_HIGH_CONTRAST_DARK` | 3 | High contrast on a dark background |
-| `APPEARANCE_MAX` | 4 | Number of looks |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.4.0 | `APPEARANCE_LIGHT` | 0 | Light background, dark text |
+| 0.4.0 | `APPEARANCE_DARK` | 1 | Dark background, light text |
+| 0.4.0 | `APPEARANCE_HIGH_CONTRAST_LIGHT` | 2 | High contrast on a light background |
+| 0.4.0 | `APPEARANCE_HIGH_CONTRAST_DARK` | 3 | High contrast on a dark background |
+| 0.4.0 | `APPEARANCE_MAX` | 4 | Number of looks |
 
 ## Property Descriptions
 

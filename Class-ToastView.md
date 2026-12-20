@@ -77,41 +77,41 @@ public override void _Ready()
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `bool` | [closable](#closable) | `true` |
-| `HorizontalAlignment` | [horizontal_alignment](#horizontal_alignment) | `2` |
-| `int` | [max_visible_count](#max_visible_count) | `3` |
-| `VerticalAlignment` | [vertical_alignment](#vertical_alignment) | `0` |
+| 0.4.0 | `bool` | [closable](#closable) = `true` |
+| 0.4.0 | `HorizontalAlignment` | [horizontal_alignment](#horizontal_alignment) = `2` |
+| 0.4.0 | `int` | [max_visible_count](#max_visible_count) = `3` |
+| 0.4.0 | `VerticalAlignment` | [vertical_alignment](#vertical_alignment) = `0` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Control` | [_create_toast_control](#_create_toast_control)(toast: `ToastMessage`) virtual |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `Control` | [_create_toast_control](#_create_toast_control)(toast: `ToastMessage`) virtual |
 
 ## Theme Properties
 
 The color tokens of [#938](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/938) can set the colors. Without tokens the defaults count.
 
-| Type | Name | Default | Description |
+| Version | Type | Name | Description |
 |---|---|---|---|
-| `Color` | info_color | `Color(0.55, 0.75, 1)` | Stripe and icon of `KIND_INFO`. Token: `info`. |
-| `Color` | success_color | `Color(0.45, 0.85, 0.5)` | Stripe and icon of `KIND_SUCCESS`. Token: `ok`. |
-| `Color` | warning_color | `Color(1, 0.85, 0.35)` | Stripe and icon of `KIND_WARNING`. Token: `caution`. |
-| `Color` | error_color | `Color(1, 0.45, 0.45)` | Stripe and icon of `KIND_ERROR`. Token: `problem`. |
-| `Color` | title_color | `Color(1, 1, 1)` | The title and the counter. Token: `text`. |
-| `Color` | font_color | `Color(0.875, 0.875, 0.875)` | The text. Token: `text`. |
-| `int` | max_width | `400` | Widest toast in pixels. 0 means as wide as the control. A negative number counts as 0. |
-| `int` | max_text_lines | `3` | Lines of the text before the dots. A number below 1 counts as 1. |
-| `int` | separation | `6` | Space between two toasts. A negative number counts as 0. |
-| `int` | margin | `16` | Space to the edge of the control. A negative number counts as 0. |
-| `int` | icon_size | `24` | Width and height of the icon. |
-| `int` | stripe_width | `4` | Width of the colored stripe. 0 hides it. |
-| `Font` | title_font, font | project font | Title and text. |
-| `int` | title_font_size, font_size | project size | Title and text. |
-| `Texture2D` | info, success, warning, error | icons of the default theme | Icon of each kind, in white. It takes the color of the kind. |
-| `StyleBox` | panel | `StyleBoxFlat`, `Color(0.25, 0.25, 0.25)` | Background. Tokens: `bg_color` is `surface`, `border_color` is `border`. |
+| 0.4.0 | `Color` | info_color = `Color(0.55, 0.75, 1)` | Stripe and icon of `KIND_INFO`. Token: `info`. |
+| 0.4.0 | `Color` | success_color = `Color(0.45, 0.85, 0.5)` | Stripe and icon of `KIND_SUCCESS`. Token: `ok`. |
+| 0.4.0 | `Color` | warning_color = `Color(1, 0.85, 0.35)` | Stripe and icon of `KIND_WARNING`. Token: `caution`. |
+| 0.4.0 | `Color` | error_color = `Color(1, 0.45, 0.45)` | Stripe and icon of `KIND_ERROR`. Token: `problem`. |
+| 0.4.0 | `Color` | title_color = `Color(1, 1, 1)` | The title and the counter. Token: `text`. |
+| 0.4.0 | `Color` | font_color = `Color(0.875, 0.875, 0.875)` | The text. Token: `text`. |
+| 0.4.0 | `int` | max_width = `400` | Widest toast in pixels. 0 means as wide as the control. A negative number counts as 0. |
+| 0.4.0 | `int` | max_text_lines = `3` | Lines of the text before the dots. A number below 1 counts as 1. |
+| 0.4.0 | `int` | separation = `6` | Space between two toasts. A negative number counts as 0. |
+| 0.4.0 | `int` | margin = `16` | Space to the edge of the control. A negative number counts as 0. |
+| 0.4.0 | `int` | icon_size = `24` | Width and height of the icon. |
+| 0.4.0 | `int` | stripe_width = `4` | Width of the colored stripe. 0 hides it. |
+| 0.4.0 | `Font` | title_font, font = project font | Title and text. |
+| 0.4.0 | `int` | title_font_size, font_size = project size | Title and text. |
+| 0.4.0 | `Texture2D` | info, success, warning, error = icons of the default theme | Icon of each kind, in white. It takes the color of the kind. |
+| 0.4.0 | `StyleBox` | panel = `StyleBoxFlat`, `Color(0.25, 0.25, 0.25)` | Background. Tokens: `bg_color` is `surface`, `border_color` is `border`. |
 
 With high contrast, [AccessibilitySettingsServer](Class-AccessibilitySettingsServer) sets them from [AccessibilityColorScheme](Class-AccessibilityColorScheme): success is `ok`, warning `caution`, error `problem`, information `text`.
 

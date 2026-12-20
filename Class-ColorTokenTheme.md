@@ -86,19 +86,19 @@ GetTree().Root.Theme = theme;
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `bool` | [built_in_links](#built_in_links) | `true` |
-| `Dictionary[String, StringName]` | [color_links](#color_links) | `{}` |
-| `Theme` | [source](#source) | `null` |
+| 0.4.0 | `bool` | [built_in_links](#built_in_links) = `true` |
+| 0.4.0 | `Dictionary[String, StringName]` | [color_links](#color_links) = `{}` |
+| 0.4.0 | `Theme` | [source](#source) = `null` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [clear_color_link](#clear_color_link)(path: `String`) |
-| `StringName` | [get_color_link](#get_color_link)(path: `String`) const |
-| `void` | [set_color_link](#set_color_link)(path: `String`, token: `StringName`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `void` | [clear_color_link](#clear_color_link)(path: `String`) |
+| 0.4.0 | `StringName` | [get_color_link](#get_color_link)(path: `String`) const |
+| 0.4.0 | `void` | [set_color_link](#set_color_link)(path: `String`, token: `StringName`) |
 
 ## Property Descriptions
 

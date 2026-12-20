@@ -84,24 +84,24 @@ public override void _Ready()
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `bool` | [stacked](#stacked) | `false` |
+| 0.4.0 | `bool` | [stacked](#stacked) = `false` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Rect2` | [get_bar_rect](#get_bar_rect)(series: `ChartSeries`, index: `int`) const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `Rect2` | [get_bar_rect](#get_bar_rect)(series: `ChartSeries`, index: `int`) const |
 
 ## Theme Properties
 
-| Type | Name | Default | Description |
+| Version | Type | Name | Description |
 |---|---|---|---|
-| `Color` | marker_color | as token `surface` | Markers inside the bars. Token of [#938](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/938): `surface`. |
-| `int` | bar_separation | `2` | Space between two bars at the same x, side by side or stacked, in pixels. A negative number counts as 0. |
-| `int` | group_separation | `12` | Space between the bars of two places, in pixels. A negative number counts as 0. |
-| `int` | bar_max_width | `64` | Largest width of a bar in pixels, as `icon_max_width` of `Button`. `0` means no limit. |
+| 0.4.0 | `Color` | marker_color = as token `surface` | Markers inside the bars. Token of [#938](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/938): `surface`. |
+| 0.4.0 | `int` | bar_separation = `2` | Space between two bars at the same x, side by side or stacked, in pixels. A negative number counts as 0. |
+| 0.4.0 | `int` | group_separation = `12` | Space between the bars of two places, in pixels. A negative number counts as 0. |
+| 0.4.0 | `int` | bar_max_width = `64` | Largest width of a bar in pixels, as `icon_max_width` of `Button`. `0` means no limit. |
 
 ## Property Descriptions
 

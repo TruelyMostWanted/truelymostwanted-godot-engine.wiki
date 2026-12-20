@@ -93,52 +93,52 @@ GD.Print(anna.Sample(x: 5.5));    // 180
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `bool` | [automatic_color](#automatic_color) | `true` |
-| `Color` | [color](#color) | `Color(1, 1, 1, 1)` |
-| `Curve` | [curve](#curve) | `null` |
-| `LineShape` | [line_shape](#line_shape) | `0` |
-| `Marker` | [marker](#marker) | `0` |
-| `int` | [max_point_count](#max_point_count) | `0` |
-| `String` | [title](#title) | `""` |
-| `PackedFloat64Array` | [values](#values) | `PackedFloat64Array()` |
-| `PackedFloat64Array` | [x_values](#x_values) | `PackedFloat64Array()` |
+| 0.4.0 | `bool` | [automatic_color](#automatic_color) = `true` |
+| 0.4.0 | `Color` | [color](#color) = `Color(1, 1, 1, 1)` |
+| 0.4.0 | `Curve` | [curve](#curve) = `null` |
+| 0.4.0 | `LineShape` | [line_shape](#line_shape) = `0` |
+| 0.4.0 | `Marker` | [marker](#marker) = `0` |
+| 0.4.0 | `int` | [max_point_count](#max_point_count) = `0` |
+| 0.4.0 | `String` | [title](#title) = `""` |
+| 0.4.0 | `PackedFloat64Array` | [values](#values) = `PackedFloat64Array()` |
+| 0.4.0 | `PackedFloat64Array` | [x_values](#x_values) = `PackedFloat64Array()` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [add_point](#add_point)(x: `float`, value: `float`) |
-| `void` | [add_value](#add_value)(value: `float`) |
-| `void` | [clear_points](#clear_points)() |
-| `int` | [get_point_count](#get_point_count)() const |
-| `void` | [remove_point](#remove_point)(index: `int`) |
-| `float` | [sample](#sample)(x: `float`) const |
-| `void` | [set_point](#set_point)(index: `int`, x: `float`, value: `float`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `void` | [add_point](#add_point)(x: `float`, value: `float`) |
+| 0.4.0 | `void` | [add_value](#add_value)(value: `float`) |
+| 0.4.0 | `void` | [clear_points](#clear_points)() |
+| 0.4.0 | `int` | [get_point_count](#get_point_count)() const |
+| 0.4.0 | `void` | [remove_point](#remove_point)(index: `int`) |
+| 0.4.0 | `float` | [sample](#sample)(x: `float`) const |
+| 0.4.0 | `void` | [set_point](#set_point)(index: `int`, x: `float`, value: `float`) |
 
 ## Enumerations
 
 ### enum LineShape
 
-| Constant | Value | Description |
-|---|---|---|
-| `LINE_SHAPE_LINEAR` | 0 | A straight line. |
-| `LINE_SHAPE_CURVED` | 1 | A smooth line. Between two points it never goes above the higher or below the lower one. |
-| `LINE_SHAPE_STEPS` | 2 | The value holds until the next point, then it jumps. |
-| `LINE_SHAPE_MAX` | 3 | Number of shapes. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.4.0 | `LINE_SHAPE_LINEAR` | 0 | A straight line. |
+| 0.4.0 | `LINE_SHAPE_CURVED` | 1 | A smooth line. Between two points it never goes above the higher or below the lower one. |
+| 0.4.0 | `LINE_SHAPE_STEPS` | 2 | The value holds until the next point, then it jumps. |
+| 0.4.0 | `LINE_SHAPE_MAX` | 3 | Number of shapes. |
 
 ### enum Marker
 
-| Constant | Value | Description |
-|---|---|---|
-| `MARKER_AUTOMATIC` | 0 | With one series no marker, in a `ScatterChart` a circle. With several, the series get circle, square, triangle and diamond in turn. |
-| `MARKER_NONE` | 1 | No marker, in a `ScatterChart` a dot of 2 pixels. The series then differ only by color. |
-| `MARKER_CIRCLE` | 2 | A circle. |
-| `MARKER_SQUARE` | 3 | A square. |
-| `MARKER_TRIANGLE` | 4 | A triangle. |
-| `MARKER_DIAMOND` | 5 | A square on its tip. |
-| `MARKER_MAX` | 6 | Number of values. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.4.0 | `MARKER_AUTOMATIC` | 0 | With one series no marker, in a `ScatterChart` a circle. With several, the series get circle, square, triangle and diamond in turn. |
+| 0.4.0 | `MARKER_NONE` | 1 | No marker, in a `ScatterChart` a dot of 2 pixels. The series then differ only by color. |
+| 0.4.0 | `MARKER_CIRCLE` | 2 | A circle. |
+| 0.4.0 | `MARKER_SQUARE` | 3 | A square. |
+| 0.4.0 | `MARKER_TRIANGLE` | 4 | A triangle. |
+| 0.4.0 | `MARKER_DIAMOND` | 5 | A square on its tip. |
+| 0.4.0 | `MARKER_MAX` | 6 | Number of values. |
 
 ## Property Descriptions
 

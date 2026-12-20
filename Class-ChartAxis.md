@@ -77,19 +77,19 @@ chart.XAxis.LabelCallback = Callable.From<double, string>((x) => $"Day {x}");
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `bool` | [auto_max](#auto_max) | `true` |
-| `bool` | [auto_min](#auto_min) | `true` |
-| `bool` | [grid_visible](#grid_visible) | `true` |
-| `Callable` | [label_callback](#label_callback) | `Callable()` |
-| `bool` | [labels_visible](#labels_visible) | `true` |
-| `float` | [max_value](#max_value) | `1.0` |
-| `float` | [min_value](#min_value) | `0.0` |
-| `String` | [prefix](#prefix) | `""` |
-| `String` | [suffix](#suffix) | `""` |
-| `float` | [tick_step](#tick_step) | `0.0` |
-| `String` | [title](#title) | `""` |
+| 0.4.0 | `bool` | [auto_max](#auto_max) = `true` |
+| 0.4.0 | `bool` | [auto_min](#auto_min) = `true` |
+| 0.4.0 | `bool` | [grid_visible](#grid_visible) = `true` |
+| 0.4.0 | `Callable` | [label_callback](#label_callback) = `Callable()` |
+| 0.4.0 | `bool` | [labels_visible](#labels_visible) = `true` |
+| 0.4.0 | `float` | [max_value](#max_value) = `1.0` |
+| 0.4.0 | `float` | [min_value](#min_value) = `0.0` |
+| 0.4.0 | `String` | [prefix](#prefix) = `""` |
+| 0.4.0 | `String` | [suffix](#suffix) = `""` |
+| 0.4.0 | `float` | [tick_step](#tick_step) = `0.0` |
+| 0.4.0 | `String` | [title](#title) = `""` |
 
 ## Property Descriptions
 

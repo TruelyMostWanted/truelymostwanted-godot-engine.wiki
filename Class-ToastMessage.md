@@ -81,16 +81,16 @@ public void WarnStorage(int places)
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `Color` | [color](#color) | `Color(0, 0, 0, 0)` |
-| `TimeSpan` | [duration](#duration) | `TimeSpan(0, 0, 0, 0, 0)` |
-| `Texture2D` | [icon](#icon) | `null` |
-| `Kind` | [kind](#kind) | `0` |
-| `bool` | [persistent](#persistent) | `false` |
-| `Priority` | [priority](#priority) | `1` |
-| `String` | [text](#text) | `""` |
-| `String` | [title](#title) | `""` |
+| 0.4.0 | `Color` | [color](#color) = `Color(0, 0, 0, 0)` |
+| 0.4.0 | `TimeSpan` | [duration](#duration) = `TimeSpan(0, 0, 0, 0, 0)` |
+| 0.4.0 | `Texture2D` | [icon](#icon) = `null` |
+| 0.4.0 | `Kind` | [kind](#kind) = `0` |
+| 0.4.0 | `bool` | [persistent](#persistent) = `false` |
+| 0.4.0 | `Priority` | [priority](#priority) = `1` |
+| 0.4.0 | `String` | [text](#text) = `""` |
+| 0.4.0 | `String` | [title](#title) = `""` |
 
 ## Enumerations
 
@@ -98,24 +98,24 @@ public void WarnStorage(int places)
 
 In C#: `ToastMessage.KindEnum`, because the property has the same name.
 
-| Constant | Value | Description |
-|---|---|---|
-| `KIND_INFO` | 0 | Something happened, such as "Rain tomorrow". |
-| `KIND_SUCCESS` | 1 | Something worked, such as "Game saved". |
-| `KIND_WARNING` | 2 | Something may go wrong soon. |
-| `KIND_ERROR` | 3 | Something went wrong. A screen reader says it at once. |
-| `KIND_MAX` | 4 | Number of values. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.4.0 | `KIND_INFO` | 0 | Something happened, such as "Rain tomorrow". |
+| 0.4.0 | `KIND_SUCCESS` | 1 | Something worked, such as "Game saved". |
+| 0.4.0 | `KIND_WARNING` | 2 | Something may go wrong soon. |
+| 0.4.0 | `KIND_ERROR` | 3 | Something went wrong. A screen reader says it at once. |
+| 0.4.0 | `KIND_MAX` | 4 | Number of values. |
 
 ### enum Priority
 
 In C#: `ToastMessage.PriorityEnum`.
 
-| Constant | Value | Description |
-|---|---|---|
-| `PRIORITY_LOW` | 0 | Comes last and is dropped first. |
-| `PRIORITY_NORMAL` | 1 | The usual case. |
-| `PRIORITY_HIGH` | 2 | Comes first. If all places are taken, a less important toast makes room. |
-| `PRIORITY_MAX` | 3 | Number of values. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.4.0 | `PRIORITY_LOW` | 0 | Comes last and is dropped first. |
+| 0.4.0 | `PRIORITY_NORMAL` | 1 | The usual case. |
+| 0.4.0 | `PRIORITY_HIGH` | 2 | Comes first. If all places are taken, a less important toast makes room. |
+| 0.4.0 | `PRIORITY_MAX` | 3 | Number of values. |
 
 ## Property Descriptions
 

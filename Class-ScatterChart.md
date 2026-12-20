@@ -74,9 +74,9 @@ public override void _Ready()
 
 ## Theme Properties
 
-| Type | Name | Default | Description |
+| Version | Type | Name | Description |
 |---|---|---|---|
-| `int` | marker_opacity | `70` | How strongly a marker is drawn, in percent from 0 to 100. Outside counts as the nearest end. |
+| 0.4.0 | `int` | marker_opacity = `70` | How strongly a marker is drawn, in percent from 0 to 100. Outside counts as the nearest end. |
 
 ## Decisions
 

@@ -91,29 +91,29 @@ private void ShowPlayer(Chart chart, string title, double[] values)
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `Array[ChartSeries]` | [series](#series) | `[]` |
+| 0.4.0 | `Array[ChartSeries]` | [series](#series) = `[]` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [add_series](#add_series)(series: `ChartSeries`) |
-| `Color` | [get_series_color](#get_series_color)(series: `ChartSeries`) const |
-| `ChartSeries` | [get_series_at_position](#get_series_at_position)(position: `Vector2`) const |
-| `void` | [remove_series](#remove_series)(series: `ChartSeries`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `void` | [add_series](#add_series)(series: `ChartSeries`) |
+| 0.4.0 | `Color` | [get_series_color](#get_series_color)(series: `ChartSeries`) const |
+| 0.4.0 | `ChartSeries` | [get_series_at_position](#get_series_at_position)(position: `Vector2`) const |
+| 0.4.0 | `void` | [remove_series](#remove_series)(series: `ChartSeries`) |
 
 ## Theme Properties
 
-| Type | Name | Default | Description |
+| Version | Type | Name | Description |
 |---|---|---|---|
-| `Color` | series_1_color to series_8_color | as tokens `series_1` to `series_8` | Colors of the series that have no own color, in the order of [series](#series). The ninth one starts again with the first color. Tokens of [#938](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/938): `series_1` to `series_8`. |
-| `Color` | font_color | as token `text_muted` | Labels, and the texts beside slices. Token: `text_muted`. |
-| `StyleBox` | panel | as in `PanelContainer` | Background. Token of its `bg_color`: `surface`. |
-| `Font` | font | project font | Font of all texts. |
-| `int` | font_size | project size | Size of all texts. |
-| `int` | marker_size | `8` | Width of a marker in pixels. A negative number counts as 0. |
+| 0.4.0 | `Color` | series_1_color to series_8_color = as tokens `series_1` to `series_8` | Colors of the series that have no own color, in the order of [series](#series). The ninth one starts again with the first color. Tokens of [#938](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/938): `series_1` to `series_8`. |
+| 0.4.0 | `Color` | font_color = as token `text_muted` | Labels, and the texts beside slices. Token: `text_muted`. |
+| 0.4.0 | `StyleBox` | panel = as in `PanelContainer` | Background. Token of its `bg_color`: `surface`. |
+| 0.4.0 | `Font` | font = project font | Font of all texts. |
+| 0.4.0 | `int` | font_size = project size | Size of all texts. |
+| 0.4.0 | `int` | marker_size = `8` | Width of a marker in pixels. A negative number counts as 0. |
 
 ## Property Descriptions
 

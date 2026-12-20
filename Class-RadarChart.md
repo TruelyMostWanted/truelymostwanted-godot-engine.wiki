@@ -90,28 +90,28 @@ public override void _Ready()
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `PackedStringArray` | [axis_titles](#axis_titles) | `PackedStringArray()` |
-| `bool` | [filled](#filled) | `true` |
-| `ChartAxis` | [value_axis](#value_axis) | `ChartAxis.new()` |
+| 0.4.0 | `PackedStringArray` | [axis_titles](#axis_titles) = `PackedStringArray()` |
+| 0.4.0 | `bool` | [filled](#filled) = `true` |
+| 0.4.0 | `ChartAxis` | [value_axis](#value_axis) = `ChartAxis.new()` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Vector2` | [chart_to_local](#chart_to_local)(axis: `int`, value: `float`) const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `Vector2` | [chart_to_local](#chart_to_local)(axis: `int`, value: `float`) const |
 
 ## Theme Properties
 
-| Type | Name | Default | Description |
+| Version | Type | Name | Description |
 |---|---|---|---|
-| `Color` | grid_color | as token `border` | The rings. Token: `border`. |
-| `Color` | axis_color | as token `text_muted` | The axes. Token: `text_muted`. |
-| `Color` | title_color | as token `text` | Names of the axes. Token: `text`. |
-| `int` | grid_separation | `46` | Smallest space between two rings in pixels. Below 8 counts as 8. |
-| `int` | fill_opacity | `25` | How strongly an area is filled, in percent from 0 to 100. Outside counts as the nearest end. |
-| `int` | line_width | `2` | Width of the lines in pixels. Below 1 counts as 1. |
+| 0.4.0 | `Color` | grid_color = as token `border` | The rings. Token: `border`. |
+| 0.4.0 | `Color` | axis_color = as token `text_muted` | The axes. Token: `text_muted`. |
+| 0.4.0 | `Color` | title_color = as token `text` | Names of the axes. Token: `text`. |
+| 0.4.0 | `int` | grid_separation = `46` | Smallest space between two rings in pixels. Below 8 counts as 8. |
+| 0.4.0 | `int` | fill_opacity = `25` | How strongly an area is filled, in percent from 0 to 100. Outside counts as the nearest end. |
+| 0.4.0 | `int` | line_width = `2` | Width of the lines in pixels. Below 1 counts as 1. |
 
 ## Property Descriptions
 

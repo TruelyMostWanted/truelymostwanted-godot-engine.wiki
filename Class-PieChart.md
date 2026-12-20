@@ -98,40 +98,40 @@ public override void _Ready()
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `bool` | [counterclockwise](#counterclockwise) | `false` |
-| `float` | [inner_radius_ratio](#inner_radius_ratio) | `0.0` |
-| `String` | [prefix](#prefix) | `""` |
-| `SliceLabel` | [slice_label](#slice_label) | `1` |
-| `float` | [start_angle_degrees](#start_angle_degrees) | `0.0` |
-| `String` | [suffix](#suffix) | `""` |
+| 0.4.0 | `bool` | [counterclockwise](#counterclockwise) = `false` |
+| 0.4.0 | `float` | [inner_radius_ratio](#inner_radius_ratio) = `0.0` |
+| 0.4.0 | `String` | [prefix](#prefix) = `""` |
+| 0.4.0 | `SliceLabel` | [slice_label](#slice_label) = `1` |
+| 0.4.0 | `float` | [start_angle_degrees](#start_angle_degrees) = `0.0` |
+| 0.4.0 | `String` | [suffix](#suffix) = `""` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Vector2` | [get_slice_center](#get_slice_center)(series: `ChartSeries`) const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `Vector2` | [get_slice_center](#get_slice_center)(series: `ChartSeries`) const |
 
 ## Enumerations
 
 ### enum SliceLabel
 
-| Constant | Value | Description |
-|---|---|---|
-| `SLICE_LABEL_NONE` | 0 | No text. The circle uses the room. |
-| `SLICE_LABEL_PERCENT` | 1 | The share, such as `33%`, as a whole number. |
-| `SLICE_LABEL_VALUE` | 2 | The value with `prefix` and `suffix`, such as `320 G`. |
-| `SLICE_LABEL_TITLE` | 3 | The title of the series, such as `Iron`. You then need no legend. |
-| `SLICE_LABEL_MAX` | 4 | Number of values. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.4.0 | `SLICE_LABEL_NONE` | 0 | No text. The circle uses the room. |
+| 0.4.0 | `SLICE_LABEL_PERCENT` | 1 | The share, such as `33%`, as a whole number. |
+| 0.4.0 | `SLICE_LABEL_VALUE` | 2 | The value with `prefix` and `suffix`, such as `320 G`. |
+| 0.4.0 | `SLICE_LABEL_TITLE` | 3 | The title of the series, such as `Iron`. You then need no legend. |
+| 0.4.0 | `SLICE_LABEL_MAX` | 4 | Number of values. |
 
 ## Theme Properties
 
-| Type | Name | Default | Description |
+| Version | Type | Name | Description |
 |---|---|---|---|
-| `Color` | marker_color | as token `surface` | Markers inside the slices. Token of [#938](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/938): `surface`. |
-| `Color` | empty_color | as token `border` | The empty circle without data. Token: `border`. |
-| `int` | slice_separation | `2` | Space between two slices in pixels. A negative number counts as 0. |
+| 0.4.0 | `Color` | marker_color = as token `surface` | Markers inside the slices. Token of [#938](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/938): `surface`. |
+| 0.4.0 | `Color` | empty_color = as token `border` | The empty circle without data. Token: `border`. |
+| 0.4.0 | `int` | slice_separation = `2` | Space between two slices in pixels. A negative number counts as 0. |
 
 ## Property Descriptions
 

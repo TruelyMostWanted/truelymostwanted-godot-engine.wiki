@@ -79,23 +79,23 @@ public void Save()
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `TimeSpan` | [default_duration](#default_duration) | `TimeSpan(0, 0, 0, 4, 0)` |
-| `int` | [max_waiting_count](#max_waiting_count) | `20` |
-| `bool` | [paused](#paused) | `false` |
+| 0.4.0 | `TimeSpan` | [default_duration](#default_duration) = `TimeSpan(0, 0, 0, 4, 0)` |
+| 0.4.0 | `int` | [max_waiting_count](#max_waiting_count) = `20` |
+| 0.4.0 | `bool` | [paused](#paused) = `false` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [close_all_toasts](#close_all_toasts)() |
-| `bool` | [close_toast](#close_toast)(toast: `ToastMessage`) |
-| `int` | [get_repeat_count](#get_repeat_count)(toast: `ToastMessage`) const |
-| `ToastMessage[]` | [get_shown_toasts](#get_shown_toasts)() const |
-| `ToastMessage[]` | [get_waiting_toasts](#get_waiting_toasts)() const |
-| `ToastMessage` | [push_text](#push_text)(text: `String`, kind: `ToastMessage.Kind` = 0) |
-| `ToastMessage` | [push_toast](#push_toast)(toast: `ToastMessage`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `void` | [close_all_toasts](#close_all_toasts)() |
+| 0.4.0 | `bool` | [close_toast](#close_toast)(toast: `ToastMessage`) |
+| 0.4.0 | `int` | [get_repeat_count](#get_repeat_count)(toast: `ToastMessage`) const |
+| 0.4.0 | `ToastMessage[]` | [get_shown_toasts](#get_shown_toasts)() const |
+| 0.4.0 | `ToastMessage[]` | [get_waiting_toasts](#get_waiting_toasts)() const |
+| 0.4.0 | `ToastMessage` | [push_text](#push_text)(text: `String`, kind: `ToastMessage.Kind` = 0) |
+| 0.4.0 | `ToastMessage` | [push_toast](#push_toast)(toast: `ToastMessage`) |
 
 ## Signals
 
@@ -115,13 +115,13 @@ Emitted when a toast appears on the screen, also when it returns after it made r
 
 ### enum CloseReason
 
-| Constant | Value | Description |
-|---|---|---|
-| `CLOSE_REASON_EXPIRED` | 0 | Its time was over. |
-| `CLOSE_REASON_PLAYER` | 1 | The player clicked or tapped it. |
-| `CLOSE_REASON_SCRIPT` | 2 | [close_toast](#close_toast) or [close_all_toasts](#close_all_toasts). |
-| `CLOSE_REASON_DROPPED` | 3 | Too many were waiting. |
-| `CLOSE_REASON_MAX` | 4 | Number of values. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.4.0 | `CLOSE_REASON_EXPIRED` | 0 | Its time was over. |
+| 0.4.0 | `CLOSE_REASON_PLAYER` | 1 | The player clicked or tapped it. |
+| 0.4.0 | `CLOSE_REASON_SCRIPT` | 2 | [close_toast](#close_toast) or [close_all_toasts](#close_all_toasts). |
+| 0.4.0 | `CLOSE_REASON_DROPPED` | 3 | Too many were waiting. |
+| 0.4.0 | `CLOSE_REASON_MAX` | 4 | Number of values. |
 
 ## Property Descriptions
 

@@ -84,28 +84,28 @@ private void SetMoneyAxis(AxisChart chart)
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `Corner` | [coordinate_anchor](#coordinate_anchor) | `3` |
-| `ChartAxis` | [x_axis](#x_axis) | `ChartAxis.new()` |
-| `ChartAxis` | [y_axis](#y_axis) | `ChartAxis.new()` |
+| 0.4.0 | `Corner` | [coordinate_anchor](#coordinate_anchor) = `3` |
+| 0.4.0 | `ChartAxis` | [x_axis](#x_axis) = `ChartAxis.new()` |
+| 0.4.0 | `ChartAxis` | [y_axis](#y_axis) = `ChartAxis.new()` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Vector2` | [chart_to_local](#chart_to_local)(x: `float`, value: `float`) const |
-| `float` | [local_to_value](#local_to_value)(position: `Vector2`) const |
-| `float` | [local_to_x](#local_to_x)(position: `Vector2`) const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `Vector2` | [chart_to_local](#chart_to_local)(x: `float`, value: `float`) const |
+| 0.4.0 | `float` | [local_to_value](#local_to_value)(position: `Vector2`) const |
+| 0.4.0 | `float` | [local_to_x](#local_to_x)(position: `Vector2`) const |
 
 ## Theme Properties
 
-| Type | Name | Default | Description |
+| Version | Type | Name | Description |
 |---|---|---|---|
-| `Color` | grid_color | as token `border` | Grid lines. Token: `border`. |
-| `Color` | axis_color | as token `text_muted` | The two lines that start in the corner, and the line at 0. Token: `text_muted`. |
-| `Color` | title_color | as token `text` | Titles of the axes. Token: `text`. |
-| `int` | grid_separation | `46` | Smallest space between two grid lines in pixels. Below 8 counts as 8. |
+| 0.4.0 | `Color` | grid_color = as token `border` | Grid lines. Token: `border`. |
+| 0.4.0 | `Color` | axis_color = as token `text_muted` | The two lines that start in the corner, and the line at 0. Token: `text_muted`. |
+| 0.4.0 | `Color` | title_color = as token `text` | Titles of the axes. Token: `text`. |
+| 0.4.0 | `int` | grid_separation = `46` | Smallest space between two grid lines in pixels. Below 8 counts as 8. |
 
 ## Property Descriptions
 

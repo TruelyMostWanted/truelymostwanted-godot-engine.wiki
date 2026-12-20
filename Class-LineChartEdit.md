@@ -105,22 +105,22 @@ private void OnChartEditEnded(bool changed)
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `bool` | [editable](#editable) | `true` |
-| `int` | [edited_series](#edited_series) | `0` |
-| `float` | [value_snap](#value_snap) | `0.0` |
-| `bool` | [values_only](#values_only) | `false` |
-| `float` | [x_snap](#x_snap) | `0.0` |
+| 0.4.0 | `bool` | [editable](#editable) = `true` |
+| 0.4.0 | `int` | [edited_series](#edited_series) = `0` |
+| 0.4.0 | `float` | [value_snap](#value_snap) = `0.0` |
+| 0.4.0 | `bool` | [values_only](#values_only) = `false` |
+| 0.4.0 | `float` | [x_snap](#x_snap) = `0.0` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [add_point_after_selected](#add_point_after_selected)() |
-| `int` | [get_selected_point](#get_selected_point)() const |
-| `void` | [remove_selected_point](#remove_selected_point)() |
-| `void` | [select_point](#select_point)(index: `int`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `void` | [add_point_after_selected](#add_point_after_selected)() |
+| 0.4.0 | `int` | [get_selected_point](#get_selected_point)() const |
+| 0.4.0 | `void` | [remove_selected_point](#remove_selected_point)() |
+| 0.4.0 | `void` | [select_point](#select_point)(index: `int`) |
 
 ## Signals
 
@@ -142,17 +142,17 @@ Emitted each time the player changes the points, also many times during a move. 
 
 ## Constants
 
-| Constant | Value | Description |
-|---|---|---|
-| `NO_POINT` | -1 | No point is selected. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.4.0 | `NO_POINT` | -1 | No point is selected. |
 
 ## Theme Properties
 
-| Type | Name | Default | Description |
+| Version | Type | Name | Description |
 |---|---|---|---|
-| `Color` | selected_color | as token `accent_border` | Frame of the selected point, and the point while it moves. Token of [#938](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/938): `accent_border`. |
-| `int` | grab_size | `32` | Size in pixels of the area around a point that takes a click or a tap. Use 44 for touch. Below 8 counts as 8. |
-| `StyleBox` | focus | as in `Button` | Frame around the control while keys or a gamepad use it. Token of its `border_color`: `focus`. |
+| 0.4.0 | `Color` | selected_color = as token `accent_border` | Frame of the selected point, and the point while it moves. Token of [#938](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/938): `accent_border`. |
+| 0.4.0 | `int` | grab_size = `32` | Size in pixels of the area around a point that takes a click or a tap. Use 44 for touch. Below 8 counts as 8. |
+| 0.4.0 | `StyleBox` | focus = as in `Button` | Frame around the control while keys or a gamepad use it. Token of its `border_color`: `focus`. |
 
 ## Property Descriptions
 

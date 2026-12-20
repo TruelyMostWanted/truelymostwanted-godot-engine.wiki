@@ -95,26 +95,26 @@ private void OnPickerValueChanged(Godot.DateTime value)
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `bool` | [clear_button_visible](#clear_button_visible) | `false` |
-| `bool` | [date_visible](#date_visible) | `true` |
-| `bool` | [editable](#editable) | `true` |
-| `Time.Weekday` | [first_weekday](#first_weekday) | `1` |
-| `DateTime` | [max_value](#max_value) | `DateTime()` |
-| `DateTime` | [min_value](#min_value) | `DateTime()` |
-| `bool` | [now_button_visible](#now_button_visible) | `true` |
-| `int` | [offset_minutes](#offset_minutes) | `DateTime.LOCAL_TIME` |
-| `bool` | [seconds_visible](#seconds_visible) | `false` |
-| `bool` | [time_visible](#time_visible) | `true` |
-| `bool` | [twelve_hour_clock](#twelve_hour_clock) | `false` |
-| `DateTime` | [value](#value) | `DateTime()` |
+| 0.4.0 | `bool` | [clear_button_visible](#clear_button_visible) = `false` |
+| 0.4.0 | `bool` | [date_visible](#date_visible) = `true` |
+| 0.4.0 | `bool` | [editable](#editable) = `true` |
+| 0.4.0 | `Time.Weekday` | [first_weekday](#first_weekday) = `1` |
+| 0.4.0 | `DateTime` | [max_value](#max_value) = `DateTime()` |
+| 0.4.0 | `DateTime` | [min_value](#min_value) = `DateTime()` |
+| 0.4.0 | `bool` | [now_button_visible](#now_button_visible) = `true` |
+| 0.4.0 | `int` | [offset_minutes](#offset_minutes) = `DateTime.LOCAL_TIME` |
+| 0.4.0 | `bool` | [seconds_visible](#seconds_visible) = `false` |
+| 0.4.0 | `bool` | [time_visible](#time_visible) = `true` |
+| 0.4.0 | `bool` | [twelve_hour_clock](#twelve_hour_clock) = `false` |
+| 0.4.0 | `DateTime` | [value](#value) = `DateTime()` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [focus_first_field](#focus_first_field)() |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `void` | [focus_first_field](#focus_first_field)() |
 
 ## Signals
 
@@ -124,9 +124,9 @@ Emitted each time the player changes the date: on a picked day, on every arrow s
 
 ## Theme Properties
 
-| Type | Name | Default | Description |
+| Version | Type | Name | Description |
 |---|---|---|---|
-| `int` | buttons_height | `32` | Minimum height of days, arrows and the buttons of the month in pixels, as in `TimeSpanPicker`. Use 44 for touch. On invalid input: a negative number counts as 0, the buttons are then as high as their text needs. |
+| 0.4.0 | `int` | buttons_height = `32` | Minimum height of days, arrows and the buttons of the month in pixels, as in `TimeSpanPicker`. Use 44 for touch. On invalid input: a negative number counts as 0, the buttons are then as high as their text needs. |
 
 Colors, fonts and icons come from the theme of `Button`, `OptionButton`, `SpinBox` and `Label`.
 

@@ -89,28 +89,28 @@ public override void _Ready()
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `bool` | [clear_button_visible](#clear_button_visible) | `false` |
-| `bool` | [date_visible](#date_visible) | `true` |
-| `Time.Weekday` | [first_weekday](#first_weekday) | `1` |
-| `DateTime` | [max_value](#max_value) | `DateTime()` |
-| `DateTime` | [min_value](#min_value) | `DateTime()` |
-| `bool` | [now_button_visible](#now_button_visible) | `true` |
-| `int` | [offset_minutes](#offset_minutes) | `DateTime.LOCAL_TIME` |
-| `String` | [placeholder_text](#placeholder_text) | `"Pick a date"` |
-| `bool` | [seconds_visible](#seconds_visible) | `false` |
-| `String` | [text_format](#text_format) | `""` |
-| `bool` | [time_visible](#time_visible) | `true` |
-| `bool` | [twelve_hour_clock](#twelve_hour_clock) | `false` |
-| `DateTime` | [value](#value) | `DateTime()` |
+| 0.4.0 | `bool` | [clear_button_visible](#clear_button_visible) = `false` |
+| 0.4.0 | `bool` | [date_visible](#date_visible) = `true` |
+| 0.4.0 | `Time.Weekday` | [first_weekday](#first_weekday) = `1` |
+| 0.4.0 | `DateTime` | [max_value](#max_value) = `DateTime()` |
+| 0.4.0 | `DateTime` | [min_value](#min_value) = `DateTime()` |
+| 0.4.0 | `bool` | [now_button_visible](#now_button_visible) = `true` |
+| 0.4.0 | `int` | [offset_minutes](#offset_minutes) = `DateTime.LOCAL_TIME` |
+| 0.4.0 | `String` | [placeholder_text](#placeholder_text) = `"Pick a date"` |
+| 0.4.0 | `bool` | [seconds_visible](#seconds_visible) = `false` |
+| 0.4.0 | `String` | [text_format](#text_format) = `""` |
+| 0.4.0 | `bool` | [time_visible](#time_visible) = `true` |
+| 0.4.0 | `bool` | [twelve_hour_clock](#twelve_hour_clock) = `false` |
+| 0.4.0 | `DateTime` | [value](#value) = `DateTime()` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `DateTimePicker` | [get_picker](#get_picker)() |
-| `PopupPanel` | [get_popup](#get_popup)() |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `DateTimePicker` | [get_picker](#get_picker)() |
+| 0.4.0 | `PopupPanel` | [get_popup](#get_popup)() |
 
 ## Signals
 

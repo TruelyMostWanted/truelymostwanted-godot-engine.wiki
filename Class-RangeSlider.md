@@ -98,20 +98,20 @@ private void OnSliderValuesChanged(double lower, double upper)
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `float` | [custom_arrow_step](#custom_arrow_step) | `0.0` |
-| `bool` | [editable](#editable) | `true` |
-| `bool` | [scrollable](#scrollable) | `true` |
-| `int` | [tick_count](#tick_count) | `0` |
-| `bool` | [ticks_on_borders](#ticks_on_borders) | `false` |
-| `Slider.TickPosition` | [ticks_position](#ticks_position) | `0` |
+| 0.4.0 | `float` | [custom_arrow_step](#custom_arrow_step) = `0.0` |
+| 0.4.0 | `bool` | [editable](#editable) = `true` |
+| 0.4.0 | `bool` | [scrollable](#scrollable) = `true` |
+| 0.4.0 | `int` | [tick_count](#tick_count) = `0` |
+| 0.4.0 | `bool` | [ticks_on_borders](#ticks_on_borders) = `false` |
+| 0.4.0 | `Slider.TickPosition` | [ticks_position](#ticks_position) = `0` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `bool` | [is_dragging](#is_dragging)() const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `bool` | [is_dragging](#is_dragging)() const |
 
 ## Signals
 
@@ -127,23 +127,23 @@ Emitted when the player presses a handle, the part between them or the track, be
 
 ## Theme Properties
 
-| Type | Name | Default | Description |
+| Version | Type | Name | Description |
 |---|---|---|---|
-| `int` | center_grabber | `0` | As in `Slider`: with `1`, the middle of a handle reaches the end of the track. |
-| `int` | grab_area_size | `24` | Width and height in pixels of the area in which a press takes a handle, at least as large as its icon. The slider is at least that high, or that wide when it stands. Use 44 for touch. A negative number counts as 0. |
-| `int` | grabber_max_size | `0` | As in `Slider`: largest size of a handle, `0` means no limit. |
-| `int` | grabber_offset | `0` | As in `Slider`: moves the handles across the track. |
-| `int` | tick_max_size | `0` | As in `Slider`: largest size of a tick, `0` means no limit. |
-| `int` | tick_offset | `0` | As in `Slider`: moves the ticks across the track. |
-| `Texture2D` | grabber | | A handle. |
-| `Texture2D` | grabber_disabled | | A handle when `editable` is `false`. |
-| `Texture2D` | grabber_highlight | | The handle under the pointer, dragged or with the focus. |
-| `Texture2D` | tick | | A tick. |
-| `AudioStream` | drag_ended_sound, drag_started_sound, focus_sound, value_change_rejected_sound, value_changed_sound | | As in `Slider`. |
-| `StyleBox` | focus | | The frame around the handle that the keys move. Not in `Slider`. |
-| `StyleBox` | grabber_area | | The part between the handles. |
-| `StyleBox` | grabber_area_highlight | | The part between the handles, under the pointer or dragged. |
-| `StyleBox` | slider | | The track. |
+| 0.4.0 | `int` | center_grabber = `0` | As in `Slider`: with `1`, the middle of a handle reaches the end of the track. |
+| 0.4.0 | `int` | grab_area_size = `24` | Width and height in pixels of the area in which a press takes a handle, at least as large as its icon. The slider is at least that high, or that wide when it stands. Use 44 for touch. A negative number counts as 0. |
+| 0.4.0 | `int` | grabber_max_size = `0` | As in `Slider`: largest size of a handle, `0` means no limit. |
+| 0.4.0 | `int` | grabber_offset = `0` | As in `Slider`: moves the handles across the track. |
+| 0.4.0 | `int` | tick_max_size = `0` | As in `Slider`: largest size of a tick, `0` means no limit. |
+| 0.4.0 | `int` | tick_offset = `0` | As in `Slider`: moves the ticks across the track. |
+| 0.4.0 | `Texture2D` | grabber | A handle. |
+| 0.4.0 | `Texture2D` | grabber_disabled | A handle when `editable` is `false`. |
+| 0.4.0 | `Texture2D` | grabber_highlight | The handle under the pointer, dragged or with the focus. |
+| 0.4.0 | `Texture2D` | tick | A tick. |
+| 0.4.0 | `AudioStream` | drag_ended_sound, drag_started_sound, focus_sound, value_change_rejected_sound, value_changed_sound | As in `Slider`. |
+| 0.4.0 | `StyleBox` | focus | The frame around the handle that the keys move. Not in `Slider`. |
+| 0.4.0 | `StyleBox` | grabber_area | The part between the handles. |
+| 0.4.0 | `StyleBox` | grabber_area_highlight | The part between the handles, under the pointer or dragged. |
+| 0.4.0 | `StyleBox` | slider | The track. |
 
 If no theme has an item for `HRangeSlider`, the one of `HSlider` is used, and for `VRangeSlider` the one of `VSlider`. So the slider fits a game that has styled only its normal sliders. `focus` and `grab_area_size` have their own defaults.
 

@@ -97,16 +97,16 @@ private void OnRuleChanged(ResponsiveRule rule)
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `Array[ResponsiveRule]` | [rules](#rules) | `[]` |
+| 0.4.0 | `Array[ResponsiveRule]` | [rules](#rules) = `[]` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `ResponsiveRule` | [find_rule](#find_rule)(width: `int`, aspect_ratio: `float`) const |
-| `ResponsiveRule` | [get_active_rule](#get_active_rule)() const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `ResponsiveRule` | [find_rule](#find_rule)(width: `int`, aspect_ratio: `float`) const |
+| 0.4.0 | `ResponsiveRule` | [get_active_rule](#get_active_rule)() const |
 
 ## Signals
 

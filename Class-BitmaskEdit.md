@@ -108,28 +108,28 @@ private void OnTargetsValueChanged(long value)
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `int` | [bit_count](#bit_count) | `32` |
-| `PackedStringArray` | [bit_names](#bit_names) | `PackedStringArray()` |
-| `int` | [columns](#columns) | `8` |
-| `bool` | [editable](#editable) | `true` |
-| `int` | [high_value](#high_value) | `0` |
-| `String` | [names_setting](#names_setting) | `""` |
-| `bool` | [names_visible](#names_visible) | `false` |
-| `bool` | [unnamed_bits_visible](#unnamed_bits_visible) | `true` |
-| `int` | [value](#value) | `0` |
+| 0.4.0 | `int` | [bit_count](#bit_count) = `32` |
+| 0.4.0 | `PackedStringArray` | [bit_names](#bit_names) = `PackedStringArray()` |
+| 0.4.0 | `int` | [columns](#columns) = `8` |
+| 0.4.0 | `bool` | [editable](#editable) = `true` |
+| 0.4.0 | `int` | [high_value](#high_value) = `0` |
+| 0.4.0 | `String` | [names_setting](#names_setting) = `""` |
+| 0.4.0 | `bool` | [names_visible](#names_visible) = `false` |
+| 0.4.0 | `bool` | [unnamed_bits_visible](#unnamed_bits_visible) = `true` |
+| 0.4.0 | `int` | [value](#value) = `0` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `String` | [get_bit_name](#get_bit_name)(bit_number: `int`) const |
-| `bool` | [get_bit_value](#get_bit_value)(bit_number: `int`) const |
-| `bool` | [is_bit_mixed](#is_bit_mixed)(bit_number: `int`) const |
-| `void` | [set_bit_mixed](#set_bit_mixed)(bit_number: `int`, mixed: `bool`) |
-| `void` | [set_bit_value](#set_bit_value)(bit_number: `int`, value: `bool`) |
-| `void` | [show_values](#show_values)(values: `PackedInt64Array`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `String` | [get_bit_name](#get_bit_name)(bit_number: `int`) const |
+| 0.4.0 | `bool` | [get_bit_value](#get_bit_value)(bit_number: `int`) const |
+| 0.4.0 | `bool` | [is_bit_mixed](#is_bit_mixed)(bit_number: `int`) const |
+| 0.4.0 | `void` | [set_bit_mixed](#set_bit_mixed)(bit_number: `int`, mixed: `bool`) |
+| 0.4.0 | `void` | [set_bit_value](#set_bit_value)(bit_number: `int`, value: `bool`) |
+| 0.4.0 | `void` | [show_values](#show_values)(values: `PackedInt64Array`) |
 
 ## Signals
 
@@ -143,17 +143,17 @@ Emitted each time the player switches a bit, also one above 64. `value` holds bi
 
 ## Theme Properties
 
-| Type | Name | Default | Description |
+| Version | Type | Name | Description |
 |---|---|---|---|
-| `int` | cell_height | `32` | Minimum height of a cell in pixels, and minimum width of a number cell. Use 44 for touch. A negative number counts as 0. |
-| `int` | h_separation | `4` | Space between two cells in a row. A negative number counts as 0. |
-| `int` | v_separation | `4` | Space between two rows. A negative number counts as 0. |
-| `int` | name_max_width | `200` | Widest name in pixels before it is cut. If the control is wider than it has to be, the cells share the room and show more. A negative number counts as 0. |
-| `Color` | font_color, font_hover_color, font_on_color, font_disabled_color | as in `Button` | Text of a cell: off, under the mouse, on, read-only. |
-| `Font` | font | project font | Font of numbers and names. |
-| `int` | font_size | project size | Size of numbers and names. |
-| `Texture2D` | checked, unchecked, indeterminate, each also with `_disabled` | as in `PopupMenu` | Icon in front of a name. `indeterminate` is the mixed state. |
-| `StyleBox` | off, hover, on, mixed, disabled, on_disabled, focus | as in `Button` | Background of a number cell. `focus` is the frame of the current cell in both looks. |
+| 0.4.0 | `int` | cell_height = `32` | Minimum height of a cell in pixels, and minimum width of a number cell. Use 44 for touch. A negative number counts as 0. |
+| 0.4.0 | `int` | h_separation = `4` | Space between two cells in a row. A negative number counts as 0. |
+| 0.4.0 | `int` | v_separation = `4` | Space between two rows. A negative number counts as 0. |
+| 0.4.0 | `int` | name_max_width = `200` | Widest name in pixels before it is cut. If the control is wider than it has to be, the cells share the room and show more. A negative number counts as 0. |
+| 0.4.0 | `Color` | font_color, font_hover_color, font_on_color, font_disabled_color = as in `Button` | Text of a cell: off, under the mouse, on, read-only. |
+| 0.4.0 | `Font` | font = project font | Font of numbers and names. |
+| 0.4.0 | `int` | font_size = project size | Size of numbers and names. |
+| 0.4.0 | `Texture2D` | checked, unchecked, indeterminate, each also with `_disabled` = as in `PopupMenu` | Icon in front of a name. `indeterminate` is the mixed state. |
+| 0.4.0 | `StyleBox` | off, hover, on, mixed, disabled, on_disabled, focus = as in `Button` | Background of a number cell. `focus` is the frame of the current cell in both looks. |
 
 ## Property Descriptions
 

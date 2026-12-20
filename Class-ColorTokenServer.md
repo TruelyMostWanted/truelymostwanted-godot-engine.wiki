@@ -113,26 +113,26 @@ void fragment() {
 
 ## Project Settings
 
-| Type | Name | Default | Description |
+| Version | Type | Name | Description |
 |---|---|---|---|
-| `String` | `gui/colors/tokens` | `""` | Path of the `ColorTokens` resource. If the file is missing or is something else, an error names it and the common names keep their default colors. |
-| `int` | `gui/colors/default_mode` | `0` | **System**, **Light** or **Dark**: the [mode](#mode) at the start. |
+| 0.4.0 | `String` | `gui/colors/tokens` = `""` | Path of the `ColorTokens` resource. If the file is missing or is something else, an error names it and the common names keep their default colors. |
+| 0.4.0 | `int` | `gui/colors/default_mode` = `0` | **System**, **Light** or **Dark**: the [mode](#mode) at the start. |
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `Mode` | [mode](#mode) | `MODE_SYSTEM` |
-| `ColorTokens` | [tokens](#tokens) | `null` |
+| 0.4.0 | `Mode` | [mode](#mode) = `MODE_SYSTEM` |
+| 0.4.0 | `ColorTokens` | [tokens](#tokens) = `null` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Appearance` | [get_appearance](#get_appearance)() const |
-| `Color` | [get_color](#get_color)(token: `StringName`, default: `Color` = `Color(1, 0, 1, 1)`) const |
-| `PackedStringArray` | [get_token_names](#get_token_names)() const |
-| `bool` | [is_dark](#is_dark)() const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.4.0 | `Appearance` | [get_appearance](#get_appearance)() const |
+| 0.4.0 | `Color` | [get_color](#get_color)(token: `StringName`, default: `Color` = `Color(1, 0, 1, 1)`) const |
+| 0.4.0 | `PackedStringArray` | [get_token_names](#get_token_names)() const |
+| 0.4.0 | `bool` | [is_dark](#is_dark)() const |
 
 ## Signals
 
@@ -146,12 +146,12 @@ Emitted at the end of a frame in which at least one color changed: by [mode](#mo
 
 In C#: `ColorTokenServer.ModeEnum`, because the property has the same name.
 
-| Constant | Value | Description |
-|---|---|---|
-| `MODE_SYSTEM` | 0 | As the system or browser |
-| `MODE_LIGHT` | 1 | Always light |
-| `MODE_DARK` | 2 | Always dark |
-| `MODE_MAX` | 3 | Number of modes |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.4.0 | `MODE_SYSTEM` | 0 | As the system or browser |
+| 0.4.0 | `MODE_LIGHT` | 1 | Always light |
+| 0.4.0 | `MODE_DARK` | 2 | Always dark |
+| 0.4.0 | `MODE_MAX` | 3 | Number of modes |
 
 ## Property Descriptions
 

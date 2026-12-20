@@ -69,20 +69,20 @@ public override void _Ready()
 
 ## Properties
 
-| Type | Name | Default |
+| Version | Type | Name |
 |---|---|---|
-| `Chart` | [chart](#chart) | `null` |
-| `bool` | [vertical](#vertical) | `false` |
+| 0.4.0 | `Chart` | [chart](#chart) = `null` |
+| 0.4.0 | `bool` | [vertical](#vertical) = `false` |
 
 ## Theme Properties
 
-| Type | Name | Default | Description |
+| Version | Type | Name | Description |
 |---|---|---|---|
-| `Color` | font_color | as token `text` | The titles. Token of [#938](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/938): `text`. |
-| `Font` | font | project font | Font of the titles. |
-| `int` | font_size | project size | Size of the titles. |
-| `int` | h_separation | `20` | Space between two entries next to each other. A negative number counts as 0. |
-| `int` | v_separation | `4` | Space between two entries below each other. A negative number counts as 0. |
+| 0.4.0 | `Color` | font_color = as token `text` | The titles. Token of [#938](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/938): `text`. |
+| 0.4.0 | `Font` | font = project font | Font of the titles. |
+| 0.4.0 | `int` | font_size = project size | Size of the titles. |
+| 0.4.0 | `int` | h_separation = `20` | Space between two entries next to each other. A negative number counts as 0. |
+| 0.4.0 | `int` | v_separation = `4` | Space between two entries below each other. A negative number counts as 0. |
 
 ## Property Descriptions
 
