@@ -171,7 +171,7 @@ Whether the player also draws itself.
 |---|---|
 | `get_video_texture()` | Still gives the own texture of the player, which is a new one for every film. |
 | `hide()` | A hidden player still plays, and writes into its texture. |
-| Scenes without `target_texture` | Nothing changes, neither the look nor the saved file. |
+| Scenes without `target_texture` | Nothing changes, neither the look nor the saved file. The only exception: a `.webm` film keeps its last picture at the end, as `.ogv` does already. |
 
 ### In the editor
 
