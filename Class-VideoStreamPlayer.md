@@ -31,7 +31,8 @@ A control used for video playback.
 &emsp;6.7\. [Platforms](#platforms)<br>
 &emsp;6.8\. [Decisions](#decisions)<br>
 &emsp;6.9\. [Transitions](#transitions)<br>
-&emsp;6.10\. [Playlists](#playlists)
+&emsp;6.10\. [Playlists](#playlists)<br>
+&emsp;6.11\. [Video commands](#video-commands)
 <!-- /toc -->
 
 ## Description
@@ -423,3 +424,79 @@ introPlayer.FinishTrack(); // As at the end of the film.
 | Why these names? | The three that go to another film begin with `play_`, so completion shows them together. The same names as at the audio players. (decided by the agent, 2026-12-20) |
 | Why does `play_next_track()` end the list after the last film, when `loop` is off? | The list is over then, as at its normal end. So one key skips the whole intro and opens the menu. (decided by the agent, 2026-12-20) |
 | Why does `play_previous_track()` stop at the first film, when `loop` is off? | There is nothing before it, and nobody should lose the intro by pressing back too often. (decided by the agent, 2026-12-20) |
+
+### Video commands
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#1602](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/#1602)
+
+The player runs a [VideoCommand](Class-VideoCommand), or a whole [VideoCommands](Class-VideoCommands) list, as data. A TV remote, a cutscene track of an `AnimationPlayer` or a modder's file can so play, skip and fade films without a script of their own. The calls are named as on the audio players. Guide: [Video commands](Video-Commands).
+
+- **Does:** runs a command with the calls it stands for, and moves `volume_db` over a time for "Set Volume".
+- **Does not:** describe or store commands (that is [VideoCommand](Class-VideoCommand) and [VideoCommands](Class-VideoCommands)), or go through a playlist (that are the calls of [Playlists](#playlists)).
+- **Data model:** [#1608](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/#1608), `VideoVolumeMove`
+
+| Return | Signature |
+|---|---|
+| `Error` | execute(command: `VideoCommand`) |
+| `Error` | execute_commands(commands: `VideoCommands`) |
+
+`Error` **execute**(command: `VideoCommand`)
+
+Runs `command` on this player at once and returns `OK`, or an error; on an error nothing changes, and one message names the reason. Each command is the call of the table:
+
+| Command | Runs | Error when |
+|---|---|---|
+| Play | `stream = load(stream_path)` if not empty, `play()`, then `stream_position = position` | the path is no film: `ERR_FILE_NOT_FOUND`; no stream at all: `ERR_UNCONFIGURED` |
+| Stop, Pause, Resume | `stop()`, `paused = true`, `paused = false` | never |
+| Toggle | `stop()` if it plays or is paused, else as Play | as Play |
+| Play Track | `play_track(track_index)` | no playlist: `ERR_UNAVAILABLE`; index outside: `ERR_INVALID_PARAMETER` |
+| Play Next, Play Previous | `play_next_track()`, `play_previous_track()` | no playlist: `ERR_UNAVAILABLE` |
+| Restart Track, Finish Track | `restart_track()`, `finish_track()` | no playlist: `ERR_UNAVAILABLE` |
+| Set Volume | moves `volume_db` to the value in `fade_time` seconds | never |
+| Set Speed | `speed_scale = speed_scale` of the command | 0 or less: `ERR_INVALID_PARAMETER` |
+| Seek | `stream_position = position` | nothing plays: `ERR_UNCONFIGURED` |
+| Transition To | `transition_to(load(stream_path), load(transition_path) or null)` | empty or bad `stream_path`, bad `transition_path`: `ERR_FILE_NOT_FOUND` |
+
+- **Set Volume:** the move starts where the volume stands now, also during another move, and ends exactly at the value. It steps every frame, without a click. It follows `process_mode`, as a `Tween`: in a pause it waits, unless the player runs in a pause. While no move runs, the player does no work for it. Setting `volume_db` by hand ends the move.
+- **Not in the tree:** every command gives `ERR_UNCONFIGURED` and changes nothing, as `play()`. A player that leaves the tree during a move ends the move.
+- **Paused player:** the playlist commands work as their calls: the new film shows its first picture and stays paused.
+- **Messages,** for example: "'Play Next' needs a VideoStreamPlaylist as stream of the player 'TV'.", "'Transition To' cannot load 'res://films/credit.webm'. The film goes on.", "'Set Speed' needs a speed above 0, got 0."
+
+On invalid input: `null` or a `command` value outside the enum gives `ERR_INVALID_PARAMETER` and changes nothing.
+
+`Error` **execute_commands**(commands: `VideoCommands`)
+
+Runs every command of the list in its order, at once, with `execute()`. If one fails, the others still run; it returns the first error, or `OK`. Two playlist commands in a row go two films, as two calls. On invalid input: `null` gives `ERR_INVALID_PARAMETER`; a `null` entry gives an error and is passed over.
+
+**GDScript**
+```gdscript
+@export var scene_end: VideoCommands # voice_down, then to_credits
+
+func _on_end() -> void:
+	var error := $Film.execute_commands(scene_end)
+	if error != OK:
+		push_warning("The cutscene ended with %s." % error_string(error))
+```
+
+**C#**
+```csharp
+[Export] public VideoCommands SceneEnd { get; set; }
+
+private void OnEnd()
+{
+    var film = GetNode<VideoStreamPlayer>(path: "Film");
+    Error error = film.ExecuteCommands(commands: SceneEnd);
+    if (error != Error.Ok)
+        GD.PushWarning(message: $"The cutscene ended with {error}.");
+}
+```
+
+| Question | Decision |
+|---|---|
+| Why `execute()` and not `run_command()`? | The audio players and both audio servers say `execute()`; `run()` of `CommandServer` takes text lines. (decided by the agent, 2026-12-20) |
+| Why no `VideoStreamPlayerServer`? | A game has one to three film players, each with a decoder, and reaches them by node. A server can come later; the calls stay. (decided by the agent, 2026-12-20) |
+| Why does a list run at once and not one after the other in time? | As on the audio players. Timing belongs to the `AnimationPlayer` or a `Timer`. (decided by the agent, 2026-12-20) |
+| Why does Set Volume not fade the picture? | The picture is the job of `modulate` or a [transition](#transitions). (decided by the agent, 2026-12-20) |
