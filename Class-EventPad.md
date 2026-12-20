@@ -38,6 +38,7 @@ Use an `EventPad` if several objects should react to one press and the pad shoul
 - **Order with `toggle_mode` off:** `_pressed()` of your own script, the events, the signal `pressed`.
 - **Order with `toggle_mode` on:** `_toggled()` of your own script, the events, the signal `toggled`. Then `_pressed()` and the signal `pressed`.
 - **Several events:** they go out from top to bottom, each one to all its listeners before the next.
+- **Look:** box, tint and text color come from [Pad](Class-Pad#theme-properties). A `panel` that a theme sets for `Pad` holds here too.
 - **By script:** `press()` presses the pad. `button_pressed` switches it with its events, `set_pressed_no_signal()` without them.
 
 What happens if something is wrong. The other events of the pad still go out in each case:
