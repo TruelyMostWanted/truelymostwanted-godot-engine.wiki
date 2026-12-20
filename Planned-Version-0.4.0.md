@@ -33,8 +33,9 @@ After [Version 0.3.3](Whats-New-0.3.3)
 &emsp;4.5\. [Add a mute button node for games](#add-a-mute-button-node-for-games)<br>
 &emsp;4.6\. [Add a `Pad` base class and `AudioStreamPad` for soundboards](#add-a-pad-base-class-and-audiostreampad-for-soundboards)<br>
 &emsp;4.7\. [Add a `CallablePad` that calls functions](#add-a-callablepad-that-calls-functions)<br>
-&emsp;4.8\. [Add playback of `.mid` files](#add-playback-of-mid-files)<br>
-&emsp;4.9\. [Add MIDI output to devices](#add-midi-output-to-devices)<br>
+&emsp;4.8\. [Add an `EventPad` that sends events](#add-an-eventpad-that-sends-events)<br>
+&emsp;4.9\. [Add playback of `.mid` files](#add-playback-of-mid-files)<br>
+&emsp;4.10\. [Add MIDI output to devices](#add-midi-output-to-devices)<br>
 5\. [Images and video](#images-and-video)<br>
 &emsp;5.1\. [Stream a video into a `DrawableTexture2D`](#stream-a-video-into-a-drawabletexture2d)<br>
 &emsp;5.2\. [Add support for animated PNG (APNG) and GIF](#add-support-for-animated-png-apng-and-gif)<br>
@@ -50,7 +51,7 @@ After [Version 0.3.3](Whats-New-0.3.3)
 9\. [Physics (2D and 3D)](#physics-2d-and-3d)<br>
 &emsp;9.1\. [Merge static 2D colliders into chunks for faster physics](#merge-static-2d-colliders-into-chunks-for-faster-physics)<br>
 &emsp;9.2\. [Increase collision layers from 32 to 64](#increase-collision-layers-from-32-to-64)<br>
-&emsp;9.3\. [Add `CollisionRegion2D` and `CollisionRegion3D` for merged static colliders](#add-collisionregion2d-and-collisionregion3d-for-merged-static-colliders)<br>
+&emsp;9.3\. [Add `CollisionRegion3D` for merged static colliders](#add-collisionregion3d-for-merged-static-colliders)<br>
 10\. [Rendering (2D and 3D)](#rendering-2d-and-3d)<br>
 &emsp;10.1\. [Send many draw commands to the GPU as one batch](#send-many-draw-commands-to-the-gpu-as-one-batch)<br>
 &emsp;10.2\. [Add `TexturePath2D` and `TexturePath3D` for a texture band along a path](#add-texturepath2d-and-texturepath3d-for-a-texture-band-along-a-path)<br>
@@ -240,9 +241,15 @@ Idea, concept open. A `Pad` is a button that maps a press to something. `AudioSt
 
 ### Add a `CallablePad` that calls functions
 
-Idea, concept open. A `CallablePad` triggers functions when pressed, like a Stream Deck inside the engine.
+Idea, concept open. A `CallablePad` triggers functions when pressed, like a Stream Deck inside the engine. The calls come from a `NamedCalls` file, which exists already.
 
 - Issue: [#955](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/955)
+
+### Add an `EventPad` that sends events
+
+Idea, concept open. An `EventPad` sends one or more events through `EventServer` when pressed. The pad "Dragon" sends `dragon/appears`, and the roar and the spawner listen to it.
+
+- Issue: [#1239](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1239)
 
 ### Add playback of `.mid` files
 
@@ -367,9 +374,9 @@ The idea was: collision layers and masks with 64 bits instead of 32, with 64 nam
 
 - Issue: [#945](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/945)
 
-### Add `CollisionRegion2D` and `CollisionRegion3D` for merged static colliders
+### Add `CollisionRegion3D` for merged static colliders
 
-Idea, concept open. A region node that merges the static colliders inside it into one collider, as an explicit node next to the automatic chunks of [`CollisionChunk2D`](#merge-static-2d-colliders-into-chunks-for-faster-physics).
+Idea, concept open. A region node that merges the static 3D colliders inside it into one collider. In 2D, [`CollisionChunk2D`](#merge-static-2d-colliders-into-chunks-for-faster-physics) does that.
 
 - Issue: [#961](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/961)
 
