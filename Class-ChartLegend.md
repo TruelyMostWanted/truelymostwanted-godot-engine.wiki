@@ -4,7 +4,7 @@
 
 **Inherits:** [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)
 
-A control that shows which line of a chart is which.
+A control that shows which line or bar of a chart is which.
 
 <!-- toc -->
 **Contents**
@@ -22,16 +22,18 @@ A control that shows which line of a chart is which.
 
 ## Responsibility
 
-- **Does:** shows line, marker and title of every series of one chart.
-- **Does not:** choose the colors (that is [LineChart](Class-LineChart)), hold the titles ([ChartSeries](Class-ChartSeries)), or show and hide lines.
+- **Does:** shows sign and title of every series of one chart.
+- **Does not:** choose the colors (that is [Chart](Class-Chart)), hold the titles ([ChartSeries](Class-ChartSeries)), or show and hide series.
 - **Used by:** game menus next to a chart.
 - **Data model:** [#1298](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1298), model `ChartLegend`
 
 ## Description
 
-Put a `ChartLegend` anywhere in the same menu and set its [chart](#chart). It follows every change: a new line, another title, another color.
+Put a `ChartLegend` anywhere in the same menu and set its [chart](#chart). It works with every kind of chart and follows every change: a new series, another title, another color.
 
 - **Entries:** one per series with a title, in the order of `series`.
+- **Sign:** as in the chart: a line with a marker for a [LineChart](Class-LineChart), a filled square with a marker for a [BarChart](Class-BarChart).
+- **Corner:** where the axes of the chart start changes nothing here.
 - **Size:** the control is at least as large as its entries. It takes no focus and no clicks.
 - **Screen reader:** skips it, because the chart already reads the titles.
 - **Languages:** titles go through the translations of the game. In languages written from right to left, the entries run that way too.
@@ -40,7 +42,7 @@ Like every control in the scene tree, use it only on the main thread. From anoth
 
 **GDScript**
 ```gdscript
-@onready var chart: LineChart = $MoneyChart
+@onready var chart: Chart = $MoneyChart
 @onready var legend: ChartLegend = $Legend
 
 func _ready() -> void:
@@ -53,7 +55,7 @@ func _ready() -> void:
 public override void _Ready()
 {
     var legend = GetNode<ChartLegend>(path: "Legend");
-    legend.Chart = GetNode<LineChart>(path: "MoneyChart");
+    legend.Chart = GetNode<Chart>(path: "MoneyChart");
     legend.Vertical = true;
 }
 ```
@@ -66,7 +68,7 @@ public override void _Ready()
 
 | Type | Name | Default |
 |---|---|---|
-| `LineChart` | [chart](#chart) | `null` |
+| `Chart` | [chart](#chart) | `null` |
 | `bool` | [vertical](#vertical) | `false` |
 
 ## Theme Properties
@@ -82,11 +84,11 @@ public override void _Ready()
 ## Property Descriptions
 
 ### chart
-`LineChart` **chart** = `null`
-- `void set_chart(value: LineChart)`
-- `LineChart get_chart()`
+`Chart` **chart** = `null`
+- `void set_chart(value: Chart)`
+- `Chart get_chart()`
 
-The chart to explain, also a [LineChartEdit](Class-LineChartEdit). On invalid input: with `null`, or after the chart has been deleted, the legend is empty, and the scene dock shows a warning.
+The chart to explain, of any kind. On invalid input: with `null`, or after the chart has been deleted, the legend is empty, and the scene dock shows a warning.
 
 ### vertical
 `bool` **vertical** = `false`
@@ -100,4 +102,4 @@ If `true`, the entries stand below each other, otherwise next to each other. Ent
 | Question | Decision | Example |
 |---|---|---|
 | Why an own control? | You place it where the menu has room, or leave it out. (decided by the agent, 2026-12-20) | Below the chart on a phone, beside it on a screen. |
-| What if a line has no title? | It has no entry. A helper line needs none. (decided by the agent, 2026-12-20) | `target.title = ""` |
+| What if a series has no title? | It has no entry. A helper line needs none. (decided by the agent, 2026-12-20) | `target.title = ""` |

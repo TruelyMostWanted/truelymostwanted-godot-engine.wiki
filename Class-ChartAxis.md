@@ -31,18 +31,19 @@ The settings of one axis of a chart: range, grid and labels.
 ## Responsibility
 
 - **Does:** holds what one axis shows: its range, its steps and the text of its labels.
-- **Does not:** calculate the range or draw (that is [LineChart](Class-LineChart)), or hold data ([ChartSeries](Class-ChartSeries)).
-- **Used by:** [LineChart](Class-LineChart), [LineChartEdit](Class-LineChartEdit).
+- **Does not:** calculate the range or draw (that is [Chart](Class-Chart)), or hold data ([ChartSeries](Class-ChartSeries)).
+- **Used by:** [Chart](Class-Chart) and its kinds.
 - **Data model:** [#1298](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1298), model `ChartAxis`
 
 ## Description
 
-Every [LineChart](Class-LineChart) has two of them, `x_axis` and `y_axis`. You only change what you need.
+Every [Chart](Class-Chart) has two of them, `x_axis` and `y_axis`. You only change what you need.
 
 - **Range:** both ends follow the data until you turn [auto_min](#auto_min) or [auto_max](#auto_max) off. For money, a fixed lower end of 0 and an automatic upper end fit well.
 - **Wrong range:** if `min_value` is not below `max_value`, the chart uses the automatic range and the scene dock shows a warning.
 - **Unit:** [prefix](#prefix) and [suffix](#suffix) stand at every label, as in `SpinBox`.
-- **Own text:** [label_callback](#label_callback) writes a time or a date. Set it in a script, a scene cannot save it.
+- **Own text:** [label_callback](#label_callback) writes a time, a date or a name under a bar. Set it in a script, a scene cannot save it.
+- **Direction:** an axis does not know it. Where it starts is the [corner](Class-Chart#coordinate_anchor) of the chart.
 - **Shared:** two charts may use the same axis. Each calculates its own range.
 
 You can fill a resource on another thread as long as no chart shows it yet. After that, use the main thread. It works the same on all platforms and on the web.
@@ -101,7 +102,7 @@ If `true`, the upper end follows the data, and the inspector hides [max_value](#
 - `void set_auto_min(value: bool)`
 - `bool is_auto_min()`
 
-If `true`, the lower end follows the data, and the inspector hides [min_value](#min_value). No input is invalid.
+If `true`, the lower end follows the data, and the inspector hides [min_value](#min_value). In a [BarChart](Class-BarChart), 0 is always part of an automatic range. No input is invalid.
 
 ### grid_visible
 `bool` **grid_visible** = `true`
@@ -157,7 +158,7 @@ Text after every number, such as `" G"`. Write the space yourself. No input is i
 - `void set_tick_step(value: float)`
 - `float get_tick_step()`
 
-Distance between two labels, such as `30` for half minutes. `0` finds a round step. If the labels do not fit, only every second, fifth or tenth one is shown. On invalid input: a negative number, `NAN` or `INF` gives an error in the console and changes nothing.
+Distance between two labels, such as `30` for half minutes. `0` finds a round step, or takes the places of the bars in a [BarChart](Class-BarChart). If the labels do not fit, only every second, fifth or tenth one is shown. On invalid input: a negative number, `NAN` or `INF` gives an error in the console and changes nothing.
 
 ### title
 `String` **title** = `""`

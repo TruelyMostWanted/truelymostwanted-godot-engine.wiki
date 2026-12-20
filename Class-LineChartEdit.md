@@ -44,11 +44,11 @@ A line chart in which the player adds, moves and deletes points.
 
 ## Description
 
-Use `LineChartEdit` where a player shapes data, such as the number of enemies per wave. It has everything of [LineChart](Class-LineChart). The sketches are in the mockup of [#937](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/937).
+Use `LineChartEdit` where a player shapes data, such as the number of enemies per wave. It has everything of [LineChart](Class-LineChart), also the corner in which the axes start. The sketches are in the mockup [#1297](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1297).
 
 - **Mouse:** a click chooses a point, dragging moves it, a double click on a free place adds one, a right click deletes one. A single click on a free place only ends the selection.
 - **Touch:** tap, drag and double tap do the same. Swiping beside a point scrolls the page. For deleting, give the player a button that calls [remove_selected_point](#remove_selected_point).
-- **Keyboard:** left and right choose a point. Enter picks it up, arrows move it, Enter lets go. Insert adds a point after it, Delete removes it. Up, down and Tab go to the next control.
+- **Keyboard:** left and right choose the next point on that side. Enter picks it up, arrows move it where they point, Enter lets go. This is the same from every corner: with a corner at the top, up makes the value smaller. Insert adds a point after it, Delete removes it. Up, down and Tab go to the next control.
 - **Gamepad:** directions choose, A picks up and lets go, B puts back. Add and delete are buttons of your game.
 - **Taking back:** Escape during a move puts the point back.
 - **Steps of the arrow keys:** [x_snap](#x_snap) and [value_snap](#value_snap). Without them, a fiftieth of the range.
@@ -193,7 +193,7 @@ Step of x while the player moves or adds a point. `0` means no steps. If the nex
 ### add_point_after_selected
 `void` **add_point_after_selected**()
 
-Adds a point on the line, halfway to the next one, and selects it. After the last point, it is halfway to the right edge, or halfway back if there is no room. For a button in your game: it counts as a change by the player and emits the signals. On invalid input: if no point is selected, or the player may not add one, nothing happens, without an error.
+Adds a point on the line, halfway to the next one, and selects it. After the last point, it is halfway to the end of the x axis, or halfway back if there is no room. For a button in your game: it counts as a change by the player and emits the signals. On invalid input: if no point is selected, or the player may not add one, nothing happens, without an error.
 
 ### get_selected_point
 `int` **get_selected_point**() const
@@ -217,4 +217,5 @@ Selects a point of the edited series. `NO_POINT` ends the selection. Emits no si
 | Why an own control? | A chart that only shows has no focus, no signals and no settings for editing. (decided by the agent, 2026-12-20) | `LineChart` for the result, `LineChartEdit` for the level editor. |
 | Why three signals for a change? | Undo needs the moment before, a preview every step, saving the end. (decided by the agent, 2026-12-20) | `edit_started`: keep `values`. `edit_ended(true)`: save. |
 | Do the two methods for buttons emit signals? | Yes. The player has pressed the button, and one function handles every change. (decided by the agent, 2026-12-20) | `add_button.pressed.connect(chart.add_point_after_selected)` |
+| Why do arrow keys not follow the value? | A player looks at the screen, not at the axis. (decided by the agent, 2026-12-20) | Corner at the top: the up key moves the point up, 8 becomes 7. |
 | Can a point pass its neighbour? | No. Its place in the list stays the same during a move. (decided by the agent, 2026-12-20) | Wave 5 never becomes wave 6. |

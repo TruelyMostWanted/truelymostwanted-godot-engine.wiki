@@ -4,7 +4,7 @@
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 
-The data and the look of one line in a chart.
+The data and the look of one line or one row of bars in a chart.
 
 <!-- toc -->
 **Contents**
@@ -40,21 +40,21 @@ The data and the look of one line in a chart.
 
 ## Responsibility
 
-- **Does:** holds the points of one line, or a `Curve`, and how the line looks.
-- **Does not:** draw itself (that is [LineChart](Class-LineChart)), or set the range and the labels ([ChartAxis](Class-ChartAxis)).
-- **Used by:** [LineChart](Class-LineChart), [LineChartEdit](Class-LineChartEdit), [ChartLegend](Class-ChartLegend), your scripts.
+- **Does:** holds the points of one line or one row of bars, and how they look.
+- **Does not:** draw itself (that is [LineChart](Class-LineChart) and [BarChart](Class-BarChart)), or set the range and the labels ([ChartAxis](Class-ChartAxis)).
+- **Used by:** [Chart](Class-Chart) and its kinds, [ChartLegend](Class-ChartLegend), your scripts.
 - **Data model:** [#1298](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1298), model `ChartSeries`
 
 ## Description
 
-Make one `ChartSeries` per line and add it to a [LineChart](Class-LineChart). Every chart that shows it follows each change.
+Make one `ChartSeries` per line or row of bars and add it to a [LineChart](Class-LineChart) or a [BarChart](Class-BarChart). Every chart that shows it follows each change. The same series can be a line in one chart and bars in another.
 
 - **Points:** [values](#values) is enough for data with even steps. The points are then at 0, 1, 2 and so on. For uneven steps, [x_values](#x_values) says where each one is.
 - **Exact numbers:** 64 bits, as `float` in GDScript. Whole numbers up to 2^53 and times since 1970 stay exact.
 - **Order:** points are drawn in the order of x, also if the list is not sorted. The places you use in a script are always those of the list.
-- **Same x twice:** the line goes straight up or down there.
+- **Same x twice:** a line goes straight up or down there. Of two bars, the later one is drawn over the other.
 - **Gap:** a value that is `NAN` or `INF`.
-- **Curve:** if [curve](#curve) is set, it is drawn instead of the points.
+- **Only for lines:** [line_shape](#line_shape) and [curve](#curve). A [BarChart](Class-BarChart) does not use them. If `curve` is set, a [LineChart](Class-LineChart) draws it instead of the points.
 
 You can fill a resource on another thread as long as no chart shows it yet. After that, use the main thread. It works the same on all platforms and on the web.
 
@@ -123,8 +123,8 @@ GD.Print(anna.Sample(x: 5.5));    // 180
 
 | Constant | Value | Description |
 |---|---|---|
-| `MARKER_AUTOMATIC` | 0 | No marker if the chart has one line. With several lines, each one gets its own sign. |
-| `MARKER_NONE` | 1 | No marker. Lines then differ only by color. |
+| `MARKER_AUTOMATIC` | 0 | No marker if the chart has one series. With several, each one gets its own sign. |
+| `MARKER_NONE` | 1 | No marker. The series then differ only by color. |
 | `MARKER_CIRCLE` | 2 | A circle. |
 | `MARKER_SQUARE` | 3 | A square. |
 | `MARKER_TRIANGLE` | 4 | A triangle. |
@@ -138,35 +138,35 @@ GD.Print(anna.Sample(x: 5.5));    // 180
 - `void set_automatic_color(value: bool)`
 - `bool is_automatic_color()`
 
-If `true`, the chart gives the line a color of the theme. If you set [color](#color), it becomes `false` by itself. Setting it back to `true` makes `color` white again. No input is invalid.
+If `true`, the chart gives the series a color of the theme. If you set [color](#color), it becomes `false` by itself. Setting it back to `true` makes `color` white again. No input is invalid.
 
 ### color
 `Color` **color** = `Color(1, 1, 1, 1)`
 - `void set_color(value: Color)`
 - `Color get_color()`
 
-Own color of the line. Setting it turns [automatic_color](#automatic_color) off. The inspector shows it only then. No input is invalid.
+Own color of the line or bars. Setting it turns [automatic_color](#automatic_color) off. The inspector shows it only then. No input is invalid.
 
 ### curve
 `Curve` **curve** = `null`
 - `void set_curve(value: Curve)`
 - `Curve get_curve()`
 
-A [Curve](https://docs.godotengine.org/en/stable/classes/class_curve.html) to show instead of the points, with its own shape. The chart follows its changes. An automatic axis takes the range of the curve: `min_domain` to `max_domain` and `min_value` to `max_value`. The points stay in the series, but are not shown. No input is invalid: `null` shows the points again.
+A [Curve](https://docs.godotengine.org/en/stable/classes/class_curve.html) that a [LineChart](Class-LineChart) shows instead of the points, with its own shape. The chart follows its changes. An automatic axis takes the range of the curve: `min_domain` to `max_domain` and `min_value` to `max_value`. The points stay in the series, but are not shown. No input is invalid: `null` shows the points again.
 
 ### line_shape
 `LineShape` **line_shape** = `0`
 - `void set_line_shape(value: LineShape)`
 - `LineShape get_line_shape()`
 
-How the line goes from one point to the next. Not used for a [curve](#curve). On invalid input: an unknown number gives an error in the console and changes nothing.
+How a line goes from one point to the next. Not used for a [curve](#curve) and for bars. On invalid input: an unknown number gives an error in the console and changes nothing.
 
 ### marker
 `Marker` **marker** = `0`
 - `void set_marker(value: Marker)`
 - `Marker get_marker()`
 
-The sign at each point. Where points are closer than a marker, only some of them get one. On invalid input: an unknown number gives an error in the console and changes nothing.
+The sign at each point, or inside each bar near its end. Where points are closer than a marker, only some of them get one. A bar that is too small has none. On invalid input: an unknown number gives an error in the console and changes nothing.
 
 ### max_point_count
 `int` **max_point_count** = `0`
@@ -180,7 +180,7 @@ For live data: if there are more points, [add_value](#add_value) and [add_point]
 - `void set_title(value: String)`
 - `String get_title()`
 
-Name of the line in the legend and the tooltip. Without a title, the line is not in the legend. No input is invalid.
+Name of the series in the legend and the tooltip. Without a title, it is not in the legend. No input is invalid.
 
 ### values
 `PackedFloat64Array` **values** = `PackedFloat64Array()`
@@ -241,4 +241,4 @@ Changes a point by its place in the list. On invalid input: a place that does no
 | What does `add_value()` do after an old point has left? | It goes on counting. The labels stay right. (decided by the agent, 2026-12-20) | With a limit of 3, five values are at 2, 3 and 4. |
 | Why does the limit not cut a list I set? | A typing mistake in the inspector would delete data. (decided by the agent, 2026-12-20) | `max_point_count = 5`, then `50`: all points are still there. |
 | What does the curved line do at a peak? | It is flat there and does not go higher. (decided by the agent, 2026-12-20) | Money of 0 never looks like -5. |
-| How do lines differ for color-blind players? | By their markers, without any setting. (decided by the agent, 2026-12-20) | Anna has circles, Ben squares. |
+| How do series differ for color-blind players? | By their markers, without any setting. (decided by the agent, 2026-12-20) | Anna has circles, Ben squares. |
