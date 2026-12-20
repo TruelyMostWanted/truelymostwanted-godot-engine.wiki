@@ -1,43 +1,37 @@
 # Truely Godot Engine
 
-![Truely Godot Engine: Godot 4.8 with more built in, for GDScript, C# and C++](images/Home/banner.png)
+![Truely Godot Engine: Godot 4.8 with more built in, for GDScript, C# and C++](images/Home/banner.webp)
 
 Godot with the parts that many games build again and again: data files, loading screens, sound, settings, dialogues and more. It is a fork of [Godot](https://github.com/godotengine/godot), and every feature works from **GDScript**, **C#** and **C++ (GDExtension)**.
 
-<table>
-<tr>
-<td width="33%" align="center"><a href="https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/releases/latest"><img src="images/Home/button-download.png" alt="Download: Windows, Linux, macOS, Android, Web" width="100%"></a><br><a href="https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/releases/latest">Download</a></td>
-<td width="33%" align="center"><a href="Whats-New-0.3.3"><img src="images/Home/button-new-in-0.3.3.png" alt="New in 0.3.3: Data formats and three data docks" width="100%"></a><br><a href="Whats-New-0.3.3">New in 0.3.3</a></td>
-<td width="33%" align="center"><a href="Building"><img src="images/Home/button-build-it-yourself.png" alt="Build it yourself: From the source code, step by step" width="100%"></a><br><a href="Building">Build it yourself</a></td>
-</tr>
-</table>
+<p align="center">
+<a href="https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/releases/latest"><img src="images/Home/button-download.webp" alt="Download: Windows, Linux, macOS, Android, Web" width="290"></a>
+<a href="Whats-New-0.3.3"><img src="images/Home/button-new-in-0.3.3.webp" alt="New in 0.3.3: Data formats and docks for your data" width="290"></a>
+<a href="Building"><img src="images/Home/button-build-it-yourself.webp" alt="Build it yourself: From source code, one step at a time" width="290"></a>
+</p>
+
+<p align="center"><a href="https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/releases/latest">Download</a> · <a href="Whats-New-0.3.3">New in 0.3.3</a> · <a href="Building">Build it yourself</a></p>
 
 ## Topics
 
 Choose what you want to work on. Each topic opens a page with its guides.
 
-<table>
-<tr>
-<td width="33%" align="center"><a href="Topic-Paths-And-Files"><img src="images/Home/topic-paths-and-files.png" alt="Paths and Files: Prefixes, manifests, user values" width="100%"></a><br><a href="Topic-Paths-And-Files">Paths and Files</a></td>
-<td width="33%" align="center"><a href="Topic-Loading-And-Saving"><img src="images/Home/topic-loading-and-saving.png" alt="Loading and Saving: Progress, threads, packs" width="100%"></a><br><a href="Topic-Loading-And-Saving">Loading and Saving</a></td>
-<td width="33%" align="center"><a href="Topic-Data-Formats"><img src="images/Home/topic-data-formats.png" alt="Data Formats: JSON, CSV, YAML, tables, SQLite" width="100%"></a><br><a href="Topic-Data-Formats">Data Formats</a></td>
-</tr>
-<tr>
-<td width="33%" align="center"><a href="Topic-Audio-And-Speech"><img src="images/Home/topic-audio-and-speech.png" alt="Audio and Speech: Mixer, playlists, subtitles" width="100%"></a><br><a href="Topic-Audio-And-Speech">Audio and Speech</a></td>
-<td width="33%" align="center"><a href="Topic-Settings-And-Input"><img src="images/Home/topic-settings-and-input.png" alt="Settings and Input: Graphics, sound, keys, icons" width="100%"></a><br><a href="Topic-Settings-And-Input">Settings and Input</a></td>
-<td width="33%" align="center"><a href="Topic-Languages"><img src="images/Home/topic-languages.png" alt="Languages: Translate texts, sounds, images" width="100%"></a><br><a href="Topic-Languages">Languages</a></td>
-</tr>
-<tr>
-<td width="33%" align="center"><a href="Topic-2D-And-Physics"><img src="images/Home/topic-2d-and-physics.png" alt="2D and Physics: Tile maps, paths, rays" width="100%"></a><br><a href="Topic-2D-And-Physics">2D and Physics</a></td>
-<td width="33%" align="center"><a href="Topic-User-Interface"><img src="images/Home/topic-user-interface.png" alt="User Interface: Flex layout, buttons, grids" width="100%"></a><br><a href="Topic-User-Interface">User Interface</a></td>
-<td width="33%" align="center"><a href="Topic-Dialogues-And-Game-Flow"><img src="images/Home/topic-dialogues-and-game-flow.png" alt="Dialogues and Game Flow: Graphs, time, achievements" width="100%"></a><br><a href="Topic-Dialogues-And-Game-Flow">Dialogues and Game Flow</a></td>
-</tr>
-<tr>
-<td width="33%" align="center"><a href="Topic-Performance-And-Editor"><img src="images/Home/topic-performance-and-editor.png" alt="Performance and Editor: Recorder, screenshots, colors" width="100%"></a><br><a href="Topic-Performance-And-Editor">Performance and Editor</a></td>
-<td width="33%" align="center"><a href="Topic-Networking"><img src="images/Home/topic-networking.png" alt="Networking: HTTP requests and server" width="100%"></a><br><a href="Topic-Networking">Networking</a></td>
-<td width="33%" align="center"><a href="#all-classes"><img src="images/Home/topic-all-classes.png" alt="All Classes: Every class with its methods" width="100%"></a><br><a href="#all-classes">All Classes</a></td>
-</tr>
-</table>
+<p align="center">
+<a href="Topic-Paths-And-Files"><img src="images/Home/topic-paths-and-files.webp" alt="Paths and Files: Prefixes, manifests, user values" width="290"></a>
+<a href="Topic-Loading-And-Saving"><img src="images/Home/topic-loading-and-saving.webp" alt="Loading and Saving: Progress, threads, packs" width="290"></a>
+<a href="Topic-Data-Formats"><img src="images/Home/topic-data-formats.webp" alt="Data Formats: JSON, CSV, YAML, tables, SQLite" width="290"></a>
+<a href="Topic-Audio-And-Speech"><img src="images/Home/topic-audio-and-speech.webp" alt="Audio and Speech: Mixer, playlists, subtitles" width="290"></a>
+<a href="Topic-Settings-And-Input"><img src="images/Home/topic-settings-and-input.webp" alt="Settings and Input: Graphics, sound, keys, icons" width="290"></a>
+<a href="Topic-Languages"><img src="images/Home/topic-languages.webp" alt="Languages: Translate texts, sounds, images" width="290"></a>
+<a href="Topic-2D-And-Physics"><img src="images/Home/topic-2d-and-physics.webp" alt="2D and Physics: Tile maps, paths, rays" width="290"></a>
+<a href="Topic-User-Interface"><img src="images/Home/topic-user-interface.webp" alt="User Interface: Flex layout, buttons, grids" width="290"></a>
+<a href="Topic-Dialogues-And-Game-Flow"><img src="images/Home/topic-dialogues-and-game-flow.webp" alt="Dialogues and Game Flow: Graphs, time, achievements" width="290"></a>
+<a href="Topic-Performance-And-Editor"><img src="images/Home/topic-performance-and-editor.webp" alt="Performance and Editor: Recorder, screenshots, colors" width="290"></a>
+<a href="Topic-Networking"><img src="images/Home/topic-networking.webp" alt="Networking: HTTP requests and server" width="290"></a>
+<a href="#all-classes"><img src="images/Home/topic-all-classes.webp" alt="All Classes: Every class with its methods" width="290"></a>
+</p>
+
+<p align="center"><a href="Topic-Paths-And-Files">Paths and Files</a> · <a href="Topic-Loading-And-Saving">Loading and Saving</a> · <a href="Topic-Data-Formats">Data Formats</a> · <a href="Topic-Audio-And-Speech">Audio and Speech</a> · <a href="Topic-Settings-And-Input">Settings and Input</a> · <a href="Topic-Languages">Languages</a> · <a href="Topic-2D-And-Physics">2D and Physics</a> · <a href="Topic-User-Interface">User Interface</a> · <a href="Topic-Dialogues-And-Game-Flow">Dialogues and Game Flow</a> · <a href="Topic-Performance-And-Editor">Performance and Editor</a> · <a href="Topic-Networking">Networking</a> · <a href="#all-classes">All Classes</a></p>
 
 **On this page:** [Topics](#topics) · [Versions](#versions) · [Change the engine](#change-the-engine) · [All classes](#all-classes)
 

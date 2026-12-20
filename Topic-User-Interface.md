@@ -1,6 +1,6 @@
 # User Interface
 
-![User Interface: Arrange menus and controls](images/Home/header-user-interface.png)
+![User Interface: Arrange menus and controls](images/Home/header-user-interface.webp)
 
 Arrange menus and controls. Choose a guide below.
 
@@ -15,15 +15,15 @@ Arrange menus and controls. Choose a guide below.
 
 <table>
 <tr>
-<td width="38%"><a href="Flex-Container"><img src="images/Flex-Container/viewport-wrap-shrink.png" alt="Flex container" width="100%"></a></td>
+<td width="38%"><a href="Flex-Container"><img src="images/Home/guides/Flex-Container.webp" alt="Flex container" width="100%"></a></td>
 <td><b><a href="Flex-Container">Flex container</a></b><br>Lay out buttons, cards or panels in a row or column that wraps, distributes its spacing, and grows and shrinks its children, like a CSS flexbox.</td>
 </tr>
 <tr>
-<td width="38%"><a href="Container-Separation"><img src="images/Container-Separation/separation-property.png" alt="Container Separation" width="100%"></a></td>
+<td width="38%"><a href="Container-Separation"><img src="images/Home/guides/Container-Separation.webp" alt="Container Separation" width="100%"></a></td>
 <td><b><a href="Container-Separation">Container Separation</a></b><br>Container separation: <code>separation</code>, <code>h_separation</code>, <code>v_separation</code> and <code>margin_*</code> as properties on the containers (Inspector revert arrow, GDScript, C#, C++).</td>
 </tr>
 <tr>
-<td width="38%"><a href="Callable-Server"><img src="images/Callable-Server/inspector-named-call.png" alt="Callable Server" width="100%"></a></td>
+<td width="38%"><a href="Callable-Server"><img src="images/Home/guides/Callable-Server.webp" alt="Callable Server" width="100%"></a></td>
 <td><b><a href="Callable-Server">Callable Server</a></b><br>The Callable Server is a singleton (<code>CallableServer</code>) that maps names to callables.</td>
 </tr>
 </table>

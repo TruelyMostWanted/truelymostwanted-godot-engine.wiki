@@ -1,6 +1,6 @@
 # Data Formats
 
-![Data Formats: Keep the data of your game in files, tables and databases](images/Home/header-data-formats.png)
+![Data Formats: Keep the data of your game in files, tables and databases](images/Home/header-data-formats.webp)
 
 Keep the data of your game in files, tables and databases. Choose a guide below.
 
@@ -72,7 +72,7 @@ Keep the data of your game in files, tables and databases. Choose a guide below.
 <td colspan="2"><b><a href="Property-Filter">Property Filter</a></b><br>Choose which variables of a class become columns of a table or keys of a file.</td>
 </tr>
 <tr>
-<td width="38%"><a href="Serialize-As-And-Deserialize-From"><img src="images/Serialize-As-And-Deserialize-From/array-menu.png" alt="Serialize As and Deserialize From" width="100%"></a></td>
+<td width="38%"><a href="Serialize-As-And-Deserialize-From"><img src="images/Home/guides/Serialize-As-And-Deserialize-From.webp" alt="Serialize As and Deserialize From" width="100%"></a></td>
 <td><b><a href="Serialize-As-And-Deserialize-From">Serialize As and Deserialize From</a></b><br>You built a list of items in the Inspector and want it as a file for your team, or as a table in a database.</td>
 </tr>
 <tr>
@@ -84,26 +84,26 @@ Keep the data of your game in files, tables and databases. Choose a guide below.
 
 <table>
 <tr>
-<td width="38%"><a href="Data-Tables"><img src="images/Data-Tables/row-header-keys.png" alt="Data tables" width="100%"></a></td>
+<td width="38%"><a href="Data-Tables"><img src="images/Home/guides/Data-Tables.webp" alt="Data tables" width="100%"></a></td>
 <td><b><a href="Data-Tables">Data tables</a></b><br>Keep rows of game data in one typed table: the units of a strategy game, the items of a shop, the rows of a CSV file or the records of a JSON array.</td>
 </tr>
 <tr>
-<td width="38%"><a href="Binary-Table-Format"><img src="images/Binary-Table-Format/gdtable-in-data-table-dock.png" alt="Binary table format" width="100%"></a></td>
+<td width="38%"><a href="Binary-Table-Format"><img src="images/Home/guides/Binary-Table-Format.webp" alt="Binary table format" width="100%"></a></td>
 <td><b><a href="Binary-Table-Format">Binary table format</a></b><br>A <code>DataTable</code> can be saved as a binary file with the extension <code>.gdtable</code>.</td>
 </tr>
 <tr>
 <td colspan="2"><b><a href="Large-Data-Tables">Large data tables</a></b><br>Open a table file that is too large for memory, one page at a time: DataTableView.</td>
 </tr>
 <tr>
-<td width="38%"><a href="Data-Table-Grid"><img src="images/Data-Table-Grid/sorted-grid.png" alt="Data grid" width="100%"></a></td>
+<td width="38%"><a href="Data-Table-Grid"><img src="images/Home/guides/Data-Table-Grid.webp" alt="Data grid" width="100%"></a></td>
 <td><b><a href="Data-Table-Grid">Data grid</a></b><br>Data table grid: show a data table as a fast table control with sorting, selection, cell editing and own editors.</td>
 </tr>
 <tr>
-<td width="38%"><a href="Data-Formats-Tree-Model"><img src="images/Data-Formats-Tree-Model/data-tree-nested-json.png" alt="Data formats: tree model" width="100%"></a></td>
+<td width="38%"><a href="Data-Formats-Tree-Model"><img src="images/Home/guides/Data-Formats-Tree-Model.webp" alt="Data formats: tree model" width="100%"></a></td>
 <td><b><a href="Data-Formats-Tree-Model">Data formats: tree model</a></b><br>Every data format of the engine (JSON, YAML, TOML, INI, XML and CSV in path form) is shown and edited in the editor as the same tree: the same node kinds, the same paths and the same edit operations.</td>
 </tr>
 <tr>
-<td width="38%"><a href="SQLite"><img src="images/SQLite/sqlite-inspector.png" alt="SQLite" width="100%"></a></td>
+<td width="38%"><a href="SQLite"><img src="images/Home/guides/SQLite.webp" alt="SQLite" width="100%"></a></td>
 <td><b><a href="SQLite">SQLite</a></b><br>SQLite databases in <code>user://</code>, <code>res://</code> and PCKs: typed tables (<code>Array[Item]</code> to a table and back), queries, prepared statements, transactions, schema API, table overview in the Inspector, editing in the Data Tables dock.</td>
 </tr>
 </table>
@@ -112,15 +112,15 @@ Keep the data of your game in files, tables and databases. Choose a guide below.
 
 <table>
 <tr>
-<td width="38%"><a href="Data-Files-View-And-Edit-Mode"><img src="images/Data-Files-View-And-Edit-Mode/modes-json-view.png" alt="Data files: View Mode and Edit Mode" width="100%"></a></td>
+<td width="38%"><a href="Data-Files-View-And-Edit-Mode"><img src="images/Home/guides/Data-Files-View-And-Edit-Mode.webp" alt="Data files: View Mode and Edit Mode" width="100%"></a></td>
 <td><b><a href="Data-Files-View-And-Edit-Mode">Data files: View Mode and Edit Mode</a></b><br>You have <code>config.json</code> open in the script editor and the Tables dock next to it.</td>
 </tr>
 <tr>
-<td width="38%"><a href="SQLite-Database-Dock"><img src="images/SQLite-Database-Dock/sqlite-dock-user.png" alt="SQLite Database dock" width="100%"></a></td>
+<td width="38%"><a href="SQLite-Database-Dock"><img src="images/Home/guides/SQLite-Database-Dock.webp" alt="SQLite Database dock" width="100%"></a></td>
 <td><b><a href="SQLite-Database-Dock">SQLite Database dock</a></b><br>You have a <code>game.db</code> with items and players and want to look into it, fix a row, or run a query, without leaving the editor.</td>
 </tr>
 <tr>
-<td width="38%"><a href="Data-File-Inspector"><img src="images/Data-File-Inspector/filesystem-data.png" alt="Data File Inspector" width="100%"></a></td>
+<td width="38%"><a href="Data-File-Inspector"><img src="images/Home/guides/Data-File-Inspector.webp" alt="Data File Inspector" width="100%"></a></td>
 <td><b><a href="Data-File-Inspector">Data File Inspector</a></b><br>Click a data file (<code>.csv</code>, <code>.tsv</code>, <code>.json</code>, <code>.yaml</code>, <code>.yml</code>, <code>.toml</code>, <code>.ini</code>, <code>.cfg</code>, <code>.xml</code>) in the FileSystem dock and the Inspector shows a read-only summary: the format and the row count, such as <code>JSON: 2 rows</code>.</td>
 </tr>
 <tr>
