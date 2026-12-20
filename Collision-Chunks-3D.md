@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#961](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/961)
 
 A collision chunk turns many small boxes into a few large ones, so physics has less to do and nothing bumps at the seams. You keep building with single plates and blocks. This page does it for a dungeon. Every name is explained in [[Class-CollisionChunk3D]]. For 2D, see [[Collision-Chunks]].

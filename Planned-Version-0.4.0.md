@@ -390,7 +390,7 @@ One general graph for scripts, stored in packed arrays and saved as a resource: 
 
 ### Add `CollisionChunk3D` for merged static colliders
 
-**State:** 🟡 In review · **Guide:** [Collision Chunks 3D](Collision-Chunks-3D) · **Issue:** [#961](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/961)
+**State:** 🔵 Frozen · **Guide:** [Collision Chunks 3D](Collision-Chunks-3D) · **Issue:** [#961](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/961)
 
 [`CollisionChunk3D`](Class-CollisionChunk3D) is a node with an area. It joins the boxes of the static bodies inside into larger boxes, other shapes stay single. That pays off on floors and walls made of many boxes, and balls bump less at the seams. A list of groups gives each group its own collider, as in 2D. In 2D, [`CollisionChunk2D`](#merge-static-2d-colliders-into-chunks-for-faster-physics) does the same job.
 
