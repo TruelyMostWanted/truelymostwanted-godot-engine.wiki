@@ -81,6 +81,7 @@ After [Version 0.3.3](Whats-New-0.3.3)
 &emsp;13.2\. [Add a `PianoRoll` control and a read-only MIDI dock](#add-a-pianoroll-control-and-a-read-only-midi-dock)<br>
 14\. [Parameters](#parameters)<br>
 &emsp;14.1\. [Add a `--user-dir` start parameter to choose the `user://` folder](#add-a---user-dir-start-parameter-to-choose-the-user-folder)<br>
+&emsp;14.2\. [Add an `ApplicationParameterServer` to read the start parameters](#add-an-applicationparameterserver-to-read-the-start-parameters)<br>
 15\. [Tests](#tests)<br>
 &emsp;15.1\. [Add unit tests in code with `@test` and `[Test]`](#add-unit-tests-in-code-with-test-and-test)<br>
 &emsp;15.2\. [Fix misleading `class_name` errors in headless and check-only runs](#fix-misleading-class_name-errors-in-headless-and-check-only-runs)
@@ -128,7 +129,7 @@ After [Version 0.3.3](Whats-New-0.3.3)
 
 ### Send notifications to nodes of the scene tree
 
-**State:** ⚪ Idea · **Issue:** [#1116](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1116)
+**State:** 🟡 In review · **Guide:** [Scene Notifications](Scene-Notifications) · **Issue:** [#1116](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1116)
 
 Night falls, and lamps, shops and animals react in their `_notification(what)`. A `SceneNotificationServer` gives the name `night` a number that nobody else has and sends it to all nodes, a subtree, a group or a class.
 
@@ -237,7 +238,7 @@ The player enters a fight, and the calm music turns into fight music. [`AudioStr
 
 ### Let one `AudioStreamPlayer` play through many speakers
 
-**State:** ⚪ Idea · **Issue:** [#926](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/926)
+**State:** 🟡 In review · **Guide:** [Audio Speakers](Audio-Speakers) · **Issue:** [#926](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/926)
 
 An `AudioStreamPlayer` can have N speakers that deliver positional audio in 2D and 3D: 1 decoder, N outputs.
 
@@ -329,7 +330,7 @@ Screenshots of the [screenshot server](Screenshots) can show where they come fro
 
 ### Add `VideoStreamPlaylist` and `VideoStreamTransition`
 
-**State:** ⚪ Idea · **Issue:** [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417)
+**State:** 🟡 In review · **Guide:** [Video Transitions](Video-Transitions) · **Issue:** [#1417](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1417)
 
 The same for videos as `AudioStreamPlaylist` and `AudioStreamTransition` for sound: several videos play one after the other, and one changes into the next with a cut, a crossfade, through a color or with your own shader. A list of rules says which change belongs to which two videos. It is planned after the video in a texture ([#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951)) and the changes between sounds ([#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952)).
 
@@ -531,9 +532,18 @@ A `PianoRoll` control and a read-only MIDI dock in the editor. Nice to have.
 
 ### Add a `--user-dir` start parameter to choose the `user://` folder
 
-**State:** ⚪ Idea · **Issue:** [#949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949)
+**State:** 🟡 In review · **Guide:** [User Data Folder](User-Data-Folder) · **Issue:** [#949](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/949)
 
 A start parameter `--user-dir <path>` sets the `user://` folder. Tests, also headless ones, can then use a custom user path and never write into the real data of a player.
+
+### Add an `ApplicationParameterServer` to read the start parameters
+
+**State:** 🟡 In review · **Guide:** [Start parameters](Application-Parameters) · **Issue:** [#1551](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1551)
+
+The engine forgets the start parameters it used itself, such as `--headless`. The server keeps all of them. A script asks with `has_parameter("headless")` or `get_value("level", 1)`, filters them, and formats them for a new start. The window "Run Instances" shows which parameters each game will get.
+
+- Classes: [ApplicationParameterServer](Class-ApplicationParameterServer), [ApplicationParameter](Class-ApplicationParameter)
+- Read only. `OS.get_cmdline_args()` and `OS.get_cmdline_user_args()` stay as they are.
 
 ## Tests
 
