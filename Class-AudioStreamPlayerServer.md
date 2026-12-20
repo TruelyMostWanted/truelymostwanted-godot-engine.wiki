@@ -266,7 +266,7 @@ On invalid input: an empty pattern or one that can never fit gives an error and 
 |---|---|---|
 | Why does a name find many players? | Every enemy has its own "Steps". `find_player()` gives only the first. (from the wiki notes of #927) | `AudioStreamPlayerServer.stop("Steps")` |
 | Why one pattern for name and path? | One method instead of two. The `/` tells them apart. (decided by the agent, 2026-12-19) | `find_players("*/House/*")` |
-| Why only four methods to control players? | These are the ones for many players at once. Anything else goes through the player or a command. (decided by the agent, 2026-12-19) | `for p in find_players("Radio*"): p.pitch_scale = 0.8` |
+| Why only four methods to control players? | These are the ones for many players at once. Anything else goes through the player or a command. #1577 plans five more for playlists, see [Planned changes](#planned-changes). (decided by the agent, 2026-12-19) | `for p in find_players("Radio*"): p.pitch_scale = 0.8` |
 | Where is `stop_all()`? | The pattern `*` does it. (decided by the agent, 2026-12-19) | `AudioStreamPlayerServer.stop("*", 1.0)` |
 | Why does "nothing found" give 0 and no error? | All enemies may be dead. (decided by the agent, 2026-12-19) | `if AudioStreamPlayerServer.stop("Steps") == 0:` |
 | Why get or add, not only add? | Back in the first level, the music would exist twice. (decided by the agent, 2026-12-19) | `get_or_add_global_player(&"Music")` |
