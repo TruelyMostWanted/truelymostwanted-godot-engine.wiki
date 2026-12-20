@@ -33,15 +33,15 @@ A line edit for chat and console input: lines with the command prefix run as com
 
 ## Properties
 
-| Type | Name | Default | Description |
-|---|---|---|---|
-| `String` | `command_prefix` | `"/"` | Text that marks a line as a command. Empty: every line is a command. |
+| Version | Type | Name | Default | Description |
+|---|---|---|---|---|
+| 0.3.0 | `String` | `command_prefix` | `"/"` | Text that marks a line as a command. Empty: every line is a command. |
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| `CommandResult` | `submit(line: String)` |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.0 | `CommandResult` | `submit(line: String)` |
 
 - `submit`: clears the field and submits `line` like Enter. Returns the `CommandResult` of a command line, `null` for chat and empty lines.
 

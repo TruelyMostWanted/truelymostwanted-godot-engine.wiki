@@ -48,12 +48,12 @@ else
 
 ## Properties
 
-| Type | Name (GDScript / C#) | Default |
-|---|---|---|
-| `Error` | `error` / `Error` (get only) | `OK` |
-| `String` | `message` / `Message` (get only) | `""` |
-| `bool` | `ok` / `Ok` (get only) | `true` |
-| `Variant` | `value` / `Value` (get only) | `null` |
+| Version | Type | Name (GDScript / C#) | Default |
+|---|---|---|---|
+| 0.3.0 | `Error` | `error` / `Error` (get only) | `OK` |
+| 0.3.0 | `String` | `message` / `Message` (get only) | `""` |
+| 0.3.0 | `bool` | `ok` / `Ok` (get only) | `true` |
+| 0.3.0 | `Variant` | `value` / `Value` (get only) | `null` |
 
 - `error`: `OK` when the command ran. Otherwise one of the codes below. `message` names the column.
 - `message`: a readable description of the error, empty on success.

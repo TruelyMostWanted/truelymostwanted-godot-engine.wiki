@@ -72,14 +72,14 @@ CommandServer::get_singleton()->add_cheat_code(code);
 
 ## Properties
 
-| Type | Name (GDScript / C#) | Default |
-|---|---|---|
-| `String` | `command_line` / `CommandLine` | `""` |
-| `CheatStep` | `hold` / `Hold` | `null` |
-| `String` | `name` / `Name` | `""` |
-| `bool` | `once` / `Once` | `false` |
-| `float` | `step_time` / `StepTime` | `1.0` |
-| `CheatStep[]` | `steps` / `Steps` | `[]` |
+| Version | Type | Name (GDScript / C#) | Default |
+|---|---|---|---|
+| 0.3.0 | `String` | `command_line` / `CommandLine` | `""` |
+| 0.3.0 | `CheatStep` | `hold` / `Hold` | `null` |
+| 0.3.0 | `String` | `name` / `Name` | `""` |
+| 0.3.0 | `bool` | `once` / `Once` | `false` |
+| 0.3.0 | `float` | `step_time` / `StepTime` | `1.0` |
+| 0.3.0 | `CheatStep[]` | `steps` / `Steps` | `[]` |
 
 - `command_line`: the line `CommandServer.run()` runs when the code matches, for example `/cheats enable`. Empty runs nothing; `cheat_code_matched` is emitted anyway.
 - `hold`: an optional step that must stay pressed for the whole code, for example Ctrl or a shoulder button. Every kind it has must be pressed (Ctrl and L1); releasing one starts over. The modifiers of a hold key are ignored in the steps, so with Ctrl held the step `T` matches Ctrl+T.
@@ -90,9 +90,9 @@ CommandServer::get_singleton()->add_cheat_code(code);
 
 ## Methods
 
-| Return | Method (GDScript / C#) |
-|---|---|
-| `void` | `fill_keys_from_name()` / `FillKeysFromName()` |
+| Version | Return | Method (GDScript / C#) |
+|---|---|---|
+| 0.3.0 | `void` | `fill_keys_from_name()` / `FillKeysFromName()` |
 
 - `fill_keys_from_name()`: sets one step per character of `name` to the key of that character (letters, digits, space and ASCII punctuation; other characters are skipped). The other kinds of existing steps stay; steps beyond the length of the name are removed. The Project Settings tab does this when a code is added and with "Fill From Name".
 

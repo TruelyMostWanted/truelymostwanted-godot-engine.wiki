@@ -30,13 +30,13 @@ A `ClockCalendar` defines days, months and names of an own world for a `CLOCK_KI
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| PackedInt32Array | `days_per_month` | `PackedInt32Array(31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)` |
-| int | `hours_per_day` | `24` |
-| int | `minutes_per_hour` | `60` |
-| PackedStringArray | `month_names` | `PackedStringArray()` |
-| PackedStringArray | `weekday_names` | `PackedStringArray()` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.2 | PackedInt32Array | `days_per_month` | `PackedInt32Array(31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)` |
+| 0.3.2 | int | `hours_per_day` | `24` |
+| 0.3.2 | int | `minutes_per_hour` | `60` |
+| 0.3.2 | PackedStringArray | `month_names` | `PackedStringArray()` |
+| 0.3.2 | PackedStringArray | `weekday_names` | `PackedStringArray()` |
 
 ## Property descriptions
 

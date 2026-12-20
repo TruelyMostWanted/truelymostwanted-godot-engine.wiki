@@ -28,11 +28,11 @@ Use a `ClockLabel` when you want to show the play time in a pause menu or the da
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| StringName | `clock` | `&""` |
-| String | `format` | `"{dd}:{hh}:{mm}:{ss}"` |
-| int | `refresh` | `0` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.2 | StringName | `clock` | `&""` |
+| 0.3.2 | String | `format` | `"{dd}:{hh}:{mm}:{ss}"` |
+| 0.3.2 | int | `refresh` | `0` |
 
 ## Property descriptions
 

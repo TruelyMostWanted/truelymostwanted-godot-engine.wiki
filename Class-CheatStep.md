@@ -62,12 +62,12 @@ step->set_key(key);
 
 ## Properties
 
-| Type | Name (GDScript / C#) | Default |
-|---|---|---|
-| `InputEventJoypadButton` | `joypad_button` / `JoypadButton` | `null` |
-| `InputEventJoypadMotion` | `joypad_motion` / `JoypadMotion` | `null` |
-| `InputEventKey` | `key` / `Key` | `null` |
-| `InputEventMouseButton` | `mouse_button` / `MouseButton` | `null` |
+| Version | Type | Name (GDScript / C#) | Default |
+|---|---|---|---|
+| 0.3.0 | `InputEventJoypadButton` | `joypad_button` / `JoypadButton` | `null` |
+| 0.3.0 | `InputEventJoypadMotion` | `joypad_motion` / `JoypadMotion` | `null` |
+| 0.3.0 | `InputEventKey` | `key` / `Key` | `null` |
+| 0.3.0 | `InputEventMouseButton` | `mouse_button` / `MouseButton` | `null` |
 
 - `joypad_button`: the gamepad button of this step, or `null`.
 - `joypad_motion`: the stick direction of this step (axis and the sign of `axis_value`), or `null`.
@@ -76,10 +76,10 @@ step->set_key(key);
 
 ## Methods
 
-| Return | Method (GDScript / C#) |
-|---|---|
-| `bool` | `is_empty() const` / `IsEmpty()` |
-| `bool` | `matches_event(event: InputEvent) const` / `MatchesEvent(InputEvent)` |
+| Version | Return | Method (GDScript / C#) |
+|---|---|---|
+| 0.3.0 | `bool` | `is_empty() const` / `IsEmpty()` |
+| 0.3.0 | `bool` | `matches_event(event: InputEvent) const` / `MatchesEvent(InputEvent)` |
 
 - `is_empty()`: returns `true` if no field is set. Empty steps are skipped.
 - `matches_event(event)`: returns `true` if `event` equals the field of its kind, modifiers included, like `Shortcut.matches_event()`. A joypad motion compares the axis and the direction.

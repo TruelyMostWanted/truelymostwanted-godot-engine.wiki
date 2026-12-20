@@ -26,9 +26,9 @@ A `ClockSet` resource lists the `Clock`s of a game. Set it in `time/clocks`: `Ti
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| Clock[] | `clocks` | `[]` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.2 | Clock[] | `clocks` | `[]` |
 
 ## Property descriptions
 

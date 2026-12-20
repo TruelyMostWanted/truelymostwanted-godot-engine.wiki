@@ -37,8 +37,8 @@ CommandServer.AddCommands(commands);
 
 ## Properties
 
-| Type | Name (GDScript / C#) | Default |
-|---|---|---|
-| `Command[]` | `entries` / `Entries` | `[]` |
+| Version | Type | Name (GDScript / C#) | Default |
+|---|---|---|---|
+| 0.3.0 | `Command[]` | `entries` / `Entries` | `[]` |
 
 - `entries`: the commands. When two have the same `Command.get_full_name()`, the first one is used and a warning is printed.

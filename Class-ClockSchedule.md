@@ -36,21 +36,21 @@ Use a `ClockSchedule` when something should be on or off by time: a shop open fr
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| StringName | `clock` | `&""` |
-| int | `effect` | `0` |
-| int | `from_hour` | `9` |
-| int | `from_minute` | `0` |
-| int | `to_hour` | `18` |
-| int | `to_minute` | `0` |
-| int | `weekdays` | `2147483647` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.2 | StringName | `clock` | `&""` |
+| 0.3.2 | int | `effect` | `0` |
+| 0.3.2 | int | `from_hour` | `9` |
+| 0.3.2 | int | `from_minute` | `0` |
+| 0.3.2 | int | `to_hour` | `18` |
+| 0.3.2 | int | `to_minute` | `0` |
+| 0.3.2 | int | `weekdays` | `2147483647` |
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| bool | `is_active()` |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.2 | bool | `is_active()` |
 
 ## Signals
 

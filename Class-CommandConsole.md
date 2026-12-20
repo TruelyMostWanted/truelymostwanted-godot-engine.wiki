@@ -33,22 +33,22 @@ An in-app console with an input line, a log, history and completion, built on `C
 
 ## Properties
 
-| Type | Name | Default | Description |
-|---|---|---|---|
-| `int` | `max_lines` | `500` | Most lines the log keeps; the oldest are dropped. |
-| `StringName` | `open_action` | `&""` | Input action that opens and closes the console. Empty: no shortcut. |
-| `bool` | `touch_open_enabled` | `true` | A short three-finger tap opens and closes the console. |
+| Version | Type | Name | Default | Description |
+|---|---|---|---|---|
+| 0.3.0 | `int` | `max_lines` | `500` | Most lines the log keeps; the oldest are dropped. |
+| 0.3.0 | `StringName` | `open_action` | `&""` | Input action that opens and closes the console. Empty: no shortcut. |
+| 0.3.0 | `bool` | `touch_open_enabled` | `true` | A short three-finger tap opens and closes the console. |
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| `void` | `clear()` |
-| `void` | `close()` |
-| `bool` | `is_open() const` |
-| `void` | `open()` |
-| `CommandResult` | `submit(line: String)` |
-| `void` | `toggle()` |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.0 | `void` | `clear()` |
+| 0.3.0 | `void` | `close()` |
+| 0.3.0 | `bool` | `is_open() const` |
+| 0.3.0 | `void` | `open()` |
+| 0.3.0 | `CommandResult` | `submit(line: String)` |
+| 0.3.0 | `void` | `toggle()` |
 
 - `clear`: removes all lines from the log. The history of `CommandServer` stays.
 - `close`: hides the console, emits `closed`, gives the focus back to the control that had it before `open()`.
@@ -66,16 +66,16 @@ An in-app console with an input line, a log, history and completion, built on `C
 
 Theme type `CommandConsole`.
 
-| Type | Name | Default | Description |
-|---|---|---|---|
-| `Color` | `command_color` | `Color(0.55, 0.8, 1, 1)` | Lines that show an executed command. |
-| `Color` | `error_color` | `Color(1, 0.47, 0.42, 1)` | Error lines. |
-| `Color` | `font_color` | `Color(0.875, 0.875, 0.875, 1)` | Input line and normal log lines. |
-| `Color` | `warning_color` | `Color(1, 0.87, 0.4, 1)` | Warning lines. |
-| `int` | `separation` | `4` | Space between the log and the input line. |
-| `Font` | `font` | default font | Font of log and input. |
-| `int` | `font_size` | default size | Font size of log and input. |
-| `StyleBox` | `panel` | flat, black 80 % | Background. |
+| Version | Type | Name | Default | Description |
+|---|---|---|---|---|
+| 0.3.0 | `Color` | `command_color` | `Color(0.55, 0.8, 1, 1)` | Lines that show an executed command. |
+| 0.3.0 | `Color` | `error_color` | `Color(1, 0.47, 0.42, 1)` | Error lines. |
+| 0.3.0 | `Color` | `font_color` | `Color(0.875, 0.875, 0.875, 1)` | Input line and normal log lines. |
+| 0.3.0 | `Color` | `warning_color` | `Color(1, 0.87, 0.4, 1)` | Warning lines. |
+| 0.3.0 | `int` | `separation` | `4` | Space between the log and the input line. |
+| 0.3.0 | `Font` | `font` | default font | Font of log and input. |
+| 0.3.0 | `int` | `font_size` | default size | Font size of log and input. |
+| 0.3.0 | `StyleBox` | `panel` | flat, black 80 % | Background. |
 
 ## Example
 

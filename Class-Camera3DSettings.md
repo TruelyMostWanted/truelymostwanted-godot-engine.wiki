@@ -56,16 +56,16 @@ UtilityFunctions::print("FOV: ", applied->get_field_of_view(), ", far: ", applie
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `bool` | [enabled](#enabled) | `true` |
-| `float` | [far](#far) | `4000.0` |
-| `float` | [field_of_view](#field_of_view) | `75.0` |
-| `float` | [head_bob_intensity](#head_bob_intensity) | `1.0` |
-| `Camera3D.KeepAspect` | [keep_aspect](#keep_aspect) | `1` |
-| `float` | [motion_blur_intensity](#motion_blur_intensity) | `1.0` |
-| `float` | [near](#near) | `0.05` |
-| `float` | [shake_intensity](#shake_intensity) | `1.0` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `bool` | [enabled](#enabled) | `true` |
+| 0.1.0 | `float` | [far](#far) | `4000.0` |
+| 0.1.0 | `float` | [field_of_view](#field_of_view) | `75.0` |
+| 0.1.0 | `float` | [head_bob_intensity](#head_bob_intensity) | `1.0` |
+| 0.1.0 | `Camera3D.KeepAspect` | [keep_aspect](#keep_aspect) | `1` |
+| 0.1.0 | `float` | [motion_blur_intensity](#motion_blur_intensity) | `1.0` |
+| 0.1.0 | `float` | [near](#near) | `0.05` |
+| 0.1.0 | `float` | [shake_intensity](#shake_intensity) | `1.0` |
 
 ## Property Descriptions
 

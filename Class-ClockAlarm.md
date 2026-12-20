@@ -32,13 +32,13 @@ Use a `ClockAlarm` when you want to react to a moment of a `TimeServer` clock, s
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| StringName | `clock` | `&""` |
-| int | `day` | `-1` |
-| int | `hour` | `-1` |
-| int | `minute` | `0` |
-| int | `repeat` | `2` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.2 | StringName | `clock` | `&""` |
+| 0.3.2 | int | `day` | `-1` |
+| 0.3.2 | int | `hour` | `-1` |
+| 0.3.2 | int | `minute` | `0` |
+| 0.3.2 | int | `repeat` | `2` |
 
 ## Signals
 

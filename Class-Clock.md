@@ -36,18 +36,18 @@ A `Clock` describes one clock of `TimeServer`. Add it with `add_clock` or list i
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| ClockCalendar | `calendar` | `` |
-| bool | `ignore_time_scale` | `false` |
-| int | `kind` | `1` |
-| StringName | `name` | `&""` |
-| int | `notify_units` | `63` |
-| bool | `pause_unfocused` | `true` |
-| int | `process_callback` | `0` |
-| int | `process_mode` | `0` |
-| float | `start_time` | `0.0` |
-| float | `time_scale` | `1.0` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.2 | ClockCalendar | `calendar` | `` |
+| 0.3.2 | bool | `ignore_time_scale` | `false` |
+| 0.3.2 | int | `kind` | `1` |
+| 0.3.2 | StringName | `name` | `&""` |
+| 0.3.2 | int | `notify_units` | `63` |
+| 0.3.2 | bool | `pause_unfocused` | `true` |
+| 0.3.2 | int | `process_callback` | `0` |
+| 0.3.2 | int | `process_mode` | `0` |
+| 0.3.2 | float | `start_time` | `0.0` |
+| 0.3.2 | float | `time_scale` | `1.0` |
 
 ## Enumerations
 

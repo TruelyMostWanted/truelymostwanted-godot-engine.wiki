@@ -63,16 +63,16 @@ GD.Print(command.GetUsage()); // Prints "/item add [ItemAmount: int = 1]".
 
 ## Properties
 
-| Type | Name (GDScript / C#) | Default |
-|---|---|---|
-| `StringName` | `call_name` / `CallName` | `&""` |
-| `String` | `description` / `Description` | `""` |
-| `String` | `domain` / `Domain` | `""` |
-| `BitField[Command.CommandFlag]` | `flags` / `Flags` | `0` |
-| `BitField[Command.CommandKind]` | `kind` / `Kind` | `2` |
-| `String` | `name` / `Name` | `""` |
-| `DataTableSchema` | `parameters` / `Parameters` | |
-| `String` | `subcommand` / `Subcommand` | `""` |
+| Version | Type | Name (GDScript / C#) | Default |
+|---|---|---|---|
+| 0.3.0 | `StringName` | `call_name` / `CallName` | `&""` |
+| 0.3.0 | `String` | `description` / `Description` | `""` |
+| 0.3.0 | `String` | `domain` / `Domain` | `""` |
+| 0.3.0 | `BitField[Command.CommandFlag]` | `flags` / `Flags` | `0` |
+| 0.3.0 | `BitField[Command.CommandKind]` | `kind` / `Kind` | `2` |
+| 0.3.0 | `String` | `name` / `Name` | `""` |
+| 0.3.0 | `DataTableSchema` | `parameters` / `Parameters` | |
+| 0.3.0 | `String` | `subcommand` / `Subcommand` | `""` |
 
 - `call_name`: the `CallableServer` name the command calls. The callable receives one `Dictionary` with a value per column of `parameters`; its return value becomes `CommandResult.value`.
 - `description`: what the command does, shown by `/help`. Describe the parameters in `DataTableColumn.description`.
@@ -85,10 +85,10 @@ GD.Print(command.GetUsage()); // Prints "/item add [ItemAmount: int = 1]".
 
 ## Methods
 
-| Return | Method (GDScript / C#) |
-|---|---|
-| `String` | `get_full_name() const` / `GetFullName()` |
-| `String` | `get_usage() const` / `GetUsage()` |
+| Version | Return | Method (GDScript / C#) |
+|---|---|---|
+| 0.3.0 | `String` | `get_full_name() const` / `GetFullName()` |
+| 0.3.0 | `String` | `get_usage() const` / `GetUsage()` |
 
 - `get_full_name()`: returns `domain`, `name` and `subcommand`, separated by single spaces and without empty parts, for example `item slot set`.
 - `get_usage()`: returns the usage text: `<Name: type>` for a required column, `[Name: type = default]` for an optional one, and the values `a|b|c` instead of the type for an enum column. Example: `/item add <ItemName: String> [ItemAmount: int = 1]`.

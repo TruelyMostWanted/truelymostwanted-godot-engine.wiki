@@ -79,35 +79,35 @@ player->play();
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `StringName` | [animation](#animation) | `&""` |
-| `String` | [scene_path](#scene_path) | `""` |
-| `float` | [skip_hold_time](#skip_hold_time) | `0.0` |
-| `bool` | [skippable](#skippable) | `true` |
-| `PackedStringArray` | [video_audio_locales](#video_audio_locales) | `PackedStringArray()` |
-| `String` | [video_path](#video_path) | `""` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.0 | `StringName` | [animation](#animation) | `&""` |
+| 0.3.0 | `String` | [scene_path](#scene_path) | `""` |
+| 0.3.0 | `float` | [skip_hold_time](#skip_hold_time) | `0.0` |
+| 0.3.0 | `bool` | [skippable](#skippable) | `true` |
+| 0.3.0 | `PackedStringArray` | [video_audio_locales](#video_audio_locales) | `PackedStringArray()` |
+| 0.3.0 | `String` | [video_path](#video_path) | `""` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `float` | [get_length](#get_length)() const |
-| `Source` | [get_source](#get_source)() const |
-| `int` | [get_video_audio_track](#get_video_audio_track)() const |
-| `PackedStringArray` | [validate](#validate)() const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.3.0 | `float` | [get_length](#get_length)() const |
+| 0.3.0 | `Source` | [get_source](#get_source)() const |
+| 0.3.0 | `int` | [get_video_audio_track](#get_video_audio_track)() const |
+| 0.3.0 | `PackedStringArray` | [validate](#validate)() const |
 
 ## Enumerations
 
 ### enum Source
 
-| Constant | Value | Description |
-|---|---|---|
-| `SOURCE_NONE` | 0 | Nothing to play. |
-| `SOURCE_ANIMATION` | 1 | An animation of the current scene, on `CutscenePlayer.animation_player`. |
-| `SOURCE_SCENE` | 2 | An animation of a scene that is instanced under `CutscenePlayer.scene_parent` for the cutscene. |
-| `SOURCE_VIDEO` | 3 | A pre-rendered video, on `CutscenePlayer.video_player`. |
-| `SOURCE_MAX` | 4 | Represents the size of the `Source` enum. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.3.0 | `SOURCE_NONE` | 0 | Nothing to play. |
+| 0.3.0 | `SOURCE_ANIMATION` | 1 | An animation of the current scene, on `CutscenePlayer.animation_player`. |
+| 0.3.0 | `SOURCE_SCENE` | 2 | An animation of a scene that is instanced under `CutscenePlayer.scene_parent` for the cutscene. |
+| 0.3.0 | `SOURCE_VIDEO` | 3 | A pre-rendered video, on `CutscenePlayer.video_player`. |
+| 0.3.0 | `SOURCE_MAX` | 4 | Represents the size of the `Source` enum. |
 
 ## Property Descriptions
 

@@ -35,16 +35,16 @@ None.
 
 ## Methods
 
-| Return type | Method |
-|---|---|
-| `int` | `register_callable(name: StringName, callable: Callable, priority: int = 0)` |
-| `bool` | `unregister_callable(name: StringName, id_or_callable: Variant)` |
-| `int` | `unregister_all(object: Object)` |
-| `bool` | `has(name: StringName)` |
-| `Array[Callable]` | `get_callables(name: StringName)` |
-| `PackedStringArray` | `get_names()` |
-| `Variant` | `call_named(name: StringName, arguments: Array = [])` |
-| `Array` | `call_all_named(name: StringName, arguments: Array = [])` |
+| Version | Return type | Method |
+|---|---|---|
+| 0.3.0 | `int` | `register_callable(name: StringName, callable: Callable, priority: int = 0)` |
+| 0.3.0 | `bool` | `unregister_callable(name: StringName, id_or_callable: Variant)` |
+| 0.3.0 | `int` | `unregister_all(object: Object)` |
+| 0.3.0 | `bool` | `has(name: StringName)` |
+| 0.3.0 | `Array[Callable]` | `get_callables(name: StringName)` |
+| 0.3.0 | `PackedStringArray` | `get_names()` |
+| 0.3.0 | `Variant` | `call_named(name: StringName, arguments: Array = [])` |
+| 0.3.0 | `Array` | `call_all_named(name: StringName, arguments: Array = [])` |
 
 ## Enumerations
 

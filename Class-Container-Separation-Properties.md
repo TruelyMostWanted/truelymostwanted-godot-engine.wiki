@@ -17,13 +17,13 @@ Properties added to existing Godot containers. Each is a shortcut for the theme 
 
 ## Properties
 
-| Class | Property (GDScript / C#) | Type | Default |
-|---|---|---|---|
-| `BoxContainer` | `separation` / `Separation` | `int` | theme value (4) |
-| `SplitContainer` | `separation` / `Separation` | `int` | theme value (12) |
-| `FlowContainer` | `h_separation` / `HSeparation`, `v_separation` / `VSeparation` | `int` | theme value (4) |
-| `GridContainer` | `h_separation` / `HSeparation`, `v_separation` / `VSeparation` | `int` | theme value (4) |
-| `MarginContainer` | `margin_left`, `margin_top`, `margin_right`, `margin_bottom` / `MarginLeft`, ... | `int` | theme value (0) |
+| Version | Class | Property (GDScript / C#) | Type | Default |
+|---|---|---|---|---|
+| 0.3.0 | `BoxContainer` | `separation` / `Separation` | `int` | theme value (4) |
+| 0.3.0 | `SplitContainer` | `separation` / `Separation` | `int` | theme value (12) |
+| 0.3.0 | `FlowContainer` | `h_separation` / `HSeparation`, `v_separation` / `VSeparation` | `int` | theme value (4) |
+| 0.3.0 | `GridContainer` | `h_separation` / `HSeparation`, `v_separation` / `VSeparation` | `int` | theme value (4) |
+| 0.3.0 | `MarginContainer` | `margin_left`, `margin_top`, `margin_right`, `margin_bottom` / `MarginLeft`, ... | `int` | theme value (0) |
 
 Methods: `set_<property>(value)` and `get_<property>()` for each, e.g. `set_h_separation`, `get_v_separation`.
 

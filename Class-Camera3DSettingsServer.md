@@ -110,30 +110,30 @@ camera->add_to_group(Camera3DSettingsServer::get_camera_group());
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [add_camera](#add_camera)(camera: `Camera3D`) |
-| `void` | [apply_to_cameras](#apply_to_cameras)() |
-| `StringName` | [get_camera_group](#get_camera_group)() static |
-| `float` | [get_far](#get_far)() const |
-| `float` | [get_field_of_view](#get_field_of_view)() const |
-| `float` | [get_head_bob_intensity](#get_head_bob_intensity)() const |
-| `Camera3D.KeepAspect` | [get_keep_aspect](#get_keep_aspect)() const |
-| `Camera3D[]` | [get_managed_cameras](#get_managed_cameras)() const |
-| `float` | [get_motion_blur_intensity](#get_motion_blur_intensity)() const |
-| `float` | [get_near](#get_near)() const |
-| `float` | [get_shake_intensity](#get_shake_intensity)() const |
-| `bool` | [has_camera](#has_camera)(camera: `Camera3D`) const |
-| `bool` | [is_enabled](#is_enabled)() const |
-| `void` | [remove_camera](#remove_camera)(camera: `Camera3D`) |
-| `void` | [set_enabled](#set_enabled)(enabled: `bool`) |
-| `void` | [set_far](#set_far)(far: `float`) |
-| `void` | [set_field_of_view](#set_field_of_view)(degrees: `float`) |
-| `void` | [set_head_bob_intensity](#set_head_bob_intensity)(intensity: `float`) |
-| `void` | [set_keep_aspect](#set_keep_aspect)(keep_aspect: `Camera3D.KeepAspect`) |
-| `void` | [set_motion_blur_intensity](#set_motion_blur_intensity)(intensity: `float`) |
-| `void` | [set_near](#set_near)(near: `float`) |
-| `void` | [set_shake_intensity](#set_shake_intensity)(intensity: `float`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `void` | [add_camera](#add_camera)(camera: `Camera3D`) |
+| 0.1.0 | `void` | [apply_to_cameras](#apply_to_cameras)() |
+| 0.1.0 | `StringName` | [get_camera_group](#get_camera_group)() static |
+| 0.1.0 | `float` | [get_far](#get_far)() const |
+| 0.1.0 | `float` | [get_field_of_view](#get_field_of_view)() const |
+| 0.1.0 | `float` | [get_head_bob_intensity](#get_head_bob_intensity)() const |
+| 0.1.0 | `Camera3D.KeepAspect` | [get_keep_aspect](#get_keep_aspect)() const |
+| 0.1.0 | `Camera3D[]` | [get_managed_cameras](#get_managed_cameras)() const |
+| 0.1.0 | `float` | [get_motion_blur_intensity](#get_motion_blur_intensity)() const |
+| 0.1.0 | `float` | [get_near](#get_near)() const |
+| 0.1.0 | `float` | [get_shake_intensity](#get_shake_intensity)() const |
+| 0.1.0 | `bool` | [has_camera](#has_camera)(camera: `Camera3D`) const |
+| 0.1.0 | `bool` | [is_enabled](#is_enabled)() const |
+| 0.1.0 | `void` | [remove_camera](#remove_camera)(camera: `Camera3D`) |
+| 0.1.0 | `void` | [set_enabled](#set_enabled)(enabled: `bool`) |
+| 0.1.0 | `void` | [set_far](#set_far)(far: `float`) |
+| 0.1.0 | `void` | [set_field_of_view](#set_field_of_view)(degrees: `float`) |
+| 0.1.0 | `void` | [set_head_bob_intensity](#set_head_bob_intensity)(intensity: `float`) |
+| 0.1.0 | `void` | [set_keep_aspect](#set_keep_aspect)(keep_aspect: `Camera3D.KeepAspect`) |
+| 0.1.0 | `void` | [set_motion_blur_intensity](#set_motion_blur_intensity)(intensity: `float`) |
+| 0.1.0 | `void` | [set_near](#set_near)(near: `float`) |
+| 0.1.0 | `void` | [set_shake_intensity](#set_shake_intensity)(intensity: `float`) |
 
 ## Signals
 

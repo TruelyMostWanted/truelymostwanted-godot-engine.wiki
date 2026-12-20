@@ -32,19 +32,19 @@ Use a `ClockCycle` for looks that follow the time of day: the sun, the sky colou
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| StringName | `animation` | `&""` |
-| NodePath | `animation_player` | `NodePath("")` |
-| StringName | `clock` | `&""` |
-| int | `period` | `3` |
-| float | `preview_progress` | `0.0` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.2 | StringName | `animation` | `&""` |
+| 0.3.2 | NodePath | `animation_player` | `NodePath("")` |
+| 0.3.2 | StringName | `clock` | `&""` |
+| 0.3.2 | int | `period` | `3` |
+| 0.3.2 | float | `preview_progress` | `0.0` |
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| float | `get_progress()` |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.2 | float | `get_progress()` |
 
 ## Property descriptions
 

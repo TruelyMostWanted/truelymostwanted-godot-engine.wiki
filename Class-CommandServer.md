@@ -79,12 +79,12 @@ Ref<CommandResult> result = CommandServer::get_singleton()->run("/reload");
 
 ## Properties
 
-| Type | Name (GDScript / C#) | Default |
-|---|---|---|
-| `BitField[Command.CommandKind]` | `enabled_kinds` / `EnabledKinds` | `CHAT \| GAMEPLAY` (+ `DEBUG` in debug builds) |
-| `PackedStringArray` | `history` / `History` (get only) | `[]` |
-| `String` | `history_path` / `HistoryPath` | `"user://command_history.txt"` |
-| `int` | `history_size` / `HistorySize` | `100` |
+| Version | Type | Name (GDScript / C#) | Default |
+|---|---|---|---|
+| 0.3.0 | `BitField[Command.CommandKind]` | `enabled_kinds` / `EnabledKinds` | `CHAT \| GAMEPLAY` (+ `DEBUG` in debug builds) |
+| 0.3.0 | `PackedStringArray` | `history` / `History` (get only) | `[]` |
+| 0.3.0 | `String` | `history_path` / `HistoryPath` | `"user://command_history.txt"` |
+| 0.3.0 | `int` | `history_size` / `HistorySize` | `100` |
 
 - `enabled_kinds`: the `Command.CommandKind` values that may run. In release builds the setter clears `KIND_DEBUG`. A cheat code command such as `/cheats enable` adds `KIND_CHEAT`.
 - `history`: the typed lines (see `run()`), oldest first. A line equal to the previous one is not added again.
@@ -93,19 +93,19 @@ Ref<CommandResult> result = CommandServer::get_singleton()->run("/reload");
 
 ## Methods
 
-| Return | Method (GDScript / C#) |
-|---|---|
-| `void` | `add_cheat_code(code: CheatCode)` / `AddCheatCode(CheatCode)` |
-| `void` | `add_commands(commands: Commands)` / `AddCommands(Commands)` |
-| `void` | `clear_history()` / `ClearHistory()` |
-| `PackedStringArray` | `complete(line: String)` / `Complete(string)` |
-| `CheatCode[]` | `get_cheat_codes()` / `GetCheatCodes()` |
-| `Command[]` | `get_commands()` / `GetCommands()` |
-| `bool` | `is_console_available() const` / `IsConsoleAvailable()` |
-| `void` | `remove_cheat_code(code: CheatCode)` / `RemoveCheatCode(CheatCode)` |
-| `void` | `remove_commands(commands: Commands)` / `RemoveCommands(Commands)` |
-| `Command` | `resolve(line: String)` / `Resolve(string)` |
-| `CommandResult` | `run(line: String, typed: bool = false)` / `Run(string, bool)` |
+| Version | Return | Method (GDScript / C#) |
+|---|---|---|
+| 0.3.0 | `void` | `add_cheat_code(code: CheatCode)` / `AddCheatCode(CheatCode)` |
+| 0.3.0 | `void` | `add_commands(commands: Commands)` / `AddCommands(Commands)` |
+| 0.3.0 | `void` | `clear_history()` / `ClearHistory()` |
+| 0.3.0 | `PackedStringArray` | `complete(line: String)` / `Complete(string)` |
+| 0.3.0 | `CheatCode[]` | `get_cheat_codes()` / `GetCheatCodes()` |
+| 0.3.0 | `Command[]` | `get_commands()` / `GetCommands()` |
+| 0.3.0 | `bool` | `is_console_available() const` / `IsConsoleAvailable()` |
+| 0.3.0 | `void` | `remove_cheat_code(code: CheatCode)` / `RemoveCheatCode(CheatCode)` |
+| 0.3.0 | `void` | `remove_commands(commands: Commands)` / `RemoveCommands(Commands)` |
+| 0.3.0 | `Command` | `resolve(line: String)` / `Resolve(string)` |
+| 0.3.0 | `CommandResult` | `run(line: String, typed: bool = false)` / `Run(string, bool)` |
 
 - `add_cheat_code(code)`: registers a cheat code. A registered code with the same `CheatCode.name` (also one of the `cheat_codes/<name>` project settings) is replaced. Adding a `once` code again lets it match again. Changes to a registered code and its steps apply to the next input event.
 - `add_commands()`: registers the commands of `commands`. Adding the same resource twice does nothing. Prints a warning for a command with an empty domain or the domain `help`, for a second command with the same `Command.get_full_name()`, and for a short value that another command already uses.
