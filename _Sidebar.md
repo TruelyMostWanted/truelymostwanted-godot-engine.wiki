@@ -1,10 +1,10 @@
-**[Home](Home)**
+## **[Home](Home)**
 
 **[Features overview](Features-Overview)**
 
 **[Planned: Version 0.4.0](Planned-Version-0.4.0)**
 
-### Guides
+## Guides
 
 <details>
 <summary><b>What's New?</b> (8)</summary>
@@ -295,7 +295,7 @@
 
 </details>
 
-### Class Reference
+## Class Reference
 
 <details>
 <summary><b>2D and physics</b> (13)</summary>
