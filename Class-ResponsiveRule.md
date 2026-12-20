@@ -15,18 +15,19 @@ One layout for the children of a `ResponsiveContainer`, and from which size on i
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [align_items](#align_items)<br>
-&emsp;5.2\. [direction](#direction)<br>
-&emsp;5.3\. [gap](#gap)<br>
-&emsp;5.4\. [justify](#justify)<br>
-&emsp;5.5\. [line_gap](#line_gap)<br>
-&emsp;5.6\. [min_aspect_ratio](#min_aspect_ratio)<br>
-&emsp;5.7\. [min_width](#min_width)<br>
-&emsp;5.8\. [wrap](#wrap)<br>
-6\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [align_items](#align_items)<br>
+&emsp;4.2\. [direction](#direction)<br>
+&emsp;4.3\. [gap](#gap)<br>
+&emsp;4.4\. [justify](#justify)<br>
+&emsp;4.5\. [line_gap](#line_gap)<br>
+&emsp;4.6\. [min_aspect_ratio](#min_aspect_ratio)<br>
+&emsp;4.7\. [min_width](#min_width)<br>
+&emsp;4.8\. [wrap](#wrap)<br>
+5\. [Decisions](#decisions)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -46,28 +47,6 @@ The layout values are those of [FlexContainer](Class-FlexContainer). A rule alwa
 - **Shared:** save the rule as a file and use it in several containers. A change reaches all of them in the same frame.
 
 Use it only on the main thread. It works the same on all platforms.
-
-**GDScript**
-```gdscript
-var wide := ResponsiveRule.new()
-wide.resource_name = "Wide"
-wide.min_aspect_ratio = 1.0
-wide.justify = FlexContainer.JUSTIFY_CENTER
-$Menu.rules = [wide] as Array[ResponsiveRule]
-```
-
-**C#**
-```csharp
-var wide = new ResponsiveRule();
-wide.ResourceName = "Wide";
-wide.MinAspectRatio = 1.0f;
-wide.Justify = FlexContainer.JustifyMode.Center;
-GetNode<ResponsiveContainer>(path: "Menu").Rules = new Godot.Collections.Array<ResponsiveRule> { wide };
-```
-
-## Tutorials
-
-- [Responsive layouts](Responsive-Layouts)
 
 ## Properties
 
@@ -153,3 +132,27 @@ Whether children that do not fit go to a new line. The default is `WRAP_NONE`. O
 | Why no largest width? | Another rule with a higher limit takes over there. (decided by the agent, 2026-12-20) | one rule from 600, one from 1000 |
 | Why no own property for the name? | Every resource has `resource_name`. (decided by the agent, 2026-12-20) | `rule.resource_name == "Wide"` |
 | Why are the layout values not "as the container"? | A rule then shows the whole layout, without looking at a second place. The gaps are often the same, so they can. (decided by the agent, 2026-12-20) | `gap = -1` |
+
+## Example
+
+**GDScript**
+```gdscript
+var wide := ResponsiveRule.new()
+wide.resource_name = "Wide"
+wide.min_aspect_ratio = 1.0
+wide.justify = FlexContainer.JUSTIFY_CENTER
+$Menu.rules = [wide] as Array[ResponsiveRule]
+```
+
+**C#**
+```csharp
+var wide = new ResponsiveRule();
+wide.ResourceName = "Wide";
+wide.MinAspectRatio = 1.0f;
+wide.Justify = FlexContainer.JustifyMode.Center;
+GetNode<ResponsiveContainer>(path: "Menu").Rules = new Godot.Collections.Array<ResponsiveRule> { wide };
+```
+
+## Guides
+
+- [Responsive layouts](Responsive-Layouts)

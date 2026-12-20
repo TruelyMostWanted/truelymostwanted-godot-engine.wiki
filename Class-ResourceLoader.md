@@ -16,70 +16,46 @@ A singleton for loading resource files.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Enumerations](#enumerations)<br>
-&emsp;4.1\. [enum CachedResourceKind (bitfield)](#enum-cachedresourcekind-bitfield)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [add_resource_format_loader](#add_resource_format_loader)<br>
-&emsp;5.2\. [get_cached_count](#get_cached_count)<br>
-&emsp;5.3\. [get_cached_count_for_type](#get_cached_count_for_type)<br>
-&emsp;5.4\. [get_cached_count_in_directory](#get_cached_count_in_directory)<br>
-&emsp;5.5\. [get_cached_count_with_extension](#get_cached_count_with_extension)<br>
-&emsp;5.6\. [get_cached_paths](#get_cached_paths)<br>
-&emsp;5.7\. [get_cached_paths_for_type](#get_cached_paths_for_type)<br>
-&emsp;5.8\. [get_cached_paths_in_directory](#get_cached_paths_in_directory)<br>
-&emsp;5.9\. [get_cached_paths_with_extension](#get_cached_paths_with_extension)<br>
-&emsp;5.10\. [get_cached_resources_for_type](#get_cached_resources_for_type)<br>
-&emsp;5.11\. [get_cached_type_counts](#get_cached_type_counts)<br>
-&emsp;5.12\. [get_manifest_paths](#get_manifest_paths)<br>
-&emsp;5.13\. [get_resource_type](#get_resource_type)<br>
-&emsp;5.14\. [has_extension_loader](#has_extension_loader)<br>
-&emsp;5.15\. [load](#load)<br>
-&emsp;5.16\. [load_manifest](#load_manifest)<br>
-&emsp;5.17\. [load_result](#load_result)<br>
-&emsp;5.18\. [load_threaded_get_manifest](#load_threaded_get_manifest)<br>
-&emsp;5.19\. [load_threaded_get_result](#load_threaded_get_result)<br>
-&emsp;5.20\. [load_threaded_get_status](#load_threaded_get_status)<br>
-&emsp;5.21\. [load_threaded_request](#load_threaded_request)<br>
-&emsp;5.22\. [load_threaded_request_manifest](#load_threaded_request_manifest)<br>
-&emsp;5.23\. [rebuild_extension_index](#rebuild_extension_index)<br>
-&emsp;5.24\. [register_extension_loader](#register_extension_loader)<br>
-&emsp;5.25\. [remove_resource_format_loader](#remove_resource_format_loader)<br>
-&emsp;5.26\. [set_abort_on_missing_resources](#set_abort_on_missing_resources)<br>
-&emsp;5.27\. [unregister_extension_loader](#unregister_extension_loader)<br>
-6\. [C# additions](#c-additions)<br>
-&emsp;6.1\. [TryLoad&lt;T&gt;](#tryloadlttgt)
+2\. [Methods](#methods)<br>
+3\. [Enumerations](#enumerations)<br>
+&emsp;3.1\. [enum CachedResourceKind (bitfield)](#enum-cachedresourcekind-bitfield)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [add_resource_format_loader](#add_resource_format_loader)<br>
+&emsp;4.2\. [get_cached_count](#get_cached_count)<br>
+&emsp;4.3\. [get_cached_count_for_type](#get_cached_count_for_type)<br>
+&emsp;4.4\. [get_cached_count_in_directory](#get_cached_count_in_directory)<br>
+&emsp;4.5\. [get_cached_count_with_extension](#get_cached_count_with_extension)<br>
+&emsp;4.6\. [get_cached_paths](#get_cached_paths)<br>
+&emsp;4.7\. [get_cached_paths_for_type](#get_cached_paths_for_type)<br>
+&emsp;4.8\. [get_cached_paths_in_directory](#get_cached_paths_in_directory)<br>
+&emsp;4.9\. [get_cached_paths_with_extension](#get_cached_paths_with_extension)<br>
+&emsp;4.10\. [get_cached_resources_for_type](#get_cached_resources_for_type)<br>
+&emsp;4.11\. [get_cached_type_counts](#get_cached_type_counts)<br>
+&emsp;4.12\. [get_manifest_paths](#get_manifest_paths)<br>
+&emsp;4.13\. [get_resource_type](#get_resource_type)<br>
+&emsp;4.14\. [has_extension_loader](#has_extension_loader)<br>
+&emsp;4.15\. [load](#load)<br>
+&emsp;4.16\. [load_manifest](#load_manifest)<br>
+&emsp;4.17\. [load_result](#load_result)<br>
+&emsp;4.18\. [load_threaded_get_manifest](#load_threaded_get_manifest)<br>
+&emsp;4.19\. [load_threaded_get_result](#load_threaded_get_result)<br>
+&emsp;4.20\. [load_threaded_get_status](#load_threaded_get_status)<br>
+&emsp;4.21\. [load_threaded_request](#load_threaded_request)<br>
+&emsp;4.22\. [load_threaded_request_manifest](#load_threaded_request_manifest)<br>
+&emsp;4.23\. [rebuild_extension_index](#rebuild_extension_index)<br>
+&emsp;4.24\. [register_extension_loader](#register_extension_loader)<br>
+&emsp;4.25\. [remove_resource_format_loader](#remove_resource_format_loader)<br>
+&emsp;4.26\. [set_abort_on_missing_resources](#set_abort_on_missing_resources)<br>
+&emsp;4.27\. [unregister_extension_loader](#unregister_extension_loader)<br>
+5\. [C# additions](#c-additions)<br>
+&emsp;5.1\. [TryLoad&lt;T&gt;](#tryloadlttgt)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
 `ResourceLoader` loads resource files and keeps loaded resources in a cache. This engine adds `get_cached_paths()`, which lists the paths of all cached resources, three filters on the cache (`get_cached_paths_for_type()`, `get_cached_paths_with_extension()`, `get_cached_paths_in_directory()`, see [Cached-Resource-Paths](Cached-Resource-Paths)), removes the limit of 64 registered format loaders (see [Resource-Format-Limits](Resource-Format-Limits)) finds loaders through an index by extension (see [Loader-Index](Loader-Index); script, C#, GDExtension and binary loaders are indexed too and `rebuild_extension_index()` reads changed lists again, see [Loader-Index](Loader-Index)), registers simple formats with one call (`register_extension_loader()`, `unregister_extension_loader()`, `has_extension_loader()`, see [Simple-Resource-Formats](Simple-Resource-Formats)), loads the files of a `FilesManifest` (`get_manifest_paths()`, `load_manifest()`, `load_threaded_request_manifest()`, see [File-Manifests](File-Manifests)) and reports why a load failed (`load_result()`, `load_threaded_get_result()`, C# `TryLoad<T>()`, see [Load-Results](Load-Results)). It also loads image, audio, video and scene files without import (see [Loader-Index](Loader-Index#load-runtime-files-next-to-imported-ones)). It is available as `ResourceLoader` in GDScript, as the static class `ResourceLoader` in C# (instance type `ResourceLoaderInstance`) and through `ResourceLoader::get_singleton()` in GDExtension.
-
-**GDScript**
-```gdscript
-var paths: PackedStringArray = ResourceLoader.get_cached_paths()
-```
-
-**C#**
-```csharp
-string[] paths = ResourceLoader.GetCachedPaths();
-```
-
-**C++ (GDExtension)**
-```cpp
-PackedStringArray paths = ResourceLoader::get_singleton()->get_cached_paths();
-```
-
-## Tutorials
-
-- [Guide: Image-Files](Image-Files), [Audio-Files](Audio-Files), [Video-Files](Video-Files), [Scene-Formats](Scene-Formats): runtime loaders for image, audio, video and glTF/GLB/FBX files
-- [Guide: Cached-Resource-Paths](Cached-Resource-Paths)
-- [Guide: Resource-Format-Limits](Resource-Format-Limits)
-- [Guide: File-Manifests](File-Manifests)
-- [Guide: Loader-Index](Loader-Index)
-- [Guide: Simple-Resource-Formats](Simple-Resource-Formats)
-- [Guide: Load-Results](Load-Results)
 
 ## Methods
 
@@ -720,3 +696,35 @@ else
     GD.PushError($"No icon: {error}");
 }
 ```
+
+## Example
+
+**GDScript**
+```gdscript
+var paths: PackedStringArray = ResourceLoader.get_cached_paths()
+```
+
+**C#**
+```csharp
+string[] paths = ResourceLoader.GetCachedPaths();
+```
+
+**C++ (GDExtension)**
+```cpp
+PackedStringArray paths = ResourceLoader::get_singleton()->get_cached_paths();
+```
+
+## Guides
+
+- [Guide: Image-Files](Image-Files), [Audio-Files](Audio-Files), [Video-Files](Video-Files), [Scene-Formats](Scene-Formats): runtime loaders for image, audio, video and glTF/GLB/FBX files
+- [Guide: Cached-Resource-Paths](Cached-Resource-Paths)
+- [Guide: Resource-Format-Limits](Resource-Format-Limits)
+- [Guide: File-Manifests](File-Manifests)
+- [Guide: Loader-Index](Loader-Index)
+- [Guide: Simple-Resource-Formats](Simple-Resource-Formats)
+- [Guide: Load-Results](Load-Results)
+- [Files, formats and loading](Files-Formats-And-Loading)
+- [Font files](Font-Files)
+- [Load Requests](Load-Requests)
+- [Resource paths](Resource-Paths)
+- [Scene Transitions](Scene-Transitions)

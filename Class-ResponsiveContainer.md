@@ -15,18 +15,19 @@ A container that chooses the layout of its children by the room it has: a row on
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Signals](#signals)<br>
-7\. [Signal Descriptions](#signal-descriptions)<br>
-&emsp;7.1\. [rule_changed](#rule_changed)<br>
-8\. [Property Descriptions](#property-descriptions)<br>
-&emsp;8.1\. [rules](#rules)<br>
-9\. [Method Descriptions](#method-descriptions)<br>
-&emsp;9.1\. [find_rule](#find_rule)<br>
-&emsp;9.2\. [get_active_rule](#get_active_rule)<br>
-10\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Signals](#signals)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [rules](#rules)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [find_rule](#find_rule)<br>
+&emsp;7.2\. [get_active_rule](#get_active_rule)<br>
+8\. [Signal Descriptions](#signal-descriptions)<br>
+&emsp;8.1\. [rule_changed](#rule_changed)<br>
+9\. [Decisions](#decisions)<br>
+10\. [Example](#example)<br>
+11\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -60,42 +61,6 @@ Two rules with the same limits and an empty rule give a warning too.
 
 Like every control, use it only on the main thread. It works the same on all platforms.
 
-**GDScript**
-```gdscript
-@onready var menu: ResponsiveContainer = $Safe/Column/Menu
-
-func _ready() -> void:
-	menu.rule_changed.connect(_on_rule_changed)
-
-func _on_rule_changed(rule: ResponsiveRule) -> void:
-	$Safe/Column/Logo.visible = rule != null
-```
-
-**C#**
-```csharp
-private ResponsiveContainer _menu;
-
-public override void _Ready()
-{
-    _menu = GetNode<ResponsiveContainer>(path: "Safe/Column/Menu");
-    _menu.RuleChanged += OnRuleChanged;
-}
-
-public override void _ExitTree()
-{
-    _menu.RuleChanged -= OnRuleChanged;
-}
-
-private void OnRuleChanged(ResponsiveRule rule)
-{
-    GetNode<Control>(path: "Safe/Column/Logo").Visible = rule != null;
-}
-```
-
-## Tutorials
-
-- [Responsive layouts](Responsive-Layouts)
-
 ## Properties
 
 | Version | Type | Name |
@@ -114,15 +79,6 @@ private void OnRuleChanged(ResponsiveRule rule)
 | Signal | Parameters |
 |---|---|
 | [rule_changed](#rule_changed) | rule: `ResponsiveRule` |
-
-## Signal Descriptions
-
-### rule_changed
-**rule_changed**(rule: `ResponsiveRule`)
-
-Emitted when another rule applies, after the children have their new places. `rule` is `null` when the own values of the container count again. It also comes when a rule applies for the first time, and not while the container is hidden.
-
-If your script changes children here, the container checks its rules again, at most once.
 
 ## Property Descriptions
 
@@ -159,6 +115,15 @@ GD.Print(onPhone == null); // True, the column
 
 Returns the rule that applies now, and `null` if the own values of the container count. In `_ready()` it is still `null`, because the container has no size before the end of the frame. Use [rule_changed](#rule_changed) there. It takes no input, so nothing can be invalid.
 
+## Signal Descriptions
+
+### rule_changed
+**rule_changed**(rule: `ResponsiveRule`)
+
+Emitted when another rule applies, after the children have their new places. `rule` is `null` when the own values of the container count again. It also comes when a rule applies for the first time, and not while the container is hidden.
+
+If your script changes children here, the container checks its rules again, at most once.
+
 ## Decisions
 
 | Question | Decision | Example |
@@ -169,3 +134,41 @@ Returns the rule that applies now, and `null` if the own values of the container
 | Can it stand inside another one? | Yes, and each one measures its own width. (decided by me, 2026-12-20) | cards and details of an inventory |
 | Can a rule hide a child? | Not yet. A signal and one line do it. (decided by the agent, 2026-12-20) | `logo.visible = rule != null` |
 | Why no animation? | It would run on every step while a window is resized. (decided by the agent, 2026-12-20) | start a `Tween` in `rule_changed` |
+
+## Example
+
+**GDScript**
+```gdscript
+@onready var menu: ResponsiveContainer = $Safe/Column/Menu
+
+func _ready() -> void:
+	menu.rule_changed.connect(_on_rule_changed)
+
+func _on_rule_changed(rule: ResponsiveRule) -> void:
+	$Safe/Column/Logo.visible = rule != null
+```
+
+**C#**
+```csharp
+private ResponsiveContainer _menu;
+
+public override void _Ready()
+{
+    _menu = GetNode<ResponsiveContainer>(path: "Safe/Column/Menu");
+    _menu.RuleChanged += OnRuleChanged;
+}
+
+public override void _ExitTree()
+{
+    _menu.RuleChanged -= OnRuleChanged;
+}
+
+private void OnRuleChanged(ResponsiveRule rule)
+{
+    GetNode<Control>(path: "Safe/Column/Logo").Visible = rule != null;
+}
+```
+
+## Guides
+
+- [Responsive layouts](Responsive-Layouts)

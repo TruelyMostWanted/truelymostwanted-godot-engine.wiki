@@ -14,50 +14,24 @@ The result of a resource save: the error code and the saver's message.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Property Descriptions](#property-descriptions)<br>
-&emsp;4.1\. [error](#error)<br>
-&emsp;4.2\. [error_message](#error_message)<br>
-&emsp;4.3\. [ok](#ok)<br>
-&emsp;4.4\. [path](#path)<br>
-5\. [C# additions](#c-additions)<br>
-&emsp;5.1\. [ResourceSaver.TrySave](#resourcesavertrysave)
+2\. [Properties](#properties)<br>
+3\. [Property Descriptions](#property-descriptions)<br>
+&emsp;3.1\. [error](#error)<br>
+&emsp;3.2\. [error_message](#error_message)<br>
+&emsp;3.3\. [ok](#ok)<br>
+&emsp;3.4\. [path](#path)<br>
+4\. [C# additions](#c-additions)<br>
+&emsp;4.1\. [ResourceSaver.TrySave](#resourcesavertrysave)<br>
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
 A `ResourceSaveResult` is returned by [`ResourceSaver.save_result()`](Class-ResourceSaver#save_result). Unlike [`ResourceSaver.save()`](Class-ResourceSaver#save), which returns only an `Error` code, it also holds the message the saver printed, so the caller can show or log *why* a save failed. It is read-only after creation.
 
-**GDScript**
-```gdscript
-var result := ResourceSaver.save_result(save_game, "user://save_1.tres")
-if not result.ok:
-	push_error("Saving failed: %s" % result.error_message)
-```
-
-**C#**
-```csharp
-ResourceSaveResult result = ResourceSaver.SaveResult(saveGame, "user://save_1.tres");
-if (!result.Ok)
-{
-    GD.PushError($"Saving failed: {result.ErrorMessage}");
-}
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<ResourceSaveResult> result = ResourceSaver::get_singleton()->save_result(save_game, "user://save_1.tres");
-if (!result->is_ok()) {
-	UtilityFunctions::push_error("Saving failed: ", result->get_error_message());
-}
-```
 
 In C#, `ResourceSaver.TrySave(resource, path, out Error error)` offers the usual `Try` pattern.
-
-## Tutorials
-
-- [Guide: Load-Results](Load-Results)
 
 ## Properties
 
@@ -108,3 +82,33 @@ if (!ResourceSaver.TrySave(settings, "user://settings.tres", out Error error))
     GD.PushError($"Settings not saved: {error}");
 }
 ```
+
+## Example
+
+**GDScript**
+```gdscript
+var result := ResourceSaver.save_result(save_game, "user://save_1.tres")
+if not result.ok:
+	push_error("Saving failed: %s" % result.error_message)
+```
+
+**C#**
+```csharp
+ResourceSaveResult result = ResourceSaver.SaveResult(saveGame, "user://save_1.tres");
+if (!result.Ok)
+{
+    GD.PushError($"Saving failed: {result.ErrorMessage}");
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<ResourceSaveResult> result = ResourceSaver::get_singleton()->save_result(save_game, "user://save_1.tres");
+if (!result->is_ok()) {
+	UtilityFunctions::push_error("Saving failed: ", result->get_error_message());
+}
+```
+
+## Guides
+
+- [Guide: Load-Results](Load-Results)

@@ -14,18 +14,19 @@ A catalog of localized resource paths.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [channel](#channel)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [add_translation_remaps](#add_translation_remaps)<br>
-&emsp;6.2\. [get_expected_type](#get_expected_type)<br>
-&emsp;6.3\. [get_localized_path](#get_localized_path)<br>
-&emsp;6.4\. [set_expected_type](#set_expected_type)<br>
-&emsp;6.5\. [set_localized_path](#set_localized_path)<br>
-&emsp;6.6\. [to_translation_remaps](#to_translation_remaps)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [channel](#channel)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [add_translation_remaps](#add_translation_remaps)<br>
+&emsp;5.2\. [get_expected_type](#get_expected_type)<br>
+&emsp;5.3\. [get_localized_path](#get_localized_path)<br>
+&emsp;5.4\. [set_expected_type](#set_expected_type)<br>
+&emsp;5.5\. [set_localized_path](#set_localized_path)<br>
+&emsp;5.6\. [to_translation_remaps](#to_translation_remaps)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -33,37 +34,6 @@ A catalog of localized resource paths.
 A `ResourceLocalizationCatalog` maps the path of a resource (the key) to its localized path per locale, for example `res://voice/intro.ogg` to `res://voice/de/intro.ogg` in `"de"`. Each key can name the resource type it expects. See [LocalizationCatalog](Class-LocalizationCatalog) for the file formats; in CSV the expected type is the `?type` column, in the other formats the `_type` field.
 
 It holds the same data as the project setting `internationalization/locale/translation_remaps`; `add_translation_remaps()` and `to_translation_remaps()` convert between both.
-
-**GDScript**
-```gdscript
-var catalog = ResourceLocalizationCatalog.new()
-catalog.set_localized_path("res://voice/intro.ogg", "de", "res://voice/de/intro.ogg")
-catalog.set_expected_type("res://voice/intro.ogg", &"AudioStream")
-print(catalog.to_translation_remaps()) # { "res://voice/intro.ogg": ["res://voice/de/intro.ogg:de"] }
-```
-
-**C#**
-```csharp
-var catalog = new ResourceLocalizationCatalog();
-catalog.SetLocalizedPath("res://voice/intro.ogg", "de", "res://voice/de/intro.ogg");
-catalog.SetExpectedType("res://voice/intro.ogg", "AudioStream");
-GD.Print(catalog.ToTranslationRemaps());
-```
-
-**C++ (GDExtension)**
-```cpp
-#include <godot_cpp/classes/resource_localization_catalog.hpp>
-
-Ref<ResourceLocalizationCatalog> catalog;
-catalog.instantiate();
-catalog->set_localized_path("res://voice/intro.ogg", "de", "res://voice/de/intro.ogg");
-catalog->set_expected_type("res://voice/intro.ogg", "AudioStream");
-UtilityFunctions::print(catalog->to_translation_remaps());
-```
-
-## Tutorials
-
-- [Guide: Localization catalogs](Localization-Catalogs)
 
 ## Properties
 
@@ -120,3 +90,38 @@ Sets the path of `key` in `locale`. Adds the key and the locale if needed. An em
 `Dictionary` **to_translation_remaps**()
 
 Returns the catalog as a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) in the form of the project setting `internationalization/locale/translation_remaps`. Keys without a localized path are left out. Loads all locales.
+
+## Example
+
+**GDScript**
+```gdscript
+var catalog = ResourceLocalizationCatalog.new()
+catalog.set_localized_path("res://voice/intro.ogg", "de", "res://voice/de/intro.ogg")
+catalog.set_expected_type("res://voice/intro.ogg", &"AudioStream")
+print(catalog.to_translation_remaps()) # { "res://voice/intro.ogg": ["res://voice/de/intro.ogg:de"] }
+```
+
+**C#**
+```csharp
+var catalog = new ResourceLocalizationCatalog();
+catalog.SetLocalizedPath("res://voice/intro.ogg", "de", "res://voice/de/intro.ogg");
+catalog.SetExpectedType("res://voice/intro.ogg", "AudioStream");
+GD.Print(catalog.ToTranslationRemaps());
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/resource_localization_catalog.hpp>
+
+Ref<ResourceLocalizationCatalog> catalog;
+catalog.instantiate();
+catalog->set_localized_path("res://voice/intro.ogg", "de", "res://voice/de/intro.ogg");
+catalog->set_expected_type("res://voice/intro.ogg", "AudioStream");
+UtilityFunctions::print(catalog->to_translation_remaps());
+```
+
+## Guides
+
+- [Guide: Localization catalogs](Localization-Catalogs)
+- [Editing Catalogs](Localization-Editor)
+- [Localization](Localization)

@@ -14,15 +14,16 @@ Imports an Opus audio file for playback.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Property Descriptions](#property-descriptions)<br>
-&emsp;4.1\. [bar_beats](#bar_beats)<br>
-&emsp;4.2\. [beat_count](#beat_count)<br>
-&emsp;4.3\. [bpm](#bpm)<br>
-&emsp;4.4\. [loop](#loop)<br>
-&emsp;4.5\. [loop_offset](#loop_offset)<br>
-5\. [Import options](#import-options)
+2\. [Properties](#properties)<br>
+3\. [Property Descriptions](#property-descriptions)<br>
+&emsp;3.1\. [bar_beats](#bar_beats)<br>
+&emsp;3.2\. [beat_count](#beat_count)<br>
+&emsp;3.3\. [bpm](#bpm)<br>
+&emsp;3.4\. [loop](#loop)<br>
+&emsp;3.5\. [loop_offset](#loop_offset)<br>
+4\. [Import options](#import-options)<br>
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -32,40 +33,6 @@ Opus is a lossy audio format, with better audio quality compared to [ResourceImp
 In most cases, it's recommended to use Opus over MP3. However, if you're using an MP3 sound source with no higher quality source available, then it's recommended to use the MP3 file directly to avoid double lossy compression.
 
 Opus requires more CPU to decode than [ResourceImporterWAV](https://docs.godotengine.org/en/stable/classes/class_resourceimporterwav.html). If you need to play a lot of simultaneous sounds, it's recommended to use WAV for those sounds instead, especially if targeting low-end devices.
-
-**GDScript**
-```gdscript
-var cfg := ConfigFile.new()
-cfg.load("res://music/theme.opus.import")
-cfg.set_value("params", "loop", true)
-cfg.set_value("params", "loop_offset", 2.0)
-cfg.save("res://music/theme.opus.import")
-EditorInterface.get_resource_filesystem().reimport_files(["res://music/theme.opus"])
-```
-
-**C#**
-```csharp
-var cfg = new ConfigFile();
-cfg.Load("res://music/theme.opus.import");
-cfg.SetValue("params", "loop", true);
-cfg.SetValue("params", "loop_offset", 2.0);
-cfg.Save("res://music/theme.opus.import");
-EditorInterface.Singleton.GetResourceFilesystem().ReimportFiles(["res://music/theme.opus"]);
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<ConfigFile> cfg;
-cfg.instantiate();
-cfg->load("res://music/theme.opus.import");
-cfg->set_value("params", "loop", true);
-cfg->set_value("params", "loop_offset", 2.0);
-cfg->save("res://music/theme.opus.import");
-```
-
-## Tutorials
-
-- [Guide: 195-feature-opus-audio](Opus-Audio)
 
 ## Properties
 
@@ -129,3 +96,39 @@ A more convenient editor for `loop_offset` is provided in the **Advanced Import 
 - **bar_beats**, **beat_count**, **bpm**: only for interactive music; the Advanced Import Settings dialog edits them with a preview.
 - **loop**: after the end (or the last beat), playback restarts at `loop_offset`. `AudioStreamPlayer.finished` is not emitted for looping audio.
 - **loop_offset**: seconds from the start where the loop begins; `0.0` loops the whole file. Only used with `loop`.
+
+## Example
+
+**GDScript**
+```gdscript
+var cfg := ConfigFile.new()
+cfg.load("res://music/theme.opus.import")
+cfg.set_value("params", "loop", true)
+cfg.set_value("params", "loop_offset", 2.0)
+cfg.save("res://music/theme.opus.import")
+EditorInterface.get_resource_filesystem().reimport_files(["res://music/theme.opus"])
+```
+
+**C#**
+```csharp
+var cfg = new ConfigFile();
+cfg.Load("res://music/theme.opus.import");
+cfg.SetValue("params", "loop", true);
+cfg.SetValue("params", "loop_offset", 2.0);
+cfg.Save("res://music/theme.opus.import");
+EditorInterface.Singleton.GetResourceFilesystem().ReimportFiles(["res://music/theme.opus"]);
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<ConfigFile> cfg;
+cfg.instantiate();
+cfg->load("res://music/theme.opus.import");
+cfg->set_value("params", "loop", true);
+cfg->set_value("params", "loop_offset", 2.0);
+cfg->save("res://music/theme.opus.import");
+```
+
+## Guides
+
+- [Guide: 195-feature-opus-audio](Opus-Audio)

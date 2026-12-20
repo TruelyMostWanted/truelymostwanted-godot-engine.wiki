@@ -14,85 +14,40 @@ A connection to an SQLite database file.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Enumerations](#enumerations)<br>
-&emsp;4.1\. [enum OpenMode](#enum-openmode)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [begin_transaction](#begin_transaction)<br>
-&emsp;5.2\. [close](#close)<br>
-&emsp;5.3\. [commit](#commit)<br>
-&emsp;5.4\. [execute](#execute)<br>
-&emsp;5.5\. [get_changes](#get_changes)<br>
-&emsp;5.6\. [get_column_count](#get_column_count)<br>
-&emsp;5.7\. [get_column_names](#get_column_names)<br>
-&emsp;5.8\. [get_columns](#get_columns)<br>
-&emsp;5.9\. [get_database_path](#get_database_path)<br>
-&emsp;5.10\. [get_last_error](#get_last_error)<br>
-&emsp;5.11\. [get_last_error_message](#get_last_error_message)<br>
-&emsp;5.12\. [get_last_insert_rowid](#get_last_insert_rowid)<br>
-&emsp;5.13\. [get_open_mode](#get_open_mode)<br>
-&emsp;5.14\. [get_row_count](#get_row_count)<br>
-&emsp;5.15\. [get_table_names](#get_table_names)<br>
-&emsp;5.16\. [has_table](#has_table)<br>
-&emsp;5.17\. [is_in_transaction](#is_in_transaction)<br>
-&emsp;5.18\. [is_open](#is_open)<br>
-&emsp;5.19\. [open](#open)<br>
-&emsp;5.20\. [prepare](#prepare)<br>
-&emsp;5.21\. [query](#query)<br>
-&emsp;5.22\. [rollback](#rollback)
+2\. [Methods](#methods)<br>
+3\. [Enumerations](#enumerations)<br>
+&emsp;3.1\. [enum OpenMode](#enum-openmode)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [begin_transaction](#begin_transaction)<br>
+&emsp;4.2\. [close](#close)<br>
+&emsp;4.3\. [commit](#commit)<br>
+&emsp;4.4\. [execute](#execute)<br>
+&emsp;4.5\. [get_changes](#get_changes)<br>
+&emsp;4.6\. [get_column_count](#get_column_count)<br>
+&emsp;4.7\. [get_column_names](#get_column_names)<br>
+&emsp;4.8\. [get_columns](#get_columns)<br>
+&emsp;4.9\. [get_database_path](#get_database_path)<br>
+&emsp;4.10\. [get_last_error](#get_last_error)<br>
+&emsp;4.11\. [get_last_error_message](#get_last_error_message)<br>
+&emsp;4.12\. [get_last_insert_rowid](#get_last_insert_rowid)<br>
+&emsp;4.13\. [get_open_mode](#get_open_mode)<br>
+&emsp;4.14\. [get_row_count](#get_row_count)<br>
+&emsp;4.15\. [get_table_names](#get_table_names)<br>
+&emsp;4.16\. [has_table](#has_table)<br>
+&emsp;4.17\. [is_in_transaction](#is_in_transaction)<br>
+&emsp;4.18\. [is_open](#is_open)<br>
+&emsp;4.19\. [open](#open)<br>
+&emsp;4.20\. [prepare](#prepare)<br>
+&emsp;4.21\. [query](#query)<br>
+&emsp;4.22\. [rollback](#rollback)<br>
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
 `SQLiteDatabase` opens an SQLite 3 database file and runs SQL on it. All file access goes through [FileAccess](https://docs.godotengine.org/en/stable/classes/class_fileaccess.html), so databases work in `user://` (also on the Web, where `user://` is stored in IndexedDB), in absolute paths, and read-only in `res://` and exported PCK files.
 
-**GDScript**
-```gdscript
-var db = SQLiteDatabase.new()
-if db.open("user://save.db") != OK:
-	push_error(db.get_last_error_message())
-	return
-db.execute("CREATE TABLE IF NOT EXISTS scores (name TEXT, points INTEGER);")
-db.execute("INSERT INTO scores VALUES (?, ?);", ["Ada", 120])
-for row in db.query("SELECT name, points FROM scores WHERE points > :min;", { "min": 100 }):
-	print(row.name, ": ", row.points)
-db.close()
-```
-
-**C#**
-```csharp
-var db = new SQLiteDatabase();
-if (db.Open("user://save.db") != Error.Ok)
-{
-    GD.PushError(db.GetLastErrorMessage());
-    return;
-}
-db.Execute("CREATE TABLE IF NOT EXISTS scores (name TEXT, points INTEGER);");
-db.Execute("INSERT INTO scores VALUES (?, ?);", new Godot.Collections.Array { "Ada", 120 });
-foreach (var row in db.Query("SELECT name, points FROM scores WHERE points > :min;",
-    new Godot.Collections.Dictionary { { "min", 100 } }))
-{
-    GD.Print(row["name"], ": ", row["points"]);
-}
-db.Close();
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<SQLiteDatabase> db;
-db.instantiate();
-if (db->open("user://save.db") != OK) {
-	UtilityFunctions::push_error(db->get_last_error_message());
-	return;
-}
-db->execute("CREATE TABLE IF NOT EXISTS scores (name TEXT, points INTEGER);");
-Array params;
-params.push_back("Ada");
-params.push_back(120);
-db->execute("INSERT INTO scores VALUES (?, ?);", params);
-db->close();
-```
 
 Parameters are passed as an [Array](https://docs.godotengine.org/en/stable/classes/class_array.html) for positional placeholders (`?`, `?1`) or as a [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) for named placeholders (`:name`, `@name`, `$name`; the keys are written without the prefix). Values map to SQLite types as follows: `null` to NULL, `bool` and `int` to INTEGER, `float` to REAL, [String](https://docs.godotengine.org/en/stable/classes/class_string.html) and [StringName](https://docs.godotengine.org/en/stable/classes/class_stringname.html) to TEXT, [PackedByteArray](https://docs.godotengine.org/en/stable/classes/class_packedbytearray.html) to BLOB. Other types are rejected with `ERR_INVALID_PARAMETER`. Results come back as `int`, `float`, [String](https://docs.godotengine.org/en/stable/classes/class_string.html), [PackedByteArray](https://docs.godotengine.org/en/stable/classes/class_packedbytearray.html) or `null`.
 
@@ -146,10 +101,6 @@ The schema methods (`get_table_names()`, `has_table()`, `get_columns()`, `get_co
 **Note:** Databases in `res://` are read-only for scripts, also in the editor (the Inspector's table editor can still change them). To modify a database shipped with the project, copy it to `user://` first, for example with [`DirAccess.copy_absolute()`](https://docs.godotengine.org/en/latest/classes/class_diraccess.html#class-diraccess-method-copy-absolute).
 
 **Note:** On the Web, the rollback journal is kept in memory and the database file is written to IndexedDB on every commit.
-
-## Tutorials
-
-- [Guide: SQLite](SQLite)
 
 ## Methods
 
@@ -315,3 +266,56 @@ Runs `sql` like `execute()` and returns its result rows. Each row is a [Dictiona
 `Error` **rollback**()
 
 Discards the changes of the current transaction (`ROLLBACK`). Returns `ERR_QUERY_FAILED` if no transaction is active.
+
+## Example
+
+**GDScript**
+```gdscript
+var db = SQLiteDatabase.new()
+if db.open("user://save.db") != OK:
+	push_error(db.get_last_error_message())
+	return
+db.execute("CREATE TABLE IF NOT EXISTS scores (name TEXT, points INTEGER);")
+db.execute("INSERT INTO scores VALUES (?, ?);", ["Ada", 120])
+for row in db.query("SELECT name, points FROM scores WHERE points > :min;", { "min": 100 }):
+	print(row.name, ": ", row.points)
+db.close()
+```
+
+**C#**
+```csharp
+var db = new SQLiteDatabase();
+if (db.Open("user://save.db") != Error.Ok)
+{
+    GD.PushError(db.GetLastErrorMessage());
+    return;
+}
+db.Execute("CREATE TABLE IF NOT EXISTS scores (name TEXT, points INTEGER);");
+db.Execute("INSERT INTO scores VALUES (?, ?);", new Godot.Collections.Array { "Ada", 120 });
+foreach (var row in db.Query("SELECT name, points FROM scores WHERE points > :min;",
+    new Godot.Collections.Dictionary { { "min", 100 } }))
+{
+    GD.Print(row["name"], ": ", row["points"]);
+}
+db.Close();
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<SQLiteDatabase> db;
+db.instantiate();
+if (db->open("user://save.db") != OK) {
+	UtilityFunctions::push_error(db->get_last_error_message());
+	return;
+}
+db->execute("CREATE TABLE IF NOT EXISTS scores (name TEXT, points INTEGER);");
+Array params;
+params.push_back("Ada");
+params.push_back(120);
+db->execute("INSERT INTO scores VALUES (?, ?);", params);
+db->close();
+```
+
+## Guides
+
+- [Guide: SQLite](SQLite)

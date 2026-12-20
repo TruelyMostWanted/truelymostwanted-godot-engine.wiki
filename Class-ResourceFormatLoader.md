@@ -16,27 +16,21 @@ Loads a specific resource type from a file.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Enumerations](#enumerations)<br>
-&emsp;4.1\. [enum CacheMode](#enum-cachemode)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [_get_recognized_extensions](#_get_recognized_extensions)<br>
-&emsp;5.2\. [_get_resource_script_class](#_get_resource_script_class)<br>
-&emsp;5.3\. [_get_resource_type](#_get_resource_type)<br>
-&emsp;5.4\. [_load](#_load)<br>
-&emsp;5.5\. [_recognize_path](#_recognize_path)
+2\. [Methods](#methods)<br>
+3\. [Enumerations](#enumerations)<br>
+&emsp;3.1\. [enum CacheMode](#enum-cachemode)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [_get_recognized_extensions](#_get_recognized_extensions)<br>
+&emsp;4.2\. [_get_resource_script_class](#_get_resource_script_class)<br>
+&emsp;4.3\. [_get_resource_type](#_get_resource_type)<br>
+&emsp;4.4\. [_load](#_load)<br>
+&emsp;4.5\. [_recognize_path](#_recognize_path)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
 `ResourceLoader` finds loaders through an index by extension (see [Loader-Index](Loader-Index)). A loader is only asked for paths with one of the extensions from `_get_recognized_extensions()`. This includes loaders in GDScript, C# and GDExtension (see [Loader-Index](Loader-Index)): their list is read when they are added, and `ResourceLoader.rebuild_extension_index()` reads it again. A loader that implements `_recognize_path()` is asked for every path, as in upstream Godot. There are no limits on the number of loaders (see [Resource-Format-Limits](Resource-Format-Limits)).
-
-## Tutorials
-
-- [Guide: Loader-Index](Loader-Index)
-- [Guide: Resource-Format-Limits](Resource-Format-Limits)
-- [Guide: Load-Results](Load-Results)
 
 ## Methods
 
@@ -209,3 +203,10 @@ bool MyLoader::_recognize_path(const String &p_path, const StringName &p_type) c
 	return p_path.ends_with("_level.json");
 }
 ```
+
+## Guides
+
+- [Guide: Loader-Index](Loader-Index)
+- [Guide: Resource-Format-Limits](Resource-Format-Limits)
+- [Guide: Load-Results](Load-Results)
+- [Resource paths](Resource-Paths)

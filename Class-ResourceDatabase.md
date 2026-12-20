@@ -14,24 +14,25 @@ Keeps resources in memory and finds them by path, key, type or pattern.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Signals](#signals)<br>
-&emsp;4.1\. [preload_finished(preloads: `Preloads`, error: `Error`)](#preload_finishedpreloads-preloads-error-error)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [add_resource](#add_resource)<br>
-&emsp;5.2\. [add_resource_if_missing](#add_resource_if_missing)<br>
-&emsp;5.3\. [clear](#clear)<br>
-&emsp;5.4\. [find_keys](#find_keys)<br>
-&emsp;5.5\. [find_resources](#find_resources)<br>
-&emsp;5.6\. [get_entry_count](#get_entry_count)<br>
-&emsp;5.7\. [get_memory_usage](#get_memory_usage)<br>
-&emsp;5.8\. [get_resource](#get_resource)<br>
-&emsp;5.9\. [has_resource](#has_resource)<br>
-&emsp;5.10\. [is_preloading](#is_preloading)<br>
-&emsp;5.11\. [preload_from](#preload_from)<br>
-&emsp;5.12\. [preload_resource](#preload_resource)<br>
-&emsp;5.13\. [remove_matching](#remove_matching)
+2\. [Methods](#methods)<br>
+3\. [Signals](#signals)<br>
+&emsp;3.1\. [preload_finished(preloads: `Preloads`, error: `Error`)](#preload_finishedpreloads-preloads-error-error)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [add_resource](#add_resource)<br>
+&emsp;4.2\. [add_resource_if_missing](#add_resource_if_missing)<br>
+&emsp;4.3\. [clear](#clear)<br>
+&emsp;4.4\. [find_keys](#find_keys)<br>
+&emsp;4.5\. [find_resources](#find_resources)<br>
+&emsp;4.6\. [get_entry_count](#get_entry_count)<br>
+&emsp;4.7\. [get_memory_usage](#get_memory_usage)<br>
+&emsp;4.8\. [get_resource](#get_resource)<br>
+&emsp;4.9\. [has_resource](#has_resource)<br>
+&emsp;4.10\. [is_preloading](#is_preloading)<br>
+&emsp;4.11\. [preload_from](#preload_from)<br>
+&emsp;4.12\. [preload_resource](#preload_resource)<br>
+&emsp;4.13\. [remove_matching](#remove_matching)<br>
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -51,44 +52,6 @@ Every stored resource stays in memory until `remove_matching()` or `clear()`. Pr
 **Note:** `ResourceLoader.CACHE_MODE_REPLACE` updates a stored resource in place. `ResourceLoader.CACHE_MODE_IGNORE` returns a new instance and leaves the database unchanged.
 
 **Note:** Without thread support (the default Web export) or on a single-core device, `preload_from()` always loads synchronously.
-
-**GDScript**
-```gdscript
-var preloads := Preloads.new()
-preloads.paths = PackedStringArray(["res://items/sword.tres", "res://items/shield.tres"])
-preloads.keys = { "hero_sword": "res://items/sword.tres" }
-ResourceDatabase.preload_finished.connect(func(_preloads, error): print("Preloaded: ", error_string(error)))
-ResourceDatabase.preload_from(preloads)
-
-# Later, anywhere:
-var sword: Item = ResourceDatabase.get_resource("hero_sword")
-var swords := ResourceDatabase.find_resources("%sword%", "Item")
-```
-
-**C#**
-```csharp
-var preloads = new Preloads();
-preloads.Paths = ["res://items/sword.tres", "res://items/shield.tres"];
-preloads.Keys = new Godot.Collections.Dictionary<string, string> { { "hero_sword", "res://items/sword.tres" } };
-ResourceDatabase.Singleton.PreloadFinished += (loaded, error) => GD.Print("Preloaded: ", error);
-ResourceDatabase.PreloadFrom(preloads);
-
-// Later, anywhere:
-var sword = ResourceDatabase.GetResource("hero_sword");
-var swords = ResourceDatabase.FindResources("%sword%", "Item");
-```
-
-**C++ (GDExtension)**
-```cpp
-ResourceDatabase *db = ResourceDatabase::get_singleton();
-db->preload_resource("res://items/sword.tres", "hero_sword");
-Ref<Resource> sword = db->get_resource("hero_sword");
-TypedArray<Resource> swords = db->find_resources("%sword%", "Item");
-```
-
-## Tutorials
-
-- [Guide: Resource-Database](Resource-Database)
 
 ## Methods
 
@@ -185,3 +148,45 @@ Loads the resource at `path` now and stores it under its resource path. If `key`
 `int` **remove_matching**(pattern: `String`)
 
 Removes every entry whose path or key matches `pattern` (see the class description) and returns the number of removed entries. An empty pattern matches every entry. Resources that nothing else references are freed.
+
+## Example
+
+**GDScript**
+```gdscript
+var preloads := Preloads.new()
+preloads.paths = PackedStringArray(["res://items/sword.tres", "res://items/shield.tres"])
+preloads.keys = { "hero_sword": "res://items/sword.tres" }
+ResourceDatabase.preload_finished.connect(func(_preloads, error): print("Preloaded: ", error_string(error)))
+ResourceDatabase.preload_from(preloads)
+
+# Later, anywhere:
+var sword: Item = ResourceDatabase.get_resource("hero_sword")
+var swords := ResourceDatabase.find_resources("%sword%", "Item")
+```
+
+**C#**
+```csharp
+var preloads = new Preloads();
+preloads.Paths = ["res://items/sword.tres", "res://items/shield.tres"];
+preloads.Keys = new Godot.Collections.Dictionary<string, string> { { "hero_sword", "res://items/sword.tres" } };
+ResourceDatabase.Singleton.PreloadFinished += (loaded, error) => GD.Print("Preloaded: ", error);
+ResourceDatabase.PreloadFrom(preloads);
+
+// Later, anywhere:
+var sword = ResourceDatabase.GetResource("hero_sword");
+var swords = ResourceDatabase.FindResources("%sword%", "Item");
+```
+
+**C++ (GDExtension)**
+```cpp
+ResourceDatabase *db = ResourceDatabase::get_singleton();
+db->preload_resource("res://items/sword.tres", "hero_sword");
+Ref<Resource> sword = db->get_resource("hero_sword");
+TypedArray<Resource> swords = db->find_resources("%sword%", "Item");
+```
+
+## Guides
+
+- [Guide: Resource-Database](Resource-Database)
+- [Scene Transitions](Scene-Transitions)
+- [Startup preloads](Startup-Preloads)

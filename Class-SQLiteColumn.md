@@ -14,77 +14,23 @@ A column of a table in an [SQLiteDatabase](Class-SQLiteDatabase).
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Enumerations](#enumerations)<br>
-&emsp;4.1\. [enum Affinity](#enum-affinity)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [affinity](#affinity)<br>
-&emsp;5.2\. [declared_type](#declared_type)<br>
-&emsp;5.3\. [default_value](#default_value)<br>
-&emsp;5.4\. [name](#name)<br>
-&emsp;5.5\. [not_null](#not_null)<br>
-&emsp;5.6\. [primary_key_index](#primary_key_index)
+2\. [Properties](#properties)<br>
+3\. [Enumerations](#enumerations)<br>
+&emsp;3.1\. [enum Affinity](#enum-affinity)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [affinity](#affinity)<br>
+&emsp;4.2\. [declared_type](#declared_type)<br>
+&emsp;4.3\. [default_value](#default_value)<br>
+&emsp;4.4\. [name](#name)<br>
+&emsp;4.5\. [not_null](#not_null)<br>
+&emsp;4.6\. [primary_key_index](#primary_key_index)<br>
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
 [`SQLiteDatabase.get_columns()`](Class-SQLiteDatabase#get_columns) returns one `SQLiteColumn` per column of a table, in table order. All properties are read-only: an `SQLiteColumn` describes the table as it was when [`SQLiteDatabase.get_columns()`](Class-SQLiteDatabase#get_columns) was called and does not change with it.
-
-**GDScript**
-```gdscript
-for column in db.get_columns("items"):
-	var text = column.name + " " + column.declared_type
-	if column.primary_key_index > 0:
-		text += " (key)"
-	if column.not_null:
-		text += " NOT NULL"
-	print(text)
-```
-
-**C#**
-```csharp
-foreach (SQLiteColumn column in db.GetColumns("items"))
-{
-    string text = column.Name + " " + column.DeclaredType;
-    if (column.PrimaryKeyIndex > 0)
-    {
-        text += " (key)";
-    }
-    if (column.NotNull)
-    {
-        text += " NOT NULL";
-    }
-    if (column.Affinity == SQLiteColumn.AffinityEnum.Integer)
-    {
-        text += " [integer]";
-    }
-    GD.Print(text);
-}
-```
-
-**C++ (GDExtension)**
-```cpp
-TypedArray<SQLiteColumn> columns = db->get_columns("items");
-for (int i = 0; i < columns.size(); i++) {
-	Ref<SQLiteColumn> column = columns[i];
-	String text = column->get_name() + " " + column->get_declared_type();
-	if (column->get_primary_key_index() > 0) {
-		text += " (key)";
-	}
-	if (column->is_not_null()) {
-		text += " NOT NULL";
-	}
-	if (column->get_affinity() == SQLiteColumn::AFFINITY_INTEGER) {
-		text += " [integer]";
-	}
-	UtilityFunctions::print(text);
-}
-```
-
-## Tutorials
-
-- [Guide: SQLite](SQLite)
 
 ## Properties
 
@@ -150,3 +96,60 @@ If `true`, the column has a `NOT NULL` constraint.
 - `int get_primary_key_index()`
 
 The position of the column in the primary key, starting at `1`. `0` if the column is not part of the primary key. For `PRIMARY KEY (b, a)`, `b` is `1` and `a` is `2`.
+
+## Example
+
+**GDScript**
+```gdscript
+for column in db.get_columns("items"):
+	var text = column.name + " " + column.declared_type
+	if column.primary_key_index > 0:
+		text += " (key)"
+	if column.not_null:
+		text += " NOT NULL"
+	print(text)
+```
+
+**C#**
+```csharp
+foreach (SQLiteColumn column in db.GetColumns("items"))
+{
+    string text = column.Name + " " + column.DeclaredType;
+    if (column.PrimaryKeyIndex > 0)
+    {
+        text += " (key)";
+    }
+    if (column.NotNull)
+    {
+        text += " NOT NULL";
+    }
+    if (column.Affinity == SQLiteColumn.AffinityEnum.Integer)
+    {
+        text += " [integer]";
+    }
+    GD.Print(text);
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+TypedArray<SQLiteColumn> columns = db->get_columns("items");
+for (int i = 0; i < columns.size(); i++) {
+	Ref<SQLiteColumn> column = columns[i];
+	String text = column->get_name() + " " + column->get_declared_type();
+	if (column->get_primary_key_index() > 0) {
+		text += " (key)";
+	}
+	if (column->is_not_null()) {
+		text += " NOT NULL";
+	}
+	if (column->get_affinity() == SQLiteColumn::AFFINITY_INTEGER) {
+		text += " [integer]";
+	}
+	UtilityFunctions::print(text);
+}
+```
+
+## Guides
+
+- [Guide: SQLite](SQLite)

@@ -15,12 +15,14 @@ Reads a table of an SQLite database as typed arrays, dictionaries and objects.
 
 1\. [Description](#description)<br>
 2\. [Methods](#methods)<br>
-3\. [Method descriptions](#method-descriptions)<br>
+3\. [Method Descriptions](#method-descriptions)<br>
 &emsp;3.1\. [deserialize_table](#deserialize_table)<br>
 &emsp;3.2\. [deserialize_table_into](#deserialize_table_into)<br>
 &emsp;3.3\. [request_deserialize_table_into](#request_deserialize_table_into)<br>
 &emsp;3.4\. [try_deserialize_table](#try_deserialize_table)<br>
-&emsp;3.5\. [try_deserialize_table_into](#try_deserialize_table_into)
+&emsp;3.5\. [try_deserialize_table_into](#try_deserialize_table_into)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -29,16 +31,6 @@ Reads a table of an SQLite database as typed arrays, dictionaries and objects.
 
 A typed [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) is keyed by [SQLiteOptions.key](Class-SQLiteOptions#key), or by the single primary key column of the table; a table without one gives `ERR_INVALID_PARAMETER`. One object needs a table with one row, else `ERR_INVALID_DATA`.
 
-**GDScript**
-```gdscript
-var items: Array[Item] = []
-SQLiteDeserializer.deserialize_table_into(db, "items", items)
-```
-
-**C#**
-```csharp
-var items = SQLiteDeserializer.DeserializeTable<Godot.Collections.Array<Item>>(db, "items");
-```
 
 See [SQLite](SQLite).
 
@@ -52,7 +44,7 @@ See [SQLite](SQLite).
 | 0.3.3 | `DataResult` | [try_deserialize_table](#try_deserialize_table)(db: SQLiteDatabase, table: String, type: Variant, options: SQLiteOptions = null) static |
 | 0.3.3 | `DataResult` | [try_deserialize_table_into](#try_deserialize_table_into)(db: SQLiteDatabase, table: String, target: Variant, options: SQLiteOptions = null) static |
 
-## Method descriptions
+## Method Descriptions
 
 ### deserialize_table
 Reads `table` of `db` as `type` and returns the value. On failure, prints the error and returns `null`.
@@ -68,3 +60,20 @@ Same as [deserialize_table](#deserialize_table), but returns a [DataResult](Clas
 
 ### try_deserialize_table_into
 Same as [deserialize_table_into](#deserialize_table_into), but returns a [DataResult](Class-DataResult) with the error and the warnings. Never prints.
+
+## Example
+
+**GDScript**
+```gdscript
+var items: Array[Item] = []
+SQLiteDeserializer.deserialize_table_into(db, "items", items)
+```
+
+**C#**
+```csharp
+var items = SQLiteDeserializer.DeserializeTable<Godot.Collections.Array<Item>>(db, "items");
+```
+
+## Guides
+
+- [SQLite](SQLite)

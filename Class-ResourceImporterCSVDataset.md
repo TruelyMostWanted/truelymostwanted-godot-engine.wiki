@@ -14,7 +14,8 @@ Keeps comma-separated values files as [CSV](Class-CSV) data resources.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)
+2\. [Example](#example)<br>
+3\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -22,6 +23,11 @@ Keeps comma-separated values files as [CSV](Class-CSV) data resources.
 The default importer of `.csv` files whose header row is not a translation header. It writes no file: the source file is kept (also in exported projects, like **Keep File (exported as is)**) and `load()` returns it as a [CSV](Class-CSV) resource. Unlike Keep File, the file has the type [CSV](Class-CSV) in the FileSystem dock, so it can be selected, inspected and edited in the [Data Tables dock](Data-Docks).
 
 Files whose first row has a column with a known language code (see [`TranslationServer.get_all_languages()`](Class-TranslationServer#get_all_languages)) default to [ResourceImporterCSVTranslation](https://docs.godotengine.org/en/stable/classes/class_resourceimportercsvtranslation.html) instead. The importer of a file can be changed in the Import dock.
+
+
+The importer has no import options.
+
+## Example
 
 **GDScript**
 ```gdscript
@@ -37,8 +43,6 @@ var units = GD.Load<Csv>("res://data/units.csv");
 GD.Print(units.GetRowCount());
 ```
 
-The importer has no import options.
-
-## Tutorials
+## Guides
 
 - [Guide: CSV](CSV)

@@ -15,14 +15,15 @@ Imports an OpenStreetMap file of the project as an [OpenStreetMap](Class-OpenStr
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [center_latitude](#center_latitude)<br>
-&emsp;5.2\. [center_longitude](#center_longitude)<br>
-&emsp;5.3\. [max_points](#max_points)<br>
-&emsp;5.4\. [size](#size)<br>
-6\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [center_latitude](#center_latitude)<br>
+&emsp;4.2\. [center_longitude](#center_longitude)<br>
+&emsp;4.3\. [max_points](#max_points)<br>
+&emsp;4.4\. [size](#size)<br>
+5\. [Decisions](#decisions)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -41,28 +42,6 @@ The exported game only has the finished map, not the file. So a file of 96 MB wi
 Every file that ends in `.osm` or `.pbf` is taken. Map tiles also end in `.pbf`, but have another content. They give an error in the Output. Choose "Keep File (No Import)" for them.
 
 On invalid input, the import fails with the errors of [OSMDeserializer](Class-OSMDeserializer#description), and the file has a red cross in the FileSystem dock. The import runs in the editor on every platform that has one.
-
-**GDScript**
-```gdscript
-var config := ConfigFile.new()
-config.load("res://maps/liechtenstein.osm.pbf.import")
-config.set_value("params", "size", Vector2(2000, 2000))
-config.save("res://maps/liechtenstein.osm.pbf.import")
-EditorInterface.get_resource_filesystem().reimport_files(["res://maps/liechtenstein.osm.pbf"])
-```
-
-**C#**
-```csharp
-var config = new ConfigFile();
-config.Load(path: "res://maps/liechtenstein.osm.pbf.import");
-config.SetValue(section: "params", key: "size", value: new Vector2(x: 2000, y: 2000));
-config.Save(path: "res://maps/liechtenstein.osm.pbf.import");
-EditorInterface.Singleton.GetResourceFilesystem().ReimportFiles(files: ["res://maps/liechtenstein.osm.pbf"]);
-```
-
-## Tutorials
-
-- [City maps](City-Maps)
 
 ## Properties
 
@@ -101,3 +80,27 @@ Width and height in meters. `Vector2(0, 0)` reads the whole file. On invalid inp
 |---|---|---|
 | Why an import and not a button? | Pictures, sounds and models work the same way. (decided by the agent, 2026-12-20) | `load("res://maps/liechtenstein.osm.pbf")` |
 | Why are the options here again? | The import dock shows the options of an importer. They have the names of `OSMOptions`. (decided by the agent, 2026-12-20) | `config.set_value("params", "size", Vector2(2000, 2000))` |
+
+## Example
+
+**GDScript**
+```gdscript
+var config := ConfigFile.new()
+config.load("res://maps/liechtenstein.osm.pbf.import")
+config.set_value("params", "size", Vector2(2000, 2000))
+config.save("res://maps/liechtenstein.osm.pbf.import")
+EditorInterface.get_resource_filesystem().reimport_files(["res://maps/liechtenstein.osm.pbf"])
+```
+
+**C#**
+```csharp
+var config = new ConfigFile();
+config.Load(path: "res://maps/liechtenstein.osm.pbf.import");
+config.SetValue(section: "params", key: "size", value: new Vector2(x: 2000, y: 2000));
+config.Save(path: "res://maps/liechtenstein.osm.pbf.import");
+EditorInterface.Singleton.GetResourceFilesystem().ReimportFiles(files: ["res://maps/liechtenstein.osm.pbf"]);
+```
+
+## Guides
+
+- [City maps](City-Maps)

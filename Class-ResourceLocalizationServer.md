@@ -22,7 +22,9 @@ Loads localized resources (voice, textures, fonts) through `load()` from [Resour
 &emsp;4.2\. [get_localized_paths](#get_localized_paths)<br>
 &emsp;4.3\. [get_missing_locales](#get_missing_locales)<br>
 &emsp;4.4\. [has_localization](#has_localization)<br>
-&emsp;4.5\. [is_relocalizing](#is_relocalizing)
+&emsp;4.5\. [is_relocalizing](#is_relocalizing)<br>
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -40,38 +42,6 @@ Loads localized resources (voice, textures, fonts) through `load()` from [Resour
 **Old remaps and mods:** `LocalizationServer.load_project_catalogs()` imports `translation_remaps` as the first layer of priority 0, then the resource catalog manifests of `ProjectSettings.internationalization/localization/catalog_manifests` (for example `user://mods/*/voice`). Mods can also be added with `LocalizationServer.add_catalog_manifest()`.
 
 **Editor:** like `translation_remaps`, `load()` in the editor loads the original resources, so scenes are edited with them. The methods of this class work in the editor too.
-
-**GDScript**
-```gdscript
-# The catalog lists the German and Polish voice line of res://voice/intro.ogg.
-var catalog = ResourceLocalizationCatalog.new()
-catalog.set_localized_path(&"res://voice/intro.ogg", "de", "res://voice/de/intro.ogg")
-ResourceLocalizationServer.add_catalog(catalog)
-
-TranslationServer.set_locale("de")
-$Voice.stream = load("res://voice/intro.ogg") # Loads res://voice/de/intro.ogg.
-print(ResourceLocalizationServer.get_localized_path("res://voice/intro.ogg", "fr")) # res://voice/intro.ogg
-
-# Wait until cached resources follow a locale change.
-TranslationServer.set_locale("en")
-await ResourceLocalizationServer.resources_relocalized
-```
-
-**C#**
-```csharp
-// The catalog lists the German voice line of res://voice/intro.ogg.
-var catalog = new ResourceLocalizationCatalog();
-catalog.SetLocalizedPath("res://voice/intro.ogg", "de", "res://voice/de/intro.ogg");
-// Inherited methods and signals are reached through the singleton instance.
-ResourceLocalizationServer.Singleton.AddCatalog(catalog);
-
-TranslationServer.SetLocale("de");
-GetNode<AudioStreamPlayer>("Voice").Stream = GD.Load<AudioStream>("res://voice/intro.ogg");
-GD.Print(ResourceLocalizationServer.GetLocalizedPath("res://voice/intro.ogg", "fr"));
-
-TranslationServer.SetLocale("en");
-await ToSignal(ResourceLocalizationServer.Singleton, "resources_relocalized");
-```
 
 ## Methods
 
@@ -115,3 +85,42 @@ Returns `true` if a catalog lists the resource `path`. Such paths are loaded thr
 `bool` **is_relocalizing**() const
 
 Returns `true` while cached resources are loaded again after a locale or catalog change, until `resources_relocalized` is emitted.
+
+## Example
+
+**GDScript**
+```gdscript
+# The catalog lists the German and Polish voice line of res://voice/intro.ogg.
+var catalog = ResourceLocalizationCatalog.new()
+catalog.set_localized_path(&"res://voice/intro.ogg", "de", "res://voice/de/intro.ogg")
+ResourceLocalizationServer.add_catalog(catalog)
+
+TranslationServer.set_locale("de")
+$Voice.stream = load("res://voice/intro.ogg") # Loads res://voice/de/intro.ogg.
+print(ResourceLocalizationServer.get_localized_path("res://voice/intro.ogg", "fr")) # res://voice/intro.ogg
+
+# Wait until cached resources follow a locale change.
+TranslationServer.set_locale("en")
+await ResourceLocalizationServer.resources_relocalized
+```
+
+**C#**
+```csharp
+// The catalog lists the German voice line of res://voice/intro.ogg.
+var catalog = new ResourceLocalizationCatalog();
+catalog.SetLocalizedPath("res://voice/intro.ogg", "de", "res://voice/de/intro.ogg");
+// Inherited methods and signals are reached through the singleton instance.
+ResourceLocalizationServer.Singleton.AddCatalog(catalog);
+
+TranslationServer.SetLocale("de");
+GetNode<AudioStreamPlayer>("Voice").Stream = GD.Load<AudioStream>("res://voice/intro.ogg");
+GD.Print(ResourceLocalizationServer.GetLocalizedPath("res://voice/intro.ogg", "fr"));
+
+TranslationServer.SetLocale("en");
+await ToSignal(ResourceLocalizationServer.Singleton, "resources_relocalized");
+```
+
+## Guides
+
+- [Dialogue and cutscenes](Dialogue-And-Cutscenes)
+- [Locale Channels](Locale-Channels)

@@ -14,16 +14,17 @@ The result of a resource load: the resource, or the error code and the loader's 
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Property Descriptions](#property-descriptions)<br>
-&emsp;4.1\. [error](#error)<br>
-&emsp;4.2\. [error_message](#error_message)<br>
-&emsp;4.3\. [ok](#ok)<br>
-&emsp;4.4\. [path](#path)<br>
-&emsp;4.5\. [resource](#resource)<br>
-5\. [C# additions](#c-additions)<br>
-&emsp;5.1\. [ResourceLoader.TryLoad&lt;T&gt;](#resourceloadertryloadlttgt)
+2\. [Properties](#properties)<br>
+3\. [Property Descriptions](#property-descriptions)<br>
+&emsp;3.1\. [error](#error)<br>
+&emsp;3.2\. [error_message](#error_message)<br>
+&emsp;3.3\. [ok](#ok)<br>
+&emsp;3.4\. [path](#path)<br>
+&emsp;3.5\. [resource](#resource)<br>
+4\. [C# additions](#c-additions)<br>
+&emsp;4.1\. [ResourceLoader.TryLoad&lt;T&gt;](#resourceloadertryloadlttgt)<br>
+5\. [Example](#example)<br>
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -32,50 +33,8 @@ A `ResourceLoadResult` is returned by [`ResourceLoader.load_result()`](Class-Res
 
 It is a [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) and not a struct because the binding layer (GDScript, C#, GDExtension) cannot expose C++ structs; like a value, it is freed automatically when no longer used.
 
-**GDScript**
-```gdscript
-var result := ResourceLoader.load_result("res://levels/level_1.tres", "PackedScene")
-if result.ok:
-	add_child(result.resource.instantiate())
-elif result.error == ERR_FILE_NOT_FOUND:
-	print("No such level: ", result.path)
-else:
-	push_error(result.error_message)
-```
-
-**C#**
-```csharp
-ResourceLoadResult result = ResourceLoader.LoadResult("res://levels/level_1.tres", "PackedScene");
-if (result.Ok)
-{
-    AddChild(((PackedScene)result.Resource).Instantiate());
-}
-else if (result.Error == Error.FileNotFound)
-{
-    GD.Print("No such level: ", result.Path);
-}
-else
-{
-    GD.PushError(result.ErrorMessage);
-}
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<ResourceLoadResult> result = ResourceLoader::get_singleton()->load_result("res://levels/level_1.tscn", "PackedScene");
-if (result->is_ok()) {
-	Ref<PackedScene> scene = result->get_resource();
-	add_child(scene->instantiate());
-} else {
-	UtilityFunctions::push_error(result->get_error_message());
-}
-```
 
 In C#, `ResourceLoader.TryLoad<T>(path, out T resource)` and `ResourceLoader.TryLoad<T>(path, out T resource, out Error error)` wrap this class in the usual `Try` pattern.
-
-## Tutorials
-
-- [Guide: Load-Results](Load-Results)
 
 ## Properties
 
@@ -140,3 +99,48 @@ else
     GD.PushError($"No icon: {error}");
 }
 ```
+
+## Example
+
+**GDScript**
+```gdscript
+var result := ResourceLoader.load_result("res://levels/level_1.tres", "PackedScene")
+if result.ok:
+	add_child(result.resource.instantiate())
+elif result.error == ERR_FILE_NOT_FOUND:
+	print("No such level: ", result.path)
+else:
+	push_error(result.error_message)
+```
+
+**C#**
+```csharp
+ResourceLoadResult result = ResourceLoader.LoadResult("res://levels/level_1.tres", "PackedScene");
+if (result.Ok)
+{
+    AddChild(((PackedScene)result.Resource).Instantiate());
+}
+else if (result.Error == Error.FileNotFound)
+{
+    GD.Print("No such level: ", result.Path);
+}
+else
+{
+    GD.PushError(result.ErrorMessage);
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<ResourceLoadResult> result = ResourceLoader::get_singleton()->load_result("res://levels/level_1.tscn", "PackedScene");
+if (result->is_ok()) {
+	Ref<PackedScene> scene = result->get_resource();
+	add_child(scene->instantiate());
+} else {
+	UtilityFunctions::push_error(result->get_error_message());
+}
+```
+
+## Guides
+
+- [Guide: Load-Results](Load-Results)

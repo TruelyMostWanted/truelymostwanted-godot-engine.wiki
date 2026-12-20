@@ -16,52 +16,28 @@ A singleton for saving resource files.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Enumerations](#enumerations)<br>
-&emsp;4.1\. [enum SaverFlags (bitfield)](#enum-saverflags-bitfield)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [add_resource_format_saver](#add_resource_format_saver)<br>
-&emsp;5.2\. [has_extension_saver](#has_extension_saver)<br>
-&emsp;5.3\. [register_extension_saver](#register_extension_saver)<br>
-&emsp;5.4\. [remove_resource_format_saver](#remove_resource_format_saver)<br>
-&emsp;5.5\. [save](#save)<br>
-&emsp;5.6\. [save_result](#save_result)<br>
-&emsp;5.7\. [save_threaded_request](#save_threaded_request)<br>
-&emsp;5.8\. [set_uid](#set_uid)<br>
-&emsp;5.9\. [unregister_extension_saver](#unregister_extension_saver)<br>
-6\. [C# additions](#c-additions)<br>
-&emsp;6.1\. [TrySave](#trysave)
+2\. [Methods](#methods)<br>
+3\. [Enumerations](#enumerations)<br>
+&emsp;3.1\. [enum SaverFlags (bitfield)](#enum-saverflags-bitfield)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [add_resource_format_saver](#add_resource_format_saver)<br>
+&emsp;4.2\. [has_extension_saver](#has_extension_saver)<br>
+&emsp;4.3\. [register_extension_saver](#register_extension_saver)<br>
+&emsp;4.4\. [remove_resource_format_saver](#remove_resource_format_saver)<br>
+&emsp;4.5\. [save](#save)<br>
+&emsp;4.6\. [save_result](#save_result)<br>
+&emsp;4.7\. [save_threaded_request](#save_threaded_request)<br>
+&emsp;4.8\. [set_uid](#set_uid)<br>
+&emsp;4.9\. [unregister_extension_saver](#unregister_extension_saver)<br>
+5\. [C# additions](#c-additions)<br>
+&emsp;5.1\. [TrySave](#trysave)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
 `ResourceSaver` saves resources with the registered `ResourceFormatSaver`s. In this engine there is no limit on the number of registered savers (upstream Godot allows 64). The order stays the same: a saver added with `at_front = true` is asked first, otherwise the first matching saver wins. Savers can be added and removed while other threads save resources. Simple formats can be registered with one call (`register_extension_saver()`, `unregister_extension_saver()`, `has_extension_saver()`, see [Simple-Resource-Formats](Simple-Resource-Formats)). `save_result()` and C# `TrySave()` report why a save failed (see [Load-Results](Load-Results)). It also saves `ImageTexture`/`Image` (PNG, JPEG, WebP, EXR, DDS), `AudioStreamWAV` (WAV) and `PackedScene` (glTF, GLB). It is available as `ResourceSaver` in GDScript, as the static class `ResourceSaver` in C# (instance type `ResourceSaverInstance`) and through `ResourceSaver::get_singleton()` in GDExtension.
-
-**GDScript**
-```gdscript
-ResourceSaver.add_resource_format_saver(MySaver.new())
-```
-
-**C#**
-```csharp
-ResourceSaver.AddResourceFormatSaver(new MySaver());
-```
-
-**C++ (GDExtension)**
-```cpp
-Ref<MySaver> saver;
-saver.instantiate();
-ResourceSaver::get_singleton()->add_resource_format_saver(saver);
-```
-
-## Tutorials
-
-- [Guide: Image-Files](Image-Files), [Audio-Files](Audio-Files), [Scene-Formats](Scene-Formats): runtime savers for PNG, JPEG, WebP, EXR, DDS, WAV and glTF/GLB
-- [Guide: Resource-Format-Limits](Resource-Format-Limits)
-- [Guide: Simple-Resource-Formats](Simple-Resource-Formats)
-- [Guide: Load-Results](Load-Results)
-- [Guide: Threaded-Saving](Threaded-Saving)
 
 ## Methods
 
@@ -282,3 +258,33 @@ if (!ResourceSaver.TrySave(settings, "user://settings.tres", out Error error))
     GD.PushError($"Settings not saved: {error}");
 }
 ```
+
+## Example
+
+**GDScript**
+```gdscript
+ResourceSaver.add_resource_format_saver(MySaver.new())
+```
+
+**C#**
+```csharp
+ResourceSaver.AddResourceFormatSaver(new MySaver());
+```
+
+**C++ (GDExtension)**
+```cpp
+Ref<MySaver> saver;
+saver.instantiate();
+ResourceSaver::get_singleton()->add_resource_format_saver(saver);
+```
+
+## Guides
+
+- [Guide: Image-Files](Image-Files), [Audio-Files](Audio-Files), [Scene-Formats](Scene-Formats): runtime savers for PNG, JPEG, WebP, EXR, DDS, WAV and glTF/GLB
+- [Guide: Resource-Format-Limits](Resource-Format-Limits)
+- [Guide: Simple-Resource-Formats](Simple-Resource-Formats)
+- [Guide: Load-Results](Load-Results)
+- [Guide: Threaded-Saving](Threaded-Saving)
+- [Files, formats and loading](Files-Formats-And-Loading)
+- [Font files](Font-Files)
+- [Resource paths](Resource-Paths)

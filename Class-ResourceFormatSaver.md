@@ -22,7 +22,8 @@ Saves a specific resource type to a file.
 &emsp;3.2\. [_recognize](#_recognize)<br>
 &emsp;3.3\. [_recognize_path](#_recognize_path)<br>
 &emsp;3.4\. [_save](#_save)<br>
-&emsp;3.5\. [_set_uid](#_set_uid)
+&emsp;3.5\. [_set_uid](#_set_uid)<br>
+4\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -73,3 +74,7 @@ Returns `OK` on success, or an `Error` constant in case of failure.
 `Error` **_set_uid**(path: `String`, uid: `int`) virtual
 
 Sets a new UID for the resource at the given `path`. Returns `OK` on success, or an `Error` constant in case of failure.
+
+## Guides
+
+- No guide yet.
