@@ -15,7 +15,8 @@ The settings of a project. This page lists only what this engine adds for unit t
 1\. [Planned changes](#planned-changes)<br>
 &emsp;1.1\. [debug/tests/timeout](#debugteststimeout)<br>
 &emsp;1.2\. [Start parameters](#start-parameters)<br>
-&emsp;1.3\. [Decisions](#decisions)
+&emsp;1.3\. [Decisions](#decisions)<br>
+&emsp;1.4\. [Global classes in runs without the editor](#global-classes-in-runs-without-the-editor)
 <!-- /toc -->
 
 ## Planned changes
@@ -79,3 +80,53 @@ On invalid input:
 **Why is an empty run a failure?** A typo in the filter would otherwise look like success for months.
 
 **Why are the start parameters on this page?** They and the setting control the same thing: how tests run.
+
+### Global classes in runs without the editor
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#950](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/950)
+
+`Array[Dictionary]` **get_global_class_list()**
+
+Godot's method, with the same entries. New: in a run without the editor, the list holds the classes that the scripts have now, not those of the last import. See [Command-Line-Runs](Command-Line-Runs).
+
+**GDScript**
+```gdscript
+for entry: Dictionary in ProjectSettings.get_global_class_list():
+	print(entry["class"], " is in ", entry["path"])
+```
+
+**C#**
+```csharp
+foreach (Godot.Collections.Dictionary entry in ProjectSettings.GetGlobalClassList())
+{
+    GD.Print(entry["class"], " is in ", entry["path"]);
+}
+```
+
+| Start | Class names |
+|---|---|
+| `--script`, `--check-only`, a scene or the whole game from the command line, with or without `--headless` | Read from all scripts before the first one runs |
+| From the editor | From the cache file, which the editor keeps fresh |
+| Exported game, or a pack with `--main-pack` | From the list inside the pack |
+| A folder without `project.godot` | None, no folder is searched |
+
+On invalid input:
+
+- A script with errors in its code still counts, as long as its `class_name` line can be read.
+- Two scripts have the same `class_name`: the same one wins as in the editor.
+- `.godot/global_script_class_cache.cfg` is damaged: its error is printed, the list is complete.
+- The C# project is not built: its classes are those of the last import, as long as the files exist.
+
+More:
+
+- Nothing is saved. A read-only project folder works, and several runs at once do not disturb each other.
+- Folders with a `.gdignore` file or a project of their own are left out.
+- `icon` is empty for classes that the cache file does not know.
+- With `--verbose`, one line says how many classes were found: `Global classes: 214 in 1000 scripts, read in 155 ms.`
+
+**Why is the list not saved?** Two runs could overwrite each other's file, and a build server may not write at all.
+
+**Why not only for `--headless`?** The list is as old with a window as without one.
