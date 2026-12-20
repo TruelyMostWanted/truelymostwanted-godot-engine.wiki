@@ -78,12 +78,12 @@ func _ready() -> void:
 		stars.append(Vector2(randf() * size.x, randf() * size.y))
 
 func _draw() -> void:
-	draw_begin_batch()
+	draw_batch_start()
 	for star in stars:
 		draw_circle(star, 6.0, Color.GOLD)
 		draw_circle(star, 9.0, Color.WHITE, false, 2.0)
 		draw_rect(Rect2(star + Vector2(-10, 12), Vector2(20, 4)), Color.LIME_GREEN)
-	draw_end_batch()
+	draw_batch_end()
 ```
 
 **C#**
@@ -102,14 +102,14 @@ public partial class StarMap : Control
 
     public override void _Draw()
     {
-        DrawBeginBatch();
+        DrawBatchStart();
         foreach (Vector2 star in _stars)
         {
             DrawCircle(position: star, radius: 6.0f, color: Colors.Gold);
             DrawCircle(position: star, radius: 9.0f, color: Colors.White, filled: false, width: 2.0f);
             DrawRect(rect: new Rect2(position: star + new Vector2(x: -10, y: 12), size: new Vector2(x: 20, y: 4)), color: Colors.LimeGreen);
         }
-        DrawEndBatch();
+        DrawBatchEnd();
     }
 }
 ```
@@ -137,13 +137,13 @@ public:
 	}
 
 	void _draw() override {
-		call("draw_begin_batch");
+		call("draw_batch_start");
 		for (const Vector2 &star : stars) {
 			draw_circle(star, 6.0, Color("gold"));
 			draw_circle(star, 9.0, Color("white"), false, 2.0);
 			draw_rect(Rect2(star + Vector2(-10, 12), Vector2(20, 4)), Color("lime_green"));
 		}
-		call("draw_end_batch");
+		call("draw_batch_end");
 	}
 };
 ```
@@ -157,10 +157,10 @@ Text and textures cannot join. Inside the loop, every name would split the batch
 **GDScript**
 ```gdscript
 func _draw() -> void:
-	draw_begin_batch()
+	draw_batch_start()
 	for star in stars:
 		draw_circle(star, 6.0, Color.GOLD)
-	draw_end_batch()
+	draw_batch_end()
 	for i in stars.size():
 		draw_string(ThemeDB.fallback_font, stars[i] + Vector2(12, 5), "Star %d" % i)
 ```
@@ -169,10 +169,10 @@ func _draw() -> void:
 ```csharp
 public override void _Draw()
 {
-    DrawBeginBatch();
+    DrawBatchStart();
     foreach (Vector2 star in _stars)
         DrawCircle(position: star, radius: 6.0f, color: Colors.Gold);
-    DrawEndBatch();
+    DrawBatchEnd();
     for (int i = 0; i < _stars.Length; i++)
         DrawString(font: ThemeDB.FallbackFont, pos: _stars[i] + new Vector2(x: 12, y: 5), text: $"Star {i}");
 }
@@ -182,11 +182,11 @@ public override void _Draw()
 ```cpp
 // Also needs <godot_cpp/classes/font.hpp> and <godot_cpp/classes/theme_db.hpp>.
 void StarMap::_draw() {
-	call("draw_begin_batch");
+	call("draw_batch_start");
 	for (const Vector2 &star : stars) {
 		draw_circle(star, 6.0, Color("gold"));
 	}
-	call("draw_end_batch");
+	call("draw_batch_end");
 	for (int i = 0; i < stars.size(); i++) {
 		draw_string(ThemeDB::get_singleton()->get_fallback_font(), stars[i] + Vector2(12, 5), "Star " + String::num_int64(i));
 	}
@@ -206,36 +206,36 @@ A ring without a width is a thin line, and thin lines cannot share a draw call w
 **GDScript**
 ```gdscript
 func _draw() -> void:
-	draw_begin_batch()
+	draw_batch_start()
 	for i in stars.size():
 		draw_set_transform(stars[i], i * 0.1, Vector2(1.0, 0.5))
 		draw_circle(Vector2.ZERO, 6.0, Color.GOLD)
-	draw_end_batch()
+	draw_batch_end()
 ```
 
 **C#**
 ```csharp
 public override void _Draw()
 {
-    DrawBeginBatch();
+    DrawBatchStart();
     for (int i = 0; i < _stars.Length; i++)
     {
         DrawSetTransform(position: _stars[i], rotation: i * 0.1f, scale: new Vector2(x: 1.0f, y: 0.5f));
         DrawCircle(position: Vector2.Zero, radius: 6.0f, color: Colors.Gold);
     }
-    DrawEndBatch();
+    DrawBatchEnd();
 }
 ```
 
 **C++ (GDExtension)**
 ```cpp
 void StarMap::_draw() {
-	call("draw_begin_batch");
+	call("draw_batch_start");
 	for (int i = 0; i < stars.size(); i++) {
 		draw_set_transform(stars[i], i * 0.1, Vector2(1.0, 0.5));
 		draw_circle(Vector2(), 6.0, Color("gold"));
 	}
-	call("draw_end_batch");
+	call("draw_batch_end");
 }
 ```
 
@@ -244,15 +244,15 @@ void StarMap::_draw() {
 | What you see | Why |
 |---|---|
 | The number of draw calls hardly falls | Text, textures or thin lines stand between the shapes. |
-| "There is no open batch. Call draw_begin_batch() first." | One `draw_end_batch()` too many. |
+| "There is no open batch. Call draw_batch_start() first." | One `draw_batch_end()` too many. |
 | "Drawing is only allowed inside this node's `_draw()`" | The batch was opened outside of `_draw()`. |
 | A shader on the node looks different | It uses `VERTEX_ID`, or `VERTEX` together with `draw_set_transform()`. |
 
-A forgotten `draw_end_batch()` is no problem. The batch is closed when `_draw()` ends.
+A forgotten `draw_batch_end()` is no problem. The batch is closed when `_draw()` ends.
 
 ### C++ (GDExtension)
 
-The C++ examples above open and close the batch with `call()`. godot-cpp knows `draw_begin_batch()` and `draw_end_batch()` by name only if you regenerate `extension_api.json` with this engine. Register `StarMap` in your extension like any other class.
+The C++ examples above open and close the batch with `call()`. godot-cpp knows `draw_batch_start()` and `draw_batch_end()` by name only if you regenerate `extension_api.json` with this engine. Register `StarMap` in your extension like any other class.
 
 <!-- chapter 3: embed of the C++ example -->
 

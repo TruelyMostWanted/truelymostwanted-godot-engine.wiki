@@ -13,8 +13,8 @@ Draws everything that is visible, with or without nodes. This page lists only wh
 &emsp;1.3\. [Tutorials](#tutorials)<br>
 &emsp;1.4\. [Methods](#methods)<br>
 2\. [Method Descriptions](#method-descriptions)<br>
-&emsp;2.1\. [canvas_item_begin_batch](#canvas_item_begin_batch)<br>
-&emsp;2.2\. [canvas_item_end_batch](#canvas_item_end_batch)<br>
+&emsp;2.1\. [canvas_item_batch_start](#canvas_item_batch_start)<br>
+&emsp;2.2\. [canvas_item_batch_end](#canvas_item_batch_end)<br>
 3\. [Decisions](#decisions)<br>
 &emsp;3.1\. [Why does a forgotten end not draw here?](#why-does-a-forgotten-end-not-draw-here)
 <!-- /toc -->
@@ -32,7 +32,7 @@ Draws everything that is visible, with or without nodes. This page lists only wh
 
 ### Description
 
-In a node, use [draw_begin_batch](Class-CanvasItem#draw_begin_batch) instead. The calls here are for canvas items that I create myself. Which shapes join is listed in [CanvasItem](Class-CanvasItem#description). Works on the web.
+In a node, use [draw_batch_start](Class-CanvasItem#draw_batch_start) instead. The calls here are for canvas items that I create myself. Which shapes join is listed in [CanvasItem](Class-CanvasItem#description). Works on the web.
 
 **GDScript**
 ```gdscript
@@ -43,10 +43,10 @@ var item: RID
 func _ready() -> void:
 	item = RenderingServer.canvas_item_create()
 	RenderingServer.canvas_item_set_parent(item, get_canvas_item())
-	RenderingServer.canvas_item_begin_batch(item)
+	RenderingServer.canvas_item_batch_start(item)
 	for i in 500:
 		RenderingServer.canvas_item_add_circle(item, Vector2(i % 25, i / 25) * 24.0, 6.0, Color.GOLD)
-	RenderingServer.canvas_item_end_batch(item)
+	RenderingServer.canvas_item_batch_end(item)
 
 func _exit_tree() -> void:
 	RenderingServer.free_rid(item)
@@ -64,13 +64,13 @@ public partial class Stars : Node2D
     {
         _item = RenderingServer.CanvasItemCreate();
         RenderingServer.CanvasItemSetParent(item: _item, parent: GetCanvasItem());
-        RenderingServer.CanvasItemBeginBatch(item: _item);
+        RenderingServer.CanvasItemBatchStart(item: _item);
         for (int i = 0; i < 500; i++)
         {
             var center = new Vector2(x: i % 25, y: i / 25) * 24.0f;
             RenderingServer.CanvasItemAddCircle(item: _item, pos: center, radius: 6.0f, color: Colors.Gold);
         }
-        RenderingServer.CanvasItemEndBatch(item: _item);
+        RenderingServer.CanvasItemBatchEnd(item: _item);
     }
 
     public override void _ExitTree()
@@ -88,22 +88,22 @@ public partial class Stars : Node2D
 
 | Return | Signature |
 |---|---|
-| `void` | [canvas_item_begin_batch](#canvas_item_begin_batch)(item: `RID`) |
-| `void` | [canvas_item_end_batch](#canvas_item_end_batch)(item: `RID`) |
+| `void` | [canvas_item_batch_start](#canvas_item_batch_start)(item: `RID`) |
+| `void` | [canvas_item_batch_end](#canvas_item_batch_end)(item: `RID`) |
 
 ## Method Descriptions
 
-### canvas_item_begin_batch
-`void` **canvas_item_begin_batch**(item: `RID`)
+### canvas_item_batch_start
+`void` **canvas_item_batch_start**(item: `RID`)
 
-Opens a batch for `item`. Shapes that are added to it are collected until [canvas_item_end_batch](#canvas_item_end_batch), and are not visible before that.
+Opens a batch for `item`. Shapes that are added to it are collected until [canvas_item_batch_end](#canvas_item_batch_end), and are not visible before that.
 
-- Inside an open batch: allowed, each begin needs its own end.
+- Inside an open batch: allowed, each start needs its own end.
 - Each canvas item has its own batch. Several can be open at the same time.
 - `item` is not a canvas item: prints an error, nothing happens.
 
-### canvas_item_end_batch
-`void` **canvas_item_end_batch**(item: `RID`)
+### canvas_item_batch_end
+`void` **canvas_item_batch_end**(item: `RID`)
 
 Closes the batch of `item` and sends the collected shapes.
 

@@ -13,8 +13,8 @@ Base class of everything that is drawn in 2D, so of `Node2D` and `Control`. This
 &emsp;1.3\. [Tutorials](#tutorials)<br>
 &emsp;1.4\. [Methods](#methods)<br>
 2\. [Method Descriptions](#method-descriptions)<br>
-&emsp;2.1\. [draw_begin_batch](#draw_begin_batch)<br>
-&emsp;2.2\. [draw_end_batch](#draw_end_batch)<br>
+&emsp;2.1\. [draw_batch_start](#draw_batch_start)<br>
+&emsp;2.2\. [draw_batch_end](#draw_batch_end)<br>
 3\. [Decisions](#decisions)<br>
 &emsp;3.1\. [Why does a batch not start by itself?](#why-does-a-batch-not-start-by-itself)<br>
 &emsp;3.2\. [Why are the calls named like this?](#why-are-the-calls-named-like-this)<br>
@@ -34,7 +34,7 @@ Base class of everything that is drawn in 2D, so of `Node2D` and `Control`. This
 
 ### Description
 
-Shapes between [draw_begin_batch](#draw_begin_batch) and [draw_end_batch](#draw_end_batch) go to the GPU together. Circles, outlines and lines of different colors then share one draw call. The picture stays the same, and what is drawn later lies on top.
+Shapes between [draw_batch_start](#draw_batch_start) and [draw_batch_end](#draw_batch_end) go to the GPU together. Circles, outlines and lines of different colors then share one draw call. The picture stays the same, and what is drawn later lies on top.
 
 **What joins:**
 
@@ -58,12 +58,12 @@ Shapes between [draw_begin_batch](#draw_begin_batch) and [draw_end_batch](#draw_
 extends Control
 
 func _draw() -> void:
-	draw_begin_batch()
+	draw_batch_start()
 	for i in 500:
 		var center := Vector2(i % 25, i / 25) * 24.0
 		draw_circle(center, 6.0, Color.GOLD)
 		draw_circle(center, 9.0, Color.WHITE, false, 2.0)
-	draw_end_batch()
+	draw_batch_end()
 ```
 
 **C#**
@@ -74,14 +74,14 @@ public partial class StarMap : Control
 {
     public override void _Draw()
     {
-        DrawBeginBatch();
+        DrawBatchStart();
         for (int i = 0; i < 500; i++)
         {
             var center = new Vector2(x: i % 25, y: i / 25) * 24.0f;
             DrawCircle(position: center, radius: 6.0f, color: Colors.Gold);
             DrawCircle(position: center, radius: 9.0f, color: Colors.White, filled: false, width: 2.0f);
         }
-        DrawEndBatch();
+        DrawBatchEnd();
     }
 }
 ```
@@ -94,26 +94,26 @@ public partial class StarMap : Control
 
 | Return | Signature |
 |---|---|
-| `void` | [draw_begin_batch](#draw_begin_batch)() |
-| `void` | [draw_end_batch](#draw_end_batch)() |
+| `void` | [draw_batch_start](#draw_batch_start)() |
+| `void` | [draw_batch_end](#draw_batch_end)() |
 
 ## Method Descriptions
 
-### draw_begin_batch
-`void` **draw_begin_batch**()
+### draw_batch_start
+`void` **draw_batch_start**()
 
-Opens a batch. Shapes that follow are collected until [draw_end_batch](#draw_end_batch).
+Opens a batch. Shapes that follow are collected until [draw_batch_end](#draw_batch_end).
 
-- Inside an open batch: allowed. The shapes join the outer batch, and each begin needs its own end.
+- Inside an open batch: allowed. The shapes join the outer batch, and each start needs its own end.
 - Outside of `_draw()`: prints the same error as every draw call, and nothing happens.
 
-### draw_end_batch
-`void` **draw_end_batch**()
+### draw_batch_end
+`void` **draw_batch_end**()
 
 Closes the batch and sends the collected shapes.
 
 - Forgotten: the batch is closed when the node has finished drawing. The picture is right.
-- No open batch: prints the error "There is no open batch. Call draw_begin_batch() first." The picture stays.
+- No open batch: prints the error "There is no open batch. Call draw_batch_start() first." The picture stays.
 - Nothing was drawn: nothing happens.
 - A shape with wrong values: the same error as without a batch. Only this shape is missing.
 
@@ -135,14 +135,14 @@ Yes. It works alone and inside another batch.
 var stars: PackedVector2Array = [Vector2(40, 40), Vector2(90, 60)]
 
 func draw_star(center: Vector2) -> void:
-	draw_begin_batch()
+	draw_batch_start()
 	draw_circle(center, 6.0, Color.GOLD)
 	draw_circle(center, 9.0, Color.WHITE, false, 2.0)
-	draw_end_batch()
+	draw_batch_end()
 
 func _draw() -> void:
-	draw_begin_batch()
+	draw_batch_start()
 	for center in stars:
 		draw_star(center) # All stars are still one draw call.
-	draw_end_batch()
+	draw_batch_end()
 ```
