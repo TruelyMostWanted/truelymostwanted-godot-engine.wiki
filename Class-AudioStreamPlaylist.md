@@ -91,7 +91,7 @@ player->play();
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952)
 
 The tracks of a playlist can flow into each other. The player looks for an [AudioStreamTransition](Class-AudioStreamTransition) between two tracks, in its own list and in the list of the project, in the order of [`transition_to()`](Class-AudioStreamPlayer#planned-changes). No name is new. Guide: [Stream transitions](Stream-Transitions).

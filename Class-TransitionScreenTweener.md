@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#963](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963)
 
 **Inherits:** [Tweener](https://docs.godotengine.org/en/stable/classes/class_tweener.html)

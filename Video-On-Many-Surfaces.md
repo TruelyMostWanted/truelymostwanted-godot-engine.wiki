@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951)
 
 One film runs on every TV of your level, on a billboard and in the menu. The video is decoded once. This page builds it for a music video in a club. Related: [[Class-VideoStreamPlayer]], [[WebM-Video]], [[Video-Files]].

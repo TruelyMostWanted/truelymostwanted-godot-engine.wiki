@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952)
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
@@ -35,7 +35,7 @@ Describes how an audio player changes from one stream to the next.
 
 ## Description
 
-Use it if music or ambience changes with the game, such as calm music that turns into fight music. Save it as a file, set it in the inspector, and give it to `transition_to()` or to a rule of an [AudioStreamTransitionList](Class-AudioStreamTransitionList). For one crossfade with a fixed time, `crossfade_to()` of the player is enough.
+Use it if music or ambience changes with the game, such as calm music that turns into fight music. Save it as a file, set it in the inspector, and give it to `transition_to()` or to a rule of an [AudioStreamTransitions](Class-AudioStreamTransitions). For one crossfade with a fixed time, `crossfade_to()` of the player is enough.
 
 - **In the inspector:** a picture above the values shows the volume of both streams over time. Values that the mode does not use are hidden. They stay saved.
 - **Shared:** it does not know how far a change is. Many players can use the same file at the same time.

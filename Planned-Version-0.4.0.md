@@ -197,7 +197,7 @@ Today a [`BinaryLayout`](Class-BinaryLayout) file holds one record after the oth
 
 ### Fix silent failures when reading `res://` files missing from the export
 
-**State:** 🟡 In review · **Issue:** [#948](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948)
+**State:** 🔵 Frozen · **Issue:** [#948](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/948)
 
 In the editor `res://credits.txt` opens, in the exported game the text is empty and the console says nothing. This is true for `FileAccess`, `ConfigFile` and `DirAccess`. New: the exported game prints one warning per missing file, with the reason and the fix.
 
@@ -226,13 +226,13 @@ One server finds and controls every `AudioStreamPlayer`, `AudioStreamPlayer2D` a
 
 ### Add `AudioStreamTransition` for changes between streams
 
-**State:** 🟡 In review · **Guide:** [Stream Transitions](Stream-Transitions) · **Issue:** [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952)
+**State:** 🔵 Frozen · **Guide:** [Stream Transitions](Stream-Transitions) · **Issue:** [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952)
 
 <a href="Stream-Transitions"><img src="images/Stream-Transitions/game-arena.png" alt="Sketch of a game: before the arena the calm music plays, in the arena it fades out while the fight music fades in" width="100%"></a>
 
 The player enters a fight, and the calm music turns into fight music. [`AudioStreamTransition`](Class-AudioStreamTransition) is a file that says how: cut, crossfade, or fade out and then in. One call on a player runs it.
 
-- One [`AudioStreamTransitionList`](Class-AudioStreamTransitionList) for the whole game holds the rules "from this song to that song".
+- One [`AudioStreamTransitions`](Class-AudioStreamTransitions) for the whole game holds the rules "from this song to that song".
 - Changes on the beat stay the job of `AudioStreamInteractive`.
 
 ### Let one `AudioStreamPlayer` play through many speakers
@@ -269,7 +269,7 @@ Notes and diagrams: [Audio speakers and video textures](Planned-Version-0.4.0-Sp
 
 ### Add a `CallablePad` that calls functions
 
-**State:** 🟡 In review · **Guide:** [Action Boards](Action-Boards) · **Issue:** [#955](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/955)
+**State:** 🔵 Frozen · **Guide:** [Action Boards](Action-Boards) · **Issue:** [#955](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/955)
 
 <a href="Action-Boards"><img src="images/Action-Boards/game-action-board.png" alt="Sketch of an action board beside an arena: at the start, after the next wave, and with fog and rain on" width="100%"></a>
 
@@ -277,7 +277,7 @@ Notes and diagrams: [Audio speakers and video textures](Planned-Version-0.4.0-Sp
 
 ### Add an `EventPad` that sends events
 
-**State:** 🟡 In review · **Guide:** [Event Boards](Event-Boards) · **Issue:** [#1239](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1239)
+**State:** 🔵 Frozen · **Guide:** [Event Boards](Event-Boards) · **Issue:** [#1239](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1239)
 
 <a href="Event-Boards"><img src="images/Event-Boards/game-event-board.png" alt="Sketch of an event board beside the game: before, after the dragon, and with a storm" width="100%"></a>
 
@@ -299,7 +299,7 @@ Send MIDI to devices. MIDI input exists as `InputEventMIDI`, the output is missi
 
 ### Stream a video into a `DrawableTexture2D`
 
-**State:** 🟡 In review · **Guide:** [Video On Many Surfaces](Video-On-Many-Surfaces) · **Issue:** [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951)
+**State:** 🔵 Frozen · **Guide:** [Video On Many Surfaces](Video-On-Many-Surfaces) · **Issue:** [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951)
 
 <a href="Video-On-Many-Surfaces"><img src="images/Video-On-Many-Surfaces/game-club.png" alt="Sketch of a club with the same music video on three TVs, on a billboard and in the menu" width="100%"></a>
 
@@ -465,7 +465,7 @@ Support for OpenStreetMap data ([data usage](https://www.openstreetmap.de/nutzen
 
 ### Add a chart control that draws data points as a graph
 
-**State:** 🟡 In review · **Guide:** [Charts](Charts) · **Issue:** [#937](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/937)
+**State:** 🔵 Frozen · **Guide:** [Charts](Charts) · **Issue:** [#937](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/937)
 
 <a href="Charts"><img src="images/Charts/game-more-charts.png" alt="Sketch of four charts: damage and healing as areas, weapons as points, income as a ring with the sum in the middle, two heroes as a radar chart" width="100%"></a>
 
@@ -488,7 +488,7 @@ Give a color a name such as `ink`, with one color for light, one for dark and on
 
 ### Add a container that adapts its layout to the screen size
 
-**State:** 🟡 In review · **Guide:** [Responsive Layouts](Responsive-Layouts) · **Issue:** [#962](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/962)
+**State:** 🔵 Frozen · **Guide:** [Responsive Layouts](Responsive-Layouts) · **Issue:** [#962](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/962)
 
 <a href="Responsive-Layouts"><img src="images/Responsive-Layouts/menu-desktop-tablet-phone.png" alt="Sketch of the menu on a desktop, a tablet and a phone" width="100%"></a>
 
@@ -496,7 +496,7 @@ Give a color a name such as `ink`, with one color for light, one for dark and on
 
 ### Use transition screens from tweens
 
-**State:** 🟡 In review · **Guide:** [Tween Transitions](Tween-Transitions) · **Issue:** [#963](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963)
+**State:** 🔵 Frozen · **Guide:** [Tween Transitions](Tween-Transitions) · **Issue:** [#963](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963)
 
 <a href="Tween-Transitions"><img src="images/Tween-Transitions/game-leave-house.png" alt="Sketch of the player leaving the house: wipe to black, loading, the garden appears, and the steps of the tween below" width="100%"></a>
 
@@ -530,7 +530,7 @@ A `NotificationServer` shows a notification of the phone or the desktop, now or 
 
 ### Add a range slider with two handles
 
-**State:** 🟡 In review · **Guide:** [Range-Sliders](Range-Sliders) · **Issue:** [#1316](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316)
+**State:** 🔵 Frozen · **Guide:** [Range-Sliders](Range-Sliders) · **Issue:** [#1316](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316)
 
 <a href="Range-Sliders"><img src="images/Range-Sliders/price-filter.png" alt="Sketch of a shop with a price filter: a slider with two handles, two number fields and six goods" width="100%"></a>
 

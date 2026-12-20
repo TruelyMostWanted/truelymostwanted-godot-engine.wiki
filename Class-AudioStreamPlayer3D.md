@@ -114,24 +114,24 @@ music->fade_in(2.0f);
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952)
 
 The player can change to another stream as an [AudioStreamTransition](Class-AudioStreamTransition) describes it. It finds the transition in its own list or in the list of the project. The tracks of an [AudioStreamPlaylist](Class-AudioStreamPlaylist#planned-changes) use the same lists. `play()`, `crossfade_to()` and all other members stay as they are. Guide: [Stream transitions](Stream-Transitions).
 
 | Type | Name | Default |
 |---|---|---|
-| `AudioStreamTransitionList` | transitions | `null` |
+| `AudioStreamTransitions` | transitions | `null` |
 
 | Return | Signature |
 |---|---|
 | `void` | transition_to(stream: `AudioStream`, transition: `AudioStreamTransition` = null) |
 
-`AudioStreamTransitionList` **transitions** = `null`
-- `void set_transitions(value: AudioStreamTransitionList)`
-- `AudioStreamTransitionList get_transitions()`
+`AudioStreamTransitions` **transitions** = `null`
+- `void set_transitions(value: AudioStreamTransitions)`
+- `AudioStreamTransitions get_transitions()`
 
-The own list of this player. It is asked before the list of the project setting [`audio/transitions/default_list`](Class-AudioStreamTransitionList#description). A new list counts for the next change. A playlist that already plays uses it from its next start on. On invalid input: `null` means that only the list of the project is asked.
+The own list of this player. It is asked before the list of the project setting [`audio/transitions/default_list`](Class-AudioStreamTransitions#description). A new list counts for the next change. A playlist that already plays uses it from its next start on. On invalid input: `null` means that only the list of the project is asked.
 
 `void` **transition_to**(stream: `AudioStream`, transition: `AudioStreamTransition` = null)
 
@@ -176,7 +176,7 @@ player.TransitionTo(stream: frozen, transition: toFrozen); // Uses toFrozen.
 | Why does the same stream not start again, as with `crossfade_to()`? | Two enemies enter the arena, and both call it. To start again, call `play()`. (decided by the agent, 2026-12-20) |
 | Why does the rule of the project win over `default_transition` of the player? | A rule was written for these two songs, the other one for all. (decided by me, 2026-12-20) |
 | Does `play()` use a list? | No. It starts at once, as before. (decided by me, 2026-12-20) |
-| Why `transitions` and not `transition_list`? | The type says already that it is a list. (decided by the agent, 2026-12-20) |
+| Why `transitions` and not `transition_list`? | Short, and the same word as in the type. (decided by the agent, 2026-12-20) |
 
 ## Tutorials
 

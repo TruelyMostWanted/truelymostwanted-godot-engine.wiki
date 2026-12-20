@@ -25,7 +25,7 @@ Animates values and runs steps one after the other from a script. This page list
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#963](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/963)
 
 ### Responsibility

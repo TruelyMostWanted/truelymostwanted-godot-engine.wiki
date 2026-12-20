@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1239](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1239)
 
 **Inherits:** [Pad](Class-Pad) < [Button](https://docs.godotengine.org/en/stable/classes/class_button.html) < [BaseButton](https://docs.godotengine.org/en/stable/classes/class_basebutton.html) < [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)
@@ -19,8 +19,7 @@ A pad that sends events.
 5\. [Property Descriptions](#property-descriptions)<br>
 &emsp;5.1\. [events](#events)<br>
 &emsp;5.2\. [events_when_off](#events_when_off)<br>
-6\. [Open Names](#open-names)<br>
-7\. [Decisions](#decisions)
+6\. [Decisions](#decisions)
 <!-- /toc -->
 
 ## Responsibility
@@ -133,11 +132,6 @@ On invalid input: `null`, or a file without events, sends nothing and gives no e
 What the pad sends when it goes off: by a second press, by another pad of its `button_group`, or by a script. Only with `toggle_mode`. If it is `null`, the pad goes off and sends nothing.
 
 On invalid input: the same as for `events`.
-
-## Open Names
-
-- `EventPad`: the name from #1239. One alternative: `EventServerPad`, longer, but nobody thinks of an `InputEvent`.
-- `events_when_off`: the same form as `calls_when_off` of `CallablePad`. One alternative: `off_events`, shorter, but not found by typing `events`.
 
 ## Decisions
 

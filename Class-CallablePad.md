@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#955](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/955)
 
 **Inherits:** [Pad](Class-Pad) < [Button](https://docs.godotengine.org/en/stable/classes/class_button.html) < [BaseButton](https://docs.godotengine.org/en/stable/classes/class_basebutton.html) < [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)
@@ -19,8 +19,7 @@ A pad that calls functions by name.
 5\. [Property Descriptions](#property-descriptions)<br>
 &emsp;5.1\. [calls](#calls)<br>
 &emsp;5.2\. [calls_when_off](#calls_when_off)<br>
-6\. [Open Names](#open-names)<br>
-7\. [Decisions](#decisions)
+6\. [Decisions](#decisions)
 <!-- /toc -->
 
 ## Responsibility
@@ -130,11 +129,6 @@ On invalid input: `null`, or a file without calls, calls nothing and gives no er
 What the pad calls when it goes off: by a second press, by another pad of its `button_group`, or by a script. Only with `toggle_mode`. If it is `null`, the pad goes off and calls nothing.
 
 On invalid input: the same as for `calls`.
-
-## Open Names
-
-- `CallablePad`: the name from #955, like `CallableButton`. One alternative: `ActionPad`, but an action in Godot is an input action.
-- `calls_when_off`: says when they run and stands next to `calls` in the completion. One alternative: `off_calls`, shorter, but not found by typing `calls`.
 
 ## Decisions
 

@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1239](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1239)
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
@@ -21,8 +21,7 @@ Several events in one file, sent together.
 &emsp;6.1\. [events](#events)<br>
 7\. [Method Descriptions](#method-descriptions)<br>
 &emsp;7.1\. [emit](#emit)<br>
-8\. [Open Names](#open-names)<br>
-9\. [Decisions](#decisions)
+8\. [Decisions](#decisions)
 <!-- /toc -->
 
 ## Responsibility
@@ -89,10 +88,6 @@ On invalid input: an empty entry is left out when the events are sent, because t
 Sends every event with [NamedEvent.emit](Class-NamedEvent#emit) and returns after all listeners ran. `sender` is what the listeners get as the sender.
 
 On invalid input: an empty list sends nothing and gives no error. An event without a name gives an error, the others still go out. If a listener changes the list, the events that were in it at the start still go out.
-
-## Open Names
-
-- `NamedEvents`: the working name from #1239, like `NamedCalls`. One alternative: `EventList`, shorter, but it says nothing about names.
 
 ## Decisions
 

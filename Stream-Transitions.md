@@ -2,10 +2,10 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952)
 
-An `AudioStreamTransition` says how one stream turns into the next: at once, both together, or one after the other. This page uses it for an arena, where calm music turns into fight music. Then it puts all transitions of the game into one list, which also works for playlists. Every name is explained in [[Class-AudioStreamTransition]], [[Class-AudioStreamTransitionRule]], [[Class-AudioStreamTransitionList]] and [[Class-AudioStreamPlayer]].
+An `AudioStreamTransition` says how one stream turns into the next: at once, both together, or one after the other. This page uses it for an arena, where calm music turns into fight music. Then it puts all transitions of the game into one list, which also works for playlists. Every name is explained in [[Class-AudioStreamTransition]], [[Class-AudioStreamTransitionRule]], [[Class-AudioStreamTransitions]] and [[Class-AudioStreamPlayer]].
 
 <!-- toc -->
 **Contents**
@@ -39,7 +39,7 @@ An `AudioStreamTransition` says how one stream turns into the next: at once, bot
 | One crossfade with a fixed time | `crossfade_to()`, see [[Audio-Player-Fades-And-Playlists]] |
 | A change on the next beat or bar, or with a sound in between | `AudioStreamInteractive` |
 | Drums that join the same piece of music | `AudioStreamSynchronized`, because its layers stay exactly together |
-| The same changes everywhere in the game | One `AudioStreamTransitionList` in the project settings |
+| The same changes everywhere in the game | One `AudioStreamTransitions` in the project settings |
 | Songs one after another | `AudioStreamPlaylist`. It uses the same list, or its `fade_time` |
 | A queue, or music that gets quieter while somebody speaks | [[Audio-Mixer]] |
 
@@ -72,7 +72,7 @@ fade_in_duration = 2.0
 A list names the songs and their transitions. It keeps only the files of the songs, so it loads no music:
 
 ```
-[gd_resource type="AudioStreamTransitionList" format=3]
+[gd_resource type="AudioStreamTransitions" format=3]
 
 [ext_resource type="AudioStreamTransition" path="res://music/to_fight.tres" id="1"]
 [ext_resource type="AudioStreamTransition" path="res://music/gentle.tres" id="2"]
@@ -256,12 +256,12 @@ void Arena::_on_boss_defeated() {
 
 Until now, the arena chose the transition itself. With one list, the game knows how every two songs change, and the scripts only say which music comes next.
 
-1. Create a resource `AudioStreamTransitionList` and save it as `res://music/transitions.tres`.
+1. Create a resource `AudioStreamTransitions` and save it as `res://music/transitions.tres`.
 2. Choose a **Default Transition**, for example a slow crossfade `gentle.tres`. It is used for all songs without a rule.
 3. Press **Add Rule**. Drop `calm.ogg` on the left side, `fight.ogg` on the right side and `to_fight.tres` below them.
 4. Press **Add Rule** again for the end of a fight. Leave the left side at **Any stream**, and drop `victory.ogg` on the right side and `cut.tres` below.
 
-![Sketch of the inspector of AudioStreamTransitionList: a list with three rules, a list with marked rules, an empty list](images/Stream-Transitions/inspector-list.png)
+![Sketch of the inspector of AudioStreamTransitions: a list with three rules, a list with marked rules, an empty list](images/Stream-Transitions/inspector-list.png)
 
 5. Open **Project > Project Settings > Audio > Transitions** and choose the file as **Default List**.
 
@@ -307,7 +307,7 @@ $Radio.transitions = preload("res://music/radio_transitions.tres")
 
 **C#**
 ```csharp
-var radioTransitions = GD.Load<AudioStreamTransitionList>(path: "res://music/radio_transitions.tres");
+var radioTransitions = GD.Load<AudioStreamTransitions>(path: "res://music/radio_transitions.tres");
 GetNode<AudioStreamPlayer2D>(path: "Radio").Transitions = radioTransitions;
 ```
 
@@ -508,7 +508,7 @@ With `get_tree().paused = true`, both streams and the change stand still. Afterw
 
 ### C++ (GDExtension)
 
-The C++ examples above use `call()` and `set()`. godot-cpp knows `AudioStreamTransition`, `AudioStreamTransitionList`, `add_stream()` and `transition_to()` by name only if you regenerate `extension_api.json` with this engine. Register `Arena` in your extension like any other class.
+The C++ examples above use `call()` and `set()`. godot-cpp knows `AudioStreamTransition`, `AudioStreamTransitions`, `add_stream()` and `transition_to()` by name only if you regenerate `extension_api.json` with this engine. Register `Arena` in your extension like any other class.
 
 <!-- chapter 3: embed of the C++ example -->
 

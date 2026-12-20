@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952)
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
@@ -26,8 +26,8 @@ Says which transition is used from one stream to another.
 ## Responsibility
 
 - **Does:** names the old stream, the new stream and the transition between them.
-- **Does not:** describe how the change sounds (that is [AudioStreamTransition](Class-AudioStreamTransition)), or choose between several rules (that is [AudioStreamTransitionList](Class-AudioStreamTransitionList)).
-- **Used by:** [AudioStreamTransitionList](Class-AudioStreamTransitionList) and its rows in the inspector.
+- **Does not:** describe how the change sounds (that is [AudioStreamTransition](Class-AudioStreamTransition)), or choose between several rules (that is [AudioStreamTransitions](Class-AudioStreamTransitions)).
+- **Used by:** [AudioStreamTransitions](Class-AudioStreamTransitions) and its rows in the inspector.
 - **Data model:** [#1341](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1341), `AudioStreamTransitionRule`
 
 ## Description
@@ -37,7 +37,7 @@ A rule is one row in the list of your game: from calm to fight with this transit
 - **Files, not streams:** the rule keeps the files of the streams and never loads them. So a list can name all the music of a game and stays small, also on the web.
 - **Moved files:** the inspector saves a `uid://`. The rule still fits after you move the file in the FileSystem dock. A `res://` path from a script does not move along.
 - **Streams without a file:** a stream made in a script fits only an empty side.
-- **Streams with streams inside:** a randomizer, an interactive or a synchronized stream counts as its own file. For a playlist, see [`find_rule()`](Class-AudioStreamTransitionList#find_rule).
+- **Streams with streams inside:** a randomizer, an interactive or a synchronized stream counts as its own file. For a playlist, see [`find_rule()`](Class-AudioStreamTransitions#find_rule).
 - **Skipped rules:** a rule with two empty sides or without a transition is never used. The inspector marks it.
 
 Use it on the main thread. It works the same on all platforms.

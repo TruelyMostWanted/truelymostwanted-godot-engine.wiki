@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1316](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1316)
 
 **Inherits:** [RangeSlider](Class-RangeSlider) < [Interval](Class-Interval) < [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)

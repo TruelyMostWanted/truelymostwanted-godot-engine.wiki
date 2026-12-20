@@ -84,7 +84,7 @@ Overrides [`VideoStream.subtitle_path`](Class-VideoStream#subtitle_path) of the 
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#951](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/951)
 
 The player can write its picture into a [DrawableTexture2D](Class-DrawableTexture2D). Controls, sprites and 3D materials that use this texture all show the film. It is decoded once.

@@ -1,8 +1,8 @@
-# AudioStreamTransitionList
+# AudioStreamTransitions
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#952](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/952)
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
@@ -32,7 +32,7 @@ All transitions of a game or of one player, in one file.
 - **Does:** holds the rules and the general transition, and finds the rule for two streams.
 - **Does not:** say which streams a rule is for (that is [AudioStreamTransitionRule](Class-AudioStreamTransitionRule)), or run the change (that is `transition_to()` of [AudioStreamPlayer](Class-AudioStreamPlayer#planned-changes), [AudioStreamPlayer2D](Class-AudioStreamPlayer2D#planned-changes) and [AudioStreamPlayer3D](Class-AudioStreamPlayer3D#planned-changes)).
 - **Used by:** the project setting, the three players and their playlists, the user's scripts.
-- **Data model:** [#1341](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1341), `AudioStreamTransitionList`
+- **Data model:** [#1341](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1341), `AudioStreamTransitions`
 
 ## Description
 
@@ -42,7 +42,7 @@ Make one list for your game and name it in the project setting `audio/transition
 - **Closest rule:** both streams, then only the old one, then only the new one. If two fit equally, the upper one is used.
 - **In the inspector:** one row per rule. A yellow line marks a rule that is never used.
 - **Edited while the game runs:** it counts for the next `transition_to()`. A playlist that plays reads the list at its next start.
-- **Project setting:** a `.tres` or `.res` file, empty at first. The list is loaded when the first change or playlist needs it, without the music that it names. Each export contains it. If the file is missing or is no `AudioStreamTransitionList`, there is one error, and everything works as without a list.
+- **Project setting:** a `.tres` or `.res` file, empty at first. The list is loaded when the first change or playlist needs it, without the music that it names. Each export contains it. If the file is missing or is no `AudioStreamTransitions`, there is one error, and everything works as without a list.
 
 Use it on the main thread. It works the same on all platforms.
 
@@ -53,7 +53,7 @@ func _ready() -> void:
 	rule.to_path = "res://music/victory.ogg"
 	rule.transition = preload("res://music/cut.tres")
 
-	var radio_transitions := AudioStreamTransitionList.new()
+	var radio_transitions := AudioStreamTransitions.new()
 	radio_transitions.default_transition = preload("res://music/gentle.tres")
 	radio_transitions.add_rule(rule)
 	$Radio.transitions = radio_transitions
@@ -69,7 +69,7 @@ public override void _Ready()
         Transition = GD.Load<AudioStreamTransition>(path: "res://music/cut.tres"),
     };
 
-    var radioTransitions = new AudioStreamTransitionList
+    var radioTransitions = new AudioStreamTransitions
     {
         DefaultTransition = GD.Load<AudioStreamTransition>(path: "res://music/gentle.tres"),
     };
@@ -137,4 +137,4 @@ Removes the rule at `index`. On invalid input: an index outside the list gives a
 | Is there one list for the game or one per player? | Both. The one of the player is asked first. (decided by me, 2026-12-20) | `audio/transitions/default_list` |
 | Two songs have no rule. What is used? | The general transition. (decided by me, 2026-12-20) | `default_transition` |
 | Why does "from boss to any" win over "from any to victory"? | `AudioStreamInteractive` has the same order. For another result, add the rule from boss to victory. (decided by the agent, 2026-12-20) | `from_path = "res://music/boss.ogg"` |
-| Do videos use the same list? | No. They get their own classes. (decided by me, 2026-12-20) | `AudioStreamTransitionList` names only sounds |
+| Do videos use the same list? | No. They get their own classes. (decided by me, 2026-12-20) | `AudioStreamTransitions` names only sounds |

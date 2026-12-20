@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#1239](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1239)
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
@@ -22,8 +22,7 @@ One event with its name and value, saved in a scene or a file.
 &emsp;6.2\. [payload](#payload)<br>
 7\. [Method Descriptions](#method-descriptions)<br>
 &emsp;7.1\. [emit](#emit)<br>
-8\. [Open Names](#open-names)<br>
-9\. [Decisions](#decisions)
+8\. [Decisions](#decisions)
 <!-- /toc -->
 
 ## Responsibility
@@ -110,11 +109,6 @@ Sends the event through [EventServer.emit](Class-EventServer#emit) and returns a
 An `Array` or a `Dictionary` is sent as a copy, with everything inside. So a listener that changes it does not change the file, and the next time the same value goes out. A resource is not copied.
 
 On invalid input: an empty `event_name` gives an error and nothing is sent. Everything else is as in `EventServer.emit`, also the warning for a name that is not in the project's list.
-
-## Open Names
-
-- `NamedEvent`: like `NamedCall`. One alternative: `StoredEvent`, which says that it is in a file.
-- `event_name`: like `call_name` of `NamedCall`. One alternative: `event`, shorter, but it sounds like the whole event.
 
 ## Decisions
 
