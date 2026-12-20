@@ -47,20 +47,20 @@ XmlSerializer.SerializeToFile("user://items.xml", items, options);
 
 ## Properties
 
-| Type | Property | Default |
-|---|---|---|
-| `bool` | [build_on_worker](#build_on_worker) | `false` |
-| `String` | [indent](#indent) | `""` |
-| `DataLayout` | [layout](#layout) | |
-| `DataMapperOptions` | [mapping](#mapping) | `null` |
-| `String` | [name](#name) | `""` |
-| `String` | [record_name](#record_name) | `"record"` |
+| Version | Type | Property | Default |
+|---|---|---|---|
+| 0.3.3 | `bool` | [build_on_worker](#build_on_worker) | `false` |
+| 0.3.3 | `String` | [indent](#indent) | `""` |
+| 0.3.3 | `DataLayout` | [layout](#layout) | |
+| 0.3.3 | `DataMapperOptions` | [mapping](#mapping) | `null` |
+| 0.3.3 | `String` | [name](#name) | `""` |
+| 0.3.3 | `String` | [record_name](#record_name) | `"record"` |
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| `XMLOptions` | [create_from_project_settings](#create_from_project_settings)() static |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.3 | `XMLOptions` | [create_from_project_settings](#create_from_project_settings)() static |
 
 ## Property descriptions
 

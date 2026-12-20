@@ -131,41 +131,41 @@ if (Engine::get_singleton()->has_singleton("XRSettingsServer")) {
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [clear_interface_override](#clear_interface_override)() |
-| `PackedFloat64Array` | [get_available_display_refresh_rates](#get_available_display_refresh_rates)() const |
-| `XRSettings.PerformanceLevel` | [get_cpu_level](#get_cpu_level)() const |
-| `PackedStringArray` | [get_deferred_setting_names](#get_deferred_setting_names)() const |
-| `float` | [get_display_refresh_rate](#get_display_refresh_rate)() const |
-| `XRSettings.FoveationLevel` | [get_foveation_level](#get_foveation_level)() const |
-| `XRSettings.PerformanceLevel` | [get_gpu_level](#get_gpu_level)() const |
-| `Object` | [get_interface](#get_interface)() const |
-| `StringName` | [get_interface_name](#get_interface_name)() static |
-| `XRSettings.HandMotionRange` | [get_left_hand_motion_range](#get_left_hand_motion_range)() const |
-| `float` | [get_render_target_size_multiplier](#get_render_target_size_multiplier)() const |
-| `XRSettings.HandMotionRange` | [get_right_hand_motion_range](#get_right_hand_motion_range)() const |
-| `PackedStringArray` | [get_unsupported_setting_names](#get_unsupported_setting_names)() const |
-| `float` | [get_vrs_min_radius](#get_vrs_min_radius)() const |
-| `float` | [get_vrs_strength](#get_vrs_strength)() const |
-| `bool` | [is_foveation_dynamic](#is_foveation_dynamic)() const |
-| `bool` | [is_foveation_with_subsampled_images](#is_foveation_with_subsampled_images)() const |
-| `bool` | [is_hand_tracking_enabled](#is_hand_tracking_enabled)() const |
-| `bool` | [is_interface_ready](#is_interface_ready)() const |
-| `bool` | [is_session_running](#is_session_running)() const |
-| `void` | [set_cpu_level](#set_cpu_level)(level: `XRSettings.PerformanceLevel`) |
-| `void` | [set_display_refresh_rate](#set_display_refresh_rate)(rate: `float`) |
-| `void` | [set_foveation_dynamic](#set_foveation_dynamic)(enabled: `bool`) |
-| `void` | [set_foveation_level](#set_foveation_level)(level: `XRSettings.FoveationLevel`) |
-| `void` | [set_foveation_with_subsampled_images](#set_foveation_with_subsampled_images)(enabled: `bool`) |
-| `void` | [set_gpu_level](#set_gpu_level)(level: `XRSettings.PerformanceLevel`) |
-| `void` | [set_hand_tracking_enabled](#set_hand_tracking_enabled)(enabled: `bool`) |
-| `void` | [set_interface_override](#set_interface_override)(interface: `Object`) |
-| `void` | [set_left_hand_motion_range](#set_left_hand_motion_range)(range: `XRSettings.HandMotionRange`) |
-| `void` | [set_render_target_size_multiplier](#set_render_target_size_multiplier)(multiplier: `float`) |
-| `void` | [set_right_hand_motion_range](#set_right_hand_motion_range)(range: `XRSettings.HandMotionRange`) |
-| `void` | [set_vrs_min_radius](#set_vrs_min_radius)(radius: `float`) |
-| `void` | [set_vrs_strength](#set_vrs_strength)(strength: `float`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `void` | [clear_interface_override](#clear_interface_override)() |
+| 0.1.0 | `PackedFloat64Array` | [get_available_display_refresh_rates](#get_available_display_refresh_rates)() const |
+| 0.1.0 | `XRSettings.PerformanceLevel` | [get_cpu_level](#get_cpu_level)() const |
+| 0.1.0 | `PackedStringArray` | [get_deferred_setting_names](#get_deferred_setting_names)() const |
+| 0.1.0 | `float` | [get_display_refresh_rate](#get_display_refresh_rate)() const |
+| 0.1.0 | `XRSettings.FoveationLevel` | [get_foveation_level](#get_foveation_level)() const |
+| 0.1.0 | `XRSettings.PerformanceLevel` | [get_gpu_level](#get_gpu_level)() const |
+| 0.1.0 | `Object` | [get_interface](#get_interface)() const |
+| 0.1.0 | `StringName` | [get_interface_name](#get_interface_name)() static |
+| 0.1.0 | `XRSettings.HandMotionRange` | [get_left_hand_motion_range](#get_left_hand_motion_range)() const |
+| 0.1.0 | `float` | [get_render_target_size_multiplier](#get_render_target_size_multiplier)() const |
+| 0.1.0 | `XRSettings.HandMotionRange` | [get_right_hand_motion_range](#get_right_hand_motion_range)() const |
+| 0.1.0 | `PackedStringArray` | [get_unsupported_setting_names](#get_unsupported_setting_names)() const |
+| 0.1.0 | `float` | [get_vrs_min_radius](#get_vrs_min_radius)() const |
+| 0.1.0 | `float` | [get_vrs_strength](#get_vrs_strength)() const |
+| 0.1.0 | `bool` | [is_foveation_dynamic](#is_foveation_dynamic)() const |
+| 0.1.0 | `bool` | [is_foveation_with_subsampled_images](#is_foveation_with_subsampled_images)() const |
+| 0.1.0 | `bool` | [is_hand_tracking_enabled](#is_hand_tracking_enabled)() const |
+| 0.1.0 | `bool` | [is_interface_ready](#is_interface_ready)() const |
+| 0.1.0 | `bool` | [is_session_running](#is_session_running)() const |
+| 0.1.0 | `void` | [set_cpu_level](#set_cpu_level)(level: `XRSettings.PerformanceLevel`) |
+| 0.1.0 | `void` | [set_display_refresh_rate](#set_display_refresh_rate)(rate: `float`) |
+| 0.1.0 | `void` | [set_foveation_dynamic](#set_foveation_dynamic)(enabled: `bool`) |
+| 0.1.0 | `void` | [set_foveation_level](#set_foveation_level)(level: `XRSettings.FoveationLevel`) |
+| 0.1.0 | `void` | [set_foveation_with_subsampled_images](#set_foveation_with_subsampled_images)(enabled: `bool`) |
+| 0.1.0 | `void` | [set_gpu_level](#set_gpu_level)(level: `XRSettings.PerformanceLevel`) |
+| 0.1.0 | `void` | [set_hand_tracking_enabled](#set_hand_tracking_enabled)(enabled: `bool`) |
+| 0.1.0 | `void` | [set_interface_override](#set_interface_override)(interface: `Object`) |
+| 0.1.0 | `void` | [set_left_hand_motion_range](#set_left_hand_motion_range)(range: `XRSettings.HandMotionRange`) |
+| 0.1.0 | `void` | [set_render_target_size_multiplier](#set_render_target_size_multiplier)(multiplier: `float`) |
+| 0.1.0 | `void` | [set_right_hand_motion_range](#set_right_hand_motion_range)(range: `XRSettings.HandMotionRange`) |
+| 0.1.0 | `void` | [set_vrs_min_radius](#set_vrs_min_radius)(radius: `float`) |
+| 0.1.0 | `void` | [set_vrs_strength](#set_vrs_strength)(strength: `float`) |
 
 ## Signals
 

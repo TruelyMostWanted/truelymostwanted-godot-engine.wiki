@@ -26,9 +26,9 @@ A copy of the small values a game keeps between runs. See [User Values](User-Val
 
 ## Properties
 
-| Type | Name | Default | Description |
-|---|---|---|---|
-| `Dictionary[String, Variant]` | `values` | `{}` | The values by key. Every `Variant` type without objects. |
+| Version | Type | Name | Default | Description |
+|---|---|---|---|---|
+| 0.3.1 | `Dictionary[String, Variant]` | `values` | `{}` | The values by key. Every `Variant` type without objects. |
 
 ## Example
 

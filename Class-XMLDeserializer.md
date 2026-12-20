@@ -44,16 +44,16 @@ var items = XmlDeserializer.DeserializeFromFile("user://items.xml", typeof(Item[
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| `Variant` | [deserialize](#deserialize)(text: String, type: Variant, options: XMLOptions = null) static |
-| `Variant` | [deserialize_from_file](#deserialize_from_file)(path: String, type: Variant, options: XMLOptions = null) static |
-| `Error` | [deserialize_from_file_into](#deserialize_from_file_into)(path: String, target: Variant, options: XMLOptions = null) static |
-| `Error` | [deserialize_into](#deserialize_into)(text: String, target: Variant, options: XMLOptions = null) static |
-| `LoadRequest` | [request_deserialize_from_file_into](#request_deserialize_from_file_into)(path: String, target: Variant, options: XMLOptions = null) static |
-| `DataResult` | [try_deserialize](#try_deserialize)(text: String, type: Variant, options: XMLOptions = null) static |
-| `DataResult` | [try_deserialize_from_file_into](#try_deserialize_from_file_into)(path: String, target: Variant, options: XMLOptions = null) static |
-| `DataResult` | [try_deserialize_into](#try_deserialize_into)(text: String, target: Variant, options: XMLOptions = null) static |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.3 | `Variant` | [deserialize](#deserialize)(text: String, type: Variant, options: XMLOptions = null) static |
+| 0.3.3 | `Variant` | [deserialize_from_file](#deserialize_from_file)(path: String, type: Variant, options: XMLOptions = null) static |
+| 0.3.3 | `Error` | [deserialize_from_file_into](#deserialize_from_file_into)(path: String, target: Variant, options: XMLOptions = null) static |
+| 0.3.3 | `Error` | [deserialize_into](#deserialize_into)(text: String, target: Variant, options: XMLOptions = null) static |
+| 0.3.3 | `LoadRequest` | [request_deserialize_from_file_into](#request_deserialize_from_file_into)(path: String, target: Variant, options: XMLOptions = null) static |
+| 0.3.3 | `DataResult` | [try_deserialize](#try_deserialize)(text: String, type: Variant, options: XMLOptions = null) static |
+| 0.3.3 | `DataResult` | [try_deserialize_from_file_into](#try_deserialize_from_file_into)(path: String, target: Variant, options: XMLOptions = null) static |
+| 0.3.3 | `DataResult` | [try_deserialize_into](#try_deserialize_into)(text: String, target: Variant, options: XMLOptions = null) static |
 
 ## Method descriptions
 

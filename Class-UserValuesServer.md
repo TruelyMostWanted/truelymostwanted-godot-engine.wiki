@@ -33,16 +33,16 @@ Engine singleton that keeps small values of a game between runs, like "tutorial 
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| `Error` | `set_value(key: String, value: Variant)` |
-| `Variant` | `get_value(key: String, default: Variant = null)` |
-| `bool` | `has_value(key: String)` |
-| `void` | `erase(key: String)` |
-| `PackedStringArray` | `get_keys()` |
-| `void` | `clear()` |
-| `Error` | `save()` |
-| `UserValues` | `get_values()` |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.1 | `Error` | `set_value(key: String, value: Variant)` |
+| 0.3.1 | `Variant` | `get_value(key: String, default: Variant = null)` |
+| 0.3.1 | `bool` | `has_value(key: String)` |
+| 0.3.1 | `void` | `erase(key: String)` |
+| 0.3.1 | `PackedStringArray` | `get_keys()` |
+| 0.3.1 | `void` | `clear()` |
+| 0.3.1 | `Error` | `save()` |
+| 0.3.1 | `UserValues` | `get_values()` |
 
 - `set_value`: stores `value` under `key` and emits `value_changed`. A value equal to the stored one (same type and content) changes nothing and emits nothing. Returns `ERR_INVALID_PARAMETER` for an empty key or a value that is or holds an `Object`, `RID`, `Callable` or `Signal`, and `ERR_OUT_OF_MEMORY` if the values would grow over `application/user_values/max_size_kb`. On an error nothing changes.
 - `get_value`: returns the value of `key`, or `default`. Arrays and dictionaries are copies.

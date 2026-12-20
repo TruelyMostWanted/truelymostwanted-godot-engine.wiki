@@ -77,33 +77,33 @@ To show the progress, add a [LoadRequestObserver](Class-LoadRequestObserver) wit
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `NodePath` | [animation_player](#animation_player) | `NodePath("")` |
-| `bool` | [auto_finish](#auto_finish) | `true` |
-| `float` | [fade_in_duration](#fade_in_duration) | `0.3` |
-| `float` | [fade_out_duration](#fade_out_duration) | `0.3` |
-| `bool` | [free_current_scene_before_loading](#free_current_scene_before_loading) | `false` |
-| `StringName` | [intro_animation](#intro_animation) | `&""` |
-| `int` | [layer](#layer) | `100` |
-| `float` | [min_duration](#min_duration) | `0.0` |
-| `String` | [next_scene](#next_scene) | `""` |
-| `StringName` | [outro_animation](#outro_animation) | `&""` |
-| `Preloads` | [preload_assets](#preload_assets) |  |
-| `Node.ProcessMode` | [process_mode](#process_mode) | `3` |
-| `bool` | [skippable](#skippable) | `false` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.2.2 | `NodePath` | [animation_player](#animation_player) | `NodePath("")` |
+| 0.2.2 | `bool` | [auto_finish](#auto_finish) | `true` |
+| 0.2.2 | `float` | [fade_in_duration](#fade_in_duration) | `0.3` |
+| 0.2.2 | `float` | [fade_out_duration](#fade_out_duration) | `0.3` |
+| 0.2.2 | `bool` | [free_current_scene_before_loading](#free_current_scene_before_loading) | `false` |
+| 0.2.2 | `StringName` | [intro_animation](#intro_animation) | `&""` |
+| 0.2.2 | `int` | [layer](#layer) | `100` |
+| 0.2.2 | `float` | [min_duration](#min_duration) | `0.0` |
+| 0.2.2 | `String` | [next_scene](#next_scene) | `""` |
+| 0.2.2 | `StringName` | [outro_animation](#outro_animation) | `&""` |
+| 0.2.2 | `Preloads` | [preload_assets](#preload_assets) |  |
+| 0.2.2 | `Node.ProcessMode` | [process_mode](#process_mode) | `3` |
+| 0.2.2 | `bool` | [skippable](#skippable) | `false` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [_update_fade](#_update_fade)(fade: `float`) virtual |
-| `PackedScene` | [create_template](#create_template)(template: `Template`) static |
-| `void` | [finish](#finish)() |
-| `float` | [get_fade](#get_fade)() const |
-| `Error` | [get_load_error](#get_load_error)() const |
-| `LoadRequest` | [get_load_progress](#get_load_progress)() const |
-| `State` | [get_state](#get_state)() const |
+| Version | Return | Signature |
+|---|---|---|
+| 0.2.2 | `void` | [_update_fade](#_update_fade)(fade: `float`) virtual |
+| 0.2.2 | `PackedScene` | [create_template](#create_template)(template: `Template`) static |
+| 0.2.2 | `void` | [finish](#finish)() |
+| 0.2.2 | `float` | [get_fade](#get_fade)() const |
+| 0.2.2 | `Error` | [get_load_error](#get_load_error)() const |
+| 0.2.2 | `LoadRequest` | [get_load_progress](#get_load_progress)() const |
+| 0.2.2 | `State` | [get_state](#get_state)() const |
 
 ## Signals
 
@@ -131,22 +131,22 @@ Emitted on the first frame of the screen in the tree, when loading starts and th
 
 ### enum State
 
-| Constant | Value | Description |
-|---|---|---|
-| `STATE_IDLE` | 0 | Not started yet (or in the editor). |
-| `STATE_FADING_IN` | 1 | Fading in over the current scene. |
-| `STATE_LOADING` | 2 | Fully visible, loading. |
-| `STATE_LOADED` | 3 | Fully visible, everything loaded; waiting for `min_duration` or `finish()`. |
-| `STATE_FADING_OUT` | 4 | The scene has changed (or loading failed); fading out. |
-| `STATE_COMPLETED` | 5 | Done; the screen is freed at the end of the frame. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.2.2 | `STATE_IDLE` | 0 | Not started yet (or in the editor). |
+| 0.2.2 | `STATE_FADING_IN` | 1 | Fading in over the current scene. |
+| 0.2.2 | `STATE_LOADING` | 2 | Fully visible, loading. |
+| 0.2.2 | `STATE_LOADED` | 3 | Fully visible, everything loaded; waiting for `min_duration` or `finish()`. |
+| 0.2.2 | `STATE_FADING_OUT` | 4 | The scene has changed (or loading failed); fading out. |
+| 0.2.2 | `STATE_COMPLETED` | 5 | Done; the screen is freed at the end of the frame. |
 
 ### enum Template
 
-| Constant | Value | Description |
-|---|---|---|
-| `TEMPLATE_SPLASH` | 0 | A splash screen: [SplashScreen](Class-SplashScreen) root that looks like Godot's boot splash (boot image or Godot logo, background color, stretch mode, filter). |
-| `TEMPLATE_LOADING` | 1 | A loading screen: [LoadingScreen](Class-LoadingScreen) root with the logo, tips, a progress bar and a count label, each with a [LoadRequestObserver](Class-LoadRequestObserver). |
-| `TEMPLATE_MAX` | 2 | Represents the size of the `Template` enum. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.2.2 | `TEMPLATE_SPLASH` | 0 | A splash screen: [SplashScreen](Class-SplashScreen) root that looks like Godot's boot splash (boot image or Godot logo, background color, stretch mode, filter). |
+| 0.2.2 | `TEMPLATE_LOADING` | 1 | A loading screen: [LoadingScreen](Class-LoadingScreen) root with the logo, tips, a progress bar and a count label, each with a [LoadRequestObserver](Class-LoadRequestObserver). |
+| 0.2.2 | `TEMPLATE_MAX` | 2 | Represents the size of the `Template` enum. |
 
 ## Property Descriptions
 

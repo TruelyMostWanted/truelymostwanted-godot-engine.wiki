@@ -21,16 +21,16 @@ A menu that lists the windows of the running game. Guide: [Device Option Buttons
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| — | — | — |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.3.1 | — | — | — |
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| Window | `get_selected_window()` const |
-| void | `refresh()` |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.1 | Window | `get_selected_window()` const |
+| 0.3.1 | void | `refresh()` |
 
 ## Signals
 

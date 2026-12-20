@@ -44,12 +44,12 @@ writer.Close();
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| `Error` | [close](#close)() |
-| `XMLWriter` | [open](#open)(path: String, options: XMLOptions = null) static |
-| `Error` | [write_record](#write_record)(record: Variant) |
-| `Error` | [write_records](#write_records)(records: Array) |
+| Version | Return | Method |
+|---|---|---|
+| 0.1.0 | `Error` | [close](#close)() |
+| 0.1.0 | `XMLWriter` | [open](#open)(path: String, options: XMLOptions = null) static |
+| 0.1.0 | `Error` | [write_record](#write_record)(record: Variant) |
+| 0.1.0 | `Error` | [write_records](#write_records)(records: Array) |
 
 ## Method descriptions
 

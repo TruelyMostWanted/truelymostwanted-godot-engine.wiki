@@ -50,16 +50,16 @@ reader.Close();
 
 ## Methods
 
-| Return | Method |
-|---|---|
-| `void` | [close](#close)() |
-| `int` | [get_line](#get_line)() const |
-| `DataResult` | [get_result](#get_result)() const |
-| `bool` | [is_eof](#is_eof)() |
-| `bool` | [is_open](#is_open)() const |
-| `XMLReader` | [open](#open)(path: String, options: XMLOptions = null) static |
-| `Variant` | [read_record](#read_record)() |
-| `Array` | [read_records](#read_records)(count: int) |
+| Version | Return | Method |
+|---|---|---|
+| 0.3.0 | `void` | [close](#close)() |
+| 0.3.0 | `int` | [get_line](#get_line)() const |
+| 0.3.0 | `DataResult` | [get_result](#get_result)() const |
+| 0.3.0 | `bool` | [is_eof](#is_eof)() |
+| 0.3.0 | `bool` | [is_open](#is_open)() const |
+| 0.3.0 | `XMLReader` | [open](#open)(path: String, options: XMLOptions = null) static |
+| 0.3.0 | `Variant` | [read_record](#read_record)() |
+| 0.3.0 | `Array` | [read_records](#read_records)(count: int) |
 
 ## Method descriptions
 

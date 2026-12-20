@@ -32,10 +32,10 @@ Base resource type for all video streams. Classes that derive from `VideoStream`
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `String` | [file](#file) | `""` |
-| `String` | [subtitle_path](#subtitle_path) | `""` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| Godot | `String` | [file](#file) | `""` |
+| 0.2.0 | `String` | [subtitle_path](#subtitle_path) | `""` |
 
 ## Property Descriptions
 

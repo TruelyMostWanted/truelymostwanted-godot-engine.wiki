@@ -98,52 +98,52 @@ Translations are stored in [TranslationDomain](https://docs.godotengine.org/en/s
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `bool` | [pseudolocalization_enabled](#pseudolocalization_enabled) | `false` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| Godot | `bool` | [pseudolocalization_enabled](#pseudolocalization_enabled) | `false` |
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [add_translation](#add_translation)(translation: `Translation`) |
-| `void` | [clear](#clear)() |
-| `void` | [clear_locale_for](#clear_locale_for)(channel: `StringName`) |
-| `int` | [compare_locales](#compare_locales)(locale_a: `String`, locale_b: `String`) const |
-| `Translation[]` | [find_translations](#find_translations)(locale: `String`, exact: `bool`) const |
-| `String` | [format_number](#format_number)(number: `String`, locale: `String`) const |
-| `PackedStringArray` | [get_all_countries](#get_all_countries)() const |
-| `PackedStringArray` | [get_all_languages](#get_all_languages)() const |
-| `PackedStringArray` | [get_all_scripts](#get_all_scripts)() const |
-| `String` | [get_country_name](#get_country_name)(country: `String`) const |
-| `String` | [get_fallback_locale](#get_fallback_locale)() const |
-| `String` | [get_language_name](#get_language_name)(language: `String`) const |
-| `PackedStringArray` | [get_loaded_locales](#get_loaded_locales)() const |
-| `String` | [get_locale](#get_locale)() const |
-| `PackedStringArray` | [get_locale_channels](#get_locale_channels)() const |
-| `String` | [get_locale_for](#get_locale_for)(channel: `StringName`) const |
-| `String` | [get_locale_name](#get_locale_name)(locale: `String`) const |
-| `TranslationDomain` | [get_or_add_domain](#get_or_add_domain)(domain: `StringName`) |
-| `String` | [get_percent_sign](#get_percent_sign)(locale: `String`) const |
-| `String` | [get_plural_rules](#get_plural_rules)(locale: `String`) const |
-| `String` | [get_script_name](#get_script_name)(script: `String`) const |
-| `String` | [get_tool_locale](#get_tool_locale)() |
-| `Translation` | [get_translation_object](#get_translation_object)(locale: `String`) |
-| `Translation[]` | [get_translations](#get_translations)() const |
-| `bool` | [has_domain](#has_domain)(domain: `StringName`) const |
-| `bool` | [has_translation](#has_translation)(translation: `Translation`) const |
-| `bool` | [has_translation_for_locale](#has_translation_for_locale)(locale: `String`, exact: `bool`) const |
-| `String` | [parse_number](#parse_number)(number: `String`, locale: `String`) const |
-| `StringName` | [pseudolocalize](#pseudolocalize)(message: `StringName`) const |
-| `void` | [reload_pseudolocalization](#reload_pseudolocalization)() |
-| `void` | [remove_domain](#remove_domain)(domain: `StringName`) |
-| `void` | [remove_translation](#remove_translation)(translation: `Translation`) |
-| `void` | [set_fallback_locale](#set_fallback_locale)(locale: `String`) |
-| `void` | [set_locale](#set_locale)(locale: `String`) |
-| `void` | [set_locale_for](#set_locale_for)(channel: `StringName`, locale: `String`) |
-| `String` | [standardize_locale](#standardize_locale)(locale: `String`, add_defaults: `bool` = `false`) const |
-| `StringName` | [translate](#translate)(message: `StringName`, context: `StringName` = `&""`) const |
-| `StringName` | [translate_plural](#translate_plural)(message: `StringName`, plural_message: `StringName`, n: `int`, context: `StringName` = `&""`) const |
+| Version | Return | Signature |
+|---|---|---|
+| Godot | `void` | [add_translation](#add_translation)(translation: `Translation`) |
+| Godot | `void` | [clear](#clear)() |
+| 0.2.0 | `void` | [clear_locale_for](#clear_locale_for)(channel: `StringName`) |
+| Godot | `int` | [compare_locales](#compare_locales)(locale_a: `String`, locale_b: `String`) const |
+| Godot | `Translation[]` | [find_translations](#find_translations)(locale: `String`, exact: `bool`) const |
+| Godot | `String` | [format_number](#format_number)(number: `String`, locale: `String`) const |
+| Godot | `PackedStringArray` | [get_all_countries](#get_all_countries)() const |
+| Godot | `PackedStringArray` | [get_all_languages](#get_all_languages)() const |
+| Godot | `PackedStringArray` | [get_all_scripts](#get_all_scripts)() const |
+| Godot | `String` | [get_country_name](#get_country_name)(country: `String`) const |
+| 0.1.0 | `String` | [get_fallback_locale](#get_fallback_locale)() const |
+| Godot | `String` | [get_language_name](#get_language_name)(language: `String`) const |
+| Godot | `PackedStringArray` | [get_loaded_locales](#get_loaded_locales)() const |
+| Godot | `String` | [get_locale](#get_locale)() const |
+| 0.2.0 | `PackedStringArray` | [get_locale_channels](#get_locale_channels)() const |
+| 0.2.0 | `String` | [get_locale_for](#get_locale_for)(channel: `StringName`) const |
+| Godot | `String` | [get_locale_name](#get_locale_name)(locale: `String`) const |
+| Godot | `TranslationDomain` | [get_or_add_domain](#get_or_add_domain)(domain: `StringName`) |
+| Godot | `String` | [get_percent_sign](#get_percent_sign)(locale: `String`) const |
+| Godot | `String` | [get_plural_rules](#get_plural_rules)(locale: `String`) const |
+| Godot | `String` | [get_script_name](#get_script_name)(script: `String`) const |
+| Godot | `String` | [get_tool_locale](#get_tool_locale)() |
+| Godot | `Translation` | [get_translation_object](#get_translation_object)(locale: `String`) |
+| Godot | `Translation[]` | [get_translations](#get_translations)() const |
+| Godot | `bool` | [has_domain](#has_domain)(domain: `StringName`) const |
+| Godot | `bool` | [has_translation](#has_translation)(translation: `Translation`) const |
+| Godot | `bool` | [has_translation_for_locale](#has_translation_for_locale)(locale: `String`, exact: `bool`) const |
+| Godot | `String` | [parse_number](#parse_number)(number: `String`, locale: `String`) const |
+| Godot | `StringName` | [pseudolocalize](#pseudolocalize)(message: `StringName`) const |
+| Godot | `void` | [reload_pseudolocalization](#reload_pseudolocalization)() |
+| Godot | `void` | [remove_domain](#remove_domain)(domain: `StringName`) |
+| Godot | `void` | [remove_translation](#remove_translation)(translation: `Translation`) |
+| 0.1.0 | `void` | [set_fallback_locale](#set_fallback_locale)(locale: `String`) |
+| Godot | `void` | [set_locale](#set_locale)(locale: `String`) |
+| 0.2.0 | `void` | [set_locale_for](#set_locale_for)(channel: `StringName`, locale: `String`) |
+| Godot | `String` | [standardize_locale](#standardize_locale)(locale: `String`, add_defaults: `bool` = `false`) const |
+| Godot | `StringName` | [translate](#translate)(message: `StringName`, context: `StringName` = `&""`) const |
+| Godot | `StringName` | [translate_plural](#translate_plural)(message: `StringName`, plural_message: `StringName`, n: `int`, context: `StringName` = `&""`) const |
 
 ## Signals
 

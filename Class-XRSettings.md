@@ -63,48 +63,48 @@ XRSettings::FoveationLevel foveation = applied->get_foveation_level();
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `PerformanceLevel` | [cpu_level](#cpu_level) | `0` |
-| `float` | [display_refresh_rate](#display_refresh_rate) | `0.0` |
-| `bool` | [foveation_dynamic](#foveation_dynamic) | `false` |
-| `FoveationLevel` | [foveation_level](#foveation_level) | `0` |
-| `bool` | [foveation_with_subsampled_images](#foveation_with_subsampled_images) | `true` |
-| `PerformanceLevel` | [gpu_level](#gpu_level) | `0` |
-| `bool` | [hand_tracking_enabled](#hand_tracking_enabled) | `true` |
-| `HandMotionRange` | [left_hand_motion_range](#left_hand_motion_range) | `0` |
-| `float` | [render_target_size_multiplier](#render_target_size_multiplier) | `1.0` |
-| `HandMotionRange` | [right_hand_motion_range](#right_hand_motion_range) | `0` |
-| `float` | [vrs_min_radius](#vrs_min_radius) | `20.0` |
-| `float` | [vrs_strength](#vrs_strength) | `1.0` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `PerformanceLevel` | [cpu_level](#cpu_level) | `0` |
+| 0.1.0 | `float` | [display_refresh_rate](#display_refresh_rate) | `0.0` |
+| 0.1.0 | `bool` | [foveation_dynamic](#foveation_dynamic) | `false` |
+| 0.1.0 | `FoveationLevel` | [foveation_level](#foveation_level) | `0` |
+| 0.1.0 | `bool` | [foveation_with_subsampled_images](#foveation_with_subsampled_images) | `true` |
+| 0.1.0 | `PerformanceLevel` | [gpu_level](#gpu_level) | `0` |
+| 0.1.0 | `bool` | [hand_tracking_enabled](#hand_tracking_enabled) | `true` |
+| 0.1.0 | `HandMotionRange` | [left_hand_motion_range](#left_hand_motion_range) | `0` |
+| 0.1.0 | `float` | [render_target_size_multiplier](#render_target_size_multiplier) | `1.0` |
+| 0.1.0 | `HandMotionRange` | [right_hand_motion_range](#right_hand_motion_range) | `0` |
+| 0.1.0 | `float` | [vrs_min_radius](#vrs_min_radius) | `20.0` |
+| 0.1.0 | `float` | [vrs_strength](#vrs_strength) | `1.0` |
 
 ## Enumerations
 
 ### enum FoveationLevel
 
-| Constant | Value | Description |
-|---|---|---|
-| `FOVEATION_LEVEL_OFF` | 0 | No foveation. |
-| `FOVEATION_LEVEL_LOW` | 1 | Low foveation: the edges are slightly reduced. |
-| `FOVEATION_LEVEL_MEDIUM` | 2 | Medium foveation. |
-| `FOVEATION_LEVEL_HIGH` | 3 | High foveation: the fastest, the edges are clearly blurrier. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `FOVEATION_LEVEL_OFF` | 0 | No foveation. |
+| 0.1.0 | `FOVEATION_LEVEL_LOW` | 1 | Low foveation: the edges are slightly reduced. |
+| 0.1.0 | `FOVEATION_LEVEL_MEDIUM` | 2 | Medium foveation. |
+| 0.1.0 | `FOVEATION_LEVEL_HIGH` | 3 | High foveation: the fastest, the edges are clearly blurrier. |
 
 ### enum PerformanceLevel
 
-| Constant | Value | Description |
-|---|---|---|
-| `PERFORMANCE_LEVEL_RUNTIME_DEFAULT` | 0 | The runtime chooses; nothing is pushed. |
-| `PERFORMANCE_LEVEL_POWER_SAVINGS` | 1 | Saves power; `OpenXRInterface.PERF_SETTINGS_LEVEL_POWER_SAVINGS`. |
-| `PERFORMANCE_LEVEL_SUSTAINED_LOW` | 2 | Low sustained performance; `OpenXRInterface.PERF_SETTINGS_LEVEL_SUSTAINED_LOW`. |
-| `PERFORMANCE_LEVEL_SUSTAINED_HIGH` | 3 | High sustained performance; `OpenXRInterface.PERF_SETTINGS_LEVEL_SUSTAINED_HIGH`. |
-| `PERFORMANCE_LEVEL_BOOST` | 4 | The highest performance for a short time; `OpenXRInterface.PERF_SETTINGS_LEVEL_BOOST`. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `PERFORMANCE_LEVEL_RUNTIME_DEFAULT` | 0 | The runtime chooses; nothing is pushed. |
+| 0.1.0 | `PERFORMANCE_LEVEL_POWER_SAVINGS` | 1 | Saves power; `OpenXRInterface.PERF_SETTINGS_LEVEL_POWER_SAVINGS`. |
+| 0.1.0 | `PERFORMANCE_LEVEL_SUSTAINED_LOW` | 2 | Low sustained performance; `OpenXRInterface.PERF_SETTINGS_LEVEL_SUSTAINED_LOW`. |
+| 0.1.0 | `PERFORMANCE_LEVEL_SUSTAINED_HIGH` | 3 | High sustained performance; `OpenXRInterface.PERF_SETTINGS_LEVEL_SUSTAINED_HIGH`. |
+| 0.1.0 | `PERFORMANCE_LEVEL_BOOST` | 4 | The highest performance for a short time; `OpenXRInterface.PERF_SETTINGS_LEVEL_BOOST`. |
 
 ### enum HandMotionRange
 
-| Constant | Value | Description |
-|---|---|---|
-| `HAND_MOTION_RANGE_UNOBSTRUCTED` | 0 | The hand moves freely; `OpenXRInterface.HAND_MOTION_RANGE_UNOBSTRUCTED`. |
-| `HAND_MOTION_RANGE_CONFORM_TO_CONTROLLER` | 1 | The hand is shaped around a held controller; `OpenXRInterface.HAND_MOTION_RANGE_CONFORM_TO_CONTROLLER`. |
+| Version | Constant | Value | Description |
+|---|---|---|---|
+| 0.1.0 | `HAND_MOTION_RANGE_UNOBSTRUCTED` | 0 | The hand moves freely; `OpenXRInterface.HAND_MOTION_RANGE_UNOBSTRUCTED`. |
+| 0.1.0 | `HAND_MOTION_RANGE_CONFORM_TO_CONTROLLER` | 1 | The hand is shaped around a held controller; `OpenXRInterface.HAND_MOTION_RANGE_CONFORM_TO_CONTROLLER`. |
 
 ## Property Descriptions
 

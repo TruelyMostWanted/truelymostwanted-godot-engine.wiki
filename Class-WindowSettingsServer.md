@@ -137,51 +137,51 @@ window->confirm_changes(); // Keep the new mode and size; saved now.
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `void` | [clear_window_state](#clear_window_state)(key: `String`) |
-| `Dictionary` | [get_command_line_options](#get_command_line_options)() static |
-| `Window.ContentScaleAspect` | [get_content_scale_aspect](#get_content_scale_aspect)() const |
-| `float` | [get_content_scale_factor](#get_content_scale_factor)() const |
-| `Window.ContentScaleMode` | [get_content_scale_mode](#get_content_scale_mode)() const |
-| `Window.ContentScaleStretch` | [get_content_scale_stretch](#get_content_scale_stretch)() const |
-| `int` | [get_gpu_index](#get_gpu_index)() const |
-| `String` | [get_gpu_name](#get_gpu_name)() const |
-| `float` | [get_hdr_max_luminance](#get_hdr_max_luminance)() const |
-| `float` | [get_hdr_reference_luminance](#get_hdr_reference_luminance)() const |
-| `int` | [get_screen](#get_screen)() const |
-| `DisplayServer.VSyncMode` | [get_vsync_mode](#get_vsync_mode)() const |
-| `DisplayServer.WindowMode` | [get_window_mode](#get_window_mode)() const |
-| `Vector2i` | [get_window_position](#get_window_position)() const |
-| `Vector2i` | [get_window_size](#get_window_size)() const |
-| `bool` | [has_window_state](#has_window_state)(key: `String`) const |
-| `bool` | [is_always_on_top](#is_always_on_top)() const |
-| `bool` | [is_borderless](#is_borderless)() const |
-| `bool` | [is_hdr_output_requested](#is_hdr_output_requested)() const |
-| `bool` | [is_transparent](#is_transparent)() const |
-| `bool` | [is_unresizable](#is_unresizable)() const |
-| `bool` | [is_window_centered](#is_window_centered)() const |
-| `void` | [place_main_window](#place_main_window)() |
-| `bool` | [restore_window_state](#restore_window_state)(window: `Window`, key: `String` = `""`) |
-| `void` | [save_window_state](#save_window_state)(window: `Window`, key: `String` = `""`) |
-| `void` | [set_always_on_top](#set_always_on_top)(always_on_top: `bool`) |
-| `void` | [set_borderless](#set_borderless)(borderless: `bool`) |
-| `void` | [set_content_scale_aspect](#set_content_scale_aspect)(aspect: `Window.ContentScaleAspect`) |
-| `void` | [set_content_scale_factor](#set_content_scale_factor)(factor: `float`) |
-| `void` | [set_content_scale_mode](#set_content_scale_mode)(mode: `Window.ContentScaleMode`) |
-| `void` | [set_content_scale_stretch](#set_content_scale_stretch)(stretch: `Window.ContentScaleStretch`) |
-| `void` | [set_gpu_index](#set_gpu_index)(index: `int`) |
-| `void` | [set_hdr_max_luminance](#set_hdr_max_luminance)(luminance: `float`) |
-| `void` | [set_hdr_output_requested](#set_hdr_output_requested)(requested: `bool`) |
-| `void` | [set_hdr_reference_luminance](#set_hdr_reference_luminance)(luminance: `float`) |
-| `void` | [set_screen](#set_screen)(screen: `int`) |
-| `void` | [set_transparent](#set_transparent)(transparent: `bool`) |
-| `void` | [set_unresizable](#set_unresizable)(unresizable: `bool`) |
-| `void` | [set_vsync_mode](#set_vsync_mode)(mode: `DisplayServer.VSyncMode`) |
-| `void` | [set_window_centered](#set_window_centered)(centered: `bool`) |
-| `void` | [set_window_mode](#set_window_mode)(mode: `DisplayServer.WindowMode`) |
-| `void` | [set_window_position](#set_window_position)(position: `Vector2i`) |
-| `void` | [set_window_size](#set_window_size)(size: `Vector2i`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `void` | [clear_window_state](#clear_window_state)(key: `String`) |
+| 0.1.0 | `Dictionary` | [get_command_line_options](#get_command_line_options)() static |
+| 0.1.0 | `Window.ContentScaleAspect` | [get_content_scale_aspect](#get_content_scale_aspect)() const |
+| 0.1.0 | `float` | [get_content_scale_factor](#get_content_scale_factor)() const |
+| 0.1.0 | `Window.ContentScaleMode` | [get_content_scale_mode](#get_content_scale_mode)() const |
+| 0.1.0 | `Window.ContentScaleStretch` | [get_content_scale_stretch](#get_content_scale_stretch)() const |
+| 0.1.0 | `int` | [get_gpu_index](#get_gpu_index)() const |
+| 0.1.0 | `String` | [get_gpu_name](#get_gpu_name)() const |
+| 0.1.0 | `float` | [get_hdr_max_luminance](#get_hdr_max_luminance)() const |
+| 0.1.0 | `float` | [get_hdr_reference_luminance](#get_hdr_reference_luminance)() const |
+| 0.1.0 | `int` | [get_screen](#get_screen)() const |
+| 0.1.0 | `DisplayServer.VSyncMode` | [get_vsync_mode](#get_vsync_mode)() const |
+| 0.1.0 | `DisplayServer.WindowMode` | [get_window_mode](#get_window_mode)() const |
+| 0.1.0 | `Vector2i` | [get_window_position](#get_window_position)() const |
+| 0.1.0 | `Vector2i` | [get_window_size](#get_window_size)() const |
+| 0.1.0 | `bool` | [has_window_state](#has_window_state)(key: `String`) const |
+| 0.1.0 | `bool` | [is_always_on_top](#is_always_on_top)() const |
+| 0.1.0 | `bool` | [is_borderless](#is_borderless)() const |
+| 0.1.0 | `bool` | [is_hdr_output_requested](#is_hdr_output_requested)() const |
+| 0.1.0 | `bool` | [is_transparent](#is_transparent)() const |
+| 0.1.0 | `bool` | [is_unresizable](#is_unresizable)() const |
+| 0.1.0 | `bool` | [is_window_centered](#is_window_centered)() const |
+| 0.1.0 | `void` | [place_main_window](#place_main_window)() |
+| 0.1.0 | `bool` | [restore_window_state](#restore_window_state)(window: `Window`, key: `String` = `""`) |
+| 0.1.0 | `void` | [save_window_state](#save_window_state)(window: `Window`, key: `String` = `""`) |
+| 0.1.0 | `void` | [set_always_on_top](#set_always_on_top)(always_on_top: `bool`) |
+| 0.1.0 | `void` | [set_borderless](#set_borderless)(borderless: `bool`) |
+| 0.1.0 | `void` | [set_content_scale_aspect](#set_content_scale_aspect)(aspect: `Window.ContentScaleAspect`) |
+| 0.1.0 | `void` | [set_content_scale_factor](#set_content_scale_factor)(factor: `float`) |
+| 0.1.0 | `void` | [set_content_scale_mode](#set_content_scale_mode)(mode: `Window.ContentScaleMode`) |
+| 0.1.0 | `void` | [set_content_scale_stretch](#set_content_scale_stretch)(stretch: `Window.ContentScaleStretch`) |
+| 0.1.0 | `void` | [set_gpu_index](#set_gpu_index)(index: `int`) |
+| 0.1.0 | `void` | [set_hdr_max_luminance](#set_hdr_max_luminance)(luminance: `float`) |
+| 0.1.0 | `void` | [set_hdr_output_requested](#set_hdr_output_requested)(requested: `bool`) |
+| 0.1.0 | `void` | [set_hdr_reference_luminance](#set_hdr_reference_luminance)(luminance: `float`) |
+| 0.1.0 | `void` | [set_screen](#set_screen)(screen: `int`) |
+| 0.1.0 | `void` | [set_transparent](#set_transparent)(transparent: `bool`) |
+| 0.1.0 | `void` | [set_unresizable](#set_unresizable)(unresizable: `bool`) |
+| 0.1.0 | `void` | [set_vsync_mode](#set_vsync_mode)(mode: `DisplayServer.VSyncMode`) |
+| 0.1.0 | `void` | [set_window_centered](#set_window_centered)(centered: `bool`) |
+| 0.1.0 | `void` | [set_window_mode](#set_window_mode)(mode: `DisplayServer.WindowMode`) |
+| 0.1.0 | `void` | [set_window_position](#set_window_position)(position: `Vector2i`) |
+| 0.1.0 | `void` | [set_window_size](#set_window_size)(size: `Vector2i`) |
 
 ## Signals
 

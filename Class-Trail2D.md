@@ -20,21 +20,21 @@ A node that draws a fading line behind a moving object. Guide: [Trail-2D](Trail-
 
 ## Properties
 
-| Type | GDScript / C# | Default |
-|---|---|---|
-| `bool` | `emitting` / `Emitting` | `true` |
-| `Trail2D.LimitMode` | `limit_mode` / `LimitMode` (enum `Trail2D.LimitModeEnum`) | `LIMIT_MODE_LIFETIME` |
-| `float` | `lifetime` / `Lifetime` (seconds) | `0.5` |
-| `float` | `max_length` / `MaxLength` (pixels) | `200.0` |
-| `float` | `min_section_length` / `MinSectionLength` (pixels) | `4.0` |
-| `bool` | `local_coords` / `LocalCoords` | `false` |
+| Version | Type | GDScript / C# | Default |
+|---|---|---|---|
+| 0.3.2 | `bool` | `emitting` / `Emitting` | `true` |
+| 0.3.2 | `Trail2D.LimitMode` | `limit_mode` / `LimitMode` (enum `Trail2D.LimitModeEnum`) | `LIMIT_MODE_LIFETIME` |
+| 0.3.2 | `float` | `lifetime` / `Lifetime` (seconds) | `0.5` |
+| 0.3.2 | `float` | `max_length` / `MaxLength` (pixels) | `200.0` |
+| 0.3.2 | `float` | `min_section_length` / `MinSectionLength` (pixels) | `4.0` |
+| 0.3.2 | `bool` | `local_coords` / `LocalCoords` | `false` |
 
 ## Methods
 
-| Return | GDScript / C# |
-|---|---|
-| `void` | `clear()` / `Clear()` |
-| `float` | `get_current_length()` / `GetCurrentLength()` |
+| Version | Return | GDScript / C# |
+|---|---|---|
+| 0.3.2 | `void` | `clear()` / `Clear()` |
+| 0.3.2 | `float` | `get_current_length()` / `GetCurrentLength()` |
 
 ## Enum LimitMode
 

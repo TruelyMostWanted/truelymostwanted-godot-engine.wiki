@@ -74,14 +74,14 @@ The registry follows `SceneTree.node_added` and `SceneTree.node_removed`. It sta
 
 ## Methods
 
-| Return | Signature |
-|---|---|
-| `Viewport` | [get_viewport_by_rid](#get_viewport_by_rid)(rid: `RID`) |
-| `int` | [get_viewport_count](#get_viewport_count)() |
-| `Viewport[]` | [get_viewports](#get_viewports)() |
-| `Window` | [get_window_by_id](#get_window_by_id)(window_id: `int`) |
-| `Window[]` | [get_windows](#get_windows)() |
-| `bool` | [has_viewport](#has_viewport)(viewport: `Viewport`) |
+| Version | Return | Signature |
+|---|---|---|
+| 0.1.0 | `Viewport` | [get_viewport_by_rid](#get_viewport_by_rid)(rid: `RID`) |
+| 0.1.0 | `int` | [get_viewport_count](#get_viewport_count)() |
+| 0.1.0 | `Viewport[]` | [get_viewports](#get_viewports)() |
+| 0.1.0 | `Window` | [get_window_by_id](#get_window_by_id)(window_id: `int`) |
+| 0.1.0 | `Window[]` | [get_windows](#get_windows)() |
+| 0.1.0 | `bool` | [has_viewport](#has_viewport)(viewport: `Viewport`) |
 
 ## Signals
 

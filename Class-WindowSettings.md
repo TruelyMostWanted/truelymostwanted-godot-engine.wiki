@@ -75,28 +75,28 @@ UtilityFunctions::print("Mode: ", applied->get_window_mode(), ", size: ", applie
 
 ## Properties
 
-| Type | Name | Default |
-|---|---|---|
-| `bool` | [always_on_top](#always_on_top) | `false` |
-| `bool` | [borderless](#borderless) | `false` |
-| `Window.ContentScaleAspect` | [content_scale_aspect](#content_scale_aspect) | `0` |
-| `float` | [content_scale_factor](#content_scale_factor) | `1.0` |
-| `Window.ContentScaleMode` | [content_scale_mode](#content_scale_mode) | `0` |
-| `Window.ContentScaleStretch` | [content_scale_stretch](#content_scale_stretch) | `0` |
-| `int` | [gpu_index](#gpu_index) | `-1` |
-| `String` | [gpu_name](#gpu_name) | `""` |
-| `float` | [hdr_max_luminance](#hdr_max_luminance) | `-1.0` |
-| `bool` | [hdr_output_requested](#hdr_output_requested) | `false` |
-| `float` | [hdr_reference_luminance](#hdr_reference_luminance) | `-1.0` |
-| `int` | [screen](#screen) | `-2` |
-| `bool` | [transparent](#transparent) | `false` |
-| `bool` | [unresizable](#unresizable) | `false` |
-| `DisplayServer.VSyncMode` | [vsync_mode](#vsync_mode) | `1` |
-| `bool` | [window_centered](#window_centered) | `true` |
-| `DisplayServer.WindowMode` | [window_mode](#window_mode) | `0` |
-| `Vector2i` | [window_position](#window_position) | `Vector2i(0, 0)` |
-| `Vector2i` | [window_size](#window_size) | `Vector2i(1152, 648)` |
-| `Dictionary` | [window_states](#window_states) | `{}` |
+| Version | Type | Name | Default |
+|---|---|---|---|
+| 0.1.0 | `bool` | [always_on_top](#always_on_top) | `false` |
+| 0.1.0 | `bool` | [borderless](#borderless) | `false` |
+| 0.1.0 | `Window.ContentScaleAspect` | [content_scale_aspect](#content_scale_aspect) | `0` |
+| 0.1.0 | `float` | [content_scale_factor](#content_scale_factor) | `1.0` |
+| 0.1.0 | `Window.ContentScaleMode` | [content_scale_mode](#content_scale_mode) | `0` |
+| 0.1.0 | `Window.ContentScaleStretch` | [content_scale_stretch](#content_scale_stretch) | `0` |
+| 0.1.0 | `int` | [gpu_index](#gpu_index) | `-1` |
+| 0.1.0 | `String` | [gpu_name](#gpu_name) | `""` |
+| 0.1.0 | `float` | [hdr_max_luminance](#hdr_max_luminance) | `-1.0` |
+| 0.1.0 | `bool` | [hdr_output_requested](#hdr_output_requested) | `false` |
+| 0.1.0 | `float` | [hdr_reference_luminance](#hdr_reference_luminance) | `-1.0` |
+| 0.1.0 | `int` | [screen](#screen) | `-2` |
+| 0.1.0 | `bool` | [transparent](#transparent) | `false` |
+| 0.1.0 | `bool` | [unresizable](#unresizable) | `false` |
+| 0.1.0 | `DisplayServer.VSyncMode` | [vsync_mode](#vsync_mode) | `1` |
+| 0.1.0 | `bool` | [window_centered](#window_centered) | `true` |
+| 0.1.0 | `DisplayServer.WindowMode` | [window_mode](#window_mode) | `0` |
+| 0.1.0 | `Vector2i` | [window_position](#window_position) | `Vector2i(0, 0)` |
+| 0.1.0 | `Vector2i` | [window_size](#window_size) | `Vector2i(1152, 648)` |
+| 0.1.0 | `Dictionary` | [window_states](#window_states) | `{}` |
 
 ## Property Descriptions
 
