@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#936](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/936)
 
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
@@ -20,8 +20,7 @@ Reads OpenStreetMap files into an [OpenStreetMap](Class-OpenStreetMap).
 &emsp;5.1\. [deserialize_from_file](#deserialize_from_file)<br>
 &emsp;5.2\. [request_deserialize_from_file_into](#request_deserialize_from_file_into)<br>
 &emsp;5.3\. [try_deserialize_from_file](#try_deserialize_from_file)<br>
-6\. [Open Names](#open-names)<br>
-7\. [Decisions](#decisions)
+6\. [Decisions](#decisions)
 <!-- /toc -->
 
 ## Responsibility
@@ -111,10 +110,6 @@ Reads a file in the background and returns a running [LoadRequest](Class-LoadReq
 `DataResult` **try_deserialize_from_file**(path: `String`, options: `OSMOptions` = `null`) static
 
 Like [deserialize_from_file](#deserialize_from_file), but returns a [DataResult](Class-DataResult) with the map or the error, and the warnings. On invalid input: prints nothing, the result has the error.
-
-## Open Names
-
-- `OSMDeserializer`: named like `JSONDeserializer` and `ParquetDeserializer`, because it does the same job. One alternative: `OSMFile`.
 
 ## Decisions
 

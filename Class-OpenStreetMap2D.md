@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#936](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/936)
 
 **Inherits:** [Node2D](https://docs.godotengine.org/en/stable/classes/class_node2d.html) < [CanvasItem](https://docs.godotengine.org/en/stable/classes/class_canvasitem.html) < [Node](https://docs.godotengine.org/en/stable/classes/class_node.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
@@ -31,8 +31,7 @@ Shows a map of a real place in a 2D scene.
 &emsp;8.4\. [has_color_override](#has_color_override)<br>
 &emsp;8.5\. [map_to_global](#map_to_global)<br>
 &emsp;8.6\. [set_color_override](#set_color_override)<br>
-9\. [Open Names](#open-names)<br>
-10\. [Decisions](#decisions)
+9\. [Decisions](#decisions)
 <!-- /toc -->
 
 ## Responsibility
@@ -193,12 +192,6 @@ The place in the scene of a position on the map. It works without a map too. On 
 Gives everything of this category one color, only at this node. It is seen at once and can be called every frame, for example for a sunset. Saved scenes keep it. In the inspector and for `set()` each category is a property, such as `color_overrides/water` or `color_overrides/main_roads`, with `null` for off.
 
 An alpha of 0 hides the fill, but not the edge. To leave something out completely, remove its rule from the style. If the style does not draw the category, nothing is seen. On invalid input: a category that does not exist, or a color that is not finite, gives an error and changes nothing.
-
-## Open Names
-
-- `map_to_global` and `global_to_map`: like `map_to_local` of `TileMapLayer`, but with global positions, as in `PathGraph2D`.
-- `attribution_visible`: the word of the license. One alternative: `credit_visible`.
-- `set_color_override`, `has_color_override`, `clear_color_override`: like `set_color`, `has_color`, `clear_color` of [ColorTokens](Class-ColorTokens). Alternative: `add_` and `remove_`, as for theme overrides of `Control`.
 
 ## Decisions
 

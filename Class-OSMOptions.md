@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#936](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/936)
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
@@ -21,8 +21,7 @@ Which part of an OpenStreetMap file is read.
 &emsp;5.2\. [center_longitude](#center_longitude)<br>
 &emsp;5.3\. [max_points](#max_points)<br>
 &emsp;5.4\. [size](#size)<br>
-6\. [Open Names](#open-names)<br>
-7\. [Decisions](#decisions)
+6\. [Decisions](#decisions)
 <!-- /toc -->
 
 ## Responsibility
@@ -92,10 +91,6 @@ Reading stops with an error when the map gets more points than this. 2,000,000 p
 `Vector2` **size** = `Vector2(0, 0)`
 
 Width and height in meters. `Vector2(0, 0)` reads the whole file. On invalid input: a negative number, or only one of the two at 0, is kept, and reading gives `ERR_INVALID_PARAMETER`.
-
-## Open Names
-
-- `size` in meters. One alternative: `size_meters`.
 
 ## Decisions
 

@@ -417,7 +417,7 @@ A texture lies as a band along a path: an audio line, a conveyor belt or rails. 
 
 ### Add support for OpenStreetMap data and map nodes
 
-**State:** 🟡 In review · **Guide:** [City Maps](City-Maps) · **Issue:** [#936](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/936)
+**State:** 🔵 Frozen · **Guide:** [City Maps](City-Maps) · **Issue:** [#936](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/936)
 
 The engine reads `.osm` and `.osm.pbf` files, and `OpenStreetMap2D` shows a part of the map in the game. A car can drive through a real town without a script for the map. The source of the data stands on the map from the start, as its license asks.
 

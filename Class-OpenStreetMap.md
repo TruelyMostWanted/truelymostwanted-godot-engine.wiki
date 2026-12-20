@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
-> **STATUS:** 🟡 Planned<br>
+> **STATUS:** 🔵 Frozen<br>
 > **FEATURE:** [#936](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/936)
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
@@ -36,8 +36,7 @@ OpenStreetMap and OSM are trademarks of the OpenStreetMap Foundation, used here 
 &emsp;8.10\. [get_latitude](#get_latitude)<br>
 &emsp;8.11\. [get_longitude](#get_longitude)<br>
 &emsp;8.12\. [get_position](#get_position)<br>
-9\. [Open Names](#open-names)<br>
-10\. [Decisions](#decisions)
+9\. [Decisions](#decisions)
 <!-- /toc -->
 
 ## Responsibility
@@ -185,10 +184,6 @@ The longitude in degrees of a position in meters, from -180 to 180. On invalid i
 `Vector2` **get_position**(latitude: `float`, longitude: `float`) const
 
 The position in meters of a place on earth. It can be outside of the map. First north or south, then east or west, as in most map apps. On invalid input: an empty map, a latitude beyond 85 degrees, a longitude beyond 180 degrees, or a number that is not finite gives an error and `Vector2(0, 0)`.
-
-## Open Names
-
-- "Feature" for one street or house: the usual word in map programs. One alternative: `element`.
 
 ## Decisions
 
