@@ -5,7 +5,7 @@
 > **STATUS:** 🟡 Planned<br>
 > **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
 
-An audio player can go to the next song of a playlist, to the previous one, or to any other. This page builds a radio for a game, with two buttons and a list of songs. Every name is explained in [[Class-AudioStreamPlayer]] and [[Class-AudioStreamPlaylist]].
+An audio player can go to the next song of a playlist, to the previous one, or to any other. It can also start the song again or end it. This page builds a radio for a game, with the four buttons of a music player `[<] [<<] [>>] [>]` and a list of songs. Every name is explained in [[Class-AudioStreamPlayer]] and [[Class-AudioStreamPlaylist]].
 
 <!-- toc -->
 **Contents**
@@ -19,8 +19,9 @@ An audio player can go to the next song of a playlist, to the previous one, or t
 &emsp;4.3\. [3. Let the player choose a song](#3-let-the-player-choose-a-song)<br>
 &emsp;4.4\. [4. Play in a random order](#4-play-in-a-random-order)<br>
 &emsp;4.5\. [5. Choose how a change sounds](#5-choose-how-a-change-sounds)<br>
-&emsp;4.6\. [When something goes wrong](#when-something-goes-wrong)<br>
-&emsp;4.7\. [C++ (GDExtension)](#c-gdextension)<br>
+&emsp;4.6\. [6. Reach all radios at once](#6-reach-all-radios-at-once)<br>
+&emsp;4.7\. [When something goes wrong](#when-something-goes-wrong)<br>
+&emsp;4.8\. [C++ (GDExtension)](#c-gdextension)<br>
 5\. [Example](#example)<br>
 6\. [Further](#further)<br>
 7\. [Measurements](#measurements)
@@ -30,15 +31,16 @@ An audio player can go to the next song of a playlist, to the previous one, or t
 
 | You want | Take |
 |---|---|
-| A radio, a jukebox or a music menu with buttons | `play_next_track()`, `play_previous_track()` and `play_track()`, as on this page |
+| A radio, a jukebox or a music menu with buttons | `restart_track()`, `play_previous_track()`, `play_next_track()`, `finish_track()` and `play_track()`, as on this page |
+| All radios of a level at once | The same calls of `AudioStreamPlayerServer`, step 6 |
 | Songs one after another, without buttons | Only the playlist, see [[Audio-Player-Fades-And-Playlists]] |
 | Another kind of music at any moment, such as a fight | `transition_to()`, see [[Stream-Transitions]] |
 | Music over all scenes with a queue | `AudioMixerServer`, see [[Audio-Mixer]] |
-| Films one after another | [[Video-Playlists]], with the same three calls |
+| Films one after another | [[Video-Playlists]], with the same calls |
 
 ## Where you see it
 
-The player of the game presses **Next**, or clicks on a title. The old song fades out while the new one plays:
+The player of the game presses **>>**, or clicks on a title. The old song fades out while the new one plays:
 
 ![Sketch of a radio in a game: a song plays, the next one after a press on Next, and a random order](images/Audio-Playlist-Navigation/game-radio.png)
 
@@ -67,13 +69,13 @@ streams = Array[AudioStream]([ExtResource("1"), ExtResource("2"), ExtResource("3
 1. Create an `AudioStreamPlaylist`, add four songs and save it as `radio.tres`, as in [[Audio-Player-Fades-And-Playlists]].
 2. Leave **Loop** of the playlist on. Then the list has no end: after the last song comes the first one, and before the first one the last.
 3. Add an `AudioStreamPlayer` named `Music`. Choose `radio.tres` as **Stream** and turn on **Autoplay**.
-4. Add a `Label` named `Title`, two `Button` nodes named `Previous` and `Next`, and an `ItemList` named `Songs`.
+4. Add a `Label` named `Title`, four `Button` nodes named `Restart` (text `<`), `Previous` (`<<`), `Next` (`>>`) and `Finish` (`>`), and an `ItemList` named `Songs`.
 
-**Loop** belongs to the playlist here. For films, it belongs to the `VideoStreamPlayer`.
+**Loop** and **Shuffle** belong to the playlist. A `VideoStreamPlaylist` has the same two.
 
 ### 2. Go forward and back
 
-Each button needs one call. `track_changed` says which song starts, so the title is right for the buttons and for the normal end of a song:
+Each button needs one call. **<** starts the song again, **>** ends it, and the list goes on as at the end of the song. `track_changed` says which song starts, so the title is right for the buttons and for the normal end of a song:
 
 **GDScript**
 ```gdscript
@@ -86,6 +88,8 @@ extends VBoxContainer
 func _ready() -> void:
 	$Next.pressed.connect(func() -> void: music.play_next_track())
 	$Previous.pressed.connect(func() -> void: music.play_previous_track())
+	$Restart.pressed.connect(func() -> void: music.restart_track())
+	$Finish.pressed.connect(func() -> void: music.finish_track())
 	music.track_changed.connect(_on_track_changed)
 
 func _on_track_changed(index: int, _stream: AudioStream) -> void:
@@ -108,6 +112,8 @@ public partial class Radio : VBoxContainer
         _songs = (AudioStreamPlaylist)_music.Stream;
         GetNode<Button>(path: "Next").Pressed += () => _music.PlayNextTrack();
         GetNode<Button>(path: "Previous").Pressed += () => _music.PlayPreviousTrack();
+        GetNode<Button>(path: "Restart").Pressed += () => _music.RestartTrack();
+        GetNode<Button>(path: "Finish").Pressed += () => _music.FinishTrack();
         _music.TrackChanged += OnTrackChanged;
     }
 
@@ -131,6 +137,8 @@ void Radio::_ready() {
 	music = get_node<AudioStreamPlayer>("Music");
 	get_node<Button>("Next")->connect("pressed", callable_mp(this, &Radio::_on_next_pressed));
 	get_node<Button>("Previous")->connect("pressed", callable_mp(this, &Radio::_on_previous_pressed));
+	get_node<Button>("Restart")->connect("pressed", callable_mp(this, &Radio::_on_restart_pressed));
+	get_node<Button>("Finish")->connect("pressed", callable_mp(this, &Radio::_on_finish_pressed));
 	music->connect("track_changed", callable_mp(this, &Radio::_on_track_changed));
 }
 
@@ -142,6 +150,14 @@ void Radio::_on_previous_pressed() {
 	music->call("play_previous_track");
 }
 
+void Radio::_on_restart_pressed() {
+	music->call("restart_track");
+}
+
+void Radio::_on_finish_pressed() {
+	music->call("finish_track");
+}
+
 void Radio::_on_track_changed(int p_index, const Ref<AudioStream> &p_stream) {
 	get_node<Label>("Title")->set_text(music->get_stream()->call("get_stream_name", p_index));
 }
@@ -149,12 +165,14 @@ void Radio::_on_track_changed(int p_index, const Ref<AudioStream> &p_stream) {
 
 Both calls take a number. `play_next_track(2)` goes two songs forward. Two quick presses do the same, because the second one counts from the song that comes in:
 
-![Sketch of six cases: one forward, two back, around the end, after the last song, before the first song, random order](images/Audio-Playlist-Navigation/next-and-previous.png)
+![Sketch of nine cases: one forward, two back, around the end, after the last song, before the first song, random order, start again, end the song, end the last song](images/Audio-Playlist-Navigation/next-and-previous.png)
 
 | You call | **Loop** is on | **Loop** is off |
 |---|---|---|
 | `play_next_track()` at the last song | The first song comes | The song fades out, the list is over, `finished` comes |
 | `play_previous_track()` at the first song | The last song comes | The first song goes on |
+| `finish_track()` at the last song | The first song comes | The song fades out, the list is over, `finished` comes |
+| `restart_track()` | The same song from its start | The same song from its start |
 
 ### 3. Let the player choose a song
 
@@ -221,6 +239,35 @@ Without a setting, the old song fades out over **Fade Time** of the playlist, an
 - Nothing clicks, also with a cut or with a **Fade Time** of 0.
 - If you go back quickly, the old song gets loud again where it is.
 
+### 6. Reach all radios at once
+
+Every house of a level has a radio named `Radio`. One call of `AudioStreamPlayerServer` moves them all, each in its own list. It returns how many it reached, 0 if none:
+
+**GDScript**
+```gdscript
+func _on_station_switched() -> void:
+	AudioStreamPlayerServer.play_next_track("*/Radio")
+```
+
+**C#**
+```csharp
+private void OnStationSwitched()
+{
+    AudioStreamPlayerServer.PlayNextTrack(pattern: "*/Radio");
+}
+```
+
+**C++ (GDExtension)**
+```cpp
+#include <godot_cpp/classes/engine.hpp>
+
+void Level::_on_station_switched() {
+	Engine::get_singleton()->get_singleton("AudioStreamPlayerServer")->call("play_next_track", "*/Radio");
+}
+```
+
+A player without a playlist is passed over. [[Class-AudioStreamPlayerServer]] lists all five calls.
+
 ### When something goes wrong
 
 ![Sketch of the script editor with play_next_track, the inspector of the playlist, and three errors in the debugger](images/Audio-Playlist-Navigation/script-and-messages.png)
@@ -237,7 +284,7 @@ Without a setting, the old song fades out over **Fade Time** of the playlist, an
 
 ### C++ (GDExtension)
 
-The C++ examples above use `call()`, `get()` and `connect()`. godot-cpp knows `play_next_track()`, `play_previous_track()` and `play_track()` by name only if you regenerate `extension_api.json` with this engine. `Radio` is a class of your extension. `music` is its member.
+The C++ examples above use `call()`, `get()` and `connect()`. godot-cpp knows `restart_track()`, `play_next_track()`, `play_previous_track()`, `finish_track()`, `play_track()` and `AudioStreamPlayerServer` by name only if you regenerate `extension_api.json` with this engine. `Radio` and `Level` are classes of your extension. `music` is a member of `Radio`.
 
 <!-- chapter 3: embed of the C++ example -->
 

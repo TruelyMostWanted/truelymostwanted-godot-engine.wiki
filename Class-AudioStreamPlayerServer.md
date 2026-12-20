@@ -15,23 +15,25 @@ Singleton that finds and controls all audio players of the running game.
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
 &emsp;2.1\. [Patterns](#patterns)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Methods](#methods)<br>
-5\. [Signals](#signals)<br>
-&emsp;5.1\. [playing_changed(player: `Node`, playing: `bool`)](#playing_changedplayer-node-playing-bool)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [execute](#execute)<br>
-&emsp;6.2\. [execute_commands](#execute_commands)<br>
-&emsp;6.3\. [find_player](#find_player)<br>
-&emsp;6.4\. [find_players](#find_players)<br>
-&emsp;6.5\. [get_or_add_global_player](#get_or_add_global_player)<br>
-&emsp;6.6\. [get_players](#get_players)<br>
-&emsp;6.7\. [get_playing_players](#get_playing_players)<br>
-&emsp;6.8\. [pause](#pause)<br>
-&emsp;6.9\. [play](#play)<br>
-&emsp;6.10\. [resume](#resume)<br>
-&emsp;6.11\. [stop](#stop)<br>
-7\. [Decisions](#decisions)
+3\. [Planned changes](#planned-changes)<br>
+&emsp;3.1\. [Next and previous track](#next-and-previous-track)<br>
+4\. [Tutorials](#tutorials)<br>
+5\. [Methods](#methods)<br>
+6\. [Signals](#signals)<br>
+&emsp;6.1\. [playing_changed(player: `Node`, playing: `bool`)](#playing_changedplayer-node-playing-bool)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [execute](#execute)<br>
+&emsp;7.2\. [execute_commands](#execute_commands)<br>
+&emsp;7.3\. [find_player](#find_player)<br>
+&emsp;7.4\. [find_players](#find_players)<br>
+&emsp;7.5\. [get_or_add_global_player](#get_or_add_global_player)<br>
+&emsp;7.6\. [get_players](#get_players)<br>
+&emsp;7.7\. [get_playing_players](#get_playing_players)<br>
+&emsp;7.8\. [pause](#pause)<br>
+&emsp;7.9\. [play](#play)<br>
+&emsp;7.10\. [resume](#resume)<br>
+&emsp;7.11\. [stop](#stop)<br>
+8\. [Decisions](#decisions)
 <!-- /toc -->
 
 ## Responsibility
@@ -92,6 +94,66 @@ A pattern says which players you mean. Upper and lower case matter, and the whol
 - `*` also fits players that are internal children of another node, as `Node.find_children()` does, so `stop("*")` also stops the sound of a pad.
 - With a `/`, the pattern is compared with the whole path. Such a pattern starts with `/`, `*` or `?`. `House/Radio` can never fit and gives an error. Write `*/House/Radio`.
 - A `NodePath` works too, if it is absolute: `find_player(radio.get_path())`.
+
+## Planned changes
+
+### Next and previous track
+
+> [!IMPORTANT]
+> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **STATUS:** 🟡 Planned<br>
+> **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
+
+The five playlist calls of the players, for every player that fits a [pattern](#patterns). A radio in every room goes to the next song with one call. Guide: [Audio Playlist Navigation](Audio-Playlist-Navigation).
+
+- **Does:** finds the players and passes the call on, as `play()` and `stop()` do.
+- **Does not:** go through a list itself. That is the [player](Class-AudioStreamPlayer#next-and-previous-track), each one at its own place in its own list.
+
+| Return | Signature |
+|---|---|
+| `int` | finish_track(pattern: `String`) |
+| `int` | play_next_track(pattern: `String`, amount: `int` = 1) |
+| `int` | play_previous_track(pattern: `String`, amount: `int` = 1) |
+| `int` | play_track(pattern: `String`, index: `int`) |
+| `int` | restart_track(pattern: `String`) |
+
+Each one calls the method of the same name on every player that fits, in the order of [`get_players()`](#get_players), and returns on how many it worked. A player that plays nothing starts its playlist, as with its own call. A paused one counts, and its change comes when it goes on.
+
+On invalid input, nothing changes:
+
+| Input | Result |
+|---|---|
+| An empty pattern or one that can never fit | error, 0 |
+| A negative `amount` | error, 0 |
+| `amount` is 0 | 0, no error |
+| No player fits | 0, no error |
+| A player without a playlist as `stream` | passed over without an error, not counted, as a player without a stream at `play()` |
+| `index` outside the list of one player | the error of that player, it is not counted, the others change |
+
+Call them from the main thread only, as all methods of the server. They work the same on all platforms and on the web.
+
+**GDScript**
+```gdscript
+# Every radio in the house goes to the next song.
+AudioStreamPlayerServer.play_next_track("*/House/Radio*")
+# The music starts its song again.
+AudioStreamPlayerServer.restart_track("Music")
+```
+
+**C#**
+```csharp
+// Every radio in the house goes to the next song.
+AudioStreamPlayerServer.PlayNextTrack(pattern: "*/House/Radio*");
+// The music starts its song again.
+AudioStreamPlayerServer.RestartTrack(pattern: "Music");
+```
+
+| Question | Decision | Example |
+|---|---|---|
+| The calls of the players at the server too? | Yes, all five, by name, path or pattern. (decided by me, 2026-12-20) | `play_next_track("Radio*")` |
+| A server for speakers, or one for all? | No. Players stay here, speakers have none. (decided by me, 2026-12-20) | `find_players("*")` |
+| Why does "nothing found" give 0 and no error? | As for `play()`: all radios may be gone. (decided by the agent, 2026-12-20) | `if AudioStreamPlayerServer.finish_track("Radio*") == 0:` |
+| Why is a player without a list passed over? | `*` finds every player, also steps without a list. One error each would flood the log. (decided by the agent, 2026-12-20) | `AudioStreamPlayerServer.play_next_track("*")` |
 
 ## Tutorials
 

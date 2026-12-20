@@ -128,15 +128,15 @@ The tracks of a playlist can flow into each other. The player looks for an [Audi
 > **STATUS:** 🟡 Planned<br>
 > **FEATURE:** [#1577](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1577)
 
-A script can go to the next track, to the previous one, or to any other. The calls are at the players, because one playlist can play in several of them: [`play_next_track()`, `play_previous_track()` and `play_track()`](Class-AudioStreamPlayer#next-and-previous-track). No name is new here. Guide: [Audio Playlist Navigation](Audio-Playlist-Navigation).
+A script can start the track again, go to the previous or next one, end the track, or go to any other. The calls are at the players, because one playlist can play in several of them: [`restart_track()`, `play_previous_track()`, `play_next_track()`, `finish_track()` and `play_track()`](Class-AudioStreamPlayer#next-and-previous-track). [`AudioStreamPlayerServer`](Class-AudioStreamPlayerServer#planned-changes) has them for many players. No name is new here. Guide: [Audio Playlist Navigation](Audio-Playlist-Navigation).
 
 - **Does:** holds the tracks, and says if their order is random and if the list repeats.
 - **Does not:** know which track plays. Each player has its own place in the list.
 
 | Property | Meaning for these calls |
 |---|---|
-| `loop` | On: next goes from the last track to the first one, and previous from the first to the last. Off: next ends the list after its last track, and previous stops at the first one. |
-| `shuffle` | Next and previous follow the order that is heard. The round before is remembered, so previous leads back into it. |
+| `loop` | On: next goes from the last track to the first one, and previous from the first to the last. Off: next and `finish_track()` end the list after its last track, and previous stops at the first one. |
+| `shuffle` | Next and previous follow the order that is heard. The round before is remembered, so previous leads back into it. A restart keeps the order. |
 | `fade_time` | The old track fades out over it, if no transition is found. With 0, the old track is silent within 0.01 seconds, so nothing clicks. |
 | `streams` | Changing the list still stops the players that play it. The next call starts it again. |
 
@@ -165,7 +165,8 @@ radio.PlayPreviousTrack(); // Goes to the last track.
 
 | Question | Decision |
 |---|---|
-| Is there a new setting for going around? | No. `loop` says already that the list has no end. (decided by the agent, 2026-12-20) |
+| Is there a new setting for going around? | No. `loop` says already that the list has no end, and `shuffle` the random order. Films use the same two names. (decided by me, 2026-12-20) |
+| Is there a setting to repeat one track? | No. The list has none, so `finish_track()` never repeats a track. (decided by the agent, 2026-12-20) |
 | Can a new random round begin with the track that plays? | Not after a call. Otherwise "next" would seem to do nothing. At the normal end of a track it stays as before. (decided by the agent, 2026-12-20) |
 
 ## Tutorials
