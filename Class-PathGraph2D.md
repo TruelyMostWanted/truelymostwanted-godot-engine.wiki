@@ -15,17 +15,18 @@ Roads and other free paths in a 2D scene, drawn by hand, with the shortest way b
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [graph](#graph)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [get_astar](#get_astar)<br>
-&emsp;7.2\. [get_global_path](#get_global_path)<br>
-&emsp;7.3\. [is_point_disabled](#is_point_disabled)<br>
-&emsp;7.4\. [set_point_disabled](#set_point_disabled)<br>
-8\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [graph](#graph)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [get_astar](#get_astar)<br>
+&emsp;6.2\. [get_global_path](#get_global_path)<br>
+&emsp;6.3\. [is_point_disabled](#is_point_disabled)<br>
+&emsp;6.4\. [set_point_disabled](#set_point_disabled)<br>
+7\. [Decisions](#decisions)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -48,30 +49,6 @@ Use a `PathGraph2D` for roads, patrols and world maps, where paths fork and meet
 
 Call it from the main thread only. It works the same on all platforms and on the web.
 
-**GDScript**
-```gdscript
-@onready var roads: PathGraph2D = $Roads
-
-func find_way_to_shop() -> void:
-	var way := roads.get_global_path($Guard.global_position, $Shop.global_position)
-	if way.is_empty():
-		print("The shop cannot be reached.")
-```
-
-**C#**
-```csharp
-private void FindWayToShop()
-{
-    var roads = GetNode<PathGraph2D>(path: "Roads");
-    var guard = GetNode<Node2D>(path: "Guard");
-    var shop = GetNode<Node2D>(path: "Shop");
-    Vector2[] way = roads.GetGlobalPath(from: guard.GlobalPosition, to: shop.GlobalPosition);
-    if (way.Length == 0)
-    {
-        GD.Print(what: "The shop cannot be reached.");
-    }
-}
-```
 
 The Scene dock shows a warning at the node in these cases:
 
@@ -79,10 +56,6 @@ The Scene dock shows a warning at the node in these cases:
 |---|---|
 | No `graph` | Every call gives an error. |
 | A graph without points | Every way is empty. |
-
-## Tutorials
-
-- [Free paths in 2D](Free-Paths-In-2D)
 
 ## Properties
 
@@ -150,3 +123,34 @@ On invalid input: no graph, or a number that is not in the graph, gives an error
 | Why is there a second closed state at the node? | A bridge closed in one level must be open after a restart. (decided by the agent, 2026-12-19) | `roads.set_point_disabled(4)` |
 | Why is `AStar2D` visible? | All its other calls work without a copy here, as in `TileMapPathGraph`. (decided by the agent, 2026-12-19) | `roads.get_astar().get_id_path(1, 5)` |
 | Why no node that walks? | Games move their units differently. It can come later. (decided by the agent, 2026-12-19) | `position.move_toward(way[0], 2.0)` |
+
+## Example
+
+**GDScript**
+```gdscript
+@onready var roads: PathGraph2D = $Roads
+
+func find_way_to_shop() -> void:
+	var way := roads.get_global_path($Guard.global_position, $Shop.global_position)
+	if way.is_empty():
+		print("The shop cannot be reached.")
+```
+
+**C#**
+```csharp
+private void FindWayToShop()
+{
+    var roads = GetNode<PathGraph2D>(path: "Roads");
+    var guard = GetNode<Node2D>(path: "Guard");
+    var shop = GetNode<Node2D>(path: "Shop");
+    Vector2[] way = roads.GetGlobalPath(from: guard.GlobalPosition, to: shop.GlobalPosition);
+    if (way.Length == 0)
+    {
+        GD.Print(what: "The shop cannot be reached.");
+    }
+}
+```
+
+## Guides
+
+- [Free paths in 2D](Free-Paths-In-2D)

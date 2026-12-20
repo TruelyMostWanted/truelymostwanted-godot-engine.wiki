@@ -14,33 +14,34 @@ Records per-frame performance metrics into a ring buffer and a CSV file.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Signals](#signals)<br>
-&emsp;4.1\. [flushed(rows: `int`)](#flushedrows-int)<br>
-&emsp;4.2\. [recording_started()](#recording_started)<br>
-&emsp;4.3\. [recording_stopped(path: `String`)](#recording_stoppedpath-string)<br>
-5\. [Enumerations](#enumerations)<br>
-&emsp;5.1\. [enum Builtin](#enum-builtin)<br>
-&emsp;5.2\. [enum MetricKind](#enum-metrickind)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [add_metric](#add_metric)<br>
-&emsp;6.2\. [check_budget](#check_budget)<br>
-&emsp;6.3\. [flush](#flush)<br>
-&emsp;6.4\. [get_column](#get_column)<br>
-&emsp;6.5\. [get_column_names](#get_column_names)<br>
-&emsp;6.6\. [get_metric_id](#get_metric_id)<br>
-&emsp;6.7\. [get_output_path](#get_output_path)<br>
-&emsp;6.8\. [get_recorded_frame_count](#get_recorded_frame_count)<br>
-&emsp;6.9\. [get_summary](#get_summary)<br>
-&emsp;6.10\. [has_metric_source](#has_metric_source)<br>
-&emsp;6.11\. [is_recording](#is_recording)<br>
-&emsp;6.12\. [register_metric](#register_metric)<br>
-&emsp;6.13\. [set_metric](#set_metric)<br>
-&emsp;6.14\. [start](#start)<br>
-&emsp;6.15\. [stop](#stop)<br>
-7\. [C++ only: MetricSource](#c-only-metricsource)<br>
-8\. [.NET runtime metrics](#net-runtime-metrics)
+2\. [Methods](#methods)<br>
+3\. [Signals](#signals)<br>
+&emsp;3.1\. [flushed(rows: `int`)](#flushedrows-int)<br>
+&emsp;3.2\. [recording_started()](#recording_started)<br>
+&emsp;3.3\. [recording_stopped(path: `String`)](#recording_stoppedpath-string)<br>
+4\. [Enumerations](#enumerations)<br>
+&emsp;4.1\. [enum Builtin](#enum-builtin)<br>
+&emsp;4.2\. [enum MetricKind](#enum-metrickind)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [add_metric](#add_metric)<br>
+&emsp;5.2\. [check_budget](#check_budget)<br>
+&emsp;5.3\. [flush](#flush)<br>
+&emsp;5.4\. [get_column](#get_column)<br>
+&emsp;5.5\. [get_column_names](#get_column_names)<br>
+&emsp;5.6\. [get_metric_id](#get_metric_id)<br>
+&emsp;5.7\. [get_output_path](#get_output_path)<br>
+&emsp;5.8\. [get_recorded_frame_count](#get_recorded_frame_count)<br>
+&emsp;5.9\. [get_summary](#get_summary)<br>
+&emsp;5.10\. [has_metric_source](#has_metric_source)<br>
+&emsp;5.11\. [is_recording](#is_recording)<br>
+&emsp;5.12\. [register_metric](#register_metric)<br>
+&emsp;5.13\. [set_metric](#set_metric)<br>
+&emsp;5.14\. [start](#start)<br>
+&emsp;5.15\. [stop](#stop)<br>
+6\. [C++ only: MetricSource](#c-only-metricsource)<br>
+7\. [.NET runtime metrics](#net-runtime-metrics)<br>
+8\. [Example](#example)<br>
+9\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -51,41 +52,6 @@ Unlike [Performance](https://docs.godotengine.org/en/stable/classes/class_perfor
 
 Recording can start in three ways, all with the same result: by calling `start()`, with the project setting `ProjectSettings.debug/performance_recording/enabled`, or with the command line option `--record-performance <file>` (together with `--record-performance-profile <file>`, `--fixed-fps` and `--quit-after` for benchmark runs).
 
-**GDScript**
-```gdscript
-var enemies_id = PerformanceRecorder.register_metric(&"enemies_alive")
-var spawned_id = PerformanceRecorder.register_metric(&"enemies_spawned", PerformanceRecorder.METRIC_COUNTER)
-
-func _ready():
-	PerformanceRecorder.start(load("res://perf/default.tres"))
-
-func _process(_delta):
-	PerformanceRecorder.set_metric(enemies_id, enemies.size())
-
-func spawn_enemy():
-	PerformanceRecorder.add_metric(spawned_id, 1)
-```
-
-**C#**
-```csharp
-private int _enemiesId = PerformanceRecorder.RegisterMetric("enemies_alive");
-private int _spawnedId = PerformanceRecorder.RegisterMetric("enemies_spawned", PerformanceRecorder.MetricKind.Counter);
-
-public override void _Ready()
-{
-	PerformanceRecorder.Start(GD.Load<PerformanceRecordingProfile>("res://perf/default.tres"));
-}
-
-public override void _Process(double delta)
-{
-	PerformanceRecorder.SetMetric(_enemiesId, _enemies.Count);
-}
-
-private void SpawnEnemy()
-{
-	PerformanceRecorder.AddMetric(_spawnedId, 1);
-}
-```
 
 **C++ (GDExtension)**
 ```cpp
@@ -110,10 +76,6 @@ Missing values are written as empty CSV cells and returned as `NAN` by `get_colu
 **Note:** On Web, the CSV file lives in IndexedDB (`user://`). Every write opens, appends and closes the file, so it is persisted. Read it with `FileAccess.get_file_as_bytes()` and offer it with `JavaScriptBridge.download_buffer()`.
 
 **Note:** `start()`, `stop()`, `flush()` and the methods that read recorded data must be called on the main thread. `register_metric()`, `set_metric()` and `add_metric()` can be called from any thread.
-
-## Tutorials
-
-- [Guide: Performance-Recorder](Performance-Recorder)
 
 ## Methods
 
@@ -320,3 +282,45 @@ Columns of the metric source `dotnet` (in .NET builds; not on the Web). Totals c
 | `gc_allocated_bytes_delta` | bytes | allocated since the previous row |
 | `gc_collections_delta` | count | collections since the previous row |
 | `gc_pause_delta_ms` | ms | GC pause time since the previous row |
+
+## Example
+
+**GDScript**
+```gdscript
+var enemies_id = PerformanceRecorder.register_metric(&"enemies_alive")
+var spawned_id = PerformanceRecorder.register_metric(&"enemies_spawned", PerformanceRecorder.METRIC_COUNTER)
+
+func _ready():
+	PerformanceRecorder.start(load("res://perf/default.tres"))
+
+func _process(_delta):
+	PerformanceRecorder.set_metric(enemies_id, enemies.size())
+
+func spawn_enemy():
+	PerformanceRecorder.add_metric(spawned_id, 1)
+```
+
+**C#**
+```csharp
+private int _enemiesId = PerformanceRecorder.RegisterMetric("enemies_alive");
+private int _spawnedId = PerformanceRecorder.RegisterMetric("enemies_spawned", PerformanceRecorder.MetricKind.Counter);
+
+public override void _Ready()
+{
+	PerformanceRecorder.Start(GD.Load<PerformanceRecordingProfile>("res://perf/default.tres"));
+}
+
+public override void _Process(double delta)
+{
+	PerformanceRecorder.SetMetric(_enemiesId, _enemies.Count);
+}
+
+private void SpawnEnemy()
+{
+	PerformanceRecorder.AddMetric(_spawnedId, 1);
+}
+```
+
+## Guides
+
+- [Guide: Performance-Recorder](Performance-Recorder)

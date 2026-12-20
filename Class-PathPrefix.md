@@ -14,13 +14,14 @@ The logic of one path prefix for [PathPrefixServer](Class-PathPrefixServer).
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Method Descriptions](#method-descriptions)<br>
-&emsp;4.1\. [_globalize](#_globalize)<br>
-&emsp;4.2\. [_is_available](#_is_available)<br>
-&emsp;4.3\. [_is_read_only](#_is_read_only)<br>
-&emsp;4.4\. [_localize](#_localize)
+2\. [Methods](#methods)<br>
+3\. [Method Descriptions](#method-descriptions)<br>
+&emsp;3.1\. [_globalize](#_globalize)<br>
+&emsp;3.2\. [_is_available](#_is_available)<br>
+&emsp;3.3\. [_is_read_only](#_is_read_only)<br>
+&emsp;3.4\. [_localize](#_localize)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -29,27 +30,6 @@ Extend this class to define how a path prefix such as `mods://` is turned into a
 
 The methods can be called from any thread, for example from [ResourceLoader](Class-ResourceLoader) threads. They must be thread-safe and must not touch the scene tree.
 
-**GDScript**
-```gdscript
-class_name ModsPrefix
-extends PathPrefix
-
-func _globalize(path: String) -> String:
-	return OS.get_executable_path().get_base_dir().path_join("mods").path_join(path.trim_prefix("mods://"))
-```
-
-**C#**
-```csharp
-using Godot;
-
-public partial class ModsPrefix : PathPrefix
-{
-    public override string _Globalize(string path)
-    {
-        return OS.GetExecutablePath().GetBaseDir().PathJoin("mods").PathJoin(path.TrimPrefix("mods://"));
-    }
-}
-```
 
 **C++ (GDExtension)**
 ```cpp
@@ -65,10 +45,6 @@ public:
 	}
 };
 ```
-
-## Tutorials
-
-- [Guide: Path-Prefixes](Path-Prefixes)
 
 ## Methods
 
@@ -100,3 +76,31 @@ Returns `true` if paths with this prefix cannot be written to. Optional, `false`
 `String` **_localize**(global_path: `String`) virtual const
 
 Returns the canonical prefixed path for the real path `global_path`, or an empty string if it does not belong to this prefix. Optional; without it [`PathPrefixServer.localize()`](Class-PathPrefixServer#localize) does not map paths to this prefix.
+
+## Example
+
+**GDScript**
+```gdscript
+class_name ModsPrefix
+extends PathPrefix
+
+func _globalize(path: String) -> String:
+	return OS.get_executable_path().get_base_dir().path_join("mods").path_join(path.trim_prefix("mods://"))
+```
+
+**C#**
+```csharp
+using Godot;
+
+public partial class ModsPrefix : PathPrefix
+{
+    public override string _Globalize(string path)
+    {
+        return OS.GetExecutablePath().GetBaseDir().PathJoin("mods").PathJoin(path.TrimPrefix("mods://"));
+    }
+}
+```
+
+## Guides
+
+- [Guide: Path-Prefixes](Path-Prefixes)

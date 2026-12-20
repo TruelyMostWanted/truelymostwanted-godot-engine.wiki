@@ -15,12 +15,13 @@ Buttons and sliders for tool, brush and color of a canvas.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Theme Properties](#theme-properties)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [canvas](#canvas)<br>
-7\. [Decisions](#decisions)
+3\. [Properties](#properties)<br>
+4\. [Theme Properties](#theme-properties)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [canvas](#canvas)<br>
+6\. [Decisions](#decisions)<br>
+7\. [Example](#example)<br>
+8\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -39,20 +40,6 @@ Put it next to a [PaintCanvas](Class-PaintCanvas) when you want your own layout,
 - If a script changes the canvas, the buttons follow.
 
 Use it only on the main thread, like every control in the scene tree. It works the same on all platforms and on the web.
-
-**GDScript**
-```gdscript
-$Toolbar.canvas = $Canvas
-```
-
-**C#**
-```csharp
-GetNode<PaintToolbar>(path: "Toolbar").Canvas = GetNode<PaintCanvas>(path: "Canvas");
-```
-
-## Tutorials
-
-- [Paint-On-Textures](Paint-On-Textures)
 
 ## Properties
 
@@ -82,3 +69,19 @@ The canvas whose settings are shown. You can choose it in the inspector. `null` 
 |---|---|---|
 | Can I hide single tools? | Not in this version. A game with few tools builds its own buttons. (decided by the agent, 2026-12-20) | `canvas.tool = PaintCanvas.TOOL_FILL` in your button. |
 | Does the toolbar emit signals? | No. The canvas does, so there is one place to listen to. (decided by the agent, 2026-12-20) | `canvas.settings_changed` |
+
+## Example
+
+**GDScript**
+```gdscript
+$Toolbar.canvas = $Canvas
+```
+
+**C#**
+```csharp
+GetNode<PaintToolbar>(path: "Toolbar").Canvas = GetNode<PaintCanvas>(path: "Canvas");
+```
+
+## Guides
+
+- [Paint-On-Textures](Paint-On-Textures)

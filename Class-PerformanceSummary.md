@@ -14,44 +14,28 @@ Statistics of a [PerformanceRecorder](Class-PerformanceRecorder) run: per column
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Method Descriptions](#method-descriptions)<br>
-&emsp;4.1\. [get_column](#get_column)<br>
-&emsp;4.2\. [get_column_names](#get_column_names)<br>
-&emsp;4.3\. [get_columns](#get_columns)<br>
-&emsp;4.4\. [get_duration_usec](#get_duration_usec)<br>
-&emsp;4.5\. [get_frame_count](#get_frame_count)<br>
-&emsp;4.6\. [get_hitch_count](#get_hitch_count)<br>
-&emsp;4.7\. [get_hitch_frames](#get_hitch_frames)<br>
-&emsp;4.8\. [get_hitch_threshold_usec](#get_hitch_threshold_usec)<br>
-&emsp;4.9\. [get_recorded_frame_count](#get_recorded_frame_count)<br>
-&emsp;4.10\. [has_column](#has_column)<br>
-&emsp;4.11\. [is_percentiles_exact](#is_percentiles_exact)<br>
-&emsp;4.12\. [to_text](#to_text)
+2\. [Methods](#methods)<br>
+3\. [Method Descriptions](#method-descriptions)<br>
+&emsp;3.1\. [get_column](#get_column)<br>
+&emsp;3.2\. [get_column_names](#get_column_names)<br>
+&emsp;3.3\. [get_columns](#get_columns)<br>
+&emsp;3.4\. [get_duration_usec](#get_duration_usec)<br>
+&emsp;3.5\. [get_frame_count](#get_frame_count)<br>
+&emsp;3.6\. [get_hitch_count](#get_hitch_count)<br>
+&emsp;3.7\. [get_hitch_frames](#get_hitch_frames)<br>
+&emsp;3.8\. [get_hitch_threshold_usec](#get_hitch_threshold_usec)<br>
+&emsp;3.9\. [get_recorded_frame_count](#get_recorded_frame_count)<br>
+&emsp;3.10\. [has_column](#has_column)<br>
+&emsp;3.11\. [is_percentiles_exact](#is_percentiles_exact)<br>
+&emsp;3.12\. [to_text](#to_text)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
 A `PerformanceSummary` is returned by [`PerformanceRecorder.get_summary()`](Class-PerformanceRecorder#get_summary). It holds one [PerformanceColumnSummary](Class-PerformanceColumnSummary) per recorded column, the number of frames and rows, the duration, and the hitches (frames slower than [`PerformanceRecordingProfile.hitch_threshold_usec`](Class-PerformanceRecordingProfile#hitch_threshold_usec)). Check it against a [PerformanceBudget](Class-PerformanceBudget) with [`PerformanceBudget.check_summary()`](Class-PerformanceBudget#check_summary), or write it with `to_text()`.
 
-**GDScript**
-```gdscript
-var summary = PerformanceRecorder.get_summary()
-print("%d frames, %d hitches" % [summary.get_frame_count(), summary.get_hitch_count()])
-for column in summary.get_columns():
-	print("%s: mean %.1f, p99 %.1f" % [column.get_name(), column.get_mean(), column.get_p99()])
-```
-
-**C#**
-```csharp
-var summary = PerformanceRecorder.GetSummary();
-GD.Print($"{summary.GetFrameCount()} frames, {summary.GetHitchCount()} hitches");
-foreach (var column in summary.GetColumns())
-{
-	GD.Print($"{column.GetName()}: mean {column.GetMean():F1}, p99 {column.GetP99():F1}");
-}
-```
 
 **C++ (GDExtension)**
 ```cpp
@@ -62,10 +46,6 @@ for (int i = 0; i < columns.size(); i++) {
 	UtilityFunctions::print(column->get_name(), ": p95 ", column->get_p95());
 }
 ```
-
-## Tutorials
-
-- [Guide: Performance-Recorder](Performance-Recorder)
 
 ## Methods
 
@@ -145,3 +125,27 @@ Returns `true` if the whole run fits in the ring buffer and all percentiles are 
 `String` **to_text**() const
 
 Returns the summary as JSON text, the same content that [`PerformanceRecordingProfile.write_summary_json`](Class-PerformanceRecordingProfile#write_summary_json) writes to `<output>.summary.json`: `frame_count`, `recorded_frame_count`, `duration_usec`, `percentiles_exact`, `hitches` (`threshold_usec`, `count`, `frames`), `columns` (per column `count`, `min`, `max`, `avg`, `p50`, `p95`, `p99`) and, if the column `frame_time` was recorded, `frame_time_histogram` (`limits_usec` for 240, 120, 60, 30, 20 and 10 FPS, and `counts`, see [`PerformanceColumnSummary.get_histogram()`](Class-PerformanceColumnSummary#get_histogram)).
+
+## Example
+
+**GDScript**
+```gdscript
+var summary = PerformanceRecorder.get_summary()
+print("%d frames, %d hitches" % [summary.get_frame_count(), summary.get_hitch_count()])
+for column in summary.get_columns():
+	print("%s: mean %.1f, p99 %.1f" % [column.get_name(), column.get_mean(), column.get_p99()])
+```
+
+**C#**
+```csharp
+var summary = PerformanceRecorder.GetSummary();
+GD.Print($"{summary.GetFrameCount()} frames, {summary.GetHitchCount()} hitches");
+foreach (var column in summary.GetColumns())
+{
+	GD.Print($"{column.GetName()}: mean {column.GetMean():F1}, p99 {column.GetP99():F1}");
+}
+```
+
+## Guides
+
+- [Guide: Performance-Recorder](Performance-Recorder)

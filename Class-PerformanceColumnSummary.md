@@ -14,20 +14,21 @@ Statistics of one column of a [PerformanceRecorder](Class-PerformanceRecorder) r
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Method Descriptions](#method-descriptions)<br>
-&emsp;4.1\. [get_histogram](#get_histogram)<br>
-&emsp;4.2\. [get_maximum](#get_maximum)<br>
-&emsp;4.3\. [get_mean](#get_mean)<br>
-&emsp;4.4\. [get_minimum](#get_minimum)<br>
-&emsp;4.5\. [get_name](#get_name)<br>
-&emsp;4.6\. [get_p50](#get_p50)<br>
-&emsp;4.7\. [get_p95](#get_p95)<br>
-&emsp;4.8\. [get_p99](#get_p99)<br>
-&emsp;4.9\. [get_percentile](#get_percentile)<br>
-&emsp;4.10\. [get_sample_count](#get_sample_count)<br>
-&emsp;4.11\. [is_exact](#is_exact)
+2\. [Methods](#methods)<br>
+3\. [Method Descriptions](#method-descriptions)<br>
+&emsp;3.1\. [get_histogram](#get_histogram)<br>
+&emsp;3.2\. [get_maximum](#get_maximum)<br>
+&emsp;3.3\. [get_mean](#get_mean)<br>
+&emsp;3.4\. [get_minimum](#get_minimum)<br>
+&emsp;3.5\. [get_name](#get_name)<br>
+&emsp;3.6\. [get_p50](#get_p50)<br>
+&emsp;3.7\. [get_p95](#get_p95)<br>
+&emsp;3.8\. [get_p99](#get_p99)<br>
+&emsp;3.9\. [get_percentile](#get_percentile)<br>
+&emsp;3.10\. [get_sample_count](#get_sample_count)<br>
+&emsp;3.11\. [is_exact](#is_exact)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -36,27 +37,12 @@ A `PerformanceColumnSummary` holds the number of samples, the minimum, maximum a
 
 Minimum, maximum and mean are always exact. The percentiles are exact while the whole run fits in the ring buffer of the recorder (`is_exact()`); for longer runs they are estimated from a log-scaled histogram with 8 buckets per power of two and are at most 9.05% away from the exact value (typically 2-4%).
 
-**GDScript**
-```gdscript
-var frame_time = PerformanceRecorder.get_summary().get_column("frame_time")
-print("p95: %.1f ms, max: %.1f ms" % [frame_time.get_p95() / 1000.0, frame_time.get_maximum() / 1000.0])
-```
-
-**C#**
-```csharp
-var frameTime = PerformanceRecorder.GetSummary().GetColumn("frame_time");
-GD.Print($"p95: {frameTime.GetP95() / 1000.0:F1} ms, max: {frameTime.GetMaximum() / 1000.0:F1} ms");
-```
 
 **C++ (GDExtension)**
 ```cpp
 Ref<PerformanceColumnSummary> frame_time = PerformanceRecorder::get_singleton()->get_summary()->get_column("frame_time");
 UtilityFunctions::print("mean ", frame_time->get_mean(), " p95 ", frame_time->get_p95(), " max ", frame_time->get_maximum());
 ```
-
-## Tutorials
-
-- [Guide: Performance-Recorder](Performance-Recorder)
 
 ## Methods
 
@@ -132,3 +118,21 @@ Returns the number of values in the column. Empty cells (for example a gauge tha
 `bool` **is_exact**() const
 
 Returns `true` if the percentiles were computed from all samples, `false` if they were estimated from the histogram because the run was longer than the ring buffer.
+
+## Example
+
+**GDScript**
+```gdscript
+var frame_time = PerformanceRecorder.get_summary().get_column("frame_time")
+print("p95: %.1f ms, max: %.1f ms" % [frame_time.get_p95() / 1000.0, frame_time.get_maximum() / 1000.0])
+```
+
+**C#**
+```csharp
+var frameTime = PerformanceRecorder.GetSummary().GetColumn("frame_time");
+GD.Print($"p95: {frameTime.GetP95() / 1000.0:F1} ms, max: {frameTime.GetMaximum() / 1000.0:F1} ms");
+```
+
+## Guides
+
+- [Guide: Performance-Recorder](Performance-Recorder)

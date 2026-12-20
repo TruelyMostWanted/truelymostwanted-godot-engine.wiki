@@ -14,18 +14,18 @@ One limit of a [PerformanceBudget](Class-PerformanceBudget).
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Enumerations](#enumerations)<br>
-&emsp;5.1\. [enum Statistic](#enum-statistic)<br>
-6\. [Property Descriptions](#property-descriptions)<br>
-&emsp;6.1\. [column](#column)<br>
-&emsp;6.2\. [limit](#limit)<br>
-&emsp;6.3\. [percentile](#percentile)<br>
-&emsp;6.4\. [statistic](#statistic)<br>
-7\. [Method Descriptions](#method-descriptions)<br>
-&emsp;7.1\. [get_description](#get_description)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Enumerations](#enumerations)<br>
+&emsp;4.1\. [enum Statistic](#enum-statistic)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
+&emsp;5.1\. [column](#column)<br>
+&emsp;5.2\. [limit](#limit)<br>
+&emsp;5.3\. [percentile](#percentile)<br>
+&emsp;5.4\. [statistic](#statistic)<br>
+6\. [Method Descriptions](#method-descriptions)<br>
+&emsp;6.1\. [get_description](#get_description)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -43,10 +43,6 @@ rule->set_statistic(PerformanceBudgetRule::STATISTIC_PERCENTILE);
 rule->set_percentile(95.0);
 rule->set_limit(16667.0);
 ```
-
-## Tutorials
-
-- [Guide: Performance-Recorder](Performance-Recorder)
 
 ## Properties
 
@@ -112,3 +108,7 @@ Which statistic of the column is compared with `limit`.
 `String` **get_description**() const
 
 Returns a short text of the rule, such as `"frame_time p95"`, `"process_memory max"` or `"hitch count"`. Used in [`PerformanceBudgetFailure.get_message()`](Class-PerformanceBudgetFailure#get_message).
+
+## Guides
+
+- [Guide: Performance-Recorder](Performance-Recorder)

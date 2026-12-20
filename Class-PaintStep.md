@@ -15,14 +15,15 @@ One finished change of a picture that can be taken back.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Methods](#methods)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [apply](#apply)<br>
-&emsp;5.2\. [get_action_name](#get_action_name)<br>
-&emsp;5.3\. [get_memory_usage](#get_memory_usage)<br>
-&emsp;5.4\. [revert](#revert)<br>
-6\. [Decisions](#decisions)
+3\. [Methods](#methods)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [apply](#apply)<br>
+&emsp;4.2\. [get_action_name](#get_action_name)<br>
+&emsp;4.3\. [get_memory_usage](#get_memory_usage)<br>
+&emsp;4.4\. [revert](#revert)<br>
+5\. [Decisions](#decisions)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -43,42 +44,6 @@ One finished change of a picture that can be taken back.
 - **Not for scripts to create:** `new()` gives an empty step that does nothing.
 
 It works on all platforms and on the web. Use it on the thread that changes the picture.
-
-**GDScript**
-```gdscript
-var undo_redo := UndoRedo.new()
-
-func _on_step_finished(step: PaintStep) -> void:
-	undo_redo.create_action(step.get_action_name())
-	undo_redo.add_do_method(step.apply)
-	undo_redo.add_undo_method(step.revert)
-	undo_redo.commit_action(false)
-
-func _exit_tree() -> void:
-	undo_redo.free()
-```
-
-**C#**
-```csharp
-private readonly UndoRedo _undoRedo = new();
-
-private void OnStepFinished(PaintStep step)
-{
-    _undoRedo.CreateAction(name: step.GetActionName());
-    _undoRedo.AddDoMethod(callable: Callable.From(action: step.Apply));
-    _undoRedo.AddUndoMethod(callable: Callable.From(action: step.Revert));
-    _undoRedo.CommitAction(execute: false);
-}
-
-public override void _ExitTree()
-{
-    _undoRedo.Free();
-}
-```
-
-## Tutorials
-
-- [Paint-On-Textures](Paint-On-Textures)
 
 ## Methods
 
@@ -117,3 +82,41 @@ Takes the change back. Called twice, the result is the same. On invalid input: i
 |---|---|---|
 | Why not `undo()` and `redo()`? | Those belong to `UndoRedo`. A step is one change and knows no order. (decided by the agent, 2026-12-20) | `undo_redo.add_undo_method(step.revert)` |
 | Why one class for pixels and layers? | The receiver treats both the same. (decided by the agent, 2026-12-20) | The same four lines record a stroke and a moved layer. |
+
+## Example
+
+**GDScript**
+```gdscript
+var undo_redo := UndoRedo.new()
+
+func _on_step_finished(step: PaintStep) -> void:
+	undo_redo.create_action(step.get_action_name())
+	undo_redo.add_do_method(step.apply)
+	undo_redo.add_undo_method(step.revert)
+	undo_redo.commit_action(false)
+
+func _exit_tree() -> void:
+	undo_redo.free()
+```
+
+**C#**
+```csharp
+private readonly UndoRedo _undoRedo = new();
+
+private void OnStepFinished(PaintStep step)
+{
+    _undoRedo.CreateAction(name: step.GetActionName());
+    _undoRedo.AddDoMethod(callable: Callable.From(action: step.Apply));
+    _undoRedo.AddUndoMethod(callable: Callable.From(action: step.Revert));
+    _undoRedo.CommitAction(execute: false);
+}
+
+public override void _ExitTree()
+{
+    _undoRedo.Free();
+}
+```
+
+## Guides
+
+- [Paint-On-Textures](Paint-On-Textures)

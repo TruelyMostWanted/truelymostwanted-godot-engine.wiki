@@ -15,18 +15,19 @@ Writes a Parquet file record by record.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Methods](#methods)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [close](#close)<br>
-&emsp;5.2\. [get_result](#get_result)<br>
-&emsp;5.3\. [is_open](#is_open)<br>
-&emsp;5.4\. [open](#open)<br>
-&emsp;5.5\. [write_record](#write_record)<br>
-&emsp;5.6\. [write_records](#write_records)<br>
-6\. [Decisions](#decisions)<br>
-&emsp;6.1\. [Column `level` first appears in record 70,000. What happens?](#column-level-first-appears-in-record-70000-what-happens)<br>
-&emsp;6.2\. [Can I add records to a file that exists?](#can-i-add-records-to-a-file-that-exists)
+3\. [Methods](#methods)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [close](#close)<br>
+&emsp;4.2\. [get_result](#get_result)<br>
+&emsp;4.3\. [is_open](#is_open)<br>
+&emsp;4.4\. [open](#open)<br>
+&emsp;4.5\. [write_record](#write_record)<br>
+&emsp;4.6\. [write_records](#write_records)<br>
+5\. [Decisions](#decisions)<br>
+&emsp;5.1\. [Column `level` first appears in record 70,000. What happens?](#column-level-first-appears-in-record-70000-what-happens)<br>
+&emsp;5.2\. [Can I add records to a file that exists?](#can-i-add-records-to-a-file-that-exists)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -45,26 +46,6 @@ Take it when the records do not fit into memory, or come one by one. A record is
 **Without `close()`** nothing is there: a writer that is freed or that had an error deletes the temp file, and the old file stays.
 
 **Threads and web:** one writer belongs to one thread at a time. On the web it works the same.
-
-**GDScript**
-```gdscript
-var writer := ParquetWriter.open("user://drops.parquet")
-writer.write_record({ "item_name": "Sword", "level": 3, "price": 10 })
-writer.write_record({ "item_name": "Axe", "price": 12 }) # level is missing
-writer.close()
-```
-
-**C#**
-```csharp
-var writer = ParquetWriter.Open(path: "user://drops.parquet");
-writer.WriteRecord(record: new Godot.Collections.Dictionary { { "item_name", "Sword" }, { "level", 3 }, { "price", 10 } });
-writer.WriteRecord(record: new Godot.Collections.Dictionary { { "item_name", "Axe" }, { "price", 12 } }); // level is missing
-writer.Close();
-```
-
-## Tutorials
-
-- [Compact table files](Compact-Table-Files)
 
 ## Methods
 
@@ -130,3 +111,25 @@ var writer := ParquetWriter.open("user://drops.parquet", options)
 ### Can I add records to a file that exists?
 
 No. The list of groups is at the end of the file, so it has to be written again. Write one file per day or match. In the editor, Edit Mode of the Tables dock adds rows and writes the file again. (decided by the agent, 2026-12-19)
+
+## Example
+
+**GDScript**
+```gdscript
+var writer := ParquetWriter.open("user://drops.parquet")
+writer.write_record({ "item_name": "Sword", "level": 3, "price": 10 })
+writer.write_record({ "item_name": "Axe", "price": 12 }) # level is missing
+writer.close()
+```
+
+**C#**
+```csharp
+var writer = ParquetWriter.Open(path: "user://drops.parquet");
+writer.WriteRecord(record: new Godot.Collections.Dictionary { { "item_name", "Sword" }, { "level", 3 }, { "price", 10 } });
+writer.WriteRecord(record: new Godot.Collections.Dictionary { { "item_name", "Axe" }, { "price", 12 } }); // level is missing
+writer.Close();
+```
+
+## Guides
+
+- [Compact table files](Compact-Table-Files)

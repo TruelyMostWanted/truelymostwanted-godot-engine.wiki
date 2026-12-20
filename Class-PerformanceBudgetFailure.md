@@ -14,16 +14,16 @@ One failed rule of a [PerformanceBudget](Class-PerformanceBudget) check.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Enumerations](#enumerations)<br>
-&emsp;4.1\. [enum Reason](#enum-reason)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [get_actual_value](#get_actual_value)<br>
-&emsp;5.2\. [get_limit](#get_limit)<br>
-&emsp;5.3\. [get_message](#get_message)<br>
-&emsp;5.4\. [get_reason](#get_reason)<br>
-&emsp;5.5\. [get_rule](#get_rule)
+2\. [Methods](#methods)<br>
+3\. [Enumerations](#enumerations)<br>
+&emsp;3.1\. [enum Reason](#enum-reason)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [get_actual_value](#get_actual_value)<br>
+&emsp;4.2\. [get_limit](#get_limit)<br>
+&emsp;4.3\. [get_message](#get_message)<br>
+&emsp;4.4\. [get_reason](#get_reason)<br>
+&emsp;4.5\. [get_rule](#get_rule)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -42,10 +42,6 @@ for (int i = 0; i < failures.size(); i++) {
 	}
 }
 ```
-
-## Tutorials
-
-- [Guide: Performance-Recorder](Performance-Recorder)
 
 ## Methods
 
@@ -94,3 +90,7 @@ Returns why the rule failed.
 `PerformanceBudgetRule` **get_rule**() const
 
 Returns the rule that failed.
+
+## Guides
+
+- [Guide: Performance-Recorder](Performance-Recorder)

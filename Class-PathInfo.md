@@ -14,56 +14,34 @@ All forms and facts of one path, as resolved by [PathPrefixServer](Class-PathPre
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [available](#available)<br>
-&emsp;5.2\. [base_dir](#base_dir)<br>
-&emsp;5.3\. [error](#error)<br>
-&emsp;5.4\. [error_message](#error_message)<br>
-&emsp;5.5\. [extension](#extension)<br>
-&emsp;5.6\. [file_name](#file_name)<br>
-&emsp;5.7\. [global_path](#global_path)<br>
-&emsp;5.8\. [local_path](#local_path)<br>
-&emsp;5.9\. [locked](#locked)<br>
-&emsp;5.10\. [prefix](#prefix)<br>
-&emsp;5.11\. [read_only](#read_only)<br>
-&emsp;5.12\. [relative_path](#relative_path)<br>
-&emsp;5.13\. [source_path](#source_path)<br>
-&emsp;5.14\. [valid](#valid)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [exists](#exists)<br>
-&emsp;6.2\. [is_dir](#is_dir)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [available](#available)<br>
+&emsp;4.2\. [base_dir](#base_dir)<br>
+&emsp;4.3\. [error](#error)<br>
+&emsp;4.4\. [error_message](#error_message)<br>
+&emsp;4.5\. [extension](#extension)<br>
+&emsp;4.6\. [file_name](#file_name)<br>
+&emsp;4.7\. [global_path](#global_path)<br>
+&emsp;4.8\. [local_path](#local_path)<br>
+&emsp;4.9\. [locked](#locked)<br>
+&emsp;4.10\. [prefix](#prefix)<br>
+&emsp;4.11\. [read_only](#read_only)<br>
+&emsp;4.12\. [relative_path](#relative_path)<br>
+&emsp;4.13\. [source_path](#source_path)<br>
+&emsp;4.14\. [valid](#valid)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [exists](#exists)<br>
+&emsp;5.2\. [is_dir](#is_dir)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
 A `PathInfo` is returned by [`PathPrefixServer.resolve()`](Class-PathPrefixServer#resolve) and [`PathPrefixServer.resolve_safe()`](Class-PathPrefixServer#resolve_safe). It holds the path as given, its canonical prefixed form, its OS path and the facts of its prefix, so that callers do not have to compute them one by one. It is read-only after creation.
 
-**GDScript**
-```gdscript
-var info := PathPrefixServer.resolve("USER://saves\\a.json")
-if info.valid:
-	print(info.local_path)  # user://saves/a.json
-	print(info.global_path) # The OS path inside the user data folder.
-else:
-	push_error(info.error_message)
-```
-
-**C#**
-```csharp
-PathInfo info = PathPrefixServer.Resolve("USER://saves\\a.json");
-if (info.Valid)
-{
-    GD.Print(info.LocalPath); // user://saves/a.json
-    GD.Print(info.GlobalPath); // The OS path inside the user data folder.
-}
-else
-{
-    GD.PushError(info.ErrorMessage);
-}
-```
 
 **C++ (GDExtension)**
 ```cpp
@@ -74,10 +52,6 @@ if (info->is_valid()) {
 	UtilityFunctions::push_error(info->get_error_message());
 }
 ```
-
-## Tutorials
-
-- [Guide: Path-Prefixes](Path-Prefixes)
 
 ## Properties
 
@@ -204,3 +178,33 @@ Returns `true` if a file or a folder exists at this path. This touches the file 
 `bool` **is_dir**() const
 
 Returns `true` if a folder exists at this path. This touches the file system. Returns `false` if the path is not `valid`.
+
+## Example
+
+**GDScript**
+```gdscript
+var info := PathPrefixServer.resolve("USER://saves\\a.json")
+if info.valid:
+	print(info.local_path)  # user://saves/a.json
+	print(info.global_path) # The OS path inside the user data folder.
+else:
+	push_error(info.error_message)
+```
+
+**C#**
+```csharp
+PathInfo info = PathPrefixServer.Resolve("USER://saves\\a.json");
+if (info.Valid)
+{
+    GD.Print(info.LocalPath); // user://saves/a.json
+    GD.Print(info.GlobalPath); // The OS path inside the user data folder.
+}
+else
+{
+    GD.PushError(info.ErrorMessage);
+}
+```
+
+## Guides
+
+- [Guide: Path-Prefixes](Path-Prefixes)

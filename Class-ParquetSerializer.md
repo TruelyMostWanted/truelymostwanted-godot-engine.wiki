@@ -15,17 +15,18 @@ Writes a list of objects, records or a table as Apache Parquet.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Methods](#methods)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [request_serialize_to_file](#request_serialize_to_file)<br>
-&emsp;5.2\. [serialize](#serialize)<br>
-&emsp;5.3\. [serialize_to_file](#serialize_to_file)<br>
-&emsp;5.4\. [try_serialize](#try_serialize)<br>
-&emsp;5.5\. [try_serialize_to_file](#try_serialize_to_file)<br>
-6\. [Decisions](#decisions)<br>
-&emsp;6.1\. [What happens with a list of objects inside a record?](#what-happens-with-a-list-of-objects-inside-a-record)<br>
-&emsp;6.2\. [Why is there no `serialize_tables()` as in CSV?](#why-is-there-no-serialize_tables-as-in-csv)
+3\. [Methods](#methods)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [request_serialize_to_file](#request_serialize_to_file)<br>
+&emsp;4.2\. [serialize](#serialize)<br>
+&emsp;4.3\. [serialize_to_file](#serialize_to_file)<br>
+&emsp;4.4\. [try_serialize](#try_serialize)<br>
+&emsp;4.5\. [try_serialize_to_file](#try_serialize_to_file)<br>
+5\. [Decisions](#decisions)<br>
+&emsp;5.1\. [What happens with a list of objects inside a record?](#what-happens-with-a-list-of-objects-inside-a-record)<br>
+&emsp;5.2\. [Why is there no `serialize_tables()` as in CSV?](#why-is-there-no-serialize_tables-as-in-csv)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -55,20 +56,6 @@ All calls are static. The value can be:
 - A column with whole numbers and floats becomes `float`. A column with texts and numbers is an error that names it.
 
 **Threads and web:** call it from any thread, as long as nobody changes the value. On the web a `request_` call works in small steps.
-
-**GDScript**
-```gdscript
-ParquetSerializer.serialize_to_file("user://drops.parquet", drops)
-```
-
-**C#**
-```csharp
-ParquetSerializer.SerializeToFile(path: "user://drops.parquet", value: Variant.From(from: drops));
-```
-
-## Tutorials
-
-- [Compact table files](Compact-Table-Files)
 
 ## Methods
 
@@ -121,3 +108,19 @@ ParquetSerializer.serialize_to_file("user://drops.parquet", drops)
 ### Why is there no `serialize_tables()` as in CSV?
 
 CSV and the binary records write lists of objects as files next to the main one. A Parquet file stands for one table. For lists inside a record take one of the other formats. (decided by the agent, 2026-12-19)
+
+## Example
+
+**GDScript**
+```gdscript
+ParquetSerializer.serialize_to_file("user://drops.parquet", drops)
+```
+
+**C#**
+```csharp
+ParquetSerializer.SerializeToFile(path: "user://drops.parquet", value: Variant.From(from: drops));
+```
+
+## Guides
+
+- [Compact table files](Compact-Table-Files)

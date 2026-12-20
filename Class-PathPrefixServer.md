@@ -14,32 +14,33 @@ A table of path prefixes such as `user://` or `mods://`, and safe path resolutio
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Signals](#signals)<br>
-&emsp;4.1\. [prefix_registered(prefix: `String`)](#prefix_registeredprefix-string)<br>
-&emsp;4.2\. [prefix_unregistered(prefix: `String`)](#prefix_unregisteredprefix-string)<br>
-5\. [Enumerations](#enumerations)<br>
-&emsp;5.1\. [enum OSPath](#enum-ospath)<br>
-&emsp;5.2\. [enum AccessMode](#enum-accessmode)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [create_folder_prefix](#create_folder_prefix)<br>
-&emsp;6.2\. [create_os_path_prefix](#create_os_path_prefix)<br>
-&emsp;6.3\. [create_system_dir_prefix](#create_system_dir_prefix)<br>
-&emsp;6.4\. [get_prefixes](#get_prefixes)<br>
-&emsp;6.5\. [globalize](#globalize)<br>
-&emsp;6.6\. [has_prefix](#has_prefix)<br>
-&emsp;6.7\. [is_prefix_available](#is_prefix_available)<br>
-&emsp;6.8\. [is_prefix_locked](#is_prefix_locked)<br>
-&emsp;6.9\. [is_prefix_read_only](#is_prefix_read_only)<br>
-&emsp;6.10\. [localize](#localize)<br>
-&emsp;6.11\. [register_prefix](#register_prefix)<br>
-&emsp;6.12\. [register_prefix_callable](#register_prefix_callable)<br>
-&emsp;6.13\. [register_prefix_folder](#register_prefix_folder)<br>
-&emsp;6.14\. [resolve](#resolve)<br>
-&emsp;6.15\. [resolve_engine_path](#resolve_engine_path)<br>
-&emsp;6.16\. [resolve_safe](#resolve_safe)<br>
-&emsp;6.17\. [unregister_prefix](#unregister_prefix)
+2\. [Methods](#methods)<br>
+3\. [Signals](#signals)<br>
+&emsp;3.1\. [prefix_registered(prefix: `String`)](#prefix_registeredprefix-string)<br>
+&emsp;3.2\. [prefix_unregistered(prefix: `String`)](#prefix_unregisteredprefix-string)<br>
+4\. [Enumerations](#enumerations)<br>
+&emsp;4.1\. [enum OSPath](#enum-ospath)<br>
+&emsp;4.2\. [enum AccessMode](#enum-accessmode)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [create_folder_prefix](#create_folder_prefix)<br>
+&emsp;5.2\. [create_os_path_prefix](#create_os_path_prefix)<br>
+&emsp;5.3\. [create_system_dir_prefix](#create_system_dir_prefix)<br>
+&emsp;5.4\. [get_prefixes](#get_prefixes)<br>
+&emsp;5.5\. [globalize](#globalize)<br>
+&emsp;5.6\. [has_prefix](#has_prefix)<br>
+&emsp;5.7\. [is_prefix_available](#is_prefix_available)<br>
+&emsp;5.8\. [is_prefix_locked](#is_prefix_locked)<br>
+&emsp;5.9\. [is_prefix_read_only](#is_prefix_read_only)<br>
+&emsp;5.10\. [localize](#localize)<br>
+&emsp;5.11\. [register_prefix](#register_prefix)<br>
+&emsp;5.12\. [register_prefix_callable](#register_prefix_callable)<br>
+&emsp;5.13\. [register_prefix_folder](#register_prefix_folder)<br>
+&emsp;5.14\. [resolve](#resolve)<br>
+&emsp;5.15\. [resolve_engine_path](#resolve_engine_path)<br>
+&emsp;5.16\. [resolve_safe](#resolve_safe)<br>
+&emsp;5.17\. [unregister_prefix](#unregister_prefix)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -54,27 +55,6 @@ A prefix whose folder is inside `res://` or `user://` (for example `register_pre
 
 `resolve()` returns a [PathInfo](Class-PathInfo) with all forms of a path. `resolve_safe()` does the same for untrusted paths from players, mods or the network.
 
-**GDScript**
-```gdscript
-PathPrefixServer.register_prefix_folder("mods://", "exec://mods")
-var file := FileAccess.open("mods://readme.txt", FileAccess.READ)
-
-var info := PathPrefixServer.resolve_safe(player_path, PathPrefixServer.ACCESS_WRITE, ["user://saves/"])
-if not info.valid:
-	push_error(info.error_message)
-```
-
-**C#**
-```csharp
-PathPrefixServer.RegisterPrefixFolder("mods://", "exec://mods");
-using var file = FileAccess.Open("mods://readme.txt", FileAccess.ModeFlags.Read);
-
-PathInfo info = PathPrefixServer.ResolveSafe(playerPath, PathPrefixServer.AccessMode.Write, ["user://saves/"]);
-if (!info.Valid)
-{
-    GD.PushError(info.ErrorMessage);
-}
-```
 
 **C++ (GDExtension)**
 ```cpp
@@ -89,10 +69,6 @@ if (!info->is_valid()) {
 ```
 
 **Note:** `ProjectSettings.localize_path()` does not map OS paths to registered prefixes, so that existing projects keep their behavior. Use `localize()` or `resolve()` for that.
-
-## Tutorials
-
-- [Guide: Path-Prefixes](Path-Prefixes)
 
 ## Methods
 
@@ -246,3 +222,32 @@ Resolves an untrusted `path` like `resolve()`, but the result is invalid with `E
 `Error` **unregister_prefix**(prefix: `String`, platforms: `PackedStringArray` = `PackedStringArray()`)
 
 Removes the registration of `prefix` for `platforms`, or all its registrations if `platforms` is empty. Returns `ERR_LOCKED` for engine prefixes and `ERR_DOES_NOT_EXIST` if there is no such registration.
+
+## Example
+
+**GDScript**
+```gdscript
+PathPrefixServer.register_prefix_folder("mods://", "exec://mods")
+var file := FileAccess.open("mods://readme.txt", FileAccess.READ)
+
+var info := PathPrefixServer.resolve_safe(player_path, PathPrefixServer.ACCESS_WRITE, ["user://saves/"])
+if not info.valid:
+	push_error(info.error_message)
+```
+
+**C#**
+```csharp
+PathPrefixServer.RegisterPrefixFolder("mods://", "exec://mods");
+using var file = FileAccess.Open("mods://readme.txt", FileAccess.ModeFlags.Read);
+
+PathInfo info = PathPrefixServer.ResolveSafe(playerPath, PathPrefixServer.AccessMode.Write, ["user://saves/"]);
+if (!info.Valid)
+{
+    GD.PushError(info.ErrorMessage);
+}
+```
+
+## Guides
+
+- [Guide: Path-Prefixes](Path-Prefixes)
+- [How to add a Server (singleton)](How-To-Add-A-Server)

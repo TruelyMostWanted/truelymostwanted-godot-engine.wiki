@@ -14,38 +14,22 @@ Result of a [PerformanceBudget](Class-PerformanceBudget) check.
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Methods](#methods)<br>
-4\. [Method Descriptions](#method-descriptions)<br>
-&emsp;4.1\. [get_checked_rule_count](#get_checked_rule_count)<br>
-&emsp;4.2\. [get_exit_code](#get_exit_code)<br>
-&emsp;4.3\. [get_failure_count](#get_failure_count)<br>
-&emsp;4.4\. [get_failures](#get_failures)<br>
-&emsp;4.5\. [is_passed](#is_passed)<br>
-&emsp;4.6\. [to_text](#to_text)
+2\. [Methods](#methods)<br>
+3\. [Method Descriptions](#method-descriptions)<br>
+&emsp;3.1\. [get_checked_rule_count](#get_checked_rule_count)<br>
+&emsp;3.2\. [get_exit_code](#get_exit_code)<br>
+&emsp;3.3\. [get_failure_count](#get_failure_count)<br>
+&emsp;3.4\. [get_failures](#get_failures)<br>
+&emsp;3.5\. [is_passed](#is_passed)<br>
+&emsp;3.6\. [to_text](#to_text)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
 
 A `PerformanceBudgetResult` is returned by [`PerformanceBudget.check_summary()`](Class-PerformanceBudget#check_summary) and [`PerformanceRecorder.check_budget()`](Class-PerformanceRecorder#check_budget). It passes if no rule failed. In automated runs (test project, CI, `--quit-after`), end the run with `get_exit_code()`:
 
-**GDScript**
-```gdscript
-var result = PerformanceRecorder.check_budget(load("res://perf/budget.tres"))
-for failure in result.get_failures():
-	printerr(failure.get_message())
-get_tree().quit(result.get_exit_code())
-```
-
-**C#**
-```csharp
-var result = PerformanceRecorder.CheckBudget(GD.Load<PerformanceBudget>("res://perf/budget.tres"));
-foreach (var failure in result.GetFailures())
-{
-	GD.PrintErr(failure.GetMessage());
-}
-GetTree().Quit(result.GetExitCode());
-```
 
 **C++ (GDExtension)**
 ```cpp
@@ -53,10 +37,6 @@ Ref<PerformanceBudgetResult> result = PerformanceRecorder::get_singleton()->chec
 UtilityFunctions::print(result->to_text());
 get_tree()->quit(result->get_exit_code());
 ```
-
-## Tutorials
-
-- [Guide: Performance-Recorder](Performance-Recorder)
 
 ## Methods
 
@@ -100,3 +80,27 @@ Returns `true` if no rule failed.
 `String` **to_text**() const
 
 Returns a readable report: `"Performance budget passed (3 rules)."`, or a first line with the number of failed rules followed by one line per failure ([`PerformanceBudgetFailure.get_message()`](Class-PerformanceBudgetFailure#get_message)).
+
+## Example
+
+**GDScript**
+```gdscript
+var result = PerformanceRecorder.check_budget(load("res://perf/budget.tres"))
+for failure in result.get_failures():
+	printerr(failure.get_message())
+get_tree().quit(result.get_exit_code())
+```
+
+**C#**
+```csharp
+var result = PerformanceRecorder.CheckBudget(GD.Load<PerformanceBudget>("res://perf/budget.tres"));
+foreach (var failure in result.GetFailures())
+{
+	GD.PrintErr(failure.GetMessage());
+}
+GetTree().Quit(result.GetExitCode());
+```
+
+## Guides
+
+- [Guide: Performance-Recorder](Performance-Recorder)

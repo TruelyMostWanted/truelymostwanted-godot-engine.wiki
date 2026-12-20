@@ -15,24 +15,25 @@ How a Parquet file is written and read.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Properties](#properties)<br>
-5\. [Methods](#methods)<br>
-6\. [Enumerations](#enumerations)<br>
-&emsp;6.1\. [enum CompressionKind](#enum-compressionkind)<br>
-7\. [Property Descriptions](#property-descriptions)<br>
-&emsp;7.1\. [build_on_worker](#build_on_worker)<br>
-&emsp;7.2\. [columns](#columns)<br>
-&emsp;7.3\. [compression](#compression)<br>
-&emsp;7.4\. [key](#key)<br>
-&emsp;7.5\. [layout](#layout)<br>
-&emsp;7.6\. [mapping](#mapping)<br>
-&emsp;7.7\. [records_per_group](#records_per_group)<br>
-8\. [Method Descriptions](#method-descriptions)<br>
-&emsp;8.1\. [create_from_project_settings](#create_from_project_settings)<br>
-9\. [Decisions](#decisions)<br>
-&emsp;9.1\. [Why an own enum and not `FileAccess.CompressionMode`?](#why-an-own-enum-and-not-fileaccesscompressionmode)<br>
-&emsp;9.2\. [Are there Project Settings for Parquet?](#are-there-project-settings-for-parquet)
+3\. [Properties](#properties)<br>
+4\. [Methods](#methods)<br>
+5\. [Enumerations](#enumerations)<br>
+&emsp;5.1\. [enum CompressionKind](#enum-compressionkind)<br>
+6\. [Property Descriptions](#property-descriptions)<br>
+&emsp;6.1\. [build_on_worker](#build_on_worker)<br>
+&emsp;6.2\. [columns](#columns)<br>
+&emsp;6.3\. [compression](#compression)<br>
+&emsp;6.4\. [key](#key)<br>
+&emsp;6.5\. [layout](#layout)<br>
+&emsp;6.6\. [mapping](#mapping)<br>
+&emsp;6.7\. [records_per_group](#records_per_group)<br>
+7\. [Method Descriptions](#method-descriptions)<br>
+&emsp;7.1\. [create_from_project_settings](#create_from_project_settings)<br>
+8\. [Decisions](#decisions)<br>
+&emsp;8.1\. [Why an own enum and not `FileAccess.CompressionMode`?](#why-an-own-enum-and-not-fileaccesscompressionmode)<br>
+&emsp;8.2\. [Are there Project Settings for Parquet?](#are-there-project-settings-for-parquet)<br>
+9\. [Example](#example)<br>
+10\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -45,25 +46,6 @@ How a Parquet file is written and read.
 ## Description
 
 Most calls need no options. The defaults give a small file. Take options to read only some columns, to choose the compression, or to name the key of a `Dictionary`.
-
-**GDScript**
-```gdscript
-var options := ParquetOptions.new()
-options.columns = ["item_name", "price"]
-var drops: Array[DroppedItem] = []
-ParquetDeserializer.deserialize_from_file_into("user://drops.parquet", drops, options)
-```
-
-**C#**
-```csharp
-var options = new ParquetOptions { Columns = ["item_name", "price"] };
-var drops = new Godot.Collections.Array<DroppedItem>();
-ParquetDeserializer.DeserializeFromFileInto(path: "user://drops.parquet", target: Variant.From(from: drops), options: options);
-```
-
-## Tutorials
-
-- [Compact table files](Compact-Table-Files)
 
 ## Properties
 
@@ -150,3 +132,24 @@ options.compression = ParquetOptions.COMPRESSION_GZIP
 ### Are there Project Settings for Parquet?
 
 No. The defaults fit, and a file says itself how it is packed. (decided by the agent, 2026-12-19)
+
+## Example
+
+**GDScript**
+```gdscript
+var options := ParquetOptions.new()
+options.columns = ["item_name", "price"]
+var drops: Array[DroppedItem] = []
+ParquetDeserializer.deserialize_from_file_into("user://drops.parquet", drops, options)
+```
+
+**C#**
+```csharp
+var options = new ParquetOptions { Columns = ["item_name", "price"] };
+var drops = new Godot.Collections.Array<DroppedItem>();
+ParquetDeserializer.DeserializeFromFileInto(path: "user://drops.parquet", target: Variant.From(from: drops), options: options);
+```
+
+## Guides
+
+- [Compact table files](Compact-Table-Files)

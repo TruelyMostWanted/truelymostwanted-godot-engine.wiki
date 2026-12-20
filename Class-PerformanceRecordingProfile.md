@@ -14,23 +14,24 @@ Describes what [PerformanceRecorder](Class-PerformanceRecorder) records, how oft
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Property Descriptions](#property-descriptions)<br>
-&emsp;4.1\. [buffer_frames](#buffer_frames)<br>
-&emsp;4.2\. [builtins](#builtins)<br>
-&emsp;4.3\. [delimiter](#delimiter)<br>
-&emsp;4.4\. [flush_budget_usec](#flush_budget_usec)<br>
-&emsp;4.5\. [flush_interval_frames](#flush_interval_frames)<br>
-&emsp;4.6\. [hitch_threshold_usec](#hitch_threshold_usec)<br>
-&emsp;4.7\. [include_custom_monitors](#include_custom_monitors)<br>
-&emsp;4.8\. [metric_sources](#metric_sources)<br>
-&emsp;4.9\. [metrics](#metrics)<br>
-&emsp;4.10\. [monitors](#monitors)<br>
-&emsp;4.11\. [output_path](#output_path)<br>
-&emsp;4.12\. [process_memory_interval_frames](#process_memory_interval_frames)<br>
-&emsp;4.13\. [sample_interval_frames](#sample_interval_frames)<br>
-&emsp;4.14\. [write_summary_json](#write_summary_json)
+2\. [Properties](#properties)<br>
+3\. [Property Descriptions](#property-descriptions)<br>
+&emsp;3.1\. [buffer_frames](#buffer_frames)<br>
+&emsp;3.2\. [builtins](#builtins)<br>
+&emsp;3.3\. [delimiter](#delimiter)<br>
+&emsp;3.4\. [flush_budget_usec](#flush_budget_usec)<br>
+&emsp;3.5\. [flush_interval_frames](#flush_interval_frames)<br>
+&emsp;3.6\. [hitch_threshold_usec](#hitch_threshold_usec)<br>
+&emsp;3.7\. [include_custom_monitors](#include_custom_monitors)<br>
+&emsp;3.8\. [metric_sources](#metric_sources)<br>
+&emsp;3.9\. [metrics](#metrics)<br>
+&emsp;3.10\. [monitors](#monitors)<br>
+&emsp;3.11\. [output_path](#output_path)<br>
+&emsp;3.12\. [process_memory_interval_frames](#process_memory_interval_frames)<br>
+&emsp;3.13\. [sample_interval_frames](#sample_interval_frames)<br>
+&emsp;3.14\. [write_summary_json](#write_summary_json)<br>
+4\. [Example](#example)<br>
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -39,25 +40,6 @@ A `PerformanceRecordingProfile` selects the columns of a recording (builtins, [P
 
 A new profile starts with a default selection: the builtins `PerformanceRecorder.BUILTIN_FRAME`, `PerformanceRecorder.BUILTIN_TIME_USEC`, `PerformanceRecorder.BUILTIN_FRAME_TIME`, `PerformanceRecorder.BUILTIN_PROCESS_TIME`, `PerformanceRecorder.BUILTIN_PHYSICS_TIME`, `PerformanceRecorder.BUILTIN_PHYSICS_STEPS`, `PerformanceRecorder.BUILTIN_PROCESS_MEMORY` and `PerformanceRecorder.BUILTIN_RECORDER_TIME`, and the monitors `Performance.TIME_FPS`, `Performance.MEMORY_STATIC`, `Performance.OBJECT_COUNT`, `Performance.OBJECT_NODE_COUNT`, `Performance.RENDER_TOTAL_OBJECTS_IN_FRAME`, `Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME`, `Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME` and `Performance.RENDER_VIDEO_MEM_USED`.
 
-**GDScript**
-```gdscript
-var profile = PerformanceRecordingProfile.new()
-profile.builtins = [PerformanceRecorder.BUILTIN_FRAME_TIME, PerformanceRecorder.BUILTIN_GPU_TIME]
-profile.monitors = [Performance.TIME_FPS, Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME]
-profile.metrics = ["enemies_alive"]
-profile.output_path = "user://perf/{platform}_{date}_{time}.csv"
-PerformanceRecorder.start(profile)
-```
-
-**C#**
-```csharp
-var profile = new PerformanceRecordingProfile();
-profile.Builtins = [(int)PerformanceRecorder.Builtin.FrameTime, (int)PerformanceRecorder.Builtin.GpuTime];
-profile.Monitors = [(int)Performance.Monitor.TimeFps, (int)Performance.Monitor.RenderTotalDrawCallsInFrame];
-profile.Metrics = ["enemies_alive"];
-profile.OutputPath = "user://perf/{platform}_{date}_{time}.csv";
-PerformanceRecorder.Start(profile);
-```
 
 **C++ (GDExtension)**
 ```cpp
@@ -69,11 +51,6 @@ profile->set_builtins(builtins);
 profile->set_output_path("user://perf/{platform}_{date}_{time}.csv");
 PerformanceRecorder::get_singleton()->start(profile);
 ```
-
-## Tutorials
-
-- [Guide: Performance-Recorder](Performance-Recorder)
-- [Class-PerformanceRecorder](Class-PerformanceRecorder)
 
 ## Properties
 
@@ -199,3 +176,30 @@ Records one row every this many frames. `1` records every frame. Values of `Perf
 - `bool is_write_summary_json()`
 
 If `true`, [`PerformanceRecorder.stop()`](Class-PerformanceRecorder#stop) (and the engine at exit) writes the summary ([`PerformanceSummary.to_text()`](Class-PerformanceSummary#to_text)) as JSON next to the CSV file: `output_path` with the extension replaced by `.summary.json`. Nothing is written if `output_path` is empty.
+
+## Example
+
+**GDScript**
+```gdscript
+var profile = PerformanceRecordingProfile.new()
+profile.builtins = [PerformanceRecorder.BUILTIN_FRAME_TIME, PerformanceRecorder.BUILTIN_GPU_TIME]
+profile.monitors = [Performance.TIME_FPS, Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME]
+profile.metrics = ["enemies_alive"]
+profile.output_path = "user://perf/{platform}_{date}_{time}.csv"
+PerformanceRecorder.start(profile)
+```
+
+**C#**
+```csharp
+var profile = new PerformanceRecordingProfile();
+profile.Builtins = [(int)PerformanceRecorder.Builtin.FrameTime, (int)PerformanceRecorder.Builtin.GpuTime];
+profile.Monitors = [(int)Performance.Monitor.TimeFps, (int)Performance.Monitor.RenderTotalDrawCallsInFrame];
+profile.Metrics = ["enemies_alive"];
+profile.OutputPath = "user://perf/{platform}_{date}_{time}.csv";
+PerformanceRecorder.Start(profile);
+```
+
+## Guides
+
+- [Guide: Performance-Recorder](Performance-Recorder)
+- See also: [Class-PerformanceRecorder](Class-PerformanceRecorder)

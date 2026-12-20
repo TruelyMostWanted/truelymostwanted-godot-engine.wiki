@@ -15,20 +15,21 @@ Reads a Parquet file into objects, records or a table.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Methods](#methods)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [deserialize](#deserialize)<br>
-&emsp;5.2\. [deserialize_from_file](#deserialize_from_file)<br>
-&emsp;5.3\. [deserialize_from_file_into](#deserialize_from_file_into)<br>
-&emsp;5.4\. [deserialize_into](#deserialize_into)<br>
-&emsp;5.5\. [request_deserialize_from_file_into](#request_deserialize_from_file_into)<br>
-&emsp;5.6\. [try_deserialize](#try_deserialize)<br>
-&emsp;5.7\. [try_deserialize_from_file](#try_deserialize_from_file)<br>
-&emsp;5.8\. [try_deserialize_from_file_into](#try_deserialize_from_file_into)<br>
-&emsp;5.9\. [try_deserialize_into](#try_deserialize_into)<br>
-6\. [Decisions](#decisions)<br>
-&emsp;6.1\. [One column cannot be read. Do I get the others?](#one-column-cannot-be-read-do-i-get-the-others)
+3\. [Methods](#methods)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [deserialize](#deserialize)<br>
+&emsp;4.2\. [deserialize_from_file](#deserialize_from_file)<br>
+&emsp;4.3\. [deserialize_from_file_into](#deserialize_from_file_into)<br>
+&emsp;4.4\. [deserialize_into](#deserialize_into)<br>
+&emsp;4.5\. [request_deserialize_from_file_into](#request_deserialize_from_file_into)<br>
+&emsp;4.6\. [try_deserialize](#try_deserialize)<br>
+&emsp;4.7\. [try_deserialize_from_file](#try_deserialize_from_file)<br>
+&emsp;4.8\. [try_deserialize_from_file_into](#try_deserialize_from_file_into)<br>
+&emsp;4.9\. [try_deserialize_into](#try_deserialize_into)<br>
+5\. [Decisions](#decisions)<br>
+&emsp;5.1\. [One column cannot be read. Do I get the others?](#one-column-cannot-be-read-do-i-get-the-others)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -59,22 +60,6 @@ All calls are static. You say what you want to get: a script class, the name of 
 | A value does not fit its variable | `ERR_INVALID_DATA`, names record and column |
 
 **Threads and web:** the `request_` call reads on a worker thread and builds the objects on the main thread. On the web it works in small steps.
-
-**GDScript**
-```gdscript
-var drops: Array[DroppedItem] = []
-ParquetDeserializer.deserialize_from_file_into("user://drops.parquet", drops)
-```
-
-**C#**
-```csharp
-var drops = new Godot.Collections.Array<DroppedItem>();
-ParquetDeserializer.DeserializeFromFileInto(path: "user://drops.parquet", target: Variant.From(from: drops));
-```
-
-## Tutorials
-
-- [Compact table files](Compact-Table-Files)
 
 ## Methods
 
@@ -148,3 +133,21 @@ var options := ParquetOptions.new()
 options.columns = ["item_name", "price"]
 var rows: Array = ParquetDeserializer.deserialize_from_file("user://drops.parquet", null, options)
 ```
+
+## Example
+
+**GDScript**
+```gdscript
+var drops: Array[DroppedItem] = []
+ParquetDeserializer.deserialize_from_file_into("user://drops.parquet", drops)
+```
+
+**C#**
+```csharp
+var drops = new Godot.Collections.Array<DroppedItem>();
+ParquetDeserializer.DeserializeFromFileInto(path: "user://drops.parquet", target: Variant.From(from: drops));
+```
+
+## Guides
+
+- [Compact table files](Compact-Table-Files)

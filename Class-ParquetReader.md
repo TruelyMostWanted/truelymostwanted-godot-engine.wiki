@@ -15,25 +15,26 @@ Reads a Parquet file record by record, or one column alone.
 
 1\. [Responsibility](#responsibility)<br>
 2\. [Description](#description)<br>
-3\. [Tutorials](#tutorials)<br>
-4\. [Methods](#methods)<br>
-5\. [Method Descriptions](#method-descriptions)<br>
-&emsp;5.1\. [close](#close)<br>
-&emsp;5.2\. [get_columns](#get_columns)<br>
-&emsp;5.3\. [get_missing_records](#get_missing_records)<br>
-&emsp;5.4\. [get_record_count](#get_record_count)<br>
-&emsp;5.5\. [get_record_index](#get_record_index)<br>
-&emsp;5.6\. [get_result](#get_result)<br>
-&emsp;5.7\. [is_eof](#is_eof)<br>
-&emsp;5.8\. [is_open](#is_open)<br>
-&emsp;5.9\. [open](#open)<br>
-&emsp;5.10\. [read_column_values](#read_column_values)<br>
-&emsp;5.11\. [read_record](#read_record)<br>
-&emsp;5.12\. [read_records](#read_records)<br>
-&emsp;5.13\. [seek_record](#seek_record)<br>
-6\. [Decisions](#decisions)<br>
-&emsp;6.1\. [How do I see that a value is missing?](#how-do-i-see-that-a-value-is-missing)<br>
-&emsp;6.2\. [Why "record" here and "row" in `DataTableReader`?](#why-record-here-and-row-in-datatablereader)
+3\. [Methods](#methods)<br>
+4\. [Method Descriptions](#method-descriptions)<br>
+&emsp;4.1\. [close](#close)<br>
+&emsp;4.2\. [get_columns](#get_columns)<br>
+&emsp;4.3\. [get_missing_records](#get_missing_records)<br>
+&emsp;4.4\. [get_record_count](#get_record_count)<br>
+&emsp;4.5\. [get_record_index](#get_record_index)<br>
+&emsp;4.6\. [get_result](#get_result)<br>
+&emsp;4.7\. [is_eof](#is_eof)<br>
+&emsp;4.8\. [is_open](#is_open)<br>
+&emsp;4.9\. [open](#open)<br>
+&emsp;4.10\. [read_column_values](#read_column_values)<br>
+&emsp;4.11\. [read_record](#read_record)<br>
+&emsp;4.12\. [read_records](#read_records)<br>
+&emsp;4.13\. [seek_record](#seek_record)<br>
+5\. [Decisions](#decisions)<br>
+&emsp;5.1\. [How do I see that a value is missing?](#how-do-i-see-that-a-value-is-missing)<br>
+&emsp;5.2\. [Why "record" here and "row" in `DataTableReader`?](#why-record-here-and-row-in-datatablereader)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Responsibility
@@ -52,36 +53,6 @@ With `columns` of the options the records hold only these columns, and the other
 In memory is one page per column, often 1 MiB, and the list of its different values. A page or list of more than 64 MiB fails with `ERR_OUT_OF_MEMORY`.
 
 **Threads and web:** one reader belongs to one thread at a time. On the web it works the same.
-
-**GDScript**
-```gdscript
-var reader := ParquetReader.open("user://drops.parquet")
-if reader.is_open():
-    var levels: PackedInt64Array = reader.read_column_values("level")
-    reader.seek_record(5000)
-    var record = reader.read_record()
-else:
-    print(reader.get_result().get_error_message())
-```
-
-**C#**
-```csharp
-var reader = ParquetReader.Open(path: "user://drops.parquet");
-if (reader.IsOpen())
-{
-    long[] levels = reader.ReadColumnValues(column: "level").AsInt64Array();
-    reader.SeekRecord(index: 5000);
-    var record = reader.ReadRecord();
-}
-else
-{
-    GD.Print(reader.GetResult().GetErrorMessage());
-}
-```
-
-## Tutorials
-
-- [Compact table files](Compact-Table-Files)
 
 ## Methods
 
@@ -193,3 +164,35 @@ for index in reader.get_missing_records("level"):
 ### Why "record" here and "row" in `DataTableReader`?
 
 Each family keeps its word: the readers of a data file say record, everything about tables says row. (decided by the agent, 2026-12-19)
+
+## Example
+
+**GDScript**
+```gdscript
+var reader := ParquetReader.open("user://drops.parquet")
+if reader.is_open():
+    var levels: PackedInt64Array = reader.read_column_values("level")
+    reader.seek_record(5000)
+    var record = reader.read_record()
+else:
+    print(reader.get_result().get_error_message())
+```
+
+**C#**
+```csharp
+var reader = ParquetReader.Open(path: "user://drops.parquet");
+if (reader.IsOpen())
+{
+    long[] levels = reader.ReadColumnValues(column: "level").AsInt64Array();
+    reader.SeekRecord(index: 5000);
+    var record = reader.ReadRecord();
+}
+else
+{
+    GD.Print(reader.GetResult().GetErrorMessage());
+}
+```
+
+## Guides
+
+- [Compact table files](Compact-Table-Files)
