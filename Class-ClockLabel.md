@@ -15,11 +15,11 @@ A [Label] that shows a clock of `TimeServer`.
 
 1\. [Description](#description)<br>
 2\. [Properties](#properties)<br>
-3\. [Property descriptions](#property-descriptions)<br>
+3\. [Property Descriptions](#property-descriptions)<br>
 &emsp;3.1\. [`clock`](#clock)<br>
 &emsp;3.2\. [`format`](#format)<br>
 &emsp;3.3\. [`refresh`](#refresh)<br>
-4\. [Method descriptions](#method-descriptions)
+4\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -34,7 +34,7 @@ Use a `ClockLabel` when you want to show the play time in a pause menu or the da
 | 0.3.2 | String | `format` | `"{dd}:{hh}:{mm}:{ss}"` |
 | 0.3.2 | int | `refresh` | `0` |
 
-## Property descriptions
+## Property Descriptions
 
 ### `clock`
 
@@ -54,4 +54,6 @@ int = `0`
 
 The unit whose change updates the text. Use a coarser unit such as `CLOCK_UNIT_MINUTE` when the text has no seconds. The clock must emit this unit (see `notify_units`).
 
-## Method descriptions
+## Guides
+
+- No guide yet.

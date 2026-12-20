@@ -16,7 +16,7 @@ Describes a named clock of `TimeServer`: kind, start, speed and the unit signals
 1\. [Description](#description)<br>
 2\. [Properties](#properties)<br>
 3\. [Enumerations](#enumerations)<br>
-4\. [Property descriptions](#property-descriptions)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
 &emsp;4.1\. [`calendar`](#calendar)<br>
 &emsp;4.2\. [`ignore_time_scale`](#ignore_time_scale)<br>
 &emsp;4.3\. [`kind`](#kind)<br>
@@ -27,7 +27,7 @@ Describes a named clock of `TimeServer`: kind, start, speed and the unit signals
 &emsp;4.8\. [`process_mode`](#process_mode)<br>
 &emsp;4.9\. [`start_time`](#start_time)<br>
 &emsp;4.10\. [`time_scale`](#time_scale)<br>
-5\. [Method descriptions](#method-descriptions)
+5\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -77,7 +77,7 @@ A `Clock` describes one clock of `TimeServer`. Add it with `add_clock` or list i
 - `CLOCK_UNIT_MONTH` = 4: The month of the year. Real and simulation clocks only.
 - `CLOCK_UNIT_YEAR` = 5: The year. Real and simulation clocks only.
 
-## Property descriptions
+## Property Descriptions
 
 ### `calendar`
 
@@ -139,4 +139,6 @@ float = `1.0`
 
 The speed of the clock: `60.0` makes one real second one minute of the clock. Used by session and simulation clocks; change it at runtime with `clock_set_time_scale`.
 
-## Method descriptions
+## Guides
+
+- No guide yet.

@@ -17,13 +17,13 @@ A node that emits a signal when a clock shows a moment.
 2\. [Properties](#properties)<br>
 3\. [Signals](#signals)<br>
 4\. [Enumerations](#enumerations)<br>
-5\. [Property descriptions](#property-descriptions)<br>
+5\. [Property Descriptions](#property-descriptions)<br>
 &emsp;5.1\. [`clock`](#clock)<br>
 &emsp;5.2\. [`day`](#day)<br>
 &emsp;5.3\. [`hour`](#hour)<br>
 &emsp;5.4\. [`minute`](#minute)<br>
 &emsp;5.5\. [`repeat`](#repeat)<br>
-6\. [Method descriptions](#method-descriptions)
+6\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -54,7 +54,7 @@ Use a `ClockAlarm` when you want to react to a moment of a `TimeServer` clock, s
 - `REPEAT_EVERY_WEEK` = 3: Triggers every week on the weekday `day` at `hour` and `minute`.
 - `REPEAT_EVERY_MONTH` = 4: Triggers every month on the day `day` at `hour` and `minute`.
 
-## Property descriptions
+## Property Descriptions
 
 ### `clock`
 
@@ -86,4 +86,6 @@ int = `2`
 
 How often the moment comes back. Use `REPEAT_ONCE` for a single event and the other values for recurring events.
 
-## Method descriptions
+## Guides
+
+- No guide yet.

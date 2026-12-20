@@ -14,28 +14,30 @@ A ready-made subtitle line that shows the segments of a [SubtitlePlayer](Class-S
 **Contents**
 
 1\. [Description](#description)<br>
-2\. [Tutorials](#tutorials)<br>
-3\. [Properties](#properties)<br>
-4\. [Methods](#methods)<br>
-5\. [Property Descriptions](#property-descriptions)<br>
-&emsp;5.1\. [auto_translate_mode](#auto_translate_mode)<br>
-&emsp;5.2\. [bbcode_enabled](#bbcode_enabled)<br>
-&emsp;5.3\. [fit_content](#fit_content)<br>
-&emsp;5.4\. [follow_accessibility_settings](#follow_accessibility_settings)<br>
-&emsp;5.5\. [font_size](#font_size)<br>
-&emsp;5.6\. [horizontal_alignment](#horizontal_alignment)<br>
-&emsp;5.7\. [mouse_filter](#mouse_filter)<br>
-&emsp;5.8\. [player](#player)<br>
-&emsp;5.9\. [preview_speaker](#preview_speaker)<br>
-&emsp;5.10\. [preview_text](#preview_text)<br>
-&emsp;5.11\. [show_speaker_names](#show_speaker_names)<br>
-6\. [Method Descriptions](#method-descriptions)<br>
-&emsp;6.1\. [get_display_font_size](#get_display_font_size)<br>
-&emsp;6.2\. [get_subtitle_text](#get_subtitle_text)<br>
-&emsp;6.3\. [refresh](#refresh)
+2\. [Properties](#properties)<br>
+3\. [Methods](#methods)<br>
+4\. [Property Descriptions](#property-descriptions)<br>
+&emsp;4.1\. [auto_translate_mode](#auto_translate_mode)<br>
+&emsp;4.2\. [bbcode_enabled](#bbcode_enabled)<br>
+&emsp;4.3\. [fit_content](#fit_content)<br>
+&emsp;4.4\. [follow_accessibility_settings](#follow_accessibility_settings)<br>
+&emsp;4.5\. [font_size](#font_size)<br>
+&emsp;4.6\. [horizontal_alignment](#horizontal_alignment)<br>
+&emsp;4.7\. [mouse_filter](#mouse_filter)<br>
+&emsp;4.8\. [player](#player)<br>
+&emsp;4.9\. [preview_speaker](#preview_speaker)<br>
+&emsp;4.10\. [preview_text](#preview_text)<br>
+&emsp;4.11\. [show_speaker_names](#show_speaker_names)<br>
+5\. [Method Descriptions](#method-descriptions)<br>
+&emsp;5.1\. [get_display_font_size](#get_display_font_size)<br>
+&emsp;5.2\. [get_subtitle_text](#get_subtitle_text)<br>
+&emsp;5.3\. [refresh](#refresh)<br>
+6\. [Example](#example)<br>
+7\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
+
 
 Point `player` at a [SubtitlePlayer](Class-SubtitlePlayer) and the label shows the segments that are visible now, one line each, in the order they started. The text of each line is [`SubtitleServer.get_display_text()`](Class-SubtitleServer#get_display_text): translated through the subtitles channel when [`Subtitle.auto_translate`](Class-Subtitle#auto_translate) is enabled, and decorated by [`SubtitleSegment.kind`](Class-SubtitleSegment#kind) (`[Applause]`, music notes, italics for off-screen and narration). Dialog lines get the speaker's name in front (`show_speaker_names`) and the speaker's color ([`DialogueSpeaker.color`](Class-DialogueSpeaker#color) of the speaker with this id in [`SubtitleServer.speakers`](Class-SubtitleServer#speakers)).
 
@@ -45,35 +47,10 @@ With `Subtitle.auto_translate` enabled, speaker names are translated like the te
 
 The label writes `RichTextLabel.text` itself: the text is not saved with the scene and is read-only in the Inspector. While the game runs, the label hides itself while no line is shown, so a background [StyleBox](https://docs.godotengine.org/en/stable/classes/class_stylebox.html) (theme item `normal`) disappears with the text; to hide subtitles yourself, hide a parent node. Style it like any [RichTextLabel](https://docs.godotengine.org/en/stable/classes/class_richtextlabel.html) (fonts, outline, shadow, background). [`SubtitleSegment.placement`](Class-SubtitleSegment#placement) is not applied: place the label where you want subtitles.
 
-**GDScript**
-```gdscript
-func _ready():
-    var label := SubtitleLabel.new()
-    add_child(label)
-    label.player = label.get_path_to($SubtitlePlayer)
-    # Full width, 48 px above the bottom, growing upwards: long lines wrap and stay centered.
-    label.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE, Control.PRESET_MODE_MINSIZE, 48)
-    label.grow_vertical = Control.GROW_DIRECTION_BEGIN
-```
 
-**C#**
-```csharp
-public override void _Ready()
-{
-    var label = new SubtitleLabel();
-    AddChild(label);
-    label.Player = label.GetPathTo(GetNode("SubtitlePlayer"));
-    // Full width, 48 px above the bottom, growing upwards: long lines wrap and stay centered.
-    label.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.BottomWide, Control.LayoutPresetMode.Minsize, 48);
-    label.GrowVertical = Control.GrowDirection.Begin;
-}
-```
-
-## Tutorials
-
-- [Subtitle display](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/wiki/Subtitle-Display)
 
 ## Properties
+
 
 | Version | Type | Name | Default |
 |---|---|---|---|
@@ -91,6 +68,7 @@ public override void _Ready()
 
 ## Methods
 
+
 | Version | Return | Signature |
 |---|---|---|
 | 0.2.2 | `int` | [get_display_font_size](#get_display_font_size)() const |
@@ -98,6 +76,7 @@ public override void _Ready()
 | 0.2.2 | `void` | [refresh](#refresh)() |
 
 ## Property Descriptions
+
 
 ### auto_translate_mode
 `Node.AutoTranslateMode` **auto_translate_mode** = `2`
@@ -168,6 +147,7 @@ If `true`, a dialog line with a [`SubtitleSegment.speaker`](Class-SubtitleSegmen
 
 ## Method Descriptions
 
+
 ### get_display_font_size
 `int` **get_display_font_size**() const
 
@@ -182,3 +162,38 @@ Returns the BBCode of the lines to show now, the same text `refresh()` writes to
 `void` **refresh**()
 
 Rebuilds the text from the active segments of `player`. The label calls it on every segment change of the player, every change of the settings it follows ([AccessibilitySettingsServer](Class-AccessibilitySettingsServer), [`SubtitleServer.enabled`](Class-SubtitleServer#enabled), [`SubtitleServer.captions_enabled`](Class-SubtitleServer#captions_enabled)), a locale change and when the player leaves the tree. It also follows `SubtitleServer.speakers_changed`.
+
+## Example
+
+**GDScript**
+
+```gdscript
+func _ready():
+    var label := SubtitleLabel.new()
+    add_child(label)
+    label.player = label.get_path_to($SubtitlePlayer)
+    # Full width, 48 px above the bottom, growing upwards: long lines wrap and stay centered.
+    label.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE, Control.PRESET_MODE_MINSIZE, 48)
+    label.grow_vertical = Control.GROW_DIRECTION_BEGIN
+```
+
+**C#**
+
+```csharp
+public override void _Ready()
+{
+    var label = new SubtitleLabel();
+    AddChild(label);
+    label.Player = label.GetPathTo(GetNode("SubtitlePlayer"));
+    // Full width, 48 px above the bottom, growing upwards: long lines wrap and stay centered.
+    label.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.BottomWide, Control.LayoutPresetMode.Minsize, 48);
+    label.GrowVertical = Control.GrowDirection.Begin;
+}
+```
+
+## Guides
+
+- [Dialogue graphs](Dialogue-Graphs)
+- [Dialogue speakers](Dialogue-Speakers)
+- [Subtitle display](Subtitle-Display)
+- [Subtitles](Subtitles)

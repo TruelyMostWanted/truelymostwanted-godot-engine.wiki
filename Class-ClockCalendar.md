@@ -15,13 +15,13 @@ The calendar of an own world for a simulation `Clock`.
 
 1\. [Description](#description)<br>
 2\. [Properties](#properties)<br>
-3\. [Property descriptions](#property-descriptions)<br>
+3\. [Property Descriptions](#property-descriptions)<br>
 &emsp;3.1\. [`days_per_month`](#days_per_month)<br>
 &emsp;3.2\. [`hours_per_day`](#hours_per_day)<br>
 &emsp;3.3\. [`minutes_per_hour`](#minutes_per_hour)<br>
 &emsp;3.4\. [`month_names`](#month_names)<br>
 &emsp;3.5\. [`weekday_names`](#weekday_names)<br>
-4\. [Method descriptions](#method-descriptions)
+4\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -38,7 +38,7 @@ A `ClockCalendar` defines days, months and names of an own world for a `CLOCK_KI
 | 0.3.2 | PackedStringArray | `month_names` | `PackedStringArray()` |
 | 0.3.2 | PackedStringArray | `weekday_names` | `PackedStringArray()` |
 
-## Property descriptions
+## Property Descriptions
 
 ### `days_per_month`
 
@@ -70,4 +70,6 @@ PackedStringArray = `PackedStringArray()`
 
 The names of the weekdays; the number of entries is the length of a week. Empty: a week of 7 days without names. Day 1 of year 1 is the first weekday.
 
-## Method descriptions
+## Guides
+
+- No guide yet.

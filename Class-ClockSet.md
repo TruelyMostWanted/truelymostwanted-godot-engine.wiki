@@ -15,9 +15,9 @@ The clocks of a game in one file, added at startup.
 
 1\. [Description](#description)<br>
 2\. [Properties](#properties)<br>
-3\. [Property descriptions](#property-descriptions)<br>
+3\. [Property Descriptions](#property-descriptions)<br>
 &emsp;3.1\. [`clocks`](#clocks)<br>
-4\. [Method descriptions](#method-descriptions)
+4\. [Guides](#guides)
 <!-- /toc -->
 
 ## Description
@@ -30,7 +30,7 @@ A `ClockSet` resource lists the `Clock`s of a game. Set it in `time/clocks`: `Ti
 |---|---|---|---|
 | 0.3.2 | Clock[] | `clocks` | `[]` |
 
-## Property descriptions
+## Property Descriptions
 
 ### `clocks`
 
@@ -38,4 +38,6 @@ Clock[] = `[]`
 
 The clocks to add.
 
-## Method descriptions
+## Guides
+
+- No guide yet.
