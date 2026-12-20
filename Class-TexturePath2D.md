@@ -1,9 +1,10 @@
 # TexturePath2D
 
 > [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **CREATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
+> **LAST UPDATED IN:** -<br>
 > **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#954](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/954)
+> **FEATURES:** [#954](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/954)
 
 **Inherits:** [Line2D](https://docs.godotengine.org/en/stable/classes/class_line2d.html) < [Node2D](https://docs.godotengine.org/en/stable/classes/class_node2d.html) < [CanvasItem](https://docs.godotengine.org/en/stable/classes/class_canvasitem.html) < [Node](https://docs.godotengine.org/en/stable/classes/class_node.html)
 

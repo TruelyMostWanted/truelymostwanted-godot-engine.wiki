@@ -1,9 +1,10 @@
 # OpenStreetMap2D
 
 > [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **CREATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
+> **LAST UPDATED IN:** -<br>
 > **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#936](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/936)
+> **FEATURES:** [#936](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/936)
 
 **Inherits:** [Node2D](https://docs.godotengine.org/en/stable/classes/class_node2d.html) < [CanvasItem](https://docs.godotengine.org/en/stable/classes/class_canvasitem.html) < [Node](https://docs.godotengine.org/en/stable/classes/class_node.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 

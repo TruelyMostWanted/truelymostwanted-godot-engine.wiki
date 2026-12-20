@@ -1,9 +1,10 @@
 # DateTimePicker
 
 > [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **CREATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
+> **LAST UPDATED IN:** -<br>
 > **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920)
+> **FEATURES:** [#920](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/920)
 
 **Inherits:** [VBoxContainer](https://docs.godotengine.org/en/stable/classes/class_vboxcontainer.html) < [BoxContainer](https://docs.godotengine.org/en/stable/classes/class_boxcontainer.html) < [Container](https://docs.godotengine.org/en/stable/classes/class_container.html) < [Control](https://docs.godotengine.org/en/stable/classes/class_control.html)
 

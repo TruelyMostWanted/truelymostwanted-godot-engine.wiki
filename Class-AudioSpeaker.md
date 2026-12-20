@@ -1,9 +1,10 @@
 # AudioSpeaker
 
 > [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **CREATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
+> **LAST UPDATED IN:** -<br>
 > **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#926](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/926)
+> **FEATURES:** [#926](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/926)
 
 **Inherits:** [Node](https://docs.godotengine.org/en/stable/classes/class_node.html)
 

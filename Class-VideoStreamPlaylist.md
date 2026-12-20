@@ -1,9 +1,10 @@
 # VideoStreamPlaylist
 
 > [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **CREATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
+> **LAST UPDATED IN:** -<br>
 > **STATUS:** 🟡 Planned<br>
-> **FEATURE:** [#1564](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1564)
+> **FEATURES:** [#1564](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1564)
 
 **Inherits:** [VideoStream](Class-VideoStream) < [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html)
 

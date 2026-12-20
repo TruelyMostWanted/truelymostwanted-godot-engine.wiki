@@ -1,9 +1,10 @@
 # TimeSpan
 
 > [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **CREATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
+> **LAST UPDATED IN:** -<br>
 > **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#966](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/966)
+> **FEATURES:** [#966](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/966)
 
 **Inherits:** none, `TimeSpan` is a Variant type like [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html)
 

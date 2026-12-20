@@ -1,9 +1,10 @@
 # VideoCommand
 
 > [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **CREATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
+> **LAST UPDATED IN:** -<br>
 > **STATUS:** 🟡 Planned<br>
-> **FEATURE:** [#1602](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1602)
+> **FEATURES:** [#1602](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/1602)
 
 **Inherits:** [Resource](https://docs.godotengine.org/en/stable/classes/class_resource.html) < [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html) < [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 

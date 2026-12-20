@@ -1,9 +1,10 @@
 # PaintToolbar
 
 > [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **CREATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
+> **LAST UPDATED IN:** -<br>
 > **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#940](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/940)
+> **FEATURES:** [#940](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/940)
 
 **Inherits:** [HFlowContainer](https://docs.godotengine.org/en/stable/classes/class_hflowcontainer.html)
 

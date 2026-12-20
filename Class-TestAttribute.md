@@ -1,9 +1,10 @@
 # TestAttribute
 
 > [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **CREATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
+> **LAST UPDATED IN:** -<br>
 > **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#924](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/924)
+> **FEATURES:** [#924](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/924)
 
 **Inherits:** [Attribute](https://learn.microsoft.com/en-us/dotnet/api/system.attribute)
 

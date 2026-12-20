@@ -1,9 +1,10 @@
 # EventServer
 
 > [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **CREATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
+> **LAST UPDATED IN:** -<br>
 > **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#921](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/921)
+> **FEATURES:** [#921](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/921)
 
 **Inherits:** [Object](https://docs.godotengine.org/en/stable/classes/class_object.html)
 

@@ -1,9 +1,10 @@
 # CollisionChunk2D
 
 > [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **CREATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
+> **LAST UPDATED IN:** -<br>
 > **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#934](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/934)
+> **FEATURES:** [#934](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/934)
 
 **Inherits:** [Node2D](https://docs.godotengine.org/en/stable/classes/class_node2d.html)
 

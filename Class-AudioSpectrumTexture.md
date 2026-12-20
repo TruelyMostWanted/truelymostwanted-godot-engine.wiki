@@ -1,9 +1,10 @@
 # AudioSpectrumTexture
 
 > [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **CREATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
+> **LAST UPDATED IN:** -<br>
 > **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#928](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/928)
+> **FEATURES:** [#928](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/928)
 
 **Inherits:** [Texture2D](https://docs.godotengine.org/en/stable/classes/class_texture2d.html)
 

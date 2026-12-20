@@ -1,9 +1,10 @@
 # TexturePath3D
 
 > [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **CREATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
+> **LAST UPDATED IN:** -<br>
 > **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#954](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/954)
+> **FEATURES:** [#954](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/954)
 
 **Inherits:** [GeometryInstance3D](https://docs.godotengine.org/en/stable/classes/class_geometryinstance3d.html) < [VisualInstance3D](https://docs.godotengine.org/en/stable/classes/class_visualinstance3d.html) < [Node3D](https://docs.godotengine.org/en/stable/classes/class_node3d.html) < [Node](https://docs.godotengine.org/en/stable/classes/class_node.html)
 

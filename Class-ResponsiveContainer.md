@@ -1,9 +1,10 @@
 # ResponsiveContainer
 
 > [!IMPORTANT]
-> **VERSION:** [0.4.0](Planned-Version-0.4.0)<br>
+> **CREATED IN:** [0.4.0](Planned-Version-0.4.0)<br>
+> **LAST UPDATED IN:** -<br>
 > **STATUS:** 🔵 Frozen<br>
-> **FEATURE:** [#962](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/962)
+> **FEATURES:** [#962](https://github.com/TruelyMostWanted/truelymostwanted-godot-engine/issues/962)
 
 **Inherits:** [FlexContainer](Class-FlexContainer) < [Container](https://docs.godotengine.org/en/stable/classes/class_container.html)
 
